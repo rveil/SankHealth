@@ -235,6 +235,24 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       assert.equal(parametres().get('parcours'), null);
     });
 
+    // Relecture de supervision : un lien qui ne porte que le parcours applique
+    // l'état de l'étape affichée.
+    await t.test('parcours : un lien direct applique l’état de l’étape', async () => {
+      for (const [q, etape, entite] of [['?parcours=professionnel', '1', 'agg_med'], ['?parcours=professionnel&etape=3', '3', 'mk']]) {
+        await page.goto(env.adresse + q);
+        await page.locator('.hf-carte-parcours').waitFor();
+        assert.match(await page.locator('.hf-carte-parcours').textContent(), new RegExp('étape ' + etape + ' sur'));
+        assert.equal(parametres().get('entite'), entite, `${q} : adresse complétée`);
+        assert.equal(parametres().get('etape'), etape);
+        assert.equal(await page.locator(`[data-noeud="${entite}"]`).getAttribute('class'), 'hf-noeud entite', `${q} : entité mise en avant`);
+        assert.match(await page.locator('.hf-entite').textContent(), /Vue centrée sur/);
+      }
+      // précédent : revient à l'adresse précédente, sans entrée ajoutée par la complétion
+      await page.goBack();
+      await page.waitForFunction(() => new URLSearchParams(location.search).get('etape') === '1');
+      assert.equal(parametres().get('entite'), 'agg_med');
+    });
+
     await t.test('aucune requête hors origine, aucune erreur en console', () => {
       assert.deepEqual(journal.horsOrigine, []);
       assert.deepEqual(journal.erreurs, []);

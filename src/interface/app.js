@@ -25,6 +25,7 @@ import { LIBELLES_STATUT } from '../statut.js';
 import { construireCsv } from '../export-csv.js';
 import { legendeDeLaVue } from '../legende.js';
 import { lireEtat, ecrireEtat, etatParDefaut, CHAMPS_ADRESSE } from '../etat.js';
+import { etatEtape } from '../parcours.js';
 import { libelleFiltres, filtresActifs } from '../vue.js';
 import { PRORATA } from '../filtres.js';
 import { estPerimetre } from '../perspective.js';
@@ -81,7 +82,14 @@ export class App extends Component {
   etatDeLAdresse() {
     const M = this.props.modele;
     if (typeof location === 'undefined') return etatParDefaut(M);
-    return lireEtat(location.search, M, this.idsParcours());
+    const e = lireEtat(location.search, M, this.idsParcours());
+    // parcours : l'état de l'étape affichée est toujours appliqué, y compris
+    // à l'ouverture d'un lien qui ne porte que « parcours » (et « etape »)
+    if (e.parcours) {
+      const p = this.props.donnees.parcours.parcours.find(x => x.id === e.parcours);
+      return { ...etatEtape(M, p, Math.min(e.etape, p.etapes.length - 1), e), panneau: e.panneau };
+    }
+    return e;
   }
   onAdresse = () => {
     this.restauration = true;
@@ -107,6 +115,11 @@ export class App extends Component {
 
   componentDidMount() {
     window.addEventListener('popstate', this.onAdresse);
+    // adresse complétée (état d'une étape de parcours), sans nouvelle entrée d'historique
+    if (typeof history !== 'undefined') {
+      const q = ecrireEtat(this.state, this.props.modele);
+      if (q !== location.search.replace(/^\?/, '')) history.replaceState(null, '', q ? '?' + q : location.pathname);
+    }
     this.observateur = new ResizeObserver(es => {
       const r = es[0].contentRect;
       this.setState({ Wc: Math.round(r.width), Hc: Math.round(r.height) });
