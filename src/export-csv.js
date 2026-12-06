@@ -1,0 +1,79 @@
+// Export des données de la vue affichée en CSV, pour un tableur réglé en
+// français : séparateur point-virgule, virgule décimale, UTF-8 avec BOM.
+//
+// Une ligne par nœud, puis une ligne par flux, de la vue affichée seulement
+// (hors CSBM, l'aval masqué n'est pas exporté).
+
+import { LIBELLES_STATUT } from './statut.js';
+import { sourcesDuNoeud } from './fiches.js';
+
+export const BOM = '﻿';
+export const SEPARATEUR = ';';
+export const ENTETES = ['Type', 'Identifiant', 'Libellé', 'Colonne', 'Origine', 'Destination', 'Montant', 'Unité', 'Année', 'Périmètre', 'Statut', 'Contrôlé le', 'Sources'];
+const COLONNES = ['Financeurs', 'Offreurs de soins', 'Intermédiaires', 'Destinations'];
+
+// Montant en Md€ au million près, virgule décimale.
+export function nombreFr(v) {
+  return v.toFixed(3).replace('.', ',').replace(/^-(0,000)$/, '$1');
+}
+
+function champ(v) {
+  const s = v == null ? '' : String(v);
+  return /[;"\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+}
+
+// Nœuds et flux affichés : en vue ONDAM ou DCSi, seules les deux premières
+// colonnes et les flux de financement sont dessinés.
+export function elementsAffiches(graphe, perimetre) {
+  const avecAval = perimetre === 'csbm';
+  const noeuds = Object.values(graphe.nodes)
+    .filter(n => avecAval || n.col < 2)
+    .sort((a, b) => a.col - b.col || (a.y != null && b.y != null ? a.y - b.y : 0));
+  const flux = graphe.links.filter(l => avecAval || l.kind === 'fin');
+  return { noeuds, flux };
+}
+
+// Lignes (tableaux de valeurs) de l'export.
+export function lignesCsv({ graphe, modele, donnees, annee, perimetre }) {
+  const libPerimetre = modele.PERIMETRES[perimetre].libelle;
+  const { noeuds, flux } = elementsAffiches(graphe, perimetre);
+  const statut = p => LIBELLES_STATUT[p ? p.statut : 'estime'];
+  const controle = p => (p && p.controle) || '';
+  const sources = n => sourcesDuNoeud(modele, donnees, n);
+  const lignes = [ENTETES];
+  for (const n of noeuds) {
+    lignes.push(['Nœud', n.id, n.label, COLONNES[n.col], '', '', nombreFr(n.value), 'Md€', annee, libPerimetre,
+      statut(n.prov), controle(n.prov), sources(n).join(' ; ')]);
+  }
+  for (const l of flux) {
+    const a = graphe.nodes[l.a], b = graphe.nodes[l.b];
+    const src = [...new Set([...sources(a), ...sources(b)])];
+    lignes.push(['Flux', l.a + '>' + l.b, a.label + ' → ' + b.label, '', a.label, b.label, nombreFr(l.value), 'Md€', annee, libPerimetre,
+      statut(l.prov), controle(l.prov), src.join(' ; ')]);
+  }
+  return lignes;
+}
+
+export function construireCsv(options) {
+  return BOM + lignesCsv(options).map(l => l.map(champ).join(SEPARATEUR)).join('\r\n') + '\r\n';
+}
+
+// Lecture d'un CSV produit par construireCsv (pour les tests).
+export function lireCsv(texte) {
+  const lignes = [];
+  let ligne = [], val = '', guillemets = false;
+  const t = texte.replace(/^﻿/, '');
+  for (let i = 0; i < t.length; i++) {
+    const c = t[i];
+    if (guillemets) {
+      if (c === '"' && t[i + 1] === '"') { val += '"'; i++; }
+      else if (c === '"') guillemets = false;
+      else val += c;
+    } else if (c === '"') guillemets = true;
+    else if (c === SEPARATEUR) { ligne.push(val); val = ''; }
+    else if (c === '\n') { ligne.push(val); lignes.push(ligne); ligne = []; val = ''; }
+    else if (c !== '\r') val += c;
+  }
+  if (val || ligne.length) { ligne.push(val); lignes.push(ligne); }
+  return lignes;
+}

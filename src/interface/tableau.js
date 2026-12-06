@@ -1,0 +1,47 @@
+// Alternative textuelle du diagramme : tableau des flux de la vue affichée
+// (origine, destination, montant, statut).
+
+import { html } from './html.js';
+import { Fenetre } from './fenetre.js';
+import { fmt, fmtPrecis } from '../format.js';
+import { LIBELLES_STATUT } from '../statut.js';
+import { elementsAffiches } from '../export-csv.js';
+import { dePerimetre } from './fiche.js';
+
+export function TableauFlux({ app, fermer }) {
+  const g = app.graph, S = app.state, M = app.props.modele;
+  if (!g) return null;
+  const perim = M.PERIMETRES[S.perimetre];
+  const { flux } = elementsAffiches(g, S.perimetre);
+  const lignes = flux.slice().sort((p, q) => g.nodes[p.a].col - g.nodes[q.a].col || q.value - p.value);
+  const montant = v => (Math.abs(v) < 0.1 ? fmtPrecis(v) : fmt(v));
+  return html`<${Fenetre} titreId="hf-tableau-titre" classe="large" fermer=${fermer}>
+    <div class="tete">
+      <div class="tete-ligne">
+        <div>
+          <div class="nature"><span class="type">Alternative textuelle du diagramme</span></div>
+          <h2 id="hf-tableau-titre">Flux · ${perim.libelle} ${S.year}</h2>
+        </div>
+        <button type="button" class="hf-fermer" data-focus-initial onClick=${fermer} aria-label="Fermer le tableau">×</button>
+      </div>
+    </div>
+    <div class="corps">
+      <p class="texte">${lignes.length} flux de la vue affichée, du financement vers les destinations, par montant décroissant au sein de chaque colonne. Total ${dePerimetre(perim.libelle)} : ${fmt(g.total)}.</p>
+      <div class="hf-tableau-defile" tabindex="0" role="region" aria-labelledby="hf-tableau-titre">
+        <table class="hf-tableau">
+          <caption class="hf-invisible">Flux financiers, ${perim.libelle} ${S.year}, en milliards d'euros</caption>
+          <thead><tr><th scope="col">Origine</th><th scope="col">Destination</th><th scope="col" class="nombre">Montant</th><th scope="col">Statut</th></tr></thead>
+          <tbody>
+            ${lignes.map(l => html`<tr key=${l.a + '>' + l.b}>
+              <td>${g.nodes[l.a].label}</td>
+              <td>${g.nodes[l.b].label}</td>
+              <td class="nombre hf-num">${montant(l.value)}</td>
+              <td>${LIBELLES_STATUT[l.prov ? l.prov.statut : 'estime']}</td>
+            </tr>`)}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  <//>`;
+}
+

@@ -5,6 +5,8 @@
 import { html } from './html.js';
 import { fmt, fmtPrecis, pct } from '../format.js';
 import { LIBELLES_STATUT } from '../statut.js';
+import { texteDuNoeud } from '../fiches.js';
+import { Fenetre } from './fenetre.js';
 
 // « de la CSBM », « de l'ONDAM », « de la DCSi »
 export function dePerimetre(libelle) {
@@ -17,16 +19,13 @@ export function contenuFiche(app, id) {
   const g = app.graph;
   const n = g && g.nodes[id];
   if (!n) return null;
-  const T = donnees.textes.fiches;
   const S = app.state;
-  let nature, texte = { texte: '', sources: ['drees'] };
-  if (n.kind === 'financeur') { nature = 'Financeur'; texte = T.financeurs[id] || T.financeurs.secu; }
-  else if (n.kind === 'dest') { nature = 'Destination · ' + modele.GROUPS[n.group].label; texte = T.familles[n.group]; }
-  else if (n.kind === 'ecart') { nature = 'Écart de répartition'; texte = T.noeuds[id]; }
-  else {
-    nature = (n.kind === 'interm' ? 'Intermédiaire · ' : 'Poste · ') + (modele.CATS[n.cat] || {}).label;
-    texte = T.noeuds[id] || T.categories[n.cat] || texte;
-  }
+  const texte = texteDuNoeud(modele, donnees.textes, n);
+  let nature;
+  if (n.kind === 'financeur') nature = 'Financeur';
+  else if (n.kind === 'dest') nature = 'Destination · ' + modele.GROUPS[n.group].label;
+  else if (n.kind === 'ecart') nature = 'Écart de répartition';
+  else nature = (n.kind === 'interm' ? 'Intermédiaire · ' : 'Poste · ') + (modele.CATS[n.cat] || {}).label;
   let role = texte.texte;
   if (n.kind === 'dest' && n.importPart) role += ' Part importée estimée ≈ ' + Math.round(n.importPart * 100) + ' %.';
 
@@ -93,8 +92,7 @@ export function Fiche({ fiche, fermer }) {
   if (!fiche) return null;
   const pastilleStatut = html`<span class=${'hf-statut ' + fiche.statut}>${LIBELLES_STATUT[fiche.statut]}</span>`;
   const pastilleControle = fiche.controle ? null : html`<span class="hf-statut controle" title="Valeur non encore confrontée à sa source">Non contrôlé</span>`;
-  return html`<div class="hf-voile" onClick=${fermer}>
-    <div class="hf-fenetre" role="dialog" aria-modal="true" aria-labelledby="hf-fiche-titre" onClick=${e => e.stopPropagation()}>
+  return html`<${Fenetre} titreId="hf-fiche-titre" fermer=${fermer}>
       <div class="tete">
         <div class="tete-ligne">
           <div>
@@ -105,7 +103,7 @@ export function Fiche({ fiche, fermer }) {
             </div>
             <h2 id="hf-fiche-titre">${fiche.titre}</h2>
           </div>
-          <button class="hf-fermer" onClick=${fermer} aria-label="Fermer la fiche">×</button>
+          <button type="button" class="hf-fermer" data-focus-initial onClick=${fermer} aria-label="Fermer la fiche">×</button>
         </div>
         <div class="chiffres">
           <div><div class="chiffre-libelle">${fiche.montantLibelle}</div><div class="chiffre montant hf-num">${fiche.montant}</div></div>
@@ -127,10 +125,9 @@ export function Fiche({ fiche, fermer }) {
         <div class="rubrique">Sources</div>
         <div class="sources">
           ${fiche.sources.map(s => s.url
-            ? html`<a href=${s.url} target="_blank" rel="noopener">↗ ${s.libelle}</a>`
+            ? html`<a href=${s.url} target="_blank" rel="noopener">↗ ${s.libelle}<span class="hf-invisible"> (nouvel onglet)</span></a>`
             : html`<span>${s.libelle}</span>`)}
         </div>
       </div>
-    </div>
-  </div>`;
+  <//>`;
 }
