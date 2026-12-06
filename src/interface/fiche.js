@@ -9,6 +9,8 @@ import { LIBELLES_STATUT } from '../statut.js';
 import { texteDuNoeud } from '../fiches.js';
 import { Fenetre } from './fenetre.js';
 import { PRORATA } from '../filtres.js';
+import { estOrganisme, decomposerEntite } from '../organismes.js';
+import { ParOrganisme, BlocOrganisme, contenuFicheOrganisme } from './organismes.js';
 
 // « de la CSBM », « de l'ONDAM », « de la DCSi »
 export function dePerimetre(libelle) {
@@ -19,6 +21,7 @@ export function dePerimetre(libelle) {
 export function contenuFiche(app, id) {
   const { modele, donnees } = app.props;
   if (estPerimetre(id)) return ficheDuPerimetre(app, id.slice(PREFIXE_PERIMETRE.length));
+  if (estOrganisme(id)) return contenuFicheOrganisme(app, id);
   const base = app.vue ? app.vue.base : app.graph;
   const filtree = !!(app.graph && app.graph.filtre && app.graph.nodes[id]);
   const g = filtree ? app.graph : base;
@@ -55,8 +58,12 @@ export function contenuFiche(app, id) {
   else if (outs.length) { flux = outs.slice(0, 9).map(l => mk(l, 'out')); fluxTitre = 'Flux aval (vers)'; }
   else { flux = ins.slice(0, 9).map(l => mk(l, 'in')); fluxTitre = 'Flux amont (depuis)'; }
 
+  // lecture par organisme (lot 5) : décomposition du nœud sur le champ de la CSBM
+  const organismes = decomposerEntite(donnees, id, S.year);
+  const sourcesOrganismes = organismes ? [...new Set(organismes.groupes.flatMap(g => g.lignes.flatMap(l => l.sources)))] : [];
+
   return {
-    titre: n.label, nature, role, aValider: !!texte.a_valider,
+    titre: n.label, nature, role, aValider: !!texte.a_valider, organismes,
     // méthode du montant (répartition estimée, somme de postes, report d'un montant négatif…)
     methode: S.perimetre !== 'ondam' && (n.kind === 'acteur') && modele.ACTEURS.find(a => a.id === n.id)
       ? modele.ACTEURS.find(a => a.id === n.id).methodeFin : null,
@@ -68,7 +75,7 @@ export function contenuFiche(app, id) {
     perspective: perspectiveDuNoeud(app, id, base),
     ecarts: S.perimetre === 'csbm' ? ecartsDuNoeud(app, n) : null,
     flux, fluxTitre, couleur: app.nodeColor(n),
-    sources: sourcesFiche(modele, n, texte, S.perimetre).map(s => ({ id: s, ...donnees.sources.sources[s] })).filter(s => s.libelle),
+    sources: [...new Set([...sourcesFiche(modele, n, texte, S.perimetre), ...sourcesOrganismes])].map(s => ({ id: s, ...donnees.sources.sources[s] })).filter(s => s.libelle),
   };
 }
 
@@ -211,8 +218,8 @@ function ecartsDuNoeud(app, n) {
 
 export function Fiche({ fiche, fermer, app }) {
   if (!fiche) return null;
-  const pastilleStatut = html`<span class=${'hf-statut ' + fiche.statut}>${LIBELLES_STATUT[fiche.statut]}</span>`;
-  const pastilleControle = fiche.controle ? null : html`<span class="hf-statut controle" title="Valeur non encore confrontée à sa source">Non contrôlé</span>`;
+  const pastilleStatut = fiche.statut ? html`<span class=${'hf-statut ' + fiche.statut}>${LIBELLES_STATUT[fiche.statut]}</span>` : null;
+  const pastilleControle = fiche.controle || !fiche.statut ? null : html`<span class="hf-statut controle" title="Valeur non encore confrontée à sa source">Non contrôlé</span>`;
   return html`<${Fenetre} titreId="hf-fiche-titre" fermer=${fermer}>
       <div class="tete">
         <div class="tete-ligne">
@@ -234,15 +241,17 @@ export function Fiche({ fiche, fermer, app }) {
       </div>
       <div class="corps">
         <p class="texte">${fiche.role}</p>
-        ${fiche.methode ? html`<p class="texte methode"><strong>Montant :</strong> ${fiche.methode}</p>` : null}
+        ${fiche.methode ? html`<p class="texte methode"><strong>${fiche.methodeEntete || 'Montant :'}</strong> ${fiche.methode}</p>` : null}
         ${fiche.aValider ? html`<p class="a-valider">Texte provisoire, en attente de validation.</p>` : null}
         ${fiche.ecarts ? html`<div class="ecart"><strong>Écart de répartition.</strong> ${fiche.ecarts.intro}
           ${fiche.ecarts.lignes.length ? html`<ul>${fiche.ecarts.lignes.map(l => html`<li>${l}</li>`)}</ul>` : null}</div>` : null}
-        ${app ? html`<div class="hf-fiche-actions">
+        ${app && !fiche.organisme ? html`<div class="hf-fiche-actions">
           <button type="button" class="hf-outil" onClick=${app.voirDansLeDiagramme}>Voir dans le diagramme</button>
           <button type="button" class="hf-outil" onClick=${() => app.setState({ panneau: null, isoler: true, hoverNode: null, yOver: {} })}>N’afficher que ses flux</button>
         </div>` : null}
         ${fiche.perspective ? html`<${Perspective} p=${fiche.perspective} />` : null}
+        ${fiche.organismes && app ? html`<${ParOrganisme} dec=${fiche.organismes} app=${app} />` : null}
+        ${fiche.organisme && app ? html`<${BlocOrganisme} o=${fiche.organisme} app=${app} />` : null}
         ${fiche.fluxTitre ? html`<div class="rubrique">${fiche.fluxTitre}</div>` : null}
         <div class="flux">
           ${fiche.flux.map(c => html`<div class="flux-ligne">
@@ -261,7 +270,7 @@ export function Fiche({ fiche, fermer, app }) {
 }
 
 // Petit graphique de la série (SVG), année provisoire en point creux.
-function Courbe({ serie }) {
+export function Courbe({ serie }) {
   const W = 168, H = 40, m = 4;
   const vals = serie.map(p => p.valeur);
   const min = Math.min(...vals), max = Math.max(...vals), e = max - min || 1;

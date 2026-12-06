@@ -18,6 +18,20 @@
 
 import { provenance, combiner, HYPOTHESE } from './statut.js';
 
+// Une entité « organisme » se désigne par « org.<id> » dans l'adresse (entite=org.cnam).
+export const PREFIXE_ORGANISME = 'org.';
+export const estOrganisme = id => typeof id === 'string' && id.startsWith(PREFIXE_ORGANISME);
+export const idEntiteOrganisme = id => PREFIXE_ORGANISME + id;
+export function idsOrganismes(donnees) {
+  return donnees && donnees.organismes ? donnees.organismes.organismes.map(o => idEntiteOrganisme(o.id)) : [];
+}
+
+// Nœuds du diagramme qui désignent un financeur détaillé ou un regroupement :
+// « amo » et « etat » sont les composantes du financeur « secu » ; « agg_es_pub »
+// regroupe les cinq offreurs hospitaliers publics.
+export const ALIAS_NOEUDS = { amo: { noeud: 'secu', detail: 'amo' }, etat: { noeud: 'secu', detail: 'etat' }, agg_es_priv: { noeud: 'cliniques', detail: null } };
+export const BLOC_HOSPITALIER = 'agg_es_pub';
+
 export const LIBELLES_TYPE = {
   regime: 'Régime d’assurance maladie obligatoire',
   caisse: 'Caisse ou opérateur',
@@ -95,6 +109,14 @@ function blocHopital(donnees, annee) {
   return { ids, valeur: arrondi(somme(montants, m => m.valeur)), provenance: combiner(...montants.map(m => ({ statut: m.statut, controle: m.controle }))) };
 }
 
+// Montant principal de l'organisme dans son champ : somme des clés `principal` de sa première
+// mesure de l'année, ou null (non publié pour cette année).
+export function montantPrincipal(organisme, mesures) {
+  const m = mesures[0];
+  if (!m || !m.valeurs || !(organisme.principal || []).every(k => k in m.valeurs)) return null;
+  return { valeur: arrondi(somme(organisme.principal, k => m.valeurs[k])), unite: m.unite, statut: m.statut, controle: m.date_controle || null, source: m.source, objet: m.objet };
+}
+
 function ligne(donnees, organisme, noeud, annee, detail, nm, bloc) {
   const { consommation: C } = donnees;
   const mesures = mesuresAnnee(organisme, annee);
@@ -108,7 +130,7 @@ function ligne(donnees, organisme, noeud, annee, detail, nm, bloc) {
       // les offreurs qui partagent la catégorie, selon leurs poids
       base = bloc.valeur; provBase = bloc.provenance;
       const poids = organisme.noeuds.map(n => poidsOffreur(C, n));
-      fraction = poids.every(w => w !== null) ? poidsOffreur(C, noeud) / somme(poids) : 1 / organisme.noeuds.length;
+      fraction = noeud === BLOC_HOSPITALIER ? 1 : poids.every(w => w !== null) ? poidsOffreur(C, noeud) / somme(poids) : 1 / organisme.noeuds.length;
     }
     const provs = [provBase, provenance(part)];
     if (!memeChamp || part.reportee) provs.push(HYPOTHESE);
@@ -125,7 +147,8 @@ function ligne(donnees, organisme, noeud, annee, detail, nm, bloc) {
   const prov = provs.length ? combiner(...provs) : { statut: null, controle: null };
   const sources = [...new Set([...mesures.map(m => m.source), part && part.source, ...(nm ? nm.sources : [])].filter(Boolean))];
   return {
-    id: organisme.id, libelle: organisme.libelle, court: organisme.court, type: organisme.type, champ: organisme.champ,
+    id: organisme.id, libelle: organisme.libelle, court: organisme.court, type: organisme.type, champ: organisme.champ, champCourt: organisme.champ_court,
+    montantChamp: montantPrincipal(organisme, mesures),
     ...(organisme.note ? { note: organisme.note } : {}),
     mesures, part: part ? { valeur: part.valeur, statut: part.statut, annee: part.anneePart, reportee: part.reportee, source: part.source, reference: part.reference, methode: part.methode } : null,
     montantRapporte: rapporte,
@@ -157,14 +180,17 @@ function ecartsDe(ensemble, annee) {
 // Un groupe par financeur détaillé rattaché (« secu » : amo, etat) ; un seul groupe pour les autres nœuds.
 export function decomposerNoeud(donnees, noeud, annee) {
   const O = donnees.organismes;
-  const organismes = O.organismes.filter(o => o.noeuds.includes(noeud));
   const bloc = blocHopital(donnees, annee);
+  const regroupement = noeud === BLOC_HOSPITALIER;
+  const organismes = O.organismes.filter(o => regroupement ? bloc && o.noeuds.some(n => bloc.ids.includes(n)) : o.noeuds.includes(noeud));
   const details = [...new Set(organismes.map(o => o.noeud_detail || null))];
   const groupes = details.map(detail => {
-    const nm = montantNoeud(donnees, noeud, annee, detail);
+    const nm = regroupement
+      ? bloc && { valeur: bloc.valeur, unite: 'Md€', statut: bloc.provenance.statut, controle: bloc.provenance.controle, sources: ['drees_cns'], reference: 'Somme du financement des cinq offreurs hospitaliers publics (poste p11000 de la CSBM).', cles: bloc.ids }
+      : montantNoeud(donnees, noeud, annee, detail);
     const lignes = organismes.filter(o => (o.noeud_detail || null) === detail).map(o => ligne(donnees, o, noeud, annee, detail, nm, bloc))
       .sort((a, b) => (b.montantRapporte ? b.montantRapporte.valeur : -1) - (a.montantRapporte ? a.montantRapporte.valeur : -1));
-    const ensemble = O.ensembles.find(e => e.noeuds.includes(noeud) && (!e.noeud_detail || e.noeud_detail === detail)) || null;
+    const ensemble = (regroupement ? O.ensembles.find(e => e.id === 'hopitaux_publics') : O.ensembles.find(e => e.noeuds.includes(noeud) && (!e.noeud_detail || e.noeud_detail === detail))) || null;
     const entrants = lignes.filter(l => l.inclusDansSomme);
     const sommeRapportee = entrants.length ? arrondi(somme(entrants, l => l.montantRapporte.valeur)) : null;
     return {
@@ -178,6 +204,18 @@ export function decomposerNoeud(donnees, noeud, annee) {
   return { noeud, annee, groupes };
 }
 
+// Décomposition d'un nœud du diagramme, par son identifiant dans le graphe : « amo » et « etat »
+// ne donnent que le groupe correspondant du financeur « secu » ; « agg_es_pub » regroupe les
+// cinq offreurs hospitaliers publics. Renvoie null si aucun organisme ne s'y rattache.
+export function decomposerEntite(donnees, id, annee) {
+  if (!donnees || !donnees.organismes) return null;
+  const alias = ALIAS_NOEUDS[id];
+  const d = decomposerNoeud(donnees, alias ? alias.noeud : id, annee);
+  if (alias) d.groupes = d.groupes.filter(g => g.detail === alias.detail);
+  d.groupes = d.groupes.filter(g => g.lignes.length);
+  return d.groupes.length ? d : null;
+}
+
 // Nœuds auxquels se rattachent des organismes : [{ noeud, organismes: n }].
 export function noeudsAvecOrganismes(donnees) {
   const n = {};
@@ -185,8 +223,11 @@ export function noeudsAvecOrganismes(donnees) {
   return Object.entries(n).map(([noeud, nombre]) => ({ noeud, organismes: nombre }));
 }
 
+// Années couvertes : celles des agrégats officiels.
+export const anneesDeLaLecture = donnees => Object.keys(donnees.agregats.annees).map(Number).sort();
+
 // Fiche d'un organisme : ses lignes pour chaque année, rapportées à chacun de ses nœuds.
-export function ficheOrganisme(donnees, id, annees = donnees.organismes.annees) {
+export function ficheOrganisme(donnees, id, annees = anneesDeLaLecture(donnees)) {
   const organisme = donnees.organismes.organismes.find(o => o.id === id);
   if (!organisme) return null;
   return {

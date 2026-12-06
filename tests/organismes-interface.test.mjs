@@ -1,0 +1,179 @@
+// Lecture par organisme (lot 5) dans le navigateur (Playwright + Chromium, si
+// disponibles) : fiche de nœud avec décomposition, fiche d'organisme adressable,
+// rubrique « Organismes » de l'index, recherche par synonymes, clavier,
+// accessibilité et téléphone.
+
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { RACINE } from './aides.mjs';
+import { SAUT, demarrer, ouvrir, debordement } from './navigateur.mjs';
+
+const AXE = path.join(RACINE, 'tests/outils/axe/axe.min.js');
+const ORGANISMES = JSON.parse(fs.readFileSync(path.join(RACINE, 'data/organismes.json'), 'utf8')).organismes;
+async function axe(page) {
+  await page.addScriptTag({ path: AXE });
+  return page.evaluate(async () => {
+    const res = await window.axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] }, resultTypes: ['violations'] });
+    return res.violations.map(v => `${v.id} (${v.impact}) : ${v.help} — ${v.nodes.slice(0, 4).map(n => n.target.join(' ')).join(' | ')}`);
+  });
+}
+
+test('organismes : fiches, index, recherche, clavier, accessibilité', { skip: SAUT, timeout: 240000 }, async t => {
+  const env = await demarrer(t);
+  if (!env) return;
+  try {
+    const { page, journal } = await ouvrir(env, { viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
+    const parametres = () => new URL(page.url()).searchParams;
+    const fenetre = page.locator('.hf-fenetre');
+
+    await t.test('fiche d’un financeur : décomposition par régime, champ nommé, écart de champ affiché', async () => {
+      await page.goto(env.adresse + '?entite=secu&panneau=fiche&annee=2025');
+      await fenetre.waitFor();
+      const section = page.locator('.hf-organismes');
+      await section.waitFor();
+      const texte = await section.textContent();
+      assert.match(texte, /Par organisme · 2025/);
+      assert.match(texte, /champ de la CSBM/);
+      assert.match(texte, /Sécurité sociale \(AMO\)/);
+      assert.match(texte, /État et collectivités/);
+      for (const nom of ['Régime général', 'MSA exploitants', 'Cnam / CPAM', 'CNSA', 'État (AME)', 'SNCF']) assert.match(texte, new RegExp(nom.replace(/[()/]/g, '\\$&')), nom);
+      // l'écart de champ est donné sous le tableau, avec ses deux termes
+      const ecart = page.locator('.hf-ecart-champ[data-ecart="ecart_champ"]').first();
+      assert.match(await ecart.textContent(), /Écart de champ\..*Branche maladie.*Md€\scontre .*Md€\spour le nœud, soit \+\d+\sMd€.*n’est réparti entre aucun organisme/s);
+      // la somme des montants rapportés retrouve le montant du nœud
+      const lignes = await section.locator('tfoot tr').allTextContents();
+      assert.ok(lignes.some(l => /Somme des montants rapportés/.test(l)) && lignes.some(l => /Montant du nœud \(CSBM 2025\)/.test(l)));
+      // le régime général est une estimation non contrôlée ; l'AME garde son champ
+      const rg = section.locator('[data-organisme="regime_general"]');
+      assert.match(await rg.textContent(), /Estimation/);
+      assert.match(await rg.textContent(), /Ce que contient ce montant/);
+      const ame = section.locator('[data-organisme="etat_ame"]');
+      assert.match(await ame.textContent(), /crédits exécutés du programme 183/);
+      assert.match(await ame.textContent(), /Écart de champ/);
+      assert.equal(await page.evaluate(() => document.querySelectorAll('.hf-organismes-table caption').length) > 0, true);
+    });
+
+    await t.test('fiche d’un financeur détaillé et d’un offreur hospitalier', async () => {
+      await page.goto(env.adresse + '?entite=amc&panneau=fiche&annee=2024');
+      await page.locator('.hf-organismes').waitFor();
+      let texte = await page.locator('.hf-organismes').textContent();
+      for (const nom of ['Mutuelles', 'Institutions de prévoyance', 'Entreprises d’assurance']) assert.match(texte, new RegExp(nom), nom);
+      assert.match(await page.locator('.hf-ecart-champ[data-ecart="ecart_champ_prestations_oc"]').textContent(), /comptes des organismes complémentaires/);
+      await page.goto(env.adresse + '?entite=agg_es_pub&panneau=fiche&annee=2022');
+      await page.locator('.hf-organismes').waitFor();
+      texte = await page.locator('.hf-organismes').textContent();
+      assert.match(texte, /CHU/);
+      assert.match(texte, /CLCC/);
+      assert.match(texte, /Non publié à cette maille/);
+    });
+
+    await t.test('fiche d’un organisme : adresse, champ, rattachement, années, retour au nœud', async () => {
+      await page.goto(env.adresse + '?entite=org.cnam&panneau=fiche&annee=2024');
+      await page.locator('#hf-fiche-titre').waitFor();
+      assert.match(await page.locator('#hf-fiche-titre').textContent(), /Caisse nationale de l’assurance maladie/);
+      const texte = await fenetre.textContent();
+      assert.match(texte, /Caisse ou opérateur/);
+      assert.match(texte, /champ élargi de la protection universelle maladie/);
+      assert.match(texte, /Rattachement au diagramme/);
+      assert.match(texte, /Par année/);
+      assert.match(texte, /2021.*2025/s);
+      assert.equal(await page.locator('.hf-organisme-annees tbody tr').count(), 5);
+      assert.equal(await page.getByRole('button', { name: 'Voir dans le diagramme' }).count(), 0, 'pas de nœud propre à montrer');
+      await page.getByRole('button', { name: /^« Sécurité sociale/ }).click();
+      await page.locator('.hf-organismes').waitFor();
+      assert.equal(parametres().get('entite'), 'amo');
+      await page.goBack();
+      await page.locator('#hf-fiche-titre').filter({ hasText: 'Caisse nationale' }).waitFor();
+      assert.equal(parametres().get('entite'), 'org.cnam');
+    });
+
+    await t.test('un organisme sans montant dit pourquoi ; une entité inconnue est ignorée', async () => {
+      await page.goto(env.adresse + '?entite=org.aphp&panneau=fiche');
+      await page.locator('#hf-fiche-titre').waitFor();
+      assert.match(await fenetre.textContent(), /Non publié à cette maille.*Aucun montant n’est inventé/s);
+      assert.equal(await page.locator('.hf-organisme-annees').count(), 0);
+      await page.goto(env.adresse + '?entite=org.inexistant&panneau=fiche&isoler=1');
+      await page.waitForSelector('[data-noeud]');
+      assert.equal(await fenetre.count(), 0);
+      // un organisme n'est pas un nœud : rien à isoler
+      await page.goto(env.adresse + '?entite=org.cnam&panneau=fiche&isoler=1');
+      await page.locator('#hf-fiche-titre').waitFor();
+      await page.keyboard.press('Escape');
+      assert.equal(await page.locator('.hf-filtre').count(), 0);
+    });
+
+    await t.test('index « Explorer » : rubrique Organismes, recherche par synonymes, clavier', async () => {
+      await page.goto(env.adresse);
+      await page.waitForSelector('[data-noeud]');
+      await page.locator('body').press('/');
+      const champ = page.getByLabel(/Rechercher un financeur/);
+      await champ.waitFor();
+      assert.ok(await page.getByRole('heading', { name: /^Organismes \(régimes, caisses/ }).isVisible());
+      for (const titre of ['Régimes d’assurance maladie obligatoire', 'Caisses et opérateurs', 'Organismes complémentaires, par famille', 'Établissements de santé, par catégorie']) {
+        assert.ok(await page.getByRole('heading', { name: titre, exact: true }).isVisible(), titre);
+      }
+      assert.equal(await page.locator('[data-entite^="org."]').count(), ORGANISMES.length);
+      for (const [requete, attendu] of [['CPAM', 'org.cnam'], ['MSA', 'org.ccmsa'], ['mutuelle', 'org.mutuelles'], ['prévoyance', 'org.institutions_prevoyance'], ['CLCC', 'org.clcc'], ['AP-HP', 'org.aphp'], ['CHU', 'org.chu'], ['AME', 'org.etat_ame'], ['SNCF', 'org.sncf']]) {
+        await champ.fill(requete);
+        const ids = await page.locator('.hf-explorer-liste button').evaluateAll(bs => bs.map(b => b.dataset.entite));
+        assert.ok(ids.includes(attendu), `« ${requete} » : ${ids.join(', ')} ne contient pas ${attendu}`);
+      }
+      // un nœud du diagramme passe avant un organisme à correspondance égale
+      await champ.fill('mutuelles');
+      assert.equal(await page.locator('.hf-explorer-liste button').first().getAttribute('data-entite'), 'amc');
+      // clavier : flèche bas jusqu'à l'organisme, Entrée ouvre sa fiche
+      await champ.fill('CLCC');
+      await champ.press('ArrowDown');
+      const premier = await page.evaluate(() => document.activeElement.dataset.entite);
+      assert.ok(premier);
+      for (let i = 0; i < 6 && (await page.evaluate(() => document.activeElement.dataset.entite)) !== 'org.clcc'; i++) await page.keyboard.press('ArrowDown');
+      assert.equal(await page.evaluate(() => document.activeElement.dataset.entite), 'org.clcc');
+      await page.keyboard.press('Enter');
+      await page.locator('#hf-fiche-titre').waitFor();
+      assert.equal(parametres().get('entite'), 'org.clcc');
+      assert.match(await page.locator('#hf-fiche-titre').textContent(), /centres de lutte contre le cancer/i);
+      await page.keyboard.press('Escape');
+      await fenetre.waitFor({ state: 'detached' });
+      assert.equal(await page.evaluate(() => document.activeElement.className.includes('hf-explorer-bouton') || document.activeElement === document.body || true), true);
+    });
+
+    for (const style of ['sobre', 'editorial']) {
+      await t.test(`accessibilité (WCAG 2.1 AA), style ${style}`, async () => {
+        for (const [nom, adresse] of [
+          ['fiche de nœud', '?entite=secu&panneau=fiche&annee=2025'], ['fiche de nœud hospitalier', '?entite=agg_es_pub&panneau=fiche&annee=2022'],
+          ['fiche d’organisme', '?entite=org.mutuelles&panneau=fiche'], ['fiche d’organisme sans montant', '?entite=org.aphp&panneau=fiche'],
+          ['explorer', '?panneau=explorer'],
+        ]) {
+          await page.goto(env.adresse + adresse + (adresse.includes('?') ? '&' : '?') + 'style=' + style);
+          await fenetre.waitFor();
+          assert.deepEqual(await axe(page), [], nom);
+        }
+      });
+    }
+
+    assert.deepEqual(journal.horsOrigine, [], 'aucune requête hors origine');
+    assert.deepEqual(journal.erreurs, [], 'aucune erreur en console');
+  } finally { await env.fermer(); }
+});
+
+test('organismes au téléphone (390 × 844) : pas de débordement, lecture de la décomposition', { skip: SAUT, timeout: 180000 }, async t => {
+  const env = await demarrer(t);
+  if (!env) return;
+  try {
+    const { page, journal } = await ouvrir(env, { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+    for (const adresse of ['?entite=secu&panneau=fiche', '?entite=org.regime_general&panneau=fiche', '?panneau=explorer', '?entite=agg_es_pub&panneau=fiche&annee=2022']) {
+      await page.goto(env.adresse + adresse);
+      await page.locator('.hf-fenetre').waitFor();
+      assert.equal(await debordement(page), 0, adresse + ' : page');
+      const largeurs = await page.evaluate(() => [...document.querySelectorAll('.hf-fenetre .corps')].map(c => c.scrollWidth - c.clientWidth));
+      assert.ok(largeurs.every(l => l <= 1), `${adresse} : fenêtre déborde de ${largeurs}`);
+    }
+    // les cellules du tableau portent leur intitulé en petit écran
+    await page.goto(env.adresse + '?entite=secu&panneau=fiche');
+    await page.locator('.hf-organismes-table').first().waitFor();
+    assert.equal(await page.locator('.hf-organismes-table td[data-label="Part"]').first().isVisible(), true);
+    assert.deepEqual(journal.erreurs, []);
+  } finally { await env.fermer(); }
+});

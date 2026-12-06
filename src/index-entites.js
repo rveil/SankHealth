@@ -11,6 +11,7 @@
 // Module sans dépendance au navigateur.
 
 import { PREFIXE_PERIMETRE } from './perspective.js';
+import { idEntiteOrganisme, mesuresAnnee } from './organismes.js';
 
 export const TYPES = [
   { id: 'perimetres', libelle: 'Périmètres' },
@@ -19,6 +20,15 @@ export const TYPES = [
   { id: 'professions', libelle: 'Professions' },
   { id: 'intermediaires', libelle: 'Intermédiaires' },
   { id: 'destinations', libelle: 'Destinations (emploi des ressources)' },
+  { id: 'organismes', libelle: 'Organismes (régimes, caisses, complémentaires, établissements)' },
+];
+
+// Sous-rubriques de la rubrique « Organismes » (type de l'organisme).
+export const SOUS_TYPES_ORGANISMES = [
+  { id: 'regime', libelle: 'Régimes d’assurance maladie obligatoire' },
+  { id: 'caisse', libelle: 'Caisses et opérateurs' },
+  { id: 'famille_complementaires', libelle: 'Organismes complémentaires, par famille' },
+  { id: 'categorie_etablissements', libelle: 'Établissements de santé, par catégorie' },
 ];
 
 export function normaliser(s) {
@@ -110,6 +120,19 @@ export function indexDesEntites(modele, donnees, annee) {
       if (m) ajouter('destinations', x.id, x.label, m.value, 'csbm', {}, 1);
     }
   }
+  // Organismes (lot 5) : montant dans le champ propre de l'organisme, sans part du périmètre
+  if (donnees.organismes) for (const o of donnees.organismes.organismes) {
+    const id = idEntiteOrganisme(o.id);
+    const mesure = mesuresAnnee(o, annee)[0];
+    const valeurs = mesure && (mesure.valeurs || {});
+    const montant = valeurs && o.principal.every(k => k in valeurs) ? o.principal.reduce((s, k) => s + valeurs[k], 0) : null;
+    entrees.push({
+      type: 'organismes', sousType: o.type, id, libelle: o.libelle, montant, part: null, perimetre: 'csbm', niveau: 0,
+      etat: { year: annee, perimetre: 'csbm', entite: id, panneau: 'fiche', isoler: false },
+      termes: [o.libelle, o.court, ...(synonymes[id] || [])].map(normaliser),
+      champCourt: o.champ_court,
+    });
+  }
   // Synonymes d'un offreur seul dans son regroupement : portés par le regroupement.
   const presents = new Set(entrees.map(e => e.id));
   for (const [id, termes] of Object.entries(synonymes)) {
@@ -150,10 +173,12 @@ export function rechercher(index, requete, limite = 12) {
       let s = 1;
       if (t === q) s = i === 0 ? 5 : 4;
       else if (t.startsWith(q)) s = i === 0 ? 3 : 2;
+      // un organisme ne passe pas devant un nœud du diagramme à correspondance égale
+      if (e.type === 'organismes') s -= 1.5;
       score = Math.max(score, s);
     });
     if (score >= 0) res.push({ e, score });
   }
-  res.sort((a, b) => b.score - a.score || (a.e.niveau - b.e.niveau) || b.e.montant - a.e.montant);
+  res.sort((a, b) => b.score - a.score || (a.e.niveau - b.e.niveau) || (b.e.montant || 0) - (a.e.montant || 0));
   return res.slice(0, limite).map(r => r.e);
 }

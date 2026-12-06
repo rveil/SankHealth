@@ -639,6 +639,22 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
     cnam: ['compte_cnam_maladie'], ccmsa: ['charges_regimes_agricoles'], cnsa: ['depenses_branche_autonomie'], etat_ame: ['depenses_ame_executees'],
     cliniques: ['csbm_soins_hospitaliers_prives'], famille_complementaires: ['csbm_prestations', 'csbm_prestations_par_poste'],
   };
+  // Libellé court du champ de la mesure principale, et clé(s) de cette mesure (somme) pour l'index.
+  const CHAMPS_COURTS = {
+    regime_general: ['reste des charges de la Cnam (par soustraction)', ['total']],
+    cnracl: ['invalidité spécifique (branche maladie)', ['total']], fonctionnaires_etat: ['invalidité spécifique (branche maladie)', ['total']],
+    cnieg: ['invalidité spécifique (branche maladie)', ['total']], fspoeie: ['invalidité spécifique (branche maladie)', ['total']],
+    cnam: ['compte de la Cnam-Maladie (champ PUMa)', ['charges_nettes']], ccmsa: ['régimes agricoles (PUMa + spécifique)', ['total']],
+    cnsa: ['dépenses de la branche autonomie', ['depenses_branche_autonomie']], etat_ame: ['crédits exécutés du programme 183', ['total_ame']],
+    cliniques: ['soins hospitaliers privés de la CSBM', ['amo', 'etat', 'amc', 'menages']],
+  };
+  for (const o of organismes) {
+    const [court, principal] = CHAMPS_COURTS[o.id]
+      || (o.type === 'regime' ? ['charges de la branche maladie (PUMa + spécifique)', ['total']]
+        : o.type === 'famille_complementaires' ? ['prestations dans la CSBM', ['csbm']]
+          : ['produits d’assurance maladie (ATIH, titre 1)', ['produits_assurance_maladie']]);
+    o.champ_court = court; o.principal = principal;
+  }
   for (const o of organismes) {
     const noms = OBJETS[o.id] || OBJETS[o.type] || [];
     o.mesures = o.mesures.map((m, i) => ({ objet: noms[i] || noms[0], ...m }));
@@ -647,7 +663,6 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
 
   return {
     description: "Lecture par organisme (lot 5). Montants des régimes d'assurance maladie obligatoire, des caisses, des familles d'organismes complémentaires et des catégories d'établissements, chacun dans son champ d'origine nommé. Aucun de ces montants n'est la part « Sécurité sociale » ou « organismes complémentaires » de la CSBM : pour se rattacher à un nœud du diagramme, on en tire une part (clé de répartition, statut « calcule ») et l'écart de champ entre le total de la source et le montant du nœud est donné, jamais absorbé (champs ecart_champ). Fichier produit par outils/importer-organismes.mjs ; schéma décrit dans docs/architecture.md § 3.1 et § 3.4.",
-    annees: ANNEES,
     organismes,
     ensembles: [regimesMaladie, complementaires, hopitaux],
     lacunes: [

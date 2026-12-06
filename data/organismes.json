@@ -1,6 +1,5 @@
 {
   "description": "Lecture par organisme (lot 5). Montants des régimes d'assurance maladie obligatoire, des caisses, des familles d'organismes complémentaires et des catégories d'établissements, chacun dans son champ d'origine nommé. Aucun de ces montants n'est la part « Sécurité sociale » ou « organismes complémentaires » de la CSBM : pour se rattacher à un nœud du diagramme, on en tire une part (clé de répartition, statut « calcule ») et l'écart de champ entre le total de la source et le montant du nœud est donné, jamais absorbé (champs ecart_champ). Fichier produit par outils/importer-organismes.mjs ; schéma décrit dans docs/architecture.md § 3.1 et § 3.4.",
-  "annees": [2021, 2022, 2023, 2024, 2025],
   "organismes": [
     {
       "id": "regime_general",
@@ -120,7 +119,9 @@
           "date_controle": "2026-12-06",
           "methode": "Charges du régime ÷ base de répartition de l’année (charges nettes de la CNAM-Maladie + charges spécifiques des autres régimes + invalidité spécifique classée en branche maladie) ; les parts de tous les régimes totalisent 100 %."
         }
-      ]
+      ],
+      "champ_court": "reste des charges de la Cnam (par soustraction)",
+      "principal": ["total"]
     },
     {
       "id": "msa_exploitants",
@@ -234,7 +235,9 @@
           "date_controle": "2026-12-06",
           "methode": "Charges du régime (PUMa + spécifique, somme des deux colonnes publiées) ÷ base de répartition de l’année ; les parts de tous les régimes totalisent 100 %."
         }
-      ]
+      ],
+      "champ_court": "charges de la branche maladie (PUMa + spécifique)",
+      "principal": ["total"]
     },
     {
       "id": "msa_salaries",
@@ -348,7 +351,9 @@
           "date_controle": "2026-12-06",
           "methode": "Charges du régime (PUMa + spécifique, somme des deux colonnes publiées) ÷ base de répartition de l’année ; les parts de tous les régimes totalisent 100 %."
         }
-      ]
+      ],
+      "champ_court": "charges de la branche maladie (PUMa + spécifique)",
+      "principal": ["total"]
     },
     {
       "id": "sncf",
@@ -461,7 +466,9 @@
           "date_controle": "2026-12-06",
           "methode": "Charges du régime (PUMa + spécifique, somme des deux colonnes publiées) ÷ base de répartition de l’année ; les parts de tous les régimes totalisent 100 %."
         }
-      ]
+      ],
+      "champ_court": "charges de la branche maladie (PUMa + spécifique)",
+      "principal": ["total"]
     },
     {
       "id": "mines",
@@ -574,7 +581,9 @@
           "date_controle": "2026-12-06",
           "methode": "Charges du régime (PUMa + spécifique, somme des deux colonnes publiées) ÷ base de répartition de l’année ; les parts de tous les régimes totalisent 100 %."
         }
-      ]
+      ],
+      "champ_court": "charges de la branche maladie (PUMa + spécifique)",
+      "principal": ["total"]
     },
     {
       "id": "cnmss",
@@ -687,7 +696,9 @@
           "date_controle": "2026-12-06",
           "methode": "Charges du régime (PUMa + spécifique, somme des deux colonnes publiées) ÷ base de répartition de l’année ; les parts de tous les régimes totalisent 100 %."
         }
-      ]
+      ],
+      "champ_court": "charges de la branche maladie (PUMa + spécifique)",
+      "principal": ["total"]
     },
     {
       "id": "crpcen",
@@ -800,7 +811,9 @@
           "date_controle": "2026-12-06",
           "methode": "Charges du régime (PUMa + spécifique, somme des deux colonnes publiées) ÷ base de répartition de l’année ; les parts de tous les régimes totalisent 100 %."
         }
-      ]
+      ],
+      "champ_court": "charges de la branche maladie (PUMa + spécifique)",
+      "principal": ["total"]
     },
     {
       "id": "enim",
@@ -913,7 +926,9 @@
           "date_controle": "2026-12-06",
           "methode": "Charges du régime (PUMa + spécifique, somme des deux colonnes publiées) ÷ base de répartition de l’année ; les parts de tous les régimes totalisent 100 %."
         }
-      ]
+      ],
+      "champ_court": "charges de la branche maladie (PUMa + spécifique)",
+      "principal": ["total"]
     },
     {
       "id": "ratp",
@@ -1026,7 +1041,9 @@
           "date_controle": "2026-12-06",
           "methode": "Charges du régime (PUMa + spécifique, somme des deux colonnes publiées) ÷ base de répartition de l’année ; les parts de tous les régimes totalisent 100 %."
         }
-      ]
+      ],
+      "champ_court": "charges de la branche maladie (PUMa + spécifique)",
+      "principal": ["total"]
     },
     {
       "id": "cavimac",
@@ -1139,7 +1156,9 @@
           "date_controle": "2026-12-06",
           "methode": "Charges du régime (PUMa + spécifique, somme des deux colonnes publiées) ÷ base de répartition de l’année ; les parts de tous les régimes totalisent 100 %."
         }
-      ]
+      ],
+      "champ_court": "charges de la branche maladie (PUMa + spécifique)",
+      "principal": ["total"]
     },
     {
       "id": "assemblee_nationale",
@@ -1252,7 +1271,9 @@
           "date_controle": "2026-12-06",
           "methode": "Charges du régime (PUMa + spécifique, somme des deux colonnes publiées) ÷ base de répartition de l’année ; les parts de tous les régimes totalisent 100 %."
         }
-      ]
+      ],
+      "champ_court": "charges de la branche maladie (PUMa + spécifique)",
+      "principal": ["total"]
     },
     {
       "id": "senat",
@@ -1365,7 +1386,9 @@
           "date_controle": "2026-12-06",
           "methode": "Charges du régime (PUMa + spécifique, somme des deux colonnes publiées) ÷ base de répartition de l’année ; les parts de tous les régimes totalisent 100 %."
         }
-      ]
+      ],
+      "champ_court": "charges de la branche maladie (PUMa + spécifique)",
+      "principal": ["total"]
     },
     {
       "id": "cnracl",
@@ -1478,7 +1501,9 @@
           "date_controle": "2026-12-06",
           "methode": "Charges d’invalidité spécifique du régime ÷ base de répartition de l’année ; les parts de tous les régimes totalisent 100 %."
         }
-      ]
+      ],
+      "champ_court": "invalidité spécifique (branche maladie)",
+      "principal": ["total"]
     },
     {
       "id": "fonctionnaires_etat",
@@ -1591,7 +1616,9 @@
           "date_controle": "2026-12-06",
           "methode": "Charges d’invalidité spécifique du régime ÷ base de répartition de l’année ; les parts de tous les régimes totalisent 100 %."
         }
-      ]
+      ],
+      "champ_court": "invalidité spécifique (branche maladie)",
+      "principal": ["total"]
     },
     {
       "id": "cnieg",
@@ -1704,7 +1731,9 @@
           "date_controle": "2026-12-06",
           "methode": "Charges d’invalidité spécifique du régime ÷ base de répartition de l’année ; les parts de tous les régimes totalisent 100 %."
         }
-      ]
+      ],
+      "champ_court": "invalidité spécifique (branche maladie)",
+      "principal": ["total"]
     },
     {
       "id": "fspoeie",
@@ -1817,7 +1846,9 @@
           "date_controle": "2026-12-06",
           "methode": "Charges d’invalidité spécifique du régime ÷ base de répartition de l’année ; les parts de tous les régimes totalisent 100 %."
         }
-      ]
+      ],
+      "champ_court": "invalidité spécifique (branche maladie)",
+      "principal": ["total"]
     },
     {
       "id": "cnam",
@@ -1890,7 +1921,9 @@
           "reference": "CCSS, rapport de octobre 2026, tableau 2 « Charges et produits nets de la CNAM-Maladie », colonne 2025, p. 173 du PDF ; lignes « Charges nettes », « Prestations sociales nettes » et « Charges de gestion courante ».",
           "date_controle": "2026-12-06"
         }
-      ]
+      ],
+      "champ_court": "compte de la Cnam-Maladie (champ PUMa)",
+      "principal": ["charges_nettes"]
     },
     {
       "id": "ccmsa",
@@ -2009,7 +2042,9 @@
           "date_controle": "2026-12-06",
           "methode": "Somme des parts des deux régimes agricoles."
         }
-      ]
+      ],
+      "champ_court": "régimes agricoles (PUMa + spécifique)",
+      "principal": ["total"]
     },
     {
       "id": "cnsa",
@@ -2071,7 +2106,9 @@
           "reference": "CCSS, rapport de octobre 2026, « Synthèse », tableau 16 « Charges nettes, produits nets et soldes des régimes de base, par branche », rubrique « Autonomie », ligne « Dépenses », colonne 2025, p. 42 du PDF.",
           "date_controle": "2026-12-06"
         }
-      ]
+      ],
+      "champ_court": "dépenses de la branche autonomie",
+      "principal": ["depenses_branche_autonomie"]
     },
     {
       "id": "etat_ame",
@@ -2115,7 +2152,9 @@
         "reference": "Cour des comptes, note d’exécution budgétaire 2025 de la mission « Santé », tableau n° 11, p. 37 du PDF. Nœud : data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p00000, financeurs f120 ; années 2021 à 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
         "date_controle": "2026-12-06",
         "methode": "Total AME exécuté (programme 183) moins financement de la CSBM par les administrations publiques centrales et locales (DREES, f120). Champs différents : l’AME comprend des dépenses hors CSBM (FIVA, autres dispositifs) et la CSBM de l’État comprend d’autres dépenses que l’AME ; l’écart n’est pas rapproché."
-      }
+      },
+      "champ_court": "crédits exécutés du programme 183",
+      "principal": ["total_ame"]
     },
     {
       "id": "mutuelles",
@@ -2316,7 +2355,9 @@
         "reference": "DREES, jeu « organismes_complementaires_comptes_detailles » (rapport annuel sur la situation financière des organismes complémentaires, mis à jour le 16 décembre 2025), organismes : Mutuelles ; contrats : Ensemble ; codes de poste 2.1 ; années 2021 à 2024. Extrait conservé dans sources/drees-oc/. Comparé à data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p00000, financeurs f210 ; années 2021 à 2024. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
         "date_controle": "2026-12-06",
         "methode": "Prestations des comptes des organismes complémentaires (rapport de la DREES : toutes garanties santé, y compris prestations hors CSBM comme les chambres particulières, les forfaits, la prévention non remboursable, et celles d’organismes hors champ des comptes de la santé) moins prestations de la famille dans la CSBM (comptes de la santé, f210 à f230). Champs différents, écart affiché et non rapproché."
-      }
+      },
+      "champ_court": "prestations dans la CSBM",
+      "principal": ["csbm"]
     },
     {
       "id": "institutions_prevoyance",
@@ -2517,7 +2558,9 @@
         "reference": "DREES, jeu « organismes_complementaires_comptes_detailles » (rapport annuel sur la situation financière des organismes complémentaires, mis à jour le 16 décembre 2025), organismes : Institutions de prévoyance ; contrats : Ensemble ; codes de poste 2.1 ; années 2021 à 2024. Extrait conservé dans sources/drees-oc/. Comparé à data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p00000, financeurs f220 ; années 2021 à 2024. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
         "date_controle": "2026-12-06",
         "methode": "Prestations des comptes des organismes complémentaires (rapport de la DREES : toutes garanties santé, y compris prestations hors CSBM comme les chambres particulières, les forfaits, la prévention non remboursable, et celles d’organismes hors champ des comptes de la santé) moins prestations de la famille dans la CSBM (comptes de la santé, f210 à f230). Champs différents, écart affiché et non rapproché."
-      }
+      },
+      "champ_court": "prestations dans la CSBM",
+      "principal": ["csbm"]
     },
     {
       "id": "entreprises_assurance",
@@ -2718,7 +2761,9 @@
         "reference": "DREES, jeu « organismes_complementaires_comptes_detailles » (rapport annuel sur la situation financière des organismes complémentaires, mis à jour le 16 décembre 2025), organismes : Entreprises d'assurance ; contrats : Ensemble ; codes de poste 2.1 ; années 2021 à 2024. Extrait conservé dans sources/drees-oc/. Comparé à data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p00000, financeurs f230 ; années 2021 à 2024. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
         "date_controle": "2026-12-06",
         "methode": "Prestations des comptes des organismes complémentaires (rapport de la DREES : toutes garanties santé, y compris prestations hors CSBM comme les chambres particulières, les forfaits, la prévention non remboursable, et celles d’organismes hors champ des comptes de la santé) moins prestations de la famille dans la CSBM (comptes de la santé, f210 à f230). Champs différents, écart affiché et non rapproché."
-      }
+      },
+      "champ_court": "prestations dans la CSBM",
+      "principal": ["csbm"]
     },
     {
       "id": "chu",
@@ -2810,7 +2855,9 @@
           "date_controle": "2026-12-06",
           "methode": "Produits assurance maladie de la catégorie ÷ somme des produits assurance maladie des sept catégories (hôpitaux publics et établissements privés à but non lucratif). Les parts totalisent 100 % ; la somme des lignes détaillées diffère du total publié de moins de 0,01 %."
         }
-      ]
+      ],
+      "champ_court": "produits d’assurance maladie (ATIH, titre 1)",
+      "principal": ["produits_assurance_maladie"]
     },
     {
       "id": "ch_moins_20",
@@ -2902,7 +2949,9 @@
           "date_controle": "2026-12-06",
           "methode": "Produits assurance maladie de la catégorie ÷ somme des produits assurance maladie des sept catégories (hôpitaux publics et établissements privés à but non lucratif). Les parts totalisent 100 % ; la somme des lignes détaillées diffère du total publié de moins de 0,01 %."
         }
-      ]
+      ],
+      "champ_court": "produits d’assurance maladie (ATIH, titre 1)",
+      "principal": ["produits_assurance_maladie"]
     },
     {
       "id": "ch_20_70",
@@ -2994,7 +3043,9 @@
           "date_controle": "2026-12-06",
           "methode": "Produits assurance maladie de la catégorie ÷ somme des produits assurance maladie des sept catégories (hôpitaux publics et établissements privés à but non lucratif). Les parts totalisent 100 % ; la somme des lignes détaillées diffère du total publié de moins de 0,01 %."
         }
-      ]
+      ],
+      "champ_court": "produits d’assurance maladie (ATIH, titre 1)",
+      "principal": ["produits_assurance_maladie"]
     },
     {
       "id": "ch_70_150",
@@ -3086,7 +3137,9 @@
           "date_controle": "2026-12-06",
           "methode": "Produits assurance maladie de la catégorie ÷ somme des produits assurance maladie des sept catégories (hôpitaux publics et établissements privés à but non lucratif). Les parts totalisent 100 % ; la somme des lignes détaillées diffère du total publié de moins de 0,01 %."
         }
-      ]
+      ],
+      "champ_court": "produits d’assurance maladie (ATIH, titre 1)",
+      "principal": ["produits_assurance_maladie"]
     },
     {
       "id": "ch_plus_150",
@@ -3178,7 +3231,9 @@
           "date_controle": "2026-12-06",
           "methode": "Produits assurance maladie de la catégorie ÷ somme des produits assurance maladie des sept catégories (hôpitaux publics et établissements privés à but non lucratif). Les parts totalisent 100 % ; la somme des lignes détaillées diffère du total publié de moins de 0,01 %."
         }
-      ]
+      ],
+      "champ_court": "produits d’assurance maladie (ATIH, titre 1)",
+      "principal": ["produits_assurance_maladie"]
     },
     {
       "id": "espic_hors_clcc",
@@ -3270,7 +3325,9 @@
           "date_controle": "2026-12-06",
           "methode": "Produits assurance maladie de la catégorie ÷ somme des produits assurance maladie des sept catégories (hôpitaux publics et établissements privés à but non lucratif). Les parts totalisent 100 % ; la somme des lignes détaillées diffère du total publié de moins de 0,01 %."
         }
-      ]
+      ],
+      "champ_court": "produits d’assurance maladie (ATIH, titre 1)",
+      "principal": ["produits_assurance_maladie"]
     },
     {
       "id": "clcc",
@@ -3362,7 +3419,9 @@
           "date_controle": "2026-12-06",
           "methode": "Produits assurance maladie de la catégorie ÷ somme des produits assurance maladie des sept catégories (hôpitaux publics et établissements privés à but non lucratif). Les parts totalisent 100 % ; la somme des lignes détaillées diffère du total publié de moins de 0,01 %."
         }
-      ]
+      ],
+      "champ_court": "produits d’assurance maladie (ATIH, titre 1)",
+      "principal": ["produits_assurance_maladie"]
     },
     {
       "id": "aphp",
@@ -3372,7 +3431,9 @@
       "noeuds": ["aphp"],
       "champ": "Produits versés par l’assurance maladie (titre 1) de l’AP-HP : non relevés.",
       "absence": "non publié à cette maille dans les sources consultées (la note de l’ATIH ne l’isole pas et la rattache vraisemblablement à la catégorie « CHU » ; son compte financier n’a pas pu être consulté)",
-      "mesures": []
+      "mesures": [],
+      "champ_court": "produits d’assurance maladie (ATIH, titre 1)",
+      "principal": ["produits_assurance_maladie"]
     },
     {
       "id": "cliniques",
@@ -3398,7 +3459,9 @@
           "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p12000 « Soins hospitaliers privés », financeurs f110, f120, f200, f300 ; années 2021 à 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
           "date_controle": "2026-12-06"
         }
-      ]
+      ],
+      "champ_court": "soins hospitaliers privés de la CSBM",
+      "principal": ["amo", "etat", "amc", "menages"]
     }
   ],
   "ensembles": [

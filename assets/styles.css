@@ -126,6 +126,43 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 .hf-barre-fin { display: grid; grid-template-columns: minmax(8em, 1.3fr) 2fr auto; align-items: center; gap: 8px; font-size: 12.5px; padding: 3px 0; }
 .hf-barre-fin .jauge { height: 8px; background: var(--bg2); border-radius: 4px; overflow: hidden; }
 .hf-barre-fin .jauge span { display: block; height: 100%; }
+/* Lecture par organisme (lot 5) */
+.hf-explorer-section h4 { font-size: 12.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 10px 0 2px; }
+.hf-explorer-ligne .part.champ { color: var(--muted); font-size: 12px; text-align: right; }
+.hf-organismes { margin-top: 14px; }
+.hf-organismes h4 { font-size: 13px; margin: 12px 0 4px; color: var(--ink); }
+.hf-organismes-table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin: 6px 0; }
+.hf-organismes-table th, .hf-organismes-table td { padding: 5px 6px; border-bottom: 1px solid var(--line); text-align: right; vertical-align: top; }
+.hf-organismes-table thead th { font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.hf-organismes-table th[scope=row], .hf-organismes-table thead th:first-child { text-align: left; font-weight: 600; }
+.hf-organismes-table tbody th[scope=row] { color: var(--ink); }
+.hf-organismes-table tfoot th, .hf-organismes-table tfoot td { font-weight: 600; border-top: 1px solid var(--muted); }
+.hf-organismes-table tr.hors-somme th[scope=row] { font-style: italic; }
+.hf-organismes .a-valider { margin: 6px 0; }
+.hf-organismes-table tr.ecart-repartition th, .hf-organismes-table tr.ecart-repartition td { color: var(--muted); font-weight: 500; }
+.hf-organismes-table tr.courante th, .hf-organismes-table tr.courante td { background: var(--accentSoft); }
+.hf-organismes-table .champ-court { display: block; font-weight: 400; font-size: 11.5px; color: var(--muted); margin-top: 1px; }
+.hf-organismes-table .champ-court.absence { color: var(--ink); font-style: italic; }
+.hf-organismes-table .rapporte { display: block; }
+.hf-organismes-table details summary { cursor: pointer; }
+.hf-lien-organisme { font: inherit; font-weight: 600; color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; text-align: left; }
+.hf-lien-organisme:hover { text-decoration-thickness: 2px; }
+.hf-ecart-champ { margin: 8px 0; }
+.hf-organisme-mesure { margin: 8px 0; }
+.hf-organisme-mesure-titre { font-weight: 600; font-size: 13px; }
+.hf-organisme-valeurs { margin: 4px 0 0; display: grid; gap: 2px; }
+.hf-organisme-valeurs > div { display: grid; grid-template-columns: 1fr auto; gap: 8px; border-bottom: 1px solid var(--line); padding: 2px 0; font-size: 12.5px; }
+.hf-organisme-valeurs dt { color: var(--muted); }
+.hf-organisme-valeurs dd { margin: 0; font-weight: 600; }
+@media (max-width: 560px) {
+  .hf-organismes-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .hf-organismes-table, .hf-organismes-table tbody, .hf-organismes-table tfoot, .hf-organismes-table tr { display: block; }
+  .hf-organismes-table tr { border-bottom: 1px solid var(--line); padding: 4px 0; }
+  .hf-organismes-table th, .hf-organismes-table td { display: block; border: 0; padding: 1px 0; text-align: left; }
+  .hf-organismes-table td[data-label]::before { content: attr(data-label) " : "; color: var(--muted); font-size: 11.5px; }
+  .hf-organismes-table tfoot th, .hf-organismes-table tfoot td { border-top: 0; }
+  .hf-organismes-table tfoot td:empty { display: none; }
+}
 @media (max-width: 520px) { .hf-perspective-ligne { grid-template-columns: 1fr; } .hf-barre-fin { grid-template-columns: 1fr 1fr; } .hf-barre-fin .valeur { grid-column: 1 / -1; } }
 .hf-fiche-actions { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 4px; }
 .hf-entite-actions { display: flex; flex-wrap: wrap; gap: 6px; }

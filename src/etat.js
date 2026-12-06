@@ -40,8 +40,9 @@ export function identifiantsConnus(modele) {
 }
 
 // Lit l'état depuis une chaîne de paramètres (« ?a=b&c=d » ou « a=b&c=d »).
-// parcours : identifiants de parcours valides (facultatif).
-export function lireEtat(chaine, modele, parcours = []) {
+// parcours : identifiants de parcours valides (facultatif) ; organismes :
+// identifiants d'entités « org.<id> » valides (facultatif, lot 5).
+export function lireEtat(chaine, modele, parcours = [], organismes = []) {
   const e = etatParDefaut(modele);
   let p;
   try { p = new URLSearchParams(chaine || ''); } catch { return e; }
@@ -63,11 +64,12 @@ export function lireEtat(chaine, modele, parcours = []) {
   const prof = p.get('profession');
   if (prof && modele.PROFESSIONS.some(x => x.id === prof)) e.profession = prof;
   const entite = p.get('entite');
-  if (entite && identifiantsConnus(modele).has(entite)) e.entite = entite;
+  if (entite && (identifiantsConnus(modele).has(entite) || organismes.includes(entite))) e.entite = entite;
   const panneau = p.get('panneau');
   if (PANNEAUX.includes(panneau)) e.panneau = panneau;
   if (e.panneau === 'fiche' && !e.entite) e.panneau = null;
-  if (p.get('isoler') === '1' && e.entite) e.isoler = true;
+  // un organisme n'est pas un nœud du diagramme : rien à isoler
+  if (p.get('isoler') === '1' && e.entite && !organismes.includes(e.entite)) e.isoler = true;
   const comparer = p.get('comparer');
   if (comparer && annees.includes(comparer) && +comparer !== e.year) e.comparer = +comparer;
   const parc = p.get('parcours');
