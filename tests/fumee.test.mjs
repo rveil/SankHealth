@@ -10,6 +10,15 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { creerServeur, PREFIXE } from '../outils/serveur.mjs';
+import { chargerTout, ANNEES } from './aides.mjs';
+import { fmt } from '../src/format.js';
+
+// Valeurs attendues, lues dans les données (lot 1 : elles changent avec l'édition).
+const { donnees, modele } = await chargerTout();
+const DEF = String(donnees.agregats.annee_par_defaut);
+const AG = donnees.agregats.annees;
+const md = v => new RegExp(fmt(v).replace(/\s/g, '\\s*'));
+const nonReparti = modele.ecartsProfils(+DEF).filter(e => e.ecart > 0).reduce((s, e) => s + e.ecart, 0);
 
 let chromium = null;
 try { ({ chromium } = createRequire(import.meta.url)('playwright')); } catch { /* absent */ }
@@ -50,8 +59,9 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
       assert.equal(await page.locator('html').getAttribute('lang'), 'fr');
       assert.ok(await liens.count() > 20);
       assert.equal(await page.locator('.hf-indicateur').count(), 5);
-      assert.match(await indicateur('CSBM 2023').textContent(), /249\s*Md€/);
-      assert.match(await indicateur('Importations').textContent(), /≈ 32\s*Md€/);
+      assert.match(await indicateur('CSBM ' + DEF).textContent(), md(AG[DEF].csbm.valeur));
+      assert.match(await indicateur('Importations').textContent(), md(modele.importations(+DEF)));
+      assert.match(await page.locator('.hf-indicateurs').textContent(), /Réalisé/, 'ONDAM réalisé annoncé dans le bandeau');
       const pied = await page.locator('.hf-pied').textContent();
       assert.match(pied, /Raphaël Veil/);
       assert.match(pied, /Version \d+\.\d+\.\d+/);
@@ -61,16 +71,20 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
     });
 
     await t.test('écarts de répartition visibles', async () => {
-      assert.match(await page.locator('.hf-diagramme').textContent(), /Non réparti \(profils < 100 %\) · 3,2\s*Md€/);
+      assert.match(await page.locator('.hf-diagramme').textContent(), new RegExp('Non réparti \\(profils < 100 %\\) · ' + md(nonReparti).source));
       assert.equal(await noeud('ecart_excedent').count(), 1);
     });
 
     await t.test('année', async () => {
-      await puce('2021').click();
-      assert.ok(await enfonce('2021'));
-      assert.match(await indicateur('CSBM 2021').textContent(), /227\s*Md€/);
-      await puce('2023').click();
-      assert.match(await indicateur('CSBM 2023').textContent(), /249\s*Md€/);
+      // toutes les années des données sont proposées et recalculent le bandeau
+      for (const annee of ANNEES.map(String)) {
+        await puce(annee).click();
+        assert.ok(await enfonce(annee), annee);
+        assert.match(await indicateur('CSBM ' + annee).textContent(), md(AG[annee].csbm.valeur), annee);
+        assert.match(await indicateur('ONDAM').textContent(), md(AG[annee].ondam.valeur), annee);
+      }
+      await puce(DEF).click();
+      assert.match(await indicateur('CSBM ' + DEF).textContent(), md(AG[DEF].csbm.valeur));
     });
 
     await t.test('style', async () => {
@@ -88,13 +102,21 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
       assert.ok(await puce('AMC').isDisabled(), 'filtre financeur inactif en ONDAM');
       assert.ok(await puce('Salaires').isDisabled(), 'filtre destination inactif hors CSBM');
       assert.ok(await puce('Destinations').isDisabled(), 'détails inactifs hors CSBM');
+      assert.match(await page.locator('.hf-diagramme').textContent(), /Régimes obligatoires d’assurance maladie/, 'financeur de la vue ONDAM');
+      assert.match(await page.locator('.hf-bandeau').textContent(), new RegExp(md(AG[DEF].ondam.valeur).source + ' en ' + DEF), 'ONDAM de l’année dans le bandeau');
+      await puce('2024').click();
+      assert.equal(await noeud('ecart_arrondi_ondam').count(), 1, 'écart d’arrondi des sous-objectifs 2024 affiché');
+      await puce(DEF).click();
+      assert.equal(await noeud('ecart_arrondi_ondam').count(), 0);
       await puce('DCSi').click();
-      assert.match(await page.locator('.hf-bandeau').textContent(), /325\s*Md€ en 2023/);
+      assert.equal(await noeud('entreprises').count(), 1, 'financeur Entreprises en DCSi');
+      assert.equal(await noeud('ij').count(), 0, 'indemnités journalières hors DCSi');
+      assert.match(await page.locator('.hf-bandeau').textContent(), new RegExp(md(AG[DEF].dcsi.valeur).source + ' en ' + DEF));
       assert.ok(!(await puce('AMC').isDisabled()), 'filtre financeur actif en DCSi');
       assert.ok(await puce('Salaires').isDisabled(), 'filtre destination inactif en DCSi');
       await puce('2021').click();
-      assert.match(await page.locator('.hf-bandeau').textContent(), /308\s*Md€ en 2021/, 'montant du bandeau DCSi selon l’année');
-      await puce('2023').click();
+      assert.match(await page.locator('.hf-bandeau').textContent(), new RegExp(md(AG['2021'].dcsi.valeur).source + ' en 2021'), 'montant du bandeau DCSi selon l’année');
+      await puce(DEF).click();
       await puce('CSBM').click();
       assert.equal(await page.locator('.hf-bandeau').count(), 0);
       assert.ok(!(await puce('Salaires').isDisabled()));
@@ -149,7 +171,7 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
       await page.getByRole('button', { name: /Réinitialiser/ }).click();
       assert.ok(await enfonce('CSBM') && await enfonce('Neutre') && !(await enfonce('Offreurs de soins')));
       assert.ok(await enfonce('2022') && await enfonce('Éditorial'));
-      await puce('2023').click(); await puce('Sobre').click();
+      await puce(DEF).click(); await puce('Sobre').click();
     });
 
     await t.test('survol : flux à la couleur du nœud, infobulle et montants des flux', async () => {
@@ -159,7 +181,7 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
       assert.ok((await attributs(liens, 'stroke')).filter(c => c === couleurNoeud).length > 3, 'flux du nœud survolé à sa couleur');
       const bulle = page.locator('.hf-infobulle');
       await bulle.waitFor();
-      assert.match(await bulle.textContent(), /Établissements publics.*Md€.*% de la CSBM/s);
+      assert.match(await bulle.textContent(), /Hôpitaux du secteur public.*Md€.*% de la CSBM/s);
       assert.ok(await montantsFlux.count() > 0);
       await page.mouse.move(5, 5);
       await bulle.waitFor({ state: 'detached' });
@@ -169,8 +191,8 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
       await noeud('agg_es_pub').click();
       await fenetre.waitFor();
       const texte = await fenetre.textContent();
-      assert.match(texte, /Établissements publics/);
-      assert.match(texte, /Montant · CSBM 2023/);
+      assert.match(texte, /Hôpitaux du secteur public/);
+      assert.match(texte, new RegExp('Montant · CSBM ' + DEF));
       assert.match(texte, /Part de la CSBM/);
       assert.match(texte, /Estimation|Officiel|Calculé/);
       assert.ok(await fenetre.locator('a[href^="https://"]').count() > 0, 'liens vers les sources');
@@ -178,7 +200,7 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
       await fenetre.waitFor({ state: 'detached' });
       await puce('ONDAM').click();
       await noeud('agg_es_pub').click();
-      assert.match(await fenetre.textContent(), /Montant · ONDAM 2023.*Part de l'ONDAM/s);
+      assert.match(await fenetre.textContent(), new RegExp('Montant · ONDAM ' + DEF + '.*Part de l\'ONDAM', 's'));
       await page.getByRole('button', { name: 'Fermer la fiche' }).click();
       await fenetre.waitFor({ state: 'detached' });
       await puce('CSBM').click();

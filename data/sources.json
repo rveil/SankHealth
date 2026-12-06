@@ -1,22 +1,104 @@
 {
   "description": "Registre des sources. Chaque enregistrement chiffré des fichiers data/*.json renvoie à une entrée de ce registre par son identifiant. Champs : libelle (affiché dans les fiches), organisme, titre, edition, url, date_consultation (AAAA-MM-JJ, vide tant que la source n'a pas été consultée pour contrôle), note.",
   "sources": {
-    "drees": {
-      "libelle": "DREES — Comptes de la santé 2023",
+    "drees_cns": {
+      "libelle": "DREES — Comptes de la santé, édition 2026 (jeu « cns_financement »)",
       "organisme": "DREES",
-      "titre": "Comptes de la santé 2023",
-      "edition": null,
-      "url": "https://drees.solidarites-sante.gouv.fr/publications-communique-de-presse-documents-de-reference/panoramas-de-la-drees/250911_Panorama_CdSante",
-      "date_consultation": null,
-      "note": "L'adresse pointe vers un panorama dont l'édition n'est pas précisée : à vérifier (lot 1)."
+      "titre": "Les comptes de la santé — répartition par financeur (jeu de données « cns_financement », issu du panorama « Les dépenses de santé en 2025 », édition 2026)",
+      "edition": "Édition 2026 (données 2010 à 2025), jeu mis à jour le 26 novembre 2026",
+      "url": "https://data.drees.solidarites-sante.gouv.fr/explore/dataset/cns_financement/information/",
+      "date_consultation": "2026-12-06",
+      "note": "Source unique de la CSBM, de la DCSi et de leur financement, pour toutes les années affichées. Extrait 2021-2025 conservé dans sources/drees/ (voir LISEZMOI). La page du panorama sur drees.solidarites-sante.gouv.fr n’a pas pu être consultée (accès automatisé refusé) : la référence est le jeu de données."
     },
-    "fin": {
-      "libelle": "DREES — Financement de la CSBM (fiche 18)",
-      "organisme": "DREES",
-      "titre": "Le financement de la consommation de soins et de biens médicaux (fiche 18 des Comptes de la santé)",
-      "edition": null,
-      "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2023-11/Fiche%2018%20-%20Le%20financement%20de%20la%20consommation%20de%20soins%20et%20de%20biens%20m%C3%A9dicaux.pdf",
-      "date_consultation": null
+    "ccss_2022_09": {
+      "libelle": "Commission des comptes de la sécurité sociale — rapport de septembre 2022",
+      "organisme": "Commission des comptes de la sécurité sociale (direction de la sécurité sociale)",
+      "titre": "Les comptes de la sécurité sociale — rapport de septembre 2022",
+      "edition": "septembre 2022",
+      "url": "https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/CCSS/2022/2022-09-CCSS.pdf",
+      "date_consultation": "2026-12-06",
+      "note": "ONDAM 2021 réalisé et sous-objectifs : fiche 2.2, tableau 1, p. 72 du PDF."
+    },
+    "ccss_2023_09": {
+      "libelle": "Commission des comptes de la sécurité sociale — rapport de septembre 2023",
+      "organisme": "Commission des comptes de la sécurité sociale (direction de la sécurité sociale)",
+      "titre": "Les comptes de la sécurité sociale — rapport de septembre 2023",
+      "edition": "septembre 2023",
+      "url": "https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/CCSS/2023/CCSS-Sept2023.pdf",
+      "date_consultation": "2026-12-06",
+      "note": "ONDAM 2022 réalisé et sous-objectifs : fiche 2.2, tableau 1, p. 77 du PDF."
+    },
+    "ccss_2024_10": {
+      "libelle": "Commission des comptes de la sécurité sociale — rapport de octobre 2024",
+      "organisme": "Commission des comptes de la sécurité sociale (direction de la sécurité sociale)",
+      "titre": "Les comptes de la sécurité sociale — rapport de octobre 2024",
+      "edition": "octobre 2024",
+      "url": "https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/CCSS/2024/CCSS-octobre%202024.pdf",
+      "date_consultation": "2026-12-06",
+      "note": "ONDAM 2023 réalisé et sous-objectifs : fiche 2.2, tableau 1, p. 63 du PDF."
+    },
+    "ccss_2025_10": {
+      "libelle": "Commission des comptes de la sécurité sociale — rapport de octobre 2025",
+      "organisme": "Commission des comptes de la sécurité sociale (direction de la sécurité sociale)",
+      "titre": "Les comptes de la sécurité sociale — rapport de octobre 2025",
+      "edition": "octobre 2025",
+      "url": "https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/CCSS/2025/CCSS_octobre%202025_VDEF.pdf",
+      "date_consultation": "2026-12-06",
+      "note": "ONDAM 2024 réalisé et sous-objectifs : fiche 2.2, tableau 1, p. 73 du PDF."
+    },
+    "ccss_2026_10": {
+      "libelle": "Commission des comptes de la sécurité sociale — rapport de octobre 2026",
+      "organisme": "Commission des comptes de la sécurité sociale (direction de la sécurité sociale)",
+      "titre": "Les comptes de la sécurité sociale — rapport de octobre 2026",
+      "edition": "octobre 2026",
+      "url": "https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/CCSS/2026/CCSS-octobre-2026_assemble_VDEF.pdf",
+      "date_consultation": "2026-12-06",
+      "note": "ONDAM 2025 (provisoire) et sous-objectifs : fiche 2.2, tableau 3, p. 79 du PDF."
+    },
+    "ccss_2022_07": {
+      "libelle": "Commission des comptes de la sécurité sociale — rapport de juillet 2022",
+      "organisme": "Commission des comptes de la sécurité sociale (direction de la sécurité sociale)",
+      "titre": "Les comptes de la sécurité sociale — rapport de juillet 2022",
+      "edition": "juillet 2022",
+      "url": "https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/CCSS/2022/CCSS-Rapport-juillet-2022.pdf",
+      "date_consultation": "2026-12-06",
+      "note": "Prestations de soins de ville 2021 du régime général (indemnités journalières) : tableau 1, p. 81 du PDF."
+    },
+    "ccss_2023_05": {
+      "libelle": "Commission des comptes de la sécurité sociale — rapport de mai 2023",
+      "organisme": "Commission des comptes de la sécurité sociale (direction de la sécurité sociale)",
+      "titre": "Les comptes de la sécurité sociale — rapport de mai 2023",
+      "edition": "mai 2023",
+      "url": "https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/DSS/2023/CCSS-Mai2023.pdf",
+      "date_consultation": "2026-12-06",
+      "note": "Détail des soins de ville 2022 sur le champ de l’ONDAM (indemnités journalières) : tableau 3, p. 73 du PDF."
+    },
+    "ccss_2024_05": {
+      "libelle": "Commission des comptes de la sécurité sociale — rapport de mai 2024",
+      "organisme": "Commission des comptes de la sécurité sociale (direction de la sécurité sociale)",
+      "titre": "Les comptes de la sécurité sociale — rapport de mai 2024",
+      "edition": "mai 2024",
+      "url": "https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/CCSS/2024/CCSS-mai%202024.pdf",
+      "date_consultation": "2026-12-06",
+      "note": "Détail des soins de ville 2023 sur le champ de l’ONDAM (indemnités journalières) : tableau 3, p. 79 du PDF."
+    },
+    "ccss_2025_06": {
+      "libelle": "Commission des comptes de la sécurité sociale — rapport de juin 2025",
+      "organisme": "Commission des comptes de la sécurité sociale (direction de la sécurité sociale)",
+      "titre": "Les comptes de la sécurité sociale — rapport de juin 2025",
+      "edition": "juin 2025",
+      "url": "https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/CCSS/2025/Rapport%20CCSS%20juin_BAT_%20avec%20couverture.pdf",
+      "date_consultation": "2026-12-06",
+      "note": "Détail des soins de ville 2024 sur le champ de l’ONDAM (indemnités journalières) : tableau 4, p. 76 du PDF."
+    },
+    "ccss_2026_05": {
+      "libelle": "Commission des comptes de la sécurité sociale — rapport de mai 2026",
+      "organisme": "Commission des comptes de la sécurité sociale (direction de la sécurité sociale)",
+      "titre": "Les comptes de la sécurité sociale — rapport de mai 2026",
+      "edition": "mai 2026",
+      "url": "https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/CCSS/2026/CCSS%20mai%202026_assembl%c3%a9_V2.pdf",
+      "date_consultation": "2026-12-06",
+      "note": "Détail des soins de ville 2025 sur le champ de l’ONDAM (indemnités journalières) : tableau 3, p. 83 du PDF."
     },
     "cnam": {
       "libelle": "CNAM — Rapports « Charges et produits »",
@@ -133,15 +215,6 @@
       "url": "https://www.oecd.org/health/health-at-a-glance/",
       "date_consultation": null,
       "note": "Page de rubrique ; édition non précisée."
-    },
-    "lfss": {
-      "libelle": "Lois de financement de la sécurité sociale (ONDAM)",
-      "organisme": "Parlement",
-      "titre": "Lois de financement de la sécurité sociale : objectif national des dépenses d'assurance maladie et sous-objectifs",
-      "edition": null,
-      "url": null,
-      "date_consultation": null,
-      "note": "Source supposée d'après les mentions du prototype (« Objectif voté (LFSS) », « annexe 5 LFSS 2023 ») : édition et article à préciser (lot 1)."
     },
     "prototype": {
       "libelle": "Paramétrage du prototype d'origine (hypothèse de l'auteur)",

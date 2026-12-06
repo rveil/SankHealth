@@ -1,138 +1,361 @@
 {
-  "description": "Agrégats par année : CSBM, DCSi, ONDAM et parts de financement de la CSBM. Ce sont les seuls chiffres présentés comme officiels. Le total des colonnes du diagramme est recalé sur l'agrégat du périmètre affiché.",
-  "annee_par_defaut": 2023,
+  "description": "Agrégats par année. CSBM, DCSi et leur financement par financeur détaillé : comptes de la santé de la DREES, édition 2026 (une seule édition pour toutes les années), dérivés de l'extrait sources/drees/cns_financement-2021-2025.csv par outils/importer-drees.mjs. ONDAM : montant réalisé (constat de la Commission des comptes de la sécurité sociale) et ses sous-objectifs, pour toutes les années ; indemnités journalières comprises dans les soins de ville de l'ONDAM. Les colonnes du diagramme ne sont pas recalées : les tests vérifient qu'elles égalent ces agrégats. « donnees_provisoires » signale une année dont les données sont encore provisoires (DREES et Commission des comptes).",
+  "edition_drees": "2026",
+  "annee_par_defaut": 2025,
   "annees": {
     "2021": {
       "csbm": {
-        "valeur": 226.7,
+        "valeur": 221.072498,
         "unite": "Md€",
         "annee": 2021,
         "statut": "officiel",
-        "source": "drees",
-        "reference": "",
-        "date_controle": null,
-        "note": "Édition de publication non précisée ; valeur peut-être issue d'une édition antérieure, non révisée (inventaire, § 5.2)."
+        "source": "drees_cns",
+        "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p00000 « Consommation de soins et de biens médicaux (CSBM) », financeur f000, année 2021.",
+        "date_controle": "2026-12-06"
       },
       "dcsi": {
-        "valeur": 307.8,
+        "valeur": 311.478973,
         "unite": "Md€",
         "annee": 2021,
         "statut": "officiel",
-        "source": "drees",
-        "reference": "",
-        "date_controle": null,
-        "note": "Édition de publication non précisée ; valeur peut-être issue d'une édition antérieure, non révisée (inventaire, § 5.2)."
+        "source": "drees_cns",
+        "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste d00000 « Dépense courante de santé au sens international (DCSi) », financeur f000, année 2021.",
+        "date_controle": "2026-12-06"
       },
       "ondam": {
-        "valeur": 219.6,
+        "valeur": 240.1,
         "unite": "Md€",
         "annee": 2021,
         "statut": "officiel",
-        "source": "lfss",
-        "reference": "",
-        "date_controle": null,
-        "note": "À vérifier : valeur proche de l'ONDAM 2020 ; le constaté 2021, dépenses liées à la Covid comprises, est de l'ordre de 240 Md€ (inventaire, § 5.2)."
+        "source": "ccss_2022_09",
+        "date_controle": "2026-12-06",
+        "reference": "Tableau 1 « Réalisations dans le champ de l’ONDAM en 2021 », ligne « ONDAM TOTAL », colonne « Constat 2021 », p. 72 du PDF.",
+        "note": "ONDAM réalisé (constat de la Commission des comptes de la sécurité sociale), non l’objectif voté. Comprend 18,3 Md€ de dépenses liées à la crise sanitaire (même rapport, p. 73). Montant approuvé par la LFSS pour 2023 (article 1). Des documents ultérieurs de la Commission reprennent 239,8 Md€ sans détail par sous-objectif : le constat définitif par sous-objectif reste celui de septembre 2022."
       },
       "financement_csbm": {
-        "valeurs": {"secu": 0.803, "amc": 0.125, "menages": 0.072},
-        "unite": "part",
+        "valeurs": {"amo": 173.4649, "etat": 1.891263, "amc": 28.065734, "menages": 17.650601},
+        "unite": "Md€",
         "annee": 2021,
         "statut": "officiel",
-        "source": "fin",
-        "reference": "",
-        "date_controle": null,
-        "note": "Utilisées par le bandeau (reste à charge) ; le diagramme ne les utilise pas et produit sa propre répartition à partir des clés de financement des offreurs (inventaire, § 5.1)."
+        "source": "drees_cns",
+        "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p00000, financeurs f110, f120, f200, f300, année 2021.",
+        "date_controle": "2026-12-06"
+      },
+      "financement_dcsi": {
+        "valeurs": {
+          "amo": 220.145891,
+          "etat": 22.484356,
+          "amc": 36.144001,
+          "menages": 30.527346,
+          "entreprises": 2.177379
+        },
+        "unite": "Md€",
+        "annee": 2021,
+        "statut": "officiel",
+        "source": "drees_cns",
+        "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste d00000, financeurs f110, f120, f200, f300, f400, année 2021.",
+        "date_controle": "2026-12-06"
+      },
+      "ondam_sous_objectifs": {
+        "valeurs": {"so_ville": 105.2, "so_etab": 96.8, "so_ms": 26.8, "so_fir": 4.3, "so_autres": 7},
+        "unite": "Md€",
+        "annee": 2021,
+        "statut": "officiel",
+        "source": "ccss_2022_09",
+        "date_controle": "2026-12-06",
+        "reference": "Tableau 1 « Réalisations dans le champ de l’ONDAM en 2021 », lignes « Soins de ville », « Établissements de santé », « Établissements et services médico-sociaux », « Dépenses relatives au Fonds d’intervention régional et soutien national à l’investissement », « Autres prises en charge », colonne « Constat 2021 », p. 72 du PDF. La ligne « Établissements et services médico-sociaux » regroupe les deux sous-objectifs personnes âgées et personnes handicapées."
+      },
+      "ij": {
+        "valeur": 13.845,
+        "unite": "Md€",
+        "annee": 2021,
+        "statut": "estime",
+        "source": "ccss_2022_07",
+        "reference": "Tableau 1 « Évolution des prestations de soins de ville », ligne « Indemnités journalières », colonne 2021, p. 81 du PDF.",
+        "date_controle": "2026-12-06",
+        "methode": "Aucun détail des soins de ville sur le champ de l'ONDAM n'a été trouvé pour 2021. Valeur du régime général (y compris anciens affiliés RSI), France métropolitaine, en M€ convertis en Md€ : champ plus étroit que l'ONDAM, donc borne basse. Sert seulement d'assiette pour répartir le sous-objectif « soins de ville » entre ses postes."
       }
     },
     "2022": {
       "csbm": {
-        "valeur": 235.8,
+        "valeur": 229.854719,
         "unite": "Md€",
         "annee": 2022,
         "statut": "officiel",
-        "source": "drees",
-        "reference": "",
-        "date_controle": null,
-        "note": "Édition de publication non précisée ; valeur peut-être issue d'une édition antérieure, non révisée (inventaire, § 5.2)."
+        "source": "drees_cns",
+        "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p00000 « Consommation de soins et de biens médicaux (CSBM) », financeur f000, année 2022.",
+        "date_controle": "2026-12-06"
       },
       "dcsi": {
-        "valeur": 314.3,
+        "valeur": 318.709195,
         "unite": "Md€",
         "annee": 2022,
         "statut": "officiel",
-        "source": "drees",
-        "reference": "",
-        "date_controle": null,
-        "note": "Édition de publication non précisée ; valeur peut-être issue d'une édition antérieure, non révisée (inventaire, § 5.2)."
+        "source": "drees_cns",
+        "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste d00000 « Dépense courante de santé au sens international (DCSi) », financeur f000, année 2022.",
+        "date_controle": "2026-12-06"
       },
       "ondam": {
-        "valeur": 247.6,
+        "valeur": 247.1,
         "unite": "Md€",
         "annee": 2022,
         "statut": "officiel",
-        "source": "lfss",
-        "reference": "",
-        "date_controle": null
+        "source": "ccss_2023_09",
+        "date_controle": "2026-12-06",
+        "reference": "Tableau 1 « Réalisations dans le champ de l’ONDAM en 2022 », ligne « ONDAM TOTAL », colonne « Constat 2022 », p. 77 du PDF.",
+        "note": "ONDAM réalisé (constat de la Commission des comptes de la sécurité sociale), non l’objectif voté. Comprend 11,7 Md€ de dépenses liées à la crise sanitaire (rapport de mai 2023, p. 102)."
       },
       "financement_csbm": {
-        "valeurs": {"secu": 0.802, "amc": 0.126, "menages": 0.072},
-        "unite": "part",
+        "valeurs": {"amo": 181.212488, "etat": 1.488085, "amc": 28.808642, "menages": 18.345504},
+        "unite": "Md€",
         "annee": 2022,
         "statut": "officiel",
-        "source": "fin",
-        "reference": "",
-        "date_controle": null,
-        "note": "Utilisées par le bandeau (reste à charge) ; le diagramme ne les utilise pas et produit sa propre répartition à partir des clés de financement des offreurs (inventaire, § 5.1)."
+        "source": "drees_cns",
+        "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p00000, financeurs f110, f120, f200, f300, année 2022.",
+        "date_controle": "2026-12-06"
+      },
+      "financement_dcsi": {
+        "valeurs": {
+          "amo": 226.142294,
+          "etat": 21.560788,
+          "amc": 37.146613,
+          "menages": 31.589185,
+          "entreprises": 2.270315
+        },
+        "unite": "Md€",
+        "annee": 2022,
+        "statut": "officiel",
+        "source": "drees_cns",
+        "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste d00000, financeurs f110, f120, f200, f300, f400, année 2022.",
+        "date_controle": "2026-12-06"
+      },
+      "ondam_sous_objectifs": {
+        "valeurs": {"so_ville": 107.4, "so_etab": 98.4, "so_ms": 28.2, "so_fir": 6.4, "so_autres": 6.7},
+        "unite": "Md€",
+        "annee": 2022,
+        "statut": "officiel",
+        "source": "ccss_2023_09",
+        "date_controle": "2026-12-06",
+        "reference": "Tableau 1 « Réalisations dans le champ de l’ONDAM en 2022 », lignes « Soins de ville », « Établissements de santé », « Établissements et services médico-sociaux », « Dépenses relatives au Fonds d’intervention régional et soutien national à l’investissement », « Autres prises en charge », colonne « Constat 2022 », p. 77 du PDF. La ligne « Établissements et services médico-sociaux » regroupe les deux sous-objectifs personnes âgées et personnes handicapées."
+      },
+      "ij": {
+        "valeur": 14.969,
+        "unite": "Md€",
+        "annee": 2022,
+        "statut": "officiel",
+        "source": "ccss_2023_05",
+        "reference": "Tableau 3 « Détail sur les soins de ville en 2022 », ligne « IJ », colonne « Constat 2022 (hors crise) », p. 73 du PDF (M€).",
+        "date_controle": "2026-12-06",
+        "note": "Indemnités journalières comprises dans le sous-objectif « soins de ville », hors dépenses de crise, tous régimes ; constat le plus récent publié avec ce détail. Sert seulement d’assiette pour répartir ce sous-objectif entre ses postes."
       }
     },
     "2023": {
       "csbm": {
-        "valeur": 249,
+        "valeur": 241.333672,
         "unite": "Md€",
         "annee": 2023,
         "statut": "officiel",
-        "source": "drees",
-        "reference": "",
-        "date_controle": null
+        "source": "drees_cns",
+        "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p00000 « Consommation de soins et de biens médicaux (CSBM) », financeur f000, année 2023.",
+        "date_controle": "2026-12-06"
       },
       "dcsi": {
-        "valeur": 325,
+        "valeur": 330.354381,
         "unite": "Md€",
         "annee": 2023,
         "statut": "officiel",
-        "source": "drees",
-        "reference": "",
-        "date_controle": null
+        "source": "drees_cns",
+        "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste d00000 « Dépense courante de santé au sens international (DCSi) », financeur f000, année 2023.",
+        "date_controle": "2026-12-06"
       },
       "ondam": {
-        "valeur": 247.8,
+        "valeur": 247.9,
         "unite": "Md€",
         "annee": 2023,
         "statut": "officiel",
-        "source": "lfss",
-        "reference": "",
-        "date_controle": null
+        "source": "ccss_2024_10",
+        "date_controle": "2026-12-06",
+        "reference": "Tableau 1 « Réalisations dans le champ de l’ONDAM en 2023 », ligne « ONDAM TOTAL », colonne « Constat 2023, septembre 2024 », p. 63 du PDF.",
+        "note": "ONDAM réalisé (constat de la Commission des comptes de la sécurité sociale), non l’objectif voté. Constat actualisé en septembre 2024."
       },
       "financement_csbm": {
-        "valeurs": {"secu": 0.801, "amc": 0.124, "menages": 0.075},
-        "unite": "part",
+        "valeurs": {"amo": 190.704463, "etat": 1.592339, "amc": 30.424876, "menages": 18.611994},
+        "unite": "Md€",
         "annee": 2023,
         "statut": "officiel",
-        "source": "fin",
-        "reference": "",
-        "date_controle": null,
-        "note": "Utilisées par le bandeau (reste à charge) ; le diagramme ne les utilise pas et produit sa propre répartition à partir des clés de financement des offreurs (inventaire, § 5.1)."
+        "source": "drees_cns",
+        "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p00000, financeurs f110, f120, f200, f300, année 2023.",
+        "date_controle": "2026-12-06"
+      },
+      "financement_dcsi": {
+        "valeurs": {"amo": 233.680148, "etat": 22.932436, "amc": 39.182342, "menages": 32.329315, "entreprises": 2.23014},
+        "unite": "Md€",
+        "annee": 2023,
+        "statut": "officiel",
+        "source": "drees_cns",
+        "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste d00000, financeurs f110, f120, f200, f300, f400, année 2023.",
+        "date_controle": "2026-12-06"
+      },
+      "ondam_sous_objectifs": {
+        "valeurs": {"so_ville": 105.2, "so_etab": 103, "so_ms": 29.9, "so_fir": 6.4, "so_autres": 3.4},
+        "unite": "Md€",
+        "annee": 2023,
+        "statut": "officiel",
+        "source": "ccss_2024_10",
+        "date_controle": "2026-12-06",
+        "reference": "Tableau 1 « Réalisations dans le champ de l’ONDAM en 2023 », lignes « Soins de ville », « Établissements de santé », « Établissements et services médico-sociaux », « Dépenses relatives au Fonds d’intervention régional et soutien national à l’investissement », « Autres prises en charge », colonne « Constat 2023, septembre 2024 », p. 63 du PDF. La ligne « Établissements et services médico-sociaux » regroupe les deux sous-objectifs personnes âgées et personnes handicapées."
+      },
+      "ij": {
+        "valeur": 15.811,
+        "unite": "Md€",
+        "annee": 2023,
+        "statut": "officiel",
+        "source": "ccss_2024_05",
+        "reference": "Tableau 3 « Détail sur les soins de ville en 2023 », ligne « IJ », colonne « Constat 2023 (hors crise) », p. 79 du PDF (M€ ; tableau en image, lu à l’écran).",
+        "date_controle": "2026-12-06",
+        "note": "Indemnités journalières comprises dans le sous-objectif « soins de ville », hors dépenses de crise, tous régimes ; constat le plus récent publié avec ce détail. Sert seulement d’assiette pour répartir ce sous-objectif entre ses postes."
+      }
+    },
+    "2024": {
+      "csbm": {
+        "valeur": 249.697989,
+        "unite": "Md€",
+        "annee": 2024,
+        "statut": "officiel",
+        "source": "drees_cns",
+        "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p00000 « Consommation de soins et de biens médicaux (CSBM) », financeur f000, année 2024.",
+        "date_controle": "2026-12-06"
+      },
+      "dcsi": {
+        "valeur": 342.042471,
+        "unite": "Md€",
+        "annee": 2024,
+        "statut": "officiel",
+        "source": "drees_cns",
+        "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste d00000 « Dépense courante de santé au sens international (DCSi) », financeur f000, année 2024.",
+        "date_controle": "2026-12-06"
+      },
+      "ondam": {
+        "valeur": 256.4,
+        "unite": "Md€",
+        "annee": 2024,
+        "statut": "officiel",
+        "source": "ccss_2025_10",
+        "date_controle": "2026-12-06",
+        "reference": "Tableau 1 « Réalisation dans le champ de l’ONDAM en 2024 », ligne « ONDAM TOTAL », colonne « Constat 2024 octobre 2025 », p. 73 du PDF.",
+        "note": "ONDAM réalisé (constat de la Commission des comptes de la sécurité sociale), non l’objectif voté. Constat actualisé en septembre 2025. Les sous-objectifs publiés, arrondis à 0,1 Md€, totalisent 256,3 Md€ : l’écart d’arrondi de 0,1 Md€ est affiché dans la vue ONDAM."
+      },
+      "financement_csbm": {
+        "valeurs": {"amo": 196.553899, "etat": 1.546813, "amc": 32.298167, "menages": 19.29911},
+        "unite": "Md€",
+        "annee": 2024,
+        "statut": "officiel",
+        "source": "drees_cns",
+        "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p00000, financeurs f110, f120, f200, f300, année 2024.",
+        "date_controle": "2026-12-06"
+      },
+      "financement_dcsi": {
+        "valeurs": {"amo": 241.27286, "etat": 23.556429, "amc": 41.604275, "menages": 33.409501, "entreprises": 2.199406},
+        "unite": "Md€",
+        "annee": 2024,
+        "statut": "officiel",
+        "source": "drees_cns",
+        "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste d00000, financeurs f110, f120, f200, f300, f400, année 2024.",
+        "date_controle": "2026-12-06"
+      },
+      "ondam_sous_objectifs": {
+        "valeurs": {"so_ville": 109.9, "so_etab": 105.4, "so_ms": 31.2, "so_fir": 6.6, "so_autres": 3.2},
+        "unite": "Md€",
+        "annee": 2024,
+        "statut": "officiel",
+        "source": "ccss_2025_10",
+        "date_controle": "2026-12-06",
+        "reference": "Tableau 1 « Réalisation dans le champ de l’ONDAM en 2024 », lignes « Soins de ville », « Établissements de santé », « Établissements et services médico-sociaux », « Dépenses relatives au Fonds d’intervention régional et soutien national à l’investissement », « Autres prises en charge », colonne « Constat 2024 octobre 2025 », p. 73 du PDF. La ligne « Établissements et services médico-sociaux » regroupe les deux sous-objectifs personnes âgées et personnes handicapées."
+      },
+      "ij": {
+        "valeur": 17.083,
+        "unite": "Md€",
+        "annee": 2024,
+        "statut": "officiel",
+        "source": "ccss_2025_06",
+        "reference": "Tableau 4 « Détail sur les dépenses de soins de ville en 2024 », ligne « Indemnités journalières », colonne constat 2024 hors crise (mars 2025), p. 76 du PDF (M€).",
+        "date_controle": "2026-12-06",
+        "note": "Indemnités journalières comprises dans le sous-objectif « soins de ville », hors dépenses de crise, tous régimes ; constat le plus récent publié avec ce détail. Sert seulement d’assiette pour répartir ce sous-objectif entre ses postes."
+      }
+    },
+    "2025": {
+      "csbm": {
+        "valeur": 256.451579,
+        "unite": "Md€",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_cns",
+        "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p00000 « Consommation de soins et de biens médicaux (CSBM) », financeur f000, année 2025.",
+        "date_controle": "2026-12-06"
+      },
+      "dcsi": {
+        "valeur": 353.185484,
+        "unite": "Md€",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_cns",
+        "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste d00000 « Dépense courante de santé au sens international (DCSi) », financeur f000, année 2025.",
+        "date_controle": "2026-12-06"
+      },
+      "ondam": {
+        "valeur": 265.4,
+        "unite": "Md€",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "ccss_2026_10",
+        "date_controle": "2026-12-06",
+        "reference": "Tableau 3 « Réalisation dans le champ de l’ONDAM en 2025 », ligne « ONDAM TOTAL », colonne « Constat 2025 en septembre 2026 », p. 79 du PDF.",
+        "note": "ONDAM réalisé (constat de la Commission des comptes de la sécurité sociale), non l’objectif voté. Provisoire : « ONDAM 2025 estimé à date », constat actualisé en septembre 2026, avant approbation des comptes 2025."
+      },
+      "financement_csbm": {
+        "valeurs": {"amo": 201.637621, "etat": 1.658698, "amc": 33.463763, "menages": 19.691497},
+        "unite": "Md€",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_cns",
+        "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p00000, financeurs f110, f120, f200, f300, année 2025.",
+        "date_controle": "2026-12-06"
+      },
+      "financement_dcsi": {
+        "valeurs": {
+          "amo": 249.222645,
+          "etat": 24.284034,
+          "amc": 43.388754,
+          "menages": 34.096519,
+          "entreprises": 2.193532
+        },
+        "unite": "Md€",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "drees_cns",
+        "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste d00000, financeurs f110, f120, f200, f300, f400, année 2025.",
+        "date_controle": "2026-12-06"
+      },
+      "donnees_provisoires": true,
+      "ondam_sous_objectifs": {
+        "valeurs": {"so_ville": 113.7, "so_etab": 109.4, "so_ms": 32.9, "so_fir": 6.1, "so_autres": 3.3},
+        "unite": "Md€",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "ccss_2026_10",
+        "date_controle": "2026-12-06",
+        "reference": "Tableau 3 « Réalisation dans le champ de l’ONDAM en 2025 », lignes « Soins de ville », « Établissements de santé », « Établissements et services médico-sociaux », « Dépenses relatives au Fonds d’intervention régional et soutien national à l’investissement », « Autres prises en charge », colonne « Constat 2025 en septembre 2026 », p. 79 du PDF. La ligne « Établissements et services médico-sociaux » regroupe les deux sous-objectifs personnes âgées et personnes handicapées."
+      },
+      "ij": {
+        "valeur": 17.913,
+        "unite": "Md€",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "ccss_2026_05",
+        "reference": "Tableau 3 « Détail sur les dépenses de soins de ville en 2025 », ligne « Indemnités journalières », colonne « Constat comptable 2025 (mars 2026) », p. 83 du PDF (M€).",
+        "date_controle": "2026-12-06",
+        "note": "Indemnités journalières comprises dans le sous-objectif « soins de ville », hors dépenses de crise, tous régimes ; constat le plus récent publié avec ce détail. Sert seulement d’assiette pour répartir ce sous-objectif entre ses postes."
       }
     }
-  },
-  "base_offreurs": {
-    "valeur": 248.6,
-    "unite": "Md€",
-    "annee": 2023,
-    "statut": "estime",
-    "source": "prototype",
-    "reference": "",
-    "date_controle": null,
-    "methode": "Somme des montants de base des dix-neuf offreurs de la CSBM (voir consommation.json). Sert de dénominateur pour projeter ces montants sur la CSBM de l'année affichée : montant = base × CSBM de l'année / 248,6."
   }
 }

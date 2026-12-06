@@ -27,12 +27,17 @@ test('les fichiers de données sont tous présents et décrits', () => {
 test('chaque enregistrement chiffré porte valeur, unité, année, statut, source, référence et date de contrôle', () => {
   assert.ok(enregistrements.length > 80, `${enregistrements.length} enregistrements`);
   for (const { chemin, enr } of enregistrements) {
-    const valeurs = 'valeur' in enr ? [enr.valeur] : 'valeurs' in enr ? Object.values(enr.valeurs) : null;
+    const valeurs = 'valeur' in enr ? [enr.valeur] : 'valeurs' in enr ? Object.values(enr.valeurs)
+      : 'par_annee' in enr ? Object.values(enr.par_annee).flatMap(o => Object.values(o)) : null;
     const estProfil = Array.isArray(enr.composantes);
     assert.ok(valeurs || estProfil, `${chemin} : ni valeur, ni valeurs, ni composantes`);
     if (valeurs) for (const v of valeurs) assert.ok(typeof v === 'number' && Number.isFinite(v), `${chemin} : valeur non numérique`);
     assert.ok(typeof enr.unite === 'string' && enr.unite, `${chemin} : unité`);
-    assert.ok(Number.isInteger(enr.annee), `${chemin} : année`);
+    // série par année (par_annee) : annee vaut null, les clés de la série sont des années
+    if ('par_annee' in enr) {
+      assert.equal(enr.annee, null, `${chemin} : année d'une série par année`);
+      for (const a of Object.keys(enr.par_annee)) assert.match(a, /^\d{4}$/, `${chemin} : année ${a}`);
+    } else assert.ok(Number.isInteger(enr.annee), `${chemin} : année`);
     assert.ok(STATUTS.includes(enr.statut), `${chemin} : statut « ${enr.statut} »`);
     assert.ok(enr.source in REGISTRE, `${chemin} : source « ${enr.source} » absente du registre`);
     assert.equal(typeof enr.reference, 'string', `${chemin} : référence`);
@@ -58,8 +63,22 @@ test('un chiffre officiel renvoie à une source autre que le prototype', () => {
   }
 });
 
-test('aucun chiffre n’est marqué contrôlé à ce stade (lot 0 : valeurs reprises telles quelles)', () => {
-  for (const { chemin, enr } of enregistrements) assert.equal(enr.date_controle, null, chemin);
+test('un chiffre n’est marqué contrôlé que s’il a une source documentée, consultée à cette date', () => {
+  for (const { chemin, enr } of enregistrements) {
+    if (enr.date_controle === null) continue;
+    assert.notEqual(enr.source, 'prototype', chemin);
+    assert.ok(enr.reference.length > 20, `${chemin} : référence précise attendue`);
+    assert.equal(REGISTRE[enr.source].date_consultation, enr.date_controle, `${chemin} : date de consultation de la source`);
+  }
+});
+
+test('les agrégats officiels sont contrôlés et référencés', () => {
+  for (const [annee, a] of Object.entries(A.annees)) {
+    for (const cle of ['csbm', 'dcsi', 'ondam', 'financement_csbm', 'financement_dcsi', 'ondam_sous_objectifs']) {
+      assert.equal(a[cle].statut, 'officiel', `${annee}.${cle}`);
+      assert.ok(a[cle].date_controle, `${annee}.${cle} : date de contrôle`);
+    }
+  }
 });
 
 test('tout nombre figure dans un enregistrement, hors rangs d’affichage et années', () => {
@@ -80,6 +99,8 @@ test('tout nombre figure dans un enregistrement, hors rangs d’affichage et ann
 test('registre des sources : libellé, organisme, adresse sûre', () => {
   for (const [id, s] of Object.entries(REGISTRE)) {
     assert.ok(s.libelle && s.organisme, id);
+    // une source effectivement consultée renseigne son édition
+    if (s.date_consultation) assert.ok(s.edition, `${id} : édition`);
     assert.ok(s.url === null || /^https:\/\/[^\s]+$/.test(s.url), `${id} : adresse ${s.url}`);
     assert.ok(s.date_consultation === null || DATE.test(s.date_consultation), `${id} : date de consultation`);
   }
@@ -89,14 +110,16 @@ test('registre des sources : libellé, organisme, adresse sûre', () => {
   for (const s of citees) assert.ok(s in REGISTRE, `source citée inconnue : ${s}`);
 });
 
-test('agrégats : chaque année porte CSBM, DCSi, ONDAM et financement', () => {
+test('agrégats : chaque année porte CSBM, DCSi, ONDAM, sous-objectifs et financement', () => {
   assert.ok(String(A.annee_par_defaut) in A.annees);
+  const detail = [...C.financeurs_detail.map(f => f.id), ...C.financeurs.filter(f => f.id !== 'secu').map(f => f.id)];
   for (const [annee, a] of Object.entries(A.annees)) {
-    for (const cle of ['csbm', 'dcsi', 'ondam', 'financement_csbm']) {
+    for (const cle of ['csbm', 'dcsi', 'ondam', 'financement_csbm', 'financement_dcsi', 'ondam_sous_objectifs', 'ij']) {
       assert.ok(a[cle], `${annee}.${cle}`);
       assert.equal(String(a[cle].annee), annee, `${annee}.${cle}.annee`);
     }
-    assert.deepEqual(Object.keys(a.financement_csbm.valeurs), C.financeurs.map(f => f.id));
+    for (const id of Object.keys(a.financement_dcsi.valeurs)) assert.ok(detail.includes(id), `${annee} financeur ${id}`);
+    assert.deepEqual(Object.keys(a.financement_csbm.valeurs), ['amo', 'etat', 'amc', 'menages']);
   }
 });
 
@@ -116,11 +139,19 @@ test('intégrité des références entre fichiers', () => {
   for (const o of C.offreurs) {
     assert.ok(categories.has(o.categorie), `${o.id}.categorie`);
     assert.ok(regroupementsOff.has(o.regroupement), `${o.id}.regroupement`);
-    assert.deepEqual(Object.keys(o.cle_financement.valeurs), ['secu', 'amc', 'menages'], `${o.id}.cle_financement`);
+    assert.deepEqual(Object.keys(o.financement.par_annee).sort(), Object.keys(A.annees).sort(), `${o.id} : années`);
+    for (const m of Object.values(o.financement.par_annee)) assert.deepEqual(Object.keys(m), ['amo', 'etat', 'amc', 'menages'], `${o.id}.financement`);
   }
+  // financeurs : composantes connues, chaque financeur détaillé dans un seul financeur
+  const composantes = C.financeurs.flatMap(f => f.composantes);
+  assert.equal(new Set(composantes).size, composantes.length);
+  for (const f of C.financeurs_detail) assert.ok(composantes.includes(f.id), `financeur détaillé ${f.id}`);
   for (const p of C.postes_hors_csbm) {
     assert.ok(categories.has(p.categorie), `${p.id}.categorie`);
     for (const per of p.perimetres) assert.ok(perimetres.has(per), `${p.id}.perimetres`);
+    // un poste de la DCSi porte son financement ; un poste de l'ONDAM seul lit son montant dans les agrégats
+    if (p.perimetres.includes('dcsi')) assert.ok(p.financement, `${p.id}.financement`);
+    else assert.ok(p.montant_agregat && Object.values(A.annees).every(a => a[p.montant_agregat]), `${p.id}.montant_agregat`);
   }
   for (const r of C.regroupements_offreurs) assert.ok(categories.has(r.categorie), r.id);
   for (const i of E.intermediaires) assert.ok(categories.has(i.categorie), i.id);

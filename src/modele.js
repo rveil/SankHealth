@@ -1,31 +1,55 @@
 // Modèle : construction du graphe des flux à partir des données.
 //
 // Portage du modèle du prototype d'origine (index.html empaqueté, commit
-// 3cdb023), à résultats constants : sans les écarts de répartition
-// (option ecarts: false), le graphe produit est identique à celui de l'original
-// (voir tests/non-regression.test.mjs). Les seules différences de logique sont :
+// 3cdb023). Différences de logique avec l'original :
 //   - les données sont lues dans data/*.json au lieu d'être écrites dans le code ;
 //   - les écarts de répartition sont rendus visibles (option ecarts, active par
 //     défaut) : un offreur dont le profil d'emploi ne totalise pas 100 % envoie
 //     la différence vers le nœud « Non réparti » ou la reçoit du nœud
 //     « Excédent de répartition » ;
-//   - chaque nœud et chaque lien portent une provenance { statut, controle }.
+//   - chaque nœud et chaque lien portent une provenance { statut, controle } ;
+//   - lot 1 : le financement de chaque offreur et de chaque poste est une série
+//     par année et par financeur détaillé (Md€), lue dans les données. Il n'y a
+//     plus de projection « montant de base × CSBM de l'année / base », ni de
+//     ventilation unique du financeur « Assurance maladie + État », ni de calage
+//     final de la colonne des financeurs : les totaux sont ceux des données, et
+//     les tests vérifient qu'ils égalent les agrégats publiés. Les sous-objectifs
+//     de l'ONDAM sont eux aussi des séries par année.
+// Sur des données qui reproduisent celles du prototype (copie de référence
+// migrée, tests/reference/donnees), le graphe des vues CSBM et ONDAM reste
+// identique à l'original (tests/non-regression.test.mjs).
 //
 // Un graphe est { nodes: { id: nœud }, links: [lien], year, total }.
 // Nœud : id, label, kind (financeur | acteur | interm | dest | ecart), col (0 à 3),
 //        value (Md€), order, blockOrder, cat, group, so, finId, color, importPart,
 //        excedent (Md€ reçus du nœud « Excédent de répartition »), prov.
 // Lien : a (source), b (cible), value (Md€), financeur, group,
-//        kind (fin | mid | dest | ecart), prov.
+//        kind (fin | mid | dest | ecart), prov ; lien de financement : detail
+//        (montant par financeur détaillé, pour la vue détaillée des financeurs).
 
 import { combiner, provenance, HYPOTHESE } from './statut.js';
 
-const FIN_IDS = ['secu', 'amc', 'menages'];
 export const ID_NON_REPARTI = 'ecart_non_reparti';
 export const ID_EXCEDENT = 'ecart_excedent';
+export const ID_ECART_ONDAM = 'ecart_arrondi_ondam';
+// En deçà de ce montant (Md€), l'écart entre l'ONDAM et la somme de ses
+// sous-objectifs n'est pas affiché.
+const SEUIL_ARRONDI_ONDAM = 0.0005;
 const ORDRE_ECART = 99;
 // En deçà de cette part des recettes, un écart est un arrondi de calcul.
 const SEUIL_ECART = 1e-9;
+// Flux de financement non tracés (Md€) : en deçà, un montant est nul aux
+// arrondis de publication près.
+const SEUIL_FINANCEMENT = 1e-6;
+
+// Montants d'un enregistrement de financement pour une année :
+// { financeur détaillé: Md€ }, ou null si l'année n'est pas couverte.
+export function financementAnnee(enr, annee) {
+  if (!enr) return null;
+  if (enr.par_annee) return enr.par_annee[annee] || null;
+  return null;
+}
+const sommeValeurs = o => Object.values(o || {}).reduce((s, x) => s + x, 0);
 
 // Profil d'emploi : somme de composantes, chacune étant soit des parts
 // directes, soit un bloc (clé de répartition) multiplié par un facteur.
@@ -47,21 +71,24 @@ export function creerModele(donnees) {
   const { agregats, consommation: C, emploi: E, nomenclature: N } = donnees;
 
   // ---- Agrégats par année --------------------------------------------------
-  const YEARS = {};
-  for (const [y, a] of Object.entries(agregats.annees)) {
-    YEARS[y] = { csbm: a.csbm.valeur, dcsi: a.dcsi.valeur, ondam: a.ondam.valeur, fin: { ...a.financement_csbm.valeurs }, enr: a };
-  }
-  const DEFAULT_YEAR = agregats.annee_par_defaut;
-  const BASE_CSBM = agregats.base_offreurs.valeur;
-  const pBase = provenance(agregats.base_offreurs);
-
   // ---- Nomenclatures ---------------------------------------------------------
-  const FINANCEURS = C.financeurs.map(f => ({ id: f.id, label: f.libelle, short: f.court, color: f.couleur }));
+  const FINANCEURS = C.financeurs.map(f => ({ id: f.id, label: f.libelle, short: f.court, color: f.couleur, composantes: f.composantes || [f.id] }));
+  const FIN_IDS = FINANCEURS.map(f => f.id);
   const FIN_DETAIL = C.financeurs_detail.map(f => ({ id: f.id, label: f.libelle, short: f.court, color: f.couleur }));
-  const SECU_SPLIT = C.ventilation_secu.valeurs;
-  const pSplit = provenance(C.ventilation_secu);
   // Financeurs compris dans le bloc « Assurance maladie + État » (filtre financeur).
   const SECU_SET = Object.fromEntries(['secu', ...FIN_DETAIL.map(f => f.id)].map(id => [id, 1]));
+  // Regroupe des montants par financeur détaillé en montants par financeur du diagramme.
+  const agreger = m => Object.fromEntries(FINANCEURS.map(f => [f.id, f.composantes.reduce((s, c) => s + ((m && m[c]) || 0), 0)]));
+
+  // ---- Agrégats par année ----------------------------------------------------
+  // fin : parts de financement de la CSBM par financeur du diagramme.
+  const YEARS = {};
+  for (const [y, a] of Object.entries(agregats.annees)) {
+    const f = a.financement_csbm;
+    const fin = f.unite === 'part' ? { ...f.valeurs } : Object.fromEntries(Object.entries(agreger(f.valeurs)).map(([k, v]) => [k, v / a.csbm.valeur]));
+    YEARS[y] = { csbm: a.csbm.valeur, dcsi: a.dcsi.valeur, ondam: a.ondam.valeur, fin, provisoire: !!a.donnees_provisoires, enr: a };
+  }
+  const DEFAULT_YEAR = agregats.annee_par_defaut;
   const CATS = Object.fromEntries(N.categories.map(c => [c.id, { label: c.libelle, color: c.couleur, ordre: c.ordre }]));
   const GROUPS = Object.fromEntries(N.familles.map(g => [g.id, { label: g.libelle, color: g.couleur, order: g.ordre }]));
   const LIB_ECART = Object.fromEntries(N.noeuds_ecart.map(e => [e.id, e.libelle]));
@@ -77,23 +104,30 @@ export function creerModele(donnees) {
     const prov = combiner(provenance(p), ...p.composantes.filter(c => c.bloc).map(c => provenance(E.blocs[c.bloc])));
     for (const id of p.applique_a) profilDe[id] = { valeurs, prov, profil: p };
   }
-  const finDe = o => FIN_IDS.map(f => o.cle_financement.valeurs[f]);
   // Même ordre que la table ACTEURS de l'original : l'indice fixe l'ordre d'affichage.
+  // finAn(année) : montants par financeur détaillé ; montant(année) : total (Md€).
   const ACTEURS = [
     ...C.offreurs.map(o => ({
-      id: o.id, label: o.libelle, col: 1, cat: o.categorie, base: o.montant_base.valeur, fin: finDe(o),
-      prof: profilDe[o.id] ? profilDe[o.id].valeurs : {}, pBase: provenance(o.montant_base),
-      pFin: provenance(o.cle_financement), pProf: profilDe[o.id] && profilDe[o.id].prov,
+      id: o.id, label: o.libelle, col: 1, cat: o.categorie,
+      finAn: y => financementAnnee(o.financement, y),
+      prof: profilDe[o.id] ? profilDe[o.id].valeurs : {},
+      pFin: provenance(o.financement), pProf: profilDe[o.id] && profilDe[o.id].prov,
     })),
     ...E.intermediaires.map(i => ({
-      id: i.id, label: i.libelle, col: 2, cat: i.categorie, interm: true, color: i.couleur, fin: null,
+      id: i.id, label: i.libelle, col: 2, cat: i.categorie, interm: true, color: i.couleur, finAn: () => null,
       prof: profilDe[i.id] ? profilDe[i.id].valeurs : {}, pProf: profilDe[i.id] && profilDe[i.id].prov,
     })),
     ...C.postes_hors_csbm.map(p => ({
-      id: p.id, label: p.libelle, col: 1, cat: p.categorie, base: p.montant_base.valeur, horsCSBM: p.perimetres,
-      fin: finDe(p), prof: {}, pBase: provenance(p.montant_base), pFin: provenance(p.cle_financement),
+      id: p.id, label: p.libelle, col: 1, cat: p.categorie, horsCSBM: p.perimetres,
+      finAn: y => financementAnnee(p.financement, y),
+      // montant lu dans un agrégat de l'année (indemnités journalières de l'ONDAM)
+      montantAn: p.montant_agregat ? (y => (agregats.annees[y] && agregats.annees[y][p.montant_agregat] ? agregats.annees[y][p.montant_agregat].valeur : null)) : null,
+      provAn: p.montant_agregat ? (y => provenance(agregats.annees[y][p.montant_agregat])) : null,
+      prof: {}, pFin: p.financement ? provenance(p.financement) : null,
     })),
   ];
+  ACTEURS.forEach(a => { if (!a.provAn) a.provAn = () => a.pFin; });
+  ACTEURS.forEach(a => { if (!a.montantAn) a.montantAn = y => { const m = a.finAn(y); return m ? sommeValeurs(m) : null; }; });
   const PAR_ID = Object.fromEntries(ACTEURS.map(a => [a.id, a]));
 
   // ---- Regroupements (vues agrégées) -----------------------------------------
@@ -106,16 +140,18 @@ export function creerModele(donnees) {
 
   // ---- ONDAM -----------------------------------------------------------------
   const SO = C.ondam.sous_objectifs;
-  const SO_ANNEE = SO[0].montant.annee;
   const ONDAM_POSTES = Object.fromEntries(C.ondam.postes.map(p => [p.id, p]));
+  // Financeurs détaillés dont la part forme l'assiette « regroupement ».
+  const ONDAM_ASSIETTE = C.ondam.assiette_financeurs;
+  const ONDAM_FINANCEUR = C.ondam.financeur || { libelle: FINANCEURS[0].label };
+  const montantSO = (so, y) => YEARS[y].enr.ondam_sous_objectifs.valeurs[so.id];
 
   // ---- Construction du graphe détaillé (CSBM ou DCSi) ------------------------
   function buildDetailed(year, perimetre = 'csbm', options = {}) {
     if (perimetre !== 'csbm' && perimetre !== 'dcsi') throw new Error(`Périmètre non pris en charge : ${perimetre}`);
     const avecEcarts = options.ecarts !== false;
-    const Y = YEARS[year] || YEARS[DEFAULT_YEAR];
-    const k = Y.csbm / BASE_CSBM;
-    const pCsbm = provenance(Y.enr.csbm);
+    if (!YEARS[year]) year = DEFAULT_YEAR;
+    const Y = YEARS[year];
     const inP = a => !a.horsCSBM || a.horsCSBM.indexOf(perimetre) >= 0;
     const nodes = {}, links = [];
     FINANCEURS.forEach((f, i) => { nodes[f.id] = { id: f.id, label: f.label, kind: 'financeur', col: 0, finId: f.id, value: 0, order: i }; });
@@ -124,22 +160,29 @@ export function creerModele(donnees) {
       if (!inP(a)) return;
       nodes[a.id] = { id: a.id, label: a.label, kind: a.interm ? 'interm' : 'acteur', col: a.col, cat: a.cat, color: a.color || null, value: 0, order: i, blockOrder: CATS[a.cat] && CATS[a.cat].ordre };
     });
+    // Financeur majoritaire d'un offreur (attribution des flux en aval).
+    const finAgr = {};
     const domFin = a => {
-      if (!a.fin) return 'secu';
-      const m = Math.max(a.fin[0], a.fin[1], a.fin[2]);
-      return a.fin[0] === m ? 'secu' : a.fin[1] === m ? 'amc' : 'menages';
+      const f = finAgr[a.id];
+      if (!f) return 'secu';
+      let dom = FIN_IDS[0];
+      FIN_IDS.forEach(id => { if (f[id] > f[dom]) dom = id; });
+      return dom;
     };
 
     // Financeurs → offreurs et postes
     ACTEURS.filter(a => a.col === 1 && nodes[a.id]).forEach(a => {
-      const full = a.base * k;
-      const prov = combiner(a.pBase, a.pFin, pCsbm, pBase);
-      nodes[a.id].value = full;
-      FIN_IDS.forEach((fid, j) => {
-        const val = full * a.fin[j];
-        if (val < 0.001) return;
-        nodes[fid].value += val;
-        links.push({ a: fid, b: a.id, value: val, financeur: fid, group: null, kind: 'fin', prov });
+      const m = a.finAn(year);
+      if (!m) throw new Error(`${a.id} : financement absent pour ${year}`);
+      const prov = a.pFin;
+      const agr = finAgr[a.id] = agreger(m);
+      nodes[a.id].value = sommeValeurs(m);
+      FINANCEURS.forEach(f => {
+        const val = agr[f.id];
+        if (val < SEUIL_FINANCEMENT) return;
+        nodes[f.id].value += val;
+        const detail = Object.fromEntries(f.composantes.map(c => [c, m[c] || 0]));
+        links.push({ a: f.id, b: a.id, value: val, financeur: f.id, group: null, kind: 'fin', prov, detail });
       });
     });
 
@@ -147,7 +190,7 @@ export function creerModele(donnees) {
     if (perimetre === 'csbm') {
       ACTEURS.filter(a => a.col === 1 && nodes[a.id]).forEach(a => {
         const v = nodes[a.id].value, dom = domFin(a);
-        const prov = combiner(a.pBase, pCsbm, pBase, a.pProf);
+        const prov = combiner(a.pFin, a.pProf);
         let emis = 0;
         for (const dest in a.prof) {
           const val = v * a.prof[dest];
@@ -176,18 +219,9 @@ export function creerModele(donnees) {
       });
     }
 
-    // Calibrage : la colonne des financeurs somme exactement au total officiel du périmètre.
-    const enrTarget = perimetre === 'dcsi' ? Y.enr.dcsi : Y.enr.csbm;
+    // Pas de calage : la colonne des financeurs est la somme des financements
+    // des postes. Les tests vérifient qu'elle égale l'agrégat publié (total).
     const target = perimetre === 'dcsi' ? Y.dcsi : Y.csbm;
-    let curTot = 0;
-    Object.values(nodes).forEach(n => { if (n.kind === 'financeur') curTot += n.value; });
-    if (curTot > 0.01 && Math.abs(curTot - target) > 0.01) {
-      const s = target / curTot;
-      Object.values(nodes).forEach(n => { n.value *= s; if (n.excedent) n.excedent *= s; });
-      links.forEach(l => { l.value *= s; });
-    }
-    const pTarget = provenance(enrTarget);
-    links.forEach(l => { l.prov = combiner(l.prov, pTarget); });
 
     // Retirer les nœuds vides (destinations hors CSBM, intermédiaires sans flux…)
     Object.keys(nodes).forEach(id => { if (nodes[id].value < 0.01 && !links.some(l => l.a === id || l.b === id)) delete nodes[id]; });
@@ -223,6 +257,7 @@ export function creerModele(donnees) {
       const key = a + '>' + b;
       const o = agg[key] || (agg[key] = { a, b, value: 0, _fin: {}, _kind: l.kind, prov: l.prov });
       o.value += l.value;
+      if (l.detail) { o.detail = o.detail || {}; for (const c in l.detail) o.detail[c] = (o.detail[c] || 0) + l.detail[c]; }
       o._fin[l.financeur] = (o._fin[l.financeur] || 0) + l.value;
       o.prov = combiner(o.prov, l.prov);
     });
@@ -231,7 +266,9 @@ export function creerModele(donnees) {
       const fin = Object.keys(o._fin).sort((x, y) => o._fin[y] - o._fin[x])[0];
       const kind = sN.kind === 'financeur' ? 'fin' : (tN.kind === 'interm' ? 'mid' : (tN.kind === 'dest' ? 'dest' : o._kind));
       const group = (tN.kind === 'dest' || tN.kind === 'ecart') ? tN.group : (tN.kind === 'interm' ? 'biens' : null);
-      return { a: o.a, b: o.b, value: o.value, financeur: fin, group, kind, prov: o.prov };
+      const lien = { a: o.a, b: o.b, value: o.value, financeur: fin, group, kind, prov: o.prov };
+      if (o.detail) lien.detail = o.detail;
+      return lien;
     });
     // Valeur d'un nœud = somme de ses entrées ; sources = somme de leurs sorties.
     // L'excédent de répartition reçu n'entre pas dans la valeur du nœud.
@@ -267,16 +304,16 @@ export function creerModele(donnees) {
     if (!base.nodes.secu) return base;
     delete base.nodes.secu;
     FIN_DETAIL.forEach((f, i) => { base.nodes[f.id] = { id: f.id, label: f.label, kind: 'financeur', col: 0, finId: f.id, value: 0, order: i }; });
-    if (base.nodes.amc) base.nodes.amc.order = 4;
-    if (base.nodes.menages) base.nodes.menages.order = 5;
+    // les autres financeurs suivent, dans leur ordre, après une place libre
+    FIN_IDS.slice(1).forEach((id, i) => { if (base.nodes[id]) base.nodes[id].order = FIN_DETAIL.length + 1 + i; });
     const out = [];
     base.links.forEach(l => {
       if (l.a === 'secu') {
         FIN_DETAIL.forEach(f => {
-          const v = l.value * SECU_SPLIT[f.id];
-          if (v < 0.0005) return;
+          const v = l.detail ? l.detail[f.id] || 0 : 0;
+          if (v < SEUIL_FINANCEMENT) return;
           base.nodes[f.id].value += v;
-          out.push(Object.assign({}, l, { a: f.id, financeur: f.id, value: v, prov: combiner(l.prov, pSplit) }));
+          out.push(Object.assign({}, l, { a: f.id, financeur: f.id, value: v }));
         });
       } else {
         if (l.financeur === 'secu') l.financeur = 'amo';
@@ -288,38 +325,39 @@ export function creerModele(donnees) {
   }
 
   // ---- Vue ONDAM ----------------------------------------------------------------
-  // Chaque sous-objectif (montant de l'année de référence, recalé sur l'ONDAM de
-  // l'année) est réparti entre ses postes au prorata de leur assiette.
+  // Chaque sous-objectif (montant de l'année) est réparti entre ses postes au
+  // prorata de leur assiette.
   function buildOndam(year) {
-    const Y = YEARS[year] || YEARS[DEFAULT_YEAR];
-    const k = Y.csbm / BASE_CSBM, oadj = Y.ondam / YEARS[SO_ANNEE].ondam;
-    const pOndam = combiner(provenance(Y.enr.ondam), provenance(YEARS[SO_ANNEE].enr.ondam));
-    const autreAnnee = String(year) !== String(SO_ANNEE);
-    // Assiette « regroupement » : part AMO + État des offreurs de la CSBM.
+    if (!YEARS[year]) year = DEFAULT_YEAR;
+    const Y = YEARS[year];
+    const pOndam = provenance(Y.enr.ondam);
+    // Assiette « regroupement » : part des offreurs de la CSBM financée par les
+    // financeurs détaillés de l'assiette (data : ondam.assiette_financeurs).
     const amoAgg = {}, pAgg = {};
     ACTEURS.filter(a => a.col === 1 && !a.horsCSBM).forEach(a => {
       const g = AGG_ACTEUR_MAP[a.id];
       if (!g) return;
-      amoAgg[g] = (amoAgg[g] || 0) + a.base * k * a.fin[0];
-      pAgg[g] = combiner(pAgg[g], a.pBase, a.pFin, provenance(Y.enr.csbm), pBase);
+      const m = a.finAn(year) || {};
+      amoAgg[g] = (amoAgg[g] || 0) + ONDAM_ASSIETTE.reduce((s, c) => s + (m[c] || 0), 0);
+      pAgg[g] = combiner(pAgg[g], a.pFin);
     });
     const raw = {}, pRaw = {};
     AGG_ACTEURS.forEach(a => { raw[a.id] = amoAgg[a.id] || 0; pRaw[a.id] = pAgg[a.id]; });
     SO.forEach(so => so.postes.forEach(id => {
       const p = ONDAM_POSTES[id];
       if (!p || p.assiette === 'regroupement') return;
-      if (p.assiette === 'poste_hors_csbm') { raw[id] = PAR_ID[id].base; pRaw[id] = PAR_ID[id].pBase; }
-      else if (p.assiette === 'sous_objectif') { raw[id] = so.montant.valeur; pRaw[id] = null; }
+      if (p.assiette === 'poste_hors_csbm') { raw[id] = PAR_ID[id].montantAn(year) || 0; pRaw[id] = PAR_ID[id].provAn(year); }
+      else if (p.assiette === 'sous_objectif') { raw[id] = montantSO(so, year); pRaw[id] = null; }
     }));
     const nodes = {}, links = [];
-    nodes.secu = { id: 'secu', label: FINANCEURS[0].label, kind: 'financeur', col: 0, finId: 'secu', value: 0, order: 0, prov: pOndam };
+    nodes.secu = { id: 'secu', label: ONDAM_FINANCEUR.libelle, kind: 'financeur', col: 0, finId: 'secu', value: 0, order: 0, prov: pOndam };
     let ord = 0;
     SO.forEach(so => {
       const sum = so.postes.reduce((s, id) => s + (raw[id] || 0), 0) || 1;
-      const f = (so.montant.valeur * oadj) / sum;
+      const f = montantSO(so, year) / sum;
       // Un poste seul dans son sous-objectif reçoit le montant du sous-objectif ;
       // sinon son montant dépend des assiettes de tous les postes.
-      const prov = combiner(provenance(so.montant), pOndam, autreAnnee ? HYPOTHESE : null,
+      const prov = combiner(provenance(Y.enr.ondam_sous_objectifs), pOndam,
         ...(so.postes.length > 1 ? so.postes.map(id => pRaw[id] || HYPOTHESE) : []));
       so.postes.forEach(id => {
         const m = ONDAM_POSTES[id];
@@ -331,6 +369,17 @@ export function creerModele(donnees) {
         links.push({ a: 'secu', b: id, value: v, financeur: 'secu', group: null, kind: 'fin', prov });
       });
     });
+    // Écart d'arrondi de publication : les sous-objectifs publiés, arrondis à
+    // 0,1 Md€, peuvent ne pas totaliser exactement l'ONDAM publié. L'écart est
+    // affiché comme un poste à part, sans être réparti.
+    const ecart = Y.ondam - nodes.secu.value;
+    if (ecart > SEUIL_ARRONDI_ONDAM) {
+      nodes[ID_ECART_ONDAM] = { id: ID_ECART_ONDAM, label: LIB_ECART[ID_ECART_ONDAM], kind: 'ecart', col: 1, group: 'ecart', so: ID_ECART_ONDAM, value: ecart, order: ord, blockOrder: ord, prov: pOndam };
+      nodes.secu.value += ecart;
+      links.push({ a: 'secu', b: ID_ECART_ONDAM, value: ecart, financeur: 'secu', group: 'ecart', kind: 'ecart', prov: pOndam });
+    } else if (ecart < -SEUIL_ARRONDI_ONDAM) {
+      throw new Error(`ONDAM ${year} : les sous-objectifs dépassent l'ONDAM de ${-ecart} Md€`);
+    }
     return { nodes, links, year, total: Y.ondam };
   }
 
@@ -389,8 +438,8 @@ export function creerModele(donnees) {
   }
 
   return {
-    YEARS, DEFAULT_YEAR, FINANCEURS, FIN_DETAIL, SECU_SET, CATS, GROUPS, DESTINATIONS, ACTEURS, PERIMETRES, PROFESSIONS,
-    AGG_ACTEURS, AGG_DEST, AGG_ACTEUR_MAP, SO, ID_NON_REPARTI, ID_EXCEDENT,
+    YEARS, DEFAULT_YEAR, FINANCEURS, FIN_IDS, FIN_DETAIL, SECU_SET, CATS, GROUPS, DESTINATIONS, ACTEURS, PERIMETRES, PROFESSIONS,
+    AGG_ACTEURS, AGG_DEST, AGG_ACTEUR_MAP, SO, ID_NON_REPARTI, ID_EXCEDENT, ID_ECART_ONDAM,
     buildGraph, buildBase, buildOndam, importations, ecartsProfils,
   };
 }

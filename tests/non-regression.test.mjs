@@ -1,6 +1,16 @@
-// Non-régression du modèle : pour 3 années × 3 périmètres × 8 combinaisons de
-// détail, le graphe produit par le modèle (nœuds, liens, valeurs) est identique
-// à celui du modèle d'origine, extrait du fichier empaqueté au commit 3cdb023.
+// Non-régression du modèle : pour 3 années × 2 périmètres (CSBM, ONDAM) × 8
+// combinaisons de détail, le graphe produit par le modèle (nœuds, liens,
+// valeurs) est identique à celui du modèle d'origine, extrait du fichier
+// empaqueté au commit 3cdb023.
+//
+// Lot 1 : la logique de la vue DCSi a changé volontairement. L'original
+// projetait les postes hors CSBM avec la CSBM de l'année, puis recalait toute la
+// colonne des financeurs sur la DCSi publiée, ce qui modifiait aussi les montants
+// des offreurs de la CSBM ; le modèle lit désormais des montants par année et ne
+// recale plus rien (un écart doit être affiché, pas absorbé). La vue DCSi n'est
+// donc plus comparée à l'original ; les tests de totaux vérifient qu'elle égale
+// la DCSi publiée sur les données servies. Les vues CSBM et ONDAM, dont la
+// logique est inchangée, restent comparées.
 //
 // Deux comparaisons :
 //   1. modèle sans les écarts de répartition (ecarts: false) = original ;
@@ -10,12 +20,13 @@
 //
 // Le modèle est alimenté par les données de référence (tests/reference/donnees),
 // copie figée des valeurs du prototype : ce test vérifie la logique de calcul,
-// indépendamment de la correction ultérieure des valeurs. Un dernier test
-// vérifie qu'au lot 0 les données servies sont encore ces données de référence.
+// indépendamment de la correction des valeurs. Au lot 1, cette copie a été
+// migrée au nouveau schéma de données sans changer ses valeurs effectives
+// (tests/reference/migrer-lot1.mjs).
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { chargerReference, chargerOrigine, combinaisons, decrire, ANNEES, DETAILS, FICHIERS_REFERENCE, lireJson } from './aides.mjs';
+import { chargerReference, chargerOrigine, combinaisons, decrire, ANNEES_REFERENCE as ANNEES, DETAILS } from './aides.mjs';
 import { computeGraph } from '../src/mise-en-page.js';
 import { resoudreProfil } from '../src/modele.js';
 import { extraireScripts, lireOrigineDepuisGit, COMMIT_ORIGINE } from '../outils/extraire-origine.mjs';
@@ -76,17 +87,20 @@ test('profils d\'emploi recomposés identiques à ceux du code d\'origine', () =
   }
 });
 
-test('graphe sans écarts identique à l\'original (72 combinaisons)', () => {
+// Vues comparées à l'original : CSBM et ONDAM (voir l'en-tête).
+const PERIMETRES_COMPARES = ['csbm', 'ondam'];
+
+test('graphe sans écarts identique à l\'original (48 combinaisons)', () => {
   let n = 0;
-  for (const c of combinaisons()) {
+  for (const c of combinaisons(ANNEES, PERIMETRES_COMPARES)) {
     comparer(HF_DATA.buildGraph(c.annee, c.opts), modele.buildGraph(c.annee, { ...c.opts, ecarts: false }), decrire(c));
     n++;
   }
-  assert.equal(n, 72);
+  assert.equal(n, 48);
 });
 
-test('graphe avec écarts identique à l\'original, nœuds et liens d\'écart retirés (72 combinaisons)', () => {
-  for (const c of combinaisons()) comparer(HF_DATA.buildGraph(c.annee, c.opts), sansEcarts(modele.buildGraph(c.annee, c.opts)), decrire(c));
+test('graphe avec écarts identique à l\'original, nœuds et liens d\'écart retirés (48 combinaisons)', () => {
+  for (const c of combinaisons(ANNEES, PERIMETRES_COMPARES)) comparer(HF_DATA.buildGraph(c.annee, c.opts), sansEcarts(modele.buildGraph(c.annee, c.opts)), decrire(c));
 });
 
 test('graphe détaillé de la CSBM (bandeau des importations) identique à l\'original', () => {
@@ -101,7 +115,7 @@ test('graphe détaillé de la CSBM (bandeau des importations) identique à l\'or
 test('mise en page sans écarts identique à l\'original (positions, épaisseurs, accolades)', () => {
   const familles = modele.GROUPS;
   for (const [w, h] of [[1400, 720], [900, 520], [1920, 1000]]) {
-    for (const perimetre of ['csbm', 'ondam', 'dcsi']) for (const d of DETAILS) {
+    for (const perimetre of PERIMETRES_COMPARES) for (const d of DETAILS) {
       const opts = { perimetre, ...d };
       const dims = { w, h, padL: 118, padR: 322, padY: 26, nodeW: 13, gap: 5, groupGap: perimetre === 'ondam' ? 44 : 16 };
       const yOver = { secu: 40 };
@@ -112,8 +126,11 @@ test('mise en page sans écarts identique à l\'original (positions, épaisseurs
       for (const id in a.nodes) for (const c of ['x', 'y', 'h', 'w']) assert.ok(Math.abs(o.nodes[id][c] - a.nodes[id][c]) <= TOL, `${ctx} : nœud ${id}.${c}`);
       a.links.forEach((l, i) => { for (const c of ['sx', 'sy', 'tx', 'ty', 'width']) assert.ok(Math.abs(o.links[i][c] - l[c]) <= TOL, `${ctx} : lien ${i}.${c}`); });
       // (copie JSON : les tableaux de l'original appartiennent à un autre contexte d'exécution)
-      const acc = gs => JSON.parse(JSON.stringify(gs.map(g => [g.group, g.label, g.color, g.y0, g.y1, g.count])));
+      const acc = gs => JSON.parse(JSON.stringify(gs.map(g => [g.group, g.label, g.color, g.count])));
       assert.deepEqual(acc(o.groups), acc(a.groups), `${ctx} : accolades`);
+      // positions des accolades : à l'arrondi de calcul près (les montants sont
+      // désormais lus par année au lieu d'être projetés : écarts de l'ordre de 1e-13)
+      a.groups.forEach((g, i) => { for (const c of ['y0', 'y1']) assert.ok(Math.abs(o.groups[i][c] - g[c]) <= TOL, `${ctx} : accolade ${i}.${c}`); });
     }
   }
 });
@@ -121,13 +138,4 @@ test('mise en page sans écarts identique à l\'original (positions, épaisseurs
 test('écart maximal constaté', () => {
   assert.ok(ecartMax <= TOL);
   console.log(`  écart maximal entre le modèle et l'original : ${ecartMax} Md€`);
-});
-
-// Lot 0 : les valeurs sont reprises telles quelles. Les lots 1 et 2, qui
-// corrigent les valeurs, retirent ce contrôle ; le test de non-régression
-// ci-dessus continue de porter sur les données de référence.
-test('lot 0 : les données servies sont identiques aux données de référence', () => {
-  for (const f of FICHIERS_REFERENCE) {
-    assert.deepEqual(lireJson(`data/${f}.json`), lireJson(`tests/reference/donnees/${f}.json`), f);
-  }
 });

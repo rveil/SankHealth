@@ -19,10 +19,10 @@ export function contenuFiche(app, id) {
   if (!n) return null;
   const T = donnees.textes.fiches;
   const S = app.state;
-  let nature, texte = { texte: '', sources: ['drees'] };
+  let nature, texte = { texte: '', sources: ['drees_cns'] };
   if (n.kind === 'financeur') { nature = 'Financeur'; texte = T.financeurs[id] || T.financeurs.secu; }
   else if (n.kind === 'dest') { nature = 'Destination · ' + modele.GROUPS[n.group].label; texte = T.familles[n.group]; }
-  else if (n.kind === 'ecart') { nature = 'Écart de répartition'; texte = T.noeuds[id]; }
+  else if (n.kind === 'ecart') { nature = id === modele.ID_ECART_ONDAM ? 'Écart d’arrondi de publication' : 'Écart de répartition'; texte = T.noeuds[id]; }
   else {
     nature = (n.kind === 'interm' ? 'Intermédiaire · ' : 'Poste · ') + (modele.CATS[n.cat] || {}).label;
     texte = T.noeuds[id] || T.categories[n.cat] || texte;

@@ -221,16 +221,16 @@ export class App extends Component {
 
     // Bandeau des indicateurs
     const kpis = [
-      { label: 'CSBM ' + S.year, value: fmt(Y.csbm), sub: 'Soins & biens médicaux' },
-      { label: 'DCSi', value: fmt(Y.dcsi), sub: 'Dépense courante (large)' },
-      { label: 'ONDAM', value: fmt(Y.ondam), sub: 'Objectif voté (LFSS)' },
+      { label: 'CSBM ' + S.year, value: fmt(Y.csbm), sub: M.PERIMETRES.csbm.indicateur },
+      { label: 'DCSi', value: fmt(Y.dcsi), sub: M.PERIMETRES.dcsi.indicateur },
+      { label: 'ONDAM', value: fmt(Y.ondam), sub: M.PERIMETRES.ondam.indicateur },
       { label: 'Reste à charge', value: (Y.fin.menages * 100).toFixed(1).replace('.', ',') + ESPACE + '%', sub: fmt(Y.csbm * Y.fin.menages) + ' · ménages' },
       { label: 'Importations', value: '≈ ' + fmt(this.importationsDe(S.year)), sub: 'Sorties du territoire (estim.)', fort: true },
     ];
 
     // Bandeau de périmètre (hors CSBM)
     const bandeau = S.perimetre !== 'csbm'
-      ? { titre: perim.libelle + ' — ' + perim.nom_complet, note: gabarit(perim.note, { montant: fmt(Y.dcsi), annee: S.year }) }
+      ? { titre: perim.libelle + ' — ' + perim.nom_complet, note: gabarit(perim.note, { montant: fmt(Y[S.perimetre]), annee: S.year }) }
       : null;
 
     // Infobulle de survol
@@ -311,7 +311,7 @@ export class App extends Component {
         ${legende.map(([l, c]) => html`<span class="element">${pastille(c)}${l}</span>`)}
         <span class="element"><span class="hachures"></span>estimation</span>
         ${ecartsVisibles ? html`<span class="element"><span class="hachures ecart"></span>écart de répartition</span>` : null}
-        <span class="methodo">${D.textes.note_methodologique}</span>
+        <span class="methodo">${gabarit(D.textes.note_methodologique, { annee: S.year, edition: D.agregats.edition_drees, provisoire: Y.provisoire ? ' (provisoires)' : '' })}</span>
       </div>
 
       <footer class="hf-pied">

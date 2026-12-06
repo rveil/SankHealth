@@ -25,9 +25,11 @@ const ECARTS_CONNUS = {
   dentistes: 1.024,
 };
 
-// Écart net 2023 (non réparti − excédent), en Md€ : les 2,9 Md€ qui
-// « disparaissent » de la colonne des destinations (inventaire, § 5.1).
-const ECART_NET_2023 = 2.88;
+// Écart net par année (non réparti − excédent), en Md€ : ce que les profils
+// d'emploi ne répartissent pas (inventaire, § 5.1 : 2,9 Md€ en 2023 avec les
+// montants du prototype). Valeurs recalculées au lot 1 avec les montants de la
+// DREES ; les profils eux-mêmes relèvent du lot 2.
+const ECART_NET = { 2021: 2.959, 2022: 3.067, 2023: 3.256, 2024: 3.350, 2025: 3.442 };
 
 const TOL = 1e-6;
 const somme = (liste, f = x => x.value) => liste.reduce((s, x) => s + f(x), 0);
@@ -89,9 +91,12 @@ for (const annee of ANNEES) {
   });
 }
 
-test('écart net 2023 ≈ 2,9 Md€ (inventaire, § 5.1)', () => {
-  const net = somme(modele.ecartsProfils(2023), e => e.ecart);
-  assert.ok(Math.abs(net - ECART_NET_2023) < 0.01, `écart net ${net}`);
+test('écart net par année (non réparti − excédent)', () => {
+  assert.deepEqual(Object.keys(ECART_NET).map(Number), ANNEES);
+  for (const annee of ANNEES) {
+    const net = somme(modele.ecartsProfils(annee), e => e.ecart);
+    assert.ok(Math.abs(net - ECART_NET[annee]) < 0.001, `${annee} : écart net ${net}`);
+  }
 });
 
 test('DCSi et ONDAM : la colonne des postes somme exactement aux financeurs', () => {
