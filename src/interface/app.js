@@ -3,16 +3,24 @@
 // Portage du composant du prototype d'origine (même état, mêmes interactions),
 // avec les corrections du lot 0 : fiche (montant de la vue, part du périmètre,
 // statut réel), filtre destination désactivé hors CSBM, bandeau DCSi suivant
-// l'année, aide hors du diagramme, touche Échap, pied de page et limites.
+// l'année, aide hors du diagramme, touche Échap, pied de page et limites ; et
+// celles du lot 4 : tablette et téléphone (toucher, pincement, réglages
+// repliables), clavier et accessibilité, tableau des flux, exports, mode
+// présentation, légende de la vue.
 
 import { Component } from 'preact';
 import { html } from './html.js';
 import { rendreDiagramme } from './diagramme.js';
 import { contenuFiche, Fiche, dePerimetre } from './fiche.js';
 import { Limites } from './limites.js';
+import { TableauFlux } from './tableau.js';
 import { NEUTRE } from './couleurs.js';
+import { encreSur } from './contraste.js';
+import { svgAutonome, pngDepuisSvg, telecharger } from './export-image.js';
 import { fmt, fmtFourchette, pct, dateLongue } from '../format.js';
 import { gabarit } from '../donnees.js';
+import { construireCsv } from '../export-csv.js';
+import { legendeDeLaVue } from '../legende.js';
 
 const DETAIL_VIDE = { fin: false, off: false, dest: false };
 const MODES_COULEUR = [
@@ -25,41 +33,63 @@ const DETAILS = [['fin', 'Financeurs'], ['off', 'Offreurs de soins'], ['dest', '
 const FILTRES_FINANCEUR = [['', 'Tous'], ['secu', 'AMO + État'], ['amc', 'AMC'], ['menages', 'Ménages']];
 const FILTRES_DESTINATION = [['', 'Tous'], ['salaires', 'Salaires'], ['revenus', 'Revenus libéraux'], ['charges', 'Charges externes'], ['biens', 'Biens & imports'], ['prelevements', 'Prélèvements']];
 const ESPACE = ' ';
+// Mode présentation : les textes du diagramme sont agrandis de ce facteur.
+const AGRANDISSEMENT = 1.35;
+const ZOOM_MIN = 0.4, ZOOM_MAX = 4;
+const borner = z => Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, z));
+const SAISIE = /^(INPUT|SELECT|TEXTAREA)$/;
 
 function Puce({ label, actif, accent, desactive, onClick }) {
+  // encre calculée pour les accents en couleur fixe ; sinon celle de l'habillage
+  const encre = accent && accent[0] === '#' ? `; --puce-encre: ${encreSur(accent)}` : '';
   return html`<button type="button" class="hf-puce" aria-pressed=${actif ? 'true' : 'false'} disabled=${!!desactive}
-    style=${actif && accent ? `--puce-accent: ${accent}` : ''} onClick=${onClick}>${label}</button>`;
+    style=${actif && accent ? `--puce-accent: ${accent}${encre}` : ''} onClick=${onClick}>${label}</button>`;
+}
+
+// Groupe de réglages : titre et puces, annoncés ensemble.
+function Groupe({ id, titre, classe, children }) {
+  return html`<div class="hf-groupe" role="group" aria-labelledby=${id}>
+    <span class="hf-groupe-titre" id=${id}>${titre}</span><div class=${'hf-puces' + (classe ? ' ' + classe : '')}>${children}</div>
+  </div>`;
 }
 
 export class App extends Component {
   constructor(props) {
     super(props);
     this.state = {
-      W: 1400, H: 720,
+      Wc: 1400, Hc: 720,
       year: props.modele.DEFAULT_YEAR, theme: 'sobre', colorMode: 'neutre', detail: DETAIL_VIDE, profession: '',
       activeFin: null, activeGroup: null, perimetre: 'csbm',
-      hoverNode: null, selected: null, limites: false,
+      hoverNode: null, selected: null, limites: false, tableau: false,
+      reglagesOuverts: false, presentation: false, exportEnCours: false,
       z: 1, px: 0, py: 0, yOver: {},
     };
     this.importations = {};
+    this.pointeurs = new Map();
   }
 
   componentDidMount() {
     this.observateur = new ResizeObserver(es => {
       const r = es[0].contentRect;
-      this.setState({ W: Math.max(900, Math.round(r.width)), H: Math.max(520, Math.round(r.height)) });
+      this.setState({ Wc: Math.round(r.width), Hc: Math.round(r.height) });
     });
     if (this.conteneur) this.observateur.observe(this.conteneur);
     window.addEventListener('pointermove', this.onMove);
     window.addEventListener('pointerup', this.onUp);
+    window.addEventListener('pointercancel', this.onUp);
     window.addEventListener('keydown', this.onKey);
+    document.addEventListener('fullscreenchange', this.onPleinEcran);
+    // les libellés sont ajustés à la place disponible : nouvelle mesure une fois les polices chargées
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => this.forceUpdate());
   }
 
   componentWillUnmount() {
     this.observateur.disconnect();
     window.removeEventListener('pointermove', this.onMove);
     window.removeEventListener('pointerup', this.onUp);
+    window.removeEventListener('pointercancel', this.onUp);
     window.removeEventListener('keydown', this.onKey);
+    document.removeEventListener('fullscreenchange', this.onPleinEcran);
     if (this.conteneur) this.conteneur.removeEventListener('wheel', this.onWheel);
   }
 
@@ -72,41 +102,187 @@ export class App extends Component {
       el.addEventListener('wheel', this.onWheel, { passive: false });
     }
   };
+  refRacine = el => { this.racine = el; };
 
-  // ---- Interactions ----
+  // Dimensions logiques du diagramme (unités du viewBox). La mise en page exige
+  // au moins 900 × 520 : sur un écran plus petit, le diagramme est dessiné à
+  // cette taille minimale puis réduit d'un même facteur dans les deux sens, aux
+  // proportions de l'écran. En mode présentation, la surface logique est
+  // réduite pour agrandir les textes.
+  taille() {
+    const f = this.state.presentation ? AGRANDISSEMENT : 1;
+    const lw = this.state.Wc / f, lh = this.state.Hc / f;
+    if (!(lw > 0 && lh > 0)) return { W: 900, H: 520 };
+    const s = Math.min(1, lw / 900, lh / 520);
+    return { W: Math.max(900, Math.round(lw / s)), H: Math.max(520, Math.round(lh / s)) };
+  }
+
+  // Point de l'écran → coordonnées du viewBox, et facteur écran / viewBox.
+  versVue(x, y) {
+    const svg = this.conteneur && this.conteneur.querySelector('svg');
+    const m = svg && svg.getScreenCTM();
+    if (!m) return { x, y, k: 1 };
+    const p = new DOMPoint(x, y).matrixTransform(m.inverse());
+    return { x: p.x, y: p.y, k: m.a || 1 };
+  }
+
+  // ---- Interactions : zoom ----
+  zoomer(facteur, cx, cy) {
+    const z0 = this.state.z, z = borner(z0 * facteur), k = z / z0;
+    if (cx == null) { const { W, H } = this.taille(); cx = W / 2; cy = H / 2; }
+    this.setState({ z, px: cx - (cx - this.state.px) * k, py: cy - (cy - this.state.py) * k });
+  }
   onWheel = e => {
     e.preventDefault();
-    const r = this.conteneur.getBoundingClientRect();
-    const cx = e.clientX - r.left, cy = e.clientY - r.top, z0 = this.state.z;
-    const z = Math.min(4, Math.max(0.4, z0 * (e.deltaY < 0 ? 1.12 : 0.893))), k = z / z0;
-    this.setState({ z, px: cx - (cx - this.state.px) * k, py: cy - (cy - this.state.py) * k });
+    const p = this.versVue(e.clientX, e.clientY);
+    this.zoomer(e.deltaY < 0 ? 1.12 : 0.893, p.x, p.y);
   };
-  onBgDown = e => { this.action = { t: 'pan', x: e.clientX, y: e.clientY, px: this.state.px, py: this.state.py }; };
-  onNodeDown = id => e => {
-    e.stopPropagation();
-    const n = this.graph && this.graph.nodes[id];
-    this.action = { t: 'node', id, y: e.clientY, oy: n ? n.y : 0 };
+  recentrer = () => this.setState({ z: 1, px: 0, py: 0 });
+
+  // ---- Interactions : pointeurs (souris, stylet, doigts) ----
+  // Tous les pointeurs posés sur le diagramme sont suivis : deux doigts
+  // déclenchent le pincement (zoom et déplacement).
+  onPointerCapture = e => {
+    this.pointeurs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (this.pointeurs.size === 2) {
+      const [p, q] = [...this.pointeurs.values()];
+      const m = this.versVue((p.x + q.x) / 2, (p.y + q.y) / 2);
+      const { z, px, py } = this.state;
+      this.action = { t: 'pinch', d0: Math.hypot(p.x - q.x, p.y - q.y) || 1, z0: z, cx: (m.x - px) / z, cy: (m.y - py) / z };
+      this.dragged = true;
+    }
+  };
+  onBgDown = e => {
+    if (this.pointeurs.size > 1) return;
+    this.typeAppui = e.pointerType;
+    const { k } = this.versVue(e.clientX, e.clientY);
+    this.action = { t: 'pan', x: e.clientX, y: e.clientY, px: this.state.px, py: this.state.py, k };
     this.dragged = false;
   };
+  onNodeDown = id => e => {
+    e.stopPropagation();
+    if (this.pointeurs.size > 1) return;
+    // au doigt, glisser depuis un nœud déplace le diagramme (nœuds trop fins pour être saisis)
+    if (e.pointerType === 'touch') { this.onBgDown(e); return; }
+    this.typeAppui = e.pointerType;
+    this.dragged = false;
+    const n = this.graph && this.graph.nodes[id];
+    const { k } = this.versVue(e.clientX, e.clientY);
+    this.action = { t: 'node', id, y: e.clientY, oy: n ? n.y : 0, k };
+  };
   onMove = e => {
+    if (this.pointeurs.has(e.pointerId)) this.pointeurs.set(e.pointerId, { x: e.clientX, y: e.clientY });
     const a = this.action;
     if (!a) return;
-    if (a.t === 'pan') this.setState({ px: a.px + (e.clientX - a.x), py: a.py + (e.clientY - a.y) });
-    else if (a.t === 'node') {
+    if (a.t === 'pinch') {
+      if (this.pointeurs.size < 2) return;
+      const [p, q] = [...this.pointeurs.values()];
+      const z = borner(a.z0 * Math.hypot(p.x - q.x, p.y - q.y) / a.d0);
+      const m = this.versVue((p.x + q.x) / 2, (p.y + q.y) / 2);
+      this.setState({ z, px: m.x - a.cx * z, py: m.y - a.cy * z });
+    } else if (a.t === 'pan') {
+      if (Math.abs(e.clientX - a.x) + Math.abs(e.clientY - a.y) > 6) this.dragged = true;
+      this.setState({ px: a.px + (e.clientX - a.x) / a.k, py: a.py + (e.clientY - a.y) / a.k });
+    } else if (a.t === 'node') {
       if (Math.abs(e.clientY - a.y) > 3) this.dragged = true;
-      const dy = (e.clientY - a.y) / this.state.z;
+      const dy = (e.clientY - a.y) / (this.state.z * a.k);
       this.setState({ yOver: { ...this.state.yOver, [a.id]: a.oy + dy } });
     }
   };
-  onUp = () => { this.action = null; };
-  onNodeClick = id => () => {
+  onUp = e => {
+    if (e && e.pointerId != null) this.pointeurs.delete(e.pointerId);
+    if (!this.action || this.action.t !== 'pinch' || this.pointeurs.size < 2) this.action = null;
+  };
+  onBgClick = () => {
     if (this.dragged) { this.dragged = false; return; }
+    this.setState({ hoverNode: null });
+  };
+
+  // ---- Interactions : nœuds ----
+  // Souris et stylet : survol. Clavier : le focus vaut survol. Doigt : un
+  // premier toucher vaut survol, un second ouvre la fiche.
+  survoler(id, tactile = false) {
+    this.survolTactile = tactile;
+    if (this.state.hoverNode !== id) this.setState({ hoverNode: id });
+  }
+  quitter(id) { if (this.state.hoverNode === id) this.setState({ hoverNode: null }); }
+  onNodeEnter = id => e => { if (e.pointerType !== 'touch' && !this.action) this.survoler(id); };
+  onNodeLeave = id => e => { if (e.pointerType !== 'touch' && !(this.action && this.action.t === 'node')) this.quitter(id); };
+  onNodeFocus = id => () => { if (this.typeAppui !== 'touch') this.survoler(id); };
+  onNodeBlur = id => () => this.quitter(id);
+  onNodeKey = id => e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this.typeAppui = null; this.setState({ selected: id, hoverNode: id }); }
+  };
+  onNodeClick = id => () => {
+    const toucher = this.typeAppui === 'touch';
+    this.typeAppui = null;
+    if (this.dragged) { this.dragged = false; return; }
+    if (toucher && this.state.hoverNode !== id) { this.survoler(id, true); return; }
     this.setState({ selected: id });
   };
-  onKey = e => {
-    if (e.key === 'Escape' && (this.state.selected || this.state.limites)) this.setState({ selected: null, limites: false });
+
+  // ---- Clavier ----
+  // Lien d'évitement : le focus va au premier nœud du diagramme.
+  allerAuDiagramme = e => {
+    e.preventDefault();
+    const premier = this.conteneur && this.conteneur.querySelector('[data-noeud]');
+    if (premier) premier.focus();
   };
-  fermer = () => this.setState({ selected: null, limites: false });
+  onKey = e => {
+    const S = this.state;
+    const fenetre = S.selected || S.limites || S.tableau;
+    if (e.key === 'Escape') {
+      if (fenetre) this.fermer();
+      else if (S.presentation) this.basculerPresentation(false);
+      return;
+    }
+    if ((e.key === 'p' || e.key === 'P') && !fenetre && !e.ctrlKey && !e.metaKey && !e.altKey && !SAISIE.test((e.target && e.target.tagName) || '')) {
+      e.preventDefault();
+      this.basculerPresentation();
+    }
+  };
+  fermer = () => this.setState({ selected: null, limites: false, tableau: false });
+
+  // ---- Mode présentation ----
+  basculerPresentation = (actif = !this.state.presentation) => {
+    if (actif === this.state.presentation) return;
+    this.setState({ presentation: actif, z: 1, px: 0, py: 0, hoverNode: null });
+    const racine = this.racine;
+    if (actif && racine && racine.requestFullscreen && !document.fullscreenElement) {
+      racine.requestFullscreen().catch(() => { /* plein écran refusé : la page seule passe en présentation */ });
+    } else if (!actif && document.fullscreenElement && document.exitFullscreen) {
+      document.exitFullscreen().catch(() => {});
+    }
+  };
+  onPleinEcran = () => {
+    if (!document.fullscreenElement && this.state.presentation) this.setState({ presentation: false, z: 1, px: 0, py: 0 });
+  };
+
+  // ---- Exports ----
+  nomFichier(ext) { return `sankhealth-${this.state.perimetre}-${this.state.year}.${ext}`; }
+  exporterCsv = () => {
+    const S = this.state, { modele, donnees } = this.props;
+    const csv = construireCsv({ graphe: this.graph, modele, donnees, annee: S.year, perimetre: S.perimetre });
+    telecharger(csv, this.nomFichier('csv'), 'text/csv;charset=utf-8');
+  };
+  exporterImage = async format => {
+    const svg = this.conteneur && this.conteneur.querySelector('svg');
+    if (!svg || this.state.exportEnCours) return;
+    this.setState({ exportEnCours: true });
+    try {
+      const S = this.state, M = this.props.modele, P = this.palette(), site = this.props.donnees.site;
+      const adresse = location.origin + location.pathname;
+      const legende = `Les flux financiers de la santé en France · ${M.PERIMETRES[S.perimetre].libelle} ${S.year} · Agrégats : DREES, Comptes de la santé ; découpage de travail estimé (nœuds hachurés) · ${adresse} · version ${site.version}`;
+      const image = await svgAutonome(svg, { legende, fond: P.bg, encre: P.muted });
+      if (format === 'svg') telecharger(image.texte, this.nomFichier('svg'), 'image/svg+xml');
+      else telecharger(await pngDepuisSvg(image, 2), this.nomFichier('png'), 'image/png');
+    } catch (erreur) {
+      console.warn('Export impossible :', erreur);
+    } finally {
+      this.setState({ exportEnCours: false });
+    }
+  };
+
   reinitialiser = () => this.setState({
     activeFin: null, activeGroup: null, perimetre: 'csbm', colorMode: 'neutre', detail: DETAIL_VIDE, profession: '',
     z: 1, px: 0, py: 0, yOver: {}, hoverNode: null,
@@ -239,82 +415,110 @@ export class App extends Component {
     let infobulle = null;
     if (S.hoverNode && g && g.nodes[S.hoverNode]) {
       const n = g.nodes[S.hoverNode];
-      infobulle = { nom: n.label, montant: fmt(n.value), part: '· ' + pct(n.value, g.total) + ' ' + dePerimetre(perim.libelle) + ' · cliquez pour la fiche' };
+      const geste = this.survolTactile ? 'touchez à nouveau pour la fiche' : 'cliquez ou appuyez sur Entrée pour la fiche';
+      infobulle = { nom: n.label, montant: fmt(n.value), part: '· ' + pct(n.value, g.total) + ' ' + dePerimetre(perim.libelle) + ' · ' + geste };
     }
 
-    // Légende
+    // Légende de la vue affichée
     const pastille = c => html`<span class="pastille" style=${{ background: c }}></span>`;
     const mode = MODES_COULEUR.find(m => m.id === S.colorMode);
-    const legende = [
-      ['AMO + État', M.FINANCEURS[0].color], ['AMC', M.FINANCEURS[1].color], ['Ménages', M.FINANCEURS[2].color],
-      ['Établissements', M.CATS.hop_pub.color], ['Professions de ville', M.CATS.ville.color], ['Pharma & biens méd.', M.CATS.medicament.color],
-      ['Salaires', M.GROUPS.salaires.color], ['Revenus libéraux', M.GROUPS.revenus.color], ['Charges externes', M.GROUPS.charges.color],
-      ['Biens & imports', M.GROUPS.biens.color], ['Prélèvements', M.GROUPS.prelevements.color], ['Autres', M.GROUPS.autres.color],
-    ];
-    const ecartsVisibles = g && Object.values(g.nodes).some(n => n.kind === 'ecart');
+    const legende = g ? legendeDeLaVue(g, M, S.perimetre) : { sections: [], estimation: false, ecart: false };
 
     const fiche = S.selected ? contenuFiche(this, S.selected) : null;
     const site = D.site, pied = D.textes.pied_de_page;
+    const classes = 'hf-root' + (S.reglagesOuverts ? ' reglages-ouverts' : '') + (S.presentation ? ' presentation' : '');
 
-    return html`<div class="hf-root" data-style=${S.theme}>
+    return html`<div class=${classes} data-style=${S.theme} ref=${this.refRacine}>
+      <a class="hf-evitement" href="#hf-diagramme" onClick=${this.allerAuDiagramme}>Aller au diagramme</a>
       <header class="hf-entete">
-        <div style="min-width: 0">
+        <div class="hf-titre">
           <div class="surtitre">Cartographie interactive · Comptes de la santé</div>
           <h1>Les flux financiers de la santé en France</h1>
-          <div class="chapo">Financeurs → acteurs → intermédiaires → destinations. Survolez un nœud pour voir le montant de chaque connecteur. <strong>Source : DREES, Comptes de la santé.</strong></div>
+          <p class="chapo">Financeurs → acteurs → intermédiaires → destinations. Survolez ou touchez un nœud pour voir le montant de chaque connecteur. <strong>Source : DREES, Comptes de la santé.</strong></p>
         </div>
         <div class="reglages">
-          <div class="reglage"><div class="reglage-titre">Année</div><div class="hf-puces">${annees}</div></div>
-          <div class="reglage"><div class="reglage-titre">Style</div><div class="hf-puces">${habillages}</div></div>
+          <div class="reglage" role="group" aria-labelledby="hf-titre-annee"><div class="reglage-titre" id="hf-titre-annee">Année</div><div class="hf-puces">${annees}</div></div>
+          <div class="reglage" role="group" aria-labelledby="hf-titre-style"><div class="reglage-titre" id="hf-titre-style">Style</div><div class="hf-puces">${habillages}</div></div>
         </div>
       </header>
 
-      <div class="hf-indicateurs">
+      <section class="hf-indicateurs" aria-label="Indicateurs clés">
         ${kpis.map(k => html`<div class=${'hf-indicateur' + (k.fort ? ' fort' : '')}>
           <div class="libelle">${k.label}</div>
           <div class="valeur hf-num">${k.value}</div>
           <div class="detail">${k.sub}</div>
         </div>`)}
-      </div>
+      </section>
 
-      <div class="hf-barre">
-        <div class="hf-groupe"><span class="hf-groupe-titre">Périmètre</span><div class="hf-puces">${perimetres}</div></div>
-        <div class="hf-groupe"><span class="hf-groupe-titre">Couleurs</span><div class="hf-puces retour">${couleurs}</div></div>
-        <div class="hf-groupe"><span class="hf-groupe-titre">Détails</span><div class="hf-puces">${details}</div></div>
-        <button type="button" class="hf-reinitialiser" onClick=${this.reinitialiser}>↺ Réinitialiser</button>
-      </div>
-
-      <div class="hf-barre filtres">
-        <div class="hf-groupe"><span class="hf-groupe-titre">Financeur</span><div class="hf-puces retour">${financeurs}</div></div>
-        <div class="hf-groupe"><span class="hf-groupe-titre">Destination</span><div class="hf-puces retour">${destinations}</div></div>
-        <div class="hf-groupe">
-          <span class="hf-groupe-titre">Profession</span>
-          <select class="hf-select" aria-label="Profession" value=${S.profession} onChange=${e => this.setState({ profession: e.target.value, hoverNode: null })}>
-            <option value="">Toutes les professions</option>
-            ${M.PROFESSIONS.map(p => html`<option value=${p.id}>${p.label}</option>`)}
-          </select>
+      <button type="button" class="hf-replier" aria-expanded=${S.reglagesOuverts ? 'true' : 'false'} aria-controls="hf-reglages"
+        onClick=${() => this.setState({ reglagesOuverts: !S.reglagesOuverts })}>
+        <span aria-hidden="true">${S.reglagesOuverts ? '▾' : '▸'}</span> Réglages et filtres
+      </button>
+      <section class="hf-reglages" id="hf-reglages" aria-label="Réglages et filtres">
+        <div class="hf-barre">
+          <${Groupe} id="hf-g-perimetre" titre="Périmètre">${perimetres}<//>
+          <${Groupe} id="hf-g-couleurs" titre="Couleurs" classe="retour">${couleurs}<//>
+          <${Groupe} id="hf-g-details" titre="Détails">${details}<//>
+          <button type="button" class="hf-reinitialiser" onClick=${this.reinitialiser}>↺ Réinitialiser</button>
         </div>
-      </div>
+
+        <div class="hf-barre filtres">
+          <${Groupe} id="hf-g-financeur" titre="Financeur" classe="retour">${financeurs}<//>
+          <${Groupe} id="hf-g-destination" titre="Destination" classe="retour">${destinations}<//>
+          <div class="hf-groupe">
+            <label class="hf-groupe-titre" for="hf-profession">Profession</label>
+            <select class="hf-select" id="hf-profession" value=${S.profession} onChange=${e => this.setState({ profession: e.target.value, hoverNode: null })}>
+              <option value="">Toutes les professions</option>
+              ${M.PROFESSIONS.map(p => html`<option value=${p.id}>${p.label}</option>`)}
+            </select>
+          </div>
+        </div>
+      </section>
 
       ${bandeau ? html`<div class="hf-bandeau"><strong>${bandeau.titre}</strong> · ${bandeau.note}</div>` : null}
 
-      <div class="hf-diagramme" ref=${this.refConteneur}>
-        ${diagramme}
-        ${infobulle ? html`<div class="hf-infobulle">
-          <div class="nom">${infobulle.nom}</div>
-          <div class="hf-num"><span class="montant">${infobulle.montant}</span> <span class="part">${infobulle.part}</span></div>
-        </div>` : null}
-      </div>
-      <div class="hf-aide">${D.textes.aide_diagramme}</div>
+      <main class="hf-principal">
+        <div class="hf-outils">
+          <span class="hf-titre-presentation">${perim.libelle} ${S.year} · Les flux financiers de la santé en France</span>
+          <button type="button" class="hf-outil" onClick=${set({ tableau: true })}>Tableau des flux</button>
+          <div class="hf-outils-groupe" role="group" aria-labelledby="hf-g-exporter">
+            <span class="hf-outils-titre" id="hf-g-exporter">Exporter</span>
+            <button type="button" class="hf-outil" aria-label="Exporter l'image en SVG" disabled=${S.exportEnCours} onClick=${() => this.exporterImage('svg')}>SVG</button>
+            <button type="button" class="hf-outil" aria-label="Exporter l'image en PNG" disabled=${S.exportEnCours} onClick=${() => this.exporterImage('png')}>PNG</button>
+            <button type="button" class="hf-outil" aria-label="Exporter les données en CSV" onClick=${this.exporterCsv}>CSV</button>
+          </div>
+          <div class="hf-outils-groupe hf-zoom" role="group" aria-label="Zoom">
+            <button type="button" class="hf-outil" aria-label="Zoom arrière" onClick=${() => this.zoomer(1 / 1.25)}>−</button>
+            <button type="button" class="hf-outil" aria-label="Zoom avant" onClick=${() => this.zoomer(1.25)}>+</button>
+            <button type="button" class="hf-outil" aria-label="Recentrer le diagramme" onClick=${this.recentrer}>⟲</button>
+          </div>
+          <button type="button" class="hf-outil hf-presentation" aria-pressed=${S.presentation ? 'true' : 'false'} aria-keyshortcuts="P"
+            title="Mode présentation (touche P ; Échap pour sortir)" onClick=${() => this.basculerPresentation()}>
+            ${S.presentation ? 'Quitter la présentation' : 'Présentation'}
+          </button>
+        </div>
 
-      <div class="hf-legende">
-        <span class="etiquette">Légende</span>
-        <span class="titre">${mode ? mode.desc : 'Couleur des nœuds'} :</span>
-        ${legende.map(([l, c]) => html`<span class="element">${pastille(c)}${l}</span>`)}
-        <span class="element"><span class="hachures"></span>estimation</span>
-        ${ecartsVisibles ? html`<span class="element"><span class="hachures ecart"></span>écart de répartition</span>` : null}
-        <span class="methodo">${D.textes.note_methodologique}</span>
-      </div>
+        <div class="hf-diagramme" id="hf-diagramme" ref=${this.refConteneur} onPointerDownCapture=${this.onPointerCapture}>
+          ${diagramme}
+          ${infobulle ? html`<div class="hf-infobulle">
+            <div class="nom">${infobulle.nom}</div>
+            <div class="hf-num"><span class="montant">${infobulle.montant}</span> <span class="part">${infobulle.part}</span></div>
+          </div>` : null}
+        </div>
+        <p class="hf-aide" id="hf-diagramme-aide">${D.textes.aide_diagramme}</p>
+
+        <section class="hf-legende" aria-labelledby="hf-legende-titre">
+          <span class="etiquette" id="hf-legende-titre">Légende</span>
+          <span class="titre">${mode ? mode.desc : 'Couleur des nœuds'}.</span>
+          ${legende.sections.map(sec => html`<span class="section" key=${sec.id}>
+            <span class="section-titre">${sec.titre} :</span>
+            ${sec.elements.map(e => html`<span class="element">${pastille(e.couleur)}${e.libelle}</span>`)}
+          </span>`)}
+          ${legende.estimation ? html`<span class="element"><span class="hachures"></span>estimation</span>` : null}
+          ${legende.ecart ? html`<span class="element"><span class="hachures ecart"></span>écart de répartition</span>` : null}
+          <span class="methodo">${D.textes.note_methodologique}</span>
+        </section>
+      </main>
 
       <footer class="hf-pied">
         <span class="signature">${pied.signature}</span>
@@ -328,6 +532,7 @@ export class App extends Component {
 
       <${Fiche} fiche=${fiche} fermer=${this.fermer} />
       ${S.limites ? html`<${Limites} textes=${D.textes} fermer=${this.fermer} />` : null}
+      ${S.tableau ? html`<${TableauFlux} app=${this} fermer=${this.fermer} />` : null}
     </div>`;
   }
 }

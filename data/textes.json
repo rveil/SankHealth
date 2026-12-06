@@ -138,7 +138,7 @@
     }
   },
   "note_methodologique": "Agrégats (CSBM, financement) : DREES, Comptes de la santé. Emploi des ressources par les offreurs : comptes publiés (Insee, Ésane 2023 ; DREES, comptes de la santé et comptes des établissements), complétés d'hypothèses bornées par des fourchettes ; la structure 2023 est appliquée aux autres années. Nœuds hachurés = estimation.",
-  "aide_diagramme": "Molette : zoom · glisser le fond : déplacer · glisser un nœud : réordonner · survol : montants des connecteurs",
+  "aide_diagramme": "Molette ou deux doigts : zoom · glisser le fond : déplacer · glisser un nœud : réordonner · survol, toucher ou Tab : montants des connecteurs · clic, second toucher ou Entrée : fiche · P : mode présentation, Échap pour en sortir",
   "pied_de_page": {
     "signature": "Raphaël Veil",
     "prototype": "Prototype : chiffres en cours de fiabilisation"
@@ -177,7 +177,7 @@
       },
       {
         "titre": "Usage",
-        "texte": "La page est conçue pour un écran d'ordinateur ; elle n'est pas encore adaptée à la tablette, au téléphone ni à la navigation au clavier."
+        "texte": "Sur téléphone, le diagramme est dessiné à la largeur minimale de l'écran d'ordinateur puis réduit : ses textes ne se lisent qu'après un zoom à deux doigts. Le tableau des flux en donne le contenu lisible à toute taille d'écran. Au clavier, les nœuds se parcourent dans l'ordre des colonnes ; ils ne se déplacent qu'à la souris."
       }
     ],
     "a_valider": true
