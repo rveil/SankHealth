@@ -7,17 +7,22 @@
 //   2. modèle complet, une fois retirés les nœuds et liens d'écart = original
 //      (la correction des écarts ne fait qu'ajouter).
 // Tolérance : 1e-9 Md€ (en pratique, les valeurs sont identiques au bit près).
+//
+// Le modèle est alimenté par les données de référence (tests/reference/donnees),
+// copie figée des valeurs du prototype : ce test vérifie la logique de calcul,
+// indépendamment de la correction ultérieure des valeurs. Un dernier test
+// vérifie qu'au lot 0 les données servies sont encore ces données de référence.
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { chargerTout, chargerOrigine, combinaisons, decrire, ANNEES, DETAILS } from './aides.mjs';
+import { chargerReference, chargerOrigine, combinaisons, decrire, ANNEES, DETAILS, FICHIERS_REFERENCE, lireJson } from './aides.mjs';
 import { computeGraph } from '../src/mise-en-page.js';
 import { resoudreProfil } from '../src/modele.js';
 import { extraireScripts, lireOrigineDepuisGit, COMMIT_ORIGINE } from '../outils/extraire-origine.mjs';
 import { lireTexte } from './aides.mjs';
 
 const TOL = 1e-9;
-const { donnees, modele } = await chargerTout();
+const { donnees, modele } = await chargerReference();
 const { HF_DATA, HF_LAYOUT } = chargerOrigine();
 
 const CHAMPS_NOEUD = ['id', 'label', 'kind', 'col', 'order', 'blockOrder', 'cat', 'group', 'so', 'finId', 'color', 'importPart'];
@@ -116,4 +121,13 @@ test('mise en page sans écarts identique à l\'original (positions, épaisseurs
 test('écart maximal constaté', () => {
   assert.ok(ecartMax <= TOL);
   console.log(`  écart maximal entre le modèle et l'original : ${ecartMax} Md€`);
+});
+
+// Lot 0 : les valeurs sont reprises telles quelles. Les lots 1 et 2, qui
+// corrigent les valeurs, retirent ce contrôle ; le test de non-régression
+// ci-dessus continue de porter sur les données de référence.
+test('lot 0 : les données servies sont identiques aux données de référence', () => {
+  for (const f of FICHIERS_REFERENCE) {
+    assert.deepEqual(lireJson(`data/${f}.json`), lireJson(`tests/reference/donnees/${f}.json`), f);
+  }
 });

@@ -152,8 +152,11 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
       await puce('2023').click(); await puce('Sobre').click();
     });
 
-    await t.test('survol : infobulle et montants des flux', async () => {
+    await t.test('survol : flux à la couleur du nœud, infobulle et montants des flux', async () => {
+      const couleurNoeud = await noeud('agg_es_pub').locator('rect').first().getAttribute('fill');
+      assert.ok(!(await attributs(liens, 'stroke')).includes(couleurNoeud));
       await noeud('agg_es_pub').hover();
+      assert.ok((await attributs(liens, 'stroke')).filter(c => c === couleurNoeud).length > 3, 'flux du nœud survolé à sa couleur');
       const bulle = page.locator('.hf-infobulle');
       await bulle.waitFor();
       assert.match(await bulle.textContent(), /Établissements publics.*Md€.*% de la CSBM/s);

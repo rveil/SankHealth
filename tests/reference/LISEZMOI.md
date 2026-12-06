@@ -7,6 +7,8 @@ Ces deux scripts sont extraits, sans modification, du fichier `index.html` empaq
 
 Ils servent uniquement au test de non-régression (`tests/non-regression.test.mjs`), qui vérifie que le modèle et la mise en page de `src/` produisent le même graphe que l'original. Ils ne sont pas chargés par le site.
 
+Le dossier `donnees/` est une copie figée, au lot 0, des fichiers de `data/` lus par le modèle (`agregats`, `consommation`, `emploi`, `nomenclature`), dont les valeurs sont celles du prototype. Le test de non-régression alimente le modèle avec cette copie : il contrôle la logique de calcul, et reste valable quand les lots 1 et 2 corrigent les valeurs de `data/`. Si une évolution du schéma de données l'exige, migrer cette copie sans changer ses valeurs.
+
 Pour les régénérer depuis l'historique git :
 
 ```bash

@@ -23,6 +23,18 @@ export async function chargerTout() {
   return { donnees, modele: creerModele(donnees) };
 }
 
+// Données de référence : copie figée, au lot 0, des fichiers lus par le modèle
+// (valeurs du prototype d'origine). Le test de non-régression s'y appuie, pour
+// que la correction des valeurs (lots 1 et 2) ne le fasse pas tomber.
+export const FICHIERS_REFERENCE = ['agregats', 'consommation', 'emploi', 'nomenclature'];
+export async function chargerReference() {
+  const donnees = await chargerDonnees(nom => {
+    const base = nom.replace(/\.json$/, '');
+    return lireJson((FICHIERS_REFERENCE.includes(base) ? 'tests/reference/donnees/' : 'data/') + nom);
+  });
+  return { donnees, modele: creerModele(donnees) };
+}
+
 // Modèle et mise en page d'origine, extraits du fichier empaqueté au commit
 // 3cdb023 (voir tests/reference/LISEZMOI.md).
 export function chargerOrigine() {

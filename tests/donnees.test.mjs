@@ -38,6 +38,10 @@ test('chaque enregistrement chiffré porte valeur, unité, année, statut, sourc
     assert.equal(typeof enr.reference, 'string', `${chemin} : référence`);
     assert.ok('date_controle' in enr, `${chemin} : date de contrôle`);
     assert.ok(enr.date_controle === null || DATE.test(enr.date_controle), `${chemin} : date de contrôle mal formée`);
+    if ('fourchette' in enr) {
+      const f = enr.fourchette;
+      assert.ok(Array.isArray(f) && f.length === 2 && f.every(Number.isFinite) && f[0] <= f[1], `${chemin} : fourchette [bas, haut]`);
+    }
   }
 });
 
