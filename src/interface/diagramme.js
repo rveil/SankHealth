@@ -81,6 +81,13 @@ export function rendreDiagramme(app) {
 
   // ----- nœuds et libellés -----
   const noeuds = [], libelles = [];
+  // emprises des libellés et des nœuds (unités du diagramme) : un montant de
+  // flux qui en recouvrirait une n'est pas affiché
+  const obstacles = [];
+  const boiteTexte = (x, y, texte, taille, poids, ancre = 'start') => {
+    const w = largeurTexte(texte, taille, poids), x0 = ancre === 'middle' ? x - w / 2 : x;
+    return { x0, x1: x0 + w, y0: y - taille * 0.8, y1: y + taille * 0.25 };
+  };
   // ordre du document (et de tabulation) : colonne par colonne, de haut en bas
   Object.values(g.nodes).sort((a, b) => a.col - b.col || a.y - b.y).forEach(n => {
     if (ondamMode && n.col >= 2) return;
@@ -108,6 +115,8 @@ export function rendreDiagramme(app) {
     // vue ONDAM : un poste seul dans son sous-objectif n'est pas libellé, le
     // libellé du sous-objectif (accolade) suffit et ne doit pas le chevaucher
     const soSeul = isOndam && n.so && (modele.SO.find(so => so.id === n.so) || { postes: [] }).postes.length === 1;
+    obstacles.push({ x0: n.x, x1: n.x + n.w, y0: n.y, y1: n.y + n.h });
+    if (!soSeul) obstacles.push(boiteTexte(xTexte, big ? cy - 1 : cy + 3, typeof txt === 'string' ? txt + (ecart ? ' · ' + fmt(n.value) : '') : String(txt), taille, poids));
     if (!soSeul) libelles.push(html`<text key=${'l' + n.id} data-col=${n.col} x=${xTexte} y=${big ? cy - 1 : cy + 3} text-anchor="start"
       font-size=${taille} font-weight=${poids}
       font-style=${ecart ? 'italic' : null} fill=${ecart ? P.muted : P.ink} ...${lc}>${txt}${valeurEcart}</text>`);
@@ -115,6 +124,7 @@ export function rendreDiagramme(app) {
     const colDetailed = (n.kind === 'financeur' && det.fin) || (n.kind === 'acteur' && det.off) || (n.kind === 'dest' && det.dest);
     const showVal = isOndam || ecart ? false : (!colDetailed || hov === n.id);
     if (showVal && (big || hov === n.id)) {
+      obstacles.push(boiteTexte(n.x + n.w + 6, cy + 11, fmt(n.value) + ecartNoeud(n), 10.5, 600));
       libelles.push(html`<text key=${'v' + n.id} data-col=${n.col} x=${n.x + n.w + 6} y=${cy + 11} text-anchor="start" font-size="10.5" font-weight="600" fill=${P.muted} ...${lc}>${fmt(n.value) + ecartNoeud(n)}</text>`);
     }
   });
@@ -165,10 +175,17 @@ export function rendreDiagramme(app) {
     else if (g.filtre) aMontrer = g.links.filter(l => (!ondamMode || l.kind === 'fin') && (ondamMode || g.nodes[l.a].col > 0) && l.width >= 8);
   }
   if (aMontrer) {
-    aMontrer.forEach(l => {
+    // les plus gros flux d'abord ; un montant qui recouvrirait un libellé, un
+    // nœud ou un autre montant n'est pas affiché (il reste dans l'infobulle,
+    // la fiche et le tableau des flux)
+    const coupe = (a, b) => a.x0 < b.x1 + 1 && b.x0 < a.x1 + 1 && a.y0 < b.y1 + 1 && b.y0 < a.y1 + 1;
+    aMontrer.slice().sort((p, q) => q.value - p.value).forEach(l => {
       if (l.width < 2 && !hov) return; // évite de surcharger une vue filtrée
       const mx = (l.sx + l.tx) / 2, my = (l.sy + l.ty) / 2;
-      montants.push(html`<text key=${'c' + l.a + l.b} x=${mx} y=${my + 3} text-anchor="middle" font-size="10.5" font-weight="700" fill=${P.ink}
+      const b = boiteTexte(mx, my + 3, fmt(l.value), 10.5, 700, 'middle');
+      if (obstacles.some(o => coupe(o, b))) return;
+      obstacles.push(b);
+      montants.push(html`<text key=${'c' + l.a + l.b} data-montant="" x=${mx} y=${my + 3} text-anchor="middle" font-size="10.5" font-weight="700" fill=${P.ink}
         paint-order="stroke" stroke=${P.halo} stroke-width="3" stroke-linejoin="round" pointer-events="none">${fmt(l.value)}</text>`);
     });
   }
