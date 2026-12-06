@@ -25,7 +25,8 @@ export function legendeDeLaVue(graphe, modele, perimetre) {
     if (n.prov && n.prov.statut === 'estime') estimation = true;
     if (n.kind === 'financeur') {
       const f = financeurs.find(x => x.id === n.id);
-      ajouter(sections[0], 'f:' + n.id, f ? f.short : n.label, f && f.color);
+      const court = perimetre === 'ondam' && modele.ONDAM_FINANCEUR ? modele.ONDAM_FINANCEUR.court : (f ? f.short : n.label);
+      ajouter(sections[0], 'f:' + n.id, court, f && f.color);
     } else if (n.kind === 'dest') {
       const gr = modele.GROUPS[n.group];
       ajouter(sections[3], 'g:' + n.group, gr.label, gr.color);

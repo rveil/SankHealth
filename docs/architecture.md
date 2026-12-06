@@ -21,6 +21,7 @@ assets/
   polices/              Public Sans et Spectral (woff2), licence OFL
   icone.svg, apercu.png icône de l'onglet, image d'aperçu de partage (1200 × 630)
 data/                   données (§ 3)
+sources/drees/          extrait brut des comptes de la santé de la DREES (jeu « cns_financement ») et son LISEZMOI
 src/
   main.js               point d'entrée : charge les données, crée le modèle, monte l'interface
   donnees.js            chargement des fichiers de données, parcours des enregistrements
@@ -37,6 +38,8 @@ vendor/                 Preact et htm, copiés de leurs paquets npm (voir vendor
 outils/
   serveur.mjs           serveur local qui reproduit l'adresse GitHub Pages
   extraire-origine.mjs  extrait du prototype d'origine les scripts de référence des tests
+  importer-drees.mjs    dérive de l'extrait DREES les financements des offreurs et les agrégats CSBM et DCSi
+  json.mjs              écriture des fichiers de données (mise en forme stable)
   captures.mjs          captures d'écran de la version courante (Playwright)
   profils-emploi.mjs    calcul des profils d'emploi (data/emploi.json) à partir des comptes publiés
 tests/                  tests node --test (§ 7), fichiers de référence, outils de test
@@ -51,8 +54,8 @@ docs/                   cadrage, architecture, captures avant/après
 | Fichier | Contenu |
 |---|---|
 | `sources.json` | Registre des sources : chaque chiffre y renvoie par un identifiant. |
-| `agregats.json` | Agrégats publiés par année : CSBM, DCSi, ONDAM, parts de financement de la CSBM ; base de projection des offreurs. |
-| `consommation.json` | **Bloc consommation** (financeur → poste → offreur) : financeurs, offreurs et leurs montants de base, clés de financement, postes hors CSBM, sous-objectifs et postes de l'ONDAM. |
+| `agregats.json` | Agrégats publiés par année : CSBM, DCSi et leur financement par financeur (DREES), ONDAM réalisé et ses sous-objectifs, indemnités journalières des soins de ville de l'ONDAM. |
+| `consommation.json` | **Bloc consommation** (financeur → poste → offreur) : financeurs, offreurs avec leur règle de correspondance aux postes de la DREES et leur financement par année et par financeur, postes hors CSBM, sous-objectifs et postes de l'ONDAM. |
 | `emploi.json` | **Bloc emploi des ressources** : destinations, profils d'emploi des offreurs, intermédiaires, clés de répartition communes (« blocs »), parts importées. |
 | `nomenclature.json` | Catégories d'offreurs, familles de destinations, nœuds d'écart, périmètres, professions. Pas de chiffre. |
 | `textes.json` | Textes des fiches, note méthodologique, aide, pied de page, panneau « Limites ». |
@@ -66,23 +69,31 @@ Tout chiffre est porté par un **enregistrement** : un objet qui contient un cha
 
 | Champ | Obligatoire | Contenu |
 |---|---|---|
-| `valeur` ou `valeurs` | oui | Un nombre, ou une série `{ clé: nombre }` dont tous les éléments partagent les métadonnées de l'enregistrement. |
+| `valeur`, `valeurs` ou `par_annee` | oui | Un nombre ; une série `{ clé: nombre }` ; ou une série par année `{ "AAAA": { clé: nombre } }`. Tous les éléments partagent les métadonnées de l'enregistrement. |
 | `unite` | oui | `Md€` ou `part` (fraction de 1 : 0,948 = 94,8 %). |
-| `annee` | oui | Année à laquelle se rapporte la valeur. |
+| `annee` | oui | Année à laquelle se rapporte la valeur ; `null` pour une série `par_annee`, dont les clés sont les années. |
 | `statut` | oui | `officiel` (repris tel quel d'une publication), `calcule` (dérivé de chiffres officiels par une règle explicite, décrite dans `methode`) ou `estime` (hypothèse de l'auteur). |
 | `source` | oui | Identifiant dans `sources.json`. `prototype` désigne les valeurs reprises du prototype d'origine sans source documentée. |
-| `reference` | oui | Localisation précise dans la source (tableau, fiche, page). Chaîne vide tant qu'elle n'est pas établie. |
+| `reference` | oui | Localisation précise dans la source (tableau, fiche, page). Pour un PDF, le numéro de page est celui du fichier (« p. 72 du PDF »), non celui imprimé en pied de page. Chaîne vide tant qu'elle n'est pas établie. |
 | `date_controle` | oui | Date (AAAA-MM-JJ) à laquelle la valeur a été confrontée à sa source ; `null` tant que ce n'est pas fait. |
 | `methode` | si `estime` ou `calcule` | Comment la valeur a été obtenue. Un chiffre estimé sans méthode doit au moins porter une `note`. |
 | `note` | non | Réserve ou point à vérifier. |
 | `fourchette` | non | Bornes d'une estimation (statut `estime`), dans l'unité de la valeur : `[bas, haut]` pour une `valeur`, `{ clé: [bas, haut] }` pour une série `valeurs` (toutes les clés n'ont pas à être bornées). |
 
-Exemple :
+Exemples :
 
 ```json
 "csbm": {
-  "valeur": 249, "unite": "Md€", "annee": 2023,
-  "statut": "officiel", "source": "drees", "reference": "", "date_controle": null
+  "valeur": 256.451579, "unite": "Md€", "annee": 2025, "statut": "officiel", "source": "drees_cns",
+  "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p00000 …, financeur f000, année 2025.",
+  "date_controle": "2026-12-06"
+}
+```
+
+```json
+"financement": {
+  "par_annee": { "2024": { "amo": 8.900691, "etat": 0.046606, "amc": 1.695503, "menages": 0.748449 }, "…": {} },
+  "unite": "Md€", "annee": null, "statut": "officiel", "source": "drees_cns", "reference": "…", "date_controle": "2026-12-06"
 }
 ```
 
@@ -113,27 +124,27 @@ Les profils et les blocs sont produits par `outils/profils-emploi.mjs`, qui cont
 ### 3.3 Le registre des sources
 
 ```json
-"drees": {
-  "libelle": "DREES — Comptes de la santé 2023",
-  "organisme": "DREES", "titre": "Comptes de la santé 2023",
-  "edition": null, "url": "https://…", "date_consultation": null,
-  "note": "…"
+"drees_cns": {
+  "libelle": "DREES — Comptes de la santé, édition 2026 (jeu « cns_financement »)",
+  "organisme": "DREES", "titre": "Les comptes de la santé — répartition par financeur …",
+  "edition": "Édition 2026 (données 2010 à 2025) …", "url": "https://data.drees.solidarites-sante.gouv.fr/…",
+  "date_consultation": "2026-12-06", "note": "…"
 }
 ```
 
-`libelle` est le texte affiché dans les fiches ; `url` vaut `null` quand aucun lien n'est disponible (le libellé est alors affiché sans lien). `edition` et `date_consultation` sont à renseigner au lot 1.
+`libelle` est le texte affiché dans les fiches ; `url` pointe vers le document ou le jeu de données utilisé, et vaut `null` quand aucun lien n'est disponible (le libellé est alors affiché sans lien). Une source consultée renseigne `edition` et `date_consultation` ; un chiffre n'a de `date_controle` que si sa source a été consultée ce jour-là (test).
 
 ### 3.4 Forme des autres fichiers
 
-**`agregats.json`** : `annee_par_defaut` ; `annees.{AAAA}` avec quatre enregistrements `csbm`, `dcsi`, `ondam` (Md€) et `financement_csbm` (série `secu`, `amc`, `menages`, en parts) ; `base_offreurs` (Md€), somme des montants de base des offreurs.
+**`agregats.json`** : `edition_drees` (édition des comptes de la santé, affichée dans la note méthodologique) ; `annee_par_defaut` ; `annees.{AAAA}` avec `donnees_provisoires` (facultatif) et les enregistrements `csbm`, `dcsi`, `ondam` (ONDAM réalisé), `financement_csbm` et `financement_dcsi` (séries par financeur détaillé, Md€), `ondam_sous_objectifs` (série par sous-objectif, Md€) et `ij` (indemnités journalières des soins de ville de l'ONDAM, assiette de la vue ONDAM). Le financement de la CSBM peut aussi être donné en parts (`unite: "part"`, par financeur du diagramme), forme de la copie de référence.
 
 **`consommation.json`** :
 
-- `financeurs`, `financeurs_detail` : `{ id, libelle, court, couleur }` ; `ventilation_secu` : enregistrement qui ventile « Assurance maladie + État » en `amo`, `etat`, `coll` ;
+- `financeurs` : `{ id, libelle, court, couleur, composantes }`, où `composantes` liste les financeurs détaillés qu'il regroupe (« secu » = `amo` + `etat`) ; `financeurs_detail` : `{ id, libelle, court, couleur }`. Financeurs détaillés et codes de la DREES : `amo` = Sécurité sociale (f110), `etat` = administrations publiques centrales et locales (f120), `amc` = organismes complémentaires (f200), `menages` (f300), `entreprises` (f400, hors CSBM) ;
 - `regroupements_offreurs` : `{ id, libelle, categorie, ordre }` (vue agrégée) ;
-- `offreurs` : `{ id, libelle, categorie, regroupement, montant_base, cle_financement }`, où `montant_base` (Md€, 2023) et `cle_financement` (série `secu`, `amc`, `menages`) sont des enregistrements ;
-- `postes_hors_csbm` : même forme, sans regroupement, avec `perimetres` (liste des périmètres où le poste apparaît : `dcsi`, `ondam`) ;
-- `ondam.sous_objectifs` : `{ id, libelle, montant, postes }` ; `ondam.postes` : `{ id, libelle, categorie, assiette }`, où `assiette` vaut `regroupement` (part AMO + État d'un regroupement d'offreurs), `poste_hors_csbm` (montant de base d'un poste hors CSBM) ou `sous_objectif` (poste seul dans son sous-objectif).
+- `offreurs` : `{ id, libelle, categorie, regroupement, drees, financement }`. `drees` est la règle de correspondance : `postes` (codes de postes de la DREES dont l'offreur est la somme), `poids` (enregistrement facultatif : poids relatif quand plusieurs offreurs se partagent les mêmes postes), `report_negatif` (facultatif : report d'un montant négatif publié sur un autre offreur). `financement` est l'enregistrement `par_annee` (Md€ par financeur détaillé) que `outils/importer-drees.mjs` en dérive ; son statut est `officiel` (un poste repris tel quel), `calcule` (somme de postes, poste obtenu par différence, report) ou `estime` (part d'un poste) ;
+- `postes_hors_csbm` : `{ id, libelle, categorie, perimetres, drees, financement }` pour les postes de la DCSi (soins de longue durée, prévention, gouvernance) ; un poste propre à l'ONDAM (indemnités journalières) porte à la place `montant_agregat`, clé de l'agrégat annuel qui donne son montant ;
+- `ondam` : `financeur` (libellé du financeur de la vue), `assiette_financeurs` (financeurs détaillés de l'assiette « regroupement »), `sous_objectifs` : `{ id, libelle, postes }` (montants dans `agregats.json`), `postes` : `{ id, libelle, categorie, assiette }`, où `assiette` vaut `regroupement` (financement par la Sécurité sociale des offreurs d'un regroupement, l'année affichée), `poste_hors_csbm` (montant du poste hors CSBM) ou `sous_objectif` (poste seul dans son sous-objectif).
 
 **`emploi.json`** :
 
@@ -143,9 +154,9 @@ Les profils et les blocs sont produits par `outils/profils-emploi.mjs`, qui cont
 - `blocs` : clés de répartition communes, en séries totalisant 100 % (répartition des salaires hospitaliers médicaux et non médicaux par métier) ;
 - `profils` : voir § 3.2 ; chaque offreur et chaque intermédiaire relève d'un seul profil.
 
-**`nomenclature.json`** : `categories` et `familles` (`{ id, libelle, couleur, ordre }`), `noeuds_ecart` (`{ id, libelle, colonne }`), `perimetres` (`{ id, libelle, nom_complet, note }` ; la note peut contenir `{montant}` et `{annee}`), `professions` (`{ id, libelle, offreurs }`).
+**`nomenclature.json`** : `categories` et `familles` (`{ id, libelle, couleur, ordre }`), `noeuds_ecart` (`{ id, libelle, colonne }`), `perimetres` (`{ id, libelle, nom_complet, note, indicateur }` ; la note peut contenir `{montant}` (agrégat du périmètre) et `{annee}` ; `indicateur` est le sous-titre du bandeau), `professions` (`{ id, libelle, offreurs }`).
 
-**`textes.json`** : `fiches.categories`, `fiches.noeuds`, `fiches.familles`, `fiches.financeurs`, chacun `{ id: { texte, sources, a_valider? } }` ; `note_methodologique`, `aide_diagramme` ; `pied_de_page` (`signature`, `prototype`) ; `limites` (`titre`, `introduction`, `points: [{ titre, texte }]`). `a_valider: true` signale un texte provisoire : la fiche l'indique au lecteur.
+**`textes.json`** : `fiches.categories`, `fiches.noeuds`, `fiches.familles`, `fiches.financeurs`, chacun `{ id: { texte, sources, a_valider? } }` ; `note_methodologique` (peut contenir `{annee}`, `{edition}` et `{provisoire}`), `aide_diagramme` ; `pied_de_page` (`signature`, `prototype`) ; `limites` (`titre`, `introduction`, `points: [{ titre, texte }]`). `a_valider: true` signale un texte provisoire : la fiche l'indique au lecteur.
 
 ## 4. Modèle de calcul
 
@@ -153,23 +164,24 @@ Les profils et les blocs sont produits par `outils/profils-emploi.mjs`, qui cont
 
 Le graphe a quatre colonnes : financeurs (0), offreurs ou postes (1), intermédiaires (2), destinations (3).
 
-- **Montant d'un offreur** pour l'année affichée : `montant_base × CSBM(année) / base_offreurs`.
-- **Financeurs → offreurs** : montant de l'offreur × clé de financement.
-- **Offreurs → intermédiaires et destinations** (CSBM seulement) : montant × profil d'emploi ; puis intermédiaires → destinations selon leur propre profil. Le profil est appliqué à toutes les années (structure 2023).
-- **Calage** : la colonne des financeurs est ramenée exactement au total publié du périmètre.
-- **DCSi** : offreurs de la CSBM et postes hors CSBM dont `perimetres` contient `dcsi` ; pas de colonne aval.
-- **ONDAM** : chaque sous-objectif (montant de son année, recalé sur l'ONDAM de l'année affichée) est réparti entre ses postes au prorata de leur assiette.
-- **Vues** : les colonnes peuvent être agrégées (regroupements) ou détaillées ; le financeur « Assurance maladie + État » peut être ventilé.
+- **Financeurs → offreurs** : pour l'année affichée, montant de chaque financeur détaillé lu dans `financement.par_annee`, regroupé par financeur du diagramme ; le lien garde le détail (`detail`). Le montant de l'offreur est la somme de ses financements.
+- **Offreurs → intermédiaires et destinations** (CSBM seulement) : montant × profil d'emploi ; puis intermédiaires → destinations selon leur propre profil. Le profil, établi sur les comptes 2023 (lot 2), est appliqué à toutes les années ; la note méthodologique le rappelle pour l'année affichée.
+- **Pas de calage** : les colonnes sont la somme des montants des données. Les tests vérifient qu'elles égalent l'agrégat publié du périmètre et son financement, chaque année.
+- **DCSi** : offreurs de la CSBM et postes hors CSBM dont `perimetres` contient `dcsi` (soins de longue durée, prévention, gouvernance) ; pas de colonne aval.
+- **ONDAM** : chaque sous-objectif (montant réalisé de l'année) est réparti entre ses postes au prorata de leur assiette. Si les sous-objectifs publiés, arrondis, totalisent moins que l'ONDAM publié, l'écart est affiché dans un poste « Écart d'arrondi des sous-objectifs ».
+- **Vues** : les colonnes peuvent être agrégées (regroupements) ou détaillées ; le financeur « Assurance maladie + État » peut être ventilé en Sécurité sociale et État et collectivités, selon le détail porté par chaque lien.
 
 Le format du graphe (nœuds, liens) est documenté en tête de `src/modele.js`.
 
 ### 4.2 Statut affiché et provenance
 
-Chaque lien porte la **provenance** des enregistrements dont il dépend : leur statut le plus faible (`officiel` < `calcule` < `estime`) et leur date de contrôle la plus ancienne, ou aucune si l'un d'eux n'a pas été contrôlé (`src/statut.js`). Un nœud prend la provenance de ses flux entrants (sortants s'il n'en a pas), sauf s'il est ancré sur un agrégat : le financeur de la vue ONDAM et les postes seuls dans leur sous-objectif sont officiels.
+Chaque lien porte la **provenance** des enregistrements dont il dépend : leur statut le plus faible (`officiel` < `calcule` < `estime`) et leur date de contrôle la plus ancienne, ou aucune si l'un d'eux n'a pas été contrôlé (`src/statut.js`). Un nœud prend la provenance de ses flux entrants (sortants s'il n'en a pas), sauf s'il est ancré sur un agrégat : les financeurs (CSBM, DCSi : financement publié ; ONDAM : ONDAM publié), les postes seuls dans leur sous-objectif, et les regroupements qui contiennent tous les offreurs se partageant un poste de la DREES (le secteur hospitalier public, somme des cinq catégories estimées, est officiel).
 
 La provenance d'un flux d'un offreur vers une destination combine celle des seules composantes du profil qui alimentent cette destination.
 
 **Fourchettes.** Un flux dont la part porte une fourchette reçoit des bornes `bas` et `haut` (Md€), recalées et agrégées comme sa valeur. Un nœud dont un flux entrant est borné reçoit une `fourchette` : somme des bornes de ses flux entrants, les flux non bornés comptant pour leur valeur. Les importations (`importationsFourchette`) combinent les bornes des destinations et celles des parts importées.
+
+La fiche d'un offreur ou d'un poste dont le montant n'est pas repris tel quel affiche la méthode de son financement (répartition estimée, somme de postes, report d'un montant négatif publié). En vue ONDAM, un poste seul dans son sous-objectif n'est pas libellé : le libellé du sous-objectif suffit. Une année marquée `donnees_provisoires` est signalée près du choix de l'année, dans le bandeau, les fiches, le tableau des flux et les exports.
 
 À l'écran : un nœud estimé est hachuré ; la fiche affiche la pastille du statut réel, « Non contrôlé » tant qu'il n'y a pas de date de contrôle, et la fourchette quand elle existe (« Estimation : 37 à 47 Md€ ») ; le bandeau « Importations » affiche la sienne.
 
@@ -201,18 +213,20 @@ Ainsi, ce qui entre dans un nœud en sort. La fiche d'un offreur concerné et ce
 
 **Gestes.** Souris et stylet : survol, clic, glisser. Doigt : un premier toucher vaut survol, un second ouvre la fiche ; glisser déplace le diagramme, deux doigts zooment. Clavier : chaque nœud est un bouton (Tab, Entrée ou Espace), le focus vaut survol ; un lien d'évitement mène au diagramme ; P bascule le mode présentation, Échap ferme la fenêtre ouverte puis quitte la présentation.
 
-Le modèle et la mise en page sont des portages du prototype d'origine ; leur résultat est identique à l'original au bit près (test de non-régression).
+Le modèle et la mise en page sont des portages du prototype d'origine ; sur la copie de référence, leur résultat est identique à l'original, aux arrondis de calcul près (de l'ordre de 1e-13 Md€), pour les vues CSBM et ONDAM (test de non-régression).
 
 ## 6. Faire évoluer les données
 
 **Ajouter une source.** Ajouter une entrée à `data/sources.json` avec un identifiant court ; renseigner `organisme`, `titre`, `edition`, `url` et `date_consultation`.
+
+**Nouvelle édition des comptes de la santé.** Télécharger le jeu « cns_financement » de data.drees, refaire l'extrait de `sources/drees/` (voir son LISEZMOI), mettre à jour son empreinte dans `tests/drees.test.mjs`, l'édition (`edition_drees`, constante d'édition de `outils/importer-drees.mjs`, registre des sources), puis lancer `node outils/importer-drees.mjs` et `node --test`. Une nouvelle année demande aussi son ONDAM réalisé, ses sous-objectifs et ses indemnités journalières dans `agregats.json`. Les correspondances entre offreurs et postes de la DREES sont dans le champ `drees` de `consommation.json`.
 
 **Corriger ou ajouter un chiffre.**
 
 1. Modifier l'enregistrement : `valeur`, `statut`, `source`, `reference` ; `methode` s'il est calculé ou estimé.
 2. Une fois la valeur confrontée à sa source, renseigner `date_controle`.
 3. Lancer `node --test`. Les tests de conservation et de totaux signalent tout flux qui ne se conserve plus ou tout total qui s'écarte de l'agrégat ; mettre à jour, s'il y a lieu, les listes d'écarts connus qu'ils contiennent (`ECARTS_CONNUS`, `ECARTS_FINANCEMENT_CONNUS`).
-4. Le contrôle « les données servies sont identiques aux données de référence » a été retiré au lot 2 ; le test de non-régression, qui porte sur `tests/reference/donnees/`, continue de garantir la logique de calcul. Cette copie a été migrée au schéma des composantes sourcées sans changement de valeur.
+4. Le test de non-régression porte sur la copie de référence `tests/reference/donnees/` (valeurs du prototype, migrée au schéma du lot 1 par `tests/reference/migrer-lot1.mjs`) : il garantit la logique de calcul indépendamment des valeurs servies.
 
 **Modifier un profil d'emploi.** Modifier `outils/profils-emploi.mjs` (valeurs d'entrée et règles), lancer `node outils/profils-emploi.mjs` pour contrôler les totaux, puis `node outils/profils-emploi.mjs --ecrire`.
 
@@ -236,17 +250,18 @@ node --test
 
 | Test | Vérifie |
 |---|---|
-| `non-regression` | 3 années × 3 périmètres × 8 niveaux de détail : graphe et mise en page identiques à l'original (commit `3cdb023`). |
-| `conservation` | Profils et blocs à 100 % (liste des écarts connus vide) ; entrées = sorties pour chaque offreur et intermédiaire ; destinations = CSBM ; fourchettes bien formées et encadrant leur valeur ; mécanisme des écarts vérifié sur des données modifiées. |
-| `totaux` | Chaque colonne somme à l'agrégat publié, pour chaque année, périmètre et niveau de détail ; sous-objectifs ONDAM ; clés de financement. |
-| `donnees` | Forme des enregistrements, statut, source connue du registre, références croisées, textes à valider. |
+| `non-regression` | Sur la copie de référence : 3 années × 2 périmètres (CSBM, ONDAM) × 8 niveaux de détail, graphe et mise en page identiques à l'original (commit `3cdb023`). La vue DCSi n'est plus comparée : sa logique a changé au lot 1 (plus de projection ni de calage). |
+| `conservation` | Entrées = sorties pour chaque offreur et intermédiaire ; profils et blocs à 100 % (liste des écarts connus vide), écart net par année ; destinations = CSBM ; fourchettes bien formées et encadrant leur valeur ; mécanisme des écarts vérifié sur des données modifiées. |
+| `totaux` | Chaque colonne égale l'agrégat publié, pour chaque année, périmètre et niveau de détail ; montants et parts de financement égaux aux officiels (et au bandeau) ; somme des offreurs = CSBM ; sous-objectifs ONDAM = ONDAM, à l'écart d'arrondi affiché près. |
+| `drees` | Extrait DREES intact (empreinte) ; données servies identiques à ce que l'import recalcule ; additivité de la nomenclature ; statut des offreurs et des nœuds. |
+| `donnees` | Forme des enregistrements, statut, source connue du registre, date de contrôle cohérente avec la consultation de la source, références croisées, textes à valider. |
 | `domaines` | Aucune adresse de domaine tiers dans les fichiers servis, hors liens de sources ; ressources relatives et présentes. |
-| `fumee` | Si Playwright est installé : chargement depuis un serveur local, aucune requête hors origine, aucune erreur en console, réglages et interactions de l'inventaire (§ 3). Sinon, le test est sauté. |
+| `fumee` | Si Playwright est installé : chargement depuis un serveur local, aucune requête hors origine, aucune erreur en console, réglages et interactions de l'inventaire (§ 3), toutes les années des données proposées, valeurs du bandeau conformes aux données. Sinon, le test est sauté. |
 | `exports` | Export CSV (format tableur français, cohérence avec les totaux pour chaque année, périmètre et niveau de détail), légende de la vue, calcul des contrastes. |
 | `usage-en-direct` | Si Playwright est installé : téléphone et tablette (aucun débordement horizontal, réglages, toucher d'un nœud, déplacement et zoom à deux doigts), parcours au clavier, tableau des flux, exports CSV, SVG et PNG, mode présentation, légende, mouvement réduit. |
 | `accessibilite` | Si Playwright est installé : règles WCAG 2.1 A et AA d'axe-core sur la page et les fenêtres, dans les deux styles et sur téléphone ; contrastes calculés des textes du diagramme et des puces actives. |
 
-Captures d'écran de la version courante (Playwright requis) : `node outils/captures.mjs <dossier> [échelle] [format] [racine]`, sur ordinateur, téléphone et tablette ; `racine` sert une autre copie du site (version antérieure). Les captures avant/après du lot 0 sont dans `docs/captures/`, celles des lots 2 et 4 dans `docs/captures/lot-2/` et `docs/captures/lot-4/`.
+Captures d'écran de la version courante (Playwright requis) : `node outils/captures.mjs <dossier> [échelle] [format] [racine]`, sur ordinateur, téléphone et tablette ; `racine` sert une autre copie du site (version antérieure). Les captures avant/après du lot 0 sont dans `docs/captures/`, celles des lots 1, 2 et 4 dans `docs/captures/lot-1/`, `docs/captures/lot-2/` et `docs/captures/lot-4/`.
 
 ## 8. Choix techniques
 

@@ -46,13 +46,15 @@ export function chargerOrigine() {
   return { HF_DATA: ctx.window.HF_DATA, HF_LAYOUT: ctx.window.HF_LAYOUT };
 }
 
-export const ANNEES = [2021, 2022, 2023];
+// Années des données servies (lues dans data/agregats.json) et de la copie de référence.
+export const ANNEES = Object.keys(lireJson('data/agregats.json').annees).map(Number);
+export const ANNEES_REFERENCE = Object.keys(lireJson('tests/reference/donnees/agregats.json').annees).map(Number);
 export const PERIMETRES = ['csbm', 'ondam', 'dcsi'];
 export const DETAILS = [];
 for (const detailFin of [false, true]) for (const detailOff of [false, true]) for (const detailDest of [false, true]) DETAILS.push({ detailFin, detailOff, detailDest });
 
-export function* combinaisons() {
-  for (const annee of ANNEES) for (const perimetre of PERIMETRES) for (const d of DETAILS) yield { annee, opts: { perimetre, ...d } };
+export function* combinaisons(annees = ANNEES, perimetres = PERIMETRES) {
+  for (const annee of annees) for (const perimetre of perimetres) for (const d of DETAILS) yield { annee, opts: { perimetre, ...d } };
 }
 
 export const decrire = ({ annee, opts }) => `${annee} ${opts.perimetre} fin=${+opts.detailFin} off=${+opts.detailOff} dest=${+opts.detailDest}`;

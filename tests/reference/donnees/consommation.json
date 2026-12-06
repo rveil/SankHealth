@@ -1,28 +1,41 @@
 {
-  "description": "Bloc « consommation » : qui finance quel offreur ou quel poste (financeur → poste → offreur). Ce bloc pourra être alimenté demain par un système décisionnel. Les montants de base des offreurs sont ceux de 2023 ; pour une autre année, le modèle les multiplie par le rapport entre la CSBM de l'année et 248,6 Md€ (agregats.json, base_offreurs). Les clés de financement s'appliquent à toutes les années.",
+  "description": "Bloc « consommation » : qui finance quel offreur ou quel poste (financeur → poste → offreur). Ce bloc pourra être alimenté demain par un système décisionnel. Les montants de base des offreurs sont ceux de 2023 ; pour une autre année, le modèle les multiplie par le rapport entre la CSBM de l'année et 248,6 Md€ (agregats.json, base_offreurs). Les clés de financement s'appliquent à toutes les années. — Copie migrée au schéma du lot 1 (tests/reference/migrer-lot1.mjs).",
   "financeurs": [
-    {"id": "secu", "libelle": "Assurance maladie + État", "court": "AMO + État", "couleur": "#235e84"},
-    {"id": "amc", "libelle": "Organismes complémentaires", "court": "AMC", "couleur": "#d2a24c"},
-    {"id": "menages", "libelle": "Ménages (reste à charge)", "court": "Ménages", "couleur": "#4f9e7a"}
+    {
+      "id": "secu",
+      "libelle": "Assurance maladie + État",
+      "court": "AMO + État",
+      "couleur": "#235e84",
+      "composantes": ["amo", "etat", "coll"]
+    },
+    {
+      "id": "amc",
+      "libelle": "Organismes complémentaires",
+      "court": "AMC",
+      "couleur": "#d2a24c",
+      "composantes": ["amc"]
+    },
+    {
+      "id": "menages",
+      "libelle": "Ménages (reste à charge)",
+      "court": "Ménages",
+      "couleur": "#4f9e7a",
+      "composantes": ["menages"]
+    }
   ],
   "financeurs_detail": [
     {"id": "amo", "libelle": "Assurance maladie oblig. (AMO)", "court": "AMO", "couleur": "#235e84"},
     {"id": "etat", "libelle": "État (AME, C2S, dotations, prévention)", "court": "État", "couleur": "#5a7d96"},
     {"id": "coll", "libelle": "Collectivités locales", "court": "Collectivités", "couleur": "#9bb3c4"}
   ],
-  "ventilation_secu": {
-    "valeurs": {"amo": 0.948, "etat": 0.04, "coll": 0.012},
-    "unite": "part",
-    "annee": 2023,
-    "statut": "estime",
-    "source": "prototype",
-    "reference": "",
-    "date_controle": null,
-    "methode": "Répartition du bloc « Assurance maladie + État » entre ses composantes, saisie à la main dans le prototype ; utilisée quand la colonne des financeurs est détaillée."
-  },
   "regroupements_offreurs": [
     {"id": "agg_es_pub", "libelle": "Établissements publics", "categorie": "hop_pub", "ordre": 0},
-    {"id": "agg_es_priv", "libelle": "Établissements privés (cliniques, ESPIC)", "categorie": "hop_priv", "ordre": 1},
+    {
+      "id": "agg_es_priv",
+      "libelle": "Établissements privés (cliniques, ESPIC)",
+      "categorie": "hop_priv",
+      "ordre": 1
+    },
     {"id": "agg_med", "libelle": "Médecins libéraux", "categorie": "ville", "ordre": 2},
     {"id": "agg_paramed", "libelle": "Autres PS libéraux", "categorie": "ville", "ordre": 3},
     {"id": "agg_biologie", "libelle": "Laboratoires de biologie", "categorie": "labo", "ordre": 4},
@@ -36,25 +49,37 @@
       "libelle": "AP-HP",
       "categorie": "hop_pub",
       "regroupement": "agg_es_pub",
-      "montant_base": {
-        "valeur": 9.5,
+      "financement": {
+        "par_annee": {
+          "2021": {
+            "amo": 7.6377473290426385,
+            "etat": 0.32226781979082864,
+            "coll": 0.0966803459372486,
+            "amc": 0.2165778358809332,
+            "menages": 0.38984010458567975
+          },
+          "2022": {
+            "amo": 7.94433533386967,
+            "etat": 0.33520402252614645,
+            "coll": 0.10056120675784394,
+            "amc": 0.2252715205148834,
+            "menages": 0.40548873692679005
+          },
+          "2023": {
+            "amo": 8.389056395816574,
+            "etat": 0.35396862429605797,
+            "coll": 0.10619058728881739,
+            "amc": 0.23788213998390992,
+            "menages": 0.4281878519710378
+          }
+        },
         "unite": "Md€",
-        "annee": 2023,
+        "annee": null,
         "statut": "estime",
         "source": "prototype",
         "reference": "",
         "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
-      },
-      "cle_financement": {
-        "valeurs": {"secu": 0.93, "amc": 0.025, "menages": 0.045},
-        "unite": "part",
-        "annee": 2023,
-        "statut": "estime",
-        "source": "prototype",
-        "reference": "",
-        "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+        "methode": "Copie de référence (prototype d’origine) migrée au schéma du lot 1 : montant de base × CSBM de l’année / base des offreurs, réparti selon la clé de financement et la ventilation « Assurance maladie + État » du prototype."
       }
     },
     {
@@ -62,25 +87,37 @@
       "libelle": "Autres CHU / CHR",
       "categorie": "hop_pub",
       "regroupement": "agg_es_pub",
-      "montant_base": {
-        "valeur": 30,
+      "financement": {
+        "par_annee": {
+          "2021": {
+            "amo": 24.119202091713596,
+            "etat": 1.0176878519710377,
+            "coll": 0.30530635559131136,
+            "amc": 0.6839300080450523,
+            "menages": 1.2310740144810939
+          },
+          "2022": {
+            "amo": 25.0873747385358,
+            "etat": 1.0585390185036203,
+            "coll": 0.3175617055510861,
+            "amc": 0.7113837489943685,
+            "menages": 1.2804907481898633
+          },
+          "2023": {
+            "amo": 26.491757039420758,
+            "etat": 1.1177956556717619,
+            "coll": 0.3353386967015286,
+            "amc": 0.7512067578439261,
+            "menages": 1.3521721641190667
+          }
+        },
         "unite": "Md€",
-        "annee": 2023,
+        "annee": null,
         "statut": "estime",
         "source": "prototype",
         "reference": "",
         "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
-      },
-      "cle_financement": {
-        "valeurs": {"secu": 0.93, "amc": 0.025, "menages": 0.045},
-        "unite": "part",
-        "annee": 2023,
-        "statut": "estime",
-        "source": "prototype",
-        "reference": "",
-        "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+        "methode": "Copie de référence (prototype d’origine) migrée au schéma du lot 1 : montant de base × CSBM de l’année / base des offreurs, réparti selon la clé de financement et la ventilation « Assurance maladie + État » du prototype."
       }
     },
     {
@@ -88,25 +125,37 @@
       "libelle": "Centres Hospitaliers",
       "categorie": "hop_pub",
       "regroupement": "agg_es_pub",
-      "montant_base": {
-        "valeur": 45,
+      "financement": {
+        "par_annee": {
+          "2021": {
+            "amo": 36.567822526146415,
+            "etat": 1.542946098149638,
+            "coll": 0.46288382944489137,
+            "amc": 0.8207160096540628,
+            "menages": 1.6414320193081255
+          },
+          "2022": {
+            "amo": 38.035697184231694,
+            "etat": 1.6048817377312952,
+            "coll": 0.48146452131938855,
+            "amc": 0.8536604987932422,
+            "menages": 1.7073209975864845
+          },
+          "2023": {
+            "amo": 40.16492196299276,
+            "etat": 1.694722445695897,
+            "coll": 0.508416733708769,
+            "amc": 0.9014481094127111,
+            "menages": 1.8028962188254223
+          }
+        },
         "unite": "Md€",
-        "annee": 2023,
+        "annee": null,
         "statut": "estime",
         "source": "prototype",
         "reference": "",
         "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
-      },
-      "cle_financement": {
-        "valeurs": {"secu": 0.94, "amc": 0.02, "menages": 0.04},
-        "unite": "part",
-        "annee": 2023,
-        "statut": "estime",
-        "source": "prototype",
-        "reference": "",
-        "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+        "methode": "Copie de référence (prototype d’origine) migrée au schéma du lot 1 : montant de base × CSBM de l’année / base des offreurs, réparti selon la clé de financement et la ventilation « Assurance maladie + État » du prototype."
       }
     },
     {
@@ -114,25 +163,37 @@
       "libelle": "Autres établ. publics",
       "categorie": "hop_pub",
       "regroupement": "agg_es_pub",
-      "montant_base": {
-        "valeur": 9.2,
+      "financement": {
+        "par_annee": {
+          "2021": {
+            "amo": 7.396555308125501,
+            "etat": 0.31209094127111825,
+            "coll": 0.09362728238133547,
+            "amc": 0.20973853580048268,
+            "menages": 0.3775293644408688
+          },
+          "2022": {
+            "amo": 7.693461586484312,
+            "etat": 0.3246186323411102,
+            "coll": 0.09738558970233306,
+            "amc": 0.21815768302493965,
+            "menages": 0.3926838294448914
+          },
+          "2023": {
+            "amo": 8.124138825422364,
+            "etat": 0.34279066773934025,
+            "coll": 0.10283720032180207,
+            "amc": 0.2303700724054706,
+            "menages": 0.41466613032984706
+          }
+        },
         "unite": "Md€",
-        "annee": 2023,
+        "annee": null,
         "statut": "estime",
         "source": "prototype",
         "reference": "",
         "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
-      },
-      "cle_financement": {
-        "valeurs": {"secu": 0.93, "amc": 0.025, "menages": 0.045},
-        "unite": "part",
-        "annee": 2023,
-        "statut": "estime",
-        "source": "prototype",
-        "reference": "",
-        "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+        "methode": "Copie de référence (prototype d’origine) migrée au schéma du lot 1 : montant de base × CSBM de l’année / base des offreurs, réparti selon la clé de financement et la ventilation « Assurance maladie + État » du prototype."
       }
     },
     {
@@ -140,25 +201,37 @@
       "libelle": "ESPIC (dont CLCC)",
       "categorie": "hop_priv",
       "regroupement": "agg_es_priv",
-      "montant_base": {
-        "valeur": 6,
+      "financement": {
+        "par_annee": {
+          "2021": {
+            "amo": 4.66823266291231,
+            "etat": 0.1969718423169751,
+            "coll": 0.05909155269509253,
+            "amc": 0.27357200321802094,
+            "menages": 0.27357200321802094
+          },
+          "2022": {
+            "amo": 4.855620917135961,
+            "etat": 0.20487851971037813,
+            "coll": 0.06146355591311344,
+            "amc": 0.2845534995977474,
+            "menages": 0.2845534995977474
+          },
+          "2023": {
+            "amo": 5.127436846339501,
+            "etat": 0.21634754625905067,
+            "coll": 0.06490426387771521,
+            "amc": 0.3004827031375704,
+            "menages": 0.3004827031375704
+          }
+        },
         "unite": "Md€",
-        "annee": 2023,
+        "annee": null,
         "statut": "estime",
         "source": "prototype",
         "reference": "",
         "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
-      },
-      "cle_financement": {
-        "valeurs": {"secu": 0.9, "amc": 0.05, "menages": 0.05},
-        "unite": "part",
-        "annee": 2023,
-        "statut": "estime",
-        "source": "prototype",
-        "reference": "",
-        "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+        "methode": "Copie de référence (prototype d’origine) migrée au schéma du lot 1 : montant de base × CSBM de l’année / base des offreurs, réparti selon la clé de financement et la ventilation « Assurance maladie + État » du prototype."
       }
     },
     {
@@ -166,25 +239,37 @@
       "libelle": "Cliniques privées",
       "categorie": "hop_priv",
       "regroupement": "agg_es_priv",
-      "montant_base": {
-        "valeur": 22.4,
+      "financement": {
+        "par_annee": {
+          "2021": {
+            "amo": 17.04077819469026,
+            "etat": 0.7190201769911504,
+            "coll": 0.2157060530973451,
+            "amc": 1.429869670152856,
+            "menages": 1.0213354786806113
+          },
+          "2022": {
+            "amo": 17.724814725663716,
+            "etat": 0.7478824778761062,
+            "coll": 0.22436474336283185,
+            "amc": 1.4872662912308932,
+            "menages": 1.0623330651649237
+          },
+          "2023": {
+            "amo": 18.717043539823006,
+            "etat": 0.7897486725663717,
+            "coll": 0.2369246017699115,
+            "amc": 1.5705229283990347,
+            "menages": 1.1218020917135962
+          }
+        },
         "unite": "Md€",
-        "annee": 2023,
+        "annee": null,
         "statut": "estime",
         "source": "prototype",
         "reference": "",
         "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
-      },
-      "cle_financement": {
-        "valeurs": {"secu": 0.88, "amc": 0.07, "menages": 0.05},
-        "unite": "part",
-        "annee": 2023,
-        "statut": "estime",
-        "source": "prototype",
-        "reference": "",
-        "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+        "methode": "Copie de référence (prototype d’origine) migrée au schéma du lot 1 : montant de base × CSBM de l’année / base des offreurs, réparti selon la clé de financement et la ventilation « Assurance maladie + État » du prototype."
       }
     },
     {
@@ -192,25 +277,37 @@
       "libelle": "Médecins généralistes",
       "categorie": "ville",
       "regroupement": "agg_med",
-      "montant_base": {
-        "valeur": 9.5,
+      "financement": {
+        "par_annee": {
+          "2021": {
+            "amo": 5.91309470635559,
+            "etat": 0.24949766693483505,
+            "coll": 0.07484930008045051,
+            "amc": 1.559360418342719,
+            "menages": 0.8663113435237328
+          },
+          "2022": {
+            "amo": 6.150453161705551,
+            "etat": 0.2595127916331456,
+            "coll": 0.07785383748994369,
+            "amc": 1.6219549477071602,
+            "menages": 0.9010860820595336
+          },
+          "2023": {
+            "amo": 6.494753338696701,
+            "etat": 0.2740402252614642,
+            "coll": 0.08221206757843927,
+            "amc": 1.7127514078841513,
+            "menages": 0.9515285599356397
+          }
+        },
         "unite": "Md€",
-        "annee": 2023,
+        "annee": null,
         "statut": "estime",
         "source": "prototype",
         "reference": "",
         "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
-      },
-      "cle_financement": {
-        "valeurs": {"secu": 0.72, "amc": 0.18, "menages": 0.1},
-        "unite": "part",
-        "annee": 2023,
-        "statut": "estime",
-        "source": "prototype",
-        "reference": "",
-        "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+        "methode": "Copie de référence (prototype d’origine) migrée au schéma du lot 1 : montant de base × CSBM de l’année / base des offreurs, réparti selon la clé de financement et la ventilation « Assurance maladie + État » du prototype."
       }
     },
     {
@@ -218,25 +315,37 @@
       "libelle": "Médecins spécialistes",
       "categorie": "ville",
       "regroupement": "agg_med",
-      "montant_base": {
-        "valeur": 15.5,
+      "financement": {
+        "par_annee": {
+          "2021": {
+            "amo": 9.379689702333064,
+            "etat": 0.39576749798873684,
+            "coll": 0.11873024939662105,
+            "amc": 2.8269106999195497,
+            "menages": 1.4134553499597748
+          },
+          "2022": {
+            "amo": 9.756201287208366,
+            "etat": 0.4116540627514079,
+            "coll": 0.12349621882542237,
+            "amc": 2.9403861625100567,
+            "menages": 1.4701930812550283
+          },
+          "2023": {
+            "amo": 10.302349959774737,
+            "etat": 0.43469831053901853,
+            "coll": 0.13040949316170555,
+            "amc": 3.104987932421561,
+            "menages": 1.5524939662107804
+          }
+        },
         "unite": "Md€",
-        "annee": 2023,
+        "annee": null,
         "statut": "estime",
         "source": "prototype",
         "reference": "",
         "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
-      },
-      "cle_financement": {
-        "valeurs": {"secu": 0.7, "amc": 0.2, "menages": 0.1},
-        "unite": "part",
-        "annee": 2023,
-        "statut": "estime",
-        "source": "prototype",
-        "reference": "",
-        "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+        "methode": "Copie de référence (prototype d’origine) migrée au schéma du lot 1 : montant de base × CSBM de l’année / base des offreurs, réparti selon la clé de financement et la ventilation « Assurance maladie + État » du prototype."
       }
     },
     {
@@ -244,25 +353,37 @@
       "libelle": "Infirmiers (IDE)",
       "categorie": "ville",
       "regroupement": "agg_paramed",
-      "montant_base": {
-        "valeur": 10.5,
+      "financement": {
+        "par_annee": {
+          "2021": {
+            "amo": 7.443237634754625,
+            "etat": 0.314060659694288,
+            "coll": 0.0942181979082864,
+            "amc": 1.0532522123893806,
+            "menages": 0.6702514078841513
+          },
+          "2022": {
+            "amo": 7.742017795655671,
+            "etat": 0.326667417538214,
+            "coll": 0.0980002252614642,
+            "amc": 1.0955309734513274,
+            "menages": 0.6971560740144812
+          },
+          "2023": {
+            "amo": 8.17541319388576,
+            "etat": 0.3449541432019308,
+            "coll": 0.10348624296057923,
+            "amc": 1.156858407079646,
+            "menages": 0.7361826226870475
+          }
+        },
         "unite": "Md€",
-        "annee": 2023,
+        "annee": null,
         "statut": "estime",
         "source": "prototype",
         "reference": "",
         "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
-      },
-      "cle_financement": {
-        "valeurs": {"secu": 0.82, "amc": 0.11, "menages": 0.07},
-        "unite": "part",
-        "annee": 2023,
-        "statut": "estime",
-        "source": "prototype",
-        "reference": "",
-        "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+        "methode": "Copie de référence (prototype d’origine) migrée au schéma du lot 1 : montant de base × CSBM de l’année / base des offreurs, réparti selon la clé de financement et la ventilation « Assurance maladie + État » du prototype."
       }
     },
     {
@@ -270,25 +391,37 @@
       "libelle": "Masseurs-kinés (MK)",
       "categorie": "ville",
       "regroupement": "agg_paramed",
-      "montant_base": {
-        "valeur": 6,
+      "financement": {
+        "par_annee": {
+          "2021": {
+            "amo": 4.149540144810941,
+            "etat": 0.1750860820595334,
+            "coll": 0.05252582461786002,
+            "amc": 0.6565728077232502,
+            "menages": 0.4377152051488335
+          },
+          "2022": {
+            "amo": 4.316107481898633,
+            "etat": 0.18211423974255833,
+            "coll": 0.0546342719227675,
+            "amc": 0.6829283990345938,
+            "menages": 0.45528559935639584
+          },
+          "2023": {
+            "amo": 4.557721641190668,
+            "etat": 0.19230893000804508,
+            "coll": 0.057692679002413524,
+            "amc": 0.7211584875301689,
+            "menages": 0.48077232502011263
+          }
+        },
         "unite": "Md€",
-        "annee": 2023,
+        "annee": null,
         "statut": "estime",
         "source": "prototype",
         "reference": "",
         "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
-      },
-      "cle_financement": {
-        "valeurs": {"secu": 0.8, "amc": 0.12, "menages": 0.08},
-        "unite": "part",
-        "annee": 2023,
-        "statut": "estime",
-        "source": "prototype",
-        "reference": "",
-        "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+        "methode": "Copie de référence (prototype d’origine) migrée au schéma du lot 1 : montant de base × CSBM de l’année / base des offreurs, réparti selon la clé de financement et la ventilation « Assurance maladie + État » du prototype."
       }
     },
     {
@@ -296,25 +429,37 @@
       "libelle": "Sages-femmes",
       "categorie": "ville",
       "regroupement": "agg_paramed",
-      "montant_base": {
-        "valeur": 0.6,
+      "financement": {
+        "par_annee": {
+          "2021": {
+            "amo": 0.4460755655671761,
+            "etat": 0.018821753821399837,
+            "coll": 0.005646526146419951,
+            "amc": 0.043771520514883346,
+            "menages": 0.032828640386162504
+          },
+          "2022": {
+            "amo": 0.463981554304103,
+            "etat": 0.019577280772325022,
+            "coll": 0.005873184231697507,
+            "amc": 0.04552855993563958,
+            "menages": 0.034146419951729685
+          },
+          "2023": {
+            "amo": 0.48995507642799674,
+            "etat": 0.020673209975864842,
+            "coll": 0.006201962992759453,
+            "amc": 0.048077232502011256,
+            "menages": 0.03605792437650844
+          }
+        },
         "unite": "Md€",
-        "annee": 2023,
+        "annee": null,
         "statut": "estime",
         "source": "prototype",
         "reference": "",
         "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
-      },
-      "cle_financement": {
-        "valeurs": {"secu": 0.86, "amc": 0.08, "menages": 0.06},
-        "unite": "part",
-        "annee": 2023,
-        "statut": "estime",
-        "source": "prototype",
-        "reference": "",
-        "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+        "methode": "Copie de référence (prototype d’origine) migrée au schéma du lot 1 : montant de base × CSBM de l’année / base des offreurs, réparti selon la clé de financement et la ventilation « Assurance maladie + État » du prototype."
       }
     },
     {
@@ -322,25 +467,37 @@
       "libelle": "Autres auxiliaires méd.",
       "categorie": "ville",
       "regroupement": "agg_paramed",
-      "montant_base": {
-        "valeur": 2.8,
+      "financement": {
+        "par_annee": {
+          "2021": {
+            "amo": 1.936452067578439,
+            "etat": 0.0817068382944489,
+            "coll": 0.02451205148833467,
+            "amc": 0.30640064360418334,
+            "menages": 0.20426709573612226
+          },
+          "2022": {
+            "amo": 2.014183491552695,
+            "etat": 0.08498664521319389,
+            "coll": 0.02549599356395817,
+            "amc": 0.318699919549477,
+            "menages": 0.2124666130329847
+          },
+          "2023": {
+            "amo": 2.126936765888978,
+            "etat": 0.0897441673370877,
+            "coll": 0.02692325020112631,
+            "amc": 0.3365406275140788,
+            "menages": 0.22436041834271922
+          }
+        },
         "unite": "Md€",
-        "annee": 2023,
+        "annee": null,
         "statut": "estime",
         "source": "prototype",
         "reference": "",
         "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
-      },
-      "cle_financement": {
-        "valeurs": {"secu": 0.8, "amc": 0.12, "menages": 0.08},
-        "unite": "part",
-        "annee": 2023,
-        "statut": "estime",
-        "source": "prototype",
-        "reference": "",
-        "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+        "methode": "Copie de référence (prototype d’origine) migrée au schéma du lot 1 : montant de base × CSBM de l’année / base des offreurs, réparti selon la clé de financement et la ventilation « Assurance maladie + État » du prototype."
       }
     },
     {
@@ -348,25 +505,37 @@
       "libelle": "Chirurgiens-dentistes",
       "categorie": "ville",
       "regroupement": "agg_paramed",
-      "montant_base": {
-        "valeur": 15.5,
+      "financement": {
+        "par_annee": {
+          "2021": {
+            "amo": 5.761809388576025,
+            "etat": 0.24311432019308124,
+            "coll": 0.07293429605792437,
+            "amc": 5.936512469831054,
+            "menages": 2.120183024939662
+          },
+          "2022": {
+            "amo": 5.993095076427997,
+            "etat": 0.2528732099758648,
+            "coll": 0.07586196299275945,
+            "amc": 6.174810941271118,
+            "menages": 2.2052896218825424
+          },
+          "2023": {
+            "amo": 6.328586403861625,
+            "etat": 0.2670289621882542,
+            "coll": 0.08010868865647627,
+            "amc": 6.520474658085277,
+            "menages": 2.3287409493161704
+          }
+        },
         "unite": "Md€",
-        "annee": 2023,
+        "annee": null,
         "statut": "estime",
         "source": "prototype",
         "reference": "",
         "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
-      },
-      "cle_financement": {
-        "valeurs": {"secu": 0.43, "amc": 0.42, "menages": 0.15},
-        "unite": "part",
-        "annee": 2023,
-        "statut": "estime",
-        "source": "prototype",
-        "reference": "",
-        "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+        "methode": "Copie de référence (prototype d’origine) migrée au schéma du lot 1 : montant de base × CSBM de l’année / base des offreurs, réparti selon la clé de financement et la ventilation « Assurance maladie + État » du prototype."
       }
     },
     {
@@ -374,25 +543,37 @@
       "libelle": "Laboratoires de biologie",
       "categorie": "labo",
       "regroupement": "agg_biologie",
-      "montant_base": {
-        "valeur": 4.8,
+      "financement": {
+        "par_annee": {
+          "2021": {
+            "amo": 2.9876689042638773,
+            "etat": 0.12606197908286404,
+            "coll": 0.037818593724859205,
+            "amc": 0.8754304102976669,
+            "menages": 0.35017216411906676
+          },
+          "2022": {
+            "amo": 3.1075973869670155,
+            "etat": 0.131122252614642,
+            "coll": 0.0393366757843926,
+            "amc": 0.9105711987127917,
+            "menages": 0.36422847948511666
+          },
+          "2023": {
+            "amo": 3.28155958165728,
+            "etat": 0.13846242960579241,
+            "coll": 0.04153872888173772,
+            "amc": 0.9615446500402252,
+            "menages": 0.38461786001609005
+          }
+        },
         "unite": "Md€",
-        "annee": 2023,
+        "annee": null,
         "statut": "estime",
         "source": "prototype",
         "reference": "",
         "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
-      },
-      "cle_financement": {
-        "valeurs": {"secu": 0.72, "amc": 0.2, "menages": 0.08},
-        "unite": "part",
-        "annee": 2023,
-        "statut": "estime",
-        "source": "prototype",
-        "reference": "",
-        "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+        "methode": "Copie de référence (prototype d’origine) migrée au schéma du lot 1 : montant de base × CSBM de l’année / base des offreurs, réparti selon la clé de financement et la ventilation « Assurance maladie + État » du prototype."
       }
     },
     {
@@ -400,25 +581,37 @@
       "libelle": "Transporteurs sanitaires",
       "categorie": "transport",
       "regroupement": "agg_transport",
-      "montant_base": {
-        "valeur": 6.8,
+      "financement": {
+        "par_annee": {
+          "2021": {
+            "amo": 5.467019140788415,
+            "etat": 0.23067591311343524,
+            "coll": 0.06920277393403057,
+            "amc": 0.24803861625100562,
+            "menages": 0.1860289621882542
+          },
+          "2022": {
+            "amo": 5.686471607401448,
+            "etat": 0.2399355108608206,
+            "coll": 0.07198065325824618,
+            "amc": 0.2579951729686243,
+            "menages": 0.19349637972646822
+          },
+          "2023": {
+            "amo": 6.004798262268705,
+            "etat": 0.25336701528559935,
+            "coll": 0.0760101045856798,
+            "amc": 0.2724376508447305,
+            "menages": 0.20432823813354783
+          }
+        },
         "unite": "Md€",
-        "annee": 2023,
+        "annee": null,
         "statut": "estime",
         "source": "prototype",
         "reference": "",
         "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
-      },
-      "cle_financement": {
-        "valeurs": {"secu": 0.93, "amc": 0.04, "menages": 0.03},
-        "unite": "part",
-        "annee": 2023,
-        "statut": "estime",
-        "source": "prototype",
-        "reference": "",
-        "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+        "methode": "Copie de référence (prototype d’origine) migrée au schéma du lot 1 : montant de base × CSBM de l’année / base des offreurs, réparti selon la clé de financement et la ventilation « Assurance maladie + État » du prototype."
       }
     },
     {
@@ -426,25 +619,37 @@
       "libelle": "Pharmacies d'officine",
       "categorie": "medicament",
       "regroupement": "agg_pharma",
-      "montant_base": {
-        "valeur": 33.4,
+      "financement": {
+        "par_annee": {
+          "2021": {
+            "amo": 22.81036797103781,
+            "etat": 0.9624627835880932,
+            "coll": 0.28873883507642795,
+            "amc": 2.7411914722445694,
+            "menages": 3.6549219629927587
+          },
+          "2022": {
+            "amo": 23.726002503620272,
+            "etat": 1.0010971520514884,
+            "coll": 0.3003291456154465,
+            "amc": 2.8512260659694286,
+            "menages": 3.801634754625905
+          },
+          "2023": {
+            "amo": 25.054175671761868,
+            "etat": 1.0571382139983911,
+            "coll": 0.31714146419951733,
+            "amc": 3.010836685438455,
+            "menages": 4.01444891391794
+          }
+        },
         "unite": "Md€",
-        "annee": 2023,
+        "annee": null,
         "statut": "estime",
         "source": "prototype",
         "reference": "",
         "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
-      },
-      "cle_financement": {
-        "valeurs": {"secu": 0.79, "amc": 0.09, "menages": 0.12},
-        "unite": "part",
-        "annee": 2023,
-        "statut": "estime",
-        "source": "prototype",
-        "reference": "",
-        "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+        "methode": "Copie de référence (prototype d’origine) migrée au schéma du lot 1 : montant de base × CSBM de l’année / base des offreurs, réparti selon la clé de financement et la ventilation « Assurance maladie + État » du prototype."
       }
     },
     {
@@ -452,25 +657,37 @@
       "libelle": "Opticiens",
       "categorie": "optique",
       "regroupement": "agg_biens",
-      "montant_base": {
-        "valeur": 8.1,
+      "financement": {
+        "par_annee": {
+          "2021": {
+            "amo": 2.5208456379726463,
+            "etat": 0.10636479485116652,
+            "coll": 0.03190943845534996,
+            "amc": 2.954577634754626,
+            "menages": 1.7727465808527754
+          },
+          "2022": {
+            "amo": 2.622035295253419,
+            "etat": 0.11063440064360418,
+            "coll": 0.033190320193081255,
+            "amc": 3.073177795655672,
+            "menages": 1.843906677393403
+          },
+          "2023": {
+            "amo": 2.7688158970233303,
+            "etat": 0.11682767497988737,
+            "coll": 0.03504830249396621,
+            "amc": 3.2452131938857605,
+            "menages": 1.947127916331456
+          }
+        },
         "unite": "Md€",
-        "annee": 2023,
+        "annee": null,
         "statut": "estime",
         "source": "prototype",
         "reference": "",
         "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
-      },
-      "cle_financement": {
-        "valeurs": {"secu": 0.36, "amc": 0.4, "menages": 0.24},
-        "unite": "part",
-        "annee": 2023,
-        "statut": "estime",
-        "source": "prototype",
-        "reference": "",
-        "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+        "methode": "Copie de référence (prototype d’origine) migrée au schéma du lot 1 : montant de base × CSBM de l’année / base des offreurs, réparti selon la clé de financement et la ventilation « Assurance maladie + État » du prototype."
       }
     },
     {
@@ -478,25 +695,37 @@
       "libelle": "Audioprothésistes",
       "categorie": "audio",
       "regroupement": "agg_biens",
-      "montant_base": {
-        "valeur": 2.5,
+      "financement": {
+        "par_annee": {
+          "2021": {
+            "amo": 1.188670353982301,
+            "etat": 0.05015486725663717,
+            "coll": 0.01504646017699115,
+            "amc": 0.6839300080450522,
+            "menages": 0.3419650040225261
+          },
+          "2022": {
+            "amo": 1.2363849557522126,
+            "etat": 0.05216814159292037,
+            "coll": 0.01565044247787611,
+            "amc": 0.7113837489943685,
+            "menages": 0.35569187449718426
+          },
+          "2023": {
+            "amo": 1.3055973451327434,
+            "etat": 0.05508849557522124,
+            "coll": 0.016526548672566373,
+            "amc": 0.7512067578439259,
+            "menages": 0.37560337892196294
+          }
+        },
         "unite": "Md€",
-        "annee": 2023,
+        "annee": null,
         "statut": "estime",
         "source": "prototype",
         "reference": "",
         "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
-      },
-      "cle_financement": {
-        "valeurs": {"secu": 0.55, "amc": 0.3, "menages": 0.15},
-        "unite": "part",
-        "annee": 2023,
-        "statut": "estime",
-        "source": "prototype",
-        "reference": "",
-        "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+        "methode": "Copie de référence (prototype d’origine) migrée au schéma du lot 1 : montant de base × CSBM de l’année / base des offreurs, réparti selon la clé de financement et la ventilation « Assurance maladie + État » du prototype."
       }
     },
     {
@@ -504,25 +733,37 @@
       "libelle": "Distributeurs DM (matériel, orthopédie)",
       "categorie": "dm",
       "regroupement": "agg_biens",
-      "montant_base": {
-        "valeur": 10.5,
+      "financement": {
+        "par_annee": {
+          "2021": {
+            "amo": 4.538559533386967,
+            "etat": 0.19150040225261464,
+            "coll": 0.057450120675784394,
+            "amc": 3.064006436041834,
+            "menages": 1.7235036202735317
+          },
+          "2022": {
+            "amo": 4.720742558326629,
+            "etat": 0.1991874497184232,
+            "coll": 0.05975623491552696,
+            "amc": 3.186999195494771,
+            "menages": 1.7926870474658085
+          },
+          "2023": {
+            "amo": 4.985008045052292,
+            "etat": 0.21033789219629928,
+            "coll": 0.06310136765888978,
+            "amc": 3.3654062751407885,
+            "menages": 1.8930410297666933
+          }
+        },
         "unite": "Md€",
-        "annee": 2023,
+        "annee": null,
         "statut": "estime",
         "source": "prototype",
         "reference": "",
         "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
-      },
-      "cle_financement": {
-        "valeurs": {"secu": 0.5, "amc": 0.32, "menages": 0.18},
-        "unite": "part",
-        "annee": 2023,
-        "statut": "estime",
-        "source": "prototype",
-        "reference": "",
-        "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+        "methode": "Copie de référence (prototype d’origine) migrée au schéma du lot 1 : montant de base × CSBM de l’année / base des offreurs, réparti selon la clé de financement et la ventilation « Assurance maladie + État » du prototype."
       }
     }
   ],
@@ -532,25 +773,37 @@
       "libelle": "Médico-social (ESMS)",
       "categorie": "esms",
       "perimetres": ["ondam"],
-      "montant_base": {
-        "valeur": 31,
+      "financement": {
+        "par_annee": {
+          "2021": {
+            "amo": 25.45915776347546,
+            "etat": 1.0742260659694287,
+            "coll": 0.32226781979082864,
+            "amc": 0,
+            "menages": 1.4134553499597748
+          },
+          "2022": {
+            "amo": 26.481117779565565,
+            "etat": 1.1173467417538214,
+            "coll": 0.33520402252614645,
+            "amc": 0,
+            "menages": 1.4701930812550283
+          },
+          "2023": {
+            "amo": 27.963521319388573,
+            "etat": 1.179895414320193,
+            "coll": 0.3539686242960579,
+            "amc": 0,
+            "menages": 1.5524939662107804
+          }
+        },
         "unite": "Md€",
-        "annee": 2023,
+        "annee": null,
         "statut": "estime",
         "source": "prototype",
         "reference": "",
         "date_controle": null,
-        "methode": "Ordre de grandeur saisi à la main dans le prototype (« chiffres DREES/CNSA 2023 »), sans référence. Composition de la DCSi à vérifier (inventaire, § 5.2)."
-      },
-      "cle_financement": {
-        "valeurs": {"secu": 0.95, "amc": 0, "menages": 0.05},
-        "unite": "part",
-        "annee": 2023,
-        "statut": "estime",
-        "source": "prototype",
-        "reference": "",
-        "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+        "methode": "Copie de référence (prototype d’origine) migrée au schéma du lot 1 : montant de base × CSBM de l’année / base des offreurs, réparti selon la clé de financement et la ventilation « Assurance maladie + État » du prototype."
       }
     },
     {
@@ -558,25 +811,37 @@
       "libelle": "Soins de longue durée",
       "categorie": "esms",
       "perimetres": ["dcsi"],
-      "montant_base": {
-        "valeur": 26,
+      "financement": {
+        "par_annee": {
+          "2021": {
+            "amo": 19.779474690265488,
+            "etat": 0.8345769911504425,
+            "coll": 0.25037309734513274,
+            "amc": 0.9483829444891392,
+            "menages": 1.8967658889782784
+          },
+          "2022": {
+            "amo": 20.573445663716814,
+            "etat": 0.8680778761061947,
+            "coll": 0.2604233628318584,
+            "amc": 0.9864521319388577,
+            "menages": 1.9729042638777154
+          },
+          "2023": {
+            "amo": 21.72513982300885,
+            "etat": 0.9166725663716814,
+            "coll": 0.27500176991150443,
+            "amc": 1.0416733708769106,
+            "menages": 2.083346741753821
+          }
+        },
         "unite": "Md€",
-        "annee": 2023,
+        "annee": null,
         "statut": "estime",
         "source": "prototype",
         "reference": "",
         "date_controle": null,
-        "methode": "Ordre de grandeur saisi à la main dans le prototype (« chiffres DREES/CNSA 2023 »), sans référence. Composition de la DCSi à vérifier (inventaire, § 5.2)."
-      },
-      "cle_financement": {
-        "valeurs": {"secu": 0.88, "amc": 0.04, "menages": 0.08},
-        "unite": "part",
-        "annee": 2023,
-        "statut": "estime",
-        "source": "prototype",
-        "reference": "",
-        "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+        "methode": "Copie de référence (prototype d’origine) migrée au schéma du lot 1 : montant de base × CSBM de l’année / base des offreurs, réparti selon la clé de financement et la ventilation « Assurance maladie + État » du prototype."
       }
     },
     {
@@ -584,51 +849,76 @@
       "libelle": "Indemnités journalières",
       "categorie": "ij",
       "perimetres": ["ondam", "dcsi"],
-      "montant_base": {
-        "valeur": 16.5,
+      "financement": {
+        "par_annee": {
+          "2021": {
+            "amo": 14.26404424778761,
+            "etat": 0.601858407079646,
+            "coll": 0.1805575221238938,
+            "amc": 0,
+            "menages": 0
+          },
+          "2022": {
+            "amo": 14.836619469026548,
+            "etat": 0.6260176991150442,
+            "coll": 0.1878053097345133,
+            "amc": 0,
+            "menages": 0
+          },
+          "2023": {
+            "amo": 15.667168141592919,
+            "etat": 0.6610619469026549,
+            "coll": 0.19831858407079644,
+            "amc": 0,
+            "menages": 0
+          }
+        },
         "unite": "Md€",
-        "annee": 2023,
+        "annee": null,
         "statut": "estime",
         "source": "prototype",
         "reference": "",
         "date_controle": null,
-        "methode": "Ordre de grandeur saisi à la main dans le prototype (« chiffres DREES/CNSA 2023 »), sans référence. Composition de la DCSi à vérifier (inventaire, § 5.2)."
+        "methode": "Copie de référence (prototype d’origine) migrée au schéma du lot 1 : montant de base × CSBM de l’année / base des offreurs, réparti selon la clé de financement et la ventilation « Assurance maladie + État » du prototype."
       },
-      "cle_financement": {
-        "valeurs": {"secu": 1, "amc": 0, "menages": 0},
-        "unite": "part",
-        "annee": 2023,
-        "statut": "estime",
-        "source": "prototype",
-        "reference": "",
-        "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
-      }
+      "montant_agregat": "ij"
     },
     {
       "id": "prevention",
       "libelle": "Prévention institutionnelle",
       "categorie": "gestion",
       "perimetres": ["dcsi"],
-      "montant_base": {
-        "valeur": 7,
+      "financement": {
+        "par_annee": {
+          "2021": {
+            "amo": 4.235988897827835,
+            "etat": 0.178733708769107,
+            "coll": 0.053620112630732096,
+            "amc": 0,
+            "menages": 1.9150040225261464
+          },
+          "2022": {
+            "amo": 4.4060263877715204,
+            "etat": 0.18590828640386164,
+            "coll": 0.05577248592115849,
+            "amc": 0,
+            "menages": 1.9918744971842317
+          },
+          "2023": {
+            "amo": 4.65267417538214,
+            "etat": 0.19631536604987931,
+            "coll": 0.0588946098149638,
+            "amc": 0,
+            "menages": 2.103378921962993
+          }
+        },
         "unite": "Md€",
-        "annee": 2023,
+        "annee": null,
         "statut": "estime",
         "source": "prototype",
         "reference": "",
         "date_controle": null,
-        "methode": "Ordre de grandeur saisi à la main dans le prototype (« chiffres DREES/CNSA 2023 »), sans référence. Composition de la DCSi à vérifier (inventaire, § 5.2)."
-      },
-      "cle_financement": {
-        "valeurs": {"secu": 0.7, "amc": 0, "menages": 0.3},
-        "unite": "part",
-        "annee": 2023,
-        "statut": "estime",
-        "source": "prototype",
-        "reference": "",
-        "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+        "methode": "Copie de référence (prototype d’origine) migrée au schéma du lot 1 : montant de base × CSBM de l’année / base des offreurs, réparti selon la clé de financement et la ventilation « Assurance maladie + État » du prototype."
       }
     },
     {
@@ -636,25 +926,37 @@
       "libelle": "Coûts de gestion du système",
       "categorie": "gestion",
       "perimetres": ["dcsi"],
-      "montant_base": {
-        "valeur": 17.5,
+      "financement": {
+        "par_annee": {
+          "2021": {
+            "amo": 8.320692477876106,
+            "etat": 0.3510840707964602,
+            "coll": 0.10532522123893806,
+            "amc": 6.383346741753821,
+            "menages": 0.7979183427192277
+          },
+          "2022": {
+            "amo": 8.654694690265488,
+            "etat": 0.3651769911504426,
+            "coll": 0.10955309734513279,
+            "amc": 6.6395816572807735,
+            "menages": 0.8299477071600967
+          },
+          "2023": {
+            "amo": 9.139181415929205,
+            "etat": 0.38561946902654876,
+            "coll": 0.11568584070796463,
+            "amc": 7.011263073209976,
+            "menages": 0.876407884151247
+          }
+        },
         "unite": "Md€",
-        "annee": 2023,
+        "annee": null,
         "statut": "estime",
         "source": "prototype",
         "reference": "",
         "date_controle": null,
-        "methode": "Ordre de grandeur saisi à la main dans le prototype (« chiffres DREES/CNSA 2023 »), sans référence. Composition de la DCSi à vérifier (inventaire, § 5.2)."
-      },
-      "cle_financement": {
-        "valeurs": {"secu": 0.55, "amc": 0.4, "menages": 0.05},
-        "unite": "part",
-        "annee": 2023,
-        "statut": "estime",
-        "source": "prototype",
-        "reference": "",
-        "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+        "methode": "Copie de référence (prototype d’origine) migrée au schéma du lot 1 : montant de base × CSBM de l’année / base des offreurs, réparti selon la clé de financement et la ventilation « Assurance maladie + État » du prototype."
       }
     },
     {
@@ -662,25 +964,37 @@
       "libelle": "Subventions, recherche, formation",
       "categorie": "gestion",
       "perimetres": ["dcsi"],
-      "montant_base": {
-        "valeur": 9,
+      "financement": {
+        "par_annee": {
+          "2021": {
+            "amo": 4.668232662912309,
+            "etat": 0.19697184231697507,
+            "coll": 0.05909155269509252,
+            "amc": 0,
+            "menages": 3.2828640386162515
+          },
+          "2022": {
+            "amo": 4.855620917135961,
+            "etat": 0.20487851971037813,
+            "coll": 0.06146355591311344,
+            "amc": 0,
+            "menages": 3.4146419951729694
+          },
+          "2023": {
+            "amo": 5.127436846339501,
+            "etat": 0.21634754625905067,
+            "coll": 0.06490426387771521,
+            "amc": 0,
+            "menages": 3.6057924376508446
+          }
+        },
         "unite": "Md€",
-        "annee": 2023,
+        "annee": null,
         "statut": "estime",
         "source": "prototype",
         "reference": "",
         "date_controle": null,
-        "methode": "Ordre de grandeur saisi à la main dans le prototype (« chiffres DREES/CNSA 2023 »), sans référence. Composition de la DCSi à vérifier (inventaire, § 5.2)."
-      },
-      "cle_financement": {
-        "valeurs": {"secu": 0.6, "amc": 0, "menages": 0.4},
-        "unite": "part",
-        "annee": 2023,
-        "statut": "estime",
-        "source": "prototype",
-        "reference": "",
-        "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+        "methode": "Copie de référence (prototype d’origine) migrée au schéma du lot 1 : montant de base × CSBM de l’année / base des offreurs, réparti selon la clé de financement et la ventilation « Assurance maladie + État » du prototype."
       }
     }
   ],
@@ -690,85 +1004,50 @@
       {
         "id": "so_ville",
         "libelle": "Soins de ville",
-        "montant": {
-          "valeur": 105.4,
-          "unite": "Md€",
-          "annee": 2023,
-          "statut": "officiel",
-          "source": "lfss",
-          "reference": "",
-          "date_controle": null,
-          "note": "Total conforme à l'ONDAM 2023 ; ventilation entre sous-objectifs à contrôler sur la LFSS (inventaire, § 5.2)."
-        },
         "postes": ["agg_med", "agg_paramed", "agg_biologie", "agg_transport", "agg_pharma", "agg_biens", "ij"]
       },
       {
         "id": "so_etab",
         "libelle": "Établissements de santé",
-        "montant": {
-          "valeur": 100.6,
-          "unite": "Md€",
-          "annee": 2023,
-          "statut": "officiel",
-          "source": "lfss",
-          "reference": "",
-          "date_controle": null,
-          "note": "Total conforme à l'ONDAM 2023 ; ventilation entre sous-objectifs à contrôler sur la LFSS (inventaire, § 5.2)."
-        },
         "postes": ["agg_es_pub", "agg_es_priv"]
       },
       {
         "id": "so_ms",
         "libelle": "Médico-social (ESMS)",
-        "montant": {
-          "valeur": 31,
-          "unite": "Md€",
-          "annee": 2023,
-          "statut": "officiel",
-          "source": "lfss",
-          "reference": "",
-          "date_controle": null,
-          "note": "Total conforme à l'ONDAM 2023 ; ventilation entre sous-objectifs à contrôler sur la LFSS (inventaire, § 5.2)."
-        },
         "postes": ["mediso"]
       },
       {
         "id": "so_fir",
         "libelle": "FIR",
-        "montant": {
-          "valeur": 4,
-          "unite": "Md€",
-          "annee": 2023,
-          "statut": "officiel",
-          "source": "lfss",
-          "reference": "",
-          "date_controle": null,
-          "note": "Total conforme à l'ONDAM 2023 ; ventilation entre sous-objectifs à contrôler sur la LFSS (inventaire, § 5.2)."
-        },
         "postes": ["fir"]
       },
       {
         "id": "so_autres",
         "libelle": "Autres prises en charge",
-        "montant": {
-          "valeur": 6.8,
-          "unite": "Md€",
-          "annee": 2023,
-          "statut": "officiel",
-          "source": "lfss",
-          "reference": "",
-          "date_controle": null,
-          "note": "Total conforme à l'ONDAM 2023 ; ventilation entre sous-objectifs à contrôler sur la LFSS (inventaire, § 5.2)."
-        },
         "postes": ["autres_ondam"]
       }
     ],
     "postes": [
-      {"id": "agg_es_pub", "libelle": "Établissements publics", "categorie": "hop_pub", "assiette": "regroupement"},
-      {"id": "agg_es_priv", "libelle": "Établissements privés", "categorie": "hop_priv", "assiette": "regroupement"},
+      {
+        "id": "agg_es_pub",
+        "libelle": "Établissements publics",
+        "categorie": "hop_pub",
+        "assiette": "regroupement"
+      },
+      {
+        "id": "agg_es_priv",
+        "libelle": "Établissements privés",
+        "categorie": "hop_priv",
+        "assiette": "regroupement"
+      },
       {"id": "agg_med", "libelle": "Médecins libéraux", "categorie": "ville", "assiette": "regroupement"},
       {"id": "agg_paramed", "libelle": "Autres PS libéraux", "categorie": "ville", "assiette": "regroupement"},
-      {"id": "agg_biologie", "libelle": "Laboratoires de biologie", "categorie": "labo", "assiette": "regroupement"},
+      {
+        "id": "agg_biologie",
+        "libelle": "Laboratoires de biologie",
+        "categorie": "labo",
+        "assiette": "regroupement"
+      },
       {
         "id": "agg_transport",
         "libelle": "Transports sanitaires",
@@ -781,7 +1060,12 @@
         "categorie": "medicament",
         "assiette": "regroupement"
       },
-      {"id": "agg_biens", "libelle": "Optique & dispositifs médicaux", "categorie": "dm", "assiette": "regroupement"},
+      {
+        "id": "agg_biens",
+        "libelle": "Optique & dispositifs médicaux",
+        "categorie": "dm",
+        "assiette": "regroupement"
+      },
       {"id": "ij", "libelle": "Indemnités journalières", "categorie": "ij", "assiette": "poste_hors_csbm"},
       {"id": "mediso", "libelle": "Médico-social (ESMS)", "categorie": "esms", "assiette": "poste_hors_csbm"},
       {"id": "fir", "libelle": "FIR", "categorie": "fir", "assiette": "sous_objectif"},
@@ -791,6 +1075,8 @@
         "categorie": "autres_o",
         "assiette": "sous_objectif"
       }
-    ]
+    ],
+    "financeur": {"libelle": "Assurance maladie + État", "court": "AMO + État"},
+    "assiette_financeurs": ["amo", "etat", "coll"]
   }
 }

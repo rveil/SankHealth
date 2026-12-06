@@ -9,6 +9,10 @@ import { SAUT, playwright, demarrer, ouvrir, debordement, gesteTactile, chevauch
 import { lireCsv, ENTETES } from '../src/export-csv.js';
 
 const nombre = s => Number(s.replace(',', '.'));
+// Année affichée par défaut, lue dans les données (lot 1 : dernière année, provisoire).
+const AGREGATS = JSON.parse(fs.readFileSync(new URL('../data/agregats.json', import.meta.url), 'utf8'));
+const DEF = String(AGREGATS.annee_par_defaut);
+const PROV = !!AGREGATS.annees[DEF].donnees_provisoires;
 const FORMATS = playwright ? [
   ['téléphone portrait', playwright.devices['iPhone 13']],
   ['téléphone paysage', playwright.devices['iPhone 13 landscape']],
@@ -57,12 +61,12 @@ test('téléphone et tablette', { skip: SAUT, timeout: 240000 }, async t => {
         await page.touchscreen.tap(r.x + r.width / 2, r.y + Math.min(r.height / 2, 20));
         const bulle = page.locator('.hf-infobulle');
         await bulle.waitFor();
-        assert.match(await bulle.textContent(), /Établissements publics.*touchez à nouveau/s);
+        assert.match(await bulle.textContent(), /Hôpitaux du secteur public.*touchez à nouveau/s);
         assert.equal(await page.getByRole('dialog').count(), 0, 'pas de fiche au premier toucher');
         await page.touchscreen.tap(r.x + r.width / 2, r.y + Math.min(r.height / 2, 20));
         const fiche = page.getByRole('dialog');
         await fiche.waitFor();
-        assert.match(await fiche.textContent(), /Établissements publics/);
+        assert.match(await fiche.textContent(), /Hôpitaux du secteur public/);
         if (telephone) {
           const f = await fiche.boundingBox();
           assert.ok(Math.abs(f.width - largeur) < 1 && f.x <= 0.5, `fiche plein écran (${f.x}, ${f.width})`);
@@ -147,7 +151,7 @@ test('clavier, tableau des flux, exports, présentation, légende', { skip: SAUT
       for (let i = 0; i < 80; i++) { await page.keyboard.press('Tab'); a = await actif(); if (a.noeud) break; }
       assert.ok(a.noeud, 'un nœud est atteignable au clavier');
       assert.equal(a.noeud, 'secu', 'premier nœud : premier financeur');
-      assert.match(a.nom, /^Assurance maladie \+ État : \d+\s*Md€, [\d,]+\s*% de la CSBM/);
+      assert.match(a.nom, /^Sécurité sociale, État et collectivités : \d+\s*Md€, [\d,]+\s*% de la CSBM/);
       // la mise en évidence au focus équivaut au survol
       await page.locator('.hf-infobulle').waitFor();
       assert.ok(await page.locator('.hf-diagramme svg > g > g:nth-of-type(5) text').count() > 0, 'montants des flux affichés');
@@ -163,7 +167,7 @@ test('clavier, tableau des flux, exports, présentation, légende', { skip: SAUT
       await page.keyboard.press('Enter');
       const fiche = page.getByRole('dialog');
       await fiche.waitFor();
-      assert.match(await fiche.textContent(), /Assurance maladie \+ État/);
+      assert.match(await fiche.textContent(), /Sécurité sociale, État et collectivités/);
       assert.ok((await actif()).dansFenetre, 'focus dans la fiche');
       for (let i = 0; i < 12; i++) { await page.keyboard.press('Tab'); assert.ok((await actif()).dansFenetre, 'focus piégé (Tab)'); }
       for (let i = 0; i < 5; i++) { await page.keyboard.press('Shift+Tab'); assert.ok((await actif()).dansFenetre, 'focus piégé (Maj+Tab)'); }
@@ -197,14 +201,14 @@ test('clavier, tableau des flux, exports, présentation, légende', { skip: SAUT
       const nbFlux = await page.locator('.hf-diagramme svg > g > g:nth-of-type(1) path').count();
       assert.equal(await lignes.count(), nbFlux, 'une ligne par flux dessiné');
       assert.deepEqual(await fenetre.locator('thead th').allTextContents(), ['Origine', 'Destination', 'Montant', 'Statut']);
-      assert.match(await lignes.first().textContent(), /Assurance maladie \+ État.*Md€.*(Officiel|Calculé|Estimation)/);
+      assert.match(await lignes.first().textContent(), /Sécurité sociale, État et collectivités.*Md€.*(Officiel|Calculé|Estimation)/);
       await page.keyboard.press('Escape');
       await fenetre.waitFor({ state: 'detached' });
       await page.waitForFunction(() => document.activeElement && document.activeElement.textContent.trim() === 'Tableau des flux');
       // vue ONDAM : flux de financement seulement
       await page.getByRole('button', { name: 'ONDAM', exact: true }).click();
       await bouton.click();
-      assert.match(await fenetre.locator('h2').textContent(), /ONDAM 2023/);
+      assert.match(await fenetre.locator('h2').textContent(), new RegExp('ONDAM ' + DEF + (PROV ? ' \\(données provisoires\\)' : '')));
       assert.equal(await fenetre.locator('tbody tr').count(), await page.locator('.hf-diagramme svg > g > g:nth-of-type(1) path').count());
       await page.getByRole('button', { name: 'Fermer le tableau' }).click();
       await page.getByRole('button', { name: 'CSBM', exact: true }).click();
@@ -212,33 +216,35 @@ test('clavier, tableau des flux, exports, présentation, légende', { skip: SAUT
 
     await t.test('export CSV cohérent avec les totaux', async () => {
       const [telechargement] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Exporter les données en CSV' }).click()]);
-      assert.equal(telechargement.suggestedFilename(), 'sankhealth-csbm-2023.csv');
+      assert.equal(telechargement.suggestedFilename(), `sankhealth-csbm-${DEF}.csv`);
       const octets = fs.readFileSync(await telechargement.path());
       assert.deepEqual([...octets.subarray(0, 3)], [0xef, 0xbb, 0xbf], 'UTF-8 avec BOM');
       const lignes = lireCsv(octets.toString('utf8'));
       assert.deepEqual(lignes[0], ENTETES);
       const fin = lignes.filter(l => l[0] === 'Nœud' && l[3] === 'Financeurs' && !l[1].startsWith('ecart'));
       const total = fin.reduce((s, l) => s + nombre(l[6]), 0);
-      const indicateur = await page.locator('.hf-indicateur', { hasText: 'CSBM 2023' }).locator('.valeur').textContent();
+      const indicateur = await page.locator('.hf-indicateur', { hasText: 'CSBM ' + DEF }).locator('.valeur').textContent();
       assert.equal(Math.round(total), Number(indicateur.replace(/\D/g, '')), `total ${total} / indicateur ${indicateur}`);
       const nbFlux = await page.locator('.hf-diagramme svg > g > g:nth-of-type(1) path').count();
       assert.equal(lignes.filter(l => l[0] === 'Flux').length, nbFlux);
+      if (PROV) assert.ok(lignes.slice(1).every(l => l[l.length - 1] === 'provisoires'), 'caractère provisoire dans le CSV');
       assert.equal(lignes.filter(l => l[0] === 'Nœud').length, await page.locator('[data-noeud]').count());
     });
 
     await t.test('export de l’image en SVG et en PNG', async () => {
       const [svg] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: "Exporter l'image en SVG" }).click()]);
-      assert.equal(svg.suggestedFilename(), 'sankhealth-csbm-2023.svg');
+      assert.equal(svg.suggestedFilename(), `sankhealth-csbm-${DEF}.svg`);
       const texte = fs.readFileSync(await svg.path(), 'utf8');
       assert.match(texte, /^<\?xml/);
       assert.match(texte, /<svg[^>]+xmlns="http:\/\/www\.w3\.org\/2000\/svg"/);
       assert.match(texte, /@font-face/);
-      assert.match(texte, /Établissements publics/);
-      assert.match(texte, /DREES, Comptes de la santé/);
+      assert.match(texte, /Hôpitaux du secteur public/);
+      assert.match(texte, /DREES, comptes de la santé, édition \d{4}/);
+      if (PROV) assert.match(texte, /données provisoires/, 'caractère provisoire dans l’image exportée');
       assert.match(texte, /translate\(0,0\) scale\(1\)/);
       assert.ok(!/tabindex/.test(texte));
       const [png] = await Promise.all([page.waitForEvent('download', { timeout: 30000 }), page.getByRole('button', { name: "Exporter l'image en PNG" }).click()]);
-      assert.equal(png.suggestedFilename(), 'sankhealth-csbm-2023.png');
+      assert.equal(png.suggestedFilename(), `sankhealth-csbm-${DEF}.png`);
       const o = fs.readFileSync(await png.path());
       assert.deepEqual([...o.subarray(0, 8)], [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a], 'signature PNG');
       const largeur = o.readUInt32BE(16), hauteur = o.readUInt32BE(20);
@@ -250,7 +256,7 @@ test('clavier, tableau des flux, exports, présentation, légende', { skip: SAUT
     await t.test('mode présentation : bouton et raccourci', async () => {
       const racine = page.locator('.hf-root');
       const taillePolice = () => page.evaluate(() => {
-        const t = [...document.querySelectorAll('.hf-diagramme svg text')].find(e => e.textContent.startsWith('Assurance maladie'));
+        const t = [...document.querySelectorAll('.hf-diagramme svg text')].find(e => /^(Sécurité sociale|AMO \+ État)/.test(e.textContent));
         return t.getBoundingClientRect().height;
       });
       const avant = await taillePolice();
@@ -274,7 +280,7 @@ test('clavier, tableau des flux, exports, présentation, légende', { skip: SAUT
       await page.getByRole('button', { name: 'Quitter la présentation' }).click();
       assert.doesNotMatch(await racine.getAttribute('class'), /presentation/);
       // le raccourci est sans effet dans une liste déroulante
-      await page.getByLabel('Profession').focus();
+      await page.getByLabel('Profession', { exact: true }).focus();
       await page.keyboard.press('p');
       assert.doesNotMatch(await racine.getAttribute('class'), /presentation/);
     });

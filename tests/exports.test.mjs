@@ -63,12 +63,13 @@ test('légende : reflète la vue affichée', () => {
   assert.equal(agregee.estimation, Object.values(grapheAgrege.nodes).some(n => n.prov && n.prov.statut === 'estime'));
   assert.ok(!agregee.sections[1].elements.some(e => e.libelle === 'Optique médicale'), 'optique regroupée en vue agrégée');
   const detaillee = legendeDeLaVue(modele.buildGraph(2023, { perimetre: 'csbm', detailFin: true, detailOff: true, detailDest: true }), modele, 'csbm');
-  assert.ok(detaillee.sections[0].elements.some(e => e.libelle === 'AMO'), 'financeurs détaillés');
+  assert.ok(detaillee.sections[0].elements.some(e => e.libelle === 'Sécurité sociale'), 'financeurs détaillés');
   assert.ok(detaillee.sections[1].elements.some(e => e.libelle === 'Optique médicale'));
   const ondam = legendeDeLaVue(modele.buildGraph(2023, { perimetre: 'ondam' }), modele, 'ondam');
   assert.deepEqual(ondam.sections.map(s => s.titre), ['Financeurs', 'Postes de dépenses']);
   assert.ok(!ondam.ecart, 'pas d’écart de répartition en vue ONDAM');
   assert.ok(ondam.sections[1].elements.some(e => e.libelle === 'FIR'));
+  assert.ok(ondam.sections[0].elements.some(e => e.libelle === modele.ONDAM_FINANCEUR.court), 'financeur de la vue ONDAM');
   const dcsi = legendeDeLaVue(modele.buildGraph(2023, { perimetre: 'dcsi' }), modele, 'dcsi');
   assert.ok(!dcsi.sections.some(s => s.titre === 'Destinations'), 'aval masqué en DCSi');
 });

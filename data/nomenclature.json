@@ -13,7 +13,7 @@
     {"id": "interm", "libelle": "Intermédiaires", "couleur": "#2f9d96", "ordre": 9},
     {"id": "esms", "libelle": "Médico-social / SLD", "couleur": "#c97a9a", "ordre": 10},
     {"id": "ij", "libelle": "Indemnités journalières", "couleur": "#6db3d9", "ordre": 11},
-    {"id": "gestion", "libelle": "Prévention & gestion", "couleur": "#c0533f", "ordre": 12},
+    {"id": "gestion", "libelle": "Prévention et gouvernance", "couleur": "#c0533f", "ordre": 12},
     {"id": "fir", "libelle": "FIR", "couleur": "#2f8f86"},
     {"id": "autres_o", "libelle": "Autres prises en charge", "couleur": "#9aa0a6"}
   ],
@@ -28,6 +28,7 @@
   ],
   "noeuds_ecart": [
     {"id": "ecart_excedent", "libelle": "Excédent de répartition (profils > 100 %)", "colonne": 0},
+    {"id": "ecart_arrondi_ondam", "libelle": "Écart d’arrondi des sous-objectifs", "colonne": 1},
     {"id": "ecart_non_reparti", "libelle": "Non réparti (profils < 100 %)", "colonne": 3}
   ],
   "perimetres": [
@@ -35,19 +36,22 @@
       "id": "csbm",
       "libelle": "CSBM",
       "nom_complet": "Consommation de soins et de biens médicaux",
-      "note": "Soins hospitaliers + ville + médicaments + dispositifs + transports. Exclut prévention, soins de longue durée, gestion."
+      "note": "Soins hospitaliers + ville + médicaments + dispositifs + transports. Exclut prévention, soins de longue durée, gouvernance.",
+      "indicateur": "Soins & biens médicaux"
     },
     {
       "id": "ondam",
       "libelle": "ONDAM",
       "nom_complet": "Objectif national des dépenses d'assurance maladie",
-      "note": "Vue par sous-objectifs (annexe 5 LFSS 2023), recalés sur les montants votés : soins de ville, établissements de santé, médico-social, FIR, autres prises en charge. Financé par l’Assurance maladie + État ; aval masqué."
+      "note": "ONDAM réalisé ({montant} en {annee}, constat de la Commission des comptes de la sécurité sociale), par sous-objectif : soins de ville, établissements de santé, médico-social, FIR, autres prises en charge. Financé par les régimes obligatoires d’assurance maladie ; la répartition à l’intérieur d’un sous-objectif est déduite de la CSBM ; aval masqué.",
+      "indicateur": "Réalisé (constat CCSS)"
     },
     {
       "id": "dcsi",
       "libelle": "DCSi",
       "nom_complet": "Dépense courante de santé au sens international",
-      "note": "Périmètre le plus large ({montant} en {annee}) : CSBM + soins de longue durée + prévention + gouvernance."
+      "note": "Périmètre le plus large ({montant} en {annee}) : CSBM + soins de longue durée + prévention + gouvernance ; hors indemnités journalières.",
+      "indicateur": "Dépense courante (large)"
     }
   ],
   "professions": [

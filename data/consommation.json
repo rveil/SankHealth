@@ -1,30 +1,59 @@
 {
-  "description": "Bloc « consommation » : qui finance quel offreur ou quel poste (financeur → poste → offreur). Ce bloc pourra être alimenté demain par un système décisionnel. Les montants de base des offreurs sont ceux de 2023 ; pour une autre année, le modèle les multiplie par le rapport entre la CSBM de l'année et 248,6 Md€ (agregats.json, base_offreurs). Les clés de financement s'appliquent à toutes les années.",
+  "description": "Bloc « consommation » : qui finance quel offreur ou quel poste (financeur → poste → offreur), par année. Les montants viennent des comptes de la santé de la DREES (édition 2026, jeu « cns_financement » de data.drees) : chaque offreur et chaque poste hors CSBM porte sa règle de correspondance avec les postes de la DREES (champ « drees ») et son financement par année et par financeur (champ « financement », en Md€), dérivé de cette règle par outils/importer-drees.mjs. Financeurs détaillés : amo = Sécurité sociale (f110), etat = administrations publiques centrales et locales (f120), amc = organismes complémentaires (f200), menages = ménages (f300), entreprises = entreprises (f400, hors CSBM). Les postes plus fins que la nomenclature de la DREES (catégories d'établissements publics) sont des estimations calées sur le poste officiel.",
   "financeurs": [
-    {"id": "secu", "libelle": "Assurance maladie + État", "court": "AMO + État", "couleur": "#235e84"},
-    {"id": "amc", "libelle": "Organismes complémentaires", "court": "AMC", "couleur": "#d2a24c"},
-    {"id": "menages", "libelle": "Ménages (reste à charge)", "court": "Ménages", "couleur": "#4f9e7a"}
+    {
+      "id": "secu",
+      "libelle": "Sécurité sociale, État et collectivités",
+      "court": "AMO + État",
+      "couleur": "#235e84",
+      "composantes": ["amo", "etat"]
+    },
+    {
+      "id": "amc",
+      "libelle": "Organismes complémentaires",
+      "court": "AMC",
+      "couleur": "#d2a24c",
+      "composantes": ["amc"]
+    },
+    {
+      "id": "menages",
+      "libelle": "Ménages (reste à charge)",
+      "court": "Ménages",
+      "couleur": "#4f9e7a",
+      "composantes": ["menages"]
+    },
+    {
+      "id": "entreprises",
+      "libelle": "Entreprises (médecine du travail)",
+      "court": "Entreprises",
+      "couleur": "#8c7a5b",
+      "composantes": ["entreprises"]
+    }
   ],
   "financeurs_detail": [
-    {"id": "amo", "libelle": "Assurance maladie oblig. (AMO)", "court": "AMO", "couleur": "#235e84"},
-    {"id": "etat", "libelle": "État (AME, C2S, dotations, prévention)", "court": "État", "couleur": "#5a7d96"},
-    {"id": "coll", "libelle": "Collectivités locales", "court": "Collectivités", "couleur": "#9bb3c4"}
+    {
+      "id": "amo",
+      "libelle": "Sécurité sociale (assurance maladie)",
+      "court": "Sécurité sociale",
+      "couleur": "#235e84"
+    },
+    {"id": "etat", "libelle": "État et collectivités locales", "court": "État et coll.", "couleur": "#5a7d96"}
   ],
-  "ventilation_secu": {
-    "valeurs": {"amo": 0.948, "etat": 0.04, "coll": 0.012},
-    "unite": "part",
-    "annee": 2023,
-    "statut": "estime",
-    "source": "prototype",
-    "reference": "",
-    "date_controle": null,
-    "methode": "Répartition du bloc « Assurance maladie + État » entre ses composantes, saisie à la main dans le prototype ; utilisée quand la colonne des financeurs est détaillée."
-  },
   "regroupements_offreurs": [
-    {"id": "agg_es_pub", "libelle": "Établissements publics", "categorie": "hop_pub", "ordre": 0},
-    {"id": "agg_es_priv", "libelle": "Établissements privés (cliniques, ESPIC)", "categorie": "hop_priv", "ordre": 1},
-    {"id": "agg_med", "libelle": "Médecins libéraux", "categorie": "ville", "ordre": 2},
-    {"id": "agg_paramed", "libelle": "Autres PS libéraux", "categorie": "ville", "ordre": 3},
+    {
+      "id": "agg_es_pub",
+      "libelle": "Hôpitaux du secteur public (dont ESPIC)",
+      "categorie": "hop_pub",
+      "ordre": 0
+    },
+    {
+      "id": "agg_es_priv",
+      "libelle": "Hôpitaux du secteur privé (cliniques)",
+      "categorie": "hop_priv",
+      "ordre": 1
+    },
+    {"id": "agg_med", "libelle": "Médecins (libéral et centres de santé)", "categorie": "ville", "ordre": 2},
+    {"id": "agg_paramed", "libelle": "Autres professionnels de ville", "categorie": "ville", "ordre": 3},
     {"id": "agg_biologie", "libelle": "Laboratoires de biologie", "categorie": "labo", "ordre": 4},
     {"id": "agg_transport", "libelle": "Transports sanitaires", "categorie": "transport", "ordre": 5},
     {"id": "agg_pharma", "libelle": "Pharmacies / médicaments", "categorie": "medicament", "ordre": 6},
@@ -36,25 +65,34 @@
       "libelle": "AP-HP",
       "categorie": "hop_pub",
       "regroupement": "agg_es_pub",
-      "montant_base": {
-        "valeur": 9.5,
-        "unite": "Md€",
-        "annee": 2023,
-        "statut": "estime",
-        "source": "prototype",
-        "reference": "",
-        "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      "drees": {
+        "postes": ["p11000"],
+        "poids": {
+          "valeur": 9.5,
+          "unite": "Md€",
+          "annee": 2023,
+          "statut": "estime",
+          "source": "prototype",
+          "reference": "",
+          "date_controle": null,
+          "methode": "Montant 2023 saisi à la main dans le prototype d'origine, sans source documentée ; il ne sert plus que de poids relatif pour répartir le poste « Soins hospitaliers publics » de la DREES entre les cinq catégories d'établissements du secteur public (AP-HP, autres CHU/CHR, CH, autres établissements publics, ESPIC). Même répartition pour toutes les années et tous les financeurs."
+        }
       },
-      "cle_financement": {
-        "valeurs": {"secu": 0.93, "amc": 0.025, "menages": 0.045},
-        "unite": "part",
-        "annee": 2023,
+      "financement": {
+        "par_annee": {
+          "2021": {"amo": 7.28689, "etat": 0.123941, "amc": 0.239898, "menages": 0.137302},
+          "2022": {"amo": 7.683403, "etat": 0.083099, "amc": 0.254675, "menages": 0.129519},
+          "2023": {"amo": 8.195438, "etat": 0.088522, "amc": 0.292462, "menages": 0.093989},
+          "2024": {"amo": 8.431564, "etat": 0.080643, "amc": 0.29934, "menages": 0.096767},
+          "2025": {"amo": 8.673786, "etat": 0.09003, "amc": 0.30536, "menages": 0.097005}
+        },
+        "unite": "Md€",
+        "annee": null,
         "statut": "estime",
-        "source": "prototype",
-        "reference": "",
-        "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+        "source": "drees_cns",
+        "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p11000 « Soins hospitaliers publics » ; financeurs f110, f120, f200, f300 ; années 2021 à 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
+        "date_controle": "2026-12-06",
+        "methode": "Part estimée du poste : 9,5 %, appliquée à chaque financeur et à chaque année (poids relatif, voir « drees.poids ») ; le dernier offreur du groupe reçoit le reste d'arrondi. La somme des offreurs qui se partagent le poste égale exactement le montant publié."
       }
     },
     {
@@ -62,25 +100,34 @@
       "libelle": "Autres CHU / CHR",
       "categorie": "hop_pub",
       "regroupement": "agg_es_pub",
-      "montant_base": {
-        "valeur": 30,
-        "unite": "Md€",
-        "annee": 2023,
-        "statut": "estime",
-        "source": "prototype",
-        "reference": "",
-        "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      "drees": {
+        "postes": ["p11000"],
+        "poids": {
+          "valeur": 30,
+          "unite": "Md€",
+          "annee": 2023,
+          "statut": "estime",
+          "source": "prototype",
+          "reference": "",
+          "date_controle": null,
+          "methode": "Montant 2023 saisi à la main dans le prototype d'origine, sans source documentée ; il ne sert plus que de poids relatif pour répartir le poste « Soins hospitaliers publics » de la DREES entre les cinq catégories d'établissements du secteur public (AP-HP, autres CHU/CHR, CH, autres établissements publics, ESPIC). Même répartition pour toutes les années et tous les financeurs."
+        }
       },
-      "cle_financement": {
-        "valeurs": {"secu": 0.93, "amc": 0.025, "menages": 0.045},
-        "unite": "part",
-        "annee": 2023,
+      "financement": {
+        "par_annee": {
+          "2021": {"amo": 23.011231, "etat": 0.391394, "amc": 0.757574, "menages": 0.433586},
+          "2022": {"amo": 24.263378, "etat": 0.262417, "amc": 0.804238, "menages": 0.409007},
+          "2023": {"amo": 25.880331, "etat": 0.279542, "amc": 0.923563, "menages": 0.296807},
+          "2024": {"amo": 26.625991, "etat": 0.254661, "amc": 0.945285, "menages": 0.305579},
+          "2025": {"amo": 27.390904, "etat": 0.284306, "amc": 0.964294, "menages": 0.306331}
+        },
+        "unite": "Md€",
+        "annee": null,
         "statut": "estime",
-        "source": "prototype",
-        "reference": "",
-        "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+        "source": "drees_cns",
+        "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p11000 « Soins hospitaliers publics » ; financeurs f110, f120, f200, f300 ; années 2021 à 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
+        "date_controle": "2026-12-06",
+        "methode": "Part estimée du poste : 30,1 %, appliquée à chaque financeur et à chaque année (poids relatif, voir « drees.poids ») ; le dernier offreur du groupe reçoit le reste d'arrondi. La somme des offreurs qui se partagent le poste égale exactement le montant publié."
       }
     },
     {
@@ -88,25 +135,34 @@
       "libelle": "Centres Hospitaliers",
       "categorie": "hop_pub",
       "regroupement": "agg_es_pub",
-      "montant_base": {
-        "valeur": 45,
-        "unite": "Md€",
-        "annee": 2023,
-        "statut": "estime",
-        "source": "prototype",
-        "reference": "",
-        "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      "drees": {
+        "postes": ["p11000"],
+        "poids": {
+          "valeur": 45,
+          "unite": "Md€",
+          "annee": 2023,
+          "statut": "estime",
+          "source": "prototype",
+          "reference": "",
+          "date_controle": null,
+          "methode": "Montant 2023 saisi à la main dans le prototype d'origine, sans source documentée ; il ne sert plus que de poids relatif pour répartir le poste « Soins hospitaliers publics » de la DREES entre les cinq catégories d'établissements du secteur public (AP-HP, autres CHU/CHR, CH, autres établissements publics, ESPIC). Même répartition pour toutes les années et tous les financeurs."
+        }
       },
-      "cle_financement": {
-        "valeurs": {"secu": 0.94, "amc": 0.02, "menages": 0.04},
-        "unite": "part",
-        "annee": 2023,
+      "financement": {
+        "par_annee": {
+          "2021": {"amo": 34.516846, "etat": 0.587091, "amc": 1.136361, "menages": 0.65038},
+          "2022": {"amo": 36.395068, "etat": 0.393625, "amc": 1.206357, "menages": 0.613511},
+          "2023": {"amo": 38.820497, "etat": 0.419313, "amc": 1.385345, "menages": 0.44521},
+          "2024": {"amo": 39.938987, "etat": 0.381992, "amc": 1.417927, "menages": 0.458369},
+          "2025": {"amo": 41.086355, "etat": 0.42646, "amc": 1.446441, "menages": 0.459496}
+        },
+        "unite": "Md€",
+        "annee": null,
         "statut": "estime",
-        "source": "prototype",
-        "reference": "",
-        "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+        "source": "drees_cns",
+        "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p11000 « Soins hospitaliers publics » ; financeurs f110, f120, f200, f300 ; années 2021 à 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
+        "date_controle": "2026-12-06",
+        "methode": "Part estimée du poste : 45,1 %, appliquée à chaque financeur et à chaque année (poids relatif, voir « drees.poids ») ; le dernier offreur du groupe reçoit le reste d'arrondi. La somme des offreurs qui se partagent le poste égale exactement le montant publié."
       }
     },
     {
@@ -114,51 +170,69 @@
       "libelle": "Autres établ. publics",
       "categorie": "hop_pub",
       "regroupement": "agg_es_pub",
-      "montant_base": {
-        "valeur": 9.2,
-        "unite": "Md€",
-        "annee": 2023,
-        "statut": "estime",
-        "source": "prototype",
-        "reference": "",
-        "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      "drees": {
+        "postes": ["p11000"],
+        "poids": {
+          "valeur": 9.2,
+          "unite": "Md€",
+          "annee": 2023,
+          "statut": "estime",
+          "source": "prototype",
+          "reference": "",
+          "date_controle": null,
+          "methode": "Montant 2023 saisi à la main dans le prototype d'origine, sans source documentée ; il ne sert plus que de poids relatif pour répartir le poste « Soins hospitaliers publics » de la DREES entre les cinq catégories d'établissements du secteur public (AP-HP, autres CHU/CHR, CH, autres établissements publics, ESPIC). Même répartition pour toutes les années et tous les financeurs."
+        }
       },
-      "cle_financement": {
-        "valeurs": {"secu": 0.93, "amc": 0.025, "menages": 0.045},
-        "unite": "part",
-        "annee": 2023,
+      "financement": {
+        "par_annee": {
+          "2021": {"amo": 7.056777, "etat": 0.120027, "amc": 0.232323, "menages": 0.132966},
+          "2022": {"amo": 7.440769, "etat": 0.080475, "amc": 0.246633, "menages": 0.125429},
+          "2023": {"amo": 7.936635, "etat": 0.085726, "amc": 0.283226, "menages": 0.091021},
+          "2024": {"amo": 8.165304, "etat": 0.078096, "amc": 0.289887, "menages": 0.093711},
+          "2025": {"amo": 8.399877, "etat": 0.087187, "amc": 0.295717, "menages": 0.093941}
+        },
+        "unite": "Md€",
+        "annee": null,
         "statut": "estime",
-        "source": "prototype",
-        "reference": "",
-        "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+        "source": "drees_cns",
+        "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p11000 « Soins hospitaliers publics » ; financeurs f110, f120, f200, f300 ; années 2021 à 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
+        "date_controle": "2026-12-06",
+        "methode": "Part estimée du poste : 9,2 %, appliquée à chaque financeur et à chaque année (poids relatif, voir « drees.poids ») ; le dernier offreur du groupe reçoit le reste d'arrondi. La somme des offreurs qui se partagent le poste égale exactement le montant publié."
       }
     },
     {
       "id": "espic",
       "libelle": "ESPIC (dont CLCC)",
       "categorie": "hop_priv",
-      "regroupement": "agg_es_priv",
-      "montant_base": {
-        "valeur": 6,
-        "unite": "Md€",
-        "annee": 2023,
-        "statut": "estime",
-        "source": "prototype",
-        "reference": "",
-        "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      "regroupement": "agg_es_pub",
+      "drees": {
+        "postes": ["p11000"],
+        "poids": {
+          "valeur": 6,
+          "unite": "Md€",
+          "annee": 2023,
+          "statut": "estime",
+          "source": "prototype",
+          "reference": "",
+          "date_controle": null,
+          "methode": "Montant 2023 saisi à la main dans le prototype d'origine, sans source documentée ; il ne sert plus que de poids relatif pour répartir le poste « Soins hospitaliers publics » de la DREES entre les cinq catégories d'établissements du secteur public (AP-HP, autres CHU/CHR, CH, autres établissements publics, ESPIC). Même répartition pour toutes les années et tous les financeurs."
+        }
       },
-      "cle_financement": {
-        "valeurs": {"secu": 0.9, "amc": 0.05, "menages": 0.05},
-        "unite": "part",
-        "annee": 2023,
+      "financement": {
+        "par_annee": {
+          "2021": {"amo": 4.602246, "etat": 0.078279, "amc": 0.151514, "menages": 0.086718},
+          "2022": {"amo": 4.852676, "etat": 0.052483, "amc": 0.160849, "menages": 0.081802},
+          "2023": {"amo": 5.176067, "etat": 0.055909, "amc": 0.184712, "menages": 0.059361},
+          "2024": {"amo": 5.325199, "etat": 0.050932, "amc": 0.189057, "menages": 0.061115},
+          "2025": {"amo": 5.478181, "etat": 0.056862, "amc": 0.192858, "menages": 0.061266}
+        },
+        "unite": "Md€",
+        "annee": null,
         "statut": "estime",
-        "source": "prototype",
-        "reference": "",
-        "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+        "source": "drees_cns",
+        "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p11000 « Soins hospitaliers publics » ; financeurs f110, f120, f200, f300 ; années 2021 à 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
+        "date_controle": "2026-12-06",
+        "methode": "Part estimée du poste : 6,0 %, appliquée à chaque financeur et à chaque année (poids relatif, voir « drees.poids ») ; le dernier offreur du groupe reçoit le reste d'arrondi. La somme des offreurs qui se partagent le poste égale exactement le montant publié."
       }
     },
     {
@@ -166,25 +240,23 @@
       "libelle": "Cliniques privées",
       "categorie": "hop_priv",
       "regroupement": "agg_es_priv",
-      "montant_base": {
-        "valeur": 22.4,
-        "unite": "Md€",
-        "annee": 2023,
-        "statut": "estime",
-        "source": "prototype",
-        "reference": "",
-        "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      "drees": {
+        "postes": ["p12000"]
       },
-      "cle_financement": {
-        "valeurs": {"secu": 0.88, "amc": 0.07, "menages": 0.05},
-        "unite": "part",
-        "annee": 2023,
-        "statut": "estime",
-        "source": "prototype",
-        "reference": "",
-        "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      "financement": {
+        "par_annee": {
+          "2021": {"amo": 21.246296, "etat": 0.128795, "amc": 1.444639, "menages": 1.331112},
+          "2022": {"amo": 21.898075, "etat": 0.129212, "amc": 1.403295, "menages": 1.546573},
+          "2023": {"amo": 23.065837, "etat": 0.138767, "amc": 1.419186, "menages": 1.856231},
+          "2024": {"amo": 23.724057, "etat": 0.1439, "amc": 1.576197, "menages": 1.740013},
+          "2025": {"amo": 24.262302, "etat": 0.147731, "amc": 1.74215, "menages": 1.7519}
+        },
+        "unite": "Md€",
+        "annee": null,
+        "statut": "officiel",
+        "source": "drees_cns",
+        "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p12000 « Soins hospitaliers privés » ; financeurs f110, f120, f200, f300 ; années 2021 à 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
+        "date_controle": "2026-12-06"
       }
     },
     {
@@ -192,51 +264,48 @@
       "libelle": "Médecins généralistes",
       "categorie": "ville",
       "regroupement": "agg_med",
-      "montant_base": {
-        "valeur": 9.5,
-        "unite": "Md€",
-        "annee": 2023,
-        "statut": "estime",
-        "source": "prototype",
-        "reference": "",
-        "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      "drees": {
+        "postes": ["p21110_p21411"]
       },
-      "cle_financement": {
-        "valeurs": {"secu": 0.72, "amc": 0.18, "menages": 0.1},
-        "unite": "part",
-        "annee": 2023,
-        "statut": "estime",
-        "source": "prototype",
-        "reference": "",
-        "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      "financement": {
+        "par_annee": {
+          "2021": {"amo": 8.261975, "etat": 0.041622, "amc": 1.580003, "menages": 0.477537},
+          "2022": {"amo": 8.637457, "etat": 0.043347, "amc": 1.538019, "menages": 0.559189},
+          "2023": {"amo": 8.62736, "etat": 0.044255, "amc": 1.58501, "menages": 0.588877},
+          "2024": {"amo": 8.900691, "etat": 0.046606, "amc": 1.695503, "menages": 0.748449},
+          "2025": {"amo": 9.452726, "etat": 0.048954, "amc": 1.788303, "menages": 0.782022}
+        },
+        "unite": "Md€",
+        "annee": null,
+        "statut": "officiel",
+        "source": "drees_cns",
+        "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p21110_p21411 « Soins de médecins généralistes en centre de santé et libéral » ; financeurs f110, f120, f200, f300 ; années 2021 à 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
+        "date_controle": "2026-12-06"
       }
     },
     {
       "id": "ms",
-      "libelle": "Médecins spécialistes",
+      "libelle": "Médecins spécialistes (dont imagerie)",
       "categorie": "ville",
       "regroupement": "agg_med",
-      "montant_base": {
-        "valeur": 15.5,
-        "unite": "Md€",
-        "annee": 2023,
-        "statut": "estime",
-        "source": "prototype",
-        "reference": "",
-        "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      "drees": {
+        "postes": ["p21120_p21412", "p22200"]
       },
-      "cle_financement": {
-        "valeurs": {"secu": 0.7, "amc": 0.2, "menages": 0.1},
-        "unite": "part",
-        "annee": 2023,
-        "statut": "estime",
-        "source": "prototype",
-        "reference": "",
-        "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      "financement": {
+        "par_annee": {
+          "2021": {"amo": 10.296334, "etat": 0.046835, "amc": 2.550334, "menages": 1.274065},
+          "2022": {"amo": 10.820821, "etat": 0.049356, "amc": 2.573075, "menages": 1.418708},
+          "2023": {"amo": 11.403932, "etat": 0.053243, "amc": 2.729357, "menages": 1.60952},
+          "2024": {"amo": 12.00791, "etat": 0.05741, "amc": 3.070689, "menages": 1.647357},
+          "2025": {"amo": 12.451492, "etat": 0.058205, "amc": 3.155119, "menages": 1.880347}
+        },
+        "unite": "Md€",
+        "annee": null,
+        "statut": "calcule",
+        "source": "drees_cns",
+        "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), postes p21120_p21412 « Soins de médecins spécialistes en centre de santé et libéral » + p22200 « Imagerie médicale » ; financeurs f110, f120, f200, f300 ; années 2021 à 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
+        "date_controle": "2026-12-06",
+        "methode": "Somme des postes DREES indiqués, financeur par financeur. Pour le poste p22200, la DREES ne publie que le total « organismes complémentaires et ménages » : la part de chacun est obtenue par différence entre le poste p22000 et les postes p22100 et p22300."
       }
     },
     {
@@ -244,25 +313,23 @@
       "libelle": "Infirmiers (IDE)",
       "categorie": "ville",
       "regroupement": "agg_paramed",
-      "montant_base": {
-        "valeur": 10.5,
-        "unite": "Md€",
-        "annee": 2023,
-        "statut": "estime",
-        "source": "prototype",
-        "reference": "",
-        "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      "drees": {
+        "postes": ["p21210_p21431"]
       },
-      "cle_financement": {
-        "valeurs": {"secu": 0.82, "amc": 0.11, "menages": 0.07},
-        "unite": "part",
-        "annee": 2023,
-        "statut": "estime",
-        "source": "prototype",
-        "reference": "",
-        "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      "financement": {
+        "par_annee": {
+          "2021": {"amo": 5.560603, "etat": 0.029533, "amc": 0.332009, "menages": 0.123677},
+          "2022": {"amo": 5.585051, "etat": 0.030994, "amc": 0.347833, "menages": 0.120306},
+          "2023": {"amo": 5.479702, "etat": 0.031916, "amc": 0.378991, "menages": 0.103634},
+          "2024": {"amo": 5.396109, "etat": 0.032384, "amc": 0.379852, "menages": 0.136036},
+          "2025": {"amo": 5.291731, "etat": 0.031156, "amc": 0.377682, "menages": 0.128938}
+        },
+        "unite": "Md€",
+        "annee": null,
+        "statut": "officiel",
+        "source": "drees_cns",
+        "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p21210_p21431 « Soins infirmiers en centre de santé et libéral » ; financeurs f110, f120, f200, f300 ; années 2021 à 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
+        "date_controle": "2026-12-06"
       }
     },
     {
@@ -270,25 +337,23 @@
       "libelle": "Masseurs-kinés (MK)",
       "categorie": "ville",
       "regroupement": "agg_paramed",
-      "montant_base": {
-        "valeur": 6,
-        "unite": "Md€",
-        "annee": 2023,
-        "statut": "estime",
-        "source": "prototype",
-        "reference": "",
-        "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      "drees": {
+        "postes": ["p21220_p21432"]
       },
-      "cle_financement": {
-        "valeurs": {"secu": 0.8, "amc": 0.12, "menages": 0.08},
-        "unite": "part",
-        "annee": 2023,
-        "statut": "estime",
-        "source": "prototype",
-        "reference": "",
-        "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      "financement": {
+        "par_annee": {
+          "2021": {"amo": 3.61573, "etat": 0.016449, "amc": 1.000662, "menages": 0.601689},
+          "2022": {"amo": 3.787859, "etat": 0.017144, "amc": 1.128389, "menages": 0.53853},
+          "2023": {"amo": 4.046546, "etat": 0.018992, "amc": 1.195303, "menages": 0.644769},
+          "2024": {"amo": 4.363267, "etat": 0.020709, "amc": 1.189333, "menages": 0.825284},
+          "2025": {"amo": 4.528108, "etat": 0.021698, "amc": 1.274221, "menages": 0.872113}
+        },
+        "unite": "Md€",
+        "annee": null,
+        "statut": "officiel",
+        "source": "drees_cns",
+        "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p21220_p21432 « Soins de kinésithérapie en centre de santé et libéral » ; financeurs f110, f120, f200, f300 ; années 2021 à 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
+        "date_controle": "2026-12-06"
       }
     },
     {
@@ -296,25 +361,25 @@
       "libelle": "Sages-femmes",
       "categorie": "ville",
       "regroupement": "agg_paramed",
-      "montant_base": {
-        "valeur": 0.6,
-        "unite": "Md€",
-        "annee": 2023,
-        "statut": "estime",
-        "source": "prototype",
-        "reference": "",
-        "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      "drees": {
+        "postes": ["p21130_p21413"],
+        "report_negatif": {"vers": "autres_ps", "contrepartie": "amc"}
       },
-      "cle_financement": {
-        "valeurs": {"secu": 0.86, "amc": 0.08, "menages": 0.06},
-        "unite": "part",
-        "annee": 2023,
-        "statut": "estime",
-        "source": "prototype",
-        "reference": "",
-        "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      "financement": {
+        "par_annee": {
+          "2021": {"amo": 0.452957, "etat": 0.003238, "amc": 0.045229, "menages": 0},
+          "2022": {"amo": 0.479869, "etat": 0.003618, "amc": 0.053557, "menages": 0},
+          "2023": {"amo": 0.504115, "etat": 0.004024, "amc": 0.063727, "menages": 0},
+          "2024": {"amo": 0.575813, "etat": 0.004717, "amc": 0.071817, "menages": 0},
+          "2025": {"amo": 0.610697, "etat": 0.005113, "amc": 0.080036, "menages": 0}
+        },
+        "unite": "Md€",
+        "annee": null,
+        "statut": "calcule",
+        "source": "drees_cns",
+        "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p21130_p21413 « Soins de sages-femmes en centre de santé et libéral » ; financeurs f110, f120, f200, f300 ; années 2021 à 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
+        "date_controle": "2026-12-06",
+        "methode": "Montant négatif publié pour le reste à charge (2021 : menages -0,058 Md€ ; 2022 : menages -0,037 Md€ ; 2023 : menages -0,029 Md€ ; 2024 : menages -0,018 Md€ ; 2025 : menages -0,016 Md€) : porté à zéro et compensé sur les organismes complémentaires ; l'opération inverse est faite sur « Autres auxiliaires méd. », pour que les totaux par financeur restent ceux de la DREES. La DREES ne détaille pas le partage entre complémentaires et ménages pour ce poste."
       }
     },
     {
@@ -322,25 +387,24 @@
       "libelle": "Autres auxiliaires méd.",
       "categorie": "ville",
       "regroupement": "agg_paramed",
-      "montant_base": {
-        "valeur": 2.8,
-        "unite": "Md€",
-        "annee": 2023,
-        "statut": "estime",
-        "source": "prototype",
-        "reference": "",
-        "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      "drees": {
+        "postes": ["p21230_p21433", "p21240_p21434", "p21250_p21435", "p21260_p21436"]
       },
-      "cle_financement": {
-        "valeurs": {"secu": 0.8, "amc": 0.12, "menages": 0.08},
-        "unite": "part",
-        "annee": 2023,
-        "statut": "estime",
-        "source": "prototype",
-        "reference": "",
-        "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      "financement": {
+        "par_annee": {
+          "2021": {"amo": 1.184626, "etat": 0.004802, "amc": 0.471531, "menages": 1.671243},
+          "2022": {"amo": 1.251131, "etat": 0.00571, "amc": 0.430309, "menages": 1.886995},
+          "2023": {"amo": 1.363334, "etat": 0.00662, "amc": 0.483549, "menages": 2.011825},
+          "2024": {"amo": 1.525514, "etat": 0.007579, "amc": 0.586269, "menages": 2.103721},
+          "2025": {"amo": 1.611033, "etat": 0.008291, "amc": 0.724104, "menages": 2.09219}
+        },
+        "unite": "Md€",
+        "annee": null,
+        "statut": "calcule",
+        "source": "drees_cns",
+        "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), postes p21230_p21433 « Soins des orthophonistes en centre de santé et libéral » + p21240_p21434 « Soins des orthoptistes en centre de santé et libéral » + p21250_p21435 « Soins des pédicures-podologues en centre de santé et libéral » + p21260_p21436 « Soins des autres auxiliaires médicaux en centre de santé et libéral » ; financeurs f110, f120, f200, f300 ; années 2021 à 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
+        "date_controle": "2026-12-06",
+        "methode": "Somme des postes DREES indiqués, financeur par financeur. Reçoit la compensation du montant négatif de reste à charge publié pour les sages-femmes (2021 (sage_femmes) ; 2022 (sage_femmes) ; 2023 (sage_femmes) ; 2024 (sage_femmes) ; 2025 (sage_femmes)) : reste à charge diminué et complémentaires augmentées d'autant ; totaux par financeur inchangés."
       }
     },
     {
@@ -348,25 +412,23 @@
       "libelle": "Chirurgiens-dentistes",
       "categorie": "ville",
       "regroupement": "agg_paramed",
-      "montant_base": {
-        "valeur": 15.5,
-        "unite": "Md€",
-        "annee": 2023,
-        "statut": "estime",
-        "source": "prototype",
-        "reference": "",
-        "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      "drees": {
+        "postes": ["p21300_p21420"]
       },
-      "cle_financement": {
-        "valeurs": {"secu": 0.43, "amc": 0.42, "menages": 0.15},
-        "unite": "part",
-        "annee": 2023,
-        "statut": "estime",
-        "source": "prototype",
-        "reference": "",
-        "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      "financement": {
+        "par_annee": {
+          "2021": {"amo": 5.686898, "etat": 0.025519, "amc": 6.364201, "menages": 2.30947},
+          "2022": {"amo": 5.921163, "etat": 0.029042, "amc": 6.352606, "menages": 2.507903},
+          "2023": {"amo": 6.17596, "etat": 0.033959, "amc": 6.693836, "menages": 2.560125},
+          "2024": {"amo": 6.174355, "etat": 0.037223, "amc": 7.298022, "menages": 2.451689},
+          "2025": {"amo": 6.456454, "etat": 0.037227, "amc": 7.482755, "menages": 2.388567}
+        },
+        "unite": "Md€",
+        "annee": null,
+        "statut": "officiel",
+        "source": "drees_cns",
+        "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p21300_p21420 « Soins dentaires en centre de santé et libéral » ; financeurs f110, f120, f200, f300 ; années 2021 à 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
+        "date_controle": "2026-12-06"
       }
     },
     {
@@ -374,25 +436,23 @@
       "libelle": "Laboratoires de biologie",
       "categorie": "labo",
       "regroupement": "agg_biologie",
-      "montant_base": {
-        "valeur": 4.8,
-        "unite": "Md€",
-        "annee": 2023,
-        "statut": "estime",
-        "source": "prototype",
-        "reference": "",
-        "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      "drees": {
+        "postes": ["p22100"]
       },
-      "cle_financement": {
-        "valeurs": {"secu": 0.72, "amc": 0.2, "menages": 0.08},
-        "unite": "part",
-        "annee": 2023,
-        "statut": "estime",
-        "source": "prototype",
-        "reference": "",
-        "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      "financement": {
+        "par_annee": {
+          "2021": {"amo": 3.445808, "etat": 0.032206, "amc": 1.110334, "menages": 0.314712},
+          "2022": {"amo": 3.421605, "etat": 0.030303, "amc": 1.140626, "menages": 0.24882},
+          "2023": {"amo": 3.611939, "etat": 0.029796, "amc": 1.1594, "menages": 0.217336},
+          "2024": {"amo": 3.458796, "etat": 0.029438, "amc": 1.182264, "menages": 0.288802},
+          "2025": {"amo": 3.360251, "etat": 0.028952, "amc": 1.114803, "menages": 0.392337}
+        },
+        "unite": "Md€",
+        "annee": null,
+        "statut": "officiel",
+        "source": "drees_cns",
+        "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p22100 « Activités de laboratoire de biologie médicale » ; financeurs f110, f120, f200, f300 ; années 2021 à 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
+        "date_controle": "2026-12-06"
       }
     },
     {
@@ -400,25 +460,23 @@
       "libelle": "Transporteurs sanitaires",
       "categorie": "transport",
       "regroupement": "agg_transport",
-      "montant_base": {
-        "valeur": 6.8,
-        "unite": "Md€",
-        "annee": 2023,
-        "statut": "estime",
-        "source": "prototype",
-        "reference": "",
-        "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      "drees": {
+        "postes": ["p22300"]
       },
-      "cle_financement": {
-        "valeurs": {"secu": 0.93, "amc": 0.04, "menages": 0.03},
-        "unite": "part",
-        "annee": 2023,
-        "statut": "estime",
-        "source": "prototype",
-        "reference": "",
-        "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      "financement": {
+        "par_annee": {
+          "2021": {"amo": 5.268118, "etat": 0.028576, "amc": 0.174478, "menages": 0.177554},
+          "2022": {"amo": 5.684511, "etat": 0.031333, "amc": 0.20168, "menages": 0.160971},
+          "2023": {"amo": 6.286672, "etat": 0.036002, "amc": 0.191731, "menages": 0.195481},
+          "2024": {"amo": 6.400522, "etat": 0.039338, "amc": 0.238599, "menages": 0.193236},
+          "2025": {"amo": 6.394226, "etat": 0.041919, "amc": 0.243223, "menages": 0.188079}
+        },
+        "unite": "Md€",
+        "annee": null,
+        "statut": "officiel",
+        "source": "drees_cns",
+        "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p22300 « Transports sanitaires » ; financeurs f110, f120, f200, f300 ; années 2021 à 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
+        "date_controle": "2026-12-06"
       }
     },
     {
@@ -426,25 +484,23 @@
       "libelle": "Pharmacies d'officine",
       "categorie": "medicament",
       "regroupement": "agg_pharma",
-      "montant_base": {
-        "valeur": 33.4,
-        "unite": "Md€",
-        "annee": 2023,
-        "statut": "estime",
-        "source": "prototype",
-        "reference": "",
-        "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      "drees": {
+        "postes": ["p31000"]
       },
-      "cle_financement": {
-        "valeurs": {"secu": 0.79, "amc": 0.09, "menages": 0.12},
-        "unite": "part",
-        "annee": 2023,
-        "statut": "estime",
-        "source": "prototype",
-        "reference": "",
-        "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      "financement": {
+        "par_annee": {
+          "2021": {"amo": 23.45879, "etat": 0.176371, "amc": 3.235035, "menages": 4.012922},
+          "2022": {"amo": 24.39863, "etat": 0.188557, "amc": 3.546392, "menages": 4.209962},
+          "2023": {"amo": 25.113917, "etat": 0.203993, "amc": 3.608303, "menages": 4.241021},
+          "2024": {"amo": 26.033998, "etat": 0.21505, "amc": 3.734221, "menages": 4.510877},
+          "2025": {"amo": 26.266085, "etat": 0.216464, "amc": 3.847937, "menages": 4.61616}
+        },
+        "unite": "Md€",
+        "annee": null,
+        "statut": "officiel",
+        "source": "drees_cns",
+        "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p31000 « Médicaments en ambulatoire » ; financeurs f110, f120, f200, f300 ; années 2021 à 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
+        "date_controle": "2026-12-06"
       }
     },
     {
@@ -452,25 +508,23 @@
       "libelle": "Opticiens",
       "categorie": "optique",
       "regroupement": "agg_biens",
-      "montant_base": {
-        "valeur": 8.1,
-        "unite": "Md€",
-        "annee": 2023,
-        "statut": "estime",
-        "source": "prototype",
-        "reference": "",
-        "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      "drees": {
+        "postes": ["p32100"]
       },
-      "cle_financement": {
-        "valeurs": {"secu": 0.36, "amc": 0.4, "menages": 0.24},
-        "unite": "part",
-        "annee": 2023,
-        "statut": "estime",
-        "source": "prototype",
-        "reference": "",
-        "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      "financement": {
+        "par_annee": {
+          "2021": {"amo": 0.272223, "etat": 0.000286, "amc": 4.910039, "menages": 2.385689},
+          "2022": {"amo": 0.292892, "etat": 0.000394, "amc": 5.09021, "menages": 2.206136},
+          "2023": {"amo": 0.314898, "etat": 0.000555, "amc": 5.406971, "menages": 2.29832},
+          "2024": {"amo": 0.341782, "etat": 0.001066, "amc": 5.636756, "menages": 2.275598},
+          "2025": {"amo": 0.367498, "etat": 0.001604, "amc": 5.77812, "menages": 2.183927}
+        },
+        "unite": "Md€",
+        "annee": null,
+        "statut": "officiel",
+        "source": "drees_cns",
+        "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p32100 « Optique médicale » ; financeurs f110, f120, f200, f300 ; années 2021 à 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
+        "date_controle": "2026-12-06"
       }
     },
     {
@@ -478,25 +532,23 @@
       "libelle": "Audioprothésistes",
       "categorie": "audio",
       "regroupement": "agg_biens",
-      "montant_base": {
-        "valeur": 2.5,
-        "unite": "Md€",
-        "annee": 2023,
-        "statut": "estime",
-        "source": "prototype",
-        "reference": "",
-        "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      "drees": {
+        "postes": ["p32200"]
       },
-      "cle_financement": {
-        "valeurs": {"secu": 0.55, "amc": 0.3, "menages": 0.15},
-        "unite": "part",
-        "annee": 2023,
-        "statut": "estime",
-        "source": "prototype",
-        "reference": "",
-        "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      "financement": {
+        "par_annee": {
+          "2021": {"amo": 0.480186, "etat": 0.003618, "amc": 0.853812, "menages": 0.683648},
+          "2022": {"amo": 0.479272, "etat": 0.003342, "amc": 0.933297, "menages": 0.559454},
+          "2023": {"amo": 0.477813, "etat": 0.003321, "amc": 0.988728, "menages": 0.482825},
+          "2024": {"amo": 0.457236, "etat": 0.003045, "amc": 0.972202, "menages": 0.51714},
+          "2025": {"amo": 0.497024, "etat": 0.00314, "amc": 1.023725, "menages": 0.579445}
+        },
+        "unite": "Md€",
+        "annee": null,
+        "statut": "officiel",
+        "source": "drees_cns",
+        "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p32200 « Audioprothèses » ; financeurs f110, f120, f200, f300 ; années 2021 à 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
+        "date_controle": "2026-12-06"
       }
     },
     {
@@ -504,105 +556,49 @@
       "libelle": "Distributeurs DM (matériel, orthopédie)",
       "categorie": "dm",
       "regroupement": "agg_biens",
-      "montant_base": {
-        "valeur": 10.5,
-        "unite": "Md€",
-        "annee": 2023,
-        "statut": "estime",
-        "source": "prototype",
-        "reference": "",
-        "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      "drees": {
+        "postes": ["p32300"]
       },
-      "cle_financement": {
-        "valeurs": {"secu": 0.5, "amc": 0.32, "menages": 0.18},
-        "unite": "part",
-        "annee": 2023,
-        "statut": "estime",
-        "source": "prototype",
-        "reference": "",
-        "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      "financement": {
+        "par_annee": {
+          "2021": {"amo": 7.760366, "etat": 0.052681, "amc": 1.475758, "menages": 0.846331},
+          "2022": {"amo": 7.918858, "etat": 0.053634, "amc": 1.396602, "menages": 1.022689},
+          "2023": {"amo": 8.22347, "etat": 0.057884, "amc": 1.451476, "menages": 0.815642},
+          "2024": {"amo": 8.706804, "etat": 0.062024, "amc": 1.524947, "menages": 0.845367},
+          "2025": {"amo": 9.058891, "etat": 0.063399, "amc": 1.626915, "menages": 0.817433}
+        },
+        "unite": "Md€",
+        "annee": null,
+        "statut": "officiel",
+        "source": "drees_cns",
+        "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p32300 « Dispositifs médicaux hors optique hors audioprothèses » ; financeurs f110, f120, f200, f300 ; années 2021 à 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
+        "date_controle": "2026-12-06"
       }
     }
   ],
   "postes_hors_csbm": [
     {
-      "id": "mediso",
-      "libelle": "Médico-social (ESMS)",
-      "categorie": "esms",
-      "perimetres": ["ondam"],
-      "montant_base": {
-        "valeur": 31,
-        "unite": "Md€",
-        "annee": 2023,
-        "statut": "estime",
-        "source": "prototype",
-        "reference": "",
-        "date_controle": null,
-        "methode": "Ordre de grandeur saisi à la main dans le prototype (« chiffres DREES/CNSA 2023 »), sans référence. Composition de la DCSi à vérifier (inventaire, § 5.2)."
-      },
-      "cle_financement": {
-        "valeurs": {"secu": 0.95, "amc": 0, "menages": 0.05},
-        "unite": "part",
-        "annee": 2023,
-        "statut": "estime",
-        "source": "prototype",
-        "reference": "",
-        "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
-      }
-    },
-    {
       "id": "sld",
       "libelle": "Soins de longue durée",
       "categorie": "esms",
       "perimetres": ["dcsi"],
-      "montant_base": {
-        "valeur": 26,
-        "unite": "Md€",
-        "annee": 2023,
-        "statut": "estime",
-        "source": "prototype",
-        "reference": "",
-        "date_controle": null,
-        "methode": "Ordre de grandeur saisi à la main dans le prototype (« chiffres DREES/CNSA 2023 »), sans référence. Composition de la DCSi à vérifier (inventaire, § 5.2)."
+      "drees": {
+        "postes": ["q10000"]
       },
-      "cle_financement": {
-        "valeurs": {"secu": 0.88, "amc": 0.04, "menages": 0.08},
-        "unite": "part",
-        "annee": 2023,
-        "statut": "estime",
-        "source": "prototype",
-        "reference": "",
-        "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
-      }
-    },
-    {
-      "id": "ij",
-      "libelle": "Indemnités journalières",
-      "categorie": "ij",
-      "perimetres": ["ondam", "dcsi"],
-      "montant_base": {
-        "valeur": 16.5,
+      "financement": {
+        "par_annee": {
+          "2021": {"amo": 30.836291, "etat": 13.842512, "amc": 0.206984, "menages": 12.50151, "entreprises": 0},
+          "2022": {"amo": 31.856077, "etat": 14.705785, "amc": 0.211432, "menages": 12.915065, "entreprises": 0},
+          "2023": {"amo": 33.9414, "etat": 16.420345, "amc": 0.221002, "menages": 13.604799, "entreprises": 0},
+          "2024": {"amo": 35.606732, "etat": 16.891393, "amc": 0.260783, "menages": 14.005632, "entreprises": 0},
+          "2025": {"amo": 37.717538, "etat": 17.645541, "amc": 0.284779, "menages": 14.271446, "entreprises": 0}
+        },
         "unite": "Md€",
-        "annee": 2023,
-        "statut": "estime",
-        "source": "prototype",
-        "reference": "",
-        "date_controle": null,
-        "methode": "Ordre de grandeur saisi à la main dans le prototype (« chiffres DREES/CNSA 2023 »), sans référence. Composition de la DCSi à vérifier (inventaire, § 5.2)."
-      },
-      "cle_financement": {
-        "valeurs": {"secu": 1, "amc": 0, "menages": 0},
-        "unite": "part",
-        "annee": 2023,
-        "statut": "estime",
-        "source": "prototype",
-        "reference": "",
-        "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+        "annee": null,
+        "statut": "officiel",
+        "source": "drees_cns",
+        "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste q10000 « Soins de longue durée » ; financeurs f110, f120, f200, f300, f400 ; années 2021 à 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
+        "date_controle": "2026-12-06"
       }
     },
     {
@@ -610,165 +606,109 @@
       "libelle": "Prévention institutionnelle",
       "categorie": "gestion",
       "perimetres": ["dcsi"],
-      "montant_base": {
-        "valeur": 7,
-        "unite": "Md€",
-        "annee": 2023,
-        "statut": "estime",
-        "source": "prototype",
-        "reference": "",
-        "date_controle": null,
-        "methode": "Ordre de grandeur saisi à la main dans le prototype (« chiffres DREES/CNSA 2023 »), sans référence. Composition de la DCSi à vérifier (inventaire, § 5.2)."
+      "drees": {
+        "postes": ["q20000"]
       },
-      "cle_financement": {
-        "valeurs": {"secu": 0.7, "amc": 0, "menages": 0.3},
-        "unite": "part",
-        "annee": 2023,
-        "statut": "estime",
-        "source": "prototype",
-        "reference": "",
-        "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      "financement": {
+        "par_annee": {
+          "2021": {"amo": 9.232308, "etat": 5.601552, "amc": 0.179338, "menages": 0.375235, "entreprises": 2.177379},
+          "2022": {"amo": 6.329387, "etat": 4.212423, "amc": 0.221586, "menages": 0.328616, "entreprises": 2.270315},
+          "2023": {"amo": 2.295227, "etat": 3.743688, "amc": 0.273258, "menages": 0.112522, "entreprises": 2.23014},
+          "2024": {"amo": 2.110943, "etat": 3.89897, "amc": 0.301274, "menages": 0.104759, "entreprises": 2.199406},
+          "2025": {"amo": 2.638696, "etat": 3.768151, "amc": 0.464184, "menages": 0.133576, "entreprises": 2.193532}
+        },
+        "unite": "Md€",
+        "annee": null,
+        "statut": "officiel",
+        "source": "drees_cns",
+        "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste q20000 « Prévention institutionnelle » ; financeurs f110, f120, f200, f300, f400 ; années 2021 à 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
+        "date_controle": "2026-12-06"
       }
     },
     {
       "id": "gestion",
-      "libelle": "Coûts de gestion du système",
+      "libelle": "Gouvernance du système de santé",
       "categorie": "gestion",
       "perimetres": ["dcsi"],
-      "montant_base": {
-        "valeur": 17.5,
-        "unite": "Md€",
-        "annee": 2023,
-        "statut": "estime",
-        "source": "prototype",
-        "reference": "",
-        "date_controle": null,
-        "methode": "Ordre de grandeur saisi à la main dans le prototype (« chiffres DREES/CNSA 2023 »), sans référence. Composition de la DCSi à vérifier (inventaire, § 5.2)."
+      "drees": {
+        "postes": ["q30000"]
       },
-      "cle_financement": {
-        "valeurs": {"secu": 0.55, "amc": 0.4, "menages": 0.05},
-        "unite": "part",
-        "annee": 2023,
-        "statut": "estime",
-        "source": "prototype",
-        "reference": "",
-        "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      "financement": {
+        "par_annee": {
+          "2021": {"amo": 6.612392, "etat": 1.149029, "amc": 7.691945, "menages": 0, "entreprises": 0},
+          "2022": {"amo": 6.744342, "etat": 1.154495, "amc": 7.904953, "menages": 0, "entreprises": 0},
+          "2023": {"amo": 6.739058, "etat": 1.176064, "amc": 8.263206, "menages": 0, "entreprises": 0},
+          "2024": {"amo": 7.001286, "etat": 1.219253, "amc": 8.744051, "menages": 0, "entreprises": 0},
+          "2025": {"amo": 7.22879, "etat": 1.211644, "amc": 9.176028, "menages": 0, "entreprises": 0}
+        },
+        "unite": "Md€",
+        "annee": null,
+        "statut": "officiel",
+        "source": "drees_cns",
+        "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste q30000 « Gouvernance » ; financeurs f110, f120, f200, f300, f400 ; années 2021 à 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
+        "date_controle": "2026-12-06"
       }
     },
     {
-      "id": "autresdcs",
-      "libelle": "Subventions, recherche, formation",
-      "categorie": "gestion",
-      "perimetres": ["dcsi"],
-      "montant_base": {
-        "valeur": 9,
-        "unite": "Md€",
-        "annee": 2023,
-        "statut": "estime",
-        "source": "prototype",
-        "reference": "",
-        "date_controle": null,
-        "methode": "Ordre de grandeur saisi à la main dans le prototype (« chiffres DREES/CNSA 2023 »), sans référence. Composition de la DCSi à vérifier (inventaire, § 5.2)."
-      },
-      "cle_financement": {
-        "valeurs": {"secu": 0.6, "amc": 0, "menages": 0.4},
-        "unite": "part",
-        "annee": 2023,
-        "statut": "estime",
-        "source": "prototype",
-        "reference": "",
-        "date_controle": null,
-        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
-      }
+      "id": "ij",
+      "libelle": "Indemnités journalières",
+      "categorie": "ij",
+      "perimetres": ["ondam"],
+      "montant_agregat": "ij"
     }
   ],
   "ondam": {
-    "description": "Vue ONDAM : un seul financeur ; chaque sous-objectif est réparti entre ses postes au prorata d'une assiette. Assiettes : « regroupement » = part financée par l'assurance maladie des offreurs du regroupement (montant de base × CSBM de l'année / 248,6 × part AMO+État) ; « poste_hors_csbm » = montant de base du poste hors CSBM ; « sous_objectif » = le poste reçoit tout le sous-objectif. Les montants des sous-objectifs sont ceux de l'année de référence, recalés sur l'ONDAM de l'année affichée.",
+    "description": "Vue ONDAM : ONDAM réalisé de l’année et ses sous-objectifs (agregats.json, ondam et ondam_sous_objectifs) ; un seul financeur, les régimes obligatoires d’assurance maladie. Chaque sous-objectif est réparti entre ses postes au prorata d’une assiette, déduite de la CSBM et non des données de l’assurance maladie : « regroupement » = financement par la Sécurité sociale (financeur amo, poste f110 de la DREES) des offreurs du regroupement, l’année affichée ; « poste_hors_csbm » = montant du poste hors CSBM (indemnités journalières : agregats.json, ij) ; « sous_objectif » = le poste reçoit tout le sous-objectif. Les sous-objectifs « personnes âgées » et « personnes handicapées » sont regroupés, comme dans la ligne « Établissements et services médico-sociaux » des rapports de la Commission des comptes.",
+    "financeur": {"libelle": "Régimes obligatoires d’assurance maladie", "court": "Régimes obligatoires"},
+    "assiette_financeurs": ["amo"],
     "sous_objectifs": [
       {
         "id": "so_ville",
         "libelle": "Soins de ville",
-        "montant": {
-          "valeur": 105.4,
-          "unite": "Md€",
-          "annee": 2023,
-          "statut": "officiel",
-          "source": "lfss",
-          "reference": "",
-          "date_controle": null,
-          "note": "Total conforme à l'ONDAM 2023 ; ventilation entre sous-objectifs à contrôler sur la LFSS (inventaire, § 5.2)."
-        },
         "postes": ["agg_med", "agg_paramed", "agg_biologie", "agg_transport", "agg_pharma", "agg_biens", "ij"]
       },
       {
         "id": "so_etab",
         "libelle": "Établissements de santé",
-        "montant": {
-          "valeur": 100.6,
-          "unite": "Md€",
-          "annee": 2023,
-          "statut": "officiel",
-          "source": "lfss",
-          "reference": "",
-          "date_controle": null,
-          "note": "Total conforme à l'ONDAM 2023 ; ventilation entre sous-objectifs à contrôler sur la LFSS (inventaire, § 5.2)."
-        },
         "postes": ["agg_es_pub", "agg_es_priv"]
       },
       {
         "id": "so_ms",
-        "libelle": "Médico-social (ESMS)",
-        "montant": {
-          "valeur": 31,
-          "unite": "Md€",
-          "annee": 2023,
-          "statut": "officiel",
-          "source": "lfss",
-          "reference": "",
-          "date_controle": null,
-          "note": "Total conforme à l'ONDAM 2023 ; ventilation entre sous-objectifs à contrôler sur la LFSS (inventaire, § 5.2)."
-        },
+        "libelle": "Établissements et services médico-sociaux",
         "postes": ["mediso"]
       },
       {
         "id": "so_fir",
-        "libelle": "FIR",
-        "montant": {
-          "valeur": 4,
-          "unite": "Md€",
-          "annee": 2023,
-          "statut": "officiel",
-          "source": "lfss",
-          "reference": "",
-          "date_controle": null,
-          "note": "Total conforme à l'ONDAM 2023 ; ventilation entre sous-objectifs à contrôler sur la LFSS (inventaire, § 5.2)."
-        },
+        "libelle": "FIR et soutien national à l’investissement",
         "postes": ["fir"]
       },
       {
         "id": "so_autres",
         "libelle": "Autres prises en charge",
-        "montant": {
-          "valeur": 6.8,
-          "unite": "Md€",
-          "annee": 2023,
-          "statut": "officiel",
-          "source": "lfss",
-          "reference": "",
-          "date_controle": null,
-          "note": "Total conforme à l'ONDAM 2023 ; ventilation entre sous-objectifs à contrôler sur la LFSS (inventaire, § 5.2)."
-        },
         "postes": ["autres_ondam"]
       }
     ],
     "postes": [
-      {"id": "agg_es_pub", "libelle": "Établissements publics", "categorie": "hop_pub", "assiette": "regroupement"},
-      {"id": "agg_es_priv", "libelle": "Établissements privés", "categorie": "hop_priv", "assiette": "regroupement"},
+      {
+        "id": "agg_es_pub",
+        "libelle": "Établissements publics",
+        "categorie": "hop_pub",
+        "assiette": "regroupement"
+      },
+      {
+        "id": "agg_es_priv",
+        "libelle": "Établissements privés",
+        "categorie": "hop_priv",
+        "assiette": "regroupement"
+      },
       {"id": "agg_med", "libelle": "Médecins libéraux", "categorie": "ville", "assiette": "regroupement"},
       {"id": "agg_paramed", "libelle": "Autres PS libéraux", "categorie": "ville", "assiette": "regroupement"},
-      {"id": "agg_biologie", "libelle": "Laboratoires de biologie", "categorie": "labo", "assiette": "regroupement"},
+      {
+        "id": "agg_biologie",
+        "libelle": "Laboratoires de biologie",
+        "categorie": "labo",
+        "assiette": "regroupement"
+      },
       {
         "id": "agg_transport",
         "libelle": "Transports sanitaires",
@@ -781,10 +721,20 @@
         "categorie": "medicament",
         "assiette": "regroupement"
       },
-      {"id": "agg_biens", "libelle": "Optique & dispositifs médicaux", "categorie": "dm", "assiette": "regroupement"},
+      {
+        "id": "agg_biens",
+        "libelle": "Optique & dispositifs médicaux",
+        "categorie": "dm",
+        "assiette": "regroupement"
+      },
       {"id": "ij", "libelle": "Indemnités journalières", "categorie": "ij", "assiette": "poste_hors_csbm"},
-      {"id": "mediso", "libelle": "Médico-social (ESMS)", "categorie": "esms", "assiette": "poste_hors_csbm"},
-      {"id": "fir", "libelle": "FIR", "categorie": "fir", "assiette": "sous_objectif"},
+      {"id": "mediso", "libelle": "Médico-social (ESMS)", "categorie": "esms", "assiette": "sous_objectif"},
+      {
+        "id": "fir",
+        "libelle": "FIR et soutien à l’investissement",
+        "categorie": "fir",
+        "assiette": "sous_objectif"
+      },
       {
         "id": "autres_ondam",
         "libelle": "Autres prises en charge",

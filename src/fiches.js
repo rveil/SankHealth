@@ -3,7 +3,7 @@
 
 export function texteDuNoeud(modele, textes, n) {
   const T = textes.fiches;
-  const defaut = { texte: '', sources: ['drees'] };
+  const defaut = { texte: '', sources: ['drees_cns'] };
   if (n.kind === 'financeur') return T.financeurs[n.id] || T.financeurs.secu;
   if (n.kind === 'dest') return T.familles[n.group] || defaut;
   if (n.kind === 'ecart') return T.noeuds[n.id] || defaut;

@@ -27,3 +27,7 @@ Dossier `lot-4/`, produit par `node outils/captures.mjs docs/captures/lot-4/<ava
 | `tablette`, `tablette-paysage` | Page entière sur tablette. |
 | `csbm`, `csbm-detaille`, `editorial-detaille`, `ondam-fiche`, `limites` | Ordinateur : barre d'outils (tableau des flux, exports, zoom, présentation), légende de la vue, contrastes ajustés, limite « Usage » mise à jour. |
 | `tableau-flux`, `presentation`, `clavier-focus` | Tableau des flux, mode présentation, focus clavier sur un nœud (après seulement). |
+
+## Lot 1
+
+`lot-1/avant/` (version 0.1.0, `main` avant les lots 1, 2 et 4) et `lot-1/apres/` (branche du lot 1 réalignée sur les lots 2 et 4, version 0.4.0), produits par `node outils/captures.mjs` : vue CSBM par défaut (2023 avant, 2025 provisoire après), vue ONDAM, vue DCSi 2021, panneau « Limites » ; après seulement : fiche ONDAM, tableau des flux, téléphone.

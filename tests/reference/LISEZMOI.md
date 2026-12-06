@@ -9,6 +9,8 @@ Ils servent uniquement au test de non-régression (`tests/non-regression.test.mj
 
 Le dossier `donnees/` est une copie figée, au lot 0, des fichiers de `data/` lus par le modèle (`agregats`, `consommation`, `emploi`, `nomenclature`), dont les valeurs sont celles du prototype. Le test de non-régression alimente le modèle avec cette copie : il contrôle la logique de calcul, et reste valable quand les lots 1 et 2 corrigent les valeurs de `data/`. Si une évolution du schéma de données l'exige, migrer cette copie sans changer ses valeurs.
 
+Au lot 1, la copie a été migrée au nouveau schéma (montants par année et par financeur, sous-objectifs ONDAM par année) par `migrer-lot1.mjs`, qui écrit les montants que le modèle d'origine calculait : le modèle du lot 1 reproduit ainsi l'original sur cette copie, pour les vues CSBM et ONDAM.
+
 Pour les régénérer depuis l'historique git :
 
 ```bash

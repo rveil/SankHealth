@@ -20,6 +20,11 @@ const PROFILS = Object.fromEntries(E.profils.map(p => [p.id, p]));
 // Somme des parts de chaque profil d'emploi qui ne totalise pas 100 %.
 const ECARTS_CONNUS = {};
 
+// Écart net par année (non réparti − excédent), en Md€, recalculé au lot 1
+// avec les montants de la DREES par année et les profils du lot 2 : nul,
+// tous les profils totalisant 100 %.
+const ECART_NET = { 2021: 0, 2022: 0, 2023: 0, 2024: 0, 2025: 0 };
+
 const TOL = 1e-6;
 const somme = (liste, f = x => x.value) => liste.reduce((s, x) => s + f(x), 0);
 const totalProfil = p => Object.values(resoudreProfil(p, E.blocs, PROFILS)).reduce((s, x) => s + x, 0);
@@ -93,6 +98,14 @@ for (const annee of ANNEES) {
     }
   });
 }
+
+test('écart net par année (non réparti − excédent)', () => {
+  assert.deepEqual(Object.keys(ECART_NET).map(Number), ANNEES);
+  for (const annee of ANNEES) {
+    const net = somme(modele.ecartsProfils(annee), e => e.ecart);
+    assert.ok(Math.abs(net - ECART_NET[annee]) < 0.001, `${annee} : écart net ${net}`);
+  }
+});
 
 test('importations : la fourchette encadre la valeur centrale', () => {
   for (const annee of ANNEES) {

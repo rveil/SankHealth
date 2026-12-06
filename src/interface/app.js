@@ -259,6 +259,18 @@ export class App extends Component {
   };
 
   // ---- Exports ----
+  // Note méthodologique de l'année et de l'édition affichées.
+  noteMethodologique() {
+    const D = this.props.donnees, Y = this.props.modele.YEARS[this.state.year];
+    const anneesProfils = [...new Set(D.emploi.profils.map(p => p.annee))].sort();
+    const ap = anneesProfils.join(', ');
+    const profils = anneesProfils.length === 1 && String(anneesProfils[0]) === String(this.state.year)
+      ? `profils d'emploi établis sur les comptes ${ap}`
+      : `profils d'emploi établis sur les comptes ${ap}, appliqués à ${this.state.year}`;
+    return gabarit(D.textes.note_methodologique, {
+      annee: this.state.year, edition: D.agregats.edition_drees, provisoire: Y && Y.provisoire ? ' (provisoires)' : '', profils,
+    });
+  }
   nomFichier(ext) { return `sankhealth-${this.state.perimetre}-${this.state.year}.${ext}`; }
   exporterCsv = () => {
     const S = this.state, { modele, donnees } = this.props;
@@ -270,9 +282,9 @@ export class App extends Component {
     if (!svg || this.state.exportEnCours) return;
     this.setState({ exportEnCours: true });
     try {
-      const S = this.state, M = this.props.modele, P = this.palette(), site = this.props.donnees.site;
+      const S = this.state, M = this.props.modele, P = this.palette(), site = this.props.donnees.site, D = this.props.donnees;
       const adresse = location.origin + location.pathname;
-      const legende = `Les flux financiers de la santé en France · ${M.PERIMETRES[S.perimetre].libelle} ${S.year} · Agrégats : DREES, Comptes de la santé ; découpage de travail estimé (nœuds hachurés) · ${adresse} · version ${site.version}`;
+      const legende = `Les flux financiers de la santé en France · ${M.PERIMETRES[S.perimetre].libelle} ${S.year}${M.YEARS[S.year] && M.YEARS[S.year].provisoire ? ' (données provisoires)' : ''} · Agrégats : DREES, comptes de la santé, édition ${D.agregats.edition_drees} ; ONDAM réalisé : CCSS ; découpage de travail estimé (nœuds hachurés) · ${adresse} · version ${site.version}`;
       const image = await svgAutonome(svg, { legende, fond: P.bg, encre: P.muted });
       if (format === 'svg') telecharger(image.texte, this.nomFichier('svg'), 'image/svg+xml');
       else telecharger(await pngDepuisSvg(image, 2), this.nomFichier('png'), 'image/png');
@@ -399,16 +411,16 @@ export class App extends Component {
     // Bandeau des indicateurs
     const imports = this.importationsDe(S.year);
     const kpis = [
-      { label: 'CSBM ' + S.year, value: fmt(Y.csbm), sub: 'Soins & biens médicaux' },
-      { label: 'DCSi', value: fmt(Y.dcsi), sub: 'Dépense courante (large)' },
-      { label: 'ONDAM', value: fmt(Y.ondam), sub: 'Objectif voté (LFSS)' },
+      { label: 'CSBM ' + S.year + (Y.provisoire ? ' · provisoire' : ''), value: fmt(Y.csbm), sub: M.PERIMETRES.csbm.indicateur },
+      { label: 'DCSi', value: fmt(Y.dcsi), sub: M.PERIMETRES.dcsi.indicateur },
+      { label: 'ONDAM', value: fmt(Y.ondam), sub: M.PERIMETRES.ondam.indicateur },
       { label: 'Reste à charge', value: (Y.fin.menages * 100).toFixed(1).replace('.', ',') + ESPACE + '%', sub: fmt(Y.csbm * Y.fin.menages) + ' · ménages' },
       { label: 'Importations', value: '≈ ' + fmt(imports.valeur), sub: imports.fourchette ? 'Estimation : ' + fmtFourchette(imports.fourchette) : 'Sorties du territoire (estim.)', fort: true },
     ];
 
     // Bandeau de périmètre (hors CSBM)
     const bandeau = S.perimetre !== 'csbm'
-      ? { titre: perim.libelle + ' — ' + perim.nom_complet, note: gabarit(perim.note, { montant: fmt(Y.dcsi), annee: S.year }) }
+      ? { titre: perim.libelle + ' — ' + perim.nom_complet, note: gabarit(perim.note, { montant: fmt(Y[S.perimetre]), annee: S.year }) }
       : null;
 
     // Infobulle de survol
@@ -434,10 +446,10 @@ export class App extends Component {
         <div class="hf-titre">
           <div class="surtitre">Cartographie interactive · Comptes de la santé</div>
           <h1>Les flux financiers de la santé en France</h1>
-          <p class="chapo">Financeurs → acteurs → intermédiaires → destinations. Survolez ou touchez un nœud pour voir le montant de chaque connecteur. <strong>Source : DREES, Comptes de la santé.</strong></p>
+          <p class="chapo">Financeurs → acteurs → intermédiaires → destinations. Survolez ou touchez un nœud pour voir le montant de chaque connecteur. <strong>Sources : DREES, comptes de la santé, édition ${D.agregats.edition_drees} ; ONDAM réalisé : Commission des comptes de la sécurité sociale.</strong></p>
         </div>
         <div class="reglages">
-          <div class="reglage" role="group" aria-labelledby="hf-titre-annee"><div class="reglage-titre" id="hf-titre-annee">Année</div><div class="hf-puces">${annees}</div></div>
+          <div class="reglage" role="group" aria-labelledby="hf-titre-annee"><div class="reglage-titre" id="hf-titre-annee">Année</div><div class="hf-puces">${annees}</div>${Y.provisoire ? html`<div class="reglage-note">Données ${S.year} provisoires</div>` : null}</div>
           <div class="reglage" role="group" aria-labelledby="hf-titre-style"><div class="reglage-titre" id="hf-titre-style">Style</div><div class="hf-puces">${habillages}</div></div>
         </div>
       </header>
@@ -515,8 +527,8 @@ export class App extends Component {
             ${sec.elements.map(e => html`<span class="element">${pastille(e.couleur)}${e.libelle}</span>`)}
           </span>`)}
           ${legende.estimation ? html`<span class="element"><span class="hachures"></span>estimation</span>` : null}
-          ${legende.ecart ? html`<span class="element"><span class="hachures ecart"></span>écart de répartition</span>` : null}
-          <span class="methodo">${D.textes.note_methodologique}</span>
+          ${legende.ecart ? html`<span class="element"><span class="hachures ecart"></span>${S.perimetre === 'ondam' ? 'écart d’arrondi' : 'écart de répartition'}</span>` : null}
+          <span class="methodo">${this.noteMethodologique()}</span>
         </section>
       </main>
 

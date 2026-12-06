@@ -97,7 +97,10 @@ export function rendreDiagramme(app) {
     // nœud d'écart : libellé et montant sur une seule ligne, pour rester dans
     // l'emprise du nœud (souvent placé en bas de colonne)
     const valeurEcart = ecart ? html`<tspan font-style="normal" font-size="10.5">${' · ' + fmt(n.value)}</tspan>` : null;
-    libelles.push(html`<text key=${'l' + n.id} data-col=${n.col} x=${xTexte} y=${big ? cy - 1 : cy + 3} text-anchor="start"
+    // vue ONDAM : un poste seul dans son sous-objectif n'est pas libellé, le
+    // libellé du sous-objectif (accolade) suffit et ne doit pas le chevaucher
+    const soSeul = isOndam && n.so && (modele.SO.find(so => so.id === n.so) || { postes: [] }).postes.length === 1;
+    if (!soSeul) libelles.push(html`<text key=${'l' + n.id} data-col=${n.col} x=${xTexte} y=${big ? cy - 1 : cy + 3} text-anchor="start"
       font-size=${taille} font-weight=${poids}
       font-style=${ecart ? 'italic' : null} fill=${ecart ? P.muted : P.ink} ...${lc}>${txt}${valeurEcart}</text>`);
     // montant du nœud : toujours si sa colonne est agrégée, au survol seulement si elle est détaillée

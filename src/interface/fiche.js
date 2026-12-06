@@ -24,7 +24,7 @@ export function contenuFiche(app, id) {
   let nature;
   if (n.kind === 'financeur') nature = 'Financeur';
   else if (n.kind === 'dest') nature = 'Destination · ' + modele.GROUPS[n.group].label;
-  else if (n.kind === 'ecart') nature = 'Écart de répartition';
+  else if (n.kind === 'ecart') nature = n.id === modele.ID_ECART_ONDAM ? 'Écart d’arrondi de publication' : 'Écart de répartition';
   else nature = (n.kind === 'interm' ? 'Intermédiaire · ' : 'Poste · ') + (modele.CATS[n.cat] || {}).label;
   let role = texte.texte;
   if (n.kind === 'dest' && n.importPart) {
@@ -34,7 +34,8 @@ export function contenuFiche(app, id) {
 
   // Montant et part : ceux de la vue affichée.
   const perim = modele.PERIMETRES[S.perimetre];
-  const montantLibelle = `Montant · ${perim.libelle} ${S.year}`;
+  const provisoire = modele.YEARS[S.year] && modele.YEARS[S.year].provisoire;
+  const montantLibelle = `Montant · ${perim.libelle} ${S.year}${provisoire ? ' (données provisoires)' : ''}`;
   const partLibelle = 'Part ' + dePerimetre(perim.libelle);
 
   // Flux amont et aval (vue affichée)
@@ -51,6 +52,9 @@ export function contenuFiche(app, id) {
 
   return {
     titre: n.label, nature, role, aValider: !!texte.a_valider,
+    // méthode du montant (répartition estimée, somme de postes, report d'un montant négatif…)
+    methode: S.perimetre !== 'ondam' && (n.kind === 'acteur') && modele.ACTEURS.find(a => a.id === n.id)
+      ? modele.ACTEURS.find(a => a.id === n.id).methodeFin : null,
     statut: n.prov ? n.prov.statut : 'estime', controle: n.prov ? n.prov.controle : null,
     montant: fmt(n.value), montantLibelle,
     // Fourchette d'une estimation, quand les profils d'emploi en donnent une.
@@ -131,6 +135,7 @@ export function Fiche({ fiche, fermer }) {
       </div>
       <div class="corps">
         <p class="texte">${fiche.role}</p>
+        ${fiche.methode ? html`<p class="texte methode"><strong>Montant :</strong> ${fiche.methode}</p>` : null}
         ${fiche.aValider ? html`<p class="a-valider">Texte provisoire, en attente de validation.</p>` : null}
         ${fiche.ecarts ? html`<div class="ecart"><strong>Écart de répartition.</strong> ${fiche.ecarts.intro}
           ${fiche.ecarts.lignes.length ? html`<ul>${fiche.ecarts.lignes.map(l => html`<li>${l}</li>`)}</ul>` : null}</div>` : null}

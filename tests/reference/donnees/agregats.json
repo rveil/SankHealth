@@ -1,5 +1,5 @@
 {
-  "description": "Agrégats par année : CSBM, DCSi, ONDAM et parts de financement de la CSBM. Ce sont les seuls chiffres présentés comme officiels. Le total des colonnes du diagramme est recalé sur l'agrégat du périmètre affiché.",
+  "description": "Agrégats par année : CSBM, DCSi, ONDAM et parts de financement de la CSBM. Ce sont les seuls chiffres présentés comme officiels. Le total des colonnes du diagramme est recalé sur l'agrégat du périmètre affiché. — Copie migrée au schéma du lot 1 (tests/reference/migrer-lot1.mjs).",
   "annee_par_defaut": 2023,
   "annees": {
     "2021": {
@@ -42,6 +42,32 @@
         "reference": "",
         "date_controle": null,
         "note": "Utilisées par le bandeau (reste à charge) ; le diagramme ne les utilise pas et produit sa propre répartition à partir des clés de financement des offreurs (inventaire, § 5.1)."
+      },
+      "ondam_sous_objectifs": {
+        "valeurs": {
+          "so_ville": 93.40532687651331,
+          "so_etab": 89.15157384987891,
+          "so_ms": 27.472154963680385,
+          "so_fir": 3.544794188861985,
+          "so_autres": 6.026150121065375
+        },
+        "unite": "Md€",
+        "annee": 2021,
+        "statut": "estime",
+        "source": "prototype",
+        "reference": "",
+        "date_controle": null,
+        "methode": "Sous-objectifs 2023 du prototype × ONDAM de l’année / ONDAM 2023 (calcul du modèle d’origine)."
+      },
+      "ij": {
+        "valeur": 16.5,
+        "unite": "Md€",
+        "annee": 2021,
+        "statut": "estime",
+        "source": "prototype",
+        "reference": "",
+        "date_controle": null,
+        "methode": "Montant de base du prototype, sans projection (assiette de l’original)."
       }
     },
     "2022": {
@@ -83,6 +109,32 @@
         "reference": "",
         "date_controle": null,
         "note": "Utilisées par le bandeau (reste à charge) ; le diagramme ne les utilise pas et produit sa propre répartition à partir des clés de financement des offreurs (inventaire, § 5.1)."
+      },
+      "ondam_sous_objectifs": {
+        "valeurs": {
+          "so_ville": 105.31493139628732,
+          "so_etab": 100.51880548829699,
+          "so_ms": 30.974979822437447,
+          "so_fir": 3.9967715899919285,
+          "so_autres": 6.794511702986278
+        },
+        "unite": "Md€",
+        "annee": 2022,
+        "statut": "estime",
+        "source": "prototype",
+        "reference": "",
+        "date_controle": null,
+        "methode": "Sous-objectifs 2023 du prototype × ONDAM de l’année / ONDAM 2023 (calcul du modèle d’origine)."
+      },
+      "ij": {
+        "valeur": 16.5,
+        "unite": "Md€",
+        "annee": 2022,
+        "statut": "estime",
+        "source": "prototype",
+        "reference": "",
+        "date_controle": null,
+        "methode": "Montant de base du prototype, sans projection (assiette de l’original)."
       }
     },
     "2023": {
@@ -122,17 +174,27 @@
         "reference": "",
         "date_controle": null,
         "note": "Utilisées par le bandeau (reste à charge) ; le diagramme ne les utilise pas et produit sa propre répartition à partir des clés de financement des offreurs (inventaire, § 5.1)."
+      },
+      "ondam_sous_objectifs": {
+        "valeurs": {"so_ville": 105.4, "so_etab": 100.6, "so_ms": 31, "so_fir": 4, "so_autres": 6.8},
+        "unite": "Md€",
+        "annee": 2023,
+        "statut": "estime",
+        "source": "prototype",
+        "reference": "",
+        "date_controle": null,
+        "methode": "Sous-objectifs 2023 du prototype × ONDAM de l’année / ONDAM 2023 (calcul du modèle d’origine)."
+      },
+      "ij": {
+        "valeur": 16.5,
+        "unite": "Md€",
+        "annee": 2023,
+        "statut": "estime",
+        "source": "prototype",
+        "reference": "",
+        "date_controle": null,
+        "methode": "Montant de base du prototype, sans projection (assiette de l’original)."
       }
     }
-  },
-  "base_offreurs": {
-    "valeur": 248.6,
-    "unite": "Md€",
-    "annee": 2023,
-    "statut": "estime",
-    "source": "prototype",
-    "reference": "",
-    "date_controle": null,
-    "methode": "Somme des montants de base des dix-neuf offreurs de la CSBM (voir consommation.json). Sert de dénominateur pour projeter ces montants sur la CSBM de l'année affichée : montant = base × CSBM de l'année / 248,6."
   }
 }

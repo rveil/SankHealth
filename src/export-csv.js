@@ -9,7 +9,7 @@ import { sourcesDuNoeud } from './fiches.js';
 
 export const BOM = '﻿';
 export const SEPARATEUR = ';';
-export const ENTETES = ['Type', 'Identifiant', 'Libellé', 'Colonne', 'Origine', 'Destination', 'Montant', 'Unité', 'Année', 'Périmètre', 'Statut', 'Contrôlé le', 'Sources'];
+export const ENTETES = ['Type', 'Identifiant', 'Libellé', 'Colonne', 'Origine', 'Destination', 'Montant', 'Unité', 'Année', 'Périmètre', 'Statut', 'Contrôlé le', 'Sources', 'Données'];
 const COLONNES = ['Financeurs', 'Offreurs de soins', 'Intermédiaires', 'Destinations'];
 
 // Montant en Md€ au million près, virgule décimale.
@@ -29,7 +29,8 @@ export function elementsAffiches(graphe, perimetre) {
   const noeuds = Object.values(graphe.nodes)
     .filter(n => avecAval || n.col < 2)
     .sort((a, b) => a.col - b.col || (a.y != null && b.y != null ? a.y - b.y : 0));
-  const flux = graphe.links.filter(l => avecAval || l.kind === 'fin');
+  // hors CSBM : flux issus de la colonne des financeurs (dont l'écart d'arrondi de l'ONDAM)
+  const flux = graphe.links.filter(l => avecAval || l.kind === 'fin' || (graphe.nodes[l.a] && graphe.nodes[l.a].col === 0));
   return { noeuds, flux };
 }
 
@@ -40,16 +41,17 @@ export function lignesCsv({ graphe, modele, donnees, annee, perimetre }) {
   const statut = p => LIBELLES_STATUT[p ? p.statut : 'estime'];
   const controle = p => (p && p.controle) || '';
   const sources = n => sourcesDuNoeud(modele, donnees, n);
+  const donneesAnnee = modele.YEARS[annee] && modele.YEARS[annee].provisoire ? 'provisoires' : '';
   const lignes = [ENTETES];
   for (const n of noeuds) {
     lignes.push(['Nœud', n.id, n.label, COLONNES[n.col], '', '', nombreFr(n.value), 'Md€', annee, libPerimetre,
-      statut(n.prov), controle(n.prov), sources(n).join(' ; ')]);
+      statut(n.prov), controle(n.prov), sources(n).join(' ; '), donneesAnnee]);
   }
   for (const l of flux) {
     const a = graphe.nodes[l.a], b = graphe.nodes[l.b];
     const src = [...new Set([...sources(a), ...sources(b)])];
     lignes.push(['Flux', l.a + '>' + l.b, a.label + ' → ' + b.label, '', a.label, b.label, nombreFr(l.value), 'Md€', annee, libPerimetre,
-      statut(l.prov), controle(l.prov), src.join(' ; ')]);
+      statut(l.prov), controle(l.prov), src.join(' ; '), donneesAnnee]);
   }
   return lignes;
 }

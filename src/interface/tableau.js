@@ -20,7 +20,7 @@ export function TableauFlux({ app, fermer }) {
       <div class="tete-ligne">
         <div>
           <div class="nature"><span class="type">Alternative textuelle du diagramme</span></div>
-          <h2 id="hf-tableau-titre">Flux · ${perim.libelle} ${S.year}</h2>
+          <h2 id="hf-tableau-titre">Flux · ${perim.libelle} ${S.year}${M.YEARS[S.year] && M.YEARS[S.year].provisoire ? ' (données provisoires)' : ''}</h2>
         </div>
         <button type="button" class="hf-fermer" data-focus-initial onClick=${fermer} aria-label="Fermer le tableau">×</button>
       </div>
