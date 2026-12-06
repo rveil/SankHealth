@@ -66,12 +66,14 @@
         "sources": ["drees"]
       },
       "grossistes": {
-        "texte": "Grossistes-répartiteurs : assurent la distribution du médicament vers les officines (obligations de service public). Reversent l’essentiel du flux aux laboratoires (produits finis et matières premières, largement importés).",
-        "sources": ["leem", "douanes"]
+        "texte": "Grossistes-répartiteurs : approvisionnent les officines en médicaments (obligations de service public). Reçoivent ici l'ensemble des achats de marchandises des officines, y compris ceux réalisés en direct auprès des laboratoires, faute de clé publique de partage. Reversent l'essentiel du flux aux laboratoires ; leur marge brute (de l'ordre de 7 %, hypothèse) est répartie selon la structure Ésane du commerce de gros.",
+        "sources": ["insee_esane_2023"],
+        "a_valider": true
       },
       "centrales": {
-        "texte": "Centrales d'achat et groupements hospitaliers (UniHA, RESAH, UGAP) : mutualisent les achats des établissements (médicaments hospitaliers, dispositifs, consommables, équipements). Optimisent les coûts mais concentrent une forte part importée.",
-        "sources": ["atih", "snitem", "leem"]
+        "texte": "Regroupe les achats de biens médicaux des établissements de santé : « achats de biens médicaux » du secteur public hospitalier (comptes de la santé) et « achats consommés » des cliniques (comptes des cliniques, qui comprennent aussi des fournitures non médicales). Ces achats passent pour partie par des centrales et groupements d'achat (UniHA, Resah, UGAP), pour partie en direct auprès des fournisseurs. Leur partage entre médicaments, dispositifs médicaux et consommables est une hypothèse bornée par des fourchettes.",
+        "sources": ["drees_es2026_conso", "drees_es2025_cliniques", "drees_es2026_hopitaux"],
+        "a_valider": true
       },
       "ecart_non_reparti": {
         "texte": "Recettes que le profil d'emploi d'un offreur ne répartit vers aucune destination, parce que ce profil totalise moins de 100 %. L'écart est affiché tel quel, sans être absorbé ni corrigé, en attendant la révision des profils d'emploi.",
@@ -84,28 +86,28 @@
     },
     "familles": {
       "salaires": {
-        "texte": "Salaires nets versés aux personnels salariés du secteur. Reste dans l’économie française (revenus de personnes physiques).",
-        "sources": ["drees", "insee", "fhf"]
+        "texte": "Salaires bruts versés aux personnels salariés (cotisations salariales comprises ; les cotisations patronales sont comptées en prélèvements). À l'hôpital public, la répartition par métier combine les effectifs et les salaires moyens publiés par la DREES ; dans les cliniques et chez les libéraux, les salariés forment un seul ensemble.",
+        "sources": ["drees_es2026_effectifs", "drees_es2026_salaires", "insee_esane_2023"]
       },
       "revenus": {
-        "texte": "Revenus nets d’activité des professionnels libéraux, après charges et cotisations. Restent en France. Sources de référence : caisses autonomes (CARMF, CARPIMKO, CARCDSF).",
-        "sources": ["carmf", "carpimko", "ccsf"]
+        "texte": "Revenus des professionnels libéraux, après charges professionnelles et cotisations sociales personnelles, avant impôt sur le revenu ; pour les sociétés (laboratoires, transporteurs, opticiens, distributeurs), résultat courant avant impôts. Calculés à partir des comptes Ésane de l'Insee ; le partage entre cotisations personnelles et revenu est une estimation.",
+        "sources": ["insee_esane_2023", "insee_esane_definitions"]
       },
       "charges": {
-        "texte": "Charges externes : biens et services achetés à d’autres secteurs (immobilier, énergie, maintenance, services administratifs).",
-        "sources": ["atih", "fhf", "insee"]
+        "texte": "Charges externes : biens et services achetés à d'autres secteurs (loyers, énergie, maintenance, services, sous-traitance, intérim), et frais financiers.",
+        "sources": ["insee_esane_2023", "drees_es2026_conso", "drees_es2025_cliniques"]
       },
       "biens": {
-        "texte": "Biens médicaux et intrants. Part importante quittant le territoire (importations), variable selon le produit.",
-        "sources": ["leem", "snitem", "douanes"]
+        "texte": "Biens médicaux achetés par les offreurs : médicaments, dispositifs médicaux, consommables. Une part importante est importée ; la part importée par type de bien est une estimation bornée par une fourchette.",
+        "sources": ["douanes", "leem", "snitem"]
       },
       "prelevements": {
-        "texte": "Cotisations sociales et impôts assis sur l’activité (URSSAF, caisses, taxe sur les salaires des hôpitaux). Flux qui retourne en partie au financement du système.",
-        "sources": ["urssaf", "drees"]
+        "texte": "Cotisations sociales patronales, cotisations personnelles des libéraux, impôts et taxes nets de subventions, impôts sur les bénéfices. Flux qui retourne en partie au financement du système.",
+        "sources": ["insee_esane_2023", "drees_es2025_cliniques", "drees_es2026_conso"]
       },
       "autres": {
-        "texte": "Dividendes, résultats mis en réserve, écarts d’arrondis et postes résiduels.",
-        "sources": ["cnam", "fhp"]
+        "texte": "Amortissements et provisions (consommation de capital fixe pour le secteur public), frais financiers des libéraux, résultat des cliniques et des grossistes, autres charges et reliquats non détaillés par les sources.",
+        "sources": ["drees_es2026_conso", "drees_es2025_cliniques", "insee_esane_2023"]
       }
     },
     "financeurs": {
@@ -135,7 +137,7 @@
       }
     }
   },
-  "note_methodologique": "Agrégats (CSBM, financement) : DREES, Comptes de la santé 2023. Acteurs, intermédiaires et destinations reprennent un découpage de travail : montants estimés à raffiner (CARMF/CARPIMKO/CARCDSF pour les revenus libéraux, ATIH/FHF pour les charges hospitalières, LEEM/SNITEM/Douanes pour les biens et imports, URSSAF pour les prélèvements). Nœuds hachurés = estimation.",
+  "note_methodologique": "Agrégats (CSBM, financement) : DREES, Comptes de la santé. Emploi des ressources par les offreurs : comptes publiés (Insee, Ésane 2023 ; DREES, comptes de la santé et comptes des établissements), complétés d'hypothèses bornées par des fourchettes ; la structure 2023 est appliquée aux autres années. Nœuds hachurés = estimation.",
   "aide_diagramme": "Molette : zoom · glisser le fond : déplacer · glisser un nœud : réordonner · survol : montants des connecteurs",
   "pied_de_page": {
     "signature": "Raphaël Veil",
@@ -147,7 +149,7 @@
     "points": [
       {
         "titre": "Peu de chiffres officiels",
-        "texte": "Par année, seuls la CSBM, la DCSi, l'ONDAM et les parts de financement de la CSBM sont repris de publications. Tout le reste (montant de chaque offreur, clés de financement, répartition des recettes des offreurs, parts importées, postes hors CSBM) est paramétré à la main, sans référence précise. Aucun chiffre n'a encore été contrôlé sur sa source."
+        "texte": "Par année, seuls la CSBM, la DCSi, l'ONDAM et les parts de financement de la CSBM sont repris de publications. Tout le reste (montant de chaque offreur, clés de financement, parts importées, postes hors CSBM) est paramétré à la main, sans référence précise. La répartition des recettes des offreurs est désormais calculée à partir de comptes publiés, en partie complétés d'hypothèses."
       },
       {
         "titre": "Années peu différenciées",
@@ -158,8 +160,8 @@
         "texte": "La répartition entre financeurs produite par le diagramme ne reprend pas les parts officielles du bandeau : en 2023, 8,3 % pour les ménages contre 7,5 % publiés, 11,7 % pour les complémentaires contre 12,4 %."
       },
       {
-        "titre": "Écarts de répartition",
-        "texte": "Sept profils d'emploi ne totalisent pas 100 % (de 89 % à 102 %). Les écarts sont affichés tels quels dans les nœuds « Non réparti » et « Excédent de répartition », sans être corrigés."
+        "titre": "Emploi des ressources",
+        "texte": "Les profils d'emploi des offreurs reposent sur les comptes de l'année 2023, appliqués aux autres années. Les comptes Ésane couvrent les entreprises du secteur et non les seules dépenses de la CSBM ; certaines branches ne sont pas isolées (infirmiers et sages-femmes, kinésithérapeutes et autres auxiliaires, audioprothésistes et autres distributeurs de dispositifs). Restent des hypothèses, affichées avec leur fourchette : coût des salariés des cabinets, cotisations personnelles des libéraux, cotisations patronales hospitalières, salaire des internes, marge des grossistes, partage des achats hospitaliers entre médicaments et dispositifs, parts importées. Les charges externes des officines sont probablement surestimées, faute de détail propre au secteur."
       },
       {
         "titre": "Filtres",

@@ -34,6 +34,7 @@ outils/
   serveur.mjs           serveur local qui reproduit l'adresse GitHub Pages
   extraire-origine.mjs  extrait du prototype d'origine les scripts de référence des tests
   captures.mjs          captures d'écran de la version courante (Playwright)
+  profils-emploi.mjs    calcul des profils d'emploi (data/emploi.json) à partir des comptes publiés
 tests/                  tests node --test (§ 7) et fichiers de référence
 docs/                   cadrage, architecture, captures avant/après
 ```
@@ -69,7 +70,7 @@ Tout chiffre est porté par un **enregistrement** : un objet qui contient un cha
 | `date_controle` | oui | Date (AAAA-MM-JJ) à laquelle la valeur a été confrontée à sa source ; `null` tant que ce n'est pas fait. |
 | `methode` | si `estime` ou `calcule` | Comment la valeur a été obtenue. Un chiffre estimé sans méthode doit au moins porter une `note`. |
 | `note` | non | Réserve ou point à vérifier. |
-| `fourchette` | non | `[bas, haut]` pour une estimation, dans l'unité de la valeur (prévu pour le lot 2). |
+| `fourchette` | non | Bornes d'une estimation (statut `estime`), dans l'unité de la valeur : `[bas, haut]` pour une `valeur`, `{ clé: [bas, haut] }` pour une série `valeurs` (toutes les clés n'ont pas à être bornées). |
 
 Exemple :
 
@@ -80,23 +81,29 @@ Exemple :
 }
 ```
 
-Un **profil d'emploi** est un enregistrement particulier : au lieu de `valeurs`, il porte des `composantes` dont la somme donne la part de chaque destination dans les recettes de l'offreur.
+Un **profil d'emploi** répartit les recettes d'un offreur ou d'un intermédiaire entre les destinations. Ce n'est pas lui-même un enregistrement : il porte des `composantes`, dont chacune est un enregistrement avec son propre statut, sa source et, s'il s'agit d'une estimation, sa fourchette. Une composante prend l'une de trois formes :
+
+- `valeurs` : parts directes, par destination ou intermédiaire ;
+- `bloc` et `valeur` : une clé de répartition commune de `emploi.json` (`blocs`), multipliée par `valeur` ;
+- `profil` et `valeur` : la répartition d'un autre profil, multipliée par `valeur` (par exemple, les honoraires perçus en clinique répartis comme les recettes des médecins spécialistes).
 
 ```json
 {
-  "id": "espic", "libelle": "ESPIC", "applique_a": ["espic"],
+  "id": "mg", "libelle": "Médecins généralistes", "applique_a": ["mg"], "annee": 2023,
+  "description": "Insee, Ésane 2023, sous-classe 8621Z.",
   "composantes": [
-    { "bloc": "salaires_hospitaliers", "facteur": 0.5 },
-    { "parts": { "sal_prive": 0.1, "rev_ms": 0.04, "centrales": 0.11 } },
-    { "bloc": "charges_hospitalieres" },
-    { "parts": { "prelevements": 0.05 } }
-  ],
-  "unite": "part", "annee": 2023, "statut": "estime", "source": "prototype",
-  "reference": "", "date_controle": null, "methode": "…"
+    { "valeurs": { "prelevements": 0.036, "amortissements": 0.038 }, "unite": "part", "annee": 2023,
+      "statut": "calcule", "source": "insee_esane_2023", "reference": "…", "date_controle": "2026-12-06", "methode": "…" },
+    { "valeurs": { "rev_mg": 0.448, "prelevements": 0.192 }, "unite": "part", "annee": 2023,
+      "statut": "estime", "source": "insee_esane_2023", "reference": "…", "date_controle": null, "methode": "…",
+      "fourchette": { "rev_mg": [0.405, 0.493], "prelevements": [0.156, 0.230] } }
+  ]
 }
 ```
 
-Une composante `bloc` reprend une clé de répartition commune de `emploi.json` (`blocs`), multipliée par `facteur` s'il est donné ; une composante `parts` donne directement des parts. L'ordre des clés fixe l'ordre des flux. Un profil n'est pas tenu de totaliser 100 % : l'écart est affiché (§ 4.3), jamais absorbé.
+Une même destination peut apparaître dans plusieurs composantes : ses parts s'additionnent, ses bornes aussi. L'ordre des clés fixe l'ordre des flux. Chaque profil totalise 100 % (test de conservation) ; si un profil s'en écartait, l'écart serait affiché (§ 4.3), jamais absorbé.
+
+Les profils et les blocs sont produits par `outils/profils-emploi.mjs`, qui contient les valeurs lues dans les sources (avec leur localisation) et les règles de calcul, puis réécrit `blocs` et `profils` dans `emploi.json` (`node outils/profils-emploi.mjs --ecrire`). Pour modifier un profil, modifier ce script plutôt que le fichier de données.
 
 ### 3.3 Le registre des sources
 
@@ -126,9 +133,9 @@ Une composante `bloc` reprend une clé de répartition commune de `emploi.json` 
 **`emploi.json`** :
 
 - `destinations` : `{ id, libelle, famille }` ; `regroupements_destinations` : `{ id, libelle, famille, ordre }` ;
-- `parts_importees` : série, par destination ou regroupement, de la part supposée importée ;
+- `parts_importees` : série, par destination ou regroupement, de la part supposée importée, avec sa fourchette ;
 - `intermediaires` : `{ id, libelle, categorie, couleur }` ;
-- `blocs` : clés de répartition communes, en séries ;
+- `blocs` : clés de répartition communes, en séries totalisant 100 % (répartition des salaires hospitaliers médicaux et non médicaux par métier) ;
 - `profils` : voir § 3.2 ; chaque offreur et chaque intermédiaire relève d'un seul profil.
 
 **`nomenclature.json`** : `categories` et `familles` (`{ id, libelle, couleur, ordre }`), `noeuds_ecart` (`{ id, libelle, colonne }`), `perimetres` (`{ id, libelle, nom_complet, note }` ; la note peut contenir `{montant}` et `{annee}`), `professions` (`{ id, libelle, offreurs }`).
@@ -143,7 +150,7 @@ Le graphe a quatre colonnes : financeurs (0), offreurs ou postes (1), intermédi
 
 - **Montant d'un offreur** pour l'année affichée : `montant_base × CSBM(année) / base_offreurs`.
 - **Financeurs → offreurs** : montant de l'offreur × clé de financement.
-- **Offreurs → intermédiaires et destinations** (CSBM seulement) : montant × profil d'emploi ; puis intermédiaires → destinations selon leur propre profil.
+- **Offreurs → intermédiaires et destinations** (CSBM seulement) : montant × profil d'emploi ; puis intermédiaires → destinations selon leur propre profil. Le profil est appliqué à toutes les années (structure 2023).
 - **Calage** : la colonne des financeurs est ramenée exactement au total publié du périmètre.
 - **DCSi** : offreurs de la CSBM et postes hors CSBM dont `perimetres` contient `dcsi` ; pas de colonne aval.
 - **ONDAM** : chaque sous-objectif (montant de son année, recalé sur l'ONDAM de l'année affichée) est réparti entre ses postes au prorata de leur assiette.
@@ -155,11 +162,15 @@ Le format du graphe (nœuds, liens) est documenté en tête de `src/modele.js`.
 
 Chaque lien porte la **provenance** des enregistrements dont il dépend : leur statut le plus faible (`officiel` < `calcule` < `estime`) et leur date de contrôle la plus ancienne, ou aucune si l'un d'eux n'a pas été contrôlé (`src/statut.js`). Un nœud prend la provenance de ses flux entrants (sortants s'il n'en a pas), sauf s'il est ancré sur un agrégat : le financeur de la vue ONDAM et les postes seuls dans leur sous-objectif sont officiels.
 
-À l'écran : un nœud estimé est hachuré ; la fiche affiche la pastille du statut réel et « Non contrôlé » tant qu'il n'y a pas de date de contrôle.
+La provenance d'un flux d'un offreur vers une destination combine celle des seules composantes du profil qui alimentent cette destination.
+
+**Fourchettes.** Un flux dont la part porte une fourchette reçoit des bornes `bas` et `haut` (Md€), recalées et agrégées comme sa valeur. Un nœud dont un flux entrant est borné reçoit une `fourchette` : somme des bornes de ses flux entrants, les flux non bornés comptant pour leur valeur. Les importations (`importationsFourchette`) combinent les bornes des destinations et celles des parts importées.
+
+À l'écran : un nœud estimé est hachuré ; la fiche affiche la pastille du statut réel, « Non contrôlé » tant qu'il n'y a pas de date de contrôle, et la fourchette quand elle existe (« Estimation : 37 à 47 Md€ ») ; le bandeau « Importations » affiche la sienne.
 
 ### 4.3 Écarts de répartition
 
-Quand un profil d'emploi ne totalise pas 100 %, l'écart est rendu visible, sans être absorbé :
+Depuis le lot 2, tous les profils totalisent 100 % et ces nœuds n'apparaissent plus. Le mécanisme est conservé et testé : quand un profil d'emploi ne totalise pas 100 %, l'écart est rendu visible, sans être absorbé :
 
 - profil inférieur à 100 % : la part non répartie va vers le nœud **« Non réparti »** (colonne des destinations) ;
 - profil supérieur à 100 % : la part répartie en trop vient du nœud **« Excédent de répartition »** (colonne des financeurs). Elle n'est pas comptée dans le montant de l'offreur, mais l'est dans la hauteur de son nœud, pour que les flux restent jointifs.
@@ -171,7 +182,7 @@ Ainsi, ce qui entre dans un nœud en sort. La fiche d'un offreur concerné et ce
 | Module | Rôle |
 |---|---|
 | `donnees.js` | `chargerDonnees(lire)` lit les sept fichiers ; dans le navigateur par HTTP (`lireParHttp`), dans les tests sur le disque. |
-| `modele.js` | `creerModele(donnees)` renvoie les nomenclatures et `buildGraph(année, options)`, `importations(année)`, `ecartsProfils(année)`. |
+| `modele.js` | `creerModele(donnees)` renvoie les nomenclatures et `buildGraph(année, options)`, `importations(année)`, `importationsFourchette(année)`, `ecartsProfils(année)` ; `detaillerProfil` et `resoudreProfil` résolvent un profil d'emploi. |
 | `mise-en-page.js` | `computeGraph(graphe, dimensions, déplacements, familles)` : positions, épaisseurs, tracés. |
 | `interface/app.js` | Composant principal : état, réglages, filtres, interactions (molette, glisser, Échap). |
 | `interface/diagramme.js` | Rendu SVG du diagramme. |
@@ -188,7 +199,9 @@ Le modèle et la mise en page sont des portages du prototype d'origine ; leur r�
 1. Modifier l'enregistrement : `valeur`, `statut`, `source`, `reference` ; `methode` s'il est calculé ou estimé.
 2. Une fois la valeur confrontée à sa source, renseigner `date_controle`.
 3. Lancer `node --test`. Les tests de conservation et de totaux signalent tout flux qui ne se conserve plus ou tout total qui s'écarte de l'agrégat ; mettre à jour, s'il y a lieu, les listes d'écarts connus qu'ils contiennent (`ECARTS_CONNUS`, `ECARTS_FINANCEMENT_CONNUS`).
-4. Au premier changement de valeur (lot 1), retirer le contrôle « les données servies sont identiques aux données de référence » de `tests/non-regression.test.mjs` ; le reste de ce test, qui porte sur `tests/reference/donnees/`, continue de garantir la logique de calcul.
+4. Le contrôle « les données servies sont identiques aux données de référence » a été retiré au lot 2 ; le test de non-régression, qui porte sur `tests/reference/donnees/`, continue de garantir la logique de calcul. Cette copie a été migrée au schéma des composantes sourcées sans changement de valeur.
+
+**Modifier un profil d'emploi.** Modifier `outils/profils-emploi.mjs` (valeurs d'entrée et règles), lancer `node outils/profils-emploi.mjs` pour contrôler les totaux, puis `node outils/profils-emploi.mjs --ecrire`.
 
 **Ajouter un offreur ou une destination.** L'ajouter dans `consommation.json` ou `emploi.json` avec sa catégorie ou sa famille, l'inclure dans un profil d'emploi, lui donner un texte de fiche dans `textes.json`. Le test de validité des données contrôle les références croisées.
 
@@ -211,13 +224,13 @@ node --test
 | Test | Vérifie |
 |---|---|
 | `non-regression` | 3 années × 3 périmètres × 8 niveaux de détail : graphe et mise en page identiques à l'original (commit `3cdb023`). |
-| `conservation` | Entrées = sorties pour chaque offreur et intermédiaire ; liste explicite des profils qui ne totalisent pas 100 %. |
+| `conservation` | Profils et blocs à 100 % (liste des écarts connus vide) ; entrées = sorties pour chaque offreur et intermédiaire ; destinations = CSBM ; fourchettes bien formées et encadrant leur valeur ; mécanisme des écarts vérifié sur des données modifiées. |
 | `totaux` | Chaque colonne somme à l'agrégat publié, pour chaque année, périmètre et niveau de détail ; sous-objectifs ONDAM ; clés de financement. |
 | `donnees` | Forme des enregistrements, statut, source connue du registre, références croisées, textes à valider. |
 | `domaines` | Aucune adresse de domaine tiers dans les fichiers servis, hors liens de sources ; ressources relatives et présentes. |
 | `fumee` | Si Playwright est installé : chargement depuis un serveur local, aucune requête hors origine, aucune erreur en console, réglages et interactions de l'inventaire (§ 3). Sinon, le test est sauté. |
 
-Captures d'écran de la version courante (Playwright requis) : `node outils/captures.mjs <dossier>`. Les captures avant/après du lot 0 sont dans `docs/captures/`.
+Captures d'écran de la version courante (Playwright requis) : `node outils/captures.mjs <dossier>`. Les captures avant/après du lot 0 sont dans `docs/captures/` ; celles du lot 2 dans `docs/captures/lot-2/`.
 
 ## 8. Choix techniques
 
@@ -236,4 +249,6 @@ Le composant principal est une classe : c'est la forme la plus proche de l'origi
 
 **Données en JSON, lues par HTTP.** Le JSON se relit et se compare facilement (revue des demandes de fusion), se valide par les tests et peut être produit demain par un autre outil. Les sept fichiers sont lus en parallèle au chargement (≈ 75 ko).
 
-**Écarts rendus visibles plutôt qu'absorbés.** Normaliser les profils à 100 % aurait modifié des valeurs, ce que le lot 0 exclut ; les écarts sont donc portés par deux nœuds dédiés, jusqu'à la révision des profils (lot 2).
+**Écarts rendus visibles plutôt qu'absorbés.** Normaliser les profils à 100 % aurait modifié des valeurs, ce que le lot 0 exclut ; les écarts ont donc été portés par deux nœuds dédiés jusqu'à la révision des profils (lot 2), qui les a fait disparaître en re-sourçant les profils. Un reliquat non documenté par une source (cliniques : 0,6 % des recettes) est montré comme une composante estimée vers la destination « Autres », jamais réparti en silence.
+
+**Profils calculés par un script.** Les profils combinent des dizaines de valeurs lues dans les sources ; les écrire à la main dans le JSON aurait rendu les règles invisibles. Le script `outils/profils-emploi.mjs` garde ensemble les valeurs lues, leur localisation et les règles, et le JSON reste la seule chose que le site lit.

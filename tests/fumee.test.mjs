@@ -51,7 +51,8 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
       assert.ok(await liens.count() > 20);
       assert.equal(await page.locator('.hf-indicateur').count(), 5);
       assert.match(await indicateur('CSBM 2023').textContent(), /249\s*Md€/);
-      assert.match(await indicateur('Importations').textContent(), /≈ 32\s*Md€/);
+      assert.match(await indicateur('Importations').textContent(), /≈ 26\s*Md€/);
+      assert.match(await page.locator('.hf-indicateur', { hasText: 'Importations' }).textContent(), /Estimation : 17 à 37\s*Md€/);
       const pied = await page.locator('.hf-pied').textContent();
       assert.match(pied, /Raphaël Veil/);
       assert.match(pied, /Version \d+\.\d+\.\d+/);
@@ -60,9 +61,9 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
       assert.ok(await page.evaluate(() => document.fonts.check("12px 'Public Sans'") && document.fonts.check("700 12px 'Spectral'")));
     });
 
-    await t.test('écarts de répartition visibles', async () => {
-      assert.match(await page.locator('.hf-diagramme').textContent(), /Non réparti \(profils < 100 %\) · 3,2\s*Md€/);
-      assert.equal(await noeud('ecart_excedent').count(), 1);
+    await t.test('profils complets : aucun nœud d’écart de répartition', async () => {
+      assert.equal(await noeud('ecart_non_reparti').count(), 0);
+      assert.equal(await noeud('ecart_excedent').count(), 0);
     });
 
     await t.test('année', async () => {
@@ -222,9 +223,9 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
       await page.getByRole('button', { name: /Réinitialiser/ }).click();
     });
 
-    await t.test('fiche du nœud « Non réparti » et panneau « Limites »', async () => {
-      await noeud('ecart_non_reparti').click();
-      assert.match(await fenetre.textContent(), /Offreurs concernés/);
+    await t.test('fiche d’une destination estimée (fourchette) et panneau « Limites »', async () => {
+      await noeud('agg_prelev').click();
+      assert.match(await fenetre.locator('.chiffre-fourchette').textContent(), /^Estimation : \d+ à \d+\s*Md€$/);
       await page.keyboard.press('Escape');
       await fenetre.waitFor({ state: 'detached' });
       await page.getByRole('button', { name: 'Limites', exact: true }).click();
