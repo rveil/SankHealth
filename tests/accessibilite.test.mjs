@@ -39,7 +39,8 @@ test('accessibilité : axe-core (WCAG 2.1 AA) et contrastes du diagramme', { ski
   const env = await demarrer(t);
   if (!env) return;
   try {
-    const { page } = await ouvrir(env, { viewport: { width: 1440, height: 900 } });
+    // mouvement réduit : pas de transition de couleur pendant les mesures
+    const { page } = await ouvrir(env, { viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
     const puce = nom => page.getByRole('button', { name: nom, exact: true });
     for (const style of ['Sobre', 'Éditorial']) {
       await t.test(`style ${style} : page`, async () => {
@@ -92,7 +93,7 @@ test('accessibilité : axe-core (WCAG 2.1 AA) et contrastes du diagramme', { ski
     await puce('Sobre').click();
 
     await t.test('téléphone : page et réglages dépliés', async () => {
-      const { page: p } = await ouvrir(env, { viewport: { width: 375, height: 667 }, hasTouch: true, isMobile: true });
+      const { page: p } = await ouvrir(env, { viewport: { width: 375, height: 667 }, hasTouch: true, isMobile: true, reducedMotion: 'reduce' });
       assert.deepEqual(await axe(p), []);
       await p.getByRole('button', { name: /Réglages et filtres/ }).tap();
       assert.deepEqual(await axe(p), []);

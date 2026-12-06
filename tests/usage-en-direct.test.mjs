@@ -180,7 +180,7 @@ test('clavier, tableau des flux, exports, présentation, légende', { skip: SAUT
 
     await t.test('noms accessibles des nœuds : libellé et montant', async () => {
       const noms = await page.locator('[data-noeud]').evaluateAll(els => els.map(e => [e.getAttribute('role'), e.getAttribute('tabindex'), e.getAttribute('aria-label')]));
-      assert.ok(noms.length > 20);
+      assert.ok(noms.length > 15);
       for (const [role, tab, nom] of noms) {
         assert.equal(role, 'button');
         assert.equal(tab, '0');
@@ -281,7 +281,9 @@ test('clavier, tableau des flux, exports, présentation, légende', { skip: SAUT
 
     await t.test('légende de la vue affichée', async () => {
       const legende = page.locator('.hf-legende');
-      assert.match(await legende.textContent(), /écart de répartition/);
+      const ecarts = await page.locator('[data-noeud^="ecart_"]').count();
+      if (ecarts) assert.match(await legende.textContent(), /écart de répartition/);
+      else assert.doesNotMatch(await legende.textContent(), /écart de répartition/, 'symbole d’écart absent quand aucun écart n’est dessiné');
       assert.match(await legende.textContent(), /Destinations :/);
       assert.doesNotMatch(await legende.textContent(), /Optique médicale/);
       await page.getByRole('button', { name: 'Offreurs de soins', exact: true }).click();

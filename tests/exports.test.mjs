@@ -58,7 +58,9 @@ test('légende : reflète la vue affichée', () => {
   const agregee = legendeDeLaVue(modele.buildGraph(2023, { perimetre: 'csbm' }), modele, 'csbm');
   const titres = agregee.sections.map(s => s.titre);
   assert.deepEqual(titres, ['Financeurs', 'Offreurs de soins', 'Intermédiaires', 'Destinations']);
-  assert.ok(agregee.ecart && agregee.estimation);
+  const grapheAgrege = modele.buildGraph(2023, { perimetre: 'csbm' });
+  assert.equal(agregee.ecart, Object.values(grapheAgrege.nodes).some(n => n.kind === 'ecart'), 'écart de répartition seulement s’il est présent');
+  assert.equal(agregee.estimation, Object.values(grapheAgrege.nodes).some(n => n.prov && n.prov.statut === 'estime'));
   assert.ok(!agregee.sections[1].elements.some(e => e.libelle === 'Optique médicale'), 'optique regroupée en vue agrégée');
   const detaillee = legendeDeLaVue(modele.buildGraph(2023, { perimetre: 'csbm', detailFin: true, detailOff: true, detailDest: true }), modele, 'csbm');
   assert.ok(detaillee.sections[0].elements.some(e => e.libelle === 'AMO'), 'financeurs détaillés');
