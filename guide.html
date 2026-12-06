@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guide d’utilisation — Les flux financiers de la santé en France</title>
+  <meta name="description" content="Guide d’utilisation du diagramme des flux financiers de la santé en France, par fonctionnalité : souris, clavier, toucher.">
+  <meta name="author" content="Raphaël Veil">
+  <link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/polices.css">
+  <link rel="stylesheet" href="assets/documentation.css">
+  <script type="module" src="src/documentation/page.js"></script>
+</head>
+<body>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+  <header class="doc-entete">
+    <div class="doc-entete-interieur">
+      <div class="doc-marque">
+        <span class="surtitre">Les flux financiers de la santé en France · Documentation</span>
+        <a class="doc-retour" href="index.html">← Retour au diagramme</a>
+      </div>
+      <nav class="doc-nav" aria-label="Documentation"><ul><li><a href="lisez-moi.html">Lisez-moi</a></li><li><a href="guide.html" aria-current="page">Guide d’utilisation</a></li><li><a href="sources-et-methodes.html">Sources et méthodes</a></li><li><a href="a-propos.html">À propos</a></li></ul></nav>
+    </div>
+  </header>
+  <main id="contenu">
+    <h1>Guide d’utilisation</h1>
+    <p class="chapo">Pour chaque fonctionnalité : à quoi elle sert, comment s’en servir à la souris, au clavier et au toucher, et ce qu’il faut savoir. Pour comprendre ce que l’on regarde, voir d’abord le <a href="lisez-moi.html">Lisez-moi</a>.</p>
+    <nav class="sommaire" aria-labelledby="sommaire-titre">
+      <h2 id="sommaire-titre">Fonctionnalités</h2>
+      <ul><li><a href="#annee">Année</a></li><li><a href="#perimetre">Périmètre</a></li><li><a href="#detail">Niveau de détail</a></li><li><a href="#couleurs">Couleurs et style</a></li><li><a href="#filtres">Filtres</a></li><li><a href="#fiche">Fiche d’un nœud</a></li><li><a href="#tableau">Tableau des flux</a></li><li><a href="#exports">Exports SVG, PNG et CSV</a></li><li><a href="#presentation">Mode présentation</a></li><li><a href="#zoom">Zoom et déplacement</a></li><li><a href="#legende">Légende</a></li><li><a href="#limites">Panneau « Limites »</a></li><li><a href="#mobile">Tablette et téléphone</a></li><li><a href="#raccourcis">Raccourcis clavier</a></li></ul>
+    </nav>
+    <!-- Structure d'une section : section.fonctionnalite#id > h2#id-titre, « À quoi ça sert », dl (souris, clavier, toucher), « À savoir ».
+         Pour ajouter une fonctionnalité : copier une section, ajouter son lien au sommaire. -->
+    <section class="fonctionnalite" id="annee" aria-labelledby="annee-titre">
+      <h2 id="annee-titre">Année</h2>
+      <p><strong>À quoi ça sert.</strong> Choisir l’année affichée. Les montants, les indicateurs et les exports suivent ce choix.</p>
+      <dl>
+        <dt>À la souris</dt><dd>Cliquer sur une année en haut à droite.</dd>
+        <dt>Au clavier</dt><dd>Tab jusqu’au groupe « Année », puis Entrée ou Espace sur l’année voulue.</dd>
+        <dt>Au toucher</dt><dd>Toucher l’année.</dd>
+      </dl>
+      <p><strong>À savoir.</strong> Une année provisoire est signalée sous le choix de l’année, dans le bandeau et les exports. Les données de chaque année viennent de la même édition des comptes de la santé (voir <a href="lisez-moi.html#millesime">Lisez-moi</a>).</p>
+    </section>
+    <section class="fonctionnalite" id="perimetre" aria-labelledby="perimetre-titre">
+      <h2 id="perimetre-titre">Périmètre</h2>
+      <p><strong>À quoi ça sert.</strong> Passer de la CSBM à la DCSi ou à l’ONDAM (voir <a href="lisez-moi.html#trois-perimetres">Lisez-moi</a>).</p>
+      <dl>
+        <dt>À la souris</dt><dd>Cliquer sur « CSBM », « ONDAM » ou « DCSi » dans « Réglages et filtres ».</dd>
+        <dt>Au clavier</dt><dd>Tab jusqu’au groupe « Périmètre », puis Entrée ou Espace.</dd>
+        <dt>Au toucher</dt><dd>Toucher le périmètre ; sur téléphone, ouvrir d’abord « Réglages et filtres ».</dd>
+      </dl>
+      <p><strong>À savoir.</strong> Seule la CSBM détaille l’aval (intermédiaires et destinations). En vue ONDAM ou DCSi, les réglages qui n’ont pas d’effet sont grisés. Un bandeau rappelle la définition du périmètre.</p>
+    </section>
+    <section class="fonctionnalite" id="detail" aria-labelledby="detail-titre">
+      <h2 id="detail-titre">Niveau de détail</h2>
+      <p><strong>À quoi ça sert.</strong> Regrouper ou détailler les colonnes du diagramme : financeurs, offreurs de soins, destinations.</p>
+      <dl>
+        <dt>À la souris</dt><dd>Activer ou désactiver « Financeurs », « Offreurs de soins » ou « Destinations » dans le groupe « Détails ».</dd>
+        <dt>Au clavier</dt><dd>Tab jusqu’au groupe « Détails », puis Entrée ou Espace.</dd>
+        <dt>Au toucher</dt><dd>Toucher la puce voulue.</dd>
+      </dl>
+      <p><strong>À savoir.</strong> Disponible en vue CSBM seulement. Le détail des financeurs sépare la Sécurité sociale de l’État et des collectivités ; le détail des offreurs distingue par exemple les catégories d’établissements hospitaliers. Les totaux restent identiques à tous les niveaux.</p>
+    </section>
+    <section class="fonctionnalite" id="couleurs" aria-labelledby="couleurs-titre">
+      <h2 id="couleurs-titre">Couleurs et style</h2>
+      <p><strong>À quoi ça sert.</strong> Améliorer la lecture : la couleur des flux suit l’origine (« Amont »), la destination (« Aval ») ou reste neutre ; le style « Sobre » est clair, le style « Éditorial » est sombre.</p>
+      <dl>
+        <dt>À la souris</dt><dd>Cliquer sur le mode de couleur (groupe « Couleurs ») et sur le style (en haut à droite).</dd>
+        <dt>Au clavier</dt><dd>Tab jusqu’au groupe voulu, puis Entrée ou Espace.</dd>
+        <dt>Au toucher</dt><dd>Toucher la puce voulue.</dd>
+      </dl>
+      <p><strong>À savoir.</strong> La légende sous le diagramme se met à jour. Les exports d’image reprennent le style affiché.</p>
+    </section>
+    <section class="fonctionnalite" id="filtres" aria-labelledby="filtres-titre">
+      <h2 id="filtres-titre">Filtres</h2>
+      <p><strong>À quoi ça sert.</strong> Mettre en évidence ce qui vient d’un financeur, va vers une destination ou concerne une profession ; le reste du diagramme est estompé.</p>
+      <dl>
+        <dt>À la souris</dt><dd>Cliquer sur une puce « Financeur » ou « Destination », ou choisir une « Profession » dans la liste ; « Réinitialiser » rétablit le périmètre CSBM, les couleurs neutres, les détails, les filtres, le zoom et la position des nœuds (l’année et le style restent inchangés).</dd>
+        <dt>Au clavier</dt><dd>Tab jusqu’au groupe, puis Entrée ou Espace ; la liste des professions se manipule avec les flèches.</dd>
+        <dt>Au toucher</dt><dd>Mêmes gestes ; sur téléphone, ouvrir d’abord « Réglages et filtres ».</dd>
+      </dl>
+      <p><strong>À savoir.</strong> Les filtres ne s’appliquent qu’à la vue CSBM. Le filtre « Financeur » attribue chaque flux en aval au financeur majoritaire de l’offreur ; le filtre « Profession » ne couvre que l’exercice libéral. Voir les <a href="sources-et-methodes.html#limites">limites</a>.</p>
+    </section>
+    <section class="fonctionnalite" id="fiche" aria-labelledby="fiche-titre">
+      <h2 id="fiche-titre">Fiche d’un nœud</h2>
+      <p><strong>À quoi ça sert.</strong> Lire le montant d’un nœud, sa part du périmètre, son statut (officiel, calculé, estimé), sa date de contrôle, sa fourchette, ses principaux flux et ses sources.</p>
+      <dl>
+        <dt>À la souris</dt><dd>Survoler un nœud : une infobulle donne le montant et la part, et les montants des flux qui le touchent s’affichent. Cliquer ouvre la fiche.</dd>
+        <dt>Au clavier</dt><dd>Tab parcourt les nœuds dans l’ordre des colonnes ; le focus vaut survol ; Entrée ou Espace ouvre la fiche ; Échap la ferme.</dd>
+        <dt>Au toucher</dt><dd>Un premier toucher vaut survol ; un second toucher ouvre la fiche.</dd>
+      </dl>
+      <p><strong>À savoir.</strong> La fiche affiche « Non contrôlé » tant que le chiffre n’a pas été confronté à sa source. Un texte de fiche marqué provisoire attend la validation de l’auteur.</p>
+    </section>
+    <section class="fonctionnalite" id="tableau" aria-labelledby="tableau-titre">
+      <h2 id="tableau-titre">Tableau des flux</h2>
+      <p><strong>À quoi ça sert.</strong> Lire le diagramme sous forme de tableau : origine, destination, montant et statut de chaque flux de la vue affichée. C’est l’alternative textuelle du diagramme, lisible à toute taille d’écran.</p>
+      <dl>
+        <dt>À la souris</dt><dd>Cliquer sur « Tableau des flux ».</dd>
+        <dt>Au clavier</dt><dd>Tab jusqu’au bouton, Entrée pour ouvrir ; Échap pour fermer.</dd>
+        <dt>Au toucher</dt><dd>Toucher « Tableau des flux » ; le tableau défile horizontalement si besoin.</dd>
+      </dl>
+      <p><strong>À savoir.</strong> Le tableau suit l’année, le périmètre et le niveau de détail affichés.</p>
+    </section>
+    <section class="fonctionnalite" id="exports" aria-labelledby="exports-titre">
+      <h2 id="exports-titre">Exports SVG, PNG et CSV</h2>
+      <p><strong>À quoi ça sert.</strong> Réutiliser la vue dans un document ou un tableur. L’image (SVG, vectoriel ; PNG, deux fois la taille d’écran) porte une ligne de source ; le CSV contient les nœuds et les flux avec leur statut, leur date de contrôle et leurs sources.</p>
+      <dl>
+        <dt>À la souris</dt><dd>Cliquer sur « SVG », « PNG » ou « CSV » dans « Exporter ».</dd>
+        <dt>Au clavier</dt><dd>Tab jusqu’au groupe « Exporter », puis Entrée.</dd>
+        <dt>Au toucher</dt><dd>Toucher le bouton ; le fichier est enregistré selon les réglages de l’appareil.</dd>
+      </dl>
+      <p><strong>À savoir.</strong> Les fichiers sont nommés « sankhealth-périmètre-année » et produits dans le navigateur : rien n’est envoyé à un serveur. Le CSV est prévu pour un tableur réglé en français (séparateur point-virgule, virgule décimale). Les exports reflètent la vue affichée, filtres compris.</p>
+    </section>
+    <section class="fonctionnalite" id="presentation" aria-labelledby="presentation-titre">
+      <h2 id="presentation-titre">Mode présentation</h2>
+      <p><strong>À quoi ça sert.</strong> Projeter le diagramme en réunion : textes agrandis, réglages masqués.</p>
+      <dl>
+        <dt>À la souris</dt><dd>Cliquer sur « Présentation » ; « Quitter la présentation » pour revenir.</dd>
+        <dt>Au clavier</dt><dd>Touche P pour entrer et sortir ; Échap pour sortir.</dd>
+        <dt>Au toucher</dt><dd>Toucher « Présentation ».</dd>
+      </dl>
+      <p><strong>À savoir.</strong> La touche P est sans effet quand une fenêtre est ouverte ou qu’un champ de saisie a le focus.</p>
+    </section>
+    <section class="fonctionnalite" id="zoom" aria-labelledby="zoom-titre">
+      <h2 id="zoom-titre">Zoom et déplacement</h2>
+      <p><strong>À quoi ça sert.</strong> Agrandir une zone du diagramme ou réordonner des nœuds pour mieux lire.</p>
+      <dl>
+        <dt>À la souris</dt><dd>Molette : zoom ; glisser le fond : déplacer le diagramme ; glisser un nœud : le réordonner dans sa colonne ; boutons « + », « − » et « Recentrer ».</dd>
+        <dt>Au clavier</dt><dd>Les boutons de zoom sont accessibles par Tab ; le déplacement d’un nœud n’est possible qu’à la souris.</dd>
+        <dt>Au toucher</dt><dd>Deux doigts : zoom ; un doigt sur le fond : déplacer.</dd>
+      </dl>
+      <p><strong>À savoir.</strong> « Réinitialiser » rétablit le zoom, le déplacement et la position des nœuds.</p>
+    </section>
+    <section class="fonctionnalite" id="legende" aria-labelledby="legende-titre">
+      <h2 id="legende-titre">Légende</h2>
+      <p><strong>À quoi ça sert.</strong> Savoir ce que signifient les couleurs et les hachures de la vue affichée.</p>
+      <dl>
+        <dt>À la souris</dt><dd>Lire la ligne « Légende » sous le diagramme.</dd>
+        <dt>Au clavier</dt><dd>Elle fait partie du contenu de la page : la parcourir comme du texte.</dd>
+        <dt>Au toucher</dt><dd>Même chose ; faire défiler sous le diagramme.</dd>
+      </dl>
+      <p><strong>À savoir.</strong> La légende ne présente que les couleurs effectivement dessinées. Elle rappelle le statut d’estimation (nœud hachuré) et, s’il y en a, les écarts. La note méthodologique qui l’accompagne cite les sources et les estimations de l’année affichée.</p>
+    </section>
+    <section class="fonctionnalite" id="limites" aria-labelledby="limites-titre">
+      <h2 id="limites-titre">Panneau « Limites »</h2>
+      <p><strong>À quoi ça sert.</strong> Connaître les principales limites connues de la version affichée.</p>
+      <dl>
+        <dt>À la souris</dt><dd>Cliquer sur « Limites » dans le pied de l’application.</dd>
+        <dt>Au clavier</dt><dd>Tab jusqu’à « Limites », Entrée pour ouvrir, Échap pour fermer.</dd>
+        <dt>Au toucher</dt><dd>Toucher « Limites ».</dd>
+      </dl>
+      <p><strong>À savoir.</strong> Le même texte est reproduit sur la page <a href="sources-et-methodes.html#limites">Sources et méthodes</a>.</p>
+    </section>
+    <section class="fonctionnalite" id="mobile" aria-labelledby="mobile-titre">
+      <h2 id="mobile-titre">Tablette et téléphone</h2>
+      <p><strong>À quoi ça sert.</strong> Utiliser le site hors d’un poste de bureau.</p>
+      <dl>
+        <dt>Au clavier</dt><dd>Les raccourcis clavier restent disponibles avec un clavier externe.</dd>
+        <dt>Au toucher</dt><dd>Les réglages se replient sous « Réglages et filtres » ; un premier toucher survole, un second ouvre la fiche ; deux doigts zooment.</dd>
+      </dl>
+      <p><strong>À savoir.</strong> Les textes du diagramme sont petits sur téléphone (voir les <a href="sources-et-methodes.html#limites">limites</a>) : zoomer, ou lire le <a href="#tableau">tableau des flux</a>, qui donne le même contenu à toute taille d’écran.</p>
+    </section>
+    <section class="fonctionnalite" id="raccourcis" aria-labelledby="raccourcis-titre">
+      <h2 id="raccourcis-titre">Raccourcis clavier</h2>
+      <p><strong>À quoi ça sert.</strong> Utiliser le site sans souris.</p>
+      <dl>
+        <dt>Au clavier</dt><dd>Tab et Maj+Tab : parcourir les réglages et les nœuds · Entrée ou Espace : activer, ouvrir la fiche · Échap : fermer la fenêtre, puis quitter la présentation · P : mode présentation. Un lien « Aller au diagramme », en tête de page, évite de parcourir les réglages.</dd>
+      </dl>
+      <p><strong>À savoir.</strong> Le focus est toujours visible. Une fenêtre ouverte garde le focus jusqu’à sa fermeture, puis le rend au bouton qui l’a ouverte.</p>
+    </section>
+
+  </main>
+  <footer class="doc-pied">
+    <div class="doc-pied-interieur">
+      <p>Raphaël Veil, médecin de santé publique. Travail réalisé à titre personnel. Il n'engage aucune institution.</p>
+      <p>Version <span data-donnee="version">—</span> · mise à jour le <span data-donnee="mise-a-jour-longue">—</span></p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,113 @@
+/* Pages de documentation (lisez-moi, guide, sources et méthodes, à propos).
+   Polices et couleurs du style « Sobre » du diagramme ; lisible au téléphone ;
+   imprimable (note de lecture : deux pages au plus). */
+
+:root {
+  --bg: #f4f2ec; --panel: #ffffff; --ink: #1c2530; --muted: #565f6b; --line: #e4ddcf;
+  --accent: #2f6f9f; --accent-fort: #245a82; --accent-doux: #eaf1f6; --officiel: #2e7a4a;
+  --calcule: #2f6f9f; --estime: #9a5a12; --focus: #1c2530;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: 'Public Sans', system-ui, sans-serif; font-size: 16px; line-height: 1.6;
+}
+a { color: var(--accent-fort); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 2px; }
+.evitement { position: absolute; left: 8px; top: -60px; background: var(--ink); color: #fff; padding: 8px 14px; z-index: 10; border-radius: 6px; }
+.evitement:focus { top: 8px; }
+
+/* ---- En-tête et navigation commune ---- */
+.doc-entete { background: var(--panel); border-bottom: 1px solid var(--line); }
+.doc-entete-interieur { max-width: 60rem; margin: 0 auto; padding: 14px 16px 0; }
+.doc-marque { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; justify-content: space-between; }
+.doc-marque .surtitre { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.doc-retour { font-weight: 600; font-size: 15px; }
+.doc-nav ul { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 4px; }
+.doc-nav a {
+  display: block; padding: 10px 12px; text-decoration: none; color: var(--ink); font-weight: 600; font-size: 15px;
+  border-bottom: 3px solid transparent;
+}
+.doc-nav a:hover { border-bottom-color: var(--line); }
+.doc-nav a[aria-current="page"] { border-bottom-color: var(--accent); color: var(--accent-fort); }
+
+/* ---- Contenu ---- */
+main { max-width: 60rem; margin: 0 auto; padding: 24px 16px 40px; }
+h1, h2, h3 { font-family: 'Spectral', Georgia, serif; line-height: 1.2; color: var(--ink); }
+h1 { font-size: 2rem; font-weight: 700; margin: 0 0 6px; }
+h2 { font-size: 1.45rem; font-weight: 600; margin: 2rem 0 .5rem; padding-top: .5rem; border-top: 1px solid var(--line); }
+h3 { font-size: 1.15rem; font-weight: 600; margin: 1.4rem 0 .3rem; }
+h4 { font-size: 1rem; margin: 1rem 0 .2rem; }
+.chapo { font-size: 1.1rem; color: var(--muted); margin: 0 0 1rem; max-width: 46rem; }
+p, ul, ol, dl { max-width: 46rem; }
+p { margin: .5rem 0; }
+ul, ol { padding-left: 1.3rem; }
+li { margin: .2rem 0; }
+.note { background: var(--accent-doux); border-left: 4px solid var(--accent); padding: 8px 14px; max-width: 46rem; margin: 1rem 0; }
+.note p { margin: .3rem 0; }
+.provisoire { border-left-color: var(--estime); background: #f8eedf; }
+.sommaire { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 18px; max-width: 46rem; margin: 1rem 0; }
+.sommaire h2 { font-size: 1rem; border: 0; margin: 0 0 4px; padding: 0; font-family: 'Public Sans', sans-serif; }
+.sommaire ul { margin: 0; columns: 2 16rem; }
+.chiffre { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+
+/* ---- Tableaux ---- */
+.defile { overflow-x: auto; max-width: 100%; margin: .8rem 0; }
+table { border-collapse: collapse; width: 100%; background: var(--panel); font-size: .92rem; }
+caption { text-align: left; font-weight: 600; padding: 6px 0; }
+th, td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; vertical-align: top; }
+thead th { background: var(--accent-doux); }
+td.nombre, th.nombre { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* ---- Pastilles de statut : le texte porte le sens, la couleur le renforce ---- */
+.statut { display: inline-block; font-size: .8rem; font-weight: 700; padding: 1px 8px; border-radius: 10px; border: 1px solid currentColor; white-space: nowrap; }
+.statut.officiel { color: var(--officiel); }
+.statut.calcule { color: var(--calcule); }
+.statut.estime { color: var(--estime); }
+
+/* ---- Guide : une section par fonctionnalité ---- */
+.fonctionnalite { margin: 1.5rem 0; }
+.fonctionnalite dl { margin: .4rem 0; }
+.fonctionnalite dt { font-weight: 700; margin-top: .6rem; }
+.fonctionnalite dd { margin: 0 0 0 0; }
+.essayer { display: inline-block; margin: .4rem 0; font-weight: 600; }
+
+/* ---- Citation ---- */
+.citation { background: var(--panel); border: 1px solid var(--line); padding: 10px 14px; max-width: 46rem; border-radius: 6px; }
+details { max-width: 46rem; margin: .4rem 0; }
+summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
+.signature-bloc { font-family: 'Spectral', Georgia, serif; font-size: 1.25rem; font-weight: 600; margin: .5rem 0 0; }
+
+/* ---- Pied ---- */
+.doc-pied { border-top: 1px solid var(--line); background: var(--panel); }
+.doc-pied-interieur { max-width: 60rem; margin: 0 auto; padding: 14px 16px; font-size: .9rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 20px; justify-content: space-between; }
+.doc-pied p { margin: 0; max-width: none; }
+
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  h1 { font-size: 1.6rem; }
+  h2 { font-size: 1.3rem; }
+  .doc-nav a { padding: 12px 10px; }
+  table { font-size: .88rem; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+
+/* ---- Impression ---- */
+@media print {
+  @page { size: A4; margin: 15mm 16mm; }
+  body { background: #fff; font-size: 10.5pt; line-height: 1.4; color: #000; }
+  .doc-nav, .doc-retour, .evitement, .essayer, .sommaire { display: none; }
+  .doc-entete, .doc-pied { background: none; border: 0; }
+  .doc-entete-interieur, main, .doc-pied-interieur { max-width: none; padding-left: 0; padding-right: 0; }
+  main { padding-top: 8px; padding-bottom: 0; }
+  h1 { font-size: 20pt; } h2 { font-size: 13pt; margin-top: 12pt; break-after: avoid; } h3 { font-size: 11pt; break-after: avoid; }
+  p, ul, ol, dl, .note, details { max-width: none; }
+  .note { border: 1px solid #999; border-left-width: 4px; background: none; break-inside: avoid; }
+  table, tr, .fonctionnalite { break-inside: avoid; }
+  .defile { overflow: visible; }
+  a { color: #000; text-decoration: underline; }
+  details:not([open]) > *:not(summary) { display: block; }
+  .statut { border-color: #000; color: #000; }
+}

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lisez-moi — Les flux financiers de la santé en France</title>
+  <meta name="description" content="Note de lecture : ce que montre le diagramme des flux financiers de la santé en France, comment le lire, les périmètres, les statuts des chiffres et leurs limites.">
+  <meta name="author" content="Raphaël Veil">
+  <link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/polices.css">
+  <link rel="stylesheet" href="assets/documentation.css">
+  <script type="module" src="src/documentation/page.js"></script>
+</head>
+<body>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+  <header class="doc-entete">
+    <div class="doc-entete-interieur">
+      <div class="doc-marque">
+        <span class="surtitre">Les flux financiers de la santé en France · Documentation</span>
+        <a class="doc-retour" href="index.html">← Retour au diagramme</a>
+      </div>
+      <nav class="doc-nav" aria-label="Documentation"><ul><li><a href="lisez-moi.html" aria-current="page">Lisez-moi</a></li><li><a href="guide.html">Guide d’utilisation</a></li><li><a href="sources-et-methodes.html">Sources et méthodes</a></li><li><a href="a-propos.html">À propos</a></li></ul></nav>
+    </div>
+  </header>
+  <main id="contenu">
+    <h1>Lisez-moi</h1>
+    <p class="chapo">Note de lecture : ce que montre le diagramme, comment le lire et ce qu’il faut savoir avant de citer un chiffre.</p>
+
+    <h2 id="ce-que-montre-l-outil">Ce que montre l’outil</h2>
+    <p>Le diagramme donne les <strong>ordres de grandeur</strong> de la dépense de santé en France : qui la finance, quels offreurs de soins la reçoivent, et ce que ces offreurs en font (salaires, revenus, charges, biens importés, prélèvements). Il couvre les années <span data-donnee="annee-premiere">…</span> à <span data-donnee="annee-derniere">…</span>, d’après les comptes de la santé de la DREES (édition <span data-donnee="edition-drees">…</span>) et l’ONDAM réalisé de la Commission des comptes de la sécurité sociale.</p>
+    <p>Il ne montre ni les patients, ni les actes, ni les prix, ni les dépenses d’un régime ou d’une caisse en particulier, ni de projection. Aucune donnée individuelle n’y figure. Ce n’est pas une publication officielle : c’est une lecture personnelle de données publiques (voir <a href="a-propos.html">À propos</a>).</p>
+
+    <h2 id="lire-le-diagramme">Lire le diagramme</h2>
+    <p>Le diagramme se lit de gauche à droite, en quatre colonnes : les <strong>financeurs</strong> (Sécurité sociale, État et collectivités, organismes complémentaires, ménages), les <strong>offreurs de soins</strong> (hôpitaux, professionnels libéraux, laboratoires, pharmacies…), les <strong>intermédiaires</strong> (grossistes, centrales d’achat) et les <strong>destinations</strong> (ce que les offreurs font des recettes).</p>
+    <p>L’épaisseur d’un flux est proportionnelle à son montant. Les flux se conservent : ce qui entre dans un nœud en sort. La couleur des flux se règle (neutre, couleur de l’origine ou de la destination) ; un nœud <strong>hachuré</strong> est une estimation. La légende, sous le diagramme, indique les couleurs effectivement affichées.</p>
+
+    <h2 id="trois-perimetres">Trois périmètres, trois totaux</h2>
+    <p>Le site propose trois façons de délimiter la dépense. Leurs totaux diffèrent parce qu’ils ne mesurent pas la même chose, non parce que l’un serait faux. En <span data-donnee="annee-defaut">…</span> :</p>
+    <ul>
+      <li>la <strong>CSBM</strong> (consommation de soins et de biens médicaux) : <span class="chiffre" data-donnee="csbm">…</span>. Soins hospitaliers et de ville, médicaments, dispositifs médicaux, transports sanitaires ; elle exclut la prévention, les soins de longue durée et la gouvernance. C’est le seul périmètre qui détaille l’emploi des ressources par les offreurs ;</li>
+      <li>la <strong>DCSi</strong> (dépense courante de santé au sens international) : <span class="chiffre" data-donnee="dcsi">…</span>. Elle ajoute à la CSBM les soins de longue durée, la prévention et la gouvernance du système, soit <span class="chiffre" data-donnee="ecart-dcsi-csbm">…</span> de plus ; elle exclut les indemnités journalières ;</li>
+      <li>l’<strong>ONDAM</strong> réalisé (objectif national de dépenses d’assurance maladie) : <span class="chiffre" data-donnee="ondam">…</span>. Il ne couvre que les dépenses des régimes obligatoires d’assurance maladie, y compris les indemnités journalières et le secteur médico-social, présentées par sous-objectif.</li>
+    </ul>
+    <p>Ces totaux ne s’additionnent pas et ne se comparent pas poste à poste sans précaution.</p>
+
+    <h2 id="deux-blocs">Deux blocs de données</h2>
+    <p>Le <strong>bloc consommation</strong> va du financeur au poste de dépense puis à l’offreur ; il repose sur les comptes de la santé. Le <strong>bloc emploi des ressources</strong> décrit ce que chaque offreur fait de ses recettes ; il repose sur les comptes des offreurs (Insee, DREES), avec une structure établie sur l’année <span data-donnee="annee-profils">…</span> et appliquée aux autres années. Le second est donc moins précis que le premier.</p>
+
+    <h2 id="statuts">Officiel, calculé, estimé</h2>
+    <p>Chaque chiffre porte un statut, visible sur sa fiche :</p>
+    <ul>
+      <li><span class="statut officiel">Officiel</span> : repris tel quel d’une publication ;</li>
+      <li><span class="statut calcule">Calculé</span> : dérivé de chiffres officiels par une règle explicite (somme, différence, répartition) ;</li>
+      <li><span class="statut estime">Estimation</span> : hypothèse de l’auteur, avec sa méthode et, si possible, une <strong>fourchette</strong> (bornes basse et haute, exprimées dans l’unité de la valeur) qui encadre la valeur centrale.</li>
+    </ul>
+    <p>Un chiffre qui dépend de plusieurs autres prend le statut le plus faible d’entre eux. Un chiffre dont la valeur n’a pas encore été confrontée à sa source est signalé « non contrôlé ». La liste des valeurs calculées, estimées et non contrôlées est sur la page <a href="sources-et-methodes.html">Sources et méthodes</a>.</p>
+
+    <h2 id="ecarts">Écarts affichés</h2>
+    <p>Un écart n’est jamais absorbé : il est affiché. Si une répartition ne totalise pas 100 %, la part non répartie apparaît sous la forme d’un nœud « Non réparti » (ou « Excédent de répartition » dans le cas inverse) ; les données actuelles n’en comportent plus. En vue ONDAM, les sous-objectifs publiés sont arrondis : leur somme peut s’écarter de l’ONDAM publié, et l’écart d’arrondi est alors représenté par un nœud.</p>
+
+    <h2 id="millesime">Millésime, année provisoire, révisions</h2>
+    <p>Toutes les années viennent d’une même édition des comptes de la santé (édition <span data-donnee="edition-drees">…</span>), qui révise les années antérieures : les niveaux diffèrent donc de ceux des éditions précédentes, y compris pour des années déjà publiées. Les données de l’année <span data-donnee="annees-provisoires">…</span> sont provisoires. Une nouvelle édition peut modifier tous ces chiffres ; la version du site et sa date de mise à jour sont rappelées en bas de chaque page.</p>
+
+    <h2 id="limites">Limites</h2>
+    <p>Ce diagramme est un prototype : chaque vue a ses limites, rassemblées dans le panneau « Limites » du diagramme et reproduites sur la page <a href="sources-et-methodes.html#limites">Sources et méthodes</a>. Pour apprendre à se servir de l’outil, voir le <a href="guide.html">Guide d’utilisation</a>.</p>
+
+  </main>
+  <footer class="doc-pied">
+    <div class="doc-pied-interieur">
+      <p>Raphaël Veil, médecin de santé publique. Travail réalisé à titre personnel. Il n'engage aucune institution.</p>
+      <p>Version <span data-donnee="version">—</span> · mise à jour le <span data-donnee="mise-a-jour-longue">—</span></p>
+    </div>
+  </footer>
+</body>
+</html>
