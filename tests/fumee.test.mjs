@@ -250,12 +250,16 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
     await t.test('molette : zoom borné de 0,4 à 4', async () => {
       const boite = await page.locator('.hf-diagramme').boundingBox();
       await page.mouse.move(boite.x + boite.width / 2, boite.y + boite.height / 2);
+      // les événements de molette sont traités après coup : on attend la borne
+      // (5 s au plus) au lieu d'un délai fixe, trop court sur une machine chargée
+      const zoomAtteint = async borne => {
+        for (let i = 0; i < 100 && (await transformation()).z !== borne; i++) await page.waitForTimeout(50);
+        return (await transformation()).z;
+      };
       for (let i = 0; i < 30; i++) await page.mouse.wheel(0, -100);
-      await page.waitForTimeout(100);
-      assert.equal((await transformation()).z, 4);
+      assert.equal(await zoomAtteint(4), 4);
       for (let i = 0; i < 40; i++) await page.mouse.wheel(0, 100);
-      await page.waitForTimeout(100);
-      assert.equal((await transformation()).z, 0.4);
+      assert.equal(await zoomAtteint(0.4), 0.4);
       await page.getByRole('button', { name: /Réinitialiser/ }).click();
       assert.equal((await transformation()).z, 1);
     });
