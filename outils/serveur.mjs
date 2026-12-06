@@ -2,7 +2,7 @@
 // comme GitHub Pages.
 //
 // Usage : node outils/serveur.mjs [port]   (port par défaut : 8000)
-// Puis ouvrir http://localhost:8000/SankHealth/
+// Puis ouvrir http://localhost:8000/SankHealth/ (écoute sur la seule machine locale)
 
 import http from 'node:http';
 import fs from 'node:fs';
@@ -25,7 +25,8 @@ export function creerServeur(racine = RACINE) {
       return res.end();
     }
     if (!url.pathname.startsWith(PREFIXE)) { res.writeHead(404); return res.end('Introuvable'); }
-    let relatif = decodeURIComponent(url.pathname.slice(PREFIXE.length));
+    let relatif;
+    try { relatif = decodeURIComponent(url.pathname.slice(PREFIXE.length)); } catch { res.writeHead(400); return res.end('Adresse invalide'); }
     if (relatif === '' || relatif.endsWith('/')) relatif += 'index.html';
     const fichier = path.resolve(racine, relatif);
     if (!fichier.startsWith(racine + path.sep) || relatif.split('/').some(p => p.startsWith('.') && p !== '.nojekyll')) {
@@ -41,5 +42,5 @@ export function creerServeur(racine = RACINE) {
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const port = Number(process.argv[2]) || 8000;
-  creerServeur().listen(port, () => console.log(`Site servi sur http://localhost:${port}${PREFIXE}`));
+  creerServeur().listen(port, '127.0.0.1', () => console.log(`Site servi sur http://localhost:${port}${PREFIXE}`));
 }
