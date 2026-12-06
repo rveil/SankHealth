@@ -18,7 +18,7 @@ import { Explorer } from './explorer.js';
 import { NEUTRE } from './couleurs.js';
 import { encreSur } from './contraste.js';
 import { svgAutonome, pngDepuisSvg, telecharger } from './export-image.js';
-import { fmt, fmtFourchette, pct, dateLongue } from '../format.js';
+import { fmt, fmtFourchette, pct, dateLongue, fmtEcart, pctEcart } from '../format.js';
 import { gabarit } from '../donnees.js';
 import { construireCsv } from '../export-csv.js';
 import { legendeDeLaVue } from '../legende.js';
@@ -26,6 +26,7 @@ import { lireEtat, ecrireEtat, etatParDefaut, CHAMPS_ADRESSE } from '../etat.js'
 import { libelleFiltres, filtresActifs } from '../vue.js';
 import { PRORATA } from '../filtres.js';
 import { estPerimetre } from '../perspective.js';
+import { limitesComparaison } from '../comparaison.js';
 
 const DETAIL_VIDE = { fin: false, off: false, dest: false };
 const MODES_COULEUR = [
@@ -322,7 +323,7 @@ export class App extends Component {
     const S = this.state, { modele, donnees } = this.props;
     const vue = this.vue;
     const filtre = vue && vue.filtre ? 'vue filtrée : ' + libelleFiltres(modele, filtresActifs(modele, S), S.entite && this.graph.nodes[S.entite] ? this.graph.nodes[S.entite].label : '') + (S.perimetre === 'csbm' ? ' ; aval au prorata' : '') : '';
-    const csv = construireCsv({ graphe: this.graph, modele, donnees, annee: S.year, perimetre: S.perimetre, filtre });
+    const csv = construireCsv({ graphe: this.graph, modele, donnees, annee: S.year, perimetre: S.perimetre, filtre, comparaison: this.comparaison });
     telecharger(csv, this.nomFichier('csv'), 'text/csv;charset=utf-8');
   };
   exporterImage = async format => {
@@ -482,7 +483,12 @@ export class App extends Component {
           <p class="chapo">Financeurs → acteurs → intermédiaires → destinations. Survolez ou touchez un nœud pour voir le montant de chaque connecteur. <strong>Sources : DREES, comptes de la santé, édition ${D.agregats.edition_drees} ; ONDAM réalisé : Commission des comptes de la sécurité sociale.</strong></p>
         </div>
         <div class="reglages">
-          <div class="reglage" role="group" aria-labelledby="hf-titre-annee"><div class="reglage-titre" id="hf-titre-annee">Année</div><div class="hf-puces">${annees}</div>${Y.provisoire ? html`<div class="reglage-note">Données ${S.year} provisoires</div>` : null}</div>
+          <div class="reglage" role="group" aria-labelledby="hf-titre-annee"><div class="reglage-titre" id="hf-titre-annee">Année</div><div class="hf-puces">${annees}</div>${Y.provisoire ? html`<div class="reglage-note">Données ${S.year} provisoires</div>` : null}
+            <div class="reglage-comparer"><label for="hf-comparer">Comparer à</label>
+              <select class="hf-select" id="hf-comparer" value=${S.comparer == null ? '' : String(S.comparer)} onChange=${e => this.setState({ comparer: e.target.value ? +e.target.value : null })}>
+                <option value="">aucune année</option>
+                ${Object.keys(M.YEARS).filter(y => +y !== +S.year).map(y => html`<option value=${y}>${y}</option>`)}
+              </select></div></div>
           <div class="reglage" role="group" aria-labelledby="hf-titre-style"><div class="reglage-titre" id="hf-titre-style">Style</div><div class="hf-puces">${habillages}</div></div>
         </div>
       </header>
@@ -526,6 +532,10 @@ export class App extends Component {
         <strong>Vue filtrée</strong> (${libFiltre}) : <span class="hf-num">${fmt(g ? g.total : 0)}</span>, soit ${pct(g ? g.total : 0, g ? g.totalPerimetre : 1)} ${dePerimetre(perim.libelle)} ${S.year}.
         ${aval ? html` <span class="hf-statut calcule">Calculé</span> ${PRORATA}` : null}
         ${' '}Les indicateurs ci-dessus portent sur l’ensemble du périmètre.
+      </div>` : null}
+      ${this.comparaison ? html`<div class="hf-bandeau hf-comparaison" role="status">
+        <strong>Comparaison ${this.comparaison.annee} → ${S.year}</strong> : ${fmt(this.graph.total)} contre ${fmt(this.comparaison.total.ref)}${this.comparaison.total.pct != null ? html` (<span class="hf-num">${fmtEcart(this.comparaison.total.ecart)}, ${pctEcart(this.comparaison.total.pct)}</span>)` : null} ; écart de chaque nœud entre parenthèses, dans le tableau des flux, la fiche et l’export CSV.
+        <span class="hf-statut calcule">Calculé</span> ${limitesComparaison(M, D, this.comparaison, S.year)}
       </div>` : null}
       ${nEntite ? html`<div class="hf-bandeau hf-entite">
         <span><strong>Vue centrée sur « ${nEntite.label} »</strong>${forces.length ? ` · colonne des ${forces.map(f => LIB_FORCE[f]).join(' et des ')} détaillée pour l’afficher` : ''}.</span>

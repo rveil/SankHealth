@@ -154,6 +154,22 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       await page.keyboard.press('Escape');
     });
 
+    await t.test('comparaison d’années : bandeau, diagramme, tableau, adresse', async () => {
+      await page.goto(env.adresse);
+      await page.waitForSelector('[data-noeud]');
+      await page.getByLabel('Comparer à').selectOption('2021');
+      assert.equal(parametres().get('comparer'), '2021');
+      const b = await page.locator('.hf-comparaison').textContent();
+      assert.match(b, /Comparaison 2021 → \d{4}/);
+      assert.match(b, /euros courants/);
+      assert.ok(await page.locator('.hf-diagramme svg text', { hasText: /Md€ \([+−]\d/ }).count() > 0, 'écarts sur le diagramme');
+      await page.getByRole('button', { name: 'Tableau des flux' }).click();
+      assert.deepEqual(await page.locator('.hf-fenetre thead th').allTextContents(), ['Origine', 'Destination', 'Montant', '2021', 'Écart', 'Statut']);
+      await page.keyboard.press('Escape');
+      await page.getByLabel('Comparer à').selectOption('');
+      assert.equal(await page.locator('.hf-comparaison').count(), 0);
+    });
+
     await t.test('aucune requête hors origine, aucune erreur en console', () => {
       assert.deepEqual(journal.horsOrigine, []);
       assert.deepEqual(journal.erreurs, []);

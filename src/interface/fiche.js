@@ -82,7 +82,7 @@ function perspectiveDuNoeud(app, id, base) {
   const ev = evolution(modele, S, id);
   const montant = { valeur: nb.value, prov: nb.prov };
   const ra = ratios(donnees, id, montant, S.year);
-  return mettreEnForme(app, { rang: r, financeurs: fin, evolution: ev, ratios: ra, sourcesContexte: sourcesContexte(donnees, ra) });
+  return mettreEnForme(app, { idEntite: id, rang: r, financeurs: fin, evolution: ev, ratios: ra, sourcesContexte: sourcesContexte(donnees, ra) });
 }
 
 // Fiche d'un périmètre (CSBM, DCSi, ONDAM) : agrégat publié et contexte.
@@ -138,6 +138,11 @@ function mettreEnForme(app, x) {
       texte: `${fmtEcart(v.md)}${v.pct != null ? ' (' + pctEcart(v.pct) + ')' : ''}, en euros courants${v.provisoire ? ` ; ${v.a} provisoire` : ''}`,
       statut: v.prov.statut, serie: ev.serie,
     });
+  }
+  const c = app.comparaison, ref = S.comparer;
+  if (c && x.idEntite && c.noeuds[x.idEntite]) {
+    const e = c.noeuds[x.idEntite];
+    lignes.push({ id: 'comparaison', libelle: `Écart à ${ref}`, texte: `${fmtEcart(e.ecart)}${e.pct != null ? ' (' + pctEcart(e.pct) + ')' : ''} par rapport à ${ref}, vue affichée, euros courants`, statut: e.prov ? e.prov.statut : 'calcule' });
   }
   const ra = x.ratios;
   if (ra.parHabitant) lignes.push({ id: 'habitant', libelle: 'Par habitant', texte: `≈ ${fmtEuros(ra.parHabitant.valeur)} par habitant en ${ra.annee}${ra.parHabitant.provisoire ? ' (population provisoire)' : ''}`, statut: ra.parHabitant.prov.statut });

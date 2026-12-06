@@ -8,9 +8,10 @@ import { computeGraph, linkPath, bracePath } from '../mise-en-page.js';
 import { tableDesCouleurs } from './couleurs.js';
 import { assurerContraste } from './contraste.js';
 import { dePerimetre } from './fiche.js';
-import { fmt, pct, tronquer } from '../format.js';
+import { fmt, pct, tronquer, pctEcart } from '../format.js';
 import { LIBELLES_STATUT } from '../statut.js';
 import { grapheDeLaVue } from '../vue.js';
+import { comparer } from '../comparaison.js';
 
 const POLICE = "'Public Sans',sans-serif";
 
@@ -47,6 +48,9 @@ export function rendreDiagramme(app) {
   app.vue = vue;
   app.graph = g;
   app.couleurs = tableDesCouleurs(g, modele);
+  // comparaison d'années (lot 4 du lot 3) : écarts par nœud et par flux
+  const comp = app.comparaison = S.comparer ? comparer(modele, g, S, S.comparer) : null;
+  const ecartNoeud = n => (comp && comp.noeuds[n.id] && comp.noeuds[n.id].pct != null ? ' (' + pctEcart(comp.noeuds[n.id].pct) + ')' : '');
   const { z, px, py } = S;
   // nœud mis en avant : survolé, sinon l'entité choisie
   const hov = app.enAvant();
@@ -111,7 +115,7 @@ export function rendreDiagramme(app) {
     const colDetailed = (n.kind === 'financeur' && det.fin) || (n.kind === 'acteur' && det.off) || (n.kind === 'dest' && det.dest);
     const showVal = isOndam || ecart ? false : (!colDetailed || hov === n.id);
     if (showVal && (big || hov === n.id)) {
-      libelles.push(html`<text key=${'v' + n.id} data-col=${n.col} x=${n.x + n.w + 6} y=${cy + 11} text-anchor="start" font-size="10.5" font-weight="600" fill=${P.muted} ...${lc}>${fmt(n.value)}</text>`);
+      libelles.push(html`<text key=${'v' + n.id} data-col=${n.col} x=${n.x + n.w + 6} y=${cy + 11} text-anchor="start" font-size="10.5" font-weight="600" fill=${P.muted} ...${lc}>${fmt(n.value) + ecartNoeud(n)}</text>`);
     }
   });
 
