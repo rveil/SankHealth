@@ -13,7 +13,7 @@ import { listerEnregistrements } from '../src/donnees.js';
 import { lireEtat, ecrireEtat } from '../src/etat.js';
 import { fmt } from '../src/format.js';
 import { STATUTS } from '../src/statut.js';
-import { assemblerSourcesMethodes, valeursDocumentation, fourchettesAffichables, decrireChemin } from '../src/sources-methodes.js';
+import { assemblerSourcesMethodes, valeursDocumentation, fourchettesAffichables, decrireChemin, FICHIERS_CHIFFRES, DESCRIPTEURS } from '../src/sources-methodes.js';
 import { SIGNATURE, ADRESSE, citer } from '../src/documentation/citation.js';
 
 // Décision de l'auteur (6 décembre 2026) : signature « Raphaël Veil » seule partout ;
@@ -227,13 +227,13 @@ test('libellés des rapports : élision correcte', () => {
 test('sources et méthodes : décompte, sources et listes cohérents avec les données', async () => {
   const { donnees } = await chargerTout();
   const r = assemblerSourcesMethodes(donnees);
-  const brut = ['agregats', 'consommation', 'emploi'].flatMap(f => listerEnregistrements(donnees[f], f));
+  const brut = FICHIERS_CHIFFRES.flatMap(f => listerEnregistrements(donnees[f], f));
   assert.equal(r.decompte.total, brut.length);
   assert.equal(STATUTS.reduce((s, k) => s + r.decompte.parStatut[k], 0), brut.length);
   for (const s of STATUTS) assert.equal(r.decompte.parStatut[s], brut.filter(x => x.enr.statut === s).length);
   assert.equal(r.decompte.controles + r.decompte.nonControles, brut.length);
   assert.equal(r.nonControlees.length, brut.filter(x => !x.enr.date_controle).length);
-  assert.equal(r.derivees.length, brut.filter(x => x.enr.statut !== 'officiel').length);
+  assert.equal(r.derivees.filter(d => !d.ratio).length, brut.filter(x => x.enr.statut !== 'officiel').length);
   assert.ok(r.derivees.every(d => d.statut !== 'officiel' && (d.methode || d.note)), 'méthode ou note pour chaque valeur dérivée');
   // le registre complet, chaque enregistrement rattaché à une source connue
   assert.equal(r.sources.length, Object.keys(donnees.sources.sources).length);
@@ -287,6 +287,34 @@ test('valeurs de la note de lecture : lues dans les données', async () => {
   assert.equal(v.ondam, fmt(Y.ondam.valeur));
   // toutes les clés demandées par les pages existent
   for (const p of PAGES) for (const [, cle] of lireTexte(p).matchAll(/data-donnee="([^"]+)"/g)) assert.ok(cle in v || ['mise-a-jour-longue', 'citation'].includes(cle), `${p} : ${cle}`);
+});
+
+test('sources et méthodes : tous les fichiers de data/ à enregistrements chiffrés sont couverts, perspective comprise', async () => {
+  const { donnees } = await chargerTout();
+  const avecEnregistrements = fs.readdirSync(path.join(RACINE, 'data')).filter(f => f.endsWith('.json')).map(f => f.replace(/\.json$/, ''))
+    .filter(f => listerEnregistrements(lireJson(`data/${f}.json`), f).length > 0);
+  assert.ok(avecEnregistrements.includes('perspective'));
+  assert.deepEqual(avecEnregistrements.filter(f => !FICHIERS_CHIFFRES.includes(f)), [], 'fichier de data/ à enregistrements chiffrés absent de DESCRIPTEURS (src/sources-methodes.js)');
+  assert.deepEqual(FICHIERS_CHIFFRES, Object.keys(DESCRIPTEURS));
+  // la perspective figure dans le décompte, le registre et les listes
+  const r = assemblerSourcesMethodes(donnees);
+  const persp = listerEnregistrements(donnees.perspective, 'perspective');
+  assert.equal(persp.length, 3);
+  for (const { enr } of persp) {
+    const s = r.sources.find(x => x.id === enr.source);
+    assert.ok(s && s.enregistrements >= 1 && s.chiffres.length >= 1, `source ${enr.source} sans chiffre`);
+    assert.ok(!/^perspective/.test(s.chiffres[0].libelle), 'libellé lisible');
+  }
+  assert.ok(r.sources.find(x => x.id === donnees.perspective.population.source).chiffres.some(c => /Population/.test(c.libelle)));
+  // ratios décrits une fois chacun, avec leur méthode
+  const ratios = r.derivees.filter(d => d.ratio);
+  assert.deepEqual(ratios.map(d => d.chemin), ['ratio.par_habitant', 'ratio.part_du_pib', 'ratio.par_professionnel']);
+  assert.ok(ratios.every(d => d.statut === 'calcule' && d.methode.length > 40));
+  // un fichier absent des données est toléré
+  const sans = { ...donnees }; delete sans.perspective;
+  const r2 = assemblerSourcesMethodes(sans);
+  assert.equal(r2.decompte.total, r.decompte.total - persp.length);
+  assert.equal(r2.derivees.filter(d => d.ratio).length, 0);
 });
 
 // ---- Navigateur ----
