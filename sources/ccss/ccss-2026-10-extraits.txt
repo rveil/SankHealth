@@ -1,0 +1,590 @@
+===== Page 27 du PDF =====
+                                                                                                                                                                                Synthèse
+
+
+
+
+ Tableau 10 ● Charges, produits et solde de la branche maladie (2024-2027)
+                                                                                                                                                   En millions d’euros
+
+                                                                                            2024         %       2025         %       2026( p)      %     2027( p)      %
+
+           Cha r g es nettes                                                                253 01 3    3,7      262 61 7    3,8      270 965      3,2    281 31 6     3,8
+            P r esta tio ns so cia les                                                      234 560     3,8     244 079       4,1     251 956      3,2    261 808      3,9
+              Prestations entrant dans le champ de l'ONDAM                                   218 867    3,7      227 740      4,1      235 209     3,3     244 427     3,9
+              Prestations hors ONDAM                                                          15 693    4,8        16 339     4,1        16 747    2,5       17 381    3,8
+            Tr a nsf er ts                                                                   1 0 51 9   0,8       1 0 324    - 1 ,9     1 0 667    3,3      1 0 875    2,0
+              Transferts vers les régimes de base                                              1 784    3,3         1 869    4,8          1 960    4,9        2 055    4,9
+              Fonds ONDAM                                                                      7 555    -0,3        7 224    -4,4         6 950    -3,8       7 139    2,7
+              Transfert pour investissements des hôpitaux sur crédits versés par la CADES      1 083    2,9         1 170    8,0          1 694    44,8       1 619    -4,4
+              Autres transferts (dont CMU, Soins urgents)                                          97   13,9            61 -37,9             64    5,4           63    -1,5
+            Cha r g es de g estio n co ur a nte                                               7 391     3,4        7 572     2,4         7 585     0,2       7 41 0    - 2,3
+            Autr es cha r g es nettes                                                           543     ++           643 1 8,4             756 1 7,6         1 222      ++
+           P r o duits nets                                                                 239 1 88    2,7     246 738      3,2      259 280      5,1    267 558      3,2
+            Co tisa tio ns, im pô ts et ta xes nets                                         21 8 858    3,0      224 1 65    2,4      235 31 9     5,0    241 230      2,5
+              Cotisations sociales brutes                                                     87 930    4,2        92 825    5,6       106 748     15,0     110 905    3,9
+              Cotisations prises en charge par l'Etat                                          2 137    3,8         2 120    -0,8         2 070    -2,3       1 971    -4,8
+              CSG brute                                                                       55 898    3,5        57 318    2,5        57 475     0,3      59 893     4,2
+              Impôts, taxes et autres contributions sociales bruts                            73 106    1,5        73 167     0,1       69 638     -4,8     69 086     -0,8
+              Majorations et pénalités                                                           141    7,7             91 -35,4            100    9,8          111    11,5
+              Charges nettes liées au non recouvrement                                          -355    ++         -1 356     ++           -712 -47,5          -736    3,3
+            Tr a nsf er ts nets                                                               6 062 - 1 2,5        5 696     - 6,0       6 606 1 6,0         7 363     1 1 ,5
+              Transferts des régimes de base                                                   4 060    -0,4        4 322    6,5          4 676    8,2        5 471    17,0
+              Contribution PNRR                                                                  545     --           174      --           206    18,6         242    17,5
+              Transfert pour investissements des hôpitaux sur crédits versés par la CADES      1 083    2,9         1 170    8,0          1 694    44,8       1 619    -4,4
+              Autres transferts                                                                  375    ++              31     --            31    0,5           31    0,6
+            Autr es pr o duits nets                                                          1 4 268    7,1       1 6 877 1 8,3         1 7 355    2,8      1 8 965    9,3
+           Résulta t net                                                                    - 1 3 825            - 1 5 879             - 1 1 685           - 1 3 757
+
+          Source : DSS
+
+
+
+           Un déficit adjacent à celui de la branche maladie : celui des établissements publics de santé
+
+Entre 2021 et 2024, le déficit des établissements publics de santé a continûment augmenté, concernant un
+nombre croissant d’établissements. En 2024, il monte à 2,9 Md€ sur le champ du budget principal et des
+budgets annexes (résultat consolidé). Pour 2025, une réduction de ce déficit, qui atteindrait près de 2,2 Md€,
+est attendue. Il est à souligner que les données définitives relatives à cette même année ne sont toujours pas
+disponibles.
+A titre principal, les établissements publics de santé sont financés par l’assurance maladie (tarification de
+l’activité, dotations liées à certains objectifs, concours du fonds d’investissement régional).
+Dans ses avis, le comité d’alerte de l’ONDAM appelle régulièrement l’attention sur le « point de fuite » majeur
+pour le respect de l’ONDAM fixé par les lois de financement de la sécurité sociale que constitue le déficit
+croissant des établissements publics de santé.
+
+
+
+
+                                                                                                                                                                                           Synthèse
+
+
+
+
+Source : annexe 6 au PLFSS 2027
+
+
+
+
+                                                                                                              Les Comptes de la Sécurité Sociale - octobre 2026 • 25
+===== Page 42 du PDF =====
+           Synthèse
+
+
+
+
+            Tableau 16 ● Charges nettes, produits nets et soldes des régimes de base, par branche (2022-2027,
+            en M€)
+                               ROB S S
+                                                                    En millions d'euros
+                                                  2022        2023            2024        2025      2026 (p )   2027 (p )
+                               Malad ie
+                               Recettes          221 320     232 820         239 188      246 738    259 280     267 558
+                                                   5,7%         5,2%            2,7%        3,2%        5,1%       3,2%
+                               Dépenses          242 329     243 965         253 013      262 617    270 965     281 316
+                                                   2,9%         0,7%            3,7%        3,8%       3,2%        3,8%
+                               S old e           -21 009     -11 144        -13 825       -15 879    -11 685    -13 757
+                               A T/MP
+                               Recettes            16 166     16 785          16 949       17 175     16 834      17 334
+                                                   6,7%         3,8%            1,0%        1,3%       -2,0%       3,0%
+                               Dépenses           14 456       15 419         16 277       17 375     18 150      19 576
+                                                   4,2%         6,7%            5,6%        6,7%       4,5%        7,9%
+                               S old e             1 710       1 366             673        -200      -1 316     -2 242
+                               V ie ille s s e
+                               Recettes          259 422     272 506         288 212      297 047    302 481     311 897
+                                                   4,0%         5,0%            5,8%        3,1%        1,8%        3,1%
+                               Dépenses          263 281     275 081         293 824      304 182    310 503     320 555
+                                                    5,1%        4,5%            6,8%        3,5%        2,1%       3,2%
+                               S old e            -3 858      -2 575          -5 612       -7 136    -8 022      -8 658
+                               F am ille
+                               Recettes           53 295      56 750          58 943       59 705     59 453      61 864
+                                                   2,9%         6,5%            3,9%        1,3%       -0,4%        4,1%
+                               Dépenses           51 367      55 734          57 848       58 534     59 113      59 742
+                                                    5,1%        8,5%            3,8%        1,2%        1,0%        1,1%
+                               S old e             1 928       1 016           1 095        1 171       341       2 123
+                               A utonom ie
+                               Recettes           35 408      37 005           41 196      41 864     42 977      44 488
+                                                   7,9%         4,5%           11,3%        1,6%       2,7%        3,5%
+                               Dépenses           35 169      37 579          39 908       41 772     43 256      44 582
+                                                   8,0%         6,9%            6,2%        4,7%       3,6%         3,1%
+                               S old e              240         -575           1 288          92       -279          -93
+
+                               ROB S S
+                               Recettes          570 950     598 591         626 414      643 774    662 101     683 460
+                                                   4,9%         4,8%            4,6%        2,8%       2,8%        3,2%
+                               Dépenses          591 940     610 503         642 795      665 726    683 063     706 088
+                                                   4,4%         3,1%            5,3%        3,6%       2,6%        3,4%
+                               S old e           -20 990     -11 912         -16 381      -21 952   -20 962     -22 628
+
+                               FSV
+                               Recettes           19 355      20 419           21 551      21 759
+                                                   9,2%         5,5%            5,5%        1,0%
+                               Dépenses           18 027       19 281         20 457       21 379
+                                                   -6,4%        7,0%            6,1%        4,5%
+                               S old e             1 329       1 138           1 095         380
+
+                               ROB S S +F S V
+                               Recettes          572 618     600 070         627 840      644 461    662 101     683 460
+                                                   5,5%         4,8%            4,6%        2,6%       2,7%        3,2%
+                               Dépenses          592 279     610 843         643 126      666 033    683 063     706 088
+                                                   4,4%         3,1%            5,3%        3,6%       2,6%        3,4%
+Synthèse
+
+
+
+
+                               S old e           -19 662    -10 773         -15 286       -21 572   -20 962     -22 628
+                               Source : DSS/SDEPF/6A
+
+
+
+
+           40 • Les Comptes de la Sécurité Sociale - octobre 2026
+===== Page 155 du PDF =====
+                                                                            4 • Les comptes des régimes de base et du FSV
+
+
+
+
+    -   famille : bien que l’existence d’une famille ne soit pas un « risque » au sens habituel du terme, la
+        naissance ou l’adoption d’un enfant engendre des coûts importants pour les parents concernés et a
+        des répercussions sur les capacités de gains professionnels du fait de leur moindre disponibilité.
+        Depuis sa création, la sécurité sociale cherche donc à prendre en charge une partie de ces
+        conséquences en versant un certain nombre de prestations en espèces et en nature et en mettant en
+        place des services destinés à faciliter, pour les familles, la conciliation entre ces charges et la vie
+        professionnelle notamment. Ces services et prises en charge varient selon l’âge des enfants, les
+        ressources des parents et la composition des foyers.
+        Compte tenu de sa vocation et selon les règles d’ouverture des droits en vigueur depuis 1978, ce risque
+        est qualifié « d’universel » car il est susceptible de concerner toutes les familles. La couverture de ce
+        risque est donc assurée sans condition de cotisation préalable, à l’ensemble des personnes ayant en
+        France une résidence stable et régulière. Les prestations sont parallèlement davantage soumises à des
+        conditions de ressources que les autres prestations de sécurité sociale.
+
+
+    -   autonomie : le risque de perte d’autonomie était déjà financé en grande partie par la branche
+        « maladie » jusqu’en 2020, dans la mesure où le risque maladie incluait les dépenses de soins et de
+        soutien aux personnes âgées et handicapées, qu’elles soient en établissements ou à domicile. Le risque
+        « autonomie » et la branche afférente ont été isolés pour constituer une branche et un risque
+        autonomes par la loi du 7 août 2020 relative à la dette sociale et à l’autonomie. La branche vise à
+        prévenir la perte d’autonomie et à couvrir une partie des dépenses de soutien à l’autonomie des
+        personnes âgées et des personnes en situation de handicap. Les personnes couvertes sont celles ayant
+        en France leur résidence stable et régulière.
+
+
+
+
+Par nature, le régime général auquel l’ensemble des assurés sont affiliés pour au moins deux risques occupe un
+rôle particulier au sein du paysage de la Sécurité sociale.
+Les deux branches universelles de la sécurité sociale (le régime général couvrant ainsi l’ensemble des affiliés)
+sont la branche famille et la branche autonomie.
+La branche famille est universelle depuis 2014, date depuis laquelle elle intègre les comptes de l’ensemble des
+branches famille des autres régimes que le régime général (cf. fiches 2.7 pour une présentation des prestations
+familiales et 4.6 pour les comptes de la branche).
+La branche autonomie est plus récente : la LFSS pour 2021 a instauré la cinquième branche de la sécurité
+sociale, en intégrant la CNSA au régime général ; son compte est présenté dans la fiche 4.7.
+La branche maladie a un statut spécial depuis la mise en œuvre de la protection universelle maladie (PUMa),
+qui conduit à présenter depuis 2016 les comptes de la CNAM sur le champ élargi des régimes maladie servant
+
+
+
+
+                                                                                                                            4.1 • Vue d’ ensemble des régimes de base
+des prestations de droit commun. Les comptes de la CNAM (cf. fiche 4.3) présentent ligne à ligne les dépenses
+et recettes relevant du droit commun et identifient les transferts d’équilibrage dits spécifiques représentant in
+fine le coût des dispositifs maladie dérogatoires. La fiche 4.16 présente l’ensemble des comptes maladie
+spécifiques, mais aussi les comptes des branches maladie des régimes servant essentiellement des prestations
+vieillesse, mais dont les pensions d’invalidité servies avant 62 ans sont retracées dans une branche « fictive »
+maladie afin d’assurer la comparabilité avec le droit commun (cf. infra).
+Le rôle du régime général est un peu moins prégnant dans le cas de la branche AT-MP où il ne représente plus
+que 90,1% des dépenses (cf. la fiche 4.4 pour une présentation des comptes de la CNAM-AT), mais surtout pour
+le risque vieillesse où seulement 60,8% des dépenses sont portées par la CNAV (cf. fiche 4.5 pour une
+présentation de ses comptes).
+Ainsi, le régime général a pris à sa charge 81,7% de l’ensemble des dépenses consolidées des régimes de base
+en 2025.
+
+
+
+
+                                                                  Les Comptes de la Sécurité Sociale - octobre 2026 • 153
+===== Page 173 du PDF =====
+                                                                                                                       4 • Les comptes des régimes de base et du FSV
+
+
+
+
+ Tableau 2 ● Charges et produits nets de la CNAM-Maladie
+                                                                                                                                                   En millions d’euros
+
+                                                                                                 2024          %         2025          %       2026( p)      %        2027( p)      %
+
+CHARGE S NE TTE S                                                                                251 361       3 ,7     260 866        3 ,8     2 6 9 112     3 ,2    279 338        3 ,8
+ P RE STATI ONS SOCI ALE S NE TTE S                                                              232 938       3 ,8     242 359        4 ,0    2 5 0 12 2     3 ,2    259 847        3 ,9
+   P r esta tio ns OND AM nettes "m a la die - m a ter nité"                                     2 18 6 0 1    3 ,7     227 472        4 ,1    234 941        3 ,3    2 4 4 15 9     3 ,9
+      P r esta tio ns lég a les "m a la die" nettes                                              2 13 7 0 2    3 ,8     221 983        3 ,9    229 366        3 ,3    238 348        3 ,9
+        Soins de ville                                                                            106 685       4,4        111 201      4,2       115 017      3,4       119 161     3,6
+             Prestations en nature                                                                 94 910       4,0        99 203       4,5      102 930       3,8      106 414      3,4
+             Indemnités journalières                                                                11 775      7,5         11 998      1,9        12 087      0,7       12 747      5,5
+        Etablissements                                                                            107 017       3,2       110 783      3,5       114 349      3,2       119 187      4,2
+   P r esta tio ns lég a les "m a ter nité" nettes                                                 3 949       -5 ,4       4 603      16 ,6       4 681       1,7        4 872       4 ,1
+   So ins des Fr a nça is à l'étr a ng er                                                            950      2 6 ,5         885      -6 ,8         893       0 ,8          940      5 ,2
+   P r esta tio ns ho r s OND AM nettes "m a la die - m a ter nité"                               14 3 3 8      4 ,9      14 8 8 7     3 ,8      15 18 2      2 ,0      15 6 8 7     3 ,3
+        IJ maternité                                                                                3 237       0,6         3 371       4,1       3 704       9,9         3 810      2,8
+     dont prestations au titre du congé de naissance                                                                                                300                     300
+     IJ paternité                                                                                     617       3,4           625       1,3         639        2,2          640      0,2
+     Prestations invalidité                                                                         8 327       6,4         8 606       3,3       8 755        1,7        9 046      3,3
+     Soins des étrangers en France                                                                  1 084       3,1          1 178      8,7        1 148      -2,5         1 148     0,0
+     Action sociale et actions de prévention                                                          416     -16,8           385      -7,5         440       14,4          488     10,9
+     Autres prestations nettes                                                                        657     38,9            723      10,1         496      -31,4          555     12,0
+ TRANSFE RTS NE TS                                                                                10 8 4 5     0 ,5        10 6 5 1    -1,8      11 0 12      3 ,4      11 2 2 5     1,9
+   Tr a nsf er ts d'équilibr a g e et do ta tio ns spécif iques                                      746    -1,2              783      5 ,0          827      5 ,5           851      3 ,0
+   P r ise en cha r g e de co tisa tio ns des P AM                                                 1 349     3 ,2          1 400       3 ,8        1 451      3 ,6        1 5 17      4 ,6
+   Fina ncem ents de f o nds et o r g a nism es du cha m p de l'OND AM                             7 555   -0 ,3           7 224      -4 ,4       6 950      -3 ,8       7 13 9       2 ,7
+     Financement du FIR                                                                             5 283     9,5           5 362       1,5         5 172     -3,5         5 172      0,0
+     FMIS (ex FMESPP)                                                                                 894 -15,8                463 -48,2              359   -22,5            524    45,9
+     Santé publique France (SPF)                                                                      300       --             347     15,5           391     12,6           398       1,8
+     Autres participations et subventions ONDAM                                                     1 078    -0,7            1 053     -2,4         1 028     -2,3         1 045       1,6
+   Autr es tr a nsf er ts ( do nt dépa ssem ent so ins ur g ents, dém o cr a tie sa nita ir e)         9 6 14 ,0                5 9 -3 8 ,4            63     5 ,5            62     -1,6
+   Tr a nsf er t po ur investissem ents des hô pita ux sur cr édits ver sés pa r la CAD E S        1 083     2 ,9           1 17 0     8 ,0       1 694     4 4 ,8        1 6 19    -4 ,4
+   P r ise en cha r g e de pr esta tio ns ( ASI no ta m m ent)                                         16 -17 ,4                15    -5 ,8            28      ++             38   3 3 ,6
+ CHARGE S D E GE STI ON COU RANTE                                                                  7 035     3 ,5          7 2 13      2 ,5       7 222        0 ,1      7 044      -2 ,5
+     dont CNAM seule hors frais d'assiette et de recouvrement                                      5 945      4,1            6 131      3,1        6 176       0,7       5 997       -2,9
+  AU TRE S CHARGE S NE TTE S                                                                          542       ++            642     18 ,5         756      17 ,6       1 222        ++
+P ROD U I TS NE TS                                                                               237 538       2 ,7     244 985         3 ,1   257 429        5 ,1    265 580        3 ,2
+ COTI SATI ONS, I M P ÔTS E T TAXE S NE TS                                                       2 17 5 0 2    2 ,9      2 2 2 7 12    2 ,4    233 765        5 ,0    239 554        2 ,5
+  Co tisa tio ns so cia les br utes des a ctif s                                                  87 065       4 ,2       91 879       5 ,5    10 5 7 0 2    15 ,0    10 9 7 6 6     3 ,8
+    Cotisations sociales salariés                                                                  80 418       4,2        85 045       5,8       97 194      14,3      101 573       4,5
+    Cotisations sociales non salariés                                                               5 078       3,2         5 213       2,7        6 834      31,1        6 189      -9,4
+    Cotisations sociales des inactifs                                                                 966        1,1          971       0,6          987       1,6        1 016       2,9
+    Autres cotisations sociales (dont assurés volontaires)                                            603      12,7           650       7,7          687       5,7          988     43,9
+  Co tisa tio ns pr ises en cha r g e pa r l'E ta t                                                 2 13 6     3 ,8         2 118     -0 ,8       2 068      -2 ,3       1 970      -4 ,8
+  CSG, a utr es co ntr ibutio ns so cia les, im pô ts et ta xes                                  12 8 5 13     2 ,3      12 9 9 7 6     1,1    12 6 6 0 3    -2 ,6    12 8 4 4 3     1,5
+   CSG br ute                                                                                     55 866       3 ,5       57 285       2 ,5     57 442        0 ,3     59 859        4 ,2
+    CSG sur revenus d'activité                                                                     49 960      3,4          51 136     2,4       49 573        -3,1      51 664      4,2
+    CSG sur revenus de remplacement                                                                 5 363      4,0           5 572     3,9         7 267 30,4             7 577      4,3
+    Autres assiettes de CSG                                                                           542      7,5             577     6,5            602      4,2          618      2,7
+  Co ntr ibutio ns so cia les                                                                         378     16 ,6           393      3 ,9       1 759         ++          7 12        --
+     dont contributions des organismes complémentaires                                                                                             1 068
+  I m pô ts et ta xes                                                                             72 269      1,4         72 298       0 ,0     67 402       -6 ,8     67 872       0 ,7
+     Taxes sur les tabacs                                                                           13 100   -3,8           13 036     -0,5        11 816     -9,4      11 028      -6,7
+     TVA nette                                                                                     49 435      2,1         49 588       0,3      44 958       -9,3      45 910       2,1
+     Taxes médicaments                                                                                1 174   7,7            1 032 -12,2            1 057      2,5       1 096       3,6
+     Taxe de solidarité additionnelle                                                                2 680   14,6            2 790      4,1        2 897       3,8       3 009       3,9
+     Taxes alcools, boissons non alcoolisées                                                         1 505    -1,5           1 857    23,4          1 859       0,1       1 910      2,7
+     Taxe sur les salaires                                                                           4 108   -3,2            3 720     -9,5         4 501     21,0       4 583       1,8
+     Taxe sur les véhicules de société                                                                  186                     191     2,3           234 22,8             265      13,5
+     Autres taxes                                                                                        80    ++                85     5,9            79     -7,0           72     -9,4
+  M a jo r a tio ns et péna lités nettes                                                               14 0  7 ,7               9 0 -3 5 ,6            99     9 ,9          111    11,6
+  Cha r g es nettes liées a u no n r eco uvr em ent                                                  -3 5 2    ++          -1 3 5 2     ++          -7 0 7 -4 7 ,7       -7 3 5     3 ,9
+ TRANSFE RTS NE TS                                                                                 6 0 5 9 -12 ,5           5 692     -6 ,1       6 6 0 1 16 ,0         7 358      11,5
+
+
+
+                                                                                                                                                                                             4.3 • Les comptes de la CNAM - Maladie
+  Co m pensa tio ns et tr a nsf er ts d'équilibr a g e                                                 207   4 ,3                 1       --             1    0 ,0            1     0 ,0
+  Autr es tr a nsf er ts des r ég im es de ba se                                                   3 853    -0 ,5           4 320     12 ,1       4 673       8 ,2      5 469      17 ,0
+     Transfert AT pour sous-déclaration des accidents du travail                                     1 200    0,0            1 600    33,3          1 600      0,0       2 000     25,0
+     Prises en charge des IJ maternité, adoption et accueil enfant                                   2 037    -1,9           2 094      2,8         2 134       1,9      2 155         1
+     Sur compensation ACOSS                                                                              0                       0                      0                   273
+     Autres transferts (congé paternité, régime étudiants, contribution aux fonds ONDAM…)              616      3,2           626       1,5           939      ++         1 040     10,8
+     dont transfert au titre du congé de naissance                                                                                                   300                    400
+   Autr es tr a nsf er ts                                                                          2 0 0 0 -2 9 ,9          1 3 7 1 -3 1,4         1 928    4 0 ,6       1 889      -2 ,0
+     Transfert pour investissements des hôpitaux sur crédits versés par la CADES                    1 083     2,9            1 170     8,0          1 694    44,8          1 619     -4,4
+     Financement dans la cadre du PNRR                                                                545        --            174       --           206    18,6           242      17,5
+     Autres transferts                                                                                372      ++               28       --            28     0,0             28      0,0
+ AU TRE S P ROD U I TS NE TS                                                                      13 9 7 7    7 ,2        16 5 8 1 18 ,6         17 0 6 2     2 ,9      18 6 6 8     9 ,4
+     Dont remises conventionnelles et clause de sauvegarde                                         10 519                  12 797    21,7         13 903      8,6        15 513      11,6
+RE SU LTAT NE T                                                                                  -13 8 2 3               -15 8 8 0              -11 6 8 3              -13 7 5 7
+
+Source : DSS/SDEPF/6A
+
+
+
+
+                                                                                                    Les Comptes de la Sécurité Sociale - octobre 2026 • 171
+===== Page 210 du PDF =====
+                                     4.16 Les autres comptes maladie
+
+                                      Cette fiche vise à assurer une présentation exhaustive des dépenses de la branche maladie de la sécurité sociale,
+                                      au-delà de la présentation détaillée du compte de la CNAM, sur le champ de la protection universelle maladie
+                                      (PUMa). Elle est ainsi consacrée aux prestations dites « spécifiques », mais aborde également les dépenses
+                                      d’invalidité servies avant l’âge légal de départ en retraite des régimes vieillesse présentés dans les fiches
+                                      précédentes. Les dépenses spécifiques présentées ici font en partie l’objet d’un transfert d’équilibrage du régime
+                                      général dans le cadre de la PUMa. Aussi convient-il de ne pas cumuler les montants de charges nettes de la fiche
+                                      4.3 et de la présente fiche car elles comportent toutes les deux les dotations spécifiques d’équilibrage qui sont
+                                      consolidées en périmètre tous régimes.
+
+                                    Avant transfert d’équilibrage, le solde des autres régimes maladie sur le champ
+                                    spécifique se stabiliserait à -0,3 Md€ en 2026
+                                      En 2025, les charges ont ralenti (+0,4%). Les dépenses hors ONDAM ont été stables (-0,1%), bien que soutenues
+                                      par les prestations d’invalidité (+4,0%), lesquelles ont été revalorisées de +2,4% en moyenne annuelle. Les
+                                      recettes sont restées stables : les transferts nets ont été divisés par près de deux (de 7 M€ en 2024 à 4 M€ en
+                                      2025), et les autres produits nets ont augmenté d’autant. Au global, les dotations d’équilibrage versées par le
+                                      régime général ont faiblement augmenté en 2025 (+6 M€).
+                                      En 2026, les charges augmenteraient de nouveau (+1,7%) sous l’effet de la croissance des dépenses hors
+                                      ONDAM (+3,5%), portée par les indemnités journalières maternité (+11,0%) et par les autres prestations (+5,9%).
+                                      Les dépenses sous ONDAM seraient globalement stables (+0,1%), tandis que les charges de gestion courante
+                                      du régime des mines (CANSSM) continueraient à augmenter (+1,1%). En dehors des transferts d’équilibrage, les
+                                      produits reculeraient très légèrement (-0,4%), Sous le double effet de la croissance des dépenses et du recul
+                                      des recettes, les dotations d’équilibrage versées par le régime général augmenteraient nettement (+17 M€, soit
+                                      +5,2%).
+                                      En 2027, la croissance des charges diminuerait (+0,6%), sous l’effet d’un recul des dépenses sous ONDAM
+                                      (- 0,4%). Les dépenses hors ONDAM augmenteraient légèrement (+1,0%), sous l’effet des prestations d’invalidité
+                                      (+2,2%), et des indemnités journalières de maternité et de paternité (+2,8%), soutenues par un salaire moyen
+                                      dynamique (+2,8%). En dehors des transferts d’équilibrage, les produits rebondiraient (+0,4%) ; d’une part les
+                                      cotisations se replieraient (-2,3%), notamment celles des exploitants agricoles, d’autre part les charges liées au
+                                      non-recouvrement et les autres produits se sont améliorés. Les dotations d’équilibre versées par le régime
+                                      général augmenteraient ainsi de 1,4%, à 348 M€.
+
+
+                                       Encadré 1 ● Les prestations spécifiques d’invalidité des régimes spéciaux
+                                       Certains régimes vieillesse dits « spéciaux » (cf. fiche 4.1) versent des prestations d’invalidité à leurs assurés. Ces prestations
+                                       s’éloignent parfois des règles de droit commun en étant servies avant l’âge légal de départ à la retraite.
+                                       Les régimes concernés opèrent un découpage dans leurs dépenses d’invalidité afin d’isoler, d’une part, celles qui relèvent
+                                       du droit commun (c’est-à-dire les pensions d’invalidité versées après l’âge légal de départ en retraite) retracées dans les
+                                       fiches présentant les dépenses de retraite de ces régimes et, d’autre part, les dépenses d’invalidité dites « spécifiques » car
+                                       servies avant l’âge légal, qui sont présentées dans le tableau ci-dessous. Par analogie avec le régime général, ces dépenses
+4.16 • Les autres comptes maladie
+
+
+
+
+                                       sont classées dans la branche maladie.
+
+                                                                                            Charges nettes
+                                                                                                                                      Bénéficiaires
+                                                                                              Invalidité
+                                                                                  2024      2025        2026 (p) 2027 (p)   2024      2025      2026 (p) 2027 (p)
+                                                    CNRACL Maladie                    480         556        649      726   211 390   217 165    224 875   233 833
+                                                    Fonctionnaires Maladie            415         432        436      461   257 404   254 945    252 706   248 505
+                                                    CNIEG Maladie                      62          69         73       78     3 173     3 904      3 579     3 333
+                                                    FSPOEIE Maladie                    7            7         6         5   10 711  10 106   9 606   9 224
+                                                    TOTAL CHARGES NETTES             964        1 063     1 163     1 269 482 678 486 120 490 766 494 895
+                                                   Source : DSS/SDEPF/6A.
+
+
+
+
+                                      208 • Les Comptes de la Sécurité Sociale - octobre 2026
+===== Page 211 du PDF =====
+                                                                                                                                  4 • Les comptes des régimes de base et du FSV
+
+
+
+
+Tableau 1 ● Les charges et les produits spécifiques des régimes autres que le régime général (en M€)
+                                                                                                                                                 En millions d’euros
+                                                                                          2024             2025          %        2026 (p)        %         2027 (p)       %
+                 CHARGES NETTES                                                                 979             982       0,4          999         1,7         1 005        0,6
+                   PRESTATIONS SOCIALES NETTES                                                  623             625       0,2          637         2,0           640        0,4
+                     Prestations ONDAM nettes "maladie - maternité"                             266             268       0,6          268         0,1           267       -0,4
+                     Prestations hors ONDAM nettes "maladie - maternité"                        357             357       -0,1         369         3,5           373        1,0
+                   TRANSFERTS NETS                                                                   1               1   -11,0           2        37,7                2     1,3
+                   CHARGES DE GESTION COURANTE                                                  353             357       0,9          360         1,0           364        0,9
+                         Dont CANSSM                                                            316             319       1,2         323             1,1       326         1,0
+                   AUTRES CHARGES NETTES                                                            0               0        --          0         7,4                0     4,1
+                 PRODUITS NETS (avant transferts d'équilibrage)                                 656             657       0,2          655        -0,4           658        0,4
+                   COTISATIONS, IMPÔTS ET TAXES NETS                                            359             359       -0,1         359        -0,1           356       -0,6
+                     Cotisations sociales brutes                                                283             284       0,2          286         0,9           280       -2,3
+                     Cotisations prises en charge par l'Etat                                         1               1     4,1              1      0,0                1     0,0
+                     CSG brute                                                                      33              33       0          33         1,8             34       2,3
+                     Charges nettes liées au non recouvrement                                       -3              -4       40         -5        18,3             -1          --
+                     Majorations et pénalités                                                        1               1   12,8               1      0,0                1     0,0
+                     Contribution d'équilibre de l'employeur (SNCF et RATP)                         44              44    0,4           42        -5,9             42      -0,3
+                   TRANSFERTS NETS                                                                  7               4    -35,1           5        19,0                5     0,3
+                     Transferts des régimes de base                                                 7               4    -35,1           5        19,0                5     0,3
+                   AUTRES PRODUITS NETS                                                         291             294        1,2         291        -1,0           296        1,7
+                 RESULTAT NET (avant transferts d'équilibrage)                              -322                -325                  -344                      -348
+                      Transferts d'équilibrage                                                  320             326        1,9         343         5,2           348        1,4
+                         CNMSS                                                                      9               9     -6,9          10         9,8             10       0,1
+                         Régime des exploitants agricoles                                           -4              12       --          8       -27,0             14          ++
+                         CAVIMAC                                                                     1              2    14,1            2            1,1             2     1,8
+                         ENIM                                                                       11              15   34,4           15        -3,7             15       0,0
+                         CPRP SNCF                                                              128             128        0,1         132         3,1           132        0,1
+                         CANSSM                                                                     96              87    -8,8          98        12,4             95      -2,9
+                         CRPCEN                                                                     79              74    -6,2          79         6,6             81       2,3
+                 RESULTAT NET (après transferts d'équilibrage)                                      -2               1                   -1                           0
+
+                    Source : DSS/SDEPF/6A.
+
+  Graphique 1 ● Répartition des charges                                                    Graphique 2 ● Répartition des charges
+  spécifiques par catégorie en 2026                                                        spécifiques par régime en 2026
+
+
+
+
+                        Source : DSS/SDEPF/6A.                                                                                      Source : DSS/SDEPF/6A.
+
+                                                                                                                                                                                             4.16 • Les autres comptes maladie
+ Tableau 2 ● Charges PUMa et spécifiques des régimes d’assurance maladie autres que le régime
+ général                                                           En millions d’euros
+                                                                                                     Charges nettes
+                                                               PUMA                                       Spécifique                                               Total
+                                             2024        2025        2026 (p) 2027 (p)   2024            2025       2026 (p) 2027 (p)           2024        2025       2026 (p) 2027 (p)
+        Régime des exploitants agricoles         6 116    5 792        5 850    5 926      192             194           194         194        6 308        5 986         6 044    6 120
+        Régime des salariés agricoles            5 896    6 697        6 929     7 140          0               0            0          0       5 896        6 697         6 929    7 140
+        CPRP SNCF                                1 564    1 670         1 664    1 650     188             192           196         198        1 752         1 862        1 860    1 848
+        CANSSM                                     647         647       641      641      414             410           416         417        1 061         1 057        1 057    1 058
+        CNMSS                                    1 782    1 877         1 941    1 995          9               9         10           10       1 792         1 886        1 951    2 004
+        CRPCEN                                     348         379       365      375      101              97           103         105         449           476          468       481
+        ENIM                                       373         376       378      379       20              21            20           20        393           397          398       399
+        RATP                                       336         362       365      366       15              14            14           14        351           376          379       380
+        CAVIMAC                                    138         137       137      137           1               2            2          2        139           139          139       138
+        Assemblée nationale                         0           0          0        0       28              29            29           29         28             29            29      29
+        Sénat                                       0           0          0        0       14              16            16           16         14             16            16      16
+          TOTAL CHARGES NETTES                  17 200   17 937        18 271   18 609     983             982           999        1 005 18 183            18 920        19 270    19 614
+
+                           Source : DSS/SDEPF/6A.
+
+
+
+
+                                                                                                            Les Comptes de la Sécurité Sociale - octobre 2026 • 209
+===== Page 226 du PDF =====
+                                       5.3 Les mécanismes d’équilibrage
+
+                                        À l’exception du régime général, la plupart des régimes sont équilibrés par des dispositifs reposant sur des
+                                        sources de financement extérieures ou par des contributions d’équilibre acquittées par les employeurs des
+                                        actifs de ces régimes. L’équilibrage de ces régimes repose sur une palette variée de mécanismes : intégration
+                                        financière totale ou partielle au régime général, transferts divers provenant d’autres régimes, subventions
+                                        d’équilibre de l’État, etc.
+                                        La mise en place de la protection universelle maladie (PUMa), instaurée par la LFSS pour 2016, a conduit à
+                                        comptabiliser dans les comptes de la CNAM l’essentiel des charges et des produits de droit commun des autres
+                                        régimes maladie, à l’exception des prestations spécifiques (cf. encadré 1 et fiche 4.16).
+                                        Les mécanismes d’équilibrage varient selon les régimes ; ils peuvent aussi être différents au sein d’un même
+                                        régime selon le risque couvert. Ainsi, au sein du régime spécial de la RATP, la branche accidents du travail est
+                                        équilibrée depuis 2016 par une contribution de l’entreprise, la branche vieillesse a bénéficié jusqu’en 2024
+                                        d’une subvention d’équilibre de l’État et depuis lors de la CNAV (cf. tableau 1 et fiche 4.1), tandis que la branche
+                                        maladie est intégrée financièrement au compte de la PUMa (hors prestations spécifiques du régime).
+                                        La fermeture de cinq régimes spéciaux qui a été actée par la LFRSS pour 2023 (RATP, CNIEG, CRPCEN, Banque
+                                        de France, CESE) a été complétée, en LFSS pour 2024, par un schéma de financement de l’ensemble des
+                                        régimes spéciaux fermés, confiant à la CNAV le rôle d’équilibrer les quatre régimes déficitaires non dotés de
+                                        réserves (SNCF, RATP, Mines, ex-SEITA) en lieu et place du budget de l’État. En conséquence, les subventions
+                                        d’équilibre versées par l’État à ces régimes sont supprimées et remplacées en 2025 par des transferts
+                                        d’équilibrage versés par la CNAV. Cette évolution affecte sensiblement la structure des charges de la CNAV
+                                        (5,6 Md€ de transfert d’équilibrage en plus et 0,3 Md€ de compensation généralisée vieillesse en moins, soit un
+                                        effet global de +5,3 Md€ sur les charges). La CNAV a reçu en contrepartie une dotation budgétaire de l’État de
+                                        5,0 Md€ pour couvrir ces nouvelles dépenses. L’opération a été calibrée pour être neutre pour la CNAV, le gain
+                                        total en recettes atteignant 5,3 Md€, après prise en compte de l’incidence des nouvelles affiliations de salariés
+                                        de la SNCF et de la RATP au régime général et, via un transfert, à l’Agirc-Arrco, ce dernier transférant à la CNAV
+                                        le surcroît de cotisations dont il bénéficie du fait de ces nouvelles affiliations (cf. fiche 4.5).
+
+
+
+                                      Les mécanismes d’équilibrage ont sensiblement évolué ces dernières années
+                                        Plusieurs régimes sont intégrés financièrement au régime général, qui assure leur équilibre s’ils ont un besoin
+                                        de financement, ou reçoit comme produit leur capacité de financement. Les branches vieillesse de la MSA
+                                        salariés, de la CAVIMAC et, depuis 2025, les branches vieillesse des quatre régimes spéciaux fermés non dotés
+                                        de réserves (cf. supra) sont intégrées financièrement au compte de la CNAV, tout comme l’était celle du RSI
+                                        jusqu’en 2017 compris. À compter de 2016, une harmonisation des mécanismes d’équilibrage des régimes
+                                        maladie est réalisée dans le cadre de la PUMa (cf. encadré 1).
+                                        Par ailleurs, le régime général, par des mécanismes particuliers de compensation, équilibre pratiquement les
+                                        branches AT du régime agricole des salariés et de celui des mines. Pour le régime agricole, ce transfert vient en
+                                        complément des cotisations patronales dont le taux moyen est ajusté ex ante pour assurer l’équilibre de la
+5.3 • Les mécanismes d’ équilibrage
+
+
+
+
+                                        branche. Enfin, depuis 2018, la branche AT des marins est intégralement équilibrée par la CNAM AT-MP.
+                                        La plupart des régimes spéciaux (fonctionnaires d’État civils et militaires, Banque de France, branches maladie
+                                        et AT-MP de la RATP et branche AT de la SNCF) équilibrent leurs comptes par des contributions à la charge de
+                                        l’employeur principal (représentant la contribution directe de l’employeur au financement du régime).
+                                        Enfin, certains régimes spéciaux de retraite, tels que le FSPOEIE et l’ENIM, continuent de bénéficier d’une
+                                        subvention versée par l’État, qui équilibre leurs comptes. Cette subvention est votée par le Parlement dans le
+                                        cadre de la loi de finances initiale sur des bases prévisionnelles, ainsi qu’éventuellement une régularisation au
+                                        titre de l’exercice précédent. Comme il a été indiqué, les quatre régimes spéciaux fermés non dotés de réserve,
+                                        désormais équilibrés par la CNAV, ne reçoivent plus de subvention de l’État depuis 2025.
+                                        En dehors du régime général, les régimes de base qui ne bénéficient d’aucun mécanisme d’équilibrage sont
+                                        notamment la CNRACL, la CNAVPL, la CNBF et la branche vieillesse du régime agricole des exploitants. Certains
+                                        régimes ne bénéficient d’un mécanisme d’équilibrage que pour une partie seulement des risques qu’ils
+                                        couvrent, tels que le régime des exploitants agricoles, dont les branches AT et vieillesse ne bénéficient pas de
+                                        mécanismes d’équilibrage, la CRPCEN qui n’en bénéficie pas pour sa branche retraite ou encore la CNIEG pour
+                                        le financement de certains droits de retraite (cf. tableau 1 et fiche 4.13).
+
+
+
+
+                                        224 • Les Comptes de la Sécurité Sociale - octobre 2026
+===== Page 227 du PDF =====
+                                                                                                                                     5 • Eléments complémentaires
+
+
+
+
+ Encadré 1 ● Le cas particulier des branches famille et maladie (PUMa)
+ Contrairement aux autres branches de la protection sociale qui sont éclatées entre de multiples régimes, les comptes de la branche famille
+ sont consolidés dans les comptes de la CNAF, bien que cette dernière partage la gestion de la branche avec d’autres régimes que le régime
+ général. Depuis 2014, la branche famille de la MSA est totalement intégrée dans les comptes de la CNAF. Les charges de prestations
+ extralégales et de gestion administrative, ainsi que les cotisations qui les financent, qui apparaissaient encore dans les comptes de la branche
+ famille de la MSA en 2013, ont été intégrées au compte de la CNAF.
+
+ La LFSS pour 2016 a profondément modifié la présentation des comptes de la branche maladie du régime général : elle est ainsi devenue
+ une branche quasi-universelle sur le modèle de la branche famille. Elle retrace désormais les prestations de droit commun des autres régimes
+ maladie (hors part spécifique) ainsi que leurs produits de cotisations, de CSG et d’impôts et taxes qui assurent le financement de ces
+ dépenses. Par ailleurs, le mécanisme de compensation bilatérale a été supprimé. Au total, la PUMa a donc profondément modifié les
+ mécanismes d’équilibrage des régimes d’assurance maladie. Les flux financiers entre la CNAM et les autres régimes maladie – et notamment
+ les mécanismes d’équilibrage – ont fortement diminué. Ces mécanismes d’équilibrage ne concernent plus désormais que le financement des
+ prestations spécifiques des régimes, à l’exception de la RATP (cf. fiche 4.16).
+
+ Dans le cadre de ce rapport, les comptes de la CNAM sont présentés sur le champ élargi de la PUMA.
+
+
+
+ Tableau 1 ● L’équilibrage financier des régimes par branche en 2026
+                                            Branche Maladie/PUMa (1)                                 Branche AT                           Branche Vieillesse
+Régimes agricoles
+Salariés agricoles                        Intrégration financière PUMa (4)                       Transfert CNAM-AT                  Intégration financière à la CNAV
+Exploitants agricoles                  Intrégration financière PUMa (4) hors IJ
+                                                                                        Contribution des exploitants agricoles
+FCATA
+                                                                                           et assureurs privé+mutuelles
+Régimes spéciaux
+Caisse des militaires                       Intrégration financière PUMa
+                                 Contribution d'équilibre à la charge de l'employeur    Contribution d'équilibre à la charge de   Contribution d'équilibre à la charge de
+Fonctionnaires
+                                                       principal                                 l'employeur principal                     l'employeur principal
+FSPOEIE                                                                                    Subvention d'équilibre de l'État        Subvention d'équilibre de l'État (2)
+CNRACL                                    Contribution employeur ajustable
+FATIACL
+Mines                                     Intrégration financière PUMa (4)                       Transfert CNAM-AT                Intégration financière à la CNAV (2)
+CNIEG                                     Contribution employeur ajustable                Contribution employeur ajustable          Contribution employeur ajustable
+                                                                                        Contribution d'équilibre à la charge de
+SNCF                                      Intrégration financière PUMa (4)                                                          Intégration financière à la CNAV
+                                                                                                 l'employeur principal
+                                                                                        Contribution d'équilibre à la charge de
+RATP                                      Intrégration financière PUMa (4)                                                          Intégration financière à la CNAV
+                                                                                                 l'employeur principal
+Marins                                    Intrégration financière PUMa (4)                      Intégration financière               Subvention d'équilibre de l'État
+CRPCEN                                    Intrégration financière PUMa (4)
+                                                                                                                                  Contribution d'équilibre à la charge de
+Banque de France (2)
+                                                                                                                                           l'employeur principal
+                                                                                                                                   Integrée aux comptes de la CNAV à
+FSAVCF (ex-CAMR)
+                                                                                                                                              compter de 2013
+EX-SEITA                                                                                                                             Intégration financière à la CNAV
+Autres régimes spéciaux                   Intrégration financière PUMa (4)                  Subvention d'équilibre de l'État         Subvention d'équilibre de l'État
+Régimes des non salariés non agricoles
+Régimes des cultes                        Intrégration financière PUMa (4)                                                          Intégration financière à la CNAV
+CNAVPL
+CNBF
+Autres régimes de base
+SASPA (3)                                                                                                                                    Transfert FSV
+                                                                                                                                                                            5.3 • Les mécanismes d’ équilibrage
+Source : Direction de la Sécurité sociale (SDEPF/6A).
+Les zones bleues indiquent que le risque n’est pas couvert par le régime ; les cases blanches indiquent qu’aucun mécanisme d’équilibrage n’est prévu. La branche
+famille ne figure pas dans ce tableau, ses comptes étant tous intégrés au régime général (voir encadré).
+(1) Plusieurs régimes ont une branche maladie qui ne comporte que des prestations d'invalidité. Pour le risque maladie, les bénéficiaires de ces régimes sont rattachés
+à la CNAM. Ainsi, depuis le 1er janvier 2008, les agents titulaires actifs et retraités de la Banque de France sont affiliés au régime général.
+(2) Ces transferts ne sont pas des dispositifs d’équilibrage au sens strict. Leurs montants reposent en effet sur des méthodes de calcul qui ne garantissent pas que
+l’équilibre des comptes soit rigoureusement atteint, même si le solde est proche de zéro.
+(3) Les transferts du FSV pour le SASPA fonctionnent sous forme d’acomptes prévisionnels et de régularisations relatives à l’exercice N mais comptabilisées en N+1.
+(4) L'article 59 de la loi de financement de la Sécurité sociale pour 2016 institue la protection universelle maladie (PUMa). Ainsi à partir de 2016, la branche maladie
+de ces régimes est intégrée dans le compte de la CNAM. Les transferts d'équilibrage entre la CNAM et ces régimes ne concernent plus désormais que le financement
+des prestations spécifiques de ces derniers, à l’exception de la RATP.
+
+
+
+
+                                                                                                   Les Comptes de la Sécurité Sociale - octobre 2026 • 225
+

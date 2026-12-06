@@ -29,6 +29,7 @@ import { etatEtape } from '../parcours.js';
 import { libelleFiltres, filtresActifs } from '../vue.js';
 import { PRORATA } from '../filtres.js';
 import { estPerimetre } from '../perspective.js';
+import { estOrganisme, idsOrganismes } from '../organismes.js';
 import { limitesComparaison } from '../comparaison.js';
 
 const DETAIL_VIDE = { fin: false, off: false, dest: false };
@@ -82,7 +83,7 @@ export class App extends Component {
   etatDeLAdresse() {
     const M = this.props.modele;
     if (typeof location === 'undefined') return etatParDefaut(M);
-    const e = lireEtat(location.search, M, this.idsParcours());
+    const e = lireEtat(location.search, M, this.idsParcours(), idsOrganismes(this.props.donnees));
     // parcours : l'état de l'étape affichée est toujours appliqué, y compris
     // à l'ouverture d'un lien qui ne porte que « parcours » (et « etape »)
     if (e.parcours) {
@@ -480,7 +481,7 @@ export class App extends Component {
     // Entité choisie (vue d'entité) et filtres actifs
     const vue = this.vue;
     const nEntite = S.entite && vue && (vue.graphe.nodes[S.entite] || vue.base.nodes[S.entite]);
-    const fiche = S.panneau === 'fiche' && (nEntite || estPerimetre(S.entite)) ? contenuFiche(this, S.entite) : null;
+    const fiche = S.panneau === 'fiche' && (nEntite || estPerimetre(S.entite) || estOrganisme(S.entite)) ? contenuFiche(this, S.entite) : null;
     const filtres = vue ? filtresActifs(M, S) : null;
     const libFiltre = vue && vue.filtre ? libelleFiltres(M, filtres, nEntite ? nEntite.label : S.entite) : '';
     // montants obtenus au prorata (une partie seulement d'un flux d'origine)

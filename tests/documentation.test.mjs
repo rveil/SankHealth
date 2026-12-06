@@ -11,6 +11,7 @@ import { RACINE, lireJson, lireTexte, chargerTout } from './aides.mjs';
 import { SAUT, demarrer, ouvrir, debordement } from './navigateur.mjs';
 import { listerEnregistrements } from '../src/donnees.js';
 import { lireEtat, ecrireEtat } from '../src/etat.js';
+import { idsOrganismes } from '../src/organismes.js';
 import { fmt } from '../src/format.js';
 import { STATUTS } from '../src/statut.js';
 import { assemblerSourcesMethodes, valeursDocumentation, fourchettesAffichables, decrireChemin, FICHIERS_CHIFFRES, DESCRIPTEURS } from '../src/sources-methodes.js';
@@ -190,7 +191,7 @@ test('guide : chaque lien « Essayer » ouvre un état valide de l’application
     const q = href.split('?')[1];
     const attendu = [...new URLSearchParams(q)].map(([k, v]) => `${k}=${v}`).sort();
     // relu puis réécrit : aucun paramètre ignoré ni modifié
-    const reecrit = [...new URLSearchParams(ecrireEtat(lireEtat(q, modele, parcours), modele))].map(([k, v]) => `${k}=${v}`).sort();
+    const reecrit = [...new URLSearchParams(ecrireEtat(lireEtat(q, modele, parcours, idsOrganismes(donnees)), modele))].map(([k, v]) => `${k}=${v}`).sort();
     assert.deepEqual(reecrit, attendu, `lien « Essayer » invalide ou égal à la vue par défaut : ${href}`);
     vus.add(href);
   }

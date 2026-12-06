@@ -153,7 +153,7 @@
     "points": [
       {
         "titre": "Chiffres officiels et estimations",
-        "texte": "Sont repris des publications, pour chaque année : la CSBM, la DCSi et leur financement par poste et par financeur (DREES, comptes de la santé, édition 2026), l'ONDAM réalisé et ses sous-objectifs (Commission des comptes de la sécurité sociale). Restent estimés : la répartition du secteur hospitalier public entre AP-HP, autres CHU, CH, autres établissements publics et ESPIC, et la répartition à l'intérieur des sous-objectifs de l'ONDAM. La répartition des recettes des offreurs (aval) est calculée à partir de comptes publiés, en partie complétés d'hypothèses."
+        "texte": "Sont repris des publications, pour chaque année : la CSBM, la DCSi et leur financement par poste et par financeur (DREES, comptes de la santé, édition 2026), l'ONDAM réalisé et ses sous-objectifs (Commission des comptes de la sécurité sociale). Restent estimés : la répartition du secteur hospitalier public entre AP-HP, autres CHU, CH, autres établissements publics et ESPIC (parts des produits d'assurance maladie des notes de l'ATIH 2022, appliquées à toutes les années ; partage à l'intérieur des CHU et des centres hospitaliers non publié), et la répartition à l'intérieur des sous-objectifs de l'ONDAM. La répartition des recettes des offreurs (aval) est calculée à partir de comptes publiés, en partie complétés d'hypothèses."
       },
       {
         "titre": "Années et révisions",
@@ -182,6 +182,10 @@
       {
         "titre": "Mise en perspective",
         "texte": "Les ratios des fiches sont calculés : euros par habitant (population au 1er janvier, INSEE, provisoire pour 2024 et 2025), part du PIB pour les agrégats (INSEE, comptes nationaux, 2025 provisoire), euros par professionnel (DREES, RPPS, praticiens ayant une activité libérale, exclusive ou mixte). Un montant par professionnel est une dépense rapportée à un effectif, et non un revenu : il couvre aussi les charges, les prélèvements et les achats. Faute d'effectif publié au 1er janvier, aucun ratio n'est donné pour les infirmiers ni pour les pharmacies. La décomposition par financeur d'un intermédiaire ou d'une destination est calculée au prorata."
+      },
+      {
+        "titre": "Lecture par organisme",
+        "texte": "Les montants par organisme (régimes, caisses, familles d'organismes complémentaires, catégories d'établissements) sont donnés dans le champ de leur source, qui diffère de la CSBM : branche maladie de la Commission des comptes de la sécurité sociale, comptes des organismes complémentaires de la DREES, produits d'assurance maladie des établissements (ATIH), crédits de l'AME. Pour les rapporter à un nœud, on applique une part (clé de répartition) : le montant rapporté est une estimation, et l'écart entre le total de la source et le montant du nœud est affiché sous le tableau, sans être réparti. Le reste du régime général est obtenu par soustraction : il contient aussi les transferts aux fonds de l'ONDAM et les frais de gestion de la Cnam ; la lecture du champ de la protection universelle maladie reste à valider par l'auteur. Ne sont pas publiés ou pas consultés : l'AP-HP isolée des autres CHU, les produits des établissements après 2022, les comptes des organismes complémentaires en 2025, la complémentaire santé solidaire par famille, la discipline (MCO, psychiatrie, SMR, HAD) et l'AME facturée (seuls les crédits exécutés sont repris)."
       },
       {
         "titre": "Comparaison d’années",

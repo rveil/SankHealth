@@ -2,6 +2,16 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.7.0 — 6 décembre 2026
+
+Lot 5, organismes.
+
+- **Lecture par organisme** : fiches des nœuds (Sécurité sociale, organismes complémentaires, offreurs hospitaliers) avec une rubrique « Par organisme » (montant dans le champ de la source, part, montant rapporté, statut, sources) ; fiche d'organisme adressable (`entite=org.<identifiant>`) ; rubrique « Organismes » de l'index « Explorer » et synonymes de recherche (CPAM, MSA, mutuelle, prévoyance, CLCC, AP-HP, CHU, AME…).
+- **Écart de champ** : l'écart entre le total de la source et le montant du nœud est affiché sous chaque décomposition, jamais réparti ; un organisme sans montant porte la mention « non publié à cette maille » ou « source non consultée ».
+- **Données** (`data/organismes.json`, produit par `outils/importer-organismes.mjs`) : charges de la branche maladie par régime et reste du régime général (CCSS, 2021 à 2025), caisses (assurance maladie et réseau des CPAM, mutualité sociale agricole, CNSA, AME), familles d'organismes complémentaires (DREES, comptes de la santé et comptes détaillés), produits d'assurance maladie par catégorie d'établissements (ATIH, 2020 à 2022).
+- **Poids des hôpitaux publics** : les montants du prototype d'origine sont remplacés par les parts des produits d'assurance maladie de l'ATIH (2022) ; le partage à l'intérieur des CHU et des centres hospitaliers reste estimé. Les totaux par poste et par financeur ne changent pas.
+- **Documentation** : section « Lecture par organisme » du guide, entrée du panneau « Limites ».
+
 ## 0.6.0 — 6 décembre 2026
 
 Lot 6, documentation.

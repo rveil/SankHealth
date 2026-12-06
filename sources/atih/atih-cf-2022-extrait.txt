@@ -1,0 +1,94 @@
+===== Page 27 du PDF =====
+                                                                Compte financier (CF)
+
+
+
+
+             • Annexe 1 : Méthodologie
+Les données des Comptes Financiers (CF) sont collectées sur la plateforme ANCRE.
+
+Les Comptes financiers 2022 ont été mis en ligne le 15 mai 2023 et arrêtés au 21 décembre 2023 pour
+les établissements de santé publics et privés à but non lucratif
+
+Les données restituées dans ce document sont basées sur l’ensemble des fichiers déposés par les
+établissements.
+
+Sans refus explicite des ARS, les données sont considérées comme validées.
+
+
+
+Les périmètres d’établissement diffèrent selon le nombre d’exercice considéré :
+
+Pour le champ complet 2022 : Base d’analyse constituée de 1 221 établissements
+
+    •     Soit 99,3% des établissements attendus
+
+    •     Soit 98,9% de la masse financière des établissements attendus
+
+
+
+Pour le champ constant 2020 - 2022 : Base d’analyse constituée de 1 065 établissements
+
+    •     Soit 86,6% des établissements attendus
+
+    •     Soit 92,4% de la masse financière des établissements attendus
+
+Champ complet
+                                             Nombre           Nombre             Nombre
+                         Catégorie      d'établissements d'établissements   d'établissements     Ratio nb analysés                                Part dans les produits
+                      d'établissement     enquêtés CF     répondants CF          analysés          dans l'étude /       Produits Assurance              Assurance
+                                              2022             2022       dans l'étude CF 2022       concernés       Maladie (*) des ES étudiés     Maladie (*) totaux
+                                                                                                                 Champ Complet
+            Publics                                 789              758                  751                 99%                       70 403                       99%
+            dont CHU                                32                31                   31                100%                       29 567                     100%
+            dont CH<20M                            383               364                  358                 98%                        2 771                      96%
+            dont 20M<CH<70M                        220               212                  212                100%                       11 566                       97%
+            dont
+            70M<CH<150M                            119               116                  115                 99%                       17 402                      99%
+            dont CH>150M                            35                35                   35                100%                        9 098                     100%
+            EBNL                                   493               472                  470                100%                       11 921                      99%
+            dont EBNL hors
+            CLCC                                   475               454                  452                100%                        9 233                       99%
+            dont CLCC                                18               18                   18                100%                        2 688                     100%
+            TOTAL*                                 1282             1230                 1221                 99%                       82 325                      99%
+
+
+
+
+        Situation financière des établissements de santé publics et privés à but non lucratif à fin 2022
+
+                                                                           27
+===== Page 28 du PDF =====
+                                                        Compte financier (CF)
+
+
+Champ constant
+
+                                 Nombre
+                            d'établissements
+             Catégorie
+                                analysés       Ratio nb analysés   Produits Assurance    Part dans les produits
+          d'établissement
+                            dans l'étude CF      dans l'étude /     Maladie (*) des ES         Assurance
+                                  2022             concernés             étudiés           Maladie (*) totaux
+                                                                Champ Constant
+         Publics                        663                  87%               66 401                        93%
+         dont CHU                        31                 100%               29 567                       100%
+         dont CH<20M                    306                  84%                2 408                        83%
+         dont 20M<CH<70M                192                  91%               10 439                        87%
+         dont
+         70M<CH<150M                    101                  87%               15 339                        87%
+         dont CH>150M                    33                  94%                 8 647                       95%
+         EBNL                           402                  85%                10 504                       87%
+         dont EBNL hors
+         CLCC                           385                  85%                 8 088                       86%
+         dont CLCC                       17                  94%                 2 416                       90%
+         TOTAL*                        1065                  87%                76 905                       92%
+
+
+
+
+     Situation financière des établissements de santé publics et privés à but non lucratif à fin 2022
+
+                                                               28
+

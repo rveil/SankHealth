@@ -288,6 +288,69 @@
       "date_consultation": "2026-12-06",
       "note": "Tableau 1 : salaires mensuels nets moyens en EQTP par catégorie socioprofessionnelle et secteur (public, privé non lucratif, privé lucratif), 2023."
     },
+    "atih_cf_2020": {
+      "libelle": "ATIH — Situation financière des établissements de santé publics et privés à but non lucratif à fin 2020",
+      "organisme": "ATIH (Agence technique de l’information sur l’hospitalisation)",
+      "titre": "Situation financière des établissements de santé publics et privés à but non lucratif à fin 2020 — analyse des comptes financiers",
+      "edition": "Comptes financiers 2020 (données arrêtées en 2021)",
+      "url": "https://www.atih.sante.fr/sites/default/files/content/documents/analyse_cf_2020.pdf",
+      "date_consultation": "2026-12-06",
+      "note": "Produits versés par l’assurance maladie (titre 1, y compris forfaits et dotations) par catégorie d’établissement : tableau « Champ complet » de l’annexe 1, p. 17 du PDF. Extrait conservé dans sources/atih/ (voir LISEZMOI)."
+    },
+    "atih_cf_2021": {
+      "libelle": "ATIH — Situation financière des établissements de santé publics et privés à but non lucratif à fin 2021",
+      "organisme": "ATIH (Agence technique de l’information sur l’hospitalisation)",
+      "titre": "Situation financière des établissements de santé publics et privés à but non lucratif à fin 2021 — analyse des comptes financiers",
+      "edition": "Comptes financiers 2021 (comptes mis en ligne le 20 mai 2022, arrêtés au 7 novembre 2022)",
+      "url": "https://www.atih.sante.fr/sites/default/files/content/documents/analyse_cf_2021.pdf",
+      "date_consultation": "2026-12-06",
+      "note": "Produits versés par l’assurance maladie (titre 1, y compris forfaits et dotations) par catégorie d’établissement : tableau « Champ complet » de l’annexe 1, p. 21 du PDF. Extrait conservé dans sources/atih/ (voir LISEZMOI)."
+    },
+    "atih_cf_2022": {
+      "libelle": "ATIH — Situation financière des établissements de santé publics et privés à but non lucratif à fin 2022",
+      "organisme": "ATIH (Agence technique de l’information sur l’hospitalisation)",
+      "titre": "Situation financière des établissements de santé publics et privés à but non lucratif à fin 2022 — analyse des comptes financiers",
+      "edition": "Comptes financiers 2022 (note d’analyse de l’exercice 2022)",
+      "url": "https://www.atih.sante.fr/sites/default/files/content/documents/analyse_cf_2022.pdf",
+      "date_consultation": "2026-12-06",
+      "note": "Produits versés par l’assurance maladie (titre 1, y compris forfaits et dotations) par catégorie d’établissement : tableau « Champ complet » de l’annexe 1, p. 27 du PDF. Extrait conservé dans sources/atih/ (voir LISEZMOI)."
+    },
+    "drees_oc_2025": {
+      "libelle": "DREES — Rapport 2025 sur la situation financière des organismes complémentaires assurant une couverture santé",
+      "organisme": "DREES",
+      "titre": "Rapport 2025 sur la situation financière des organismes complémentaires assurant une couverture santé",
+      "edition": null,
+      "url": "https://www.drees.solidarites-sante.gouv.fr/publications-communique-de-presse-documents-de-reference/rapports/251218-rapport-organismes-complementaires",
+      "date_consultation": null,
+      "note": "Non consulté : l’accès automatisé au site de la DREES est refusé depuis l’environnement de travail. Adresse relevée par une recherche. À consulter pour les frais de gestion, les contrats individuels et collectifs et la complémentaire santé solidaire par famille."
+    },
+    "aphp_cf_2023": {
+      "libelle": "AP-HP — Comptes financiers 2023",
+      "organisme": "Assistance publique – Hôpitaux de Paris",
+      "titre": "Comptes financiers 2023 de l’AP-HP",
+      "edition": null,
+      "url": "https://www.aphp.fr/sites/default/files/comptes_financiers_2023_0.pdf",
+      "date_consultation": null,
+      "note": "Non consulté : le site de l’AP-HP est inaccessible depuis l’environnement de travail. Adresse relevée par une recherche. À consulter pour isoler l’AP-HP de la catégorie « CHU » de l’ATIH."
+    },
+    "drees_oc_comptes": {
+      "libelle": "DREES — Organismes complémentaires santé, comptes détaillés (rapport 2025)",
+      "organisme": "DREES",
+      "titre": "Organismes complémentaires santé — Comptes détaillés (jeu « organismes_complementaires_comptes_detailles » de data.drees), issu du rapport 2025 sur la situation financière des organismes complémentaires assurant une couverture santé",
+      "edition": "Rapport 2025 (données 2011 à 2024), jeu mis à jour le 16 décembre 2025",
+      "url": "https://data.drees.solidarites-sante.gouv.fr/explore/dataset/organismes_complementaires_comptes_detailles/information/",
+      "date_consultation": "2026-12-06",
+      "note": "Produits, cotisations, prestations, frais de gestion et résultat technique par famille d’organismes (mutuelles, institutions de prévoyance, entreprises d’assurance) et par type de contrat (individuel, collectif), en M€. Extrait 2021-2024 conservé dans sources/drees-oc/ (voir LISEZMOI). Le rapport lui-même (page de la DREES) n’a pas pu être consulté : voir drees_oc_2025."
+    },
+    "ccomptes_neb_2025_sante": {
+      "libelle": "Cour des comptes — Mission « Santé », analyse de l’exécution budgétaire 2025",
+      "organisme": "Cour des comptes",
+      "titre": "Mission « Santé » du budget général de l’État — Note d’analyse de l’exécution budgétaire 2025",
+      "edition": "Exercice 2025 (note publiée en avril 2026)",
+      "url": "https://www.ccomptes.fr/sites/default/files/2026-04/NEB-2026-Sante.pdf",
+      "date_consultation": "2026-12-06",
+      "note": "Tableau n° 11, p. 37 du PDF : dépenses d’intervention du programme 183 « Protection maladie » (AME de droit commun, soins urgents, autres dispositifs), LFI et exécuté, 2021 à 2025. Extrait conservé dans sources/ccomptes/ (voir LISEZMOI)."
+    },
     "insee_bilan_demo_2025": {
       "libelle": "INSEE — Bilan démographique 2025, population au 1er janvier (tableau POP1)",
       "organisme": "INSEE",

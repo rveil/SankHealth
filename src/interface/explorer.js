@@ -6,7 +6,8 @@ import { Component } from 'preact';
 import { html } from './html.js';
 import { Fenetre } from './fenetre.js';
 import { fmt, pct } from '../format.js';
-import { indexDesEntites, rechercher, TYPES } from '../index-entites.js';
+import { indexDesEntites, rechercher, TYPES, SOUS_TYPES_ORGANISMES } from '../index-entites.js';
+import { md } from './organismes.js';
 import { dePerimetre } from './fiche.js';
 
 export class Explorer extends Component {
@@ -50,12 +51,13 @@ export class Explorer extends Component {
   ligne(e, { type = false } = {}) {
     const { app } = this.props, M = app.props.modele;
     const libType = type ? (TYPES.find(t => t.id === e.type) || {}).libelle : null;
-    const part = e.part != null ? `${pct(e.part, 1)} ${dePerimetre(M.PERIMETRES[e.perimetre].libelle)}` : M.PERIMETRES[e.perimetre].libelle;
+    const organisme = e.type === 'organismes';
+    const part = organisme ? e.champCourt : e.part != null ? `${pct(e.part, 1)} ${dePerimetre(M.PERIMETRES[e.perimetre].libelle)}` : M.PERIMETRES[e.perimetre].libelle;
     return html`<li key=${e.type + e.id} class=${'hf-explorer-ligne' + (e.niveau ? ' sous' : '')}>
       <button type="button" data-entite=${e.id} onClick=${() => this.ouvrir(e)}>
         <span class="nom">${e.libelle}${libType ? html`<span class="type"> · ${libType}</span>` : null}</span>
-        <span class="hf-num montant">${fmt(e.montant)}</span>
-        <span class="hf-num part">${part}</span>
+        <span class="hf-num montant">${e.montant != null ? (organisme ? md(e.montant) : fmt(e.montant)) : '—'}</span>
+        <span class=${organisme ? 'part champ' : 'hf-num part'}>${part}</span>
       </button>
     </li>`;
   }
@@ -75,9 +77,9 @@ export class Explorer extends Component {
           <button type="button" class="hf-fermer" onClick=${fermer} aria-label="Fermer l’explorateur">×</button>
         </div>
         <div class="hf-recherche">
-          <label for="hf-recherche-champ">Rechercher un financeur, une profession, un poste, une destination</label>
+          <label for="hf-recherche-champ">Rechercher un financeur, une profession, un poste, une destination, un organisme</label>
           <input id="hf-recherche-champ" type="search" data-focus-initial autocomplete="off" spellcheck="false"
-            placeholder="kiné, mutuelles, IJ, reste à charge, hôpital…" value=${q}
+            placeholder="kiné, mutuelles, CPAM, MSA, IJ, hôpital…" value=${q}
             aria-describedby="hf-recherche-etat" ref=${el => { this.champ = el; }}
             onInput=${ev => this.setState({ requete: ev.target.value })} onKeyDown=${this.onCle} />
           <div id="hf-recherche-etat" class="hf-invisible" aria-live="polite">${resultats ? `${resultats.length} résultat${resultats.length > 1 ? 's' : ''}` : ''}</div>
@@ -94,7 +96,10 @@ export class Explorer extends Component {
             return html`<section key=${t.id} class="hf-explorer-section" aria-labelledby=${'hf-ex-' + t.id}>
               <h3 id=${'hf-ex-' + t.id}>${t.libelle}</h3>
               ${t.id === 'professions' ? html`<p class="hf-perspective-note">Exercice libéral et centres de santé : les professionnels salariés des établissements figurent dans les salaires hospitaliers (destinations).</p>` : null}
-              <ul class="hf-explorer-liste">${lignes.map(e => this.ligne(e))}</ul>
+              ${t.id === 'organismes' ? html`<p class="hf-perspective-note">Chaque montant est dans le champ de sa source (nommé à droite), distinct de la CSBM : il n’est pas la part d’un nœud du diagramme. Un tiret signale un montant non publié pour l’année. Les parts et l’écart de champ sont dans les fiches.</p>` : null}
+              ${t.id === 'organismes'
+                ? SOUS_TYPES_ORGANISMES.map(st => html`<h4 key=${st.id}>${st.libelle}</h4><ul class="hf-explorer-liste">${lignes.filter(e => e.sousType === st.id).map(e => this.ligne(e))}</ul>`)
+                : html`<ul class="hf-explorer-liste">${lignes.map(e => this.ligne(e))}</ul>`}
             </section>`;
           })}
         <p class="hf-perspective-note">Montants de l’année ${S.year}, en milliards d’euros courants ; part du périmètre de rattachement (CSBM, sauf mention). Les destinations sont estimées (profils d’emploi des offreurs).</p>

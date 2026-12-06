@@ -1,0 +1,67 @@
+===== Page 17 du PDF =====
+                                                                Compte financier (CF)
+
+
+                                                       Annexe 1 : Méthodologie
+
+    Les données des Comptes Financiers (CF) sont collectées sur la plateforme ANCRE.
+    Les Comptes financiers 2020 ont été mis en ligne le 27 mai 2021 et arrêtés au 07 décembre 2021 pour
+    les établissements de santé publics et privés à but non lucratif
+
+    Les données restituées dans ce document sont basées sur l’ensemble des fichiers déposés par les
+    établissements.
+    Sans refus explicite par les ARS, les données sont considérées comme validées.
+    Les périmètres d’établissements diffèrent selon le nombre d’exercices considéré :
+          -          Situation 2020 : ensemble des établissements ayant répondu à l’enquête CF 2020 et dont les
+                     données étudiées sont exploitables, soit 1 100 établissements ;
+          -          Évolutions 2017-2020 : établissements ayant répondu aux enquêtes CF de 2017 à 2020 et dont
+                     les données étudiées sont exploitables, soit 785 établissements.
+
+      Champ Complet
+                                                                                                                                                                          Part dans
+                                         Nombre                       Nombre                   Nombre                     Ratio nb              Produits Assurance            les
+                                    d'établissements             d'établissements         d'établissements              répondants                  Maladie (*)            produits
+                                                                                             répondants                 dans l'étude            des répondants CF         Assurance
+                 Catégorie             enquêtés                    répondants               dans l'étude                      /                        2020               Maladie (*)
+              d'établissement          CF 2020                      CF 2020                   CF 2020                    concernés                 dans l'étude             totaux
+    Publics                                               823                   747                          718                  87,2%                        60 734.8         95,53%
+    dont CHU                                               32                    32                           32                 100,0%                        26 474.4        100,00%
+    dont CH<20M                                           397                   351                          340                  85,6%                         2 423.7         86,63%
+    dont 20M<CH<70M                                       224                   205                          203                  90,6%                         9 767.3         89,72%
+    dont
+    70M<CH<150M                                           117                   110                          109                  93,2%                        14 605.4           94,20%
+    dont CH>150M                                           35                    34                           33                  94,3%                         7 461.3           94,60%
+    EBNL                                                  526                   442                          382                  72,6%                         8 459.2           81,33%
+    dont EBNL hors
+    CLCC                                                  483                    420                          366                 75,8%                         6 714.3           82,36%
+    dont CLCC                                              18                     17                           16                 88,9%                         1 744.9           78,82%
+    TOTAL                                                1349                   1189                         1100                 81,5%                        69 194.0           93,54%
+
+
+
+
+      Champ constant
+                                                                                                                                      Produits
+                                                                                                                                    Assurance                   Part dans les
+                                                                                                        Ratio nb                  Maladie 2020 (*)                 produits
+                                                                           Nombre de                   répondants                 des répondants                 Assurance
+                                    Nombre d'établissements             répondants 2017               dans l'étude /              CF 2017 à 2020               Maladie 2020 (*)
+                 Catégorie                enquêtés
+              d'établissement             CF 2020                            à 2020                    concernés                       dans l'étude                  totaux
+    Publics                                                      823                   588                             71,44%                  55 206.8                        86,84%
+    dont CHU                                                      32                    30                             93,75%                  25 740.5                        97,22%
+    dont CH<20M                                                  397                   262                             65,99%                   1 887.2                        67,45%
+    dont 20M<CH<70M                                              224                   172                             76,78%                   8 262.1                        75,89%
+    dont 70M<CH<150M                                             117                    95                             81,19%                  12 933.9                        83,42%
+    dont CH>150M                                                  35                    28                             80,00%                   6 380.3                        80,89%
+    EBNL                                                         526                   197                             37,45%                   4 693.8                        45,13%
+    dont EBNL hors CLCC                                          483                   186                             38,50%                   3 503.6                        42,98%
+    dont CLCC                                                     18                    11                             61,11%                   1 190.2                        53,76%
+    TOTAL                                                       1349                   785                             58,19%                  59 900.6                        80,97%
+
+
+
+
+                                                                                                                                                                                        17
+Situation financière des établissements de santé publics et privés à but non lucratif à fin 2020
+

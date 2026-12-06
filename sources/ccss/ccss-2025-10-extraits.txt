@@ -1,0 +1,392 @@
+===== Page 23 du PDF =====
+           Synthèse
+
+
+
+
+            Tableau 10 ● Dépenses, recettes et solde de la branche maladie (2023-2026)
+                                                                                                                                                         En millions d’euros
+
+                                                                                               2023         %      2024         %     2025(p)      %        2026(p)      %
+
+              Charges nettes                                                                   243 967     0,7     253 015     3,7    262 298     3,7        274 341    4,6
+               Prestations sociales                                                            226 064     1,9     234 560     3,8    243 658     3,9       255 080     4,7
+                 Prestations entrant dans le champ de l'ONDAM                                   211 090    1,9     218 867     3,7     227 688    4,0        238 664    4,8
+                 Prestations hors ONDAM                                                         14 974     2,7      15 693     4,8      15 970    1,8          16 416   2,8
+               Transferts                                                                       10 441 -21,3        10 522     0,8      10 430    -0,9        10 793    3,5
+                 Transferts vers les régimes de base                                              1 729    3,5       1 786     3,3       1 853    3,7           1 951   5,3
+                 Fonds ONDAM                                                                     7 574     -30,1     7 555     -0,3      7 225    -4,4          7 301   1,1
+                 Transfert pour investissements des hôpitaux sur crédits versés par la CADES      1 053    42,8      1 083     2,9       1 254    15,8          1 441   14,9
+                 Autres transferts (dont CMU, Soins urgents)                                          86    ++            97   13,9         99    1,4             99    0,0
+               Charges de gestion courante                                                       7 149     -0,2      7 391     3,4      7 656     3,6          7 493    -2,1
+               Autres charges nettes                                                               313     ++         543      ++         554     2,2            975    ++
+              Produits nets                                                                    232 823     5,2     239 190     2,7    245 127     2,5       252 026     2,8
+               Cotisations, impôts et taxes nets                                               212 569     2,6     218 858     3,0    223 406     2,1       227 932     2,0
+                 Cotisations sociales brutes                                                    84 381     3,3      87 930     4,2      93 198    6,0         97 837    5,0
+                 Cotisations prises en charge par l'Etat                                         2 059     -11,3     2 137     3,8       2 072    -3,1         2 099    1,3
+                 CSG brute                                                                      54 028     4,1      55 898     3,5      57 124    2,2         56 003    -2,0
+                 Impôts, taxes et autres contributions sociales bruts                           72 043     1,2      73 106     1,5      71 907    -1,6        72 538    0,9
+                 Majorations et pénalités                                                           131     --         141     7,7         163    15,3           157    -3,6
+                 Charges nettes liées au non recouvrement                                           -72     --        -355     ++        -1 058   ++            -702 -33,6
+               Transferts nets                                                                   6 932     ++        6 064 -12,5        5 948     -1,9         6 264    5,3
+                 Transferts des régimes de base                                                  4 078      ++       4 062     -0,4      4 488    10,5         4 584    2,1
+                 Contribution PNRR                                                                1 719     ++         545      --         173     --            206    19,0
+                 Transfert pour investissements des hôpitaux sur crédits versés par la CADES      1 053    42,8      1 083     2,9       1 254    15,8          1 441   14,9
+                 Autres transferts                                                                    83   0,1         375     ++           33     --             33    0,4
+               Autres produits nets                                                             13 321 24,5         14 268     7,1      15 774    10,6        17 830    13,0
+              Résultat net                                                                      -11 144            -13 825             -17 171               -22 315
+
+              Source : DSS/SD6/6A
+
+
+                       Un déficit adjacent à celui de la branche maladie : celui des établissements publics de santé
+
+           Depuis 2021, le déficit des établissements publics de santé n’a cessé d’augmenter et de concerner un nombre
+           croissant d’établissements. En 2024, il atteindrait près de 3 Md€ sur le champ du budget principal et des
+           budgets annexes (résultat consolidé). Il est à souligner que les données définitives relatives à cette même année
+           ne sont toujours pas disponibles.
+           A titre principal, les établissements publics de santé sont financés par l’assurance maladie (tarification de
+           l’activité, dotations liées à certains objectifs, concours du fonds d’investissement régional).
+           Dans ses avis, le comité d’alerte de l’ONDAM appelle régulièrement l’attention sur le « point de fuite » majeur
+           pour le respect de l’ONDAM fixé par les lois de financement de la sécurité sociale que constitue le déficit
+           croissant des établissements publics de santé.
+Synthèse
+
+
+
+
+           Source : annexe 6 au PLFSS 2026
+
+
+
+
+           22 • Les Comptes de la Sécurité Sociale - octobre 2025
+===== Page 37 du PDF =====
+           Synthèse
+
+
+
+
+            Tableau 16 ● Charges nettes, produits nets et soldes des régimes de base, par branche (2021-2026,
+            en M€)
+                                                  2021       2022         2023      2024      2025 (p )   2026 (p )
+                               Malad ie
+                               Recettes          209 362     221 320      232 823   239 190    245 127     252 026
+                                                   -0,2%        5,7%        5,2%      2,7%       2,5%        2,8%
+                               Dépenses          235 416     242 329      243 967   253 015    262 298     274 341
+                                                   -2,0%        2,9%        0,7%      3,7%       3,7%        4,6%
+                               S old e           -26 054    -21 009       -11 144   -13 825    -17 171    -22 315
+                               A T/MP
+                               Recettes            15 147      16 166      16 774    16 930     16 926      16 637
+                                                   12,1%        6,7%        3,8%      0,9%       0,0%        -1,7%
+                               Dépenses           13 879      14 456       15 408    16 257     17 465      18 103
+                                                    1,6%        4,2%        6,6%      5,5%       7,4%        3,7%
+                               S old e             1 268       1 710       1 366       673       -539       -1 466
+                               V ie ille s s e
+                               Recettes          249 375     259 422      272 492   288 176    297 021     305 621
+                                                    3,4%        4,0%        5,0%      5,8%        3,1%       2,9%
+                               Dépenses          250 466     263 281      275 067   293 788    303 363     310 260
+                                                    1,8%        5,1%        4,5%      6,8%       3,3%        2,3%
+                               S old e            -1 091     -3 858       -2 575     -5 612    -6 342      -4 640
+                               F am ille
+                               Recettes           51 769      53 295       56 750    58 943     60 188      61 696
+                                                    7,5%        2,9%        6,5%      3,9%        2,1%       2,5%
+                               Dépenses           48 885      51 367       55 734    57 848     59 345      60 326
+                                                   -2,2%        5,1%        8,5%      3,8%       2,6%         1,7%
+                               S old e            2 884        1 928        1 016    1 095        843        1 371
+                               A utonom ie
+                               Recettes           32 822      35 408       37 005    41 207     41 740      41 744
+                                                                7,9%        4,5%      11,4%       1,3%       0,0%
+                               Dépenses           32 568      35 169       37 579    39 919     42 034      43 398
+                                                                8,0%        6,9%      6,2%       5,3%        3,2%
+                               S old e              254             240     -575     1 288       -294       -1 654
+
+                               ROB S S
+                               Recettes           544 161    570 950      598 569   626 386    642 288     658 706
+                                                    9,0%        4,9%        4,8%      4,6%       2,5%        2,6%
+                               Dépenses          566 900     591 940      610 480   642 767    665 791     687 409
+                                                    5,7%        4,4%        3,1%      5,3%       3,6%        3,2%
+                               S old e           -22 739    -20 990       -11 912   -16 381   -23 503     -28 704
+
+                               FSV
+                               Recettes            17 721     19 355       20 419    21 551     21 987           0
+                                                    6,3%        9,2%        5,5%      5,5%       2,0%
+                               Dépenses           19 259      18 027       19 281    20 457     21 493           0
+                                                    0,7%       -6,4%        7,0%      6,1%        5,1%
+                               S old e            -1 538       1 329        1 138    1 095        494            0
+
+                               ROB S S +F S V
+                               Recettes          543 007     572 618      600 047   627 808    643 099     658 658
+                                                    9,2%        5,5%        4,8%      4,6%       2,4%        2,4%
+                               Dépenses          567 285     592 279      610 821   643 094    666 108     687 361
+                                                    5,7%        4,4%        3,1%      5,3%       3,6%        3,2%
+                               S old e           -24 277    -19 662       -10 773   -15 286   -23 009     -28 704
+Synthèse
+
+
+
+
+                               Source : DSS/SDEPF/6A
+
+
+
+
+           36 • Les Comptes de la Sécurité Sociale - octobre 2025
+===== Page 160 du PDF =====
+                                                                                                                      4 • Les comptes des régimes de base et du FSV
+
+
+
+
+ Tableau 2 ● Charges et produits nets de la CNAM-Maladie
+                                                                                                                                                                    En millions d’euros
+                                                                                                    2023          %       2024          %       2025( p)       %        2026( p)      %
+
+CHARGE S NE TTE S                                                                                  242 405        0 ,7    251 361       3 ,7    260 538         3 ,7    272 481       4 ,6
+ P RE STATI ONS SOCI ALE S NE TTE S                                                                224 500        2 ,0    232 938       3 ,8    241 928         3 ,9    253 251       4 ,7
+   P r esta tio ns OND AM nettes "m a la die - m a ter nité"                                       2 10 8 3 4      1,9    2 18 6 0 1    3 ,7    227 421         4 ,0    238 399       4 ,8
+      P r esta tio ns lég a les "m a la die" nettes                                                205 909         1,9    2 13 7 0 2    3 ,8    222 381         4 ,1    2 3 3 13 5    4 ,8
+        Soins de ville                                                                              102 186        -1,5    106 685       4,4      110 914       4,0       116 880      5,4
+             Prestations en nature                                                                   91 232        -0,1     94 910       4,0      98 839        4,1       104 743      6,0
+             Indemnités journalières                                                                 10 955       -11,7      11 775      7,5       12 075       2,5         12 137     0,5
+        Etablissements                                                                              103 722        5,6     107 017       3,2      111 467        4,2      116 255      4,3
+   P r esta tio ns lég a les "m a ter nité" nettes                                                   4 17 4       0 ,8      3 949       -5 ,4      4 18 5       6 ,0       4 381      4 ,7
+   So ins des Fr a nça is à l'étr a ng er                                                               751      -5 ,0        950      2 6 ,5         856      -9 ,9          883     3 ,2
+   P r esta tio ns ho r s OND AM nettes "m a la die - m a ter nité"                                 13 6 6 6      2 ,9     14 3 3 8      4 ,9     14 5 0 7       1,2      14 8 5 2    2 ,4
+        IJ maternité                                                                                  3 216       -0,7       3 237       0,6        3 263        0,8        3 356      2,8
+        IJ paternité                                                                                    597        3,5         617       3,4           615      -0,3          634      3,0
+        Prestations invalidité                                                                        7 829        5,3       8 327       6,4        8 631        3,7        8 884      2,9
+        Soins des étrangers en France                                                                  1 051       4,3       1 084        3,1        1 108       2,2         1 108     0,0
+        Action sociale et actions de prévention                                                         500        -1,8        416     -16,8           431       3,4          448      4,1
+        Autres prestations nettes                                                                       473       -7,0         657      38,9          459      -30,1          423     -7,9
+ TRANSFE RTS NE TS                                                                                  10 7 9 3     -2 1,1    10 8 4 5     0 ,5      10 7 6 4     -0 ,7      11 13 2     3 ,4
+     Tr a nsf er ts d'équilibr a g e et do ta tio ns spécif iques                                       755     -1,7          746    -1,2            783        5 ,0          8 14     3 ,9
+     P r ise en cha r g e de co tisa tio ns des P AM                                                  1 307      1,3        1 349     3 ,2         1 389        2 ,9       1 462       5 ,3
+     Fina ncem ents de f o nds et o r g a nism es du cha m p de l'OND AM                              7 5 7 4 -3 0 ,1       7 555   -0 ,3          7 225       -4 ,4       7 301        1,1
+        Financement du FIR                                                                             4 824     0,9         5 283     9,5          5 365         1,6       5 436       1,3
+        FMIS (ex FMESPP)                                                                               1 062     4,6           894 -15,8              463     -48,2            401   -13,4
+        Santé publique France (SPF)                                                                      602        --         300       --           328        9,4          339      3,4
+        Autres participations et subventions ONDAM                                                     1 086     6,6         1 078    -0,7          1 068       -0,9         1 125     5,3
+     Autr es tr a nsf er ts ( do nt dépa ssem ent so ins ur g ents, dém o cr a tie sa nita ir e)          85     ++             9 6 14 ,0              98        1,4            98     0 ,0
+     Tr a nsf er t po ur investissem ents des hô pita ux sur cr édits ver sés pa r la CAD E S         1 0 5 3 4 2 ,8        1 083     2 ,9         1 254      15 ,8        1 441     14 ,9
+     P r ise en cha r g e de pr esta tio ns ( ASI no ta m m ent)                                          19   2 1,1            16 -17 ,4              16       0 ,0            16     0 ,0
+ CHARGE S D E GE STI ON COU RANTE                                                                     6 799    -0 ,3        7 035     3 ,5         7 292        3 ,7       7 12 4    -2 ,3
+     dont CNAM seule hors frais d'assiette et de recouvrement                                          5 713    -0,9        5 945      4,1         6 200        4,3        6 022      -2,9
+  AU TRE S CHARGE S NE TTE S                                                                             3 13      ++          542       ++           554       2 ,2         975       ++
+P ROD U I TS NE TS                                                                                 231 267        5 ,2    237 538       2 ,7    243 364         2 ,5    2 5 0 16 4    2 ,8
+ COTI SATI ONS, I M P ÔTS E T TAXE S NE TS                                                          2 11 3 11     2 ,6    2 17 5 0 2    2 ,9    221 946         2 ,0    226 380       2 ,0
+  Co tisa tio ns so cia les br utes des a ctif s                                                    83 594        3 ,3     87 065       4 ,2     92 284         6 ,0     96 867       5 ,0
+     Cotisations sociales salariés                                                                    77 181       4,5      80 418       4,2      85 330        6,1       88 034      3,2
+     Cotisations sociales non salariés                                                                4 884      -12,2       5 039       3,2       5 227        3,7        6 953     33,0
+     Cotisations sociales des inactifs                                                                  955        5,4         966        1,1        990        2,5        1 006      1,7
+     Autres cotisations sociales (dont assurés volontaires)                                             573       -9,9         643      12,0         737       14,7          874     18,5
+  Co tisa tio ns pr ises en cha r g e pa r l'E ta t                                                   2 058      -11,3       2 13 6     3 ,8       2 071       -3 ,0       2 098       1,3
+  CSG, a utr es co ntr ibutio ns so cia les, im pô ts et ta xes                                    12 5 6 0 0     2 ,4    12 8 5 13    2 ,3     12 8 4 8 8     0 ,0     12 7 9 6 3    -0 ,4
+    CSG br ute                                                                                      53 996         4 ,1    55 866      3 ,5       57 091       2 ,2       55 970      -2 ,0
+     CSG sur revenus d'activité                                                                      48 333        4,4      49 960      3,4         51 019       2,1       49 650      -2,7
+     CSG sur revenus de remplacement                                                                   5 158        1,0       5 363     4,0          5 476       2,1         5 693      4,0
+     Autres assiettes de CSG                                                                             504       6,6          542     7,5            596      9,9            627      5,2
+  Co ntr ibutio ns so cia les                                                                            325      0 ,6          3 7 8 16 ,6            405     7 ,0            4 15    2 ,5
+  I m pô ts et ta xes                                                                               71 279         1,2     72 269       1,4      70 992       -1,8        71 578       0 ,8
+     Taxes sur les tabacs                                                                             13 615       -1,1      13 100    -3,8         12 428      -5,1        11 753     -5,4
+     TVA nette                                                                                       48 438        4,3      49 435       2,1       48 866       -1,2       49 766       1,8
+     Taxes médicaments                                                                                 1 090      10,8         1 174    7,7           1 137    -3,2           1 180     3,8
+     Taxe de solidarité additionnelle                                                                  2 338      -7,6        2 680    14,6          2 690      0,4          2 740      1,9
+     Taxes alcools, boissons non alcoolisées                                                           1 527      -2,2        1 505     -1,5         1 888 25,4              2 060      9,1
+     Taxe sur les salaires                                                                             4 243     -17,0        4 108    -3,2          3 694   -10,1           3 760      1,8
+     Taxe sur les véhicules de société                                                                      0                   239                    263    10,0             292     11,0
+     Autres taxes                                                                                          28     3,9             28    -0,1             28      0,1             28     0,0
+  M a jo r a tio ns et péna lités nettes                                                                 13 0        --         14 0   7 ,7            16 2 15 ,4              15 6   -3 ,6
+  Cha r g es nettes liées a u no n r eco uvr em ent                                                       -7 1       --       -3 5 2     ++        -1 0 5 9      ++          -7 0 5 -3 3 ,4
+ TRANSFE RTS NE TS                                                                                    6 923        ++       6 0 5 9 -12 ,5          5 936    -2 ,0         6 245       5 ,2
+  Co m pensa tio ns et tr a nsf er ts d'équilibr a g e                                                   19 8     2 ,5          207    4 ,3            209      1,2            202    -3 ,2
+  Autr es tr a nsf er ts des r ég im es de ba se                                                      3 873        ++       3 853     -0 ,5         4 2 7 0 10 ,8          4 366       2 ,2
+     Transfert AT pour sous-déclaration des accidents du travail                                       1 200       9,1        1 200     0,0          1 600 33,3              1 600      0,0
+
+
+
+                                                                                                                                                                                              4.3 • Les comptes de la CNAM - Maladie
+     Prises en charge des IJ maternité, adoption et accueil enfant                                     2 076                  2 037     -1,9         2 055      0,9          2 132      3,7
+     Autres transferts (congé paternité, régime étudiants, contribution aux fonds ONDAM…)                597       3,5           616    3,2             615    -0,2            634      3,0
+    Autr es tr a nsf er ts                                                                            2 852         ++      2 0 0 0 -2 9 ,9         1 4 5 7 -2 7 ,1         1 677     15 ,1
+     Transfert pour investissements des hôpitaux sur crédits versés par la CADES                       1 053      42,8        1 083     2,9          1 254    15,8            1 441   14,9
+     Financement dans la cadre du PNRR                                                                  1 719       ++          545        --           173        --          206    19,0
+     Autres transferts                                                                                     80      0,0          372      ++              30        --            30     0,0
+ AU TRE S P ROD U I TS NE TS                                                                        13 0 3 3     2 5 ,2    13 9 7 7    7 ,2       15 4 8 2 10 ,8          17 5 3 8 13 ,3
+     Dont remises conventionnelles et clause de sauvegarde                                            9 655                 10 519      8,9        12 232    16,3          14 303     16,9
+RE SU LTAT NE T                                                                                     -11 13 8              -13 8 2 3              -17 17 4                -2 2 3 18
+
+Source : DSS/SDEPF/6A
+
+
+
+
+                                                                                                     Les Comptes de la Sécurité Sociale - octobre 2025 • 159
+===== Page 197 du PDF =====
+                                     4.16 Les autres comptes maladie
+
+                                      Cette fiche vise à assurer une présentation exhaustive des dépenses de la branche maladie de la sécurité sociale
+                                      au-delà de la présentation détaillée du compte de la CNAM sur le champ de la protection universelle maladie
+                                      (PUMa). La fiche est ainsi consacrée aux prestations dites « spécifiques », mais elle aborde aussi les dépenses
+                                      d’invalidité servies avant l’âge légal de départ en retraite des régimes vieillesse présentés dans les fiches
+                                      précédentes. Il convient de noter que les dépenses spécifiques présentées ici font en partie l’objet d’un transfert
+                                      d’équilibrage du régime général dans le cadre de la PUMa. Aussi convient-il de ne pas cumuler les montants de
+                                      charges nettes de la fiche 4.3 et de la présente fiche car elles comportent toutes les deux les dotations spécifiques
+                                      d’équilibrage qui sont consolidées en périmètre tous régimes.
+
+                                    Avant transfert d’équilibrage, le solde des autres régimes maladie sur le champ
+                                    spécifique se stabiliserait à -0,3 Md€ en 2025
+                                      En 2024, les charges spécifiques ont augmenté de 2,5%, tirées par les dépenses du champ de l’ONDAM (+4,7%),
+                                      tandis que les dépenses hors ONDAM ont été moins dynamiques (+2,0%) bien que soutenues par les prestations
+                                      d’invalidité (+6,3%), lesquelles ont été revalorisées de 3,9% en moyenne annuelle. Les indemnités journalières
+                                      maternité et paternité ont baissé (-21,1%), en lien avec la baisse de près de moitié de la provision sur prestations
+                                      (soit une variation de 6 M€) et un effet volume baissier l’emportant sur l’effet prix du fait de la diminution des
+                                      naissances. Les charges de gestion courante ont crû de 1,7%, du fait de celles du régime des mines (CANSSM)
+                                      qui en constituent l’essentiel. Avant transfert d’équilibrage, les produits ont crû de 10,2%. Les cotisations ont
+                                      augmenté fortement (+23,9%) en raison du dynamisme des cotisations des exploitants agricoles, et de
+                                      l’affectation, pour la première année, de cotisations aux produits hors PUMa de la CANSSM. Sous l’effet du
+                                      dynamisme des cotisations relativement à celui des dépenses, les transferts d’équilibrage versés par le régime
+                                      général ont diminué à nouveau nettement (-9,2%).
+                                      En 2025, la progression des charges ralentirait (+2,1%). Les dépenses hors ONDAM augmenteraient de 3,2%,
+                                      sous l’effet des prestations d’invalidité et décès, tirées par la revalorisation attendue à +2,4% en moyenne
+                                      annuelle, et des indemnités journalières maternité (+19,1%), pour lesquelles le contrecoup de la baisse de la
+                                      provision sur prestations enregistrée en 2024 jouerait à la hausse en 2025. Les charges de gestion courante du
+                                      régime des mines (CANSSM) seraient en hausse (+2,4%). En dehors des transferts d’équilibrage, les produits
+                                      progresseraient de 2,7%, sous l’effet de la croissance des cotisations au titre des indemnités journalières des
+                                      exploitants agricoles (+3,0%), en raison de la hausse de la cotisation forfaitaire, qui passe de 230 à 250€. Les
+                                      transferts nets feraient plus que doubler (passant de 7M€ en 2024 à 16 M€ en 2025), en raison de l’affectation
+                                      d’une partie du financement par la CNAF d’une partie des dépenses d’indemnités journalières maternité à la
+                                      section hors PUMa. Les contributions d’équilibre de l’employeur de la SNCF et de la RATP tireraient les produits
+                                      à la baisse (-7,7%). Les dotations d’équilibre versées par le régime général augmenteraient ainsi de 2,6%.
+                                      En 2026, l’augmentation des charges ralentirait de nouveau (+0,8%), sous l’effet d’un recul des dépenses sous
+                                      ONDAM (-0,6%). Les dépenses hors ONDAM augmenteraient légèrement (+1,4%), sous l’effet des prestations
+                                      d’invalidité (+2,6%), et des indemnités journalières de maternité et de paternité (+2,9%), tirées par un salaire
+                                      moyen dynamique (+2,4%). Les charges de gestion courante du régime des mines (CANSSM) seraient en légère
+                                      hausse (+1,3%). En dehors des transferts d’équilibrage, les produits baisseraient de 0,6%, sous l’effet de la baisse
+4.16 • Les autres comptes maladie
+
+
+
+
+                                      des cotisations au titre des indemnités journalières des exploitants agricoles (-4,4%), en lien avec la baisse des
+                                      effectifs de cotisants et sous l’hypothèse d’une stagnation de la cotisation forfaitaire. Les dotations d’équilibre
+                                      versées par le régime général augmenteraient ainsi de 3,6%.
+                                       Encadré 1 ● Les prestations spécifiques d’invalidité des régimes spéciaux vieillesse
+                                       Certains régimes vieillesse dits « spéciaux » (cf. fiche 4.1) versent des prestations d’invalidité à leurs assurés. Toutefois, ces
+                                       prestations d’invalidité servies par ces régimes peuvent s’éloigner des règles de droit commun en étant servies avant l’âge
+                                       légal de départ à la retraite. Les régimes concernés opèrent un découpage dans leurs dépenses d’invalidité afin d’isoler,
+                                       d’une part, celles qui relèvent du droit commun (c’est-à-dire les pensions d’invalidité versées après l’âge légal de départ en
+                                       retraite) retracées dans les fiches présentant les dépenses de retraite de ces régimes et, d’autre part, les dépenses
+                                       d’invalidité dites « spécifiques » car servies avant l’âge légal, qui sont présentées dans le tableau ci-dessous. Par analogie
+                                       avec le régime général, ces dépenses sont classées dans la branche maladie.
+                                                                                                            Charges net t es
+                                                                                                                                                                  Bénéfi ci ai res
+                                                                         En millions d'€                       Inv al i di t é
+                                                                                                2023         2024        2 0 2 5 ( p)   2 0 2 6 ( p)   2023       2024      2 0 2 5 ( p)   2 0 2 6 ( p)
+
+                                                                           CNRACL Maladie         468           480              518           563     202 937   211 390     215 893       222 068
+                                                                           FPE Maladie            399            415             470           503     259 275   257 329    255 373        255 266
+                                                                           CNIEG Maladie               56           62            68             73      3 010      3 173        3 034          2 793
+                                                                           FSPOEIE Maladie              7            7              6              6    11 258     10 711      10 204           9 748
+                                                                         TOTAL CHARGES NETTES     931          964          1 062           1 14 4 4 7 6 4 8 0 4 8 2 6 0 3 4 8 4 5 0 4 4 8 9 8 7 5
+
+                                                                          Source : DSS/SDEPF/6A.
+
+
+
+                                      196 • Les Comptes de la Sécurité Sociale - octobre 2025
+===== Page 198 du PDF =====
+                                                                                                                                             4 • Les comptes des régimes de base et du FSV
+
+
+
+
+Tableau 1 ● Les charges et les produits spécifiques des régimes autres que le régime général (en M€)
+                                                                                                                                                                            En millions d’euros
+                                                                                                      2023             2024           %           2025 (p)         %         2026 (p)      %
+                   CHARGES NETTES                                                                           955              979           2,5          999          2,1          1 007       0,8
+                      PRESTATIONS SOCIALES NETTES                                                           605              623           3,1          636         2,0              639      0,5
+                        Prestations ONDAM nettes "maladie - maternité"                                      254              266           4,7          267         0,3              266      -0,6
+                        Prestations hors ONDAM nettes "maladie - maternité"                                 350              357           2,0          369         3,2              374       1,4
+                      TRANSFERTS NETS                                                                             2             1     -41,7                1       -19,5               1     25,6
+                      CHARGES DE GESTION COURANTE                                                           348              353           1,7          362         2,4              366       1,2
+                             Dont CANSSM                                                                        311          316           1,6          323         2,4            327        1,3
+                      AUTRES CHARGES NETTES                                                                       0            0      49,4                0         -5,7               0      0,0
+                   PRODUITS NETS (avant transferts d'équilibrage)                                           596              656          10,2          674         2,7              670      -0,6
+                      COTISATIONS, IMPÔTS ET TAXES NETS                                                     301              359          19,1          368         2,4              363      -1,1
+                        Cotisations sociales brutes                                                         229              283      23,9              291         2,6              284      -2,3
+                        Cotisations prises en charge par l'Etat                                                   1             1          7,2             1       -13,8               1     -24,3
+                        CSG brute                                                                               32            33            3            33         0,9               33      0,8
+                        Charges nettes liées au non recouvrement                                                 -1            -3          ++              1           --              3       ++
+                        Majorations et pénalités                                                                  0             1     27,4                0        -13,8               0     -24,3
+                        Contribution d'équilibre de l'employeur (SNCF et RATP)                                  40            44           9,9           41         -7,7              41       1,2
+                      TRANSFERTS NETS                                                                             7            7           0,2           16            ++             16      2,7
+                        Transferts des régimes de base                                                            7            7           0,2           16            ++             16      2,7
+                      AUTRES PRODUITS NETS                                                                  288              291           1,1          291         0,0              291      0,0
+                   RESULTAT NET (avant transferts d'équilibrage)                                            -359             -322                       -325                       -337
+                           Transferts d'équilibrage                                                         352              320          -9,2          328         2,6              340      3,6
+                             CNMSS                                                                                9            9           3,0           10         3,6               10      2,8
+                             Régime des exploitants agricoles                                                     2            -4           --            -7           ++              0        --
+                             CAVIMAC                                                                              1             1         11,1             1        -1,5               1      3,0
+                             ENIM                                                                                 9            11     23,7               12         5,7               12      0,0
+                             CPRP SNCF                                                                      124              128           2,8          129          1,3             129       0,1
+                             CANSSM                                                                         128               96      -25,5             101         5,2              103      2,4
+                             CRPCEN                                                                             79            79           0,3           82         4,2               84      2,4
+                   RESULTAT NET (après transferts d'équilibrage)                                                 -7            -2                         3                            3
+
+                   Source : DSS/SDEPF/6A.
+
+  Graphique 1 ● Répartition des charges                                                                 Graphique 2 ● Répartition des charges
+  spécifiques par catégorie en 2025                                                                     spécifiques par régime en 2025
+
+                                          Prestations en
+                                             nature et
+                                          établissements
+                                                13%
+                      charges de
+                        gestion
+                     courante 36%                     IJ maladie 14%
+
+
+
+
+                                                                           IJ mater /
+                                                                           pater 3%
+                                                      invalidité 13%
+
+                                 autres
+                               prestations
+   prestations                 spécifiques
+ extralégales 3%                  12%      décès 6%
+
+
+
+                                Source : DSS/SDEPF/6A.
+                                                                                                                                                                                                          4.16 • Les autres comptes maladie
+                                                                                                                                                   Source : DSS/SDEPF/6A.
+
+
+ Tableau 2 ● Charges PUMa et spécifiques des régimes d’assurance maladie autres que le
+ régime général                                                           En millions d’euros
+                                                                                                                 Charges nettes
+                                                                         PUMA                                         Spécifique                                             Total
+                                                         2023       2024       2025 (p) 2026 (p)     2023         2024       2025 (p) 2026 (p)          2023        2024         2025 (p) 2026 (p)
+                   Régime des exploitants agricoles       6 540        6 121     6 405      6 499      183            187           196           197    6 723         6 308         6 601     6 696
+                   Régime des salariés agricoles          5 724        5 896     6 067      6 274           0            0           0              0    5 724         5 896         6 067     6 274
+                   CPRP SNCF                              1 640        1 564      1 571      1 561     177            188           192           194    1 818         1 752         1 763     1 755
+                   CANSSM                                   830         647        639        632      409            414           418           419    1 239         1 061         1 057     1 051
+                   CNMSS                                  1 844        1 782      1 851      1 891          9            9           10            10    1 853         1 792         1 861     1 901
+                   CRPCEN                                   342         348        359        369       97             101          104           107     439           449           463        476
+                   ENIM                                     387         373        375        376       21             20           20             20     408           393           396        396
+                   RATP                                     342         336        341        344       14              15           15            16     356           351           356        360
+                   CAVIMAC                                  147         138        143        147           1            1            1             1     149           139           144        149
+                   Assemblée nationale                          0          0            0       0       28             28           28             28        28             28         28            28
+                   Sénat                                        0          0            0       0       14              14           15            15         14            14         15            15
+                     TOTAL CHARGES NETTES                17 796     17 205       17 751     18 093     955            979           999          1 007 18 750       18 183        18 750      19 100
+
+                   Source : DSS/SDEPF/6A.
+
+
+
+                                                                                                                         Les Comptes de la Sécurité Sociale - octobre 2025 • 197
+

@@ -72,6 +72,8 @@ test('index : toutes les catégories, montants et parts cohérents, état menant
   const fin = ix.filter(e => e.type === 'financeurs' && e.niveau === 0);
   assert.ok(Math.abs(fin.reduce((s, e) => s + e.montant, 0) - modele.YEARS[Y].csbm) < 1e-3, 'financeurs = CSBM');
   for (const e of ix) {
+    // les organismes (lot 5) ont leur propre test : montant dans leur champ, parfois non publié, pas de nœud
+    if (e.type === 'organismes') continue;
     assert.ok(e.montant > 0, e.id);
     // l'entité existe dans la vue qu'ouvre son état
     if (!e.etat.entite || e.etat.entite.startsWith('perimetre.')) continue;
