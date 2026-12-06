@@ -4,7 +4,7 @@
 
 Site : <https://rveil.github.io/SankHealth/>
 
-Raphaël Veil, médecin de santé publique. Travail réalisé à titre personnel. Il n’engage aucune institution.
+Auteur : Raphaël Veil.
 
 ## Documentation du site
 
@@ -37,6 +37,7 @@ Les tests dans un navigateur s'exécutent si Playwright est installé ; sinon il
 - `src/`, `assets/`, `vendor/`, `index.html` : le site ;
 - [`docs/architecture.md`](docs/architecture.md) : schéma des données, modèle de calcul, choix techniques ;
 - [`docs/mise-a-jour.md`](docs/mise-a-jour.md) : procédure annuelle de mise à jour ;
+- [`docs/cible-industrielle.md`](docs/cible-industrielle.md) : note d'architecture cible (lot 7), correspondance entre les flux et les sources d'un système décisionnel ;
 - [`docs/02-feuille-de-route.md`](docs/02-feuille-de-route.md) : objectifs et plan de travail ;
 - [`JOURNAL.md`](JOURNAL.md) : journal des versions ; [`CITATION.cff`](CITATION.cff) : manière de citer.
 

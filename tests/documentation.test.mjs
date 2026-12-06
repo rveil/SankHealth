@@ -14,7 +14,11 @@ import { lireEtat, ecrireEtat } from '../src/etat.js';
 import { fmt } from '../src/format.js';
 import { STATUTS } from '../src/statut.js';
 import { assemblerSourcesMethodes, valeursDocumentation, fourchettesAffichables, decrireChemin } from '../src/sources-methodes.js';
-import { SIGNATURE, MENTION, ADRESSE, citer } from '../src/documentation/citation.js';
+import { SIGNATURE, ADRESSE, citer } from '../src/documentation/citation.js';
+
+// Décision de l'auteur (6 décembre 2026) : signature « Raphaël Veil » seule partout ;
+// la mention suivante figure une seule fois, dans la page « À propos ».
+const MENTION = 'Travail réalisé à titre personnel. Il n’engage aucune institution.';
 
 const PAGES = ['lisez-moi.html', 'guide.html', 'sources-et-methodes.html', 'a-propos.html'];
 const FICHIERS_AUTEUR = [...PAGES, 'README.md', 'CITATION.cff', 'JOURNAL.md', 'docs/mise-a-jour.md'];
@@ -109,31 +113,26 @@ test('autonomie : aucune ressource d’un domaine tiers', () => {
   for (const [, r] of lireTexte('assets/documentation.css').matchAll(/url\(\s*["']?([^"')]+)/g)) assert.ok(fs.existsSync(path.join(RACINE, 'assets', r)), r);
 });
 
-test('signature exacte, à l’identique partout où elle figure', () => {
-  for (const f of [...PAGES, 'README.md', 'CITATION.cff']) {
-    const t = lireTexte(f);
-    assert.ok(t.includes(SIGNATURE), `${f} : signature`);
-    assert.ok(t.includes(MENTION), `${f} : mention d’absence d’engagement`);
+test('signature « Raphaël Veil » seule partout ; mention une seule fois, dans « À propos »', () => {
+  assert.equal(SIGNATURE, 'Raphaël Veil');
+  for (const f of [...PAGES, 'README.md', 'CITATION.cff']) assert.ok(lireTexte(f).includes(SIGNATURE), `${f} : signature`);
+  // pied des pages de documentation : le nom seul
+  for (const p of PAGES) {
+    const pied = lireTexte(p).match(/<div class="doc-pied-interieur">\s*<p>([^<]*)<\/p>/)[1];
+    assert.equal(pied, SIGNATURE, `${p} : pied`);
   }
-  assert.equal(SIGNATURE, 'Raphaël Veil, médecin de santé publique');
-  assert.equal(MENTION, 'Travail réalisé à titre personnel. Il n’engage aucune institution.');
-  const faute = [];
-  for (const f of FICHIERS_DOC) {
+  // la mention : dans « À propos » uniquement, une fois, sous le nom
+  const fichiers = [...FICHIERS_DOC, 'data/textes.json', ...fs.readdirSync(path.join(RACINE, 'src/interface')).map(f => 'src/interface/' + f), 'src/legende.js', 'src/export-csv.js'];
+  for (const f of fichiers) {
     const t = lireTexte(f);
-    // toute évocation du titre ou de la mention doit reprendre la forme exacte
-    for (const m of t.matchAll(/m[ée]decin\s+de\s+sant[ée]\s+publique/gi)) {
-      const debut = t.slice(Math.max(0, m.index - 'Raphaël Veil, '.length), m.index + m[0].length);
-      if (debut !== SIGNATURE) faute.push(`${f} : « ${debut} »`);
-    }
-    for (const m of t.matchAll(/travail\s+r[ée]alis[ée]\s+à\s+titre\s+personnel/gi)) {
-      const suite = t.slice(m.index, m.index + MENTION.length);
-      if (suite !== MENTION) faute.push(`${f} : « ${suite} »`);
-    }
+    const n = t.split(MENTION).length - 1;
+    assert.equal(n, f === 'a-propos.html' ? 1 : 0, `${f} : mention présente ${n} fois`);
+    assert.ok(!/m[ée]decin\s+de\s+sant[ée]\s+publique/i.test(t), `${f} : titre de l’auteur`);
+    assert.ok(!/titre\s+personnel|n.engage\s+aucune/i.test(t.replace(MENTION, '')), `${f} : formulation de la mention`);
   }
-  assert.deepEqual(faute, []);
-  // la page « À propos » donne la signature puis la mention, dans cet ordre
   const apropos = sansBalises(lireTexte('a-propos.html')).replace(/\s+/g, ' ');
   assert.ok(apropos.includes(SIGNATURE + ' ' + MENTION));
+  assert.match(lireTexte('a-propos.html'), /<p class="signature-bloc">Raphaël Veil<\/p>\s*<p>Travail réalisé/);
 });
 
 test('aucune adresse électronique, aucune fonction ni employeur, aucun identifiant de modèle', () => {
@@ -204,9 +203,8 @@ test('l’application renvoie aux pages de documentation et porte la signature',
   assert.ok(lireTexte('src/interface/limites.js').includes('href="sources-et-methodes.html"'));
   const T = lireJson('data/textes.json').pied_de_page;
   assert.equal(T.signature, SIGNATURE);
-  assert.equal(T.mention, MENTION);
+  assert.equal(T.mention, undefined);
   assert.match(lireTexte('src/interface/app.js'), /pied\.signature/);
-  assert.match(lireTexte('src/interface/app.js'), /pied\.mention/);
   assert.match(lireTexte('src/interface/app.js'), /signature, fond: P\.bg/, 'signature dans les exports d’image');
 });
 
@@ -338,7 +336,7 @@ test('application : pied signé avec liens de documentation, signature dans les 
       const pied = page.locator('.hf-pied');
       const texte = (await pied.textContent()).replace(/\s+/g, ' ');
       assert.ok(texte.includes(SIGNATURE), nom + ' : signature');
-      assert.ok(texte.includes(MENTION), nom + ' : mention');
+      assert.ok(!texte.includes(MENTION) && !/médecin|titre personnel/.test(texte), nom + ' : pied : le nom seul');
       assert.match(texte, /Version \d+\.\d+\.\d+/);
       for (const [lib, href] of [['Lisez-moi', 'lisez-moi.html'], ['Guide', 'guide.html'], ['Sources et méthodes', 'sources-et-methodes.html'], ['À propos', 'a-propos.html']]) {
         assert.equal(await pied.locator(`a[href="${href}"]`, { hasText: lib }).count(), 1, `${nom} : lien ${lib}`);

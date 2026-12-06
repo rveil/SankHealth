@@ -594,7 +594,7 @@ export class App extends Component {
       </main>
 
       <footer class="hf-pied">
-        <span class="signature">${pied.signature}<span class="mention"> · ${pied.mention}</span></span>
+        <span class="signature">${pied.signature}</span>
         <nav class="hf-doc" aria-label="Documentation">
           <a href="lisez-moi.html">Lisez-moi</a><a href="guide.html">Guide</a><a href="sources-et-methodes.html">Sources et méthodes</a><a href="a-propos.html">À propos</a>
         </nav>

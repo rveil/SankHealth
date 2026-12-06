@@ -7,7 +7,7 @@ Reconstitué à partir de l'historique git. La version courante est dans `data/s
 Lot 6, documentation.
 
 - **Pages de documentation** : Lisez-moi (note de lecture), Guide d'utilisation par fonctionnalité, Sources et méthodes (construite à partir des données : registre, décompte par statut, valeurs calculées et estimées, valeurs non contrôlées, limites) et À propos. Liens depuis l'en-tête, le pied et le panneau « Limites » de l'application.
-- **Signature** : « Raphaël Veil, médecin de santé publique », avec la mention d'absence d'engagement, dans le pied de l'application ; auteur, version et date dans le pied des images exportées (SVG et PNG).
+- **Signature** : « Raphaël Veil » dans le pied de l'application et dans le pied des images exportées (SVG et PNG, avec la version et la date) ; la mention d'absence d'engagement figure sur la page « À propos ».
 - **Autres documents** : README, procédure de mise à jour (`docs/mise-a-jour.md`), journal des versions, `CITATION.cff`.
 - **Correction** : « rapport d’octobre » (élision) dans le registre des sources.
 
