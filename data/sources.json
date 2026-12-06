@@ -224,6 +224,69 @@
       "url": null,
       "date_consultation": null,
       "note": "Désigne les valeurs reprises telles quelles du prototype, sans source documentée. Leur statut est « estime »."
+    },
+    "insee_esane_2023": {
+      "libelle": "Insee — Ésane 2023, caractéristiques comptables des entreprises",
+      "organisme": "Insee",
+      "titre": "Caractéristiques comptables, financières et d'emploi des entreprises en 2023 (Ésane) : principales caractéristiques au niveau sous-classe ; comptes de résultat au niveau groupe (secteurs G et Q)",
+      "edition": "Ésane 2023, année 2023",
+      "url": "https://www.insee.fr/fr/statistiques/8611562",
+      "date_consultation": "2026-12-06",
+      "note": "Fichiers lus : DD_esane23m23ep_caracteristiques.xlsx (page 8611562), CR_NV_25_Sante_humaine_action_sociale_niveau_groupe_23m23.xlsx (page 8611630), CR_NV_16_Commerce_reparation_d_automobiles_et_de_motocycles_niveau_groupe_23m23.xlsx (page 8611612). Champ : entreprises marchandes. Les frais de personnel comprennent les cotisations personnelles de l'exploitant individuel (voir la source « insee_esane_definitions »)."
+    },
+    "drees_es2026_conso": {
+      "libelle": "DREES — Les établissements de santé, édition 2026, fiche 24",
+      "organisme": "DREES",
+      "titre": "Les établissements de santé en 2024, édition 2026 — fiche 24 « La part des établissements de santé dans la consommation de soins »",
+      "edition": "Édition 2026 (données 2024)",
+      "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2026-05/ES2026%20-%20Fiche%2024%20-%20La%20part%20des%20%C3%A9tablissements%20de%20sant%C3%A9%20dans%20la%20consommation%20de%20soins.pdf",
+      "date_consultation": "2026-12-06",
+      "note": "Tableau 2 : structure des coûts du secteur public hospitalier des comptes de la santé ; tableau 3 : décomposition de la consommation du secteur privé à but lucratif (honoraires, rémunérations des cliniques). L'édition 2025 (fiche 22) donnait pour 2023 une part des honoraires de 32,3 % ; l'édition 2026, révisée, retient 24,3 %."
+    },
+    "drees_es2026_hopitaux": {
+      "libelle": "DREES — Les établissements de santé, édition 2026, fiche 25",
+      "organisme": "DREES",
+      "titre": "Les établissements de santé en 2024, édition 2026 — fiche 25 « La situation économique et financière des hôpitaux publics »",
+      "edition": "Édition 2026 (données 2024)",
+      "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2026-05/ES2026%20-%20Fiche%2025%20-%20La%20situation%20financie%CC%80re%20des%20ho%CC%82pitaux%20publics.pdf",
+      "date_consultation": "2026-12-06",
+      "note": "Tableau 2 : produits et charges du budget principal par titre, 2019 à 2024. Sert de recoupement au profil du secteur public."
+    },
+    "drees_es2025_cliniques": {
+      "libelle": "DREES — Les établissements de santé, édition 2025, fiche 24",
+      "organisme": "DREES",
+      "titre": "Les établissements de santé en 2023, édition 2025 — fiche 24 « La situation économique et financière des cliniques privées à but lucratif »",
+      "edition": "Édition 2025 (données 2023, provisoires)",
+      "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2025-05/DREES%20-%20Pano%20-%20ES%202025%20-%20Fiche%2024_La%20situation%20%C3%A9conomique%20et%20financi%C3%A8re%20des%20cliniques%20priv%C3%A9es%20%C3%A0%20but%20lucratif_embargo.pdf",
+      "date_consultation": "2026-12-06",
+      "note": "Tableau 1 (page 3) : compte de résultat des cliniques privées depuis 2018, en % des recettes. Sources : greffes des tribunaux de commerce, SAE."
+    },
+    "insee_esane_definitions": {
+      "libelle": "Insee — Liste et définition des variables Ésane",
+      "organisme": "Insee",
+      "titre": "Liste et définition des variables Ésane",
+      "edition": "Juin 2020",
+      "url": "https://www.insee.fr/fr/statistiques/fichier/6482871/Definition-Esane-2020.pdf",
+      "date_consultation": "2026-12-06",
+      "note": "Page 5 : les charges sociales comprennent les cotisations personnelles de l'exploitant individuel. Édition la plus récente trouvée ; à confirmer pour Ésane 2023."
+    },
+    "drees_es2026_effectifs": {
+      "libelle": "DREES — Les établissements de santé, édition 2026, fiche 07",
+      "organisme": "DREES",
+      "titre": "Les établissements de santé en 2024, édition 2026 — fiche 07 « Les évolutions des effectifs salariés du secteur hospitalier »",
+      "edition": "Édition 2026 (données 2024)",
+      "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2026-07/ES%202026%20-%20Fiche%2007%20-%20Les%20%C3%A9volutions%20des%20effectifs%20salari%C3%A9s%20du%20secteur%20hospitalier.pdf",
+      "date_consultation": "2026-12-06",
+      "note": "Tableau 1 : effectifs salariés au 31 décembre par profession, secteurs public et privé, 2003 à 2024 (personnes physiques)."
+    },
+    "drees_es2026_salaires": {
+      "libelle": "DREES — Les établissements de santé, édition 2026, fiche 08",
+      "organisme": "DREES",
+      "titre": "Les établissements de santé en 2024, édition 2026 — fiche 08 « Les salaires dans les établissements de santé »",
+      "edition": "Édition 2026 (données 2023)",
+      "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2026-07/ES%202026%20-%20Fiche%2008%20-%20Les%20salaires%20dans%20les%20%C3%A9tablissements%20de%20sant%C3%A9.pdf",
+      "date_consultation": "2026-12-06",
+      "note": "Tableau 1 : salaires mensuels nets moyens en EQTP par catégorie socioprofessionnelle et secteur (public, privé non lucratif, privé lucratif), 2023."
     }
   }
 }

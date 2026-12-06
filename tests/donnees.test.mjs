@@ -29,8 +29,7 @@ test('chaque enregistrement chiffré porte valeur, unité, année, statut, sourc
   for (const { chemin, enr } of enregistrements) {
     const valeurs = 'valeur' in enr ? [enr.valeur] : 'valeurs' in enr ? Object.values(enr.valeurs)
       : 'par_annee' in enr ? Object.values(enr.par_annee).flatMap(o => Object.values(o)) : null;
-    const estProfil = Array.isArray(enr.composantes);
-    assert.ok(valeurs || estProfil, `${chemin} : ni valeur, ni valeurs, ni composantes`);
+    assert.ok(valeurs, `${chemin} : ni valeur, ni valeurs, ni série par année`);
     if (valeurs) for (const v of valeurs) assert.ok(typeof v === 'number' && Number.isFinite(v), `${chemin} : valeur non numérique`);
     assert.ok(typeof enr.unite === 'string' && enr.unite, `${chemin} : unité`);
     // série par année (par_annee) : annee vaut null, les clés de la série sont des années
@@ -44,8 +43,14 @@ test('chaque enregistrement chiffré porte valeur, unité, année, statut, sourc
     assert.ok('date_controle' in enr, `${chemin} : date de contrôle`);
     assert.ok(enr.date_controle === null || DATE.test(enr.date_controle), `${chemin} : date de contrôle mal formée`);
     if ('fourchette' in enr) {
-      const f = enr.fourchette;
-      assert.ok(Array.isArray(f) && f.length === 2 && f.every(Number.isFinite) && f[0] <= f[1], `${chemin} : fourchette [bas, haut]`);
+      // [bas, haut] pour une valeur ; { clé: [bas, haut] } pour une série
+      const bien = f => Array.isArray(f) && f.length === 2 && f.every(Number.isFinite) && f[0] <= f[1];
+      if ('valeur' in enr) assert.ok(bien(enr.fourchette), `${chemin} : fourchette [bas, haut]`);
+      else for (const [k, f] of Object.entries(enr.fourchette)) {
+        assert.ok(k in enr.valeurs, `${chemin} : fourchette pour une clé absente (${k})`);
+        assert.ok(bien(f), `${chemin}.${k} : fourchette [bas, haut]`);
+      }
+      assert.equal(enr.statut, 'estime', `${chemin} : une fourchette accompagne une estimation`);
     }
   }
 });
@@ -78,6 +83,19 @@ test('les agrégats officiels sont contrôlés et référencés', () => {
       assert.equal(a[cle].statut, 'officiel', `${annee}.${cle}`);
       assert.ok(a[cle].date_controle, `${annee}.${cle} : date de contrôle`);
     }
+  }
+});
+
+test('un chiffre repris du prototype n’est pas marqué contrôlé ; un chiffre contrôlé a une référence précise', () => {
+  for (const { chemin, enr } of enregistrements) {
+    if (enr.source === 'prototype') assert.equal(enr.date_controle, null, chemin);
+    if (enr.date_controle) assert.ok(enr.reference.length > 5, `${chemin} : référence manquante`);
+  }
+});
+
+test('un chiffre calculé décrit sa règle', () => {
+  for (const { chemin, enr } of enregistrements) {
+    if (enr.statut === 'calcule') assert.ok((enr.methode || '').length > 10, `${chemin} : méthode manquante`);
   }
 });
 
@@ -164,9 +182,13 @@ test('intégrité des références entre fichiers', () => {
   const couverts = E.profils.flatMap(p => p.applique_a);
   assert.equal(new Set(couverts).size, couverts.length, 'offreur couvert par deux profils');
   assert.deepEqual([...couverts].sort(), [...offreurs, ...interm].sort());
+  const profils = ids(E.profils);
+  assert.equal(profils.size, E.profils.length, 'doublon dans profils');
   for (const p of E.profils) for (const c of p.composantes) {
+    assert.ok('statut' in c, `${p.id} : composante sans statut`);
     if (c.bloc) assert.ok(c.bloc in E.blocs, `${p.id} : bloc ${c.bloc}`);
-    else for (const id of Object.keys(c.parts)) assert.ok(destinations.has(id) || interm.has(id), `${p.id} : cible ${id}`);
+    else if (c.profil) assert.ok(profils.has(c.profil) && c.profil !== p.id, `${p.id} : profil ${c.profil}`);
+    else for (const id of Object.keys(c.valeurs)) assert.ok(destinations.has(id) || interm.has(id), `${p.id} : cible ${id}`);
   }
 
   // ONDAM

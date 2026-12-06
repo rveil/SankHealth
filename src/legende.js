@@ -1,0 +1,41 @@
+// Légende de la vue affichée : couleurs effectivement utilisées par les nœuds
+// dessinés, regroupées par colonne, et symboles (estimation, écart de
+// répartition) seulement s'ils sont présents.
+
+import { elementsAffiches } from './export-csv.js';
+
+export function legendeDeLaVue(graphe, modele, perimetre) {
+  const { noeuds } = elementsAffiches(graphe, perimetre);
+  const sections = [
+    { id: 'financeurs', titre: 'Financeurs', elements: [] },
+    { id: 'offreurs', titre: perimetre === 'csbm' ? 'Offreurs de soins' : 'Postes de dépenses', elements: [] },
+    { id: 'intermediaires', titre: 'Intermédiaires', elements: [] },
+    { id: 'destinations', titre: 'Destinations', elements: [] },
+  ];
+  const vus = new Set();
+  const ajouter = (section, cle, libelle, couleur) => {
+    if (vus.has(cle) || !couleur) return;
+    vus.add(cle);
+    section.elements.push({ libelle, couleur });
+  };
+  const financeurs = [...modele.FINANCEURS, ...modele.FIN_DETAIL];
+  let estimation = false, ecart = false;
+  for (const n of noeuds) {
+    if (n.kind === 'ecart') { ecart = true; continue; }
+    if (n.prov && n.prov.statut === 'estime') estimation = true;
+    if (n.kind === 'financeur') {
+      const f = financeurs.find(x => x.id === n.id);
+      const court = perimetre === 'ondam' && modele.ONDAM_FINANCEUR ? modele.ONDAM_FINANCEUR.court : (f ? f.short : n.label);
+      ajouter(sections[0], 'f:' + n.id, court, f && f.color);
+    } else if (n.kind === 'dest') {
+      const gr = modele.GROUPS[n.group];
+      ajouter(sections[3], 'g:' + n.group, gr.label, gr.color);
+    } else if (n.color) {
+      ajouter(sections[n.col === 2 ? 2 : 1], 'n:' + n.id, n.label, n.color);
+    } else {
+      const c = modele.CATS[n.cat];
+      if (c) ajouter(sections[n.col === 2 ? 2 : 1], 'c:' + n.cat, c.label, c.color);
+    }
+  }
+  return { sections: sections.filter(s => s.elements.length), estimation, ecart };
+}

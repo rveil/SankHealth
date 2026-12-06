@@ -11,14 +11,13 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { creerServeur, PREFIXE } from '../outils/serveur.mjs';
 import { chargerTout, ANNEES } from './aides.mjs';
-import { fmt } from '../src/format.js';
+import { fmt, fmtFourchette } from '../src/format.js';
 
 // Valeurs attendues, lues dans les données (lot 1 : elles changent avec l'édition).
 const { donnees, modele } = await chargerTout();
 const DEF = String(donnees.agregats.annee_par_defaut);
 const AG = donnees.agregats.annees;
 const md = v => new RegExp(fmt(v).replace(/\s/g, '\\s*'));
-const nonReparti = modele.ecartsProfils(+DEF).filter(e => e.ecart > 0).reduce((s, e) => s + e.ecart, 0);
 
 let chromium = null;
 try { ({ chromium } = createRequire(import.meta.url)('playwright')); } catch { /* absent */ }
@@ -62,6 +61,8 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
       assert.match(await indicateur('CSBM ' + DEF).textContent(), md(AG[DEF].csbm.valeur));
       assert.match(await indicateur('Importations').textContent(), md(modele.importations(+DEF)));
       assert.match(await page.locator('.hf-indicateurs').textContent(), /Réalisé/, 'ONDAM réalisé annoncé dans le bandeau');
+      const fourchette = modele.importationsFourchette(+DEF);
+      if (fourchette) assert.match(await page.locator('.hf-indicateur', { hasText: 'Importations' }).textContent(), new RegExp('Estimation : ' + fmtFourchette(fourchette).replace(/\s/g, '\\s*')));
       const pied = await page.locator('.hf-pied').textContent();
       assert.match(pied, /Raphaël Veil/);
       assert.match(pied, /Version \d+\.\d+\.\d+/);
@@ -70,9 +71,9 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
       assert.ok(await page.evaluate(() => document.fonts.check("12px 'Public Sans'") && document.fonts.check("700 12px 'Spectral'")));
     });
 
-    await t.test('écarts de répartition visibles', async () => {
-      assert.match(await page.locator('.hf-diagramme').textContent(), new RegExp('Non réparti \\(profils < 100 %\\) · ' + md(nonReparti).source));
-      assert.equal(await noeud('ecart_excedent').count(), 1);
+    await t.test('profils complets : aucun nœud d’écart de répartition', async () => {
+      assert.equal(await noeud('ecart_non_reparti').count(), 0);
+      assert.equal(await noeud('ecart_excedent').count(), 0);
     });
 
     await t.test('année', async () => {
@@ -159,9 +160,9 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
 
     await t.test('profession', async () => {
       assert.equal(await montantsFlux.count(), 0);
-      await page.getByLabel('Profession').selectOption({ index: 1 });
+      await page.getByLabel('Profession', { exact: true }).selectOption({ index: 1 });
       assert.ok(await montantsFlux.count() > 0, 'montants des flux de la profession');
-      await page.getByLabel('Profession').selectOption('');
+      await page.getByLabel('Profession', { exact: true }).selectOption('');
       assert.equal(await montantsFlux.count(), 0);
     });
 
@@ -206,6 +207,39 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
       await puce('CSBM').click();
     });
 
+    await t.test('lot 1 : données provisoires, édition, ONDAM, report des sages-femmes, révision', async () => {
+      if (AG[DEF].donnees_provisoires) {
+        assert.match(await page.locator('.reglage-note').textContent(), new RegExp('Données ' + DEF + ' provisoires'));
+        assert.match(await indicateur('CSBM ' + DEF).locator('xpath=..').textContent(), /provisoire/);
+      }
+      assert.match(await page.locator('.chapo').textContent(), new RegExp('édition ' + donnees.agregats.edition_drees));
+      // vue ONDAM : un poste seul dans son sous-objectif n'est libellé qu'une fois
+      await puce('ONDAM').click();
+      const textes = await page.locator('.hf-diagramme svg text').allTextContents();
+      for (const so of donnees.consommation.ondam.sous_objectifs.filter(s => s.postes.length === 1)) {
+        const poste = donnees.consommation.ondam.postes.find(p => p.id === so.postes[0]);
+        assert.ok(textes.includes(so.libelle), so.id);
+        assert.equal(textes.filter(x => x === poste.libelle).length, poste.libelle === so.libelle ? 1 : 0, `${so.id} : libellé du poste en double`);
+      }
+      await puce('CSBM').click();
+      // report du reste à charge négatif lisible dans les fiches des deux offreurs concernés
+      await puce('Offreurs de soins').click();
+      for (const id of ['sage_femmes', 'autres_ps']) {
+        await noeud(id).click();
+        await fenetre.waitFor();
+        assert.match(await fenetre.textContent(), /Montant :.*(négatif)/s, id);
+        await page.keyboard.press('Escape');
+        await fenetre.waitFor({ state: 'detached' });
+      }
+      await puce('Offreurs de soins').click();
+      // révision de la CSBM signalée dans les limites et la note de méthode
+      assert.match(await page.locator('.hf-legende .methodo').textContent(), /241,3\s*Md€/);
+      await page.getByRole('button', { name: 'Limites', exact: true }).click();
+      assert.match(await fenetre.textContent(), /241,3\s*Md€.*249,0\s*Md€.*à documenter/s);
+      await page.keyboard.press('Escape');
+      await fenetre.waitFor({ state: 'detached' });
+    });
+
     await t.test('molette : zoom borné de 0,4 à 4', async () => {
       const boite = await page.locator('.hf-diagramme').boundingBox();
       await page.mouse.move(boite.x + boite.width / 2, boite.y + boite.height / 2);
@@ -244,9 +278,9 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
       await page.getByRole('button', { name: /Réinitialiser/ }).click();
     });
 
-    await t.test('fiche du nœud « Non réparti » et panneau « Limites »', async () => {
-      await noeud('ecart_non_reparti').click();
-      assert.match(await fenetre.textContent(), /Offreurs concernés/);
+    await t.test('fiche d’une destination estimée (fourchette) et panneau « Limites »', async () => {
+      await noeud('agg_prelev').click();
+      assert.match(await fenetre.locator('.chiffre-fourchette').textContent(), /^Estimation : \d+ à \d+\s*Md€$/);
       await page.keyboard.press('Escape');
       await fenetre.waitFor({ state: 'detached' });
       await page.getByRole('button', { name: 'Limites', exact: true }).click();

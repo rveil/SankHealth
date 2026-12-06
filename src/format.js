@@ -14,6 +14,17 @@ export function fmtPrecis(v) {
   return a.toFixed(2).replace('.', ',') + ESPACE + 'Md€';
 }
 
+// Fourchette de montants : « 12 à 15 Md€ », même précision que fmt.
+export function fmtFourchette([bas, haut]) {
+  const nombre = v => (v >= 10 ? Math.round(v) : v.toFixed(1)).toString().replace('.', ',');
+  return `${nombre(bas)} à ${nombre(haut)}` + ESPACE + 'Md€';
+}
+
+// Fourchette de parts : « 40 à 70 % ».
+export function pctFourchette([bas, haut]) {
+  return `${Math.round(100 * bas)} à ${Math.round(100 * haut)}` + ESPACE + '%';
+}
+
 // Part en pourcentage, une décimale.
 export function pct(v, total) {
   return (100 * v / total).toFixed(1).replace('.', ',') + ESPACE + '%';

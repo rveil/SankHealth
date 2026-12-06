@@ -6,16 +6,39 @@
 import { html } from './html.js';
 import { computeGraph, linkPath, bracePath } from '../mise-en-page.js';
 import { tableDesCouleurs } from './couleurs.js';
-import { fmt, tronquer } from '../format.js';
+import { assurerContraste } from './contraste.js';
+import { dePerimetre } from './fiche.js';
+import { fmt, pct, tronquer } from '../format.js';
+import { LIBELLES_STATUT } from '../statut.js';
 
 const POLICE = "'Public Sans',sans-serif";
+
+// Mesure d'un texte (canevas hors écran) et ajustement d'un libellé à la place
+// disponible jusqu'à la colonne suivante : forme courte s'il en existe une,
+// sinon troncature avec points de suspension. Le nom complet reste dans le nom
+// accessible du nœud, l'infobulle et la fiche.
+let toile = null;
+function largeurTexte(texte, taille, poids) {
+  if (!toile) toile = document.createElement('canvas').getContext('2d');
+  toile.font = `${poids} ${taille}px 'Public Sans', sans-serif`;
+  return toile.measureText(texte).width;
+}
+export function ajusterLibelle(texte, taille, poids, largeurMax, court) {
+  if (!(largeurMax < Infinity) || largeurTexte(texte, taille, poids) <= largeurMax) return texte;
+  if (court && largeurTexte(court, taille, poids) <= largeurMax) return court;
+  const base = court && court.length < texte.length ? court : texte;
+  let n = base.length - 1;
+  while (n > 1 && largeurTexte(base.slice(0, n).trimEnd() + '…', taille, poids) > largeurMax) n--;
+  return base.slice(0, n).trimEnd() + '…';
+}
 
 export function rendreDiagramme(app) {
   const { modele } = app.props;
   const S = app.state, P = app.palette();
   const isOndam = S.perimetre === 'ondam';
   const ondamMode = S.perimetre !== 'csbm';
-  const dims = { w: S.W, h: S.H, padL: 118, padR: 322, padY: 26, nodeW: 13, gap: 5, groupGap: isOndam ? 44 : 16 };
+  const { W, H } = app.taille();
+  const dims = { w: W, h: H, padL: 118, padR: 322, padY: 26, nodeW: 13, gap: 5, groupGap: isOndam ? 44 : 16 };
   const det = S.perimetre === 'csbm' ? S.detail : { fin: false, off: false, dest: false };
   const opts = { detailFin: det.fin, detailOff: det.off, detailDest: det.dest, perimetre: S.perimetre };
   const g = computeGraph(modele.buildGraph(S.year, opts), dims, S.yOver, modele.GROUPS);
@@ -24,6 +47,9 @@ export function rendreDiagramme(app) {
   app.scope = app.computeScope(g);
   const { z, px, py } = S;
   const hov = S.hoverNode;
+  const deLaVue = dePerimetre(modele.PERIMETRES[S.perimetre].libelle);
+  // texte coloré sur le fond du diagramme : couleur ajustée au contraste AA
+  const lisible = c => assurerContraste(c, P.bg, 4.5);
 
   // ----- flux -----
   const liens = g.links
@@ -32,32 +58,56 @@ export function rendreDiagramme(app) {
     .map(l => html`<path key=${l.a + '>' + l.b} d=${linkPath(l)} fill="none" stroke=${app.linkColor(l)}
       stroke-width=${l.width} stroke-opacity=${app.linkOpacity(l)} stroke-linecap="butt" style="transition: stroke-opacity .2s" />`);
 
+  // ----- limite droite des libellés : colonne suivante, ou accolades -----
+  const xAccoladesOndam = (() => {
+    const col1 = Object.values(g.nodes).filter(n => n.col === 1);
+    return col1.length ? Math.max(...col1.map(n => n.x)) + 150 : dims.w / 2;
+  })();
+  const accoladesAval = !ondamMode && g.groups.some(gr => gr.count >= 2);
+  const limiteDroite = n => {
+    if (isOndam) return n.col === 0 ? g.colX(1) - 4 : xAccoladesOndam - 4;
+    if (ondamMode) return n.col === 0 ? g.colX(1) - 4 : Infinity;
+    if (n.col < 3) return g.colX(n.col + 1) - 4;
+    return accoladesAval ? dims.w - 148 - 4 : Infinity;
+  };
+  const financeursCourts = Object.fromEntries([...modele.FINANCEURS, ...modele.FIN_DETAIL].map(f => [f.id, f.short]));
+
   // ----- nœuds et libellés -----
   const noeuds = [], libelles = [];
-  Object.values(g.nodes).forEach(n => {
+  // ordre du document (et de tabulation) : colonne par colonne, de haut en bas
+  Object.values(g.nodes).sort((a, b) => a.col - b.col || a.y - b.y).forEach(n => {
     if (ondamMode && n.col >= 2) return;
     const dimv = app.nodeDim(n), fill = app.nodeColor(n), ecart = n.kind === 'ecart';
     const estime = ecart || (n.prov && n.prov.statut === 'estime');
-    noeuds.push(html`<g key=${'n' + n.id} style="cursor: pointer; transition: opacity .2s" opacity=${dimv} data-noeud=${n.id}
-        onMouseEnter=${() => app.setState({ hoverNode: n.id })} onMouseLeave=${() => app.setState({ hoverNode: null })}
+    const nom = `${n.label} : ${fmt(n.value)}, ${pct(n.value, g.total)} ${deLaVue}, ${LIBELLES_STATUT[n.prov ? n.prov.statut : 'estime'].toLowerCase()}`;
+    noeuds.push(html`<g key=${'n' + n.id} class="hf-noeud" style="cursor: pointer; transition: opacity .2s" opacity=${dimv} data-noeud=${n.id} data-col=${n.col}
+        tabindex="0" role="button" aria-label=${nom}
+        onPointerEnter=${app.onNodeEnter(n.id)} onPointerLeave=${app.onNodeLeave(n.id)}
+        onFocus=${app.onNodeFocus(n.id)} onBlur=${app.onNodeBlur(n.id)} onKeyDown=${app.onNodeKey(n.id)}
         onPointerDown=${app.onNodeDown(n.id)} onClick=${app.onNodeClick(n.id)}>
       <rect x=${n.x} y=${n.y} width=${n.w} height=${n.h} rx="2" fill=${fill} stroke=${P.halo} stroke-width="0.7" />
       ${estime ? html`<rect x=${n.x} y=${n.y} width=${n.w} height=${n.h} rx="2" fill="url(#hf-hatch)" opacity="0.5" pointer-events="none" />` : null}
     </g>`);
     const lc = { 'font-family': POLICE, 'paint-order': 'stroke', stroke: P.halo, 'stroke-width': 3, 'stroke-linejoin': 'round', 'pointer-events': 'none', style: 'transition: opacity .2s', opacity: dimv };
     const cy = n.y + n.h / 2, big = n.h > 9 && !ecart;
-    const txt = n.kind === 'dest' ? tronquer(n.label, 30) : n.label;
+    const taille = n.col === 0 && !ecart ? 12.5 : 11.5, poids = n.col === 0 && !ecart ? 700 : 600;
+    const txt0 = n.kind === 'dest' ? tronquer(n.label, 30) : n.label;
+    const xTexte = n.x + n.w + 6;
+    const txt = ecart ? txt0 : ajusterLibelle(txt0, taille, poids, limiteDroite(n) - xTexte, financeursCourts[n.id]);
     // nœud d'écart : libellé et montant sur une seule ligne, pour rester dans
     // l'emprise du nœud (souvent placé en bas de colonne)
     const valeurEcart = ecart ? html`<tspan font-style="normal" font-size="10.5">${' · ' + fmt(n.value)}</tspan>` : null;
-    libelles.push(html`<text key=${'l' + n.id} x=${n.x + n.w + 6} y=${big ? cy - 1 : cy + 3} text-anchor="start"
-      font-size=${n.col === 0 && !ecart ? 12.5 : 11.5} font-weight=${n.col === 0 && !ecart ? 700 : 600}
+    // vue ONDAM : un poste seul dans son sous-objectif n'est pas libellé, le
+    // libellé du sous-objectif (accolade) suffit et ne doit pas le chevaucher
+    const soSeul = isOndam && n.so && (modele.SO.find(so => so.id === n.so) || { postes: [] }).postes.length === 1;
+    if (!soSeul) libelles.push(html`<text key=${'l' + n.id} data-col=${n.col} x=${xTexte} y=${big ? cy - 1 : cy + 3} text-anchor="start"
+      font-size=${taille} font-weight=${poids}
       font-style=${ecart ? 'italic' : null} fill=${ecart ? P.muted : P.ink} ...${lc}>${txt}${valeurEcart}</text>`);
     // montant du nœud : toujours si sa colonne est agrégée, au survol seulement si elle est détaillée
     const colDetailed = (n.kind === 'financeur' && S.detail.fin) || (n.kind === 'acteur' && S.detail.off) || (n.kind === 'dest' && S.detail.dest);
     const showVal = isOndam || ecart ? false : (!colDetailed || hov === n.id);
     if (showVal && (big || hov === n.id)) {
-      libelles.push(html`<text key=${'v' + n.id} x=${n.x + n.w + 6} y=${cy + 11} text-anchor="start" font-size="10.5" font-weight="600" fill=${P.muted} ...${lc}>${fmt(n.value)}</text>`);
+      libelles.push(html`<text key=${'v' + n.id} data-col=${n.col} x=${n.x + n.w + 6} y=${cy + 11} text-anchor="start" font-size="10.5" font-weight="600" fill=${P.muted} ...${lc}>${fmt(n.value)}</text>`);
     }
   });
 
@@ -65,7 +115,7 @@ export function rendreDiagramme(app) {
   const accolades = [];
   if (isOndam) {
     const col1 = Object.values(g.nodes).filter(n => n.col === 1);
-    const xB = col1.length ? (Math.max(...col1.map(n => n.x)) + 150) : (dims.w / 2);
+    const xB = xAccoladesOndam;
     modele.SO.forEach(so => {
       const arr = col1.filter(n => n.so === so.id).sort((a, b) => a.y - b.y);
       if (!arr.length) return;
@@ -74,7 +124,7 @@ export function rendreDiagramme(app) {
       const col = app.nodeColor(arr[0]);
       const ym = (y0 + y1) / 2;
       accolades.push(html`<path key=${'ob' + so.id} d=${bracePath(xB, y0 + 1, y1 - 1, 11)} fill="none" stroke=${col} stroke-width="1.8" opacity="0.85" />`);
-      accolades.push(html`<text key=${'obt' + so.id} x=${xB + 20} y=${ym - 2} text-anchor="start" font-size="14" font-weight="700" fill=${col} font-family=${POLICE}>${so.libelle}</text>`);
+      accolades.push(html`<text key=${'obt' + so.id} x=${xB + 20} y=${ym - 2} text-anchor="start" font-size="14" font-weight="700" fill=${lisible(col)} font-family=${POLICE}>${so.libelle}</text>`);
       accolades.push(html`<text key=${'obv' + so.id} x=${xB + 20} y=${ym + 14} text-anchor="start" font-size="12" font-weight="600" fill=${P.muted} font-family=${POLICE}>${'≈ ' + fmt(total)}</text>`);
     });
   } else {
@@ -83,14 +133,16 @@ export function rendreDiagramme(app) {
       if (gr.count < 2) return;
       const ym = (gr.y0 + gr.y1) / 2;
       accolades.push(html`<path key=${'br' + gr.group} d=${bracePath(xB, gr.y0 + 1, gr.y1 - 1, 9)} fill="none" stroke=${gr.color} stroke-width="1.6" opacity="0.8" />`);
-      accolades.push(html`<text key=${'brt' + gr.group} x=${xB + 16} y=${ym - 3} text-anchor="start" font-size="12.5" font-weight="700" fill=${gr.color} font-family=${POLICE}>${gr.label}</text>`);
+      accolades.push(html`<text key=${'brt' + gr.group} x=${xB + 16} y=${ym - 3} text-anchor="start" font-size="12.5" font-weight="700" fill=${lisible(gr.color)} font-family=${POLICE}>${gr.label}</text>`);
       accolades.push(html`<text key=${'brv' + gr.group} x=${xB + 16} y=${ym + 11} text-anchor="start" font-size="10.5" font-weight="600" fill=${P.muted} font-family=${POLICE}>${fmt(gr.total)}</text>`);
     });
   }
 
   // ----- titres de colonnes -----
   const col1Cap = S.perimetre === 'csbm' ? 'OFFREURS DE SOINS' : 'POSTES DE DÉPENSES';
-  const capT = ondamMode ? ['FINANCEURS', col1Cap, '', ''] : ['FINANCEURS', col1Cap, 'INTERMÉDIAIRES', 'DESTINATIONS'];
+  // sur un diagramme étroit, le titre des intermédiaires est abrégé pour ne pas chevaucher celui des destinations
+  const capInterm = g.colX(3) - g.colX(2) < 230 ? 'INTERM.' : 'INTERMÉDIAIRES';
+  const capT = ondamMode ? ['FINANCEURS', col1Cap, '', ''] : ['FINANCEURS', col1Cap, capInterm, 'DESTINATIONS'];
   const capCols = ondamMode ? [0, 1] : [0, 1, 2, 3];
   const cap = (key, x, anchor, texte) => html`<text key=${key} x=${x} y="13" text-anchor=${anchor} font-size="10.5" font-weight="700" letter-spacing="0.1em" fill=${P.muted} font-family=${POLICE}>${texte}</text>`;
   const titres = capCols.map(c => cap('cap' + c, g.colX(c) + dims.nodeW / 2, c === 3 ? 'end' : 'start', capT[c]));
@@ -112,22 +164,22 @@ export function rendreDiagramme(app) {
     });
   }
 
-  return html`<svg width="100%" height="100%" viewBox=${`0 0 ${dims.w} ${dims.h}`} role="img"
-      aria-label=${`Diagramme des flux financiers, ${S.perimetre.toUpperCase()} ${S.year}`}
+  return html`<svg width="100%" height="100%" viewBox=${`0 0 ${dims.w} ${dims.h}`} role="group"
+      aria-label=${`Diagramme des flux financiers, ${modele.PERIMETRES[S.perimetre].libelle} ${S.year}`} aria-describedby="hf-diagramme-aide"
       style=${{ display: 'block', cursor: app.action && app.action.t === 'pan' ? 'grabbing' : 'grab' }}>
     <defs>
       <pattern id="hf-hatch" width="5" height="5" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
         <line x1="0" y1="0" x2="0" y2="5" stroke=${P.halo} stroke-width="1.4" />
       </pattern>
     </defs>
-    <rect x="0" y="0" width=${dims.w} height=${dims.h} fill=${P.bg} onPointerDown=${app.onBgDown} onClick=${() => app.setState({ hoverNode: null })} />
+    <rect x="0" y="0" width=${dims.w} height=${dims.h} fill=${P.bg} onPointerDown=${app.onBgDown} onClick=${app.onBgClick} />
     <g transform=${`translate(${px},${py}) scale(${z})`}>
-      <g opacity="0.96">${liens}</g>
+      <g opacity="0.96" aria-hidden="true">${liens}</g>
       <g>${noeuds}</g>
-      <g>${accolades}</g>
-      <g>${libelles}</g>
-      <g>${montants}</g>
-      ${titres}
+      <g aria-hidden="true">${accolades}</g>
+      <g aria-hidden="true">${libelles}</g>
+      <g aria-hidden="true">${montants}</g>
+      <g aria-hidden="true">${titres}</g>
     </g>
   </svg>`;
 }

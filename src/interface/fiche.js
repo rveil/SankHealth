@@ -3,8 +3,10 @@
 // sources.
 
 import { html } from './html.js';
-import { fmt, fmtPrecis, pct } from '../format.js';
+import { fmt, fmtPrecis, fmtFourchette, pct, pctFourchette } from '../format.js';
 import { LIBELLES_STATUT } from '../statut.js';
+import { texteDuNoeud } from '../fiches.js';
+import { Fenetre } from './fenetre.js';
 
 // « de la CSBM », « de l'ONDAM », « de la DCSi »
 export function dePerimetre(libelle) {
@@ -17,22 +19,23 @@ export function contenuFiche(app, id) {
   const g = app.graph;
   const n = g && g.nodes[id];
   if (!n) return null;
-  const T = donnees.textes.fiches;
   const S = app.state;
-  let nature, texte = { texte: '', sources: ['drees_cns'] };
-  if (n.kind === 'financeur') { nature = 'Financeur'; texte = T.financeurs[id] || T.financeurs.secu; }
-  else if (n.kind === 'dest') { nature = 'Destination · ' + modele.GROUPS[n.group].label; texte = T.familles[n.group]; }
-  else if (n.kind === 'ecart') { nature = id === modele.ID_ECART_ONDAM ? 'Écart d’arrondi de publication' : 'Écart de répartition'; texte = T.noeuds[id]; }
-  else {
-    nature = (n.kind === 'interm' ? 'Intermédiaire · ' : 'Poste · ') + (modele.CATS[n.cat] || {}).label;
-    texte = T.noeuds[id] || T.categories[n.cat] || texte;
-  }
+  const texte = texteDuNoeud(modele, donnees.textes, n);
+  let nature;
+  if (n.kind === 'financeur') nature = 'Financeur';
+  else if (n.kind === 'dest') nature = 'Destination · ' + modele.GROUPS[n.group].label;
+  else if (n.kind === 'ecart') nature = n.id === modele.ID_ECART_ONDAM ? 'Écart d’arrondi de publication' : 'Écart de répartition';
+  else nature = (n.kind === 'interm' ? 'Intermédiaire · ' : 'Poste · ') + (modele.CATS[n.cat] || {}).label;
   let role = texte.texte;
-  if (n.kind === 'dest' && n.importPart) role += ' Part importée estimée ≈ ' + Math.round(n.importPart * 100) + ' %.';
+  if (n.kind === 'dest' && n.importPart) {
+    const f = modele.IMPORTS_F && modele.IMPORTS_F[n.id];
+    role += ' Part importée estimée ≈ ' + Math.round(n.importPart * 100) + ' %' + (f ? ` (fourchette : ${pctFourchette(f)})` : '') + '.';
+  }
 
   // Montant et part : ceux de la vue affichée.
   const perim = modele.PERIMETRES[S.perimetre];
-  const montantLibelle = `Montant · ${perim.libelle} ${S.year}`;
+  const provisoire = modele.YEARS[S.year] && modele.YEARS[S.year].provisoire;
+  const montantLibelle = `Montant · ${perim.libelle} ${S.year}${provisoire ? ' (données provisoires)' : ''}`;
   const partLibelle = 'Part ' + dePerimetre(perim.libelle);
 
   // Flux amont et aval (vue affichée)
@@ -49,13 +52,31 @@ export function contenuFiche(app, id) {
 
   return {
     titre: n.label, nature, role, aValider: !!texte.a_valider,
+    // méthode du montant (répartition estimée, somme de postes, report d'un montant négatif…)
+    methode: S.perimetre !== 'ondam' && (n.kind === 'acteur') && modele.ACTEURS.find(a => a.id === n.id)
+      ? modele.ACTEURS.find(a => a.id === n.id).methodeFin : null,
     statut: n.prov ? n.prov.statut : 'estime', controle: n.prov ? n.prov.controle : null,
     montant: fmt(n.value), montantLibelle,
+    // Fourchette d'une estimation, quand les profils d'emploi en donnent une.
+    fourchette: n.fourchette ? 'Estimation : ' + fmtFourchette(n.fourchette) : null,
     part: pct(n.value, g.total), partLibelle,
     ecarts: S.perimetre === 'csbm' ? ecartsDuNoeud(app, n) : null,
     flux, fluxTitre, couleur: app.nodeColor(n),
-    sources: texte.sources.map(s => ({ id: s, ...donnees.sources.sources[s] })).filter(s => s.libelle),
+    sources: sourcesFiche(modele, n, texte, S.perimetre).map(s => ({ id: s, ...donnees.sources.sources[s] })).filter(s => s.libelle),
   };
+}
+
+// Sources de la fiche : celles du texte, puis, en vue CSBM, celles du profil
+// d'emploi de l'offreur ou de l'intermédiaire (ou des offreurs regroupés).
+function sourcesFiche(modele, n, texte, perimetre) {
+  const liste = [...texte.sources];
+  if (perimetre === 'csbm' && (n.kind === 'acteur' || n.kind === 'interm')) {
+    const ids = modele.AGG_ACTEURS.some(a => a.id === n.id)
+      ? Object.keys(modele.AGG_ACTEUR_MAP).filter(id => modele.AGG_ACTEUR_MAP[id] === n.id)
+      : [n.id];
+    for (const id of ids) for (const s of modele.sourcesEmploi(id)) if (!liste.includes(s)) liste.push(s);
+  }
+  return liste;
 }
 
 // Écarts de répartition concernant un nœud : le sien, ceux des offreurs qu'il
@@ -93,8 +114,7 @@ export function Fiche({ fiche, fermer }) {
   if (!fiche) return null;
   const pastilleStatut = html`<span class=${'hf-statut ' + fiche.statut}>${LIBELLES_STATUT[fiche.statut]}</span>`;
   const pastilleControle = fiche.controle ? null : html`<span class="hf-statut controle" title="Valeur non encore confrontée à sa source">Non contrôlé</span>`;
-  return html`<div class="hf-voile" onClick=${fermer}>
-    <div class="hf-fenetre" role="dialog" aria-modal="true" aria-labelledby="hf-fiche-titre" onClick=${e => e.stopPropagation()}>
+  return html`<${Fenetre} titreId="hf-fiche-titre" fermer=${fermer}>
       <div class="tete">
         <div class="tete-ligne">
           <div>
@@ -105,15 +125,17 @@ export function Fiche({ fiche, fermer }) {
             </div>
             <h2 id="hf-fiche-titre">${fiche.titre}</h2>
           </div>
-          <button class="hf-fermer" onClick=${fermer} aria-label="Fermer la fiche">×</button>
+          <button type="button" class="hf-fermer" data-focus-initial onClick=${fermer} aria-label="Fermer la fiche">×</button>
         </div>
         <div class="chiffres">
-          <div><div class="chiffre-libelle">${fiche.montantLibelle}</div><div class="chiffre montant hf-num">${fiche.montant}</div></div>
+          <div><div class="chiffre-libelle">${fiche.montantLibelle}</div><div class="chiffre montant hf-num">${fiche.montant}</div>
+            ${fiche.fourchette ? html`<div class="chiffre-fourchette hf-num">${fiche.fourchette}</div>` : null}</div>
           <div><div class="chiffre-libelle">${fiche.partLibelle}</div><div class="chiffre hf-num">${fiche.part}</div></div>
         </div>
       </div>
       <div class="corps">
         <p class="texte">${fiche.role}</p>
+        ${fiche.methode ? html`<p class="texte methode"><strong>Montant :</strong> ${fiche.methode}</p>` : null}
         ${fiche.aValider ? html`<p class="a-valider">Texte provisoire, en attente de validation.</p>` : null}
         ${fiche.ecarts ? html`<div class="ecart"><strong>Écart de répartition.</strong> ${fiche.ecarts.intro}
           ${fiche.ecarts.lignes.length ? html`<ul>${fiche.ecarts.lignes.map(l => html`<li>${l}</li>`)}</ul>` : null}</div>` : null}
@@ -127,10 +149,9 @@ export function Fiche({ fiche, fermer }) {
         <div class="rubrique">Sources</div>
         <div class="sources">
           ${fiche.sources.map(s => s.url
-            ? html`<a href=${s.url} target="_blank" rel="noopener">↗ ${s.libelle}</a>`
+            ? html`<a href=${s.url} target="_blank" rel="noopener">↗ ${s.libelle}<span class="hf-invisible"> (nouvel onglet)</span></a>`
             : html`<span>${s.libelle}</span>`)}
         </div>
       </div>
-    </div>
-  </div>`;
+  <//>`;
 }

@@ -20,8 +20,9 @@
 //
 // Le modèle est alimenté par les données de référence (tests/reference/donnees),
 // copie figée des valeurs du prototype : ce test vérifie la logique de calcul,
-// indépendamment de la correction des valeurs. Au lot 1, cette copie a été
-// migrée au nouveau schéma de données sans changer ses valeurs effectives
+// indépendamment de la correction des valeurs. Les lots 1 et 2 ont migré
+// cette copie au nouveau schéma (séries par année, composantes sourcées)
+// sans changer ses valeurs effectives (lot 1 : au nouveau schéma de données sans changer ses valeurs effectives
 // (tests/reference/migrer-lot1.mjs).
 
 import test from 'node:test';
