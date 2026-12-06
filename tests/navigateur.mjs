@@ -57,3 +57,21 @@ export async function gesteTactile(page, etapes) {
     }
   }, etapes);
 }
+
+// Libellés du diagramme qui recouvrent un nœud ou un libellé d'une autre
+// colonne (rectangles à l'écran, tolérance d'un pixel).
+export function chevauchementsLibelles(page) {
+  return page.evaluate(() => {
+    const svg = document.querySelector('.hf-diagramme svg');
+    const boite = el => el.getBoundingClientRect();
+    const coupe = (a, b) => a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1;
+    const libelles = [...svg.querySelectorAll('text[data-col]')].map(t => ({ col: +t.dataset.col, texte: t.textContent, r: boite(t) }));
+    const noeuds = [...svg.querySelectorAll('[data-noeud]')].map(g => ({ id: g.dataset.noeud, col: +g.dataset.col, r: boite(g.querySelector('rect')) }));
+    const fautes = [];
+    for (const l of libelles) {
+      for (const n of noeuds) if (n.col !== l.col && coupe(l.r, n.r)) fautes.push(`« ${l.texte} » sur le nœud ${n.id}`);
+      for (const m of libelles) if (m.col > l.col && coupe(l.r, m.r)) fautes.push(`« ${l.texte} » sur « ${m.texte} »`);
+    }
+    return fautes;
+  });
+}

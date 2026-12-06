@@ -79,6 +79,8 @@ export class App extends Component {
     window.addEventListener('pointercancel', this.onUp);
     window.addEventListener('keydown', this.onKey);
     document.addEventListener('fullscreenchange', this.onPleinEcran);
+    // les libellés sont ajustés à la place disponible : nouvelle mesure une fois les polices chargées
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => this.forceUpdate());
   }
 
   componentWillUnmount() {

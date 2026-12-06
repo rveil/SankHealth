@@ -212,7 +212,9 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 .hf-fenetre:focus { outline: none; }
 
 /* ---- Zone principale : barre d'outils, diagramme, aide, légende ---- */
-.hf-principal { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; }
+/* La zone principale ne se comprime pas sous son contenu : sur un écran peu
+   haut, la page défile, et le pied suit la légende au lieu de la recouvrir. */
+.hf-principal { flex: 1 0 auto; display: flex; flex-direction: column; }
 .hf-outils {
   display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 5px 24px;
   background: var(--bg); border-bottom: 1px solid var(--line);
@@ -228,6 +230,8 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 .hf-presentation { margin-left: auto; }
 .hf-titre-presentation { display: none; }
 
+/* le SVG remplit la zone sans en dicter la hauteur (pas de boucle avec ses proportions) */
+.hf-diagramme > svg { position: absolute; inset: 0; }
 .hf-diagramme svg { touch-action: none; -webkit-user-select: none; user-select: none; }
 .hf-zoom { margin-left: auto; }
 .hf-zoom .hf-outil { min-width: 32px; font-size: 14px; padding: 3px 8px; }
@@ -310,6 +314,7 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 .hf-root.presentation .hf-outils-groupe:not(.hf-zoom) { display: none; }
 .hf-root.presentation .hf-zoom { margin-left: auto; }
 .hf-root.presentation .hf-titre-presentation { display: block; font-family: 'Spectral', serif; font-weight: 700; font-size: 22px; color: var(--ink); }
+.hf-root.presentation .hf-principal { flex: 1 1 auto; min-height: 0; }
 .hf-root.presentation .hf-diagramme { flex: 1 1 auto; height: auto; min-height: 0; }
 .hf-root.presentation .hf-infobulle { font-size: 16px; max-width: 420px; }
 .hf-root.presentation .hf-legende .element { font-size: 14px; }

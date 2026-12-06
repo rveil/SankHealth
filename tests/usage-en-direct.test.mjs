@@ -5,7 +5,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { SAUT, playwright, demarrer, ouvrir, debordement, gesteTactile } from './navigateur.mjs';
+import { SAUT, playwright, demarrer, ouvrir, debordement, gesteTactile, chevauchementsLibelles } from './navigateur.mjs';
 import { lireCsv, ENTETES } from '../src/export-csv.js';
 
 const nombre = s => Number(s.replace(',', '.'));
@@ -318,6 +318,42 @@ test('mouvement réduit respecté', { skip: SAUT, timeout: 60000 }, async t => {
     assert.deepEqual(durees, ['0s', '0s', '0s']);
     const { page: normale } = await ouvrir(env, { viewport: { width: 1440, height: 900 }, reducedMotion: 'no-preference' });
     assert.notEqual(await normale.evaluate(() => getComputedStyle(document.querySelector('[data-noeud]')).transitionDuration), '0s');
+  } finally {
+    await env.fermer();
+  }
+});
+
+test('mise en page : pied sous la légende, libellés sans chevauchement entre colonnes', { skip: SAUT, timeout: 180000 }, async t => {
+  const env = await demarrer(t);
+  if (!env) return;
+  try {
+    for (const [w, h] of [[1440, 900], [1280, 720], [1180, 820]]) {
+      await t.test(`pied et légende ne se chevauchent pas (${w} × ${h})`, async () => {
+        const { page, contexte } = await ouvrir(env, { viewport: { width: w, height: h } });
+        const [l, f] = await page.evaluate(() => ['.hf-legende', '.hf-pied'].map(s => {
+          const r = document.querySelector(s).getBoundingClientRect();
+          return { haut: r.top, bas: r.bottom };
+        }));
+        assert.ok(f.haut >= l.bas - 0.5 || f.bas <= l.haut + 0.5, `légende ${l.haut}–${l.bas}, pied ${f.haut}–${f.bas}`);
+        await contexte.close();
+      });
+    }
+    for (const [w, h] of [[820, 1180], [768, 1024], [1024, 768], [1180, 820], [1440, 900]]) {
+      await t.test(`libellés sans chevauchement entre colonnes (${w} × ${h})`, async () => {
+        const { page, contexte } = await ouvrir(env, { viewport: { width: w, height: h }, reducedMotion: 'reduce' });
+        await page.evaluate(() => document.fonts.ready);
+        const puce = nom => page.getByRole('button', { name: nom, exact: true });
+        const fautes = [];
+        for (const vue of [['CSBM'], ['Financeurs', 'Offreurs de soins', 'Destinations'], ['ONDAM'], ['DCSi']]) {
+          for (const b of vue) await puce(b).click();
+          await page.mouse.move(1, 1);
+          for (const x of await chevauchementsLibelles(page)) fautes.push(`${vue.join('+')} : ${x}`);
+          await page.getByRole('button', { name: /Réinitialiser/ }).click();
+        }
+        assert.deepEqual(fautes, []);
+        await contexte.close();
+      });
+    }
   } finally {
     await env.fermer();
   }

@@ -13,6 +13,25 @@ import { LIBELLES_STATUT } from '../statut.js';
 
 const POLICE = "'Public Sans',sans-serif";
 
+// Mesure d'un texte (canevas hors écran) et ajustement d'un libellé à la place
+// disponible jusqu'à la colonne suivante : forme courte s'il en existe une,
+// sinon troncature avec points de suspension. Le nom complet reste dans le nom
+// accessible du nœud, l'infobulle et la fiche.
+let toile = null;
+function largeurTexte(texte, taille, poids) {
+  if (!toile) toile = document.createElement('canvas').getContext('2d');
+  toile.font = `${poids} ${taille}px 'Public Sans', sans-serif`;
+  return toile.measureText(texte).width;
+}
+export function ajusterLibelle(texte, taille, poids, largeurMax, court) {
+  if (!(largeurMax < Infinity) || largeurTexte(texte, taille, poids) <= largeurMax) return texte;
+  if (court && largeurTexte(court, taille, poids) <= largeurMax) return court;
+  const base = court && court.length < texte.length ? court : texte;
+  let n = base.length - 1;
+  while (n > 1 && largeurTexte(base.slice(0, n).trimEnd() + '…', taille, poids) > largeurMax) n--;
+  return base.slice(0, n).trimEnd() + '…';
+}
+
 export function rendreDiagramme(app) {
   const { modele } = app.props;
   const S = app.state, P = app.palette();
@@ -39,6 +58,20 @@ export function rendreDiagramme(app) {
     .map(l => html`<path key=${l.a + '>' + l.b} d=${linkPath(l)} fill="none" stroke=${app.linkColor(l)}
       stroke-width=${l.width} stroke-opacity=${app.linkOpacity(l)} stroke-linecap="butt" style="transition: stroke-opacity .2s" />`);
 
+  // ----- limite droite des libellés : colonne suivante, ou accolades -----
+  const xAccoladesOndam = (() => {
+    const col1 = Object.values(g.nodes).filter(n => n.col === 1);
+    return col1.length ? Math.max(...col1.map(n => n.x)) + 150 : dims.w / 2;
+  })();
+  const accoladesAval = !ondamMode && g.groups.some(gr => gr.count >= 2);
+  const limiteDroite = n => {
+    if (isOndam) return n.col === 0 ? g.colX(1) - 4 : xAccoladesOndam - 4;
+    if (ondamMode) return n.col === 0 ? g.colX(1) - 4 : Infinity;
+    if (n.col < 3) return g.colX(n.col + 1) - 4;
+    return accoladesAval ? dims.w - 148 - 4 : Infinity;
+  };
+  const financeursCourts = Object.fromEntries([...modele.FINANCEURS, ...modele.FIN_DETAIL].map(f => [f.id, f.short]));
+
   // ----- nœuds et libellés -----
   const noeuds = [], libelles = [];
   // ordre du document (et de tabulation) : colonne par colonne, de haut en bas
@@ -47,7 +80,7 @@ export function rendreDiagramme(app) {
     const dimv = app.nodeDim(n), fill = app.nodeColor(n), ecart = n.kind === 'ecart';
     const estime = ecart || (n.prov && n.prov.statut === 'estime');
     const nom = `${n.label} : ${fmt(n.value)}, ${pct(n.value, g.total)} ${deLaVue}, ${LIBELLES_STATUT[n.prov ? n.prov.statut : 'estime'].toLowerCase()}`;
-    noeuds.push(html`<g key=${'n' + n.id} class="hf-noeud" style="cursor: pointer; transition: opacity .2s" opacity=${dimv} data-noeud=${n.id}
+    noeuds.push(html`<g key=${'n' + n.id} class="hf-noeud" style="cursor: pointer; transition: opacity .2s" opacity=${dimv} data-noeud=${n.id} data-col=${n.col}
         tabindex="0" role="button" aria-label=${nom}
         onPointerEnter=${app.onNodeEnter(n.id)} onPointerLeave=${app.onNodeLeave(n.id)}
         onFocus=${app.onNodeFocus(n.id)} onBlur=${app.onNodeBlur(n.id)} onKeyDown=${app.onNodeKey(n.id)}
@@ -57,18 +90,21 @@ export function rendreDiagramme(app) {
     </g>`);
     const lc = { 'font-family': POLICE, 'paint-order': 'stroke', stroke: P.halo, 'stroke-width': 3, 'stroke-linejoin': 'round', 'pointer-events': 'none', style: 'transition: opacity .2s', opacity: dimv };
     const cy = n.y + n.h / 2, big = n.h > 9 && !ecart;
-    const txt = n.kind === 'dest' ? tronquer(n.label, 30) : n.label;
+    const taille = n.col === 0 && !ecart ? 12.5 : 11.5, poids = n.col === 0 && !ecart ? 700 : 600;
+    const txt0 = n.kind === 'dest' ? tronquer(n.label, 30) : n.label;
+    const xTexte = n.x + n.w + 6;
+    const txt = ecart ? txt0 : ajusterLibelle(txt0, taille, poids, limiteDroite(n) - xTexte, financeursCourts[n.id]);
     // nœud d'écart : libellé et montant sur une seule ligne, pour rester dans
     // l'emprise du nœud (souvent placé en bas de colonne)
     const valeurEcart = ecart ? html`<tspan font-style="normal" font-size="10.5">${' · ' + fmt(n.value)}</tspan>` : null;
-    libelles.push(html`<text key=${'l' + n.id} x=${n.x + n.w + 6} y=${big ? cy - 1 : cy + 3} text-anchor="start"
-      font-size=${n.col === 0 && !ecart ? 12.5 : 11.5} font-weight=${n.col === 0 && !ecart ? 700 : 600}
+    libelles.push(html`<text key=${'l' + n.id} data-col=${n.col} x=${xTexte} y=${big ? cy - 1 : cy + 3} text-anchor="start"
+      font-size=${taille} font-weight=${poids}
       font-style=${ecart ? 'italic' : null} fill=${ecart ? P.muted : P.ink} ...${lc}>${txt}${valeurEcart}</text>`);
     // montant du nœud : toujours si sa colonne est agrégée, au survol seulement si elle est détaillée
     const colDetailed = (n.kind === 'financeur' && S.detail.fin) || (n.kind === 'acteur' && S.detail.off) || (n.kind === 'dest' && S.detail.dest);
     const showVal = isOndam || ecart ? false : (!colDetailed || hov === n.id);
     if (showVal && (big || hov === n.id)) {
-      libelles.push(html`<text key=${'v' + n.id} x=${n.x + n.w + 6} y=${cy + 11} text-anchor="start" font-size="10.5" font-weight="600" fill=${P.muted} ...${lc}>${fmt(n.value)}</text>`);
+      libelles.push(html`<text key=${'v' + n.id} data-col=${n.col} x=${n.x + n.w + 6} y=${cy + 11} text-anchor="start" font-size="10.5" font-weight="600" fill=${P.muted} ...${lc}>${fmt(n.value)}</text>`);
     }
   });
 
@@ -76,7 +112,7 @@ export function rendreDiagramme(app) {
   const accolades = [];
   if (isOndam) {
     const col1 = Object.values(g.nodes).filter(n => n.col === 1);
-    const xB = col1.length ? (Math.max(...col1.map(n => n.x)) + 150) : (dims.w / 2);
+    const xB = xAccoladesOndam;
     modele.SO.forEach(so => {
       const arr = col1.filter(n => n.so === so.id).sort((a, b) => a.y - b.y);
       if (!arr.length) return;
