@@ -447,6 +447,22 @@ export function creerModele(donnees) {
     return [bas, haut];
   }
 
+  // Sources du profil d'emploi d'un offreur ou d'un intermédiaire (composantes,
+  // blocs et profils repris), hors paramétrage du prototype.
+  function sourcesEmploi(id) {
+    const vues = new Set(), sources = [];
+    const parcourir = p => {
+      if (!p || vues.has(p.id)) return;
+      vues.add(p.id);
+      for (const c of p.composantes) {
+        for (const s of [c.source, c.bloc && E.blocs[c.bloc].source]) if (s && s !== 'prototype' && !sources.includes(s)) sources.push(s);
+        if (c.profil) parcourir(PROFILS[c.profil]);
+      }
+    };
+    parcourir(profilDe[id] && profilDe[id].profil);
+    return sources;
+  }
+
   // Écarts de répartition par offreur et intermédiaire (CSBM, année donnée).
   // part = somme des parts du profil (1 = 100 %), ecart = recettes - emplois (Md€).
   function ecartsProfils(year) {
@@ -468,6 +484,6 @@ export function creerModele(donnees) {
     YEARS, DEFAULT_YEAR, FINANCEURS, FIN_DETAIL, SECU_SET, CATS, GROUPS, DESTINATIONS, ACTEURS, PERIMETRES, PROFESSIONS,
     AGG_ACTEURS, AGG_DEST, AGG_ACTEUR_MAP, SO, ID_NON_REPARTI, ID_EXCEDENT,
     IMPORTS, IMPORTS_F, PROFILS,
-    buildGraph, buildBase, buildOndam, importations, importationsFourchette, ecartsProfils,
+    buildGraph, buildBase, buildOndam, importations, importationsFourchette, ecartsProfils, sourcesEmploi,
   };
 }

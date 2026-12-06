@@ -30,8 +30,8 @@
     {"id": "bien_dm", "libelle": "Dispositifs médicaux finis", "famille": "biens"},
     {"id": "bien_consommables", "libelle": "Consommables médicaux", "famille": "biens"},
     {"id": "prelevements", "libelle": "Prélèvements obligatoires", "famille": "prelevements"},
-    {"id": "amortissements", "libelle": "Amortissements, provisions, frais financiers", "famille": "autres"},
-    {"id": "autres", "libelle": "Autres (résultat, autres charges)", "famille": "autres"}
+    {"id": "amortissements", "libelle": "Amortissements et provisions", "famille": "autres"},
+    {"id": "autres", "libelle": "Résultat et autres charges", "famille": "autres"}
   ],
   "regroupements_destinations": [
     {"id": "agg_salaires", "libelle": "Salaires", "famille": "salaires", "ordre": 0},
@@ -39,7 +39,7 @@
     {"id": "agg_charges", "libelle": "Charges externes", "famille": "charges", "ordre": 2},
     {"id": "agg_biens_dest", "libelle": "Biens & imports", "famille": "biens", "ordre": 3},
     {"id": "agg_prelev", "libelle": "Prélèvements obligatoires", "famille": "prelevements", "ordre": 4},
-    {"id": "agg_autres", "libelle": "Autres (amortissements, résultat)", "famille": "autres", "ordre": 5}
+    {"id": "agg_autres", "libelle": "Amortissements, résultat", "famille": "autres", "ordre": 5}
   ],
   "parts_importees": {
     "valeurs": {"bien_medicaments": 0.55, "bien_dm": 0.55, "bien_consommables": 0.45, "agg_biens_dest": 0.54},

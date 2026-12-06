@@ -42,7 +42,14 @@ try {
   await puce('Sobre').click();
   await noeud('dentistes').click(); await capture('fiche-dentistes');
   await page.keyboard.press('Escape');
-  await noeud('ecart_non_reparti').click(); await capture('fiche-non-reparti');
+  // nœud d'écart : présent seulement si un profil d'emploi ne totalise pas 100 %
+  if (await noeud('ecart_non_reparti').count()) {
+    await noeud('ecart_non_reparti').click(); await capture('fiche-non-reparti');
+    await page.keyboard.press('Escape');
+  }
+  await noeud('prelevements').click(); await capture('fiche-prelevements');
+  await page.keyboard.press('Escape');
+  await noeud('centrales').click(); await capture('fiche-achats-hospitaliers');
   await page.keyboard.press('Escape');
   await noeud('audio').click(); await capture('fiche-audio');
   await page.keyboard.press('Escape');

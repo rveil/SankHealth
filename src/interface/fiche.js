@@ -59,8 +59,21 @@ export function contenuFiche(app, id) {
     part: pct(n.value, g.total), partLibelle,
     ecarts: S.perimetre === 'csbm' ? ecartsDuNoeud(app, n) : null,
     flux, fluxTitre, couleur: app.nodeColor(n),
-    sources: texte.sources.map(s => ({ id: s, ...donnees.sources.sources[s] })).filter(s => s.libelle),
+    sources: sourcesFiche(modele, n, texte, S.perimetre).map(s => ({ id: s, ...donnees.sources.sources[s] })).filter(s => s.libelle),
   };
+}
+
+// Sources de la fiche : celles du texte, puis, en vue CSBM, celles du profil
+// d'emploi de l'offreur ou de l'intermédiaire (ou des offreurs regroupés).
+function sourcesFiche(modele, n, texte, perimetre) {
+  const liste = [...texte.sources];
+  if (perimetre === 'csbm' && (n.kind === 'acteur' || n.kind === 'interm')) {
+    const ids = modele.AGG_ACTEURS.some(a => a.id === n.id)
+      ? Object.keys(modele.AGG_ACTEUR_MAP).filter(id => modele.AGG_ACTEUR_MAP[id] === n.id)
+      : [n.id];
+    for (const id of ids) for (const s of modele.sourcesEmploi(id)) if (!liste.includes(s)) liste.push(s);
+  }
+  return liste;
 }
 
 // Écarts de répartition concernant un nœud : le sien, ceux des offreurs qu'il
