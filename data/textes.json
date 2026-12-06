@@ -141,7 +141,7 @@
       }
     }
   },
-  "note_methodologique": "Données {annee}{provisoire}. CSBM, DCSi et financement : DREES, comptes de la santé, édition {edition}, série révisée par rapport aux éditions précédentes (CSBM 2023 : 241,3 Md€, contre 249,0 Md€ dans l'édition antérieure). ONDAM réalisé : Commission des comptes de la sécurité sociale. Estimés : répartition du secteur hospitalier public, répartition interne des sous-objectifs de l'ONDAM. Emploi des ressources par les offreurs : comptes publiés (Insee, Ésane 2023 ; DREES, comptes de la santé et comptes des établissements), complétés d'hypothèses bornées par des fourchettes ; {profils}. Nœuds hachurés = estimation.",
+  "note_methodologique": "Données {annee}{provisoire}. CSBM, DCSi et financement : DREES, comptes de la santé, édition {edition}, série de l'édition {edition}, dont les niveaux diffèrent des éditions précédentes (CSBM 2023 : 241,3 Md€, contre 249,0 Md€ dans l'édition antérieure ; révisions de méthode et de champ, voir l'annexe sur les révisions du panorama de la DREES). ONDAM réalisé : Commission des comptes de la sécurité sociale. Estimés : répartition du secteur hospitalier public, répartition interne des sous-objectifs de l'ONDAM. Emploi des ressources par les offreurs : comptes publiés (Insee, Ésane 2023 ; DREES, comptes de la santé et comptes des établissements), complétés d'hypothèses bornées par des fourchettes ; {profils}. Nœuds hachurés = estimation.",
   "aide_diagramme": "Molette ou deux doigts : zoom · glisser le fond : déplacer · glisser un nœud : réordonner · survol, toucher ou Tab : montants des connecteurs · clic, second toucher ou Entrée : fiche · / : explorer et rechercher · P : mode présentation, Échap pour en sortir",
   "pied_de_page": {"signature": "Raphaël Veil", "prototype": "Prototype : chiffres en cours de fiabilisation"},
   "limites": {
@@ -154,7 +154,7 @@
       },
       {
         "titre": "Années et révisions",
-        "texte": "Toutes les années viennent de l'édition 2026 des comptes de la santé, qui révise les années antérieures : la CSBM 2023 y est de 241,3 Md€, contre 249,0 Md€ dans l'édition antérieure reprise par la version précédente du site, et la DCSi 2023 de 330,4 Md€ contre 325 Md€. La cause de cette révision reste à documenter. Les données 2025 sont provisoires, pour la DREES comme pour l'ONDAM."
+        "texte": "Toutes les années viennent de l'édition 2026 des comptes de la santé, qui révise les années antérieures : la CSBM 2023 y est de 241,3 Md€, contre 249,0 Md€ dans l'édition antérieure reprise par la version précédente du site, et la DCSi 2023 de 330,4 Md€ contre 325 Md€. Les niveaux diffèrent ainsi des éditions précédentes (révisions de méthode et de champ, voir l'annexe sur les révisions du panorama de la DREES). Les données 2025 sont provisoires, pour la DREES comme pour l'ONDAM."
       },
       {
         "titre": "Emploi des ressources",
@@ -166,7 +166,7 @@
       },
       {
         "titre": "ONDAM et DCSi",
-        "texte": "L'ONDAM affiché est le réalisé, non l'objectif voté ; 2021 et 2022 comprennent les dépenses liées à la crise sanitaire. À l'intérieur d'un sous-objectif, la répartition entre postes est déduite du financement de la CSBM par la Sécurité sociale, et non des données de l'assurance maladie ; les indemnités journalières 2021 sont estimées sur le seul régime général. En 2024, les sous-objectifs publiés totalisent 0,1 Md€ de moins que l'ONDAM : l'écart d'arrondi est affiché. La DCSi comprend la CSBM, les soins de longue durée, la prévention et la gouvernance, mais pas les indemnités journalières."
+        "texte": "L'ONDAM affiché est le réalisé, non l'objectif voté ; 2021 et 2022 comprennent les dépenses liées à la crise sanitaire. Pour 2021 à 2023, le montant retenu est le constat publié à l'automne de l'année suivante, seul disponible par sous-objectif ; la série révisée ultérieurement par la Commission des comptes donne 239,8, 246,9 et 248,4 Md€, contre 240,1, 247,1 et 247,9 Md€ affichés. À l'intérieur d'un sous-objectif, la répartition entre postes est déduite du financement de la CSBM par la Sécurité sociale, et non des données de l'assurance maladie ; les indemnités journalières 2021 sont estimées sur le seul régime général. En 2024, les sous-objectifs publiés totalisent 0,1 Md€ de moins que l'ONDAM : l'écart d'arrondi est affiché. La DCSi comprend la CSBM, les soins de longue durée, la prévention et la gouvernance, mais pas les indemnités journalières."
       },
       {
         "titre": "Sources",
