@@ -142,11 +142,8 @@
     }
   },
   "note_methodologique": "Données {annee}{provisoire}. CSBM, DCSi et financement : DREES, comptes de la santé, édition {edition}, série de l'édition {edition}, dont les niveaux diffèrent des éditions précédentes (CSBM 2023 : 241,3 Md€, contre 249,0 Md€ dans l'édition antérieure ; révisions de méthode et de champ, voir l'annexe sur les révisions du panorama de la DREES). ONDAM réalisé : Commission des comptes de la sécurité sociale. Estimés : répartition du secteur hospitalier public, répartition interne des sous-objectifs de l'ONDAM. Emploi des ressources par les offreurs : comptes publiés (Insee, Ésane 2023 ; DREES, comptes de la santé et comptes des établissements), complétés d'hypothèses bornées par des fourchettes ; {profils}. Nœuds hachurés = estimation.",
-  "aide_diagramme": "Molette ou deux doigts : zoom · glisser le fond : déplacer · glisser un nœud : réordonner · survol, toucher ou Tab : montants des connecteurs · clic, second toucher ou Entrée : fiche · P : mode présentation, Échap pour en sortir",
-  "pied_de_page": {
-    "signature": "Raphaël Veil",
-    "prototype": "Prototype : chiffres en cours de fiabilisation"
-  },
+  "aide_diagramme": "Molette ou deux doigts : zoom · glisser le fond : déplacer · glisser un nœud : réordonner · survol, toucher ou Tab : montants des connecteurs · clic, second toucher ou Entrée : fiche · / : explorer et rechercher · P : mode présentation, Échap pour en sortir",
+  "pied_de_page": {"signature": "Raphaël Veil", "prototype": "Prototype : chiffres en cours de fiabilisation"},
   "limites": {
     "titre": "Limites de cette version",
     "introduction": "Ce diagramme est un prototype : il donne des ordres de grandeur, et ses chiffres sont en cours de fiabilisation. Chaque fiche indique si le montant affiché est officiel, calculé ou estimé, et s'il a été contrôlé sur sa source. Les principales limites connues sont les suivantes.",
@@ -165,7 +162,7 @@
       },
       {
         "titre": "Filtres",
-        "texte": "Le filtre financeur attribue chaque flux en aval au financeur majoritaire de l'offreur. Le filtre profession ne couvre que l'exercice libéral, et sa portée change selon le niveau de détail. Le financeur « Entreprises », présent dans la seule DCSi, n'a pas de filtre."
+        "texte": "Un filtre (financeur, destination, profession) n'affiche que les flux qui le concernent, avec leur total. L'emploi des ressources n'est pas traçable par financeur : en aval d'un financeur, les montants sont calculés au prorata de sa part dans les recettes de chaque offreur, en supposant qu'un euro est employé de la même façon quel que soit son financeur (statut « calculé »). Le filtre profession ne couvre que l'exercice libéral et les centres de santé ; il détaille d'office la colonne des offreurs. Le financeur « Entreprises », présent dans la seule DCSi, n'a pas de filtre."
       },
       {
         "titre": "ONDAM et DCSi",
@@ -178,6 +175,14 @@
       {
         "titre": "Usage",
         "texte": "Sur téléphone, le diagramme est dessiné à la largeur minimale de l'écran d'ordinateur puis réduit : ses textes ne se lisent qu'après un zoom à deux doigts. Le tableau des flux en donne le contenu lisible à toute taille d'écran. Au clavier, les nœuds se parcourent dans l'ordre des colonnes ; ils ne se déplacent qu'à la souris."
+      },
+      {
+        "titre": "Mise en perspective",
+        "texte": "Les ratios des fiches sont calculés : euros par habitant (population au 1er janvier, INSEE, provisoire pour 2024 et 2025), part du PIB pour les agrégats (INSEE, comptes nationaux, 2025 provisoire), euros par professionnel (DREES, RPPS, praticiens ayant une activité libérale, exclusive ou mixte). Un montant par professionnel est une dépense rapportée à un effectif, et non un revenu : il couvre aussi les charges, les prélèvements et les achats. Faute d'effectif publié au 1er janvier, aucun ratio n'est donné pour les infirmiers ni pour les pharmacies. La décomposition par financeur d'un intermédiaire ou d'une destination est calculée au prorata."
+      },
+      {
+        "titre": "Comparaison d’années",
+        "texte": "Les écarts sont en euros courants, sans correction de l'inflation, entre deux années de l'édition 2026 des comptes de la santé ; la dernière année est provisoire. L'emploi des ressources reposant sur des profils d'une seule année, les écarts en aval ne reflètent que ceux des montants des offreurs."
       }
     ],
     "a_valider": true

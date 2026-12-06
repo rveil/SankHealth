@@ -283,6 +283,9 @@ test('clavier, tableau des flux, exports, présentation, légende', { skip: SAUT
       await page.getByLabel('Profession', { exact: true }).focus();
       await page.keyboard.press('p');
       assert.doesNotMatch(await racine.getAttribute('class'), /presentation/);
+      // la touche a choisi une profession dans la liste (« Pharmaciens ») : depuis
+      // le lot 3, ce filtre change la vue ; on revient à toutes les professions
+      await page.getByLabel('Profession', { exact: true }).selectOption('');
     });
 
     await t.test('légende de la vue affichée', async () => {

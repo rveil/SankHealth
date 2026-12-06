@@ -35,23 +35,27 @@ export function elementsAffiches(graphe, perimetre) {
 }
 
 // Lignes (tableaux de valeurs) de l'export.
-export function lignesCsv({ graphe, modele, donnees, annee, perimetre }) {
+export function lignesCsv({ graphe, modele, donnees, annee, perimetre, filtre = '', comparaison = null }) {
   const libPerimetre = modele.PERIMETRES[perimetre].libelle;
   const { noeuds, flux } = elementsAffiches(graphe, perimetre);
   const statut = p => LIBELLES_STATUT[p ? p.statut : 'estime'];
   const controle = p => (p && p.controle) || '';
   const sources = n => sourcesDuNoeud(modele, donnees, n);
-  const donneesAnnee = modele.YEARS[annee] && modele.YEARS[annee].provisoire ? 'provisoires' : '';
-  const lignes = [ENTETES];
+  // colonne « Données » : année provisoire, vue filtrée (montants au prorata)
+  const donneesAnnee = [modele.YEARS[annee] && modele.YEARS[annee].provisoire ? 'provisoires' : '', filtre].filter(Boolean).join(' ; ');
+  // comparaison d'années : trois colonnes de plus (montant de référence, écarts)
+  const c = comparaison;
+  const enPlus = e => (c ? [e ? nombreFr(e.ref) : '', e ? nombreFr(e.ecart) : '', e && e.pct != null ? (100 * e.pct).toFixed(1).replace('.', ',') : ''] : []);
+  const lignes = [c ? [...ENTETES, `Montant ${c.annee}`, `Écart ${c.annee}-${annee} (Md€, euros courants)`, `Écart ${c.annee}-${annee} (%)`] : ENTETES];
   for (const n of noeuds) {
     lignes.push(['Nœud', n.id, n.label, COLONNES[n.col], '', '', nombreFr(n.value), 'Md€', annee, libPerimetre,
-      statut(n.prov), controle(n.prov), sources(n).join(' ; '), donneesAnnee]);
+      statut(n.prov), controle(n.prov), sources(n).join(' ; '), donneesAnnee, ...enPlus(c && c.noeuds[n.id])]);
   }
   for (const l of flux) {
     const a = graphe.nodes[l.a], b = graphe.nodes[l.b];
     const src = [...new Set([...sources(a), ...sources(b)])];
     lignes.push(['Flux', l.a + '>' + l.b, a.label + ' → ' + b.label, '', a.label, b.label, nombreFr(l.value), 'Md€', annee, libPerimetre,
-      statut(l.prov), controle(l.prov), src.join(' ; '), donneesAnnee]);
+      statut(l.prov), controle(l.prov), src.join(' ; '), donneesAnnee, ...enPlus(c && c.liens[l.a + '>' + l.b])]);
   }
   return lignes;
 }

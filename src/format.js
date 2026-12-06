@@ -40,3 +40,21 @@ export function dateLongue(iso) {
   const [a, m, j] = iso.split('-').map(Number);
   return `${j === 1 ? '1er' : j} ${MOIS[m - 1]} ${a}`;
 }
+
+// Montant en euros, arrondi (ratios par habitant, par professionnel) :
+// séparateur de milliers insécable fine, « 3 760 € ».
+export function fmtEuros(v) {
+  const arrondi = v >= 100000 ? Math.round(v / 1000) * 1000 : v >= 1000 ? Math.round(v / 10) * 10 : Math.round(v);
+  return arrondi.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ESPACE + '€';
+}
+
+// Variation signée : « +12 Md€ », « −0,4 Md€ » ; « +5,3 % ».
+export function fmtEcart(v) {
+  const s = v > 0 ? '+' : v < 0 ? '−' : '';
+  const a = Math.abs(v);
+  return s + (a >= 10 ? Math.round(a) : a.toFixed(1)).toString().replace('.', ',') + ESPACE + 'Md€';
+}
+export function pctEcart(r) {
+  const s = r > 0 ? '+' : r < 0 ? '−' : '';
+  return s + Math.abs(100 * r).toFixed(1).replace('.', ',') + ESPACE + '%';
+}
