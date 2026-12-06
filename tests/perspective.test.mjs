@@ -60,7 +60,7 @@ test('ratios : rien n’est affiché sans donnée de contexte ; un ratio est cal
   // par professionnel : seulement avec un effectif publié
   for (const id of Object.keys(donnees.perspective.correspondances_effectifs || {})) {
     const e = effectif(donnees, id, Y);
-    const mm = montantEntite(modele, { ...E, detail: { fin: false, off: true, dest: false } }, id, Y);
+    const mm = montantEntite(modele, { ...E, entite: id }, id, Y);
     const rr = ratios(donnees, id, mm, Y);
     assert.equal(!!rr.parProfessionnel, !!(e && e.valeur > 0), id);
   }

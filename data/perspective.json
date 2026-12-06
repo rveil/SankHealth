@@ -1,7 +1,166 @@
 {
-  "description": "Données de mise en perspective (lot 3) : population, PIB, effectifs de professionnels de santé. Chaque série est un enregistrement chiffré (source, référence, statut, date de contrôle). Une année absente n'est pas affichée.",
-  "population": null,
-  "pib": null,
-  "effectifs": null,
-  "correspondances_effectifs": {}
+  "description": "Données de mise en perspective (lot 3) : population, PIB, effectifs de professionnels de santé. Chaque série est un enregistrement chiffré (source, référence, statut, date de contrôle). Une année absente n'est pas affichée ; un ratio (par habitant, par professionnel, part du PIB) est calculé à l'affichage, avec le statut le moins bon de ses composantes.",
+  "population": {
+    "par_annee": {
+      "2021": {"france": 67.697091},
+      "2022": {"france": 68.060207},
+      "2023": {"france": 68.404843},
+      "2024": {"france": 68.638377},
+      "2025": {"france": 68.851996}
+    },
+    "unite": "millions d'habitants",
+    "annee": null,
+    "statut": "officiel",
+    "source": "insee_bilan_demo_2025",
+    "reference": "INSEE, Bilan démographique 2025, Chiffres détaillés, tableau POP1 « Population au 1er janvier et composantes de l'évolution démographique » (fichier 1_Pop_annu_compo_evol.xlsx, onglet FR, colonne « Population au 1er janvier »). Contrôle croisé : INSEE, Chiffres-clés « Population au 1er janvier » (fichier demo-pop-france.xlsx).",
+    "date_controle": "2026-12-06",
+    "provisoires": ["2024", "2025"],
+    "note": "Population au 1er janvier de l'année, France y compris Mayotte. 2024 et 2025 provisoires (arrêtées fin 2025). Le montant d'une année est rapporté à la population au 1er janvier de cette année."
+  },
+  "pib": {
+    "par_annee": {
+      "2021": {"france": 2508.102},
+      "2022": {"france": 2653.997},
+      "2023": {"france": 2833.826},
+      "2024": {"france": 2935.236},
+      "2025": {"france": 2991.056}
+    },
+    "unite": "Md€",
+    "annee": null,
+    "statut": "officiel",
+    "source": "insee_comptes_nation_2025",
+    "reference": "INSEE, Comptes nationaux annuels base 2020, tableau 1.101 « Le produit intérieur brut et ses composantes à prix courants », onglet « T_1101 en niveau », ligne B1GQ « Produit intérieur brut », unité milliard d'euros, champ France entière",
+    "date_controle": "2026-12-06",
+    "provisoires": ["2025"],
+    "note": "PIB en euros courants. 2025 : compte provisoire ; 2024 : semi-définitif ; 2021 à 2023 : définitifs."
+  },
+  "effectifs": {
+    "par_annee": {
+      "2021": {
+        "generalistes_liberal": 57533,
+        "generalistes_mixte": 8365,
+        "generalistes_total": 100621,
+        "specialistes_liberal": 42895,
+        "specialistes_mixte": 19105,
+        "specialistes_total": 127325,
+        "kines_liberal": 76004,
+        "kines_mixte": 2359,
+        "kines_total": 94895,
+        "sages_femmes_liberal": 5471,
+        "sages_femmes_mixte": 2458,
+        "sages_femmes_total": 23541,
+        "dentistes_liberal": 34010,
+        "dentistes_mixte": 2885,
+        "dentistes_total": 43134
+      },
+      "2022": {
+        "generalistes_liberal": 57033,
+        "generalistes_mixte": 8437,
+        "generalistes_total": 99941,
+        "specialistes_liberal": 43066,
+        "specialistes_mixte": 18974,
+        "specialistes_total": 128917,
+        "kines_liberal": 78047,
+        "kines_mixte": 2370,
+        "kines_total": 97241,
+        "sages_femmes_liberal": 5915,
+        "sages_femmes_mixte": 2432,
+        "sages_femmes_total": 23764,
+        "dentistes_liberal": 34246,
+        "dentistes_mixte": 2989,
+        "dentistes_total": 44154
+      },
+      "2023": {
+        "generalistes_liberal": 56738,
+        "generalistes_mixte": 8567,
+        "generalistes_total": 99457,
+        "specialistes_liberal": 43679,
+        "specialistes_mixte": 19143,
+        "specialistes_total": 130686,
+        "kines_liberal": 81000,
+        "kines_mixte": 2487,
+        "kines_total": 100569,
+        "sages_femmes_liberal": 6219,
+        "sages_femmes_mixte": 2475,
+        "sages_femmes_total": 24354,
+        "dentistes_liberal": 34524,
+        "dentistes_mixte": 3122,
+        "dentistes_total": 45249
+      },
+      "2024": {
+        "generalistes_liberal": 55747,
+        "generalistes_mixte": 9308,
+        "generalistes_total": 99009,
+        "specialistes_liberal": 44370,
+        "specialistes_mixte": 19812,
+        "specialistes_total": 134407,
+        "kines_liberal": 83869,
+        "kines_mixte": 2705,
+        "kines_total": 104231,
+        "sages_femmes_liberal": 6352,
+        "sages_femmes_mixte": 2607,
+        "sages_femmes_total": 25404,
+        "dentistes_liberal": 34447,
+        "dentistes_mixte": 3205,
+        "dentistes_total": 45779
+      },
+      "2025": {
+        "generalistes_liberal": 55841,
+        "generalistes_mixte": 9696,
+        "generalistes_total": 100019,
+        "specialistes_liberal": 44898,
+        "specialistes_mixte": 20063,
+        "specialistes_total": 137195,
+        "kines_liberal": 87044,
+        "kines_mixte": 2773,
+        "kines_total": 108033,
+        "sages_femmes_liberal": 6593,
+        "sages_femmes_mixte": 2614,
+        "sages_femmes_total": 25760,
+        "dentistes_liberal": 35464,
+        "dentistes_mixte": 3672,
+        "dentistes_total": 47636
+      }
+    },
+    "unite": "personnes",
+    "annee": null,
+    "statut": "officiel",
+    "source": "drees_demographie_ps",
+    "reference": "DREES, « La démographie des professionnels de santé depuis 2012 », pièces jointes RPPS 2012-2026 (médecins, masseurs-kinésithérapeutes, sages-femmes, chirurgiens-dentistes), onglet Effectifs, France entière, ensemble des âges et des sexes ; actifs occupés au 1er janvier ; clés *_liberal : exercice libéral exclusif ; *_mixte : exercice mixte (libéral et salarié) ; *_total : tous modes d'exercice.",
+    "date_controle": "2026-12-06",
+    "champ": "actifs au 1er janvier",
+    "note": "Pas d'effectif infirmier au 1er janvier publié par la DREES (données RPPS jugées de qualité insuffisante) : aucun ratio par professionnel pour les infirmiers. Pharmaciens : pas de modalité « titulaire d'officine » ; aucun ratio pour les pharmacies. 2024 : extraction RPPS au 30 septembre, activité reconstruite au 1er janvier par la DREES."
+  },
+  "correspondances_effectifs": {
+    "mg": {
+      "cles": ["generalistes_liberal", "generalistes_mixte"],
+      "libelle": "médecins généralistes ayant une activité libérale",
+      "champ": "exercice libéral exclusif ou mixte"
+    },
+    "ms": {
+      "cles": ["specialistes_liberal", "specialistes_mixte"],
+      "libelle": "médecins spécialistes ayant une activité libérale",
+      "champ": "exercice libéral exclusif ou mixte"
+    },
+    "agg_med": {
+      "cles": ["generalistes_liberal", "generalistes_mixte", "specialistes_liberal", "specialistes_mixte"],
+      "libelle": "médecins ayant une activité libérale",
+      "champ": "exercice libéral exclusif ou mixte"
+    },
+    "mk": {
+      "cles": ["kines_liberal", "kines_mixte"],
+      "libelle": "masseurs-kinésithérapeutes ayant une activité libérale",
+      "champ": "exercice libéral exclusif ou mixte"
+    },
+    "sage_femmes": {
+      "cles": ["sages_femmes_liberal", "sages_femmes_mixte"],
+      "libelle": "sages-femmes ayant une activité libérale",
+      "champ": "exercice libéral exclusif ou mixte"
+    },
+    "dentistes": {
+      "cles": ["dentistes_liberal", "dentistes_mixte"],
+      "libelle": "chirurgiens-dentistes ayant une activité libérale",
+      "champ": "exercice libéral exclusif ou mixte"
+    }
+  }
 }
