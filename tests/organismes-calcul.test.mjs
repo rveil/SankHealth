@@ -1,0 +1,139 @@
+// src/organismes.js : décomposition d'un nœud par organisme (sans navigateur).
+
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { lireJson } from './aides.mjs';
+import { decomposerNoeud, montantNoeud, noeudsAvecOrganismes, ficheOrganisme, partAnnee, mesuresAnnee } from '../src/organismes.js';
+
+const donnees = { organismes: lireJson('data/organismes.json'), consommation: lireJson('data/consommation.json'), agregats: lireJson('data/agregats.json') };
+const ANNEES = [2021, 2022, 2023, 2024, 2025];
+const proche = (a, b, tol = 1e-5) => Math.abs(a - b) <= tol;
+const ligne = (g, id) => g.lignes.find(l => l.id === id);
+
+test('nœuds avec organismes : financeurs et offreurs', () => {
+  const n = Object.fromEntries(noeudsAvecOrganismes(donnees).map(x => [x.noeud, x.organismes]));
+  for (const id of ['secu', 'amc', 'aphp', 'chu_chr', 'ch', 'autres_pub', 'espic', 'cliniques']) assert.ok(n[id] > 0, id);
+  assert.ok(!('menages' in n));
+});
+
+test('montant du nœud : financeur détaillé, financeur regroupé, offreur', () => {
+  const a = donnees.agregats.annees[2025].financement_csbm.valeurs;
+  assert.ok(proche(montantNoeud(donnees, 'secu', 2025, 'amo').valeur, a.amo, 1e-9));
+  assert.ok(proche(montantNoeud(donnees, 'secu', 2025).valeur, a.amo + a.etat, 1e-9));
+  assert.ok(proche(montantNoeud(donnees, 'amc', 2025).valeur, a.amc, 1e-9));
+  const cl = donnees.consommation.offreurs.find(o => o.id === 'cliniques').financement.par_annee[2025];
+  assert.ok(proche(montantNoeud(donnees, 'cliniques', 2025).valeur, Object.values(cl).reduce((t, v) => t + v, 0), 1e-9));
+  assert.equal(montantNoeud(donnees, 'inconnu', 2025), null);
+});
+
+test('Sécurité sociale (AMO) : parts, montants rapportés, écart de champ affiché', () => {
+  for (const annee of ANNEES) {
+    const g = decomposerNoeud(donnees, 'secu', annee).groupes.find(x => x.detail === 'amo');
+    assert.ok(g, `${annee} : groupe AMO`);
+    // les parts totalisent 100 % : la somme rapportée retrouve le nœud
+    assert.ok(Math.abs(g.ecartRepartition) < 5e-6 * g.montantNoeud.valeur, `${annee} : écart de répartition ${g.ecartRepartition}`); // parts arrondies à 6 décimales
+    // l'écart de champ est celui de l'ensemble, positif, jamais absorbé
+    const e = g.ecartsChamp.find(x => x.nom === 'ecart_champ');
+    assert.ok(e && e.ecart > 40 && proche(e.ecart, e.total_source - e.montant_noeud, 2e-6) && proche(e.montant_noeud, g.montantNoeud.valeur, 1e-9), `${annee} : écart de champ`);
+    // la CCMSA recouvre ses deux régimes : elle n'entre pas dans la somme
+    const ccmsa = ligne(g, 'ccmsa');
+    assert.equal(ccmsa.inclusDansSomme, false);
+    assert.deepEqual(ccmsa.recouvre, ['msa_exploitants', 'msa_salaries']);
+    // le régime général est majoritaire
+    const rg = ligne(g, 'regime_general');
+    assert.ok(rg.montantRapporte.valeur > 0.85 * g.montantNoeud.valeur);
+    // une part appliquée à un autre champ est une estimation, non contrôlée
+    for (const l of g.lignes.filter(x => x.inclusDansSomme)) {
+      assert.equal(l.montantRapporte.statut, 'estime', l.id);
+      assert.equal(l.statut, 'estime', l.id);
+      assert.equal(l.controle, null, l.id);
+      assert.ok(l.sources.length >= 1 && l.mesures.length >= 1, l.id);
+    }
+    // sans part, la caisse garde son montant dans son champ, sans montant rapporté
+    const cnam = ligne(g, 'cnam');
+    assert.equal(cnam.montantRapporte, null);
+    assert.equal(cnam.inclusDansSomme, false);
+    assert.ok(cnam.mesures[0].valeurs.charges_nettes > 200);
+  }
+});
+
+test('Sécurité sociale (État) : l’AME garde son champ et son écart propres', () => {
+  const g = decomposerNoeud(donnees, 'secu', 2024).groupes.find(x => x.detail === 'etat');
+  assert.ok(g);
+  const ame = ligne(g, 'etat_ame');
+  assert.equal(ame.mesures[0].valeurs.total_ame, 1.1592);
+  assert.equal(ame.montantRapporte, null);
+  assert.ok(ame.ecartChamp && proche(ame.ecartChamp.ecart, ame.ecartChamp.total_source - ame.ecartChamp.montant_noeud, 2e-6));
+  assert.equal(ame.statut, 'officiel');
+});
+
+test('organismes complémentaires : mêmes champs, somme exacte, comptes de la DREES en regard', () => {
+  for (const annee of ANNEES) {
+    const g = decomposerNoeud(donnees, 'amc', annee).groupes[0];
+    assert.equal(g.lignes.length, 3);
+    assert.ok(Math.abs(g.ecartRepartition) < 1e-5, `${annee} : ${g.ecartRepartition}`);
+    for (const l of g.lignes) {
+      // même champ que le nœud : le montant rapporté est le montant CSBM de la famille, calculé et non estimé
+      const csbm = l.mesures.find(m => m.objet === 'csbm_prestations').valeurs.csbm;
+      assert.ok(proche(l.montantRapporte.valeur, csbm, 2e-5), `${annee} ${l.id}`);
+      assert.equal(l.montantRapporte.statut, 'calcule');
+      assert.equal(l.statut, 'calcule'); // part calculée, montants officiels, nœud officiel
+      assert.equal(Boolean(l.mesures.find(m => m.objet === 'comptes_oc')), annee <= 2024, `${annee} : comptes OC`);
+    }
+    // les comptes de la DREES (prestations hors champ de la CSBM) donnent un écart visible en 2021-2024, absent en 2025
+    const ecarts = g.ecartsChamp.map(e => e.nom);
+    assert.ok(ecarts.includes('ecart_champ'));
+    assert.equal(ecarts.includes('ecart_champ_prestations_oc'), annee <= 2024);
+    if (annee <= 2024) assert.ok(g.ecartsChamp.find(e => e.nom === 'ecart_champ_prestations_oc').ecart > 0);
+  }
+});
+
+test('hôpitaux publics : la décomposition par catégorie retrouve le nœud à partir de 2022, avec ses limites avant', () => {
+  for (const noeud of ['aphp', 'chu_chr', 'ch', 'autres_pub', 'espic']) {
+    for (const annee of ANNEES) {
+      const g = decomposerNoeud(donnees, noeud, annee).groupes[0];
+      const tol = annee === 2021 ? 0.1 * g.montantNoeud.valeur : 2e-3; // 2021 : parts ATIH 2021 (couverture des ESPIC à 92 %) ≠ poids fondés sur 2022, écart visible
+      assert.ok(Math.abs(g.ecartRepartition) <= tol, `${noeud} ${annee} : écart de répartition ${g.ecartRepartition} pour un nœud de ${g.montantNoeud.valeur}`);
+      for (const l of g.lignes.filter(x => x.part)) {
+        assert.equal(l.montantRapporte.statut, 'estime', `${noeud} ${l.id}`);
+        assert.equal(l.part.reportee, annee > 2022, `${noeud} ${l.id} ${annee}`);
+        // produits de l'ATIH : disponibles de 2020 à 2022 seulement
+        assert.equal(l.mesures.length > 0, annee <= 2022, `${l.id} ${annee}`);
+        if (annee > 2022) assert.match(l.absence, /non publié/);
+      }
+    }
+  }
+  // AP-HP : seul le montant rapporté de la catégorie CHU existe ; aucun montant propre n'est inventé
+  const apHp = decomposerNoeud(donnees, 'aphp', 2022).groupes[0];
+  assert.deepEqual(apHp.lignes.map(l => l.id).sort(), ['aphp', 'chu']);
+  assert.match(ligne(apHp, 'aphp').absence, /non publié à cette maille/);
+  assert.equal(ligne(apHp, 'chu').montantRapporte.fraction > 0 && ligne(apHp, 'chu').montantRapporte.fraction < 0.5, true);
+  // écart de champ : produits ATIH et financement de la CSBM, affichés tels quels
+  const e = decomposerNoeud(donnees, 'ch', 2022).groupes[0].ecartsChamp.find(x => x.nom === 'ecart_champ');
+  assert.ok(e && proche(e.ecart, e.total_source - e.montant_noeud, 2e-6));
+});
+
+test('cliniques privées : montant du poste p12000, pas de part', () => {
+  const g = decomposerNoeud(donnees, 'cliniques', 2025).groupes[0];
+  assert.equal(g.lignes.length, 1);
+  assert.equal(g.lignes[0].montantRapporte, null);
+  assert.equal(g.lignes[0].statut, 'officiel');
+});
+
+test('fiche d’un organisme : une ligne par année et par nœud', () => {
+  const f = ficheOrganisme(donnees, 'chu');
+  assert.deepEqual(f.annees.map(a => a.annee), ANNEES);
+  assert.deepEqual(f.annees[0].noeuds.map(n => n.noeud), ['aphp', 'chu_chr']);
+  const f2 = ficheOrganisme(donnees, 'regime_general', [2025]);
+  assert.equal(f2.annees[0].noeuds.length, 1);
+  assert.ok(f2.annees[0].noeuds[0].part.valeur > 0.9);
+  assert.equal(ficheOrganisme(donnees, 'inconnu'), null);
+});
+
+test('part d’une année sans donnée : report de la plus récente, signalé', () => {
+  const chu = donnees.organismes.organismes.find(o => o.id === 'chu');
+  assert.equal(partAnnee(chu, 2022).reportee, false);
+  assert.deepEqual([partAnnee(chu, 2024).annee, partAnnee(chu, 2024).reportee], [2022, true]);
+  assert.equal(partAnnee(chu, 2020), null);
+  assert.equal(mesuresAnnee(chu, 2020).length, 1);
+});

@@ -28,7 +28,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { versTexte } from './json.mjs';
-import { lireExtrait } from './importer-drees.mjs';
+import { lireExtrait, appliquer } from './importer-drees.mjs';
 
 const RACINE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const SORTIE = 'data/organismes.json';
@@ -142,6 +142,41 @@ export const AUTONOMIE = {
   2025: { v: 41772, source: 'ccss_2026_10', page: 42, rapport: 'octobre 2026' },
 };
 
+// Aide médicale de l'État : dépenses exécutées du programme 183 « Protection
+// maladie » (M€), Cour des comptes, note d'exécution budgétaire 2025 de la
+// mission Santé, tableau n° 11, colonne « Exécuté », p. 37 du PDF.
+export const AME = {
+  2021: { droit_commun: 923, soins_urgents: 70, total: 994.3 },
+  2022: { droit_commun: 943.8, soins_urgents: 70, total: 1014.3 },
+  2023: { droit_commun: 1076, soins_urgents: 70, total: 1146 },
+  2024: { droit_commun: 1087.8, soins_urgents: 70, total: 1159.2 },
+  2025: { droit_commun: 1137.8, soins_urgents: 70, total: 1208.75 },
+};
+
+// Comptes détaillés des organismes complémentaires santé (DREES, rapport annuel
+// sur la situation financière des organismes complémentaires), en M€ : extrait
+// sources/drees-oc/ du jeu « organismes_complementaires_comptes_detailles ».
+export const EXTRAIT_OC = 'sources/drees-oc/organismes_complementaires_comptes_detailles-2021-2024.csv';
+export const ANNEES_OC = [2021, 2022, 2023, 2024];
+export const NOMS_OC = { mutuelles: 'Mutuelles', institutions_prevoyance: 'Institutions de prévoyance', entreprises_assurance: "Entreprises d'assurance", ensemble: 'Ensemble' };
+export const POSTES_OC = {
+  cotisations: '1.1', autres_produits: '1.2', prestations: '2.1', frais_gestion_sinistres: '2.2', frais_acquisition: '2.3',
+  frais_administration: '2.4', autres_charges: '2.5', resultat_technique: '3',
+};
+// table[annee][famille][contrat][code] = M€
+export function lireOc(texte = fs.readFileSync(path.join(RACINE, EXTRAIT_OC), 'utf8')) {
+  const lignes = texte.replace(/^\uFEFF/, '').trim().split('\n');
+  const entete = lignes.shift().split(';');
+  const col = nom => entete.indexOf(nom);
+  const table = {};
+  for (const l of lignes) {
+    const c = l.split(';');
+    const [a, fam, contrat, code] = [c[col('annee')], c[col('type_d_organismes_complementaires')], c[col('type_de_contrats')], c[col('code_poste')]];
+    (((table[a] = table[a] || {})[fam] = table[a][fam] || {})[contrat] = table[a][fam][contrat] || {})[code] = Number(c[col('montant')]);
+  }
+  return table;
+}
+
 // ---------------------------------------------------------------------------
 // 2. Valeurs lues dans les notes d'analyse des comptes financiers de l'ATIH :
 // produits versés par l'assurance maladie (titre 1, y compris forfaits et
@@ -202,6 +237,8 @@ const LIBELLES_POSTES = {
 const REF_DREES = (poste, codes, annees = '2021 à 2025') =>
   `data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste ${poste}, financeurs ${codes} ; années ${annees}. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.`;
 
+const refOc = (famille, contrats, codes) => `DREES, jeu « organismes_complementaires_comptes_detailles » (rapport annuel sur la situation financière des organismes complémentaires, mis à jour le 16 décembre 2025), organismes : ${famille} ; contrats : ${contrats} ; codes de poste ${codes.join(', ')} ; années 2021 à 2024. Extrait conservé dans sources/drees-oc/.`;
+const CHAMP_PRESTATIONS_OC = 'Prestations des comptes des organismes complémentaires (rapport de la DREES : toutes garanties santé, y compris prestations hors CSBM comme les chambres particulières, les forfaits, la prévention non remboursable, et celles d’organismes hors champ des comptes de la santé) moins prestations de la famille dans la CSBM (comptes de la santé, f210 à f230). Champs différents, écart affiché et non rapproché.';
 const ref = (annee, cle, detail) => {
   const e = EDITIONS[annee];
   return `CCSS, rapport de ${e.rapport}, ${cle === 'branche' ? e.tabBranche : cle === 'cnam' ? e.tabCnam : e.tabRegimes}, p. ${e.pages[cle === 'regimes' ? 'regimes' : cle]} du PDF${detail ? ' ; ' + detail : ''}.`;
@@ -213,7 +250,69 @@ const refInval = (annee, ligne) => {
 
 function enr(champs) { return { ...champs }; }
 
-export function construire(table = lireExtrait()) {
+// ---------------------------------------------------------------------------
+// 4. Poids des cinq catégories d'établissements du secteur hospitalier public
+// (offreurs aphp, chu_chr, ch, autres_pub, espic) : répartition du poste p11000
+// « Soins hospitaliers publics » de la DREES. Remplace les montants 2023 du
+// prototype d'origine (sans source) :
+//   - parts des trois groupes de catégories dans les produits assurance maladie
+//     des notes ATIH 2022 (fourchette : étendue 2021-2022) : statut « calcule » ;
+//   - partage interne aux CHU (AP-HP / autres CHU) et aux centres hospitaliers
+//     (CH / autres établissements publics) : proportions du prototype, statut
+//     « estime », fourchette de ± 25 % de la proportion, non publié dans les
+//     sources lues.
+// ---------------------------------------------------------------------------
+
+export const POIDS_PROTOTYPE = { aphp: 9.5, chu_chr: 30, ch: 45, autres_pub: 9.2, espic: 6 };
+const MARGE_PARTAGE = 0.25;
+
+export function partsGroupes(a) {
+  const am = ATIH[a].am, s = CATEGORIES_ATIH.reduce((t, c) => t + am[c.id], 0);
+  return { chu: am.chu / s, ch: (am.ch_moins_20 + am.ch_20_70 + am.ch_70_150 + am.ch_plus_150) / s, espic: (am.espic_hors_clcc + am.clcc) / s };
+}
+
+const REF_ATIH_GROUPES = 'ATIH, notes d’analyse des comptes financiers 2022 (p. 27 du PDF) et 2021 (p. 21), tableau « Champ complet » de l’annexe 1, colonne « Produits Assurance Maladie » ; voir data/organismes.json, catégories d’établissements.';
+const CHAMP_POIDS = 'Les parts sont celles des produits versés par l’assurance maladie (titre 1 des comptes financiers, y compris forfaits et dotations, établissements répondants) ; elles sont appliquées au poste « Soins hospitaliers publics » de la CSBM, qui couvre tous les financeurs et la consommation de soins : les deux champs diffèrent.';
+
+export function poidsHopitaux() {
+  const g22 = partsGroupes(2022), g21 = partsGroupes(2021);
+  const borne = k => [Math.min(g21[k], g22[k]), Math.max(g21[k], g22[k])];
+  const groupe = (k, libelle) => enr({
+    valeur: r6(g22[k]), unite: 'part', annee: 2022, statut: 'calcule', source: 'atih_cf_2022', reference: REF_ATIH_GROUPES, date_controle: DATE,
+    methode: `Part du groupe « ${libelle} » dans la somme des produits assurance maladie des sept catégories ATIH (CHU ; centres hospitaliers en quatre tranches ; établissements privés à but non lucratif hors et dans les CLCC), en 2022. En 2021 : ${(100 * g21[k]).toFixed(1).replace('.', ',')} %. ${CHAMP_POIDS}`,
+  });
+  const partage = (cle, libelle) => enr({
+    valeur: r6(cle), unite: 'part', annee: 2023, statut: 'estime', source: 'prototype', reference: '', date_controle: null,
+    methode: `Partage ${libelle} : proportion des montants 2023 saisis à la main dans le prototype d’origine (${Object.entries(POIDS_PROTOTYPE).map(([k, v]) => `${k} ${String(v).replace('.', ',')}`).join(', ')}), sans source documentée. Partage non publié dans les sources lues. Fourchette : proportion ± 25 % (convention, faute de source).`,
+    fourchette: [r6(cle * (1 - MARGE_PARTAGE)), r6(Math.min(1, cle * (1 + MARGE_PARTAGE)))],
+  });
+  const pChu = POIDS_PROTOTYPE.aphp / (POIDS_PROTOTYPE.aphp + POIDS_PROTOTYPE.chu_chr);
+  const pCh = POIDS_PROTOTYPE.autres_pub / (POIDS_PROTOTYPE.ch + POIDS_PROTOTYPE.autres_pub);
+  const gChu = groupe('chu', 'CHU (AP-HP vraisemblablement comprise)'), gCh = groupe('ch', 'centres hospitaliers et autres établissements publics'), gEspic = groupe('espic', 'ESPIC, CLCC compris');
+  const pc = partage(pChu, 'AP-HP / autres CHU'), pch = partage(pCh, 'autres établissements publics / centres hospitaliers');
+  const [cb, hb, eb] = [borne('chu'), borne('ch'), borne('espic')];
+  const noteGlobale = 'Partage interne au groupe non publié dans les sources lues.';
+  const avec = (valeur, fourchette, libelle, composantes, extra = {}) => ({
+    valeur: r6(valeur), unite: 'part', annee: 2022, statut: 'estime', source: 'atih_cf_2022', reference: REF_ATIH_GROUPES, date_controle: null,
+    methode: `${libelle} ${CHAMP_POIDS} Fourchette : étendue 2021-2022 de la part du groupe ; pour les offreurs d’un groupe partagé, elle combine aussi la fourchette du partage interne (statut « estime »).`,
+    fourchette: fourchette.map(r6), composantes, ...extra,
+  });
+  return {
+    aphp: avec(g22.chu * pChu, [cb[0] * pc.fourchette[0], cb[1] * pc.fourchette[1]], 'Poids de l’AP-HP : part du groupe CHU (ATIH 2022) multipliée par le partage AP-HP / autres CHU du prototype.', [gChu, pc], { note: noteGlobale }),
+    chu_chr: avec(g22.chu * (1 - pChu), [cb[0] * (1 - pc.fourchette[1]), cb[1] * (1 - pc.fourchette[0])], 'Poids des autres CHU / CHR : part du groupe CHU (ATIH 2022) multipliée par le complément du partage AP-HP / autres CHU.', [gChu, pc], { note: noteGlobale }),
+    ch: avec(g22.ch * (1 - pCh), [hb[0] * (1 - pch.fourchette[1]), hb[1] * (1 - pch.fourchette[0])], 'Poids des centres hospitaliers : part du groupe centres hospitaliers et autres établissements publics (ATIH 2022) multipliée par le complément du partage CH / autres établissements publics.', [gCh, pch], { note: noteGlobale }),
+    autres_pub: avec(g22.ch * pCh, [hb[0] * pch.fourchette[0], hb[1] * pch.fourchette[1]], 'Poids des autres établissements publics : part du groupe centres hospitaliers et autres établissements publics (ATIH 2022) multipliée par le partage du prototype ; l’ATIH ne distingue pas cette catégorie.', [gCh, pch], { note: noteGlobale }),
+    espic: avec(g22.espic, eb, 'Poids des ESPIC : part des établissements privés à but non lucratif, CLCC compris (ATIH 2022).', [gEspic]),
+  };
+}
+
+// Remplace, dans la consommation, les poids des offreurs du secteur hospitalier public.
+export function appliquerPoids(consommation) {
+  const poids = poidsHopitaux();
+  for (const o of consommation.offreurs) if (poids[o.id]) o.drees.poids = poids[o.id];
+}
+
+export function construire(table = lireExtrait(), oc = lireOc()) {
   const csbm = (annee, poste, code) => table[annee][poste].montants[code];
 
   // --- base de répartition des régimes, par année -------------------------
@@ -240,6 +339,7 @@ export function construire(table = lireExtrait()) {
     id: 'regime_general', libelle: 'Régime général (hors régimes distincts listés) et assurés rattachés à la CNAM', court: 'Régime général', type: 'regime',
     noeuds: ['secu'], noeud_detail: 'amo', caisse: 'cnam',
     champ: 'Reste des charges nettes du compte de la CNAM-Maladie (champ élargi de la PUMa) après déduction des charges « PUMa » des autres régimes de la fiche 4.16 : régime général, sections locales mutualistes, et assurés d’autres régimes rattachés à la CNAM pour le risque maladie (fonctionnaires, Banque de France, etc.). Comprend aussi les transferts aux fonds de l’ONDAM et les charges de gestion de la CNAM, que la source ne ventile pas par régime. Dérivé par soustraction : à lire comme un ordre de grandeur.',
+    note: 'À valider par l’auteur : lecture du champ de la PUMa (le compte de la CNAM retrace les charges de droit commun des autres régimes, équilibrés par dotation ; les charges « PUMa » de la fiche 4.16 en sont donc une part, déjà comprise dans les charges de la CNAM). Le montant obtenu par soustraction contient, en plus des prestations du régime général, les transferts aux fonds de l’ONDAM, les charges de gestion de la CNAM et les prestations des assurés rattachés à la CNAM dont le régime n’est pas listé.',
     mesures: ANNEES.map(a => enr({
       valeurs: { charges_cnam: md(CNAM[a].charges), puma_autres_regimes: md(base[a].puma), total: md(base[a].rg) },
       unite: 'Md€', annee: a, statut: 'calcule', source: EDITIONS[a].source,
@@ -312,9 +412,21 @@ export function construire(table = lireExtrait()) {
   });
   caisses.push({
     id: 'etat_ame', libelle: 'État (aide médicale de l’État)', court: 'État (AME)', type: 'caisse', noeuds: ['secu'], noeud_detail: 'etat',
-    champ: 'Dépense de l’État au titre de l’aide médicale de l’État (AME), financée par le programme budgétaire « Protection maladie » (à vérifier). Les documents budgétaires de l’État n’ont pas pu être consultés ; aucun montant n’est donné. Les « administrations publiques centrales et locales » des comptes de la santé (financeur f120) couvrent un champ plus large que l’AME.',
-    absence: 'non publié à cette maille dans les sources consultées (source non consultée : documents budgétaires de l’État)',
-    mesures: [],
+    champ: 'Dépenses exécutées du programme 183 « Protection maladie » du budget de l’État au titre de l’aide médicale de l’État : AME de droit commun, soins urgents et autres dispositifs (« Total AME » de la Cour des comptes). Ce sont des crédits exécutés, qui peuvent différer de la dépense effective facturée par l’assurance maladie (en 2023, 1,096 Md€ facturés pour l’AME de droit commun contre 1,076 Md€ exécutés ; en 2025, la note signale des dépenses effectives supérieures aux crédits). Le financeur « administrations publiques centrales et locales » des comptes de la santé (f120) couvre un champ plus large que l’AME.',
+    mesures: [enr({
+      par_annee: Object.fromEntries(ANNEES.map(a => [a, { droit_commun: r6(AME[a].droit_commun / 1000), soins_urgents: r6(AME[a].soins_urgents / 1000), total_ame: r6(AME[a].total / 1000) }])),
+      unite: 'Md€', annee: null, statut: 'officiel', source: 'ccomptes_neb_2025_sante',
+      reference: 'Cour des comptes, mission « Santé », note d’analyse de l’exécution budgétaire 2025, tableau n° 11 « Évolution des dépenses d’intervention du programme 183 », colonne « Exécuté » de chaque année, lignes « Dont AME de droit commun », « Dont soins urgents » et « Total AME », p. 37 du PDF.',
+      date_controle: DATE,
+      note: 'Millésimes 2021 à 2025 issus d’un même tableau. Le « Total AME » comprend aussi les autres dispositifs (autres AME, FIVA) ; il est repris tel que publié.',
+    })],
+    ecart_champ: enr({
+      par_annee: Object.fromEntries(ANNEES.map(a => [a, { total_source: r6(AME[a].total / 1000), montant_noeud: r6(csbm(a, 'p00000', 'f120')), ecart: r6(AME[a].total / 1000 - csbm(a, 'p00000', 'f120')) }])),
+      unite: 'Md€', annee: null, statut: 'calcule', source: 'ccomptes_neb_2025_sante',
+      reference: 'Cour des comptes, note d’exécution budgétaire 2025 de la mission « Santé », tableau n° 11, p. 37 du PDF. Nœud : ' + REF_DREES('p00000', 'f120'),
+      date_controle: DATE,
+      methode: 'Total AME exécuté (programme 183) moins financement de la CSBM par les administrations publiques centrales et locales (DREES, f120). Champs différents : l’AME comprend des dépenses hors CSBM (FIVA, autres dispositifs) et la CSBM de l’État comprend d’autres dépenses que l’AME ; l’écart n’est pas rapproché.',
+    }),
   });
   organismes.push(...caisses);
 
@@ -340,6 +452,29 @@ export function construire(table = lireExtrait()) {
       methode: 'Prestations de la famille ÷ prestations de l’ensemble des organismes complémentaires (f200), sur la CSBM. Les trois familles totalisent 100 %.',
     })],
     postes: LIBELLES_POSTES,
+    comptes_oc: [
+      enr({
+        par_annee: Object.fromEntries(ANNEES_OC.map(a => [a, Object.fromEntries(Object.entries(POSTES_OC).map(([cle, code]) => [cle, md(oc[a][NOMS_OC[f.id]].Ensemble[code])]))])),
+        unite: 'Md€', annee: null, statut: 'officiel', source: 'drees_oc_comptes', reference: refOc(NOMS_OC[f.id], 'Ensemble', Object.values(POSTES_OC)), date_controle: DATE,
+        note: 'Comptes des organismes qui couvrent le risque santé (cotisations collectées, prestations, frais, résultat technique). Non publié pour 2025.',
+      }),
+      enr({
+        par_annee: Object.fromEntries(ANNEES_OC.map(a => [a, {
+          prestations_individuel: md(oc[a][NOMS_OC[f.id]].Individuel['2.1']), prestations_collectif: md(oc[a][NOMS_OC[f.id]].Collectif['2.1']),
+          cotisations_individuel: md(oc[a][NOMS_OC[f.id]].Individuel['1.1']), cotisations_collectif: md(oc[a][NOMS_OC[f.id]].Collectif['1.1']),
+        }])),
+        unite: 'Md€', annee: null, statut: 'officiel', source: 'drees_oc_comptes', reference: refOc(NOMS_OC[f.id], 'Individuel et Collectif', ['1.1', '2.1']), date_controle: DATE,
+      }),
+    ],
+    ecart_champ: enr({
+      par_annee: Object.fromEntries(ANNEES_OC.map(a => [a, {
+        total_source: md(oc[a][NOMS_OC[f.id]].Ensemble['2.1']), montant_noeud: csbm(a, 'p00000', f.code),
+        ecart: r6(md(oc[a][NOMS_OC[f.id]].Ensemble['2.1']) - csbm(a, 'p00000', f.code)),
+      }])),
+      unite: 'Md€', annee: null, statut: 'calcule', source: 'drees_oc_comptes',
+      reference: refOc(NOMS_OC[f.id], 'Ensemble', ['2.1']) + ' Comparé à ' + REF_DREES('p00000', f.code, '2021 à 2024'), date_controle: DATE,
+      methode: CHAMP_PRESTATIONS_OC,
+    }),
   }));
   organismes.push(...famillesAmc);
 
@@ -387,6 +522,7 @@ export function construire(table = lireExtrait()) {
   const amoNoeud = a => csbm(a, 'p00000', 'f110');
   const regimesMaladie = {
     id: 'regimes_maladie', libelle: 'Branche maladie, tous régimes de base', noeuds: ['secu'], noeud_detail: 'amo',
+    note: 'À valider par l’auteur : la base de répartition (CNAM + charges spécifiques + invalidité spécifique, moins dotations d’équilibrage) retrouve le total publié de la branche maladie à 0,03 Md€ près chaque année, ce qui étaye la lecture du champ de la PUMa.',
     membres: [...new Set(organismes.filter(o => o.type === 'regime').map(o => o.id))],
     champ: 'Charges nettes de la branche maladie tous régimes de base de la CCSS, consolidées (hors doubles comptes entre la CNAM et les autres régimes) : prestations (ONDAM et hors ONDAM), transferts, gestion courante.',
     base: ANNEES.map(a => enr({
@@ -442,6 +578,19 @@ export function construire(table = lireExtrait()) {
       unite: 'Md€', annee: null, statut: 'calcule', source: 'drees_cns', reference: REF_DREES('p00000', 'f200, f210, f220, f230'), date_controle: DATE,
       methode: 'Même source et même champ que le nœud : pas d’écart de champ. La somme des trois familles est comparée au total des organismes complémentaires publié (écart nul à l’arrondi près).',
     }),
+    comptes_oc: enr({
+      par_annee: Object.fromEntries(ANNEES_OC.map(a => [a, Object.fromEntries(Object.entries(POSTES_OC).map(([cle, code]) => [cle, md(oc[a].Ensemble.Ensemble[code])]))])),
+      unite: 'Md€', annee: null, statut: 'officiel', source: 'drees_oc_comptes', reference: refOc('Ensemble', 'Ensemble', Object.values(POSTES_OC)), date_controle: DATE,
+    }),
+    ecart_champ_prestations_oc: enr({
+      par_annee: Object.fromEntries(ANNEES_OC.map(a => [a, {
+        total_source: md(oc[a].Ensemble.Ensemble['2.1']), montant_noeud: csbm(a, 'p00000', 'f200'),
+        ecart: r6(md(oc[a].Ensemble.Ensemble['2.1']) - csbm(a, 'p00000', 'f200')),
+      }])),
+      unite: 'Md€', annee: null, statut: 'calcule', source: 'drees_oc_comptes',
+      reference: refOc('Ensemble', 'Ensemble', ['2.1']) + ' Comparé à ' + REF_DREES('p00000', 'f200', '2021 à 2024'), date_controle: DATE,
+      methode: CHAMP_PRESTATIONS_OC,
+    }),
     taxe_solidarite_additionnelle: ANNEES.map(a => enr({
       valeur: md(CNAM[a].tsa), unite: 'Md€', annee: a, statut: 'officiel', source: EDITIONS[a].source,
       reference: ref(a, 'cnam', 'ligne « Taxe de solidarité additionnelle »'), date_controle: DATE,
@@ -450,16 +599,9 @@ export function construire(table = lireExtrait()) {
   };
 
   // --- hôpitaux publics : parts et proposition de poids -------------------
-  const proto = JSON.parse(fs.readFileSync(path.join(RACINE, 'data/consommation.json'), 'utf8')).offreurs
-    .filter(o => o.drees.poids).map(o => [o.id, o.drees.poids.valeur]);
-  const totalProto = proto.reduce((s, [, v]) => s + v, 0);
-  const partsProto = Object.fromEntries(proto.map(([id, v]) => [id, r6(v / totalProto)]));
-  const grp = (a) => {
-    const am = ATIH[a].am, s = sommeAtih(a);
-    return { chu: am.chu / s, ch: (am.ch_moins_20 + am.ch_20_70 + am.ch_70_150 + am.ch_plus_150) / s, autres_pub: 0, espic: (am.espic_hors_clcc + am.clcc) / s };
-  };
-  const g21 = grp(2021), g22 = grp(2022);
-  const borne = k => [r6(Math.min(g21[k], g22[k])), r6(Math.max(g21[k], g22[k]))];
+  const proto = Object.values(POIDS_PROTOTYPE).reduce((t, v) => t + v, 0);
+  const partsProto = Object.fromEntries(Object.entries(POIDS_PROTOTYPE).map(([id, v]) => [id, r6(v / proto)]));
+  const poids = poidsHopitaux();
 
   const hopitaux = {
     id: 'hopitaux_publics', libelle: 'Secteur hospitalier public et ESPIC', noeuds: ['aphp', 'chu_chr', 'ch', 'autres_pub', 'espic'],
@@ -478,18 +620,30 @@ export function construire(table = lireExtrait()) {
       date_controle: DATE,
       methode: 'Produits assurance maladie des établissements publics et privés à but non lucratif répondants (ATIH) moins financement par la Sécurité sociale du poste « Soins hospitaliers publics » (DREES, f110). L’ATIH compte les produits du titre 1, y compris dotations (MIGAC, aide à la contractualisation) et forfaits, sur les établissements répondants ; la DREES compte la consommation de soins de la CSBM du secteur public, ESPIC compris pour la majorité. L’écart n’est pas rapproché ligne à ligne.',
     })),
-    comparaison_poids_actuels: enr({
-      valeurs: partsProto, unite: 'part', annee: 2023, statut: 'calcule', source: 'prototype',
-      reference: 'data/consommation.json, offreurs[*].drees.poids (valeurs du prototype d’origine, sans source documentée), ramenées à leur somme.', date_controle: null,
-      methode: 'Poids de chaque offreur ÷ somme des cinq poids.',
+    poids_avant: enr({
+      valeurs: partsProto, unite: 'part', annee: 2023, statut: 'estime', source: 'prototype',
+      reference: 'Prototype d’origine : montants 2023 des offreurs aphp, chu_chr, ch, autres_pub et espic de data/consommation.json (drees.poids) avant le lot 5 (commit 170de82), sans référence documentée.', date_controle: null,
+      methode: 'Poids de chaque offreur dans la répartition du poste « Soins hospitaliers publics » avant le lot 5 : montants 2023 saisis à la main dans le prototype d’origine, sans source documentée (9,5 ; 30 ; 45 ; 9,2 ; 6), ramenés à leur somme.',
     }),
-    proposition_poids: enr({
-      valeurs: { chu: r6(g22.chu), ch: r6(g22.ch), autres_pub: 0, espic: r6(g22.espic) }, unite: 'part', annee: 2022, statut: 'estime', source: 'atih_cf_2022',
-      reference: 'ATIH, note d’analyse des comptes financiers 2022, p. 27 du PDF ; notes 2021 (p. 21) pour la fourchette.', date_controle: null,
-      methode: 'Parts de chaque groupe de catégories dans les produits assurance maladie (ATIH, 2022) : CHU (AP-HP vraisemblablement comprise, non précisé par l’ATIH) ; centres hospitaliers, toutes tailles, qui comprennent les « autres établissements publics » (l’ATIH n’a pas de catégorie séparée) ; privés à but non lucratif, centres de lutte contre le cancer compris. Hypothèse : la répartition de la dépense hospitalière publique de la CSBM (tous financeurs) suit celle des produits assurance maladie, et celle de 2022 vaut pour 2021 à 2025. Le partage entre « AP-HP » et « Autres CHU / CHR » n’est pas publié dans les sources consultées. La fourchette est l’étendue observée entre 2021 et 2022.',
-      fourchette: { chu: borne('chu'), ch: borne('ch'), autres_pub: [0, 0], espic: borne('espic') },
+    poids_appliques: enr({
+      valeurs: Object.fromEntries(Object.entries(poids).map(([id, p]) => [id, p.valeur])), unite: 'part', annee: 2022, statut: 'estime', source: 'atih_cf_2022',
+      reference: REF_ATIH_GROUPES, date_controle: null,
+      methode: 'Poids repris dans data/consommation.json (drees.poids de chaque offreur) : parts ATIH 2022 des groupes CHU, centres hospitaliers et ESPIC, partagées à l’intérieur des deux premiers groupes selon les proportions du prototype (partage non publié dans les sources lues). Voir le détail et les fourchettes dans consommation.json.',
+      fourchette: Object.fromEntries(Object.entries(poids).map(([id, p]) => [id, p.fourchette])),
     }),
   };
+
+  // Nom court de l'objet de chaque mesure (clé de lecture pour l'interface).
+  const OBJETS = {
+    regime: ['charges_nettes_branche_maladie'], categorie_etablissements: ['produits_assurance_maladie'],
+    cnam: ['compte_cnam_maladie'], ccmsa: ['charges_regimes_agricoles'], cnsa: ['depenses_branche_autonomie'], etat_ame: ['depenses_ame_executees'],
+    cliniques: ['csbm_soins_hospitaliers_prives'], famille_complementaires: ['csbm_prestations', 'csbm_prestations_par_poste'],
+  };
+  for (const o of organismes) {
+    const noms = OBJETS[o.id] || OBJETS[o.type] || [];
+    o.mesures = o.mesures.map((m, i) => ({ objet: noms[i] || noms[0], ...m }));
+    if (o.comptes_oc) o.comptes_oc = o.comptes_oc.map((m, i) => ({ objet: ['comptes_oc', 'comptes_oc_par_contrat'][i], ...m }));
+  }
 
   return {
     description: "Lecture par organisme (lot 5). Montants des régimes d'assurance maladie obligatoire, des caisses, des familles d'organismes complémentaires et des catégories d'établissements, chacun dans son champ d'origine nommé. Aucun de ces montants n'est la part « Sécurité sociale » ou « organismes complémentaires » de la CSBM : pour se rattacher à un nœud du diagramme, on en tire une part (clé de répartition, statut « calcule ») et l'écart de champ entre le total de la source et le montant du nœud est donné, jamais absorbé (champs ecart_champ). Fichier produit par outils/importer-organismes.mjs ; schéma décrit dans docs/architecture.md § 3.1 et § 3.4.",
@@ -499,8 +653,9 @@ export function construire(table = lireExtrait()) {
     lacunes: [
       { id: 'regimes_ccss_avant_2021', libelle: 'Régimes : avant 2021', motif: 'hors du périmètre demandé (2021 à 2025).' },
       { id: 'regimes_maille_fine', libelle: 'Régime général : ventilation du reste de la CNAM (transferts aux fonds, gestion) et des assurés rattachés', motif: 'non publié à cette maille dans la CCSS.' },
-      { id: 'ame', libelle: 'Aide médicale de l’État : montant', motif: 'source non consultée (documents budgétaires de l’État inaccessibles depuis l’environnement de travail).' },
-      { id: 'amc_gestion_contrats', libelle: 'Organismes complémentaires : frais de gestion, contrats individuels et collectifs, complémentaire santé solidaire par famille', motif: 'source non consultée : rapport de la DREES sur la situation financière des organismes complémentaires (édition 2025, en ligne sur drees.solidarites-sante.gouv.fr), inaccessible depuis l’environnement de travail.', source: 'drees_oc_2025' },
+      { id: 'ame_facturation', libelle: 'AME : dépense effective facturée par l’assurance maladie, par année', motif: 'non publié à cette maille dans les sources lues : la note d’exécution budgétaire de la Cour des comptes donne les crédits exécutés, et la facturation seulement pour certaines années.' },
+      { id: 'amc_2025', libelle: 'Organismes complémentaires : cotisations, frais de gestion et résultat en 2025', motif: 'non publié : les comptes détaillés de la DREES s’arrêtent à 2024 (rapport annuel publié en décembre 2025).' },
+      { id: 'amc_css', libelle: 'Organismes complémentaires : complémentaire santé solidaire par famille', motif: 'non publié à cette maille dans le jeu « comptes détaillés » lu.' },
       { id: 'etablissements_aphp', libelle: 'Établissements : AP-HP isolée des autres CHU', motif: 'non publié à cette maille dans les sources consultées ; compte financier de l’AP-HP (aphp.fr) inaccessible depuis l’environnement de travail.', source: 'aphp_cf_2023' },
       { id: 'etablissements_2023_2025', libelle: 'Établissements : produits par catégorie en 2023, 2024 et 2025', motif: 'notes d’analyse des comptes financiers de l’ATIH postérieures à 2022 non retrouvées sur le site de l’ATIH.' },
       { id: 'etablissements_disciplines', libelle: 'Établissements : dépense par discipline (MCO, psychiatrie, SMR, HAD) et par catégorie', motif: 'non publié à cette maille dans les sources consultées ; panorama « Les établissements de santé » de la DREES et ScanSanté (ATIH) inaccessibles depuis l’environnement de travail.' },
@@ -513,16 +668,23 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const sortie = construire();
   if (process.argv.includes('--ecrire')) {
     fs.writeFileSync(path.join(RACINE, SORTIE), versTexte(sortie));
-    console.log(`${SORTIE} écrit.`);
+    // poids des hôpitaux publics : réécrits dans consommation.json, dont le
+    // financement des offreurs est recalculé par l'import des comptes de la santé
+    const lire = f => JSON.parse(fs.readFileSync(path.join(RACINE, f), 'utf8'));
+    const consommation = lire('data/consommation.json'), agregats = lire('data/agregats.json');
+    appliquerPoids(consommation);
+    appliquer(lireExtrait(), agregats, consommation);
+    fs.writeFileSync(path.join(RACINE, 'data/consommation.json'), versTexte(consommation));
+    console.log(`${SORTIE} et les poids de data/consommation.json écrits.`);
   } else {
-    // Contrôle sans écriture : totaux de parts et écarts de consolidation.
+    // Contrôle sans écriture : totaux de parts, écarts de consolidation, poids.
     const ens = sortie.ensembles.find(e => e.id === 'regimes_maladie');
     for (const c of ens.consolidation) console.log(c.annee, c.valeurs);
     for (const a of ANNEES) {
       const s = sortie.organismes.filter(o => o.type === 'regime' && o.parts).reduce((t, o) => t + o.parts.find(p => p.annee === a).valeur, 0);
       console.log(a, 'somme des parts des régimes', r6(s));
     }
-    console.log(JSON.stringify(ens.ecart_champ.map(e => [e.annee, e.valeurs])));
-    console.log(JSON.stringify(sortie.ensembles.find(e => e.id === 'hopitaux_publics').proposition_poids.valeurs), JSON.stringify(sortie.ensembles.find(e => e.id === 'hopitaux_publics').comparaison_poids_actuels.valeurs));
+    const h = sortie.ensembles.find(e => e.id === 'hopitaux_publics');
+    console.log(JSON.stringify(h.poids_appliques.valeurs), JSON.stringify(h.poids_avant.valeurs));
   }
 }

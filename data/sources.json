@@ -332,6 +332,24 @@
       "url": "https://www.aphp.fr/sites/default/files/comptes_financiers_2023_0.pdf",
       "date_consultation": null,
       "note": "Non consulté : le site de l’AP-HP est inaccessible depuis l’environnement de travail. Adresse relevée par une recherche. À consulter pour isoler l’AP-HP de la catégorie « CHU » de l’ATIH."
+    },
+    "drees_oc_comptes": {
+      "libelle": "DREES — Organismes complémentaires santé, comptes détaillés (rapport 2025)",
+      "organisme": "DREES",
+      "titre": "Organismes complémentaires santé — Comptes détaillés (jeu « organismes_complementaires_comptes_detailles » de data.drees), issu du rapport 2025 sur la situation financière des organismes complémentaires assurant une couverture santé",
+      "edition": "Rapport 2025 (données 2011 à 2024), jeu mis à jour le 16 décembre 2025",
+      "url": "https://data.drees.solidarites-sante.gouv.fr/explore/dataset/organismes_complementaires_comptes_detailles/information/",
+      "date_consultation": "2026-12-06",
+      "note": "Produits, cotisations, prestations, frais de gestion et résultat technique par famille d’organismes (mutuelles, institutions de prévoyance, entreprises d’assurance) et par type de contrat (individuel, collectif), en M€. Extrait 2021-2024 conservé dans sources/drees-oc/ (voir LISEZMOI). Le rapport lui-même (page de la DREES) n’a pas pu être consulté : voir drees_oc_2025."
+    },
+    "ccomptes_neb_2025_sante": {
+      "libelle": "Cour des comptes — Mission « Santé », analyse de l’exécution budgétaire 2025",
+      "organisme": "Cour des comptes",
+      "titre": "Mission « Santé » du budget général de l’État — Note d’analyse de l’exécution budgétaire 2025",
+      "edition": "Exercice 2025 (note publiée en avril 2026)",
+      "url": "https://www.ccomptes.fr/sites/default/files/2026-04/NEB-2026-Sante.pdf",
+      "date_consultation": "2026-12-06",
+      "note": "Tableau n° 11, p. 37 du PDF : dépenses d’intervention du programme 183 « Protection maladie » (AME de droit commun, soins urgents, autres dispositifs), LFI et exécuté, 2021 à 2025. Extrait conservé dans sources/ccomptes/ (voir LISEZMOI)."
     }
   }
 }

@@ -11,8 +11,10 @@
       "noeud_detail": "amo",
       "caisse": "cnam",
       "champ": "Reste des charges nettes du compte de la CNAM-Maladie (champ élargi de la PUMa) après déduction des charges « PUMa » des autres régimes de la fiche 4.16 : régime général, sections locales mutualistes, et assurés d’autres régimes rattachés à la CNAM pour le risque maladie (fonctionnaires, Banque de France, etc.). Comprend aussi les transferts aux fonds de l’ONDAM et les charges de gestion de la CNAM, que la source ne ventile pas par régime. Dérivé par soustraction : à lire comme un ordre de grandeur.",
+      "note": "À valider par l’auteur : lecture du champ de la PUMa (le compte de la CNAM retrace les charges de droit commun des autres régimes, équilibrés par dotation ; les charges « PUMa » de la fiche 4.16 en sont donc une part, déjà comprise dans les charges de la CNAM). Le montant obtenu par soustraction contient, en plus des prestations du régime général, les transferts aux fonds de l’ONDAM, les charges de gestion de la CNAM et les prestations des assurés rattachés à la CNAM dont le régime n’est pas listé.",
       "mesures": [
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"charges_cnam": 233.966, "puma_autres_regimes": 17.433, "total": 216.533},
           "unite": "Md€",
           "annee": 2021,
@@ -23,6 +25,7 @@
           "methode": "Charges nettes de la CNAM-Maladie (champ élargi de la PUMa) moins la somme des charges « PUMa » des autres régimes (fiche 4.16, tableau 2). La différence regroupe le régime général stricto sensu et les assurés rattachés à la CNAM pour la maladie ; les transferts aux fonds de l’ONDAM et les charges de gestion de la CNAM y figurent, faute de ventilation publiée."
         },
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"charges_cnam": 240.672, "puma_autres_regimes": 17.783, "total": 222.889},
           "unite": "Md€",
           "annee": 2022,
@@ -33,6 +36,7 @@
           "methode": "Charges nettes de la CNAM-Maladie (champ élargi de la PUMa) moins la somme des charges « PUMa » des autres régimes (fiche 4.16, tableau 2). La différence regroupe le régime général stricto sensu et les assurés rattachés à la CNAM pour la maladie ; les transferts aux fonds de l’ONDAM et les charges de gestion de la CNAM y figurent, faute de ventilation publiée."
         },
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"charges_cnam": 242.405, "puma_autres_regimes": 17.796, "total": 224.609},
           "unite": "Md€",
           "annee": 2023,
@@ -43,6 +47,7 @@
           "methode": "Charges nettes de la CNAM-Maladie (champ élargi de la PUMa) moins la somme des charges « PUMa » des autres régimes (fiche 4.16, tableau 2). La différence regroupe le régime général stricto sensu et les assurés rattachés à la CNAM pour la maladie ; les transferts aux fonds de l’ONDAM et les charges de gestion de la CNAM y figurent, faute de ventilation publiée."
         },
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"charges_cnam": 251.361, "puma_autres_regimes": 17.2, "total": 234.161},
           "unite": "Md€",
           "annee": 2024,
@@ -53,6 +58,7 @@
           "methode": "Charges nettes de la CNAM-Maladie (champ élargi de la PUMa) moins la somme des charges « PUMa » des autres régimes (fiche 4.16, tableau 2). La différence regroupe le régime général stricto sensu et les assurés rattachés à la CNAM pour la maladie ; les transferts aux fonds de l’ONDAM et les charges de gestion de la CNAM y figurent, faute de ventilation publiée."
         },
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"charges_cnam": 260.866, "puma_autres_regimes": 17.937, "total": 242.929},
           "unite": "Md€",
           "annee": 2025,
@@ -127,6 +133,7 @@
       "champ": "Charges nettes de la branche maladie du régime, en millions d’euros convertis en Md€ : charges de droit commun (« PUMa »), déjà comprises dans les charges nettes de la CNAM, et prestations spécifiques du régime ; hors dotations d’équilibrage. Champ de la Commission des comptes de la sécurité sociale, distinct de la part « Sécurité sociale » de la CSBM.",
       "mesures": [
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"puma": 6.539, "specifique": 0.175, "total": 6.714},
           "unite": "Md€",
           "annee": 2021,
@@ -136,6 +143,7 @@
           "date_controle": "2026-12-06"
         },
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"puma": 6.608, "specifique": 0.194, "total": 6.802},
           "unite": "Md€",
           "annee": 2022,
@@ -145,6 +153,7 @@
           "date_controle": "2026-12-06"
         },
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"puma": 6.54, "specifique": 0.183, "total": 6.723},
           "unite": "Md€",
           "annee": 2023,
@@ -154,6 +163,7 @@
           "date_controle": "2026-12-06"
         },
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"puma": 6.116, "specifique": 0.192, "total": 6.308},
           "unite": "Md€",
           "annee": 2024,
@@ -163,6 +173,7 @@
           "date_controle": "2026-12-06"
         },
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"puma": 5.792, "specifique": 0.194, "total": 5.986},
           "unite": "Md€",
           "annee": 2025,
@@ -236,6 +247,7 @@
       "champ": "Charges nettes de la branche maladie du régime, en millions d’euros convertis en Md€ : charges de droit commun (« PUMa »), déjà comprises dans les charges nettes de la CNAM, et prestations spécifiques du régime ; hors dotations d’équilibrage. Champ de la Commission des comptes de la sécurité sociale, distinct de la part « Sécurité sociale » de la CSBM.",
       "mesures": [
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"puma": 5.477, "specifique": 0, "total": 5.477},
           "unite": "Md€",
           "annee": 2021,
@@ -245,6 +257,7 @@
           "date_controle": "2026-12-06"
         },
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"puma": 5.671, "specifique": 0, "total": 5.671},
           "unite": "Md€",
           "annee": 2022,
@@ -254,6 +267,7 @@
           "date_controle": "2026-12-06"
         },
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"puma": 5.724, "specifique": 0, "total": 5.724},
           "unite": "Md€",
           "annee": 2023,
@@ -263,6 +277,7 @@
           "date_controle": "2026-12-06"
         },
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"puma": 5.896, "specifique": 0, "total": 5.896},
           "unite": "Md€",
           "annee": 2024,
@@ -272,6 +287,7 @@
           "date_controle": "2026-12-06"
         },
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"puma": 6.697, "specifique": 0, "total": 6.697},
           "unite": "Md€",
           "annee": 2025,
@@ -344,6 +360,7 @@
       "champ": "Charges nettes de la branche maladie du régime, en millions d’euros convertis en Md€ : charges de droit commun (« PUMa »), déjà comprises dans les charges nettes de la CNAM, et prestations spécifiques du régime ; hors dotations d’équilibrage. Champ de la Commission des comptes de la sécurité sociale, distinct de la part « Sécurité sociale » de la CSBM.",
       "mesures": [
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"puma": 1.625, "specifique": 0.166, "total": 1.791},
           "unite": "Md€",
           "annee": 2021,
@@ -353,6 +370,7 @@
           "date_controle": "2026-12-06"
         },
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"puma": 1.643, "specifique": 0.181, "total": 1.824},
           "unite": "Md€",
           "annee": 2022,
@@ -362,6 +380,7 @@
           "date_controle": "2026-12-06"
         },
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"puma": 1.64, "specifique": 0.177, "total": 1.818},
           "unite": "Md€",
           "annee": 2023,
@@ -371,6 +390,7 @@
           "date_controle": "2026-12-06"
         },
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"puma": 1.564, "specifique": 0.188, "total": 1.752},
           "unite": "Md€",
           "annee": 2024,
@@ -380,6 +400,7 @@
           "date_controle": "2026-12-06"
         },
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"puma": 1.67, "specifique": 0.192, "total": 1.862},
           "unite": "Md€",
           "annee": 2025,
@@ -452,6 +473,7 @@
       "champ": "Charges nettes de la branche maladie du régime, en millions d’euros convertis en Md€ : charges de droit commun (« PUMa »), déjà comprises dans les charges nettes de la CNAM, et prestations spécifiques du régime ; hors dotations d’équilibrage. Champ de la Commission des comptes de la sécurité sociale, distinct de la part « Sécurité sociale » de la CSBM.",
       "mesures": [
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"puma": 0.86, "specifique": 0.413, "total": 1.274},
           "unite": "Md€",
           "annee": 2021,
@@ -461,6 +483,7 @@
           "date_controle": "2026-12-06"
         },
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"puma": 0.848, "specifique": 0.418, "total": 1.265},
           "unite": "Md€",
           "annee": 2022,
@@ -470,6 +493,7 @@
           "date_controle": "2026-12-06"
         },
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"puma": 0.83, "specifique": 0.409, "total": 1.239},
           "unite": "Md€",
           "annee": 2023,
@@ -479,6 +503,7 @@
           "date_controle": "2026-12-06"
         },
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"puma": 0.647, "specifique": 0.414, "total": 1.061},
           "unite": "Md€",
           "annee": 2024,
@@ -488,6 +513,7 @@
           "date_controle": "2026-12-06"
         },
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"puma": 0.647, "specifique": 0.41, "total": 1.057},
           "unite": "Md€",
           "annee": 2025,
@@ -560,6 +586,7 @@
       "champ": "Charges nettes de la branche maladie du régime, en millions d’euros convertis en Md€ : charges de droit commun (« PUMa »), déjà comprises dans les charges nettes de la CNAM, et prestations spécifiques du régime ; hors dotations d’équilibrage. Champ de la Commission des comptes de la sécurité sociale, distinct de la part « Sécurité sociale » de la CSBM.",
       "mesures": [
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"puma": 1.764, "specifique": 0.009, "total": 1.773},
           "unite": "Md€",
           "annee": 2021,
@@ -569,6 +596,7 @@
           "date_controle": "2026-12-06"
         },
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"puma": 1.809, "specifique": 0.009, "total": 1.818},
           "unite": "Md€",
           "annee": 2022,
@@ -578,6 +606,7 @@
           "date_controle": "2026-12-06"
         },
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"puma": 1.844, "specifique": 0.009, "total": 1.853},
           "unite": "Md€",
           "annee": 2023,
@@ -587,6 +616,7 @@
           "date_controle": "2026-12-06"
         },
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"puma": 1.782, "specifique": 0.009, "total": 1.792},
           "unite": "Md€",
           "annee": 2024,
@@ -596,6 +626,7 @@
           "date_controle": "2026-12-06"
         },
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"puma": 1.877, "specifique": 0.009, "total": 1.886},
           "unite": "Md€",
           "annee": 2025,
@@ -668,6 +699,7 @@
       "champ": "Charges nettes de la branche maladie du régime, en millions d’euros convertis en Md€ : charges de droit commun (« PUMa »), déjà comprises dans les charges nettes de la CNAM, et prestations spécifiques du régime ; hors dotations d’équilibrage. Champ de la Commission des comptes de la sécurité sociale, distinct de la part « Sécurité sociale » de la CSBM.",
       "mesures": [
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"puma": 0.306, "specifique": 0.091, "total": 0.396},
           "unite": "Md€",
           "annee": 2021,
@@ -677,6 +709,7 @@
           "date_controle": "2026-12-06"
         },
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"puma": 0.325, "specifique": 0.098, "total": 0.423},
           "unite": "Md€",
           "annee": 2022,
@@ -686,6 +719,7 @@
           "date_controle": "2026-12-06"
         },
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"puma": 0.342, "specifique": 0.097, "total": 0.439},
           "unite": "Md€",
           "annee": 2023,
@@ -695,6 +729,7 @@
           "date_controle": "2026-12-06"
         },
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"puma": 0.348, "specifique": 0.101, "total": 0.449},
           "unite": "Md€",
           "annee": 2024,
@@ -704,6 +739,7 @@
           "date_controle": "2026-12-06"
         },
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"puma": 0.379, "specifique": 0.097, "total": 0.476},
           "unite": "Md€",
           "annee": 2025,
@@ -776,6 +812,7 @@
       "champ": "Charges nettes de la branche maladie du régime, en millions d’euros convertis en Md€ : charges de droit commun (« PUMa »), déjà comprises dans les charges nettes de la CNAM, et prestations spécifiques du régime ; hors dotations d’équilibrage. Champ de la Commission des comptes de la sécurité sociale, distinct de la part « Sécurité sociale » de la CSBM.",
       "mesures": [
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"puma": 0.383, "specifique": 0.022, "total": 0.405},
           "unite": "Md€",
           "annee": 2021,
@@ -785,6 +822,7 @@
           "date_controle": "2026-12-06"
         },
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"puma": 0.39, "specifique": 0.03, "total": 0.42},
           "unite": "Md€",
           "annee": 2022,
@@ -794,6 +832,7 @@
           "date_controle": "2026-12-06"
         },
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"puma": 0.387, "specifique": 0.021, "total": 0.408},
           "unite": "Md€",
           "annee": 2023,
@@ -803,6 +842,7 @@
           "date_controle": "2026-12-06"
         },
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"puma": 0.373, "specifique": 0.02, "total": 0.393},
           "unite": "Md€",
           "annee": 2024,
@@ -812,6 +852,7 @@
           "date_controle": "2026-12-06"
         },
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"puma": 0.376, "specifique": 0.021, "total": 0.397},
           "unite": "Md€",
           "annee": 2025,
@@ -884,6 +925,7 @@
       "champ": "Charges nettes de la branche maladie du régime, en millions d’euros convertis en Md€ : charges de droit commun (« PUMa »), déjà comprises dans les charges nettes de la CNAM, et prestations spécifiques du régime ; hors dotations d’équilibrage. Champ de la Commission des comptes de la sécurité sociale, distinct de la part « Sécurité sociale » de la CSBM.",
       "mesures": [
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"puma": 0.323, "specifique": 0.013, "total": 0.337},
           "unite": "Md€",
           "annee": 2021,
@@ -893,6 +935,7 @@
           "date_controle": "2026-12-06"
         },
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"puma": 0.336, "specifique": 0.014, "total": 0.35},
           "unite": "Md€",
           "annee": 2022,
@@ -902,6 +945,7 @@
           "date_controle": "2026-12-06"
         },
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"puma": 0.342, "specifique": 0.014, "total": 0.356},
           "unite": "Md€",
           "annee": 2023,
@@ -911,6 +955,7 @@
           "date_controle": "2026-12-06"
         },
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"puma": 0.336, "specifique": 0.015, "total": 0.351},
           "unite": "Md€",
           "annee": 2024,
@@ -920,6 +965,7 @@
           "date_controle": "2026-12-06"
         },
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"puma": 0.362, "specifique": 0.014, "total": 0.376},
           "unite": "Md€",
           "annee": 2025,
@@ -992,6 +1038,7 @@
       "champ": "Charges nettes de la branche maladie du régime, en millions d’euros convertis en Md€ : charges de droit commun (« PUMa »), déjà comprises dans les charges nettes de la CNAM, et prestations spécifiques du régime ; hors dotations d’équilibrage. Champ de la Commission des comptes de la sécurité sociale, distinct de la part « Sécurité sociale » de la CSBM.",
       "mesures": [
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"puma": 0.156, "specifique": 0.001, "total": 0.157},
           "unite": "Md€",
           "annee": 2021,
@@ -1001,6 +1048,7 @@
           "date_controle": "2026-12-06"
         },
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"puma": 0.153, "specifique": 0.001, "total": 0.154},
           "unite": "Md€",
           "annee": 2022,
@@ -1010,6 +1058,7 @@
           "date_controle": "2026-12-06"
         },
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"puma": 0.147, "specifique": 0.001, "total": 0.149},
           "unite": "Md€",
           "annee": 2023,
@@ -1019,6 +1068,7 @@
           "date_controle": "2026-12-06"
         },
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"puma": 0.138, "specifique": 0.001, "total": 0.139},
           "unite": "Md€",
           "annee": 2024,
@@ -1028,6 +1078,7 @@
           "date_controle": "2026-12-06"
         },
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"puma": 0.137, "specifique": 0.002, "total": 0.139},
           "unite": "Md€",
           "annee": 2025,
@@ -1100,6 +1151,7 @@
       "champ": "Charges nettes de la branche maladie du régime, en millions d’euros convertis en Md€ : charges de droit commun (« PUMa »), déjà comprises dans les charges nettes de la CNAM, et prestations spécifiques du régime ; hors dotations d’équilibrage. Champ de la Commission des comptes de la sécurité sociale, distinct de la part « Sécurité sociale » de la CSBM. Prestations spécifiques seulement : les assurés sont rattachés à la CNAM pour le risque maladie de droit commun.",
       "mesures": [
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"puma": 0, "specifique": 0.028, "total": 0.028},
           "unite": "Md€",
           "annee": 2021,
@@ -1109,6 +1161,7 @@
           "date_controle": "2026-12-06"
         },
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"puma": 0, "specifique": 0.029, "total": 0.029},
           "unite": "Md€",
           "annee": 2022,
@@ -1118,6 +1171,7 @@
           "date_controle": "2026-12-06"
         },
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"puma": 0, "specifique": 0.028, "total": 0.028},
           "unite": "Md€",
           "annee": 2023,
@@ -1127,6 +1181,7 @@
           "date_controle": "2026-12-06"
         },
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"puma": 0, "specifique": 0.028, "total": 0.028},
           "unite": "Md€",
           "annee": 2024,
@@ -1136,6 +1191,7 @@
           "date_controle": "2026-12-06"
         },
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"puma": 0, "specifique": 0.029, "total": 0.029},
           "unite": "Md€",
           "annee": 2025,
@@ -1208,6 +1264,7 @@
       "champ": "Charges nettes de la branche maladie du régime, en millions d’euros convertis en Md€ : charges de droit commun (« PUMa »), déjà comprises dans les charges nettes de la CNAM, et prestations spécifiques du régime ; hors dotations d’équilibrage. Champ de la Commission des comptes de la sécurité sociale, distinct de la part « Sécurité sociale » de la CSBM. Prestations spécifiques seulement : les assurés sont rattachés à la CNAM pour le risque maladie de droit commun.",
       "mesures": [
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"puma": 0, "specifique": 0.014, "total": 0.014},
           "unite": "Md€",
           "annee": 2021,
@@ -1217,6 +1274,7 @@
           "date_controle": "2026-12-06"
         },
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"puma": 0, "specifique": 0.014, "total": 0.014},
           "unite": "Md€",
           "annee": 2022,
@@ -1226,6 +1284,7 @@
           "date_controle": "2026-12-06"
         },
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"puma": 0, "specifique": 0.014, "total": 0.014},
           "unite": "Md€",
           "annee": 2023,
@@ -1235,6 +1294,7 @@
           "date_controle": "2026-12-06"
         },
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"puma": 0, "specifique": 0.014, "total": 0.014},
           "unite": "Md€",
           "annee": 2024,
@@ -1244,6 +1304,7 @@
           "date_controle": "2026-12-06"
         },
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"puma": 0, "specifique": 0.016, "total": 0.016},
           "unite": "Md€",
           "annee": 2025,
@@ -1316,6 +1377,7 @@
       "champ": "Pensions d’invalidité servies avant l’âge légal de départ en retraite par un régime vieillesse spécial, classées par analogie avec le régime général dans une branche maladie « fictive » : charges nettes. Ne comprend pas les soins, remboursés par la CNAM.",
       "mesures": [
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"total": 0.448},
           "unite": "Md€",
           "annee": 2021,
@@ -1325,6 +1387,7 @@
           "date_controle": "2026-12-06"
         },
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"total": 0.452},
           "unite": "Md€",
           "annee": 2022,
@@ -1334,6 +1397,7 @@
           "date_controle": "2026-12-06"
         },
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"total": 0.468},
           "unite": "Md€",
           "annee": 2023,
@@ -1343,6 +1407,7 @@
           "date_controle": "2026-12-06"
         },
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"total": 0.48},
           "unite": "Md€",
           "annee": 2024,
@@ -1352,6 +1417,7 @@
           "date_controle": "2026-12-06"
         },
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"total": 0.556},
           "unite": "Md€",
           "annee": 2025,
@@ -1424,6 +1490,7 @@
       "champ": "Pensions d’invalidité servies avant l’âge légal de départ en retraite par un régime vieillesse spécial, classées par analogie avec le régime général dans une branche maladie « fictive » : charges nettes. Ne comprend pas les soins, remboursés par la CNAM.",
       "mesures": [
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"total": 0.379},
           "unite": "Md€",
           "annee": 2021,
@@ -1433,6 +1500,7 @@
           "date_controle": "2026-12-06"
         },
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"total": 0.384},
           "unite": "Md€",
           "annee": 2022,
@@ -1442,6 +1510,7 @@
           "date_controle": "2026-12-06"
         },
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"total": 0.399},
           "unite": "Md€",
           "annee": 2023,
@@ -1451,6 +1520,7 @@
           "date_controle": "2026-12-06"
         },
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"total": 0.415},
           "unite": "Md€",
           "annee": 2024,
@@ -1460,6 +1530,7 @@
           "date_controle": "2026-12-06"
         },
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"total": 0.432},
           "unite": "Md€",
           "annee": 2025,
@@ -1532,6 +1603,7 @@
       "champ": "Pensions d’invalidité servies avant l’âge légal de départ en retraite par un régime vieillesse spécial, classées par analogie avec le régime général dans une branche maladie « fictive » : charges nettes. Ne comprend pas les soins, remboursés par la CNAM.",
       "mesures": [
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"total": 0.049},
           "unite": "Md€",
           "annee": 2021,
@@ -1541,6 +1613,7 @@
           "date_controle": "2026-12-06"
         },
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"total": 0.052},
           "unite": "Md€",
           "annee": 2022,
@@ -1550,6 +1623,7 @@
           "date_controle": "2026-12-06"
         },
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"total": 0.056},
           "unite": "Md€",
           "annee": 2023,
@@ -1559,6 +1633,7 @@
           "date_controle": "2026-12-06"
         },
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"total": 0.062},
           "unite": "Md€",
           "annee": 2024,
@@ -1568,6 +1643,7 @@
           "date_controle": "2026-12-06"
         },
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"total": 0.069},
           "unite": "Md€",
           "annee": 2025,
@@ -1640,6 +1716,7 @@
       "champ": "Pensions d’invalidité servies avant l’âge légal de départ en retraite par un régime vieillesse spécial, classées par analogie avec le régime général dans une branche maladie « fictive » : charges nettes. Ne comprend pas les soins, remboursés par la CNAM.",
       "mesures": [
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"total": 0.008},
           "unite": "Md€",
           "annee": 2021,
@@ -1649,6 +1726,7 @@
           "date_controle": "2026-12-06"
         },
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"total": 0.008},
           "unite": "Md€",
           "annee": 2022,
@@ -1658,6 +1736,7 @@
           "date_controle": "2026-12-06"
         },
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"total": 0.007},
           "unite": "Md€",
           "annee": 2023,
@@ -1667,6 +1746,7 @@
           "date_controle": "2026-12-06"
         },
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"total": 0.007},
           "unite": "Md€",
           "annee": 2024,
@@ -1676,6 +1756,7 @@
           "date_controle": "2026-12-06"
         },
         {
+          "objet": "charges_nettes_branche_maladie",
           "valeurs": {"total": 0.007},
           "unite": "Md€",
           "annee": 2025,
@@ -1748,6 +1829,7 @@
       "champ": "Compte de la CNAM-Maladie présenté sur le champ élargi de la protection universelle maladie (PUMa) : prestations de droit commun de tous les régimes qui lui sont intégrés financièrement, transferts aux fonds de l’ONDAM, charges de gestion courante. Ce montant recouvre celui du régime général et une partie de celui des autres régimes : ne pas l’additionner avec eux.",
       "mesures": [
         {
+          "objet": "compte_cnam_maladie",
           "valeurs": {
             "charges_nettes": 233.966,
             "prestations_sociales_nettes": 212.082,
@@ -1761,6 +1843,7 @@
           "date_controle": "2026-12-06"
         },
         {
+          "objet": "compte_cnam_maladie",
           "valeurs": {"charges_nettes": 240.672, "prestations_sociales_nettes": 220.05, "charges_gestion_courante": 6.82},
           "unite": "Md€",
           "annee": 2022,
@@ -1770,6 +1853,7 @@
           "date_controle": "2026-12-06"
         },
         {
+          "objet": "compte_cnam_maladie",
           "valeurs": {"charges_nettes": 242.405, "prestations_sociales_nettes": 224.5, "charges_gestion_courante": 6.799},
           "unite": "Md€",
           "annee": 2023,
@@ -1779,6 +1863,7 @@
           "date_controle": "2026-12-06"
         },
         {
+          "objet": "compte_cnam_maladie",
           "valeurs": {
             "charges_nettes": 251.361,
             "prestations_sociales_nettes": 232.938,
@@ -1792,6 +1877,7 @@
           "date_controle": "2026-12-06"
         },
         {
+          "objet": "compte_cnam_maladie",
           "valeurs": {
             "charges_nettes": 260.866,
             "prestations_sociales_nettes": 242.359,
@@ -1817,6 +1903,7 @@
       "regimes": ["msa_exploitants", "msa_salaries"],
       "mesures": [
         {
+          "objet": "charges_regimes_agricoles",
           "valeurs": {"total": 12.191},
           "unite": "Md€",
           "annee": 2021,
@@ -1827,6 +1914,7 @@
           "methode": "Somme, pour les deux régimes agricoles, des colonnes « PUMA » et « Spécifique »."
         },
         {
+          "objet": "charges_regimes_agricoles",
           "valeurs": {"total": 12.473},
           "unite": "Md€",
           "annee": 2022,
@@ -1837,6 +1925,7 @@
           "methode": "Somme, pour les deux régimes agricoles, des colonnes « PUMA » et « Spécifique »."
         },
         {
+          "objet": "charges_regimes_agricoles",
           "valeurs": {"total": 12.447},
           "unite": "Md€",
           "annee": 2023,
@@ -1847,6 +1936,7 @@
           "methode": "Somme, pour les deux régimes agricoles, des colonnes « PUMA » et « Spécifique »."
         },
         {
+          "objet": "charges_regimes_agricoles",
           "valeurs": {"total": 12.204},
           "unite": "Md€",
           "annee": 2024,
@@ -1857,6 +1947,7 @@
           "methode": "Somme, pour les deux régimes agricoles, des colonnes « PUMA » et « Spécifique »."
         },
         {
+          "objet": "charges_regimes_agricoles",
           "valeurs": {"total": 12.683},
           "unite": "Md€",
           "annee": 2025,
@@ -1931,6 +2022,7 @@
       "champ": "Dépenses de la branche autonomie du régime général (CNSA), créée en 2021 ; les dépenses de soins du médico-social figurent dans l’ONDAM, via la contribution de l’assurance maladie, et dans la dépense courante de santé au sens international (soins de longue durée), pas dans la CSBM. Branche distincte de la branche maladie : hors de la base de répartition des régimes.",
       "mesures": [
         {
+          "objet": "depenses_branche_autonomie",
           "valeurs": {"depenses_branche_autonomie": 32.568},
           "unite": "Md€",
           "annee": 2021,
@@ -1940,6 +2032,7 @@
           "date_controle": "2026-12-06"
         },
         {
+          "objet": "depenses_branche_autonomie",
           "valeurs": {"depenses_branche_autonomie": 35.169},
           "unite": "Md€",
           "annee": 2022,
@@ -1949,6 +2042,7 @@
           "date_controle": "2026-12-06"
         },
         {
+          "objet": "depenses_branche_autonomie",
           "valeurs": {"depenses_branche_autonomie": 37.579},
           "unite": "Md€",
           "annee": 2023,
@@ -1958,6 +2052,7 @@
           "date_controle": "2026-12-06"
         },
         {
+          "objet": "depenses_branche_autonomie",
           "valeurs": {"depenses_branche_autonomie": 39.908},
           "unite": "Md€",
           "annee": 2024,
@@ -1967,6 +2062,7 @@
           "date_controle": "2026-12-06"
         },
         {
+          "objet": "depenses_branche_autonomie",
           "valeurs": {"depenses_branche_autonomie": 41.772},
           "unite": "Md€",
           "annee": 2025,
@@ -1984,9 +2080,42 @@
       "type": "caisse",
       "noeuds": ["secu"],
       "noeud_detail": "etat",
-      "champ": "Dépense de l’État au titre de l’aide médicale de l’État (AME), financée par le programme budgétaire « Protection maladie » (à vérifier). Les documents budgétaires de l’État n’ont pas pu être consultés ; aucun montant n’est donné. Les « administrations publiques centrales et locales » des comptes de la santé (financeur f120) couvrent un champ plus large que l’AME.",
-      "absence": "non publié à cette maille dans les sources consultées (source non consultée : documents budgétaires de l’État)",
-      "mesures": []
+      "champ": "Dépenses exécutées du programme 183 « Protection maladie » du budget de l’État au titre de l’aide médicale de l’État : AME de droit commun, soins urgents et autres dispositifs (« Total AME » de la Cour des comptes). Ce sont des crédits exécutés, qui peuvent différer de la dépense effective facturée par l’assurance maladie (en 2023, 1,096 Md€ facturés pour l’AME de droit commun contre 1,076 Md€ exécutés ; en 2025, la note signale des dépenses effectives supérieures aux crédits). Le financeur « administrations publiques centrales et locales » des comptes de la santé (f120) couvre un champ plus large que l’AME.",
+      "mesures": [
+        {
+          "objet": "depenses_ame_executees",
+          "par_annee": {
+            "2021": {"droit_commun": 0.923, "soins_urgents": 0.07, "total_ame": 0.9943},
+            "2022": {"droit_commun": 0.9438, "soins_urgents": 0.07, "total_ame": 1.0143},
+            "2023": {"droit_commun": 1.076, "soins_urgents": 0.07, "total_ame": 1.146},
+            "2024": {"droit_commun": 1.0878, "soins_urgents": 0.07, "total_ame": 1.1592},
+            "2025": {"droit_commun": 1.1378, "soins_urgents": 0.07, "total_ame": 1.20875}
+          },
+          "unite": "Md€",
+          "annee": null,
+          "statut": "officiel",
+          "source": "ccomptes_neb_2025_sante",
+          "reference": "Cour des comptes, mission « Santé », note d’analyse de l’exécution budgétaire 2025, tableau n° 11 « Évolution des dépenses d’intervention du programme 183 », colonne « Exécuté » de chaque année, lignes « Dont AME de droit commun », « Dont soins urgents » et « Total AME », p. 37 du PDF.",
+          "date_controle": "2026-12-06",
+          "note": "Millésimes 2021 à 2025 issus d’un même tableau. Le « Total AME » comprend aussi les autres dispositifs (autres AME, FIVA) ; il est repris tel que publié."
+        }
+      ],
+      "ecart_champ": {
+        "par_annee": {
+          "2021": {"total_source": 0.9943, "montant_noeud": 1.891263, "ecart": -0.896963},
+          "2022": {"total_source": 1.0143, "montant_noeud": 1.488085, "ecart": -0.473785},
+          "2023": {"total_source": 1.146, "montant_noeud": 1.592339, "ecart": -0.446339},
+          "2024": {"total_source": 1.1592, "montant_noeud": 1.546813, "ecart": -0.387613},
+          "2025": {"total_source": 1.20875, "montant_noeud": 1.658698, "ecart": -0.449948}
+        },
+        "unite": "Md€",
+        "annee": null,
+        "statut": "calcule",
+        "source": "ccomptes_neb_2025_sante",
+        "reference": "Cour des comptes, note d’exécution budgétaire 2025 de la mission « Santé », tableau n° 11, p. 37 du PDF. Nœud : data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p00000, financeurs f120 ; années 2021 à 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
+        "date_controle": "2026-12-06",
+        "methode": "Total AME exécuté (programme 183) moins financement de la CSBM par les administrations publiques centrales et locales (DREES, f120). Champs différents : l’AME comprend des dépenses hors CSBM (FIVA, autres dispositifs) et la CSBM de l’État comprend d’autres dépenses que l’AME ; l’écart n’est pas rapproché."
+      }
     },
     {
       "id": "mutuelles",
@@ -1997,6 +2126,7 @@
       "champ": "Dépenses de la CSBM financées par la famille d’organismes complémentaires (prestations versées), au sens des comptes de la santé de la DREES. Hors frais de gestion, hors cotisations, hors prestations de prévoyance non liées à la CSBM.",
       "mesures": [
         {
+          "objet": "csbm_prestations",
           "par_annee": {
             "2021": {"csbm": 13.290334},
             "2022": {"csbm": 13.387592},
@@ -2012,6 +2142,7 @@
           "date_controle": "2026-12-06"
         },
         {
+          "objet": "csbm_prestations_par_poste",
           "par_annee": {
             "2021": {
               "soins_hospitaliers": 2.103227,
@@ -2081,6 +2212,110 @@
         "activites_techniques_auxiliaires": "Activités techniques et auxiliaires : biologie, transports (p22000)",
         "medicaments_ambulatoire": "Médicaments en ambulatoire (p31000)",
         "dispositifs_medicaux": "Dispositifs médicaux : optique, audioprothèses, autres (p32000)"
+      },
+      "comptes_oc": [
+        {
+          "objet": "comptes_oc",
+          "par_annee": {
+            "2021": {
+              "cotisations": 18.582,
+              "autres_produits": 0.076,
+              "prestations": 14.964,
+              "frais_gestion_sinistres": 0.762,
+              "frais_acquisition": 1.228,
+              "frais_administration": 1.705,
+              "autres_charges": 0.036,
+              "resultat_technique": -0.036
+            },
+            "2022": {
+              "cotisations": 18.982,
+              "autres_produits": 0.078,
+              "prestations": 15.24,
+              "frais_gestion_sinistres": 0.763,
+              "frais_acquisition": 1.264,
+              "frais_administration": 1.772,
+              "autres_charges": -0.008,
+              "resultat_technique": 0.028
+            },
+            "2023": {
+              "cotisations": 19.66,
+              "autres_produits": 0.069,
+              "prestations": 15.861,
+              "frais_gestion_sinistres": 0.784,
+              "frais_acquisition": 1.284,
+              "frais_administration": 1.817,
+              "autres_charges": 0.039,
+              "resultat_technique": -0.057
+            },
+            "2024": {
+              "cotisations": 20.349,
+              "autres_produits": 0.049,
+              "prestations": 15.804,
+              "frais_gestion_sinistres": 0.769,
+              "frais_acquisition": 1.315,
+              "frais_administration": 1.856,
+              "autres_charges": 0.158,
+              "resultat_technique": 0.496
+            }
+          },
+          "unite": "Md€",
+          "annee": null,
+          "statut": "officiel",
+          "source": "drees_oc_comptes",
+          "reference": "DREES, jeu « organismes_complementaires_comptes_detailles » (rapport annuel sur la situation financière des organismes complémentaires, mis à jour le 16 décembre 2025), organismes : Mutuelles ; contrats : Ensemble ; codes de poste 1.1, 1.2, 2.1, 2.2, 2.3, 2.4, 2.5, 3 ; années 2021 à 2024. Extrait conservé dans sources/drees-oc/.",
+          "date_controle": "2026-12-06",
+          "note": "Comptes des organismes qui couvrent le risque santé (cotisations collectées, prestations, frais, résultat technique). Non publié pour 2025."
+        },
+        {
+          "objet": "comptes_oc_par_contrat",
+          "par_annee": {
+            "2021": {
+              "prestations_individuel": 9.445,
+              "prestations_collectif": 5.519,
+              "cotisations_individuel": 12.367,
+              "cotisations_collectif": 6.215
+            },
+            "2022": {
+              "prestations_individuel": 9.428,
+              "prestations_collectif": 5.812,
+              "cotisations_individuel": 12.456,
+              "cotisations_collectif": 6.527
+            },
+            "2023": {
+              "prestations_individuel": 9.928,
+              "prestations_collectif": 5.934,
+              "cotisations_individuel": 12.949,
+              "cotisations_collectif": 6.711
+            },
+            "2024": {
+              "prestations_individuel": 10.01,
+              "prestations_collectif": 5.793,
+              "cotisations_individuel": 13.581,
+              "cotisations_collectif": 6.768
+            }
+          },
+          "unite": "Md€",
+          "annee": null,
+          "statut": "officiel",
+          "source": "drees_oc_comptes",
+          "reference": "DREES, jeu « organismes_complementaires_comptes_detailles » (rapport annuel sur la situation financière des organismes complémentaires, mis à jour le 16 décembre 2025), organismes : Mutuelles ; contrats : Individuel et Collectif ; codes de poste 1.1, 2.1 ; années 2021 à 2024. Extrait conservé dans sources/drees-oc/.",
+          "date_controle": "2026-12-06"
+        }
+      ],
+      "ecart_champ": {
+        "par_annee": {
+          "2021": {"total_source": 14.964, "montant_noeud": 13.290334, "ecart": 1.673666},
+          "2022": {"total_source": 15.24, "montant_noeud": 13.387592, "ecart": 1.852408},
+          "2023": {"total_source": 15.861, "montant_noeud": 13.783535, "ecart": 2.077465},
+          "2024": {"total_source": 15.804, "montant_noeud": 13.766764, "ecart": 2.037236}
+        },
+        "unite": "Md€",
+        "annee": null,
+        "statut": "calcule",
+        "source": "drees_oc_comptes",
+        "reference": "DREES, jeu « organismes_complementaires_comptes_detailles » (rapport annuel sur la situation financière des organismes complémentaires, mis à jour le 16 décembre 2025), organismes : Mutuelles ; contrats : Ensemble ; codes de poste 2.1 ; années 2021 à 2024. Extrait conservé dans sources/drees-oc/. Comparé à data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p00000, financeurs f210 ; années 2021 à 2024. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
+        "date_controle": "2026-12-06",
+        "methode": "Prestations des comptes des organismes complémentaires (rapport de la DREES : toutes garanties santé, y compris prestations hors CSBM comme les chambres particulières, les forfaits, la prévention non remboursable, et celles d’organismes hors champ des comptes de la santé) moins prestations de la famille dans la CSBM (comptes de la santé, f210 à f230). Champs différents, écart affiché et non rapproché."
       }
     },
     {
@@ -2092,6 +2327,7 @@
       "champ": "Dépenses de la CSBM financées par la famille d’organismes complémentaires (prestations versées), au sens des comptes de la santé de la DREES. Hors frais de gestion, hors cotisations, hors prestations de prévoyance non liées à la CSBM.",
       "mesures": [
         {
+          "objet": "csbm_prestations",
           "par_annee": {
             "2021": {"csbm": 5.303431},
             "2022": {"csbm": 5.596394},
@@ -2107,6 +2343,7 @@
           "date_controle": "2026-12-06"
         },
         {
+          "objet": "csbm_prestations_par_poste",
           "par_annee": {
             "2021": {
               "soins_hospitaliers": 0.522689,
@@ -2176,6 +2413,110 @@
         "activites_techniques_auxiliaires": "Activités techniques et auxiliaires : biologie, transports (p22000)",
         "medicaments_ambulatoire": "Médicaments en ambulatoire (p31000)",
         "dispositifs_medicaux": "Dispositifs médicaux : optique, audioprothèses, autres (p32000)"
+      },
+      "comptes_oc": [
+        {
+          "objet": "comptes_oc",
+          "par_annee": {
+            "2021": {
+              "cotisations": 6.819,
+              "autres_produits": 0.025,
+              "prestations": 5.838,
+              "frais_gestion_sinistres": 0.274,
+              "frais_acquisition": 0.315,
+              "frais_administration": 0.371,
+              "autres_charges": 0.104,
+              "resultat_technique": -0.057
+            },
+            "2022": {
+              "cotisations": 7.067,
+              "autres_produits": 0.015,
+              "prestations": 6.303,
+              "frais_gestion_sinistres": 0.316,
+              "frais_acquisition": 0.321,
+              "frais_administration": 0.37,
+              "autres_charges": -0.036,
+              "resultat_technique": -0.193
+            },
+            "2023": {
+              "cotisations": 7.492,
+              "autres_produits": 0.031,
+              "prestations": 6.733,
+              "frais_gestion_sinistres": 0.302,
+              "frais_acquisition": 0.329,
+              "frais_administration": 0.415,
+              "autres_charges": -0.012,
+              "resultat_technique": -0.244
+            },
+            "2024": {
+              "cotisations": 7.802,
+              "autres_produits": 0.037,
+              "prestations": 6.818,
+              "frais_gestion_sinistres": 0.307,
+              "frais_acquisition": 0.33,
+              "frais_administration": 0.431,
+              "autres_charges": 0.055,
+              "resultat_technique": -0.102
+            }
+          },
+          "unite": "Md€",
+          "annee": null,
+          "statut": "officiel",
+          "source": "drees_oc_comptes",
+          "reference": "DREES, jeu « organismes_complementaires_comptes_detailles » (rapport annuel sur la situation financière des organismes complémentaires, mis à jour le 16 décembre 2025), organismes : Institutions de prévoyance ; contrats : Ensemble ; codes de poste 1.1, 1.2, 2.1, 2.2, 2.3, 2.4, 2.5, 3 ; années 2021 à 2024. Extrait conservé dans sources/drees-oc/.",
+          "date_controle": "2026-12-06",
+          "note": "Comptes des organismes qui couvrent le risque santé (cotisations collectées, prestations, frais, résultat technique). Non publié pour 2025."
+        },
+        {
+          "objet": "comptes_oc_par_contrat",
+          "par_annee": {
+            "2021": {
+              "prestations_individuel": 0.747,
+              "prestations_collectif": 5.09,
+              "cotisations_individuel": 0.882,
+              "cotisations_collectif": 5.937
+            },
+            "2022": {
+              "prestations_individuel": 0.755,
+              "prestations_collectif": 5.549,
+              "cotisations_individuel": 0.876,
+              "cotisations_collectif": 6.191
+            },
+            "2023": {
+              "prestations_individuel": 0.766,
+              "prestations_collectif": 5.967,
+              "cotisations_individuel": 0.901,
+              "cotisations_collectif": 6.591
+            },
+            "2024": {
+              "prestations_individuel": 0.809,
+              "prestations_collectif": 6.009,
+              "cotisations_individuel": 0.926,
+              "cotisations_collectif": 6.876
+            }
+          },
+          "unite": "Md€",
+          "annee": null,
+          "statut": "officiel",
+          "source": "drees_oc_comptes",
+          "reference": "DREES, jeu « organismes_complementaires_comptes_detailles » (rapport annuel sur la situation financière des organismes complémentaires, mis à jour le 16 décembre 2025), organismes : Institutions de prévoyance ; contrats : Individuel et Collectif ; codes de poste 1.1, 2.1 ; années 2021 à 2024. Extrait conservé dans sources/drees-oc/.",
+          "date_controle": "2026-12-06"
+        }
+      ],
+      "ecart_champ": {
+        "par_annee": {
+          "2021": {"total_source": 5.838, "montant_noeud": 5.303431, "ecart": 0.534569},
+          "2022": {"total_source": 6.303, "montant_noeud": 5.596394, "ecart": 0.706606},
+          "2023": {"total_source": 6.733, "montant_noeud": 6.005931, "ecart": 0.727069},
+          "2024": {"total_source": 6.818, "montant_noeud": 6.1481, "ecart": 0.6699}
+        },
+        "unite": "Md€",
+        "annee": null,
+        "statut": "calcule",
+        "source": "drees_oc_comptes",
+        "reference": "DREES, jeu « organismes_complementaires_comptes_detailles » (rapport annuel sur la situation financière des organismes complémentaires, mis à jour le 16 décembre 2025), organismes : Institutions de prévoyance ; contrats : Ensemble ; codes de poste 2.1 ; années 2021 à 2024. Extrait conservé dans sources/drees-oc/. Comparé à data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p00000, financeurs f220 ; années 2021 à 2024. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
+        "date_controle": "2026-12-06",
+        "methode": "Prestations des comptes des organismes complémentaires (rapport de la DREES : toutes garanties santé, y compris prestations hors CSBM comme les chambres particulières, les forfaits, la prévention non remboursable, et celles d’organismes hors champ des comptes de la santé) moins prestations de la famille dans la CSBM (comptes de la santé, f210 à f230). Champs différents, écart affiché et non rapproché."
       }
     },
     {
@@ -2187,6 +2528,7 @@
       "champ": "Dépenses de la CSBM financées par la famille d’organismes complémentaires (prestations versées), au sens des comptes de la santé de la DREES. Hors frais de gestion, hors cotisations, hors prestations de prévoyance non liées à la CSBM.",
       "mesures": [
         {
+          "objet": "csbm_prestations",
           "par_annee": {
             "2021": {"csbm": 9.471969},
             "2022": {"csbm": 9.824656},
@@ -2202,6 +2544,7 @@
           "date_controle": "2026-12-06"
         },
         {
+          "objet": "csbm_prestations_par_poste",
           "par_annee": {
             "2021": {
               "soins_hospitaliers": 1.336393,
@@ -2271,6 +2614,110 @@
         "activites_techniques_auxiliaires": "Activités techniques et auxiliaires : biologie, transports (p22000)",
         "medicaments_ambulatoire": "Médicaments en ambulatoire (p31000)",
         "dispositifs_medicaux": "Dispositifs médicaux : optique, audioprothèses, autres (p32000)"
+      },
+      "comptes_oc": [
+        {
+          "objet": "comptes_oc",
+          "par_annee": {
+            "2021": {
+              "cotisations": 13.989,
+              "autres_produits": 0.035,
+              "prestations": 10.774,
+              "frais_gestion_sinistres": 0.623,
+              "frais_acquisition": 1.63,
+              "frais_administration": 0.813,
+              "autres_charges": 0.043,
+              "resultat_technique": 0.143
+            },
+            "2022": {
+              "cotisations": 14.492,
+              "autres_produits": 0.016,
+              "prestations": 11.234,
+              "frais_gestion_sinistres": 0.633,
+              "frais_acquisition": 1.661,
+              "frais_administration": 0.83,
+              "autres_charges": -0.072,
+              "resultat_technique": 0.222
+            },
+            "2023": {
+              "cotisations": 15.819,
+              "autres_produits": -0.014,
+              "prestations": 12.284,
+              "frais_gestion_sinistres": 0.666,
+              "frais_acquisition": 1.733,
+              "frais_administration": 0.943,
+              "autres_charges": 0.066,
+              "resultat_technique": 0.112
+            },
+            "2024": {
+              "cotisations": 18.333,
+              "autres_produits": -0.048,
+              "prestations": 14.154,
+              "frais_gestion_sinistres": 0.737,
+              "frais_acquisition": 1.921,
+              "frais_administration": 1.085,
+              "autres_charges": 0.031,
+              "resultat_technique": 0.357
+            }
+          },
+          "unite": "Md€",
+          "annee": null,
+          "statut": "officiel",
+          "source": "drees_oc_comptes",
+          "reference": "DREES, jeu « organismes_complementaires_comptes_detailles » (rapport annuel sur la situation financière des organismes complémentaires, mis à jour le 16 décembre 2025), organismes : Entreprises d'assurance ; contrats : Ensemble ; codes de poste 1.1, 1.2, 2.1, 2.2, 2.3, 2.4, 2.5, 3 ; années 2021 à 2024. Extrait conservé dans sources/drees-oc/.",
+          "date_controle": "2026-12-06",
+          "note": "Comptes des organismes qui couvrent le risque santé (cotisations collectées, prestations, frais, résultat technique). Non publié pour 2025."
+        },
+        {
+          "objet": "comptes_oc_par_contrat",
+          "par_annee": {
+            "2021": {
+              "prestations_individuel": 4.485,
+              "prestations_collectif": 6.289,
+              "cotisations_individuel": 6.486,
+              "cotisations_collectif": 7.503
+            },
+            "2022": {
+              "prestations_individuel": 4.939,
+              "prestations_collectif": 6.295,
+              "cotisations_individuel": 7.025,
+              "cotisations_collectif": 7.466
+            },
+            "2023": {
+              "prestations_individuel": 5.377,
+              "prestations_collectif": 6.907,
+              "cotisations_individuel": 7.598,
+              "cotisations_collectif": 8.221
+            },
+            "2024": {
+              "prestations_individuel": 5.912,
+              "prestations_collectif": 8.241,
+              "cotisations_individuel": 8.399,
+              "cotisations_collectif": 9.934
+            }
+          },
+          "unite": "Md€",
+          "annee": null,
+          "statut": "officiel",
+          "source": "drees_oc_comptes",
+          "reference": "DREES, jeu « organismes_complementaires_comptes_detailles » (rapport annuel sur la situation financière des organismes complémentaires, mis à jour le 16 décembre 2025), organismes : Entreprises d'assurance ; contrats : Individuel et Collectif ; codes de poste 1.1, 2.1 ; années 2021 à 2024. Extrait conservé dans sources/drees-oc/.",
+          "date_controle": "2026-12-06"
+        }
+      ],
+      "ecart_champ": {
+        "par_annee": {
+          "2021": {"total_source": 10.774, "montant_noeud": 9.471969, "ecart": 1.302031},
+          "2022": {"total_source": 11.234, "montant_noeud": 9.824656, "ecart": 1.409344},
+          "2023": {"total_source": 12.284, "montant_noeud": 10.63541, "ecart": 1.64859},
+          "2024": {"total_source": 14.154, "montant_noeud": 12.383303, "ecart": 1.770697}
+        },
+        "unite": "Md€",
+        "annee": null,
+        "statut": "calcule",
+        "source": "drees_oc_comptes",
+        "reference": "DREES, jeu « organismes_complementaires_comptes_detailles » (rapport annuel sur la situation financière des organismes complémentaires, mis à jour le 16 décembre 2025), organismes : Entreprises d'assurance ; contrats : Ensemble ; codes de poste 2.1 ; années 2021 à 2024. Extrait conservé dans sources/drees-oc/. Comparé à data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p00000, financeurs f230 ; années 2021 à 2024. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
+        "date_controle": "2026-12-06",
+        "methode": "Prestations des comptes des organismes complémentaires (rapport de la DREES : toutes garanties santé, y compris prestations hors CSBM comme les chambres particulières, les forfaits, la prévention non remboursable, et celles d’organismes hors champ des comptes de la santé) moins prestations de la famille dans la CSBM (comptes de la santé, f210 à f230). Champs différents, écart affiché et non rapproché."
       }
     },
     {
@@ -2282,6 +2729,7 @@
       "champ": "Produits versés par l’assurance maladie (titre 1 des comptes financiers, y compris forfaits et dotations, donc au-delà des seuls soins de la CSBM : MIGAC, aide à la contractualisation, etc.), établissements répondants de la catégorie. Champ de l’ATIH, distinct de la dépense hospitalière publique de la CSBM.",
       "mesures": [
         {
+          "objet": "produits_assurance_maladie",
           "valeurs": {"produits_assurance_maladie": 26.4744},
           "unite": "Md€",
           "annee": 2020,
@@ -2292,6 +2740,7 @@
           "note": "Couverture de la catégorie incomplète en 2020 pour les établissements privés à but non lucratif (voir « couverture ») : ne pas comparer aux années suivantes sans précaution."
         },
         {
+          "objet": "produits_assurance_maladie",
           "valeurs": {"produits_assurance_maladie": 28.0353},
           "unite": "Md€",
           "annee": 2021,
@@ -2301,6 +2750,7 @@
           "date_controle": "2026-12-06"
         },
         {
+          "objet": "produits_assurance_maladie",
           "valeurs": {"produits_assurance_maladie": 29.567},
           "unite": "Md€",
           "annee": 2022,
@@ -2371,6 +2821,7 @@
       "champ": "Produits versés par l’assurance maladie (titre 1 des comptes financiers, y compris forfaits et dotations, donc au-delà des seuls soins de la CSBM : MIGAC, aide à la contractualisation, etc.), établissements répondants de la catégorie. Champ de l’ATIH, distinct de la dépense hospitalière publique de la CSBM.",
       "mesures": [
         {
+          "objet": "produits_assurance_maladie",
           "valeurs": {"produits_assurance_maladie": 2.4237},
           "unite": "Md€",
           "annee": 2020,
@@ -2381,6 +2832,7 @@
           "note": "Couverture de la catégorie incomplète en 2020 pour les établissements privés à but non lucratif (voir « couverture ») : ne pas comparer aux années suivantes sans précaution."
         },
         {
+          "objet": "produits_assurance_maladie",
           "valeurs": {"produits_assurance_maladie": 2.6924},
           "unite": "Md€",
           "annee": 2021,
@@ -2390,6 +2842,7 @@
           "date_controle": "2026-12-06"
         },
         {
+          "objet": "produits_assurance_maladie",
           "valeurs": {"produits_assurance_maladie": 2.771},
           "unite": "Md€",
           "annee": 2022,
@@ -2460,6 +2913,7 @@
       "champ": "Produits versés par l’assurance maladie (titre 1 des comptes financiers, y compris forfaits et dotations, donc au-delà des seuls soins de la CSBM : MIGAC, aide à la contractualisation, etc.), établissements répondants de la catégorie. Champ de l’ATIH, distinct de la dépense hospitalière publique de la CSBM.",
       "mesures": [
         {
+          "objet": "produits_assurance_maladie",
           "valeurs": {"produits_assurance_maladie": 9.7673},
           "unite": "Md€",
           "annee": 2020,
@@ -2470,6 +2924,7 @@
           "note": "Couverture de la catégorie incomplète en 2020 pour les établissements privés à but non lucratif (voir « couverture ») : ne pas comparer aux années suivantes sans précaution."
         },
         {
+          "objet": "produits_assurance_maladie",
           "valeurs": {"produits_assurance_maladie": 10.9511},
           "unite": "Md€",
           "annee": 2021,
@@ -2479,6 +2934,7 @@
           "date_controle": "2026-12-06"
         },
         {
+          "objet": "produits_assurance_maladie",
           "valeurs": {"produits_assurance_maladie": 11.566},
           "unite": "Md€",
           "annee": 2022,
@@ -2549,6 +3005,7 @@
       "champ": "Produits versés par l’assurance maladie (titre 1 des comptes financiers, y compris forfaits et dotations, donc au-delà des seuls soins de la CSBM : MIGAC, aide à la contractualisation, etc.), établissements répondants de la catégorie. Champ de l’ATIH, distinct de la dépense hospitalière publique de la CSBM.",
       "mesures": [
         {
+          "objet": "produits_assurance_maladie",
           "valeurs": {"produits_assurance_maladie": 14.6054},
           "unite": "Md€",
           "annee": 2020,
@@ -2559,6 +3016,7 @@
           "note": "Couverture de la catégorie incomplète en 2020 pour les établissements privés à but non lucratif (voir « couverture ») : ne pas comparer aux années suivantes sans précaution."
         },
         {
+          "objet": "produits_assurance_maladie",
           "valeurs": {"produits_assurance_maladie": 15.5926},
           "unite": "Md€",
           "annee": 2021,
@@ -2568,6 +3026,7 @@
           "date_controle": "2026-12-06"
         },
         {
+          "objet": "produits_assurance_maladie",
           "valeurs": {"produits_assurance_maladie": 17.402},
           "unite": "Md€",
           "annee": 2022,
@@ -2638,6 +3097,7 @@
       "champ": "Produits versés par l’assurance maladie (titre 1 des comptes financiers, y compris forfaits et dotations, donc au-delà des seuls soins de la CSBM : MIGAC, aide à la contractualisation, etc.), établissements répondants de la catégorie. Champ de l’ATIH, distinct de la dépense hospitalière publique de la CSBM.",
       "mesures": [
         {
+          "objet": "produits_assurance_maladie",
           "valeurs": {"produits_assurance_maladie": 7.4613},
           "unite": "Md€",
           "annee": 2020,
@@ -2648,6 +3108,7 @@
           "note": "Couverture de la catégorie incomplète en 2020 pour les établissements privés à but non lucratif (voir « couverture ») : ne pas comparer aux années suivantes sans précaution."
         },
         {
+          "objet": "produits_assurance_maladie",
           "valeurs": {"produits_assurance_maladie": 8.2718},
           "unite": "Md€",
           "annee": 2021,
@@ -2657,6 +3118,7 @@
           "date_controle": "2026-12-06"
         },
         {
+          "objet": "produits_assurance_maladie",
           "valeurs": {"produits_assurance_maladie": 9.098},
           "unite": "Md€",
           "annee": 2022,
@@ -2727,6 +3189,7 @@
       "champ": "Produits versés par l’assurance maladie (titre 1 des comptes financiers, y compris forfaits et dotations, donc au-delà des seuls soins de la CSBM : MIGAC, aide à la contractualisation, etc.), établissements répondants de la catégorie. Champ de l’ATIH, distinct de la dépense hospitalière publique de la CSBM.",
       "mesures": [
         {
+          "objet": "produits_assurance_maladie",
           "valeurs": {"produits_assurance_maladie": 6.7143},
           "unite": "Md€",
           "annee": 2020,
@@ -2737,6 +3200,7 @@
           "note": "Couverture de la catégorie incomplète en 2020 pour les établissements privés à but non lucratif (voir « couverture ») : ne pas comparer aux années suivantes sans précaution."
         },
         {
+          "objet": "produits_assurance_maladie",
           "valeurs": {"produits_assurance_maladie": 8.0249},
           "unite": "Md€",
           "annee": 2021,
@@ -2746,6 +3210,7 @@
           "date_controle": "2026-12-06"
         },
         {
+          "objet": "produits_assurance_maladie",
           "valeurs": {"produits_assurance_maladie": 9.233},
           "unite": "Md€",
           "annee": 2022,
@@ -2816,6 +3281,7 @@
       "champ": "Produits versés par l’assurance maladie (titre 1 des comptes financiers, y compris forfaits et dotations, donc au-delà des seuls soins de la CSBM : MIGAC, aide à la contractualisation, etc.), établissements répondants de la catégorie. Champ de l’ATIH, distinct de la dépense hospitalière publique de la CSBM.",
       "mesures": [
         {
+          "objet": "produits_assurance_maladie",
           "valeurs": {"produits_assurance_maladie": 1.7449},
           "unite": "Md€",
           "annee": 2020,
@@ -2826,6 +3292,7 @@
           "note": "Couverture de la catégorie incomplète en 2020 pour les établissements privés à but non lucratif (voir « couverture ») : ne pas comparer aux années suivantes sans précaution."
         },
         {
+          "objet": "produits_assurance_maladie",
           "valeurs": {"produits_assurance_maladie": 2.1749},
           "unite": "Md€",
           "annee": 2021,
@@ -2835,6 +3302,7 @@
           "date_controle": "2026-12-06"
         },
         {
+          "objet": "produits_assurance_maladie",
           "valeurs": {"produits_assurance_maladie": 2.688},
           "unite": "Md€",
           "annee": 2022,
@@ -2915,6 +3383,7 @@
       "champ": "Soins hospitaliers privés de la CSBM (poste p12000), par financeur. Même champ que l’offreur « Cliniques privées » du diagramme ; les comptes financiers de l’ATIH ne couvrent pas les cliniques privées à but lucratif.",
       "mesures": [
         {
+          "objet": "csbm_soins_hospitaliers_prives",
           "par_annee": {
             "2021": {"amo": 21.246296, "etat": 0.128795, "amc": 1.444639, "menages": 1.331112},
             "2022": {"amo": 21.898075, "etat": 0.129212, "amc": 1.403295, "menages": 1.546573},
@@ -2938,6 +3407,7 @@
       "libelle": "Branche maladie, tous régimes de base",
       "noeuds": ["secu"],
       "noeud_detail": "amo",
+      "note": "À valider par l’auteur : la base de répartition (CNAM + charges spécifiques + invalidité spécifique, moins dotations d’équilibrage) retrouve le total publié de la branche maladie à 0,03 Md€ près chaque année, ce qui étaye la lecture du champ de la PUMa.",
       "membres": [
         "regime_general",
         "msa_exploitants",
@@ -3340,6 +3810,71 @@
         "date_controle": "2026-12-06",
         "methode": "Même source et même champ que le nœud : pas d’écart de champ. La somme des trois familles est comparée au total des organismes complémentaires publié (écart nul à l’arrondi près)."
       },
+      "comptes_oc": {
+        "par_annee": {
+          "2021": {
+            "cotisations": 39.389,
+            "autres_produits": 0.137,
+            "prestations": 31.575,
+            "frais_gestion_sinistres": 1.659,
+            "frais_acquisition": 3.173,
+            "frais_administration": 2.888,
+            "autres_charges": 0.183,
+            "resultat_technique": 0.049
+          },
+          "2022": {
+            "cotisations": 40.541,
+            "autres_produits": 0.109,
+            "prestations": 32.777,
+            "frais_gestion_sinistres": 1.712,
+            "frais_acquisition": 3.247,
+            "frais_administration": 2.972,
+            "autres_charges": -0.116,
+            "resultat_technique": 0.057
+          },
+          "2023": {
+            "cotisations": 42.971,
+            "autres_produits": 0.086,
+            "prestations": 34.879,
+            "frais_gestion_sinistres": 1.752,
+            "frais_acquisition": 3.346,
+            "frais_administration": 3.175,
+            "autres_charges": 0.093,
+            "resultat_technique": -0.189
+          },
+          "2024": {
+            "cotisations": 46.484,
+            "autres_produits": 0.039,
+            "prestations": 36.775,
+            "frais_gestion_sinistres": 1.814,
+            "frais_acquisition": 3.566,
+            "frais_administration": 3.372,
+            "autres_charges": 0.244,
+            "resultat_technique": 0.752
+          }
+        },
+        "unite": "Md€",
+        "annee": null,
+        "statut": "officiel",
+        "source": "drees_oc_comptes",
+        "reference": "DREES, jeu « organismes_complementaires_comptes_detailles » (rapport annuel sur la situation financière des organismes complémentaires, mis à jour le 16 décembre 2025), organismes : Ensemble ; contrats : Ensemble ; codes de poste 1.1, 1.2, 2.1, 2.2, 2.3, 2.4, 2.5, 3 ; années 2021 à 2024. Extrait conservé dans sources/drees-oc/.",
+        "date_controle": "2026-12-06"
+      },
+      "ecart_champ_prestations_oc": {
+        "par_annee": {
+          "2021": {"total_source": 31.575, "montant_noeud": 28.065734, "ecart": 3.509266},
+          "2022": {"total_source": 32.777, "montant_noeud": 28.808642, "ecart": 3.968358},
+          "2023": {"total_source": 34.879, "montant_noeud": 30.424876, "ecart": 4.454124},
+          "2024": {"total_source": 36.775, "montant_noeud": 32.298167, "ecart": 4.476833}
+        },
+        "unite": "Md€",
+        "annee": null,
+        "statut": "calcule",
+        "source": "drees_oc_comptes",
+        "reference": "DREES, jeu « organismes_complementaires_comptes_detailles » (rapport annuel sur la situation financière des organismes complémentaires, mis à jour le 16 décembre 2025), organismes : Ensemble ; contrats : Ensemble ; codes de poste 2.1 ; années 2021 à 2024. Extrait conservé dans sources/drees-oc/. Comparé à data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p00000, financeurs f200 ; années 2021 à 2024. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
+        "date_controle": "2026-12-06",
+        "methode": "Prestations des comptes des organismes complémentaires (rapport de la DREES : toutes garanties santé, y compris prestations hors CSBM comme les chambres particulières, les forfaits, la prévention non remboursable, et celles d’organismes hors champ des comptes de la santé) moins prestations de la famille dans la CSBM (comptes de la santé, f210 à f230). Champs différents, écart affiché et non rapproché."
+      },
       "taxe_solidarite_additionnelle": [
         {
           "valeur": 2.399,
@@ -3450,29 +3985,30 @@
           "methode": "Produits assurance maladie des établissements publics et privés à but non lucratif répondants (ATIH) moins financement par la Sécurité sociale du poste « Soins hospitaliers publics » (DREES, f110). L’ATIH compte les produits du titre 1, y compris dotations (MIGAC, aide à la contractualisation) et forfaits, sur les établissements répondants ; la DREES compte la consommation de soins de la CSBM du secteur public, ESPIC compris pour la majorité. L’écart n’est pas rapproché ligne à ligne."
         }
       ],
-      "comparaison_poids_actuels": {
+      "poids_avant": {
         "valeurs": {"aphp": 0.095286, "chu_chr": 0.300903, "ch": 0.451354, "autres_pub": 0.092277, "espic": 0.060181},
         "unite": "part",
         "annee": 2023,
-        "statut": "calcule",
+        "statut": "estime",
         "source": "prototype",
-        "reference": "data/consommation.json, offreurs[*].drees.poids (valeurs du prototype d’origine, sans source documentée), ramenées à leur somme.",
+        "reference": "Prototype d’origine : montants 2023 des offreurs aphp, chu_chr, ch, autres_pub et espic de data/consommation.json (drees.poids) avant le lot 5 (commit 170de82), sans référence documentée.",
         "date_controle": null,
-        "methode": "Poids de chaque offreur ÷ somme des cinq poids."
+        "methode": "Poids de chaque offreur dans la répartition du poste « Soins hospitaliers publics » avant le lot 5 : montants 2023 saisis à la main dans le prototype d’origine, sans source documentée (9,5 ; 30 ; 45 ; 9,2 ; 6), ramenés à leur somme."
       },
-      "proposition_poids": {
-        "valeurs": {"chu": 0.35915, "ch": 0.496046, "autres_pub": 0, "espic": 0.144804},
+      "poids_appliques": {
+        "valeurs": {"aphp": 0.086378, "chu_chr": 0.272772, "ch": 0.411846, "autres_pub": 0.0842, "espic": 0.144804},
         "unite": "part",
         "annee": 2022,
         "statut": "estime",
         "source": "atih_cf_2022",
-        "reference": "ATIH, note d’analyse des comptes financiers 2022, p. 27 du PDF ; notes 2021 (p. 21) pour la fourchette.",
+        "reference": "ATIH, notes d’analyse des comptes financiers 2022 (p. 27 du PDF) et 2021 (p. 21), tableau « Champ complet » de l’annexe 1, colonne « Produits Assurance Maladie » ; voir data/organismes.json, catégories d’établissements.",
         "date_controle": null,
-        "methode": "Parts de chaque groupe de catégories dans les produits assurance maladie (ATIH, 2022) : CHU (AP-HP vraisemblablement comprise, non précisé par l’ATIH) ; centres hospitaliers, toutes tailles, qui comprennent les « autres établissements publics » (l’ATIH n’a pas de catégorie séparée) ; privés à but non lucratif, centres de lutte contre le cancer compris. Hypothèse : la répartition de la dépense hospitalière publique de la CSBM (tous financeurs) suit celle des produits assurance maladie, et celle de 2022 vaut pour 2021 à 2025. Le partage entre « AP-HP » et « Autres CHU / CHR » n’est pas publié dans les sources consultées. La fourchette est l’étendue observée entre 2021 et 2022.",
+        "methode": "Poids repris dans data/consommation.json (drees.poids de chaque offreur) : parts ATIH 2022 des groupes CHU, centres hospitaliers et ESPIC, partagées à l’intérieur des deux premiers groupes selon les proportions du prototype (partage non publié dans les sources lues). Voir le détail et les fourchettes dans consommation.json.",
         "fourchette": {
-          "chu": [0.35915, 0.370137],
-          "ch": [0.4952, 0.496046],
-          "autres_pub": [0, 0],
+          "aphp": [0.064783, 0.111275],
+          "chu_chr": [0.251177, 0.303372],
+          "ch": [0.39013, 0.432897],
+          "autres_pub": [0.063042, 0.10525],
           "espic": [0.134663, 0.144804]
         }
       }
@@ -3490,15 +4026,19 @@
       "motif": "non publié à cette maille dans la CCSS."
     },
     {
-      "id": "ame",
-      "libelle": "Aide médicale de l’État : montant",
-      "motif": "source non consultée (documents budgétaires de l’État inaccessibles depuis l’environnement de travail)."
+      "id": "ame_facturation",
+      "libelle": "AME : dépense effective facturée par l’assurance maladie, par année",
+      "motif": "non publié à cette maille dans les sources lues : la note d’exécution budgétaire de la Cour des comptes donne les crédits exécutés, et la facturation seulement pour certaines années."
     },
     {
-      "id": "amc_gestion_contrats",
-      "libelle": "Organismes complémentaires : frais de gestion, contrats individuels et collectifs, complémentaire santé solidaire par famille",
-      "motif": "source non consultée : rapport de la DREES sur la situation financière des organismes complémentaires (édition 2025, en ligne sur drees.solidarites-sante.gouv.fr), inaccessible depuis l’environnement de travail.",
-      "source": "drees_oc_2025"
+      "id": "amc_2025",
+      "libelle": "Organismes complémentaires : cotisations, frais de gestion et résultat en 2025",
+      "motif": "non publié : les comptes détaillés de la DREES s’arrêtent à 2024 (rapport annuel publié en décembre 2025)."
+    },
+    {
+      "id": "amc_css",
+      "libelle": "Organismes complémentaires : complémentaire santé solidaire par famille",
+      "motif": "non publié à cette maille dans le jeu « comptes détaillés » lu."
     },
     {
       "id": "etablissements_aphp",
