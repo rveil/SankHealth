@@ -1,0 +1,138 @@
+{
+  "description": "Agrégats par année : CSBM, DCSi, ONDAM et parts de financement de la CSBM. Ce sont les seuls chiffres présentés comme officiels. Le total des colonnes du diagramme est recalé sur l'agrégat du périmètre affiché.",
+  "annee_par_defaut": 2023,
+  "annees": {
+    "2021": {
+      "csbm": {
+        "valeur": 226.7,
+        "unite": "Md€",
+        "annee": 2021,
+        "statut": "officiel",
+        "source": "drees",
+        "reference": "",
+        "date_controle": null,
+        "note": "Édition de publication non précisée ; valeur peut-être issue d'une édition antérieure, non révisée (inventaire, § 5.2)."
+      },
+      "dcsi": {
+        "valeur": 307.8,
+        "unite": "Md€",
+        "annee": 2021,
+        "statut": "officiel",
+        "source": "drees",
+        "reference": "",
+        "date_controle": null,
+        "note": "Édition de publication non précisée ; valeur peut-être issue d'une édition antérieure, non révisée (inventaire, § 5.2)."
+      },
+      "ondam": {
+        "valeur": 219.6,
+        "unite": "Md€",
+        "annee": 2021,
+        "statut": "officiel",
+        "source": "lfss",
+        "reference": "",
+        "date_controle": null,
+        "note": "À vérifier : valeur proche de l'ONDAM 2020 ; le constaté 2021, dépenses liées à la Covid comprises, est de l'ordre de 240 Md€ (inventaire, § 5.2)."
+      },
+      "financement_csbm": {
+        "valeurs": {"secu": 0.803, "amc": 0.125, "menages": 0.072},
+        "unite": "part",
+        "annee": 2021,
+        "statut": "officiel",
+        "source": "fin",
+        "reference": "",
+        "date_controle": null,
+        "note": "Utilisées par le bandeau (reste à charge) ; le diagramme ne les utilise pas et produit sa propre répartition à partir des clés de financement des offreurs (inventaire, § 5.1)."
+      }
+    },
+    "2022": {
+      "csbm": {
+        "valeur": 235.8,
+        "unite": "Md€",
+        "annee": 2022,
+        "statut": "officiel",
+        "source": "drees",
+        "reference": "",
+        "date_controle": null,
+        "note": "Édition de publication non précisée ; valeur peut-être issue d'une édition antérieure, non révisée (inventaire, § 5.2)."
+      },
+      "dcsi": {
+        "valeur": 314.3,
+        "unite": "Md€",
+        "annee": 2022,
+        "statut": "officiel",
+        "source": "drees",
+        "reference": "",
+        "date_controle": null,
+        "note": "Édition de publication non précisée ; valeur peut-être issue d'une édition antérieure, non révisée (inventaire, § 5.2)."
+      },
+      "ondam": {
+        "valeur": 247.6,
+        "unite": "Md€",
+        "annee": 2022,
+        "statut": "officiel",
+        "source": "lfss",
+        "reference": "",
+        "date_controle": null
+      },
+      "financement_csbm": {
+        "valeurs": {"secu": 0.802, "amc": 0.126, "menages": 0.072},
+        "unite": "part",
+        "annee": 2022,
+        "statut": "officiel",
+        "source": "fin",
+        "reference": "",
+        "date_controle": null,
+        "note": "Utilisées par le bandeau (reste à charge) ; le diagramme ne les utilise pas et produit sa propre répartition à partir des clés de financement des offreurs (inventaire, § 5.1)."
+      }
+    },
+    "2023": {
+      "csbm": {
+        "valeur": 249,
+        "unite": "Md€",
+        "annee": 2023,
+        "statut": "officiel",
+        "source": "drees",
+        "reference": "",
+        "date_controle": null
+      },
+      "dcsi": {
+        "valeur": 325,
+        "unite": "Md€",
+        "annee": 2023,
+        "statut": "officiel",
+        "source": "drees",
+        "reference": "",
+        "date_controle": null
+      },
+      "ondam": {
+        "valeur": 247.8,
+        "unite": "Md€",
+        "annee": 2023,
+        "statut": "officiel",
+        "source": "lfss",
+        "reference": "",
+        "date_controle": null
+      },
+      "financement_csbm": {
+        "valeurs": {"secu": 0.801, "amc": 0.124, "menages": 0.075},
+        "unite": "part",
+        "annee": 2023,
+        "statut": "officiel",
+        "source": "fin",
+        "reference": "",
+        "date_controle": null,
+        "note": "Utilisées par le bandeau (reste à charge) ; le diagramme ne les utilise pas et produit sa propre répartition à partir des clés de financement des offreurs (inventaire, § 5.1)."
+      }
+    }
+  },
+  "base_offreurs": {
+    "valeur": 248.6,
+    "unite": "Md€",
+    "annee": 2023,
+    "statut": "estime",
+    "source": "prototype",
+    "reference": "",
+    "date_controle": null,
+    "methode": "Somme des montants de base des dix-neuf offreurs de la CSBM (voir consommation.json). Sert de dénominateur pour projeter ces montants sur la CSBM de l'année affichée : montant = base × CSBM de l'année / 248,6."
+  }
+}

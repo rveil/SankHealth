@@ -1,0 +1,796 @@
+{
+  "description": "Bloc « consommation » : qui finance quel offreur ou quel poste (financeur → poste → offreur). Ce bloc pourra être alimenté demain par un système décisionnel. Les montants de base des offreurs sont ceux de 2023 ; pour une autre année, le modèle les multiplie par le rapport entre la CSBM de l'année et 248,6 Md€ (agregats.json, base_offreurs). Les clés de financement s'appliquent à toutes les années.",
+  "financeurs": [
+    {"id": "secu", "libelle": "Assurance maladie + État", "court": "AMO + État", "couleur": "#235e84"},
+    {"id": "amc", "libelle": "Organismes complémentaires", "court": "AMC", "couleur": "#d2a24c"},
+    {"id": "menages", "libelle": "Ménages (reste à charge)", "court": "Ménages", "couleur": "#4f9e7a"}
+  ],
+  "financeurs_detail": [
+    {"id": "amo", "libelle": "Assurance maladie oblig. (AMO)", "court": "AMO", "couleur": "#235e84"},
+    {"id": "etat", "libelle": "État (AME, C2S, dotations, prévention)", "court": "État", "couleur": "#5a7d96"},
+    {"id": "coll", "libelle": "Collectivités locales", "court": "Collectivités", "couleur": "#9bb3c4"}
+  ],
+  "ventilation_secu": {
+    "valeurs": {"amo": 0.948, "etat": 0.04, "coll": 0.012},
+    "unite": "part",
+    "annee": 2023,
+    "statut": "estime",
+    "source": "prototype",
+    "reference": "",
+    "date_controle": null,
+    "methode": "Répartition du bloc « Assurance maladie + État » entre ses composantes, saisie à la main dans le prototype ; utilisée quand la colonne des financeurs est détaillée."
+  },
+  "regroupements_offreurs": [
+    {"id": "agg_es_pub", "libelle": "Établissements publics", "categorie": "hop_pub", "ordre": 0},
+    {"id": "agg_es_priv", "libelle": "Établissements privés (cliniques, ESPIC)", "categorie": "hop_priv", "ordre": 1},
+    {"id": "agg_med", "libelle": "Médecins libéraux", "categorie": "ville", "ordre": 2},
+    {"id": "agg_paramed", "libelle": "Autres PS libéraux", "categorie": "ville", "ordre": 3},
+    {"id": "agg_biologie", "libelle": "Laboratoires de biologie", "categorie": "labo", "ordre": 4},
+    {"id": "agg_transport", "libelle": "Transports sanitaires", "categorie": "transport", "ordre": 5},
+    {"id": "agg_pharma", "libelle": "Pharmacies / médicaments", "categorie": "medicament", "ordre": 6},
+    {"id": "agg_biens", "libelle": "Optique & dispositifs médicaux", "categorie": "dm", "ordre": 7}
+  ],
+  "offreurs": [
+    {
+      "id": "aphp",
+      "libelle": "AP-HP",
+      "categorie": "hop_pub",
+      "regroupement": "agg_es_pub",
+      "montant_base": {
+        "valeur": 9.5,
+        "unite": "Md€",
+        "annee": 2023,
+        "statut": "estime",
+        "source": "prototype",
+        "reference": "",
+        "date_controle": null,
+        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      },
+      "cle_financement": {
+        "valeurs": {"secu": 0.93, "amc": 0.025, "menages": 0.045},
+        "unite": "part",
+        "annee": 2023,
+        "statut": "estime",
+        "source": "prototype",
+        "reference": "",
+        "date_controle": null,
+        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      }
+    },
+    {
+      "id": "chu_chr",
+      "libelle": "Autres CHU / CHR",
+      "categorie": "hop_pub",
+      "regroupement": "agg_es_pub",
+      "montant_base": {
+        "valeur": 30,
+        "unite": "Md€",
+        "annee": 2023,
+        "statut": "estime",
+        "source": "prototype",
+        "reference": "",
+        "date_controle": null,
+        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      },
+      "cle_financement": {
+        "valeurs": {"secu": 0.93, "amc": 0.025, "menages": 0.045},
+        "unite": "part",
+        "annee": 2023,
+        "statut": "estime",
+        "source": "prototype",
+        "reference": "",
+        "date_controle": null,
+        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      }
+    },
+    {
+      "id": "ch",
+      "libelle": "Centres Hospitaliers",
+      "categorie": "hop_pub",
+      "regroupement": "agg_es_pub",
+      "montant_base": {
+        "valeur": 45,
+        "unite": "Md€",
+        "annee": 2023,
+        "statut": "estime",
+        "source": "prototype",
+        "reference": "",
+        "date_controle": null,
+        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      },
+      "cle_financement": {
+        "valeurs": {"secu": 0.94, "amc": 0.02, "menages": 0.04},
+        "unite": "part",
+        "annee": 2023,
+        "statut": "estime",
+        "source": "prototype",
+        "reference": "",
+        "date_controle": null,
+        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      }
+    },
+    {
+      "id": "autres_pub",
+      "libelle": "Autres établ. publics",
+      "categorie": "hop_pub",
+      "regroupement": "agg_es_pub",
+      "montant_base": {
+        "valeur": 9.2,
+        "unite": "Md€",
+        "annee": 2023,
+        "statut": "estime",
+        "source": "prototype",
+        "reference": "",
+        "date_controle": null,
+        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      },
+      "cle_financement": {
+        "valeurs": {"secu": 0.93, "amc": 0.025, "menages": 0.045},
+        "unite": "part",
+        "annee": 2023,
+        "statut": "estime",
+        "source": "prototype",
+        "reference": "",
+        "date_controle": null,
+        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      }
+    },
+    {
+      "id": "espic",
+      "libelle": "ESPIC (dont CLCC)",
+      "categorie": "hop_priv",
+      "regroupement": "agg_es_priv",
+      "montant_base": {
+        "valeur": 6,
+        "unite": "Md€",
+        "annee": 2023,
+        "statut": "estime",
+        "source": "prototype",
+        "reference": "",
+        "date_controle": null,
+        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      },
+      "cle_financement": {
+        "valeurs": {"secu": 0.9, "amc": 0.05, "menages": 0.05},
+        "unite": "part",
+        "annee": 2023,
+        "statut": "estime",
+        "source": "prototype",
+        "reference": "",
+        "date_controle": null,
+        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      }
+    },
+    {
+      "id": "cliniques",
+      "libelle": "Cliniques privées",
+      "categorie": "hop_priv",
+      "regroupement": "agg_es_priv",
+      "montant_base": {
+        "valeur": 22.4,
+        "unite": "Md€",
+        "annee": 2023,
+        "statut": "estime",
+        "source": "prototype",
+        "reference": "",
+        "date_controle": null,
+        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      },
+      "cle_financement": {
+        "valeurs": {"secu": 0.88, "amc": 0.07, "menages": 0.05},
+        "unite": "part",
+        "annee": 2023,
+        "statut": "estime",
+        "source": "prototype",
+        "reference": "",
+        "date_controle": null,
+        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      }
+    },
+    {
+      "id": "mg",
+      "libelle": "Médecins généralistes",
+      "categorie": "ville",
+      "regroupement": "agg_med",
+      "montant_base": {
+        "valeur": 9.5,
+        "unite": "Md€",
+        "annee": 2023,
+        "statut": "estime",
+        "source": "prototype",
+        "reference": "",
+        "date_controle": null,
+        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      },
+      "cle_financement": {
+        "valeurs": {"secu": 0.72, "amc": 0.18, "menages": 0.1},
+        "unite": "part",
+        "annee": 2023,
+        "statut": "estime",
+        "source": "prototype",
+        "reference": "",
+        "date_controle": null,
+        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      }
+    },
+    {
+      "id": "ms",
+      "libelle": "Médecins spécialistes",
+      "categorie": "ville",
+      "regroupement": "agg_med",
+      "montant_base": {
+        "valeur": 15.5,
+        "unite": "Md€",
+        "annee": 2023,
+        "statut": "estime",
+        "source": "prototype",
+        "reference": "",
+        "date_controle": null,
+        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      },
+      "cle_financement": {
+        "valeurs": {"secu": 0.7, "amc": 0.2, "menages": 0.1},
+        "unite": "part",
+        "annee": 2023,
+        "statut": "estime",
+        "source": "prototype",
+        "reference": "",
+        "date_controle": null,
+        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      }
+    },
+    {
+      "id": "ide",
+      "libelle": "Infirmiers (IDE)",
+      "categorie": "ville",
+      "regroupement": "agg_paramed",
+      "montant_base": {
+        "valeur": 10.5,
+        "unite": "Md€",
+        "annee": 2023,
+        "statut": "estime",
+        "source": "prototype",
+        "reference": "",
+        "date_controle": null,
+        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      },
+      "cle_financement": {
+        "valeurs": {"secu": 0.82, "amc": 0.11, "menages": 0.07},
+        "unite": "part",
+        "annee": 2023,
+        "statut": "estime",
+        "source": "prototype",
+        "reference": "",
+        "date_controle": null,
+        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      }
+    },
+    {
+      "id": "mk",
+      "libelle": "Masseurs-kinés (MK)",
+      "categorie": "ville",
+      "regroupement": "agg_paramed",
+      "montant_base": {
+        "valeur": 6,
+        "unite": "Md€",
+        "annee": 2023,
+        "statut": "estime",
+        "source": "prototype",
+        "reference": "",
+        "date_controle": null,
+        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      },
+      "cle_financement": {
+        "valeurs": {"secu": 0.8, "amc": 0.12, "menages": 0.08},
+        "unite": "part",
+        "annee": 2023,
+        "statut": "estime",
+        "source": "prototype",
+        "reference": "",
+        "date_controle": null,
+        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      }
+    },
+    {
+      "id": "sage_femmes",
+      "libelle": "Sages-femmes",
+      "categorie": "ville",
+      "regroupement": "agg_paramed",
+      "montant_base": {
+        "valeur": 0.6,
+        "unite": "Md€",
+        "annee": 2023,
+        "statut": "estime",
+        "source": "prototype",
+        "reference": "",
+        "date_controle": null,
+        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      },
+      "cle_financement": {
+        "valeurs": {"secu": 0.86, "amc": 0.08, "menages": 0.06},
+        "unite": "part",
+        "annee": 2023,
+        "statut": "estime",
+        "source": "prototype",
+        "reference": "",
+        "date_controle": null,
+        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      }
+    },
+    {
+      "id": "autres_ps",
+      "libelle": "Autres auxiliaires méd.",
+      "categorie": "ville",
+      "regroupement": "agg_paramed",
+      "montant_base": {
+        "valeur": 2.8,
+        "unite": "Md€",
+        "annee": 2023,
+        "statut": "estime",
+        "source": "prototype",
+        "reference": "",
+        "date_controle": null,
+        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      },
+      "cle_financement": {
+        "valeurs": {"secu": 0.8, "amc": 0.12, "menages": 0.08},
+        "unite": "part",
+        "annee": 2023,
+        "statut": "estime",
+        "source": "prototype",
+        "reference": "",
+        "date_controle": null,
+        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      }
+    },
+    {
+      "id": "dentistes",
+      "libelle": "Chirurgiens-dentistes",
+      "categorie": "ville",
+      "regroupement": "agg_paramed",
+      "montant_base": {
+        "valeur": 15.5,
+        "unite": "Md€",
+        "annee": 2023,
+        "statut": "estime",
+        "source": "prototype",
+        "reference": "",
+        "date_controle": null,
+        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      },
+      "cle_financement": {
+        "valeurs": {"secu": 0.43, "amc": 0.42, "menages": 0.15},
+        "unite": "part",
+        "annee": 2023,
+        "statut": "estime",
+        "source": "prototype",
+        "reference": "",
+        "date_controle": null,
+        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      }
+    },
+    {
+      "id": "labos",
+      "libelle": "Laboratoires de biologie",
+      "categorie": "labo",
+      "regroupement": "agg_biologie",
+      "montant_base": {
+        "valeur": 4.8,
+        "unite": "Md€",
+        "annee": 2023,
+        "statut": "estime",
+        "source": "prototype",
+        "reference": "",
+        "date_controle": null,
+        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      },
+      "cle_financement": {
+        "valeurs": {"secu": 0.72, "amc": 0.2, "menages": 0.08},
+        "unite": "part",
+        "annee": 2023,
+        "statut": "estime",
+        "source": "prototype",
+        "reference": "",
+        "date_controle": null,
+        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      }
+    },
+    {
+      "id": "transports",
+      "libelle": "Transporteurs sanitaires",
+      "categorie": "transport",
+      "regroupement": "agg_transport",
+      "montant_base": {
+        "valeur": 6.8,
+        "unite": "Md€",
+        "annee": 2023,
+        "statut": "estime",
+        "source": "prototype",
+        "reference": "",
+        "date_controle": null,
+        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      },
+      "cle_financement": {
+        "valeurs": {"secu": 0.93, "amc": 0.04, "menages": 0.03},
+        "unite": "part",
+        "annee": 2023,
+        "statut": "estime",
+        "source": "prototype",
+        "reference": "",
+        "date_controle": null,
+        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      }
+    },
+    {
+      "id": "pharmacies",
+      "libelle": "Pharmacies d'officine",
+      "categorie": "medicament",
+      "regroupement": "agg_pharma",
+      "montant_base": {
+        "valeur": 33.4,
+        "unite": "Md€",
+        "annee": 2023,
+        "statut": "estime",
+        "source": "prototype",
+        "reference": "",
+        "date_controle": null,
+        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      },
+      "cle_financement": {
+        "valeurs": {"secu": 0.79, "amc": 0.09, "menages": 0.12},
+        "unite": "part",
+        "annee": 2023,
+        "statut": "estime",
+        "source": "prototype",
+        "reference": "",
+        "date_controle": null,
+        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      }
+    },
+    {
+      "id": "opticiens",
+      "libelle": "Opticiens",
+      "categorie": "optique",
+      "regroupement": "agg_biens",
+      "montant_base": {
+        "valeur": 8.1,
+        "unite": "Md€",
+        "annee": 2023,
+        "statut": "estime",
+        "source": "prototype",
+        "reference": "",
+        "date_controle": null,
+        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      },
+      "cle_financement": {
+        "valeurs": {"secu": 0.36, "amc": 0.4, "menages": 0.24},
+        "unite": "part",
+        "annee": 2023,
+        "statut": "estime",
+        "source": "prototype",
+        "reference": "",
+        "date_controle": null,
+        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      }
+    },
+    {
+      "id": "audio",
+      "libelle": "Audioprothésistes",
+      "categorie": "audio",
+      "regroupement": "agg_biens",
+      "montant_base": {
+        "valeur": 2.5,
+        "unite": "Md€",
+        "annee": 2023,
+        "statut": "estime",
+        "source": "prototype",
+        "reference": "",
+        "date_controle": null,
+        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      },
+      "cle_financement": {
+        "valeurs": {"secu": 0.55, "amc": 0.3, "menages": 0.15},
+        "unite": "part",
+        "annee": 2023,
+        "statut": "estime",
+        "source": "prototype",
+        "reference": "",
+        "date_controle": null,
+        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      }
+    },
+    {
+      "id": "distrib_dm",
+      "libelle": "Distributeurs DM (matériel, orthopédie)",
+      "categorie": "dm",
+      "regroupement": "agg_biens",
+      "montant_base": {
+        "valeur": 10.5,
+        "unite": "Md€",
+        "annee": 2023,
+        "statut": "estime",
+        "source": "prototype",
+        "reference": "",
+        "date_controle": null,
+        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      },
+      "cle_financement": {
+        "valeurs": {"secu": 0.5, "amc": 0.32, "menages": 0.18},
+        "unite": "part",
+        "annee": 2023,
+        "statut": "estime",
+        "source": "prototype",
+        "reference": "",
+        "date_controle": null,
+        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      }
+    }
+  ],
+  "postes_hors_csbm": [
+    {
+      "id": "mediso",
+      "libelle": "Médico-social (ESMS)",
+      "categorie": "esms",
+      "perimetres": ["ondam"],
+      "montant_base": {
+        "valeur": 31,
+        "unite": "Md€",
+        "annee": 2023,
+        "statut": "estime",
+        "source": "prototype",
+        "reference": "",
+        "date_controle": null,
+        "methode": "Ordre de grandeur saisi à la main dans le prototype (« chiffres DREES/CNSA 2023 »), sans référence. Composition de la DCSi à vérifier (inventaire, § 5.2)."
+      },
+      "cle_financement": {
+        "valeurs": {"secu": 0.95, "amc": 0, "menages": 0.05},
+        "unite": "part",
+        "annee": 2023,
+        "statut": "estime",
+        "source": "prototype",
+        "reference": "",
+        "date_controle": null,
+        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      }
+    },
+    {
+      "id": "sld",
+      "libelle": "Soins de longue durée",
+      "categorie": "esms",
+      "perimetres": ["dcsi"],
+      "montant_base": {
+        "valeur": 26,
+        "unite": "Md€",
+        "annee": 2023,
+        "statut": "estime",
+        "source": "prototype",
+        "reference": "",
+        "date_controle": null,
+        "methode": "Ordre de grandeur saisi à la main dans le prototype (« chiffres DREES/CNSA 2023 »), sans référence. Composition de la DCSi à vérifier (inventaire, § 5.2)."
+      },
+      "cle_financement": {
+        "valeurs": {"secu": 0.88, "amc": 0.04, "menages": 0.08},
+        "unite": "part",
+        "annee": 2023,
+        "statut": "estime",
+        "source": "prototype",
+        "reference": "",
+        "date_controle": null,
+        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      }
+    },
+    {
+      "id": "ij",
+      "libelle": "Indemnités journalières",
+      "categorie": "ij",
+      "perimetres": ["ondam", "dcsi"],
+      "montant_base": {
+        "valeur": 16.5,
+        "unite": "Md€",
+        "annee": 2023,
+        "statut": "estime",
+        "source": "prototype",
+        "reference": "",
+        "date_controle": null,
+        "methode": "Ordre de grandeur saisi à la main dans le prototype (« chiffres DREES/CNSA 2023 »), sans référence. Composition de la DCSi à vérifier (inventaire, § 5.2)."
+      },
+      "cle_financement": {
+        "valeurs": {"secu": 1, "amc": 0, "menages": 0},
+        "unite": "part",
+        "annee": 2023,
+        "statut": "estime",
+        "source": "prototype",
+        "reference": "",
+        "date_controle": null,
+        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      }
+    },
+    {
+      "id": "prevention",
+      "libelle": "Prévention institutionnelle",
+      "categorie": "gestion",
+      "perimetres": ["dcsi"],
+      "montant_base": {
+        "valeur": 7,
+        "unite": "Md€",
+        "annee": 2023,
+        "statut": "estime",
+        "source": "prototype",
+        "reference": "",
+        "date_controle": null,
+        "methode": "Ordre de grandeur saisi à la main dans le prototype (« chiffres DREES/CNSA 2023 »), sans référence. Composition de la DCSi à vérifier (inventaire, § 5.2)."
+      },
+      "cle_financement": {
+        "valeurs": {"secu": 0.7, "amc": 0, "menages": 0.3},
+        "unite": "part",
+        "annee": 2023,
+        "statut": "estime",
+        "source": "prototype",
+        "reference": "",
+        "date_controle": null,
+        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      }
+    },
+    {
+      "id": "gestion",
+      "libelle": "Coûts de gestion du système",
+      "categorie": "gestion",
+      "perimetres": ["dcsi"],
+      "montant_base": {
+        "valeur": 17.5,
+        "unite": "Md€",
+        "annee": 2023,
+        "statut": "estime",
+        "source": "prototype",
+        "reference": "",
+        "date_controle": null,
+        "methode": "Ordre de grandeur saisi à la main dans le prototype (« chiffres DREES/CNSA 2023 »), sans référence. Composition de la DCSi à vérifier (inventaire, § 5.2)."
+      },
+      "cle_financement": {
+        "valeurs": {"secu": 0.55, "amc": 0.4, "menages": 0.05},
+        "unite": "part",
+        "annee": 2023,
+        "statut": "estime",
+        "source": "prototype",
+        "reference": "",
+        "date_controle": null,
+        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      }
+    },
+    {
+      "id": "autresdcs",
+      "libelle": "Subventions, recherche, formation",
+      "categorie": "gestion",
+      "perimetres": ["dcsi"],
+      "montant_base": {
+        "valeur": 9,
+        "unite": "Md€",
+        "annee": 2023,
+        "statut": "estime",
+        "source": "prototype",
+        "reference": "",
+        "date_controle": null,
+        "methode": "Ordre de grandeur saisi à la main dans le prototype (« chiffres DREES/CNSA 2023 »), sans référence. Composition de la DCSi à vérifier (inventaire, § 5.2)."
+      },
+      "cle_financement": {
+        "valeurs": {"secu": 0.6, "amc": 0, "menages": 0.4},
+        "unite": "part",
+        "annee": 2023,
+        "statut": "estime",
+        "source": "prototype",
+        "reference": "",
+        "date_controle": null,
+        "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      }
+    }
+  ],
+  "ondam": {
+    "description": "Vue ONDAM : un seul financeur ; chaque sous-objectif est réparti entre ses postes au prorata d'une assiette. Assiettes : « regroupement » = part financée par l'assurance maladie des offreurs du regroupement (montant de base × CSBM de l'année / 248,6 × part AMO+État) ; « poste_hors_csbm » = montant de base du poste hors CSBM ; « sous_objectif » = le poste reçoit tout le sous-objectif. Les montants des sous-objectifs sont ceux de l'année de référence, recalés sur l'ONDAM de l'année affichée.",
+    "sous_objectifs": [
+      {
+        "id": "so_ville",
+        "libelle": "Soins de ville",
+        "montant": {
+          "valeur": 105.4,
+          "unite": "Md€",
+          "annee": 2023,
+          "statut": "officiel",
+          "source": "lfss",
+          "reference": "",
+          "date_controle": null,
+          "note": "Total conforme à l'ONDAM 2023 ; ventilation entre sous-objectifs à contrôler sur la LFSS (inventaire, § 5.2)."
+        },
+        "postes": ["agg_med", "agg_paramed", "agg_biologie", "agg_transport", "agg_pharma", "agg_biens", "ij"]
+      },
+      {
+        "id": "so_etab",
+        "libelle": "Établissements de santé",
+        "montant": {
+          "valeur": 100.6,
+          "unite": "Md€",
+          "annee": 2023,
+          "statut": "officiel",
+          "source": "lfss",
+          "reference": "",
+          "date_controle": null,
+          "note": "Total conforme à l'ONDAM 2023 ; ventilation entre sous-objectifs à contrôler sur la LFSS (inventaire, § 5.2)."
+        },
+        "postes": ["agg_es_pub", "agg_es_priv"]
+      },
+      {
+        "id": "so_ms",
+        "libelle": "Médico-social (ESMS)",
+        "montant": {
+          "valeur": 31,
+          "unite": "Md€",
+          "annee": 2023,
+          "statut": "officiel",
+          "source": "lfss",
+          "reference": "",
+          "date_controle": null,
+          "note": "Total conforme à l'ONDAM 2023 ; ventilation entre sous-objectifs à contrôler sur la LFSS (inventaire, § 5.2)."
+        },
+        "postes": ["mediso"]
+      },
+      {
+        "id": "so_fir",
+        "libelle": "FIR",
+        "montant": {
+          "valeur": 4,
+          "unite": "Md€",
+          "annee": 2023,
+          "statut": "officiel",
+          "source": "lfss",
+          "reference": "",
+          "date_controle": null,
+          "note": "Total conforme à l'ONDAM 2023 ; ventilation entre sous-objectifs à contrôler sur la LFSS (inventaire, § 5.2)."
+        },
+        "postes": ["fir"]
+      },
+      {
+        "id": "so_autres",
+        "libelle": "Autres prises en charge",
+        "montant": {
+          "valeur": 6.8,
+          "unite": "Md€",
+          "annee": 2023,
+          "statut": "officiel",
+          "source": "lfss",
+          "reference": "",
+          "date_controle": null,
+          "note": "Total conforme à l'ONDAM 2023 ; ventilation entre sous-objectifs à contrôler sur la LFSS (inventaire, § 5.2)."
+        },
+        "postes": ["autres_ondam"]
+      }
+    ],
+    "postes": [
+      {"id": "agg_es_pub", "libelle": "Établissements publics", "categorie": "hop_pub", "assiette": "regroupement"},
+      {"id": "agg_es_priv", "libelle": "Établissements privés", "categorie": "hop_priv", "assiette": "regroupement"},
+      {"id": "agg_med", "libelle": "Médecins libéraux", "categorie": "ville", "assiette": "regroupement"},
+      {"id": "agg_paramed", "libelle": "Autres PS libéraux", "categorie": "ville", "assiette": "regroupement"},
+      {"id": "agg_biologie", "libelle": "Laboratoires de biologie", "categorie": "labo", "assiette": "regroupement"},
+      {
+        "id": "agg_transport",
+        "libelle": "Transports sanitaires",
+        "categorie": "transport",
+        "assiette": "regroupement"
+      },
+      {
+        "id": "agg_pharma",
+        "libelle": "Médicaments (officine)",
+        "categorie": "medicament",
+        "assiette": "regroupement"
+      },
+      {"id": "agg_biens", "libelle": "Optique & dispositifs médicaux", "categorie": "dm", "assiette": "regroupement"},
+      {"id": "ij", "libelle": "Indemnités journalières", "categorie": "ij", "assiette": "poste_hors_csbm"},
+      {"id": "mediso", "libelle": "Médico-social (ESMS)", "categorie": "esms", "assiette": "poste_hors_csbm"},
+      {"id": "fir", "libelle": "FIR", "categorie": "fir", "assiette": "sous_objectif"},
+      {
+        "id": "autres_ondam",
+        "libelle": "Autres prises en charge",
+        "categorie": "autres_o",
+        "assiette": "sous_objectif"
+      }
+    ]
+  }
+}

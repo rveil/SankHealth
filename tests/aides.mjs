@@ -1,0 +1,46 @@
+// Outils communs aux tests : lecture des données sur disque, chargement du
+// modèle d'origine dans un bac à sable.
+
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+import { fileURLToPath } from 'node:url';
+import { chargerDonnees } from '../src/donnees.js';
+import { creerModele } from '../src/modele.js';
+
+export const RACINE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+
+export function lireTexte(relatif) {
+  return fs.readFileSync(path.join(RACINE, relatif), 'utf8');
+}
+
+export function lireJson(relatif) {
+  return JSON.parse(fs.readFileSync(path.join(RACINE, relatif), 'utf8'));
+}
+
+export async function chargerTout() {
+  const donnees = await chargerDonnees(nom => lireJson('data/' + nom));
+  return { donnees, modele: creerModele(donnees) };
+}
+
+// Modèle et mise en page d'origine, extraits du fichier empaqueté au commit
+// 3cdb023 (voir tests/reference/LISEZMOI.md).
+export function chargerOrigine() {
+  const ctx = { window: {} };
+  vm.createContext(ctx);
+  for (const f of ['modele-origine.js', 'mise-en-page-origine.js']) {
+    vm.runInContext(fs.readFileSync(path.join(RACINE, 'tests/reference', f), 'utf8'), ctx, { filename: f });
+  }
+  return { HF_DATA: ctx.window.HF_DATA, HF_LAYOUT: ctx.window.HF_LAYOUT };
+}
+
+export const ANNEES = [2021, 2022, 2023];
+export const PERIMETRES = ['csbm', 'ondam', 'dcsi'];
+export const DETAILS = [];
+for (const detailFin of [false, true]) for (const detailOff of [false, true]) for (const detailDest of [false, true]) DETAILS.push({ detailFin, detailOff, detailDest });
+
+export function* combinaisons() {
+  for (const annee of ANNEES) for (const perimetre of PERIMETRES) for (const d of DETAILS) yield { annee, opts: { perimetre, ...d } };
+}
+
+export const decrire = ({ annee, opts }) => `${annee} ${opts.perimetre} fin=${+opts.detailFin} off=${+opts.detailOff} dest=${+opts.detailDest}`;

@@ -1,0 +1,31 @@
+// Mise en forme des nombres : virgule décimale, espace insécable avant l'unité.
+
+const ESPACE = ' ';
+
+// Montant en milliards d'euros : entier au-delà de 10, une décimale en deçà.
+export function fmt(v) {
+  return (v >= 10 ? Math.round(v) : v.toFixed(1)).toString().replace('.', ',') + ESPACE + 'Md€';
+}
+
+// Montant précis, pour les petits écarts : en millions d'euros sous 0,1 Md€.
+export function fmtPrecis(v) {
+  const a = Math.abs(v);
+  if (a < 0.1) return Math.round(a * 1000).toString() + ESPACE + 'M€';
+  return a.toFixed(2).replace('.', ',') + ESPACE + 'Md€';
+}
+
+// Part en pourcentage, une décimale.
+export function pct(v, total) {
+  return (100 * v / total).toFixed(1).replace('.', ',') + ESPACE + '%';
+}
+
+export function tronquer(s, n) {
+  return s.length > n ? s.slice(0, n - 1) + '…' : s;
+}
+
+// Date AAAA-MM-JJ en toutes lettres.
+const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+export function dateLongue(iso) {
+  const [a, m, j] = iso.split('-').map(Number);
+  return `${j === 1 ? '1er' : j} ${MOIS[m - 1]} ${a}`;
+}
