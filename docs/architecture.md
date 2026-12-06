@@ -22,6 +22,7 @@ assets/
   icone.svg, apercu.png icône de l'onglet, image d'aperçu de partage (1200 × 630)
 data/                   données (§ 3)
 sources/drees/          extrait brut des comptes de la santé de la DREES (jeu « cns_financement ») et son LISEZMOI
+sources/ccss/, atih/    extraits des pages des rapports de la CCSS et des notes de l'ATIH citées par data/organismes.json, avec LISEZMOI (adresse, date, empreintes)
 src/
   main.js               point d'entrée : charge les données, crée le modèle, monte l'interface
   donnees.js            chargement des fichiers de données, parcours des enregistrements
@@ -42,6 +43,7 @@ outils/
   json.mjs              écriture des fichiers de données (mise en forme stable)
   captures.mjs          captures d'écran de la version courante (Playwright)
   profils-emploi.mjs    calcul des profils d'emploi (data/emploi.json) à partir des comptes publiés
+  importer-organismes.mjs  valeurs lues par organisme (CCSS, ATIH) et règles de calcul des parts ; produit data/organismes.json
 tests/                  tests node --test (§ 7), fichiers de référence, outils de test
                         (tests/outils/axe : axe-core, injecté par le test d'accessibilité)
 docs/                   cadrage, architecture, captures avant/après
@@ -57,6 +59,7 @@ docs/                   cadrage, architecture, captures avant/après
 | `agregats.json` | Agrégats publiés par année : CSBM, DCSi et leur financement par financeur (DREES), ONDAM réalisé et ses sous-objectifs, indemnités journalières des soins de ville de l'ONDAM. |
 | `consommation.json` | **Bloc consommation** (financeur → poste → offreur) : financeurs, offreurs avec leur règle de correspondance aux postes de la DREES et leur financement par année et par financeur, postes hors CSBM, sous-objectifs et postes de l'ONDAM. |
 | `emploi.json` | **Bloc emploi des ressources** : destinations, profils d'emploi des offreurs, intermédiaires, clés de répartition communes (« blocs »), parts importées. |
+| `organismes.json` | **Lecture par organisme** (lot 5) : régimes d'assurance maladie obligatoire, caisses, familles d'organismes complémentaires, catégories d'établissements. Chaque montant est dans son champ d'origine, nommé ; les parts et les écarts de champ permettent de le rattacher à un nœud du diagramme. Pas encore lu par le site (phase B). |
 | `nomenclature.json` | Catégories d'offreurs, familles de destinations, nœuds d'écart, périmètres, professions. Pas de chiffre. |
 | `textes.json` | Textes des fiches, note méthodologique, aide, pied de page, panneau « Limites ». |
 | `site.json` | Version et date de mise à jour du site. |
@@ -154,6 +157,12 @@ Les profils et les blocs sont produits par `outils/profils-emploi.mjs`, qui cont
 - `blocs` : clés de répartition communes, en séries totalisant 100 % (répartition des salaires hospitaliers médicaux et non médicaux par métier) ;
 - `profils` : voir § 3.2 ; chaque offreur et chaque intermédiaire relève d'un seul profil.
 
+**`organismes.json`** (produit par `outils/importer-organismes.mjs`, lu seulement par les tests tant que l'interface ne l'utilise pas) :
+
+- `organismes` : `{ id, libelle, court, type, noeuds, noeud_detail?, caisse?, regimes?, champ, mesures, parts?, absence? }`. `type` vaut `regime`, `caisse`, `famille_complementaires` ou `categorie_etablissements` ; `noeuds` liste les identifiants du diagramme auxquels l'organisme se rattache (financeur : `secu`, `amc` ; offreur : `aphp`, `chu_chr`, `ch`, `autres_pub`, `espic`, `cliniques`) ; `noeud_detail` précise le financeur détaillé (`amo`, `etat`) ; `champ` dit en clair ce que mesure le montant. `mesures` est une liste d'enregistrements, un par année (le rapport de la CCSS varie selon l'année) ou une série `par_annee` ; ce sont des montants en Md€ **dans le champ de la source**, jamais la part du nœud. `parts` donne la clé de répartition (`unite: "part"`, statut `calcule`, méthode écrite) qui permet de rattacher l'organisme au nœud ; les parts d'un même type totalisent 100 %. Un organisme dont aucun montant n'a été lu porte `absence` (« non publié à cette maille… » ou « source non consultée… ») et `mesures` vide : aucun chiffre n'est inventé.
+- `ensembles` : un par nœud ou groupe de nœuds, avec `total_source` (total publié par la source), `ecart_champ` (total de la source, montant du nœud, écart : affiché, jamais absorbé), `base` et `consolidation` pour les régimes, `comparaison_poids_actuels` et `proposition_poids` pour le secteur hospitalier public.
+- `lacunes` : ce qui n'a pas été trouvé et pourquoi.
+
 **`nomenclature.json`** : `categories` et `familles` (`{ id, libelle, couleur, ordre }`), `noeuds_ecart` (`{ id, libelle, colonne }`), `perimetres` (`{ id, libelle, nom_complet, note, indicateur }` ; la note peut contenir `{montant}` (agrégat du périmètre) et `{annee}` ; `indicateur` est le sous-titre du bandeau), `professions` (`{ id, libelle, offreurs }`).
 
 **`textes.json`** : `fiches.categories`, `fiches.noeuds`, `fiches.familles`, `fiches.financeurs`, chacun `{ id: { texte, sources, a_valider? } }` ; `note_methodologique` (peut contenir `{annee}`, `{edition}` et `{provisoire}`), `aide_diagramme` ; `pied_de_page` (`signature`, `prototype`) ; `limites` (`titre`, `introduction`, `points: [{ titre, texte }]`). `a_valider: true` signale un texte provisoire : la fiche l'indique au lecteur.
@@ -228,6 +237,8 @@ Le modèle et la mise en page sont des portages du prototype d'origine ; sur la 
 3. Lancer `node --test`. Les tests de conservation et de totaux signalent tout flux qui ne se conserve plus ou tout total qui s'écarte de l'agrégat ; mettre à jour, s'il y a lieu, les listes d'écarts connus qu'ils contiennent (`ECARTS_CONNUS`, `ECARTS_FINANCEMENT_CONNUS`).
 4. Le test de non-régression porte sur la copie de référence `tests/reference/donnees/` (valeurs du prototype, migrée au schéma du lot 1 par `tests/reference/migrer-lot1.mjs`) : il garantit la logique de calcul indépendamment des valeurs servies.
 
+**Mettre à jour les organismes.** Les valeurs lues (rapports de la CCSS, notes d'analyse de l'ATIH) sont dans `outils/importer-organismes.mjs`, avec leur page ; les extraits correspondants sont dans `sources/ccss/` et `sources/atih/`. Pour une nouvelle édition de la CCSS : ajouter ses pages à l'extrait (`pdftotext -layout -f N -l N`), mettre à jour les empreintes dans le LISEZMOI, ajuster `EDITIONS` et les tableaux de valeurs, puis `node outils/importer-organismes.mjs --ecrire` et `node --test`. Le test vérifie que chaque valeur figure dans l'extrait, à la page citée.
+
 **Modifier un profil d'emploi.** Modifier `outils/profils-emploi.mjs` (valeurs d'entrée et règles), lancer `node outils/profils-emploi.mjs` pour contrôler les totaux, puis `node outils/profils-emploi.mjs --ecrire`.
 
 **Ajouter un offreur ou une destination.** L'ajouter dans `consommation.json` ou `emploi.json` avec sa catégorie ou sa famille, l'inclure dans un profil d'emploi, lui donner un texte de fiche dans `textes.json`. Le test de validité des données contrôle les références croisées.
@@ -255,6 +266,7 @@ node --test
 | `totaux` | Chaque colonne égale l'agrégat publié, pour chaque année, périmètre et niveau de détail ; montants et parts de financement égaux aux officiels (et au bandeau) ; somme des offreurs = CSBM ; sous-objectifs ONDAM = ONDAM, à l'écart d'arrondi affiché près. |
 | `drees` | Extrait DREES intact (empreinte) ; données servies identiques à ce que l'import recalcule ; additivité de la nomenclature ; statut des offreurs et des nœuds. |
 | `donnees` | Forme des enregistrements, statut, source connue du registre, date de contrôle cohérente avec la consultation de la source, références croisées, textes à valider. |
+| `organismes` | Schéma des enregistrements de `organismes.json`, références croisées avec `consommation.json`, sommes de parts, cohérence avec les agrégats (nœuds Sécurité sociale et organismes complémentaires, offreurs hospitaliers), cohérence interne des sources (totaux publiés, consolidation de la branche maladie), transcription des valeurs dans les extraits, empreintes. |
 | `domaines` | Aucune adresse de domaine tiers dans les fichiers servis, hors liens de sources ; ressources relatives et présentes. |
 | `fumee` | Si Playwright est installé : chargement depuis un serveur local, aucune requête hors origine, aucune erreur en console, réglages et interactions de l'inventaire (§ 3), toutes les années des données proposées, valeurs du bandeau conformes aux données. Sinon, le test est sauté. |
 | `exports` | Export CSV (format tableur français, cohérence avec les totaux pour chaque année, périmètre et niveau de détail), légende de la vue, calcul des contrastes. |

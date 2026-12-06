@@ -287,6 +287,51 @@
       "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2026-07/ES%202026%20-%20Fiche%2008%20-%20Les%20salaires%20dans%20les%20%C3%A9tablissements%20de%20sant%C3%A9.pdf",
       "date_consultation": "2026-12-06",
       "note": "Tableau 1 : salaires mensuels nets moyens en EQTP par catégorie socioprofessionnelle et secteur (public, privé non lucratif, privé lucratif), 2023."
+    },
+    "atih_cf_2020": {
+      "libelle": "ATIH — Situation financière des établissements de santé publics et privés à but non lucratif à fin 2020",
+      "organisme": "ATIH (Agence technique de l’information sur l’hospitalisation)",
+      "titre": "Situation financière des établissements de santé publics et privés à but non lucratif à fin 2020 — analyse des comptes financiers",
+      "edition": "Comptes financiers 2020 (données arrêtées en 2021)",
+      "url": "https://www.atih.sante.fr/sites/default/files/content/documents/analyse_cf_2020.pdf",
+      "date_consultation": "2026-12-06",
+      "note": "Produits versés par l’assurance maladie (titre 1, y compris forfaits et dotations) par catégorie d’établissement : tableau « Champ complet » de l’annexe 1, p. 17 du PDF. Extrait conservé dans sources/atih/ (voir LISEZMOI)."
+    },
+    "atih_cf_2021": {
+      "libelle": "ATIH — Situation financière des établissements de santé publics et privés à but non lucratif à fin 2021",
+      "organisme": "ATIH (Agence technique de l’information sur l’hospitalisation)",
+      "titre": "Situation financière des établissements de santé publics et privés à but non lucratif à fin 2021 — analyse des comptes financiers",
+      "edition": "Comptes financiers 2021 (comptes mis en ligne le 20 mai 2022, arrêtés au 7 novembre 2022)",
+      "url": "https://www.atih.sante.fr/sites/default/files/content/documents/analyse_cf_2021.pdf",
+      "date_consultation": "2026-12-06",
+      "note": "Produits versés par l’assurance maladie (titre 1, y compris forfaits et dotations) par catégorie d’établissement : tableau « Champ complet » de l’annexe 1, p. 21 du PDF. Extrait conservé dans sources/atih/ (voir LISEZMOI)."
+    },
+    "atih_cf_2022": {
+      "libelle": "ATIH — Situation financière des établissements de santé publics et privés à but non lucratif à fin 2022",
+      "organisme": "ATIH (Agence technique de l’information sur l’hospitalisation)",
+      "titre": "Situation financière des établissements de santé publics et privés à but non lucratif à fin 2022 — analyse des comptes financiers",
+      "edition": "Comptes financiers 2022 (note d’analyse de l’exercice 2022)",
+      "url": "https://www.atih.sante.fr/sites/default/files/content/documents/analyse_cf_2022.pdf",
+      "date_consultation": "2026-12-06",
+      "note": "Produits versés par l’assurance maladie (titre 1, y compris forfaits et dotations) par catégorie d’établissement : tableau « Champ complet » de l’annexe 1, p. 27 du PDF. Extrait conservé dans sources/atih/ (voir LISEZMOI)."
+    },
+    "drees_oc_2025": {
+      "libelle": "DREES — Rapport 2025 sur la situation financière des organismes complémentaires assurant une couverture santé",
+      "organisme": "DREES",
+      "titre": "Rapport 2025 sur la situation financière des organismes complémentaires assurant une couverture santé",
+      "edition": null,
+      "url": "https://www.drees.solidarites-sante.gouv.fr/publications-communique-de-presse-documents-de-reference/rapports/251218-rapport-organismes-complementaires",
+      "date_consultation": null,
+      "note": "Non consulté : l’accès automatisé au site de la DREES est refusé depuis l’environnement de travail. Adresse relevée par une recherche. À consulter pour les frais de gestion, les contrats individuels et collectifs et la complémentaire santé solidaire par famille."
+    },
+    "aphp_cf_2023": {
+      "libelle": "AP-HP — Comptes financiers 2023",
+      "organisme": "Assistance publique – Hôpitaux de Paris",
+      "titre": "Comptes financiers 2023 de l’AP-HP",
+      "edition": null,
+      "url": "https://www.aphp.fr/sites/default/files/comptes_financiers_2023_0.pdf",
+      "date_consultation": null,
+      "note": "Non consulté : le site de l’AP-HP est inaccessible depuis l’environnement de travail. Adresse relevée par une recherche. À consulter pour isoler l’AP-HP de la catégorie « CHU » de l’ATIH."
     }
   }
 }
