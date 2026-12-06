@@ -1,8 +1,19 @@
 # SankHealth
 
-Diagramme de Sankey interactif des flux financiers de la santé en France : qui finance la dépense, quels offreurs de soins la reçoivent, et ce qu'ils en font. CSBM, ONDAM et DCSi, 2021 à 2025 (comptes de la santé de la DREES, édition 2026 ; ONDAM réalisé).
+**Les flux financiers de la santé en France** : diagramme de Sankey interactif qui montre qui finance la dépense de santé, quels offreurs de soins la reçoivent et ce qu'ils en font. Chaque chiffre affiche sa source, son millésime et son statut (officiel, calculé, estimé).
 
-Site : <https://rveil.github.io/SankHealth/> — prototype, chiffres en cours de fiabilisation.
+Site : <https://rveil.github.io/SankHealth/>
+
+Auteur : Raphaël Veil.
+
+## Documentation du site
+
+La documentation destinée aux lecteurs est dans le site lui-même, et non répétée ici :
+
+- [`lisez-moi.html`](lisez-moi.html) : note de lecture (ce que montre l'outil, périmètres, statuts des chiffres) ;
+- [`guide.html`](guide.html) : guide d'utilisation par fonctionnalité ;
+- [`sources-et-methodes.html`](sources-et-methodes.html) : registre des sources, méthodes, valeurs estimées et non contrôlées, limites, construite à partir des données ;
+- [`a-propos.html`](a-propos.html) : auteur, manière de citer, contact, composants tiers, vie privée.
 
 ## Lancer en local
 
@@ -18,15 +29,18 @@ Puis ouvrir <http://localhost:8000/SankHealth/>. Aucune installation : le site e
 node --test
 ```
 
-Le test de fumée dans un navigateur s'exécute si Playwright est installé sur la machine ; sinon il est sauté.
+Les tests dans un navigateur s'exécutent si Playwright est installé ; sinon ils sont sautés.
 
-## Organisation
+## Où sont les données et la documentation technique
 
-- `index.html`, `src/`, `assets/`, `vendor/` : le site (modules JavaScript natifs, Preact et htm embarqués) ;
-- `data/` : toutes les données et tous les textes, chaque chiffre avec son statut et sa source ;
-- `tests/` : non-régression, conservation des flux, totaux, validité des données, autonomie du site, fumée ;
-- `docs/` : inventaire, feuille de route, [architecture](docs/architecture.md) (schéma des données, ajout d'une donnée ou d'une source, choix techniques).
+- `data/` : tous les chiffres et tous les textes, chaque chiffre avec son statut, sa source et sa date de contrôle ;
+- `src/`, `assets/`, `vendor/`, `index.html` : le site ;
+- [`docs/architecture.md`](docs/architecture.md) : schéma des données, modèle de calcul, choix techniques ;
+- [`docs/mise-a-jour.md`](docs/mise-a-jour.md) : procédure annuelle de mise à jour ;
+- [`docs/cible-industrielle.md`](docs/cible-industrielle.md) : note d'architecture cible (lot 7), correspondance entre les flux et les sources d'un système décisionnel ;
+- [`docs/02-feuille-de-route.md`](docs/02-feuille-de-route.md) : objectifs et plan de travail ;
+- [`JOURNAL.md`](JOURNAL.md) : journal des versions ; [`CITATION.cff`](CITATION.cff) : manière de citer.
 
-## Auteur
+## Contact
 
-Raphaël Veil.
+Ouvrir une « issue » sur ce dépôt.

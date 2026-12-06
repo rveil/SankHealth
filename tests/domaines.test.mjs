@@ -43,7 +43,7 @@ test('aucune adresse de domaine tiers hors liens de sources', () => {
     const texte = lireTexte(f);
     for (const [url] of texte.matchAll(URL_ABSOLUE)) {
       if (ESPACES_DE_NOMS.test(url) || URL_SOURCES.has(url)) continue;
-      if (f === 'index.html' && url.startsWith(SITE)) continue;
+      if ((f === 'index.html' || f === 'src/documentation/citation.js') && url.startsWith(SITE)) continue; // citation : adresse du site, jamais chargée
       fautes.push(`${f} : ${url}`);
     }
     for (const [m] of texte.matchAll(URL_SANS_PROTOCOLE)) fautes.push(`${f} : ${m}`);

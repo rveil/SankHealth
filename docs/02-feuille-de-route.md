@@ -18,7 +18,7 @@ Quatre engagements vérifiables :
 - **Source unique** : ce dépôt. L'export d'origine (`index.html` empaqueté) n'est plus édité ailleurs.
 - **Publication** : GitHub Pages, depuis la branche `main`. L'adresse ne change pas.
 - **Données** : uniquement des données publiques. Aucune donnée du SNDS ni information interne à un organisme dans le dépôt. Le branchement sur un système décisionnel est décrit comme architecture cible (lot 7), sans donnée.
-- **Signature** : « Raphaël Veil, médecin de santé publique », à titre personnel, avec la mention que le travail n'engage aucune institution. La formulation exacte est validée par l'auteur.
+- **Signature** : « Raphaël Veil », seul, sans titre ni mention, dans le pied de l'application, le pied des pages de documentation et des images exportées, le `README.md`, le `CITATION.cff` et la citation proposée (formulation décidée par l'auteur le 6 décembre 2026). La phrase « Travail réalisé à titre personnel. Il n’engage aucune institution. » figure une seule fois, dans la page « À propos », sous le nom.
 - **Publics** : des types de lecteurs (décideur public, professionnel de santé, grand public averti), servis par des parcours adaptés. Les ventilations par population de patients sont hors périmètre de cette version.
 - **Priorité** : fiabiliser avant d'enrichir ; compléter par la navigation plutôt que par l'ajout de nœuds sur un même écran.
 - **Deux blocs de données distincts** : la consommation (financeur → poste → offreur), qui pourra demain être alimentée par un système décisionnel, et l'emploi des ressources par les offreurs (salaires, revenus, charges, biens, prélèvements), qui relève de leurs comptes.
@@ -64,7 +64,7 @@ Règles :
 2. La session part de `main` à jour. Tant que le lot 0 n'est pas fusionné, elle part de la branche `claude/kind-dirac-3cpwia`, qui contient les documents de cadrage.
 3. Elle travaille sur sa propre branche, fait passer les tests, puis ouvre une demande de fusion vers `main`. La description indique : ce qui change, comment le vérifier, les points à valider par l'auteur, les limites connues.
 4. La session de supervision relit (chiffres, tests, rendu).
-5. L'auteur valide et fusionne. La fusion vaut mise en ligne.
+5. Elle fusionne dans `main` : la fusion vaut mise en ligne. L'auteur valide les points signalés dans la description de la demande de fusion.
 
 ## 6. Conventions
 

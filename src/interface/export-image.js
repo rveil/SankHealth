@@ -5,6 +5,7 @@
 const NS = 'http://www.w3.org/2000/svg';
 const POLICE = 'assets/polices/public-sans-latin.woff2';
 const HAUTEUR_PIED = 30;
+const HAUTEUR_PIED_SIGNE = 48; // avec la ligne de signature
 let policeBase64 = null;
 
 async function lirePolice() {
@@ -18,14 +19,16 @@ async function lirePolice() {
   return policeBase64;
 }
 
-// Texte SVG autonome de la vue. svg : élément affiché ; legende : ligne de pied.
-export async function svgAutonome(svg, { legende, fond, encre }) {
+// Texte SVG autonome de la vue. svg : élément affiché ; legende : ligne de pied ;
+// signature : seconde ligne (auteur, version, date), facultative.
+export async function svgAutonome(svg, { legende, signature, fond, encre }) {
+  const HAUTEUR = signature ? HAUTEUR_PIED_SIGNE : HAUTEUR_PIED;
   const [, , w, h] = svg.getAttribute('viewBox').split(/\s+/).map(Number);
   const clone = svg.cloneNode(true);
   clone.setAttribute('xmlns', NS);
   clone.setAttribute('width', w);
-  clone.setAttribute('height', h + HAUTEUR_PIED);
-  clone.setAttribute('viewBox', `0 0 ${w} ${h + HAUTEUR_PIED}`);
+  clone.setAttribute('height', h + HAUTEUR);
+  clone.setAttribute('viewBox', `0 0 ${w} ${h + HAUTEUR}`);
   clone.removeAttribute('style');
   clone.removeAttribute('role');
   clone.removeAttribute('aria-label');
@@ -36,7 +39,7 @@ export async function svgAutonome(svg, { legende, fond, encre }) {
   // fond et pied
   const fondRect = document.createElementNS(NS, 'rect');
   fondRect.setAttribute('x', 0); fondRect.setAttribute('y', h);
-  fondRect.setAttribute('width', w); fondRect.setAttribute('height', HAUTEUR_PIED);
+  fondRect.setAttribute('width', w); fondRect.setAttribute('height', HAUTEUR);
   fondRect.setAttribute('fill', fond);
   const pied = document.createElementNS(NS, 'text');
   pied.setAttribute('x', 12); pied.setAttribute('y', h + 19);
@@ -45,13 +48,20 @@ export async function svgAutonome(svg, { legende, fond, encre }) {
   pied.setAttribute('fill', encre);
   pied.textContent = legende;
   clone.append(fondRect, pied);
+  if (signature) {
+    const ligne = pied.cloneNode(false);
+    ligne.setAttribute('y', h + 37);
+    ligne.setAttribute('font-weight', '600');
+    ligne.textContent = signature;
+    clone.append(ligne);
+  }
   const police = await lirePolice().catch(() => null);
   if (police) {
     const style = document.createElementNS(NS, 'style');
     style.textContent = `@font-face { font-family: 'Public Sans'; font-weight: 100 900; src: url(data:font/woff2;base64,${police}) format('woff2'); }`;
     clone.insertBefore(style, clone.firstChild);
   }
-  return { texte: '<?xml version="1.0" encoding="UTF-8"?>\n' + new XMLSerializer().serializeToString(clone), largeur: w, hauteur: h + HAUTEUR_PIED };
+  return { texte: '<?xml version="1.0" encoding="UTF-8"?>\n' + new XMLSerializer().serializeToString(clone), largeur: w, hauteur: h + HAUTEUR };
 }
 
 export async function pngDepuisSvg({ texte, largeur, hauteur }, echelle = 2) {

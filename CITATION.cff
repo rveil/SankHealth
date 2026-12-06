@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Pour citer ce site, utiliser les informations ci-dessous."
+title: "Les flux financiers de la santé en France"
+type: software
+abstract: "Diagramme de Sankey interactif des flux financiers de la santé en France, à partir de données publiques. Auteur : Raphaël Veil."
+authors:
+  - family-names: "Veil"
+    given-names: "Raphaël"
+version: "0.6.0"
+date-released: "2026-12-06"
+url: "https://rveil.github.io/SankHealth/"
+repository-code: "https://github.com/rveil/SankHealth"
+language: fra
+keywords:
+  - santé
+  - dépenses de santé
+  - comptes de la santé
+  - ONDAM
+  - Sankey

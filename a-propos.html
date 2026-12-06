@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>À propos — Les flux financiers de la santé en France</title>
+  <meta name="description" content="Auteur, objet du site, version, manière de citer, contact, conditions de réutilisation, composants tiers et vie privée.">
+  <meta name="author" content="Raphaël Veil">
+  <link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/polices.css">
+  <link rel="stylesheet" href="assets/documentation.css">
+  <script type="module" src="src/documentation/page.js"></script>
+</head>
+<body>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+  <header class="doc-entete">
+    <div class="doc-entete-interieur">
+      <div class="doc-marque">
+        <span class="surtitre">Les flux financiers de la santé en France · Documentation</span>
+        <a class="doc-retour" href="index.html">← Retour au diagramme</a>
+      </div>
+      <nav class="doc-nav" aria-label="Documentation"><ul><li><a href="lisez-moi.html">Lisez-moi</a></li><li><a href="guide.html">Guide d’utilisation</a></li><li><a href="sources-et-methodes.html">Sources et méthodes</a></li><li><a href="a-propos.html" aria-current="page">À propos</a></li></ul></nav>
+    </div>
+  </header>
+  <main id="contenu">
+    <h1>À propos</h1>
+    <p class="signature-bloc">Raphaël Veil</p>
+    <p>Travail réalisé à titre personnel. Il n’engage aucune institution.</p>
+
+    <h2 id="objet">Objet du site</h2>
+    <p>Ce site propose une lecture, sous forme de diagramme de Sankey, des flux financiers de la santé en France : qui finance la dépense, qui la reçoit et ce que les offreurs de soins en font. Il n’utilise que des données publiques. Chaque chiffre affiche sa source, son millésime et son statut. Voir le <a href="lisez-moi.html">Lisez-moi</a> pour la note de lecture et <a href="sources-et-methodes.html">Sources et méthodes</a> pour l’origine des chiffres.</p>
+
+    <h2 id="version">Version</h2>
+    <p>Version <span data-donnee="version">—</span>, mise à jour le <span data-donnee="mise-a-jour-longue">—</span>. Le journal des modifications est dans le fichier <a href="https://github.com/rveil/SankHealth/blob/main/JOURNAL.md">JOURNAL.md</a> du dépôt.</p>
+
+    <h2 id="citer">Comment citer</h2>
+    <p>Indiquer l’auteur, le titre, la version, la date de mise à jour et l’adresse :</p>
+    <p class="citation" data-donnee="citation">Raphaël Veil, « Les flux financiers de la santé en France », https://rveil.github.io/SankHealth/</p>
+    <p>Pour un chiffre précis, citer aussi sa source, indiquée dans sa fiche et sur la page <a href="sources-et-methodes.html">Sources et méthodes</a>. Un fichier <code>CITATION.cff</code> à la racine du dépôt reprend ces éléments pour les logiciels de référencement.</p>
+
+    <h2 id="contact">Contact et signalement d’une erreur</h2>
+    <p>Une question, une erreur, une suggestion : ouvrir une « issue » dans le <a href="https://github.com/rveil/SankHealth/issues">dépôt GitHub du site</a>. Aucune adresse électronique n’est diffusée.</p>
+
+    <h2 id="licence">Conditions de réutilisation du site</h2>
+    <p>Conditions de réutilisation : à préciser par l’auteur.</p>
+
+    <h2 id="donnees-reutilisation">Conditions de réutilisation des données sources</h2>
+    <p>Les chiffres du site proviennent de publications d’organismes publics. Leurs conditions de réutilisation ont été lues sur les sites des organismes le 6 décembre 2026 ; celles qui n’ont pas pu l’être sont signalées. En cas de doute, seules les conditions publiées par l’organisme font foi.</p>
+    <div class="defile" tabindex="0" role="region" aria-label="Conditions de réutilisation des sources principales"><table>
+      <caption>Conditions de réutilisation des sources principales</caption>
+      <thead><tr><th scope="col">Organisme</th><th scope="col">Ce qui a été lu</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">DREES</th><td>Les mentions légales de la DREES (mises à jour le 2 juin 2026) indiquent que, sauf mention contraire, les contenus du site sont sous licence Etalab 2.0 et que la réutilisation des données de l’espace data.drees est libre, sous réserve des dispositions du code des relations entre le public et l’administration. Elles précisent que des informations tierces peuvent relever de conditions particulières. La licence propre au jeu de données « cns_financement » n’apparaissait pas sur sa page de description : <strong>à confirmer</strong>. Voir les <a href="https://drees.solidarites-sante.gouv.fr/article/mentions-legales">mentions légales de la DREES</a>.</td></tr>
+        <tr><th scope="row">Commission des comptes de la sécurité sociale</th><td><strong>Non vérifiées</strong> : le site de publication des rapports n’était pas accessible lors de la vérification. À confirmer avant toute réutilisation hors de l’usage de lecture et de citation.</td></tr>
+        <tr><th scope="row">Insee</th><td>Les informations de l’Insee sont diffusées sous la Licence Ouverte 2.0 (Etalab), à condition de mentionner la source sous la forme « Source : Insee », la date de dernière mise à jour des données lorsqu’elle est connue, et de ne pas altérer le sens des informations (page « Mentions légales et crédits », mise à jour le 13 avril 2026). Voir les <a href="https://www.insee.fr/fr/information/2008466">mentions légales de l’Insee</a>.</td></tr>
+      </tbody>
+    </table></div>
+    <p>Les autres sources citées dans les fiches (organismes professionnels, caisses de retraite, douanes, OCDE) n’ont pas été examinées sous cet angle. Les chiffres du site sont des reprises ou des dérivés de ces publications ; ils ne se substituent pas à elles.</p>
+
+    <h2 id="composants">Composants tiers embarqués</h2>
+    <p>Le site n’appelle aucun service extérieur : les composants suivants sont copiés dans le dépôt.</p>
+    <div class="defile" tabindex="0" role="region" aria-label="Composants tiers et licences"><table>
+      <caption>Composants tiers et licences</caption>
+      <thead><tr><th scope="col">Composant</th><th scope="col">Usage</th><th scope="col">Licence</th></tr></thead>
+      <tbody>
+        <tr><td>Preact 10.29.8</td><td>Interface du diagramme (dossier <code>vendor/preact</code>)</td><td>MIT</td></tr>
+        <tr><td>htm 3.1.1</td><td>Gabarits de l’interface (dossier <code>vendor/htm</code>)</td><td>Apache 2.0</td></tr>
+        <tr><td>Polices Public Sans et Spectral</td><td>Textes du site (dossier <code>assets/polices</code>)</td><td>SIL Open Font License 1.1</td></tr>
+        <tr><td>axe-core 4.10.2</td><td>Contrôles d’accessibilité automatisés ; outil de test, jamais chargé par le site (dossier <code>tests/outils/axe</code>)</td><td>MPL 2.0</td></tr>
+      </tbody>
+    </table></div>
+    <p>Les textes des licences sont dans les dossiers concernés du dépôt. Les tests de navigateur utilisent en outre Playwright, qui n’est pas embarqué.</p>
+
+    <h2 id="hebergement">Hébergement et vie privée</h2>
+    <p>Le site est hébergé par GitHub Pages. Il n’embarque aucun traceur, aucun témoin de connexion et aucune mesure d’audience, et ne stocke rien dans le navigateur. Les exports (images, CSV) sont produits dans le navigateur et ne sont envoyés nulle part. L’hébergeur applique ses propres règles de journalisation, que le site ne contrôle pas.</p>
+
+  </main>
+  <footer class="doc-pied">
+    <div class="doc-pied-interieur">
+      <p>Raphaël Veil</p>
+      <p>Version <span data-donnee="version">—</span> · mise à jour le <span data-donnee="mise-a-jour-longue">—</span></p>
+    </div>
+  </footer>
+</body>
+</html>
