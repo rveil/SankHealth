@@ -94,6 +94,16 @@ test('accessibilité : axe-core (WCAG 2.1 AA) et contrastes du diagramme', { ski
         await page.waitForTimeout(300);
         assert.deepEqual(await axe(page), [], 'vue filtrée, centrée, comparée');
         await page.getByRole('button', { name: /Réinitialiser/ }).click();
+        // parcours : choix (fenêtre) puis carte d'étape
+        await page.getByRole('button', { name: 'Parcours', exact: true }).click();
+        await page.getByRole('dialog').waitFor();
+        assert.deepEqual(await axe(page), [], 'choix du parcours');
+        await page.locator('[data-parcours="professionnel"]').click();
+        await page.locator('.hf-carte-parcours').waitFor();
+        await page.waitForTimeout(300);
+        assert.deepEqual(await axe(page), [], 'carte de parcours');
+        await page.getByRole('button', { name: 'Quitter le parcours' }).click();
+        await page.getByRole('button', { name: /Réinitialiser/ }).click();
       });
       await t.test(`style ${style} : puces actives colorées`, async () => {
         const fautes = [];

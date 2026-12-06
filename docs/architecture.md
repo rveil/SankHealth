@@ -248,6 +248,10 @@ Le modèle et la mise en page sont des portages du prototype d'origine ; sur la 
 
 **Mise en perspective.** La fiche ajoute le rang dans la colonne, le financement (direct pour un offreur ou un poste ; au prorata pour un intermédiaire ou une destination), la série de l'entité sur toutes les années (même vue), sa variation en Md€ et en %, et les ratios dont les données de contexte existent pour l'année. Un ratio est calculé ; son statut est le moins bon de ses composantes. Une donnée absente n'est pas affichée, et la fiche le dit.
 
+**Parcours.** `data/parcours.json` décrit trois parcours (décideur public, professionnel de santé, grand public averti) de quatre à six étapes. Une étape porte un `titre`, un `etat` (réglages de l'outil : périmètre, détail, filtre, entité, `comparer: "debut"` pour la première année de la série) et un `texte` sans chiffre : les montants y sont des gabarits (`{csbm}`, `{menages_part}`, `{mg_par_pro}`…) que `src/parcours.js` calcule depuis les données pour l'année affichée. Une variable absente pour une année (donnée de contexte manquante) remplace le texte par une mention d'indisponibilité. L'étape en cours est dans l'adresse (`parcours`, `etape`) : chaque étape a son lien. La carte d'étape n'est pas modale : le diagramme reste manipulable.
+
+**Montants des flux.** Au survol, pour l'entité mise en avant et dans une vue filtrée, le montant d'un flux est posé au milieu de son tracé, les plus gros d'abord ; il n'est pas affiché s'il recouvrait un libellé, un nœud ou un autre montant (il reste dans l'infobulle, la fiche et le tableau des flux).
+
 ## 6. Faire évoluer les données
 
 **Ajouter une source.** Ajouter une entrée à `data/sources.json` avec un identifiant court ; renseigner `organisme`, `titre`, `edition`, `url` et `date_consultation`.

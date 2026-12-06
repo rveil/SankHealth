@@ -98,8 +98,22 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 .hf-bandeau.hf-filtre, .hf-bandeau.hf-comparaison { background: var(--bg2); }
 .reglage-comparer { display: flex; align-items: center; gap: 6px; margin-top: 4px; font-size: 12px; color: var(--muted); justify-content: flex-end; }
 .reglage-comparer .hf-select { padding: 2px 6px; font-size: 12px; }
-.hf-bandeau .hf-statut { margin: 0 2px; }
+.hf-bandeau .hf-statut { margin: 0 2px; background: var(--panel); }
 .hf-bandeau.hf-entite { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; background: var(--bg2); }
+/* ---- Parcours (lot 3) : carte d'étape, non modale ---- */
+.hf-carte-parcours { position: fixed; right: 16px; bottom: 16px; z-index: 40; width: min(420px, calc(100vw - 32px)); max-height: 45vh; overflow: auto;
+  background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px;
+  box-shadow: 0 6px 24px rgba(0,0,0,.18); padding: 12px 16px 14px; font-size: 13.5px; line-height: 1.45; }
+.hf-carte-parcours h2 { font-family: 'Spectral', serif; font-size: 17px; margin: 4px 0 6px; }
+.hf-carte-parcours p { margin: 0 0 10px; }
+.hf-carte-tete { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.hf-carte-tete .type { font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.hf-fermer.petit { width: 28px; height: 28px; font-size: 16px; }
+.hf-carte-actions { display: flex; justify-content: space-between; gap: 8px; }
+.hf-carte-actions .suivant { border-color: var(--accent); color: var(--accent); font-weight: 700; }
+@media (max-width: 767px) { .hf-root.avec-parcours { padding-bottom: 44vh; } .hf-carte-parcours { left: 8px; right: 8px; bottom: 8px; width: auto; max-height: 42vh; } }
+.hf-root.presentation .hf-carte-parcours { font-size: 15px; }
+
 /* ---- Explorer (lot 3) ---- */
 .hf-outil.hf-explorer-bouton { border-color: var(--accent); color: var(--accent); font-weight: 700; }
 .hf-recherche { margin-top: 12px; }

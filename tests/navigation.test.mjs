@@ -170,6 +170,89 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       assert.equal(await page.locator('.hf-comparaison').count(), 0);
     });
 
+    // Relecture de supervision : un montant de flux ne recouvre ni un libellé
+    // de nœud, ni un nœud, ni un autre montant.
+    await t.test('montants des flux : aucun recouvrement', async () => {
+      for (const q of ['?entite=mg&detail=off&isoler=1', '?financeur=amc', '?entite=agg_es_pub', '?profession=medecins']) {
+        await page.goto(env.adresse + q);
+        await page.waitForSelector('[data-noeud]');
+        await page.mouse.move(2, 2);
+        const r = await page.evaluate(() => {
+          const svg = document.querySelector('.hf-diagramme svg');
+          const b = el => el.getBoundingClientRect();
+          const coupe = (p, q) => p.left < q.right - 1 && q.left < p.right - 1 && p.top < q.bottom - 1 && q.top < p.bottom - 1;
+          const montants = [...svg.querySelectorAll('text[data-montant]')].map(t => ({ t: t.textContent, r: b(t) }));
+          const libelles = [...svg.querySelectorAll('text[data-col]')].filter(t => t.textContent.trim()).map(t => ({ t: t.textContent, r: b(t) }));
+          const noeuds = [...svg.querySelectorAll('[data-noeud] rect:first-child')].map(x => ({ t: x.parentElement.dataset.noeud, r: b(x) }));
+          const fautes = [];
+          montants.forEach((m, i) => {
+            for (const l of [...libelles, ...noeuds]) if (coupe(m.r, l.r)) fautes.push(`« ${m.t} » sur « ${l.t} »`);
+            for (const n of montants.slice(i + 1)) if (coupe(m.r, n.r)) fautes.push(`« ${m.t} » sur « ${n.t} »`);
+          });
+          return { n: montants.length, fautes };
+        });
+        assert.deepEqual(r.fautes, [], q);
+        assert.ok(r.n > 0, `${q} : des montants restent affichés`);
+      }
+    });
+
+    await t.test('téléphone : le lien d’une vue d’entité montre son montant sans défilement', async () => {
+      const { page: tel, contexte: ctel } = await ouvrir(env, { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+      await tel.goto(env.adresse + '?entite=mk');
+      await tel.waitForSelector('[data-noeud]');
+      const bandeau = tel.locator('.hf-entite');
+      assert.match(await bandeau.textContent(), /Masseurs-kinés.*\d+,\d\s?Md€.*% de la CSBM.*(Officiel|Calculé|Estimation)/s);
+      const r = await bandeau.boundingBox();
+      assert.ok(r.y + r.height <= 844, `bandeau visible sans défilement (bas à ${r.y + r.height})`);
+      assert.equal(await debordement(tel), 0);
+      await ctel.close();
+    });
+
+    await t.test('parcours : choix, étapes, lien, montants injectés', async () => {
+      await page.goto(env.adresse);
+      await page.waitForSelector('[data-noeud]');
+      await page.getByRole('button', { name: 'Parcours', exact: true }).click();
+      await page.locator('[data-parcours="decideur"]').click();
+      const carte = page.locator('.hf-carte-parcours');
+      await carte.waitFor();
+      assert.match(await carte.textContent(), /étape 1 sur 6.*CSBM.*\d+\s?Md€/s);
+      assert.equal(parametres().get('parcours'), 'decideur');
+      assert.equal(parametres().get('etape'), '1');
+      await carte.getByRole('button', { name: 'Suivant →' }).click();
+      assert.equal(parametres().get('etape'), '2');
+      assert.equal(parametres().get('detail'), 'fin', 'l’étape fixe l’état de l’outil');
+      assert.doesNotMatch(await carte.textContent(), /\{\w+\}/, 'aucun gabarit non résolu');
+      // le lien d'une étape rouvre la même étape
+      const autre = await contexte.newPage();
+      await autre.goto(page.url());
+      await autre.locator('.hf-carte-parcours').waitFor();
+      assert.match(await autre.locator('.hf-carte-parcours').textContent(), /étape 2 sur 6/);
+      await autre.close();
+      await page.goBack();
+      await page.waitForFunction(() => new URLSearchParams(location.search).get('etape') === '1');
+      await carte.getByRole('button', { name: 'Quitter le parcours' }).click();
+      assert.equal(await carte.count(), 0);
+      assert.equal(parametres().get('parcours'), null);
+    });
+
+    // Relecture de supervision : un lien qui ne porte que le parcours applique
+    // l'état de l'étape affichée.
+    await t.test('parcours : un lien direct applique l’état de l’étape', async () => {
+      for (const [q, etape, entite] of [['?parcours=professionnel', '1', 'agg_med'], ['?parcours=professionnel&etape=3', '3', 'mk']]) {
+        await page.goto(env.adresse + q);
+        await page.locator('.hf-carte-parcours').waitFor();
+        assert.match(await page.locator('.hf-carte-parcours').textContent(), new RegExp('étape ' + etape + ' sur'));
+        assert.equal(parametres().get('entite'), entite, `${q} : adresse complétée`);
+        assert.equal(parametres().get('etape'), etape);
+        assert.equal(await page.locator(`[data-noeud="${entite}"]`).getAttribute('class'), 'hf-noeud entite', `${q} : entité mise en avant`);
+        assert.match(await page.locator('.hf-entite').textContent(), /Vue centrée sur/);
+      }
+      // précédent : revient à l'adresse précédente, sans entrée ajoutée par la complétion
+      await page.goBack();
+      await page.waitForFunction(() => new URLSearchParams(location.search).get('etape') === '1');
+      assert.equal(parametres().get('entite'), 'agg_med');
+    });
+
     await t.test('aucune requête hors origine, aucune erreur en console', () => {
       assert.deepEqual(journal.horsOrigine, []);
       assert.deepEqual(journal.erreurs, []);

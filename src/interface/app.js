@@ -15,14 +15,17 @@ import { contenuFiche, Fiche, dePerimetre } from './fiche.js';
 import { Limites } from './limites.js';
 import { TableauFlux } from './tableau.js';
 import { Explorer } from './explorer.js';
+import { ChoixParcours, CarteParcours } from './parcours.js';
 import { NEUTRE } from './couleurs.js';
 import { encreSur } from './contraste.js';
 import { svgAutonome, pngDepuisSvg, telecharger } from './export-image.js';
 import { fmt, fmtFourchette, pct, dateLongue, fmtEcart, pctEcart } from '../format.js';
 import { gabarit } from '../donnees.js';
+import { LIBELLES_STATUT } from '../statut.js';
 import { construireCsv } from '../export-csv.js';
 import { legendeDeLaVue } from '../legende.js';
 import { lireEtat, ecrireEtat, etatParDefaut, CHAMPS_ADRESSE } from '../etat.js';
+import { etatEtape } from '../parcours.js';
 import { libelleFiltres, filtresActifs } from '../vue.js';
 import { PRORATA } from '../filtres.js';
 import { estPerimetre } from '../perspective.js';
@@ -80,7 +83,14 @@ export class App extends Component {
   etatDeLAdresse() {
     const M = this.props.modele;
     if (typeof location === 'undefined') return etatParDefaut(M);
-    return lireEtat(location.search, M, this.idsParcours(), idsOrganismes(this.props.donnees));
+    const e = lireEtat(location.search, M, this.idsParcours(), idsOrganismes(this.props.donnees));
+    // parcours : l'état de l'étape affichée est toujours appliqué, y compris
+    // à l'ouverture d'un lien qui ne porte que « parcours » (et « etape »)
+    if (e.parcours) {
+      const p = this.props.donnees.parcours.parcours.find(x => x.id === e.parcours);
+      return { ...etatEtape(M, p, Math.min(e.etape, p.etapes.length - 1), e), panneau: e.panneau };
+    }
+    return e;
   }
   onAdresse = () => {
     this.restauration = true;
@@ -106,6 +116,11 @@ export class App extends Component {
 
   componentDidMount() {
     window.addEventListener('popstate', this.onAdresse);
+    // adresse complétée (état d'une étape de parcours), sans nouvelle entrée d'historique
+    if (typeof history !== 'undefined') {
+      const q = ecrireEtat(this.state, this.props.modele);
+      if (q !== location.search.replace(/^\?/, '')) history.replaceState(null, '', q ? '?' + q : location.pathname);
+    }
     this.observateur = new ResizeObserver(es => {
       const r = es[0].contentRect;
       this.setState({ Wc: Math.round(r.width), Hc: Math.round(r.height) });
@@ -471,9 +486,11 @@ export class App extends Component {
     // montants obtenus au prorata (une partie seulement d'un flux d'origine)
     const aval = vue && vue.filtre && vue.graphe.links.some(l => l.part < 1 - 1e-9);
     const forces = vue ? vue.forces : [];
+    // montant de l'entité dans la vue complète (avant filtre)
+    const nBase = nEntite ? (vue.base.nodes[S.entite] || nEntite) : null;
     const LIB_FORCE = { off: 'offreurs', dest: 'destinations', fin: 'financeurs' };
     const site = D.site, pied = D.textes.pied_de_page;
-    const classes = 'hf-root' + (S.reglagesOuverts ? ' reglages-ouverts' : '') + (S.presentation ? ' presentation' : '');
+    const classes = 'hf-root' + (S.reglagesOuverts ? ' reglages-ouverts' : '') + (S.presentation ? ' presentation' : '') + (S.parcours ? ' avec-parcours' : '');
 
     return html`<div class=${classes} data-style=${S.theme} ref=${this.refRacine}>
       <a class="hf-evitement" href="#hf-diagramme" onClick=${this.allerAuDiagramme}>Aller au diagramme</a>
@@ -539,7 +556,8 @@ export class App extends Component {
         <span class="hf-statut calcule">Calculé</span> ${limitesComparaison(M, D, this.comparaison, S.year)}
       </div>` : null}
       ${nEntite ? html`<div class="hf-bandeau hf-entite">
-        <span><strong>Vue centrée sur « ${nEntite.label} »</strong>${forces.length ? ` · colonne des ${forces.map(f => LIB_FORCE[f]).join(' et des ')} détaillée pour l’afficher` : ''}.</span>
+        <span><strong>Vue centrée sur « ${nEntite.label} »</strong> : <span class="hf-num">${fmt(nBase.value)}</span>, ${pct(nBase.value, vue.base.total)} ${dePerimetre(perim.libelle)} ${S.year}${Y.provisoire ? ' (provisoire)' : ''}
+          <span class=${'hf-statut ' + (nBase.prov ? nBase.prov.statut : 'estime')}>${LIBELLES_STATUT[nBase.prov ? nBase.prov.statut : 'estime']}</span>${forces.length ? ` · colonne des ${forces.map(f => LIB_FORCE[f]).join(' et des ')} détaillée pour l’afficher` : ''}.</span>
         <span class="hf-entite-actions">
           <button type="button" class="hf-outil" onClick=${set({ panneau: 'fiche' })}>Fiche</button>
           <button type="button" class="hf-outil" aria-pressed=${S.isoler ? 'true' : 'false'} onClick=${() => this.setState({ isoler: !S.isoler, yOver: {}, hoverNode: null })}>N’afficher que ses flux</button>
@@ -551,6 +569,7 @@ export class App extends Component {
         <div class="hf-outils">
           <span class="hf-titre-presentation">${perim.libelle} ${S.year} · Les flux financiers de la santé en France</span>
           <button type="button" class="hf-outil hf-explorer-bouton" aria-keyshortcuts="/" title="Explorer et rechercher (touche /)" onClick=${set({ panneau: 'explorer' })}>Explorer</button>
+          <button type="button" class="hf-outil" onClick=${set({ panneau: 'parcours' })}>Parcours</button>
           <button type="button" class="hf-outil" onClick=${set({ panneau: 'tableau' })}>Tableau des flux</button>
           <button type="button" class="hf-outil" onClick=${this.copierLien} title="Copier l’adresse de la vue affichée">${S.lienCopie === 'ok' ? 'Lien copié' : 'Copier le lien'}</button>
           ${S.lienCopie === 'echec' ? html`<input class="hf-lien-copie" readonly value=${location.href} aria-label="Adresse de la vue à copier" onFocus=${e => e.target.select()} />` : null}
@@ -607,6 +626,8 @@ export class App extends Component {
       ${S.panneau === 'limites' ? html`<${Limites} textes=${D.textes} fermer=${this.fermer} />` : null}
       ${S.panneau === 'tableau' ? html`<${TableauFlux} app=${this} fermer=${this.fermer} />` : null}
       ${S.panneau === 'explorer' ? html`<${Explorer} app=${this} fermer=${this.fermer} />` : null}
+      ${S.panneau === 'parcours' ? html`<${ChoixParcours} app=${this} fermer=${this.fermer} />` : null}
+      ${S.parcours ? html`<${CarteParcours} app=${this} />` : null}
     </div>`;
   }
 }

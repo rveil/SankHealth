@@ -78,7 +78,6 @@ export function lireEtat(chaine, modele, parcours = [], organismes = []) {
     const etape = parseInt(p.get('etape'), 10);
     e.etape = etape > 0 ? etape - 1 : 0;
   }
-  if (e.panneau === 'parcours' && !e.parcours) e.panneau = null;
   return e;
 }
 
