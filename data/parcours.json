@@ -1,0 +1,4 @@
+{
+  "description": "Parcours guidés par profil de lecteur (lot 3). Chaque étape est un état de l'outil (donc un lien) et un court texte de lecture. Les montants cités sont injectés depuis les données par des gabarits ({variable}) : aucun chiffre n'est écrit ici.",
+  "parcours": []
+}

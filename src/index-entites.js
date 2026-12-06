@@ -1,0 +1,159 @@
+// Index des entités (« Explorer ») et recherche au clavier.
+//
+// L'index classe les entités par type — périmètres, financeurs, offreurs et
+// postes, professions, intermédiaires, destinations — avec leur montant et leur
+// part du périmètre de l'année. Chaque entrée porte l'état de l'outil qui ouvre
+// sa vue d'entité (etat), donc un lien.
+//
+// La recherche porte sur les libellés et sur des synonymes courants tenus dans
+// data/recherche.json ; elle ignore la casse, les accents et la ponctuation.
+//
+// Module sans dépendance au navigateur.
+
+import { PREFIXE_PERIMETRE } from './perspective.js';
+
+export const TYPES = [
+  { id: 'perimetres', libelle: 'Périmètres' },
+  { id: 'financeurs', libelle: 'Financeurs' },
+  { id: 'offreurs', libelle: 'Offreurs de soins et postes de dépenses' },
+  { id: 'professions', libelle: 'Professions' },
+  { id: 'intermediaires', libelle: 'Intermédiaires' },
+  { id: 'destinations', libelle: 'Destinations (emploi des ressources)' },
+];
+
+export function normaliser(s) {
+  return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
+    .replace(/[’'`]/g, ' ').replace(/[^a-z0-9+]+/g, ' ').trim();
+}
+
+// Index de l'année : [{ type, id, libelle, montant, part, total, perimetre, niveau, etat, termes }].
+export function indexDesEntites(modele, donnees, annee) {
+  const Y = modele.YEARS[annee];
+  const entrees = [];
+  const synonymes = synonymesParEntite(donnees);
+  const ajouter = (type, id, libelle, montant, perimetre, etat, niveau = 0, extra = {}) => {
+    const total = Y[perimetre];
+    entrees.push({
+      type, id, libelle, montant, part: total ? montant / total : null, perimetre, niveau,
+      etat: { year: annee, perimetre, entite: id, panneau: 'fiche', isoler: false, ...etat },
+      termes: [libelle, ...(synonymes[id] || [])].map(normaliser),
+      ...extra,
+    });
+  };
+
+  // Périmètres
+  for (const p of ['csbm', 'dcsi', 'ondam']) {
+    const P = modele.PERIMETRES[p];
+    ajouter('perimetres', PREFIXE_PERIMETRE + p, `${P.libelle} — ${P.nom_complet}`, Y[p], p, {});
+    entrees[entrees.length - 1].part = null;
+  }
+
+  // Graphe CSBM entièrement détaillé, et agrégé
+  const det = modele.buildGraph(annee, { perimetre: 'csbm', detailFin: true, detailOff: true, detailDest: true });
+  const agr = modele.buildGraph(annee, { perimetre: 'csbm' });
+
+  // Financeurs (CSBM) : regroupés, puis le détail de « Sécurité sociale, État… »
+  for (const f of modele.FINANCEURS) {
+    const n = agr.nodes[f.id];
+    if (!n) continue;
+    ajouter('financeurs', f.id, f.label, n.value, 'csbm', {});
+    if (f.composantes.length > 1) for (const c of f.composantes) {
+      const d = det.nodes[c];
+      const fd = modele.FIN_DETAIL.find(x => x.id === c);
+      if (d && fd) ajouter('financeurs', c, fd.label, d.value, 'csbm', {}, 1);
+    }
+  }
+
+  // Offreurs : regroupements puis offreurs détaillés
+  for (const r of modele.AGG_ACTEURS) {
+    const n = agr.nodes[r.id];
+    if (!n) continue;
+    ajouter('offreurs', r.id, r.label, n.value, 'csbm', {});
+    for (const a of modele.ACTEURS.filter(x => modele.AGG_ACTEUR_MAP[x.id] === r.id)) {
+      const d = det.nodes[a.id];
+      if (d && Object.keys(modele.AGG_ACTEUR_MAP).filter(id => modele.AGG_ACTEUR_MAP[id] === r.id).length > 1) ajouter('offreurs', a.id, a.label, d.value, 'csbm', {}, 1);
+    }
+  }
+  // Postes hors CSBM : DCSi (soins de longue durée, prévention, gouvernance), ONDAM (IJ)
+  const dcsi = modele.buildGraph(annee, { perimetre: 'dcsi' });
+  const ondam = modele.buildGraph(annee, { perimetre: 'ondam' });
+  for (const a of modele.ACTEURS.filter(x => x.horsCSBM)) {
+    if (dcsi.nodes[a.id] && a.horsCSBM.includes('dcsi')) ajouter('offreurs', a.id, a.label + ' (hors CSBM)', dcsi.nodes[a.id].value, 'dcsi', {});
+    else if (ondam.nodes[a.id]) ajouter('offreurs', a.id, a.label + ' (ONDAM)', ondam.nodes[a.id].value, 'ondam', {});
+  }
+
+  // Professions : vue de l'offreur correspondant, ou du regroupement qui les réunit exactement
+  for (const p of modele.PROFESSIONS) {
+    const ids = p.actorIds.filter(id => det.nodes[id]);
+    if (!ids.length) continue;
+    const montant = ids.reduce((s, id) => s + det.nodes[id].value, 0);
+    let cible = ids.length === 1 ? ids[0] : null;
+    if (!cible) {
+      const r = modele.AGG_ACTEUR_MAP[ids[0]];
+      const membres = Object.keys(modele.AGG_ACTEUR_MAP).filter(id => modele.AGG_ACTEUR_MAP[id] === r);
+      if (r && membres.length === ids.length && membres.every(id => ids.includes(id))) cible = r;
+    }
+    const etat = cible ? { entite: cible } : { entite: null, panneau: null, profession: p.id };
+    ajouter('professions', 'profession.' + p.id, p.label, montant, 'csbm', etat, 0, { note: 'Exercice libéral et centres de santé (comptes de la santé).' });
+  }
+
+  // Intermédiaires
+  for (const n of Object.values(det.nodes).filter(x => x.kind === 'interm')) ajouter('intermediaires', n.id, n.label, n.value, 'csbm', {});
+
+  // Destinations : regroupements, puis détail
+  for (const d of modele.AGG_DEST) {
+    const n = agr.nodes[d.id];
+    if (!n) continue;
+    ajouter('destinations', d.id, d.label, n.value, 'csbm', {});
+    for (const x of modele.DESTINATIONS.filter(z => z.group === d.group)) {
+      const m = det.nodes[x.id];
+      if (m) ajouter('destinations', x.id, x.label, m.value, 'csbm', {}, 1);
+    }
+  }
+  // Synonymes d'un offreur seul dans son regroupement : portés par le regroupement.
+  const presents = new Set(entrees.map(e => e.id));
+  for (const [id, termes] of Object.entries(synonymes)) {
+    if (presents.has(id)) continue;
+    const r = modele.AGG_ACTEUR_MAP[id];
+    const e = r && entrees.find(x => x.id === r);
+    if (e) e.termes.push(...termes.map(normaliser));
+  }
+  return entrees;
+}
+
+// Entrée de l'index qui porte les synonymes d'un identifiant (lui-même ou son regroupement).
+export function entreeDe(index, modele, id) {
+  return index.find(e => e.id === id) || index.find(e => e.id === modele.AGG_ACTEUR_MAP[id]) || null;
+}
+
+function synonymesParEntite(donnees) {
+  const R = donnees.recherche;
+  const r = {};
+  if (!R) return r;
+  for (const s of R.synonymes) for (const id of [].concat(s.entites)) (r[id] = r[id] || []).push(...s.termes);
+  return r;
+}
+
+// Recherche : entrées dont un terme (libellé ou synonyme) contient chaque mot
+// de la requête au début d'un mot. Classement : libellé commençant par la
+// requête, puis synonyme exact, puis le reste ; à égalité, montant décroissant.
+export function rechercher(index, requete, limite = 12) {
+  const q = normaliser(requete);
+  if (!q) return [];
+  const mots = q.split(' ');
+  const debutDeMot = (terme, mot) => (' ' + terme).includes(' ' + mot);
+  const res = [];
+  for (const e of index) {
+    let score = -1;
+    e.termes.forEach((t, i) => {
+      if (!mots.every(m => debutDeMot(t, m))) return;
+      let s = 1;
+      if (t === q) s = i === 0 ? 5 : 4;
+      else if (t.startsWith(q)) s = i === 0 ? 3 : 2;
+      score = Math.max(score, s);
+    });
+    if (score >= 0) res.push({ e, score });
+  }
+  res.sort((a, b) => b.score - a.score || (a.e.niveau - b.e.niveau) || b.e.montant - a.e.montant);
+  return res.slice(0, limite).map(r => r.e);
+}

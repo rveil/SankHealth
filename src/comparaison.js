@@ -1,0 +1,42 @@
+// Comparaison d'années : écarts par nœud et par flux entre la vue affichée et
+// la même vue pour une année de référence (mêmes réglages, mêmes filtres).
+//
+// Limites (affichées avec la comparaison) : euros courants, année provisoire,
+// série de l'édition des comptes de la santé utilisée ; les profils d'emploi
+// (aval) sont ceux d'une seule année, appliqués à toutes : l'aval ne varie
+// qu'avec les montants des offreurs.
+
+import { grapheDeLaVue } from './vue.js';
+import { combiner } from './statut.js';
+
+const ecart = (v, ref, prov) => ({
+  ref, ecart: v - ref, pct: ref > 1e-9 ? v / ref - 1 : null,
+  prov: prov ? { statut: prov.statut === 'officiel' ? 'calcule' : prov.statut, controle: prov.controle } : null,
+});
+
+// g : graphe affiché ; e : état (réglages) ; ref : année de référence.
+export function comparer(modele, g, e, ref) {
+  if (ref == null || !modele.YEARS[ref] || +ref === +g.year) return null;
+  const gr = grapheDeLaVue(modele, e, +ref).graphe;
+  const noeuds = {}, liens = {};
+  for (const n of Object.values(g.nodes)) {
+    const r = gr.nodes[n.id];
+    noeuds[n.id] = ecart(n.value, r ? r.value : 0, combiner(n.prov, r && r.prov));
+  }
+  const parCle = Object.fromEntries(gr.links.map(l => [l.a + '>' + l.b, l]));
+  for (const l of g.links) {
+    const r = parCle[l.a + '>' + l.b];
+    liens[l.a + '>' + l.b] = ecart(l.value, r ? r.value : 0, combiner(l.prov, r && r.prov));
+  }
+  return {
+    annee: +ref, noeuds, liens, total: ecart(g.total, gr.total, null),
+    provisoire: [g.year, +ref].filter(y => modele.YEARS[y] && modele.YEARS[y].provisoire),
+  };
+}
+
+// Texte des limites de la comparaison.
+export function limitesComparaison(modele, donnees, c, annee) {
+  const prov = c.provisoire.length ? ` Données ${c.provisoire.join(' et ')} provisoires.` : '';
+  const ap = [...new Set(donnees.emploi.profils.map(p => p.annee))].join(', ');
+  return `Écarts en euros courants (sans correction de l’inflation) entre ${c.annee} et ${annee}, série de l’édition ${donnees.agregats.edition_drees} des comptes de la santé (DREES).${prov} L’emploi des ressources (aval) repose sur les profils d’emploi ${ap}, appliqués à toutes les années : ses écarts ne reflètent que ceux des montants des offreurs.`;
+}

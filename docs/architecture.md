@@ -64,6 +64,9 @@ docs/                   cadrage, architecture, captures avant/après
 | `organismes.json` | **Lecture par organisme** (lot 5) : régimes d'assurance maladie obligatoire, caisses, familles d'organismes complémentaires, catégories d'établissements. Chaque montant est dans son champ d'origine, nommé ; les parts et les écarts de champ permettent de le rattacher à un nœud du diagramme. Pas encore lu par le site (phase B). |
 | `nomenclature.json` | Catégories d'offreurs, familles de destinations, nœuds d'écart, périmètres, professions. Pas de chiffre. |
 | `textes.json` | Textes des fiches, note méthodologique, aide, pied de page, panneau « Limites ». |
+| `perspective.json` | Données de mise en perspective (lot 3) : population au 1er janvier, PIB à prix courants, effectifs de professionnels ; correspondances entre offreurs et effectifs. |
+| `recherche.json` | Synonymes de la recherche (« kiné », « mutuelles », « IJ »…) reliés aux entités. Pas de chiffre. |
+| `parcours.json` | Parcours guidés par profil de lecteur : étapes (état de l'outil et texte à gabarits). Pas de chiffre. |
 | `site.json` | Version et date de mise à jour du site. |
 
 Les deux blocs sont séparés parce qu'ils n'ont pas la même origine : la consommation pourra être alimentée par un système décisionnel (lot 7) ; l'emploi des ressources relève des comptes des offreurs (lot 2).
@@ -79,7 +82,7 @@ Tout chiffre est porté par un **enregistrement** : un objet qui contient un cha
 | `annee` | oui | Année à laquelle se rapporte la valeur ; `null` pour une série `par_annee`, dont les clés sont les années. |
 | `statut` | oui | `officiel` (repris tel quel d'une publication), `calcule` (dérivé de chiffres officiels par une règle explicite, décrite dans `methode`) ou `estime` (hypothèse de l'auteur). |
 | `source` | oui | Identifiant dans `sources.json`. `prototype` désigne les valeurs reprises du prototype d'origine sans source documentée. |
-| `reference` | oui | Localisation précise dans la source (tableau, fiche, page). Chaîne vide tant qu'elle n'est pas établie. |
+| `reference` | oui | Localisation précise dans la source (tableau, fiche, page). Pour un PDF, le numéro de page est celui du fichier (« p. 72 du PDF »), non celui imprimé en pied de page. Chaîne vide tant qu'elle n'est pas établie. |
 | `date_controle` | oui | Date (AAAA-MM-JJ) à laquelle la valeur a été confrontée à sa source ; `null` tant que ce n'est pas fait. |
 | `methode` | si `estime` ou `calcule` | Comment la valeur a été obtenue. Un chiffre estimé sans méthode doit au moins porter une `note`. |
 | `note` | non | Réserve ou point à vérifier. |
@@ -210,7 +213,7 @@ Ainsi, ce qui entre dans un nœud en sort. La fiche d'un offreur concerné et ce
 
 | Module | Rôle |
 |---|---|
-| `donnees.js` | `chargerDonnees(lire)` lit les sept fichiers ; dans le navigateur par HTTP (`lireParHttp`), dans les tests sur le disque. |
+| `donnees.js` | `chargerDonnees(lire)` lit les dix fichiers ; dans le navigateur par HTTP (`lireParHttp`), dans les tests sur le disque. |
 | `modele.js` | `creerModele(donnees)` renvoie les nomenclatures et `buildGraph(année, options)`, `importations(année)`, `importationsFourchette(année)`, `ecartsProfils(année)` ; `detaillerProfil` et `resoudreProfil` résolvent un profil d'emploi. |
 | `mise-en-page.js` | `computeGraph(graphe, dimensions, déplacements, familles)` : positions, épaisseurs, tracés. |
 | `interface/app.js` | Composant principal : état, réglages, filtres, interactions (molette, glisser, Échap). |
@@ -221,12 +224,29 @@ Ainsi, ce qui entre dans un nœud en sort. La fiche d'un offreur concerné et ce
 | `interface/contraste.js` | Rapport de contraste WCAG ; ajustement des textes colorés et de l'encre des puces au niveau AA. |
 | `organismes.js` | `decomposerNoeud(donnees, noeud, annee)` : pour un nœud, un groupe par financeur détaillé rattaché, avec les lignes par organisme (`mesures` dans le champ d'origine, `part`, `montantRapporte`, `statut` combiné au plus faible, `sources`, `absence`), le total de la source et les écarts de champ ; `ficheOrganisme`, `montantNoeud`, `noeudsAvecOrganismes`. Une part appliquée à un autre champ rend le montant rapporté estimé ; seules les familles d'organismes complémentaires, dont la part vient du champ du nœud, restent calculées. |
 | `export-csv.js`, `legende.js` | Données de la vue en CSV ; légende des couleurs effectivement dessinées. Sans dépendance au navigateur, testés sous Node. |
+| `etat.js` | État de l'outil dans l'adresse (lot 3) : `lireEtat`, `ecrireEtat`, validation (une valeur invalide retombe sur la vue par défaut). |
+| `vue.js` | Graphe de la vue affichée : niveau de détail effectif (détaillé d'office pour une entité ou une profession), filtres actifs, `grapheDeLaVue(modele, état, année)`. |
+| `filtres.js` | `filtrerGraphe(graphe, contraintes)` : flux passant par des ensembles de nœuds, au prorata (§ 5.1). |
+| `perspective.js` | Mise en perspective d'une entité : rang, financement, évolution, ratios par habitant, par professionnel, part du PIB. |
+| `index-entites.js` | Index des entités par type et recherche (libellés et synonymes). |
+| `comparaison.js` | Écarts par nœud et par flux avec une année de référence ; texte des limites. |
+| `interface/explorer.js` | Fenêtre « Explorer » : index et recherche au clavier. |
 
 **Tailles d'écran.** La mise en page exige une surface d'au moins 900 × 520 unités. Sur un écran plus petit, le diagramme est dessiné à cette surface minimale, aux proportions de l'écran, puis réduit (`App.taille()`) ; le mode présentation réduit de même la surface pour agrandir les textes. Les déplacements et le zoom (molette, doigts) convertissent les coordonnées de l'écran en unités du diagramme (`App.versVue()`).
 
 **Gestes.** Souris et stylet : survol, clic, glisser. Doigt : un premier toucher vaut survol, un second ouvre la fiche ; glisser déplace le diagramme, deux doigts zooment. Clavier : chaque nœud est un bouton (Tab, Entrée ou Espace), le focus vaut survol ; un lien d'évitement mène au diagramme ; P bascule le mode présentation, Échap ferme la fenêtre ouverte puis quitte la présentation.
 
 Le modèle et la mise en page sont des portages du prototype d'origine ; sur la copie de référence, leur résultat est identique à l'original, aux arrondis de calcul près (de l'ordre de 1e-13 Md€), pour les vues CSBM et ONDAM (test de non-régression).
+
+### 5.1 Navigation (lot 3)
+
+**État dans l'adresse.** Les réglages qui définissent la vue sont écrits dans les paramètres de l'adresse (`?annee=2023&perimetre=ondam&entite=mg&panneau=fiche`) ; seules les valeurs différentes de la vue par défaut y figurent. Chaque changement ajoute une entrée à l'historique : précédent et suivant restaurent l'état. Paramètres : `annee`, `perimetre`, `detail` (`fin,off,dest`), `couleurs`, `style`, `financeur`, `destination`, `profession`, `entite` (identifiant de nœud, ou `perimetre.<id>`), `isoler` (`1`), `panneau` (`fiche`, `tableau`, `limites`, `explorer`, `parcours`), `comparer` (année), `parcours` et `etape`. Le zoom, le déplacement et le survol n'y figurent pas.
+
+**Vue d'entité.** Choisir un nœud (diagramme, Explorer, recherche, parcours) ouvre sa fiche ; « Voir dans le diagramme » garde le nœud mis en avant (ses flux colorés, le reste estompé) ; « N'afficher que ses flux » restreint le diagramme à son sous-graphe. Une entité qui n'existe qu'en vue détaillée détaille d'office sa colonne, et la vue le signale.
+
+**Filtres et prorata.** Un filtre est une contrainte : le chemin d'un euro doit passer par l'un des nœuds d'une colonne. `filtrerGraphe` calcule les flux qui respectent toutes les contraintes, sous l'hypothèse du mélange proportionnel : en chaque nœud, la part d'un flux sortant qui provient d'un amont donné est la part de cet amont dans les entrées du nœud (passe avant), et la part d'un flux entrant qui aboutit à un aval donné est la part de cet aval dans les sorties (passe arrière). Le graphe filtré conserve les flux en chaque nœud ; un flux qui n'est qu'une part de son flux d'origine prend au mieux le statut « calculé ». Le bandeau de la vue filtrée donne son total et sa part du périmètre, et rappelle l'hypothèse.
+
+**Mise en perspective.** La fiche ajoute le rang dans la colonne, le financement (direct pour un offreur ou un poste ; au prorata pour un intermédiaire ou une destination), la série de l'entité sur toutes les années (même vue), sa variation en Md€ et en %, et les ratios dont les données de contexte existent pour l'année. Un ratio est calculé ; son statut est le moins bon de ses composantes. Une donnée absente n'est pas affichée, et la fiche le dit.
 
 ## 6. Faire évoluer les données
 
@@ -248,6 +268,10 @@ Le modèle et la mise en page sont des portages du prototype d'origine ; sur la 
 **Ajouter un offreur ou une destination.** L'ajouter dans `consommation.json` ou `emploi.json` avec sa catégorie ou sa famille, l'inclure dans un profil d'emploi, lui donner un texte de fiche dans `textes.json`. Le test de validité des données contrôle les références croisées.
 
 **Changer un texte.** Modifier `textes.json` ; ajouter `a_valider: true` tant que l'auteur ne l'a pas validé.
+
+**Ajouter un synonyme.** Ajouter des `termes` à une entrée de `recherche.json`, ou une entrée avec ses `entites` ; le test vérifie que chaque entité existe.
+
+**Mettre à jour la population, le PIB ou les effectifs.** Modifier les séries `par_annee` de `perspective.json` avec leur `reference`, `provisoires` et `date_controle`, et la source dans le registre. Un effectif est associé à un offreur par `correspondances_effectifs` (`cles` additionnées, `libelle`, `champ`).
 
 **Publier une version.** Mettre à jour `data/site.json` (`version`, `mise_a_jour`).
 
@@ -275,9 +299,11 @@ node --test
 | `fumee` | Si Playwright est installé : chargement depuis un serveur local, aucune requête hors origine, aucune erreur en console, réglages et interactions de l'inventaire (§ 3), toutes les années des données proposées, valeurs du bandeau conformes aux données. Sinon, le test est sauté. |
 | `exports` | Export CSV (format tableur français, cohérence avec les totaux pour chaque année, périmètre et niveau de détail), légende de la vue, calcul des contrastes. |
 | `usage-en-direct` | Si Playwright est installé : téléphone et tablette (aucun débordement horizontal, réglages, toucher d'un nœud, déplacement et zoom à deux doigts), parcours au clavier, tableau des flux, exports CSV, SVG et PNG, mode présentation, légende, mouvement réduit. |
+| `etat`, `filtres`, `perspective`, `comparaison`, `parcours` | Lot 3 : lecture et écriture de l'adresse, valeurs invalides ; conservation et totaux des vues filtrées, prorata ; série, rang, financement, ratios ; index et recherche ; écarts entre années ; parcours (états valides, aucun chiffre en dur). |
+| `navigation` | Si Playwright est installé : adresse restaurée au chargement, précédent et suivant, copie du lien, vue d'entité et sous-graphe, Explorer et recherche au clavier, comparaison, parcours. |
 | `accessibilite` | Si Playwright est installé : règles WCAG 2.1 A et AA d'axe-core sur la page et les fenêtres, dans les deux styles et sur téléphone ; contrastes calculés des textes du diagramme et des puces actives. |
 
-Captures d'écran de la version courante (Playwright requis) : `node outils/captures.mjs <dossier> [échelle] [format] [racine]`, sur ordinateur, téléphone et tablette ; `racine` sert une autre copie du site (version antérieure). Les captures avant/après du lot 0 sont dans `docs/captures/`, celles des lots 1, 2 et 4 dans `docs/captures/lot-1/`, `docs/captures/lot-2/` et `docs/captures/lot-4/`.
+Captures d'écran de la version courante (Playwright requis) : `node outils/captures.mjs <dossier> [échelle] [format] [racine]`, sur ordinateur, téléphone et tablette ; `racine` sert une autre copie du site (version antérieure). Les captures avant/après du lot 0 sont dans `docs/captures/`, celles des lots 1 à 4 dans `docs/captures/lot-1/` à `docs/captures/lot-4/`.
 
 ## 8. Choix techniques
 
@@ -294,7 +320,7 @@ Le composant principal est une classe : c'est la forme la plus proche de l'origi
 
 **Polices.** Public Sans et Spectral, sous licence SIL Open Font, sont servies depuis `assets/polices/` avec les mêmes découpages par alphabet que Google Fonts, pour un rendu identique.
 
-**Données en JSON, lues par HTTP.** Le JSON se relit et se compare facilement (revue des demandes de fusion), se valide par les tests et peut être produit demain par un autre outil. Les sept fichiers sont lus en parallèle au chargement (≈ 75 ko).
+**Données en JSON, lues par HTTP.** Le JSON se relit et se compare facilement (revue des demandes de fusion), se valide par les tests et peut être produit demain par un autre outil. Les dix fichiers sont lus en parallèle au chargement (≈ 190 ko non compressés).
 
 **Écarts rendus visibles plutôt qu'absorbés.** Normaliser les profils à 100 % aurait modifié des valeurs, ce que le lot 0 exclut ; les écarts ont donc été portés par deux nœuds dédiés jusqu'à la révision des profils (lot 2), qui les a fait disparaître en re-sourçant les profils. Un reliquat non documenté par une source (cliniques : 0,6 % des recettes) est montré comme une composante estimée vers la destination « Autres », jamais réparti en silence.
 

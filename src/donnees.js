@@ -3,7 +3,7 @@
 // Le chargement est séparé de la lecture des fichiers : dans le navigateur, les
 // fichiers sont lus par HTTP (lireParHttp) ; dans les tests, sur le disque.
 
-export const FICHIERS = ['sources', 'agregats', 'consommation', 'emploi', 'nomenclature', 'textes', 'site'];
+export const FICHIERS = ['sources', 'agregats', 'consommation', 'emploi', 'nomenclature', 'textes', 'site', 'recherche', 'perspective', 'parcours'];
 
 // lire(nomDeFichier) renvoie le contenu JSON analysé (ou une promesse).
 export async function chargerDonnees(lire) {

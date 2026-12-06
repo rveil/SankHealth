@@ -1,5 +1,5 @@
 {
-  "description": "Registre des sources. Chaque enregistrement chiffré des fichiers data/*.json renvoie à une entrée de ce registre par son identifiant. Champs : libelle (affiché dans les fiches), organisme, titre, edition, url, date_consultation (AAAA-MM-JJ, vide tant que la source n'a pas été consultée pour contrôle), note.",
+  "description": "Registre des sources. Chaque enregistrement chiffré des fichiers data/*.json renvoie à une entrée de ce registre par son identifiant. Champs : libelle (affiché dans les fiches), organisme, titre, edition, url, date_consultation (AAAA-MM-JJ, vide tant que la source n'a pas été consultée pour contrôle), note. Convention : dans les références, les numéros de page sont ceux du fichier PDF (« p. 72 du PDF »), et non ceux imprimés en pied de page, qui en diffèrent souvent d’une ou deux pages.",
   "sources": {
     "drees_cns": {
       "libelle": "DREES — Comptes de la santé, édition 2026 (jeu « cns_financement »)",
@@ -98,7 +98,7 @@
       "edition": "mai 2026",
       "url": "https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/CCSS/2026/CCSS%20mai%202026_assembl%c3%a9_V2.pdf",
       "date_consultation": "2026-12-06",
-      "note": "Détail des soins de ville 2025 sur le champ de l’ONDAM (indemnités journalières) : tableau 3, p. 83 du PDF."
+      "note": "Détail des soins de ville 2025 sur le champ de l’ONDAM (indemnités journalières) : tableau 3, p. 83 du PDF. Graphique 4, p. 18 du PDF : série révisée de l’ONDAM total 2017-2025 (citée dans les notes de l’ONDAM 2021 à 2023)."
     },
     "cnam": {
       "libelle": "CNAM — Rapports « Charges et produits »",
@@ -350,6 +350,33 @@
       "url": "https://www.ccomptes.fr/sites/default/files/2026-04/NEB-2026-Sante.pdf",
       "date_consultation": "2026-12-06",
       "note": "Tableau n° 11, p. 37 du PDF : dépenses d’intervention du programme 183 « Protection maladie » (AME de droit commun, soins urgents, autres dispositifs), LFI et exécuté, 2021 à 2025. Extrait conservé dans sources/ccomptes/ (voir LISEZMOI)."
+    },
+    "insee_bilan_demo_2025": {
+      "libelle": "INSEE — Bilan démographique 2025, population au 1er janvier (tableau POP1)",
+      "organisme": "INSEE",
+      "titre": "Bilan démographique 2025 — Chiffres détaillés, tableau POP1 « Population au 1er janvier et composantes de l’évolution démographique »",
+      "edition": "Paru le 13 janvier 2026 (tableau POP1 republié le 26 février 2026, sans effet sur la série France) ; populations 2024 à 2026 provisoires",
+      "url": "https://www.insee.fr/fr/statistiques/8721185?sommaire=8721209",
+      "date_consultation": "2026-12-06",
+      "note": "Fichier 1_Pop_annu_compo_evol.xlsx, onglet FR. Champ : France y compris Mayotte."
+    },
+    "insee_comptes_nation_2025": {
+      "libelle": "INSEE — Comptes nationaux annuels (base 2020), PIB à prix courants (tableau 1.101)",
+      "organisme": "INSEE",
+      "titre": "Les comptes de la Nation en 2025 — tableau 1.101 « Le produit intérieur brut et ses composantes à prix courants »",
+      "edition": "Campagne de mai 2026 : 2025 provisoire, 2024 semi-définitif, 2021 à 2023 définitifs",
+      "url": "https://www.insee.fr/fr/statistiques/8988797?sommaire=8988934",
+      "date_consultation": "2026-12-06",
+      "note": "Fichier T_1101_1103_fr.xlsx, onglet « T_1101 en niveau », ligne B1GQ."
+    },
+    "drees_demographie_ps": {
+      "libelle": "DREES — La démographie des professionnels de santé depuis 2012 (RPPS)",
+      "organisme": "DREES",
+      "titre": "La démographie des professionnels de santé depuis 2012 — effectifs au 1er janvier par profession et mode d’exercice",
+      "edition": "Fichiers RPPS 2012-2026 publiés le 2 juillet 2026 (jeu modifié le 17 novembre 2026)",
+      "url": "https://data.drees.solidarites-sante.gouv.fr/explore/dataset/la-demographie-des-professionnels-de-sante-depuis-2012/information/",
+      "date_consultation": "2026-12-06",
+      "note": "Pièces jointes « Médecins », « Masseurs-kinésithérapeutes », « Sages-femmes », « Chirurgiens-dentistes » (RPPS), onglet Effectifs. Pas de série infirmière au 1er janvier."
     }
   }
 }

@@ -95,6 +95,41 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 /* ---- Bandeau de périmètre ---- */
 .hf-bandeau { padding: 7px 24px; background: var(--accentSoft); border-bottom: 1px solid var(--line); font-size: 12px; color: var(--ink); }
 .hf-bandeau strong { color: var(--accent); }
+.hf-bandeau.hf-filtre, .hf-bandeau.hf-comparaison { background: var(--bg2); }
+.reglage-comparer { display: flex; align-items: center; gap: 6px; margin-top: 4px; font-size: 12px; color: var(--muted); justify-content: flex-end; }
+.reglage-comparer .hf-select { padding: 2px 6px; font-size: 12px; }
+.hf-bandeau .hf-statut { margin: 0 2px; }
+.hf-bandeau.hf-entite { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; background: var(--bg2); }
+/* ---- Explorer (lot 3) ---- */
+.hf-outil.hf-explorer-bouton { border-color: var(--accent); color: var(--accent); font-weight: 700; }
+.hf-recherche { margin-top: 12px; }
+.hf-recherche label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+.hf-recherche input { width: 100%; box-sizing: border-box; font: inherit; font-size: 15px; padding: 8px 10px; border: 1px solid var(--muted); border-radius: 6px; background: var(--panel); color: var(--ink); }
+.hf-explorer-section h3 { font-family: 'Spectral', serif; font-size: 16px; margin: 14px 0 4px; color: var(--ink); }
+.hf-explorer-liste { list-style: none; margin: 0; padding: 0; }
+.hf-explorer-ligne button { display: grid; grid-template-columns: 1fr auto 8.5em; gap: 4px 12px; align-items: baseline; width: 100%; text-align: left; font: inherit; font-size: 13.5px;
+  padding: 7px 6px; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--ink); cursor: pointer; }
+.hf-explorer-ligne button:hover { background: var(--bg2); }
+.hf-explorer-ligne.sous button { padding-left: 22px; font-size: 13px; }
+.hf-explorer-ligne .type { color: var(--muted); font-size: 12px; }
+.hf-explorer-ligne .montant { font-weight: 700; text-align: right; }
+.hf-explorer-ligne .part { color: var(--muted); font-size: 12px; text-align: right; }
+@media (max-width: 520px) { .hf-explorer-ligne button { grid-template-columns: 1fr auto; } .hf-explorer-ligne .part { grid-column: 1 / -1; text-align: left; } }
+
+/* ---- Mise en perspective (fiche, lot 3) ---- */
+.hf-perspective-liste { margin: 4px 0 8px; }
+.hf-perspective-ligne { display: grid; grid-template-columns: 9.5em 1fr; gap: 2px 10px; padding: 5px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+.hf-perspective-ligne dt { color: var(--muted); font-weight: 600; }
+.hf-perspective-ligne dd { margin: 0; color: var(--ink); }
+.hf-perspective-note { font-size: 12px; color: var(--muted); margin: 3px 0; }
+.hf-courbe { display: block; color: var(--accent); margin-bottom: 2px; }
+.hf-barre-fin { display: grid; grid-template-columns: minmax(8em, 1.3fr) 2fr auto; align-items: center; gap: 8px; font-size: 12.5px; padding: 3px 0; }
+.hf-barre-fin .jauge { height: 8px; background: var(--bg2); border-radius: 4px; overflow: hidden; }
+.hf-barre-fin .jauge span { display: block; height: 100%; }
+@media (max-width: 520px) { .hf-perspective-ligne { grid-template-columns: 1fr; } .hf-barre-fin { grid-template-columns: 1fr 1fr; } .hf-barre-fin .valeur { grid-column: 1 / -1; } }
+.hf-fiche-actions { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 4px; }
+.hf-entite-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.hf-lien-copie { font: inherit; font-size: 12px; min-width: 0; width: 18em; max-width: 100%; padding: 3px 6px; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); color: var(--ink); }
 
 /* ---- Diagramme ---- */
 .hf-diagramme { position: relative; flex: 1 1 auto; min-height: 520px; overflow: hidden; background: var(--bg); }
