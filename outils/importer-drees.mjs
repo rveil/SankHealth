@@ -1,0 +1,238 @@
+// Import des comptes de la santé de la DREES.
+//
+// Source : jeu de données « cns_financement » de data.drees (édition 2026 des
+// comptes de la santé), dont l'extrait 2021-2025 est conservé tel quel dans
+// sources/drees/cns_financement-2021-2025.csv (voir sources/drees/LISEZMOI.md).
+//
+// Le module dérive de cet extrait, selon les règles de correspondance écrites
+// dans data/consommation.json (champ « drees » de chaque offreur et poste hors
+// CSBM) :
+//   - le financement de chaque offreur et de chaque poste hors CSBM, par année
+//     et par financeur (Md€) ;
+//   - les agrégats de data/agregats.json : CSBM, DCSi et leur financement.
+//
+// Les tests (tests/drees.test.mjs) refont ce calcul et vérifient que les
+// fichiers servis lui sont identiques. Pour mettre à jour les données après
+// une nouvelle édition : remplacer l'extrait, ajuster EDITION et les années,
+// puis lancer `node outils/importer-drees.mjs`.
+
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { versTexte } from './json.mjs';
+
+const RACINE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+export const EXTRAIT = 'sources/drees/cns_financement-2021-2025.csv';
+export const SOURCE = 'drees_cns';
+export const DATE_CONTROLE = '2026-12-06';
+
+// Financeurs de la DREES → financeurs détaillés du diagramme.
+export const FINANCEURS_DREES = { f110: 'amo', f120: 'etat', f200: 'amc', f300: 'menages', f400: 'entreprises' };
+const CODES = Object.keys(FINANCEURS_DREES);
+
+// Postes dont la DREES ne publie que le total « organismes complémentaires et
+// ménages » (f200-f300) : la part de chacun est obtenue par différence entre
+// le poste parent et ses autres composantes, qui sont toutes publiées.
+export const POSTES_PAR_DIFFERENCE = {
+  p22200: { parent: 'p22000', autres: ['p22100', 'p22300'], financeurs: ['f200', 'f300'] },
+};
+
+const md = euros => Math.round(euros / 1e3) / 1e6; // euros → Md€, au millier d'euros près
+const arrondi = x => Math.round(x * 1e6) / 1e6;
+
+// Lit l'extrait CSV : table[annee][poste] = { libelle, montants: { f110: Md€, … } }.
+export function lireExtrait(texte = fs.readFileSync(path.join(RACINE, EXTRAIT), 'utf8')) {
+  const lignes = texte.replace(/^﻿/, '').trim().split('\n');
+  const entete = lignes.shift().split(';');
+  const col = nom => entete.indexOf(nom);
+  const table = {};
+  for (const ligne of lignes) {
+    const c = ligne.split(';');
+    const annee = c[col('annee')], poste = c[col('poste')];
+    const t = (table[annee] = table[annee] || {});
+    const p = (t[poste] = t[poste] || { libelle: c[col('poste_lib')], montants: {} });
+    p.montants[c[col('financeur')]] = md(Number(c[col('montant')]));
+  }
+  return table;
+}
+
+// Montants d'un poste pour une année, par financeur DREES, y compris les
+// financeurs obtenus par différence.
+export function montantsPoste(table, annee, poste) {
+  const p = table[annee] && table[annee][poste];
+  if (!p) throw new Error(`Poste ${poste} absent de l'extrait pour ${annee}`);
+  const m = { ...p.montants };
+  const regle = POSTES_PAR_DIFFERENCE[poste];
+  if (regle) for (const f of regle.financeurs) {
+    if (f in m) continue;
+    m[f] = arrondi(montantsPoste(table, annee, regle.parent)[f] - regle.autres.reduce((s, q) => s + montantsPoste(table, annee, q)[f], 0));
+  }
+  return m;
+}
+
+// Financement d'une liste de postes, en financeurs du diagramme.
+function financementPostes(table, annee, postes, financeurs) {
+  const r = Object.fromEntries(financeurs.map(f => [f, 0]));
+  for (const poste of postes) {
+    const m = montantsPoste(table, annee, poste);
+    for (const code of CODES) {
+      const f = FINANCEURS_DREES[code];
+      if (!(f in r)) { if (m[code]) throw new Error(`${poste} ${annee} : financeur ${code} non prévu`); continue; }
+      r[f] = arrondi(r[f] + (m[code] || 0));
+    }
+  }
+  return r;
+}
+
+export function annees(table) {
+  return Object.keys(table).sort();
+}
+
+// Dérive le financement de chaque élément (offreur ou poste hors CSBM) qui porte
+// une règle « drees ». Renvoie { id: { par_annee, statut, reference, methode } }.
+export function deriverElements(table, elements, financeurs) {
+  const ans = annees(table);
+  const res = {};
+  // groupes d'éléments qui se partagent les mêmes postes (répartition par poids)
+  const cle = e => e.drees.postes.join('+');
+  const poidsTotal = {};
+  for (const e of elements) if (e.drees.poids) poidsTotal[cle(e)] = (poidsTotal[cle(e)] || 0) + e.drees.poids.valeur;
+
+  for (const e of elements) {
+    const { postes, poids } = e.drees;
+    const part = poids ? poids.valeur / poidsTotal[cle(e)] : 1;
+    const par_annee = {};
+    for (const a of ans) {
+      const f = financementPostes(table, a, postes, financeurs);
+      par_annee[a] = Object.fromEntries(Object.entries(f).map(([k, v]) => [k, arrondi(v * part)]));
+    }
+    // dernier élément d'un groupe réparti par poids : il reçoit le reste, pour
+    // que la somme du groupe égale le poste publié au millier d'euros près
+    const groupe = poids ? elements.filter(x => x.drees.poids && cle(x) === cle(e)) : [];
+    if (groupe.length && groupe[groupe.length - 1] === e) {
+      for (const a of ans) {
+        const total = financementPostes(table, a, postes, financeurs);
+        for (const f of Object.keys(total)) {
+          const autres = groupe.slice(0, -1).reduce((s, x) => s + res[x.id].par_annee[a][f], 0);
+          par_annee[a][f] = arrondi(total[f] - autres);
+        }
+      }
+    }
+    const derives = postes.filter(p => POSTES_PAR_DIFFERENCE[p]);
+    res[e.id] = {
+      par_annee,
+      statut: poids ? 'estime' : (postes.length > 1 || derives.length ? 'calcule' : 'officiel'),
+      postes, part, derives,
+    };
+  }
+
+  // Report d'un montant négatif publié : un flux ne peut être négatif dans le
+  // diagramme. Le montant négatif d'un financeur (par exemple le reste à charge
+  // des sages-femmes) est porté à zéro et compensé sur le financeur
+  // « contrepartie » du même élément ; l'opération inverse est faite sur
+  // l'élément désigné. Totaux par élément et par financeur inchangés.
+  for (const e of elements) {
+    const r = e.drees.report_negatif;
+    if (!r) continue;
+    for (const a of ans) {
+      const x = res[e.id].par_annee[a], y = res[r.vers].par_annee[a];
+      for (const f of Object.keys(x)) {
+        if (x[f] >= 0 || f === r.contrepartie) continue;
+        const n = x[f];
+        x[f] = 0; x[r.contrepartie] = arrondi(x[r.contrepartie] + n);
+        y[f] = arrondi(y[f] + n); y[r.contrepartie] = arrondi(y[r.contrepartie] - n);
+        res[e.id].reports = (res[e.id].reports || []).concat(`${a} : ${f} ${n.toFixed(3).replace('.', ',')} Md€`);
+        res[r.vers].recoit = (res[r.vers].recoit || []).concat(`${a} (${e.id})`);
+      }
+    }
+  }
+  for (const r of Object.values(res)) if ((r.reports || r.recoit) && r.statut === 'officiel') r.statut = 'calcule';
+  return res;
+}
+
+const listeAnnees = ans => `${ans[0]} à ${ans[ans.length - 1]}`;
+const codesFinanceurs = financeurs => CODES.filter(c => financeurs.includes(FINANCEURS_DREES[c])).join(', ');
+
+// Texte de référence d'un élément dérivé.
+export function reference(table, d, financeurs) {
+  const ans = annees(table), a = ans[ans.length - 1];
+  const postes = d.postes.map(p => `${p} « ${table[a][p].libelle} »`).join(' + ');
+  return `data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste${d.postes.length > 1 ? 's' : ''} ${postes} ; financeurs ${codesFinanceurs(financeurs)} ; années ${listeAnnees(ans)}. Extrait conservé dans ${EXTRAIT}.`;
+}
+
+// Méthode d'un élément dérivé (vide s'il est repris tel quel).
+export function methode(d, nomVers) {
+  const phrases = [];
+  if (d.postes.length > 1) phrases.push('Somme des postes DREES indiqués, financeur par financeur.');
+  for (const p of d.derives) {
+    const r = POSTES_PAR_DIFFERENCE[p];
+    phrases.push(`Pour le poste ${p}, la DREES ne publie que le total « organismes complémentaires et ménages » : la part de chacun est obtenue par différence entre le poste ${r.parent} et les postes ${r.autres.join(' et ')}.`);
+  }
+  if (d.part !== 1) phrases.push(`Part estimée du poste : ${(100 * d.part).toFixed(1).replace('.', ',')} %, appliquée à chaque financeur et à chaque année (poids relatif, voir « drees.poids ») ; le dernier offreur du groupe reçoit le reste d'arrondi. La somme des offreurs qui se partagent le poste égale exactement le montant publié.`);
+  if (d.reports) phrases.push(`Montant négatif publié pour le reste à charge (${d.reports.join(' ; ')}) : porté à zéro et compensé sur les organismes complémentaires ; l'opération inverse est faite sur « ${nomVers} », pour que les totaux par financeur restent ceux de la DREES. La DREES ne détaille pas le partage entre complémentaires et ménages pour ce poste.`);
+  if (d.recoit) phrases.push(`Reçoit la compensation du montant négatif de reste à charge publié pour les sages-femmes (${d.recoit.join(' ; ')}) : reste à charge diminué et complémentaires augmentées d'autant ; totaux par financeur inchangés.`);
+  return phrases.join(' ');
+}
+
+// Agrégats par année : CSBM, DCSi et leur financement.
+export function deriverAgregats(table) {
+  const res = {};
+  for (const a of annees(table)) {
+    const m = poste => montantsPoste(table, a, poste);
+    const fin = (poste, codes) => Object.fromEntries(codes.map(c => [FINANCEURS_DREES[c], m(poste)[c] || 0]));
+    res[a] = {
+      csbm: m('p00000').f000, dcsi: m('d00000').f000,
+      financement_csbm: fin('p00000', ['f110', 'f120', 'f200', 'f300']),
+      financement_dcsi: fin('d00000', CODES),
+    };
+  }
+  return res;
+}
+
+// Applique l'import aux données (objets agregats et consommation, modifiés en place).
+export function appliquer(table, agregats, consommation) {
+  const ans = annees(table);
+  const detail = ['amo', 'etat', 'amc', 'menages'];
+  const elements = [
+    ...consommation.offreurs.map(o => ({ e: o, financeurs: detail })),
+    ...consommation.postes_hors_csbm.filter(p => p.drees).map(p => ({ e: p, financeurs: [...detail, 'entreprises'] })),
+  ];
+  for (const fins of [detail, [...detail, 'entreprises']]) {
+    const lot = elements.filter(x => x.financeurs.length === fins.length).map(x => x.e);
+    const d = deriverElements(table, lot, fins);
+    for (const e of lot) {
+      const r = d[e.id];
+      const vers = e.drees.report_negatif && consommation.offreurs.find(o => o.id === e.drees.report_negatif.vers);
+      e.financement = {
+        par_annee: r.par_annee, unite: 'Md€', annee: null,
+        statut: r.statut, source: SOURCE, reference: reference(table, r, fins), date_controle: DATE_CONTROLE,
+        ...(methode(r, vers && vers.libelle) ? { methode: methode(r, vers && vers.libelle) } : {}),
+      };
+    }
+  }
+  const ag = deriverAgregats(table);
+  for (const a of ans) {
+    const y = (agregats.annees[a] = agregats.annees[a] || {});
+    const ref = (poste, codes) => `data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste ${poste}, financeur${codes.includes(',') ? 's' : ''} ${codes}, année ${a}.`;
+    const enr = (valeur, poste, codes) => ({ valeur, unite: 'Md€', annee: +a, statut: 'officiel', source: SOURCE, reference: ref(poste, codes), date_controle: DATE_CONTROLE });
+    y.csbm = enr(ag[a].csbm, 'p00000 « Consommation de soins et de biens médicaux (CSBM) »', 'f000');
+    y.dcsi = enr(ag[a].dcsi, 'd00000 « Dépense courante de santé au sens international (DCSi) »', 'f000');
+    y.financement_csbm = { valeurs: ag[a].financement_csbm, unite: 'Md€', annee: +a, statut: 'officiel', source: SOURCE, reference: ref('p00000', 'f110, f120, f200, f300'), date_controle: DATE_CONTROLE };
+    y.financement_dcsi = { valeurs: ag[a].financement_dcsi, unite: 'Md€', annee: +a, statut: 'officiel', source: SOURCE, reference: ref('d00000', 'f110, f120, f200, f300, f400'), date_controle: DATE_CONTROLE };
+  }
+}
+
+// Ligne de commande : met à jour data/agregats.json et data/consommation.json.
+if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
+  const lire = f => JSON.parse(fs.readFileSync(path.join(RACINE, f), 'utf8'));
+  const agregats = lire('data/agregats.json'), consommation = lire('data/consommation.json');
+  appliquer(lireExtrait(), agregats, consommation);
+  // ordre des clés de chaque année : agrégats DREES, puis ONDAM
+  for (const [a, y] of Object.entries(agregats.annees)) {
+    const { csbm, dcsi, ondam, financement_csbm, financement_dcsi, ...reste } = y;
+    agregats.annees[a] = { csbm, dcsi, ondam, financement_csbm, financement_dcsi, ...reste };
+  }
+  fs.writeFileSync(path.join(RACINE, 'data/agregats.json'), versTexte(agregats));
+  fs.writeFileSync(path.join(RACINE, 'data/consommation.json'), versTexte(consommation));
+  console.log('data/agregats.json et data/consommation.json mis à jour depuis ' + EXTRAIT);
+}
