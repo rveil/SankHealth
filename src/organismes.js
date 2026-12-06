@@ -106,7 +106,10 @@ function blocHopital(donnees, annee) {
   const ids = C.offreurs.filter(o => o.drees && o.drees.poids).map(o => o.id);
   const montants = ids.map(id => montantNoeud(donnees, id, annee));
   if (montants.some(m => !m)) return null;
-  return { ids, valeur: arrondi(somme(montants, m => m.valeur)), provenance: combiner(...montants.map(m => ({ statut: m.statut, controle: m.controle }))) };
+  // La somme des cinq offreurs est le poste p11000 publié par la DREES : le regroupement est officiel
+  // (comme dans le diagramme), même si le partage entre ses offreurs est estimé.
+  const controle = combiner(...montants.map(m => ({ statut: m.statut, controle: m.controle }))).controle;
+  return { ids, valeur: arrondi(somme(montants, m => m.valeur)), provenance: { statut: 'officiel', controle } };
 }
 
 // Montant principal de l'organisme dans son champ : somme des clés `principal` de sa première

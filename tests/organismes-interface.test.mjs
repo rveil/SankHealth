@@ -55,6 +55,27 @@ test('organismes : fiches, index, recherche, clavier, accessibilité', { skip: S
       assert.equal(await page.evaluate(() => document.querySelectorAll('.hf-organismes-table caption').length) > 0, true);
     });
 
+    await t.test('mise en page : les blocs de la rubrique « Par organisme » ne se recouvrent pas (ordinateur et téléphone)', async () => {
+      const recouvrements = () => page.evaluate(() => {
+        const fautes = [];
+        for (const c of document.querySelectorAll('.hf-organismes, .hf-organismes-groupe')) {
+          const rects = [...c.children].map(e => ({ nom: e.className || e.tagName, ...e.getBoundingClientRect().toJSON() })).filter(r => r.height > 0);
+          for (let i = 1; i < rects.length; i++) if (rects[i].top < rects[i - 1].bottom - 0.5) fautes.push(`${rects[i - 1].nom} / ${rects[i].nom} : ${(rects[i - 1].bottom - rects[i].top).toFixed(1)} px`);
+        }
+        return fautes;
+      });
+      for (const [largeur, hauteur] of [[1440, 900], [390, 844]]) {
+        await page.setViewportSize({ width: largeur, height: hauteur });
+        await page.goto(env.adresse + '?entite=amo&detail=fin&panneau=fiche');
+        await page.locator('.hf-organismes .a-valider').waitFor();
+        assert.deepEqual(await recouvrements(), [], `${largeur} × ${hauteur}`);
+        // la note à valider et l'introduction sont toutes deux entièrement visibles dans la fenêtre défilante
+        const [intro, note] = await page.evaluate(() => ['.hf-organismes > .hf-perspective-note', '.hf-organismes .a-valider'].map(s => document.querySelector(s).getBoundingClientRect().toJSON()));
+        assert.ok(note.top >= intro.bottom - 0.5, `${largeur} : la note recouvre l’introduction`);
+      }
+      await page.setViewportSize({ width: 1440, height: 900 });
+    });
+
     await t.test('fiche d’un financeur détaillé et d’un offreur hospitalier', async () => {
       await page.goto(env.adresse + '?entite=amc&panneau=fiche&annee=2024');
       await page.locator('.hf-organismes').waitFor();
@@ -67,6 +88,12 @@ test('organismes : fiches, index, recherche, clavier, accessibilité', { skip: S
       assert.match(texte, /CHU/);
       assert.match(texte, /CLCC/);
       assert.match(texte, /Non publié à cette maille/);
+      // le montant du nœud reprend le statut du nœud (poste publié : officiel), non celui de sa décomposition
+      assert.match(await page.locator('.hf-fenetre .nature .hf-statut').first().textContent(), /Officiel/);
+      assert.match(await page.locator('.hf-organismes tfoot tr', { hasText: 'Montant du nœud' }).textContent(), /Officiel/);
+      assert.match(await page.locator('.hf-organismes tbody tr[data-organisme="chu"]').textContent(), /Estimation/);
+      assert.match(await page.locator('.hf-organismes tbody tr[data-organisme="chu"]').textContent(), /CHU et CHR \(AP-HP vraisemblablement comprise\)/);
+      assert.ok(!/\?\)/.test(await page.locator('.hf-organismes').textContent()), 'pas de point d’interrogation dans un libellé');
     });
 
     await t.test('fiche d’un organisme : adresse, champ, rattachement, années, retour au nœud', async () => {

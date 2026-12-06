@@ -2767,8 +2767,8 @@
     },
     {
       "id": "chu",
-      "libelle": "Centres hospitaliers universitaires (AP-HP vraisemblablement comprise)",
-      "court": "CHU (dont AP-HP ?)",
+      "libelle": "CHU et CHR (AP-HP vraisemblablement comprise)",
+      "court": "CHU et CHR (AP-HP vraisemblablement comprise)",
       "type": "categorie_etablissements",
       "noeuds": ["aphp", "chu_chr"],
       "champ": "Produits versés par l’assurance maladie (titre 1 des comptes financiers, y compris forfaits et dotations, donc au-delà des seuls soins de la CSBM : MIGAC, aide à la contractualisation, etc.), établissements répondants de la catégorie. Champ de l’ATIH, distinct de la dépense hospitalière publique de la CSBM.",

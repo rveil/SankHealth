@@ -113,6 +113,14 @@ test('hôpitaux publics : la décomposition par catégorie retrouve le nœud à 
   assert.ok(e && proche(e.ecart, e.total_source - e.montant_noeud, 2e-6));
 });
 
+test('regroupement hospitalier public : le montant du nœud est officiel (poste publié), ses lignes estimées', () => {
+  const g = decomposerNoeud(donnees, 'agg_es_pub', 2025).groupes[0];
+  assert.equal(g.montantNoeud.statut, 'officiel');
+  for (const l of g.lignes.filter(x => x.part)) assert.equal(l.montantRapporte.statut, 'estime', l.id);
+  // un offreur seul reste estimé : son montant dépend du partage
+  assert.equal(decomposerNoeud(donnees, 'ch', 2025).groupes[0].montantNoeud.statut, 'estime');
+});
+
 test('cliniques privées : montant du poste p12000, pas de part', () => {
   const g = decomposerNoeud(donnees, 'cliniques', 2025).groupes[0];
   assert.equal(g.lignes.length, 1);

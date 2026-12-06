@@ -201,7 +201,7 @@ export const ATIH = {
 };
 
 export const CATEGORIES_ATIH = [
-  { id: 'chu', libelle: 'Centres hospitaliers universitaires (AP-HP vraisemblablement comprise)', court: 'CHU (dont AP-HP ?)', noeuds: ['aphp', 'chu_chr'], ligne: 'dont CHU' },
+  { id: 'chu', libelle: 'CHU et CHR (AP-HP vraisemblablement comprise)', court: 'CHU et CHR (AP-HP vraisemblablement comprise)', noeuds: ['aphp', 'chu_chr'], ligne: 'dont CHU' },
   { id: 'ch_moins_20', libelle: 'Centres hospitaliers de moins de 20 M€ de produits', court: 'CH < 20 M€', noeuds: ['ch', 'autres_pub'], ligne: 'dont CH<20M' },
   { id: 'ch_20_70', libelle: 'Centres hospitaliers de 20 à 70 M€ de produits', court: 'CH 20-70 M€', noeuds: ['ch', 'autres_pub'], ligne: 'dont 20M<CH<70M' },
   { id: 'ch_70_150', libelle: 'Centres hospitaliers de 70 à 150 M€ de produits', court: 'CH 70-150 M€', noeuds: ['ch', 'autres_pub'], ligne: 'dont 70M<CH<150M' },
