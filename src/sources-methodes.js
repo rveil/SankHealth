@@ -52,6 +52,20 @@ export const DESCRIPTEURS = {
     return null;
   },
   perspective: p => ({ libelle: LIBELLES_PERSPECTIVE[p[1]] || humaniser(p[1]), annee: null }),
+  // Lecture par organisme (lot 5) : montants dans leur champ, parts, comptes des organismes complémentaires, écarts de champ.
+  organismes: (p, donnees) => {
+    const O = donnees.organismes || {};
+    if (p[1] === 'organismes') {
+      const o = (O.organismes || [])[+p[2]];
+      const rubrique = { mesures: 'Montant dans son champ', parts: 'Part (clé de répartition)', comptes_oc: 'Comptes des organismes complémentaires', couverture: 'Couverture de la catégorie', ecart_champ: 'Écart de champ' }[p[3]] || humaniser(p[3]);
+      return { libelle: `${rubrique} : ${o ? o.court : p[2]}`, annee: null };
+    }
+    if (p[1] === 'ensembles') {
+      const e = (O.ensembles || [])[+p[2]];
+      return { libelle: `${humaniser(p[3])} : ${e ? e.libelle : p[2]}`, annee: null };
+    }
+    return null;
+  },
 };
 
 // Fichiers couverts par la page (dérivés des descripteurs).
