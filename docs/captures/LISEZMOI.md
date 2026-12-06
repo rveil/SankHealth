@@ -44,3 +44,5 @@ Dossier `lot-4/`, produit par `node outils/captures.mjs docs/captures/lot-4/<ava
 | `fiche-dcsi-1440` | Fiche d'un périmètre : DCSi, part du PIB, financement publié. |
 | `comparaison-1440`, `entite-comparee-820` | Comparaison avec 2021 : écarts par nœud, bandeau des limites (`?comparer=2021`). |
 | `explorer-820`, `explorer-390` | Explorer : index par type, recherche (`?panneau=explorer`). |
+| `parcours-decideur-1440`, `parcours-grand-public-390` | Parcours guidés : carte d'étape non modale, montants injectés depuis les données (`?parcours=decideur&etape=4…`). |
+| `entite-390` | Lien vers une vue d'entité au téléphone : montant, part et statut dans le bandeau, sans défilement (`?entite=mk`). |

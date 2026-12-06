@@ -1,0 +1,71 @@
+// Parcours guidés par profil de lecteur (data/parcours.json).
+//
+// Une étape est un état de l'outil (donc un lien) et un court texte de lecture.
+// Les textes ne contiennent aucun chiffre : les montants sont injectés depuis
+// les données par des gabarits ({csbm}, {menages_part}…), calculés ici pour
+// l'année affichée.
+//
+// Module sans dépendance au navigateur.
+
+import { gabarit } from './donnees.js';
+import { fmt, pct, fmtEuros, pctEcart } from './format.js';
+import { contexte, effectif } from './perspective.js';
+import { etatParDefaut } from './etat.js';
+
+// Variables des gabarits pour une année.
+export function variablesParcours(modele, donnees, annee) {
+  const Y = modele.YEARS[annee];
+  const annees = Object.keys(modele.YEARS).sort();
+  const debut = +annees[0];
+  const agr = modele.buildGraph(annee, { perimetre: 'csbm' });
+  const det = modele.buildGraph(annee, { perimetre: 'csbm', detailOff: true });
+  const ond = modele.buildGraph(annee, { perimetre: 'ondam' });
+  const dcsi = modele.buildGraph(annee, { perimetre: 'dcsi' });
+  const ctx = contexte(donnees, annee);
+  const v = {
+    annee: String(annee), annee_debut: String(debut), provisoire: Y.provisoire ? ' (données provisoires)' : '',
+    csbm: fmt(Y.csbm), dcsi: fmt(Y.dcsi), ondam: fmt(Y.ondam),
+    csbm_debut: fmt(modele.YEARS[debut].csbm), evol_csbm_pct: pctEcart(Y.csbm / modele.YEARS[debut].csbm - 1),
+    imports: fmt(modele.importations(annee)),
+  };
+  const noeud = (g, id, nom, total = Y.csbm) => {
+    const n = g.nodes[id];
+    if (!n) return;
+    v[nom] = fmt(n.value);
+    v[nom + '_part'] = pct(n.value, total);
+  };
+  noeud(agr, 'secu', 'secu'); noeud(agr, 'amc', 'amc'); noeud(agr, 'menages', 'menages');
+  noeud(agr, 'agg_es_pub', 'hop_pub'); noeud(agr, 'agg_es_priv', 'hop_priv'); noeud(agr, 'agg_med', 'med');
+  noeud(agr, 'agg_pharma', 'pharma'); noeud(agr, 'agg_paramed', 'paramed');
+  noeud(agr, 'agg_salaires', 'salaires'); noeud(agr, 'agg_revenus', 'revenus'); noeud(agr, 'agg_biens_dest', 'biens');
+  noeud(det, 'mg', 'mg'); noeud(det, 'mk', 'mk');
+  noeud(ond, 'ij', 'ij', Y.ondam);
+  noeud(dcsi, 'sld', 'sld', Y.dcsi); noeud(dcsi, 'prevention', 'prevention', Y.dcsi);
+  if (ctx.population) {
+    v.csbm_hab = fmtEuros(Y.csbm * 1e9 / (ctx.population.valeur * 1e6));
+    v.dcsi_hab = fmtEuros(Y.dcsi * 1e9 / (ctx.population.valeur * 1e6));
+  }
+  if (ctx.pib) v.dcsi_pib = pct(Y.dcsi, ctx.pib.valeur);
+  for (const id of ['mg', 'mk']) {
+    const e = effectif(donnees, id, annee), n = det.nodes[id];
+    if (e && n) { v[id + '_effectif'] = e.valeur.toLocaleString('fr-FR').replace(/\s/g, ' '); v[id + '_par_pro'] = fmtEuros(n.value * 1e9 / e.valeur); }
+  }
+  return v;
+}
+
+// Texte d'une étape ; null si une variable manque pour l'année (donnée absente).
+export function texteEtape(etape, variables) {
+  const t = gabarit(etape.texte, variables);
+  return /\{\w+\}/.test(t) ? null : t;
+}
+
+// État de l'outil pour une étape : vue par défaut (sauf style), puis l'état de
+// l'étape ; l'année affichée est conservée, sauf si l'étape en fixe une.
+export function etatEtape(modele, parcours, i, etatCourant) {
+  const etape = parcours.etapes[i];
+  const d = etatParDefaut(modele);
+  const e = { ...d, theme: etatCourant.theme, year: etatCourant.year, ...etape.etat, parcours: parcours.id, etape: i, panneau: null };
+  if (etape.etat.comparer === 'debut') e.comparer = +Object.keys(modele.YEARS).sort()[0];
+  if (e.comparer === e.year) e.comparer = null;
+  return e;
+}
