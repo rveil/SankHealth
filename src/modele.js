@@ -133,6 +133,21 @@ export function creerModele(donnees) {
   // ---- Regroupements (vues agrégées) -----------------------------------------
   const AGG_ACTEURS = C.regroupements_offreurs.map(a => ({ id: a.id, label: a.libelle, cat: a.categorie, order: a.ordre }));
   const AGG_ACTEUR_MAP = Object.fromEntries(C.offreurs.map(o => [o.id, o.regroupement]));
+  // Provenance d'un regroupement d'offreurs : un offreur estimé comme part d'un
+  // poste (champ drees.poids) ne rend pas le regroupement estimé si tous les
+  // offreurs qui se partagent ce poste y figurent : la somme est le poste publié.
+  const PROV_REGROUPEMENT = {};
+  for (const r of C.regroupements_offreurs) {
+    const membres = C.offreurs.filter(o => o.regroupement === r.id);
+    PROV_REGROUPEMENT[r.id] = combiner(...membres.map(o => {
+      const d = o.drees;
+      if (!d || !d.poids) return provenance(o.financement);
+      const cle = d.postes.join('+');
+      const groupe = C.offreurs.filter(x => x.drees && x.drees.poids && x.drees.postes.join('+') === cle);
+      if (!groupe.every(x => x.regroupement === r.id)) return provenance(o.financement);
+      return { statut: d.postes.length > 1 ? 'calcule' : 'officiel', controle: o.financement.date_controle || null };
+    }));
+  }
   const AGG_DEST = E.regroupements_destinations.map(d => ({ id: d.id, label: d.libelle, group: d.famille, order: d.ordre, importPart: IMPORTS[d.id] }));
   const GROUP_TO_AGG = Object.fromEntries(AGG_DEST.map(d => [d.group, d.id]));
   const AGG_DEST_MAP = {};
@@ -220,8 +235,11 @@ export function creerModele(donnees) {
     }
 
     // Pas de calage : la colonne des financeurs est la somme des financements
-    // des postes. Les tests vérifient qu'elle égale l'agrégat publié (total).
+    // des postes. Les tests vérifient qu'elle égale l'agrégat publié (total) et
+    // son financement publié : les financeurs portent la provenance de ce dernier.
     const target = perimetre === 'dcsi' ? Y.dcsi : Y.csbm;
+    const enrFin = perimetre === 'dcsi' ? Y.enr.financement_dcsi : Y.enr.financement_csbm;
+    if (enrFin) FIN_IDS.forEach(id => { if (nodes[id]) nodes[id].prov = provenance(enrFin); });
 
     // Retirer les nœuds vides (destinations hors CSBM, intermédiaires sans flux…)
     Object.keys(nodes).forEach(id => { if (nodes[id].value < 0.01 && !links.some(l => l.a === id || l.b === id)) delete nodes[id]; });
@@ -289,7 +307,11 @@ export function creerModele(donnees) {
     const orig = base.nodes;
     const mapId = id => (orig[id] && orig[id].kind === 'acteur' && AGG_ACTEUR_MAP[id]) ? AGG_ACTEUR_MAP[id] : id;
     const newNodes = AGG_ACTEURS.map(a => ({ id: a.id, label: a.label, kind: 'acteur', col: 1, cat: a.cat, value: 0, order: a.order, blockOrder: a.order }));
-    return applyCollapse(base, mapId, newNodes, n => n.kind === 'acteur' && AGG_ACTEUR_MAP[n.id]);
+    applyCollapse(base, mapId, newNodes, n => n.kind === 'acteur' && AGG_ACTEUR_MAP[n.id]);
+    // financement d'un regroupement : provenance du regroupement (voir PROV_REGROUPEMENT)
+    base.links.forEach(l => { if (l.kind === 'fin' && PROV_REGROUPEMENT[l.b]) l.prov = PROV_REGROUPEMENT[l.b]; });
+    AGG_ACTEURS.forEach(a => { if (base.nodes[a.id] && PROV_REGROUPEMENT[a.id]) base.nodes[a.id].prov = PROV_REGROUPEMENT[a.id]; });
+    return base;
   }
 
   function collapseDest(base) {
@@ -302,8 +324,9 @@ export function creerModele(donnees) {
   // Ventile le nœud « Assurance maladie + État » en AMO / État / collectivités.
   function splitFinanceurs(base) {
     if (!base.nodes.secu) return base;
+    const provSecu = base.nodes.secu.prov;
     delete base.nodes.secu;
-    FIN_DETAIL.forEach((f, i) => { base.nodes[f.id] = { id: f.id, label: f.label, kind: 'financeur', col: 0, finId: f.id, value: 0, order: i }; });
+    FIN_DETAIL.forEach((f, i) => { base.nodes[f.id] = { id: f.id, label: f.label, kind: 'financeur', col: 0, finId: f.id, value: 0, order: i, ...(provSecu ? { prov: provSecu } : {}) }; });
     // les autres financeurs suivent, dans leur ordre, après une place libre
     FIN_IDS.slice(1).forEach((id, i) => { if (base.nodes[id]) base.nodes[id].order = FIN_DETAIL.length + 1 + i; });
     const out = [];

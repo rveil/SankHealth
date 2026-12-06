@@ -139,7 +139,7 @@
       }
     }
   },
-  "note_methodologique": "Données {annee}{provisoire}. CSBM, DCSi et financement par poste et par financeur : DREES, comptes de la santé, édition {edition}. ONDAM : montant réalisé et sous-objectifs, Commission des comptes de la sécurité sociale. La répartition du secteur hospitalier public entre catégories d'établissements et la répartition à l'intérieur des sous-objectifs de l'ONDAM sont estimées. Intermédiaires et destinations reprennent un découpage de travail : montants estimés à raffiner (CARMF/CARPIMKO/CARCDSF pour les revenus libéraux, ATIH/FHF pour les charges hospitalières, LEEM/SNITEM/Douanes pour les biens et imports, URSSAF pour les prélèvements). Nœuds hachurés = estimation.",
+  "note_methodologique": "Données {annee}{provisoire}. CSBM, DCSi et financement : DREES, comptes de la santé, édition {edition}. ONDAM réalisé : Commission des comptes de la sécurité sociale. Estimés : répartition du secteur hospitalier public, répartition interne des sous-objectifs de l'ONDAM. Intermédiaires et destinations reprennent un découpage de travail : montants estimés à raffiner (CARMF/CARPIMKO/CARCDSF pour les revenus libéraux, ATIH/FHF pour les charges hospitalières, LEEM/SNITEM/Douanes pour les biens et imports, URSSAF pour les prélèvements). Nœuds hachurés = estimation.",
   "aide_diagramme": "Molette : zoom · glisser le fond : déplacer · glisser un nœud : réordonner · survol : montants des connecteurs",
   "pied_de_page": {
     "signature": "Raphaël Veil",

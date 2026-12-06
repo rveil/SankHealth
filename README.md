@@ -1,6 +1,6 @@
 # SankHealth
 
-Diagramme de Sankey interactif des flux financiers de la santé en France : qui finance la dépense, quels offreurs de soins la reçoivent, et ce qu'ils en font. CSBM, ONDAM et DCSi, 2021 à 2023.
+Diagramme de Sankey interactif des flux financiers de la santé en France : qui finance la dépense, quels offreurs de soins la reçoivent, et ce qu'ils en font. CSBM, ONDAM et DCSi, 2021 à 2025 (comptes de la santé de la DREES, édition 2026 ; ONDAM réalisé).
 
 Site : <https://rveil.github.io/SankHealth/> — prototype, chiffres en cours de fiabilisation.
 

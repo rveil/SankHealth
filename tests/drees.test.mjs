@@ -59,3 +59,16 @@ test('les financeurs de la DREES correspondent aux financeurs détaillés du dia
   const ids = [...consommation.financeurs_detail.map(f => f.id), ...consommation.financeurs.filter(f => f.id !== 'secu').map(f => f.id)];
   assert.deepEqual(Object.values(FINANCEURS_DREES).sort(), ids.sort());
 });
+
+test('statut affiché : financeurs et regroupements calés sur des postes publiés sont officiels, leur découpage estimé', async () => {
+  const { chargerTout } = await import('./aides.mjs');
+  const { modele } = await chargerTout();
+  for (const annee of ANNEES) {
+    const agrege = modele.buildGraph(annee, {});
+    for (const id of ['secu', 'amc', 'menages', 'agg_es_pub', 'agg_es_priv']) assert.equal(agrege.nodes[id].prov.statut, 'officiel', `${annee} ${id}`);
+    assert.equal(agrege.nodes.agg_med.prov.statut, 'calcule', `${annee} agg_med (somme de postes)`);
+    const detaille = modele.buildGraph(annee, { detailOff: true, detailFin: true });
+    for (const id of ['amo', 'etat']) assert.equal(detaille.nodes[id].prov.statut, 'officiel', `${annee} ${id}`);
+    for (const id of ['aphp', 'chu_chr', 'ch', 'autres_pub', 'espic']) assert.equal(detaille.nodes[id].prov.statut, 'estime', `${annee} ${id}`);
+  }
+});
