@@ -103,16 +103,16 @@ export class App extends Component {
   refRacine = el => { this.racine = el; };
 
   // Dimensions logiques du diagramme (unités du viewBox). La mise en page exige
-  // au moins 900 × 520 : sur un écran plus étroit, le diagramme est dessiné à
-  // 900 de large puis réduit pour tenir dans la largeur, sa hauteur logique
-  // suivant la proportion de l'écran. En mode présentation, la surface logique
-  // est réduite pour agrandir les textes.
+  // au moins 900 × 520 : sur un écran plus petit, le diagramme est dessiné à
+  // cette taille minimale puis réduit d'un même facteur dans les deux sens, aux
+  // proportions de l'écran. En mode présentation, la surface logique est
+  // réduite pour agrandir les textes.
   taille() {
     const f = this.state.presentation ? AGRANDISSEMENT : 1;
     const lw = this.state.Wc / f, lh = this.state.Hc / f;
-    const W = Math.max(900, Math.round(lw));
-    const s = lw > 0 && lw < 900 ? lw / 900 : 1;
-    return { W, H: Math.max(520, Math.round(lh / s)) };
+    if (!(lw > 0 && lh > 0)) return { W: 900, H: 520 };
+    const s = Math.min(1, lw / 900, lh / 520);
+    return { W: Math.max(900, Math.round(lw / s)), H: Math.max(520, Math.round(lh / s)) };
   }
 
   // Point de l'écran → coordonnées du viewBox, et facteur écran / viewBox.

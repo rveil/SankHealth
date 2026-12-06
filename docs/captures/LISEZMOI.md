@@ -14,3 +14,16 @@
 | `fiche-dentistes`, `fiche-non-reparti` | Écart de répartition signalé dans la fiche (après seulement). |
 | `fiche-audio` | Texte de la fiche audioprothésistes, provisoire (après seulement). |
 | `limites` | Panneau « Limites » (après seulement). |
+
+# Captures avant/après — lot 4 (usage en direct)
+
+Dossier `lot-4/`, produit par `node outils/captures.mjs docs/captures/lot-4/<avant|apres> 1 jpeg [racine]` : `avant/` sert une copie de travail de `main` avant le lot 4, `apres/` la version du lot. Ordinateur 1440 × 900 ; téléphone (iPhone 13, 390 × 844, portrait et paysage) ; tablette (768 × 1024 et 1024 × 768).
+
+| Capture | Ce qu'elle montre |
+|---|---|
+| `telephone`, `telephone-paysage` | Page entière : avant, en-tête écrasé et diagramme de 900 px qui déborde ; après, en-tête et indicateurs réorganisés, réglages repliés, diagramme réduit à la largeur de l'écran. |
+| `telephone-reglages` | Réglages dépliés (après seulement). |
+| `telephone-toucher`, `telephone-fiche` | Premier toucher sur « Établissements publics » : avant, la fiche s'ouvre aussitôt, dans une fenêtre réduite ; après, le premier toucher met le nœud en évidence, le second ouvre la fiche en plein écran. |
+| `tablette`, `tablette-paysage` | Page entière sur tablette. |
+| `csbm`, `csbm-detaille`, `editorial-detaille`, `ondam-fiche`, `limites` | Ordinateur : barre d'outils (tableau des flux, exports, zoom, présentation), légende de la vue, contrastes ajustés, limite « Usage » mise à jour. |
+| `tableau-flux`, `presentation`, `clavier-focus` | Tableau des flux, mode présentation, focus clavier sur un nœud (après seulement). |

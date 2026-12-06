@@ -28,13 +28,18 @@ src/
   modele.js             construction du graphe des flux
   mise-en-page.js       position des nœuds et tracé des flux
   format.js             mise en forme des nombres et des dates
-  interface/            composants : app, diagramme, fiche, limites, couleurs
+  fiches.js             texte et sources de la fiche d'un nœud
+  export-csv.js         export des données de la vue (CSV pour tableur français)
+  legende.js            légende de la vue affichée
+  interface/            composants : app, diagramme, fiche, limites, tableau des flux,
+                        fenêtre modale, export d'image, couleurs, contrastes
 vendor/                 Preact et htm, copiés de leurs paquets npm (voir vendor/LISEZMOI.md)
 outils/
   serveur.mjs           serveur local qui reproduit l'adresse GitHub Pages
   extraire-origine.mjs  extrait du prototype d'origine les scripts de référence des tests
   captures.mjs          captures d'écran de la version courante (Playwright)
-tests/                  tests node --test (§ 7) et fichiers de référence
+tests/                  tests node --test (§ 7), fichiers de référence, outils de test
+                        (tests/outils/axe : axe-core, injecté par le test d'accessibilité)
 docs/                   cadrage, architecture, captures avant/après
 ```
 
@@ -175,7 +180,15 @@ Ainsi, ce qui entre dans un nœud en sort. La fiche d'un offreur concerné et ce
 | `mise-en-page.js` | `computeGraph(graphe, dimensions, déplacements, familles)` : positions, épaisseurs, tracés. |
 | `interface/app.js` | Composant principal : état, réglages, filtres, interactions (molette, glisser, Échap). |
 | `interface/diagramme.js` | Rendu SVG du diagramme. |
-| `interface/fiche.js`, `limites.js` | Fenêtres de la fiche et du panneau « Limites ». |
+| `interface/fiche.js`, `limites.js`, `tableau.js` | Fenêtres de la fiche, du panneau « Limites » et du tableau des flux (alternative textuelle du diagramme). |
+| `interface/fenetre.js` | Fenêtre modale commune : focus piégé, rendu au déclencheur à la fermeture, plein écran sur téléphone. |
+| `interface/export-image.js` | Export de la vue en SVG (police embarquée, ligne de source) et en PNG (dessin du SVG sur un canevas), dans le navigateur. |
+| `interface/contraste.js` | Rapport de contraste WCAG ; ajustement des textes colorés et de l'encre des puces au niveau AA. |
+| `export-csv.js`, `legende.js` | Données de la vue en CSV ; légende des couleurs effectivement dessinées. Sans dépendance au navigateur, testés sous Node. |
+
+**Tailles d'écran.** La mise en page exige une surface d'au moins 900 × 520 unités. Sur un écran plus petit, le diagramme est dessiné à cette surface minimale, aux proportions de l'écran, puis réduit (`App.taille()`) ; le mode présentation réduit de même la surface pour agrandir les textes. Les déplacements et le zoom (molette, doigts) convertissent les coordonnées de l'écran en unités du diagramme (`App.versVue()`).
+
+**Gestes.** Souris et stylet : survol, clic, glisser. Doigt : un premier toucher vaut survol, un second ouvre la fiche ; glisser déplace le diagramme, deux doigts zooment. Clavier : chaque nœud est un bouton (Tab, Entrée ou Espace), le focus vaut survol ; un lien d'évitement mène au diagramme ; P bascule le mode présentation, Échap ferme la fenêtre ouverte puis quitte la présentation.
 
 Le modèle et la mise en page sont des portages du prototype d'origine ; leur résultat est identique à l'original au bit près (test de non-régression).
 
@@ -216,8 +229,11 @@ node --test
 | `donnees` | Forme des enregistrements, statut, source connue du registre, références croisées, textes à valider. |
 | `domaines` | Aucune adresse de domaine tiers dans les fichiers servis, hors liens de sources ; ressources relatives et présentes. |
 | `fumee` | Si Playwright est installé : chargement depuis un serveur local, aucune requête hors origine, aucune erreur en console, réglages et interactions de l'inventaire (§ 3). Sinon, le test est sauté. |
+| `exports` | Export CSV (format tableur français, cohérence avec les totaux pour chaque année, périmètre et niveau de détail), légende de la vue, calcul des contrastes. |
+| `usage-en-direct` | Si Playwright est installé : téléphone et tablette (aucun débordement horizontal, réglages, toucher d'un nœud, déplacement et zoom à deux doigts), parcours au clavier, tableau des flux, exports CSV, SVG et PNG, mode présentation, légende, mouvement réduit. |
+| `accessibilite` | Si Playwright est installé : règles WCAG 2.1 A et AA d'axe-core sur la page et les fenêtres, dans les deux styles et sur téléphone ; contrastes calculés des textes du diagramme et des puces actives. |
 
-Captures d'écran de la version courante (Playwright requis) : `node outils/captures.mjs <dossier>`. Les captures avant/après du lot 0 sont dans `docs/captures/`.
+Captures d'écran de la version courante (Playwright requis) : `node outils/captures.mjs <dossier> [échelle] [format] [racine]`, sur ordinateur, téléphone et tablette ; `racine` sert une autre copie du site (version antérieure). Les captures avant/après sont dans `docs/captures/`.
 
 ## 8. Choix techniques
 
