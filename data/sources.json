@@ -1,0 +1,156 @@
+{
+  "description": "Registre des sources. Chaque enregistrement chiffré des fichiers data/*.json renvoie à une entrée de ce registre par son identifiant. Champs : libelle (affiché dans les fiches), organisme, titre, edition, url, date_consultation (AAAA-MM-JJ, vide tant que la source n'a pas été consultée pour contrôle), note.",
+  "sources": {
+    "drees": {
+      "libelle": "DREES — Comptes de la santé 2023",
+      "organisme": "DREES",
+      "titre": "Comptes de la santé 2023",
+      "edition": null,
+      "url": "https://drees.solidarites-sante.gouv.fr/publications-communique-de-presse-documents-de-reference/panoramas-de-la-drees/250911_Panorama_CdSante",
+      "date_consultation": null,
+      "note": "L'adresse pointe vers un panorama dont l'édition n'est pas précisée : à vérifier (lot 1)."
+    },
+    "fin": {
+      "libelle": "DREES — Financement de la CSBM (fiche 18)",
+      "organisme": "DREES",
+      "titre": "Le financement de la consommation de soins et de biens médicaux (fiche 18 des Comptes de la santé)",
+      "edition": null,
+      "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2023-11/Fiche%2018%20-%20Le%20financement%20de%20la%20consommation%20de%20soins%20et%20de%20biens%20m%C3%A9dicaux.pdf",
+      "date_consultation": null
+    },
+    "cnam": {
+      "libelle": "CNAM — Rapports « Charges et produits »",
+      "organisme": "Cnam",
+      "titre": "Rapports « Charges et produits »",
+      "edition": null,
+      "url": "https://www.assurance-maladie.ameli.fr/etudes-et-donnees/par-theme/rapports-charges-produits-assurance-maladie/rapports-charges-et-produits",
+      "date_consultation": null,
+      "note": "Page de rubrique, pas un document précis."
+    },
+    "carmf": {
+      "libelle": "CARMF — Revenus des médecins libéraux",
+      "organisme": "CARMF",
+      "titre": "Revenus des médecins libéraux",
+      "edition": null,
+      "url": "https://www.carmf.fr/page.php?page=chiffrescles/statistiques/revenus.htm",
+      "date_consultation": null,
+      "note": "Page de rubrique, pas un document précis."
+    },
+    "carpimko": {
+      "libelle": "CARPIMKO — Revenus IDE/MK libéraux",
+      "organisme": "CARPIMKO",
+      "titre": "Revenus IDE/MK libéraux",
+      "edition": null,
+      "url": "https://www.carpimko.com",
+      "date_consultation": null,
+      "note": "Page d'accueil de l'organisme."
+    },
+    "ccsf": {
+      "libelle": "CARCDSF — Revenus dentistes & sages-femmes",
+      "organisme": "CARCDSF",
+      "titre": "Revenus dentistes & sages-femmes",
+      "edition": null,
+      "url": "https://www.carcdsf.fr",
+      "date_consultation": null,
+      "note": "Page d'accueil de l'organisme."
+    },
+    "urssaf": {
+      "libelle": "URSSAF / ACOSS — Cotisations sociales",
+      "organisme": "URSSAF / ACOSS",
+      "titre": "Cotisations sociales (observatoire économique)",
+      "edition": null,
+      "url": "https://www.urssaf.org/accueil/observatoire-economique.html",
+      "date_consultation": null,
+      "note": "Page de rubrique, pas un document précis."
+    },
+    "insee": {
+      "libelle": "INSEE — Comptes nationaux (salaires, branches)",
+      "organisme": "INSEE",
+      "titre": "Comptes nationaux (salaires, branches)",
+      "edition": null,
+      "url": "https://www.insee.fr/fr/statistiques/8242387",
+      "date_consultation": null
+    },
+    "fhf": {
+      "libelle": "FHF — Finances hospitalières publiques",
+      "organisme": "FHF",
+      "titre": "Finances hospitalières publiques",
+      "edition": null,
+      "url": "https://www.fhf.fr",
+      "date_consultation": null,
+      "note": "Page d'accueil de l'organisme."
+    },
+    "fhp": {
+      "libelle": "FHP — Hospitalisation privée",
+      "organisme": "FHP",
+      "titre": "Hospitalisation privée",
+      "edition": null,
+      "url": "https://www.fhp.fr",
+      "date_consultation": null,
+      "note": "Page d'accueil de l'organisme."
+    },
+    "atih": {
+      "libelle": "ATIH — Analyse financière des hôpitaux",
+      "organisme": "ATIH",
+      "titre": "Analyse financière des hôpitaux",
+      "edition": null,
+      "url": "https://www.atih.sante.fr",
+      "date_consultation": null,
+      "note": "Page d'accueil de l'organisme."
+    },
+    "leem": {
+      "libelle": "LEEM — Économie du médicament",
+      "organisme": "LEEM",
+      "titre": "Économie du médicament",
+      "edition": null,
+      "url": "https://www.leem.org/economie-et-financement",
+      "date_consultation": null,
+      "note": "Page de rubrique, pas un document précis."
+    },
+    "snitem": {
+      "libelle": "SNITEM — Dispositifs médicaux",
+      "organisme": "SNITEM",
+      "titre": "Dispositifs médicaux",
+      "edition": null,
+      "url": "https://www.snitem.fr",
+      "date_consultation": null,
+      "note": "Page d'accueil de l'organisme."
+    },
+    "douanes": {
+      "libelle": "Douanes — Commerce extérieur pharma/DM",
+      "organisme": "Douanes",
+      "titre": "Commerce extérieur pharma/DM (données ouvertes)",
+      "edition": null,
+      "url": "https://www.douane.gouv.fr/la-douane/opendata",
+      "date_consultation": null,
+      "note": "Page de rubrique, pas un document précis."
+    },
+    "ocde": {
+      "libelle": "OCDE — Health at a Glance",
+      "organisme": "OCDE",
+      "titre": "Health at a Glance",
+      "edition": null,
+      "url": "https://www.oecd.org/health/health-at-a-glance/",
+      "date_consultation": null,
+      "note": "Page de rubrique ; édition non précisée."
+    },
+    "lfss": {
+      "libelle": "Lois de financement de la sécurité sociale (ONDAM)",
+      "organisme": "Parlement",
+      "titre": "Lois de financement de la sécurité sociale : objectif national des dépenses d'assurance maladie et sous-objectifs",
+      "edition": null,
+      "url": null,
+      "date_consultation": null,
+      "note": "Source supposée d'après les mentions du prototype (« Objectif voté (LFSS) », « annexe 5 LFSS 2023 ») : édition et article à préciser (lot 1)."
+    },
+    "prototype": {
+      "libelle": "Paramétrage du prototype d'origine (hypothèse de l'auteur)",
+      "organisme": "SankHealth",
+      "titre": "Paramètres saisis à la main dans le prototype d'origine",
+      "edition": "index.html empaqueté, commit 3cdb023 (15 juin 2026)",
+      "url": null,
+      "date_consultation": null,
+      "note": "Désigne les valeurs reprises telles quelles du prototype, sans source documentée. Leur statut est « estime »."
+    }
+  }
+}

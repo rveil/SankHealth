@@ -1,0 +1,183 @@
+{
+  "description": "Textes éditoriaux : fiches des nœuds, note méthodologique, aide, pied de page et panneau « Limites ». Un texte marqué « a_valider » attend la validation de l'auteur.",
+  "fiches": {
+    "categories": {
+      "hop_pub": {
+        "texte": "Établissements publics de santé (CHU, CH, hôpitaux locaux, psychiatrie publique). Cœur du système hospitalier, financés à plus de 90 % par l'Assurance maladie via la tarification à l'activité et des dotations (MIG/MERRI). La masse salariale statutaire représente ≈ 60-68 % des charges ; les achats de médicaments et dispositifs passent largement par les centrales d'achat et les pharmacies à usage intérieur. Sous tension budgétaire récurrente, avec des plans de soutien à l'investissement (Ségur).",
+        "sources": ["drees", "atih", "fhf"]
+      },
+      "hop_priv": {
+        "texte": "Hospitalisation privée : cliniques commerciales (à but lucratif) et établissements privés non lucratifs (ESPIC, dont les centres de lutte contre le cancer). Les honoraires des médecins libéraux qui y exercent sont facturés en sus. Le modèle économique dégage un résultat pouvant être distribué (dividendes) pour le secteur lucratif, contrairement au public. Forte croissance de l'activité ces dernières années.",
+        "sources": ["drees", "fhp", "cnam"]
+      },
+      "ville": {
+        "texte": "Professionnels de santé libéraux exerçant en cabinet de ville (médecins, infirmiers, kinésithérapeutes, sages-femmes, dentistes…). Rémunérés à l'acte et par forfaits ; le revenu net se dégage après charges de cabinet, cotisations sociales (URSSAF) et cotisations retraite (caisses autonomes CARMF, CARPIMKO, CARCDSF). Le taux de prise en charge par l'Assurance maladie varie fortement selon la profession et le secteur conventionnel.",
+        "sources": ["cnam", "carmf", "drees"]
+      },
+      "labo": {
+        "texte": "Laboratoires de biologie médicale (analyses). Secteur très consolidé autour de grands groupes capitalistiques. Les réactifs et automates sont largement importés. Hors tests Covid (classés en prévention), l'activité courante est financée majoritairement par l'AMO, avec une régulation tarifaire pluriannuelle négociée avec la profession.",
+        "sources": ["drees", "cnam"]
+      },
+      "transport": {
+        "texte": "Transports sanitaires : ambulances, véhicules sanitaires légers (VSL) et taxis conventionnés. Financés à plus de 90 % par l'Assurance maladie. Poste en forte croissance, sensible au carburant et au parc de véhicules ; sujet récurrent de maîtrise des dépenses (covoiturage, plateformes de régulation).",
+        "sources": ["drees", "cnam"]
+      },
+      "medicament": {
+        "texte": "Pharmacies d'officine : distribution du médicament et des produits de santé en ville. La part qui rémunère réellement le réseau officinal (marge + honoraires de dispensation) ne représente qu'une fraction du flux ; l'essentiel correspond au coût des médicaments, reversé aux laboratoires via les grossistes-répartiteurs. Enjeu de souveraineté (principes actifs souvent importés) et de lutte contre les pénuries.",
+        "sources": ["drees", "leem"]
+      },
+      "optique": {
+        "texte": "Optique médicale (verres, montures, lentilles). Poste à très forte composante « produit » (souvent importé) et faible reste à l'Assurance maladie : financé majoritairement par les complémentaires et les ménages. La réforme « 100 % santé » a introduit un panier intégralement remboursé.",
+        "sources": ["drees", "snitem"]
+      },
+      "audio": {
+        "texte": "Audioprothésistes : professionnels de santé qui choisissent, adaptent et suivent les aides auditives prescrites par un médecin, en indépendant ou au sein d'enseignes. L'essentiel de la dépense correspond au prix des appareils, conçus par quelques fabricants internationaux et largement importés. Depuis 2021, la réforme « 100 % santé » permet de s'équiper sans reste à charge avec un panier d'appareils : l'équipement a fortement progressé et la part financée par l'Assurance maladie et les complémentaires s'est accrue.",
+        "sources": ["drees", "snitem"],
+        "a_valider": true
+      },
+      "dm": {
+        "texte": "Distribution des dispositifs médicaux (audioprothèses, orthopédie, matériel à domicile, pansements…). Marché très internationalisé et innovant. Financement partagé AMO / complémentaires / ménages selon le produit ; l'audioprothèse est concernée par le « 100 % santé ».",
+        "sources": ["drees", "snitem"]
+      },
+      "interm": {
+        "texte": "Maillon logistique entre les fabricants/laboratoires et les acheteurs (officines, hôpitaux). Capte une marge de distribution et reverse l'essentiel du flux aux producteurs — dont une part importante d'importations. Soumis à des obligations de service public (continuité d'approvisionnement).",
+        "sources": ["leem", "snitem"]
+      },
+      "ij": {
+        "texte": "Indemnités journalières versées par l'Assurance maladie pour compenser la perte de revenu lors des arrêts (maladie, maternité/paternité, accidents du travail et maladies professionnelles). Pur revenu de remplacement, sans production de soin : compté dans le sous-objectif « soins de ville » de l'ONDAM et dans la DCSi, mais hors CSBM. Poste très dynamique, suivi de près dans les débats sur la maîtrise des dépenses.",
+        "sources": ["drees", "cnam"]
+      },
+      "esms": {
+        "texte": "Secteur médico-social : EHPAD et établissements/services pour personnes âgées et en situation de handicap. Financement partagé entre l'Assurance maladie (soins), la CNSA, les départements (dépendance) et les ménages (hébergement). Compté dans l'ONDAM (contribution de l'AM) et la DCSi au titre des soins de longue durée, mais hors CSBM. Enjeu majeur du vieillissement démographique.",
+        "sources": ["drees"]
+      },
+      "gestion": {
+        "texte": "Coûts de gestion du système (administration des régimes obligatoires et des organismes complémentaires) et prévention institutionnelle. Postes structurels de la DCSi situés hors CSBM, qui mesurent le « coût de fonctionnement » du système de santé au-delà des seuls soins.",
+        "sources": ["drees"]
+      }
+    },
+    "noeuds": {
+      "fir": {
+        "texte": "Fonds d'intervention régional : enveloppe gérée par les ARS (≈ 4 Md€) — permanence des soins, prévention, coordination, investissement. Sous-objectif ONDAM à part entière.",
+        "sources": ["drees"]
+      },
+      "autres_ondam": {
+        "texte": "Sous-objectif « Autres prises en charge » de l'ONDAM : dotations à des opérateurs (Santé publique France, ANSM, HAS, ATIH, ANAP…), soins des Français à l'étranger, fonds divers.",
+        "sources": ["drees"]
+      },
+      "grossistes": {
+        "texte": "Grossistes-répartiteurs : assurent la distribution du médicament vers les officines (obligations de service public). Reversent l’essentiel du flux aux laboratoires (produits finis et matières premières, largement importés).",
+        "sources": ["leem", "douanes"]
+      },
+      "centrales": {
+        "texte": "Centrales d'achat et groupements hospitaliers (UniHA, RESAH, UGAP) : mutualisent les achats des établissements (médicaments hospitaliers, dispositifs, consommables, équipements). Optimisent les coûts mais concentrent une forte part importée.",
+        "sources": ["atih", "snitem", "leem"]
+      },
+      "ecart_non_reparti": {
+        "texte": "Recettes que le profil d'emploi d'un offreur ne répartit vers aucune destination, parce que ce profil totalise moins de 100 %. L'écart est affiché tel quel, sans être absorbé ni corrigé, en attendant la révision des profils d'emploi.",
+        "sources": ["prototype"]
+      },
+      "ecart_excedent": {
+        "texte": "Emplois attribués à un offreur au-delà de ses recettes, parce que son profil d'emploi totalise plus de 100 %. Pour que les flux restent lisibles, l'excédent est représenté comme une ressource fictive, non financée ; il n'est ni absorbé ni corrigé, en attendant la révision des profils d'emploi.",
+        "sources": ["prototype"]
+      }
+    },
+    "familles": {
+      "salaires": {
+        "texte": "Salaires nets versés aux personnels salariés du secteur. Reste dans l’économie française (revenus de personnes physiques).",
+        "sources": ["drees", "insee", "fhf"]
+      },
+      "revenus": {
+        "texte": "Revenus nets d’activité des professionnels libéraux, après charges et cotisations. Restent en France. Sources de référence : caisses autonomes (CARMF, CARPIMKO, CARCDSF).",
+        "sources": ["carmf", "carpimko", "ccsf"]
+      },
+      "charges": {
+        "texte": "Charges externes : biens et services achetés à d’autres secteurs (immobilier, énergie, maintenance, services administratifs).",
+        "sources": ["atih", "fhf", "insee"]
+      },
+      "biens": {
+        "texte": "Biens médicaux et intrants. Part importante quittant le territoire (importations), variable selon le produit.",
+        "sources": ["leem", "snitem", "douanes"]
+      },
+      "prelevements": {
+        "texte": "Cotisations sociales et impôts assis sur l’activité (URSSAF, caisses, taxe sur les salaires des hôpitaux). Flux qui retourne en partie au financement du système.",
+        "sources": ["urssaf", "drees"]
+      },
+      "autres": {
+        "texte": "Dividendes, résultats mis en réserve, écarts d’arrondis et postes résiduels.",
+        "sources": ["cnam", "fhp"]
+      }
+    },
+    "financeurs": {
+      "amo": {
+        "texte": "Assurance maladie obligatoire (CNAM et autres régimes). Cœur du financement : ≈ 77 % de la CSBM. Pilotée par l’ONDAM voté en LFSS.",
+        "sources": ["drees", "fin"]
+      },
+      "etat": {
+        "texte": "État et solidarité : AME, Complémentaire santé solidaire (C2S), dotations hospitalières (MIG), prévention. Part directe faible sur la CSBM, rôle majeur hors CSBM.",
+        "sources": ["drees", "fin"]
+      },
+      "coll": {
+        "texte": "Collectivités locales (communes, départements, régions) : PMI, centres de santé, prévention de proximité. Contribution marginale à la CSBM.",
+        "sources": ["drees"]
+      },
+      "secu": {
+        "texte": "Régimes obligatoires d’assurance maladie + État. Premier financeur : ≈ 80 % de la CSBM (≈ 199 Md€). Piloté par l’ONDAM.",
+        "sources": ["drees", "fin"]
+      },
+      "amc": {
+        "texte": "Mutuelles, institutions de prévoyance et assureurs. ≈ 12 % de la CSBM. Poids fort sur dentaire, optique, audio (100 % santé).",
+        "sources": ["fin"]
+      },
+      "menages": {
+        "texte": "Reste à charge après remboursements. ≈ 7,5 % de la CSBM, parmi les plus bas de l’OCDE.",
+        "sources": ["fin", "ocde"]
+      }
+    }
+  },
+  "note_methodologique": "Agrégats (CSBM, financement) : DREES, Comptes de la santé 2023. Acteurs, intermédiaires et destinations reprennent un découpage de travail : montants estimés à raffiner (CARMF/CARPIMKO/CARCDSF pour les revenus libéraux, ATIH/FHF pour les charges hospitalières, LEEM/SNITEM/Douanes pour les biens et imports, URSSAF pour les prélèvements). Nœuds hachurés = estimation.",
+  "aide_diagramme": "Molette : zoom · glisser le fond : déplacer · glisser un nœud : réordonner · survol : montants des connecteurs",
+  "pied_de_page": {
+    "signature": "Raphaël Veil",
+    "prototype": "Prototype : chiffres en cours de fiabilisation"
+  },
+  "limites": {
+    "titre": "Limites de cette version",
+    "introduction": "Ce diagramme est un prototype : il donne des ordres de grandeur, et ses chiffres sont en cours de fiabilisation. Chaque fiche indique si le montant affiché est officiel, calculé ou estimé, et s'il a été contrôlé sur sa source. Les principales limites connues sont les suivantes.",
+    "points": [
+      {
+        "titre": "Peu de chiffres officiels",
+        "texte": "Par année, seuls la CSBM, la DCSi, l'ONDAM et les parts de financement de la CSBM sont repris de publications. Tout le reste (montant de chaque offreur, clés de financement, répartition des recettes des offreurs, parts importées, postes hors CSBM) est paramétré à la main, sans référence précise. Aucun chiffre n'a encore été contrôlé sur sa source."
+      },
+      {
+        "titre": "Années peu différenciées",
+        "texte": "2021 et 2022 reprennent la structure de 2023 à un facteur d'échelle près ; certaines valeurs semblent issues d'éditions antérieures, non révisées."
+      },
+      {
+        "titre": "Financement",
+        "texte": "La répartition entre financeurs produite par le diagramme ne reprend pas les parts officielles du bandeau : en 2023, 8,3 % pour les ménages contre 7,5 % publiés, 11,7 % pour les complémentaires contre 12,4 %."
+      },
+      {
+        "titre": "Écarts de répartition",
+        "texte": "Sept profils d'emploi ne totalisent pas 100 % (de 89 % à 102 %). Les écarts sont affichés tels quels dans les nœuds « Non réparti » et « Excédent de répartition », sans être corrigés."
+      },
+      {
+        "titre": "Filtres",
+        "texte": "Le filtre financeur attribue chaque flux en aval au financeur majoritaire de l'offreur. Le filtre profession ne couvre que l'exercice libéral, et sa portée change selon le niveau de détail."
+      },
+      {
+        "titre": "ONDAM et DCSi",
+        "texte": "Les totaux sont repris des publications, mais leur décomposition reste à vérifier : sous-objectifs de l'ONDAM, composition de la DCSi (indemnités journalières, soins de longue durée), valeur de l'ONDAM 2021."
+      },
+      {
+        "titre": "Sources",
+        "texte": "La plupart des liens renvoient à la page d'accueil d'un organisme, et non au document ou au tableau utilisé."
+      },
+      {
+        "titre": "Usage",
+        "texte": "La page est conçue pour un écran d'ordinateur ; elle n'est pas encore adaptée à la tablette, au téléphone ni à la navigation au clavier."
+      }
+    ],
+    "a_valider": true
+  }
+}

@@ -1,0 +1,171 @@
+// Validité des données : forme des enregistrements chiffrés, statut, source
+// connue du registre, intégrité des références entre fichiers.
+
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { chargerTout } from './aides.mjs';
+import { FICHIERS, listerEnregistrements } from '../src/donnees.js';
+import { STATUTS } from '../src/statut.js';
+
+const { donnees } = await chargerTout();
+const { sources: S, agregats: A, consommation: C, emploi: E, nomenclature: N, textes: T, site } = donnees;
+const REGISTRE = S.sources;
+const DATE = /^\d{4}-\d{2}-\d{2}$/;
+
+// Nombres admis hors enregistrement : rangs d'affichage et années.
+const NOMBRES_LIBRES = new Set(['ordre', 'annee', 'annee_par_defaut', 'colonne']);
+
+const enregistrements = FICHIERS.flatMap(f => listerEnregistrements(donnees[f], f));
+
+test('les fichiers de données sont tous présents et décrits', () => {
+  for (const f of FICHIERS) {
+    assert.equal(typeof donnees[f], 'object', f);
+    assert.equal(typeof donnees[f].description, 'string', `${f}.description`);
+  }
+});
+
+test('chaque enregistrement chiffré porte valeur, unité, année, statut, source, référence et date de contrôle', () => {
+  assert.ok(enregistrements.length > 80, `${enregistrements.length} enregistrements`);
+  for (const { chemin, enr } of enregistrements) {
+    const valeurs = 'valeur' in enr ? [enr.valeur] : 'valeurs' in enr ? Object.values(enr.valeurs) : null;
+    const estProfil = Array.isArray(enr.composantes);
+    assert.ok(valeurs || estProfil, `${chemin} : ni valeur, ni valeurs, ni composantes`);
+    if (valeurs) for (const v of valeurs) assert.ok(typeof v === 'number' && Number.isFinite(v), `${chemin} : valeur non numérique`);
+    assert.ok(typeof enr.unite === 'string' && enr.unite, `${chemin} : unité`);
+    assert.ok(Number.isInteger(enr.annee), `${chemin} : année`);
+    assert.ok(STATUTS.includes(enr.statut), `${chemin} : statut « ${enr.statut} »`);
+    assert.ok(enr.source in REGISTRE, `${chemin} : source « ${enr.source} » absente du registre`);
+    assert.equal(typeof enr.reference, 'string', `${chemin} : référence`);
+    assert.ok('date_controle' in enr, `${chemin} : date de contrôle`);
+    assert.ok(enr.date_controle === null || DATE.test(enr.date_controle), `${chemin} : date de contrôle mal formée`);
+    if ('fourchette' in enr) {
+      const f = enr.fourchette;
+      assert.ok(Array.isArray(f) && f.length === 2 && f.every(Number.isFinite) && f[0] <= f[1], `${chemin} : fourchette [bas, haut]`);
+    }
+  }
+});
+
+test('un chiffre estimé documente sa méthode ou porte une note', () => {
+  for (const { chemin, enr } of enregistrements) {
+    if (enr.statut !== 'estime') continue;
+    assert.ok((enr.methode || enr.note || '').length > 10, `${chemin} : méthode manquante`);
+  }
+});
+
+test('un chiffre officiel renvoie à une source autre que le prototype', () => {
+  for (const { chemin, enr } of enregistrements) {
+    if (enr.statut === 'officiel') assert.notEqual(enr.source, 'prototype', chemin);
+  }
+});
+
+test('aucun chiffre n’est marqué contrôlé à ce stade (lot 0 : valeurs reprises telles quelles)', () => {
+  for (const { chemin, enr } of enregistrements) assert.equal(enr.date_controle, null, chemin);
+});
+
+test('tout nombre figure dans un enregistrement, hors rangs d’affichage et années', () => {
+  for (const f of FICHIERS) {
+    (function parcourir(v, chemin, dansEnr) {
+      if (typeof v === 'number') {
+        const cle = chemin.split('.').pop();
+        assert.ok(dansEnr || NOMBRES_LIBRES.has(cle), `${chemin} : nombre hors enregistrement`);
+        return;
+      }
+      if (!v || typeof v !== 'object') return;
+      const enr = dansEnr || (!Array.isArray(v) && 'statut' in v);
+      for (const [k, x] of Object.entries(v)) parcourir(x, `${chemin}.${k}`, enr);
+    })(donnees[f], f, false);
+  }
+});
+
+test('registre des sources : libellé, organisme, adresse sûre', () => {
+  for (const [id, s] of Object.entries(REGISTRE)) {
+    assert.ok(s.libelle && s.organisme, id);
+    assert.ok(s.url === null || /^https:\/\/[^\s]+$/.test(s.url), `${id} : adresse ${s.url}`);
+    assert.ok(s.date_consultation === null || DATE.test(s.date_consultation), `${id} : date de consultation`);
+  }
+  // toute source citée existe
+  const citees = new Set(enregistrements.map(e => e.enr.source));
+  for (const groupe of Object.values(T.fiches)) for (const fiche of Object.values(groupe)) for (const s of fiche.sources || []) citees.add(s);
+  for (const s of citees) assert.ok(s in REGISTRE, `source citée inconnue : ${s}`);
+});
+
+test('agrégats : chaque année porte CSBM, DCSi, ONDAM et financement', () => {
+  assert.ok(String(A.annee_par_defaut) in A.annees);
+  for (const [annee, a] of Object.entries(A.annees)) {
+    for (const cle of ['csbm', 'dcsi', 'ondam', 'financement_csbm']) {
+      assert.ok(a[cle], `${annee}.${cle}`);
+      assert.equal(String(a[cle].annee), annee, `${annee}.${cle}.annee`);
+    }
+    assert.deepEqual(Object.keys(a.financement_csbm.valeurs), C.financeurs.map(f => f.id));
+  }
+});
+
+test('intégrité des références entre fichiers', () => {
+  const ids = liste => new Set(liste.map(x => x.id));
+  const categories = ids(N.categories), familles = ids(N.familles), destinations = ids(E.destinations);
+  const offreurs = ids(C.offreurs), interm = ids(E.intermediaires), hors = ids(C.postes_hors_csbm);
+  const regroupementsOff = ids(C.regroupements_offreurs), regroupementsDest = ids(E.regroupements_destinations);
+  const perimetres = ids(N.perimetres), postesOndam = ids(C.ondam.postes);
+
+  // identifiants uniques
+  for (const [nom, liste] of Object.entries({ offreurs: C.offreurs, intermediaires: E.intermediaires, destinations: E.destinations, postes_hors_csbm: C.postes_hors_csbm })) {
+    assert.equal(ids(liste).size, liste.length, `doublon dans ${nom}`);
+  }
+  assert.deepEqual([...perimetres].sort(), ['csbm', 'dcsi', 'ondam']);
+
+  for (const o of C.offreurs) {
+    assert.ok(categories.has(o.categorie), `${o.id}.categorie`);
+    assert.ok(regroupementsOff.has(o.regroupement), `${o.id}.regroupement`);
+    assert.deepEqual(Object.keys(o.cle_financement.valeurs), ['secu', 'amc', 'menages'], `${o.id}.cle_financement`);
+  }
+  for (const p of C.postes_hors_csbm) {
+    assert.ok(categories.has(p.categorie), `${p.id}.categorie`);
+    for (const per of p.perimetres) assert.ok(perimetres.has(per), `${p.id}.perimetres`);
+  }
+  for (const r of C.regroupements_offreurs) assert.ok(categories.has(r.categorie), r.id);
+  for (const i of E.intermediaires) assert.ok(categories.has(i.categorie), i.id);
+  for (const d of E.destinations) assert.ok(familles.has(d.famille), `${d.id}.famille`);
+  for (const d of E.regroupements_destinations) assert.ok(familles.has(d.famille), `${d.id}.famille`);
+  for (const id of Object.keys(E.parts_importees.valeurs)) assert.ok(destinations.has(id) || regroupementsDest.has(id), `parts_importees.${id}`);
+  for (const [nom, bloc] of Object.entries(E.blocs)) for (const id of Object.keys(bloc.valeurs)) assert.ok(destinations.has(id), `blocs.${nom}.${id}`);
+
+  // profils : chaque offreur et intermédiaire en a exactement un ; cibles connues
+  const couverts = E.profils.flatMap(p => p.applique_a);
+  assert.equal(new Set(couverts).size, couverts.length, 'offreur couvert par deux profils');
+  assert.deepEqual([...couverts].sort(), [...offreurs, ...interm].sort());
+  for (const p of E.profils) for (const c of p.composantes) {
+    if (c.bloc) assert.ok(c.bloc in E.blocs, `${p.id} : bloc ${c.bloc}`);
+    else for (const id of Object.keys(c.parts)) assert.ok(destinations.has(id) || interm.has(id), `${p.id} : cible ${id}`);
+  }
+
+  // ONDAM
+  for (const p of C.ondam.postes) {
+    assert.ok(categories.has(p.categorie), `ondam.${p.id}.categorie`);
+    if (p.assiette === 'regroupement') assert.ok(regroupementsOff.has(p.id), `ondam.${p.id}`);
+    else if (p.assiette === 'poste_hors_csbm') assert.ok(hors.has(p.id), `ondam.${p.id}`);
+    else assert.equal(p.assiette, 'sous_objectif', `ondam.${p.id}.assiette`);
+  }
+  const rattaches = C.ondam.sous_objectifs.flatMap(s => s.postes);
+  assert.deepEqual([...rattaches].sort(), [...postesOndam].sort(), 'chaque poste ONDAM dans un seul sous-objectif');
+
+  // professions, textes
+  for (const p of N.professions) for (const id of p.offreurs) assert.ok(offreurs.has(id), `profession ${p.id} : ${id}`);
+  for (const id of Object.keys(T.fiches.categories)) assert.ok(categories.has(id), `textes.fiches.categories.${id}`);
+  for (const id of Object.keys(T.fiches.familles)) assert.ok(familles.has(id), `textes.fiches.familles.${id}`);
+  for (const id of Object.keys(T.fiches.financeurs)) assert.ok([...C.financeurs, ...C.financeurs_detail].some(f => f.id === id), `textes.fiches.financeurs.${id}`);
+  for (const e of N.noeuds_ecart) assert.ok(T.fiches.noeuds[e.id], `fiche du nœud ${e.id}`);
+});
+
+test('textes à valider : fiche audioprothésistes, limites ; signature du pied de page', () => {
+  const audio = T.fiches.categories.audio;
+  assert.ok(audio && /audioproth/i.test(audio.texte), 'texte de la fiche audioprothésistes');
+  assert.equal(audio.a_valider, true);
+  assert.match(T.pied_de_page.signature, /Raphaël Veil/);
+  assert.equal(T.limites.a_valider, true);
+  assert.ok(T.limites.points.length >= 5);
+});
+
+test('site : version et date de mise à jour', () => {
+  assert.match(site.version, /^\d+\.\d+\.\d+$/);
+  assert.match(site.mise_a_jour, DATE);
+});

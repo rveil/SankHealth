@@ -1,0 +1,133 @@
+// Diagramme de Sankey (SVG). Portage du rendu du prototype d'origine, avec :
+//   - hachures sur tous les nœuds dont le montant est estimé ;
+//   - nœuds d'écart de répartition (gris hachuré, libellé en italique, montant
+//     toujours affiché).
+
+import { html } from './html.js';
+import { computeGraph, linkPath, bracePath } from '../mise-en-page.js';
+import { tableDesCouleurs } from './couleurs.js';
+import { fmt, tronquer } from '../format.js';
+
+const POLICE = "'Public Sans',sans-serif";
+
+export function rendreDiagramme(app) {
+  const { modele } = app.props;
+  const S = app.state, P = app.palette();
+  const isOndam = S.perimetre === 'ondam';
+  const ondamMode = S.perimetre !== 'csbm';
+  const dims = { w: S.W, h: S.H, padL: 118, padR: 322, padY: 26, nodeW: 13, gap: 5, groupGap: isOndam ? 44 : 16 };
+  const det = S.perimetre === 'csbm' ? S.detail : { fin: false, off: false, dest: false };
+  const opts = { detailFin: det.fin, detailOff: det.off, detailDest: det.dest, perimetre: S.perimetre };
+  const g = computeGraph(modele.buildGraph(S.year, opts), dims, S.yOver, modele.GROUPS);
+  app.graph = g;
+  app.couleurs = tableDesCouleurs(g, modele);
+  app.scope = app.computeScope(g);
+  const { z, px, py } = S;
+  const hov = S.hoverNode;
+
+  // ----- flux -----
+  const liens = g.links
+    .filter(l => !ondamMode || l.kind === 'fin')
+    .sort((a, b) => app.linkOpacity(a) - app.linkOpacity(b))
+    .map(l => html`<path key=${l.a + '>' + l.b} d=${linkPath(l)} fill="none" stroke=${app.linkColor(l)}
+      stroke-width=${l.width} stroke-opacity=${app.linkOpacity(l)} stroke-linecap="butt" style="transition: stroke-opacity .2s" />`);
+
+  // ----- nœuds et libellés -----
+  const noeuds = [], libelles = [];
+  Object.values(g.nodes).forEach(n => {
+    if (ondamMode && n.col >= 2) return;
+    const dimv = app.nodeDim(n), fill = app.nodeColor(n), ecart = n.kind === 'ecart';
+    const estime = ecart || (n.prov && n.prov.statut === 'estime');
+    noeuds.push(html`<g key=${'n' + n.id} style="cursor: pointer; transition: opacity .2s" opacity=${dimv} data-noeud=${n.id}
+        onMouseEnter=${() => app.setState({ hoverNode: n.id })} onMouseLeave=${() => app.setState({ hoverNode: null })}
+        onPointerDown=${app.onNodeDown(n.id)} onClick=${app.onNodeClick(n.id)}>
+      <rect x=${n.x} y=${n.y} width=${n.w} height=${n.h} rx="2" fill=${fill} stroke=${P.halo} stroke-width="0.7" />
+      ${estime ? html`<rect x=${n.x} y=${n.y} width=${n.w} height=${n.h} rx="2" fill="url(#hf-hatch)" opacity="0.5" pointer-events="none" />` : null}
+    </g>`);
+    const lc = { 'font-family': POLICE, 'paint-order': 'stroke', stroke: P.halo, 'stroke-width': 3, 'stroke-linejoin': 'round', 'pointer-events': 'none', style: 'transition: opacity .2s', opacity: dimv };
+    const cy = n.y + n.h / 2, big = n.h > 9 && !ecart;
+    const txt = n.kind === 'dest' ? tronquer(n.label, 30) : n.label;
+    // nœud d'écart : libellé et montant sur une seule ligne, pour rester dans
+    // l'emprise du nœud (souvent placé en bas de colonne)
+    const valeurEcart = ecart ? html`<tspan font-style="normal" font-size="10.5">${' · ' + fmt(n.value)}</tspan>` : null;
+    libelles.push(html`<text key=${'l' + n.id} x=${n.x + n.w + 6} y=${big ? cy - 1 : cy + 3} text-anchor="start"
+      font-size=${n.col === 0 && !ecart ? 12.5 : 11.5} font-weight=${n.col === 0 && !ecart ? 700 : 600}
+      font-style=${ecart ? 'italic' : null} fill=${ecart ? P.muted : P.ink} ...${lc}>${txt}${valeurEcart}</text>`);
+    // montant du nœud : toujours si sa colonne est agrégée, au survol seulement si elle est détaillée
+    const colDetailed = (n.kind === 'financeur' && S.detail.fin) || (n.kind === 'acteur' && S.detail.off) || (n.kind === 'dest' && S.detail.dest);
+    const showVal = isOndam || ecart ? false : (!colDetailed || hov === n.id);
+    if (showVal && (big || hov === n.id)) {
+      libelles.push(html`<text key=${'v' + n.id} x=${n.x + n.w + 6} y=${cy + 11} text-anchor="start" font-size="10.5" font-weight="600" fill=${P.muted} ...${lc}>${fmt(n.value)}</text>`);
+    }
+  });
+
+  // ----- accolades : familles de destinations, ou sous-objectifs en vue ONDAM -----
+  const accolades = [];
+  if (isOndam) {
+    const col1 = Object.values(g.nodes).filter(n => n.col === 1);
+    const xB = col1.length ? (Math.max(...col1.map(n => n.x)) + 150) : (dims.w / 2);
+    modele.SO.forEach(so => {
+      const arr = col1.filter(n => n.so === so.id).sort((a, b) => a.y - b.y);
+      if (!arr.length) return;
+      const y0 = Math.min(...arr.map(n => n.y)), y1 = Math.max(...arr.map(n => n.y + n.h));
+      const total = arr.reduce((s, n) => s + n.value, 0);
+      const col = app.nodeColor(arr[0]);
+      const ym = (y0 + y1) / 2;
+      accolades.push(html`<path key=${'ob' + so.id} d=${bracePath(xB, y0 + 1, y1 - 1, 11)} fill="none" stroke=${col} stroke-width="1.8" opacity="0.85" />`);
+      accolades.push(html`<text key=${'obt' + so.id} x=${xB + 20} y=${ym - 2} text-anchor="start" font-size="14" font-weight="700" fill=${col} font-family=${POLICE}>${so.libelle}</text>`);
+      accolades.push(html`<text key=${'obv' + so.id} x=${xB + 20} y=${ym + 14} text-anchor="start" font-size="12" font-weight="600" fill=${P.muted} font-family=${POLICE}>${'≈ ' + fmt(total)}</text>`);
+    });
+  } else {
+    const xB = dims.w - 148;
+    g.groups.forEach(gr => {
+      if (gr.count < 2) return;
+      const ym = (gr.y0 + gr.y1) / 2;
+      accolades.push(html`<path key=${'br' + gr.group} d=${bracePath(xB, gr.y0 + 1, gr.y1 - 1, 9)} fill="none" stroke=${gr.color} stroke-width="1.6" opacity="0.8" />`);
+      accolades.push(html`<text key=${'brt' + gr.group} x=${xB + 16} y=${ym - 3} text-anchor="start" font-size="12.5" font-weight="700" fill=${gr.color} font-family=${POLICE}>${gr.label}</text>`);
+      accolades.push(html`<text key=${'brv' + gr.group} x=${xB + 16} y=${ym + 11} text-anchor="start" font-size="10.5" font-weight="600" fill=${P.muted} font-family=${POLICE}>${fmt(gr.total)}</text>`);
+    });
+  }
+
+  // ----- titres de colonnes -----
+  const col1Cap = S.perimetre === 'csbm' ? 'OFFREURS DE SOINS' : 'POSTES DE DÉPENSES';
+  const capT = ondamMode ? ['FINANCEURS', col1Cap, '', ''] : ['FINANCEURS', col1Cap, 'INTERMÉDIAIRES', 'DESTINATIONS'];
+  const capCols = ondamMode ? [0, 1] : [0, 1, 2, 3];
+  const cap = (key, x, anchor, texte) => html`<text key=${key} x=${x} y="13" text-anchor=${anchor} font-size="10.5" font-weight="700" letter-spacing="0.1em" fill=${P.muted} font-family=${POLICE}>${texte}</text>`;
+  const titres = capCols.map(c => cap('cap' + c, g.colX(c) + dims.nodeW / 2, c === 3 ? 'end' : 'start', capT[c]));
+  if (isOndam) titres.push(cap('capO', g.colX(1) + 170, 'start', 'SOUS-OBJECTIFS ONDAM'));
+
+  // ----- montants des flux : au survol d'un nœud, ou pour la profession choisie -----
+  const montants = [];
+  let aMontrer = null;
+  if (!isOndam) {
+    if (hov) aMontrer = g.links.filter(l => (l.a === hov || l.b === hov) && (!ondamMode || l.kind === 'fin'));
+    else if (app.scope) aMontrer = g.links.filter(l => app.scope.links.has(l.a + '>' + l.b) && (!ondamMode || l.kind === 'fin'));
+  }
+  if (aMontrer) {
+    aMontrer.forEach(l => {
+      if (l.width < 2 && !hov) return; // évite de surcharger en mode profession
+      const mx = (l.sx + l.tx) / 2, my = (l.sy + l.ty) / 2;
+      montants.push(html`<text key=${'c' + l.a + l.b} x=${mx} y=${my + 3} text-anchor="middle" font-size="10.5" font-weight="700" fill=${P.ink}
+        paint-order="stroke" stroke=${P.halo} stroke-width="3" stroke-linejoin="round" pointer-events="none">${fmt(l.value)}</text>`);
+    });
+  }
+
+  return html`<svg width="100%" height="100%" viewBox=${`0 0 ${dims.w} ${dims.h}`} role="img"
+      aria-label=${`Diagramme des flux financiers, ${S.perimetre.toUpperCase()} ${S.year}`}
+      style=${{ display: 'block', cursor: app.action && app.action.t === 'pan' ? 'grabbing' : 'grab' }}>
+    <defs>
+      <pattern id="hf-hatch" width="5" height="5" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+        <line x1="0" y1="0" x2="0" y2="5" stroke=${P.halo} stroke-width="1.4" />
+      </pattern>
+    </defs>
+    <rect x="0" y="0" width=${dims.w} height=${dims.h} fill=${P.bg} onPointerDown=${app.onBgDown} onClick=${() => app.setState({ hoverNode: null })} />
+    <g transform=${`translate(${px},${py}) scale(${z})`}>
+      <g opacity="0.96">${liens}</g>
+      <g>${noeuds}</g>
+      <g>${accolades}</g>
+      <g>${libelles}</g>
+      <g>${montants}</g>
+      ${titres}
+    </g>
+  </svg>`;
+}

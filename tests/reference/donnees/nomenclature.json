@@ -1,0 +1,67 @@
+{
+  "description": "Nomenclatures : catégories d'offreurs et de postes, familles de destinations, périmètres, professions du filtre. Les couleurs servent à l'affichage.",
+  "categories": [
+    {"id": "hop_pub", "libelle": "Hôpitaux publics", "couleur": "#15807c", "ordre": 0},
+    {"id": "hop_priv", "libelle": "Hôpitaux privés", "couleur": "#2f9d96", "ordre": 1},
+    {"id": "ville", "libelle": "Soins de ville (libéral)", "couleur": "#7d5aa0", "ordre": 2},
+    {"id": "labo", "libelle": "Laboratoires de biologie", "couleur": "#8763a8", "ordre": 3},
+    {"id": "transport", "libelle": "Transports sanitaires", "couleur": "#9a78bb", "ordre": 4},
+    {"id": "medicament", "libelle": "Médicaments (officine)", "couleur": "#d98a3c", "ordre": 5},
+    {"id": "optique", "libelle": "Optique médicale", "couleur": "#e0a657", "ordre": 6},
+    {"id": "audio", "libelle": "Audioprothèses", "couleur": "#e8924a", "ordre": 7},
+    {"id": "dm", "libelle": "Dispositifs médicaux", "couleur": "#c77633", "ordre": 8},
+    {"id": "interm", "libelle": "Intermédiaires", "couleur": "#2f9d96", "ordre": 9},
+    {"id": "esms", "libelle": "Médico-social / SLD", "couleur": "#c97a9a", "ordre": 10},
+    {"id": "ij", "libelle": "Indemnités journalières", "couleur": "#6db3d9", "ordre": 11},
+    {"id": "gestion", "libelle": "Prévention & gestion", "couleur": "#c0533f", "ordre": 12},
+    {"id": "fir", "libelle": "FIR", "couleur": "#2f8f86"},
+    {"id": "autres_o", "libelle": "Autres prises en charge", "couleur": "#9aa0a6"}
+  ],
+  "familles": [
+    {"id": "salaires", "libelle": "Salaires", "couleur": "#2b6e9e", "ordre": 0},
+    {"id": "revenus", "libelle": "Revenus libéraux", "couleur": "#3a9b5c", "ordre": 1},
+    {"id": "charges", "libelle": "Charges externes", "couleur": "#c44a3f", "ordre": 2},
+    {"id": "biens", "libelle": "Biens & imports", "couleur": "#d98a3c", "ordre": 3},
+    {"id": "prelevements", "libelle": "Prélèvements", "couleur": "#6b7480", "ordre": 4},
+    {"id": "autres", "libelle": "Autres", "couleur": "#b8bdc4", "ordre": 5},
+    {"id": "ecart", "libelle": "Écarts de répartition", "couleur": "#8d8f93", "ordre": 6}
+  ],
+  "noeuds_ecart": [
+    {"id": "ecart_excedent", "libelle": "Excédent de répartition (profils > 100 %)", "colonne": 0},
+    {"id": "ecart_non_reparti", "libelle": "Non réparti (profils < 100 %)", "colonne": 3}
+  ],
+  "perimetres": [
+    {
+      "id": "csbm",
+      "libelle": "CSBM",
+      "nom_complet": "Consommation de soins et de biens médicaux",
+      "note": "Soins hospitaliers + ville + médicaments + dispositifs + transports. Exclut prévention, soins de longue durée, gestion."
+    },
+    {
+      "id": "ondam",
+      "libelle": "ONDAM",
+      "nom_complet": "Objectif national des dépenses d'assurance maladie",
+      "note": "Vue par sous-objectifs (annexe 5 LFSS 2023), recalés sur les montants votés : soins de ville, établissements de santé, médico-social, FIR, autres prises en charge. Financé par l’Assurance maladie + État ; aval masqué."
+    },
+    {
+      "id": "dcsi",
+      "libelle": "DCSi",
+      "nom_complet": "Dépense courante de santé au sens international",
+      "note": "Périmètre le plus large ({montant} en {annee}) : CSBM + soins de longue durée + prévention + gouvernance."
+    }
+  ],
+  "professions": [
+    {"id": "medecins", "libelle": "Médecins (généralistes + spécialistes)", "offreurs": ["mg", "ms"]},
+    {"id": "ide", "libelle": "Infirmiers (IDE)", "offreurs": ["ide"]},
+    {"id": "kines", "libelle": "Masseurs-kinésithérapeutes", "offreurs": ["mk"]},
+    {"id": "sages_femmes", "libelle": "Sages-femmes", "offreurs": ["sage_femmes"]},
+    {"id": "dentistes", "libelle": "Chirurgiens-dentistes", "offreurs": ["dentistes"]},
+    {"id": "autres_ps", "libelle": "Autres auxiliaires médicaux", "offreurs": ["autres_ps"]},
+    {"id": "biologistes", "libelle": "Biologistes / laboratoires", "offreurs": ["labos"]},
+    {"id": "pharmaciens", "libelle": "Pharmaciens d'officine", "offreurs": ["pharmacies"]},
+    {"id": "opticiens", "libelle": "Opticiens", "offreurs": ["opticiens"]},
+    {"id": "audio_dm", "libelle": "Audioprothésistes", "offreurs": ["audio"]},
+    {"id": "distrib_dm", "libelle": "Distributeurs DM", "offreurs": ["distrib_dm"]},
+    {"id": "transporteurs", "libelle": "Transporteurs (ambulances, VSL, taxis)", "offreurs": ["transports"]}
+  ]
+}
