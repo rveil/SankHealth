@@ -14,6 +14,7 @@ Ce document fixe la structure du site, la forme exacte des données et la façon
 
 ```
 index.html              page unique : métadonnées, carte d'import, écran de chargement
+lisez-moi.html, guide.html, sources-et-methodes.html, a-propos.html   pages de documentation (§ 5.2)
 .nojekyll               GitHub Pages sert les fichiers tels quels
 assets/
   styles.css            styles (thèmes clair « Sobre » et sombre « Éditorial »)
@@ -218,6 +219,8 @@ Ainsi, ce qui entre dans un nœud en sort. La fiche d'un offreur concerné et ce
 | `index-entites.js` | Index des entités par type et recherche (libellés et synonymes). |
 | `comparaison.js` | Écarts par nœud et par flux avec une année de référence ; texte des limites. |
 | `interface/explorer.js` | Fenêtre « Explorer » : index et recherche au clavier. |
+| `sources-methodes.js` | Assemblage de la page « Sources et méthodes » (lot 6) : registre, décompte par statut, valeurs calculées, estimées et non contrôlées ; valeurs citées par la note de lecture. Sans dépendance au navigateur. |
+| `documentation/` | Rendu DOM des pages de documentation (`page.js`, `rendu.js`) et citation du site (`citation.js`). |
 
 **Tailles d'écran.** La mise en page exige une surface d'au moins 900 × 520 unités. Sur un écran plus petit, le diagramme est dessiné à cette surface minimale, aux proportions de l'écran, puis réduit (`App.taille()`) ; le mode présentation réduit de même la surface pour agrandir les textes. Les déplacements et le zoom (molette, doigts) convertissent les coordonnées de l'écran en unités du diagramme (`App.versVue()`).
 
@@ -234,6 +237,10 @@ Le modèle et la mise en page sont des portages du prototype d'origine ; sur la 
 **Filtres et prorata.** Un filtre est une contrainte : le chemin d'un euro doit passer par l'un des nœuds d'une colonne. `filtrerGraphe` calcule les flux qui respectent toutes les contraintes, sous l'hypothèse du mélange proportionnel : en chaque nœud, la part d'un flux sortant qui provient d'un amont donné est la part de cet amont dans les entrées du nœud (passe avant), et la part d'un flux entrant qui aboutit à un aval donné est la part de cet aval dans les sorties (passe arrière). Le graphe filtré conserve les flux en chaque nœud ; un flux qui n'est qu'une part de son flux d'origine prend au mieux le statut « calculé ». Le bandeau de la vue filtrée donne son total et sa part du périmètre, et rappelle l'hypothèse.
 
 **Mise en perspective.** La fiche ajoute le rang dans la colonne, le financement (direct pour un offreur ou un poste ; au prorata pour un intermédiaire ou une destination), la série de l'entité sur toutes les années (même vue), sa variation en Md€ et en %, et les ratios dont les données de contexte existent pour l'année. Un ratio est calculé ; son statut est le moins bon de ses composantes. Une donnée absente n'est pas affichée, et la fiche le dit.
+
+### 5.2 Documentation (lot 6)
+
+Quatre pages HTML à la racine (`lisez-moi.html`, `guide.html`, `sources-et-methodes.html`, `a-propos.html`), imprimables, avec `assets/documentation.css` et une navigation commune. Elles chargent `src/documentation/page.js`, qui lit les données comme l'application et remplit les zones repérées : `data-donnee` (valeurs de la note de lecture, version, date) et les zones de la page « Sources et méthodes ». Aucun montant n'est écrit à la main dans un texte. Le guide est une suite de sections de même forme (« à quoi ça sert », souris, clavier, toucher, « à savoir ») ; chaque section d'une fonctionnalité qui a un état d'adresse porte un lien « Essayer » vers `index.html?…`, contrôlé par `lireEtat`. L'application renvoie à ces pages depuis son pied, son en-tête et le panneau « Limites ». La signature est dans `data/textes.json` (`pied_de_page`) et dans `src/documentation/citation.js`.
 
 ## 6. Faire évoluer les données
 
@@ -281,6 +288,7 @@ node --test
 | `donnees` | Forme des enregistrements, statut, source connue du registre, date de contrôle cohérente avec la consultation de la source, références croisées, textes à valider. |
 | `domaines` | Aucune adresse de domaine tiers dans les fichiers servis, hors liens de sources ; ressources relatives et présentes. |
 | `fumee` | Si Playwright est installé : chargement depuis un serveur local, aucune requête hors origine, aucune erreur en console, réglages et interactions de l'inventaire (§ 3), toutes les années des données proposées, valeurs du bandeau conformes aux données. Sinon, le test est sauté. |
+| `documentation` | Pages présentes, reliées, sans lien cassé ni ressource tierce ; liens « Essayer » valides ; signature à l'identique ; module « sources et méthodes » ; cohérence des versions ; si Playwright est installé : rendu, accessibilité, impression de la note de lecture (deux pages au plus). |
 | `exports` | Export CSV (format tableur français, cohérence avec les totaux pour chaque année, périmètre et niveau de détail), légende de la vue, calcul des contrastes. |
 | `usage-en-direct` | Si Playwright est installé : téléphone et tablette (aucun débordement horizontal, réglages, toucher d'un nœud, déplacement et zoom à deux doigts), parcours au clavier, tableau des flux, exports CSV, SVG et PNG, mode présentation, légende, mouvement réduit. |
 | `etat`, `filtres`, `perspective`, `comparaison`, `parcours` | Lot 3 : lecture et écriture de l'adresse, valeurs invalides ; conservation et totaux des vues filtrées, prorata ; série, rang, financement, ratios ; index et recherche ; écarts entre années ; parcours (états valides, aucun chiffre en dur). |

@@ -8,8 +8,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { RACINE, lireJson, lireTexte, chargerTout } from './aides.mjs';
-import { SAUT, demarrer } from './navigateur.mjs';
+import { SAUT, demarrer, ouvrir, debordement } from './navigateur.mjs';
 import { listerEnregistrements } from '../src/donnees.js';
+import { lireEtat, ecrireEtat } from '../src/etat.js';
 import { fmt } from '../src/format.js';
 import { STATUTS } from '../src/statut.js';
 import { assemblerSourcesMethodes, valeursDocumentation, fourchettesAffichables, decrireChemin } from '../src/sources-methodes.js';
@@ -55,7 +56,7 @@ test('aucun lien interne cassé (fichier et ancre)', () => {
     const h = lireTexte(p);
     for (const href of liens(h)) {
       if (/^https?:/.test(href)) continue;
-      const [fichier, ancre] = href.split('#');
+      const [fichier, ancre] = href.split('#').map((x, i) => (i === 0 ? x.split('?')[0] : x));
       const cible = fichier || p;
       if (!fs.existsSync(path.join(RACINE, cible))) { fautes.push(`${p} : ${href} (fichier absent)`); continue; }
       if (ancre && cible.endsWith('.html') && !ancres(lireTexte(cible)).has(ancre)) fautes.push(`${p} : ${href} (ancre absente)`);
@@ -115,7 +116,7 @@ test('signature exacte, à l’identique partout où elle figure', () => {
     assert.ok(t.includes(MENTION), `${f} : mention d’absence d’engagement`);
   }
   assert.equal(SIGNATURE, 'Raphaël Veil, médecin de santé publique');
-  assert.equal(MENTION, "Travail réalisé à titre personnel. Il n'engage aucune institution.");
+  assert.equal(MENTION, 'Travail réalisé à titre personnel. Il n’engage aucune institution.');
   const faute = [];
   for (const f of FICHIERS_DOC) {
     const t = lireTexte(f);
@@ -176,6 +177,42 @@ test('la page « Limites » : le texte du panneau est lu dans textes.json, non r
     for (const pt of limites.points) assert.ok(!t.includes(pt.texte.slice(0, 40)), p);
   }
   assert.match(lireTexte('sources-et-methodes.html'), /id="limites-texte"/);
+});
+
+test('guide : chaque lien « Essayer » ouvre un état valide de l’application', async () => {
+  const { modele, donnees } = await chargerTout();
+  const parcours = donnees.parcours ? donnees.parcours.parcours.map(p => p.id) : [];
+  const h = lireTexte('guide.html');
+  const essais = [...h.matchAll(/<a class="essayer" href="([^"]+)"/g)].map(m => m[1].replace(/&amp;/g, '&'));
+  assert.ok(essais.length >= 10);
+  const vus = new Set();
+  for (const href of essais) {
+    assert.match(href, /^index\.html\?[^#]+$/, href);
+    const q = href.split('?')[1];
+    const attendu = [...new URLSearchParams(q)].map(([k, v]) => `${k}=${v}`).sort();
+    // relu puis réécrit : aucun paramètre ignoré ni modifié
+    const reecrit = [...new URLSearchParams(ecrireEtat(lireEtat(q, modele, parcours), modele))].map(([k, v]) => `${k}=${v}`).sort();
+    assert.deepEqual(reecrit, attendu, `lien « Essayer » invalide ou égal à la vue par défaut : ${href}`);
+    vus.add(href);
+  }
+  assert.equal(vus.size, essais.length, 'liens « Essayer » distincts');
+});
+
+test('l’application renvoie aux pages de documentation et porte la signature', () => {
+  const app = lireTexte('src/interface/app.js');
+  for (const p of PAGES) assert.ok(app.includes(`href="${p}"`), `app.js → ${p}`);
+  assert.ok(lireTexte('src/interface/limites.js').includes('href="sources-et-methodes.html"'));
+  const T = lireJson('data/textes.json').pied_de_page;
+  assert.equal(T.signature, SIGNATURE);
+  assert.equal(T.mention, MENTION);
+  assert.match(lireTexte('src/interface/app.js'), /pied\.signature/);
+  assert.match(lireTexte('src/interface/app.js'), /pied\.mention/);
+  assert.match(lireTexte('src/interface/app.js'), /signature, fond: P\.bg/, 'signature dans les exports d’image');
+});
+
+test('libellés des rapports : élision correcte', () => {
+  const t = lireTexte('data/sources.json');
+  assert.ok(!/rapport de [aeiouhéèêàâîôû]/i.test(t), 'rapport de + voyelle');
 });
 
 // ---- Module « sources et méthodes » ----
@@ -287,6 +324,45 @@ test('pages dans un navigateur : chargement, aucune requête externe, pas de dé
           await page.close();
         });
       }
+      await contexte.close();
+    }
+  } finally { await env.fermer(); }
+});
+
+test('application : pied signé avec liens de documentation, signature dans les exports d’image', { skip: SAUT, timeout: 120000 }, async t => {
+  const env = await demarrer(t);
+  if (!env) return;
+  try {
+    for (const [nom, viewport] of [['ordinateur', { width: 1440, height: 900 }], ['téléphone', { width: 390, height: 844 }]]) {
+      const { page, contexte, journal } = await ouvrir(env, { viewport });
+      const pied = page.locator('.hf-pied');
+      const texte = (await pied.textContent()).replace(/\s+/g, ' ');
+      assert.ok(texte.includes(SIGNATURE), nom + ' : signature');
+      assert.ok(texte.includes(MENTION), nom + ' : mention');
+      assert.match(texte, /Version \d+\.\d+\.\d+/);
+      for (const [lib, href] of [['Lisez-moi', 'lisez-moi.html'], ['Guide', 'guide.html'], ['Sources et méthodes', 'sources-et-methodes.html'], ['À propos', 'a-propos.html']]) {
+        assert.equal(await pied.locator(`a[href="${href}"]`, { hasText: lib }).count(), 1, `${nom} : lien ${lib}`);
+      }
+      assert.equal(await page.locator('.hf-entete .chapo a[href="lisez-moi.html"]').count(), 1);
+      assert.equal(await debordement(page), 0, nom + ' : débordement horizontal');
+      // panneau « Limites » : renvoi vers « Sources et méthodes »
+      await page.getByRole('button', { name: 'Limites', exact: true }).click();
+      assert.equal(await page.locator('.hf-fenetre a[href="sources-et-methodes.html"]').count(), 1);
+      await page.keyboard.press('Escape');
+      // exports : signature, version et date dans le pied de l'image
+      if (nom === 'ordinateur') {
+        const site = lireJson('data/site.json');
+        const [telechargement] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Exporter l\'image en SVG' }).click()]);
+        const svg = fs.readFileSync(await telechargement.path(), 'utf8');
+        assert.ok(svg.includes(`${SIGNATURE} · version ${site.version}`), 'signature dans le SVG');
+        // mode présentation : le pied est masqué, rien ne déborde
+        await page.keyboard.press('p');
+        assert.equal(await pied.isVisible(), false);
+        assert.equal(await debordement(page), 0);
+        await page.keyboard.press('Escape');
+      }
+      assert.deepEqual(journal.erreurs, []);
+      assert.deepEqual(journal.horsOrigine, []);
       await contexte.close();
     }
   } finally { await env.fermer(); }

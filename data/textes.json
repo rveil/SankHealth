@@ -143,7 +143,11 @@
   },
   "note_methodologique": "Données {annee}{provisoire}. CSBM, DCSi et financement : DREES, comptes de la santé, édition {edition}, série de l'édition {edition}, dont les niveaux diffèrent des éditions précédentes (CSBM 2023 : 241,3 Md€, contre 249,0 Md€ dans l'édition antérieure ; révisions de méthode et de champ, voir l'annexe sur les révisions du panorama de la DREES). ONDAM réalisé : Commission des comptes de la sécurité sociale. Estimés : répartition du secteur hospitalier public, répartition interne des sous-objectifs de l'ONDAM. Emploi des ressources par les offreurs : comptes publiés (Insee, Ésane 2023 ; DREES, comptes de la santé et comptes des établissements), complétés d'hypothèses bornées par des fourchettes ; {profils}. Nœuds hachurés = estimation.",
   "aide_diagramme": "Molette ou deux doigts : zoom · glisser le fond : déplacer · glisser un nœud : réordonner · survol, toucher ou Tab : montants des connecteurs · clic, second toucher ou Entrée : fiche · / : explorer et rechercher · P : mode présentation, Échap pour en sortir",
-  "pied_de_page": {"signature": "Raphaël Veil", "prototype": "Prototype : chiffres en cours de fiabilisation"},
+  "pied_de_page": {
+    "signature": "Raphaël Veil, médecin de santé publique",
+    "mention": "Travail réalisé à titre personnel. Il n’engage aucune institution.",
+    "prototype": "Prototype : chiffres en cours de fiabilisation"
+  },
   "limites": {
     "titre": "Limites de cette version",
     "introduction": "Ce diagramme est un prototype : il donne des ordres de grandeur, et ses chiffres sont en cours de fiabilisation. Chaque fiche indique si le montant affiché est officiel, calculé ou estimé, et s'il a été contrôlé sur sa source. Les principales limites connues sont les suivantes.",

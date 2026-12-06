@@ -16,6 +16,7 @@ export function Limites({ textes, fermer }) {
       </div>
       <div class="corps">
         <p class="texte">${L.introduction}</p>
+        <p class="texte">Pour savoir d’où vient chaque chiffre : <a href="sources-et-methodes.html">Sources et méthodes</a> ; pour lire le diagramme : <a href="lisez-moi.html">Lisez-moi</a>.</p>
         <ul class="limites">
           ${L.points.map(p => html`<li><strong>${p.titre}.</strong> ${p.texte}</li>`)}
         </ul>

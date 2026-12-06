@@ -2,6 +2,26 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.6.0 — 6 décembre 2026
+
+Lot 6, documentation.
+
+- **Pages de documentation** : Lisez-moi (note de lecture), Guide d'utilisation par fonctionnalité, Sources et méthodes (construite à partir des données : registre, décompte par statut, valeurs calculées et estimées, valeurs non contrôlées, limites) et À propos. Liens depuis l'en-tête, le pied et le panneau « Limites » de l'application.
+- **Signature** : « Raphaël Veil, médecin de santé publique », avec la mention d'absence d'engagement, dans le pied de l'application ; auteur, version et date dans le pied des images exportées (SVG et PNG).
+- **Autres documents** : README, procédure de mise à jour (`docs/mise-a-jour.md`), journal des versions, `CITATION.cff`.
+- **Correction** : « rapport d’octobre » (élision) dans le registre des sources.
+
+## 0.5.0 — 6 décembre 2026
+
+Lot 3, navigation (commits `a965239` à `4788550`).
+
+- **Liens partageables** : l'état de l'outil (année, périmètre, détail, couleurs, style, filtres, entité, panneau, comparaison) est porté par l'adresse ; « Copier le lien » ; historique du navigateur.
+- **Vue d'entité** et « N'afficher que ses flux ». **Filtres corrigés** : flux filtrés avec leur total, montants en aval d'un financeur calculés au prorata.
+- **Fiches mises en perspective** : rang, financeurs, évolution, montant par habitant et par professionnel, part du PIB (données de contexte INSEE et DREES).
+- **Explorer et recherche** (touche /), avec synonymes.
+- **Comparaison d'années**.
+- Retouches des notes du lot 1 réunies.
+
 ## 0.4.0 — 6 décembre 2026
 
 Réunion des lots 1, 2 et 4 (commit `4ed9d5a`, relecture appliquée en `990948b`).

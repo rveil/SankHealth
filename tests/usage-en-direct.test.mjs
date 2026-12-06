@@ -250,7 +250,7 @@ test('clavier, tableau des flux, exports, présentation, légende', { skip: SAUT
       const largeur = o.readUInt32BE(16), hauteur = o.readUInt32BE(20);
       const vb = (await page.locator('.hf-diagramme svg').getAttribute('viewBox')).split(' ').map(Number);
       assert.equal(largeur, vb[2] * 2);
-      assert.equal(hauteur, (vb[3] + 30) * 2);
+      assert.equal(hauteur, (vb[3] + 48) * 2);
     });
 
     await t.test('mode présentation : bouton et raccourci', async () => {

@@ -4,7 +4,7 @@
 
 Site : <https://rveil.github.io/SankHealth/>
 
-Raphaël Veil, médecin de santé publique. Travail réalisé à titre personnel. Il n'engage aucune institution.
+Raphaël Veil, médecin de santé publique. Travail réalisé à titre personnel. Il n’engage aucune institution.
 
 ## Documentation du site
 
