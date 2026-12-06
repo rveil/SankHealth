@@ -405,8 +405,20 @@ const emploi = JSON.parse(fs.readFileSync(FICHIER, 'utf8'));
 emploi.blocs = blocsHospitaliers();
 emploi.profils = PROFILS;
 
+// Mise en forme du dépôt : un objet ou une liste de valeurs simples tient sur
+// une ligne s'il ne dépasse pas 120 caractères ; sinon, une clé par ligne.
+function formater(v, retrait = 0, prefixe = 0) {
+  if (v === null || typeof v !== 'object') return JSON.stringify(v);
+  const compact = JSON.stringify(v, null, 1).replace(/\n\s*/g, ' ').replace(/\[ /g, '[').replace(/ \]/g, ']').replace(/\{ /g, '{').replace(/ \}/g, '}');
+  const simple = (Array.isArray(v) ? v : Object.values(v)).every(x => x === null || typeof x !== 'object');
+  if ((!Array.isArray(v) || simple) && retrait + prefixe + compact.length <= 120) return compact;
+  const sp = ' '.repeat(retrait + 2);
+  if (Array.isArray(v)) return '[\n' + v.map(x => sp + formater(x, retrait + 2)).join(',\n') + '\n' + ' '.repeat(retrait) + ']';
+  return '{\n' + Object.entries(v).map(([k, x]) => { const c = JSON.stringify(k) + ': '; return sp + c + formater(x, retrait + 2, c.length); }).join(',\n') + '\n' + ' '.repeat(retrait) + '}';
+}
+
 if (process.argv.includes('--ecrire')) {
-  fs.writeFileSync(FICHIER, JSON.stringify(emploi, null, 2) + '\n');
+  fs.writeFileSync(FICHIER, formater(emploi) + '\n');
   console.log('data/emploi.json réécrit (blocs, profils).');
 } else {
   for (const p of PROFILS) {

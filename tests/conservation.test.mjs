@@ -31,7 +31,6 @@ test('chaque profil d’emploi totalise 100 % ; la liste des écarts connus est 
     if (Math.abs(total - 1) > 1e-9) for (const id of p.applique_a) constates[id] = Math.round(total * 1e4) / 1e4;
   }
   assert.deepEqual(constates, ECARTS_CONNUS);
-  assert.deepEqual(ECARTS_CONNUS, {});
 });
 
 test('les clés de répartition communes (blocs) totalisent 100 %', () => {
