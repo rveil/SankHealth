@@ -1,0 +1,103 @@
+// Contrôles d'accessibilité automatisés (Playwright + Chromium, si disponibles) :
+// règles WCAG 2.1 A et AA d'axe-core (copie sous tests/outils/axe, injectée
+// dans la page, jamais servie par le site), et contrastes des textes du
+// diagramme (SVG), calculés, dans les deux styles.
+
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import path from 'node:path';
+import { RACINE } from './aides.mjs';
+import { SAUT, demarrer, ouvrir } from './navigateur.mjs';
+import { contraste } from '../src/interface/contraste.js';
+
+const AXE = path.join(RACINE, 'tests/outils/axe/axe.min.js');
+
+async function axe(page, contexte = document => document) {
+  await page.addScriptTag({ path: AXE });
+  const r = await page.evaluate(async () => {
+    const res = await window.axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] }, resultTypes: ['violations'] });
+    return res.violations.map(v => `${v.id} (${v.impact}) : ${v.help} — ${v.nodes.slice(0, 4).map(n => n.target.join(' ')).join(' | ')}`);
+  });
+  return r;
+}
+
+// Textes du diagramme : couleur de remplissage et fond du diagramme. Les
+// textes estompés (survol, filtre) sont exclus, comme les éléments inactifs.
+function textesSvg(page) {
+  return page.evaluate(() => {
+    const svg = document.querySelector('.hf-diagramme svg');
+    const fond = svg.querySelector(':scope > rect').getAttribute('fill');
+    const hex = c => { const m = c.match(/\d+/g); return '#' + m.slice(0, 3).map(v => (+v).toString(16).padStart(2, '0')).join(''); };
+    return [...svg.querySelectorAll('text')].filter(t => {
+      for (let e = t; e && e !== svg; e = e.parentElement) if (e.getAttribute('opacity') && +e.getAttribute('opacity') < 1) return false;
+      return t.textContent.trim();
+    }).map(t => ({ texte: t.textContent.trim().slice(0, 40), couleur: hex(getComputedStyle(t).fill), fond }));
+  });
+}
+
+test('accessibilité : axe-core (WCAG 2.1 AA) et contrastes du diagramme', { skip: SAUT, timeout: 180000 }, async t => {
+  const env = await demarrer(t);
+  if (!env) return;
+  try {
+    const { page } = await ouvrir(env, { viewport: { width: 1440, height: 900 } });
+    const puce = nom => page.getByRole('button', { name: nom, exact: true });
+    for (const style of ['Sobre', 'Éditorial']) {
+      await t.test(`style ${style} : page`, async () => {
+        await puce(style).click();
+        await page.mouse.move(2, 2);
+        await page.waitForTimeout(400); // fin des transitions de couleur
+        assert.deepEqual(await axe(page), []);
+      });
+      await t.test(`style ${style} : vues et contrastes du diagramme`, async () => {
+        const fautes = [];
+        for (const vue of [['CSBM'], ['ONDAM'], ['DCSi'], ['CSBM', 'Financeurs', 'Offreurs de soins', 'Destinations']]) {
+          for (const b of vue) await puce(b).click();
+          await page.mouse.move(2, 2);
+          for (const x of await textesSvg(page)) {
+            const r = contraste(x.couleur, x.fond);
+            if (r < 4.5) fautes.push(`${vue.join('+')} : « ${x.texte} » ${x.couleur} sur ${x.fond} = ${r.toFixed(2)}`);
+          }
+          if (vue.length > 1) for (const b of vue.slice(1)) await puce(b).click();
+        }
+        assert.deepEqual(fautes, []);
+      });
+      await t.test(`style ${style} : fenêtres`, async () => {
+        await page.locator('[data-noeud="agg_es_pub"]').click();
+        await page.getByRole('dialog').waitFor();
+        assert.deepEqual(await axe(page), [], 'fiche');
+        await page.keyboard.press('Escape');
+        await page.getByRole('button', { name: 'Tableau des flux' }).click();
+        await page.getByRole('dialog').waitFor();
+        assert.deepEqual(await axe(page), [], 'tableau des flux');
+        await page.keyboard.press('Escape');
+        await page.getByRole('button', { name: 'Limites', exact: true }).click();
+        await page.getByRole('dialog').waitFor();
+        assert.deepEqual(await axe(page), [], 'limites');
+        await page.keyboard.press('Escape');
+        await page.getByRole('dialog').waitFor({ state: 'detached' });
+      });
+      await t.test(`style ${style} : puces actives colorées`, async () => {
+        const fautes = [];
+        for (const nom of ['AMO + État', 'AMC', 'Ménages', 'Salaires', 'Revenus libéraux', 'Charges externes', 'Biens & imports', 'Prélèvements', 'Amont', 'Financeurs']) {
+          await puce(nom).click();
+          const [c, f] = await puce(nom).evaluate(e => [getComputedStyle(e).color, getComputedStyle(e).backgroundColor]);
+          const hex = x => '#' + x.match(/\d+/g).slice(0, 3).map(v => (+v).toString(16).padStart(2, '0')).join('');
+          const r = contraste(hex(c), hex(f));
+          if (r < 4.5) fautes.push(`${nom} : ${r.toFixed(2)}`);
+        }
+        await page.getByRole('button', { name: /Réinitialiser/ }).click();
+        assert.deepEqual(fautes, []);
+      });
+    }
+    await puce('Sobre').click();
+
+    await t.test('téléphone : page et réglages dépliés', async () => {
+      const { page: p } = await ouvrir(env, { viewport: { width: 375, height: 667 }, hasTouch: true, isMobile: true });
+      assert.deepEqual(await axe(p), []);
+      await p.getByRole('button', { name: /Réglages et filtres/ }).tap();
+      assert.deepEqual(await axe(p), []);
+    });
+  } finally {
+    await env.fermer();
+  }
+});
