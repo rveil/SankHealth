@@ -74,7 +74,7 @@ Tout chiffre est porté par un **enregistrement** : un objet qui contient un cha
 | `annee` | oui | Année à laquelle se rapporte la valeur ; `null` pour une série `par_annee`, dont les clés sont les années. |
 | `statut` | oui | `officiel` (repris tel quel d'une publication), `calcule` (dérivé de chiffres officiels par une règle explicite, décrite dans `methode`) ou `estime` (hypothèse de l'auteur). |
 | `source` | oui | Identifiant dans `sources.json`. `prototype` désigne les valeurs reprises du prototype d'origine sans source documentée. |
-| `reference` | oui | Localisation précise dans la source (tableau, fiche, page). Chaîne vide tant qu'elle n'est pas établie. |
+| `reference` | oui | Localisation précise dans la source (tableau, fiche, page). Pour un PDF, le numéro de page est celui du fichier (« p. 72 du PDF »), non celui imprimé en pied de page. Chaîne vide tant qu'elle n'est pas établie. |
 | `date_controle` | oui | Date (AAAA-MM-JJ) à laquelle la valeur a été confrontée à sa source ; `null` tant que ce n'est pas fait. |
 | `methode` | si `estime` ou `calcule` | Comment la valeur a été obtenue. Un chiffre estimé sans méthode doit au moins porter une `note`. |
 | `note` | non | Réserve ou point à vérifier. |
