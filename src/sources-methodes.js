@@ -9,9 +9,6 @@ import { listerEnregistrements } from './donnees.js';
 import { STATUTS } from './statut.js';
 import { fmtFourchette, pctFourchette } from './format.js';
 
-// Fichiers qui portent des enregistrements chiffrés.
-export const FICHIERS_CHIFFRES = ['agregats', 'consommation', 'emploi'];
-
 const LIBELLES_AGREGATS = {
   csbm: 'CSBM',
   dcsi: 'DCSi',
@@ -22,31 +19,49 @@ const LIBELLES_AGREGATS = {
   ij: 'Indemnités journalières des soins de ville',
 };
 
+const LIBELLES_PERSPECTIVE = {
+  population: 'Population au 1er janvier (mise en perspective)',
+  pib: 'Produit intérieur brut à prix courants (mise en perspective)',
+  effectifs: 'Effectifs de professionnels de santé (mise en perspective)',
+};
+
 // Libellé lisible d'un identifiant (« salaires_hospitaliers » → « salaires hospitaliers »).
 const humaniser = id => id.replace(/_/g, ' ').replace(/\bmedicaux\b/g, 'médicaux');
 
-// Description d'un enregistrement à partir de son chemin dans les données :
-// { libelle, annee } où `annee` vaut null quand l'enregistrement couvre
-// plusieurs années ou aucune.
+// Libellé de l'élément n d'une liste d'entités (offreurs, postes, profils…).
+const libelleDe = (liste, i) => { const e = (liste || [])[+i]; return e && e.libelle ? e.libelle : String(i); };
+
+// FICHIERS COUVERTS PAR LA PAGE — SEUL ENDROIT À MODIFIER pour en ajouter un.
+// Une entrée par fichier de data/ qui porte des enregistrements chiffrés :
+// fichier → fonction (segments du chemin, données) qui renvoie { libelle, annee },
+// où `annee` vaut null quand l'enregistrement couvre plusieurs années ou aucune,
+// ou null pour un chemin qu'elle ne décrit pas (libellé par défaut). Un fichier
+// absent des données est ignoré. Un test refuse tout fichier de data/ à
+// enregistrements chiffrés qui manque ici.
+export const DESCRIPTEURS = {
+  agregats: p => (p[1] === 'annees' ? { libelle: LIBELLES_AGREGATS[p[3]] || humaniser(p[3]), annee: p[2] } : null),
+  consommation: (p, donnees) => {
+    if (p[1] !== 'offreurs' && p[1] !== 'postes_hors_csbm') return null;
+    const nom = libelleDe(donnees.consommation[p[1]], p[2]);
+    return { libelle: p[3] === 'drees' ? `Poids de répartition du poste de la DREES : ${nom}` : `Financement : ${nom}`, annee: null };
+  },
+  emploi: (p, donnees) => {
+    if (p[1] === 'profils') return { libelle: `Profil d'emploi : ${libelleDe(donnees.emploi.profils, p[2])} (composante ${+p[4] + 1})`, annee: null };
+    if (p[1] === 'blocs') return { libelle: `Clé de répartition : ${humaniser(p[2])}`, annee: null };
+    if (p[1] === 'parts_importees') return { libelle: 'Parts importées par type de bien', annee: null };
+    return null;
+  },
+  perspective: p => ({ libelle: LIBELLES_PERSPECTIVE[p[1]] || humaniser(p[1]), annee: null }),
+};
+
+// Fichiers couverts par la page (dérivés des descripteurs).
+export const FICHIERS_CHIFFRES = Object.keys(DESCRIPTEURS);
+
+// Description d'un enregistrement à partir de son chemin dans les données.
 export function decrireChemin(chemin, donnees) {
   const p = chemin.split('.');
-  const [fichier] = p;
-  if (fichier === 'agregats' && p[1] === 'annees') {
-    return { libelle: LIBELLES_AGREGATS[p[3]] || humaniser(p[3]), annee: p[2] };
-  }
-  if (fichier === 'consommation' && (p[1] === 'offreurs' || p[1] === 'postes_hors_csbm')) {
-    const e = donnees.consommation[p[1]][+p[2]];
-    const nom = e ? e.libelle : p[2];
-    if (p[3] === 'drees') return { libelle: `Poids de répartition du poste de la DREES : ${nom}`, annee: null };
-    return { libelle: `Financement : ${nom}`, annee: null };
-  }
-  if (fichier === 'emploi' && p[1] === 'profils') {
-    const profil = donnees.emploi.profils[+p[2]];
-    return { libelle: `Profil d'emploi : ${profil ? profil.libelle : p[2]} (composante ${+p[4] + 1})`, annee: null };
-  }
-  if (fichier === 'emploi' && p[1] === 'blocs') return { libelle: `Clé de répartition : ${humaniser(p[2])}`, annee: null };
-  if (fichier === 'emploi' && p[1] === 'parts_importees') return { libelle: 'Parts importées par type de bien', annee: null };
-  return { libelle: humaniser(chemin), annee: null };
+  const d = DESCRIPTEURS[p[0]];
+  return (d && d(p, donnees)) || { libelle: humaniser(chemin), annee: null };
 }
 
 // Années couvertes par un enregistrement.
@@ -60,13 +75,38 @@ function anneesDe(enr, anneeChemin) {
 function tableLibelles(donnees) {
   const t = {};
   const ajouter = liste => { for (const x of liste || []) if (x && x.id && x.libelle) t[x.id] = x.libelle; };
-  ajouter(donnees.emploi.destinations);
-  ajouter(donnees.emploi.regroupements_destinations);
-  ajouter(donnees.emploi.intermediaires);
-  ajouter(donnees.consommation.financeurs);
-  ajouter(donnees.consommation.financeurs_detail);
-  ajouter(donnees.consommation.offreurs);
+  const { emploi = {}, consommation = {} } = donnees;
+  ajouter(emploi.destinations);
+  ajouter(emploi.regroupements_destinations);
+  ajouter(emploi.intermediaires);
+  ajouter(consommation.financeurs);
+  ajouter(consommation.financeurs_detail);
+  ajouter(consommation.offreurs);
+  ajouter(consommation.regroupements_offreurs);
   return t;
+}
+
+// Ratios calculés à l'affichage par la mise en perspective des fiches (par
+// habitant, par professionnel, part du PIB) : décrits une fois, avec leur
+// méthode. Ce ne sont pas des enregistrements (ils n'ont ni valeur propre ni
+// date de contrôle) : ils ne figurent pas dans le décompte par statut.
+function ratiosCalcules(donnees, libelles) {
+  const P = donnees.perspective;
+  if (!P) return [];
+  const anneesDeSerie = enr => (enr && enr.par_annee ? Object.keys(enr.par_annee).sort() : []);
+  const profs = Object.keys(P.correspondances_effectifs || {}).map(id => libelles[id] || humaniser(id));
+  const ratio = (id, libelle, serie, methode) => ({
+    chemin: 'ratio.' + id, libelle, annees: serie.annees, statut: 'calcule', source: serie.source,
+    reference: serie.reference || null, methode, note: null, fourchettes: [], dateControle: null, ratio: true,
+  });
+  const liste = [];
+  if (P.population) liste.push(ratio('par_habitant', 'Montant par habitant (fiches)', { annees: anneesDeSerie(P.population), source: P.population.source, reference: P.population.reference },
+    'Montant d\'une entité dans la vue affichée, divisé par la population au 1er janvier de l\'année affichée. Calculé à l\'affichage ; son statut est le moins bon de ses composantes (calculé au mieux). Aucun ratio n\'est donné pour une année dont la population n\'est pas publiée.'));
+  if (P.pib) liste.push(ratio('part_du_pib', 'Part du PIB (fiches des périmètres)', { annees: anneesDeSerie(P.pib), source: P.pib.source, reference: P.pib.reference },
+    'Montant d\'un agrégat (CSBM, DCSi, ONDAM) divisé par le produit intérieur brut à prix courants de l\'année affichée. Calculé à l\'affichage ; réservé aux agrégats.'));
+  if (P.effectifs) liste.push(ratio('par_professionnel', 'Montant par professionnel (fiches)', { annees: anneesDeSerie(P.effectifs), source: P.effectifs.source, reference: P.effectifs.reference },
+    `Montant d'une entité dans la vue affichée, divisé par l'effectif de professionnels de la profession correspondante au 1er janvier de l'année affichée${profs.length ? ' (' + profs.join(', ') + ')' : ''}. C'est une dépense rapportée à un effectif, et non un revenu : elle couvre aussi les charges, les prélèvements et les achats. Aucun ratio pour les professions dont l'effectif n'est pas publié au 1er janvier.`));
+  return liste;
 }
 
 // Fourchette d'un enregistrement, prête à afficher : [{ cle, libelle, texte }].
@@ -93,6 +133,7 @@ export function assemblerSourcesMethodes(donnees) {
   // Tous les enregistrements chiffrés, avec description.
   const enregistrements = [];
   for (const fichier of FICHIERS_CHIFFRES) {
+    if (!donnees[fichier]) continue; // fichier absent : ignoré
     for (const { chemin, enr } of listerEnregistrements(donnees[fichier], fichier)) {
       const { libelle, annee } = decrireChemin(chemin, donnees);
       enregistrements.push({ chemin, enr, libelle, annees: anneesDe(enr, annee) });
@@ -143,6 +184,8 @@ export function assemblerSourcesMethodes(donnees) {
       fourchettes: fourchettesAffichables(enr, libelles), dateControle: enr.date_controle || null,
     }))
     .sort((a, b) => STATUTS.indexOf(b.statut) - STATUTS.indexOf(a.statut) || a.libelle.localeCompare(b.libelle, 'fr'));
+  // les ratios calculés à l'affichage sont décrits une fois, en tête de la liste
+  derivees.unshift(...ratiosCalcules(donnees, libelles));
 
   // Valeurs dont la date de contrôle est vide.
   const nonControlees = enregistrements

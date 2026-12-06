@@ -10,6 +10,7 @@ Lot 6, documentation.
 - **Signature** : « Raphaël Veil » dans le pied de l'application et dans le pied des images exportées (SVG et PNG, avec la version et la date) ; la mention d'absence d'engagement figure sur la page « À propos ».
 - **Autres documents** : README, procédure de mise à jour (`docs/mise-a-jour.md`), journal des versions, `CITATION.cff`.
 - **Correction** : « rapport d’octobre » (élision) dans le registre des sources.
+- **Suivi** : la page « Sources et méthodes » couvre aussi les données de mise en perspective (`data/perspective.json`) et décrit les ratios calculés à l'affichage.
 
 ## 0.5.0 — 6 décembre 2026
 
