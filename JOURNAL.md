@@ -1,0 +1,61 @@
+# Journal des versions
+
+Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
+
+## 0.6.0 — 6 décembre 2026
+
+Lot 6, documentation.
+
+- **Pages de documentation** : Lisez-moi (note de lecture), Guide d'utilisation par fonctionnalité, Sources et méthodes (construite à partir des données : registre, décompte par statut, valeurs calculées et estimées, valeurs non contrôlées, limites) et À propos. Liens depuis l'en-tête, le pied et le panneau « Limites » de l'application.
+- **Signature** : « Raphaël Veil » dans le pied de l'application et dans le pied des images exportées (SVG et PNG, avec la version et la date) ; la mention d'absence d'engagement figure sur la page « À propos ».
+- **Autres documents** : README, procédure de mise à jour (`docs/mise-a-jour.md`), journal des versions, `CITATION.cff`.
+- **Correction** : « rapport d’octobre » (élision) dans le registre des sources.
+- **Suivi** : la page « Sources et méthodes » couvre aussi les données de mise en perspective (`data/perspective.json`) et décrit les ratios calculés à l'affichage.
+
+## 0.5.0 — 6 décembre 2026
+
+Lot 3, navigation (commits `a965239` à `4788550`).
+
+- **Liens partageables** : l'état de l'outil (année, périmètre, détail, couleurs, style, filtres, entité, panneau, comparaison) est porté par l'adresse ; « Copier le lien » ; historique du navigateur.
+- **Vue d'entité** et « N'afficher que ses flux ». **Filtres corrigés** : flux filtrés avec leur total, montants en aval d'un financeur calculés au prorata.
+- **Fiches mises en perspective** : rang, financeurs, évolution, montant par habitant et par professionnel, part du PIB (données de contexte INSEE et DREES).
+- **Explorer et recherche** (touche /), avec synonymes.
+- **Comparaison d'années**.
+- Retouches des notes du lot 1 réunies.
+
+## 0.4.0 — 6 décembre 2026
+
+Réunion des lots 1, 2 et 4 (commit `4ed9d5a`, relecture appliquée en `990948b`).
+
+- **Données** : CSBM, DCSi et leur financement viennent de la DREES (comptes de la santé, édition 2026), ONDAM réalisé et sous-objectifs de la Commission des comptes de la sécurité sociale, pour 2021 à 2025 ; 2025 est provisoire. Chaque chiffre porte son statut, sa source, sa référence et sa date de contrôle.
+- **Emploi des ressources** : profils d'emploi des offreurs re-sourcés (Insee, DREES) ou bornés par des fourchettes, affichées dans les fiches.
+- **Usage** : téléphone et tablette, clavier, tableau des flux, exports SVG, PNG et CSV, mode présentation, légende de la vue.
+- **Corrections** : pied de page qui recouvrait la légende ; libellés qui chevauchaient la colonne suivante ; précisions sur les notes de l'ONDAM et des indemnités journalières, la révision de la CSBM et la convention de pagination.
+
+## 0.3.0 — 6 décembre 2026
+
+Réunion des lots 2 et 4 (commit `91600f7`).
+
+- **Lot 2 — emploi des ressources** : profils d'emploi re-sourcés, importations, conservation vérifiée (demande de fusion n° 3).
+- **Lot 4 — usage en direct** : tablette et téléphone, clavier et accessibilité (contrôles automatisés), exports, mode présentation.
+
+## 0.2.0 — 6 décembre 2026
+
+Version portée en parallèle par trois branches (commits `1555e7f`, `882e29c`, `81b7e52`).
+
+- **Lot 1 — agrégats officiels** : extrait DREES (édition 2026) et script d'import ; agrégats par année et ONDAM réalisé ; copie de référence migrée au schéma du lot 1 sans changer ses valeurs ; statut des financeurs et des regroupements ancré sur les agrégats ; schéma documenté.
+- **Lot 2** : profils d'emploi re-sourcés, fourchettes des estimations, sources ajoutées aux fiches.
+- **Lot 4** : voir 0.3.0.
+
+## 0.1.0 — 6 décembre 2026
+
+Lot 0, socle technique (demande de fusion n° 1, commit `81ded48`).
+
+- Site statique sans dépendance externe : Preact, htm et polices embarqués ; aucune ressource de domaine tiers.
+- Données séparées du code (`data/*.json`) avec leur schéma ; modèle porté à résultats constants.
+- Tests de non-régression, de conservation des flux, de totaux, de validité des données, d'autonomie du site et de fumée.
+- Documents de cadrage : inventaire de l'existant, feuille de route, architecture. Signature du pied de page réduite au nom de l'auteur.
+
+## Avant 0.1.0 — 15 juin 2026
+
+Prototype d'origine : un fichier `index.html` empaqueté (React et Babel chargés depuis un domaine tiers), versé au dépôt en trois commits (`4793776`, `b12126f`, `3cdb023`). Les valeurs et la logique de calcul de ce prototype servent de référence aux tests de non-régression.

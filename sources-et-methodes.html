@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sources et méthodes — Les flux financiers de la santé en France</title>
+  <meta name="description" content="Registre des sources, statut et méthode de chaque chiffre, valeurs estimées et non contrôlées, limites : page construite à partir des données du site.">
+  <meta name="author" content="Raphaël Veil">
+  <link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/polices.css">
+  <link rel="stylesheet" href="assets/documentation.css">
+  <script type="module" src="src/documentation/page.js"></script>
+</head>
+<body>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+  <header class="doc-entete">
+    <div class="doc-entete-interieur">
+      <div class="doc-marque">
+        <span class="surtitre">Les flux financiers de la santé en France · Documentation</span>
+        <a class="doc-retour" href="index.html">← Retour au diagramme</a>
+      </div>
+      <nav class="doc-nav" aria-label="Documentation"><ul><li><a href="lisez-moi.html">Lisez-moi</a></li><li><a href="guide.html">Guide d’utilisation</a></li><li><a href="sources-et-methodes.html" aria-current="page">Sources et méthodes</a></li><li><a href="a-propos.html">À propos</a></li></ul></nav>
+    </div>
+  </header>
+  <main id="contenu">
+    <h1>Sources et méthodes</h1>
+    <p class="chapo">D’où vient chaque chiffre, comment il a été obtenu et ce qui reste à contrôler. Cette page est construite à partir des fichiers de données du site : elle ne peut pas s’en écarter.</p>
+    <nav class="sommaire" aria-labelledby="sommaire-titre">
+      <h2 id="sommaire-titre">Sur cette page</h2>
+      <ul>
+        <li><a href="#statuts">Statuts et décompte</a></li>
+        <li><a href="#sources">Registre des sources</a></li>
+        <li><a href="#valeurs-derivees">Valeurs calculées et estimées</a></li>
+        <li><a href="#valeurs-non-controlees">Valeurs non contrôlées</a></li>
+        <li><a href="#limites">Limites</a></li>
+      </ul>
+    </nav>
+    <noscript><p class="note">Cette page lit les données du site : elle nécessite JavaScript.</p></noscript>
+
+    <h2 id="statuts">Statuts et décompte</h2>
+    <p>Chaque chiffre est un enregistrement qui porte sa valeur, son unité, son année, son statut (officiel, calculé ou estimé), sa source, sa référence précise et sa date de contrôle ; la définition des statuts est dans le <a href="lisez-moi.html#statuts">Lisez-moi</a>.</p>
+    <div id="decompte" aria-busy="true">Chargement…</div>
+
+    <h2 id="sources">Registre des sources</h2>
+    <p>Pour chaque source : l’organisme, le document, l’édition, la date de consultation et les chiffres qui en dépendent. Les numéros de page cités dans les références sont ceux du fichier PDF, non ceux imprimés en pied de page.</p>
+    <div id="registre" aria-busy="true">Chargement…</div>
+
+    <h2 id="valeurs-derivees">Valeurs calculées et estimées</h2>
+    <p>Une valeur calculée est dérivée de chiffres officiels par une règle explicite ; une valeur estimée est une hypothèse de l’auteur. La méthode est indiquée pour chacune, avec sa fourchette quand elle existe.</p>
+    <div id="derivees" aria-busy="true">Chargement…</div>
+
+    <h2 id="valeurs-non-controlees">Valeurs non contrôlées</h2>
+    <p>Valeurs dont la date de contrôle est vide : elles n’ont pas encore été confrontées à leur source et sont signalées « non contrôlé » dans les fiches.</p>
+    <div id="non-controlees" aria-busy="true">Chargement…</div>
+
+    <h2 id="limites">Limites</h2>
+    <p>Texte du panneau « Limites » du diagramme.</p>
+    <div id="limites-texte" aria-busy="true">Chargement…</div>
+
+  </main>
+  <footer class="doc-pied">
+    <div class="doc-pied-interieur">
+      <p>Raphaël Veil</p>
+      <p>Version <span data-donnee="version">—</span> · mise à jour le <span data-donnee="mise-a-jour-longue">—</span></p>
+    </div>
+  </footer>
+</body>
+</html>

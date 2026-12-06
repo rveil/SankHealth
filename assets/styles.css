@@ -223,6 +223,8 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
   background: var(--panel); border-top: 1px solid var(--line); font-size: 11px; color: var(--muted);
 }
 .hf-pied .signature { color: var(--ink); }
+.hf-doc { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.hf-doc a, .hf-entete .chapo a, .hf-fenetre .corps a { color: var(--accent); font-weight: 600; }
 .hf-pied .infos { margin-left: auto; display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; }
 .hf-pied .prototype { color: var(--accent); font-weight: 600; }
 .hf-lien {

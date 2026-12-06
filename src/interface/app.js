@@ -352,7 +352,8 @@ export class App extends Component {
       const ent = S.entite && this.graph.nodes[S.entite] && !(vue && vue.filtres.entite) ? ' · centré sur « ' + this.graph.nodes[S.entite].label + ' »' : '';
       const adresseVue = location.href;
       const legende = `Les flux financiers de la santé en France · ${M.PERIMETRES[S.perimetre].libelle} ${S.year}${M.YEARS[S.year] && M.YEARS[S.year].provisoire ? ' (données provisoires)' : ''}${f}${ent} · Agrégats : DREES, comptes de la santé, édition ${D.agregats.edition_drees} ; ONDAM réalisé : CCSS ; découpage de travail estimé (nœuds hachurés) · ${adresseVue} · version ${site.version}`;
-      const image = await svgAutonome(svg, { legende, fond: P.bg, encre: P.muted });
+      const signature = `${D.textes.pied_de_page.signature} · version ${site.version} · mise à jour le ${dateLongue(site.mise_a_jour)}`;
+      const image = await svgAutonome(svg, { legende, signature, fond: P.bg, encre: P.muted });
       if (format === 'svg') telecharger(image.texte, this.nomFichier('svg'), 'image/svg+xml');
       else telecharger(await pngDepuisSvg(image, 2), this.nomFichier('png'), 'image/png');
     } catch (erreur) {
@@ -498,7 +499,7 @@ export class App extends Component {
         <div class="hf-titre">
           <div class="surtitre">Cartographie interactive · Comptes de la santé</div>
           <h1>Les flux financiers de la santé en France</h1>
-          <p class="chapo">Financeurs → acteurs → intermédiaires → destinations. Survolez ou touchez un nœud pour voir le montant de chaque connecteur. <strong>Sources : DREES, comptes de la santé, édition ${D.agregats.edition_drees} ; ONDAM réalisé : Commission des comptes de la sécurité sociale.</strong></p>
+          <p class="chapo">Financeurs → acteurs → intermédiaires → destinations. Survolez ou touchez un nœud pour voir le montant de chaque connecteur. <strong>Sources : DREES, comptes de la santé, édition ${D.agregats.edition_drees} ; ONDAM réalisé : Commission des comptes de la sécurité sociale.</strong> <a href="lisez-moi.html">Comment lire ce diagramme</a>.</p>
         </div>
         <div class="reglages">
           <div class="reglage" role="group" aria-labelledby="hf-titre-annee"><div class="reglage-titre" id="hf-titre-annee">Année</div><div class="hf-puces">${annees}</div>${Y.provisoire ? html`<div class="reglage-note">Données ${S.year} provisoires</div>` : null}
@@ -614,6 +615,9 @@ export class App extends Component {
 
       <footer class="hf-pied">
         <span class="signature">${pied.signature}</span>
+        <nav class="hf-doc" aria-label="Documentation">
+          <a href="lisez-moi.html">Lisez-moi</a><a href="guide.html">Guide</a><a href="sources-et-methodes.html">Sources et méthodes</a><a href="a-propos.html">À propos</a>
+        </nav>
         <span class="infos">
           <span>Version ${site.version}</span>
           <span>Mise à jour : ${dateLongue(site.mise_a_jour)}</span>
