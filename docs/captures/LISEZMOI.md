@@ -31,3 +31,16 @@ Dossier `lot-4/`, produit par `node outils/captures.mjs docs/captures/lot-4/<ava
 ## Lot 1
 
 `lot-1/avant/` (version 0.1.0, `main` avant les lots 1, 2 et 4) et `lot-1/apres/` (branche du lot 1 réalignée sur les lots 2 et 4, version 0.4.0), produits par `node outils/captures.mjs` : vue CSBM par défaut (2023 avant, 2025 provisoire après), vue ONDAM, vue DCSi 2021, panneau « Limites » ; après seulement : fiche ONDAM, tableau des flux, téléphone.
+
+## Lot 3
+
+`lot-3/` (version 0.5.0), produites par Playwright à 1440 × 900 (ordinateur), 820 × 1180 (tablette) et 390 × 844 (téléphone) ; l'adresse de chaque vue est indiquée entre parenthèses.
+
+| Fichier | Vue |
+|---|---|
+| `filtre-menages-1440` | Filtre financeur « Ménages » : seuls les flux des ménages, aval au prorata, bandeau du total (`?financeur=menages`). |
+| `entite-isolee-1440` | Vue d'entité des médecins généralistes, sous-graphe isolé (`?entite=mg&isoler=1`). |
+| `fiche-perspective-1440`, `fiche-390` | Fiche enrichie : rang, évolution 2021-2025, par habitant, par professionnel, financement (`?entite=mg&panneau=fiche`, `?entite=mk&panneau=fiche`). |
+| `fiche-dcsi-1440` | Fiche d'un périmètre : DCSi, part du PIB, financement publié. |
+| `comparaison-1440`, `entite-comparee-820` | Comparaison avec 2021 : écarts par nœud, bandeau des limites (`?comparer=2021`). |
+| `explorer-820`, `explorer-390` | Explorer : index par type, recherche (`?panneau=explorer`). |
