@@ -1,0 +1,103 @@
+// Lot 3 — mise en perspective, index des entités et recherche.
+
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { chargerTout, ANNEES } from './aides.mjs';
+import { etatParDefaut } from '../src/etat.js';
+import { evolution, rang, parFinanceur, financementAgregat, ratios, montantEntite, contexte, effectif } from '../src/perspective.js';
+import { indexDesEntites, rechercher, normaliser, entreeDe, TYPES } from '../src/index-entites.js';
+import { grapheDeLaVue } from '../src/vue.js';
+
+const { donnees, modele } = await chargerTout();
+const E = etatParDefaut(modele);
+const Y = modele.DEFAULT_YEAR;
+const TOL = 1e-6;
+
+test('évolution : une valeur par année, variation en Md€ et en %, statut au mieux calculé', () => {
+  const ev = evolution(modele, E, 'agg_pharma');
+  assert.equal(ev.serie.length, ANNEES.length);
+  const a = ev.serie[0], b = ev.serie.at(-1);
+  assert.ok(Math.abs(ev.variation.md - (b.valeur - a.valeur)) < TOL);
+  assert.ok(Math.abs(ev.variation.pct - (b.valeur / a.valeur - 1)) < TOL);
+  assert.notEqual(ev.variation.prov.statut, 'officiel');
+  assert.equal(ev.variation.provisoire, !!modele.YEARS[b.annee].provisoire);
+  // agrégat : série publiée
+  const c = evolution(modele, E, 'perimetre.csbm');
+  for (const p of c.serie) assert.equal(p.valeur, modele.YEARS[p.annee].csbm);
+});
+
+test('rang et part : cohérents avec la vue', () => {
+  const g = grapheDeLaVue(modele, E).graphe;
+  const r = rang(g, 'agg_es_pub');
+  assert.deepEqual(r, { rang: 1, sur: Object.values(g.nodes).filter(n => n.col === 1).length });
+});
+
+test('décomposition par financeur : somme = montant de l’entité, prorata signalé en aval', () => {
+  const g = grapheDeLaVue(modele, { ...E, detail: { fin: false, off: true, dest: false } }).graphe;
+  for (const id of ['mk', 'grossistes', 'agg_salaires', 'agg_revenus']) {
+    const f = parFinanceur(modele, g, id);
+    const s = f.lignes.reduce((x, l) => x + l.valeur, 0);
+    assert.ok(Math.abs(s - g.nodes[id].value) < 1e-6 * g.nodes[id].value, `${id} : ${s} / ${g.nodes[id].value}`);
+    assert.equal(f.prorata, g.nodes[id].col > 1);
+    if (f.prorata) assert.ok(f.lignes.every(l => l.prov.statut !== 'officiel'));
+  }
+  assert.equal(parFinanceur(modele, g, 'menages'), null);
+  const fa = financementAgregat(modele, 'csbm', Y);
+  assert.ok(Math.abs(fa.lignes.reduce((x, l) => x + l.valeur, 0) - modele.YEARS[Y].csbm) < 1e-3);
+});
+
+test('ratios : rien n’est affiché sans donnée de contexte ; un ratio est calculé', () => {
+  const m = montantEntite(modele, E, 'perimetre.dcsi', Y);
+  const r = ratios(donnees, 'dcsi', m, Y, { agregat: true });
+  const ctx = contexte(donnees, Y);
+  assert.equal(!!r.parHabitant, !!ctx.population);
+  assert.equal(!!r.partPib, !!ctx.pib);
+  if (r.parHabitant) {
+    assert.ok(Math.abs(r.parHabitant.valeur - m.valeur * 1e9 / (ctx.population.valeur * 1e6)) < 1e-6);
+    assert.notEqual(r.parHabitant.prov.statut, 'officiel');
+  } else assert.ok(r.manques.includes('population'));
+  if (r.partPib) assert.ok(r.partPib.valeur > 0.05 && r.partPib.valeur < 0.2, `DCSi / PIB ${r.partPib.valeur}`);
+  // par professionnel : seulement avec un effectif publié
+  for (const id of Object.keys(donnees.perspective.correspondances_effectifs || {})) {
+    const e = effectif(donnees, id, Y);
+    const mm = montantEntite(modele, { ...E, detail: { fin: false, off: true, dest: false } }, id, Y);
+    const rr = ratios(donnees, id, mm, Y);
+    assert.equal(!!rr.parProfessionnel, !!(e && e.valeur > 0), id);
+  }
+});
+
+test('index : toutes les catégories, montants et parts cohérents, état menant à la vue d’entité', () => {
+  const ix = indexDesEntites(modele, donnees, Y);
+  for (const t of TYPES) assert.ok(ix.some(e => e.type === t.id), t.id);
+  const fin = ix.filter(e => e.type === 'financeurs' && e.niveau === 0);
+  assert.ok(Math.abs(fin.reduce((s, e) => s + e.montant, 0) - modele.YEARS[Y].csbm) < 1e-3, 'financeurs = CSBM');
+  for (const e of ix) {
+    assert.ok(e.montant > 0, e.id);
+    // l'entité existe dans la vue qu'ouvre son état
+    if (!e.etat.entite || e.etat.entite.startsWith('perimetre.')) continue;
+    const v = grapheDeLaVue(modele, { ...E, ...e.etat });
+    assert.ok(v.base.nodes[e.etat.entite], `${e.id} : présent dans la vue ${e.etat.perimetre}`);
+    assert.ok(Math.abs(v.base.nodes[e.etat.entite].value - e.montant) < 1e-6 * Math.max(1, e.montant) || e.type === 'professions', `${e.id} : montant`);
+  }
+});
+
+test('recherche : synonymes courants, accents et casse ignorés', () => {
+  const ix = indexDesEntites(modele, donnees, Y);
+  const premier = q => (rechercher(ix, q)[0] || {}).id;
+  const ids = q => rechercher(ix, q).map(e => e.id);
+  assert.ok(['mk', 'profession.kines'].includes(premier('kiné')));
+  assert.equal(premier('mutuelles'), 'amc');
+  assert.equal(premier('IJ'), 'ij');
+  assert.equal(premier('Reste à charge'), 'menages');
+  assert.ok(ids('hopital').includes('agg_es_pub'));
+  assert.ok(ids('labo').includes('agg_biologie'));
+  assert.equal(premier('DCSI'), 'perimetre.dcsi');
+  assert.deepEqual(rechercher(ix, 'zzzz'), []);
+  assert.deepEqual(rechercher(ix, '   '), []);
+  assert.equal(normaliser('Établissements — d’Île'), 'etablissements d ile');
+});
+
+test('chaque synonyme renvoie à une entité de l’index', () => {
+  const ix = indexDesEntites(modele, donnees, Y);
+  for (const s of donnees.recherche.synonymes) for (const id of s.entites) assert.ok(entreeDe(ix, modele, id), id);
+});

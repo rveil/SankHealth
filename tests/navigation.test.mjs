@@ -115,6 +115,45 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       assert.equal(await debordement(page), 0);
     });
 
+    await t.test('explorer : index par type, recherche au clavier, vue d’entité', async () => {
+      await page.goto(env.adresse);
+      await page.waitForSelector('[data-noeud]');
+      await page.locator('body').press('/');
+      const champ = page.getByLabel(/Rechercher un financeur/);
+      await champ.waitFor();
+      assert.equal(await page.evaluate(() => document.activeElement.id), 'hf-recherche-champ', 'focus dans le champ');
+      assert.equal(parametres().get('panneau'), 'explorer');
+      for (const titre of ['Périmètres', 'Financeurs', 'Professions', 'Destinations (emploi des ressources)']) {
+        assert.ok(await page.getByRole('heading', { name: titre, exact: true }).isVisible(), titre);
+      }
+      await champ.fill('mutuelles');
+      assert.match(await page.locator('.hf-explorer-liste button').first().textContent(), /Organismes complémentaires/);
+      assert.match(await page.locator('#hf-recherche-etat').textContent(), /résultat/);
+      // flèche bas puis Entrée : ouvre la vue de l'entité
+      await champ.press('ArrowDown');
+      await page.keyboard.press('Enter');
+      await page.locator('#hf-fiche-titre').waitFor();
+      assert.equal(parametres().get('entite'), 'amc');
+      assert.match(await page.locator('.hf-perspective').textContent(), /Évolution 2021-\d{4}/);
+      await page.keyboard.press('Escape');
+      // Entrée dans le champ ouvre le premier résultat
+      await page.getByRole('button', { name: 'Explorer', exact: true }).click();
+      await page.getByLabel(/Rechercher un financeur/).fill('IJ');
+      await page.keyboard.press('Enter');
+      await page.locator('#hf-fiche-titre').waitFor();
+      assert.equal(parametres().get('perimetre'), 'ondam');
+      assert.match(await page.locator('#hf-fiche-titre').textContent(), /Indemnités journalières/);
+      await page.keyboard.press('Escape');
+    });
+
+    await t.test('fiche d’un périmètre', async () => {
+      await page.goto(env.adresse + '?entite=perimetre.dcsi&panneau=fiche&perimetre=dcsi');
+      await page.locator('#hf-fiche-titre').waitFor();
+      assert.match(await page.locator('#hf-fiche-titre').textContent(), /Dépense courante de santé/);
+      assert.match(await page.locator('.hf-fenetre').textContent(), /Financement \(publié\)/);
+      await page.keyboard.press('Escape');
+    });
+
     await t.test('aucune requête hors origine, aucune erreur en console', () => {
       assert.deepEqual(journal.horsOrigine, []);
       assert.deepEqual(journal.erreurs, []);

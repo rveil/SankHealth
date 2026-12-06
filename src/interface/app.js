@@ -14,6 +14,7 @@ import { rendreDiagramme } from './diagramme.js';
 import { contenuFiche, Fiche, dePerimetre } from './fiche.js';
 import { Limites } from './limites.js';
 import { TableauFlux } from './tableau.js';
+import { Explorer } from './explorer.js';
 import { NEUTRE } from './couleurs.js';
 import { encreSur } from './contraste.js';
 import { svgAutonome, pngDepuisSvg, telecharger } from './export-image.js';
@@ -24,6 +25,7 @@ import { legendeDeLaVue } from '../legende.js';
 import { lireEtat, ecrireEtat, etatParDefaut, CHAMPS_ADRESSE } from '../etat.js';
 import { libelleFiltres, filtresActifs } from '../vue.js';
 import { PRORATA } from '../filtres.js';
+import { estPerimetre } from '../perspective.js';
 
 const DETAIL_VIDE = { fin: false, off: false, dest: false };
 const MODES_COULEUR = [
@@ -270,6 +272,11 @@ export class App extends Component {
       else if (S.presentation) this.basculerPresentation(false);
       return;
     }
+    if (e.key === '/' && !fenetre && !e.ctrlKey && !e.metaKey && !e.altKey && !SAISIE.test((e.target && e.target.tagName) || '')) {
+      e.preventDefault();
+      this.setState({ panneau: 'explorer' });
+      return;
+    }
     if ((e.key === 'p' || e.key === 'P') && !fenetre && !e.ctrlKey && !e.metaKey && !e.altKey && !SAISIE.test((e.target && e.target.tagName) || '')) {
       e.preventDefault();
       this.basculerPresentation();
@@ -456,7 +463,7 @@ export class App extends Component {
     // Entité choisie (vue d'entité) et filtres actifs
     const vue = this.vue;
     const nEntite = S.entite && vue && (vue.graphe.nodes[S.entite] || vue.base.nodes[S.entite]);
-    const fiche = S.panneau === 'fiche' && nEntite ? contenuFiche(this, S.entite) : null;
+    const fiche = S.panneau === 'fiche' && (nEntite || estPerimetre(S.entite)) ? contenuFiche(this, S.entite) : null;
     const filtres = vue ? filtresActifs(M, S) : null;
     const libFiltre = vue && vue.filtre ? libelleFiltres(M, filtres, nEntite ? nEntite.label : S.entite) : '';
     // montants obtenus au prorata (une partie seulement d'un flux d'origine)
@@ -532,6 +539,7 @@ export class App extends Component {
       <main class="hf-principal">
         <div class="hf-outils">
           <span class="hf-titre-presentation">${perim.libelle} ${S.year} · Les flux financiers de la santé en France</span>
+          <button type="button" class="hf-outil hf-explorer-bouton" aria-keyshortcuts="/" title="Explorer et rechercher (touche /)" onClick=${set({ panneau: 'explorer' })}>Explorer</button>
           <button type="button" class="hf-outil" onClick=${set({ panneau: 'tableau' })}>Tableau des flux</button>
           <button type="button" class="hf-outil" onClick=${this.copierLien} title="Copier l’adresse de la vue affichée">${S.lienCopie === 'ok' ? 'Lien copié' : 'Copier le lien'}</button>
           ${S.lienCopie === 'echec' ? html`<input class="hf-lien-copie" readonly value=${location.href} aria-label="Adresse de la vue à copier" onFocus=${e => e.target.select()} />` : null}
@@ -587,6 +595,7 @@ export class App extends Component {
       <${Fiche} fiche=${fiche} fermer=${this.fermer} app=${this} />
       ${S.panneau === 'limites' ? html`<${Limites} textes=${D.textes} fermer=${this.fermer} />` : null}
       ${S.panneau === 'tableau' ? html`<${TableauFlux} app=${this} fermer=${this.fermer} />` : null}
+      ${S.panneau === 'explorer' ? html`<${Explorer} app=${this} fermer=${this.fermer} />` : null}
     </div>`;
   }
 }

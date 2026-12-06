@@ -3,10 +3,12 @@
 // sources.
 
 import { html } from './html.js';
-import { fmt, fmtPrecis, fmtFourchette, pct, pctFourchette } from '../format.js';
+import { fmt, fmtPrecis, fmtFourchette, pct, pctFourchette, fmtEuros, fmtEcart, pctEcart } from '../format.js';
+import { estPerimetre, PREFIXE_PERIMETRE, evolution, rang, parFinanceur, financementAgregat, ratios, montantEntite } from '../perspective.js';
 import { LIBELLES_STATUT } from '../statut.js';
 import { texteDuNoeud } from '../fiches.js';
 import { Fenetre } from './fenetre.js';
+import { PRORATA } from '../filtres.js';
 
 // « de la CSBM », « de l'ONDAM », « de la DCSi »
 export function dePerimetre(libelle) {
@@ -16,7 +18,10 @@ export function dePerimetre(libelle) {
 // Contenu de la fiche du nœud id dans le graphe affiché.
 export function contenuFiche(app, id) {
   const { modele, donnees } = app.props;
-  const g = app.graph;
+  if (estPerimetre(id)) return ficheDuPerimetre(app, id.slice(PREFIXE_PERIMETRE.length));
+  const base = app.vue ? app.vue.base : app.graph;
+  const filtree = !!(app.graph && app.graph.filtre && app.graph.nodes[id]);
+  const g = filtree ? app.graph : base;
   const n = g && g.nodes[id];
   if (!n) return null;
   const S = app.state;
@@ -35,7 +40,7 @@ export function contenuFiche(app, id) {
   // Montant et part : ceux de la vue affichée.
   const perim = modele.PERIMETRES[S.perimetre];
   const provisoire = modele.YEARS[S.year] && modele.YEARS[S.year].provisoire;
-  const montantLibelle = `Montant · ${perim.libelle} ${S.year}${provisoire ? ' (données provisoires)' : ''}`;
+  const montantLibelle = `Montant · ${perim.libelle} ${S.year}${provisoire ? ' (données provisoires)' : ''}${filtree ? ' · vue filtrée' : ''}`;
   const partLibelle = 'Part ' + dePerimetre(perim.libelle);
 
   // Flux amont et aval (vue affichée)
@@ -59,11 +64,100 @@ export function contenuFiche(app, id) {
     montant: fmt(n.value), montantLibelle,
     // Fourchette d'une estimation, quand les profils d'emploi en donnent une.
     fourchette: n.fourchette ? 'Estimation : ' + fmtFourchette(n.fourchette) : null,
-    part: pct(n.value, g.totalPerimetre), partLibelle,
+    part: pct(n.value, g.totalPerimetre != null ? g.totalPerimetre : g.total), partLibelle,
+    perspective: perspectiveDuNoeud(app, id, base),
     ecarts: S.perimetre === 'csbm' ? ecartsDuNoeud(app, n) : null,
     flux, fluxTitre, couleur: app.nodeColor(n),
     sources: sourcesFiche(modele, n, texte, S.perimetre).map(s => ({ id: s, ...donnees.sources.sources[s] })).filter(s => s.libelle),
   };
+}
+
+// Mise en perspective (lot 3) : rang, financeurs, évolution, ratios.
+function perspectiveDuNoeud(app, id, base) {
+  const { modele, donnees } = app.props, S = app.state;
+  const nb = base && base.nodes[id];
+  if (!nb) return null;
+  const r = rang(base, id);
+  const fin = parFinanceur(modele, base, id);
+  const ev = evolution(modele, S, id);
+  const montant = { valeur: nb.value, prov: nb.prov };
+  const ra = ratios(donnees, id, montant, S.year);
+  return mettreEnForme(app, { rang: r, financeurs: fin, evolution: ev, ratios: ra, sourcesContexte: sourcesContexte(donnees, ra) });
+}
+
+// Fiche d'un périmètre (CSBM, DCSi, ONDAM) : agrégat publié et contexte.
+function ficheDuPerimetre(app, p) {
+  const { modele, donnees } = app.props, S = app.state;
+  const perim = modele.PERIMETRES[p];
+  if (!perim) return null;
+  const Y = modele.YEARS[S.year];
+  const m = montantEntite(modele, S, PREFIXE_PERIMETRE + p, S.year);
+  const ev = evolution(modele, S, PREFIXE_PERIMETRE + p);
+  const ra = ratios(donnees, p, m, S.year, { agregat: true });
+  const fin = financementAgregat(modele, p, S.year);
+  const textes = donnees.textes;
+  const texte = gabaritPerimetre(perim, Y, S.year);
+  const lignesFin = fin ? fin.lignes.map(l => ({ label: '← ' + l.label, value: fmt(l.valeur), couleur: ([...modele.FIN_DETAIL, ...modele.FINANCEURS].find(f => f.id === l.id) || {}).color || '#999' })) : [];
+  return {
+    titre: perim.nom_complet + ' (' + perim.libelle + ')', nature: 'Périmètre', role: texte, aValider: false, methode: null,
+    statut: m.prov.statut, controle: m.prov.controle,
+    montant: fmt(m.valeur), montantLibelle: `Montant · ${S.year}${Y.provisoire ? ' (données provisoires)' : ''}`,
+    fourchette: null,
+    part: ra.partPib ? pct(ra.partPib.valeur, 1) : '—', partLibelle: 'Part du PIB',
+    ecarts: null, flux: lignesFin, fluxTitre: lignesFin.length ? 'Financement (publié)' : '', couleur: 'var(--accent)',
+    perspective: mettreEnForme(app, { rang: null, financeurs: null, evolution: ev, ratios: ra, sourcesContexte: sourcesContexte(donnees, ra) }),
+    sources: [p === 'ondam' ? Y.enr.ondam.source : 'drees_cns', ...sourcesContexte(donnees, ra)]
+      .map(s => ({ id: s, ...(donnees.sources.sources[s] || {}) })).filter(s => s.libelle),
+    perimetre: p,
+  };
+  void textes;
+}
+function gabaritPerimetre(perim, Y, annee) {
+  return perim.nom_complet + '. ' + perim.note.replace('{montant}', fmt(Y[perim.id])).replace('{annee}', annee);
+}
+
+function sourcesContexte(donnees, ra) {
+  const P = donnees.perspective, s = [];
+  if (!P) return s;
+  if (ra.parHabitant) s.push(P.population.source);
+  if (ra.partPib) s.push(P.pib.source);
+  if (ra.parProfessionnel) s.push(P.effectifs.source);
+  return [...new Set(s)];
+}
+
+// Mise en forme des éléments de perspective pour l'affichage.
+function mettreEnForme(app, x) {
+  const { modele } = app.props, S = app.state;
+  const lignes = [];
+  if (x.rang && x.rang.sur > 1) lignes.push({ id: 'rang', libelle: 'Rang', texte: `${x.rang.rang}${x.rang.rang === 1 ? 'er' : 'e'} sur ${x.rang.sur} dans sa colonne (vue affichée)`, statut: null });
+  const ev = x.evolution;
+  if (ev && ev.variation) {
+    const v = ev.variation;
+    lignes.push({
+      id: 'evolution', libelle: `Évolution ${v.de}-${v.a}`,
+      texte: `${fmtEcart(v.md)}${v.pct != null ? ' (' + pctEcart(v.pct) + ')' : ''}, en euros courants${v.provisoire ? ` ; ${v.a} provisoire` : ''}`,
+      statut: v.prov.statut, serie: ev.serie,
+    });
+  }
+  const ra = x.ratios;
+  if (ra.parHabitant) lignes.push({ id: 'habitant', libelle: 'Par habitant', texte: `≈ ${fmtEuros(ra.parHabitant.valeur)} par habitant en ${ra.annee}${ra.parHabitant.provisoire ? ' (population provisoire)' : ''}`, statut: ra.parHabitant.prov.statut });
+  if (ra.partPib) lignes.push({ id: 'pib', libelle: 'Part du PIB', texte: `${pct(ra.partPib.valeur, 1)} du PIB en ${ra.annee} (${fmt(ra.partPib.pib)}${ra.partPib.provisoire ? ', provisoire' : ''})`, statut: ra.partPib.prov.statut });
+  if (ra.parProfessionnel) {
+    const p = ra.parProfessionnel;
+    lignes.push({
+      id: 'professionnel', libelle: 'Par professionnel',
+      texte: `≈ ${fmtEuros(p.valeur)} par professionnel en ${ra.annee} (${p.libelle} : ${p.effectif.toLocaleString('fr-FR')}${p.champ ? ', ' + p.champ : ''})`,
+      note: 'Dépense rapportée à un effectif, et non un revenu : elle couvre aussi les charges, les prélèvements et les achats.',
+      statut: p.prov.statut,
+    });
+  }
+  const manques = ra.manques.length ? `Non disponible pour ${ra.annee} : ${ra.manques.join(', ')} (source non intégrée ou non publiée).` : null;
+  const fin = x.financeurs && x.financeurs.lignes.length ? {
+    prorata: x.financeurs.prorata,
+    lignes: x.financeurs.lignes.map(l => ({ label: l.label, valeur: fmt(l.valeur), part: pct(l.part, 1), largeur: Math.max(1, Math.round(100 * l.part)), couleur: app.nodeColor({ kind: 'financeur', id: l.id }) })),
+  } : null;
+  void modele; void S;
+  return { lignes, financeurs: fin, manques };
 }
 
 // Sources de la fiche : celles du texte, puis, en vue CSBM, celles du profil
@@ -143,7 +237,8 @@ export function Fiche({ fiche, fermer, app }) {
           <button type="button" class="hf-outil" onClick=${app.voirDansLeDiagramme}>Voir dans le diagramme</button>
           <button type="button" class="hf-outil" onClick=${() => app.setState({ panneau: null, isoler: true, hoverNode: null, yOver: {} })}>N’afficher que ses flux</button>
         </div>` : null}
-        <div class="rubrique">${fiche.fluxTitre}</div>
+        ${fiche.perspective ? html`<${Perspective} p=${fiche.perspective} />` : null}
+        ${fiche.fluxTitre ? html`<div class="rubrique">${fiche.fluxTitre}</div>` : null}
         <div class="flux">
           ${fiche.flux.map(c => html`<div class="flux-ligne">
             <span class="flux-nom"><span class="flux-point" style=${{ background: c.couleur }}></span><span>${c.label}</span></span>
@@ -158,4 +253,49 @@ export function Fiche({ fiche, fermer, app }) {
         </div>
       </div>
   <//>`;
+}
+
+// Petit graphique de la série (SVG), année provisoire en point creux.
+function Courbe({ serie }) {
+  const W = 168, H = 40, m = 4;
+  const vals = serie.map(p => p.valeur);
+  const min = Math.min(...vals), max = Math.max(...vals), e = max - min || 1;
+  const x = i => m + (W - 2 * m) * (serie.length > 1 ? i / (serie.length - 1) : 0.5);
+  const y = v => H - m - (H - 2 * m) * (v - min) / e;
+  const pts = serie.map((p, i) => `${x(i).toFixed(1)},${y(p.valeur).toFixed(1)}`).join(' ');
+  const desc = serie.map(p => `${p.annee} : ${fmt(p.valeur)}${p.provisoire ? ' (provisoire)' : ''}`).join(', ');
+  return html`<svg class="hf-courbe" width=${W} height=${H} viewBox=${`0 0 ${W} ${H}`} role="img" aria-label=${'Série, euros courants : ' + desc}>
+    <polyline points=${pts} fill="none" stroke="currentColor" stroke-width="1.6" />
+    ${serie.map((p, i) => html`<circle cx=${x(i)} cy=${y(p.valeur)} r="2.6" fill=${p.provisoire ? 'var(--panel)' : 'currentColor'} stroke="currentColor" stroke-width="1.2"><title>${p.annee} : ${fmt(p.valeur)}${p.provisoire ? ' (provisoire)' : ''}</title></circle>`)}
+  </svg>`;
+}
+
+const pastille = statut => statut ? html`<span class=${'hf-statut ' + statut}>${LIBELLES_STATUT[statut]}</span>` : null;
+
+// Rubrique « Mise en perspective » de la fiche.
+function Perspective({ p }) {
+  if (!p.lignes.length && !p.financeurs && !p.manques) return null;
+  return html`<div class="hf-perspective">
+    <div class="rubrique">Mise en perspective</div>
+    <dl class="hf-perspective-liste">
+      ${p.lignes.map(l => html`<div class="hf-perspective-ligne" data-ratio=${l.id}>
+        <dt>${l.libelle}</dt>
+        <dd>
+          ${l.serie ? html`<${Courbe} serie=${l.serie} />` : null}
+          <span class="hf-num">${l.texte}</span> ${pastille(l.statut)}
+          ${l.note ? html`<div class="hf-perspective-note">${l.note}</div>` : null}
+        </dd>
+      </div>`)}
+    </dl>
+    ${p.manques ? html`<p class="hf-perspective-note">${p.manques}</p>` : null}
+    ${p.financeurs ? html`<div class="hf-financeurs">
+      <div class="rubrique">Financement${p.financeurs.prorata ? ' (au prorata)' : ''}</div>
+      ${p.financeurs.prorata ? html`<p class="hf-perspective-note"><span class="hf-statut calcule">Calculé</span> ${PRORATA}</p>` : null}
+      ${p.financeurs.lignes.map(l => html`<div class="hf-barre-fin">
+        <span class="nom">${l.label}</span>
+        <span class="jauge" aria-hidden="true"><span style=${{ width: l.largeur + '%', background: l.couleur }}></span></span>
+        <span class="hf-num valeur">${l.valeur} · ${l.part}</span>
+      </div>`)}
+    </div>` : null}
+  </div>`;
 }

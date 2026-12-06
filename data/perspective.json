@@ -1,0 +1,7 @@
+{
+  "description": "Données de mise en perspective (lot 3) : population, PIB, effectifs de professionnels de santé. Chaque série est un enregistrement chiffré (source, référence, statut, date de contrôle). Une année absente n'est pas affichée.",
+  "population": null,
+  "pib": null,
+  "effectifs": null,
+  "correspondances_effectifs": {}
+}
