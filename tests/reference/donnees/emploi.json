@@ -1,47 +1,209 @@
 {
   "description": "Bloc « emploi des ressources » : ce que les offreurs et les intermédiaires font de l'argent reçu (salaires, revenus libéraux, charges externes, biens et importations, prélèvements, autres). Ces répartitions relèvent des comptes des offreurs ; toutes sont, à ce stade, des hypothèses du prototype.",
   "destinations": [
-    {"id": "sal_med_hosp", "libelle": "Médecins hospitaliers", "famille": "salaires"},
-    {"id": "sal_internes", "libelle": "Internes / FFI", "famille": "salaires"},
-    {"id": "sal_cadres", "libelle": "Cadres & dirigeants hosp.", "famille": "salaires"},
-    {"id": "sal_ide", "libelle": "IDE salariés", "famille": "salaires"},
-    {"id": "sal_as", "libelle": "Aides-soignants", "famille": "salaires"},
-    {"id": "sal_paramed", "libelle": "Autres paramédicaux sal.", "famille": "salaires"},
-    {"id": "sal_admin", "libelle": "Pers. administratifs / tech.", "famille": "salaires"},
-    {"id": "sal_prive", "libelle": "Salariés du privé (cliniques, officines, biologie, DM)", "famille": "salaires"},
-    {"id": "rev_mg", "libelle": "Rev. médecins généralistes", "famille": "revenus"},
-    {"id": "rev_ms", "libelle": "Rev. médecins spécialistes", "famille": "revenus"},
-    {"id": "rev_ide", "libelle": "Rev. IDE libéraux", "famille": "revenus"},
-    {"id": "rev_mk", "libelle": "Rev. masseurs-kinés", "famille": "revenus"},
-    {"id": "rev_autres_ps", "libelle": "Rev. autres PS libéraux", "famille": "revenus"},
-    {"id": "rev_dentistes", "libelle": "Rev. chirurgiens-dentistes", "famille": "revenus"},
-    {"id": "rev_biologistes", "libelle": "Rev. biologistes", "famille": "revenus"},
-    {"id": "rev_transporteurs", "libelle": "Rev. transporteurs", "famille": "revenus"},
-    {"id": "rev_pharma", "libelle": "Rev. pharmaciens titulaires", "famille": "revenus"},
-    {"id": "rev_opticiens", "libelle": "Rev. opticiens indép.", "famille": "revenus"},
-    {"id": "rev_distrib_dm", "libelle": "Rev. distributeurs DM", "famille": "revenus"},
-    {"id": "chg_loyers", "libelle": "Loyers / immobilier", "famille": "charges"},
-    {"id": "chg_energie", "libelle": "Énergie / fluides", "famille": "charges"},
-    {"id": "chg_maintenance", "libelle": "Maintenance / sous-traitance tech.", "famille": "charges"},
-    {"id": "chg_services", "libelle": "Services administratifs (assur., compta., info.)", "famille": "charges"},
-    {"id": "chg_restauration", "libelle": "Restauration / blanchisserie / nettoyage", "famille": "charges"},
-    {"id": "chg_financiers", "libelle": "Frais financiers", "famille": "charges"},
-    {"id": "chg_autres", "libelle": "Autres charges externes", "famille": "charges"},
-    {"id": "bien_medicaments", "libelle": "Produits de santé finis (médicaments)", "famille": "biens"},
-    {"id": "bien_dm", "libelle": "Dispositifs médicaux finis", "famille": "biens"},
-    {"id": "bien_equip", "libelle": "Équipements lourds", "famille": "biens"},
-    {"id": "bien_api", "libelle": "Matières premières & API", "famille": "biens"},
-    {"id": "bien_consommables", "libelle": "Consommables médicaux", "famille": "biens"},
-    {"id": "prelevements", "libelle": "Prélèvements obligatoires", "famille": "prelevements"},
-    {"id": "autres", "libelle": "Autres (dividendes, réserves, écarts)", "famille": "autres"}
+    {
+      "id": "sal_med_hosp",
+      "libelle": "Médecins hospitaliers",
+      "famille": "salaires"
+    },
+    {
+      "id": "sal_internes",
+      "libelle": "Internes / FFI",
+      "famille": "salaires"
+    },
+    {
+      "id": "sal_cadres",
+      "libelle": "Cadres & dirigeants hosp.",
+      "famille": "salaires"
+    },
+    {
+      "id": "sal_ide",
+      "libelle": "IDE salariés",
+      "famille": "salaires"
+    },
+    {
+      "id": "sal_as",
+      "libelle": "Aides-soignants",
+      "famille": "salaires"
+    },
+    {
+      "id": "sal_paramed",
+      "libelle": "Autres paramédicaux sal.",
+      "famille": "salaires"
+    },
+    {
+      "id": "sal_admin",
+      "libelle": "Pers. administratifs / tech.",
+      "famille": "salaires"
+    },
+    {
+      "id": "sal_prive",
+      "libelle": "Salariés du privé (cliniques, officines, biologie, DM)",
+      "famille": "salaires"
+    },
+    {
+      "id": "rev_mg",
+      "libelle": "Rev. médecins généralistes",
+      "famille": "revenus"
+    },
+    {
+      "id": "rev_ms",
+      "libelle": "Rev. médecins spécialistes",
+      "famille": "revenus"
+    },
+    {
+      "id": "rev_ide",
+      "libelle": "Rev. IDE libéraux",
+      "famille": "revenus"
+    },
+    {
+      "id": "rev_mk",
+      "libelle": "Rev. masseurs-kinés",
+      "famille": "revenus"
+    },
+    {
+      "id": "rev_autres_ps",
+      "libelle": "Rev. autres PS libéraux",
+      "famille": "revenus"
+    },
+    {
+      "id": "rev_dentistes",
+      "libelle": "Rev. chirurgiens-dentistes",
+      "famille": "revenus"
+    },
+    {
+      "id": "rev_biologistes",
+      "libelle": "Rev. biologistes",
+      "famille": "revenus"
+    },
+    {
+      "id": "rev_transporteurs",
+      "libelle": "Rev. transporteurs",
+      "famille": "revenus"
+    },
+    {
+      "id": "rev_pharma",
+      "libelle": "Rev. pharmaciens titulaires",
+      "famille": "revenus"
+    },
+    {
+      "id": "rev_opticiens",
+      "libelle": "Rev. opticiens indép.",
+      "famille": "revenus"
+    },
+    {
+      "id": "rev_distrib_dm",
+      "libelle": "Rev. distributeurs DM",
+      "famille": "revenus"
+    },
+    {
+      "id": "chg_loyers",
+      "libelle": "Loyers / immobilier",
+      "famille": "charges"
+    },
+    {
+      "id": "chg_energie",
+      "libelle": "Énergie / fluides",
+      "famille": "charges"
+    },
+    {
+      "id": "chg_maintenance",
+      "libelle": "Maintenance / sous-traitance tech.",
+      "famille": "charges"
+    },
+    {
+      "id": "chg_services",
+      "libelle": "Services administratifs (assur., compta., info.)",
+      "famille": "charges"
+    },
+    {
+      "id": "chg_restauration",
+      "libelle": "Restauration / blanchisserie / nettoyage",
+      "famille": "charges"
+    },
+    {
+      "id": "chg_financiers",
+      "libelle": "Frais financiers",
+      "famille": "charges"
+    },
+    {
+      "id": "chg_autres",
+      "libelle": "Autres charges externes",
+      "famille": "charges"
+    },
+    {
+      "id": "bien_medicaments",
+      "libelle": "Produits de santé finis (médicaments)",
+      "famille": "biens"
+    },
+    {
+      "id": "bien_dm",
+      "libelle": "Dispositifs médicaux finis",
+      "famille": "biens"
+    },
+    {
+      "id": "bien_equip",
+      "libelle": "Équipements lourds",
+      "famille": "biens"
+    },
+    {
+      "id": "bien_api",
+      "libelle": "Matières premières & API",
+      "famille": "biens"
+    },
+    {
+      "id": "bien_consommables",
+      "libelle": "Consommables médicaux",
+      "famille": "biens"
+    },
+    {
+      "id": "prelevements",
+      "libelle": "Prélèvements obligatoires",
+      "famille": "prelevements"
+    },
+    {
+      "id": "autres",
+      "libelle": "Autres (dividendes, réserves, écarts)",
+      "famille": "autres"
+    }
   ],
   "regroupements_destinations": [
-    {"id": "agg_salaires", "libelle": "Salaires", "famille": "salaires", "ordre": 0},
-    {"id": "agg_revenus", "libelle": "Revenus libéraux", "famille": "revenus", "ordre": 1},
-    {"id": "agg_charges", "libelle": "Charges externes", "famille": "charges", "ordre": 2},
-    {"id": "agg_biens_dest", "libelle": "Biens & imports", "famille": "biens", "ordre": 3},
-    {"id": "agg_prelev", "libelle": "Prélèvements obligatoires", "famille": "prelevements", "ordre": 4},
-    {"id": "agg_autres", "libelle": "Autres (dividendes, réserves)", "famille": "autres", "ordre": 5}
+    {
+      "id": "agg_salaires",
+      "libelle": "Salaires",
+      "famille": "salaires",
+      "ordre": 0
+    },
+    {
+      "id": "agg_revenus",
+      "libelle": "Revenus libéraux",
+      "famille": "revenus",
+      "ordre": 1
+    },
+    {
+      "id": "agg_charges",
+      "libelle": "Charges externes",
+      "famille": "charges",
+      "ordre": 2
+    },
+    {
+      "id": "agg_biens_dest",
+      "libelle": "Biens & imports",
+      "famille": "biens",
+      "ordre": 3
+    },
+    {
+      "id": "agg_prelev",
+      "libelle": "Prélèvements obligatoires",
+      "famille": "prelevements",
+      "ordre": 4
+    },
+    {
+      "id": "agg_autres",
+      "libelle": "Autres (dividendes, réserves)",
+      "famille": "autres",
+      "ordre": 5
+    }
   ],
   "parts_importees": {
     "valeurs": {
@@ -67,7 +229,12 @@
       "categorie": "interm",
       "couleur": "#2f9d96"
     },
-    {"id": "grossistes", "libelle": "Grossistes-répartiteurs", "categorie": "interm", "couleur": "#d98a3c"}
+    {
+      "id": "grossistes",
+      "libelle": "Grossistes-répartiteurs",
+      "categorie": "interm",
+      "couleur": "#d98a3c"
+    }
   ],
   "blocs": {
     "salaires_hospitaliers": {
@@ -107,7 +274,11 @@
       "methode": "Charges externes des établissements en part des recettes (total 13 %) ; saisies à la main dans le prototype."
     },
     "charges_cabinet": {
-      "valeurs": {"chg_loyers": 0.05, "chg_services": 0.06, "chg_autres": 0.07},
+      "valeurs": {
+        "chg_loyers": 0.05,
+        "chg_services": 0.06,
+        "chg_autres": 0.07
+      },
       "unite": "part",
       "annee": 2023,
       "statut": "estime",
@@ -121,182 +292,494 @@
     {
       "id": "etab_public",
       "libelle": "Établissements publics",
-      "applique_a": ["aphp", "chu_chr", "ch", "autres_pub"],
-      "composantes": [
-        {"bloc": "salaires_hospitaliers", "facteur": 0.66},
-        {"parts": {"centrales": 0.16}},
-        {"bloc": "charges_hospitalieres"},
-        {"parts": {"prelevements": 0.05}}
+      "applique_a": [
+        "aphp",
+        "chu_chr",
+        "ch",
+        "autres_pub"
       ],
-      "unite": "part",
-      "annee": 2023,
-      "statut": "estime",
-      "source": "prototype",
-      "reference": "",
-      "date_controle": null,
-      "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      "composantes": [
+        {
+          "bloc": "salaires_hospitaliers",
+          "valeur": 0.66,
+          "unite": "part",
+          "annee": 2023,
+          "statut": "estime",
+          "source": "prototype",
+          "reference": "",
+          "date_controle": null,
+          "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+        },
+        {
+          "valeurs": {
+            "centrales": 0.16
+          },
+          "unite": "part",
+          "annee": 2023,
+          "statut": "estime",
+          "source": "prototype",
+          "reference": "",
+          "date_controle": null,
+          "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+        },
+        {
+          "bloc": "charges_hospitalieres",
+          "valeur": 1,
+          "unite": "part",
+          "annee": 2023,
+          "statut": "estime",
+          "source": "prototype",
+          "reference": "",
+          "date_controle": null,
+          "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+        },
+        {
+          "valeurs": {
+            "prelevements": 0.05
+          },
+          "unite": "part",
+          "annee": 2023,
+          "statut": "estime",
+          "source": "prototype",
+          "reference": "",
+          "date_controle": null,
+          "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+        }
+      ]
     },
     {
       "id": "espic",
       "libelle": "ESPIC",
-      "applique_a": ["espic"],
-      "composantes": [
-        {"bloc": "salaires_hospitaliers", "facteur": 0.5},
-        {"parts": {"sal_prive": 0.1, "rev_ms": 0.04, "centrales": 0.11}},
-        {"bloc": "charges_hospitalieres"},
-        {"parts": {"prelevements": 0.05}}
+      "applique_a": [
+        "espic"
       ],
-      "unite": "part",
-      "annee": 2023,
-      "statut": "estime",
-      "source": "prototype",
-      "reference": "",
-      "date_controle": null,
-      "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      "composantes": [
+        {
+          "bloc": "salaires_hospitaliers",
+          "valeur": 0.5,
+          "unite": "part",
+          "annee": 2023,
+          "statut": "estime",
+          "source": "prototype",
+          "reference": "",
+          "date_controle": null,
+          "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+        },
+        {
+          "valeurs": {
+            "sal_prive": 0.1,
+            "rev_ms": 0.04,
+            "centrales": 0.11
+          },
+          "unite": "part",
+          "annee": 2023,
+          "statut": "estime",
+          "source": "prototype",
+          "reference": "",
+          "date_controle": null,
+          "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+        },
+        {
+          "bloc": "charges_hospitalieres",
+          "valeur": 1,
+          "unite": "part",
+          "annee": 2023,
+          "statut": "estime",
+          "source": "prototype",
+          "reference": "",
+          "date_controle": null,
+          "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+        },
+        {
+          "valeurs": {
+            "prelevements": 0.05
+          },
+          "unite": "part",
+          "annee": 2023,
+          "statut": "estime",
+          "source": "prototype",
+          "reference": "",
+          "date_controle": null,
+          "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+        }
+      ]
     },
     {
       "id": "cliniques",
       "libelle": "Cliniques privées",
-      "applique_a": ["cliniques"],
-      "composantes": [
-        {"parts": {"sal_prive": 0.26, "rev_ms": 0.17, "rev_mg": 0.03, "centrales": 0.12}},
-        {"bloc": "charges_hospitalieres", "facteur": 1.05},
-        {"parts": {"chg_financiers": 0.02, "prelevements": 0.05, "autres": 0.1}}
+      "applique_a": [
+        "cliniques"
       ],
-      "unite": "part",
-      "annee": 2023,
-      "statut": "estime",
-      "source": "prototype",
-      "reference": "",
-      "date_controle": null,
-      "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      "composantes": [
+        {
+          "valeurs": {
+            "sal_prive": 0.26,
+            "rev_ms": 0.17,
+            "rev_mg": 0.03,
+            "centrales": 0.12
+          },
+          "unite": "part",
+          "annee": 2023,
+          "statut": "estime",
+          "source": "prototype",
+          "reference": "",
+          "date_controle": null,
+          "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+        },
+        {
+          "bloc": "charges_hospitalieres",
+          "valeur": 1.05,
+          "unite": "part",
+          "annee": 2023,
+          "statut": "estime",
+          "source": "prototype",
+          "reference": "",
+          "date_controle": null,
+          "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+        },
+        {
+          "valeurs": {
+            "chg_financiers": 0.02,
+            "prelevements": 0.05,
+            "autres": 0.1
+          },
+          "unite": "part",
+          "annee": 2023,
+          "statut": "estime",
+          "source": "prototype",
+          "reference": "",
+          "date_controle": null,
+          "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+        }
+      ]
     },
     {
       "id": "mg",
       "libelle": "Médecins généralistes",
-      "applique_a": ["mg"],
-      "composantes": [
-        {"parts": {"rev_mg": 0.5}},
-        {"bloc": "charges_cabinet", "facteur": 1},
-        {"parts": {"sal_prive": 0.08, "prelevements": 0.2, "bien_consommables": 0.04}}
+      "applique_a": [
+        "mg"
       ],
-      "unite": "part",
-      "annee": 2023,
-      "statut": "estime",
-      "source": "prototype",
-      "reference": "",
-      "date_controle": null,
-      "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      "composantes": [
+        {
+          "valeurs": {
+            "rev_mg": 0.5
+          },
+          "unite": "part",
+          "annee": 2023,
+          "statut": "estime",
+          "source": "prototype",
+          "reference": "",
+          "date_controle": null,
+          "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+        },
+        {
+          "bloc": "charges_cabinet",
+          "valeur": 1,
+          "unite": "part",
+          "annee": 2023,
+          "statut": "estime",
+          "source": "prototype",
+          "reference": "",
+          "date_controle": null,
+          "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+        },
+        {
+          "valeurs": {
+            "sal_prive": 0.08,
+            "prelevements": 0.2,
+            "bien_consommables": 0.04
+          },
+          "unite": "part",
+          "annee": 2023,
+          "statut": "estime",
+          "source": "prototype",
+          "reference": "",
+          "date_controle": null,
+          "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+        }
+      ]
     },
     {
       "id": "ms",
       "libelle": "Médecins spécialistes",
-      "applique_a": ["ms"],
-      "composantes": [
-        {"parts": {"rev_ms": 0.5}},
-        {"bloc": "charges_cabinet", "facteur": 1},
-        {"parts": {"sal_prive": 0.08, "prelevements": 0.2, "bien_consommables": 0.04}}
+      "applique_a": [
+        "ms"
       ],
-      "unite": "part",
-      "annee": 2023,
-      "statut": "estime",
-      "source": "prototype",
-      "reference": "",
-      "date_controle": null,
-      "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      "composantes": [
+        {
+          "valeurs": {
+            "rev_ms": 0.5
+          },
+          "unite": "part",
+          "annee": 2023,
+          "statut": "estime",
+          "source": "prototype",
+          "reference": "",
+          "date_controle": null,
+          "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+        },
+        {
+          "bloc": "charges_cabinet",
+          "valeur": 1,
+          "unite": "part",
+          "annee": 2023,
+          "statut": "estime",
+          "source": "prototype",
+          "reference": "",
+          "date_controle": null,
+          "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+        },
+        {
+          "valeurs": {
+            "sal_prive": 0.08,
+            "prelevements": 0.2,
+            "bien_consommables": 0.04
+          },
+          "unite": "part",
+          "annee": 2023,
+          "statut": "estime",
+          "source": "prototype",
+          "reference": "",
+          "date_controle": null,
+          "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+        }
+      ]
     },
     {
       "id": "ide",
       "libelle": "Infirmiers libéraux",
-      "applique_a": ["ide"],
-      "composantes": [
-        {"parts": {"rev_ide": 0.62}},
-        {"bloc": "charges_cabinet", "facteur": 0.6},
-        {"parts": {"prelevements": 0.22, "bien_consommables": 0.04}}
+      "applique_a": [
+        "ide"
       ],
-      "unite": "part",
-      "annee": 2023,
-      "statut": "estime",
-      "source": "prototype",
-      "reference": "",
-      "date_controle": null,
-      "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      "composantes": [
+        {
+          "valeurs": {
+            "rev_ide": 0.62
+          },
+          "unite": "part",
+          "annee": 2023,
+          "statut": "estime",
+          "source": "prototype",
+          "reference": "",
+          "date_controle": null,
+          "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+        },
+        {
+          "bloc": "charges_cabinet",
+          "valeur": 0.6,
+          "unite": "part",
+          "annee": 2023,
+          "statut": "estime",
+          "source": "prototype",
+          "reference": "",
+          "date_controle": null,
+          "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+        },
+        {
+          "valeurs": {
+            "prelevements": 0.22,
+            "bien_consommables": 0.04
+          },
+          "unite": "part",
+          "annee": 2023,
+          "statut": "estime",
+          "source": "prototype",
+          "reference": "",
+          "date_controle": null,
+          "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+        }
+      ]
     },
     {
       "id": "mk",
       "libelle": "Masseurs-kinésithérapeutes",
-      "applique_a": ["mk"],
-      "composantes": [
-        {"parts": {"rev_mk": 0.6}},
-        {"bloc": "charges_cabinet", "facteur": 0.7},
-        {"parts": {"prelevements": 0.22, "bien_consommables": 0.04}}
+      "applique_a": [
+        "mk"
       ],
-      "unite": "part",
-      "annee": 2023,
-      "statut": "estime",
-      "source": "prototype",
-      "reference": "",
-      "date_controle": null,
-      "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      "composantes": [
+        {
+          "valeurs": {
+            "rev_mk": 0.6
+          },
+          "unite": "part",
+          "annee": 2023,
+          "statut": "estime",
+          "source": "prototype",
+          "reference": "",
+          "date_controle": null,
+          "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+        },
+        {
+          "bloc": "charges_cabinet",
+          "valeur": 0.7,
+          "unite": "part",
+          "annee": 2023,
+          "statut": "estime",
+          "source": "prototype",
+          "reference": "",
+          "date_controle": null,
+          "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+        },
+        {
+          "valeurs": {
+            "prelevements": 0.22,
+            "bien_consommables": 0.04
+          },
+          "unite": "part",
+          "annee": 2023,
+          "statut": "estime",
+          "source": "prototype",
+          "reference": "",
+          "date_controle": null,
+          "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+        }
+      ]
     },
     {
       "id": "sage_femmes",
       "libelle": "Sages-femmes",
-      "applique_a": ["sage_femmes"],
-      "composantes": [
-        {"parts": {"rev_autres_ps": 0.58}},
-        {"bloc": "charges_cabinet", "facteur": 0.6},
-        {"parts": {"prelevements": 0.22, "bien_consommables": 0.04}}
+      "applique_a": [
+        "sage_femmes"
       ],
-      "unite": "part",
-      "annee": 2023,
-      "statut": "estime",
-      "source": "prototype",
-      "reference": "",
-      "date_controle": null,
-      "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      "composantes": [
+        {
+          "valeurs": {
+            "rev_autres_ps": 0.58
+          },
+          "unite": "part",
+          "annee": 2023,
+          "statut": "estime",
+          "source": "prototype",
+          "reference": "",
+          "date_controle": null,
+          "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+        },
+        {
+          "bloc": "charges_cabinet",
+          "valeur": 0.6,
+          "unite": "part",
+          "annee": 2023,
+          "statut": "estime",
+          "source": "prototype",
+          "reference": "",
+          "date_controle": null,
+          "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+        },
+        {
+          "valeurs": {
+            "prelevements": 0.22,
+            "bien_consommables": 0.04
+          },
+          "unite": "part",
+          "annee": 2023,
+          "statut": "estime",
+          "source": "prototype",
+          "reference": "",
+          "date_controle": null,
+          "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+        }
+      ]
     },
     {
       "id": "autres_ps",
       "libelle": "Autres auxiliaires médicaux",
-      "applique_a": ["autres_ps"],
-      "composantes": [
-        {"parts": {"rev_autres_ps": 0.6}},
-        {"bloc": "charges_cabinet", "facteur": 0.7},
-        {"parts": {"prelevements": 0.22, "bien_consommables": 0.04}}
+      "applique_a": [
+        "autres_ps"
       ],
-      "unite": "part",
-      "annee": 2023,
-      "statut": "estime",
-      "source": "prototype",
-      "reference": "",
-      "date_controle": null,
-      "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      "composantes": [
+        {
+          "valeurs": {
+            "rev_autres_ps": 0.6
+          },
+          "unite": "part",
+          "annee": 2023,
+          "statut": "estime",
+          "source": "prototype",
+          "reference": "",
+          "date_controle": null,
+          "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+        },
+        {
+          "bloc": "charges_cabinet",
+          "valeur": 0.7,
+          "unite": "part",
+          "annee": 2023,
+          "statut": "estime",
+          "source": "prototype",
+          "reference": "",
+          "date_controle": null,
+          "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+        },
+        {
+          "valeurs": {
+            "prelevements": 0.22,
+            "bien_consommables": 0.04
+          },
+          "unite": "part",
+          "annee": 2023,
+          "statut": "estime",
+          "source": "prototype",
+          "reference": "",
+          "date_controle": null,
+          "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+        }
+      ]
     },
     {
       "id": "dentistes",
       "libelle": "Chirurgiens-dentistes",
-      "applique_a": ["dentistes"],
-      "composantes": [
-        {"parts": {"rev_dentistes": 0.42, "bien_dm": 0.22, "sal_prive": 0.06}},
-        {"bloc": "charges_cabinet", "facteur": 0.8},
-        {"parts": {"prelevements": 0.18}}
+      "applique_a": [
+        "dentistes"
       ],
-      "unite": "part",
-      "annee": 2023,
-      "statut": "estime",
-      "source": "prototype",
-      "reference": "",
-      "date_controle": null,
-      "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      "composantes": [
+        {
+          "valeurs": {
+            "rev_dentistes": 0.42,
+            "bien_dm": 0.22,
+            "sal_prive": 0.06
+          },
+          "unite": "part",
+          "annee": 2023,
+          "statut": "estime",
+          "source": "prototype",
+          "reference": "",
+          "date_controle": null,
+          "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+        },
+        {
+          "bloc": "charges_cabinet",
+          "valeur": 0.8,
+          "unite": "part",
+          "annee": 2023,
+          "statut": "estime",
+          "source": "prototype",
+          "reference": "",
+          "date_controle": null,
+          "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+        },
+        {
+          "valeurs": {
+            "prelevements": 0.18
+          },
+          "unite": "part",
+          "annee": 2023,
+          "statut": "estime",
+          "source": "prototype",
+          "reference": "",
+          "date_controle": null,
+          "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+        }
+      ]
     },
     {
       "id": "labos",
       "libelle": "Laboratoires de biologie",
-      "applique_a": ["labos"],
+      "applique_a": [
+        "labos"
+      ],
       "composantes": [
         {
-          "parts": {
+          "valeurs": {
             "sal_prive": 0.3,
             "rev_biologistes": 0.1,
             "chg_maintenance": 0.05,
@@ -305,24 +788,26 @@
             "bien_consommables": 0.18,
             "prelevements": 0.1,
             "autres": 0.18
-          }
+          },
+          "unite": "part",
+          "annee": 2023,
+          "statut": "estime",
+          "source": "prototype",
+          "reference": "",
+          "date_controle": null,
+          "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
         }
-      ],
-      "unite": "part",
-      "annee": 2023,
-      "statut": "estime",
-      "source": "prototype",
-      "reference": "",
-      "date_controle": null,
-      "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      ]
     },
     {
       "id": "transports",
       "libelle": "Transporteurs sanitaires",
-      "applique_a": ["transports"],
+      "applique_a": [
+        "transports"
+      ],
       "composantes": [
         {
-          "parts": {
+          "valeurs": {
             "sal_prive": 0.3,
             "rev_transporteurs": 0.14,
             "chg_maintenance": 0.12,
@@ -330,24 +815,26 @@
             "chg_autres": 0.08,
             "prelevements": 0.18,
             "autres": 0.08
-          }
+          },
+          "unite": "part",
+          "annee": 2023,
+          "statut": "estime",
+          "source": "prototype",
+          "reference": "",
+          "date_controle": null,
+          "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
         }
-      ],
-      "unite": "part",
-      "annee": 2023,
-      "statut": "estime",
-      "source": "prototype",
-      "reference": "",
-      "date_controle": null,
-      "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      ]
     },
     {
       "id": "pharmacies",
       "libelle": "Pharmacies d'officine",
-      "applique_a": ["pharmacies"],
+      "applique_a": [
+        "pharmacies"
+      ],
       "composantes": [
         {
-          "parts": {
+          "valeurs": {
             "grossistes": 0.72,
             "sal_prive": 0.1,
             "rev_pharma": 0.075,
@@ -356,24 +843,26 @@
             "chg_autres": 0.01,
             "prelevements": 0.035,
             "autres": 0.01
-          }
+          },
+          "unite": "part",
+          "annee": 2023,
+          "statut": "estime",
+          "source": "prototype",
+          "reference": "",
+          "date_controle": null,
+          "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
         }
-      ],
-      "unite": "part",
-      "annee": 2023,
-      "statut": "estime",
-      "source": "prototype",
-      "reference": "",
-      "date_controle": null,
-      "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      ]
     },
     {
       "id": "opticiens",
       "libelle": "Opticiens",
-      "applique_a": ["opticiens"],
+      "applique_a": [
+        "opticiens"
+      ],
       "composantes": [
         {
-          "parts": {
+          "valeurs": {
             "bien_dm": 0.55,
             "rev_opticiens": 0.1,
             "sal_prive": 0.14,
@@ -382,24 +871,26 @@
             "chg_autres": 0.02,
             "prelevements": 0.05,
             "autres": 0.04
-          }
+          },
+          "unite": "part",
+          "annee": 2023,
+          "statut": "estime",
+          "source": "prototype",
+          "reference": "",
+          "date_controle": null,
+          "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
         }
-      ],
-      "unite": "part",
-      "annee": 2023,
-      "statut": "estime",
-      "source": "prototype",
-      "reference": "",
-      "date_controle": null,
-      "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      ]
     },
     {
       "id": "audio",
       "libelle": "Audioprothésistes",
-      "applique_a": ["audio"],
+      "applique_a": [
+        "audio"
+      ],
       "composantes": [
         {
-          "parts": {
+          "valeurs": {
             "bien_dm": 0.52,
             "rev_distrib_dm": 0.06,
             "sal_prive": 0.16,
@@ -408,24 +899,26 @@
             "chg_autres": 0.02,
             "prelevements": 0.06,
             "autres": 0.08
-          }
+          },
+          "unite": "part",
+          "annee": 2023,
+          "statut": "estime",
+          "source": "prototype",
+          "reference": "",
+          "date_controle": null,
+          "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
         }
-      ],
-      "unite": "part",
-      "annee": 2023,
-      "statut": "estime",
-      "source": "prototype",
-      "reference": "",
-      "date_controle": null,
-      "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      ]
     },
     {
       "id": "distrib_dm",
       "libelle": "Distributeurs DM (matériel, orthopédie)",
-      "applique_a": ["distrib_dm"],
+      "applique_a": [
+        "distrib_dm"
+      ],
       "composantes": [
         {
-          "parts": {
+          "valeurs": {
             "bien_dm": 0.6,
             "rev_distrib_dm": 0.05,
             "sal_prive": 0.12,
@@ -434,64 +927,68 @@
             "chg_autres": 0.02,
             "prelevements": 0.05,
             "autres": 0.08
-          }
+          },
+          "unite": "part",
+          "annee": 2023,
+          "statut": "estime",
+          "source": "prototype",
+          "reference": "",
+          "date_controle": null,
+          "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
         }
-      ],
-      "unite": "part",
-      "annee": 2023,
-      "statut": "estime",
-      "source": "prototype",
-      "reference": "",
-      "date_controle": null,
-      "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      ]
     },
     {
       "id": "centrales",
       "libelle": "Centrales d'achat hosp. (UniHA, RESAH)",
-      "applique_a": ["centrales"],
+      "applique_a": [
+        "centrales"
+      ],
       "composantes": [
         {
-          "parts": {
+          "valeurs": {
             "bien_medicaments": 0.4,
             "bien_dm": 0.22,
             "bien_consommables": 0.2,
             "bien_equip": 0.13,
             "sal_prive": 0.03,
             "chg_maintenance": 0.02
-          }
+          },
+          "unite": "part",
+          "annee": 2023,
+          "statut": "estime",
+          "source": "prototype",
+          "reference": "",
+          "date_controle": null,
+          "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
         }
-      ],
-      "unite": "part",
-      "annee": 2023,
-      "statut": "estime",
-      "source": "prototype",
-      "reference": "",
-      "date_controle": null,
-      "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      ]
     },
     {
       "id": "grossistes",
       "libelle": "Grossistes-répartiteurs",
-      "applique_a": ["grossistes"],
+      "applique_a": [
+        "grossistes"
+      ],
       "composantes": [
         {
-          "parts": {
+          "valeurs": {
             "bien_medicaments": 0.8,
             "bien_api": 0.12,
             "sal_prive": 0.04,
             "chg_maintenance": 0.015,
             "chg_autres": 0.015,
             "autres": 0.01
-          }
+          },
+          "unite": "part",
+          "annee": 2023,
+          "statut": "estime",
+          "source": "prototype",
+          "reference": "",
+          "date_controle": null,
+          "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
         }
-      ],
-      "unite": "part",
-      "annee": 2023,
-      "statut": "estime",
-      "source": "prototype",
-      "reference": "",
-      "date_controle": null,
-      "methode": "Saisi à la main dans le prototype d'origine, sans source ni méthode documentée."
+      ]
     }
   ]
 }

@@ -11,7 +11,7 @@ import { rendreDiagramme } from './diagramme.js';
 import { contenuFiche, Fiche, dePerimetre } from './fiche.js';
 import { Limites } from './limites.js';
 import { NEUTRE } from './couleurs.js';
-import { fmt, pct, dateLongue } from '../format.js';
+import { fmt, fmtFourchette, pct, dateLongue } from '../format.js';
 import { gabarit } from '../donnees.js';
 
 const DETAIL_VIDE = { fin: false, off: false, dest: false };
@@ -191,7 +191,8 @@ export class App extends Component {
   }
 
   importationsDe(annee) {
-    if (!(annee in this.importations)) this.importations[annee] = this.props.modele.importations(annee);
+    const M = this.props.modele;
+    if (!(annee in this.importations)) this.importations[annee] = { valeur: M.importations(annee), fourchette: M.importationsFourchette(annee) };
     return this.importations[annee];
   }
 
@@ -220,12 +221,13 @@ export class App extends Component {
       accent=${k ? M.GROUPS[k].color : null} desactive=${destInactif} onClick=${set({ activeGroup: k || null })} />`);
 
     // Bandeau des indicateurs
+    const imports = this.importationsDe(S.year);
     const kpis = [
       { label: 'CSBM ' + S.year, value: fmt(Y.csbm), sub: 'Soins & biens médicaux' },
       { label: 'DCSi', value: fmt(Y.dcsi), sub: 'Dépense courante (large)' },
       { label: 'ONDAM', value: fmt(Y.ondam), sub: 'Objectif voté (LFSS)' },
       { label: 'Reste à charge', value: (Y.fin.menages * 100).toFixed(1).replace('.', ',') + ESPACE + '%', sub: fmt(Y.csbm * Y.fin.menages) + ' · ménages' },
-      { label: 'Importations', value: '≈ ' + fmt(this.importationsDe(S.year)), sub: 'Sorties du territoire (estim.)', fort: true },
+      { label: 'Importations', value: '≈ ' + fmt(imports.valeur), sub: imports.fourchette ? 'Estimation : ' + fmtFourchette(imports.fourchette) : 'Sorties du territoire (estim.)', fort: true },
     ];
 
     // Bandeau de périmètre (hors CSBM)
