@@ -29,4 +29,4 @@ Le test de fumée dans un navigateur s'exécute si Playwright est installé sur 
 
 ## Auteur
 
-Raphaël Veil, médecin de santé publique — travail personnel, qui n'engage aucune institution.
+Raphaël Veil.

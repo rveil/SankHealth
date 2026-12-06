@@ -138,9 +138,8 @@
   "note_methodologique": "Agrégats (CSBM, financement) : DREES, Comptes de la santé 2023. Acteurs, intermédiaires et destinations reprennent un découpage de travail : montants estimés à raffiner (CARMF/CARPIMKO/CARCDSF pour les revenus libéraux, ATIH/FHF pour les charges hospitalières, LEEM/SNITEM/Douanes pour les biens et imports, URSSAF pour les prélèvements). Nœuds hachurés = estimation.",
   "aide_diagramme": "Molette : zoom · glisser le fond : déplacer · glisser un nœud : réordonner · survol : montants des connecteurs",
   "pied_de_page": {
-    "signature": "Raphaël Veil, médecin de santé publique — travail personnel, qui n'engage aucune institution",
-    "prototype": "Prototype : chiffres en cours de fiabilisation",
-    "a_valider": true
+    "signature": "Raphaël Veil",
+    "prototype": "Prototype : chiffres en cours de fiabilisation"
   },
   "limites": {
     "titre": "Limites de cette version",

@@ -156,11 +156,10 @@ test('intégrité des références entre fichiers', () => {
   for (const e of N.noeuds_ecart) assert.ok(T.fiches.noeuds[e.id], `fiche du nœud ${e.id}`);
 });
 
-test('textes à valider : fiche audioprothésistes, pied de page, limites', () => {
+test('textes à valider : fiche audioprothésistes, limites ; signature du pied de page', () => {
   const audio = T.fiches.categories.audio;
   assert.ok(audio && /audioproth/i.test(audio.texte), 'texte de la fiche audioprothésistes');
   assert.equal(audio.a_valider, true);
-  assert.equal(T.pied_de_page.a_valider, true);
   assert.match(T.pied_de_page.signature, /Raphaël Veil/);
   assert.equal(T.limites.a_valider, true);
   assert.ok(T.limites.points.length >= 5);

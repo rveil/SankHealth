@@ -53,7 +53,7 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
       assert.match(await indicateur('CSBM 2023').textContent(), /249\s*Md€/);
       assert.match(await indicateur('Importations').textContent(), /≈ 32\s*Md€/);
       const pied = await page.locator('.hf-pied').textContent();
-      assert.match(pied, /Raphaël Veil, médecin de santé publique/);
+      assert.match(pied, /Raphaël Veil/);
       assert.match(pied, /Version \d+\.\d+\.\d+/);
       assert.match(pied, /Prototype : chiffres en cours de fiabilisation/);
       // polices embarquées réellement utilisées
