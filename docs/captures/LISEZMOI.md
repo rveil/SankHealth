@@ -14,3 +14,7 @@
 | `fiche-dentistes`, `fiche-non-reparti` | Écart de répartition signalé dans la fiche (après seulement). |
 | `fiche-audio` | Texte de la fiche audioprothésistes, provisoire (après seulement). |
 | `limites` | Panneau « Limites » (après seulement). |
+
+## Lot 1
+
+`lot-1/avant/` (version 0.1.0, `main` avant le lot 1) et `lot-1/apres/` (branche du lot 1), produits par `node outils/captures.mjs` : vue CSBM par défaut (2023 avant, 2025 après), vue ONDAM, vue DCSi 2021, panneau « Limites ».
