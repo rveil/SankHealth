@@ -3,7 +3,7 @@
 
 import { html } from './html.js';
 import { Fenetre } from './fenetre.js';
-import { fmt, fmtPrecis } from '../format.js';
+import { fmt, fmtPrecis, fmtEcart, pctEcart } from '../format.js';
 import { LIBELLES_STATUT } from '../statut.js';
 import { elementsAffiches } from '../export-csv.js';
 import { dePerimetre } from './fiche.js';
@@ -15,6 +15,8 @@ export function TableauFlux({ app, fermer }) {
   const { flux } = elementsAffiches(g, S.perimetre);
   const lignes = flux.slice().sort((p, q) => g.nodes[p.a].col - g.nodes[q.a].col || q.value - p.value);
   const montant = v => (Math.abs(v) < 0.1 ? fmtPrecis(v) : fmt(v));
+  const c = app.comparaison;
+  const ecart = l => { const e = c && c.liens[l.a + '>' + l.b]; return e ? fmtEcart(e.ecart) + (e.pct != null ? ' (' + pctEcart(e.pct) + ')' : '') : '—'; };
   return html`<${Fenetre} titreId="hf-tableau-titre" classe="large" fermer=${fermer}>
     <div class="tete">
       <div class="tete-ligne">
@@ -26,16 +28,17 @@ export function TableauFlux({ app, fermer }) {
       </div>
     </div>
     <div class="corps">
-      <p class="texte">${lignes.length} flux de la vue affichée, du financement vers les destinations, par montant décroissant au sein de chaque colonne. Total ${dePerimetre(perim.libelle)} : ${fmt(g.total)}.</p>
+      <p class="texte">${lignes.length} flux de la vue affichée, du financement vers les destinations, par montant décroissant au sein de chaque colonne. Total ${g.filtre ? 'de la vue filtrée' : dePerimetre(perim.libelle)} : ${fmt(g.total)}.${c ? ` Comparaison avec ${c.annee} : écarts en euros courants.` : ''}</p>
       <div class="hf-tableau-defile" tabindex="0" role="region" aria-labelledby="hf-tableau-titre">
         <table class="hf-tableau">
           <caption class="hf-invisible">Flux financiers, ${perim.libelle} ${S.year}, en milliards d'euros</caption>
-          <thead><tr><th scope="col">Origine</th><th scope="col">Destination</th><th scope="col" class="nombre">Montant</th><th scope="col">Statut</th></tr></thead>
+          <thead><tr><th scope="col">Origine</th><th scope="col">Destination</th><th scope="col" class="nombre">Montant</th>${c ? html`<th scope="col" class="nombre">${c.annee}</th><th scope="col" class="nombre">Écart</th>` : null}<th scope="col">Statut</th></tr></thead>
           <tbody>
             ${lignes.map(l => html`<tr key=${l.a + '>' + l.b}>
               <td>${g.nodes[l.a].label}</td>
               <td>${g.nodes[l.b].label}</td>
               <td class="nombre hf-num">${montant(l.value)}</td>
+              ${c ? html`<td class="nombre hf-num">${c.liens[l.a + '>' + l.b] ? montant(c.liens[l.a + '>' + l.b].ref) : '—'}</td><td class="nombre hf-num">${ecart(l)}</td>` : null}
               <td>${LIBELLES_STATUT[l.prov ? l.prov.statut : 'estime']}</td>
             </tr>`)}
           </tbody>

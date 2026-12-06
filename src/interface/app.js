@@ -14,13 +14,21 @@ import { rendreDiagramme } from './diagramme.js';
 import { contenuFiche, Fiche, dePerimetre } from './fiche.js';
 import { Limites } from './limites.js';
 import { TableauFlux } from './tableau.js';
+import { Explorer } from './explorer.js';
+import { ChoixParcours, CarteParcours } from './parcours.js';
 import { NEUTRE } from './couleurs.js';
 import { encreSur } from './contraste.js';
 import { svgAutonome, pngDepuisSvg, telecharger } from './export-image.js';
-import { fmt, fmtFourchette, pct, dateLongue } from '../format.js';
+import { fmt, fmtFourchette, pct, dateLongue, fmtEcart, pctEcart } from '../format.js';
 import { gabarit } from '../donnees.js';
+import { LIBELLES_STATUT } from '../statut.js';
 import { construireCsv } from '../export-csv.js';
 import { legendeDeLaVue } from '../legende.js';
+import { lireEtat, ecrireEtat, etatParDefaut, CHAMPS_ADRESSE } from '../etat.js';
+import { libelleFiltres, filtresActifs } from '../vue.js';
+import { PRORATA } from '../filtres.js';
+import { estPerimetre } from '../perspective.js';
+import { limitesComparaison } from '../comparaison.js';
 
 const DETAIL_VIDE = { fin: false, off: false, dest: false };
 const MODES_COULEUR = [
@@ -56,19 +64,49 @@ function Groupe({ id, titre, classe, children }) {
 export class App extends Component {
   constructor(props) {
     super(props);
+    // État initial : celui de l'adresse (lot 3), vue par défaut sinon.
     this.state = {
       Wc: 1400, Hc: 720,
-      year: props.modele.DEFAULT_YEAR, theme: 'sobre', colorMode: 'neutre', detail: DETAIL_VIDE, profession: '',
-      activeFin: null, activeGroup: null, perimetre: 'csbm',
-      hoverNode: null, selected: null, limites: false, tableau: false,
-      reglagesOuverts: false, presentation: false, exportEnCours: false,
+      ...this.etatDeLAdresse(),
+      hoverNode: null,
+      reglagesOuverts: false, presentation: false, exportEnCours: false, lienCopie: null,
       z: 1, px: 0, py: 0, yOver: {},
     };
     this.importations = {};
     this.pointeurs = new Map();
   }
 
+  // ---- État dans l'adresse ----
+  idsParcours() { const P = this.props.donnees.parcours; return P ? P.parcours.map(p => p.id) : []; }
+  etatDeLAdresse() {
+    const M = this.props.modele;
+    if (typeof location === 'undefined') return etatParDefaut(M);
+    return lireEtat(location.search, M, this.idsParcours());
+  }
+  onAdresse = () => {
+    this.restauration = true;
+    this.setState({ ...this.etatDeLAdresse(), hoverNode: null, yOver: {}, z: 1, px: 0, py: 0 }, () => { this.restauration = false; });
+  };
+  componentDidUpdate(prevProps, prevState) {
+    if (this.restauration || typeof history === 'undefined') return;
+    if (!CHAMPS_ADRESSE.some(k => prevState[k] !== this.state[k])) return;
+    const q = ecrireEtat(this.state, this.props.modele);
+    if (q === location.search.replace(/^\?/, '')) return;
+    history.pushState(null, '', q ? '?' + q : location.pathname);
+  }
+  copierLien = async () => {
+    let ok = false;
+    try { await navigator.clipboard.writeText(location.href); ok = true; } catch { ok = false; }
+    this.setState({ lienCopie: ok ? 'ok' : 'echec' });
+    clearTimeout(this.minuterieLien);
+    this.minuterieLien = setTimeout(() => this.setState({ lienCopie: null }), ok ? 2500 : 15000);
+  };
+  // Ouvre la vue d'une entité (fiche et diagramme centré sur elle).
+  ouvrirEntite = (id, changes = {}) => this.setState({ entite: id, panneau: 'fiche', isoler: false, hoverNode: null, yOver: {}, z: 1, px: 0, py: 0, ...changes });
+  quitterEntite = () => this.setState({ entite: null, isoler: false, panneau: this.state.panneau === 'fiche' ? null : this.state.panneau });
+
   componentDidMount() {
+    window.addEventListener('popstate', this.onAdresse);
     this.observateur = new ResizeObserver(es => {
       const r = es[0].contentRect;
       this.setState({ Wc: Math.round(r.width), Hc: Math.round(r.height) });
@@ -85,6 +123,7 @@ export class App extends Component {
 
   componentWillUnmount() {
     this.observateur.disconnect();
+    window.removeEventListener('popstate', this.onAdresse);
     window.removeEventListener('pointermove', this.onMove);
     window.removeEventListener('pointerup', this.onUp);
     window.removeEventListener('pointercancel', this.onUp);
@@ -211,14 +250,14 @@ export class App extends Component {
   onNodeFocus = id => () => { if (this.typeAppui !== 'touch') this.survoler(id); };
   onNodeBlur = id => () => this.quitter(id);
   onNodeKey = id => e => {
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this.typeAppui = null; this.setState({ selected: id, hoverNode: id }); }
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this.typeAppui = null; this.setState({ entite: id, panneau: 'fiche', hoverNode: id }); }
   };
   onNodeClick = id => () => {
     const toucher = this.typeAppui === 'touch';
     this.typeAppui = null;
     if (this.dragged) { this.dragged = false; return; }
     if (toucher && this.state.hoverNode !== id) { this.survoler(id, true); return; }
-    this.setState({ selected: id });
+    this.setState({ entite: id, panneau: 'fiche' });
   };
 
   // ---- Clavier ----
@@ -230,10 +269,15 @@ export class App extends Component {
   };
   onKey = e => {
     const S = this.state;
-    const fenetre = S.selected || S.limites || S.tableau;
+    const fenetre = !!S.panneau;
     if (e.key === 'Escape') {
       if (fenetre) this.fermer();
       else if (S.presentation) this.basculerPresentation(false);
+      return;
+    }
+    if (e.key === '/' && !fenetre && !e.ctrlKey && !e.metaKey && !e.altKey && !SAISIE.test((e.target && e.target.tagName) || '')) {
+      e.preventDefault();
+      this.setState({ panneau: 'explorer' });
       return;
     }
     if ((e.key === 'p' || e.key === 'P') && !fenetre && !e.ctrlKey && !e.metaKey && !e.altKey && !SAISIE.test((e.target && e.target.tagName) || '')) {
@@ -241,7 +285,9 @@ export class App extends Component {
       this.basculerPresentation();
     }
   };
-  fermer = () => this.setState({ selected: null, limites: false, tableau: false });
+  // Fermer la fiche quitte la vue d'entité ; « Voir dans le diagramme » la garde.
+  fermer = () => this.setState(this.state.panneau === 'fiche' ? { panneau: null, entite: null, isoler: false } : { panneau: null });
+  voirDansLeDiagramme = () => this.setState({ panneau: null, hoverNode: null });
 
   // ---- Mode présentation ----
   basculerPresentation = (actif = !this.state.presentation) => {
@@ -271,10 +317,15 @@ export class App extends Component {
       annee: this.state.year, edition: D.agregats.edition_drees, provisoire: Y && Y.provisoire ? ' (provisoires)' : '', profils,
     });
   }
-  nomFichier(ext) { return `sankhealth-${this.state.perimetre}-${this.state.year}.${ext}`; }
+  nomFichier(ext) {
+    const S = this.state, suffixe = [S.activeFin, S.perimetre === 'csbm' && S.activeGroup, S.profession, S.isoler && S.entite].filter(Boolean).join('-');
+    return `sankhealth-${S.perimetre}-${S.year}${suffixe ? '-' + suffixe : ''}.${ext}`;
+  }
   exporterCsv = () => {
     const S = this.state, { modele, donnees } = this.props;
-    const csv = construireCsv({ graphe: this.graph, modele, donnees, annee: S.year, perimetre: S.perimetre });
+    const vue = this.vue;
+    const filtre = vue && vue.filtre ? 'vue filtrée : ' + libelleFiltres(modele, filtresActifs(modele, S), S.entite && this.graph.nodes[S.entite] ? this.graph.nodes[S.entite].label : '') + (S.perimetre === 'csbm' ? ' ; aval au prorata' : '') : '';
+    const csv = construireCsv({ graphe: this.graph, modele, donnees, annee: S.year, perimetre: S.perimetre, filtre, comparaison: this.comparaison });
     telecharger(csv, this.nomFichier('csv'), 'text/csv;charset=utf-8');
   };
   exporterImage = async format => {
@@ -283,8 +334,10 @@ export class App extends Component {
     this.setState({ exportEnCours: true });
     try {
       const S = this.state, M = this.props.modele, P = this.palette(), site = this.props.donnees.site, D = this.props.donnees;
-      const adresse = location.origin + location.pathname;
-      const legende = `Les flux financiers de la santé en France · ${M.PERIMETRES[S.perimetre].libelle} ${S.year}${M.YEARS[S.year] && M.YEARS[S.year].provisoire ? ' (données provisoires)' : ''} · Agrégats : DREES, comptes de la santé, édition ${D.agregats.edition_drees} ; ONDAM réalisé : CCSS ; découpage de travail estimé (nœuds hachurés) · ${adresse} · version ${site.version}`;
+      const vue = this.vue, f = vue && vue.filtre ? ' · vue filtrée (' + libelleFiltres(M, filtresActifs(M, S), S.entite && this.graph.nodes[S.entite] ? this.graph.nodes[S.entite].label : '') + ', ' + fmt(this.graph.total) + ')' : '';
+      const ent = S.entite && this.graph.nodes[S.entite] && !(vue && vue.filtres.entite) ? ' · centré sur « ' + this.graph.nodes[S.entite].label + ' »' : '';
+      const adresseVue = location.href;
+      const legende = `Les flux financiers de la santé en France · ${M.PERIMETRES[S.perimetre].libelle} ${S.year}${M.YEARS[S.year] && M.YEARS[S.year].provisoire ? ' (données provisoires)' : ''}${f}${ent} · Agrégats : DREES, comptes de la santé, édition ${D.agregats.edition_drees} ; ONDAM réalisé : CCSS ; découpage de travail estimé (nœuds hachurés) · ${adresseVue} · version ${site.version}`;
       const image = await svgAutonome(svg, { legende, fond: P.bg, encre: P.muted });
       if (format === 'svg') telecharger(image.texte, this.nomFichier('svg'), 'image/svg+xml');
       else telecharger(await pngDepuisSvg(image, 2), this.nomFichier('png'), 'image/png');
@@ -297,6 +350,7 @@ export class App extends Component {
 
   reinitialiser = () => this.setState({
     activeFin: null, activeGroup: null, perimetre: 'csbm', colorMode: 'neutre', detail: DETAIL_VIDE, profession: '',
+    entite: null, isoler: false, panneau: null, comparer: null, parcours: null, etape: 0,
     z: 1, px: 0, py: 0, yOver: {}, hoverNode: null,
   });
 
@@ -313,51 +367,29 @@ export class App extends Component {
     if (n.kind === 'dest' || n.kind === 'ecart') return (M.GROUPS[n.group] || {}).color || '#888';
     return n.color || (M.CATS[n.cat] || {}).color || '#888';
   }
-  linkColor(l) {
+  // Nœud mis en avant : survolé, sinon l'entité choisie (si elle est affichée).
+  enAvant() {
     const S = this.state;
-    // survol : tous les flux du nœud survolé prennent sa couleur
-    if (S.hoverNode && (l.a === S.hoverNode || l.b === S.hoverNode)) return this.nodeColor(this.graph.nodes[S.hoverNode]);
-    // profession : flux hors champ en neutre
-    if (this.scope && !this.scope.links.has(l.a + '>' + l.b)) return NEUTRE;
+    if (S.hoverNode) return S.hoverNode;
+    return S.entite && this.graph && this.graph.nodes[S.entite] ? S.entite : null;
+  }
+  linkColor(l) {
+    const S = this.state, h = this.enAvant();
+    // nœud mis en avant : tous ses flux prennent sa couleur
+    if (h && (l.a === h || l.b === h)) return this.nodeColor(this.graph.nodes[h]);
     if (S.colorMode === 'amont') return this.nodeColor(this.graph.nodes[l.a]);
     if (S.colorMode === 'aval') return this.nodeColor(this.graph.nodes[l.b]);
-    // neutre : une profession choisie est colorée (par nœud aval) pour ressortir
-    if (this.scope) return this.nodeColor(this.graph.nodes[l.b]);
+    // vue filtrée : flux colorés par nœud aval, pour ressortir
+    if (this.graph && this.graph.filtre) return this.nodeColor(this.graph.nodes[l.b]);
     return NEUTRE;
   }
-  computeScope(g) {
-    const M = this.props.modele, prof = this.state.profession;
-    if (!prof) return null;
-    const P = M.PROFESSIONS.find(p => p.id === prof);
-    if (!P) return null;
-    let ids = P.actorIds.slice();
-    if (!this.state.detail.off) ids = ids.map(id => M.AGG_ACTEUR_MAP[id] || id);
-    const actorSet = new Set(ids.filter(id => g.nodes[id]));
-    const intermFed = new Set();
-    g.links.forEach(l => { if (actorSet.has(l.a) && g.nodes[l.b] && g.nodes[l.b].kind === 'interm') intermFed.add(l.b); });
-    const nodes = new Set(), links = new Set();
-    g.links.forEach(l => {
-      if (actorSet.has(l.a) || actorSet.has(l.b) || intermFed.has(l.a)) { links.add(l.a + '>' + l.b); nodes.add(l.a); nodes.add(l.b); }
-    });
-    return { nodes, links, actorSet };
-  }
-  finFilter() { return this.state.activeFin || (this.state.perimetre === 'ondam' ? 'secu' : null); }
-  finMatch(fin, ff) { return ff === 'secu' ? !!this.props.modele.SECU_SET[fin] : fin === ff; }
-  // Le filtre destination n'a d'effet qu'en CSBM (seul périmètre où l'aval est affiché).
-  groupFilter() { return this.state.perimetre === 'csbm' ? this.state.activeGroup : null; }
+  // Les filtres (financeur, destination, profession) ne sont plus des
+  // estompages : la vue n'affiche que les flux filtrés, avec leurs montants
+  // (src/filtres.js). Seule la mise en avant d'un nœud estompe le reste.
   linkOpacity(l) {
-    const { hoverNode } = this.state;
-    const activeGroup = this.groupFilter();
-    let op = 0.72; const dim = 0.04;
-    const ff = this.finFilter();
-    if (ff) op = this.finMatch(l.financeur, ff) ? (l.kind === 'fin' ? 0.82 : 0.55) : dim;
-    if (activeGroup) {
-      if (l.kind === 'dest' || l.kind === 'mid') op = ((l.group === activeGroup) || (l.kind === 'mid' && activeGroup === 'biens')) ? Math.min(Math.max(op, 0.7), 0.85) : dim;
-      else op = Math.min(op, 0.12);
-    }
-    if (this.scope) op = this.scope.links.has(l.a + '>' + l.b) ? Math.max(op, 0.82) : 0.03;
-    if (hoverNode) op = (l.a === hoverNode || l.b === hoverNode) ? 0.9 : 0.035;
-    return op;
+    const h = this.enAvant();
+    if (h) return (l.a === h || l.b === h) ? 0.9 : 0.035;
+    return 0.72;
   }
   voisins(id) {
     if (!this.cacheVoisins || this.cacheVoisins.id !== id || this.cacheVoisins.g !== this.graph) {
@@ -368,14 +400,9 @@ export class App extends Component {
     return this.cacheVoisins.s;
   }
   nodeDim(n) {
-    const { hoverNode } = this.state;
-    const activeGroup = this.groupFilter();
-    if (hoverNode) return (n.id === hoverNode || this.voisins(hoverNode).has(n.id)) ? 1 : 0.14;
-    if (this.scope) return this.scope.nodes.has(n.id) ? 1 : 0.12;
-    let op = 1; const ff = this.finFilter();
-    if (ff && n.kind === 'financeur') op = this.finMatch(n.id, ff) ? 1 : 0.2;
-    if (activeGroup && n.kind === 'dest') op = (n.group === activeGroup) ? 1 : 0.2;
-    return op;
+    const h = this.enAvant();
+    if (h) return (n.id === h || this.voisins(h).has(n.id)) ? 1 : 0.14;
+    return 1;
   }
 
   importationsDe(annee) {
@@ -394,7 +421,7 @@ export class App extends Component {
     const perim = M.PERIMETRES[S.perimetre];
 
     // Réglages
-    const annees = Object.keys(M.YEARS).map(y => html`<${Puce} label=${y} actif=${String(S.year) === y} onClick=${set({ year: +y, yOver: {} })} />`);
+    const annees = Object.keys(M.YEARS).map(y => html`<${Puce} label=${y} actif=${String(S.year) === y} onClick=${set({ year: +y, yOver: {}, comparer: S.comparer === +y ? null : S.comparer })} />`);
     const habillages = HABILLAGES.map(([k, l]) => html`<${Puce} label=${l} actif=${S.theme === k} onClick=${set({ theme: k })} />`);
     const perimetres = ['csbm', 'ondam', 'dcsi'].map(k => html`<${Puce} label=${M.PERIMETRES[k].libelle} actif=${S.perimetre === k} onClick=${set({ perimetre: k })} />`);
     const couleurs = MODES_COULEUR.map(m => html`<${Puce} label=${m.label} actif=${S.colorMode === m.id} accent="var(--accent)" onClick=${set({ colorMode: m.id })} />`);
@@ -428,7 +455,7 @@ export class App extends Component {
     if (S.hoverNode && g && g.nodes[S.hoverNode]) {
       const n = g.nodes[S.hoverNode];
       const geste = this.survolTactile ? 'touchez à nouveau pour la fiche' : 'cliquez ou appuyez sur Entrée pour la fiche';
-      infobulle = { nom: n.label, montant: fmt(n.value), part: '· ' + pct(n.value, g.total) + ' ' + dePerimetre(perim.libelle) + ' · ' + geste };
+      infobulle = { nom: n.label, montant: fmt(n.value), part: '· ' + pct(n.value, g.totalPerimetre) + ' ' + dePerimetre(perim.libelle) + ' · ' + geste };
     }
 
     // Légende de la vue affichée
@@ -436,9 +463,20 @@ export class App extends Component {
     const mode = MODES_COULEUR.find(m => m.id === S.colorMode);
     const legende = g ? legendeDeLaVue(g, M, S.perimetre) : { sections: [], estimation: false, ecart: false };
 
-    const fiche = S.selected ? contenuFiche(this, S.selected) : null;
+    // Entité choisie (vue d'entité) et filtres actifs
+    const vue = this.vue;
+    const nEntite = S.entite && vue && (vue.graphe.nodes[S.entite] || vue.base.nodes[S.entite]);
+    const fiche = S.panneau === 'fiche' && (nEntite || estPerimetre(S.entite)) ? contenuFiche(this, S.entite) : null;
+    const filtres = vue ? filtresActifs(M, S) : null;
+    const libFiltre = vue && vue.filtre ? libelleFiltres(M, filtres, nEntite ? nEntite.label : S.entite) : '';
+    // montants obtenus au prorata (une partie seulement d'un flux d'origine)
+    const aval = vue && vue.filtre && vue.graphe.links.some(l => l.part < 1 - 1e-9);
+    const forces = vue ? vue.forces : [];
+    // montant de l'entité dans la vue complète (avant filtre)
+    const nBase = nEntite ? (vue.base.nodes[S.entite] || nEntite) : null;
+    const LIB_FORCE = { off: 'offreurs', dest: 'destinations', fin: 'financeurs' };
     const site = D.site, pied = D.textes.pied_de_page;
-    const classes = 'hf-root' + (S.reglagesOuverts ? ' reglages-ouverts' : '') + (S.presentation ? ' presentation' : '');
+    const classes = 'hf-root' + (S.reglagesOuverts ? ' reglages-ouverts' : '') + (S.presentation ? ' presentation' : '') + (S.parcours ? ' avec-parcours' : '');
 
     return html`<div class=${classes} data-style=${S.theme} ref=${this.refRacine}>
       <a class="hf-evitement" href="#hf-diagramme" onClick=${this.allerAuDiagramme}>Aller au diagramme</a>
@@ -449,7 +487,12 @@ export class App extends Component {
           <p class="chapo">Financeurs → acteurs → intermédiaires → destinations. Survolez ou touchez un nœud pour voir le montant de chaque connecteur. <strong>Sources : DREES, comptes de la santé, édition ${D.agregats.edition_drees} ; ONDAM réalisé : Commission des comptes de la sécurité sociale.</strong></p>
         </div>
         <div class="reglages">
-          <div class="reglage" role="group" aria-labelledby="hf-titre-annee"><div class="reglage-titre" id="hf-titre-annee">Année</div><div class="hf-puces">${annees}</div>${Y.provisoire ? html`<div class="reglage-note">Données ${S.year} provisoires</div>` : null}</div>
+          <div class="reglage" role="group" aria-labelledby="hf-titre-annee"><div class="reglage-titre" id="hf-titre-annee">Année</div><div class="hf-puces">${annees}</div>${Y.provisoire ? html`<div class="reglage-note">Données ${S.year} provisoires</div>` : null}
+            <div class="reglage-comparer"><label for="hf-comparer">Comparer à</label>
+              <select class="hf-select" id="hf-comparer" value=${S.comparer == null ? '' : String(S.comparer)} onChange=${e => this.setState({ comparer: e.target.value ? +e.target.value : null })}>
+                <option value="">aucune année</option>
+                ${Object.keys(M.YEARS).filter(y => +y !== +S.year).map(y => html`<option value=${y}>${y}</option>`)}
+              </select></div></div>
           <div class="reglage" role="group" aria-labelledby="hf-titre-style"><div class="reglage-titre" id="hf-titre-style">Style</div><div class="hf-puces">${habillages}</div></div>
         </div>
       </header>
@@ -489,10 +532,33 @@ export class App extends Component {
 
       ${bandeau ? html`<div class="hf-bandeau"><strong>${bandeau.titre}</strong> · ${bandeau.note}</div>` : null}
 
+      ${vue && vue.filtre ? html`<div class="hf-bandeau hf-filtre" role="status">
+        <strong>Vue filtrée</strong> (${libFiltre}) : <span class="hf-num">${fmt(g ? g.total : 0)}</span>, soit ${pct(g ? g.total : 0, g ? g.totalPerimetre : 1)} ${dePerimetre(perim.libelle)} ${S.year}.
+        ${aval ? html` <span class="hf-statut calcule">Calculé</span> ${PRORATA}` : null}
+        ${' '}Les indicateurs ci-dessus portent sur l’ensemble du périmètre.
+      </div>` : null}
+      ${this.comparaison ? html`<div class="hf-bandeau hf-comparaison" role="status">
+        <strong>Comparaison ${this.comparaison.annee} → ${S.year}</strong> : ${fmt(this.graph.total)} contre ${fmt(this.comparaison.total.ref)}${this.comparaison.total.pct != null ? html` (<span class="hf-num">${fmtEcart(this.comparaison.total.ecart)}, ${pctEcart(this.comparaison.total.pct)}</span>)` : null} ; écart de chaque nœud entre parenthèses, dans le tableau des flux, la fiche et l’export CSV.
+        <span class="hf-statut calcule">Calculé</span> ${limitesComparaison(M, D, this.comparaison, S.year)}
+      </div>` : null}
+      ${nEntite ? html`<div class="hf-bandeau hf-entite">
+        <span><strong>Vue centrée sur « ${nEntite.label} »</strong> : <span class="hf-num">${fmt(nBase.value)}</span>, ${pct(nBase.value, vue.base.total)} ${dePerimetre(perim.libelle)} ${S.year}${Y.provisoire ? ' (provisoire)' : ''}
+          <span class=${'hf-statut ' + (nBase.prov ? nBase.prov.statut : 'estime')}>${LIBELLES_STATUT[nBase.prov ? nBase.prov.statut : 'estime']}</span>${forces.length ? ` · colonne des ${forces.map(f => LIB_FORCE[f]).join(' et des ')} détaillée pour l’afficher` : ''}.</span>
+        <span class="hf-entite-actions">
+          <button type="button" class="hf-outil" onClick=${set({ panneau: 'fiche' })}>Fiche</button>
+          <button type="button" class="hf-outil" aria-pressed=${S.isoler ? 'true' : 'false'} onClick=${() => this.setState({ isoler: !S.isoler, yOver: {}, hoverNode: null })}>N’afficher que ses flux</button>
+          <button type="button" class="hf-outil" onClick=${this.quitterEntite}>Quitter la vue</button>
+        </span>
+      </div>` : null}
+
       <main class="hf-principal">
         <div class="hf-outils">
           <span class="hf-titre-presentation">${perim.libelle} ${S.year} · Les flux financiers de la santé en France</span>
-          <button type="button" class="hf-outil" onClick=${set({ tableau: true })}>Tableau des flux</button>
+          <button type="button" class="hf-outil hf-explorer-bouton" aria-keyshortcuts="/" title="Explorer et rechercher (touche /)" onClick=${set({ panneau: 'explorer' })}>Explorer</button>
+          <button type="button" class="hf-outil" onClick=${set({ panneau: 'parcours' })}>Parcours</button>
+          <button type="button" class="hf-outil" onClick=${set({ panneau: 'tableau' })}>Tableau des flux</button>
+          <button type="button" class="hf-outil" onClick=${this.copierLien} title="Copier l’adresse de la vue affichée">${S.lienCopie === 'ok' ? 'Lien copié' : 'Copier le lien'}</button>
+          ${S.lienCopie === 'echec' ? html`<input class="hf-lien-copie" readonly value=${location.href} aria-label="Adresse de la vue à copier" onFocus=${e => e.target.select()} />` : null}
           <div class="hf-outils-groupe" role="group" aria-labelledby="hf-g-exporter">
             <span class="hf-outils-titre" id="hf-g-exporter">Exporter</span>
             <button type="button" class="hf-outil" aria-label="Exporter l'image en SVG" disabled=${S.exportEnCours} onClick=${() => this.exporterImage('svg')}>SVG</button>
@@ -538,13 +604,16 @@ export class App extends Component {
           <span>Version ${site.version}</span>
           <span>Mise à jour : ${dateLongue(site.mise_a_jour)}</span>
           <span class="prototype">${pied.prototype}</span>
-          <button type="button" class="hf-lien" onClick=${set({ limites: true })}>Limites</button>
+          <button type="button" class="hf-lien" onClick=${set({ panneau: 'limites' })}>Limites</button>
         </span>
       </footer>
 
-      <${Fiche} fiche=${fiche} fermer=${this.fermer} />
-      ${S.limites ? html`<${Limites} textes=${D.textes} fermer=${this.fermer} />` : null}
-      ${S.tableau ? html`<${TableauFlux} app=${this} fermer=${this.fermer} />` : null}
+      <${Fiche} fiche=${fiche} fermer=${this.fermer} app=${this} />
+      ${S.panneau === 'limites' ? html`<${Limites} textes=${D.textes} fermer=${this.fermer} />` : null}
+      ${S.panneau === 'tableau' ? html`<${TableauFlux} app=${this} fermer=${this.fermer} />` : null}
+      ${S.panneau === 'explorer' ? html`<${Explorer} app=${this} fermer=${this.fermer} />` : null}
+      ${S.panneau === 'parcours' ? html`<${ChoixParcours} app=${this} fermer=${this.fermer} />` : null}
+      ${S.parcours ? html`<${CarteParcours} app=${this} />` : null}
     </div>`;
   }
 }

@@ -287,6 +287,33 @@
       "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2026-07/ES%202026%20-%20Fiche%2008%20-%20Les%20salaires%20dans%20les%20%C3%A9tablissements%20de%20sant%C3%A9.pdf",
       "date_consultation": "2026-12-06",
       "note": "Tableau 1 : salaires mensuels nets moyens en EQTP par catégorie socioprofessionnelle et secteur (public, privé non lucratif, privé lucratif), 2023."
+    },
+    "insee_bilan_demo_2025": {
+      "libelle": "INSEE — Bilan démographique 2025, population au 1er janvier (tableau POP1)",
+      "organisme": "INSEE",
+      "titre": "Bilan démographique 2025 — Chiffres détaillés, tableau POP1 « Population au 1er janvier et composantes de l’évolution démographique »",
+      "edition": "Paru le 13 janvier 2026 (tableau POP1 republié le 26 février 2026, sans effet sur la série France) ; populations 2024 à 2026 provisoires",
+      "url": "https://www.insee.fr/fr/statistiques/8721185?sommaire=8721209",
+      "date_consultation": "2026-12-06",
+      "note": "Fichier 1_Pop_annu_compo_evol.xlsx, onglet FR. Champ : France y compris Mayotte."
+    },
+    "insee_comptes_nation_2025": {
+      "libelle": "INSEE — Comptes nationaux annuels (base 2020), PIB à prix courants (tableau 1.101)",
+      "organisme": "INSEE",
+      "titre": "Les comptes de la Nation en 2025 — tableau 1.101 « Le produit intérieur brut et ses composantes à prix courants »",
+      "edition": "Campagne de mai 2026 : 2025 provisoire, 2024 semi-définitif, 2021 à 2023 définitifs",
+      "url": "https://www.insee.fr/fr/statistiques/8988797?sommaire=8988934",
+      "date_consultation": "2026-12-06",
+      "note": "Fichier T_1101_1103_fr.xlsx, onglet « T_1101 en niveau », ligne B1GQ."
+    },
+    "drees_demographie_ps": {
+      "libelle": "DREES — La démographie des professionnels de santé depuis 2012 (RPPS)",
+      "organisme": "DREES",
+      "titre": "La démographie des professionnels de santé depuis 2012 — effectifs au 1er janvier par profession et mode d’exercice",
+      "edition": "Fichiers RPPS 2012-2026 publiés le 2 juillet 2026 (jeu modifié le 17 novembre 2026)",
+      "url": "https://data.drees.solidarites-sante.gouv.fr/explore/dataset/la-demographie-des-professionnels-de-sante-depuis-2012/information/",
+      "date_consultation": "2026-12-06",
+      "note": "Pièces jointes « Médecins », « Masseurs-kinésithérapeutes », « Sages-femmes », « Chirurgiens-dentistes » (RPPS), onglet Effectifs. Pas de série infirmière au 1er janvier."
     }
   }
 }

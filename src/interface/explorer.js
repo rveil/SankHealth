@@ -1,0 +1,104 @@
+// « Explorer » : index des entités par type et recherche au clavier.
+// Chaque ligne ouvre la vue de l'entité (fiche et diagramme centré). Pleinement
+// utilisable au téléphone (liste, sans diagramme).
+
+import { Component } from 'preact';
+import { html } from './html.js';
+import { Fenetre } from './fenetre.js';
+import { fmt, pct } from '../format.js';
+import { indexDesEntites, rechercher, TYPES } from '../index-entites.js';
+import { dePerimetre } from './fiche.js';
+
+export class Explorer extends Component {
+  constructor(props) {
+    super(props);
+    this.state = { requete: '' };
+  }
+
+  index() {
+    const { app } = this.props, { modele, donnees } = app.props, annee = app.state.year;
+    if (!this.cache || this.cache.annee !== annee) this.cache = { annee, index: indexDesEntites(modele, donnees, annee) };
+    return this.cache.index;
+  }
+
+  ouvrir = e => {
+    const { app } = this.props;
+    app.setState({ activeFin: null, activeGroup: null, profession: '', comparer: app.state.comparer, ...e.etat, hoverNode: null, yOver: {}, z: 1, px: 0, py: 0 });
+  };
+
+  onCle = ev => {
+    if (ev.key === 'ArrowDown') {
+      ev.preventDefault();
+      const premier = this.liste && this.liste.querySelector('button');
+      if (premier) premier.focus();
+    } else if (ev.key === 'Enter') {
+      const r = rechercher(this.index(), this.state.requete, 1);
+      if (r.length) { ev.preventDefault(); this.ouvrir(r[0]); }
+    }
+  };
+  onCleListe = ev => {
+    if (ev.key !== 'ArrowDown' && ev.key !== 'ArrowUp') return;
+    const boutons = [...this.liste.querySelectorAll('button')];
+    const i = boutons.indexOf(document.activeElement);
+    if (i < 0) return;
+    ev.preventDefault();
+    if (ev.key === 'ArrowUp' && i === 0) { this.champ && this.champ.focus(); return; }
+    const j = Math.max(0, Math.min(boutons.length - 1, i + (ev.key === 'ArrowDown' ? 1 : -1)));
+    boutons[j].focus();
+  };
+
+  ligne(e, { type = false } = {}) {
+    const { app } = this.props, M = app.props.modele;
+    const libType = type ? (TYPES.find(t => t.id === e.type) || {}).libelle : null;
+    const part = e.part != null ? `${pct(e.part, 1)} ${dePerimetre(M.PERIMETRES[e.perimetre].libelle)}` : M.PERIMETRES[e.perimetre].libelle;
+    return html`<li key=${e.type + e.id} class=${'hf-explorer-ligne' + (e.niveau ? ' sous' : '')}>
+      <button type="button" data-entite=${e.id} onClick=${() => this.ouvrir(e)}>
+        <span class="nom">${e.libelle}${libType ? html`<span class="type"> · ${libType}</span>` : null}</span>
+        <span class="hf-num montant">${fmt(e.montant)}</span>
+        <span class="hf-num part">${part}</span>
+      </button>
+    </li>`;
+  }
+
+  render({ app, fermer }) {
+    const index = this.index(), q = this.state.requete;
+    const S = app.state, M = app.props.modele;
+    const resultats = q ? rechercher(index, q, 20) : null;
+    const provisoire = M.YEARS[S.year] && M.YEARS[S.year].provisoire;
+    return html`<${Fenetre} titreId="hf-explorer-titre" classe="large hf-explorer" fermer=${fermer}>
+      <div class="tete">
+        <div class="tete-ligne">
+          <div>
+            <div class="nature"><span class="type">Points d’entrée · ${S.year}${provisoire ? ' (données provisoires)' : ''}</span></div>
+            <h2 id="hf-explorer-titre">Explorer</h2>
+          </div>
+          <button type="button" class="hf-fermer" onClick=${fermer} aria-label="Fermer l’explorateur">×</button>
+        </div>
+        <div class="hf-recherche">
+          <label for="hf-recherche-champ">Rechercher un financeur, une profession, un poste, une destination</label>
+          <input id="hf-recherche-champ" type="search" data-focus-initial autocomplete="off" spellcheck="false"
+            placeholder="kiné, mutuelles, IJ, reste à charge, hôpital…" value=${q}
+            aria-describedby="hf-recherche-etat" ref=${el => { this.champ = el; }}
+            onInput=${ev => this.setState({ requete: ev.target.value })} onKeyDown=${this.onCle} />
+          <div id="hf-recherche-etat" class="hf-invisible" aria-live="polite">${resultats ? `${resultats.length} résultat${resultats.length > 1 ? 's' : ''}` : ''}</div>
+        </div>
+      </div>
+      <div class="corps" ref=${el => { this.liste = el; }} onKeyDown=${this.onCleListe}>
+        ${resultats
+          ? (resultats.length
+            ? html`<ul class="hf-explorer-liste" aria-label="Résultats">${resultats.map(e => this.ligne(e, { type: true }))}</ul>`
+            : html`<p class="texte">Aucune entité ne correspond à « ${q} ». Essayez un autre terme ou parcourez l’index ci-dessous en effaçant la recherche.</p>`)
+          : TYPES.map(t => {
+            const lignes = index.filter(e => e.type === t.id);
+            if (!lignes.length) return null;
+            return html`<section key=${t.id} class="hf-explorer-section" aria-labelledby=${'hf-ex-' + t.id}>
+              <h3 id=${'hf-ex-' + t.id}>${t.libelle}</h3>
+              ${t.id === 'professions' ? html`<p class="hf-perspective-note">Exercice libéral et centres de santé : les professionnels salariés des établissements figurent dans les salaires hospitaliers (destinations).</p>` : null}
+              <ul class="hf-explorer-liste">${lignes.map(e => this.ligne(e))}</ul>
+            </section>`;
+          })}
+        <p class="hf-perspective-note">Montants de l’année ${S.year}, en milliards d’euros courants ; part du périmètre de rattachement (CSBM, sauf mention). Les destinations sont estimées (profils d’emploi des offreurs).</p>
+      </div>
+    <//>`;
+  }
+}

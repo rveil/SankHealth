@@ -1,0 +1,61 @@
+// Lot 3 — parcours par profil de lecteur : structure, aucun chiffre en dur,
+// gabarits résolus pour chaque année, états valides (liens).
+
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { chargerTout, ANNEES } from './aides.mjs';
+import { variablesParcours, texteEtape, etatEtape } from '../src/parcours.js';
+import { etatParDefaut, ecrireEtat, lireEtat } from '../src/etat.js';
+import { grapheDeLaVue } from '../src/vue.js';
+import { gabarit } from '../src/donnees.js';
+import { fmt } from '../src/format.js';
+
+const { donnees, modele } = await chargerTout();
+const P = donnees.parcours.parcours;
+const IDS = P.map(p => p.id);
+
+test('trois parcours de quatre à six étapes', () => {
+  assert.deepEqual(IDS, ['decideur', 'professionnel', 'grand_public']);
+  for (const p of P) {
+    assert.ok(p.titre && p.resume, p.id);
+    assert.ok(p.etapes.length >= 4 && p.etapes.length <= 6, `${p.id} : ${p.etapes.length} étapes`);
+  }
+});
+
+test('aucun chiffre en dur dans les textes des parcours', () => {
+  for (const p of P) for (const e of [p.titre, p.resume, ...p.etapes.flatMap(x => [x.titre, x.texte])]) {
+    assert.doesNotMatch(e.replace(/\{\w+\}/g, ''), /\d/, `${p.id} : « ${e.slice(0, 60)}… »`);
+  }
+});
+
+test('chaque gabarit est résolu, pour chaque année', () => {
+  for (const y of ANNEES) {
+    const v = variablesParcours(modele, donnees, y);
+    for (const p of P) for (const e of p.etapes) {
+      const t = texteEtape(e, v);
+      assert.ok(t, `${y} ${p.id} « ${e.titre} » : variable manquante (${(e.texte.match(/\{\w+\}/g) || []).filter(x => !(x.slice(1, -1) in v))})`);
+      assert.doesNotMatch(gabarit(e.titre, v), /\{\w+\}/);
+      assert.match(t, /Md€|€|%/, 'un ordre de grandeur est cité');
+    }
+  }
+});
+
+test('chaque étape est un état valide de l’outil : lien restauré à l’identique, vue non vide', () => {
+  const E = etatParDefaut(modele);
+  for (const p of P) p.etapes.forEach((e, i) => {
+    const s = etatEtape(modele, p, i, E);
+    const relu = lireEtat(ecrireEtat(s, modele), modele, IDS);
+    assert.deepEqual(relu, s, `${p.id} étape ${i + 1}`);
+    const v = grapheDeLaVue(modele, s);
+    assert.ok(v.graphe.links.length > 0, `${p.id} étape ${i + 1} : vue non vide`);
+    if (s.entite && !s.entite.startsWith('perimetre.')) assert.ok(v.base.nodes[s.entite], `${p.id} étape ${i + 1} : entité affichée`);
+  });
+});
+
+test('les montants cités sont ceux des données', () => {
+  const y = modele.DEFAULT_YEAR, v = variablesParcours(modele, donnees, y);
+  const Y = modele.YEARS[y];
+  assert.equal(v.csbm, fmt(Y.csbm));
+  assert.equal(v.ondam, fmt(Y.ondam));
+  assert.match(v.menages_part, /^\d+,\d\s%$/);
+});

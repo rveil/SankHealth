@@ -76,6 +76,34 @@ test('accessibilité : axe-core (WCAG 2.1 AA) et contrastes du diagramme', { ski
         assert.deepEqual(await axe(page), [], 'limites');
         await page.keyboard.press('Escape');
         await page.getByRole('dialog').waitFor({ state: 'detached' });
+        // lot 3 : Explorer (index, puis résultats de recherche), fiche enrichie,
+        // vue filtrée, vue d'entité et comparaison
+        await page.getByRole('button', { name: 'Explorer', exact: true }).click();
+        await page.getByRole('dialog').waitFor();
+        assert.deepEqual(await axe(page), [], 'explorer');
+        await page.getByLabel(/Rechercher un financeur/).fill('kiné');
+        assert.deepEqual(await axe(page), [], 'résultats de recherche');
+        await page.keyboard.press('Enter');
+        await page.locator('.hf-perspective').waitFor();
+        assert.deepEqual(await axe(page), [], 'fiche mise en perspective');
+        await page.getByRole('button', { name: 'Voir dans le diagramme' }).click();
+        await page.getByRole('dialog').waitFor({ state: 'detached' });
+        await page.getByLabel('Comparer à').selectOption('2021');
+        await puce('Ménages').click();
+        await page.mouse.move(2, 2);
+        await page.waitForTimeout(300);
+        assert.deepEqual(await axe(page), [], 'vue filtrée, centrée, comparée');
+        await page.getByRole('button', { name: /Réinitialiser/ }).click();
+        // parcours : choix (fenêtre) puis carte d'étape
+        await page.getByRole('button', { name: 'Parcours', exact: true }).click();
+        await page.getByRole('dialog').waitFor();
+        assert.deepEqual(await axe(page), [], 'choix du parcours');
+        await page.locator('[data-parcours="professionnel"]').click();
+        await page.locator('.hf-carte-parcours').waitFor();
+        await page.waitForTimeout(300);
+        assert.deepEqual(await axe(page), [], 'carte de parcours');
+        await page.getByRole('button', { name: 'Quitter le parcours' }).click();
+        await page.getByRole('button', { name: /Réinitialiser/ }).click();
       });
       await t.test(`style ${style} : puces actives colorées`, async () => {
         const fautes = [];
