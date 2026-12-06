@@ -59,7 +59,7 @@ export function contenuFiche(app, id) {
     montant: fmt(n.value), montantLibelle,
     // Fourchette d'une estimation, quand les profils d'emploi en donnent une.
     fourchette: n.fourchette ? 'Estimation : ' + fmtFourchette(n.fourchette) : null,
-    part: pct(n.value, g.total), partLibelle,
+    part: pct(n.value, g.totalPerimetre), partLibelle,
     ecarts: S.perimetre === 'csbm' ? ecartsDuNoeud(app, n) : null,
     flux, fluxTitre, couleur: app.nodeColor(n),
     sources: sourcesFiche(modele, n, texte, S.perimetre).map(s => ({ id: s, ...donnees.sources.sources[s] })).filter(s => s.libelle),
@@ -110,7 +110,7 @@ function ecartsDuNoeud(app, n) {
   };
 }
 
-export function Fiche({ fiche, fermer }) {
+export function Fiche({ fiche, fermer, app }) {
   if (!fiche) return null;
   const pastilleStatut = html`<span class=${'hf-statut ' + fiche.statut}>${LIBELLES_STATUT[fiche.statut]}</span>`;
   const pastilleControle = fiche.controle ? null : html`<span class="hf-statut controle" title="Valeur non encore confrontée à sa source">Non contrôlé</span>`;
@@ -139,6 +139,10 @@ export function Fiche({ fiche, fermer }) {
         ${fiche.aValider ? html`<p class="a-valider">Texte provisoire, en attente de validation.</p>` : null}
         ${fiche.ecarts ? html`<div class="ecart"><strong>Écart de répartition.</strong> ${fiche.ecarts.intro}
           ${fiche.ecarts.lignes.length ? html`<ul>${fiche.ecarts.lignes.map(l => html`<li>${l}</li>`)}</ul>` : null}</div>` : null}
+        ${app ? html`<div class="hf-fiche-actions">
+          <button type="button" class="hf-outil" onClick=${app.voirDansLeDiagramme}>Voir dans le diagramme</button>
+          <button type="button" class="hf-outil" onClick=${() => app.setState({ panneau: null, isoler: true, hoverNode: null, yOver: {} })}>N’afficher que ses flux</button>
+        </div>` : null}
         <div class="rubrique">${fiche.fluxTitre}</div>
         <div class="flux">
           ${fiche.flux.map(c => html`<div class="flux-ligne">

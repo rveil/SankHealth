@@ -35,13 +35,14 @@ export function elementsAffiches(graphe, perimetre) {
 }
 
 // Lignes (tableaux de valeurs) de l'export.
-export function lignesCsv({ graphe, modele, donnees, annee, perimetre }) {
+export function lignesCsv({ graphe, modele, donnees, annee, perimetre, filtre = '' }) {
   const libPerimetre = modele.PERIMETRES[perimetre].libelle;
   const { noeuds, flux } = elementsAffiches(graphe, perimetre);
   const statut = p => LIBELLES_STATUT[p ? p.statut : 'estime'];
   const controle = p => (p && p.controle) || '';
   const sources = n => sourcesDuNoeud(modele, donnees, n);
-  const donneesAnnee = modele.YEARS[annee] && modele.YEARS[annee].provisoire ? 'provisoires' : '';
+  // colonne « Données » : année provisoire, vue filtrée (montants au prorata)
+  const donneesAnnee = [modele.YEARS[annee] && modele.YEARS[annee].provisoire ? 'provisoires' : '', filtre].filter(Boolean).join(' ; ');
   const lignes = [ENTETES];
   for (const n of noeuds) {
     lignes.push(['Nœud', n.id, n.label, COLONNES[n.col], '', '', nombreFr(n.value), 'Md€', annee, libPerimetre,

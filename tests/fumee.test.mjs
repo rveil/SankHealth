@@ -146,16 +146,23 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
       assert.equal(await noeud('agg_med').count(), 1);
     });
 
+    // Lot 3 : un filtre n'estompe plus les autres flux, il les retire et
+    // affiche le total qui lui correspond (bandeau « Vue filtrée »).
     await t.test('filtres financeur et destination', async () => {
-      const minimum = async () => Math.min(...(await attributs(liens, 'stroke-opacity')).map(Number));
-      const avant = await minimum();
+      const avant = await liens.count();
+      const bandeau = page.locator('.hf-filtre');
+      assert.equal(await bandeau.count(), 0);
       await puce('AMC').click();
-      assert.ok(await minimum() < avant, 'flux des autres financeurs estompés');
+      assert.ok(await liens.count() < avant, 'flux des autres financeurs retirés');
+      assert.match(await bandeau.textContent(), /Vue filtrée.*Organismes complémentaires.*Md€.*% de la CSBM.*prorata/s);
+      assert.ok(!(await noeud('menages').count()), 'financeur ménages absent de la vue');
       await puce('Tous').first().click();
       await puce('Revenus libéraux').click();
-      assert.ok(await minimum() < avant, 'flux des autres familles estompés');
+      assert.ok(await liens.count() < avant, 'flux des autres familles retirés');
+      assert.match(await bandeau.textContent(), /destination : Revenus libéraux/);
       await puce('Tous').nth(1).click();
-      assert.equal(await minimum(), avant);
+      assert.equal(await liens.count(), avant);
+      assert.equal(await bandeau.count(), 0);
     });
 
     await t.test('profession', async () => {

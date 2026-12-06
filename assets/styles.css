@@ -95,6 +95,12 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 /* ---- Bandeau de périmètre ---- */
 .hf-bandeau { padding: 7px 24px; background: var(--accentSoft); border-bottom: 1px solid var(--line); font-size: 12px; color: var(--ink); }
 .hf-bandeau strong { color: var(--accent); }
+.hf-bandeau.hf-filtre { background: var(--bg2); }
+.hf-bandeau .hf-statut { margin: 0 2px; }
+.hf-bandeau.hf-entite { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; background: var(--bg2); }
+.hf-fiche-actions { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 4px; }
+.hf-entite-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.hf-lien-copie { font: inherit; font-size: 12px; min-width: 0; width: 18em; max-width: 100%; padding: 3px 6px; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); color: var(--ink); }
 
 /* ---- Diagramme ---- */
 .hf-diagramme { position: relative; flex: 1 1 auto; min-height: 520px; overflow: hidden; background: var(--bg); }

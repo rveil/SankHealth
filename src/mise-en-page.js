@@ -82,7 +82,7 @@ export function computeGraph(graphe, dims, yOver, familles) {
   });
   const groups = Object.values(seen);
 
-  return { nodes, links, groups, ky, total: graphe.total, year: graphe.year, colX, maxCol };
+  return { nodes, links, groups, ky, total: graphe.total, year: graphe.year, colX, maxCol, filtre: !!graphe.filtre, totalPerimetre: graphe.totalPerimetre != null ? graphe.totalPerimetre : graphe.total };
 }
 
 export function linkPath(l) {

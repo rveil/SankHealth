@@ -10,6 +10,7 @@ import { assurerContraste } from './contraste.js';
 import { dePerimetre } from './fiche.js';
 import { fmt, pct, tronquer } from '../format.js';
 import { LIBELLES_STATUT } from '../statut.js';
+import { grapheDeLaVue } from '../vue.js';
 
 const POLICE = "'Public Sans',sans-serif";
 
@@ -39,14 +40,16 @@ export function rendreDiagramme(app) {
   const ondamMode = S.perimetre !== 'csbm';
   const { W, H } = app.taille();
   const dims = { w: W, h: H, padL: 118, padR: 322, padY: 26, nodeW: 13, gap: 5, groupGap: isOndam ? 44 : 16 };
-  const det = S.perimetre === 'csbm' ? S.detail : { fin: false, off: false, dest: false };
-  const opts = { detailFin: det.fin, detailOff: det.off, detailDest: det.dest, perimetre: S.perimetre };
-  const g = computeGraph(modele.buildGraph(S.year, opts), dims, S.yOver, modele.GROUPS);
+  // graphe de la vue : niveau de détail effectif, filtres (lot 3)
+  const vue = grapheDeLaVue(modele, S);
+  const det = vue.detail;
+  const g = computeGraph(vue.graphe, dims, S.yOver, modele.GROUPS);
+  app.vue = vue;
   app.graph = g;
   app.couleurs = tableDesCouleurs(g, modele);
-  app.scope = app.computeScope(g);
   const { z, px, py } = S;
-  const hov = S.hoverNode;
+  // nœud mis en avant : survolé, sinon l'entité choisie
+  const hov = app.enAvant();
   const deLaVue = dePerimetre(modele.PERIMETRES[S.perimetre].libelle);
   // texte coloré sur le fond du diagramme : couleur ajustée au contraste AA
   const lisible = c => assurerContraste(c, P.bg, 4.5);
@@ -79,13 +82,14 @@ export function rendreDiagramme(app) {
     if (ondamMode && n.col >= 2) return;
     const dimv = app.nodeDim(n), fill = app.nodeColor(n), ecart = n.kind === 'ecart';
     const estime = ecart || (n.prov && n.prov.statut === 'estime');
-    const nom = `${n.label} : ${fmt(n.value)}, ${pct(n.value, g.total)} ${deLaVue}, ${LIBELLES_STATUT[n.prov ? n.prov.statut : 'estime'].toLowerCase()}`;
-    noeuds.push(html`<g key=${'n' + n.id} class="hf-noeud" style="cursor: pointer; transition: opacity .2s" opacity=${dimv} data-noeud=${n.id} data-col=${n.col}
+    const nom = `${n.label} : ${fmt(n.value)}, ${pct(n.value, g.totalPerimetre)} ${deLaVue}, ${LIBELLES_STATUT[n.prov ? n.prov.statut : 'estime'].toLowerCase()}`;
+    const entite = S.entite === n.id;
+    noeuds.push(html`<g key=${'n' + n.id} class=${'hf-noeud' + (entite ? ' entite' : '')} style="cursor: pointer; transition: opacity .2s" opacity=${dimv} data-noeud=${n.id} data-col=${n.col}
         tabindex="0" role="button" aria-label=${nom}
         onPointerEnter=${app.onNodeEnter(n.id)} onPointerLeave=${app.onNodeLeave(n.id)}
         onFocus=${app.onNodeFocus(n.id)} onBlur=${app.onNodeBlur(n.id)} onKeyDown=${app.onNodeKey(n.id)}
         onPointerDown=${app.onNodeDown(n.id)} onClick=${app.onNodeClick(n.id)}>
-      <rect x=${n.x} y=${n.y} width=${n.w} height=${n.h} rx="2" fill=${fill} stroke=${P.halo} stroke-width="0.7" />
+      <rect x=${n.x} y=${n.y} width=${n.w} height=${n.h} rx="2" fill=${fill} stroke=${entite ? P.ink : P.halo} stroke-width=${entite ? 2 : 0.7} />
       ${estime ? html`<rect x=${n.x} y=${n.y} width=${n.w} height=${n.h} rx="2" fill="url(#hf-hatch)" opacity="0.5" pointer-events="none" />` : null}
     </g>`);
     const lc = { 'font-family': POLICE, 'paint-order': 'stroke', stroke: P.halo, 'stroke-width': 3, 'stroke-linejoin': 'round', 'pointer-events': 'none', style: 'transition: opacity .2s', opacity: dimv };
@@ -104,7 +108,7 @@ export function rendreDiagramme(app) {
       font-size=${taille} font-weight=${poids}
       font-style=${ecart ? 'italic' : null} fill=${ecart ? P.muted : P.ink} ...${lc}>${txt}${valeurEcart}</text>`);
     // montant du nœud : toujours si sa colonne est agrégée, au survol seulement si elle est détaillée
-    const colDetailed = (n.kind === 'financeur' && S.detail.fin) || (n.kind === 'acteur' && S.detail.off) || (n.kind === 'dest' && S.detail.dest);
+    const colDetailed = (n.kind === 'financeur' && det.fin) || (n.kind === 'acteur' && det.off) || (n.kind === 'dest' && det.dest);
     const showVal = isOndam || ecart ? false : (!colDetailed || hov === n.id);
     if (showVal && (big || hov === n.id)) {
       libelles.push(html`<text key=${'v' + n.id} data-col=${n.col} x=${n.x + n.w + 6} y=${cy + 11} text-anchor="start" font-size="10.5" font-weight="600" fill=${P.muted} ...${lc}>${fmt(n.value)}</text>`);
@@ -148,16 +152,17 @@ export function rendreDiagramme(app) {
   const titres = capCols.map(c => cap('cap' + c, g.colX(c) + dims.nodeW / 2, c === 3 ? 'end' : 'start', capT[c]));
   if (isOndam) titres.push(cap('capO', g.colX(1) + 170, 'start', 'SOUS-OBJECTIFS ONDAM'));
 
-  // ----- montants des flux : au survol d'un nœud, ou pour la profession choisie -----
+  // ----- montants des flux : au survol d'un nœud, ou dans une vue filtrée -----
   const montants = [];
   let aMontrer = null;
   if (!isOndam) {
     if (hov) aMontrer = g.links.filter(l => (l.a === hov || l.b === hov) && (!ondamMode || l.kind === 'fin'));
-    else if (app.scope) aMontrer = g.links.filter(l => app.scope.links.has(l.a + '>' + l.b) && (!ondamMode || l.kind === 'fin'));
+    // vue filtrée : flux assez épais, hors financement (les financeurs portent déjà leur montant)
+    else if (g.filtre) aMontrer = g.links.filter(l => (!ondamMode || l.kind === 'fin') && (ondamMode || g.nodes[l.a].col > 0) && l.width >= 8);
   }
   if (aMontrer) {
     aMontrer.forEach(l => {
-      if (l.width < 2 && !hov) return; // évite de surcharger en mode profession
+      if (l.width < 2 && !hov) return; // évite de surcharger une vue filtrée
       const mx = (l.sx + l.tx) / 2, my = (l.sy + l.ty) / 2;
       montants.push(html`<text key=${'c' + l.a + l.b} x=${mx} y=${my + 3} text-anchor="middle" font-size="10.5" font-weight="700" fill=${P.ink}
         paint-order="stroke" stroke=${P.halo} stroke-width="3" stroke-linejoin="round" pointer-events="none">${fmt(l.value)}</text>`);
@@ -165,7 +170,7 @@ export function rendreDiagramme(app) {
   }
 
   return html`<svg width="100%" height="100%" viewBox=${`0 0 ${dims.w} ${dims.h}`} role="group"
-      aria-label=${`Diagramme des flux financiers, ${modele.PERIMETRES[S.perimetre].libelle} ${S.year}`} aria-describedby="hf-diagramme-aide"
+      aria-label=${`Diagramme des flux financiers, ${modele.PERIMETRES[S.perimetre].libelle} ${S.year}${g.filtre ? ', vue filtrée' : ''}`} aria-describedby="hf-diagramme-aide"
       style=${{ display: 'block', cursor: app.action && app.action.t === 'pan' ? 'grabbing' : 'grab' }}>
     <defs>
       <pattern id="hf-hatch" width="5" height="5" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
