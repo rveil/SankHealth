@@ -27,7 +27,7 @@
     <p class="chapo">Pour chaque fonctionnalité : à quoi elle sert, comment s’en servir à la souris, au clavier et au toucher, et ce qu’il faut savoir. Un lien « Essayer » ouvre le diagramme dans l’état correspondant. Pour comprendre ce que l’on regarde, voir d’abord le <a href="lisez-moi.html">Lisez-moi</a>.</p>
     <nav class="sommaire" aria-labelledby="sommaire-titre">
       <h2 id="sommaire-titre">Fonctionnalités</h2>
-      <ul><li><a href="#annee">Année</a></li><li><a href="#perimetre">Périmètre</a></li><li><a href="#detail">Niveau de détail</a></li><li><a href="#couleurs">Couleurs et style</a></li><li><a href="#filtres">Filtres</a></li><li><a href="#fiche">Fiche d’un nœud</a></li><li><a href="#perspective">Mise en perspective</a></li><li><a href="#entite">Vue d’entité</a></li><li><a href="#explorer">Explorer et recherche</a></li><li><a href="#comparaison">Comparaison d’années</a></li><li><a href="#liens">Liens partageables</a></li><li><a href="#tableau">Tableau des flux</a></li><li><a href="#exports">Exports SVG, PNG et CSV</a></li><li><a href="#presentation">Mode présentation</a></li><li><a href="#zoom">Zoom et déplacement</a></li><li><a href="#legende">Légende</a></li><li><a href="#limites">Panneau « Limites »</a></li><li><a href="#mobile">Tablette et téléphone</a></li><li><a href="#raccourcis">Raccourcis clavier</a></li></ul>
+      <ul><li><a href="#annee">Année</a></li><li><a href="#perimetre">Périmètre</a></li><li><a href="#detail">Niveau de détail</a></li><li><a href="#couleurs">Couleurs et style</a></li><li><a href="#filtres">Filtres</a></li><li><a href="#fiche">Fiche d’un nœud</a></li><li><a href="#perspective">Mise en perspective</a></li><li><a href="#entite">Vue d’entité</a></li><li><a href="#explorer">Explorer et recherche</a></li><li><a href="#parcours">Parcours par profil de lecteur</a></li><li><a href="#comparaison">Comparaison d’années</a></li><li><a href="#liens">Liens partageables</a></li><li><a href="#tableau">Tableau des flux</a></li><li><a href="#exports">Exports SVG, PNG et CSV</a></li><li><a href="#presentation">Mode présentation</a></li><li><a href="#zoom">Zoom et déplacement</a></li><li><a href="#legende">Légende</a></li><li><a href="#limites">Panneau « Limites »</a></li><li><a href="#mobile">Tablette et téléphone</a></li><li><a href="#raccourcis">Raccourcis clavier</a></li></ul>
     </nav>
     <!-- Structure d'une section : section.fonctionnalite#id > h2#id-titre, « À quoi ça sert », dl (souris, clavier, toucher), « À savoir »,
          et, si la fonctionnalité a un état d'adresse, un lien a.essayer vers index.html?paramètres (src/etat.js ; contrôlé par les tests).
@@ -91,7 +91,7 @@
       <h2 id="fiche-titre">Fiche d’un nœud</h2>
       <p><strong>À quoi ça sert.</strong> Lire le montant d’un nœud, sa part du périmètre, son statut (officiel, calculé, estimé), sa date de contrôle, sa fourchette, ses principaux flux, ses sources et sa <a href="#perspective">mise en perspective</a>.</p>
       <dl>
-        <dt>À la souris</dt><dd>Survoler un nœud : une infobulle donne le montant et la part, et les montants des flux qui le touchent s’affichent. Cliquer ouvre la fiche.</dd>
+        <dt>À la souris</dt><dd>Survoler un nœud : une infobulle donne le montant et la part, et les montants des flux qui le touchent sont posés sur leur tracé. Cliquer ouvre la fiche.</dd>
         <dt>Au clavier</dt><dd>Tab parcourt les nœuds dans l’ordre des colonnes ; le focus vaut survol ; Entrée ou Espace ouvre la fiche ; Échap la ferme.</dd>
         <dt>Au toucher</dt><dd>Un premier toucher vaut survol ; un second toucher ouvre la fiche.</dd>
       </dl>
@@ -117,7 +117,7 @@
         <dt>Au clavier</dt><dd>Mêmes boutons, accessibles par Tab.</dd>
         <dt>Au toucher</dt><dd>Mêmes gestes.</dd>
       </dl>
-      <p><strong>À savoir.</strong> Une entité qui n’existe qu’en vue détaillée détaille d’office sa colonne, et le bandeau de la vue le signale. L’entité fait partie de l’adresse de la vue (voir <a href="#liens">liens partageables</a>).</p>
+      <p><strong>À savoir.</strong> Le bandeau « Vue centrée sur… » donne le montant de l’entité, sa part du périmètre et son statut (officiel, calculé ou estimé). Les montants posés sur les flux (entité mise en avant, vue filtrée, survol) ne s’affichent que s’ils ne recouvrent ni libellé, ni nœud, ni autre montant ; les autres restent lisibles dans l’infobulle, la fiche et le <a href="#tableau">tableau des flux</a>. Une entité qui n’existe qu’en vue détaillée détaille d’office sa colonne, et le bandeau le signale. L’entité fait partie de l’adresse de la vue (voir <a href="#liens">liens partageables</a>).</p>
       <p><a class="essayer" href="index.html?entite=mg&amp;panneau=fiche&amp;isoler=1">Essayer : les seuls flux des médecins généralistes</a></p>
     </section>
     <section class="fonctionnalite" id="explorer" aria-labelledby="explorer-titre">
@@ -130,6 +130,17 @@
       </dl>
       <p><strong>À savoir.</strong> La recherche ignore la casse, les accents et la ponctuation, et reconnaît des termes courants (par exemple « kiné »). Une ligne ouvre la vue de l’entité. La touche / est sans effet quand une fenêtre est ouverte ou qu’un champ de saisie a le focus.</p>
       <p><a class="essayer" href="index.html?panneau=explorer">Essayer : l’index et la recherche</a></p>
+    </section>
+    <section class="fonctionnalite" id="parcours" aria-labelledby="parcours-titre">
+      <h2 id="parcours-titre">Parcours par profil de lecteur</h2>
+      <p><strong>À quoi ça sert.</strong> Se laisser guider : chaque parcours enchaîne quelques vues de l’outil, avec une courte lecture, pour un type de lecteur : décideur public, professionnel de santé, grand public averti.</p>
+      <dl>
+        <dt>À la souris</dt><dd>Cliquer sur « Parcours », choisir un profil ; une carte d’étape s’affiche près du diagramme, avec « Précédent », « Suivant » et « Terminer », et une croix pour quitter le parcours.</dd>
+        <dt>Au clavier</dt><dd>Tab jusqu’à « Parcours », Entrée pour ouvrir ; les boutons de la carte sont accessibles par Tab.</dd>
+        <dt>Au toucher</dt><dd>Mêmes gestes ; le diagramme reste manipulable pendant le parcours.</dd>
+      </dl>
+      <p><strong>À savoir.</strong> Chaque étape est une vue de l’outil, donc un lien partageable ; changer d’année pendant un parcours met à jour les montants cités, qui sont lus dans les données de l’année affichée. Si une donnée manque pour l’année, l’étape le dit.</p>
+      <p><a class="essayer" href="index.html?parcours=decideur&amp;etape=1">Essayer : le parcours du décideur public</a></p>
     </section>
     <section class="fonctionnalite" id="comparaison" aria-labelledby="comparaison-titre">
       <h2 id="comparaison-titre">Comparaison d’années</h2>

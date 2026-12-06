@@ -197,6 +197,15 @@ test('guide : chaque lien « Essayer » ouvre un état valide de l’application
   assert.equal(vus.size, essais.length, 'liens « Essayer » distincts');
 });
 
+test('guide : un parcours décrit par profil de lecteur de data/parcours.json', () => {
+  const h = sansBalises(lireTexte('guide.html')).replace(/\s+/g, ' ');
+  const parcours = lireJson('data/parcours.json').parcours;
+  assert.ok(parcours.length >= 3);
+  for (const p of parcours) {
+    assert.ok(h.toLowerCase().includes(p.titre.toLowerCase()), `profil « ${p.titre} » absent du guide`);
+  }
+});
+
 test('l’application renvoie aux pages de documentation et porte la signature', () => {
   const app = lireTexte('src/interface/app.js');
   for (const p of PAGES) assert.ok(app.includes(`href="${p}"`), `app.js → ${p}`);
