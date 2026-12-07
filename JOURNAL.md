@@ -12,6 +12,7 @@ Modes de rémunération des hôpitaux publics et des ESPIC, à la suite de la va
 - **Sources** : annexe 6 du PLFSS 2026 (Assemblée nationale ; extrait, adresse et empreintes dans `sources/plfss/LISEZMOI.md`) ; consultées et non reprises : annexe 5 du PLFSS 2026 (pas de montant par compartiment), annexe 6 du PLFSS 2024 (psychiatrie et USLD 2022 seulement), annexes 5 et 6 du PLACSS 2025. Page 70 (fiche 8) ajoutée à l'extrait de l'ouvrage des comptes de la santé. Hôtes de l'Assemblée nationale, du Sénat et de sante.gouv.fr ajoutés au réseau de l'environnement de travail, avec l'accord de l'auteur.
 - **Lacunes restantes** : autres auxiliaires médicaux (fiche 17, par profession) et biens médicaux (fiches 23 à 25).
 - **Tests** : transcription des lignes de l'annexe 6 et des remises, structure ex-DG (mêmes parts pour les trois offreurs, part de la structure 2024 chaque année, statut estimé), écart de champ, vues isolées des hôpitaux et des ESPIC, navigateur (colonne, fiche, accessibilité).
+- **Arbitrages de l'auteur** (après publication) : hypothèses validées (dotations et consultations externes comptées dans le secteur ex-DG, structure 2024 pour toutes les années, même structure pour les CHU, les centres hospitaliers et les ESPIC, produits en sus des cliniques nets des remises) ; reprise de l'annexe 6 avec citation de la source.
 
 ## 0.15.0 — 7 décembre 2026
 
@@ -25,6 +26,7 @@ Modes de rémunération des offreurs de soins, à la demande de l'auteur (GHS, a
 - **Accès à la source** : le site de la DREES refusait ce jour-là les requêtes directes (vérification anti-robot) ; l'ouvrage a été obtenu par l'outil de lecture de pages de l'environnement. Empreintes du PDF et de l'extrait dans `sources/drees-fiches/LISEZMOI.md`.
 - **Code** : `src/remunerations.js` (colonne 0,5, insertion conservatrice), mise en page à cinq positions quand les modes sont affichés, mise en avant de l'offreur traversant les modes, rubrique « Modes de rémunération » d'« Explorer », synonymes (ACI, MSP, CPTS, Asalée, ROSP, FPMT, PDSA, GHS…), export CSV, légende, page « Sources et méthodes ».
 - **Tests** (`tests/remunerations.test.mjs`) : transcription de chaque valeur sur sa ligne et à sa page, données identiques à l'import, sommes conservées (toutes années, CSBM et DCSi, financeurs détaillés ou non, offreur détaillé ou non), adresse et valeurs invalides, recherche, navigateur (commande, fiches, WCAG 2.1 AA dans les deux styles, téléphone 390 × 844). Captures dans `docs/captures/remunerations/`.
+- **Arbitrages de l'auteur** (après publication) : rattachements validés (ACI MSP et CPTS dans « Structures territoriales de santé », Asalée dans les protocoles de coopération, accord national des centres de santé non isolé, FIR non affiché), financement des contrats et cotisations par l'Assurance maladie, exclusion de « Par mode » et « Détailler ».
 
 ## 0.14.0 — 7 décembre 2026
 
