@@ -344,6 +344,81 @@ export const APHP_CF = {
 };
 const refFiche = (source, detail, page) => `${FICHES[source].titre}, ${detail}, p. ${page} du PDF de la fiche. Extrait conservé dans ${FICHES[source].fichier}.`;
 
+// CHU isolés dans « CHU et CHR » : total des produits toutes activités de leur compte financier (état CR,
+// ligne « 5- TOTAL DES PRODUITS ( I+III+V ) », en euros), ou, pour les HCL qui ne publient pas leur compte
+// financier, recettes de la plaquette « chiffres clés » (somme des catégories du graphique « Recettes », en M€).
+// Chaque montant est lu à la page citée ; `rendu` : valeur lue sur l'image de la page (texte non extractible).
+export const D_CHU = 'sources/chu/';
+export const LIGNE_CF = '5- TOTAL DES PRODUITS ( I+III+V )';
+export const CHU_ISOLES = [
+  {
+    id: 'hcl', membre: 'chu_hcl', libelle: 'Hospices civils de Lyon (HCL)', court: 'HCL', plaquette: true,
+    champ: 'Recettes des Hospices civils de Lyon telles que les présente leur plaquette annuelle « chiffres clés » (graphique « Recettes » : assurance maladie, autres produits hospitaliers, autres produits), en millions d’euros arrondis, sommées ici. Les HCL ne publient pas leur compte financier : la plaquette ne précise ni si ces recettes couvrent les budgets annexes, ni s’il s’agit de montants exécutés. Champ différent de celui de la DREES (recettes des comptes de résultat, tous budgets) et de la CSBM.',
+    mesures: [
+      { annee: 2021, montants: [1688, 136, 307], textes: ['1688 M€', '136 M€', '307 M€'], source: 'hcl_cc_2021', fichier: 'hcl-chiffres-cles-2021-extrait.txt', page: 14 },
+      { annee: 2022, montants: [878, 313.5, 138, 894], textes: ['878 M€', '313,5 M€', '138 M€', '894 M€'], source: 'hcl_cc_2022', fichier: 'hcl-chiffres-cles-2022-extrait.txt', page: 18 },
+      { annee: 2023, montants: [1853, 148, 329], textes: ['1 853M€', '148M€', '329 M€'], source: 'hcl_cc_2023', fichier: 'hcl-chiffres-cles-2023-extrait.txt', page: 22 },
+      { annee: 2024, montants: [1896, 162, 352], textes: ['1896M€', '162M€', '352M€'], source: 'hcl_cc_2024', fichier: 'hcl-chiffres-cles-2024-extrait.txt', page: 22 },
+      { annee: 2025, montants: [1979, 177, 349], textes: ['1 979 M€', '177 M€', '349 M€'], source: 'hcl_cc_2025', fichier: 'hcl-chiffres-cles-2025-extrait.txt', page: 13 },
+    ],
+  },
+  {
+    id: 'aphm', membre: 'chu_aphm', libelle: 'Assistance publique – Hôpitaux de Marseille (AP-HM)', court: 'AP-HM', libelle_membre: 'AP-HM (Marseille)',
+    mesures: [
+      { annee: 2021, texte: '1 626 844 458,90', colonne: 'Exercice 2021', source: 'aphm_cf_2022', fichier: 'aphm-cf-2022-extrait.txt', page: 8 },
+      { annee: 2022, texte: '1 650 537 616,37', colonne: 'Exercice 2022', source: 'aphm_cf_2022', fichier: 'aphm-cf-2022-extrait.txt', page: 8 },
+      { annee: 2023, texte: '1 745 391 502,63', colonne: 'Exercice 2023', source: 'aphm_cf_2024', fichier: 'aphm-cf-2024-extrait.txt', page: 12 },
+      { annee: 2024, texte: '1 795 202 158,93', colonne: 'Exercice 2024', source: 'aphm_cf_2024', fichier: 'aphm-cf-2024-extrait.txt', page: 12 },
+      { annee: 2025, texte: '1 828 710 604,16', colonne: 'Exercice 2025', source: 'aphm_cf_2025', fichier: 'aphm-cf-2025-extrait.txt', page: 11 },
+    ],
+  },
+  {
+    id: 'chu_lille', membre: 'chu_lille', libelle: 'CHU de Lille', court: 'CHU de Lille',
+    mesures: [
+      { annee: 2021, texte: '1 554 219 512,08', colonne: 'EXERCICE N', source: 'lille_cf_2021', fichier: 'lille-cf-2021-extrait.txt', page: 16 },
+      { annee: 2022, texte: '1 643 865 336,19', colonne: 'EXERCICE N', source: 'lille_cf_2022', fichier: 'lille-cf-2022-p16.png', page: 16, rendu: true },
+      { annee: 2023, texte: '1 743 594 460,84', colonne: 'Exercice 2023', source: 'lille_cf_2024', fichier: 'lille-cf-2024-extrait.txt', page: 10 },
+      { annee: 2024, texte: '1 762 442 573,18', colonne: 'Exercice 2024', source: 'lille_cf_2024', fichier: 'lille-cf-2024-extrait.txt', page: 10 },
+    ],
+  },
+  {
+    id: 'chu_nice', membre: 'chu_nice', libelle: 'CHU de Nice', court: 'CHU de Nice',
+    mesures: [
+      { annee: 2021, texte: '732 189 482,31', colonne: 'Exercice 2021', source: 'nice_cf_2022', fichier: 'nice-cf-2022-extrait.txt', page: 7 },
+      { annee: 2022, texte: '756 052 482,71', colonne: 'Exercice 2022', source: 'nice_cf_2022', fichier: 'nice-cf-2022-extrait.txt', page: 7 },
+      { annee: 2023, texte: '819 898 978,28', colonne: 'Exercice 2023', source: 'nice_cf_2024', fichier: 'nice-cf-2024-extrait.txt', page: 10 },
+      { annee: 2024, texte: '870 105 764,06', colonne: 'Exercice 2024', source: 'nice_cf_2024', fichier: 'nice-cf-2024-extrait.txt', page: 10 },
+    ],
+  },
+  {
+    id: 'chu_dijon', membre: 'chu_dijon', libelle: 'CHU Dijon Bourgogne', court: 'CHU de Dijon', ligne: '5. Total des Produits (I+III+V)',
+    mesures: [
+      { annee: 2022, texte: '774 378 062', colonne: '2022', source: 'dijon_rf_2023', fichier: 'dijon-rf-2023-extrait.txt', page: 17 },
+      { annee: 2023, texte: '827 577 840', colonne: '2023', source: 'dijon_rf_2023', fichier: 'dijon-rf-2023-extrait.txt', page: 17 },
+      { annee: 2024, texte: '841 585 249', colonne: 'Année 2024', source: 'dijon_rf_2024', fichier: 'dijon-rf-2024-p15.png', page: 15, rendu: true, section: { page: 14, fichier: 'dijon-rf-2024-extrait.txt' } },
+    ],
+  },
+];
+export const TITRES_CHU = {
+  hcl_cc_2021: 'Hospices civils de Lyon, « Les HCL en chiffres » 2021 (plaquette chiffres clés)',
+  hcl_cc_2022: 'Hospices civils de Lyon, plaquette « chiffres clefs » 2022',
+  hcl_cc_2023: 'Hospices civils de Lyon, plaquette « chiffres clefs » 2023',
+  hcl_cc_2024: 'Hospices civils de Lyon, plaquette « chiffres clefs » 2024',
+  hcl_cc_2025: 'Hospices civils de Lyon, plaquette « chiffres clés » 2025',
+  aphm_cf_2022: 'AP-HM, Compte financier 2022, état CR « Compte de résultat de l’établissement (toutes activités confondues) »',
+  aphm_cf_2024: 'AP-HM, Compte financier 2024 (définitif), état CR « Compte de résultat de l’exercice (toutes activités confondues) »',
+  aphm_cf_2025: 'AP-HM, Compte financier 2025 (définitif, édité le 18/06/2026), état CR « Compte de résultat de l’exercice (toutes activités confondues) »',
+  lille_cf_2021: 'CHU de Lille, Compte financier 2021 (définitif), état CR « Compte de résultat de l’établissement (toutes activités confondues) »',
+  lille_cf_2022: 'CHU de Lille, Compte financier 2022 (définitif), état CR « Compte de résultat de l’établissement (toutes activités confondues) »',
+  lille_cf_2024: 'CHU de Lille, Compte financier 2024 (définitif, édité le 11/06/2025), état CR « Compte de résultat de l’exercice (toutes activités confondues) »',
+  nice_cf_2022: 'CHU de Nice, Compte financier 2022, état CR « Compte de résultat de l’établissement (toutes activités confondues) »',
+  nice_cf_2024: 'CHU de Nice, Compte financier 2024 (définitif, édité le 19/06/2025), état CR « Compte de résultat de l’exercice (toutes activités confondues) »',
+  dijon_rf_2023: 'CHU Dijon Bourgogne, Rapport financier 2023 (version 1.0 du 15/05/2024), compte de résultat toutes activités confondues',
+  dijon_rf_2024: 'CHU Dijon Bourgogne, Rapport financier 2024 (version 1.0 du 12/05/2025), compte de résultat toutes activités confondues',
+};
+export const eurosChu = t => Number(t.replace(/ /g, '').replace(',', '.'));
+export const montantChu = (c, m) => c.plaquette ? m.montants.reduce((x, y) => x + y, 0) / 1000 : eurosChu(m.texte) / 1e9;
+
 // Médecins spécialistes (hors imagerie) : tableau 2 de la fiche 12 (édition 2026), colonne « Total »,
 // soins courants en ville (cabinets libéraux et centres de santé), en M€, année 2025. Les dix spécialités
 // les plus dépensières (« evolution » et « structure » : colonnes de la même ligne, pour le contrôle de transcription).
@@ -534,7 +609,7 @@ export const GROUPES_CLINIQUES = [
     detail: () => 'présentation du groupe, colonne « France », ligne « chiffre d’affaires »',
   },
   {
-    id: 'almaviva_sante', libelle: 'Almaviva Santé (groupe, Canada compris)', court: 'Almaviva Santé', millions: true,
+    id: 'almaviva_sante', libelle: 'Almaviva Santé (groupe, Canada compris)', court: 'Almaviva Santé', millions: true, cle: 'chiffre_affaires_groupe',
     champ: 'Chiffre d’affaires du groupe Almaviva Santé, en millions d’euros, tel que l’indiquent ses déclarations de performance extra-financière : en 2023, 40 établissements en Île-de-France, en région Sud, en Corse et au Canada ; en 2024, périmètre de la déclaration (établissements acquis avant le 1er janvier 2024, hors Canada, Guadeloupe, Lyon et Gap) augmenté des établissements du Canada et de Gap. Le Canada est compris, sans que sa part soit publiée. Chiffre clé de présentation, non tiré des comptes consolidés. Champ différent de celui des soins hospitaliers privés de la CSBM.',
     mesures: [
       { annee: 2023, valeur: 0.558, texte: '558 millions € de chiffre d’affaires', source: 'almaviva_dpef_2023', fichier: 'almaviva-dpef-2023-extrait.txt', page: 7 },
@@ -565,12 +640,13 @@ export function groupesFins() {
   const m = (id, libelle, court) => ({ id, libelle, ...(court ? { court } : {}), organisme: id });
   return {
     chu_chr: {
-      offreur: 'chu_chr', libelle: 'AP-HP et autres CHR (DREES)', regle: 'parts', denominateur: ['aphp', 'autres_chr'],
+      offreur: 'chu_chr', libelle: 'AP-HP et principaux CHU (DREES, comptes financiers)', regle: 'parts', denominateur: ['aphp', 'autres_chr'],
       membres: [
         { id: 'chu_aphp', libelle: 'AP-HP', court: 'AP-HP', organisme: 'aphp' },
-        { id: 'chu_autres', libelle: 'Autres CHU et CHR (31 CHR hors AP-HP)', court: 'Autres CHU et CHR', organisme: 'autres_chr' },
+        ...CHU_ISOLES.map(c => ({ id: c.membre, libelle: c.libelle_membre || c.libelle, court: c.court, organisme: c.id })),
       ],
-      attendus: ['Hospices civils de Lyon', 'AP-HM', 'autres CHU isolés'], lacune: 'etablissements_chu_hors_aphp',
+      libelle_autres: 'Autres CHU et CHR', court_autres: 'Autres CHU et CHR',
+      attendus: ['autres CHU isolés'], lacune: 'etablissements_chu_hors_aphp',
     },
     mg: {
       offreur: 'mg', libelle: 'selon le mode d’exercice (DREES)', regle: 'parts', meme_champ: true,
@@ -809,6 +885,33 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
     champ: CHAMP_CHR + ' Les 31 centres hospitaliers régionaux (CHR) hors AP-HP, non isolés dans la source. Contenu vérifié : la fiche 25 compte 1 établissement pour l’AP-HP et 31 pour les autres CHR, et l’annexe 2 de la même édition (page 1 du PDF) indique que « 31 des 32 CHR sont des CHU » ; les CHU, dont les Hospices civils de Lyon et l’AP-HM, sont donc tous dans cette catégorie, avec un CHR qui n’est pas un CHU. Aucune liste nominative des CHR n’a été consultée.',
     mesures: [], parts: poidsChr('autres', 'Autres CHR'),
   });
+  // CHU isolés : montant de leur source (compte financier ou plaquette), part = montant ÷ recettes totales des
+  // hôpitaux publics publiées par la DREES (même édition que les poids de l'AP-HP et des autres CHR).
+  const pctC = x => (100 * x).toFixed(1).replace('.', ',') + ' %';
+  const mdC = x => x.toFixed(3).replace('.', ',');
+  const entC = n => { const [e, d] = String(n).split('.'); return e.replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + (d ? ',' + d : ''); };
+  const refRecettes = a => refFiche(RECETTES_EPS[a].source, `texte, « ${RECETTES_EPS[a].texte} »`, RECETTES_EPS[a].page);
+  const controleAphp = Object.keys(APHP_CF.produits).map(Number).filter(a => RECETTES_EPS[a])
+    .map(a => `${pctC(APHP_CF.produits[a] / 1e9 / RECETTES_EPS[a].md)} en ${a} contre ${String(POIDS_CHR[a].aphp).replace('.', ',')} % publiés`).join(', ');
+  for (const c of CHU_ISOLES) {
+    const refM = m => `${TITRES_CHU[m.source]}, ${c.plaquette ? `graphique « Recettes » (${m.textes.join(' ; ')})` : `ligne « ${c.ligne || LIGNE_CF} », colonne « ${m.colonne} »`}, p. ${m.page} du PDF${m.rendu ? ' (valeur lue sur l’image de la page, texte non extractible)' : ''}. ${m.rendu ? 'Image de la page' : 'Extrait'} conservé${m.rendu ? 'e' : ''} dans ${D_CHU + m.fichier}.${m.section ? ` Intitulé de la section (« compte de résultat toutes activités confondues »), p. ${m.section.page} du PDF : extrait conservé dans ${D_CHU + m.section.fichier}.` : ''}`;
+    const cle = c.plaquette ? 'recettes_chiffres_cles' : 'produits_totaux';
+    organismes.push({
+      id: c.id, libelle: c.libelle, court: c.court, type: 'etablissement', noeuds: ['chu_chr'], detail_de: 'autres_chr',
+      champ: c.champ || `Total des produits du compte de résultat toutes activités confondues (budget principal et budgets annexes, sans neutralisation des opérations entre comptes de résultat) du compte financier de l’établissement${c.id === 'chu_dijon' ? ', tel que le reproduit son rapport financier' : ''}. Concept voisin des recettes des hôpitaux publics de la DREES (comptes de résultat, tous budgets), plus large que les produits d’assurance maladie et différent de la CSBM.`,
+      mesures: c.mesures.map(m => enr({
+        valeurs: { [cle]: r6(montantChu(c, m)) }, unite: 'Md€', annee: m.annee, statut: c.plaquette ? 'calcule' : 'officiel', source: m.source, reference: refM(m), date_controle: DATE_FICHES,
+        ...(c.plaquette ? { methode: `Somme des montants du graphique « Recettes » de la plaquette (${m.textes.join(' + ')} = ${entC(m.montants.reduce((x, y) => x + y, 0))} M€), convertie en Md€.` } : {}),
+      })),
+      parts: c.mesures.filter(m => RECETTES_EPS[m.annee]).map(m => {
+        const v = montantChu(c, m), r = RECETTES_EPS[m.annee], pa = r6(v / r.md);
+        return enr({
+          valeur: pa, unite: 'part', annee: m.annee, statut: 'calcule', source: m.source, reference: `${refM(m)} Dénominateur : ${refRecettes(m.annee)}`, date_controle: DATE_FICHES,
+          methode: `${c.plaquette ? 'Recettes de la plaquette' : 'Total des produits toutes activités'} (${mdC(v)} Md€) ÷ recettes totales des hôpitaux publics en ${m.annee} (${r.md.toFixed(1).replace('.', ',')} Md€, DREES, ${POIDS_CHR[m.annee].edition}) : ${pctC(pa)}. Même dénominateur que les poids de l’AP-HP et des autres CHR publiés par la DREES : la part du CHU dans l’offreur « CHU et CHR » est cette part rapportée à leur somme. Contrôle sur l’AP-HP, dont la DREES publie le poids : la même méthode donne ${controleAphp} ; le total des produits d’un compte financier dépasse un peu les recettes au sens de la DREES.${c.plaquette ? ' Les recettes de la plaquette des HCL sont arrondies et leur périmètre (budgets annexes, exécution) n’est pas précisé.' : ''}`,
+        });
+      }),
+    });
+  }
   organismes.push({
     id: 'cliniques', libelle: 'Cliniques privées', court: 'Cliniques privées', type: 'categorie_etablissements', noeuds: ['cliniques'],
     champ: 'Soins hospitaliers privés de la CSBM (poste p12000), par financeur. Même champ que l’offreur « Cliniques privées » du diagramme ; les comptes financiers de l’ATIH ne couvrent pas les cliniques privées à but lucratif.',
@@ -838,7 +941,7 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
     organismes.push({
       id: g.id, libelle: g.libelle, court: g.court, type: 'groupe_etablissements', noeuds: ['cliniques'], champ: g.champ,
       mesures: g.mesures.map(m => enr({
-        valeurs: { chiffre_affaires_france: m.valeur }, unite: 'Md€', annee: m.annee, statut: 'officiel', source: m.source, reference: ref(m), date_controle: DATE_FICHES,
+        valeurs: { [g.cle || 'chiffre_affaires_france']: m.valeur }, unite: 'Md€', annee: m.annee, statut: 'officiel', source: m.source, reference: ref(m), date_controle: DATE_FICHES,
         ...(m.note ? { note: m.note } : {}),
       })),
       parts: g.mesures.filter(m => caCliniques(m.annee) !== null).map(m => {
@@ -1151,6 +1254,7 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
     cnam: ['compte_cnam_maladie'], ccmsa: ['charges_regimes_agricoles'], cnsa: ['depenses_branche_autonomie'], etat_ame: ['depenses_ame_executees'],
     cliniques: ['csbm_soins_hospitaliers_prives'], famille_complementaires: ['csbm_prestations', 'csbm_prestations_par_poste'],
     specialite: ['soins_courants_ville'], aphp: ['produits_totaux_compte_financier'], groupe_etablissements: ['chiffre_affaires_france'],
+    almaviva_sante: ['chiffre_affaires_groupe'], etablissement: ['produits_totaux_compte_financier'], hcl: ['recettes_plaquette_chiffres_cles'],
   };
   // Libellé court du champ de la mesure principale, et clé(s) de cette mesure (somme) pour l'index.
   const CHAMPS_COURTS = {
@@ -1161,6 +1265,7 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
     cnsa: ['dépenses de la branche autonomie', ['depenses_branche_autonomie']], etat_ame: ['crédits exécutés du programme 183', ['total_ame']],
     cliniques: ['soins hospitaliers privés de la CSBM', ['amo', 'etat', 'amc', 'menages']],
     aphp: ['produits totaux du compte financier, toutes activités (AP-HP)', ['produits_totaux']], autres_chr: ['poids dans les recettes des hôpitaux publics (DREES)', ['poids_recettes']],
+    almaviva_sante: ['chiffre d’affaires du groupe, Canada compris', ['chiffre_affaires_groupe']], hcl: ['recettes de la plaquette « chiffres clés » (HCL)', ['recettes_chiffres_cles']],
   };
   for (const o of organismes) {
     const [court, principal] = CHAMPS_COURTS[o.id]
@@ -1168,6 +1273,7 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
         : o.type === 'famille_complementaires' ? ['prestations dans la CSBM', ['csbm']]
           : o.type === 'specialite' ? ['soins courants en ville, tous financeurs (comptes de la santé)', ['soins_courants']]
           : o.type === 'groupe_etablissements' ? ['chiffre d’affaires France publié par le groupe', ['chiffre_affaires_france']]
+          : o.type === 'etablissement' ? ['produits totaux du compte financier, toutes activités', ['produits_totaux']]
           : ['produits d’assurance maladie (ATIH, titre 1)', ['produits_assurance_maladie']]);
     o.champ_court = court; o.principal = principal;
   }
@@ -1187,7 +1293,7 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
       { id: 'ame_facturation', libelle: 'AME : dépense effective facturée par l’assurance maladie, par année', motif: 'non publié à cette maille dans les sources lues : la note d’exécution budgétaire de la Cour des comptes donne les crédits exécutés, et la facturation seulement pour certaines années.' },
       { id: 'amc_2025', libelle: 'Organismes complémentaires : cotisations, frais de gestion et résultat en 2025', motif: 'non publié : les comptes détaillés de la DREES s’arrêtent à 2024 (rapport annuel publié en décembre 2025).' },
       { id: 'amc_css', libelle: 'Organismes complémentaires : complémentaire santé solidaire par famille', motif: 'non publié à cette maille dans le jeu « comptes détaillés » lu.' },
-      { id: 'etablissements_chu_hors_aphp', libelle: 'Établissements : Hospices civils de Lyon, AP-HM et autres CHU isolés (niveau 2 de « CHU et CHR »)', motif: 'non publié à cette maille dans les sources consultées : la DREES isole l’AP-HP et regroupe les 31 autres centres hospitaliers régionaux (CHR), dont les Hospices civils de Lyon et l’AP-HM (31 des 32 CHR sont des CHU, annexe 2 de l’édition 2026) ; les comptes financiers des autres CHU (sites des établissements) n’ont pas été consultés. À collecter : produits versés par l’assurance maladie (titre 1) de chaque CHU, rapportés à ceux de la catégorie « Autres CHU et CHR » la même année.' },
+      { id: 'etablissements_chu_hors_aphp', libelle: 'Établissements : autres CHU isolés ; compte financier des HCL ; CHU de Dijon en 2021 ; parts de 2025 (niveau 2 de « CHU et CHR »)', motif: 'non publié ou non consulté : la DREES isole l’AP-HP et regroupe les 31 autres centres hospitaliers régionaux (CHR) ; cinq CHU sont isolés d’après leurs propres publications (AP-HM, CHU de Lille, de Nice et de Dijon : compte financier ou rapport financier ; HCL : plaquette « chiffres clés », leur compte financier n’étant pas publié). Les comptes des 26 autres CHR n’ont pas été recherchés (un site par établissement) ; Hospidiag (ATIH), qui aurait pu donner une source commune, n’est plus accessible (ScanSanté fermé). CHU de Dijon, 2021 : son rapport financier 2023 ne donne le total toutes activités que pour 2022 et 2023, l’année 2021 n’y figurant que par compte de résultat (principal et annexes), présentés par titres. CHU de Lille, 2025 : seul le compte principal est publié ; CHU de Nice et de Dijon, 2025 : compte non publié. Les recettes totales des hôpitaux publics de 2025 paraîtront dans l’édition 2027 des établissements de santé : les parts de 2024 sont reportées en 2025.' },
       { id: 'aphp_compte_financier', libelle: 'AP-HP : produits d’assurance maladie (titre 1) du compte financier, et années 2021 et 2024', motif: 'le compte financier 2023 de l’AP-HP (aphp.fr, consulté le 7 décembre 2026) donne le total des produits de 2022 et 2023, repris comme mesure de l’AP-HP. Les produits d’assurance maladie (titre 1) n’ont pas été rapprochés de la catégorie « CHU » de l’ATIH (établissement unique contre catégorie, champs de budgets différents), et les comptes financiers des autres exercices n’ont pas été consultés.' },
       { id: 'chr_poids_2025', libelle: 'AP-HP et autres CHR : poids dans les recettes en 2025', motif: 'non publié : la fiche de la DREES sur la situation économique et financière des hôpitaux publics en 2025 paraît dans l’édition 2027 des établissements de santé. Le poids 2024 est reporté, signalé comme tel.' },
       { id: 'cliniques_groupes', libelle: 'Cliniques privées : autres groupes ; Almaviva Santé en 2021, 2022 et 2025 et sans le Canada ; Vivalto Santé en 2021, 2022 et 2025 ; parts de 2025', motif: 'non publié ou non consultable : Almaviva Santé, aucune déclaration de performance extra-financière retrouvée pour 2021 et 2022 (seules celles de 2023 et 2024 sont liées depuis la page RSE du groupe) ; son rapport de durabilité 2025 donne « +1 milliard € » de chiffre d’affaires, ordre de grandeur décrivant le groupe au premier trimestre 2026, acquisitions de début 2026, Canada et Italie compris (note méthodologique), non repris ; la part du Canada dans ses montants de 2023 et 2024 n’est pas publiée ; Vivalto Santé : pas de document retrouvé pour 2021 et 2022, chiffre d’affaires France non publié pour 2025 (seule sa part, 47 %, dans le total du groupe) ; Ramsay Santé : exercice du 1er juillet au 30 juin, rattaché à l’année de sa clôture ; Elsan et Vivalto Santé : montants arrondis à 0,1 Md€. Le chiffre d’affaires de l’ensemble des cliniques privées en 2025 paraîtra dans l’édition 2027 des établissements de santé : les parts de 2024 sont reportées en 2025, signalées comme telles.' },

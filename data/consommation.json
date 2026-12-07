@@ -548,19 +548,25 @@
   "detail_offreurs": [
     {
       "offreur": "chu_chr",
-      "libelle": "AP-HP et autres CHR (DREES)",
+      "libelle": "AP-HP et principaux CHU (DREES, comptes financiers)",
       "regle": "parts",
       "denominateur": ["aphp", "autres_chr"],
       "membres": [
         {"id": "chu_aphp", "libelle": "AP-HP", "court": "AP-HP", "organisme": "aphp"},
+        {"id": "chu_hcl", "libelle": "Hospices civils de Lyon (HCL)", "court": "HCL", "organisme": "hcl"},
+        {"id": "chu_aphm", "libelle": "AP-HM (Marseille)", "court": "AP-HM", "organisme": "aphm"},
+        {"id": "chu_lille", "libelle": "CHU de Lille", "court": "CHU de Lille", "organisme": "chu_lille"},
+        {"id": "chu_nice", "libelle": "CHU de Nice", "court": "CHU de Nice", "organisme": "chu_nice"},
         {
-          "id": "chu_autres",
-          "libelle": "Autres CHU et CHR (31 CHR hors AP-HP)",
-          "court": "Autres CHU et CHR",
-          "organisme": "autres_chr"
+          "id": "chu_dijon",
+          "libelle": "CHU Dijon Bourgogne",
+          "court": "CHU de Dijon",
+          "organisme": "chu_dijon"
         }
       ],
-      "attendus": ["Hospices civils de Lyon", "AP-HM", "autres CHU isolés"],
+      "libelle_autres": "Autres CHU et CHR",
+      "court_autres": "Autres CHU et CHR",
+      "attendus": ["autres CHU isolés"],
       "lacune": "etablissements_chu_hors_aphp"
     },
     {

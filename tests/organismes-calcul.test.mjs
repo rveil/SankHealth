@@ -107,7 +107,15 @@ test('hôpitaux publics : la décomposition par catégorie retrouve le nœud à 
   // CHU et CHR : la catégorie CHU de l'ATIH couvre tout le nœud ; l'AP-HP et les autres CHR (poids de la DREES dans les
   // recettes des hôpitaux publics) la détaillent : lignes estimées, sans montant propre, hors de la somme
   const chu = decomposerNoeud(donnees, 'chu_chr', 2022).groupes[0];
-  assert.deepEqual(chu.lignes.map(l => l.id).sort(), ['aphp', 'autres_chr', 'chu']);
+  assert.deepEqual(chu.lignes.map(l => l.id).sort(), ['aphm', 'aphp', 'autres_chr', 'chu', 'chu_dijon', 'chu_lille', 'chu_nice', 'hcl']);
+  // CHU isolés : détail des autres CHR (compte financier ou plaquette), hors de la somme, part estimée
+  for (const id of ['aphm', 'chu_dijon', 'chu_lille', 'chu_nice', 'hcl']) {
+    const l = ligne(chu, id);
+    assert.equal(l.mesures.length, 1, `${id} : montant 2022 publié par l'établissement`);
+    assert.equal(l.inclusDansSomme, false, `${id} : détaille les autres CHR, déjà comptés`);
+    assert.ok(l.detailDe, `${id} : rattaché à une autre ligne`);
+    assert.equal(l.montantRapporte.statut, 'estime', `${id} : part de recettes appliquée à la CSBM`);
+  }
   for (const id of ['aphp', 'autres_chr']) {
     const l = ligne(chu, id);
     // AP-HP : produits totaux de son compte financier pour 2022 et 2023 seulement ; autres CHR : poids seul

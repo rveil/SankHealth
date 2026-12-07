@@ -27,7 +27,7 @@ const LIBELLES_OBJET = {
   comptes_oc_par_contrat: 'Comptes par type de contrat (DREES)', produits_assurance_maladie: 'Produits versés par l’assurance maladie (ATIH)',
   csbm_soins_hospitaliers_prives: 'Soins hospitaliers privés (CSBM)',
   soins_courants_ville: 'Soins courants en ville (comptes de la santé)',
-  produits_totaux_compte_financier: 'Produits totaux du compte financier (toutes activités)', honoraires_liberaux_assurance_maladie: 'Honoraires des libéraux (Assurance Maladie), autre champ que le nœud', chiffre_affaires_france: 'Chiffre d’affaires France publié par le groupe',
+  produits_totaux_compte_financier: 'Produits totaux du compte financier (toutes activités)', honoraires_liberaux_assurance_maladie: 'Honoraires des libéraux (Assurance Maladie), autre champ que le nœud', chiffre_affaires_france: 'Chiffre d’affaires France publié par le groupe', chiffre_affaires_groupe: 'Chiffre d’affaires du groupe (Canada compris)', recettes_plaquette_chiffres_cles: 'Recettes de la plaquette « chiffres clés » (somme des catégories)',
 };
 const LIBELLES_CLES = {
   puma: 'Charges de droit commun (PUMa)', specifique: 'Prestations spécifiques', total: 'Total', charges_cnam: 'Charges nettes de la Cnam',
@@ -39,7 +39,7 @@ const LIBELLES_CLES = {
   frais_gestion_sinistres: 'Frais de gestion des sinistres', frais_acquisition: 'Frais d’acquisition', frais_administration: 'Frais d’administration',
   autres_charges: 'Autres charges', resultat_technique: 'Résultat technique', prestations_individuel: 'Prestations, contrats individuels',
   prestations_collectif: 'Prestations, contrats collectifs', cotisations_individuel: 'Cotisations, contrats individuels', cotisations_collectif: 'Cotisations, contrats collectifs',
-  produits_assurance_maladie: 'Produits versés par l’assurance maladie', produits_totaux: 'Produits totaux, toutes activités', honoraires_sans_depassement: 'Honoraires sans dépassement', depassements: 'Dépassements d’honoraires', chiffre_affaires_france: 'Chiffre d’affaires France', amo: 'Sécurité sociale', etat: 'État et collectivités', amc: 'Organismes complémentaires', menages: 'Ménages',
+  produits_assurance_maladie: 'Produits versés par l’assurance maladie', produits_totaux: 'Produits totaux, toutes activités', honoraires_sans_depassement: 'Honoraires sans dépassement', depassements: 'Dépassements d’honoraires', chiffre_affaires_france: 'Chiffre d’affaires France', chiffre_affaires_groupe: 'Chiffre d’affaires du groupe', recettes_chiffres_cles: 'Recettes (plaquette)', amo: 'Sécurité sociale', etat: 'État et collectivités', amc: 'Organismes complémentaires', menages: 'Ménages',
 };
 const LIBELLES_DETAIL = { amo: 'Sécurité sociale (AMO)', etat: 'État et collectivités' };
 const LIBELLES_ECART = {

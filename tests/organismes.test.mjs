@@ -5,6 +5,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
+import fs from 'node:fs';
 import { lireJson, lireTexte } from './aides.mjs';
 import { listerEnregistrements } from '../src/donnees.js';
 import { STATUTS } from '../src/statut.js';
@@ -15,6 +16,7 @@ import {
   SPECIALITES_2025, SPECIALISTES_TOTAL, PAGES_F12, GENERALISTES, POIDS_CHR, RECETTES_EPS, groupesFins, FICHES, APHP_CF,
   SPECIALITES_EDITIONS, valeurEdition, totalComparable, AMELI, honorairesAmeli, CLINIQUES_SPECIALISTES_2025, SPECIALISTES_2025_TOTAL, PREVENTION_2026,
   CLINIQUES_DREES, caCliniques, GROUPES_CLINIQUES, fichierGroupe, TITRES_GROUPES,
+  CHU_ISOLES, TITRES_CHU, D_CHU, LIGNE_CF, montantChu, eurosChu,
 } from '../outils/importer-organismes.mjs';
 
 const O = lireJson('data/organismes.json');
@@ -212,6 +214,8 @@ const EXTRAITS = {
   [APHP_CF.source]: APHP_CF.fichier,
   [AMELI.source]: AMELI.fichier,
   ...Object.fromEntries(GROUPES_CLINIQUES.flatMap(g => g.mesures.map(m => [m.source, fichierGroupe(m)]))),
+  // CHU isolés : extrait texte de la page (les pages numérisées sont conservées en image, contrôlées à part)
+  ...Object.fromEntries(CHU_ISOLES.flatMap(c => c.mesures.map(m => m.rendu ? (m.section ? [m.source, D_CHU + m.section.fichier] : null) : [m.source, D_CHU + m.fichier]).filter(Boolean))),
 };
 function pagesDe(source) {
   const pages = {};
@@ -379,6 +383,47 @@ test('transcription : chiffre d’affaires des groupes de cliniques et des clini
   }
 });
 
+test('transcription : total des produits des CHU isolés (comptes et rapports financiers, plaquette des HCL)', () => {
+  const montants = l => l.match(/\d{1,3}(?: \d{3})+(?:,\d{2})?/g) || [];
+  const etiquettes = l => l.trim().split(/\s{2,}/).filter(x => /^(Exercice|EXERCICE) /.test(x) || /^\d{4}$/.test(x));
+  for (const c of CHU_ISOLES) {
+    for (const m of c.mesures) {
+      const quoi = `${c.id} ${m.annee}`;
+      assert.ok(TITRES_CHU[m.source] && S[m.source] && S[m.source].date_consultation, `${quoi} : source au registre`);
+      if (c.plaquette) {
+        // HCL : chaque montant du graphique « Recettes » figure sur la page ; la mesure est leur somme
+        const page = normaliser(pagesDe(m.source)[m.page]);
+        assert.match(page, /Recettes|RECETTES/, `${quoi} : graphique « Recettes »`);
+        m.textes.forEach((x, i) => {
+          assert.ok(page.includes(x), `${quoi} : « ${x} »`);
+          assert.equal(Number(x.replace(/[^\d,]/g, '').replace(',', '.')), m.montants[i], `${quoi} : ${x}`);
+        });
+        continue;
+      }
+      assert.ok(proche(montantChu(c, m), eurosChu(m.texte) / 1e9, 1e-12), quoi);
+      if (m.rendu) {
+        // page numérisée : valeur lue sur l'image (empreinte contrôlée avec les extraits) ; intitulé de la section s'il est extractible
+        assert.ok(fs.existsSync(new URL('../' + D_CHU + m.fichier, import.meta.url)), `${quoi} : image ${m.fichier}`);
+        if (m.section) assert.match(normaliser(pagesDe(m.source)[m.section.page]), /compte de résultat toutes activités confondues de 2024/, `${quoi} : intitulé de la section`);
+        continue;
+      }
+      // ligne du total des produits : le montant, tel qu'écrit, est dans la colonne de l'exercice
+      const brutes = pagesDe(m.source)[m.page].split('\n');
+      const i = brutes.findIndex(l => normaliser(l).startsWith(c.ligne || LIGNE_CF));
+      assert.ok(i >= 0, `${quoi} : ligne « ${c.ligne || LIGNE_CF} »`);
+      const rang = montants(brutes[i]).indexOf(m.texte);
+      assert.ok(rang >= 0, `${quoi} : « ${m.texte} » sur la ligne du total`);
+      const entete = brutes.slice(0, i).reverse().map(etiquettes).find(e => e.length >= 2 && e.includes(m.colonne));
+      assert.ok(entete, `${quoi} : en-tête « ${m.colonne} »`);
+      assert.equal(entete.indexOf(m.colonne), rang, `${quoi} : colonne « ${m.colonne} »`);
+    }
+  }
+  // les comptes financiers portent bien sur l'ensemble des activités de l'établissement
+  for (const src of ['aphm_cf_2022', 'aphm_cf_2024', 'lille_cf_2021', 'lille_cf_2024', 'nice_cf_2022', 'nice_cf_2024', 'aphm_cf_2025']) {
+    assert.match(normaliser(Object.values(pagesDe(src)).join(' ')), /toutes activités confondues/, src);
+  }
+});
+
 test('transcription : honoraires de l’Assurance Maladie lus dans l’extrait du jeu « honoraires »', () => {
   const [entete, ...lignes] = lireTexte(AMELI.fichier).trim().split('\n').map(l => l.split(';'));
   assert.deepEqual(entete, ['annee', 'profession_sante', 'region', 'departement', 'hono_sans_depassement_totaux', 'depassements_totaux']);
@@ -473,13 +518,30 @@ test('niveau fin : parts, mesures et écarts de champ des spécialités, des gé
       for (const e of ensemble(ens)[cle]) assert.ok(proche(e.valeurs.ecart, e.valeurs.total_source - e.valeurs.montant_noeud, 2e-6), `${ens} ${cle} ${e.annee}`);
     }
   }
+  // CHU isolés : part = montant de l'établissement ÷ recettes totales des hôpitaux publics (DREES, même édition que les poids)
+  for (const c of CHU_ISOLES) {
+    const o = parId[c.id];
+    assert.equal(o.type, 'etablissement');
+    assert.deepEqual(o.noeuds, ['chu_chr']);
+    assert.equal(o.detail_de, 'autres_chr', `${c.id} : détail des autres CHR, hors de la somme du nœud`);
+    assert.ok(!o.meme_champ, `${c.id} : autre champ que la CSBM`);
+    for (const m of c.mesures) assert.ok(proche(Object.values(en(o, m.annee, 'mesures').valeurs)[0], montantChu(c, m), 1e-6), `${c.id} ${m.annee} : montant`);
+    for (const p of o.parts) {
+      assert.ok(RECETTES_EPS[p.annee], `${c.id} ${p.annee} : pas de part sans recettes publiées`);
+      assert.ok(proche(p.valeur, montantChu(c, c.mesures.find(m => m.annee === p.annee)) / RECETTES_EPS[p.annee].md, 2e-6), `${c.id} ${p.annee} : part`);
+    }
+  }
+  for (const a of Object.keys(RECETTES_EPS).map(Number)) {
+    const t = somme(CHU_ISOLES.map(c => (en(parId[c.id], a) || { valeur: 0 }).valeur));
+    assert.ok(t > 0.04 && t < POIDS_CHR[a].autres / 100, `${a} : les CHU isolés pèsent moins que l’ensemble des autres CHR (${t})`);
+  }
   // groupes de cliniques : part = chiffre d'affaires France ÷ chiffre d'affaires des cliniques privées (DREES), 2021 à 2024
   for (const g of GROUPES_CLINIQUES) {
     const o = parId[g.id];
     assert.equal(o.type, 'groupe_etablissements');
     assert.deepEqual(o.noeuds, ['cliniques']);
     assert.ok(!o.meme_champ, `${g.id} : autre champ que la CSBM`);
-    for (const p of o.parts) assert.ok(proche(p.valeur, en(o, p.annee, 'mesures').valeurs.chiffre_affaires_france / (caCliniques(p.annee) / 1000), 2e-6), `${g.id} ${p.annee}`);
+    for (const p of o.parts) assert.ok(proche(p.valeur, Object.values(en(o, p.annee, 'mesures').valeurs)[0] / (caCliniques(p.annee) / 1000), 2e-6), `${g.id} ${p.annee}`);
     assert.ok(o.parts.every(p => p.annee <= 2024), `${g.id} : pas de part sans dénominateur publié`);
   }
   for (const a of [2021, 2022, 2023, 2024]) {
@@ -496,7 +558,7 @@ test('niveau fin : parts, mesures et écarts de champ des spécialités, des gé
 });
 
 test('extraits conservés : empreintes SHA-256 conformes aux LISEZMOI', () => {
-  for (const [dossier, lisezmoi] of [['sources/ccss', 'sources/ccss/LISEZMOI.md'], ['sources/atih', 'sources/atih/LISEZMOI.md'], ['sources/ccomptes', 'sources/ccomptes/LISEZMOI.md'], ['sources/drees-fiches', 'sources/drees-fiches/LISEZMOI.md'], ['sources/aphp', 'sources/aphp/LISEZMOI.md'], ['sources/assurance-maladie-honoraires', 'sources/assurance-maladie-honoraires/LISEZMOI.md'], ['sources/groupes-cliniques', 'sources/groupes-cliniques/LISEZMOI.md']]) {
+  for (const [dossier, lisezmoi] of [['sources/ccss', 'sources/ccss/LISEZMOI.md'], ['sources/atih', 'sources/atih/LISEZMOI.md'], ['sources/ccomptes', 'sources/ccomptes/LISEZMOI.md'], ['sources/drees-fiches', 'sources/drees-fiches/LISEZMOI.md'], ['sources/aphp', 'sources/aphp/LISEZMOI.md'], ['sources/assurance-maladie-honoraires', 'sources/assurance-maladie-honoraires/LISEZMOI.md'], ['sources/groupes-cliniques', 'sources/groupes-cliniques/LISEZMOI.md'], ['sources/chu', 'sources/chu/LISEZMOI.md']]) {
     const texte = lireTexte(lisezmoi);
     const fichiers = Object.entries(EXTRAITS).map(([, f]) => f).filter(f => f.startsWith(dossier));
     for (const f of fichiers) {
@@ -505,6 +567,11 @@ test('extraits conservés : empreintes SHA-256 conformes aux LISEZMOI', () => {
       assert.ok(texte.includes(nom), `${lisezmoi} : ${nom} non décrit`);
       assert.ok(texte.includes(h), `${lisezmoi} : empreinte de ${nom} (${h})`);
     }
+  }  // pages numérisées des CHU, conservées en image
+  const lz = lireTexte('sources/chu/LISEZMOI.md');
+  for (const m of CHU_ISOLES.flatMap(c => c.mesures).filter(m => m.rendu)) {
+    const h = crypto.createHash('sha256').update(fs.readFileSync(new URL('../' + D_CHU + m.fichier, import.meta.url))).digest('hex');
+    assert.ok(lz.includes(m.fichier) && lz.includes(h), `sources/chu/LISEZMOI.md : empreinte de ${m.fichier} (${h})`);
   }
 });
 

@@ -611,6 +611,141 @@
       "url": "https://master.almaviva-sante.com/upload/DPEF-2024.pdf",
       "date_consultation": "2026-12-07",
       "note": "Modèle d’affaires, page 10 du PDF : « 603 millions € — Chiffre d’affaires* », « * Périmètre DPEF et inclusion des établissements situés au Canada et à Gap » ; périmètre de la déclaration page 8 (établissements acquis avant le 1er janvier 2024, hors Canada, Guadeloupe, Lyon et Gap). Même fichier (même empreinte) que celui lié depuis la page « Politique RSE » du site almaviva-sante.fr. Extrait conservé dans sources/groupes-cliniques/ (voir LISEZMOI). Document public, repris avec citation de la source ; aucune licence ni condition de réutilisation n’y est mentionnée."
+    },
+    "hcl_cc_2021": {
+      "libelle": "Hospices civils de Lyon — chiffres clés 2021",
+      "organisme": "Hospices civils de Lyon",
+      "titre": "« Les HCL en chiffres » 2021 (plaquette annuelle des HCL)",
+      "edition": "année 2021",
+      "url": "https://www.chu-lyon.fr/sites/default/files/chiffres-cles-hcl-2021.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "PDF téléchargé le 7 décembre 2026 (empreinte SHA-256 9c7b6c706e5ea988a702c4eeeb2a653f371d8df7baf5365397838160406bc2ac), lien publié sur la page « Rapport annuel des Hospices civils de Lyon » du site teamhcl.chu-lyon.fr ; page 14 conservée dans sources/chu/ (voir LISEZMOI). Graphique « Recettes » : montants « 1688 M€ », « 136 M€ », « 307 M€ », sommés ici ; légende : recettes T2A – assurance maladie, autres produits hospitaliers, autres produits. Les HCL ne publient pas leur compte financier : ces recettes, arrondies au million d’euros, ne disent ni leur périmètre budgétaire ni s’il s’agit de montants exécutés. Document public, repris avec citation de la source ; aucune licence ni condition de réutilisation n’y est mentionnée."
+    },
+    "hcl_cc_2022": {
+      "libelle": "Hospices civils de Lyon — chiffres clés 2022",
+      "organisme": "Hospices civils de Lyon",
+      "titre": "Chiffres clefs 2022 (plaquette annuelle des HCL)",
+      "edition": "année 2022",
+      "url": "https://www.chu-lyon.fr/sites/default/files/chiffres-clefs-2022.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "PDF téléchargé le 7 décembre 2026 (empreinte SHA-256 beb6a262a351dd0ab7966c7eabb1457ed2805d8c68b7086833b7ec39a7e4ae73), lien publié sur la page « Rapport annuel des Hospices civils de Lyon » du site teamhcl.chu-lyon.fr ; page 18 conservée dans sources/chu/ (voir LISEZMOI). Graphique « Recettes » : montants « 878 M€ », « 313,5 M€ », « 138 M€ », « 894 M€ », sommés ici ; légende : recettes T2A – assurance maladie, autres produits hospitaliers, autres produits, autres recettes de l’assurance maladie. Les HCL ne publient pas leur compte financier : ces recettes, arrondies au million d’euros, ne disent ni leur périmètre budgétaire ni s’il s’agit de montants exécutés. Document public, repris avec citation de la source ; aucune licence ni condition de réutilisation n’y est mentionnée."
+    },
+    "hcl_cc_2023": {
+      "libelle": "Hospices civils de Lyon — chiffres clés 2023",
+      "organisme": "Hospices civils de Lyon",
+      "titre": "Chiffres clefs 2023 (plaquette annuelle des HCL)",
+      "edition": "année 2023",
+      "url": "https://www.chu-lyon.fr/sites/default/files/chiffres-clefs-2023.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "PDF téléchargé le 7 décembre 2026 (empreinte SHA-256 46364d54a6a37a1daa429e5acfceb8171a03a6ce5ac5a6763350a3ca504405c3), lien publié sur la page « Rapport annuel des Hospices civils de Lyon » du site teamhcl.chu-lyon.fr ; page 22 conservée dans sources/chu/ (voir LISEZMOI). Graphique « Recettes » : montants « 1 853M€ », « 148M€ », « 329 M€ », sommés ici ; légende : recettes assurance maladie, autres produits hospitaliers, autres produits. Les HCL ne publient pas leur compte financier : ces recettes, arrondies au million d’euros, ne disent ni leur périmètre budgétaire ni s’il s’agit de montants exécutés. Document public, repris avec citation de la source ; aucune licence ni condition de réutilisation n’y est mentionnée."
+    },
+    "hcl_cc_2024": {
+      "libelle": "Hospices civils de Lyon — chiffres clés 2024",
+      "organisme": "Hospices civils de Lyon",
+      "titre": "Chiffres clefs 2024 (plaquette annuelle des HCL)",
+      "edition": "année 2024",
+      "url": "https://www.chu-lyon.fr/sites/default/files/chiffres-clefs-2024.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "PDF téléchargé le 7 décembre 2026 (empreinte SHA-256 b52e895012f1f8a26a3371dc752a2866a15aaf9a628eedf1d9c203fd8dc79ff3), lien publié sur la page « Rapport annuel des Hospices civils de Lyon » du site teamhcl.chu-lyon.fr ; page 22 conservée dans sources/chu/ (voir LISEZMOI). Graphique « Recettes » : montants « 1896M€ », « 162M€ », « 352M€ », sommés ici ; légende : recettes assurance maladie, autres produits hospitaliers, autres produits. Les HCL ne publient pas leur compte financier : ces recettes, arrondies au million d’euros, ne disent ni leur périmètre budgétaire ni s’il s’agit de montants exécutés. Document public, repris avec citation de la source ; aucune licence ni condition de réutilisation n’y est mentionnée."
+    },
+    "hcl_cc_2025": {
+      "libelle": "Hospices civils de Lyon — chiffres clés 2025",
+      "organisme": "Hospices civils de Lyon",
+      "titre": "Chiffres clés 2025 (plaquette annuelle des HCL)",
+      "edition": "année 2025",
+      "url": "https://www.chu-lyon.fr/sites/default/files/chiffres-cles-2025.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "PDF téléchargé le 7 décembre 2026 (empreinte SHA-256 734d37cb1572456d8f05a76738eceaf061dd6daff450c2a79e6791cd8cb192c6), lien publié sur la page « Rapport annuel des Hospices civils de Lyon » du site teamhcl.chu-lyon.fr ; page 13 conservée dans sources/chu/ (voir LISEZMOI). Graphique « Recettes » : montants « 1 979 M€ », « 177 M€ », « 349 M€ », sommés ici ; légende : recettes assurance maladie, autres produits hospitaliers, autres produits ; total affiché « 2,5 MD € ». Les HCL ne publient pas leur compte financier : ces recettes, arrondies au million d’euros, ne disent ni leur périmètre budgétaire ni s’il s’agit de montants exécutés. Document public, repris avec citation de la source ; aucune licence ni condition de réutilisation n’y est mentionnée."
+    },
+    "aphm_cf_2022": {
+      "libelle": "AP-HM — Compte financier 2022",
+      "organisme": "Assistance publique – Hôpitaux de Marseille",
+      "titre": "Compte financier 2022",
+      "edition": "exercice 2022",
+      "url": "https://fr.ap-hm.fr/sites/default/files/files/2023-06-26-compte-financier-2022.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "PDF de 318 pages téléchargé le 7 décembre 2026 (empreinte SHA-256 f13fcfe7525a2f5db008e42c4b04430516e8eb1d580ab60dda0d9c53888d2af7) ; état CR « Compte de résultat (toutes activités confondues) », page 8, conservée dans sources/chu/ (voir LISEZMOI). Reprise : ligne « 5- TOTAL DES PRODUITS ( I+III+V ) », exercices 2022 et 2021, en euros. Document public, repris avec citation de la source ; aucune licence ni condition de réutilisation n’y est mentionnée."
+    },
+    "aphm_cf_2024": {
+      "libelle": "AP-HM — Compte financier 2024",
+      "organisme": "Assistance publique – Hôpitaux de Marseille",
+      "titre": "Compte financier 2024 (définitif)",
+      "edition": "exercice 2024",
+      "url": "https://fr.ap-hm.fr/sites/default/files/files/daf/compte-financier/2025-07-21-compte-financier-2024.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "PDF de 342 pages téléchargé le 7 décembre 2026 (empreinte SHA-256 780f7ab973fd755ad245b48e84bc99a573c7ca390ad39c28da753d1ea9163fd2) ; état CR « Compte de résultat (toutes activités confondues) », page 12, conservée dans sources/chu/ (voir LISEZMOI). Reprise : ligne « 5- TOTAL DES PRODUITS ( I+III+V ) », exercices 2024 et 2023, en euros. Document public, repris avec citation de la source ; aucune licence ni condition de réutilisation n’y est mentionnée."
+    },
+    "aphm_cf_2025": {
+      "libelle": "AP-HM — Compte financier 2025",
+      "organisme": "Assistance publique – Hôpitaux de Marseille",
+      "titre": "Compte financier 2025 (définitif, édité le 18/06/2026)",
+      "edition": "exercice 2025",
+      "url": "https://fr.ap-hm.fr/sites/default/files/files/daf/compte-financier/2026-07-21-compte-financier-2025.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "PDF de 293 pages téléchargé le 7 décembre 2026 (empreinte SHA-256 a681dc1d499c923b383b78977f0ccbef4d3574063c1080b9f7cfb3bb71a3b696) ; état CR « Compte de résultat (toutes activités confondues) », page 11, conservée dans sources/chu/ (voir LISEZMOI). Reprise : ligne « 5- TOTAL DES PRODUITS ( I+III+V ) », exercice 2025, en euros. Document public, repris avec citation de la source ; aucune licence ni condition de réutilisation n’y est mentionnée."
+    },
+    "lille_cf_2021": {
+      "libelle": "CHU de Lille — Compte financier 2021",
+      "organisme": "Centre hospitalier universitaire de Lille",
+      "titre": "Compte financier 2021 (définitif)",
+      "edition": "exercice 2021",
+      "url": "https://www.chu-lille.fr/wp-content/uploads/2022/06/Compte-financier-2021-definitif.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "PDF de 316 pages téléchargé le 7 décembre 2026 (empreinte SHA-256 d16aa6df081a97c3231a7294efee94844709581b210101ce3663866deb35f220) ; état CR « Compte de résultat (toutes activités confondues) », page 16, conservée dans sources/chu/ (voir LISEZMOI). Reprise : ligne « 5- TOTAL DES PRODUITS ( I+III+V ) », exercice 2021, en euros. Document public, repris avec citation de la source ; aucune licence ni condition de réutilisation n’y est mentionnée."
+    },
+    "lille_cf_2022": {
+      "libelle": "CHU de Lille — Compte financier 2022",
+      "organisme": "Centre hospitalier universitaire de Lille",
+      "titre": "Compte financier 2022 (définitif)",
+      "edition": "exercice 2022",
+      "url": "https://www.chu-lille.fr/wp-content/uploads/2023/07/Compte-financier-2022-definitif.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "PDF de 321 pages téléchargé le 7 décembre 2026 (empreinte SHA-256 be7170acc89772c8b09b2d7c08e9a7be7b653a4b9c2dabee6dd88cdce95598ab) ; état CR « Compte de résultat (toutes activités confondues) », page 16 (texte non extractible : image de la page, recadrée, conservée), conservée dans sources/chu/ (voir LISEZMOI). Reprise : ligne « 5- TOTAL DES PRODUITS ( I+III+V ) », exercice 2022, en euros. Document public, repris avec citation de la source ; aucune licence ni condition de réutilisation n’y est mentionnée."
+    },
+    "lille_cf_2024": {
+      "libelle": "CHU de Lille — Compte financier 2024",
+      "organisme": "Centre hospitalier universitaire de Lille",
+      "titre": "Compte financier 2024 (définitif, édité le 11/06/2025)",
+      "edition": "exercice 2024",
+      "url": "https://www.chu-lille.fr/wp-content/uploads/2025/09/compte-financier-2024-signe.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "PDF de 317 pages téléchargé le 7 décembre 2026 (empreinte SHA-256 4d400d3ef88ae70b807d72a9c05b9236b650a0dec82fc7a3a57400c5cfa05d34) ; état CR « Compte de résultat (toutes activités confondues) », page 10, conservée dans sources/chu/ (voir LISEZMOI). Reprise : ligne « 5- TOTAL DES PRODUITS ( I+III+V ) », exercices 2024 et 2023, en euros. Document public, repris avec citation de la source ; aucune licence ni condition de réutilisation n’y est mentionnée."
+    },
+    "nice_cf_2022": {
+      "libelle": "CHU de Nice — Compte financier 2022",
+      "organisme": "Centre hospitalier universitaire de Nice",
+      "titre": "Compte financier 2022",
+      "edition": "exercice 2022",
+      "url": "https://www.chu-nice.fr/wp-content/uploads/2025/02/COMPTE_FINANCIER_2022.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "PDF de 323 pages téléchargé le 7 décembre 2026 (empreinte SHA-256 365eb60f17d50f818cfdf3dc47d1795176ac8c7eb205f626ae64696f2929c032) ; état CR « Compte de résultat (toutes activités confondues) », page 7, conservée dans sources/chu/ (voir LISEZMOI). Reprise : ligne « 5- TOTAL DES PRODUITS ( I+III+V ) », exercices 2022 et 2021, en euros. Document public, repris avec citation de la source ; aucune licence ni condition de réutilisation n’y est mentionnée."
+    },
+    "nice_cf_2024": {
+      "libelle": "CHU de Nice — Compte financier 2024",
+      "organisme": "Centre hospitalier universitaire de Nice",
+      "titre": "Compte financier 2024 (définitif, édité le 19/06/2025)",
+      "edition": "exercice 2024",
+      "url": "https://www.chu-nice.fr/wp-content/uploads/2025/08/COMPTE-FINANCIER-2024-DEFINTIF.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "PDF de 370 pages téléchargé le 7 décembre 2026 (empreinte SHA-256 95cdd7cf397cf44d358e7dc79c6ee63ac662519d5a9faa29d71ea6c48772042d) ; état CR « Compte de résultat (toutes activités confondues) », page 10, conservée dans sources/chu/ (voir LISEZMOI). Reprise : ligne « 5- TOTAL DES PRODUITS ( I+III+V ) », exercices 2024 et 2023, en euros. Document public, repris avec citation de la source ; aucune licence ni condition de réutilisation n’y est mentionnée."
+    },
+    "dijon_rf_2023": {
+      "libelle": "CHU Dijon Bourgogne — Rapport financier 2023",
+      "organisme": "Centre hospitalier universitaire Dijon Bourgogne",
+      "titre": "Rapport financier 2023",
+      "edition": "version 1.0 du 15 mai 2024",
+      "url": "https://www.chu-dijon.fr/sites/default/files/2025-03/CHU%20DIJON%20BOURGOGNE%20-%20Rapport%20Financier%202023_v15%2005%2024.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "PDF de 46 pages téléchargé le 7 décembre 2026 (empreinte SHA-256 6f88a9d7df9252793d148558c34b3e39bd005c726e03b78620e19c1d7ef4f099) ; pages 16 et 17 conservées dans sources/chu/ (voir LISEZMOI). Reprise : ligne « 5- TOTAL DES PRODUITS ( I+III+V ) » du compte de résultat toutes activités confondues, années 2023 et 2022, en euros. Le compte financier lui-même n’est pas publié ; le rapport financier en reproduit le compte de résultat. Document public, repris avec citation de la source ; aucune licence ni condition de réutilisation n’y est mentionnée."
+    },
+    "dijon_rf_2024": {
+      "libelle": "CHU Dijon Bourgogne — Rapport financier 2024",
+      "organisme": "Centre hospitalier universitaire Dijon Bourgogne",
+      "titre": "Rapport financier 2024",
+      "edition": "version 1.0 du 12 mai 2025",
+      "url": "https://www.chu-dijon.fr/sites/default/files/2026-06/chu-dijon-bourgogne---rapport-financier-2024.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "PDF de 46 pages téléchargé le 7 décembre 2026 (empreinte SHA-256 9936dc73d1352d69c9b7c4e097b8cb469b44a4a3df5c3e14d6485c2197122fd5) ; page 15, dont le tableau est une image, conservée en image dans sources/chu/, et page 14 (intitulé de la section « compte de résultat toutes activités confondues »), conservée en extrait (voir LISEZMOI). Reprise : ligne « 5. Total des Produits (I+III+V) » du compte de résultat toutes activités confondues, année 2024, en euros. Document public, repris avec citation de la source ; aucune licence ni condition de réutilisation n’y est mentionnée."
     }
   }
 }
