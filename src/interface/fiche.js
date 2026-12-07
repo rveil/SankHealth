@@ -139,7 +139,7 @@ function modesDeLOffreur(app, id) {
   const total = liste.reduce((s, m) => s + m.valeur, 0);
   // écart de champ (hôpitaux publics et ESPIC : structure ex-DG tirée de l'ONDAM)
   const g = MO.groupe(o), e = g && g.ecart_champ;
-  const ecart = e ? `Écart de champ (${e.annee}) : ${fmt(e.valeurs.source)} de financements de l’Assurance maladie au secteur ex-DG dans le champ de l’ONDAM (annexe 6 du PLFSS 2026, cliniques déduites), contre ${fmt(e.valeurs.noeud)} de financement par la Sécurité sociale des hôpitaux publics et des ESPIC dans les comptes de la santé, soit ${fmtEcart(e.valeurs.ecart)} ; l’écart est affiché, non réparti : seules les parts des modes sont appliquées.` : null;
+  const ecart = e ? `Écart de champ (${e.annee}) : ${fmt(e.valeurs.source)} de financements de l’Assurance maladie au secteur ex-DG dans le champ de l’ONDAM (annexe 6 du PLFSS 2026, cliniques déduites), contre ${fmt(e.valeurs.noeud)} de financement par la Sécurité sociale des hôpitaux publics et des ESPIC dans les comptes de la santé, soit ${fmtEcart(e.valeurs.ecart)} ; l’écart est affiché, non réparti : seules les parts des modes sont appliquées.${e.explication ? ' ' + e.explication.methode : ''}` : null;
   return {
     offreur: o, total, source: liste[0].source, ecart, libelleGroupe: g.libelle,
     lignes: liste.filter(m => m.valeur > 1e-9).map(m => ({ id: m.id, libelle: m.libelle, valeur: m.valeur < 0.1 ? fmtPrecis(m.valeur) : fmt(m.valeur), part: pct(m.valeur, total), statut: m.prov.statut, coordonne: !!m.exercice_coordonne })),

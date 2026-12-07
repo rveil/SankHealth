@@ -147,6 +147,76 @@ Source > Drees, comptes de la santé.
 
 
                      Les dépenses de santé en 2025 > Édition 2026 > Drees                                                75
+===== Page 87 du PDF =====
+                                                                                        Le secteur hospitalier          10
+
+
+
+mécanisme de tarif, est piloté chaque année par             À 1,0 % des recettes en 2024 (après 1,7 % en 2023
+l’Objectif national des dépenses d’assurance                et 4,9 % en 2020, son dernier point haut), la capacité
+maladie (Ondam) hospitalier.                                d’autofinancement (CAF) des hopitaux publics est
+                                                            nettement inférieure à l’effort d’investissement, qui
+La dégradation des comptes financiers                       s’élève à 5,1 % des recettes. En 2025,
+des hôpitaux publics se poursuit en 2024                    l’investissement s’élèverait à environ 5,4 milliards
+La principale source de financement des hôpitaux            d’euros, et la CAF remonterait à 1,8 % des recettes.
+publics1 est l’Assurance maladie (77 % des
+ressources du budget principal, qui regroupe les            Le résultat net des cliniques privées, toujours
+activités de court (MCO) et de moyen séjour (SMR)           bénéficiaire, poursuit son repli en 2024
+ainsi que de psychiatrie) et le principal poste de          En 2024, le résultat net des cliniques privées, s’éta-
+dépense concerne le personnel (60 % des dépenses            blit à 194 millions d’euros, soit 1,0 % de leurs re-
+du budget principal). En 2024, le déficit global des        cettes en recul par rapport à 2023 (1,7 %). Si leur
+hôpitaux publics s'est accentué et a atteint                situation économique est globalement excédentaire,
+2,9 milliards d’euros (après 2,4 milliards en 2023), soit   cette situation masque de fortes disparités selon les
+2,7 % de leurs recettes, une proportion inobservée          activités. Le résultat net rapporté aux recettes des
+depuis 2005. Cette nouvelle dégradation est                 cliniques psychiatriques est plus de onze fois supé-
+largement attribuable à la détérioration du résultat        rieur à celui des cliniques de MCO et de SMR. Simi-
+d’exploitation, qui peut notamment s’expliquer par le       lairement, la proportion de cliniques privées défici-
+non-dégel du coefficient prudentiel de 0,7 % des tarifs     taires augmente : elle s’élève à 36 % en 2024 après
+décidé en fin d’année 2024 et par la réduction des          33 % en 2023. Cette augmentation s’observe dans
+dispositifs de soutien mis en place pendant la crise        toutes les disciplines d’activité ; la proportion de cli-
+sanitaire. Cette détérioration s’inscrit aussi plus         niques déficitaires atteint 44 % en SMR (+5 points),
+généralement dans un contexte de hausse passée de           37 % en MCO (+3 points) et 20 % en psychiatrie
+l’inflation, mais également d’accélération du               (+1 point). L’encours de la dette des cliniques pri-
+glissement-vieillesse-technicité (GVT) à la suite des       vées augmente en 2024 (+6,0 %) et s’établit à
+revalorisations salariales décidées lors du Ségur de la     2,3 milliards d’euros.
+santé en 2020 (du fait, par exemple, du                     En revanche, la durée apparente de la dette aug-
+raccourcissement de durées d’échelons ou de                 mente en 2024 à 4,2 ans, son plus haut niveau de-
+l’accroissement d’écarts d’indices entre échelons).         puis 2011. Cette hausse reflète la dégradation con-
+D’après de premières estimations, le déficit global des     tinue de la CAF, en raison notamment de la hausse
+hôpitaux publics atteindrait 2,3 milliards d’euros en       des dépenses. La proportion de cliniques privées
+2025, soit 2,1 % de leurs recettes.                         surendettées augmente également et atteint 21 %
+                                                            en 2024 (19 % en 2023).
+L’effort d’investissement des hôpitaux publics fléchit
+en 2024, à 5,5 milliards d’euros (après 5,6 milliards       La participation des patients varie
+en 2023), malgré les fonds prévus par l’État à la           selon le secteur
+suite des accords du Ségur de la santé de 2020, qui
+a contribué à le rehausser les années précédentes.          Au-delà du financement de l’Assurance maladie, les
+L’investissement des hopitaux publics représente            établissements sont financés par les ménages
+5,1 % des recettes en 2024, contre 5,4 % en 2023            (patients), directement ou via les organismes
+et 4,7 % en 2019). Ce léger repli traduit                   complémentaires (tableau 2).
+vraisemblablement le retard pris sur de nombreux
+projets, en raison de la dégradation de la situation        Ces paiements comportent deux volets :
+financière des établissements, du renchérissement           l’hébergement et les soins. Premièrement, la
+des coûts des projets et d’importants compléments           participation aux frais d’hébergement est calculée
+d’instruction potentiels (Le Ludec et Mulliez, 2024).       grâce au forfait journalier hospitalier (FJH) multiplié
+Le financement des investissements hospitaliers             par la durée du séjour. Deuxièmement, la
+repose sur des sources internes (capacité                   participation aux soins dépend du secteur. Dans le
+d’autofinancement [CAF]) ou externes (subventions           secteur public, cette participation aux soins est
+dont le Fonds pour la modernisation et                      usuellement payée selon la durée du séjour via un
+l’investissement en santé [FMIS], les emprunts, et          tarif journalier de prestation (TJP) qui est propre à
+autres ressources). La CAF, qui représente les              chaque établissement. Dans le secteur privé, la
+ressources       dégagées      par    l’activité  des       participation du patient aux soins généraux est
+établissements pour assurer le financement de leur          usuellement de 20 % du tarif de référence du séjour.
+investissement, se replie fortement depuis 2021, en         Les honoraires des médecins (chirurgiens par
+lien notamment avec la dégradation du résultat net.         exemple) sont facturés en sus, et sont, comme tout
+                                                            honoraire, pris en charge partiellement par
+
+1 Dans cette section uniquement, les hôpitaux publics
+ne tiennent pas compte des établissements privés à but
+non lucratif.
+
+
+                                    Les dépenses de santé en 2025 > Édition 2026 > Drees                          85
 ===== Page 90 du PDF =====
   11 Les soins des médecins généralistes
    11     Les soins des médecins généralistes
@@ -817,6 +887,153 @@ pense totale (10 millions d’euros en 2025).
 
 
 118                     Les dépenses de santé en 2025 > Édition 2026 > Drees
+===== Page 123 du PDF =====
+  17
+                      Les soins des auxiliaires médicaux hors soins infirmiers et de kinésithérapie               17
+                   Fiche 17 •   Les soins des auxiliaires médicaux hors
+                                soins infirmiers et de kinésithérapie
+
+
+En 2025, la consommation de soins courants des auxiliaires médicaux, hors soins
+infirmiers et de kinésithérapie, s’élève à 4,4 milliards d’euros, soit 1,3 % de l’ensemble
+de la dépense courante de santé au sens international (DCSi). Ces dépenses
+augmentent plus vite que la DCSi depuis une décennie. La quasi-totalité de ces soins
+est réalisée en cabinet libéral, dont un tiers par les psychologues, un tiers par les
+orthophonistes et un tiers par les autres professions. La consommation en centre de
+santé est résiduelle (0,1 milliard d’euros, dont 96 % de soins d’orthoptistes). Ces soins
+sont pris en charge à 48 % par les ménages et 36 % par l’Assurance maladie.
+
+Une croissance très                                           (+5,0 % par rapport à 2024). En particulier, les soins
+dynamique, depuis une décennie                                d’ergothérapeutes et de psychomotriciens en cabi-
+                                                              net libéral augmentent de plus de 10 %.
+En 2025, la consommation en soins courants d’auxi-
+liaires médicaux, en dehors des soins infirmiers et           La consommation en soins courants d’auxiliaires
+des soins de kinésithérapie, s’élève à 4,4 milliards          médicaux, hors soins infirmiers et de kinésithérapie,
+d’euros (tableau 1), soit 1,3 % de la dépense cou-            est presque entièrement effectuée en cabinet libéral
+rante de santé au sens international (DCSi).                  (4,3 milliards d’euros) et minoritairement en centre
+                                                              de santé (0,1 milliard d’euros). La consommation en
+L’augmentation des dépenses est très forte sur la             cabinet libéral se partage en trois tiers quasi égaux.
+période récente : +7,5 % par an en moyenne entre              En 2025, les soins de psychologues en représentent
+2015 et 2024. Ce sont surtout les ergothérapeutes,            34 %, soit 1,5 milliard d’euros. Les dépenses de
+les psychomotriciens, les orthoptistes, les diététi-          soins d’orthophonistes sont du même ordre de gran-
+ciens et les psychologues qui tirent cette croissance,        deur (1,4 milliard d’euros), et représentent 31 % de
+avec des taux d’évolution supérieurs à 10 % par an.           l’ensemble des dépenses. Le dernier tiers se par-
+Les soins de pédicures-podologues et d’orthopho-              tage entre les autres professions. La consommation
+nistes ont des croissances plus modérées.                     en centre de santé est constituée à 96 % de soins
+                                                              d’orthoptistes. Les orthoptistes sont ainsi les seuls
+En 2025, ce dynamisme se confirme avec un taux                auxiliaires médicaux dont une part significative de
+de croissance plus élevé que le reste de la DCSi              l’activité (21 %) est réalisée en centre de santé.
+
+
+Tableau 1 Consommation de soins courants des auxiliaires médicaux
+
+                                                                                                Évolution   Évolution
+                                              2015    2021     2022    2023     2024    2025      2025      2015-2024
+                                                                                                 (en %)       (en %)
+Soins courants des auxiliaires médicaux
+                                              2 208   3 332    3 574   3 865   4 223    4 436      +5,0        +7,5
+(en millions d’euros)
+Soins courants en cabinet libéral             2 205   3 265    3 484   3 767   4 125    4 337      +5,1        +7,2
+Psychologues                                   581    1 082    1 185   1 276   1 404    1 492      +6,3        +10,3
+Orthophonistes                                 980    1 132    1 148   1 240   1 340    1 354      +1,1        +3,5
+Orthoptistes                                   126     245     265      291     335      356       +6,4        +11,5
+Pédicures-podologues                           285     285     306      306     334      353       +5,7        +1,8
+Ergothérapeutes                                37       97     111      131     147      173      +17,3        +16,8
+Psychomotriciens                               68      166     188      205     229      265      +15,9        +14,4
+Diététiciens                                   128     258     282      319     336      343       +2,2        +11,3
+Soins courants en centre de santé               3       67      90       98      98      99        +0,9        +46,4
+Orthoptistes                                    2       65      88       95      95      96        +0,3        +55,0
+Autres auxiliaires médicaux                     1       2        2       2        3       3       +19,4        +8,5
+Évolution (en %)                              +7,9    +22,1    +7,3     +8,1    +9,3    +5,0
+   dont volume (en %)                         +7,9    +21,5    +6,7     +7,2    +4,8    +4,6
+   dont prix (en %)                            0,0     +0,5    +0,5     +0,9    +4,2    +0,4
+Lecture > En 2025, la consommation de soins courants d’auxiliaires médicaux (hors infirmières et hors kinésithérapeutes)
+en cabinet libéral s’élève à 4 337 millions d’euros. Elle augmente de 5,1 % en valeur par rapport à 2024.
+Sources > Drees, comptes de la santé ; Statistique mensuelle de la Cnam pour les indices des prix.
+
+
+
+
+                                      Les dépenses de santé en 2025 > Édition 2026 > Drees                         121
+===== Page 126 du PDF =====
+17     Les soins des auxiliaires médicaux hors soins infirmiers et de kinésithérapie
+
+
+
+     Les dépenses de soins d’ergothérapeutes, de                        qui restent à charge après le financement des admi-
+     psychomotriciens et de diététiciens augmentent                     nistrations publiques. Cette part est très hétérogène
+     fortement depuis plusieurs années                                  selon les professions, puisqu’elle est relativement li-
+     Les soins courants d’ergothérapeutes, de psycho-                   mitée pour l’orthophonie (19,4 %) et l’orthoptie
+     motriciens et de diététiciens atteignent 0,8 milliard              (29,2 %). Les soins de psychomotricité, d’ergothéra-
+     d’euros en 2025. Ces professions sont marquées                     pie et de diététique ne sont pas remboursés par l’As-
+     par un très grand dynamisme depuis plusieurs an-                   surance maladie, et donc financés intégralement par
+     nées. La consommation a plus que triplé en euros                   les patients ou leurs complémentaires santé. La ma-
+     courants sur la dernière décennie (0,2 milliard d’eu-              jorité des séances de psychologues également : leur
+     ros en 2015). En 2025, la progression reste très forte             remboursement par l’Assurance maladie (dispositif
+     pour les ergothérapeutes (+17,3 % par rapport à                    Mon Soutien Psy) monte en charge, mais ne repré-
+     2024) et les psychomotriciens (+15,9 %). Elle est                  sente encore que 7 % des dépenses en 2025.
+     nettement plus modérée pour les diététiciens
+     (+2,2 %).                                                          La Sécurité sociale finance globalement 36 % de
+                                                                        ces dépenses (1,6 milliard d’euros). Les soins d’or-
+     Cette croissance est portée par les volumes plutôt                 thophonistes sont les plus pris en charge : leur taux
+     que par les prix. Elle va de pair avec la progression              de financement par l’Assurance Maladie (80,2 %) se
+     des effectifs du secteur libéral (en incluant les exer-            rapproche de la moyenne de la DCSi. De même, les
+     cices mixtes). Sur la période de 2015 à 2024, le                   soins d’orthoptistes sont pris en charge par l’Assu-
+     nombre d’ergothérapeutes progresse de 15,7 % par                   rance maladie obligatoire à 70,3 %. Cette part est
+     an en moyenne dans le secteur libéral, celui de psy-               inférieure chez les pédicures-podologues, qui prati-
+     chomotriciens de 13,3 % et celui de diététiciens de                quent davantage de soins non remboursables
+     10,9 %.                                                            (28,7 %).
+
+     Un taux de financement par l’Assurance                             En centre de santé, les dépassements d’honoraires
+     maladie hétérogène selon les professions                           sur les soins d’orthoptie ne sont pas significatifs. En
+                                                                        cabinet libéral, les dépassements d’honoraires sont
+     En 2025, les ménages sont le premier financeur de                  minoritaires : ils représentent 0,1 % de la consom-
+     soins courants d’auxiliaires médicaux hors soins in-               mation de soins d’orthophonistes, 0,6 % des soins
+     firmiers et de kinésithérapie (tableau 3), avec                    d’orthoptistes, et 0,7 % des soins de pédicures-po-
+     2,1 milliards d’euros financés soit 48 % du total. En              dologues. Réglementairement, les auxiliaires médi-
+     incluant les remboursements des organismes com-                    caux ne peuvent appliquer des dépassements d'ho-
+     plémentaires (0,7 milliard d’euros financés soit                   noraires que dans des situations particulières.
+     16 %), ce sont près de deux tiers de ces dépenses
+
+
+     Tableau 3 Répartition des dépenses des auxiliaires médicaux par financeur en 2025
+                                                                                                     En millions d’euros et en %
+                                                                                     Administrations      Organismes
+                                                                        Sécurité
+                                                       Ensemble                       publiques cen-        complé-      Ménages
+                                                                        sociale
+                                                                                     trales et locales     mentaires
+      Auxiliaires médicaux             Dépenses           4 436          1 611               8                708         2 109
+      hors infirmières hors kiné.      Part                100           36,3               0,2               16,0         47,5
+                                       Dépenses           1 493           104                0                     1 388
+      Psychologues
+                                       Part                100            7,0               0,0                     93,0
+                                       Dépenses           1 356          1 088               6                      263
+      Orthophonistes
+                                       Part                100           80,2               0,4                     19,4
+                                       Dépenses            452            318                2                      132
+      Orthoptistes
+                                       Part                100           70,3               0,5                     29,2
+                                       Dépenses            353            101                0                      252
+      Pédicures – Podologues
+                                       Part                100           28,7               0,1                     71,2
+                                       Dépenses            173             0                 0                      173
+      Ergothérapeutes
+                                       Part                100            0,0               0,0                    100,0
+                                       Dépenses            265             0                 0                      265
+      Psychomotriciens
+                                       Part                100            0,0               0,0                    100,0
+                                       Dépenses            343             0                 0                      343
+      Diététiciens
+                                       Part                100            0,0               0,0                    100,0
+     Note > Pour les auxiliaires médicaux en dehors des infirmières et des kinésithérapeutes, les comptes de la santé ne différencient
+     pas les financements des organismes complémentaires de ceux des ménages.
+     Source > Drees, comptes de la santé.
+
+
+
+
+     124                 Les dépenses de santé en 2025 > Édition 2026 > Drees
 ===== Page 130 du PDF =====
   18
    18     Les analyses et prélèvements en laboratoire de biologie médicale
@@ -1197,4 +1414,567 @@ exonérations prévues. En mai 2023, le taux de
 
 
      142                  Les dépenses de santé en 2025 > Édition 2026 > Drees
+===== Page 154 du PDF =====
+23     L’optique médicale
+
+
+
+
+     Tableau 1 Consommation d’optique médicale
+                                                                                                  Évolution
+                                                                                     Évolution    moyenne     Structure
+                               2015     2021     2022     2023    2024     2025        2025         2015-       2025
+                                                                                      (en %)        2024       (en %)
+                                                                                                   (en %)
+      Optique médicale
+                               6 598   7 568    7 590    8 021    8 255    8 331           +0,9     +2,5        100,0
+      (en millions d'euros)
+      100% santé
+                                nc      356      383      427      458      482            +5,3                  5,8
+      (panier A)
+      Verres                   4 097   4 871    4 892    5 155    5 303    5 363           +1,1     +2,9        64,4
+         Verres
+         100 % santé            nc      291      313      350      376      396            +5,2                  4,7
+         (panier A)
+         Autres verres         4 097   4 580    4 579    4 805    4 927    4 967           +0,8     +2,1        59,6
+      Montures                 1 813   1 916    1 890    2 011    2 074    2 084           +0,4     +1,5        25,0
+         Montures
+         100 % santé            nc       65       70       77       82       87            +5,3                  1,0
+         (panier A)
+         Autres montures       1 813   1 851    1 820    1 934    1 992    1 997           +0,2     +1,1        24,0
+      Lentilles correctrices   688      781      808      855      878      885            +0,8     +2,7        10,6
+      Évolution (en %)         +3,0    +17,1     +0,3     +5,7     +2,9     +0,9
+         dont volume (en %)    +3,4    +16,6     -0,5     +3,2     +1,5     +0,9
+         dont prix (en %)      -0,4     +0,4     +0,8     +2,4     +1,4     0,0
+     nc : non concerné.
+     Lecture > En 2025, la consommation d'optique médicale s’élève à 8,3 milliards d'euros, dont 0,5 milliards d’euros en
+     100 % santé (panier A).
+     Sources > Drees, comptes de la santé ; Insee pour les indices de prix.
+
+
+
+      Graphique 1 Décomposition de l'évolution de la consommation d’optique médicale
+     entre volume et prix
+
+                                               Volume            Prix             Valeur
+               En %
+       20
+
+       15
+
+       10
+
+         5
+
+         0
+
+        -5
+
+       -10
+               2011 2012 2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023 2024 2025
+     Lecture > Les dépenses d'optique médicale augmentent de 0,9 % en 2025. Cette hausse se décompose en une hausse de
+     0,9 % du volume et une stagnation de 0,0 % du prix.
+     Sources > Drees, comptes de la santé ; Insee pour les indices de prix.
+
+     Les effectifs d’opticiens augmentent de                     salariés en ville est largement majoritaire en 2025, à
+     4,5 % en 2025                                               80,6 % contre 74,2 % en 2014, soit une
+                                                                 augmentationde 6,4 points en 10 ans. En 2025, la
+     En 2025, 44 200 opticiens exercent en France                croissance des effectifs salariés est de nouveau
+     (tableau 2). En dix ans, les effectifs d’opticiens en       dynamique (5,2 %, contre +1,7 % pour les opticiens
+     France ont augmenté de près de 63 %. La part des            libéraux et mixtes).
+
+
+
+     152                 Les dépenses de santé en 2025 > Édition 2026 > Drees
+===== Page 155 du PDF =====
+                                                                                                         L’optique médicale            23
+
+
+
+
+Tableau 2 Effectifs d’opticiens (hors salariés hospitaliers exclusifs) par mode
+d’exercice, au 1er janvier
+                                                                                                        Évolution      Structure
+                             2014       2020       2021        2022       2023           2024             2024           2024
+                                                                                                         (en %)         (en %)
+ Ensemble                   27 100      37 800     39 100      40 700     42 300        44 200            +4,5           100,0
+ Libéraux ou mixtes          7 000      8 200      8 100       8 300      8 400          8 600            +1,7           19,4
+ Salariés hors hospita-     20 100      29 700     30 900      32 500     33 900        35 600            +5,2           80,6
+ liers
+Champ > France entière.
+Source > Adeli ; calculs Drees.
+
+
+Tableau 3 Financement de la consommation d’optique médicale par panier en 2025
+
+                                                      100% santé                                                  Lentilles
+                                  Ensemble                                             Autres
+                                                       (panier A)                                                correctrices
+
+                          Dépenses                 Dépenses                 Dépenses                       Dépenses
+                              (en        Part          (en        Part          (en              Part          (en         Part
+                           millions     (en %)      millions     (en %)      millions           (en %)      millions      (en %)
+                           d’euros)                 d’euros)                 d’euros)                       d’euros)
+ Sécurité sociale            367             4,4      310         64,3            52             0,7             5          0,6
+    dont
+    Complémentaire                                    216         44,8
+    santé solidaire
+ Administrations
+ publiques                        2          0,0       1           0,2             1             0,0             0          0,0
+ centrales et locales
+ Organismes
+                            5 778        69,4         171         35,5        4 958              71,2            650       73,4
+ complémentaires
+ Ménages                    2 184        26,2                                 1 954              28,1            230       26,0
+ Ensemble                   8 331            100      482          100        6 964              100             885       100
+Note > Les dépenses de lentilles correctrices incluent les dépenses d’optique non prises en charge par l’Assurance maladie
+obligatoire et financées par les organismes complémentaires.
+Lecture > En 2025, la Sécurité sociale finance 367 millions d'euros des dépenses totales d’optique médicale, soit 4,4 % du
+total. 216 millions d'euros correspondent à du financement de la Complémentaire santé solidaire, soit 2,6 % du total.
+Source > Drees, comptes de la santé.
+
+Les organismes complémentaires                                  2025), 64 % sont financés par la Sécurité sociale,
+financent deux tiers de la consommation                         dont la majeure partie par la Complémentaire santé
+d’optique médicale                                              solidaire (C2S). Ainsi, la C2S finance près de 45 %
+                                                                de la consommation d’optique médicale du panier A.
+L’optique médicale se singularise par un mode de                Les organismes complémentaires prennent en
+financement très différent des autres soins de ville,           chargeun peu plus d’un tiers du panier A.
+avec une part très faible de la Sécurité sociale et un
+rôle prépondérant des complémentaires.                          Jusqu’en 2019,avant la réforme du 100 % santé, le
+                                                                taux de financement des dépenses d’optique
+Les administrations publiques (essentiellement la               médicale par les OC était tendanciellement en
+Sécurité sociale) financent 4 % de la dépense                   hausse (+3,2 % par an en moyenne). Parallèlement,
+d’optique médicale en 2025 (tableau 3). Les                     le taux de reste à charge (RAC) des ménages
+dépenses restantes sont principalement prises en                présentait une tendance à la baisse sur cette
+chargepar les organismes complémentaires, à                     période (-5,7 % par an en moyenne), et celui des
+hauteur de 69 %. Cette part est nettement                       administrations publiques demeurait stable (passant
+supérieure à celle sur les autres postes de la DCSi             de 3,9 % en 2010 à 4,2 % en 2018).
+[fiche 6]. Cette structure est similaire sur le champ
+restreint des dispositifs d’optique médicale en                 Avec la réforme du 100 % santé en 2020, la base de
+dehors du panier A, qui compose 94,2 % de la                    remboursement de la Sécurité sociale d'une paire
+dépense d’optique médicale totale (soit 7,8 milliards           de lunette hors 100 % santé (panier B) est passée à
+d’euros).
+
+Concernant le panier A correspondant au 100 %
+santé (0,5 milliard d’euros de consommation en
+
+
+                                      Les dépenses de santé en 2025 > Édition 2026 > Drees                                       153
+===== Page 158 du PDF =====
+24     Les audioprothèses
+
+
+
+     Tableau 1 Consommation d’audioprothèses
+                                                                                                                   En millions d’euros
+                                                                                                                  Évolution
+                                                                                            Évolution 2025                          Part
+                                  2015     2021       2022    2023     2024       2025                            2015-2024
+                                                                                                (en %)                             (en %)
+                                                                                                                    (en %)
+      Audioprothèses               951     2 021      1 975   1 953    1 950      2 103           +7,9              +8,3            100
+      Audioprothèses
+                                    nc      529        511     478      427       496             +16,2                             23,6
+      100 % santé (classe I)
+      Autres audioprothèses        951     1 493      1 465   1 475    1 522      1 607           +5,6              +5,4            76,4
+      Évolution (en %)             +9,5    +68,7       -2,3    -1,1     -0,2      +7,9
+           dont volume (en %)      +9,7    +73,7       -2,2    -2,4     -0,3      +7,8
+           dont prix (en %)        -0,2     -2,9       -0,1   +1,3     +0,2       +0,1
+     nc : non concerné.
+     Sources > Drees, comptes de la santé ; Insee pour les indices de prix.
+
+      Graphique 1 Décomposition de l'évolution de la consommation d'audioprothèses entre
+     volume et prix
+
+                                                      Volume              Prix              Valeur
+              En %
+        80
+
+        70
+
+        60
+
+        50
+
+        40
+
+        30
+
+        20
+
+        10
+
+         0
+
+       -10
+               2011 2012 2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023 2024 2025
+
+     Lecture > En 2025, le prix des audioprothèses augmente de 0,1 %.
+     Sources > Drees, comptes de la santé ; Insee pour les indices de prix.
+
+
+
+
+     Tableau 2 Effectifs d’audioprothésistes (hors salariés hospitaliers exclusifs)
+     par mode d’exercice, au 1er janvier
+                                                                                                      Évolution        Structure
+                       2014         2020           2021       2022        2023            2024
+                                                                                                     2024 (en %)      2024 (en %)
+      Ensemble         2 600       3 600           3 800      4 100       4 500           4 900           +10,5            100,0
+      Libéraux
+                        800        1 000           1 100      1 100       1 300           1 400           +13,5            28,8
+      ou mixtes
+      Salariés
+      hors hos-        1 700       2 600           2 700      3 000       3 200           3 500           +9,4             71,2
+      pitaliers
+     Note > Pour plus d’informations sur les effectifs hospitaliers, voir la fiche 10.
+     Champ > France entière.
+     Sources > Adeli ; calculs Drees.
+
+
+
+
+     156                 Les dépenses de santé en 2025 > Édition 2026 > Drees
+===== Page 159 du PDF =====
+                                                                                        Les audioprothèses           24
+
+
+
+Les organismes complémentaires                             de la structure de financement des audioprothèses
+financent environ la moitié des dépenses                   de classe I sur cette période (graphique 2). Alors
+d’audioprothèses                                           qu’initialement, en 2019, les organismes complémen-
+                                                           taires et l’Assurance maladie finançaient à peu près
+En 2025, le financement des audioprothèses est             autant cette nouvelle catégorie d’équipement, depuis
+assuré principalement par les organismes                   2021, les organismes complémentaires en financent
+complémentaires (tableau 3), à 48,7 % (1,0 milliard        les deux tiers et la Sécurité sociale un tiers (année
+d’euros). La Sécurité sociale et les ménages en            également de transfert de gestion de la Complémen-
+prennent en charge une proportion équivalente              taire santé solidaire vers la Sécurité sociale).
+(respectivement 23,6 % et 27,5 %).
+                                                           La réforme a également eu un impact sur les autres
+La structure de financement des audioprothèses est         catégories d’audioprothèses : en effet, le taux de fi-
+très différente selon qu’elles relèvent de la classe I     nancement public de celles-ci a augmenté de 15 %
+ou non : les ménages ne financent pas du tout les          jusqu’en 2019 à environ 20 % à partir de 2021. C’est
+audioprothèses de la classe I (garanties sans reste        la conséquence de la hausse de la base de rem-
+à charge), tandis qu’ils financent 36,1 % des autres       boursement de la Sécurité sociale pour ces autres
+audioprothèses. En contrepartie, la Sécurité sociale,      audioprothèses, passée de 199,71 euros avant
+finance 33,4 % des équipements classe I, contre            2019 à 400 euros en 2021 (Lapinte, et al., 2024).
+20,6 % des autres équipements. En conséquence,
+les organismes complémentaires financent davan-            Entre 2019 et 2023, le taux de financement de ces
+tage les audioprothèses du 100 % santé (à 66,5 %),         audioprothèses par les organismes complémen-
+que les autres (à 43,2 %). Ainsi, le financement pu-       taires est passé de 25,1 % à 45,8 %, tandis que le
+blic des audioprothèses complètement rembour-              taux de reste à charge des ménages a diminué de
+sées est 12,8 points supérieurs à celles partielle-        58,7 % à 32,7 %. Toutefois, depuis 2023, les ten-
+ment remboursées, tandis que le financement par            dances de ces taux semblent s’inverser, ce qui pour-
+les organismes complémentaires est de 23,3 points          rait notamment s’expliquer par une augmentation de
+au-dessus.                                                 la liberté tarifaire des audioprothèses.
+L’entrée en vigueur de la réforme a été progressive
+entre 2019 et 2021, comme en témoigne l’évolution
+
+Tableau 3 Financement de la consommation d’audioprothèses par panier en 2025
+
+                                                              Audioprothèses
+                                        Ensemble                                       Autres audioprothèses
+                                                            100% santé (classe I)
+
+                              Dépenses                     Dépenses                   Dépenses
+                                                Part                       Part                        Part
+                             (en millions                 (en millions               (en millions
+                                               (en %)                     (en %)                      (en %)
+                               d’euros)                     d’euros)                   d’euros)
+ Sécurité sociale                497               23,6       166          33,4          332           20,6
+    Dont Complémentaire
+                                                              38            7,6
+    santé solidaire
+ Administrations publiques
+                                  3                0,1         1            0,1           2             0,2
+ centrales et locales
+ Organismes
+                                1 024              48,7       330          66,5          694           43,2
+ complémentaires
+ Ménages                         579               27,5        0            0,0          579           36,1
+ Ensemble                       2 103           100,0         496          100,0        1 607          100,0
+Source > Drees, comptes de la santé.
+
+
+
+
+                                       Les dépenses de santé en 2025 > Édition 2026 > Drees                    157
+===== Page 161 du PDF =====
+  25
+                                  Les dispositifs médicaux hors optique médicale et audioprothèses                  25
+                 Fiche 25 •   Les dispositifs médicaux hors optique
+                              médicale et audioprothèses
+
+
+En 2025, la consommation de dispositifs médicaux hors optique médicale et
+audioprothèses s’établit à 11,6 milliards d’euros, soit 3,3 % de la dépense courante
+de santé au sens international (DCSi). Elle augmente de 3,8 % après +5,6 % en 2024.
+La Sécurité sociale finance environ 78 % de ces dépenses, et les organismes
+complémentaires 14 % ; le taux de reste à la charge des ménages s’élève à 7 %.
+
+Les dépenses de dispositifs médicaux                           • les dispositifs implantables (implants ou greffons
+restent dynamiques en 2025                                       d’origine humaine) facturés en sus des séjours ;
+                                                               • les dispositifs dont le coût est inclus dans le tarif
+Les dispositifs médicaux forment un ensemble très                des séjours hospitaliers (intra-groupes homogènes
+vaste de produits de santé, allant d’équipements mé-             de séjours).
+dicaux (matériel de perfusion, lits médicaux, matériel
+d’oxygénothérapie, fauteuils roulants, etc.) à de petits       Hors optique médicale et audioprothèses1, la con-
+matériels consommables (pansements, seringues, ai-             sommation de dispositifs médicaux s’établit à
+guilles). La dépense courante de santé au sens                 11,6 milliards d’euros en 2025 (tableau 1), soit 3,3 %
+international (DCSi) comptabilise les dispositifs à            de la DCSi. Elle augmente de 3,8 % (après +5,6 % en
+visée curative ou réhabilitative, mais aussi ceux liés à       2024), en se maintenant à un rythme proche de sa
+la maternité et à la contraception comme les                   croissance de long terme (+4,2 % par an en moyenne
+préservatifs, les stérilets, les tests de grossesse ou les     entre 2015 et 2025).
+tire-laits. Les dépenses de dispositifs médicaux
+incluent aussi les prestations de location ou d’entre-         La croissance de la consommation est portée par les
+tien de matériel médical, qui s’apparentent plus à des         volumes (+3,9 % en 2025), dans le contexte d’une
+services qu’à des biens médicaux.                              augmentation tendancielle des besoins de traite-
+                                                               ments à domicile et de la prévalence de certaines pa-
+Les chiffres présentés dans cette fiche portent sur le         thologies comme le diabète. Les prix baissent légère-
+champ ambulatoire. Cela exclut les dispositifs médi-           ment en 2025 (-0,1 %), après trois années
+caux fournis en établissement de santé, à savoir :             consécutives de hausse (graphique 1).
+
+
+ Tableau 1 Consommation des dispositifs médicaux, hors optique médicale
+et audioprothèses
+                                                                2015      2021      2022      2023      2024      2025
+Dispositifs médicaux hors optique médicale
+                                                                7 662    10 135    10 392    10 548    11 139    11 567
+et audioprothèses (en millions d'euros)
+Dispositifs médicaux durables                                   5 171     6 829     7 021     7 463     7 962     8 231
+  Prothèses et orthèses                                         1 525     2 025     2 089     2 216     2 313     2 406
+  Véhicules pour personnes en situation de handicap              397       550       570       593       614       625
+  Autres dispositifs médicaux durables                          3 263     4 335     4 478     4 776     5 226     5 437
+  Remises conventionnelles et à accès dérogatoire1               -13       -80      -115      -123      -192      -237
+Dispositifs médicaux non durables                               2 491     3 306     3 370     3 086     3 177     3 335
+  Masques                                                          0       475       434        79        44        48
+  Nutriments                                                     400       525       554       585       621       639
+  Produits pharmaceutiques                                      2 090     2 281     2 353     2 386     2 439     2 517
+  Dispositifs médicaux n.c.a.                                     nd        24        31        35        73       131
+Évolution (en %)                                                +5,4      +3,9      +2,5      +1,5      +5,6      +3,8
+  dont volume (en %)                                            +5,7      +26,5     +1,9       -1,2     +4,4      +3,9
+  dont prix (en %)                                               -0,3     -17,9     +0,6      +2,7      +1,1       -0,1
+nd : non disponible. n.c.a. : non classé ailleurs.
+1. Les versements des laboratoires à l’Assurance maladie au titre de la clause de sauvegarde ne sont pas pris en compte.
+Sources > Drees, comptes de la santé ; Insee pour les indices de prix.
+
+
+
+
+1 Les dépenses d’optique médicale et d’audioprothèses          la consommation de dispositifs médicaux, en cohérence
+s’établissent respectivement à 8,3 milliards d’euros           avec les définitions internationales qui préconisent de
+(fiche 23) et 2,1 milliards d’euros (fiche 24) en 2025. Les    classer leur consommation en tant que dépenses de
+autotests du Covid-19 et du VIH ne sont pas inclus dans        prévention.
+
+
+
+
+                                       Les dépenses de santé en 2025 > Édition 2026 > Drees                          159
+===== Page 164 du PDF =====
+25     Les dispositifs médicaux hors optique médicale et audioprothèses
+
+
+
+
+      Graphique 2 Répartition des dépenses de dispositifs médicaux (hors optique médicale
+     et audioprothèses), par profession de santé, en 2025
+                              Prothèses et orthèses                                     VPH
+                              Autres dispositifs médicaux durables                      Masques et nutriments
+                              Autres dispositifs médicaux
+
+
+     Fournisseurs et prestataires 0,2 0,4                                             4,4                                0,3 5,3
+
+                         Pharmacies                1,1         0,2   0,7       0,6                  2,4                  5,0
+
+       Prothésistes et orthésistes            0,7         0,7
+
+            Pédicures-podologues             0,5     0,5
+
+                                         0                 1               2                3          4                5            6
+                                                                                                                  En milliards d’euros
+     VPH : Véhicules pour personnes en situation de handicap.
+     Source > Drees, comptes de la santé.
+
+
+
+      Tableau 2 Consommation de dispositifs médicaux (hors optique médicale
+     et audioprothèses) en ambulatoire et à l’hôpital en 2025
+                                                                                                                    En milliards d’euros
+           Lieu de dispensation                            Liste                     Dépenses brutes      Remises      Dépenses nettes
+                                                    Non remboursable                        0,4             0,0                0,4
+               Ambulatoire
+                                                     Remboursable                           11,4            -0,2               11,1
+                                                         Intra-GHS                          1,1             0,0                1,1
+         Secteur hospitalier privé                     Liste en sus
+                                                                                            1,1             0,0                1,0
+                                                   et accès dérogatoire
+                                                         Intra-GHS                          3,6             0,0                3,6
+        Secteur hospitalier public                     Liste en sus
+                                                                                            1,4             0,0                1,4
+                                                   et accès dérogatoire
+                                     Ensemble                                               19,0            -0,3               18,6
+     Note > Les dépenses de dispositifs médicaux intra-GHS sont estimées à partir de données provisoires. Les dépenses des
+     dispositifs médicaux inscrits sur la liste en sus ou bénéficiant d'un accès dérogatoire sont mesurées ici selon les rembourse-
+     ments de l'Assurance maladie. Le partage par lieu des remises n'est pas un résultat comptable, mais une estimation. Les
+     remises sur dispositifs médicaux dans le secteur hospitalier s’élèvent au total à 0,1 milliard d’euros en 2025.
+     Source > Drees, comptes de la santé.
+
+
+
+      Tableau 3 Effectifs des professionnels de l'appareillage (hors salariés hospitaliers
+     exclusifs) par mode d'exercice, au 1er janvier
+
+                                                                                                    Évolution 2024          Part 2024
+                                     2014      2020         2021      2022      2023        2024
+                                                                                                        (en %)               (en %)
+      Ensemble                       2 700     3 700        3 800     4 100     4 200       4 400          +3,7                 100,0
+      Libéraux ou mixtes              900      1 200        1 200     1 300     1 300       1 400          +3,7                 31,0
+      Salariés hors hospitaliers     1 800     2 500        2 600     2 800     2 900       3 000          +3,7                 69,0
+     Note > Pour plus d'informations sur les effectifs hospitaliers, voir la fiche 10.
+     Champ > France entière.
+     Source > Adeli, calculs Drees.
+
+
+
+
+     162                  Les dépenses de santé en 2025 > Édition 2026 > Drees
+===== Page 218 du PDF =====
+  Annexe 1 > Comparaison des différents agrégats macroéconomiques de dépenses de santé
+
+
+
+santé (en protection sociale « vieillesse » en SOCX et en COFOG). Les dépenses des ESMS à destination
+des personnes handicapées sont incluses dans la totalité des agrégats de santé au sens large. Les CPS et
+les CNS incluent les services à domicile à destination des personnes handicapés ou en perte d’autonomie
+(estimées par les dépenses d’APA et certaines dépenses de PCH). Les unités de soins de longue durée des
+hôpitaux publics et privés à but non lucratif sont prises en compte dans l’ensemble des agrégats.
+
+Différences notables sur le cadre comptable
+
+Les agrégats sont mesurés en droits constatés, c’est-à-dire qu’on enregistre une opération économique au
+moment où naît le droit ou l’obligation. Par exemple une dépense de santé relative à une consommation de
+soin sera comptabilisée l’année où le soin a été réalisé, même si le paiement ou le remboursement de ce
+soin a été réalisé l’année suivante. Les différentes nomenclatures s’inscrivent dans le cadre général des
+règles de la comptabilité nationale, à l’exception de l’Ondam qui est mesuré en comptabilité générale en
+suivant les règles du Conseil de normalisation des comptes publiques.
+
+Les principales différences comptables sont les suivantes. Les CNS effectuent un retraitement spécifique
+afin de s’approcher au mieux du concept théorique de droits constatés : les dépenses d’un exercice reliées
+à l’exercice précédent dans les comptabilités publiques sont rattachées à cet exercice dans les comptes,
+tandis que les dotations et reprises de provision ne sont pas reprises. Les autres agrégats (Ondam, COFOG,
+CPS) conservent les principes de droit constaté retenus dans les comptabilités sources.
+
+Les CPS et SOCX ont une approche territoriale : ils comptabilisent les dépenses réalisées sur le territoire
+national. Aucun retraitement n’est réalisé pour tenir compte des étrangers en France. Certaines prestations
+correspondant à des soins de Français à l’étranger sont prises en compte. Dans l’Ondam et dans la COFOG,
+sont comptées les dépenses de santé réalisées par les unités résidantes, que ces dépenses aient eu lieu en
+France ou à l’étranger. En théorie ce cadre devrait également s’appliquer au CNS, conformément aux règles
+de SHA. Néanmoins en pratique, les CNS sont produits selon l’approche territoriale, comme les CPS et
+SOCX.
+
+Dans les CNS, les CPS, SOCX et la COFOG, les soins de santé à l’hôpital public sont estimés par les coûts,
+conformément au cadre de la comptabilité nationale1. Les soins financés par déficit hospitalier sont inclus
+dans ces nomenclatures. Dans l’Ondam les dépenses de soins hospitaliers publics correspondent aux ver-
+sements de l’Assurance Maladie.
+
+Dans l’ensemble des nomenclatures, les dépenses sont comptabilisées avant prélèvements obligatoires. Les
+CPS et SOCX développent en complément une approche nette de prélèvements.
+
+Les remises conventionnelles, sur les médicaments et les dispositifs médicaux, sont enregistrées en
+moindres dépenses de santé dans les CNS, SOCX et l’Ondam. Dans la COFOG et les CPS ces remises
+conventionnelles sont enregistrées comme une source de financement (c’est-à-dire des recettes des admi-
+nistrations publiques) et ne sont pas enregistrées en dépense. Les dépenses de biens médicaux dans ces
+deux nomenclatures correspondent aux sommes remboursées par l’assurance maladie aux patients, et sont
+brutes de remises conventionnelles.
+
+Différences sur les sources
+
+La COFOG est produite par l’Insee à partir des comptabilités publiques des unités classées dans le secteur
+des administrations publiques, harmonisées par la DGFiP.
+
+Les CNS (voir annexe sources et méthodes du panorama) mobilisent les mêmes sources que la COFOG et
+que les CPS sur le champ des administrations publiques. Les CNS mobilisent de plus les données du sys-
+tème national des données de santé afin de détailler les dépenses de santé prises en charge par les admi-
+nistrations publiques et de calculer le reste à charge après assurance maladie pour les produits de santé
+remboursables. Les CNS mobilisent d’autres sources pour estimer les dépenses de santé non rembour-
+sables, financées par les organismes complémentaires et les ménages. Les dépenses prises en charge par
+les organismes complémentaires sont calculées à partir des états statistiques et comptables de l’ACPR.
+
+
+
+
+1 Pour le calcul du PIB, les services non-marchands, fournis gratuitement ou à des prix qui ne sont pas économique-
+ment significatifs, et dont font partie le secteur hospitalier public, sont estimés à partir des coûts de production.
+
+
+
+216                Les dépenses de santé en 2025 > Édition 2026 > Drees
+===== Page 227 du PDF =====
+                                                                        Annexe 2 > Sources et méthodes
+
+
+
+Certaines dépenses hors champ de la CSBM, en tant qu’elles sont des dépenses de prévention, sont incluses
+dans la consommation effective des ménages en santé :
+• Consultations de prévention par des médecins ;
+• Dépistages en laboratoire ;
+• Examens et bilans bucco-dentaires par des dentistes ;
+• Vaccinations.
+
+La consommation de soins infirmiers et de kinésithérapie par des patients en situation de dépendance est
+également hors champ de la CSBM, mais incluse au sein de la consommation effective des ménages en
+santé.
+
+L’estimation des soins hospitaliers non marchands
+Les soins hospitaliers sont décomposés dans les comptes de la santé entre les établissements publics ou
+privés à but non lucratif (anciennement sous dotation globale, « ex-DG »), et les établissements privés ou à
+but non lucratif (anciennement sous objectif quantifié national, « ex-OQN ») ; les premiers relèvent de la
+catégorie des services non marchands, et les seconds des services marchands.
+
+Ainsi, les établissements hospitaliers du secteur non marchand sont composés :
+• des hôpitaux publics stricto sensu ;
+• des hôpitaux militaires ;
+• des établissements de santé privés à but non lucratif financés selon la grille tarifaire ex-dotation globale
+  (ex-DG).
+
+Le secteur marchand est, quant à lui, composé :
+• des établissements privés à but lucratif ;
+• des établissements de santé privés à but non lucratif financés selon la grille tarifaire ex-objectif quantifié
+  national (ex-OQN).
+
+Les données mobilisées sont fournies par l’Insee à partir de remontées financières des établissements col-
+lectées par la Direction générale des finances publiques (DGFiP), de données reçues de l’Agence technique
+de l'information sur l'hospitalisation (ATIH) et d’exploitations du Programme de médicalisation des systèmes
+d’information (PMSI). La dépense en hôpitaux militaires est évaluée à partir des financements que l’État leur
+verse.
+
+Ces sources permettent d’établir la production non-marchande financée par les administrations publiques
+(Sécurité sociale et État) ainsi que celle à la charge des ménages ou des organismes complémentaires
+(paiements partiels des ménages).
+
+La consommation de soins du secteur hospitalier public est évaluée en sommant les coûts des différents
+facteurs de production utilisés : rémunération du personnel, consommation intermédiaire, impôts, subven-
+tions et autres charges, ainsi que la consommation de capital fixe. Le montant ainsi obtenu correspond à la
+production non marchande du secteur hospitalier, qui recouvre également des activités non sanitaires telles
+que la formation, l’hôtellerie et la recherche. Le champ de la consommation de soins et de biens médicaux
+retenu dans les comptes de la santé est finalement obtenu en se restreignant à l’activité sanitaire, et en
+excluant les soins hospitaliers publics en unité de soins de longue durée (classés en soins de longue durée
+et non en CSBM, en accord avec les conventions internationales régissant les comptes de la santé).
+
+Le secteur hospitalier public étant déficitaire, la valeur de la production estimée par les coûts est supérieure
+à ses recettes. Dans les comptes de la santé, la part financée par la Sécurité sociale intègre donc le déficit
+des hôpitaux (part des coûts non couverts la même année par des recettes).
+
+L’estimation des dépenses de soins hospitaliers marchands, de soins ambulatoires et de
+biens médicaux remboursables
+Les comptes de la santé sont calculés sur le champ de la production marchande, à partir des informations
+sur la consommation de soins et de biens médicaux présentes dans le Système national de données de
+santé (SNDS).
+
+Le SNDS couvre l’ensemble des dépenses de santé totalement ou partiellement (avec un reste à charge)
+financées par les caisses d’assurance maladie. Cela inclut les dépenses au titre de dispositifs comme la
+
+
+                                  Les dépenses de santé en 2025 > Édition 2026 > Drees                     225
 

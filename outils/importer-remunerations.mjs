@@ -255,6 +255,22 @@ export const ANNEXE6 = {
   smr: LP(21, 'Total', [4349.4, 103.4, 1023.8, 91.1, 5338.8, 5.4, 44.1]),
   psy: LP(22, 'Total dotations régionales', [9228.5, 40.9, 326.1, 13.0, 505.8, 113.6, 2470.4, 18.3]),
 };
+// Écart de champ (version 0.19.0) : les comptes de la santé estiment les
+// soins hospitaliers publics par les coûts, déficit compris (p. 218 et 227 du
+// PDF de l'ouvrage) ; déficit global des hôpitaux publics en 2024 (p. 87).
+export const DEFICIT_HP = { page: 87, motif: 'hôpitaux publics s\'est accentué et a atteint', suite: '2,9 milliards d’euros (après 2,4 milliards en 2023)', annee: 2024, v: 2.9 };
+export const CITATIONS_ECART = [
+  { page: 218, texte: 'Les soins financés par déficit hospitalier sont inclus' },
+  { page: 218, texte: 'Dans l’Ondam les dépenses de soins hospitaliers publics correspondent aux ver-' },
+  { page: 227, texte: 'Dans les comptes de la santé, la part financée par la Sécurité sociale intègre donc le déficit' },
+];
+// MERRI (version 0.19.0) : seul ordre de grandeur publié de la part des CHU,
+// cité sans être appliqué (choix de l'auteur).
+export const EXTRAIT_MERRI = 'sources/ccomptes/role-chu-2017-extrait.txt';
+export const MERRI_CHU = { page: 9, texte: 'dont la très grande majorité (73 %) est versée aux CHU', annee: 2016, total: 3.5, part: 0.73 };
+// Annexe 6 du PLFSS 2027 (financements 2025) : consultée, non reprise
+// (rupture de champ ; tableaux en image, lus sur l'image : sources/plfss).
+export const ANNEXE6_2027 = { sejours: 42861.4, en_sus: 9711.4, smr_sejours: 4347.3, urgences: 3454.8 + 86.3, psy_pop: 9465.1, ace: 5462.2 };
 export const REMISES_PUBLIC = L(70, 'Remises conventionnelles', [-1668, -2280, -3081, -3335, -3673]);
 const somme = arr => arr.reduce((s, x) => s + x, 0);
 const val = (l, i) => l.v[i];
@@ -318,10 +334,11 @@ export function decomposerExDG(consommation, offreurId) {
 
 // Offreurs sans décomposition par mode dans les sources consultées.
 export const LACUNES = [
-  { offreurs: ['autres_ps'], motif: 'La fiche 17 des comptes de la santé décompose les soins des autres auxiliaires médicaux par profession (psychologues, orthophonistes, orthoptistes…), non par mode de rémunération.' },
-  { offreurs: ['opticiens', 'audio', 'distrib_dm'], motif: 'Biens médicaux vendus à l’unité, au tarif de la liste des produits et prestations ou à prix libre : les fiches 23 à 25 des comptes de la santé ne les décomposent pas par mode de rémunération.' },
+  { offreurs: ['autres_ps'], motif: 'Les soins des autres auxiliaires médicaux sont payés à l’acte. La fiche 17 des comptes de la santé les décompose par profession (psychologues, orthophonistes, orthoptistes, pédicures-podologues, ergothérapeutes, psychomotriciens, diététiciens : tableau 1, p. 123 du PDF de l’ouvrage) et, pour 2025 seulement, par financeur (tableau 3, p. 126 : l’Assurance maladie finance 7 % des soins de psychologues, par le dispositif Mon Soutien Psy, et rien des soins d’ergothérapeutes, de psychomotriciens et de diététiciens) ; elle ne publie ni contrats et assimilés ni prise en charge des cotisations.' },
+  { offreurs: ['opticiens', 'audio', 'distrib_dm'], motif: 'Biens médicaux vendus à l’unité, avec la marge du distributeur, au tarif de la liste des produits et prestations ou à prix libre : la notion de mode de rémunération ne s’y applique pas. Les fiches 23 à 25 des comptes de la santé les décomposent par panier (100 % Santé ou tarif libre : optique, tableaux 1 et 3, p. 154 et 155 du PDF de l’ouvrage ; audioprothèses, tableaux 1 et 3, p. 158 et 159), par catégorie de dispositifs et par lieu de dispensation (fiche 25, tableaux 1 et 2, p. 161 et 164), remises déduites : une ventilation qui relèverait de « Détailler », non de « Par mode ».' },
 ];
 
+const fmtMd = v => (v / 1000).toFixed(1).replace('.', ',');
 const fmtM = v => String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
 // Montant d'un mode (Md€) pour une année : somme des lignes lues.
 export const montantLignes = (lignes, i) => lignes.reduce((s, l) => s + l.k * l.v[i], 0) / 1000;
@@ -443,6 +460,12 @@ export function construire(table, consommation) {
         statut: 'calcule', source: SOURCE_PLFSS, reference: 'PLFSS 2026, annexe 6, p. 20 à 22 du PDF (financements 2024, moins la part des cliniques) ; comptes de la santé 2026, poste p11000, financeur f110.',
         date_controle: DATE,
         methode: 'Total des financements de l’Assurance maladie au secteur ex-DG en 2024 reconstitué ci-dessus (champ de l’ONDAM, valorisation des recettes), comparé au financement par la Sécurité sociale des CHU et CHR, des centres hospitaliers et des ESPIC dans les comptes de la santé (champ de la CSBM, coût de production, unités de soins de longue durée exclues). L’écart est affiché, non réparti : seules les parts sont appliquées.',
+        explication: {
+          valeurs: { deficit_hopitaux_publics: DEFICIT_HP.v, non_explique: arrondi(amo - total / 1000 - DEFICIT_HP.v) }, unite: 'Md€', annee: DEFICIT_HP.annee,
+          statut: 'calcule', source: SOURCE, date_controle: DATE,
+          reference: `DREES, Les dépenses de santé en 2025 (comptes de la santé, édition 2026) : p. ${DEFICIT_HP.page} (déficit global des hôpitaux publics en 2024), p. 218 et 227 du PDF (méthode).`,
+          methode: `Les comptes de la santé estiment les soins hospitaliers publics par leurs coûts de production, et la part de la Sécurité sociale y intègre le déficit des hôpitaux (coûts non couverts par des recettes la même année) ; l’ONDAM retrace les versements de l’Assurance maladie. Le déficit global des hôpitaux publics (ESPIC non compris) atteint ${String(DEFICIT_HP.v).replace('.', ',')} Md€ en ${DEFICIT_HP.annee}, soit ${Math.round(100 * DEFICIT_HP.v / (amo - total / 1000))} % de l’écart. Le reste, ${(amo - total / 1000 - DEFICIT_HP.v).toFixed(1).replace('.', ',')} Md€, n’est pas expliqué par les sources consultées (déficit des ESPIC, non publié dans l’ouvrage ; écarts de valorisation entre coûts et recettes) : il n’est pas réparti.`,
+        },
       },
       reference: `PLFSS 2026, annexe 6, financements 2024 par compartiment (p. 20 à 22 du PDF) ; DREES, Les dépenses de santé en 2025 (comptes de la santé, édition 2026), fiches 8 et 9.`,
       modes: [...MODES_EXDG.map(m => ({
@@ -451,7 +474,7 @@ export function construire(table, consommation) {
           par_annee: res[m.id].par_annee, unite: 'Md€', annee: null, statut: 'estime', source: SOURCE_PLFSS,
           reference: `PLFSS 2026, annexe 6 : ${m.id === 'ifaq' ? 'p. 20, 21 et 22' : m.id === 'smr' ? 'p. 21' : m.id === 'psy' ? 'p. 22' : 'p. 20'} du PDF, ligne « Total »${['sejours', 'en_sus', 'smr', 'psy'].includes(m.id) ? ' ; comptes de la santé 2026, cliniques privées (fiche 9, jeu cns_financement)' : ''}${m.id === 'en_sus' ? ' ; fiche 8, tableau 1, p. 70 du PDF de l’ouvrage' : ''}.`,
           date_controle: DATE,
-          methode: `Part de ce mode dans les financements de l’Assurance maladie au secteur ex-DG en 2024 : ${pct(comp[m.id].montant / total)}, appliquée chaque année au financement de l’offreur par la Sécurité sociale (hypothèses : structure 2024 pour toutes les années ; même structure pour les CHU, les centres hospitaliers et les ESPIC). Montant 2024 du mode dans le secteur ex-DG : ${(comp[m.id].montant / 1000).toFixed(2).replace('.', ',')} Md€ (${comp[m.id].formule}), sur un total de ${(total / 1000).toFixed(1).replace('.', ',')} Md€ ; ce total, mesuré dans le champ de l’ONDAM, diffère du financement Sécurité sociale des hôpitaux publics et des ESPIC dans les comptes de la santé (écart de champ, affiché dans la fiche).`,
+          methode: `Part de ce mode dans les financements de l’Assurance maladie au secteur ex-DG en 2024 : ${pct(comp[m.id].montant / total)}, appliquée chaque année au financement de l’offreur par la Sécurité sociale (hypothèses : structure 2024 pour toutes les années ; même structure pour les CHU, les centres hospitaliers et les ESPIC). Montant 2024 du mode dans le secteur ex-DG : ${(comp[m.id].montant / 1000).toFixed(2).replace('.', ',')} Md€ (${comp[m.id].formule}), sur un total de ${(total / 1000).toFixed(1).replace('.', ',')} Md€ ; ce total, mesuré dans le champ de l’ONDAM, diffère du financement Sécurité sociale des hôpitaux publics et des ESPIC dans les comptes de la santé (écart de champ, affiché dans la fiche). L’annexe 6 du PLFSS 2027 (financements 2025) n’est pas reprise : ses tableaux changent de champ sans le dire (séjours MCO ${fmtMd(ANNEXE6_2027.sejours)} Md€ contre ${fmtMd(ANNEXE6.mco.v[5])} Md€ en 2024, produits en sus ${fmtMd(ANNEXE6_2027.en_sus)} contre ${fmtMd(ANNEXE6.mco.v[7])}, séjours SMR ${fmtMd(ANNEXE6_2027.smr_sejours)} contre ${fmtMd(ANNEXE6.smr.v[4])}, alors que les dotations progressent d’environ 3 %).${m.id === 'migac' ? ` Les MERRI vont surtout aux CHU (73 % des ${String(MERRI_CHU.total).replace('.', ',')} Md€ de MERRI en ${MERRI_CHU.annee}, selon la Cour des comptes) : la part de ce mode est donc vraisemblablement plus forte pour les CHU et plus faible pour les centres hospitaliers ; aucune ventilation récente par catégorie d’établissement n’est publiée, la même part est appliquée aux trois offreurs.` : ''}`,
         },
       })), ...MODES_HORS_AM.map(m => ({
         id: m.id, libelle: m.libelle, court: m.court, groupe: m.groupe, regle: 'financeur', description: m.description,
