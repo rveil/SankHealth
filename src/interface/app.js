@@ -33,10 +33,10 @@ import { legendeDeLaVue } from '../legende.js';
 import { lireEtat, ecrireEtat, etatParDefaut, CHAMPS_ADRESSE, estMembre, detaillable, estMode, modesPossibles, estIntermediaire } from '../etat.js';
 import {
   VUE_ENSEMBLE, blocSelectionne, idFiche, etatSelection, etatModes, cibleModes, modesAffiches, intermediairesAffiches, etatIntermediaires,
-  etatZoom, cheminDe, etatRemonter, etatNiveauSuperieur, etatOuverture, etatFermeture, blocDesFiltres, RETRAIT_FILTRE, zoomUtile,
+  cibleIntermediaires, etatIntermediairesDe, etatZoom, cheminDe, etatRemonter, etatNiveauSuperieur, etatOuverture, etatFermeture, blocDesFiltres, RETRAIT_FILTRE, zoomUtile,
 } from '../navigation.js';
 import { etatEtape } from '../parcours.js';
-import { libelleFiltres, filtresActifs, intermediairesPossibles } from '../vue.js';
+import { libelleFiltres, filtresActifs } from '../vue.js';
 import { PRORATA } from '../filtres.js';
 import { estPerimetre } from '../perspective.js';
 import { estOrganisme, idsOrganismes } from '../organismes.js';
@@ -223,31 +223,45 @@ export class App extends Component {
     if (this.state.isoler) this.transitionZoom(null, false);
     this.setState({ ...VUE_ENSEMBLE, hoverNode: null, yOver: {}, z: 1, px: 0, py: 0 });
   };
-  // En-tête « Modes de rémunération » : zoom avec la colonne des modes, ou retour.
-  basculerModes = id => {
-    const S = this.state, entree = !(S.isoler && (S.entite === id || estMode(this.props.modele, id)));
-    this.transitionZoom(entree ? id : null, entree);
-    this.setState({ ...etatModes(this.props.modele, S, id), hoverNode: null, yOver: {}, z: 1, px: 0, py: 0 });
+  // En-têtes des colonnes optionnelles (version 0.23.0, même logique pour les
+  // deux) : pour le bloc zoomé, la colonne s'ajoute ou se retire sur place, en
+  // fondu enchaîné ; pour un bloc sélectionné, zoom sur lui avec la colonne.
+  basculerModes = id => this.allerVers(etatModes(this.props.modele, this.state, id), id);
+  basculerIntermediaires = id => {
+    const S = this.state, M = this.props.modele;
+    this.allerVers(id ? etatIntermediairesDe(M, S, id) : etatIntermediaires(M, S), id);
   };
-  // En-tête « Intermédiaires » : les afficher dans le zoom, ou les masquer.
-  basculerIntermediaires = () => this.setState({ ...etatIntermediaires(this.props.modele, this.state), hoverNode: null, yOver: {} });
+  // Nouvelle vue e, depuis le bloc id : transition de zoom si le niveau de
+  // zoom change (avant en entrant ou en approfondissant, arrière en
+  // remontant), fondu enchaîné sinon.
+  allerVers(e, id) {
+    const S = this.state, M = this.props.modele;
+    const avant = S.isoler && S.entite ? S.entite : null;
+    const isoler = e.isoler != null ? e.isoler : S.isoler, entite = e.entite !== undefined ? e.entite : S.entite;
+    const apres = isoler && entite ? entite : null;
+    const change = avant !== apres;
+    if (!change) this.transitionFondu();
+    else if (apres && !(avant && cheminDe(M, avant).some(c => c.id === apres))) this.transitionZoom(id || apres, true);
+    else this.transitionZoom(null, false);
+    this.setState({ ...e, hoverNode: null, yOver: {}, ...(change ? { z: 1, px: 0, py: 0 } : {}) });
+  }
   // État des en-têtes des colonnes optionnelles du diagramme : grisé (la vue
   // ne s'y prête pas), actif, enfoncé (colonne affichée).
   colonnesOptionnelles() {
     const S = this.state, M = this.props.modele;
+    const nom = id => (cheminDe(M, id).slice(-1)[0] || {}).libelle || id;
+    const zoome = id => !!(S.isoler && S.entite === id);
     const cible = cibleModes(M, S);
-    const nomModes = cible ? (cheminDe(M, cible).slice(-1)[0] || {}).libelle : '';
     const modes = modesAffiches(S)
       ? { etat: 'enfonce', titre: 'Masquer les modes de rémunération', activer: () => this.basculerModes(S.entite) }
-      : cible ? { etat: 'actif', titre: `Afficher les modes de rémunération de « ${nomModes} »`, activer: () => this.basculerModes(cible) }
+      : cible ? { etat: 'actif', titre: zoome(cible) ? `Afficher les modes de rémunération de « ${nom(cible)} »` : `Zoomer sur « ${nom(cible)} » avec ses modes de rémunération`, activer: () => this.basculerModes(cible) }
         : { etat: 'grise', titre: 'Modes de rémunération : sélectionnez un offreur qui en a (médecins, centres de santé, établissements…)', activer: null };
     const fixe = estIntermediaire(M, S.entite);
-    const possible = fixe || intermediairesPossibles(M, S);
-    const affiches = possible && intermediairesAffiches(M, S);
-    const intermediaires = affiches
-      ? { etat: fixe ? 'grise' : 'enfonce', titre: fixe ? 'Intermédiaires affichés (bloc choisi)' : 'Masquer les intermédiaires', activer: fixe ? null : this.basculerIntermediaires }
-      : possible ? { etat: 'actif', titre: 'Afficher les intermédiaires (grossistes-répartiteurs, achats de biens médicaux des établissements)', activer: this.basculerIntermediaires }
-        : { etat: 'grise', titre: 'Intermédiaires : zoomez sur les pharmacies ou sur les établissements de santé pour les afficher', activer: null };
+    const ci = fixe ? null : cibleIntermediaires(M, S, this.graph);
+    const intermediaires = fixe ? { etat: 'grise', titre: 'Intermédiaires affichés (bloc choisi)', activer: null }
+      : intermediairesAffiches(M, S) && ci === S.entite ? { etat: 'enfonce', titre: 'Masquer les intermédiaires', activer: () => this.basculerIntermediaires(null) }
+        : ci ? { etat: 'actif', titre: zoome(ci) ? 'Afficher les intermédiaires (grossistes-répartiteurs, achats de biens médicaux des établissements)' : `Zoomer sur « ${nom(ci)} » avec ses intermédiaires (grossistes-répartiteurs, achats de biens médicaux des établissements)`, activer: () => this.basculerIntermediaires(ci) }
+          : { etat: 'grise', titre: 'Intermédiaires : sélectionnez un bloc dont les flux passent par eux (pharmacies, établissements de santé, médicaments…)', activer: null };
     return { modes, intermediaires };
   }
   // Changement de périmètre : pas de niveau 2 ni de modes en ONDAM.
@@ -259,22 +273,18 @@ export class App extends Component {
     this.setState({ perimetre: p, entite, selection, detailler: S.detailler && detaillable(M, entite, p), modes: S.modes && modesPossibles(M, entite, p), intermediaires: S.intermediaires && p === 'csbm' });
   };
 
-  // Transition de zoom (environ 300 ms) : le dessin précédent, copié sans ses
-  // textes dans un calque décoratif qui ne capte aucun clic, s'agrandit depuis
-  // le bloc (zoom avant) ou se réduit (zoom arrière) en s'effaçant ; le nouveau
-  // dessin apparaît en fondu (opacité seule : les positions mesurées restent
-  // justes). Supprimée si le mouvement est réduit.
-  transitionZoom(id, avant) {
-    if (typeof document === 'undefined' || !this.conteneur || mouvementReduit()) return;
+  // Calque décoratif de transition : copie du dessin affiché, sans ses rôles
+  // ni ses attributs d'accessibilité, qui ne capte aucun clic ; null si le
+  // mouvement est réduit ou le dessin absent.
+  calqueDeTransition({ textes }) {
+    if (typeof document === 'undefined' || !this.conteneur || mouvementReduit()) return null;
     const zone = this.conteneur, scene = zone.parentElement, svg = zone.querySelector('svg');
-    if (!svg || !scene || typeof svg.animate !== 'function') return;
+    if (!svg || !scene || typeof svg.animate !== 'function') return null;
     const rz = zone.getBoundingClientRect(), rs = scene.getBoundingClientRect();
-    const bloc = id && zone.querySelector(`[data-noeud="${CSS.escape(id)}"] rect`);
-    const rb = bloc ? bloc.getBoundingClientRect() : null;
-    const ox = rb ? rb.left + rb.width / 2 - rz.left : rz.width / 2, oy = rb ? rb.top + rb.height / 2 - rz.top : rz.height / 2;
     const copie = svg.cloneNode(true);
-    copie.querySelectorAll('text').forEach(t => t.remove());
+    if (!textes) copie.querySelectorAll('text').forEach(t => t.remove());
     copie.querySelectorAll('[data-noeud], [data-entete], [tabindex], [role], [aria-label]').forEach(el => ['data-noeud', 'data-entete', 'tabindex', 'role', 'aria-label', 'aria-describedby', 'aria-disabled', 'aria-pressed'].forEach(a => el.removeAttribute(a)));
+    copie.querySelectorAll('title').forEach(t => t.remove());
     const calque = document.createElement('div');
     calque.className = 'hf-transition';
     calque.setAttribute('aria-hidden', 'true');
@@ -282,11 +292,35 @@ export class App extends Component {
     Object.assign(calque.style, { left: rz.left - rs.left + 'px', top: rz.top - rs.top + 'px', width: rz.width + 'px', height: rz.height + 'px' });
     calque.appendChild(copie);
     scene.appendChild(calque);
-    copie.style.transformOrigin = `${ox}px ${oy}px`;
     const fin = () => calque.remove();
-    const a = copie.animate([{ transform: 'scale(1)', opacity: 1 }, { transform: avant ? 'scale(2.4)' : 'scale(0.55)', opacity: 0 }], { duration: 300, easing: 'ease-in' });
-    a.onfinish = fin; a.oncancel = fin;
-    setTimeout(fin, 600);
+    setTimeout(fin, 700);
+    return { zone, copie, rz, fin };
+  }
+  // Transition de zoom (environ 300 ms), quand le niveau de zoom change : le
+  // dessin précédent, sans ses textes, s'agrandit depuis le bloc (zoom avant)
+  // ou se réduit (zoom arrière) en s'effaçant ; le nouveau dessin apparaît en
+  // fondu (opacité seule : les positions mesurées restent justes). Supprimée
+  // si le mouvement est réduit.
+  transitionZoom(id, avant) {
+    const c = this.calqueDeTransition({ textes: false });
+    if (!c) return;
+    const bloc = id && c.zone.querySelector(`[data-noeud="${CSS.escape(id)}"] rect`);
+    const rb = bloc ? bloc.getBoundingClientRect() : null;
+    const ox = rb ? rb.left + rb.width / 2 - c.rz.left : c.rz.width / 2, oy = rb ? rb.top + rb.height / 2 - c.rz.top : c.rz.height / 2;
+    c.copie.style.transformOrigin = `${ox}px ${oy}px`;
+    const a = c.copie.animate([{ transform: 'scale(1)', opacity: 1 }, { transform: avant ? 'scale(2.4)' : 'scale(0.55)', opacity: 0 }], { duration: 300, easing: 'ease-in' });
+    a.onfinish = c.fin; a.oncancel = c.fin;
+    this.apparition = true;
+  }
+  // Fondu enchaîné (environ 250 ms), quand la vue change sans changer de
+  // niveau de zoom (colonne des modes ou des intermédiaires ajoutée ou
+  // retirée) : le dessin précédent, textes compris, s'efface sur place
+  // pendant que le nouveau apparaît.
+  transitionFondu() {
+    const c = this.calqueDeTransition({ textes: true });
+    if (!c) return;
+    const a = c.copie.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 250, easing: 'ease-in-out' });
+    a.onfinish = c.fin; a.oncancel = c.fin;
     this.apparition = true;
   }
 

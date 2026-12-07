@@ -2,6 +2,20 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.23.0 — 7 décembre 2026
+
+Mise en page et en-têtes du diagramme, à la demande de l'auteur (constat : en-têtes « Modes de rémunération » et « Intermédiaires » au fonctionnement différent ; colonnes qui se déplacent d'une vue à l'autre ; intermédiaires centrés sur les flux directs ; petits montants peu lisibles en Md€). Données inchangées.
+
+- **En-têtes harmonisés** : « Modes de rémunération » et « Intermédiaires » suivent la même logique, actifs dès qu'un bloc concerné est sélectionné, zoomé ou non (le bloc zoomé d'abord, sinon le bloc sélectionné). Sur le bloc zoomé, la colonne s'ajoute ou se retire sur place ; sur un bloc sélectionné, l'en-tête zoome sur lui avec la colonne. « Intermédiaires » vaut pour tout bloc dont le zoom passe par eux : pharmacies, établissements de santé, médicaments, financeurs. Infobulles : « Zoomer sur « … » avec ses intermédiaires », « Afficher les modes de rémunération de « … » », « Masquer… ».
+- **Transitions** : l'animation de zoom (agrandissement depuis le bloc, réduction en remontant) est réservée aux changements de niveau de zoom ; ajouter ou retirer une colonne sans changer de niveau donne un fondu enchaîné d'environ 0,25 s. Aucune animation avec `prefers-reduced-motion`.
+- **Colonnes à place fixe** : en CSBM, financeurs, modes de rémunération, offreurs de soins, intermédiaires et destinations sont à égale distance, affichés ou non, dans toutes les vues ; la marge droite ne dépend plus du détail des destinations. DCSi : financeurs, modes et postes à égale distance ; ONDAM : postes au tiers, comme avant (place des sous-objectifs).
+- **Intermédiaires hors des flux directs** : chaque intermédiaire est placé à la hauteur où il recouvre le moins les flux qui vont directement des offreurs aux destinations, au plus près de ses propres flux (recouvrement ramené par exemple de 100 % à 23 % pour les achats de biens médicaux dans le zoom sur les hôpitaux publics, à 0 % pour les grossistes-répartiteurs dans celui sur les pharmacies).
+- **Montants en millions d'euros sous 1 Md€** : « 810 M€ » (deux chiffres significatifs) au lieu de « 0,8 Md€ », dans le diagramme, la fiche, les bandeaux et les tableaux ; au million près pour les écarts et les montants par organisme ; l'export CSV reste en Md€.
+- **Vérification visuelle** (captures de 19 vues à 1 440, 1 280 et 1 024 px et au téléphone, contrôle automatique des chevauchements de textes) : deux corrections. Un petit nœud serré entre ses voisins ne porte son montant que s'il reste de la place jusqu'au libellé suivant (membres des CHU) ; un libellé qui en chevaucherait un autre, d'un nœud plus important, n'est plus dessiné (détail des destinations), il reste au survol, dans l'infobulle, la fiche et le tableau des flux.
+- **Documentation** : guide (sélection et zoom, modes de rémunération ; insécables dans les guillemets), démo (étape « Zoomer sur un bloc »), architecture ; captures régénérées.
+- **Tests** : `tests/mise-en-page.test.mjs` (formats en M€, colonnes fixes et équidistantes, recouvrement des intermédiaires réduit dans cinq zooms) ; cible et action de l'en-tête « Intermédiaires » ; fondu enchaîné au navigateur ; suites adaptées (336 tests).
+- **À valider par l'auteur** : en DCSi, trois colonnes à égale distance (postes au bord droit) et, en ONDAM, postes au tiers ; marge droite fixe, qui laisse de la place libre à droite quand les destinations sont agrégées ; à 1 440 px avec la fiche ouverte, l'en-tête des modes s'abrège en « RÉMUNÉRATION » ; arrondi des montants en M€ à deux chiffres significatifs ; libellés de petits nœuds masqués quand ils se chevauchent. Inchangé : au téléphone, le diagramme reste réduit à la largeur de l'écran (900 unités au minimum), donc peu lisible sans agrandir.
+
 ## 0.22.0 — 7 décembre 2026
 
 Interface allégée, à la demande de l'auteur (constat : bandeau et fiche trop chargés, tableaux de la fiche à faire défiler). Données inchangées.
@@ -18,6 +32,7 @@ Interface allégée, à la demande de l'auteur (constat : bandeau et fiche trop 
 - **Documentation** : guide (fiche, sélection et zoom, niveaux, modes, téléphone ; typographie corrigée), aide, architecture ; captures régénérées.
 - **Tests** : en-têtes grisés, actifs et enfoncés, à la souris et au clavier ; intermédiaires masqués, montants conservés chaque année ; bloc des filtres et croix de la fiche selon le cas ; fiche repliée puis dépliée au téléphone ; anciens liens ; suites navigateur adaptées.
 - **À valider par l'auteur** : intermédiaires masqués partout hors des zooms qui les proposent, vue d'ensemble comprise (l'espace de leur colonne reste réservé sous l'en-tête) ; en-tête « Modes de rémunération » actif dès la sélection d'un offreur (le clic zoome sur lui) ; dans un zoom, pas de bandeau « Vue filtrée » (les étiquettes de la barre d'outils rappellent les filtres) ; Échap retire d'abord la sélection faite dans un zoom ; sur téléphone, un lien vers un bloc ouvre sa fiche repliée.
+- **Arbitrages de l'auteur** (après publication) : zoom toujours décomposé, y compris depuis un ancien lien ; Échap qui retire d'abord la sélection faite dans un zoom ; pas de bandeau « Vue filtrée » dans un zoom ; fiche repliée au téléphone : validés. En-têtes des colonnes optionnelles : à harmoniser (version 0.23.0).
 
 ## 0.21.0 — 7 décembre 2026
 

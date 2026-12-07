@@ -2,22 +2,43 @@
 
 const ESPACE = ' ';
 
-// Montant en milliards d'euros : entier au-delà de 10, une décimale en deçà.
-export function fmt(v) {
-  return (v >= 10 ? Math.round(v) : v.toFixed(1)).toString().replace('.', ',') + ESPACE + 'Md€';
+// Sous ce montant (Md€), un montant s'écrit en millions d'euros (version
+// 0.23.0) : « 810 M€ » plutôt que « 0,8 Md€ ». 0,995 et non 1 : 0,996 Md€
+// arrondi à la dizaine de millions donnerait « 1 000 M€ ».
+const SEUIL_MILLIONS = 0.995;
+
+// Millions d'euros à deux chiffres significatifs (« 810 », « 35 », « 4 ») ;
+// « < 1 » pour un montant non nul inférieur au million.
+function millions(a) {
+  const m = a * 1000;
+  const r = m >= 100 ? Math.round(m / 10) * 10 : Math.round(m);
+  return r === 0 && a > 0 ? '< 1' : String(r);
 }
 
-// Montant précis, pour les petits écarts : en millions d'euros sous 0,1 Md€.
+// Nombre de milliards : entier au-delà de 10, une décimale en deçà.
+const milliards = a => (a >= 10 ? Math.round(a) : a.toFixed(1)).toString().replace('.', ',');
+
+// Montant : en milliards d'euros (entier au-delà de 10, une décimale en
+// deçà), en millions sous 1 Md€.
+export function fmt(v) {
+  const a = Math.abs(v), signe = v < 0 ? '-' : '';
+  if (a < SEUIL_MILLIONS) return signe + millions(a) + ESPACE + 'M€';
+  return signe + milliards(a) + ESPACE + 'Md€';
+}
+
+// Montant précis, pour les petits écarts : au million près sous 1 Md€, au
+// centième de milliard au-delà.
 export function fmtPrecis(v) {
   const a = Math.abs(v);
-  if (a < 0.1) return Math.round(a * 1000).toString() + ESPACE + 'M€';
+  if (a < SEUIL_MILLIONS) return Math.round(a * 1000).toString() + ESPACE + 'M€';
   return a.toFixed(2).replace('.', ',') + ESPACE + 'Md€';
 }
 
-// Fourchette de montants : « 12 à 15 Md€ », même précision que fmt.
+// Fourchette de montants : « 12 à 15 Md€ », même précision que fmt ; en
+// millions quand les deux bornes sont sous 1 Md€ (« 120 à 340 M€ »).
 export function fmtFourchette([bas, haut]) {
-  const nombre = v => (v >= 10 ? Math.round(v) : v.toFixed(1)).toString().replace('.', ',');
-  return `${nombre(bas)} à ${nombre(haut)}` + ESPACE + 'Md€';
+  if (Math.max(Math.abs(bas), Math.abs(haut)) < SEUIL_MILLIONS) return `${millions(bas)} à ${millions(haut)}` + ESPACE + 'M€';
+  return `${milliards(bas)} à ${milliards(haut)}` + ESPACE + 'Md€';
 }
 
 // Fourchette de parts : « 40 à 70 % ».
@@ -48,11 +69,12 @@ export function fmtEuros(v) {
   return arrondi.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ESPACE + '€';
 }
 
-// Variation signée : « +12 Md€ », « −0,4 Md€ » ; « +5,3 % ».
+// Variation signée : « +12 Md€ », « −0,4 Md€ » → « −400 M€ » ; « +5,3 % ».
 export function fmtEcart(v) {
   const s = v > 0 ? '+' : v < 0 ? '−' : '';
   const a = Math.abs(v);
-  return s + (a >= 10 ? Math.round(a) : a.toFixed(1)).toString().replace('.', ',') + ESPACE + 'Md€';
+  if (a < SEUIL_MILLIONS) { const m = millions(a); return (m === '< 1' ? '' : s) + m + ESPACE + 'M€'; }
+  return s + milliards(a) + ESPACE + 'Md€';
 }
 export function pctEcart(r) {
   const s = r > 0 ? '+' : r < 0 ? '−' : '';

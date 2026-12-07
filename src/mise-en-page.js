@@ -17,15 +17,19 @@ export function computeGraph(graphe, dims, yOver, familles) {
   const padL = dims.padL != null ? dims.padL : 120;
   const padR = dims.padR != null ? dims.padR : 240;
   const GGAP = dims.groupGap != null ? dims.groupGap : 16;
-  // Colonne des modes de rémunération (0,5, vue isolée d'un offreur) : elle
-  // prend une place entière entre les financeurs et les offreurs ; sans elle,
-  // les quatre colonnes gardent leur position d'origine.
+  // Colonne des modes de rémunération (0,5, vue isolée d'un offreur) : par
+  // défaut, elle prend une place entière entre les financeurs et les offreurs ;
+  // sans elle, les quatre colonnes gardent leur position d'origine.
+  // dims.positions (version 0.23.0) fixe la place de chaque colonne, en
+  // fraction de la largeur utile, qu'elle soit affichée ou non : les colonnes
+  // ne bougent plus d'une vue à l'autre.
   const avecModes = Object.values(nodes).some(n => n.col === 0.5);
   const maxCol = avecModes ? 4 : 3;
   const rangCol = c => (avecModes ? (c < 0.5 ? c : c === 0.5 ? 1 : c + 1) : c);
 
   const usableW = w - padL - padR - nodeW;
-  const colX = c => padL + (usableW * rangCol(c)) / maxCol;
+  const positions = dims.positions || null;
+  const colX = positions ? (c => padL + usableW * (positions[c] != null ? positions[c] : c / 3)) : (c => padL + (usableW * rangCol(c)) / maxCol);
   const COLS = avecModes ? [0, 0.5, 1, 2, 3] : [0, 1, 2, 3];
 
   // ----- regrouper par colonne, ordonner -----
@@ -88,11 +92,27 @@ export function computeGraph(graphe, dims, yOver, familles) {
   // ----- extrémités des liens -----
   const outBy = {}, inBy = {};
   links.forEach(l => { (outBy[l.a] = outBy[l.a] || []).push(l); (inBy[l.b] = inBy[l.b] || []).push(l); });
-  Object.values(outBy).forEach(arr => arr.sort((p, q) => nodes[p.b].y - nodes[q.b].y));
-  Object.values(inBy).forEach(arr => arr.sort((p, q) => nodes[p.a].y - nodes[q.a].y));
-  for (const id in outBy) { let o = 0; const n = nodes[id]; outBy[id].forEach(l => { l.sx = n.x + n.w; l.sy = n.y + o + (l.value * ky) / 2; o += l.value * ky; }); }
-  for (const id in inBy) { let o = 0; const n = nodes[id]; inBy[id].forEach(l => { l.tx = n.x; l.ty = n.y + o + (l.value * ky) / 2; o += l.value * ky; }); }
+  const extremites = () => {
+    Object.values(outBy).forEach(arr => arr.sort((p, q) => nodes[p.b].y - nodes[q.b].y));
+    Object.values(inBy).forEach(arr => arr.sort((p, q) => nodes[p.a].y - nodes[q.a].y));
+    for (const id in outBy) { let o = 0; const n = nodes[id]; outBy[id].forEach(l => { l.sx = n.x + n.w; l.sy = n.y + o + (l.value * ky) / 2; o += l.value * ky; }); }
+    for (const id in inBy) { let o = 0; const n = nodes[id]; inBy[id].forEach(l => { l.tx = n.x; l.ty = n.y + o + (l.value * ky) / 2; o += l.value * ky; }); }
+  };
+  extremites();
   links.forEach(l => { l.width = Math.max(1, l.value * ky); });
+
+  // ----- intermédiaires hors des flux directs (dims.intermediairesHorsFlux) -----
+  // Un nœud de la colonne 2 centré dans sa colonne recouvre souvent les flux
+  // qui vont directement des offreurs aux destinations. Chaque intermédiaire
+  // est placé à la hauteur où il en recouvre le moins, au plus près du centre
+  // de ses propres flux ; deux passes, les extrémités des liens dépendant des
+  // positions.
+  if (dims.intermediairesHorsFlux && byCol[2] && byCol[2].length) {
+    for (let passe = 0; passe < 2; passe++) {
+      placerIntermediaires(byCol[2].filter(n => yOver[n.id] == null), links, nodes, padY, availH, gap);
+      extremites();
+    }
+  }
 
   // ----- accolades des familles de destinations (colonne 3) -----
   const seen = {};
@@ -106,6 +126,69 @@ export function computeGraph(graphe, dims, yOver, familles) {
   // colonne suivante (limite des libellés)
   const suivante = c => COLS.find(x => x > c);
   return { nodes, links, groups, ky, total: graphe.total, year: graphe.year, colX, maxCol, colonnes: COLS, suivante, avecModes, filtre: !!graphe.filtre, totalPerimetre: graphe.totalPerimetre != null ? graphe.totalPerimetre : graphe.total };
+}
+
+// Ordonnée et demi-épaisseur verticale, à l'abscisse x, de la bande d'un lien
+// (courbe de Bézier de linkPath), ou null si x est hors du lien.
+export function bandeA(l, x) {
+  if (!(x > l.sx && x < l.tx)) return null;
+  const mx = (l.sx + l.tx) / 2;
+  const bx = t => (1 - t) ** 3 * l.sx + 3 * (1 - t) ** 2 * t * mx + 3 * (1 - t) * t * t * mx + t ** 3 * l.tx;
+  let a = 0, b = 1;
+  for (let i = 0; i < 30; i++) { const m = (a + b) / 2; if (bx(m) < x) a = m; else b = m; }
+  const t = (a + b) / 2;
+  const y = (1 - t) ** 3 * l.sy + 3 * (1 - t) ** 2 * t * l.sy + 3 * (1 - t) * t * t * l.ty + t ** 3 * l.ty;
+  const dx = 3 * (1 - t) ** 2 * (mx - l.sx) + 3 * t * t * (l.tx - mx);
+  const dy = 6 * (1 - t) * t * (l.ty - l.sy);
+  const pente = dx > 1e-9 ? dy / dx : 0;
+  return { y, demi: (l.width / 2) * Math.sqrt(1 + pente * pente) };
+}
+
+// Place les intermédiaires (colonne 2) : pour chacun, la hauteur qui recouvre
+// le moins les flux qui traversent sa colonne sans s'y arrêter, puis la plus
+// proche du centre de ses propres flux ; sans chevaucher un intermédiaire
+// déjà placé.
+function placerIntermediaires(items, links, nodes, padY, availH, gap) {
+  if (!items.length) return;
+  const x0 = items[0].x, x1 = items[0].x + items[0].w;
+  const abscisses = [x0 - 4, (x0 + x1) / 2, x1 + 4];
+  const traversants = links.filter(l => nodes[l.a].col < 2 && nodes[l.b].col > 2);
+  // lignes du dessin couvertes par ces flux, au pixel
+  const haut = Math.floor(padY), bas = Math.ceil(padY + availH);
+  const couvert = new Uint8Array(bas - haut + 1);
+  traversants.forEach(l => abscisses.forEach(x => {
+    const b = bandeA(l, x);
+    if (!b) return;
+    const y0 = Math.max(haut, Math.floor(b.y - b.demi)), y1 = Math.min(bas, Math.ceil(b.y + b.demi));
+    for (let y = y0; y <= y1; y++) couvert[y - haut] = 1;
+  }));
+  const cumul = new Float64Array(couvert.length + 1);
+  for (let i = 0; i < couvert.length; i++) cumul[i + 1] = cumul[i] + couvert[i];
+  const recouvrement = (y, h) => {
+    const a = Math.max(0, Math.round(y) - haut), b = Math.min(couvert.length, Math.round(y + h) - haut);
+    return b > a ? cumul[b] - cumul[a] : 0;
+  };
+  const centre = n => {
+    let s = 0, v = 0;
+    links.forEach(l => {
+      if (l.b === n.id && l.ty != null) { s += l.sy * l.value; v += l.value; }
+      if (l.a === n.id && l.sy != null) { s += l.ty * l.value; v += l.value; }
+    });
+    return v > 0 ? s / v : n.y + n.h / 2;
+  };
+  const places = [];
+  items.slice().sort((a, b) => b.value - a.value).forEach(n => {
+    const c = centre(n), yMin = padY, yMax = Math.max(padY, padY + availH - n.h);
+    let meilleur = null, cout = Infinity;
+    for (let y = yMin; y <= yMax + 1e-9; y += 1) {
+      if (places.some(p => y < p.y1 + gap && y + n.h > p.y0 - gap)) continue;
+      const k = recouvrement(y, n.h) + 0.08 * Math.abs(y + n.h / 2 - c);
+      if (k < cout) { cout = k; meilleur = y; }
+    }
+    if (meilleur == null) return;
+    n.y = meilleur;
+    places.push({ y0: n.y, y1: n.y + n.h });
+  });
 }
 
 export function linkPath(l) {

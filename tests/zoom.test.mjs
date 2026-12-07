@@ -1,4 +1,4 @@
-// Navigation par zoom (versions 0.21.0 et 0.22.0) : sélection, zoom et ses
+// Navigation par zoom (versions 0.21.0 à 0.23.0) : sélection, zoom et ses
 // composantes, remontée, colonnes optionnelles (modes, intermédiaires), bloc
 // des filtres, croix de la fiche, adresse (src/navigation.js, src/etat.js) ;
 // transition et panneau dans un vrai navigateur (Playwright + Chromium, si
@@ -11,7 +11,7 @@ import { lireEtat, ecrireEtat, etatParDefaut, detaillable } from '../src/etat.js
 import {
   aDesComposantes, modesProposes, etatModes, etatSelection, etatZoom, etatRemonter, etatNiveauSuperieur, etatOuverture,
   zoomUtile, blocSelectionne, idFiche, cheminDe, VUE_ENSEMBLE, cibleModes, modesAffiches, intermediairesAffiches, etatIntermediaires,
-  blocsDesFiltres, blocDesFiltres, etatFermeture,
+  blocsDesFiltres, blocDesFiltres, etatFermeture, cibleIntermediaires, etatIntermediairesDe,
 } from '../src/navigation.js';
 import { grapheDeLaVue, intermediairesPossibles } from '../src/vue.js';
 import { SAUT, demarrer, ouvrir, dessinAJour } from './navigateur.mjs';
@@ -84,6 +84,26 @@ test('en-tête « Intermédiaires » : masqués par défaut, proposés dans un z
   // quitter le zoom les masque
   assert.equal(VUE_ENSEMBLE.intermediaires, false);
   assert.equal(etatZoom(M, D, 'chu_chr').intermediaires, false);
+});
+
+test('en-tête « Intermédiaires » (0.23.0) : même logique que les modes, actif sur le bloc zoomé ou sélectionné dont les flux passent par eux', () => {
+  assert.equal(cibleIntermediaires(M, D), null, 'vue d’ensemble : grisé');
+  // hors zoom : le bloc sélectionné, s'il est concerné
+  assert.equal(cibleIntermediaires(M, avec({ entite: 'agg_pharma' })), 'agg_pharma');
+  assert.equal(cibleIntermediaires(M, avec({ entite: 'secu' })), 'secu', 'un financeur : son zoom passe par les pharmacies');
+  assert.equal(cibleIntermediaires(M, avec({ entite: 'mg' })), null, 'médecins : sans intermédiaire');
+  assert.equal(cibleIntermediaires(M, avec({ entite: 'grossistes' })), null, 'un intermédiaire : déjà affiché');
+  assert.equal(cibleIntermediaires(M, avec({ entite: 'agg_pharma', perimetre: 'dcsi' })), null, 'CSBM seulement');
+  // dans un zoom : le bloc zoomé d'abord, sinon la sélection intérieure
+  assert.equal(cibleIntermediaires(M, avec({ entite: 'agg_es_pub', isoler: true, detailler: true, selection: 'secu' })), 'agg_es_pub');
+  assert.equal(cibleIntermediaires(M, avec({ entite: 'mg', isoler: true, detailler: true, selection: 'secu' })), 'secu', 'zoom non concerné : la sélection');
+  assert.equal(cibleIntermediaires(M, avec({ entite: 'mg', isoler: true, detailler: true, selection: 'secu' }), { nodes: {} }), null, 'sélection absente du dessin (organisme)');
+  // bloc sélectionné : zoom sur lui avec ses intermédiaires ; bloc zoomé : bascule sur place
+  assert.deepEqual(etatIntermediairesDe(M, avec({ entite: 'agg_pharma' }), 'agg_pharma'), { entite: 'agg_pharma', isoler: true, selection: null, detailler: false, modes: false, intermediaires: true });
+  const z = avec({ entite: 'agg_pharma', isoler: true, modes: true });
+  assert.deepEqual(etatIntermediairesDe(M, z, 'agg_pharma'), { intermediaires: true }, 'sur place : les modes restent');
+  assert.deepEqual(etatIntermediairesDe(M, { ...z, intermediaires: true }, 'agg_pharma'), { intermediaires: false });
+  assert.equal(etatIntermediairesDe(M, avec({ entite: 'mg', isoler: true, selection: 'secu' }), 'secu').entite, 'secu');
 });
 
 test('filtres : le bloc filtré est sélectionné ; la croix de la fiche quitte la sélection ou retire le filtre', () => {
@@ -191,7 +211,7 @@ test('adresse : sélection et zoom ont chacun la leur ; anciens liens valides ; 
   assert.equal(allerRetour('entite=mode.mg.structures'), 'entite=mode.mg.structures&isoler=1&modes=1');
 });
 
-test('navigateur : transition de zoom (décorative, brève, supprimée en mouvement réduit), panneau à 1280 × 720', { skip: SAUT, timeout: 120000 }, async t => {
+test('navigateur : transition de zoom (décorative, brève, supprimée en mouvement réduit), fondu enchaîné sans changement de niveau, panneau à 1280 × 720', { skip: SAUT, timeout: 120000 }, async t => {
   const env = await demarrer(t);
   if (!env) return;
   try {
@@ -215,6 +235,18 @@ test('navigateur : transition de zoom (décorative, brève, supprimée en mouvem
         assert.equal(calques.length > 0, attendue, JSON.stringify(calques));
         if (attendue) {
           assert.deepEqual(calques.map(c => [c.pe, c.masque, c.noeuds, c.textes]), [['none', 'true', 0, 0]], 'calque décoratif, sans nœud ni texte');
+          await page.waitForFunction(() => !document.querySelector('.hf-transition'), null, { timeout: 2000 });
+        }
+        // en-tête « Intermédiaires » du bloc zoomé : même niveau de zoom, fondu
+        // enchaîné (le dessin précédent s'efface sur place, textes compris)
+        await page.evaluate(() => { window.__calques = []; });
+        await page.locator('[data-entete="intermediaires"]').click();
+        await page.waitForSelector('[data-noeud="centrales"]');
+        const fondus = await page.evaluate(() => window.__calques);
+        assert.equal(fondus.length > 0, attendue, JSON.stringify(fondus));
+        if (attendue) {
+          assert.equal(fondus.length, 1);
+          assert.ok(fondus[0].textes > 0 && fondus[0].noeuds === 0 && fondus[0].pe === 'none', JSON.stringify(fondus));
           await page.waitForFunction(() => !document.querySelector('.hf-transition'), null, { timeout: 2000 });
         }
         assert.equal(await page.locator('.hf-diagramme svg').count(), 1);

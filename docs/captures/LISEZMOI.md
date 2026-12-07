@@ -91,9 +91,9 @@ Dossier `demo/`, produit par `node outils/captures-demo.mjs`. Ordinateur 1280 ×
 | `halo-mouvement-reduit` | Mouvement réduit : halo fixe, sans animation. |
 | `telephone-halo`, `telephone-explorer` | Téléphone : page ramenée sur la commande, carte en bas ; fenêtre d'« Explorer » au-dessus de la carte. |
 
-## Navigation par zoom (versions 0.21.0 et 0.22.0)
+## Navigation par zoom (versions 0.21.0 à 0.23.0)
 
-Dossier `zoom/`, produit par `node outils/captures-zoom.mjs` (échelle 2, mouvement réduit ; refaites en version 0.22.0). Ordinateur 1440 × 900 (démo : 1280 × 720) ; téléphone 390 × 844.
+Dossier `zoom/`, produit par `node outils/captures-zoom.mjs` (échelle 2, mouvement réduit ; refaites en version 0.23.0). Ordinateur 1440 × 900 (démo : 1280 × 720) ; téléphone 390 × 844.
 
 | Fichier | Vue |
 |---|---|
@@ -108,3 +108,7 @@ Dossier `zoom/`, produit par `node outils/captures-zoom.mjs` (échelle 2, mouvem
 | `9-intermediaires-pharmacies`, `10-intermediaires-hopitaux` | Intermédiaires affichés : grossistes-répartiteurs des pharmacies, achats de biens médicaux des hôpitaux publics (`intermediaires=1`). |
 | `11-filtre-fiche` | Filtre « Organismes complémentaires » : le bloc filtré est sélectionné, sa fiche s'affiche (`?financeur=amc`). |
 | `12-fiche-tableaux-empiles` | Fiche de la Sécurité sociale : lignes du tableau des organismes empilées, sans défilement horizontal (`?entite=secu`). |
+| `13-colonnes-fixes` | Vue d'ensemble (version 0.23.0) : cinq colonnes à égale distance, modes et intermédiaires non affichés sous leur en-tête grisé. |
+| `14-entetes-selection` | Pharmacies sélectionnées hors zoom : les deux en-têtes actifs, infobulle « Zoomer sur « Pharmacies / médicaments » avec ses intermédiaires » (`?entite=agg_pharma`). |
+| `15-intermediaires-financeur` | Zoom sur la Sécurité sociale avec ses intermédiaires, placés hors des flux directs des offreurs aux destinations. |
+| `16-montants-millions` | Filtre « Sages-femmes » : montants inférieurs à 1 Md€ en millions d'euros (`?profession=sages_femmes`). |
