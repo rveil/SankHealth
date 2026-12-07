@@ -2,7 +2,7 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
-## 0.16.0 — 7 décembre 2026
+## 0.17.0 — 7 décembre 2026
 
 Démo enrichie et animée, et vidéo de présentation, à la demande de l'auteur (« montrer plus de fonctionnalités, animer les boutons à cliquer à chaque étape, faire un zoom sur « Explorer », voire une vidéo de présentation, accessible à côté du bouton « Démo » »).
 
@@ -13,6 +13,8 @@ Démo enrichie et animée, et vidéo de présentation, à la demande de l'auteur
 - **Technique** : étape de la démo qui peut ouvrir une fenêtre (`etat.panneau`) ; serveur local avec lecture par morceaux (vidéo) ; `data/video.json` ; `outils/captures-demo.mjs`.
 - **Tests** : commande désignée connue et nommée pour chaque étape ; halo autour de la commande, atteignable, dans la hauteur de l'écran, à l'ordinateur et au téléphone ; mouvement réduit ; saisie progressive et rubrique « Questions » ; fenêtres flottantes ; axe-core de chaque étape dans les deux styles et de la fenêtre de la vidéo ; fichiers de la vidéo (poids, en-tête, sous-titres fidèles aux textes sans leurs chiffres).
 - **À valider par l'auteur** : les textes des cinq nouvelles étapes et les formulations « À essayer » de chaque étape ; le choix des CHU et CHR pour montrer le niveau 2 ; le rythme et la durée de la vidéo.
+
+## 0.16.0 — 7 décembre 2026
 
 Modes de rémunération des hôpitaux publics et des ESPIC, à la suite de la validation de la version 0.15.0 par l'auteur et de son arbitrage sur la méthode (secteur ex-DG par différence).
 
