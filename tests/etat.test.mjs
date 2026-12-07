@@ -74,23 +74,22 @@ test('niveaux de détail : detailler, membres, anciens liens, valeurs invalides'
   assert.deepEqual(lire('entite=clcc'), { ...DEF, entite: 'clcc', isoler: true });
   assert.deepEqual(lire('entite=ch_moins_20&panneau=fiche'), { ...DEF, entite: 'ch_moins_20', isoler: true, panneau: 'fiche' });
   assert.equal(lire('entite=clcc&perimetre=ondam').entite, 'espic', 'en ONDAM, un membre renvoie à son offreur');
-  // anciens identifiants : l'offreur qui les absorbe
-  assert.deepEqual(lire('entite=aphp'), { ...DEF, entite: 'chu_chr' });
-  assert.deepEqual(lire('entite=aphp&isoler=1&panneau=fiche'), { ...DEF, entite: 'chu_chr', isoler: true, panneau: 'fiche' });
+  // anciens identifiants : le membre de niveau 2 qui reprend l'organisme (l'AP-HP depuis la version 0.10.0), sinon l'offreur qui les absorbe
+  assert.deepEqual(lire('entite=aphp'), { ...DEF, entite: 'chu_aphp', isoler: true });
+  assert.deepEqual(lire('entite=aphp&isoler=1&panneau=fiche'), { ...DEF, entite: 'chu_aphp', isoler: true, panneau: 'fiche' });
   assert.deepEqual(lire('entite=autres_pub&isoler=1'), { ...DEF, entite: 'ch', isoler: true });
   // identifiant inconnu : vue par défaut
   assert.deepEqual(lire('entite=inconnu&isoler=1&detailler=1'), DEF);
   assert.deepEqual(lire('entite=autres.inconnu&isoler=1'), DEF);
 });
 
-test('ancien identifiant repris par un membre de niveau 2 : il ouvre ce membre', async () => {
+test('ancien identifiant sans membre de niveau 2 : il renvoie à l’offreur qui l’absorbe', async () => {
   const { donnees } = await chargerTout();
   const d = structuredClone(donnees);
-  // membre et part fictifs (mécanisme seulement)
-  d.consommation.detail_offreurs.find(x => x.offreur === 'chu_chr').membres.push({ id: 'chu_aphp', libelle: 'AP-HP', organisme: 'aphp' });
-  d.organismes.organismes.find(x => x.id === 'aphp').parts = [{ valeur: 0.25, unite: 'part', annee: 2022, statut: 'officiel', source: 'atih_cf_2022', reference: 'fictif', date_controle: null }];
+  // l'AP-HP n'est plus un membre du groupe « CHU et CHR » (jeu fictif, mécanisme seulement)
+  d.consommation.detail_offreurs.find(x => x.offreur === 'chu_chr').membres = [];
   const M = creerModele(d);
   const D = etatParDefaut(M);
-  assert.deepEqual(lireEtat('entite=aphp', M), { ...D, entite: 'chu_aphp', isoler: true });
-  assert.deepEqual(lireEtat('entite=chu_chr&isoler=1&detailler=1', M), { ...D, entite: 'chu_chr', isoler: true, detailler: true });
+  assert.deepEqual(lireEtat('entite=aphp', M), { ...D, entite: 'chu_chr' });
+  assert.deepEqual(lireEtat('entite=chu_chr&isoler=1&detailler=1', M), { ...D, entite: 'chu_chr', isoler: true });
 });

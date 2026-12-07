@@ -74,6 +74,7 @@ function LigneOrganisme({ l, ouvrir }) {
       <button type="button" class="hf-lien-organisme" onClick=${() => ouvrir(l.id)}>${l.court}</button>
       <span class="champ-court">${l.champCourt}</span>
       ${l.recouvre ? html`<span class="champ-court">Recouvre des lignes déjà comptées : non ajouté à la somme.</span>` : null}
+      ${l.detailDe ? html`<span class="champ-court">Détaille une ligne déjà comptée (« ${l.detailDe} ») : non ajouté à la somme.</span>` : null}
       ${l.absence ? html`<span class="champ-court absence">${l.absence[0].toUpperCase() + l.absence.slice(1)}.</span>` : null}
       ${l.ecartChamp ? html`<span class="champ-court">Écart de champ : ${md(l.ecartChamp.total_source)} contre ${md(l.ecartChamp.montant_noeud)} pour le nœud (${fmtEcart(l.ecartChamp.ecart)}).</span>` : null}
       ${l.note ? html`<details class="champ-court"><summary>Ce que contient ce montant</summary>${l.note}</details>` : null}
@@ -136,6 +137,7 @@ export function BlocOrganisme({ o, app }) {
     <p class="texte">${o.noeuds.length > 1 ? 'Se rattache aux nœuds' : 'Se rattache au nœud'} ${o.noeuds.map((n, i) => html`${i ? ', ' : ''}<button type="button" class="hf-lien-organisme" onClick=${() => app.ouvrirEntite(n.entite, { perimetre: 'csbm' })}>« ${n.libelle} »</button>`)}${o.detail ? ` (${LIBELLES_DETAIL[o.detail] || o.detail})` : ''}. La lecture par organisme passe par les fiches : l’organisme n’est pas un nœud du diagramme.</p>
     ${o.sansPart && !o.absence ? html`<p class="hf-perspective-note">Aucune part n’est calculée pour cet organisme : son montant reste dans son champ d’origine et ne se rapporte pas au nœud (il recouvre le champ de plusieurs lignes ou le dépasse).</p>` : null}
     ${o.absence ? html`<p class="ecart"><strong>${o.absence[0].toUpperCase() + o.absence.slice(1)}.</strong> Aucun montant n’est inventé : ce que les sources lues ne donnent pas reste sans chiffre.</p>` : null}
+    ${!o.absence && !o.mesures.length && !annees.some(a => a.montantChamp) && annees.some(a => a.part) ? html`<p class="hf-perspective-note">La source ne publie que le poids de l’organisme dans le champ nommé ci-dessus : aucun montant en milliards d’euros n’est donné par elle, et aucun n’est inventé.</p>` : null}
     ${annees.some(a => a.montantChamp || a.part) ? html`<div class="rubrique">Par année</div>
     <table class="hf-organismes-table hf-organisme-annees">
       <caption class="hf-invisible">Montants et parts par année</caption>

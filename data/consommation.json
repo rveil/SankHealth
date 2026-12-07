@@ -548,12 +548,20 @@
   "detail_offreurs": [
     {
       "offreur": "chu_chr",
-      "libelle": "par établissement",
+      "libelle": "AP-HP et autres CHR (DREES)",
       "regle": "parts",
-      "denominateur": ["chu"],
-      "membres": [],
-      "attendus": ["AP-HP", "AP-HM", "Hospices civils de Lyon", "autres CHU et CHR"],
-      "lacune": "etablissements_aphp"
+      "denominateur": ["aphp", "autres_chr"],
+      "membres": [
+        {"id": "chu_aphp", "libelle": "AP-HP", "court": "AP-HP", "organisme": "aphp"},
+        {
+          "id": "chu_autres",
+          "libelle": "Autres CHU et CHR (31 CHR hors AP-HP)",
+          "court": "Autres CHU et CHR",
+          "organisme": "autres_chr"
+        }
+      ],
+      "attendus": ["Hospices civils de Lyon", "AP-HM", "autres CHU isolés"],
+      "lacune": "etablissements_chu_hors_aphp"
     },
     {
       "offreur": "ch",
@@ -617,67 +625,94 @@
     },
     {
       "offreur": "mg",
-      "libelle": "selon le mode d’exercice",
+      "libelle": "selon le mode d’exercice (DREES)",
       "regle": "parts",
-      "membres": [],
-      "attendus": ["médecins généralistes à exercice particulier (MEP)", "médecins généralistes hors MEP"],
-      "lacune": "mg_mep"
+      "meme_champ": true,
+      "membres": [
+        {
+          "id": "mg_hors_mep",
+          "libelle": "Médecins généralistes hors médecins à expertise particulière (MEP)",
+          "court": "MG hors MEP",
+          "organisme": "mg_hors_mep"
+        },
+        {
+          "id": "mg_mep",
+          "libelle": "Médecins généralistes à expertise particulière (MEP, exclusifs ou non)",
+          "court": "MG à expertise particulière (MEP)",
+          "organisme": "mg_mep"
+        }
+      ],
+      "lacune": "mg_mep_avant_2024"
     },
     {
       "offreur": "ms",
-      "libelle": "par activité (DREES)",
-      "regle": "postes",
+      "libelle": "par spécialité (DREES)",
+      "regle": "parts",
+      "meme_champ": true,
       "membres": [
         {
-          "id": "ms_hors_imagerie",
-          "libelle": "Soins de médecins spécialistes (hors imagerie)",
-          "court": "Spécialistes hors imagerie",
-          "drees": {
-            "postes": ["p21120_p21412"]
-          },
-          "financement": {
-            "par_annee": {
-              "2021": {"amo": 6.547208, "etat": 0.027755, "amc": 1.939961, "menages": 1.010781},
-              "2022": {"amo": 6.913611, "etat": 0.02988, "amc": 1.952693, "menages": 1.116146},
-              "2023": {"amo": 7.270195, "etat": 0.03209, "amc": 2.061967, "menages": 1.259659},
-              "2024": {"amo": 7.638014, "etat": 0.034226, "amc": 2.303998, "menages": 1.278955},
-              "2025": {"amo": 7.95096, "etat": 0.034633, "amc": 2.348515, "menages": 1.449929}
-            },
-            "unite": "Md€",
-            "annee": null,
-            "statut": "officiel",
-            "source": "drees_cns",
-            "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p21120_p21412 « Soins de médecins spécialistes en centre de santé et libéral » ; financeurs f110, f120, f200, f300 ; années 2021 à 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
-            "date_controle": "2026-12-06"
-          }
+          "id": "spec_ophtalmologie",
+          "libelle": "Ophtalmologie",
+          "court": "Ophtalmologie",
+          "organisme": "spec_ophtalmologie"
+        },
+        {
+          "id": "spec_cardiologie",
+          "libelle": "Pathologie cardio-vasculaire et médecine vasculaire",
+          "court": "Cardiologie et médecine vasculaire",
+          "organisme": "spec_cardiologie"
+        },
+        {
+          "id": "spec_radiotherapie",
+          "libelle": "Oncologie radiothérapeute et radiothérapie",
+          "court": "Radiothérapie",
+          "organisme": "spec_radiotherapie"
+        },
+        {
+          "id": "spec_gynecologie",
+          "libelle": "Gynécologie obstétrique et médicale",
+          "court": "Gynécologie",
+          "organisme": "spec_gynecologie"
+        },
+        {
+          "id": "spec_psychiatrie",
+          "libelle": "Psychiatrie et neuropsychiatrie",
+          "court": "Psychiatrie",
+          "organisme": "spec_psychiatrie"
+        },
+        {"id": "spec_orl", "libelle": "Oto-rhino-laryngologie", "court": "ORL", "organisme": "spec_orl"},
+        {
+          "id": "spec_pediatrie",
+          "libelle": "Pédiatrie et psychiatrie de l’enfant et de l’adolescent",
+          "court": "Pédiatrie",
+          "organisme": "spec_pediatrie"
+        },
+        {
+          "id": "spec_dermatologie",
+          "libelle": "Dermato-vénérologie",
+          "court": "Dermatologie",
+          "organisme": "spec_dermatologie"
+        },
+        {
+          "id": "spec_orthopedie",
+          "libelle": "Chirurgie orthopédique et traumatologie",
+          "court": "Chirurgie orthopédique",
+          "organisme": "spec_orthopedie"
+        },
+        {
+          "id": "spec_anesthesie",
+          "libelle": "Anesthésie, réanimation chirurgicale et réanimation médicale",
+          "court": "Anesthésie-réanimation",
+          "organisme": "spec_anesthesie"
         },
         {
           "id": "imagerie",
           "libelle": "Imagerie médicale (actes et forfaits techniques)",
           "court": "Imagerie médicale",
-          "drees": {
-            "postes": ["p22200"]
-          },
-          "financement": {
-            "par_annee": {
-              "2021": {"amo": 3.749126, "etat": 0.01908, "amc": 0.610373, "menages": 0.263284},
-              "2022": {"amo": 3.90721, "etat": 0.019476, "amc": 0.620382, "menages": 0.302562},
-              "2023": {"amo": 4.133737, "etat": 0.021153, "amc": 0.66739, "menages": 0.349861},
-              "2024": {"amo": 4.369896, "etat": 0.023184, "amc": 0.766691, "menages": 0.368402},
-              "2025": {"amo": 4.500532, "etat": 0.023572, "amc": 0.806604, "menages": 0.430418}
-            },
-            "unite": "Md€",
-            "annee": null,
-            "statut": "calcule",
-            "source": "drees_cns",
-            "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p22200 « Imagerie médicale » ; financeurs f110, f120, f200, f300 ; années 2021 à 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
-            "date_controle": "2026-12-06",
-            "methode": "Pour le poste p22200, la DREES ne publie que le total « organismes complémentaires et ménages » : la part de chacun est obtenue par différence entre le poste p22000 et les postes p22100 et p22300."
-          }
+          "organisme": "imagerie"
         }
       ],
-      "attendus": ["spécialités médicales (cardiologie, ophtalmologie, psychiatrie…)"],
-      "lacune": "ms_specialites"
+      "lacune": "ms_specialites_2021_2024"
     },
     {
       "offreur": "autres_ps",

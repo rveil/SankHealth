@@ -2,7 +2,7 @@
 // conservées à chaque niveau, « Autres » égal au reste, plafond de nœuds,
 // hiérarchie (fil d'Ariane), vues isolées et détaillées.
 //
-// Les jeux modifiés ci-dessous (part de l'AP-HP, quatorze sous-postes) sont
+// Les jeux modifiés ci-dessous (part fictive de l'AP-HP, quatorze sous-postes) sont
 // fictifs : ils servent à exercer le mécanisme, pas à décrire la réalité.
 
 import test from 'node:test';
@@ -75,14 +75,14 @@ test('niveau 1 : catégories homogènes, AP-HP et autres établissements publics
 });
 
 test('niveau 2 : sommes conservées, toutes années, CSBM et DCSi, financeurs détaillés ou non', () => {
-  assert.deepEqual(PARENTS.sort(), ['autres_ps', 'ch', 'espic', 'ms', 'transports']);
+  assert.deepEqual(PARENTS.sort(), ['autres_ps', 'ch', 'chu_chr', 'espic', 'mg', 'ms', 'transports']);
   for (const annee of ANNEES) for (const parent of PARENTS) for (const perimetre of ['csbm', 'dcsi']) for (const detailFin of [false, true]) {
     if (perimetre === 'dcsi' && detailFin) continue;
     verifierDetail(modele, annee, parent, { perimetre, detailFin });
   }
 });
 
-test('niveau 2 : membres par parts (ATIH) et par sous-postes (DREES), statuts', () => {
+test('niveau 2 : membres par parts (ATIH, DREES) et par sous-postes (DREES), statuts', () => {
   const d = N.membresAnnee('ch', 2022);
   assert.equal(d.membres.length, 4);
   assert.ok(Math.abs(somme(d.membres.map(m => m.k)) - 1) < 1e-9, 'les quatre tranches couvrent les centres hospitaliers');
@@ -90,18 +90,41 @@ test('niveau 2 : membres par parts (ATIH) et par sous-postes (DREES), statuts', 
   // part tirée d'un autre champ que la CSBM : estimée
   for (const m of d.membres) assert.equal(m.prov.statut, 'estime', m.id);
   // sous-postes DREES : publiés (officiel) ou sommés (calculé), sauf partage AMC / ménages estimé
-  const ms = N.membresAnnee('ms', 2023);
-  assert.deepEqual(ms.membres.map(m => m.prov.statut), ['officiel', 'calcule']);
   for (const m of N.membresAnnee('transports', 2023).membres) assert.equal(m.prov.statut, 'estime', m.id);
+  // AP-HP et autres CHR : poids dans les recettes des hôpitaux publics (DREES), autre champ que la CSBM : estimé
+  const chr = N.membresAnnee('chu_chr', 2024);
+  assert.deepEqual(chr.membres.map(m => m.id), ['chu_aphp', 'chu_autres']);
+  assert.ok(Math.abs(somme(chr.membres.map(m => m.k)) - 1) < 1e-9, 'AP-HP et autres CHR couvrent les CHU et CHR');
+  assert.equal(chr.autres, null);
+  assert.ok(Math.abs(chr.membres[0].k - 0.092 / (0.092 + 0.298)) < 1e-9, 'part de l’AP-HP dans les CHU et CHR : 9,2 / (9,2 + 29,8)');
+  for (const m of chr.membres) assert.equal(m.prov.statut, 'estime', m.id);
+  // 2025 : poids de 2024 reporté, signalé
+  const chr25 = N.membresAnnee('chu_chr', 2025);
+  assert.ok(chr25.membres.every(m => m.part.reportee && m.part.annee === 2024), 'poids 2024 reporté en 2025');
+  // médecins spécialistes : montant observé dans le champ de l'offreur (calculé), détail par spécialité en 2025 seulement
+  const ms25 = N.membresAnnee('ms', 2025);
+  assert.equal(ms25.membres.length, 11);
+  assert.ok(ms25.autres && ms25.autres.k > 0 && ms25.autres.k < 0.2, 'autres spécialités : reste de l’offreur');
+  for (const m of ms25.membres) assert.equal(m.prov.statut, 'calcule', m.id);
+  const oph = ms25.membres.find(m => m.id === 'spec_ophtalmologie');
+  assert.ok(Math.abs(oph.valeur - 2.307) < 2e-5, 'ophtalmologie 2025 : 2 307 M€ (fiche 12, tableau 2)');
+  assert.deepEqual(N.membresAnnee('ms', 2023).membres.map(m => m.id), ['imagerie'], 'avant 2025 : imagerie seule, le reste dans « Autres »');
+  assert.equal(N.membresAnnee('ms', 2023).absents.length, 10);
+  // médecins généralistes : MEP en 2024 et 2025 seulement
+  const mg25 = N.membresAnnee('mg', 2025);
+  assert.deepEqual(mg25.membres.map(m => m.id), ['mg_hors_mep', 'mg_mep']);
+  assert.ok(Math.abs(somme(mg25.membres.map(m => m.k)) - 1) < 1e-9);
+  assert.ok(Math.abs(mg25.membres[1].valeur - 0.659) < 2e-5, 'MEP 2025 : 659 M€ (fiche 11, tableau 4)');
+  const mg23 = N.membresAnnee('mg', 2023);
+  assert.equal(mg23.membres.length, 0);
+  assert.equal(mg23.autres.k, 1, 'avant 2024 : tout l’offreur reste dans « Autres »');
   // pas de niveau 2 en ONDAM, ni pour un offreur sans membres
   assert.equal(N.detailDe('ch', 'ondam'), null);
   assert.equal(N.detailDe('mk'), null);
   assert.equal(N.membresAnnee('mk', 2023), null);
-  // groupes prévus sans données : mécanisme en place, aucun membre inventé
-  for (const id of ['chu_chr', 'cliniques', 'mg']) {
-    assert.ok(N.groupe(id), id);
-    assert.equal(N.aMembres(id), false, id);
-  }
+  // groupe prévu sans données : mécanisme en place, aucun membre inventé
+  assert.ok(N.groupe('cliniques'));
+  assert.equal(N.aMembres('cliniques'), false);
 });
 
 // Jeu fictif : un membre « AP-HP » rattaché aux CHU et CHR, avec une part de
@@ -109,7 +132,8 @@ test('niveau 2 : membres par parts (ATIH) et par sous-postes (DREES), statuts', 
 function avecMembreFictif() {
   const d = structuredClone(donnees);
   const g = d.consommation.detail_offreurs.find(x => x.offreur === 'chu_chr');
-  g.membres.push({ id: 'chu_aphp', libelle: 'AP-HP (fictif)', court: 'AP-HP', organisme: 'aphp' });
+  g.membres = [{ id: 'chu_aphp', libelle: 'AP-HP (fictif)', court: 'AP-HP', organisme: 'aphp' }];
+  g.denominateur = ['chu'];
   const o = d.organismes.organismes.find(x => x.id === 'aphp');
   o.parts = [{ valeur: 0.25, unite: 'part', annee: 2022, statut: 'officiel', source: 'atih_cf_2022', reference: 'valeur fictive (test)', date_controle: null }];
   return { d, M: creerModele(d) };
@@ -144,6 +168,7 @@ function avecQuatorzeMembres() {
   const d = structuredClone(donnees);
   const g = d.consommation.detail_offreurs.find(x => x.offreur === 'ms');
   const parent = d.consommation.offreurs.find(o => o.id === 'ms');
+  g.regle = 'postes'; delete g.meme_champ;
   const poids = Array.from({ length: 14 }, (_, i) => 14 - i), total = somme(poids);
   g.membres = poids.map((w, i) => ({
     id: 'ms_' + i, libelle: 'Sous-poste fictif ' + i, drees: { postes: ['p' + i] },

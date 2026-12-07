@@ -138,11 +138,14 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       await page.waitForSelector('[data-noeud="espic"]');
       assert.equal(parametres().get('entite'), 'espic');
       assert.equal(parametres().get('isoler'), null);
-      // ancien lien (version 0.8.0) : l'offreur qui absorbe l'AP-HP
+      // anciens liens (version 0.8.0) : la composante qui reprend l'AP-HP (depuis la version 0.10.0), l'offreur qui absorbe les autres établissements publics
       await page.goto(env.adresse + '?entite=aphp&isoler=1');
-      await page.waitForSelector('[data-noeud="chu_chr"]');
-      assert.equal(parametres().get('entite'), 'chu_chr');
-      assert.deepEqual(await colonne1(), ['chu_chr']);
+      await page.waitForSelector('[data-noeud="chu_aphp"]');
+      assert.equal(parametres().get('entite'), 'chu_aphp');
+      assert.deepEqual(await colonne1(), ['chu_aphp']);
+      await page.goto(env.adresse + '?entite=autres_pub&isoler=1');
+      await page.waitForSelector('[data-noeud="ch"]');
+      assert.equal(parametres().get('entite'), 'ch');
       // Explorer : un membre ouvre la vue isolée et détaillée de son offreur
       await page.locator('body').press('/');
       await page.getByLabel(/Rechercher un financeur/).fill('taxis');

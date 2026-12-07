@@ -331,7 +331,7 @@
       "edition": null,
       "url": "https://www.aphp.fr/sites/default/files/comptes_financiers_2023_0.pdf",
       "date_consultation": null,
-      "note": "Non consulté : le site de l’AP-HP est inaccessible depuis l’environnement de travail. Adresse relevée par une recherche. À consulter pour isoler l’AP-HP de la catégorie « CHU » de l’ATIH."
+      "note": "Non consulté : le site de l’AP-HP est inaccessible depuis l’environnement de travail. Adresse relevée par une recherche. À consulter pour confronter le poids de l’AP-HP dans les recettes des hôpitaux publics (DREES) aux produits d’assurance maladie de son compte financier, rapportés à la catégorie « CHU » de l’ATIH."
     },
     "drees_oc_comptes": {
       "libelle": "DREES — Organismes complémentaires santé, comptes détaillés (rapport 2025)",
@@ -377,6 +377,69 @@
       "url": "https://data.drees.solidarites-sante.gouv.fr/explore/dataset/la-demographie-des-professionnels-de-sante-depuis-2012/information/",
       "date_consultation": "2026-12-06",
       "note": "Pièces jointes « Médecins », « Masseurs-kinésithérapeutes », « Sages-femmes », « Chirurgiens-dentistes » (RPPS), onglet Effectifs. Pas de série infirmière au 1er janvier."
+    },
+    "drees_cns2026_f12": {
+      "libelle": "DREES — Comptes de la santé 2026, fiche 12 « Les soins des médecins spécialistes »",
+      "organisme": "DREES",
+      "titre": "Les dépenses de santé en 2025 — Édition 2026, fiche 12 : les soins des médecins spécialistes",
+      "edition": "Les dépenses de santé en 2025, édition 2026 (septembre 2026)",
+      "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2026-09/CNS2026%20-%20Fiche%2012%20-%20Les%20soins%20des%20m%C3%A9decins%20sp%C3%A9cialistes.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "Tableau 1 (soins courants des médecins spécialistes en ville, 2015 à 2025) et tableau 2 (décomposition par spécialité en 2025, colonne « Total ») : pages 1 et 3 du PDF de la fiche, extraits conservés dans sources/drees-fiches/ (voir LISEZMOI). Licence Ouverte 2.0 (Etalab)."
+    },
+    "drees_cns2026_f11": {
+      "libelle": "DREES — Comptes de la santé 2026, fiche 11 « Les soins des médecins généralistes »",
+      "organisme": "DREES",
+      "titre": "Les dépenses de santé en 2025 — Édition 2026, fiche 11 : les soins des médecins généralistes",
+      "edition": "Les dépenses de santé en 2025, édition 2026 (septembre 2026)",
+      "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2026-09/CNS2026%20-%20Fiche%2011%20-%20Les%20soins%20des%20m%C3%A9decins%20g%C3%A9n%C3%A9ralistes.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "Tableau 1 (soins courants des médecins généralistes, 2015 à 2025) et tableau 4 (décomposition par type de médecin généraliste en 2025, dont médecins à expertise particulière) : pages 1 et 4 du PDF de la fiche, extraits conservés dans sources/drees-fiches/ (voir LISEZMOI). Licence Ouverte 2.0 (Etalab)."
+    },
+    "drees_cns2025_f04": {
+      "libelle": "DREES — Comptes de la santé 2025, fiche 4 « Les soins des médecins généralistes »",
+      "organisme": "DREES",
+      "titre": "Les dépenses de santé en 2024 — Édition 2025, fiche 4 : les soins des médecins généralistes",
+      "edition": "Les dépenses de santé en 2024, édition 2025 (septembre 2025)",
+      "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2025-09/CNS%20-%20Fiche%2004%20-%20Les%20soins%20des%20m%C3%A9decins%20g%C3%A9n%C3%A9ralistes.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "Tableau 4 (décomposition par type de médecin généraliste en 2024, dont médecins à expertise particulière), page 5 du PDF de la fiche ; extrait conservé dans sources/drees-fiches/ (voir LISEZMOI). Édition antérieure à celle du jeu cns_financement : le total en ville de 2024 (11 283 M€) y diffère de celui de l’édition 2026 (11 391 M€). Licence Ouverte 2.0 (Etalab)."
+    },
+    "drees_es2023_f07": {
+      "libelle": "DREES — Les établissements de santé en 2021, fiche 7 « La situation économique et financière des hôpitaux publics »",
+      "organisme": "DREES",
+      "titre": "Les établissements de santé en 2021 (Les Dossiers de la DREES n° 111) — fiche 7 : la situation économique et financière des hôpitaux publics",
+      "edition": "Édition 2023 (juillet 2023), données 2021",
+      "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2023-07/7%20-%20La%20situation%20%C3%A9conomique%20et%20financi%C3%A8re%20des%20h%C3%B4pitaux%20publics.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "Tableau 1 « Excédent ou déficit des hôpitaux publics », colonne « Poids dans les recettes (%) » : poids de l’AP-HP et des autres centres hospitaliers régionaux dans les recettes de l’ensemble des hôpitaux publics (hors service de santé des armées). Extrait de la page conservé dans sources/drees-fiches/ (voir LISEZMOI). Licence Ouverte 2.0 (Etalab)."
+    },
+    "drees_es2024_f27": {
+      "libelle": "DREES — Les établissements de santé en 2022, fiche 27 « La situation économique et financière des hôpitaux publics »",
+      "organisme": "DREES",
+      "titre": "Les établissements de santé en 2022 — Édition 2024, fiche 27 : la situation économique et financière des hôpitaux publics",
+      "edition": "Édition 2024 (juillet 2024), données 2022",
+      "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2024-07/ES24%20-%20Fiche%2027%20-%20La%20situation%20%C3%A9conomique%20et%20financi%C3%A8re%20des%20h%C3%B4pitaux%20publics.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "Tableau 1 « Excédent ou déficit des hôpitaux publics », colonne « Poids dans les recettes (%) » : poids de l’AP-HP et des autres centres hospitaliers régionaux dans les recettes de l’ensemble des hôpitaux publics (hors service de santé des armées). Extrait de la page conservé dans sources/drees-fiches/ (voir LISEZMOI). Licence Ouverte 2.0 (Etalab)."
+    },
+    "drees_es2025_f23": {
+      "libelle": "DREES — Les établissements de santé en 2023, fiche 23 « La situation économique et financière des hôpitaux publics »",
+      "organisme": "DREES",
+      "titre": "Les établissements de santé en 2023 — Édition 2025, fiche 23 : la situation économique et financière des hôpitaux publics",
+      "edition": "Édition 2025 (juillet 2025), données 2023",
+      "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2025-07/ES%202025%20-%20Fiche%2023%20-%20La%20situation%20%C3%A9conomique%20et%20financi%C3%A8re%20des%20h%C3%B4pitaux%20publics.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "Tableau 1 « Excédent ou déficit des hôpitaux publics », colonne « Poids dans les recettes (%) » : poids de l’AP-HP et des autres centres hospitaliers régionaux dans les recettes de l’ensemble des hôpitaux publics (hors service de santé des armées). Extrait de la page conservé dans sources/drees-fiches/ (voir LISEZMOI). Licence Ouverte 2.0 (Etalab)."
+    },
+    "drees_es2026_f25": {
+      "libelle": "DREES — Les établissements de santé en 2024, fiche 25 « La situation économique et financière des hôpitaux publics »",
+      "organisme": "DREES",
+      "titre": "Les établissements de santé en 2024 — Édition 2026, fiche 25 : la situation économique et financière des hôpitaux publics",
+      "edition": "Édition 2026 (juillet 2026), données 2024",
+      "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2026-07/ES%202026%20-%20Fiche%2025%20-%20La%20situation%20%C3%A9conomique%20et%20financi%C3%A8re%20des%20h%C3%B4pitaux%20publics.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "Tableau 1 « Excédent ou déficit des hôpitaux publics », colonne « Poids dans les recettes (%) » : poids de l’AP-HP et des autres centres hospitaliers régionaux dans les recettes de l’ensemble des hôpitaux publics (hors service de santé des armées). Extrait de la page conservé dans sources/drees-fiches/ (voir LISEZMOI). Licence Ouverte 2.0 (Etalab)."
     }
   }
 }

@@ -38,6 +38,7 @@ export const LIBELLES_TYPE = {
   famille_complementaires: 'Famille d’organismes complémentaires',
   categorie_etablissements: 'Catégorie d’établissements',
   etablissement: 'Établissement de santé',
+  specialite: 'Spécialité ou mode d’exercice médical',
 };
 
 const somme = (liste, f = x => x) => liste.reduce((t, x) => t + f(x), 0);
@@ -125,7 +126,7 @@ function ligne(donnees, organisme, noeud, annee, detail, nm, bloc) {
   const { consommation: C } = donnees;
   const mesures = mesuresAnnee(organisme, annee);
   const part = partAnnee(organisme, annee);
-  const memeChamp = organisme.type === 'famille_complementaires';
+  const memeChamp = organisme.type === 'famille_complementaires' || organisme.meme_champ === true;
   let rapporte = null;
   if (part && nm) {
     let base = nm.valeur, fraction = 1, provBase = { statut: nm.statut, controle: nm.controle };
@@ -142,7 +143,7 @@ function ligne(donnees, organisme, noeud, annee, detail, nm, bloc) {
     rapporte = {
       valeur: arrondi(part.valeur * base * fraction), unite: 'Md€', statut: prov.statut, controle: prov.controle,
       methode: memeChamp
-        ? 'Part de la famille dans les prestations des organismes complémentaires de la CSBM × montant du nœud : même champ que le nœud.'
+        ? 'Part de l’organisme dans le champ de la CSBM × montant du nœud : même champ que le nœud.'
         : 'Part (clé de répartition) × montant du nœud : hypothèse que la structure observée dans le champ de la source vaut pour le champ du nœud.',
       ...(fraction !== 1 ? { fraction } : {}),
     };
@@ -159,10 +160,12 @@ function ligne(donnees, organisme, noeud, annee, detail, nm, bloc) {
     // écart de champ propre à l'organisme (par exemple l'AME : crédits exécutés / financement de la CSBM par l'État)
     ...(organisme.ecart_champ && enregistrementAnnee(organisme.ecart_champ, annee) ? { ecartChamp: { ...enregistrementAnnee(organisme.ecart_champ, annee).valeurs, statut: organisme.ecart_champ.statut, source: organisme.ecart_champ.source, reference: organisme.ecart_champ.reference, methode: organisme.ecart_champ.methode } } : {}),
     // une ligne qui en recouvre d'autres (caisse, famille de lignes) n'entre pas dans la somme
-    inclusDansSomme: Boolean(rapporte) && !organisme.regimes,
+    inclusDansSomme: Boolean(rapporte) && !organisme.regimes && !organisme.detail_de,
     ...(organisme.regimes ? { recouvre: organisme.regimes } : {}),
+    // un organisme qui détaille une catégorie déjà comptée (AP-HP dans « CHU et CHR ») n'entre pas dans la somme
+    ...(organisme.detail_de ? { detailDe: ((donnees.organismes.organismes.find(x => x.id === organisme.detail_de) || {}).court) || organisme.detail_de } : {}),
     ...(organisme.absence ? { absence: organisme.absence } : {}),
-    ...(!organisme.absence && !mesures.length ? { absence: 'non publié pour cette année dans les sources lues' } : {}),
+    ...(!organisme.absence && !mesures.length && (organisme.mesures || []).length ? { absence: 'non publié pour cette année dans les sources lues' } : {}),
     statut: prov.statut, controle: prov.controle, sources,
   };
 }

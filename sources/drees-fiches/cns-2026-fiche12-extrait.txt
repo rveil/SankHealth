@@ -1,0 +1,168 @@
+===== Page 1 du PDF =====
+  12 Les soins des médecins spécialistes
+   12      Les soins des médecins spécialistes
+
+                    Fiche 12 •
+
+
+
+
+En 2025, les dépenses de soins courants de médecins spécialistes en ville s’élèvent
+à 11,8 milliards d’euros, soit 3,3 % de la dépense courante de santé au sens
+international (DCSi). Elles augmentent de 4,7 % par rapport à 2024, portées par les
+soins d’ophtalmologie et de cardiologie. La part des dépassements dans les
+honoraires des médecins spécialistes est en hausse depuis 2021, et atteint 19 % en
+2025. Si les dépenses de médecins spécialistes demeurent majoritairement
+financées par l’Assurance maladie, la part restant à la charge des ménages continue
+d’augmenter pour s’établir à 12,3 % en 2025.
+
+Les dépenses de soins courants                                        hospitalier privé (6,1 milliards) [fiche 9] sont aussi
+de médecins spécialistes continuent                                   exclues. Les dépenses de médecins spécialistes
+d’augmenter en 2025                                                   augmentent de 4,7 %, en léger ralentissement par
+                                                                      rapport à 2024 (+5,9 %). Le rythme de croissance
+La consommation de soins courants de médecins                         reste soutenu : +4,1 % en moyenne par an
+spécialistes, hors médecins généralistes, en ville                    entre 2021 et 2025. Ces dépenses augmentent da-
+(cabinets libéraux et centres de santé) s’élève à                     vantage que la DCSi, aussi bien en 2025 que ten-
+11,8 milliards d’euros en 2025 (tableau 1), soit                      danciellement depuis 2015.
+3,3 % de la dépense courante de santé au sens in-
+ternational (DCSi). Ces dépenses excluent les dé-                     L’augmentation de la consommation de soins de
+penses des radiologues (5,5 milliards d’euros en                      médecins spécialistes en 2025 est portée par les
+2025) [fiche 19], des anatomo-cytopathologistes                       prix (+2,7 %, après +1,5 % en 2024) (tableau 1 et
+(0,3 milliard) [fiche 18], des stomatologues et spé-                  graphique 1), avec les revalorisations tarifaires de
+cialistes en chirurgie maxillo-faciale (0,2 milliard)                 décembre 2024 et juillet 2025 de certaines spéciali-
+[fiche 14], ainsi que les dépenses à but préventif                    tés (pédiatrie, psychiatrie, gynécologie, gériatrie). Le
+(0,3 milliard)1 [fiche 27]. Les dépenses de soins                     volume de soins ralentit (+2,0 %, après +4,4 %).
+courants de médecins spécialistes dans le secteur
+
+ Tableau 1 Consommation de soins courants de médecins spécialistes en ville
+(hors médecins généralistes)
+                                                                                                  Évolution     Évolution
+                                                                                                                               Part
+                                        2015     2021      2022      2023      2024      2025       2025        2015-2024
+                                                                                                                              (en %)
+                                                                                                   (en %)        (en %)
+Soins des médecins spécialistes
+                                7 596            9 526    10 012    10 624    11 255    11 784       +4,7          +4,5       100,0
+(en millions d'euros)
+Honoraires                              7 135    8 898     9 312     9 931    10 508    11 090       +5,5          +4,4        94,1
+Contrats et assimilés                     nd      225       263       307       346       358        +3,5                       3,0
+Prise en charge des cotisations          460      403       437       386       401       336        -16,1         -1,5         2,9
+Évolution (en %)                         +3,3    +13,1     +5,1      +6,1      +5,9      +4,7
+     dont volume (en %)                  +2,7    +18,0     +3,3      +4,4      +4,4      +2,0
+     dont prix (en %)                    +0,5     -4,2     +1,8      +1,6      +1,5      +2,7
+Autres soins courants
+                                        4 315    5 287     5 413     5 751     6 075     6 334       +4,3          +3,9
+en ville
+Soins et prothèses dentaires             165      195       190       195       195       197        +1,1          +1,9
+Actes de laboratoire
+                                         259      293       281       272       279       281        +1,0          +0,8
+de biologie médicale
+Actes d’imagerie médicale               3 891    4 480     4 675     4 985     5 315     5 535       +4,1          +3,5
+Dépenses de prévention                    nd      319       267       299       286       321       +12,1
+nd : non disponible.
+Note > Les contrats et assimilés des médecins spécialistes ne sont pas disponibles avant 2021. Ils sont globalisés avec les honoraires.
+Lecture > En 2025, la consommation de soins de médecins spécialistes s’élève à 11,8 milliards d'euros, dont 0,3 milliard
+d’euros de prise en charge des cotisations sociales par l'Assurance maladie.
+Sources > Drees, comptes de la santé ; Insee pour les indices des prix.
+
+
+
+
+1 Elles se répartissent entre des consultations de der-               lions d’euros) et des actes d’imagerie médicale de ra-
+mato-vénérologie pour la prévention des IST (160 mil-                 diologues pour le dépistage de maladies (150 millions
+                                                                      d’euros).
+
+
+
+94                      Les dépenses de santé en 2025 > Édition 2026 > Drees
+
+===== Page 3 du PDF =====
+12        Les soins des médecins spécialistes
+
+
+
+     Tableau 2 Décomposition par spécialité des montants des soins courants
+     des médecins spécialistes en ville (hors médecins généralistes) en 2025
+                                                        Niveau (en millions d’euros)
+                                                      Cabinets     Cabinets                         Évolution    Structure
+                                         Cabinets      libéraux     libéraux                          2025         2025
+                                                                               Centres
+                                          libéraux    secteur 2    secteur 2              Total      (en %)       (en %)
+                                                                               de santé
+                                         secteur 1   signataires      hors
+                                                     de l’Optam      Optam
+     Spécialités de
+                                          2 706        1 381        1 273        160      5 520        +5,7        46,8
+     « médecine »
+     Anesthésie, réanimation
+     chirurgicale et réanimation mé-        90          137          114          0        342         +3,3         2,9
+     dicale
+     Pathologie cardio-vasculaire et
+                                          1 074         343          218         39       1 674        +6,7        14,2
+     médecine vasculaire
+     Dermato-vénérologie                   192           92          188         21        493         +3,0         4,2
+     Gastro-entérologie
+                                           103           78           63          7        251         +3,8         2,1
+     et hépatologie
+     Pédiatrie et psychiatrie de l'en-
+                                           194          174          126         17        512         +4,1         4,3
+     fant et de l'adolescent
+     Pneumologie                           221           66           32         16        336         +5,4         2,8
+     Rhumatologie                          91            85          102          9        288         +1,0         2,4
+     Psychiatrie
+                                           420          197          290         20        927         +6,6         7,9
+     et neuropsychiatrie
+     Neurologie                            125           98           39         10        271         +7,3         2,3
+     Néphrologie,
+     oncologie médicale                     58           10           6           2        75         +14,0         0,6
+     et médecine d'urgence
+     Endocrinologie
+                                            46           53           45         10        154         +9,2         1,3
+     et métabolisme
+     Autres spécialités de
+                                            91           45           50          9        195        +11,2         1,7
+     « médecine »1
+     Spécialités de « chirurgie »          128          537          444          9       1 118        +6,1         9,5
+     Chirurgie générale et infantile       23            57           36          3        119         +3,1         1,0
+     Neurochirurgie                         4            21           27          0         51         +9,9         0,4
+     Chirurgies urologique,
+                                            31          182           99          2        314         +6,9         2,7
+     viscérale et digestive
+     Chirurgie orthopédique et trau-
+                                            38          227          213          3        481         +5,9         4,1
+     matologie
+     Chirurgie plastique
+                                            16           15           61          0        92          +9,8         0,8
+     reconstructrice et esthétique
+     Chirurgies vasculaire,
+     thoracique                             17           35           9           1        62          +2,3         0,5
+     et cardio-vasculaire
+     Spécialités de « plateaux
+                                          1 016         239           23          0       1 278        +1,4        10,8
+     techniques »
+     Oncologie radiothérapeute et
+                                          1 016         239           23          0       1 278        +1,4        10,8
+     radiothérapie
+     Spécialités « médico-
+                                           699         1 173        1 608        341      3 821        +3,8        32,4
+     chirurgicales »
+     Oto-rhino-laryngologie                121          163          207          30       521         +2,0         4,4
+     Ophtalmologie                         402          573         1 051        281      2 307        +5,1        19,6
+     Gynécologie obstétrique et
+                                           176          437          350         30        992         +1,8         8,4
+     médicale
+     Protocoles de coopération
+     entre professionnels                   30           9            8           0        47           ns          0,4
+     de santé non ventilés
+     Total médecins spécialistes
+                                           4 579       3 339         3 356       510      11 784       +4,7        100,0
+     (hors médecins généralistes)
+     ns : non significatif.
+     1. Les autres spécialités de « médecine » regroupent la médecine interne, la médecine physique et de réadaptation, la
+     médecine génétique, la médecine des maladies infectieuses et tropicales, la gériatrie, l'hématologie et l'allergologie.
+     Source > Drees, comptes de la santé.
+
+
+
+
+     96                  Les dépenses de santé en 2025 > Édition 2026 > Drees

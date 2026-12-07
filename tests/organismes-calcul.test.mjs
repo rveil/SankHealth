@@ -95,7 +95,7 @@ test('hôpitaux publics : la décomposition par catégorie retrouve le nœud à 
       const g = decomposerNoeud(donnees, noeud, annee).groupes[0];
       const tol = annee === 2021 ? 0.1 * g.montantNoeud.valeur : 2e-3; // 2021 : parts ATIH 2021 (couverture des ESPIC à 92 %) ≠ poids fondés sur 2022, écart visible
       assert.ok(Math.abs(g.ecartRepartition) <= tol, `${noeud} ${annee} : écart de répartition ${g.ecartRepartition} pour un nœud de ${g.montantNoeud.valeur}`);
-      for (const l of g.lignes.filter(x => x.part)) {
+      for (const l of g.lignes.filter(x => x.part && !x.detailDe)) {
         assert.equal(l.montantRapporte.statut, 'estime', `${noeud} ${l.id}`);
         assert.equal(l.part.reportee, annee > 2022, `${noeud} ${l.id} ${annee}`);
         // produits de l'ATIH : disponibles de 2020 à 2022 seulement
@@ -104,13 +104,22 @@ test('hôpitaux publics : la décomposition par catégorie retrouve le nœud à 
       }
     }
   }
-  // CHU et CHR : la catégorie CHU de l'ATIH couvre tout le nœud ; l'AP-HP y est rattachée sans montant inventé
+  // CHU et CHR : la catégorie CHU de l'ATIH couvre tout le nœud ; l'AP-HP et les autres CHR (poids de la DREES dans les
+  // recettes des hôpitaux publics) la détaillent : lignes estimées, sans montant propre, hors de la somme
   const chu = decomposerNoeud(donnees, 'chu_chr', 2022).groupes[0];
-  assert.deepEqual(chu.lignes.map(l => l.id).sort(), ['aphp', 'chu']);
-  assert.match(ligne(chu, 'aphp').absence, /non publié à cette maille/);
-  assert.equal(ligne(chu, 'aphp').montantRapporte, null);
+  assert.deepEqual(chu.lignes.map(l => l.id).sort(), ['aphp', 'autres_chr', 'chu']);
+  for (const id of ['aphp', 'autres_chr']) {
+    const l = ligne(chu, id);
+    assert.equal(l.mesures.length, 0, `${id} : poids publié, pas de montant en Md€ inventé`);
+    assert.equal(l.absence, undefined, `${id} : le poids est publié`);
+    assert.equal(l.inclusDansSomme, false, `${id} : détaille la catégorie CHU, déjà comptée`);
+    assert.match(l.detailDe, /CHU et CHR/);
+    assert.equal(l.montantRapporte.statut, 'estime', `${id} : poids de recettes appliqué à la CSBM`);
+  }
+  assert.ok(proche(ligne(chu, 'aphp').part.valeur, 0.092, 1e-9) && proche(ligne(chu, 'autres_chr').part.valeur, 0.295, 1e-9), 'poids 2022 : 9,2 % et 29,5 %');
   assert.equal(ligne(chu, 'chu').montantRapporte.fraction, undefined, 'une catégorie, un nœud : pas de partage');
   assert.ok(proche(ligne(chu, 'chu').montantRapporte.valeur, chu.montantNoeud.valeur, 2e-3));
+  assert.ok(proche(chu.sommeRapportee, ligne(chu, 'chu').montantRapporte.valeur, 1e-9), 'la somme ne compte que la catégorie CHU');
   // écart de champ : produits ATIH et financement de la CSBM, affichés tels quels
   const e = decomposerNoeud(donnees, 'ch', 2022).groupes[0].ecartsChamp.find(x => x.nom === 'ecart_champ');
   assert.ok(e && proche(e.ecart, e.total_source - e.montant_noeud, 2e-6));

@@ -1,0 +1,15 @@
+# Honoraires des professionnels de santé libéraux (Assurance Maladie) — extrait consulté, non repris dans le diagramme
+
+`honoraires-france-medecins-extrait.csv` reprend, sans modification des valeurs, les lignes **France entière** (région `99`, département `999`) des médecins libéraux pour 2021 à 2025 du jeu de données « Professionnels de santé libéraux : montants des honoraires par territoire (département, région) », publié par la Caisse nationale de l'Assurance Maladie sur `data.ameli.fr` (jeu `honoraires`, aussi référencé sur data.gouv.fr sous l'identifiant `6490ec5dcc5ebef87643d74b`). Colonnes conservées : `annee`, `profession_sante`, `region`, `departement`, `hono_sans_depassement_totaux` et `depassements_totaux` (euros).
+
+- téléchargé le 7 décembre 2026 (export CSV du jeu, 71 040 lignes, mis à jour le 28 octobre 2026 ; données 2025 ajoutées le 12 octobre 2026), adresse : https://data.ameli.fr/api/explore/v2.1/catalog/datasets/honoraires/exports/csv?use_labels=false ;
+- empreinte SHA-256 du fichier complet téléchargé : `a264d67a4c7ab766693c8d145f41e54d5f2efa4888bfea12ff7edb5080861a54` ;
+- empreinte SHA-256 de l'extrait : `741a5aadf58f3ad07e46b124a47837b0ac3fd9576929c9ed7030e803a3e593b2` ;
+- licence : Open Database License (ODbL) 1.0, d'après la fiche du jeu (https://www.opendatacommons.org/licenses/odbl/1.0/) : réutilisation libre avec mention de la source (Cnam, `data.ameli.fr`), et partage dans les mêmes conditions de toute base dérivée ;
+- champ (fiche du jeu) : professionnels libéraux actifs au 31 décembre, en France métropolitaine et dans les cinq départements d'outre-mer, ayant perçu au moins un euro d'honoraires, conventionnés ou non ; honoraires sans dépassement et dépassements, en montants totaux par profession ; statistiques publiées par la Cnam, issues du système national des données de santé (SNDS) : seules ces statistiques agrégées publiques ont été consultées, aucun accès à la base.
+
+## Usage
+
+Ce jeu a été consulté pour renseigner les spécialités médicales et les généralistes hors MEP / MEP de 2021 à 2024. **Il n'alimente aucune valeur du site.** Le champ (honoraires totaux des libéraux, dépassements compris) n'est pas celui du nœud (soins courants en ville des comptes de la santé), et la répartition par spécialité en diffère nettement : par exemple en 2025, les honoraires des anesthésistes-réanimateurs représentent 8,9 % de ceux de l'ensemble des spécialistes dans ce jeu (calcul à partir de l'extrait), contre 2,9 % des soins des spécialistes hors imagerie dans la fiche 12 des comptes de la santé. Raccorder les deux séries au sein d'un même membre créerait une rupture entre 2024 et 2025 ; les ranger toutes dans le champ Cnam ferait perdre la mesure observée dans le champ du nœud. L'arbitrage est laissé à l'auteur (voir `JOURNAL.md`, version 0.10.0).
+
+Le second jeu de l'Assurance Maladie sur les honoraires (par catégorie d'actes et par territoire, identifiant data.gouv.fr `672961cd9d35ea531d20e0ee`) n'a pas été téléchargé : ses conditions de réutilisation n'ont pas pu être vérifiées pendant la session (accès à data.gouv.fr interrompu).

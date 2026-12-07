@@ -87,7 +87,10 @@ test('organismes : fiches, index, recherche, clavier, accessibilité', { skip: S
       texte = await page.locator('.hf-organismes').textContent();
       assert.match(texte, /CHU/);
       assert.match(texte, /CLCC/);
-      assert.match(texte, /Non publié à cette maille/);
+      // l'AP-HP et les autres CHR détaillent la catégorie CHU : lignes estimées, hors de la somme
+      assert.match(texte, /AP-HP/);
+      assert.match(texte, /Autres CHU et CHR/);
+      assert.match(texte, /Détaille une ligne déjà comptée/);
       // le montant du nœud reprend le statut du nœud (poste publié : officiel), non celui de sa décomposition
       assert.match(await page.locator('.hf-fenetre .nature .hf-statut').first().textContent(), /Officiel/);
       assert.match(await page.locator('.hf-organismes tfoot tr', { hasText: 'Montant du nœud' }).textContent(), /Officiel/);
@@ -117,10 +120,15 @@ test('organismes : fiches, index, recherche, clavier, accessibilité', { skip: S
     });
 
     await t.test('un organisme sans montant dit pourquoi ; une entité inconnue est ignorée', async () => {
+      // poids publié seul (AP-HP) : pas de montant en Md€, la fiche le dit
       await page.goto(env.adresse + '?entite=org.aphp&panneau=fiche');
       await page.locator('#hf-fiche-titre').waitFor();
-      assert.match(await fenetre.textContent(), /Non publié à cette maille.*Aucun montant n’est inventé/s);
-      assert.equal(await page.locator('.hf-organisme-annees').count(), 0);
+      assert.match(await fenetre.textContent(), /ne publie que le poids.*aucun n’est inventé/s);
+      assert.equal(await page.locator('.hf-organisme-annees').count(), 1);
+      // montant non publié pour l'année (spécialité avant 2025)
+      await page.goto(env.adresse + '?entite=org.spec_ophtalmologie&panneau=fiche&annee=2023');
+      await page.locator('#hf-fiche-titre').waitFor();
+      assert.match(await fenetre.textContent(), /Non publié pour cette année.*Aucun montant n’est inventé/s);
       await page.goto(env.adresse + '?entite=org.inexistant&panneau=fiche&isoler=1');
       await page.waitForSelector('[data-noeud]');
       assert.equal(await fenetre.count(), 0);

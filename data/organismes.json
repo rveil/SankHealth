@@ -1,5 +1,5 @@
 {
-  "description": "Lecture par organisme (lot 5). Montants des régimes d'assurance maladie obligatoire, des caisses, des familles d'organismes complémentaires et des catégories d'établissements, chacun dans son champ d'origine nommé. Aucun de ces montants n'est la part « Sécurité sociale » ou « organismes complémentaires » de la CSBM : pour se rattacher à un nœud du diagramme, on en tire une part (clé de répartition, statut « calcule ») et l'écart de champ entre le total de la source et le montant du nœud est donné, jamais absorbé (champs ecart_champ). Fichier produit par outils/importer-organismes.mjs ; schéma décrit dans docs/architecture.md § 3.1 et § 3.4.",
+  "description": "Lecture par organisme (lot 5). Montants des régimes d'assurance maladie obligatoire, des caisses, des familles d'organismes complémentaires, des catégories d'établissements, des spécialités médicales et des modes d'exercice des généralistes, chacun dans son champ d'origine nommé. Aucun de ces montants n'est la part « Sécurité sociale » ou « organismes complémentaires » de la CSBM : pour se rattacher à un nœud du diagramme, on en tire une part (clé de répartition, statut « calcule ») et l'écart de champ entre le total de la source et le montant du nœud est donné, jamais absorbé (champs ecart_champ). Fichier produit par outils/importer-organismes.mjs ; schéma décrit dans docs/architecture.md § 3.1 et § 3.4.",
   "organismes": [
     {
       "id": "regime_general",
@@ -3429,11 +3429,99 @@
       "court": "AP-HP",
       "type": "etablissement",
       "noeuds": ["chu_chr"],
-      "champ": "Produits versés par l’assurance maladie (titre 1) de l’AP-HP : non relevés.",
-      "absence": "non publié à cette maille dans les sources consultées (la note de l’ATIH ne l’isole pas et la rattache vraisemblablement à la catégorie « CHU » ; son compte financier n’a pas pu être consulté)",
+      "detail_de": "chu",
+      "champ": "Poids dans les recettes de l’ensemble des hôpitaux publics (comptes de résultats des entités juridiques publiques, DGFiP, hors service de santé des armées), tous titres de recettes et toutes sources de financement. Champ de la DREES, distinct de la dépense hospitalière publique de la CSBM et des produits d’assurance maladie de l’ATIH. L’AP-HP est une seule entité juridique.",
       "mesures": [],
-      "champ_court": "produits d’assurance maladie (ATIH, titre 1)",
-      "principal": ["produits_assurance_maladie"]
+      "parts": [
+        {
+          "valeur": 0.092,
+          "unite": "part",
+          "annee": 2021,
+          "statut": "officiel",
+          "source": "drees_es2023_f07",
+          "reference": "DREES, Les établissements de santé en 2021 (Les Dossiers de la DREES n° 111, juillet 2023), fiche 7 « La situation économique et financière des hôpitaux publics », tableau 1 « Excédent ou déficit des hôpitaux publics », ligne « AP-HP », colonne « Poids dans les recettes (%) », p. 2 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/es-2023-fiche07-extrait.txt.",
+          "date_controle": "2026-12-07"
+        },
+        {
+          "valeur": 0.092,
+          "unite": "part",
+          "annee": 2022,
+          "statut": "officiel",
+          "source": "drees_es2024_f27",
+          "reference": "DREES, Les établissements de santé en 2022 (édition 2024), fiche 27 « La situation économique et financière des hôpitaux publics », tableau 1 « Excédent ou déficit des hôpitaux publics », ligne « AP-HP », colonne « Poids dans les recettes (%) », p. 2 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/es-2024-fiche27-extrait.txt.",
+          "date_controle": "2026-12-07"
+        },
+        {
+          "valeur": 0.091,
+          "unite": "part",
+          "annee": 2023,
+          "statut": "officiel",
+          "source": "drees_es2025_f23",
+          "reference": "DREES, Les établissements de santé en 2023 (édition 2025), fiche 23 « La situation économique et financière des hôpitaux publics », tableau 1 « Excédent ou déficit des hôpitaux publics », ligne « AP-HP », colonne « Poids dans les recettes (%) », p. 2 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/es-2025-fiche23-extrait.txt.",
+          "date_controle": "2026-12-07"
+        },
+        {
+          "valeur": 0.092,
+          "unite": "part",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "drees_es2026_f25",
+          "reference": "DREES, Les établissements de santé en 2024 (édition 2026), fiche 25 « La situation économique et financière des hôpitaux publics », tableau 1 « Excédent ou déficit des hôpitaux publics », ligne « AP-HP », colonne « Poids dans les recettes (%) », p. 2 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/es-2026-fiche25-extrait.txt.",
+          "date_controle": "2026-12-07"
+        }
+      ],
+      "champ_court": "poids dans les recettes des hôpitaux publics (DREES)",
+      "principal": ["poids_recettes"]
+    },
+    {
+      "id": "autres_chr",
+      "libelle": "Autres CHU et CHR (31 centres hospitaliers régionaux hors AP-HP)",
+      "court": "Autres CHU et CHR",
+      "type": "categorie_etablissements",
+      "noeuds": ["chu_chr"],
+      "detail_de": "chu",
+      "champ": "Poids dans les recettes de l’ensemble des hôpitaux publics (comptes de résultats des entités juridiques publiques, DGFiP, hors service de santé des armées), tous titres de recettes et toutes sources de financement. Champ de la DREES, distinct de la dépense hospitalière publique de la CSBM et des produits d’assurance maladie de l’ATIH. Les 31 centres hospitaliers régionaux hors AP-HP, dont vraisemblablement les Hospices civils de Lyon et l’AP-HM, non isolés dans la source.",
+      "mesures": [],
+      "parts": [
+        {
+          "valeur": 0.295,
+          "unite": "part",
+          "annee": 2021,
+          "statut": "officiel",
+          "source": "drees_es2023_f07",
+          "reference": "DREES, Les établissements de santé en 2021 (Les Dossiers de la DREES n° 111, juillet 2023), fiche 7 « La situation économique et financière des hôpitaux publics », tableau 1 « Excédent ou déficit des hôpitaux publics », ligne « Autres CHR », colonne « Poids dans les recettes (%) », p. 2 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/es-2023-fiche07-extrait.txt.",
+          "date_controle": "2026-12-07"
+        },
+        {
+          "valeur": 0.295,
+          "unite": "part",
+          "annee": 2022,
+          "statut": "officiel",
+          "source": "drees_es2024_f27",
+          "reference": "DREES, Les établissements de santé en 2022 (édition 2024), fiche 27 « La situation économique et financière des hôpitaux publics », tableau 1 « Excédent ou déficit des hôpitaux publics », ligne « Autres CHR », colonne « Poids dans les recettes (%) », p. 2 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/es-2024-fiche27-extrait.txt.",
+          "date_controle": "2026-12-07"
+        },
+        {
+          "valeur": 0.297,
+          "unite": "part",
+          "annee": 2023,
+          "statut": "officiel",
+          "source": "drees_es2025_f23",
+          "reference": "DREES, Les établissements de santé en 2023 (édition 2025), fiche 23 « La situation économique et financière des hôpitaux publics », tableau 1 « Excédent ou déficit des hôpitaux publics », ligne « Autres CHR », colonne « Poids dans les recettes (%) », p. 2 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/es-2025-fiche23-extrait.txt.",
+          "date_controle": "2026-12-07"
+        },
+        {
+          "valeur": 0.298,
+          "unite": "part",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "drees_es2026_f25",
+          "reference": "DREES, Les établissements de santé en 2024 (édition 2026), fiche 25 « La situation économique et financière des hôpitaux publics », tableau 1 « Excédent ou déficit des hôpitaux publics », ligne « Autres CHR », colonne « Poids dans les recettes (%) », p. 2 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/es-2026-fiche25-extrait.txt.",
+          "date_controle": "2026-12-07"
+        }
+      ],
+      "champ_court": "poids dans les recettes des hôpitaux publics (DREES)",
+      "principal": ["poids_recettes"]
     },
     {
       "id": "cliniques",
@@ -3462,6 +3550,583 @@
       ],
       "champ_court": "soins hospitaliers privés de la CSBM",
       "principal": ["amo", "etat", "amc", "menages"]
+    },
+    {
+      "id": "spec_ophtalmologie",
+      "libelle": "Ophtalmologie",
+      "court": "Ophtalmologie",
+      "type": "specialite",
+      "noeuds": ["ms"],
+      "meme_champ": true,
+      "champ": "Soins courants de médecins spécialistes en ville (cabinets libéraux et centres de santé), tous financeurs, tels que les décompte la DREES dans les comptes de la santé (édition 2026) : hors médecins généralistes, radiologues, anatomo-cytopathologistes, stomatologues et dépenses de prévention. Même champ que l’offreur « Médecins spécialistes » du diagramme, imagerie exclue.",
+      "mesures": [
+        {
+          "objet": "soins_courants_ville",
+          "valeurs": {"soins_courants": 2.307},
+          "unite": "Md€",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_cns2026_f12",
+          "reference": "DREES, Les dépenses de santé en 2025 (édition 2026), fiche 12 « Les soins des médecins spécialistes », tableau 2 « Décomposition par spécialité des montants des soins courants des médecins spécialistes en ville (hors médecins généralistes) en 2025 », colonne « Total », ligne « Ophtalmologie », p. 3 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/cns-2026-fiche12-extrait.txt.",
+          "date_controle": "2026-12-07"
+        }
+      ],
+      "parts": [
+        {
+          "valeur": 0.131489,
+          "unite": "part",
+          "annee": 2025,
+          "statut": "calcule",
+          "source": "drees_cns2026_f12",
+          "reference": "DREES, Les dépenses de santé en 2025 (édition 2026), fiche 12 « Les soins des médecins spécialistes », tableau 2 « Décomposition par spécialité des montants des soins courants des médecins spécialistes en ville (hors médecins généralistes) en 2025 », colonne « Total », ligne « Ophtalmologie », p. 3 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/cns-2026-fiche12-extrait.txt.",
+          "date_controle": "2026-12-07",
+          "methode": "Soins de la spécialité (fiche 12, tableau 2) ÷ montant de l’offreur « Médecins spécialistes (dont imagerie) » de la CSBM (postes p21120_p21412 et p22200, tous financeurs, même édition ; 17,545 Md€) : 13,1 %. Même champ que l’offreur : la part appliquée à son montant redonne le montant de la source."
+        }
+      ],
+      "champ_court": "soins courants en ville, tous financeurs (comptes de la santé)",
+      "principal": ["soins_courants"]
+    },
+    {
+      "id": "spec_cardiologie",
+      "libelle": "Pathologie cardio-vasculaire et médecine vasculaire",
+      "court": "Cardiologie et médecine vasculaire",
+      "type": "specialite",
+      "noeuds": ["ms"],
+      "meme_champ": true,
+      "champ": "Soins courants de médecins spécialistes en ville (cabinets libéraux et centres de santé), tous financeurs, tels que les décompte la DREES dans les comptes de la santé (édition 2026) : hors médecins généralistes, radiologues, anatomo-cytopathologistes, stomatologues et dépenses de prévention. Même champ que l’offreur « Médecins spécialistes » du diagramme, imagerie exclue.",
+      "mesures": [
+        {
+          "objet": "soins_courants_ville",
+          "valeurs": {"soins_courants": 1.674},
+          "unite": "Md€",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_cns2026_f12",
+          "reference": "DREES, Les dépenses de santé en 2025 (édition 2026), fiche 12 « Les soins des médecins spécialistes », tableau 2 « Décomposition par spécialité des montants des soins courants des médecins spécialistes en ville (hors médecins généralistes) en 2025 », colonne « Total », ligne « Pathologie cardio-vasculaire et médecine vasculaire », p. 3 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/cns-2026-fiche12-extrait.txt.",
+          "date_controle": "2026-12-07"
+        }
+      ],
+      "parts": [
+        {
+          "valeur": 0.095411,
+          "unite": "part",
+          "annee": 2025,
+          "statut": "calcule",
+          "source": "drees_cns2026_f12",
+          "reference": "DREES, Les dépenses de santé en 2025 (édition 2026), fiche 12 « Les soins des médecins spécialistes », tableau 2 « Décomposition par spécialité des montants des soins courants des médecins spécialistes en ville (hors médecins généralistes) en 2025 », colonne « Total », ligne « Pathologie cardio-vasculaire et médecine vasculaire », p. 3 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/cns-2026-fiche12-extrait.txt.",
+          "date_controle": "2026-12-07",
+          "methode": "Soins de la spécialité (fiche 12, tableau 2) ÷ montant de l’offreur « Médecins spécialistes (dont imagerie) » de la CSBM (postes p21120_p21412 et p22200, tous financeurs, même édition ; 17,545 Md€) : 9,5 %. Même champ que l’offreur : la part appliquée à son montant redonne le montant de la source."
+        }
+      ],
+      "champ_court": "soins courants en ville, tous financeurs (comptes de la santé)",
+      "principal": ["soins_courants"]
+    },
+    {
+      "id": "spec_radiotherapie",
+      "libelle": "Oncologie radiothérapeute et radiothérapie",
+      "court": "Radiothérapie",
+      "type": "specialite",
+      "noeuds": ["ms"],
+      "meme_champ": true,
+      "champ": "Soins courants de médecins spécialistes en ville (cabinets libéraux et centres de santé), tous financeurs, tels que les décompte la DREES dans les comptes de la santé (édition 2026) : hors médecins généralistes, radiologues, anatomo-cytopathologistes, stomatologues et dépenses de prévention. Même champ que l’offreur « Médecins spécialistes » du diagramme, imagerie exclue.",
+      "mesures": [
+        {
+          "objet": "soins_courants_ville",
+          "valeurs": {"soins_courants": 1.278},
+          "unite": "Md€",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_cns2026_f12",
+          "reference": "DREES, Les dépenses de santé en 2025 (édition 2026), fiche 12 « Les soins des médecins spécialistes », tableau 2 « Décomposition par spécialité des montants des soins courants des médecins spécialistes en ville (hors médecins généralistes) en 2025 », colonne « Total », ligne « Oncologie radiothérapeute et radiothérapie », p. 3 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/cns-2026-fiche12-extrait.txt.",
+          "date_controle": "2026-12-07"
+        }
+      ],
+      "parts": [
+        {
+          "valeur": 0.072841,
+          "unite": "part",
+          "annee": 2025,
+          "statut": "calcule",
+          "source": "drees_cns2026_f12",
+          "reference": "DREES, Les dépenses de santé en 2025 (édition 2026), fiche 12 « Les soins des médecins spécialistes », tableau 2 « Décomposition par spécialité des montants des soins courants des médecins spécialistes en ville (hors médecins généralistes) en 2025 », colonne « Total », ligne « Oncologie radiothérapeute et radiothérapie », p. 3 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/cns-2026-fiche12-extrait.txt.",
+          "date_controle": "2026-12-07",
+          "methode": "Soins de la spécialité (fiche 12, tableau 2) ÷ montant de l’offreur « Médecins spécialistes (dont imagerie) » de la CSBM (postes p21120_p21412 et p22200, tous financeurs, même édition ; 17,545 Md€) : 7,3 %. Même champ que l’offreur : la part appliquée à son montant redonne le montant de la source."
+        }
+      ],
+      "champ_court": "soins courants en ville, tous financeurs (comptes de la santé)",
+      "principal": ["soins_courants"]
+    },
+    {
+      "id": "spec_gynecologie",
+      "libelle": "Gynécologie obstétrique et médicale",
+      "court": "Gynécologie",
+      "type": "specialite",
+      "noeuds": ["ms"],
+      "meme_champ": true,
+      "champ": "Soins courants de médecins spécialistes en ville (cabinets libéraux et centres de santé), tous financeurs, tels que les décompte la DREES dans les comptes de la santé (édition 2026) : hors médecins généralistes, radiologues, anatomo-cytopathologistes, stomatologues et dépenses de prévention. Même champ que l’offreur « Médecins spécialistes » du diagramme, imagerie exclue.",
+      "mesures": [
+        {
+          "objet": "soins_courants_ville",
+          "valeurs": {"soins_courants": 0.992},
+          "unite": "Md€",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_cns2026_f12",
+          "reference": "DREES, Les dépenses de santé en 2025 (édition 2026), fiche 12 « Les soins des médecins spécialistes », tableau 2 « Décomposition par spécialité des montants des soins courants des médecins spécialistes en ville (hors médecins généralistes) en 2025 », colonne « Total », ligne « Gynécologie obstétrique et médicale », p. 3 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/cns-2026-fiche12-extrait.txt.",
+          "date_controle": "2026-12-07"
+        }
+      ],
+      "parts": [
+        {
+          "valeur": 0.05654,
+          "unite": "part",
+          "annee": 2025,
+          "statut": "calcule",
+          "source": "drees_cns2026_f12",
+          "reference": "DREES, Les dépenses de santé en 2025 (édition 2026), fiche 12 « Les soins des médecins spécialistes », tableau 2 « Décomposition par spécialité des montants des soins courants des médecins spécialistes en ville (hors médecins généralistes) en 2025 », colonne « Total », ligne « Gynécologie obstétrique et médicale », p. 3 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/cns-2026-fiche12-extrait.txt.",
+          "date_controle": "2026-12-07",
+          "methode": "Soins de la spécialité (fiche 12, tableau 2) ÷ montant de l’offreur « Médecins spécialistes (dont imagerie) » de la CSBM (postes p21120_p21412 et p22200, tous financeurs, même édition ; 17,545 Md€) : 5,7 %. Même champ que l’offreur : la part appliquée à son montant redonne le montant de la source."
+        }
+      ],
+      "champ_court": "soins courants en ville, tous financeurs (comptes de la santé)",
+      "principal": ["soins_courants"]
+    },
+    {
+      "id": "spec_psychiatrie",
+      "libelle": "Psychiatrie et neuropsychiatrie",
+      "court": "Psychiatrie",
+      "type": "specialite",
+      "noeuds": ["ms"],
+      "meme_champ": true,
+      "champ": "Soins courants de médecins spécialistes en ville (cabinets libéraux et centres de santé), tous financeurs, tels que les décompte la DREES dans les comptes de la santé (édition 2026) : hors médecins généralistes, radiologues, anatomo-cytopathologistes, stomatologues et dépenses de prévention. Même champ que l’offreur « Médecins spécialistes » du diagramme, imagerie exclue.",
+      "mesures": [
+        {
+          "objet": "soins_courants_ville",
+          "valeurs": {"soins_courants": 0.927},
+          "unite": "Md€",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_cns2026_f12",
+          "reference": "DREES, Les dépenses de santé en 2025 (édition 2026), fiche 12 « Les soins des médecins spécialistes », tableau 2 « Décomposition par spécialité des montants des soins courants des médecins spécialistes en ville (hors médecins généralistes) en 2025 », colonne « Total », ligne « Psychiatrie et neuropsychiatrie », p. 3 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/cns-2026-fiche12-extrait.txt.",
+          "date_controle": "2026-12-07"
+        }
+      ],
+      "parts": [
+        {
+          "valeur": 0.052835,
+          "unite": "part",
+          "annee": 2025,
+          "statut": "calcule",
+          "source": "drees_cns2026_f12",
+          "reference": "DREES, Les dépenses de santé en 2025 (édition 2026), fiche 12 « Les soins des médecins spécialistes », tableau 2 « Décomposition par spécialité des montants des soins courants des médecins spécialistes en ville (hors médecins généralistes) en 2025 », colonne « Total », ligne « Psychiatrie et neuropsychiatrie », p. 3 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/cns-2026-fiche12-extrait.txt.",
+          "date_controle": "2026-12-07",
+          "methode": "Soins de la spécialité (fiche 12, tableau 2) ÷ montant de l’offreur « Médecins spécialistes (dont imagerie) » de la CSBM (postes p21120_p21412 et p22200, tous financeurs, même édition ; 17,545 Md€) : 5,3 %. Même champ que l’offreur : la part appliquée à son montant redonne le montant de la source."
+        }
+      ],
+      "champ_court": "soins courants en ville, tous financeurs (comptes de la santé)",
+      "principal": ["soins_courants"]
+    },
+    {
+      "id": "spec_orl",
+      "libelle": "Oto-rhino-laryngologie",
+      "court": "ORL",
+      "type": "specialite",
+      "noeuds": ["ms"],
+      "meme_champ": true,
+      "champ": "Soins courants de médecins spécialistes en ville (cabinets libéraux et centres de santé), tous financeurs, tels que les décompte la DREES dans les comptes de la santé (édition 2026) : hors médecins généralistes, radiologues, anatomo-cytopathologistes, stomatologues et dépenses de prévention. Même champ que l’offreur « Médecins spécialistes » du diagramme, imagerie exclue.",
+      "mesures": [
+        {
+          "objet": "soins_courants_ville",
+          "valeurs": {"soins_courants": 0.521},
+          "unite": "Md€",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_cns2026_f12",
+          "reference": "DREES, Les dépenses de santé en 2025 (édition 2026), fiche 12 « Les soins des médecins spécialistes », tableau 2 « Décomposition par spécialité des montants des soins courants des médecins spécialistes en ville (hors médecins généralistes) en 2025 », colonne « Total », ligne « Oto-rhino-laryngologie », p. 3 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/cns-2026-fiche12-extrait.txt.",
+          "date_controle": "2026-12-07"
+        }
+      ],
+      "parts": [
+        {
+          "valeur": 0.029695,
+          "unite": "part",
+          "annee": 2025,
+          "statut": "calcule",
+          "source": "drees_cns2026_f12",
+          "reference": "DREES, Les dépenses de santé en 2025 (édition 2026), fiche 12 « Les soins des médecins spécialistes », tableau 2 « Décomposition par spécialité des montants des soins courants des médecins spécialistes en ville (hors médecins généralistes) en 2025 », colonne « Total », ligne « Oto-rhino-laryngologie », p. 3 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/cns-2026-fiche12-extrait.txt.",
+          "date_controle": "2026-12-07",
+          "methode": "Soins de la spécialité (fiche 12, tableau 2) ÷ montant de l’offreur « Médecins spécialistes (dont imagerie) » de la CSBM (postes p21120_p21412 et p22200, tous financeurs, même édition ; 17,545 Md€) : 3,0 %. Même champ que l’offreur : la part appliquée à son montant redonne le montant de la source."
+        }
+      ],
+      "champ_court": "soins courants en ville, tous financeurs (comptes de la santé)",
+      "principal": ["soins_courants"]
+    },
+    {
+      "id": "spec_pediatrie",
+      "libelle": "Pédiatrie et psychiatrie de l’enfant et de l’adolescent",
+      "court": "Pédiatrie",
+      "type": "specialite",
+      "noeuds": ["ms"],
+      "meme_champ": true,
+      "champ": "Soins courants de médecins spécialistes en ville (cabinets libéraux et centres de santé), tous financeurs, tels que les décompte la DREES dans les comptes de la santé (édition 2026) : hors médecins généralistes, radiologues, anatomo-cytopathologistes, stomatologues et dépenses de prévention. Même champ que l’offreur « Médecins spécialistes » du diagramme, imagerie exclue.",
+      "mesures": [
+        {
+          "objet": "soins_courants_ville",
+          "valeurs": {"soins_courants": 0.512},
+          "unite": "Md€",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_cns2026_f12",
+          "reference": "DREES, Les dépenses de santé en 2025 (édition 2026), fiche 12 « Les soins des médecins spécialistes », tableau 2 « Décomposition par spécialité des montants des soins courants des médecins spécialistes en ville (hors médecins généralistes) en 2025 », colonne « Total », ligne « Pédiatrie et psychiatrie de l’enfant et de l’adolescent », p. 3 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/cns-2026-fiche12-extrait.txt.",
+          "date_controle": "2026-12-07"
+        }
+      ],
+      "parts": [
+        {
+          "valeur": 0.029182,
+          "unite": "part",
+          "annee": 2025,
+          "statut": "calcule",
+          "source": "drees_cns2026_f12",
+          "reference": "DREES, Les dépenses de santé en 2025 (édition 2026), fiche 12 « Les soins des médecins spécialistes », tableau 2 « Décomposition par spécialité des montants des soins courants des médecins spécialistes en ville (hors médecins généralistes) en 2025 », colonne « Total », ligne « Pédiatrie et psychiatrie de l’enfant et de l’adolescent », p. 3 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/cns-2026-fiche12-extrait.txt.",
+          "date_controle": "2026-12-07",
+          "methode": "Soins de la spécialité (fiche 12, tableau 2) ÷ montant de l’offreur « Médecins spécialistes (dont imagerie) » de la CSBM (postes p21120_p21412 et p22200, tous financeurs, même édition ; 17,545 Md€) : 2,9 %. Même champ que l’offreur : la part appliquée à son montant redonne le montant de la source."
+        }
+      ],
+      "champ_court": "soins courants en ville, tous financeurs (comptes de la santé)",
+      "principal": ["soins_courants"]
+    },
+    {
+      "id": "spec_dermatologie",
+      "libelle": "Dermato-vénérologie",
+      "court": "Dermatologie",
+      "type": "specialite",
+      "noeuds": ["ms"],
+      "meme_champ": true,
+      "champ": "Soins courants de médecins spécialistes en ville (cabinets libéraux et centres de santé), tous financeurs, tels que les décompte la DREES dans les comptes de la santé (édition 2026) : hors médecins généralistes, radiologues, anatomo-cytopathologistes, stomatologues et dépenses de prévention. Même champ que l’offreur « Médecins spécialistes » du diagramme, imagerie exclue.",
+      "mesures": [
+        {
+          "objet": "soins_courants_ville",
+          "valeurs": {"soins_courants": 0.493},
+          "unite": "Md€",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_cns2026_f12",
+          "reference": "DREES, Les dépenses de santé en 2025 (édition 2026), fiche 12 « Les soins des médecins spécialistes », tableau 2 « Décomposition par spécialité des montants des soins courants des médecins spécialistes en ville (hors médecins généralistes) en 2025 », colonne « Total », ligne « Dermato-vénérologie », p. 3 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/cns-2026-fiche12-extrait.txt.",
+          "date_controle": "2026-12-07"
+        }
+      ],
+      "parts": [
+        {
+          "valeur": 0.028099,
+          "unite": "part",
+          "annee": 2025,
+          "statut": "calcule",
+          "source": "drees_cns2026_f12",
+          "reference": "DREES, Les dépenses de santé en 2025 (édition 2026), fiche 12 « Les soins des médecins spécialistes », tableau 2 « Décomposition par spécialité des montants des soins courants des médecins spécialistes en ville (hors médecins généralistes) en 2025 », colonne « Total », ligne « Dermato-vénérologie », p. 3 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/cns-2026-fiche12-extrait.txt.",
+          "date_controle": "2026-12-07",
+          "methode": "Soins de la spécialité (fiche 12, tableau 2) ÷ montant de l’offreur « Médecins spécialistes (dont imagerie) » de la CSBM (postes p21120_p21412 et p22200, tous financeurs, même édition ; 17,545 Md€) : 2,8 %. Même champ que l’offreur : la part appliquée à son montant redonne le montant de la source."
+        }
+      ],
+      "champ_court": "soins courants en ville, tous financeurs (comptes de la santé)",
+      "principal": ["soins_courants"]
+    },
+    {
+      "id": "spec_orthopedie",
+      "libelle": "Chirurgie orthopédique et traumatologie",
+      "court": "Chirurgie orthopédique",
+      "type": "specialite",
+      "noeuds": ["ms"],
+      "meme_champ": true,
+      "champ": "Soins courants de médecins spécialistes en ville (cabinets libéraux et centres de santé), tous financeurs, tels que les décompte la DREES dans les comptes de la santé (édition 2026) : hors médecins généralistes, radiologues, anatomo-cytopathologistes, stomatologues et dépenses de prévention. Même champ que l’offreur « Médecins spécialistes » du diagramme, imagerie exclue.",
+      "mesures": [
+        {
+          "objet": "soins_courants_ville",
+          "valeurs": {"soins_courants": 0.481},
+          "unite": "Md€",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_cns2026_f12",
+          "reference": "DREES, Les dépenses de santé en 2025 (édition 2026), fiche 12 « Les soins des médecins spécialistes », tableau 2 « Décomposition par spécialité des montants des soins courants des médecins spécialistes en ville (hors médecins généralistes) en 2025 », colonne « Total », ligne « Chirurgie orthopédique et traumatologie », p. 3 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/cns-2026-fiche12-extrait.txt.",
+          "date_controle": "2026-12-07"
+        }
+      ],
+      "parts": [
+        {
+          "valeur": 0.027415,
+          "unite": "part",
+          "annee": 2025,
+          "statut": "calcule",
+          "source": "drees_cns2026_f12",
+          "reference": "DREES, Les dépenses de santé en 2025 (édition 2026), fiche 12 « Les soins des médecins spécialistes », tableau 2 « Décomposition par spécialité des montants des soins courants des médecins spécialistes en ville (hors médecins généralistes) en 2025 », colonne « Total », ligne « Chirurgie orthopédique et traumatologie », p. 3 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/cns-2026-fiche12-extrait.txt.",
+          "date_controle": "2026-12-07",
+          "methode": "Soins de la spécialité (fiche 12, tableau 2) ÷ montant de l’offreur « Médecins spécialistes (dont imagerie) » de la CSBM (postes p21120_p21412 et p22200, tous financeurs, même édition ; 17,545 Md€) : 2,7 %. Même champ que l’offreur : la part appliquée à son montant redonne le montant de la source."
+        }
+      ],
+      "champ_court": "soins courants en ville, tous financeurs (comptes de la santé)",
+      "principal": ["soins_courants"]
+    },
+    {
+      "id": "spec_anesthesie",
+      "libelle": "Anesthésie, réanimation chirurgicale et réanimation médicale",
+      "court": "Anesthésie-réanimation",
+      "type": "specialite",
+      "noeuds": ["ms"],
+      "meme_champ": true,
+      "champ": "Soins courants de médecins spécialistes en ville (cabinets libéraux et centres de santé), tous financeurs, tels que les décompte la DREES dans les comptes de la santé (édition 2026) : hors médecins généralistes, radiologues, anatomo-cytopathologistes, stomatologues et dépenses de prévention. Même champ que l’offreur « Médecins spécialistes » du diagramme, imagerie exclue.",
+      "mesures": [
+        {
+          "objet": "soins_courants_ville",
+          "valeurs": {"soins_courants": 0.342},
+          "unite": "Md€",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_cns2026_f12",
+          "reference": "DREES, Les dépenses de santé en 2025 (édition 2026), fiche 12 « Les soins des médecins spécialistes », tableau 2 « Décomposition par spécialité des montants des soins courants des médecins spécialistes en ville (hors médecins généralistes) en 2025 », colonne « Total », ligne « Anesthésie, réanimation chirurgicale et réanimation médicale », p. 3 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/cns-2026-fiche12-extrait.txt.",
+          "date_controle": "2026-12-07"
+        }
+      ],
+      "parts": [
+        {
+          "valeur": 0.019493,
+          "unite": "part",
+          "annee": 2025,
+          "statut": "calcule",
+          "source": "drees_cns2026_f12",
+          "reference": "DREES, Les dépenses de santé en 2025 (édition 2026), fiche 12 « Les soins des médecins spécialistes », tableau 2 « Décomposition par spécialité des montants des soins courants des médecins spécialistes en ville (hors médecins généralistes) en 2025 », colonne « Total », ligne « Anesthésie, réanimation chirurgicale et réanimation médicale », p. 3 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/cns-2026-fiche12-extrait.txt.",
+          "date_controle": "2026-12-07",
+          "methode": "Soins de la spécialité (fiche 12, tableau 2) ÷ montant de l’offreur « Médecins spécialistes (dont imagerie) » de la CSBM (postes p21120_p21412 et p22200, tous financeurs, même édition ; 17,545 Md€) : 1,9 %. Même champ que l’offreur : la part appliquée à son montant redonne le montant de la source."
+        }
+      ],
+      "champ_court": "soins courants en ville, tous financeurs (comptes de la santé)",
+      "principal": ["soins_courants"]
+    },
+    {
+      "id": "imagerie",
+      "libelle": "Imagerie médicale (actes et forfaits techniques)",
+      "court": "Imagerie médicale",
+      "type": "specialite",
+      "noeuds": ["ms"],
+      "meme_champ": true,
+      "champ": "Soins d’imagerie médicale de la CSBM (poste p22200 : actes et forfaits techniques), tous financeurs, comptes de la santé de la DREES. Même champ que l’offreur « Médecins spécialistes (dont imagerie) » du diagramme.",
+      "mesures": [
+        {
+          "objet": "soins_courants_ville",
+          "valeurs": {"soins_courants": 4.641863},
+          "unite": "Md€",
+          "annee": 2021,
+          "statut": "officiel",
+          "source": "drees_cns",
+          "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p22200 « Imagerie », financeurs f110, f120, f200, f300 ; années 2021. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
+          "date_controle": "2026-12-06"
+        },
+        {
+          "objet": "soins_courants_ville",
+          "valeurs": {"soins_courants": 4.84963},
+          "unite": "Md€",
+          "annee": 2022,
+          "statut": "officiel",
+          "source": "drees_cns",
+          "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p22200 « Imagerie », financeurs f110, f120, f200, f300 ; années 2022. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
+          "date_controle": "2026-12-06"
+        },
+        {
+          "objet": "soins_courants_ville",
+          "valeurs": {"soins_courants": 5.172141},
+          "unite": "Md€",
+          "annee": 2023,
+          "statut": "officiel",
+          "source": "drees_cns",
+          "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p22200 « Imagerie », financeurs f110, f120, f200, f300 ; années 2023. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
+          "date_controle": "2026-12-06"
+        },
+        {
+          "objet": "soins_courants_ville",
+          "valeurs": {"soins_courants": 5.528173},
+          "unite": "Md€",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "drees_cns",
+          "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p22200 « Imagerie », financeurs f110, f120, f200, f300 ; années 2024. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
+          "date_controle": "2026-12-06"
+        },
+        {
+          "objet": "soins_courants_ville",
+          "valeurs": {"soins_courants": 5.761126},
+          "unite": "Md€",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_cns",
+          "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p22200 « Imagerie », financeurs f110, f120, f200, f300 ; années 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
+          "date_controle": "2026-12-06"
+        }
+      ],
+      "parts": [
+        {
+          "valeur": 0.32764,
+          "unite": "part",
+          "annee": 2021,
+          "statut": "calcule",
+          "source": "drees_cns",
+          "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p22200 « Imagerie » et p21120_p21412, financeurs f110, f120, f200, f300 ; années 2021. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
+          "date_controle": "2026-12-06",
+          "methode": "Imagerie (p22200) ÷ montant de l’offreur « Médecins spécialistes (dont imagerie) » (p21120_p21412 + p22200), même source et même champ."
+        },
+        {
+          "valeur": 0.326312,
+          "unite": "part",
+          "annee": 2022,
+          "statut": "calcule",
+          "source": "drees_cns",
+          "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p22200 « Imagerie » et p21120_p21412, financeurs f110, f120, f200, f300 ; années 2022. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
+          "date_controle": "2026-12-06",
+          "methode": "Imagerie (p22200) ÷ montant de l’offreur « Médecins spécialistes (dont imagerie) » (p21120_p21412 + p22200), même source et même champ."
+        },
+        {
+          "valeur": 0.327433,
+          "unite": "part",
+          "annee": 2023,
+          "statut": "calcule",
+          "source": "drees_cns",
+          "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p22200 « Imagerie » et p21120_p21412, financeurs f110, f120, f200, f300 ; années 2023. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
+          "date_controle": "2026-12-06",
+          "methode": "Imagerie (p22200) ÷ montant de l’offreur « Médecins spécialistes (dont imagerie) » (p21120_p21412 + p22200), même source et même champ."
+        },
+        {
+          "valeur": 0.329384,
+          "unite": "part",
+          "annee": 2024,
+          "statut": "calcule",
+          "source": "drees_cns",
+          "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p22200 « Imagerie » et p21120_p21412, financeurs f110, f120, f200, f300 ; années 2024. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
+          "date_controle": "2026-12-06",
+          "methode": "Imagerie (p22200) ÷ montant de l’offreur « Médecins spécialistes (dont imagerie) » (p21120_p21412 + p22200), même source et même champ."
+        },
+        {
+          "valeur": 0.32836,
+          "unite": "part",
+          "annee": 2025,
+          "statut": "calcule",
+          "source": "drees_cns",
+          "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p22200 « Imagerie » et p21120_p21412, financeurs f110, f120, f200, f300 ; années 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
+          "date_controle": "2026-12-06",
+          "methode": "Imagerie (p22200) ÷ montant de l’offreur « Médecins spécialistes (dont imagerie) » (p21120_p21412 + p22200), même source et même champ."
+        }
+      ],
+      "champ_court": "soins courants en ville, tous financeurs (comptes de la santé)",
+      "principal": ["soins_courants"]
+    },
+    {
+      "id": "mg_hors_mep",
+      "libelle": "Médecins généralistes hors médecins à expertise particulière (MEP)",
+      "court": "MG hors MEP",
+      "type": "specialite",
+      "noeuds": ["mg"],
+      "meme_champ": true,
+      "champ": "Soins courants de médecins généralistes en ville (cabinets libéraux et centres de santé), tous financeurs, tels que les décompte la DREES dans les comptes de la santé. Même champ que l’offreur « Médecins généralistes » du diagramme.",
+      "mesures": [
+        {
+          "objet": "soins_courants_ville",
+          "valeurs": {"soins_courants": 10.672},
+          "unite": "Md€",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "drees_cns2025_f04",
+          "reference": "DREES, Les dépenses de santé en 2024 (édition 2025), fiche 4 « Les soins des médecins généralistes », tableau 4 « Décomposition des soins courants en cabinet libéral par type de médecin généraliste en 2024 », colonne « Total en ville », ligne « Médecine générale », p. 5 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/cns-2025-fiche04-extrait.txt.",
+          "date_controle": "2026-12-07",
+          "note": "Édition 2025 des comptes de la santé : le total en ville y est de 11 283 M€, contre 11 391 M€ pour 2024 dans l’édition 2026 qui sert de base au diagramme (révision)."
+        },
+        {
+          "objet": "soins_courants_ville",
+          "valeurs": {"soins_courants": 11.413},
+          "unite": "Md€",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_cns2026_f11",
+          "reference": "DREES, Les dépenses de santé en 2025 (édition 2026), fiche 11 « Les soins des médecins généralistes », tableau 4 « Décomposition des soins courants par type de médecin généraliste en 2025 », colonne « Total en ville », ligne « Médecine générale », p. 4 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/cns-2026-fiche11-extrait.txt.",
+          "date_controle": "2026-12-07"
+        }
+      ],
+      "parts": [
+        {
+          "valeur": 0.945848,
+          "unite": "part",
+          "annee": 2024,
+          "statut": "calcule",
+          "source": "drees_cns2025_f04",
+          "reference": "DREES, Les dépenses de santé en 2024 (édition 2025), fiche 4 « Les soins des médecins généralistes », tableau 4 « Décomposition des soins courants en cabinet libéral par type de médecin généraliste en 2024 », colonne « Total en ville », ligne « Médecine générale », p. 5 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/cns-2025-fiche04-extrait.txt.",
+          "date_controle": "2026-12-07",
+          "methode": "Soins du type de médecin ÷ total des soins de médecins généralistes en ville de la même édition (11283 M€) : 94,6 %. Part calculée dans l’édition 2025, appliquée au montant 2024 de l’édition 2026 (révision à la hausse de 108 M€ du total) : hypothèse de structure inchangée."
+        },
+        {
+          "valeur": 0.945411,
+          "unite": "part",
+          "annee": 2025,
+          "statut": "calcule",
+          "source": "drees_cns2026_f11",
+          "reference": "DREES, Les dépenses de santé en 2025 (édition 2026), fiche 11 « Les soins des médecins généralistes », tableau 4 « Décomposition des soins courants par type de médecin généraliste en 2025 », colonne « Total en ville », ligne « Médecine générale », p. 4 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/cns-2026-fiche11-extrait.txt.",
+          "date_controle": "2026-12-07",
+          "methode": "Soins du type de médecin ÷ total des soins de médecins généralistes en ville de la même édition (12072 M€) : 94,5 %. Même édition que le montant de l’offreur : la part appliquée à son montant redonne le montant de la source."
+        }
+      ],
+      "champ_court": "soins courants en ville, tous financeurs (comptes de la santé)",
+      "principal": ["soins_courants"]
+    },
+    {
+      "id": "mg_mep",
+      "libelle": "Médecins généralistes à expertise particulière (MEP, exclusifs ou non)",
+      "court": "MG à expertise particulière (MEP)",
+      "type": "specialite",
+      "noeuds": ["mg"],
+      "meme_champ": true,
+      "champ": "Soins courants de médecins généralistes en ville (cabinets libéraux et centres de santé), tous financeurs, tels que les décompte la DREES dans les comptes de la santé. Même champ que l’offreur « Médecins généralistes » du diagramme.",
+      "mesures": [
+        {
+          "objet": "soins_courants_ville",
+          "valeurs": {"soins_courants": 0.611},
+          "unite": "Md€",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "drees_cns2025_f04",
+          "reference": "DREES, Les dépenses de santé en 2024 (édition 2025), fiche 4 « Les soins des médecins généralistes », tableau 4 « Décomposition des soins courants en cabinet libéral par type de médecin généraliste en 2024 », colonne « Total en ville », ligne « Médecins à expertise particulière », p. 5 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/cns-2025-fiche04-extrait.txt.",
+          "date_controle": "2026-12-07",
+          "note": "Édition 2025 des comptes de la santé : le total en ville y est de 11 283 M€, contre 11 391 M€ pour 2024 dans l’édition 2026 qui sert de base au diagramme (révision)."
+        },
+        {
+          "objet": "soins_courants_ville",
+          "valeurs": {"soins_courants": 0.659},
+          "unite": "Md€",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_cns2026_f11",
+          "reference": "DREES, Les dépenses de santé en 2025 (édition 2026), fiche 11 « Les soins des médecins généralistes », tableau 4 « Décomposition des soins courants par type de médecin généraliste en 2025 », colonne « Total en ville », ligne « Médecins à expertise particulière », p. 4 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/cns-2026-fiche11-extrait.txt.",
+          "date_controle": "2026-12-07"
+        }
+      ],
+      "parts": [
+        {
+          "valeur": 0.054152,
+          "unite": "part",
+          "annee": 2024,
+          "statut": "calcule",
+          "source": "drees_cns2025_f04",
+          "reference": "DREES, Les dépenses de santé en 2024 (édition 2025), fiche 4 « Les soins des médecins généralistes », tableau 4 « Décomposition des soins courants en cabinet libéral par type de médecin généraliste en 2024 », colonne « Total en ville », ligne « Médecins à expertise particulière », p. 5 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/cns-2025-fiche04-extrait.txt.",
+          "date_controle": "2026-12-07",
+          "methode": "Soins du type de médecin ÷ total des soins de médecins généralistes en ville de la même édition (11283 M€) : 5,4 %. Part calculée dans l’édition 2025, appliquée au montant 2024 de l’édition 2026 (révision à la hausse de 108 M€ du total) : hypothèse de structure inchangée."
+        },
+        {
+          "valeur": 0.054589,
+          "unite": "part",
+          "annee": 2025,
+          "statut": "calcule",
+          "source": "drees_cns2026_f11",
+          "reference": "DREES, Les dépenses de santé en 2025 (édition 2026), fiche 11 « Les soins des médecins généralistes », tableau 4 « Décomposition des soins courants par type de médecin généraliste en 2025 », colonne « Total en ville », ligne « Médecins à expertise particulière », p. 4 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/cns-2026-fiche11-extrait.txt.",
+          "date_controle": "2026-12-07",
+          "methode": "Soins du type de médecin ÷ total des soins de médecins généralistes en ville de la même édition (12072 M€) : 5,5 %. Même édition que le montant de l’offreur : la part appliquée à son montant redonne le montant de la source."
+        }
+      ],
+      "champ_court": "soins courants en ville, tous financeurs (comptes de la santé)",
+      "principal": ["soins_courants"]
     }
   ],
   "ensembles": [
@@ -4073,6 +4738,173 @@
           "espic": [0.134663, 0.144804]
         }
       }
+    },
+    {
+      "id": "medecins_specialistes",
+      "libelle": "Médecins spécialistes (dont imagerie)",
+      "noeuds": ["ms"],
+      "membres": [
+        "spec_ophtalmologie",
+        "spec_cardiologie",
+        "spec_radiotherapie",
+        "spec_gynecologie",
+        "spec_psychiatrie",
+        "spec_orl",
+        "spec_pediatrie",
+        "spec_dermatologie",
+        "spec_orthopedie",
+        "spec_anesthesie",
+        "imagerie"
+      ],
+      "champ": "Soins courants de médecins spécialistes en ville hors imagerie (fiche 12 de la DREES, tableau 1) et imagerie du poste p22200 de la CSBM : même source que le nœud (comptes de la santé, édition 2026), tous financeurs.",
+      "total_source": [
+        {
+          "valeurs": {"soins_specialistes_hors_imagerie": 9.526},
+          "unite": "Md€",
+          "annee": 2021,
+          "statut": "officiel",
+          "source": "drees_cns2026_f12",
+          "reference": "DREES, Les dépenses de santé en 2025 (édition 2026), fiche 12 « Les soins des médecins spécialistes », tableau 1 « Consommation de soins courants de médecins spécialistes en ville (hors médecins généralistes) », ligne « Soins des médecins spécialistes (en millions d’euros) », p. 1 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/cns-2026-fiche12-extrait.txt.",
+          "date_controle": "2026-12-07"
+        },
+        {
+          "valeurs": {"soins_specialistes_hors_imagerie": 10.012},
+          "unite": "Md€",
+          "annee": 2022,
+          "statut": "officiel",
+          "source": "drees_cns2026_f12",
+          "reference": "DREES, Les dépenses de santé en 2025 (édition 2026), fiche 12 « Les soins des médecins spécialistes », tableau 1 « Consommation de soins courants de médecins spécialistes en ville (hors médecins généralistes) », ligne « Soins des médecins spécialistes (en millions d’euros) », p. 1 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/cns-2026-fiche12-extrait.txt.",
+          "date_controle": "2026-12-07"
+        },
+        {
+          "valeurs": {"soins_specialistes_hors_imagerie": 10.624},
+          "unite": "Md€",
+          "annee": 2023,
+          "statut": "officiel",
+          "source": "drees_cns2026_f12",
+          "reference": "DREES, Les dépenses de santé en 2025 (édition 2026), fiche 12 « Les soins des médecins spécialistes », tableau 1 « Consommation de soins courants de médecins spécialistes en ville (hors médecins généralistes) », ligne « Soins des médecins spécialistes (en millions d’euros) », p. 1 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/cns-2026-fiche12-extrait.txt.",
+          "date_controle": "2026-12-07"
+        },
+        {
+          "valeurs": {"soins_specialistes_hors_imagerie": 11.255},
+          "unite": "Md€",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "drees_cns2026_f12",
+          "reference": "DREES, Les dépenses de santé en 2025 (édition 2026), fiche 12 « Les soins des médecins spécialistes », tableau 1 « Consommation de soins courants de médecins spécialistes en ville (hors médecins généralistes) », ligne « Soins des médecins spécialistes (en millions d’euros) », p. 1 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/cns-2026-fiche12-extrait.txt.",
+          "date_controle": "2026-12-07"
+        },
+        {
+          "valeurs": {"soins_specialistes_hors_imagerie": 11.784},
+          "unite": "Md€",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_cns2026_f12",
+          "reference": "DREES, Les dépenses de santé en 2025 (édition 2026), fiche 12 « Les soins des médecins spécialistes », tableau 1 « Consommation de soins courants de médecins spécialistes en ville (hors médecins généralistes) », ligne « Soins des médecins spécialistes (en millions d’euros) », p. 1 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/cns-2026-fiche12-extrait.txt.",
+          "date_controle": "2026-12-07"
+        }
+      ],
+      "ecart_champ": [
+        {
+          "valeurs": {"total_source": 14.167863, "montant_noeud": 14.167568, "ecart": 0.000295},
+          "unite": "Md€",
+          "annee": 2021,
+          "statut": "calcule",
+          "source": "drees_cns2026_f12",
+          "reference": "DREES, Les dépenses de santé en 2025 (édition 2026), fiche 12 « Les soins des médecins spécialistes », tableau 1 « Consommation de soins courants de médecins spécialistes en ville (hors médecins généralistes) », ligne « Soins des médecins spécialistes (en millions d’euros) », p. 1 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/cns-2026-fiche12-extrait.txt. Imagerie et nœud : data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p21120_p21412 et p22200, financeurs f110, f120, f200, f300 ; années 2021. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
+          "date_controle": "2026-12-07",
+          "methode": "Soins de médecins spécialistes hors imagerie (fiche 12, tableau 1, arrondis au million d’euros) + imagerie (CSBM, p22200) moins montant du nœud (somme des postes p21120_p21412 et p22200 de la CSBM). Même source et même champ : l’écart est un écart d’arrondi."
+        },
+        {
+          "valeurs": {"total_source": 14.86163, "montant_noeud": 14.86196, "ecart": -0.00033},
+          "unite": "Md€",
+          "annee": 2022,
+          "statut": "calcule",
+          "source": "drees_cns2026_f12",
+          "reference": "DREES, Les dépenses de santé en 2025 (édition 2026), fiche 12 « Les soins des médecins spécialistes », tableau 1 « Consommation de soins courants de médecins spécialistes en ville (hors médecins généralistes) », ligne « Soins des médecins spécialistes (en millions d’euros) », p. 1 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/cns-2026-fiche12-extrait.txt. Imagerie et nœud : data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p21120_p21412 et p22200, financeurs f110, f120, f200, f300 ; années 2022. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
+          "date_controle": "2026-12-07",
+          "methode": "Soins de médecins spécialistes hors imagerie (fiche 12, tableau 1, arrondis au million d’euros) + imagerie (CSBM, p22200) moins montant du nœud (somme des postes p21120_p21412 et p22200 de la CSBM). Même source et même champ : l’écart est un écart d’arrondi."
+        },
+        {
+          "valeurs": {"total_source": 15.796141, "montant_noeud": 15.796052, "ecart": 0.000089},
+          "unite": "Md€",
+          "annee": 2023,
+          "statut": "calcule",
+          "source": "drees_cns2026_f12",
+          "reference": "DREES, Les dépenses de santé en 2025 (édition 2026), fiche 12 « Les soins des médecins spécialistes », tableau 1 « Consommation de soins courants de médecins spécialistes en ville (hors médecins généralistes) », ligne « Soins des médecins spécialistes (en millions d’euros) », p. 1 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/cns-2026-fiche12-extrait.txt. Imagerie et nœud : data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p21120_p21412 et p22200, financeurs f110, f120, f200, f300 ; années 2023. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
+          "date_controle": "2026-12-07",
+          "methode": "Soins de médecins spécialistes hors imagerie (fiche 12, tableau 1, arrondis au million d’euros) + imagerie (CSBM, p22200) moins montant du nœud (somme des postes p21120_p21412 et p22200 de la CSBM). Même source et même champ : l’écart est un écart d’arrondi."
+        },
+        {
+          "valeurs": {"total_source": 16.783173, "montant_noeud": 16.783366, "ecart": -0.000193},
+          "unite": "Md€",
+          "annee": 2024,
+          "statut": "calcule",
+          "source": "drees_cns2026_f12",
+          "reference": "DREES, Les dépenses de santé en 2025 (édition 2026), fiche 12 « Les soins des médecins spécialistes », tableau 1 « Consommation de soins courants de médecins spécialistes en ville (hors médecins généralistes) », ligne « Soins des médecins spécialistes (en millions d’euros) », p. 1 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/cns-2026-fiche12-extrait.txt. Imagerie et nœud : data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p21120_p21412 et p22200, financeurs f110, f120, f200, f300 ; années 2024. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
+          "date_controle": "2026-12-07",
+          "methode": "Soins de médecins spécialistes hors imagerie (fiche 12, tableau 1, arrondis au million d’euros) + imagerie (CSBM, p22200) moins montant du nœud (somme des postes p21120_p21412 et p22200 de la CSBM). Même source et même champ : l’écart est un écart d’arrondi."
+        },
+        {
+          "valeurs": {"total_source": 17.545126, "montant_noeud": 17.545163, "ecart": -0.000037},
+          "unite": "Md€",
+          "annee": 2025,
+          "statut": "calcule",
+          "source": "drees_cns2026_f12",
+          "reference": "DREES, Les dépenses de santé en 2025 (édition 2026), fiche 12 « Les soins des médecins spécialistes », tableau 1 « Consommation de soins courants de médecins spécialistes en ville (hors médecins généralistes) », ligne « Soins des médecins spécialistes (en millions d’euros) », p. 1 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/cns-2026-fiche12-extrait.txt. Imagerie et nœud : data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p21120_p21412 et p22200, financeurs f110, f120, f200, f300 ; années 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
+          "date_controle": "2026-12-07",
+          "methode": "Soins de médecins spécialistes hors imagerie (fiche 12, tableau 1, arrondis au million d’euros) + imagerie (CSBM, p22200) moins montant du nœud (somme des postes p21120_p21412 et p22200 de la CSBM). Même source et même champ : l’écart est un écart d’arrondi."
+        }
+      ]
+    },
+    {
+      "id": "medecins_generalistes",
+      "libelle": "Médecins généralistes",
+      "noeuds": ["mg"],
+      "membres": ["mg_hors_mep", "mg_mep"],
+      "champ": "Soins courants de médecins généralistes en ville (cabinets libéraux et centres de santé), tous financeurs, tels que les décompte la DREES dans les comptes de la santé. Même champ que l’offreur « Médecins généralistes » du diagramme.",
+      "total_source": [
+        {
+          "valeurs": {"total_en_ville": 11.283},
+          "unite": "Md€",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "drees_cns2025_f04",
+          "reference": "DREES, Les dépenses de santé en 2024 (édition 2025), fiche 4 « Les soins des médecins généralistes », tableau 4 « Décomposition des soins courants en cabinet libéral par type de médecin généraliste en 2024 », colonne « Total en ville », ligne « Médecins généralistes », p. 5 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/cns-2025-fiche04-extrait.txt.",
+          "date_controle": "2026-12-07"
+        },
+        {
+          "valeurs": {"total_en_ville": 12.072},
+          "unite": "Md€",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_cns2026_f11",
+          "reference": "DREES, Les dépenses de santé en 2025 (édition 2026), fiche 11 « Les soins des médecins généralistes », tableau 4 « Décomposition des soins courants par type de médecin généraliste en 2025 », colonne « Total en ville », ligne « Médecins généralistes », p. 4 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/cns-2026-fiche11-extrait.txt.",
+          "date_controle": "2026-12-07"
+        }
+      ],
+      "ecart_champ": [
+        {
+          "valeurs": {"total_source": 11.283, "montant_noeud": 11.391249, "ecart": -0.108249},
+          "unite": "Md€",
+          "annee": 2024,
+          "statut": "calcule",
+          "source": "drees_cns2025_f04",
+          "reference": "DREES, Les dépenses de santé en 2024 (édition 2025), fiche 4 « Les soins des médecins généralistes », tableau 4 « Décomposition des soins courants en cabinet libéral par type de médecin généraliste en 2024 », colonne « Total en ville », ligne « Médecins généralistes », p. 5 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/cns-2025-fiche04-extrait.txt. Nœud : data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p21110_p21411, financeurs f110, f120, f200, f300 ; années 2024. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
+          "date_controle": "2026-12-07",
+          "methode": "Total de la source (édition 2025 des comptes de la santé) moins montant du nœud (édition 2026). La différence est une révision du total de 2024 entre les deux éditions, non analysée plus avant."
+        },
+        {
+          "valeurs": {"total_source": 12.072, "montant_noeud": 12.072005, "ecart": -0.000005},
+          "unite": "Md€",
+          "annee": 2025,
+          "statut": "calcule",
+          "source": "drees_cns2026_f11",
+          "reference": "DREES, Les dépenses de santé en 2025 (édition 2026), fiche 11 « Les soins des médecins généralistes », tableau 4 « Décomposition des soins courants par type de médecin généraliste en 2025 », colonne « Total en ville », ligne « Médecins généralistes », p. 4 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/cns-2026-fiche11-extrait.txt. Nœud : data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p21110_p21411, financeurs f110, f120, f200, f300 ; années 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
+          "date_controle": "2026-12-07",
+          "methode": "Total de la source moins montant du nœud, de la même édition (2026) : écart d’arrondi."
+        }
+      ]
     }
   ],
   "lacunes": [
@@ -4102,25 +4934,35 @@
       "motif": "non publié à cette maille dans le jeu « comptes détaillés » lu."
     },
     {
-      "id": "etablissements_aphp",
-      "libelle": "Établissements : AP-HP, AP-HM, Hospices civils de Lyon et autres CHU isolés (niveau 2 de « CHU et CHR »)",
-      "motif": "non publié à cette maille dans les sources consultées ; compte financier de l’AP-HP (aphp.fr) inaccessible depuis l’environnement de travail. À collecter : produits versés par l’assurance maladie (titre 1) de chaque établissement, rapportés à ceux de la catégorie « CHU » de l’ATIH la même année.",
+      "id": "etablissements_chu_hors_aphp",
+      "libelle": "Établissements : Hospices civils de Lyon, AP-HM et autres CHU isolés (niveau 2 de « CHU et CHR »)",
+      "motif": "non publié à cette maille dans les sources consultées : la DREES isole l’AP-HP et regroupe les 31 autres centres hospitaliers régionaux (CHR) ; les comptes financiers des autres CHU (sites des établissements) n’ont pas été consultés. À collecter : produits versés par l’assurance maladie (titre 1) de chaque CHU, rapportés à ceux de la catégorie « Autres CHU et CHR » la même année."
+    },
+    {
+      "id": "aphp_compte_financier",
+      "libelle": "AP-HP : produits d’assurance maladie du compte financier (titre 1)",
+      "motif": "compte financier de l’AP-HP (aphp.fr) inaccessible depuis l’environnement de travail (hôte non autorisé). Utile pour confronter le poids DREES (recettes de tous titres) aux produits d’assurance maladie, rapportés à la catégorie « CHU » de l’ATIH.",
       "source": "aphp_cf_2023"
     },
     {
+      "id": "chr_poids_2025",
+      "libelle": "AP-HP et autres CHR : poids dans les recettes en 2025",
+      "motif": "non publié : la fiche de la DREES sur la situation économique et financière des hôpitaux publics en 2025 paraît dans l’édition 2027 des établissements de santé. Le poids 2024 est reporté, signalé comme tel."
+    },
+    {
       "id": "cliniques_groupes",
-      "libelle": "Cliniques privées : principaux groupes (niveau 2 de « Cliniques privées »)",
-      "motif": "source non consultée. À collecter : chiffre d’affaires ou produits de l’assurance maladie de chaque groupe, rapportés à ceux de l’ensemble des cliniques privées à but lucratif dans le même champ et la même année."
+      "libelle": "Cliniques privées : principaux groupes (Ramsay Santé, Elsan, Vivalto Santé, Almaviva Santé ; niveau 2 de « Cliniques privées »)",
+      "motif": "aucune publication des groupes n’a pu être consultée : les sites des groupes ne figurent pas parmi les hôtes accessibles depuis l’environnement de travail, et les chiffres relevés par recherche ne sont ni cités dans leur document d’origine, ni dans un champ comparable (chiffre d’affaires consolidé, France et international, établissements non sanitaires). À collecter : chiffre d’affaires France de chaque groupe (activité de soins), avec son champ, rapporté à celui de l’ensemble des cliniques privées à but lucratif (fiche 24 de la DREES sur les cliniques privées, recettes) la même année ; écart de champ avec le poste p12000 de la CSBM à afficher."
     },
     {
-      "id": "mg_mep",
-      "libelle": "Médecins généralistes : médecins à exercice particulier (MEP) et hors MEP (niveau 2 de « Médecins généralistes »)",
-      "motif": "source non consultée. À collecter : honoraires des généralistes MEP et hors MEP (par exemple, données de l’assurance maladie sur les honoraires des professionnels de santé libéraux), dans le même champ et la même année."
+      "id": "mg_mep_avant_2024",
+      "libelle": "Médecins généralistes : MEP et hors MEP en 2021, 2022 et 2023",
+      "motif": "non publié à cette maille dans les éditions consultées : la décomposition par type de médecin généraliste figure dans l’édition 2025 des comptes de la santé (données 2024) et l’édition 2026 (données 2025). Les honoraires par spécialité de l’Assurance Maladie (data.ameli.fr, licence ODbL) remontent à 2021, mais ils ne sont pas repris : leur champ (honoraires totaux des libéraux, dépassements compris) diffère de celui du nœud et leur répartition aussi (en 2025, MEP : 6,0 % des honoraires des généralistes dans ce jeu, contre 5,5 % des soins dans la fiche 11) ; extrait et motif dans sources/assurance-maladie-honoraires/LISEZMOI.md. Arbitrage laissé à l’auteur."
     },
     {
-      "id": "ms_specialites",
-      "libelle": "Médecins spécialistes : spécialités médicales (niveau 2 de « Médecins spécialistes »)",
-      "motif": "source non consultée. À collecter : honoraires par spécialité, dans le même champ et la même année ; ils remplaceraient le détail actuel par activité (soins de spécialistes, imagerie), tiré des comptes de la santé."
+      "id": "ms_specialites_2021_2024",
+      "libelle": "Médecins spécialistes : détail par spécialité en 2021 à 2024",
+      "motif": "non repris : l’édition 2025 des comptes de la santé (données 2024) publie une décomposition par spécialité de champ et de nomenclature différents (total en ville de 11 830 M€, contre 11 255 M€ pour 2024 dans l’édition 2026 ; la différence de 575 M€, calculée ici, correspond à l’anatomo-cytopathologie, la stomatologie et les spécialités non classées, 253 + 197 + 125 M€), non rapprochables ligne à ligne ; pour 2021 à 2023, éditions antérieures non consultées. Les honoraires par spécialité de l’Assurance Maladie (data.ameli.fr, licence ODbL) couvrent 2021 à 2025, mais ils ne sont pas repris : leur champ (honoraires totaux des libéraux, dépassements compris : 21,5 Md€ pour l’ensemble des spécialistes en 2025) diffère de celui du nœud (11,8 Md€ hors imagerie) et leur répartition aussi (anesthésistes-réanimateurs : 8,9 % contre 2,9 %) ; les mêler à la série 2025 de la DREES créerait une rupture. Extrait et motif dans sources/assurance-maladie-honoraires/LISEZMOI.md. Arbitrage laissé à l’auteur."
     },
     {
       "id": "etablissements_2023_2025",

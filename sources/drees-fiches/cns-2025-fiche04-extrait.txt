@@ -1,0 +1,141 @@
+===== Page 1 du PDF =====
+  04 Les soins des médecins généralistes
+   04     Les soins des médecins généralistes
+
+                    Fiche 04 •
+
+
+
+
+La consommation de soins courants des médecins généralistes en cabinet libéral
+s’élève à 10,7 milliards d’euros en 2024. Elle accélère nettement (+4,2 % après
++0,6 %), en raison de la revalorisation des tarifs de consultation en novembre 2023.
+Les dépassements d’honoraires représentent une très faible part des honoraires des
+médecins généralistes (2,4 %). Par ailleurs, les effectifs des médecins généralistes
+(hors salariés hospitaliers exclusifs) sont stables en 2024. La part des soins
+courants dispensée par les généralistes à la charge des ménages augmente de
+nouveau en 2024, et s’établit à 6,4 %, en hausse de 1,1 point du fait notamment du
+doublement de la participation forfaitaire en mai 2024.
+
+Les dépenses de soins courants des                               2023). En parallèle, le nombre de rencontres entre
+médecins généralistes s’accélèrent en                            des patients et des médecins généralistes baisse de
+2024                                                             2,4 % en 20241.
+
+La consommation de soins courants des médecins                   La croissance des soins courants des médecins gé-
+généralistes en ville s’élève, en 2024, à 11,3 milliards         néralistes en 2024 s’explique essentiellement par
+d’euros, soit 4,4 % de la consommation de soins et de            l’accélération des prix des honoraires (+4,9 %),
+biens médicaux (CSBM) [tableau 1]. Les soins assu-               après +1,4 % en 2023 et +0,5 % en 2022 (gra-
+rés par les médecins généralistes en cabinet libéral             phique 2). Cette hausse résulte de la revalorisation
+(95 % du total) affichent une dynamique nettement                des tarifs intervenue en 2023. En effet, depuis le
+plus soutenue en 2024 (+4,2 %) qu’en 2023 (+0,6 %),              1er novembre 2023, les consultations des médecins
+pour s’établir à 10,7 milliards d’euros. Ils augmentent          généralistes conventionnés avec l’Assurance mala-
+davantage que le PIB en valeur (+3,3 %).                         die ont été revalorisées de 1,50 euro en métropole
+                                                                 (de 25 euros à 26,50 euros, pour une consultation
+À la suite de la crise liée au Covid-19, l’augmenta-             en secteur 1) et de 1,80 euro dans les départements
+tion de l’activité des médecins généralistes a été               et régions d’outre-mer (DROM). À la suite de la si-
+portée par une croissance soutenue du volume de                  gnature de la convention médicale le 4 juin 2024, le
+soins jusqu’en 2022 (graphique 1). Depuis, le vo-                tarif est passé à 30 euros le 22 décembre 2024, ce
+lume de soins diminue (-0,8 %, après -0,7 % en                   qui a un effet marginal sur les dépenses en 2024.
+
+Tableau 1 Consommation de soins courants de médecins généralistes en ville
+                                                               2014       2020       2021       2022       2023       2024
+ Soins en cabinet libéral (en millions d’euros)               9 480       9 748      9 868     10 217     10 282     10 709
+ Honoraires1                                                  8 692       7 514      7 762      7 911      7 860      8 236
+ Contrats et assimilés2                                        183        1 715      1 627      1 799      1 983      2 050
+ Prise en charge des cotisations                               605        519         480        507        438        424
+ Évolution (en %)                                               1,6       -3,8        1,2        3,5        0,6        4,2
+     dont volume (en %)                                         1,4       -5,9        3,0        3,0        -0,7       -0,8
+     dont prix (en %)                                           0,2        2,2        -1,7       0,5        1,4        4,9
+ Soins en centre de santé (en millions d’euros)                182        308         314        396        487        574
+ Soins en ville (en millions d’euros)                         9 662      10 056     10 182     10 613     10 769     11 283
+1. Les honoraires sont versés au titre des consultations, des visites, des actes techniques et des téléconsultations.
+2. Ce poste comprend les rémunérations liées aux contrats, les dépenses forfaitaires, les aides liées à la télétransmission, le
+forfait patientèle médecin traitant (FPMT) et le dispositif d’indemnisation de la perte d’activité (Dipa).
+Lecture > En 2024, la consommation de soins de médecins généralistes en cabinet libéral s’élève à 10 709 millions d'euros,
+dont 424 millions d’euros de prise en charge des cotisations sociales par l'Assurance maladie. Elle augmente en 2024 de 4,2 %
+en valeur. Cette évolution se décompose en une baisse de 0,8 % du volume de soins et en une hausse de 4,9 % du prix.
+Sources > DREES, comptes de la santé ; Insee pour les indices de prix.
+
+
+
+
+1 Le volume de soins est calculé comme la valeur des             ou le nombre de soins prodigués au cours des ren-
+soins déflatée par les prix. La dynamique des volumes            contres évoluent d’une année sur l’autre (glossaire).
+de soins peut différer de celle des rencontres si le type
+
+
+
+42                      Les dépenses de santé en 2024 > Édition 2025 > DREES
+
+===== Page 5 du PDF =====
+04     Les soins des médecins généralistes
+
+
+
+
+     Tableau 4 Décomposition des soins courants en cabinet libéral par type de médecin
+     généraliste en 2024
+                                                                                                                  En millions d’euros
+                                                          Cabinets libéraux           Centres de santé              Total en ville
+      Médecine générale                                          10 098                       574                       10 672
+      Médecins à expertise particulière                           611                          0                          611
+          Exclusive                                               455                          0                          455
+          Non exclusive                                           156                          0                          156
+      Total médecins généralistes                                10 709                       574                       11 283
+     Note > Les médecins généralistes incluent ceux qui pratiquent la médecine générale exclusive ainsi que ceux ayant une
+     expertise particulière. Les médecins à expertise particulière assurent des soins relevant d’une compétence complémentaire.
+     Ils peuvent être exclusifs, c’est-à-dire qu’ils pratiquent uniquement cet exercice particulier, ou non exclusifs, c’est-à-dire qu’ils
+     pratiquent celui-ci en complément de la médecine générale.
+     Source > DREES, comptes de la santé.
+
+
+
+     Graphique 4 Part des dépassements dans les honoraires des médecins généralistes
+                                  Cabinets libéraux secteur 1                             Cabinets libéraux hors secteur 1
+                                  Total en cabinet libéral                                Centres de santé
+                                  Total en ville
+              En %
+       25
+
+
+
+       20
+
+
+
+       15
+
+
+
+       10
+
+
+
+          5
+
+
+
+          0
+                          2021                         2022                          2023                          2024
+     Source > DREES, comptes de la santé.
+
+     Depuis 2021, la part des dépenses                                    Les 6,4 % restants (soit 681 millions d’euros en
+     de médecins généralistes financée par les                            2024) sont payés directement par les ménages. Ce
+     ménages augmente                                                     reste à charge augmente (+1,1 point des soins cou-
+                                                                          rants de généralistes), suite au doublement de la
+     En 2024, la Sécurité sociale finance 77,8 % de la                    participation forfaitaire sur les consultations et les
+     consommation de soins de médecine générale (ta-                      actes médicaux en vigueur depuis le 15 mai 20241.
+     bleau 5), l’État (aide médicale de l’État [AME], prise               Il dépasse ainsi le niveau antérieur à la crise sani-
+     en charge des dépenses des anciens combattants)                      taire (graphique 5). ■
+     0,3 % et les organismes complémentaires 15,5 %.
+
+
+
+
+     1 Les participations forfaitaires ne peuvent pas être                répercute nécessairement sur le reste à charge des mé-
+     prises en charge par les organismes complémentaires,                 nages.
+     de sorte que la hausse des participations forfaitaires se
+
+
+
+     46                   Les dépenses de santé en 2024 > Édition 2025 > DREES

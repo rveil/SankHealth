@@ -14,7 +14,11 @@
 //   - notes d'analyse des comptes financiers de l'ATIH (exercices 2020, 2021 et
 //     2022) : extraits dans sources/atih/ ;
 //   - comptes de la santé de la DREES (jeu « cns_financement ») : extrait
-//     sources/drees/cns_financement-2021-2025.csv, lu par ce script.
+//     sources/drees/cns_financement-2021-2025.csv, lu par ce script ;
+//   - fiches de la DREES (comptes de la santé, éditions 2025 et 2026 ; Les
+//     établissements de santé, éditions 2023 à 2026) : extraits des pages
+//     citées dans sources/drees-fiches/ (spécialités médicales, généralistes à
+//     exercice particulier, poids de l'AP-HP et des autres CHR).
 //
 // Règle de fond : un montant par organisme est donné dans son champ d'origine,
 // nommé. Pour le rattacher à un nœud du diagramme, on en tire une part (clé de
@@ -28,7 +32,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { versTexte } from './json.mjs';
-import { lireExtrait, appliquer } from './importer-drees.mjs';
+import { lireExtrait, appliquer, montantsPoste } from './importer-drees.mjs';
 
 const RACINE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const SORTIE = 'data/organismes.json';
@@ -305,6 +309,99 @@ export function appliquerPoids(consommation) {
   for (const o of consommation.offreurs) if (poids[o.id]) o.drees.poids = poids[o.id];
 }
 
+// ---------------------------------------------------------------------------
+// 5. Niveau fin de l'offre de soins (version 0.10.0) : spécialités médicales,
+// généralistes à exercice particulier, AP-HP et autres CHR.
+//
+// Sources : fiches des publications de la DREES, extraits des pages citées dans
+// sources/drees-fiches/ (adresse, date de consultation et empreintes dans le
+// LISEZMOI). Les montants sont dans le champ de la source (Md€) ; les parts qui
+// les rattachent à l'offreur du diagramme sont calculées, et l'écart de champ
+// est affiché (ensembles « medecins_specialistes » et « medecins_generalistes »).
+// ---------------------------------------------------------------------------
+
+export const DATE_FICHES = '2026-12-07';
+const D_FICHES = 'sources/drees-fiches/';
+export const FICHES = {
+  drees_cns2026_f11: { fichier: D_FICHES + 'cns-2026-fiche11-extrait.txt', titre: 'DREES, Les dépenses de santé en 2025 (édition 2026), fiche 11 « Les soins des médecins généralistes »' },
+  drees_cns2026_f12: { fichier: D_FICHES + 'cns-2026-fiche12-extrait.txt', titre: 'DREES, Les dépenses de santé en 2025 (édition 2026), fiche 12 « Les soins des médecins spécialistes »' },
+  drees_cns2025_f04: { fichier: D_FICHES + 'cns-2025-fiche04-extrait.txt', titre: 'DREES, Les dépenses de santé en 2024 (édition 2025), fiche 4 « Les soins des médecins généralistes »' },
+  drees_es2023_f07: { fichier: D_FICHES + 'es-2023-fiche07-extrait.txt', titre: 'DREES, Les établissements de santé en 2021 (Les Dossiers de la DREES n° 111, juillet 2023), fiche 7 « La situation économique et financière des hôpitaux publics »' },
+  drees_es2024_f27: { fichier: D_FICHES + 'es-2024-fiche27-extrait.txt', titre: 'DREES, Les établissements de santé en 2022 (édition 2024), fiche 27 « La situation économique et financière des hôpitaux publics »' },
+  drees_es2025_f23: { fichier: D_FICHES + 'es-2025-fiche23-extrait.txt', titre: 'DREES, Les établissements de santé en 2023 (édition 2025), fiche 23 « La situation économique et financière des hôpitaux publics »' },
+  drees_es2026_f25: { fichier: D_FICHES + 'es-2026-fiche25-extrait.txt', titre: 'DREES, Les établissements de santé en 2024 (édition 2026), fiche 25 « La situation économique et financière des hôpitaux publics »' },
+};
+const refFiche = (source, detail, page) => `${FICHES[source].titre}, ${detail}, p. ${page} du PDF de la fiche. Extrait conservé dans ${FICHES[source].fichier}.`;
+
+// Médecins spécialistes (hors imagerie) : tableau 2 de la fiche 12 (édition 2026), colonne « Total »,
+// soins courants en ville (cabinets libéraux et centres de santé), en M€, année 2025. Les dix spécialités
+// les plus dépensières (« evolution » et « structure » : colonnes de la même ligne, pour le contrôle de transcription).
+export const SPECIALITES_2025 = [
+  { id: 'spec_ophtalmologie', libelle: 'Ophtalmologie', court: 'Ophtalmologie', ligne: /^\s*Ophtalmologie\b/, total: 2307, evolution: '+5,1', structure: '19,6' },
+  { id: 'spec_cardiologie', libelle: 'Pathologie cardio-vasculaire et médecine vasculaire', court: 'Cardiologie et médecine vasculaire', ligne: /^\s*Pathologie cardio-vasculaire et/, total: 1674, evolution: '+6,7', structure: '14,2' },
+  { id: 'spec_radiotherapie', libelle: 'Oncologie radiothérapeute et radiothérapie', court: 'Radiothérapie', ligne: /^\s*Oncologie radiothérapeute et/, total: 1278, evolution: '+1,4', structure: '10,8' },
+  { id: 'spec_gynecologie', libelle: 'Gynécologie obstétrique et médicale', court: 'Gynécologie', ligne: /^\s*Gynécologie obstétrique et/, total: 992, evolution: '+1,8', structure: '8,4' },
+  { id: 'spec_psychiatrie', libelle: 'Psychiatrie et neuropsychiatrie', court: 'Psychiatrie', ligne: /^\s*Psychiatrie\s*$|^\s*et neuropsychiatrie/, total: 927, evolution: '+6,6', structure: '7,9' },
+  { id: 'spec_orl', libelle: 'Oto-rhino-laryngologie', court: 'ORL', ligne: /^\s*Oto-rhino-laryngologie\b/, total: 521, evolution: '+2,0', structure: '4,4' },
+  { id: 'spec_pediatrie', libelle: 'Pédiatrie et psychiatrie de l’enfant et de l’adolescent', court: 'Pédiatrie', ligne: /^\s*Pédiatrie et psychiatrie de l/, total: 512, evolution: '+4,1', structure: '4,3' },
+  { id: 'spec_dermatologie', libelle: 'Dermato-vénérologie', court: 'Dermatologie', ligne: /^\s*Dermato-vénérologie\b/, total: 493, evolution: '+3,0', structure: '4,2' },
+  { id: 'spec_orthopedie', libelle: 'Chirurgie orthopédique et traumatologie', court: 'Chirurgie orthopédique', ligne: /^\s*Chirurgie orthopédique et/, total: 481, evolution: '+5,9', structure: '4,1' },
+  { id: 'spec_anesthesie', libelle: 'Anesthésie, réanimation chirurgicale et réanimation médicale', court: 'Anesthésie-réanimation', ligne: /^\s*Anesthésie, réanimation/, total: 342, evolution: '+3,3', structure: '2,9' },
+];
+// Tableau 1 de la fiche 12 (page 1 du PDF), ligne « Soins des médecins spécialistes », M€, tous les ans.
+export const SPECIALISTES_TOTAL = { 2021: 9526, 2022: 10012, 2023: 10624, 2024: 11255, 2025: 11784 };
+export const PAGES_F12 = { tableau1: 1, tableau2: 3 };
+
+// Médecins généralistes : tableau 4 (soins courants par type de médecin généraliste, total en ville), M€.
+export const GENERALISTES = {
+  2024: { source: 'drees_cns2025_f04', page: 5, hors_mep: 10672, mep: 611, total: 11283, detail: 'tableau 4 « Décomposition des soins courants en cabinet libéral par type de médecin généraliste en 2024 », colonne « Total en ville »' },
+  2025: { source: 'drees_cns2026_f11', page: 4, hors_mep: 11413, mep: 659, total: 12072, detail: 'tableau 4 « Décomposition des soins courants par type de médecin généraliste en 2025 », colonne « Total en ville »' },
+};
+
+// AP-HP et autres CHR : poids dans les recettes de l'ensemble des hôpitaux publics (hors SSA), en %, tableau 1 de la fiche
+// « La situation économique et financière des hôpitaux publics », colonne « Poids dans les recettes ».
+export const POIDS_CHR = {
+  2021: { source: 'drees_es2023_f07', page: 2, aphp: 9.2, autres: 29.5, edition: 'édition 2023' },
+  2022: { source: 'drees_es2024_f27', page: 2, aphp: 9.2, autres: 29.5, edition: 'édition 2024' },
+  2023: { source: 'drees_es2025_f23', page: 2, aphp: 9.1, autres: 29.7, edition: 'édition 2025' },
+  2024: { source: 'drees_es2026_f25', page: 2, aphp: 9.2, autres: 29.8, edition: 'édition 2026' },
+};
+
+const CHAMP_MS_FICHE = 'Soins courants de médecins spécialistes en ville (cabinets libéraux et centres de santé), tous financeurs, tels que les décompte la DREES dans les comptes de la santé (édition 2026) : hors médecins généralistes, radiologues, anatomo-cytopathologistes, stomatologues et dépenses de prévention. Même champ que l’offreur « Médecins spécialistes » du diagramme, imagerie exclue.';
+const CHAMP_MG_FICHE = 'Soins courants de médecins généralistes en ville (cabinets libéraux et centres de santé), tous financeurs, tels que les décompte la DREES dans les comptes de la santé. Même champ que l’offreur « Médecins généralistes » du diagramme.';
+const CHAMP_CHR = 'Poids dans les recettes de l’ensemble des hôpitaux publics (comptes de résultats des entités juridiques publiques, DGFiP, hors service de santé des armées), tous titres de recettes et toutes sources de financement. Champ de la DREES, distinct de la dépense hospitalière publique de la CSBM et des produits d’assurance maladie de l’ATIH.';
+
+// Groupes de niveau 2 (consommation.json, detail_offreurs) qui s'appuient sur ces organismes.
+export function groupesFins() {
+  const m = (id, libelle, court) => ({ id, libelle, ...(court ? { court } : {}), organisme: id });
+  return {
+    chu_chr: {
+      offreur: 'chu_chr', libelle: 'AP-HP et autres CHR (DREES)', regle: 'parts', denominateur: ['aphp', 'autres_chr'],
+      membres: [
+        { id: 'chu_aphp', libelle: 'AP-HP', court: 'AP-HP', organisme: 'aphp' },
+        { id: 'chu_autres', libelle: 'Autres CHU et CHR (31 CHR hors AP-HP)', court: 'Autres CHU et CHR', organisme: 'autres_chr' },
+      ],
+      attendus: ['Hospices civils de Lyon', 'AP-HM', 'autres CHU isolés'], lacune: 'etablissements_chu_hors_aphp',
+    },
+    mg: {
+      offreur: 'mg', libelle: 'selon le mode d’exercice (DREES)', regle: 'parts', meme_champ: true,
+      membres: [m('mg_hors_mep', 'Médecins généralistes hors médecins à expertise particulière (MEP)', 'MG hors MEP'), m('mg_mep', 'Médecins généralistes à expertise particulière (MEP, exclusifs ou non)', 'MG à expertise particulière (MEP)')],
+      lacune: 'mg_mep_avant_2024',
+    },
+    ms: {
+      offreur: 'ms', libelle: 'par spécialité (DREES)', regle: 'parts', meme_champ: true,
+      membres: [...SPECIALITES_2025.map(s => m(s.id, s.libelle, s.court)), m('imagerie', 'Imagerie médicale (actes et forfaits techniques)', 'Imagerie médicale')],
+      lacune: 'ms_specialites_2021_2024',
+    },
+  };
+}
+
+// Remplace, dans consommation.json, les groupes de niveau 2 qui portent des membres de ce lot.
+export function appliquerDetails(consommation) {
+  const g = groupesFins();
+  consommation.detail_offreurs = consommation.detail_offreurs.map(x => g[x.offreur] || x);
+}
+
 export function construire(table = lireExtrait(), oc = lireOc()) {
   const csbm = (annee, poste, code) => table[annee][poste].montants[code];
 
@@ -495,12 +592,23 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
   }));
   organismes.push(...categories);
 
-  // AP-HP : non isolable dans les sources consultées
+  // AP-HP et autres CHR : poids dans les recettes de l'ensemble des hôpitaux publics (DREES), 2021 à 2024.
+  // Pas de montant en Md€ : la source publie des poids, qui sont repris comme parts (statut officiel : valeurs publiées).
+  const ANNEES_CHR = Object.keys(POIDS_CHR).map(Number);
+  const poidsChr = (cle, quoi) => ANNEES_CHR.map(a => enr({
+    valeur: r6(POIDS_CHR[a][cle] / 100), unite: 'part', annee: a, statut: 'officiel', source: POIDS_CHR[a].source,
+    reference: refFiche(POIDS_CHR[a].source, `tableau 1 « Excédent ou déficit des hôpitaux publics », ligne « ${quoi} », colonne « Poids dans les recettes (%) »`, POIDS_CHR[a].page),
+    date_controle: DATE_FICHES,
+  }));
   organismes.push({
-    id: 'aphp', libelle: 'AP-HP', court: 'AP-HP', type: 'etablissement', noeuds: ['chu_chr'],
-    champ: 'Produits versés par l’assurance maladie (titre 1) de l’AP-HP : non relevés.',
-    absence: 'non publié à cette maille dans les sources consultées (la note de l’ATIH ne l’isole pas et la rattache vraisemblablement à la catégorie « CHU » ; son compte financier n’a pas pu être consulté)',
-    mesures: [],
+    id: 'aphp', libelle: 'AP-HP', court: 'AP-HP', type: 'etablissement', noeuds: ['chu_chr'], detail_de: 'chu',
+    champ: CHAMP_CHR + ' L’AP-HP est une seule entité juridique.',
+    mesures: [], parts: poidsChr('aphp', 'AP-HP'),
+  });
+  organismes.push({
+    id: 'autres_chr', libelle: 'Autres CHU et CHR (31 centres hospitaliers régionaux hors AP-HP)', court: 'Autres CHU et CHR', type: 'categorie_etablissements', noeuds: ['chu_chr'], detail_de: 'chu',
+    champ: CHAMP_CHR + ' Les 31 centres hospitaliers régionaux hors AP-HP, dont vraisemblablement les Hospices civils de Lyon et l’AP-HM, non isolés dans la source.',
+    mesures: [], parts: poidsChr('autres', 'Autres CHR'),
   });
   organismes.push({
     id: 'cliniques', libelle: 'Cliniques privées', court: 'Cliniques privées', type: 'categorie_etablissements', noeuds: ['cliniques'],
@@ -510,6 +618,57 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
       unite: 'Md€', annee: null, statut: 'officiel', source: 'drees_cns', reference: REF_DREES('p12000 « Soins hospitaliers privés »', 'f110, f120, f200, f300'), date_controle: DATE,
     })],
   });
+
+  // --- niveau fin de l'offre de soins (0.10.0) ----------------------------
+  const CODES_FIN = ['f110', 'f120', 'f200', 'f300'];
+  const totalPostes = (a, postes) => r6(postes.reduce((s, p) => s + CODES_FIN.reduce((t, c) => t + (montantsPoste(table, a, p)[c] || 0), 0), 0));
+  const msTotal = a => totalPostes(a, ['p21120_p21412', 'p22200']);
+  const pct1 = x => (100 * x).toFixed(1).replace('.', ',') + ' %';
+
+  // Médecins spécialistes : dix spécialités en 2025 (fiche 12, tableau 2) et imagerie (CSBM, toutes années).
+  for (const s of SPECIALITES_2025) {
+    const part = r6(s.total / 1000 / msTotal(2025));
+    const ref = refFiche('drees_cns2026_f12', `tableau 2 « Décomposition par spécialité des montants des soins courants des médecins spécialistes en ville (hors médecins généralistes) en 2025 », colonne « Total », ligne « ${s.libelle} »`, PAGES_F12.tableau2);
+    organismes.push({
+      id: s.id, libelle: s.libelle, court: s.court, type: 'specialite', noeuds: ['ms'], meme_champ: true, champ: CHAMP_MS_FICHE,
+      mesures: [enr({ valeurs: { soins_courants: md(s.total) }, unite: 'Md€', annee: 2025, statut: 'officiel', source: 'drees_cns2026_f12', reference: ref, date_controle: DATE_FICHES })],
+      parts: [enr({
+        valeur: part, unite: 'part', annee: 2025, statut: 'calcule', source: 'drees_cns2026_f12', reference: ref, date_controle: DATE_FICHES,
+        methode: `Soins de la spécialité (fiche 12, tableau 2) ÷ montant de l’offreur « Médecins spécialistes (dont imagerie) » de la CSBM (postes p21120_p21412 et p22200, tous financeurs, même édition ; ${msTotal(2025).toFixed(3).replace('.', ',')} Md€) : ${pct1(part)}. Même champ que l’offreur : la part appliquée à son montant redonne le montant de la source.`,
+      })],
+    });
+  }
+  const refImagerie = a => REF_DREES('p22200 « Imagerie »', 'f110, f120, f200, f300', String(a));
+  organismes.push({
+    id: 'imagerie', libelle: 'Imagerie médicale (actes et forfaits techniques)', court: 'Imagerie médicale', type: 'specialite', noeuds: ['ms'], meme_champ: true,
+    champ: 'Soins d’imagerie médicale de la CSBM (poste p22200 : actes et forfaits techniques), tous financeurs, comptes de la santé de la DREES. Même champ que l’offreur « Médecins spécialistes (dont imagerie) » du diagramme.',
+    mesures: ANNEES.map(a => enr({ valeurs: { soins_courants: totalPostes(a, ['p22200']) }, unite: 'Md€', annee: a, statut: 'officiel', source: 'drees_cns', reference: refImagerie(a), date_controle: DATE })),
+    parts: ANNEES.map(a => enr({
+      valeur: r6(totalPostes(a, ['p22200']) / msTotal(a)), unite: 'part', annee: a, statut: 'calcule', source: 'drees_cns', reference: REF_DREES('p22200 « Imagerie » et p21120_p21412', 'f110, f120, f200, f300', String(a)), date_controle: DATE,
+      methode: 'Imagerie (p22200) ÷ montant de l’offreur « Médecins spécialistes (dont imagerie) » (p21120_p21412 + p22200), même source et même champ.',
+    })),
+  });
+
+  // Médecins généralistes : hors MEP / MEP en 2024 (édition 2025) et 2025 (édition 2026).
+  const typesMg = [
+    { id: 'mg_hors_mep', cle: 'hors_mep', libelle: 'Médecins généralistes hors médecins à expertise particulière (MEP)', court: 'MG hors MEP', quoi: 'Médecine générale' },
+    { id: 'mg_mep', cle: 'mep', libelle: 'Médecins généralistes à expertise particulière (MEP, exclusifs ou non)', court: 'MG à expertise particulière (MEP)', quoi: 'Médecins à expertise particulière' },
+  ];
+  for (const t of typesMg) {
+    const refG = a => refFiche(GENERALISTES[a].source, `${GENERALISTES[a].detail}, ligne « ${t.quoi} »`, GENERALISTES[a].page);
+    const anneesG = Object.keys(GENERALISTES).map(Number);
+    organismes.push({
+      id: t.id, libelle: t.libelle, court: t.court, type: 'specialite', noeuds: ['mg'], meme_champ: true, champ: CHAMP_MG_FICHE,
+      mesures: anneesG.map(a => enr({
+        valeurs: { soins_courants: md(GENERALISTES[a][t.cle]) }, unite: 'Md€', annee: a, statut: 'officiel', source: GENERALISTES[a].source, reference: refG(a), date_controle: DATE_FICHES,
+        ...(a === 2024 ? { note: 'Édition 2025 des comptes de la santé : le total en ville y est de 11 283 M€, contre 11 391 M€ pour 2024 dans l’édition 2026 qui sert de base au diagramme (révision).' } : {}),
+      })),
+      parts: anneesG.map(a => enr({
+        valeur: r6(GENERALISTES[a][t.cle] / GENERALISTES[a].total), unite: 'part', annee: a, statut: 'calcule', source: GENERALISTES[a].source, reference: refG(a), date_controle: DATE_FICHES,
+        methode: `Soins du type de médecin ÷ total des soins de médecins généralistes en ville de la même édition (${GENERALISTES[a].total} M€) : ${pct1(GENERALISTES[a][t.cle] / GENERALISTES[a].total)}.${a === 2024 ? ' Part calculée dans l’édition 2025, appliquée au montant 2024 de l’édition 2026 (révision à la hausse de 108 M€ du total) : hypothèse de structure inchangée.' : ' Même édition que le montant de l’offreur : la part appliquée à son montant redonne le montant de la source.'}`,
+      })),
+    });
+  }
 
   // --- ensembles : base, total de la source, écart de champ --------------
   const amoNoeud = a => csbm(a, 'p00000', 'f110');
@@ -626,11 +785,47 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
     }),
   };
 
+  // --- niveau fin : spécialistes et généralistes (écart de champ) ---------
+  const refT1 = refFiche('drees_cns2026_f12', 'tableau 1 « Consommation de soins courants de médecins spécialistes en ville (hors médecins généralistes) », ligne « Soins des médecins spécialistes (en millions d’euros) »', PAGES_F12.tableau1);
+  const medecinsSpecialistes = {
+    id: 'medecins_specialistes', libelle: 'Médecins spécialistes (dont imagerie)', noeuds: ['ms'], membres: [...SPECIALITES_2025.map(x => x.id), 'imagerie'],
+    champ: 'Soins courants de médecins spécialistes en ville hors imagerie (fiche 12 de la DREES, tableau 1) et imagerie du poste p22200 de la CSBM : même source que le nœud (comptes de la santé, édition 2026), tous financeurs.',
+    total_source: Object.keys(SPECIALISTES_TOTAL).map(a => enr({
+      valeurs: { soins_specialistes_hors_imagerie: md(SPECIALISTES_TOTAL[a]) }, unite: 'Md€', annee: +a, statut: 'officiel', source: 'drees_cns2026_f12', reference: refT1, date_controle: DATE_FICHES,
+    })),
+    ecart_champ: ANNEES.map(a => {
+      const totalSource = r6(md(SPECIALISTES_TOTAL[a]) + totalPostes(a, ['p22200'])), noeud = msTotal(a);
+      return enr({
+        valeurs: { total_source: totalSource, montant_noeud: noeud, ecart: r6(totalSource - noeud) }, unite: 'Md€', annee: a, statut: 'calcule', source: 'drees_cns2026_f12',
+        reference: `${refT1} Imagerie et nœud : ${REF_DREES('p21120_p21412 et p22200', 'f110, f120, f200, f300', String(a))}`, date_controle: DATE_FICHES,
+        methode: 'Soins de médecins spécialistes hors imagerie (fiche 12, tableau 1, arrondis au million d’euros) + imagerie (CSBM, p22200) moins montant du nœud (somme des postes p21120_p21412 et p22200 de la CSBM). Même source et même champ : l’écart est un écart d’arrondi.',
+      });
+    }),
+  };
+  const refT4 = a => refFiche(GENERALISTES[a].source, `${GENERALISTES[a].detail}, ligne « Médecins généralistes »`, GENERALISTES[a].page);
+  const medecinsGeneralistes = {
+    id: 'medecins_generalistes', libelle: 'Médecins généralistes', noeuds: ['mg'], membres: ['mg_hors_mep', 'mg_mep'], champ: CHAMP_MG_FICHE,
+    total_source: Object.keys(GENERALISTES).map(Number).map(a => enr({
+      valeurs: { total_en_ville: md(GENERALISTES[a].total) }, unite: 'Md€', annee: a, statut: 'officiel', source: GENERALISTES[a].source, reference: refT4(a), date_controle: DATE_FICHES,
+    })),
+    ecart_champ: Object.keys(GENERALISTES).map(Number).map(a => {
+      const totalSource = md(GENERALISTES[a].total), noeud = totalPostes(a, ['p21110_p21411']);
+      return enr({
+        valeurs: { total_source: totalSource, montant_noeud: noeud, ecart: r6(totalSource - noeud) }, unite: 'Md€', annee: a, statut: 'calcule', source: GENERALISTES[a].source,
+        reference: `${refT4(a)} Nœud : ${REF_DREES('p21110_p21411', 'f110, f120, f200, f300', String(a))}`, date_controle: DATE_FICHES,
+        methode: a === 2024
+          ? 'Total de la source (édition 2025 des comptes de la santé) moins montant du nœud (édition 2026). La différence est une révision du total de 2024 entre les deux éditions, non analysée plus avant.'
+          : 'Total de la source moins montant du nœud, de la même édition (2026) : écart d’arrondi.',
+      });
+    }),
+  };
+
   // Nom court de l'objet de chaque mesure (clé de lecture pour l'interface).
   const OBJETS = {
     regime: ['charges_nettes_branche_maladie'], categorie_etablissements: ['produits_assurance_maladie'],
     cnam: ['compte_cnam_maladie'], ccmsa: ['charges_regimes_agricoles'], cnsa: ['depenses_branche_autonomie'], etat_ame: ['depenses_ame_executees'],
     cliniques: ['csbm_soins_hospitaliers_prives'], famille_complementaires: ['csbm_prestations', 'csbm_prestations_par_poste'],
+    specialite: ['soins_courants_ville'],
   };
   // Libellé court du champ de la mesure principale, et clé(s) de cette mesure (somme) pour l'index.
   const CHAMPS_COURTS = {
@@ -640,11 +835,13 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
     cnam: ['compte de la Cnam-Maladie (champ PUMa)', ['charges_nettes']], ccmsa: ['régimes agricoles (PUMa + spécifique)', ['total']],
     cnsa: ['dépenses de la branche autonomie', ['depenses_branche_autonomie']], etat_ame: ['crédits exécutés du programme 183', ['total_ame']],
     cliniques: ['soins hospitaliers privés de la CSBM', ['amo', 'etat', 'amc', 'menages']],
+    aphp: ['poids dans les recettes des hôpitaux publics (DREES)', ['poids_recettes']], autres_chr: ['poids dans les recettes des hôpitaux publics (DREES)', ['poids_recettes']],
   };
   for (const o of organismes) {
     const [court, principal] = CHAMPS_COURTS[o.id]
       || (o.type === 'regime' ? ['charges de la branche maladie (PUMa + spécifique)', ['total']]
         : o.type === 'famille_complementaires' ? ['prestations dans la CSBM', ['csbm']]
+          : o.type === 'specialite' ? ['soins courants en ville, tous financeurs (comptes de la santé)', ['soins_courants']]
           : ['produits d’assurance maladie (ATIH, titre 1)', ['produits_assurance_maladie']]);
     o.champ_court = court; o.principal = principal;
   }
@@ -655,19 +852,21 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
   }
 
   return {
-    description: "Lecture par organisme (lot 5). Montants des régimes d'assurance maladie obligatoire, des caisses, des familles d'organismes complémentaires et des catégories d'établissements, chacun dans son champ d'origine nommé. Aucun de ces montants n'est la part « Sécurité sociale » ou « organismes complémentaires » de la CSBM : pour se rattacher à un nœud du diagramme, on en tire une part (clé de répartition, statut « calcule ») et l'écart de champ entre le total de la source et le montant du nœud est donné, jamais absorbé (champs ecart_champ). Fichier produit par outils/importer-organismes.mjs ; schéma décrit dans docs/architecture.md § 3.1 et § 3.4.",
+    description: "Lecture par organisme (lot 5). Montants des régimes d'assurance maladie obligatoire, des caisses, des familles d'organismes complémentaires, des catégories d'établissements, des spécialités médicales et des modes d'exercice des généralistes, chacun dans son champ d'origine nommé. Aucun de ces montants n'est la part « Sécurité sociale » ou « organismes complémentaires » de la CSBM : pour se rattacher à un nœud du diagramme, on en tire une part (clé de répartition, statut « calcule ») et l'écart de champ entre le total de la source et le montant du nœud est donné, jamais absorbé (champs ecart_champ). Fichier produit par outils/importer-organismes.mjs ; schéma décrit dans docs/architecture.md § 3.1 et § 3.4.",
     organismes,
-    ensembles: [regimesMaladie, complementaires, hopitaux],
+    ensembles: [regimesMaladie, complementaires, hopitaux, medecinsSpecialistes, medecinsGeneralistes],
     lacunes: [
       { id: 'regimes_ccss_avant_2021', libelle: 'Régimes : avant 2021', motif: 'hors du périmètre demandé (2021 à 2025).' },
       { id: 'regimes_maille_fine', libelle: 'Régime général : ventilation du reste de la CNAM (transferts aux fonds, gestion) et des assurés rattachés', motif: 'non publié à cette maille dans la CCSS.' },
       { id: 'ame_facturation', libelle: 'AME : dépense effective facturée par l’assurance maladie, par année', motif: 'non publié à cette maille dans les sources lues : la note d’exécution budgétaire de la Cour des comptes donne les crédits exécutés, et la facturation seulement pour certaines années.' },
       { id: 'amc_2025', libelle: 'Organismes complémentaires : cotisations, frais de gestion et résultat en 2025', motif: 'non publié : les comptes détaillés de la DREES s’arrêtent à 2024 (rapport annuel publié en décembre 2025).' },
       { id: 'amc_css', libelle: 'Organismes complémentaires : complémentaire santé solidaire par famille', motif: 'non publié à cette maille dans le jeu « comptes détaillés » lu.' },
-      { id: 'etablissements_aphp', libelle: 'Établissements : AP-HP, AP-HM, Hospices civils de Lyon et autres CHU isolés (niveau 2 de « CHU et CHR »)', motif: 'non publié à cette maille dans les sources consultées ; compte financier de l’AP-HP (aphp.fr) inaccessible depuis l’environnement de travail. À collecter : produits versés par l’assurance maladie (titre 1) de chaque établissement, rapportés à ceux de la catégorie « CHU » de l’ATIH la même année.', source: 'aphp_cf_2023' },
-      { id: 'cliniques_groupes', libelle: 'Cliniques privées : principaux groupes (niveau 2 de « Cliniques privées »)', motif: 'source non consultée. À collecter : chiffre d’affaires ou produits de l’assurance maladie de chaque groupe, rapportés à ceux de l’ensemble des cliniques privées à but lucratif dans le même champ et la même année.' },
-      { id: 'mg_mep', libelle: 'Médecins généralistes : médecins à exercice particulier (MEP) et hors MEP (niveau 2 de « Médecins généralistes »)', motif: 'source non consultée. À collecter : honoraires des généralistes MEP et hors MEP (par exemple, données de l’assurance maladie sur les honoraires des professionnels de santé libéraux), dans le même champ et la même année.' },
-      { id: 'ms_specialites', libelle: 'Médecins spécialistes : spécialités médicales (niveau 2 de « Médecins spécialistes »)', motif: 'source non consultée. À collecter : honoraires par spécialité, dans le même champ et la même année ; ils remplaceraient le détail actuel par activité (soins de spécialistes, imagerie), tiré des comptes de la santé.' },
+      { id: 'etablissements_chu_hors_aphp', libelle: 'Établissements : Hospices civils de Lyon, AP-HM et autres CHU isolés (niveau 2 de « CHU et CHR »)', motif: 'non publié à cette maille dans les sources consultées : la DREES isole l’AP-HP et regroupe les 31 autres centres hospitaliers régionaux (CHR) ; les comptes financiers des autres CHU (sites des établissements) n’ont pas été consultés. À collecter : produits versés par l’assurance maladie (titre 1) de chaque CHU, rapportés à ceux de la catégorie « Autres CHU et CHR » la même année.' },
+      { id: 'aphp_compte_financier', libelle: 'AP-HP : produits d’assurance maladie du compte financier (titre 1)', motif: 'compte financier de l’AP-HP (aphp.fr) inaccessible depuis l’environnement de travail (hôte non autorisé). Utile pour confronter le poids DREES (recettes de tous titres) aux produits d’assurance maladie, rapportés à la catégorie « CHU » de l’ATIH.', source: 'aphp_cf_2023' },
+      { id: 'chr_poids_2025', libelle: 'AP-HP et autres CHR : poids dans les recettes en 2025', motif: 'non publié : la fiche de la DREES sur la situation économique et financière des hôpitaux publics en 2025 paraît dans l’édition 2027 des établissements de santé. Le poids 2024 est reporté, signalé comme tel.' },
+      { id: 'cliniques_groupes', libelle: 'Cliniques privées : principaux groupes (Ramsay Santé, Elsan, Vivalto Santé, Almaviva Santé ; niveau 2 de « Cliniques privées »)', motif: 'aucune publication des groupes n’a pu être consultée : les sites des groupes ne figurent pas parmi les hôtes accessibles depuis l’environnement de travail, et les chiffres relevés par recherche ne sont ni cités dans leur document d’origine, ni dans un champ comparable (chiffre d’affaires consolidé, France et international, établissements non sanitaires). À collecter : chiffre d’affaires France de chaque groupe (activité de soins), avec son champ, rapporté à celui de l’ensemble des cliniques privées à but lucratif (fiche 24 de la DREES sur les cliniques privées, recettes) la même année ; écart de champ avec le poste p12000 de la CSBM à afficher.' },
+      { id: 'mg_mep_avant_2024', libelle: 'Médecins généralistes : MEP et hors MEP en 2021, 2022 et 2023', motif: 'non publié à cette maille dans les éditions consultées : la décomposition par type de médecin généraliste figure dans l’édition 2025 des comptes de la santé (données 2024) et l’édition 2026 (données 2025). Les honoraires par spécialité de l’Assurance Maladie (data.ameli.fr, licence ODbL) remontent à 2021, mais ils ne sont pas repris : leur champ (honoraires totaux des libéraux, dépassements compris) diffère de celui du nœud et leur répartition aussi (en 2025, MEP : 6,0 % des honoraires des généralistes dans ce jeu, contre 5,5 % des soins dans la fiche 11) ; extrait et motif dans sources/assurance-maladie-honoraires/LISEZMOI.md. Arbitrage laissé à l’auteur.' },
+      { id: 'ms_specialites_2021_2024', libelle: 'Médecins spécialistes : détail par spécialité en 2021 à 2024', motif: 'non repris : l’édition 2025 des comptes de la santé (données 2024) publie une décomposition par spécialité de champ et de nomenclature différents (total en ville de 11 830 M€, contre 11 255 M€ pour 2024 dans l’édition 2026 ; la différence de 575 M€, calculée ici, correspond à l’anatomo-cytopathologie, la stomatologie et les spécialités non classées, 253 + 197 + 125 M€), non rapprochables ligne à ligne ; pour 2021 à 2023, éditions antérieures non consultées. Les honoraires par spécialité de l’Assurance Maladie (data.ameli.fr, licence ODbL) couvrent 2021 à 2025, mais ils ne sont pas repris : leur champ (honoraires totaux des libéraux, dépassements compris : 21,5 Md€ pour l’ensemble des spécialistes en 2025) diffère de celui du nœud (11,8 Md€ hors imagerie) et leur répartition aussi (anesthésistes-réanimateurs : 8,9 % contre 2,9 %) ; les mêler à la série 2025 de la DREES créerait une rupture. Extrait et motif dans sources/assurance-maladie-honoraires/LISEZMOI.md. Arbitrage laissé à l’auteur.' },
       { id: 'etablissements_2023_2025', libelle: 'Établissements : produits par catégorie en 2023, 2024 et 2025', motif: 'notes d’analyse des comptes financiers de l’ATIH postérieures à 2022 non retrouvées sur le site de l’ATIH.' },
       { id: 'etablissements_disciplines', libelle: 'Établissements : dépense par discipline (MCO, psychiatrie, SMR, HAD) et par catégorie', motif: 'non publié à cette maille dans les sources consultées ; panorama « Les établissements de santé » de la DREES et ScanSanté (ATIH) inaccessibles depuis l’environnement de travail.' },
       { id: 'etablissements_cliniques_ratios', libelle: 'Cliniques privées : produits par catégorie', motif: 'non publié à cette maille dans les sources consultées ; seul le poste p12000 de la CSBM est repris.' },
@@ -684,9 +883,10 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     const lire = f => JSON.parse(fs.readFileSync(path.join(RACINE, f), 'utf8'));
     const consommation = lire('data/consommation.json'), agregats = lire('data/agregats.json');
     appliquerPoids(consommation);
+    appliquerDetails(consommation);
     appliquer(lireExtrait(), agregats, consommation);
     fs.writeFileSync(path.join(RACINE, 'data/consommation.json'), versTexte(consommation));
-    console.log(`${SORTIE} et les poids de data/consommation.json écrits.`);
+    console.log(`${SORTIE}, les poids et les groupes de niveau 2 de data/consommation.json écrits.`);
   } else {
     // Contrôle sans écriture : totaux de parts, écarts de consolidation, poids.
     const ens = sortie.ensembles.find(e => e.id === 'regimes_maladie');
