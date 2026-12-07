@@ -5,7 +5,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { chargerTout, ANNEES } from './aides.mjs';
 import { variablesParcours, texteEtape, etatEtape } from '../src/parcours.js';
-import { etatParDefaut, ecrireEtat, lireEtat } from '../src/etat.js';
+import { etatParDefaut, ecrireEtat, lireEtat, identifiantsConnus } from '../src/etat.js';
+import { cibleConnue, reperePour, OUVERTURES } from '../src/interface/reperes.js';
 import { grapheDeLaVue } from '../src/vue.js';
 import { gabarit } from '../src/donnees.js';
 import { fmt } from '../src/format.js';
@@ -14,13 +15,13 @@ const { donnees, modele } = await chargerTout();
 const P = donnees.parcours.parcours;
 const IDS = P.map(p => p.id);
 
-test('une démo de six à huit étapes, et des questions d’une étape', () => {
+test('une démo de dix à douze étapes, et des questions d’une étape', () => {
   assert.equal(IDS[0], 'demo');
   assert.equal(new Set(IDS).size, IDS.length, 'identifiants distincts');
   const demos = P.filter(p => p.type === 'demo'), questions = P.filter(p => p.type === 'question');
   assert.equal(demos.length, 1);
   assert.equal(demos.length + questions.length, P.length, 'chaque lecture est la démo ou une question');
-  assert.ok(demos[0].etapes.length >= 6 && demos[0].etapes.length <= 8, `démo : ${demos[0].etapes.length} étapes`);
+  assert.ok(demos[0].etapes.length >= 10 && demos[0].etapes.length <= 12, `démo : ${demos[0].etapes.length} étapes`);
   assert.deepEqual(demos[0].etapes[0].etat, {}, 'la démo part de la vue par défaut');
   assert.deepEqual(demos[0].etapes[demos[0].etapes.length - 1].etat, {}, 'et y revient');
   assert.ok(questions.length >= 6, `${questions.length} questions`);
@@ -36,7 +37,7 @@ test('une démo de six à huit étapes, et des questions d’une étape', () => 
 });
 
 test('aucun chiffre en dur dans les textes des parcours', () => {
-  for (const p of P) for (const e of [p.titre, p.resume, ...p.etapes.flatMap(x => [x.titre, x.texte])]) {
+  for (const p of P) for (const e of [p.titre, p.resume, ...p.etapes.flatMap(x => [x.titre, x.texte, x.commande || '', x.saisie || ''])]) {
     assert.doesNotMatch(e.replace(/\{\w+\}/g, ''), /\d/, `${p.id} : « ${e.slice(0, 60)}… »`);
   }
 });
@@ -61,7 +62,7 @@ test('chaque étape est un état valide de l’outil : lien restauré à l’ide
     assert.deepEqual(relu, s, `${p.id} étape ${i + 1}`);
     const v = grapheDeLaVue(modele, s);
     assert.ok(v.graphe.links.length > 0, `${p.id} étape ${i + 1} : vue non vide`);
-    if (s.entite && !s.entite.startsWith('perimetre.')) assert.ok(v.base.nodes[s.entite], `${p.id} étape ${i + 1} : entité affichée`);
+    if (s.entite && !s.entite.startsWith('perimetre.')) assert.ok(v.base.nodes[s.entite] || v.entite, `${p.id} étape ${i + 1} : entité affichée (ou représentée par ses descendants)`);
   });
 });
 
@@ -71,4 +72,43 @@ test('les montants cités sont ceux des données', () => {
   assert.equal(v.csbm, fmt(Y.csbm));
   assert.equal(v.ondam, fmt(Y.ondam));
   assert.match(v.menages_part, /^\d+,\d\s%$/);
+});
+
+// Étapes de la démo : commande mise en évidence (« cible »), nommée dans un texte
+// (« commande »), recherche d'exemple de l'étape « Explorer » (« saisie », « puis »).
+test('démo : chaque étape désigne une commande connue et la nomme dans un texte', () => {
+  const demo = P.find(p => p.type === 'demo');
+  const ids = identifiantsConnus(modele);
+  for (const [i, e] of demo.etapes.entries()) {
+    const nom = `étape ${i + 1} « ${e.titre} »`;
+    assert.ok(e.cible, `${nom} : commande désignée`);
+    assert.ok(cibleConnue(e.cible), `${nom} : « ${e.cible} » absente de src/interface/reperes.js`);
+    if (e.cible.startsWith('noeud:')) assert.ok(ids.has(e.cible.slice(6)), `${nom} : nœud inconnu`);
+    // le texte de l'étape nomme la commande (lecteurs d'écran : pas de repère par l'animation seule)
+    assert.ok(e.commande && e.commande.length > 20, `${nom} : commande nommée par le texte`);
+    assert.doesNotMatch(e.commande, /\{|\d/, `${nom} : pas de chiffre dans la commande`);
+    const r = reperePour(e.cible);
+    assert.ok(r.sel || (r.dans && r.bouton), `${nom} : description de la commande`);
+    if (r.ouvre) assert.ok(r.ouvre in OUVERTURES, `${nom} : volet ou menu inconnu`);
+  }
+  // les questions n'ont pas de halo
+  for (const q of P.filter(p => p.type === 'question')) for (const e of q.etapes) assert.equal(e.cible, undefined, q.id);
+});
+
+test('démo : l’étape « Explorer » ouvre la fenêtre, saisit un exemple puis désigne la rubrique « Questions »', () => {
+  const demo = P.find(p => p.type === 'demo');
+  const saisies = demo.etapes.filter(e => e.saisie);
+  assert.equal(saisies.length, 1, 'une seule étape saisit une recherche');
+  const e = saisies[0];
+  assert.equal(e.etat.panneau, 'explorer');
+  assert.equal(e.cible, 'explorer-recherche');
+  assert.equal(e.puis, 'explorer-questions');
+  assert.ok(cibleConnue(e.puis));
+  assert.match(e.saisie, /^[a-zé]+$/);
+  assert.ok(demo.etapes.some(x => x.etat.panneau === 'fiche' && x.etat.entite), 'une étape ouvre la fiche d’un nœud');
+  assert.ok(demo.etapes.some(x => x.etat.isoler && !x.etat.detailler) && demo.etapes.some(x => x.etat.isoler && x.etat.detailler), 'vue isolée, puis détaillée (niveau 2)');
+  assert.ok(demo.etapes.some(x => x.etat.comparer), 'comparaison d’années');
+  assert.ok(demo.etapes.some(x => x.cible === 'partager'), '« Partager »');
+  // seules les étapes de la démo peuvent ouvrir une fenêtre, et la fiche est celle d'une entité affichée
+  for (const x of demo.etapes) if (x.etat.panneau) assert.ok(['explorer', 'fiche'].includes(x.etat.panneau), x.titre);
 });

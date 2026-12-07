@@ -11,6 +11,7 @@ import { gabarit } from './donnees.js';
 import { fmt, pct, fmtEuros, pctEcart } from './format.js';
 import { contexte, effectif } from './perspective.js';
 import { etatParDefaut } from './etat.js';
+import { grapheDeLaVue } from './vue.js';
 
 // Variables des gabarits pour une année.
 export function variablesParcours(modele, donnees, annee) {
@@ -41,6 +42,12 @@ export function variablesParcours(modele, donnees, annee) {
   noeud(det, 'mg', 'mg'); noeud(det, 'mk', 'mk');
   noeud(ond, 'ij', 'ij', Y.ondam);
   noeud(dcsi, 'sld', 'sld', Y.dcsi); noeud(dcsi, 'prevention', 'prevention', Y.dcsi);
+  // niveau 2 de l'offre de soins : les CHU et CHR détaillés (vue isolée), dont l'AP-HP
+  const chu = grapheDeLaVue(modele, { ...etatParDefaut(modele), year: annee, entite: 'chu_chr', isoler: true, detailler: true });
+  if (chu.entite && chu.base.nodes.chu_aphp) {
+    v.chu_chr = fmt(chu.entite.value); v.chu_chr_part = pct(chu.entite.value, Y.csbm);
+    v.aphp = fmt(chu.base.nodes.chu_aphp.value);
+  }
   if (ctx.population) {
     v.csbm_hab = fmtEuros(Y.csbm * 1e9 / (ctx.population.valeur * 1e6));
     v.dcsi_hab = fmtEuros(Y.dcsi * 1e9 / (ctx.population.valeur * 1e6));
@@ -60,11 +67,12 @@ export function texteEtape(etape, variables) {
 }
 
 // État de l'outil pour une étape : vue par défaut (sauf style), puis l'état de
-// l'étape ; l'année affichée est conservée, sauf si l'étape en fixe une.
+// l'étape ; l'année affichée est conservée, sauf si l'étape en fixe une. La
+// fenêtre ouverte (« panneau ») est celle de l'étape, sinon aucune.
 export function etatEtape(modele, parcours, i, etatCourant) {
   const etape = parcours.etapes[i];
   const d = etatParDefaut(modele);
-  const e = { ...d, theme: etatCourant.theme, year: etatCourant.year, ...etape.etat, parcours: parcours.id, etape: i, panneau: null };
+  const e = { ...d, theme: etatCourant.theme, year: etatCourant.year, ...etape.etat, parcours: parcours.id, etape: i, panneau: etape.etat.panneau || null };
   if (etape.etat.comparer === 'debut') e.comparer = +Object.keys(modele.YEARS).sort()[0];
   if (e.comparer === e.year) e.comparer = null;
   return e;

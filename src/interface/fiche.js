@@ -8,6 +8,7 @@ import { estPerimetre, PREFIXE_PERIMETRE, evolution, rang, parFinanceur, finance
 import { LIBELLES_STATUT } from '../statut.js';
 import { texteDuNoeud } from '../fiches.js';
 import { Fenetre } from './fenetre.js';
+import { fenetreFlottante } from './parcours.js';
 import { PRORATA } from '../filtres.js';
 import { estOrganisme, decomposerEntite, idEntiteOrganisme } from '../organismes.js';
 import { ParOrganisme, BlocOrganisme, contenuFicheOrganisme } from './organismes.js';
@@ -249,7 +250,7 @@ export function Fiche({ fiche, fermer, app }) {
   if (!fiche) return null;
   const pastilleStatut = fiche.statut ? html`<span class=${'hf-statut ' + fiche.statut}>${LIBELLES_STATUT[fiche.statut]}</span>` : null;
   const pastilleControle = fiche.controle || !fiche.statut ? null : html`<span class="hf-statut controle" title="Valeur non encore confrontée à sa source">Non contrôlé</span>`;
-  return html`<${Fenetre} titreId="hf-fiche-titre" fermer=${fermer}>
+  return html`<${Fenetre} titreId="hf-fiche-titre" fermer=${fermer} flottante=${!!app && fenetreFlottante(app)}>
       <div class="tete">
         <div class="tete-ligne">
           <div>

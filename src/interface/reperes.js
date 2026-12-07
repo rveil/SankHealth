@@ -1,0 +1,58 @@
+// Commandes que la démo met en évidence : chaque étape de data/parcours.json
+// désigne la sienne par un identifiant (« cible »). Ce registre dit où la
+// trouver dans la page et quel volet ou menu l'ouvre.
+//
+// Une commande se retrouve par un sélecteur (« sel »), ou par le texte exact
+// d'un bouton dans une zone (« dans » + « bouton »). L'identifiant « noeud:<id> »
+// désigne un nœud du diagramme.
+
+// Volets et menus : identifiant → champ de l'état de l'application.
+export const OUVERTURES = { affichage: 'voletAffichage', filtres: 'voletFiltres', partager: 'menuPartager' };
+// Le menu « Partager » s'ouvre sur la carte de lecture : la démo ne l'ouvre pas, elle désigne son bouton.
+
+export const REPERES = {
+  annees: { sel: '.hf-annees .hf-puces' },
+  'couleur-amont': { dans: '#hf-affichage', bouton: 'Amont', ouvre: 'affichage' },
+  'couleur-aval': { dans: '#hf-affichage', bouton: 'Aval', ouvre: 'affichage' },
+  'filtre-menages': { dans: '#hf-filtres', bouton: 'Ménages', ouvre: 'filtres' },
+  'perimetre-ondam': { dans: '.hf-perimetres', bouton: 'ONDAM' },
+  'explorer-recherche': { sel: '#hf-recherche-champ' },
+  'explorer-questions': { sel: '#hf-ex-questions' },
+  'fiche-actions': { sel: '.hf-fiche-actions' },
+  isoler: { dans: '.hf-entite-actions', bouton: 'N’afficher que ses flux' },
+  detailler: { dans: '.hf-entite-actions', bouton: 'Détailler' },
+  comparer: { sel: '#hf-comparer', ouvre: 'affichage' },
+  partager: { sel: '.hf-menu-bouton' },
+};
+
+const PREFIXE_NOEUD = 'noeud:';
+
+// Description d'une commande : { sel } ou { dans, bouton } et, au besoin, { ouvre }.
+export function reperePour(cible) {
+  if (!cible) return null;
+  if (cible.startsWith(PREFIXE_NOEUD)) return { sel: `[data-noeud="${cible.slice(PREFIXE_NOEUD.length)}"]` };
+  return REPERES[cible] || null;
+}
+
+export const cibleConnue = cible => !!reperePour(cible);
+
+// Élément de la page qui porte la commande, ou null. Un élément masqué (volet
+// replié, fenêtre fermée) n'est pas trouvé.
+export function trouver(cible, racine = document) {
+  const r = reperePour(cible);
+  if (!r) return null;
+  let el = null;
+  if (r.sel) el = racine.querySelector(r.sel);
+  else {
+    const zone = racine.querySelector(r.dans);
+    if (zone) el = [...zone.querySelectorAll('button')].find(b => b.textContent.replace(/\s+/g, ' ').trim() === r.bouton) || null;
+  }
+  return el && (el.getClientRects().length > 0) ? el : null;
+}
+
+// Champs d'état qui ouvrent, pour une étape, le volet ou le menu de sa commande
+// (les autres sont refermés : l'état d'une étape ne dépend pas de la précédente).
+export function ouverturesDe(cible) {
+  const r = reperePour(cible), ouvre = r && r.ouvre;
+  return Object.fromEntries(Object.entries(OUVERTURES).map(([id, champ]) => [champ, id === ouvre]));
+}

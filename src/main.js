@@ -8,7 +8,10 @@ import { creerModele } from './modele.js';
 const racine = document.getElementById('app');
 
 try {
-  const donnees = await chargerDonnees(lireParHttp());
+  const lire = lireParHttp();
+  const donnees = await chargerDonnees(lire);
+  // description de la vidéo de présentation (facultative, hors données chiffrées)
+  donnees.video = await lire('video.json').catch(() => null);
   const modele = creerModele(donnees);
   racine.textContent = '';
   render(html`<${App} modele=${modele} donnees=${donnees} />`, racine);

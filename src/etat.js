@@ -15,7 +15,7 @@
 //
 // Module sans dépendance au navigateur (testable par node --test).
 
-export const PANNEAUX = ['fiche', 'tableau', 'limites', 'explorer', 'aide'];
+export const PANNEAUX = ['fiche', 'tableau', 'limites', 'explorer', 'aide', 'video'];
 // Lectures guidées : la démo (« parcours=demo », ou le raccourci « ?demo ») et
 // les questions d'« Explorer ». Les parcours par profil de lecteur ont été
 // remplacés : leurs anciens liens ouvrent la démo, et « panneau=parcours »

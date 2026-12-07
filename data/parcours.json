@@ -1,144 +1,195 @@
 {
-  "description": "Lectures guidées : une démo unique (type « demo », plusieurs étapes) et des questions (type « question », une étape chacune), proposées dans « Explorer ». Chaque étape est un état de l'outil (donc un lien) et un court texte de lecture. Les montants cités sont injectés depuis les données par des gabarits ({variable}, voir src/parcours.js) : aucun chiffre n'est écrit ici. Ton factuel : ordres de grandeur et définitions, sans appréciation. Les anciens parcours par profil de lecteur (decideur, professionnel, grand_public) ont été remplacés : leurs liens ouvrent la démo (src/etat.js).",
+  "description": "Lectures guidées : une démo unique (type « demo », douze étapes au plus) et des questions (type « question », une étape chacune), proposées dans « Explorer ». Chaque étape est un état de l’outil (donc un lien) et un court texte de lecture. Les montants cités sont injectés depuis les données par des gabarits ({variable}, voir src/parcours.js) : aucun chiffre n’est écrit ici. Une étape de la démo peut désigner la commande qui produit sa vue (« cible », identifiant de src/interface/reperes.js, mis en évidence par un halo animé) et la nommer dans un texte (« commande »), lu par les lecteurs d’écran ; « saisie » et « puis » décrivent la recherche d’exemple de l’étape « Explorer » (texte saisi lettre à lettre, puis commande mise en évidence ensuite). Ton factuel : ordres de grandeur et définitions, sans appréciation. Les anciens parcours par profil de lecteur (decideur, professionnel, grand_public) ont été remplacés : leurs liens ouvrent la démo (src/etat.js).",
   "parcours": [
     {
       "id": "demo",
       "type": "demo",
       "titre": "Démo",
-      "resume": "L'outil en quelques vues : qui paie, qui est payé, où va l'argent, les filtres et les périmètres.",
+      "resume": "L’outil en douze vues : qui paie, qui est payé, où va l’argent, les filtres, les périmètres, « Explorer », la fiche, la vue isolée, la comparaison et le partage.",
       "etapes": [
         {
-          "titre": "Vue d'ensemble",
+          "titre": "Vue d’ensemble",
           "etat": {},
-          "texte": "La consommation de soins et de biens médicaux (CSBM) atteint {csbm} en {annee}{provisoire}, soit environ {csbm_hab} par habitant. Le diagramme se lit de gauche à droite : qui paie, qui est payé, puis ce que deviennent ces sommes. L'épaisseur d'un flux est proportionnelle à son montant."
+          "cible": "annees",
+          "commande": "Les puces « Année » changent l’année affichée : les montants de cette démo suivent.",
+          "texte": "La consommation de soins et de biens médicaux (CSBM) atteint {csbm} en {annee}{provisoire}, soit environ {csbm_hab} par habitant. Le diagramme se lit de gauche à droite : qui paie, qui est payé, puis ce que deviennent ces sommes. L’épaisseur d’un flux est proportionnelle à son montant."
         },
         {
           "titre": "Qui paie",
           "etat": {"colorMode": "amont"},
-          "texte": "La Sécurité sociale, l'État et les collectivités financent {secu} de la CSBM ({secu_part}), les organismes complémentaires {amc} ({amc_part}) et les ménages {menages} ({menages_part}) : ce dernier montant est le reste à charge. Les flux prennent ici la couleur de leur financeur."
+          "cible": "couleur-amont",
+          "commande": "Dans « Affichage », rubrique « Couleurs » : la puce « Amont » colore chaque flux selon son financeur.",
+          "texte": "La Sécurité sociale, l’État et les collectivités financent {secu} de la CSBM ({secu_part}), les organismes complémentaires {amc} ({amc_part}) et les ménages {menages} ({menages_part}) : ce dernier montant est le reste à charge. Les flux prennent ici la couleur de leur financeur."
         },
         {
           "titre": "Qui est payé",
           "etat": {"entite": "agg_es_pub"},
-          "texte": "Les hôpitaux publics reçoivent {hop_pub}, soit {hop_pub_part} de la CSBM, et les établissements privés non lucratifs (ESPIC) {espic} ; les médecins de ville {med} et les pharmacies {pharma}. Un nœud choisi est mis en avant avec ses flux ; un clic ouvre sa fiche : montant, financeurs, évolution et sources."
+          "cible": "noeud:agg_es_pub",
+          "commande": "Un clic sur un nœud du diagramme, ici « Hôpitaux publics », ouvre sa fiche ; le survol met ses flux en avant.",
+          "texte": "Les hôpitaux publics reçoivent {hop_pub}, soit {hop_pub_part} de la CSBM, et les établissements privés non lucratifs (ESPIC) {espic} ; les médecins de ville {med} et les pharmacies {pharma}. Un nœud choisi est mis en avant avec ses flux."
         },
         {
-          "titre": "Où va l'argent",
+          "titre": "Où va l’argent",
           "etat": {"colorMode": "aval"},
-          "texte": "Reçus par les offreurs de soins, ces montants deviennent des salaires ({salaires}), des revenus des professionnels libéraux ({revenus}), des achats de biens ({biens}), des charges externes et des prélèvements obligatoires. Cette colonne est estimée à partir des comptes des offreurs : ses nœuds sont hachurés."
+          "cible": "couleur-aval",
+          "commande": "Dans « Affichage », rubrique « Couleurs » : la puce « Aval » colore chaque flux selon sa destination.",
+          "texte": "Reçus par les offreurs de soins, ces montants deviennent des salaires ({salaires}), des revenus des professionnels libéraux ({revenus}), des achats de biens ({biens}), des charges externes et des prélèvements obligatoires. Cette colonne est estimée à partir des comptes des offreurs : ses nœuds sont hachurés."
         },
         {
           "titre": "Filtrer",
           "etat": {"activeFin": "menages"},
-          "texte": "Un filtre ne garde qu'une partie des flux : ici, ce que les ménages paient directement, soit {menages}. Les filtres par financeur, par destination et par profession sont dans « Filtres » ; le niveau de détail, les couleurs et la comparaison d'années dans « Affichage ». Chaque filtre actif se retire d'un clic sur son étiquette."
+          "cible": "filtre-menages",
+          "commande": "Dans « Filtres », rubrique « Financeur » : la puce « Ménages » ne garde que le reste à charge.",
+          "texte": "Un filtre ne garde qu’une partie des flux : ici, ce que les ménages paient directement, soit {menages}. Les filtres par financeur, par destination et par profession sont dans « Filtres » ; le niveau de détail, les couleurs et la comparaison d’années dans « Affichage ». Chaque filtre actif se retire d’un clic sur son étiquette."
         },
         {
           "titre": "Changer de périmètre",
           "etat": {"perimetre": "ondam"},
-          "texte": "Trois périmètres coexistent. La CSBM ({csbm}) mesure la consommation de soins. L'ONDAM réalisé ({ondam}), affiché ici, suit les dépenses des régimes obligatoires d'assurance maladie et comprend les indemnités journalières ({ij}). La dépense courante de santé au sens international ({dcsi}, soit {dcsi_pib} du PIB) ajoute les soins de longue durée et la prévention."
+          "cible": "perimetre-ondam",
+          "commande": "Les trois cases « CSBM », « ONDAM » et « DCSi » choisissent le périmètre ; ici, « ONDAM ».",
+          "texte": "Trois périmètres coexistent. La CSBM ({csbm}) mesure la consommation de soins. L’ONDAM réalisé ({ondam}), affiché ici, suit les dépenses des régimes obligatoires d’assurance maladie et comprend les indemnités journalières ({ij}). La dépense courante de santé au sens international ({dcsi}, soit {dcsi_pib} du PIB) ajoute les soins de longue durée et la prévention."
+        },
+        {
+          "titre": "Explorer",
+          "etat": {"panneau": "explorer"},
+          "cible": "explorer-recherche",
+          "saisie": "kiné",
+          "puis": "explorer-questions",
+          "commande": "Saisir un terme dans le champ de recherche (touche /), puis choisir une question dans la rubrique « Questions ».",
+          "texte": "« Explorer » recherche un financeur, une profession, un poste, une destination ou un organisme : « kiné » mène aux masseurs-kinésithérapeutes ({mk} de dépense de soins). Sans recherche, la rubrique « Questions » propose des lectures toutes prêtes, par exemple le reste à charge des ménages ({menages})."
+        },
+        {
+          "titre": "La fiche d’un nœud",
+          "etat": {"entite": "agg_es_pub", "panneau": "fiche"},
+          "cible": "fiche-actions",
+          "commande": "Au bas du texte de la fiche : « Voir dans le diagramme », « N’afficher que ses flux » et « Détailler ».",
+          "texte": "La fiche d’un nœud donne son montant ({hop_pub} pour les hôpitaux publics), sa part du périmètre, ses financeurs et ses flux sortants, son statut (officiel, calculé ou estimé) et ses sources. Un clic sur un nœud du diagramme l’ouvre ; Échap la ferme."
+        },
+        {
+          "titre": "La vue isolée",
+          "etat": {"entite": "agg_es_pub", "isoler": true},
+          "cible": "isoler",
+          "commande": "Dans le bandeau au-dessus du diagramme : « N’afficher que ses flux » ; un second clic quitte la vue isolée.",
+          "texte": "La vue isolée ne garde que le nœud choisi, avec ses financeurs et ses destinations : les hôpitaux publics ({hop_pub}). Le bandeau rappelle le montant, sa part du périmètre et son statut ; les autres réglages (année, filtres, couleurs) continuent de s’appliquer."
+        },
+        {
+          "titre": "Détailler et remonter",
+          "etat": {"entite": "chu_chr", "isoler": true, "detailler": true},
+          "cible": "detailler",
+          "commande": "Dans le bandeau : « Détailler » ouvre le niveau suivant ; un lien du fil d’Ariane remonte d’un niveau.",
+          "texte": "« Détailler » descend d’un niveau dans l’offre de soins : ici les CHU et CHR ({chu_chr}), avec l’AP-HP ({aphp}) et les autres CHU isolés d’après leurs propres publications ; ces parts sont estimées. Le fil d’Ariane du bandeau (Hôpitaux publics, CHU et CHR) remonte à un niveau supérieur."
+        },
+        {
+          "titre": "Comparer deux années",
+          "etat": {"comparer": "debut"},
+          "cible": "comparer",
+          "commande": "Dans « Affichage » : la liste « Comparer à » choisit l’année de référence.",
+          "texte": "Entre {annee_debut} et {annee}, la CSBM passe de {csbm_debut} à {csbm}, soit {evol_csbm_pct} en euros courants, sans correction de l’inflation. L’écart de chaque poste est affiché entre parenthèses ; le tableau des flux et l’export CSV le reprennent."
         },
         {
           "titre": "À vous",
           "etat": {},
-          "texte": "Retour à la vue d'ensemble : {csbm} en {annee}. « Explorer » recherche un financeur, une profession, un poste ou un organisme, et propose des questions de lecture. « Partager » copie le lien de la vue affichée et exporte l'image ou les données. Les montants estimés sont signalés ; « Limites », en bas de page, dit ce que l'outil ne mesure pas."
+          "cible": "partager",
+          "commande": "Le bouton « Partager », dans la barre d’outils : copier le lien, exporter l’image (SVG ou PNG) ou les données (CSV), lancer le mode présentation.",
+          "texte": "Retour à la vue d’ensemble : {csbm} en {annee}. Chaque vue a son lien, que « Partager » copie. Les montants estimés sont signalés ; « Limites », en bas de page, dit ce que l’outil ne mesure pas."
         }
       ]
     },
     {
       "id": "reste-a-charge",
       "type": "question",
-      "titre": "Que reste-t-il à la charge des ménages ?",
+      "titre": "Que reste-t-il à la charge des ménages ?",
       "resume": "Le reste à charge, après remboursements.",
       "etapes": [
         {
           "titre": "Le reste à charge des ménages",
           "etat": {"activeFin": "menages"},
-          "texte": "Les ménages paient directement {menages}, soit {menages_part} de la CSBM : c'est le reste à charge, après les remboursements de la Sécurité sociale et des organismes complémentaires. Le filtre montre à quels soins et biens ce montant se rapporte."
+          "texte": "Les ménages paient directement {menages}, soit {menages_part} de la CSBM : c’est le reste à charge, après les remboursements de la Sécurité sociale et des organismes complémentaires. Le filtre montre à quels soins et biens ce montant se rapporte."
         }
       ]
     },
     {
       "id": "complementaires",
       "type": "question",
-      "titre": "Que financent les organismes complémentaires ?",
+      "titre": "Que financent les organismes complémentaires ?",
       "resume": "Mutuelles, assureurs et institutions de prévoyance.",
       "etapes": [
         {
           "titre": "La part des organismes complémentaires",
           "etat": {"activeFin": "amc"},
-          "texte": "Ce filtre ne garde que les flux financés par les organismes complémentaires : {amc}, soit {amc_part} de la CSBM. Leur répartition entre offreurs se lit dans la colonne centrale ; en aval, les montants sont calculés au prorata de leur part dans les recettes de chaque offreur."
+          "texte": "Ce filtre ne garde que les flux financés par les organismes complémentaires : {amc}, soit {amc_part} de la CSBM. Leur répartition entre offreurs se lit dans la colonne centrale ; en aval, les montants sont calculés au prorata de leur part dans les recettes de chaque offreur."
         }
       ]
     },
     {
       "id": "hopital-public",
       "type": "question",
-      "titre": "Que représente l'hôpital public ?",
-      "resume": "Son poids dans la CSBM et l'emploi de ses ressources.",
+      "titre": "Que représente l’hôpital public ?",
+      "resume": "Son poids dans la CSBM et l’emploi de ses ressources.",
       "etapes": [
         {
-          "titre": "L'hôpital public",
+          "titre": "L’hôpital public",
           "etat": {"entite": "agg_es_pub"},
-          "texte": "Les hôpitaux publics (CHU, CHR et centres hospitaliers) représentent {hop_pub}, soit {hop_pub_part} de la CSBM ; les établissements privés non lucratifs (ESPIC), financés comme eux, {espic} de plus. Ce partage entre public et ESPIC est estimé, leur somme est publiée par la DREES. Leurs flux sortants montrent l'emploi de ces ressources, d'abord en salaires ; cette répartition est estimée à partir des comptes des établissements."
+          "texte": "Les hôpitaux publics (CHU, CHR et centres hospitaliers) représentent {hop_pub}, soit {hop_pub_part} de la CSBM ; les établissements privés non lucratifs (ESPIC), financés comme eux, {espic} de plus. Ce partage entre public et ESPIC est estimé, leur somme est publiée par la DREES. Leurs flux sortants montrent l’emploi de ces ressources, d’abord en salaires ; cette répartition est estimée à partir des comptes des établissements."
         }
       ]
     },
     {
       "id": "generalistes",
       "type": "question",
-      "titre": "Que représentent les médecins généralistes ?",
-      "resume": "La dépense de soins, par professionnel, et ce qu'elle devient.",
+      "titre": "Que représentent les médecins généralistes ?",
+      "resume": "La dépense de soins, par professionnel, et ce qu’elle devient.",
       "etapes": [
         {
           "titre": "Les médecins généralistes",
           "etat": {"entite": "mg", "isoler": true},
-          "texte": "La dépense de soins de médecins généralistes atteint {mg}. Rapportée aux {mg_effectif} généralistes ayant une activité libérale, elle représente environ {mg_par_pro} par professionnel. C'est une dépense, et non un revenu : elle couvre aussi les charges du cabinet, les cotisations et les impôts, comme le montrent les flux sortants."
+          "texte": "La dépense de soins de médecins généralistes atteint {mg}. Rapportée aux {mg_effectif} généralistes ayant une activité libérale, elle représente environ {mg_par_pro} par professionnel. C’est une dépense, et non un revenu : elle couvre aussi les charges du cabinet, les cotisations et les impôts, comme le montrent les flux sortants."
         }
       ]
     },
     {
       "id": "medicaments",
       "type": "question",
-      "titre": "Où va la dépense de médicaments en ville ?",
+      "titre": "Où va la dépense de médicaments en ville ?",
       "resume": "Officines, grossistes-répartiteurs et achats de médicaments.",
       "etapes": [
         {
           "titre": "Les médicaments en ville",
           "etat": {"entite": "agg_pharma"},
-          "texte": "Les pharmacies d'officine et les médicaments représentent {pharma}, soit {pharma_part} de la CSBM. Leurs flux sortants distinguent l'achat des médicaments, par l'intermédiaire des grossistes-répartiteurs, de la rémunération de l'officine (salaires, revenus des pharmaciens titulaires, charges)."
+          "texte": "Les pharmacies d’officine et les médicaments représentent {pharma}, soit {pharma_part} de la CSBM. Leurs flux sortants distinguent l’achat des médicaments, par l’intermédiaire des grossistes-répartiteurs, de la rémunération de l’officine (salaires, revenus des pharmaciens titulaires, charges)."
         }
       ]
     },
     {
       "id": "arrets-de-travail",
       "type": "question",
-      "titre": "Où sont les arrêts de travail ?",
-      "resume": "Les indemnités journalières, dans l'ONDAM mais hors CSBM.",
+      "titre": "Où sont les arrêts de travail ?",
+      "resume": "Les indemnités journalières, dans l’ONDAM mais hors CSBM.",
       "etapes": [
         {
           "titre": "Les arrêts de travail",
           "etat": {"perimetre": "ondam", "entite": "ij"},
-          "texte": "Les indemnités journalières versées par l'assurance maladie lors des arrêts de travail représentent {ij}, soit {ij_part} de l'ONDAM. Ce sont des revenus de remplacement : ils figurent dans l'ONDAM mais pas dans la consommation de soins."
+          "texte": "Les indemnités journalières versées par l’assurance maladie lors des arrêts de travail représentent {ij}, soit {ij_part} de l’ONDAM. Ce sont des revenus de remplacement : ils figurent dans l’ONDAM mais pas dans la consommation de soins."
         }
       ]
     },
     {
       "id": "evolution",
       "type": "question",
-      "titre": "Comment la dépense a-t-elle évolué ?",
+      "titre": "Comment la dépense a-t-elle évolué ?",
       "resume": "La CSBM comparée à la première année disponible.",
       "etapes": [
         {
           "titre": "Évolution depuis {annee_debut}",
           "etat": {"comparer": "debut"},
-          "texte": "Entre {annee_debut} et {annee}, la CSBM passe de {csbm_debut} à {csbm}, soit {evol_csbm_pct} en euros courants, sans correction de l'inflation. L'écart de chaque poste est affiché entre parenthèses ; le tableau des flux et l'export CSV le reprennent."
+          "texte": "Entre {annee_debut} et {annee}, la CSBM passe de {csbm_debut} à {csbm}, soit {evol_csbm_pct} en euros courants, sans correction de l’inflation. L’écart de chaque poste est affiché entre parenthèses ; le tableau des flux et l’export CSV le reprennent."
         }
       ]
     },
     {
       "id": "au-dela-des-soins",
       "type": "question",
-      "titre": "Que compte-t-on au-delà des soins ?",
+      "titre": "Que compte-t-on au-delà des soins ?",
       "resume": "La dépense courante de santé au sens international.",
       "etapes": [
         {

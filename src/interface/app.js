@@ -20,7 +20,8 @@ import { contenuFiche, Fiche, dePerimetre } from './fiche.js';
 import { Limites } from './limites.js';
 import { TableauFlux } from './tableau.js';
 import { Explorer } from './explorer.js';
-import { CarteParcours, lancerDemo, avancer, lectureCourante } from './parcours.js';
+import { CarteParcours, Repere, lancerDemo, avancer, lectureCourante, etapeDeLaDemo, fenetreFlottante, ouverturesDeLEtat } from './parcours.js';
+import { Video, videoDisponible } from './video.js';
 import { Aide } from './aide.js';
 import { NEUTRE } from './couleurs.js';
 import { encreSur } from './contraste.js';
@@ -73,11 +74,12 @@ export class App extends Component {
   constructor(props) {
     super(props);
     // État initial : celui de l'adresse (lot 3), vue par défaut sinon.
+    const adresse = this.etatDeLAdresse();
     this.state = {
       Wc: 1400, Hc: 720, marge: 24,
-      ...this.etatDeLAdresse(),
+      ...adresse,
       hoverNode: null,
-      voletAffichage: false, voletFiltres: false, menuPartager: false, legendeOuverte: false, presentation: false, exportEnCours: false, lienCopie: null,
+      voletAffichage: false, voletFiltres: false, menuPartager: false, ...ouverturesDeLEtat(props.donnees, adresse), legendeOuverte: false, presentation: false, exportEnCours: false, lienCopie: null,
       z: 1, px: 0, py: 0, yOver: {},
     };
     this.importations = {};
@@ -94,13 +96,17 @@ export class App extends Component {
     // à l'ouverture d'un lien qui ne porte que « parcours » (et « etape »)
     if (e.parcours) {
       const p = this.props.donnees.parcours.parcours.find(x => x.id === e.parcours);
-      return { ...etatEtape(M, p, Math.min(e.etape, p.etapes.length - 1), e), panneau: e.panneau };
+      const etape = etatEtape(M, p, Math.min(e.etape, p.etapes.length - 1), e);
+      return { ...etape, panneau: e.panneau || etape.panneau };
     }
+    // la vidéo n'est ouvrable que si elle est publiée
+    if (e.panneau === 'video' && !videoDisponible(this.props.donnees)) e.panneau = null;
     return e;
   }
   onAdresse = () => {
     this.restauration = true;
-    this.setState({ ...this.etatDeLAdresse(), hoverNode: null, yOver: {}, z: 1, px: 0, py: 0 }, () => { this.restauration = false; });
+    const e = this.etatDeLAdresse();
+    this.setState({ ...e, ...ouverturesDeLEtat(this.props.donnees, e), repereSuite: false, hoverNode: null, yOver: {}, z: 1, px: 0, py: 0 }, () => { this.restauration = false; });
   };
   componentDidUpdate(prevProps, prevState) {
     if (this.restauration || typeof history === 'undefined') return;
@@ -320,9 +326,10 @@ export class App extends Component {
   };
   onKey = e => {
     const S = this.state;
-    const fenetre = !!S.panneau;
+    // fenêtre modale ouverte : les raccourcis sont suspendus ; la fenêtre flottante de la démo ne les gêne pas
+    const fenetre = !!S.panneau && !fenetreFlottante(this);
     if (e.key === 'Escape') {
-      if (fenetre) this.fermer();
+      if (S.panneau) this.fermer();
       else if (S.menuPartager) this.setState({ menuPartager: false });
       else if (S.presentation) this.basculerPresentation(false);
       return;
@@ -560,6 +567,9 @@ export class App extends Component {
       onClick=${() => this.setState({ [cle]: !S[cle] })}>
       <span aria-hidden="true">${S[cle] ? '▾' : '▸'}</span> ${libelle}${n ? html` <span class="hf-compte" aria-hidden="true">${n}</span><span class="hf-invisible"> (${compte})</span>` : null}
     </button>`;
+    // commande mise en évidence par l'étape de la démo (puis, à « Explorer », par sa suite)
+    const etapeDemo = etapeDeLaDemo(this);
+    const repere = etapeDemo ? (S.repereSuite && etapeDemo.puis ? etapeDemo.puis : etapeDemo.cible) || null : null;
     const classes = 'hf-root' + (S.presentation ? ' presentation' : '') + (S.parcours ? ' avec-parcours' : '');
 
     return html`<div class=${classes} data-style=${S.theme} ref=${this.refRacine}>
@@ -572,6 +582,7 @@ export class App extends Component {
         <div class="hf-entrees">
           <button type="button" class="hf-outil hf-explorer-bouton" aria-keyshortcuts="/" title="Explorer et rechercher (touche /)" onClick=${set({ panneau: 'explorer' })}>Explorer</button>
           <button type="button" class="hf-outil hf-demo-bouton" title="L’outil en quelques vues commentées" onClick=${() => lancerDemo(this)}>Démo</button>
+          ${videoDisponible(D) ? html`<button type="button" class="hf-outil hf-video-bouton" title="La démo en vidéo, sous-titrée" onClick=${set({ panneau: 'video' })}>Vidéo</button>` : null}
         </div>
       </header>
 
@@ -736,6 +747,8 @@ export class App extends Component {
       ${S.panneau === 'aide' ? html`<${Aide} textes=${D.textes} fermer=${this.fermer} />` : null}
       ${S.panneau === 'tableau' ? html`<${TableauFlux} app=${this} fermer=${this.fermer} />` : null}
       ${S.panneau === 'explorer' ? html`<${Explorer} app=${this} fermer=${this.fermer} />` : null}
+      ${S.panneau === 'video' && videoDisponible(D) ? html`<${Video} app=${this} fermer=${this.fermer} />` : null}
+      ${repere ? html`<${Repere} cible=${repere} />` : null}
     </div>`;
   }
 }
