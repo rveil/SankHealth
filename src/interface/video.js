@@ -40,7 +40,7 @@ export function Video({ app, fermer }) {
       </video>
       <p class="texte" id="hf-video-note">La démo en images, sans voix : ses étapes défilent avec leurs textes en sous-titres (la lecture se lance à la demande). La démo interactive donne les mêmes textes, et laisse cliquer soi-même. Les montants sont ceux de l’année ${V.annee} dans la version ${V.version} ; l’outil, lui, suit l’année choisie.</p>
       <p class="hf-video-actions">
-        <a class="hf-outil" href=${V.fichier} download>Télécharger la vidéo (${ext.toUpperCase()}, ${taille(V.poids_octets)}, ${duree(V.duree_s)})</a>
+        <a class="hf-outil" href=${V.fichier} download>Télécharger la vidéo (${V.format}, ${taille(V.poids_octets)}, ${duree(V.duree_s)})</a>
         <button type="button" class="hf-outil" onClick=${() => { fermer(); lancerDemo(app); }}>Lancer la démo interactive</button>
       </p>
     </div>
