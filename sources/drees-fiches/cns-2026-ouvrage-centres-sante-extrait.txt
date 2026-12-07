@@ -1,0 +1,905 @@
+===== Page 33 du PDF =====
+                L’évolution en volume et en prix de la consommation de soins et de biens médicaux                          03
+
+
+
+Graphique 2 Taux de croissance en valeur, volume et prix des composantes de la
+CSBM, en 2024 et 2025
+a. En 2025
+
+       En %                            Valeur             Volume               Prix
+   7
+   6
+   5
+   4
+   3
+   2
+   1
+   0
+  -1
+  -2
+  -3
+           Soins         Soins            Soins       Activités Médicaments Dispositifs               Ensemble
+        hospitaliers   hospitaliers    courants en techniques et     en      médicaux
+          publics        privés            ville     auxiliaires ambulatoire
+
+
+b. En 2024
+       En %
+   7
+   6
+   5
+   4
+   3
+   2
+   1
+   0
+  -1
+  -2
+  -3
+           Soins         Soins            Soins       Activités Médicaments Dispositifs               Ensemble
+        hospitaliers   hospitaliers    courants en techniques et     en      médicaux
+          publics        privés            ville     auxiliaires ambulatoire
+
+
+Lecture > En 2025, la consommation de soins courants en ville augmente de 3,7 % en valeur. Cette hausse provient d’une
+diminution de la consommation en volume de 0,1 % et d’une augmentation de son prix de 3,8 %.
+Sources > Drees, comptes de la santé ; Insee et Statistique mensuelle de la Cnam pour les indices des prix ; ATIH et SAE
+pour les indices de volume.
+
+
+Le ralentissement du volume de la CSBM                        La décélération du volume de médicaments (+3,7 %,
+est d’abord lié aux soins courants de                         après +6,5 %) a aussi un impact significatif sur le vo-
+                                                              lume de la CSBM : sa contribution passe ainsi de
+médecins généralistes et aux médicaments                      +0,9 point en 2024 à +0,5 point en 2025.
+Le ralentissement du volume de la CSBM s’explique
+principalement par la diminution du volume des                Le volume de la CSBM est soutenu par celui des
+soins courants en ville en 2025 (-0,1 %, après                soins hospitaliers publics, dont la contribution
++2,2 % en 2024), en conséquence de la baisse des              s’élève à +0,9 point en 2024 et 2025. L’activité de
+volumes des soins courants de médecins généra-                soins hospitaliers publics est portée majoritairement
+listes en cabinet libéral (-5,4 %, après -0,7 %) et en        par l’activité de soins de médecine, chirurgie, obsté-
+centre de santé (-8,0 %, après +16,4 %). La contri-           trique et odontologie (MCO). Au sein de ces soins,
+bution des soins courants en ville à la croissance du
+                                                              les prises en charge d’affections de l’appareil circu-
+volume de la CSBM passe de +0,5 point en 2024
+(identique à la moyenne entre 2015 et 2024) à 0,0             latoire et d’affections et traumatismes de l’appareil
+point en 2025 (graphique 3).                                  musculosquelettique et du tissu conjonctif sont de
+                                                              nouveau dynamiques en 2025, et les prises en
+                                                              charge de soins critiques accélèrent (fiche 8).
+
+
+
+                                      Les dépenses de santé en 2025 > Édition 2026 > Drees                           31
+===== Page 92 du PDF =====
+11     Les soins des médecins généralistes
+
+
+
+
+      Graphique 2 Structure de la dépense de soins courants des médecins généralistes
+     en 2024
+                          Actes techniques                                          Consultations et visites
+                          Contrats et assimilés                                     Prise en charge des cotisations
+                          Téléconsultations
+               En %
+       100                                              2                                                      3
+                           6                                                                                   6
+          90                                            17
+                                                                                    28
+          80              19                                                                                   18
+
+          70
+                                                                                    10
+          60
+                                                                                    15
+          50                                            59
+          40              69                                                                                   67
+          30
+                                                                                    45
+          20
+          10                                            21
+          0                5                                                      3                            5
+                 Cabinets libéraux            Cabinets libéraux            Centres de santé              Ensemble
+                    secteur 1                    secteur 2
+     Note > L'année 2024 est présentée plutôt que l'année 2025 car pour la dernière année, certains contrats et assimilés ne sont
+     pas ventilables par secteur conventionnel. Les sociétés de téléconsultation sont rassemblées avec les centres de santé.
+     Source > Drees, comptes de la santé.
+
+
+
+
+     Tableau 2 Montants des contrats et assimilés des médecins généralistes
+                                                                                                             En millions d’euros
+                                                                                     2021    2022     2023         2024   2025
+      Contrats et assimilés                                                         1 693    1 823    2 010      2 078    2 208
+      Forfaits médecin traitant (dont forfait patientèle médecin traitant [FPMT])    879      889      973          958   1 014
+      Rémunérations sur objectifs, contrats et intéressement                         541      561      584          596   658
+      Permanences des soins                                                          153      165      175          184   190
+      Aide à l'embauche d'assistants médicaux                                         26      40       64           91    109
+      Structures territoriales de santé (CPTS et MSP)                                 37      61       73           95     66
+      Expérimentation d'organisations innovantes en santé                             12      32       47           52     57
+      Protocoles de coopération entre professionnels de santé                         25      37       42           47     55
+      SAS - Service d'accès aux soins                                                    1    19       33           36     39
+      Autres contrats et rémunérations assimilées                                     19      18       20           19     19
+     CPTS : Communautés professionnelles territoriales de santé. MPS : Maisons de santé pluriprofessionnelles.
+     Source > Drees, comptes de la santé.
+
+     Des effectifs de médecins généralistes                            les libéraux exclusifs (+0,2 %), les salariés exclusifs
+     stables depuis 2021                                               (hors salariés hospitaliers, c’est-à-dire des méde-
+                                                                       cins exerçant en centre de santé par exemple)
+     Au 1er janvier 2025, 83 100 médecins généralistes                 [+1,1 %] et les mixtes (qui partagent leur temps
+     (hors salariés hospitaliers exclusifs) exercent en                entre une activité libérale et une activité salariée)
+     France. L’effectif des médecins généralistes re-                  [4,2 %]. Cependant, la part des médecins généra-
+     trouve ainsi son niveau de 2021 (83 000), mais reste              listes libéraux exclusifs continue de diminuer en
+     inférieur à celui de 2015 (85 000). En 2025, pour la              2025 (67,2 % en 2025, contre 67,5 % en 2024). En
+     deuxième année consécutive, les effectifs augmen-                 effet, le nombre de médecins généralistes exerçant
+     tent, après plusieurs années de baisse.                           en mode mixte croît rapidement (+3,7 % par an en
+                                                                       moyenne depuis 2021), ce qui reflète notamment
+     Pour la première fois, en 2025, la croissance des ef-             l’attrait de ce mode d’exercice chez les jeunes diplô-
+     fectifs de médecins généralistes concerne à la fois               més.
+
+
+
+     90                 Les dépenses de santé en 2025 > Édition 2026 > Drees
+===== Page 97 du PDF =====
+                                                                     Les soins des médecins spécialistes             12
+
+
+
+
+ Graphique 1 Décomposition de l'évolution des soins de médecins spécialistes en ville
+(hors médecins généralistes) entre volume et prix
+
+                                         Volume            Prix          Valeur
+      En %
+18
+
+15
+
+12
+
+ 9
+
+ 6
+
+ 3
+
+ 0
+
+ -3
+
+ -6
+      2011 2012 2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023 2024 2025
+Lecture > Les dépenses de soins de médecins spécialistes augmentent de 4,7 % en 2025. Cette hausse se décompose en
+une hausse de 2,0 % du volume de soins, et une hausse de 2,7 % du prix des soins.
+Sources > Drees, comptes de la santé ; Insee pour les indices des prix.
+
+
+
+Une hausse des dépenses de soins portée                    centres de santé ne représentent que 4 % des dé-
+par les soins de médecine vasculaire et                    penses. En 2021, les cabinets libéraux de médecins
+d’ophtalmologie                                            en secteur 1 représentaient 45 % des dépenses, les
+                                                           cabinets libéraux de secteur 2 signataires de l’Op-
+Les dépenses de soins courants de médecins spé-            tam 23 %.
+cialistes augmentent pour toutes les familles de spé-
+cialité : +5,7 % pour les spécialités de « médecine »,     La structure des soins par spécialité dépend du lieu
++6,1 % pour les spécialités de « chirurgie », +1,4 %       de rattachement du praticien :
+pour les spécialités de « plateaux techniques » (ra-       • les soins des spécialités de « médecine » (59 %)
+diothérapie) et +3,8 % pour les spécialités « médico-        et de « plateaux techniques » (22 %) sont surre-
+chirurgicales » (tableau 2).                                 présentés dans les cabinets libéraux de secteur 1
+                                                             (graphique 2). Les spécialistes de pathologies
+Deux spécialités contribuent principalement à cette          cardio-vasculaires et les radiothérapeutes y cons-
+hausse : la médecine vasculaire et les spécialistes          tituent 46 % des dépenses ;
+en pathologies cardio-vasculaires (+6,7 % en 2025,         • la structure des soins en cabinets libéraux sec-
++7,3 % par an en moyenne entre 2021 et 2025) et              teur 2 des médecins conventionnés Optam est
+l’ophtalmologie (respectivement +5,1 % et +5,7 %).           proche, avec une plus forte présence des spécia-
+                                                             lités « médico-chirurgicales », notamment les
+Ces spécialités représentent un tiers des dépenses
+                                                             soins d’ophtalmologie et de gynécologie (30 %
+de spécialistes (4,0 milliards d’euros) en 2025.             des dépenses) [tableau 2] ;
+                                                           • le poids des soins d’ophtalmologie est plus impor-
+Les cabinets libéraux de secteur 2                           tant dans les cabinets libéraux de secteur 2 hors
+représentent 57 % des dépenses de soins                      Optam : 31 %. Les soins d’ophtalmologie sont
+de médecins spécialistes                                     principalement réalisés dans ces lieux (46 % des
+                                                             dépenses) ;
+Les cabinets libéraux représentent la quasi-intégra-       • enfin, les deux tiers des dépenses de soins de
+lité de la consommation de soins de médecins spé-            médecins spécialistes en centres de santé sont
+cialistes (96 % en 2025), dont 39 % par des méde-            réalisés pour des spécialités « médico-chirurgi-
+cins en secteur 1, 28 % par des médecins en                  cales », majoritairement pour des soins d’ophtal-
+secteur 2 signataires de l’Optam, et 28 % par des            mologie.
+médecins en secteur 2 hors Optam (tableau 2). Les
+
+
+
+
+                                   Les dépenses de santé en 2025 > Édition 2026 > Drees                        95
+===== Page 99 du PDF =====
+                                                                             Les soins des médecins spécialistes         12
+
+
+
+
+Graphique 2 Répartition par famille de spécialités des dépenses de soins courants
+de médecins spécialistes en ville (hors médecins généralistes) en 2025
+              Spécialités de « médecine »                           Spécialités de « chirurgie »
+              Spécialités de « plateaux techniques »                Spécialités « médico-chirurgicales »
+       En %
+100
+ 90             15
+                                        35                                                              33
+ 80
+                22                                            48
+ 70
+                                                                                   67
+ 60              3                      7                                                               11
+ 50                                     16                                                              10
+                                                              13
+ 40
+ 30             59
+                                        41                                                              47
+ 20                                                           38
+                                                                                   31
+ 10
+   0
+        Cabinets libéraux Cabinets libéraux Cabinets libéraux Centres de santé                      Ensemble
+           secteur 1          secteur 2      secteur 2 hors
+                           signataires de        Optam
+                               l'Optam
+Source > Drees, comptes de la santé.
+
+
+                                                                 La part des dépenses de consultations et
+Les dépenses liées aux contrats et                               visites est plus élevée en secteur 2
+assimilés ralentissent en 2025
+                                                                 La structure des dépenses de soins courants des
+En complément de leurs honoraires, les médecins                  spécialistes diffère en fonction du mode d’exercice.
+spécialistes en cabinet libéral reçoivent des                    En cabinet libéral en secteur 2, les consultations et
+rémunérations directes de l’Assurance maladie,                   visites représentent une part plus élevée des dé-
+pour un montant de 0,4 milliard d’euros de                       penses qu’en secteur 1 (47 % contre 32 %, gra-
+rémunérations au titre de contrats et assimilés de la            phique 3), tandis qu’en secteur 1 et en centres de
+part de l’Assurance maladie en 2025 (tableau 3).                 santé les actes techniques représentent plus de la
+                                                                 moitié des dépenses.
+Le montant de ces rémunérations ralentit en 2025
+(+3,5 %, après +12,4 % en 2024) du fait du ralentis-             La prise en charge des cotisations des profession-
+sement des rémunérations sur objectifs, contrats et              nels de santé par l’Assurance maladie, dont ne bé-
+intéressement (+6,4 % en 2025, après +9,8 % en                   néficient que les professionnels conventionnés en
+2024). L’aide financière à l’embauche d’assistants               secteur 1, représente 10 % des dépenses en centre
+médicaux augmente de 32,8 %, les financements                    de santé, et 6 % en cabinet libéral. Enfin, les télé-
+aux protocoles de coopération entre professionnels               consultations sont peu pratiquées par les médecins
+de santé de 29,3 %, et le forfait structure des méde-            spécialistes (1 %), comparativement aux médecins
+cins de 13,3 %.                                                  généralistes (3 % des dépenses) [fiche 11].
+
+ Tableau 3 Montants des contrats et assimilés des médecins spécialistes en ville
+(hors médecins généralistes)
+                                                                                                   En millions d’euros
+                                                                                  2021   2022    2023    2024   2025
+Contrats et assimilés                                                             225     263     307     346    358
+Rémunérations sur objectifs, contrats et intéressement                            107     124     136     149    159
+Structures territoriales de santé (CPTS et MSP)                                    20      37      51      69     56
+Aide à l'embauche d'assistants médicaux                                             6      10      20      36     47
+Protocoles de coopération entre professionnels de santé                             9      15      24      36     47
+Aide à la souscription d'une assurance en responsabilité civile professionnelle    35      36      36      37     30
+Forfaits médecin traitant (dont forfait patientèle médecin traitant [FPMT])        30      30      32      10     10
+Autres contrats et rémunérations assimilées                                        18      11       8      9       9
+CPTS : Communautés professionnelles territoriales de santé ; MPS : Maisons de santé pluriprofessionnelles.
+Source > Drees, comptes de la santé.
+
+
+
+
+                                       Les dépenses de santé en 2025 > Édition 2026 > Drees                        97
+===== Page 105 du PDF =====
+                                                                                           Les soins de sages-femmes        13
+
+
+
+ Graphique 1 Décomposition de l’évolution des soins de sages-femmes entre volume
+et prix
+                                                Volume               Prix             Valeur
+       En %
+ 16
+
+ 14
+
+ 12
+
+ 10
+
+   8
+
+   6
+
+   4
+
+   2
+
+   0
+
+  -2
+        2011 2012 2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023 2024 2025
+
+Sources > Drees, comptes de la santé ; Statistique mensuelle de la Cnam pour les indices de prix.
+
+
+
+Tableau 2 Effectifs de sages-femmes, hors salariées hospitalières exclusives,
+par mode d’exercice, au 1er janvier
+                                                                                                 Évolution   Structure
+                                   2015       2021       2022      2023       2024      2025       2025        2025
+                                                                                                  (en %)      (en %)
+ Ensemble                          7 000     10 000     10 500    11 000     11 500     11 900     +3,5       100,0
+ Libérales                         3 700      5 500     5 900      6 200      6 400     6 600      +3,8        55,3
+ Mixtes                            1 700      2 500     2 400      2 500      2 600     2 600      +0,3        21,9
+ Salariées hors hospitalières      1 500      2 000     2 200      2 300      2 600     2 700      +5,9        22,8
+Note > Pour plus d’informations sur les effectifs hospitaliers, voir la fiche 10.
+Champ > France entière.
+Sources > ASIP-Santé RPPS, calculs Drees.
+
+
+
+Les sages-femmes n’effectuent pas les                               La structure des soins de sages-femmes dépend du
+mêmes soins selon qu’elles se déplacent à                           lieu de rattachement (cabinet libéral ou centre de
+domicile ou qu’elles reçoivent au cabinet                           santé) et du lieu d’exécution (à domicile, à distance
+                                                                    ou au cabinet). Les sages-femmes en centre de
+Au-delà du virage ambulatoire, les soins de sages-                  santé pratiquent légèrement plus d’échographies
+femmes prennent également un virage domiciliaire :                  (31 %) qu’en cabinet libéral (18 %), et moins d’actes
+par exemple, depuis 2013, le programme de retour                    techniques d’obstétrique : 22 % en centre de santé
+à domicile organisé prévoit deux visites à domicile                 contre 41 % en cabinet libéral. Les sages-femmes
+d’une sage-femme après une naissance. L’essor                       travaillant en centre de santé se déplaçant au domi-
+de la télésanté a également un impact sur leur:                     cile de la patiente ou consultant à distance effec-
+ainsi, depuis 2022, elles peuvent accomplir des                     tuent moins d’actes techniques (46 %) que les
+actes de téléexpertise et effectuer des consulta-                   sages-femmes en libéral à domicile ou en télécon-
+tions à distance.                                                   sultation (64 %).
+
+
+
+
+                                        Les dépenses de santé en 2025 > Édition 2026 > Drees                          103
+===== Page 110 du PDF =====
+14     Les soins et prothèses dentaires
+
+
+
+
+     Tableau 2 Répartition des honoraires de soins et prothèses dentaires
+                                                                                                               Évolution      Part
+                                                       2021       2022       2023       2024       2025
+                                                                                                              2025 (en %)    (en %)
+      Honoraires (en millions d'euros)                 13 959     14 300     14 948     15 374     15 819        +2,9        100,0
+      Soins conservateurs, radiologie et
+                                                       4 579      4 758      5 058      5 289      5 592         +5,7         35,4
+      soins non remboursables
+      Prothèses dentaires                              7 493      7 542      7 762      7 841      7 939         +1,3         50,2
+           Prothèses dentaires 100 % santé             3 535      3 553      3 655      3 726      3 803         +2,1         24,0
+           Prothèses dentaires tarifs maîtrisés        1 972      1 983      2 030      2 048      2 064         +0,7         13,0
+           Prothèses dentaires tarifs libres           1 987      2 006      2 076      2 067      2 072         +0,3         13,1
+      Orthodontie remboursable                         1 887      2 001      2 128      2 245      2 287         +1,9         14,5
+     Note > Les soins non remboursables correspondent à l’orthodontie commencée après 16 ans, à l’implantologie et à la parodontologie.
+     Source > Drees, comptes de la santé.
+
+
+
+      Tableau 3 Effectifs de professionnels des soins dentaires par mode d’exercice,
+     au 1er janvier
+                                                                                                               Évolution   Structure
+                                               2015       2021       2022       2023       2024      2025
+                                                                                                              2025 (en %) 2025 (en %)
+     Ensemble                              42 000        43 700     44 700     45 700     46 200     48 000       +3,9       100,0
+     Ensemble des chirurgiens-
+                                           40 900        42 700     43 700     44 800     45 300     47 100       +4,0       98,1
+     dentistes et orthodontistes
+         Libéraux                          34 700        34 000     34200      34 500     34 400     35 500       +3,0       73,9
+         Mixtes                                2 100      2 900     3 000      3 100      3 200      3 700       +14,6        7,7
+         Salariés hors
+                                               4 100      5 800     6 500      7 100      7 600      7 900        +4,3       16,6
+         hospitaliers
+     Médecins spécialistes en
+     stomatologie et/ou                        1 200      1 000      900        900        900        900         -2,3        1,9
+     chirurgie maxillo-faciale
+     Note > Les effectifs sont mesurés hors salariés hospitaliers exclusifs pour les chirurgiens-dentistes et orthodontistes. Ils
+     comprennent les salariés hospitaliers exclusifs s’agissant des médecins spécialistes en stomatologie et/ou en chirurgie maxillo-
+     faciale. Pour plus d’informations sur les effectifs hospitaliers, voir la fiche 10.
+     Champ > France entière.
+     Source > ASIP-Santé RPPS ; calculs Drees.
+
+
+
+     Les effectifs des professionnels salariés                               L’augmentation des effectifs salariés est liée à l’es-
+     ou à activité mixte augmentent plus                                     sor des centres de santé dentaires, dans lesquels
+     rapidement que les effectifs libéraux                                   les professionnels sont salariés (graphique 2). De-
+                                                                             puis 2010, la part des soins et prothèses dentaires
+     Les effectifs des professionnels des soins dentaires                    fournis en centre de santé plutôt qu’en cabinet libé-
+     (chirurgiens-dentistes, orthodontistes, médecins                        ral est en effet passée de 7,5 % à 16,2 %. Entre
+     spécialisés en soins dentaires) accélèrent (+3,9 %,                     2021 et 2025, la part des soins fournis par des chi-
+     après +1,1 % en 2024). La quasi-intégralité de ces                      rurgiens-dentistes en centre de santé a en particu-
+     professionnels sont des chirurgiens-dentistes ou                        lier augmenté de 2,4 points, pour atteindre 18 % en
+     des orthodontistes (98 %), les médecins spécia-                         2025. Cette dynamique ne semble pas concerner
+     listes en stomatologie, chirurgie orale et chirurgie                    les médecins spécialistes en stomatologie et/ou chi-
+     maxillo-faciale ne représentant que 2 % des effec-                      rurgie maxillo-faciale ainsi que les orthodontistes :
+     tifs. Les effectifs de professionnels des soins den-                    pour ces professions, la part de soins fournis en
+     taires à activité mixte, ayant une part d’activité sala-                centre de santé reste stable ou quasiment stable de-
+     riée et une part d’activité libérale, augmentent                        puis 2021.
+     fortement en 2025 (+14,6 %), mais demeurent mi-
+     noritaires (8 % de l’ensemble des effectifs). Les ef-                   Ainsi, les types de soins dentaires sont différents se-
+     fectifs de professionnels salariés augmentent pro-                      lon le professionnel qui les dispense. Les médecins
+     gressent également plus rapidement que l’ensemble                       spécialistes en stomatologie et/ou chirurgie maxillo-
+     (+4,3 %). Les professionnels en libéral représentent                    faciale dispensent davantage de soins conserva-
+     toutefois la majorité des effectifs (74 %).                             teurs que l’ensemble des professionnels et fournis-
+                                                                             sent très peu de prothèses dentaires. Les chirur-
+                                                                             giens-dentistes qui n’ont pas le titre d’orthodontistes
+
+
+
+     108                  Les dépenses de santé en 2025 > Édition 2026 > Drees
+===== Page 111 du PDF =====
+                                                                                Les soins et prothèses dentaires     14
+
+
+
+peuvent en théorie pratiquer des soins orthodon-
+tiques. En pratique, ils le font cependant assez peu.
+
+Graphique 2 Part des soins et prothèses dentaires fournis en centre de santé
+par professionnel
+      En %
+18
+                                                                       Chirurgiens-dentistes
+16
+
+14
+
+12
+
+10
+                Ensemble
+ 8
+                                                                                       Orthodontistes
+ 6
+
+ 4
+                                                                    Médecins spécialistes en stomatologie
+ 2                                                                  et/ou chirurgie maxillo-faciale
+
+ 0
+      2010 2011 2012 2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023 2024 2025
+Note > Avant 2021, les orthodontistes sont confondus avec les chirurgiens-dentistes.
+Source > Drees, comptes de la santé.
+
+
+
+
+Graphique 3 Structure des soins et prothèses dentaires en 2025
+
+                    Contrats et assimilés                                Orthodontie remboursable
+                    Prise en charge des cotisations                      Prothèses dentaires 100 % santé
+                    Prothèses dentaires tarifs libres                    Prothèses dentaires tarifs maîtrisés
+                    Radiologie                                           Soins conservateurs et non remboursables
+
+
+
+        Ensemble           14,0                23,2              12,7        12,6                     30,9
+
+
+
+Centres de santé          7,7                     32,5                 6,4    13,0                    30,1
+
+
+
+Cabinets libéraux           15,2               21,4             13,9         12,5                     31,1
+
+
+                     0                  20                 40                 60                 80           100
+                                                                                                             En %
+Note > Les soins non remboursables correspondent à l’orthodontie commencée après 16 ans, à l’implantologie et à la
+parodontologie.
+Source > Drees, comptes de la santé.
+
+
+
+
+                                     Les dépenses de santé en 2025 > Édition 2026 > Drees                      109
+===== Page 116 du PDF =====
+  15 Les soins infirmiers
+   15    Les soins infirmiers
+
+                 Fiche 15 •
+
+
+
+
+En 2025, la consommation de soins infirmiers s’établit à 5,8 milliards d’euros, en
+baisse de 1,9 %. Elle représente 1,7 % de l’ensemble de la dépense courante de santé
+au sens international (DCSi). Après les revalorisations de la prise en charge à
+domicile en 2024, les prix ralentissent en 2025 (+0,1 % après +2,0 %). Les soins
+courants infirmiers sont principalement dispensés au domicile du patient (84 %) par
+des infirmières en libéral (98 %). Ils sont financés à 90,8 % par la Sécurité sociale, à
+6,5 % par les organismes complémentaires et à 2,2 % par les ménages. La structure
+de financement est relativement stable depuis 2010.
+
+En 2025, les soins infirmiers courants                        depuis 2022, sauf en 2024, où ils ont augmenté de
+reculent tandis que les soins infirmiers de                   2,0 %, en raison de la revalorisation de la prise en
+longue durée progressent fortement                            charge des patients à domicile et des indemnités for-
+                                                              faitaires de déplacement. En 2025, ils restent quasi
+En 2025, la consommation de soins infirmiers s’éta-           stables (+0,1 %).
+blit à 5,8 milliards d’euros (tableau 1), soit 1,7 % de
+la dépense courante de santé au sens international            Les soins courants infirmiers sont, à 84 %, des soins
+(DCSi). Les dépenses considérées ici incluent les             fournis à domicile (graphique 2). Ces soins sont
+dépenses d’infirmières en ville, qu’elles exercent en         presque intégralement fournis par des infirmières en
+libéral ou en centre de santé, mais excluent les soins        cabinet libéral : seuls 2 % de l’ensemble des soins
+infirmiers de longue durée (fiche 26), qui recouvrent         courants infirmiers sont fournis par des infirmières
+les soins à destination des personnes âgées en                en centre de santé. Qu’elles exercent en cabinet li-
+perte d’autonomie ou des personnes en situation de            béral ou en centre de santé, les infirmières fournis-
+handicap1. La consommation courante de soins in-              sent des soins à domicile dans des proportions simi-
+firmiers en ville exclut également les dépenses de            laires.
+soins préventifs réalisés par les infirmières, par
+exemple les actes de vaccination. En 2025, les soins          En conséquence, les frais de déplacement repré-
+courants infirmiers réalisés en ville représentent            sentent 19,7 % de la consommation de soins infir-
+48,6 % de l’ensemble des soins fournis par des in-            miers courants en 2025, et les soins 74,0 %. Le
+firmières, les soins de longue durée 47,0 % et les            reste de la consommation correspond à la prise en
+dépenses de prévention 4,3 %.                                 charge des cotisations par l’Assurance maladie des
+                                                              infirmières conventionnées, ainsi qu’à des rémuné-
+Les dépenses de soins infirmiers diminuent en 2025            rations directes de l’Assurance maladie au titre de
+(-1,9 %), pour la troisième année consécutive. Cette          contrats et assimilés.
+évolution témoigne d’une recomposition de l’activité
+des infirmières, davantage à destination de patients
+                                                              Les effectifs d’infirmières augmentent en
+dépendants. En effet, les soins courants infirmiers
+                                                              2023
+diminuent, mais les soins infirmiers de longue durée
+augmentent fortement (+7,3 % en 2025, après                   En 20232, les effectifs d’infirmières s’établissent à
++10,9 % en 2024 et +8,0 % en 2023).                           607 600. Les infirmières salariées,qu’elles exercent
+                                                              en établissement de santé ou en ville, sont 508 800
+Ainsi, la baisse des soins infirmiers est davantage           (84 %). Les effectifs d’infirmières installées en libéral
+                                                              diminuent en 2023 (-0,3 %), pour s’établir à 98 900.
+portée depuis trois ans par les volumes que par les
+prix (graphique 1). Les prix sont globalement stables
+
+
+
+
+1 Les soins infirmiers de longue durée sont identifiés via    2 Les dernières données sur les effectifs d’infirmières
+les actes médicaux infirmiers [AMI], les actes infirmiers     portent sur l’année 2023, en raison de l‘insuffisante qua-
+de soins [AIS], les bilans de soins infirmiers [BSI] et les   lité, à ce jour, des données relatives aux infirmières
+actes médico-infirmiers externalisés [AMX]. Ils com-          dans le RPPS.
+prennent également les soins dépenses auprès des ser-
+vices de soins infirmiers à domicile (SSIAD).
+
+
+
+114                  Les dépenses de santé en 2025 > Édition 2026 > Drees
+===== Page 120 du PDF =====
+  16 Les soins de kinésithérapie
+   16     Les soins de kinésithérapie
+
+                    Fiche 16 •
+
+
+
+
+En 2025, la consommation de soins de kinésithérapie en ville, hors soins de longue
+durée, s’élève à 6,7 milliards d’euros, soit 1,9 % de l’ensemble de la dépense
+courante de santé au sens international (DCSi). Elle augmente de 4,7 % par rapport
+à 2024, davantage que la DCSi (+3,3 %). Le volume d’activité ralentit, mais reste
+dynamique (+4,7 %), tandis que les prix se stabilisent (+0,4 %). Les honoraires
+représentent 96 % des dépenses de kinésithérapie. La Sécurité sociale finance
+67,8 % des soins, les organismes complémentaires 19,0 % et les ménages 13,0 % Le
+taux de reste à charge des soins de kinésithérapie augmente depuis 2022.
+
+Les dépenses de soins courants de                                en 2023) [graphique 1]. Les prix sont relativement
+kinésithérapie restent dynamiques en 2025                        stables depuis 2022, sauf en 2024, où ils ont aug-
+                                                                 menté de 2,1 %, à la suite de la revalorisation tari-
+En 2025, la consommation de soins courants de ki-                faire entrée en vigueur le 1er janvier 2024. En 2025,
+nésithérapie en ville s’établit à 6,7 milliards d’euros          les prix augmentent de 0,4 %.
+(tableau 1), soit 1,9 % de la dépense courante de
+santé au sens international (DCSi). Elle inclut les dé-          Les honoraires représentent 96 % des dépenses de
+penses de kinésithérapie en ville (en cabinet libéral            kinésithérapie. En 2025, L’Assurance maladie prend
+et en centre de santé1), mais pas l’activité dans les            en charge 200 millions d’euros de cotisations so-
+structures de rééducation comme les services de                  ciales pour les kinésithérapeutes, et verse égale-
+soins médicaux et de réadaptation (SMR). La con-                 ment 60 millions d’euros pour des contrats et assi-
+sommation de soins de kinésithérapie au domicile                 milés.
+du patient est exclue, et comptabilisée comme soins
+de longue durée (fiche 26). Elle s’élève à 1,2 milliard          Les actes de kinésithérapie ostéo-articulaire (réédu-
+d’euros en 2025, soit 15,3 % de l’activité globale des           cation des affections orthopédiques et rhumatolo-
+kinésithérapeutes en ville.                                      giques) représentent les deux tiers des honoraires
+                                                                 des kinésithérapeutes en 2025 (4,3 milliards d’eu-
+Les dépenses de soins de kinésithérapie sont de                  ros) [graphiques 2]. Le reste des honoraires se ré-
+nouveau dynamiques en 2025 (+4,7 %), à un rythme                 partit entre les actes de masso-kinésithérapie
+toutefois moins soutenu que les années précé-                    (1,3 milliard, soit 20 % des dépenses globales) et les
+dentes (+8,3 % en 2024, +7,9 % en 2023). Ce ralen-               autres actes de kinésithérapie (0,8 milliard, 12 %
+tissement est porté par celui du volume d’activité               des soins courants).
+(+4,2 % en 2025, après +6,1 % en 2024 et +8,0 %
+
+
+Tableau 1 Consommation de soins de kinésithérapie en ville
+                                                                                     Évolution     Évolution
+                                                                                                                   Part
+                                 2015    2021    2022     2023     2024     2025       2025        2015-2024
+                                                                                                                  (en %)
+                                                                                      (en %)         (en %)
+ Soins de kinésithérapie
+                                 4 363   5 235   5 472   5 906     6 399   6 696        +4,7          +4,3        100,0
+ (en millions d'euros)
+ Honoraires                      4 165   5 031   5 203   5 677     6 094   6 429        +5,5          +4,3         96,0
+ Contrats et assimilés            24      48      59       71       95       64        -32,3          +16,3         1,0
+ Prise en charge des
+                                 174     155     210      157       210     203         -3,5          +2,1          3,0
+ cotisations
+ Évolution (en %)                +3,8    +18,0   +4,5     +7,9      +8,3    +4,7
+      dont volume (en %)         +3,8    +21,2   +4,4     +8,0      +6,1    +4,2
+      dont prix (en %)            0,0    -2,7    +0,1      0,0      +2,1    +0,4
+ Soins de longue durée            nd     1 215   1 196   1 211     1 235   1 208        -2,2
+nd : non disponible.
+Note > Les soins de longue durée de kinésithérapie ne sont pas isolables avant 2021. Les dépenses de contrats et assimilés
+sont partiellement connues pour l’année 2025 et susceptibles de révisions.
+Lecture > En 2025, la consommation de soins de kinésithérapie s’élève à 6,7 milliards d'euros, dont 0,2 milliard d’euros de
+prise en charge des cotisations sociales par l'Assurance maladie.
+
+
+1 Les soins courants de kinésithérapie réalisés en
+centre de santé ne représentent que 0,1 % de la dé-
+pense totale (10 millions d’euros en 2025).
+
+
+
+118                     Les dépenses de santé en 2025 > Édition 2026 > Drees
+===== Page 123 du PDF =====
+  17
+                      Les soins des auxiliaires médicaux hors soins infirmiers et de kinésithérapie               17
+                   Fiche 17 •   Les soins des auxiliaires médicaux hors
+                                soins infirmiers et de kinésithérapie
+
+
+En 2025, la consommation de soins courants des auxiliaires médicaux, hors soins
+infirmiers et de kinésithérapie, s’élève à 4,4 milliards d’euros, soit 1,3 % de l’ensemble
+de la dépense courante de santé au sens international (DCSi). Ces dépenses
+augmentent plus vite que la DCSi depuis une décennie. La quasi-totalité de ces soins
+est réalisée en cabinet libéral, dont un tiers par les psychologues, un tiers par les
+orthophonistes et un tiers par les autres professions. La consommation en centre de
+santé est résiduelle (0,1 milliard d’euros, dont 96 % de soins d’orthoptistes). Ces soins
+sont pris en charge à 48 % par les ménages et 36 % par l’Assurance maladie.
+
+Une croissance très                                           (+5,0 % par rapport à 2024). En particulier, les soins
+dynamique, depuis une décennie                                d’ergothérapeutes et de psychomotriciens en cabi-
+                                                              net libéral augmentent de plus de 10 %.
+En 2025, la consommation en soins courants d’auxi-
+liaires médicaux, en dehors des soins infirmiers et           La consommation en soins courants d’auxiliaires
+des soins de kinésithérapie, s’élève à 4,4 milliards          médicaux, hors soins infirmiers et de kinésithérapie,
+d’euros (tableau 1), soit 1,3 % de la dépense cou-            est presque entièrement effectuée en cabinet libéral
+rante de santé au sens international (DCSi).                  (4,3 milliards d’euros) et minoritairement en centre
+                                                              de santé (0,1 milliard d’euros). La consommation en
+L’augmentation des dépenses est très forte sur la             cabinet libéral se partage en trois tiers quasi égaux.
+période récente : +7,5 % par an en moyenne entre              En 2025, les soins de psychologues en représentent
+2015 et 2024. Ce sont surtout les ergothérapeutes,            34 %, soit 1,5 milliard d’euros. Les dépenses de
+les psychomotriciens, les orthoptistes, les diététi-          soins d’orthophonistes sont du même ordre de gran-
+ciens et les psychologues qui tirent cette croissance,        deur (1,4 milliard d’euros), et représentent 31 % de
+avec des taux d’évolution supérieurs à 10 % par an.           l’ensemble des dépenses. Le dernier tiers se par-
+Les soins de pédicures-podologues et d’orthopho-              tage entre les autres professions. La consommation
+nistes ont des croissances plus modérées.                     en centre de santé est constituée à 96 % de soins
+                                                              d’orthoptistes. Les orthoptistes sont ainsi les seuls
+En 2025, ce dynamisme se confirme avec un taux                auxiliaires médicaux dont une part significative de
+de croissance plus élevé que le reste de la DCSi              l’activité (21 %) est réalisée en centre de santé.
+
+
+Tableau 1 Consommation de soins courants des auxiliaires médicaux
+
+                                                                                                Évolution   Évolution
+                                              2015    2021     2022    2023     2024    2025      2025      2015-2024
+                                                                                                 (en %)       (en %)
+Soins courants des auxiliaires médicaux
+                                              2 208   3 332    3 574   3 865   4 223    4 436      +5,0        +7,5
+(en millions d’euros)
+Soins courants en cabinet libéral             2 205   3 265    3 484   3 767   4 125    4 337      +5,1        +7,2
+Psychologues                                   581    1 082    1 185   1 276   1 404    1 492      +6,3        +10,3
+Orthophonistes                                 980    1 132    1 148   1 240   1 340    1 354      +1,1        +3,5
+Orthoptistes                                   126     245     265      291     335      356       +6,4        +11,5
+Pédicures-podologues                           285     285     306      306     334      353       +5,7        +1,8
+Ergothérapeutes                                37       97     111      131     147      173      +17,3        +16,8
+Psychomotriciens                               68      166     188      205     229      265      +15,9        +14,4
+Diététiciens                                   128     258     282      319     336      343       +2,2        +11,3
+Soins courants en centre de santé               3       67      90       98      98      99        +0,9        +46,4
+Orthoptistes                                    2       65      88       95      95      96        +0,3        +55,0
+Autres auxiliaires médicaux                     1       2        2       2        3       3       +19,4        +8,5
+Évolution (en %)                              +7,9    +22,1    +7,3     +8,1    +9,3    +5,0
+   dont volume (en %)                         +7,9    +21,5    +6,7     +7,2    +4,8    +4,6
+   dont prix (en %)                            0,0     +0,5    +0,5     +0,9    +4,2    +0,4
+Lecture > En 2025, la consommation de soins courants d’auxiliaires médicaux (hors infirmières et hors kinésithérapeutes)
+en cabinet libéral s’élève à 4 337 millions d’euros. Elle augmente de 5,1 % en valeur par rapport à 2024.
+Sources > Drees, comptes de la santé ; Statistique mensuelle de la Cnam pour les indices des prix.
+
+
+
+
+                                      Les dépenses de santé en 2025 > Édition 2026 > Drees                         121
+===== Page 230 du PDF =====
+             Annexe
+              Annexe 3 3
+                       > Les révisions de l’édition 2026 des comptes de la santé
+Annexe 3 •   Les révisions de l’édition 2026
+             des comptes de la santé
+
+
+         Conformément aux recommandations du Code de bonnes pratiques de la statistique européenne, la Drees
+         présente chaque année les révisions apportées aux séries annuelles des comptes de la santé. Cette
+         annexe répertorie les révisions sur les agrégats présentés dans ce panorama, en indiquant leur origine et
+         leur montant.
+
+         Les révisions apportées aux comptes de la santé portent sur la période de 2010 à 2025. Elles peuvent être
+         de deux ordres :
+         • Les révisions liées au caractère provisoire des données sur les dernières années. Dans cette édition
+           2026, c’est l’année 2024 qui peut être sujette à ce type de révision (elle était la dernière année en édition
+           2025) et, dans une moindre mesure, l’année 2023 ;
+         • Les révisions méthodologiques, qui visent à améliorer la justesse des comptes ou leur exhaustivité.
+           Elles ont une origine :
+           ‒ Externe, si elles résultent d’évolutions des normes de comptabilisation. Les comptes de la santé sont
+              harmonisés avec le cadre central des comptes nationaux et ses concepts s’appuient sur le System of
+              Health Accounts (SHA) ;
+           ‒ Interne, si elles résultent de modifications des sources de données, d’améliorations des méthodes de
+              calcul ou de correctifs.
+
+         Les changements de catégorisation de la DCSi en postes
+         Dans cette annexe, seules les révisions qui modifient le montant de dépense courante de santé au sens
+         international (DCSi) ou sa répartition par financeur sont présentées. Néanmoins, la catégorisation des dé-
+         penses en postes (soins courants en ville, activités techniques et auxiliaires, etc.) peut aussi évoluer d’une
+         édition à l’autre des comptes de la santé. L’historique d’un poste peut ainsi être modifié par rapport aux
+         précédentes éditions, si sa définition est révisée. Les changements de nomenclature introduits dans cette
+         édition sont les suivants.
+
+         Le poste des soins en centre de santé est supprimé. Les dépenses afférentes (4,0 milliards d’euros en
+         2025) sont réparties dans les différentes postes de soins courants en ville, principalement les soins et pro-
+         thèses dentaires (2,7 milliards d’euros) mais aussi les soins de médecins généralistes (0,6 milliard d’euros),
+         les soins de médecins spécialistes (0,5 milliard d’euros), les soins infirmiers (0,1 milliard d’euros) et les auxi-
+         liaires médicaux (0,1 milliard d’euros de soins d’orthoptistes).
+
+         Les spécialités de médecine de ville relevant de la stomatologie et de la chirurgie maxillo-faciale ont été
+         affectées au poste des soins et prothèses dentaires. Cette catégorisation est harmonisée avec le SHA. Dans
+         les éditions précédentes, elles relevaient du poste des soins de médecins spécialistes. Ce reclassement
+         diminue la série des soins de médecins spécialistes de 0,3 milliard d’euros par an, sur les années récentes,
+         par rapport à la série publiée lors de la précédente édition. Symétriquement, elle réhausse la série des soins
+         et prothèses dentaires du même montant.
+
+         Pour la même raison, l’activité en ville des médecins anatomo-cytopathologistes a été affectée au poste
+         des analyses en laboratoire de biologie médicale. Dans les éditions précédentes, elles relevaient du poste
+         des soins de médecins spécialistes. Ce reclassement diminue la série des soins de médecins spécialistes
+         de 0,2 à 0,3 milliard d’euros par an, sur les années récentes, par rapport à la série publiée lors de la précé-
+         dente édition. Elle réhausse la série des analyses en laboratoire de biologie médicale du même montant.
+
+
+
+
+         228                Les dépenses de santé en 2025 > Édition 2026 > Drees
+===== Page 236 du PDF =====
+  Annexe 3 > Les révisions de l’édition 2026 des comptes de la santé
+
+
+
+Source > Drees, comptes de la santé.
+
+
+
+Tableau 7 Révisions de la répartition du financement de la DCSi de 2021 à 2024
+
+                                                           Édition 2026                         Révision / édition 2025
+                                                   2021    2022    2023    2024          2021       2022         2023     2024
+ Dépense courante de santé
+                                                   100,0   100,0   100,0   100,0         0,0            0,0       0,0     0,0
+ au sens international (en %)
+ Sécurité sociale                                  70,7    71,0    70,7    70,5          -3,2           -2,8      -2,7    -2,6
+ Administrations centrales et locales               7,2     6,8     6,9     6,9          +4,0           +3,7     +3,4     +3,4
+ Organismes complémentaires                        11,6    11,7    11,9    12,2          -0,3           -0,3      -0,3    -0,3
+ Ménages                                            9,8     9,9     9,8     9,8          -0,5           -0,5      -0,4    -0,4
+ Entreprises                                        0,7     0,7     0,7     0,6          0,0            0,0       0,0     -0,1
+Source > Drees, comptes de la santé.
+
+
+Détail des révisions par poste
+Le tableau 8 détaille les révisions pour l’ensemble des postes de dépenses de la DCSi qui sont commentés
+dans ce panorama.
+
+La définition des postes utilisée est celle de cette édition 2026 : ainsi, les dépenses de stomatologues sont
+classées dans les soins et prothèses dentaires. Ceci apparaît comme un reclassement par rapport à l’édition
+2025, dont le poste soins dentaires n’intégrait que les chirurgiens-dentistes. Ce reclassement n’apparaît pas
+dans ce tableau (voir supra). De même, le poste des soins de médecins généralistes intègre les profession-
+nels exerçant en centre de santé. Son périmètre est plus large que celui du poste soins des médecins géné-
+ralistes de l’édition 2025, mais ce changement de périmètre est neutralisé.
+
+Tableau 8 Révisions de la DCSi de 2021 à 2024, par poste de l’édition 2026
+
+                                                                                                           En milliards d’euros
+                                                                              2021              2022           2023      2024
+ Dépense courante de santé au sens international                              +8,5              +8,2           +9,4      +9,4
+ Soins hospitaliers                                                           +0,1              +0,0           +0,2      -0,3
+   Soins hospitaliers publics                                                 +0,1               -0,1          -0,1      -0,2
+   Soins hospitaliers privés                                                  +0,0              +0,1           +0,3      -0,1
+ Soins courants en ville                                                          -4,2           -4,3          -4,7      -4,7
+   Soins de médecins généralistes                                             +0,2              +0,2           +0,1      +0,1
+   Soins de médecins spécialistes                                                 -0,1           -0,2          -0,2      -0,1
+   Soins de sages-femmes                                                      +0,0              +0,0           +0,0      +0,0
+   Soins infirmiers                                                               -3,1           -3,2          -3,5      -3,7
+   Soins de kinésithérapie                                                        -1,2           -1,1          -1,2      -1,2
+   Soins et prothèses dentaires                                               +0,0              +0,0           +0,0      +0,1
+   Soins des autres auxiliaires médicaux                                      +0,0              +0,0           +0,0      +0,1
+ Activités techniques et auxiliaires                                          +0,1              +0,1           +0,1      +0,1
+   Activités de laboratoire de biologie médicale                              +0,0              +0,0           +0,0      +0,0
+   Imagerie médicale                                                          +0,1              +0,1           +0,0      +0,0
+   Transports sanitaires                                                      +0,0              +0,0           +0,0      +0,0
+ Biens médicaux                                                                   -0,1           -0,2          +0,1      -0,2
+   Médicaments en ambulatoire                                                 +0,0               -0,1          +0,2      +0,0
+   Dispositifs médicaux                                                           -0,1           -0,1          -0,1      -0,2
+ Soins de longue durée                                                        +12,5             +12,6          +13,7     +14,6
+ Prévention                                                                   +0,1              +0,0           +0,0      -0,1
+ Gestion du système de santé                                                  +0,0              +0,1           +0,1      +0,1
+Source > Drees, comptes de la santé.
+
+
+
+
+234                   Les dépenses de santé en 2025 > Édition 2026 > Drees
+===== Page 251 du PDF =====
+                                                                                               Annexe 6 > Glossaire
+             Annexe 6
+Annexe 5 •   Glossaire
+
+
+                                                                   comptabilisées au sein des dépenses de soins
+         Activités techniques et auxiliaires                       hospitaliers.
+         Catégorie de dépenses dans la nomenclature des
+         comptes nationaux de la santé qui regroupe les            Centre de santé
+         dépenses de laboratoires de biologie médicale,            Les centres de santé sont des structures sanitaires
+         d’imagerie médicale (hors dépenses de prévention)         de proximité, regroupant des professionnels de
+         et de transports sanitaires. Elle correspond à la         santé. Les centres de santé doivent élaborer un
+         catégorie des services auxiliaires définie dans le        projet de santé attestant de leur exercice coordonné
+         système international des comptes de la santé             qu’ils transmettent à l’Agence régionale de santé
+         (SHA 2011). Les services auxiliaires forment une          (ARS) en même temps que leur règlement intérieur.
+         catégorie de dépense non rattachée à une finalité         Ils sont appelés à conclure avec l’ARS un contrat
+         spécifique de soin.                                       pluriannuel d’objectifs et de moyens préalablement
+                                                                   à tout versement d’une aide financière par l’agence.
+         Aide médicale de l’État (AME)
+         Dispositif permettant aux étrangers en situation          Complémentaire santé solidaire (C2S)
+         irrégulière de bénéficier d’un accès aux soins, sous      Dispositif permettant de bénéficier de la prise en
+         réserve de remplir certaines conditions de                charge, à titre gratuit ou moyennant une contribution
+         ressources et de résidence.                               financière modeste selon le niveau de ressources de
+                                                                   l’assuré, de la part complémentaire de ses frais de
+         Automatisation des listes (Adeli)                         santé. La C2S a remplacé la couverture maladie
+         Ancien répertoire national d’identification de certains   universelle complémentaire (CMU-C) et l’aide à la
+         professionnels de santé, progressivement remplacé         complémentaire        santé     (ACS)     depuis     le
+         par le Répertoire partagé des professionnels de           1er novembre 2019. La C2S permet d’avoir accès au
+         santé (RPPS). La bascule des dernières professions        tiers payant intégral et donc, à une dispense
+         de santé (orthophonistes, orthoptistes, ostéopathes,      d’avance des frais médicaux et de bénéficier de
+         psychothérapeutes et les chiropracteurs) a eu lieu        tarifs sans dépassements d’honoraires, quel que
+         en octobre 2024.                                          soit le secteur (1 ou 2), sur un large panier de soins.
+         Autorité de contrôle prudentiel et de résolution          Comptes de la santé
+         (ACPR)                                                    Compte satellite de la comptabilité nationale visant à
+         Veille à la préservation de la stabilité du système       retracer la production, la consommation et le
+         financier, à la protection des clients, assurés,          financement de la fonction santé, définie comme
+         adhérents et bénéficiaires des banques et assureurs       l’ensemble des actions concourant à la prévention et
+         opérant en France. Elle délivre en particulier les        au traitement d’une perturbation de l’état de santé.
+         agréments et autorisations d’exercer. L’ACPR
+         collecte aussi les états comptables, prudentiels et       Consommation de soins et de biens médicaux
+         statistiques auprès des organismes complé-                (CSBM)
+         mentaires, utilisés pour la production des comptes        La consommation de soins et de biens médicaux
+         de la santé.                                              mesure les dépenses de consommation des biens
+                                                                   et services qui concourent directement au traitement
+         Base de remboursement de la Sécurité sociale              d’une perturbation de l’état de santé. Cette dépense
+         (BRSS)                                                    inclut l’ensemble des biens médicaux et soins
+         Assiette de calcul que l’Assurance maladie utilise        courants ; elle exclut en revanche diverses
+         pour ses remboursements aux ménages. Les BRSS             composantes de la dépense courante de santé au
+         des différents soins et biens médicaux, également         sens international relatives, notamment, à la gestion
+         appelés tarifs ou parfois montants remboursables,         et au fonctionnement du système, ainsi qu’aux soins
+         sont réglementaires.                                      de longue durée, comptabilisés par ailleurs dans la
+                                                                   dépense courante de santé au sens international
+         Biens médicaux
+                                                                   (DCSi).
+         Catégorie de dépenses dans la nomenclature des
+         comptes nationaux de la santé qui regroupe les            Consommation effective des ménages
+         dépenses de médicaments et de dispositifs                 Agrégat comptabilisant les soins et biens médicaux
+         médicaux en ambulatoire, à l’exception des                acquis par les ménages résidents pour la
+         dépenses de biens médicaux rattachés à la                 satisfaction de leurs besoins, que ces acquisitions
+         prévention. Les biens médicaux incluent les               aient fait, ou non, l’objet d’une dépense de leur part.
+         médicaments rétrocédés. En revanche, les                  La consommation effective des ménages comprend
+         dépenses de médicaments et de dispositifs                 les biens et les services acquis par leurs propres
+         médicaux facturés en sus des séjours sont                 dépenses de consommation finale, mais aussi les
+
+
+
+                                            Les dépenses de santé en 2025 > Édition 2026 > Drees                     249
+

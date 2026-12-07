@@ -14,3 +14,24 @@ Financeurs : `f000` tous financeurs ; `f100` administrations publiques, dont `f1
 Postes : `d00000` DCSi ; `p00000` CSBM et ses postes `p…` ; `q00000` DCSi hors CSBM (`q10000` soins de longue durée, `q20000` prévention institutionnelle, `q30000` gouvernance). Les nomenclatures complètes des postes et des financeurs sont jointes au jeu de données sur data.drees.
 
 Usage : `outils/importer-drees.mjs` dérive de cet extrait le financement de chaque offreur et de chaque poste hors CSBM (`data/consommation.json`) et les agrégats CSBM et DCSi (`data/agregats.json`), selon les règles de correspondance du champ `drees` de chaque offreur. Pour une nouvelle édition : télécharger le jeu, refaire l'extrait, mettre à jour l'empreinte dans le test, la constante d'édition du script et le registre des sources, puis lancer `node outils/importer-drees.mjs` et `node --test`.
+
+## Extraits relevés pour la recherche sur l'exercice coordonné (décembre 2026)
+
+Ces deux fichiers servent à `docs/recherche/exercice-coordonne.md` ; aucun outil ni test ne les lit.
+
+`cns_partage_volume_prix-centres-sante-2021-2025.csv` : extrait, sans modification des valeurs, du jeu « Les comptes de la santé - Partage volume/prix » (`comptes_de_la_sante_partage_volume_prix`) de data.drees :
+
+- adresse : https://data.drees.solidarites-sante.gouv.fr/explore/dataset/comptes_de_la_sante_partage_volume_prix/information/ ;
+- édition 2026 des comptes de la santé ; jeu modifié le 1er octobre 2026 (métadonnée `modified` du catalogue) ;
+- téléchargé le 7 décembre 2026 par l'export CSV de l'interface de programmation (`/api/explore/v2.1/catalog/datasets/comptes_de_la_sante_partage_volume_prix/exports/csv`), fichier complet de 7 739 lignes, empreinte SHA-256 `27cb2fef55dfcf039374fc0ad192dbe353b1698a2d3ded51af36e0c83d6da079` ;
+- extrait : lignes de type `valeur` (montants en euros courants), années 2021 à 2025, postes `p21000` (soins courants en ville), `p21400` (« Centres de santé ») et postes `p214xx_p21xx0` (« … en centre de santé et libéral ») ; 85 lignes ; empreinte SHA-256 `0ebbcbbca3fd4e008efa43b2067e6ea95d03200aeef0497d49754bc23a2cc515`.
+
+Le poste `p21400` est un « dont » : les postes par profession (`p21411_p21110`, etc.) totalisent `p21000` sans lui. Le jeu `cns_financement` ne le contient pas.
+
+`cns_sha-hp34-2021-2025.csv` : extrait du jeu « Les comptes de la santé - Système international des comptes de la santé » (`cns_sha`) :
+
+- adresse : https://data.drees.solidarites-sante.gouv.fr/explore/dataset/cns_sha/information/ ;
+- jeu modifié le 1er décembre 2026 ; téléchargé le 7 décembre 2026 par l'export CSV de l'interface de programmation, fichier complet de 13 393 lignes, empreinte SHA-256 `e0daeb8473ed5a40d42812730e1666d3fc6d4ad805bd0b808d0ddc998dfe6be6` ;
+- extrait : prestataire `HP_34` (« Ambulatory health care centres »), années 2021 à 2025, toutes fonctions (`hc`) et tous financeurs (`hf`) ; 144 lignes ; empreinte SHA-256 `7a330186734f361ab6628ce93e8d05dee2e3b025290a84f0b73645bf4d4710fa`.
+
+Le prestataire HP.3.4 est plus large que les centres de santé : il comprend aussi les séances de dialyse du secteur privé (`HC_12`, égal au poste `p12230`) et des dépenses de prévention (`HC_6`, centres de PMI notamment). Le financement n'y est publié que pour l'ensemble des fonctions (`HC_0`).
