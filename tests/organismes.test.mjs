@@ -12,7 +12,7 @@ import { lireExtrait } from '../outils/importer-drees.mjs';
 import {
   construire, poidsHopitaux, partsGroupes, POIDS_PROTOTYPE, lireOc, EXTRAIT_OC, ANNEES_OC, NOMS_OC, AME, ANNEES, EDITIONS, BRANCHE, CNAM, REGIMES, TOTAUX_REGIMES, DOTATIONS, INVALIDITE, TOTAL_INVALIDITE,
   AUTONOMIE, ATIH, CATEGORIES_ATIH, FAMILLES_AMC, POSTES_AMC,
-  SPECIALITES_2025, SPECIALISTES_TOTAL, PAGES_F12, GENERALISTES, POIDS_CHR, groupesFins, FICHES, APHP_CF,
+  SPECIALITES_2025, SPECIALISTES_TOTAL, PAGES_F12, GENERALISTES, POIDS_CHR, RECETTES_EPS, groupesFins, FICHES, APHP_CF,
   SPECIALITES_EDITIONS, valeurEdition, totalComparable, AMELI, honorairesAmeli, CLINIQUES_SPECIALISTES_2025, SPECIALISTES_2025_TOTAL, PREVENTION_2026,
   CLINIQUES_DREES, caCliniques, GROUPES_CLINIQUES, fichierGroupe, TITRES_GROUPES,
 } from '../outils/importer-organismes.mjs';
@@ -305,6 +305,13 @@ test('transcription : spécialités, généralistes et poids de l’AP-HP figure
     const virgule = x => String(x).replace('.', ',');
     assert.ok(lignes.some(l => l.startsWith(`AP-HP 1 ${virgule(w.aphp)} `)), `${a} : AP-HP ${w.aphp} %`);
     assert.ok(lignes.some(l => l.startsWith(`Autres CHR 31 ${virgule(w.autres)} `)), `${a} : autres CHR ${w.autres} %`);
+  }
+  // recettes totales des hôpitaux publics, citées dans le texte de la même fiche (dénominateur des parts des CHU isolés)
+  for (const [a, r] of Object.entries(RECETTES_EPS)) {
+    const lignes = pagesDe(r.source)[r.page].split('\n').map(normaliser);
+    assert.ok(lignes.some(l => l.includes(r.texte)), `${a} : recettes ${r.md} Md€`);
+    assert.ok(r.texte.includes(String(r.md.toFixed(1)).replace('.', ',') + ' milliards'), `${a} : valeur ${r.md} dans le texte cité`);
+    assert.equal(r.source, POIDS_CHR[a].source, `${a} : même fiche que les poids`);
   }
   // annexe 2 : les 31 autres CHR comprennent tous les CHU hors AP-HP (contenu de la catégorie, cité dans le champ)
   assert.match(normaliser(pagesDe('drees_es2026_a02')[1]), /Aujourd’hui, 31 des 32 CHR/);

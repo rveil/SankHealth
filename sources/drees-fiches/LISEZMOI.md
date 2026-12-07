@@ -57,32 +57,32 @@ Tous les fichiers ont été téléchargés le 7 décembre 2026 sur le site de la
 - publication : Les établissements de santé en 2021 (Les Dossiers de la DREES n° 111, juillet 2023), fiche 7 « La situation économique et financière des hôpitaux publics » ;
 - adresse : https://drees.solidarites-sante.gouv.fr/sites/default/files/2023-07/7%20-%20La%20situation%20%C3%A9conomique%20et%20financi%C3%A8re%20des%20h%C3%B4pitaux%20publics.pdf ;
 - empreinte SHA-256 du PDF téléchargé : `9716609869ac6cc4b78c423f439685e5ea1a4104c2c2f67bf9a9af1a508b9162` ;
-- pages extraites : 2 (tableau 1 : excédent ou déficit des hôpitaux publics, poids dans les recettes en 2021) ;
-- empreinte SHA-256 de l'extrait : `85dd6f4e52dc521e5e24a94b052fcf296350ccd31517c733e1d5ef2681000b65` (contrôlée par `tests/organismes.test.mjs`).
+- pages extraites : 2 (tableau 1 : excédent ou déficit des hôpitaux publics, poids dans les recettes en 2021) et 3 (recettes totales des hôpitaux publics en 2021) ;
+- empreinte SHA-256 de l'extrait : `24fdde6508127b6850cc0c205f9ea116c621ac18655026b355a2290f7309ac6a` (contrôlée par `tests/organismes.test.mjs`).
 
 ## `es-2024-fiche27-extrait.txt`
 
 - publication : Les établissements de santé en 2022 (édition 2024), fiche 27 « La situation économique et financière des hôpitaux publics » ;
 - adresse : https://drees.solidarites-sante.gouv.fr/sites/default/files/2024-07/ES24%20-%20Fiche%2027%20-%20La%20situation%20%C3%A9conomique%20et%20financi%C3%A8re%20des%20h%C3%B4pitaux%20publics.pdf ;
 - empreinte SHA-256 du PDF téléchargé : `ab9f269924ef8680da99d554c5f0fa504585d5e7e0509cc159c7f83bf3a19739` ;
-- pages extraites : 2 (tableau 1, poids dans les recettes en 2022) ;
-- empreinte SHA-256 de l'extrait : `76b3fc8f80f00108e5be7bb2b536294cd423e472d84ed8131c42cd6166cf4374` (contrôlée par `tests/organismes.test.mjs`).
+- pages extraites : 2 (tableau 1, poids dans les recettes en 2022) et 3 (recettes totales des hôpitaux publics en 2022) ;
+- empreinte SHA-256 de l'extrait : `385b9ce7fe14a67c66be99359d43fca685717e86ddb695004f157f4b3b4589c7` (contrôlée par `tests/organismes.test.mjs`).
 
 ## `es-2025-fiche23-extrait.txt`
 
 - publication : Les établissements de santé en 2023 (édition 2025), fiche 23 « La situation économique et financière des hôpitaux publics » ;
 - adresse : https://drees.solidarites-sante.gouv.fr/sites/default/files/2025-07/ES%202025%20-%20Fiche%2023%20-%20La%20situation%20%C3%A9conomique%20et%20financi%C3%A8re%20des%20h%C3%B4pitaux%20publics.pdf ;
 - empreinte SHA-256 du PDF téléchargé : `3c70ba9614f9ab8683c1ca50a46616dad207dd2cec450a9d3bdd88de0022d118` ;
-- pages extraites : 2 (tableau 1, poids dans les recettes en 2023) ;
-- empreinte SHA-256 de l'extrait : `a906be539c179956d1e06d0c58d564263b0092aa36139357ff71e53aaf2733ba` (contrôlée par `tests/organismes.test.mjs`).
+- pages extraites : 2 (tableau 1, poids dans les recettes en 2023) et 3 (recettes totales des hôpitaux publics en 2023) ;
+- empreinte SHA-256 de l'extrait : `4e3dc16a960d39bf9f5f0664b422142dc977df7dae9a1cf789e7d70aa479b2d0` (contrôlée par `tests/organismes.test.mjs`).
 
 ## `es-2026-fiche25-extrait.txt`
 
 - publication : Les établissements de santé en 2024 (édition 2026), fiche 25 « La situation économique et financière des hôpitaux publics » ;
 - adresse : https://drees.solidarites-sante.gouv.fr/sites/default/files/2026-07/ES%202026%20-%20Fiche%2025%20-%20La%20situation%20%C3%A9conomique%20et%20financi%C3%A8re%20des%20h%C3%B4pitaux%20publics.pdf ;
 - empreinte SHA-256 du PDF téléchargé : `ac8b25e354eb845b07be12acdc2e97434340e7e3469980ec5a45b4f5b8dfd3e0` ;
-- pages extraites : 2 (tableau 1, poids dans les recettes en 2024) ;
-- empreinte SHA-256 de l'extrait : `4549191182f741a6be721fd2baef7df6a4938b05f1fea38635fa1882b585a604` (contrôlée par `tests/organismes.test.mjs`).
+- pages extraites : 2 (tableau 1, poids dans les recettes en 2024) et 4 (recettes totales des hôpitaux publics en 2024) ;
+- empreinte SHA-256 de l'extrait : `bd4d24baca080f9591d4978511d26c9e58f8a3d99bbcad7816c601a28a8d19ce` (contrôlée par `tests/organismes.test.mjs`).
 
 ## `es-2026-annexe02-extrait.txt`
 

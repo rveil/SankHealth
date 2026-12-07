@@ -59,7 +59,7 @@ export function creerNiveaux(donnees, M) {
     if (!offreurs[g.offreur]) continue;
     GROUPES[g.offreur] = g;
     for (const m of g.membres) MEMBRES[m.id] = { ...m, parent: g.offreur };
-    MEMBRES[PREFIXE_AUTRES + g.offreur] = { id: PREFIXE_AUTRES + g.offreur, libelle: 'Autres', court: 'Autres', parent: g.offreur, autres: true };
+    MEMBRES[PREFIXE_AUTRES + g.offreur] = { id: PREFIXE_AUTRES + g.offreur, libelle: g.libelle_autres || 'Autres', court: g.court_autres || 'Autres', parent: g.offreur, autres: true };
   }
   const ANCIENS = Object.fromEntries((C.anciens_offreurs || []).map(a => [a.id, a]));
 
@@ -141,7 +141,7 @@ export function creerNiveaux(donnees, M) {
       reste += regroupes.reduce((s, m) => s + m.k, 0);
     }
     const autres = reste > SEUIL || regroupes.length ? {
-      id: PREFIXE_AUTRES + parentId, libelle: 'Autres', court: 'Autres', autres: true, k: Math.max(0, reste), valeur: Math.max(0, reste) * valeurParent,
+      id: PREFIXE_AUTRES + parentId, libelle: g.libelle_autres || 'Autres', court: g.court_autres || 'Autres', autres: true, k: Math.max(0, reste), valeur: Math.max(0, reste) * valeurParent,
       regroupes: regroupes.map(m => m.id), absents,
       // règle « postes » : le reste se lit financeur par financeur
       financement: g.regle === 'postes' ? Object.fromEntries(Object.keys(fp).map(f => [f, Math.max(0, fp[f] - gardes.reduce((s, m) => s + (m.financement[f] || 0), 0))])) : null,

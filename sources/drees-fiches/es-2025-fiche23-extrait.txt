@@ -165,3 +165,70 @@ Sources > DGFiP, SAE, traitements DREES.
 
 
                            Les établissements de santé en 2023 > Édition 2025 > DREES                                              161
+
+===== Page 3 du PDF =====
+23     La situation économique et financière des hôpitaux publics
+
+
+
+     à être excédentaire (depuis 2014), augmente et                établissements déficitaires s’accroît fortement
+     dépasse son niveau d’avant crise (435 millions                (-2,8 milliards d’euros en 2023, après -1,8 milliard
+     d’euros en 2023, contre 388 millions d’euros en               en 2022), mais il est plus largement partagé :
+     2019). Il est à son plus haut niveau depuis 2005.             près de la moitié de ce déficit cumulé est impu-
+                                                                   table à 48 établissements, après 39 en 2022 (et
+     Les trois quarts des établissements                           42 en 2019). L’AP-HP représente, à elle-seule, 13 %
+     sont déficitaires, un niveau inédit                           du déficit cumulé en 20233, soit un peu moins
+     La dégradation de la situation financière des                 qu’en 2022 (16 %). Quant aux établissements
+     hôpitaux en 2023 concerne toutes les catégories               excédentaires, leur excédent cumulé diminue
+     d’établissements2 à des degrés variés. Les centres            légèrement et s’établit à 421 millions d’euros en
+     hospitaliers régionaux (CHR), hormis l’Assistance             2023, après 506 millions en 2022. La concentra-
+     publique - Hôpitaux de Paris (AP-HP), ainsi que               tion de cet excédent s’accentue : la moitié est
+     les ex-hôpitaux locaux, connaissent l’évolution               imputable à 15 établissements, contre 18 en 2022.
+     la plus défavorable en 2023 : leur résultat net
+     représente respectivement -1,3 % et -2,9 % de                 Tous les titres de produits continuent
+     leurs recettes (après -0,3 % et -1,3 % en 2022). La           leur progression
+     situation financière de l’AP-HP reste cependant la            La progression des recettes totales des hôpi-
+     plus dégradée : son résultat net s’établit à -3,9 %           taux publics se poursuit et s’accentue en 2023
+     de ses recettes, après -3,2 % en 2022 (tableau 1).            (+5,6 %, après +4,1 % en 2022). Les recettes
+     À l’inverse, les centres hospitaliers spécialisés en          atteignent 103,6 milliards d’euros en 2023
+     psychiatrie sont la seule catégorie d’établisse-              (après 98,0 milliards d’euros en 2022), dont
+     ments dont le résultat net n’est pas déficitaire,             90,5 % comptabilisés dans le budget principal4
+     malgré un léger recul : il représente 2,0 % de leurs          (93,7 milliards d’euros).
+     recettes en 2023 (après 2,2 % en 2022).                       Les produits du budget principal sont usuelle-
+     Les trois quarts (75 %) des hôpitaux publics sont             ment ventilés par nature en trois titres de pro-
+     déficitaires en 2023 (après 65 % en 2022), une                duits, et les charges en quatre titres5 (tableau 2).
+     proportion nettement supérieure à celle précé-                La progression des produits du budget principal
+     dant la crise sanitaire (58 % en 2019) et même iné-           s’observe pour l’ensemble des titres définis dans
+     dite depuis 2005. Leur situation financière reste             la nomenclature budgétaire, à des rythmes tou-
+     cependant contrastée. Le déficit cumulé des                   tefois différents. L’Assurance maladie finance le
+
+
+     2. Le terme d’« établissement » est ici utilisé pour désigner l’entité juridique (EJ) et non l’entité géographique (EG).
+     En effet, les données comptables des hôpitaux publics fournies par la Direction générale des finances publiques
+     (DGFiP) sont issues des comptes de résultats et de bilans des entités juridiques publiques.
+     3. En 2023, les recettes et dépenses de l’AP-HP représentent respectivement 9,1 % et 9,3 % de l’ensemble des recettes
+     et dépenses des hôpitaux publics.
+     4. Le budget principal présente les opérations financières correspondant à l’activité sanitaire hors soins de longue
+     durée des établissements de santé, couvrant le court et moyen séjour, l’hospitalisation à domicile et la psychiatrie. Il
+     est défini par opposition aux budgets annexes, qui présentent les opérations financières relatives aux activités de soins
+     de longue durée ou aux activités non sanitaires des hôpitaux publics, notamment des établissements d’hébergement
+     pour personnes âgées dépendantes (Ehpad), des instituts de formation, des services de soins infirmiers à domicile
+     (SSIAD). La somme des recettes (respectivement des dépenses) du budget principal et des budgets annexes n’est
+     pas strictement identique aux recettes (respectivement aux dépenses) du budget global, elles-mêmes retraitées du
+     compte 7087, qui correspond à des flux internes entre le budget principal et les budgets annexes.
+     5. La composition des titres de charges et des titres de produits présentée ici est définie dans la nomenclature
+     budgétaire de l’état prévisionnel des recettes et des dépenses (EPRD) [annexe 2 de l’instruction M21], mise à jour
+     chaque année. Elle est usuellement présentée sur le seul budget principal, et non sur le budget global, contrairement
+     aux autres indicateurs de cette publication. Les comptes de charges (comptes de classe 6) et les comptes de produits
+     (comptes de classe 7) de la nomenclature M21 ne sont pas tous inclus dans cette décomposition et leur classification
+     en titres de produits ou en titres de charges ne repose pas uniquement sur le numéro du compte. En effet, certains
+     comptes de charges à valeur positive sont classés parmi les titres de produits et inversement pour les comptes
+     de produits à valeur négative. C’est le cas notamment des comptes renseignant les variations de stocks, rabais,
+     remises et ristournes. Ainsi, la somme des titres de produits (respectivement des titres de charges) définis selon les
+     titres de l’EPRD (présentés dans le tableau 2) ne correspond pas exactement à la somme des comptes de produits
+     (respectivement des comptes de charges).
+
+
+
+
+     162                      Les établissements de santé en 2023 > Édition 2025 > DREES

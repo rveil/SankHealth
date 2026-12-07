@@ -80,3 +80,79 @@
 
 
 56 ■   Les établissements de santé en 2021 > Les Dossiers de la DREES > n° 111 - juillet 2023
+
+===== Page 3 du PDF =====
+Graphique 1 Compte de résultat des hôpitaux publics depuis 2005
+                                                                                                                           En millions d’euros
+   1 500
+
+
+   1 000
+
+
+     500
+
+
+        0
+
+
+    -500
+
+
+  -1 000
+
+
+  -1 500
+
+
+  -2 000
+             2005 2006 2007 2008 2009 2010 2011 2012 2013 2014 2015 2016 2017 2018 2019 2020 2021
+
+                Résultat d'exploitation               Résultat financier              Résultat exceptionnel                Résultat net
+
+Note > Les valeurs du résultat net avant 2011 diffèrent de celles présentées dans les publications de la DREES antérieures à 2022, car une
+correction a été apportée au compte 7071 (rétrocession de médicaments) de l’AP-HP de 2005 à 2010. En effet, la comparaison de la part du
+compte 7071 dans l’ensemble des produits (hors compte 7087) des hôpitaux publics selon leur catégorie montre une rupture de série importante
+pour l’AP-HP en 2011, qui retrouve une évolution similaire à celle des autres centres hospitaliers régionaux à partir de cette date (Richet, 2022).
+Le compte 7722 (produits sur exercices antérieurs à la charge de l’Assurance maladie) est exclu du résultat exceptionnel et inclus dans le résultat
+d’exploitation, contrairement à ce qui était fait dans les publications de la DREES antérieures à 2022 (Richet, 2022). Ce compte représente
+191 millions d’euros en 2020, soit 0,2 % des recettes. Cette correction n’est pas effective entre 2006 et 2011 inclus, étant donné que le compte 772
+n’est pas subdivisé sur cette période (Le Rhun et Legendre, 2007 ; anciennes instructions budgétaires et comptables M21).
+Champ > France entière (incluant Saint-Martin et Saint-Barthélemy), hors SSA.
+Source > DGFiP, traitements DREES.
+
+
+
+
+Tous les titres de produits progressent fortement
+La forte progression des recettes totales des hôpitaux publics, amorcée en 2020, se poursuit en 2021 : +6,4 %,
+après +7,0 % en 2020 et seulement +2,5 % par an en moyenne entre 2006 et 2019. Les recettes atteignent
+94,1 milliards d’euros en 2021 (après 88,5 milliards d’euros en 2020), dont 90,4 % comptabilisés en budget
+principal42 (85,1 milliards d’euros).
+Les produits et charges du budget principal sont usuellement ventilés par nature, en trois titres de produits et en quatre
+titres de charges43 (tableau 2). La progression des produits du budget principal s’observe pour l’ensemble des titres
+définis dans la nomenclature budgétaire, à des rythmes proches, et la part respective des différents titres dans le
+
+
+42 Le budget principal présente les opérations financières correspondant à l’activité sanitaire hors soins de longue durée des établisse-
+
+ments de santé, couvrant le court et moyen séjour, l’hospitalisation à domicile et la psychiatrie. Il est défini par opposition au budget
+annexe, qui présente les opérations financières relatives aux activités de soins de longue durée ou aux activités non sanitaires des hôpi-
+taux publics, notamment des établissements d’hébergement pour personnes âgées dépendantes (Ehpad), des instituts de formation, des
+services de soins infirmiers à domicile (SSIAD). La somme des recettes (respectivement des dépenses) du budget principal et du budget
+annexe n’est pas strictement identique aux recettes (respectivement aux dépenses) du budget global, elles-mêmes retraitées du
+compte 7087, qui correspond à des flux internes entre les budgets principal et annexe (Richet, 2022).
+43 La composition des titres de charges et de produits présentée ici est définie dans la nomenclature budgétaire de l’état prévisionnel des
+
+recettes et des dépenses (EPRD) [annexe 2 de l’instruction M21], mise à jour chaque année. Elle est usuellement présentée sur le seul
+budget principal, et pas sur le budget global, contrairement aux autres indicateurs présentés dans cette publication. Les comptes de
+charges (comptes de classe 6) et de produits (comptes de classe 7) de la nomenclature M21 ne sont pas tous inclus dans cette décom-
+position et leur classification en titres de produits ou de charges ne repose pas uniquement sur le numéro du compte. En effet, certains
+comptes de charges à valeur positive sont classés parmi les titres de produits et inversement pour les comptes de produits à valeur
+négative. C’est le cas notamment des comptes renseignant les variations de stocks, rabais, remises et ristournes. Ainsi, la somme des
+titres de produits (respectivement de charges) définis selon les titres de l’EPRD (présentés dans le tableau 2) ne correspond pas exacte-
+ment à la somme des comptes de produits (respectivement de charges).
+
+
+
+                                                Les établissements de santé en 2021 > Les Dossiers de la DREES > n° 111 - juillet 2023                 ■ 57

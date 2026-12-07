@@ -473,6 +473,15 @@ export const POIDS_CHR = {
   2024: { source: 'drees_es2026_f25', page: 2, aphp: 9.2, autres: 29.8, edition: 'édition 2026' },
 };
 
+// Recettes totales des hôpitaux publics (tous budgets), en Md€, publiées dans le texte des mêmes fiches :
+// dénominateur des parts des CHU isolés (produits totaux de leur compte financier ÷ ces recettes).
+export const RECETTES_EPS = {
+  2021: { source: 'drees_es2023_f07', page: 3, md: 94.1, texte: '94,1 milliards d’euros en 2021 (après 88,5 milliards d’euros en 2020)' },
+  2022: { source: 'drees_es2024_f27', page: 3, md: 98.0, texte: 'Les recettes atteignent 98,0 milliards d’euros en' },
+  2023: { source: 'drees_es2025_f23', page: 3, md: 103.6, texte: 'atteignent 103,6 milliards d’euros en 2023' },
+  2024: { source: 'drees_es2026_f25', page: 4, md: 107.1, texte: 'en 2023). Les recettes atteignent 107,1 milliards' },
+};
+
 const CHAMP_MS_FICHE = 'Soins courants de médecins spécialistes en ville (cabinets libéraux et centres de santé), tous financeurs, tels que les décompte la DREES dans les comptes de la santé (édition 2026) : hors médecins généralistes, radiologues, anatomo-cytopathologistes, stomatologues et dépenses de prévention. Même champ que l’offreur « Médecins spécialistes » du diagramme, imagerie exclue. Pour 2021 à 2024, montants des éditions 2024 et 2025 (nomenclatures propres à chaque édition), dont la structure est ramenée au total de l’édition 2026.';
 const CHAMP_MG_FICHE = 'Soins courants de médecins généralistes en ville (cabinets libéraux et centres de santé), tous financeurs, tels que les décompte la DREES dans les comptes de la santé. Même champ que l’offreur « Médecins généralistes » du diagramme. Pour 2021 à 2023, seule la répartition entre MEP et hors MEP est connue, tirée des honoraires des libéraux publiés par l’Assurance Maladie (autre champ).';
 const CHAMP_CHR = 'Poids dans les recettes de l’ensemble des hôpitaux publics (comptes de résultats des entités juridiques publiques, DGFiP, hors service de santé des armées), tous titres de recettes et toutes sources de financement. Champ de la DREES, distinct de la dépense hospitalière publique de la CSBM et des produits d’assurance maladie de l’ATIH.';
