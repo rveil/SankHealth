@@ -44,6 +44,11 @@ import { lireExtrait, montantsPoste, FINANCEURS_DREES } from './importer-drees.m
 const RACINE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const SOURCE = 'drees_cns_2026_ouvrage';
 export const EXTRAIT = 'sources/drees-fiches/cns-2026-ouvrage-remunerations-extrait.txt';
+// Annexe 6 du PLFSS 2026 (financements des établissements de santé en 2024,
+// par compartiment, tous secteurs) : version 0.16.0
+export const EXTRAIT_PLFSS = 'sources/plfss/plfss-2026-annexe6-extrait.txt';
+export const SOURCE_PLFSS = 'plfss_2026_annexe6';
+export const EXTRAITS = { cns: EXTRAIT, plfss: EXTRAIT_PLFSS };
 export const DATE = '2026-12-07';
 export const ANNEES = [2021, 2022, 2023, 2024, 2025];
 // écart toléré entre la somme publiée des modes et le montant de l'offreur
@@ -55,6 +60,9 @@ const arrondi = x => Math.round(x * 1e6) / 1e6;
 // Ligne d'un tableau : page du PDF de l'ouvrage, début du libellé tel qu'il
 // figure sur la ligne des montants (pdftotext), montants 2021 à 2025 (M€).
 const L = (page, motif, v, k = 1) => ({ page, motif, v, k });
+// ligne de l'annexe 6 du PLFSS : une seule année (2024), M€ à une décimale ;
+// i : rang de la valeur retenue dans la ligne (colonne du tableau)
+const LP = (page, motif, v, i) => ({ page, motif, v, i, k: 1, extrait: 'plfss', decimales: 1 });
 
 // Groupes de modes (couleur et ordre d'affichage).
 export const GROUPES = {
@@ -221,9 +229,95 @@ export const OFFREURS = [
   },
 ];
 
+
+// ---- Hôpitaux publics et ESPIC (secteur ex-DG), version 0.16.0 ---------------
+// Les comptes de la santé valorisent les soins hospitaliers publics au coût de
+// production, sans ventilation par mode. La ventilation est estimée à partir
+// des financements de l'Assurance maladie aux établissements en 2024, par
+// compartiment, publiés tous secteurs confondus par l'annexe 6 du PLFSS 2026
+// (tableaux « Financements 2024 » par région, ligne « Total », p. 20 à 22 du
+// PDF), dont on retire la part des cliniques privées (secteur ex-OQN lucratif)
+// mesurée par les comptes de la santé (modes « poste » des cliniques ci-dessus,
+// financement Sécurité sociale 2024), et, pour les produits en sus, les remises
+// du secteur hospitalier public (fiche 8, tableau 1, p. 70 du PDF de
+// l'ouvrage). Hypothèses (méthode de chaque mode) : MIGAC, dotations des
+// urgences, forfaits annuels, IFAQ et actes et consultations externes sont
+// comptés entièrement dans le secteur ex-DG (la part des cliniques n'est pas
+// publiée) ; la structure 2024 vaut pour toutes les années et pour les trois
+// offreurs (CHU et CHR, centres hospitaliers, ESPIC) ; elle s'applique au
+// financement par la Sécurité sociale (amo) de chaque offreur. Le financement
+// par l'État et les collectivités, et celui des complémentaires et des
+// ménages, forment deux modes à part, repris tels quels des comptes de la
+// santé.
+export const ANNEE_STRUCTURE = 2024;
+export const ANNEXE6 = {
+  mco: LP(20, 'Total', [9158.4, 3446.4, 236.2, 491.2, 395.2, 51123.1, 5301.0, 11752.4]),
+  smr: LP(21, 'Total', [4349.4, 103.4, 1023.8, 91.1, 5338.8, 5.4, 44.1]),
+  psy: LP(22, 'Total dotations régionales', [9228.5, 40.9, 326.1, 13.0, 505.8, 113.6, 2470.4, 18.3]),
+};
+export const REMISES_PUBLIC = L(70, 'Remises conventionnelles', [-1668, -2280, -3081, -3335, -3673]);
+const somme = arr => arr.reduce((s, x) => s + x, 0);
+const val = (l, i) => l.v[i];
+// Composantes ex-DG en 2024 (M€), avant parts : { id: { montant, formule } }.
+export function composantesExDG(consommation) {
+  const g = (consommation.modes_remuneration && consommation.modes_remuneration.groupes || []).find(x => x.offreur === 'cliniques');
+  if (!g) throw new Error('modes des cliniques absents : écrire d’abord les modes des autres offreurs');
+  const am = id => 1000 * g.modes.find(m => m.id === id).financement.par_annee[ANNEE_STRUCTURE].amo;
+  const { mco, smr, psy } = ANNEXE6;
+  const remises = REMISES_PUBLIC.v[ANNEES.indexOf(ANNEE_STRUCTURE)];
+  return {
+    sejours: { montant: val(mco, 5) - am('mco') - am('had') - am('dialyse'), formule: 'séjours et suppléments MCO et HAD, dialyse comprise (colonne F, p. 20), moins le financement Sécurité sociale 2024 des séjours MCO, de l’HAD et de la dialyse des cliniques privées (comptes de la santé)' },
+    ace: { montant: val(mco, 6), formule: 'actes et consultations externes MCO (colonne G, p. 20), comptés entièrement dans le secteur ex-DG (hypothèse : en clinique, les consultations sont des honoraires de praticiens libéraux)' },
+    migac: { montant: val(mco, 0), formule: 'missions d’intérêt général et aides à la contractualisation MCO (colonne A, p. 20), comptées entièrement dans le secteur ex-DG (hypothèse : la part des cliniques n’est pas publiée)' },
+    urgences: { montant: val(mco, 1), formule: 'dotations des urgences (colonne B, p. 20), comptées entièrement dans le secteur ex-DG (hypothèse : la part des services d’urgences privés n’est pas publiée)' },
+    forfaits: { montant: val(mco, 2) + val(mco, 4), formule: 'forfaits annuels (colonne C) et dotation annuelle de financement MCO (colonne E, établissements des outre-mer), p. 20' },
+    ifaq: { montant: val(mco, 3) + val(smr, 3) + val(psy, 5), formule: 'incitation financière à l’amélioration de la qualité en MCO (colonne D, p. 20), en SMR (colonne D, p. 21) et en psychiatrie (colonne F, p. 22), comptée entièrement dans le secteur ex-DG (hypothèse)' },
+    en_sus: { montant: val(mco, 7) + val(smr, 6) - am('medicaments_sus') - am('dm_sus') + remises, formule: 'produits de santé financés en sus en MCO (colonne H, p. 20, hors remises) et molécules onéreuses en SMR (colonne G, p. 21), moins le financement Sécurité sociale 2024 des médicaments et dispositifs en sus des cliniques et les remises du secteur hospitalier public (fiche 8 des comptes de la santé, tableau 1, p. 70)' },
+    smr: { montant: somme(smr.v) - val(smr, 3) - val(smr, 6) - am('smr'), formule: 'financements SMR (dotations forfaitaires, plateaux techniques spécialisés, MIGAC, séjours, actes externes : p. 21), hors IFAQ et molécules en sus (comptées dans leurs modes), moins le financement Sécurité sociale 2024 du SMR des cliniques' },
+    psy: { montant: somme(psy.v) - val(psy, 5) - am('psy'), formule: 'dotations de psychiatrie (populationnelle, nouvelles activités, activités spécifiques, recherche, transformation, file active, qualité du codage : p. 22) hors IFAQ, moins le financement Sécurité sociale 2024 de la psychiatrie des cliniques' },
+  };
+}
+const MODES_EXDG = [
+  { id: 'sejours', libelle: 'Séjours et séances MCO, HAD et dialyse (GHS, GHT)', court: 'Séjours (GHS)', groupe: 'activite', description: 'Séjours de médecine, chirurgie, obstétrique, payés par groupe homogène de séjours (tarification à l’activité), hospitalisation à domicile (groupes homogènes de tarifs) et séances de dialyse, suppléments et sécurisation modulée à l’activité compris.' },
+  { id: 'ace', libelle: 'Actes et consultations externes', court: 'Consultations externes', groupe: 'activite', description: 'Consultations et actes réalisés à l’hôpital sans hospitalisation, facturés à l’acte, y compris les passages aux urgences non suivis d’hospitalisation.' },
+  { id: 'en_sus', libelle: 'Médicaments et dispositifs en sus (nets des remises)', court: 'Produits en sus', groupe: 'activite', description: 'Médicaments et dispositifs médicaux de la liste en sus, remboursés en plus du GHS, nets des remises conventionnelles et d’accès dérogatoire versées par les laboratoires.' },
+  { id: 'migac', libelle: 'Missions d’intérêt général et aide à la contractualisation (MIGAC, dont MERRI)', court: 'MIGAC', groupe: 'forfaits', description: 'Dotations finançant les missions d’intérêt général (dont l’enseignement, la recherche, le rôle de recours et l’innovation : MERRI) et les aides à la contractualisation, en médecine, chirurgie, obstétrique.' },
+  { id: 'urgences', libelle: 'Dotations des urgences (populationnelle et qualité)', court: 'Dotations urgences', groupe: 'forfaits', description: 'Dotation populationnelle et compartiment qualité du financement des structures de médecine d’urgence (réforme de 2021).' },
+  { id: 'forfaits', libelle: 'Forfaits annuels et autres dotations MCO', court: 'Forfaits annuels', groupe: 'forfaits', description: 'Forfaits annuels (coordination des prélèvements et greffes, activités isolées, maladie rénale chronique) et dotation annuelle de financement des établissements MCO des outre-mer.' },
+  { id: 'ifaq', libelle: 'Incitation financière à l’amélioration de la qualité (IFAQ)', court: 'IFAQ', groupe: 'forfaits', description: 'Dotation versée selon les résultats des établissements en matière de qualité et de sécurité des soins, en MCO, SMR et psychiatrie.' },
+  { id: 'smr', libelle: 'Soins médicaux et de réadaptation (séjours et dotations)', court: 'SMR', groupe: 'forfaits', description: 'Financement mixte des soins médicaux et de réadaptation depuis juillet 2023 : séjours (environ la moitié), dotation populationnelle, plateaux techniques spécialisés et MIGAC.' },
+  { id: 'psy', libelle: 'Psychiatrie (dotations)', court: 'Psychiatrie', groupe: 'forfaits', description: 'Dotations de psychiatrie du modèle de financement de 2022 : dotation populationnelle, dotation à la file active, nouvelles activités, activités spécifiques, recherche, transformation.' },
+];
+const MODES_HORS_AM = [
+  { id: 'etat', libelle: 'Financements de l’État et des collectivités', court: 'État et collectivités', groupe: 'cotisations', financeurs: ['etat'], description: 'Part des soins hospitaliers publics financée par l’État et les collectivités locales dans les comptes de la santé (financeur « administrations publiques centrales et locales »), sans ventilation par mode.' },
+  { id: 'patients', libelle: 'Paiements des patients et des complémentaires (ticket modérateur, forfait journalier…)', court: 'Patients et complémentaires', groupe: 'cotisations', financeurs: ['amc', 'menages'], description: 'Part des soins hospitaliers publics payée par les organismes complémentaires et les ménages : ticket modérateur, forfait journalier hospitalier, participations forfaitaires, prestations pour exigence particulière.' },
+];
+export const OFFREURS_EXDG = ['chu_chr', 'ch', 'espic'];
+
+// Décomposition d'un offreur ex-DG : parts de la structure 2024 appliquées
+// au financement Sécurité sociale de chaque année ; État, complémentaires et
+// ménages repris des comptes de la santé.
+export function decomposerExDG(consommation, offreurId) {
+  const o = consommation.offreurs.find(x => x.id === offreurId);
+  const comp = composantesExDG(consommation);
+  const total = somme(Object.values(comp).map(c => c.montant));
+  for (const [id, c] of Object.entries(comp)) if (!(c.montant > 0)) throw new Error(`ex-DG : composante ${id} non positive (${c.montant})`);
+  const res = Object.fromEntries([...MODES_EXDG, ...MODES_HORS_AM].map(m => [m.id, { par_annee: {} }]));
+  for (const a of ANNEES) {
+    const N = o.financement.par_annee[a];
+    let reste = N.amo || 0;
+    MODES_EXDG.forEach((m, i) => {
+      const v = i === MODES_EXDG.length - 1 ? reste : arrondi((N.amo || 0) * comp[m.id].montant / total);
+      reste = arrondi(reste - v);
+      res[m.id].par_annee[a] = { amo: arrondi(v), etat: 0, amc: 0, menages: 0 };
+    });
+    for (const m of MODES_HORS_AM) res[m.id].par_annee[a] = Object.fromEntries(FINANCEURS.map(f => [f, m.financeurs.includes(f) ? (N[f] || 0) : 0]));
+  }
+  return { res, comp, total };
+}
+
 // Offreurs sans décomposition par mode dans les sources consultées.
 export const LACUNES = [
-  { offreurs: ['chu_chr', 'ch', 'espic'], motif: 'Les comptes de la santé valorisent les soins hospitaliers publics (hôpitaux publics et ESPIC) au coût de production (salaires, cotisations, consommations intermédiaires : fiche 8, tableau 2), sans ventilation par mode de financement. La ventilation des financements de l’Assurance maladie (séjours et séances payés par GHS, forfaits annuels, MIGAC dont MERRI, dotations de psychiatrie et de SMR, IFAQ, liste en sus) figure dans le rapport au Parlement sur le financement des établissements de santé et dans les annexes du PLFSS, que l’environnement de travail n’a pas pu consulter (sites inaccessibles le 7 décembre 2026) ; la note de l’ATIH sur les comptes financiers 2023 ne publie que le total des produits versés par l’assurance maladie (titre 1).' },
   { offreurs: ['autres_ps'], motif: 'La fiche 17 des comptes de la santé décompose les soins des autres auxiliaires médicaux par profession (psychologues, orthophonistes, orthoptistes…), non par mode de rémunération.' },
   { offreurs: ['opticiens', 'audio', 'distrib_dm'], motif: 'Biens médicaux vendus à l’unité, au tarif de la liste des produits et prestations ou à prix libre : les fiches 23 à 25 des comptes de la santé ne les décomposent pas par mode de rémunération.' },
 ];
@@ -332,6 +426,44 @@ export function construire(table, consommation) {
       }),
     });
   }
+  // hôpitaux publics et ESPIC : structure ex-DG 2024 (les modes des cliniques
+  // doivent être calculés d'abord : ils entrent dans la différence)
+  const avecCliniques = { ...consommation, modes_remuneration: { groupes } };
+  for (const id of OFFREURS_EXDG) {
+    const { res, comp, total } = decomposerExDG(avecCliniques, id);
+    const pct = x => (100 * x).toFixed(1).replace('.', ',') + ' %';
+    const amo = OFFREURS_EXDG.reduce((x, j) => x + consommation.offreurs.find(o => o.id === j).financement.par_annee[ANNEE_STRUCTURE].amo, 0);
+    groupes.push({
+      offreur: id,
+      libelle: 'par mode de rémunération (structure du secteur ex-DG, estimée)',
+      // écart de champ : financements ex-DG de l'ONDAM (annexe 6) et
+      // financement Sécurité sociale des trois offreurs (comptes de la santé)
+      ecart_champ: {
+        valeurs: { source: arrondi(total / 1000), noeud: arrondi(amo), ecart: arrondi(total / 1000 - amo) }, unite: 'Md€', annee: ANNEE_STRUCTURE,
+        statut: 'calcule', source: SOURCE_PLFSS, reference: 'PLFSS 2026, annexe 6, p. 20 à 22 du PDF (financements 2024, moins la part des cliniques) ; comptes de la santé 2026, poste p11000, financeur f110.',
+        date_controle: DATE,
+        methode: 'Total des financements de l’Assurance maladie au secteur ex-DG en 2024 reconstitué ci-dessus (champ de l’ONDAM, valorisation des recettes), comparé au financement par la Sécurité sociale des CHU et CHR, des centres hospitaliers et des ESPIC dans les comptes de la santé (champ de la CSBM, coût de production, unités de soins de longue durée exclues). L’écart est affiché, non réparti : seules les parts sont appliquées.',
+      },
+      reference: `PLFSS 2026, annexe 6, financements 2024 par compartiment (p. 20 à 22 du PDF) ; DREES, Les dépenses de santé en 2025 (comptes de la santé, édition 2026), fiches 8 et 9.`,
+      modes: [...MODES_EXDG.map(m => ({
+        id: m.id, libelle: m.libelle, court: m.court, groupe: m.groupe, regle: 'structure', description: m.description,
+        financement: {
+          par_annee: res[m.id].par_annee, unite: 'Md€', annee: null, statut: 'estime', source: SOURCE_PLFSS,
+          reference: `PLFSS 2026, annexe 6 : ${m.id === 'ifaq' ? 'p. 20, 21 et 22' : m.id === 'smr' ? 'p. 21' : m.id === 'psy' ? 'p. 22' : 'p. 20'} du PDF, ligne « Total »${['sejours', 'en_sus', 'smr', 'psy'].includes(m.id) ? ' ; comptes de la santé 2026, cliniques privées (fiche 9, jeu cns_financement)' : ''}${m.id === 'en_sus' ? ' ; fiche 8, tableau 1, p. 70 du PDF de l’ouvrage' : ''}.`,
+          date_controle: DATE,
+          methode: `Part de ce mode dans les financements de l’Assurance maladie au secteur ex-DG en 2024 : ${pct(comp[m.id].montant / total)}, appliquée chaque année au financement de l’offreur par la Sécurité sociale (hypothèses : structure 2024 pour toutes les années ; même structure pour les CHU, les centres hospitaliers et les ESPIC). Montant 2024 du mode dans le secteur ex-DG : ${(comp[m.id].montant / 1000).toFixed(2).replace('.', ',')} Md€ (${comp[m.id].formule}), sur un total de ${(total / 1000).toFixed(1).replace('.', ',')} Md€ ; ce total, mesuré dans le champ de l’ONDAM, diffère du financement Sécurité sociale des hôpitaux publics et des ESPIC dans les comptes de la santé (écart de champ, affiché dans la fiche).`,
+        },
+      })), ...MODES_HORS_AM.map(m => ({
+        id: m.id, libelle: m.libelle, court: m.court, groupe: m.groupe, regle: 'financeur', description: m.description,
+        financement: {
+          par_annee: res[m.id].par_annee, unite: 'Md€', annee: null, statut: 'calcule', source: 'drees_cns',
+          reference: `data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p11000, financeur${m.financeurs.length > 1 ? 's f200 et f300' : ' f120'}, part de l’offreur.`,
+          date_controle: '2026-12-06',
+          methode: 'Financement de l’offreur par ' + (m.financeurs.length > 1 ? 'les organismes complémentaires et les ménages' : 'l’État et les collectivités') + ', repris tel quel (montant de l’offreur, lui-même part estimée du poste des soins hospitaliers publics).',
+        },
+      }))],
+    });
+  }
   return { groupes, lacunes: LACUNES.map(l => ({ ...l })) };
 }
 
@@ -350,6 +482,10 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
     }
   }
   const { groupes, lacunes } = construire(table, consommation);
+  const exdg = decomposerExDG({ ...consommation, modes_remuneration: { groupes } }, 'ch');
+  console.log('ex-DG 2024 (M€) :', Object.entries(exdg.comp).map(([k, c]) => `${k} ${c.montant.toFixed(1)}`).join(', '), '; total', exdg.total.toFixed(1));
+  const amo = OFFREURS_EXDG.reduce((s, id) => s + consommation.offreurs.find(o => o.id === id).financement.par_annee[ANNEE_STRUCTURE].amo, 0);
+  console.log('Sécurité sociale des trois offreurs, 2024 (Md€) :', amo.toFixed(3));
   if (process.argv.includes('--ecrire')) {
     consommation.modes_remuneration = { groupes, lacunes };
     fs.writeFileSync(fichier, versTexte(consommation));

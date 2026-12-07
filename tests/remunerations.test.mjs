@@ -1,5 +1,6 @@
-// Modes de rémunération (version 0.15.0) : transcription des valeurs dans
-// l'extrait de l'ouvrage des comptes de la santé, données servies identiques à
+// Modes de rémunération (versions 0.15.0 et 0.16.0) : transcription des
+// valeurs dans l'extrait de l'ouvrage des comptes de la santé et dans celui de
+// l'annexe 6 du PLFSS 2026, structure du secteur ex-DG, données servies identiques à
 // l'import, conservation des sommes (toutes années, CSBM et DCSi, financeurs
 // détaillés ou non, offreur détaillé ou non), vue de chaque offreur et de
 // chaque mode, adresse ; dans un navigateur, commande, fiche, téléphone et
@@ -11,7 +12,7 @@ import crypto from 'node:crypto';
 import path from 'node:path';
 import { chargerTout, lireTexte, lireJson, RACINE, ANNEES } from './aides.mjs';
 import { SAUT, demarrer, ouvrir, dessinAJour, debordement } from './navigateur.mjs';
-import { OFFREURS, LACUNES, EXTRAIT, construire } from '../outils/importer-remunerations.mjs';
+import { OFFREURS, LACUNES, EXTRAIT, EXTRAITS, ANNEXE6, REMISES_PUBLIC, OFFREURS_EXDG, ANNEE_STRUCTURE, composantesExDG, construire } from '../outils/importer-remunerations.mjs';
 import { lireExtrait } from '../outils/importer-drees.mjs';
 import { lireEtat, ecrireEtat } from '../src/etat.js';
 import { grapheDeLaVue } from '../src/vue.js';
@@ -19,38 +20,46 @@ import { indexDesEntites, rechercher } from '../src/index-entites.js';
 
 const { donnees, modele } = await chargerTout();
 const MO = modele.MODES;
-const EMPREINTE = '16202851173f71f77f21796f5964baa58f9f55347d878d99cf3c05a3daefad81';
+const EMPREINTE = '60f27fa1a54b885fbe7c93f068459582cfb5092d0b681af3bab22af787f049ea';
+const EMPREINTE_PLFSS = 'd1f481db8e118b4faf18d0db892394b004b3abc0c91ff4787423685bbea91e1b';
 const PRES = 1e-9;
 
 const somme = arr => arr.reduce((s, x) => s + x, 0);
 const entrees = (g, id) => somme(g.links.filter(l => l.b === id).map(l => l.value));
 const sorties = (g, id) => somme(g.links.filter(l => l.a === id).map(l => l.value));
 
-function pagesDe() {
+function pagesDe(fichier = EXTRAIT) {
   const pages = {};
-  const morceaux = lireTexte(EXTRAIT).split(/===== Page (\d+) du PDF =====\n/).slice(1);
+  const morceaux = lireTexte(fichier).split(/===== Page (\d+) du PDF =====\n/).slice(1);
   for (let i = 0; i < morceaux.length; i += 2) pages[Number(morceaux[i])] = morceaux[i + 1];
   return pages;
 }
-const fmtM = v => String(v).replace(/^-/, '-').replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+const fmtM = (v, d = 0) => {
+  const [e, f] = Math.abs(v).toFixed(d).split('.');
+  return (v < 0 ? '-' : '') + e.replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + (f ? ',' + f : '');
+};
 
-test('extrait de l’ouvrage : empreinte, référencée dans le LISEZMOI', () => {
-  const h = crypto.createHash('sha256').update(lireTexte(EXTRAIT)).digest('hex');
-  assert.equal(h, EMPREINTE);
+test('extraits (ouvrage des comptes de la santé, annexe 6 du PLFSS) : empreintes, référencées dans leur LISEZMOI', () => {
+  const h = f => crypto.createHash('sha256').update(lireTexte(f)).digest('hex');
+  assert.equal(h(EXTRAIT), EMPREINTE);
   assert.ok(lireTexte('sources/drees-fiches/LISEZMOI.md').includes(EMPREINTE));
+  assert.equal(h(EXTRAITS.plfss), EMPREINTE_PLFSS);
+  assert.ok(lireTexte('sources/plfss/LISEZMOI.md').includes(EMPREINTE_PLFSS));
 });
 
 test('transcription : chaque valeur figure, dans l’ordre des années, sur sa ligne et à sa page', () => {
-  const pages = pagesDe();
+  const pages = { cns: pagesDe(EXTRAIT), plfss: pagesDe(EXTRAITS.plfss) };
   const lignes = OFFREURS.flatMap(d => [
     ...(d.totaux || [d.total]).map(l => ({ d, l, quoi: 'total' })),
     ...d.modes.flatMap(m => m.lignes.map(l => ({ d, l, quoi: m.id }))),
     ...(d.controles || []).flatMap(c => c.lignes.map(l => ({ d, l, quoi: c.libelle }))),
   ]);
+  const exdg = { offreur: 'ex-DG' };
+  lignes.push(...Object.entries(ANNEXE6).map(([k, l]) => ({ d: exdg, l, quoi: 'annexe 6 ' + k })), { d: exdg, l: REMISES_PUBLIC, quoi: 'remises' });
   for (const { d, l, quoi } of lignes) {
-    const texte = pages[l.page];
+    const texte = pages[l.extrait || 'cns'][l.page];
     assert.ok(texte, `${d.offreur} ${quoi} : page ${l.page} absente de l’extrait`);
-    const suite = l.v.map(fmtM).map(x => x.replace(/ /g, '\\s')).join('\\s+');
+    const suite = l.v.map(v => fmtM(v, l.decimales || 0)).map(x => x.replace(/ /g, '\\s')).join('\\s+');
     const re = new RegExp(`(^|\\s)${suite}(\\s|$)`);
     // le libellé peut commencer sur la ligne des montants ou sur la précédente (libellé coupé)
     const ls = texte.split('\n');
@@ -83,13 +92,37 @@ test('la somme des modes égale l’offreur, financeur par financeur, chaque ann
         assert.ok(Math.abs(s - (o.financement.par_annee[a][f] || 0)) < 2e-6, `${g.offreur} ${a} ${f} : ${s}`);
         for (const m of g.modes) assert.ok(m.financement.par_annee[a][f] >= 0, `${g.offreur}.${m.id} ${a} ${f} négatif`);
       }
-      // contrats et cotisations : versés par l'Assurance maladie
-      for (const m of g.modes.filter(x => x.regle === 'amo')) {
+      // contrats, cotisations et modes de la structure ex-DG : Assurance maladie seule
+      for (const m of g.modes.filter(x => x.regle === 'amo' || x.regle === 'structure')) {
         const x = m.financement.par_annee[a];
         assert.equal(x.etat + x.amc + x.menages, 0, `${g.offreur}.${m.id} ${a}`);
       }
     }
   }
+});
+
+test('hôpitaux publics et ESPIC : structure ex-DG par différence, parts identiques pour les trois offreurs, écart de champ', () => {
+  const comp = composantesExDG(donnees.consommation);
+  const total = somme(Object.values(comp).map(c => c.montant));
+  // valeurs de l'annexe 6 : séjours tous secteurs moins les cliniques, total ex-DG plausible
+  assert.ok(comp.sejours.montant > 30000 && comp.sejours.montant < ANNEXE6.mco.v[5], 'séjours ex-DG');
+  assert.ok(Math.abs(comp.ace.montant - 5301.0) < 1e-9 && Math.abs(comp.migac.montant - 9158.4) < 1e-9);
+  assert.ok(total > 75000 && total < 95000, `total ex-DG ${total}`);
+  for (const a of ANNEES) {
+    const parts = OFFREURS_EXDG.map(id => {
+      const g = MO.GROUPES[id], amo = somme(g.modes.filter(m => m.regle === 'structure').map(m => m.financement.par_annee[a].amo));
+      return Object.fromEntries(g.modes.filter(m => m.regle === 'structure').map(m => [m.id, m.financement.par_annee[a].amo / amo]));
+    });
+    for (const k of Object.keys(parts[0])) {
+      for (const p of parts) assert.ok(Math.abs(p[k] - parts[0][k]) < 1e-5, `${a} ${k} : même part pour les trois offreurs`);
+      assert.ok(Math.abs(parts[0][k] - comp[k].montant / total) < 1e-5, `${a} ${k} : part de la structure ${ANNEE_STRUCTURE}`);
+    }
+    for (const id of OFFREURS_EXDG) for (const m of MO.GROUPES[id].modes.filter(x => x.regle === 'structure')) assert.equal(m.financement.statut, 'estime');
+  }
+  const e = MO.GROUPES.ch.ecart_champ;
+  assert.ok(e && Math.abs(e.valeurs.source - total / 1000) < 1e-6 && Math.abs(e.valeurs.ecart - (e.valeurs.source - e.valeurs.noeud)) < 1e-6);
+  const s = donnees.sources.sources.plfss_2026_annexe6;
+  assert.ok(s && s.url && s.date_consultation === '2026-12-07');
 });
 
 test('insertion des modes : sommes conservées, toutes années, CSBM et DCSi, financeurs détaillés ou non, offreur détaillé ou non', () => {
@@ -129,7 +162,7 @@ test('insertion des modes : sommes conservées, toutes années, CSBM et DCSi, fi
 test('vues isolées : offreur, famille d’un seul offreur et mode, par mode de rémunération ; pas de modes pour un membre', () => {
   const total = g => somme(Object.values(g.nodes).filter(n => n.col === 0).map(n => n.value));
   for (const a of [2021, 2025]) {
-    for (const [entite, offreur] of [['mg', 'mg'], ['agg_pharma', 'pharmacies'], ['cliniques', 'cliniques'], ['mode.mg.structures', 'mg'], ['mode.transports.garde', 'transports']]) {
+    for (const [entite, offreur] of [['mg', 'mg'], ['agg_pharma', 'pharmacies'], ['cliniques', 'cliniques'], ['chu_chr', 'chu_chr'], ['agg_espic', 'espic'], ['mode.ch.migac', 'ch'], ['mode.mg.structures', 'mg'], ['mode.transports.garde', 'transports']]) {
       if (!modele.NIVEAUX.estMembre(entite) && !MO.estMode(entite) && !modele.buildGraph(a, { perimetre: 'csbm', detailOff: true }).nodes[entite] && !modele.AGG_ACTEURS.some(x => x.id === entite)) continue;
       const e = { ...lireEtat('', modele), year: a, entite, isoler: true, modes: true };
       const v = grapheDeLaVue(modele, e, a);
@@ -147,7 +180,7 @@ test('vues isolées : offreur, famille d’un seul offreur et mode, par mode de 
   // ONDAM : pas de modes ; offreur sans modes : commande sans effet
   const ondam = grapheDeLaVue(modele, { ...lireEtat('', modele), perimetre: 'ondam', entite: 'agg_med', isoler: true, modes: true });
   assert.ok(!ondam.opts.modes);
-  const ch = grapheDeLaVue(modele, { ...lireEtat('', modele), entite: 'ch', isoler: true, modes: true });
+  const ch = grapheDeLaVue(modele, { ...lireEtat('', modele), entite: 'autres_ps', isoler: true, modes: true });
   assert.ok(!ch.opts.modes && !Object.values(ch.graphe.nodes).some(n => n.kind === 'mode'));
   // vue par défaut inchangée
   const defaut = grapheDeLaVue(modele, lireEtat('', modele));
@@ -161,7 +194,8 @@ test('adresse : modes=1, mode adressable, valeurs invalides ramenées à la vue 
   assert.equal(allerRetour('entite=mode.mg.structures'), 'entite=mode.mg.structures&isoler=1&modes=1');
   assert.equal(allerRetour('entite=mode.mg.structures&perimetre=ondam'), 'perimetre=ondam&entite=mg');
   assert.equal(allerRetour('entite=mg&modes=1'), 'entite=mg', 'sans isolement');
-  assert.equal(allerRetour('entite=ch&isoler=1&modes=1'), 'entite=ch&isoler=1', 'offreur sans modes');
+  assert.equal(allerRetour('entite=autres_ps&isoler=1&modes=1'), 'entite=autres_ps&isoler=1', 'offreur sans modes');
+  assert.equal(allerRetour('entite=agg_espic&isoler=1&modes=1'), 'entite=agg_espic&isoler=1&modes=1', 'famille d’un seul offreur (ESPIC)');
   assert.equal(allerRetour('entite=agg_med&isoler=1&modes=1'), 'entite=agg_med&isoler=1', 'famille de plusieurs offreurs');
   assert.equal(allerRetour('entite=mode.mg.inconnu&isoler=1&modes=1'), '', 'mode inconnu');
   assert.equal(allerRetour('entite=mg&isoler=1&modes=oui'), 'entite=mg&isoler=1');
@@ -226,12 +260,22 @@ test('navigateur : commande, colonne des modes, fiche, téléphone, accessibilit
       await page.mouse.move(2, 2);
       assert.deepEqual(await axe(page), []);
     });
-    await t.test('fiche d’un offreur : rubrique des modes, lacune pour un hôpital', async () => {
+    await t.test('fiche d’un offreur : rubrique des modes ; écart de champ pour un hôpital ; lacune pour les autres auxiliaires', async () => {
       await page.goto(env.adresse + '?entite=mg&panneau=fiche');
       await page.locator('.hf-modes [data-mode="mode.mg.structures"]').waitFor();
       await page.goto(env.adresse + '?entite=ch&panneau=fiche');
+      await page.locator('.hf-modes [data-mode="mode.ch.migac"]').waitFor();
+      assert.match(await page.locator('.hf-modes').textContent(), /Écart de champ/);
+      await page.goto(env.adresse + '?entite=autres_ps&panneau=fiche');
       await page.locator('.hf-modes').waitFor();
-      assert.match(await page.locator('.hf-modes').textContent(), /coût de production/);
+      assert.match(await page.locator('.hf-modes').textContent(), /par profession/);
+    });
+    await t.test('hôpitaux publics par mode : colonne et accessibilité', async () => {
+      await page.goto(env.adresse + '?entite=chu_chr&isoler=1&modes=1');
+      await page.waitForSelector('[data-noeud="mode.chu_chr.migac"]');
+      await page.mouse.move(2, 2);
+      assert.equal(await page.locator('g[data-noeud^="mode.chu_chr."]').count(), 11);
+      assert.deepEqual(await axe(page), []);
     });
     assert.deepEqual(journal.erreurs, []);
     assert.deepEqual(journal.horsOrigine, []);
