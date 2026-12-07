@@ -4,8 +4,11 @@
 //
 // Depuis la version 0.21.0, la fiche s'affiche dans un panneau non modal
 // (src/interface/panneau.js) : à droite du diagramme sur écran large, en bas
-// (ou en haut pendant la démo) sur tablette et téléphone ; sa fermeture garde
-// la vue. « Zoomer » zoome sur le bloc (src/navigation.js).
+// (ou en haut pendant la démo) sur tablette et téléphone. Depuis la version
+// 0.22.0, elle suit la sélection : sa croix ferme la fiche et quitte la
+// sélection (ou retire le filtre dont le bloc est sélectionné) ; sur tablette
+// et téléphone, elle s'affiche repliée (titre, montant, statut) et se déplie
+// à la demande. « Zoomer » zoome sur le bloc (src/navigation.js).
 
 import { html } from './html.js';
 import { fmt, fmtPrecis, fmtFourchette, pct, pctFourchette, fmtEuros, fmtEcart, pctEcart } from '../format.js';
@@ -13,7 +16,7 @@ import { estPerimetre, PREFIXE_PERIMETRE, evolution, rang, parFinanceur, finance
 import { LIBELLES_STATUT } from '../statut.js';
 import { texteDuNoeud } from '../fiches.js';
 import { Panneau } from './panneau.js';
-import { zoomUtile, modesProposes } from '../navigation.js';
+import { zoomUtile } from '../navigation.js';
 import { PRORATA } from '../filtres.js';
 import { estOrganisme, decomposerEntite, idEntiteOrganisme } from '../organismes.js';
 import { ParOrganisme, BlocOrganisme, contenuFicheOrganisme } from './organismes.js';
@@ -29,8 +32,11 @@ export function contenuFiche(app, id) {
   if (estPerimetre(id)) return ficheDuPerimetre(app, id.slice(PREFIXE_PERIMETRE.length));
   if (estOrganisme(id)) return contenuFicheOrganisme(app, id);
   // graphe où l'entité figure comme un nœud (avant son détail, s'il est affiché)
-  const base = app.vue ? (app.vue.base.nodes[id] ? app.vue.base : app.vue.baseEntite || app.vue.base) : app.graph;
+  let base = app.vue ? (app.vue.base.nodes[id] ? app.vue.base : app.vue.baseEntite || app.vue.base) : app.graph;
   const filtree = !!(app.graph && app.graph.filtre && app.graph.nodes[id]);
+  // bloc absent de la vue (famille d'une profession filtrée, financeur composé
+  // en vue détaillée) : graphe regroupé, où il figure comme un nœud
+  if (!filtree && app.vue && !(base && base.nodes[id])) base = grapheRegroupe(app);
   const g = filtree ? app.graph : base;
   const n = g && g.nodes[id];
   if (!n) return null;
@@ -97,6 +103,16 @@ export function contenuFiche(app, id) {
     flux, fluxTitre, couleur: app.nodeColor(n),
     sources: [...new Set([...(niveau2 ? niveau2.sources : []), ...(modes && modes.source ? [modes.source] : []), ...sourcesFiche(modele, n, texte, S.perimetre), ...sourcesOrganismes])].map(s => ({ id: s, ...donnees.sources.sources[s] })).filter(s => s.libelle),
   };
+}
+
+// Graphe de la vue sans détail ni membres ni modes (mémorisé par vue).
+function grapheRegroupe(app) {
+  const o = app.vue.opts;
+  const cle = JSON.stringify([app.state.year, o.perimetre, o.intermediaires]);
+  if (!app.regroupe || app.regroupe.cle !== cle) {
+    app.regroupe = { cle, g: app.props.modele.buildGraph(app.state.year, { perimetre: o.perimetre, ...(o.intermediaires === false ? { intermediaires: false } : {}) }) };
+  }
+  return app.regroupe.g;
 }
 
 // Membre de niveau 2 (src/niveaux.js) : nature, texte, méthode du montant,
@@ -288,16 +304,20 @@ function ecartsDuNoeud(app, n) {
   };
 }
 
-export function Fiche({ fiche, fermer, app, retour }) {
+// filtre : clé du filtre dont le bloc est sélectionné (la croix le retire) ;
+// repliee, deplier : barre repliée de la tablette et du téléphone.
+export function Fiche({ fiche, fermer, app, filtre = null, repliee = false, deplier = null }) {
   if (!fiche) return null;
   const zoom = !!(app && fiche.id && zoomUtile(app.props.modele, app.state, app.graph, fiche.id));
-  // « Par mode de rémunération » : offreur qui a des modes, sauf s'ils sont déjà affichés pour lui
-  const S = app ? app.state : null;
-  const modes = !!(app && fiche.id && modesProposes(app.props.modele, fiche.id, S.perimetre) && !(S.isoler && S.modes && S.entite === fiche.id));
   const pastilleStatut = fiche.statut ? html`<span class=${'hf-statut ' + fiche.statut}>${LIBELLES_STATUT[fiche.statut]}</span>` : null;
   const pastilleControle = fiche.controle || !fiche.statut ? null : html`<span class="hf-statut controle" title="Valeur non encore confrontée à sa source">Non contrôlé</span>`;
-  return html`<${Panneau} id="hf-panneau-fiche" titreId="hf-fiche-titre" app=${app} retour=${retour}>
-      <div class="tete">
+  const fermerLibelle = filtre ? 'Fermer la fiche et retirer le filtre' : 'Fermer la fiche et quitter la sélection';
+  // barre repliée : un appui sur l'en-tête (hors boutons et liens) la déplie
+  const appuiTete = e => {
+    if (repliee && deplier && matchMedia('(max-width: 1100px)').matches && !(e.target instanceof Element && e.target.closest('button, a'))) deplier();
+  };
+  return html`<${Panneau} id="hf-panneau-fiche" titreId="hf-fiche-titre" app=${app} repliee=${repliee}>
+      <div class="tete" onClick=${appuiTete}>
         <div class="tete-ligne">
           <div>
             <div class="nature">
@@ -307,19 +327,22 @@ export function Fiche({ fiche, fermer, app, retour }) {
             </div>
             <h2 id="hf-fiche-titre" tabindex="-1">${fiche.titre}</h2>
           </div>
-          <button type="button" class="hf-fermer" onClick=${fermer} aria-label="Fermer la fiche" title="Fermer la fiche (Échap) ; la vue est gardée">×</button>
+          <span class="hf-fiche-boutons">
+            ${deplier ? html`<button type="button" class="hf-deplier" aria-expanded=${repliee ? 'false' : 'true'} aria-controls="hf-fiche-corps"
+              aria-label=${repliee ? 'Déplier la fiche' : 'Replier la fiche'} onClick=${deplier}><span aria-hidden="true">${repliee ? '▴' : '▾'}</span></button>` : null}
+            <button type="button" class="hf-fermer" onClick=${fermer} aria-label=${fermerLibelle} title=${fermerLibelle}>×</button>
+          </span>
         </div>
         <div class="chiffres">
           <div><div class="chiffre-libelle">${fiche.montantLibelle}</div><div class="chiffre montant hf-num">${fiche.montant}</div>
             ${fiche.fourchette ? html`<div class="chiffre-fourchette hf-num">${fiche.fourchette}</div>` : null}</div>
           <div><div class="chiffre-libelle">${fiche.partLibelle}</div><div class="chiffre hf-num">${fiche.part}</div></div>
         </div>
-        ${zoom || modes ? html`<div class="hf-fiche-actions">
-          ${zoom ? html`<button type="button" class="hf-outil hf-zoomer" title="N’afficher que ses flux et sa décomposition (second clic ou double-clic sur le bloc)" onClick=${() => app.zoomerSur(fiche.id)}>Zoomer</button>` : null}
-          ${modes ? html`<button type="button" class="hf-outil" title="Insérer la colonne des modes de rémunération entre les financeurs et l’offreur" onClick=${() => app.basculerModes(fiche.id)}>Par mode de rémunération</button>` : null}
+        ${zoom ? html`<div class="hf-fiche-actions">
+          <button type="button" class="hf-outil hf-zoomer" title="N’afficher que ses flux et sa décomposition (second clic ou double-clic sur le bloc)" onClick=${() => app.zoomerSur(fiche.id)}>Zoomer</button>
         </div>` : null}
       </div>
-      <div class="corps">
+      <div class="corps" id="hf-fiche-corps">
         <p class="texte">${fiche.role}</p>
         ${fiche.methode ? html`<p class="texte methode"><strong>${fiche.methodeEntete || 'Montant :'}</strong> ${fiche.methode}</p>` : null}
         ${fiche.lienOrganisme && app ? html`<p class="texte">Données dans le champ de la source : <button type="button" class="hf-lien-organisme"

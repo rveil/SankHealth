@@ -62,7 +62,7 @@ Dossier `niveaux/`, échelle 2, ordinateur 1512 × 760 et téléphone (iPhone 13
 
 # Captures — version 0.15.0 (modes de rémunération)
 
-Dossier `remunerations/`, produites par `node outils/captures-remunerations.mjs` (refaites en version 0.20.0) : ordinateur 1440 × 900 (échelle 1), téléphone (iPhone 13, 390 × 844), JPEG.
+Dossier `remunerations/`, produites par `node outils/captures-remunerations.mjs` (refaites en version 0.22.0) : ordinateur 1440 × 900 (échelle 1), téléphone (iPhone 13, 390 × 844), JPEG.
 
 | Capture | Ce qu'elle montre |
 |---|---|
@@ -71,7 +71,7 @@ Dossier `remunerations/`, produites par `node outils/captures-remunerations.mjs`
 | `ms-par-mode` | Médecins spécialistes, imagerie comprise : douze modes. |
 | `cliniques-par-mode` | Cliniques privées : séjours MCO (GHS), SMR, psychiatrie, HAD, dialyse, produits en sus, honoraires ; séjours hachurés (partage complémentaires-ménages estimé). |
 | `pharmacies-par-mode` | Famille « Pharmacies » isolée, par mode : médicaments remboursables nets des remises, honoraires de dispensation, forfaits et actes, non remboursables. |
-| `mg-fiche` | Fiche des généralistes : rubrique « Modes de rémunération » de l'année, bouton « Par mode de rémunération ». |
+| `mg-fiche` | Fiche des généralistes : rubrique « Modes de rémunération » de l'année ; en-tête « Modes de rémunération » actif en haut du diagramme (version 0.22.0). |
 | `chu-par-mode` | CHU et CHR par mode de rémunération (structure ex-DG estimée, hachurée ; version 0.20.0 : MIGAC avec la dotation socle des MERRI des CHU). |
 | `chu-migac-fiche` | Fiche du mode « MIGAC » des CHU et CHR : part hors dotation socle, dotation socle des MERRI (Académie nationale de médecine), hypothèses, annexe 6 du PLFSS 2027 non reprise. |
 | `ch-fiche` | Fiche des centres hospitaliers : rubrique des modes avec l'écart de champ et son explication (déficit des hôpitaux publics). |
@@ -91,15 +91,20 @@ Dossier `demo/`, produit par `node outils/captures-demo.mjs`. Ordinateur 1280 ×
 | `halo-mouvement-reduit` | Mouvement réduit : halo fixe, sans animation. |
 | `telephone-halo`, `telephone-explorer` | Téléphone : page ramenée sur la commande, carte en bas ; fenêtre d'« Explorer » au-dessus de la carte. |
 
-## Navigation par zoom (version 0.21.0)
+## Navigation par zoom (versions 0.21.0 et 0.22.0)
 
-Dossier `zoom/`, produit par `node outils/captures-zoom.mjs` (échelle 2, mouvement réduit). Ordinateur 1440 × 900 (démo : 1280 × 720) ; téléphone 390 × 844.
+Dossier `zoom/`, produit par `node outils/captures-zoom.mjs` (échelle 2, mouvement réduit ; refaites en version 0.22.0). Ordinateur 1440 × 900 (démo : 1280 × 720) ; téléphone 390 × 844.
 
 | Fichier | Vue |
 |---|---|
-| `1-selection-panneau` | Premier clic sur « Hôpitaux publics » : bloc et flux mis en avant, fiche dans le panneau latéral, bandeau « Zoomer », « Fiche », « Désélectionner » (vue par défaut). |
-| `2-zoom-famille` | Zoom sur la famille, décomposée par type (`?entite=agg_es_pub&isoler=1&detailler=1&panneau=fiche`). |
-| `3-zoom-type-organismes` | Zoom sur « CHU et CHR » et ses organismes, l'AP-HP sélectionnée dans le zoom (`?entite=chu_chr&isoler=1&detailler=1&selection=chu_aphp&panneau=fiche`). |
+| `1-selection-panneau` | Premier clic sur « Hôpitaux publics » : bloc et flux mis en avant, fiche dans le panneau latéral, fil d'Ariane avec montant et statut ; en-têtes « Modes de rémunération » et « Intermédiaires » (vue par défaut). |
+| `2-zoom-famille` | Zoom sur la famille, décomposée par type (`?entite=agg_es_pub&isoler=1&detailler=1`). |
+| `3-zoom-type-organismes` | Zoom sur « CHU et CHR » et ses organismes, l'AP-HP sélectionnée dans le zoom (`?entite=chu_chr&isoler=1&detailler=1&selection=chu_aphp`). |
 | `4a-explorer-recherche`, `4b-explorer-puis-panneau` | « Explorer » (recherche « taxis »), puis l'entité choisie : sélectionnée dans le zoom de son offreur, fiche dans le panneau. |
 | `5-demo-fiche-sous-la-carte` | Démo, étape de la fiche : la fiche se range sous la carte de lecture, « Zoomer » désigné (`?demo=8`). |
-| `6-telephone-zoom-panneau`, `7-telephone-demo` | Téléphone : zoom et fiche en panneau bas ; démo, fiche en haut et carte en bas, sans recouvrement. |
+| `6a-telephone-fiche-repliee`, `6b-telephone-fiche-depliee` | Téléphone : zoom, fiche repliée en barre au bas de l'écran (titre, montant, statut), puis dépliée en panneau bas. |
+| `7-telephone-demo` | Téléphone : démo, fiche dépliée en haut et carte en bas, sans recouvrement. |
+| `8-entetes-actifs-pharmacies` | Zoom sur les pharmacies : en-têtes « Modes de rémunération » et « Intermédiaires » actifs, infobulle de ce dernier (`?entite=agg_pharma&isoler=1`). |
+| `9-intermediaires-pharmacies`, `10-intermediaires-hopitaux` | Intermédiaires affichés : grossistes-répartiteurs des pharmacies, achats de biens médicaux des hôpitaux publics (`intermediaires=1`). |
+| `11-filtre-fiche` | Filtre « Organismes complémentaires » : le bloc filtré est sélectionné, sa fiche s'affiche (`?financeur=amc`). |
+| `12-fiche-tableaux-empiles` | Fiche de la Sécurité sociale : lignes du tableau des organismes empilées, sans défilement horizontal (`?entite=secu`). |

@@ -18,12 +18,12 @@ const adresse = `http://127.0.0.1:${serveur.address().port}${PREFIXE}`;
 const navigateur = await chromium.launch();
 
 const VUES = [
-  ['fiche-securite-sociale', '?entite=secu&panneau=fiche&annee=2025', '.hf-organismes'],
-  ['ecart-de-champ-securite-sociale', '?entite=secu&panneau=fiche&annee=2025', '.hf-organismes', '.hf-ecart-champ[data-ecart="ecart_champ"]'],
-  ['fiche-complementaires', '?entite=amc&panneau=fiche&annee=2024', '.hf-organismes'],
-  ['fiche-hopitaux-publics', '?entite=agg_es_pub&panneau=fiche&annee=2022', '.hf-organismes'],
-  ['fiche-organisme-cnam', '?entite=org.cnam&panneau=fiche&annee=2024', '.hf-organisme'],
-  ['fiche-organisme-sans-montant', '?entite=org.aphp&panneau=fiche', '.hf-organisme'],
+  ['fiche-securite-sociale', '?entite=secu&annee=2025', '.hf-organismes'],
+  ['ecart-de-champ-securite-sociale', '?entite=secu&annee=2025', '.hf-organismes', '.hf-ecart-champ[data-ecart="ecart_champ"]'],
+  ['fiche-complementaires', '?entite=amc&annee=2024', '.hf-organismes'],
+  ['fiche-hopitaux-publics', '?entite=agg_es_pub&annee=2022', '.hf-organismes'],
+  ['fiche-organisme-cnam', '?entite=org.cnam&annee=2024', '.hf-organisme'],
+  ['fiche-organisme-sans-montant', '?entite=org.aphp', '.hf-organisme'],
   ['explorer-organismes', '?panneau=explorer', '.hf-explorer-section'],
 ];
 for (const [largeur, hauteur, nom, mobile] of [[1440, 900, '1440', false], [390, 844, '390', true]]) {
@@ -32,6 +32,8 @@ for (const [largeur, hauteur, nom, mobile] of [[1440, 900, '1440', false], [390,
   page.on('pageerror', e => console.error('Erreur de page :', e.message));
   for (const [id, requete, attente, defiler] of VUES) {
     await page.goto(adresse + requete);
+    // téléphone : la fiche s'ouvre repliée au bas de l'écran (version 0.22.0) ; on la déplie
+    if (mobile && requete.includes('entite=')) await page.getByRole('button', { name: 'Déplier la fiche' }).tap();
     await page.waitForSelector(attente);
     // fait défiler le corps de la fenêtre jusqu'à la rubrique concernée
     const cible = defiler || (attente === '.hf-organisme' || attente === '.hf-organismes' ? attente : 'body');

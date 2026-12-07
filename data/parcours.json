@@ -25,8 +25,8 @@
           "titre": "Qui est payé",
           "etat": {"entite": "agg_es_pub"},
           "cible": "noeud:agg_es_pub",
-          "commande": "Un clic sur un bloc du diagramme, ici « Hôpitaux publics », le sélectionne : ses flux sont mis en avant et sa fiche s’ouvre à côté du diagramme ; le survol montre ses montants.",
-          "texte": "Les hôpitaux publics reçoivent {hop_pub}, soit {hop_pub_part} de la CSBM, et les établissements privés non lucratifs (ESPIC) {espic} ; les médecins de ville {med} et les pharmacies {pharma}. Un bloc sélectionné est mis en avant avec ses flux ; Échap le désélectionne."
+          "commande": "Un clic sur un bloc du diagramme, ici « Hôpitaux publics », le sélectionne : ses flux sont mis en avant et sa fiche s’affiche à côté du diagramme ; le survol montre ses montants.",
+          "texte": "Les hôpitaux publics reçoivent {hop_pub}, soit {hop_pub_part} de la CSBM, et les établissements privés non lucratifs (ESPIC) {espic} ; les médecins de ville {med} et les pharmacies {pharma}. Un bloc sélectionné est mis en avant avec ses flux ; la croix de sa fiche, ou Échap, le désélectionne."
         },
         {
           "titre": "Où va l’argent",
@@ -40,7 +40,7 @@
           "etat": {"activeFin": "menages"},
           "cible": "filtre-menages",
           "commande": "Dans « Filtres », rubrique « Financeur » : la puce « Ménages » ne garde que le reste à charge.",
-          "texte": "Un filtre ne garde qu’une partie des flux : ici, ce que les ménages paient directement, soit {menages}. Les filtres par financeur, par destination et par profession sont dans « Filtres » ; le niveau de détail, les couleurs et la comparaison d’années dans « Affichage ». Chaque filtre actif se retire d’un clic sur son étiquette."
+          "texte": "Un filtre ne garde qu’une partie des flux : ici, ce que les ménages paient directement, soit {menages}, et il sélectionne le bloc filtré, dont la fiche s’affiche. Les filtres par financeur, par destination et par profession sont dans « Filtres » ; le niveau de détail, les couleurs et la comparaison d’années dans « Affichage ». Chaque filtre actif se retire d’un clic sur son étiquette."
         },
         {
           "titre": "Changer de périmètre",
@@ -55,22 +55,22 @@
           "cible": "explorer-recherche",
           "saisie": "kiné",
           "puis": "explorer-questions",
-          "commande": "Saisir un terme dans le champ de recherche (touche /), puis choisir une question dans la rubrique « Questions » ; une entité choisie est sélectionnée, sa fiche ouverte à côté du diagramme.",
+          "commande": "Saisir un terme dans le champ de recherche (touche /), puis choisir une question dans la rubrique « Questions » ; une entité choisie est sélectionnée, sa fiche affichée à côté du diagramme.",
           "texte": "« Explorer » recherche un financeur, une profession, un poste, une destination ou un organisme : « kiné » mène aux masseurs-kinésithérapeutes ({mk} de dépense de soins). Sans recherche, la rubrique « Questions » propose des lectures toutes prêtes, par exemple le reste à charge des ménages ({menages})."
         },
         {
           "titre": "La fiche d’un nœud",
-          "etat": {"entite": "agg_es_pub", "panneau": "fiche"},
+          "etat": {"entite": "agg_es_pub"},
           "cible": "fiche-zoomer",
-          "commande": "En tête de la fiche : « Zoomer » ; un second clic ou un double-clic sur le bloc fait de même. La croix ou Échap ferment la fiche sans changer la vue.",
-          "texte": "La fiche d’un bloc donne son montant ({hop_pub} pour les hôpitaux publics), sa part du périmètre, ses financeurs et ses flux sortants, son statut (officiel, calculé ou estimé) et ses sources. Elle s’affiche à côté du diagramme, qui reste visible et manipulable ; « Fiche », dans le bandeau, la rouvre."
+          "commande": "En tête de la fiche : « Zoomer » ; un second clic ou un double-clic sur le bloc fait de même. La croix ferme la fiche et désélectionne le bloc.",
+          "texte": "La fiche d’un bloc donne son montant ({hop_pub} pour les hôpitaux publics), sa part du périmètre, ses financeurs et ses flux sortants, son statut (officiel, calculé ou estimé) et ses sources. Elle accompagne la sélection : à côté du diagramme, qui reste visible et manipulable, ou en barre repliée au bas de l’écran d’un téléphone."
         },
         {
           "titre": "Zoomer sur un bloc",
-          "etat": {"entite": "agg_es_pub", "isoler": true, "detailler": true},
-          "cible": "decomposer",
-          "commande": "Dans le bandeau au-dessus du diagramme, la liste « Décomposer » : « aucune » ne garde que les flux du bloc, « composantes » le décompose ; pour un offreur, « Par mode de rémunération » insère la colonne de ses modes.",
-          "texte": "Zoomer sur un bloc ne garde que ses flux, avec ses financeurs et ses destinations, et le décompose d’office : les hôpitaux publics ({hop_pub}) se partagent entre les CHU et CHR et les centres hospitaliers. Le bandeau rappelle le montant, sa part du périmètre et son statut ; les autres réglages (année, filtres, couleurs) continuent de s’appliquer."
+          "etat": {"entite": "agg_es_pub", "isoler": true, "detailler": true, "intermediaires": true},
+          "cible": "entete-intermediaires",
+          "commande": "En haut du diagramme, l’en-tête « Intermédiaires », actif dans ce zoom, montre les achats de biens médicaux des établissements ; « Modes de rémunération » insère de même les modes d’un offreur qui en a. Grisés, ils attendent une vue qui s’y prête.",
+          "texte": "Zoomer sur un bloc ne garde que ses flux, avec ses financeurs et ses destinations, et le décompose d’office : les hôpitaux publics ({hop_pub}) se partagent entre les CHU et CHR et les centres hospitaliers ; les établissements achètent {centrales} de biens médicaux. Le bandeau rappelle le montant et son statut ; les autres réglages (année, filtres, couleurs) continuent de s’appliquer."
         },
         {
           "titre": "Zoomer encore, puis remonter",
@@ -142,7 +142,7 @@
       "etapes": [
         {
           "titre": "Les médecins généralistes",
-          "etat": {"entite": "mg", "isoler": true},
+          "etat": {"entite": "mg", "isoler": true, "detailler": true},
           "texte": "La dépense de soins de médecins généralistes atteint {mg}. Rapportée aux {mg_effectif} généralistes ayant une activité libérale, elle représente environ {mg_par_pro} par professionnel. C’est une dépense, et non un revenu : elle couvre aussi les charges du cabinet, les cotisations et les impôts, comme le montrent les flux sortants."
         }
       ]

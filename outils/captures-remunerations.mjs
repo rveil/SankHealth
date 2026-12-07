@@ -38,15 +38,15 @@ async function capture(nom, requete, options, avant) {
 const ordi = { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 };
 try {
   await capture('mg-par-mode', '?entite=mg&isoler=1&modes=1', ordi);
-  await capture('mg-structures-fiche', '?entite=mode.mg.structures&panneau=fiche', ordi);
+  await capture('mg-structures-fiche', '?entite=mode.mg.structures', ordi);
   await capture('cliniques-par-mode', '?entite=cliniques&isoler=1&modes=1', ordi);
   await capture('pharmacies-par-mode', '?entite=agg_pharma&isoler=1&modes=1', ordi);
   await capture('ms-par-mode', '?entite=ms&isoler=1&modes=1', ordi);
-  await capture('mg-fiche', '?entite=mg&panneau=fiche', ordi);
-  await capture('ch-fiche', '?entite=ch&panneau=fiche', ordi);
+  await capture('mg-fiche', '?entite=mg', ordi);
+  await capture('ch-fiche', '?entite=ch', ordi);
   await capture('chu-par-mode', '?entite=chu_chr&isoler=1&modes=1', ordi);
-  await capture('chu-migac-fiche', '?entite=mode.chu_chr.migac&panneau=fiche', ordi);
-  await capture('autres-ps-fiche-lacune', '?entite=autres_ps&panneau=fiche', ordi);
+  await capture('chu-migac-fiche', '?entite=mode.chu_chr.migac', ordi);
+  await capture('autres-ps-fiche-lacune', '?entite=autres_ps', ordi);
   await capture('mg-par-mode-telephone', '?entite=mg&isoler=1&modes=1', { ...devices['iPhone 13'] });
 } finally {
   await navigateur.close();

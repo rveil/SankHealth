@@ -270,11 +270,11 @@ test('adresse : modes=1, mode adressable, valeurs invalides ramenées à la vue 
   assert.equal(allerRetour('entite=mode.mg.structures'), 'entite=mode.mg.structures&isoler=1&modes=1');
   assert.equal(allerRetour('entite=mode.mg.structures&perimetre=ondam'), 'perimetre=ondam&entite=mg');
   assert.equal(allerRetour('entite=mg&modes=1'), 'entite=mg', 'sans isolement');
-  assert.equal(allerRetour('entite=autres_ps&isoler=1&modes=1'), 'entite=autres_ps&isoler=1', 'offreur sans modes');
+  assert.equal(allerRetour('entite=autres_ps&isoler=1&modes=1'), 'entite=autres_ps&isoler=1&detailler=1', 'offreur sans modes : zoom décomposé (0.22.0)');
   assert.equal(allerRetour('entite=agg_espic&isoler=1&modes=1'), 'entite=agg_espic&isoler=1&modes=1', 'famille d’un seul offreur (ESPIC)');
-  assert.equal(allerRetour('entite=agg_med&isoler=1&modes=1'), 'entite=agg_med&isoler=1', 'famille de plusieurs offreurs');
+  assert.equal(allerRetour('entite=agg_med&isoler=1&modes=1'), 'entite=agg_med&isoler=1&detailler=1', 'famille de plusieurs offreurs');
   assert.equal(allerRetour('entite=mode.mg.inconnu&isoler=1&modes=1'), '', 'mode inconnu');
-  assert.equal(allerRetour('entite=mg&isoler=1&modes=oui'), 'entite=mg&isoler=1');
+  assert.equal(allerRetour('entite=mg&isoler=1&modes=oui'), 'entite=mg&isoler=1&detailler=1');
   assert.equal(allerRetour('entite=agg_pharma&isoler=1&modes=1&perimetre=dcsi'), 'perimetre=dcsi&entite=agg_pharma&isoler=1&modes=1');
   assert.equal(allerRetour('entite=ms&isoler=1&detailler=1&modes=1'), 'entite=ms&isoler=1&modes=1', '« Par mode » l’emporte sur « Détailler »');
   assert.equal(allerRetour('entite=spec_ophtalmologie&modes=1'), 'entite=spec_ophtalmologie&isoler=1', 'membre : pas de modes');
@@ -288,7 +288,7 @@ test('recherche : ACI, MSP, CPTS, Asalée, ROSP, GHS mènent aux modes ; chaque 
   for (const s of donnees.recherche.synonymes) for (const id of [].concat(s.entites)) if (id.startsWith('mode.')) assert.ok(MO.estMode(id), id);
   const e = index.find(x => x.id === 'mode.mg.structures');
   // un mode est sélectionné dans le zoom de son offreur, par mode de rémunération
-  assert.equal(ecrireEtat({ ...lireEtat('', modele), ...e.etat }, modele), 'entite=mg&isoler=1&modes=1&selection=mode.mg.structures&panneau=fiche');
+  assert.equal(ecrireEtat({ ...lireEtat('', modele), ...e.etat }, modele), 'entite=mg&isoler=1&modes=1&selection=mode.mg.structures');
 });
 
 test('navigateur : commande, colonne des modes, fiche, téléphone, accessibilité', { skip: SAUT, timeout: 240000 }, async t => {
@@ -305,23 +305,32 @@ test('navigateur : commande, colonne des modes, fiche, téléphone, accessibilit
     await t.test('page d’arrivée sans colonne des modes', async () => {
       assert.equal(await page.locator('[data-col="0.5"]').count(), 0);
     });
-    await t.test('« Par mode de rémunération » insère la colonne, l’adresse la porte ; jamais d’office', async () => {
+    await t.test('en-tête « Modes de rémunération » : grisé, puis actif sur un offreur qui en a ; il insère la colonne, l’adresse la porte ; jamais d’office', async () => {
+      const entete = page.locator('[data-entete="modes"]');
+      assert.equal(await entete.getAttribute('aria-disabled'), 'true', 'vue d’ensemble : grisé');
       await page.goto(env.adresse + '?entite=mg');
       await page.waitForSelector('[data-noeud]');
-      await page.locator('.hf-entite').getByRole('button', { name: 'Zoomer' }).click();
-      const choix = page.getByLabel('Décomposer');
-      assert.equal(await choix.inputValue(), 'composantes', 'composantes d’office');
+      assert.equal(await entete.getAttribute('aria-disabled'), 'false', 'offreur sélectionné qui a des modes : actif');
+      await page.locator('.hf-panneau').getByRole('button', { name: 'Zoomer' }).click();
+      await page.waitForURL(/isoler=1/);
+      assert.match(page.url(), /detailler=1/, 'composantes d’office');
       assert.equal(await page.locator('[data-col="0.5"]').count(), 0, 'pas de modes d’office');
-      const bouton = page.locator('.hf-entite').getByRole('button', { name: 'Par mode de rémunération' });
-      await bouton.click();
+      assert.equal(await entete.getAttribute('aria-pressed'), 'false');
+      await entete.click();
       await page.waitForSelector('[data-noeud^="mode.mg."]');
       await dessinAJour(page);
       assert.equal(await page.locator('g[data-noeud^="mode.mg."]').count(), 11);
       assert.match(page.url(), /modes=1/);
       assert.match(page.url(), /isoler=1/);
-      assert.equal(await page.locator('svg text', { hasText: 'MODES DE RÉMUNÉRATION' }).count(), 1);
-      assert.equal(await bouton.getAttribute('aria-pressed'), 'true');
-      assert.equal(await choix.inputValue(), 'aucune', 'modes et composantes s’excluent');
+      assert.doesNotMatch(page.url(), /detailler=1/, 'modes et composantes s’excluent');
+      assert.equal(await entete.getAttribute('aria-pressed'), 'true');
+      assert.match(await entete.textContent(), /MODES DE RÉMUNÉRATION/);
+      // au clavier : Entrée retire la colonne, à nouveau l'insère
+      await entete.focus();
+      await page.keyboard.press('Enter');
+      await page.waitForFunction(() => !document.querySelector('[data-col="0.5"]'));
+      await page.keyboard.press('Enter');
+      await page.waitForSelector('[data-noeud^="mode.mg."]');
     });
     await t.test('fiche d’un mode : description, méthode, retour à l’offreur', async () => {
       await page.locator('[data-noeud="mode.mg.structures"]').click();
@@ -330,9 +339,12 @@ test('navigateur : commande, colonne des modes, fiche, téléphone, accessibilit
       assert.match(page.url(), /entite=mg&isoler=1&modes=1&selection=mode\.mg\.structures/, 'le mode est sélectionné dans le zoom');
       assert.match(await fiche.textContent(), /ACI MSP, ACI CPTS/);
       assert.match(await fiche.textContent(), /Mode de rémunération/i);
+      // pointeur hors du diagramme, fin des transitions d'opacité
+      await page.mouse.move(2, 2);
+      await page.waitForTimeout(400);
       assert.deepEqual(await axe(page), []);
-      await page.keyboard.press('Escape');
-      await page.goBack();
+      await page.locator('.hf-panneau .hf-fermer').click();
+      assert.doesNotMatch(page.url(), /selection=/, 'la croix quitte la sélection intérieure');
       await page.waitForSelector('[data-noeud^="mode.mg."]');
     });
     await t.test('accessibilité de la vue par mode (WCAG 2.1 AA), dans les deux styles', async () => {
@@ -344,17 +356,17 @@ test('navigateur : commande, colonne des modes, fiche, téléphone, accessibilit
       assert.deepEqual(await axe(page), []);
     });
     await t.test('fiche d’un offreur : rubrique des modes ; écart de champ pour un hôpital ; lacune pour les autres auxiliaires', async () => {
-      await page.goto(env.adresse + '?entite=mg&panneau=fiche');
+      await page.goto(env.adresse + '?entite=mg');
       await page.locator('.hf-modes [data-mode="mode.mg.structures"]').waitFor();
-      // la fiche d'un offreur sans composantes porte aussi « Par mode de rémunération »
-      await page.goto(env.adresse + '?entite=agg_pharma&panneau=fiche');
-      await page.locator('.hf-panneau').getByRole('button', { name: 'Par mode de rémunération' }).click();
+      // un offreur sans composantes : l'en-tête insère aussi ses modes
+      await page.goto(env.adresse + '?entite=agg_pharma');
+      await page.locator('[data-entete="modes"]').click();
       await page.waitForSelector('[data-col="0.5"]');
       assert.match(page.url(), /entite=agg_pharma&isoler=1&modes=1/);
-      await page.goto(env.adresse + '?entite=ch&panneau=fiche');
+      await page.goto(env.adresse + '?entite=ch');
       await page.locator('.hf-modes [data-mode="mode.ch.migac"]').waitFor();
       assert.match(await page.locator('.hf-modes').textContent(), /Écart de champ/);
-      await page.goto(env.adresse + '?entite=autres_ps&panneau=fiche');
+      await page.goto(env.adresse + '?entite=autres_ps');
       await page.locator('.hf-modes').waitFor();
       assert.match(await page.locator('.hf-modes').textContent(), /par profession/);
     });

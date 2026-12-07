@@ -18,12 +18,18 @@ test('vue par défaut : adresse vide, et réciproquement', () => {
 test('aller-retour de tous les réglages', () => {
   const e = {
     ...DEF, year: 2023, perimetre: 'csbm', detail: { fin: true, off: false, dest: true }, colorMode: 'aval', theme: 'editorial',
-    activeFin: 'menages', activeGroup: 'revenus', profession: 'kines', entite: 'mk', panneau: 'fiche', isoler: true, comparer: 2021,
+    activeFin: 'menages', activeGroup: 'revenus', profession: 'kines', entite: 'mk', panneau: 'tableau', isoler: true, intermediaires: true, comparer: 2021,
   };
   const q = ecrireEtat(e, modele);
   assert.match(q, /annee=2023/);
   assert.match(q, /detail=fin%2Cdest|detail=fin,dest/);
   assert.deepEqual(lireEtat('?' + q, modele), e);
+  // la fiche n'est plus une fenêtre (0.22.0) : « panneau=fiche » des anciens liens est ignoré, jamais écrit
+  assert.equal(lireEtat('?entite=mk&panneau=fiche', modele).panneau, null);
+  assert.equal(ecrireEtat({ ...DEF, entite: 'mk', panneau: 'fiche' }, modele), 'entite=mk');
+  // intermédiaires : dans un zoom seulement, en CSBM
+  assert.equal(ecrireEtat({ ...DEF, entite: 'mk', intermediaires: true }, modele), 'entite=mk');
+  assert.equal(lireEtat('?entite=mk&isoler=1&intermediaires=1&perimetre=dcsi', modele).intermediaires, false);
   // démo et questions
   const p = { ...DEF, parcours: 'demo', etape: 2, panneau: 'explorer' };
   assert.deepEqual(lireEtat(ecrireEtat(p, modele), modele, ['demo']), p);
@@ -64,20 +70,22 @@ test('niveaux de détail : detailler, membres, anciens liens, valeurs invalides'
   assert.equal(ecrireEtat(e, modele), 'entite=ch&isoler=1&detailler=1');
   assert.deepEqual(lire('?' + ecrireEtat(e, modele)), e);
   // « detailler » sans isolement, sur une entité sans détail, ou en ONDAM : ignoré
-  for (const q of ['entite=ch&detailler=1', 'entite=mk&isoler=1&detailler=1', 'entite=ch&isoler=1&detailler=1&perimetre=ondam', 'detailler=1', 'entite=ch&isoler=1&detailler=oui']) {
+  for (const q of ['entite=ch&detailler=1', 'entite=mk&isoler=1&detailler=1', 'entite=ch&isoler=1&detailler=1&perimetre=ondam', 'detailler=1']) {
     assert.equal(lire(q).detailler, false, q);
   }
   assert.equal(ecrireEtat({ ...DEF, entite: 'ch', detailler: true }, modele), 'entite=ch', 'pas de « detailler » sans isolement');
+  // un zoom décompose toujours le bloc qui le peut (0.22.0), quelle que soit la valeur lue
+  for (const q of ['entite=ch&isoler=1', 'entite=ch&isoler=1&detailler=oui']) assert.equal(lire(q).detailler, true, q);
   // famille : détaillée par type
   assert.equal(lire('entite=agg_es_pub&isoler=1&detailler=1').detailler, true);
   // membre de niveau 2 : n'existe que dans la vue isolée
   assert.deepEqual(lire('entite=clcc'), { ...DEF, entite: 'clcc', isoler: true });
-  assert.deepEqual(lire('entite=ch_moins_20&panneau=fiche'), { ...DEF, entite: 'ch_moins_20', isoler: true, panneau: 'fiche' });
+  assert.deepEqual(lire('entite=ch_moins_20&panneau=fiche'), { ...DEF, entite: 'ch_moins_20', isoler: true });
   assert.equal(lire('entite=clcc&perimetre=ondam').entite, 'espic', 'en ONDAM, un membre renvoie à son offreur');
   // anciens identifiants : le membre de niveau 2 qui reprend l'organisme (l'AP-HP depuis la version 0.10.0), sinon l'offreur qui les absorbe
   assert.deepEqual(lire('entite=aphp'), { ...DEF, entite: 'chu_aphp', isoler: true });
-  assert.deepEqual(lire('entite=aphp&isoler=1&panneau=fiche'), { ...DEF, entite: 'chu_aphp', isoler: true, panneau: 'fiche' });
-  assert.deepEqual(lire('entite=autres_pub&isoler=1'), { ...DEF, entite: 'ch', isoler: true });
+  assert.deepEqual(lire('entite=aphp&isoler=1&panneau=fiche'), { ...DEF, entite: 'chu_aphp', isoler: true });
+  assert.deepEqual(lire('entite=autres_pub&isoler=1'), { ...DEF, entite: 'ch', isoler: true, detailler: true });
   // identifiant inconnu : vue par défaut
   assert.deepEqual(lire('entite=inconnu&isoler=1&detailler=1'), DEF);
   assert.deepEqual(lire('entite=autres.inconnu&isoler=1'), DEF);

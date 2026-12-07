@@ -6,8 +6,10 @@
 // d'un bouton dans une zone (« dans » + « bouton »). L'identifiant « noeud:<id> »
 // désigne un nœud du diagramme.
 
-// Volets et menus : identifiant → champ de l'état de l'application.
-export const OUVERTURES = { affichage: 'voletAffichage', filtres: 'voletFiltres', partager: 'menuPartager' };
+// Volets et menus : identifiant → champ de l'état de l'application. La fiche
+// est dépliée (tablette et téléphone, où elle est sinon repliée en bas)
+// quand la commande s'y trouve.
+export const OUVERTURES = { affichage: 'voletAffichage', filtres: 'voletFiltres', partager: 'menuPartager', fiche: 'ficheDepliee' };
 // Le menu « Partager » s'ouvre sur la carte de lecture : la démo ne l'ouvre pas, elle désigne son bouton.
 
 export const REPERES = {
@@ -18,9 +20,11 @@ export const REPERES = {
   'perimetre-ondam': { dans: '.hf-perimetres', bouton: 'ONDAM' },
   'explorer-recherche': { sel: '#hf-recherche-champ' },
   'explorer-questions': { sel: '#hf-ex-questions' },
-  'fiche-zoomer': { dans: '.hf-panneau .hf-fiche-actions', bouton: 'Zoomer' },
-  decomposer: { sel: '#hf-decomposer' },
-  ariane: { sel: '.hf-ariane' },
+  'fiche-zoomer': { dans: '.hf-panneau .hf-fiche-actions', bouton: 'Zoomer', ouvre: 'fiche' },
+  'entete-intermediaires': { sel: '[data-entete="intermediaires"]' },
+  'entete-modes': { sel: '[data-entete="modes"]' },
+  // le bandeau entier : sur un écran étroit, le montant passe sous le fil d'Ariane
+  ariane: { sel: '.hf-entite' },
   comparer: { sel: '#hf-comparer', ouvre: 'affichage' },
   partager: { sel: '.hf-menu-bouton' },
 };

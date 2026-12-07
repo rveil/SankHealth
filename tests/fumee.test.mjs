@@ -160,13 +160,21 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
       assert.equal(await bandeau.count(), 0);
       await puce('AMC').click();
       assert.ok(await liens.count() < avant, 'flux des autres financeurs retirés');
-      assert.match(await bandeau.textContent(), /Vue filtrée.*Organismes complémentaires.*Md€.*% de la CSBM.*prorata/s);
+      assert.match(await bandeau.textContent(), /Vue filtrée.*Organismes complémentaires.*Md€.*% de la CSBM.*Calculé/s);
+      assert.match(await bandeau.locator('.hf-statut').getAttribute('title'), /prorata/, 'prorata expliqué au survol de « Calculé »');
+      // le filtre sélectionne le bloc du financeur : sa fiche s'affiche
+      await panneau.waitFor();
+      assert.match(await panneau.locator('h2').textContent(), /Organismes complémentaires/);
       assert.ok(!(await noeud('menages').count()), 'financeur ménages absent de la vue');
       await puce('Tous').first().click();
       await puce('Revenus libéraux').click();
       assert.ok(await liens.count() < avant, 'flux des autres familles retirés');
       assert.match(await bandeau.textContent(), /destination : Revenus libéraux/);
-      await puce('Tous').nth(1).click();
+      assert.match(await panneau.locator('h2').textContent(), /Revenus/, 'fiche du bloc de la destination filtrée');
+      // la croix de la fiche retire le filtre
+      await panneau.getByRole('button', { name: 'Fermer la fiche et retirer le filtre' }).click();
+      await panneau.waitFor({ state: 'detached' });
+      await page.mouse.move(5, 5); // le diagramme élargi passe sous le pointeur
       assert.equal(await liens.count(), avant);
       assert.equal(await bandeau.count(), 0);
     });
@@ -201,7 +209,7 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
       await bulle.waitFor({ state: 'detached' });
     });
 
-    await t.test('fiche : ouverture au clic, fermeture par Échap et par le bouton, sans changer la vue', async () => {
+    await t.test('fiche : affichée avec la sélection ; Échap et la croix quittent la sélection', async () => {
       await noeud('agg_es_pub').click();
       await panneau.waitFor();
       const texte = await panneau.textContent();
@@ -211,18 +219,16 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
       assert.match(texte, /Estimation|Officiel|Calculé/);
       assert.ok(await panneau.locator('a[href^="https://"]').count() > 0, 'liens vers les sources');
       assert.equal(await fenetre.count(), 0, 'pas de fenêtre modale');
+      assert.equal(await page.locator('.hf-fiche-bouton').count(), 0, 'plus de bouton « Fiche »');
       await page.keyboard.press('Escape');
       await panneau.waitFor({ state: 'detached' });
-      assert.equal(selection(), 'agg_es_pub', 'fermer la fiche garde la sélection');
-      await page.keyboard.press('Escape');
       await page.waitForFunction(() => !location.search.includes('entite'));
       await puce('ONDAM').click();
       await noeud('agg_es_pub').click();
       assert.match(await panneau.textContent(), new RegExp('Montant · ONDAM ' + DEF + '.*Part de l\'ONDAM', 's'));
-      await page.getByRole('button', { name: 'Fermer la fiche' }).click();
+      await page.getByRole('button', { name: 'Fermer la fiche et quitter la sélection' }).click();
       await panneau.waitFor({ state: 'detached' });
-      assert.equal(selection(), 'agg_es_pub');
-      await page.keyboard.press('Escape');
+      assert.equal(selection(), null, 'la croix quitte la sélection');
       await puce('CSBM').click();
     });
 

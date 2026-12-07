@@ -33,7 +33,9 @@ test('rang et part : cohérents avec la vue', () => {
 });
 
 test('décomposition par financeur : somme = montant de l’entité, prorata signalé en aval', () => {
-  const g = grapheDeLaVue(modele, { ...E, detail: { fin: false, off: true, dest: false } }).graphe;
+  // intermédiaires masqués, sauf quand le bloc choisi en est un (0.22.0)
+  assert.ok(!Object.values(grapheDeLaVue(modele, E).graphe.nodes).some(n => n.kind === 'interm'));
+  const g = grapheDeLaVue(modele, { ...E, entite: 'grossistes', detail: { fin: false, off: true, dest: false } }).graphe;
   for (const id of ['mk', 'grossistes', 'agg_salaires', 'agg_revenus']) {
     const f = parFinanceur(modele, g, id);
     const s = f.lignes.reduce((x, l) => x + l.valeur, 0);

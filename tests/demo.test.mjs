@@ -175,10 +175,11 @@ test('démo : zoom sur « Explorer », fenêtre qui laisse la carte accessible, 
       assert.equal(await suivant.isVisible(), true);
       const [a, b] = [await carte.boundingBox(), await fiche.boundingBox()];
       assert.ok(a.y + a.height <= b.y + 1, `la fiche est sous la carte (${JSON.stringify([a, b])})`);
-      // Échap ferme le panneau ; la vue (bloc sélectionné) est gardée
+      // Échap ferme la fiche et désélectionne le bloc ; la démo reste ouverte
       await page.keyboard.press('Escape');
       await fiche.waitFor({ state: 'detached' });
-      assert.equal(new URL(page.url()).searchParams.get('entite'), 'agg_es_pub');
+      assert.equal(new URL(page.url()).searchParams.get('entite'), null);
+      assert.equal(await carte.count(), 1);
     });
 
     await t.test('téléphone : la carte et la fiche ne se recouvrent pas', async () => {
@@ -193,17 +194,18 @@ test('démo : zoom sur « Explorer », fenêtre qui laisse la carte accessible, 
       await contexte.close();
     });
 
-    await t.test('zoom décomposé (« Décomposer »), puis zoom sur un type : fil d’Ariane et niveau 2', async () => {
-      const i = DEMO.findIndex(e => e.cible === 'decomposer') + 1;
+    await t.test('zoom décomposé avec ses intermédiaires (en-tête du diagramme), puis zoom sur un type : fil d’Ariane et niveau 2', async () => {
+      const i = DEMO.findIndex(e => e.cible === 'entete-intermediaires') + 1;
       await page.goto(`${env.adresse}?demo=${i}`);
-      await page.locator('.hf-entite.isole').waitFor();
       await page.locator('[data-noeud="chu_chr"]').waitFor();
-      assert.equal(await page.locator('#hf-decomposer').inputValue(), 'composantes');
-      await halo(page, 'decomposer');
+      await page.locator('[data-noeud="centrales"]').waitFor();
+      assert.equal(await page.locator('[data-entete="intermediaires"]').getAttribute('aria-pressed'), 'true', 'intermédiaires affichés');
+      assert.equal(await page.locator('[data-entete="modes"]').getAttribute('aria-disabled'), 'true', 'une famille de plusieurs offreurs n’a pas de modes');
+      await halo(page, 'entete-intermediaires');
       await carte.getByRole('button', { name: 'Suivant →' }).click();
       await page.locator('[data-noeud="chu_aphp"]').waitFor();
       await halo(page, 'ariane');
-      assert.deepEqual(await page.locator('.hf-ariane li').allTextContents(), ['Vue d’ensemble', 'Hôpitaux publics', '« CHU et CHR »'], 'fil d’Ariane à trois niveaux');
+      assert.deepEqual(await page.locator('.hf-ariane li').allTextContents(), ['Vue d’ensemble', 'Hôpitaux publics', 'CHU et CHR'], 'fil d’Ariane à trois niveaux');
       await page.locator('.hf-ariane').getByRole('button', { name: 'Hôpitaux publics' }).click();
       await page.waitForFunction(() => new URLSearchParams(location.search).get('entite') === 'agg_es_pub');
       assert.equal(new URL(page.url()).searchParams.get('selection'), 'chu_chr', 'le niveau quitté reste sélectionné');

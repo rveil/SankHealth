@@ -49,7 +49,7 @@ export function indexDesEntites(modele, donnees, annee) {
     const total = Y[perimetre];
     entrees.push({
       type, id, libelle, montant, part: total ? montant / total : null, perimetre, niveau,
-      etat: { year: annee, perimetre, entite: id, panneau: 'fiche', isoler: false, detailler: false, modes: false, selection: null, ...etat },
+      etat: { year: annee, perimetre, entite: id, panneau: null, isoler: false, detailler: false, modes: false, intermediaires: false, selection: null, ...etat },
       termes: [libelle, ...(synonymes[id] || [])].map(normaliser),
       ...extra,
     });
@@ -151,7 +151,7 @@ export function indexDesEntites(modele, donnees, annee) {
     const montant = valeurs && o.principal.every(k => k in valeurs) ? o.principal.reduce((s, k) => s + valeurs[k], 0) : null;
     entrees.push({
       type: 'organismes', sousType: o.type, id, libelle: o.libelle, montant, part: null, perimetre: 'csbm', niveau: 0,
-      etat: { year: annee, perimetre: 'csbm', entite: id, panneau: 'fiche', isoler: false, detailler: false, modes: false, selection: null },
+      etat: { year: annee, perimetre: 'csbm', entite: id, panneau: null, isoler: false, detailler: false, modes: false, intermediaires: false, selection: null },
       termes: [o.libelle, o.court, ...(synonymes[id] || [])].map(normaliser),
       champCourt: o.champ_court,
     });

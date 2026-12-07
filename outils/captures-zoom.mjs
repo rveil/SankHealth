@@ -1,7 +1,9 @@
-// Captures d'écran de la navigation par zoom (version 0.21.0), pour la revue :
-// sélection avec la fiche dans le panneau latéral, zoom sur une famille, zoom
-// sur un type avec ses organismes, « Explorer » puis panneau, démo avec la
-// fiche sous la carte, téléphone (zoom et panneau bas). Échelle 2.
+// Captures d'écran de la navigation par zoom (versions 0.21.0 et 0.22.0), pour
+// la revue : sélection avec la fiche dans le panneau latéral, zoom sur une
+// famille, zoom sur un type avec ses organismes, « Explorer » puis panneau,
+// démo avec la fiche sous la carte, téléphone (fiche repliée, puis dépliée),
+// en-têtes « Modes de rémunération » et « Intermédiaires », fiche du bloc
+// d'un filtre, tableaux empilés de la fiche. Échelle 2.
 // Nécessite Playwright et Chromium (non fournis par le dépôt).
 //
 // Usage : node outils/captures-zoom.mjs [dossier=docs/captures/zoom]
@@ -54,9 +56,9 @@ try {
     await page.locator('[data-noeud="agg_es_pub"]').hover();
   });
   // second clic : zoom sur la famille, décomposée par type
-  await capture('2-zoom-famille', '?entite=agg_es_pub&isoler=1&detailler=1&panneau=fiche', ordi, page => page.mouse.move(2, 2));
+  await capture('2-zoom-famille', '?entite=agg_es_pub&isoler=1&detailler=1', ordi, page => page.mouse.move(2, 2));
   // zoom sur un type : ses organismes ; l'AP-HP sélectionnée dans le zoom
-  await capture('3-zoom-type-organismes', '?entite=chu_chr&isoler=1&detailler=1&selection=chu_aphp&panneau=fiche', ordi, page => page.mouse.move(2, 2));
+  await capture('3-zoom-type-organismes', '?entite=chu_chr&isoler=1&detailler=1&selection=chu_aphp', ordi, page => page.mouse.move(2, 2));
   // « Explorer » : recherche, puis l'entité choisie, sélectionnée, fiche dans le panneau
   await capture('4a-explorer-recherche', '', ordi, async page => {
     await page.getByRole('button', { name: 'Explorer', exact: true }).click();
@@ -71,13 +73,25 @@ try {
   });
   // démo : la fiche se range sous la carte de lecture
   await capture('5-demo-fiche-sous-la-carte', '?demo=8', { viewport: { width: 1280, height: 720 }, deviceScaleFactor: 2 }, page => page.locator('.hf-panneau').waitFor());
-  // téléphone : sélection, zoom, puis la fiche en panneau bas
-  await capture('6-telephone-zoom-panneau', '?entite=agg_es_pub&isoler=1&detailler=1', telephone, async page => {
-    await page.locator('.hf-fiche-bouton').tap();
-    await page.locator('.hf-panneau').waitFor();
+  // téléphone : zoom, fiche repliée au bas de l'écran, puis dépliée
+  await capture('6a-telephone-fiche-repliee', '?entite=agg_es_pub&isoler=1&detailler=1', telephone, page => page.locator('.hf-panneau.repliee').waitFor());
+  await capture('6b-telephone-fiche-depliee', '?entite=agg_es_pub&isoler=1&detailler=1', telephone, async page => {
+    await page.getByRole('button', { name: 'Déplier la fiche' }).tap();
+    await page.locator('.hf-panneau .corps').waitFor();
     await page.locator('.hf-entite').evaluate(e => e.scrollIntoView({ block: 'start' }));
   });
   await capture('7-telephone-demo', '?demo=8', telephone, page => page.locator('.hf-panneau').waitFor());
+  // en-têtes des colonnes optionnelles : actifs dans le zoom sur les pharmacies, puis les intermédiaires affichés
+  await capture('8-entetes-actifs-pharmacies', '?entite=agg_pharma&isoler=1', ordi, page => page.locator('[data-entete="intermediaires"]').hover());
+  await capture('9-intermediaires-pharmacies', '?entite=agg_pharma&isoler=1&intermediaires=1', ordi, page => page.mouse.move(2, 2));
+  await capture('10-intermediaires-hopitaux', '?entite=agg_es_pub&isoler=1&detailler=1&intermediaires=1', ordi, page => page.mouse.move(2, 2));
+  // un filtre sélectionne son bloc : fiche des organismes complémentaires
+  await capture('11-filtre-fiche', '?financeur=amc', ordi, page => page.mouse.move(2, 2));
+  // fiche étroite : les lignes des tableaux s'empilent, sans défilement horizontal
+  await capture('12-fiche-tableaux-empiles', '?entite=secu', ordi, async page => {
+    await page.locator('.hf-organismes-table').first().evaluate(e => e.scrollIntoView({ block: 'start' }));
+    await page.mouse.move(2, 2);
+  });
 } finally {
   await navigateur.close();
   serveur.close();

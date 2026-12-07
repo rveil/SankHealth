@@ -165,19 +165,50 @@ export function rendreDiagramme(app) {
 
   // ----- titres de colonnes -----
   const col1Cap = S.perimetre === 'csbm' ? 'OFFREURS DE SOINS' : 'POSTES DE DÉPENSES';
-  // sur un diagramme étroit, le titre des intermédiaires est abrégé pour ne pas chevaucher celui des destinations
-  const capInterm = g.colX(3) - g.colX(2) < 230 ? 'INTERM.' : 'INTERMÉDIAIRES';
-  const capT = ondamMode ? ['FINANCEURS', col1Cap, '', ''] : ['FINANCEURS', col1Cap, capInterm, 'DESTINATIONS'];
-  const capCols = ondamMode ? [0, 1] : [0, 1, 2, 3];
+  const capT = ondamMode ? ['FINANCEURS', col1Cap, '', ''] : ['FINANCEURS', col1Cap, null, 'DESTINATIONS'];
+  const capCols = ondamMode ? [0, 1] : [0, 1, 3];
   const cap = (key, x, anchor, texte) => html`<text key=${key} x=${x} y="13" text-anchor=${anchor} font-size="10.5" font-weight="700" letter-spacing="0.1em" fill=${P.muted} font-family=${POLICE}>${texte}</text>`;
   // chaque titre part du bord gauche de sa colonne de nœuds
   const titres = capCols.map(c => cap('cap' + c, g.colX(c), 'start', capT[c]));
-  // colonne des modes de rémunération (vue isolée d'un offreur) : titre abrégé si la place manque
-  if (g.avecModes) {
-    const place = g.colX(1) - g.colX(0.5) - 8;
-    titres.push(cap('capM', g.colX(0.5), 'start', place >= 200 ? 'MODES DE RÉMUNÉRATION' : place >= 110 ? 'RÉMUNÉRATION' : 'MODES'));
-  }
   if (isOndam) titres.push(cap('capO', g.colX(1) + 170, 'start', 'SOUS-OBJECTIFS ONDAM'));
+  // largeur d'un titre (lettres espacées de 0,1 em)
+  const largeurTitre = t => largeurTexte(t, 10.5, 700) + t.length * 1.05;
+  // Colonnes optionnelles (version 0.22.0) : leur titre est un bouton, grisé
+  // quand la vue ne s'y prête pas, enfoncé quand la colonne est affichée.
+  const entetes = [];
+  const entete = ({ cle, x, formes, place, etat, libelle, titre, activer }) => {
+    const texte = formes.find(f => largeurTitre(f) + 12 <= place) || formes[formes.length - 1];
+    const w = largeurTitre(texte) + 12, grise = etat === 'grise', enfonce = etat === 'enfonce';
+    const clavier = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!grise) activer(); } };
+    entetes.push(html`<g key=${cle} class=${'hf-entete-col ' + etat} data-entete=${cle} role="button" tabindex=${grise ? '-1' : '0'}
+        aria-disabled=${grise ? 'true' : 'false'} aria-pressed=${enfonce ? 'true' : 'false'} aria-label=${libelle}
+        onClick=${grise ? null : activer} onKeyDown=${clavier} style=${{ cursor: grise ? 'default' : 'pointer' }}>
+      <title>${titre}</title>
+      <rect data-entete-fond="" x=${x - 6} y="1" width=${w} height="17" rx="8.5" fill=${enfonce ? P.accent : grise ? 'none' : P.bg}
+        stroke=${grise ? 'none' : P.accent} stroke-width="1.2" />
+      <text x=${x} y="13" font-size="10.5" font-weight="700" letter-spacing="0.1em" font-family=${POLICE}
+        fill=${enfonce ? P.surAccent : grise ? P.muted : P.accent} opacity=${grise ? 0.5 : 1}>${texte}</text>
+    </g>`);
+  };
+  // « Modes de rémunération », entre les financeurs et les offreurs (hors ONDAM)
+  const optionnelles = app.colonnesOptionnelles ? app.colonnesOptionnelles() : null;
+  if (!isOndam && optionnelles) {
+    const o = optionnelles.modes;
+    const x = g.avecModes ? g.colX(0.5) : Math.max(g.colX(0) + largeurTitre(capT[0]) + 20, (g.colX(0) + g.colX(1)) / 2 - 60);
+    const place = g.colX(1) - x - 8;
+    entete({
+      cle: 'modes', x, place, etat: o.etat, formes: ['MODES DE RÉMUNÉRATION', 'RÉMUNÉRATION', 'MODES'],
+      libelle: 'Modes de rémunération', titre: o.titre, activer: o.activer,
+    });
+  }
+  // « Intermédiaires », entre les offreurs et les destinations (CSBM)
+  if (!ondamMode && optionnelles) {
+    const o = optionnelles.intermediaires;
+    entete({
+      cle: 'intermediaires', x: g.colX(2), place: g.colX(3) - g.colX(2) - 8, etat: o.etat, formes: ['INTERMÉDIAIRES', 'INTERM.'],
+      libelle: 'Intermédiaires', titre: o.titre, activer: o.activer,
+    });
+  }
 
   // ----- montants des flux : au survol d'un nœud, ou dans une vue filtrée -----
   const montants = [];
@@ -219,6 +250,7 @@ export function rendreDiagramme(app) {
       <g aria-hidden="true">${libelles}</g>
       <g aria-hidden="true">${montants}</g>
       <g aria-hidden="true">${titres}</g>
+      <g>${entetes}</g>
     </g>
   </svg>`;
 }

@@ -21,10 +21,14 @@
 //     composantes (Sécurité sociale, État et collectivités) ;
 //   - modes de rémunération (src/remunerations.js) : dans la vue isolée d'un
 //     offreur qui en a (« modes »), ou d'un de ses modes, une colonne des
-//     modes s'insère entre les financeurs et l'offreur ; pas en ONDAM.
+//     modes s'insère entre les financeurs et l'offreur ; pas en ONDAM ;
+//   - intermédiaires (grossistes-répartiteurs, achats de biens médicaux des
+//     établissements) : masqués, leurs flux passant au prorata des offreurs aux
+//     destinations, sauf dans un zoom qui les affiche (« intermediaires »).
 
 import { filtrerGraphe, contraintesDeLaVue } from './filtres.js';
 import { combiner } from './statut.js';
+import { estIntermediaire } from './etat.js';
 
 export function optionsDeLaVue(modele, e) {
   const csbm = e.perimetre === 'csbm';
@@ -62,8 +66,9 @@ export function optionsDeLaVue(modele, e) {
       det.off = niveau === 1 || !!d || !!e.profession;
     }
   }
+  const intermediaires = csbm && (estIntermediaire(modele, ent) || !!(e.isoler && ent && e.intermediaires));
   return {
-    opts: { perimetre: e.perimetre, detailFin: det.fin, detailOff: det.off, detailDest: det.dest, ...(detailMembres ? { detailMembres } : {}), ...(modes ? { modes } : {}) },
+    opts: { perimetre: e.perimetre, detailFin: det.fin, detailOff: det.off, detailDest: det.dest, ...(detailMembres ? { detailMembres } : {}), ...(modes ? { modes } : {}), ...(csbm && !intermediaires ? { intermediaires: false } : {}) },
     detail: det, forces: [...new Set(forces)],
   };
 }
@@ -107,6 +112,26 @@ function noeudEntite(modele, base, baseEntite, id) {
     id, label: modele.NIVEAUX.libelleDe(id), kind: ns[0].kind, col: ns[0].col, cat: ns[0].cat, group: ns[0].group,
     value: ns.reduce((s, x) => s + x.value, 0), prov: combiner(...ns.map(x => x.prov)), synthese: true,
   };
+}
+
+// Le zoom affiché passerait-il par des intermédiaires s'ils étaient montrés ?
+// (en-tête « Intermédiaires » du diagramme). Mémorisé par modèle et par vue.
+const memoIntermediaires = new WeakMap();
+export function intermediairesPossibles(modele, e, annee = e.year) {
+  if (e.perimetre !== 'csbm' || !e.isoler || !e.entite) return false;
+  if (estIntermediaire(modele, e.entite)) return true;
+  const cle = JSON.stringify([annee, e.entite, e.detailler, e.modes, e.detail, e.activeFin, e.activeGroup, e.profession]);
+  if (!memoIntermediaires.has(modele)) memoIntermediaires.set(modele, new Map());
+  const memo = memoIntermediaires.get(modele);
+  if (memo.has(cle)) return memo.get(cle);
+  const { opts } = optionsDeLaVue(modele, { ...e, intermediaires: true });
+  const base = modele.buildGraph(annee, opts);
+  const f = filtresActifs(modele, e);
+  const g = filtrerGraphe(base, contraintesDeLaVue(base, modele, { ...f, entite: noeudsDeLEntite(modele, base, f.entite) }));
+  const oui = Object.values(g.nodes).some(n => n.kind === 'interm');
+  if (memo.size > 200) memo.clear();
+  memo.set(cle, oui);
+  return oui;
 }
 
 // Graphe de la vue : { base, baseEntite, graphe, entite, filtres, forces, opts, detail }.

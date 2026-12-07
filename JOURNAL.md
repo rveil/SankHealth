@@ -2,6 +2,23 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.22.0 — 7 décembre 2026
+
+Interface allégée, à la demande de l'auteur (constat : bandeau et fiche trop chargés, tableaux de la fiche à faire défiler). Données inchangées.
+
+- **Fiche liée à la sélection** : tout bloc sélectionné, y compris par un filtre, affiche sa fiche ; sa croix la ferme et quitte la sélection (dans un zoom, la sélection intérieure, sinon le zoom ; pour le bloc d'un filtre, le filtre). Les boutons « Fiche » et « Désélectionner » sont supprimés ; `panneau=fiche` des anciens liens est ignoré.
+- **Filtres** : le financeur filtré, la famille de destinations ou l'offreur de la profession (la famille pour les médecins) devient le bloc sélectionné, faute d'autre bloc choisi ; avec plusieurs filtres, le dernier choisi l'emporte (arbitrage de l'auteur).
+- **Tablette et téléphone** (moins de 1 100 px) : fiche repliée en barre au bas de l'écran (titre, montant, statut), dépliée par ▴ ou un toucher sur sa tête (arbitrage de l'auteur).
+- **Tableaux de la fiche sans défilement horizontal** : dans une fiche étroite (requête de conteneur), chaque ligne s'empile, ses valeurs nommées.
+- **Fil d'Ariane allégé** : le chemin du bloc, puis son montant et son statut seulement ; la part du périmètre est dans la fiche.
+- **Zoom toujours décomposé** : le sélecteur « Décomposer » est supprimé ; un zoom montre les composantes du bloc qui en a, y compris depuis un ancien lien `isoler=1`.
+- **En-têtes « Modes de rémunération » et « Intermédiaires »** dans le diagramme, entre financeurs et offreurs et entre offreurs et destinations : grisés tant que la vue ne s'y prête pas, avec une infobulle qui dit ce qui les active ; un clic ajoute la colonne, un second la retire. Modes : offreur qui en a, sélectionné ou zoomé (remplace le bouton « Par mode de rémunération »). Intermédiaires : masqués par défaut, leurs flux reportés au prorata sur les blocs qu'ils relient (montants des offreurs et des destinations inchangés) ; en-tête actif dans un zoom dont les flux passent par eux (grossistes-répartiteurs des pharmacies, achats de biens médicaux des établissements de santé) ; nouveau paramètre d'adresse `intermediaires`.
+- **Échap** : fenêtre, menu « Partager », sélection faite dans un zoom, niveau de zoom, sélection, présentation.
+- **Démo** : étapes « Qui est payé », « Filtrer », « La fiche d'un nœud » et « Zoomer sur un bloc » (en-tête « Intermédiaires », zoom sur les hôpitaux publics et leurs centrales d'achat) revues ; la fiche est dépliée au téléphone quand la commande désignée s'y trouve.
+- **Documentation** : guide (fiche, sélection et zoom, niveaux, modes, téléphone ; typographie corrigée), aide, architecture ; captures régénérées.
+- **Tests** : en-têtes grisés, actifs et enfoncés, à la souris et au clavier ; intermédiaires masqués, montants conservés chaque année ; bloc des filtres et croix de la fiche selon le cas ; fiche repliée puis dépliée au téléphone ; anciens liens ; suites navigateur adaptées.
+- **À valider par l'auteur** : intermédiaires masqués partout hors des zooms qui les proposent, vue d'ensemble comprise (l'espace de leur colonne reste réservé sous l'en-tête) ; en-tête « Modes de rémunération » actif dès la sélection d'un offreur (le clic zoome sur lui) ; dans un zoom, pas de bandeau « Vue filtrée » (les étiquettes de la barre d'outils rappellent les filtres) ; Échap retire d'abord la sélection faite dans un zoom ; sur téléphone, un lien vers un bloc ouvre sa fiche repliée.
+
 ## 0.21.0 — 7 décembre 2026
 
 Navigation par zoom et fiche en panneau latéral, à la demande de l'auteur (constat : fiche modale qui réinitialisait la vue à sa fermeture ; navigation en trois commandes par niveau). Données inchangées.

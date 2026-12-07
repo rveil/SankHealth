@@ -131,9 +131,12 @@ try {
     const r = await noeud.locator('rect').first().boundingBox();
     await page.touchscreen.tap(r.x + r.width / 2, r.y + Math.min(r.height / 2, 20));
     await capture('telephone-toucher', { souris: false });
-    // depuis la version 0.21.0, un second toucher zoome : la fiche s'ouvre par « Fiche », dans le bandeau
+    // depuis la version 0.21.0, un second toucher zoome ; depuis la version 0.22.0,
+    // la fiche du bloc sélectionné est repliée au bas de l'écran : on la déplie
+    const deplier = page.getByRole('button', { name: 'Déplier la fiche' });
     const boutonFiche = page.locator('.hf-fiche-bouton');
-    if (await boutonFiche.count()) await boutonFiche.tap();
+    if (await deplier.count()) await deplier.tap();
+    else if (await boutonFiche.count()) await boutonFiche.tap();
     else if (!(await page.getByRole('dialog').count())) await page.touchscreen.tap(r.x + r.width / 2, r.y + Math.min(r.height / 2, 20));
     await capture('telephone-fiche', { souris: false });
   }

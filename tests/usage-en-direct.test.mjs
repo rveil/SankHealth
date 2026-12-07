@@ -62,7 +62,7 @@ test('téléphone et tablette', { skip: SAUT, timeout: 240000 }, async t => {
         const boite = await page.locator('.hf-diagramme svg').boundingBox();
         assert.ok(boite.width <= largeur + 0.5 && boite.width > largeur * 0.9, `largeur du diagramme ${boite.width}`);
 
-        // toucher un nœud : sélection (infobulle, bandeau), sans fiche d'office
+        // toucher un nœud : sélection (infobulle, bandeau), fiche repliée en barre au bas de l'écran
         const noeud = page.locator('[data-noeud="agg_es_pub"]');
         const toucher = async () => {
           await noeud.scrollIntoViewIfNeeded();
@@ -75,10 +75,17 @@ test('téléphone et tablette', { skip: SAUT, timeout: 240000 }, async t => {
         assert.match(await bulle.textContent(), /Hôpitaux publics.*touchez à nouveau pour zoomer/s);
         assert.equal(new URL(page.url()).searchParams.get('entite'), 'agg_es_pub');
         assert.equal(await page.getByRole('dialog').count(), 0, 'pas de fenêtre au premier toucher');
-        assert.equal(await page.locator('.hf-panneau').count(), 0, 'la fiche ne masque pas le bloc à toucher de nouveau');
+        const fiche = page.locator('.hf-panneau');
+        const hauteur = page.viewportSize().height;
+        await fiche.waitFor();
+        assert.match(await fiche.getAttribute('class'), /repliee/, 'fiche repliée');
+        let f = await fiche.boundingBox();
+        assert.ok(Math.abs(f.y + f.height - hauteur) < 1 && f.height <= 100, `barre repliée en bas (${f.y}, ${f.height})`);
+        assert.match(await fiche.textContent(), /Hôpitaux publics.*Md€.*Estimation/s, 'titre, montant et statut dans la barre');
+        assert.equal(await fiche.locator('.corps').isVisible(), false, 'corps de la fiche masqué');
         // toucher le fond : fin du survol, la sélection reste
         const d = await page.locator('.hf-diagramme').boundingBox();
-        await page.touchscreen.tap(d.x + 4, d.y + d.height - 4);
+        await page.touchscreen.tap(d.x + 4, Math.min(d.y + d.height, f.y) - 4);
         await bulle.waitFor({ state: 'detached' });
         assert.equal(new URL(page.url()).searchParams.get('entite'), 'agg_es_pub');
         // second toucher : zoom
@@ -87,19 +94,23 @@ test('téléphone et tablette', { skip: SAUT, timeout: 240000 }, async t => {
         assert.equal(new URL(page.url()).searchParams.get('isoler'), '1');
         await dessinAJour(page);
         assert.equal(await debordement(page), 0, 'aucun débordement, zoom et bandeau');
-        // « Fiche » : panneau bas, non modal, qui laisse voir le haut de l'écran
-        await page.locator('.hf-entite').getByRole('button', { name: 'Fiche' }).tap();
-        const fiche = page.locator('.hf-panneau');
-        await fiche.waitFor();
+        // déplier : panneau bas, non modal, qui laisse voir le haut de l'écran ; replier
+        const deplier = page.getByRole('button', { name: 'Déplier la fiche' });
+        assert.equal(await deplier.getAttribute('aria-expanded'), 'false');
+        await deplier.tap();
+        await fiche.locator('.corps').waitFor();
         assert.match(await fiche.textContent(), /Hôpitaux publics/);
         assert.equal(await page.getByRole('dialog').count(), 0);
-        const f = await fiche.boundingBox(), hauteur = page.viewportSize().height;
+        f = await fiche.boundingBox();
         assert.ok(f.x <= 0.5 && Math.abs(f.width - largeur) < 1, `panneau sur la largeur (${f.x}, ${f.width})`);
         assert.ok(Math.abs(f.y + f.height - hauteur) < 1 && f.height <= hauteur * 0.56, `panneau bas (${f.y}, ${f.height})`);
         assert.equal(await debordement(page), 0, 'aucun débordement, panneau ouvert');
-        await page.getByRole('button', { name: 'Fermer la fiche' }).tap();
+        await page.getByRole('button', { name: 'Replier la fiche' }).tap();
+        await fiche.locator('.corps').waitFor({ state: 'hidden' });
+        // la croix ferme la fiche et quitte le zoom (aucune sélection dedans)
+        await page.getByRole('button', { name: 'Fermer la fiche et quitter la sélection' }).tap();
         await fiche.waitFor({ state: 'detached' });
-        assert.equal(new URL(page.url()).searchParams.get('isoler'), '1', 'fermer la fiche garde le zoom');
+        assert.equal(new URL(page.url()).searchParams.get('entite'), null, 'retour à la vue d’ensemble');
 
         assert.deepEqual(journal.horsOrigine, []);
         assert.deepEqual(journal.erreurs, []);
@@ -166,7 +177,7 @@ test('clavier, tableau des flux, exports, présentation, légende', { skip: SAUT
       await page.keyboard.press('Shift+Tab');
     });
 
-    await t.test('tabulation jusqu’à un nœud, Entrée, fiche, Échap, focus rendu, Entrée à nouveau', async () => {
+    await t.test('tabulation jusqu’à un nœud, Entrée, fiche, panneau sans piège, Entrée à nouveau, Échap', async () => {
       await page.locator('body').focus();
       await page.evaluate(() => document.activeElement && document.activeElement.blur());
       let a;
@@ -192,20 +203,16 @@ test('clavier, tableau des flux, exports, présentation, légende', { skip: SAUT
       await fiche.waitFor();
       assert.match(await fiche.textContent(), /Sécurité sociale, État et collectivités/);
       assert.equal((await actif()).noeud, 'secu', 'le focus reste sur le bloc');
-      assert.match(await page.locator('p[role="status"].hf-invisible').textContent(), /Sécurité sociale, État et collectivités » sélectionné ; Entrée à nouveau pour zoomer ; fiche ouverte/);
-      // « Fiche » du bandeau : le focus passe au panneau, qui ne le piège pas
-      await page.keyboard.press('Escape');
-      await fiche.waitFor({ state: 'detached' });
-      assert.equal((await actif()).noeud, 'secu');
-      await page.locator('.hf-entite').getByRole('button', { name: 'Fiche' }).press('Enter');
-      await fiche.waitFor();
-      assert.equal(await page.evaluate(() => document.activeElement.id), 'hf-fiche-titre', 'focus sur le titre de la fiche');
-      let sorti = false;
-      for (let i = 0; i < 80 && !sorti; i++) { await page.keyboard.press('Tab'); sorti = await page.evaluate(() => !document.activeElement.closest('.hf-panneau')); }
-      assert.ok(sorti, 'pas de piège de focus : Tab sort du panneau');
-      await page.getByRole('button', { name: 'Fermer la fiche' }).press('Enter');
-      await fiche.waitFor({ state: 'detached' });
-      await page.waitForFunction(() => document.activeElement && document.activeElement.getAttribute('data-noeud') === 'secu');
+      assert.match(await page.locator('p[role="status"].hf-invisible').textContent(), /Sécurité sociale, État et collectivités » sélectionné ; Entrée à nouveau pour zoomer\./);
+      // le panneau de la fiche ne piège pas le focus : Tab y entre, puis en sort
+      let entre = false, sorti = false;
+      for (let i = 0; i < 200 && !sorti; i++) {
+        await page.keyboard.press('Tab');
+        const dans = await page.evaluate(() => !!document.activeElement.closest('.hf-panneau'));
+        if (dans) entre = true; else if (entre) sorti = true;
+      }
+      assert.ok(entre && sorti, 'Tab entre dans le panneau, puis en sort');
+      await page.locator('[data-noeud="secu"]').focus();
       // Espace (ou Entrée) à nouveau : zoom ; le financeur cède la place à ses composantes, le focus les suit
       await page.keyboard.press(' ');
       await page.waitForFunction(() => new URLSearchParams(location.search).get('isoler') === '1');
@@ -558,8 +565,12 @@ test('page d’arrivée : un seul écran, volet replié, étiquettes, menu, lég
       });
       for (const k of ['outils', 'legende', 'pied', 'choix']) assert.ok(Math.abs(m[k] - m.titre) <= 0.5, `${k} : ${m[k]} ; titre : ${m.titre}`);
       assert.ok(Math.abs(m.colonnes[0] - m.titre) <= 1, `premier nœud : ${m.colonnes[0]} ; titre de la page : ${m.titre}`);
-      assert.deepEqual(m.titres.map(x => x.texte), ['FINANCEURS', 'OFFREURS DE SOINS', 'INTERMÉDIAIRES', 'DESTINATIONS']);
-      m.titres.forEach((x, c) => assert.ok(Math.abs(x.x - m.colonnes[c]) <= 1.5, `${x.texte} : ${x.x} ; nœuds : ${m.colonnes[c]}`));
+      // titres fixes sur leurs nœuds ; en-têtes des colonnes optionnelles (grisés à l'arrivée) entre deux colonnes
+      assert.deepEqual(m.titres.map(x => x.texte), ['FINANCEURS', 'OFFREURS DE SOINS', 'DESTINATIONS', 'MODES DE RÉMUNÉRATION', 'INTERMÉDIAIRES']);
+      const [fin, off, dest, modes, inter] = m.titres;
+      for (const [x, c] of [[fin, 0], [off, 1], [dest, 3]]) assert.ok(Math.abs(x.x - m.colonnes[c]) <= 1.5, `${x.texte} : ${x.x} ; nœuds : ${m.colonnes[c]}`);
+      assert.ok(modes.x > m.colonnes[0] && modes.x < m.colonnes[1], `MODES DE RÉMUNÉRATION entre financeurs et offreurs (${modes.x})`);
+      assert.ok(inter.x > m.colonnes[1] && inter.x < m.colonnes[3], `INTERMÉDIAIRES entre offreurs et destinations (${inter.x})`);
     });
 
     await t.test('diagramme réduit (volet déplié et vue filtrée, téléphone) : même marge que la page, sans défilement à l’ordinateur', async () => {
