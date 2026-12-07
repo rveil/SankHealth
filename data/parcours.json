@@ -5,7 +5,7 @@
       "id": "demo",
       "type": "demo",
       "titre": "Démo",
-      "resume": "L’outil en douze vues : qui paie, qui est payé, où va l’argent, les filtres, les périmètres, « Explorer », la fiche, la vue isolée, la comparaison et le partage.",
+      "resume": "L’outil en douze vues : qui paie, qui est payé, où va l’argent, les filtres, les périmètres, « Explorer », la fiche, le zoom sur un bloc et dans son arborescence, la comparaison et le partage.",
       "etapes": [
         {
           "titre": "Vue d’ensemble",
@@ -25,8 +25,8 @@
           "titre": "Qui est payé",
           "etat": {"entite": "agg_es_pub"},
           "cible": "noeud:agg_es_pub",
-          "commande": "Un clic sur un nœud du diagramme, ici « Hôpitaux publics », ouvre sa fiche ; le survol met ses flux en avant.",
-          "texte": "Les hôpitaux publics reçoivent {hop_pub}, soit {hop_pub_part} de la CSBM, et les établissements privés non lucratifs (ESPIC) {espic} ; les médecins de ville {med} et les pharmacies {pharma}. Un nœud choisi est mis en avant avec ses flux."
+          "commande": "Un clic sur un bloc du diagramme, ici « Hôpitaux publics », le sélectionne : ses flux sont mis en avant et sa fiche s’ouvre à côté du diagramme ; le survol montre ses montants.",
+          "texte": "Les hôpitaux publics reçoivent {hop_pub}, soit {hop_pub_part} de la CSBM, et les établissements privés non lucratifs (ESPIC) {espic} ; les médecins de ville {med} et les pharmacies {pharma}. Un bloc sélectionné est mis en avant avec ses flux ; Échap le désélectionne."
         },
         {
           "titre": "Où va l’argent",
@@ -55,29 +55,29 @@
           "cible": "explorer-recherche",
           "saisie": "kiné",
           "puis": "explorer-questions",
-          "commande": "Saisir un terme dans le champ de recherche (touche /), puis choisir une question dans la rubrique « Questions ».",
+          "commande": "Saisir un terme dans le champ de recherche (touche /), puis choisir une question dans la rubrique « Questions » ; une entité choisie est sélectionnée, sa fiche ouverte à côté du diagramme.",
           "texte": "« Explorer » recherche un financeur, une profession, un poste, une destination ou un organisme : « kiné » mène aux masseurs-kinésithérapeutes ({mk} de dépense de soins). Sans recherche, la rubrique « Questions » propose des lectures toutes prêtes, par exemple le reste à charge des ménages ({menages})."
         },
         {
           "titre": "La fiche d’un nœud",
           "etat": {"entite": "agg_es_pub", "panneau": "fiche"},
-          "cible": "fiche-actions",
-          "commande": "Au bas du texte de la fiche : « Voir dans le diagramme », « N’afficher que ses flux » et « Détailler ».",
-          "texte": "La fiche d’un nœud donne son montant ({hop_pub} pour les hôpitaux publics), sa part du périmètre, ses financeurs et ses flux sortants, son statut (officiel, calculé ou estimé) et ses sources. Un clic sur un nœud du diagramme l’ouvre ; Échap la ferme."
+          "cible": "fiche-zoomer",
+          "commande": "En tête de la fiche : « Zoomer » ; un second clic ou un double-clic sur le bloc fait de même. La croix ou Échap ferment la fiche sans changer la vue.",
+          "texte": "La fiche d’un bloc donne son montant ({hop_pub} pour les hôpitaux publics), sa part du périmètre, ses financeurs et ses flux sortants, son statut (officiel, calculé ou estimé) et ses sources. Elle s’affiche à côté du diagramme, qui reste visible et manipulable ; « Fiche », dans le bandeau, la rouvre."
         },
         {
-          "titre": "La vue isolée",
-          "etat": {"entite": "agg_es_pub", "isoler": true},
-          "cible": "isoler",
-          "commande": "Dans le bandeau au-dessus du diagramme : « N’afficher que ses flux » ; un second clic quitte la vue isolée.",
-          "texte": "La vue isolée ne garde que le nœud choisi, avec ses financeurs et ses destinations : les hôpitaux publics ({hop_pub}). Le bandeau rappelle le montant, sa part du périmètre et son statut ; les autres réglages (année, filtres, couleurs) continuent de s’appliquer."
+          "titre": "Zoomer sur un bloc",
+          "etat": {"entite": "agg_es_pub", "isoler": true, "detailler": true},
+          "cible": "decomposer",
+          "commande": "Dans le bandeau au-dessus du diagramme, la liste « Décomposer » : « aucune » ne garde que les flux du bloc, « composantes » le décompose ; pour un offreur, « Par mode de rémunération » insère la colonne de ses modes.",
+          "texte": "Zoomer sur un bloc ne garde que ses flux, avec ses financeurs et ses destinations, et le décompose d’office : les hôpitaux publics ({hop_pub}) se partagent entre les CHU et CHR et les centres hospitaliers. Le bandeau rappelle le montant, sa part du périmètre et son statut ; les autres réglages (année, filtres, couleurs) continuent de s’appliquer."
         },
         {
-          "titre": "Détailler et remonter",
+          "titre": "Zoomer encore, puis remonter",
           "etat": {"entite": "chu_chr", "isoler": true, "detailler": true},
-          "cible": "detailler",
-          "commande": "Dans le bandeau : « Détailler » ouvre le niveau suivant ; un lien du fil d’Ariane remonte d’un niveau.",
-          "texte": "« Détailler » descend d’un niveau dans l’offre de soins : ici les CHU et CHR ({chu_chr}), avec l’AP-HP ({aphp}) et les autres CHU isolés d’après leurs propres publications ; ces parts sont estimées. Le fil d’Ariane du bandeau (Hôpitaux publics, CHU et CHR) remonte à un niveau supérieur."
+          "cible": "ariane",
+          "commande": "Le fil d’Ariane du bandeau : « Hôpitaux publics » remonte d’un niveau, « Vue d’ensemble » revient au diagramme complet ; Échap remonte aussi d’un niveau.",
+          "texte": "Sélectionner puis zoomer sur « CHU et CHR » descend d’un niveau dans l’offre de soins : ici les CHU et CHR ({chu_chr}), avec l’AP-HP ({aphp}) et les autres CHU isolés d’après leurs propres publications ; ces parts sont estimées. En remontant, le niveau quitté reste sélectionné parmi ses voisins."
         },
         {
           "titre": "Comparer deux années",

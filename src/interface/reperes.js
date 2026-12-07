@@ -18,9 +18,9 @@ export const REPERES = {
   'perimetre-ondam': { dans: '.hf-perimetres', bouton: 'ONDAM' },
   'explorer-recherche': { sel: '#hf-recherche-champ' },
   'explorer-questions': { sel: '#hf-ex-questions' },
-  'fiche-actions': { sel: '.hf-fiche-actions' },
-  isoler: { dans: '.hf-entite-actions', bouton: 'N’afficher que ses flux' },
-  detailler: { dans: '.hf-entite-actions', bouton: 'Détailler' },
+  'fiche-zoomer': { dans: '.hf-panneau .hf-fiche-actions', bouton: 'Zoomer' },
+  decomposer: { sel: '#hf-decomposer' },
+  ariane: { sel: '.hf-ariane' },
   comparer: { sel: '#hf-comparer', ouvre: 'affichage' },
   partager: { sel: '.hf-menu-bouton' },
 };

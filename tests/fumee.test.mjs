@@ -47,6 +47,9 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
     const liens = page.locator('.hf-diagramme svg > g > g:nth-of-type(1) path');
     const montantsFlux = page.locator('.hf-diagramme svg > g > g:nth-of-type(5) text');
     const fenetre = page.getByRole('dialog');
+    // fiche : panneau non modal, à droite du diagramme (version 0.21.0)
+    const panneau = page.locator('.hf-panneau');
+    const selection = () => new URL(page.url()).searchParams.get('entite');
     const attributs = (loc, nom) => loc.evaluateAll((els, a) => els.map(e => e.getAttribute(a)), nom);
     const transformation = async () => {
       const m = (await groupeTransforme.getAttribute('transform')).match(/translate\(([-\d.e]+),([-\d.e]+)\) scale\(([-\d.e]+)\)/);
@@ -198,22 +201,28 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
       await bulle.waitFor({ state: 'detached' });
     });
 
-    await t.test('fiche : ouverture au clic, fermeture par Échap et par le bouton', async () => {
+    await t.test('fiche : ouverture au clic, fermeture par Échap et par le bouton, sans changer la vue', async () => {
       await noeud('agg_es_pub').click();
-      await fenetre.waitFor();
-      const texte = await fenetre.textContent();
+      await panneau.waitFor();
+      const texte = await panneau.textContent();
       assert.match(texte, /Hôpitaux publics/);
       assert.match(texte, new RegExp('Montant · CSBM ' + DEF));
       assert.match(texte, /Part de la CSBM/);
       assert.match(texte, /Estimation|Officiel|Calculé/);
-      assert.ok(await fenetre.locator('a[href^="https://"]').count() > 0, 'liens vers les sources');
+      assert.ok(await panneau.locator('a[href^="https://"]').count() > 0, 'liens vers les sources');
+      assert.equal(await fenetre.count(), 0, 'pas de fenêtre modale');
       await page.keyboard.press('Escape');
-      await fenetre.waitFor({ state: 'detached' });
+      await panneau.waitFor({ state: 'detached' });
+      assert.equal(selection(), 'agg_es_pub', 'fermer la fiche garde la sélection');
+      await page.keyboard.press('Escape');
+      await page.waitForFunction(() => !location.search.includes('entite'));
       await puce('ONDAM').click();
       await noeud('agg_es_pub').click();
-      assert.match(await fenetre.textContent(), new RegExp('Montant · ONDAM ' + DEF + '.*Part de l\'ONDAM', 's'));
+      assert.match(await panneau.textContent(), new RegExp('Montant · ONDAM ' + DEF + '.*Part de l\'ONDAM', 's'));
       await page.getByRole('button', { name: 'Fermer la fiche' }).click();
-      await fenetre.waitFor({ state: 'detached' });
+      await panneau.waitFor({ state: 'detached' });
+      assert.equal(selection(), 'agg_es_pub');
+      await page.keyboard.press('Escape');
       await puce('CSBM').click();
     });
 
@@ -235,11 +244,12 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
       await puce('Offreurs de soins').click();
       for (const id of ['sage_femmes', 'autres_ps']) {
         await noeud(id).click();
-        await fenetre.waitFor();
-        assert.match(await fenetre.textContent(), /Montant :.*(négatif)/s, id);
+        await panneau.locator('#hf-fiche-titre').filter({ hasText: id === 'sage_femmes' ? /Sages-femmes/i : /auxiliaires/i }).waitFor();
+        assert.match(await panneau.textContent(), /Montant :.*(négatif)/s, id);
         await page.keyboard.press('Escape');
-        await fenetre.waitFor({ state: 'detached' });
+        await panneau.waitFor({ state: 'detached' });
       }
+      await page.keyboard.press('Escape');
       await puce('Offreurs de soins').click();
       // révision de la CSBM signalée dans les limites et la note de méthode
       assert.match(await page.locator('.hf-legende .methodo').textContent(), /241,3\s*Md€/);
@@ -288,14 +298,16 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
       const y1 = +(await rect.getAttribute('y'));
       assert.ok(Math.abs(y1 - y0 - 60) < 2, `y ${y0} → ${y1}`);
       assert.equal(await fenetre.count(), 0);
+      assert.equal(await panneau.count(), 0);
       await page.getByRole('button', { name: /Réinitialiser/ }).click();
     });
 
     await t.test('fiche d’une destination estimée (fourchette) et panneau « Limites »', async () => {
       await noeud('agg_prelev').click();
-      assert.match(await fenetre.locator('.chiffre-fourchette').textContent(), /^Estimation : \d+ à \d+\s*Md€$/);
+      assert.match(await panneau.locator('.chiffre-fourchette').textContent(), /^Estimation : \d+ à \d+\s*Md€$/);
       await page.keyboard.press('Escape');
-      await fenetre.waitFor({ state: 'detached' });
+      await panneau.waitFor({ state: 'detached' });
+      await page.keyboard.press('Escape');
       await page.getByRole('button', { name: 'Limites', exact: true }).click();
       assert.match(await fenetre.textContent(), /Limites de cette version/);
       await page.keyboard.press('Escape');

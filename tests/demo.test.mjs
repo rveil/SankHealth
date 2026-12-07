@@ -118,7 +118,7 @@ test('démo : chaque étape désigne sa commande (halo, volets, texte), à l’o
   }
 });
 
-test('démo : zoom sur « Explorer », fenêtre qui laisse la carte accessible, fiche, vue isolée', { skip: SAUT, timeout: 120000 }, async t => {
+test('démo : zoom sur « Explorer », fenêtre qui laisse la carte accessible, fiche, zoom sur un bloc', { skip: SAUT, timeout: 120000 }, async t => {
   const env = await demarrer(t);
   if (!env) return;
   try {
@@ -166,32 +166,47 @@ test('démo : zoom sur « Explorer », fenêtre qui laisse la carte accessible, 
       await page.keyboard.press('ArrowRight');
       await page.getByRole('dialog', { name: 'Explorer' }).waitFor();
       await suivant.click();
-      // étape suivante : la fiche, également flottante
-      const fiche = page.getByRole('dialog', { name: 'Hôpitaux publics' });
+      // étape suivante : la fiche, dans le panneau latéral, sous la carte
+      const fiche = page.getByRole('region', { name: 'Hôpitaux publics' });
       await fiche.waitFor();
       assert.equal(await page.locator('.hf-voile').count(), 0);
-      assert.equal(await page.getByRole('dialog', { name: 'Explorer' }).count(), 0);
-      await halo(page, 'fiche-actions');
+      assert.equal(await page.getByRole('dialog').count(), 0, 'la fiche n’est pas une fenêtre modale');
+      await halo(page, 'fiche-zoomer');
       assert.equal(await suivant.isVisible(), true);
-      // Échap ferme la fenêtre flottante
+      const [a, b] = [await carte.boundingBox(), await fiche.boundingBox()];
+      assert.ok(a.y + a.height <= b.y + 1, `la fiche est sous la carte (${JSON.stringify([a, b])})`);
+      // Échap ferme le panneau ; la vue (bloc sélectionné) est gardée
       await page.keyboard.press('Escape');
-      assert.equal(await page.getByRole('dialog').count(), 0);
+      await fiche.waitFor({ state: 'detached' });
+      assert.equal(new URL(page.url()).searchParams.get('entite'), 'agg_es_pub');
     });
 
-    await t.test('vue isolée, puis « Détailler » : fil d’Ariane et niveau 2', async () => {
-      const i = DEMO.findIndex(e => e.cible === 'isoler') + 1;
+    await t.test('téléphone : la carte et la fiche ne se recouvrent pas', async () => {
+      const { page: p, contexte } = await ouvrir(env, { volet: 'replie', viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+      const i = DEMO.findIndex(e => e.cible === 'fiche-zoomer') + 1;
+      await p.goto(`${env.adresse}?demo=${i}`);
+      const fiche = p.locator('.hf-panneau');
+      await fiche.waitFor();
+      await halo(p, 'fiche-zoomer');
+      const [a, b] = [await p.locator('.hf-carte-parcours').boundingBox(), await fiche.boundingBox()];
+      assert.ok(b.y + b.height <= a.y + 1, `fiche au-dessus de la carte (${JSON.stringify([a, b])})`);
+      await contexte.close();
+    });
+
+    await t.test('zoom décomposé (« Décomposer »), puis zoom sur un type : fil d’Ariane et niveau 2', async () => {
+      const i = DEMO.findIndex(e => e.cible === 'decomposer') + 1;
       await page.goto(`${env.adresse}?demo=${i}`);
       await page.locator('.hf-entite.isole').waitFor();
-      assert.match(await page.locator('.hf-entite').textContent(), /Vue isolée/);
-      assert.equal(await page.getByRole('button', { name: 'N’afficher que ses flux' }).getAttribute('aria-pressed'), 'true');
-      await halo(page, 'isoler');
+      await page.locator('[data-noeud="chu_chr"]').waitFor();
+      assert.equal(await page.locator('#hf-decomposer').inputValue(), 'composantes');
+      await halo(page, 'decomposer');
       await carte.getByRole('button', { name: 'Suivant →' }).click();
       await page.locator('[data-noeud="chu_aphp"]').waitFor();
-      await halo(page, 'detailler');
-      assert.equal(await page.getByRole('button', { name: 'Détailler' }).getAttribute('aria-pressed'), 'true');
-      assert.equal(await page.locator('.hf-ariane li').count(), 2, 'fil d’Ariane à deux niveaux');
+      await halo(page, 'ariane');
+      assert.deepEqual(await page.locator('.hf-ariane li').allTextContents(), ['Vue d’ensemble', 'Hôpitaux publics', '« CHU et CHR »'], 'fil d’Ariane à trois niveaux');
       await page.locator('.hf-ariane').getByRole('button', { name: 'Hôpitaux publics' }).click();
       await page.waitForFunction(() => new URLSearchParams(location.search).get('entite') === 'agg_es_pub');
+      assert.equal(new URL(page.url()).searchParams.get('selection'), 'chu_chr', 'le niveau quitté reste sélectionné');
     });
 
     await t.test('mouvement réduit : la recherche d’exemple est saisie d’un coup, sans suite', async () => {

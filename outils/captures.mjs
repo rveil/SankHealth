@@ -131,7 +131,10 @@ try {
     const r = await noeud.locator('rect').first().boundingBox();
     await page.touchscreen.tap(r.x + r.width / 2, r.y + Math.min(r.height / 2, 20));
     await capture('telephone-toucher', { souris: false });
-    if (!(await page.getByRole('dialog').count())) await page.touchscreen.tap(r.x + r.width / 2, r.y + Math.min(r.height / 2, 20));
+    // depuis la version 0.21.0, un second toucher zoome : la fiche s'ouvre par « Fiche », dans le bandeau
+    const boutonFiche = page.locator('.hf-fiche-bouton');
+    if (await boutonFiche.count()) await boutonFiche.tap();
+    else if (!(await page.getByRole('dialog').count())) await page.touchscreen.tap(r.x + r.width / 2, r.y + Math.min(r.height / 2, 20));
     await capture('telephone-fiche', { souris: false });
   }
 } finally {

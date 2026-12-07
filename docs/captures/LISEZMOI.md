@@ -90,3 +90,16 @@ Dossier `demo/`, produit par `node outils/captures-demo.mjs`. Ordinateur 1280 ×
 | `halo-affichage`, `halo-filtres-sobre`, `halo-filtres-editorial` | Halo et flèche « À essayer » sur une puce d'un volet ouvert par la démo, dans les deux styles. |
 | `halo-mouvement-reduit` | Mouvement réduit : halo fixe, sans animation. |
 | `telephone-halo`, `telephone-explorer` | Téléphone : page ramenée sur la commande, carte en bas ; fenêtre d'« Explorer » au-dessus de la carte. |
+
+## Navigation par zoom (version 0.21.0)
+
+Dossier `zoom/`, produit par `node outils/captures-zoom.mjs` (échelle 2, mouvement réduit). Ordinateur 1440 × 900 (démo : 1280 × 720) ; téléphone 390 × 844.
+
+| Fichier | Vue |
+|---|---|
+| `1-selection-panneau` | Premier clic sur « Hôpitaux publics » : bloc et flux mis en avant, fiche dans le panneau latéral, bandeau « Zoomer », « Fiche », « Désélectionner » (vue par défaut). |
+| `2-zoom-famille` | Zoom sur la famille, décomposée par type (`?entite=agg_es_pub&isoler=1&detailler=1&panneau=fiche`). |
+| `3-zoom-type-organismes` | Zoom sur « CHU et CHR » et ses organismes, l'AP-HP sélectionnée dans le zoom (`?entite=chu_chr&isoler=1&detailler=1&selection=chu_aphp&panneau=fiche`). |
+| `4a-explorer-recherche`, `4b-explorer-puis-panneau` | « Explorer » (recherche « taxis »), puis l'entité choisie : sélectionnée dans le zoom de son offreur, fiche dans le panneau. |
+| `5-demo-fiche-sous-la-carte` | Démo, étape de la fiche : la fiche se range sous la carte de lecture, « Zoomer » désigné (`?demo=8`). |
+| `6-telephone-zoom-panneau`, `7-telephone-demo` | Téléphone : zoom et fiche en panneau bas ; démo, fiche en haut et carte en bas, sans recouvrement. |

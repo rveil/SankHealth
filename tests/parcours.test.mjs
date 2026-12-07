@@ -106,7 +106,8 @@ test('démo : l’étape « Explorer » ouvre la fenêtre, saisit un exemple pui
   assert.ok(cibleConnue(e.puis));
   assert.match(e.saisie, /^[a-zé]+$/);
   assert.ok(demo.etapes.some(x => x.etat.panneau === 'fiche' && x.etat.entite), 'une étape ouvre la fiche d’un nœud');
-  assert.ok(demo.etapes.some(x => x.etat.isoler && !x.etat.detailler) && demo.etapes.some(x => x.etat.isoler && x.etat.detailler), 'vue isolée, puis détaillée (niveau 2)');
+  assert.ok(demo.etapes.filter(x => x.etat.isoler && x.etat.detailler).length >= 2, 'zoom sur une famille, puis sur un type (niveau 2)');
+  for (const c of ['fiche-zoomer', 'decomposer', 'ariane']) assert.ok(demo.etapes.some(x => x.cible === c), `commande « ${c} » désignée`);
   assert.ok(demo.etapes.some(x => x.etat.comparer), 'comparaison d’années');
   assert.ok(demo.etapes.some(x => x.cible === 'partager'), '« Partager »');
   // seules les étapes de la démo peuvent ouvrir une fenêtre, et la fiche est celle d'une entité affichée

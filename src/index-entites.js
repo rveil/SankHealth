@@ -49,7 +49,7 @@ export function indexDesEntites(modele, donnees, annee) {
     const total = Y[perimetre];
     entrees.push({
       type, id, libelle, montant, part: total ? montant / total : null, perimetre, niveau,
-      etat: { year: annee, perimetre, entite: id, panneau: 'fiche', isoler: false, detailler: false, modes: false, ...etat },
+      etat: { year: annee, perimetre, entite: id, panneau: 'fiche', isoler: false, detailler: false, modes: false, selection: null, ...etat },
       termes: [libelle, ...(synonymes[id] || [])].map(normaliser),
       ...extra,
     });
@@ -79,11 +79,11 @@ export function indexDesEntites(modele, donnees, annee) {
   }
 
   // Offreurs : regroupements, offreurs détaillés, puis leurs membres (niveau 2),
-  // qui ouvrent la vue isolée et détaillée de leur offreur
+  // sélectionnés dans le zoom de leur offreur, décomposé
   const N = modele.NIVEAUX;
   const ajouterMembres = (parent, niveau) => {
     const d = N && N.membresAnnee(parent, annee);
-    if (d) for (const m of d.membres) ajouter('offreurs', m.id, m.libelle, m.valeur, 'csbm', { entite: parent, isoler: true, detailler: true, panneau: null }, niveau, { parent });
+    if (d) for (const m of d.membres) ajouter('offreurs', m.id, m.libelle, m.valeur, 'csbm', { entite: parent, isoler: true, detailler: true, selection: m.id }, niveau, { parent });
   };
   for (const r of modele.AGG_ACTEURS) {
     const n = agr.nodes[r.id];
@@ -104,15 +104,15 @@ export function indexDesEntites(modele, donnees, annee) {
     else if (ondam.nodes[a.id]) ajouter('offreurs', a.id, a.label + ' (ONDAM)', ondam.nodes[a.id].value, 'ondam', {});
   }
 
-  // Modes de rémunération (version 0.15.0) : sous leur offreur ; chacun ouvre
-  // la vue isolée de l'offreur, par mode, centrée sur lui
+  // Modes de rémunération (version 0.15.0) : sous leur offreur, qui s'ouvre
+  // zoomé par mode de rémunération ; chaque mode y est sélectionné
   const MO = modele.MODES;
   if (MO) for (const o of Object.keys(MO.GROUPES)) {
     const liste = MO.modesAnnee(o, annee);
     const n = det.nodes[o];
     if (!liste || !n) continue;
-    ajouter('modes', 'modes.' + o, n.label, n.value, 'csbm', { entite: o, isoler: true, modes: true, panneau: null });
-    for (const m of liste) if (m.valeur > 1e-9) ajouter('modes', m.id, m.libelle, m.valeur, 'csbm', { entite: m.id, isoler: true, modes: true }, 1, { offreur: o });
+    ajouter('modes', 'modes.' + o, n.label, n.value, 'csbm', { entite: o, isoler: true, modes: true });
+    for (const m of liste) if (m.valeur > 1e-9) ajouter('modes', m.id, m.libelle, m.valeur, 'csbm', { entite: o, isoler: true, modes: true, selection: m.id }, 1, { offreur: o });
   }
 
   // Professions : vue de l'offreur correspondant, ou du regroupement qui les réunit exactement
@@ -151,7 +151,7 @@ export function indexDesEntites(modele, donnees, annee) {
     const montant = valeurs && o.principal.every(k => k in valeurs) ? o.principal.reduce((s, k) => s + valeurs[k], 0) : null;
     entrees.push({
       type: 'organismes', sousType: o.type, id, libelle: o.libelle, montant, part: null, perimetre: 'csbm', niveau: 0,
-      etat: { year: annee, perimetre: 'csbm', entite: id, panneau: 'fiche', isoler: false, detailler: false },
+      etat: { year: annee, perimetre: 'csbm', entite: id, panneau: 'fiche', isoler: false, detailler: false, modes: false, selection: null },
       termes: [o.libelle, o.court, ...(synonymes[id] || [])].map(normaliser),
       champCourt: o.champ_court,
     });
