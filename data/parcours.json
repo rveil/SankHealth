@@ -30,7 +30,7 @@
         {
           "titre": "Filtrer",
           "etat": {"activeFin": "menages"},
-          "texte": "Un filtre ne garde qu'une partie des flux : ici, ce que les ménages paient directement, soit {menages}. Les filtres par financeur, par destination et par profession, le niveau de détail et la comparaison d'années sont dans « Affichage et filtres » ; chaque filtre actif se retire d'un clic sur son étiquette."
+          "texte": "Un filtre ne garde qu'une partie des flux : ici, ce que les ménages paient directement, soit {menages}. Les filtres par financeur, par destination et par profession sont dans « Filtres » ; le niveau de détail, les couleurs et la comparaison d'années dans « Affichage ». Chaque filtre actif se retire d'un clic sur son étiquette."
         },
         {
           "titre": "Changer de périmètre",

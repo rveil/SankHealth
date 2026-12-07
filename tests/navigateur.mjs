@@ -23,14 +23,14 @@ export async function demarrer(t) {
   };
 }
 
-// Le volet « Affichage et filtres » est replié à l'arrivée. Les tests qui
-// manipulent ses réglages le déplient à chaque chargement de page (script
+// Les volets « Affichage » et « Filtres » sont repliés à l'arrivée. Les tests qui
+// manipulent leurs réglages les déplient à chaque chargement de page (script
 // d'initialisation) ; l'état replié par défaut a ses propres tests
 // (option volet: 'replie').
 export const DEPLIER_VOLET = () => {
   const obs = new MutationObserver(() => {
-    const b = document.querySelector('.hf-replier[aria-expanded="false"]');
-    if (b) { obs.disconnect(); b.click(); }
+    const replies = document.querySelectorAll('.hf-replier[aria-expanded="false"]');
+    if (replies.length) { obs.disconnect(); replies.forEach(b => b.click()); }
   });
   obs.observe(document, { childList: true, subtree: true });
 };
@@ -57,10 +57,15 @@ export async function ouvrir(env, { volet = 'ouvert', ...options } = {}) {
   await page.route(url => !url.href.startsWith(env.origine + '/') && url.protocol !== 'data:' && url.protocol !== 'blob:', route => route.abort());
   await page.goto(env.adresse);
   await page.waitForSelector('[data-noeud]', { timeout: 30000 });
-  // le volet déplié par le script d'initialisation réduit la zone du diagramme
-  if (volet === 'ouvert') await page.locator('#hf-reglages:not([hidden])').waitFor();
+  // les volets dépliés par le script d'initialisation réduisent la zone du diagramme
+  if (volet === 'ouvert') await voletsDeplies(page);
   await dessinAJour(page);
   return { page, contexte, journal };
+}
+
+// Attend que les deux volets (« Affichage », « Filtres ») soient dépliés.
+export async function voletsDeplies(page) {
+  for (const id of ['hf-affichage', 'hf-filtres']) await page.locator(`#${id}:not([hidden])`).waitFor();
 }
 
 // Attend que le diagramme soit redessiné à la taille de sa zone. Après un

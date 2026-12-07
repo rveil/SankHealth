@@ -32,7 +32,7 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
   const horsOrigine = [], erreurs = [];
   try {
     const contexte = await navigateur.newContext({ viewport: { width: 1440, height: 900 } });
-    await contexte.addInitScript(DEPLIER_VOLET); // réglages du volet « Affichage et filtres » manipulés ci-dessous
+    await contexte.addInitScript(DEPLIER_VOLET); // réglages des volets « Affichage » et « Filtres » manipulés ci-dessous
     const page = await contexte.newPage();
     page.on('request', r => { if (!r.url().startsWith(origine + '/') && !r.url().startsWith('data:')) horsOrigine.push(r.url()); });
     page.on('pageerror', e => erreurs.push('pageerror : ' + e.message));

@@ -1,5 +1,5 @@
 // Application : en-tête, périmètres et indicateurs, barre d'outils, volet
-// « Affichage et filtres », bandeaux, diagramme, légende, fenêtres.
+// « Affichage » et « Filtres », bandeaux, diagramme, légende, fenêtres.
 //
 // Trois niveaux de commandes : toujours visibles (périmètre, année, Explorer,
 // Démo), volet replié (détail, couleurs, filtres, comparaison, style), menu
@@ -77,7 +77,7 @@ export class App extends Component {
       Wc: 1400, Hc: 720, marge: 24,
       ...this.etatDeLAdresse(),
       hoverNode: null,
-      reglagesOuverts: false, menuPartager: false, legendeOuverte: false, presentation: false, exportEnCours: false, lienCopie: null,
+      voletAffichage: false, voletFiltres: false, menuPartager: false, legendeOuverte: false, presentation: false, exportEnCours: false, lienCopie: null,
       z: 1, px: 0, py: 0, yOver: {},
     };
     this.importations = {};
@@ -518,9 +518,16 @@ export class App extends Component {
     if (filtres && filtres.famille) etiquettes.push({ cle: 'dest', lib: 'Destination : ' + (FILTRES_DESTINATION.find(f => f[0] === filtres.famille) || [])[1], retirer: { activeGroup: null } });
     if (filtres && filtres.profession) etiquettes.push({ cle: 'prof', lib: 'Profession : ' + filtres.profession.label, retirer: { profession: '' } });
     if (S.comparer != null) etiquettes.push({ cle: 'comp', lib: 'Comparé à ' + S.comparer, retirer: { comparer: null } });
-    // réglages du volet qui diffèrent de la vue par défaut
-    const nModifs = etiquettes.length + (S.colorMode !== 'neutre' ? 1 : 0) + (detailActif ? DETAILS.filter(([k]) => S.detail[k]).length : 0);
-    const classes = 'hf-root' + (S.reglagesOuverts ? ' reglages-ouverts' : '') + (S.presentation ? ' presentation' : '') + (S.parcours ? ' avec-parcours' : '');
+    // réglages de chaque volet qui diffèrent de la vue par défaut
+    const nFiltres = etiquettes.filter(e => e.cle !== 'comp').length;
+    const nAffichage = (S.comparer != null ? 1 : 0) + (S.colorMode !== 'neutre' ? 1 : 0) + (detailActif ? DETAILS.filter(([k]) => S.detail[k]).length : 0);
+    const pluriel = n => (n > 1 ? 's' : '');
+    // bouton d'un volet : libellé, nombre de réglages modifiés
+    const replier = (cle, id, libelle, n, compte) => html`<button type="button" class="hf-outil hf-replier" aria-expanded=${S[cle] ? 'true' : 'false'} aria-controls=${id}
+      onClick=${() => this.setState({ [cle]: !S[cle] })}>
+      <span aria-hidden="true">${S[cle] ? '▾' : '▸'}</span> ${libelle}${n ? html` <span class="hf-compte" aria-hidden="true">${n}</span><span class="hf-invisible"> (${compte})</span>` : null}
+    </button>`;
+    const classes = 'hf-root' + (S.presentation ? ' presentation' : '') + (S.parcours ? ' avec-parcours' : '');
 
     return html`<div class=${classes} data-style=${S.theme} ref=${this.refRacine}>
       <a class="hf-evitement" href="#hf-diagramme" onClick=${this.allerAuDiagramme}>Aller au diagramme</a>
@@ -560,10 +567,8 @@ export class App extends Component {
       <main class="hf-principal">
         <div class="hf-outils">
           <span class="hf-titre-presentation">${perim.libelle} ${S.year} · Les flux financiers de la santé en France</span>
-          <button type="button" class="hf-outil hf-replier" aria-expanded=${S.reglagesOuverts ? 'true' : 'false'} aria-controls="hf-reglages"
-            onClick=${() => this.setState({ reglagesOuverts: !S.reglagesOuverts })}>
-            <span aria-hidden="true">${S.reglagesOuverts ? '▾' : '▸'}</span> Affichage et filtres${nModifs ? html` <span class="hf-compte" aria-hidden="true">${nModifs}</span><span class="hf-invisible"> (${nModifs} réglage${nModifs > 1 ? 's' : ''} modifié${nModifs > 1 ? 's' : ''})</span>` : null}
-          </button>
+          ${replier('voletAffichage', 'hf-affichage', 'Affichage', nAffichage, `${nAffichage} réglage${pluriel(nAffichage)} modifié${pluriel(nAffichage)}`)}
+          ${replier('voletFiltres', 'hf-filtres', 'Filtres', nFiltres, `${nFiltres} filtre${pluriel(nFiltres)} actif${pluriel(nFiltres)}`)}
           ${etiquettes.map(e => html`<button type="button" class="hf-etiquette" key=${e.cle} title="Retirer" onClick=${() => this.setState({ ...e.retirer, hoverNode: null })}>
             <span class="hf-invisible">Retirer : </span>${e.lib} <span aria-hidden="true">×</span>
           </button>`)}
@@ -592,7 +597,7 @@ export class App extends Component {
           </div>
         </div>
 
-        <section class="hf-reglages" id="hf-reglages" aria-label="Affichage et filtres" hidden=${!S.reglagesOuverts}>
+        <section class="hf-reglages" id="hf-affichage" aria-label="Affichage" hidden=${!S.voletAffichage}>
           <div class="hf-barre">
             <${Groupe} id="hf-g-details" titre="Détails">${details}<//>
             <${Groupe} id="hf-g-couleurs" titre="Couleurs" classe="retour">${couleurs}<//>
@@ -605,6 +610,8 @@ export class App extends Component {
             </div>
             <${Groupe} id="hf-g-style" titre="Style">${habillages}<//>
           </div>
+        </section>
+        <section class="hf-reglages" id="hf-filtres" aria-label="Filtres" hidden=${!S.voletFiltres}>
           <div class="hf-barre filtres">
             <${Groupe} id="hf-g-financeur" titre="Financeur" classe="retour">${financeurs}<//>
             <${Groupe} id="hf-g-destination" titre="Destination" classe="retour">${destinations}<//>

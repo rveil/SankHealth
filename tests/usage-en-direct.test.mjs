@@ -5,7 +5,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { SAUT, playwright, demarrer, ouvrir, debordement, gesteTactile, chevauchementsLibelles, partager, dessinAJour } from './navigateur.mjs';
+import { SAUT, playwright, demarrer, ouvrir, debordement, gesteTactile, chevauchementsLibelles, partager, dessinAJour, voletsDeplies } from './navigateur.mjs';
 import { lireCsv, ENTETES } from '../src/export-csv.js';
 
 const nombre = s => Number(s.replace(',', '.'));
@@ -32,8 +32,8 @@ test('téléphone et tablette', { skip: SAUT, timeout: 240000 }, async t => {
         assert.equal(await debordement(page), 0, 'aucun débordement horizontal');
         const telephone = largeur < 768;
 
-        // périmètre : toujours visible ; volet « Affichage et filtres » : replié à l'arrivée, dépliable
-        const replier = page.getByRole('button', { name: /Affichage et filtres/ });
+        // périmètre : toujours visible ; volets « Affichage » et « Filtres » : repliés à l'arrivée, dépliables
+        const replier = page.getByRole('button', { name: /^Affichage/ });
         const ondam = page.getByRole('button', { name: 'ONDAM', exact: true });
         const amont = page.getByRole('button', { name: 'Amont', exact: true });
         assert.ok(await replier.isVisible());
@@ -43,6 +43,10 @@ test('téléphone et tablette', { skip: SAUT, timeout: 240000 }, async t => {
         await replier.tap();
         assert.equal(await replier.getAttribute('aria-expanded'), 'true');
         assert.ok(await amont.isVisible(), 'réglages dépliés');
+        const filtrer = page.getByRole('button', { name: /^Filtres/ });
+        assert.equal(await filtrer.getAttribute('aria-expanded'), 'false');
+        await filtrer.tap();
+        assert.ok(await page.getByRole('button', { name: 'Ménages', exact: true }).isVisible(), 'filtres dépliés');
         await ondam.tap();
         assert.match(await page.locator('.hf-bandeau').textContent(), /ONDAM/);
         assert.equal(await debordement(page), 0, 'aucun débordement, réglages ouverts, vue ONDAM');
@@ -410,8 +414,9 @@ test('page d’arrivée : un seul écran, volet replié, étiquettes, menu, lég
       for (const nom of ['CSBM', 'ONDAM', 'DCSi', String(DEF), 'Explorer', 'Démo', 'Tableau des flux', 'Partager']) assert.ok(await visible(nom), nom);
       for (const nom of ['Amont', 'Financeurs', 'Ménages', 'Salaires', 'Éditorial', 'Copier le lien']) assert.ok(!(await visible(nom)), nom + ' replié');
       assert.ok(!(await page.getByLabel('Profession', { exact: true }).isVisible()));
-      const replier = page.getByRole('button', { name: /Affichage et filtres/ });
+      const replier = page.getByRole('button', { name: /^Affichage/ }), filtrer = page.getByRole('button', { name: /^Filtres/ });
       assert.equal(await replier.getAttribute('aria-expanded'), 'false');
+      assert.equal(await filtrer.getAttribute('aria-expanded'), 'false');
       // le périmètre se choisit sur sa case : toute la case est cliquable
       const case_ = page.locator('.hf-indicateur.choix', { hasText: 'ONDAM' });
       const r = await case_.boundingBox();
@@ -423,8 +428,17 @@ test('page d’arrivée : un seul écran, volet replié, étiquettes, menu, lég
       await replier.click();
       assert.equal(await replier.getAttribute('aria-expanded'), 'true');
       assert.ok(await visible('Amont'));
+      // deux volets distincts : « Affichage » déplié ne montre pas les filtres
+      assert.ok(!(await visible('Ménages')), 'filtres repliés, affichage déplié');
+      await filtrer.click();
+      assert.equal(await filtrer.getAttribute('aria-expanded'), 'true');
+      assert.ok(await visible('Ménages'));
+      assert.ok(await page.getByLabel('Profession', { exact: true }).isVisible());
       await replier.click();
-      assert.ok(!(await visible('Amont')));
+      assert.ok(!(await visible('Amont')), 'affichage replié');
+      assert.ok(await visible('Ménages'), 'filtres encore dépliés');
+      await filtrer.click();
+      assert.ok(!(await visible('Ménages')));
     });
 
     await t.test('étiquettes des filtres actifs, volet replié : affichées, retirées d’un clic', async () => {
@@ -432,7 +446,8 @@ test('page d’arrivée : un seul écran, volet replié, étiquettes, menu, lég
       await page.waitForSelector('[data-noeud]');
       const etiquettes = page.locator('.hf-etiquette');
       assert.deepEqual((await etiquettes.allTextContents()).map(x => x.replace(/\s+/g, ' ').trim()), ['Retirer : Financeur : Ménages ×', 'Retirer : Destination : Salaires ×', 'Retirer : Comparé à 2021 ×']);
-      assert.match(await page.getByRole('button', { name: /Affichage et filtres/ }).textContent(), /4 réglages modifiés/);
+      assert.match(await page.getByRole('button', { name: /^Filtres/ }).textContent(), /2 filtres actifs/);
+      assert.match(await page.getByRole('button', { name: /^Affichage/ }).textContent(), /2 réglages modifiés/);
       await page.getByRole('button', { name: 'Retirer : Financeur : Ménages' }).click();
       assert.equal(parametres().get('financeur'), null);
       assert.equal(parametres().get('destination'), 'salaires');
@@ -441,7 +456,8 @@ test('page d’arrivée : un seul écran, volet replié, étiquettes, menu, lég
       await page.getByRole('button', { name: 'Retirer : Destination : Salaires' }).click();
       assert.equal(await etiquettes.count(), 0);
       assert.equal(await page.locator('.hf-filtre').count(), 0, 'plus de vue filtrée');
-      assert.match(await page.getByRole('button', { name: /Affichage et filtres/ }).textContent(), /1 réglage modifié/);
+      assert.doesNotMatch(await page.getByRole('button', { name: /^Filtres/ }).textContent(), /actif/);
+      assert.match(await page.getByRole('button', { name: /^Affichage/ }).textContent(), /1 réglage modifié/);
       await page.getByRole('button', { name: /Réinitialiser/ }).click();
       assert.equal(page.url(), env.adresse);
     });
@@ -496,7 +512,7 @@ test('page d’arrivée : un seul écran, volet replié, étiquettes, menu, lég
         const { page: p, contexte } = await ouvrir(env, { viewport: { width: w, height: h } });
         await p.goto(env.adresse + '?financeur=menages');
         await p.waitForSelector('[data-noeud]');
-        await p.locator('#hf-reglages:not([hidden])').waitFor();
+        await voletsDeplies(p);
         await dessinAJour(p);
         assert.ok(await p.evaluate(() => document.querySelector('.hf-diagramme svg').viewBox.baseVal.width > document.querySelector('.hf-diagramme').getBoundingClientRect().width + 1), 'dessin réduit');
         const m = await p.evaluate(() => {

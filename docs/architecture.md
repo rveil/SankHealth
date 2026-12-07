@@ -217,7 +217,7 @@ Ainsi, ce qui entre dans un nœud en sort. La fiche d'un offreur concerné et ce
 | `donnees.js` | `chargerDonnees(lire)` lit les dix fichiers ; dans le navigateur par HTTP (`lireParHttp`), dans les tests sur le disque. |
 | `modele.js` | `creerModele(donnees)` renvoie les nomenclatures et `buildGraph(année, options)`, `importations(année)`, `importationsFourchette(année)`, `ecartsProfils(année)` ; `detaillerProfil` et `resoudreProfil` résolvent un profil d'emploi. |
 | `mise-en-page.js` | `computeGraph(graphe, dimensions, déplacements, familles)` : positions, épaisseurs, tracés. |
-| `interface/app.js` | Composant principal : état, page d'arrivée (périmètre, année, « Explorer », « Démo »), volet « Affichage et filtres », étiquettes des filtres actifs, menu « Partager », interactions (molette, glisser, Échap). |
+| `interface/app.js` | Composant principal : état, page d'arrivée (périmètre, année, « Explorer », « Démo »), volets « Affichage » et « Filtres », étiquettes des filtres actifs, menu « Partager », interactions (molette, glisser, Échap). |
 | `interface/diagramme.js` | Rendu SVG du diagramme. |
 | `interface/fiche.js`, `limites.js`, `tableau.js` | Fenêtres de la fiche, du panneau « Limites » et du tableau des flux (alternative textuelle du diagramme). |
 | `interface/fenetre.js` | Fenêtre modale commune : focus piégé, rendu au déclencheur à la fermeture, plein écran sur téléphone. |

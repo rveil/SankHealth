@@ -140,7 +140,9 @@ test('accessibilité : axe-core (WCAG 2.1 AA) et contrastes du diagramme', { ski
     await t.test('téléphone : volet replié (page d’arrivée), puis déplié', async () => {
       const { page: p } = await ouvrir(env, { volet: 'replie', viewport: { width: 375, height: 667 }, hasTouch: true, isMobile: true, reducedMotion: 'reduce' });
       assert.deepEqual(await axe(p), []);
-      await p.getByRole('button', { name: /Affichage et filtres/ }).tap();
+      await p.getByRole('button', { name: /^Affichage/ }).tap();
+      assert.deepEqual(await axe(p), []);
+      await p.getByRole('button', { name: /^Filtres/ }).tap();
       assert.deepEqual(await axe(p), []);
     });
 
