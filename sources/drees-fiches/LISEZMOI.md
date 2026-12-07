@@ -145,3 +145,17 @@ Point relevé : le texte de la page 1 donne à la fois 3 826 et 3 842 millions d
 - empreinte SHA-256 de l'extrait : `b80a24ca36fb559cba77c890985a15abd41d9d188f7ad285b5e3f9c5685a5aba`.
 
 Les pages 92, 99, 120 et 123 figurent aussi dans `cns-2026-ouvrage-remunerations-extrait.txt` ; elles sont reprises ici pour que l'extrait se suffise à lui-même.
+
+### `cns-2025-fiche04-contrats-extrait.txt`
+
+- publication : Les dépenses de santé en 2024 (comptes de la santé, édition 2025), fiche 4 « Les soins des médecins généralistes », version de décembre 2025 (différente de celle de septembre 2025 relevée dans `cns-2025-fiche04-extrait.txt`) ;
+- adresse : https://drees.solidarites-sante.gouv.fr/sites/default/files/2025-12/CNS%20-%20Fiche%2004%20-%20Les%20soins%20des%20m%C3%A9decins%20g%C3%A9n%C3%A9ralistes.pdf ; PDF obtenu le 7 décembre 2026 par l'outil de lecture de pages web (même raison que ci-dessus), empreinte SHA-256 `7b0a205c20f892ca911b0f58982033466c40f5880fadcb5f1bfea9608305d70b` ;
+- pages extraites : 1 et 3 (tableau 2 : contrats et assimilés des généralistes en cabinet libéral, 2021 à 2024, dont la ligne « CPTS ») ;
+- empreinte SHA-256 de l'extrait : `60da79cd6cd5aa9b2f482e957c5d1281e4f0b057fdf0f88dc7ca96147946473f`.
+
+### `cns-2023-annexe2-extrait.txt`
+
+- publication : Les dépenses de santé en 2022 (comptes de la santé, édition 2023), annexe 2 « La méthodologie des comptes de la santé » ;
+- adresse : https://drees.solidarites-sante.gouv.fr/sites/default/files/2023-11/Annexe%202%20-%20La%20m%C3%A9thodologie%20des%20comptes%20de%20la%20sant%C3%A9.pdf ; PDF obtenu le 7 décembre 2026 par l'outil de lecture de pages web, empreinte SHA-256 `ee91a2507668a7e9056b45f8950103841dcff66b803c3c3f4176c02b0af0027f` ;
+- page extraite : 1 (sources des soins ambulatoires : données comptables de l'Assurance maladie, transferts au profit des professionnels de santé) ;
+- empreinte SHA-256 de l'extrait : `13dac907d698633f6de6ed5992475627a5fadaf9705033ceccc70a565a9a1f24`.

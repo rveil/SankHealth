@@ -34,3 +34,16 @@ Lu sur les images, ligne « TOTAL » (M€, 2025) : MCO et HAD, objectifs de san
 ## Conditions de réutilisation
 
 Aucune licence ni mention de réutilisation n'a été relevée sur le document ; la page des mentions légales du site de l'Assemblée nationale n'a pas été trouvée aux adresses essayées. Règle de l'auteur : un document public sans licence explicite est repris avec citation de la source. Les annexes au PLFSS sont des documents administratifs publiés par le Gouvernement ; leur réutilisation relève a priori du code des relations entre le public et l'administration (articles L321-1 et suivants), à faire confirmer par un juriste.
+
+## Recherche sur l'exercice coordonné (décembre 2026)
+
+Extraits relevés pour `docs/recherche/exercice-coordonne.md` ; aucun outil ni test ne les lit. Texte des pages par `pdftotext -layout`, sans modification, précédé du repère `===== Page N du PDF =====`. Documents téléchargés le 7 décembre 2026 sur assemblee-nationale.fr.
+
+| Document | Adresse | PDF : SHA-256 | Pages extraites (PDF) | Extrait : SHA-256 |
+|---|---|---|---|---|
+| PLACSS 2025, annexe 1, REPSS « Maladie » (mai 2026) | https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1113002/file/PLACSS%202025%20Annexe%201%20-%20REPSS%20Maladie%202026.pdf | `2aa57d68a17993847c1cb36f2b2e84cc7e68585be1ed0c3f3577582edeccbbb7` | 1, 11, 28, 29, 63, 166, 167 | `placss-2025-annexe1-repss-maladie-extrait.txt` : `e842a1a193034eb1f8981d72e5ff8e0e1b59c6cab2f153259b983ff0194fca0f` |
+| PLACSS 2024, annexe 1, REPSS « Maladie » (mai 2025) | https://www.assemblee-nationale.fr/dyn/contenu/visualisation/922279/file/x.pdf | `c4a04dfd5feb528b985783e7a464b42b829a6cd5dce55369369094970643c8a3` | 1, 168 | `placss-2024-annexe1-repss-maladie-extrait.txt` : `c1951393ab66b5b2f5995cb8460d8cb9d398568c14b7e550baa293c25824f01e` |
+| PLACSS 2025, annexe 3 « ONDAM et dépenses de santé » (mai 2026) | https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1112982/file/x.pdf | `4e8bc4462b5253ddd45762d1d17637ef8b60c2b66b93a1b53ad2e2674f5c209f` | 1, 5, 6, 11, 12, 13, 15 | `placss-2025-annexe3-ondam-extrait.txt` : `1133c199d285e093cf1e0264d70e9e25cffb517d8c67a9bbe5d0719b11f2f09b` |
+| PLFSS 2026, annexe 5 « ONDAM et dépenses de santé » (octobre 2025) | https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1088682/file/PLFSS2026-Annexe5-2025-10-14_avec%20couverture-2.pdf | `000a060af2a725d079527094153e09a1f900c39a0abfc4c7b7675d73decabe1e` | 1, 16, 33 | `plfss-2026-annexe5-extrait.txt` : `d9ee274f64a8855258c44d9d3420c80c6554f5820b9b396dfb4c531251bbcfda` |
+
+Les adresses en `/file/x.pdf` sont la forme générique servie par l'Assemblée nationale pour le même fichier.

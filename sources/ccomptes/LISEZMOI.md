@@ -17,3 +17,17 @@ Page 9 du PDF (synthèse ; texte `pdftotext -layout`, sans modification) du rapp
 - extrait : SHA-256 `f8df3354461f12ed1e6d44b3cc7a473c5ffc1c99c3b90de71c882d3b359401f2` (contrôlé par `tests/remunerations.test.mjs`).
 
 Phrase reprise : « En 2016, ces financements MERRI s'élèvent à 3,5 Md€, dont la très grande majorité (73 %) est versée aux CHU. » Citée pour mémoire dans la méthode du mode MIGAC des hôpitaux publics. La répartition appliquée est celle, plus récente, de la dotation socle en 2023 (Académie nationale de médecine, 2024 : `sources/academie-medecine/`).
+
+## Recherche sur l'exercice coordonné (décembre 2026)
+
+Extraits relevés pour `docs/recherche/exercice-coordonne.md` (MSP, CPTS, centres de santé) ; aucun outil ni test ne les lit. Texte des pages obtenu par `pdftotext -layout`, sans modification, précédé du repère `===== Page N du PDF =====` (numéro de page du fichier PDF). Documents téléchargés le 7 décembre 2026 sur ccomptes.fr par requête HTTPS directe.
+
+| Document | Adresse | PDF : SHA-256 | Pages extraites (PDF) | Extrait : SHA-256 |
+|---|---|---|---|---|
+| Cour des comptes, « Le dispositif du médecin traitant », communication à la commission des affaires sociales de l'Assemblée nationale, septembre 2026 | https://www.ccomptes.fr/sites/default/files/2026-09/20260930-Dispositif-du-medecin-traitant.pdf | `bce314728987a8c7625f846d448c6b3fc0439d64fb95dbcc9d13886b8393cd36` | 1, 19, 42, 43, 53, 56, 84, 88, 90 à 93 | `medecin-traitant-2026-extrait.txt` : `9ac4b9e97c38b29f15f648dfeb9b6f1a7809719b5bed90c715496995750562ed` |
+| Cour des comptes, rapport public thématique « L'organisation territoriale des soins de premier recours », mai 2024 (avec la réponse de la Cnam) | https://www.ccomptes.fr/sites/default/files/2024-06/20240513-Organisation_territoriale-soins-premier-recours.pdf | `2044128490c216fdf6b002a070d154f104c6e166b4b05bdbc9f9785813d78555` | 1, 53, 54, 56, 60, 71, 72, 166 à 170, 173, 174 | `premier-recours-2024-extrait.txt` : `e0fe95fd9fcb01fff82f98802391b3d5baf4a4794cbcfdd2202c15a4d6635a30` |
+| Cour des comptes, « Sécurité sociale 2022 » (RALFSS), octobre 2022 | https://www.ccomptes.fr/sites/default/files/2023-10/20221004-rapport-securite-sociale-2022.pdf | `c50619c68bbc728b51b8d19157bb1bd0e5f34d2ceebad5e259bb7dde8444a284` | 1, 147 | `ralfss-2022-extrait.txt` : `f25710c37daf8b73c6287f52bc520595abe433e70979c50ab1e4c980a7db5b16` |
+| Cour des comptes, RALFSS 2023, mai 2023 | https://www.ccomptes.fr/sites/default/files/2023-10/20230524-RALFSS-2023_0.pdf | `94e6bbfc5e2ae99befd433e38c2bd11137eef6312629aa4bc578f351c5c86cfa` | 1, 149, 180 | `ralfss-2023-extrait.txt` : `112a04b7eee5b59d600c40563abc7b4d6bec2f26e730708fe9df7f640196e7a3` |
+| Cour des comptes, « La sécurité sociale 2026 » (RALFSS), mai 2026 | https://www.ccomptes.fr/sites/default/files/2026-09/20260527-RALFSS-2026.pdf | `830dff64264a9459acbc68c5a2f1df6c4f850d7f40f79bf2e3287c2b3881bf96` | 1, 202, 212 | `ralfss-2026-extrait.txt` : `762a4356ea8b14c1e37504249c0094e98be1192bf3379cb16a83b29444d4ed5d` |
+
+Consultés sans rien y trouver sur les montants de l'exercice coordonné : RALFSS 2024 (https://www.ccomptes.fr/sites/default/files/2024-06/20240529-RALFSS-2024.pdf) et RALFSS 2025 (https://www.ccomptes.fr/sites/default/files/2025-05/20250526-RALFSS-2025_0.pdf).
