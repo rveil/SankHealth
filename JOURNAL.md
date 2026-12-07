@@ -11,6 +11,7 @@ Dotation socle des MERRI répartie entre CHU, centres hospitaliers et ESPIC, à 
 - **Hypothèses à valider** : parts de 2023 appliquées à toutes les années ; GCS et GHT rattachés aux centres hospitaliers (une partie relève vraisemblablement des CHU) ; seule la dotation socle est répartie (part variable, enseignement hors socle et autres MIG restent dans la structure commune) ; rattachement de la colonne « CH » malgré une note du tableau qui la définit comme « centre hospitalier spécialisé ».
 - **Sources** : extrait des pages 2 et 3 du complément de rapport de l'Académie (`sources/academie-medecine/`), extrait de la feuille « Détail des MIG » (`sources/plfss/`), source `anm_2024_merri` au registre. Hôte de l'Académie nationale de médecine ajouté au réseau de l'environnement de travail, avec l'accord de l'auteur. La part de 73 % des MERRI versée aux CHU en 2016 (Cour des comptes) reste citée pour mémoire.
 - **Tests** : transcription des parts et du total de 2023, de la dotation socle de 2024, rattachement exhaustif des catégories, part hors dotation socle commune aux trois offreurs, conservation de la dotation socle, MIGAC plus lourdes pour les CHU.
+- **Arbitrages de l'auteur** (après publication) : hypothèses validées telles quelles (parts de 2023 appliquées de 2021 à 2025, GCS et GHT rattachés aux centres hospitaliers, seule la dotation socle répartie, colonne « CH » lue comme les centres hospitaliers, service de santé des armées exclu).
 
 ## 0.19.0 — 7 décembre 2026
 
@@ -23,6 +24,7 @@ Suites des modes de rémunération, à la demande de l'auteur (préconisations d
 - **Lacune maintenue** : la note de l'ATIH sur les comptes financiers 2024 n'est pas en ligne.
 - **Sources** : pages 87, 123, 126, 154, 155, 158, 159, 161, 164, 218 et 227 ajoutées à l'extrait de l'ouvrage des comptes de la santé (PDF identique, même empreinte) ; extrait et pages de l'annexe 6 du PLFSS 2027 ; extrait du rapport de la Cour des comptes ; deux sources au registre (`plfss_2027_annexe6`, `ccomptes_2017_chu`).
 - **Tests** : empreintes des nouveaux extraits et images, transcription du déficit et des phrases de méthode, cohérence de l'explication de l'écart, citation des MERRI et de l'annexe 2027 dans les méthodes, pages citées par les lacunes présentes dans l'extrait.
+- **Arbitrages de l'auteur** (après publication) : explication de l'écart de champ validée telle quelle (déficit des hôpitaux publics rapporté à l'écart, reste non expliqué affiché, non réparti) ; annexe 6 du PLFSS 2027 non reprise ; lacunes des autres auxiliaires médicaux et des biens médicaux maintenues.
 
 ## 0.18.0 — 7 décembre 2026
 
