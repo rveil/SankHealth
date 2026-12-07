@@ -2,6 +2,17 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.13.0 — 7 décembre 2026
+
+CHU et CHR : deux CHU de plus, et les lacunes des grands CHU documentées, à la suite de la demande de l'auteur de collecter les plus gros CHU manquants.
+
+- **CHU de Bordeaux** (2021 à 2025) : total des produits toutes activités confondues de ses comptes financiers 2022, 2023 et 2025 (ligne « 5- TOTAL DES PRODUITS ( I+III+V ) » de l'état CR) ; chaque exercice de 2021 à 2024 figure dans deux comptes, avec le même montant au centime ; la page de 2023, numérisée, est lue sur son image, conservée. Part dans les recettes des hôpitaux publics : 1,47 % en 2024.
+- **CHU de Montpellier** (2021 à 2024) : son compte financier n'est plus en ligne après 2019 ; total des recettes d'exploitation imprimé par sa plaquette « chiffres clés » (1 074 à 1 267,5 M€), égal à la somme de ses trois titres, présentation du compte de résultat principal (budgets annexes vraisemblablement exclus : part un peu minorée, signalée). Part : 1,18 % en 2024.
+- Avec l'AP-HP et sept CHU isolés, « Autres CHU et CHR » représente 51 % de l'offreur en 2024, contre 58 % en version 0.12.0.
+- **Lacunes** : Toulouse, Strasbourg, Nantes, Rennes, Nancy, Rouen, Grenoble et Tours ne publient ni compte ni rapport financier sur leur site (Rennes : site non joignable, constat par recherche web). Les plaquettes de Strasbourg (2021 et 2022) et de Nancy (2025) ne sont pas reprises (trop peu d'années, choix de l'auteur). Les 16 autres CHR ne sont pas recherchés.
+- **Réutilisation** (choix de l'auteur) : les mentions légales de Bordeaux réservent les droits de reproduction, y compris des documents téléchargeables ; celles de Montpellier n'autorisent qu'une réutilisation non commerciale, avec l'origine et la date. Les montants sont repris avec citation de la source ; les clauses sont recopiées dans `sources/chu/LISEZMOI.md`, et leur articulation avec le régime de réutilisation des informations publiques (CRPA, art. L321-1 et suivants) reste à faire valider par un juriste.
+- **Code et tests** : une plaquette peut porter son total imprimé (`total`), contrôlé contre la somme de ses titres ; libellés des mesures des plaquettes génériques ; synonymes de recherche des deux CHU.
+
 ## 0.12.0 — 7 décembre 2026
 
 Niveau fin de l'offre de soins : CHU isolés et quatrième groupe de cliniques, à la suite des arbitrages de l'auteur sur la version 0.11.0 (rupture de série des MEP en 2024 acceptée, chiffre d'affaires des cliniques de la DREES comme dénominateur, exercice de Ramsay Santé non recalé).
