@@ -827,6 +827,15 @@
       "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2026-09/Les%20d%C3%A9penses%20de%20sant%C3%A9%20en%202025_1.pdf",
       "date_consultation": "2026-12-07",
       "note": "Décomposition de chaque offreur par mode de rémunération : fiches 9, 11 à 16 et 18 à 21 (tableaux cités par chaque valeur, numéros de page du PDF de l’ouvrage). Extrait des pages dans sources/drees-fiches/cns-2026-ouvrage-remunerations-extrait.txt (voir LISEZMOI). Licence Ouverte 2.0 (Etalab)."
+    },
+    "plfss_2026_annexe6": {
+      "libelle": "PLFSS 2026, annexe 6 — Situation financière des établissements de santé et des établissements médico-sociaux",
+      "organisme": "Gouvernement (direction de la sécurité sociale, direction générale de l’offre de soins)",
+      "titre": "Projet de loi de financement de la sécurité sociale pour 2026, annexe 6 : situation financière des établissements de santé et des établissements médico-sociaux financés par les régimes obligatoires de base de la sécurité sociale",
+      "edition": "PLFSS 2026, octobre 2025 (PDF du 13 octobre 2025, 95 pages) ; financements 2024 par compartiment et par région",
+      "url": "https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1088685/file/PLFSS2026-Annexe6-2025-10-13_avec%20couverture.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "Tableaux « Activités de médecine, chirurgie, obstétrique et hospitalisation à domicile — Financements 2024 », « Activités de soins médicaux et de réadaptation — Financements 2024 » et « Activité de psychiatrie — Financement 2024 », ligne « Total » (p. 20 à 22 du PDF), tous secteurs confondus. Extrait dans sources/plfss/ (voir LISEZMOI). Document public sans licence relevée, repris avec citation de la source."
     }
   }
 }

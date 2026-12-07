@@ -1,4 +1,79 @@
-===== Page 77 du PDF =====
+===== Page 70 du PDF =====
+  08      Les soins hospitaliers publics
+
+
+  08 Les soins hospitaliers publics
+                    Fiche 08 •
+
+
+
+
+En 2025, la consommation de soins hospitaliers publics s’élève à 96,2 milliards
+d’euros, soit 27 % de la dépense courante de santé au sens internationale (DCSi).
+Ces dépenses de soins hospitaliers augmentent de 2,9 %, après +2,7 % en 2024.
+L’activité en volume augmente en 2025 quasiment au même rythme qu’en 2024
+(+2,4 % après +2,3 %), et la dynamique des prix est de nouveau modérée (effet prix
+à +0,4 %, comme en 2024). Les soins hospitaliers publics sont financés à 95 % par
+la Sécurité sociale en 2025.
+
+Les dépenses de soins hospitaliers publics
+accélèrent très légèrement                                    En comptabilité nationale, la production de soins
+                                                              hospitaliers publics est évaluée au coût des diffé-
+Les hôpitaux du secteur public sont composés des              rents facteurs de production (annexe 2) : rémunéra-
+hôpitaux publics, des établissements privés à but             tions des salariés, consommations intermédiaires,
+non lucratif appliquant l’échelle de tarification du          impôt sur la production nette des subventions et
+secteur public (anciennement sous dotation globale,           consommations de capital fixe. Elle est en outre di-
+essentiellement des établissements de santé privés            minuée des ventes résiduelles réalisées par les hô-
+d'intérêt collectif), et des hôpitaux d’instruction des       pitaux, telles que les produits des prestations déli-
+armées.                                                       vrées aux usagers et accompagnant (chambres,
+                                                              repas, etc.).
+Le périmètre des soins hospitaliers dans les
+comptes de la santé correspond aux services de                En 2025, les dépenses de consommation de soins
+soins curatifs ou réhabilitant. Il exclut les activités       hospitaliers publics s’élèvent à 96,2 milliards d’eu-
+des établissements d’hébergement pour personnes               ros (+2,9 %), après 93,5 milliards d’euros en 2024
+âgées dépendantes, ainsi que celles des unités de             (+ 2,7 %) [tableau 1]. Les soins en établissements
+soins de longue durée, comptabilisées toutes les              publics, évalués à 86,1 milliards d’euros en 2025, re-
+deux en soins de longue durée (fiche 26). Il exclut           présentent la grande majorité de ces dépenses. Les
+également les activités des hôpitaux ne relevant              soins en établissements privés à but non lucratif ap-
+pas de services de soins : activités de recherche             pliquant l’échelle de tarification du secteur public at-
+et développement réalisées en centre hospitalier              teignent 13,4 milliards d’euros, tandis que ceux ef-
+universitaire ou en centre de lutte contre le cancer,         fectués au sein des hôpitaux militaires s’établissent
+activités de formation des instituts de formation en          à 0,4 milliard d’euros.
+soins infirmiers, etc.
+
+
+Tableau 1 Consommation de soins hospitaliers publics
+                                              2021            2022            2023            2024            2025
+ Ensemble
+                                             81 733          85 539          90 994          93 490          96 197
+ (en millions d’euros)
+ Soins en établissements publics             72 548          76 599          81 207          83 613          86 099
+ Soins en établissements privés à but
+                                             10 286          10 906          12 526          12 831          13 365
+ non lucratif
+ Soins en hôpital d’instruction
+                                              568              315             341             381             406
+ des armées
+ Remises conventionnelles
+                                             -1 668          -2 280          -3 081          -3 335          -3 673
+ ou dérogatoires
+ Évolution (en %)                             +8,2            +4,7            +6,4            +2,7            +2,9
+
+     dont volume (en %)                       +2,3            -1,3            +1,6            +2,3            +2,4
+
+     dont prix (en %)                         +5,8            +6,1            +4,7            +0,4            +0,4
+
+Note > Les données 2025 sont estimées à partir des données comptables non définitives, extraites au mois de mars 2026,
+et sont à ce titre susceptibles de révisions.
+Lecture > En 2025, la consommation de soins hospitaliers publics s’élève à 96,2 milliards d’euros et augmente de 2,9 % en
+valeur. Cette évolution se décompose en une hausse du volume de soins de 2,4 % et une hausse des prix de 0,4 %.
+Sources > Drees, comptes de la santé ; ATIH et SAE pour les indices de volume.
+
+
+
+
+68                      Les dépenses de santé en 2025 > Édition 2026 > Drees
+===== Page 77 du PDF =====
                                                                                          Les soins hospitaliers privés         09
 
 
