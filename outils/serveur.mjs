@@ -14,7 +14,7 @@ export const PREFIXE = '/SankHealth/';
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml',
-  '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.webm': 'video/webm', '.mp4': 'video/mp4', '.vtt': 'text/vtt; charset=utf-8', '.md': 'text/markdown; charset=utf-8', '.txt': 'text/plain; charset=utf-8',
+  '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.md': 'text/markdown; charset=utf-8', '.txt': 'text/plain; charset=utf-8',
 };
 
 export function creerServeur(racine = RACINE) {
@@ -34,17 +34,7 @@ export function creerServeur(racine = RACINE) {
     }
     fs.readFile(fichier, (err, contenu) => {
       if (err) { res.writeHead(404); return res.end('Introuvable'); }
-      const type = TYPES[path.extname(fichier)] || 'application/octet-stream';
-      // lecture par morceaux (vidéo : avance dans la lecture), comme GitHub Pages
-      const plage = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
-      if (plage && (plage[1] || plage[2])) {
-        const debut = plage[1] ? +plage[1] : Math.max(0, contenu.length - +plage[2]);
-        const fin = plage[1] && plage[2] ? Math.min(+plage[2], contenu.length - 1) : contenu.length - 1;
-        if (debut > fin || debut >= contenu.length) { res.writeHead(416, { 'Content-Range': `bytes */${contenu.length}` }); return res.end(); }
-        res.writeHead(206, { 'Content-Type': type, 'Cache-Control': 'no-cache', 'Accept-Ranges': 'bytes', 'Content-Range': `bytes ${debut}-${fin}/${contenu.length}`, 'Content-Length': fin - debut + 1 });
-        return res.end(contenu.subarray(debut, fin + 1));
-      }
-      res.writeHead(200, { 'Content-Type': type, 'Cache-Control': 'no-cache', 'Accept-Ranges': 'bytes' });
+      res.writeHead(200, { 'Content-Type': TYPES[path.extname(fichier)] || 'application/octet-stream', 'Cache-Control': 'no-cache' });
       res.end(contenu);
     });
   });

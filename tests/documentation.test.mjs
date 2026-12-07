@@ -202,7 +202,7 @@ test('guide : la démo et les questions de data/parcours.json sont décrites, av
   const g = lireTexte('guide.html');
   const section = (g.match(/<section class="fonctionnalite" id="demo".*?<\/section>/s) || [''])[0];
   const h = sansBalises(section).replace(/\s+/g, ' ');
-  for (const terme of ['Démo', 'Questions', 'Explorer', 'Suivant', 'Autres questions', '?demo', 'Vidéo', 'halo', 'À essayer', 'video-demo.mjs']) assert.ok(h.includes(terme), `« ${terme} » absent de la section du guide`);
+  for (const terme of ['Démo', 'Questions', 'Explorer', 'Suivant', 'Autres questions', '?demo', 'halo', 'À essayer']) assert.ok(h.includes(terme), `« ${terme} » absent de la section du guide`);
   const lectures = lireJson('data/parcours.json').parcours;
   const ids = lectures.map(p => p.id);
   const essais = [...section.matchAll(/<a class="essayer" href="index\.html\?parcours=([a-z_-]+)&amp;etape=1"/g)].map(m => m[1]);

@@ -164,13 +164,6 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
   .hf-fenetre.hf-flottante, .hf-fenetre.large.hf-flottante { left: 8px; right: 8px; top: 8px; width: auto; height: auto; max-height: calc(55vh - 16px); border-radius: 12px; border: 1px solid var(--line); }
 }
 
-/* ---- Vidéo de présentation ---- */
-/* la fenêtre garde sa hauteur : la vidéo, son texte et ses boutons tiennent sans défilement */
-.hf-fenetre.large.hf-video { width: min(880px, 100%, calc((84vh - 250px) * 16 / 9 + 50px)); }
-@media (max-width: 767px) { .hf-fenetre.large.hf-video { width: 100%; } }
-.hf-video video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 8px; margin-bottom: 12px; }
-.hf-video-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
-.hf-video-actions a.hf-outil { text-decoration: none; display: inline-block; }
 
 /* ---- Explorer (lot 3) ---- */
 .hf-outil.hf-explorer-bouton { border-color: var(--accent); background: var(--accent); color: var(--chipActiveInk); }

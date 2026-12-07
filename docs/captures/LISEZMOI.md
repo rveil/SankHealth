@@ -78,7 +78,7 @@ Dossier `remunerations/`, produites par `node outils/captures-remunerations.mjs`
 | `autres-ps-fiche-lacune` | Fiche des autres auxiliaires médicaux : lacune documentée. |
 | `mg-par-mode-telephone` | Vue par mode au téléphone. |
 
-# Captures — démo enrichie et vidéo (version 0.17.0)
+# Captures — démo enrichie (version 0.17.0)
 
 Dossier `demo/`, produit par `node outils/captures-demo.mjs`. Ordinateur 1280 × 720 ; téléphone 390 × 844.
 
@@ -90,4 +90,3 @@ Dossier `demo/`, produit par `node outils/captures-demo.mjs`. Ordinateur 1280 ×
 | `halo-affichage`, `halo-filtres-sobre`, `halo-filtres-editorial` | Halo et flèche « À essayer » sur une puce d'un volet ouvert par la démo, dans les deux styles. |
 | `halo-mouvement-reduit` | Mouvement réduit : halo fixe, sans animation. |
 | `telephone-halo`, `telephone-explorer` | Téléphone : page ramenée sur la commande, carte en bas ; fenêtre d'« Explorer » au-dessus de la carte. |
-| `video-sobre`, `video-editorial`, `video-telephone` | Fenêtre « Vidéo » : lecteur, sous-titres, téléchargement, lancement de la démo interactive. |

@@ -2,7 +2,7 @@
 // commande mise en évidence à chaque étape (halo, flèche, volets ouverts),
 // mouvement réduit, zoom sur « Explorer », fenêtres flottantes qui laissent la
 // carte de lecture accessible, accessibilité (axe-core) de chaque étape dans
-// les deux styles, fenêtre de la vidéo.
+// les deux styles.
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -12,9 +12,7 @@ import { RACINE } from './aides.mjs';
 import { SAUT, demarrer, ouvrir, dessinAJour } from './navigateur.mjs';
 
 const DEMO = JSON.parse(fs.readFileSync(new URL('../data/parcours.json', import.meta.url), 'utf8')).parcours.find(p => p.type === 'demo').etapes;
-const VIDEO = JSON.parse(fs.readFileSync(new URL('../data/video.json', import.meta.url), 'utf8'));
 const AXE = path.join(RACINE, 'tests/outils/axe/axe.min.js');
-const SANS_VIDEO = VIDEO.fichier ? false : 'vidéo non produite (outils/video-demo.mjs)';
 
 async function axe(page) {
   await page.addScriptTag({ path: AXE });
@@ -249,51 +247,6 @@ test('démo : accessibilité (axe-core, WCAG 2.1 AA) de chaque étape, dans les 
       assert.deepEqual(fautes, []);
       await contexte.close();
     });
-  } finally {
-    await env.fermer();
-  }
-});
-
-test('vidéo : bouton à côté de « Démo », fenêtre avec lecteur, sous-titres et téléchargement', { skip: SAUT || SANS_VIDEO, timeout: 120000 }, async t => {
-  const env = await demarrer(t);
-  if (!env) return;
-  try {
-    for (const style of ['sobre', 'editorial']) {
-      const { page, contexte, journal } = await ouvrir(env, { volet: 'replie', viewport: { width: 1280, height: 720 } });
-      await page.goto(`${env.adresse}?style=${style}`);
-      await page.waitForSelector('[data-noeud]');
-      const [demo, video] = [await page.getByRole('button', { name: 'Démo', exact: true }).boundingBox(), await page.getByRole('button', { name: 'Vidéo', exact: true }).boundingBox()];
-      assert.ok(Math.abs(demo.y - video.y) < 2 && video.x > demo.x, 'le bouton « Vidéo » est à côté de « Démo »');
-      await page.getByRole('button', { name: 'Vidéo', exact: true }).click();
-      const fenetre = page.getByRole('dialog', { name: 'Vidéo de présentation' });
-      await fenetre.waitFor();
-      const lecteur = page.locator('.hf-video video');
-      assert.equal(await lecteur.getAttribute('controls') !== null, true, 'commandes de lecture');
-      assert.equal(await lecteur.getAttribute('autoplay'), null, 'pas de lecture automatique');
-      await page.waitForFunction(() => { const v = document.querySelector('.hf-video video'); return v.readyState >= 1 && v.textTracks.length === 1 && v.textTracks[0].cues && v.textTracks[0].cues.length > 0; }, null, { timeout: 15000 });
-      const d = await lecteur.evaluate(v => ({
-        pause: v.paused, largeur: v.videoWidth, hauteur: v.videoHeight, duree: v.duration, piste: v.textTracks[0].kind, langue: v.textTracks[0].language, repliques: v.textTracks[0].cues.length,
-        telechargement: document.querySelector('.hf-video a[download]').getAttribute('href'),
-      }));
-      assert.equal(d.pause, true);
-      assert.deepEqual([d.largeur, d.hauteur], [1280, 720]);
-      assert.ok(Math.abs(d.duree - VIDEO.duree_s) < 3, `durée ${d.duree} s ; ${VIDEO.duree_s} s annoncées`);
-      assert.deepEqual([d.piste, d.langue], ['captions', 'fr']);
-      assert.ok(d.repliques >= DEMO.length, `${d.repliques} répliques`);
-      assert.equal(d.telechargement, VIDEO.fichier);
-      assert.deepEqual(await axe(page), [], `fenêtre de la vidéo (${style})`);
-      // lancer la démo depuis la fenêtre ; Échap ferme la fenêtre
-      await page.keyboard.press('Escape');
-      assert.equal(await page.getByRole('dialog').count(), 0);
-      await page.goto(`${env.adresse}?panneau=video`);
-      await page.getByRole('dialog', { name: 'Vidéo de présentation' }).waitFor();
-      await page.getByRole('button', { name: 'Lancer la démo interactive' }).click();
-      await page.locator('.hf-carte-parcours').waitFor();
-      assert.equal(await page.getByRole('dialog').count(), 0);
-      assert.deepEqual(journal.horsOrigine, []);
-      assert.deepEqual(journal.erreurs, []);
-      await contexte.close();
-    }
   } finally {
     await env.fermer();
   }
