@@ -818,6 +818,15 @@
       "url": "https://www.chu-montpellier.fr/fileadmin/medias/Pages/A-propos-du-CHU/Politique-d-etablissement/Chiffres-cles-et-activite/chiffres-cles-2024.pdf",
       "date_consultation": "2026-12-07",
       "note": "PDF de 24 pages téléchargé le 7 décembre 2026 (empreinte SHA-256 7acb4fa824651570626f784a34cc8838c5eebf474e0357601a7b8199501f6c90), à l’adresse de même forme que les plaquettes liées depuis la page « Chiffres clés et activité » du site (celle-ci ne lie que les années jusqu’à 2019) ; page 18 conservée dans sources/chu/ (voir LISEZMOI). Rubrique « Finances », « Exploitation en M€ » : « 1 267,5 M€ de recettes » : produits versés par l’assurance maladie 1 042,6, autres produits de l’activité hospitalière 72,1, recettes subsidiaires 152,8 (M€). Présentation par titres du compte de résultat principal ; la plaquette ne dit pas si les budgets annexes sont compris. Le compte financier n’est plus publié sur le site après l’exercice 2019. Conditions de réutilisation : les mentions légales du site indiquent que ses contenus sont « la propriété exclusive du CHU de Montpellier » et que « toute reproduction est en principe conditionnée à l’accord du CHU », puis que « la réutilisation non commerciale est autorisée à la condition de respecter l’intégrité des informations […] et d’en préciser l’origine et la date de publication ». Seuls des montants sont repris, sans usage commercial, avec la citation de la source et la date du fichier (choix de l’auteur) ; la portée de ces clauses pour une plaquette chiffrée reste à faire valider par un juriste."
+    },
+    "drees_cns_2026_ouvrage": {
+      "libelle": "DREES — Les dépenses de santé en 2025, comptes de la santé, édition 2026 (ouvrage complet)",
+      "organisme": "DREES",
+      "titre": "Les dépenses de santé en 2025 — Résultats des comptes de la santé — Édition 2026 (Panoramas de la DREES)",
+      "edition": "Édition 2026, parue le 1er octobre 2026 (PDF de 265 pages, créé le 30 septembre 2026)",
+      "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2026-09/Les%20d%C3%A9penses%20de%20sant%C3%A9%20en%202025_1.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "Décomposition de chaque offreur par mode de rémunération : fiches 9, 11 à 16 et 18 à 21 (tableaux cités par chaque valeur, numéros de page du PDF de l’ouvrage). Extrait des pages dans sources/drees-fiches/cns-2026-ouvrage-remunerations-extrait.txt (voir LISEZMOI). Licence Ouverte 2.0 (Etalab)."
     }
   }
 }

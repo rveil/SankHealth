@@ -13,6 +13,13 @@
 // identifiants retirés (anciens_offreurs de consommation.json, comme « aphp »)
 // renvoient au membre qui reprend l'organisme, sinon à l'offreur qui les absorbe.
 //
+// Modes de rémunération (src/remunerations.js, version 0.15.0) : « modes=1 »
+// insère, dans la vue isolée d'un offreur qui en a, la colonne de ses modes de
+// rémunération ; un mode (« mode.<offreur>.<mode> ») n'existe que dans cette
+// vue (« isoler » et « modes » sont alors implicites). « modes » et
+// « detailler » sont exclusifs (les modes l'emportent). Une valeur invalide
+// est ignorée.
+//
 // Module sans dépendance au navigateur (testable par node --test).
 
 export const PANNEAUX = ['fiche', 'tableau', 'limites', 'explorer', 'aide', 'video'];
@@ -34,13 +41,23 @@ export function etatParDefaut(modele) {
   return {
     year: modele.DEFAULT_YEAR, perimetre: 'csbm', detail: { fin: false, off: false, dest: false },
     colorMode: 'neutre', theme: 'sobre', activeFin: null, activeGroup: null, profession: '',
-    entite: null, panneau: null, isoler: false, detailler: false, comparer: null, parcours: null, etape: 0,
+    entite: null, panneau: null, isoler: false, detailler: false, modes: false, comparer: null, parcours: null, etape: 0,
   };
 }
 
 // Entité de niveau 2 (membre d'un offreur, ou « Autres »).
 export function estMembre(modele, id) {
   return !!(id && modele.NIVEAUX && modele.NIVEAUX.estMembre(id));
+}
+
+// Mode de rémunération (colonne des modes de la vue isolée d'un offreur).
+export function estMode(modele, id) {
+  return !!(id && modele.MODES && modele.MODES.estMode(id));
+}
+
+// L'entité peut-elle être vue par mode de rémunération dans ce périmètre ?
+export function modesPossibles(modele, id, perimetre) {
+  return !!(id && modele.MODES && modele.MODES.modesPossibles(id, perimetre));
 }
 
 // L'entité isolée peut-elle être détaillée dans ce périmètre ?
@@ -68,6 +85,7 @@ export function identifiantsConnus(modele) {
     ...modele.SO.flatMap(s => s.postes),
     ...PERIMETRES.map(p => 'perimetre.' + p),
     ...(modele.NIVEAUX ? Object.keys(modele.NIVEAUX.MEMBRES) : []),
+    ...(modele.MODES ? Object.keys(modele.MODES.MODES) : []),
   ]);
   Object.defineProperty(modele, '_ids', { value: ids, enumerable: false });
   return ids;
@@ -110,7 +128,14 @@ export function lireEtat(chaine, modele, parcours = [], organismes = []) {
     if (e.perimetre === 'ondam') e.entite = modele.NIVEAUX.membre(e.entite).parent;
     else e.isoler = true;
   }
-  if (p.get('detailler') === '1' && e.isoler && detaillable(modele, e.entite, e.perimetre)) e.detailler = true;
+  // un mode n'existe que dans la vue isolée de son offreur, par mode ; pas en ONDAM
+  if (estMode(modele, e.entite)) {
+    if (e.perimetre === 'ondam') e.entite = modele.MODES.mode(e.entite).parent;
+    else { e.isoler = true; e.modes = true; }
+  }
+  if (p.get('modes') === '1' && e.isoler && modesPossibles(modele, e.entite, e.perimetre)) e.modes = true;
+  // « Par mode » et « Détailler » sont exclusifs : les modes l'emportent
+  if (p.get('detailler') === '1' && e.isoler && !e.modes && detaillable(modele, e.entite, e.perimetre)) e.detailler = true;
   const comparer = p.get('comparer');
   if (comparer && annees.includes(comparer) && +comparer !== e.year) e.comparer = +comparer;
   const parc = p.get('parcours');
@@ -141,7 +166,8 @@ export function ecrireEtat(e, modele) {
   if (e.profession) p.set('profession', e.profession);
   if (e.entite) p.set('entite', e.entite);
   if (e.isoler && e.entite) p.set('isoler', '1');
-  if (e.detailler && e.isoler && e.entite) p.set('detailler', '1');
+  if (e.detailler && e.isoler && e.entite && !e.modes) p.set('detailler', '1');
+  if (e.modes && e.isoler && e.entite) p.set('modes', '1');
   if (e.panneau && !(e.panneau === 'fiche' && !e.entite)) p.set('panneau', e.panneau);
   if (e.comparer != null && e.comparer !== e.year) p.set('comparer', String(e.comparer));
   if (e.parcours) { p.set('parcours', e.parcours); p.set('etape', String((e.etape || 0) + 1)); }
@@ -151,5 +177,5 @@ export function ecrireEtat(e, modele) {
 // Champs de l'état portés par l'adresse.
 export const CHAMPS_ADRESSE = Object.keys({
   year: 0, perimetre: 0, detail: 0, colorMode: 0, theme: 0, activeFin: 0, activeGroup: 0, profession: 0,
-  entite: 0, panneau: 0, isoler: 0, detailler: 0, comparer: 0, parcours: 0, etape: 0,
+  entite: 0, panneau: 0, isoler: 0, detailler: 0, modes: 0, comparer: 0, parcours: 0, etape: 0,
 });

@@ -29,6 +29,7 @@
 
 import { combiner, provenance, HYPOTHESE } from './statut.js';
 import { creerNiveaux } from './niveaux.js';
+import { creerModes } from './remunerations.js';
 
 export const ID_NON_REPARTI = 'ecart_non_reparti';
 export const ID_EXCEDENT = 'ecart_excedent';
@@ -490,7 +491,8 @@ export function creerModele(donnees) {
 
   // ---- Point d'entrée ------------------------------------------------------------
   // opts : perimetre (csbm | ondam | dcsi), detailFin, detailOff, detailDest, ecarts,
-  // detailMembres (offreur remplacé par ses membres de niveau 2, voir niveaux.js).
+  // detailMembres (offreur remplacé par ses membres de niveau 2, voir niveaux.js),
+  // modes (offreur dont les modes de rémunération forment la colonne 0,5).
   function buildGraph(year, opts = {}) {
     const perimetre = opts.perimetre || 'csbm';
     if (perimetre === 'ondam') return attribuerProvenance(buildOndam(year));
@@ -500,6 +502,9 @@ export function creerModele(donnees) {
     // niveau 2 : l'offreur detailMembres cède la place à ses membres (avant la
     // ventilation des financeurs, qui lit le détail de chaque flux)
     if (opts.detailMembres) NIVEAUX.detaillerGraphe(base, opts.detailMembres, year);
+    // modes de rémunération : colonne entre les financeurs et l'offreur
+    // (vue isolée d'un offreur, voir remunerations.js)
+    if (opts.modes) MODES.insererModes(base, opts.modes, year);
     if (opts.detailFin) splitFinanceurs(base);
     return attribuerProvenance(base);
   }
@@ -566,9 +571,11 @@ export function creerModele(donnees) {
 
   // ---- Niveaux de détail des offreurs (familles, types, membres) ----------------
   const NIVEAUX = creerNiveaux(donnees, { FINANCEURS, FIN_DETAIL, AGG_ACTEURS, AGG_ACTEUR_MAP, ACTEURS, DESTINATIONS, AGG_DEST, AGG_DEST_MAP });
+  // ---- Modes de rémunération (vue isolée d'un offreur) ---------------------------
+  const MODES = creerModes(donnees, { FINANCEURS, AGG_ACTEUR_MAP, ACTEURS }, NIVEAUX);
 
   return {
-    YEARS, DEFAULT_YEAR, NIVEAUX, FINANCEURS, FIN_IDS, FIN_DETAIL, SECU_SET, CATS, GROUPS, DESTINATIONS, ACTEURS, PERIMETRES, PROFESSIONS,
+    YEARS, DEFAULT_YEAR, NIVEAUX, MODES, FINANCEURS, FIN_IDS, FIN_DETAIL, SECU_SET, CATS, GROUPS, DESTINATIONS, ACTEURS, PERIMETRES, PROFESSIONS,
     AGG_ACTEURS, AGG_DEST, AGG_ACTEUR_MAP, SO, ID_NON_REPARTI, ID_EXCEDENT, ID_ECART_ONDAM,
     IMPORTS, IMPORTS_F, PROFILS, ONDAM_FINANCEUR,
     buildGraph, buildBase, buildOndam, importations, importationsFourchette, ecartsProfils, sourcesEmploi,

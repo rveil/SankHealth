@@ -28,6 +28,10 @@ L'édition paraît chaque année en automne ; elle révise les années précéde
 
 Les profils d'emploi des offreurs viennent de `outils/profils-emploi.mjs` (valeurs lues, localisation, règles). Après une nouvelle publication de l'Insee (Ésane) ou de la DREES (établissements de santé), modifier le script, contrôler les totaux avec `node outils/profils-emploi.mjs`, puis écrire avec `--ecrire`.
 
+## 3 bis. Modes de rémunération (comptes de la santé, ouvrage complet)
+
+Chaque édition des comptes de la santé décompose la consommation de chaque offreur par mode de rémunération (honoraires, contrats et assimilés, prise en charge des cotisations, forfaits techniques, séjours et produits en sus…). Télécharger l'ouvrage complet, refaire l'extrait des pages utiles (`sources/drees-fiches/`, voir le LISEZMOI), mettre à jour les pages et les valeurs de `outils/importer-remunerations.mjs`, l'empreinte de l'extrait dans `tests/remunerations.test.mjs`, la source `drees_cns_2026_ouvrage` de `data/sources.json` (ou une nouvelle entrée), puis lancer `node outils/importer-remunerations.mjs` (contrôles) et `--ecrire`. À faire après l'import du jeu cns_financement : les modes sont calés sur le financement des offreurs.
+
 ## 4. Dates de contrôle
 
 Une valeur n'a de `date_controle` que si elle a été confrontée à sa source ce jour-là, source consultée à cette même date (test `donnees`). Après chaque mise à jour :

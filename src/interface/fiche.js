@@ -69,11 +69,17 @@ export function contenuFiche(app, id) {
   if (niveau2) {
     nature = niveau2.nature; role = niveau2.role;
   }
+  // mode de rémunération (colonne des modes de la vue isolée d'un offreur)
+  const modeInfo = modeDuNoeud(app, n);
+  if (modeInfo) nature = modeInfo.nature;
+  // offreur : ses modes de rémunération de l'année, ou la lacune qui en tient lieu
+  const modes = modeInfo ? null : modesDeLOffreur(app, n.id);
 
   return {
     titre: n.label, nature, role, aValider: !!texte.a_valider, organismes,
     // méthode du montant (répartition estimée, somme de postes, report d'un montant négatif…)
-    methode: niveau2 ? niveau2.methode : S.perimetre !== 'ondam' && (n.kind === 'acteur') && modele.ACTEURS.find(a => a.id === n.id)
+    modes,
+    methode: niveau2 ? niveau2.methode : modeInfo ? modeInfo.methode : S.perimetre !== 'ondam' && (n.kind === 'acteur') && modele.ACTEURS.find(a => a.id === n.id)
       ? modele.ACTEURS.find(a => a.id === n.id).methodeFin : null,
     lienOrganisme: niveau2 ? niveau2.organisme : null,
     statut: n.prov ? n.prov.statut : 'estime', controle: n.prov ? n.prov.controle : null,
@@ -84,7 +90,7 @@ export function contenuFiche(app, id) {
     perspective: perspectiveDuNoeud(app, id, base),
     ecarts: S.perimetre === 'csbm' && !niveau2 ? ecartsDuNoeud(app, n) : null,
     flux, fluxTitre, couleur: app.nodeColor(n),
-    sources: [...new Set([...(niveau2 ? niveau2.sources : []), ...sourcesFiche(modele, n, texte, S.perimetre), ...sourcesOrganismes])].map(s => ({ id: s, ...donnees.sources.sources[s] })).filter(s => s.libelle),
+    sources: [...new Set([...(niveau2 ? niveau2.sources : []), ...(modes && modes.source ? [modes.source] : []), ...sourcesFiche(modele, n, texte, S.perimetre), ...sourcesOrganismes])].map(s => ({ id: s, ...donnees.sources.sources[s] })).filter(s => s.libelle),
   };
 }
 
@@ -106,6 +112,34 @@ function membreDuNoeud(app, n) {
     methode: (x && x.methode ? x.methode : 'Montant non disponible pour cette année.') + emplois,
     organisme: m.organisme ? { id: idEntiteOrganisme(m.organisme), libelle: m.libelle } : null,
     sources,
+  };
+}
+
+// Mode de rémunération (src/remunerations.js) : nature et méthode ; null pour un autre nœud.
+function modeDuNoeud(app, n) {
+  const { modele } = app.props, MO = modele.MODES;
+  if (!MO || !MO.estMode(n.id)) return null;
+  const m = MO.mode(n.id), parent = modele.NIVEAUX ? modele.NIVEAUX.libelleDe(m.parent) : m.parent;
+  return {
+    nature: `Mode de rémunération · ${parent}`,
+    methode: m.financement.methode + ` Référence : ${m.financement.reference}`,
+  };
+}
+
+// Modes de rémunération d'un offreur (ou d'une famille d'un seul offreur) pour
+// l'année : { lignes, total, source } ; ou { lacune } ; null si sans objet.
+function modesDeLOffreur(app, id) {
+  const { modele } = app.props, S = app.state, MO = modele.MODES;
+  if (!MO || S.perimetre === 'ondam' || (modele.NIVEAUX && modele.NIVEAUX.estMembre(id))) return null;
+  const o = MO.offreurDe(id) || (MO.lacune(id) ? id : null);
+  if (!o) return null;
+  if (!MO.aModes(o)) return { lacune: MO.lacune(o) };
+  const liste = MO.modesAnnee(o, S.year);
+  if (!liste) return null;
+  const total = liste.reduce((s, m) => s + m.valeur, 0);
+  return {
+    offreur: o, total, source: liste[0].source,
+    lignes: liste.filter(m => m.valeur > 1e-9).map(m => ({ id: m.id, libelle: m.libelle, valeur: m.valeur < 0.1 ? fmtPrecis(m.valeur) : fmt(m.valeur), part: pct(m.valeur, total), statut: m.prov.statut, coordonne: !!m.exercice_coordonne })),
   };
 }
 
@@ -281,8 +315,11 @@ export function Fiche({ fiche, fermer, app }) {
           <button type="button" class="hf-outil" onClick=${app.voirDansLeDiagramme}>Voir dans le diagramme</button>
           <button type="button" class="hf-outil" onClick=${() => app.setState({ panneau: null, isoler: true, hoverNode: null, yOver: {} })}>N’afficher que ses flux</button>
           ${app.props.modele.NIVEAUX && app.props.modele.NIVEAUX.detailDe(app.state.entite, app.state.perimetre)
-            ? html`<button type="button" class="hf-outil" onClick=${() => app.setState({ panneau: null, isoler: true, detailler: true, hoverNode: null, yOver: {} })}>Détailler</button>` : null}
+            ? html`<button type="button" class="hf-outil" onClick=${() => app.setState({ panneau: null, isoler: true, detailler: true, modes: false, hoverNode: null, yOver: {} })}>Détailler</button>` : null}
+          ${fiche.modes && fiche.modes.lignes
+            ? html`<button type="button" class="hf-outil" onClick=${() => app.setState({ panneau: null, isoler: true, modes: true, detailler: false, hoverNode: null, yOver: {} })}>Par mode de rémunération</button>` : null}
         </div>` : null}
+        ${fiche.modes ? html`<${ModesRemuneration} m=${fiche.modes} app=${app} />` : null}
         ${fiche.perspective ? html`<${Perspective} p=${fiche.perspective} />` : null}
         ${fiche.organismes && app ? html`<${ParOrganisme} dec=${fiche.organismes} app=${app} />` : null}
         ${fiche.organisme && app ? html`<${BlocOrganisme} o=${fiche.organisme} app=${app} />` : null}
@@ -301,6 +338,23 @@ export function Fiche({ fiche, fermer, app }) {
         </div>
       </div>
   <//>`;
+}
+
+// Rubrique « Modes de rémunération » de la fiche d'un offreur.
+function ModesRemuneration({ m, app }) {
+  if (m.lacune) return html`<div class="hf-modes">
+    <div class="rubrique">Modes de rémunération</div>
+    <p class="hf-perspective-note">Non ventilés dans les sources consultées. ${m.lacune}</p>
+  </div>`;
+  return html`<div class="hf-modes">
+    <div class="rubrique">Modes de rémunération · ${app.state.year}</div>
+    <div class="flux">
+      ${m.lignes.map(l => html`<div class="flux-ligne" data-mode=${l.id}>
+        <span class="flux-nom"><button type="button" class="hf-lien" onClick=${() => app.ouvrirEntite(l.id)}>${l.libelle}</button>${l.coordonne ? html`<span class="hf-etiquette-mode">exercice coordonné</span>` : null}</span>
+        <span class="flux-valeur hf-num">${l.valeur} · ${l.part} ${pastille(l.statut)}</span>
+      </div>`)}
+    </div>
+  </div>`;
 }
 
 // Petit graphique de la série (SVG), année provisoire en point creux.

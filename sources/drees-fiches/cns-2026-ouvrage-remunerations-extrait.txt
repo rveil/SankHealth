@@ -1,0 +1,1125 @@
+===== Page 77 du PDF =====
+                                                                                         Les soins hospitaliers privés         09
+
+
+
+
+Tableau 2 Rémunérations des praticiens en clinique par catégorie en 2025
+
+                                                                                                       En millions d’euros
+                                                     Évolution 2025          Structure 2025   Taux de dépassements 2025
+                                 2024       2025
+                                                         (en %)                  (en %)                 (en %)
+ Ensemble                        6 775     7 090             4,7                 100,0                     39,0
+ Spécialités de médecine         2 648     2 774             4,8                  39,1                     31,3
+ Spécialités de chirurgie        2 052     2 178             6,1                  30,7                     72,5
+ Spécialités
+                                  812       834              2,6                  11,8                     72,7
+ médico-chirurgicales
+ Laboratoires de biologie
+                                  350       335              -4,2                 4,7                      0,0
+ médicale
+ Médecins généralistes            408       454              11,3                 6,4                      1,3
+ Spécialités de plateaux
+                                  287       298              3,8                  4,2                      0,2
+ techniques
+ Kinésithérapeutes                160       164              2,5                  2,3                      0,2
+ Autres professionnels1            57        54              -6,3                 0,8                      5,8
+1. La catégorie « Autres professionnels » regroupe notamment les sage-femmes, les chirurgiens-dentistes, les infirmiers, les
+orthophonistes, les orthoptistes et les pédicures-podologues.
+Note > Les rémunérations des praticiens comprennent les honoraires, la prise en charge de cotisations ainsi que les contrats
+et rémunérations assimilées. Le taux de dépassements rapporte les dépassements d’honoraires au tarif opposable, défini
+comme la somme de la part légale et du ticket modérateur légal.
+Lecture > En 2025, les rémunérations des praticiens en clinique atteignent 7,1 milliards d’euros, en hausse de 4,7 %. Les
+spécialités de médecine en représentent 39,1 % et les spécialités de chirurgie 30,7 %. Le taux de dépassements s’établit à
+39,0 %.
+Source > Drees, comptes de la santé.
+
+
+Tableau 3 Décomposition de la dépense de soins hospitaliers privés
+
+                                                                                                       En millions d’euros
+                                                                                          Structure 2025     Évolution 2025
+                                2021       2022       2023          2024        2025
+                                                                                              (en %)             (en %)
+ Rémunérations des
+                                5 959      6 156      6 568         6 775       7 090          25,4               4,7
+ praticiens
+ Honoraires des praticiens      5 644      5 834      6 268         6 451       6 732          24,1               4,4
+ Prise en charge des
+                                 146        154        131           129         130           0,5                0,2
+ cotisations
+ Contrats et assimilés           169        168        169           195         229           0,8                17,5
+ Rémunérations des
+                               17 974     18 523     19 566         20 038     20 442          73,3               2,0
+ cliniques
+ MCO                           10 924     10 894     11 549         11 330     11 516          41,3               1,6
+ SMR                            2 308      2 636      2 709         3 112       3 234          11,6               3,9
+ PSY                             953        990       1 029         1 072       1 092          3,9                1,9
+ HAD                             859        918       1 018         1 130       1 131          4,1                0,1
+ Dialyse                        1 400      1 451      1 505         1 531       1 545          5,5                0,9
+ Médicaments en sus              669        719        786           887         903           3,2                1,9
+ Dispositifs médicaux
+                                 861        914        970           977        1 021          3,7                4,5
+ en sus
+ Cures thermales                 219        299        346           371         371           1,3                0,0
+ Ensemble                      24 151     24 977     26 480         27 184     27 904         100,0               2,6
+Note > Les médicaments et les dispositifs médicaux en sus sont présentés nets des remises conventionnelles ou d’accès
+dérogatoires versées par les laboratoires pharmaceutiques à l’Assurance maladie.
+Source > Drees, comptes de la santé.
+
+
+
+
+                     Les dépenses de santé en 2025 > Édition 2026 > Drees                                                75
+===== Page 90 du PDF =====
+  11 Les soins des médecins généralistes
+   11     Les soins des médecins généralistes
+
+                    Fiche 11 •
+
+
+
+
+En 2025, les soins de médecins généralistes représentent une dépense de
+12,1 milliards d’euros, soit 3,4 % de la dépense courante de santé au sens
+international (DCSi). Ils augmentent de 6,0 %, en raison de la hausse du tarif de la
+consultation, et malgré une baisse de 5,5 % du volume de soins. Les médecins
+généralistes exercent très majoritairement en secteur 1 ; la part des soins de
+médecins généralistes du secteur 2 s’élève à 5 % : ces soins sont plus souvent
+composés d’actes techniques. La structure du financement des soins de médecins
+généralistes se stabilise en 2025 ; le taux de reste à charge des ménages s’établit à
+6,5 % en 2025, après 6,6 % en 2024.
+
+Les dépenses de soins courants des                                  contrats et assimilés (les rémunérations directes que
+médecins généralistes sont de nouveau                               peuvent recevoir les médecins généralistes de la part
+très dynamiques en 2025                                             de l’Assurance maladie), qui augmentent de 6,2 %.
+                                                                    L’augmentation de ces dépenses en 2025 est la plus
+La consommation de soins courants de médecins gé-                   élevée enregistrée depuis 2011.
+néralistes en ville s’élève à 12,1 milliards d’euros en
+2025 (tableau 1), soit 3,4 % de la dépense courante                 En 2025, la croissance des dépenses de soins de
+de santé au sens international (DCSi). Ces dépenses                 médecins généralistes s’explique par la hausse des
+comprennent celles en cabinet libéral et en centres de              prix, qui ont augmenté de 12,2 %, principalement du
+santé ; à l’inverse, elles n’intègrent ni les soins des             fait de la revalorisation des tarifs de consultation de
+médecins généralistes en établissement de santé ou                  26,50 euros à 30 euros, intervenue le 22 décembre
+en établissement de soins de longue durée, ni les                   2024. En 2025, le volume de soins de médecins gé-
+prestations spécifiquement identifiées comme rele-                  néralistes consommés diminue de 5,5 %1 (gra-
+vant de la prévention.                                              phique 1).
+
+Les dépenses de soins de médecins généralistes                      Cette évolution peut résulter à la fois de facteurs de
+connaissent une croissance dynamique en 2025 pour                   demande, par exemple une moindre sollicitation des
+la deuxième année consécutive (+6,0 % après                         médecins par les patients, et de facteurs d’offre,
++5,0 % en 2024). Cette croissance est portée à la fois              comme une réduction du nombre de consultations
+par les honoraires (les rémunérations des consulta-                 proposées. Les données des comptes de la santé
+tions, visites et téléconsultations des médecins géné-              ne permettent pas de distinguer ces deux effets.
+ralistes), qui augmentent de 6,4 %, ainsi que par les
+
+
+Tableau 1 Consommation de soins courants de médecins généralistes
+                                                                                         Évolution    Évolution
+                                                                                                                     Part
+                                 2015    2021     2022     2023        2024     2025       2025       2015-2024
+                                                                                                                    (en %)
+                                                                                          (en %)        (en %)
+ Soins des médecins
+ généralistes                    9 895   10 361   10 778   10 846     11 391   12 072       +6,0         +1,6       100,0
+ (en millions d’euros)
+ Honoraires                      8 943   7 931    8 147    8 149       8 594    9 143       +6,4         -0,4        75,7
+ Contrats et assimilés            nd     1 693    1 823    2 010       2 078    2 208       +6,2                     18,3
+ Prise en charge des
+                                 951      737      808      687        720       722        +0,3         -3,1        6,0
+ cotisations
+ Évolution (en %)                +1,2     +2,0     +4,0     +0,6       +5,0      +6,0
+     dont volume (en %)          +0,7     +3,7     +3,5     -0,7       +0,1      -5,5
+     dont prix (en %)            +0,5     -1,6     +0,5     +1,4       +4,9     +12,2
+nd : non disponible.
+Note > Les contrats et assimilés des médecins généralistes ne sont pas disponibles en rétropolation. Ils sont globalisés avec
+les honoraires.
+Sources > Drees, comptes de la santé ; Insee pour les indices de prix.
+
+
+1 L’évolution en volume est une évolution à prix cons-              l’évolution du nombre de consultations ou la quantité de
+tants (en valeur aux prix de l’année précédente, voir an-           travail des médecins généralistes (Dixte et Loussouarn,
+nexe 4). Elle est la résultante des évolutions constatées           2024 ; Thomas, 2026).
+en valeur et en prix. Elle ne mesure pas directement
+
+
+
+88                      Les dépenses de santé en 2025 > Édition 2026 > Drees
+===== Page 91 du PDF =====
+                                                                      Les soins des médecins généralistes             11
+
+
+
+
+ Graphique 1 Décomposition de l'évolution des soins de médecins généralistes entre
+volume et prix
+                                         Volume            Prix          Valeur
+      En %
+14
+
+12
+
+10
+
+  8
+
+  6
+
+  4
+
+  2
+
+  0
+
+ -2
+
+ -4
+
+ -6
+      2011 2012 2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023 2024 2025
+
+Note > Les dépenses de soins de médecins généralistes augmentent de 6,0 % en 2025. Cette hausse se décompose en une
+baisse de 5,5 % du volume de soins et une hausse de 12,2 % du prix des soins.
+Sources > Drees, comptes de la santé ; Insee pour les indices des prix.
+
+
+
+Les soins de médecins généralistes
+en secteur 1 sont moins constitués d’actes                 Enfin, si les soins fournis à distance (téléconsulta-
+techniques que ceux en secteur 2                           tions) sont minoritaires en cabinet libéral (1 % en
+                                                           secteur 1 et 2 % en secteur 2), ils sont plus fré-
+En 2024, 91 % de la dépense de soins courants de           quents en centres de santé. En incluant les sociétés
+médecins généralistes correspond à des soins dis-          de téléconsultation, qui ne pratiquent pas d’actes
+pensés par des professionnels exerçant en cabinets         techniques ni de consultations et visites, mais uni-
+libéraux conventionnés en secteur 1, c’est-à-dire pra-     quement des téléconsultations, les téléconsultations
+tiquant leurs actes au tarif opposable, sans appliquer     représentent ainsi 28 % des soins de médecins gé-
+de dépassements d’honoraires. Les soins de méde-           néralistes en centre de santé. En excluant les socié-
+cins généralistes réalisés en centres de santé (en         tés de téléconsultation, les téléconsultations repré-
+centre de santé, les médecins doivent également obli-      sentent 12 % des soins de médecins généralistes
+gatoirement appliquer les tarifs opposables) repré-        des centres de santé, un taux qui reste significative-
+sentent 5 % de cette dépense et ceux réalisés par les      ment plus élevé qu’en cabinet libéral.
+médecins généralistes de secteur 2 représentent 4 %
+en 2024.
+                                                           Les contrats et assimilés représentent une
+                                                           part de plus en plus importante des soins
+Les médecins généralistes en secteur 1 bénéficient
+de la prise en charge par l’assurance maladie de           des médecins généralistes
+leurs cotisations d’assurance maladie, d’allocations       Les contrats et assimilés représentent 18,3 % de la
+familiales et d’une partie de leurs cotisations d’assu-    consommation de soins de médecins généralistes en
+rance vieillesse. Ce dispositif représente 6 % de la       2025, soit 2,2 milliards d’euros (tableau 2). Ces rému-
+dépense de soins de médecins généralistes en sec-          nérations ont progressé quasiment deux fois plus vite
+teur 1 (graphique 2) et 10 % de la dépense de soins        depuis 2021 (6,9 % par an en moyenne) que les ho-
+de médecins généralistes en centre de santé.               noraires (3,6 % par an en moyenne).
+
+La part des actes techniques parmi les soins des mé-       En 2025, les rémunérations sur objectifs, contrats et
+decins généralistes est relativement faible en centre      intéressement, ont augmenté de 10,3 %, notamment
+de santé et en secteur 1 (respectivement à 3 % et          avec la rémunération sur objectifs de santé publique
+5 %). Elle est plus élevée parmi les soins des méde-       (ROSP) [Assurance maladie, 2026].
+cins généralistes en secteur 2 (22 %).
+
+
+
+                                   Les dépenses de santé en 2025 > Édition 2026 > Drees                         89
+===== Page 92 du PDF =====
+11     Les soins des médecins généralistes
+
+
+
+
+      Graphique 2 Structure de la dépense de soins courants des médecins généralistes
+     en 2024
+                          Actes techniques                                          Consultations et visites
+                          Contrats et assimilés                                     Prise en charge des cotisations
+                          Téléconsultations
+               En %
+       100                                              2                                                      3
+                           6                                                                                   6
+          90                                            17
+                                                                                    28
+          80              19                                                                                   18
+
+          70
+                                                                                    10
+          60
+                                                                                    15
+          50                                            59
+          40              69                                                                                   67
+          30
+                                                                                    45
+          20
+          10                                            21
+          0                5                                                      3                            5
+                 Cabinets libéraux            Cabinets libéraux            Centres de santé              Ensemble
+                    secteur 1                    secteur 2
+     Note > L'année 2024 est présentée plutôt que l'année 2025 car pour la dernière année, certains contrats et assimilés ne sont
+     pas ventilables par secteur conventionnel. Les sociétés de téléconsultation sont rassemblées avec les centres de santé.
+     Source > Drees, comptes de la santé.
+
+
+
+
+     Tableau 2 Montants des contrats et assimilés des médecins généralistes
+                                                                                                             En millions d’euros
+                                                                                     2021    2022     2023         2024   2025
+      Contrats et assimilés                                                         1 693    1 823    2 010      2 078    2 208
+      Forfaits médecin traitant (dont forfait patientèle médecin traitant [FPMT])    879      889      973          958   1 014
+      Rémunérations sur objectifs, contrats et intéressement                         541      561      584          596   658
+      Permanences des soins                                                          153      165      175          184   190
+      Aide à l'embauche d'assistants médicaux                                         26      40       64           91    109
+      Structures territoriales de santé (CPTS et MSP)                                 37      61       73           95     66
+      Expérimentation d'organisations innovantes en santé                             12      32       47           52     57
+      Protocoles de coopération entre professionnels de santé                         25      37       42           47     55
+      SAS - Service d'accès aux soins                                                    1    19       33           36     39
+      Autres contrats et rémunérations assimilées                                     19      18       20           19     19
+     CPTS : Communautés professionnelles territoriales de santé. MPS : Maisons de santé pluriprofessionnelles.
+     Source > Drees, comptes de la santé.
+
+     Des effectifs de médecins généralistes                            les libéraux exclusifs (+0,2 %), les salariés exclusifs
+     stables depuis 2021                                               (hors salariés hospitaliers, c’est-à-dire des méde-
+                                                                       cins exerçant en centre de santé par exemple)
+     Au 1er janvier 2025, 83 100 médecins généralistes                 [+1,1 %] et les mixtes (qui partagent leur temps
+     (hors salariés hospitaliers exclusifs) exercent en                entre une activité libérale et une activité salariée)
+     France. L’effectif des médecins généralistes re-                  [4,2 %]. Cependant, la part des médecins généra-
+     trouve ainsi son niveau de 2021 (83 000), mais reste              listes libéraux exclusifs continue de diminuer en
+     inférieur à celui de 2015 (85 000). En 2025, pour la              2025 (67,2 % en 2025, contre 67,5 % en 2024). En
+     deuxième année consécutive, les effectifs augmen-                 effet, le nombre de médecins généralistes exerçant
+     tent, après plusieurs années de baisse.                           en mode mixte croît rapidement (+3,7 % par an en
+                                                                       moyenne depuis 2021), ce qui reflète notamment
+     Pour la première fois, en 2025, la croissance des ef-             l’attrait de ce mode d’exercice chez les jeunes diplô-
+     fectifs de médecins généralistes concerne à la fois               més.
+
+
+
+     90                 Les dépenses de santé en 2025 > Édition 2026 > Drees
+===== Page 96 du PDF =====
+  12 Les soins des médecins spécialistes
+   12      Les soins des médecins spécialistes
+
+                    Fiche 12 •
+
+
+
+
+En 2025, les dépenses de soins courants de médecins spécialistes en ville s’élèvent
+à 11,8 milliards d’euros, soit 3,3 % de la dépense courante de santé au sens
+international (DCSi). Elles augmentent de 4,7 % par rapport à 2024, portées par les
+soins d’ophtalmologie et de cardiologie. La part des dépassements dans les
+honoraires des médecins spécialistes est en hausse depuis 2021, et atteint 19 % en
+2025. Si les dépenses de médecins spécialistes demeurent majoritairement
+financées par l’Assurance maladie, la part restant à la charge des ménages continue
+d’augmenter pour s’établir à 12,3 % en 2025.
+
+Les dépenses de soins courants                                        hospitalier privé (6,1 milliards) [fiche 9] sont aussi
+de médecins spécialistes continuent                                   exclues. Les dépenses de médecins spécialistes
+d’augmenter en 2025                                                   augmentent de 4,7 %, en léger ralentissement par
+                                                                      rapport à 2024 (+5,9 %). Le rythme de croissance
+La consommation de soins courants de médecins                         reste soutenu : +4,1 % en moyenne par an
+spécialistes, hors médecins généralistes, en ville                    entre 2021 et 2025. Ces dépenses augmentent da-
+(cabinets libéraux et centres de santé) s’élève à                     vantage que la DCSi, aussi bien en 2025 que ten-
+11,8 milliards d’euros en 2025 (tableau 1), soit                      danciellement depuis 2015.
+3,3 % de la dépense courante de santé au sens in-
+ternational (DCSi). Ces dépenses excluent les dé-                     L’augmentation de la consommation de soins de
+penses des radiologues (5,5 milliards d’euros en                      médecins spécialistes en 2025 est portée par les
+2025) [fiche 19], des anatomo-cytopathologistes                       prix (+2,7 %, après +1,5 % en 2024) (tableau 1 et
+(0,3 milliard) [fiche 18], des stomatologues et spé-                  graphique 1), avec les revalorisations tarifaires de
+cialistes en chirurgie maxillo-faciale (0,2 milliard)                 décembre 2024 et juillet 2025 de certaines spéciali-
+[fiche 14], ainsi que les dépenses à but préventif                    tés (pédiatrie, psychiatrie, gynécologie, gériatrie). Le
+(0,3 milliard)1 [fiche 27]. Les dépenses de soins                     volume de soins ralentit (+2,0 %, après +4,4 %).
+courants de médecins spécialistes dans le secteur
+
+ Tableau 1 Consommation de soins courants de médecins spécialistes en ville
+(hors médecins généralistes)
+                                                                                                  Évolution     Évolution
+                                                                                                                               Part
+                                        2015     2021      2022      2023      2024      2025       2025        2015-2024
+                                                                                                                              (en %)
+                                                                                                   (en %)        (en %)
+Soins des médecins spécialistes
+                                7 596            9 526    10 012    10 624    11 255    11 784       +4,7          +4,5       100,0
+(en millions d'euros)
+Honoraires                              7 135    8 898     9 312     9 931    10 508    11 090       +5,5          +4,4        94,1
+Contrats et assimilés                     nd      225       263       307       346       358        +3,5                       3,0
+Prise en charge des cotisations          460      403       437       386       401       336        -16,1         -1,5         2,9
+Évolution (en %)                         +3,3    +13,1     +5,1      +6,1      +5,9      +4,7
+     dont volume (en %)                  +2,7    +18,0     +3,3      +4,4      +4,4      +2,0
+     dont prix (en %)                    +0,5     -4,2     +1,8      +1,6      +1,5      +2,7
+Autres soins courants
+                                        4 315    5 287     5 413     5 751     6 075     6 334       +4,3          +3,9
+en ville
+Soins et prothèses dentaires             165      195       190       195       195       197        +1,1          +1,9
+Actes de laboratoire
+                                         259      293       281       272       279       281        +1,0          +0,8
+de biologie médicale
+Actes d’imagerie médicale               3 891    4 480     4 675     4 985     5 315     5 535       +4,1          +3,5
+Dépenses de prévention                    nd      319       267       299       286       321       +12,1
+nd : non disponible.
+Note > Les contrats et assimilés des médecins spécialistes ne sont pas disponibles avant 2021. Ils sont globalisés avec les honoraires.
+Lecture > En 2025, la consommation de soins de médecins spécialistes s’élève à 11,8 milliards d'euros, dont 0,3 milliard
+d’euros de prise en charge des cotisations sociales par l'Assurance maladie.
+Sources > Drees, comptes de la santé ; Insee pour les indices des prix.
+
+
+
+
+1 Elles se répartissent entre des consultations de der-               lions d’euros) et des actes d’imagerie médicale de ra-
+mato-vénérologie pour la prévention des IST (160 mil-                 diologues pour le dépistage de maladies (150 millions
+                                                                      d’euros).
+
+
+
+94                      Les dépenses de santé en 2025 > Édition 2026 > Drees
+===== Page 99 du PDF =====
+                                                                             Les soins des médecins spécialistes         12
+
+
+
+
+Graphique 2 Répartition par famille de spécialités des dépenses de soins courants
+de médecins spécialistes en ville (hors médecins généralistes) en 2025
+              Spécialités de « médecine »                           Spécialités de « chirurgie »
+              Spécialités de « plateaux techniques »                Spécialités « médico-chirurgicales »
+       En %
+100
+ 90             15
+                                        35                                                              33
+ 80
+                22                                            48
+ 70
+                                                                                   67
+ 60              3                      7                                                               11
+ 50                                     16                                                              10
+                                                              13
+ 40
+ 30             59
+                                        41                                                              47
+ 20                                                           38
+                                                                                   31
+ 10
+   0
+        Cabinets libéraux Cabinets libéraux Cabinets libéraux Centres de santé                      Ensemble
+           secteur 1          secteur 2      secteur 2 hors
+                           signataires de        Optam
+                               l'Optam
+Source > Drees, comptes de la santé.
+
+
+                                                                 La part des dépenses de consultations et
+Les dépenses liées aux contrats et                               visites est plus élevée en secteur 2
+assimilés ralentissent en 2025
+                                                                 La structure des dépenses de soins courants des
+En complément de leurs honoraires, les médecins                  spécialistes diffère en fonction du mode d’exercice.
+spécialistes en cabinet libéral reçoivent des                    En cabinet libéral en secteur 2, les consultations et
+rémunérations directes de l’Assurance maladie,                   visites représentent une part plus élevée des dé-
+pour un montant de 0,4 milliard d’euros de                       penses qu’en secteur 1 (47 % contre 32 %, gra-
+rémunérations au titre de contrats et assimilés de la            phique 3), tandis qu’en secteur 1 et en centres de
+part de l’Assurance maladie en 2025 (tableau 3).                 santé les actes techniques représentent plus de la
+                                                                 moitié des dépenses.
+Le montant de ces rémunérations ralentit en 2025
+(+3,5 %, après +12,4 % en 2024) du fait du ralentis-             La prise en charge des cotisations des profession-
+sement des rémunérations sur objectifs, contrats et              nels de santé par l’Assurance maladie, dont ne bé-
+intéressement (+6,4 % en 2025, après +9,8 % en                   néficient que les professionnels conventionnés en
+2024). L’aide financière à l’embauche d’assistants               secteur 1, représente 10 % des dépenses en centre
+médicaux augmente de 32,8 %, les financements                    de santé, et 6 % en cabinet libéral. Enfin, les télé-
+aux protocoles de coopération entre professionnels               consultations sont peu pratiquées par les médecins
+de santé de 29,3 %, et le forfait structure des méde-            spécialistes (1 %), comparativement aux médecins
+cins de 13,3 %.                                                  généralistes (3 % des dépenses) [fiche 11].
+
+ Tableau 3 Montants des contrats et assimilés des médecins spécialistes en ville
+(hors médecins généralistes)
+                                                                                                   En millions d’euros
+                                                                                  2021   2022    2023    2024   2025
+Contrats et assimilés                                                             225     263     307     346    358
+Rémunérations sur objectifs, contrats et intéressement                            107     124     136     149    159
+Structures territoriales de santé (CPTS et MSP)                                    20      37      51      69     56
+Aide à l'embauche d'assistants médicaux                                             6      10      20      36     47
+Protocoles de coopération entre professionnels de santé                             9      15      24      36     47
+Aide à la souscription d'une assurance en responsabilité civile professionnelle    35      36      36      37     30
+Forfaits médecin traitant (dont forfait patientèle médecin traitant [FPMT])        30      30      32      10     10
+Autres contrats et rémunérations assimilées                                        18      11       8      9       9
+CPTS : Communautés professionnelles territoriales de santé ; MPS : Maisons de santé pluriprofessionnelles.
+Source > Drees, comptes de la santé.
+
+
+
+
+                                       Les dépenses de santé en 2025 > Édition 2026 > Drees                        97
+===== Page 104 du PDF =====
+  13 Les soins de sages-femmes
+  13     Les soins de sages-femmes
+
+                   Fiche 13 •
+
+
+
+
+En 2025, les dépenses de soins de sages-femmes s’élèvent à 0,7 milliard d’euros,
+soit 0,2 % de la dépense courante de santé au sens international (DCSi). Elles
+progressent de nouveau plus rapidement que la DCSi (+6,7 % contre +3,3 %). En
+volume, les soins de sages-femmes augmentent un peu moins en 2025 que les
+années précédentes : +4,3 %, contre +7,9 % par an en moyenne depuis 2010. Cette
+croissance reflète les extensions successives de compétences attribuées aux
+sages-femmes ces dernières années. Les soins relatifs à la maternité et la grossesse
+étant pris en charge intégralement par l’Assurance maladie, les soins des sages-
+femmes sont majoritairement financés par la Sécurité sociale (88 % en 2025).
+
+Les soins de sages-femmes demeurent                              Depuis 2010, les prix des soins de sages-femmes
+soutenus en 2025                                                 contribuent assez peu à la croissance des dé-
+                                                                 penses, à l’exception des années de revalorisation
+La consommation de soins de sages-femmes                         des tarifs. Ainsi, en 2024, les prix des soins de
+s’élève en 2025 à 696 millions d’euros (tableau 1),              sages-femmes avaient augmenté de 7,3 % suite à
+soit 0,2 % de la dépense courante de santé au sens               la revalorisation de 25 % des forfaits d’interruption
+international (DCSi). Elle augmente de nouveau                   volontaire de grossesse (IVG).
+plus que la DCSi totale : +6,7 % en 2025, contre
++3,3. Elle ralentit toutefois par rapport à la période           En 2024, les sages-femmes ont bénéficié du forfait
+2015-2024 (+9,0 % en moyenne annuelle). La crois-                d’aide à la modernisation et à l’informatisation pour
+sance des soins de sages-femmes retrouve ainsi un                équiper numériquement leurs locaux, entraî-
+rythme similaire à celui de la période 2020-2023                 nantl’augmentation transitoire des contrats et assi-
+(+6,2 % en moyenne par an), après une croissance                 milés en 2024.
+exceptionnelle en 2024 (+14,1 %).
+                                                                 Au 1er janvier 2025, 11 900 sages-femmes exercent
+La croissance des soins de sages-femmes depuis                   une activité en ville, soit 3,5 % de plus qu’en
+2010 est dynamique en raison d’une hausse conti-                 2024 (tableau 2). Les sages-femmes exerçant en li-
+nue des volumes (graphique 1) et malgré la baisse                béral représentent un peu plus de la moitié des ef-
+des naissances en France (-2,1 % en 2025). En                    fectifs (55,3 %), tandis que 22,8 % des sages-
+moyenne, depuis 2010, les soins de sages-femmes                  femmes sont salariées (en centre de santé par
+ont augmenté de 7,9 % par an en volume. Cette                    exemple) et 21,9 % exercent une activité mixte
+hausse importante témoigne du virage ambulatoire                 (avec une part de salariat et une part en libéral). La
+en matière de soins liés à la maternité et au suivi              croissance des effectifs de sages-femmes salariées
+post-accouchement. Les soins de sages-femmes                     est plus marquée (+7,9 % en moyenne annuelle de-
+ralentissent toutefois en 2025 : +4,3 % en volume,               puis 2021). En 2025, les soins des sages-femmes
+soit le plus faible taux de croissance depuis 2010.              en centre de santé représentent 3,9 % des soins de
+                                                                 sages-femmes en ville.
+
+Tableau 1 Consommation de soins de sages-femmes
+                                                                                     Évolution      Évolution
+                                                                                                                 Part
+                                2015    2021    2022     2023       2024     2025      2025         2015-2024
+                                                                                                                (en %)
+                                                                                      (en %)          (en %)
+Soins des sages-femmes
+                                301     501      537      572        652     696        +6,7          +9,0      100,0
+(en millions d'euros)
+Honoraires                      281     474      508      542        610     662        +8,5          +9,0       95,2
+IVG médicamenteuses
+                                 0       2        3        4          5       6        +17,5                     0,8
+en ville
+Contrats et assimilés            2       9       12        12        21       8         -60,8         +28,6      1,2
+Prise en charge des
+                                 18      16      14        13        16       19       +22,6          -1,6       2,8
+cotisations
+Évolution (en %)                +12,5   +4,1    +7,1      +6,5      +14,1    +6,7
+   dont volume (en %)           +12,5   +4,7    +6,7      +5,8      +6,3     +4,3
+   dont prix (en %)              0,0    -0,5    +0,4      +0,6      +7,3     +2,3
+Sources > Drees, comptes de la santé ; Statistique mensuelle de la Cnam pour les indices de prix.
+
+
+
+
+102                    Les dépenses de santé en 2025 > Édition 2026 > Drees
+===== Page 108 du PDF =====
+  14 Les soins et prothèses dentaires
+  14      Les soins et prothèses dentaires
+
+                    Fiche 14 •
+
+
+
+
+En 2025, les soins et prothèses dentaires représentent une dépense de 16,4 milliards
+d’euros, soit 4,6 % de la dépense courante de santé au sens international (DCSi).
+Ces dépenses ralentissent en 2025 (+2,5 %, après +3,2 % en 2024), malgré la
+revalorisation des prix des soins conservateurs, en raison du repli des volumes
+(-0,2 %). Les soins et prothèses dentaires sont davantage fournis en centre de santé
+(16,2 %) que les autres soins de la DCSi. Si la Sécurité sociale finance une part
+majoritaire des soins dentaires, elle participe moins au financement des prothèses
+dentaires, que les organismes complémentaires (OC) prennent en charge à 62 %.
+
+La consommation de soins et de                                      fournis par les médecins spécialistes des soins den-
+prothèses dentaires ralentit en 2025                                taires : stomatologues, chirurgiens maxillo-faciaux,
+                                                                    chirurgiens maxillo-faciaux stomatologues, chirur-
+La consommation de soins et prothèses dentaires                     giens oraux. Cette dernière catégorie de profession-
+représente, en 2025, 16,4 milliards d’euros, soit                   nels représente 1,2 % des soins, et ces différentes
+4,6 % de la dépense courante de santé au sens in-                   professions exercent plutôt en établissement de
+ternational (DCSi) [tableau 1]. Elle comprend les                   santé qu’en ville (que ce soit en cabinet libéral ou en
+soins et prothèses fournis en ville (c’est-à-dire hors              centre de santé). Les dépenses de prévention (exa-
+soins hospitaliers) par des chirurgiens-dentistes                   mens bucco-dentaires, dont les bilans M’T Dents),
+(sans spécialisation, spécialisés en chirurgie orale                estimées à 0,1 milliard d’euros en 2025, ne sont pas
+ou en médecine bucco-dentaire), qui représentent                    comptabilisées dans la consommation de soins et
+84,2 % de la consommation, les soins fournis par les                prothèses dentaires (fiche 27).
+orthodontistes (11,3 %) et les soins et prothèses
+
+
+ Tableau 1 Consommation de soins et prothèses dentaires
+                                                                                                      Évolution
+                                                                                         Évolution
+                                                                                                        2015-      Part
+                                 2015     2021     2022     2023        2024     2025      2025
+                                                                                                        2024      (en %)
+                                                                                          (en %)
+                                                                                                       (en %)
+ Soins et prothèses
+ dentaires                       12 081   14 386   14 811   15 464     15 961   16 365      +2,5        +3,1       100,0
+ (en millions d'euros)
+ Honoraires                      11 712   13 959   14 300   14 948     15 374   15 819      +2,9        +3,1       96,7
+      Honoraires des
+      chirurgiens-                nd      12 086   12 377   12 957     13 334   13 776      +3,3                   84,2
+      dentistes
+      Honoraires des
+                                  nd      1 689    1 743    1 804      1 854    1 852       -0,1                   11,3
+      orthodontistes
+      Honoraires des
+      médecins
+                                  155      185      181      187        187      190        +1,7        +2,1        1,2
+      spécialistes des
+      soins dentaires
+ Contrats et assimilés            41       91       128      157        195      141       -27,8        +18,9       0,9
+ Prise en charge des
+                                  327      336      382      359        391      405        +3,4        +2,0        2,5
+ cotisations
+ Évolution (en %)                 +1,5    +16,9     +3,0     +4,4       +3,2     +2,5
+      dont volume (en %)          +0,4    +16,4     +1,7     +3,6       +1,9     -0,2
+      dont prix (en %)            +1,1     +0,4     +1,2     +0,8       +1,3     +2,7
+ Dépenses
+                                  92       145      136      146        165      147       -10,9        +6,7
+ de prévention
+nd : non disponible.
+Note > Les dépenses de prévention sont commentées dans la fiche 27. Avant 2021, les orthodontistes sont comptabilisés
+avec les chirurgiens-dentistes.
+Sources > Drees, comptes de la santé ; Statistique mensuelle de la Cnam pour les indices de prix.
+
+
+
+
+106                     Les dépenses de santé en 2025 > Édition 2026 > Drees
+===== Page 117 du PDF =====
+                                                                                                    Les soins infirmiers           15
+
+
+
+
+Tableau 1 Consommation de soins infirmiers
+
+                                                                                       Évolution       Évolution
+                                                                                                                        Part
+                                2015     2021      2022    2023    2024     2025         2025          2015-2024
+                                                                                                                       (en %)
+                                                                                        (en %)           (en %)
+ Soins infirmiers
+                                4 670    6 046     6 084   5 994   5 944    5 830         -1,9            +2,7         100,0
+ (en millions d'euros)
+ Honoraires                     4 355    5 694     5 726   5 634   5 618    5 464         -2,7            +2,9          93,7
+     Soins des infirmières      4 355    4 545     4 569   4 507   4 414    4 316         -2,2            +0,2          74,0
+     Frais de déplacement        nd      1 149     1 157   1 126   1 203    1 147         -4,7                          19,7
+ Contrats et assimilés           35       70        91     145      116      146         +26,1           +14,3          2,5
+ Prise en charge des
+                                 280     282       267     215      211      220         +4,2             -3,1          3,8
+ cotisations
+ Évolution (en %)               +6,5     +2,6      +0,6    -1,5     -0,8     -1,9
+     dont volume (en %)         +6,5     +1,9      -0,1    -1,6     -2,8     -2,0
+     dont prix (en %)            0,0     +0,7      +0,7    +0,2     +2,0     +0,1
+ Soins de longue durée           nd      4 270     4 388   4 741   5 257    5 639        +7,3                          100,0
+ Dépenses de prévention          433     1 402     967     623      532      519          -2,3            +2,3         100,0
+nd : non disponible.
+1. Les soins infirmiers dans le champ de la consommation de soins et de biens médicaux n'incluent pas les soins de longue
+durée (fiche 26) fournis par des infirmières (services de soins infirmiers à domicile [SSIAD], actes infirmiers de soins, bilans
+de soins infirmiers, actes médico-infirmiers externalisés).
+2. Les soins infirmiers dans le champ de la consommation de soins et de biens médicaux n'incluent pas les dépenses de
+vaccination (fiche 27) réalisées par des infirmières.
+Note > Les frais de déplacement sont agrégés avec les soins des infirmières en rétropolation. Les soins infirmiers de longue
+durée ne sont pas isolables en rétropolation.
+Sources > Drees, comptes de la santé ; Statistique mensuelle de la Cnam pour les indices des prix.
+
+
+
+Graphique 1 Décomposition de l’évolution des soins infirmiers entre volume et prix
+
+                                                 Volume            Prix             Valeur
+       En %
+  10
+
+
+   8
+
+
+   6
+
+
+   4
+
+
+   2
+
+
+   0
+
+
+  -2
+
+
+  -4
+        2011 2012 2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023 2024 2025
+Note > La croissance des soins infirmiers présente une potentielle rupture de série en 2021, dans la mesure où l’éventuel
+différentiel de croissance entre soins infirmiers courants et soins infirmiers de longue durée n’est pas connu avant cette date.
+Sources > Drees, comptes de la santé ; Statistique mensuelle de la Cnam pour les indices des prix.
+
+
+
+
+                                        Les dépenses de santé en 2025 > Édition 2026 > Drees                               115
+===== Page 120 du PDF =====
+  16 Les soins de kinésithérapie
+   16     Les soins de kinésithérapie
+
+                    Fiche 16 •
+
+
+
+
+En 2025, la consommation de soins de kinésithérapie en ville, hors soins de longue
+durée, s’élève à 6,7 milliards d’euros, soit 1,9 % de l’ensemble de la dépense
+courante de santé au sens international (DCSi). Elle augmente de 4,7 % par rapport
+à 2024, davantage que la DCSi (+3,3 %). Le volume d’activité ralentit, mais reste
+dynamique (+4,7 %), tandis que les prix se stabilisent (+0,4 %). Les honoraires
+représentent 96 % des dépenses de kinésithérapie. La Sécurité sociale finance
+67,8 % des soins, les organismes complémentaires 19,0 % et les ménages 13,0 % Le
+taux de reste à charge des soins de kinésithérapie augmente depuis 2022.
+
+Les dépenses de soins courants de                                en 2023) [graphique 1]. Les prix sont relativement
+kinésithérapie restent dynamiques en 2025                        stables depuis 2022, sauf en 2024, où ils ont aug-
+                                                                 menté de 2,1 %, à la suite de la revalorisation tari-
+En 2025, la consommation de soins courants de ki-                faire entrée en vigueur le 1er janvier 2024. En 2025,
+nésithérapie en ville s’établit à 6,7 milliards d’euros          les prix augmentent de 0,4 %.
+(tableau 1), soit 1,9 % de la dépense courante de
+santé au sens international (DCSi). Elle inclut les dé-          Les honoraires représentent 96 % des dépenses de
+penses de kinésithérapie en ville (en cabinet libéral            kinésithérapie. En 2025, L’Assurance maladie prend
+et en centre de santé1), mais pas l’activité dans les            en charge 200 millions d’euros de cotisations so-
+structures de rééducation comme les services de                  ciales pour les kinésithérapeutes, et verse égale-
+soins médicaux et de réadaptation (SMR). La con-                 ment 60 millions d’euros pour des contrats et assi-
+sommation de soins de kinésithérapie au domicile                 milés.
+du patient est exclue, et comptabilisée comme soins
+de longue durée (fiche 26). Elle s’élève à 1,2 milliard          Les actes de kinésithérapie ostéo-articulaire (réédu-
+d’euros en 2025, soit 15,3 % de l’activité globale des           cation des affections orthopédiques et rhumatolo-
+kinésithérapeutes en ville.                                      giques) représentent les deux tiers des honoraires
+                                                                 des kinésithérapeutes en 2025 (4,3 milliards d’eu-
+Les dépenses de soins de kinésithérapie sont de                  ros) [graphiques 2]. Le reste des honoraires se ré-
+nouveau dynamiques en 2025 (+4,7 %), à un rythme                 partit entre les actes de masso-kinésithérapie
+toutefois moins soutenu que les années précé-                    (1,3 milliard, soit 20 % des dépenses globales) et les
+dentes (+8,3 % en 2024, +7,9 % en 2023). Ce ralen-               autres actes de kinésithérapie (0,8 milliard, 12 %
+tissement est porté par celui du volume d’activité               des soins courants).
+(+4,2 % en 2025, après +6,1 % en 2024 et +8,0 %
+
+
+Tableau 1 Consommation de soins de kinésithérapie en ville
+                                                                                     Évolution     Évolution
+                                                                                                                   Part
+                                 2015    2021    2022     2023     2024     2025       2025        2015-2024
+                                                                                                                  (en %)
+                                                                                      (en %)         (en %)
+ Soins de kinésithérapie
+                                 4 363   5 235   5 472   5 906     6 399   6 696        +4,7          +4,3        100,0
+ (en millions d'euros)
+ Honoraires                      4 165   5 031   5 203   5 677     6 094   6 429        +5,5          +4,3         96,0
+ Contrats et assimilés            24      48      59       71       95       64        -32,3          +16,3         1,0
+ Prise en charge des
+                                 174     155     210      157       210     203         -3,5          +2,1          3,0
+ cotisations
+ Évolution (en %)                +3,8    +18,0   +4,5     +7,9      +8,3    +4,7
+      dont volume (en %)         +3,8    +21,2   +4,4     +8,0      +6,1    +4,2
+      dont prix (en %)            0,0    -2,7    +0,1      0,0      +2,1    +0,4
+ Soins de longue durée            nd     1 215   1 196   1 211     1 235   1 208        -2,2
+nd : non disponible.
+Note > Les soins de longue durée de kinésithérapie ne sont pas isolables avant 2021. Les dépenses de contrats et assimilés
+sont partiellement connues pour l’année 2025 et susceptibles de révisions.
+Lecture > En 2025, la consommation de soins de kinésithérapie s’élève à 6,7 milliards d'euros, dont 0,2 milliard d’euros de
+prise en charge des cotisations sociales par l'Assurance maladie.
+
+
+1 Les soins courants de kinésithérapie réalisés en
+centre de santé ne représentent que 0,1 % de la dé-
+pense totale (10 millions d’euros en 2025).
+
+
+
+118                     Les dépenses de santé en 2025 > Édition 2026 > Drees
+===== Page 130 du PDF =====
+  18
+   18     Les analyses et prélèvements en laboratoire de biologie médicale
+                    Fiche 18 •   Les analyses et prélèvements en
+                                 laboratoire de biologie médicale
+
+
+En 2025, les dépenses d’actes en laboratoire de biologie médicale de ville (analyses et
+prélèvements) s’élèvent à 4,9 milliards d’euros, soit 1,4 % de la dépense courante de
+santé au sens international (DCSi). Elles diminuent pour la deuxième année consécu-
+tive (-1,3 % après -1,2 % en 2024), en raison d’une baisse importante des prix (-9,3 %),
+compensée par une croissance à prix constants importante (+8,9 % en volume). Le
+financement public de ces actes diminue en 2025, passant de 70,3 % à 69,2 %, tandis
+que le taux de participation directe des ménages augmente (de 5,8 % à 8,0 %).
+
+Les dépenses d‘actes de laboratoires de                            dépenses de prévention (dépistages en labora-
+biologie médicale diminuent de nouveau                             toires) sont exclues du périmètre de dépenses re-
+                                                                   tenu ici (fiche 27) ; elles s’élèvent à 0,4 milliard d’eu-
+La consommation d’actes de laboratoires d’ana-                     ros en 2025.
+lyses biologiques en ville s’élève à 4,9 milliards d’eu-           En 2025, les dépenses de laboratoires diminuent de
+ros en 2025 (tableau 1), soit 1,4 % de la dépense                  nouveau (-1,3 %, après -1,2 % en 2024). Cette dimi-
+courante de santé au sens international (DCSi). Ces                nution en 2025 est due à l’effet en année pleine de
+dépenses correspondent aux analyses et prélève-                    la baisse des tarifs de certains actes en sep-
+ments effectués en laboratoire de ville, les analyses              tembre 2024 : les prix reculent de 9,3 % en 2025,
+en laboratoire au sein d’établissements de santé                   après avoir diminué de 8,1 % en 2024. Les prix sont
+étant comptabilisées au sein des soins hospitaliers                tendanciellement orientés à la baisse, avec une
+(fiches 8 et 9). Les analyses et prélèvements effec-               nette accentuation depuis 2021, s’inscrivant à -9,2%
+tués par des professionnels de laboratoire, c’est-à-               par an en moyenne (graphique 1). À l’inverse, la
+dire sous la supervision médicale de directeurs de                 consommation d’actes de laboratoire s’avère très
+laboratoire, représentent 94 % des dépenses. Les                   dynamique en volume (+11,2 % en moyenne depuis
+honoraires des anatomo-cytopathologistes, méde-                    2021).
+cins spécialistes de l’analyse des tissus et des cel-
+lules, également professionnels des analyses et                    Les laboratoires de biologie médicale reçoivent éga-
+prélèvements de biologie médicale, en constituent                  lement des rémunérations directes de l’Assurance
+5 % des dépenses. Les rémunérations directes de                    maladie, au titre de contrats et assimilés, pour un
+l’Assurance maladie (contrats et assimilés, prise en               montant résiduel (0,1 % de la dépense totale).
+charge des cotisations des professionnels conven-
+tionnés) représentent 1 % de la dépense totale. Les
+
+
+Tableau 1 Consommation d’actes des laboratoires de biologie médicale
+                                                                                         Évolution     Évolution
+                                                                                                                      Part
+                                    2015    2021    2022    2023       2024     2025       2025        2015-2024
+                                                                                                                     (en %)
+                                                                                          (en %)         (en %)
+ Actes des laboratoires
+ de biologie médicale               4 476   4 903   4 841   5 018      4 959   4 896        -1,3          +1,1        100,0
+ (en millions d'euros)
+ Analyses et prélèvements           4 456   4 878   4 813   4 992      4 932   4 877        -1,1          +1,1        99,6
+      Par des professionnels
+                                    4 213   4 638   4 569   4 743      4 678   4 615        -1,4          +1,2        94,2
+      de laboratoires
+      Par des anatomo-
+                                     243    239     245     249         254     263        +3,4           +0,5         5,4
+      cytopathologistes
+ Contrats et assimilés                1      5       5       6           6        3        -51,6         +31,5         0,1
+ Prise en charge des
+                                     19      21      23      21          21      16        -25,1          +1,4         0,3
+ cotisations
+ Évolution (en %)                   +0,3    +4,8    -1,3     3,7        -1,2    -1,3
+    dont volume (en %)              +1,0    +16,5   +11,3   +12,0       +7,6    +8,9
+    dont prix (en %)                 -0,7   -10,0   -11,3   -7,4        -8,1    -9,3
+ Dépenses de prévention              245    4 579   2 582   517         396     364         -7,9          +5,5
+Sources > Drees, comptes de la santé ; Insee pour les indices de prix.
+
+
+
+
+128                     Les dépenses de santé en 2025 > Édition 2026 > Drees
+===== Page 134 du PDF =====
+19     L’imagerie médicale
+
+
+
+     moyenne, un rythme supérieur à celui de la DCSi              Au cours de la période 2015-2024, les dépenses ont
+     (3,2 % en moyenne).                                          progressé de 4,0 % par an en moyenne en valeur,
+     En 2025, l’accroissement des dépenses d’imagerie             avec une croissance portée par les volumes. La de-
+     médicale (+4,2 %) provient essentiellement du vo-            mande en imagerie médicale s’explique notamment
+     lume (graphique 1), les prix sont en légère baisse           par le vieillissement de la population, la prévalence
+     (-0,5 %). L’augmentation en volume demeure dyna-             des maladies chroniques et l’accentuation des cam-
+     mique (+4,7 %), en léger ralentissement par rapport          pagnes de prévention et de dépistage
+     à 2024 (+5,6 %).                                             (Igas-IGF, 2025).
+
+
+     Tableau 1 Consommation d’imagerie médicale
+                                                                                                Évolution
+                                                                                    Évolution               Structure
+                                                                                                moyenne
+                                 2015    2021     2022    2023    2024    2025        2025                    2025
+                                                                                                2015-2024
+                                                                                     (en %)                  (en %)
+                                                                                                  (en %)
+      Imagerie médicale
+                                 3 891   4 642   4 850    5 172   5 528   5 761        +4,2       +4,0        100,0
+      (en millions d’euros)
+      Honoraires                 3 707   3 109   3 204    3 405   3 559   3 703        +4,1       -0,5         64,3
+           Honoraires des
+                                  nd     2 821   2 906    3 070   3 209   3 333        +3,9       -1,6         57,8
+           radiologues
+           Honoraires des
+                                  nd     289      298     335      350     371         +5,9                    6,4
+           médecins nucléaires
+      Forfaits techniques         nd     1 329   1 427    1 568   1 762   1 867        +6,0                    32,4
+      Contrats et assimilés       21      25      31       40      47      43          -7,7       +9,3         0,8
+      Prise en charge des
+                                 163     178      187     160      160     147         -8,1       -0,2         2,5
+      cotisations
+      Évolution (en %)           -2,2    +16,3    +4,5    +6,7    +6,9    +4,2
+           dont volume (en %)    -0,9    +16,5    +4,5    +6,7    +5,6    +4,7
+           dont prix (en %)      -1,3    -0,2     0,0      0,0    +1,2     -0,5
+     nd : non disponible.
+     Note > Avant 2021, les forfaits techniques et honoraires par professionnel de santé ne sont pas distingués.
+     Lecture > En 2025, la consommation d'imagerie médicale s’élève à 5,8 milliards d'euros, dont 3,3 milliards d’euros
+     d'honoraires des radiologues.
+     Sources > Drees, comptes de la santé ; Statistique mensuelle de la Cnam pour les indices des prix.
+
+
+
+      Graphique 1 Décomposition de l'évolution de la consommation d'imagerie médicale
+     entre volume et prix
+
+                                                 Volume           Prix            Valeur
+             En %
+      20
+
+
+      15
+
+
+      10
+
+
+       5
+
+
+       0
+
+
+      -5
+
+
+     -10
+              2011 2012 2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023 2024 2025
+     Lecture > Les dépenses d'imagerie médicale augmentent de 4,2 % en 2025. Cette hausse se décompose en une hausse de
+     4,7 % du volume et une baisse de 0,5 % du prix.
+     Sources > Drees, comptes de la santé ; Statistique mensuelle de la Cnam pour les indices de prix.
+
+
+
+
+     132                  Les dépenses de santé en 2025 > Édition 2026 > Drees
+===== Page 137 du PDF =====
+  20 Les transports sanitaires
+                                                                                   Les transports sanitaires       20
+
+                    Fiche 20 •
+
+
+
+
+La consommation de transports sanitaires en ville s’élève à 6,9 milliards d’euros en
+2025, soit 1,9 % de la dépense courante de santé au sens international (DCSi). Elle
+diminue légèrement (-0,1 %). Les dépenses reculent de nouveau en volume (-0,8 %,
+après -0,5 % en 2024). Depuis dix ans, la part des taxis conventionnés a progressé
+de 12 points au détriment des ambulances et des véhicules sanitaires légers. Les
+dépenses de transports sanitaires sont prises en charge par l’Assurance maladie à
+93 %, un niveau élevé en lien avec une proportion importante d’exonérations du
+ticket modérateur.
+
+La consommation de transports sanitaires
+diminue légèrement en 2025                                       En 2025, la consommation de transports sanitaires
+                                                                 en ambulatoire s’élève à 6,9 milliards d’euros en va-
+La consommation de transports sanitaires désigne                 leur (tableau 1). Elle diminue en 2025 (-0,1 %), pour
+ici les transports sanitaires réalisés en ville, c’est-à-
+                                                                 la première fois depuis la crise sanitaire. Les dé-
+dire par des transporteurs privés, des taxis conven-
+                                                                 penses de trajets augmentent de 1,0 % en 2025,
+tionnés ou les patients eux-mêmes si les frais enga-
+                                                                 mais les contrats et assimilés baissent de 10 % (voir
+gés font l’objet d’un remboursement. Cela exclut
+                                                                 infra). Globalement, la consommation de transports
+l’activité de transport sanitaire de deux principaux
+                                                                 sanitaires avait fortement ralenti en 2024 (+2,4 %
+acteurs :
+                                                                 après +10,4 % en 2023). Depuis 2021, la consom-
+• Les structures mobiles d’urgence et de réanima-                mation de transports sanitaires augmentait forte-
+    tion (SMUR) qui, en tant que services hospita-               ment (+17,7 % en 2021, +7,6 % en 2022), après
+    liers, sont comptabilisées par les comptes de                s’être repliée en 2020 (-6,4 %) au début de l’épidé-
+    santé dans les soins hospitaliers publics ;                  mie du Covid-19 (graphique 1). En 2025, le rythme
+• Les services départementaux d’incendie et de se-               d’évolution s’établit ainsi en deçà de la moyenne ob-
+    cours (SDIS).                                                servée dans les années 2010 (+3,4 % par an entre
+                                                                 2010 et 2019).
+Entre 2015 et 2024, les dépenses de transports sa-
+nitaires ont augmenté de 4,4 % par an en moyenne,                En 2025, les prix progressent de 0,7 %, soit leur plus
+soutenues par une croissance en volume et en prix.               faible taux de croissance depuis 2020. La crois-
+La croissance en volume est notamment portée par                 sance des prix un peu plus que compensée par le
+le vieillissement de la population, qui accroît le be-           repli de la consommation en volume (-0,8 %) qui
+soin de transports sanitaires. Elle l’est aussi par un           s’inscrit dans la rupture de tendance initiée en 2024,
+effet de structure : même si la part des trajets en am-          les années de sortie de crise sanitaire présentant
+bulances diminue, celle des taxis conventionnés                  des dynamiques fortes en volume.
+progresse au détriment des véhicules sanitaires lé-
+gers (VSL), dont le prix unitaire est moins élevé pour
+les trajets assis.
+
+Tableau 1 Consommation de transports sanitaires
+
+                                                                                                Évolution
+                                                                                    Évolution                Structure
+                                                                                                moyenne
+                                 2015     2021   2022    2023      2024    2025       2025                     2025
+                                                                                                2015-2024
+                                                                                     (en %)                   (en %)
+                                                                                                  (en %)
+ Transports sanitaires
+                                 4 672   5 649   6 079   6 710     6 872   6 867      -0,1        +4,4         100,0
+ (en millions d’euros)
+ Trajets                         4 475   5 456   5 689   5 936     6 203   6 267      +1,0        +3,7          91,3
+ Contrats et assimilés           197      193    390     774       669      600       -10,3       +14,5         8,7
+ Évolution (en %)                +4,4    +17,7   +7,6    +10,4     +2,4     -0,1
+    dont volume (en %)           +1,4    +16,0   +4,4    +6,5      -0,5     -0,8
+    dont prix (en %)             +3,0     +1,5   +3,1    +3,6      +2,9    +0,7
+Lecture > En 2025, la consommation de transports sanitaires s’élève à 6,9 milliards d'euros, dont 0,6 milliard d’euros de
+contrats et assimilés.
+Sources > Drees, comptes de la santé ; Statistique mensuelle de la Cnam pour les indices de prix.
+
+
+
+
+                                         Les dépenses de santé en 2025 > Édition 2026 > Drees                          135
+===== Page 139 du PDF =====
+                                                                                         Les transports sanitaires            20
+
+
+
+Graphique 2 Consommation de transports sanitaires (hors contrats et assimilés) par
+mode de transport
+          Ambulances          Taxis conventionnés          Véhicules sanitaires légers          Autres véhicules
+
+         En millions d'euros
+7 000
+
+6 000
+
+5 000
+
+4 000
+
+3 000
+
+2 000
+
+1 000
+
+     0
+         2010 2011 2012 2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023 2024 2025
+
+Source > Drees, comptes de la santé.
+
+
+
+Tableau 2 Montants des contrats et assimilés des transports sanitaires
+
+                                                                                                     En millions d’euros
+                                                                2021         2022        2023        2024         2025
+ Contrats et assimilés                                           193         390          774         669          600
+ Indemnités de garde ambulancière                                135         274          544         554          572
+ Aide transitoire des Agences régionales de santé                 54         112          192          88           0
+ Contrats de bonne pratique                                       3            4          36           26          28
+ Autres contrats et rémunérations assimilées                      1            1           1           1            0
+Note > Les montants d'indemnités de garde ambulancière comprennent les montants de garde ambulancière stricto sensu,
+et les montants versés au titre du dispositif de transports urgents pré-hospitaliers (TUPH), qui a progressivement remplacé
+ces dernières à partir de la mi-2022.
+Source > Drees, comptes de la santé.
+
+                                                               remboursement légal de la Sécurité sociale a baissé
+Du fait des ALD, une prise en charge                           de 10 points, passant de 65 % à 55 %. Du fait des
+quasi intégrale par la Sécurité sociale                        exonérations, cette mesure a eu un effet limité sur le
+Les dépenses de transports sanitaires sont                     montant de transports sanitaires financé par la
+essentiellement prises en charge par la Sécurité               Sécurité sociale en 2024 (environ -1 %).
+sociale : en 2025, celle-ci finance 93,1 % de la
+dépense (tableau 3). Cette prise en charge élevée              De même, le doublement des franchises médicales
+s’explique par le profil des patients transportés,             en mars 2024 a un effet négligeable sur les dé-
+souvent touchés par des affections de longue durée             penses de la Sécurité sociale en transports sani-
+                                                               taires. Même si leur valeur unitaire a augmenté de 2
+et exonérés du ticket modérateur de ce fait. À cela
+                                                               à 4 euros, leur plafond annuel est resté inchangé
+s’ajoute la gratuité des transports sanitaires
+                                                               (50 euros). Le montant de franchises sur des trans-
+urgents : les transports en ambulances privées
+                                                               ports sanitaires est passé de 34 millions d’euros en
+demandés par le service d'aide médicale urgente
+                                                               2023 à 39 millions d’euros en 2024. En 2025, il
+(Samu) sont pris en charge à 100 % depuis 2023.
+                                                               s’établit à 38 millions d’euros.
+En 2025, sur les 2,8 milliards d’euros de ticket
+                                                               Les organismes complémentaires financent 3,5 %
+modérateur au taux théorique de 55 % de la base de
+                                                               des dépenses de transports sanitaires en 2025.
+remboursement, 2,4 milliards sont financés par la
+                                                               Cette part diminuait tendanciellement entre 2010
+Sécurité sociale en raison des différentes
+                                                               et 2023, mais elle augmente en 2024 et en 2025 en
+exonérations prévues. En mai 2023, le taux de
+
+
+
+                                       Les dépenses de santé en 2025 > Édition 2026 > Drees                             137
+===== Page 144 du PDF =====
+21     Les médicaments en ambulatoire
+
+
+
+     Tableau 1 Consommation de médicaments en ambulatoire et autres rémunérations
+     des pharmaciens
+                                                                 2015          2021          2022          2023          2024        2025
+      Ensemble (en millions d’euros)                            31 138         30 883       32 344        33 167        34 494      34 947
+      Dépenses de médicaments                                   31 138         30 659       32 120        32 940        34 249      34 694
+      Médicaments remboursables                                 28 305         28 304       29 522        30 288        31 490      31 894
+         dont délivrés en ville avec prescription               26 337         24 389       26 448        28 246        29 785      31 082
+         dont délivrés en ville sans prescription                 nd            352           410           390           390         397
+         dont honoraires de dispensation en ville                 nd           3 929         4 076         4 115         4 182       4 206
+         dont délivrés à l'hôpital (rétrocédés)                 2 630          2 565         2 363         2 249         2 325       2 394
+         dont remises conventionnelles ou d’accès                -662          -2 930        -3 775       -4 712        -5 192      -6 185
+         dérogatoire1
+      Médicaments non remboursables                             2 833          2 355         2 598         2 652         2 760       2 800
+      Rémunérations forfaitaires et actes des                     nd            224           223           227           245         253
+      pharmaciens
+      Rémunérations forfaitaires des pharmaciens                  nd              23          222           223           221         226
+      Actes des pharmaciens                                       nd              1             2            4            24           27
+      Évolution (en %)                                           -1,9           +3,5          +4,7         +2,5          +4,0        +1,3
+         Partage volume-prix2
+                    dont volume (en %)                           +2,2           +5,6          +6,8         +4,1          +6,5        +3,7
+                    dont prix (en %)                             -4,0           -2,0          -1,9          -1,5          -2,3        -2,3
+         Partage quantité-prix moyen
+                    dont nombre de boîtes (en %)                  nd             nd           +4,1          -1,5         +0,1         -2,0
+                    dont prix moyen (en %)                        nd             nd           +0,6         +4,1          +3,9        +3,3
+     nd : non disponible.
+     1. Les remises comprennent les remises conventionnelles et les remises d’accès dérogatoires. Elles ne tiennent pas compte des versements
+     des laboratoires à l’Assurance maladie au titre de la clause de sauvegarde.
+     2. Dans le partage volume-prix des médicaments effectués dans les comptes de la santé, les remises sont comptabilisées dans l’effet
+     volume : ainsi, l’effet prix ne tient pas compte de l’évolution du taux de remise par médicament d’une année sur l’autre.
+     Note > Avant 2021, les dépenses liées aux rémunérations forfaitaires et aux actes des pharmaciens ainsi qu'aux médicaments
+     remboursables délivrés sans prescription et aux honoraires de dispensation sont incluses dans l'estimation des dépenses de mé dicaments
+     remboursables délivrés en pharmacie avec prescription. L’évolution en valeur de la consommation de médicaments en ambulatoire est
+     décomposée de deux manières : (1) en effet volume et effet prix et (2) en effet quantité (nombre de boîtes consommées) et prix moyen. Ce
+     deuxième partage met en valeur les dynamiques de quantités pures et les effets de structure affectant la consommation de médi caments
+     en ambulatoire. Les dépenses de médicaments présentées dans ce tableau excluent les dépenses brutes de produits immun isants,
+     classées en prévention, mais incluent les remises associées à ces médicaments.
+     Sources > Drees, comptes de la santé ; Insee pour les indices des prix.
+
+
+
+      Graphique 1 Évolution annuelle des indices des prix des médicaments remboursables
+     et non remboursables
+
+            En %                          Médicaments remboursables                     Médicaments non remboursables
+        8
+        6
+        4
+        2
+        0
+       -2
+       -4
+       -6
+             2011 2012 2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023 2024 2025
+
+     Note > L’indice des prix à la consommation est calculé à qualité constante. Il mesure la variation des prix des médicaments pour un panier
+     de médicaments constant. Il exclut par construction les nouveaux médicaments, en particulier les médicaments innovants parti culièrement
+     onéreux, dont la consommation est traitée comme une augmentation du volume dans les comptes de la santé. Dans le partage volu me-prix
+     des médicaments effectués dans les comptes de la santé, les remises sont comptabilisées dans l’effet volume : ainsi, l’effet prix ne tient
+     pas compte de l’évolution du taux de remise par médicament d’une année sur l’autre.
+     Lecture > En 2025, l'indice de prix des médicaments remboursables diminue de 2,8 %, et celui des médicaments non remboursables
+     augmente de 3,1 %.
+     Source > Insee.
+
+
+
+
+     142                  Les dépenses de santé en 2025 > Édition 2026 > Drees
+

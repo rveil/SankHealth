@@ -8,6 +8,7 @@ export function legendeDeLaVue(graphe, modele, perimetre) {
   const { noeuds } = elementsAffiches(graphe, perimetre);
   const sections = [
     { id: 'financeurs', titre: 'Financeurs', elements: [] },
+    { id: 'modes', titre: 'Modes de rémunération', elements: [] },
     { id: 'offreurs', titre: perimetre === 'csbm' ? 'Offreurs de soins' : 'Postes de dépenses', elements: [] },
     { id: 'intermediaires', titre: 'Intermédiaires', elements: [] },
     { id: 'destinations', titre: 'Destinations', elements: [] },
@@ -29,12 +30,15 @@ export function legendeDeLaVue(graphe, modele, perimetre) {
       ajouter(sections[0], 'f:' + n.id, court, f && f.color);
     } else if (n.kind === 'dest') {
       const gr = modele.GROUPS[n.group];
-      ajouter(sections[3], 'g:' + n.group, gr.label, gr.color);
+      ajouter(sections[4], 'g:' + n.group, gr.label, gr.color);
+    } else if (n.kind === 'mode') {
+      const c = modele.CATS[n.cat];
+      if (c) ajouter(sections[1], 'm:' + n.cat, 'Modes : ' + c.label.toLowerCase(), c.color);
     } else if (n.color) {
-      ajouter(sections[n.col === 2 ? 2 : 1], 'n:' + n.id, n.label, n.color);
+      ajouter(sections[n.col === 2 ? 3 : 2], 'n:' + n.id, n.label, n.color);
     } else {
       const c = modele.CATS[n.cat];
-      if (c) ajouter(sections[n.col === 2 ? 2 : 1], 'c:' + n.cat, c.label, c.color);
+      if (c) ajouter(sections[n.col === 2 ? 3 : 2], 'c:' + n.cat, c.label, c.color);
     }
   }
   return { sections: sections.filter(s => s.elements.length), estimation, ecart };

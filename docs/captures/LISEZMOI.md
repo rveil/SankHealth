@@ -60,6 +60,21 @@ Dossier `niveaux/`, échelle 2, ordinateur 1512 × 760 et téléphone (iPhone 13
 | `explorer-recherche`, `explorer-index` | « Explorer » : membres de niveau 2 sous leur offreur. |
 | `telephone-niveau-2` | Vue isolée et détaillée sur téléphone. |
 
+# Captures — version 0.15.0 (modes de rémunération)
+
+Dossier `remunerations/`, produites par `node outils/captures-remunerations.mjs` : ordinateur 1440 × 900 (échelle 1), téléphone (iPhone 13, 390 × 844), JPEG.
+
+| Capture | Ce qu'elle montre |
+|---|---|
+| `mg-par-mode` | Vue isolée des médecins généralistes par mode de rémunération (`?entite=mg&isoler=1&modes=1`) : honoraires, neuf lignes de contrats et assimilés, cotisations ; mise en avant traversant la colonne des modes. |
+| `mg-structures-fiche` | Fiche du mode « Structures territoriales de santé (CPTS et MSP) » : description (ACI MSP et CPTS), méthode, page de la source. |
+| `ms-par-mode` | Médecins spécialistes, imagerie comprise : douze modes. |
+| `cliniques-par-mode` | Cliniques privées : séjours MCO (GHS), SMR, psychiatrie, HAD, dialyse, produits en sus, honoraires ; séjours hachurés (partage complémentaires-ménages estimé). |
+| `pharmacies-par-mode` | Famille « Pharmacies » isolée, par mode : médicaments remboursables nets des remises, honoraires de dispensation, forfaits et actes, non remboursables. |
+| `mg-fiche` | Fiche des généralistes : rubrique « Modes de rémunération » de l'année, bouton « Par mode de rémunération ». |
+| `ch-fiche-lacune` | Fiche des centres hospitaliers : lacune documentée (valorisation au coût de production). |
+| `mg-par-mode-telephone` | Vue par mode au téléphone. |
+
 # Captures — démo enrichie et vidéo (version 0.16.0)
 
 Dossier `demo/`, produit par `node outils/captures-demo.mjs`. Ordinateur 1280 × 720 ; téléphone 390 × 844.

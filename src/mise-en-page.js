@@ -17,17 +17,23 @@ export function computeGraph(graphe, dims, yOver, familles) {
   const padL = dims.padL != null ? dims.padL : 120;
   const padR = dims.padR != null ? dims.padR : 240;
   const GGAP = dims.groupGap != null ? dims.groupGap : 16;
-  const maxCol = 3;
+  // Colonne des modes de rémunération (0,5, vue isolée d'un offreur) : elle
+  // prend une place entière entre les financeurs et les offreurs ; sans elle,
+  // les quatre colonnes gardent leur position d'origine.
+  const avecModes = Object.values(nodes).some(n => n.col === 0.5);
+  const maxCol = avecModes ? 4 : 3;
+  const rangCol = c => (avecModes ? (c < 0.5 ? c : c === 0.5 ? 1 : c + 1) : c);
 
   const usableW = w - padL - padR - nodeW;
-  const colX = c => padL + (usableW * c) / maxCol;
+  const colX = c => padL + (usableW * rangCol(c)) / maxCol;
+  const COLS = avecModes ? [0, 0.5, 1, 2, 3] : [0, 1, 2, 3];
 
   // ----- regrouper par colonne, ordonner -----
-  const byCol = { 0: [], 1: [], 2: [], 3: [] };
+  const byCol = Object.fromEntries(COLS.map(c => [c, []]));
   Object.values(nodes).forEach(n => byCol[n.col].push(n));
-  const groupKey = n => n.col === 1 ? (n.so || n.cat) : n.col === 3 ? n.group : (n.kind === 'ecart' ? 'ecart' : null);
+  const groupKey = n => n.col === 1 ? (n.so || n.cat) : n.col === 3 ? n.group : n.col === 0.5 ? n.groupe : (n.kind === 'ecart' ? 'ecart' : null);
   const orderVal = n => n.col === 1 ? (n.blockOrder * 1000 + n.order) : n.order;
-  [0, 1, 2, 3].forEach(c => byCol[c].sort((a, b) => orderVal(a) - orderVal(b)));
+  COLS.forEach(c => byCol[c].sort((a, b) => orderVal(a) - orderVal(b)));
   const hauteur = n => n.value + (n.excedent || 0);
 
   // écarts cumulés entre nœuds d'une colonne
@@ -40,24 +46,39 @@ export function computeGraph(graphe, dims, yOver, familles) {
   // ----- échelle verticale commune -----
   const availH = h - 2 * padY;
   let ky = Infinity;
-  [0, 1, 3].forEach(c => {
+  [0, 0.5, 1, 3].forEach(c => {
     const items = byCol[c];
+    if (!items) return;
     if (items.length < 2) return;
     const tot = items.reduce((s, n) => s + hauteur(n), 0);
     if (tot > 0) ky = Math.min(ky, (availH - colGaps(items)) / tot);
   });
   if (!isFinite(ky)) ky = 1;
+  // colonne des modes : un nœud y mesure au moins la hauteur de son libellé,
+  // pour que les petits modes (contrats, forfaits) restent lisibles ;
+  // l'échelle est réduite au besoin pour que la colonne tienne
+  const MIN_MODE = 13;
+  const minH = n => (n.col === 0.5 ? MIN_MODE : 3.5);
+  if (byCol[0.5] && byCol[0.5].length) {
+    const items = byCol[0.5], dispo = availH - colGaps(items);
+    for (let i = 0; i < 4; i++) {
+      const petits = items.filter(n => hauteur(n) * ky < MIN_MODE);
+      const grands = items.filter(n => hauteur(n) * ky >= MIN_MODE).reduce((s, n) => s + hauteur(n), 0);
+      if (petits.length * MIN_MODE + grands * ky <= dispo + 1e-6 || !grands) break;
+      ky = Math.max(1e-6, (dispo - petits.length * MIN_MODE) / grands);
+    }
+  }
 
   // ----- positionner -----
-  [0, 1, 2, 3].forEach(c => {
+  COLS.forEach(c => {
     const items = byCol[c];
     if (!items.length) return;
     const x = colX(c);
-    const stackH = items.reduce((s, n) => s + Math.max(3.5, hauteur(n) * ky), 0) + colGaps(items);
+    const stackH = items.reduce((s, n) => s + Math.max(minH(n), hauteur(n) * ky), 0) + colGaps(items);
     let y = padY + Math.max(0, (availH - stackH) / 2);
     items.forEach((n, i) => {
       if (i > 0) y += (groupKey(n) !== groupKey(items[i - 1]) ? GGAP : gap);
-      n.h = Math.max(3.5, hauteur(n) * ky);
+      n.h = Math.max(minH(n), hauteur(n) * ky);
       n.x = x; n.w = nodeW;
       n.y = (yOver[n.id] != null) ? yOver[n.id] : y;
       y += n.h;
@@ -82,7 +103,9 @@ export function computeGraph(graphe, dims, yOver, familles) {
   });
   const groups = Object.values(seen);
 
-  return { nodes, links, groups, ky, total: graphe.total, year: graphe.year, colX, maxCol, filtre: !!graphe.filtre, totalPerimetre: graphe.totalPerimetre != null ? graphe.totalPerimetre : graphe.total };
+  // colonne suivante (limite des libellés)
+  const suivante = c => COLS.find(x => x > c);
+  return { nodes, links, groups, ky, total: graphe.total, year: graphe.year, colX, maxCol, colonnes: COLS, suivante, avecModes, filtre: !!graphe.filtre, totalPerimetre: graphe.totalPerimetre != null ? graphe.totalPerimetre : graphe.total };
 }
 
 export function linkPath(l) {

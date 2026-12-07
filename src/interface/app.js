@@ -31,7 +31,7 @@ import { gabarit } from '../donnees.js';
 import { LIBELLES_STATUT } from '../statut.js';
 import { construireCsv } from '../export-csv.js';
 import { legendeDeLaVue } from '../legende.js';
-import { lireEtat, ecrireEtat, etatParDefaut, CHAMPS_ADRESSE, estMembre, detaillable } from '../etat.js';
+import { lireEtat, ecrireEtat, etatParDefaut, CHAMPS_ADRESSE, estMembre, detaillable, estMode, modesPossibles } from '../etat.js';
 import { etatEtape } from '../parcours.js';
 import { libelleFiltres, filtresActifs } from '../vue.js';
 import { PRORATA } from '../filtres.js';
@@ -124,31 +124,51 @@ export class App extends Component {
   };
   // Ouvre la vue d'une entité (fiche et diagramme centré sur elle) ; un membre
   // de niveau 2 s'ouvre dans la vue isolée et détaillée de son offreur.
+  // Un mode de rémunération s'ouvre dans la vue isolée de son offreur, par mode.
   ouvrirEntite = (id, changes = {}) => {
-    const M = this.props.modele, membre = estMembre(M, id) ? M.NIVEAUX.membre(id) : null;
-    this.setState({ entite: membre ? membre.parent : id, panneau: 'fiche', isoler: !!membre, detailler: !!membre, hoverNode: null, yOver: {}, z: 1, px: 0, py: 0, ...changes });
+    const M = this.props.modele, membre = estMembre(M, id) ? M.NIVEAUX.membre(id) : null, mode = estMode(M, id);
+    this.setState({ entite: membre ? membre.parent : id, panneau: 'fiche', isoler: !!membre || mode, detailler: !!membre, modes: mode, hoverNode: null, yOver: {}, z: 1, px: 0, py: 0, ...changes });
   };
-  quitterEntite = () => this.setState({ entite: null, isoler: false, detailler: false, panneau: this.state.panneau === 'fiche' ? null : this.state.panneau });
+  quitterEntite = () => this.setState({ entite: null, isoler: false, detailler: false, modes: false, panneau: this.state.panneau === 'fiche' ? null : this.state.panneau });
   // Choix d'un nœud du diagramme : sa fiche ; une autre entité n'est pas détaillée.
-  choisirNoeud = (id, changes = {}) => this.setState({ entite: id, panneau: 'fiche', ...(id !== this.state.entite ? { detailler: false } : {}), ...changes });
+  // Dans la vue par mode de rémunération, les modes restent affichés tant que
+  // l'entité choisie en a (un mode, l'offreur, un de ses membres).
+  choisirNoeud = (id, changes = {}) => {
+    const S = this.state, M = this.props.modele;
+    const modes = estMode(M, id) || (S.modes && S.isoler && modesPossibles(M, id, S.perimetre));
+    this.setState({ entite: id, panneau: 'fiche', modes, ...(id !== S.entite ? { detailler: false } : {}), ...changes });
+  };
   // « N'afficher que ses flux » : un membre n'existe que dans la vue isolée,
   // la quitter revient à son offreur.
   basculerIsolement = () => {
     const S = this.state, M = this.props.modele;
     if (!S.isoler) { this.setState({ isoler: true, yOver: {}, hoverNode: null }); return; }
-    this.setState({ isoler: false, detailler: false, entite: estMembre(M, S.entite) ? M.NIVEAUX.membre(S.entite).parent : S.entite, yOver: {}, hoverNode: null });
+    const parent = estMembre(M, S.entite) ? M.NIVEAUX.membre(S.entite).parent : estMode(M, S.entite) ? M.MODES.mode(S.entite).parent : S.entite;
+    this.setState({ isoler: false, detailler: false, modes: false, entite: parent, yOver: {}, hoverNode: null });
+  };
+  // « Par mode de rémunération » (vue isolée d'un offreur) : un mode choisi
+  // n'existe que dans cette vue, la quitter revient à son offreur.
+  basculerModes = () => {
+    const S = this.state, M = this.props.modele;
+    if (S.modes && S.isoler) {
+      this.setState({ modes: false, entite: estMode(M, S.entite) ? M.MODES.mode(S.entite).parent : S.entite, yOver: {}, hoverNode: null });
+      return;
+    }
+    // « Par mode » et « Détailler » sont exclusifs
+    this.setState({ modes: true, isoler: true, detailler: false, yOver: {}, hoverNode: null });
   };
   // Fil d'Ariane : remonte au niveau id ; dans la vue isolée, ce niveau est
   // détaillé (l'entité quittée reste visible parmi ses voisines).
   remonter = id => {
     const S = this.state;
-    this.setState({ entite: id, detailler: S.isoler && detaillable(this.props.modele, id, S.perimetre), hoverNode: null, yOver: {} });
+    this.setState({ entite: id, detailler: S.isoler && detaillable(this.props.modele, id, S.perimetre), modes: S.isoler && S.modes && modesPossibles(this.props.modele, id, S.perimetre), hoverNode: null, yOver: {} });
   };
   // Changement de périmètre : pas de niveau 2 en ONDAM.
   choisirPerimetre = p => {
     const S = this.state, M = this.props.modele;
-    const entite = p === 'ondam' && estMembre(M, S.entite) ? M.NIVEAUX.membre(S.entite).parent : S.entite;
-    this.setState({ perimetre: p, entite, detailler: S.detailler && detaillable(M, entite, p) });
+    const entite = p === 'ondam' && estMembre(M, S.entite) ? M.NIVEAUX.membre(S.entite).parent
+      : p === 'ondam' && estMode(M, S.entite) ? M.MODES.mode(S.entite).parent : S.entite;
+    this.setState({ perimetre: p, entite, detailler: S.detailler && detaillable(M, entite, p), modes: S.modes && modesPossibles(M, entite, p) });
   };
 
   componentDidMount() {
@@ -352,7 +372,7 @@ export class App extends Component {
     }
   };
   // Fermer la fiche quitte la vue d'entité ; « Voir dans le diagramme » la garde.
-  fermer = () => this.setState(this.state.panneau === 'fiche' ? { panneau: null, entite: null, isoler: false, detailler: false } : { panneau: null });
+  fermer = () => this.setState(this.state.panneau === 'fiche' ? { panneau: null, entite: null, isoler: false, detailler: false, modes: false } : { panneau: null });
   voirDansLeDiagramme = () => this.setState({ panneau: null, hoverNode: null });
 
   // ---- Mode présentation ----
@@ -417,7 +437,7 @@ export class App extends Component {
 
   reinitialiser = () => this.setState({
     activeFin: null, activeGroup: null, perimetre: 'csbm', colorMode: 'neutre', detail: DETAIL_VIDE, profession: '',
-    entite: null, isoler: false, detailler: false, panneau: null, comparer: null, parcours: null, etape: 0,
+    entite: null, isoler: false, detailler: false, modes: false, panneau: null, comparer: null, parcours: null, etape: 0,
     z: 1, px: 0, py: 0, yOver: {}, hoverNode: null,
   });
 
@@ -443,7 +463,7 @@ export class App extends Component {
   linkColor(l) {
     const S = this.state, h = this.enAvant();
     // nœud mis en avant : tous ses flux prennent sa couleur
-    if (h && (l.a === h || l.b === h)) return this.nodeColor(this.graph.nodes[h]);
+    if (h && this.relie(l, h)) return this.nodeColor(this.graph.nodes[h]);
     if (S.colorMode === 'amont') return this.nodeColor(this.graph.nodes[l.a]);
     if (S.colorMode === 'aval') return this.nodeColor(this.graph.nodes[l.b]);
     // vue filtrée : flux colorés par nœud aval, pour ressortir
@@ -455,13 +475,21 @@ export class App extends Component {
   // (src/filtres.js). Seule la mise en avant d'un nœud estompe le reste.
   linkOpacity(l) {
     const h = this.enAvant();
-    if (h) return (l.a === h || l.b === h) ? 0.9 : 0.035;
+    if (h) return this.relie(l, h) ? 0.9 : 0.035;
     return 0.72;
+  }
+  // Flux rattaché au nœud mis en avant : le touche, ou alimente un mode de
+  // rémunération qui le touche (la colonne des modes ne coupe pas le chemin
+  // des financeurs à l'offreur).
+  relie(l, h) {
+    if (l.a === h || l.b === h) return true;
+    const G = this.graph, b = G && G.nodes[l.b];
+    return !!(b && b.kind === 'mode' && G.nodes[h] && G.nodes[h].kind !== 'mode' && G.links.some(x => x.a === l.b && x.b === h));
   }
   voisins(id) {
     if (!this.cacheVoisins || this.cacheVoisins.id !== id || this.cacheVoisins.g !== this.graph) {
       const s = new Set();
-      if (this.graph) this.graph.links.forEach(l => { if (l.a === id) s.add(l.b); if (l.b === id) s.add(l.a); });
+      if (this.graph) this.graph.links.forEach(l => { if (this.relie(l, id)) { s.add(l.a); s.add(l.b); } });
       this.cacheVoisins = { id, g: this.graph, s };
     }
     return this.cacheVoisins.s;
@@ -546,8 +574,10 @@ export class App extends Component {
     // vue isolée : un seul bandeau (fil d'Ariane, montant, détail, autres filtres)
     const isole = !!(nEntite && filtres && filtres.entite);
     const N = M.NIVEAUX;
-    const chemin = nEntite ? (N ? N.chemin(S.entite) : [{ id: S.entite, libelle: nEntite.label }]) : [];
+    const chemin = nEntite ? (M.MODES ? M.MODES.chemin(S.entite) : N ? N.chemin(S.entite) : [{ id: S.entite, libelle: nEntite.label }]) : [];
     const detailEnt = isole && N ? N.detailDe(S.entite, S.perimetre) : null;
+    // « Par mode de rémunération » : offreur qui a des modes (CSBM et DCSi)
+    const modesEnt = nEntite && modesPossibles(M, S.entite, S.perimetre);
     const autresFiltres = isole ? libelleFiltres(M, { ...filtres, entite: null }) : '';
     const statutEnt = nBase && nBase.prov ? nBase.prov.statut : 'estime';
     const site = D.site, pied = D.textes.pied_de_page;
@@ -688,10 +718,11 @@ export class App extends Component {
                 : html`<li key=${c.id} aria-current="location">« ${c.libelle} »</li>`)}</ol>
             </nav>
             <span role="status"> : <span class="hf-num">${fmt(nBase.value)}</span>, ${pct(nBase.value, vue.base.total)} ${dePerimetre(perim.libelle)} ${S.year}${Y.provisoire ? ' (provisoire)' : ''}
-              <span class=${'hf-statut ' + statutEnt}>${LIBELLES_STATUT[statutEnt]}</span>${S.detailler && detailEnt ? ` · détail ${detailEnt.libelle}` : ''}${vue.opts.detailMembres ? ' · emplois : profil de l’offreur (hypothèse)' : ''}${isole && autresFiltres ? html` · ${autresFiltres} : <span class="hf-num">${fmt(g ? g.total : 0)}</span>` : null}${isole && aval ? html` · aval au prorata <span class="hf-statut calcule">Calculé</span>` : null}${!isole && forces.length ? ` · colonne des ${forces.map(f => LIB_FORCE[f]).join(' et des ')} détaillée pour l’afficher` : ''}.</span>
+              <span class=${'hf-statut ' + statutEnt}>${LIBELLES_STATUT[statutEnt]}</span>${S.detailler && detailEnt && !vue.opts.modes ? ` · détail ${detailEnt.libelle}` : ''}${vue.opts.detailMembres ? ' · emplois : profil de l’offreur (hypothèse)' : ''}${vue.opts.modes && isole ? ' · par mode de rémunération' : ''}${isole && autresFiltres ? html` · ${autresFiltres} : <span class="hf-num">${fmt(g ? g.total : 0)}</span>` : null}${isole && aval ? html` · aval au prorata <span class="hf-statut calcule">Calculé</span>` : null}${!isole && forces.length ? ` · colonne des ${forces.map(f => LIB_FORCE[f]).join(' et des ')} détaillée pour l’afficher` : ''}.</span>
           </div>
           <span class="hf-entite-actions">
-            ${detailEnt ? html`<button type="button" class="hf-outil" aria-pressed=${S.detailler ? 'true' : 'false'} title=${'Détailler ' + detailEnt.libelle} onClick=${() => this.setState({ detailler: !S.detailler, yOver: {}, hoverNode: null })}>Détailler</button>` : null}
+            ${detailEnt ? html`<button type="button" class="hf-outil" aria-pressed=${S.detailler && !vue.opts.modes ? 'true' : 'false'} title=${'Détailler ' + detailEnt.libelle} onClick=${() => this.setState({ detailler: !S.detailler, modes: false, entite: estMode(M, S.entite) ? M.MODES.mode(S.entite).parent : S.entite, yOver: {}, hoverNode: null })}>Détailler</button>` : null}
+            ${modesEnt ? html`<button type="button" class="hf-outil" aria-pressed=${S.modes && S.isoler ? 'true' : 'false'} title="Insérer la colonne des modes de rémunération entre les financeurs et l’offreur" onClick=${this.basculerModes}>Par mode de rémunération</button>` : null}
             <button type="button" class="hf-outil" onClick=${set({ panneau: 'fiche' })}>Fiche</button>
             <button type="button" class="hf-outil" aria-pressed=${S.isoler ? 'true' : 'false'} onClick=${this.basculerIsolement}>N’afficher que ses flux</button>
             <button type="button" class="hf-outil" onClick=${this.quitterEntite}>Quitter la vue</button>

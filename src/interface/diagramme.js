@@ -79,7 +79,7 @@ export function rendreDiagramme(app) {
   const limiteDroite = n => {
     if (isOndam) return n.col === 0 ? g.colX(1) - 4 : xAccoladesOndam - 4;
     if (ondamMode) return n.col === 0 ? g.colX(1) - 4 : Infinity;
-    if (n.col < 3) return g.colX(n.col + 1) - 4;
+    if (n.col < 3) return g.colX(g.suivante ? g.suivante(n.col) : n.col + 1) - 4;
     return accoladesAval ? dims.w - 148 - 4 : Infinity;
   };
   const financeursCourts = Object.fromEntries([...modele.FINANCEURS, ...modele.FIN_DETAIL].map(f => [f.id, f.short]));
@@ -109,7 +109,7 @@ export function rendreDiagramme(app) {
       ${estime ? html`<rect x=${n.x} y=${n.y} width=${n.w} height=${n.h} rx="2" fill="url(#hf-hatch)" opacity="0.5" pointer-events="none" />` : null}
     </g>`);
     const lc = { 'font-family': POLICE, 'paint-order': 'stroke', stroke: P.halo, 'stroke-width': 3, 'stroke-linejoin': 'round', 'pointer-events': 'none', style: 'transition: opacity .2s', opacity: dimv };
-    const cy = n.y + n.h / 2, big = n.h > 9 && !ecart;
+    const cy = n.y + n.h / 2, big = n.h > (n.col === 0.5 ? 24 : 9) && !ecart;
     const taille = n.col === 0 && !ecart ? 12.5 : 11.5, poids = n.col === 0 && !ecart ? 700 : 600;
     const txt0 = n.kind === 'dest' ? tronquer(n.label, 30) : n.label;
     const xTexte = n.x + n.w + 6;
@@ -171,6 +171,11 @@ export function rendreDiagramme(app) {
   const cap = (key, x, anchor, texte) => html`<text key=${key} x=${x} y="13" text-anchor=${anchor} font-size="10.5" font-weight="700" letter-spacing="0.1em" fill=${P.muted} font-family=${POLICE}>${texte}</text>`;
   // chaque titre part du bord gauche de sa colonne de nœuds
   const titres = capCols.map(c => cap('cap' + c, g.colX(c), 'start', capT[c]));
+  // colonne des modes de rémunération (vue isolée d'un offreur) : titre abrégé si la place manque
+  if (g.avecModes) {
+    const place = g.colX(1) - g.colX(0.5) - 8;
+    titres.push(cap('capM', g.colX(0.5), 'start', place >= 200 ? 'MODES DE RÉMUNÉRATION' : place >= 110 ? 'RÉMUNÉRATION' : 'MODES'));
+  }
   if (isOndam) titres.push(cap('capO', g.colX(1) + 170, 'start', 'SOUS-OBJECTIFS ONDAM'));
 
   // ----- montants des flux : au survol d'un nœud, ou dans une vue filtrée -----

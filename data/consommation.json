@@ -1093,5 +1093,1538 @@
         "assiette": "sous_objectif"
       }
     ]
+  },
+  "modes_remuneration": {
+    "groupes": [
+      {
+        "offreur": "mg",
+        "libelle": "par mode de rémunération",
+        "reference": "DREES, Les dépenses de santé en 2025 (comptes de la santé, édition 2026), fiche 11, tableau 1 (p. 90 du PDF) et tableau 2 (p. 92 du PDF).",
+        "modes": [
+          {
+            "id": "honoraires",
+            "libelle": "Honoraires (consultations, visites, actes)",
+            "court": "Honoraires",
+            "groupe": "activite",
+            "regle": "reste",
+            "description": "Consultations, visites, téléconsultations et actes techniques, dépassements compris, facturés en cabinet libéral ou en centre de santé.",
+            "financement": {
+              "par_annee": {
+                "2021": {"amo": 5.831975, "etat": 0.041622, "amc": 1.580003, "menages": 0.477537},
+                "2022": {"amo": 6.007457, "etat": 0.043347, "amc": 1.538019, "menages": 0.559189},
+                "2023": {"amo": 5.92936, "etat": 0.044255, "amc": 1.58501, "menages": 0.588877},
+                "2024": {"amo": 6.102691, "etat": 0.046606, "amc": 1.695503, "menages": 0.748449},
+                "2025": {"amo": 6.523726, "etat": 0.048954, "amc": 1.788303, "menages": 0.782022}
+              },
+              "unite": "Md€",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_cns_2026_ouvrage",
+              "reference": "fiche 11 : p. 90 du PDF, ligne « Honoraires… ».",
+              "date_controle": "2026-12-07",
+              "methode": "Calculé par différence : financement de l’offreur moins celui de ses autres modes, financeur par financeur. Le montant obtenu égale, aux arrondis près, celui du tableau cité."
+            }
+          },
+          {
+            "id": "fmt",
+            "libelle": "Forfaits médecin traitant (dont FPMT)",
+            "court": "Forfaits médecin traitant",
+            "groupe": "forfaits",
+            "regle": "amo",
+            "description": "Forfaits liés à la fonction de médecin traitant, dont le forfait patientèle médecin traitant (FPMT). Rémunérations versées directement par l’Assurance maladie, en complément des honoraires (« contrats et assimilés » des comptes de la santé).",
+            "financement": {
+              "par_annee": {
+                "2021": {"amo": 0.879, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 0.889, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 0.973, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 0.958, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 1.014, "etat": 0, "amc": 0, "menages": 0}
+              },
+              "unite": "Md€",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_cns_2026_ouvrage",
+              "reference": "fiche 11 : p. 92 du PDF, ligne « Forfaits médecin traitant… ».",
+              "date_controle": "2026-12-07",
+              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale."
+            }
+          },
+          {
+            "id": "rosp",
+            "libelle": "Rémunérations sur objectifs, contrats et intéressement (dont ROSP)",
+            "court": "ROSP et contrats",
+            "groupe": "forfaits",
+            "regle": "amo",
+            "description": "Rémunération sur objectifs de santé publique (ROSP), forfait structure, contrats démographiques et d’intéressement. Rémunérations versées directement par l’Assurance maladie, en complément des honoraires (« contrats et assimilés » des comptes de la santé).",
+            "financement": {
+              "par_annee": {
+                "2021": {"amo": 0.541, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 0.561, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 0.584, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 0.596, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 0.658, "etat": 0, "amc": 0, "menages": 0}
+              },
+              "unite": "Md€",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_cns_2026_ouvrage",
+              "reference": "fiche 11 : p. 92 du PDF, ligne « Rémunérations sur objectifs… ».",
+              "date_controle": "2026-12-07",
+              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale."
+            }
+          },
+          {
+            "id": "pds",
+            "libelle": "Permanence des soins",
+            "court": "Permanence des soins",
+            "groupe": "forfaits",
+            "regle": "amo",
+            "description": "Rémunérations de la permanence des soins ambulatoire (PDSA) : astreintes et régulation. Rémunérations versées directement par l’Assurance maladie, en complément des honoraires (« contrats et assimilés » des comptes de la santé).",
+            "financement": {
+              "par_annee": {
+                "2021": {"amo": 0.153, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 0.165, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 0.175, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 0.184, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 0.19, "etat": 0, "amc": 0, "menages": 0}
+              },
+              "unite": "Md€",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_cns_2026_ouvrage",
+              "reference": "fiche 11 : p. 92 du PDF, ligne « Permanences des soins… ».",
+              "date_controle": "2026-12-07",
+              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale."
+            }
+          },
+          {
+            "id": "assistants",
+            "libelle": "Aide à l’embauche d’assistants médicaux",
+            "court": "Assistants médicaux",
+            "groupe": "forfaits",
+            "regle": "amo",
+            "description": "Aide conventionnelle à l’emploi d’un assistant médical. Rémunérations versées directement par l’Assurance maladie, en complément des honoraires (« contrats et assimilés » des comptes de la santé).",
+            "financement": {
+              "par_annee": {
+                "2021": {"amo": 0.026, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 0.04, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 0.064, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 0.091, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 0.109, "etat": 0, "amc": 0, "menages": 0}
+              },
+              "unite": "Md€",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_cns_2026_ouvrage",
+              "reference": "fiche 11 : p. 92 du PDF, ligne « Aide à l’embauche… ».",
+              "date_controle": "2026-12-07",
+              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale."
+            }
+          },
+          {
+            "id": "structures",
+            "libelle": "Structures territoriales de santé (CPTS et MSP)",
+            "court": "CPTS et MSP",
+            "groupe": "forfaits",
+            "regle": "amo",
+            "exercice_coordonne": true,
+            "description": "Rémunérations liées aux maisons de santé pluriprofessionnelles (MSP) et aux communautés professionnelles territoriales de santé (CPTS), notamment au titre de leurs accords conventionnels interprofessionnels (ACI MSP, ACI CPTS), pour la part que les comptes de la santé rattachent aux médecins généralistes. Les comptes de la santé ne publient pas le total de ces accords, toutes professions confondues.",
+            "financement": {
+              "par_annee": {
+                "2021": {"amo": 0.037, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 0.061, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 0.073, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 0.095, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 0.066, "etat": 0, "amc": 0, "menages": 0}
+              },
+              "unite": "Md€",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_cns_2026_ouvrage",
+              "reference": "fiche 11 : p. 92 du PDF, ligne « Structures territoriales… ».",
+              "date_controle": "2026-12-07",
+              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale."
+            }
+          },
+          {
+            "id": "experimentations",
+            "libelle": "Expérimentations d’organisations innovantes (article 51)",
+            "court": "Article 51",
+            "groupe": "forfaits",
+            "regle": "amo",
+            "exercice_coordonne": true,
+            "description": "Financements des expérimentations d’organisations innovantes en santé (article 51 de la loi de financement de la sécurité sociale pour 2018), pour la part rattachée aux médecins généralistes.",
+            "financement": {
+              "par_annee": {
+                "2021": {"amo": 0.012, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 0.032, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 0.047, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 0.052, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 0.057, "etat": 0, "amc": 0, "menages": 0}
+              },
+              "unite": "Md€",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_cns_2026_ouvrage",
+              "reference": "fiche 11 : p. 92 du PDF, ligne « Expérimentation d’organisations… ».",
+              "date_controle": "2026-12-07",
+              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale."
+            }
+          },
+          {
+            "id": "protocoles",
+            "libelle": "Protocoles de coopération entre professionnels",
+            "court": "Protocoles de coopération",
+            "groupe": "forfaits",
+            "regle": "amo",
+            "exercice_coordonne": true,
+            "description": "Financements des protocoles de coopération entre professionnels de santé, pour la part rattachée aux médecins généralistes. Le dispositif Asalée (coopération entre médecins généralistes et infirmiers) relève de cette catégorie de protocoles ; la fiche ne le nomme pas.",
+            "financement": {
+              "par_annee": {
+                "2021": {"amo": 0.025, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 0.037, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 0.042, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 0.047, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 0.055, "etat": 0, "amc": 0, "menages": 0}
+              },
+              "unite": "Md€",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_cns_2026_ouvrage",
+              "reference": "fiche 11 : p. 92 du PDF, ligne « Protocoles de coopération… ».",
+              "date_controle": "2026-12-07",
+              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale."
+            }
+          },
+          {
+            "id": "sas",
+            "libelle": "Service d’accès aux soins (SAS)",
+            "court": "SAS",
+            "groupe": "forfaits",
+            "regle": "amo",
+            "description": "Rémunérations des médecins participant au service d’accès aux soins (régulation et prise en charge des soins non programmés). Rémunérations versées directement par l’Assurance maladie, en complément des honoraires (« contrats et assimilés » des comptes de la santé).",
+            "financement": {
+              "par_annee": {
+                "2021": {"amo": 0.001, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 0.019, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 0.033, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 0.036, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 0.039, "etat": 0, "amc": 0, "menages": 0}
+              },
+              "unite": "Md€",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_cns_2026_ouvrage",
+              "reference": "fiche 11 : p. 92 du PDF, ligne « SAS - Service… ».",
+              "date_controle": "2026-12-07",
+              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale."
+            }
+          },
+          {
+            "id": "autres_contrats",
+            "libelle": "Autres contrats et rémunérations assimilées",
+            "court": "Autres contrats",
+            "groupe": "forfaits",
+            "regle": "amo",
+            "description": "Rémunérations versées directement par l’Assurance maladie, en complément des honoraires (« contrats et assimilés » des comptes de la santé).",
+            "financement": {
+              "par_annee": {
+                "2021": {"amo": 0.019, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 0.018, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 0.02, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 0.019, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 0.019, "etat": 0, "amc": 0, "menages": 0}
+              },
+              "unite": "Md€",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_cns_2026_ouvrage",
+              "reference": "fiche 11 : p. 92 du PDF, ligne « Autres contrats… ».",
+              "date_controle": "2026-12-07",
+              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale."
+            }
+          },
+          {
+            "id": "cotisations",
+            "libelle": "Prise en charge des cotisations",
+            "court": "Cotisations",
+            "groupe": "cotisations",
+            "regle": "amo",
+            "description": "Prise en charge par l’Assurance maladie d’une partie des cotisations sociales des professionnels conventionnés en secteur 1 (fiches 11 et 12 des comptes de la santé).",
+            "financement": {
+              "par_annee": {
+                "2021": {"amo": 0.737, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 0.808, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 0.687, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 0.72, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 0.722, "etat": 0, "amc": 0, "menages": 0}
+              },
+              "unite": "Md€",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_cns_2026_ouvrage",
+              "reference": "fiche 11 : p. 90 du PDF, ligne « Prise en charge des… ».",
+              "date_controle": "2026-12-07",
+              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale."
+            }
+          }
+        ]
+      },
+      {
+        "offreur": "ms",
+        "libelle": "par mode de rémunération",
+        "reference": "DREES, Les dépenses de santé en 2025 (comptes de la santé, édition 2026), fiche 12, tableau 1 (p. 96 du PDF) et tableau 3 (p. 99 du PDF) ; fiche 19, tableau 1 (p. 134 du PDF).",
+        "modes": [
+          {
+            "id": "honoraires",
+            "libelle": "Honoraires des spécialistes (hors imagerie)",
+            "court": "Honoraires",
+            "groupe": "activite",
+            "regle": "reste",
+            "description": "Consultations, visites et actes techniques des médecins spécialistes en ville (cabinet libéral, centre de santé), dépassements compris, hors radiologues et médecins nucléaires.",
+            "financement": {
+              "par_annee": {
+                "2021": {"amo": 6.315428, "etat": 0.031249, "amc": 1.701625, "menages": 0.850077},
+                "2022": {"amo": 6.613718, "etat": 0.032963, "amc": 1.718459, "menages": 0.947501},
+                "2023": {"amo": 7.003762, "etat": 0.035477, "amc": 1.818656, "menages": 1.072473},
+                "2024": {"amo": 7.338081, "etat": 0.038111, "amc": 2.038461, "menages": 1.093589},
+                "2025": {"amo": 7.700089, "etat": 0.038745, "amc": 2.100256, "menages": 1.251684}
+              },
+              "unite": "Md€",
+              "annee": null,
+              "statut": "estime",
+              "source": "drees_cns_2026_ouvrage",
+              "reference": "fiche 12 : p. 96 du PDF, ligne « Honoraires… ».",
+              "date_controle": "2026-12-07",
+              "methode": "Calculé par différence avec les autres modes, puis partagé entre « Honoraires », « Honoraires d’imagerie », « Forfaits techniques » au prorata de leurs montants publiés ; même structure de financement supposée pour chacun (hypothèse)."
+            }
+          },
+          {
+            "id": "honoraires_imagerie",
+            "libelle": "Honoraires d’imagerie (radiologues, médecine nucléaire)",
+            "court": "Honoraires d’imagerie",
+            "groupe": "activite",
+            "regle": "reste",
+            "description": "Honoraires des radiologues et des médecins nucléaires (fiche 19 des comptes de la santé).",
+            "financement": {
+              "par_annee": {
+                "2021": {"amo": 2.206638, "etat": 0.010919, "amc": 0.594555, "menages": 0.297021},
+                "2022": {"amo": 2.275596, "etat": 0.011342, "amc": 0.591274, "menages": 0.326009},
+                "2023": {"amo": 2.40135, "etat": 0.012164, "amc": 0.623555, "menages": 0.367714},
+                "2024": {"amo": 2.485366, "etat": 0.012908, "amc": 0.690415, "menages": 0.370393},
+                "2025": {"amo": 2.571094, "etat": 0.012937, "amc": 0.701285, "menages": 0.417943}
+              },
+              "unite": "Md€",
+              "annee": null,
+              "statut": "estime",
+              "source": "drees_cns_2026_ouvrage",
+              "reference": "fiche 12 : p. 134 du PDF, ligne « Honoraires… ».",
+              "date_controle": "2026-12-07",
+              "methode": "Calculé par différence avec les autres modes, puis partagé entre « Honoraires », « Honoraires d’imagerie », « Forfaits techniques » au prorata de leurs montants publiés ; même structure de financement supposée pour chacun (hypothèse)."
+            }
+          },
+          {
+            "id": "forfaits_techniques",
+            "libelle": "Forfaits techniques d’imagerie",
+            "court": "Forfaits techniques",
+            "groupe": "activite",
+            "regle": "reste",
+            "description": "Forfaits techniques rémunérant l’équipement lourd (scanner, IRM, tomographie par émission de positons), facturés en sus des honoraires.",
+            "financement": {
+              "par_annee": {
+                "2021": {"amo": 0.943268, "etat": 0.004667, "amc": 0.254154, "menages": 0.126967},
+                "2022": {"amo": 1.013507, "etat": 0.005051, "amc": 0.263342, "menages": 0.145198},
+                "2023": {"amo": 1.10582, "etat": 0.005602, "amc": 0.287146, "menages": 0.169333},
+                "2024": {"amo": 1.230463, "etat": 0.006391, "amc": 0.341813, "menages": 0.183375},
+                "2025": {"amo": 1.296309, "etat": 0.006523, "amc": 0.353578, "menages": 0.21072}
+              },
+              "unite": "Md€",
+              "annee": null,
+              "statut": "estime",
+              "source": "drees_cns_2026_ouvrage",
+              "reference": "fiche 12 : p. 134 du PDF, ligne « Forfaits techniques… ».",
+              "date_controle": "2026-12-07",
+              "methode": "Calculé par différence avec les autres modes, puis partagé entre « Honoraires », « Honoraires d’imagerie », « Forfaits techniques » au prorata de leurs montants publiés ; même structure de financement supposée pour chacun (hypothèse)."
+            }
+          },
+          {
+            "id": "rosp",
+            "libelle": "Rémunérations sur objectifs, contrats et intéressement",
+            "court": "ROSP et contrats",
+            "groupe": "forfaits",
+            "regle": "amo",
+            "description": "Rémunération sur objectifs de santé publique, forfait structure, contrats démographiques et d’intéressement. Rémunérations versées directement par l’Assurance maladie, en complément des honoraires (« contrats et assimilés » des comptes de la santé).",
+            "financement": {
+              "par_annee": {
+                "2021": {"amo": 0.107, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 0.124, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 0.136, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 0.149, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 0.159, "etat": 0, "amc": 0, "menages": 0}
+              },
+              "unite": "Md€",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_cns_2026_ouvrage",
+              "reference": "fiche 12 : p. 99 du PDF, ligne « Rémunérations sur objectifs… ».",
+              "date_controle": "2026-12-07",
+              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale."
+            }
+          },
+          {
+            "id": "structures",
+            "libelle": "Structures territoriales de santé (CPTS et MSP)",
+            "court": "CPTS et MSP",
+            "groupe": "forfaits",
+            "regle": "amo",
+            "exercice_coordonne": true,
+            "description": "Rémunérations liées aux MSP et aux CPTS, notamment au titre de leurs accords conventionnels interprofessionnels (ACI), pour la part que les comptes de la santé rattachent aux médecins spécialistes.",
+            "financement": {
+              "par_annee": {
+                "2021": {"amo": 0.02, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 0.037, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 0.051, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 0.069, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 0.056, "etat": 0, "amc": 0, "menages": 0}
+              },
+              "unite": "Md€",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_cns_2026_ouvrage",
+              "reference": "fiche 12 : p. 99 du PDF, ligne « Structures territoriales… ».",
+              "date_controle": "2026-12-07",
+              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale."
+            }
+          },
+          {
+            "id": "assistants",
+            "libelle": "Aide à l’embauche d’assistants médicaux",
+            "court": "Assistants médicaux",
+            "groupe": "forfaits",
+            "regle": "amo",
+            "description": "Aide conventionnelle à l’emploi d’un assistant médical. Rémunérations versées directement par l’Assurance maladie, en complément des honoraires (« contrats et assimilés » des comptes de la santé).",
+            "financement": {
+              "par_annee": {
+                "2021": {"amo": 0.006, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 0.01, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 0.02, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 0.036, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 0.047, "etat": 0, "amc": 0, "menages": 0}
+              },
+              "unite": "Md€",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_cns_2026_ouvrage",
+              "reference": "fiche 12 : p. 99 du PDF, ligne « Aide à l’embauche… ».",
+              "date_controle": "2026-12-07",
+              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale."
+            }
+          },
+          {
+            "id": "protocoles",
+            "libelle": "Protocoles de coopération entre professionnels",
+            "court": "Protocoles de coopération",
+            "groupe": "forfaits",
+            "regle": "amo",
+            "exercice_coordonne": true,
+            "description": "Financements des protocoles de coopération entre professionnels de santé, pour la part rattachée aux médecins spécialistes.",
+            "financement": {
+              "par_annee": {
+                "2021": {"amo": 0.009, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 0.015, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 0.024, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 0.036, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 0.047, "etat": 0, "amc": 0, "menages": 0}
+              },
+              "unite": "Md€",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_cns_2026_ouvrage",
+              "reference": "fiche 12 : p. 99 du PDF, ligne « Protocoles de coopération… ».",
+              "date_controle": "2026-12-07",
+              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale."
+            }
+          },
+          {
+            "id": "rcp",
+            "libelle": "Aide à l’assurance en responsabilité civile professionnelle",
+            "court": "Aide RC professionnelle",
+            "groupe": "forfaits",
+            "regle": "amo",
+            "description": "Aide à la souscription d’une assurance en responsabilité civile professionnelle (spécialités à risque). Rémunérations versées directement par l’Assurance maladie, en complément des honoraires (« contrats et assimilés » des comptes de la santé).",
+            "financement": {
+              "par_annee": {
+                "2021": {"amo": 0.035, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 0.036, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 0.036, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 0.037, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 0.03, "etat": 0, "amc": 0, "menages": 0}
+              },
+              "unite": "Md€",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_cns_2026_ouvrage",
+              "reference": "fiche 12 : p. 99 du PDF, ligne « Aide à la souscription… ».",
+              "date_controle": "2026-12-07",
+              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale."
+            }
+          },
+          {
+            "id": "fmt",
+            "libelle": "Forfaits médecin traitant (dont FPMT)",
+            "court": "Forfaits médecin traitant",
+            "groupe": "forfaits",
+            "regle": "amo",
+            "description": "Forfaits liés à la fonction de médecin traitant exercée par des spécialistes. Rémunérations versées directement par l’Assurance maladie, en complément des honoraires (« contrats et assimilés » des comptes de la santé).",
+            "financement": {
+              "par_annee": {
+                "2021": {"amo": 0.03, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 0.03, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 0.032, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 0.01, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 0.01, "etat": 0, "amc": 0, "menages": 0}
+              },
+              "unite": "Md€",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_cns_2026_ouvrage",
+              "reference": "fiche 12 : p. 99 du PDF, ligne « Forfaits médecin traitant… ».",
+              "date_controle": "2026-12-07",
+              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale."
+            }
+          },
+          {
+            "id": "autres_contrats",
+            "libelle": "Autres contrats et rémunérations assimilées",
+            "court": "Autres contrats",
+            "groupe": "forfaits",
+            "regle": "amo",
+            "description": "Rémunérations versées directement par l’Assurance maladie, en complément des honoraires (« contrats et assimilés » des comptes de la santé).",
+            "financement": {
+              "par_annee": {
+                "2021": {"amo": 0.018, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 0.011, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 0.008, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 0.009, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 0.009, "etat": 0, "amc": 0, "menages": 0}
+              },
+              "unite": "Md€",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_cns_2026_ouvrage",
+              "reference": "fiche 12 : p. 99 du PDF, ligne « Autres contrats… ».",
+              "date_controle": "2026-12-07",
+              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale."
+            }
+          },
+          {
+            "id": "contrats_imagerie",
+            "libelle": "Contrats et assimilés de l’imagerie",
+            "court": "Contrats d’imagerie",
+            "groupe": "forfaits",
+            "regle": "amo",
+            "description": "Contrats et assimilés des radiologues et des médecins nucléaires ; la fiche 19 ne les détaille pas par dispositif. Rémunérations versées directement par l’Assurance maladie, en complément des honoraires (« contrats et assimilés » des comptes de la santé).",
+            "financement": {
+              "par_annee": {
+                "2021": {"amo": 0.025, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 0.031, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 0.04, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 0.047, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 0.043, "etat": 0, "amc": 0, "menages": 0}
+              },
+              "unite": "Md€",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_cns_2026_ouvrage",
+              "reference": "fiche 12 : p. 134 du PDF, ligne « Contrats et assimilés… ».",
+              "date_controle": "2026-12-07",
+              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale."
+            }
+          },
+          {
+            "id": "cotisations",
+            "libelle": "Prise en charge des cotisations",
+            "court": "Cotisations",
+            "groupe": "cotisations",
+            "regle": "amo",
+            "description": "Prise en charge par l’Assurance maladie d’une partie des cotisations sociales des professionnels conventionnés en secteur 1 (fiches 11 et 12 des comptes de la santé). Spécialistes et imagerie réunis.",
+            "financement": {
+              "par_annee": {
+                "2021": {"amo": 0.581, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 0.624, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 0.546, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 0.561, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 0.483, "etat": 0, "amc": 0, "menages": 0}
+              },
+              "unite": "Md€",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_cns_2026_ouvrage",
+              "reference": "fiche 12 : p. 96 du PDF, ligne « Prise en charge des cotisations… » ; p. 134 du PDF, ligne « Prise en charge des… ».",
+              "date_controle": "2026-12-07",
+              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale. Somme de plusieurs lignes publiées."
+            }
+          }
+        ]
+      },
+      {
+        "offreur": "sage_femmes",
+        "libelle": "par mode de rémunération",
+        "reference": "DREES, Les dépenses de santé en 2025 (comptes de la santé, édition 2026), fiche 13, tableau 1 (p. 104 du PDF).",
+        "modes": [
+          {
+            "id": "honoraires",
+            "libelle": "Honoraires",
+            "court": "Honoraires",
+            "groupe": "activite",
+            "regle": "reste",
+            "description": "Actes et consultations des sages-femmes en ville.",
+            "financement": {
+              "par_annee": {
+                "2021": {"amo": 0.426159, "etat": 0.003224, "amc": 0.045039, "menages": 0},
+                "2022": {"amo": 0.451204, "etat": 0.003597, "amc": 0.053243, "menages": 0},
+                "2023": {"amo": 0.475605, "etat": 0.003995, "amc": 0.06326, "menages": 0},
+                "2024": {"amo": 0.534432, "etat": 0.004679, "amc": 0.071233, "menages": 0},
+                "2025": {"amo": 0.578454, "etat": 0.005067, "amc": 0.079317, "menages": 0}
+              },
+              "unite": "Md€",
+              "annee": null,
+              "statut": "estime",
+              "source": "drees_cns_2026_ouvrage",
+              "reference": "fiche 13 : p. 104 du PDF, ligne « Honoraires… ».",
+              "date_controle": "2026-12-07",
+              "methode": "Calculé par différence avec les autres modes, puis partagé entre « Honoraires », « IVG en ville » au prorata de leurs montants publiés ; même structure de financement supposée pour chacun (hypothèse)."
+            }
+          },
+          {
+            "id": "ivg",
+            "libelle": "IVG médicamenteuses en ville (forfaits)",
+            "court": "IVG en ville",
+            "groupe": "activite",
+            "regle": "reste",
+            "description": "Interruptions volontaires de grossesse médicamenteuses réalisées en ville, rémunérées par forfait.",
+            "financement": {
+              "par_annee": {
+                "2021": {"amo": 0.001798, "etat": 0.000014, "amc": 0.00019, "menages": 0},
+                "2022": {"amo": 0.002665, "etat": 0.000021, "amc": 0.000314, "menages": 0},
+                "2023": {"amo": 0.00351, "etat": 0.000029, "amc": 0.000467, "menages": 0},
+                "2024": {"amo": 0.004381, "etat": 0.000038, "amc": 0.000584, "menages": 0},
+                "2025": {"amo": 0.005243, "etat": 0.000046, "amc": 0.000719, "menages": 0}
+              },
+              "unite": "Md€",
+              "annee": null,
+              "statut": "estime",
+              "source": "drees_cns_2026_ouvrage",
+              "reference": "fiche 13 : p. 104 du PDF.",
+              "date_controle": "2026-12-07",
+              "methode": "Calculé par différence avec les autres modes, puis partagé entre « Honoraires », « IVG en ville » au prorata de leurs montants publiés ; même structure de financement supposée pour chacun (hypothèse)."
+            }
+          },
+          {
+            "id": "contrats",
+            "libelle": "Contrats et assimilés",
+            "court": "Contrats",
+            "groupe": "forfaits",
+            "regle": "amo",
+            "description": "Rémunérations versées directement par l’Assurance maladie, en complément des honoraires (« contrats et assimilés » des comptes de la santé). La fiche 13 ne les détaille pas par dispositif.",
+            "financement": {
+              "par_annee": {
+                "2021": {"amo": 0.009, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 0.012, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 0.012, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 0.021, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 0.008, "etat": 0, "amc": 0, "menages": 0}
+              },
+              "unite": "Md€",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_cns_2026_ouvrage",
+              "reference": "fiche 13 : p. 104 du PDF, ligne « Contrats et assimilés… ».",
+              "date_controle": "2026-12-07",
+              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale."
+            }
+          },
+          {
+            "id": "cotisations",
+            "libelle": "Prise en charge des cotisations",
+            "court": "Cotisations",
+            "groupe": "cotisations",
+            "regle": "amo",
+            "description": "Prise en charge par l’Assurance maladie d’une partie des cotisations sociales des professionnels conventionnés en secteur 1 (fiches 11 et 12 des comptes de la santé).",
+            "financement": {
+              "par_annee": {
+                "2021": {"amo": 0.016, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 0.014, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 0.013, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 0.016, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 0.019, "etat": 0, "amc": 0, "menages": 0}
+              },
+              "unite": "Md€",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_cns_2026_ouvrage",
+              "reference": "fiche 13 : p. 104 du PDF.",
+              "date_controle": "2026-12-07",
+              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale."
+            }
+          }
+        ]
+      },
+      {
+        "offreur": "dentistes",
+        "libelle": "par mode de rémunération",
+        "reference": "DREES, Les dépenses de santé en 2025 (comptes de la santé, édition 2026), fiche 14, tableau 1 (p. 108 du PDF).",
+        "modes": [
+          {
+            "id": "honoraires",
+            "libelle": "Honoraires (soins, prothèses, orthodontie)",
+            "court": "Honoraires",
+            "groupe": "activite",
+            "regle": "reste",
+            "description": "Honoraires des chirurgiens-dentistes, des orthodontistes et des médecins spécialistes des soins dentaires : soins conservateurs et prothèses, dépassements compris.",
+            "financement": {
+              "par_annee": {
+                "2021": {"amo": 5.259898, "etat": 0.025519, "amc": 6.364201, "menages": 2.30947},
+                "2022": {"amo": 5.411163, "etat": 0.029042, "amc": 6.352606, "menages": 2.507903},
+                "2023": {"amo": 5.65996, "etat": 0.033959, "amc": 6.693836, "menages": 2.560125},
+                "2024": {"amo": 5.588355, "etat": 0.037223, "amc": 7.298022, "menages": 2.451689},
+                "2025": {"amo": 5.910454, "etat": 0.037227, "amc": 7.482755, "menages": 2.388567}
+              },
+              "unite": "Md€",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_cns_2026_ouvrage",
+              "reference": "fiche 14 : p. 108 du PDF, ligne « Honoraires… ».",
+              "date_controle": "2026-12-07",
+              "methode": "Calculé par différence : financement de l’offreur moins celui de ses autres modes, financeur par financeur. Le montant obtenu égale, aux arrondis près, celui du tableau cité."
+            }
+          },
+          {
+            "id": "contrats",
+            "libelle": "Contrats et assimilés",
+            "court": "Contrats",
+            "groupe": "forfaits",
+            "regle": "amo",
+            "description": "Rémunérations versées directement par l’Assurance maladie, en complément des honoraires (« contrats et assimilés » des comptes de la santé). La fiche 14 ne les détaille pas par dispositif.",
+            "financement": {
+              "par_annee": {
+                "2021": {"amo": 0.091, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 0.128, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 0.157, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 0.195, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 0.141, "etat": 0, "amc": 0, "menages": 0}
+              },
+              "unite": "Md€",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_cns_2026_ouvrage",
+              "reference": "fiche 14 : p. 108 du PDF, ligne « Contrats et assimilés… ».",
+              "date_controle": "2026-12-07",
+              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale."
+            }
+          },
+          {
+            "id": "cotisations",
+            "libelle": "Prise en charge des cotisations",
+            "court": "Cotisations",
+            "groupe": "cotisations",
+            "regle": "amo",
+            "description": "Prise en charge par l’Assurance maladie d’une partie des cotisations sociales des professionnels conventionnés en secteur 1 (fiches 11 et 12 des comptes de la santé).",
+            "financement": {
+              "par_annee": {
+                "2021": {"amo": 0.336, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 0.382, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 0.359, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 0.391, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 0.405, "etat": 0, "amc": 0, "menages": 0}
+              },
+              "unite": "Md€",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_cns_2026_ouvrage",
+              "reference": "fiche 14 : p. 108 du PDF.",
+              "date_controle": "2026-12-07",
+              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale."
+            }
+          }
+        ]
+      },
+      {
+        "offreur": "ide",
+        "libelle": "par mode de rémunération",
+        "reference": "DREES, Les dépenses de santé en 2025 (comptes de la santé, édition 2026), fiche 15, tableau 1 (p. 117 du PDF).",
+        "modes": [
+          {
+            "id": "soins",
+            "libelle": "Honoraires : soins infirmiers",
+            "court": "Soins infirmiers",
+            "groupe": "activite",
+            "regle": "reste",
+            "description": "Actes infirmiers (soins techniques, bilans de soins infirmiers) facturés en ville.",
+            "financement": {
+              "par_annee": {
+                "2021": {"amo": 4.157552, "etat": 0.023573, "amc": 0.265012, "menages": 0.09872},
+                "2022": {"amo": 4.170869, "etat": 0.024731, "amc": 0.27755, "menages": 0.095997},
+                "2023": {"amo": 4.096307, "etat": 0.025536, "amc": 0.303233, "menages": 0.082918},
+                "2024": {"amo": 3.983452, "etat": 0.025448, "amc": 0.298499, "menages": 0.106901},
+                "2025": {"amo": 3.891535, "etat": 0.024615, "amc": 0.298385, "menages": 0.101866}
+              },
+              "unite": "Md€",
+              "annee": null,
+              "statut": "estime",
+              "source": "drees_cns_2026_ouvrage",
+              "reference": "fiche 15 : p. 117 du PDF, ligne « Soins des infirmières… ».",
+              "date_controle": "2026-12-07",
+              "methode": "Calculé par différence avec les autres modes, puis partagé entre « Soins infirmiers », « Frais de déplacement » au prorata de leurs montants publiés ; même structure de financement supposée pour chacun (hypothèse)."
+            }
+          },
+          {
+            "id": "deplacements",
+            "libelle": "Honoraires : frais de déplacement",
+            "court": "Frais de déplacement",
+            "groupe": "activite",
+            "regle": "reste",
+            "description": "Indemnités forfaitaires et kilométriques de déplacement au domicile des patients.",
+            "financement": {
+              "par_annee": {
+                "2021": {"amo": 1.051051, "etat": 0.00596, "amc": 0.066997, "menages": 0.024957},
+                "2022": {"amo": 1.056182, "etat": 0.006263, "amc": 0.070283, "menages": 0.024309},
+                "2023": {"amo": 1.023395, "etat": 0.00638, "amc": 0.075758, "menages": 0.020716},
+                "2024": {"amo": 1.085657, "etat": 0.006936, "amc": 0.081353, "menages": 0.029135},
+                "2025": {"amo": 1.034196, "etat": 0.006541, "amc": 0.079297, "menages": 0.027072}
+              },
+              "unite": "Md€",
+              "annee": null,
+              "statut": "estime",
+              "source": "drees_cns_2026_ouvrage",
+              "reference": "fiche 15 : p. 117 du PDF, ligne « Frais de déplacement… ».",
+              "date_controle": "2026-12-07",
+              "methode": "Calculé par différence avec les autres modes, puis partagé entre « Soins infirmiers », « Frais de déplacement » au prorata de leurs montants publiés ; même structure de financement supposée pour chacun (hypothèse)."
+            }
+          },
+          {
+            "id": "contrats",
+            "libelle": "Contrats et assimilés",
+            "court": "Contrats",
+            "groupe": "forfaits",
+            "regle": "amo",
+            "description": "Rémunérations versées directement par l’Assurance maladie, en complément des honoraires (« contrats et assimilés » des comptes de la santé). La fiche 15 ne les détaille pas par dispositif.",
+            "financement": {
+              "par_annee": {
+                "2021": {"amo": 0.07, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 0.091, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 0.145, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 0.116, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 0.146, "etat": 0, "amc": 0, "menages": 0}
+              },
+              "unite": "Md€",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_cns_2026_ouvrage",
+              "reference": "fiche 15 : p. 117 du PDF, ligne « Contrats et assimilés… ».",
+              "date_controle": "2026-12-07",
+              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale."
+            }
+          },
+          {
+            "id": "cotisations",
+            "libelle": "Prise en charge des cotisations",
+            "court": "Cotisations",
+            "groupe": "cotisations",
+            "regle": "amo",
+            "description": "Prise en charge par l’Assurance maladie d’une partie des cotisations sociales des professionnels conventionnés en secteur 1 (fiches 11 et 12 des comptes de la santé).",
+            "financement": {
+              "par_annee": {
+                "2021": {"amo": 0.282, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 0.267, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 0.215, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 0.211, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 0.22, "etat": 0, "amc": 0, "menages": 0}
+              },
+              "unite": "Md€",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_cns_2026_ouvrage",
+              "reference": "fiche 15 : p. 117 du PDF.",
+              "date_controle": "2026-12-07",
+              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale."
+            }
+          }
+        ]
+      },
+      {
+        "offreur": "mk",
+        "libelle": "par mode de rémunération",
+        "reference": "DREES, Les dépenses de santé en 2025 (comptes de la santé, édition 2026), fiche 16, tableau 1 (p. 120 du PDF).",
+        "modes": [
+          {
+            "id": "honoraires",
+            "libelle": "Honoraires",
+            "court": "Honoraires",
+            "groupe": "activite",
+            "regle": "reste",
+            "description": "Actes de masso-kinésithérapie facturés en ville.",
+            "financement": {
+              "par_annee": {
+                "2021": {"amo": 3.41273, "etat": 0.016449, "amc": 1.000662, "menages": 0.601689},
+                "2022": {"amo": 3.518859, "etat": 0.017144, "amc": 1.128389, "menages": 0.53853},
+                "2023": {"amo": 3.818546, "etat": 0.018992, "amc": 1.195303, "menages": 0.644769},
+                "2024": {"amo": 4.058267, "etat": 0.020709, "amc": 1.189333, "menages": 0.825284},
+                "2025": {"amo": 4.261108, "etat": 0.021698, "amc": 1.274221, "menages": 0.872113}
+              },
+              "unite": "Md€",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_cns_2026_ouvrage",
+              "reference": "fiche 16 : p. 120 du PDF, ligne « Honoraires… ».",
+              "date_controle": "2026-12-07",
+              "methode": "Calculé par différence : financement de l’offreur moins celui de ses autres modes, financeur par financeur. Le montant obtenu égale, aux arrondis près, celui du tableau cité."
+            }
+          },
+          {
+            "id": "contrats",
+            "libelle": "Contrats et assimilés",
+            "court": "Contrats",
+            "groupe": "forfaits",
+            "regle": "amo",
+            "description": "Rémunérations versées directement par l’Assurance maladie, en complément des honoraires (« contrats et assimilés » des comptes de la santé). La fiche 16 ne les détaille pas par dispositif.",
+            "financement": {
+              "par_annee": {
+                "2021": {"amo": 0.048, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 0.059, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 0.071, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 0.095, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 0.064, "etat": 0, "amc": 0, "menages": 0}
+              },
+              "unite": "Md€",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_cns_2026_ouvrage",
+              "reference": "fiche 16 : p. 120 du PDF, ligne « Contrats et assimilés… ».",
+              "date_controle": "2026-12-07",
+              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale."
+            }
+          },
+          {
+            "id": "cotisations",
+            "libelle": "Prise en charge des cotisations",
+            "court": "Cotisations",
+            "groupe": "cotisations",
+            "regle": "amo",
+            "description": "Prise en charge par l’Assurance maladie d’une partie des cotisations sociales des professionnels conventionnés en secteur 1 (fiches 11 et 12 des comptes de la santé).",
+            "financement": {
+              "par_annee": {
+                "2021": {"amo": 0.155, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 0.21, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 0.157, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 0.21, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 0.203, "etat": 0, "amc": 0, "menages": 0}
+              },
+              "unite": "Md€",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_cns_2026_ouvrage",
+              "reference": "fiche 16 : p. 120 du PDF.",
+              "date_controle": "2026-12-07",
+              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale."
+            }
+          }
+        ]
+      },
+      {
+        "offreur": "labos",
+        "libelle": "par mode de rémunération",
+        "reference": "DREES, Les dépenses de santé en 2025 (comptes de la santé, édition 2026), fiche 18, tableau 1 (p. 130 du PDF).",
+        "modes": [
+          {
+            "id": "analyses",
+            "libelle": "Analyses et prélèvements (actes)",
+            "court": "Analyses et prélèvements",
+            "groupe": "activite",
+            "regle": "reste",
+            "description": "Actes de biologie médicale et d’anatomo-cytopathologie, rémunérés à l’acte selon la nomenclature.",
+            "financement": {
+              "par_annee": {
+                "2021": {"amo": 3.419808, "etat": 0.032206, "amc": 1.110334, "menages": 0.314712},
+                "2022": {"amo": 3.393605, "etat": 0.030303, "amc": 1.140626, "menages": 0.24882},
+                "2023": {"amo": 3.584939, "etat": 0.029796, "amc": 1.1594, "menages": 0.217336},
+                "2024": {"amo": 3.431796, "etat": 0.029438, "amc": 1.182264, "menages": 0.288802},
+                "2025": {"amo": 3.341251, "etat": 0.028952, "amc": 1.114803, "menages": 0.392337}
+              },
+              "unite": "Md€",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_cns_2026_ouvrage",
+              "reference": "fiche 18 : p. 130 du PDF, ligne « Analyses et prélèvements… ».",
+              "date_controle": "2026-12-07",
+              "methode": "Calculé par différence : financement de l’offreur moins celui de ses autres modes, financeur par financeur. Le montant obtenu égale, aux arrondis près, celui du tableau cité."
+            }
+          },
+          {
+            "id": "contrats",
+            "libelle": "Contrats et assimilés",
+            "court": "Contrats",
+            "groupe": "forfaits",
+            "regle": "amo",
+            "description": "Rémunérations versées directement par l’Assurance maladie, en complément des honoraires (« contrats et assimilés » des comptes de la santé).",
+            "financement": {
+              "par_annee": {
+                "2021": {"amo": 0.005, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 0.005, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 0.006, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 0.006, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 0.003, "etat": 0, "amc": 0, "menages": 0}
+              },
+              "unite": "Md€",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_cns_2026_ouvrage",
+              "reference": "fiche 18 : p. 130 du PDF, ligne « Contrats et assimilés… ».",
+              "date_controle": "2026-12-07",
+              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale."
+            }
+          },
+          {
+            "id": "cotisations",
+            "libelle": "Prise en charge des cotisations",
+            "court": "Cotisations",
+            "groupe": "cotisations",
+            "regle": "amo",
+            "description": "Prise en charge par l’Assurance maladie d’une partie des cotisations sociales des professionnels conventionnés en secteur 1 (fiches 11 et 12 des comptes de la santé).",
+            "financement": {
+              "par_annee": {
+                "2021": {"amo": 0.021, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 0.023, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 0.021, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 0.021, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 0.016, "etat": 0, "amc": 0, "menages": 0}
+              },
+              "unite": "Md€",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_cns_2026_ouvrage",
+              "reference": "fiche 18 : p. 130 du PDF.",
+              "date_controle": "2026-12-07",
+              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale."
+            }
+          }
+        ]
+      },
+      {
+        "offreur": "transports",
+        "libelle": "par mode de rémunération",
+        "reference": "DREES, Les dépenses de santé en 2025 (comptes de la santé, édition 2026), fiche 20, tableau 1 (p. 137 du PDF) et tableau 2 (p. 139 du PDF).",
+        "modes": [
+          {
+            "id": "trajets",
+            "libelle": "Trajets (tarifs des transports)",
+            "court": "Trajets",
+            "groupe": "activite",
+            "regle": "reste",
+            "description": "Transports facturés au trajet : ambulances, véhicules sanitaires légers, taxis conventionnés.",
+            "financement": {
+              "par_annee": {
+                "2021": {"amo": 5.075118, "etat": 0.028576, "amc": 0.174478, "menages": 0.177554},
+                "2022": {"amo": 5.293511, "etat": 0.031333, "amc": 0.20168, "menages": 0.160971},
+                "2023": {"amo": 5.513672, "etat": 0.036002, "amc": 0.191731, "menages": 0.195481},
+                "2024": {"amo": 5.731522, "etat": 0.039338, "amc": 0.238599, "menages": 0.193236},
+                "2025": {"amo": 5.794226, "etat": 0.041919, "amc": 0.243223, "menages": 0.188079}
+              },
+              "unite": "Md€",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_cns_2026_ouvrage",
+              "reference": "fiche 20 : p. 137 du PDF, ligne « Trajets… ».",
+              "date_controle": "2026-12-07",
+              "methode": "Calculé par différence : financement de l’offreur moins celui de ses autres modes, financeur par financeur. Le montant obtenu égale, aux arrondis près, celui du tableau cité."
+            }
+          },
+          {
+            "id": "garde",
+            "libelle": "Indemnités de garde ambulancière",
+            "court": "Garde ambulancière",
+            "groupe": "forfaits",
+            "regle": "amo",
+            "description": "Indemnités de garde ambulancière et dispositif des transports urgents pré-hospitaliers qui les remplace depuis 2022.",
+            "financement": {
+              "par_annee": {
+                "2021": {"amo": 0.135, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 0.274, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 0.544, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 0.554, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 0.572, "etat": 0, "amc": 0, "menages": 0}
+              },
+              "unite": "Md€",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_cns_2026_ouvrage",
+              "reference": "fiche 20 : p. 139 du PDF, ligne « Indemnités de garde… ».",
+              "date_controle": "2026-12-07",
+              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale."
+            }
+          },
+          {
+            "id": "aide_ars",
+            "libelle": "Aide transitoire des agences régionales de santé",
+            "court": "Aide des ARS",
+            "groupe": "forfaits",
+            "regle": "amo",
+            "description": "Aide transitoire versée par les agences régionales de santé aux entreprises de transport sanitaire. Rattachée à la Sécurité sociale comme les autres contrats (hypothèse : le financeur n’est pas précisé par la fiche).",
+            "financement": {
+              "par_annee": {
+                "2021": {"amo": 0.054, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 0.112, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 0.192, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 0.088, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 0, "etat": 0, "amc": 0, "menages": 0}
+              },
+              "unite": "Md€",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_cns_2026_ouvrage",
+              "reference": "fiche 20 : p. 139 du PDF, ligne « Aide transitoire… ».",
+              "date_controle": "2026-12-07",
+              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale."
+            }
+          },
+          {
+            "id": "bonne_pratique",
+            "libelle": "Contrats de bonne pratique",
+            "court": "Bonne pratique",
+            "groupe": "forfaits",
+            "regle": "amo",
+            "description": "Rémunérations versées directement par l’Assurance maladie, en complément des honoraires (« contrats et assimilés » des comptes de la santé).",
+            "financement": {
+              "par_annee": {
+                "2021": {"amo": 0.003, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 0.004, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 0.036, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 0.026, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 0.028, "etat": 0, "amc": 0, "menages": 0}
+              },
+              "unite": "Md€",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_cns_2026_ouvrage",
+              "reference": "fiche 20 : p. 139 du PDF, ligne « Contrats de bonne pratique… ».",
+              "date_controle": "2026-12-07",
+              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale."
+            }
+          },
+          {
+            "id": "autres_contrats",
+            "libelle": "Autres contrats et rémunérations assimilées",
+            "court": "Autres contrats",
+            "groupe": "forfaits",
+            "regle": "amo",
+            "description": "Rémunérations versées directement par l’Assurance maladie, en complément des honoraires (« contrats et assimilés » des comptes de la santé).",
+            "financement": {
+              "par_annee": {
+                "2021": {"amo": 0.001, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 0.001, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 0.001, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 0.001, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 0, "etat": 0, "amc": 0, "menages": 0}
+              },
+              "unite": "Md€",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_cns_2026_ouvrage",
+              "reference": "fiche 20 : p. 139 du PDF, ligne « Autres contrats… ».",
+              "date_controle": "2026-12-07",
+              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale."
+            }
+          }
+        ]
+      },
+      {
+        "offreur": "pharmacies",
+        "libelle": "par mode de rémunération",
+        "reference": "DREES, Les dépenses de santé en 2025 (comptes de la santé, édition 2026), fiche 21, tableau 1 (p. 144 du PDF) ; jeu cns_financement, poste p31200.",
+        "modes": [
+          {
+            "id": "medicaments",
+            "libelle": "Médicaments remboursables (prix et marges, nets des remises)",
+            "court": "Médicaments remboursables",
+            "groupe": "activite",
+            "regle": "reste",
+            "description": "Médicaments remboursables délivrés en officine ou rétrocédés par les pharmacies hospitalières : prix fabricant, marges réglementées de distribution et taxes, nets des remises conventionnelles et d’accès dérogatoire versées par les laboratoires (calculé : médicaments remboursables moins les honoraires de dispensation).",
+            "financement": {
+              "par_annee": {
+                "2021": {"amo": 20.043747, "etat": 0.150696, "amc": 2.695811, "menages": 1.484694},
+                "2022": {"amo": 20.872333, "etat": 0.161305, "amc": 2.874452, "menages": 1.538417},
+                "2023": {"amo": 21.540441, "etat": 0.174967, "amc": 3.02061, "menages": 1.437196},
+                "2024": {"amo": 22.402282, "etat": 0.185051, "amc": 3.141908, "menages": 1.578407},
+                "2025": {"amo": 22.622807, "etat": 0.186439, "amc": 3.253961, "menages": 1.624556}
+              },
+              "unite": "Md€",
+              "annee": null,
+              "statut": "estime",
+              "source": "drees_cns_2026_ouvrage",
+              "reference": "fiche 21 : p. 144 du PDF, ligne « Médicaments remboursables… » ; p. 144 du PDF, ligne « dont honoraires de dispensation… » (déduite).",
+              "date_controle": "2026-12-07",
+              "methode": "Calculé par différence avec les autres modes, puis partagé entre « Médicaments remboursables », « Honoraires de dispensation », « Forfaits et actes » au prorata de leurs montants publiés ; même structure de financement supposée pour chacun (hypothèse). Montant publié obtenu par différence de deux lignes du tableau."
+            }
+          },
+          {
+            "id": "dispensation",
+            "libelle": "Honoraires de dispensation",
+            "court": "Honoraires de dispensation",
+            "groupe": "activite",
+            "regle": "reste",
+            "description": "Honoraires de dispensation des pharmaciens d’officine (par conditionnement, par ordonnance, selon l’âge du patient et la nature des médicaments).",
+            "financement": {
+              "par_annee": {
+                "2021": {"amo": 3.230846, "etat": 0.024291, "amc": 0.434537, "menages": 0.239317},
+                "2022": {"amo": 3.343379, "etat": 0.025838, "amc": 0.460436, "menages": 0.246427},
+                "2023": {"amo": 3.386655, "etat": 0.027509, "amc": 0.47491, "menages": 0.22596},
+                "2024": {"amo": 3.430729, "etat": 0.028339, "amc": 0.481158, "menages": 0.24172},
+                "2025": {"amo": 3.436562, "etat": 0.028321, "amc": 0.494299, "menages": 0.246781}
+              },
+              "unite": "Md€",
+              "annee": null,
+              "statut": "estime",
+              "source": "drees_cns_2026_ouvrage",
+              "reference": "fiche 21 : p. 144 du PDF, ligne « dont honoraires de dispensation… ».",
+              "date_controle": "2026-12-07",
+              "methode": "Calculé par différence avec les autres modes, puis partagé entre « Médicaments remboursables », « Honoraires de dispensation », « Forfaits et actes » au prorata de leurs montants publiés ; même structure de financement supposée pour chacun (hypothèse)."
+            }
+          },
+          {
+            "id": "forfaits",
+            "libelle": "Rémunérations forfaitaires et actes des pharmaciens",
+            "court": "Forfaits et actes",
+            "groupe": "forfaits",
+            "regle": "reste",
+            "description": "Rémunérations forfaitaires (dont rémunération sur objectifs de santé publique) et actes des pharmaciens (vaccination, entretiens). Ligne agrégée retenue : en 2021, les deux lignes détaillées du tableau ne totalisent pas cette ligne.",
+            "financement": {
+              "par_annee": {
+                "2021": {"amo": 0.184197, "etat": 0.001384, "amc": 0.024774, "menages": 0.013644},
+                "2022": {"amo": 0.182918, "etat": 0.001414, "amc": 0.025191, "menages": 0.013482},
+                "2023": {"amo": 0.186821, "etat": 0.001517, "amc": 0.026198, "menages": 0.012465},
+                "2024": {"amo": 0.200987, "etat": 0.00166, "amc": 0.028188, "menages": 0.014161},
+                "2025": {"amo": 0.206716, "etat": 0.001704, "amc": 0.029734, "menages": 0.014845}
+              },
+              "unite": "Md€",
+              "annee": null,
+              "statut": "estime",
+              "source": "drees_cns_2026_ouvrage",
+              "reference": "fiche 21 : p. 144 du PDF, ligne « Rémunérations forfaitaires et actes… ».",
+              "date_controle": "2026-12-07",
+              "methode": "Calculé par différence avec les autres modes, puis partagé entre « Médicaments remboursables », « Honoraires de dispensation », « Forfaits et actes » au prorata de leurs montants publiés ; même structure de financement supposée pour chacun (hypothèse)."
+            }
+          },
+          {
+            "id": "non_remboursables",
+            "libelle": "Médicaments non remboursables",
+            "court": "Non remboursables",
+            "groupe": "activite",
+            "regle": "poste",
+            "description": "Médicaments non remboursables, à prix libre, payés par les ménages et les organismes complémentaires.",
+            "financement": {
+              "par_annee": {
+                "2021": {"amo": 0, "etat": 0, "amc": 0.079913, "menages": 2.275267},
+                "2022": {"amo": 0, "etat": 0, "amc": 0.186313, "menages": 2.411636},
+                "2023": {"amo": 0, "etat": 0, "amc": 0.086585, "menages": 2.5654},
+                "2024": {"amo": 0, "etat": 0, "amc": 0.082967, "menages": 2.676589},
+                "2025": {"amo": 0, "etat": 0, "amc": 0.069943, "menages": 2.729978}
+              },
+              "unite": "Md€",
+              "annee": null,
+              "statut": "officiel",
+              "source": "drees_cns_2026_ouvrage",
+              "reference": "fiche 21 : p. 144 du PDF, ligne « Médicaments non remboursables… » ; jeu cns_financement, poste p31200.",
+              "date_controle": "2026-12-07",
+              "methode": "Financement publié par la DREES pour le poste p31200 du jeu cns_financement, financeur par financeur ; montant égal, aux arrondis près, à celui du tableau cité."
+            }
+          }
+        ]
+      },
+      {
+        "offreur": "cliniques",
+        "libelle": "par mode de rémunération",
+        "reference": "DREES, Les dépenses de santé en 2025 (comptes de la santé, édition 2026), fiche 9, tableau 3 (p. 77 du PDF) ; jeu cns_financement, postes p12100 à p12500.",
+        "modes": [
+          {
+            "id": "mco",
+            "libelle": "Séjours et séances MCO (GHS)",
+            "court": "Séjours MCO",
+            "groupe": "activite",
+            "regle": "poste",
+            "description": "Séjours de médecine, chirurgie, obstétrique et odontologie, payés par groupe homogène de séjours (GHS, tarification à l’activité), forfaits annuels et dotations compris.",
+            "financement": {
+              "par_annee": {
+                "2021": {"amo": 9.923195, "etat": 0.048452, "amc": 0.495586, "menages": 0.456641},
+                "2022": {"amo": 9.850706, "etat": 0.04826, "amc": 0.473544, "menages": 0.521893},
+                "2023": {"amo": 10.42903, "etat": 0.048015, "amc": 0.464521, "menages": 0.607573},
+                "2024": {"amo": 10.305697, "etat": 0.050497, "amc": 0.462857, "menages": 0.510963},
+                "2025": {"amo": 10.461456, "etat": 0.050905, "amc": 0.500456, "menages": 0.503257}
+              },
+              "unite": "Md€",
+              "annee": null,
+              "statut": "estime",
+              "source": "drees_cns_2026_ouvrage",
+              "reference": "fiche 9 : p. 77 du PDF, ligne « MCO… » ; jeu cns_financement, poste p12220.",
+              "date_controle": "2026-12-07",
+              "methode": "Financement publié par la DREES pour le poste p12220 du jeu cns_financement, financeur par financeur ; montant égal, aux arrondis près, à celui du tableau cité. La DREES ne publie que le total « organismes complémentaires et ménages » de ce poste : il est partagé entre les deux selon la proportion de l’offreur la même année (estimation)."
+            }
+          },
+          {
+            "id": "smr",
+            "libelle": "Soins médicaux et de réadaptation",
+            "court": "SMR",
+            "groupe": "activite",
+            "regle": "poste",
+            "description": "Séjours de soins médicaux et de réadaptation (prix de journée et modèle de financement mixte depuis 2023).",
+            "financement": {
+              "par_annee": {
+                "2021": {"amo": 1.977003, "etat": 0.015675, "amc": 0.163876, "menages": 0.150998},
+                "2022": {"amo": 2.238215, "etat": 0.013933, "amc": 0.182818, "menages": 0.201484},
+                "2023": {"amo": 2.289981, "etat": 0.014609, "amc": 0.175021, "menages": 0.22892},
+                "2024": {"amo": 2.709028, "etat": 0.014354, "amc": 0.18455, "menages": 0.20373},
+                "2025": {"amo": 2.812337, "etat": 0.01356, "amc": 0.203491, "menages": 0.20463}
+              },
+              "unite": "Md€",
+              "annee": null,
+              "statut": "estime",
+              "source": "drees_cns_2026_ouvrage",
+              "reference": "fiche 9 : p. 77 du PDF, ligne « SMR… » ; jeu cns_financement, poste p12250.",
+              "date_controle": "2026-12-07",
+              "methode": "Financement publié par la DREES pour le poste p12250 du jeu cns_financement, financeur par financeur ; montant égal, aux arrondis près, à celui du tableau cité. La DREES ne publie que le total « organismes complémentaires et ménages » de ce poste : il est partagé entre les deux selon la proportion de l’offreur la même année (estimation)."
+            }
+          },
+          {
+            "id": "psy",
+            "libelle": "Psychiatrie",
+            "court": "Psychiatrie",
+            "groupe": "activite",
+            "regle": "poste",
+            "description": "Séjours de psychiatrie (prix de journée, puis dotations du modèle de financement de 2022).",
+            "financement": {
+              "par_annee": {
+                "2021": {"amo": 0.855918, "etat": 0.003185, "amc": 0.049022, "menages": 0.045169},
+                "2022": {"amo": 0.969187, "etat": 0.002052, "amc": 0.008989, "menages": 0.009907},
+                "2023": {"amo": 1.007202, "etat": 0.001678, "amc": 0.008759, "menages": 0.011457},
+                "2024": {"amo": 1.038636, "etat": 0.001921, "amc": 0.014864, "menages": 0.016408},
+                "2025": {"amo": 1.074285, "etat": 0.001821, "amc": 0.007874, "menages": 0.007918}
+              },
+              "unite": "Md€",
+              "annee": null,
+              "statut": "estime",
+              "source": "drees_cns_2026_ouvrage",
+              "reference": "fiche 9 : p. 77 du PDF, ligne « PSY… » ; jeu cns_financement, poste p12240.",
+              "date_controle": "2026-12-07",
+              "methode": "Financement publié par la DREES pour le poste p12240 du jeu cns_financement, financeur par financeur ; montant égal, aux arrondis près, à celui du tableau cité. La DREES ne publie que le total « organismes complémentaires et ménages » de ce poste : il est partagé entre les deux selon la proportion de l’offreur la même année (estimation)."
+            }
+          },
+          {
+            "id": "had",
+            "libelle": "Hospitalisation à domicile",
+            "court": "HAD",
+            "groupe": "activite",
+            "regle": "poste",
+            "description": "Séjours d’hospitalisation à domicile, payés par groupe homogène de tarifs (GHT).",
+            "financement": {
+              "par_annee": {
+                "2021": {"amo": 0.848, "etat": 0.005754, "amc": 0.002664, "menages": 0.002455},
+                "2022": {"amo": 0.906474, "etat": 0.006282, "amc": 0.002491, "menages": 0.002745},
+                "2023": {"amo": 1.006114, "etat": 0.006558, "amc": 0.002391, "menages": 0.003127},
+                "2024": {"amo": 1.118257, "etat": 0.006504, "amc": 0.002596, "menages": 0.002865},
+                "2025": {"amo": 1.119104, "etat": 0.005572, "amc": 0.003366, "menages": 0.003385}
+              },
+              "unite": "Md€",
+              "annee": null,
+              "statut": "estime",
+              "source": "drees_cns_2026_ouvrage",
+              "reference": "fiche 9 : p. 77 du PDF, ligne « HAD… » ; jeu cns_financement, poste p12210.",
+              "date_controle": "2026-12-07",
+              "methode": "Financement publié par la DREES pour le poste p12210 du jeu cns_financement, financeur par financeur ; montant égal, aux arrondis près, à celui du tableau cité. La DREES ne publie que le total « organismes complémentaires et ménages » de ce poste : il est partagé entre les deux selon la proportion de l’offreur la même année (estimation)."
+            }
+          },
+          {
+            "id": "dialyse",
+            "libelle": "Séances de dialyse",
+            "court": "Dialyse",
+            "groupe": "activite",
+            "regle": "poste",
+            "description": "Séances et forfaits de dialyse des centres privés.",
+            "financement": {
+              "par_annee": {
+                "2021": {"amo": 1.369376, "etat": 0.027442, "amc": 0.001689, "menages": 0.001557},
+                "2022": {"amo": 1.419876, "etat": 0.028768, "amc": 0.00124, "menages": 0.001367},
+                "2023": {"amo": 1.46839, "etat": 0.034248, "amc": 0.001116, "menages": 0.00146},
+                "2024": {"amo": 1.488518, "etat": 0.04002, "amc": 0.001265, "menages": 0.001396},
+                "2025": {"amo": 1.49564, "etat": 0.044748, "amc": 0.00238, "menages": 0.002393}
+              },
+              "unite": "Md€",
+              "annee": null,
+              "statut": "estime",
+              "source": "drees_cns_2026_ouvrage",
+              "reference": "fiche 9 : p. 77 du PDF, ligne « Dialyse… » ; jeu cns_financement, poste p12230.",
+              "date_controle": "2026-12-07",
+              "methode": "Financement publié par la DREES pour le poste p12230 du jeu cns_financement, financeur par financeur ; montant égal, aux arrondis près, à celui du tableau cité. La DREES ne publie que le total « organismes complémentaires et ménages » de ce poste : il est partagé entre les deux selon la proportion de l’offreur la même année (estimation)."
+            }
+          },
+          {
+            "id": "medicaments_sus",
+            "libelle": "Médicaments en sus",
+            "court": "Médicaments en sus",
+            "groupe": "activite",
+            "regle": "poste",
+            "description": "Médicaments de la liste en sus, remboursés en plus du GHS, nets des remises conventionnelles.",
+            "financement": {
+              "par_annee": {
+                "2021": {"amo": 0.663861, "etat": 0.002465, "amc": 0.002097, "menages": 0.000132},
+                "2022": {"amo": 0.712705, "etat": 0.003286, "amc": 0.00281, "menages": 0.000204},
+                "2023": {"amo": 0.778421, "etat": 0.003668, "amc": 0.003594, "menages": 0.000207},
+                "2024": {"amo": 0.8799, "etat": 0.004728, "amc": 0.003033, "menages": 0},
+                "2025": {"amo": 0.896048, "etat": 0.005093, "amc": 0.004238, "menages": 0}
+              },
+              "unite": "Md€",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_cns_2026_ouvrage",
+              "reference": "fiche 9 : p. 77 du PDF, ligne « Médicaments en sus… » ; jeu cns_financement, poste p12300.",
+              "date_controle": "2026-12-07",
+              "methode": "Financement publié par la DREES pour le poste p12300 du jeu cns_financement, financeur par financeur ; montant égal, aux arrondis près, à celui du tableau cité. Montant négatif publié pour un financeur (remises, arrondis) : mis à zéro, il réduit d’autant le mode calculé par différence."
+            }
+          },
+          {
+            "id": "dm_sus",
+            "libelle": "Dispositifs médicaux en sus",
+            "court": "DM en sus",
+            "groupe": "activite",
+            "regle": "poste",
+            "description": "Dispositifs médicaux implantables de la liste en sus, remboursés en plus du GHS.",
+            "financement": {
+              "par_annee": {
+                "2021": {"amo": 0.856371, "etat": 0.004017, "amc": 0.001098, "menages": 0},
+                "2022": {"amo": 0.907753, "etat": 0.004658, "amc": 0.001286, "menages": 0},
+                "2023": {"amo": 0.964049, "etat": 0.004293, "amc": 0.001397, "menages": 0},
+                "2024": {"amo": 0.971819, "etat": 0.004019, "amc": 0.001267, "menages": 0},
+                "2025": {"amo": 1.015544, "etat": 0.004078, "amc": 0.00151, "menages": 0}
+              },
+              "unite": "Md€",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_cns_2026_ouvrage",
+              "reference": "fiche 9 : p. 77 du PDF, ligne « Dispositifs médicaux… » ; jeu cns_financement, poste p12100.",
+              "date_controle": "2026-12-07",
+              "methode": "Financement publié par la DREES pour le poste p12100 du jeu cns_financement, financeur par financeur ; montant égal, aux arrondis près, à celui du tableau cité. Montant négatif publié pour un financeur (remises, arrondis) : mis à zéro, il réduit d’autant le mode calculé par différence."
+            }
+          },
+          {
+            "id": "cures",
+            "libelle": "Cures thermales (forfaits)",
+            "court": "Cures thermales",
+            "groupe": "activite",
+            "regle": "poste",
+            "description": "Forfaits de surveillance médicale et de soins thermaux.",
+            "financement": {
+              "par_annee": {
+                "2021": {"amo": 0.152165, "etat": 0.000938, "amc": 0.061176, "menages": 0.004318},
+                "2022": {"amo": 0.206806, "etat": 0.001129, "amc": 0.071604, "menages": 0.019306},
+                "2023": {"amo": 0.229893, "etat": 0.001183, "amc": 0.082306, "menages": 0.032808},
+                "2024": {"amo": 0.242793, "etat": 0.001177, "amc": 0.095908, "menages": 0.031411},
+                "2025": {"amo": 0.242142, "etat": 0.001105, "amc": 0.11305, "menages": 0.015156}
+              },
+              "unite": "Md€",
+              "annee": null,
+              "statut": "officiel",
+              "source": "drees_cns_2026_ouvrage",
+              "reference": "fiche 9 : p. 77 du PDF, ligne « Cures thermales… » ; jeu cns_financement, poste p12500.",
+              "date_controle": "2026-12-07",
+              "methode": "Financement publié par la DREES pour le poste p12500 du jeu cns_financement, financeur par financeur ; montant égal, aux arrondis près, à celui du tableau cité."
+            }
+          },
+          {
+            "id": "honoraires",
+            "libelle": "Honoraires des praticiens",
+            "court": "Honoraires des praticiens",
+            "groupe": "activite",
+            "regle": "reste",
+            "description": "Honoraires des praticiens libéraux exerçant en clinique (médecins, biologistes, kinésithérapeutes…), dépassements compris.",
+            "financement": {
+              "par_annee": {
+                "2021": {"amo": 4.285407, "etat": 0.020867, "amc": 0.667431, "menages": 0.669842},
+                "2022": {"amo": 4.364353, "etat": 0.020844, "amc": 0.658513, "menages": 0.789667},
+                "2023": {"amo": 4.592757, "etat": 0.024515, "amc": 0.680081, "menages": 0.970679},
+                "2024": {"amo": 4.645409, "etat": 0.02068, "amc": 0.809857, "menages": 0.97324},
+                "2025": {"amo": 4.786746, "etat": 0.020849, "amc": 0.905785, "menages": 1.015161}
+              },
+              "unite": "Md€",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_cns_2026_ouvrage",
+              "reference": "fiche 9 : p. 77 du PDF, ligne « Honoraires des praticiens… ».",
+              "date_controle": "2026-12-07",
+              "methode": "Calculé par différence : financement de l’offreur moins celui de ses autres modes, financeur par financeur. Le montant obtenu égale, aux arrondis près, celui du tableau cité."
+            }
+          },
+          {
+            "id": "contrats",
+            "libelle": "Contrats et assimilés des praticiens",
+            "court": "Contrats",
+            "groupe": "forfaits",
+            "regle": "amo",
+            "description": "Rémunérations versées directement par l’Assurance maladie, en complément des honoraires (« contrats et assimilés » des comptes de la santé). Praticiens libéraux exerçant en clinique.",
+            "financement": {
+              "par_annee": {
+                "2021": {"amo": 0.169, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 0.168, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 0.169, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 0.195, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 0.229, "etat": 0, "amc": 0, "menages": 0}
+              },
+              "unite": "Md€",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_cns_2026_ouvrage",
+              "reference": "fiche 9 : p. 77 du PDF, ligne « Contrats et assimilés… ».",
+              "date_controle": "2026-12-07",
+              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale."
+            }
+          },
+          {
+            "id": "cotisations",
+            "libelle": "Prise en charge des cotisations",
+            "court": "Cotisations",
+            "groupe": "cotisations",
+            "regle": "amo",
+            "description": "Prise en charge par l’Assurance maladie d’une partie des cotisations sociales des professionnels conventionnés en secteur 1 (fiches 11 et 12 des comptes de la santé). Praticiens libéraux exerçant en clinique.",
+            "financement": {
+              "par_annee": {
+                "2021": {"amo": 0.146, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 0.154, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 0.131, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 0.129, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 0.13, "etat": 0, "amc": 0, "menages": 0}
+              },
+              "unite": "Md€",
+              "annee": null,
+              "statut": "calcule",
+              "source": "drees_cns_2026_ouvrage",
+              "reference": "fiche 9 : p. 77 du PDF.",
+              "date_controle": "2026-12-07",
+              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale."
+            }
+          }
+        ]
+      }
+    ],
+    "lacunes": [
+      {
+        "offreurs": ["chu_chr", "ch", "espic"],
+        "motif": "Les comptes de la santé valorisent les soins hospitaliers publics (hôpitaux publics et ESPIC) au coût de production (salaires, cotisations, consommations intermédiaires : fiche 8, tableau 2), sans ventilation par mode de financement. La ventilation des financements de l’Assurance maladie (séjours et séances payés par GHS, forfaits annuels, MIGAC dont MERRI, dotations de psychiatrie et de SMR, IFAQ, liste en sus) figure dans le rapport au Parlement sur le financement des établissements de santé et dans les annexes du PLFSS, que l’environnement de travail n’a pas pu consulter (sites inaccessibles le 7 décembre 2026) ; la note de l’ATIH sur les comptes financiers 2023 ne publie que le total des produits versés par l’assurance maladie (titre 1)."
+      },
+      {
+        "offreurs": ["autres_ps"],
+        "motif": "La fiche 17 des comptes de la santé décompose les soins des autres auxiliaires médicaux par profession (psychologues, orthophonistes, orthoptistes…), non par mode de rémunération."
+      },
+      {
+        "offreurs": ["opticiens", "audio", "distrib_dm"],
+        "motif": "Biens médicaux vendus à l’unité, au tarif de la liste des produits et prestations ou à prix libre : les fiches 23 à 25 des comptes de la santé ne les décomposent pas par mode de rémunération."
+      }
+    ]
   }
 }
