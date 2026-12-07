@@ -189,6 +189,93 @@ export function deriverAgregats(table) {
   return res;
 }
 
+// Niveau 2 (detail_offreurs, règle « postes ») : financement de chaque membre
+// d'un offreur, lu dans les sous-postes de la DREES. Trois règles :
+//   - financeurs publiés ensemble (« f200-f300 », organismes complémentaires et
+//     ménages) : partagés selon la proportion du poste de l'offreur parent
+//     l'année considérée (statut « estime ») ;
+//   - poste obtenu par différence (POSTES_PAR_DIFFERENCE) : statut « calcule » ;
+//   - ajustement au parent : la somme des membres doit égaler, financeur par
+//     financeur, le financement de l'offreur (qui peut porter un report de
+//     montant négatif) ; l'écart, au-delà de l'arrondi, est réparti entre les
+//     membres au prorata de leur montant pour ce financeur (statut « calcule »).
+const SEUIL_AJUSTEMENT = 2e-6;
+const LIBELLES_FINANCEURS = { amo: 'assurance maladie', etat: 'État', amc: 'organismes complémentaires', menages: 'ménages' };
+export function deriverMembres(table, consommation, financeurs = ['amo', 'etat', 'amc', 'menages']) {
+  const ans = annees(table);
+  const res = {};
+  for (const g of consommation.detail_offreurs || []) {
+    if (g.regle !== 'postes' || !g.membres.length) continue;
+    const parent = consommation.offreurs.find(o => o.id === g.offreur);
+    if (!parent) throw new Error(`detail_offreurs : offreur ${g.offreur} inconnu`);
+    const etat = Object.fromEntries(g.membres.map(m => [m.id, { par_annee: {}, partages: [], derives: m.drees.postes.filter(p => POSTES_PAR_DIFFERENCE[p]), ajustements: [], negatifs: [] }]));
+    for (const a of ans) {
+      const p = parent.financement.par_annee[a];
+      for (const m of g.membres) {
+        const r = Object.fromEntries(financeurs.map(f => [f, 0]));
+        for (const poste of m.drees.postes) {
+          const x = montantsPoste(table, a, poste);
+          for (const code of CODES) {
+            const f = FINANCEURS_DREES[code];
+            if (f in r && x[code]) r[f] += x[code];
+          }
+          const conjoint = x['f200-f300'];
+          if (conjoint != null && x.f200 == null && x.f300 == null) {
+            const k = p.amc + p.menages ? p.amc / (p.amc + p.menages) : 0.5;
+            r.amc += conjoint * k; r.menages += conjoint * (1 - k);
+            etat[m.id].partages.push(`${a} (${poste})`);
+          }
+        }
+        // montant négatif publié (par exemple un reste à charge négatif) : mis à
+        // zéro et reporté, par l'ajustement ci-dessous, sur les autres membres
+        // financés par le même financeur (un flux du diagramme est positif)
+        for (const f of financeurs) if (r[f] < 0) { etat[m.id].negatifs.push(`${a}, ${LIBELLES_FINANCEURS[f] || f} : ${arrondi(r[f]).toString().replace('-', '−').replace('.', ',')}\u00a0Md€`); r[f] = 0; }
+        etat[m.id].par_annee[a] = Object.fromEntries(Object.entries(r).map(([f, v]) => [f, arrondi(v)]));
+      }
+      // ajustement au financement du parent, financeur par financeur
+      for (const f of financeurs) {
+        const somme = g.membres.reduce((s, m) => s + etat[m.id].par_annee[a][f], 0);
+        const ecart = arrondi(p[f] - somme);
+        if (!ecart) continue;
+        const porteurs = g.membres.filter(m => etat[m.id].par_annee[a][f] > 0);
+        const base = porteurs.reduce((s, m) => s + etat[m.id].par_annee[a][f], 0);
+        porteurs.forEach((m, i) => {
+          const x = etat[m.id].par_annee[a];
+          // le dernier porteur reçoit le reste, pour une somme exacte
+          x[f] = i === porteurs.length - 1
+            ? arrondi(p[f] - g.membres.filter(n => n !== m).reduce((s, n) => s + etat[n.id].par_annee[a][f], 0))
+            : arrondi(x[f] + ecart * x[f] / base);
+          if (Math.abs(ecart) > SEUIL_AJUSTEMENT) etat[m.id].ajustements.push(`${a}, ${LIBELLES_FINANCEURS[f] || f}`);
+        });
+      }
+    }
+    for (const m of g.membres) {
+      const e = etat[m.id];
+      e.ajustements = [...new Set(e.ajustements)];
+      res[m.id] = {
+        ...e, postes: m.drees.postes,
+        statut: e.partages.length ? 'estime' : (m.drees.postes.length > 1 || e.derives.length || e.ajustements.length || e.negatifs.length ? 'calcule' : 'officiel'),
+        parent: parent.libelle,
+      };
+    }
+  }
+  return res;
+}
+
+// Méthode du financement d'un membre de niveau 2 (vide s'il est repris tel quel).
+export function methodeMembre(d) {
+  const phrases = [];
+  if (d.postes.length > 1) phrases.push('Somme des postes DREES indiqués, financeur par financeur.');
+  for (const p of d.derives) {
+    const r = POSTES_PAR_DIFFERENCE[p];
+    phrases.push(`Pour le poste ${p}, la DREES ne publie que le total « organismes complémentaires et ménages » : la part de chacun est obtenue par différence entre le poste ${r.parent} et les postes ${r.autres.join(' et ')}.`);
+  }
+  if (d.partages.length) phrases.push(`La DREES ne publie, pour ce sous-poste, que le total « organismes complémentaires et ménages » (f200-f300) : il est partagé entre les deux selon la proportion du poste de « ${d.parent} » la même année (estimation, ${d.partages.length} année${d.partages.length > 1 ? 's' : ''}). Sécurité sociale et État sont repris tels quels.`);
+  if (d.negatifs && d.negatifs.length) phrases.push(`Montant négatif publié par la DREES (${d.negatifs.join(' ; ')}) : mis à zéro et reporté sur les autres sous-postes du même financeur, au prorata.`);
+  if (d.ajustements.length) phrases.push(`Ajusté au financement de « ${d.parent} » (${d.ajustements.join(' ; ')}) : l’écart entre l’offreur et la somme de ses sous-postes (report d’un montant négatif publié, arrondis) est réparti entre les membres au prorata de leur montant pour ce financeur.`);
+  return phrases.join(' ');
+}
+
 // Applique l'import aux données (objets agregats et consommation, modifiés en place).
 export function appliquer(table, agregats, consommation) {
   const ans = annees(table);
@@ -209,6 +296,17 @@ export function appliquer(table, agregats, consommation) {
         ...(methode(r, vers && vers.libelle) ? { methode: methode(r, vers && vers.libelle) } : {}),
       };
     }
+  }
+  const membres = deriverMembres(table, consommation, detail);
+  for (const g of consommation.detail_offreurs || []) for (const m of g.membres) {
+    const r = membres[m.id];
+    if (!r) continue;
+    const meth = methodeMembre(r);
+    m.financement = {
+      par_annee: r.par_annee, unite: 'Md€', annee: null,
+      statut: r.statut, source: SOURCE, reference: reference(table, r, detail), date_controle: DATE_CONTROLE,
+      ...(meth ? { methode: meth } : {}),
+    };
   }
   const ag = deriverAgregats(table);
   for (const a of ans) {

@@ -69,6 +69,6 @@ test('statut affiché : financeurs et regroupements calés sur des postes publi�
     assert.equal(agrege.nodes.agg_med.prov.statut, 'calcule', `${annee} agg_med (somme de postes)`);
     const detaille = modele.buildGraph(annee, { detailOff: true, detailFin: true });
     for (const id of ['amo', 'etat']) assert.equal(detaille.nodes[id].prov.statut, 'officiel', `${annee} ${id}`);
-    for (const id of ['aphp', 'chu_chr', 'ch', 'autres_pub', 'espic']) assert.equal(detaille.nodes[id].prov.statut, 'estime', `${annee} ${id}`);
+    for (const id of ['chu_chr', 'ch', 'espic']) assert.equal(detaille.nodes[id].prov.statut, 'estime', `${annee} ${id}`);
   }
 });

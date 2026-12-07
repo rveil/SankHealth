@@ -406,6 +406,31 @@ test('page d’arrivée : un seul écran, volet replié, étiquettes, menu, lég
       });
     }
 
+    // vue isolée d'un type d'établissement détaillé (niveau 2), bandeau unique
+    for (const [w, h] of [[1512, 760], [1280, 720], [390, 844]]) {
+      await t.test(`vue isolée détaillée : ${w > 1100 ? 'sans défilement' : 'sans débordement'} (${w} × ${h})`, async () => {
+        const { page, contexte } = await ouvrir(env, { volet: 'replie', viewport: { width: w, height: h } });
+        await page.goto(env.adresse + '?entite=ch&isoler=1&detailler=1');
+        await page.waitForSelector('[data-noeud="ch_moins_20"]');
+        await dessinAJour(page);
+        const m = await page.evaluate(() => {
+          const r = document.querySelector('.hf-root');
+          return {
+            defile: r.scrollHeight - r.clientHeight, pied: document.querySelector('.hf-pied').getBoundingClientRect().bottom, hauteur: innerHeight,
+            diagramme: document.querySelector('.hf-diagramme').getBoundingClientRect().height, bandeaux: document.querySelectorAll('.hf-bandeau').length,
+          };
+        });
+        assert.equal(m.bandeaux, 1, 'un seul bandeau');
+        assert.equal(await debordement(page), 0);
+        if (w > 1100) {
+          assert.equal(m.defile, 0, 'aucun défilement vertical');
+          assert.ok(m.pied <= m.hauteur + 0.5, `pied dans la fenêtre (${m.pied} ; ${m.hauteur})`);
+          assert.ok(m.diagramme >= 380, `hauteur du diagramme ${m.diagramme}`);
+        }
+        await contexte.close();
+      });
+    }
+
     const { page, journal } = await ouvrir(env, { volet: 'replie', viewport: { width: 1440, height: 900 } });
     const parametres = () => new URL(page.url()).searchParams;
     const visible = nom => page.getByRole('button', { name: nom, exact: true }).isVisible();

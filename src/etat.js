@@ -1,10 +1,17 @@
 // État de l'outil dans l'adresse : lecture, écriture, validation.
 //
 // L'état utile (année, périmètre, niveau de détail, couleurs, style, filtres,
-// entité, panneau ouvert, année de comparaison, isolement) est porté par les
-// paramètres de l'adresse (« ?annee=2024&perimetre=ondam&entite=mg »). Seules
-// les valeurs qui diffèrent de la vue par défaut sont écrites. Une valeur
-// invalide est ignorée : le réglage retombe sur sa valeur par défaut.
+// entité, panneau ouvert, année de comparaison, isolement, détail de l'entité
+// isolée) est porté par les paramètres de l'adresse
+// (« ?annee=2024&perimetre=ondam&entite=mg »). Seules les valeurs qui diffèrent
+// de la vue par défaut sont écrites. Une valeur invalide est ignorée : le
+// réglage retombe sur sa valeur par défaut.
+//
+// Niveaux de détail des offreurs (src/niveaux.js) : « detailler=1 » détaille
+// l'entité isolée (famille → types, type → membres) ; un membre de niveau 2
+// n'existe que dans la vue isolée (« isoler » est alors implicite). Les
+// identifiants retirés (anciens_offreurs de consommation.json, comme « aphp »)
+// renvoient au membre qui reprend l'organisme, sinon à l'offreur qui les absorbe.
 //
 // Module sans dépendance au navigateur (testable par node --test).
 
@@ -27,8 +34,28 @@ export function etatParDefaut(modele) {
   return {
     year: modele.DEFAULT_YEAR, perimetre: 'csbm', detail: { fin: false, off: false, dest: false },
     colorMode: 'neutre', theme: 'sobre', activeFin: null, activeGroup: null, profession: '',
-    entite: null, panneau: null, isoler: false, comparer: null, parcours: null, etape: 0,
+    entite: null, panneau: null, isoler: false, detailler: false, comparer: null, parcours: null, etape: 0,
   };
+}
+
+// Entité de niveau 2 (membre d'un offreur, ou « Autres »).
+export function estMembre(modele, id) {
+  return !!(id && modele.NIVEAUX && modele.NIVEAUX.estMembre(id));
+}
+
+// L'entité isolée peut-elle être détaillée dans ce périmètre ?
+export function detaillable(modele, id, perimetre) {
+  return !!(id && modele.NIVEAUX && modele.NIVEAUX.detailDe(id, perimetre));
+}
+
+// Identifiant retiré → identifiant actuel : membre qui reprend l'organisme, ou
+// offreur qui l'absorbe ; null si l'identifiant n'a jamais existé.
+export function resoudreAncien(modele, id) {
+  const N = modele.NIVEAUX;
+  const a = N && N.ancien(id);
+  if (!a) return null;
+  const m = Object.values(N.MEMBRES).find(x => x.organisme === id);
+  return m ? m.id : a.vers;
 }
 
 // Identifiants de nœuds connus, toutes vues confondues (entité valide).
@@ -40,6 +67,7 @@ export function identifiantsConnus(modele) {
     ...modele.DESTINATIONS.map(d => d.id), ...modele.AGG_DEST.map(d => d.id),
     ...modele.SO.flatMap(s => s.postes),
     ...PERIMETRES.map(p => 'perimetre.' + p),
+    ...(modele.NIVEAUX ? Object.keys(modele.NIVEAUX.MEMBRES) : []),
   ]);
   Object.defineProperty(modele, '_ids', { value: ids, enumerable: false });
   return ids;
@@ -69,13 +97,20 @@ export function lireEtat(chaine, modele, parcours = [], organismes = []) {
   if (FILTRES_DESTINATION.includes(dest)) e.activeGroup = dest;
   const prof = p.get('profession');
   if (prof && modele.PROFESSIONS.some(x => x.id === prof)) e.profession = prof;
-  const entite = p.get('entite');
+  let entite = p.get('entite');
+  if (entite && !identifiantsConnus(modele).has(entite) && !organismes.includes(entite)) entite = resoudreAncien(modele, entite);
   if (entite && (identifiantsConnus(modele).has(entite) || organismes.includes(entite))) e.entite = entite;
   const panneau = p.get('panneau') === 'parcours' ? 'explorer' : p.get('panneau');
   if (PANNEAUX.includes(panneau)) e.panneau = panneau;
   if (e.panneau === 'fiche' && !e.entite) e.panneau = null;
   // un organisme n'est pas un nœud du diagramme : rien à isoler
   if (p.get('isoler') === '1' && e.entite && !organismes.includes(e.entite)) e.isoler = true;
+  // un membre n'existe que dans la vue isolée ; hors CSBM et DCSi, pas de niveau 2
+  if (estMembre(modele, e.entite)) {
+    if (e.perimetre === 'ondam') e.entite = modele.NIVEAUX.membre(e.entite).parent;
+    else e.isoler = true;
+  }
+  if (p.get('detailler') === '1' && e.isoler && detaillable(modele, e.entite, e.perimetre)) e.detailler = true;
   const comparer = p.get('comparer');
   if (comparer && annees.includes(comparer) && +comparer !== e.year) e.comparer = +comparer;
   const parc = p.get('parcours');
@@ -106,6 +141,7 @@ export function ecrireEtat(e, modele) {
   if (e.profession) p.set('profession', e.profession);
   if (e.entite) p.set('entite', e.entite);
   if (e.isoler && e.entite) p.set('isoler', '1');
+  if (e.detailler && e.isoler && e.entite) p.set('detailler', '1');
   if (e.panneau && !(e.panneau === 'fiche' && !e.entite)) p.set('panneau', e.panneau);
   if (e.comparer != null && e.comparer !== e.year) p.set('comparer', String(e.comparer));
   if (e.parcours) { p.set('parcours', e.parcours); p.set('etape', String((e.etape || 0) + 1)); }
@@ -115,5 +151,5 @@ export function ecrireEtat(e, modele) {
 // Champs de l'état portés par l'adresse.
 export const CHAMPS_ADRESSE = Object.keys({
   year: 0, perimetre: 0, detail: 0, colorMode: 0, theme: 0, activeFin: 0, activeGroup: 0, profession: 0,
-  entite: 0, panneau: 0, isoler: 0, comparer: 0, parcours: 0, etape: 0,
+  entite: 0, panneau: 0, isoler: 0, detailler: 0, comparer: 0, parcours: 0, etape: 0,
 });

@@ -201,11 +201,11 @@ export const ATIH = {
 };
 
 export const CATEGORIES_ATIH = [
-  { id: 'chu', libelle: 'CHU et CHR (AP-HP vraisemblablement comprise)', court: 'CHU et CHR (AP-HP vraisemblablement comprise)', noeuds: ['aphp', 'chu_chr'], ligne: 'dont CHU' },
-  { id: 'ch_moins_20', libelle: 'Centres hospitaliers de moins de 20 M€ de produits', court: 'CH < 20 M€', noeuds: ['ch', 'autres_pub'], ligne: 'dont CH<20M' },
-  { id: 'ch_20_70', libelle: 'Centres hospitaliers de 20 à 70 M€ de produits', court: 'CH 20-70 M€', noeuds: ['ch', 'autres_pub'], ligne: 'dont 20M<CH<70M' },
-  { id: 'ch_70_150', libelle: 'Centres hospitaliers de 70 à 150 M€ de produits', court: 'CH 70-150 M€', noeuds: ['ch', 'autres_pub'], ligne: 'dont 70M<CH<150M' },
-  { id: 'ch_plus_150', libelle: 'Centres hospitaliers de plus de 150 M€ de produits', court: 'CH > 150 M€', noeuds: ['ch', 'autres_pub'], ligne: 'dont CH>150M' },
+  { id: 'chu', libelle: 'CHU et CHR (AP-HP vraisemblablement comprise)', court: 'CHU et CHR (AP-HP vraisemblablement comprise)', noeuds: ['chu_chr'], ligne: 'dont CHU' },
+  { id: 'ch_moins_20', libelle: 'Centres hospitaliers de moins de 20 M€ de produits', court: 'CH < 20 M€', noeuds: ['ch'], ligne: 'dont CH<20M' },
+  { id: 'ch_20_70', libelle: 'Centres hospitaliers de 20 à 70 M€ de produits', court: 'CH 20-70 M€', noeuds: ['ch'], ligne: 'dont 20M<CH<70M' },
+  { id: 'ch_70_150', libelle: 'Centres hospitaliers de 70 à 150 M€ de produits', court: 'CH 70-150 M€', noeuds: ['ch'], ligne: 'dont 70M<CH<150M' },
+  { id: 'ch_plus_150', libelle: 'Centres hospitaliers de plus de 150 M€ de produits', court: 'CH > 150 M€', noeuds: ['ch'], ligne: 'dont CH>150M' },
   { id: 'espic_hors_clcc', libelle: 'Établissements privés à but non lucratif hors centres de lutte contre le cancer', court: 'ESPIC hors CLCC', noeuds: ['espic'], ligne: 'dont EBNL hors CLCC' },
   { id: 'clcc', libelle: 'Centres de lutte contre le cancer (CLCC)', court: 'CLCC', noeuds: ['espic'], ligne: 'dont CLCC' },
 ];
@@ -251,20 +251,24 @@ const refInval = (annee, ligne) => {
 function enr(champs) { return { ...champs }; }
 
 // ---------------------------------------------------------------------------
-// 4. Poids des cinq catégories d'établissements du secteur hospitalier public
-// (offreurs aphp, chu_chr, ch, autres_pub, espic) : répartition du poste p11000
-// « Soins hospitaliers publics » de la DREES. Remplace les montants 2023 du
-// prototype d'origine (sans source) :
-//   - parts des trois groupes de catégories dans les produits assurance maladie
-//     des notes ATIH 2022 (fourchette : étendue 2021-2022) : statut « calcule » ;
-//   - partage interne aux CHU (AP-HP / autres CHU) et aux centres hospitaliers
-//     (CH / autres établissements publics) : proportions du prototype, statut
-//     « estime », fourchette de ± 25 % de la proportion, non publié dans les
-//     sources lues.
+// 4. Poids des trois types d'établissements du secteur hospitalier public
+// (offreurs chu_chr, ch, espic) : répartition du poste p11000 « Soins
+// hospitaliers publics » de la DREES selon les trois groupes de catégories de
+// l'ATIH (CHU et CHR ; centres hospitaliers ; établissements privés à but non
+// lucratif, CLCC compris), parts des produits assurance maladie des notes ATIH
+// 2022 (fourchette : étendue 2021-2022).
+//
+// Jusqu'à la version 0.8.0, le diagramme distinguait cinq offreurs : l'AP-HP
+// et les « autres établissements publics » étaient isolés des CHU et des
+// centres hospitaliers selon les proportions du prototype d'origine, sans
+// source. Depuis la version 0.9.0 (trois niveaux de détail), l'AP-HP est un
+// organisme de niveau 2 de « CHU et CHR » (montant à collecter) et les autres
+// établissements publics, que l'ATIH ne distingue pas, sont compris dans les
+// centres hospitaliers. Les proportions du prototype restent consignées dans
+// l'ensemble « hopitaux_publics » (poids_avant).
 // ---------------------------------------------------------------------------
 
 export const POIDS_PROTOTYPE = { aphp: 9.5, chu_chr: 30, ch: 45, autres_pub: 9.2, espic: 6 };
-const MARGE_PARTAGE = 0.25;
 
 export function partsGroupes(a) {
   const am = ATIH[a].am, s = CATEGORIES_ATIH.reduce((t, c) => t + am[c.id], 0);
@@ -274,6 +278,13 @@ export function partsGroupes(a) {
 const REF_ATIH_GROUPES = 'ATIH, notes d’analyse des comptes financiers 2022 (p. 27 du PDF) et 2021 (p. 21), tableau « Champ complet » de l’annexe 1, colonne « Produits Assurance Maladie » ; voir data/organismes.json, catégories d’établissements.';
 const CHAMP_POIDS = 'Les parts sont celles des produits versés par l’assurance maladie (titre 1 des comptes financiers, y compris forfaits et dotations, établissements répondants) ; elles sont appliquées au poste « Soins hospitaliers publics » de la CSBM, qui couvre tous les financeurs et la consommation de soins : les deux champs diffèrent.';
 
+// Offreur du diagramme → groupe de catégories ATIH.
+export const GROUPES_HOPITAUX = {
+  chu_chr: ['chu', 'CHU et CHR (AP-HP vraisemblablement comprise)', 'Poids des CHU et CHR (AP-HP comprise) : part du groupe CHU (ATIH 2022).'],
+  ch: ['ch', 'centres hospitaliers (quatre tranches de produits)', 'Poids des centres hospitaliers : part des centres hospitaliers, toutes tranches de produits (ATIH 2022), qui comprennent les établissements publics que le prototype distinguait sous « autres établissements publics ».'],
+  espic: ['espic', 'ESPIC, CLCC compris', 'Poids des ESPIC : part des établissements privés à but non lucratif, CLCC compris (ATIH 2022).'],
+};
+
 export function poidsHopitaux() {
   const g22 = partsGroupes(2022), g21 = partsGroupes(2021);
   const borne = k => [Math.min(g21[k], g22[k]), Math.max(g21[k], g22[k])];
@@ -281,29 +292,11 @@ export function poidsHopitaux() {
     valeur: r6(g22[k]), unite: 'part', annee: 2022, statut: 'calcule', source: 'atih_cf_2022', reference: REF_ATIH_GROUPES, date_controle: DATE,
     methode: `Part du groupe « ${libelle} » dans la somme des produits assurance maladie des sept catégories ATIH (CHU ; centres hospitaliers en quatre tranches ; établissements privés à but non lucratif hors et dans les CLCC), en 2022. En 2021 : ${(100 * g21[k]).toFixed(1).replace('.', ',')} %. ${CHAMP_POIDS}`,
   });
-  const partage = (cle, libelle) => enr({
-    valeur: r6(cle), unite: 'part', annee: 2023, statut: 'estime', source: 'prototype', reference: '', date_controle: null,
-    methode: `Partage ${libelle} : proportion des montants 2023 saisis à la main dans le prototype d’origine (${Object.entries(POIDS_PROTOTYPE).map(([k, v]) => `${k} ${String(v).replace('.', ',')}`).join(', ')}), sans source documentée. Partage non publié dans les sources lues. Fourchette : proportion ± 25 % (convention, faute de source).`,
-    fourchette: [r6(cle * (1 - MARGE_PARTAGE)), r6(Math.min(1, cle * (1 + MARGE_PARTAGE)))],
-  });
-  const pChu = POIDS_PROTOTYPE.aphp / (POIDS_PROTOTYPE.aphp + POIDS_PROTOTYPE.chu_chr);
-  const pCh = POIDS_PROTOTYPE.autres_pub / (POIDS_PROTOTYPE.ch + POIDS_PROTOTYPE.autres_pub);
-  const gChu = groupe('chu', 'CHU (AP-HP vraisemblablement comprise)'), gCh = groupe('ch', 'centres hospitaliers et autres établissements publics'), gEspic = groupe('espic', 'ESPIC, CLCC compris');
-  const pc = partage(pChu, 'AP-HP / autres CHU'), pch = partage(pCh, 'autres établissements publics / centres hospitaliers');
-  const [cb, hb, eb] = [borne('chu'), borne('ch'), borne('espic')];
-  const noteGlobale = 'Partage interne au groupe non publié dans les sources lues.';
-  const avec = (valeur, fourchette, libelle, composantes, extra = {}) => ({
-    valeur: r6(valeur), unite: 'part', annee: 2022, statut: 'estime', source: 'atih_cf_2022', reference: REF_ATIH_GROUPES, date_controle: null,
-    methode: `${libelle} ${CHAMP_POIDS} Fourchette : étendue 2021-2022 de la part du groupe ; pour les offreurs d’un groupe partagé, elle combine aussi la fourchette du partage interne (statut « estime »).`,
-    fourchette: fourchette.map(r6), composantes, ...extra,
-  });
-  return {
-    aphp: avec(g22.chu * pChu, [cb[0] * pc.fourchette[0], cb[1] * pc.fourchette[1]], 'Poids de l’AP-HP : part du groupe CHU (ATIH 2022) multipliée par le partage AP-HP / autres CHU du prototype.', [gChu, pc], { note: noteGlobale }),
-    chu_chr: avec(g22.chu * (1 - pChu), [cb[0] * (1 - pc.fourchette[1]), cb[1] * (1 - pc.fourchette[0])], 'Poids des autres CHU / CHR : part du groupe CHU (ATIH 2022) multipliée par le complément du partage AP-HP / autres CHU.', [gChu, pc], { note: noteGlobale }),
-    ch: avec(g22.ch * (1 - pCh), [hb[0] * (1 - pch.fourchette[1]), hb[1] * (1 - pch.fourchette[0])], 'Poids des centres hospitaliers : part du groupe centres hospitaliers et autres établissements publics (ATIH 2022) multipliée par le complément du partage CH / autres établissements publics.', [gCh, pch], { note: noteGlobale }),
-    autres_pub: avec(g22.ch * pCh, [hb[0] * pch.fourchette[0], hb[1] * pch.fourchette[1]], 'Poids des autres établissements publics : part du groupe centres hospitaliers et autres établissements publics (ATIH 2022) multipliée par le partage du prototype ; l’ATIH ne distingue pas cette catégorie.', [gCh, pch], { note: noteGlobale }),
-    espic: avec(g22.espic, eb, 'Poids des ESPIC : part des établissements privés à but non lucratif, CLCC compris (ATIH 2022).', [gEspic]),
-  };
+  return Object.fromEntries(Object.entries(GROUPES_HOPITAUX).map(([id, [k, libelle, phrase]]) => [id, {
+    valeur: r6(g22[k]), unite: 'part', annee: 2022, statut: 'estime', source: 'atih_cf_2022', reference: REF_ATIH_GROUPES, date_controle: null,
+    methode: `${phrase} ${CHAMP_POIDS} Fourchette : étendue 2021-2022 de la part du groupe.`,
+    fourchette: borne(k).map(r6), composantes: [groupe(k, libelle)],
+  }]));
 }
 
 // Remplace, dans la consommation, les poids des offreurs du secteur hospitalier public.
@@ -504,7 +497,7 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
 
   // AP-HP : non isolable dans les sources consultées
   organismes.push({
-    id: 'aphp', libelle: 'AP-HP', court: 'AP-HP', type: 'categorie_etablissements', noeuds: ['aphp'],
+    id: 'aphp', libelle: 'AP-HP', court: 'AP-HP', type: 'etablissement', noeuds: ['chu_chr'],
     champ: 'Produits versés par l’assurance maladie (titre 1) de l’AP-HP : non relevés.',
     absence: 'non publié à cette maille dans les sources consultées (la note de l’ATIH ne l’isole pas et la rattache vraisemblablement à la catégorie « CHU » ; son compte financier n’a pas pu être consulté)',
     mesures: [],
@@ -604,7 +597,7 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
   const poids = poidsHopitaux();
 
   const hopitaux = {
-    id: 'hopitaux_publics', libelle: 'Secteur hospitalier public et ESPIC', noeuds: ['aphp', 'chu_chr', 'ch', 'autres_pub', 'espic'],
+    id: 'hopitaux_publics', libelle: 'Secteur hospitalier public et ESPIC', noeuds: ['chu_chr', 'ch', 'espic'],
     membres: CATEGORIES_ATIH.map(c => c.id),
     champ: 'Produits versés par l’assurance maladie (titre 1) des établissements publics et privés à but non lucratif répondants, ATIH ; à comparer au financement par la Sécurité sociale du poste « Soins hospitaliers publics » (p11000) de la CSBM.',
     total_source: [2020, 2021, 2022].map(a => enr({
@@ -623,12 +616,12 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
     poids_avant: enr({
       valeurs: partsProto, unite: 'part', annee: 2023, statut: 'estime', source: 'prototype',
       reference: 'Prototype d’origine : montants 2023 des offreurs aphp, chu_chr, ch, autres_pub et espic de data/consommation.json (drees.poids) avant le lot 5 (commit 170de82), sans référence documentée.', date_controle: null,
-      methode: 'Poids de chaque offreur dans la répartition du poste « Soins hospitaliers publics » avant le lot 5 : montants 2023 saisis à la main dans le prototype d’origine, sans source documentée (9,5 ; 30 ; 45 ; 9,2 ; 6), ramenés à leur somme.',
+      methode: 'Poids de chaque offreur dans la répartition du poste « Soins hospitaliers publics » avant le lot 5 : montants 2023 saisis à la main dans le prototype d’origine, sans source documentée (9,5 ; 30 ; 45 ; 9,2 ; 6), ramenés à leur somme. Les offreurs « aphp » et « autres_pub » ne sont plus des nœuds du diagramme depuis la version 0.9.0.',
     }),
     poids_appliques: enr({
       valeurs: Object.fromEntries(Object.entries(poids).map(([id, p]) => [id, p.valeur])), unite: 'part', annee: 2022, statut: 'estime', source: 'atih_cf_2022',
       reference: REF_ATIH_GROUPES, date_controle: null,
-      methode: 'Poids repris dans data/consommation.json (drees.poids de chaque offreur) : parts ATIH 2022 des groupes CHU, centres hospitaliers et ESPIC, partagées à l’intérieur des deux premiers groupes selon les proportions du prototype (partage non publié dans les sources lues). Voir le détail et les fourchettes dans consommation.json.',
+      methode: 'Poids repris dans data/consommation.json (drees.poids de chaque offreur) : parts ATIH 2022 des groupes CHU, centres hospitaliers et ESPIC. Voir le détail et les fourchettes dans consommation.json. Jusqu’à la version 0.8.0, l’AP-HP et les « autres établissements publics » étaient isolés à l’intérieur des deux premiers groupes selon les proportions du prototype (voir poids_avant).',
       fourchette: Object.fromEntries(Object.entries(poids).map(([id, p]) => [id, p.fourchette])),
     }),
   };
@@ -671,7 +664,10 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
       { id: 'ame_facturation', libelle: 'AME : dépense effective facturée par l’assurance maladie, par année', motif: 'non publié à cette maille dans les sources lues : la note d’exécution budgétaire de la Cour des comptes donne les crédits exécutés, et la facturation seulement pour certaines années.' },
       { id: 'amc_2025', libelle: 'Organismes complémentaires : cotisations, frais de gestion et résultat en 2025', motif: 'non publié : les comptes détaillés de la DREES s’arrêtent à 2024 (rapport annuel publié en décembre 2025).' },
       { id: 'amc_css', libelle: 'Organismes complémentaires : complémentaire santé solidaire par famille', motif: 'non publié à cette maille dans le jeu « comptes détaillés » lu.' },
-      { id: 'etablissements_aphp', libelle: 'Établissements : AP-HP isolée des autres CHU', motif: 'non publié à cette maille dans les sources consultées ; compte financier de l’AP-HP (aphp.fr) inaccessible depuis l’environnement de travail.', source: 'aphp_cf_2023' },
+      { id: 'etablissements_aphp', libelle: 'Établissements : AP-HP, AP-HM, Hospices civils de Lyon et autres CHU isolés (niveau 2 de « CHU et CHR »)', motif: 'non publié à cette maille dans les sources consultées ; compte financier de l’AP-HP (aphp.fr) inaccessible depuis l’environnement de travail. À collecter : produits versés par l’assurance maladie (titre 1) de chaque établissement, rapportés à ceux de la catégorie « CHU » de l’ATIH la même année.', source: 'aphp_cf_2023' },
+      { id: 'cliniques_groupes', libelle: 'Cliniques privées : principaux groupes (niveau 2 de « Cliniques privées »)', motif: 'source non consultée. À collecter : chiffre d’affaires ou produits de l’assurance maladie de chaque groupe, rapportés à ceux de l’ensemble des cliniques privées à but lucratif dans le même champ et la même année.' },
+      { id: 'mg_mep', libelle: 'Médecins généralistes : médecins à exercice particulier (MEP) et hors MEP (niveau 2 de « Médecins généralistes »)', motif: 'source non consultée. À collecter : honoraires des généralistes MEP et hors MEP (par exemple, données de l’assurance maladie sur les honoraires des professionnels de santé libéraux), dans le même champ et la même année.' },
+      { id: 'ms_specialites', libelle: 'Médecins spécialistes : spécialités médicales (niveau 2 de « Médecins spécialistes »)', motif: 'source non consultée. À collecter : honoraires par spécialité, dans le même champ et la même année ; ils remplaceraient le détail actuel par activité (soins de spécialistes, imagerie), tiré des comptes de la santé.' },
       { id: 'etablissements_2023_2025', libelle: 'Établissements : produits par catégorie en 2023, 2024 et 2025', motif: 'notes d’analyse des comptes financiers de l’ATIH postérieures à 2022 non retrouvées sur le site de l’ATIH.' },
       { id: 'etablissements_disciplines', libelle: 'Établissements : dépense par discipline (MCO, psychiatrie, SMR, HAD) et par catégorie', motif: 'non publié à cette maille dans les sources consultées ; panorama « Les établissements de santé » de la DREES et ScanSanté (ATIH) inaccessibles depuis l’environnement de travail.' },
       { id: 'etablissements_cliniques_ratios', libelle: 'Cliniques privées : produits par catégorie', motif: 'non publié à cette maille dans les sources consultées ; seul le poste p12000 de la CSBM est repris.' },

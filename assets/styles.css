@@ -146,6 +146,7 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
   padding: 7px 6px; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--ink); cursor: pointer; }
 .hf-explorer-ligne button:hover { background: var(--bg2); }
 .hf-explorer-ligne.sous button { padding-left: 22px; font-size: 13px; }
+.hf-explorer-ligne.sous2 button { padding-left: 38px; font-size: 12.5px; }
 .hf-explorer-ligne .type { color: var(--muted); font-size: 12px; }
 .hf-explorer-ligne .montant { font-weight: 700; text-align: right; }
 .hf-explorer-ligne .part { color: var(--muted); font-size: 12px; text-align: right; }
@@ -201,6 +202,14 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 @media (max-width: 520px) { .hf-perspective-ligne { grid-template-columns: 1fr; } .hf-barre-fin { grid-template-columns: 1fr 1fr; } .hf-barre-fin .valeur { grid-column: 1 / -1; } }
 .hf-fiche-actions { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 4px; }
 .hf-entite-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+/* Bandeau de l'entité : fil d'Ariane des niveaux de détail (famille › type › membre) */
+.hf-entite-texte { flex: 1 1 24em; min-width: 0; }
+.hf-ariane { display: inline; }
+.hf-ariane ol { display: inline; list-style: none; margin: 0 0 0 4px; padding: 0; }
+.hf-ariane li { display: inline; }
+.hf-ariane li + li::before { content: "›"; content: "›" / ""; margin: 0 5px; color: var(--muted); }
+.hf-ariane li[aria-current] { font-weight: 700; }
+.hf-ariane .hf-lien { font-size: inherit; }
 .hf-lien-copie { font: inherit; font-size: 12px; min-width: 0; width: 18em; max-width: 100%; padding: 3px 6px; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); color: var(--ink); }
 
 /* ---- Diagramme ---- */

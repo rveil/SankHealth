@@ -8,14 +8,24 @@
 //   - le filtre destination n'a d'effet qu'en CSBM (seul périmètre avec aval) ;
 //   - le filtre financeur est sans objet en ONDAM (un seul financeur) ;
 //   - un graphe filtré porte filtre: true, son total (total) et celui du
-//     périmètre (totalPerimetre).
+//     périmètre (totalPerimetre) ;
+//   - dans la vue isolée d'une entité de la colonne des offreurs, le niveau de
+//     cette colonne est celui de l'entité (src/niveaux.js) : une famille reste
+//     regroupée, sauf si elle est détaillée (« detailler ») ; un type d'offreur
+//     détaillé cède la place à ses membres ; un membre s'affiche parmi les
+//     membres de son offreur ;
+//   - l'entité isolée absente du graphe (famille en vue détaillée, offreur
+//     remplacé par ses membres) est représentée par ses descendants.
 
 import { filtrerGraphe, contraintesDeLaVue } from './filtres.js';
+import { combiner } from './statut.js';
 
 export function optionsDeLaVue(modele, e) {
   const csbm = e.perimetre === 'csbm';
   const det = csbm ? { ...e.detail } : { fin: false, off: false, dest: false };
   const forces = [];
+  const N = modele.NIVEAUX;
+  let detailMembres = null;
   if (csbm) {
     const ent = e.entite;
     if (ent && modele.AGG_ACTEUR_MAP[ent] && !det.off) { det.off = true; forces.push('off'); }
@@ -26,8 +36,19 @@ export function optionsDeLaVue(modele, e) {
     // en DCSi, un offreur détaillé n'est visible qu'en vue détaillée
     if (e.entite && modele.AGG_ACTEUR_MAP[e.entite]) { det.off = true; forces.push('off'); }
   }
+  // vue isolée d'une entité de la colonne des offreurs : son niveau fixe celui de la colonne
+  const ent = e.entite;
+  if (N && e.isoler && ent && e.perimetre !== 'ondam') {
+    const niveau = N.niveauDe(ent);
+    if (niveau === 2) { detailMembres = N.membre(ent).parent; det.off = true; }
+    else if (niveau === 0 || niveau === 1) {
+      const d = e.detailler ? N.detailDe(ent, e.perimetre) : null;
+      if (d && d.parentMembres) detailMembres = d.parentMembres;
+      det.off = niveau === 1 || !!d || !!e.profession;
+    }
+  }
   return {
-    opts: { perimetre: e.perimetre, detailFin: det.fin, detailOff: det.off, detailDest: det.dest },
+    opts: { perimetre: e.perimetre, detailFin: det.fin, detailOff: det.off, detailDest: det.dest, ...(detailMembres ? { detailMembres } : {}) },
     detail: det, forces: [...new Set(forces)],
   };
 }
@@ -44,15 +65,47 @@ export function filtresActifs(modele, e) {
   };
 }
 
-// Graphe de la vue : { base, graphe, filtres, forces, opts }.
-// base : graphe complet de la vue ; graphe : graphe filtré (ou base).
+// Nœuds du graphe qui représentent l'entité : elle-même, sinon ses descendants
+// (types d'une famille en vue détaillée, membres d'un offreur détaillé) ; un
+// membre sans montant cette année est représenté par les membres de son offreur.
+export function noeudsDeLEntite(modele, g, id) {
+  if (g.nodes[id] || !modele.NIVEAUX) return [id];
+  const N = modele.NIVEAUX;
+  const descend = x => { for (let y = N.parentDe(x, true); y; y = N.parentDe(y, true)) if (y === id) return true; return false; };
+  const ids = Object.keys(g.nodes).filter(descend);
+  if (!ids.length && N.estMembre(id)) return noeudsDeLEntite(modele, g, N.membre(id).parent);
+  return ids.length ? ids : [id];
+}
+
+// Nœud de l'entité (libellé, montant, provenance) avant filtre : le sien, ou,
+// si des descendants la représentent, leur somme ; null si elle est absente.
+function noeudEntite(modele, base, baseEntite, id) {
+  if (!id) return null;
+  const n = base.nodes[id] || baseEntite.nodes[id];
+  if (n) return n;
+  if (!modele.NIVEAUX || modele.NIVEAUX.estMembre(id)) return null;
+  const ns = noeudsDeLEntite(modele, base, id).map(x => base.nodes[x]).filter(Boolean);
+  if (!ns.length) return null;
+  return {
+    id, label: modele.NIVEAUX.libelleDe(id), kind: ns[0].kind, col: ns[0].col, cat: ns[0].cat, group: ns[0].group,
+    value: ns.reduce((s, x) => s + x.value, 0), prov: combiner(...ns.map(x => x.prov)), synthese: true,
+  };
+}
+
+// Graphe de la vue : { base, baseEntite, graphe, entite, filtres, forces, opts, detail }.
+// base : graphe complet de la vue ; graphe : graphe filtré (ou base) ;
+// baseEntite : graphe où l'entité figure comme un nœud (base, sauf quand
+// l'entité détaillée cède la place à ses descendants) ; entite : son nœud.
 export function grapheDeLaVue(modele, e, annee = e.year) {
   const { opts, forces, detail } = optionsDeLaVue(modele, e);
   const base = modele.buildGraph(annee, opts);
   const f = filtresActifs(modele, e);
   const actif = !!(f.financeur || f.famille || f.offreurs || f.entite);
-  const graphe = actif ? filtrerGraphe(base, contraintesDeLaVue(base, modele, f)) : base;
-  return { base, graphe, filtres: f, filtre: actif, forces, opts, detail };
+  const entites = f.entite ? noeudsDeLEntite(modele, base, f.entite) : null;
+  const graphe = actif ? filtrerGraphe(base, contraintesDeLaVue(base, modele, { ...f, entite: entites })) : base;
+  const baseEntite = e.entite && !base.nodes[e.entite] && e.detailler
+    ? modele.buildGraph(annee, optionsDeLaVue(modele, { ...e, detailler: false }).opts) : base;
+  return { base, baseEntite, graphe, entite: noeudEntite(modele, base, baseEntite, e.entite), filtres: f, filtre: actif, forces, opts, detail };
 }
 
 // Libellé des filtres actifs (« Ménages · Salaires »).

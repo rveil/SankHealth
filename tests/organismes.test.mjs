@@ -10,7 +10,7 @@ import { listerEnregistrements } from '../src/donnees.js';
 import { STATUTS } from '../src/statut.js';
 import { lireExtrait } from '../outils/importer-drees.mjs';
 import {
-  construire, poidsHopitaux, partsGroupes, lireOc, EXTRAIT_OC, ANNEES_OC, NOMS_OC, AME, ANNEES, EDITIONS, BRANCHE, CNAM, REGIMES, TOTAUX_REGIMES, DOTATIONS, INVALIDITE, TOTAL_INVALIDITE,
+  construire, poidsHopitaux, partsGroupes, POIDS_PROTOTYPE, lireOc, EXTRAIT_OC, ANNEES_OC, NOMS_OC, AME, ANNEES, EDITIONS, BRANCHE, CNAM, REGIMES, TOTAUX_REGIMES, DOTATIONS, INVALIDITE, TOTAL_INVALIDITE,
   AUTONOMIE, ATIH, CATEGORIES_ATIH, FAMILLES_AMC, POSTES_AMC,
 } from '../outils/importer-organismes.mjs';
 
@@ -71,7 +71,7 @@ test('références croisées : nœuds du diagramme, rattachements, ensembles et 
   const offreurs = new Set(C.offreurs.map(o => o.id));
   const ids = O.organismes.map(o => o.id);
   assert.equal(new Set(ids).size, ids.length, 'identifiants uniques');
-  const types = new Set(['regime', 'caisse', 'famille_complementaires', 'categorie_etablissements']);
+  const types = new Set(['regime', 'caisse', 'famille_complementaires', 'categorie_etablissements', 'etablissement']);
   for (const o of O.organismes) {
     assert.ok(types.has(o.type), `${o.id} : type`);
     assert.ok(o.libelle && o.court && o.champ.length > 40, `${o.id} : libellés et champ en clair`);
@@ -79,7 +79,7 @@ test('références croisées : nœuds du diagramme, rattachements, ensembles et 
     for (const n of o.noeuds) assert.ok(financeurs.has(n) || offreurs.has(n), `${o.id} : nœud inconnu ${n}`);
     if (o.noeud_detail) assert.ok(detail.has(o.noeud_detail), `${o.id} : financeur détaillé inconnu`);
     if (o.type === 'regime' || o.type === 'caisse') assert.ok(o.noeuds.every(n => financeurs.has(n)), `${o.id} : un régime ou une caisse se rattache à un financeur`);
-    if (o.type === 'categorie_etablissements') assert.ok(o.noeuds.every(n => offreurs.has(n)), `${o.id} : une catégorie se rattache à un offreur`);
+    if (o.type === 'categorie_etablissements' || o.type === 'etablissement') assert.ok(o.noeuds.every(n => offreurs.has(n)), `${o.id} : une catégorie se rattache à un offreur`);
     if (o.type === 'famille_complementaires') assert.deepEqual(o.noeuds, ['amc']);
     if (o.caisse) assert.equal(parId[o.caisse]?.type, 'caisse', `${o.id} : caisse inconnue`);
     for (const r of o.regimes || []) assert.equal(parId[r]?.type, 'regime', `${o.id} : régime inconnu ${r}`);
@@ -117,9 +117,11 @@ test('sommes de parts : régimes, familles d’organismes complémentaires, cat�
   for (const [nom, enr] of [['poids avant', h.poids_avant], ['poids appliqués', h.poids_appliques]]) {
     assert.ok(proche(Object.values(enr.valeurs).reduce((t, v) => t + v, 0), 1, 1e-5), nom);
   }
-  // les poids portent sur les cinq offreurs du secteur hospitalier public
+  // les poids appliqués portent sur les trois offreurs du secteur hospitalier public ; les poids
+  // d'avant le lot 5 gardent les cinq offreurs du prototype (aphp et autres_pub retirés en 0.9.0)
   const ids = C.offreurs.filter(o => o.drees.poids).map(o => o.id).sort();
-  assert.deepEqual(Object.keys(h.poids_avant.valeurs).sort(), ids);
+  assert.deepEqual(ids, ['ch', 'chu_chr', 'espic']);
+  assert.deepEqual(Object.keys(h.poids_avant.valeurs).sort(), Object.keys(POIDS_PROTOTYPE).sort());
   assert.deepEqual(Object.keys(h.poids_appliques.valeurs).sort(), ids);
 });
 
@@ -145,7 +147,7 @@ test('cohérence avec les agrégats : nœuds de la Sécurité sociale et des org
   for (const e of reg.ecart_champ) assert.ok(proche(e.valeurs.ecart, e.valeurs.total_source - e.valeurs.montant_noeud, 2e-6) && e.valeurs.ecart > 0, `écart de champ ${e.annee}`);
   // secteur hospitalier public : nœud = somme du financement AMO des cinq offreurs publics
   for (const e of ensemble('hopitaux_publics').ecart_champ) {
-    const somme = ['aphp', 'chu_chr', 'ch', 'autres_pub', 'espic'].reduce((t, id) => t + C.offreurs.find(o => o.id === id).financement.par_annee[e.annee].amo, 0);
+    const somme = ['chu_chr', 'ch', 'espic'].reduce((t, id) => t + C.offreurs.find(o => o.id === id).financement.par_annee[e.annee].amo, 0);
     assert.ok(proche(e.valeurs.montant_noeud, somme, 1e-4), `${e.annee} : nœud hospitalier public ${e.valeurs.montant_noeud} / ${somme}`);
     assert.ok(proche(e.valeurs.ecart, e.valeurs.total_source - e.valeurs.montant_noeud, 2e-6));
   }
@@ -274,41 +276,37 @@ test('extraits conservés : empreintes SHA-256 conformes aux LISEZMOI', () => {
 // Poids des hôpitaux publics, AME, comptes des organismes complémentaires.
 // ---------------------------------------------------------------------------
 
-test('poids des hôpitaux publics : sourcés par l’ATIH, partage interne estimé, fourchettes, conservation', () => {
+test('poids des hôpitaux publics : trois groupes ATIH, fourchettes, conservation', () => {
   const poids = poidsHopitaux();
   const offreurs = C.offreurs.filter(o => o.drees.poids);
-  assert.deepEqual(offreurs.map(o => o.id), ['aphp', 'chu_chr', 'ch', 'autres_pub', 'espic']);
+  assert.deepEqual(offreurs.map(o => o.id), ['chu_chr', 'ch', 'espic']);
   assert.ok(proche(Object.values(poids).reduce((t, p) => t + p.valeur, 0), 1, 1e-5));
   for (const o of offreurs) {
     const p = o.drees.poids;
     assert.deepEqual(p, poids[o.id], `${o.id} : poids servis = poids recalculés (node outils/importer-organismes.mjs --ecrire)`);
     assert.equal(p.unite, 'part');
+    // part d'un autre champ (produits ATIH) appliquée au poste de la CSBM : estimation
     assert.equal(p.statut, 'estime');
     assert.notEqual(p.source, 'prototype', `${o.id} : plus de poids sans source`);
     assert.ok(p.fourchette[0] <= p.valeur && p.valeur <= p.fourchette[1], `${o.id} : fourchette`);
-    assert.match(p.methode, /champ|Fourchette/);
-    // composantes : parts de groupe calculées à partir des produits ATIH ; partage interne estimé, non publié dans les sources lues
-    const [groupe, partage] = p.composantes;
+    assert.match(p.methode, /champ/);
+    // une seule composante : la part du groupe, calculée à partir des produits ATIH ; plus de partage du prototype
+    assert.equal(p.composantes.length, 1);
+    const [groupe] = p.composantes;
     assert.equal(groupe.statut, 'calcule');
     assert.equal(groupe.source, 'atih_cf_2022');
     assert.equal(groupe.date_controle, DATE_JOUR);
-    if (partage) {
-      assert.equal(partage.statut, 'estime');
-      assert.equal(partage.date_controle, null);
-      assert.match(partage.methode, /non publié dans les sources lues/);
-      assert.ok(partage.fourchette[0] < partage.valeur && partage.valeur < partage.fourchette[1]);
-    } else assert.equal(o.id, 'espic');
   }
   // les groupes sont ceux des parts ATIH 2022
   const g = partsGroupes(2022);
-  assert.ok(proche(poids.aphp.valeur + poids.chu_chr.valeur, g.chu, 2e-6));
-  assert.ok(proche(poids.ch.valeur + poids.autres_pub.valeur, g.ch, 2e-6));
+  assert.ok(proche(poids.chu_chr.valeur, g.chu, 2e-6));
+  assert.ok(proche(poids.ch.valeur, g.ch, 2e-6));
   assert.ok(proche(poids.espic.valeur, g.espic, 2e-6));
   assert.deepEqual([g.chu, g.ch, g.espic].map(x => Math.round(x * 1000) / 10), [35.9, 49.6, 14.5]);
   // la fourchette d'un groupe couvre 2021 et 2022
   const g21 = partsGroupes(2021);
-  assert.ok(poids.espic.fourchette[0] <= g21.espic && g21.espic <= poids.espic.fourchette[1]);
-  // les totaux du poste p11000 par année et par financeur ne changent pas : somme des cinq offreurs = poste de la DREES
+  for (const [id, k] of [['chu_chr', 'chu'], ['ch', 'ch'], ['espic', 'espic']]) assert.ok(poids[id].fourchette[0] - 1e-6 <= g21[k] && g21[k] <= poids[id].fourchette[1] + 1e-6, id);
+  // les totaux du poste p11000 par année et par financeur ne changent pas : somme des offreurs = poste de la DREES
   for (const a of ANNEES) for (const [code, fin] of [['f110', 'amo'], ['f120', 'etat'], ['f200', 'amc'], ['f300', 'menages']]) {
     const somme = offreurs.reduce((t, o) => t + o.financement.par_annee[a][fin], 0);
     assert.ok(proche(somme, table[a].p11000.montants[code], 1e-9), `${a} ${code}`);

@@ -1,0 +1,212 @@
+// Trois niveaux de détail des offreurs de soins (src/niveaux.js) : sommes
+// conservées à chaque niveau, « Autres » égal au reste, plafond de nœuds,
+// hiérarchie (fil d'Ariane), vues isolées et détaillées.
+//
+// Les jeux modifiés ci-dessous (part de l'AP-HP, quatorze sous-postes) sont
+// fictifs : ils servent à exercer le mécanisme, pas à décrire la réalité.
+
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { chargerTout, chargerReference, ANNEES } from './aides.mjs';
+import { creerModele } from '../src/modele.js';
+import { MAX_NOEUDS, PREFIXE_AUTRES } from '../src/niveaux.js';
+import { etatParDefaut } from '../src/etat.js';
+import { grapheDeLaVue, noeudsDeLEntite } from '../src/vue.js';
+import { montantEntite } from '../src/perspective.js';
+
+const { donnees, modele } = await chargerTout();
+const N = modele.NIVEAUX;
+const DEF = etatParDefaut(modele);
+const EPS = 1e-9;
+const somme = xs => xs.reduce((s, x) => s + x, 0);
+const entrees = (g, id) => somme(g.links.filter(l => l.b === id).map(l => l.value));
+const sorties = (g, id) => somme(g.links.filter(l => l.a === id).map(l => l.value));
+const PARENTS = Object.keys(N.GROUPES).filter(id => N.aMembres(id));
+
+// Vérifie qu'un graphe détaillé (parent remplacé par ses membres) conserve
+// tout ce que le graphe non détaillé faisait passer par le parent.
+function verifierDetail(M, annee, parent, opts) {
+  const g0 = M.buildGraph(annee, { ...opts, detailOff: true });
+  const g = M.buildGraph(annee, { ...opts, detailOff: true, detailMembres: parent });
+  const membres = Object.values(g.nodes).filter(n => n.membreDe === parent);
+  const ctx = `${annee} ${opts.perimetre} fin=${+!!opts.detailFin} ${parent}`;
+  assert.ok(!g.nodes[parent], `${ctx} : le parent cède la place à ses membres`);
+  assert.ok(membres.length >= 1 && membres.length <= MAX_NOEUDS, `${ctx} : ${membres.length} membres`);
+  assert.ok(Math.abs(g.total - g0.total) < 1e-6, `${ctx} : total`);
+  // somme des membres = parent, en entrée, en sortie et par nœud amont
+  assert.ok(Math.abs(somme(membres.map(n => n.value)) - g0.nodes[parent].value) < 1e-6, `${ctx} : montant`);
+  assert.ok(Math.abs(somme(membres.map(n => entrees(g, n.id))) - entrees(g0, parent)) < 1e-6, `${ctx} : entrées`);
+  assert.ok(Math.abs(somme(membres.map(n => sorties(g, n.id))) - sorties(g0, parent)) < 1e-6, `${ctx} : sorties`);
+  for (const l0 of g0.links.filter(l => l.b === parent)) {
+    const v = somme(g.links.filter(l => l.a === l0.a && membres.some(m => m.id === l.b)).map(l => l.value));
+    assert.ok(Math.abs(v - l0.value) < 1e-6, `${ctx} : ${l0.a} → membres`);
+  }
+  for (const l0 of g0.links.filter(l => l.a === parent)) {
+    const v = somme(g.links.filter(l => l.b === l0.b && membres.some(m => m.id === l.a)).map(l => l.value));
+    assert.ok(Math.abs(v - l0.value) < 1e-6, `${ctx} : membres → ${l0.b}`);
+  }
+  // les autres nœuds sont inchangés ; aucun flux négatif
+  for (const n of Object.values(g0.nodes)) if (n.id !== parent) assert.ok(Math.abs(g.nodes[n.id].value - n.value) < 1e-6, `${ctx} : ${n.id}`);
+  for (const l of g.links) assert.ok(l.value > 0, `${ctx} : flux ${l.a} → ${l.b}`);
+  // emplois des membres : profil du parent, hypothèse (statut estimé)
+  for (const l of g.links.filter(l => membres.some(m => m.id === l.a))) assert.equal(l.prov.statut, 'estime', `${ctx} : ${l.a} → ${l.b}`);
+  return { g, membres };
+}
+
+test('niveaux 0 et 1 : chaque famille est la somme de ses types', () => {
+  for (const annee of ANNEES) for (const perimetre of ['csbm', 'dcsi']) {
+    const g0 = modele.buildGraph(annee, { perimetre }), g1 = modele.buildGraph(annee, { perimetre, detailOff: true });
+    for (const f of modele.AGG_ACTEURS) {
+      const types = Object.keys(modele.AGG_ACTEUR_MAP).filter(id => modele.AGG_ACTEUR_MAP[id] === f.id);
+      if (!g0.nodes[f.id]) continue;
+      assert.ok(Math.abs(g0.nodes[f.id].value - somme(types.map(id => (g1.nodes[id] || { value: 0 }).value))) < 1e-6, `${annee} ${perimetre} ${f.id}`);
+    }
+  }
+});
+
+test('niveau 1 : catégories homogènes, AP-HP et autres établissements publics absorbés', () => {
+  const ids = donnees.consommation.offreurs.map(o => o.id);
+  for (const ancien of ['aphp', 'autres_pub']) assert.ok(!ids.includes(ancien), ancien);
+  assert.deepEqual(Object.keys(modele.AGG_ACTEUR_MAP).filter(id => modele.AGG_ACTEUR_MAP[id] === 'agg_es_pub'), ['chu_chr', 'ch', 'espic']);
+  assert.equal(N.ancien('aphp').vers, 'chu_chr');
+  assert.equal(N.ancien('autres_pub').vers, 'ch');
+  // aucun offreur de niveau 1 n'est un organisme isolé : tous sont des types ou des professions
+  for (const o of donnees.organismes.organismes.filter(x => x.type === 'etablissement')) assert.ok(!ids.includes(o.id), o.id);
+});
+
+test('niveau 2 : sommes conservées, toutes années, CSBM et DCSi, financeurs détaillés ou non', () => {
+  assert.deepEqual(PARENTS.sort(), ['autres_ps', 'ch', 'espic', 'ms', 'transports']);
+  for (const annee of ANNEES) for (const parent of PARENTS) for (const perimetre of ['csbm', 'dcsi']) for (const detailFin of [false, true]) {
+    if (perimetre === 'dcsi' && detailFin) continue;
+    verifierDetail(modele, annee, parent, { perimetre, detailFin });
+  }
+});
+
+test('niveau 2 : membres par parts (ATIH) et par sous-postes (DREES), statuts', () => {
+  const d = N.membresAnnee('ch', 2022);
+  assert.equal(d.membres.length, 4);
+  assert.ok(Math.abs(somme(d.membres.map(m => m.k)) - 1) < 1e-9, 'les quatre tranches couvrent les centres hospitaliers');
+  assert.equal(d.autres, null, 'sans reste, pas de nœud « Autres »');
+  // part tirée d'un autre champ que la CSBM : estimée
+  for (const m of d.membres) assert.equal(m.prov.statut, 'estime', m.id);
+  // sous-postes DREES : publiés (officiel) ou sommés (calculé), sauf partage AMC / ménages estimé
+  const ms = N.membresAnnee('ms', 2023);
+  assert.deepEqual(ms.membres.map(m => m.prov.statut), ['officiel', 'calcule']);
+  for (const m of N.membresAnnee('transports', 2023).membres) assert.equal(m.prov.statut, 'estime', m.id);
+  // pas de niveau 2 en ONDAM, ni pour un offreur sans membres
+  assert.equal(N.detailDe('ch', 'ondam'), null);
+  assert.equal(N.detailDe('mk'), null);
+  assert.equal(N.membresAnnee('mk', 2023), null);
+  // groupes prévus sans données : mécanisme en place, aucun membre inventé
+  for (const id of ['chu_chr', 'cliniques', 'mg']) {
+    assert.ok(N.groupe(id), id);
+    assert.equal(N.aMembres(id), false, id);
+  }
+});
+
+// Jeu fictif : un membre « AP-HP » rattaché aux CHU et CHR, avec une part de
+// 0,25 du champ ATIH (le dénominateur est la part de la catégorie « CHU »).
+function avecMembreFictif() {
+  const d = structuredClone(donnees);
+  const g = d.consommation.detail_offreurs.find(x => x.offreur === 'chu_chr');
+  g.membres.push({ id: 'chu_aphp', libelle: 'AP-HP (fictif)', court: 'AP-HP', organisme: 'aphp' });
+  const o = d.organismes.organismes.find(x => x.id === 'aphp');
+  o.parts = [{ valeur: 0.25, unite: 'part', annee: 2022, statut: 'officiel', source: 'atih_cf_2022', reference: 'valeur fictive (test)', date_controle: null }];
+  return { d, M: creerModele(d) };
+}
+
+test('niveau 2 : « Autres » est le reste de l’offreur', () => {
+  const { d, M } = avecMembreFictif();
+  const chu = d.organismes.organismes.find(x => x.id === 'chu');
+  for (const annee of ANNEES) {
+    const x = M.NIVEAUX.membresAnnee('chu_chr', annee);
+    const partChu = chu.parts.filter(p => p.annee <= annee).sort((a, b) => b.annee - a.annee)[0];
+    if (annee < 2022) {
+      // part du membre non disponible : tout l'offreur reste dans « Autres »
+      assert.deepEqual(x.absents, ['chu_aphp'], `${annee} : membre absent`);
+      assert.equal(x.membres.length, 0);
+      assert.equal(x.autres.k, 1);
+      continue;
+    }
+    const k = 0.25 / partChu.valeur;
+    assert.ok(Math.abs(x.membres[0].k - k) < 1e-12, `${annee} : part`);
+    assert.ok(Math.abs(x.autres.k - (1 - k)) < 1e-12, `${annee} : Autres = 1 - part`);
+    assert.equal(x.membres[0].prov.statut, 'estime', 'champ ATIH appliqué à la CSBM : hypothèse');
+    const { membres } = verifierDetail(M, annee, 'chu_chr', { perimetre: 'csbm' });
+    assert.deepEqual(membres.map(n => n.id), ['chu_aphp', PREFIXE_AUTRES + 'chu_chr']);
+    const v = M.YEARS[annee] && M.buildGraph(annee, { perimetre: 'csbm', detailOff: true }).nodes.chu_chr.value;
+    assert.ok(Math.abs(membres[1].value - v * (1 - k)) < 1e-6, `${annee} : montant de « Autres »`);
+  }
+});
+
+// Jeu fictif : quatorze sous-postes de poids décroissants pour les spécialistes.
+function avecQuatorzeMembres() {
+  const d = structuredClone(donnees);
+  const g = d.consommation.detail_offreurs.find(x => x.offreur === 'ms');
+  const parent = d.consommation.offreurs.find(o => o.id === 'ms');
+  const poids = Array.from({ length: 14 }, (_, i) => 14 - i), total = somme(poids);
+  g.membres = poids.map((w, i) => ({
+    id: 'ms_' + i, libelle: 'Sous-poste fictif ' + i, drees: { postes: ['p' + i] },
+    financement: {
+      statut: 'officiel', source: 'drees_cns', date_controle: null,
+      par_annee: Object.fromEntries(Object.entries(parent.financement.par_annee).map(([a, f]) => [a, Object.fromEntries(Object.entries(f).map(([c, x]) => [c, x * w / total]))])),
+    },
+  }));
+  return creerModele(d);
+}
+
+test(`niveau 2 : au plus ${MAX_NOEUDS} nœuds, « Autres » compris ; les plus petits membres y sont regroupés`, () => {
+  const M = avecQuatorzeMembres();
+  for (const annee of ANNEES) {
+    const x = M.NIVEAUX.membresAnnee('ms', annee);
+    assert.equal(x.membres.length, MAX_NOEUDS - 1);
+    assert.deepEqual(x.autres.regroupes, ['ms_11', 'ms_12', 'ms_13']);
+    assert.ok(Math.abs(x.autres.k - (3 + 2 + 1) / 105) < 1e-12, 'Autres = somme des membres regroupés');
+    const { membres } = verifierDetail(M, annee, 'ms', { perimetre: 'csbm', detailFin: true });
+    assert.equal(membres.length, MAX_NOEUDS);
+  }
+});
+
+test('données de référence sans niveau 2 : le modèle reste construit', async () => {
+  const { modele: R } = await chargerReference();
+  assert.ok(R.NIVEAUX);
+  for (const id of Object.keys(R.NIVEAUX.GROUPES)) assert.ok(R.AGG_ACTEUR_MAP[id], id);
+});
+
+test('hiérarchie : fil d’Ariane et détail de chaque niveau', () => {
+  assert.deepEqual(N.chemin('ch_moins_20').map(c => c.id), ['agg_es_pub', 'ch', 'ch_moins_20']);
+  assert.deepEqual(N.chemin('ch_moins_20').map(c => c.niveau), [0, 1, 2]);
+  assert.deepEqual(N.chemin('ch').map(c => c.libelle), ['Hôpitaux du secteur public (dont ESPIC)', 'Centres hospitaliers']);
+  // famille d'un seul offreur : pas de niveau distinct dans le fil d'Ariane
+  assert.deepEqual(N.chemin('taxis').map(c => c.id), ['transports', 'taxis']);
+  assert.deepEqual(N.chemin('amo').map(c => c.id), ['secu', 'amo']);
+  assert.deepEqual(N.chemin('agg_es_pub').map(c => c.id), ['agg_es_pub']);
+  assert.deepEqual(N.detailDe('agg_es_pub').ids, ['chu_chr', 'ch', 'espic']);
+  assert.equal(N.detailDe('agg_transport').parentMembres, 'transports');
+  assert.equal(N.detailDe('ch').parentMembres, 'ch');
+  assert.equal(N.detailDe('ch_moins_20'), null);
+  assert.equal(N.detailDe('amo'), null, 'la commande « Détailler » ne vaut que pour les offreurs');
+});
+
+test('vues isolées : famille regroupée, détaillée par type, offreur détaillé, membre', () => {
+  const vue = e => grapheDeLaVue(modele, { ...DEF, isoler: true, ...e });
+  const col1 = v => Object.values(v.graphe.nodes).filter(n => n.col === 1).map(n => n.id).sort();
+  // famille isolée : un seul nœud, même si les offreurs sont détaillés dans les réglages
+  assert.deepEqual(col1(vue({ entite: 'agg_es_pub', detail: { fin: false, off: true, dest: false } })), ['agg_es_pub']);
+  assert.deepEqual(col1(vue({ entite: 'agg_es_pub', detailler: true })), ['ch', 'chu_chr', 'espic']);
+  assert.deepEqual(col1(vue({ entite: 'agg_transport', detailler: true })), ['ambulances_vsl', 'taxis']);
+  const ch = vue({ entite: 'ch', detailler: true });
+  assert.deepEqual(col1(ch), ['ch_20_70', 'ch_70_150', 'ch_moins_20', 'ch_plus_150']);
+  assert.ok(Math.abs(ch.graphe.total - ch.entite.value) < 1e-6, 'total de la vue = montant de l’offreur');
+  assert.equal(ch.baseEntite.nodes.ch.value, ch.entite.value);
+  const m = vue({ entite: 'clcc' });
+  assert.deepEqual(col1(m), ['clcc']);
+  assert.ok(Math.abs(m.graphe.total - m.entite.value) < 1e-6);
+  assert.ok(Math.abs(montantEntite(modele, DEF, 'clcc', DEF.year).valeur - m.entite.value) < 1e-9, 'montant de la fiche');
+  // une famille absente du graphe est représentée par ses types
+  const g = modele.buildGraph(DEF.year, { perimetre: 'csbm', detailOff: true });
+  assert.deepEqual(noeudsDeLEntite(modele, g, 'agg_es_pub').sort(), ['ch', 'chu_chr', 'espic']);
+  // en ONDAM, pas de niveau 2
+  assert.equal(vue({ perimetre: 'ondam', entite: 'ch', detailler: true }).opts.detailMembres, undefined);
+  for (const l of ch.graphe.links) assert.ok(l.value > EPS);
+});

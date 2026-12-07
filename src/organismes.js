@@ -28,7 +28,7 @@ export function idsOrganismes(donnees) {
 
 // Nœuds du diagramme qui désignent un financeur détaillé ou un regroupement :
 // « amo » et « etat » sont les composantes du financeur « secu » ; « agg_es_pub »
-// regroupe les cinq offreurs hospitaliers publics.
+// regroupe les offreurs hospitaliers publics (CHU et CHR, centres hospitaliers, ESPIC).
 export const ALIAS_NOEUDS = { amo: { noeud: 'secu', detail: 'amo' }, etat: { noeud: 'secu', detail: 'etat' }, agg_es_priv: { noeud: 'cliniques', detail: null } };
 export const BLOC_HOSPITALIER = 'agg_es_pub';
 
@@ -37,6 +37,7 @@ export const LIBELLES_TYPE = {
   caisse: 'Caisse ou opérateur',
   famille_complementaires: 'Famille d’organismes complémentaires',
   categorie_etablissements: 'Catégorie d’établissements',
+  etablissement: 'Établissement de santé',
 };
 
 const somme = (liste, f = x => x) => liste.reduce((t, x) => t + f(x), 0);
@@ -106,7 +107,7 @@ function blocHopital(donnees, annee) {
   const ids = C.offreurs.filter(o => o.drees && o.drees.poids).map(o => o.id);
   const montants = ids.map(id => montantNoeud(donnees, id, annee));
   if (montants.some(m => !m)) return null;
-  // La somme des cinq offreurs est le poste p11000 publié par la DREES : le regroupement est officiel
+  // La somme des offreurs hospitaliers publics est le poste p11000 publié par la DREES : le regroupement est officiel
   // (comme dans le diagramme), même si le partage entre ses offreurs est estimé.
   const controle = combiner(...montants.map(m => ({ statut: m.statut, controle: m.controle }))).controle;
   return { ids, valeur: arrondi(somme(montants, m => m.valeur)), provenance: { statut: 'officiel', controle } };
@@ -128,7 +129,7 @@ function ligne(donnees, organisme, noeud, annee, detail, nm, bloc) {
   let rapporte = null;
   if (part && nm) {
     let base = nm.valeur, fraction = 1, provBase = { statut: nm.statut, controle: nm.controle };
-    if (organisme.type === 'categorie_etablissements' && bloc && organisme.noeuds.every(n => bloc.ids.includes(n))) {
+    if ((organisme.type === 'categorie_etablissements' || organisme.type === 'etablissement') && bloc && organisme.noeuds.every(n => bloc.ids.includes(n))) {
       // la part se lit sur l'ensemble du poste hospitalier public ; elle est répartie entre
       // les offreurs qui partagent la catégorie, selon leurs poids
       base = bloc.valeur; provBase = bloc.provenance;
@@ -189,7 +190,7 @@ export function decomposerNoeud(donnees, noeud, annee) {
   const details = [...new Set(organismes.map(o => o.noeud_detail || null))];
   const groupes = details.map(detail => {
     const nm = regroupement
-      ? bloc && { valeur: bloc.valeur, unite: 'Md€', statut: bloc.provenance.statut, controle: bloc.provenance.controle, sources: ['drees_cns'], reference: 'Somme du financement des cinq offreurs hospitaliers publics (poste p11000 de la CSBM).', cles: bloc.ids }
+      ? bloc && { valeur: bloc.valeur, unite: 'Md€', statut: bloc.provenance.statut, controle: bloc.provenance.controle, sources: ['drees_cns'], reference: 'Somme du financement des offreurs hospitaliers publics (poste p11000 de la CSBM).', cles: bloc.ids }
       : montantNoeud(donnees, noeud, annee, detail);
     const lignes = organismes.filter(o => (o.noeud_detail || null) === detail).map(o => ligne(donnees, o, noeud, annee, detail, nm, bloc))
       .sort((a, b) => (b.montantRapporte ? b.montantRapporte.valeur : -1) - (a.montantRapporte ? a.montantRapporte.valeur : -1));
@@ -209,7 +210,7 @@ export function decomposerNoeud(donnees, noeud, annee) {
 
 // Décomposition d'un nœud du diagramme, par son identifiant dans le graphe : « amo » et « etat »
 // ne donnent que le groupe correspondant du financeur « secu » ; « agg_es_pub » regroupe les
-// cinq offreurs hospitaliers publics. Renvoie null si aucun organisme ne s'y rattache.
+// offreurs hospitaliers publics. Renvoie null si aucun organisme ne s'y rattache.
 export function decomposerEntite(donnees, id, annee) {
   if (!donnees || !donnees.organismes) return null;
   const alias = ALIAS_NOEUDS[id];

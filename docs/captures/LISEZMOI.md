@@ -46,3 +46,16 @@ Dossier `lot-4/`, produit par `node outils/captures.mjs docs/captures/lot-4/<ava
 | `explorer-820`, `explorer-390` | Explorer : index par type, recherche (`?panneau=explorer`). |
 | `parcours-decideur-1440`, `parcours-grand-public-390` | Parcours guidés : carte d'étape non modale, montants injectés depuis les données (`?parcours=decideur&etape=4…`). |
 | `entite-390` | Lien vers une vue d'entité au téléphone : montant, part et statut dans le bandeau, sans défilement (`?entite=mk`). |
+
+# Captures — version 0.9.0 (niveaux de détail des offreurs)
+
+Dossier `niveaux/`, échelle 2, ordinateur 1512 × 760 et téléphone (iPhone 13, 390 × 844, page entière).
+
+| Capture | Ce qu'elle montre |
+|---|---|
+| `niveau-1-offreurs` | Niveau 1 complet (« Détails › Offreurs de soins ») : catégories homogènes, l'AP-HP comprise dans « CHU et CHR ». |
+| `famille-detaillee-par-type` | Vue isolée de la famille « Hôpitaux du secteur public », détaillée par type. |
+| `niveau-2-centres-hospitaliers` | Vue isolée des centres hospitaliers, détaillés par tranche de produits (« Détailler » enfoncé) ; un seul bandeau. |
+| `fil-ariane-membre`, `fil-ariane-bandeau` | Une tranche de centres hospitaliers : fil d'Ariane à trois niveaux. |
+| `explorer-recherche`, `explorer-index` | « Explorer » : membres de niveau 2 sous leur offreur. |
+| `telephone-niveau-2` | Vue isolée et détaillée sur téléphone. |

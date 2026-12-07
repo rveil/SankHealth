@@ -66,7 +66,9 @@ export function montantEntite(modele, e, id, annee) {
     const enr = Y.enr[p];
     return { valeur: Y[p], prov: provenance(enr) };
   }
-  const { opts } = optionsDeLaVue(modele, e);
+  // vue isolée de l'entité, non détaillée : l'entité y figure comme un nœud
+  // (un membre de niveau 2 parmi ceux de son offreur)
+  const { opts } = optionsDeLaVue(modele, { ...e, entite: id, isoler: true, detailler: false });
   let g;
   try { g = modele.buildGraph(annee, opts); } catch { return null; }
   const n = g.nodes[id];
