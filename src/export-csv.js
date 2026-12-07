@@ -11,6 +11,8 @@ export const BOM = '﻿';
 export const SEPARATEUR = ';';
 export const ENTETES = ['Type', 'Identifiant', 'Libellé', 'Colonne', 'Origine', 'Destination', 'Montant', 'Unité', 'Année', 'Périmètre', 'Statut', 'Contrôlé le', 'Sources', 'Données'];
 const COLONNES = ['Financeurs', 'Offreurs de soins', 'Intermédiaires', 'Destinations'];
+// colonne 0,5 : modes de rémunération (vue isolée d'un offreur)
+const colonne = c => (c === 0.5 ? 'Modes de rémunération' : COLONNES[c]);
 
 // Montant en Md€ au million près, virgule décimale.
 export function nombreFr(v) {
@@ -48,7 +50,7 @@ export function lignesCsv({ graphe, modele, donnees, annee, perimetre, filtre = 
   const enPlus = e => (c ? [e ? nombreFr(e.ref) : '', e ? nombreFr(e.ecart) : '', e && e.pct != null ? (100 * e.pct).toFixed(1).replace('.', ',') : ''] : []);
   const lignes = [c ? [...ENTETES, `Montant ${c.annee}`, `Écart ${c.annee}-${annee} (Md€, euros courants)`, `Écart ${c.annee}-${annee} (%)`] : ENTETES];
   for (const n of noeuds) {
-    lignes.push(['Nœud', n.id, n.label, COLONNES[n.col], '', '', nombreFr(n.value), 'Md€', annee, libPerimetre,
+    lignes.push(['Nœud', n.id, n.label, colonne(n.col), '', '', nombreFr(n.value), 'Md€', annee, libPerimetre,
       statut(n.prov), controle(n.prov), sources(n).join(' ; '), donneesAnnee, ...enPlus(c && c.noeuds[n.id])]);
   }
   for (const l of flux) {
