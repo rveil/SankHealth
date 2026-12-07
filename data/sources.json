@@ -836,6 +836,24 @@
       "url": "https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1088685/file/PLFSS2026-Annexe6-2025-10-13_avec%20couverture.pdf",
       "date_consultation": "2026-12-07",
       "note": "Tableaux « Activités de médecine, chirurgie, obstétrique et hospitalisation à domicile — Financements 2024 », « Activités de soins médicaux et de réadaptation — Financements 2024 » et « Activité de psychiatrie — Financement 2024 », ligne « Total » (p. 20 à 22 du PDF), tous secteurs confondus. Extrait dans sources/plfss/ (voir LISEZMOI). Document public sans licence relevée, repris avec citation de la source."
+    },
+    "plfss_2027_annexe6": {
+      "libelle": "PLFSS 2027, annexe 6 — Les modalités de financement des établissements de santé et médico-sociaux",
+      "organisme": "Gouvernement (direction de la sécurité sociale, direction générale de l’offre de soins)",
+      "titre": "Projet de loi de financement de la sécurité sociale pour 2027, annexe 6 : les modalités de financement des établissements de santé et médico-sociaux",
+      "edition": "PLFSS 2027, octobre 2026 (PDF du 9 octobre 2026, 87 pages) ; financements 2025 par compartiment et par région",
+      "url": "https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/PLFSS/2027/PLFSS2027-Annexe6-vdef.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "Consultée, non reprise : les tableaux « Financements 2025 » (p. 19 et 20 du PDF, en image) changent de champ sans le dire (séjours, produits en sus et séjours SMR en baisse de 16 à 19 %, dotations en hausse d’environ 3 %). Cité dans la méthode des modes des hôpitaux publics et des ESPIC. Pages conservées dans sources/plfss/ (voir LISEZMOI)."
+    },
+    "ccomptes_2017_chu": {
+      "libelle": "Cour des comptes — Le rôle des CHU dans l’enseignement supérieur et la recherche médicale (2017)",
+      "organisme": "Cour des comptes",
+      "titre": "Le rôle des CHU dans l’enseignement supérieur et la recherche médicale, communication à la commission des affaires sociales du Sénat",
+      "edition": "Décembre 2017 (publié le 18 janvier 2018)",
+      "url": "https://www.ccomptes.fr/sites/default/files/2018-01/20180118-rapport-role-des-CHU.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "Synthèse, p. 9 du PDF : en 2016, 73 % des 3,5 Md€ de MERRI sont versés aux CHU. Cité comme ordre de grandeur dans la méthode du mode MIGAC des hôpitaux publics et des ESPIC, non appliqué. Extrait dans sources/ccomptes/ (voir LISEZMOI)."
     }
   }
 }

@@ -45,6 +45,7 @@ export const DESCRIPTEURS = {
     if (p[1] === 'modes_remuneration' && p[2] === 'groupes') {
       const g = (donnees.consommation.modes_remuneration.groupes || [])[+p[3]];
       const o = g && (donnees.consommation.offreurs || []).find(x => x.id === g.offreur);
+      if (p[4] === 'ecart_champ' && p[5] === 'explication') return { libelle: `Explication de l’écart de champ des modes de rémunération : ${o ? o.libelle : p[3]}`, annee: g.ecart_champ.explication.annee };
       if (p[4] === 'ecart_champ') return { libelle: `Écart de champ des modes de rémunération : ${o ? o.libelle : p[3]}`, annee: g.ecart_champ.annee };
       const m = g && g.modes[+p[5]];
       return { libelle: `Mode de rémunération : ${o ? o.libelle : p[3]}, ${m ? m.libelle : p[5]}`, annee: null };

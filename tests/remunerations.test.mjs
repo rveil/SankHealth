@@ -1,4 +1,4 @@
-// Modes de rémunération (versions 0.15.0 et 0.16.0) : transcription des
+// Modes de rémunération (versions 0.15.0, 0.16.0 et 0.19.0) : transcription des
 // valeurs dans l'extrait de l'ouvrage des comptes de la santé et dans celui de
 // l'annexe 6 du PLFSS 2026, structure du secteur ex-DG, données servies identiques à
 // l'import, conservation des sommes (toutes années, CSBM et DCSi, financeurs
@@ -12,7 +12,7 @@ import crypto from 'node:crypto';
 import path from 'node:path';
 import { chargerTout, lireTexte, lireJson, RACINE, ANNEES } from './aides.mjs';
 import { SAUT, demarrer, ouvrir, dessinAJour, debordement } from './navigateur.mjs';
-import { OFFREURS, LACUNES, EXTRAIT, EXTRAITS, ANNEXE6, REMISES_PUBLIC, OFFREURS_EXDG, ANNEE_STRUCTURE, composantesExDG, construire } from '../outils/importer-remunerations.mjs';
+import { OFFREURS, LACUNES, EXTRAIT, EXTRAITS, ANNEXE6, REMISES_PUBLIC, OFFREURS_EXDG, ANNEE_STRUCTURE, composantesExDG, construire, DEFICIT_HP, CITATIONS_ECART, EXTRAIT_MERRI, MERRI_CHU } from '../outils/importer-remunerations.mjs';
 import { lireExtrait } from '../outils/importer-drees.mjs';
 import { lireEtat, ecrireEtat } from '../src/etat.js';
 import { grapheDeLaVue } from '../src/vue.js';
@@ -20,7 +20,14 @@ import { indexDesEntites, rechercher } from '../src/index-entites.js';
 
 const { donnees, modele } = await chargerTout();
 const MO = modele.MODES;
-const EMPREINTE = '60f27fa1a54b885fbe7c93f068459582cfb5092d0b681af3bab22af787f049ea';
+const EMPREINTE = 'ace50cfb49a035c8afe612ed840c56293b857336cadd9f60ff5e49a3db5f274e';
+// version 0.19.0 : annexe 6 du PLFSS 2027 (consultée, non reprise) et rapport de la Cour des comptes sur les CHU (2017)
+const EMPREINTES_019 = {
+  'sources/plfss/plfss-2027-annexe6-extrait.txt': ['sources/plfss/LISEZMOI.md', '73ed2bd127f7755f6ef586a756fa758811854b9723d9ac36d43c9f88090f1abe'],
+  'sources/plfss/plfss-2027-annexe6-p19.png': ['sources/plfss/LISEZMOI.md', '0b166f957ce535ef31e98b482b8d134f725d9b9fce9954c5d680011f50f432fd'],
+  'sources/plfss/plfss-2027-annexe6-p20.png': ['sources/plfss/LISEZMOI.md', 'bc3a5ff051cad084213192c972bc1a662c95bb02b87280c26d17589d369f9684'],
+  [EXTRAIT_MERRI]: ['sources/ccomptes/LISEZMOI.md', 'f8df3354461f12ed1e6d44b3cc7a473c5ffc1c99c3b90de71c882d3b359401f2'],
+};
 const EMPREINTE_PLFSS = 'd1f481db8e118b4faf18d0db892394b004b3abc0c91ff4787423685bbea91e1b';
 const PRES = 1e-9;
 
@@ -45,6 +52,55 @@ test('extraits (ouvrage des comptes de la santé, annexe 6 du PLFSS) : empreinte
   assert.ok(lireTexte('sources/drees-fiches/LISEZMOI.md').includes(EMPREINTE));
   assert.equal(h(EXTRAITS.plfss), EMPREINTE_PLFSS);
   assert.ok(lireTexte('sources/plfss/LISEZMOI.md').includes(EMPREINTE_PLFSS));
+});
+
+test('version 0.19.0 : extraits et images de pages, empreintes référencées dans leur LISEZMOI', async () => {
+  const fs = await import('node:fs');
+  for (const [f, [lisezmoi, h]] of Object.entries(EMPREINTES_019)) {
+    assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(RACINE, f))).digest('hex'), h, f);
+    assert.ok(lireTexte(lisezmoi).includes(h), `${f} : empreinte dans ${lisezmoi}`);
+  }
+});
+
+test('écart de champ des hôpitaux publics : déficit 2024 et méthode des comptes de la santé transcrits à leur page ; explication cohérente', () => {
+  const pages = pagesDe(EXTRAIT);
+  const p87 = pages[DEFICIT_HP.page].split('\n');
+  const i = p87.findIndex(l => l.includes(DEFICIT_HP.motif));
+  assert.ok(i >= 0 && p87[i + 1].includes(DEFICIT_HP.suite), `déficit p. ${DEFICIT_HP.page}`);
+  assert.equal(DEFICIT_HP.suite.split(' ')[0], String(DEFICIT_HP.v).replace('.', ','));
+  for (const c of CITATIONS_ECART) assert.ok(pages[c.page].includes(c.texte), `p. ${c.page} : « ${c.texte} »`);
+  for (const id of OFFREURS_EXDG) {
+    const e = MO.GROUPES[id].ecart_champ, x = e.explication;
+    assert.ok(x && x.valeurs.deficit_hopitaux_publics === DEFICIT_HP.v, `${id} : explication`);
+    assert.ok(Math.abs(x.valeurs.non_explique - (-e.valeurs.ecart - DEFICIT_HP.v)) < 1e-6 && x.valeurs.non_explique > 0, `${id} : reste non expliqué`);
+    assert.match(x.methode, /coûts de production/);
+  }
+});
+
+test('MERRI : part des CHU citée (Cour des comptes, 2016), non appliquée ; annexe 6 du PLFSS 2027 citée, non reprise', () => {
+  const p = pagesDe(EXTRAIT_MERRI)[MERRI_CHU.page];
+  assert.ok(p.includes(MERRI_CHU.texte) && p.includes('En 2016, ces financements MERRI s’élèvent à 3,5 Md€'), 'phrase de la Cour des comptes');
+  for (const id of OFFREURS_EXDG) {
+    const m = MO.GROUPES[id].modes.find(x => x.id === 'migac');
+    assert.match(m.financement.methode, /73 % des 3,5 Md€ de MERRI en 2016/);
+    for (const x of MO.GROUPES[id].modes.filter(y => y.regle === 'structure')) assert.match(x.financement.methode, /PLFSS 2027 .* n’est pas reprise/);
+  }
+  for (const k of ['ccomptes_2017_chu', 'plfss_2027_annexe6']) assert.ok(donnees.sources.sources[k] && donnees.sources.sources[k].date_consultation === '2026-12-07', `source ${k}`);
+});
+
+test('lacunes : motifs appuyés sur les tableaux des fiches 17 et 23 à 25, pages extraites', () => {
+  const pages = pagesDe(EXTRAIT);
+  for (const l of LACUNES) {
+    const refs = [...l.motif.matchAll(/p\. (\d+)(?: et (\d+))?/g)].flatMap(m => [m[1], m[2]]).filter(Boolean).map(Number);
+    assert.ok(refs.length >= 2, `${l.offreurs} : pages citées`);
+    for (const r of refs) assert.ok(pages[r], `${l.offreurs} : page ${r} absente de l’extrait`);
+  }
+  assert.match(pages[123], /Tableau 1 Consommation de soins courants des auxiliaires médicaux/);
+  assert.match(pages[126], /Tableau 3 Répartition des dépenses des auxiliaires médicaux par financeur en 2025/);
+  assert.ok(/Psychologues/.test(pages[126]) && /\b7,0\b/.test(pages[126]), 'part de la Sécurité sociale pour les psychologues');
+  assert.match(pages[155], /Tableau 3 Financement de la consommation d’optique médicale par panier en 2025/);
+  assert.match(pages[159], /Tableau 3 Financement de la consommation d’audioprothèses par panier en 2025/);
+  assert.match(pages[164], /Lieu de dispensation/);
 });
 
 test('transcription : chaque valeur figure, dans l’ordre des années, sur sa ligne et à sa page', () => {

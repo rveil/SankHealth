@@ -2,6 +2,18 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.19.0 — 7 décembre 2026
+
+Suites des modes de rémunération, à la demande de l'auteur (préconisations du 7 décembre 2026 : MERRI des CHU, annexe 6 du PLFSS 2027, écart de champ, autres auxiliaires médicaux, biens médicaux). Aucun montant ne change ; les fiches et les méthodes s'enrichissent.
+
+- **Écart de champ des hôpitaux publics et des ESPIC, expliqué** : la fiche ajoute que les comptes de la santé estiment les soins hospitaliers publics par leurs coûts de production et comptent le déficit des hôpitaux dans la part de la Sécurité sociale, alors que l'ONDAM retrace les versements de l'Assurance maladie (ouvrage des comptes de la santé 2026, p. 218 et 227 du PDF). Le déficit global des hôpitaux publics (ESPIC non compris), 2,9 Md€ en 2024 (p. 87), représente 61 % des 4,8 Md€ d'écart ; le reste, 1,9 Md€ (déficit des ESPIC non publié, écarts de valorisation), n'est pas expliqué ni réparti.
+- **MERRI des CHU** : aucune ventilation récente par catégorie d'établissement n'est publiée. Le seul ordre de grandeur trouvé, 73 % des 3,5 Md€ de MERRI de 2016 versés aux CHU (Cour des comptes, *Le rôle des CHU dans l'enseignement supérieur et la recherche médicale*, décembre 2017, p. 9 du PDF), est cité dans la méthode du mode MIGAC, non appliqué (choix de l'auteur : même structure pour les trois offreurs). Le complément de rapport de l'Académie nationale de médecine (2024), qui donnerait la répartition de la dotation socle en 2023, n'est pas joignable depuis l'environnement de travail.
+- **Annexe 6 du PLFSS 2027 (financements 2025) : consultée, non reprise** (choix de l'auteur). Publiée sur le site de la Sécurité sociale (non trouvée sur ceux de l'Assemblée nationale et du Sénat), ses tableaux régionaux sont des images, lues et conservées (`sources/plfss/`). D'une année à l'autre, les dotations progressent d'environ 3 %, mais les séjours MCO baissent de 16 % (42,9 contre 51,1 Md€), les produits en sus de 17 % et les séjours SMR de 19 %, sans changement de champ décrit ; le classeur de données publié avec l'annexe reprend les tableaux de 2024. La structure 2024 reste appliquée à toutes les années. L'annexe confirme que, depuis 2025, les objectifs de santé publique et les missions spécifiques remplacent les MIGAC en MCO (p. 11 du PDF).
+- **Lacunes précisées** : autres auxiliaires médicaux (fiche 17 : soins payés à l'acte, ventilés par profession et, pour 2025, par financeur ; ni contrats ni cotisations publiés) ; biens médicaux (fiches 23 à 25 : ventilation par panier 100 % Santé, par catégorie et par lieu de dispensation, qui relèverait de « Détailler », non de « Par mode »). Les motifs citent les tableaux et leurs pages.
+- **Lacune maintenue** : la note de l'ATIH sur les comptes financiers 2024 n'est pas en ligne.
+- **Sources** : pages 87, 123, 126, 154, 155, 158, 159, 161, 164, 218 et 227 ajoutées à l'extrait de l'ouvrage des comptes de la santé (PDF identique, même empreinte) ; extrait et pages de l'annexe 6 du PLFSS 2027 ; extrait du rapport de la Cour des comptes ; deux sources au registre (`plfss_2027_annexe6`, `ccomptes_2017_chu`).
+- **Tests** : empreintes des nouveaux extraits et images, transcription du déficit et des phrases de méthode, cohérence de l'explication de l'écart, citation des MERRI et de l'annexe 2027 dans les méthodes, pages citées par les lacunes présentes dans l'extrait.
+
 ## 0.18.0 — 7 décembre 2026
 
 Retrait de la vidéo de présentation, à la demande de l'auteur : attendre que le produit soit finalisé, puis produire une vidéo avec voix, décrivant la navigation sans lire les textes de la démo.
@@ -20,6 +32,7 @@ Démo enrichie et animée, et vidéo de présentation, à la demande de l'auteur
 - **Technique** : étape de la démo qui peut ouvrir une fenêtre (`etat.panneau`) ; serveur local avec lecture par morceaux (vidéo) ; `data/video.json` ; `outils/captures-demo.mjs`.
 - **Tests** : commande désignée connue et nommée pour chaque étape ; halo autour de la commande, atteignable, dans la hauteur de l'écran, à l'ordinateur et au téléphone ; mouvement réduit ; saisie progressive et rubrique « Questions » ; fenêtres flottantes ; axe-core de chaque étape dans les deux styles et de la fenêtre de la vidéo ; fichiers de la vidéo (poids, en-tête, sous-titres fidèles aux textes sans leurs chiffres).
 - **À valider par l'auteur** : les textes des cinq nouvelles étapes et les formulations « À essayer » de chaque étape ; le choix des CHU et CHR pour montrer le niveau 2 ; le rythme et la durée de la vidéo.
+
 
 ## 0.16.0 — 7 décembre 2026
 
