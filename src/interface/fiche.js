@@ -13,7 +13,7 @@ import { estPerimetre, PREFIXE_PERIMETRE, evolution, rang, parFinanceur, finance
 import { LIBELLES_STATUT } from '../statut.js';
 import { texteDuNoeud } from '../fiches.js';
 import { Panneau } from './panneau.js';
-import { zoomUtile } from '../navigation.js';
+import { zoomUtile, modesProposes } from '../navigation.js';
 import { PRORATA } from '../filtres.js';
 import { estOrganisme, decomposerEntite, idEntiteOrganisme } from '../organismes.js';
 import { ParOrganisme, BlocOrganisme, contenuFicheOrganisme } from './organismes.js';
@@ -291,6 +291,9 @@ function ecartsDuNoeud(app, n) {
 export function Fiche({ fiche, fermer, app, retour }) {
   if (!fiche) return null;
   const zoom = !!(app && fiche.id && zoomUtile(app.props.modele, app.state, app.graph, fiche.id));
+  // « Par mode de rémunération » : offreur qui a des modes, sauf s'ils sont déjà affichés pour lui
+  const S = app ? app.state : null;
+  const modes = !!(app && fiche.id && modesProposes(app.props.modele, fiche.id, S.perimetre) && !(S.isoler && S.modes && S.entite === fiche.id));
   const pastilleStatut = fiche.statut ? html`<span class=${'hf-statut ' + fiche.statut}>${LIBELLES_STATUT[fiche.statut]}</span>` : null;
   const pastilleControle = fiche.controle || !fiche.statut ? null : html`<span class="hf-statut controle" title="Valeur non encore confrontée à sa source">Non contrôlé</span>`;
   return html`<${Panneau} id="hf-panneau-fiche" titreId="hf-fiche-titre" app=${app} retour=${retour}>
@@ -311,8 +314,9 @@ export function Fiche({ fiche, fermer, app, retour }) {
             ${fiche.fourchette ? html`<div class="chiffre-fourchette hf-num">${fiche.fourchette}</div>` : null}</div>
           <div><div class="chiffre-libelle">${fiche.partLibelle}</div><div class="chiffre hf-num">${fiche.part}</div></div>
         </div>
-        ${zoom ? html`<div class="hf-fiche-actions">
-          <button type="button" class="hf-outil hf-zoomer" title="N’afficher que ses flux et sa décomposition (second clic ou double-clic sur le bloc)" onClick=${() => app.zoomerSur(fiche.id)}>Zoomer</button>
+        ${zoom || modes ? html`<div class="hf-fiche-actions">
+          ${zoom ? html`<button type="button" class="hf-outil hf-zoomer" title="N’afficher que ses flux et sa décomposition (second clic ou double-clic sur le bloc)" onClick=${() => app.zoomerSur(fiche.id)}>Zoomer</button>` : null}
+          ${modes ? html`<button type="button" class="hf-outil" title="Insérer la colonne des modes de rémunération entre les financeurs et l’offreur" onClick=${() => app.basculerModes(fiche.id)}>Par mode de rémunération</button>` : null}
         </div>` : null}
       </div>
       <div class="corps">

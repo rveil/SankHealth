@@ -5,10 +5,13 @@
 //     ses flux et ouvre sa fiche dans le panneau latéral ; hors zoom, le bloc
 //     sélectionné est « entite » ; dans un zoom, c'est « selection » ;
 //   - zoom : un second clic sur le bloc sélectionné, un double-clic ou
-//     « Zoomer » n'affichent que ses flux (« isoler ») et, d'office, sa
-//     décomposition quand elle existe : composantes (famille → types → membres
-//     de niveau 2 ; financeur composé → financeurs détaillés), sinon modes de
-//     rémunération ; le sélecteur « Décomposer » du bandeau en change ;
+//     « Zoomer » n'affichent que ses flux (« isoler ») et, d'office, ses
+//     composantes quand il en a (famille → types → membres de niveau 2 ;
+//     financeur composé → financeurs détaillés) ; le sélecteur « Décomposer »
+//     du bandeau choisit « aucune » ou « composantes » ;
+//   - modes de rémunération : jamais d'office ; le bouton « Par mode de
+//     rémunération » (bandeau, fiche) zoome sur l'offreur et insère la colonne
+//     de ses modes (exclusifs des composantes), même sans composantes ;
 //   - remonter : fil d'Ariane (« Vue d'ensemble › … ») et Échap ; le niveau
 //     quitté reste visible et sélectionné parmi ses voisins.
 //
@@ -21,7 +24,6 @@ import { estMembre, estMode, detaillable, modesPossibles } from './etat.js';
 export const DECOMPOSITIONS = [
   { id: 'aucune', libelle: 'aucune (flux seuls)' },
   { id: 'composantes', libelle: 'composantes' },
-  { id: 'modes', libelle: 'modes de rémunération' },
 ];
 
 // Retour à la vue d'ensemble : ni zoom ni sélection (filtres, année et
@@ -30,28 +32,39 @@ export const VUE_ENSEMBLE = { entite: null, isoler: false, detailler: false, mod
 
 const champs = d => ({ detailler: d === 'composantes', modes: d === 'modes' });
 
-// Décompositions possibles d'un bloc zoomé dans le périmètre : [« aucune »,
-// « composantes » ?, « modes » ?]. Un membre de niveau 2 et un mode n'en ont pas.
+// Décompositions possibles d'un bloc zoomé dans le périmètre (sélecteur) :
+// [« aucune », « composantes » ?]. Un membre de niveau 2 et un mode n'en ont pas.
 export function decompositions(modele, id, perimetre) {
   if (!id || estMembre(modele, id) || estMode(modele, id)) return ['aucune'];
-  const liste = ['aucune'];
-  if (detaillable(modele, id, perimetre)) liste.push('composantes');
-  if (modesPossibles(modele, id, perimetre)) liste.push('modes');
-  return liste;
+  return detaillable(modele, id, perimetre) ? ['aucune', 'composantes'] : ['aucune'];
 }
 
-// Décomposition affichée d'office au zoom : composantes, sinon modes, sinon aucune.
-export function decompositionParDefaut(modele, id, perimetre) {
-  const l = decompositions(modele, id, perimetre);
-  return l.includes('composantes') ? 'composantes' : l.includes('modes') ? 'modes' : 'aucune';
-}
+// Décomposition affichée d'office au zoom : composantes s'il en a, sinon aucune.
+export const decompositionParDefaut = (modele, id, perimetre) => (decompositions(modele, id, perimetre).includes('composantes') ? 'composantes' : 'aucune');
 
-// Décomposition de l'état affiché.
-export const decompositionDe = etat => (etat.modes ? 'modes' : etat.detailler ? 'composantes' : 'aucune');
+// Le bouton « Par mode de rémunération » est-il proposé pour ce bloc ? Offreur
+// (ou famille d'un seul offreur) qui a des modes, hors ONDAM ; pas un membre
+// de niveau 2.
+export const modesProposes = (modele, id, perimetre) => !!id && !estMembre(modele, id) && !estMode(modele, id) && modesPossibles(modele, id, perimetre);
 
-// Changer de décomposition (sélecteur du bandeau) : la sélection intérieure
-// au zoom est quittée (elle peut disparaître avec la décomposition).
+// Décomposition du sélecteur pour l'état affiché (« aucune » quand les modes sont affichés).
+export const decompositionDe = etat => (etat.detailler && !etat.modes ? 'composantes' : 'aucune');
+
+// Changer de décomposition (sélecteur du bandeau) : quitte les modes et la
+// sélection intérieure au zoom (elle peut disparaître avec la décomposition).
 export const etatDecomposition = d => ({ ...champs(d), selection: null });
+
+// Bouton « Par mode de rémunération » : zoom sur le bloc avec la colonne de
+// ses modes ; à nouveau, retour à sa décomposition par défaut. Pour un mode
+// zoomé, le bouton ramène à son offreur, sans les modes.
+export function etatModes(modele, etat, id) {
+  if (estMode(modele, id)) {
+    const o = modele.MODES.mode(id).parent;
+    return { entite: o, isoler: true, selection: null, ...champs(decompositionParDefaut(modele, o, etat.perimetre)) };
+  }
+  if (etat.isoler && etat.entite === id && etat.modes) return { selection: null, ...champs(decompositionParDefaut(modele, id, etat.perimetre)) };
+  return { entite: id, isoler: true, selection: null, ...champs('modes') };
+}
 
 // Bloc sélectionné (mis en avant, « cliquer à nouveau pour zoomer »), ou null.
 export const blocSelectionne = etat => (etat.isoler ? etat.selection || null : etat.entite || null);
@@ -92,9 +105,8 @@ export function etatRemonter(modele, etat, id) {
   const ch = cheminDe(modele, etat.entite);
   const i = ch.findIndex(c => c.id === id);
   const enfant = i >= 0 && i < ch.length - 1 ? ch[i + 1].id : null;
-  const possibles = decompositions(modele, id, etat.perimetre);
-  const d = enfant && estMode(modele, enfant) && possibles.includes('modes') ? 'modes'
-    : possibles.includes('composantes') ? 'composantes' : 'aucune';
+  const d = enfant && estMode(modele, enfant) && modesProposes(modele, id, etat.perimetre) ? 'modes'
+    : decompositions(modele, id, etat.perimetre).includes('composantes') ? 'composantes' : 'aucune';
   return { entite: id, isoler: true, ...champs(d), selection: d === 'aucune' ? null : enfant };
 }
 
@@ -124,7 +136,7 @@ export function etatOuverture(modele, id) {
 export function zoomUtile(modele, etat, graphe, id) {
   if (!id || dejaZoome(etat, id) || !graphe || !graphe.nodes[id]) return false;
   if (etat.isoler) return true;
-  if (decompositions(modele, id, etat.perimetre).length > 1) return true;
+  if (decompositions(modele, id, etat.perimetre).length > 1 || modesProposes(modele, id, etat.perimetre)) return true;
   const amont = new Set([id]), aval = new Set([id]);
   for (let change = true; change;) {
     change = false;

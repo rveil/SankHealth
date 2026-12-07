@@ -69,7 +69,7 @@
           "titre": "Zoomer sur un bloc",
           "etat": {"entite": "agg_es_pub", "isoler": true, "detailler": true},
           "cible": "decomposer",
-          "commande": "Dans le bandeau au-dessus du diagramme, la liste « Décomposer » : « aucune » ne garde que les flux du bloc, « composantes » le décompose ; selon le bloc, « modes de rémunération » insère la colonne de ses modes.",
+          "commande": "Dans le bandeau au-dessus du diagramme, la liste « Décomposer » : « aucune » ne garde que les flux du bloc, « composantes » le décompose ; pour un offreur, « Par mode de rémunération » insère la colonne de ses modes.",
           "texte": "Zoomer sur un bloc ne garde que ses flux, avec ses financeurs et ses destinations, et le décompose d’office : les hôpitaux publics ({hop_pub}) se partagent entre les CHU et CHR et les centres hospitaliers. Le bandeau rappelle le montant, sa part du périmètre et son statut ; les autres réglages (année, filtres, couleurs) continuent de s’appliquer."
         },
         {

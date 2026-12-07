@@ -32,7 +32,7 @@ import { construireCsv } from '../export-csv.js';
 import { legendeDeLaVue } from '../legende.js';
 import { lireEtat, ecrireEtat, etatParDefaut, CHAMPS_ADRESSE, estMembre, detaillable, estMode, modesPossibles } from '../etat.js';
 import {
-  DECOMPOSITIONS, VUE_ENSEMBLE, decompositions, decompositionDe, etatDecomposition, blocSelectionne, idFiche, etatSelection,
+  DECOMPOSITIONS, VUE_ENSEMBLE, decompositions, decompositionDe, etatDecomposition, blocSelectionne, idFiche, etatSelection, modesProposes, etatModes,
   etatZoom, cheminDe, etatRemonter, etatNiveauSuperieur, etatOuverture, zoomUtile,
 } from '../navigation.js';
 import { etatEtape } from '../parcours.js';
@@ -205,6 +205,12 @@ export class App extends Component {
   vueEnsemble = () => {
     if (this.state.isoler) this.transitionZoom(null, false);
     this.setState({ ...VUE_ENSEMBLE, panneau: this.state.panneau === 'fiche' ? null : this.state.panneau, hoverNode: null, yOver: {}, z: 1, px: 0, py: 0 });
+  };
+  // « Par mode de rémunération » (bandeau, fiche) : zoom avec la colonne des modes, ou retour.
+  basculerModes = id => {
+    const S = this.state, entree = !(S.isoler && (S.entite === id || estMode(this.props.modele, id)));
+    this.transitionZoom(entree ? id : null, entree);
+    this.setState({ ...etatModes(this.props.modele, S, id), hoverNode: null, yOver: {}, z: 1, px: 0, py: 0 });
   };
   // Sélecteur « Décomposer » du bandeau.
   decomposer = d => this.setState({ ...etatDecomposition(d), hoverNode: null, yOver: {} });
@@ -703,6 +709,9 @@ export class App extends Component {
     const detailEnt = isole && N ? N.detailDe(S.entite, S.perimetre) : null;
     // bandeau : décompositions possibles du bloc zoomé, bloc sélectionné (et zoom possible sur lui)
     const choixDecomposition = isole ? decompositions(M, S.entite, S.perimetre) : [];
+    // « Par mode de rémunération » : bloc de l'entité qui a des modes, ou mode zoomé
+    const modesBandeau = nEntite && (modesProposes(M, S.entite, S.perimetre) || (S.isoler && estMode(M, S.entite)));
+    const modesActifs = !!(S.isoler && S.modes);
     const selId = blocSelectionne(S);
     const nSel = selId && g ? g.nodes[selId] || null : null;
     const zoomSel = !!selId && zoomUtile(M, S, g, selId);
@@ -860,6 +869,7 @@ export class App extends Component {
                 ${DECOMPOSITIONS.filter(d => choixDecomposition.includes(d.id)).map(d => html`<option value=${d.id}>${d.libelle}</option>`)}
               </select>
             </span>` : null}
+            ${modesBandeau ? html`<button type="button" class="hf-outil" aria-pressed=${modesActifs ? 'true' : 'false'} title="Insérer la colonne des modes de rémunération entre les financeurs et l’offreur" onClick=${() => this.basculerModes(S.entite)}>Par mode de rémunération</button>` : null}
             ${zoomSel ? html`<button type="button" class="hf-outil hf-zoomer" title=${'Zoomer sur « ' + (nSel ? nSel.label : '') + ' » (second clic ou double-clic sur le bloc)'} onClick=${() => this.zoomerSur(selId)}>Zoomer</button>` : null}
             <button type="button" class="hf-outil hf-fiche-bouton" aria-pressed=${panneauFiche ? 'true' : 'false'} aria-controls=${panneauFiche ? 'hf-panneau-fiche' : null} onClick=${this.basculerFiche}>Fiche</button>
             ${selId ? html`<button type="button" class="hf-outil" onClick=${this.deselectionner}>Désélectionner</button>` : null}

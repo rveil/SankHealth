@@ -305,20 +305,23 @@ test('navigateur : commande, colonne des modes, fiche, téléphone, accessibilit
     await t.test('page d’arrivée sans colonne des modes', async () => {
       assert.equal(await page.locator('[data-col="0.5"]').count(), 0);
     });
-    await t.test('« Décomposer : modes de rémunération » insère la colonne, l’adresse la porte', async () => {
+    await t.test('« Par mode de rémunération » insère la colonne, l’adresse la porte ; jamais d’office', async () => {
       await page.goto(env.adresse + '?entite=mg');
       await page.waitForSelector('[data-noeud]');
       await page.locator('.hf-entite').getByRole('button', { name: 'Zoomer' }).click();
       const choix = page.getByLabel('Décomposer');
       assert.equal(await choix.inputValue(), 'composantes', 'composantes d’office');
-      await choix.selectOption('modes');
+      assert.equal(await page.locator('[data-col="0.5"]').count(), 0, 'pas de modes d’office');
+      const bouton = page.locator('.hf-entite').getByRole('button', { name: 'Par mode de rémunération' });
+      await bouton.click();
       await page.waitForSelector('[data-noeud^="mode.mg."]');
       await dessinAJour(page);
       assert.equal(await page.locator('g[data-noeud^="mode.mg."]').count(), 11);
       assert.match(page.url(), /modes=1/);
       assert.match(page.url(), /isoler=1/);
       assert.equal(await page.locator('svg text', { hasText: 'MODES DE RÉMUNÉRATION' }).count(), 1);
-      assert.equal(await choix.inputValue(), 'modes');
+      assert.equal(await bouton.getAttribute('aria-pressed'), 'true');
+      assert.equal(await choix.inputValue(), 'aucune', 'modes et composantes s’excluent');
     });
     await t.test('fiche d’un mode : description, méthode, retour à l’offreur', async () => {
       await page.locator('[data-noeud="mode.mg.structures"]').click();
@@ -343,6 +346,11 @@ test('navigateur : commande, colonne des modes, fiche, téléphone, accessibilit
     await t.test('fiche d’un offreur : rubrique des modes ; écart de champ pour un hôpital ; lacune pour les autres auxiliaires', async () => {
       await page.goto(env.adresse + '?entite=mg&panneau=fiche');
       await page.locator('.hf-modes [data-mode="mode.mg.structures"]').waitFor();
+      // la fiche d'un offreur sans composantes porte aussi « Par mode de rémunération »
+      await page.goto(env.adresse + '?entite=agg_pharma&panneau=fiche');
+      await page.locator('.hf-panneau').getByRole('button', { name: 'Par mode de rémunération' }).click();
+      await page.waitForSelector('[data-col="0.5"]');
+      assert.match(page.url(), /entite=agg_pharma&isoler=1&modes=1/);
       await page.goto(env.adresse + '?entite=ch&panneau=fiche');
       await page.locator('.hf-modes [data-mode="mode.ch.migac"]').waitFor();
       assert.match(await page.locator('.hf-modes').textContent(), /Écart de champ/);

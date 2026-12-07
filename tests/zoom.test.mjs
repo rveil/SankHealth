@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import { chargerTout } from './aides.mjs';
 import { lireEtat, ecrireEtat, etatParDefaut, detaillable } from '../src/etat.js';
 import {
-  decompositions, decompositionParDefaut, etatSelection, etatZoom, etatRemonter, etatNiveauSuperieur, etatOuverture,
+  decompositions, decompositionParDefaut, modesProposes, etatModes, etatSelection, etatZoom, etatRemonter, etatNiveauSuperieur, etatOuverture,
   zoomUtile, blocSelectionne, idFiche, cheminDe, etatDecomposition, VUE_ENSEMBLE,
 } from '../src/navigation.js';
 import { grapheDeLaVue } from '../src/vue.js';
@@ -18,12 +18,22 @@ const D = etatParDefaut(M);
 const avec = changes => ({ ...D, ...changes });
 const allerRetour = q => ecrireEtat(lireEtat(q, M), M);
 
-test('décompositions proposées : composantes d’office, sinon modes, sinon aucune', () => {
+test('décompositions proposées : composantes d’office, sinon aucune ; modes sur demande seulement', () => {
   assert.deepEqual(decompositions(M, 'agg_es_pub', 'csbm'), ['aucune', 'composantes']);
-  assert.deepEqual(decompositions(M, 'chu_chr', 'csbm'), ['aucune', 'composantes', 'modes']);
-  assert.deepEqual(decompositions(M, 'chu_chr', 'ondam'), ['aucune'], 'ni niveau 2 ni modes en ONDAM');
+  assert.deepEqual(decompositions(M, 'chu_chr', 'csbm'), ['aucune', 'composantes']);
+  assert.deepEqual(decompositions(M, 'chu_chr', 'ondam'), ['aucune'], 'pas de niveau 2 en ONDAM');
   assert.equal(decompositionParDefaut(M, 'chu_chr', 'csbm'), 'composantes');
-  assert.equal(decompositionParDefaut(M, 'agg_pharma', 'csbm'), 'modes', 'pharmacies : pas de composantes, des modes');
+  assert.equal(decompositionParDefaut(M, 'agg_pharma', 'csbm'), 'aucune', 'pharmacies : pas de composantes, pas de modes d’office');
+  // bouton « Par mode de rémunération » : offreurs qui ont des modes, même sans composantes
+  assert.equal(modesProposes(M, 'agg_pharma', 'csbm'), true);
+  assert.equal(modesProposes(M, 'chu_chr', 'csbm'), true);
+  assert.equal(modesProposes(M, 'chu_chr', 'ondam'), false);
+  assert.equal(modesProposes(M, 'chu_aphp', 'csbm'), false, 'membre de niveau 2');
+  assert.equal(modesProposes(M, 'agg_es_pub', 'csbm'), false, 'famille de plusieurs offreurs');
+  assert.deepEqual(etatModes(M, D, 'agg_pharma'), { entite: 'agg_pharma', isoler: true, selection: null, detailler: false, modes: true });
+  const parMode = avec({ entite: 'chu_chr', isoler: true, modes: true });
+  assert.deepEqual(etatModes(M, parMode, 'chu_chr'), { selection: null, detailler: true, modes: false }, 'second clic : décomposition par défaut');
+  assert.deepEqual(etatModes(M, avec({ entite: 'mode.mg.structures', isoler: true, modes: true }), 'mode.mg.structures'), { entite: 'mg', isoler: true, selection: null, detailler: true, modes: false });
   assert.deepEqual(decompositions(M, 'chu_aphp', 'csbm'), ['aucune'], 'membre de niveau 2');
   assert.deepEqual(decompositions(M, 'mode.mg.structures', 'csbm'), ['aucune'], 'mode');
   assert.deepEqual(decompositions(M, 'menages', 'csbm'), ['aucune'], 'financeur simple');
@@ -52,7 +62,7 @@ test('sélection, zoom, sélection dans le zoom, zoom sur un niveau plus fin', (
   // zoom sur un membre : ses flux seuls ; sur un mode : la colonne des modes de son offreur
   assert.deepEqual(etatZoom(M, e, 'chu_aphp'), { entite: 'chu_aphp', isoler: true, selection: null, detailler: false, modes: false });
   assert.deepEqual(etatZoom(M, e, 'mode.chu_chr.migac'), { entite: 'mode.chu_chr.migac', isoler: true, selection: null, detailler: false, modes: true });
-  assert.deepEqual(etatDecomposition('modes'), { detailler: false, modes: true, selection: null });
+  assert.deepEqual(etatDecomposition('composantes'), { detailler: true, modes: false, selection: null });
 });
 
 test('remonter : fil d’Ariane et Échap ; le niveau quitté reste sélectionné', () => {

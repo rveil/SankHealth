@@ -110,18 +110,22 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       const isoles = await page.locator('[data-noeud]').count();
       assert.ok(isoles < tous, `sous-graphe : ${isoles} nœuds sur ${tous}`);
       assert.ok(!(await page.locator('[data-noeud="agg_es_pub"]').count()), 'les hôpitaux ne sont pas dans le zoom sur les pharmacies');
-      // zoom : un seul bandeau (celui de l'entité), sans bandeau « Vue filtrée » ; décomposition d'office (modes de rémunération)
+      // zoom : un seul bandeau (celui de l'entité), sans bandeau « Vue filtrée » ; sans composantes, ses flux seuls (pas de modes d'office)
       assert.match(await bandeau.textContent(), /Vue d’ensemble.*« Pharmacies.*zoom/s);
       assert.equal(await page.locator('.hf-filtre').count(), 0);
-      const choix = page.getByLabel('Décomposer');
-      assert.deepEqual(await choix.locator('option').evaluateAll(os => os.map(o => o.value)), ['aucune', 'modes']);
-      assert.equal(await choix.inputValue(), 'modes');
-      assert.equal(parametres().get('modes'), '1');
-      assert.equal(await bandeau.getByRole('button', { name: 'Zoomer' }).count(), 0, 'pas de « Zoomer » sur le bloc déjà zoomé');
-      // « aucune » : ses flux seuls
-      await choix.selectOption('aucune');
-      await page.waitForFunction(() => !location.search.includes('modes'));
+      assert.equal(await page.getByLabel('Décomposer').count(), 0, 'pas de composantes : pas de sélecteur');
+      assert.equal(parametres().get('modes'), null, 'pas de modes d’office');
       assert.ok(await page.locator('[data-noeud="agg_pharma"]').count(), 'flux seuls : le bloc lui-même');
+      assert.equal(await bandeau.getByRole('button', { name: 'Zoomer' }).count(), 0, 'pas de « Zoomer » sur le bloc déjà zoomé');
+      // « Par mode de rémunération » : la colonne des modes, sur demande ; un second clic la retire
+      const modes = bandeau.getByRole('button', { name: 'Par mode de rémunération' });
+      assert.equal(await modes.getAttribute('aria-pressed'), 'false');
+      await modes.click();
+      await page.waitForSelector('[data-col="0.5"]');
+      assert.equal(parametres().get('modes'), '1');
+      assert.equal(await modes.getAttribute('aria-pressed'), 'true');
+      await modes.click();
+      await page.waitForFunction(() => !location.search.includes('modes'));
       // le lien ouvert dans un autre onglet donne la même vue
       const n = await page.locator('[data-noeud]').count();
       const autre = await contexte.newPage();
@@ -148,7 +152,8 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       assert.equal(await page.locator('.hf-bandeau').count(), 1, 'zoom : un seul bandeau');
       const choix = page.getByLabel('Décomposer');
       assert.equal(await choix.inputValue(), 'aucune');
-      assert.deepEqual(await choix.locator('option').evaluateAll(os => os.map(o => o.value)), ['aucune', 'composantes', 'modes']);
+      assert.deepEqual(await choix.locator('option').evaluateAll(os => os.map(o => o.value)), ['aucune', 'composantes']);
+      assert.ok(await bandeau.getByRole('button', { name: 'Par mode de rémunération' }).isVisible());
       await choix.selectOption('composantes');
       await page.waitForSelector('[data-noeud="ch_moins_20"]');
       await dessinAJour(page);
