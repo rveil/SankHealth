@@ -67,7 +67,9 @@ test('niveaux 0 et 1 : chaque famille est la somme de ses types', () => {
 test('niveau 1 : catégories homogènes, AP-HP et autres établissements publics absorbés', () => {
   const ids = donnees.consommation.offreurs.map(o => o.id);
   for (const ancien of ['aphp', 'autres_pub']) assert.ok(!ids.includes(ancien), ancien);
-  assert.deepEqual(Object.keys(modele.AGG_ACTEUR_MAP).filter(id => modele.AGG_ACTEUR_MAP[id] === 'agg_es_pub'), ['chu_chr', 'ch', 'espic']);
+  assert.deepEqual(Object.keys(modele.AGG_ACTEUR_MAP).filter(id => modele.AGG_ACTEUR_MAP[id] === 'agg_es_pub'), ['chu_chr', 'ch']);
+  // les ESPIC forment leur propre famille, d'un seul offreur
+  assert.deepEqual(Object.keys(modele.AGG_ACTEUR_MAP).filter(id => modele.AGG_ACTEUR_MAP[id] === 'agg_espic'), ['espic']);
   assert.equal(N.ancien('aphp').vers, 'chu_chr');
   assert.equal(N.ancien('autres_pub').vers, 'ch');
   // aucun offreur de niveau 1 n'est un organisme isolé : tous sont des types ou des professions
@@ -228,12 +230,14 @@ test('données de référence sans niveau 2 : le modèle reste construit', async
 test('hiérarchie : fil d’Ariane et détail de chaque niveau', () => {
   assert.deepEqual(N.chemin('ch_moins_20').map(c => c.id), ['agg_es_pub', 'ch', 'ch_moins_20']);
   assert.deepEqual(N.chemin('ch_moins_20').map(c => c.niveau), [0, 1, 2]);
-  assert.deepEqual(N.chemin('ch').map(c => c.libelle), ['Hôpitaux du secteur public (dont ESPIC)', 'Centres hospitaliers']);
+  assert.deepEqual(N.chemin('ch').map(c => c.libelle), ['Hôpitaux publics', 'Centres hospitaliers']);
   // famille d'un seul offreur : pas de niveau distinct dans le fil d'Ariane
   assert.deepEqual(N.chemin('taxis').map(c => c.id), ['transports', 'taxis']);
   assert.deepEqual(N.chemin('amo').map(c => c.id), ['secu', 'amo']);
   assert.deepEqual(N.chemin('agg_es_pub').map(c => c.id), ['agg_es_pub']);
-  assert.deepEqual(N.detailDe('agg_es_pub').ids, ['chu_chr', 'ch', 'espic']);
+  assert.deepEqual(N.detailDe('agg_es_pub').ids, ['chu_chr', 'ch']);
+  assert.deepEqual(N.chemin('clcc').map(c => c.id), ['espic', 'clcc'], 'famille ESPIC d’un seul offreur : pas de niveau distinct');
+  assert.equal(N.detailDe('agg_espic').parentMembres, 'espic');
   assert.equal(N.detailDe('agg_transport').parentMembres, 'transports');
   assert.equal(N.detailDe('ch').parentMembres, 'ch');
   assert.equal(N.detailDe('ch_moins_20'), null);
@@ -245,7 +249,8 @@ test('vues isolées : famille regroupée, détaillée par type, offreur détaill
   const col1 = v => Object.values(v.graphe.nodes).filter(n => n.col === 1).map(n => n.id).sort();
   // famille isolée : un seul nœud, même si les offreurs sont détaillés dans les réglages
   assert.deepEqual(col1(vue({ entite: 'agg_es_pub', detail: { fin: false, off: true, dest: false } })), ['agg_es_pub']);
-  assert.deepEqual(col1(vue({ entite: 'agg_es_pub', detailler: true })), ['ch', 'chu_chr', 'espic']);
+  assert.deepEqual(col1(vue({ entite: 'agg_es_pub', detailler: true })), ['ch', 'chu_chr']);
+  assert.deepEqual(col1(vue({ entite: 'agg_espic', detailler: true })), ['clcc', 'espic_hors_clcc']);
   assert.deepEqual(col1(vue({ entite: 'agg_transport', detailler: true })), ['ambulances_vsl', 'taxis']);
   const ch = vue({ entite: 'ch', detailler: true });
   assert.deepEqual(col1(ch), ['ch_20_70', 'ch_70_150', 'ch_moins_20', 'ch_plus_150']);
@@ -257,7 +262,7 @@ test('vues isolées : famille regroupée, détaillée par type, offreur détaill
   assert.ok(Math.abs(montantEntite(modele, DEF, 'clcc', DEF.year).valeur - m.entite.value) < 1e-9, 'montant de la fiche');
   // une famille absente du graphe est représentée par ses types
   const g = modele.buildGraph(DEF.year, { perimetre: 'csbm', detailOff: true });
-  assert.deepEqual(noeudsDeLEntite(modele, g, 'agg_es_pub').sort(), ['ch', 'chu_chr', 'espic']);
+  assert.deepEqual(noeudsDeLEntite(modele, g, 'agg_es_pub').sort(), ['ch', 'chu_chr']);
   // en ONDAM, pas de niveau 2
   assert.equal(vue({ perimetre: 'ondam', entite: 'ch', detailler: true }).opts.detailMembres, undefined);
   for (const l of ch.graphe.links) assert.ok(l.value > EPS);

@@ -40,24 +40,25 @@
     {"id": "etat", "libelle": "État et collectivités locales", "court": "État et coll.", "couleur": "#5a7d96"}
   ],
   "regroupements_offreurs": [
+    {"id": "agg_es_pub", "libelle": "Hôpitaux publics", "categorie": "hop_pub", "ordre": 0},
     {
-      "id": "agg_es_pub",
-      "libelle": "Hôpitaux du secteur public (dont ESPIC)",
-      "categorie": "hop_pub",
-      "ordre": 0
+      "id": "agg_espic",
+      "libelle": "ESPIC, privé non lucratif (dont CLCC)",
+      "categorie": "hop_priv",
+      "ordre": 1
     },
     {
       "id": "agg_es_priv",
       "libelle": "Hôpitaux du secteur privé (cliniques)",
       "categorie": "hop_priv",
-      "ordre": 1
+      "ordre": 2
     },
-    {"id": "agg_med", "libelle": "Médecins (libéral et centres de santé)", "categorie": "ville", "ordre": 2},
-    {"id": "agg_paramed", "libelle": "Autres professionnels de ville", "categorie": "ville", "ordre": 3},
-    {"id": "agg_biologie", "libelle": "Laboratoires de biologie", "categorie": "labo", "ordre": 4},
-    {"id": "agg_transport", "libelle": "Transports sanitaires", "categorie": "transport", "ordre": 5},
-    {"id": "agg_pharma", "libelle": "Pharmacies / médicaments", "categorie": "medicament", "ordre": 6},
-    {"id": "agg_biens", "libelle": "Optique & dispositifs médicaux", "categorie": "dm", "ordre": 7}
+    {"id": "agg_med", "libelle": "Médecins (libéral et centres de santé)", "categorie": "ville", "ordre": 3},
+    {"id": "agg_paramed", "libelle": "Autres professionnels de ville", "categorie": "ville", "ordre": 4},
+    {"id": "agg_biologie", "libelle": "Laboratoires de biologie", "categorie": "labo", "ordre": 5},
+    {"id": "agg_transport", "libelle": "Transports sanitaires", "categorie": "transport", "ordre": 6},
+    {"id": "agg_pharma", "libelle": "Pharmacies / médicaments", "categorie": "medicament", "ordre": 7},
+    {"id": "agg_biens", "libelle": "Optique & dispositifs médicaux", "categorie": "dm", "ordre": 8}
   ],
   "offreurs": [
     {
@@ -160,7 +161,7 @@
       "id": "espic",
       "libelle": "ESPIC (dont CLCC)",
       "categorie": "hop_priv",
-      "regroupement": "agg_es_pub",
+      "regroupement": "agg_espic",
       "drees": {
         "postes": ["p11000"],
         "poids": {
@@ -1040,9 +1041,10 @@
     "postes": [
       {
         "id": "agg_es_pub",
-        "libelle": "Établissements publics",
+        "libelle": "Établissements publics et ESPIC",
         "categorie": "hop_pub",
-        "assiette": "regroupement"
+        "assiette": "regroupement",
+        "regroupements": ["agg_es_pub", "agg_espic"]
       },
       {
         "id": "agg_es_priv",

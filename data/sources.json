@@ -315,6 +315,15 @@
       "date_consultation": "2026-12-06",
       "note": "Produits versés par l’assurance maladie (titre 1, y compris forfaits et dotations) par catégorie d’établissement : tableau « Champ complet » de l’annexe 1, p. 27 du PDF. Extrait conservé dans sources/atih/ (voir LISEZMOI)."
     },
+    "atih_cf_2023": {
+      "libelle": "ATIH — Situation financière des établissements de santé en 2023",
+      "organisme": "ATIH (Agence technique de l’information sur l’hospitalisation)",
+      "titre": "Situation financière des établissements de santé en 2023 — secteurs public et privé non lucratif, synthèse",
+      "edition": "Comptes financiers 2023 (note publiée le 15 janvier 2026)",
+      "url": "https://www.atih.sante.fr/sites/default/files/content/documents/analyse_de_la_situation_financiere_2023.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "Produits versés par l’assurance maladie (titre 1) des établissements publics et privés à but non lucratif du périmètre retenu : 86,0 Md€ (partie 7, p. 9 du PDF). Nouveau format : la note ne publie plus le tableau « Champ complet » par catégorie d’établissement. Extrait conservé dans sources/atih/ (voir LISEZMOI, conditions de réutilisation comprises)."
+    },
     "drees_oc_2025": {
       "libelle": "DREES — Rapport 2025 sur la situation financière des organismes complémentaires assurant une couverture santé",
       "organisme": "DREES",

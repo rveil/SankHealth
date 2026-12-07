@@ -1,0 +1,120 @@
+===== Page 1 du PDF =====
+                                        15 janvier 2026
+
+
+
+
+Situation financière des
+établissements de santé
+en 2023
+Secteurs public et privé non lucratif
+
+===== Page 9 du PDF =====
+7. Les recettes progressent, portées par la hausse des financements de l’assu-
+   rance maladie
+
+Entre 2022 et 2023, les recettes des établissements publics et privés à but non lucratif poursuivent leur
+progression, enregistrant une hausse de 6,0 %, soit un rythme plus soutenu que celui observé entre
+2021 et 2022 (+4,6 %). Sur l’ensemble de la période 2020-2023, la croissance cumulée atteint +18,9 %
+(figure 9).
+
+En 2023, les produits versés par l’assurance maladie aux établissements de santé (Titre 1) représentent
+86,0 milliards d'euros, soit en moyenne près de 80 % de l’ensemble de leurs recettes. Ils progressent
+de 6,1 % par rapport à 2022, un rythme nettement supérieur à celui constaté l’année précédente
+(+4,4 %). Ces recettes sont principalement tirées par la hausse des produits de la tarification des séjours
+et séances MCO qui inclut la sécurisation modulée à l’activité, les dotations et forfaits annuels MCO,
+les produits du financement du SMR, de la psychiatrie, des hôpitaux de proximité et les remboursements
+des médicaments de la liste en sus.
+
+Les patients ont versé en 2023, directement ou via leur assurance santé complémentaire, 6,4 milliards
+d'euros (Titre 2), soit environ 6 % des recettes en 2023. Ces recettes augmentent de 4,9 % sur un an,
+un rythme inférieur à celui des financements de l’assurance maladie. Par ailleurs, les règlements des
+patients constituent le seul poste dont la dynamique ralentit par rapport à la période précédente (+6,7 %
+entre 2021 et 2022). Ces recettes proviennent notamment de la hausse des produits de prestations de
+soins délivrées aux patients étrangers non-assurés et de la hausse du nombre de séjours MCO qui se
+répercute sur le ticket modérateur.
+
+Enfin, les autres produits hors exploitation (Titre 3) regroupant les reprises aux amortissements ou
+encore les rétrocessions de médicaments, poursuivent leur progression, avec une hausse de 5,5 %
+entre 2022 et 2023, supérieure à celle observée sur la période précédente (+4,6 %). Ce poste, bien que
+minoritaire en volume, contribue positivement à la croissance globale des recettes et participe à atténuer
+l’impact de l’accélération des dépenses sur les résultats financiers.
+
+Figure 9 : Évolution des recettes depuis 2020 (en M€)
+  90 000
+
+  80 000
+
+  70 000
+
+  60 000
+
+  50 000
+
+  40 000
+
+  30 000
+
+  20 000
+
+  10 000
+
+      -
+                       2020                       2021                           2022                           2023
+
+           Paiement par l'Assurance maladie des soins (titre 1)   Autres produits de l'activité hospitalière (titre 2)
+           Autres recettes (titre 3)
+
+Source : ATIH, Comptes financiers de 2020 et 2023.
+
+
+
+
+                                                    9
+
+===== Page 17 du PDF =====
+Encadré Sources et méthodologie
+
+
+Ce rapport repose sur l’exploitation des comptes financiers déposés sous l’application Ancre pour les
+exercices 2020 à 2023 pour les établissements ex-DG. Afin d’assurer la cohérence et la comparabilité
+des données, des contrôles approfondis ont été réalisés sur les saisies, conduisant à l’exclusion de
+certains établissements ne répondant pas aux critères de qualité requis. Pour l’exercice 2023, le
+périmètre retenu couvre 1 209 établissements, représentant environ 97 % de la masse financière du
+secteur public et 96 % de celle du secteur privé à but non lucratif. S’agissant de l’analyse des évolutions
+sur la période 2020-2023, le champ a été restreint aux établissements ayant fourni des données
+complètes et cohérentes pour chacun des quatre millésimes. Ce périmètre réduit compte 1 029
+établissements, regroupant 92 % de la masse financière du secteur public et 84 % de celle du secteur
+privé à but non lucratif. Cette méthodologie garantit que les constats et tendances présentés reposent
+sur un socle de données fiables et homogènes, reflétant de manière représentative la situation
+financière des établissements de santé sur la période étudiée.
+
+Le secteur hospitalier public comprend les centres hospitaliers universitaires (CHU) ainsi que les
+autres centres hospitaliers, classés par catégories selon le montant de leurs recettes de titre 1 (produits
+versés par l'Assurance maladie). Le secteur privé non lucratif se compose, pour sa part, des centres
+de lutte contre le cancer (CLCC) et des autres établissements à but non lucratif (EBNL hors CLCC).
+
+La section concernant l’endettement des établissements couvre un périmètre légèrement différent,
+déterminé par le degré de détail disponible dans leurs comptes financiers (onglet BI_9), en particulier
+en ce qui concerne le type d’endettement et le niveau de risque associé. Par ailleurs, seuls les
+établissements publics de santé sont concernés par l’exploitation des onglets spécifiques de la dette.
+
+Comme pour les précédentes analyses, il a été décidé de retraiter les stocks de la marge et de reclasser
+les dotations aux amortissements et aux provisions (DAP) et reprises sur amortissements et
+provisions (RAP) afin de neutraliser l’impact des écritures extra-comptables. Ce traitement est repris
+sur l’ensemble des années de l’étude.
+
+L’indice des prix à la consommation (IPC), calculé et publié chaque mois par l’Insee, est un indicateur
+clé qui mesure l’évolution moyenne des prix des biens et services consommés par les ménages
+français. Il joue un rôle essentiel dans le suivi de l’inflation, en reflétant notamment l’augmentation des
+dépenses énergétiques, qui constituent une part importante du budget des foyers. Depuis 2022, cet
+indice a mis en lumière une forte inflation énergétique, conséquence directe des tensions géopolitiques,
+des perturbations sur les marchés mondiaux de l’énergie et de la hausse des coûts des matières
+premières. Ce renchérissement de l’énergie pèse non seulement sur le pouvoir d’achat des ménages,
+mais il se répercute également sur les coûts de fonctionnement des établissements de santé, qui
+supportent une part significative des charges liées à l’énergie.
+
+
+
+
+                                             17

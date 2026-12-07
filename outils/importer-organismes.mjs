@@ -204,6 +204,13 @@ export const ATIH = {
     couverture: { chu: 1, ch_moins_20: 0.96, ch_20_70: 0.97, ch_70_150: 0.99, ch_plus_150: 1, espic_hors_clcc: 0.99, clcc: 1, total: 0.99 } },
 };
 
+// Note sur l'exercice 2023 (publiée le 15 janvier 2026) : nouveau format, sans le tableau
+// « Champ complet » par catégorie ; seul le total des produits du titre 1 est lu.
+export const ATIH_2023 = {
+  source: 'atih_cf_2023', annee: 2023, page: 9, total: 86.0, texte: '86,0 milliards d\'euros', pagePerimetre: 17,
+  perimetre: '1 209 établissements, environ 97 % de la masse financière du secteur public et 96 % de celle du secteur privé à but non lucratif',
+};
+
 export const CATEGORIES_ATIH = [
   { id: 'chu', libelle: 'CHU et CHR (AP-HP vraisemblablement comprise)', court: 'CHU et CHR (AP-HP vraisemblablement comprise)', noeuds: ['chu_chr'], ligne: 'dont CHU' },
   { id: 'ch_moins_20', libelle: 'Centres hospitaliers de moins de 20 M€ de produits', court: 'CH < 20 M€', noeuds: ['ch'], ligne: 'dont CH<20M' },
@@ -1150,17 +1157,25 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
     id: 'hopitaux_publics', libelle: 'Secteur hospitalier public et ESPIC', noeuds: ['chu_chr', 'ch', 'espic'],
     membres: CATEGORIES_ATIH.map(c => c.id),
     champ: 'Produits versés par l’assurance maladie (titre 1) des établissements publics et privés à but non lucratif répondants, ATIH ; à comparer au financement par la Sécurité sociale du poste « Soins hospitaliers publics » (p11000) de la CSBM.',
-    total_source: [2020, 2021, 2022].map(a => enr({
+    // l'écart porte sur tout le poste p11000, que se partagent trois offreurs et deux familles du diagramme
+    comparaison: 'le poste « Soins hospitaliers publics » de la CSBM (hôpitaux publics et ESPIC), financé par la Sécurité sociale',
+    total_source: [...[2020, 2021, 2022].map(a => enr({
       valeurs: { produits_assurance_maladie: mAtih(a)(ATIH[a].total), dont_publics: mAtih(a)(ATIH[a].publics), dont_ebnl: mAtih(a)(ATIH[a].ebnl) },
       unite: 'Md€', annee: a, statut: 'officiel', source: ATIH[a].source,
       reference: `ATIH, note d’analyse des comptes financiers ${a}, ${ATIH[a].note}, lignes « Publics », « EBNL » et « TOTAL », colonne « Produits Assurance Maladie », p. ${ATIH[a].page} du PDF.`,
       date_controle: DATE,
-    })),
-    ecart_champ: [2021, 2022].map(a => enr({
-      valeurs: { total_source: mAtih(a)(ATIH[a].total), montant_noeud: r6(csbm(a, 'p11000', 'f110')), ecart: r6(mAtih(a)(ATIH[a].total) - csbm(a, 'p11000', 'f110')) },
-      unite: 'Md€', annee: a, statut: 'calcule', source: ATIH[a].source,
-      reference: `ATIH, note d’analyse des comptes financiers ${a}, p. ${ATIH[a].page} du PDF. Nœud : ${REF_DREES('p11000 « Soins hospitaliers publics »', 'f110', String(a))}`,
-      date_controle: DATE,
+    })), enr({
+      valeurs: { produits_assurance_maladie: ATIH_2023.total }, unite: 'Md€', annee: 2023, statut: 'officiel', source: ATIH_2023.source,
+      reference: `ATIH, « Situation financière des établissements de santé en 2023 » (15 janvier 2026), partie 7, p. ${ATIH_2023.page} du PDF : produits versés par l’assurance maladie (titre 1) « ${ATIH_2023.texte} » ; périmètre : ${ATIH_2023.perimetre} (encadré « Sources et méthodologie », p. ${ATIH_2023.pagePerimetre} du PDF).`,
+      date_controle: DATE_FICHES,
+      note: 'La note sur l’exercice 2023 ne publie plus le tableau « Champ complet » par catégorie : ni la répartition entre établissements publics et privés à but non lucratif, ni celle entre CHU, centres hospitaliers, CLCC et autres ESPIC. Son périmètre (1 209 établissements) diffère de celui de 2022 (1 221) ; la hausse de 6,1 % qu’elle publie porte sur un champ constant de 1 029 établissements.',
+    })],
+    ecart_champ: [...[2021, 2022].map(a => ({ a, total: mAtih(a)(ATIH[a].total), source: ATIH[a].source, page: ATIH[a].page, note: `note d’analyse des comptes financiers ${a}` })),
+      { a: 2023, total: ATIH_2023.total, source: ATIH_2023.source, page: ATIH_2023.page, note: 'note « Situation financière des établissements de santé en 2023 »' }].map(({ a, total, source, page, note }) => enr({
+      valeurs: { total_source: total, montant_noeud: r6(csbm(a, 'p11000', 'f110')), ecart: r6(total - csbm(a, 'p11000', 'f110')) },
+      unite: 'Md€', annee: a, statut: 'calcule', source,
+      reference: `ATIH, ${note}, p. ${page} du PDF. Nœud : ${REF_DREES('p11000 « Soins hospitaliers publics »', 'f110', String(a))}`,
+      date_controle: a === ATIH_2023.annee ? DATE_FICHES : DATE,
       methode: 'Produits assurance maladie des établissements publics et privés à but non lucratif répondants (ATIH) moins financement par la Sécurité sociale du poste « Soins hospitaliers publics » (DREES, f110). L’ATIH compte les produits du titre 1, y compris dotations (MIGAC, aide à la contractualisation) et forfaits, sur les établissements répondants ; la DREES compte la consommation de soins de la CSBM du secteur public, ESPIC compris pour la majorité. L’écart n’est pas rapproché ligne à ligne.',
     })),
     poids_avant: enr({
@@ -1330,7 +1345,7 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
       { id: 'cliniques_groupes', libelle: 'Cliniques privées : autres groupes ; Almaviva Santé en 2021, 2022 et 2025 et sans le Canada ; Vivalto Santé en 2021, 2022 et 2025 ; parts de 2025', motif: 'non publié ou non consultable : Almaviva Santé, aucune déclaration de performance extra-financière retrouvée pour 2021 et 2022 (seules celles de 2023 et 2024 sont liées depuis la page RSE du groupe) ; son rapport de durabilité 2025 donne « +1 milliard € » de chiffre d’affaires, ordre de grandeur décrivant le groupe au premier trimestre 2026, acquisitions de début 2026, Canada et Italie compris (note méthodologique), non repris ; la part du Canada dans ses montants de 2023 et 2024 n’est pas publiée ; Vivalto Santé : pas de document retrouvé pour 2021 et 2022, chiffre d’affaires France non publié pour 2025 (seule sa part, 47 %, dans le total du groupe) ; Ramsay Santé : exercice du 1er juillet au 30 juin, rattaché à l’année de sa clôture ; Elsan et Vivalto Santé : montants arrondis à 0,1 Md€. Le chiffre d’affaires de l’ensemble des cliniques privées en 2025 paraîtra dans l’édition 2027 des établissements de santé : les parts de 2024 sont reportées en 2025, signalées comme telles.' },
       { id: 'mg_mep_avant_2024', libelle: 'Médecins généralistes : MEP et hors MEP en 2021, 2022 et 2023 dans les comptes de la santé', motif: 'non publié à cette maille dans les comptes de la santé avant l’édition 2025 (données 2024). Pour 2021 à 2023, les parts viennent des honoraires des généralistes libéraux publiés par l’Assurance Maladie (data.ameli.fr, licence ODbL), d’un autre champ : montants rapportés estimés, et rupture de série en 2024 (MEP : 7,0 % des honoraires en 2023 dans ce jeu, 5,4 % des soins en 2024 dans l’édition 2025 des comptes de la santé, 6,5 % des honoraires la même année dans ce jeu). Rapprochement des deux sources dans « Sources et méthodes ».' },
       { id: 'ms_specialites_2021_2024', libelle: 'Médecins spécialistes : chirurgie orthopédique en 2024, nomenclature des spécialités avant 2025', motif: 'non publié à cette maille : l’édition 2025 des comptes de la santé (données 2024) range la chirurgie orthopédique dans « Autres spécialités de « chirurgie » » (1 033 M€) ; le site reporte sa part de 2023, signalée comme telle. Les éditions 2024 (données 2021 à 2023) et 2025 n’ont pas la nomenclature de l’édition 2026 (par exemple, la psychiatrie de l’enfant et de l’adolescent est comptée avec la psychiatrie dans l’édition 2025, avec la pédiatrie dans l’édition 2026) : chaque montant porte le libellé de son édition, et les parts de ces années sont ramenées au total de l’édition 2026 (voir raccord_editions dans l’ensemble « medecins_specialistes »).' },
-      { id: 'etablissements_2023_2025', libelle: 'Établissements : produits par catégorie en 2023, 2024 et 2025', motif: 'notes d’analyse des comptes financiers de l’ATIH postérieures à 2022 non retrouvées sur le site de l’ATIH.' },
+      { id: 'etablissements_2023_2025', libelle: 'Établissements : produits par catégorie en 2023, 2024 et 2025 (partage des hôpitaux publics et des ESPIC, CLCC compris)', motif: 'non publié : la note de l’ATIH sur l’exercice 2023 (15 janvier 2026) ne détaille plus les produits d’assurance maladie par catégorie d’établissement ni par secteur (seul leur total, 86,0 Md€, est repris) ; la note sur 2024 n’était pas en ligne le 7 décembre 2026. Les parts de 2022 sont appliquées à toutes les années.' },
       { id: 'etablissements_disciplines', libelle: 'Établissements : dépense par discipline (MCO, psychiatrie, SMR, HAD) et par catégorie', motif: 'non publié à cette maille dans les sources consultées ; panorama « Les établissements de santé » de la DREES et ScanSanté (ATIH) inaccessibles depuis l’environnement de travail.' },
       { id: 'etablissements_cliniques_ratios', libelle: 'Cliniques privées : produits par catégorie', motif: 'non publié à cette maille dans les sources consultées ; seul le poste p12000 de la CSBM est repris.' },
     ],

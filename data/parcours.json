@@ -20,7 +20,7 @@
         {
           "titre": "Qui est payé",
           "etat": {"entite": "agg_es_pub"},
-          "texte": "Les hôpitaux du secteur public reçoivent {hop_pub}, soit {hop_pub_part} de la CSBM ; les médecins de ville {med} et les pharmacies {pharma}. Un nœud choisi est mis en avant avec ses flux ; un clic ouvre sa fiche : montant, financeurs, évolution et sources."
+          "texte": "Les hôpitaux publics reçoivent {hop_pub}, soit {hop_pub_part} de la CSBM, et les établissements privés non lucratifs (ESPIC) {espic} ; les médecins de ville {med} et les pharmacies {pharma}. Un nœud choisi est mis en avant avec ses flux ; un clic ouvre sa fiche : montant, financeurs, évolution et sources."
         },
         {
           "titre": "Où va l'argent",
@@ -79,7 +79,7 @@
         {
           "titre": "L'hôpital public",
           "etat": {"entite": "agg_es_pub"},
-          "texte": "Les hôpitaux du secteur public, établissements privés non lucratifs compris, représentent {hop_pub}, soit {hop_pub_part} de la CSBM. Leurs flux sortants montrent l'emploi de ces ressources, d'abord en salaires ; cette répartition est estimée à partir des comptes des établissements."
+          "texte": "Les hôpitaux publics (CHU, CHR et centres hospitaliers) représentent {hop_pub}, soit {hop_pub_part} de la CSBM ; les établissements privés non lucratifs (ESPIC), financés comme eux, {espic} de plus. Ce partage entre public et ESPIC est estimé, leur somme est publiée par la DREES. Leurs flux sortants montrent l'emploi de ces ressources, d'abord en salaires ; cette répartition est estimée à partir des comptes des établissements."
         }
       ]
     },

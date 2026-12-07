@@ -12,7 +12,7 @@ import { STATUTS } from '../src/statut.js';
 import { lireExtrait } from '../outils/importer-drees.mjs';
 import {
   construire, poidsHopitaux, partsGroupes, POIDS_PROTOTYPE, lireOc, EXTRAIT_OC, ANNEES_OC, NOMS_OC, AME, ANNEES, EDITIONS, BRANCHE, CNAM, REGIMES, TOTAUX_REGIMES, DOTATIONS, INVALIDITE, TOTAL_INVALIDITE,
-  AUTONOMIE, ATIH, CATEGORIES_ATIH, FAMILLES_AMC, POSTES_AMC,
+  AUTONOMIE, ATIH, ATIH_2023, CATEGORIES_ATIH, FAMILLES_AMC, POSTES_AMC,
   SPECIALITES_2025, SPECIALISTES_TOTAL, PAGES_F12, GENERALISTES, POIDS_CHR, RECETTES_EPS, groupesFins, FICHES, APHP_CF,
   SPECIALITES_EDITIONS, valeurEdition, totalComparable, AMELI, honorairesAmeli, CLINIQUES_SPECIALISTES_2025, SPECIALISTES_2025_TOTAL, PREVENTION_2026,
   CLINIQUES_DREES, caCliniques, GROUPES_CLINIQUES, fichierGroupe, TITRES_GROUPES,
@@ -209,7 +209,7 @@ const EXTRAITS = {
   ccss_2023_09: 'sources/ccss/ccss-2023-09-extraits.txt', ccss_2024_10: 'sources/ccss/ccss-2024-10-extraits.txt',
   ccss_2025_10: 'sources/ccss/ccss-2025-10-extraits.txt', ccss_2026_10: 'sources/ccss/ccss-2026-10-extraits.txt',
   ccomptes_neb_2025_sante: 'sources/ccomptes/neb-2025-sante-extrait.txt',
-  atih_cf_2020: 'sources/atih/atih-cf-2020-extrait.txt', atih_cf_2021: 'sources/atih/atih-cf-2021-extrait.txt', atih_cf_2022: 'sources/atih/atih-cf-2022-extrait.txt',
+  atih_cf_2020: 'sources/atih/atih-cf-2020-extrait.txt', atih_cf_2021: 'sources/atih/atih-cf-2021-extrait.txt', atih_cf_2022: 'sources/atih/atih-cf-2022-extrait.txt', atih_cf_2023: 'sources/atih/atih-cf-2023-extrait.txt',
   ...Object.fromEntries(Object.entries(FICHES).map(([id, f]) => [id, f.fichier])),
   [APHP_CF.source]: APHP_CF.fichier,
   [AMELI.source]: AMELI.fichier,
@@ -276,6 +276,11 @@ test('transcription : les produits assurance maladie de l’ATIH figurent dans l
     const s = CATEGORIES_ATIH.reduce((x, c) => x + t.am[c.id], 0);
     assert.ok(Math.abs(s - t.total) / t.total < 1e-4, `${a} : somme ${s} / total ${t.total}`);
   }
+  // 2023 : nouveau format, seul le total du titre 1 est publié (texte courant, et périmètre)
+  const p23 = pagesDe(ATIH_2023.source);
+  assert.ok(p23[ATIH_2023.page].replace(/\s+/g, " ").includes(`(Titre 1) représentent ${ATIH_2023.texte}`), '2023 : total du titre 1');
+  assert.ok(p23[ATIH_2023.pagePerimetre].replace(/\s+/g, " ").includes(ATIH_2023.perimetre.split(',')[0]), '2023 : périmètre');
+  assert.ok(p23[1].replace(/\s+/g, " ").includes('15 janvier 2026'), '2023 : date de publication');
 });
 
 const normaliser = l => l.replace(/\s+/g, ' ').trim();

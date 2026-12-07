@@ -2,6 +2,18 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.14.0 — 7 décembre 2026
+
+ESPIC isolés dans la vue par défaut, à la demande de l'auteur (options A et B de sa question sur les ESPIC et les CLCC).
+
+- **Famille « ESPIC, privé non lucratif (dont CLCC) »** (`agg_espic`) : les ESPIC quittent la famille des hôpitaux publics, renommée « Hôpitaux publics » (CHU et CHR, centres hospitaliers). En 2024 : 80,0 Md€ pour les hôpitaux publics, 13,5 Md€ pour les ESPIC (dont CLCC 22,5 %), 27,2 Md€ pour les cliniques. Le poste « soins hospitaliers publics » de la DREES (p11000) couvre les deux familles et ne publie que leur somme : chacune est désormais estimée (hachurée), leur somme reste le poste publié. Le niveau 2 (CLCC et autres ESPIC) s'ouvre par « Détailler » sur la famille.
+- **ONDAM inchangé** : le poste « Établissements publics et ESPIC » (renommé, ESPIC déjà compris) réunit les deux familles (`regroupements`) ; montants et statuts identiques à la version 0.13.0.
+- **Fiche « Hôpitaux publics »** : la décomposition par organisme ne compte plus les CLCC ni les autres ESPIC ; son montant est la somme estimée des CHU-CHR et des centres hospitaliers. L'écart de champ des produits ATIH est comparé au poste p11000 entier, et la fiche le dit (« pour le poste « Soins hospitaliers publics » de la CSBM (hôpitaux publics et ESPIC) ») au lieu de « pour le nœud ».
+- **Parts annuelles de l'ATIH (option A) : lacune**. La note de l'ATIH sur l'exercice 2023 (publiée le 15 janvier 2026) a changé de format : elle ne publie plus le tableau « Champ complet » par catégorie d'établissement ni le partage entre public et privé non lucratif. La note sur 2024 n'est pas en ligne. Les parts de 2022 restent appliquées à toutes les années. Seul le total 2023 des produits versés par l'assurance maladie (86,0 Md€, 1 209 établissements) est repris : il prolonge jusqu'en 2023 l'écart de champ avec le financement par la Sécurité sociale du poste p11000 (86,0 Md€ également, écart de −0,01 Md€).
+- **Réutilisation** : mentions légales de l'ATIH recopiées dans `sources/atih/LISEZMOI.md` (téléchargement gratuit sous réserve de mentionner l'origine, de ne pas modifier, de ne pas faire d'usage commercial) ; extraits conservés sans modification ; articulation avec le CRPA à faire valider par un juriste.
+- **Textes** : visite guidée (hôpitaux publics et ESPIC cités séparément), guide (exemples de familles et fil d'Ariane), panneau « Limites », documentation de l'architecture.
+- **Tests** : familles du niveau 0, statut estimé des deux familles et somme égale au poste, fiche des hôpitaux publics sans ESPIC, famille ESPIC renvoyant à son offreur, transcription du total ATIH 2023.
+
 ## 0.13.0 — 7 décembre 2026
 
 CHU et CHR : deux CHU de plus, et les lacunes des grands CHU documentées, à la suite de la demande de l'auteur de collecter les plus gros CHU manquants.

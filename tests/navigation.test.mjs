@@ -95,7 +95,7 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       const colonne1 = () => page.locator('[data-noeud][data-col="1"]').evaluateAll(ns => ns.map(n => n.dataset.noeud).sort());
       await page.goto(env.adresse + '?entite=ch&isoler=1');
       await page.waitForSelector('[data-noeud="ch"]');
-      assert.match(await bandeau.textContent(), /Vue isolée : Hôpitaux du secteur public.*« Centres hospitaliers »/s);
+      assert.match(await bandeau.textContent(), /Vue isolée : Hôpitaux publics.*« Centres hospitaliers »/s);
       assert.equal(await page.locator('.hf-bandeau').count(), 1, 'vue isolée : un seul bandeau');
       const detailler = bandeau.getByRole('button', { name: 'Détailler' });
       assert.equal(await detailler.getAttribute('aria-pressed'), 'false');
@@ -116,16 +116,16 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       await page.getByRole('button', { name: 'Voir dans le diagramme' }).click();
       await fenetre.waitFor({ state: 'detached' });
       assert.deepEqual(await colonne1(), ['ch_70_150']);
-      assert.deepEqual(await bandeau.locator('.hf-ariane li').allTextContents(), ['Hôpitaux du secteur public (dont ESPIC)', 'Centres hospitaliers', '« Centres hospitaliers de 70 à 150 M€ de produits »']);
+      assert.deepEqual(await bandeau.locator('.hf-ariane li').allTextContents(), ['Hôpitaux publics', 'Centres hospitaliers', '« Centres hospitaliers de 70 à 150 M€ de produits »']);
       // remonter d'un niveau : l'offreur, détaillé ; puis la famille, détaillée par type
       await bandeau.getByRole('button', { name: 'Centres hospitaliers', exact: true }).click();
       await page.waitForSelector('[data-noeud="ch_moins_20"]');
       assert.equal(parametres().get('entite'), 'ch');
       assert.equal(parametres().get('detailler'), '1');
-      await bandeau.getByRole('button', { name: /^Hôpitaux du secteur public/ }).click();
+      await bandeau.getByRole('button', { name: /^Hôpitaux publics/ }).click();
       await page.waitForSelector('[data-noeud="chu_chr"]');
       assert.equal(parametres().get('entite'), 'agg_es_pub');
-      assert.deepEqual(await colonne1(), ['ch', 'chu_chr', 'espic']);
+      assert.deepEqual(await colonne1(), ['ch', 'chu_chr']);
       // regrouper : la famille en un nœud
       await detailler.click();
       await page.waitForSelector('[data-noeud="agg_es_pub"]');

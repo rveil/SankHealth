@@ -1,5 +1,5 @@
 {
   "description": "Informations sur le site : numéro de version (incrémenté à chaque fusion dans main) et date de mise à jour (AAAA-MM-JJ).",
-  "version": "0.13.0",
+  "version": "0.14.0",
   "mise_a_jour": "2026-12-07"
 }

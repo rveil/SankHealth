@@ -65,7 +65,7 @@ const couleurNoeud = (modele, id) => {
 function Ecart({ e, groupe }) {
   const titre = LIBELLES_ECART[e.nom] || (groupe.ensemble ? groupe.ensemble.libelle : 'Total de la source');
   return html`<div class="ecart hf-ecart-champ" data-ecart=${e.nom}>
-    <strong>Écart de champ.</strong> ${titre} : ${md(e.total_source)} contre ${md(e.montant_noeud)} pour le nœud, soit ${fmtEcart(e.ecart)}
+    <strong>Écart de champ.</strong> ${titre} : ${md(e.total_source)} contre ${md(e.montant_noeud)} pour ${(groupe.ensemble && groupe.ensemble.comparaison) || 'le nœud'}, soit ${fmtEcart(e.ecart)}
     ${pastille(e.statut)}. Cet écart n’est réparti entre aucun organisme.
     ${e.methode ? html`<details><summary>Méthode</summary><p class="hf-perspective-note">${e.methode}</p></details>` : null}
   </div>`;

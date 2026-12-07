@@ -192,7 +192,7 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
       assert.ok((await attributs(liens, 'stroke')).filter(c => c === couleurNoeud).length > 3, 'flux du nœud survolé à sa couleur');
       const bulle = page.locator('.hf-infobulle');
       await bulle.waitFor();
-      assert.match(await bulle.textContent(), /Hôpitaux du secteur public.*Md€.*% de la CSBM/s);
+      assert.match(await bulle.textContent(), /Hôpitaux publics.*Md€.*% de la CSBM/s);
       assert.ok(await montantsFlux.count() > 0);
       await page.mouse.move(5, 5);
       await bulle.waitFor({ state: 'detached' });
@@ -202,7 +202,7 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
       await noeud('agg_es_pub').click();
       await fenetre.waitFor();
       const texte = await fenetre.textContent();
-      assert.match(texte, /Hôpitaux du secteur public/);
+      assert.match(texte, /Hôpitaux publics/);
       assert.match(texte, new RegExp('Montant · CSBM ' + DEF));
       assert.match(texte, /Part de la CSBM/);
       assert.match(texte, /Estimation|Officiel|Calculé/);

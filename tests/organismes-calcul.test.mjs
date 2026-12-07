@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { lireJson } from './aides.mjs';
-import { decomposerNoeud, montantNoeud, noeudsAvecOrganismes, ficheOrganisme, partAnnee, mesuresAnnee } from '../src/organismes.js';
+import { decomposerNoeud, decomposerEntite, montantNoeud, noeudsAvecOrganismes, ficheOrganisme, partAnnee, mesuresAnnee } from '../src/organismes.js';
 
 const donnees = { organismes: lireJson('data/organismes.json'), consommation: lireJson('data/consommation.json'), agregats: lireJson('data/agregats.json') };
 const ANNEES = [2021, 2022, 2023, 2024, 2025];
@@ -135,9 +135,16 @@ test('hôpitaux publics : la décomposition par catégorie retrouve le nœud à 
   assert.ok(e && proche(e.ecart, e.total_source - e.montant_noeud, 2e-6));
 });
 
-test('regroupement hospitalier public : le montant du nœud est officiel (poste publié), ses lignes estimées', () => {
+test('regroupement hospitalier public : CHU-CHR et CH sans les ESPIC, montant et lignes estimés', () => {
   const g = decomposerNoeud(donnees, 'agg_es_pub', 2025).groupes[0];
-  assert.equal(g.montantNoeud.statut, 'officiel');
+  // les ESPIC forment leur propre famille : le nœud est une part estimée du poste p11000
+  assert.equal(g.montantNoeud.statut, 'estime');
+  assert.deepEqual(g.montantNoeud.cles, ['chu_chr', 'ch']);
+  assert.ok(proche(g.montantNoeud.valeur, ['chu_chr', 'ch'].reduce((t, id) => t + montantNoeud(donnees, id, 2025).valeur, 0), 1e-6));
+  assert.ok(!g.lignes.some(l => ['espic_hors_clcc', 'clcc'].includes(l.id)), 'pas de catégorie ESPIC dans les hôpitaux publics');
+  assert.equal(g.ensemble.comparaison.includes('ESPIC'), true, 'l’écart de champ ATIH porte sur tout le poste');
+  // la famille ESPIC renvoie à son offreur
+  assert.deepEqual(decomposerEntite(donnees, 'agg_espic', 2025).groupes[0].lignes.filter(l => l.inclusDansSomme).map(l => l.id).sort(), ['clcc', 'espic_hors_clcc']);
   for (const l of g.lignes.filter(x => x.part)) assert.equal(l.montantRapporte.statut, 'estime', l.id);
   // un offreur seul reste estimé : son montant dépend du partage
   assert.equal(decomposerNoeud(donnees, 'ch', 2025).groupes[0].montantNoeud.statut, 'estime');

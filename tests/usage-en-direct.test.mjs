@@ -69,12 +69,12 @@ test('téléphone et tablette', { skip: SAUT, timeout: 240000 }, async t => {
         await page.touchscreen.tap(r.x + r.width / 2, r.y + Math.min(r.height / 2, 20));
         const bulle = page.locator('.hf-infobulle');
         await bulle.waitFor();
-        assert.match(await bulle.textContent(), /Hôpitaux du secteur public.*touchez à nouveau/s);
+        assert.match(await bulle.textContent(), /Hôpitaux publics.*touchez à nouveau/s);
         assert.equal(await page.getByRole('dialog').count(), 0, 'pas de fiche au premier toucher');
         await page.touchscreen.tap(r.x + r.width / 2, r.y + Math.min(r.height / 2, 20));
         const fiche = page.getByRole('dialog');
         await fiche.waitFor();
-        assert.match(await fiche.textContent(), /Hôpitaux du secteur public/);
+        assert.match(await fiche.textContent(), /Hôpitaux publics/);
         if (telephone) {
           const f = await fiche.boundingBox();
           assert.ok(Math.abs(f.width - largeur) < 1 && f.x <= 0.5, `fiche plein écran (${f.x}, ${f.width})`);
@@ -246,7 +246,7 @@ test('clavier, tableau des flux, exports, présentation, légende', { skip: SAUT
       assert.match(texte, /^<\?xml/);
       assert.match(texte, /<svg[^>]+xmlns="http:\/\/www\.w3\.org\/2000\/svg"/);
       assert.match(texte, /@font-face/);
-      assert.match(texte, /Hôpitaux du secteur public/);
+      assert.match(texte, /Hôpitaux publics/);
       assert.match(texte, /DREES, comptes de la santé, édition \d{4}/);
       if (PROV) assert.match(texte, /données provisoires/, 'caractère provisoire dans l’image exportée');
       assert.match(texte, /translate\(0,0\) scale\(1\)/);

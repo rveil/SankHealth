@@ -6641,6 +6641,7 @@
       "noeuds": ["chu_chr", "ch", "espic"],
       "membres": ["chu", "ch_moins_20", "ch_20_70", "ch_70_150", "ch_plus_150", "espic_hors_clcc", "clcc"],
       "champ": "Produits versés par l’assurance maladie (titre 1) des établissements publics et privés à but non lucratif répondants, ATIH ; à comparer au financement par la Sécurité sociale du poste « Soins hospitaliers publics » (p11000) de la CSBM.",
+      "comparaison": "le poste « Soins hospitaliers publics » de la CSBM (hôpitaux publics et ESPIC), financé par la Sécurité sociale",
       "total_source": [
         {
           "valeurs": {"produits_assurance_maladie": 69.194, "dont_publics": 60.7348, "dont_ebnl": 8.4592},
@@ -6668,6 +6669,16 @@
           "source": "atih_cf_2022",
           "reference": "ATIH, note d’analyse des comptes financiers 2022, comptes financiers 2022, tableau « Champ complet » de l’annexe 1 (méthodologie), lignes « Publics », « EBNL » et « TOTAL », colonne « Produits Assurance Maladie », p. 27 du PDF.",
           "date_controle": "2026-12-06"
+        },
+        {
+          "valeurs": {"produits_assurance_maladie": 86},
+          "unite": "Md€",
+          "annee": 2023,
+          "statut": "officiel",
+          "source": "atih_cf_2023",
+          "reference": "ATIH, « Situation financière des établissements de santé en 2023 » (15 janvier 2026), partie 7, p. 9 du PDF : produits versés par l’assurance maladie (titre 1) « 86,0 milliards d'euros » ; périmètre : 1 209 établissements, environ 97 % de la masse financière du secteur public et 96 % de celle du secteur privé à but non lucratif (encadré « Sources et méthodologie », p. 17 du PDF).",
+          "date_controle": "2026-12-07",
+          "note": "La note sur l’exercice 2023 ne publie plus le tableau « Champ complet » par catégorie : ni la répartition entre établissements publics et privés à but non lucratif, ni celle entre CHU, centres hospitaliers, CLCC et autres ESPIC. Son périmètre (1 209 établissements) diffère de celui de 2022 (1 221) ; la hausse de 6,1 % qu’elle publie porte sur un champ constant de 1 029 établissements."
         }
       ],
       "ecart_champ": [
@@ -6689,6 +6700,16 @@
           "source": "atih_cf_2022",
           "reference": "ATIH, note d’analyse des comptes financiers 2022, p. 27 du PDF. Nœud : data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p11000 « Soins hospitaliers publics », financeurs f110 ; années 2022. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
           "date_controle": "2026-12-06",
+          "methode": "Produits assurance maladie des établissements publics et privés à but non lucratif répondants (ATIH) moins financement par la Sécurité sociale du poste « Soins hospitaliers publics » (DREES, f110). L’ATIH compte les produits du titre 1, y compris dotations (MIGAC, aide à la contractualisation) et forfaits, sur les établissements répondants ; la DREES compte la consommation de soins de la CSBM du secteur public, ESPIC compris pour la majorité. L’écart n’est pas rapproché ligne à ligne."
+        },
+        {
+          "valeurs": {"total_source": 86, "montant_noeud": 86.008968, "ecart": -0.008968},
+          "unite": "Md€",
+          "annee": 2023,
+          "statut": "calcule",
+          "source": "atih_cf_2023",
+          "reference": "ATIH, note « Situation financière des établissements de santé en 2023 », p. 9 du PDF. Nœud : data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p11000 « Soins hospitaliers publics », financeurs f110 ; années 2023. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
+          "date_controle": "2026-12-07",
           "methode": "Produits assurance maladie des établissements publics et privés à but non lucratif répondants (ATIH) moins financement par la Sécurité sociale du poste « Soins hospitaliers publics » (DREES, f110). L’ATIH compte les produits du titre 1, y compris dotations (MIGAC, aide à la contractualisation) et forfaits, sur les établissements répondants ; la DREES compte la consommation de soins de la CSBM du secteur public, ESPIC compris pour la majorité. L’écart n’est pas rapproché ligne à ligne."
         }
       ],
@@ -7275,8 +7296,8 @@
     },
     {
       "id": "etablissements_2023_2025",
-      "libelle": "Établissements : produits par catégorie en 2023, 2024 et 2025",
-      "motif": "notes d’analyse des comptes financiers de l’ATIH postérieures à 2022 non retrouvées sur le site de l’ATIH."
+      "libelle": "Établissements : produits par catégorie en 2023, 2024 et 2025 (partage des hôpitaux publics et des ESPIC, CLCC compris)",
+      "motif": "non publié : la note de l’ATIH sur l’exercice 2023 (15 janvier 2026) ne détaille plus les produits d’assurance maladie par catégorie d’établissement ni par secteur (seul leur total, 86,0 Md€, est repris) ; la note sur 2024 n’était pas en ligne le 7 décembre 2026. Les parts de 2022 sont appliquées à toutes les années."
     },
     {
       "id": "etablissements_disciplines",

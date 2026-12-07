@@ -419,6 +419,11 @@ export function creerModele(donnees) {
     AGG_ACTEURS.forEach(a => { raw[a.id] = amoAgg[a.id] || 0; pRaw[a.id] = pAgg[a.id]; });
     SO.forEach(so => so.postes.forEach(id => {
       const p = ONDAM_POSTES[id];
+      if (p && p.assiette === 'regroupement' && p.regroupements) {
+        // poste ONDAM qui réunit plusieurs familles du diagramme (établissements publics et ESPIC)
+        raw[id] = p.regroupements.reduce((s, r) => s + (amoAgg[r] || 0), 0);
+        pRaw[id] = combiner(...p.regroupements.map(r => pAgg[r]));
+      }
       if (!p || p.assiette === 'regroupement') return;
       if (p.assiette === 'poste_hors_csbm') { raw[id] = PAR_ID[id].montantAn(year) || 0; pRaw[id] = PAR_ID[id].provAn(year); }
       else if (p.assiette === 'sous_objectif') { raw[id] = montantSO(so, year); pRaw[id] = null; }
