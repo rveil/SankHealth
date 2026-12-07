@@ -3,209 +3,209 @@ WEBVTT
 NOTE
 Sous-titres de la vidéo de présentation, produits par outils/video-demo.mjs à partir de la démo : ne pas modifier à la main.
 
-00:00:02.768 --> 00:00:05.095
+00:00:02.801 --> 00:00:05.127
 Vue d’ensemble (étape 1 sur 12)
 
-00:00:05.145 --> 00:00:09.839
+00:00:05.177 --> 00:00:09.871
 La consommation de soins et de biens médicaux (CSBM) atteint 256 Md€ en 2025 (données provisoires),
 
-00:00:09.889 --> 00:00:11.468
+00:00:09.921 --> 00:00:11.500
 soit environ 3 720 € par habitant.
 
-00:00:11.518 --> 00:00:16.212
+00:00:11.550 --> 00:00:16.243
 Le diagramme se lit de gauche à droite : qui paie, qui est payé, puis ce que deviennent ces sommes.
 
-00:00:16.262 --> 00:00:18.895
+00:00:16.293 --> 00:00:18.926
 L’épaisseur d’un flux est proportionnelle à son montant.
 
-00:00:18.945 --> 00:00:22.082
+00:00:18.976 --> 00:00:22.112
 À essayer : Les puces « Année » changent l’année affichée : les montants de cette démo suivent.
 
-00:00:23.752 --> 00:00:25.654
+00:00:23.767 --> 00:00:25.672
 Qui paie (étape 2 sur 12)
 
-00:00:25.704 --> 00:00:29.898
+00:00:25.722 --> 00:00:29.924
 La Sécurité sociale, l’État et les collectivités financent 203 Md€ de la CSBM (79,3 %),
 
-00:00:29.948 --> 00:00:35.753
+00:00:29.974 --> 00:00:35.789
 les organismes complémentaires 33 Md€ (13,0 %) et les ménages 20 Md€ (7,7 %) : ce dernier montant est le reste à charge.
 
-00:00:35.803 --> 00:00:38.242
+00:00:35.839 --> 00:00:38.281
 Les flux prennent ici la couleur de leur financeur.
 
-00:00:38.292 --> 00:00:42.101
+00:00:38.331 --> 00:00:42.147
 À essayer : Dans « Affichage », rubrique « Couleurs » : la puce « Amont » colore chaque flux selon son financeur.
 
-00:00:43.767 --> 00:00:45.932
+00:00:43.776 --> 00:00:45.940
 Qui est payé (étape 3 sur 12)
 
-00:00:45.982 --> 00:00:48.892
+00:00:45.990 --> 00:00:48.898
 Les hôpitaux publics reçoivent 82 Md€, soit 32,1 % de la CSBM,
 
-00:00:48.942 --> 00:00:54.334
+00:00:48.948 --> 00:00:54.338
 et les établissements privés non lucratifs (ESPIC) 14 Md€ ; les médecins de ville 30 Md€ et les pharmacies 35 Md€.
 
-00:00:54.384 --> 00:00:56.530
+00:00:54.388 --> 00:00:56.533
 Un nœud choisi est mis en avant avec ses flux.
 
-00:00:56.580 --> 00:00:58.903
+00:00:56.583 --> 00:00:58.904
 À essayer : Un clic sur un nœud du diagramme, ici « Hôpitaux publics »,
 
-00:00:58.953 --> 00:01:00.540
+00:00:58.954 --> 00:01:00.541
 ouvre sa fiche ; le survol met ses flux en avant.
 
-00:01:02.175 --> 00:01:04.514
+00:01:02.209 --> 00:01:04.548
 Où va l’argent (étape 4 sur 12)
 
-00:01:04.564 --> 00:01:08.320
+00:01:04.598 --> 00:01:08.352
 Reçus par les offreurs de soins, ces montants deviennent des salaires (64 Md€),
 
-00:01:08.370 --> 00:01:10.680
+00:01:08.402 --> 00:01:10.712
 des revenus des professionnels libéraux (34 Md€),
 
-00:01:10.730 --> 00:01:14.726
+00:01:10.762 --> 00:01:14.758
 des achats de biens (50 Md€), des charges externes et des prélèvements obligatoires.
 
-00:01:14.776 --> 00:01:18.869
+00:01:14.808 --> 00:01:18.900
 Cette colonne est estimée à partir des comptes des offreurs : ses nœuds sont hachurés.
 
-00:01:18.919 --> 00:01:22.679
+00:01:18.950 --> 00:01:22.709
 À essayer : Dans « Affichage », rubrique « Couleurs » : la puce « Aval » colore chaque flux selon sa destination.
 
-00:01:24.329 --> 00:01:26.184
+00:01:24.353 --> 00:01:26.210
 Filtrer (étape 5 sur 12)
 
-00:01:26.234 --> 00:01:31.145
+00:01:26.260 --> 00:01:31.177
 Un filtre ne garde qu’une partie des flux : ici, ce que les ménages paient directement, soit 20 Md€.
 
-00:01:31.195 --> 00:01:35.312
+00:01:31.227 --> 00:01:35.349
 Les filtres par financeur, par destination et par profession sont dans « Filtres » ;
 
-00:01:35.362 --> 00:01:39.281
+00:01:35.399 --> 00:01:39.322
 le niveau de détail, les couleurs et la comparaison d’années dans « Affichage ».
 
-00:01:39.331 --> 00:01:42.158
+00:01:39.372 --> 00:01:42.203
 Chaque filtre actif se retire d’un clic sur son étiquette.
 
-00:01:42.208 --> 00:01:45.839
+00:01:42.253 --> 00:01:45.888
 À essayer : Dans « Filtres », rubrique « Financeur » : la puce « Ménages » ne garde que le reste à charge.
 
-00:01:47.504 --> 00:01:50.294
+00:01:47.547 --> 00:01:50.336
 Changer de périmètre (étape 6 sur 12)
 
-00:01:50.344 --> 00:01:51.637
+00:01:50.386 --> 00:01:51.679
 Trois périmètres coexistent.
 
-00:01:51.687 --> 00:01:54.036
+00:01:51.729 --> 00:01:54.077
 La CSBM (256 Md€) mesure la consommation de soins.
 
-00:01:54.086 --> 00:01:55.907
+00:01:54.127 --> 00:01:55.947
 L’ONDAM réalisé (265 Md€), affiché ici,
 
-00:01:55.957 --> 00:02:01.281
+00:01:55.997 --> 00:02:01.318
 suit les dépenses des régimes obligatoires d’assurance maladie et comprend les indemnités journalières (20 Md€).
 
-00:02:01.331 --> 00:02:04.159
+00:02:01.368 --> 00:02:04.196
 La dépense courante de santé au sens international (353 Md€,
 
-00:02:04.209 --> 00:02:07.518
+00:02:04.246 --> 00:02:07.553
 soit 11,8 % du PIB) ajoute les soins de longue durée et la prévention.
 
-00:02:07.568 --> 00:02:10.943
+00:02:07.603 --> 00:02:10.977
 À essayer : Les trois cases « CSBM », « ONDAM » et « DCSi » choisissent le périmètre ; ici, « ONDAM ».
 
-00:02:12.600 --> 00:02:15.096
+00:02:12.659 --> 00:02:15.152
 Explorer (étape 7 sur 12)
 
-00:02:15.146 --> 00:02:21.208
+00:02:15.202 --> 00:02:21.256
 « Explorer » recherche un financeur, une profession, un poste, une destination ou un organisme :
 
-00:02:21.258 --> 00:02:25.982
+00:02:21.306 --> 00:02:26.024
 « kiné » mène aux masseurs-kinésithérapeutes (6,7 Md€ de dépense de soins).
 
-00:02:26.032 --> 00:02:30.884
+00:02:26.074 --> 00:02:30.919
 Sans recherche, la rubrique « Questions » propose des lectures toutes prêtes,
 
-00:02:30.934 --> 00:02:34.131
+00:02:30.969 --> 00:02:34.162
 par exemple le reste à charge des ménages (20 Md€).
 
-00:02:34.181 --> 00:02:37.072
+00:02:34.212 --> 00:02:37.099
 À essayer : Saisir un terme dans le champ de recherche (touche /),
 
-00:02:37.122 --> 00:02:39.612
+00:02:37.149 --> 00:02:39.636
 puis choisir une question dans la rubrique « Questions ».
 
-00:02:41.310 --> 00:02:43.875
+00:02:41.368 --> 00:02:43.935
 La fiche d’un nœud (étape 8 sur 12)
 
-00:02:43.925 --> 00:02:48.264
+00:02:43.985 --> 00:02:48.327
 La fiche d’un nœud donne son montant (82 Md€ pour les hôpitaux publics), sa part du périmètre,
 
-00:02:48.314 --> 00:02:52.606
+00:02:48.377 --> 00:02:52.672
 ses financeurs et ses flux sortants, son statut (officiel, calculé ou estimé) et ses sources.
 
-00:02:52.656 --> 00:02:55.314
+00:02:52.722 --> 00:02:55.382
 Un clic sur un nœud du diagramme l’ouvre ; Échap la ferme.
 
-00:02:55.364 --> 00:02:59.073
+00:02:55.432 --> 00:02:59.143
 À essayer : Au bas du texte de la fiche : « Voir dans le diagramme », « N’afficher que ses flux » et « Détailler ».
 
-00:03:00.750 --> 00:03:02.995
+00:03:00.770 --> 00:03:03.015
 La vue isolée (étape 9 sur 12)
 
-00:03:03.045 --> 00:03:08.493
+00:03:03.065 --> 00:03:08.514
 La vue isolée ne garde que le nœud choisi, avec ses financeurs et ses destinations : les hôpitaux publics (82 Md€).
 
-00:03:08.543 --> 00:03:11.744
+00:03:08.564 --> 00:03:11.765
 Le bandeau rappelle le montant, sa part du périmètre et son statut ;
 
-00:03:11.794 --> 00:03:15.234
+00:03:11.815 --> 00:03:15.256
 les autres réglages (année, filtres, couleurs) continuent de s’appliquer.
 
-00:03:15.284 --> 00:03:19.216
+00:03:15.306 --> 00:03:19.239
 À essayer : Dans le bandeau au-dessus du diagramme : « N’afficher que ses flux » ; un second clic quitte la vue isolée.
 
-00:03:20.873 --> 00:03:23.728
+00:03:20.885 --> 00:03:23.739
 Détailler et remonter (étape 10 sur 12)
 
-00:03:23.778 --> 00:03:27.731
+00:03:23.789 --> 00:03:27.740
 « Détailler » descend d’un niveau dans l’offre de soins : ici les CHU et CHR (35 Md€),
 
-00:03:27.781 --> 00:03:32.805
+00:03:27.790 --> 00:03:32.812
 avec l’AP-HP (8,2 Md€) et les autres CHU isolés d’après leurs propres publications ; ces parts sont estimées.
 
-00:03:32.855 --> 00:03:36.901
+00:03:32.862 --> 00:03:36.907
 Le fil d’Ariane du bandeau (Hôpitaux publics, CHU et CHR) remonte à un niveau supérieur.
 
-00:03:36.951 --> 00:03:40.616
+00:03:36.957 --> 00:03:40.620
 À essayer : Dans le bandeau : « Détailler » ouvre le niveau suivant ; un lien du fil d’Ariane remonte d’un niveau.
 
-00:03:42.244 --> 00:03:44.939
+00:03:42.274 --> 00:03:44.970
 Comparer deux années (étape 11 sur 12)
 
-00:03:44.989 --> 00:03:50.311
+00:03:45.020 --> 00:03:50.345
 Entre 2021 et 2025, la CSBM passe de 221 Md€ à 256 Md€, soit +16,0 % en euros courants, sans correction de l’inflation.
 
-00:03:50.361 --> 00:03:55.096
+00:03:50.395 --> 00:03:55.132
 L’écart de chaque poste est affiché entre parenthèses ; le tableau des flux et l’export CSV le reprennent.
 
-00:03:55.146 --> 00:03:57.814
+00:03:55.182 --> 00:03:57.851
 À essayer : Dans « Affichage » : la liste « Comparer à » choisit l’année de référence.
 
-00:03:59.421 --> 00:04:01.244
+00:03:59.501 --> 00:04:01.325
 À vous (étape 12 sur 12)
 
-00:04:01.294 --> 00:04:03.439
+00:04:01.375 --> 00:04:03.521
 Retour à la vue d’ensemble : 256 Md€ en 2025.
 
-00:04:03.489 --> 00:04:05.683
+00:04:03.571 --> 00:04:05.766
 Chaque vue a son lien, que « Partager » copie.
 
-00:04:05.733 --> 00:04:10.512
+00:04:05.816 --> 00:04:10.597
 Les montants estimés sont signalés ; « Limites », en bas de page, dit ce que l’outil ne mesure pas.
 
-00:04:10.562 --> 00:04:13.107
+00:04:10.647 --> 00:04:13.193
 À essayer : Le bouton « Partager », dans la barre d’outils : copier le lien,
 
-00:04:13.157 --> 00:04:15.838
+00:04:13.243 --> 00:04:15.926
 exporter l’image (SVG ou PNG) ou les données (CSV), lancer le mode présentation.
