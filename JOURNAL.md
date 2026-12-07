@@ -11,6 +11,7 @@ Niveau fin de l'offre de soins : CHU isolés et quatrième groupe de cliniques, 
 - **Code** : un groupe de niveau 2 peut nommer son reste (`libelle_autres`, `court_autres`) ; type d'organisme `etablissement` pour les CHU isolés, rattachés aux autres CHR par `detail_de` (hors de la somme du nœud) ; synonymes de recherche des cinq CHU.
 - **Sources** : quinze documents des CHU (comptes et rapports financiers, plaquettes des HCL ; extraits, images, adresses et empreintes dans `sources/chu/LISEZMOI.md`) et deux d'Almaviva Santé (`sources/groupes-cliniques/LISEZMOI.md`) ; documents publics sans licence, repris avec citation de la source ; recettes des hôpitaux publics ajoutées aux extraits des fiches de la DREES ; registre `data/sources.json` complété.
 - **Tests** : transcription de chaque montant des CHU sur la ligne du total des produits, dans la colonne de l'exercice ; montants de la plaquette des HCL ; empreintes des images ; parts recalculées et inférieures au poids des autres CHR.
+- **Arbitrages de l'auteur** (après publication) : recettes de la plaquette des HCL retenues en l'absence de compte financier publié ; valeurs lues sur l'image des pages numérisées (Lille 2022, Dijon 2024) acceptées ; Almaviva Santé conservé avec son périmètre de groupe, Canada compris, sa part restant un majorant.
 
 ## 0.11.0 — 7 décembre 2026
 
