@@ -746,6 +746,69 @@
       "url": "https://www.chu-dijon.fr/sites/default/files/2026-06/chu-dijon-bourgogne---rapport-financier-2024.pdf",
       "date_consultation": "2026-12-07",
       "note": "PDF de 46 pages téléchargé le 7 décembre 2026 (empreinte SHA-256 9936dc73d1352d69c9b7c4e097b8cb469b44a4a3df5c3e14d6485c2197122fd5) ; page 15, dont le tableau est une image, conservée en image dans sources/chu/, et page 14 (intitulé de la section « compte de résultat toutes activités confondues »), conservée en extrait (voir LISEZMOI). Reprise : ligne « 5. Total des Produits (I+III+V) » du compte de résultat toutes activités confondues, année 2024, en euros. Document public, repris avec citation de la source ; aucune licence ni condition de réutilisation n’y est mentionnée."
+    },
+    "bordeaux_cf_2022": {
+      "libelle": "CHU de Bordeaux — Compte financier 2022",
+      "organisme": "Centre hospitalier universitaire de Bordeaux",
+      "titre": "Compte financier 2022 (Ière partie : comptes annuels 2022)",
+      "edition": "exercice 2022",
+      "url": "https://www.chu-bordeaux.fr/CHU-de-Bordeaux/Publications-l%C3%A9gales/Comptes-financiers-et-information-financi%C3%A8re/Compte-financier-2022-CHUB-VDEF.pdf/",
+      "date_consultation": "2026-12-07",
+      "note": "PDF de 370 pages téléchargé le 7 décembre 2026 (empreinte SHA-256 0113ec6fff66f43103fc8834c6ce1d97fca0d91b78646cbd57872eaa38f3d2e9) ; état CR « Compte de résultat de l’établissement (toutes activités confondues) », page 11, conservée dans sources/chu/ (voir LISEZMOI). Reprise : ligne « 5- TOTAL DES PRODUITS ( I+III+V ) », exercices 2022 et 2021, en euros. Conditions de réutilisation : la page qui liste les comptes indique que le compte financier « est mis à disposition du public conformément aux obligations applicables aux établissements publics de santé » ; les mentions légales du site réservent « tous les droits de reproduction […], y compris pour les documents téléchargeables ». Seuls des montants du compte de résultat, information publique d’un établissement public, sont repris, avec la citation de la source (choix de l’auteur) ; l’articulation de cette clause avec le régime de réutilisation des informations publiques (code des relations entre le public et l’administration, art. L321-1 et suivants) reste à faire valider par un juriste."
+    },
+    "bordeaux_cf_2023": {
+      "libelle": "CHU de Bordeaux — Compte financier 2023",
+      "organisme": "Centre hospitalier universitaire de Bordeaux",
+      "titre": "Compte financier 2023 (Ière partie : comptes annuels 2023)",
+      "edition": "exercice 2023",
+      "url": "https://www.chu-bordeaux.fr/CHU-de-Bordeaux/Publications-l%C3%A9gales/Comptes-financiers-et-information-financi%C3%A8re/Compte-financier-2023-CHU-de-Bordeaux.pdf/",
+      "date_consultation": "2026-12-07",
+      "note": "PDF numérisé de 373 pages téléchargé le 7 décembre 2026 (empreinte SHA-256 8cb5847617c50b523172a14864f800178b833141f11269fb532d97ff861b621d) ; état CR « Compte de résultat de l’établissement (toutes activités confondues) », page 10, sans texte extractible : image recadrée conservée dans sources/chu/ (voir LISEZMOI). Reprise : ligne « 5- TOTAL DES PRODUITS ( I+III+V ) », exercice 2023, en euros, lue sur l’image ; même montant dans la colonne de comparaison du compte 2024. Conditions de réutilisation : la page qui liste les comptes indique que le compte financier « est mis à disposition du public conformément aux obligations applicables aux établissements publics de santé » ; les mentions légales du site réservent « tous les droits de reproduction […], y compris pour les documents téléchargeables ». Seuls des montants du compte de résultat, information publique d’un établissement public, sont repris, avec la citation de la source (choix de l’auteur) ; l’articulation de cette clause avec le régime de réutilisation des informations publiques (code des relations entre le public et l’administration, art. L321-1 et suivants) reste à faire valider par un juriste."
+    },
+    "bordeaux_cf_2025": {
+      "libelle": "CHU de Bordeaux — Compte financier 2025",
+      "organisme": "Centre hospitalier universitaire de Bordeaux",
+      "titre": "Compte financier 2025 (Ière partie : comptes annuels 2025)",
+      "edition": "exercice 2025",
+      "url": "https://www.chu-bordeaux.fr/CHU-de-Bordeaux/Publications-l%C3%A9gales/Comptes-financiers-et-information-financi%C3%A8re/COMPTE-FINANCIER-2025-CHU-DE-BORDEAUX-.pdf/",
+      "date_consultation": "2026-12-07",
+      "note": "PDF de 428 pages téléchargé le 7 décembre 2026 (empreinte SHA-256 80b2a305fd0d39f125a6d4869965bae99360027db6b2a67e927f015558183c7d) ; état CR « Compte de résultat de l’exercice (toutes activités confondues) », page 10, conservée dans sources/chu/ (voir LISEZMOI). Reprise : ligne « 5- TOTAL DES PRODUITS ( I+III+V ) », exercices 2025 et 2024, en euros. Conditions de réutilisation : la page qui liste les comptes indique que le compte financier « est mis à disposition du public conformément aux obligations applicables aux établissements publics de santé » ; les mentions légales du site réservent « tous les droits de reproduction […], y compris pour les documents téléchargeables ». Seuls des montants du compte de résultat, information publique d’un établissement public, sont repris, avec la citation de la source (choix de l’auteur) ; l’articulation de cette clause avec le régime de réutilisation des informations publiques (code des relations entre le public et l’administration, art. L321-1 et suivants) reste à faire valider par un juriste."
+    },
+    "montpellier_cc_2021": {
+      "libelle": "CHU de Montpellier — chiffres clés 2021",
+      "organisme": "Centre hospitalier universitaire de Montpellier",
+      "titre": "Chiffres clés 2021 (plaquette annuelle du CHU de Montpellier)",
+      "edition": "année 2021 ; fichier modifié le 19 juillet 2022 (métadonnées du PDF)",
+      "url": "https://www.chu-montpellier.fr/fileadmin/medias/Pages/A-propos-du-CHU/Politique-d-etablissement/Chiffres-cles-et-activite/chiffres-cles-2021.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "PDF de 16 pages téléchargé le 7 décembre 2026 (empreinte SHA-256 c63da065beaecad23cad0f86803c94a0d6007c02d47698ab9a4c3e96e888cb47), à l’adresse de même forme que les plaquettes liées depuis la page « Chiffres clés et activité » du site (celle-ci ne lie que les années jusqu’à 2019) ; page 11 conservée dans sources/chu/ (voir LISEZMOI). Rubrique « Finances », « Exploitation en M€ » : « 1 074 millions € de recettes » : produits versés par l’assurance maladie 879, autres produits de l’activité hospitalière 57, recettes subsidiaires 138 (M€). Présentation par titres du compte de résultat principal ; la plaquette ne dit pas si les budgets annexes sont compris. Le compte financier n’est plus publié sur le site après l’exercice 2019. Conditions de réutilisation : les mentions légales du site indiquent que ses contenus sont « la propriété exclusive du CHU de Montpellier » et que « toute reproduction est en principe conditionnée à l’accord du CHU », puis que « la réutilisation non commerciale est autorisée à la condition de respecter l’intégrité des informations […] et d’en préciser l’origine et la date de publication ». Seuls des montants sont repris, sans usage commercial, avec la citation de la source et la date du fichier (choix de l’auteur) ; la portée de ces clauses pour une plaquette chiffrée reste à faire valider par un juriste."
+    },
+    "montpellier_cc_2022": {
+      "libelle": "CHU de Montpellier — chiffres clés 2022",
+      "organisme": "Centre hospitalier universitaire de Montpellier",
+      "titre": "Chiffres clés 2022 (plaquette annuelle du CHU de Montpellier)",
+      "edition": "année 2022 ; fichier modifié le 13 juillet 2023 (métadonnées du PDF)",
+      "url": "https://www.chu-montpellier.fr/fileadmin/medias/Pages/A-propos-du-CHU/Politique-d-etablissement/Chiffres-cles-et-activite/chiffres-cles-2022.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "PDF de 16 pages téléchargé le 7 décembre 2026 (empreinte SHA-256 e2f38b2cf89bb962951a6410ded9dda93ed8550d272efbe5488dd9f61b20171b), à l’adresse de même forme que les plaquettes liées depuis la page « Chiffres clés et activité » du site (celle-ci ne lie que les années jusqu’à 2019) ; page 11 conservée dans sources/chu/ (voir LISEZMOI). Rubrique « Finances », « Exploitation en M€ » : « 1 133,1 millions € de recettes » : produits versés par l’assurance maladie 939,5, autres produits de l’activité hospitalière 59,2, recettes subsidiaires 134,4 (M€). Présentation par titres du compte de résultat principal ; la plaquette ne dit pas si les budgets annexes sont compris. Le compte financier n’est plus publié sur le site après l’exercice 2019. Conditions de réutilisation : les mentions légales du site indiquent que ses contenus sont « la propriété exclusive du CHU de Montpellier » et que « toute reproduction est en principe conditionnée à l’accord du CHU », puis que « la réutilisation non commerciale est autorisée à la condition de respecter l’intégrité des informations […] et d’en préciser l’origine et la date de publication ». Seuls des montants sont repris, sans usage commercial, avec la citation de la source et la date du fichier (choix de l’auteur) ; la portée de ces clauses pour une plaquette chiffrée reste à faire valider par un juriste."
+    },
+    "montpellier_cc_2023": {
+      "libelle": "CHU de Montpellier — chiffres clés 2023",
+      "organisme": "Centre hospitalier universitaire de Montpellier",
+      "titre": "Chiffres clés 2023 (plaquette annuelle du CHU de Montpellier)",
+      "edition": "année 2023 ; fichier modifié le 30 septembre 2024 (métadonnées du PDF)",
+      "url": "https://www.chu-montpellier.fr/fileadmin/medias/Pages/A-propos-du-CHU/Politique-d-etablissement/Chiffres-cles-et-activite/chiffres-cles-2023.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "PDF de 24 pages téléchargé le 7 décembre 2026 (empreinte SHA-256 d8a364cd26f223ff8c1c84f0df4956af3a19e7f98ba5b491b085d2d7115cb62d), à l’adresse de même forme que les plaquettes liées depuis la page « Chiffres clés et activité » du site (celle-ci ne lie que les années jusqu’à 2019) ; page 18 conservée dans sources/chu/ (voir LISEZMOI). Rubrique « Finances », « Exploitation en M€ » : « 1 218,5 M€ de recettes » : produits versés par l’assurance maladie 1 004,4, autres produits de l’activité hospitalière 62,6, recettes subsidiaires 151,5 (M€). Présentation par titres du compte de résultat principal ; la plaquette ne dit pas si les budgets annexes sont compris. Le compte financier n’est plus publié sur le site après l’exercice 2019. Conditions de réutilisation : les mentions légales du site indiquent que ses contenus sont « la propriété exclusive du CHU de Montpellier » et que « toute reproduction est en principe conditionnée à l’accord du CHU », puis que « la réutilisation non commerciale est autorisée à la condition de respecter l’intégrité des informations […] et d’en préciser l’origine et la date de publication ». Seuls des montants sont repris, sans usage commercial, avec la citation de la source et la date du fichier (choix de l’auteur) ; la portée de ces clauses pour une plaquette chiffrée reste à faire valider par un juriste."
+    },
+    "montpellier_cc_2024": {
+      "libelle": "CHU de Montpellier — chiffres clés 2024",
+      "organisme": "Centre hospitalier universitaire de Montpellier",
+      "titre": "Chiffres clés 2024 (plaquette annuelle du CHU de Montpellier)",
+      "edition": "année 2024 ; fichier modifié le 26 juin 2025 (métadonnées du PDF)",
+      "url": "https://www.chu-montpellier.fr/fileadmin/medias/Pages/A-propos-du-CHU/Politique-d-etablissement/Chiffres-cles-et-activite/chiffres-cles-2024.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "PDF de 24 pages téléchargé le 7 décembre 2026 (empreinte SHA-256 7acb4fa824651570626f784a34cc8838c5eebf474e0357601a7b8199501f6c90), à l’adresse de même forme que les plaquettes liées depuis la page « Chiffres clés et activité » du site (celle-ci ne lie que les années jusqu’à 2019) ; page 18 conservée dans sources/chu/ (voir LISEZMOI). Rubrique « Finances », « Exploitation en M€ » : « 1 267,5 M€ de recettes » : produits versés par l’assurance maladie 1 042,6, autres produits de l’activité hospitalière 72,1, recettes subsidiaires 152,8 (M€). Présentation par titres du compte de résultat principal ; la plaquette ne dit pas si les budgets annexes sont compris. Le compte financier n’est plus publié sur le site après l’exercice 2019. Conditions de réutilisation : les mentions légales du site indiquent que ses contenus sont « la propriété exclusive du CHU de Montpellier » et que « toute reproduction est en principe conditionnée à l’accord du CHU », puis que « la réutilisation non commerciale est autorisée à la condition de respecter l’intégrité des informations […] et d’en préciser l’origine et la date de publication ». Seuls des montants sont repris, sans usage commercial, avec la citation de la source et la date du fichier (choix de l’auteur) ; la portée de ces clauses pour une plaquette chiffrée reste à faire valider par un juriste."
     }
   }
 }

@@ -353,6 +353,7 @@ export const LIGNE_CF = '5- TOTAL DES PRODUITS ( I+III+V )';
 export const CHU_ISOLES = [
   {
     id: 'hcl', membre: 'chu_hcl', libelle: 'Hospices civils de Lyon (HCL)', court: 'HCL', plaquette: true,
+    rubrique: 'graphique « Recettes »', reserve: 'Les recettes de la plaquette des HCL sont arrondies et leur périmètre (budgets annexes, exécution) n’est pas précisé.',
     champ: 'Recettes des Hospices civils de Lyon telles que les présente leur plaquette annuelle « chiffres clés » (graphique « Recettes » : assurance maladie, autres produits hospitaliers, autres produits), en millions d’euros arrondis, sommées ici. Les HCL ne publient pas leur compte financier : la plaquette ne précise ni si ces recettes couvrent les budgets annexes, ni s’il s’agit de montants exécutés. Champ différent de celui de la DREES (recettes des comptes de résultat, tous budgets) et de la CSBM.',
     mesures: [
       { annee: 2021, montants: [1688, 136, 307], textes: ['1688 M€', '136 M€', '307 M€'], source: 'hcl_cc_2021', fichier: 'hcl-chiffres-cles-2021-extrait.txt', page: 14 },
@@ -379,6 +380,27 @@ export const CHU_ISOLES = [
       { annee: 2022, texte: '1 643 865 336,19', colonne: 'EXERCICE N', source: 'lille_cf_2022', fichier: 'lille-cf-2022-p16.png', page: 16, rendu: true },
       { annee: 2023, texte: '1 743 594 460,84', colonne: 'Exercice 2023', source: 'lille_cf_2024', fichier: 'lille-cf-2024-extrait.txt', page: 10 },
       { annee: 2024, texte: '1 762 442 573,18', colonne: 'Exercice 2024', source: 'lille_cf_2024', fichier: 'lille-cf-2024-extrait.txt', page: 10 },
+    ],
+  },
+  {
+    id: 'chu_bordeaux', membre: 'chu_bordeaux', libelle: 'CHU de Bordeaux', court: 'CHU de Bordeaux',
+    mesures: [
+      { annee: 2021, texte: '1 361 465 544,73', colonne: 'EXERCICE N-1', source: 'bordeaux_cf_2022', fichier: 'bordeaux-cf-2022-extrait.txt', page: 11 },
+      { annee: 2022, texte: '1 422 538 908,51', colonne: 'EXERCICE N', source: 'bordeaux_cf_2022', fichier: 'bordeaux-cf-2022-extrait.txt', page: 11 },
+      { annee: 2023, texte: '1 509 871 907,64', colonne: 'Exercice 2023', source: 'bordeaux_cf_2023', fichier: 'bordeaux-cf-2023-p10.png', page: 10, rendu: true },
+      { annee: 2024, texte: '1 569 244 523,06', colonne: 'Exercice 2024', source: 'bordeaux_cf_2025', fichier: 'bordeaux-cf-2025-extrait.txt', page: 10 },
+      { annee: 2025, texte: '1 638 784 278,30', colonne: 'Exercice 2025', source: 'bordeaux_cf_2025', fichier: 'bordeaux-cf-2025-extrait.txt', page: 10 },
+    ],
+  },
+  {
+    id: 'chu_montpellier', membre: 'chu_montpellier', libelle: 'CHU de Montpellier', court: 'CHU de Montpellier', plaquette: true,
+    rubrique: 'rubrique « Finances » (exploitation)', reserve: 'Les recettes de la plaquette du CHU de Montpellier sont celles de l’exploitation, présentées par titres comme le compte de résultat principal : les budgets annexes n’y figurent vraisemblablement pas, ce qui minore un peu la part.',
+    champ: 'Recettes d’exploitation du CHU de Montpellier telles que les présente sa plaquette annuelle « chiffres clés » (rubrique « Finances », « Exploitation en M€ » : produits versés par l’assurance maladie, autres produits de l’activité hospitalière, recettes subsidiaires), en millions d’euros arrondis à 0,1 M€ près, avec leur total. Présentation par titres du compte de résultat principal : la plaquette ne dit pas si les budgets annexes sont compris. Le compte financier du CHU n’est plus publié sur son site depuis l’exercice 2019. Champ différent de celui de la DREES (recettes des comptes de résultat, tous budgets) et de la CSBM.',
+    mesures: [
+      { annee: 2021, montants: [879, 57, 138], textes: ['879 81,8%', '57 5,3 %', '138 12,9%'], total: '1 074', source: 'montpellier_cc_2021', fichier: 'montpellier-chiffres-cles-2021-extrait.txt', page: 11 },
+      { annee: 2022, montants: [939.5, 59.2, 134.4], textes: ['939,5 82,9%', '59,2 5,2 %', '134,4 11,9%'], total: '1 133,1', source: 'montpellier_cc_2022', fichier: 'montpellier-chiffres-cles-2022-extrait.txt', page: 11 },
+      { annee: 2023, montants: [1004.4, 62.6, 151.5], textes: ['1 004,4 M€', '62,6 M€', '151,5 M€'], total: '1 218,5M€', source: 'montpellier_cc_2023', fichier: 'montpellier-chiffres-cles-2023-extrait.txt', page: 18 },
+      { annee: 2024, montants: [1042.6, 72.1, 152.8], textes: ['1 042,6 M€', '72,1 M€', '152,8 M€'], total: '1 267,5M€', source: 'montpellier_cc_2024', fichier: 'montpellier-chiffres-cles-2024-extrait.txt', page: 18 },
     ],
   },
   {
@@ -411,13 +433,20 @@ export const TITRES_CHU = {
   lille_cf_2021: 'CHU de Lille, Compte financier 2021 (définitif), état CR « Compte de résultat de l’établissement (toutes activités confondues) »',
   lille_cf_2022: 'CHU de Lille, Compte financier 2022 (définitif), état CR « Compte de résultat de l’établissement (toutes activités confondues) »',
   lille_cf_2024: 'CHU de Lille, Compte financier 2024 (définitif, édité le 11/06/2025), état CR « Compte de résultat de l’exercice (toutes activités confondues) »',
+  bordeaux_cf_2022: 'CHU de Bordeaux, Compte financier 2022, état CR « Compte de résultat de l’établissement (toutes activités confondues) »',
+  bordeaux_cf_2023: 'CHU de Bordeaux, Compte financier 2023, état CR « Compte de résultat de l’établissement (toutes activités confondues) »',
+  bordeaux_cf_2025: 'CHU de Bordeaux, Compte financier 2025, état CR « Compte de résultat de l’exercice (toutes activités confondues) »',
+  montpellier_cc_2021: 'CHU de Montpellier, plaquette « chiffres clés » 2021',
+  montpellier_cc_2022: 'CHU de Montpellier, plaquette « chiffres clés » 2022',
+  montpellier_cc_2023: 'CHU de Montpellier, plaquette « chiffres clés » 2023',
+  montpellier_cc_2024: 'CHU de Montpellier, plaquette « chiffres clés » 2024',
   nice_cf_2022: 'CHU de Nice, Compte financier 2022, état CR « Compte de résultat de l’établissement (toutes activités confondues) »',
   nice_cf_2024: 'CHU de Nice, Compte financier 2024 (définitif, édité le 19/06/2025), état CR « Compte de résultat de l’exercice (toutes activités confondues) »',
   dijon_rf_2023: 'CHU Dijon Bourgogne, Rapport financier 2023 (version 1.0 du 15/05/2024), compte de résultat toutes activités confondues',
   dijon_rf_2024: 'CHU Dijon Bourgogne, Rapport financier 2024 (version 1.0 du 12/05/2025), compte de résultat toutes activités confondues',
 };
 export const eurosChu = t => Number(t.replace(/ /g, '').replace(',', '.'));
-export const montantChu = (c, m) => c.plaquette ? m.montants.reduce((x, y) => x + y, 0) / 1000 : eurosChu(m.texte) / 1e9;
+export const montantChu = (c, m) => c.plaquette ? Math.round(m.montants.reduce((x, y) => x + y, 0) * 10) / 10000 : eurosChu(m.texte) / 1e9;
 
 // Médecins spécialistes (hors imagerie) : tableau 2 de la fiche 12 (édition 2026), colonne « Total »,
 // soins courants en ville (cabinets libéraux et centres de santé), en M€, année 2025. Les dix spécialités
@@ -894,20 +923,20 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
   const controleAphp = Object.keys(APHP_CF.produits).map(Number).filter(a => RECETTES_EPS[a])
     .map(a => `${pctC(APHP_CF.produits[a] / 1e9 / RECETTES_EPS[a].md)} en ${a} contre ${String(POIDS_CHR[a].aphp).replace('.', ',')} % publiés`).join(', ');
   for (const c of CHU_ISOLES) {
-    const refM = m => `${TITRES_CHU[m.source]}, ${c.plaquette ? `graphique « Recettes » (${m.textes.join(' ; ')})` : `ligne « ${c.ligne || LIGNE_CF} », colonne « ${m.colonne} »`}, p. ${m.page} du PDF${m.rendu ? ' (valeur lue sur l’image de la page, texte non extractible)' : ''}. ${m.rendu ? 'Image de la page' : 'Extrait'} conservé${m.rendu ? 'e' : ''} dans ${D_CHU + m.fichier}.${m.section ? ` Intitulé de la section (« compte de résultat toutes activités confondues »), p. ${m.section.page} du PDF : extrait conservé dans ${D_CHU + m.section.fichier}.` : ''}`;
+    const refM = m => `${TITRES_CHU[m.source]}, ${c.plaquette ? `${c.rubrique}, montants ${m.textes.map(t => `« ${t} »`).join(', ')}${m.total ? `, total « ${m.total} »` : ''}` : `ligne « ${c.ligne || LIGNE_CF} », colonne « ${m.colonne} »`}, p. ${m.page} du PDF${m.rendu ? ' (valeur lue sur l’image de la page, texte non extractible)' : ''}. ${m.rendu ? 'Image de la page' : 'Extrait'} conservé${m.rendu ? 'e' : ''} dans ${D_CHU + m.fichier}.${m.section ? ` Intitulé de la section (« compte de résultat toutes activités confondues »), p. ${m.section.page} du PDF : extrait conservé dans ${D_CHU + m.section.fichier}.` : ''}`;
     const cle = c.plaquette ? 'recettes_chiffres_cles' : 'produits_totaux';
     organismes.push({
       id: c.id, libelle: c.libelle, court: c.court, type: 'etablissement', noeuds: ['chu_chr'], detail_de: 'autres_chr',
       champ: c.champ || `Total des produits du compte de résultat toutes activités confondues (budget principal et budgets annexes, sans neutralisation des opérations entre comptes de résultat) du compte financier de l’établissement${c.id === 'chu_dijon' ? ', tel que le reproduit son rapport financier' : ''}. Concept voisin des recettes des hôpitaux publics de la DREES (comptes de résultat, tous budgets), plus large que les produits d’assurance maladie et différent de la CSBM.`,
       mesures: c.mesures.map(m => enr({
-        valeurs: { [cle]: r6(montantChu(c, m)) }, unite: 'Md€', annee: m.annee, statut: c.plaquette ? 'calcule' : 'officiel', source: m.source, reference: refM(m), date_controle: DATE_FICHES,
-        ...(c.plaquette ? { methode: `Somme des montants du graphique « Recettes » de la plaquette (${m.textes.join(' + ')} = ${entC(m.montants.reduce((x, y) => x + y, 0))} M€), convertie en Md€.` } : {}),
+        valeurs: { [cle]: r6(montantChu(c, m)) }, unite: 'Md€', annee: m.annee, statut: c.plaquette && !m.total ? 'calcule' : 'officiel', source: m.source, reference: refM(m), date_controle: DATE_FICHES,
+        ...(c.plaquette ? { methode: m.total ? `Total des recettes imprimé par la plaquette (« ${m.total} »${/M€/.test(m.total) ? '' : ' millions €'}), égal à la somme de ses trois titres (${m.montants.map(entC).join(' + ')} M€), converti en Md€.` : `Somme des montants du ${c.rubrique} de la plaquette (${m.textes.join(' + ')} = ${entC(m.montants.reduce((x, y) => x + y, 0))} M€), convertie en Md€.` } : {}),
       })),
       parts: c.mesures.filter(m => RECETTES_EPS[m.annee]).map(m => {
         const v = montantChu(c, m), r = RECETTES_EPS[m.annee], pa = r6(v / r.md);
         return enr({
           valeur: pa, unite: 'part', annee: m.annee, statut: 'calcule', source: m.source, reference: `${refM(m)} Dénominateur : ${refRecettes(m.annee)}`, date_controle: DATE_FICHES,
-          methode: `${c.plaquette ? 'Recettes de la plaquette' : 'Total des produits toutes activités'} (${mdC(v)} Md€) ÷ recettes totales des hôpitaux publics en ${m.annee} (${r.md.toFixed(1).replace('.', ',')} Md€, DREES, ${POIDS_CHR[m.annee].edition}) : ${pctC(pa)}. Même dénominateur que les poids de l’AP-HP et des autres CHR publiés par la DREES : la part du CHU dans l’offreur « CHU et CHR » est cette part rapportée à leur somme. Contrôle sur l’AP-HP, dont la DREES publie le poids : la même méthode donne ${controleAphp} ; le total des produits d’un compte financier dépasse un peu les recettes au sens de la DREES.${c.plaquette ? ' Les recettes de la plaquette des HCL sont arrondies et leur périmètre (budgets annexes, exécution) n’est pas précisé.' : ''}`,
+          methode: `${c.plaquette ? 'Recettes de la plaquette' : 'Total des produits toutes activités'} (${mdC(v)} Md€) ÷ recettes totales des hôpitaux publics en ${m.annee} (${r.md.toFixed(1).replace('.', ',')} Md€, DREES, ${POIDS_CHR[m.annee].edition}) : ${pctC(pa)}. Même dénominateur que les poids de l’AP-HP et des autres CHR publiés par la DREES : la part du CHU dans l’offreur « CHU et CHR » est cette part rapportée à leur somme. Contrôle sur l’AP-HP, dont la DREES publie le poids : la même méthode donne ${controleAphp} ; le total des produits d’un compte financier dépasse un peu les recettes au sens de la DREES.${c.reserve ? ' ' + c.reserve : ''}`,
         });
       }),
     });
@@ -1254,7 +1283,8 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
     cnam: ['compte_cnam_maladie'], ccmsa: ['charges_regimes_agricoles'], cnsa: ['depenses_branche_autonomie'], etat_ame: ['depenses_ame_executees'],
     cliniques: ['csbm_soins_hospitaliers_prives'], famille_complementaires: ['csbm_prestations', 'csbm_prestations_par_poste'],
     specialite: ['soins_courants_ville'], aphp: ['produits_totaux_compte_financier'], groupe_etablissements: ['chiffre_affaires_france'],
-    almaviva_sante: ['chiffre_affaires_groupe'], etablissement: ['produits_totaux_compte_financier'], hcl: ['recettes_plaquette_chiffres_cles'],
+    almaviva_sante: ['chiffre_affaires_groupe'], etablissement: ['produits_totaux_compte_financier'],
+    ...Object.fromEntries(CHU_ISOLES.filter(c => c.plaquette).map(c => [c.id, ['recettes_plaquette_chiffres_cles']])),
   };
   // Libellé court du champ de la mesure principale, et clé(s) de cette mesure (somme) pour l'index.
   const CHAMPS_COURTS = {
@@ -1265,7 +1295,8 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
     cnsa: ['dépenses de la branche autonomie', ['depenses_branche_autonomie']], etat_ame: ['crédits exécutés du programme 183', ['total_ame']],
     cliniques: ['soins hospitaliers privés de la CSBM', ['amo', 'etat', 'amc', 'menages']],
     aphp: ['produits totaux du compte financier, toutes activités (AP-HP)', ['produits_totaux']], autres_chr: ['poids dans les recettes des hôpitaux publics (DREES)', ['poids_recettes']],
-    almaviva_sante: ['chiffre d’affaires du groupe, Canada compris', ['chiffre_affaires_groupe']], hcl: ['recettes de la plaquette « chiffres clés » (HCL)', ['recettes_chiffres_cles']],
+    almaviva_sante: ['chiffre d’affaires du groupe, Canada compris', ['chiffre_affaires_groupe']],
+    ...Object.fromEntries(CHU_ISOLES.filter(c => c.plaquette).map(c => [c.id, [`recettes de la plaquette « chiffres clés » (${c.court})`, ['recettes_chiffres_cles']]])),
   };
   for (const o of organismes) {
     const [court, principal] = CHAMPS_COURTS[o.id]

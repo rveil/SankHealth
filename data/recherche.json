@@ -12,6 +12,8 @@
     {"termes": ["AP-HM", "Assistance publique de Marseille", "hôpitaux de Marseille"], "entites": ["chu_aphm", "chu_chr"]},
     {"termes": ["HCL", "Hospices civils de Lyon", "CHU de Lyon"], "entites": ["chu_hcl", "chu_chr"]},
     {"termes": ["CHU de Lille", "CHRU de Lille"], "entites": ["chu_lille", "chu_chr"]},
+    {"termes": ["CHU de Bordeaux"], "entites": ["chu_bordeaux", "chu_chr"]},
+    {"termes": ["CHU de Montpellier"], "entites": ["chu_montpellier", "chu_chr"]},
     {"termes": ["CHU de Nice"], "entites": ["chu_nice", "chu_chr"]},
     {"termes": ["CHU de Dijon", "CHU Dijon Bourgogne"], "entites": ["chu_dijon", "chu_chr"]},
     {"termes": ["autres CHU", "autres CHR"], "entites": ["chu_chr"]},

@@ -94,11 +94,11 @@ test('niveau 2 : membres par parts (ATIH, DREES) et par sous-postes (DREES), sta
   // AP-HP (poids DREES) et CHU isolés (compte financier ÷ recettes des hôpitaux publics) rapportés à la somme des
   // poids de l'AP-HP et des autres CHR ; le reste forme « Autres CHU et CHR ». Autre champ que la CSBM : estimé
   const chr = N.membresAnnee('chu_chr', 2024);
-  assert.deepEqual(chr.membres.map(m => m.id), ['chu_aphp', 'chu_hcl', 'chu_aphm', 'chu_lille', 'chu_nice', 'chu_dijon']);
+  assert.deepEqual(chr.membres.map(m => m.id), ['chu_aphp', 'chu_hcl', 'chu_aphm', 'chu_lille', 'chu_bordeaux', 'chu_montpellier', 'chu_nice', 'chu_dijon']);
   assert.ok(Math.abs(chr.membres[0].k - 0.092 / (0.092 + 0.298)) < 1e-9, 'part de l’AP-HP dans les CHU et CHR : 9,2 / (9,2 + 29,8)');
   assert.ok(chr.autres && chr.autres.libelle === 'Autres CHU et CHR', 'reste nommé « Autres CHU et CHR »');
   assert.ok(Math.abs(somme(chr.membres.map(m => m.k)) + chr.autres.k - 1) < 1e-9, 'membres et reste couvrent les CHU et CHR');
-  assert.ok(chr.autres.k > 0.5, 'les autres CHU et CHR restent majoritaires');
+  assert.ok(chr.autres.k > 0.4, 'les autres CHU et CHR restent la plus grosse composante');
   for (const m of chr.membres) assert.equal(m.prov.statut, 'estime', m.id);
   // 2021 : pas de total toutes activités publié pour le CHU de Dijon, laissé dans « Autres »
   assert.deepEqual(N.membresAnnee('chu_chr', 2021).absents, ['chu_dijon']);

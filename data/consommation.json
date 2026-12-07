@@ -556,6 +556,18 @@
         {"id": "chu_hcl", "libelle": "Hospices civils de Lyon (HCL)", "court": "HCL", "organisme": "hcl"},
         {"id": "chu_aphm", "libelle": "AP-HM (Marseille)", "court": "AP-HM", "organisme": "aphm"},
         {"id": "chu_lille", "libelle": "CHU de Lille", "court": "CHU de Lille", "organisme": "chu_lille"},
+        {
+          "id": "chu_bordeaux",
+          "libelle": "CHU de Bordeaux",
+          "court": "CHU de Bordeaux",
+          "organisme": "chu_bordeaux"
+        },
+        {
+          "id": "chu_montpellier",
+          "libelle": "CHU de Montpellier",
+          "court": "CHU de Montpellier",
+          "organisme": "chu_montpellier"
+        },
         {"id": "chu_nice", "libelle": "CHU de Nice", "court": "CHU de Nice", "organisme": "chu_nice"},
         {
           "id": "chu_dijon",

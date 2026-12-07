@@ -391,13 +391,20 @@ test('transcription : total des produits des CHU isolés (comptes et rapports fi
       const quoi = `${c.id} ${m.annee}`;
       assert.ok(TITRES_CHU[m.source] && S[m.source] && S[m.source].date_consultation, `${quoi} : source au registre`);
       if (c.plaquette) {
-        // HCL : chaque montant du graphique « Recettes » figure sur la page ; la mesure est leur somme
+        // plaquettes (HCL, Montpellier) : chaque montant figure sur la page ; la mesure est leur somme, égale au
+        // total imprimé quand la plaquette en donne un
         const page = normaliser(pagesDe(m.source)[m.page]);
-        assert.match(page, /Recettes|RECETTES/, `${quoi} : graphique « Recettes »`);
+        assert.match(page, /Recettes|RECETTES|recettes/, `${quoi} : rubrique des recettes`);
+        const nombre = x => Number(x.match(/^\d+(?: \d{3})*(?:,\d+)?/)[0].replace(/ /g, '').replace(',', '.'));
         m.textes.forEach((x, i) => {
           assert.ok(page.includes(x), `${quoi} : « ${x} »`);
-          assert.equal(Number(x.replace(/[^\d,]/g, '').replace(',', '.')), m.montants[i], `${quoi} : ${x}`);
+          assert.equal(nombre(x), m.montants[i], `${quoi} : ${x}`);
         });
+        if (m.total) {
+          assert.ok(page.includes(m.total), `${quoi} : total « ${m.total} »`);
+          assert.ok(proche(nombre(m.total), somme(m.montants), 1e-9), `${quoi} : total = somme des titres`);
+          assert.ok(proche(montantChu(c, m) * 1000, nombre(m.total), 1e-9), `${quoi} : mesure = total imprimé`);
+        }
         continue;
       }
       assert.ok(proche(montantChu(c, m), eurosChu(m.texte) / 1e9, 1e-12), quoi);
@@ -419,7 +426,7 @@ test('transcription : total des produits des CHU isolés (comptes et rapports fi
     }
   }
   // les comptes financiers portent bien sur l'ensemble des activités de l'établissement
-  for (const src of ['aphm_cf_2022', 'aphm_cf_2024', 'lille_cf_2021', 'lille_cf_2024', 'nice_cf_2022', 'nice_cf_2024', 'aphm_cf_2025']) {
+  for (const src of ['aphm_cf_2022', 'aphm_cf_2024', 'lille_cf_2021', 'lille_cf_2024', 'nice_cf_2022', 'nice_cf_2024', 'aphm_cf_2025', 'bordeaux_cf_2022', 'bordeaux_cf_2025']) {
     assert.match(normaliser(Object.values(pagesDe(src)).join(' ')), /toutes activités confondues/, src);
   }
 });

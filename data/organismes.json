@@ -3560,7 +3560,7 @@
           "annee": 2021,
           "statut": "calcule",
           "source": "hcl_cc_2021",
-          "reference": "Hospices civils de Lyon, « Les HCL en chiffres » 2021 (plaquette chiffres clés), graphique « Recettes » (1688 M€ ; 136 M€ ; 307 M€), p. 14 du PDF. Extrait conservé dans sources/chu/hcl-chiffres-cles-2021-extrait.txt.",
+          "reference": "Hospices civils de Lyon, « Les HCL en chiffres » 2021 (plaquette chiffres clés), graphique « Recettes », montants « 1688 M€ », « 136 M€ », « 307 M€ », p. 14 du PDF. Extrait conservé dans sources/chu/hcl-chiffres-cles-2021-extrait.txt.",
           "date_controle": "2026-12-07",
           "methode": "Somme des montants du graphique « Recettes » de la plaquette (1688 M€ + 136 M€ + 307 M€ = 2 131 M€), convertie en Md€."
         },
@@ -3571,7 +3571,7 @@
           "annee": 2022,
           "statut": "calcule",
           "source": "hcl_cc_2022",
-          "reference": "Hospices civils de Lyon, plaquette « chiffres clefs » 2022, graphique « Recettes » (878 M€ ; 313,5 M€ ; 138 M€ ; 894 M€), p. 18 du PDF. Extrait conservé dans sources/chu/hcl-chiffres-cles-2022-extrait.txt.",
+          "reference": "Hospices civils de Lyon, plaquette « chiffres clefs » 2022, graphique « Recettes », montants « 878 M€ », « 313,5 M€ », « 138 M€ », « 894 M€ », p. 18 du PDF. Extrait conservé dans sources/chu/hcl-chiffres-cles-2022-extrait.txt.",
           "date_controle": "2026-12-07",
           "methode": "Somme des montants du graphique « Recettes » de la plaquette (878 M€ + 313,5 M€ + 138 M€ + 894 M€ = 2 223,5 M€), convertie en Md€."
         },
@@ -3582,7 +3582,7 @@
           "annee": 2023,
           "statut": "calcule",
           "source": "hcl_cc_2023",
-          "reference": "Hospices civils de Lyon, plaquette « chiffres clefs » 2023, graphique « Recettes » (1 853M€ ; 148M€ ; 329 M€), p. 22 du PDF. Extrait conservé dans sources/chu/hcl-chiffres-cles-2023-extrait.txt.",
+          "reference": "Hospices civils de Lyon, plaquette « chiffres clefs » 2023, graphique « Recettes », montants « 1 853M€ », « 148M€ », « 329 M€ », p. 22 du PDF. Extrait conservé dans sources/chu/hcl-chiffres-cles-2023-extrait.txt.",
           "date_controle": "2026-12-07",
           "methode": "Somme des montants du graphique « Recettes » de la plaquette (1 853M€ + 148M€ + 329 M€ = 2 330 M€), convertie en Md€."
         },
@@ -3593,7 +3593,7 @@
           "annee": 2024,
           "statut": "calcule",
           "source": "hcl_cc_2024",
-          "reference": "Hospices civils de Lyon, plaquette « chiffres clefs » 2024, graphique « Recettes » (1896M€ ; 162M€ ; 352M€), p. 22 du PDF. Extrait conservé dans sources/chu/hcl-chiffres-cles-2024-extrait.txt.",
+          "reference": "Hospices civils de Lyon, plaquette « chiffres clefs » 2024, graphique « Recettes », montants « 1896M€ », « 162M€ », « 352M€ », p. 22 du PDF. Extrait conservé dans sources/chu/hcl-chiffres-cles-2024-extrait.txt.",
           "date_controle": "2026-12-07",
           "methode": "Somme des montants du graphique « Recettes » de la plaquette (1896M€ + 162M€ + 352M€ = 2 410 M€), convertie en Md€."
         },
@@ -3604,7 +3604,7 @@
           "annee": 2025,
           "statut": "calcule",
           "source": "hcl_cc_2025",
-          "reference": "Hospices civils de Lyon, plaquette « chiffres clés » 2025, graphique « Recettes » (1 979 M€ ; 177 M€ ; 349 M€), p. 13 du PDF. Extrait conservé dans sources/chu/hcl-chiffres-cles-2025-extrait.txt.",
+          "reference": "Hospices civils de Lyon, plaquette « chiffres clés » 2025, graphique « Recettes », montants « 1 979 M€ », « 177 M€ », « 349 M€ », p. 13 du PDF. Extrait conservé dans sources/chu/hcl-chiffres-cles-2025-extrait.txt.",
           "date_controle": "2026-12-07",
           "methode": "Somme des montants du graphique « Recettes » de la plaquette (1 979 M€ + 177 M€ + 349 M€ = 2 505 M€), convertie en Md€."
         }
@@ -3616,7 +3616,7 @@
           "annee": 2021,
           "statut": "calcule",
           "source": "hcl_cc_2021",
-          "reference": "Hospices civils de Lyon, « Les HCL en chiffres » 2021 (plaquette chiffres clés), graphique « Recettes » (1688 M€ ; 136 M€ ; 307 M€), p. 14 du PDF. Extrait conservé dans sources/chu/hcl-chiffres-cles-2021-extrait.txt. Dénominateur : DREES, Les établissements de santé en 2021 (Les Dossiers de la DREES n° 111, juillet 2023), fiche 7 « La situation économique et financière des hôpitaux publics », texte, « 94,1 milliards d’euros en 2021 (après 88,5 milliards d’euros en 2020) », p. 3 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/es-2023-fiche07-extrait.txt.",
+          "reference": "Hospices civils de Lyon, « Les HCL en chiffres » 2021 (plaquette chiffres clés), graphique « Recettes », montants « 1688 M€ », « 136 M€ », « 307 M€ », p. 14 du PDF. Extrait conservé dans sources/chu/hcl-chiffres-cles-2021-extrait.txt. Dénominateur : DREES, Les établissements de santé en 2021 (Les Dossiers de la DREES n° 111, juillet 2023), fiche 7 « La situation économique et financière des hôpitaux publics », texte, « 94,1 milliards d’euros en 2021 (après 88,5 milliards d’euros en 2020) », p. 3 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/es-2023-fiche07-extrait.txt.",
           "date_controle": "2026-12-07",
           "methode": "Recettes de la plaquette (2,131 Md€) ÷ recettes totales des hôpitaux publics en 2021 (94,1 Md€, DREES, édition 2023) : 2,3 %. Même dénominateur que les poids de l’AP-HP et des autres CHR publiés par la DREES : la part du CHU dans l’offreur « CHU et CHR » est cette part rapportée à leur somme. Contrôle sur l’AP-HP, dont la DREES publie le poids : la même méthode donne 9,3 % en 2022 contre 9,2 % publiés, 9,2 % en 2023 contre 9,1 % publiés ; le total des produits d’un compte financier dépasse un peu les recettes au sens de la DREES. Les recettes de la plaquette des HCL sont arrondies et leur périmètre (budgets annexes, exécution) n’est pas précisé."
         },
@@ -3626,7 +3626,7 @@
           "annee": 2022,
           "statut": "calcule",
           "source": "hcl_cc_2022",
-          "reference": "Hospices civils de Lyon, plaquette « chiffres clefs » 2022, graphique « Recettes » (878 M€ ; 313,5 M€ ; 138 M€ ; 894 M€), p. 18 du PDF. Extrait conservé dans sources/chu/hcl-chiffres-cles-2022-extrait.txt. Dénominateur : DREES, Les établissements de santé en 2022 (édition 2024), fiche 27 « La situation économique et financière des hôpitaux publics », texte, « Les recettes atteignent 98,0 milliards d’euros en », p. 3 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/es-2024-fiche27-extrait.txt.",
+          "reference": "Hospices civils de Lyon, plaquette « chiffres clefs » 2022, graphique « Recettes », montants « 878 M€ », « 313,5 M€ », « 138 M€ », « 894 M€ », p. 18 du PDF. Extrait conservé dans sources/chu/hcl-chiffres-cles-2022-extrait.txt. Dénominateur : DREES, Les établissements de santé en 2022 (édition 2024), fiche 27 « La situation économique et financière des hôpitaux publics », texte, « Les recettes atteignent 98,0 milliards d’euros en », p. 3 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/es-2024-fiche27-extrait.txt.",
           "date_controle": "2026-12-07",
           "methode": "Recettes de la plaquette (2,224 Md€) ÷ recettes totales des hôpitaux publics en 2022 (98,0 Md€, DREES, édition 2024) : 2,3 %. Même dénominateur que les poids de l’AP-HP et des autres CHR publiés par la DREES : la part du CHU dans l’offreur « CHU et CHR » est cette part rapportée à leur somme. Contrôle sur l’AP-HP, dont la DREES publie le poids : la même méthode donne 9,3 % en 2022 contre 9,2 % publiés, 9,2 % en 2023 contre 9,1 % publiés ; le total des produits d’un compte financier dépasse un peu les recettes au sens de la DREES. Les recettes de la plaquette des HCL sont arrondies et leur périmètre (budgets annexes, exécution) n’est pas précisé."
         },
@@ -3636,7 +3636,7 @@
           "annee": 2023,
           "statut": "calcule",
           "source": "hcl_cc_2023",
-          "reference": "Hospices civils de Lyon, plaquette « chiffres clefs » 2023, graphique « Recettes » (1 853M€ ; 148M€ ; 329 M€), p. 22 du PDF. Extrait conservé dans sources/chu/hcl-chiffres-cles-2023-extrait.txt. Dénominateur : DREES, Les établissements de santé en 2023 (édition 2025), fiche 23 « La situation économique et financière des hôpitaux publics », texte, « atteignent 103,6 milliards d’euros en 2023 », p. 3 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/es-2025-fiche23-extrait.txt.",
+          "reference": "Hospices civils de Lyon, plaquette « chiffres clefs » 2023, graphique « Recettes », montants « 1 853M€ », « 148M€ », « 329 M€ », p. 22 du PDF. Extrait conservé dans sources/chu/hcl-chiffres-cles-2023-extrait.txt. Dénominateur : DREES, Les établissements de santé en 2023 (édition 2025), fiche 23 « La situation économique et financière des hôpitaux publics », texte, « atteignent 103,6 milliards d’euros en 2023 », p. 3 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/es-2025-fiche23-extrait.txt.",
           "date_controle": "2026-12-07",
           "methode": "Recettes de la plaquette (2,330 Md€) ÷ recettes totales des hôpitaux publics en 2023 (103,6 Md€, DREES, édition 2025) : 2,2 %. Même dénominateur que les poids de l’AP-HP et des autres CHR publiés par la DREES : la part du CHU dans l’offreur « CHU et CHR » est cette part rapportée à leur somme. Contrôle sur l’AP-HP, dont la DREES publie le poids : la même méthode donne 9,3 % en 2022 contre 9,2 % publiés, 9,2 % en 2023 contre 9,1 % publiés ; le total des produits d’un compte financier dépasse un peu les recettes au sens de la DREES. Les recettes de la plaquette des HCL sont arrondies et leur périmètre (budgets annexes, exécution) n’est pas précisé."
         },
@@ -3646,7 +3646,7 @@
           "annee": 2024,
           "statut": "calcule",
           "source": "hcl_cc_2024",
-          "reference": "Hospices civils de Lyon, plaquette « chiffres clefs » 2024, graphique « Recettes » (1896M€ ; 162M€ ; 352M€), p. 22 du PDF. Extrait conservé dans sources/chu/hcl-chiffres-cles-2024-extrait.txt. Dénominateur : DREES, Les établissements de santé en 2024 (édition 2026), fiche 25 « La situation économique et financière des hôpitaux publics », texte, « en 2023). Les recettes atteignent 107,1 milliards », p. 4 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/es-2026-fiche25-extrait.txt.",
+          "reference": "Hospices civils de Lyon, plaquette « chiffres clefs » 2024, graphique « Recettes », montants « 1896M€ », « 162M€ », « 352M€ », p. 22 du PDF. Extrait conservé dans sources/chu/hcl-chiffres-cles-2024-extrait.txt. Dénominateur : DREES, Les établissements de santé en 2024 (édition 2026), fiche 25 « La situation économique et financière des hôpitaux publics », texte, « en 2023). Les recettes atteignent 107,1 milliards », p. 4 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/es-2026-fiche25-extrait.txt.",
           "date_controle": "2026-12-07",
           "methode": "Recettes de la plaquette (2,410 Md€) ÷ recettes totales des hôpitaux publics en 2024 (107,1 Md€, DREES, édition 2026) : 2,3 %. Même dénominateur que les poids de l’AP-HP et des autres CHR publiés par la DREES : la part du CHU dans l’offreur « CHU et CHR » est cette part rapportée à leur somme. Contrôle sur l’AP-HP, dont la DREES publie le poids : la même méthode donne 9,3 % en 2022 contre 9,2 % publiés, 9,2 % en 2023 contre 9,1 % publiés ; le total des produits d’un compte financier dépasse un peu les recettes au sens de la DREES. Les recettes de la plaquette des HCL sont arrondies et leur périmètre (budgets annexes, exécution) n’est pas précisé."
         }
@@ -3853,6 +3853,210 @@
       ],
       "champ_court": "produits totaux du compte financier, toutes activités",
       "principal": ["produits_totaux"]
+    },
+    {
+      "id": "chu_bordeaux",
+      "libelle": "CHU de Bordeaux",
+      "court": "CHU de Bordeaux",
+      "type": "etablissement",
+      "noeuds": ["chu_chr"],
+      "detail_de": "autres_chr",
+      "champ": "Total des produits du compte de résultat toutes activités confondues (budget principal et budgets annexes, sans neutralisation des opérations entre comptes de résultat) du compte financier de l’établissement. Concept voisin des recettes des hôpitaux publics de la DREES (comptes de résultat, tous budgets), plus large que les produits d’assurance maladie et différent de la CSBM.",
+      "mesures": [
+        {
+          "objet": "produits_totaux_compte_financier",
+          "valeurs": {"produits_totaux": 1.361466},
+          "unite": "Md€",
+          "annee": 2021,
+          "statut": "officiel",
+          "source": "bordeaux_cf_2022",
+          "reference": "CHU de Bordeaux, Compte financier 2022, état CR « Compte de résultat de l’établissement (toutes activités confondues) », ligne « 5- TOTAL DES PRODUITS ( I+III+V ) », colonne « EXERCICE N-1 », p. 11 du PDF. Extrait conservé dans sources/chu/bordeaux-cf-2022-extrait.txt.",
+          "date_controle": "2026-12-07"
+        },
+        {
+          "objet": "produits_totaux_compte_financier",
+          "valeurs": {"produits_totaux": 1.422539},
+          "unite": "Md€",
+          "annee": 2022,
+          "statut": "officiel",
+          "source": "bordeaux_cf_2022",
+          "reference": "CHU de Bordeaux, Compte financier 2022, état CR « Compte de résultat de l’établissement (toutes activités confondues) », ligne « 5- TOTAL DES PRODUITS ( I+III+V ) », colonne « EXERCICE N », p. 11 du PDF. Extrait conservé dans sources/chu/bordeaux-cf-2022-extrait.txt.",
+          "date_controle": "2026-12-07"
+        },
+        {
+          "objet": "produits_totaux_compte_financier",
+          "valeurs": {"produits_totaux": 1.509872},
+          "unite": "Md€",
+          "annee": 2023,
+          "statut": "officiel",
+          "source": "bordeaux_cf_2023",
+          "reference": "CHU de Bordeaux, Compte financier 2023, état CR « Compte de résultat de l’établissement (toutes activités confondues) », ligne « 5- TOTAL DES PRODUITS ( I+III+V ) », colonne « Exercice 2023 », p. 10 du PDF (valeur lue sur l’image de la page, texte non extractible). Image de la page conservée dans sources/chu/bordeaux-cf-2023-p10.png.",
+          "date_controle": "2026-12-07"
+        },
+        {
+          "objet": "produits_totaux_compte_financier",
+          "valeurs": {"produits_totaux": 1.569245},
+          "unite": "Md€",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "bordeaux_cf_2025",
+          "reference": "CHU de Bordeaux, Compte financier 2025, état CR « Compte de résultat de l’exercice (toutes activités confondues) », ligne « 5- TOTAL DES PRODUITS ( I+III+V ) », colonne « Exercice 2024 », p. 10 du PDF. Extrait conservé dans sources/chu/bordeaux-cf-2025-extrait.txt.",
+          "date_controle": "2026-12-07"
+        },
+        {
+          "objet": "produits_totaux_compte_financier",
+          "valeurs": {"produits_totaux": 1.638784},
+          "unite": "Md€",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "bordeaux_cf_2025",
+          "reference": "CHU de Bordeaux, Compte financier 2025, état CR « Compte de résultat de l’exercice (toutes activités confondues) », ligne « 5- TOTAL DES PRODUITS ( I+III+V ) », colonne « Exercice 2025 », p. 10 du PDF. Extrait conservé dans sources/chu/bordeaux-cf-2025-extrait.txt.",
+          "date_controle": "2026-12-07"
+        }
+      ],
+      "parts": [
+        {
+          "valeur": 0.014468,
+          "unite": "part",
+          "annee": 2021,
+          "statut": "calcule",
+          "source": "bordeaux_cf_2022",
+          "reference": "CHU de Bordeaux, Compte financier 2022, état CR « Compte de résultat de l’établissement (toutes activités confondues) », ligne « 5- TOTAL DES PRODUITS ( I+III+V ) », colonne « EXERCICE N-1 », p. 11 du PDF. Extrait conservé dans sources/chu/bordeaux-cf-2022-extrait.txt. Dénominateur : DREES, Les établissements de santé en 2021 (Les Dossiers de la DREES n° 111, juillet 2023), fiche 7 « La situation économique et financière des hôpitaux publics », texte, « 94,1 milliards d’euros en 2021 (après 88,5 milliards d’euros en 2020) », p. 3 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/es-2023-fiche07-extrait.txt.",
+          "date_controle": "2026-12-07",
+          "methode": "Total des produits toutes activités (1,361 Md€) ÷ recettes totales des hôpitaux publics en 2021 (94,1 Md€, DREES, édition 2023) : 1,4 %. Même dénominateur que les poids de l’AP-HP et des autres CHR publiés par la DREES : la part du CHU dans l’offreur « CHU et CHR » est cette part rapportée à leur somme. Contrôle sur l’AP-HP, dont la DREES publie le poids : la même méthode donne 9,3 % en 2022 contre 9,2 % publiés, 9,2 % en 2023 contre 9,1 % publiés ; le total des produits d’un compte financier dépasse un peu les recettes au sens de la DREES."
+        },
+        {
+          "valeur": 0.014516,
+          "unite": "part",
+          "annee": 2022,
+          "statut": "calcule",
+          "source": "bordeaux_cf_2022",
+          "reference": "CHU de Bordeaux, Compte financier 2022, état CR « Compte de résultat de l’établissement (toutes activités confondues) », ligne « 5- TOTAL DES PRODUITS ( I+III+V ) », colonne « EXERCICE N », p. 11 du PDF. Extrait conservé dans sources/chu/bordeaux-cf-2022-extrait.txt. Dénominateur : DREES, Les établissements de santé en 2022 (édition 2024), fiche 27 « La situation économique et financière des hôpitaux publics », texte, « Les recettes atteignent 98,0 milliards d’euros en », p. 3 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/es-2024-fiche27-extrait.txt.",
+          "date_controle": "2026-12-07",
+          "methode": "Total des produits toutes activités (1,423 Md€) ÷ recettes totales des hôpitaux publics en 2022 (98,0 Md€, DREES, édition 2024) : 1,5 %. Même dénominateur que les poids de l’AP-HP et des autres CHR publiés par la DREES : la part du CHU dans l’offreur « CHU et CHR » est cette part rapportée à leur somme. Contrôle sur l’AP-HP, dont la DREES publie le poids : la même méthode donne 9,3 % en 2022 contre 9,2 % publiés, 9,2 % en 2023 contre 9,1 % publiés ; le total des produits d’un compte financier dépasse un peu les recettes au sens de la DREES."
+        },
+        {
+          "valeur": 0.014574,
+          "unite": "part",
+          "annee": 2023,
+          "statut": "calcule",
+          "source": "bordeaux_cf_2023",
+          "reference": "CHU de Bordeaux, Compte financier 2023, état CR « Compte de résultat de l’établissement (toutes activités confondues) », ligne « 5- TOTAL DES PRODUITS ( I+III+V ) », colonne « Exercice 2023 », p. 10 du PDF (valeur lue sur l’image de la page, texte non extractible). Image de la page conservée dans sources/chu/bordeaux-cf-2023-p10.png. Dénominateur : DREES, Les établissements de santé en 2023 (édition 2025), fiche 23 « La situation économique et financière des hôpitaux publics », texte, « atteignent 103,6 milliards d’euros en 2023 », p. 3 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/es-2025-fiche23-extrait.txt.",
+          "date_controle": "2026-12-07",
+          "methode": "Total des produits toutes activités (1,510 Md€) ÷ recettes totales des hôpitaux publics en 2023 (103,6 Md€, DREES, édition 2025) : 1,5 %. Même dénominateur que les poids de l’AP-HP et des autres CHR publiés par la DREES : la part du CHU dans l’offreur « CHU et CHR » est cette part rapportée à leur somme. Contrôle sur l’AP-HP, dont la DREES publie le poids : la même méthode donne 9,3 % en 2022 contre 9,2 % publiés, 9,2 % en 2023 contre 9,1 % publiés ; le total des produits d’un compte financier dépasse un peu les recettes au sens de la DREES."
+        },
+        {
+          "valeur": 0.014652,
+          "unite": "part",
+          "annee": 2024,
+          "statut": "calcule",
+          "source": "bordeaux_cf_2025",
+          "reference": "CHU de Bordeaux, Compte financier 2025, état CR « Compte de résultat de l’exercice (toutes activités confondues) », ligne « 5- TOTAL DES PRODUITS ( I+III+V ) », colonne « Exercice 2024 », p. 10 du PDF. Extrait conservé dans sources/chu/bordeaux-cf-2025-extrait.txt. Dénominateur : DREES, Les établissements de santé en 2024 (édition 2026), fiche 25 « La situation économique et financière des hôpitaux publics », texte, « en 2023). Les recettes atteignent 107,1 milliards », p. 4 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/es-2026-fiche25-extrait.txt.",
+          "date_controle": "2026-12-07",
+          "methode": "Total des produits toutes activités (1,569 Md€) ÷ recettes totales des hôpitaux publics en 2024 (107,1 Md€, DREES, édition 2026) : 1,5 %. Même dénominateur que les poids de l’AP-HP et des autres CHR publiés par la DREES : la part du CHU dans l’offreur « CHU et CHR » est cette part rapportée à leur somme. Contrôle sur l’AP-HP, dont la DREES publie le poids : la même méthode donne 9,3 % en 2022 contre 9,2 % publiés, 9,2 % en 2023 contre 9,1 % publiés ; le total des produits d’un compte financier dépasse un peu les recettes au sens de la DREES."
+        }
+      ],
+      "champ_court": "produits totaux du compte financier, toutes activités",
+      "principal": ["produits_totaux"]
+    },
+    {
+      "id": "chu_montpellier",
+      "libelle": "CHU de Montpellier",
+      "court": "CHU de Montpellier",
+      "type": "etablissement",
+      "noeuds": ["chu_chr"],
+      "detail_de": "autres_chr",
+      "champ": "Recettes d’exploitation du CHU de Montpellier telles que les présente sa plaquette annuelle « chiffres clés » (rubrique « Finances », « Exploitation en M€ » : produits versés par l’assurance maladie, autres produits de l’activité hospitalière, recettes subsidiaires), en millions d’euros arrondis à 0,1 M€ près, avec leur total. Présentation par titres du compte de résultat principal : la plaquette ne dit pas si les budgets annexes sont compris. Le compte financier du CHU n’est plus publié sur son site depuis l’exercice 2019. Champ différent de celui de la DREES (recettes des comptes de résultat, tous budgets) et de la CSBM.",
+      "mesures": [
+        {
+          "objet": "recettes_plaquette_chiffres_cles",
+          "valeurs": {"recettes_chiffres_cles": 1.074},
+          "unite": "Md€",
+          "annee": 2021,
+          "statut": "officiel",
+          "source": "montpellier_cc_2021",
+          "reference": "CHU de Montpellier, plaquette « chiffres clés » 2021, rubrique « Finances » (exploitation), montants « 879 81,8% », « 57 5,3 % », « 138 12,9% », total « 1 074 », p. 11 du PDF. Extrait conservé dans sources/chu/montpellier-chiffres-cles-2021-extrait.txt.",
+          "date_controle": "2026-12-07",
+          "methode": "Total des recettes imprimé par la plaquette (« 1 074 » millions €), égal à la somme de ses trois titres (879 + 57 + 138 M€), converti en Md€."
+        },
+        {
+          "objet": "recettes_plaquette_chiffres_cles",
+          "valeurs": {"recettes_chiffres_cles": 1.1331},
+          "unite": "Md€",
+          "annee": 2022,
+          "statut": "officiel",
+          "source": "montpellier_cc_2022",
+          "reference": "CHU de Montpellier, plaquette « chiffres clés » 2022, rubrique « Finances » (exploitation), montants « 939,5 82,9% », « 59,2 5,2 % », « 134,4 11,9% », total « 1 133,1 », p. 11 du PDF. Extrait conservé dans sources/chu/montpellier-chiffres-cles-2022-extrait.txt.",
+          "date_controle": "2026-12-07",
+          "methode": "Total des recettes imprimé par la plaquette (« 1 133,1 » millions €), égal à la somme de ses trois titres (939,5 + 59,2 + 134,4 M€), converti en Md€."
+        },
+        {
+          "objet": "recettes_plaquette_chiffres_cles",
+          "valeurs": {"recettes_chiffres_cles": 1.2185},
+          "unite": "Md€",
+          "annee": 2023,
+          "statut": "officiel",
+          "source": "montpellier_cc_2023",
+          "reference": "CHU de Montpellier, plaquette « chiffres clés » 2023, rubrique « Finances » (exploitation), montants « 1 004,4 M€ », « 62,6 M€ », « 151,5 M€ », total « 1 218,5M€ », p. 18 du PDF. Extrait conservé dans sources/chu/montpellier-chiffres-cles-2023-extrait.txt.",
+          "date_controle": "2026-12-07",
+          "methode": "Total des recettes imprimé par la plaquette (« 1 218,5M€ »), égal à la somme de ses trois titres (1 004,4 + 62,6 + 151,5 M€), converti en Md€."
+        },
+        {
+          "objet": "recettes_plaquette_chiffres_cles",
+          "valeurs": {"recettes_chiffres_cles": 1.2675},
+          "unite": "Md€",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "montpellier_cc_2024",
+          "reference": "CHU de Montpellier, plaquette « chiffres clés » 2024, rubrique « Finances » (exploitation), montants « 1 042,6 M€ », « 72,1 M€ », « 152,8 M€ », total « 1 267,5M€ », p. 18 du PDF. Extrait conservé dans sources/chu/montpellier-chiffres-cles-2024-extrait.txt.",
+          "date_controle": "2026-12-07",
+          "methode": "Total des recettes imprimé par la plaquette (« 1 267,5M€ »), égal à la somme de ses trois titres (1 042,6 + 72,1 + 152,8 M€), converti en Md€."
+        }
+      ],
+      "parts": [
+        {
+          "valeur": 0.011413,
+          "unite": "part",
+          "annee": 2021,
+          "statut": "calcule",
+          "source": "montpellier_cc_2021",
+          "reference": "CHU de Montpellier, plaquette « chiffres clés » 2021, rubrique « Finances » (exploitation), montants « 879 81,8% », « 57 5,3 % », « 138 12,9% », total « 1 074 », p. 11 du PDF. Extrait conservé dans sources/chu/montpellier-chiffres-cles-2021-extrait.txt. Dénominateur : DREES, Les établissements de santé en 2021 (Les Dossiers de la DREES n° 111, juillet 2023), fiche 7 « La situation économique et financière des hôpitaux publics », texte, « 94,1 milliards d’euros en 2021 (après 88,5 milliards d’euros en 2020) », p. 3 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/es-2023-fiche07-extrait.txt.",
+          "date_controle": "2026-12-07",
+          "methode": "Recettes de la plaquette (1,074 Md€) ÷ recettes totales des hôpitaux publics en 2021 (94,1 Md€, DREES, édition 2023) : 1,1 %. Même dénominateur que les poids de l’AP-HP et des autres CHR publiés par la DREES : la part du CHU dans l’offreur « CHU et CHR » est cette part rapportée à leur somme. Contrôle sur l’AP-HP, dont la DREES publie le poids : la même méthode donne 9,3 % en 2022 contre 9,2 % publiés, 9,2 % en 2023 contre 9,1 % publiés ; le total des produits d’un compte financier dépasse un peu les recettes au sens de la DREES. Les recettes de la plaquette du CHU de Montpellier sont celles de l’exploitation, présentées par titres comme le compte de résultat principal : les budgets annexes n’y figurent vraisemblablement pas, ce qui minore un peu la part."
+        },
+        {
+          "valeur": 0.011562,
+          "unite": "part",
+          "annee": 2022,
+          "statut": "calcule",
+          "source": "montpellier_cc_2022",
+          "reference": "CHU de Montpellier, plaquette « chiffres clés » 2022, rubrique « Finances » (exploitation), montants « 939,5 82,9% », « 59,2 5,2 % », « 134,4 11,9% », total « 1 133,1 », p. 11 du PDF. Extrait conservé dans sources/chu/montpellier-chiffres-cles-2022-extrait.txt. Dénominateur : DREES, Les établissements de santé en 2022 (édition 2024), fiche 27 « La situation économique et financière des hôpitaux publics », texte, « Les recettes atteignent 98,0 milliards d’euros en », p. 3 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/es-2024-fiche27-extrait.txt.",
+          "date_controle": "2026-12-07",
+          "methode": "Recettes de la plaquette (1,133 Md€) ÷ recettes totales des hôpitaux publics en 2022 (98,0 Md€, DREES, édition 2024) : 1,2 %. Même dénominateur que les poids de l’AP-HP et des autres CHR publiés par la DREES : la part du CHU dans l’offreur « CHU et CHR » est cette part rapportée à leur somme. Contrôle sur l’AP-HP, dont la DREES publie le poids : la même méthode donne 9,3 % en 2022 contre 9,2 % publiés, 9,2 % en 2023 contre 9,1 % publiés ; le total des produits d’un compte financier dépasse un peu les recettes au sens de la DREES. Les recettes de la plaquette du CHU de Montpellier sont celles de l’exploitation, présentées par titres comme le compte de résultat principal : les budgets annexes n’y figurent vraisemblablement pas, ce qui minore un peu la part."
+        },
+        {
+          "valeur": 0.011762,
+          "unite": "part",
+          "annee": 2023,
+          "statut": "calcule",
+          "source": "montpellier_cc_2023",
+          "reference": "CHU de Montpellier, plaquette « chiffres clés » 2023, rubrique « Finances » (exploitation), montants « 1 004,4 M€ », « 62,6 M€ », « 151,5 M€ », total « 1 218,5M€ », p. 18 du PDF. Extrait conservé dans sources/chu/montpellier-chiffres-cles-2023-extrait.txt. Dénominateur : DREES, Les établissements de santé en 2023 (édition 2025), fiche 23 « La situation économique et financière des hôpitaux publics », texte, « atteignent 103,6 milliards d’euros en 2023 », p. 3 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/es-2025-fiche23-extrait.txt.",
+          "date_controle": "2026-12-07",
+          "methode": "Recettes de la plaquette (1,218 Md€) ÷ recettes totales des hôpitaux publics en 2023 (103,6 Md€, DREES, édition 2025) : 1,2 %. Même dénominateur que les poids de l’AP-HP et des autres CHR publiés par la DREES : la part du CHU dans l’offreur « CHU et CHR » est cette part rapportée à leur somme. Contrôle sur l’AP-HP, dont la DREES publie le poids : la même méthode donne 9,3 % en 2022 contre 9,2 % publiés, 9,2 % en 2023 contre 9,1 % publiés ; le total des produits d’un compte financier dépasse un peu les recettes au sens de la DREES. Les recettes de la plaquette du CHU de Montpellier sont celles de l’exploitation, présentées par titres comme le compte de résultat principal : les budgets annexes n’y figurent vraisemblablement pas, ce qui minore un peu la part."
+        },
+        {
+          "valeur": 0.011835,
+          "unite": "part",
+          "annee": 2024,
+          "statut": "calcule",
+          "source": "montpellier_cc_2024",
+          "reference": "CHU de Montpellier, plaquette « chiffres clés » 2024, rubrique « Finances » (exploitation), montants « 1 042,6 M€ », « 72,1 M€ », « 152,8 M€ », total « 1 267,5M€ », p. 18 du PDF. Extrait conservé dans sources/chu/montpellier-chiffres-cles-2024-extrait.txt. Dénominateur : DREES, Les établissements de santé en 2024 (édition 2026), fiche 25 « La situation économique et financière des hôpitaux publics », texte, « en 2023). Les recettes atteignent 107,1 milliards », p. 4 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/es-2026-fiche25-extrait.txt.",
+          "date_controle": "2026-12-07",
+          "methode": "Recettes de la plaquette (1,268 Md€) ÷ recettes totales des hôpitaux publics en 2024 (107,1 Md€, DREES, édition 2026) : 1,2 %. Même dénominateur que les poids de l’AP-HP et des autres CHR publiés par la DREES : la part du CHU dans l’offreur « CHU et CHR » est cette part rapportée à leur somme. Contrôle sur l’AP-HP, dont la DREES publie le poids : la même méthode donne 9,3 % en 2022 contre 9,2 % publiés, 9,2 % en 2023 contre 9,1 % publiés ; le total des produits d’un compte financier dépasse un peu les recettes au sens de la DREES. Les recettes de la plaquette du CHU de Montpellier sont celles de l’exploitation, présentées par titres comme le compte de résultat principal : les budgets annexes n’y figurent vraisemblablement pas, ce qui minore un peu la part."
+        }
+      ],
+      "champ_court": "recettes de la plaquette « chiffres clés » (CHU de Montpellier)",
+      "principal": ["recettes_chiffres_cles"]
     },
     {
       "id": "chu_nice",
