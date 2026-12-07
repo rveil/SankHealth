@@ -3836,6 +3836,60 @@
       "principal": ["chiffre_affaires_france"]
     },
     {
+      "id": "almaviva_sante",
+      "libelle": "Almaviva Santé (groupe, Canada compris)",
+      "court": "Almaviva Santé",
+      "type": "groupe_etablissements",
+      "noeuds": ["cliniques"],
+      "champ": "Chiffre d’affaires du groupe Almaviva Santé, en millions d’euros, tel que l’indiquent ses déclarations de performance extra-financière : en 2023, 40 établissements en Île-de-France, en région Sud, en Corse et au Canada ; en 2024, périmètre de la déclaration (établissements acquis avant le 1er janvier 2024, hors Canada, Guadeloupe, Lyon et Gap) augmenté des établissements du Canada et de Gap. Le Canada est compris, sans que sa part soit publiée. Chiffre clé de présentation, non tiré des comptes consolidés. Champ différent de celui des soins hospitaliers privés de la CSBM.",
+      "mesures": [
+        {
+          "objet": "chiffre_affaires_france",
+          "valeurs": {"chiffre_affaires_france": 0.558},
+          "unite": "Md€",
+          "annee": 2023,
+          "statut": "officiel",
+          "source": "almaviva_dpef_2023",
+          "reference": "Almaviva Santé, Déclaration de performance extra-financière 2023, modèle d’affaires, liste des chiffres clés, ligne « 558 millions € de chiffre d’affaires », p. 7 du PDF. Extrait conservé dans sources/groupes-cliniques/almaviva-dpef-2023-extrait.txt.",
+          "date_controle": "2026-12-07"
+        },
+        {
+          "objet": "chiffre_affaires_france",
+          "valeurs": {"chiffre_affaires_france": 0.603},
+          "unite": "Md€",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "almaviva_dpef_2024",
+          "reference": "Almaviva Santé, Déclaration de performance extra-financière 2024, modèle d’affaires, chiffre clé « 603 millions € — Chiffre d’affaires* », note « * Périmètre DPEF et inclusion des établissements situés au Canada et à Gap » ; périmètre de la déclaration : p. 8 du PDF, p. 10 du PDF. Extrait conservé dans sources/groupes-cliniques/almaviva-dpef-2024-extrait.txt.",
+          "date_controle": "2026-12-07"
+        }
+      ],
+      "parts": [
+        {
+          "valeur": 0.031235,
+          "unite": "part",
+          "annee": 2023,
+          "statut": "calcule",
+          "source": "almaviva_dpef_2023",
+          "reference": "Almaviva Santé, Déclaration de performance extra-financière 2023, modèle d’affaires, liste des chiffres clés, ligne « 558 millions € de chiffre d’affaires », p. 7 du PDF. Extrait conservé dans sources/groupes-cliniques/almaviva-dpef-2023-extrait.txt. Dénominateur : DREES, Les établissements de santé en 2024 (édition 2026), fiche 26 « La situation économique et financière des cliniques privées à but lucratif », tableau 1 « Compte de résultat des cliniques privées depuis 2019 », lignes « Recettes (en millions d’euros) » et « Chiffre d’affaires (en % des recettes) », colonne « 2023 », p. 2 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/es-2026-fiche26-extrait.txt.",
+          "date_controle": "2026-12-07",
+          "methode": "Chiffre d’affaires du groupe, Canada compris (0,558 Md€) ÷ chiffre d’affaires de l’ensemble des cliniques privées à but lucratif en 2023 (recettes 19 762 M€ × 90,4 % = 17 865 M€, DREES) : 3,1 %. Le montant du groupe comprend ses établissements du Canada (part non publiée) : la part est un majorant de celle de ses cliniques françaises. Hypothèse : le poids du groupe dans le chiffre d’affaires des cliniques vaut pour les soins hospitaliers privés de la CSBM (qui comprennent les honoraires des praticiens libéraux en clinique, absents des deux chiffres d’affaires)."
+        },
+        {
+          "valeur": 0.03277,
+          "unite": "part",
+          "annee": 2024,
+          "statut": "calcule",
+          "source": "almaviva_dpef_2024",
+          "reference": "Almaviva Santé, Déclaration de performance extra-financière 2024, modèle d’affaires, chiffre clé « 603 millions € — Chiffre d’affaires* », note « * Périmètre DPEF et inclusion des établissements situés au Canada et à Gap » ; périmètre de la déclaration : p. 8 du PDF, p. 10 du PDF. Extrait conservé dans sources/groupes-cliniques/almaviva-dpef-2024-extrait.txt. Dénominateur : DREES, Les établissements de santé en 2024 (édition 2026), fiche 26 « La situation économique et financière des cliniques privées à but lucratif », tableau 1 « Compte de résultat des cliniques privées depuis 2019 », lignes « Recettes (en millions d’euros) » et « Chiffre d’affaires (en % des recettes) », colonne « 2024 », p. 2 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/es-2026-fiche26-extrait.txt.",
+          "date_controle": "2026-12-07",
+          "methode": "Chiffre d’affaires du groupe, Canada compris (0,603 Md€) ÷ chiffre d’affaires de l’ensemble des cliniques privées à but lucratif en 2024 (recettes 20 288 M€ × 90,7 % = 18 401 M€, DREES) : 3,3 %. Le montant du groupe comprend ses établissements du Canada (part non publiée) : la part est un majorant de celle de ses cliniques françaises. Hypothèse : le poids du groupe dans le chiffre d’affaires des cliniques vaut pour les soins hospitaliers privés de la CSBM (qui comprennent les honoraires des praticiens libéraux en clinique, absents des deux chiffres d’affaires)."
+        }
+      ],
+      "champ_court": "chiffre d’affaires France publié par le groupe",
+      "principal": ["chiffre_affaires_france"]
+    },
+    {
       "id": "spec_ophtalmologie",
       "libelle": "Ophtalmologie",
       "court": "Ophtalmologie",
@@ -6391,7 +6445,7 @@
       "id": "groupes_cliniques",
       "libelle": "Cliniques privées à but lucratif (chiffre d’affaires)",
       "noeuds": ["cliniques"],
-      "membres": ["ramsay_sante", "elsan", "vivalto_sante"],
+      "membres": ["ramsay_sante", "elsan", "vivalto_sante", "almaviva_sante"],
       "champ": "Chiffre d’affaires de l’ensemble des cliniques privées à but lucratif présentes dans la SAE (comptes déposés aux greffes des tribunaux de commerce, traitements de la DREES ; recettes × part du chiffre d’affaires dans les recettes). Les parts des groupes y sont calculées ; elles sont appliquées au poste « Soins hospitaliers privés » (p12000) de la CSBM, d’un autre champ.",
       "total_source": [
         {
@@ -6522,8 +6576,8 @@
     },
     {
       "id": "cliniques_groupes",
-      "libelle": "Cliniques privées : Almaviva Santé et autres groupes ; Vivalto Santé en 2021, 2022 et 2025 ; parts de 2025",
-      "motif": "non publié ou non consultable : aucune publication d’Almaviva Santé n’a pu être lue (sites du groupe refusés par le réseau de l’environnement de travail ; les décisions publiques de l’Autorité de la concurrence ne donnent pas de montant) ; Vivalto Santé : pas de document retrouvé pour 2021 et 2022, chiffre d’affaires France non publié pour 2025 (seule sa part, 47 %, dans le total du groupe) ; Ramsay Santé : exercice du 1er juillet au 30 juin, rattaché à l’année de sa clôture ; Elsan et Vivalto Santé : montants arrondis à 0,1 Md€. Le chiffre d’affaires de l’ensemble des cliniques privées en 2025 paraîtra dans l’édition 2027 des établissements de santé : les parts de 2024 sont reportées en 2025, signalées comme telles."
+      "libelle": "Cliniques privées : autres groupes ; Almaviva Santé en 2021, 2022 et 2025 et sans le Canada ; Vivalto Santé en 2021, 2022 et 2025 ; parts de 2025",
+      "motif": "non publié ou non consultable : Almaviva Santé, aucune déclaration de performance extra-financière retrouvée pour 2021 et 2022 (seules celles de 2023 et 2024 sont liées depuis la page RSE du groupe) ; son rapport de durabilité 2025 donne « +1 milliard € » de chiffre d’affaires, ordre de grandeur décrivant le groupe au premier trimestre 2026, acquisitions de début 2026, Canada et Italie compris (note méthodologique), non repris ; la part du Canada dans ses montants de 2023 et 2024 n’est pas publiée ; Vivalto Santé : pas de document retrouvé pour 2021 et 2022, chiffre d’affaires France non publié pour 2025 (seule sa part, 47 %, dans le total du groupe) ; Ramsay Santé : exercice du 1er juillet au 30 juin, rattaché à l’année de sa clôture ; Elsan et Vivalto Santé : montants arrondis à 0,1 Md€. Le chiffre d’affaires de l’ensemble des cliniques privées en 2025 paraîtra dans l’édition 2027 des établissements de santé : les parts de 2024 sont reportées en 2025, signalées comme telles."
     },
     {
       "id": "mg_mep_avant_2024",

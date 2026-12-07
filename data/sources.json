@@ -593,6 +593,24 @@
       "url": "https://www.vivalto-sante.fr/sites/default/files/2025-12/Declaration-de-Performance-Extra-Financiere-2024-Vivalto-Sante.pdf",
       "date_consultation": "2026-12-07",
       "note": "Présentation du groupe par pays, page 6 du PDF : chiffre d’affaires des sites français, arrondi à 0,1 Md€ ; extrait conservé dans sources/groupes-cliniques/ (voir LISEZMOI). Document public, repris avec citation de la source ; aucune licence ni condition de réutilisation n’y est mentionnée."
+    },
+    "almaviva_dpef_2023": {
+      "libelle": "Almaviva Santé — Déclaration de performance extra-financière 2023",
+      "organisme": "Almaviva Santé",
+      "titre": "Déclaration de performance extra-financière 2023",
+      "edition": "exercice 2023",
+      "url": "https://media-web-s3.s3.eu-west-par.io.cloud.ovh.net/2026/10/almaviva-sante-dpef-2023.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "Modèle d’affaires, page 7 du PDF : « 558 millions € de chiffre d’affaires » pour 40 établissements en Île-de-France, en région Sud, en Corse et au Canada ; extrait conservé dans sources/groupes-cliniques/ (voir LISEZMOI). Lien publié sur la page « Politique RSE » du site almaviva-sante.fr. Document public, repris avec citation de la source ; aucune licence ni condition de réutilisation n’y est mentionnée."
+    },
+    "almaviva_dpef_2024": {
+      "libelle": "Almaviva Santé — Déclaration de performance extra-financière 2024",
+      "organisme": "Almaviva Santé",
+      "titre": "2024 Déclaration de performance extra financière",
+      "edition": "exercice 2024",
+      "url": "https://master.almaviva-sante.com/upload/DPEF-2024.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "Modèle d’affaires, page 10 du PDF : « 603 millions € — Chiffre d’affaires* », « * Périmètre DPEF et inclusion des établissements situés au Canada et à Gap » ; périmètre de la déclaration page 8 (établissements acquis avant le 1er janvier 2024, hors Canada, Guadeloupe, Lyon et Gap). Même fichier (même empreinte) que celui lié depuis la page « Politique RSE » du site almaviva-sante.fr. Extrait conservé dans sources/groupes-cliniques/ (voir LISEZMOI). Document public, repris avec citation de la source ; aucune licence ni condition de réutilisation n’y est mentionnée."
     }
   }
 }

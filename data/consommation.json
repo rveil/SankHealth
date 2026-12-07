@@ -632,9 +632,15 @@
           "libelle": "Vivalto Santé (France)",
           "court": "Vivalto Santé",
           "organisme": "vivalto_sante"
+        },
+        {
+          "id": "almaviva_sante",
+          "libelle": "Almaviva Santé (groupe, Canada compris)",
+          "court": "Almaviva Santé",
+          "organisme": "almaviva_sante"
         }
       ],
-      "attendus": ["Almaviva Santé", "autres groupes et cliniques indépendantes"],
+      "attendus": ["autres groupes et cliniques indépendantes"],
       "lacune": "cliniques_groupes"
     },
     {

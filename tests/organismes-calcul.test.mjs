@@ -141,7 +141,7 @@ test('cliniques privées : montant du poste p12000 sans part, groupes rapportés
   assert.equal(csbm.montantRapporte, null);
   assert.equal(csbm.statut, 'officiel');
   const groupes = g.lignes.filter(l => l.type === 'groupe_etablissements');
-  assert.deepEqual(groupes.map(l => l.id).sort(), ['elsan', 'ramsay_sante', 'vivalto_sante']);
+  assert.deepEqual(groupes.map(l => l.id).sort(), ['almaviva_sante', 'elsan', 'ramsay_sante', 'vivalto_sante']);
   for (const l of groupes) {
     assert.equal(l.montantRapporte.statut, 'estime', l.id);
     assert.ok(Math.abs(l.montantRapporte.valeur - l.part.valeur * g.montantNoeud.valeur) < 1e-6, l.id);

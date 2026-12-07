@@ -139,13 +139,13 @@ test('niveau 2 : membres par parts (ATIH, DREES) et par sous-postes (DREES), sta
   assert.equal(N.detailDe('ch', 'ondam'), null);
   assert.equal(N.detailDe('mk'), null);
   assert.equal(N.membresAnnee('mk', 2023), null);
-  // cliniques privées : trois groupes (chiffre d'affaires publié), autre champ que la CSBM : estimé ; le reste dans « Autres »
+  // cliniques privées : quatre groupes (chiffre d'affaires publié), autre champ que la CSBM : estimé ; le reste dans « Autres »
   const cli24 = N.membresAnnee('cliniques', 2024);
-  assert.deepEqual(cli24.membres.map(m => m.id), ['ramsay_sante', 'elsan', 'vivalto_sante']);
+  assert.deepEqual(cli24.membres.map(m => m.id), ['ramsay_sante', 'elsan', 'vivalto_sante', 'almaviva_sante']);
   for (const m of cli24.membres) assert.equal(m.prov.statut, 'estime', m.id);
   assert.ok(cli24.autres && cli24.autres.k > 0.5, 'autres cliniques : plus de la moitié');
-  // Vivalto Santé : pas de montant publié avant 2023
-  assert.deepEqual(N.membresAnnee('cliniques', 2022).absents, ['vivalto_sante']);
+  // Vivalto Santé et Almaviva Santé : pas de montant publié avant 2023
+  assert.deepEqual(N.membresAnnee('cliniques', 2022).absents, ['vivalto_sante', 'almaviva_sante']);
   // 2025 : parts de 2024 reportées (chiffre d'affaires des cliniques non encore publié)
   assert.ok(N.membresAnnee('cliniques', 2025).membres.every(m => m.part.reportee && m.part.annee === 2024));
 });

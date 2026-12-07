@@ -366,8 +366,8 @@ test('transcription : chiffre d’affaires des groupes de cliniques et des clini
       assert.ok(page, `${g.id} ${m.annee} : page ${m.page}`);
       assert.ok(normaliser(page).includes(normaliser(m.texte)), `${g.id} ${m.annee} : « ${m.texte} »`);
       // valeur en Md€ cohérente avec le texte (millions d'euros pour Ramsay, milliards sinon)
-      const nombre = Number(m.texte.match(/^[\d ]+[.,]\d/)[0].replace(/ /g, '').replace(',', '.'));
-      assert.ok(proche(m.valeur, g.id === 'ramsay_sante' ? nombre / 1000 : nombre, 1e-9), `${g.id} ${m.annee} : ${m.valeur}`);
+      const nombre = Number(m.texte.match(/^[\d ]+([.,]\d+)?/)[0].trim().replace(/ /g, '').replace(',', '.'));
+      assert.ok(proche(m.valeur, g.id === 'ramsay_sante' || g.millions ? nombre / 1000 : nombre, 1e-9), `${g.id} ${m.annee} : ${m.valeur}`);
       if (g.id === 'ramsay_sante') {
         // ligne « France » du tableau par zone, et colonne de l'exercice
         const lignes = page.split('\n').map(normaliser);
