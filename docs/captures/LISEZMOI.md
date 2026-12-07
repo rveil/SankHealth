@@ -62,7 +62,7 @@ Dossier `niveaux/`, échelle 2, ordinateur 1512 × 760 et téléphone (iPhone 13
 
 # Captures — version 0.15.0 (modes de rémunération)
 
-Dossier `remunerations/`, produites par `node outils/captures-remunerations.mjs` : ordinateur 1440 × 900 (échelle 1), téléphone (iPhone 13, 390 × 844), JPEG.
+Dossier `remunerations/`, produites par `node outils/captures-remunerations.mjs` (refaites en version 0.20.0) : ordinateur 1440 × 900 (échelle 1), téléphone (iPhone 13, 390 × 844), JPEG.
 
 | Capture | Ce qu'elle montre |
 |---|---|
@@ -72,10 +72,10 @@ Dossier `remunerations/`, produites par `node outils/captures-remunerations.mjs`
 | `cliniques-par-mode` | Cliniques privées : séjours MCO (GHS), SMR, psychiatrie, HAD, dialyse, produits en sus, honoraires ; séjours hachurés (partage complémentaires-ménages estimé). |
 | `pharmacies-par-mode` | Famille « Pharmacies » isolée, par mode : médicaments remboursables nets des remises, honoraires de dispensation, forfaits et actes, non remboursables. |
 | `mg-fiche` | Fiche des généralistes : rubrique « Modes de rémunération » de l'année, bouton « Par mode de rémunération ». |
-| `chu-par-mode` | Version 0.16.0 : CHU et CHR par mode de rémunération (structure ex-DG estimée, hachurée). |
-| `chu-migac-fiche` | Fiche du mode « MIGAC » des CHU et CHR : part, formule, hypothèses, écart de champ. |
-| `ch-fiche` | Fiche des centres hospitaliers : rubrique des modes avec l'écart de champ. |
-| `autres-ps-fiche-lacune` | Fiche des autres auxiliaires médicaux : lacune documentée. |
+| `chu-par-mode` | CHU et CHR par mode de rémunération (structure ex-DG estimée, hachurée ; version 0.20.0 : MIGAC avec la dotation socle des MERRI des CHU). |
+| `chu-migac-fiche` | Fiche du mode « MIGAC » des CHU et CHR : part hors dotation socle, dotation socle des MERRI (Académie nationale de médecine), hypothèses, annexe 6 du PLFSS 2027 non reprise. |
+| `ch-fiche` | Fiche des centres hospitaliers : rubrique des modes avec l'écart de champ et son explication (déficit des hôpitaux publics). |
+| `autres-ps-fiche-lacune` | Fiche des autres auxiliaires médicaux : lacune documentée (fiche 17, tableaux 1 et 3). |
 | `mg-par-mode-telephone` | Vue par mode au téléphone. |
 
 # Captures — démo enrichie (version 0.17.0)
