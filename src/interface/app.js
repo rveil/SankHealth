@@ -74,7 +74,7 @@ export class App extends Component {
     super(props);
     // État initial : celui de l'adresse (lot 3), vue par défaut sinon.
     this.state = {
-      Wc: 1400, Hc: 720,
+      Wc: 1400, Hc: 720, marge: 24,
       ...this.etatDeLAdresse(),
       hoverNode: null,
       reglagesOuverts: false, menuPartager: false, legendeOuverte: false, presentation: false, exportEnCours: false, lienCopie: null,
@@ -129,7 +129,7 @@ export class App extends Component {
     }
     this.observateur = new ResizeObserver(es => {
       const r = es[0].contentRect;
-      this.setState({ Wc: Math.round(r.width), Hc: Math.round(r.height) });
+      this.setState({ Wc: Math.round(r.width), Hc: Math.round(r.height), marge: matchMedia('(max-width: 1100px)').matches ? 16 : 24 });
     });
     if (this.conteneur) this.observateur.observe(this.conteneur);
     window.addEventListener('pointermove', this.onMove);

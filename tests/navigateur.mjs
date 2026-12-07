@@ -57,7 +57,24 @@ export async function ouvrir(env, { volet = 'ouvert', ...options } = {}) {
   await page.route(url => !url.href.startsWith(env.origine + '/') && url.protocol !== 'data:' && url.protocol !== 'blob:', route => route.abort());
   await page.goto(env.adresse);
   await page.waitForSelector('[data-noeud]', { timeout: 30000 });
+  // le volet déplié par le script d'initialisation réduit la zone du diagramme
+  if (volet === 'ouvert') await page.locator('#hf-reglages:not([hidden])').waitFor();
+  await dessinAJour(page);
   return { page, contexte, journal };
+}
+
+// Attend que le diagramme soit redessiné à la taille de sa zone. Après un
+// changement de mise en page (volet, présentation, carte de lecture), la zone
+// change d'abord ; le dessin suit à l'image suivante (ResizeObserver). Entre
+// les deux, le dessin précédent est étiré dans la nouvelle zone : une mesure
+// prise à ce moment-là (taille des textes, positions) est fausse.
+export function dessinAJour(page) {
+  return page.waitForFunction(() => {
+    const svg = document.querySelector('.hf-diagramme svg'), zone = document.querySelector('.hf-diagramme');
+    if (!svg || !zone) return false;
+    const r = zone.getBoundingClientRect(), v = svg.viewBox.baseVal;
+    return r.height > 0 && v.height > 0 && Math.abs(v.width / v.height - r.width / r.height) < 0.01;
+  });
 }
 
 // Débordement horizontal de la page (en pixels CSS).

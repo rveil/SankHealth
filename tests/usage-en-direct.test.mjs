@@ -5,7 +5,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { SAUT, playwright, demarrer, ouvrir, debordement, gesteTactile, chevauchementsLibelles, partager } from './navigateur.mjs';
+import { SAUT, playwright, demarrer, ouvrir, debordement, gesteTactile, chevauchementsLibelles, partager, dessinAJour } from './navigateur.mjs';
 import { lireCsv, ENTETES } from '../src/export-csv.js';
 
 const nombre = s => Number(s.replace(',', '.'));
@@ -270,6 +270,7 @@ test('clavier, tableau des flux, exports, présentation, légende', { skip: SAUT
       assert.ok(!(await page.locator('.hf-entete').isVisible()), 'en-tête masqué');
       assert.ok(!(await page.getByRole('button', { name: 'ONDAM', exact: true }).isVisible()), 'réglages masqués');
       assert.ok(!(await page.locator('.hf-indicateurs').isVisible()), 'indicateurs masqués');
+      await dessinAJour(page);
       const apres = await taillePolice();
       assert.ok(apres > avant * 1.2, `textes agrandis : ${avant} → ${apres}`);
       const d = await page.locator('.hf-diagramme').boundingBox();
@@ -476,10 +477,7 @@ test('page d’arrivée : un seul écran, volet replié, étiquettes, menu, lég
 
     await t.test('alignements : diagramme sur la marge de la page, titres de colonnes sur leurs nœuds', async () => {
       // le diagramme est redessiné à la taille de sa zone (après le repli de la légende)
-      await page.waitForFunction(() => {
-        const svg = document.querySelector('.hf-diagramme svg'), r = document.querySelector('.hf-diagramme').getBoundingClientRect();
-        return Math.abs(svg.viewBox.baseVal.height - r.height) < 1 && Math.abs(svg.viewBox.baseVal.width - r.width) < 1;
-      });
+      await dessinAJour(page);
       const m = await page.evaluate(() => {
         const g = s => document.querySelector(s).getBoundingClientRect().left;
         const svg = document.querySelector('.hf-diagramme svg');
@@ -491,6 +489,27 @@ test('page d’arrivée : un seul écran, volet replié, étiquettes, menu, lég
       assert.ok(Math.abs(m.colonnes[0] - m.titre) <= 1, `premier nœud : ${m.colonnes[0]} ; titre de la page : ${m.titre}`);
       assert.deepEqual(m.titres.map(x => x.texte), ['FINANCEURS', 'OFFREURS DE SOINS', 'INTERMÉDIAIRES', 'DESTINATIONS']);
       m.titres.forEach((x, c) => assert.ok(Math.abs(x.x - m.colonnes[c]) <= 1.5, `${x.texte} : ${x.x} ; nœuds : ${m.colonnes[c]}`));
+    });
+
+    await t.test('diagramme réduit (volet déplié et vue filtrée, téléphone) : même marge que la page, sans défilement à l’ordinateur', async () => {
+      for (const [w, h] of [[1512, 760], [390, 844]]) {
+        const { page: p, contexte } = await ouvrir(env, { viewport: { width: w, height: h } });
+        await p.goto(env.adresse + '?financeur=menages');
+        await p.waitForSelector('[data-noeud]');
+        await p.locator('#hf-reglages:not([hidden])').waitFor();
+        await dessinAJour(p);
+        assert.ok(await p.evaluate(() => document.querySelector('.hf-diagramme svg').viewBox.baseVal.width > document.querySelector('.hf-diagramme').getBoundingClientRect().width + 1), 'dessin réduit');
+        const m = await p.evaluate(() => {
+          const r = document.querySelector('.hf-root');
+          return {
+            defile: r.scrollHeight - r.clientHeight, titre: document.querySelector('.hf-entete h1').getBoundingClientRect().left,
+            noeud: Math.min(...[...document.querySelectorAll('.hf-diagramme [data-noeud][data-col="0"] rect')].map(x => x.getBoundingClientRect().left)),
+          };
+        });
+        assert.ok(Math.abs(m.noeud - m.titre) <= 1, `${w} px, premier nœud : ${m.noeud} ; titre de la page : ${m.titre}`);
+        if (w > 1100) assert.equal(m.defile, 0, 'aucun défilement vertical, volet déplié');
+        await contexte.close();
+      }
     });
 
     await t.test('aide : gestes et raccourcis', async () => {

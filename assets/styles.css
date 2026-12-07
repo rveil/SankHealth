@@ -206,7 +206,7 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 /* ---- Diagramme ---- */
 /* Hauteur : ce qui reste de la fenêtre. Sous 520 px, le diagramme est dessiné à
    sa taille minimale puis réduit (App.taille) ; sous 400 px, la page défile. */
-.hf-scene { flex: 1 1 auto; min-height: 400px; display: flex; }
+.hf-scene { flex: 1 1 auto; min-height: 380px; display: flex; }
 .hf-diagramme { position: relative; flex: 1 1 auto; min-width: 0; overflow: hidden; background: var(--bg); }
 .hf-diagramme svg { display: block; }
 .hf-infobulle {
