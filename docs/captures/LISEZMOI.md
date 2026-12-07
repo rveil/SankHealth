@@ -72,10 +72,13 @@ Dossier `remunerations/`, produites par `node outils/captures-remunerations.mjs`
 | `cliniques-par-mode` | Cliniques privées : séjours MCO (GHS), SMR, psychiatrie, HAD, dialyse, produits en sus, honoraires ; séjours hachurés (partage complémentaires-ménages estimé). |
 | `pharmacies-par-mode` | Famille « Pharmacies » isolée, par mode : médicaments remboursables nets des remises, honoraires de dispensation, forfaits et actes, non remboursables. |
 | `mg-fiche` | Fiche des généralistes : rubrique « Modes de rémunération » de l'année, bouton « Par mode de rémunération ». |
-| `ch-fiche-lacune` | Fiche des centres hospitaliers : lacune documentée (valorisation au coût de production). |
+| `chu-par-mode` | Version 0.16.0 : CHU et CHR par mode de rémunération (structure ex-DG estimée, hachurée). |
+| `chu-migac-fiche` | Fiche du mode « MIGAC » des CHU et CHR : part, formule, hypothèses, écart de champ. |
+| `ch-fiche` | Fiche des centres hospitaliers : rubrique des modes avec l'écart de champ. |
+| `autres-ps-fiche-lacune` | Fiche des autres auxiliaires médicaux : lacune documentée. |
 | `mg-par-mode-telephone` | Vue par mode au téléphone. |
 
-# Captures — démo enrichie et vidéo (version 0.16.0)
+# Captures — démo enrichie et vidéo (version 0.17.0)
 
 Dossier `demo/`, produit par `node outils/captures-demo.mjs`. Ordinateur 1280 × 720 ; téléphone 390 × 844.
 
