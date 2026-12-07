@@ -1,0 +1,74 @@
+===== Page 3 du PDF =====
+                                                                                         Les soins hospitaliers privés         09
+
+
+
+
+Tableau 2 Rémunérations des praticiens en clinique par catégorie en 2025
+
+                                                                                                       En millions d’euros
+                                                     Évolution 2025          Structure 2025   Taux de dépassements 2025
+                                 2024       2025
+                                                         (en %)                  (en %)                 (en %)
+ Ensemble                        6 775     7 090             4,7                 100,0                     39,0
+ Spécialités de médecine         2 648     2 774             4,8                  39,1                     31,3
+ Spécialités de chirurgie        2 052     2 178             6,1                  30,7                     72,5
+ Spécialités
+                                  812       834              2,6                  11,8                     72,7
+ médico-chirurgicales
+ Laboratoires de biologie
+                                  350       335              -4,2                 4,7                      0,0
+ médicale
+ Médecins généralistes            408       454              11,3                 6,4                      1,3
+ Spécialités de plateaux
+                                  287       298              3,8                  4,2                      0,2
+ techniques
+ Kinésithérapeutes                160       164              2,5                  2,3                      0,2
+ Autres professionnels1            57        54              -6,3                 0,8                      5,8
+1. La catégorie « Autres professionnels » regroupe notamment les sage-femmes, les chirurgiens-dentistes, les infirmiers, les
+orthophonistes, les orthoptistes et les pédicures-podologues.
+Note > Les rémunérations des praticiens comprennent les honoraires, la prise en charge de cotisations ainsi que les contrats
+et rémunérations assimilées. Le taux de dépassements rapporte les dépassements d’honoraires au tarif opposable, défini
+comme la somme de la part légale et du ticket modérateur légal.
+Lecture > En 2025, les rémunérations des praticiens en clinique atteignent 7,1 milliards d’euros, en hausse de 4,7 %. Les
+spécialités de médecine en représentent 39,1 % et les spécialités de chirurgie 30,7 %. Le taux de dépassements s’établit à
+39,0 %.
+Source > Drees, comptes de la santé.
+
+
+Tableau 3 Décomposition de la dépense de soins hospitaliers privés
+
+                                                                                                       En millions d’euros
+                                                                                          Structure 2025     Évolution 2025
+                                2021       2022       2023          2024        2025
+                                                                                              (en %)             (en %)
+ Rémunérations des
+                                5 959      6 156      6 568         6 775       7 090          25,4               4,7
+ praticiens
+ Honoraires des praticiens      5 644      5 834      6 268         6 451       6 732          24,1               4,4
+ Prise en charge des
+                                 146        154        131           129         130           0,5                0,2
+ cotisations
+ Contrats et assimilés           169        168        169           195         229           0,8                17,5
+ Rémunérations des
+                               17 974     18 523     19 566         20 038     20 442          73,3               2,0
+ cliniques
+ MCO                           10 924     10 894     11 549         11 330     11 516          41,3               1,6
+ SMR                            2 308      2 636      2 709         3 112       3 234          11,6               3,9
+ PSY                             953        990       1 029         1 072       1 092          3,9                1,9
+ HAD                             859        918       1 018         1 130       1 131          4,1                0,1
+ Dialyse                        1 400      1 451      1 505         1 531       1 545          5,5                0,9
+ Médicaments en sus              669        719        786           887         903           3,2                1,9
+ Dispositifs médicaux
+                                 861        914        970           977        1 021          3,7                4,5
+ en sus
+ Cures thermales                 219        299        346           371         371           1,3                0,0
+ Ensemble                      24 151     24 977     26 480         27 184     27 904         100,0               2,6
+Note > Les médicaments et les dispositifs médicaux en sus sont présentés nets des remises conventionnelles ou d’accès
+dérogatoires versées par les laboratoires pharmaceutiques à l’Assurance maladie.
+Source > Drees, comptes de la santé.
+
+
+
+
+                     Les dépenses de santé en 2025 > Édition 2026 > Drees                                                75

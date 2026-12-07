@@ -55,7 +55,7 @@ export class Explorer extends Component {
     const libType = type ? (TYPES.find(t => t.id === e.type) || {}).libelle : null;
     const organisme = e.type === 'organismes';
     const part = organisme ? e.champCourt : e.part != null ? `${pct(e.part, 1)} ${dePerimetre(M.PERIMETRES[e.perimetre].libelle)}` : M.PERIMETRES[e.perimetre].libelle;
-    return html`<li key=${e.type + e.id} class=${'hf-explorer-ligne' + (e.niveau ? ' sous' : '')}>
+    return html`<li key=${e.type + e.id} class=${'hf-explorer-ligne' + (e.niveau ? ' sous' : '') + (e.niveau > 1 ? ' sous2' : '')}>
       <button type="button" data-entite=${e.id} onClick=${() => this.ouvrir(e)}>
         <span class="nom">${e.libelle}${libType ? html`<span class="type"> · ${libType}</span>` : null}</span>
         <span class="hf-num montant">${e.montant != null ? (organisme ? md(e.montant) : fmt(e.montant)) : '—'}</span>

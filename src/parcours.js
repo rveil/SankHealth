@@ -35,7 +35,7 @@ export function variablesParcours(modele, donnees, annee) {
     v[nom + '_part'] = pct(n.value, total);
   };
   noeud(agr, 'secu', 'secu'); noeud(agr, 'amc', 'amc'); noeud(agr, 'menages', 'menages');
-  noeud(agr, 'agg_es_pub', 'hop_pub'); noeud(agr, 'agg_es_priv', 'hop_priv'); noeud(agr, 'agg_med', 'med');
+  noeud(agr, 'agg_es_pub', 'hop_pub'); noeud(agr, 'agg_espic', 'espic'); noeud(agr, 'agg_es_priv', 'hop_priv'); noeud(agr, 'agg_med', 'med');
   noeud(agr, 'agg_pharma', 'pharma'); noeud(agr, 'agg_paramed', 'paramed');
   noeud(agr, 'agg_salaires', 'salaires'); noeud(agr, 'agg_revenus', 'revenus'); noeud(agr, 'agg_biens_dest', 'biens');
   noeud(det, 'mg', 'mg'); noeud(det, 'mk', 'mk');

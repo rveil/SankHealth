@@ -315,6 +315,15 @@
       "date_consultation": "2026-12-06",
       "note": "Produits versés par l’assurance maladie (titre 1, y compris forfaits et dotations) par catégorie d’établissement : tableau « Champ complet » de l’annexe 1, p. 27 du PDF. Extrait conservé dans sources/atih/ (voir LISEZMOI)."
     },
+    "atih_cf_2023": {
+      "libelle": "ATIH — Situation financière des établissements de santé en 2023",
+      "organisme": "ATIH (Agence technique de l’information sur l’hospitalisation)",
+      "titre": "Situation financière des établissements de santé en 2023 — secteurs public et privé non lucratif, synthèse",
+      "edition": "Comptes financiers 2023 (note publiée le 15 janvier 2026)",
+      "url": "https://www.atih.sante.fr/sites/default/files/content/documents/analyse_de_la_situation_financiere_2023.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "Produits versés par l’assurance maladie (titre 1) des établissements publics et privés à but non lucratif du périmètre retenu : 86,0 Md€ (partie 7, p. 9 du PDF). Nouveau format : la note ne publie plus le tableau « Champ complet » par catégorie d’établissement. Extrait conservé dans sources/atih/ (voir LISEZMOI, conditions de réutilisation comprises)."
+    },
     "drees_oc_2025": {
       "libelle": "DREES — Rapport 2025 sur la situation financière des organismes complémentaires assurant une couverture santé",
       "organisme": "DREES",
@@ -327,11 +336,11 @@
     "aphp_cf_2023": {
       "libelle": "AP-HP — Comptes financiers 2023",
       "organisme": "Assistance publique – Hôpitaux de Paris",
-      "titre": "Comptes financiers 2023 de l’AP-HP",
-      "edition": null,
+      "titre": "Comptes financiers 2023 de l’AP-HP (édités le 14/06/2024)",
+      "edition": "exercice 2023, édité le 14 juin 2024",
       "url": "https://www.aphp.fr/sites/default/files/comptes_financiers_2023_0.pdf",
-      "date_consultation": null,
-      "note": "Non consulté : le site de l’AP-HP est inaccessible depuis l’environnement de travail. Adresse relevée par une recherche. À consulter pour isoler l’AP-HP de la catégorie « CHU » de l’ATIH."
+      "date_consultation": "2026-12-07",
+      "note": "PDF de 225 pages téléchargé le 7 décembre 2026 (empreinte SHA-256 5004d4d7a35f5fb175a26784fd95abe486cc8e73500b93176e506d50e712e4aa) ; page 10 conservée dans sources/aphp/cf-2023-extrait.txt. Reprise : total des produits de l’établissement, toutes activités confondues, exercices 2023 et 2022. Les produits versés par l’assurance maladie (titre 1) n’ont pas été rapprochés de la catégorie « CHU » de l’ATIH. Document public, repris avec citation de la source ; aucune licence relevée dans les pages lues."
     },
     "drees_oc_comptes": {
       "libelle": "DREES — Organismes complémentaires santé, comptes détaillés (rapport 2025)",
@@ -377,6 +386,438 @@
       "url": "https://data.drees.solidarites-sante.gouv.fr/explore/dataset/la-demographie-des-professionnels-de-sante-depuis-2012/information/",
       "date_consultation": "2026-12-06",
       "note": "Pièces jointes « Médecins », « Masseurs-kinésithérapeutes », « Sages-femmes », « Chirurgiens-dentistes » (RPPS), onglet Effectifs. Pas de série infirmière au 1er janvier."
+    },
+    "drees_cns2026_f12": {
+      "libelle": "DREES — Comptes de la santé 2026, fiche 12 « Les soins des médecins spécialistes »",
+      "organisme": "DREES",
+      "titre": "Les dépenses de santé en 2025 — Édition 2026, fiche 12 : les soins des médecins spécialistes",
+      "edition": "Les dépenses de santé en 2025, édition 2026 (septembre 2026)",
+      "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2026-09/CNS2026%20-%20Fiche%2012%20-%20Les%20soins%20des%20m%C3%A9decins%20sp%C3%A9cialistes.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "Tableau 1 (soins courants des médecins spécialistes en ville, 2015 à 2025) et tableau 2 (décomposition par spécialité en 2025, colonne « Total ») : pages 1 et 3 du PDF de la fiche, extraits conservés dans sources/drees-fiches/ (voir LISEZMOI). Licence Ouverte 2.0 (Etalab)."
+    },
+    "drees_cns2026_f11": {
+      "libelle": "DREES — Comptes de la santé 2026, fiche 11 « Les soins des médecins généralistes »",
+      "organisme": "DREES",
+      "titre": "Les dépenses de santé en 2025 — Édition 2026, fiche 11 : les soins des médecins généralistes",
+      "edition": "Les dépenses de santé en 2025, édition 2026 (septembre 2026)",
+      "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2026-09/CNS2026%20-%20Fiche%2011%20-%20Les%20soins%20des%20m%C3%A9decins%20g%C3%A9n%C3%A9ralistes.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "Tableau 1 (soins courants des médecins généralistes, 2015 à 2025) et tableau 4 (décomposition par type de médecin généraliste en 2025, dont médecins à expertise particulière) : pages 1 et 4 du PDF de la fiche, extraits conservés dans sources/drees-fiches/ (voir LISEZMOI). Licence Ouverte 2.0 (Etalab)."
+    },
+    "drees_cns2025_f04": {
+      "libelle": "DREES — Comptes de la santé 2025, fiche 4 « Les soins des médecins généralistes »",
+      "organisme": "DREES",
+      "titre": "Les dépenses de santé en 2024 — Édition 2025, fiche 4 : les soins des médecins généralistes",
+      "edition": "Les dépenses de santé en 2024, édition 2025 (septembre 2025)",
+      "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2025-09/CNS%20-%20Fiche%2004%20-%20Les%20soins%20des%20m%C3%A9decins%20g%C3%A9n%C3%A9ralistes.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "Tableau 4 (décomposition par type de médecin généraliste en 2024, dont médecins à expertise particulière), page 5 du PDF de la fiche ; extrait conservé dans sources/drees-fiches/ (voir LISEZMOI). Édition antérieure à celle du jeu cns_financement : le total en ville de 2024 (11 283 M€) y diffère de celui de l’édition 2026 (11 391 M€). Licence Ouverte 2.0 (Etalab)."
+    },
+    "drees_cns2025_f05": {
+      "libelle": "DREES — Comptes de la santé 2025, fiche 5 « Les soins des médecins spécialistes »",
+      "organisme": "DREES",
+      "titre": "Les dépenses de santé en 2024 — Édition 2025, fiche 5 : les soins des médecins spécialistes",
+      "edition": "Les dépenses de santé en 2024, édition 2025 (fiche mise en ligne en décembre 2025)",
+      "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2025-12/CNS%20-%20Fiche%2005%20-%20Les%20soins%20des%20m%C3%A9decins%20sp%C3%A9cialistes.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "Tableau 1 (soins courants des spécialistes, 2014 à 2024) et tableau 2 (décomposition par spécialité en 2024, colonne « Total en ville ») : pages 1 et 3 du PDF de la fiche ; extrait conservé dans sources/drees-fiches/ (voir LISEZMOI). Nomenclature et champ antérieurs à l’édition 2026 : total en ville de 11 830 M€, anatomo-cytopathologie, stomatologie et spécialités non classées comprises ; chirurgie orthopédique non isolée. Les pages 1 et 3 sont identiques à celles de la version de septembre 2025 de la fiche. Licence Ouverte 2.0 (Etalab)."
+    },
+    "drees_cns2024_f05": {
+      "libelle": "DREES — Comptes de la santé 2024, fiche 5 « Les soins des médecins spécialistes »",
+      "organisme": "DREES",
+      "titre": "Les dépenses de santé en 2023 — Édition 2024, fiche 5 : les soins des médecins spécialistes",
+      "edition": "Les dépenses de santé en 2023, édition 2024",
+      "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2025-02/CNS24%20-%20Fiche%2005%20-%20Les%20soins%20des%20m%C3%A9decins%20sp%C3%A9cialistes.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "Tableau 1 (soins courants des spécialistes, 2013 à 2023) et tableau 3 (décomposition par spécialités, 2021 à 2023) : pages 1 et 5 du PDF de la fiche ; extrait conservé dans sources/drees-fiches/ (voir LISEZMOI). Nomenclature et champ antérieurs à l’édition 2026 : le total du tableau 3 comprend l’imagerie médicale, l’anatomo-cytopathologie, la stomatologie et les spécialités non classées. Licence Ouverte 2.0 (Etalab)."
+    },
+    "drees_cns2026_f09": {
+      "libelle": "DREES — Comptes de la santé 2026, fiche 9 « Les soins hospitaliers privés »",
+      "organisme": "DREES",
+      "titre": "Les dépenses de santé en 2025 — Édition 2026, fiche 9 : les soins hospitaliers privés",
+      "edition": "Les dépenses de santé en 2025, édition 2026 (septembre 2026)",
+      "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2026-09/CNS2026%20-%20Fiche%2009%20-%20Les%20soins%20hospitaliers%20priv%C3%A9s.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "Tableau 2 (rémunérations des praticiens en clinique par catégorie, 2024 et 2025) : page 3 du PDF de la fiche ; extrait conservé dans sources/drees-fiches/ (voir LISEZMOI). Sert seulement au rapprochement des honoraires de l’Assurance Maladie avec les comptes de la santé. Licence Ouverte 2.0 (Etalab)."
+    },
+    "ameli_honoraires": {
+      "libelle": "Assurance Maladie — Honoraires des professionnels de santé libéraux (data.ameli.fr)",
+      "organisme": "Caisse nationale de l’Assurance Maladie",
+      "titre": "Professionnels de santé libéraux : montants des honoraires par territoire (département, région)",
+      "edition": "jeu « honoraires », mis à jour le 28 octobre 2026 (données 2025 ajoutées le 12 octobre 2026)",
+      "url": "https://data.ameli.fr/api/explore/v2.1/catalog/datasets/honoraires/exports/csv?use_labels=false",
+      "date_consultation": "2026-12-07",
+      "note": "Lignes France entière (région 99, département 999) des médecins, 2021 à 2025 : honoraires sans dépassement et dépassements, en euros ; extrait conservé dans sources/assurance-maladie-honoraires/ (voir LISEZMOI, avec l’adresse de l’export et l’empreinte du fichier complet). Statistiques agrégées publiques issues du SNDS, publiées par l’Assurance Maladie ; aucun accès à la base. Sert aux parts des généralistes MEP et hors MEP de 2021 à 2023 et au rapprochement avec les comptes de la santé. Licence : Open Database License (ODbL) 1.0, d’après la fiche du jeu."
+    },
+    "drees_es2023_f07": {
+      "libelle": "DREES — Les établissements de santé en 2021, fiche 7 « La situation économique et financière des hôpitaux publics »",
+      "organisme": "DREES",
+      "titre": "Les établissements de santé en 2021 (Les Dossiers de la DREES n° 111) — fiche 7 : la situation économique et financière des hôpitaux publics",
+      "edition": "Édition 2023 (juillet 2023), données 2021",
+      "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2023-07/7%20-%20La%20situation%20%C3%A9conomique%20et%20financi%C3%A8re%20des%20h%C3%B4pitaux%20publics.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "Tableau 1 « Excédent ou déficit des hôpitaux publics », colonne « Poids dans les recettes (%) » : poids de l’AP-HP et des autres centres hospitaliers régionaux dans les recettes de l’ensemble des hôpitaux publics (hors service de santé des armées). Extrait de la page conservé dans sources/drees-fiches/ (voir LISEZMOI). Licence Ouverte 2.0 (Etalab)."
+    },
+    "drees_es2024_f27": {
+      "libelle": "DREES — Les établissements de santé en 2022, fiche 27 « La situation économique et financière des hôpitaux publics »",
+      "organisme": "DREES",
+      "titre": "Les établissements de santé en 2022 — Édition 2024, fiche 27 : la situation économique et financière des hôpitaux publics",
+      "edition": "Édition 2024 (juillet 2024), données 2022",
+      "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2024-07/ES24%20-%20Fiche%2027%20-%20La%20situation%20%C3%A9conomique%20et%20financi%C3%A8re%20des%20h%C3%B4pitaux%20publics.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "Tableau 1 « Excédent ou déficit des hôpitaux publics », colonne « Poids dans les recettes (%) » : poids de l’AP-HP et des autres centres hospitaliers régionaux dans les recettes de l’ensemble des hôpitaux publics (hors service de santé des armées). Extrait de la page conservé dans sources/drees-fiches/ (voir LISEZMOI). Licence Ouverte 2.0 (Etalab)."
+    },
+    "drees_es2025_f23": {
+      "libelle": "DREES — Les établissements de santé en 2023, fiche 23 « La situation économique et financière des hôpitaux publics »",
+      "organisme": "DREES",
+      "titre": "Les établissements de santé en 2023 — Édition 2025, fiche 23 : la situation économique et financière des hôpitaux publics",
+      "edition": "Édition 2025 (juillet 2025), données 2023",
+      "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2025-07/ES%202025%20-%20Fiche%2023%20-%20La%20situation%20%C3%A9conomique%20et%20financi%C3%A8re%20des%20h%C3%B4pitaux%20publics.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "Tableau 1 « Excédent ou déficit des hôpitaux publics », colonne « Poids dans les recettes (%) » : poids de l’AP-HP et des autres centres hospitaliers régionaux dans les recettes de l’ensemble des hôpitaux publics (hors service de santé des armées). Extrait de la page conservé dans sources/drees-fiches/ (voir LISEZMOI). Licence Ouverte 2.0 (Etalab)."
+    },
+    "drees_es2026_f25": {
+      "libelle": "DREES — Les établissements de santé en 2024, fiche 25 « La situation économique et financière des hôpitaux publics »",
+      "organisme": "DREES",
+      "titre": "Les établissements de santé en 2024 — Édition 2026, fiche 25 : la situation économique et financière des hôpitaux publics",
+      "edition": "Édition 2026 (juillet 2026), données 2024",
+      "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2026-07/ES%202026%20-%20Fiche%2025%20-%20La%20situation%20%C3%A9conomique%20et%20financi%C3%A8re%20des%20h%C3%B4pitaux%20publics.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "Tableau 1 « Excédent ou déficit des hôpitaux publics », colonne « Poids dans les recettes (%) » : poids de l’AP-HP et des autres centres hospitaliers régionaux dans les recettes de l’ensemble des hôpitaux publics (hors service de santé des armées). Extrait de la page conservé dans sources/drees-fiches/ (voir LISEZMOI). Licence Ouverte 2.0 (Etalab)."
+    },
+    "drees_es2026_a02": {
+      "libelle": "DREES — Les établissements de santé en 2024, annexe 2 « Cadre juridique et institutionnel des établissements de santé »",
+      "organisme": "DREES",
+      "titre": "Les établissements de santé en 2024 — Édition 2026, annexe 2 : cadre juridique et institutionnel des établissements de santé",
+      "edition": "Édition 2026 (juillet 2026)",
+      "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2026-07/ES%202026%20-%20Annexe%202%20-%20Cadre%20juridique%20et%20institutionnel%20des%20%C3%A9tablissements%20de%20sant%C3%A9.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "Page 1 du PDF : définition des centres hospitaliers régionaux (CHR, liste établie par décret, article L. 6141-2 du CSP) et des CHU (CHR ayant passé une convention avec une université) ; « Aujourd’hui, 31 des 32 CHR sont des CHU ». Sert à vérifier le contenu de la catégorie « Autres CHR » de la fiche 25 (AP-HP : 1 établissement ; autres CHR : 31). Extrait de la page conservé dans sources/drees-fiches/ (voir LISEZMOI). Licence Ouverte 2.0 (Etalab)."
+    },
+    "drees_es2026_f26": {
+      "libelle": "DREES — Les établissements de santé 2026, fiche 26 « La situation économique et financière des cliniques privées à but lucratif »",
+      "organisme": "DREES",
+      "titre": "Les établissements de santé en 2024 — Édition 2026, fiche 26 : la situation économique et financière des cliniques privées à but lucratif",
+      "edition": "Les établissements de santé en 2024, édition 2026 (juillet 2026)",
+      "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2026-07/ES%202026%20-%20Fiche%2026%20-%20La%20situation%20%C3%A9conomique%20et%20financi%C3%A8re%20des%20cliniques%20priv%C3%A9es%20%C3%A0%20but%20lucratif.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "Tableau 1 (compte de résultat des cliniques privées, 2019 à 2024 : recettes et part du chiffre d’affaires dans les recettes ; 2024 provisoire) : page 2 du PDF de la fiche ; extrait conservé dans sources/drees-fiches/ (voir LISEZMOI). Licence Ouverte 2.0 (Etalab)."
+    },
+    "ramsay_urd_2021": {
+      "libelle": "Ramsay Santé — Document d’enregistrement universel 2021",
+      "organisme": "Ramsay Santé",
+      "titre": "Document d’enregistrement universel 2021, incluant le rapport financier annuel au 30 juin 2021",
+      "edition": "exercice du 1er juillet 2020 au 30 juin 2021, déposé auprès de l’AMF le 29 octobre 2021",
+      "url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/324/8888/01/FC324424062_20211029.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "Note 4.2 « Informations relatives aux zones géographiques », ligne « France » : page 73 du PDF ; extrait conservé dans sources/groupes-cliniques/ (voir LISEZMOI). Flux de l’information réglementée de l’AMF diffusé par la DILA. Document public, repris avec citation de la source ; aucune licence ni condition de réutilisation n’y est mentionnée."
+    },
+    "ramsay_urd_2023": {
+      "libelle": "Ramsay Santé — Document d’enregistrement universel 2023",
+      "organisme": "Ramsay Santé",
+      "titre": "Document d’enregistrement universel 2023, incluant le rapport financier annuel",
+      "edition": "exercice du 1er juillet 2022 au 30 juin 2023",
+      "url": "https://www.ramsaysante.fr/sites/default/files/pdf/GDS2023_URD_FR.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "Note 4.2 « Informations relatives aux zones géographiques », ligne « France », exercices 2022-2023 et 2021-2022 : page 72 du PDF ; extrait conservé dans sources/groupes-cliniques/ (voir LISEZMOI). Document public, repris avec citation de la source ; aucune licence ni condition de réutilisation n’y est mentionnée."
+    },
+    "ramsay_urd_2024": {
+      "libelle": "Ramsay Santé — Document d’enregistrement universel 2024",
+      "organisme": "Ramsay Santé",
+      "titre": "Document d’enregistrement universel 2024, incluant le rapport financier annuel",
+      "edition": "exercice du 1er juillet 2023 au 30 juin 2024",
+      "url": "https://www.ramsaysante.fr/sites/default/files/pdf/DEU-2024-30-10-24.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "Note 4.2 « Informations relatives aux zones géographiques », ligne « France » : page 72 du PDF ; extrait conservé dans sources/groupes-cliniques/ (voir LISEZMOI). Document public, repris avec citation de la source ; aucune licence ni condition de réutilisation n’y est mentionnée."
+    },
+    "ramsay_urd_2025": {
+      "libelle": "Ramsay Santé — Document d’enregistrement universel 2025 (ESEF)",
+      "organisme": "Ramsay Santé",
+      "titre": "Document d’enregistrement universel 2025, version au format ESEF (XHTML)",
+      "edition": "exercice du 1er juillet 2024 au 30 juin 2025, déposé auprès de l’AMF le 29 octobre 2025",
+      "url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/324/8888/01/FC324601659_20251029.zip",
+      "date_consultation": "2026-12-07",
+      "note": "Archive du dépôt ESEF (pas de version PDF consultée) : note 5.1 « Chiffre d’affaires », tableau par zone géographique, ligne « France » ; extrait textuel conservé dans sources/groupes-cliniques/ (voir LISEZMOI). Flux de l’information réglementée de l’AMF diffusé par la DILA. Document public, repris avec citation de la source ; aucune licence ni condition de réutilisation n’y est mentionnée."
+    },
+    "elsan_dpef_2021": {
+      "libelle": "Elsan — Déclaration de performance extra-financière 2021",
+      "organisme": "Elsan",
+      "titre": "Déclaration de performance extra-financière 2021",
+      "edition": "exercice 2021",
+      "url": "https://www.elsan.care/sites/default/files/DPEF%202021%20ELSAN%20INTERACTIVE_0.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "Page 5 du PDF (chiffre d’affaires arrondi à 0,1 Md€) ; extrait conservé dans sources/groupes-cliniques/ (voir LISEZMOI). Document public, repris avec citation de la source ; aucune licence ni condition de réutilisation n’y est mentionnée."
+    },
+    "elsan_dpef_2022": {
+      "libelle": "Elsan — Déclaration de performance extra-financière 2022",
+      "organisme": "Elsan",
+      "titre": "Déclaration de performance extra-financière 2022",
+      "edition": "exercice 2022",
+      "url": "https://res.cloudinary.com/dpkkwt8w0/image/upload/DPEF%20ELSAN%202022_INTERACTIF.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "Page 6 du PDF (chiffre d’affaires arrondi à 0,1 Md€) ; extrait conservé dans sources/groupes-cliniques/ (voir LISEZMOI). Lien publié sur la page RSE du site elsan.care. Document public, repris avec citation de la source ; aucune licence ni condition de réutilisation n’y est mentionnée."
+    },
+    "elsan_dpef_2023": {
+      "libelle": "Elsan — Déclaration de performance extra-financière 2023",
+      "organisme": "Elsan",
+      "titre": "Déclaration de performance extra-financière 2023",
+      "edition": "exercice 2023",
+      "url": "https://res.cloudinary.com/dpkkwt8w0/image/upload/DPEF%202023.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "Page 7 du PDF (chiffre d’affaires arrondi à 0,1 Md€) ; extrait conservé dans sources/groupes-cliniques/ (voir LISEZMOI). Lien publié sur la page RSE du site elsan.care. Document public, repris avec citation de la source ; aucune licence ni condition de réutilisation n’y est mentionnée."
+    },
+    "elsan_rd_2024": {
+      "libelle": "Elsan — Rapport de durabilité 2024",
+      "organisme": "Elsan",
+      "titre": "Rapport de durabilité 2024",
+      "edition": "exercice du 1er janvier au 31 décembre 2024",
+      "url": "https://res.cloudinary.com/dpkkwt8w0/image/upload/Rapport%20de%20durabilit%C3%A9%20ELSAN%2024.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "Page 6 du PDF (chiffre d’affaires arrondi à 0,1 Md€) ; extrait conservé dans sources/groupes-cliniques/ (voir LISEZMOI). Lien publié sur la page RSE du site elsan.care. Document public, repris avec citation de la source ; aucune licence ni condition de réutilisation n’y est mentionnée."
+    },
+    "elsan_rd_2025": {
+      "libelle": "Elsan — Rapport de durabilité 2025",
+      "organisme": "Elsan",
+      "titre": "Rapport de durabilité 2025",
+      "edition": "exercice du 1er janvier au 31 décembre 2025",
+      "url": "https://res.cloudinary.com/dpkkwt8w0/raw/upload/v1780559697/2026-06/RD%202025%20bd.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "Page « Chiffres clés & palmarès », page 6 du PDF (chiffre d’affaires arrondi à 0,1 Md€, lu aussi sur le rendu de la page) ; extrait conservé dans sources/groupes-cliniques/ (voir LISEZMOI). Lien publié sur la page RSE du site elsan.care. Document public, repris avec citation de la source ; aucune licence ni condition de réutilisation n’y est mentionnée."
+    },
+    "vivalto_dpef_2023": {
+      "libelle": "Vivalto Santé — Déclaration de performance extra-financière 2023",
+      "organisme": "Vivalto Santé",
+      "titre": "Déclaration de performance extra-financière 2023",
+      "edition": "exercice 2023",
+      "url": "https://www.vivalto-sante.fr/sites/default/files/2025-12/Declaration-de-Performance-Extra-Financiere-2023-Vivalto-Sante.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "Présentation du groupe par pays, page 6 du PDF : chiffre d’affaires des sites français, arrondi à 0,1 Md€ ; extrait conservé dans sources/groupes-cliniques/ (voir LISEZMOI). Document public, repris avec citation de la source ; aucune licence ni condition de réutilisation n’y est mentionnée."
+    },
+    "vivalto_dpef_2024": {
+      "libelle": "Vivalto Santé — Déclaration de performance extra-financière 2024",
+      "organisme": "Vivalto Santé",
+      "titre": "Déclaration de performance extra-financière 2024",
+      "edition": "exercice 2024",
+      "url": "https://www.vivalto-sante.fr/sites/default/files/2025-12/Declaration-de-Performance-Extra-Financiere-2024-Vivalto-Sante.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "Présentation du groupe par pays, page 6 du PDF : chiffre d’affaires des sites français, arrondi à 0,1 Md€ ; extrait conservé dans sources/groupes-cliniques/ (voir LISEZMOI). Document public, repris avec citation de la source ; aucune licence ni condition de réutilisation n’y est mentionnée."
+    },
+    "almaviva_dpef_2023": {
+      "libelle": "Almaviva Santé — Déclaration de performance extra-financière 2023",
+      "organisme": "Almaviva Santé",
+      "titre": "Déclaration de performance extra-financière 2023",
+      "edition": "exercice 2023",
+      "url": "https://media-web-s3.s3.eu-west-par.io.cloud.ovh.net/2026/10/almaviva-sante-dpef-2023.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "Modèle d’affaires, page 7 du PDF : « 558 millions € de chiffre d’affaires » pour 40 établissements en Île-de-France, en région Sud, en Corse et au Canada ; extrait conservé dans sources/groupes-cliniques/ (voir LISEZMOI). Lien publié sur la page « Politique RSE » du site almaviva-sante.fr. Document public, repris avec citation de la source ; aucune licence ni condition de réutilisation n’y est mentionnée."
+    },
+    "almaviva_dpef_2024": {
+      "libelle": "Almaviva Santé — Déclaration de performance extra-financière 2024",
+      "organisme": "Almaviva Santé",
+      "titre": "2024 Déclaration de performance extra financière",
+      "edition": "exercice 2024",
+      "url": "https://master.almaviva-sante.com/upload/DPEF-2024.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "Modèle d’affaires, page 10 du PDF : « 603 millions € — Chiffre d’affaires* », « * Périmètre DPEF et inclusion des établissements situés au Canada et à Gap » ; périmètre de la déclaration page 8 (établissements acquis avant le 1er janvier 2024, hors Canada, Guadeloupe, Lyon et Gap). Même fichier (même empreinte) que celui lié depuis la page « Politique RSE » du site almaviva-sante.fr. Extrait conservé dans sources/groupes-cliniques/ (voir LISEZMOI). Document public, repris avec citation de la source ; aucune licence ni condition de réutilisation n’y est mentionnée."
+    },
+    "hcl_cc_2021": {
+      "libelle": "Hospices civils de Lyon — chiffres clés 2021",
+      "organisme": "Hospices civils de Lyon",
+      "titre": "« Les HCL en chiffres » 2021 (plaquette annuelle des HCL)",
+      "edition": "année 2021",
+      "url": "https://www.chu-lyon.fr/sites/default/files/chiffres-cles-hcl-2021.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "PDF téléchargé le 7 décembre 2026 (empreinte SHA-256 9c7b6c706e5ea988a702c4eeeb2a653f371d8df7baf5365397838160406bc2ac), lien publié sur la page « Rapport annuel des Hospices civils de Lyon » du site teamhcl.chu-lyon.fr ; page 14 conservée dans sources/chu/ (voir LISEZMOI). Graphique « Recettes » : montants « 1688 M€ », « 136 M€ », « 307 M€ », sommés ici ; légende : recettes T2A – assurance maladie, autres produits hospitaliers, autres produits. Les HCL ne publient pas leur compte financier : ces recettes, arrondies au million d’euros, ne disent ni leur périmètre budgétaire ni s’il s’agit de montants exécutés. Document public, repris avec citation de la source ; aucune licence ni condition de réutilisation n’y est mentionnée."
+    },
+    "hcl_cc_2022": {
+      "libelle": "Hospices civils de Lyon — chiffres clés 2022",
+      "organisme": "Hospices civils de Lyon",
+      "titre": "Chiffres clefs 2022 (plaquette annuelle des HCL)",
+      "edition": "année 2022",
+      "url": "https://www.chu-lyon.fr/sites/default/files/chiffres-clefs-2022.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "PDF téléchargé le 7 décembre 2026 (empreinte SHA-256 beb6a262a351dd0ab7966c7eabb1457ed2805d8c68b7086833b7ec39a7e4ae73), lien publié sur la page « Rapport annuel des Hospices civils de Lyon » du site teamhcl.chu-lyon.fr ; page 18 conservée dans sources/chu/ (voir LISEZMOI). Graphique « Recettes » : montants « 878 M€ », « 313,5 M€ », « 138 M€ », « 894 M€ », sommés ici ; légende : recettes T2A – assurance maladie, autres produits hospitaliers, autres produits, autres recettes de l’assurance maladie. Les HCL ne publient pas leur compte financier : ces recettes, arrondies au million d’euros, ne disent ni leur périmètre budgétaire ni s’il s’agit de montants exécutés. Document public, repris avec citation de la source ; aucune licence ni condition de réutilisation n’y est mentionnée."
+    },
+    "hcl_cc_2023": {
+      "libelle": "Hospices civils de Lyon — chiffres clés 2023",
+      "organisme": "Hospices civils de Lyon",
+      "titre": "Chiffres clefs 2023 (plaquette annuelle des HCL)",
+      "edition": "année 2023",
+      "url": "https://www.chu-lyon.fr/sites/default/files/chiffres-clefs-2023.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "PDF téléchargé le 7 décembre 2026 (empreinte SHA-256 46364d54a6a37a1daa429e5acfceb8171a03a6ce5ac5a6763350a3ca504405c3), lien publié sur la page « Rapport annuel des Hospices civils de Lyon » du site teamhcl.chu-lyon.fr ; page 22 conservée dans sources/chu/ (voir LISEZMOI). Graphique « Recettes » : montants « 1 853M€ », « 148M€ », « 329 M€ », sommés ici ; légende : recettes assurance maladie, autres produits hospitaliers, autres produits. Les HCL ne publient pas leur compte financier : ces recettes, arrondies au million d’euros, ne disent ni leur périmètre budgétaire ni s’il s’agit de montants exécutés. Document public, repris avec citation de la source ; aucune licence ni condition de réutilisation n’y est mentionnée."
+    },
+    "hcl_cc_2024": {
+      "libelle": "Hospices civils de Lyon — chiffres clés 2024",
+      "organisme": "Hospices civils de Lyon",
+      "titre": "Chiffres clefs 2024 (plaquette annuelle des HCL)",
+      "edition": "année 2024",
+      "url": "https://www.chu-lyon.fr/sites/default/files/chiffres-clefs-2024.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "PDF téléchargé le 7 décembre 2026 (empreinte SHA-256 b52e895012f1f8a26a3371dc752a2866a15aaf9a628eedf1d9c203fd8dc79ff3), lien publié sur la page « Rapport annuel des Hospices civils de Lyon » du site teamhcl.chu-lyon.fr ; page 22 conservée dans sources/chu/ (voir LISEZMOI). Graphique « Recettes » : montants « 1896M€ », « 162M€ », « 352M€ », sommés ici ; légende : recettes assurance maladie, autres produits hospitaliers, autres produits. Les HCL ne publient pas leur compte financier : ces recettes, arrondies au million d’euros, ne disent ni leur périmètre budgétaire ni s’il s’agit de montants exécutés. Document public, repris avec citation de la source ; aucune licence ni condition de réutilisation n’y est mentionnée."
+    },
+    "hcl_cc_2025": {
+      "libelle": "Hospices civils de Lyon — chiffres clés 2025",
+      "organisme": "Hospices civils de Lyon",
+      "titre": "Chiffres clés 2025 (plaquette annuelle des HCL)",
+      "edition": "année 2025",
+      "url": "https://www.chu-lyon.fr/sites/default/files/chiffres-cles-2025.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "PDF téléchargé le 7 décembre 2026 (empreinte SHA-256 734d37cb1572456d8f05a76738eceaf061dd6daff450c2a79e6791cd8cb192c6), lien publié sur la page « Rapport annuel des Hospices civils de Lyon » du site teamhcl.chu-lyon.fr ; page 13 conservée dans sources/chu/ (voir LISEZMOI). Graphique « Recettes » : montants « 1 979 M€ », « 177 M€ », « 349 M€ », sommés ici ; légende : recettes assurance maladie, autres produits hospitaliers, autres produits ; total affiché « 2,5 MD € ». Les HCL ne publient pas leur compte financier : ces recettes, arrondies au million d’euros, ne disent ni leur périmètre budgétaire ni s’il s’agit de montants exécutés. Document public, repris avec citation de la source ; aucune licence ni condition de réutilisation n’y est mentionnée."
+    },
+    "aphm_cf_2022": {
+      "libelle": "AP-HM — Compte financier 2022",
+      "organisme": "Assistance publique – Hôpitaux de Marseille",
+      "titre": "Compte financier 2022",
+      "edition": "exercice 2022",
+      "url": "https://fr.ap-hm.fr/sites/default/files/files/2023-06-26-compte-financier-2022.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "PDF de 318 pages téléchargé le 7 décembre 2026 (empreinte SHA-256 f13fcfe7525a2f5db008e42c4b04430516e8eb1d580ab60dda0d9c53888d2af7) ; état CR « Compte de résultat (toutes activités confondues) », page 8, conservée dans sources/chu/ (voir LISEZMOI). Reprise : ligne « 5- TOTAL DES PRODUITS ( I+III+V ) », exercices 2022 et 2021, en euros. Document public, repris avec citation de la source ; aucune licence ni condition de réutilisation n’y est mentionnée."
+    },
+    "aphm_cf_2024": {
+      "libelle": "AP-HM — Compte financier 2024",
+      "organisme": "Assistance publique – Hôpitaux de Marseille",
+      "titre": "Compte financier 2024 (définitif)",
+      "edition": "exercice 2024",
+      "url": "https://fr.ap-hm.fr/sites/default/files/files/daf/compte-financier/2025-07-21-compte-financier-2024.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "PDF de 342 pages téléchargé le 7 décembre 2026 (empreinte SHA-256 780f7ab973fd755ad245b48e84bc99a573c7ca390ad39c28da753d1ea9163fd2) ; état CR « Compte de résultat (toutes activités confondues) », page 12, conservée dans sources/chu/ (voir LISEZMOI). Reprise : ligne « 5- TOTAL DES PRODUITS ( I+III+V ) », exercices 2024 et 2023, en euros. Document public, repris avec citation de la source ; aucune licence ni condition de réutilisation n’y est mentionnée."
+    },
+    "aphm_cf_2025": {
+      "libelle": "AP-HM — Compte financier 2025",
+      "organisme": "Assistance publique – Hôpitaux de Marseille",
+      "titre": "Compte financier 2025 (définitif, édité le 18/06/2026)",
+      "edition": "exercice 2025",
+      "url": "https://fr.ap-hm.fr/sites/default/files/files/daf/compte-financier/2026-07-21-compte-financier-2025.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "PDF de 293 pages téléchargé le 7 décembre 2026 (empreinte SHA-256 a681dc1d499c923b383b78977f0ccbef4d3574063c1080b9f7cfb3bb71a3b696) ; état CR « Compte de résultat (toutes activités confondues) », page 11, conservée dans sources/chu/ (voir LISEZMOI). Reprise : ligne « 5- TOTAL DES PRODUITS ( I+III+V ) », exercice 2025, en euros. Document public, repris avec citation de la source ; aucune licence ni condition de réutilisation n’y est mentionnée."
+    },
+    "lille_cf_2021": {
+      "libelle": "CHU de Lille — Compte financier 2021",
+      "organisme": "Centre hospitalier universitaire de Lille",
+      "titre": "Compte financier 2021 (définitif)",
+      "edition": "exercice 2021",
+      "url": "https://www.chu-lille.fr/wp-content/uploads/2022/06/Compte-financier-2021-definitif.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "PDF de 316 pages téléchargé le 7 décembre 2026 (empreinte SHA-256 d16aa6df081a97c3231a7294efee94844709581b210101ce3663866deb35f220) ; état CR « Compte de résultat (toutes activités confondues) », page 16, conservée dans sources/chu/ (voir LISEZMOI). Reprise : ligne « 5- TOTAL DES PRODUITS ( I+III+V ) », exercice 2021, en euros. Document public, repris avec citation de la source ; aucune licence ni condition de réutilisation n’y est mentionnée."
+    },
+    "lille_cf_2022": {
+      "libelle": "CHU de Lille — Compte financier 2022",
+      "organisme": "Centre hospitalier universitaire de Lille",
+      "titre": "Compte financier 2022 (définitif)",
+      "edition": "exercice 2022",
+      "url": "https://www.chu-lille.fr/wp-content/uploads/2023/07/Compte-financier-2022-definitif.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "PDF de 321 pages téléchargé le 7 décembre 2026 (empreinte SHA-256 be7170acc89772c8b09b2d7c08e9a7be7b653a4b9c2dabee6dd88cdce95598ab) ; état CR « Compte de résultat (toutes activités confondues) », page 16 (texte non extractible : image de la page, recadrée, conservée), conservée dans sources/chu/ (voir LISEZMOI). Reprise : ligne « 5- TOTAL DES PRODUITS ( I+III+V ) », exercice 2022, en euros. Document public, repris avec citation de la source ; aucune licence ni condition de réutilisation n’y est mentionnée."
+    },
+    "lille_cf_2024": {
+      "libelle": "CHU de Lille — Compte financier 2024",
+      "organisme": "Centre hospitalier universitaire de Lille",
+      "titre": "Compte financier 2024 (définitif, édité le 11/06/2025)",
+      "edition": "exercice 2024",
+      "url": "https://www.chu-lille.fr/wp-content/uploads/2025/09/compte-financier-2024-signe.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "PDF de 317 pages téléchargé le 7 décembre 2026 (empreinte SHA-256 4d400d3ef88ae70b807d72a9c05b9236b650a0dec82fc7a3a57400c5cfa05d34) ; état CR « Compte de résultat (toutes activités confondues) », page 10, conservée dans sources/chu/ (voir LISEZMOI). Reprise : ligne « 5- TOTAL DES PRODUITS ( I+III+V ) », exercices 2024 et 2023, en euros. Document public, repris avec citation de la source ; aucune licence ni condition de réutilisation n’y est mentionnée."
+    },
+    "nice_cf_2022": {
+      "libelle": "CHU de Nice — Compte financier 2022",
+      "organisme": "Centre hospitalier universitaire de Nice",
+      "titre": "Compte financier 2022",
+      "edition": "exercice 2022",
+      "url": "https://www.chu-nice.fr/wp-content/uploads/2025/02/COMPTE_FINANCIER_2022.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "PDF de 323 pages téléchargé le 7 décembre 2026 (empreinte SHA-256 365eb60f17d50f818cfdf3dc47d1795176ac8c7eb205f626ae64696f2929c032) ; état CR « Compte de résultat (toutes activités confondues) », page 7, conservée dans sources/chu/ (voir LISEZMOI). Reprise : ligne « 5- TOTAL DES PRODUITS ( I+III+V ) », exercices 2022 et 2021, en euros. Document public, repris avec citation de la source ; aucune licence ni condition de réutilisation n’y est mentionnée."
+    },
+    "nice_cf_2024": {
+      "libelle": "CHU de Nice — Compte financier 2024",
+      "organisme": "Centre hospitalier universitaire de Nice",
+      "titre": "Compte financier 2024 (définitif, édité le 19/06/2025)",
+      "edition": "exercice 2024",
+      "url": "https://www.chu-nice.fr/wp-content/uploads/2025/08/COMPTE-FINANCIER-2024-DEFINTIF.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "PDF de 370 pages téléchargé le 7 décembre 2026 (empreinte SHA-256 95cdd7cf397cf44d358e7dc79c6ee63ac662519d5a9faa29d71ea6c48772042d) ; état CR « Compte de résultat (toutes activités confondues) », page 10, conservée dans sources/chu/ (voir LISEZMOI). Reprise : ligne « 5- TOTAL DES PRODUITS ( I+III+V ) », exercices 2024 et 2023, en euros. Document public, repris avec citation de la source ; aucune licence ni condition de réutilisation n’y est mentionnée."
+    },
+    "dijon_rf_2023": {
+      "libelle": "CHU Dijon Bourgogne — Rapport financier 2023",
+      "organisme": "Centre hospitalier universitaire Dijon Bourgogne",
+      "titre": "Rapport financier 2023",
+      "edition": "version 1.0 du 15 mai 2024",
+      "url": "https://www.chu-dijon.fr/sites/default/files/2025-03/CHU%20DIJON%20BOURGOGNE%20-%20Rapport%20Financier%202023_v15%2005%2024.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "PDF de 46 pages téléchargé le 7 décembre 2026 (empreinte SHA-256 6f88a9d7df9252793d148558c34b3e39bd005c726e03b78620e19c1d7ef4f099) ; pages 16 et 17 conservées dans sources/chu/ (voir LISEZMOI). Reprise : ligne « 5- TOTAL DES PRODUITS ( I+III+V ) » du compte de résultat toutes activités confondues, années 2023 et 2022, en euros. Le compte financier lui-même n’est pas publié ; le rapport financier en reproduit le compte de résultat. Document public, repris avec citation de la source ; aucune licence ni condition de réutilisation n’y est mentionnée."
+    },
+    "dijon_rf_2024": {
+      "libelle": "CHU Dijon Bourgogne — Rapport financier 2024",
+      "organisme": "Centre hospitalier universitaire Dijon Bourgogne",
+      "titre": "Rapport financier 2024",
+      "edition": "version 1.0 du 12 mai 2025",
+      "url": "https://www.chu-dijon.fr/sites/default/files/2026-06/chu-dijon-bourgogne---rapport-financier-2024.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "PDF de 46 pages téléchargé le 7 décembre 2026 (empreinte SHA-256 9936dc73d1352d69c9b7c4e097b8cb469b44a4a3df5c3e14d6485c2197122fd5) ; page 15, dont le tableau est une image, conservée en image dans sources/chu/, et page 14 (intitulé de la section « compte de résultat toutes activités confondues »), conservée en extrait (voir LISEZMOI). Reprise : ligne « 5. Total des Produits (I+III+V) » du compte de résultat toutes activités confondues, année 2024, en euros. Document public, repris avec citation de la source ; aucune licence ni condition de réutilisation n’y est mentionnée."
+    },
+    "bordeaux_cf_2022": {
+      "libelle": "CHU de Bordeaux — Compte financier 2022",
+      "organisme": "Centre hospitalier universitaire de Bordeaux",
+      "titre": "Compte financier 2022 (Ière partie : comptes annuels 2022)",
+      "edition": "exercice 2022",
+      "url": "https://www.chu-bordeaux.fr/CHU-de-Bordeaux/Publications-l%C3%A9gales/Comptes-financiers-et-information-financi%C3%A8re/Compte-financier-2022-CHUB-VDEF.pdf/",
+      "date_consultation": "2026-12-07",
+      "note": "PDF de 370 pages téléchargé le 7 décembre 2026 (empreinte SHA-256 0113ec6fff66f43103fc8834c6ce1d97fca0d91b78646cbd57872eaa38f3d2e9) ; état CR « Compte de résultat de l’établissement (toutes activités confondues) », page 11, conservée dans sources/chu/ (voir LISEZMOI). Reprise : ligne « 5- TOTAL DES PRODUITS ( I+III+V ) », exercices 2022 et 2021, en euros. Conditions de réutilisation : la page qui liste les comptes indique que le compte financier « est mis à disposition du public conformément aux obligations applicables aux établissements publics de santé » ; les mentions légales du site réservent « tous les droits de reproduction […], y compris pour les documents téléchargeables ». Seuls des montants du compte de résultat, information publique d’un établissement public, sont repris, avec la citation de la source (choix de l’auteur) ; l’articulation de cette clause avec le régime de réutilisation des informations publiques (code des relations entre le public et l’administration, art. L321-1 et suivants) reste à faire valider par un juriste."
+    },
+    "bordeaux_cf_2023": {
+      "libelle": "CHU de Bordeaux — Compte financier 2023",
+      "organisme": "Centre hospitalier universitaire de Bordeaux",
+      "titre": "Compte financier 2023 (Ière partie : comptes annuels 2023)",
+      "edition": "exercice 2023",
+      "url": "https://www.chu-bordeaux.fr/CHU-de-Bordeaux/Publications-l%C3%A9gales/Comptes-financiers-et-information-financi%C3%A8re/Compte-financier-2023-CHU-de-Bordeaux.pdf/",
+      "date_consultation": "2026-12-07",
+      "note": "PDF numérisé de 373 pages téléchargé le 7 décembre 2026 (empreinte SHA-256 8cb5847617c50b523172a14864f800178b833141f11269fb532d97ff861b621d) ; état CR « Compte de résultat de l’établissement (toutes activités confondues) », page 10, sans texte extractible : image recadrée conservée dans sources/chu/ (voir LISEZMOI). Reprise : ligne « 5- TOTAL DES PRODUITS ( I+III+V ) », exercice 2023, en euros, lue sur l’image ; même montant dans la colonne de comparaison du compte 2024. Conditions de réutilisation : la page qui liste les comptes indique que le compte financier « est mis à disposition du public conformément aux obligations applicables aux établissements publics de santé » ; les mentions légales du site réservent « tous les droits de reproduction […], y compris pour les documents téléchargeables ». Seuls des montants du compte de résultat, information publique d’un établissement public, sont repris, avec la citation de la source (choix de l’auteur) ; l’articulation de cette clause avec le régime de réutilisation des informations publiques (code des relations entre le public et l’administration, art. L321-1 et suivants) reste à faire valider par un juriste."
+    },
+    "bordeaux_cf_2025": {
+      "libelle": "CHU de Bordeaux — Compte financier 2025",
+      "organisme": "Centre hospitalier universitaire de Bordeaux",
+      "titre": "Compte financier 2025 (Ière partie : comptes annuels 2025)",
+      "edition": "exercice 2025",
+      "url": "https://www.chu-bordeaux.fr/CHU-de-Bordeaux/Publications-l%C3%A9gales/Comptes-financiers-et-information-financi%C3%A8re/COMPTE-FINANCIER-2025-CHU-DE-BORDEAUX-.pdf/",
+      "date_consultation": "2026-12-07",
+      "note": "PDF de 428 pages téléchargé le 7 décembre 2026 (empreinte SHA-256 80b2a305fd0d39f125a6d4869965bae99360027db6b2a67e927f015558183c7d) ; état CR « Compte de résultat de l’exercice (toutes activités confondues) », page 10, conservée dans sources/chu/ (voir LISEZMOI). Reprise : ligne « 5- TOTAL DES PRODUITS ( I+III+V ) », exercices 2025 et 2024, en euros. Conditions de réutilisation : la page qui liste les comptes indique que le compte financier « est mis à disposition du public conformément aux obligations applicables aux établissements publics de santé » ; les mentions légales du site réservent « tous les droits de reproduction […], y compris pour les documents téléchargeables ». Seuls des montants du compte de résultat, information publique d’un établissement public, sont repris, avec la citation de la source (choix de l’auteur) ; l’articulation de cette clause avec le régime de réutilisation des informations publiques (code des relations entre le public et l’administration, art. L321-1 et suivants) reste à faire valider par un juriste."
+    },
+    "montpellier_cc_2021": {
+      "libelle": "CHU de Montpellier — chiffres clés 2021",
+      "organisme": "Centre hospitalier universitaire de Montpellier",
+      "titre": "Chiffres clés 2021 (plaquette annuelle du CHU de Montpellier)",
+      "edition": "année 2021 ; fichier modifié le 19 juillet 2022 (métadonnées du PDF)",
+      "url": "https://www.chu-montpellier.fr/fileadmin/medias/Pages/A-propos-du-CHU/Politique-d-etablissement/Chiffres-cles-et-activite/chiffres-cles-2021.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "PDF de 16 pages téléchargé le 7 décembre 2026 (empreinte SHA-256 c63da065beaecad23cad0f86803c94a0d6007c02d47698ab9a4c3e96e888cb47), à l’adresse de même forme que les plaquettes liées depuis la page « Chiffres clés et activité » du site (celle-ci ne lie que les années jusqu’à 2019) ; page 11 conservée dans sources/chu/ (voir LISEZMOI). Rubrique « Finances », « Exploitation en M€ » : « 1 074 millions € de recettes » : produits versés par l’assurance maladie 879, autres produits de l’activité hospitalière 57, recettes subsidiaires 138 (M€). Présentation par titres du compte de résultat principal ; la plaquette ne dit pas si les budgets annexes sont compris. Le compte financier n’est plus publié sur le site après l’exercice 2019. Conditions de réutilisation : les mentions légales du site indiquent que ses contenus sont « la propriété exclusive du CHU de Montpellier » et que « toute reproduction est en principe conditionnée à l’accord du CHU », puis que « la réutilisation non commerciale est autorisée à la condition de respecter l’intégrité des informations […] et d’en préciser l’origine et la date de publication ». Seuls des montants sont repris, sans usage commercial, avec la citation de la source et la date du fichier (choix de l’auteur) ; la portée de ces clauses pour une plaquette chiffrée reste à faire valider par un juriste."
+    },
+    "montpellier_cc_2022": {
+      "libelle": "CHU de Montpellier — chiffres clés 2022",
+      "organisme": "Centre hospitalier universitaire de Montpellier",
+      "titre": "Chiffres clés 2022 (plaquette annuelle du CHU de Montpellier)",
+      "edition": "année 2022 ; fichier modifié le 13 juillet 2023 (métadonnées du PDF)",
+      "url": "https://www.chu-montpellier.fr/fileadmin/medias/Pages/A-propos-du-CHU/Politique-d-etablissement/Chiffres-cles-et-activite/chiffres-cles-2022.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "PDF de 16 pages téléchargé le 7 décembre 2026 (empreinte SHA-256 e2f38b2cf89bb962951a6410ded9dda93ed8550d272efbe5488dd9f61b20171b), à l’adresse de même forme que les plaquettes liées depuis la page « Chiffres clés et activité » du site (celle-ci ne lie que les années jusqu’à 2019) ; page 11 conservée dans sources/chu/ (voir LISEZMOI). Rubrique « Finances », « Exploitation en M€ » : « 1 133,1 millions € de recettes » : produits versés par l’assurance maladie 939,5, autres produits de l’activité hospitalière 59,2, recettes subsidiaires 134,4 (M€). Présentation par titres du compte de résultat principal ; la plaquette ne dit pas si les budgets annexes sont compris. Le compte financier n’est plus publié sur le site après l’exercice 2019. Conditions de réutilisation : les mentions légales du site indiquent que ses contenus sont « la propriété exclusive du CHU de Montpellier » et que « toute reproduction est en principe conditionnée à l’accord du CHU », puis que « la réutilisation non commerciale est autorisée à la condition de respecter l’intégrité des informations […] et d’en préciser l’origine et la date de publication ». Seuls des montants sont repris, sans usage commercial, avec la citation de la source et la date du fichier (choix de l’auteur) ; la portée de ces clauses pour une plaquette chiffrée reste à faire valider par un juriste."
+    },
+    "montpellier_cc_2023": {
+      "libelle": "CHU de Montpellier — chiffres clés 2023",
+      "organisme": "Centre hospitalier universitaire de Montpellier",
+      "titre": "Chiffres clés 2023 (plaquette annuelle du CHU de Montpellier)",
+      "edition": "année 2023 ; fichier modifié le 30 septembre 2024 (métadonnées du PDF)",
+      "url": "https://www.chu-montpellier.fr/fileadmin/medias/Pages/A-propos-du-CHU/Politique-d-etablissement/Chiffres-cles-et-activite/chiffres-cles-2023.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "PDF de 24 pages téléchargé le 7 décembre 2026 (empreinte SHA-256 d8a364cd26f223ff8c1c84f0df4956af3a19e7f98ba5b491b085d2d7115cb62d), à l’adresse de même forme que les plaquettes liées depuis la page « Chiffres clés et activité » du site (celle-ci ne lie que les années jusqu’à 2019) ; page 18 conservée dans sources/chu/ (voir LISEZMOI). Rubrique « Finances », « Exploitation en M€ » : « 1 218,5 M€ de recettes » : produits versés par l’assurance maladie 1 004,4, autres produits de l’activité hospitalière 62,6, recettes subsidiaires 151,5 (M€). Présentation par titres du compte de résultat principal ; la plaquette ne dit pas si les budgets annexes sont compris. Le compte financier n’est plus publié sur le site après l’exercice 2019. Conditions de réutilisation : les mentions légales du site indiquent que ses contenus sont « la propriété exclusive du CHU de Montpellier » et que « toute reproduction est en principe conditionnée à l’accord du CHU », puis que « la réutilisation non commerciale est autorisée à la condition de respecter l’intégrité des informations […] et d’en préciser l’origine et la date de publication ». Seuls des montants sont repris, sans usage commercial, avec la citation de la source et la date du fichier (choix de l’auteur) ; la portée de ces clauses pour une plaquette chiffrée reste à faire valider par un juriste."
+    },
+    "montpellier_cc_2024": {
+      "libelle": "CHU de Montpellier — chiffres clés 2024",
+      "organisme": "Centre hospitalier universitaire de Montpellier",
+      "titre": "Chiffres clés 2024 (plaquette annuelle du CHU de Montpellier)",
+      "edition": "année 2024 ; fichier modifié le 26 juin 2025 (métadonnées du PDF)",
+      "url": "https://www.chu-montpellier.fr/fileadmin/medias/Pages/A-propos-du-CHU/Politique-d-etablissement/Chiffres-cles-et-activite/chiffres-cles-2024.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "PDF de 24 pages téléchargé le 7 décembre 2026 (empreinte SHA-256 7acb4fa824651570626f784a34cc8838c5eebf474e0357601a7b8199501f6c90), à l’adresse de même forme que les plaquettes liées depuis la page « Chiffres clés et activité » du site (celle-ci ne lie que les années jusqu’à 2019) ; page 18 conservée dans sources/chu/ (voir LISEZMOI). Rubrique « Finances », « Exploitation en M€ » : « 1 267,5 M€ de recettes » : produits versés par l’assurance maladie 1 042,6, autres produits de l’activité hospitalière 72,1, recettes subsidiaires 152,8 (M€). Présentation par titres du compte de résultat principal ; la plaquette ne dit pas si les budgets annexes sont compris. Le compte financier n’est plus publié sur le site après l’exercice 2019. Conditions de réutilisation : les mentions légales du site indiquent que ses contenus sont « la propriété exclusive du CHU de Montpellier » et que « toute reproduction est en principe conditionnée à l’accord du CHU », puis que « la réutilisation non commerciale est autorisée à la condition de respecter l’intégrité des informations […] et d’en préciser l’origine et la date de publication ». Seuls des montants sont repris, sans usage commercial, avec la citation de la source et la date du fichier (choix de l’auteur) ; la portée de ces clauses pour une plaquette chiffrée reste à faire valider par un juriste."
     }
   }
 }

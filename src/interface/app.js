@@ -30,7 +30,7 @@ import { gabarit } from '../donnees.js';
 import { LIBELLES_STATUT } from '../statut.js';
 import { construireCsv } from '../export-csv.js';
 import { legendeDeLaVue } from '../legende.js';
-import { lireEtat, ecrireEtat, etatParDefaut, CHAMPS_ADRESSE } from '../etat.js';
+import { lireEtat, ecrireEtat, etatParDefaut, CHAMPS_ADRESSE, estMembre, detaillable } from '../etat.js';
 import { etatEtape } from '../parcours.js';
 import { libelleFiltres, filtresActifs } from '../vue.js';
 import { PRORATA } from '../filtres.js';
@@ -116,9 +116,34 @@ export class App extends Component {
     clearTimeout(this.minuterieLien);
     this.minuterieLien = setTimeout(() => this.setState({ lienCopie: null }), ok ? 2500 : 15000);
   };
-  // Ouvre la vue d'une entité (fiche et diagramme centré sur elle).
-  ouvrirEntite = (id, changes = {}) => this.setState({ entite: id, panneau: 'fiche', isoler: false, hoverNode: null, yOver: {}, z: 1, px: 0, py: 0, ...changes });
-  quitterEntite = () => this.setState({ entite: null, isoler: false, panneau: this.state.panneau === 'fiche' ? null : this.state.panneau });
+  // Ouvre la vue d'une entité (fiche et diagramme centré sur elle) ; un membre
+  // de niveau 2 s'ouvre dans la vue isolée et détaillée de son offreur.
+  ouvrirEntite = (id, changes = {}) => {
+    const M = this.props.modele, membre = estMembre(M, id) ? M.NIVEAUX.membre(id) : null;
+    this.setState({ entite: membre ? membre.parent : id, panneau: 'fiche', isoler: !!membre, detailler: !!membre, hoverNode: null, yOver: {}, z: 1, px: 0, py: 0, ...changes });
+  };
+  quitterEntite = () => this.setState({ entite: null, isoler: false, detailler: false, panneau: this.state.panneau === 'fiche' ? null : this.state.panneau });
+  // Choix d'un nœud du diagramme : sa fiche ; une autre entité n'est pas détaillée.
+  choisirNoeud = (id, changes = {}) => this.setState({ entite: id, panneau: 'fiche', ...(id !== this.state.entite ? { detailler: false } : {}), ...changes });
+  // « N'afficher que ses flux » : un membre n'existe que dans la vue isolée,
+  // la quitter revient à son offreur.
+  basculerIsolement = () => {
+    const S = this.state, M = this.props.modele;
+    if (!S.isoler) { this.setState({ isoler: true, yOver: {}, hoverNode: null }); return; }
+    this.setState({ isoler: false, detailler: false, entite: estMembre(M, S.entite) ? M.NIVEAUX.membre(S.entite).parent : S.entite, yOver: {}, hoverNode: null });
+  };
+  // Fil d'Ariane : remonte au niveau id ; dans la vue isolée, ce niveau est
+  // détaillé (l'entité quittée reste visible parmi ses voisines).
+  remonter = id => {
+    const S = this.state;
+    this.setState({ entite: id, detailler: S.isoler && detaillable(this.props.modele, id, S.perimetre), hoverNode: null, yOver: {} });
+  };
+  // Changement de périmètre : pas de niveau 2 en ONDAM.
+  choisirPerimetre = p => {
+    const S = this.state, M = this.props.modele;
+    const entite = p === 'ondam' && estMembre(M, S.entite) ? M.NIVEAUX.membre(S.entite).parent : S.entite;
+    this.setState({ perimetre: p, entite, detailler: S.detailler && detaillable(M, entite, p) });
+  };
 
   componentDidMount() {
     window.addEventListener('popstate', this.onAdresse);
@@ -276,14 +301,14 @@ export class App extends Component {
   onNodeFocus = id => () => { if (this.typeAppui !== 'touch') this.survoler(id); };
   onNodeBlur = id => () => this.quitter(id);
   onNodeKey = id => e => {
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this.typeAppui = null; this.setState({ entite: id, panneau: 'fiche', hoverNode: id }); }
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this.typeAppui = null; this.choisirNoeud(id, { hoverNode: id }); }
   };
   onNodeClick = id => () => {
     const toucher = this.typeAppui === 'touch';
     this.typeAppui = null;
     if (this.dragged) { this.dragged = false; return; }
     if (toucher && this.state.hoverNode !== id) { this.survoler(id, true); return; }
-    this.setState({ entite: id, panneau: 'fiche' });
+    this.choisirNoeud(id);
   };
 
   // ---- Clavier ----
@@ -320,7 +345,7 @@ export class App extends Component {
     }
   };
   // Fermer la fiche quitte la vue d'entité ; « Voir dans le diagramme » la garde.
-  fermer = () => this.setState(this.state.panneau === 'fiche' ? { panneau: null, entite: null, isoler: false } : { panneau: null });
+  fermer = () => this.setState(this.state.panneau === 'fiche' ? { panneau: null, entite: null, isoler: false, detailler: false } : { panneau: null });
   voirDansLeDiagramme = () => this.setState({ panneau: null, hoverNode: null });
 
   // ---- Mode présentation ----
@@ -352,13 +377,13 @@ export class App extends Component {
     });
   }
   nomFichier(ext) {
-    const S = this.state, suffixe = [S.activeFin, S.perimetre === 'csbm' && S.activeGroup, S.profession, S.isoler && S.entite].filter(Boolean).join('-');
+    const S = this.state, suffixe = [S.activeFin, S.perimetre === 'csbm' && S.activeGroup, S.profession, S.isoler && S.entite, S.isoler && S.detailler && 'detail'].filter(Boolean).join('-');
     return `sankhealth-${S.perimetre}-${S.year}${suffixe ? '-' + suffixe : ''}.${ext}`;
   }
   exporterCsv = () => {
     const S = this.state, { modele, donnees } = this.props;
     const vue = this.vue;
-    const filtre = vue && vue.filtre ? 'vue filtrée : ' + libelleFiltres(modele, filtresActifs(modele, S), S.entite && this.graph.nodes[S.entite] ? this.graph.nodes[S.entite].label : '') + (S.perimetre === 'csbm' ? ' ; aval au prorata' : '') : '';
+    const filtre = vue && vue.filtre ? 'vue filtrée : ' + libelleFiltres(modele, filtresActifs(modele, S), vue.entite ? vue.entite.label : '') + (S.isoler && S.detailler ? ' (détaillé)' : '') + (S.perimetre === 'csbm' ? ' ; aval au prorata' : '') : '';
     const csv = construireCsv({ graphe: this.graph, modele, donnees, annee: S.year, perimetre: S.perimetre, filtre, comparaison: this.comparaison });
     telecharger(csv, this.nomFichier('csv'), 'text/csv;charset=utf-8');
   };
@@ -368,8 +393,8 @@ export class App extends Component {
     this.setState({ exportEnCours: true });
     try {
       const S = this.state, M = this.props.modele, P = this.palette(), site = this.props.donnees.site, D = this.props.donnees;
-      const vue = this.vue, f = vue && vue.filtre ? ' · vue filtrée (' + libelleFiltres(M, filtresActifs(M, S), S.entite && this.graph.nodes[S.entite] ? this.graph.nodes[S.entite].label : '') + ', ' + fmt(this.graph.total) + ')' : '';
-      const ent = S.entite && this.graph.nodes[S.entite] && !(vue && vue.filtres.entite) ? ' · centré sur « ' + this.graph.nodes[S.entite].label + ' »' : '';
+      const vue = this.vue, f = vue && vue.filtre ? ' · vue filtrée (' + libelleFiltres(M, filtresActifs(M, S), vue.entite ? vue.entite.label : '') + (S.isoler && S.detailler ? ', détaillé' : '') + ', ' + fmt(this.graph.total) + ')' : '';
+      const ent = vue && vue.entite && !vue.filtres.entite ? ' · centré sur « ' + vue.entite.label + ' »' : '';
       const adresseVue = location.href;
       const legende = `Les flux financiers de la santé en France · ${M.PERIMETRES[S.perimetre].libelle} ${S.year}${M.YEARS[S.year] && M.YEARS[S.year].provisoire ? ' (données provisoires)' : ''}${f}${ent} · Agrégats : DREES, comptes de la santé, édition ${D.agregats.edition_drees} ; ONDAM réalisé : CCSS ; découpage de travail estimé (nœuds hachurés) · ${adresseVue} · version ${site.version}`;
       const signature = `${D.textes.pied_de_page.signature} · version ${site.version} · mise à jour le ${dateLongue(site.mise_a_jour)}`;
@@ -385,7 +410,7 @@ export class App extends Component {
 
   reinitialiser = () => this.setState({
     activeFin: null, activeGroup: null, perimetre: 'csbm', colorMode: 'neutre', detail: DETAIL_VIDE, profession: '',
-    entite: null, isoler: false, panneau: null, comparer: null, parcours: null, etape: 0,
+    entite: null, isoler: false, detailler: false, panneau: null, comparer: null, parcours: null, etape: 0,
     z: 1, px: 0, py: 0, yOver: {}, hoverNode: null,
   });
 
@@ -500,7 +525,8 @@ export class App extends Component {
 
     // Entité choisie (vue d'entité) et filtres actifs
     const vue = this.vue;
-    const nEntite = S.entite && vue && (vue.graphe.nodes[S.entite] || vue.base.nodes[S.entite]);
+    // nœud de l'entité avant filtre (ou somme de ses descendants quand elle est détaillée)
+    const nEntite = S.entite && vue ? vue.entite : null;
     const fiche = S.panneau === 'fiche' && (nEntite || estPerimetre(S.entite) || estOrganisme(S.entite)) ? contenuFiche(this, S.entite) : null;
     const filtres = vue ? filtresActifs(M, S) : null;
     const libFiltre = vue && vue.filtre ? libelleFiltres(M, filtres, nEntite ? nEntite.label : S.entite) : '';
@@ -508,8 +534,15 @@ export class App extends Component {
     const aval = vue && vue.filtre && vue.graphe.links.some(l => l.part < 1 - 1e-9);
     const forces = vue ? vue.forces : [];
     // montant de l'entité dans la vue complète (avant filtre)
-    const nBase = nEntite ? (vue.base.nodes[S.entite] || nEntite) : null;
+    const nBase = nEntite;
     const LIB_FORCE = { off: 'offreurs', dest: 'destinations', fin: 'financeurs' };
+    // vue isolée : un seul bandeau (fil d'Ariane, montant, détail, autres filtres)
+    const isole = !!(nEntite && filtres && filtres.entite);
+    const N = M.NIVEAUX;
+    const chemin = nEntite ? (N ? N.chemin(S.entite) : [{ id: S.entite, libelle: nEntite.label }]) : [];
+    const detailEnt = isole && N ? N.detailDe(S.entite, S.perimetre) : null;
+    const autresFiltres = isole ? libelleFiltres(M, { ...filtres, entite: null }) : '';
+    const statutEnt = nBase && nBase.prov ? nBase.prov.statut : 'estime';
     const site = D.site, pied = D.textes.pied_de_page;
 
     // Étiquettes des filtres actifs (volet replié ou non) : un clic les retire
@@ -545,7 +578,7 @@ export class App extends Component {
       <section class="hf-indicateurs" aria-label="Périmètre, indicateurs clés et année">
         <div class="hf-perimetres" role="group" aria-label="Périmètre">
           ${choixPerimetre.map(k => html`<div class=${'hf-indicateur choix' + (S.perimetre === k.id ? ' actif' : '')} key=${k.id}>
-            <div class="libelle"><button type="button" class="hf-puce hf-choix" aria-pressed=${S.perimetre === k.id ? 'true' : 'false'} aria-describedby=${'hf-ind-' + k.id} onClick=${set({ perimetre: k.id })}>${k.libelle}</button></div>
+            <div class="libelle"><button type="button" class="hf-puce hf-choix" aria-pressed=${S.perimetre === k.id ? 'true' : 'false'} aria-describedby=${'hf-ind-' + k.id} onClick=${() => this.choisirPerimetre(k.id)}>${k.libelle}</button></div>
             <div id=${'hf-ind-' + k.id}>
               <div class="valeur hf-num">${k.value}</div>
               <div class="detail">${k.sub}</div>
@@ -627,7 +660,7 @@ export class App extends Component {
 
         ${bandeau ? html`<div class="hf-bandeau"><strong>${bandeau.titre}</strong> · ${bandeau.note}</div>` : null}
 
-        ${vue && vue.filtre ? html`<div class="hf-bandeau hf-filtre" role="status">
+        ${vue && vue.filtre && !isole ? html`<div class="hf-bandeau hf-filtre" role="status">
           <strong>Vue filtrée</strong> (${libFiltre}) : <span class="hf-num">${fmt(g ? g.total : 0)}</span>, soit ${pct(g ? g.total : 0, g ? g.totalPerimetre : 1)} ${dePerimetre(perim.libelle)} ${S.year}.
           ${aval ? html` <span class="hf-statut calcule">Calculé</span> ${PRORATA}` : null}
           ${' '}Les indicateurs ci-dessus portent sur l’ensemble du périmètre.
@@ -636,12 +669,20 @@ export class App extends Component {
           <strong>Comparaison ${this.comparaison.annee} → ${S.year}</strong> : ${fmt(this.graph.total)} contre ${fmt(this.comparaison.total.ref)}${this.comparaison.total.pct != null ? html` (<span class="hf-num">${fmtEcart(this.comparaison.total.ecart)}, ${pctEcart(this.comparaison.total.pct)}</span>)` : null} ; écart de chaque nœud entre parenthèses, dans le tableau des flux, la fiche et l’export CSV.
           <span class="hf-statut calcule">Calculé</span> ${limitesComparaison(M, D, this.comparaison, S.year)}
         </div>` : null}
-        ${nEntite ? html`<div class="hf-bandeau hf-entite">
-          <span><strong>Vue centrée sur « ${nEntite.label} »</strong> : <span class="hf-num">${fmt(nBase.value)}</span>, ${pct(nBase.value, vue.base.total)} ${dePerimetre(perim.libelle)} ${S.year}${Y.provisoire ? ' (provisoire)' : ''}
-            <span class=${'hf-statut ' + (nBase.prov ? nBase.prov.statut : 'estime')}>${LIBELLES_STATUT[nBase.prov ? nBase.prov.statut : 'estime']}</span>${forces.length ? ` · colonne des ${forces.map(f => LIB_FORCE[f]).join(' et des ')} détaillée pour l’afficher` : ''}.</span>
+        ${nEntite ? html`<div class=${'hf-bandeau hf-entite' + (isole ? ' isole' : '')}>
+          <div class="hf-entite-texte">
+            <nav class="hf-ariane" aria-label="Niveaux de l’entité">
+              <strong>${isole ? 'Vue isolée :' : 'Vue centrée sur'}</strong>${' '}<ol>${chemin.map((c, i) => i < chemin.length - 1
+                ? html`<li key=${c.id}><button type="button" class="hf-lien" title=${'Remonter à « ' + c.libelle + ' »'} onClick=${() => this.remonter(c.id)}>${c.libelle}</button></li>`
+                : html`<li key=${c.id} aria-current="location">« ${c.libelle} »</li>`)}</ol>
+            </nav>
+            <span role="status"> : <span class="hf-num">${fmt(nBase.value)}</span>, ${pct(nBase.value, vue.base.total)} ${dePerimetre(perim.libelle)} ${S.year}${Y.provisoire ? ' (provisoire)' : ''}
+              <span class=${'hf-statut ' + statutEnt}>${LIBELLES_STATUT[statutEnt]}</span>${S.detailler && detailEnt ? ` · détail ${detailEnt.libelle}` : ''}${vue.opts.detailMembres ? ' · emplois : profil de l’offreur (hypothèse)' : ''}${isole && autresFiltres ? html` · ${autresFiltres} : <span class="hf-num">${fmt(g ? g.total : 0)}</span>` : null}${isole && aval ? html` · aval au prorata <span class="hf-statut calcule">Calculé</span>` : null}${!isole && forces.length ? ` · colonne des ${forces.map(f => LIB_FORCE[f]).join(' et des ')} détaillée pour l’afficher` : ''}.</span>
+          </div>
           <span class="hf-entite-actions">
+            ${detailEnt ? html`<button type="button" class="hf-outil" aria-pressed=${S.detailler ? 'true' : 'false'} title=${'Détailler ' + detailEnt.libelle} onClick=${() => this.setState({ detailler: !S.detailler, yOver: {}, hoverNode: null })}>Détailler</button>` : null}
             <button type="button" class="hf-outil" onClick=${set({ panneau: 'fiche' })}>Fiche</button>
-            <button type="button" class="hf-outil" aria-pressed=${S.isoler ? 'true' : 'false'} onClick=${() => this.setState({ isoler: !S.isoler, yOver: {}, hoverNode: null })}>N’afficher que ses flux</button>
+            <button type="button" class="hf-outil" aria-pressed=${S.isoler ? 'true' : 'false'} onClick=${this.basculerIsolement}>N’afficher que ses flux</button>
             <button type="button" class="hf-outil" onClick=${this.quitterEntite}>Quitter la vue</button>
           </span>
         </div>` : null}

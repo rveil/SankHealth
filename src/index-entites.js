@@ -29,6 +29,9 @@ export const SOUS_TYPES_ORGANISMES = [
   { id: 'caisse', libelle: 'Caisses et opérateurs' },
   { id: 'famille_complementaires', libelle: 'Organismes complémentaires, par famille' },
   { id: 'categorie_etablissements', libelle: 'Établissements de santé, par catégorie' },
+  { id: 'etablissement', libelle: 'Établissements de santé' },
+  { id: 'groupe_etablissements', libelle: 'Groupes de cliniques privées' },
+  { id: 'specialite', libelle: 'Médecins, par spécialité ou mode d’exercice' },
 ];
 
 export function normaliser(s) {
@@ -45,7 +48,7 @@ export function indexDesEntites(modele, donnees, annee) {
     const total = Y[perimetre];
     entrees.push({
       type, id, libelle, montant, part: total ? montant / total : null, perimetre, niveau,
-      etat: { year: annee, perimetre, entite: id, panneau: 'fiche', isoler: false, ...etat },
+      etat: { year: annee, perimetre, entite: id, panneau: 'fiche', isoler: false, detailler: false, ...etat },
       termes: [libelle, ...(synonymes[id] || [])].map(normaliser),
       ...extra,
     });
@@ -74,14 +77,22 @@ export function indexDesEntites(modele, donnees, annee) {
     }
   }
 
-  // Offreurs : regroupements puis offreurs détaillés
+  // Offreurs : regroupements, offreurs détaillés, puis leurs membres (niveau 2),
+  // qui ouvrent la vue isolée et détaillée de leur offreur
+  const N = modele.NIVEAUX;
+  const ajouterMembres = (parent, niveau) => {
+    const d = N && N.membresAnnee(parent, annee);
+    if (d) for (const m of d.membres) ajouter('offreurs', m.id, m.libelle, m.valeur, 'csbm', { entite: parent, isoler: true, detailler: true, panneau: null }, niveau, { parent });
+  };
   for (const r of modele.AGG_ACTEURS) {
     const n = agr.nodes[r.id];
     if (!n) continue;
     ajouter('offreurs', r.id, r.label, n.value, 'csbm', {});
+    const types = Object.keys(modele.AGG_ACTEUR_MAP).filter(id => modele.AGG_ACTEUR_MAP[id] === r.id);
     for (const a of modele.ACTEURS.filter(x => modele.AGG_ACTEUR_MAP[x.id] === r.id)) {
       const d = det.nodes[a.id];
-      if (d && Object.keys(modele.AGG_ACTEUR_MAP).filter(id => modele.AGG_ACTEUR_MAP[id] === r.id).length > 1) ajouter('offreurs', a.id, a.label, d.value, 'csbm', {}, 1);
+      if (d && types.length > 1) ajouter('offreurs', a.id, a.label, d.value, 'csbm', {}, 1);
+      if (d) ajouterMembres(a.id, types.length > 1 ? 2 : 1);
     }
   }
   // Postes hors CSBM : DCSi (soins de longue durée, prévention, gouvernance), ONDAM (IJ)
@@ -128,7 +139,7 @@ export function indexDesEntites(modele, donnees, annee) {
     const montant = valeurs && o.principal.every(k => k in valeurs) ? o.principal.reduce((s, k) => s + valeurs[k], 0) : null;
     entrees.push({
       type: 'organismes', sousType: o.type, id, libelle: o.libelle, montant, part: null, perimetre: 'csbm', niveau: 0,
-      etat: { year: annee, perimetre: 'csbm', entite: id, panneau: 'fiche', isoler: false },
+      etat: { year: annee, perimetre: 'csbm', entite: id, panneau: 'fiche', isoler: false, detailler: false },
       termes: [o.libelle, o.court, ...(synonymes[id] || [])].map(normaliser),
       champCourt: o.champ_court,
     });

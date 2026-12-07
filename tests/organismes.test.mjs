@@ -5,13 +5,18 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
+import fs from 'node:fs';
 import { lireJson, lireTexte } from './aides.mjs';
 import { listerEnregistrements } from '../src/donnees.js';
 import { STATUTS } from '../src/statut.js';
 import { lireExtrait } from '../outils/importer-drees.mjs';
 import {
-  construire, poidsHopitaux, partsGroupes, lireOc, EXTRAIT_OC, ANNEES_OC, NOMS_OC, AME, ANNEES, EDITIONS, BRANCHE, CNAM, REGIMES, TOTAUX_REGIMES, DOTATIONS, INVALIDITE, TOTAL_INVALIDITE,
-  AUTONOMIE, ATIH, CATEGORIES_ATIH, FAMILLES_AMC, POSTES_AMC,
+  construire, poidsHopitaux, partsGroupes, POIDS_PROTOTYPE, lireOc, EXTRAIT_OC, ANNEES_OC, NOMS_OC, AME, ANNEES, EDITIONS, BRANCHE, CNAM, REGIMES, TOTAUX_REGIMES, DOTATIONS, INVALIDITE, TOTAL_INVALIDITE,
+  AUTONOMIE, ATIH, ATIH_2023, CATEGORIES_ATIH, FAMILLES_AMC, POSTES_AMC,
+  SPECIALITES_2025, SPECIALISTES_TOTAL, PAGES_F12, GENERALISTES, POIDS_CHR, RECETTES_EPS, groupesFins, FICHES, APHP_CF,
+  SPECIALITES_EDITIONS, valeurEdition, totalComparable, AMELI, honorairesAmeli, CLINIQUES_SPECIALISTES_2025, SPECIALISTES_2025_TOTAL, PREVENTION_2026,
+  CLINIQUES_DREES, caCliniques, GROUPES_CLINIQUES, fichierGroupe, TITRES_GROUPES,
+  CHU_ISOLES, TITRES_CHU, D_CHU, LIGNE_CF, montantChu, eurosChu,
 } from '../outils/importer-organismes.mjs';
 
 const O = lireJson('data/organismes.json');
@@ -21,6 +26,7 @@ const A = lireJson('data/agregats.json');
 const table = lireExtrait();
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const proche = (a, b, tol = 1e-5) => Math.abs(a - b) <= tol;
+const somme = xs => xs.reduce((t, x) => t + x, 0);
 const enregistrements = listerEnregistrements(O);
 const parId = Object.fromEntries(O.organismes.map(o => [o.id, o]));
 const ensemble = id => O.ensembles.find(e => e.id === id);
@@ -71,7 +77,7 @@ test('références croisées : nœuds du diagramme, rattachements, ensembles et 
   const offreurs = new Set(C.offreurs.map(o => o.id));
   const ids = O.organismes.map(o => o.id);
   assert.equal(new Set(ids).size, ids.length, 'identifiants uniques');
-  const types = new Set(['regime', 'caisse', 'famille_complementaires', 'categorie_etablissements']);
+  const types = new Set(['regime', 'caisse', 'famille_complementaires', 'categorie_etablissements', 'etablissement', 'groupe_etablissements', 'specialite']);
   for (const o of O.organismes) {
     assert.ok(types.has(o.type), `${o.id} : type`);
     assert.ok(o.libelle && o.court && o.champ.length > 40, `${o.id} : libellés et champ en clair`);
@@ -79,14 +85,15 @@ test('références croisées : nœuds du diagramme, rattachements, ensembles et 
     for (const n of o.noeuds) assert.ok(financeurs.has(n) || offreurs.has(n), `${o.id} : nœud inconnu ${n}`);
     if (o.noeud_detail) assert.ok(detail.has(o.noeud_detail), `${o.id} : financeur détaillé inconnu`);
     if (o.type === 'regime' || o.type === 'caisse') assert.ok(o.noeuds.every(n => financeurs.has(n)), `${o.id} : un régime ou une caisse se rattache à un financeur`);
-    if (o.type === 'categorie_etablissements') assert.ok(o.noeuds.every(n => offreurs.has(n)), `${o.id} : une catégorie se rattache à un offreur`);
+    if (['categorie_etablissements', 'etablissement', 'groupe_etablissements', 'specialite'].includes(o.type)) assert.ok(o.noeuds.every(n => offreurs.has(n)), `${o.id} : une catégorie ou une spécialité se rattache à un offreur`);
+    if (o.detail_de) assert.ok(parId[o.detail_de], `${o.id} : organisme détaillé inconnu`);
     if (o.type === 'famille_complementaires') assert.deepEqual(o.noeuds, ['amc']);
     if (o.caisse) assert.equal(parId[o.caisse]?.type, 'caisse', `${o.id} : caisse inconnue`);
     for (const r of o.regimes || []) assert.equal(parId[r]?.type, 'regime', `${o.id} : régime inconnu ${r}`);
     if (o.absence) {
       assert.match(o.absence, /non publié à cette maille|source non consultée/, `${o.id} : mention d’absence`);
       assert.equal(o.mesures.length, 0, `${o.id} : pas de montant inventé`);
-    } else assert.ok(o.mesures.length, `${o.id} : montants ou mention d’absence`);
+    } else assert.ok(o.mesures.length || (o.parts || []).length, `${o.id} : montants, parts publiées ou mention d’absence`);
   }
   for (const e of O.ensembles) {
     for (const n of e.noeuds) assert.ok(financeurs.has(n) || offreurs.has(n), `${e.id} : nœud ${n}`);
@@ -96,8 +103,13 @@ test('références croisées : nœuds du diagramme, rattachements, ensembles et 
     assert.ok(l.id && l.libelle && l.motif, l.id);
     if (l.source) assert.ok(l.source in S && S[l.source].date_consultation === null, `${l.id} : source non consultée au registre`);
   }
-  // les trois entrées ajoutées au registre pour les sources non lues sont bien marquées comme telles
-  for (const id of ['drees_oc_2025', 'aphp_cf_2023']) assert.equal(S[id].date_consultation, null);
+  // chaque groupe de niveau 2 qui renvoie à une lacune renvoie à une lacune décrite
+  const lacunes = new Set(O.lacunes.map(l => l.id));
+  for (const g of C.detail_offreurs) if (g.lacune) assert.ok(lacunes.has(g.lacune), `${g.offreur} : lacune ${g.lacune}`);
+  // l'entrée du registre pour une source non lue est bien marquée comme telle
+  assert.equal(S.drees_oc_2025.date_consultation, null);
+  // le compte financier de l'AP-HP a été consulté : date et extrait
+  assert.equal(S.aphp_cf_2023.date_consultation, '2026-12-07');
 });
 
 test('sommes de parts : régimes, familles d’organismes complémentaires, catégories ATIH', () => {
@@ -117,9 +129,11 @@ test('sommes de parts : régimes, familles d’organismes complémentaires, cat�
   for (const [nom, enr] of [['poids avant', h.poids_avant], ['poids appliqués', h.poids_appliques]]) {
     assert.ok(proche(Object.values(enr.valeurs).reduce((t, v) => t + v, 0), 1, 1e-5), nom);
   }
-  // les poids portent sur les cinq offreurs du secteur hospitalier public
+  // les poids appliqués portent sur les trois offreurs du secteur hospitalier public ; les poids
+  // d'avant le lot 5 gardent les cinq offreurs du prototype (aphp et autres_pub retirés en 0.9.0)
   const ids = C.offreurs.filter(o => o.drees.poids).map(o => o.id).sort();
-  assert.deepEqual(Object.keys(h.poids_avant.valeurs).sort(), ids);
+  assert.deepEqual(ids, ['ch', 'chu_chr', 'espic']);
+  assert.deepEqual(Object.keys(h.poids_avant.valeurs).sort(), Object.keys(POIDS_PROTOTYPE).sort());
   assert.deepEqual(Object.keys(h.poids_appliques.valeurs).sort(), ids);
 });
 
@@ -145,7 +159,7 @@ test('cohérence avec les agrégats : nœuds de la Sécurité sociale et des org
   for (const e of reg.ecart_champ) assert.ok(proche(e.valeurs.ecart, e.valeurs.total_source - e.valeurs.montant_noeud, 2e-6) && e.valeurs.ecart > 0, `écart de champ ${e.annee}`);
   // secteur hospitalier public : nœud = somme du financement AMO des cinq offreurs publics
   for (const e of ensemble('hopitaux_publics').ecart_champ) {
-    const somme = ['aphp', 'chu_chr', 'ch', 'autres_pub', 'espic'].reduce((t, id) => t + C.offreurs.find(o => o.id === id).financement.par_annee[e.annee].amo, 0);
+    const somme = ['chu_chr', 'ch', 'espic'].reduce((t, id) => t + C.offreurs.find(o => o.id === id).financement.par_annee[e.annee].amo, 0);
     assert.ok(proche(e.valeurs.montant_noeud, somme, 1e-4), `${e.annee} : nœud hospitalier public ${e.valeurs.montant_noeud} / ${somme}`);
     assert.ok(proche(e.valeurs.ecart, e.valeurs.total_source - e.valeurs.montant_noeud, 2e-6));
   }
@@ -181,7 +195,8 @@ test('un montant d’un autre champ n’est jamais présenté comme une part de 
   for (const o of O.organismes) {
     for (const m of o.mesures) assert.equal(m.unite, 'Md€', o.id);
     for (const p of o.parts || []) assert.equal(p.unite, 'part', o.id);
-    for (const p of o.parts || []) assert.equal(p.statut, 'calcule', `${o.id} : une part est calculée`);
+    // une part est calculée, sauf un poids publié tel quel par la source (AP-HP et autres CHR : poids dans les recettes)
+    for (const p of o.parts || []) assert.ok(p.statut === 'calcule' || (p.statut === 'officiel' && ['aphp', 'autres_chr'].includes(o.id)), `${o.id} : une part est calculée`);
   }
   for (const e of O.ensembles) assert.ok(e.ecart_champ, `${e.id} : écart de champ affiché`);
 });
@@ -194,7 +209,13 @@ const EXTRAITS = {
   ccss_2023_09: 'sources/ccss/ccss-2023-09-extraits.txt', ccss_2024_10: 'sources/ccss/ccss-2024-10-extraits.txt',
   ccss_2025_10: 'sources/ccss/ccss-2025-10-extraits.txt', ccss_2026_10: 'sources/ccss/ccss-2026-10-extraits.txt',
   ccomptes_neb_2025_sante: 'sources/ccomptes/neb-2025-sante-extrait.txt',
-  atih_cf_2020: 'sources/atih/atih-cf-2020-extrait.txt', atih_cf_2021: 'sources/atih/atih-cf-2021-extrait.txt', atih_cf_2022: 'sources/atih/atih-cf-2022-extrait.txt',
+  atih_cf_2020: 'sources/atih/atih-cf-2020-extrait.txt', atih_cf_2021: 'sources/atih/atih-cf-2021-extrait.txt', atih_cf_2022: 'sources/atih/atih-cf-2022-extrait.txt', atih_cf_2023: 'sources/atih/atih-cf-2023-extrait.txt',
+  ...Object.fromEntries(Object.entries(FICHES).map(([id, f]) => [id, f.fichier])),
+  [APHP_CF.source]: APHP_CF.fichier,
+  [AMELI.source]: AMELI.fichier,
+  ...Object.fromEntries(GROUPES_CLINIQUES.flatMap(g => g.mesures.map(m => [m.source, fichierGroupe(m)]))),
+  // CHU isolés : extrait texte de la page (les pages numérisées sont conservées en image, contrôlées à part)
+  ...Object.fromEntries(CHU_ISOLES.flatMap(c => c.mesures.map(m => m.rendu ? (m.section ? [m.source, D_CHU + m.section.fichier] : null) : [m.source, D_CHU + m.fichier]).filter(Boolean))),
 };
 function pagesDe(source) {
   const pages = {};
@@ -255,10 +276,301 @@ test('transcription : les produits assurance maladie de l’ATIH figurent dans l
     const s = CATEGORIES_ATIH.reduce((x, c) => x + t.am[c.id], 0);
     assert.ok(Math.abs(s - t.total) / t.total < 1e-4, `${a} : somme ${s} / total ${t.total}`);
   }
+  // 2023 : nouveau format, seul le total du titre 1 est publié (texte courant, et périmètre)
+  const p23 = pagesDe(ATIH_2023.source);
+  assert.ok(p23[ATIH_2023.page].replace(/\s+/g, " ").includes(`(Titre 1) représentent ${ATIH_2023.texte}`), '2023 : total du titre 1');
+  assert.ok(p23[ATIH_2023.pagePerimetre].replace(/\s+/g, " ").includes(ATIH_2023.perimetre.split(',')[0]), '2023 : périmètre');
+  assert.ok(p23[1].replace(/\s+/g, " ").includes('15 janvier 2026'), '2023 : date de publication');
+});
+
+const normaliser = l => l.replace(/\s+/g, ' ').trim();
+
+test('transcription : spécialités, généralistes et poids de l’AP-HP figurent dans les extraits des fiches de la DREES', () => {
+  // fiche 12 : tableau 2 (dix spécialités, colonne « Total ») et tableau 1 (totaux 2021 à 2025)
+  const p12 = pagesDe('drees_cns2026_f12');
+  assert.ok(p12[PAGES_F12.tableau1] && p12[PAGES_F12.tableau2], 'pages de la fiche 12');
+  const l2 = p12[PAGES_F12.tableau2].split('\n').map(normaliser);
+  for (const s of SPECIALITES_2025) {
+    const fin = `${milliers(s.total)} ${s.evolution} ${s.structure}`;
+    const proches = l2.map((l, i) => l.endsWith(fin) ? [l2[i - 1], l, l2[i + 1]] : null).filter(Boolean);
+    assert.ok(proches.some(v => v.some(l => s.ligne.test(l || ''))), `${s.id} : « ${fin} » près de l’intitulé de la spécialité (p. ${PAGES_F12.tableau2})`);
+  }
+  const l1 = p12[PAGES_F12.tableau1].split('\n').map(normaliser);
+  const serie = Object.values(SPECIALISTES_TOTAL).map(milliers).join(' ');
+  const i1 = l1.findIndex(l => l.includes(serie));
+  assert.ok(i1 >= 0 && l1.slice(Math.max(0, i1 - 2), i1 + 3).some(l => /Soins des médecins spécialistes/.test(l)), `tableau 1 : ${serie}`);
+  assert.ok(l2.some(l => l.startsWith('Total médecins spécialistes') || l.includes(`${milliers(SPECIALISTES_TOTAL[2025])} +4,7 100,0`)), 'total 2025 du tableau 2');
+  // fiches 11 (2025) et 4 (2024) : tableau 4, ligne par type de médecin généraliste
+  for (const [a, g] of Object.entries(GENERALISTES)) {
+    const lignes = pagesDe(g.source)[g.page].split('\n').map(normaliser);
+    assert.ok(lignes.some(l => /^Médecine générale /.test(l) && l.endsWith(' ' + milliers(g.hors_mep))), `${a} : médecine générale ${g.hors_mep}`);
+    assert.ok(lignes.some(l => /^Médecins à expertise particulière /.test(l) && l.endsWith(' ' + milliers(g.mep))), `${a} : MEP ${g.mep}`);
+    assert.ok(lignes.some(l => /^(Total )?[Mm]édecins généralistes /.test(l) && l.endsWith(' ' + milliers(g.total))), `${a} : total ${g.total}`);
+    assert.equal(g.hors_mep + g.mep, g.total, `${a} : les deux types totalisent les généralistes`);
+  }
+  // fiches des établissements de santé : poids de l'AP-HP et des autres CHR dans les recettes
+  for (const [a, w] of Object.entries(POIDS_CHR)) {
+    const lignes = pagesDe(w.source)[w.page].split('\n').map(normaliser);
+    const virgule = x => String(x).replace('.', ',');
+    assert.ok(lignes.some(l => l.startsWith(`AP-HP 1 ${virgule(w.aphp)} `)), `${a} : AP-HP ${w.aphp} %`);
+    assert.ok(lignes.some(l => l.startsWith(`Autres CHR 31 ${virgule(w.autres)} `)), `${a} : autres CHR ${w.autres} %`);
+  }
+  // recettes totales des hôpitaux publics, citées dans le texte de la même fiche (dénominateur des parts des CHU isolés)
+  for (const [a, r] of Object.entries(RECETTES_EPS)) {
+    const lignes = pagesDe(r.source)[r.page].split('\n').map(normaliser);
+    assert.ok(lignes.some(l => l.includes(r.texte)), `${a} : recettes ${r.md} Md€`);
+    assert.ok(r.texte.includes(String(r.md.toFixed(1)).replace('.', ',') + ' milliards'), `${a} : valeur ${r.md} dans le texte cité`);
+    assert.equal(r.source, POIDS_CHR[a].source, `${a} : même fiche que les poids`);
+  }
+  // annexe 2 : les 31 autres CHR comprennent tous les CHU hors AP-HP (contenu de la catégorie, cité dans le champ)
+  assert.match(normaliser(pagesDe('drees_es2026_a02')[1]), /Aujourd’hui, 31 des 32 CHR/);
+  assert.match(normaliser(pagesDe('drees_es2026_a02')[1]), /sont des CHU\. Ce sont des centres de soins/);
+  // éditions 2024 et 2025 de la fiche des spécialistes : chaque ligne reprise (spécialités, lignes hors champ, total),
+  // avec tous les nombres imprimés, près de son intitulé (qui peut courir sur deux lignes du PDF)
+  const cherche = (lignes, x, quoi) => {
+    const fin = x.cols.map(v => typeof v === 'number' ? milliers(v) : v).join(' ');
+    const proches = lignes.map((l, i) => (l === fin || l.endsWith(' ' + fin)) ? [lignes[i - 1], l, lignes[i + 1]] : null).filter(Boolean);
+    assert.ok(proches.some(v => v.some(l => x.ligne.test(l || ''))), `${quoi} : « ${fin} » près de « ${x.libelle} »`);
+  };
+  for (const [source, ed] of Object.entries(SPECIALITES_EDITIONS)) {
+    const lignes = pagesDe(source)[ed.page].split('\n').map(normaliser);
+    for (const [id, x] of Object.entries(ed.specialites)) if (x) cherche(lignes, x, `${source} ${id}`);
+    for (const x of [ed.total, ...ed.hors_champ, ...(ed.regroupee ? [ed.regroupee] : [])]) cherche(lignes, x, `${source} ${x.libelle}`);
+    // les spécialités du tableau ne dépassent pas le total comparable
+    for (const a of Object.keys(ed.col)) {
+      const s = Object.values(ed.specialites).filter(Boolean).reduce((t, x) => t + valeurEdition(ed, x, a), 0);
+      assert.ok(s < totalComparable(ed, a), `${source} ${a} : ${s}`);
+    }
+  }
+  assert.equal(SPECIALITES_EDITIONS.drees_cns2025_f05.specialites.spec_orthopedie, null, 'chirurgie orthopédique non isolée en 2024');
+  assert.deepEqual(Object.keys(SPECIALITES_EDITIONS.drees_cns2024_f05.specialites).sort(), SPECIALITES_2025.map(s => s.id).sort());
+  assert.deepEqual(Object.keys(SPECIALITES_EDITIONS.drees_cns2025_f05.specialites).sort(), SPECIALITES_2025.map(s => s.id).sort());
+  // fiche 12 (édition 2026) : dépenses de prévention (tableau 1) et ligne « Total médecins spécialistes » (tableau 2)
+  assert.ok(l1.some(l => l === `Dépenses de prévention nd ${Object.values(PREVENTION_2026).map(milliers).join(' ')} +12,1`), 'dépenses de prévention');
+  cherche(l2, { libelle: 'Total médecins spécialistes', ligne: /^Total médecins spécialistes/, cols: SPECIALISTES_2025_TOTAL.cols }, 'fiche 12 total');
+  // fiche 9 (édition 2026) : rémunérations des praticiens spécialistes en clinique
+  const l9 = pagesDe(CLINIQUES_SPECIALISTES_2025.source)[CLINIQUES_SPECIALISTES_2025.page].split('\n').map(normaliser);
+  for (const x of CLINIQUES_SPECIALISTES_2025.lignes) cherche(l9, x, `fiche 9 ${x.libelle}`);
+  // compte financier 2023 de l'AP-HP : total des produits, exercices 2023 et 2022 (euros, séparateur de milliers : espace)
+  const page = pagesDe(APHP_CF.source)[APHP_CF.page];
+  const ligneProduits = page.split('\n').find(l => /^5- TOTAL DES PRODUITS/.test(l));
+  const euros = x => x.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  assert.ok(ligneProduits, 'ligne « 5- TOTAL DES PRODUITS »');
+  assert.match(page, /Exercice : 2023\s+Exercice : 2022/, 'colonnes : 2023 puis 2022');
+  assert.ok(sansEspaces(ligneProduits).endsWith(sansEspaces(euros(APHP_CF.produits[2023]) + euros(APHP_CF.produits[2022]))), 'produits 2023 puis 2022');
+});
+
+test('transcription : chiffre d’affaires des groupes de cliniques et des cliniques privées (DREES)', () => {
+  // DREES, établissements de santé 2026, fiche 26, tableau 1 : recettes et part du chiffre d'affaires, 2019 à 2024
+  const l26 = pagesDe(CLINIQUES_DREES.source)[CLINIQUES_DREES.page].split('\n').map(normaliser);
+  assert.ok(l26.includes(`${CLINIQUES_DREES.annees.join(' ')}`), 'années du tableau 1');
+  assert.ok(l26.includes(`Recettes (en millions d’euros) ${CLINIQUES_DREES.recettes.map(milliers).join(' ')}`), 'recettes');
+  assert.ok(l26.includes(`Chiffre d’affaires (en % des recettes) ${CLINIQUES_DREES.part_ca.map(x => x.toFixed(1).replace('.', ',')).join(' ')}`), 'part du chiffre d’affaires');
+  // groupes : le montant, tel qu'écrit, figure dans l'extrait de la page citée
+  for (const g of GROUPES_CLINIQUES) {
+    for (const m of g.mesures) {
+      assert.ok(TITRES_GROUPES[m.source] && S[m.source] && S[m.source].date_consultation, `${g.id} ${m.annee} : source au registre`);
+      const texte = lireTexte(fichierGroupe(m));
+      const page = m.page ? pagesDe(m.source)[m.page] : texte;
+      assert.ok(page, `${g.id} ${m.annee} : page ${m.page}`);
+      assert.ok(normaliser(page).includes(normaliser(m.texte)), `${g.id} ${m.annee} : « ${m.texte} »`);
+      // valeur en Md€ cohérente avec le texte (millions d'euros pour Ramsay, milliards sinon)
+      const nombre = Number(m.texte.match(/^[\d ]+([.,]\d+)?/)[0].trim().replace(/ /g, '').replace(',', '.'));
+      assert.ok(proche(m.valeur, g.id === 'ramsay_sante' || g.millions ? nombre / 1000 : nombre, 1e-9), `${g.id} ${m.annee} : ${m.valeur}`);
+      if (g.id === 'ramsay_sante') {
+        // ligne « France » du tableau par zone, et colonne de l'exercice
+        const lignes = page.split('\n').map(normaliser);
+        const i = lignes.findIndex(l => l === 'France' || l.startsWith('France '));
+        assert.ok(i >= 0 && (lignes[i].includes(m.texte) || lignes[i + 1] === `| ${m.texte}` || lignes[i + 3] === `| ${m.texte}`), `${m.annee} : ligne France`);
+        assert.ok(normaliser(page).includes(normaliser(m.colonne).replace(/^du /, '')) || normaliser(page).includes(m.colonne.slice(-15)), `${m.annee} : colonne ${m.colonne}`);
+      }
+    }
+  }
+});
+
+test('transcription : total des produits des CHU isolés (comptes et rapports financiers, plaquette des HCL)', () => {
+  const montants = l => l.match(/\d{1,3}(?: \d{3})+(?:,\d{2})?/g) || [];
+  const etiquettes = l => l.trim().split(/\s{2,}/).filter(x => /^(Exercice|EXERCICE) /.test(x) || /^\d{4}$/.test(x));
+  for (const c of CHU_ISOLES) {
+    for (const m of c.mesures) {
+      const quoi = `${c.id} ${m.annee}`;
+      assert.ok(TITRES_CHU[m.source] && S[m.source] && S[m.source].date_consultation, `${quoi} : source au registre`);
+      if (c.plaquette) {
+        // plaquettes (HCL, Montpellier) : chaque montant figure sur la page ; la mesure est leur somme, égale au
+        // total imprimé quand la plaquette en donne un
+        const page = normaliser(pagesDe(m.source)[m.page]);
+        assert.match(page, /Recettes|RECETTES|recettes/, `${quoi} : rubrique des recettes`);
+        const nombre = x => Number(x.match(/^\d+(?: \d{3})*(?:,\d+)?/)[0].replace(/ /g, '').replace(',', '.'));
+        m.textes.forEach((x, i) => {
+          assert.ok(page.includes(x), `${quoi} : « ${x} »`);
+          assert.equal(nombre(x), m.montants[i], `${quoi} : ${x}`);
+        });
+        if (m.total) {
+          assert.ok(page.includes(m.total), `${quoi} : total « ${m.total} »`);
+          assert.ok(proche(nombre(m.total), somme(m.montants), 1e-9), `${quoi} : total = somme des titres`);
+          assert.ok(proche(montantChu(c, m) * 1000, nombre(m.total), 1e-9), `${quoi} : mesure = total imprimé`);
+        }
+        continue;
+      }
+      assert.ok(proche(montantChu(c, m), eurosChu(m.texte) / 1e9, 1e-12), quoi);
+      if (m.rendu) {
+        // page numérisée : valeur lue sur l'image (empreinte contrôlée avec les extraits) ; intitulé de la section s'il est extractible
+        assert.ok(fs.existsSync(new URL('../' + D_CHU + m.fichier, import.meta.url)), `${quoi} : image ${m.fichier}`);
+        if (m.section) assert.match(normaliser(pagesDe(m.source)[m.section.page]), /compte de résultat toutes activités confondues de 2024/, `${quoi} : intitulé de la section`);
+        continue;
+      }
+      // ligne du total des produits : le montant, tel qu'écrit, est dans la colonne de l'exercice
+      const brutes = pagesDe(m.source)[m.page].split('\n');
+      const i = brutes.findIndex(l => normaliser(l).startsWith(c.ligne || LIGNE_CF));
+      assert.ok(i >= 0, `${quoi} : ligne « ${c.ligne || LIGNE_CF} »`);
+      const rang = montants(brutes[i]).indexOf(m.texte);
+      assert.ok(rang >= 0, `${quoi} : « ${m.texte} » sur la ligne du total`);
+      const entete = brutes.slice(0, i).reverse().map(etiquettes).find(e => e.length >= 2 && e.includes(m.colonne));
+      assert.ok(entete, `${quoi} : en-tête « ${m.colonne} »`);
+      assert.equal(entete.indexOf(m.colonne), rang, `${quoi} : colonne « ${m.colonne} »`);
+    }
+  }
+  // les comptes financiers portent bien sur l'ensemble des activités de l'établissement
+  for (const src of ['aphm_cf_2022', 'aphm_cf_2024', 'lille_cf_2021', 'lille_cf_2024', 'nice_cf_2022', 'nice_cf_2024', 'aphm_cf_2025', 'bordeaux_cf_2022', 'bordeaux_cf_2025']) {
+    assert.match(normaliser(Object.values(pagesDe(src)).join(' ')), /toutes activités confondues/, src);
+  }
+});
+
+test('transcription : honoraires de l’Assurance Maladie lus dans l’extrait du jeu « honoraires »', () => {
+  const [entete, ...lignes] = lireTexte(AMELI.fichier).trim().split('\n').map(l => l.split(';'));
+  assert.deepEqual(entete, ['annee', 'profession_sante', 'region', 'departement', 'hono_sans_depassement_totaux', 'depassements_totaux']);
+  const lu = (libelle, a) => lignes.filter(l => l[0] === String(a) && l[1] === libelle && l[2] === '99' && l[3] === '999').map(l => [Number(l[4]), Number(l[5])]);
+  for (const cle of ['hors_mep', 'mep', 'specialistes']) {
+    for (const a of ANNEES) assert.deepEqual(lu(AMELI[cle].libelle, a), [AMELI[cle][a]], `${cle} ${a}`);
+  }
+  for (const x of AMELI.exclues_2025) assert.deepEqual(lu(x.libelle, 2025), [x[2025]], x.libelle);
+  // les deux types de généralistes totalisent la ligne « Ensemble des médecins généralistes » (à l'euro près : arrondis de la source)
+  for (const a of ANNEES) {
+    const [ens] = lu('Ensemble des médecins généralistes', a);
+    assert.ok(Math.abs(honorairesAmeli('hors_mep', a) + honorairesAmeli('mep', a) - (ens[0] + ens[1])) <= 2, `${a} : hors MEP + MEP`);
+  }
+});
+
+test('niveau fin : parts, mesures et écarts de champ des spécialités, des généralistes et des CHR', () => {
+  const ms = a => ['amo', 'etat', 'amc', 'menages'].reduce((t, f) => t + C.offreurs.find(o => o.id === 'ms').financement.par_annee[a][f], 0);
+  // spécialités : la part appliquée au montant de l'offreur redonne le montant de la fiche
+  const en = (o, a, cle = 'parts') => o[cle].find(p => p.annee === a);
+  for (const s of SPECIALITES_2025) {
+    const o = parId[s.id];
+    assert.deepEqual(o.noeuds, ['ms']);
+    assert.equal(o.meme_champ, true);
+    assert.ok(proche(en(o, 2025).valeur * ms(2025), en(o, 2025, 'mesures').valeurs.soins_courants, 1e-5), `${s.id} : part × offreur`);
+    assert.equal(en(o, 2025, 'mesures').valeurs.soins_courants, s.total / 1000);
+    // 2021 à 2024 : montant de l'édition, part = poids dans le total comparable de l'édition × total de l'édition 2026 ÷ offreur
+    for (const [source, ed] of Object.entries(SPECIALITES_EDITIONS)) {
+      for (const a of Object.keys(ed.col).map(Number)) {
+        const x = ed.specialites[s.id];
+        if (!x) { assert.equal(en(o, a), undefined, `${s.id} ${a} : non isolée, pas de part`); continue; }
+        assert.equal(en(o, a).source, source);
+        assert.equal(en(o, a, 'mesures').valeurs.soins_courants, valeurEdition(ed, x, a) / 1000);
+        const attendu = valeurEdition(ed, x, a) / totalComparable(ed, a) * SPECIALISTES_TOTAL[a] / 1000 / ms(a);
+        assert.ok(proche(en(o, a).valeur, attendu, 2e-6), `${s.id} ${a} : ${en(o, a).valeur} / ${attendu}`);
+      }
+    }
+  }
+  assert.deepEqual(parId.spec_orthopedie.parts.map(p => p.annee), [2021, 2022, 2023, 2025]);
+  for (const a of ANNEES) {
+    const partsMs = SPECIALITES_2025.map(s => (en(parId[s.id], a) || en(parId[s.id], a - 1)).valeur).concat(en(parId.imagerie, a).valeur);
+    assert.ok(somme(partsMs) > 0.8 && somme(partsMs) < 0.9, `${a} : dix spécialités et imagerie, une grande part de l’offreur, pas toute (${somme(partsMs)})`);
+  }
+  // raccord des éditions : 2024 retrouve exactement le total de l'édition 2026 ; 2021 à 2023, écart de 2 à 3 %
+  const raccord = Object.fromEntries(ensemble('medecins_specialistes').raccord_editions.map(r => [r.annee, r.valeurs]));
+  assert.equal(raccord[2024].ecart, 0);
+  for (const a of [2021, 2022, 2023]) assert.ok(raccord[a].ecart > 0 && raccord[a].ecart / raccord[a].total_edition_2026 < 0.03, `${a} : ${raccord[a].ecart}`);
+  // imagerie : toute la période, même source que l'offreur
+  for (const a of ANNEES) {
+    const p = parId.imagerie.parts.find(x => x.annee === a).valeur, m = parId.imagerie.mesures.find(x => x.annee === a).valeurs.soins_courants;
+    assert.ok(proche(p * ms(a), m, 1e-5), `imagerie ${a}`);
+  }
+  // généralistes : deux types qui totalisent l'offreur, toutes années ; 2021 à 2023 : honoraires de l'Assurance Maladie, autre champ
+  for (const a of ANNEES) {
+    const s = parId.mg_hors_mep.parts.find(p => p.annee === a).valeur + parId.mg_mep.parts.find(p => p.annee === a).valeur;
+    assert.ok(proche(s, 1, 2e-6), `MG ${a} : somme des parts ${s}`);
+  }
+  for (const id of ['mg_hors_mep', 'mg_mep']) {
+    for (const p of parId[id].parts) assert.equal(p.meme_champ === false, AMELI.annees_parts.includes(p.annee), `${id} ${p.annee} : champ de la part`);
+    for (const a of AMELI.annees_parts) {
+      const cle = id === 'mg_mep' ? 'mep' : 'hors_mep';
+      assert.equal(en(parId[id], a).source, AMELI.source);
+      assert.ok(proche(en(parId[id], a).valeur, honorairesAmeli(cle, a) / (honorairesAmeli('mep', a) + honorairesAmeli('hors_mep', a)), 2e-6));
+      assert.equal(en(parId[id], a, 'mesures').objet, 'honoraires_liberaux_assurance_maladie');
+    }
+  }
+  assert.equal(parId.mg_mep.parts.length, 5);
+  // rapprochement de 2025 : honoraires comparables des spécialistes et comptes de la santé à moins de 3 % près
+  const r = ensemble('medecins_specialistes').rapprochement_assurance_maladie.valeurs;
+  assert.ok(proche(r.honoraires_comparables, r.honoraires_specialistes - r.specialites_hors_champ, 2e-6));
+  assert.ok(proche(r.drees_comparable, r.soins_cabinets_liberaux + r.remunerations_en_clinique, 2e-6));
+  assert.ok(Math.abs(r.ecart / r.drees_comparable) < 0.03, `rapprochement 2025 : ${r.ecart}`);
+  // AP-HP et autres CHR : poids publiés, 2021 à 2024 ; l'AP-HP détaille la catégorie CHU
+  for (const id of ['aphp', 'autres_chr']) {
+    assert.deepEqual(parId[id].parts.map(p => p.annee), [2021, 2022, 2023, 2024], id);
+    if (id === 'autres_chr') assert.equal(parId[id].mesures.length, 0, `${id} : pas de montant en Md€ (poids publiés)`);
+    assert.equal(parId[id].detail_de, 'chu');
+  }
+  // AP-HP : produits totaux 2022 et 2023 du compte financier, en Md€ (euros ÷ 1e9, arrondi à 6 décimales)
+  assert.deepEqual(parId.aphp.mesures.map(m => [m.annee, m.valeurs.produits_totaux, m.statut, m.source]), [[2022, 9.084088, 'officiel', 'aphp_cf_2023'], [2023, 9.527216, 'officiel', 'aphp_cf_2023']]);
+  assert.deepEqual(parId.aphp.principal, ['produits_totaux']);
+  for (const a of [2021, 2022, 2023, 2024]) {
+    const t = parId.aphp.parts.find(p => p.annee === a).valeur + parId.autres_chr.parts.find(p => p.annee === a).valeur;
+    assert.ok(t > 0.38 && t < 0.40, `${a} : AP-HP et autres CHR = 38 à 40 % des recettes des hôpitaux publics (${t})`);
+  }
+  // écarts de champ : spécialistes (arrondi) et généralistes (révision de 2024)
+  for (const e of ensemble('medecins_specialistes').ecart_champ) assert.ok(Math.abs(e.valeurs.ecart) < 5e-4, `spécialistes ${e.annee} : écart ${e.valeurs.ecart}`);
+  const mg = Object.fromEntries(ensemble('medecins_generalistes').ecart_champ.map(e => [e.annee, e.valeurs]));
+  assert.ok(Math.abs(mg[2025].ecart) < 5e-4, 'généralistes 2025 : écart d’arrondi');
+  assert.ok(proche(mg[2024].ecart, 11.283 - 11.391249, 1e-6), 'généralistes 2024 : révision entre les éditions 2025 et 2026');
+  for (const ens of ['medecins_specialistes', 'medecins_generalistes']) {
+    for (const cle of ['ecart_champ', 'ecart_champ_assurance_maladie']) {
+      for (const e of ensemble(ens)[cle]) assert.ok(proche(e.valeurs.ecart, e.valeurs.total_source - e.valeurs.montant_noeud, 2e-6), `${ens} ${cle} ${e.annee}`);
+    }
+  }
+  // CHU isolés : part = montant de l'établissement ÷ recettes totales des hôpitaux publics (DREES, même édition que les poids)
+  for (const c of CHU_ISOLES) {
+    const o = parId[c.id];
+    assert.equal(o.type, 'etablissement');
+    assert.deepEqual(o.noeuds, ['chu_chr']);
+    assert.equal(o.detail_de, 'autres_chr', `${c.id} : détail des autres CHR, hors de la somme du nœud`);
+    assert.ok(!o.meme_champ, `${c.id} : autre champ que la CSBM`);
+    for (const m of c.mesures) assert.ok(proche(Object.values(en(o, m.annee, 'mesures').valeurs)[0], montantChu(c, m), 1e-6), `${c.id} ${m.annee} : montant`);
+    for (const p of o.parts) {
+      assert.ok(RECETTES_EPS[p.annee], `${c.id} ${p.annee} : pas de part sans recettes publiées`);
+      assert.ok(proche(p.valeur, montantChu(c, c.mesures.find(m => m.annee === p.annee)) / RECETTES_EPS[p.annee].md, 2e-6), `${c.id} ${p.annee} : part`);
+    }
+  }
+  for (const a of Object.keys(RECETTES_EPS).map(Number)) {
+    const t = somme(CHU_ISOLES.map(c => (en(parId[c.id], a) || { valeur: 0 }).valeur));
+    assert.ok(t > 0.04 && t < POIDS_CHR[a].autres / 100, `${a} : les CHU isolés pèsent moins que l’ensemble des autres CHR (${t})`);
+  }
+  // groupes de cliniques : part = chiffre d'affaires France ÷ chiffre d'affaires des cliniques privées (DREES), 2021 à 2024
+  for (const g of GROUPES_CLINIQUES) {
+    const o = parId[g.id];
+    assert.equal(o.type, 'groupe_etablissements');
+    assert.deepEqual(o.noeuds, ['cliniques']);
+    assert.ok(!o.meme_champ, `${g.id} : autre champ que la CSBM`);
+    for (const p of o.parts) assert.ok(proche(p.valeur, Object.values(en(o, p.annee, 'mesures').valeurs)[0] / (caCliniques(p.annee) / 1000), 2e-6), `${g.id} ${p.annee}`);
+    assert.ok(o.parts.every(p => p.annee <= 2024), `${g.id} : pas de part sans dénominateur publié`);
+  }
+  for (const a of [2021, 2022, 2023, 2024]) {
+    const t = somme(GROUPES_CLINIQUES.map(g => (en(parId[g.id], a) || { valeur: 0 }).valeur));
+    assert.ok(t > 0.3 && t < 0.5, `${a} : les groupes isolés font 30 à 50 % du chiffre d’affaires des cliniques (${t})`);
+  }
+  const gc = ensemble('groupes_cliniques');
+  for (const e of gc.ecart_champ) assert.ok(e.valeurs.ecart < 0 && proche(e.valeurs.ecart, e.valeurs.total_source - e.valeurs.montant_noeud, 2e-6), `cliniques ${e.annee}`);
+  // les groupes de consommation.json sont ceux que l'import produit
+  const g = groupesFins();
+  for (const id of Object.keys(g)) assert.deepEqual(C.detail_offreurs.find(x => x.offreur === id), g[id], `groupe ${id} : relancer node outils/importer-organismes.mjs --ecrire`);
+  // chaque membre renvoie à un organisme rattaché à l'offreur
+  for (const id of Object.keys(g)) for (const m of g[id].membres) assert.ok(parId[m.organisme] && parId[m.organisme].noeuds.includes(id), `${id} : ${m.id}`);
 });
 
 test('extraits conservés : empreintes SHA-256 conformes aux LISEZMOI', () => {
-  for (const [dossier, lisezmoi] of [['sources/ccss', 'sources/ccss/LISEZMOI.md'], ['sources/atih', 'sources/atih/LISEZMOI.md'], ['sources/ccomptes', 'sources/ccomptes/LISEZMOI.md']]) {
+  for (const [dossier, lisezmoi] of [['sources/ccss', 'sources/ccss/LISEZMOI.md'], ['sources/atih', 'sources/atih/LISEZMOI.md'], ['sources/ccomptes', 'sources/ccomptes/LISEZMOI.md'], ['sources/drees-fiches', 'sources/drees-fiches/LISEZMOI.md'], ['sources/aphp', 'sources/aphp/LISEZMOI.md'], ['sources/assurance-maladie-honoraires', 'sources/assurance-maladie-honoraires/LISEZMOI.md'], ['sources/groupes-cliniques', 'sources/groupes-cliniques/LISEZMOI.md'], ['sources/chu', 'sources/chu/LISEZMOI.md']]) {
     const texte = lireTexte(lisezmoi);
     const fichiers = Object.entries(EXTRAITS).map(([, f]) => f).filter(f => f.startsWith(dossier));
     for (const f of fichiers) {
@@ -267,6 +579,11 @@ test('extraits conservés : empreintes SHA-256 conformes aux LISEZMOI', () => {
       assert.ok(texte.includes(nom), `${lisezmoi} : ${nom} non décrit`);
       assert.ok(texte.includes(h), `${lisezmoi} : empreinte de ${nom} (${h})`);
     }
+  }  // pages numérisées des CHU, conservées en image
+  const lz = lireTexte('sources/chu/LISEZMOI.md');
+  for (const m of CHU_ISOLES.flatMap(c => c.mesures).filter(m => m.rendu)) {
+    const h = crypto.createHash('sha256').update(fs.readFileSync(new URL('../' + D_CHU + m.fichier, import.meta.url))).digest('hex');
+    assert.ok(lz.includes(m.fichier) && lz.includes(h), `sources/chu/LISEZMOI.md : empreinte de ${m.fichier} (${h})`);
   }
 });
 
@@ -274,41 +591,37 @@ test('extraits conservés : empreintes SHA-256 conformes aux LISEZMOI', () => {
 // Poids des hôpitaux publics, AME, comptes des organismes complémentaires.
 // ---------------------------------------------------------------------------
 
-test('poids des hôpitaux publics : sourcés par l’ATIH, partage interne estimé, fourchettes, conservation', () => {
+test('poids des hôpitaux publics : trois groupes ATIH, fourchettes, conservation', () => {
   const poids = poidsHopitaux();
   const offreurs = C.offreurs.filter(o => o.drees.poids);
-  assert.deepEqual(offreurs.map(o => o.id), ['aphp', 'chu_chr', 'ch', 'autres_pub', 'espic']);
+  assert.deepEqual(offreurs.map(o => o.id), ['chu_chr', 'ch', 'espic']);
   assert.ok(proche(Object.values(poids).reduce((t, p) => t + p.valeur, 0), 1, 1e-5));
   for (const o of offreurs) {
     const p = o.drees.poids;
     assert.deepEqual(p, poids[o.id], `${o.id} : poids servis = poids recalculés (node outils/importer-organismes.mjs --ecrire)`);
     assert.equal(p.unite, 'part');
+    // part d'un autre champ (produits ATIH) appliquée au poste de la CSBM : estimation
     assert.equal(p.statut, 'estime');
     assert.notEqual(p.source, 'prototype', `${o.id} : plus de poids sans source`);
     assert.ok(p.fourchette[0] <= p.valeur && p.valeur <= p.fourchette[1], `${o.id} : fourchette`);
-    assert.match(p.methode, /champ|Fourchette/);
-    // composantes : parts de groupe calculées à partir des produits ATIH ; partage interne estimé, non publié dans les sources lues
-    const [groupe, partage] = p.composantes;
+    assert.match(p.methode, /champ/);
+    // une seule composante : la part du groupe, calculée à partir des produits ATIH ; plus de partage du prototype
+    assert.equal(p.composantes.length, 1);
+    const [groupe] = p.composantes;
     assert.equal(groupe.statut, 'calcule');
     assert.equal(groupe.source, 'atih_cf_2022');
     assert.equal(groupe.date_controle, DATE_JOUR);
-    if (partage) {
-      assert.equal(partage.statut, 'estime');
-      assert.equal(partage.date_controle, null);
-      assert.match(partage.methode, /non publié dans les sources lues/);
-      assert.ok(partage.fourchette[0] < partage.valeur && partage.valeur < partage.fourchette[1]);
-    } else assert.equal(o.id, 'espic');
   }
   // les groupes sont ceux des parts ATIH 2022
   const g = partsGroupes(2022);
-  assert.ok(proche(poids.aphp.valeur + poids.chu_chr.valeur, g.chu, 2e-6));
-  assert.ok(proche(poids.ch.valeur + poids.autres_pub.valeur, g.ch, 2e-6));
+  assert.ok(proche(poids.chu_chr.valeur, g.chu, 2e-6));
+  assert.ok(proche(poids.ch.valeur, g.ch, 2e-6));
   assert.ok(proche(poids.espic.valeur, g.espic, 2e-6));
   assert.deepEqual([g.chu, g.ch, g.espic].map(x => Math.round(x * 1000) / 10), [35.9, 49.6, 14.5]);
   // la fourchette d'un groupe couvre 2021 et 2022
   const g21 = partsGroupes(2021);
-  assert.ok(poids.espic.fourchette[0] <= g21.espic && g21.espic <= poids.espic.fourchette[1]);
-  // les totaux du poste p11000 par année et par financeur ne changent pas : somme des cinq offreurs = poste de la DREES
+  for (const [id, k] of [['chu_chr', 'chu'], ['ch', 'ch'], ['espic', 'espic']]) assert.ok(poids[id].fourchette[0] - 1e-6 <= g21[k] && g21[k] <= poids[id].fourchette[1] + 1e-6, id);
+  // les totaux du poste p11000 par année et par financeur ne changent pas : somme des offreurs = poste de la DREES
   for (const a of ANNEES) for (const [code, fin] of [['f110', 'amo'], ['f120', 'etat'], ['f200', 'amc'], ['f300', 'menages']]) {
     const somme = offreurs.reduce((t, o) => t + o.financement.par_annee[a][fin], 0);
     assert.ok(proche(somme, table[a].p11000.montants[code], 1e-9), `${a} ${code}`);

@@ -1,0 +1,146 @@
+===== Page 1 du PDF =====
+  11 Les soins des médecins généralistes
+   11     Les soins des médecins généralistes
+
+                    Fiche 11 •
+
+
+
+
+En 2025, les soins de médecins généralistes représentent une dépense de
+12,1 milliards d’euros, soit 3,4 % de la dépense courante de santé au sens
+international (DCSi). Ils augmentent de 6,0 %, en raison de la hausse du tarif de la
+consultation, et malgré une baisse de 5,5 % du volume de soins. Les médecins
+généralistes exercent très majoritairement en secteur 1 ; la part des soins de
+médecins généralistes du secteur 2 s’élève à 5 % : ces soins sont plus souvent
+composés d’actes techniques. La structure du financement des soins de médecins
+généralistes se stabilise en 2025 ; le taux de reste à charge des ménages s’établit à
+6,5 % en 2025, après 6,6 % en 2024.
+
+Les dépenses de soins courants des                                  contrats et assimilés (les rémunérations directes que
+médecins généralistes sont de nouveau                               peuvent recevoir les médecins généralistes de la part
+très dynamiques en 2025                                             de l’Assurance maladie), qui augmentent de 6,2 %.
+                                                                    L’augmentation de ces dépenses en 2025 est la plus
+La consommation de soins courants de médecins gé-                   élevée enregistrée depuis 2011.
+néralistes en ville s’élève à 12,1 milliards d’euros en
+2025 (tableau 1), soit 3,4 % de la dépense courante                 En 2025, la croissance des dépenses de soins de
+de santé au sens international (DCSi). Ces dépenses                 médecins généralistes s’explique par la hausse des
+comprennent celles en cabinet libéral et en centres de              prix, qui ont augmenté de 12,2 %, principalement du
+santé ; à l’inverse, elles n’intègrent ni les soins des             fait de la revalorisation des tarifs de consultation de
+médecins généralistes en établissement de santé ou                  26,50 euros à 30 euros, intervenue le 22 décembre
+en établissement de soins de longue durée, ni les                   2024. En 2025, le volume de soins de médecins gé-
+prestations spécifiquement identifiées comme rele-                  néralistes consommés diminue de 5,5 %1 (gra-
+vant de la prévention.                                              phique 1).
+
+Les dépenses de soins de médecins généralistes                      Cette évolution peut résulter à la fois de facteurs de
+connaissent une croissance dynamique en 2025 pour                   demande, par exemple une moindre sollicitation des
+la deuxième année consécutive (+6,0 % après                         médecins par les patients, et de facteurs d’offre,
++5,0 % en 2024). Cette croissance est portée à la fois              comme une réduction du nombre de consultations
+par les honoraires (les rémunérations des consulta-                 proposées. Les données des comptes de la santé
+tions, visites et téléconsultations des médecins géné-              ne permettent pas de distinguer ces deux effets.
+ralistes), qui augmentent de 6,4 %, ainsi que par les
+
+
+Tableau 1 Consommation de soins courants de médecins généralistes
+                                                                                         Évolution    Évolution
+                                                                                                                     Part
+                                 2015    2021     2022     2023        2024     2025       2025       2015-2024
+                                                                                                                    (en %)
+                                                                                          (en %)        (en %)
+ Soins des médecins
+ généralistes                    9 895   10 361   10 778   10 846     11 391   12 072       +6,0         +1,6       100,0
+ (en millions d’euros)
+ Honoraires                      8 943   7 931    8 147    8 149       8 594    9 143       +6,4         -0,4        75,7
+ Contrats et assimilés            nd     1 693    1 823    2 010       2 078    2 208       +6,2                     18,3
+ Prise en charge des
+                                 951      737      808      687        720       722        +0,3         -3,1        6,0
+ cotisations
+ Évolution (en %)                +1,2     +2,0     +4,0     +0,6       +5,0      +6,0
+     dont volume (en %)          +0,7     +3,7     +3,5     -0,7       +0,1      -5,5
+     dont prix (en %)            +0,5     -1,6     +0,5     +1,4       +4,9     +12,2
+nd : non disponible.
+Note > Les contrats et assimilés des médecins généralistes ne sont pas disponibles en rétropolation. Ils sont globalisés avec
+les honoraires.
+Sources > Drees, comptes de la santé ; Insee pour les indices de prix.
+
+
+1 L’évolution en volume est une évolution à prix cons-              l’évolution du nombre de consultations ou la quantité de
+tants (en valeur aux prix de l’année précédente, voir an-           travail des médecins généralistes (Dixte et Loussouarn,
+nexe 4). Elle est la résultante des évolutions constatées           2024 ; Thomas, 2026).
+en valeur et en prix. Elle ne mesure pas directement
+
+
+
+88                      Les dépenses de santé en 2025 > Édition 2026 > Drees
+
+===== Page 4 du PDF =====
+                                                                                Les soins des médecins généralistes                      11
+
+
+
+
+Tableau 3 Effectifs de médecins généralistes (hors salariés hospitaliers exclusifs)
+par mode d’exercice, au 1er janvier
+                                                                                                      Évolution        Structure
+                                 2015       2021       2022       2023        2024     2025
+                                                                                                     2025 (en %)      2025 (en %)
+ Ensemble                       85 000     83 000      82 400     82 400     82 500   83 100            +0,8               100
+ Libéraux exclusifs             61 800     57 500      57 000     56 700     55 700   55 800            +0,2              67,2
+ Mixtes                          6 700      8 400      8 400      8 600      9 300     9 700            +4,2              11,7
+ Salariés hors hospitaliers     16 500     17 100      17 000     17 100     17 400   17 600            +1,1              21,2
+Note > Pour plus d’informations sur les effectifs hospitaliers, voir la fiche 10.
+Champ > France entière.
+Source > ASIP-Santé RPPS ; calculs Drees.
+
+
+Les soins des médecins généralistes en                              contre 5,1 % des soins de médecins généralistes en
+secteur 2 sont plus souvent fournis par                             secteur 1.
+des médecins à expertise particulière
+                                                                    Les médecins à expertise particulière peuvent exer-
+Les médecins généralistes se distinguent entre les                  cer cette expertise exclusivement, ou non. Les soins
+médecins généralistes stricto sensu, et les méde-                   de médecins à expertise particulière exclusive re-
+cins à expertise particulière (MEP), qui peuvent dis-               présentent 0,2 milliard d’euros en 2025, soit 1,6 %
+poser de compétences spécifiques dans des do-                       de la dépense totale des soins de médecins géné-
+maines variés (médecine vasculaire, homéopathie,                    ralistes. Cette dépense représente 3,7 % de la dé-
+acupuncture). Cette deuxième catégorie de méde-                     pense de soins en secteur 2, contre 1,6 % en sec-
+cins généralistes représente 0,7 milliard d’euros de                teur 1.
+soins en 2025, soit 5,5 % du total (tableau 4). Les
+médecins à expertise particulière sont davantage                    Les soins fournis par des médecins généralistes
+présents en secteur 2. Ils représentent 18,0 % des                  hors MEP représentent la majorité des soins :
+soins de médecins généralistes dans ce secteur,                     94,5 % en 2025.
+
+Tableau 4 Décomposition des soins courants par type de médecin généraliste en 2025
+                                                                                                               En millions d’euros
+                                         Cabinets libéraux      Cabinets libéraux
+                                                                                      Centres de santé             Total en ville
+                                            secteur 1              secteur 2
+ Médecine générale                            10 275                   512                     626                    11 413
+ Médecins à expertise particulière              547                    112                     0                        659
+    Exclusive                                   172                     23                     0                        195
+    Non exclusive                               375                     88                     0                        464
+ Médecins généralistes                        10 822                   623                     626                    12 072
+Source > Drees, comptes de la santé.
+
+
+
+La part des dépassements                                            Les quelques dépassements des médecins en sec-
+dans les honoraires diminue un peu                                  teur 1 (en cabinet libéral et en centre de santé) cor-
+en 2025                                                             respondent aux rares cas pour lesquels ces profes-
+                                                                    sionnels sont autorisés à en facturer (notamment les
+Les dépassements d’honoraires pratiqués par les                     dépassements pour exigence particulière du patient,
+médecins généralistes représentent une part margi-                  par exemple quand un médecin se déplace au do-
+nale de leurs honoraires : 0,2 milliard d’euros en                  micile d’un patient à sa demande, sans qu’il n’y ait
+2025, soit 1,8 % (graphique 3) des honoraires de                    de motif médical avéré à ce déplacement). Ces dé-
+médecins généralistes. En 2025, cette part diminue                  passements représentent cependant une part mi-
+de 0,4 point. Les dépassements des médecins gé-                     nime des honoraires des médecins en secteur 1
+néralistes autorisés à en pratiquer (établis en sec-                (0,6 %).
+teur 2) représentent 30,9 % de leurs honoraires en
+2025. Ils diminuent légèrement en 2025                              Depuis 2010, les dépassements représentent une
+(-0,6 point), mais restent au-dessus de la moyenne                  part de moins en moins importante dans les hono-
+2021-2024 (30,6 %).                                                 raires des médecins généralistes (3,9 % en 2010,
+                                                                    1,8 % en 2025).
+
+
+
+
+                                         Les dépenses de santé en 2025 > Édition 2026 > Drees                                       91

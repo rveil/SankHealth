@@ -9,7 +9,7 @@ import { LIBELLES_STATUT } from '../statut.js';
 import { texteDuNoeud } from '../fiches.js';
 import { Fenetre } from './fenetre.js';
 import { PRORATA } from '../filtres.js';
-import { estOrganisme, decomposerEntite } from '../organismes.js';
+import { estOrganisme, decomposerEntite, idEntiteOrganisme } from '../organismes.js';
 import { ParOrganisme, BlocOrganisme, contenuFicheOrganisme } from './organismes.js';
 
 // « de la CSBM », « de l'ONDAM », « de la DCSi »
@@ -22,7 +22,8 @@ export function contenuFiche(app, id) {
   const { modele, donnees } = app.props;
   if (estPerimetre(id)) return ficheDuPerimetre(app, id.slice(PREFIXE_PERIMETRE.length));
   if (estOrganisme(id)) return contenuFicheOrganisme(app, id);
-  const base = app.vue ? app.vue.base : app.graph;
+  // graphe où l'entité figure comme un nœud (avant son détail, s'il est affiché)
+  const base = app.vue ? (app.vue.base.nodes[id] ? app.vue.base : app.vue.baseEntite || app.vue.base) : app.graph;
   const filtree = !!(app.graph && app.graph.filtre && app.graph.nodes[id]);
   const g = filtree ? app.graph : base;
   const n = g && g.nodes[id];
@@ -62,20 +63,48 @@ export function contenuFiche(app, id) {
   const organismes = decomposerEntite(donnees, id, S.year);
   const sourcesOrganismes = organismes ? [...new Set(organismes.groupes.flatMap(g => g.lignes.flatMap(l => l.sources)))] : [];
 
+  // membre de niveau 2 : part de son offreur, méthode, organisme de rattachement
+  const niveau2 = membreDuNoeud(app, n);
+  if (niveau2) {
+    nature = niveau2.nature; role = niveau2.role;
+  }
+
   return {
     titre: n.label, nature, role, aValider: !!texte.a_valider, organismes,
     // méthode du montant (répartition estimée, somme de postes, report d'un montant négatif…)
-    methode: S.perimetre !== 'ondam' && (n.kind === 'acteur') && modele.ACTEURS.find(a => a.id === n.id)
+    methode: niveau2 ? niveau2.methode : S.perimetre !== 'ondam' && (n.kind === 'acteur') && modele.ACTEURS.find(a => a.id === n.id)
       ? modele.ACTEURS.find(a => a.id === n.id).methodeFin : null,
+    lienOrganisme: niveau2 ? niveau2.organisme : null,
     statut: n.prov ? n.prov.statut : 'estime', controle: n.prov ? n.prov.controle : null,
     montant: fmt(n.value), montantLibelle,
     // Fourchette d'une estimation, quand les profils d'emploi en donnent une.
     fourchette: n.fourchette ? 'Estimation : ' + fmtFourchette(n.fourchette) : null,
     part: pct(n.value, g.totalPerimetre != null ? g.totalPerimetre : g.total), partLibelle,
     perspective: perspectiveDuNoeud(app, id, base),
-    ecarts: S.perimetre === 'csbm' ? ecartsDuNoeud(app, n) : null,
+    ecarts: S.perimetre === 'csbm' && !niveau2 ? ecartsDuNoeud(app, n) : null,
     flux, fluxTitre, couleur: app.nodeColor(n),
-    sources: [...new Set([...sourcesFiche(modele, n, texte, S.perimetre), ...sourcesOrganismes])].map(s => ({ id: s, ...donnees.sources.sources[s] })).filter(s => s.libelle),
+    sources: [...new Set([...(niveau2 ? niveau2.sources : []), ...sourcesFiche(modele, n, texte, S.perimetre), ...sourcesOrganismes])].map(s => ({ id: s, ...donnees.sources.sources[s] })).filter(s => s.libelle),
+  };
+}
+
+// Membre de niveau 2 (src/niveaux.js) : nature, texte, méthode du montant,
+// organisme de rattachement et sources ; null pour un autre nœud.
+function membreDuNoeud(app, n) {
+  const { modele } = app.props, S = app.state, N = modele.NIVEAUX;
+  if (!N || !N.estMembre(n.id)) return null;
+  const m = N.membre(n.id), parent = N.libelleDe(m.parent), g = N.groupe(m.parent);
+  const d = N.membresAnnee(m.parent, S.year);
+  const x = d && (m.autres ? d.autres : d.membres.find(y => y.id === n.id));
+  const emplois = ` Emplois : faute de profil propre, ceux de « ${parent} », au prorata du montant (hypothèse).`;
+  const role = m.autres
+    ? `Part de « ${parent} » que les membres détaillés (${g.libelle}) ne couvrent pas${x && x.regroupes.length ? ', y compris les plus petits d’entre eux, regroupés pour la lisibilité' : ''}.`
+    : `Partie de « ${parent} » au niveau de détail le plus fin (${g.libelle}).`;
+  const sources = x ? [...(x.sources || []), ...modele.sourcesEmploi(m.parent)] : modele.sourcesEmploi(m.parent);
+  return {
+    nature: `Niveau 2 · ${parent}`, role,
+    methode: (x && x.methode ? x.methode : 'Montant non disponible pour cette année.') + emplois,
+    organisme: m.organisme ? { id: idEntiteOrganisme(m.organisme), libelle: m.libelle } : null,
+    sources,
   };
 }
 
@@ -242,12 +271,16 @@ export function Fiche({ fiche, fermer, app }) {
       <div class="corps">
         <p class="texte">${fiche.role}</p>
         ${fiche.methode ? html`<p class="texte methode"><strong>${fiche.methodeEntete || 'Montant :'}</strong> ${fiche.methode}</p>` : null}
+        ${fiche.lienOrganisme && app ? html`<p class="texte">Données dans le champ de la source : <button type="button" class="hf-lien-organisme"
+          onClick=${() => app.ouvrirEntite(fiche.lienOrganisme.id, { perimetre: 'csbm' })}>« ${fiche.lienOrganisme.libelle} »</button>.</p>` : null}
         ${fiche.aValider ? html`<p class="a-valider">Texte provisoire, en attente de validation.</p>` : null}
         ${fiche.ecarts ? html`<div class="ecart"><strong>Écart de répartition.</strong> ${fiche.ecarts.intro}
           ${fiche.ecarts.lignes.length ? html`<ul>${fiche.ecarts.lignes.map(l => html`<li>${l}</li>`)}</ul>` : null}</div>` : null}
         ${app && !fiche.organisme ? html`<div class="hf-fiche-actions">
           <button type="button" class="hf-outil" onClick=${app.voirDansLeDiagramme}>Voir dans le diagramme</button>
           <button type="button" class="hf-outil" onClick=${() => app.setState({ panneau: null, isoler: true, hoverNode: null, yOver: {} })}>N’afficher que ses flux</button>
+          ${app.props.modele.NIVEAUX && app.props.modele.NIVEAUX.detailDe(app.state.entite, app.state.perimetre)
+            ? html`<button type="button" class="hf-outil" onClick=${() => app.setState({ panneau: null, isoler: true, detailler: true, hoverNode: null, yOver: {} })}>Détailler</button>` : null}
         </div>` : null}
         ${fiche.perspective ? html`<${Perspective} p=${fiche.perspective} />` : null}
         ${fiche.organismes && app ? html`<${ParOrganisme} dec=${fiche.organismes} app=${app} />` : null}

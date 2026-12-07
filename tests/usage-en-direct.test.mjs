@@ -69,12 +69,12 @@ test('téléphone et tablette', { skip: SAUT, timeout: 240000 }, async t => {
         await page.touchscreen.tap(r.x + r.width / 2, r.y + Math.min(r.height / 2, 20));
         const bulle = page.locator('.hf-infobulle');
         await bulle.waitFor();
-        assert.match(await bulle.textContent(), /Hôpitaux du secteur public.*touchez à nouveau/s);
+        assert.match(await bulle.textContent(), /Hôpitaux publics.*touchez à nouveau/s);
         assert.equal(await page.getByRole('dialog').count(), 0, 'pas de fiche au premier toucher');
         await page.touchscreen.tap(r.x + r.width / 2, r.y + Math.min(r.height / 2, 20));
         const fiche = page.getByRole('dialog');
         await fiche.waitFor();
-        assert.match(await fiche.textContent(), /Hôpitaux du secteur public/);
+        assert.match(await fiche.textContent(), /Hôpitaux publics/);
         if (telephone) {
           const f = await fiche.boundingBox();
           assert.ok(Math.abs(f.width - largeur) < 1 && f.x <= 0.5, `fiche plein écran (${f.x}, ${f.width})`);
@@ -246,7 +246,7 @@ test('clavier, tableau des flux, exports, présentation, légende', { skip: SAUT
       assert.match(texte, /^<\?xml/);
       assert.match(texte, /<svg[^>]+xmlns="http:\/\/www\.w3\.org\/2000\/svg"/);
       assert.match(texte, /@font-face/);
-      assert.match(texte, /Hôpitaux du secteur public/);
+      assert.match(texte, /Hôpitaux publics/);
       assert.match(texte, /DREES, comptes de la santé, édition \d{4}/);
       if (PROV) assert.match(texte, /données provisoires/, 'caractère provisoire dans l’image exportée');
       assert.match(texte, /translate\(0,0\) scale\(1\)/);
@@ -402,6 +402,31 @@ test('page d’arrivée : un seul écran, volet replié, étiquettes, menu, lég
         assert.ok(m.diagramme >= 400, `hauteur du diagramme ${m.diagramme}`);
         assert.equal(await debordement(page), 0);
         assert.ok(m.commandes <= 22, `${m.commandes} commandes visibles à l’arrivée`);
+        await contexte.close();
+      });
+    }
+
+    // vue isolée d'un type d'établissement détaillé (niveau 2), bandeau unique
+    for (const [w, h] of [[1512, 760], [1280, 720], [390, 844]]) {
+      await t.test(`vue isolée détaillée : ${w > 1100 ? 'sans défilement' : 'sans débordement'} (${w} × ${h})`, async () => {
+        const { page, contexte } = await ouvrir(env, { volet: 'replie', viewport: { width: w, height: h } });
+        await page.goto(env.adresse + '?entite=ch&isoler=1&detailler=1');
+        await page.waitForSelector('[data-noeud="ch_moins_20"]');
+        await dessinAJour(page);
+        const m = await page.evaluate(() => {
+          const r = document.querySelector('.hf-root');
+          return {
+            defile: r.scrollHeight - r.clientHeight, pied: document.querySelector('.hf-pied').getBoundingClientRect().bottom, hauteur: innerHeight,
+            diagramme: document.querySelector('.hf-diagramme').getBoundingClientRect().height, bandeaux: document.querySelectorAll('.hf-bandeau').length,
+          };
+        });
+        assert.equal(m.bandeaux, 1, 'un seul bandeau');
+        assert.equal(await debordement(page), 0);
+        if (w > 1100) {
+          assert.equal(m.defile, 0, 'aucun défilement vertical');
+          assert.ok(m.pied <= m.hauteur + 0.5, `pied dans la fenêtre (${m.pied} ; ${m.hauteur})`);
+          assert.ok(m.diagramme >= 380, `hauteur du diagramme ${m.diagramme}`);
+        }
         await contexte.close();
       });
     }

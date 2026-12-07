@@ -1,0 +1,234 @@
+===== Page 2 du PDF =====
+                                                       La situation économique et financière des hôpitaux publics                        23
+
+
+
+Graphique 1 Compte de résultat des hôpitaux publics depuis 2005
+                 Résultat d’exploitation        Résultat financier         Résultat exceptionnel                Résultat net
+           En millions d’euros
+  1 500
+
+  1 000
+
+   500
+
+      0
+
+  - 500
+
+ - 1 000
+
+ - 1 500
+
+- 2 000
+
+- 2 500
+
+- 3 000
+
+- 3 500
+           5
+
+                     6
+
+                    07
+
+                    08
+
+                    09
+
+                    10
+
+                                                  11
+
+                                                  12
+
+                                                            13
+
+                                                                    14
+
+                                                                            15
+
+                                                                                    16
+
+                                                                                            17
+
+                                                                                                    18
+
+                                                                                                            19
+
+                                                                                                           20
+
+                                                                                                            21
+
+                                                                                                           22
+
+                                                                                                           23
+         0
+
+                  0
+
+
+
+
+                                               20
+
+                                               20
+
+
+
+
+                                                                                         20
+                                                         20
+
+                                                                 20
+
+                                                                         20
+
+
+
+
+                                                                                                         20
+                                                                                                 20
+
+                                                                                                         20
+                                                                                 20
+                 20
+
+
+
+
+                                                                                                         20
+                                                                                                         20
+
+
+
+
+                                                                                                         20
+                 20
+      20
+
+
+
+
+                 20
+
+                 20
+               20
+
+
+
+
+Note > Le compte 7722 (produits sur exercices antérieurs à la charge de l’Assurance maladie) est exclu du résultat
+exceptionnel et inclus dans le résultat d’exploitation, mais cette correction n’est pas effective entre 2006 et 2011
+inclus, étant donné que le compte 772 n’est pas subdivisé sur cette période (anciennes instructions budgétaires
+et comptables M21).
+Champ > France (incluant Saint-Martin et Saint-Barthélemy), hors SSA.
+Sources > DGFiP, traitements DREES.
+
+
+
+Tableau 1 Excédent ou déficit des hôpitaux publics depuis 2014
+
+                                 2023                    Excédent ou déficit de 2014 à 2023 (en % des recettes)
+                                     Poids
+                                   dans les
+    Catégorie          Effectif                2014     2015     2016     2017      2018         2019    2020     2021    2022   2023
+                                   recettes
+                                    (en %)
+ Ensemble
+ des hôpitaux            801            100    -0,3     -0,5     -0,1      -0,9      -0,7        -0,7    -0,1     -0,4    -1,3   -2,3
+ publics
+ AP-HP                      1            9,1    -0,1     0,5      0,7      -2,3      -1,6         -2,1   -3,0     -2,7    -3,2   -3,9
+ Autres CHR               31            29,7   -0,6      -1,1    -0,4      -0,1          0,2      0,5     0,8      0,3    -0,3   -1,3
+ CH spécialisés
+                          82             7,3    0,0      0,3      0,8       0,9          0,7      0,8     1,2      1,3     2,2    2,0
+ en psychiatrie
+ CH ex-hôpitaux
+                         184             2,7    0,4      0,3      0,9       0,1      -0,3        -0,4     1,2      0,4    -1,3   -2,9
+ locaux
+ Très grands CH          172            73,5   -0,2     -0,5      0,1      -0,6      -0,3        -0,4     0,0     -0,4    -1,3   -2,2
+ Grands CH               144            14,1   -0,7     -0,6     -0,9      -1,7      -1,5         -1,3   -0,7     -0,7    -1,6   -2,4
+ Moyens CH               277            10,0   -0,6     -0,6     -0,9      -1,5      -1,7         -1,5   -0,4     -0,5    -1,4   -2,5
+ Petits CH               208             2,4    0,5      0,1      0,6      -0,5      -0,4        -0,9     0,7      -0,1   -1,6   -3,0
+
+AP-HP : Assistance publique - Hôpitaux de Paris ; CHR : centre hospitalier régional ; CH : centre hospitalier.
+Note > Les effectifs indiqués dénombrent des entités juridiques. Les hôpitaux publics sont classés en quatre catégories,
+en fonction de leur taille, mesurée à partir de la somme des produits de leur budget global : les très grands CH (plus
+de 150 millions d’euros), les grands CH (plus de 70 millions d’euros), les CH moyens (entre 20 et 70 millions d’euros) et
+les petits CH (moins de 20 millions d’euros). En complément, certaines catégories d’établissements spécifiques ont été
+isolées (AP-HP, autres CHR, CH spécialisés en psychiatrie et CH ex-hôpitaux locaux).
+Champ > France (incluant Saint-Martin et Saint-Barthélemy), hors SSA.
+Sources > DGFiP, SAE, traitements DREES.
+
+
+
+
+                           Les établissements de santé en 2023 > Édition 2025 > DREES                                              161
+
+===== Page 3 du PDF =====
+23     La situation économique et financière des hôpitaux publics
+
+
+
+     à être excédentaire (depuis 2014), augmente et                établissements déficitaires s’accroît fortement
+     dépasse son niveau d’avant crise (435 millions                (-2,8 milliards d’euros en 2023, après -1,8 milliard
+     d’euros en 2023, contre 388 millions d’euros en               en 2022), mais il est plus largement partagé :
+     2019). Il est à son plus haut niveau depuis 2005.             près de la moitié de ce déficit cumulé est impu-
+                                                                   table à 48 établissements, après 39 en 2022 (et
+     Les trois quarts des établissements                           42 en 2019). L’AP-HP représente, à elle-seule, 13 %
+     sont déficitaires, un niveau inédit                           du déficit cumulé en 20233, soit un peu moins
+     La dégradation de la situation financière des                 qu’en 2022 (16 %). Quant aux établissements
+     hôpitaux en 2023 concerne toutes les catégories               excédentaires, leur excédent cumulé diminue
+     d’établissements2 à des degrés variés. Les centres            légèrement et s’établit à 421 millions d’euros en
+     hospitaliers régionaux (CHR), hormis l’Assistance             2023, après 506 millions en 2022. La concentra-
+     publique - Hôpitaux de Paris (AP-HP), ainsi que               tion de cet excédent s’accentue : la moitié est
+     les ex-hôpitaux locaux, connaissent l’évolution               imputable à 15 établissements, contre 18 en 2022.
+     la plus défavorable en 2023 : leur résultat net
+     représente respectivement -1,3 % et -2,9 % de                 Tous les titres de produits continuent
+     leurs recettes (après -0,3 % et -1,3 % en 2022). La           leur progression
+     situation financière de l’AP-HP reste cependant la            La progression des recettes totales des hôpi-
+     plus dégradée : son résultat net s’établit à -3,9 %           taux publics se poursuit et s’accentue en 2023
+     de ses recettes, après -3,2 % en 2022 (tableau 1).            (+5,6 %, après +4,1 % en 2022). Les recettes
+     À l’inverse, les centres hospitaliers spécialisés en          atteignent 103,6 milliards d’euros en 2023
+     psychiatrie sont la seule catégorie d’établisse-              (après 98,0 milliards d’euros en 2022), dont
+     ments dont le résultat net n’est pas déficitaire,             90,5 % comptabilisés dans le budget principal4
+     malgré un léger recul : il représente 2,0 % de leurs          (93,7 milliards d’euros).
+     recettes en 2023 (après 2,2 % en 2022).                       Les produits du budget principal sont usuelle-
+     Les trois quarts (75 %) des hôpitaux publics sont             ment ventilés par nature en trois titres de pro-
+     déficitaires en 2023 (après 65 % en 2022), une                duits, et les charges en quatre titres5 (tableau 2).
+     proportion nettement supérieure à celle précé-                La progression des produits du budget principal
+     dant la crise sanitaire (58 % en 2019) et même iné-           s’observe pour l’ensemble des titres définis dans
+     dite depuis 2005. Leur situation financière reste             la nomenclature budgétaire, à des rythmes tou-
+     cependant contrastée. Le déficit cumulé des                   tefois différents. L’Assurance maladie finance le
+
+
+     2. Le terme d’« établissement » est ici utilisé pour désigner l’entité juridique (EJ) et non l’entité géographique (EG).
+     En effet, les données comptables des hôpitaux publics fournies par la Direction générale des finances publiques
+     (DGFiP) sont issues des comptes de résultats et de bilans des entités juridiques publiques.
+     3. En 2023, les recettes et dépenses de l’AP-HP représentent respectivement 9,1 % et 9,3 % de l’ensemble des recettes
+     et dépenses des hôpitaux publics.
+     4. Le budget principal présente les opérations financières correspondant à l’activité sanitaire hors soins de longue
+     durée des établissements de santé, couvrant le court et moyen séjour, l’hospitalisation à domicile et la psychiatrie. Il
+     est défini par opposition aux budgets annexes, qui présentent les opérations financières relatives aux activités de soins
+     de longue durée ou aux activités non sanitaires des hôpitaux publics, notamment des établissements d’hébergement
+     pour personnes âgées dépendantes (Ehpad), des instituts de formation, des services de soins infirmiers à domicile
+     (SSIAD). La somme des recettes (respectivement des dépenses) du budget principal et des budgets annexes n’est
+     pas strictement identique aux recettes (respectivement aux dépenses) du budget global, elles-mêmes retraitées du
+     compte 7087, qui correspond à des flux internes entre le budget principal et les budgets annexes.
+     5. La composition des titres de charges et des titres de produits présentée ici est définie dans la nomenclature
+     budgétaire de l’état prévisionnel des recettes et des dépenses (EPRD) [annexe 2 de l’instruction M21], mise à jour
+     chaque année. Elle est usuellement présentée sur le seul budget principal, et non sur le budget global, contrairement
+     aux autres indicateurs de cette publication. Les comptes de charges (comptes de classe 6) et les comptes de produits
+     (comptes de classe 7) de la nomenclature M21 ne sont pas tous inclus dans cette décomposition et leur classification
+     en titres de produits ou en titres de charges ne repose pas uniquement sur le numéro du compte. En effet, certains
+     comptes de charges à valeur positive sont classés parmi les titres de produits et inversement pour les comptes
+     de produits à valeur négative. C’est le cas notamment des comptes renseignant les variations de stocks, rabais,
+     remises et ristournes. Ainsi, la somme des titres de produits (respectivement des titres de charges) définis selon les
+     titres de l’EPRD (présentés dans le tableau 2) ne correspond pas exactement à la somme des comptes de produits
+     (respectivement des comptes de charges).
+
+
+
+
+     162                      Les établissements de santé en 2023 > Édition 2025 > DREES

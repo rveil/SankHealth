@@ -1,0 +1,152 @@
+===== Page 1 du PDF =====
+  05 Les soins des médecins spécialistes
+   05    Les soins des médecins spécialistes
+
+                  Fiche 06 •
+
+
+
+
+La consommation de soins courants fournis par les médecins spécialistes en ville,
+hors médecins généralistes, s’élève à 14,9 milliards d’euros en 2023. Depuis le
+rebond de l’activité en 2021, à la suite de la crise sanitaire, les dépenses de soins de
+médecins spécialistes sont particulièrement dynamiques : elles augmentent de
+6,6 % en 2023, après +4,4 % en 2022. Les médecins spécialisés dans l’imagerie
+médicale contribuent à environ un quart de cette croissance. La part des
+dépassements dans les honoraires des médecins spécialistes, après avoir été stable
+durant près de dix ans, augmente depuis 2020. En 2023, elle est tirée notamment par
+l’ophtalmologie et l’imagerie médicale. En 2023, la part des dépenses supportées
+par les ménages augmente de 0,6 point, pour s’établir à 11,1 % tandis que celle
+financée par la Sécurité sociale recule de 1 point, à 69,3 %.
+
+La consommation de soins courants                                 En 2023, l’augmentation des soins courants de mé-
+de médecins spécialistes augmente                                 decins spécialistes s’explique aux trois quarts par un
+fortement en 2023                                                 effet volume et pour un quart par un effet prix. Alors
+                                                                  que le volume de soins courants des médecins spé-
+La consommation de soins courants de médecins                     cialistes avait fortement ralenti en 2022 (+2,6 %
+spécialistes, hors médecins généralistes, en ville                après +11,2 % en 2022), celui-ci réaccélère à
+(en cabinets libéraux, centres de santé ou dispen-                +4,9 % en 2023 (graphique 1).
+saires) s’élève à 14,9 milliards d’euros en 2023, soit
+5,9 % de la consommation de soins et de biens mé-                 En 2023, le prix des soins courants de médecins
+dicaux. Après un très fort rebond en 2021 (+8,2 %)                spécialistes augmente de 1,6 %, soit plus faiblement
+et une croissance plus modérée en 2022 (+4,4 %),                  qu’en 2022 (+1,8 %). En 2021, avec la fin du dispo-
+celle-ci augmente de nouveau fortement en 2023                    sitif d’indemnisation pour perte d'activité1 (DIPA), les
+(+6,6 %) [tableau 1].                                             prix des soins courants avaient nettement baissé
+                                                                  (-2,7 %).
+En dix ans, les dépenses de soins courants de mé-
+decins spécialistes ont augmenté trois fois plus vite
+que les dépenses de soins courants de médecins
+généralistes (+38 % contre +13 %).
+
+
+Tableau 1 Consommation de soins courants de médecins spécialistes en ville (hors
+médecins généralistes)
+                                                   2013         2019          2020         2021         2022         2023
+ Soins courants (en millions d’euros)             10 737       12 527        12 331       13 345       13 929       14 854
+ Honoraires1                                      10 040       11 700        11 024       12 441       12 921       13 964
+ Contrats et assimilés2                              16          107           596          208          237          245
+ Prise en charge des cotisations                    682          721           710          695          772          646
+ Évolution (en %)                                   1,4          3,1          -1,6          8,2          4,4          6,6
+ Dont volume (en %)                                 1,3          2,1          -5,8         11,2          2,6          4,9
+ Dont prix (en %)                                   0,1          1,0           4,5         -2,7          1,8          1,6
+1. Ce poste comprend les honoraires versés au titre de la consultation et des visites, des actes techniques et des
+téléconsultations.
+2. Ce poste comprend les rémunérations liées aux contrats, les dépenses forfaitaires, les aides liées à la télétransmission, le
+forfait patientèle médecin traitant (FPMT) et le dispositif d’indemnisation de la perte d’activité (DIPA).
+Lecture > En 2023, la consommation de soins de médecins spécialistes en ville, hors médecins généralistes, s’élève à
+14 854 millions d’euros, dont 646 millions d’euros de prise en charge des cotisations sociales par l’Assurance maladie. Elle
+augmente en 2023 de 6,6 % en valeur. Cette évolution se décompose en une hausse de 4,9 % du volume de soins et d’une
+hausse de 1,6 % du prix.
+Sources > DREES, comptes de la santé ; Insee pour les indices des prix.
+
+
+
+
+1 Les montants versés en 2020 au titre du DIPA sont               ailleurs, un recul des prix des soins des professionnels
+comptabilisés comme un pur effet prix. L’extinction du            de santé.
+dispositif en 2021 induit donc, toutes choses égales par
+
+
+
+54                    Les dépenses de santé en 2023 > Édition 2024 > DREES
+
+===== Page 5 du PDF =====
+05     Les soins des médecins spécialistes
+
+
+
+     L’imagerie médicale : principal moteur                            En 2023, les soins courants de médecins spécialistes
+     de la croissance des soins de médecins                            s’élèvent à 14,8 milliards d’euros, en hausse de 6,6 %
+     spécialistes                                                      (tableau 3). Leur croissance est surtout portée par
+                                                                       l’imagerie médicale (famille des plateaux techniques).
+     Au sein de la famille des spécialités de « méde-
+     cine », les soins de cardiologie et de médecine vas-              Les soins d’ophtalmologie représentent la principale
+     culaire (1 490 millions d’euros) augmentent de                    spécialité parmi la famille des spécialités « mixtes ».
+     9,7 % et soutiennent le dynamisme des soins de                    En 2023, ils atteignent 2 135 millions d’euros, mar-
+     médecins spécialistes. À l’inverse, la neuropsychia-              quant une progression de 8,2 % par rapport à 2022.
+     trie et psychiatrie (842 millions d’euros, +6,4 %), la
+     dermatovénérologie (541 millions d’euros, +5,6 %)                 Ces montants révèlent une concentration marquée des
+     et la pédiatrie (464 millions d’euros, +3,4 %) aug-               dépenses dans certaines spécialités. En effet, l’image-
+     mentent à un rythme moins soutenu. Les dépenses                   rie médicale, l’ophtalmologie, la cardiologie et la méde-
+     des spécialités de « chirurgie » augmentent, quant                cine vasculaire, ainsi que la neuropsychiatrie et psy-
+     à elles, de 8,1 %. La chirurgie orthopédique et trau-             chiatrie représentent à elles seules près de la moitié des
+     matologique représente la plus grande part de ces                 dépenses de soins de médecins spécialistes. En ajou-
+     dépenses, totalisant 466 millions d’euros en 2023.                tant la radiothérapie et la gynécologie-obstétrique, ces
+                                                                       huit spécialités regroupent presque les deux tiers des
+                                                                       soins totaux de médecins spécialistes.
+
+     Tableau 3 Décomposition par spécialités des montants des soins courants
+     des médecins spécialistes en ville (hors médecins généralistes)
+
+                                                                   Niveaux (en millions d’euros)           Taux
+                                                                                                                       Structure
+                                                                                                       d'évolution
+                                                                                                                         (en %)
+                                                                     2021        2022       2023          (en %)
+                                                                                                                        en 2023
+                                                                                                         en 2023
+      Spécialités de « médecine »                                    4 508       4 733      5 056            6,8           34,0
+      Cardiologie et médecine vasculaire                             1 273       1 359      1 490            9,7           10,0
+      Neuropsychiatrie et psychiatrie                                 758         791        842             6,4           5,7
+      Dermato-vénérologie                                             504         512        541             5,6           3,6
+      Pédiatrie                                                       419         449        464             3,4           3,1
+      Anesthésie et réanimation                                       272         291        306             4,9           2,1
+      Pneumologie                                                     266         275        296             7,5           2,0
+      Rhumatologie                                                    280         284        287             1,2           1,9
+      Gastro-entérologie et hépatologie                               226         233        240             3,0           1,6
+      Neurologie                                                      213         222        238             7,4           1,6
+      Endocrinologie et métabolisme                                   122         130        139             7,2           0,9
+      Autres spécialités de « médecine »1                              85          94        111           18,2            0,7
+      Rééducation et réadaptation fonctionnelle                        62          64         69             8,0           0,5
+      Oncologie et hématologie                                         29          31         34             9,9           0,2
+      Spécialités de « chirurgie »                                   1 129       1 208      1 306            8,1           8,8
+      Chirurgie orthopédique et traumatologie                         388         429        466             8,6           3,1
+      Chirurgie urologique                                            188         208        232           11,6            1,6
+      Autres spécialités de « chirurgie »2                            176         191        212           11,0            1,4
+      Chirurgie orale, maxillo-faciale et stomatologie                198         194        201             3,8           1,4
+      Chirurgie générale                                              108         110        110             0,4           0,7
+      Chirurgie thoracique et cardio-vasculaire                        71          76         84           10,0            0,6
+      Spécialités de « plateaux techniques »                         4 280       4 435      4 715            6,3           31,7
+      Imagerie médicale                                              3 033       3 131      3 365            7,5           22,7
+      Radiothérapie                                                   992        1 050      1 105            5,2           7,4
+      Anatomocytopathologie                                           256         255        245            -3,8           1,7
+      Spécialités « mixtes »                                         3 301       3 419      3 633            6,3           24,5
+      Ophtalmologie                                                  1 871       1 974      2 135            8,2           14,4
+      Gynécologie et obstétrique                                      969         964        988             2,5           6,7
+      Otorhinolaryngologie (ORL)                                      461         481        510             6,0           3,4
+      Spécialités « non classées ailleurs »3                          127         134        145             8,5           1,0
+      Total médecins spécialistes (hors médecins généralistes)      13 345      13 929      14 854           6,6          100,0
+     1. Les autres spécialités de « médecine » contiennent la médecine génétique, la médecine interne, la néphrologie, la gériatrie,
+     la médecine des maladies infectieuses et tropicales, la médecine d’urgence et l’allergologie.
+     2. Les autres spécialités de « chirurgie » contiennent la neurochirurgie, la chirurgie infantile, la chirurgie plastique
+     reconstructrice et esthétique et la chirurgie viscérale et digestive.
+     3. Les spécialités « non classées ailleurs » contiennent la médecine légale et les expertises médicales, la santé publique et
+     la médecine sociale ainsi que les soins des médecins dont la spécialité n’est pas identifiée dans les données.
+     Lecture > En 2023, les dépenses de soins courants de médecins spécialistes associées à l’ophtalmologie s’élèvent à
+     2 135 millions d’euros, représentant une part de 14,4 % du total des soins de médecins spécialistes.
+     Source > DREES, comptes de la santé.
+
+
+
+
+     58                  Les dépenses de santé en 2023 > Édition 2024 > DREES

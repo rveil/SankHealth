@@ -94,6 +94,29 @@ test('accessibilité : axe-core (WCAG 2.1 AA) et contrastes du diagramme', { ski
         await page.waitForTimeout(300);
         assert.deepEqual(await axe(page), [], 'vue filtrée, centrée, comparée');
         await page.getByRole('button', { name: /Réinitialiser/ }).click();
+        // vue isolée et détaillée (niveau 2) : bandeau unique, fil d'Ariane, « Détailler »
+        await page.locator('[data-noeud="agg_es_pub"]').click();
+        await page.getByRole('button', { name: 'Voir dans le diagramme' }).click();
+        await page.getByRole('dialog').waitFor({ state: 'detached' });
+        const bandeau = page.locator('.hf-entite');
+        await bandeau.getByRole('button', { name: 'N’afficher que ses flux' }).click();
+        await bandeau.getByRole('button', { name: 'Détailler' }).click();
+        await page.locator('[data-noeud="ch"]').click();
+        await page.getByRole('button', { name: 'Voir dans le diagramme' }).click();
+        await page.getByRole('dialog').waitFor({ state: 'detached' });
+        await bandeau.getByRole('button', { name: 'Détailler' }).click();
+        await page.locator('[data-noeud="ch_moins_20"]').waitFor();
+        await page.mouse.move(2, 2);
+        await page.waitForTimeout(300);
+        assert.deepEqual(await axe(page), [], 'vue isolée détaillée');
+        const fautes = [];
+        for (const x of await textesSvg(page)) if (contraste(x.couleur, x.fond) < 4.5) fautes.push(`« ${x.texte} » ${x.couleur} sur ${x.fond}`);
+        assert.deepEqual(fautes, [], 'contrastes de la vue détaillée');
+        await page.locator('[data-noeud="ch_moins_20"]').click();
+        await page.getByRole('dialog').waitFor();
+        assert.deepEqual(await axe(page), [], 'fiche d’un membre de niveau 2');
+        await page.keyboard.press('Escape');
+        await page.getByRole('button', { name: /Réinitialiser/ }).click();
         // démo : carte d'étape ; question d'« Explorer » : carte de lecture
         await page.getByRole('button', { name: 'Démo', exact: true }).click();
         await page.locator('.hf-carte-parcours').waitFor();

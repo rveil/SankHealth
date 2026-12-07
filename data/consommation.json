@@ -40,103 +40,44 @@
     {"id": "etat", "libelle": "État et collectivités locales", "court": "État et coll.", "couleur": "#5a7d96"}
   ],
   "regroupements_offreurs": [
+    {"id": "agg_es_pub", "libelle": "Hôpitaux publics", "categorie": "hop_pub", "ordre": 0},
     {
-      "id": "agg_es_pub",
-      "libelle": "Hôpitaux du secteur public (dont ESPIC)",
-      "categorie": "hop_pub",
-      "ordre": 0
+      "id": "agg_espic",
+      "libelle": "ESPIC, privé non lucratif (dont CLCC)",
+      "categorie": "hop_priv",
+      "ordre": 1
     },
     {
       "id": "agg_es_priv",
       "libelle": "Hôpitaux du secteur privé (cliniques)",
       "categorie": "hop_priv",
-      "ordre": 1
+      "ordre": 2
     },
-    {"id": "agg_med", "libelle": "Médecins (libéral et centres de santé)", "categorie": "ville", "ordre": 2},
-    {"id": "agg_paramed", "libelle": "Autres professionnels de ville", "categorie": "ville", "ordre": 3},
-    {"id": "agg_biologie", "libelle": "Laboratoires de biologie", "categorie": "labo", "ordre": 4},
-    {"id": "agg_transport", "libelle": "Transports sanitaires", "categorie": "transport", "ordre": 5},
-    {"id": "agg_pharma", "libelle": "Pharmacies / médicaments", "categorie": "medicament", "ordre": 6},
-    {"id": "agg_biens", "libelle": "Optique & dispositifs médicaux", "categorie": "dm", "ordre": 7}
+    {"id": "agg_med", "libelle": "Médecins (libéral et centres de santé)", "categorie": "ville", "ordre": 3},
+    {"id": "agg_paramed", "libelle": "Autres professionnels de ville", "categorie": "ville", "ordre": 4},
+    {"id": "agg_biologie", "libelle": "Laboratoires de biologie", "categorie": "labo", "ordre": 5},
+    {"id": "agg_transport", "libelle": "Transports sanitaires", "categorie": "transport", "ordre": 6},
+    {"id": "agg_pharma", "libelle": "Pharmacies / médicaments", "categorie": "medicament", "ordre": 7},
+    {"id": "agg_biens", "libelle": "Optique & dispositifs médicaux", "categorie": "dm", "ordre": 8}
   ],
   "offreurs": [
     {
-      "id": "aphp",
-      "libelle": "AP-HP",
-      "categorie": "hop_pub",
-      "regroupement": "agg_es_pub",
-      "drees": {
-        "postes": ["p11000"],
-        "poids": {
-          "valeur": 0.086378,
-          "unite": "part",
-          "annee": 2022,
-          "statut": "estime",
-          "source": "atih_cf_2022",
-          "reference": "ATIH, notes d’analyse des comptes financiers 2022 (p. 27 du PDF) et 2021 (p. 21), tableau « Champ complet » de l’annexe 1, colonne « Produits Assurance Maladie » ; voir data/organismes.json, catégories d’établissements.",
-          "date_controle": null,
-          "methode": "Poids de l’AP-HP : part du groupe CHU (ATIH 2022) multipliée par le partage AP-HP / autres CHU du prototype. Les parts sont celles des produits versés par l’assurance maladie (titre 1 des comptes financiers, y compris forfaits et dotations, établissements répondants) ; elles sont appliquées au poste « Soins hospitaliers publics » de la CSBM, qui couvre tous les financeurs et la consommation de soins : les deux champs diffèrent. Fourchette : étendue 2021-2022 de la part du groupe ; pour les offreurs d’un groupe partagé, elle combine aussi la fourchette du partage interne (statut « estime »).",
-          "fourchette": [0.064783, 0.111275],
-          "composantes": [
-            {
-              "valeur": 0.35915,
-              "unite": "part",
-              "annee": 2022,
-              "statut": "calcule",
-              "source": "atih_cf_2022",
-              "reference": "ATIH, notes d’analyse des comptes financiers 2022 (p. 27 du PDF) et 2021 (p. 21), tableau « Champ complet » de l’annexe 1, colonne « Produits Assurance Maladie » ; voir data/organismes.json, catégories d’établissements.",
-              "date_controle": "2026-12-06",
-              "methode": "Part du groupe « CHU (AP-HP vraisemblablement comprise) » dans la somme des produits assurance maladie des sept catégories ATIH (CHU ; centres hospitaliers en quatre tranches ; établissements privés à but non lucratif hors et dans les CLCC), en 2022. En 2021 : 37,0 %. Les parts sont celles des produits versés par l’assurance maladie (titre 1 des comptes financiers, y compris forfaits et dotations, établissements répondants) ; elles sont appliquées au poste « Soins hospitaliers publics » de la CSBM, qui couvre tous les financeurs et la consommation de soins : les deux champs diffèrent."
-            },
-            {
-              "valeur": 0.240506,
-              "unite": "part",
-              "annee": 2023,
-              "statut": "estime",
-              "source": "prototype",
-              "reference": "",
-              "date_controle": null,
-              "methode": "Partage AP-HP / autres CHU : proportion des montants 2023 saisis à la main dans le prototype d’origine (aphp 9,5, chu_chr 30, ch 45, autres_pub 9,2, espic 6), sans source documentée. Partage non publié dans les sources lues. Fourchette : proportion ± 25 % (convention, faute de source).",
-              "fourchette": [0.18038, 0.300633]
-            }
-          ],
-          "note": "Partage interne au groupe non publié dans les sources lues."
-        }
-      },
-      "financement": {
-        "par_annee": {
-          "2021": {"amo": 6.60567, "etat": 0.112355, "amc": 0.217471, "menages": 0.124467},
-          "2022": {"amo": 6.965115, "etat": 0.07533, "amc": 0.230867, "menages": 0.117411},
-          "2023": {"amo": 7.429283, "etat": 0.080246, "amc": 0.265121, "menages": 0.085202},
-          "2024": {"amo": 7.643334, "etat": 0.073104, "amc": 0.271356, "menages": 0.08772},
-          "2025": {"amo": 7.862912, "etat": 0.081614, "amc": 0.276813, "menages": 0.087936}
-        },
-        "unite": "Md€",
-        "annee": null,
-        "statut": "estime",
-        "source": "drees_cns",
-        "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p11000 « Soins hospitaliers publics » ; financeurs f110, f120, f200, f300 ; années 2021 à 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
-        "date_controle": "2026-12-06",
-        "methode": "Part estimée du poste : 8,6 %, appliquée à chaque financeur et à chaque année (poids relatif, voir « drees.poids ») ; le dernier offreur du groupe reçoit le reste d'arrondi. La somme des offreurs qui se partagent le poste égale exactement le montant publié."
-      }
-    },
-    {
       "id": "chu_chr",
-      "libelle": "Autres CHU / CHR",
+      "libelle": "CHU et CHR",
       "categorie": "hop_pub",
       "regroupement": "agg_es_pub",
       "drees": {
         "postes": ["p11000"],
         "poids": {
-          "valeur": 0.272772,
+          "valeur": 0.35915,
           "unite": "part",
           "annee": 2022,
           "statut": "estime",
           "source": "atih_cf_2022",
           "reference": "ATIH, notes d’analyse des comptes financiers 2022 (p. 27 du PDF) et 2021 (p. 21), tableau « Champ complet » de l’annexe 1, colonne « Produits Assurance Maladie » ; voir data/organismes.json, catégories d’établissements.",
           "date_controle": null,
-          "methode": "Poids des autres CHU / CHR : part du groupe CHU (ATIH 2022) multipliée par le complément du partage AP-HP / autres CHU. Les parts sont celles des produits versés par l’assurance maladie (titre 1 des comptes financiers, y compris forfaits et dotations, établissements répondants) ; elles sont appliquées au poste « Soins hospitaliers publics » de la CSBM, qui couvre tous les financeurs et la consommation de soins : les deux champs diffèrent. Fourchette : étendue 2021-2022 de la part du groupe ; pour les offreurs d’un groupe partagé, elle combine aussi la fourchette du partage interne (statut « estime »).",
-          "fourchette": [0.251177, 0.303372],
+          "methode": "Poids des CHU et CHR (AP-HP comprise) : part du groupe CHU (ATIH 2022). Les parts sont celles des produits versés par l’assurance maladie (titre 1 des comptes financiers, y compris forfaits et dotations, établissements répondants) ; elles sont appliquées au poste « Soins hospitaliers publics » de la CSBM, qui couvre tous les financeurs et la consommation de soins : les deux champs diffèrent. Fourchette : étendue 2021-2022 de la part du groupe.",
+          "fourchette": [0.35915, 0.370137],
           "composantes": [
             {
               "valeur": 0.35915,
@@ -146,30 +87,18 @@
               "source": "atih_cf_2022",
               "reference": "ATIH, notes d’analyse des comptes financiers 2022 (p. 27 du PDF) et 2021 (p. 21), tableau « Champ complet » de l’annexe 1, colonne « Produits Assurance Maladie » ; voir data/organismes.json, catégories d’établissements.",
               "date_controle": "2026-12-06",
-              "methode": "Part du groupe « CHU (AP-HP vraisemblablement comprise) » dans la somme des produits assurance maladie des sept catégories ATIH (CHU ; centres hospitaliers en quatre tranches ; établissements privés à but non lucratif hors et dans les CLCC), en 2022. En 2021 : 37,0 %. Les parts sont celles des produits versés par l’assurance maladie (titre 1 des comptes financiers, y compris forfaits et dotations, établissements répondants) ; elles sont appliquées au poste « Soins hospitaliers publics » de la CSBM, qui couvre tous les financeurs et la consommation de soins : les deux champs diffèrent."
-            },
-            {
-              "valeur": 0.240506,
-              "unite": "part",
-              "annee": 2023,
-              "statut": "estime",
-              "source": "prototype",
-              "reference": "",
-              "date_controle": null,
-              "methode": "Partage AP-HP / autres CHU : proportion des montants 2023 saisis à la main dans le prototype d’origine (aphp 9,5, chu_chr 30, ch 45, autres_pub 9,2, espic 6), sans source documentée. Partage non publié dans les sources lues. Fourchette : proportion ± 25 % (convention, faute de source).",
-              "fourchette": [0.18038, 0.300633]
+              "methode": "Part du groupe « CHU et CHR (AP-HP vraisemblablement comprise) » dans la somme des produits assurance maladie des sept catégories ATIH (CHU ; centres hospitaliers en quatre tranches ; établissements privés à but non lucratif hors et dans les CLCC), en 2022. En 2021 : 37,0 %. Les parts sont celles des produits versés par l’assurance maladie (titre 1 des comptes financiers, y compris forfaits et dotations, établissements répondants) ; elles sont appliquées au poste « Soins hospitaliers publics » de la CSBM, qui couvre tous les financeurs et la consommation de soins : les deux champs diffèrent."
             }
-          ],
-          "note": "Partage interne au groupe non publié dans les sources lues."
+          ]
         }
       },
       "financement": {
         "par_annee": {
-          "2021": {"amo": 20.859963, "etat": 0.354803, "amc": 0.68675, "menages": 0.393051},
-          "2022": {"amo": 21.99505, "etat": 0.237884, "amc": 0.729052, "menages": 0.37077},
-          "2023": {"amo": 23.460838, "etat": 0.253408, "amc": 0.837221, "menages": 0.269059},
-          "2024": {"amo": 24.136788, "etat": 0.230853, "amc": 0.856912, "menages": 0.277011},
-          "2025": {"amo": 24.83019, "etat": 0.257727, "amc": 0.874144, "menages": 0.277693}
+          "2021": {"amo": 27.465634, "etat": 0.467158, "amc": 0.904221, "menages": 0.517518},
+          "2022": {"amo": 28.960166, "etat": 0.313214, "amc": 0.959919, "menages": 0.488181},
+          "2023": {"amo": 30.890121, "etat": 0.333655, "amc": 1.102342, "menages": 0.354261},
+          "2024": {"amo": 31.780122, "etat": 0.303957, "amc": 1.128268, "menages": 0.364732},
+          "2025": {"amo": 32.693102, "etat": 0.339341, "amc": 1.150957, "menages": 0.365629}
         },
         "unite": "Md€",
         "annee": null,
@@ -177,26 +106,26 @@
         "source": "drees_cns",
         "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p11000 « Soins hospitaliers publics » ; financeurs f110, f120, f200, f300 ; années 2021 à 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
         "date_controle": "2026-12-06",
-        "methode": "Part estimée du poste : 27,3 %, appliquée à chaque financeur et à chaque année (poids relatif, voir « drees.poids ») ; le dernier offreur du groupe reçoit le reste d'arrondi. La somme des offreurs qui se partagent le poste égale exactement le montant publié."
+        "methode": "Part estimée du poste : 35,9 %, appliquée à chaque financeur et à chaque année (poids relatif, voir « drees.poids ») ; le dernier offreur du groupe reçoit le reste d'arrondi. La somme des offreurs qui se partagent le poste égale exactement le montant publié."
       }
     },
     {
       "id": "ch",
-      "libelle": "Centres Hospitaliers",
+      "libelle": "Centres hospitaliers",
       "categorie": "hop_pub",
       "regroupement": "agg_es_pub",
       "drees": {
         "postes": ["p11000"],
         "poids": {
-          "valeur": 0.411846,
+          "valeur": 0.496046,
           "unite": "part",
           "annee": 2022,
           "statut": "estime",
           "source": "atih_cf_2022",
           "reference": "ATIH, notes d’analyse des comptes financiers 2022 (p. 27 du PDF) et 2021 (p. 21), tableau « Champ complet » de l’annexe 1, colonne « Produits Assurance Maladie » ; voir data/organismes.json, catégories d’établissements.",
           "date_controle": null,
-          "methode": "Poids des centres hospitaliers : part du groupe centres hospitaliers et autres établissements publics (ATIH 2022) multipliée par le complément du partage CH / autres établissements publics. Les parts sont celles des produits versés par l’assurance maladie (titre 1 des comptes financiers, y compris forfaits et dotations, établissements répondants) ; elles sont appliquées au poste « Soins hospitaliers publics » de la CSBM, qui couvre tous les financeurs et la consommation de soins : les deux champs diffèrent. Fourchette : étendue 2021-2022 de la part du groupe ; pour les offreurs d’un groupe partagé, elle combine aussi la fourchette du partage interne (statut « estime »).",
-          "fourchette": [0.39013, 0.432897],
+          "methode": "Poids des centres hospitaliers : part des centres hospitaliers, toutes tranches de produits (ATIH 2022), qui comprennent les établissements publics que le prototype distinguait sous « autres établissements publics ». Les parts sont celles des produits versés par l’assurance maladie (titre 1 des comptes financiers, y compris forfaits et dotations, établissements répondants) ; elles sont appliquées au poste « Soins hospitaliers publics » de la CSBM, qui couvre tous les financeurs et la consommation de soins : les deux champs diffèrent. Fourchette : étendue 2021-2022 de la part du groupe.",
+          "fourchette": [0.4952, 0.496046],
           "composantes": [
             {
               "valeur": 0.496046,
@@ -206,30 +135,18 @@
               "source": "atih_cf_2022",
               "reference": "ATIH, notes d’analyse des comptes financiers 2022 (p. 27 du PDF) et 2021 (p. 21), tableau « Champ complet » de l’annexe 1, colonne « Produits Assurance Maladie » ; voir data/organismes.json, catégories d’établissements.",
               "date_controle": "2026-12-06",
-              "methode": "Part du groupe « centres hospitaliers et autres établissements publics » dans la somme des produits assurance maladie des sept catégories ATIH (CHU ; centres hospitaliers en quatre tranches ; établissements privés à but non lucratif hors et dans les CLCC), en 2022. En 2021 : 49,5 %. Les parts sont celles des produits versés par l’assurance maladie (titre 1 des comptes financiers, y compris forfaits et dotations, établissements répondants) ; elles sont appliquées au poste « Soins hospitaliers publics » de la CSBM, qui couvre tous les financeurs et la consommation de soins : les deux champs diffèrent."
-            },
-            {
-              "valeur": 0.169742,
-              "unite": "part",
-              "annee": 2023,
-              "statut": "estime",
-              "source": "prototype",
-              "reference": "",
-              "date_controle": null,
-              "methode": "Partage autres établissements publics / centres hospitaliers : proportion des montants 2023 saisis à la main dans le prototype d’origine (aphp 9,5, chu_chr 30, ch 45, autres_pub 9,2, espic 6), sans source documentée. Partage non publié dans les sources lues. Fourchette : proportion ± 25 % (convention, faute de source).",
-              "fourchette": [0.127306, 0.212177]
+              "methode": "Part du groupe « centres hospitaliers (quatre tranches de produits) » dans la somme des produits assurance maladie des sept catégories ATIH (CHU ; centres hospitaliers en quatre tranches ; établissements privés à but non lucratif hors et dans les CLCC), en 2022. En 2021 : 49,5 %. Les parts sont celles des produits versés par l’assurance maladie (titre 1 des comptes financiers, y compris forfaits et dotations, établissements répondants) ; elles sont appliquées au poste « Soins hospitaliers publics » de la CSBM, qui couvre tous les financeurs et la consommation de soins : les deux champs diffèrent."
             }
-          ],
-          "note": "Partage interne au groupe non publié dans les sources lues."
+          ]
         }
       },
       "financement": {
         "par_annee": {
-          "2021": {"amo": 31.495507, "etat": 0.535701, "amc": 1.036892, "menages": 0.59345},
-          "2022": {"amo": 33.209323, "etat": 0.35917, "amc": 1.100762, "menages": 0.559809},
-          "2023": {"amo": 35.422449, "etat": 0.38261, "amc": 1.264082, "menages": 0.40624},
-          "2024": {"amo": 36.443036, "etat": 0.348555, "amc": 1.293813, "menages": 0.418246},
-          "2025": {"amo": 37.489972, "etat": 0.389131, "amc": 1.319831, "menages": 0.419275}
+          "2021": {"amo": 37.934617, "etat": 0.645223, "amc": 1.24888, "menages": 0.714778},
+          "2022": {"amo": 39.998815, "etat": 0.432601, "amc": 1.325808, "menages": 0.674259},
+          "2023": {"amo": 42.664405, "etat": 0.460833, "amc": 1.522518, "menages": 0.489294},
+          "2024": {"amo": 43.893645, "etat": 0.419816, "amc": 1.558327, "menages": 0.503755},
+          "2025": {"amo": 45.154622, "etat": 0.468687, "amc": 1.589664, "menages": 0.504994}
         },
         "unite": "Md€",
         "annee": null,
@@ -237,74 +154,14 @@
         "source": "drees_cns",
         "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p11000 « Soins hospitaliers publics » ; financeurs f110, f120, f200, f300 ; années 2021 à 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
         "date_controle": "2026-12-06",
-        "methode": "Part estimée du poste : 41,2 %, appliquée à chaque financeur et à chaque année (poids relatif, voir « drees.poids ») ; le dernier offreur du groupe reçoit le reste d'arrondi. La somme des offreurs qui se partagent le poste égale exactement le montant publié."
-      }
-    },
-    {
-      "id": "autres_pub",
-      "libelle": "Autres établ. publics",
-      "categorie": "hop_pub",
-      "regroupement": "agg_es_pub",
-      "drees": {
-        "postes": ["p11000"],
-        "poids": {
-          "valeur": 0.0842,
-          "unite": "part",
-          "annee": 2022,
-          "statut": "estime",
-          "source": "atih_cf_2022",
-          "reference": "ATIH, notes d’analyse des comptes financiers 2022 (p. 27 du PDF) et 2021 (p. 21), tableau « Champ complet » de l’annexe 1, colonne « Produits Assurance Maladie » ; voir data/organismes.json, catégories d’établissements.",
-          "date_controle": null,
-          "methode": "Poids des autres établissements publics : part du groupe centres hospitaliers et autres établissements publics (ATIH 2022) multipliée par le partage du prototype ; l’ATIH ne distingue pas cette catégorie. Les parts sont celles des produits versés par l’assurance maladie (titre 1 des comptes financiers, y compris forfaits et dotations, établissements répondants) ; elles sont appliquées au poste « Soins hospitaliers publics » de la CSBM, qui couvre tous les financeurs et la consommation de soins : les deux champs diffèrent. Fourchette : étendue 2021-2022 de la part du groupe ; pour les offreurs d’un groupe partagé, elle combine aussi la fourchette du partage interne (statut « estime »).",
-          "fourchette": [0.063042, 0.10525],
-          "composantes": [
-            {
-              "valeur": 0.496046,
-              "unite": "part",
-              "annee": 2022,
-              "statut": "calcule",
-              "source": "atih_cf_2022",
-              "reference": "ATIH, notes d’analyse des comptes financiers 2022 (p. 27 du PDF) et 2021 (p. 21), tableau « Champ complet » de l’annexe 1, colonne « Produits Assurance Maladie » ; voir data/organismes.json, catégories d’établissements.",
-              "date_controle": "2026-12-06",
-              "methode": "Part du groupe « centres hospitaliers et autres établissements publics » dans la somme des produits assurance maladie des sept catégories ATIH (CHU ; centres hospitaliers en quatre tranches ; établissements privés à but non lucratif hors et dans les CLCC), en 2022. En 2021 : 49,5 %. Les parts sont celles des produits versés par l’assurance maladie (titre 1 des comptes financiers, y compris forfaits et dotations, établissements répondants) ; elles sont appliquées au poste « Soins hospitaliers publics » de la CSBM, qui couvre tous les financeurs et la consommation de soins : les deux champs diffèrent."
-            },
-            {
-              "valeur": 0.169742,
-              "unite": "part",
-              "annee": 2023,
-              "statut": "estime",
-              "source": "prototype",
-              "reference": "",
-              "date_controle": null,
-              "methode": "Partage autres établissements publics / centres hospitaliers : proportion des montants 2023 saisis à la main dans le prototype d’origine (aphp 9,5, chu_chr 30, ch 45, autres_pub 9,2, espic 6), sans source documentée. Partage non publié dans les sources lues. Fourchette : proportion ± 25 % (convention, faute de source).",
-              "fourchette": [0.127306, 0.212177]
-            }
-          ],
-          "note": "Partage interne au groupe non publié dans les sources lues."
-        }
-      },
-      "financement": {
-        "par_annee": {
-          "2021": {"amo": 6.43911, "etat": 0.109522, "amc": 0.211988, "menages": 0.121328},
-          "2022": {"amo": 6.789492, "etat": 0.073431, "amc": 0.225046, "menages": 0.11445},
-          "2023": {"amo": 7.241955, "etat": 0.078223, "amc": 0.258436, "menages": 0.083054},
-          "2024": {"amo": 7.450609, "etat": 0.07126, "amc": 0.264514, "menages": 0.085509},
-          "2025": {"amo": 7.66465, "etat": 0.079556, "amc": 0.269833, "menages": 0.085719}
-        },
-        "unite": "Md€",
-        "annee": null,
-        "statut": "estime",
-        "source": "drees_cns",
-        "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p11000 « Soins hospitaliers publics » ; financeurs f110, f120, f200, f300 ; années 2021 à 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
-        "date_controle": "2026-12-06",
-        "methode": "Part estimée du poste : 8,4 %, appliquée à chaque financeur et à chaque année (poids relatif, voir « drees.poids ») ; le dernier offreur du groupe reçoit le reste d'arrondi. La somme des offreurs qui se partagent le poste égale exactement le montant publié."
+        "methode": "Part estimée du poste : 49,6 %, appliquée à chaque financeur et à chaque année (poids relatif, voir « drees.poids ») ; le dernier offreur du groupe reçoit le reste d'arrondi. La somme des offreurs qui se partagent le poste égale exactement le montant publié."
       }
     },
     {
       "id": "espic",
       "libelle": "ESPIC (dont CLCC)",
       "categorie": "hop_priv",
-      "regroupement": "agg_es_pub",
+      "regroupement": "agg_espic",
       "drees": {
         "postes": ["p11000"],
         "poids": {
@@ -315,7 +172,7 @@
           "source": "atih_cf_2022",
           "reference": "ATIH, notes d’analyse des comptes financiers 2022 (p. 27 du PDF) et 2021 (p. 21), tableau « Champ complet » de l’annexe 1, colonne « Produits Assurance Maladie » ; voir data/organismes.json, catégories d’établissements.",
           "date_controle": null,
-          "methode": "Poids des ESPIC : part des établissements privés à but non lucratif, CLCC compris (ATIH 2022). Les parts sont celles des produits versés par l’assurance maladie (titre 1 des comptes financiers, y compris forfaits et dotations, établissements répondants) ; elles sont appliquées au poste « Soins hospitaliers publics » de la CSBM, qui couvre tous les financeurs et la consommation de soins : les deux champs diffèrent. Fourchette : étendue 2021-2022 de la part du groupe ; pour les offreurs d’un groupe partagé, elle combine aussi la fourchette du partage interne (statut « estime »).",
+          "methode": "Poids des ESPIC : part des établissements privés à but non lucratif, CLCC compris (ATIH 2022). Les parts sont celles des produits versés par l’assurance maladie (titre 1 des comptes financiers, y compris forfaits et dotations, établissements répondants) ; elles sont appliquées au poste « Soins hospitaliers publics » de la CSBM, qui couvre tous les financeurs et la consommation de soins : les deux champs diffèrent. Fourchette : étendue 2021-2022 de la part du groupe.",
           "fourchette": [0.134663, 0.144804],
           "composantes": [
             {
@@ -333,10 +190,10 @@
       },
       "financement": {
         "par_annee": {
-          "2021": {"amo": 11.07374, "etat": 0.188351, "amc": 0.364569, "menages": 0.208656},
-          "2022": {"amo": 11.676314, "etat": 0.126284, "amc": 0.387025, "menages": 0.196828},
-          "2023": {"amo": 12.454443, "etat": 0.134525, "amc": 0.444448, "menages": 0.142833},
-          "2024": {"amo": 12.813278, "etat": 0.122552, "amc": 0.454901, "menages": 0.147055},
+          "2021": {"amo": 11.073739, "etat": 0.188351, "amc": 0.364569, "menages": 0.208656},
+          "2022": {"amo": 11.676313, "etat": 0.126284, "amc": 0.387025, "menages": 0.196828},
+          "2023": {"amo": 12.454442, "etat": 0.134524, "amc": 0.444448, "menages": 0.142833},
+          "2024": {"amo": 12.813278, "etat": 0.122551, "amc": 0.454901, "menages": 0.147054},
           "2025": {"amo": 13.181379, "etat": 0.136817, "amc": 0.464049, "menages": 0.147416}
         },
         "unite": "Md€",
@@ -689,6 +546,386 @@
       }
     }
   ],
+  "detail_offreurs": [
+    {
+      "offreur": "chu_chr",
+      "libelle": "AP-HP et principaux CHU (DREES, comptes financiers)",
+      "regle": "parts",
+      "denominateur": ["aphp", "autres_chr"],
+      "membres": [
+        {"id": "chu_aphp", "libelle": "AP-HP", "court": "AP-HP", "organisme": "aphp"},
+        {"id": "chu_hcl", "libelle": "Hospices civils de Lyon (HCL)", "court": "HCL", "organisme": "hcl"},
+        {"id": "chu_aphm", "libelle": "AP-HM (Marseille)", "court": "AP-HM", "organisme": "aphm"},
+        {"id": "chu_lille", "libelle": "CHU de Lille", "court": "CHU de Lille", "organisme": "chu_lille"},
+        {
+          "id": "chu_bordeaux",
+          "libelle": "CHU de Bordeaux",
+          "court": "CHU de Bordeaux",
+          "organisme": "chu_bordeaux"
+        },
+        {
+          "id": "chu_montpellier",
+          "libelle": "CHU de Montpellier",
+          "court": "CHU de Montpellier",
+          "organisme": "chu_montpellier"
+        },
+        {"id": "chu_nice", "libelle": "CHU de Nice", "court": "CHU de Nice", "organisme": "chu_nice"},
+        {
+          "id": "chu_dijon",
+          "libelle": "CHU Dijon Bourgogne",
+          "court": "CHU de Dijon",
+          "organisme": "chu_dijon"
+        }
+      ],
+      "libelle_autres": "Autres CHU et CHR",
+      "court_autres": "Autres CHU et CHR",
+      "attendus": ["autres CHU isolés"],
+      "lacune": "etablissements_chu_hors_aphp"
+    },
+    {
+      "offreur": "ch",
+      "libelle": "par tranche de produits (ATIH)",
+      "regle": "parts",
+      "denominateur": ["ch_moins_20", "ch_20_70", "ch_70_150", "ch_plus_150"],
+      "membres": [
+        {
+          "id": "ch_moins_20",
+          "libelle": "Centres hospitaliers de moins de 20 M€ de produits",
+          "court": "CH < 20 M€",
+          "organisme": "ch_moins_20"
+        },
+        {
+          "id": "ch_20_70",
+          "libelle": "Centres hospitaliers de 20 à 70 M€ de produits",
+          "court": "CH 20-70 M€",
+          "organisme": "ch_20_70"
+        },
+        {
+          "id": "ch_70_150",
+          "libelle": "Centres hospitaliers de 70 à 150 M€ de produits",
+          "court": "CH 70-150 M€",
+          "organisme": "ch_70_150"
+        },
+        {
+          "id": "ch_plus_150",
+          "libelle": "Centres hospitaliers de plus de 150 M€ de produits",
+          "court": "CH > 150 M€",
+          "organisme": "ch_plus_150"
+        }
+      ]
+    },
+    {
+      "offreur": "espic",
+      "libelle": "CLCC et autres ESPIC (ATIH)",
+      "regle": "parts",
+      "denominateur": ["espic_hors_clcc", "clcc"],
+      "membres": [
+        {
+          "id": "espic_hors_clcc",
+          "libelle": "Établissements privés à but non lucratif hors centres de lutte contre le cancer",
+          "court": "ESPIC hors CLCC",
+          "organisme": "espic_hors_clcc"
+        },
+        {
+          "id": "clcc",
+          "libelle": "Centres de lutte contre le cancer (CLCC)",
+          "court": "CLCC",
+          "organisme": "clcc"
+        }
+      ]
+    },
+    {
+      "offreur": "cliniques",
+      "libelle": "principaux groupes (chiffre d’affaires publié)",
+      "regle": "parts",
+      "membres": [
+        {
+          "id": "ramsay_sante",
+          "libelle": "Ramsay Santé (zone géographique France)",
+          "court": "Ramsay Santé",
+          "organisme": "ramsay_sante"
+        },
+        {"id": "elsan", "libelle": "Elsan", "court": "Elsan", "organisme": "elsan"},
+        {
+          "id": "vivalto_sante",
+          "libelle": "Vivalto Santé (France)",
+          "court": "Vivalto Santé",
+          "organisme": "vivalto_sante"
+        },
+        {
+          "id": "almaviva_sante",
+          "libelle": "Almaviva Santé (groupe, Canada compris)",
+          "court": "Almaviva Santé",
+          "organisme": "almaviva_sante"
+        }
+      ],
+      "attendus": ["autres groupes et cliniques indépendantes"],
+      "lacune": "cliniques_groupes"
+    },
+    {
+      "offreur": "mg",
+      "libelle": "selon le mode d’exercice (DREES)",
+      "regle": "parts",
+      "meme_champ": true,
+      "membres": [
+        {
+          "id": "mg_hors_mep",
+          "libelle": "Médecins généralistes hors médecins à expertise particulière (MEP)",
+          "court": "MG hors MEP",
+          "organisme": "mg_hors_mep"
+        },
+        {
+          "id": "mg_mep",
+          "libelle": "Médecins généralistes à expertise particulière (MEP, exclusifs ou non)",
+          "court": "MG à expertise particulière (MEP)",
+          "organisme": "mg_mep"
+        }
+      ],
+      "lacune": "mg_mep_avant_2024"
+    },
+    {
+      "offreur": "ms",
+      "libelle": "par spécialité (DREES)",
+      "regle": "parts",
+      "meme_champ": true,
+      "membres": [
+        {
+          "id": "spec_ophtalmologie",
+          "libelle": "Ophtalmologie",
+          "court": "Ophtalmologie",
+          "organisme": "spec_ophtalmologie"
+        },
+        {
+          "id": "spec_cardiologie",
+          "libelle": "Pathologie cardio-vasculaire et médecine vasculaire",
+          "court": "Cardiologie et médecine vasculaire",
+          "organisme": "spec_cardiologie"
+        },
+        {
+          "id": "spec_radiotherapie",
+          "libelle": "Oncologie radiothérapeute et radiothérapie",
+          "court": "Radiothérapie",
+          "organisme": "spec_radiotherapie"
+        },
+        {
+          "id": "spec_gynecologie",
+          "libelle": "Gynécologie obstétrique et médicale",
+          "court": "Gynécologie",
+          "organisme": "spec_gynecologie"
+        },
+        {
+          "id": "spec_psychiatrie",
+          "libelle": "Psychiatrie et neuropsychiatrie",
+          "court": "Psychiatrie",
+          "organisme": "spec_psychiatrie"
+        },
+        {"id": "spec_orl", "libelle": "Oto-rhino-laryngologie", "court": "ORL", "organisme": "spec_orl"},
+        {
+          "id": "spec_pediatrie",
+          "libelle": "Pédiatrie et psychiatrie de l’enfant et de l’adolescent",
+          "court": "Pédiatrie",
+          "organisme": "spec_pediatrie"
+        },
+        {
+          "id": "spec_dermatologie",
+          "libelle": "Dermato-vénérologie",
+          "court": "Dermatologie",
+          "organisme": "spec_dermatologie"
+        },
+        {
+          "id": "spec_orthopedie",
+          "libelle": "Chirurgie orthopédique et traumatologie",
+          "court": "Chirurgie orthopédique",
+          "organisme": "spec_orthopedie"
+        },
+        {
+          "id": "spec_anesthesie",
+          "libelle": "Anesthésie, réanimation chirurgicale et réanimation médicale",
+          "court": "Anesthésie-réanimation",
+          "organisme": "spec_anesthesie"
+        },
+        {
+          "id": "imagerie",
+          "libelle": "Imagerie médicale (actes et forfaits techniques)",
+          "court": "Imagerie médicale",
+          "organisme": "imagerie"
+        }
+      ],
+      "lacune": "ms_specialites_2021_2024"
+    },
+    {
+      "offreur": "autres_ps",
+      "libelle": "par profession (DREES)",
+      "regle": "postes",
+      "membres": [
+        {
+          "id": "orthophonistes",
+          "libelle": "Orthophonistes",
+          "court": "Orthophonistes",
+          "drees": {
+            "postes": ["p21230_p21433"]
+          },
+          "financement": {
+            "par_annee": {
+              "2021": {"amo": 0.911365, "etat": 0.003383, "amc": 0.223438, "menages": 0.022305},
+              "2022": {"amo": 0.924493, "etat": 0.003931, "amc": 0.200684, "menages": 0.036949},
+              "2023": {"amo": 0.99426, "etat": 0.004525, "amc": 0.237483, "menages": 0.019223},
+              "2024": {"amo": 1.079291, "etat": 0.005217, "amc": 0.29001, "menages": 0},
+              "2025": {"amo": 1.087523, "etat": 0.005734, "amc": 0.353975, "menages": 0}
+            },
+            "unite": "Md€",
+            "annee": null,
+            "statut": "calcule",
+            "source": "drees_cns",
+            "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p21230_p21433 « Soins des orthophonistes en centre de santé et libéral » ; financeurs f110, f120, f200, f300 ; années 2021 à 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
+            "date_controle": "2026-12-06",
+            "methode": "Montant négatif publié par la DREES (2024, ménages : −0,023505 Md€ ; 2025, ménages : −0,083046 Md€) : mis à zéro et reporté sur les autres sous-postes du même financeur, au prorata. Ajusté au financement de « Autres auxiliaires méd. » (2021, organismes complémentaires ; 2021, ménages ; 2022, organismes complémentaires ; 2022, ménages ; 2023, organismes complémentaires ; 2023, ménages ; 2024, organismes complémentaires ; 2025, organismes complémentaires) : l’écart entre l’offreur et la somme de ses sous-postes (report d’un montant négatif publié, arrondis) est réparti entre les membres au prorata de leur montant pour ce financeur."
+          }
+        },
+        {
+          "id": "orthoptistes",
+          "libelle": "Orthoptistes",
+          "court": "Orthoptistes",
+          "drees": {
+            "postes": ["p21240_p21434"]
+          },
+          "financement": {
+            "par_annee": {
+              "2021": {"amo": 0.215962, "etat": 0.001297, "amc": 0.071777, "menages": 0.029334},
+              "2022": {"amo": 0.247877, "etat": 0.001614, "amc": 0.066851, "menages": 0.041664},
+              "2023": {"amo": 0.272175, "etat": 0.001905, "amc": 0.077461, "menages": 0.039185},
+              "2024": {"amo": 0.302542, "etat": 0.002111, "amc": 0.098823, "menages": 0.029449},
+              "2025": {"amo": 0.317802, "etat": 0.002186, "amc": 0.119938, "menages": 0.014183}
+            },
+            "unite": "Md€",
+            "annee": null,
+            "statut": "calcule",
+            "source": "drees_cns",
+            "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p21240_p21434 « Soins des orthoptistes en centre de santé et libéral » ; financeurs f110, f120, f200, f300 ; années 2021 à 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
+            "date_controle": "2026-12-06",
+            "methode": "Ajusté au financement de « Autres auxiliaires méd. » (2021, organismes complémentaires ; 2021, ménages ; 2022, organismes complémentaires ; 2022, ménages ; 2023, organismes complémentaires ; 2023, ménages ; 2024, organismes complémentaires ; 2024, ménages ; 2025, organismes complémentaires ; 2025, ménages) : l’écart entre l’offreur et la somme de ses sous-postes (report d’un montant négatif publié, arrondis) est réparti entre les membres au prorata de leur montant pour ce financeur."
+          }
+        },
+        {
+          "id": "podologues",
+          "libelle": "Pédicures-podologues",
+          "court": "Pédicures-podologues",
+          "drees": {
+            "postes": ["p21250_p21435"]
+          },
+          "financement": {
+            "par_annee": {
+              "2021": {"amo": 0.05683, "etat": 0.000122, "amc": 0.176316, "menages": 0.070711},
+              "2022": {"amo": 0.068662, "etat": 0.000149, "amc": 0.162773, "menages": 0.086955},
+              "2023": {"amo": 0.077129, "etat": 0.000164, "amc": 0.168599, "menages": 0.069618},
+              "2024": {"amo": 0.09932, "etat": 0.000202, "amc": 0.197418, "menages": 0.042395},
+              "2025": {"amo": 0.101356, "etat": 0.000224, "amc": 0.250153, "menages": 0.006781}
+            },
+            "unite": "Md€",
+            "annee": null,
+            "statut": "calcule",
+            "source": "drees_cns",
+            "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p21250_p21435 « Soins des pédicures-podologues en centre de santé et libéral » ; financeurs f110, f120, f200, f300 ; années 2021 à 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
+            "date_controle": "2026-12-06",
+            "methode": "Ajusté au financement de « Autres auxiliaires méd. » (2021, organismes complémentaires ; 2021, ménages ; 2022, organismes complémentaires ; 2022, ménages ; 2023, organismes complémentaires ; 2023, ménages ; 2024, organismes complémentaires ; 2024, ménages ; 2025, organismes complémentaires ; 2025, ménages) : l’écart entre l’offreur et la somme de ses sous-postes (report d’un montant négatif publié, arrondis) est réparti entre les membres au prorata de leur montant pour ce financeur."
+          }
+        },
+        {
+          "id": "autres_auxiliaires",
+          "libelle": "Autres auxiliaires médicaux",
+          "court": "Autres auxiliaires",
+          "drees": {
+            "postes": ["p21260_p21436"]
+          },
+          "financement": {
+            "par_annee": {
+              "2021": {"amo": 0.000469, "etat": 0, "amc": 0, "menages": 1.548893},
+              "2022": {"amo": 0.010099, "etat": 0.000016, "amc": 0.000001, "menages": 1.721427},
+              "2023": {"amo": 0.01977, "etat": 0.000026, "amc": 0.000006, "menages": 1.883799},
+              "2024": {"amo": 0.044361, "etat": 0.000049, "amc": 0.000018, "menages": 2.031877},
+              "2025": {"amo": 0.104352, "etat": 0.000147, "amc": 0.000038, "menages": 2.071226}
+            },
+            "unite": "Md€",
+            "annee": null,
+            "statut": "calcule",
+            "source": "drees_cns",
+            "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p21260_p21436 « Soins des autres auxiliaires médicaux en centre de santé et libéral » ; financeurs f110, f120, f200, f300 ; années 2021 à 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
+            "date_controle": "2026-12-06",
+            "methode": "Ajusté au financement de « Autres auxiliaires méd. » (2021, ménages ; 2022, organismes complémentaires ; 2022, ménages ; 2023, organismes complémentaires ; 2023, ménages ; 2024, organismes complémentaires ; 2024, ménages ; 2025, organismes complémentaires ; 2025, ménages) : l’écart entre l’offreur et la somme de ses sous-postes (report d’un montant négatif publié, arrondis) est réparti entre les membres au prorata de leur montant pour ce financeur."
+          }
+        }
+      ]
+    },
+    {
+      "offreur": "transports",
+      "libelle": "par mode de transport (DREES)",
+      "regle": "postes",
+      "membres": [
+        {
+          "id": "ambulances_vsl",
+          "libelle": "Ambulances, VSL et autres transports",
+          "court": "Ambulances et VSL",
+          "drees": {
+            "postes": ["p22310"]
+          },
+          "financement": {
+            "par_annee": {
+              "2021": {"amo": 2.975235, "etat": 0.019044, "amc": 0.11581, "menages": 0.117852},
+              "2022": {"amo": 3.180159, "etat": 0.019896, "amc": 0.128549, "menages": 0.102601},
+              "2023": {"amo": 3.49936, "etat": 0.021916, "amc": 0.114954, "menages": 0.117203},
+              "2024": {"amo": 3.48233, "etat": 0.023774, "amc": 0.140412, "menages": 0.113717},
+              "2025": {"amo": 3.47096, "etat": 0.025047, "amc": 0.142847, "menages": 0.11046}
+            },
+            "unite": "Md€",
+            "annee": null,
+            "statut": "estime",
+            "source": "drees_cns",
+            "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p22310 « VSL, ambulances et autres transports » ; financeurs f110, f120, f200, f300 ; années 2021 à 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
+            "date_controle": "2026-12-06",
+            "methode": "La DREES ne publie, pour ce sous-poste, que le total « organismes complémentaires et ménages » (f200-f300) : il est partagé entre les deux selon la proportion du poste de « Transporteurs sanitaires » la même année (estimation, 5 années). Sécurité sociale et État sont repris tels quels."
+          }
+        },
+        {
+          "id": "taxis",
+          "libelle": "Taxis conventionnés",
+          "court": "Taxis",
+          "drees": {
+            "postes": ["p22320"]
+          },
+          "financement": {
+            "par_annee": {
+              "2021": {"amo": 2.292883, "etat": 0.009532, "amc": 0.058668, "menages": 0.059702},
+              "2022": {"amo": 2.504352, "etat": 0.011437, "amc": 0.073131, "menages": 0.05837},
+              "2023": {"amo": 2.787312, "etat": 0.014086, "amc": 0.076777, "menages": 0.078278},
+              "2024": {"amo": 2.918192, "etat": 0.015564, "amc": 0.098187, "menages": 0.079519},
+              "2025": {"amo": 2.923266, "etat": 0.016872, "amc": 0.100376, "menages": 0.077619}
+            },
+            "unite": "Md€",
+            "annee": null,
+            "statut": "estime",
+            "source": "drees_cns",
+            "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p22320 « Taxi » ; financeurs f110, f120, f200, f300 ; années 2021 à 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
+            "date_controle": "2026-12-06",
+            "methode": "La DREES ne publie, pour ce sous-poste, que le total « organismes complémentaires et ménages » (f200-f300) : il est partagé entre les deux selon la proportion du poste de « Transporteurs sanitaires » la même année (estimation, 5 années). Sécurité sociale et État sont repris tels quels."
+          }
+        }
+      ]
+    }
+  ],
+  "anciens_offreurs": [
+    {
+      "id": "aphp",
+      "libelle": "AP-HP",
+      "vers": "chu_chr",
+      "note": "Nœud de niveau 1 jusqu’à la version 0.8.0, dont le montant reposait sur un partage sans source (prototype). L’AP-HP est un organisme de niveau 2 de « CHU et CHR », à collecter : tant qu’il n’a pas de montant, le lien mène à « CHU et CHR »."
+    },
+    {
+      "id": "autres_pub",
+      "libelle": "Autres établissements publics",
+      "vers": "ch",
+      "note": "Nœud de niveau 1 jusqu’à la version 0.8.0, sans équivalent dans les sources (l’ATIH ne distingue pas cette catégorie) : compris depuis dans « Centres hospitaliers »."
+    }
+  ],
   "postes_hors_csbm": [
     {
       "id": "sld",
@@ -804,9 +1041,10 @@
     "postes": [
       {
         "id": "agg_es_pub",
-        "libelle": "Établissements publics",
+        "libelle": "Établissements publics et ESPIC",
         "categorie": "hop_pub",
-        "assiette": "regroupement"
+        "assiette": "regroupement",
+        "regroupements": ["agg_es_pub", "agg_espic"]
       },
       {
         "id": "agg_es_priv",

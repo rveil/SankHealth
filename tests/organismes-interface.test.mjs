@@ -86,11 +86,22 @@ test('organismes : fiches, index, recherche, clavier, accessibilité', { skip: S
       await page.locator('.hf-organismes').waitFor();
       texte = await page.locator('.hf-organismes').textContent();
       assert.match(texte, /CHU/);
-      assert.match(texte, /CLCC/);
-      assert.match(texte, /Non publié à cette maille/);
-      // le montant du nœud reprend le statut du nœud (poste publié : officiel), non celui de sa décomposition
-      assert.match(await page.locator('.hf-fenetre .nature .hf-statut').first().textContent(), /Officiel/);
-      assert.match(await page.locator('.hf-organismes tfoot tr', { hasText: 'Montant du nœud' }).textContent(), /Officiel/);
+      assert.ok(!/CLCC/.test(texte), 'les ESPIC et les CLCC ont leur propre famille');
+      // l'écart de champ ATIH porte sur tout le poste p11000, ESPIC compris
+      assert.match(await page.locator('.hf-ecart-champ[data-ecart="ecart_champ"]').textContent(), /pour le poste « Soins hospitaliers publics » de la CSBM \(hôpitaux publics et ESPIC\)/);
+      // l'AP-HP et les autres CHR détaillent la catégorie CHU : lignes estimées, hors de la somme
+      assert.match(texte, /AP-HP/);
+      assert.match(texte, /Autres CHU et CHR/);
+      assert.match(texte, /Détaille une ligne déjà comptée/);
+      // le montant du nœud reprend le statut du nœud (part estimée du poste p11000, les ESPIC formant le reste)
+      assert.match(await page.locator('.hf-fenetre .nature .hf-statut').first().textContent(), /Estimation/);
+      assert.match(await page.locator('.hf-organismes tfoot tr', { hasText: 'Montant du nœud' }).textContent(), /Estimation/);
+      // la famille ESPIC : CLCC et autres ESPIC
+      await page.goto(env.adresse + '?entite=agg_espic&panneau=fiche&annee=2022');
+      await page.locator('.hf-organismes').waitFor();
+      assert.match(await page.locator('.hf-organismes').textContent(), /CLCC/);
+      await page.goto(env.adresse + '?entite=agg_es_pub&panneau=fiche&annee=2022');
+      await page.locator('.hf-organismes').waitFor();
       assert.match(await page.locator('.hf-organismes tbody tr[data-organisme="chu"]').textContent(), /Estimation/);
       assert.match(await page.locator('.hf-organismes tbody tr[data-organisme="chu"]').textContent(), /CHU et CHR \(AP-HP vraisemblablement comprise\)/);
       assert.ok(!/\?\)/.test(await page.locator('.hf-organismes').textContent()), 'pas de point d’interrogation dans un libellé');
@@ -117,10 +128,24 @@ test('organismes : fiches, index, recherche, clavier, accessibilité', { skip: S
     });
 
     await t.test('un organisme sans montant dit pourquoi ; une entité inconnue est ignorée', async () => {
-      await page.goto(env.adresse + '?entite=org.aphp&panneau=fiche');
+      // poids publié seul (autres CHR) : pas de montant en Md€, la fiche le dit
+      await page.goto(env.adresse + '?entite=org.autres_chr&panneau=fiche');
       await page.locator('#hf-fiche-titre').waitFor();
-      assert.match(await fenetre.textContent(), /Non publié à cette maille.*Aucun montant n’est inventé/s);
-      assert.equal(await page.locator('.hf-organisme-annees').count(), 0);
+      assert.match(await fenetre.textContent(), /ne publie que le poids.*aucun n’est inventé/s);
+      assert.equal(await page.locator('.hf-organisme-annees').count(), 1);
+      // AP-HP : produits totaux du compte financier pour 2022 et 2023, poids pour 2021 à 2024 ; 2025 sans montant
+      await page.goto(env.adresse + '?entite=org.aphp&panneau=fiche&annee=2023');
+      await page.locator('#hf-fiche-titre').waitFor();
+      const aphp = await fenetre.textContent();
+      assert.match(aphp, /9,5\s*Md€/);
+      assert.match(aphp, /Évolution\s*2022-2023/);
+      await page.goto(env.adresse + '?entite=org.aphp&panneau=fiche&annee=2025');
+      await page.locator('#hf-fiche-titre').waitFor();
+      assert.match(await fenetre.textContent(), /Non publié pour cette année.*Aucun montant n’est inventé/s);
+      // montant non publié pour l'année (chirurgie orthopédique, non isolée dans l'édition 2025 des comptes de la santé)
+      await page.goto(env.adresse + '?entite=org.spec_orthopedie&panneau=fiche&annee=2024');
+      await page.locator('#hf-fiche-titre').waitFor();
+      assert.match(await fenetre.textContent(), /Non publié pour cette année.*Aucun montant n’est inventé/s);
       await page.goto(env.adresse + '?entite=org.inexistant&panneau=fiche&isoler=1');
       await page.waitForSelector('[data-noeud]');
       assert.equal(await fenetre.count(), 0);

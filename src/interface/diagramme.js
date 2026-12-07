@@ -113,7 +113,7 @@ export function rendreDiagramme(app) {
     const taille = n.col === 0 && !ecart ? 12.5 : 11.5, poids = n.col === 0 && !ecart ? 700 : 600;
     const txt0 = n.kind === 'dest' ? tronquer(n.label, 30) : n.label;
     const xTexte = n.x + n.w + 6;
-    const txt = ecart ? txt0 : ajusterLibelle(txt0, taille, poids, limiteDroite(n) - xTexte, financeursCourts[n.id]);
+    const txt = ecart ? txt0 : ajusterLibelle(txt0, taille, poids, limiteDroite(n) - xTexte, financeursCourts[n.id] || n.court);
     // nœud d'écart : libellé et montant sur une seule ligne, pour rester dans
     // l'emprise du nœud (souvent placé en bas de colonne)
     const valeurEcart = ecart ? html`<tspan font-style="normal" font-size="10.5">${' · ' + fmt(n.value)}</tspan>` : null;
@@ -125,8 +125,9 @@ export function rendreDiagramme(app) {
     if (!soSeul) libelles.push(html`<text key=${'l' + n.id} data-col=${n.col} x=${xTexte} y=${big ? cy - 1 : cy + 3} text-anchor="start"
       font-size=${taille} font-weight=${poids}
       font-style=${ecart ? 'italic' : null} fill=${ecart ? P.muted : P.ink} ...${lc}>${txt}${valeurEcart}</text>`);
-    // montant du nœud : toujours si sa colonne est agrégée, au survol seulement si elle est détaillée
-    const colDetailed = (n.kind === 'financeur' && det.fin) || (n.kind === 'acteur' && det.off) || (n.kind === 'dest' && det.dest);
+    // montant du nœud : toujours si sa colonne est agrégée, au survol seulement
+    // si elle est détaillée ; dans la vue isolée, toujours pour les offreurs
+    const colDetailed = (n.kind === 'financeur' && det.fin) || (n.kind === 'acteur' && det.off && !vue.filtres.entite) || (n.kind === 'dest' && det.dest);
     const showVal = isOndam || ecart ? false : (!colDetailed || hov === n.id);
     if (showVal && (big || hov === n.id)) {
       obstacles.push(boiteTexte(n.x + n.w + 6, cy + 11, fmt(n.value) + ecartNoeud(n), 10.5, 600));

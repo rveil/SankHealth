@@ -1,0 +1,62 @@
+===== Page 72 du PDF =====
+2   INFORMATIONS FINANCIÈRES ANNUELLES
+    Informations financières concernant le patrimoine, la situation financière et les résultats de l'émetteur (et rapport des commissaires aux comptes)
+
+
+
+
+    4.2        Informations relatives aux zones géographiques
+                                                                             du 1er juillet 2022                   du 1er juillet 2021
+     Chiffre d’Affaires (en millions d’euros)                                  au 30 juin 2023                %     au 30 juin 2022                       %
+
+     France                                                                            3 182,7           67,7 %             2 979,4                69,3 %
+     Suède                                                                             1 225,9           26,1 %              1 080,6               25,0 %
+     Norvège                                                                             126,3            2.7 %                127,0                 3,0 %
+     Danemark                                                                             141,7           3.0 %                 89,8                  2,1 %
+     Italie                                                                               24,8            0,5 %                  24,1                0,6 %
+     TOTAL                                                                            4 701,5            100 %              4 301,0                 100 %
+
+    Le chiffre d’affaires par zone géographique prend en compte toutes les activités de l’exercice, y compris celles cédées.
+     Les informations relatives aux pays nordiques (Suède, Norvège, Danemark) sont regroupées sous l'« UGT » « Nordics » étant
+     donné le poids relatif peu significatif du Danemark et de la Norvège dans le total de l'« UGT ».
+
+
+    Note 5                   Notes sur les principaux postes du compte de résultat
+
+    5.1        Résultat opérationnel
+    5.1.1 Frais de personnel
+                                                                                                               du 1er juillet 2022       du 1er juillet 2021
+     (en millions d’euros)                                                                                        au 30 juin 2023         au 30 juin 2022
+
+     Salaires et appointements                                                                                          (1 702,3)                (1 633,0)
+     Charges sociales                                                                                                     (596,4)                  (547,9)
+     Indemnités de fin de carrière                                                                                            (1,0)                   (4,5)
+     Intéressement                                                                                                           (8,4)                     (7,5)
+     Participation                                                                                                           (13,1)                   (11,9)
+     Intérim                                                                                                               (170,9)                   (24,9)
+     Autres                                                                                                                  (6,5)                   (14,4)
+     TOTAL                                                                                             CR              (2 498,8)                 (2 244,1)
+
+
+    5.1.2 Autres charges et produits opérationnels
+                                                                                                               du 1er juillet 2022       du 1er juillet 2021
+     (en millions d’euros)                                                                                        au 30 juin 2023         au 30 juin 2022
+
+     Autres charges opérationnelles                                                                                        (612,3)                  (632,1)
+     Autres produits opérationnels                                                                                          235,1                   338,5
+     TOTAL                                                                                             CR                  (377,1)                (293,6)
+
+
+    Au 30 juin 2023, les autres charges opérationnelles sont                  compensations de surcoûts liés au Covid pour la France et la
+    principalement composées des coûts de sous‑traitance, des                 Scandinavie de 33.2 M€ (111.7 M€ l'an dernier). Ces
+    dépenses de maintenance et d'entretien, de services                       subventions liées au Covid ont diminué par rapport aux
+    généraux, d’honoraires et d’assurances.                                   niveaux reçus les années précédentes, car l'intensité de la
+     Au 30 juin 2023, les autres produits opérationnels                       pandémie a fortement diminué au cours de l'exercice. Les
+     comprennent notamment 88.9 M€ (99.1 M€ l'an dernier) liés à              autres produits opérationnels comprennent, également,
+     la garantie de financement décrite dans le paragraphe 1 relatif          diverses subventions (inflation, ségur, avenant 32) reçues
+     aux " Evènements importants de l'exercice ", ainsi que des               dans le cadre de nos activités opérationnelles.
+
+
+
+
+70       Ramsay Santé / Document d'enregistrement universel 2023

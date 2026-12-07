@@ -1,0 +1,236 @@
+===== Page 2 du PDF =====
+                                                             La situation économique et financière des hôpitaux publics                              27
+
+
+
+Graphique 1 Compte de résultat des hôpitaux publics depuis 2005
+                Résultat d’exploitation              Résultat financier          Résultat exceptionnel                  Résultat net
+          En millions d’euros
+  1 500
+
+  1 000
+
+   500
+
+      0
+
+  – 500
+
+– 1 000
+
+– 1 500
+
+– 2 000
+          5
+
+                6
+
+                        07
+
+
+                                  8
+
+                                         9
+
+                                                10
+
+                                                        11
+
+                                                                12
+
+                                                                        13
+
+                                                                                14
+
+                                                                                        15
+
+                                                                                                16
+
+                                                                                                        17
+
+                                                                                                                18
+
+                                                                                                                        19
+
+                                                                                                                               20
+
+                                                                                                                                      21
+
+                                                                                                                                              22
+         0
+
+
+
+
+                                0
+
+                                         0
+                 0
+
+
+
+
+                                                     20
+
+                                                             20
+
+
+
+
+                                                                                                     20
+                                                                     20
+
+                                                                             20
+
+                                                                                     20
+
+
+
+
+                                                                                                                                    20
+                                                                                                             20
+
+                                                                                                                     20
+                                                                                             20
+                                             20
+
+
+
+
+                                                                                                                             20
+
+
+
+
+                                                                                                                                            20
+                     20
+      20
+
+
+
+
+                             20
+
+                                      20
+              20
+
+
+
+
+Note > Une correction a été apportée aux comptes 7071 (rétrocession de médicaments) et 6021 (produits
+pharmaceutiques et produits à usage médical) de l’AP-HP de 2005 à 2010, pour tenir compte de flux de rétrocession
+internes à l’AP-HP qui n’étaient pas consolidés avant 2011.
+Le compte 7722 (produits sur exercices antérieurs à la charge de l’Assurance maladie) est exclu du résultat exceptionnel
+et inclus dans le résultat d’exploitation, mais cette correction n’est pas effective entre 2006 et 2011 inclus, étant donné
+que le compte 772 n’est pas subdivisé sur cette période (anciennes instructions budgétaires et comptables M21).
+Champ > France (incluant Saint-Martin et Saint-Barthélemy), hors SSA.
+Sources > DGFiP, traitements DREES.
+
+
+
+Tableau 1 Excédent ou déficit des hôpitaux publics depuis 2013
+
+                                  2022                         Excédent ou déficit de 2013 à 2022 (en % des recettes)
+                                        Poids
+                                      dans les
+    Catégorie          Effectif                      2013     2014     2015      2016        2017     2018      2019     2020       2021     2022
+                                      recettes
+                                       (en %)
+ Ensemble
+ des hôpitaux            810             100         -0,1     -0,3      -0,5         -0,1    -0,9      -0,7     -0,7         -0,1   -0,4      -1,3
+ publics
+ AP-HP                        1           9,2        -0,1     -0,1      0,5          0,7     -2,3      -1,6      -2,1        -3,0    -2,7     -3,2
+ Autres CHR                  31          29,5        -0,3     -0,6       -1,1    -0,4        -0,1      0,2       0,5         0,8     0,3      -0,3
+ CH spécialisés
+                             82           7,3        -0,1      0,0      0,3          0,8      0,9      0,7       0,8          1,2    1,3      2,2
+ en psychiatrie
+ CH ex-hôpitaux
+                         190              2,8         0,4      0,4      0,3          0,9      0,1      -0,3     -0,4          1,2    0,4      -1,3
+ locaux
+ Très grands CH          163             72,0         0,0     -0,2      -0,5         0,1     -0,6      -0,3     -0,4         0,0    -0,4      -1,3
+ Grands CH               151             15,2        -0,6     -0,7      -0,6     -0,9         -1,7     -1,5      -1,3        -0,7   -0,7      -1,6
+ Moyens CH               256              9,8        -0,4     -0,6      -0,6     -0,9         -1,5     -1,7      -1,5        -0,4   -0,5      -1,4
+ Petits CH               240              2,9         0,8      0,5       0,1         0,6     -0,5      -0,4     -0,9         0,7     -0,1     -1,6
+
+AP-HP : Assistance publique - Hôpitaux de Paris ; CHR : centre hospitalier régional ; CH : centre hospitalier.
+Note > Les effectifs indiqués dénombrent des entités juridiques.
+Une correction a été apportée aux comptes 7071 (rétrocession de médicaments) et 6021 (produits pharmaceutiques
+et produits à usage médical) de l’AP-HP de 2005 à 2010, pour tenir compte de flux de rétrocession internes à l’AP-HP
+qui n’étaient pas consolidés avant 2011.
+Les hôpitaux publics sont classés en quatre catégories de tailles, mesurées à partir de la somme des produits
+de leur budget global : les très grands CH (plus de 150 millions d’euros), les grands CH (plus de 70 millions d’euros),
+les CH moyens (entre 20 et 70 millions d’euros) et les petits CH (moins de 20 millions d’euros). En complément,
+certaines catégories d’établissements spécifiques ont été isolées (AP-HP, autres centres hospitaliers régionaux,
+centres hospitaliers spécialisés en psychiatrie et centres hospitaliers ex-hôpitaux locaux).
+Champ > France (incluant Saint-Martin et Saint-Barthélemy), hors SSA.
+Sources > DGFiP, SAE, traitements DREES.
+
+
+
+
+                              Les établissements de santé en 2022 > Édition 2024 > DREES                                                       177
+
+===== Page 3 du PDF =====
+27     La situation économique et financière des hôpitaux publics
+
+
+
+     Enfin, le résultat exceptionnel, excédentaire                     42 % en 2020), une proportion supérieure à celle
+     depuis 2014, augmente légèrement et se rap-                       précédant la crise sanitaire (58 % en 2019) et
+     proche de son niveau d’avant crise (322 millions                  même inédite depuis 2005. Leur situation finan-
+     d’euros en 2022, contre 388 millions d’euros en                   cière reste cependant contrastée. Le déficit
+     2019). La détérioration importante constatée en                   cumulé des établissements déficitaires s’accroît
+     2020 (196 millions d’euros) s’expliquait largement                fortement (-1,8 milliard d’euros en 2022, après
+     par la baisse de la plus-value sur les cessions d’im-             -1,1 milliard en 2021, et -882 millions en 2020),
+     mobilisations, en raison d’un contexte d’incer-                   mais il est plus largement partagé, car près de
+     titude défavorable et de la baisse des produits                   la moitié de ce déficit cumulé est imputable
+     exceptionnels sur le budget des dotations non                     à 39 établissements, après 24 en 2021 et 12 en
+     affectées3 (ATIH, 2022).                                          2020. L’AP-HP représente, à elle-seule, 16 % du
+                                                                       déficit cumulé en 20225, soit un peu moins qu’en
+     Près des deux tiers des établissements                            2021 (22 %). Quant aux établissements excéden-
+     sont déficitaires, un niveau sans précédent                       taires, leur excédent cumulé diminue légère-
+     La dégradation de la situation financière des                     ment et s’établit à 506 millions d’euros en 2022,
+     hôpitaux en 2022 concerne toutes les catégories                   après 655 millions en 2021. La concentration de
+     d’établissements4. Les centres hospitaliers spé-                  cet excédent s’accentue : la moitié est impu-
+     cialisés en psychiatrie font toutefois exception,                 table à 18 établissements, contre 26 en 2021.
+     car il s’agit de la seule catégorie d’établissements
+     dont le résultat net n’est pas déficitaire, et même               Tous les titres de produits continuent
+     s’améliore ; il représente 2,2 % de leurs recettes en             leur progression
+     2022 (après 1,3 % en 2021). À l’inverse, les centres              La progression des recettes totales des hôpi-
+     hospitaliers régionaux (CHR), hormis l’Assistance                 taux publics se poursuit en 2022 (+4,1 %), bien
+     publique - Hôpitaux de Paris (AP-HP), ainsi que                   que plus modérément que les deux années
+     les ex-hôpitaux locaux, dont la situation finan-                  précédentes, où elle était particulièrement
+     cière s’était déjà dégradée en 2021, deviennent                   forte (+7,0 % en 2020 et 6,4 % 2021). Elle reste,
+     déficitaires en 2022. Leur résultat net représente                toutefois, plus élevée qu’avant la crise sanitaire
+     respectivement -0,3 % et -1,3 % de leurs recettes                 (+2,5 % par an en moyenne entre 2005 et 2019).
+     (après +0,3 % et +0,4 % en 2021). La situation finan-             Les recettes atteignent 98,0 milliards d’euros en
+     cière de l’AP-HP est particulièrement dégradée :                  2022 (après 94,1 milliards d’euros en 2021), dont
+     son résultat net s’établit à -3,2 % de ses recettes,              90,4 % comptabilisés dans le budget principal6
+     après -2,7 % en 2021 (tableau 1).                                 (88,7 milliards d’euros).
+     Près des deux tiers (65 %) des hôpitaux publics                   Les produits et charges du budget principal
+     sont déficitaires en 2022 (après 52 % en 2021 et                  sont usuellement ventilés par nature, en trois
+
+
+     3. Le budget annexe des « dotations non affectées » regroupe les charges et produits afférents aux biens du domaine
+     privé, faisant partie du patrimoine immobilier de l’établissement, et dont la destination principale n’est pas l’activité
+     hospitalière (il s’agit de biens de natures très diverses, généralement issus de dons ou de legs, comme des forêts, des terres,
+     des vignes, des immeubles d’habitation, ou encore des châteaux, des théâtres ou des hôtels). Les produits de cessions de
+     ces biens sont comptabilisés parmi les produits exceptionnels du budget annexe des dotations non affectées.
+     4. Le terme d’établissement est ici utilisé pour désigner l’entité juridique (EJ) et non l’entité géographique (EG). En
+     effet, les données comptables des hôpitaux publics fournies par la Direction générale des finances publiques (DGFiP)
+     sont issues des comptes de résultats et de bilans des entités juridiques publiques.
+     5. En 2022, les recettes de l’AP-HP représentent 9,2 % de l’ensemble des recettes des hôpitaux publics, tandis que ses
+     dépenses représentent 9,4 % de l’ensemble des dépenses.
+     6. Le budget principal présente les opérations financières correspondant à l’activité sanitaire hors soins de longue
+     durée des établissements de santé, couvrant le court et moyen séjour, l’hospitalisation à domicile et la psychiatrie. Il
+     est défini par opposition aux budgets annexes, qui présentent les opérations financières relatives aux activités de soins
+     de longue durée ou aux activités non sanitaires des hôpitaux publics, notamment des établissements d’hébergement
+     pour personnes âgées dépendantes (Ehpad), des instituts de formation, des services de soins infirmiers à domicile
+     (SSIAD). La somme des recettes (respectivement aux dépenses) du budget principal et des budgets annexes n’est
+     pas strictement identique aux recettes (respectivement aux dépenses) du budget global, elles-mêmes retraitées du
+     compte 7087, qui correspond à des flux internes entre le budget principal et les budgets annexes.
+
+
+
+
+     178                       Les établissements de santé en 2022 > Édition 2024 > DREES

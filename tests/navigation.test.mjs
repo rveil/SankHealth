@@ -5,7 +5,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { SAUT, demarrer, ouvrir, debordement, partager } from './navigateur.mjs';
+import { SAUT, demarrer, ouvrir, debordement, partager, dessinAJour } from './navigateur.mjs';
 
 const AGREGATS = JSON.parse(fs.readFileSync(new URL('../data/agregats.json', import.meta.url), 'utf8'));
 const DEF = String(AGREGATS.annee_par_defaut);
@@ -75,7 +75,9 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       const isoles = await page.locator('[data-noeud]').count();
       assert.ok(isoles < tous, `sous-graphe : ${isoles} nœuds sur ${tous}`);
       assert.ok(!(await page.locator('[data-noeud="agg_es_pub"]').count()), 'les hôpitaux ne sont pas dans le sous-graphe des pharmacies');
-      assert.match(await page.locator('.hf-filtre').textContent(), /flux de « Pharmacies/);
+      // vue isolée : un seul bandeau (celui de l'entité), sans bandeau « Vue filtrée »
+      assert.match(await bandeau.textContent(), /Vue isolée : « Pharmacies/);
+      assert.equal(await page.locator('.hf-filtre').count(), 0);
       // le lien ouvert dans un autre onglet donne la même vue
       const autre = await contexte.newPage();
       await autre.goto(page.url());
@@ -85,6 +87,74 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       await bandeau.getByRole('button', { name: 'Quitter la vue' }).click();
       assert.equal(parametres().get('entite'), null);
       assert.equal(await page.locator('[data-noeud]').count(), tous);
+    });
+
+    // Trois niveaux de détail des offreurs : famille › type › membre.
+    await t.test('niveaux de détail : « Détailler », fil d’Ariane, membre, anciens liens, Explorer', async () => {
+      const bandeau = page.locator('.hf-entite');
+      const colonne1 = () => page.locator('[data-noeud][data-col="1"]').evaluateAll(ns => ns.map(n => n.dataset.noeud).sort());
+      await page.goto(env.adresse + '?entite=ch&isoler=1');
+      await page.waitForSelector('[data-noeud="ch"]');
+      assert.match(await bandeau.textContent(), /Vue isolée : Hôpitaux publics.*« Centres hospitaliers »/s);
+      assert.equal(await page.locator('.hf-bandeau').count(), 1, 'vue isolée : un seul bandeau');
+      const detailler = bandeau.getByRole('button', { name: 'Détailler' });
+      assert.equal(await detailler.getAttribute('aria-pressed'), 'false');
+      await detailler.click();
+      await page.waitForSelector('[data-noeud="ch_moins_20"]');
+      await dessinAJour(page);
+      assert.equal(parametres().get('detailler'), '1');
+      assert.equal(await detailler.getAttribute('aria-pressed'), 'true');
+      assert.deepEqual(await colonne1(), ['ch_20_70', 'ch_70_150', 'ch_moins_20', 'ch_plus_150']);
+      assert.equal(await bandeau.locator('[aria-current="location"]').textContent(), '« Centres hospitaliers »');
+      assert.match(await bandeau.textContent(), /détail par tranche de produits/);
+      // un membre : ses flux, parmi les membres de l'offreur ; fiche de niveau 2
+      await page.locator('[data-noeud="ch_70_150"]').click();
+      await fenetre.waitFor();
+      assert.equal(parametres().get('entite'), 'ch_70_150');
+      assert.equal(parametres().get('detailler'), null);
+      assert.match(await fenetre.textContent(), /Niveau 2 · Centres hospitaliers.*appliquée au montant de l’offreur.*Emplois : faute de profil propre/s);
+      await page.getByRole('button', { name: 'Voir dans le diagramme' }).click();
+      await fenetre.waitFor({ state: 'detached' });
+      assert.deepEqual(await colonne1(), ['ch_70_150']);
+      assert.deepEqual(await bandeau.locator('.hf-ariane li').allTextContents(), ['Hôpitaux publics', 'Centres hospitaliers', '« Centres hospitaliers de 70 à 150 M€ de produits »']);
+      // remonter d'un niveau : l'offreur, détaillé ; puis la famille, détaillée par type
+      await bandeau.getByRole('button', { name: 'Centres hospitaliers', exact: true }).click();
+      await page.waitForSelector('[data-noeud="ch_moins_20"]');
+      assert.equal(parametres().get('entite'), 'ch');
+      assert.equal(parametres().get('detailler'), '1');
+      await bandeau.getByRole('button', { name: /^Hôpitaux publics/ }).click();
+      await page.waitForSelector('[data-noeud="chu_chr"]');
+      assert.equal(parametres().get('entite'), 'agg_es_pub');
+      assert.deepEqual(await colonne1(), ['ch', 'chu_chr']);
+      // regrouper : la famille en un nœud
+      await detailler.click();
+      await page.waitForSelector('[data-noeud="agg_es_pub"]');
+      assert.equal(parametres().get('detailler'), null);
+      // quitter l'isolement d'un membre revient à son offreur
+      await page.goto(env.adresse + '?entite=clcc');
+      await page.waitForSelector('[data-noeud="clcc"]');
+      assert.equal(parametres().get('isoler'), '1', 'un membre n’existe que dans la vue isolée');
+      await bandeau.getByRole('button', { name: 'N’afficher que ses flux' }).click();
+      await page.waitForSelector('[data-noeud="espic"]');
+      assert.equal(parametres().get('entite'), 'espic');
+      assert.equal(parametres().get('isoler'), null);
+      // anciens liens (version 0.8.0) : la composante qui reprend l'AP-HP (depuis la version 0.10.0), l'offreur qui absorbe les autres établissements publics
+      await page.goto(env.adresse + '?entite=aphp&isoler=1');
+      await page.waitForSelector('[data-noeud="chu_aphp"]');
+      assert.equal(parametres().get('entite'), 'chu_aphp');
+      assert.deepEqual(await colonne1(), ['chu_aphp']);
+      await page.goto(env.adresse + '?entite=autres_pub&isoler=1');
+      await page.waitForSelector('[data-noeud="ch"]');
+      assert.equal(parametres().get('entite'), 'ch');
+      // Explorer : un membre ouvre la vue isolée et détaillée de son offreur
+      await page.locator('body').press('/');
+      await page.getByLabel(/Rechercher un financeur/).fill('taxis');
+      await page.locator('.hf-explorer-liste [data-entite="taxis"]').click();
+      await page.waitForSelector('[data-noeud="taxis"]');
+      assert.equal(parametres().get('entite'), 'transports');
+      assert.equal(parametres().get('detailler'), '1');
+      assert.deepEqual(await colonne1(), ['ambulances_vsl', 'taxis']);
+      assert.equal(await debordement(page), 0);
     });
 
     await t.test('une entité détaillée affiche la colonne détaillée', async () => {

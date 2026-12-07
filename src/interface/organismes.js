@@ -26,6 +26,8 @@ const LIBELLES_OBJET = {
   csbm_prestations_par_poste: 'Prestations dans la CSBM, par grand poste', comptes_oc: 'Comptes des organismes complémentaires (DREES)',
   comptes_oc_par_contrat: 'Comptes par type de contrat (DREES)', produits_assurance_maladie: 'Produits versés par l’assurance maladie (ATIH)',
   csbm_soins_hospitaliers_prives: 'Soins hospitaliers privés (CSBM)',
+  soins_courants_ville: 'Soins courants en ville (comptes de la santé)',
+  produits_totaux_compte_financier: 'Produits totaux du compte financier (toutes activités)', honoraires_liberaux_assurance_maladie: 'Honoraires des libéraux (Assurance Maladie), autre champ que le nœud', chiffre_affaires_france: 'Chiffre d’affaires France publié par le groupe', chiffre_affaires_groupe: 'Chiffre d’affaires du groupe (Canada compris)', recettes_plaquette_chiffres_cles: 'Recettes de la plaquette « chiffres clés » (somme des catégories)',
 };
 const LIBELLES_CLES = {
   puma: 'Charges de droit commun (PUMa)', specifique: 'Prestations spécifiques', total: 'Total', charges_cnam: 'Charges nettes de la Cnam',
@@ -37,11 +39,12 @@ const LIBELLES_CLES = {
   frais_gestion_sinistres: 'Frais de gestion des sinistres', frais_acquisition: 'Frais d’acquisition', frais_administration: 'Frais d’administration',
   autres_charges: 'Autres charges', resultat_technique: 'Résultat technique', prestations_individuel: 'Prestations, contrats individuels',
   prestations_collectif: 'Prestations, contrats collectifs', cotisations_individuel: 'Cotisations, contrats individuels', cotisations_collectif: 'Cotisations, contrats collectifs',
-  produits_assurance_maladie: 'Produits versés par l’assurance maladie', amo: 'Sécurité sociale', etat: 'État et collectivités', amc: 'Organismes complémentaires', menages: 'Ménages',
+  produits_assurance_maladie: 'Produits versés par l’assurance maladie', produits_totaux: 'Produits totaux, toutes activités', honoraires_sans_depassement: 'Honoraires sans dépassement', depassements: 'Dépassements d’honoraires', chiffre_affaires_france: 'Chiffre d’affaires France', chiffre_affaires_groupe: 'Chiffre d’affaires du groupe', recettes_chiffres_cles: 'Recettes (plaquette)', amo: 'Sécurité sociale', etat: 'État et collectivités', amc: 'Organismes complémentaires', menages: 'Ménages',
 };
 const LIBELLES_DETAIL = { amo: 'Sécurité sociale (AMO)', etat: 'État et collectivités' };
 const LIBELLES_ECART = {
   ecart_champ: null, ecart_champ_prestations_oc: 'Prestations des comptes des organismes complémentaires (DREES) contre la CSBM',
+  ecart_champ_assurance_maladie: 'Honoraires des médecins libéraux (Assurance Maladie, data.ameli.fr) contre la CSBM',
 };
 
 const libelleNoeud = (modele, id) => {
@@ -62,7 +65,7 @@ const couleurNoeud = (modele, id) => {
 function Ecart({ e, groupe }) {
   const titre = LIBELLES_ECART[e.nom] || (groupe.ensemble ? groupe.ensemble.libelle : 'Total de la source');
   return html`<div class="ecart hf-ecart-champ" data-ecart=${e.nom}>
-    <strong>Écart de champ.</strong> ${titre} : ${md(e.total_source)} contre ${md(e.montant_noeud)} pour le nœud, soit ${fmtEcart(e.ecart)}
+    <strong>Écart de champ.</strong> ${titre} : ${md(e.total_source)} contre ${md(e.montant_noeud)} pour ${(groupe.ensemble && groupe.ensemble.comparaison) || 'le nœud'}, soit ${fmtEcart(e.ecart)}
     ${pastille(e.statut)}. Cet écart n’est réparti entre aucun organisme.
     ${e.methode ? html`<details><summary>Méthode</summary><p class="hf-perspective-note">${e.methode}</p></details>` : null}
   </div>`;
@@ -74,6 +77,7 @@ function LigneOrganisme({ l, ouvrir }) {
       <button type="button" class="hf-lien-organisme" onClick=${() => ouvrir(l.id)}>${l.court}</button>
       <span class="champ-court">${l.champCourt}</span>
       ${l.recouvre ? html`<span class="champ-court">Recouvre des lignes déjà comptées : non ajouté à la somme.</span>` : null}
+      ${l.detailDe ? html`<span class="champ-court">Détaille une ligne déjà comptée (« ${l.detailDe} ») : non ajouté à la somme.</span>` : null}
       ${l.absence ? html`<span class="champ-court absence">${l.absence[0].toUpperCase() + l.absence.slice(1)}.</span>` : null}
       ${l.ecartChamp ? html`<span class="champ-court">Écart de champ : ${md(l.ecartChamp.total_source)} contre ${md(l.ecartChamp.montant_noeud)} pour le nœud (${fmtEcart(l.ecartChamp.ecart)}).</span>` : null}
       ${l.note ? html`<details class="champ-court"><summary>Ce que contient ce montant</summary>${l.note}</details>` : null}
@@ -136,6 +140,7 @@ export function BlocOrganisme({ o, app }) {
     <p class="texte">${o.noeuds.length > 1 ? 'Se rattache aux nœuds' : 'Se rattache au nœud'} ${o.noeuds.map((n, i) => html`${i ? ', ' : ''}<button type="button" class="hf-lien-organisme" onClick=${() => app.ouvrirEntite(n.entite, { perimetre: 'csbm' })}>« ${n.libelle} »</button>`)}${o.detail ? ` (${LIBELLES_DETAIL[o.detail] || o.detail})` : ''}. La lecture par organisme passe par les fiches : l’organisme n’est pas un nœud du diagramme.</p>
     ${o.sansPart && !o.absence ? html`<p class="hf-perspective-note">Aucune part n’est calculée pour cet organisme : son montant reste dans son champ d’origine et ne se rapporte pas au nœud (il recouvre le champ de plusieurs lignes ou le dépasse).</p>` : null}
     ${o.absence ? html`<p class="ecart"><strong>${o.absence[0].toUpperCase() + o.absence.slice(1)}.</strong> Aucun montant n’est inventé : ce que les sources lues ne donnent pas reste sans chiffre.</p>` : null}
+    ${!o.absence && !o.mesures.length && !annees.some(a => a.montantChamp) && annees.some(a => a.part) ? html`<p class="hf-perspective-note">La source ne publie que le poids de l’organisme dans le champ nommé ci-dessus : aucun montant en milliards d’euros n’est donné par elle, et aucun n’est inventé.</p>` : null}
     ${annees.some(a => a.montantChamp || a.part) ? html`<div class="rubrique">Par année</div>
     <table class="hf-organismes-table hf-organisme-annees">
       <caption class="hf-invisible">Montants et parts par année</caption>

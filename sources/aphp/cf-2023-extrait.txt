@@ -1,0 +1,45 @@
+===== Page 10 du PDF =====
+Les états du Compte Financier                                                                                                                                    Edité le 14/06/2024 à 19:05
+
+
+
+
+Etat CR
+N° CODIQUE DU POSTE COMPTABLE : 075300
+NOM DU POSTE COMPTABLE : DSFP AP-HP
+ÉTABLISSEMENT: Assistance Publique - Hôpitaux de Paris
+
+                                                                                  COMPTE FINANCIER 2023
+                                                                                            RESULTATS
+Compte de résultat de l’établissement (toutes activités confondues) (1)
+                                                                                                         Comptes     Exercice : 2023       Exercice : 2022
+                                PRODUITS EXCEPTIONNELS
+Sur opérations de gestion
+      - exercice courant                                                                                 771,778           43 624 304,96         37 436 321,61
+      - exercices antérieurs                                                                             772, 773         154 397 131,50        164 945 406,15
+Sur opérations en capital                                                                                775, 777          23 671 235,36         29 928 706,92
+Reprises sur provisions et dépréciations
+      - reprises sur les provisions réglementées                                                          7874             28 320 889,41          6 587 401,33
+      - reprises sur les dépréciations exceptionnelles                                                    7876                      0,00                  0,00
+Transfert de charges exceptionnelles                                                                      797                       0,00                  0,00
+                                             TOTAL V                                                                      250 013 561,23        238 897 836,01
+                                CHARGES EXCEPTIONNELLES
+Sur opérations de gestion
+      - exercice courant                                                                                 671, 678          40 440 790,82         43 134 509,94
+      - exercices antérieurs                                                                             672, 673         119 004 185,53        140 638 357,19
+Sur opérations en capital                                                                                  675              8 223 892,24         12 289 321,23
+Dotations aux amortissements, dépréciations et provisions
+      - dotations aux provisions réglementées                                                             6874             38 973 338,30         42 515 325,38
+      - dotations aux amortissements et dépréciations exceptionnels                                     6871, 6876                  0,00                  0,00
+                                             TOTAL VI                                                                     206 642 206,89        238 577 513,74
+4-RESULTAT EXCEPTIONNEL ( V-VI)                                                                                            43 371 354,34            320 322,27
+5- TOTAL DES PRODUITS ( I+III+V)                                                                                        9 527 216 456,13      9 084 088 254,51
+6-TOTAL DES CHARGES ( II+IV+VI)                                                                                         9 896 853 144,35      9 368 732 367,80
+                   EXCEDENT OU DEFICIT (5 – 6)                                                                           -369 636 688,22       -284 644 113,29
+(1) Sans neutralisation d’opérations entre les comptes de résultat, conformément à la réglementation.
+
+
+
+
+                                                                                                                                                                           Page 10 sur 225
+

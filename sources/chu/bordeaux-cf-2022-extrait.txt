@@ -1,0 +1,18 @@
+===== Page 11 du PDF =====
+       État CR                                                                                                                                 GED
+       N° CODIQUE DU POSTE COMPTABLE : 033018
+       NOM DU POSTE COMPTABLE :         TRES. HOSPITALIERE BORDEAUX-ARCA
+       ÉTABLISSEMENT : BUDGET GENERAL - CHU BORDEAUX
+                                                                               COMPTE FINANCIER 2022
+       Compte de résultat de l'établissement (toutes activités confondues) 1                           EXERCICE N             EXERCICE N-1
+       5- TOTAL DES PRODUITS ( I+III+V )                                                                   1 422 538 908,51        1 361 465 544,73
+       6- TOTAL DES CHARGES ( II+IV+VI )                                                                   1 433 370 140,75        1 372 277 836,49
+                        EXCEDENT OU DEFICIT (5 - 6)                                                          -10 831 232,24          -10 812 291,76
+
+
+
+
+   1
+       sans neutralisation d'opérations entre les comptes de résultat
+                                                                                                                                                 15
+CMDF 4.5 - CG90 - 20201006

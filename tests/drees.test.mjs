@@ -65,10 +65,14 @@ test('statut affiché : financeurs et regroupements calés sur des postes publi�
   const { modele } = await chargerTout();
   for (const annee of ANNEES) {
     const agrege = modele.buildGraph(annee, {});
-    for (const id of ['secu', 'amc', 'menages', 'agg_es_pub', 'agg_es_priv']) assert.equal(agrege.nodes[id].prov.statut, 'officiel', `${annee} ${id}`);
+    for (const id of ['secu', 'amc', 'menages', 'agg_es_priv']) assert.equal(agrege.nodes[id].prov.statut, 'officiel', `${annee} ${id}`);
+    // le poste p11000 est partagé entre deux familles (hôpitaux publics, ESPIC) : chacune est estimée, leur somme est le poste
+    for (const id of ['agg_es_pub', 'agg_espic']) assert.equal(agrege.nodes[id].prov.statut, 'estime', `${annee} ${id}`);
+    const p11000 = modele.buildGraph(annee, { detailOff: true });
+    assert.ok(Math.abs(agrege.nodes.agg_es_pub.value + agrege.nodes.agg_espic.value - ['chu_chr', 'ch', 'espic'].reduce((t, id) => t + p11000.nodes[id].value, 0)) < 1e-9, `${annee} somme du poste`);
     assert.equal(agrege.nodes.agg_med.prov.statut, 'calcule', `${annee} agg_med (somme de postes)`);
     const detaille = modele.buildGraph(annee, { detailOff: true, detailFin: true });
     for (const id of ['amo', 'etat']) assert.equal(detaille.nodes[id].prov.statut, 'officiel', `${annee} ${id}`);
-    for (const id of ['aphp', 'chu_chr', 'ch', 'autres_pub', 'espic']) assert.equal(detaille.nodes[id].prov.statut, 'estime', `${annee} ${id}`);
+    for (const id of ['chu_chr', 'ch', 'espic']) assert.equal(detaille.nodes[id].prov.statut, 'estime', `${annee} ${id}`);
   }
 });
