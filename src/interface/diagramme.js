@@ -48,7 +48,14 @@ export function rendreDiagramme(app) {
   // sur les bandes au-dessus ; marge droite : la place des libellés de la
   // dernière colonne, et des accolades quand les destinations sont détaillées
   const padL = Math.min(60, (S.marge || 24) * (S.Wc > 0 ? W / S.Wc : 1));
-  const dims = { w: W, h: H, padL, padR: ondamMode || det.dest ? 322 : 200, padY: 26, nodeW: 13, gap: 5, groupGap: isOndam ? 44 : 16 };
+  // Colonnes à place fixe (version 0.23.0), affichées ou non : en CSBM, cinq
+  // colonnes équidistantes (financeurs, modes de rémunération, offreurs,
+  // intermédiaires, destinations) ; en DCSi, trois (financeurs, modes,
+  // postes) ; en ONDAM, les postes au tiers, pour laisser la place aux
+  // sous-objectifs. La marge droite ne dépend plus du détail des destinations.
+  const positions = S.perimetre === 'csbm' ? { 0: 0, 0.5: 0.25, 1: 0.5, 2: 0.75, 3: 1 }
+    : isOndam ? { 0: 0, 1: 1 / 3 } : { 0: 0, 0.5: 0.5, 1: 1 };
+  const dims = { w: W, h: H, padL, padR: 322, padY: 26, nodeW: 13, gap: 5, groupGap: isOndam ? 44 : 16, positions, intermediairesHorsFlux: true };
   const g = computeGraph(vue.graphe, dims, S.yOver, modele.GROUPS);
   app.vue = vue;
   app.graph = g;
@@ -85,6 +92,35 @@ export function rendreDiagramme(app) {
   const financeursCourts = Object.fromEntries([...modele.FINANCEURS, ...modele.FIN_DETAIL].map(f => [f.id, f.short]));
 
   // ----- nœuds et libellés -----
+  // Un nœud assez haut porte son montant sous son libellé, si la place va
+  // jusqu'au libellé du nœud suivant de sa colonne (version 0.23.0 : les
+  // petits nœuds serrés, membres d'un offreur par exemple, ne superposent plus
+  // leur montant au libellé voisin) ; sinon, son libellé seul, centré.
+  const deuxLignes = {};
+  const parColonne = {};
+  Object.values(g.nodes).forEach(n => (parColonne[n.col] = parColonne[n.col] || []).push(n));
+  Object.values(parColonne).forEach(arr => {
+    arr.sort((a, b) => a.y - b.y);
+    let hautSuivant = Infinity;
+    for (let i = arr.length - 1; i >= 0; i--) {
+      const n = arr[i], cy = n.y + n.h / 2;
+      deuxLignes[n.id] = n.h > (n.col === 0.5 ? 24 : 9) && n.kind !== 'ecart' && cy + 13 <= hautSuivant + 1;
+      hautSuivant = (deuxLignes[n.id] ? cy - 1 : cy + 3) - 10;
+    }
+  });
+  // Libellés serrés (petits nœuds d'une colonne détaillée) : un libellé qui
+  // en chevaucherait un autre, d'un nœud plus important, n'est pas dessiné ;
+  // il reste au survol, dans l'infobulle, la fiche et le tableau des flux.
+  const masque = {};
+  const sansLibelle = n => isOndam && n.so && (modele.SO.find(so => so.id === n.so) || { postes: [] }).postes.length === 1;
+  Object.values(parColonne).forEach(arr => {
+    const places = [];
+    arr.filter(n => !sansLibelle(n)).sort((a, b) => (b.kind === 'ecart') - (a.kind === 'ecart') || b.value - a.value).forEach(n => {
+      const cy = n.y + n.h / 2, haut = deuxLignes[n.id] ? cy - 10.5 : cy - 6.5, bas = deuxLignes[n.id] ? cy + 13.5 : cy + 5.5;
+      if (places.some(p => haut < p.bas - 0.5 && p.haut < bas - 0.5)) masque[n.id] = true;
+      else places.push({ haut, bas });
+    });
+  });
   const noeuds = [], libelles = [];
   // emprises des libellés et des nœuds (unités du diagramme) : un montant de
   // flux qui en recouvrirait une n'est pas affiché
@@ -110,7 +146,7 @@ export function rendreDiagramme(app) {
       ${estime ? html`<rect x=${n.x} y=${n.y} width=${n.w} height=${n.h} rx="2" fill="url(#hf-hatch)" opacity="0.5" pointer-events="none" />` : null}
     </g>`);
     const lc = { 'font-family': POLICE, 'paint-order': 'stroke', stroke: P.halo, 'stroke-width': 3, 'stroke-linejoin': 'round', 'pointer-events': 'none', style: 'transition: opacity .2s', opacity: dimv };
-    const cy = n.y + n.h / 2, big = n.h > (n.col === 0.5 ? 24 : 9) && !ecart;
+    const cy = n.y + n.h / 2, big = deuxLignes[n.id];
     const taille = n.col === 0 && !ecart ? 12.5 : 11.5, poids = n.col === 0 && !ecart ? 700 : 600;
     const txt0 = n.kind === 'dest' ? tronquer(n.label, 30) : n.label;
     const xTexte = n.x + n.w + 6;
@@ -120,7 +156,7 @@ export function rendreDiagramme(app) {
     const valeurEcart = ecart ? html`<tspan font-style="normal" font-size="10.5">${' · ' + fmt(n.value)}</tspan>` : null;
     // vue ONDAM : un poste seul dans son sous-objectif n'est pas libellé, le
     // libellé du sous-objectif (accolade) suffit et ne doit pas le chevaucher
-    const soSeul = isOndam && n.so && (modele.SO.find(so => so.id === n.so) || { postes: [] }).postes.length === 1;
+    const soSeul = sansLibelle(n) || (masque[n.id] && hov !== n.id);
     obstacles.push({ x0: n.x, x1: n.x + n.w, y0: n.y, y1: n.y + n.h });
     if (!soSeul) obstacles.push(boiteTexte(xTexte, big ? cy - 1 : cy + 3, typeof txt === 'string' ? txt + (ecart ? ' · ' + fmt(n.value) : '') : String(txt), taille, poids));
     if (!soSeul) libelles.push(html`<text key=${'l' + n.id} data-col=${n.col} x=${xTexte} y=${big ? cy - 1 : cy + 3} text-anchor="start"
@@ -194,8 +230,7 @@ export function rendreDiagramme(app) {
   const optionnelles = app.colonnesOptionnelles ? app.colonnesOptionnelles() : null;
   if (!isOndam && optionnelles) {
     const o = optionnelles.modes;
-    const x = g.avecModes ? g.colX(0.5) : Math.max(g.colX(0) + largeurTitre(capT[0]) + 20, (g.colX(0) + g.colX(1)) / 2 - 60);
-    const place = g.colX(1) - x - 8;
+    const x = g.colX(0.5), place = g.colX(1) - x - 8;
     entete({
       cle: 'modes', x, place, etat: o.etat, formes: ['MODES DE RÉMUNÉRATION', 'RÉMUNÉRATION', 'MODES'],
       libelle: 'Modes de rémunération', titre: o.titre, activer: o.activer,

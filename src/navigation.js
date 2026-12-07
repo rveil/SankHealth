@@ -10,10 +10,13 @@
 //     « Zoomer » n'affichent que ses flux (« isoler ») et, toujours, ses
 //     composantes quand il en a (famille → types → membres de niveau 2 ;
 //     financeur composé → financeurs détaillés) ;
-//   - colonnes optionnelles, par les en-têtes du diagramme : « Modes de
-//     rémunération » (entre les financeurs et les offreurs) quand le bloc
-//     zoomé ou sélectionné a des modes ; « Intermédiaires » (entre les offreurs
-//     et les destinations) dans un zoom dont les flux passent par eux ;
+//   - colonnes optionnelles, par les en-têtes du diagramme, avec la même
+//     logique depuis la version 0.23.0 : « Modes de rémunération » (entre les
+//     financeurs et les offreurs) quand le bloc zoomé ou sélectionné a des
+//     modes ; « Intermédiaires » (entre les offreurs et les destinations)
+//     quand les flux du bloc zoomé ou sélectionné passent par eux. Pour le bloc
+//     zoomé, la colonne s'ajoute ou se retire sur place ; pour un bloc
+//     sélectionné, l'en-tête zoome sur lui avec la colonne ;
 //   - remonter : fil d'Ariane (« Vue d'ensemble › … ») et Échap ; le niveau
 //     quitté reste visible et sélectionné parmi ses voisins ; la croix de la
 //     fiche ferme la fiche et quitte la sélection.
@@ -22,6 +25,7 @@
 // dépendance au navigateur (testé par node --test).
 
 import { estMembre, estMode, estIntermediaire, detaillable, modesPossibles } from './etat.js';
+import { intermediairesPossibles } from './vue.js';
 
 // Retour à la vue d'ensemble : ni zoom ni sélection (filtres, année et
 // périmètre sont gardés).
@@ -72,6 +76,27 @@ export const intermediairesAffiches = (modele, etat) => etat.perimetre === 'csbm
 export function etatIntermediaires(modele, etat) {
   if (etat.intermediaires) return { intermediaires: false, ...(estIntermediaire(modele, etat.selection) ? { selection: null } : {}) };
   return { intermediaires: true };
+}
+
+// En-tête « Intermédiaires » : bloc dont il affiche les intermédiaires, null
+// s'il est grisé. Bloc zoomé dont les flux passent par eux, sinon bloc
+// sélectionné dont le zoom passerait par eux (pas un intermédiaire, déjà
+// affiché). graphe : graphe affiché, dont le bloc sélectionné doit être un
+// nœud (un organisme sélectionné dans un zoom n'en est pas un).
+export function cibleIntermediaires(modele, etat, graphe = null) {
+  if (etat.perimetre !== 'csbm') return null;
+  if (etat.isoler && etat.entite && !estIntermediaire(modele, etat.entite) && intermediairesPossibles(modele, etat)) return etat.entite;
+  const sel = blocSelectionne(etat);
+  if (!sel || estIntermediaire(modele, sel) || (graphe && !graphe.nodes[sel])) return null;
+  return intermediairesPossibles(modele, { ...etat, ...etatZoom(modele, etat, sel) }) ? sel : null;
+}
+
+// Intermédiaires du bloc id (en-tête « Intermédiaires ») : pour le bloc
+// zoomé, les afficher ou les masquer ; pour un bloc sélectionné, zoom sur lui
+// avec ses intermédiaires.
+export function etatIntermediairesDe(modele, etat, id) {
+  if (dejaZoome(etat, id)) return etatIntermediaires(modele, etat);
+  return { ...etatZoom(modele, etat, id), intermediaires: true };
 }
 
 // Bloc sélectionné (mis en avant, « cliquer à nouveau pour zoomer »), ou null.

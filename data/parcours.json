@@ -69,7 +69,7 @@
           "titre": "Zoomer sur un bloc",
           "etat": {"entite": "agg_es_pub", "isoler": true, "detailler": true, "intermediaires": true},
           "cible": "entete-intermediaires",
-          "commande": "En haut du diagramme, l’en-tête « Intermédiaires », actif dans ce zoom, montre les achats de biens médicaux des établissements ; « Modes de rémunération » insère de même les modes d’un offreur qui en a. Grisés, ils attendent une vue qui s’y prête.",
+          "commande": "En haut du diagramme, l’en-tête « Intermédiaires » montre les achats de biens médicaux des établissements ; « Modes de rémunération » insère de même les modes d’un offreur qui en a. Ils sont actifs dès qu’un bloc concerné est sélectionné, zoomé ou non ; grisés sinon.",
           "texte": "Zoomer sur un bloc ne garde que ses flux, avec ses financeurs et ses destinations, et le décompose d’office : les hôpitaux publics ({hop_pub}) se partagent entre les CHU et CHR et les centres hospitaliers ; les établissements achètent {centrales} de biens médicaux. Le bandeau rappelle le montant et son statut ; les autres réglages (année, filtres, couleurs) continuent de s’appliquer."
         },
         {

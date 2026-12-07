@@ -110,6 +110,8 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       assert.equal(await page.locator('[data-noeud="grossistes"]').count(), 0, 'intermédiaires masqués par défaut');
       await page.locator('[data-noeud="agg_pharma"]').click();
       assert.equal(await entete('modes').getAttribute('aria-disabled'), 'false', 'un offreur qui a des modes, sélectionné');
+      assert.equal(await entete('intermediaires').getAttribute('aria-disabled'), 'false', 'un bloc dont les flux passent par eux, sélectionné');
+      assert.match(await entete('intermediaires').locator('title').textContent(), /^Zoomer sur « Pharmacies/);
       await page.locator('[data-noeud="agg_pharma"]').click();
       await page.waitForFunction(() => new URLSearchParams(location.search).get('isoler') === '1');
       await dessinAJour(page);
@@ -308,7 +310,7 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       assert.equal(await page.locator('[data-noeud="agg_paramed"]').count(), 0);
       const t1 = await page.locator('.hf-filtre').textContent();
       assert.match(t1, /profession : Sages-femmes/);
-      assert.match(t1, /: \d,\d\s?Md€/, 'montant de la profession, pas du regroupement');
+      assert.match(t1, /: \d{3}\s?M€/, 'montant de la profession (sous 1 Md€, en millions), pas du regroupement');
       assert.equal(await debordement(page), 0);
     });
 

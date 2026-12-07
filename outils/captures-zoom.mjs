@@ -92,6 +92,12 @@ try {
     await page.locator('.hf-organismes-table').first().evaluate(e => e.scrollIntoView({ block: 'start' }));
     await page.mouse.move(2, 2);
   });
+  // version 0.23.0 : colonnes à place fixe ; en-têtes actifs sur un bloc
+  // sélectionné hors zoom ; intermédiaires hors des flux directs ; M€
+  await capture('13-colonnes-fixes', '', ordi, page => page.mouse.move(2, 2));
+  await capture('14-entetes-selection', '?entite=agg_pharma', ordi, page => page.locator('[data-entete="intermediaires"]').hover());
+  await capture('15-intermediaires-financeur', '?entite=secu&isoler=1&detailler=1&intermediaires=1', ordi, page => page.mouse.move(2, 2));
+  await capture('16-montants-millions', '?profession=sages_femmes', ordi, page => page.mouse.move(2, 2));
 } finally {
   await navigateur.close();
   serveur.close();

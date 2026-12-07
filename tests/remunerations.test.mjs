@@ -324,7 +324,9 @@ test('navigateur : commande, colonne des modes, fiche, téléphone, accessibilit
       assert.match(page.url(), /isoler=1/);
       assert.doesNotMatch(page.url(), /detailler=1/, 'modes et composantes s’excluent');
       assert.equal(await entete.getAttribute('aria-pressed'), 'true');
-      assert.match(await entete.textContent(), /MODES DE RÉMUNÉRATION/);
+      // libellé complet ou réduit selon la place (« RÉMUNÉRATION ») ; nom accessible complet
+      assert.match(await entete.locator('text').textContent(), /RÉMUNÉRATION/);
+      assert.equal(await entete.getAttribute('aria-label'), 'Modes de rémunération');
       // au clavier : Entrée retire la colonne, à nouveau l'insère
       await entete.focus();
       await page.keyboard.press('Enter');
