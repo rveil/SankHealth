@@ -98,6 +98,9 @@ try {
   await capture('14-entetes-selection', '?entite=agg_pharma', ordi, page => page.locator('[data-entete="intermediaires"]').hover());
   await capture('15-intermediaires-financeur', '?entite=secu&isoler=1&detailler=1&intermediaires=1', ordi, page => page.mouse.move(2, 2));
   await capture('16-montants-millions', '?profession=sages_femmes', ordi, page => page.mouse.move(2, 2));
+  // version 0.24.0 : fenêtres des boutons « i » des titres de colonnes
+  await capture('17-fenetre-offreurs', '?panneau=colonne-offreurs', ordi, page => page.getByRole('dialog').waitFor());
+  await capture('18-fenetre-modes', '?panneau=colonne-modes', ordi, page => page.getByRole('dialog').waitFor());
 } finally {
   await navigateur.close();
   serveur.close();

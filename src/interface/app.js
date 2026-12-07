@@ -22,6 +22,7 @@ import { TableauFlux } from './tableau.js';
 import { Explorer } from './explorer.js';
 import { CarteParcours, Repere, lancerDemo, avancer, lectureCourante, etapeDeLaDemo, fenetreFlottante, ouverturesDeLEtat } from './parcours.js';
 import { Aide } from './aide.js';
+import { FenetreColonne } from './arborescence.js';
 import { NEUTRE } from './couleurs.js';
 import { encreSur } from './contraste.js';
 import { svgAutonome, pngDepuisSvg, telecharger } from './export-image.js';
@@ -40,6 +41,7 @@ import { libelleFiltres, filtresActifs } from '../vue.js';
 import { PRORATA } from '../filtres.js';
 import { estPerimetre } from '../perspective.js';
 import { estOrganisme, idsOrganismes } from '../organismes.js';
+import { colonneDuPanneau } from '../arborescences.js';
 import { limitesComparaison } from '../comparaison.js';
 
 const DETAIL_VIDE = { fin: false, off: false, dest: false };
@@ -163,6 +165,15 @@ export class App extends Component {
     this.focusPanneau = !!etat.entite;
     if (etat.profession) this.dernierFiltre = 'prof';
     this.setState({ activeFin: null, activeGroup: null, profession: '', ...etat, ...(etat.entite ? { ficheDepliee: true } : {}), hoverNode: null, yOver: {}, z: 1, px: 0, py: 0 });
+  };
+  // Bouton « i » d'un titre de colonne (version 0.24.0) : sa fenêtre.
+  ouvrirColonne = colonne => this.setState({ panneau: 'colonne-' + colonne, hoverNode: null });
+  // Bloc choisi dans la fenêtre d'un titre de colonne : zoomé (ou sélectionné
+  // dans le zoom du niveau au-dessus), sa fiche ouverte (dépliée sur tablette
+  // et téléphone) et le focus y passe ; les filtres sont retirés.
+  ouvrirBloc = (e, id) => {
+    this.focusPanneau = true;
+    this.allerVers({ ...e, panneau: null, ficheDepliee: true }, id);
   };
   // Sélectionner un bloc : mis en avant avec ses flux, sa fiche s'affiche (à
   // droite sur écran large, en barre repliée en bas en deçà de 1100 px). Le
@@ -969,6 +980,7 @@ export class App extends Component {
       ${S.panneau === 'aide' ? html`<${Aide} textes=${D.textes} fermer=${this.fermer} />` : null}
       ${S.panneau === 'tableau' ? html`<${TableauFlux} app=${this} fermer=${this.fermer} />` : null}
       ${S.panneau === 'explorer' ? html`<${Explorer} app=${this} fermer=${this.fermer} />` : null}
+      ${colonneDuPanneau(S.panneau) ? html`<${FenetreColonne} app=${this} fermer=${this.fermer} />` : null}
       ${repere ? html`<${Repere} cible=${repere} />` : null}
     </div>`;
   }

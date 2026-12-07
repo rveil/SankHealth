@@ -32,8 +32,10 @@
 // Module sans dépendance au navigateur (testable par node --test).
 
 // Fenêtres de l'adresse. La fiche n'en est plus une (0.22.0) : elle suit la
-// sélection ; « panneau=fiche » des liens antérieurs est ignoré.
-export const PANNEAUX = ['tableau', 'limites', 'explorer', 'aide'];
+// sélection ; « panneau=fiche » des liens antérieurs est ignoré. Les fenêtres
+// des titres de colonnes (bouton « i », 0.24.0) : src/arborescences.js.
+export const PANNEAUX_COLONNES = ['colonne-financeurs', 'colonne-modes', 'colonne-offreurs', 'colonne-intermediaires', 'colonne-destinations'];
+export const PANNEAUX = ['tableau', 'limites', 'explorer', 'aide', ...PANNEAUX_COLONNES];
 // Lectures guidées : la démo (« parcours=demo », ou le raccourci « ?demo ») et
 // les questions d'« Explorer ». Les parcours par profil de lecteur ont été
 // remplacés : leurs anciens liens ouvrent la démo, et « panneau=parcours »

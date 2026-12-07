@@ -204,19 +204,51 @@ export function rendreDiagramme(app) {
   const capT = ondamMode ? ['FINANCEURS', col1Cap, '', ''] : ['FINANCEURS', col1Cap, null, 'DESTINATIONS'];
   const capCols = ondamMode ? [0, 1] : [0, 1, 3];
   const cap = (key, x, anchor, texte) => html`<text key=${key} x=${x} y="13" text-anchor=${anchor} font-size="10.5" font-weight="700" letter-spacing="0.1em" fill=${P.muted} font-family=${POLICE}>${texte}</text>`;
-  // chaque titre part du bord gauche de sa colonne de nœuds
-  const titres = capCols.map(c => cap('cap' + c, g.colX(c), 'start', capT[c]));
-  if (isOndam) titres.push(cap('capO', g.colX(1) + 170, 'start', 'SOUS-OBJECTIFS ONDAM'));
   // largeur d'un titre (lettres espacées de 0,1 em)
   const largeurTitre = t => largeurTexte(t, 10.5, 700) + t.length * 1.05;
+  const INFO = 20; // place du bouton « i » à droite d'un titre
+  // chaque titre part du bord gauche de sa colonne de nœuds ; s'il manque de
+  // place avant le titre suivant (petits écrans), sa forme courte
+  const xSuivant = c => c === 0 ? g.colX(isOndam ? 1 : 0.5) : c === 1 ? (isOndam ? g.colX(1) + 170 : ondamMode ? Infinity : g.colX(2)) : Infinity;
+  const FORMES_TITRE = { 1: S.perimetre === 'csbm' ? ['OFFREURS DE SOINS', 'OFFREURS'] : ['POSTES DE DÉPENSES', 'POSTES'] };
+  const texteTitre = c => (FORMES_TITRE[c] || [capT[c]]).find((f, i, l) => i === l.length - 1 || g.colX(c) + largeurTitre(f) + INFO + 8 <= xSuivant(c));
+  const titresAffiches = Object.fromEntries(capCols.map(c => [c, capT[c] ? texteTitre(c) : capT[c]]));
+  const titres = capCols.map(c => cap('cap' + c, g.colX(c), 'start', titresAffiches[c]));
+  if (isOndam) titres.push(cap('capO', g.colX(1) + 170, 'start', 'SOUS-OBJECTIFS ONDAM'));
+  // Boutons « i » (version 0.24.0), à droite du titre de chaque colonne : ils
+  // ouvrent sa fenêtre (arborescence de la colonne, ou blocs qui rendent actif
+  // le titre d'une colonne optionnelle). Hors de l'image exportée. Avec les
+  // en-têtes des colonnes optionnelles, dans l'ordre de lecture (Tab).
+  const infos = [];
+  const info = (colonne, x, libelle) => {
+    if (!app.ouvrirColonne) return;
+    const ouvrir = () => app.ouvrirColonne(colonne);
+    const clavier = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ouvrir(); } };
+    infos.push({ x, el: html`<g key=${'info' + colonne} class="hf-info-col" data-info=${colonne} role="button" tabindex="0" aria-label=${libelle}
+        onClick=${ouvrir} onKeyDown=${clavier} style=${{ cursor: 'pointer' }}>
+      <title>${libelle}</title>
+      <rect x=${x} y="0" width="18" height="19" fill="transparent" />
+      <circle cx=${x + 9} cy="9.5" r="6.5" fill=${P.bg} stroke=${P.accent} stroke-width="1.2" />
+      <text x=${x + 9} y="13" text-anchor="middle" font-size="10" font-weight="700" font-style="italic" font-family="Georgia, 'Times New Roman', serif" fill=${P.accent}>i</text>
+    </g>` });
+  };
+  const LIBELLES_INFO = {
+    financeurs: 'Arborescence des financeurs',
+    offreurs: S.perimetre === 'csbm' ? 'Arborescence des offreurs de soins' : 'Arborescence des postes de dépenses',
+    destinations: 'Arborescence des destinations',
+    modes: 'Offreurs qui ont des modes de rémunération',
+    intermediaires: 'Blocs dont les flux passent par les intermédiaires',
+  };
+  const COLONNE_DU_TITRE = { 0: 'financeurs', 1: 'offreurs', 3: 'destinations' };
+  capCols.forEach(c => { if (capT[c]) info(COLONNE_DU_TITRE[c], g.colX(c) + largeurTitre(titresAffiches[c]) + 2, LIBELLES_INFO[COLONNE_DU_TITRE[c]]); });
   // Colonnes optionnelles (version 0.22.0) : leur titre est un bouton, grisé
   // quand la vue ne s'y prête pas, enfoncé quand la colonne est affichée.
   const entetes = [];
   const entete = ({ cle, x, formes, place, etat, libelle, titre, activer }) => {
-    const texte = formes.find(f => largeurTitre(f) + 12 <= place) || formes[formes.length - 1];
+    const texte = formes.find(f => largeurTitre(f) + 12 + INFO <= place) || formes[formes.length - 1];
     const w = largeurTitre(texte) + 12, grise = etat === 'grise', enfonce = etat === 'enfonce';
     const clavier = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!grise) activer(); } };
-    entetes.push(html`<g key=${cle} class=${'hf-entete-col ' + etat} data-entete=${cle} role="button" tabindex=${grise ? '-1' : '0'}
+    entetes.push({ x, el: html`<g key=${cle} class=${'hf-entete-col ' + etat} data-entete=${cle} role="button" tabindex=${grise ? '-1' : '0'}
         aria-disabled=${grise ? 'true' : 'false'} aria-pressed=${enfonce ? 'true' : 'false'} aria-label=${libelle}
         onClick=${grise ? null : activer} onKeyDown=${clavier} style=${{ cursor: grise ? 'default' : 'pointer' }}>
       <title>${titre}</title>
@@ -224,25 +256,28 @@ export function rendreDiagramme(app) {
         stroke=${grise ? 'none' : P.accent} stroke-width="1.2" />
       <text x=${x} y="13" font-size="10.5" font-weight="700" letter-spacing="0.1em" font-family=${POLICE}
         fill=${enfonce ? P.surAccent : grise ? P.muted : P.accent} opacity=${grise ? 0.5 : 1}>${texte}</text>
-    </g>`);
+    </g>` });
+    return x - 6 + w;
   };
   // « Modes de rémunération », entre les financeurs et les offreurs (hors ONDAM)
   const optionnelles = app.colonnesOptionnelles ? app.colonnesOptionnelles() : null;
   if (!isOndam && optionnelles) {
     const o = optionnelles.modes;
     const x = g.colX(0.5), place = g.colX(1) - x - 8;
-    entete({
+    const fin = entete({
       cle: 'modes', x, place, etat: o.etat, formes: ['MODES DE RÉMUNÉRATION', 'RÉMUNÉRATION', 'MODES'],
       libelle: 'Modes de rémunération', titre: o.titre, activer: o.activer,
     });
+    info('modes', fin + 1, LIBELLES_INFO.modes);
   }
   // « Intermédiaires », entre les offreurs et les destinations (CSBM)
   if (!ondamMode && optionnelles) {
     const o = optionnelles.intermediaires;
-    entete({
+    const fin = entete({
       cle: 'intermediaires', x: g.colX(2), place: g.colX(3) - g.colX(2) - 8, etat: o.etat, formes: ['INTERMÉDIAIRES', 'INTERM.'],
       libelle: 'Intermédiaires', titre: o.titre, activer: o.activer,
     });
+    info('intermediaires', fin + 1, LIBELLES_INFO.intermediaires);
   }
 
   // ----- montants des flux : au survol d'un nœud, ou dans une vue filtrée -----
@@ -285,7 +320,7 @@ export function rendreDiagramme(app) {
       <g aria-hidden="true">${libelles}</g>
       <g aria-hidden="true">${montants}</g>
       <g aria-hidden="true">${titres}</g>
-      <g>${entetes}</g>
+      <g>${[...entetes, ...infos].sort((a, b) => a.x - b.x).map(b => b.el)}</g>
     </g>
   </svg>`;
 }

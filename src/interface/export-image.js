@@ -33,6 +33,8 @@ export async function svgAutonome(svg, { legende, signature, fond, encre }) {
   clone.removeAttribute('role');
   clone.removeAttribute('aria-label');
   clone.removeAttribute('aria-describedby');
+  // boutons « i » des titres de colonnes : pas dans l'image
+  clone.querySelectorAll('[data-info]').forEach(el => el.remove());
   clone.querySelectorAll('[tabindex]').forEach(el => { el.removeAttribute('tabindex'); el.removeAttribute('role'); el.removeAttribute('aria-label'); });
   const vue = clone.querySelector(':scope > g[transform]');
   if (vue) vue.setAttribute('transform', 'translate(0,0) scale(1)');

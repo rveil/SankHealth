@@ -580,3 +580,30 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
+
+/* ---- Fenêtres des titres de colonnes (bouton « i », 0.24.0) ---- */
+.hf-info-col:focus { outline: none; }
+.hf-info-col:focus-visible circle { stroke-width: 2.5; stroke: var(--ink); }
+.hf-info-col:hover circle { fill: var(--accentSoft); }
+.hf-colonne-niveaux { font-size: 13px; color: var(--ink); margin: 8px 0 2px; }
+.hf-arbre { list-style: none; margin: 0; padding: 0; }
+.hf-arbre .hf-arbre { margin-left: 10px; padding-left: 10px; border-left: 1px solid var(--line); }
+.hf-arbre-ligne { display: grid; grid-template-columns: 1fr auto 5.2em; gap: 2px 12px; align-items: baseline; width: 100%; box-sizing: border-box; text-align: left; font: inherit; font-size: 13.5px;
+  padding: 6px 6px; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--ink); }
+button.hf-arbre-ligne { cursor: pointer; }
+button.hf-arbre-ligne:hover { background: var(--bg2); }
+.hf-arbre-ligne.inactive { color: var(--muted); }
+.hf-arbre-noeud.niveau0 > .hf-arbre-ligne .nom { font-weight: 600; }
+.hf-arbre-noeud.niveau1 > .hf-arbre-ligne { font-size: 13px; padding: 5px 6px; }
+.hf-arbre-noeud.niveau2 > .hf-arbre-ligne { font-size: 12.5px; padding: 3px 6px; }
+.hf-arbre-ligne .decoupage, .hf-arbre-ligne .repere { color: var(--muted); font-size: 12px; font-weight: 400; }
+.hf-arbre-ligne .repere { text-align: right; white-space: nowrap; }
+.hf-arbre-ligne .montant { font-weight: 700; text-align: right; }
+.hf-arbre-ligne.inactive .montant { font-weight: 600; }
+.hf-pastilles { display: flex; flex-wrap: wrap; gap: 5px; padding: 6px 0 8px 10px; }
+.hf-pastilles > li { display: block; }
+.hf-pastille { display: inline-block; font: inherit; font-size: 12.5px; line-height: 1.3; padding: 3px 9px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--ink); text-align: left; }
+button.hf-pastille { cursor: pointer; }
+button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); }
+.hf-pastille .montant { color: var(--muted); font-weight: 600; margin-left: 2px; }
+.hf-pastille.inactive { border-style: dashed; color: var(--muted); }
