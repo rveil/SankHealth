@@ -120,11 +120,20 @@ test('organismes : fiches, index, recherche, clavier, accessibilité', { skip: S
     });
 
     await t.test('un organisme sans montant dit pourquoi ; une entité inconnue est ignorée', async () => {
-      // poids publié seul (AP-HP) : pas de montant en Md€, la fiche le dit
-      await page.goto(env.adresse + '?entite=org.aphp&panneau=fiche');
+      // poids publié seul (autres CHR) : pas de montant en Md€, la fiche le dit
+      await page.goto(env.adresse + '?entite=org.autres_chr&panneau=fiche');
       await page.locator('#hf-fiche-titre').waitFor();
       assert.match(await fenetre.textContent(), /ne publie que le poids.*aucun n’est inventé/s);
       assert.equal(await page.locator('.hf-organisme-annees').count(), 1);
+      // AP-HP : produits totaux du compte financier pour 2022 et 2023, poids pour 2021 à 2024 ; 2025 sans montant
+      await page.goto(env.adresse + '?entite=org.aphp&panneau=fiche&annee=2023');
+      await page.locator('#hf-fiche-titre').waitFor();
+      const aphp = await fenetre.textContent();
+      assert.match(aphp, /9,5\s*Md€/);
+      assert.match(aphp, /Évolution\s*2022-2023/);
+      await page.goto(env.adresse + '?entite=org.aphp&panneau=fiche&annee=2025');
+      await page.locator('#hf-fiche-titre').waitFor();
+      assert.match(await fenetre.textContent(), /Non publié pour cette année.*Aucun montant n’est inventé/s);
       // montant non publié pour l'année (spécialité avant 2025)
       await page.goto(env.adresse + '?entite=org.spec_ophtalmologie&panneau=fiche&annee=2023');
       await page.locator('#hf-fiche-titre').waitFor();

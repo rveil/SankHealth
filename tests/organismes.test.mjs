@@ -12,7 +12,7 @@ import { lireExtrait } from '../outils/importer-drees.mjs';
 import {
   construire, poidsHopitaux, partsGroupes, POIDS_PROTOTYPE, lireOc, EXTRAIT_OC, ANNEES_OC, NOMS_OC, AME, ANNEES, EDITIONS, BRANCHE, CNAM, REGIMES, TOTAUX_REGIMES, DOTATIONS, INVALIDITE, TOTAL_INVALIDITE,
   AUTONOMIE, ATIH, CATEGORIES_ATIH, FAMILLES_AMC, POSTES_AMC,
-  SPECIALITES_2025, SPECIALISTES_TOTAL, PAGES_F12, GENERALISTES, POIDS_CHR, groupesFins, FICHES,
+  SPECIALITES_2025, SPECIALISTES_TOTAL, PAGES_F12, GENERALISTES, POIDS_CHR, groupesFins, FICHES, APHP_CF,
 } from '../outils/importer-organismes.mjs';
 
 const O = lireJson('data/organismes.json');
@@ -102,8 +102,10 @@ test('références croisées : nœuds du diagramme, rattachements, ensembles et 
   // chaque groupe de niveau 2 qui renvoie à une lacune renvoie à une lacune décrite
   const lacunes = new Set(O.lacunes.map(l => l.id));
   for (const g of C.detail_offreurs) if (g.lacune) assert.ok(lacunes.has(g.lacune), `${g.offreur} : lacune ${g.lacune}`);
-  // les trois entrées ajoutées au registre pour les sources non lues sont bien marquées comme telles
-  for (const id of ['drees_oc_2025', 'aphp_cf_2023']) assert.equal(S[id].date_consultation, null);
+  // l'entrée du registre pour une source non lue est bien marquée comme telle
+  assert.equal(S.drees_oc_2025.date_consultation, null);
+  // le compte financier de l'AP-HP a été consulté : date et extrait
+  assert.equal(S.aphp_cf_2023.date_consultation, '2026-12-07');
 });
 
 test('sommes de parts : régimes, familles d’organismes complémentaires, catégories ATIH', () => {
@@ -205,6 +207,7 @@ const EXTRAITS = {
   ccomptes_neb_2025_sante: 'sources/ccomptes/neb-2025-sante-extrait.txt',
   atih_cf_2020: 'sources/atih/atih-cf-2020-extrait.txt', atih_cf_2021: 'sources/atih/atih-cf-2021-extrait.txt', atih_cf_2022: 'sources/atih/atih-cf-2022-extrait.txt',
   ...Object.fromEntries(Object.entries(FICHES).map(([id, f]) => [id, f.fichier])),
+  [APHP_CF.source]: APHP_CF.fichier,
 };
 function pagesDe(source) {
   const pages = {};
@@ -299,6 +302,13 @@ test('transcription : spécialités, généralistes et poids de l’AP-HP figure
     assert.ok(lignes.some(l => l.startsWith(`AP-HP 1 ${virgule(w.aphp)} `)), `${a} : AP-HP ${w.aphp} %`);
     assert.ok(lignes.some(l => l.startsWith(`Autres CHR 31 ${virgule(w.autres)} `)), `${a} : autres CHR ${w.autres} %`);
   }
+  // compte financier 2023 de l'AP-HP : total des produits, exercices 2023 et 2022 (euros, séparateur de milliers : espace)
+  const page = pagesDe(APHP_CF.source)[APHP_CF.page];
+  const ligneProduits = page.split('\n').find(l => /^5- TOTAL DES PRODUITS/.test(l));
+  const euros = x => x.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  assert.ok(ligneProduits, 'ligne « 5- TOTAL DES PRODUITS »');
+  assert.match(page, /Exercice : 2023\s+Exercice : 2022/, 'colonnes : 2023 puis 2022');
+  assert.ok(sansEspaces(ligneProduits).endsWith(sansEspaces(euros(APHP_CF.produits[2023]) + euros(APHP_CF.produits[2022]))), 'produits 2023 puis 2022');
 });
 
 test('niveau fin : parts, mesures et écarts de champ des spécialités, des généralistes et des CHR', () => {
@@ -329,9 +339,12 @@ test('niveau fin : parts, mesures et écarts de champ des spécialités, des gé
   // AP-HP et autres CHR : poids publiés, 2021 à 2024 ; l'AP-HP détaille la catégorie CHU
   for (const id of ['aphp', 'autres_chr']) {
     assert.deepEqual(parId[id].parts.map(p => p.annee), [2021, 2022, 2023, 2024], id);
-    assert.equal(parId[id].mesures.length, 0, `${id} : pas de montant en Md€ (poids publiés)`);
+    if (id === 'autres_chr') assert.equal(parId[id].mesures.length, 0, `${id} : pas de montant en Md€ (poids publiés)`);
     assert.equal(parId[id].detail_de, 'chu');
   }
+  // AP-HP : produits totaux 2022 et 2023 du compte financier, en Md€ (euros ÷ 1e9, arrondi à 6 décimales)
+  assert.deepEqual(parId.aphp.mesures.map(m => [m.annee, m.valeurs.produits_totaux, m.statut, m.source]), [[2022, 9.084088, 'officiel', 'aphp_cf_2023'], [2023, 9.527216, 'officiel', 'aphp_cf_2023']]);
+  assert.deepEqual(parId.aphp.principal, ['produits_totaux']);
   for (const a of [2021, 2022, 2023, 2024]) {
     const t = parId.aphp.parts.find(p => p.annee === a).valeur + parId.autres_chr.parts.find(p => p.annee === a).valeur;
     assert.ok(t > 0.38 && t < 0.40, `${a} : AP-HP et autres CHR = 38 à 40 % des recettes des hôpitaux publics (${t})`);
@@ -350,7 +363,7 @@ test('niveau fin : parts, mesures et écarts de champ des spécialités, des gé
 });
 
 test('extraits conservés : empreintes SHA-256 conformes aux LISEZMOI', () => {
-  for (const [dossier, lisezmoi] of [['sources/ccss', 'sources/ccss/LISEZMOI.md'], ['sources/atih', 'sources/atih/LISEZMOI.md'], ['sources/ccomptes', 'sources/ccomptes/LISEZMOI.md'], ['sources/drees-fiches', 'sources/drees-fiches/LISEZMOI.md']]) {
+  for (const [dossier, lisezmoi] of [['sources/ccss', 'sources/ccss/LISEZMOI.md'], ['sources/atih', 'sources/atih/LISEZMOI.md'], ['sources/ccomptes', 'sources/ccomptes/LISEZMOI.md'], ['sources/drees-fiches', 'sources/drees-fiches/LISEZMOI.md'], ['sources/aphp', 'sources/aphp/LISEZMOI.md']]) {
     const texte = lireTexte(lisezmoi);
     const fichiers = Object.entries(EXTRAITS).map(([, f]) => f).filter(f => f.startsWith(dossier));
     for (const f of fichiers) {

@@ -331,6 +331,12 @@ export const FICHES = {
   drees_es2025_f23: { fichier: D_FICHES + 'es-2025-fiche23-extrait.txt', titre: 'DREES, Les établissements de santé en 2023 (édition 2025), fiche 23 « La situation économique et financière des hôpitaux publics »' },
   drees_es2026_f25: { fichier: D_FICHES + 'es-2026-fiche25-extrait.txt', titre: 'DREES, Les établissements de santé en 2024 (édition 2026), fiche 25 « La situation économique et financière des hôpitaux publics »' },
 };
+// AP-HP : produits totaux (toutes activités confondues) du compte financier 2023, colonnes 2023 et 2022 (euros), page 10 du PDF.
+export const APHP_CF = {
+  source: 'aphp_cf_2023', fichier: 'sources/aphp/cf-2023-extrait.txt', page: 10,
+  produits: { 2022: 9084088254.51, 2023: 9527216456.13 },
+  titre: 'AP-HP, Comptes financiers 2023 (édités le 14/06/2024), état « Résultats », « Compte de résultat de l’établissement (toutes activités confondues) »',
+};
 const refFiche = (source, detail, page) => `${FICHES[source].titre}, ${detail}, p. ${page} du PDF de la fiche. Extrait conservé dans ${FICHES[source].fichier}.`;
 
 // Médecins spécialistes (hors imagerie) : tableau 2 de la fiche 12 (édition 2026), colonne « Total »,
@@ -602,8 +608,13 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
   }));
   organismes.push({
     id: 'aphp', libelle: 'AP-HP', court: 'AP-HP', type: 'etablissement', noeuds: ['chu_chr'], detail_de: 'chu',
-    champ: CHAMP_CHR + ' L’AP-HP est une seule entité juridique.',
-    mesures: [], parts: poidsChr('aphp', 'AP-HP'),
+    champ: CHAMP_CHR + ' L’AP-HP est une seule entité juridique. Les montants en Md€ sont les produits totaux de son compte financier (toutes activités confondues : budget principal et budgets annexes), d’un champ plus large que les produits d’assurance maladie ; le poids est celui publié par la DREES.',
+    mesures: Object.entries(APHP_CF.produits).map(([a, v]) => enr({
+      valeurs: { produits_totaux: r6(v / 1e9) }, unite: 'Md€', annee: Number(a), statut: 'officiel', source: APHP_CF.source,
+      reference: `${APHP_CF.titre}, ligne « 5- TOTAL DES PRODUITS ( I+III+V) », colonne « Exercice : ${a} », p. ${APHP_CF.page} du PDF du compte financier (montant en euros converti en Md€). Extrait conservé dans ${APHP_CF.fichier}.`,
+      date_controle: DATE_FICHES,
+    })),
+    parts: poidsChr('aphp', 'AP-HP'),
   });
   organismes.push({
     id: 'autres_chr', libelle: 'Autres CHU et CHR (31 centres hospitaliers régionaux hors AP-HP)', court: 'Autres CHU et CHR', type: 'categorie_etablissements', noeuds: ['chu_chr'], detail_de: 'chu',
@@ -825,7 +836,7 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
     regime: ['charges_nettes_branche_maladie'], categorie_etablissements: ['produits_assurance_maladie'],
     cnam: ['compte_cnam_maladie'], ccmsa: ['charges_regimes_agricoles'], cnsa: ['depenses_branche_autonomie'], etat_ame: ['depenses_ame_executees'],
     cliniques: ['csbm_soins_hospitaliers_prives'], famille_complementaires: ['csbm_prestations', 'csbm_prestations_par_poste'],
-    specialite: ['soins_courants_ville'],
+    specialite: ['soins_courants_ville'], aphp: ['produits_totaux_compte_financier'],
   };
   // Libellé court du champ de la mesure principale, et clé(s) de cette mesure (somme) pour l'index.
   const CHAMPS_COURTS = {
@@ -835,7 +846,7 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
     cnam: ['compte de la Cnam-Maladie (champ PUMa)', ['charges_nettes']], ccmsa: ['régimes agricoles (PUMa + spécifique)', ['total']],
     cnsa: ['dépenses de la branche autonomie', ['depenses_branche_autonomie']], etat_ame: ['crédits exécutés du programme 183', ['total_ame']],
     cliniques: ['soins hospitaliers privés de la CSBM', ['amo', 'etat', 'amc', 'menages']],
-    aphp: ['poids dans les recettes des hôpitaux publics (DREES)', ['poids_recettes']], autres_chr: ['poids dans les recettes des hôpitaux publics (DREES)', ['poids_recettes']],
+    aphp: ['produits totaux du compte financier, toutes activités (AP-HP)', ['produits_totaux']], autres_chr: ['poids dans les recettes des hôpitaux publics (DREES)', ['poids_recettes']],
   };
   for (const o of organismes) {
     const [court, principal] = CHAMPS_COURTS[o.id]
@@ -862,7 +873,7 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
       { id: 'amc_2025', libelle: 'Organismes complémentaires : cotisations, frais de gestion et résultat en 2025', motif: 'non publié : les comptes détaillés de la DREES s’arrêtent à 2024 (rapport annuel publié en décembre 2025).' },
       { id: 'amc_css', libelle: 'Organismes complémentaires : complémentaire santé solidaire par famille', motif: 'non publié à cette maille dans le jeu « comptes détaillés » lu.' },
       { id: 'etablissements_chu_hors_aphp', libelle: 'Établissements : Hospices civils de Lyon, AP-HM et autres CHU isolés (niveau 2 de « CHU et CHR »)', motif: 'non publié à cette maille dans les sources consultées : la DREES isole l’AP-HP et regroupe les 31 autres centres hospitaliers régionaux (CHR) ; les comptes financiers des autres CHU (sites des établissements) n’ont pas été consultés. À collecter : produits versés par l’assurance maladie (titre 1) de chaque CHU, rapportés à ceux de la catégorie « Autres CHU et CHR » la même année.' },
-      { id: 'aphp_compte_financier', libelle: 'AP-HP : produits d’assurance maladie du compte financier (titre 1)', motif: 'compte financier de l’AP-HP (aphp.fr) inaccessible depuis l’environnement de travail (hôte non autorisé). Utile pour confronter le poids DREES (recettes de tous titres) aux produits d’assurance maladie, rapportés à la catégorie « CHU » de l’ATIH.', source: 'aphp_cf_2023' },
+      { id: 'aphp_compte_financier', libelle: 'AP-HP : produits d’assurance maladie (titre 1) du compte financier, et années 2021 et 2024', motif: 'le compte financier 2023 de l’AP-HP (aphp.fr, consulté le 7 décembre 2026) donne le total des produits de 2022 et 2023, repris comme mesure de l’AP-HP. Les produits d’assurance maladie (titre 1) n’ont pas été rapprochés de la catégorie « CHU » de l’ATIH (établissement unique contre catégorie, champs de budgets différents), et les comptes financiers des autres exercices n’ont pas été consultés.' },
       { id: 'chr_poids_2025', libelle: 'AP-HP et autres CHR : poids dans les recettes en 2025', motif: 'non publié : la fiche de la DREES sur la situation économique et financière des hôpitaux publics en 2025 paraît dans l’édition 2027 des établissements de santé. Le poids 2024 est reporté, signalé comme tel.' },
       { id: 'cliniques_groupes', libelle: 'Cliniques privées : principaux groupes (Ramsay Santé, Elsan, Vivalto Santé, Almaviva Santé ; niveau 2 de « Cliniques privées »)', motif: 'aucune publication des groupes n’a pu être consultée : les sites des groupes ne figurent pas parmi les hôtes accessibles depuis l’environnement de travail, et les chiffres relevés par recherche ne sont ni cités dans leur document d’origine, ni dans un champ comparable (chiffre d’affaires consolidé, France et international, établissements non sanitaires). À collecter : chiffre d’affaires France de chaque groupe (activité de soins), avec son champ, rapporté à celui de l’ensemble des cliniques privées à but lucratif (fiche 24 de la DREES sur les cliniques privées, recettes) la même année ; écart de champ avec le poste p12000 de la CSBM à afficher.' },
       { id: 'mg_mep_avant_2024', libelle: 'Médecins généralistes : MEP et hors MEP en 2021, 2022 et 2023', motif: 'non publié à cette maille dans les éditions consultées : la décomposition par type de médecin généraliste figure dans l’édition 2025 des comptes de la santé (données 2024) et l’édition 2026 (données 2025). Les honoraires par spécialité de l’Assurance Maladie (data.ameli.fr, licence ODbL) remontent à 2021, mais ils ne sont pas repris : leur champ (honoraires totaux des libéraux, dépassements compris) diffère de celui du nœud et leur répartition aussi (en 2025, MEP : 6,0 % des honoraires des généralistes dans ce jeu, contre 5,5 % des soins dans la fiche 11) ; extrait et motif dans sources/assurance-maladie-honoraires/LISEZMOI.md. Arbitrage laissé à l’auteur.' },

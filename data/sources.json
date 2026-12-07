@@ -327,11 +327,11 @@
     "aphp_cf_2023": {
       "libelle": "AP-HP — Comptes financiers 2023",
       "organisme": "Assistance publique – Hôpitaux de Paris",
-      "titre": "Comptes financiers 2023 de l’AP-HP",
-      "edition": null,
+      "titre": "Comptes financiers 2023 de l’AP-HP (édités le 14/06/2024)",
+      "edition": "exercice 2023, édité le 14 juin 2024",
       "url": "https://www.aphp.fr/sites/default/files/comptes_financiers_2023_0.pdf",
-      "date_consultation": null,
-      "note": "Non consulté : le site de l’AP-HP est inaccessible depuis l’environnement de travail. Adresse relevée par une recherche. À consulter pour confronter le poids de l’AP-HP dans les recettes des hôpitaux publics (DREES) aux produits d’assurance maladie de son compte financier, rapportés à la catégorie « CHU » de l’ATIH."
+      "date_consultation": "2026-12-07",
+      "note": "PDF de 225 pages téléchargé le 7 décembre 2026 (empreinte SHA-256 5004d4d7a35f5fb175a26784fd95abe486cc8e73500b93176e506d50e712e4aa) ; page 10 conservée dans sources/aphp/cf-2023-extrait.txt. Reprise : total des produits de l’établissement, toutes activités confondues, exercices 2023 et 2022. Les produits versés par l’assurance maladie (titre 1) n’ont pas été rapprochés de la catégorie « CHU » de l’ATIH. Conditions de réutilisation non vérifiées (aucune licence relevée dans les pages lues) : seuls des chiffres sont cités, avec mention de la source."
     },
     "drees_oc_comptes": {
       "libelle": "DREES — Organismes complémentaires santé, comptes détaillés (rapport 2025)",

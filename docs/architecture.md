@@ -23,8 +23,8 @@ assets/
   icone.svg, apercu.png icône de l'onglet, image d'aperçu de partage (1200 × 630)
 data/                   données (§ 3)
 sources/drees/          extrait brut des comptes de la santé de la DREES (jeu « cns_financement ») et son LISEZMOI
-sources/ccss/, atih/, ccomptes/, drees-oc/, drees-fiches/
-                        extraits des rapports de la CCSS, des notes de l'ATIH, de la note d'exécution budgétaire de la Cour des comptes, des comptes des organismes complémentaires et des fiches des comptes de la santé et des établissements de santé (DREES) cités par data/organismes.json, avec LISEZMOI (adresse, date, empreintes)
+sources/ccss/, atih/, ccomptes/, drees-oc/, drees-fiches/, aphp/, assurance-maladie-honoraires/
+                        extraits des rapports de la CCSS, des notes de l'ATIH, de la note d'exécution budgétaire de la Cour des comptes, des comptes des organismes complémentaires et des fiches des comptes de la santé et des établissements de santé (DREES) et du compte financier 2023 de l'AP-HP cités par data/organismes.json, avec LISEZMOI (adresse, date, empreintes) ; assurance-maladie-honoraires/ : extrait consulté, non repris
 src/
   main.js               point d'entrée : charge les données, crée le modèle, monte l'interface
   donnees.js            chargement des fichiers de données, parcours des enregistrements

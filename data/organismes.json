@@ -3430,8 +3430,29 @@
       "type": "etablissement",
       "noeuds": ["chu_chr"],
       "detail_de": "chu",
-      "champ": "Poids dans les recettes de l’ensemble des hôpitaux publics (comptes de résultats des entités juridiques publiques, DGFiP, hors service de santé des armées), tous titres de recettes et toutes sources de financement. Champ de la DREES, distinct de la dépense hospitalière publique de la CSBM et des produits d’assurance maladie de l’ATIH. L’AP-HP est une seule entité juridique.",
-      "mesures": [],
+      "champ": "Poids dans les recettes de l’ensemble des hôpitaux publics (comptes de résultats des entités juridiques publiques, DGFiP, hors service de santé des armées), tous titres de recettes et toutes sources de financement. Champ de la DREES, distinct de la dépense hospitalière publique de la CSBM et des produits d’assurance maladie de l’ATIH. L’AP-HP est une seule entité juridique. Les montants en Md€ sont les produits totaux de son compte financier (toutes activités confondues : budget principal et budgets annexes), d’un champ plus large que les produits d’assurance maladie ; le poids est celui publié par la DREES.",
+      "mesures": [
+        {
+          "objet": "produits_totaux_compte_financier",
+          "valeurs": {"produits_totaux": 9.084088},
+          "unite": "Md€",
+          "annee": 2022,
+          "statut": "officiel",
+          "source": "aphp_cf_2023",
+          "reference": "AP-HP, Comptes financiers 2023 (édités le 14/06/2024), état « Résultats », « Compte de résultat de l’établissement (toutes activités confondues) », ligne « 5- TOTAL DES PRODUITS ( I+III+V) », colonne « Exercice : 2022 », p. 10 du PDF du compte financier (montant en euros converti en Md€). Extrait conservé dans sources/aphp/cf-2023-extrait.txt.",
+          "date_controle": "2026-12-07"
+        },
+        {
+          "objet": "produits_totaux_compte_financier",
+          "valeurs": {"produits_totaux": 9.527216},
+          "unite": "Md€",
+          "annee": 2023,
+          "statut": "officiel",
+          "source": "aphp_cf_2023",
+          "reference": "AP-HP, Comptes financiers 2023 (édités le 14/06/2024), état « Résultats », « Compte de résultat de l’établissement (toutes activités confondues) », ligne « 5- TOTAL DES PRODUITS ( I+III+V) », colonne « Exercice : 2023 », p. 10 du PDF du compte financier (montant en euros converti en Md€). Extrait conservé dans sources/aphp/cf-2023-extrait.txt.",
+          "date_controle": "2026-12-07"
+        }
+      ],
       "parts": [
         {
           "valeur": 0.092,
@@ -3470,8 +3491,8 @@
           "date_controle": "2026-12-07"
         }
       ],
-      "champ_court": "poids dans les recettes des hôpitaux publics (DREES)",
-      "principal": ["poids_recettes"]
+      "champ_court": "produits totaux du compte financier, toutes activités (AP-HP)",
+      "principal": ["produits_totaux"]
     },
     {
       "id": "autres_chr",
@@ -4940,9 +4961,8 @@
     },
     {
       "id": "aphp_compte_financier",
-      "libelle": "AP-HP : produits d’assurance maladie du compte financier (titre 1)",
-      "motif": "compte financier de l’AP-HP (aphp.fr) inaccessible depuis l’environnement de travail (hôte non autorisé). Utile pour confronter le poids DREES (recettes de tous titres) aux produits d’assurance maladie, rapportés à la catégorie « CHU » de l’ATIH.",
-      "source": "aphp_cf_2023"
+      "libelle": "AP-HP : produits d’assurance maladie (titre 1) du compte financier, et années 2021 et 2024",
+      "motif": "le compte financier 2023 de l’AP-HP (aphp.fr, consulté le 7 décembre 2026) donne le total des produits de 2022 et 2023, repris comme mesure de l’AP-HP. Les produits d’assurance maladie (titre 1) n’ont pas été rapprochés de la catégorie « CHU » de l’ATIH (établissement unique contre catégorie, champs de budgets différents), et les comptes financiers des autres exercices n’ont pas été consultés."
     },
     {
       "id": "chr_poids_2025",

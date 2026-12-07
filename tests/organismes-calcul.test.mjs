@@ -110,12 +110,14 @@ test('hôpitaux publics : la décomposition par catégorie retrouve le nœud à 
   assert.deepEqual(chu.lignes.map(l => l.id).sort(), ['aphp', 'autres_chr', 'chu']);
   for (const id of ['aphp', 'autres_chr']) {
     const l = ligne(chu, id);
-    assert.equal(l.mesures.length, 0, `${id} : poids publié, pas de montant en Md€ inventé`);
-    assert.equal(l.absence, undefined, `${id} : le poids est publié`);
+    // AP-HP : produits totaux de son compte financier pour 2022 et 2023 seulement ; autres CHR : poids seul
+    assert.equal(l.mesures.length, id === 'aphp' ? 1 : 0, `${id} : montant en Md€ publié seulement pour l'AP-HP`);
+    assert.equal(l.absence, undefined, `${id} : le poids ou le montant est publié`);
     assert.equal(l.inclusDansSomme, false, `${id} : détaille la catégorie CHU, déjà comptée`);
     assert.match(l.detailDe, /CHU et CHR/);
     assert.equal(l.montantRapporte.statut, 'estime', `${id} : poids de recettes appliqué à la CSBM`);
   }
+  assert.ok(proche(ligne(chu, 'aphp').mesures[0].valeurs.produits_totaux, 9.084088, 1e-9), 'AP-HP 2022 : produits totaux du compte financier');
   assert.ok(proche(ligne(chu, 'aphp').part.valeur, 0.092, 1e-9) && proche(ligne(chu, 'autres_chr').part.valeur, 0.295, 1e-9), 'poids 2022 : 9,2 % et 29,5 %');
   assert.equal(ligne(chu, 'chu').montantRapporte.fraction, undefined, 'une catégorie, un nœud : pas de partage');
   assert.ok(proche(ligne(chu, 'chu').montantRapporte.valeur, chu.montantNoeud.valeur, 2e-3));

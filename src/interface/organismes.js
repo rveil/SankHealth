@@ -26,6 +26,7 @@ const LIBELLES_OBJET = {
   csbm_prestations_par_poste: 'Prestations dans la CSBM, par grand poste', comptes_oc: 'Comptes des organismes complémentaires (DREES)',
   comptes_oc_par_contrat: 'Comptes par type de contrat (DREES)', produits_assurance_maladie: 'Produits versés par l’assurance maladie (ATIH)',
   csbm_soins_hospitaliers_prives: 'Soins hospitaliers privés (CSBM)',
+  produits_totaux_compte_financier: 'Produits totaux du compte financier (toutes activités)',
 };
 const LIBELLES_CLES = {
   puma: 'Charges de droit commun (PUMa)', specifique: 'Prestations spécifiques', total: 'Total', charges_cnam: 'Charges nettes de la Cnam',
@@ -37,7 +38,7 @@ const LIBELLES_CLES = {
   frais_gestion_sinistres: 'Frais de gestion des sinistres', frais_acquisition: 'Frais d’acquisition', frais_administration: 'Frais d’administration',
   autres_charges: 'Autres charges', resultat_technique: 'Résultat technique', prestations_individuel: 'Prestations, contrats individuels',
   prestations_collectif: 'Prestations, contrats collectifs', cotisations_individuel: 'Cotisations, contrats individuels', cotisations_collectif: 'Cotisations, contrats collectifs',
-  produits_assurance_maladie: 'Produits versés par l’assurance maladie', amo: 'Sécurité sociale', etat: 'État et collectivités', amc: 'Organismes complémentaires', menages: 'Ménages',
+  produits_assurance_maladie: 'Produits versés par l’assurance maladie', produits_totaux: 'Produits totaux, toutes activités', amo: 'Sécurité sociale', etat: 'État et collectivités', amc: 'Organismes complémentaires', menages: 'Ménages',
 };
 const LIBELLES_DETAIL = { amo: 'Sécurité sociale (AMO)', etat: 'État et collectivités' };
 const LIBELLES_ECART = {
