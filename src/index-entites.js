@@ -17,6 +17,7 @@ export const TYPES = [
   { id: 'perimetres', libelle: 'Périmètres' },
   { id: 'financeurs', libelle: 'Financeurs' },
   { id: 'offreurs', libelle: 'Offreurs de soins et postes de dépenses' },
+  { id: 'modes', libelle: 'Modes de rémunération (forfaits, contrats, exercice coordonné…)' },
   { id: 'professions', libelle: 'Professions' },
   { id: 'intermediaires', libelle: 'Intermédiaires' },
   { id: 'destinations', libelle: 'Destinations (emploi des ressources)' },
@@ -48,7 +49,7 @@ export function indexDesEntites(modele, donnees, annee) {
     const total = Y[perimetre];
     entrees.push({
       type, id, libelle, montant, part: total ? montant / total : null, perimetre, niveau,
-      etat: { year: annee, perimetre, entite: id, panneau: 'fiche', isoler: false, detailler: false, ...etat },
+      etat: { year: annee, perimetre, entite: id, panneau: 'fiche', isoler: false, detailler: false, modes: false, ...etat },
       termes: [libelle, ...(synonymes[id] || [])].map(normaliser),
       ...extra,
     });
@@ -101,6 +102,17 @@ export function indexDesEntites(modele, donnees, annee) {
   for (const a of modele.ACTEURS.filter(x => x.horsCSBM)) {
     if (dcsi.nodes[a.id] && a.horsCSBM.includes('dcsi')) ajouter('offreurs', a.id, a.label + ' (hors CSBM)', dcsi.nodes[a.id].value, 'dcsi', {});
     else if (ondam.nodes[a.id]) ajouter('offreurs', a.id, a.label + ' (ONDAM)', ondam.nodes[a.id].value, 'ondam', {});
+  }
+
+  // Modes de rémunération (version 0.15.0) : sous leur offreur ; chacun ouvre
+  // la vue isolée de l'offreur, par mode, centrée sur lui
+  const MO = modele.MODES;
+  if (MO) for (const o of Object.keys(MO.GROUPES)) {
+    const liste = MO.modesAnnee(o, annee);
+    const n = det.nodes[o];
+    if (!liste || !n) continue;
+    ajouter('modes', 'modes.' + o, n.label, n.value, 'csbm', { entite: o, isoler: true, modes: true, panneau: null });
+    for (const m of liste) if (m.valeur > 1e-9) ajouter('modes', m.id, m.libelle, m.valeur, 'csbm', { entite: m.id, isoler: true, modes: true }, 1, { offreur: o });
   }
 
   // Professions : vue de l'offreur correspondant, ou du regroupement qui les réunit exactement

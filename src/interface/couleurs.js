@@ -1,5 +1,5 @@
 // Couleurs des nœuds : couleur de la famille (destinations) ou de la catégorie
-// (offreurs, intermédiaires), déclinée en dégradé de teinte au sein de la famille.
+// (offreurs, intermédiaires, modes de rémunération), déclinée en dégradé de teinte au sein de la famille.
 
 export const NEUTRE = '#9aa3ab';
 
@@ -21,6 +21,8 @@ export function tableDesCouleurs(graphe, modele) {
   Object.values(graphe.nodes).forEach(n => {
     if (n.kind === 'dest') (familles['g_' + n.group] = familles['g_' + n.group] || []).push(n);
     else if (n.kind === 'acteur' || n.kind === 'interm') (familles['c_' + n.cat] = familles['c_' + n.cat] || []).push(n);
+    // modes de rémunération : dégradé propre, dans la couleur de la catégorie de l'offreur
+    else if (n.kind === 'mode') (familles['m_' + n.cat] = familles['m_' + n.cat] || []).push(n);
     else if (n.kind === 'ecart') table[n.id] = modele.GROUPS.ecart.color;
   });
   Object.keys(familles).forEach(cle => {

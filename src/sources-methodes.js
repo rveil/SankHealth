@@ -41,6 +41,13 @@ const libelleDe = (liste, i) => { const e = (liste || [])[+i]; return e && e.lib
 export const DESCRIPTEURS = {
   agregats: p => (p[1] === 'annees' ? { libelle: LIBELLES_AGREGATS[p[3]] || humaniser(p[3]), annee: p[2] } : null),
   consommation: (p, donnees) => {
+    // modes de rémunération (version 0.15.0) : modes_remuneration.groupes.<g>.modes.<m>.financement
+    if (p[1] === 'modes_remuneration' && p[2] === 'groupes') {
+      const g = (donnees.consommation.modes_remuneration.groupes || [])[+p[3]];
+      const o = g && (donnees.consommation.offreurs || []).find(x => x.id === g.offreur);
+      const m = g && g.modes[+p[5]];
+      return { libelle: `Mode de rémunération : ${o ? o.libelle : p[3]}, ${m ? m.libelle : p[5]}`, annee: null };
+    }
     if (p[1] !== 'offreurs' && p[1] !== 'postes_hors_csbm') return null;
     const nom = libelleDe(donnees.consommation[p[1]], p[2]);
     return { libelle: p[3] === 'drees' ? `Poids de répartition du poste de la DREES : ${nom}` : `Financement : ${nom}`, annee: null };

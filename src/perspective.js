@@ -107,7 +107,11 @@ export function parFinanceur(modele, g, id) {
   if (!n || n.kind === 'financeur' || n.col === 0) return null;
   const financeurs = Object.values(g.nodes).filter(x => x.kind === 'financeur');
   const lignes = [];
-  if (n.col === 1) {
+  // financement direct : offreur ou poste (s'il reçoit directement des
+  // financeurs, ce qui n'est plus le cas quand les modes de rémunération
+  // s'intercalent), ou mode de rémunération
+  const direct = n.kind === 'mode' || (n.col === 1 && financeurs.some(f => g.links.some(x => x.a === f.id && x.b === id)));
+  if (direct) {
     for (const f of financeurs) {
       const l = g.links.find(x => x.a === f.id && x.b === id);
       if (l && l.value > 1e-9) lignes.push({ id: f.id, label: f.label, valeur: l.value, prov: l.prov });

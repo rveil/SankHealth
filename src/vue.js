@@ -15,7 +15,10 @@
 //     détaillé cède la place à ses membres ; un membre s'affiche parmi les
 //     membres de son offreur ;
 //   - l'entité isolée absente du graphe (famille en vue détaillée, offreur
-//     remplacé par ses membres) est représentée par ses descendants.
+//     remplacé par ses membres) est représentée par ses descendants ;
+//   - modes de rémunération (src/remunerations.js) : dans la vue isolée d'un
+//     offreur qui en a (« modes »), ou d'un de ses modes, une colonne des
+//     modes s'insère entre les financeurs et l'offreur ; pas en ONDAM.
 
 import { filtrerGraphe, contraintesDeLaVue } from './filtres.js';
 import { combiner } from './statut.js';
@@ -38,7 +41,15 @@ export function optionsDeLaVue(modele, e) {
   }
   // vue isolée d'une entité de la colonne des offreurs : son niveau fixe celui de la colonne
   const ent = e.entite;
-  if (N && e.isoler && ent && e.perimetre !== 'ondam') {
+  const MO = modele.MODES;
+  let modes = null;
+  // « Par mode » et « Détailler » sont exclusifs : les modes l'emportent
+  if (MO && e.isoler && ent && e.perimetre !== 'ondam' && (e.modes || MO.estMode(ent))) modes = MO.offreurDe(ent);
+  if (modes) e = { ...e, detailler: false };
+  if (N && e.isoler && ent && e.perimetre !== 'ondam' && MO && MO.estMode(ent)) {
+    // un mode s'affiche avec son offreur, au niveau 1
+    det.off = true;
+  } else if (N && e.isoler && ent && e.perimetre !== 'ondam') {
     const niveau = N.niveauDe(ent);
     if (niveau === 2) { detailMembres = N.membre(ent).parent; det.off = true; }
     else if (niveau === 0 || niveau === 1) {
@@ -48,7 +59,7 @@ export function optionsDeLaVue(modele, e) {
     }
   }
   return {
-    opts: { perimetre: e.perimetre, detailFin: det.fin, detailOff: det.off, detailDest: det.dest, ...(detailMembres ? { detailMembres } : {}) },
+    opts: { perimetre: e.perimetre, detailFin: det.fin, detailOff: det.off, detailDest: det.dest, ...(detailMembres ? { detailMembres } : {}), ...(modes ? { modes } : {}) },
     detail: det, forces: [...new Set(forces)],
   };
 }
@@ -74,6 +85,8 @@ export function noeudsDeLEntite(modele, g, id) {
   const descend = x => { for (let y = N.parentDe(x, true); y; y = N.parentDe(y, true)) if (y === id) return true; return false; };
   const ids = Object.keys(g.nodes).filter(descend);
   if (!ids.length && N.estMembre(id)) return noeudsDeLEntite(modele, g, N.membre(id).parent);
+  // mode sans montant cette année : représenté par son offreur
+  if (!ids.length && modele.MODES && modele.MODES.estMode(id)) return noeudsDeLEntite(modele, g, modele.MODES.mode(id).parent);
   return ids.length ? ids : [id];
 }
 
@@ -83,7 +96,7 @@ function noeudEntite(modele, base, baseEntite, id) {
   if (!id) return null;
   const n = base.nodes[id] || baseEntite.nodes[id];
   if (n) return n;
-  if (!modele.NIVEAUX || modele.NIVEAUX.estMembre(id)) return null;
+  if (!modele.NIVEAUX || modele.NIVEAUX.estMembre(id) || (modele.MODES && modele.MODES.estMode(id))) return null;
   const ns = noeudsDeLEntite(modele, base, id).map(x => base.nodes[x]).filter(Boolean);
   if (!ns.length) return null;
   return {

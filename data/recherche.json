@@ -91,6 +91,21 @@
     {"termes": ["centre hospitalier", "centres hospitaliers", "CH", "hôpital général", "hôpital local"], "entites": ["org.ch_moins_20", "org.ch_20_70", "org.ch_70_150", "org.ch_plus_150"]},
     {"termes": ["ESPIC", "privé non lucratif", "établissement de santé privé d'intérêt collectif", "ESPIC hors CLCC"], "entites": ["org.espic_hors_clcc"]},
     {"termes": ["CLCC", "centre de lutte contre le cancer", "centres de lutte contre le cancer", "cancer", "Unicancer"], "entites": ["org.clcc"]},
-    {"termes": ["clinique", "cliniques", "clinique privée", "privé lucratif", "hospitalisation privée"], "entites": ["org.cliniques"]}
+    {"termes": ["clinique", "cliniques", "clinique privée", "privé lucratif", "hospitalisation privée"], "entites": ["org.cliniques"]},
+    {"termes": ["ACI", "accord conventionnel interprofessionnel", "MSP", "maison de santé", "maisons de santé pluriprofessionnelles", "CPTS", "communauté professionnelle territoriale", "exercice coordonné", "SISA"], "entites": ["mode.mg.structures", "mode.ms.structures"]},
+    {"termes": ["Asalée", "protocole de coopération", "coopération entre professionnels", "délégation de tâches"], "entites": ["mode.mg.protocoles", "mode.ms.protocoles"]},
+    {"termes": ["article 51", "expérimentation", "organisations innovantes"], "entites": ["mode.mg.experimentations"]},
+    {"termes": ["ROSP", "rémunération sur objectifs", "paiement à la performance", "forfait structure"], "entites": ["mode.mg.rosp", "mode.ms.rosp"]},
+    {"termes": ["forfait patientèle", "FPMT", "forfait médecin traitant", "capitation"], "entites": ["mode.mg.fmt"]},
+    {"termes": ["PDSA", "permanence des soins", "gardes", "astreintes"], "entites": ["mode.mg.pds"]},
+    {"termes": ["SAS", "service d’accès aux soins", "soins non programmés"], "entites": ["mode.mg.sas"]},
+    {"termes": ["assistant médical", "assistants médicaux"], "entites": ["mode.mg.assistants", "mode.ms.assistants"]},
+    {"termes": ["prise en charge des cotisations", "cotisations sociales des médecins"], "entites": ["mode.mg.cotisations", "mode.ms.cotisations"]},
+    {"termes": ["forfait technique", "forfaits techniques", "IRM", "scanner"], "entites": ["mode.ms.forfaits_techniques"]},
+    {"termes": ["GHS", "T2A", "tarification à l’activité", "séjours"], "entites": ["mode.cliniques.mco"]},
+    {"termes": ["liste en sus", "médicaments en sus", "molécules onéreuses"], "entites": ["mode.cliniques.medicaments_sus"]},
+    {"termes": ["honoraires de dispensation", "dispensation", "honoraire pharmacien"], "entites": ["mode.pharmacies.dispensation"]},
+    {"termes": ["garde ambulancière", "TUPH", "transports urgents"], "entites": ["mode.transports.garde"]},
+    {"termes": ["modes de rémunération", "mode de rémunération", "paiement à l’acte", "contrats et assimilés"], "entites": ["mode.mg.honoraires"]}
   ]
 }

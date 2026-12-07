@@ -7,6 +7,11 @@ export function texteDuNoeud(modele, textes, n) {
   if (n.kind === 'financeur') return T.financeurs[n.id] || T.financeurs.secu;
   if (n.kind === 'dest') return T.familles[n.group] || defaut;
   if (n.kind === 'ecart') return T.noeuds[n.id] || defaut;
+  // mode de rémunération : description de consommation.json (modes_remuneration)
+  if (n.kind === 'mode' && modele.MODES && modele.MODES.estMode(n.id)) {
+    const m = modele.MODES.mode(n.id);
+    return { texte: m.description, sources: [m.financement.source, 'drees_cns'] };
+  }
   return T.noeuds[n.id] || T.categories[n.cat] || defaut;
 }
 

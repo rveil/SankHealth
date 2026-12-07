@@ -307,6 +307,11 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 }
 .hf-fenetre .flux-nom { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); min-width: 0; }
 .hf-fenetre .flux-nom > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* rubrique « Modes de rémunération » de la fiche d'un offreur (version 0.15.0) */
+.hf-fenetre .hf-modes .flux-nom { display: block; }
+.hf-fenetre .hf-modes .hf-lien { text-align: left; }
+.hf-fenetre .hf-modes .flux-valeur { white-space: nowrap; }
+.hf-fenetre .hf-modes .hf-etiquette-mode { display: block; font-size: 12px; color: var(--muted); white-space: normal; }
 .hf-fenetre .flux-point { width: 9px; height: 9px; border-radius: 2px; flex: none; }
 .hf-fenetre .flux-valeur { color: var(--accent); font-weight: 700; flex: none; }
 .hf-fenetre .sources { display: flex; flex-direction: column; gap: 5px; }

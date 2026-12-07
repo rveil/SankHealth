@@ -28,6 +28,16 @@ Tous les fichiers ont été téléchargés le 7 décembre 2026 sur le site de la
 - pages extraites : 1 (tableau 1) et 5 (tableau 4 : décomposition par type de médecin généraliste en 2024) ;
 - empreinte SHA-256 de l'extrait : `ef1b12af587d584401c3ee129fe2950f4c885be115306c0a640e20cb5d043779` (contrôlée par `tests/organismes.test.mjs`).
 
+## `cns-2026-ouvrage-remunerations-extrait.txt` (version 0.15.0)
+
+- publication : Les dépenses de santé en 2025 — Résultats des comptes de la santé — Édition 2026 (Panoramas de la DREES, parue le 1er octobre 2026), **ouvrage complet** (265 pages) ;
+- adresse : https://drees.solidarites-sante.gouv.fr/sites/default/files/2026-09/Les%20d%C3%A9penses%20de%20sant%C3%A9%20en%202025_1.pdf (lien « Ouvrage » de la page de la publication, https://drees.solidarites-sante.gouv.fr/publications-communique-de-presse-infographie-documents-de-reference/261001-les-d%C3%A9penses-de-sant%C3%A9-en-2025-edition-2026-panorama-de-la-drees) ;
+- téléchargé le 7 décembre 2026 ; le site de la DREES refusait ce jour-là les requêtes HTTPS directes (page de vérification anti-robot au lieu du PDF) : le fichier a été obtenu par l'outil de lecture de pages web de l'environnement de travail. Empreinte SHA-256 du PDF : `701218541a1154381ee1af22ab33f6e8616185a4663d36c66b2b13117d6988ef` ;
+- pages extraites (numéros de page du PDF de l'ouvrage, non ceux imprimés) : 77 (fiche 9, tableau 3 : décomposition des soins hospitaliers privés), 90 à 92 (fiche 11, tableaux 1 et 2 : soins et contrats et assimilés des médecins généralistes, texte sur la prise en charge des cotisations), 96 et 99 (fiche 12, tableaux 1 et 3 : médecins spécialistes), 104 (fiche 13, sages-femmes), 108 (fiche 14, soins dentaires), 117 (fiche 15, soins infirmiers), 120 (fiche 16, kinésithérapie), 130 (fiche 18, laboratoires), 134 (fiche 19, imagerie médicale), 137 et 139 (fiche 20, tableaux 1 et 2 : transports sanitaires), 144 (fiche 21, tableau 1 : médicaments en ambulatoire et rémunérations des pharmaciens) ;
+- empreinte SHA-256 de l'extrait : `16202851173f71f77f21796f5964baa58f9f55347d878d99cf3c05a3daefad81` (contrôlée par `tests/remunerations.test.mjs`).
+
+Les pages 90 et 96 reprennent, à l'identique, les tableaux 1 des fiches 11 et 12 publiées séparément (ci-dessus). Usage : `outils/importer-remunerations.mjs` (modes de rémunération de chaque offreur). Point relevé : dans le tableau 1 de la fiche 21, les rémunérations forfaitaires (23 M€) et les actes (1 M€) des pharmaciens en 2021 ne totalisent pas la ligne qui les réunit (224 M€) ; seule cette ligne est reprise.
+
 ## `cns-2026-fiche09-extrait.txt`
 
 - publication : Les dépenses de santé en 2025 (comptes de la santé, édition 2026), fiche 9 « Les soins hospitaliers privés » ;
