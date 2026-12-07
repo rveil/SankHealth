@@ -1,0 +1,85 @@
+// Captures d'écran de la navigation par zoom (version 0.21.0), pour la revue :
+// sélection avec la fiche dans le panneau latéral, zoom sur une famille, zoom
+// sur un type avec ses organismes, « Explorer » puis panneau, démo avec la
+// fiche sous la carte, téléphone (zoom et panneau bas). Échelle 2.
+// Nécessite Playwright et Chromium (non fournis par le dépôt).
+//
+// Usage : node outils/captures-zoom.mjs [dossier=docs/captures/zoom]
+
+import fs from 'node:fs';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+import { creerServeur, PREFIXE } from './serveur.mjs';
+
+const [dossier = 'docs/captures/zoom'] = process.argv.slice(2);
+const { chromium } = createRequire(import.meta.url)('playwright');
+fs.mkdirSync(dossier, { recursive: true });
+const serveur = creerServeur();
+await new Promise(r => serveur.listen(0, '127.0.0.1', r));
+const adresse = `http://127.0.0.1:${serveur.address().port}${PREFIXE}`;
+const navigateur = await chromium.launch();
+const erreurs = [];
+
+// Attend que le diagramme soit dessiné à la taille de sa zone (voir tests/navigateur.mjs).
+const dessine = page => page.waitForFunction(() => {
+  const svg = document.querySelector('.hf-diagramme svg'), zone = document.querySelector('.hf-diagramme');
+  if (!svg || !zone) return false;
+  const r = zone.getBoundingClientRect(), v = svg.viewBox.baseVal;
+  return r.height > 0 && v.height > 0 && Math.abs(v.width / v.height - r.width / r.height) < 0.01;
+});
+
+async function capture(nom, requete, options, avant) {
+  const page = await (await navigateur.newContext({ reducedMotion: 'reduce', ...options })).newPage();
+  page.on('pageerror', e => erreurs.push(nom + ' : ' + e.message));
+  page.on('console', m => { if (m.type() === 'error') erreurs.push(nom + ' : ' + m.text()); });
+  await page.goto(adresse + requete);
+  await page.waitForSelector('[data-noeud]');
+  if (avant) await avant(page);
+  await dessine(page);
+  await page.waitForTimeout(400);
+  const fichier = path.join(dossier, nom + '.jpg');
+  await page.screenshot({ path: fichier, type: 'jpeg', quality: 82 });
+  console.log(fichier);
+  await page.context().close();
+}
+
+const ordi = { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 };
+const telephone = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true };
+try {
+  // un premier clic sélectionne : bloc et flux mis en avant, fiche dans le panneau
+  await capture('1-selection-panneau', '', ordi, async page => {
+    await page.locator('[data-noeud="agg_es_pub"]').click();
+    await page.locator('.hf-panneau').waitFor();
+    await dessine(page);
+    await page.locator('[data-noeud="agg_es_pub"]').hover();
+  });
+  // second clic : zoom sur la famille, décomposée par type
+  await capture('2-zoom-famille', '?entite=agg_es_pub&isoler=1&detailler=1&panneau=fiche', ordi, page => page.mouse.move(2, 2));
+  // zoom sur un type : ses organismes ; l'AP-HP sélectionnée dans le zoom
+  await capture('3-zoom-type-organismes', '?entite=chu_chr&isoler=1&detailler=1&selection=chu_aphp&panneau=fiche', ordi, page => page.mouse.move(2, 2));
+  // « Explorer » : recherche, puis l'entité choisie, sélectionnée, fiche dans le panneau
+  await capture('4a-explorer-recherche', '', ordi, async page => {
+    await page.getByRole('button', { name: 'Explorer', exact: true }).click();
+    await page.getByLabel(/Rechercher un financeur/).fill('taxis');
+  });
+  await capture('4b-explorer-puis-panneau', '', ordi, async page => {
+    await page.getByRole('button', { name: 'Explorer', exact: true }).click();
+    await page.getByLabel(/Rechercher un financeur/).fill('taxis');
+    await page.locator('.hf-explorer-liste [data-entite="taxis"]').click();
+    await page.locator('.hf-panneau').waitFor();
+    await page.mouse.move(2, 2);
+  });
+  // démo : la fiche se range sous la carte de lecture
+  await capture('5-demo-fiche-sous-la-carte', '?demo=8', { viewport: { width: 1280, height: 720 }, deviceScaleFactor: 2 }, page => page.locator('.hf-panneau').waitFor());
+  // téléphone : sélection, zoom, puis la fiche en panneau bas
+  await capture('6-telephone-zoom-panneau', '?entite=agg_es_pub&isoler=1&detailler=1', telephone, async page => {
+    await page.locator('.hf-fiche-bouton').tap();
+    await page.locator('.hf-panneau').waitFor();
+    await page.locator('.hf-entite').evaluate(e => e.scrollIntoView({ block: 'start' }));
+  });
+  await capture('7-telephone-demo', '?demo=8', telephone, page => page.locator('.hf-panneau').waitFor());
+} finally {
+  await navigateur.close();
+  serveur.close();
+}
+if (erreurs.length) { console.error(erreurs.join('\n')); process.exit(1); }

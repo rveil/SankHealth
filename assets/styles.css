@@ -165,6 +165,43 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 }
 
 
+/* ---- Panneau de la fiche (version 0.21.0) : non modal ---- */
+/* Écran large : colonne à droite du diagramme (carte de la démo en haut, fiche
+   dessous), le diagramme se redessine dans la place restante. Tablette et
+   téléphone : panneau bas (en haut pendant la démo, la carte étant en bas). */
+.hf-scene { position: relative; }
+/* contain: size : la colonne ne dicte pas la hauteur de la scène, elle la prend */
+.hf-cote { flex: none; width: 360px; display: flex; flex-direction: column; min-height: 0; contain: size; background: var(--panel); border-left: 1px solid var(--line); }
+.hf-cote .hf-carte-parcours { width: auto; flex: 0 1 auto; min-height: 0; }
+.hf-cote.double .hf-carte-parcours { flex: 0 0 auto; max-height: 52%; border-bottom: 1px solid var(--line); }
+.hf-fenetre.hf-panneau { flex: 1 1 auto; min-height: 0; width: auto; max-height: none; overflow: auto; border: 0; border-radius: 0; box-shadow: none; }
+.hf-panneau .tete { padding: 14px 18px 12px; }
+.hf-panneau .corps { padding: 14px 18px 18px; }
+.hf-panneau h2 { font-size: 19px; }
+.hf-panneau h2:focus:not(:focus-visible) { outline: none; }
+.hf-panneau .chiffres { gap: 18px; }
+.hf-panneau .chiffre { font-size: 21px; }
+.hf-root.presentation .hf-panneau { font-size: 15px; }
+@media (max-width: 1100px) {
+  .hf-cote { display: contents; }
+  .hf-fenetre.hf-panneau { position: fixed; z-index: 44; left: 0; right: 0; bottom: 0; max-height: 50vh;
+    border-top: 1px solid var(--line); border-radius: 12px 12px 0 0; box-shadow: 0 -8px 28px rgba(0,0,0,.18); }
+  .hf-root.avec-fiche { padding-bottom: 50vh; }
+  .hf-root.avec-parcours .hf-fenetre.hf-panneau { left: 16px; right: 16px; top: 12px; bottom: auto; max-height: calc(55vh - 24px); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 6px 24px rgba(0,0,0,.18); }
+  .hf-root.avec-parcours.avec-fiche { padding-bottom: 44vh; }
+}
+@media (max-width: 767px) {
+  .hf-fenetre.hf-panneau { width: auto; height: auto; max-height: 55vh; }
+  .hf-root.avec-fiche { padding-bottom: 55vh; }
+  .hf-root.avec-parcours .hf-fenetre.hf-panneau { left: 8px; right: 8px; top: 8px; max-height: calc(55vh - 16px); }
+}
+/* Bandeau de la sélection et du zoom : sélecteur « Décomposer » */
+.hf-decomposer { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--ink); }
+.hf-outil.hf-zoomer { border-color: var(--accent); color: var(--accent); font-weight: 700; }
+/* Transition de zoom : calque décoratif, copie du dessin précédent */
+.hf-transition { position: absolute; z-index: 5; pointer-events: none; overflow: hidden; }
+.hf-transition svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
 /* ---- Explorer (lot 3) ---- */
 .hf-outil.hf-explorer-bouton { border-color: var(--accent); background: var(--accent); color: var(--chipActiveInk); }
 .hf-explorer-ligne.question button { grid-template-columns: 1fr; gap: 1px; }

@@ -25,8 +25,9 @@ export function etapeDeLaDemo(app) {
   const p = lectureCourante(app);
   return p && p.type === 'demo' ? p.etapes[Math.min(app.state.etape || 0, p.etapes.length - 1)] : null;
 }
-// Fenêtre de la démo (« Explorer », fiche) : elle ne masque pas la carte de lecture.
-export const fenetreFlottante = app => !!(etapeDeLaDemo(app) && (app.state.panneau === 'explorer' || app.state.panneau === 'fiche'));
+// Fenêtre de la démo (« Explorer ») : elle ne masque pas la carte de lecture.
+// La fiche, panneau non modal, cohabite avec la carte (sous elle, à droite).
+export const fenetreFlottante = app => !!(etapeDeLaDemo(app) && app.state.panneau === 'explorer');
 
 // Volets et menu que l'étape d'un état ouvre pour montrer sa commande ; les
 // autres sont refermés. Vide hors de la démo.

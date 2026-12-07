@@ -1,14 +1,19 @@
 // Fiche d'un nœud : nature, statut de la donnée, montant de la vue affichée,
 // part du périmètre, texte descriptif, écarts de répartition, principaux flux,
 // sources.
+//
+// Depuis la version 0.21.0, la fiche s'affiche dans un panneau non modal
+// (src/interface/panneau.js) : à droite du diagramme sur écran large, en bas
+// (ou en haut pendant la démo) sur tablette et téléphone ; sa fermeture garde
+// la vue. « Zoomer » zoome sur le bloc (src/navigation.js).
 
 import { html } from './html.js';
 import { fmt, fmtPrecis, fmtFourchette, pct, pctFourchette, fmtEuros, fmtEcart, pctEcart } from '../format.js';
 import { estPerimetre, PREFIXE_PERIMETRE, evolution, rang, parFinanceur, financementAgregat, ratios, montantEntite } from '../perspective.js';
 import { LIBELLES_STATUT } from '../statut.js';
 import { texteDuNoeud } from '../fiches.js';
-import { Fenetre } from './fenetre.js';
-import { fenetreFlottante } from './parcours.js';
+import { Panneau } from './panneau.js';
+import { zoomUtile } from '../navigation.js';
 import { PRORATA } from '../filtres.js';
 import { estOrganisme, decomposerEntite, idEntiteOrganisme } from '../organismes.js';
 import { ParOrganisme, BlocOrganisme, contenuFicheOrganisme } from './organismes.js';
@@ -76,7 +81,7 @@ export function contenuFiche(app, id) {
   const modes = modeInfo ? null : modesDeLOffreur(app, n.id);
 
   return {
-    titre: n.label, nature, role, aValider: !!texte.a_valider, organismes,
+    id, titre: n.label, nature, role, aValider: !!texte.a_valider, organismes,
     // méthode du montant (répartition estimée, somme de postes, report d'un montant négatif…)
     modes,
     methode: niveau2 ? niveau2.methode : modeInfo ? modeInfo.methode : S.perimetre !== 'ondam' && (n.kind === 'acteur') && modele.ACTEURS.find(a => a.id === n.id)
@@ -283,11 +288,12 @@ function ecartsDuNoeud(app, n) {
   };
 }
 
-export function Fiche({ fiche, fermer, app }) {
+export function Fiche({ fiche, fermer, app, retour }) {
   if (!fiche) return null;
+  const zoom = !!(app && fiche.id && zoomUtile(app.props.modele, app.state, app.graph, fiche.id));
   const pastilleStatut = fiche.statut ? html`<span class=${'hf-statut ' + fiche.statut}>${LIBELLES_STATUT[fiche.statut]}</span>` : null;
   const pastilleControle = fiche.controle || !fiche.statut ? null : html`<span class="hf-statut controle" title="Valeur non encore confrontée à sa source">Non contrôlé</span>`;
-  return html`<${Fenetre} titreId="hf-fiche-titre" fermer=${fermer} flottante=${!!app && fenetreFlottante(app)}>
+  return html`<${Panneau} id="hf-panneau-fiche" titreId="hf-fiche-titre" app=${app} retour=${retour}>
       <div class="tete">
         <div class="tete-ligne">
           <div>
@@ -296,15 +302,18 @@ export function Fiche({ fiche, fermer, app }) {
               <span class="type">${fiche.nature}</span>
               ${pastilleStatut}${pastilleControle}
             </div>
-            <h2 id="hf-fiche-titre">${fiche.titre}</h2>
+            <h2 id="hf-fiche-titre" tabindex="-1">${fiche.titre}</h2>
           </div>
-          <button type="button" class="hf-fermer" data-focus-initial onClick=${fermer} aria-label="Fermer la fiche">×</button>
+          <button type="button" class="hf-fermer" onClick=${fermer} aria-label="Fermer la fiche" title="Fermer la fiche (Échap) ; la vue est gardée">×</button>
         </div>
         <div class="chiffres">
           <div><div class="chiffre-libelle">${fiche.montantLibelle}</div><div class="chiffre montant hf-num">${fiche.montant}</div>
             ${fiche.fourchette ? html`<div class="chiffre-fourchette hf-num">${fiche.fourchette}</div>` : null}</div>
           <div><div class="chiffre-libelle">${fiche.partLibelle}</div><div class="chiffre hf-num">${fiche.part}</div></div>
         </div>
+        ${zoom ? html`<div class="hf-fiche-actions">
+          <button type="button" class="hf-outil hf-zoomer" title="N’afficher que ses flux et sa décomposition (second clic ou double-clic sur le bloc)" onClick=${() => app.zoomerSur(fiche.id)}>Zoomer</button>
+        </div>` : null}
       </div>
       <div class="corps">
         <p class="texte">${fiche.role}</p>
@@ -314,14 +323,6 @@ export function Fiche({ fiche, fermer, app }) {
         ${fiche.aValider ? html`<p class="a-valider">Texte provisoire, en attente de validation.</p>` : null}
         ${fiche.ecarts ? html`<div class="ecart"><strong>Écart de répartition.</strong> ${fiche.ecarts.intro}
           ${fiche.ecarts.lignes.length ? html`<ul>${fiche.ecarts.lignes.map(l => html`<li>${l}</li>`)}</ul>` : null}</div>` : null}
-        ${app && !fiche.organisme ? html`<div class="hf-fiche-actions">
-          <button type="button" class="hf-outil" onClick=${app.voirDansLeDiagramme}>Voir dans le diagramme</button>
-          <button type="button" class="hf-outil" onClick=${() => app.setState({ panneau: null, isoler: true, hoverNode: null, yOver: {} })}>N’afficher que ses flux</button>
-          ${app.props.modele.NIVEAUX && app.props.modele.NIVEAUX.detailDe(app.state.entite, app.state.perimetre)
-            ? html`<button type="button" class="hf-outil" onClick=${() => app.setState({ panneau: null, isoler: true, detailler: true, modes: false, hoverNode: null, yOver: {} })}>Détailler</button>` : null}
-          ${fiche.modes && fiche.modes.lignes
-            ? html`<button type="button" class="hf-outil" onClick=${() => app.setState({ panneau: null, isoler: true, modes: true, detailler: false, hoverNode: null, yOver: {} })}>Par mode de rémunération</button>` : null}
-        </div>` : null}
         ${fiche.modes ? html`<${ModesRemuneration} m=${fiche.modes} app=${app} />` : null}
         ${fiche.perspective ? html`<${Perspective} p=${fiche.perspective} />` : null}
         ${fiche.organismes && app ? html`<${ParOrganisme} dec=${fiche.organismes} app=${app} />` : null}

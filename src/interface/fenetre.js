@@ -1,7 +1,7 @@
 // Fenêtre modale : voile, boîte de dialogue, focus piégé dans la fenêtre,
 // rendu au déclencheur à la fermeture. Plein écran sur téléphone (styles).
 //
-// Pendant la démo, « Explorer » et la fiche s'ouvrent en fenêtre flottante
+// Pendant la démo, « Explorer » s'ouvre en fenêtre flottante
 // (« flottante ») : ni voile, ni piège à focus, ni prise de focus à l'ouverture ;
 // la carte de lecture et le diagramme restent utilisables.
 
@@ -19,11 +19,15 @@ export class Fenetre extends Component {
   }
 
   componentWillUnmount() {
+    // focus déjà passé ailleurs (bouton cliqué hors de la fenêtre flottante) : il y reste
+    const a = document.activeElement;
+    if (a && a !== document.body && !(this.boite && this.boite.contains(a))) return;
     const d = this.declencheur;
     // le déclencheur peut avoir été remplacé (nœud redessiné) : on le retrouve par son identifiant
     const cible = d && d.isConnected ? d
       : d && d.dataset && d.dataset.noeud ? document.querySelector(`[data-noeud="${CSS.escape(d.dataset.noeud)}"]`) : null;
-    if (cible && typeof cible.focus === 'function') setTimeout(() => cible.focus(), 0);
+    // le panneau de la fiche, ouvert à la place (« Explorer » → entité), garde le focus qu'il a pris
+    if (cible && typeof cible.focus === 'function') setTimeout(() => { const x = document.activeElement; if (!x || x === document.body || !x.isConnected) cible.focus(); }, 0);
   }
 
   piege = e => {

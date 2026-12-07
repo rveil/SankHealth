@@ -20,6 +20,14 @@
 // « detailler » sont exclusifs (les modes l'emportent). Une valeur invalide
 // est ignorée.
 //
+// Navigation par zoom (version 0.21.0, src/navigation.js) : sans « isoler »,
+// « entite » est le bloc sélectionné (mis en avant, fiche dans le panneau) ;
+// avec « isoler », c'est le bloc zoomé, et « selection » désigne le bloc
+// sélectionné à l'intérieur du zoom (« ?entite=chu_chr&isoler=1&detailler=1&
+// selection=chu_aphp »). « detailler=1 » vaut aussi pour un financeur composé
+// (Sécurité sociale, État et collectivités) : la colonne des financeurs est
+// alors détaillée (CSBM).
+//
 // Module sans dépendance au navigateur (testable par node --test).
 
 export const PANNEAUX = ['fiche', 'tableau', 'limites', 'explorer', 'aide'];
@@ -41,7 +49,7 @@ export function etatParDefaut(modele) {
   return {
     year: modele.DEFAULT_YEAR, perimetre: 'csbm', detail: { fin: false, off: false, dest: false },
     colorMode: 'neutre', theme: 'sobre', activeFin: null, activeGroup: null, profession: '',
-    entite: null, panneau: null, isoler: false, detailler: false, modes: false, comparer: null, parcours: null, etape: 0,
+    entite: null, panneau: null, isoler: false, detailler: false, modes: false, selection: null, comparer: null, parcours: null, etape: 0,
   };
 }
 
@@ -60,8 +68,16 @@ export function modesPossibles(modele, id, perimetre) {
   return !!(id && modele.MODES && modele.MODES.modesPossibles(id, perimetre));
 }
 
-// L'entité isolée peut-elle être détaillée dans ce périmètre ?
+// Financeur composé de plusieurs financeurs détaillés (« secu » : AMO, État).
+export function financeurCompose(modele, id) {
+  return !!(id && modele.FINANCEURS.some(f => f.id === id && f.composantes.length > 1));
+}
+
+// L'entité isolée peut-elle être détaillée dans ce périmètre ? Offreur ou
+// famille (src/niveaux.js) ; financeur composé, en CSBM seulement (la colonne
+// des financeurs n'est détaillée qu'en CSBM).
 export function detaillable(modele, id, perimetre) {
+  if (perimetre === 'csbm' && financeurCompose(modele, id)) return true;
   return !!(id && modele.NIVEAUX && modele.NIVEAUX.detailDe(id, perimetre));
 }
 
@@ -136,6 +152,9 @@ export function lireEtat(chaine, modele, parcours = [], organismes = []) {
   if (p.get('modes') === '1' && e.isoler && modesPossibles(modele, e.entite, e.perimetre)) e.modes = true;
   // « Par mode » et « Détailler » sont exclusifs : les modes l'emportent
   if (p.get('detailler') === '1' && e.isoler && !e.modes && detaillable(modele, e.entite, e.perimetre)) e.detailler = true;
+  // bloc sélectionné dans le zoom : identifiant connu, autre que le bloc zoomé
+  const selection = p.get('selection');
+  if (selection && e.isoler && selection !== e.entite && (identifiantsConnus(modele).has(selection) || organismes.includes(selection))) e.selection = selection;
   const comparer = p.get('comparer');
   if (comparer && annees.includes(comparer) && +comparer !== e.year) e.comparer = +comparer;
   const parc = p.get('parcours');
@@ -168,6 +187,7 @@ export function ecrireEtat(e, modele) {
   if (e.isoler && e.entite) p.set('isoler', '1');
   if (e.detailler && e.isoler && e.entite && !e.modes) p.set('detailler', '1');
   if (e.modes && e.isoler && e.entite) p.set('modes', '1');
+  if (e.selection && e.isoler && e.entite && e.selection !== e.entite) p.set('selection', e.selection);
   if (e.panneau && !(e.panneau === 'fiche' && !e.entite)) p.set('panneau', e.panneau);
   if (e.comparer != null && e.comparer !== e.year) p.set('comparer', String(e.comparer));
   if (e.parcours) { p.set('parcours', e.parcours); p.set('etape', String((e.etape || 0) + 1)); }
@@ -177,5 +197,5 @@ export function ecrireEtat(e, modele) {
 // Champs de l'état portés par l'adresse.
 export const CHAMPS_ADRESSE = Object.keys({
   year: 0, perimetre: 0, detail: 0, colorMode: 0, theme: 0, activeFin: 0, activeGroup: 0, profession: 0,
-  entite: 0, panneau: 0, isoler: 0, detailler: 0, modes: 0, comparer: 0, parcours: 0, etape: 0,
+  entite: 0, panneau: 0, isoler: 0, detailler: 0, modes: 0, selection: 0, comparer: 0, parcours: 0, etape: 0,
 });

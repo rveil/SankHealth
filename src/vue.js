@@ -16,6 +16,9 @@
 //     membres de son offreur ;
 //   - l'entité isolée absente du graphe (famille en vue détaillée, offreur
 //     remplacé par ses membres) est représentée par ses descendants ;
+//   - zoom sur un financeur composé, décomposé (« detailler », CSBM) : la
+//     colonne des financeurs est détaillée, le financeur cède la place à ses
+//     composantes (Sécurité sociale, État et collectivités) ;
 //   - modes de rémunération (src/remunerations.js) : dans la vue isolée d'un
 //     offreur qui en a (« modes »), ou d'un de ses modes, une colonne des
 //     modes s'insère entre les financeurs et l'offreur ; pas en ONDAM.
@@ -35,6 +38,7 @@ export function optionsDeLaVue(modele, e) {
     if (ent && modele.DESTINATIONS.some(d => d.id === ent) && !det.dest) { det.dest = true; forces.push('dest'); }
     if (ent && modele.FIN_DETAIL.some(f => f.id === ent) && !det.fin) { det.fin = true; forces.push('fin'); }
     if (e.profession && !det.off) { det.off = true; forces.push('off'); }
+    if (ent && e.isoler && e.detailler && modele.FINANCEURS.some(f => f.id === ent && f.composantes.length > 1)) det.fin = true;
   } else if (e.perimetre === 'dcsi') {
     // en DCSi, un offreur détaillé n'est visible qu'en vue détaillée
     if (e.entite && modele.AGG_ACTEUR_MAP[e.entite]) { det.off = true; forces.push('off'); }

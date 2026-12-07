@@ -1,7 +1,7 @@
 // « Explorer » : porte d'entrée de l'outil. Questions de lecture (chacune ouvre
 // la vue qui y répond, avec un court texte), index des entités par type et
-// recherche au clavier. Chaque ligne d'entité ouvre sa vue (fiche et diagramme
-// centré). Pleinement utilisable au téléphone (liste, sans diagramme).
+// recherche au clavier. Chaque ligne d'entité sélectionne l'entité et ouvre sa
+// fiche dans le panneau. Pleinement utilisable au téléphone (liste, sans diagramme).
 
 import { Component } from 'preact';
 import { html } from './html.js';
@@ -52,10 +52,10 @@ export class Explorer extends Component {
     return this.cache.index;
   }
 
-  ouvrir = e => {
-    const { app } = this.props;
-    app.setState({ activeFin: null, activeGroup: null, profession: '', comparer: app.state.comparer, ...e.etat, hoverNode: null, yOver: {}, z: 1, px: 0, py: 0 });
-  };
+  // Choisir une entité ferme « Explorer », la sélectionne et ouvre sa fiche
+  // dans le panneau (un membre de niveau 2 ou un mode : dans le zoom de son
+  // offreur) ; fermer la fiche garde la vue.
+  ouvrir = e => this.props.app.ouvrirEtat(e.etat);
 
   onCle = ev => {
     if (ev.key === 'ArrowDown') {

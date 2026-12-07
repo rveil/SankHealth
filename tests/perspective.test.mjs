@@ -78,9 +78,11 @@ test('index : toutes les catégories, montants et parts cohérents, état menant
     // l'entité existe dans la vue qu'ouvre son état
     if (!e.etat.entite || e.etat.entite.startsWith('perimetre.')) continue;
     const v = grapheDeLaVue(modele, { ...E, ...e.etat });
-    // un membre de niveau 2 ouvre la vue détaillée de son offreur : il y figure
-    const cible = e.parent ? e.id : e.etat.entite;
-    if (e.parent) assert.ok(e.etat.isoler && e.etat.detailler && e.etat.entite === e.parent, `${e.id} : vue détaillée de l’offreur`);
+    // un membre de niveau 2 (un mode) est sélectionné dans le zoom décomposé
+    // (par mode) de son offreur : il y figure
+    const cible = e.etat.selection || e.etat.entite;
+    if (e.parent) assert.ok(e.etat.isoler && e.etat.detailler && e.etat.entite === e.parent && e.etat.selection === e.id, `${e.id} : zoom décomposé de l’offreur`);
+    if (e.offreur) assert.ok(e.etat.isoler && e.etat.modes && e.etat.entite === e.offreur && e.etat.selection === e.id, `${e.id} : zoom de l’offreur par mode`);
     assert.ok(v.base.nodes[cible], `${e.id} : présent dans la vue ${e.etat.perimetre}`);
     assert.ok(Math.abs(v.base.nodes[cible].value - e.montant) < 1e-6 * Math.max(1, e.montant) || e.type === 'professions', `${e.id} : montant`);
   }

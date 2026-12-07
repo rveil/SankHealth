@@ -7,7 +7,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import { RACINE } from './aides.mjs';
-import { SAUT, demarrer, ouvrir } from './navigateur.mjs';
+import { SAUT, demarrer, ouvrir, dessinAJour } from './navigateur.mjs';
 import { contraste } from '../src/interface/contraste.js';
 
 const AXE = path.join(RACINE, 'tests/outils/axe/axe.min.js');
@@ -63,10 +63,15 @@ test('accessibilité : axe-core (WCAG 2.1 AA) et contrastes du diagramme', { ski
         assert.deepEqual(fautes, []);
       });
       await t.test(`style ${style} : fenêtres`, async () => {
+        // sélection : bloc mis en avant, fiche dans le panneau latéral, bandeau
         await page.locator('[data-noeud="agg_es_pub"]').click();
-        await page.getByRole('dialog').waitFor();
-        assert.deepEqual(await axe(page), [], 'fiche');
+        await page.locator('.hf-panneau').waitFor();
+        await dessinAJour(page);
+        assert.deepEqual(await axe(page), [], 'sélection et panneau de la fiche');
         await page.keyboard.press('Escape');
+        await page.locator('.hf-panneau').waitFor({ state: 'detached' });
+        await page.keyboard.press('Escape');
+        await page.locator('.hf-entite').waitFor({ state: 'detached' });
         await page.getByRole('button', { name: 'Tableau des flux' }).click();
         await page.getByRole('dialog').waitFor();
         assert.deepEqual(await axe(page), [], 'tableau des flux');
@@ -85,35 +90,32 @@ test('accessibilité : axe-core (WCAG 2.1 AA) et contrastes du diagramme', { ski
         assert.deepEqual(await axe(page), [], 'résultats de recherche');
         await page.keyboard.press('Enter');
         await page.locator('.hf-perspective').waitFor();
-        assert.deepEqual(await axe(page), [], 'fiche mise en perspective');
-        await page.getByRole('button', { name: 'Voir dans le diagramme' }).click();
         await page.getByRole('dialog').waitFor({ state: 'detached' });
+        assert.deepEqual(await axe(page), [], 'fiche mise en perspective');
+        await page.keyboard.press('Escape');
+        await page.locator('.hf-panneau').waitFor({ state: 'detached' });
         await page.getByLabel('Comparer à').selectOption('2021');
         await puce('Ménages').click();
         await page.mouse.move(2, 2);
         await page.waitForTimeout(300);
         assert.deepEqual(await axe(page), [], 'vue filtrée, centrée, comparée');
         await page.getByRole('button', { name: /Réinitialiser/ }).click();
-        // vue isolée et détaillée (niveau 2) : bandeau unique, fil d'Ariane, « Détailler »
+        // zoom sur une famille, puis sur un type (niveau 2) : bandeau unique,
+        // fil d'Ariane, sélecteur « Décomposer », panneau de la fiche
         await page.locator('[data-noeud="agg_es_pub"]').click();
-        await page.getByRole('button', { name: 'Voir dans le diagramme' }).click();
-        await page.getByRole('dialog').waitFor({ state: 'detached' });
-        const bandeau = page.locator('.hf-entite');
-        await bandeau.getByRole('button', { name: 'N’afficher que ses flux' }).click();
-        await bandeau.getByRole('button', { name: 'Détailler' }).click();
+        await page.locator('[data-noeud="agg_es_pub"]').click();
         await page.locator('[data-noeud="ch"]').click();
-        await page.getByRole('button', { name: 'Voir dans le diagramme' }).click();
-        await page.getByRole('dialog').waitFor({ state: 'detached' });
-        await bandeau.getByRole('button', { name: 'Détailler' }).click();
+        await page.locator('[data-noeud="ch"]').click();
         await page.locator('[data-noeud="ch_moins_20"]').waitFor();
+        await dessinAJour(page);
         await page.mouse.move(2, 2);
         await page.waitForTimeout(300);
-        assert.deepEqual(await axe(page), [], 'vue isolée détaillée');
+        assert.deepEqual(await axe(page), [], 'zoom décomposé');
         const fautes = [];
         for (const x of await textesSvg(page)) if (contraste(x.couleur, x.fond) < 4.5) fautes.push(`« ${x.texte} » ${x.couleur} sur ${x.fond}`);
         assert.deepEqual(fautes, [], 'contrastes de la vue détaillée');
         await page.locator('[data-noeud="ch_moins_20"]').click();
-        await page.getByRole('dialog').waitFor();
+        await page.locator('#hf-fiche-titre', { hasText: /moins de 20/ }).waitFor();
         assert.deepEqual(await axe(page), [], 'fiche d’un membre de niveau 2');
         await page.keyboard.press('Escape');
         await page.getByRole('button', { name: /Réinitialiser/ }).click();

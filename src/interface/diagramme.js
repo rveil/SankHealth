@@ -99,7 +99,8 @@ export function rendreDiagramme(app) {
     const dimv = app.nodeDim(n), fill = app.nodeColor(n), ecart = n.kind === 'ecart';
     const estime = ecart || (n.prov && n.prov.statut === 'estime');
     const nom = `${n.label} : ${fmt(n.value)}, ${pct(n.value, g.totalPerimetre)} ${deLaVue}, ${LIBELLES_STATUT[n.prov ? n.prov.statut : 'estime'].toLowerCase()}`;
-    const entite = S.entite === n.id;
+    // bloc sélectionné (dans un zoom : la sélection, à défaut le bloc zoomé) : contour marqué
+    const entite = (S.isoler ? S.selection || S.entite : S.entite) === n.id;
     noeuds.push(html`<g key=${'n' + n.id} class=${'hf-noeud' + (entite ? ' entite' : '')} style="cursor: pointer; transition: opacity .2s" opacity=${dimv} data-noeud=${n.id} data-col=${n.col}
         tabindex="0" role="button" aria-label=${nom}
         onPointerEnter=${app.onNodeEnter(n.id)} onPointerLeave=${app.onNodeLeave(n.id)}
