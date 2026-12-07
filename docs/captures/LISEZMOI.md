@@ -77,3 +77,17 @@ Dossier `remunerations/`, produites par `node outils/captures-remunerations.mjs`
 | `ch-fiche` | Fiche des centres hospitaliers : rubrique des modes avec l'écart de champ. |
 | `autres-ps-fiche-lacune` | Fiche des autres auxiliaires médicaux : lacune documentée. |
 | `mg-par-mode-telephone` | Vue par mode au téléphone. |
+
+# Captures — démo enrichie et vidéo (version 0.17.0)
+
+Dossier `demo/`, produit par `node outils/captures-demo.mjs`. Ordinateur 1280 × 720 ; téléphone 390 × 844.
+
+| Capture | Ce qu'elle montre |
+|---|---|
+| `etape-explorer-recherche`, `etape-explorer-questions` | Étape « Explorer » : la recherche d'exemple « kiné » est saisie dans le champ mis en évidence, puis la rubrique « Questions » prend le relais. La fenêtre est flottante : la carte et « Suivant » restent à droite. |
+| `etape-fiche` | Fiche des hôpitaux publics en fenêtre flottante ; halo sur ses boutons (« Voir dans le diagramme », « N'afficher que ses flux », « Détailler »). |
+| `etape-detailler` | Vue isolée et détaillée des CHU et CHR (niveau 2), halo sur « Détailler », fil d'Ariane dans le bandeau. |
+| `halo-affichage`, `halo-filtres-sobre`, `halo-filtres-editorial` | Halo et flèche « À essayer » sur une puce d'un volet ouvert par la démo, dans les deux styles. |
+| `halo-mouvement-reduit` | Mouvement réduit : halo fixe, sans animation. |
+| `telephone-halo`, `telephone-explorer` | Téléphone : page ramenée sur la commande, carte en bas ; fenêtre d'« Explorer » au-dessus de la carte. |
+| `video-sobre`, `video-editorial`, `video-telephone` | Fenêtre « Vidéo » : lecteur, sous-titres, téléchargement, lancement de la démo interactive. |

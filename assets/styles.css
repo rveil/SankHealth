@@ -133,6 +133,45 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 @media (max-width: 767px) { .hf-root.avec-parcours { padding-bottom: 44vh; } .hf-carte-parcours { left: 8px; right: 8px; bottom: 8px; width: auto; max-height: 42vh; } }
 .hf-root.presentation .hf-carte-parcours { font-size: 15px; }
 
+/* ---- Démo : commande mise en évidence, fenêtres flottantes ---- */
+.hf-carte-parcours p.hf-commande { padding: 6px 9px; background: var(--accentSoft); border-radius: 6px; font-size: 12.5px; }
+.hf-carte-parcours .hf-commande strong { color: var(--accent); }
+/* Calque du halo : décoratif, il ne capte aucun clic (la commande reste utilisable). */
+.hf-repere { position: fixed; left: 0; top: 0; z-index: 70; display: none; pointer-events: none; }
+.hf-halo { position: absolute; inset: 0; border-radius: 9px; box-shadow: 0 0 0 2px var(--panel), 0 0 0 5px var(--accent);
+  animation: hf-halo 1.6s ease-in-out infinite; }
+@keyframes hf-halo {
+  0%, 100% { box-shadow: 0 0 0 2px var(--panel), 0 0 0 5px var(--accent), 0 0 0 5px transparent; }
+  50% { box-shadow: 0 0 0 2px var(--panel), 0 0 0 5px var(--accent), 0 0 0 13px color-mix(in srgb, var(--accent) 28%, transparent); }
+}
+.hf-fleche { position: absolute; left: 50%; top: 100%; margin-top: 9px; transform: translateX(calc(-50% + var(--decalage, 0px))); white-space: nowrap;
+  animation: hf-fleche 1.1s ease-in-out infinite; }
+.hf-fleche-texte { position: relative; display: block; padding: 3px 10px; border-radius: 12px; background: var(--accent); color: var(--chipActiveInk);
+  font-size: 11.5px; font-weight: 700; letter-spacing: .02em; }
+.hf-fleche-texte::before { content: ''; position: absolute; left: 50%; bottom: 100%; margin-left: calc(-6px - var(--decalage, 0px)); border: 6px solid transparent; border-bottom-color: var(--accent); border-top-width: 0; }
+.hf-repere.haut .hf-fleche { top: auto; bottom: 100%; margin-top: 0; margin-bottom: 9px; }
+.hf-repere.haut .hf-fleche-texte::before { bottom: auto; top: 100%; border-bottom-width: 0; border-top-width: 6px; border-top-color: var(--accent); border-bottom-color: transparent; }
+@keyframes hf-fleche { 0%, 100% { margin-top: 9px; } 50% { margin-top: 15px; } }
+.hf-repere.haut .hf-fleche { animation-name: hf-fleche-haut; }
+@keyframes hf-fleche-haut { 0%, 100% { margin-bottom: 9px; } 50% { margin-bottom: 15px; } }
+/* Fenêtre flottante (« Explorer », fiche pendant la démo) : à gauche, sans voile ;
+   la carte de lecture reste à sa place. */
+.hf-fenetre.hf-flottante, .hf-fenetre.large.hf-flottante { position: fixed; z-index: 45; left: 24px; top: 150px; width: min(560px, calc(100vw - 340px - 72px)); max-height: calc(100vh - 170px); }
+@media (max-width: 1100px) {
+  .hf-fenetre.hf-flottante, .hf-fenetre.large.hf-flottante { left: 16px; right: 16px; top: 12px; width: auto; height: auto; max-height: calc(55vh - 24px); }
+}
+@media (max-width: 767px) {
+  .hf-fenetre.hf-flottante, .hf-fenetre.large.hf-flottante { left: 8px; right: 8px; top: 8px; width: auto; height: auto; max-height: calc(55vh - 16px); border-radius: 12px; border: 1px solid var(--line); }
+}
+
+/* ---- Vidéo de présentation ---- */
+/* la fenêtre garde sa hauteur : la vidéo, son texte et ses boutons tiennent sans défilement */
+.hf-fenetre.large.hf-video { width: min(880px, 100%, calc((84vh - 250px) * 16 / 9 + 50px)); }
+@media (max-width: 767px) { .hf-fenetre.large.hf-video { width: 100%; } }
+.hf-video video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 8px; margin-bottom: 12px; }
+.hf-video-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+.hf-video-actions a.hf-outil { text-decoration: none; display: inline-block; }
+
 /* ---- Explorer (lot 3) ---- */
 .hf-outil.hf-explorer-bouton { border-color: var(--accent); background: var(--accent); color: var(--chipActiveInk); }
 .hf-explorer-ligne.question button { grid-template-columns: 1fr; gap: 1px; }

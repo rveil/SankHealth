@@ -10,12 +10,40 @@ import { fmt, pct } from '../format.js';
 import { indexDesEntites, rechercher, TYPES, SOUS_TYPES_ORGANISMES } from '../index-entites.js';
 import { md } from './organismes.js';
 import { dePerimetre } from './fiche.js';
-import { questions, allerEtape } from './parcours.js';
+import { questions, allerEtape, etapeDeLaDemo, fenetreFlottante } from './parcours.js';
 
 export class Explorer extends Component {
   constructor(props) {
     super(props);
     this.state = { requete: '' };
+  }
+
+  componentDidMount() { this.saisieDemo(); }
+  componentWillUnmount() { clearTimeout(this.minuterie); }
+
+  // Étape de la démo qui zoome sur « Explorer » : une recherche d'exemple est
+  // saisie lettre à lettre, puis effacée, et la mise en évidence passe de la
+  // recherche à la rubrique « Questions ». Un utilisateur qui tape lui-même
+  // interrompt la séquence. Mouvement réduit : texte saisi d'un coup, sans suite.
+  saisieDemo() {
+    const { app } = this.props, etape = etapeDeLaDemo(app);
+    if (!etape || !etape.saisie) return;
+    const texte = etape.saisie;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { this.setState({ requete: texte }); return; }
+    let i = 0;
+    const frapper = () => {
+      i += 1;
+      this.setState({ requete: texte.slice(0, i) });
+      if (i < texte.length) this.minuterie = setTimeout(frapper, 230);
+      else if (etape.puis) {
+        this.minuterie = setTimeout(() => {
+          if (etapeDeLaDemo(app) !== etape) return;
+          this.setState({ requete: '' });
+          app.setState({ repereSuite: true });
+        }, 3200);
+      }
+    };
+    this.minuterie = setTimeout(frapper, 900);
   }
 
   index() {
@@ -69,7 +97,7 @@ export class Explorer extends Component {
     const S = app.state, M = app.props.modele;
     const resultats = q ? rechercher(index, q, 20) : null;
     const provisoire = M.YEARS[S.year] && M.YEARS[S.year].provisoire;
-    return html`<${Fenetre} titreId="hf-explorer-titre" classe="large hf-explorer" fermer=${fermer}>
+    return html`<${Fenetre} titreId="hf-explorer-titre" classe="large hf-explorer" fermer=${fermer} flottante=${fenetreFlottante(app)}>
       <div class="tete">
         <div class="tete-ligne">
           <div>
@@ -83,7 +111,7 @@ export class Explorer extends Component {
           <input id="hf-recherche-champ" type="search" data-focus-initial autocomplete="off" spellcheck="false"
             placeholder="kiné, mutuelles, CPAM, MSA, IJ, hôpital…" value=${q}
             aria-describedby="hf-recherche-etat" ref=${el => { this.champ = el; }}
-            onInput=${ev => this.setState({ requete: ev.target.value })} onKeyDown=${this.onCle} />
+            onInput=${ev => { clearTimeout(this.minuterie); this.setState({ requete: ev.target.value }); }} onKeyDown=${this.onCle} />
           <div id="hf-recherche-etat" class="hf-invisible" aria-live="polite">${resultats ? `${resultats.length} résultat${resultats.length > 1 ? 's' : ''}` : ''}</div>
         </div>
       </div>

@@ -9,6 +9,7 @@ import { SAUT, demarrer, ouvrir, debordement, partager, dessinAJour } from './na
 
 const AGREGATS = JSON.parse(fs.readFileSync(new URL('../data/agregats.json', import.meta.url), 'utf8'));
 const DEF = String(AGREGATS.annee_par_defaut);
+const ETAPES = JSON.parse(fs.readFileSync(new URL('../data/parcours.json', import.meta.url), 'utf8')).parcours.find(p => p.type === 'demo').etapes.length;
 
 test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 180000 }, async t => {
   const env = await demarrer(t);
@@ -284,7 +285,7 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       await page.getByRole('button', { name: 'Démo', exact: true }).click();
       const carte = page.locator('.hf-carte-parcours');
       await carte.waitFor();
-      assert.match(await carte.textContent(), /étape 1 sur 7.*CSBM.*\d+\s?Md€/s);
+      assert.match(await carte.textContent(), new RegExp(`étape 1 sur ${ETAPES}.*CSBM.*\\d+\\s?Md€`, 's'));
       assert.equal(parametres().get('parcours'), 'demo');
       assert.equal(parametres().get('etape'), '1');
       // la carte se range à côté du diagramme, sans le recouvrir
@@ -305,7 +306,7 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       const autre = await contexte.newPage();
       await autre.goto(page.url());
       await autre.locator('.hf-carte-parcours').waitFor();
-      assert.match(await autre.locator('.hf-carte-parcours').textContent(), /étape 2 sur 7/);
+      assert.match(await autre.locator('.hf-carte-parcours').textContent(), new RegExp(`étape 2 sur ${ETAPES}`));
       await autre.close();
       await page.goBack();
       await page.waitForFunction(() => new URLSearchParams(location.search).get('etape') === '3');
@@ -313,9 +314,9 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       assert.equal(await carte.count(), 0);
       assert.equal(parametres().get('parcours'), null);
       // dernière étape : retour à la vue par défaut, « Terminer » ferme la carte
-      await page.goto(env.adresse + '?demo=7');
+      await page.goto(env.adresse + '?demo=' + ETAPES);
       await carte.waitFor();
-      assert.match(await carte.textContent(), /étape 7 sur 7/);
+      assert.match(await carte.textContent(), new RegExp(`étape ${ETAPES} sur ${ETAPES}`));
       await carte.getByRole('button', { name: 'Terminer' }).click();
       assert.equal(await carte.count(), 0);
       assert.equal(page.url(), env.adresse, 'vue par défaut');
@@ -331,7 +332,7 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       await fenetre.waitFor({ state: 'detached' });
       const carte = page.locator('.hf-carte-parcours');
       await carte.waitFor();
-      assert.match(await carte.textContent(), /^\s*Question.*Que reste-t-il à la charge des ménages \?.*\d+\s?Md€/s);
+      assert.match(await carte.textContent(), /^\s*Question.*Que reste-t-il à la charge des ménages\s\?.*\d+\s?Md€/s);
       assert.doesNotMatch(await carte.textContent(), /étape/);
       assert.equal(parametres().get('parcours'), 'reste-a-charge');
       assert.equal(parametres().get('financeur'), 'menages');
@@ -365,7 +366,7 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       for (const q of ['?parcours=decideur&etape=3', '?parcours=professionnel', '?parcours=grand_public&etape=2', '?demo']) {
         await page.goto(env.adresse + q);
         await page.locator('.hf-carte-parcours').waitFor();
-        assert.match(await page.locator('.hf-carte-parcours').textContent(), /Démo · étape 1 sur 7/, q);
+        assert.match(await page.locator('.hf-carte-parcours').textContent(), new RegExp(`Démo · étape 1 sur ${ETAPES}`), q);
         assert.equal(parametres().get('parcours'), 'demo', q);
       }
       // précédent : revient à l'adresse précédente, sans entrée ajoutée par la complétion

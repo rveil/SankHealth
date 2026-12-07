@@ -2,7 +2,7 @@
 
 Procédure pour intégrer chaque année les nouvelles publications. Elle complète le § 6 de [`architecture.md`](architecture.md) (« Faire évoluer les données ») et applique les règles de la feuille de route (§ 4 : aucun chiffre sans source ni statut ; contrôle daté).
 
-Prérequis : Node 18 ou plus récent ; Playwright facultatif (tests dans un navigateur). Travailler sur une branche, ouvrir une demande de fusion vers `main` : la fusion vaut mise en ligne.
+Prérequis : Node 18 ou plus récent ; Playwright facultatif (tests dans un navigateur) ; ffmpeg pour la vidéo (§ 6). Travailler sur une branche, ouvrir une demande de fusion vers `main` : la fusion vaut mise en ligne.
 
 ## 1. Nouvelle édition des comptes de la santé (DREES)
 
@@ -52,5 +52,6 @@ Les tests de conservation et de totaux signalent tout flux qui ne se conserve pl
 1. Incrémenter la version dans `data/site.json` (`version`, `mise_a_jour`) : dernier chiffre pour une correction de données ou de texte, chiffre du milieu pour une fonctionnalité ou une nouvelle édition de données.
 2. Reporter la même version et la même date dans `CITATION.cff` (`version`, `date-released`) ; un test vérifie la concordance.
 3. Ajouter une entrée en tête de `JOURNAL.md` : version, date, ce qui change pour le lecteur, ce qui change dans les données (édition, années), points restant à contrôler.
-4. Si les captures d'écran de `docs/captures/` sont utiles à la revue, les refaire avec `node outils/captures.mjs`.
-5. Fusionner dans `main` : GitHub Pages publie le site.
+4. Refaire la vidéo de présentation, après les étapes 1 à 3 (elle porte la version et les montants courants) : `node outils/video-demo.mjs`. Le script joue la démo dans Chromium (Playwright), réencode avec ffmpeg (encodeur `libvpx-vp9` requis) et réécrit `assets/video/demo.webm`, `demo.vtt`, `demo.jpg` et `data/video.json`. Compter cinq minutes, sans toucher à la machine pendant l'enregistrement (les étapes sont chronométrées). Contrôler ensuite la vidéo (ouvrir « Vidéo » dans le site local : sous-titres calés sur les étapes, halo visible, rien d'obsolète), puis `node --test tests/video.test.mjs` (poids inférieur à 5 Mo, sous-titres fidèles aux textes des étapes). Les quatre fichiers sont versionnés avec le reste ; sans fichier, le bouton « Vidéo » disparaît et les tests de la vidéo sont sautés. À refaire à chaque version qui change la démo (textes, étapes, interface visible) ou les montants qu'elle cite ; une version sans effet sur la démo peut garder la vidéo précédente, dont la fenêtre indique la version.
+5. Si les captures d'écran de `docs/captures/` sont utiles à la revue, les refaire avec `node outils/captures.mjs` (la démo : `node outils/captures-demo.mjs`).
+6. Fusionner dans `main` : GitHub Pages publie le site.
