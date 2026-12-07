@@ -331,7 +331,7 @@
       "edition": "exercice 2023, édité le 14 juin 2024",
       "url": "https://www.aphp.fr/sites/default/files/comptes_financiers_2023_0.pdf",
       "date_consultation": "2026-12-07",
-      "note": "PDF de 225 pages téléchargé le 7 décembre 2026 (empreinte SHA-256 5004d4d7a35f5fb175a26784fd95abe486cc8e73500b93176e506d50e712e4aa) ; page 10 conservée dans sources/aphp/cf-2023-extrait.txt. Reprise : total des produits de l’établissement, toutes activités confondues, exercices 2023 et 2022. Les produits versés par l’assurance maladie (titre 1) n’ont pas été rapprochés de la catégorie « CHU » de l’ATIH. Conditions de réutilisation non vérifiées (aucune licence relevée dans les pages lues) : seuls des chiffres sont cités, avec mention de la source."
+      "note": "PDF de 225 pages téléchargé le 7 décembre 2026 (empreinte SHA-256 5004d4d7a35f5fb175a26784fd95abe486cc8e73500b93176e506d50e712e4aa) ; page 10 conservée dans sources/aphp/cf-2023-extrait.txt. Reprise : total des produits de l’établissement, toutes activités confondues, exercices 2023 et 2022. Les produits versés par l’assurance maladie (titre 1) n’ont pas été rapprochés de la catégorie « CHU » de l’ATIH. Document public, repris avec citation de la source ; aucune licence relevée dans les pages lues."
     },
     "drees_oc_comptes": {
       "libelle": "DREES — Organismes complémentaires santé, comptes détaillés (rapport 2025)",
@@ -405,6 +405,42 @@
       "date_consultation": "2026-12-07",
       "note": "Tableau 4 (décomposition par type de médecin généraliste en 2024, dont médecins à expertise particulière), page 5 du PDF de la fiche ; extrait conservé dans sources/drees-fiches/ (voir LISEZMOI). Édition antérieure à celle du jeu cns_financement : le total en ville de 2024 (11 283 M€) y diffère de celui de l’édition 2026 (11 391 M€). Licence Ouverte 2.0 (Etalab)."
     },
+    "drees_cns2025_f05": {
+      "libelle": "DREES — Comptes de la santé 2025, fiche 5 « Les soins des médecins spécialistes »",
+      "organisme": "DREES",
+      "titre": "Les dépenses de santé en 2024 — Édition 2025, fiche 5 : les soins des médecins spécialistes",
+      "edition": "Les dépenses de santé en 2024, édition 2025 (fiche mise en ligne en décembre 2025)",
+      "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2025-12/CNS%20-%20Fiche%2005%20-%20Les%20soins%20des%20m%C3%A9decins%20sp%C3%A9cialistes.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "Tableau 1 (soins courants des spécialistes, 2014 à 2024) et tableau 2 (décomposition par spécialité en 2024, colonne « Total en ville ») : pages 1 et 3 du PDF de la fiche ; extrait conservé dans sources/drees-fiches/ (voir LISEZMOI). Nomenclature et champ antérieurs à l’édition 2026 : total en ville de 11 830 M€, anatomo-cytopathologie, stomatologie et spécialités non classées comprises ; chirurgie orthopédique non isolée. Les pages 1 et 3 sont identiques à celles de la version de septembre 2025 de la fiche. Licence Ouverte 2.0 (Etalab)."
+    },
+    "drees_cns2024_f05": {
+      "libelle": "DREES — Comptes de la santé 2024, fiche 5 « Les soins des médecins spécialistes »",
+      "organisme": "DREES",
+      "titre": "Les dépenses de santé en 2023 — Édition 2024, fiche 5 : les soins des médecins spécialistes",
+      "edition": "Les dépenses de santé en 2023, édition 2024",
+      "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2025-02/CNS24%20-%20Fiche%2005%20-%20Les%20soins%20des%20m%C3%A9decins%20sp%C3%A9cialistes.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "Tableau 1 (soins courants des spécialistes, 2013 à 2023) et tableau 3 (décomposition par spécialités, 2021 à 2023) : pages 1 et 5 du PDF de la fiche ; extrait conservé dans sources/drees-fiches/ (voir LISEZMOI). Nomenclature et champ antérieurs à l’édition 2026 : le total du tableau 3 comprend l’imagerie médicale, l’anatomo-cytopathologie, la stomatologie et les spécialités non classées. Licence Ouverte 2.0 (Etalab)."
+    },
+    "drees_cns2026_f09": {
+      "libelle": "DREES — Comptes de la santé 2026, fiche 9 « Les soins hospitaliers privés »",
+      "organisme": "DREES",
+      "titre": "Les dépenses de santé en 2025 — Édition 2026, fiche 9 : les soins hospitaliers privés",
+      "edition": "Les dépenses de santé en 2025, édition 2026 (septembre 2026)",
+      "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2026-09/CNS2026%20-%20Fiche%2009%20-%20Les%20soins%20hospitaliers%20priv%C3%A9s.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "Tableau 2 (rémunérations des praticiens en clinique par catégorie, 2024 et 2025) : page 3 du PDF de la fiche ; extrait conservé dans sources/drees-fiches/ (voir LISEZMOI). Sert seulement au rapprochement des honoraires de l’Assurance Maladie avec les comptes de la santé. Licence Ouverte 2.0 (Etalab)."
+    },
+    "ameli_honoraires": {
+      "libelle": "Assurance Maladie — Honoraires des professionnels de santé libéraux (data.ameli.fr)",
+      "organisme": "Caisse nationale de l’Assurance Maladie",
+      "titre": "Professionnels de santé libéraux : montants des honoraires par territoire (département, région)",
+      "edition": "jeu « honoraires », mis à jour le 28 octobre 2026 (données 2025 ajoutées le 12 octobre 2026)",
+      "url": "https://data.ameli.fr/api/explore/v2.1/catalog/datasets/honoraires/exports/csv?use_labels=false",
+      "date_consultation": "2026-12-07",
+      "note": "Lignes France entière (région 99, département 999) des médecins, 2021 à 2025 : honoraires sans dépassement et dépassements, en euros ; extrait conservé dans sources/assurance-maladie-honoraires/ (voir LISEZMOI, avec l’adresse de l’export et l’empreinte du fichier complet). Statistiques agrégées publiques issues du SNDS, publiées par l’Assurance Maladie ; aucun accès à la base. Sert aux parts des généralistes MEP et hors MEP de 2021 à 2023 et au rapprochement avec les comptes de la santé. Licence : Open Database License (ODbL) 1.0, d’après la fiche du jeu."
+    },
     "drees_es2023_f07": {
       "libelle": "DREES — Les établissements de santé en 2021, fiche 7 « La situation économique et financière des hôpitaux publics »",
       "organisme": "DREES",
@@ -440,6 +476,123 @@
       "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2026-07/ES%202026%20-%20Fiche%2025%20-%20La%20situation%20%C3%A9conomique%20et%20financi%C3%A8re%20des%20h%C3%B4pitaux%20publics.pdf",
       "date_consultation": "2026-12-07",
       "note": "Tableau 1 « Excédent ou déficit des hôpitaux publics », colonne « Poids dans les recettes (%) » : poids de l’AP-HP et des autres centres hospitaliers régionaux dans les recettes de l’ensemble des hôpitaux publics (hors service de santé des armées). Extrait de la page conservé dans sources/drees-fiches/ (voir LISEZMOI). Licence Ouverte 2.0 (Etalab)."
+    },
+    "drees_es2026_a02": {
+      "libelle": "DREES — Les établissements de santé en 2024, annexe 2 « Cadre juridique et institutionnel des établissements de santé »",
+      "organisme": "DREES",
+      "titre": "Les établissements de santé en 2024 — Édition 2026, annexe 2 : cadre juridique et institutionnel des établissements de santé",
+      "edition": "Édition 2026 (juillet 2026)",
+      "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2026-07/ES%202026%20-%20Annexe%202%20-%20Cadre%20juridique%20et%20institutionnel%20des%20%C3%A9tablissements%20de%20sant%C3%A9.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "Page 1 du PDF : définition des centres hospitaliers régionaux (CHR, liste établie par décret, article L. 6141-2 du CSP) et des CHU (CHR ayant passé une convention avec une université) ; « Aujourd’hui, 31 des 32 CHR sont des CHU ». Sert à vérifier le contenu de la catégorie « Autres CHR » de la fiche 25 (AP-HP : 1 établissement ; autres CHR : 31). Extrait de la page conservé dans sources/drees-fiches/ (voir LISEZMOI). Licence Ouverte 2.0 (Etalab)."
+    },
+    "drees_es2026_f26": {
+      "libelle": "DREES — Les établissements de santé 2026, fiche 26 « La situation économique et financière des cliniques privées à but lucratif »",
+      "organisme": "DREES",
+      "titre": "Les établissements de santé en 2024 — Édition 2026, fiche 26 : la situation économique et financière des cliniques privées à but lucratif",
+      "edition": "Les établissements de santé en 2024, édition 2026 (juillet 2026)",
+      "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2026-07/ES%202026%20-%20Fiche%2026%20-%20La%20situation%20%C3%A9conomique%20et%20financi%C3%A8re%20des%20cliniques%20priv%C3%A9es%20%C3%A0%20but%20lucratif.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "Tableau 1 (compte de résultat des cliniques privées, 2019 à 2024 : recettes et part du chiffre d’affaires dans les recettes ; 2024 provisoire) : page 2 du PDF de la fiche ; extrait conservé dans sources/drees-fiches/ (voir LISEZMOI). Licence Ouverte 2.0 (Etalab)."
+    },
+    "ramsay_urd_2021": {
+      "libelle": "Ramsay Santé — Document d’enregistrement universel 2021",
+      "organisme": "Ramsay Santé",
+      "titre": "Document d’enregistrement universel 2021, incluant le rapport financier annuel au 30 juin 2021",
+      "edition": "exercice du 1er juillet 2020 au 30 juin 2021, déposé auprès de l’AMF le 29 octobre 2021",
+      "url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/324/8888/01/FC324424062_20211029.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "Note 4.2 « Informations relatives aux zones géographiques », ligne « France » : page 73 du PDF ; extrait conservé dans sources/groupes-cliniques/ (voir LISEZMOI). Flux de l’information réglementée de l’AMF diffusé par la DILA. Document public, repris avec citation de la source ; aucune licence ni condition de réutilisation n’y est mentionnée."
+    },
+    "ramsay_urd_2023": {
+      "libelle": "Ramsay Santé — Document d’enregistrement universel 2023",
+      "organisme": "Ramsay Santé",
+      "titre": "Document d’enregistrement universel 2023, incluant le rapport financier annuel",
+      "edition": "exercice du 1er juillet 2022 au 30 juin 2023",
+      "url": "https://www.ramsaysante.fr/sites/default/files/pdf/GDS2023_URD_FR.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "Note 4.2 « Informations relatives aux zones géographiques », ligne « France », exercices 2022-2023 et 2021-2022 : page 72 du PDF ; extrait conservé dans sources/groupes-cliniques/ (voir LISEZMOI). Document public, repris avec citation de la source ; aucune licence ni condition de réutilisation n’y est mentionnée."
+    },
+    "ramsay_urd_2024": {
+      "libelle": "Ramsay Santé — Document d’enregistrement universel 2024",
+      "organisme": "Ramsay Santé",
+      "titre": "Document d’enregistrement universel 2024, incluant le rapport financier annuel",
+      "edition": "exercice du 1er juillet 2023 au 30 juin 2024",
+      "url": "https://www.ramsaysante.fr/sites/default/files/pdf/DEU-2024-30-10-24.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "Note 4.2 « Informations relatives aux zones géographiques », ligne « France » : page 72 du PDF ; extrait conservé dans sources/groupes-cliniques/ (voir LISEZMOI). Document public, repris avec citation de la source ; aucune licence ni condition de réutilisation n’y est mentionnée."
+    },
+    "ramsay_urd_2025": {
+      "libelle": "Ramsay Santé — Document d’enregistrement universel 2025 (ESEF)",
+      "organisme": "Ramsay Santé",
+      "titre": "Document d’enregistrement universel 2025, version au format ESEF (XHTML)",
+      "edition": "exercice du 1er juillet 2024 au 30 juin 2025, déposé auprès de l’AMF le 29 octobre 2025",
+      "url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/324/8888/01/FC324601659_20251029.zip",
+      "date_consultation": "2026-12-07",
+      "note": "Archive du dépôt ESEF (pas de version PDF consultée) : note 5.1 « Chiffre d’affaires », tableau par zone géographique, ligne « France » ; extrait textuel conservé dans sources/groupes-cliniques/ (voir LISEZMOI). Flux de l’information réglementée de l’AMF diffusé par la DILA. Document public, repris avec citation de la source ; aucune licence ni condition de réutilisation n’y est mentionnée."
+    },
+    "elsan_dpef_2021": {
+      "libelle": "Elsan — Déclaration de performance extra-financière 2021",
+      "organisme": "Elsan",
+      "titre": "Déclaration de performance extra-financière 2021",
+      "edition": "exercice 2021",
+      "url": "https://www.elsan.care/sites/default/files/DPEF%202021%20ELSAN%20INTERACTIVE_0.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "Page 5 du PDF (chiffre d’affaires arrondi à 0,1 Md€) ; extrait conservé dans sources/groupes-cliniques/ (voir LISEZMOI). Document public, repris avec citation de la source ; aucune licence ni condition de réutilisation n’y est mentionnée."
+    },
+    "elsan_dpef_2022": {
+      "libelle": "Elsan — Déclaration de performance extra-financière 2022",
+      "organisme": "Elsan",
+      "titre": "Déclaration de performance extra-financière 2022",
+      "edition": "exercice 2022",
+      "url": "https://res.cloudinary.com/dpkkwt8w0/image/upload/DPEF%20ELSAN%202022_INTERACTIF.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "Page 6 du PDF (chiffre d’affaires arrondi à 0,1 Md€) ; extrait conservé dans sources/groupes-cliniques/ (voir LISEZMOI). Lien publié sur la page RSE du site elsan.care. Document public, repris avec citation de la source ; aucune licence ni condition de réutilisation n’y est mentionnée."
+    },
+    "elsan_dpef_2023": {
+      "libelle": "Elsan — Déclaration de performance extra-financière 2023",
+      "organisme": "Elsan",
+      "titre": "Déclaration de performance extra-financière 2023",
+      "edition": "exercice 2023",
+      "url": "https://res.cloudinary.com/dpkkwt8w0/image/upload/DPEF%202023.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "Page 7 du PDF (chiffre d’affaires arrondi à 0,1 Md€) ; extrait conservé dans sources/groupes-cliniques/ (voir LISEZMOI). Lien publié sur la page RSE du site elsan.care. Document public, repris avec citation de la source ; aucune licence ni condition de réutilisation n’y est mentionnée."
+    },
+    "elsan_rd_2024": {
+      "libelle": "Elsan — Rapport de durabilité 2024",
+      "organisme": "Elsan",
+      "titre": "Rapport de durabilité 2024",
+      "edition": "exercice du 1er janvier au 31 décembre 2024",
+      "url": "https://res.cloudinary.com/dpkkwt8w0/image/upload/Rapport%20de%20durabilit%C3%A9%20ELSAN%2024.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "Page 6 du PDF (chiffre d’affaires arrondi à 0,1 Md€) ; extrait conservé dans sources/groupes-cliniques/ (voir LISEZMOI). Lien publié sur la page RSE du site elsan.care. Document public, repris avec citation de la source ; aucune licence ni condition de réutilisation n’y est mentionnée."
+    },
+    "elsan_rd_2025": {
+      "libelle": "Elsan — Rapport de durabilité 2025",
+      "organisme": "Elsan",
+      "titre": "Rapport de durabilité 2025",
+      "edition": "exercice du 1er janvier au 31 décembre 2025",
+      "url": "https://res.cloudinary.com/dpkkwt8w0/raw/upload/v1780559697/2026-06/RD%202025%20bd.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "Page « Chiffres clés & palmarès », page 6 du PDF (chiffre d’affaires arrondi à 0,1 Md€, lu aussi sur le rendu de la page) ; extrait conservé dans sources/groupes-cliniques/ (voir LISEZMOI). Lien publié sur la page RSE du site elsan.care. Document public, repris avec citation de la source ; aucune licence ni condition de réutilisation n’y est mentionnée."
+    },
+    "vivalto_dpef_2023": {
+      "libelle": "Vivalto Santé — Déclaration de performance extra-financière 2023",
+      "organisme": "Vivalto Santé",
+      "titre": "Déclaration de performance extra-financière 2023",
+      "edition": "exercice 2023",
+      "url": "https://www.vivalto-sante.fr/sites/default/files/2025-12/Declaration-de-Performance-Extra-Financiere-2023-Vivalto-Sante.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "Présentation du groupe par pays, page 6 du PDF : chiffre d’affaires des sites français, arrondi à 0,1 Md€ ; extrait conservé dans sources/groupes-cliniques/ (voir LISEZMOI). Document public, repris avec citation de la source ; aucune licence ni condition de réutilisation n’y est mentionnée."
+    },
+    "vivalto_dpef_2024": {
+      "libelle": "Vivalto Santé — Déclaration de performance extra-financière 2024",
+      "organisme": "Vivalto Santé",
+      "titre": "Déclaration de performance extra-financière 2024",
+      "edition": "exercice 2024",
+      "url": "https://www.vivalto-sante.fr/sites/default/files/2025-12/Declaration-de-Performance-Extra-Financiere-2024-Vivalto-Sante.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "Présentation du groupe par pays, page 6 du PDF : chiffre d’affaires des sites français, arrondi à 0,1 Md€ ; extrait conservé dans sources/groupes-cliniques/ (voir LISEZMOI). Document public, repris avec citation de la source ; aucune licence ni condition de réutilisation n’y est mentionnée."
     }
   }
 }

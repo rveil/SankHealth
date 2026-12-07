@@ -18,6 +18,8 @@
 //     estimé (règle de src/organismes.js), sauf « meme_champ » (le montant du
 //     membre est alors observé dans le champ de l'offreur ; la répartition par
 //     financeur de ses flux reste supposée celle de l'offreur : flux estimés).
+//     Une part marquée « meme_champ: false » (autre source pour certaines
+//     années, par exemple les généralistes MEP avant 2024) échappe à « meme_champ ».
 // Le reste (offreur moins la somme de ses membres) va à un nœud « Autres ». Au
 // plus MAX_NOEUDS nœuds, « Autres » compris : au-delà, les plus petits membres
 // rejoignent « Autres ». Les flux sortants d'un membre suivent le profil
@@ -111,13 +113,16 @@ export function creerNiveaux(donnees, M) {
         const p = partOrganisme(m.organisme, annee);
         if (!p || (g.denominateur && denom == null)) { absents.push(m.id); continue; }
         const k = denom ? p.valeur / denom : p.valeur;
-        const champ = g.meme_champ ? [] : [HYPOTHESE];
+        // une part peut venir d'une autre source que le reste du groupe (meme_champ: false sur la part)
+        const memeChamp = Boolean(g.meme_champ) && p.meme_champ !== false;
+        const champCourt = p.champ_court || p.organisme.champ_court;
+        const champ = memeChamp ? [] : [HYPOTHESE];
         const prov = combiner({ statut: p.statut, controle: p.date_controle || null }, provDenom, ...(p.reportee ? [HYPOTHESE] : []), ...champ);
         liste.push({
           id: m.id, libelle: m.libelle, court: m.court || m.libelle, regle: 'parts', k, valeur: k * valeurParent, prov,
-          organisme: m.organisme, memeChamp: Boolean(g.meme_champ), champ: p.organisme.champ_court || p.organisme.champ,
+          organisme: m.organisme, memeChamp, champ: champCourt || p.organisme.champ,
           part: { valeur: p.valeur, annee: p.anneePart, reportee: p.reportee, source: p.source, reference: p.reference, methode: p.methode, denominateur: denom },
-          methode: `Part de « ${m.libelle} » dans ${denom ? 'les organismes qui couvrent l’offreur' : 'l’offreur'}, dans le champ de sa source (${p.organisme.champ_court || 'champ d’origine'}, ${p.anneePart}${p.reportee ? ', année la plus récente disponible' : ''}) : ${(100 * k).toFixed(1).replace('.', ',')} %, appliquée au montant de l’offreur dans la CSBM.${g.meme_champ ? ' Le montant du membre est observé dans le même champ que celui de l’offreur ; sa répartition par financeur est supposée identique à celle de l’offreur (hypothèse).' : ' Hypothèse : la structure observée dans le champ de la source vaut pour celui de la CSBM.'}`,
+          methode: `Part de « ${m.libelle} » dans ${denom ? 'les organismes qui couvrent l’offreur' : 'l’offreur'}, dans le champ de sa source (${champCourt || 'champ d’origine'}, ${p.anneePart}${p.reportee ? ', année la plus récente disponible' : ''}) : ${(100 * k).toFixed(1).replace('.', ',')} %, appliquée au montant de l’offreur dans la CSBM.${memeChamp ? ' Le montant du membre est observé dans le même champ que celui de l’offreur ; sa répartition par financeur est supposée identique à celle de l’offreur (hypothèse).' : ' Hypothèse : la structure observée dans le champ de la source vaut pour celui de la CSBM.'}`,
           sources: [...new Set([p.source, ...(g.denominateur || []).map(id => orgs[id] && partAnnee(orgs[id], annee) && partAnnee(orgs[id], annee).source)].filter(Boolean))],
         });
       }

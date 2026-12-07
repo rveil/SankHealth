@@ -10,4 +10,4 @@
 - empreinte SHA-256 du PDF téléchargé : `5004d4d7a35f5fb175a26784fd95abe486cc8e73500b93176e506d50e712e4aa` ;
 - page extraite : 10 ;
 - empreinte SHA-256 de l'extrait : `b97c4cc3ab2f57e1479b5bf155f3b8bf494759c7e13e9809ca0874c69688a65c` (contrôlée par `tests/organismes.test.mjs`) ;
-- conditions de réutilisation : aucune licence n'a été relevée dans les pages lues du document, et les conditions de réutilisation n'ont pas été vérifiées sur le site de l'AP-HP. Seuls des chiffres sont cités, avec mention de la source ; le document n'est pas reproduit (l'extrait est une page de contrôle de transcription) : à faire valider.
+- conditions de réutilisation : aucune licence n'a été relevée dans les pages lues du document. C'est un document public, repris avec la citation de sa source (règle retenue par l'auteur le 7 décembre 2026 pour les documents publics sans licence) ; seuls des chiffres sont cités et le document n'est pas reproduit (l'extrait est une page de contrôle de transcription).

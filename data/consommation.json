@@ -617,10 +617,24 @@
     },
     {
       "offreur": "cliniques",
-      "libelle": "par groupe",
+      "libelle": "principaux groupes (chiffre d’affaires publié)",
       "regle": "parts",
-      "membres": [],
-      "attendus": ["principaux groupes de cliniques", "autres cliniques"],
+      "membres": [
+        {
+          "id": "ramsay_sante",
+          "libelle": "Ramsay Santé (zone géographique France)",
+          "court": "Ramsay Santé",
+          "organisme": "ramsay_sante"
+        },
+        {"id": "elsan", "libelle": "Elsan", "court": "Elsan", "organisme": "elsan"},
+        {
+          "id": "vivalto_sante",
+          "libelle": "Vivalto Santé (France)",
+          "court": "Vivalto Santé",
+          "organisme": "vivalto_sante"
+        }
+      ],
+      "attendus": ["Almaviva Santé", "autres groupes et cliniques indépendantes"],
       "lacune": "cliniques_groupes"
     },
     {

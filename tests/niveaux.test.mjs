@@ -75,7 +75,7 @@ test('niveau 1 : catégories homogènes, AP-HP et autres établissements publics
 });
 
 test('niveau 2 : sommes conservées, toutes années, CSBM et DCSi, financeurs détaillés ou non', () => {
-  assert.deepEqual(PARENTS.sort(), ['autres_ps', 'ch', 'chu_chr', 'espic', 'mg', 'ms', 'transports']);
+  assert.deepEqual(PARENTS.sort(), ['autres_ps', 'ch', 'chu_chr', 'cliniques', 'espic', 'mg', 'ms', 'transports']);
   for (const annee of ANNEES) for (const parent of PARENTS) for (const perimetre of ['csbm', 'dcsi']) for (const detailFin of [false, true]) {
     if (perimetre === 'dcsi' && detailFin) continue;
     verifierDetail(modele, annee, parent, { perimetre, detailFin });
@@ -101,30 +101,53 @@ test('niveau 2 : membres par parts (ATIH, DREES) et par sous-postes (DREES), sta
   // 2025 : poids de 2024 reporté, signalé
   const chr25 = N.membresAnnee('chu_chr', 2025);
   assert.ok(chr25.membres.every(m => m.part.reportee && m.part.annee === 2024), 'poids 2024 reporté en 2025');
-  // médecins spécialistes : montant observé dans le champ de l'offreur (calculé), détail par spécialité en 2025 seulement
+  // médecins spécialistes : montant observé dans le champ de l'offreur (calculé), détail par spécialité de 2021 à 2025
   const ms25 = N.membresAnnee('ms', 2025);
   assert.equal(ms25.membres.length, 11);
   assert.ok(ms25.autres && ms25.autres.k > 0 && ms25.autres.k < 0.2, 'autres spécialités : reste de l’offreur');
   for (const m of ms25.membres) assert.equal(m.prov.statut, 'calcule', m.id);
   const oph = ms25.membres.find(m => m.id === 'spec_ophtalmologie');
   assert.ok(Math.abs(oph.valeur - 2.307) < 2e-5, 'ophtalmologie 2025 : 2 307 M€ (fiche 12, tableau 2)');
-  assert.deepEqual(N.membresAnnee('ms', 2023).membres.map(m => m.id), ['imagerie'], 'avant 2025 : imagerie seule, le reste dans « Autres »');
-  assert.equal(N.membresAnnee('ms', 2023).absents.length, 10);
-  // médecins généralistes : MEP en 2024 et 2025 seulement
+  // 2021 à 2024 : éditions antérieures de la fiche, structure ramenée au total de l'édition 2026 (calculé)
+  for (const a of [2021, 2022, 2023, 2024]) {
+    const d = N.membresAnnee('ms', a);
+    assert.equal(d.membres.length, 11, `${a} : dix spécialités et imagerie`);
+    assert.equal(d.absents.length, 0);
+    assert.ok(d.autres && d.autres.k > 0.1 && d.autres.k < 0.2, `${a} : autres spécialités`);
+  }
+  // chirurgie orthopédique non isolée dans l'édition 2025 : part de 2023 reportée en 2024, signalée (estimé)
+  const ortho24 = N.membresAnnee('ms', 2024).membres.find(m => m.id === 'spec_orthopedie');
+  assert.ok(ortho24.part.reportee && ortho24.part.annee === 2023);
+  assert.equal(ortho24.prov.statut, 'estime');
+  for (const m of N.membresAnnee('ms', 2024).membres.filter(x => x.id !== 'spec_orthopedie')) assert.equal(m.prov.statut, 'calcule', m.id);
+  // médecins généralistes : MEP en 2024 et 2025 (comptes de la santé), 2021 à 2023 (honoraires de l'Assurance Maladie, autre champ)
   const mg25 = N.membresAnnee('mg', 2025);
   assert.deepEqual(mg25.membres.map(m => m.id), ['mg_hors_mep', 'mg_mep']);
   assert.ok(Math.abs(somme(mg25.membres.map(m => m.k)) - 1) < 1e-9);
   assert.ok(Math.abs(mg25.membres[1].valeur - 0.659) < 2e-5, 'MEP 2025 : 659 M€ (fiche 11, tableau 4)');
+  for (const m of mg25.membres) assert.equal(m.prov.statut, 'calcule', m.id);
   const mg23 = N.membresAnnee('mg', 2023);
-  assert.equal(mg23.membres.length, 0);
-  assert.equal(mg23.autres.k, 1, 'avant 2024 : tout l’offreur reste dans « Autres »');
+  assert.deepEqual(mg23.membres.map(m => m.id), ['mg_hors_mep', 'mg_mep']);
+  assert.equal(mg23.autres, null, 'les deux types couvrent l’offreur');
+  for (const m of mg23.membres) {
+    assert.equal(m.prov.statut, 'estime', `${m.id} : part d’un autre champ que la CSBM`);
+    assert.equal(m.memeChamp, false);
+    assert.match(m.champ, /Assurance Maladie/);
+    assert.match(m.methode, /Hypothèse : la structure observée/);
+  }
   // pas de niveau 2 en ONDAM, ni pour un offreur sans membres
   assert.equal(N.detailDe('ch', 'ondam'), null);
   assert.equal(N.detailDe('mk'), null);
   assert.equal(N.membresAnnee('mk', 2023), null);
-  // groupe prévu sans données : mécanisme en place, aucun membre inventé
-  assert.ok(N.groupe('cliniques'));
-  assert.equal(N.aMembres('cliniques'), false);
+  // cliniques privées : trois groupes (chiffre d'affaires publié), autre champ que la CSBM : estimé ; le reste dans « Autres »
+  const cli24 = N.membresAnnee('cliniques', 2024);
+  assert.deepEqual(cli24.membres.map(m => m.id), ['ramsay_sante', 'elsan', 'vivalto_sante']);
+  for (const m of cli24.membres) assert.equal(m.prov.statut, 'estime', m.id);
+  assert.ok(cli24.autres && cli24.autres.k > 0.5, 'autres cliniques : plus de la moitié');
+  // Vivalto Santé : pas de montant publié avant 2023
+  assert.deepEqual(N.membresAnnee('cliniques', 2022).absents, ['vivalto_sante']);
+  // 2025 : parts de 2024 reportées (chiffre d'affaires des cliniques non encore publié)
+  assert.ok(N.membresAnnee('cliniques', 2025).membres.every(m => m.part.reportee && m.part.annee === 2024));
 });
 
 // Jeu fictif : un membre « AP-HP » rattaché aux CHU et CHR, avec une part de

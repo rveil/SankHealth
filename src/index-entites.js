@@ -30,6 +30,7 @@ export const SOUS_TYPES_ORGANISMES = [
   { id: 'famille_complementaires', libelle: 'Organismes complémentaires, par famille' },
   { id: 'categorie_etablissements', libelle: 'Établissements de santé, par catégorie' },
   { id: 'etablissement', libelle: 'Établissements de santé' },
+  { id: 'groupe_etablissements', libelle: 'Groupes de cliniques privées' },
   { id: 'specialite', libelle: 'Médecins, par spécialité ou mode d’exercice' },
 ];
 

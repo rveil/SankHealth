@@ -135,11 +135,22 @@ test('regroupement hospitalier public : le montant du nœud est officiel (poste 
   assert.equal(decomposerNoeud(donnees, 'ch', 2025).groupes[0].montantNoeud.statut, 'estime');
 });
 
-test('cliniques privées : montant du poste p12000, pas de part', () => {
-  const g = decomposerNoeud(donnees, 'cliniques', 2025).groupes[0];
-  assert.equal(g.lignes.length, 1);
-  assert.equal(g.lignes[0].montantRapporte, null);
-  assert.equal(g.lignes[0].statut, 'officiel');
+test('cliniques privées : montant du poste p12000 sans part, groupes rapportés par leur part (estimé)', () => {
+  const g = decomposerNoeud(donnees, 'cliniques', 2024).groupes[0];
+  const csbm = g.lignes.find(l => l.id === 'cliniques');
+  assert.equal(csbm.montantRapporte, null);
+  assert.equal(csbm.statut, 'officiel');
+  const groupes = g.lignes.filter(l => l.type === 'groupe_etablissements');
+  assert.deepEqual(groupes.map(l => l.id).sort(), ['elsan', 'ramsay_sante', 'vivalto_sante']);
+  for (const l of groupes) {
+    assert.equal(l.montantRapporte.statut, 'estime', l.id);
+    assert.ok(Math.abs(l.montantRapporte.valeur - l.part.valeur * g.montantNoeud.valeur) < 1e-6, l.id);
+  }
+  // écart de champ : chiffre d'affaires des cliniques (DREES) contre le poste p12000
+  assert.equal(g.ecartsChamp.length, 1);
+  assert.ok(g.ecartsChamp[0].ecart < 0);
+  // la somme rapportée ne couvre pas le nœud : le reste n'est pas réparti
+  assert.ok(g.sommeRapportee < g.montantNoeud.valeur);
 });
 
 test('fiche d’un organisme : une ligne par année et par nœud', () => {

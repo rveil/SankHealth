@@ -1,0 +1,48 @@
+===== Document ESEF (XHTML), note 5.1 =====
+5.1Chiffre d’affaires
+[…]
+Le groupe Ramsay Santé présente les informations relatives aux cinq zones géographiques (France, Italie, Suède, Norvège, Danemark) où il opère.
+Chiffre d’Affaires (en millions d’euros)
+ | du 1er juillet 2024 au 30 juin 2025
+ | %
+ | du 1er juillet 2023 au 30 juin 2024
+ | %
+ | 
+France
+ | 3 607,6
+ | 68,9 %
+ | 3 407,7
+ | 68,1 %
+ | 
+Suède
+ | 1 364,1
+ | 26,0 %
+ | 1 310,2
+ | 26,2 %
+ | 
+Norvège
+ | 126,1
+ | 2,4 %
+ | 127,1
+ | 2,5 %
+ | 
+Danemark
+ | 117,7
+ | 2,2 %
+ | 135,3
+ | 2,7 %
+ | 
+Italie
+ | 26,5
+ | 0,5 %
+ | 26,2
+ | 0,5 %
+ | 
+TOTAL
+ | 5 242,0
+ | 100 %
+ | 5 006,5
+ | 100 %
+ | 
+Le chiffre d’affaires par zone géographique prend en compte toutes les activités de l’exercice, y compris celles cédées.
+Sur l’exercice clos au 30 juin 2025, les produits d’activités de soins facturés représentent 92,0 % du chiffre d’affaires du Groupe, les recettes hôtelières, prises en charge par les assurances privées complémentaires et les patients, représentent 3,7 % du chiffre d’affaires du Groupe. Le solde du chiffre d’affaires du Groupe (4,3 % au 30 juin 2025) provient essentiellement des redevances versées par les praticiens en rétribution des services généraux, administratifs et locations fournis par les établissements du Groupe, tels que la facturation des actes, le recouvrement de leurs honoraires auprès de la Sécurité Sociale, des compagnies d’assurances et des patients.

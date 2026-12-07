@@ -1,0 +1,141 @@
+===== Page 1 du PDF =====
+  05 Les soins des médecins spécialistes
+                    Fiche 05 •
+
+
+
+
+En 2024, la dépense de soins courants des médecins spécialistes en cabinet libéral,
+hors médecins généralistes, s’élève à 11,4 milliards d’euros (11,8 milliards avec les
+centres de santé). Elle augmente de nouveau de façon soutenue (+5,0 %) en 2024,
+avec le volume de soins consommés (+3,5 %), et dans un contexte de stabilisation
+de la hausse des prix. Elle est portée par toutes les familles de spécialités médicales.
+La part des dépassements dans les honoraires des médecins spécialistes est
+relativement stable. Les dépenses de médecins spécialistes demeurent
+majoritairement financées par l’Assurance maladie ; la part restant à la charge des
+ménages continue d’augmenter et s’établit à 12,6 % en 2024.
+
+La consommation de soins courants                                 L’augmentation de la consommation de soins de
+de médecins spécialistes demeure                                  médecins spécialistes en 2024 est portée davan-
+soutenue en 2024                                                  tage par le volume de soins consommés (+3,5 % en
+                                                                  2024, après +3,9 % en 2023), que par les prix
+La consommation de soins courants de médecins                     (+1,5 % après +1,6 %) qui augmentent moins que
+spécialistes, hors médecins généralistes, en ville                l’inflation totale (+2,0 % en 2024) [graphiques 1
+s’élève à 11,8 milliards d’euros en 2024, soit 4,6 %              et 2]. En parallèle, le nombre de rencontres entre
+de la consommation de soins et de biens médicaux                  des patients et des médecins spécialistes diminue
+(tableau 1).                                                      de 3,5 % en 2024, après avoir augmenté en 2023 de
+                                                                  0,4 %.
+Les dépenses de médecins spécialistes augmentent
+de 5,0 %, un rythme supérieur à la croissance du                  Les centres de santé représentent une part très
+PIB en valeur (+3,3 % en 2024). C’est donc la qua-                faible de la consommation de soins courants de mé-
+trième année de croissance soutenue de ces dé-                    decins spécialistes (4 % en 2024), mais cette part
+penses ; entre 2020 et 2024, elles ont augmenté de                augmente depuis 2014.
+23 %, soit 5,3 % par an en moyenne. Entre 2010 et
+2019, elles augmentaient en moyenne de 2,4 % par
+an.
+
+
+Tableau 1 Consommation de soins courants de médecins spécialistes en ville (hors
+médecins généralistes)
+                                                               2014       2020       2021       2022       2023       2024
+ Soins en cabinet libéral (en millions d’euros)                8 058      9 233      9 809     10 245     10 816      11 359
+ Honoraires1                                                   7 324      7 912      9 085      9 436     10 010      10 602
+ Contrats et assimilés2                                         20         638        212        240        274        273
+ Prise en charge des cotisations                                714        684        511        569        533        484
+ Évolution (en %)                                               2,7        -0,1       6,2        4,4        5,6        5,0
+     dont volume (en %)                                         2,5        -5,8       10,7       2,6        3,9        3,5
+     dont prix (en %)                                           0,2        6,0        -4,0       1,8        1,6        1,5
+ Soins en centre de santé (en millions d’euros)                 168        253        310        377        428        470
+ Soins en ville (en millions d’euros)                          8 226      9 486     10 118     10 622     11 244     11 830
+1. Les honoraires sont versés au titre des consultations, des visites, des actes techniques et des téléconsultations.
+2. Ce poste comprend les rémunérations liées aux contrats, les dépenses forfaitaires, les aides liées à la télétransmission, le
+forfait patientèle médecin traitant (FPMT) et le dispositif d’indemnisation de la perte d’activité (Dipa).
+Lecture > En 2024, la consommation de soins de médecins spécialistes en ville, hors médecins généralistes, s’élève à
+11 359 millions d’euros, dont 484 millions d’euros de prise en charge des cotisations sociales par l’Assurance maladie. Elle
+augmente en 2024 de 5,0 % en valeur. Cette évolution se décompose en une hausse de 3,5 % du volume de soins et d’une
+hausse de 1,5 % du prix.
+Sources > DREES, comptes de la santé ; Insee pour les indices des prix.
+
+
+
+
+48                      Les dépenses de santé en 2024 > Édition 2025 > DREES
+
+===== Page 3 du PDF =====
+05     Les soins des médecins spécialistes
+
+
+
+     Tableau 2 Décomposition par spécialité des montants des soins courants
+     des médecins spécialistes en ville (hors médecins généralistes) en 2024
+
+                                                              Niveaux (en millions d’euros)                 Évolution       Structure
+                                                          Cabinets      Centres de        Total en            2024            2024
+                                                          libéraux        santé             ville            (en %)          (en %)
+      Spécialités de « médecine »                           5 064            143           5 207               5,0               44,0
+      Médecine vasculaire et
+                                                            1 501            34            1 535               5,6               13,1
+      pathologies cardio-vasculaires
+      Psychiatrie, neuropsychiatrie et
+                                                             860             18             879                3,7                7,5
+      sychiatrie de l’enfant et de l’adolescent
+      Dermato-vénérologie                                    476             20             497                5,2                4,2
+      Pédiatrie                                              469             16             485                4,3                4,1
+      Anesthésie, réanimation chirurgicale
+                                                             328              0             328                2,8                2,8
+      et réanimation médicale
+      Pneumologie                                            300             13             313                5,7                2,7
+      Rhumatologie                                           279             10             289                0,8                2,5
+      Gastro-entérologie et hépatologie                      244              6             250                5,1                2,1
+      Neurologie                                             242              7             248                3,7                2,1
+      Médecine physique et de réadaptation                    69              2              71                3,5                0,6
+      Autres spécialités de « médecine »1                    295             16             311                8,6                2,7
+      Spécialités de « chirurgie »                          1 261            18            1 279               5,4               10,8
+      Stomatologie, chirurgie orale et
+                                                             189              8             197               -0,4                1,7
+      chirurgie maxillo-faciale
+      Neurochirurgie                                          48              0              48               10,6                0,4
+      Autres spécialités de « chirurgie »2                  1 024             9            1 033               6,3                8,8
+      Spécialités de « plateaux techniques »                1 476             0            1 476               7,6               12,5
+      Oncologie radiothérapeute et radiothérapie            1 222             0            1 222              10,1               10,4
+      Anatomocytopathologie                                  253              0             253               -2,8                2,2
+      Spécialités « médico-chirurgicales »                  3 433            309           3 743               4,3               31,6
+      Ophtalmologie                                         1 975            253           2 228               4,5               19,0
+      Gynécologie obstétrique et
+                                                             969             27             997                1,9                8,5
+      gynécologie médicale
+      Oto-rhino-laryngologie                                 490             29             519                2,5                4,4
+      Spécialités non classées ailleurs3                     125              0             125               11,2                1,1
+      Total médecins spécialistes
+                                                            11 359           470           11 830              5,2               100,0
+      (hors médecins généralistes)
+     1. Les autres spécialités de « médecine » regroupent la néphrologie, la médecine génétique, l'oncologie médicale,
+     l’hématologie, l’endocrinologie et la médecine du métabolisme, la médecine des maladies infectieuses et tropicales, la
+     médecine d’urgence, l’allergologie et la gériatrie.
+     2. Les autres spécialités de « chirurgie » rassemblent la chirurgie générale, la chirurgie orthopédique et traumatologique, la
+     chirurgie urologique, la chirurgie infantile, la chirurgie viscérale et digestive, la chirurgie vasculaire, la chirurgie thoracique et
+     cardio-vasculaire et la chirurgie plastique reconstructrice et esthétique.
+     3. Les spécialités « non classées ailleurs » contiennent la médecine légale et les expertises médicales, la santé publique et
+     la médecine sociale ainsi que les soins des médecins dont la spécialité n’est pas identifiée dans les données.
+     Source > DREES, comptes de la santé.
+
+
+
+      Graphique 3 Structure de la dépense de soins courants de médecins spécialistes
+     en ville (hors médecins généralistes) en 2024
+
+                                    Actes techniques                                 Consultations et visites
+                                    Prise en charge des cotisations                  Contrats et forfaits
+                                    Imagerie                                         Téléconsultations
+
+       Cabinets libéraux                               51                                              40                   4      1
+       Centres de santé                                51                                         30                 8       5
+             Total en ville                            51                                              40                   4      1
+
+                               0                  20                  40                  60                   80                  100
+                                                                                                                                  En %
+     Source > DREES, comptes de la santé.
+
+
+
+     50                   Les dépenses de santé en 2024 > Édition 2025 > DREES

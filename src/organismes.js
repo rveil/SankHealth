@@ -38,6 +38,7 @@ export const LIBELLES_TYPE = {
   famille_complementaires: 'Famille d’organismes complémentaires',
   categorie_etablissements: 'Catégorie d’établissements',
   etablissement: 'Établissement de santé',
+  groupe_etablissements: 'Groupe de cliniques privées',
   specialite: 'Spécialité ou mode d’exercice médical',
 };
 
@@ -126,7 +127,8 @@ function ligne(donnees, organisme, noeud, annee, detail, nm, bloc) {
   const { consommation: C } = donnees;
   const mesures = mesuresAnnee(organisme, annee);
   const part = partAnnee(organisme, annee);
-  const memeChamp = organisme.type === 'famille_complementaires' || organisme.meme_champ === true;
+  // une part d'une autre source que les autres années de l'organisme porte meme_champ: false
+  const memeChamp = (organisme.type === 'famille_complementaires' || organisme.meme_champ === true) && !(part && part.meme_champ === false);
   let rapporte = null;
   if (part && nm) {
     let base = nm.valeur, fraction = 1, provBase = { statut: nm.statut, controle: nm.controle };
@@ -155,7 +157,7 @@ function ligne(donnees, organisme, noeud, annee, detail, nm, bloc) {
     id: organisme.id, libelle: organisme.libelle, court: organisme.court, type: organisme.type, champ: organisme.champ, champCourt: organisme.champ_court,
     montantChamp: montantPrincipal(organisme, mesures),
     ...(organisme.note ? { note: organisme.note } : {}),
-    mesures, part: part ? { valeur: part.valeur, statut: part.statut, annee: part.anneePart, reportee: part.reportee, source: part.source, reference: part.reference, methode: part.methode } : null,
+    mesures, part: part ? { valeur: part.valeur, statut: part.statut, annee: part.anneePart, reportee: part.reportee, source: part.source, reference: part.reference, methode: part.methode, ...(part.meme_champ === false ? { memeChamp: false, champCourt: part.champ_court || null } : {}) } : null,
     montantRapporte: rapporte,
     // écart de champ propre à l'organisme (par exemple l'AME : crédits exécutés / financement de la CSBM par l'État)
     ...(organisme.ecart_champ && enregistrementAnnee(organisme.ecart_champ, annee) ? { ecartChamp: { ...enregistrementAnnee(organisme.ecart_champ, annee).valeurs, statut: organisme.ecart_champ.statut, source: organisme.ecart_champ.source, reference: organisme.ecart_champ.reference, methode: organisme.ecart_champ.methode } } : {}),

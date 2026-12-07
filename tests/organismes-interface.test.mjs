@@ -134,8 +134,8 @@ test('organismes : fiches, index, recherche, clavier, accessibilité', { skip: S
       await page.goto(env.adresse + '?entite=org.aphp&panneau=fiche&annee=2025');
       await page.locator('#hf-fiche-titre').waitFor();
       assert.match(await fenetre.textContent(), /Non publié pour cette année.*Aucun montant n’est inventé/s);
-      // montant non publié pour l'année (spécialité avant 2025)
-      await page.goto(env.adresse + '?entite=org.spec_ophtalmologie&panneau=fiche&annee=2023');
+      // montant non publié pour l'année (chirurgie orthopédique, non isolée dans l'édition 2025 des comptes de la santé)
+      await page.goto(env.adresse + '?entite=org.spec_orthopedie&panneau=fiche&annee=2024');
       await page.locator('#hf-fiche-titre').waitFor();
       assert.match(await fenetre.textContent(), /Non publié pour cette année.*Aucun montant n’est inventé/s);
       await page.goto(env.adresse + '?entite=org.inexistant&panneau=fiche&isoler=1');

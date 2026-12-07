@@ -1,6 +1,6 @@
 # Fiches de la DREES (comptes de la santé, établissements de santé) — extraits de pages
 
-Chaque fichier `.txt` est l'extrait, sans modification des valeurs, des pages utiles d'une fiche de publication de la DREES : texte du PDF obtenu par `pdftotext -layout`, une page après l'autre, précédée du repère `===== Page N du PDF =====` (N : numéro de page du PDF de la fiche, non de la publication complète). Ils servent à `outils/importer-organismes.mjs` (spécialités médicales et modes d'exercice des généralistes, poids de l'AP-HP et des autres CHR) ; `tests/organismes.test.mjs` contrôle que chaque valeur reprise figure à la page citée.
+Chaque fichier `.txt` est l'extrait, sans modification des valeurs, des pages utiles d'une fiche de publication de la DREES : texte du PDF obtenu par `pdftotext -layout`, une page après l'autre, précédée du repère `===== Page N du PDF =====` (N : numéro de page du PDF de la fiche, non de la publication complète). Ils servent à `outils/importer-organismes.mjs` (spécialités médicales et modes d'exercice des généralistes, poids de l'AP-HP et des autres CHR, rapprochement avec les honoraires de l'Assurance Maladie) ; `tests/organismes.test.mjs` contrôle que chaque valeur reprise figure à la page citée.
 
 Tous les fichiers ont été téléchargés le 7 décembre 2026 sur le site de la DREES (`drees.solidarites-sante.gouv.fr`), en accès public, par requête HTTPS directe.
 
@@ -27,6 +27,30 @@ Tous les fichiers ont été téléchargés le 7 décembre 2026 sur le site de la
 - empreinte SHA-256 du PDF téléchargé : `5031367c97a04d74e23bc75f86c86d40c8cf3b45762f525168880a409c22a762` ;
 - pages extraites : 1 (tableau 1) et 5 (tableau 4 : décomposition par type de médecin généraliste en 2024) ;
 - empreinte SHA-256 de l'extrait : `ef1b12af587d584401c3ee129fe2950f4c885be115306c0a640e20cb5d043779` (contrôlée par `tests/organismes.test.mjs`).
+
+## `cns-2026-fiche09-extrait.txt`
+
+- publication : Les dépenses de santé en 2025 (comptes de la santé, édition 2026), fiche 9 « Les soins hospitaliers privés » ;
+- adresse : https://drees.solidarites-sante.gouv.fr/sites/default/files/2026-09/CNS2026%20-%20Fiche%2009%20-%20Les%20soins%20hospitaliers%20priv%C3%A9s.pdf ;
+- empreinte SHA-256 du PDF téléchargé : `f134ce2251e944eb60051c1da8efb877a0df19eb36515ec8ef6bd6b812b0329b` ;
+- pages extraites : 3 (tableau 2 : rémunérations des praticiens en clinique par catégorie, 2024 et 2025) ;
+- empreinte SHA-256 de l'extrait : `c196677dc38cc51e96cfeda999a5db9633f23b189dadabeec56fa5ddb2572232` (contrôlée par `tests/organismes.test.mjs`).
+
+## `cns-2025-fiche05-extrait.txt`
+
+- publication : Les dépenses de santé en 2024 (comptes de la santé, édition 2025), fiche 5 « Les soins des médecins spécialistes », version mise en ligne en décembre 2025 (les pages extraites sont identiques à celles de la version de septembre 2025, empreinte `955b28ab0fe652a45c01280eb592416e87d84dcc878d7fcd4f66fa8182d7011e`, comparées le 7 décembre 2026) ;
+- adresse : https://drees.solidarites-sante.gouv.fr/sites/default/files/2025-12/CNS%20-%20Fiche%2005%20-%20Les%20soins%20des%20m%C3%A9decins%20sp%C3%A9cialistes.pdf ;
+- empreinte SHA-256 du PDF téléchargé : `3bcfd565b2b6714b692667c66b04ebb7bc18dccf9ccab797bbf1d49748d247a2` ;
+- pages extraites : 1 (tableau 1 : soins courants des spécialistes, 2014 à 2024) et 3 (tableau 2 : décomposition par spécialité en 2024) ;
+- empreinte SHA-256 de l'extrait : `5007d1ed45c309a5acc7910a46e4fab45efe1516c0980fe7d2cb21a086173b1f` (contrôlée par `tests/organismes.test.mjs`).
+
+## `cns-2024-fiche05-extrait.txt`
+
+- publication : Les dépenses de santé en 2023 (comptes de la santé, édition 2024), fiche 5 « Les soins des médecins spécialistes » (la première page porte la mention « Fiche 06 » ; le titre et les en-têtes des pages suivantes portent « 05 ») ;
+- adresse : https://drees.solidarites-sante.gouv.fr/sites/default/files/2025-02/CNS24%20-%20Fiche%2005%20-%20Les%20soins%20des%20m%C3%A9decins%20sp%C3%A9cialistes.pdf ;
+- empreinte SHA-256 du PDF téléchargé : `196de580d014573b84fb14f9da2b0d118449290770fa2138f0ffaf3cd87d76af` ;
+- pages extraites : 1 (tableau 1 : soins courants des spécialistes, 2013 à 2023) et 5 (tableau 3 : décomposition par spécialités, 2021 à 2023) ;
+- empreinte SHA-256 de l'extrait : `e76998adc77331e51777ffadf16b0f872c591af254ab3ebcefa49af94d537cf3` (contrôlée par `tests/organismes.test.mjs`).
 
 ## `es-2023-fiche07-extrait.txt`
 
@@ -60,14 +84,32 @@ Tous les fichiers ont été téléchargés le 7 décembre 2026 sur le site de la
 - pages extraites : 2 (tableau 1, poids dans les recettes en 2024) ;
 - empreinte SHA-256 de l'extrait : `4549191182f741a6be721fd2baef7df6a4938b05f1fea38635fa1882b585a604` (contrôlée par `tests/organismes.test.mjs`).
 
+## `es-2026-annexe02-extrait.txt`
+
+- publication : Les établissements de santé en 2024 (édition 2026), annexe 2 « Cadre juridique et institutionnel des établissements de santé » ;
+- adresse : https://drees.solidarites-sante.gouv.fr/sites/default/files/2026-07/ES%202026%20-%20Annexe%202%20-%20Cadre%20juridique%20et%20institutionnel%20des%20%C3%A9tablissements%20de%20sant%C3%A9.pdf ;
+- empreinte SHA-256 du PDF téléchargé : `ae069aaa2ab17a3e10a84db2a4f5360f4e4ee6e23f47bab7bcc56ddd2c7a6537` ;
+- pages extraites : 1 (définition des CHR et des CHU : « 31 des 32 CHR sont des CHU ») ;
+- empreinte SHA-256 de l'extrait : `8d089cfbbdcb5391f3771bda16e6c4c3c551ade7b7fbc93ce1e4039d6f5ff512` (contrôlée par `tests/organismes.test.mjs`).
+
+## `es-2026-fiche26-extrait.txt`
+
+- publication : Les établissements de santé en 2024 (édition 2026), fiche 26 « La situation économique et financière des cliniques privées à but lucratif » ;
+- adresse : https://drees.solidarites-sante.gouv.fr/sites/default/files/2026-07/ES%202026%20-%20Fiche%2026%20-%20La%20situation%20%C3%A9conomique%20et%20financi%C3%A8re%20des%20cliniques%20priv%C3%A9es%20%C3%A0%20but%20lucratif.pdf ;
+- empreinte SHA-256 du PDF téléchargé : `7b98638434471e9d9493a897cd88bd0c58b5e612b46f57ed4c89aa066dcdd11a` ;
+- pages extraites : 2 (tableau 1 : compte de résultat des cliniques privées, 2019 à 2024 ; recettes et part du chiffre d'affaires) ;
+- empreinte SHA-256 de l'extrait : `f6d80dd4d0ac40c199c7b7b6b10c29883b11972f787052ab00ed3d9830a30199` (contrôlée par `tests/organismes.test.mjs`).
+
 ## Conditions de réutilisation
 
 Le pied de page du site de la DREES indique : « Sauf mention contraire, tous les contenus de ce site sont sous licence etalab-2.0 » (page d'accueil consultée le 7 décembre 2026, lien vers la Licence Ouverte 2.0 d'Etalab ; les jeux de données de data.drees portent la mention « Licence Ouverte v2.0 (Etalab) »). La licence autorise la réutilisation, y compris commerciale, à condition de mentionner la source et la date de la dernière mise à jour. Les fiches elles-mêmes ne portent pas de mention contraire. Les extraits conservés ici sont limités aux tableaux repris ; la source (DREES), le titre de la fiche et l'édition sont cités dans `data/sources.json` et dans la référence de chaque valeur.
 
 ## Usage
 
-- `drees_cns2026_f12` : montants des dix spécialités les plus dépensières en 2025 (tableau 2, colonne « Total ») et totaux 2021 à 2025 (tableau 1) ;
+- `drees_cns2026_f12` : montants des dix spécialités les plus dépensières en 2025 (tableau 2, colonne « Total »), totaux 2021 à 2025 et dépenses de prévention exclues (tableau 1) ;
+- `drees_cns2024_f05`, `drees_cns2025_f05` : montants des mêmes spécialités en 2021 à 2023 (tableau 3 de l'édition 2024) et en 2024 (tableau 2 de l'édition 2025), avec les lignes que l'édition 2026 ne compte pas parmi les soins des spécialistes ; la structure de chaque édition est ramenée au total de l'édition 2026 (voir `raccord_editions` dans `data/organismes.json`) ;
+- `drees_cns2026_f09` : rémunérations des spécialistes en clinique en 2025, pour le rapprochement avec les honoraires de l'Assurance Maladie ;
 - `drees_cns2026_f11`, `drees_cns2025_f04` : soins des médecins généralistes hors MEP et des médecins à expertise particulière (MEP), 2025 et 2024 (tableau 4) ;
-- `drees_es2023_f07`, `drees_es2024_f27`, `drees_es2025_f23`, `drees_es2026_f25` : poids de l'AP-HP et des autres CHR dans les recettes des hôpitaux publics, 2021 à 2024 (tableau 1, colonne « Poids dans les recettes »).
-
-Les fiches des comptes de la santé de l'édition 2025 (fiche 5, spécialistes) ont aussi été lues le 7 décembre 2026 mais non retenues : voir la lacune `ms_specialites_2021_2024` de `data/organismes.json`.
+- `drees_es2023_f07`, `drees_es2024_f27`, `drees_es2025_f23`, `drees_es2026_f25` : poids de l'AP-HP et des autres CHR dans les recettes des hôpitaux publics, 2021 à 2024 (tableau 1, colonne « Poids dans les recettes ») ;
+- `drees_es2026_a02` : vérification du contenu de la catégorie « Autres CHR » (31 des 32 CHR sont des CHU, dont les Hospices civils de Lyon et l'AP-HM) ;
+- `drees_es2026_f26` : chiffre d'affaires de l'ensemble des cliniques privées à but lucratif, 2021 à 2024 (recettes × part du chiffre d'affaires), dénominateur des parts des groupes de cliniques (voir `sources/groupes-cliniques/`).
