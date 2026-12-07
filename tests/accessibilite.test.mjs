@@ -146,6 +146,14 @@ test('accessibilité : axe-core (WCAG 2.1 AA) et contrastes du diagramme', { ski
         assert.deepEqual(await axe(page), [], 'aide');
         await page.keyboard.press('Escape');
         await page.getByRole('dialog').waitFor({ state: 'detached' });
+        // fenêtres des titres de colonnes (bouton « i », 0.24.0)
+        for (const c of ['offreurs', 'intermediaires']) {
+          await page.locator(`[data-info="${c}"]`).click();
+          await page.getByRole('dialog').waitFor();
+          assert.deepEqual(await axe(page), [], 'fenêtre de la colonne ' + c);
+          await page.keyboard.press('Escape');
+          await page.getByRole('dialog').waitFor({ state: 'detached' });
+        }
       });
       await t.test(`style ${style} : puces actives colorées`, async () => {
         const fautes = [];

@@ -2,6 +2,20 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.24.0 — 7 décembre 2026
+
+Fenêtres des titres de colonnes, à la demande de l'auteur (constat : la profondeur de zoom de chaque colonne ne se voit pas, ni ce qui active les colonnes optionnelles). Données inchangées.
+
+- **Bouton « i »** à droite du titre de chaque colonne (financeurs, modes de rémunération, offreurs de soins ou postes de dépenses, intermédiaires, destinations) : il ouvre la fenêtre de la colonne, dans l'adresse (`panneau=colonne-offreurs`…). Accessible au clavier (Tab, Entrée ou Espace ; Échap rend le focus au bouton) ; absent de l'image exportée.
+- **Arborescences** des financeurs (financeur › composante), des offreurs (famille › type d'offreur › détail du type : catégories d'établissements, spécialités, professions, groupes de cliniques ; en pastilles) et des destinations (famille › destination), avec le nombre de niveaux de chaque famille et les montants de l'année. En DCSi, postes hors CSBM à part ; en ONDAM, postes par sous-objectif.
+- **Un clic sur un bloc** l'ouvre dans le diagramme, sa fiche ouverte : zoomé s'il est au premier niveau, sinon sélectionné dans le zoom du niveau au-dessus (une destination, qui n'apparaît pas dans le zoom de sa famille, est zoomée). Les filtres sont retirés.
+- **Colonnes optionnelles** : la fenêtre des modes liste les offreurs qui en ont (avec leur nombre de modes), celle des intermédiaires les blocs dont les flux passent par eux (intermédiaires, financeurs, offreurs, destinations) ; un clic ouvre le zoom du bloc avec la colonne.
+- **Petits écrans** : faute de place avant le titre suivant, « OFFREURS DE SOINS » et « POSTES DE DÉPENSES » s'abrègent en « OFFREURS » et « POSTES ».
+- **Documentation** : guide (sélection et zoom), aide, architecture ; captures `17-fenetre-offreurs` et `18-fenetre-modes`.
+- **Tests** : `tests/arborescences.test.mjs` (contenu pour chaque année et périmètre, montants des enfants égaux au parent, chaque bloc présent dans la vue qu'il ouvre, modes et intermédiaires affichés ; au navigateur, boutons, clavier, adresse, focus) ; fenêtres contrôlées par axe-core.
+- **À valider par l'auteur** : clic sur un bloc profond (sélection dans le zoom du parent plutôt que zoom sur le bloc) ; libellé « i » plutôt que « ? » ; dans la fenêtre des intermédiaires, détail des types d'offreurs non listé (il suit son type).
+- **Inchangé, à décider** : « Autres professionnels de ville » garde son nom (dentistes et sages-femmes n'étant pas des auxiliaires médicaux) ; la catégorie « Structures d'exercice coordonné » attend l'inventaire des sources en cours.
+
 ## 0.23.0 — 7 décembre 2026
 
 Mise en page et en-têtes du diagramme, à la demande de l'auteur (constat : en-têtes « Modes de rémunération » et « Intermédiaires » au fonctionnement différent ; colonnes qui se déplacent d'une vue à l'autre ; intermédiaires centrés sur les flux directs ; petits montants peu lisibles en Md€). Données inchangées.

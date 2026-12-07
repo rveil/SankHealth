@@ -112,3 +112,5 @@ Dossier `zoom/`, produit par `node outils/captures-zoom.mjs` (échelle 2, mouvem
 | `14-entetes-selection` | Pharmacies sélectionnées hors zoom : les deux en-têtes actifs, infobulle « Zoomer sur « Pharmacies / médicaments » avec ses intermédiaires » (`?entite=agg_pharma`). |
 | `15-intermediaires-financeur` | Zoom sur la Sécurité sociale avec ses intermédiaires, placés hors des flux directs des offreurs aux destinations. |
 | `16-montants-millions` | Filtre « Sages-femmes » : montants inférieurs à 1 Md€ en millions d'euros (`?profession=sages_femmes`). |
+| `17-fenetre-offreurs` | Fenêtre du bouton « i » des offreurs de soins (version 0.24.0) : arborescence famille › type › détail, nombre de niveaux, pastilles (`?panneau=colonne-offreurs`). |
+| `18-fenetre-modes` | Fenêtre du bouton « i » des modes de rémunération : offreurs qui en ont, nombre de modes (`?panneau=colonne-modes`). |
