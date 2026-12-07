@@ -27,7 +27,7 @@
     <p class="chapo">Pour chaque fonctionnalité : à quoi elle sert, comment s’en servir à la souris, au clavier et au toucher, et ce qu’il faut savoir. Un lien « Essayer » ouvre le diagramme dans l’état correspondant. Pour comprendre ce que l’on regarde, voir d’abord le <a href="lisez-moi.html">Lisez-moi</a>.</p>
     <nav class="sommaire" aria-labelledby="sommaire-titre">
       <h2 id="sommaire-titre">Fonctionnalités</h2>
-      <ul><li><a href="#annee">Année</a></li><li><a href="#perimetre">Périmètre</a></li><li><a href="#detail">Niveau de détail</a></li><li><a href="#couleurs">Couleurs et style</a></li><li><a href="#filtres">Filtres</a></li><li><a href="#fiche">Fiche d’un nœud</a></li><li><a href="#perspective">Mise en perspective</a></li><li><a href="#entite">Vue d’entité</a></li><li><a href="#explorer">Explorer et recherche</a></li><li><a href="#organismes">Lecture par organisme</a></li><li><a href="#parcours">Parcours par profil de lecteur</a></li><li><a href="#comparaison">Comparaison d’années</a></li><li><a href="#liens">Liens partageables</a></li><li><a href="#tableau">Tableau des flux</a></li><li><a href="#exports">Exports SVG, PNG et CSV</a></li><li><a href="#presentation">Mode présentation</a></li><li><a href="#zoom">Zoom et déplacement</a></li><li><a href="#legende">Légende</a></li><li><a href="#limites">Panneau « Limites »</a></li><li><a href="#mobile">Tablette et téléphone</a></li><li><a href="#raccourcis">Raccourcis clavier</a></li></ul>
+      <ul><li><a href="#annee">Année</a></li><li><a href="#perimetre">Périmètre</a></li><li><a href="#detail">Niveau de détail</a></li><li><a href="#couleurs">Couleurs et style</a></li><li><a href="#filtres">Filtres</a></li><li><a href="#fiche">Fiche d’un nœud</a></li><li><a href="#perspective">Mise en perspective</a></li><li><a href="#entite">Vue d’entité</a></li><li><a href="#niveaux">Niveaux de détail des offreurs</a></li><li><a href="#explorer">Explorer et recherche</a></li><li><a href="#organismes">Lecture par organisme</a></li><li><a href="#demo">Démo et questions</a></li><li><a href="#comparaison">Comparaison d’années</a></li><li><a href="#liens">Liens partageables</a></li><li><a href="#tableau">Tableau des flux</a></li><li><a href="#exports">Exports SVG, PNG et CSV</a></li><li><a href="#presentation">Mode présentation</a></li><li><a href="#zoom">Zoom et déplacement</a></li><li><a href="#legende">Légende</a></li><li><a href="#limites">Panneau « Limites »</a></li><li><a href="#mobile">Tablette et téléphone</a></li><li><a href="#raccourcis">Raccourcis clavier</a></li></ul>
     </nav>
     <!-- Structure d'une section : section.fonctionnalite#id > h2#id-titre, « À quoi ça sert », dl (souris, clavier, toucher), « À savoir »,
          et, si la fonctionnalité a un état d'adresse, un lien a.essayer vers index.html?paramètres (src/etat.js ; contrôlé par les tests).
@@ -36,7 +36,7 @@
       <h2 id="annee-titre">Année</h2>
       <p><strong>À quoi ça sert.</strong> Choisir l’année affichée. Les montants, les indicateurs et les exports suivent ce choix.</p>
       <dl>
-        <dt>À la souris</dt><dd>Cliquer sur une année en haut à droite.</dd>
+        <dt>À la souris</dt><dd>Cliquer sur une année, à droite de la bande des indicateurs.</dd>
         <dt>Au clavier</dt><dd>Tab jusqu’au groupe « Année », puis Entrée ou Espace sur l’année voulue.</dd>
         <dt>Au toucher</dt><dd>Toucher l’année.</dd>
       </dl>
@@ -47,9 +47,9 @@
       <h2 id="perimetre-titre">Périmètre</h2>
       <p><strong>À quoi ça sert.</strong> Passer de la CSBM à la DCSi ou à l’ONDAM (voir <a href="lisez-moi.html#trois-perimetres">Lisez-moi</a>).</p>
       <dl>
-        <dt>À la souris</dt><dd>Cliquer sur « CSBM », « ONDAM » ou « DCSi » dans « Réglages et filtres ».</dd>
+        <dt>À la souris</dt><dd>Cliquer sur la case « CSBM », « ONDAM » ou « DCSi », sous le titre : chacune porte le montant de l’agrégat pour l’année affichée.</dd>
         <dt>Au clavier</dt><dd>Tab jusqu’au groupe « Périmètre », puis Entrée ou Espace.</dd>
-        <dt>Au toucher</dt><dd>Toucher le périmètre ; sur téléphone, ouvrir d’abord « Réglages et filtres ».</dd>
+        <dt>Au toucher</dt><dd>Toucher la case du périmètre.</dd>
       </dl>
       <p><strong>À savoir.</strong> Seule la CSBM détaille l’aval (intermédiaires et destinations). En vue ONDAM ou DCSi, les réglages qui n’ont pas d’effet sont grisés. Un bandeau rappelle la définition du périmètre.</p>
       <p><a class="essayer" href="index.html?perimetre=ondam">Essayer : la vue ONDAM</a></p>
@@ -58,33 +58,33 @@
       <h2 id="detail-titre">Niveau de détail</h2>
       <p><strong>À quoi ça sert.</strong> Regrouper ou détailler les colonnes du diagramme : financeurs, offreurs de soins, destinations.</p>
       <dl>
-        <dt>À la souris</dt><dd>Activer ou désactiver « Financeurs », « Offreurs de soins » ou « Destinations » dans le groupe « Détails ».</dd>
+        <dt>À la souris</dt><dd>Activer ou désactiver « Financeurs », « Offreurs de soins » ou « Destinations » dans le groupe « Détails » du volet « Affichage ».</dd>
         <dt>Au clavier</dt><dd>Tab jusqu’au groupe « Détails », puis Entrée ou Espace.</dd>
         <dt>Au toucher</dt><dd>Toucher la puce voulue.</dd>
       </dl>
-      <p><strong>À savoir.</strong> Disponible en vue CSBM seulement. Le détail des financeurs sépare la Sécurité sociale de l’État et des collectivités ; le détail des offreurs distingue par exemple les catégories d’établissements hospitaliers. Les totaux restent identiques à tous les niveaux. Une vue d’entité ou un filtre par profession détaille d’office la colonne concernée, et la vue le signale.</p>
+      <p><strong>À savoir.</strong> Disponible en vue CSBM seulement. Le détail des financeurs sépare la Sécurité sociale de l’État et des collectivités ; le détail des offreurs distingue par exemple les catégories d’établissements hospitaliers (CHU et CHR, centres hospitaliers, ESPIC). Un niveau plus fin s’ouvre dans la vue isolée d’un offreur (voir <a href="#niveaux">niveaux de détail des offreurs</a>). Les totaux restent identiques à tous les niveaux. Une vue d’entité ou un filtre par profession détaille d’office la colonne concernée, et la vue le signale.</p>
       <p><a class="essayer" href="index.html?detail=fin,off,dest">Essayer : la vue entièrement détaillée</a></p>
     </section>
     <section class="fonctionnalite" id="couleurs" aria-labelledby="couleurs-titre">
       <h2 id="couleurs-titre">Couleurs et style</h2>
       <p><strong>À quoi ça sert.</strong> Améliorer la lecture : la couleur des flux suit l’origine (« Amont »), la destination (« Aval ») ou reste neutre ; le style « Sobre » est clair, le style « Éditorial » est sombre.</p>
       <dl>
-        <dt>À la souris</dt><dd>Cliquer sur le mode de couleur (groupe « Couleurs ») et sur le style (en haut à droite).</dd>
+        <dt>À la souris</dt><dd>Ouvrir « Affichage », puis cliquer sur le mode de couleur (groupe « Couleurs ») ou sur le style (groupe « Style »).</dd>
         <dt>Au clavier</dt><dd>Tab jusqu’au groupe voulu, puis Entrée ou Espace.</dd>
         <dt>Au toucher</dt><dd>Toucher la puce voulue.</dd>
       </dl>
-      <p><strong>À savoir.</strong> La légende sous le diagramme se met à jour. Les exports d’image reprennent le style affiché.</p>
+      <p><strong>À savoir.</strong> La légende, dépliable sous le diagramme, se met à jour. Les exports d’image reprennent le style affiché.</p>
       <p><a class="essayer" href="index.html?couleurs=amont&amp;style=editorial">Essayer : couleurs de l’origine, style sombre</a></p>
     </section>
     <section class="fonctionnalite" id="filtres" aria-labelledby="filtres-titre">
       <h2 id="filtres-titre">Filtres</h2>
       <p><strong>À quoi ça sert.</strong> Ne garder que les flux qui passent par un financeur, vont vers une destination ou concernent une profession, avec leur total.</p>
       <dl>
-        <dt>À la souris</dt><dd>Cliquer sur une puce « Financeur » ou « Destination », ou choisir une « Profession » dans la liste ; « Réinitialiser » rétablit le périmètre CSBM, les couleurs neutres, les détails, les filtres, le zoom et la position des nœuds (l’année et le style restent inchangés).</dd>
+        <dt>À la souris</dt><dd>Ouvrir « Filtres », puis cliquer sur une puce « Financeur » ou « Destination », ou choisir une « Profession » dans la liste ; « Réinitialiser » rétablit le périmètre CSBM, les couleurs neutres, les détails, les filtres, le zoom et la position des nœuds (l’année et le style restent inchangés).</dd>
         <dt>Au clavier</dt><dd>Tab jusqu’au groupe, puis Entrée ou Espace ; la liste des professions se manipule avec les flèches.</dd>
-        <dt>Au toucher</dt><dd>Mêmes gestes ; sur téléphone, ouvrir d’abord « Réglages et filtres ».</dd>
+        <dt>Au toucher</dt><dd>Mêmes gestes.</dd>
       </dl>
-      <p><strong>À savoir.</strong> Un bandeau « Vue filtrée » donne le total et sa part du périmètre ; les indicateurs du haut restent ceux du périmètre entier. En aval d’un financeur, les montants sont <strong>calculés au prorata</strong> (statut « Calculé ») : l’emploi des ressources n’est pas connu par financeur, et l’hypothèse est expliquée dans les <a href="sources-et-methodes.html#limites">limites</a>. Le filtre « Financeur » est inactif en vue ONDAM ; le filtre « Destination », hors CSBM.</p>
+      <p><strong>À savoir.</strong> Chaque filtre actif est rappelé par une étiquette dans la barre d’outils, volet ouvert ou replié : un clic sur l’étiquette le retire. Un bandeau « Vue filtrée » donne le total et sa part du périmètre ; les indicateurs du haut restent ceux du périmètre entier. En aval d’un financeur, les montants sont <strong>calculés au prorata</strong> (statut « Calculé ») : l’emploi des ressources n’est pas connu par financeur, et l’hypothèse est expliquée dans les <a href="sources-et-methodes.html#limites">limites</a>. Le filtre « Financeur » est inactif en vue ONDAM ; le filtre « Destination », hors CSBM.</p>
       <p><a class="essayer" href="index.html?financeur=amc">Essayer : les flux liés aux organismes complémentaires</a></p>
     </section>
     <section class="fonctionnalite" id="fiche" aria-labelledby="fiche-titre">
@@ -117,8 +117,19 @@
         <dt>Au clavier</dt><dd>Mêmes boutons, accessibles par Tab.</dd>
         <dt>Au toucher</dt><dd>Mêmes gestes.</dd>
       </dl>
-      <p><strong>À savoir.</strong> Le bandeau « Vue centrée sur… » donne le montant de l’entité, sa part du périmètre et son statut (officiel, calculé ou estimé). Les montants posés sur les flux (entité mise en avant, vue filtrée, survol) ne s’affichent que s’ils ne recouvrent ni libellé, ni nœud, ni autre montant ; les autres restent lisibles dans l’infobulle, la fiche et le <a href="#tableau">tableau des flux</a>. Une entité qui n’existe qu’en vue détaillée détaille d’office sa colonne, et le bandeau le signale. L’entité fait partie de l’adresse de la vue (voir <a href="#liens">liens partageables</a>).</p>
+      <p><strong>À savoir.</strong> Le bandeau « Vue centrée sur… » (« Vue isolée : … » quand seuls ses flux sont affichés : un seul bandeau réunit alors l’entité, son montant, les autres filtres et le rappel du prorata) donne le montant de l’entité, sa part du périmètre et son statut (officiel, calculé ou estimé) ; son fil d’Ariane permet de remonter au niveau supérieur (voir <a href="#niveaux">niveaux de détail des offreurs</a>). Les montants posés sur les flux (entité mise en avant, vue filtrée, survol) ne s’affichent que s’ils ne recouvrent ni libellé, ni nœud, ni autre montant ; les autres restent lisibles dans l’infobulle, la fiche et le <a href="#tableau">tableau des flux</a>. Une entité qui n’existe qu’en vue détaillée détaille d’office sa colonne, et le bandeau le signale. L’entité fait partie de l’adresse de la vue (voir <a href="#liens">liens partageables</a>).</p>
       <p><a class="essayer" href="index.html?entite=mg&amp;panneau=fiche&amp;isoler=1">Essayer : les seuls flux des médecins généralistes</a></p>
+    </section>
+    <section class="fonctionnalite" id="niveaux" aria-labelledby="niveaux-titre">
+      <h2 id="niveaux-titre">Niveaux de détail des offreurs</h2>
+      <p><strong>À quoi ça sert.</strong> Descendre, pour les offreurs de soins, du plus large au plus fin sans surcharger le diagramme : les familles (par exemple « Hôpitaux du secteur public »), puis les types d’organismes et les professions (« CHU et CHR », « Centres hospitaliers », « ESPIC »), puis, pour certains, leurs composantes (centres hospitaliers par tranche de produits, CLCC et autres ESPIC, imagerie et autres soins de spécialistes, orthophonistes, taxis…).</p>
+      <dl>
+        <dt>À la souris</dt><dd>Isoler une famille ou un type (« N’afficher que ses flux »), puis cliquer sur « Détailler » dans le bandeau : la famille se détaille en types, le type en composantes. Cliquer sur une composante n’affiche que ses flux. Le fil d’Ariane du bandeau (« Hôpitaux du secteur public › Centres hospitaliers ») permet de remonter d’un niveau.</dd>
+        <dt>Au clavier</dt><dd>Tab jusqu’au bandeau : « Détailler » s’active par Entrée ou Espace, et chaque niveau du fil d’Ariane est un bouton.</dd>
+        <dt>Au toucher</dt><dd>Mêmes boutons ; sur un téléphone, le bandeau passe sur plusieurs lignes.</dd>
+      </dl>
+      <p><strong>À savoir.</strong> Le niveau le plus fin ne s’affiche que dans la vue isolée d’un offreur, et « Détailler » n’apparaît que pour un offreur qui a des composantes. Les composantes totalisent toujours leur offreur : un nœud « Autres » porte le reste quand elles ne le couvrent pas entièrement, et le diagramme n’en montre pas plus de douze. Le montant d’une composante vient d’un sous-poste des comptes de la santé, ou de sa part dans une autre source (produits d’assurance maladie publiés par l’ATIH, par exemple) appliquée au montant de l’offreur : c’est alors une estimation. Ses emplois (salaires, achats…) reprennent ceux de l’offreur, hypothèse rappelée dans le bandeau et la fiche. D’autres détails attendent leurs données : AP-HP et grands CHU, groupes de cliniques, généralistes à exercice particulier, spécialités médicales. Depuis la version 0.9.0, l’AP-HP fait partie de « CHU et CHR » : ses anciens liens ouvrent ce nœud. Dans « Explorer », les composantes figurent sous leur offreur ; leur ligne ouvre la vue isolée et détaillée de l’offreur.</p>
+      <p><a class="essayer" href="index.html?entite=ch&amp;isoler=1&amp;detailler=1">Essayer : les centres hospitaliers par tranche de produits</a></p>
     </section>
     <section class="fonctionnalite" id="explorer" aria-labelledby="explorer-titre">
       <h2 id="explorer-titre">Explorer et recherche</h2>
@@ -128,7 +139,7 @@
         <dt>Au clavier</dt><dd>Touche / pour ouvrir ; flèche bas pour passer du champ à la liste, flèches haut et bas pour la parcourir ; Entrée dans le champ ouvre le premier résultat ; Échap ferme.</dd>
         <dt>Au toucher</dt><dd>Toucher « Explorer » : la liste s’utilise sans le diagramme.</dd>
       </dl>
-      <p><strong>À savoir.</strong> La recherche ignore la casse, les accents et la ponctuation, et reconnaît des termes courants (par exemple « kiné »). Une ligne ouvre la vue de l’entité. La touche / est sans effet quand une fenêtre est ouverte ou qu’un champ de saisie a le focus.</p>
+      <p><strong>À savoir.</strong> La recherche ignore la casse, les accents et la ponctuation, et reconnaît des termes courants (par exemple « kiné »). Une ligne ouvre la vue de l’entité. En tête de l’index, la rubrique « Questions » ouvre des lectures commentées (voir <a href="#demo">démo et questions</a>). La touche / est sans effet quand une fenêtre est ouverte ou qu’un champ de saisie a le focus.</p>
       <p><a class="essayer" href="index.html?panneau=explorer">Essayer : l’index et la recherche</a></p>
     </section>
     <section class="fonctionnalite" id="organismes" aria-labelledby="organismes-titre">
@@ -143,22 +154,23 @@
       <p><a class="essayer" href="index.html?entite=secu&amp;panneau=fiche">Essayer : la Sécurité sociale, par régime et par caisse</a></p>
       <p><a class="essayer" href="index.html?entite=org.mutuelles&amp;panneau=fiche">Essayer : la fiche des mutuelles</a></p>
     </section>
-    <section class="fonctionnalite" id="parcours" aria-labelledby="parcours-titre">
-      <h2 id="parcours-titre">Parcours par profil de lecteur</h2>
-      <p><strong>À quoi ça sert.</strong> Se laisser guider : chaque parcours enchaîne quelques vues de l’outil, avec une courte lecture, pour un type de lecteur : décideur public, professionnel de santé, grand public averti.</p>
+    <section class="fonctionnalite" id="demo" aria-labelledby="demo-titre">
+      <h2 id="demo-titre">Démo et questions</h2>
+      <p><strong>À quoi ça sert.</strong> Découvrir l’outil, ou aller droit à une lecture. La démo enchaîne quelques vues commentées : qui paie, qui est payé, où va l’argent, les filtres, les périmètres. Les questions d’« Explorer » ouvrent chacune la vue qui y répond, avec un court texte.</p>
       <dl>
-        <dt>À la souris</dt><dd>Cliquer sur « Parcours », choisir un profil ; une carte d’étape s’affiche près du diagramme, avec « Précédent », « Suivant » et « Terminer », et une croix pour quitter le parcours.</dd>
-        <dt>Au clavier</dt><dd>Tab jusqu’à « Parcours », Entrée pour ouvrir ; les boutons de la carte sont accessibles par Tab.</dd>
-        <dt>Au toucher</dt><dd>Mêmes gestes ; le diagramme reste manipulable pendant le parcours.</dd>
+        <dt>À la souris</dt><dd>Cliquer sur « Démo », en haut à droite : une carte de lecture se range à côté du diagramme, avec « Précédent », « Suivant » et « Terminer », et une croix pour quitter. Pour une question : « Explorer », rubrique « Questions » ; la carte propose alors « Autres questions » et « Fermer ».</dd>
+        <dt>Au clavier</dt><dd>Tab jusqu’à « Démo », Entrée pour lancer ; flèches droite et gauche pour changer d’étape ; les boutons de la carte sont accessibles par Tab.</dd>
+        <dt>Au toucher</dt><dd>Mêmes gestes ; sur un écran étroit, la carte se place en bas de l’écran et le diagramme reste manipulable.</dd>
       </dl>
-      <p><strong>À savoir.</strong> Chaque étape est une vue de l’outil, donc un lien partageable ; changer d’année pendant un parcours met à jour les montants cités, qui sont lus dans les données de l’année affichée. Si une donnée manque pour l’année, l’étape le dit.</p>
-      <p><a class="essayer" href="index.html?parcours=decideur&amp;etape=1">Essayer : le parcours du décideur public</a></p>
+      <p><strong>À savoir.</strong> Chaque étape est une vue de l’outil, donc un lien partageable ; l’adresse terminée par « ?demo » ouvre la démo à sa première étape. Changer d’année met à jour les montants cités, qui sont lus dans les données de l’année affichée. Si une donnée manque pour l’année, la carte le dit. La démo se déroule aussi en <a href="#presentation">mode présentation</a>. Elle remplace les parcours par profil de lecteur des versions précédentes, dont les liens ouvrent désormais la démo.</p>
+      <p><a class="essayer" href="index.html?parcours=demo&amp;etape=1">Essayer : la démo</a></p>
+      <p><a class="essayer" href="index.html?parcours=reste-a-charge&amp;etape=1">Essayer : la question du reste à charge</a></p>
     </section>
     <section class="fonctionnalite" id="comparaison" aria-labelledby="comparaison-titre">
       <h2 id="comparaison-titre">Comparaison d’années</h2>
       <p><strong>À quoi ça sert.</strong> Mesurer ce qui change entre deux années : écart en montant et en pourcentage pour la vue affichée, nœud par nœud et flux par flux.</p>
       <dl>
-        <dt>À la souris</dt><dd>Choisir une année dans « Comparer à », sous les années ; « aucune année » désactive la comparaison.</dd>
+        <dt>À la souris</dt><dd>Ouvrir « Affichage », puis choisir une année dans « Comparer à » ; « aucune année » désactive la comparaison.</dd>
         <dt>Au clavier</dt><dd>Tab jusqu’à la liste « Comparer à », puis les flèches.</dd>
         <dt>Au toucher</dt><dd>Même liste déroulante.</dd>
       </dl>
@@ -169,9 +181,9 @@
       <h2 id="liens-titre">Liens partageables</h2>
       <p><strong>À quoi ça sert.</strong> Envoyer ou conserver une vue précise : l’état de l’outil est porté par l’adresse de la page.</p>
       <dl>
-        <dt>À la souris</dt><dd>Cliquer sur « Copier le lien » ; coller l’adresse dans un message ou un document.</dd>
-        <dt>Au clavier</dt><dd>Tab jusqu’à « Copier le lien », Entrée.</dd>
-        <dt>Au toucher</dt><dd>Toucher « Copier le lien ».</dd>
+        <dt>À la souris</dt><dd>Ouvrir le menu « Partager », puis cliquer sur « Copier le lien » ; coller l’adresse dans un message ou un document.</dd>
+        <dt>Au clavier</dt><dd>Tab jusqu’à « Partager », Entrée, puis Tab jusqu’à « Copier le lien », Entrée.</dd>
+        <dt>Au toucher</dt><dd>Toucher « Partager », puis « Copier le lien ».</dd>
       </dl>
       <p><strong>À savoir.</strong> Seuls les réglages qui diffèrent de la vue par défaut figurent dans l’adresse (année, périmètre, détail, couleurs, style, filtres, entité, panneau ouvert, comparaison). Le zoom, le déplacement et le survol n’en font pas partie. Chaque changement de vue s’ajoute à l’historique : le bouton « Précédent » du navigateur revient à la vue précédente. Une valeur invalide dans l’adresse est ignorée. Si la copie automatique est refusée, l’adresse s’affiche dans un champ à copier à la main.</p>
       <p><a class="essayer" href="index.html?annee=2024&amp;perimetre=ondam">Essayer : une vue décrite par son adresse</a></p>
@@ -191,8 +203,8 @@
       <h2 id="exports-titre">Exports SVG, PNG et CSV</h2>
       <p><strong>À quoi ça sert.</strong> Réutiliser la vue dans un document ou un tableur. L’image (SVG, vectoriel ; PNG, deux fois la taille d’écran) porte une ligne de source, l’adresse de la vue et la signature de l’auteur avec la version ; le CSV contient les nœuds et les flux avec leur statut, leur date de contrôle et leurs sources.</p>
       <dl>
-        <dt>À la souris</dt><dd>Cliquer sur « SVG », « PNG » ou « CSV » dans « Exporter ».</dd>
-        <dt>Au clavier</dt><dd>Tab jusqu’au groupe « Exporter », puis Entrée.</dd>
+        <dt>À la souris</dt><dd>Ouvrir le menu « Partager », puis cliquer sur « Exporter l’image en SVG », « Exporter l’image en PNG » ou « Exporter les données en CSV ».</dd>
+        <dt>Au clavier</dt><dd>Tab jusqu’à « Partager », Entrée, puis Tab jusqu’à l’export voulu, Entrée ; Échap referme le menu.</dd>
         <dt>Au toucher</dt><dd>Toucher le bouton ; le fichier est enregistré selon les réglages de l’appareil.</dd>
       </dl>
       <p><strong>À savoir.</strong> Les fichiers sont nommés « sankhealth-périmètre-année » (suivi du filtre ou de l’entité s’il y en a) et produits dans le navigateur : rien n’est envoyé à un serveur. Le CSV est prévu pour un tableur réglé en français (séparateur point-virgule, virgule décimale). Les exports reflètent la vue affichée, filtres compris.</p>
@@ -201,9 +213,9 @@
       <h2 id="presentation-titre">Mode présentation</h2>
       <p><strong>À quoi ça sert.</strong> Projeter le diagramme en réunion : textes agrandis, réglages masqués.</p>
       <dl>
-        <dt>À la souris</dt><dd>Cliquer sur « Présentation » ; « Quitter la présentation » pour revenir.</dd>
+        <dt>À la souris</dt><dd>Ouvrir le menu « Partager », puis cliquer sur « Mode présentation » ; « Quitter la présentation » pour revenir.</dd>
         <dt>Au clavier</dt><dd>Touche P pour entrer et sortir ; Échap pour sortir.</dd>
-        <dt>Au toucher</dt><dd>Toucher « Présentation ».</dd>
+        <dt>Au toucher</dt><dd>Toucher « Partager », puis « Mode présentation ».</dd>
       </dl>
       <p><strong>À savoir.</strong> La touche P est sans effet quand une fenêtre est ouverte ou qu’un champ de saisie a le focus.</p>
     </section>
@@ -211,7 +223,7 @@
       <h2 id="zoom-titre">Zoom et déplacement</h2>
       <p><strong>À quoi ça sert.</strong> Agrandir une zone du diagramme ou réordonner des nœuds pour mieux lire.</p>
       <dl>
-        <dt>À la souris</dt><dd>Molette : zoom ; glisser le fond : déplacer le diagramme ; glisser un nœud : le réordonner dans sa colonne ; boutons « + », « − » et « Recentrer ».</dd>
+        <dt>À la souris</dt><dd>Molette : zoom ; glisser le fond : déplacer le diagramme ; glisser un nœud : le réordonner dans sa colonne ; boutons « + », « − » et « Recentrer » ; le bouton « ? » rappelle ces gestes.</dd>
         <dt>Au clavier</dt><dd>Les boutons de zoom sont accessibles par Tab ; le déplacement d’un nœud n’est possible qu’à la souris.</dd>
         <dt>Au toucher</dt><dd>Deux doigts : zoom ; un doigt sur le fond : déplacer.</dd>
       </dl>
@@ -221,9 +233,9 @@
       <h2 id="legende-titre">Légende</h2>
       <p><strong>À quoi ça sert.</strong> Savoir ce que signifient les couleurs et les hachures de la vue affichée.</p>
       <dl>
-        <dt>À la souris</dt><dd>Lire la ligne « Légende » sous le diagramme.</dd>
-        <dt>Au clavier</dt><dd>Elle fait partie du contenu de la page : la parcourir comme du texte.</dd>
-        <dt>Au toucher</dt><dd>Même chose ; faire défiler sous le diagramme.</dd>
+        <dt>À la souris</dt><dd>Lire la ligne sous le diagramme : elle porte le symbole des estimations et les sources. « Légende et sources » déplie le détail des couleurs et la note méthodologique.</dd>
+        <dt>Au clavier</dt><dd>Tab jusqu’à « Légende et sources », Entrée pour déplier ou replier.</dd>
+        <dt>Au toucher</dt><dd>Toucher « Légende et sources » ; faire défiler sous le diagramme.</dd>
       </dl>
       <p><strong>À savoir.</strong> La légende ne présente que les couleurs effectivement dessinées. Elle rappelle le statut d’estimation (nœud hachuré) et, s’il y en a, les écarts. La note méthodologique qui l’accompagne cite les sources et les estimations de l’année affichée.</p>
     </section>
@@ -243,7 +255,7 @@
       <p><strong>À quoi ça sert.</strong> Utiliser le site hors d’un poste de bureau.</p>
       <dl>
         <dt>Au clavier</dt><dd>Les raccourcis clavier restent disponibles avec un clavier externe.</dd>
-        <dt>Au toucher</dt><dd>Les réglages se replient sous « Réglages et filtres » ; un premier toucher survole, un second ouvre la fiche ; deux doigts zooment.</dd>
+        <dt>Au toucher</dt><dd>Le périmètre et l’année restent visibles ; les autres réglages sont dans « Affichage » et « Filtres », repliés à l’arrivée comme sur ordinateur ; un premier toucher survole, un second ouvre la fiche ; deux doigts zooment.</dd>
       </dl>
       <p><strong>À savoir.</strong> Les textes du diagramme sont petits sur téléphone (voir les <a href="sources-et-methodes.html#limites">limites</a>) : zoomer, ou lire le <a href="#tableau">tableau des flux</a>, qui donne le même contenu à toute taille d’écran. « Explorer » et les fiches s’utilisent sans le diagramme.</p>
     </section>
@@ -251,7 +263,7 @@
       <h2 id="raccourcis-titre">Raccourcis clavier</h2>
       <p><strong>À quoi ça sert.</strong> Utiliser le site sans souris.</p>
       <dl>
-        <dt>Au clavier</dt><dd>Tab et Maj+Tab : parcourir les réglages et les nœuds · Entrée ou Espace : activer, ouvrir la fiche · Échap : fermer la fenêtre, puis quitter la présentation · / : explorer et rechercher · P : mode présentation. Un lien « Aller au diagramme », en tête de page, évite de parcourir les réglages.</dd>
+        <dt>Au clavier</dt><dd>Tab et Maj+Tab : parcourir les réglages et les nœuds · Entrée ou Espace : activer, ouvrir la fiche · Échap : fermer la fenêtre, puis le menu « Partager », puis quitter la présentation · / : explorer et rechercher · P : mode présentation · flèches droite et gauche : étape suivante ou précédente de la démo. Un lien « Aller au diagramme », en tête de page, évite de parcourir les réglages.</dd>
       </dl>
       <p><strong>À savoir.</strong> Le focus est toujours visible. Une fenêtre ouverte garde le focus jusqu’à sa fermeture, puis le rend au bouton qui l’a ouverte.</p>
     </section>

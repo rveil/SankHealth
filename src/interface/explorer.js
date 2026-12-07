@@ -1,6 +1,7 @@
-// « Explorer » : index des entités par type et recherche au clavier.
-// Chaque ligne ouvre la vue de l'entité (fiche et diagramme centré). Pleinement
-// utilisable au téléphone (liste, sans diagramme).
+// « Explorer » : porte d'entrée de l'outil. Questions de lecture (chacune ouvre
+// la vue qui y répond, avec un court texte), index des entités par type et
+// recherche au clavier. Chaque ligne d'entité ouvre sa vue (fiche et diagramme
+// centré). Pleinement utilisable au téléphone (liste, sans diagramme).
 
 import { Component } from 'preact';
 import { html } from './html.js';
@@ -9,6 +10,7 @@ import { fmt, pct } from '../format.js';
 import { indexDesEntites, rechercher, TYPES, SOUS_TYPES_ORGANISMES } from '../index-entites.js';
 import { md } from './organismes.js';
 import { dePerimetre } from './fiche.js';
+import { questions, allerEtape } from './parcours.js';
 
 export class Explorer extends Component {
   constructor(props) {
@@ -53,7 +55,7 @@ export class Explorer extends Component {
     const libType = type ? (TYPES.find(t => t.id === e.type) || {}).libelle : null;
     const organisme = e.type === 'organismes';
     const part = organisme ? e.champCourt : e.part != null ? `${pct(e.part, 1)} ${dePerimetre(M.PERIMETRES[e.perimetre].libelle)}` : M.PERIMETRES[e.perimetre].libelle;
-    return html`<li key=${e.type + e.id} class=${'hf-explorer-ligne' + (e.niveau ? ' sous' : '')}>
+    return html`<li key=${e.type + e.id} class=${'hf-explorer-ligne' + (e.niveau ? ' sous' : '') + (e.niveau > 1 ? ' sous2' : '')}>
       <button type="button" data-entite=${e.id} onClick=${() => this.ouvrir(e)}>
         <span class="nom">${e.libelle}${libType ? html`<span class="type"> · ${libType}</span>` : null}</span>
         <span class="hf-num montant">${e.montant != null ? (organisme ? md(e.montant) : fmt(e.montant)) : '—'}</span>
@@ -77,7 +79,7 @@ export class Explorer extends Component {
           <button type="button" class="hf-fermer" onClick=${fermer} aria-label="Fermer l’explorateur">×</button>
         </div>
         <div class="hf-recherche">
-          <label for="hf-recherche-champ">Rechercher un financeur, une profession, un poste, une destination, un organisme</label>
+          <label for="hf-recherche-champ">Rechercher un financeur, une profession, un poste, une destination, un organisme ; ou choisir une question</label>
           <input id="hf-recherche-champ" type="search" data-focus-initial autocomplete="off" spellcheck="false"
             placeholder="kiné, mutuelles, CPAM, MSA, IJ, hôpital…" value=${q}
             aria-describedby="hf-recherche-etat" ref=${el => { this.champ = el; }}
@@ -90,7 +92,13 @@ export class Explorer extends Component {
           ? (resultats.length
             ? html`<ul class="hf-explorer-liste" aria-label="Résultats">${resultats.map(e => this.ligne(e, { type: true }))}</ul>`
             : html`<p class="texte">Aucune entité ne correspond à « ${q} ». Essayez un autre terme ou parcourez l’index ci-dessous en effaçant la recherche.</p>`)
-          : TYPES.map(t => {
+          : [html`<section key="questions" class="hf-explorer-section" aria-labelledby="hf-ex-questions">
+              <h3 id="hf-ex-questions">Questions</h3>
+              <p class="hf-perspective-note">Chaque question ouvre la vue qui y répond, avec une courte lecture.</p>
+              <ul class="hf-explorer-liste">${questions(app).map(p => html`<li key=${p.id} class="hf-explorer-ligne question">
+                <button type="button" data-question=${p.id} onClick=${() => allerEtape(app, p, 0)}><span class="nom">${p.titre}</span><span class="type">${p.resume}</span></button>
+              </li>`)}</ul>
+            </section>`, ...TYPES.map(t => {
             const lignes = index.filter(e => e.type === t.id);
             if (!lignes.length) return null;
             return html`<section key=${t.id} class="hf-explorer-section" aria-labelledby=${'hf-ex-' + t.id}>
@@ -101,7 +109,7 @@ export class Explorer extends Component {
                 ? SOUS_TYPES_ORGANISMES.map(st => html`<h4 key=${st.id}>${st.libelle}</h4><ul class="hf-explorer-liste">${lignes.filter(e => e.sousType === st.id).map(e => this.ligne(e))}</ul>`)
                 : html`<ul class="hf-explorer-liste">${lignes.map(e => this.ligne(e))}</ul>`}
             </section>`;
-          })}
+          })]}
         <p class="hf-perspective-note">Montants de l’année ${S.year}, en milliards d’euros courants ; part du périmètre de rattachement (CSBM, sauf mention). Les destinations sont estimées (profils d’emploi des offreurs).</p>
       </div>
     <//>`;

@@ -2,6 +2,30 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.9.0 — 7 décembre 2026
+
+Offre de soins : trois niveaux de détail cohérents.
+
+- **Niveau 1 homogène** : la colonne détaillée des offreurs ne mêle plus un organisme (l'AP-HP) et des types d'établissements. L'AP-HP rejoint « CHU et CHR », et « Autres établissements publics », catégorie que l'ATIH ne distingue pas, rejoint « Centres hospitaliers ». Le poids de chacun des trois groupes hospitaliers publics (CHU et CHR, centres hospitaliers, ESPIC) est la part de son groupe dans les produits d'assurance maladie de l'ATIH (2022) : le partage interne sans source du prototype disparaît. Les montants des deux nœuds réunis égalent la somme des anciens (par exemple, en 2025, CHU et CHR : 34,5 Md€ ; centres hospitaliers : 47,7 Md€) ; les totaux par poste et par financeur ne changent pas.
+- **Niveau 2** (`detail_offreurs` de `data/consommation.json`, `src/niveaux.js`) : dans la vue isolée d'un offreur, « Détailler » le remplace par ses composantes, et un nœud « Autres » porte le reste éventuel (au plus douze nœuds). Composantes disponibles : centres hospitaliers par tranche de produits et ESPIC (CLCC, autres), d'après les parts de l'ATIH appliquées à la CSBM (estimation) ; médecins spécialistes (imagerie, autres soins), autres auxiliaires médicaux (orthophonistes, orthoptistes, pédicures-podologues, autres) et transports (ambulances et VSL, taxis), d'après les sous-postes des comptes de la santé de la DREES (montants publiés, sommés ou ajustés ; partage complémentaires et ménages des transports estimé). Les emplois d'une composante reprennent le profil de son offreur (hypothèse signalée). Groupes prévus, en attente de données : AP-HP et grands CHU, groupes de cliniques, généralistes à exercice particulier, spécialités médicales (lacunes de `data/organismes.json`).
+- **Navigation** : fil d'Ariane dans le bandeau de l'entité (famille › type › composante) pour remonter d'un niveau ; dans la vue isolée, la colonne des offreurs est au niveau de l'entité (une famille reste un seul nœud, sauf si elle est détaillée) ; un seul bandeau en vue isolée, au lieu des bandeaux « Vue filtrée » et « Vue centrée » superposés ; paramètre d'adresse `detailler=1`. « Explorer » liste les composantes sous leur offreur ; leur ligne ouvre la vue isolée et détaillée de l'offreur. Fiche d'une composante : méthode du montant, organisme de rattachement, hypothèse sur les emplois.
+- **Liens** : les adresses de la version 0.8.0 restent valides ; `entite=aphp` ouvre « CHU et CHR », `entite=autres_pub` « Centres hospitaliers » (`anciens_offreurs`).
+- **Correction** : une famille isolée alors que les offreurs étaient détaillés dans les réglages affichait tout le diagramme ; elle est désormais représentée par ses types.
+- **Tests** : sommes conservées à chaque niveau (toutes années, CSBM et DCSi, financeurs détaillés ou non), « Autres » égal au reste et plafond de nœuds (jeux fictifs), adresse, navigation dans le navigateur, accessibilité (WCAG 2.1 AA) et absence de défilement de la vue détaillée.
+
+## 0.8.0 — 7 décembre 2026
+
+Page d'accueil repensée et démo, à la suite de la relecture du site par l'auteur.
+
+- **Trois niveaux de commandes**, une vingtaine visibles à l'arrivée au lieu d'une quarantaine. Toujours visibles : le périmètre (les cases CSBM, ONDAM et DCSi, qui portent leur montant, sont le sélecteur), l'année, « Explorer » et « Démo ». Dans deux volets repliés à l'arrivée, qui s'ouvrent séparément : « Affichage » (détail, couleurs, comparaison, style) et « Filtres » (financeur, destination, profession) ; chaque bouton compte ses réglages modifiés. Dans le menu « Partager » : copie du lien, exports SVG, PNG et CSV, mode présentation.
+- **Étiquettes des filtres actifs** dans la barre d'outils, volet ouvert ou replié : un clic retire le filtre ou la comparaison.
+- **Un seul écran** : le diagramme occupe la hauteur restante de la fenêtre ; sur un écran d'ordinateur portable, titre, indicateurs, diagramme, légende et pied tiennent sans défilement. La légende est repliée sur une ligne (symbole des estimations et sources toujours visibles) et se déplie avec la note méthodologique ; l'aide des gestes passe dans une fenêtre « ? ».
+- **Alignements** : le diagramme part de la marge de la page, y compris quand il est réduit (volet déplié, tablette, téléphone) ; chaque titre de colonne part du bord de ses nœuds ; les cases de la bande des indicateurs ont les mêmes lignes ; la note méthodologique est alignée à gauche.
+- **Démo** : une lecture unique de sept vues commentées (qui paie, qui est payé, où va l'argent, filtres, périmètres), lancée par le bouton « Démo » ou par l'adresse terminée par `?demo`, avec les flèches du clavier. La carte de lecture se range à côté du diagramme sans le recouvrir.
+- **Questions** : les parcours par profil de lecteur (décideur public, professionnel de santé, grand public averti) sont remplacés par huit questions proposées en tête d'« Explorer », qui ouvrent chacune la vue qui y répond. Les liens des anciens parcours ouvrent la démo.
+- **Sans changement** : les données, les montants et l'adresse des vues (les liens déjà partagés restent valides).
+- **Tests** : l'instabilité des tests dans un navigateur est expliquée et corrigée. Après un changement de mise en page (mode présentation, volet), la zone du diagramme change d'abord et le dessin suit à l'image suivante ; le test du mode présentation mesurait parfois la taille des textes entre les deux. Les tests attendent désormais le redessin (`dessinAJour`, `tests/navigateur.mjs`) ; le test du zoom à la molette attend la borne au lieu d'un délai fixe.
+
 ## 0.7.0 — 6 décembre 2026
 
 Lot 5, organismes.

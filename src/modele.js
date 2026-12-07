@@ -28,6 +28,7 @@
 //        (montant par financeur détaillé, pour la vue détaillée des financeurs).
 
 import { combiner, provenance, HYPOTHESE } from './statut.js';
+import { creerNiveaux } from './niveaux.js';
 
 export const ID_NON_REPARTI = 'ecart_non_reparti';
 export const ID_EXCEDENT = 'ecart_excedent';
@@ -483,13 +484,17 @@ export function creerModele(donnees) {
   }
 
   // ---- Point d'entrée ------------------------------------------------------------
-  // opts : perimetre (csbm | ondam | dcsi), detailFin, detailOff, detailDest, ecarts.
+  // opts : perimetre (csbm | ondam | dcsi), detailFin, detailOff, detailDest, ecarts,
+  // detailMembres (offreur remplacé par ses membres de niveau 2, voir niveaux.js).
   function buildGraph(year, opts = {}) {
     const perimetre = opts.perimetre || 'csbm';
     if (perimetre === 'ondam') return attribuerProvenance(buildOndam(year));
     const base = buildDetailed(year, perimetre, opts);
-    if (!opts.detailOff) collapseActors(base);
+    if (!opts.detailOff && !opts.detailMembres) collapseActors(base);
     if (!opts.detailDest) collapseDest(base);
+    // niveau 2 : l'offreur detailMembres cède la place à ses membres (avant la
+    // ventilation des financeurs, qui lit le détail de chaque flux)
+    if (opts.detailMembres) NIVEAUX.detaillerGraphe(base, opts.detailMembres, year);
     if (opts.detailFin) splitFinanceurs(base);
     return attribuerProvenance(base);
   }
@@ -554,8 +559,11 @@ export function creerModele(donnees) {
     return liste;
   }
 
+  // ---- Niveaux de détail des offreurs (familles, types, membres) ----------------
+  const NIVEAUX = creerNiveaux(donnees, { FINANCEURS, FIN_DETAIL, AGG_ACTEURS, AGG_ACTEUR_MAP, ACTEURS, DESTINATIONS, AGG_DEST, AGG_DEST_MAP });
+
   return {
-    YEARS, DEFAULT_YEAR, FINANCEURS, FIN_IDS, FIN_DETAIL, SECU_SET, CATS, GROUPS, DESTINATIONS, ACTEURS, PERIMETRES, PROFESSIONS,
+    YEARS, DEFAULT_YEAR, NIVEAUX, FINANCEURS, FIN_IDS, FIN_DETAIL, SECU_SET, CATS, GROUPS, DESTINATIONS, ACTEURS, PERIMETRES, PROFESSIONS,
     AGG_ACTEURS, AGG_DEST, AGG_ACTEUR_MAP, SO, ID_NON_REPARTI, ID_EXCEDENT, ID_ECART_ONDAM,
     IMPORTS, IMPORTS_F, PROFILS, ONDAM_FINANCEUR,
     buildGraph, buildBase, buildOndam, importations, importationsFourchette, ecartsProfils, sourcesEmploi,

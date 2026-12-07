@@ -2770,7 +2770,7 @@
       "libelle": "CHU et CHR (AP-HP vraisemblablement comprise)",
       "court": "CHU et CHR (AP-HP vraisemblablement comprise)",
       "type": "categorie_etablissements",
-      "noeuds": ["aphp", "chu_chr"],
+      "noeuds": ["chu_chr"],
       "champ": "Produits versés par l’assurance maladie (titre 1 des comptes financiers, y compris forfaits et dotations, donc au-delà des seuls soins de la CSBM : MIGAC, aide à la contractualisation, etc.), établissements répondants de la catégorie. Champ de l’ATIH, distinct de la dépense hospitalière publique de la CSBM.",
       "mesures": [
         {
@@ -2864,7 +2864,7 @@
       "libelle": "Centres hospitaliers de moins de 20 M€ de produits",
       "court": "CH < 20 M€",
       "type": "categorie_etablissements",
-      "noeuds": ["ch", "autres_pub"],
+      "noeuds": ["ch"],
       "champ": "Produits versés par l’assurance maladie (titre 1 des comptes financiers, y compris forfaits et dotations, donc au-delà des seuls soins de la CSBM : MIGAC, aide à la contractualisation, etc.), établissements répondants de la catégorie. Champ de l’ATIH, distinct de la dépense hospitalière publique de la CSBM.",
       "mesures": [
         {
@@ -2958,7 +2958,7 @@
       "libelle": "Centres hospitaliers de 20 à 70 M€ de produits",
       "court": "CH 20-70 M€",
       "type": "categorie_etablissements",
-      "noeuds": ["ch", "autres_pub"],
+      "noeuds": ["ch"],
       "champ": "Produits versés par l’assurance maladie (titre 1 des comptes financiers, y compris forfaits et dotations, donc au-delà des seuls soins de la CSBM : MIGAC, aide à la contractualisation, etc.), établissements répondants de la catégorie. Champ de l’ATIH, distinct de la dépense hospitalière publique de la CSBM.",
       "mesures": [
         {
@@ -3052,7 +3052,7 @@
       "libelle": "Centres hospitaliers de 70 à 150 M€ de produits",
       "court": "CH 70-150 M€",
       "type": "categorie_etablissements",
-      "noeuds": ["ch", "autres_pub"],
+      "noeuds": ["ch"],
       "champ": "Produits versés par l’assurance maladie (titre 1 des comptes financiers, y compris forfaits et dotations, donc au-delà des seuls soins de la CSBM : MIGAC, aide à la contractualisation, etc.), établissements répondants de la catégorie. Champ de l’ATIH, distinct de la dépense hospitalière publique de la CSBM.",
       "mesures": [
         {
@@ -3146,7 +3146,7 @@
       "libelle": "Centres hospitaliers de plus de 150 M€ de produits",
       "court": "CH > 150 M€",
       "type": "categorie_etablissements",
-      "noeuds": ["ch", "autres_pub"],
+      "noeuds": ["ch"],
       "champ": "Produits versés par l’assurance maladie (titre 1 des comptes financiers, y compris forfaits et dotations, donc au-delà des seuls soins de la CSBM : MIGAC, aide à la contractualisation, etc.), établissements répondants de la catégorie. Champ de l’ATIH, distinct de la dépense hospitalière publique de la CSBM.",
       "mesures": [
         {
@@ -3427,8 +3427,8 @@
       "id": "aphp",
       "libelle": "AP-HP",
       "court": "AP-HP",
-      "type": "categorie_etablissements",
-      "noeuds": ["aphp"],
+      "type": "etablissement",
+      "noeuds": ["chu_chr"],
       "champ": "Produits versés par l’assurance maladie (titre 1) de l’AP-HP : non relevés.",
       "absence": "non publié à cette maille dans les sources consultées (la note de l’ATIH ne l’isole pas et la rattache vraisemblablement à la catégorie « CHU » ; son compte financier n’a pas pu être consulté)",
       "mesures": [],
@@ -3994,7 +3994,7 @@
     {
       "id": "hopitaux_publics",
       "libelle": "Secteur hospitalier public et ESPIC",
-      "noeuds": ["aphp", "chu_chr", "ch", "autres_pub", "espic"],
+      "noeuds": ["chu_chr", "ch", "espic"],
       "membres": ["chu", "ch_moins_20", "ch_20_70", "ch_70_150", "ch_plus_150", "espic_hors_clcc", "clcc"],
       "champ": "Produits versés par l’assurance maladie (titre 1) des établissements publics et privés à but non lucratif répondants, ATIH ; à comparer au financement par la Sécurité sociale du poste « Soins hospitaliers publics » (p11000) de la CSBM.",
       "total_source": [
@@ -4056,22 +4056,20 @@
         "source": "prototype",
         "reference": "Prototype d’origine : montants 2023 des offreurs aphp, chu_chr, ch, autres_pub et espic de data/consommation.json (drees.poids) avant le lot 5 (commit 170de82), sans référence documentée.",
         "date_controle": null,
-        "methode": "Poids de chaque offreur dans la répartition du poste « Soins hospitaliers publics » avant le lot 5 : montants 2023 saisis à la main dans le prototype d’origine, sans source documentée (9,5 ; 30 ; 45 ; 9,2 ; 6), ramenés à leur somme."
+        "methode": "Poids de chaque offreur dans la répartition du poste « Soins hospitaliers publics » avant le lot 5 : montants 2023 saisis à la main dans le prototype d’origine, sans source documentée (9,5 ; 30 ; 45 ; 9,2 ; 6), ramenés à leur somme. Les offreurs « aphp » et « autres_pub » ne sont plus des nœuds du diagramme depuis la version 0.9.0."
       },
       "poids_appliques": {
-        "valeurs": {"aphp": 0.086378, "chu_chr": 0.272772, "ch": 0.411846, "autres_pub": 0.0842, "espic": 0.144804},
+        "valeurs": {"chu_chr": 0.35915, "ch": 0.496046, "espic": 0.144804},
         "unite": "part",
         "annee": 2022,
         "statut": "estime",
         "source": "atih_cf_2022",
         "reference": "ATIH, notes d’analyse des comptes financiers 2022 (p. 27 du PDF) et 2021 (p. 21), tableau « Champ complet » de l’annexe 1, colonne « Produits Assurance Maladie » ; voir data/organismes.json, catégories d’établissements.",
         "date_controle": null,
-        "methode": "Poids repris dans data/consommation.json (drees.poids de chaque offreur) : parts ATIH 2022 des groupes CHU, centres hospitaliers et ESPIC, partagées à l’intérieur des deux premiers groupes selon les proportions du prototype (partage non publié dans les sources lues). Voir le détail et les fourchettes dans consommation.json.",
+        "methode": "Poids repris dans data/consommation.json (drees.poids de chaque offreur) : parts ATIH 2022 des groupes CHU, centres hospitaliers et ESPIC. Voir le détail et les fourchettes dans consommation.json. Jusqu’à la version 0.8.0, l’AP-HP et les « autres établissements publics » étaient isolés à l’intérieur des deux premiers groupes selon les proportions du prototype (voir poids_avant).",
         "fourchette": {
-          "aphp": [0.064783, 0.111275],
-          "chu_chr": [0.251177, 0.303372],
-          "ch": [0.39013, 0.432897],
-          "autres_pub": [0.063042, 0.10525],
+          "chu_chr": [0.35915, 0.370137],
+          "ch": [0.4952, 0.496046],
           "espic": [0.134663, 0.144804]
         }
       }
@@ -4105,9 +4103,24 @@
     },
     {
       "id": "etablissements_aphp",
-      "libelle": "Établissements : AP-HP isolée des autres CHU",
-      "motif": "non publié à cette maille dans les sources consultées ; compte financier de l’AP-HP (aphp.fr) inaccessible depuis l’environnement de travail.",
+      "libelle": "Établissements : AP-HP, AP-HM, Hospices civils de Lyon et autres CHU isolés (niveau 2 de « CHU et CHR »)",
+      "motif": "non publié à cette maille dans les sources consultées ; compte financier de l’AP-HP (aphp.fr) inaccessible depuis l’environnement de travail. À collecter : produits versés par l’assurance maladie (titre 1) de chaque établissement, rapportés à ceux de la catégorie « CHU » de l’ATIH la même année.",
       "source": "aphp_cf_2023"
+    },
+    {
+      "id": "cliniques_groupes",
+      "libelle": "Cliniques privées : principaux groupes (niveau 2 de « Cliniques privées »)",
+      "motif": "source non consultée. À collecter : chiffre d’affaires ou produits de l’assurance maladie de chaque groupe, rapportés à ceux de l’ensemble des cliniques privées à but lucratif dans le même champ et la même année."
+    },
+    {
+      "id": "mg_mep",
+      "libelle": "Médecins généralistes : médecins à exercice particulier (MEP) et hors MEP (niveau 2 de « Médecins généralistes »)",
+      "motif": "source non consultée. À collecter : honoraires des généralistes MEP et hors MEP (par exemple, données de l’assurance maladie sur les honoraires des professionnels de santé libéraux), dans le même champ et la même année."
+    },
+    {
+      "id": "ms_specialites",
+      "libelle": "Médecins spécialistes : spécialités médicales (niveau 2 de « Médecins spécialistes »)",
+      "motif": "source non consultée. À collecter : honoraires par spécialité, dans le même champ et la même année ; ils remplaceraient le détail actuel par activité (soins de spécialistes, imagerie), tiré des comptes de la santé."
     },
     {
       "id": "etablissements_2023_2025",

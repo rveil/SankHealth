@@ -12,8 +12,9 @@ const ligne = (g, id) => g.lignes.find(l => l.id === id);
 
 test('nœuds avec organismes : financeurs et offreurs', () => {
   const n = Object.fromEntries(noeudsAvecOrganismes(donnees).map(x => [x.noeud, x.organismes]));
-  for (const id of ['secu', 'amc', 'aphp', 'chu_chr', 'ch', 'autres_pub', 'espic', 'cliniques']) assert.ok(n[id] > 0, id);
-  assert.ok(!('menages' in n));
+  for (const id of ['secu', 'amc', 'chu_chr', 'ch', 'espic', 'cliniques']) assert.ok(n[id] > 0, id);
+  // depuis la version 0.9.0, l'AP-HP et les autres établissements publics ne sont plus des nœuds
+  for (const id of ['menages', 'aphp', 'autres_pub']) assert.ok(!(id in n), id);
 });
 
 test('montant du nœud : financeur détaillé, financeur regroupé, offreur', () => {
@@ -89,7 +90,7 @@ test('organismes complémentaires : mêmes champs, somme exacte, comptes de la D
 });
 
 test('hôpitaux publics : la décomposition par catégorie retrouve le nœud à partir de 2022, avec ses limites avant', () => {
-  for (const noeud of ['aphp', 'chu_chr', 'ch', 'autres_pub', 'espic']) {
+  for (const noeud of ['chu_chr', 'ch', 'espic']) {
     for (const annee of ANNEES) {
       const g = decomposerNoeud(donnees, noeud, annee).groupes[0];
       const tol = annee === 2021 ? 0.1 * g.montantNoeud.valeur : 2e-3; // 2021 : parts ATIH 2021 (couverture des ESPIC à 92 %) ≠ poids fondés sur 2022, écart visible
@@ -103,11 +104,13 @@ test('hôpitaux publics : la décomposition par catégorie retrouve le nœud à 
       }
     }
   }
-  // AP-HP : seul le montant rapporté de la catégorie CHU existe ; aucun montant propre n'est inventé
-  const apHp = decomposerNoeud(donnees, 'aphp', 2022).groupes[0];
-  assert.deepEqual(apHp.lignes.map(l => l.id).sort(), ['aphp', 'chu']);
-  assert.match(ligne(apHp, 'aphp').absence, /non publié à cette maille/);
-  assert.equal(ligne(apHp, 'chu').montantRapporte.fraction > 0 && ligne(apHp, 'chu').montantRapporte.fraction < 0.5, true);
+  // CHU et CHR : la catégorie CHU de l'ATIH couvre tout le nœud ; l'AP-HP y est rattachée sans montant inventé
+  const chu = decomposerNoeud(donnees, 'chu_chr', 2022).groupes[0];
+  assert.deepEqual(chu.lignes.map(l => l.id).sort(), ['aphp', 'chu']);
+  assert.match(ligne(chu, 'aphp').absence, /non publié à cette maille/);
+  assert.equal(ligne(chu, 'aphp').montantRapporte, null);
+  assert.equal(ligne(chu, 'chu').montantRapporte.fraction, undefined, 'une catégorie, un nœud : pas de partage');
+  assert.ok(proche(ligne(chu, 'chu').montantRapporte.valeur, chu.montantNoeud.valeur, 2e-3));
   // écart de champ : produits ATIH et financement de la CSBM, affichés tels quels
   const e = decomposerNoeud(donnees, 'ch', 2022).groupes[0].ecartsChamp.find(x => x.nom === 'ecart_champ');
   assert.ok(e && proche(e.ecart, e.total_source - e.montant_noeud, 2e-6));
@@ -131,7 +134,7 @@ test('cliniques privées : montant du poste p12000, pas de part', () => {
 test('fiche d’un organisme : une ligne par année et par nœud', () => {
   const f = ficheOrganisme(donnees, 'chu');
   assert.deepEqual(f.annees.map(a => a.annee), ANNEES);
-  assert.deepEqual(f.annees[0].noeuds.map(n => n.noeud), ['aphp', 'chu_chr']);
+  assert.deepEqual(f.annees[0].noeuds.map(n => n.noeud), ['chu_chr']);
   const f2 = ficheOrganisme(donnees, 'regime_general', [2025]);
   assert.equal(f2.annees[0].noeuds.length, 1);
   assert.ok(f2.annees[0].noeuds[0].part.valeur > 0.9);

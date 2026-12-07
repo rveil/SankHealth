@@ -5,7 +5,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { SAUT, demarrer, ouvrir, debordement } from './navigateur.mjs';
+import { SAUT, demarrer, ouvrir, debordement, partager, dessinAJour } from './navigateur.mjs';
 
 const AGREGATS = JSON.parse(fs.readFileSync(new URL('../data/agregats.json', import.meta.url), 'utf8'));
 const DEF = String(AGREGATS.annee_par_defaut);
@@ -75,7 +75,9 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       const isoles = await page.locator('[data-noeud]').count();
       assert.ok(isoles < tous, `sous-graphe : ${isoles} nœuds sur ${tous}`);
       assert.ok(!(await page.locator('[data-noeud="agg_es_pub"]').count()), 'les hôpitaux ne sont pas dans le sous-graphe des pharmacies');
-      assert.match(await page.locator('.hf-filtre').textContent(), /flux de « Pharmacies/);
+      // vue isolée : un seul bandeau (celui de l'entité), sans bandeau « Vue filtrée »
+      assert.match(await bandeau.textContent(), /Vue isolée : « Pharmacies/);
+      assert.equal(await page.locator('.hf-filtre').count(), 0);
       // le lien ouvert dans un autre onglet donne la même vue
       const autre = await contexte.newPage();
       await autre.goto(page.url());
@@ -85,6 +87,71 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       await bandeau.getByRole('button', { name: 'Quitter la vue' }).click();
       assert.equal(parametres().get('entite'), null);
       assert.equal(await page.locator('[data-noeud]').count(), tous);
+    });
+
+    // Trois niveaux de détail des offreurs : famille › type › membre.
+    await t.test('niveaux de détail : « Détailler », fil d’Ariane, membre, anciens liens, Explorer', async () => {
+      const bandeau = page.locator('.hf-entite');
+      const colonne1 = () => page.locator('[data-noeud][data-col="1"]').evaluateAll(ns => ns.map(n => n.dataset.noeud).sort());
+      await page.goto(env.adresse + '?entite=ch&isoler=1');
+      await page.waitForSelector('[data-noeud="ch"]');
+      assert.match(await bandeau.textContent(), /Vue isolée : Hôpitaux du secteur public.*« Centres hospitaliers »/s);
+      assert.equal(await page.locator('.hf-bandeau').count(), 1, 'vue isolée : un seul bandeau');
+      const detailler = bandeau.getByRole('button', { name: 'Détailler' });
+      assert.equal(await detailler.getAttribute('aria-pressed'), 'false');
+      await detailler.click();
+      await page.waitForSelector('[data-noeud="ch_moins_20"]');
+      await dessinAJour(page);
+      assert.equal(parametres().get('detailler'), '1');
+      assert.equal(await detailler.getAttribute('aria-pressed'), 'true');
+      assert.deepEqual(await colonne1(), ['ch_20_70', 'ch_70_150', 'ch_moins_20', 'ch_plus_150']);
+      assert.equal(await bandeau.locator('[aria-current="location"]').textContent(), '« Centres hospitaliers »');
+      assert.match(await bandeau.textContent(), /détail par tranche de produits/);
+      // un membre : ses flux, parmi les membres de l'offreur ; fiche de niveau 2
+      await page.locator('[data-noeud="ch_70_150"]').click();
+      await fenetre.waitFor();
+      assert.equal(parametres().get('entite'), 'ch_70_150');
+      assert.equal(parametres().get('detailler'), null);
+      assert.match(await fenetre.textContent(), /Niveau 2 · Centres hospitaliers.*appliquée au montant de l’offreur.*Emplois : faute de profil propre/s);
+      await page.getByRole('button', { name: 'Voir dans le diagramme' }).click();
+      await fenetre.waitFor({ state: 'detached' });
+      assert.deepEqual(await colonne1(), ['ch_70_150']);
+      assert.deepEqual(await bandeau.locator('.hf-ariane li').allTextContents(), ['Hôpitaux du secteur public (dont ESPIC)', 'Centres hospitaliers', '« Centres hospitaliers de 70 à 150 M€ de produits »']);
+      // remonter d'un niveau : l'offreur, détaillé ; puis la famille, détaillée par type
+      await bandeau.getByRole('button', { name: 'Centres hospitaliers', exact: true }).click();
+      await page.waitForSelector('[data-noeud="ch_moins_20"]');
+      assert.equal(parametres().get('entite'), 'ch');
+      assert.equal(parametres().get('detailler'), '1');
+      await bandeau.getByRole('button', { name: /^Hôpitaux du secteur public/ }).click();
+      await page.waitForSelector('[data-noeud="chu_chr"]');
+      assert.equal(parametres().get('entite'), 'agg_es_pub');
+      assert.deepEqual(await colonne1(), ['ch', 'chu_chr', 'espic']);
+      // regrouper : la famille en un nœud
+      await detailler.click();
+      await page.waitForSelector('[data-noeud="agg_es_pub"]');
+      assert.equal(parametres().get('detailler'), null);
+      // quitter l'isolement d'un membre revient à son offreur
+      await page.goto(env.adresse + '?entite=clcc');
+      await page.waitForSelector('[data-noeud="clcc"]');
+      assert.equal(parametres().get('isoler'), '1', 'un membre n’existe que dans la vue isolée');
+      await bandeau.getByRole('button', { name: 'N’afficher que ses flux' }).click();
+      await page.waitForSelector('[data-noeud="espic"]');
+      assert.equal(parametres().get('entite'), 'espic');
+      assert.equal(parametres().get('isoler'), null);
+      // ancien lien (version 0.8.0) : l'offreur qui absorbe l'AP-HP
+      await page.goto(env.adresse + '?entite=aphp&isoler=1');
+      await page.waitForSelector('[data-noeud="chu_chr"]');
+      assert.equal(parametres().get('entite'), 'chu_chr');
+      assert.deepEqual(await colonne1(), ['chu_chr']);
+      // Explorer : un membre ouvre la vue isolée et détaillée de son offreur
+      await page.locator('body').press('/');
+      await page.getByLabel(/Rechercher un financeur/).fill('taxis');
+      await page.locator('.hf-explorer-liste [data-entite="taxis"]').click();
+      await page.waitForSelector('[data-noeud="taxis"]');
+      assert.equal(parametres().get('entite'), 'transports');
+      assert.equal(parametres().get('detailler'), '1');
+      assert.deepEqual(await colonne1(), ['ambulances_vsl', 'taxis']);
+      assert.equal(await debordement(page), 0);
     });
 
     await t.test('une entité détaillée affiche la colonne détaillée', async () => {
@@ -100,7 +167,7 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       await contexte.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: env.origine });
       await page.goto(env.adresse + '?perimetre=ondam');
       await page.waitForSelector('[data-noeud]');
-      await page.getByRole('button', { name: 'Copier le lien' }).click();
+      await partager(page, 'Copier le lien');
       await page.getByRole('button', { name: 'Lien copié' }).waitFor();
       assert.equal(await page.evaluate(() => navigator.clipboard.readText()), page.url());
     });
@@ -197,7 +264,7 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
     });
 
     await t.test('téléphone : le lien d’une vue d’entité montre son montant sans défilement', async () => {
-      const { page: tel, contexte: ctel } = await ouvrir(env, { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+      const { page: tel, contexte: ctel } = await ouvrir(env, { volet: 'replie', viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
       await tel.goto(env.adresse + '?entite=mk');
       await tel.waitForSelector('[data-noeud]');
       const bandeau = tel.locator('.hf-entite');
@@ -208,49 +275,104 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       await ctel.close();
     });
 
-    await t.test('parcours : choix, étapes, lien, montants injectés', async () => {
+    await t.test('démo : bouton, étapes, flèches du clavier, lien, montants injectés', async () => {
       await page.goto(env.adresse);
       await page.waitForSelector('[data-noeud]');
-      await page.getByRole('button', { name: 'Parcours', exact: true }).click();
-      await page.locator('[data-parcours="decideur"]').click();
+      await page.getByRole('button', { name: 'Démo', exact: true }).click();
       const carte = page.locator('.hf-carte-parcours');
       await carte.waitFor();
-      assert.match(await carte.textContent(), /étape 1 sur 6.*CSBM.*\d+\s?Md€/s);
-      assert.equal(parametres().get('parcours'), 'decideur');
+      assert.match(await carte.textContent(), /étape 1 sur 7.*CSBM.*\d+\s?Md€/s);
+      assert.equal(parametres().get('parcours'), 'demo');
       assert.equal(parametres().get('etape'), '1');
+      // la carte se range à côté du diagramme, sans le recouvrir
+      const [d, c] = [await page.locator('.hf-diagramme').boundingBox(), await carte.boundingBox()];
+      assert.ok(c.x >= d.x + d.width - 0.5, `carte à droite du diagramme (${d.x + d.width} ; ${c.x})`);
       await carte.getByRole('button', { name: 'Suivant →' }).click();
       assert.equal(parametres().get('etape'), '2');
-      assert.equal(parametres().get('detail'), 'fin', 'l’étape fixe l’état de l’outil');
+      assert.equal(parametres().get('couleurs'), 'amont', 'l’étape fixe l’état de l’outil');
       assert.doesNotMatch(await carte.textContent(), /\{\w+\}/, 'aucun gabarit non résolu');
+      // flèches du clavier : étape suivante, étape précédente
+      await page.locator('body').click({ position: { x: 5, y: 5 } });
+      await page.keyboard.press('ArrowRight');
+      await page.waitForFunction(() => new URLSearchParams(location.search).get('etape') === '3');
+      assert.equal(parametres().get('entite'), 'agg_es_pub');
+      await page.keyboard.press('ArrowLeft');
+      await page.waitForFunction(() => new URLSearchParams(location.search).get('etape') === '2');
       // le lien d'une étape rouvre la même étape
       const autre = await contexte.newPage();
       await autre.goto(page.url());
       await autre.locator('.hf-carte-parcours').waitFor();
-      assert.match(await autre.locator('.hf-carte-parcours').textContent(), /étape 2 sur 6/);
+      assert.match(await autre.locator('.hf-carte-parcours').textContent(), /étape 2 sur 7/);
       await autre.close();
       await page.goBack();
-      await page.waitForFunction(() => new URLSearchParams(location.search).get('etape') === '1');
-      await carte.getByRole('button', { name: 'Quitter le parcours' }).click();
+      await page.waitForFunction(() => new URLSearchParams(location.search).get('etape') === '3');
+      await carte.getByRole('button', { name: 'Quitter la démo' }).click();
+      assert.equal(await carte.count(), 0);
+      assert.equal(parametres().get('parcours'), null);
+      // dernière étape : retour à la vue par défaut, « Terminer » ferme la carte
+      await page.goto(env.adresse + '?demo=7');
+      await carte.waitFor();
+      assert.match(await carte.textContent(), /étape 7 sur 7/);
+      await carte.getByRole('button', { name: 'Terminer' }).click();
+      assert.equal(await carte.count(), 0);
+      assert.equal(page.url(), env.adresse, 'vue par défaut');
+    });
+
+    await t.test('questions d’« Explorer » : vue, carte, retour aux questions', async () => {
+      await page.goto(env.adresse);
+      await page.waitForSelector('[data-noeud]');
+      await page.getByRole('button', { name: 'Explorer', exact: true }).click();
+      const questions = page.locator('[data-question]');
+      assert.ok(await questions.count() >= 6);
+      await page.locator('[data-question="reste-a-charge"]').click();
+      await fenetre.waitFor({ state: 'detached' });
+      const carte = page.locator('.hf-carte-parcours');
+      await carte.waitFor();
+      assert.match(await carte.textContent(), /^\s*Question.*Que reste-t-il à la charge des ménages \?.*\d+\s?Md€/s);
+      assert.doesNotMatch(await carte.textContent(), /étape/);
+      assert.equal(parametres().get('parcours'), 'reste-a-charge');
+      assert.equal(parametres().get('financeur'), 'menages');
+      assert.match(await page.locator('.hf-filtre').textContent(), /Vue filtrée/);
+      await carte.getByRole('button', { name: 'Autres questions' }).click();
+      await fenetre.waitFor();
+      assert.equal(await carte.count(), 0);
+      await page.locator('[data-question="arrets-de-travail"]').click();
+      await carte.waitFor();
+      assert.equal(parametres().get('perimetre'), 'ondam');
+      assert.equal(parametres().get('entite'), 'ij');
+      assert.equal(parametres().get('financeur'), null, 'une question repart de la vue par défaut');
+      await carte.getByRole('button', { name: 'Fermer la question' }).click();
       assert.equal(await carte.count(), 0);
       assert.equal(parametres().get('parcours'), null);
     });
 
-    // Relecture de supervision : un lien qui ne porte que le parcours applique
-    // l'état de l'étape affichée.
-    await t.test('parcours : un lien direct applique l’état de l’étape', async () => {
-      for (const [q, etape, entite] of [['?parcours=professionnel', '1', 'agg_med'], ['?parcours=professionnel&etape=3', '3', 'mk']]) {
+    // Un lien qui ne porte que la lecture applique l'état de l'étape affichée ;
+    // les liens des anciens parcours par profil de lecteur ouvrent la démo.
+    await t.test('démo : lien direct, raccourci « ?demo », anciens liens de parcours', async () => {
+      for (const [q, etape, entite] of [['?parcours=demo&etape=3', '3', 'agg_es_pub'], ['?demo=3', '3', 'agg_es_pub']]) {
         await page.goto(env.adresse + q);
         await page.locator('.hf-carte-parcours').waitFor();
         assert.match(await page.locator('.hf-carte-parcours').textContent(), new RegExp('étape ' + etape + ' sur'));
         assert.equal(parametres().get('entite'), entite, `${q} : adresse complétée`);
+        assert.equal(parametres().get('parcours'), 'demo');
         assert.equal(parametres().get('etape'), etape);
         assert.equal(await page.locator(`[data-noeud="${entite}"]`).getAttribute('class'), 'hf-noeud entite', `${q} : entité mise en avant`);
         assert.match(await page.locator('.hf-entite').textContent(), /Vue centrée sur/);
       }
+      for (const q of ['?parcours=decideur&etape=3', '?parcours=professionnel', '?parcours=grand_public&etape=2', '?demo']) {
+        await page.goto(env.adresse + q);
+        await page.locator('.hf-carte-parcours').waitFor();
+        assert.match(await page.locator('.hf-carte-parcours').textContent(), /Démo · étape 1 sur 7/, q);
+        assert.equal(parametres().get('parcours'), 'demo', q);
+      }
       // précédent : revient à l'adresse précédente, sans entrée ajoutée par la complétion
+      await page.goto(env.adresse + '?demo=3');
+      await page.locator('.hf-carte-parcours').waitFor();
+      await page.goto(env.adresse + '?demo=5');
+      await page.waitForFunction(() => new URLSearchParams(location.search).get('financeur') === 'menages');
       await page.goBack();
-      await page.waitForFunction(() => new URLSearchParams(location.search).get('etape') === '1');
-      assert.equal(parametres().get('entite'), 'agg_med');
+      await page.waitForFunction(() => new URLSearchParams(location.search).get('etape') === '3');
+      assert.equal(parametres().get('entite'), 'agg_es_pub');
     });
 
     await t.test('aucune requête hors origine, aucune erreur en console', () => {

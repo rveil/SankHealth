@@ -40,10 +40,15 @@ export function rendreDiagramme(app) {
   const isOndam = S.perimetre === 'ondam';
   const ondamMode = S.perimetre !== 'csbm';
   const { W, H } = app.taille();
-  const dims = { w: W, h: H, padL: 118, padR: 322, padY: 26, nodeW: 13, gap: 5, groupGap: isOndam ? 44 : 16 };
   // graphe de la vue : niveau de détail effectif, filtres (lot 3)
   const vue = grapheDeLaVue(modele, S);
   const det = vue.detail;
+  // marge gauche : celle de la page (24 px, 16 px sur petit écran), convertie
+  // en unités du dessin quand celui-ci est réduit, pour aligner le diagramme
+  // sur les bandes au-dessus ; marge droite : la place des libellés de la
+  // dernière colonne, et des accolades quand les destinations sont détaillées
+  const padL = Math.min(60, (S.marge || 24) * (S.Wc > 0 ? W / S.Wc : 1));
+  const dims = { w: W, h: H, padL, padR: ondamMode || det.dest ? 322 : 200, padY: 26, nodeW: 13, gap: 5, groupGap: isOndam ? 44 : 16 };
   const g = computeGraph(vue.graphe, dims, S.yOver, modele.GROUPS);
   app.vue = vue;
   app.graph = g;
@@ -108,7 +113,7 @@ export function rendreDiagramme(app) {
     const taille = n.col === 0 && !ecart ? 12.5 : 11.5, poids = n.col === 0 && !ecart ? 700 : 600;
     const txt0 = n.kind === 'dest' ? tronquer(n.label, 30) : n.label;
     const xTexte = n.x + n.w + 6;
-    const txt = ecart ? txt0 : ajusterLibelle(txt0, taille, poids, limiteDroite(n) - xTexte, financeursCourts[n.id]);
+    const txt = ecart ? txt0 : ajusterLibelle(txt0, taille, poids, limiteDroite(n) - xTexte, financeursCourts[n.id] || n.court);
     // nœud d'écart : libellé et montant sur une seule ligne, pour rester dans
     // l'emprise du nœud (souvent placé en bas de colonne)
     const valeurEcart = ecart ? html`<tspan font-style="normal" font-size="10.5">${' · ' + fmt(n.value)}</tspan>` : null;
@@ -120,8 +125,9 @@ export function rendreDiagramme(app) {
     if (!soSeul) libelles.push(html`<text key=${'l' + n.id} data-col=${n.col} x=${xTexte} y=${big ? cy - 1 : cy + 3} text-anchor="start"
       font-size=${taille} font-weight=${poids}
       font-style=${ecart ? 'italic' : null} fill=${ecart ? P.muted : P.ink} ...${lc}>${txt}${valeurEcart}</text>`);
-    // montant du nœud : toujours si sa colonne est agrégée, au survol seulement si elle est détaillée
-    const colDetailed = (n.kind === 'financeur' && det.fin) || (n.kind === 'acteur' && det.off) || (n.kind === 'dest' && det.dest);
+    // montant du nœud : toujours si sa colonne est agrégée, au survol seulement
+    // si elle est détaillée ; dans la vue isolée, toujours pour les offreurs
+    const colDetailed = (n.kind === 'financeur' && det.fin) || (n.kind === 'acteur' && det.off && !vue.filtres.entite) || (n.kind === 'dest' && det.dest);
     const showVal = isOndam || ecart ? false : (!colDetailed || hov === n.id);
     if (showVal && (big || hov === n.id)) {
       obstacles.push(boiteTexte(n.x + n.w + 6, cy + 11, fmt(n.value) + ecartNoeud(n), 10.5, 600));
@@ -163,7 +169,8 @@ export function rendreDiagramme(app) {
   const capT = ondamMode ? ['FINANCEURS', col1Cap, '', ''] : ['FINANCEURS', col1Cap, capInterm, 'DESTINATIONS'];
   const capCols = ondamMode ? [0, 1] : [0, 1, 2, 3];
   const cap = (key, x, anchor, texte) => html`<text key=${key} x=${x} y="13" text-anchor=${anchor} font-size="10.5" font-weight="700" letter-spacing="0.1em" fill=${P.muted} font-family=${POLICE}>${texte}</text>`;
-  const titres = capCols.map(c => cap('cap' + c, g.colX(c) + dims.nodeW / 2, c === 3 ? 'end' : 'start', capT[c]));
+  // chaque titre part du bord gauche de sa colonne de nœuds
+  const titres = capCols.map(c => cap('cap' + c, g.colX(c), 'start', capT[c]));
   if (isOndam) titres.push(cap('capO', g.colX(1) + 170, 'start', 'SOUS-OBJECTIFS ONDAM'));
 
   // ----- montants des flux : au survol d'un nœud, ou dans une vue filtrée -----

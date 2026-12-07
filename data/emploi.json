@@ -95,7 +95,7 @@
     {
       "id": "etab_public",
       "libelle": "Secteur public hospitalier (établissements publics et ESPIC)",
-      "applique_a": ["aphp", "chu_chr", "ch", "autres_pub", "espic"],
+      "applique_a": ["chu_chr", "ch", "espic"],
       "description": "Structure des coûts du secteur public hospitalier des comptes de la santé, qui regroupe les établissements publics et la majorité des ESPIC.",
       "composantes": [
         {
