@@ -48,7 +48,12 @@ export const EXTRAIT = 'sources/drees-fiches/cns-2026-ouvrage-remunerations-extr
 // par compartiment, tous secteurs) : version 0.16.0
 export const EXTRAIT_PLFSS = 'sources/plfss/plfss-2026-annexe6-extrait.txt';
 export const SOURCE_PLFSS = 'plfss_2026_annexe6';
-export const EXTRAITS = { cns: EXTRAIT, plfss: EXTRAIT_PLFSS };
+// Dotation socle des MERRI (version 0.19.0) : montant 2024 (classeur de
+// l'annexe 6 du PLFSS 2027, feuille « Détail des MIG ») et parts par catégorie
+// d'établissement en 2023 (Académie nationale de médecine, 2024).
+export const EXTRAIT_MIG = 'sources/plfss/plfss-2027-annexe6-donnees-mig-extrait.txt';
+export const EXTRAIT_ANM = 'sources/academie-medecine/academie-medecine-merri-2024-extrait.txt';
+export const EXTRAITS = { cns: EXTRAIT, plfss: EXTRAIT_PLFSS, anm: EXTRAIT_ANM };
 export const DATE = '2026-12-07';
 export const ANNEES = [2021, 2022, 2023, 2024, 2025];
 // écart toléré entre la somme publiée des modes et le montant de l'offreur
@@ -255,6 +260,21 @@ export const ANNEXE6 = {
   smr: LP(21, 'Total', [4349.4, 103.4, 1023.8, 91.1, 5338.8, 5.4, 44.1]),
   psy: LP(22, 'Total dotations régionales', [9228.5, 40.9, 326.1, 13.0, 505.8, 113.6, 2470.4, 18.3]),
 };
+// Dotation socle des MERRI : seul compartiment réparti différemment entre les
+// trois offreurs, selon les parts des catégories d'établissements en 2023 ;
+// SSA (hôpitaux des armées) exclu, parts normalisées sur les autres.
+export const SOCLE_MERRI = { ligne: 3, motif: 'Dotation socle de financement des activités de recherche, d\'enseignement et d\'innovation', v: 2016.7, annee: 2024 };
+export const PARTS_SOCLE = LP(3, 'Total', [81.1, 8.1, 3.3, 2.5, 2.3, 1.4, 0.8, 0.4], undefined);
+PARTS_SOCLE.extrait = 'anm';
+PARTS_SOCLE.colonnes = ['CHR/U', 'CLCC', 'EBNL', 'CH', 'GCS', 'GHT', 'SSA', 'CHS'];
+PARTS_SOCLE.annee = 2023;
+PARTS_SOCLE.total = 1921;
+export const RATTACHEMENT_SOCLE = { chu_chr: ['CHR/U'], ch: ['CH', 'CHS', 'GHT', 'GCS'], espic: ['CLCC', 'EBNL'] };
+export function partSocle(offreurId) {
+  const p = c => PARTS_SOCLE.v[PARTS_SOCLE.colonnes.indexOf(c)];
+  const inclus = Object.values(RATTACHEMENT_SOCLE).flat();
+  return somme(RATTACHEMENT_SOCLE[offreurId].map(p)) / somme(inclus.map(p));
+}
 // Écart de champ (version 0.19.0) : les comptes de la santé estiment les
 // soins hospitaliers publics par les coûts, déficit compris (p. 218 et 227 du
 // PDF de l'ouvrage) ; déficit global des hôpitaux publics en 2024 (p. 87).
@@ -318,18 +338,29 @@ export function decomposerExDG(consommation, offreurId) {
   const comp = composantesExDG(consommation);
   const total = somme(Object.values(comp).map(c => c.montant));
   for (const [id, c] of Object.entries(comp)) if (!(c.montant > 0)) throw new Error(`ex-DG : composante ${id} non positive (${c.montant})`);
+  // structure hors dotation socle des MERRI, commune aux trois offreurs
+  const S = SOCLE_MERRI.v, horsSocle = total - S;
+  const compHS = Object.fromEntries(Object.entries(comp).map(([k, c]) => [k, k === 'migac' ? c.montant - S : c.montant]));
+  if (!(compHS.migac > 0)) throw new Error('ex-DG : MIGAC hors dotation socle non positives');
+  const p = partSocle(offreurId);
   const res = Object.fromEntries([...MODES_EXDG, ...MODES_HORS_AM].map(m => [m.id, { par_annee: {} }]));
+  const socle = {};
   for (const a of ANNEES) {
     const N = o.financement.par_annee[a];
+    // dotation socle de l'offreur : part de sa catégorie dans la dotation, rapportée au financement Sécurité sociale des trois offreurs
+    const amoTrois = somme(OFFREURS_EXDG.map(j => consommation.offreurs.find(x => x.id === j).financement.par_annee[a].amo || 0));
+    socle[a] = arrondi(p * S / total * amoTrois);
+    const base = (N.amo || 0) - socle[a];
+    if (!(base > 0)) throw new Error(`ex-DG ${offreurId} ${a} : dotation socle supérieure au financement`);
     let reste = N.amo || 0;
     MODES_EXDG.forEach((m, i) => {
-      const v = i === MODES_EXDG.length - 1 ? reste : arrondi((N.amo || 0) * comp[m.id].montant / total);
+      const v = i === MODES_EXDG.length - 1 ? reste : arrondi(base * compHS[m.id] / horsSocle + (m.id === 'migac' ? socle[a] : 0));
       reste = arrondi(reste - v);
       res[m.id].par_annee[a] = { amo: arrondi(v), etat: 0, amc: 0, menages: 0 };
     });
     for (const m of MODES_HORS_AM) res[m.id].par_annee[a] = Object.fromEntries(FINANCEURS.map(f => [f, m.financeurs.includes(f) ? (N[f] || 0) : 0]));
   }
-  return { res, comp, total };
+  return { res, comp, total, compHS, horsSocle, partSocle: p, socle };
 }
 
 // Offreurs sans décomposition par mode dans les sources consultées.
@@ -447,12 +478,14 @@ export function construire(table, consommation) {
   // doivent être calculés d'abord : ils entrent dans la différence)
   const avecCliniques = { ...consommation, modes_remuneration: { groupes } };
   for (const id of OFFREURS_EXDG) {
-    const { res, comp, total } = decomposerExDG(avecCliniques, id);
+    const { res, comp, total, compHS, horsSocle, partSocle: pSocle, socle } = decomposerExDG(avecCliniques, id);
+    const amoO = consommation.offreurs.find(o => o.id === id).financement.par_annee[ANNEE_STRUCTURE].amo;
+    const cats = RATTACHEMENT_SOCLE[id].join(', ');
     const pct = x => (100 * x).toFixed(1).replace('.', ',') + ' %';
     const amo = OFFREURS_EXDG.reduce((x, j) => x + consommation.offreurs.find(o => o.id === j).financement.par_annee[ANNEE_STRUCTURE].amo, 0);
     groupes.push({
       offreur: id,
-      libelle: 'par mode de rémunération (structure du secteur ex-DG, estimée)',
+      libelle: 'par mode de rémunération (structure du secteur ex-DG et dotation socle des MERRI, estimées)',
       // écart de champ : financements ex-DG de l'ONDAM (annexe 6) et
       // financement Sécurité sociale des trois offreurs (comptes de la santé)
       ecart_champ: {
@@ -472,9 +505,9 @@ export function construire(table, consommation) {
         id: m.id, libelle: m.libelle, court: m.court, groupe: m.groupe, regle: 'structure', description: m.description,
         financement: {
           par_annee: res[m.id].par_annee, unite: 'Md€', annee: null, statut: 'estime', source: SOURCE_PLFSS,
-          reference: `PLFSS 2026, annexe 6 : ${m.id === 'ifaq' ? 'p. 20, 21 et 22' : m.id === 'smr' ? 'p. 21' : m.id === 'psy' ? 'p. 22' : 'p. 20'} du PDF, ligne « Total »${['sejours', 'en_sus', 'smr', 'psy'].includes(m.id) ? ' ; comptes de la santé 2026, cliniques privées (fiche 9, jeu cns_financement)' : ''}${m.id === 'en_sus' ? ' ; fiche 8, tableau 1, p. 70 du PDF de l’ouvrage' : ''}.`,
+          reference: `PLFSS 2026, annexe 6 : ${m.id === 'ifaq' ? 'p. 20, 21 et 22' : m.id === 'smr' ? 'p. 21' : m.id === 'psy' ? 'p. 22' : 'p. 20'} du PDF, ligne « Total »${['sejours', 'en_sus', 'smr', 'psy'].includes(m.id) ? ' ; comptes de la santé 2026, cliniques privées (fiche 9, jeu cns_financement)' : ''}${m.id === 'en_sus' ? ' ; fiche 8, tableau 1, p. 70 du PDF de l’ouvrage' : ''}${m.id === 'migac' ? ' ; PLFSS 2027, annexe 6, classeur de données, feuille « Détail des MIG », dotation socle 2024 ; Académie nationale de médecine, Bull Acad Natl Med 2024, tableau 1, p. 3 du PDF' : ''}.`,
           date_controle: DATE,
-          methode: `Part de ce mode dans les financements de l’Assurance maladie au secteur ex-DG en 2024 : ${pct(comp[m.id].montant / total)}, appliquée chaque année au financement de l’offreur par la Sécurité sociale (hypothèses : structure 2024 pour toutes les années ; même structure pour les CHU, les centres hospitaliers et les ESPIC). Montant 2024 du mode dans le secteur ex-DG : ${(comp[m.id].montant / 1000).toFixed(2).replace('.', ',')} Md€ (${comp[m.id].formule}), sur un total de ${(total / 1000).toFixed(1).replace('.', ',')} Md€ ; ce total, mesuré dans le champ de l’ONDAM, diffère du financement Sécurité sociale des hôpitaux publics et des ESPIC dans les comptes de la santé (écart de champ, affiché dans la fiche). L’annexe 6 du PLFSS 2027 (financements 2025) n’est pas reprise : ses tableaux changent de champ sans le dire (séjours MCO ${fmtMd(ANNEXE6_2027.sejours)} Md€ contre ${fmtMd(ANNEXE6.mco.v[5])} Md€ en 2024, produits en sus ${fmtMd(ANNEXE6_2027.en_sus)} contre ${fmtMd(ANNEXE6.mco.v[7])}, séjours SMR ${fmtMd(ANNEXE6_2027.smr_sejours)} contre ${fmtMd(ANNEXE6.smr.v[4])}, alors que les dotations progressent d’environ 3 %).${m.id === 'migac' ? ` Les MERRI vont surtout aux CHU (73 % des ${String(MERRI_CHU.total).replace('.', ',')} Md€ de MERRI en ${MERRI_CHU.annee}, selon la Cour des comptes) : la part de ce mode est donc vraisemblablement plus forte pour les CHU et plus faible pour les centres hospitaliers ; aucune ventilation récente par catégorie d’établissement n’est publiée, la même part est appliquée aux trois offreurs.` : ''}`,
+          methode: `Part de ce mode dans les financements de l’Assurance maladie au secteur ex-DG en 2024, dotation socle des MERRI exclue : ${pct(compHS[m.id] / horsSocle)}, appliquée chaque année au financement de l’offreur par la Sécurité sociale, sa dotation socle des MERRI déduite (hypothèses : structure 2024 pour toutes les années ; hors dotation socle des MERRI, même structure pour les CHU, les centres hospitaliers et les ESPIC). Montant 2024 du mode dans le secteur ex-DG : ${(comp[m.id].montant / 1000).toFixed(2).replace('.', ',')} Md€ (${comp[m.id].formule}), sur un total de ${(total / 1000).toFixed(1).replace('.', ',')} Md€ ; ce total, mesuré dans le champ de l’ONDAM, diffère du financement Sécurité sociale des hôpitaux publics et des ESPIC dans les comptes de la santé (écart de champ, affiché dans la fiche). L’annexe 6 du PLFSS 2027 (financements 2025) n’est pas reprise : ses tableaux changent de champ sans le dire (séjours MCO ${fmtMd(ANNEXE6_2027.sejours)} Md€ contre ${fmtMd(ANNEXE6.mco.v[5])} Md€ en 2024, produits en sus ${fmtMd(ANNEXE6_2027.en_sus)} contre ${fmtMd(ANNEXE6.mco.v[7])}, séjours SMR ${fmtMd(ANNEXE6_2027.smr_sejours)} contre ${fmtMd(ANNEXE6.smr.v[4])}, alors que les dotations progressent d’environ 3 %).${m.id === 'migac' ? ` S’y ajoute la dotation socle des MERRI de l’offreur (${cats}) : ${pct(pSocle)} de la dotation socle en ${PARTS_SOCLE.annee} (Académie nationale de médecine, 2024, tableau 1, d’après la première circulaire budgétaire ; service de santé des armées exclu), appliqués à la dotation socle de ${SOCLE_MERRI.annee} (${fmtM(SOCLE_MERRI.v.toFixed(1)).replace('.', ',')} M€, classeur de l’annexe 6 du PLFSS 2027) rapportée au total ex-DG, puis au financement Sécurité sociale des trois offreurs : ${(socle[ANNEE_STRUCTURE]).toFixed(2).replace('.', ',')} Md€ en ${ANNEE_STRUCTURE}. Part du mode dans le financement Sécurité sociale de l’offreur en ${ANNEE_STRUCTURE} : ${pct(res.migac.par_annee[ANNEE_STRUCTURE].amo / amoO)}. Pour mémoire, 73 % des MERRI allaient aux CHU en 2016 selon la Cour des comptes.` : ''}`,
         },
       })), ...MODES_HORS_AM.map(m => ({
         id: m.id, libelle: m.libelle, court: m.court, groupe: m.groupe, regle: 'financeur', description: m.description,

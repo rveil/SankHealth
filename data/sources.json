@@ -844,7 +844,7 @@
       "edition": "PLFSS 2027, octobre 2026 (PDF du 9 octobre 2026, 87 pages) ; financements 2025 par compartiment et par région",
       "url": "https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/PLFSS/2027/PLFSS2027-Annexe6-vdef.pdf",
       "date_consultation": "2026-12-07",
-      "note": "Consultée, non reprise : les tableaux « Financements 2025 » (p. 19 et 20 du PDF, en image) changent de champ sans le dire (séjours, produits en sus et séjours SMR en baisse de 16 à 19 %, dotations en hausse d’environ 3 %). Cité dans la méthode des modes des hôpitaux publics et des ESPIC. Pages conservées dans sources/plfss/ (voir LISEZMOI)."
+      "note": "Tableaux « Financements 2025 » (p. 19 et 20 du PDF, en image) consultés, non repris : ils changent de champ sans le dire (séjours, produits en sus et séjours SMR en baisse de 16 à 19 %, dotations en hausse d’environ 3 %). Seule la dotation socle des MERRI de 2024 est reprise, du classeur de données publié avec l’annexe (feuille « Détail des MIG »). Pages et extrait conservés dans sources/plfss/ (voir LISEZMOI)."
     },
     "ccomptes_2017_chu": {
       "libelle": "Cour des comptes — Le rôle des CHU dans l’enseignement supérieur et la recherche médicale (2017)",
@@ -853,7 +853,16 @@
       "edition": "Décembre 2017 (publié le 18 janvier 2018)",
       "url": "https://www.ccomptes.fr/sites/default/files/2018-01/20180118-rapport-role-des-CHU.pdf",
       "date_consultation": "2026-12-07",
-      "note": "Synthèse, p. 9 du PDF : en 2016, 73 % des 3,5 Md€ de MERRI sont versés aux CHU. Cité comme ordre de grandeur dans la méthode du mode MIGAC des hôpitaux publics et des ESPIC, non appliqué. Extrait dans sources/ccomptes/ (voir LISEZMOI)."
+      "note": "Synthèse, p. 9 du PDF : en 2016, 73 % des 3,5 Md€ de MERRI sont versés aux CHU. Cité pour mémoire dans la méthode du mode MIGAC des hôpitaux publics et des ESPIC. Extrait dans sources/ccomptes/ (voir LISEZMOI)."
+    },
+    "anm_2024_merri": {
+      "libelle": "Académie nationale de médecine — Réformer les financements de la recherche hospitalière par les MERRI (2024)",
+      "organisme": "Académie nationale de médecine",
+      "titre": "Complément de rapport. Comment réformer les financements de la recherche hospitalière par les MERRI du ministère de la Santé et de la Prévention, Bulletin de l’Académie nationale de médecine, 208 (2024), p. 414-417",
+      "edition": "En ligne le 17 février 2024 ; données 2023 (première circulaire budgétaire)",
+      "url": "https://www.academie-medecine.fr/wp-content/uploads/2024/02/Compl-ment-de-rapport-Comment-r-former-les-financemen_2024_Bulletin-de-l-Ac.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "Tableau 1, p. 3 du PDF : pourcentages d’affectation de la dotation socle des MERRI en 2023 par catégorie d’établissement (1 921 M€). Appliqués à la dotation socle de 2024 pour répartir celle-ci entre CHU et CHR, centres hospitaliers et ESPIC. Extrait dans sources/academie-medecine/ (voir LISEZMOI)."
     }
   }
 }
