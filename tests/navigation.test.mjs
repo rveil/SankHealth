@@ -18,7 +18,8 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
     const { page, contexte, journal } = await ouvrir(env, { viewport: { width: 1440, height: 900 } });
     const enfonce = async nom => (await page.getByRole('button', { name: nom, exact: true }).first().getAttribute('aria-pressed')) === 'true';
     const parametres = () => new URL(page.url()).searchParams;
-    const fenetre = page.locator('.hf-fenetre');
+    // fenêtres (tableau, limites, « Explorer », aide) : le panneau de la fiche n'en est pas une
+    const fenetre = page.locator('.hf-fenetre:not(.hf-panneau)');
 
     await t.test('l’adresse restaure l’état au chargement', async () => {
       await page.goto(env.adresse + '?annee=2023&perimetre=dcsi&financeur=menages&style=editorial');
@@ -55,12 +56,12 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       await page.getByRole('button', { name: 'CSBM', exact: true }).click();
     });
 
-    await t.test('sélection : bloc mis en avant, fiche dans le panneau latéral, adresse ; fermer garde la vue', async () => {
+    await t.test('sélection : bloc mis en avant, fiche dans le panneau latéral, adresse ; la croix désélectionne', async () => {
       const panneau = page.locator('.hf-panneau');
       await page.locator('[data-noeud="agg_pharma"]').click();
       await panneau.waitFor();
       assert.equal(parametres().get('entite'), 'agg_pharma');
-      assert.equal(parametres().get('panneau'), 'fiche');
+      assert.equal(parametres().get('panneau'), null, 'la fiche suit la sélection, hors de l’adresse');
       assert.equal(parametres().get('isoler'), null, 'un premier clic sélectionne, sans zoomer');
       // panneau non modal, à droite du diagramme, qui reste visible
       assert.equal(await page.locator('.hf-voile').count(), 0);
@@ -69,41 +70,46 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       await dessinAJour(page);
       const [d, f] = [await page.locator('.hf-diagramme').boundingBox(), await panneau.boundingBox()];
       assert.ok(d.x + d.width <= f.x + 0.5 && d.width > 700, `diagramme à gauche du panneau (${d.x + d.width} ; ${f.x})`);
+      // fil d'Ariane allégé : le bloc, son montant et son statut ; ni « Zoomer » ni « Désélectionner » dans le bandeau
       const bandeau = page.locator('.hf-entite');
-      assert.match(await bandeau.textContent(), /Vue d’ensemble.*« Pharmacies.*sélectionné/s);
+      assert.match(await bandeau.textContent(), /^Vue d’ensemblePharmacies \/ médicaments\s:\s[\d,]+\sMd€ Officiel$/);
+      assert.equal(await bandeau.locator('[aria-current="location"]').textContent(), 'Pharmacies / médicaments');
+      assert.deepEqual(await bandeau.getByRole('button').allTextContents(), ['Vue d’ensemble']);
       assert.equal(await page.locator('[data-noeud="agg_pharma"]').getAttribute('class'), 'hf-noeud entite');
-      assert.ok(await bandeau.getByRole('button', { name: 'Zoomer' }).isVisible());
-      assert.ok(await bandeau.getByRole('button', { name: 'Désélectionner' }).isVisible());
+      assert.ok(await panneau.getByRole('button', { name: 'Zoomer' }).isVisible(), '« Zoomer » dans la fiche');
       // précédent : la sélection est quittée ; suivant : elle revient
       await page.goBack();
       await panneau.waitFor({ state: 'detached' });
       assert.equal(parametres().get('entite'), null);
       await page.goForward();
       await panneau.waitFor();
-      // fermer le panneau garde la sélection, sans entrée d'historique
-      const longueur = await page.evaluate(() => history.length);
-      await page.getByRole('button', { name: 'Fermer la fiche' }).click();
+      // la croix ferme la fiche et quitte la sélection
+      await page.getByRole('button', { name: 'Fermer la fiche et quitter la sélection' }).click();
       await panneau.waitFor({ state: 'detached' });
-      assert.equal(parametres().get('entite'), 'agg_pharma');
-      assert.equal(parametres().get('panneau'), null);
-      assert.equal(await page.evaluate(() => history.length), longueur, 'ouvrir ou fermer le panneau n’ajoute pas d’entrée');
-      // « Fiche » rouvre le panneau, le focus y passe ; Échap le ferme et rend le focus au bloc
-      await bandeau.getByRole('button', { name: 'Fiche' }).click();
+      assert.equal(parametres().get('entite'), null);
+      assert.equal(await page.locator('.hf-entite').count(), 0);
+      assert.equal(await page.evaluate(() => document.activeElement.id), 'hf-diagramme', 'le focus revient au diagramme');
+      // Échap aussi ; un ancien lien « panneau=fiche » ouvre la sélection, sans fenêtre
+      await page.goto(env.adresse + '?entite=agg_pharma&panneau=fiche');
       await panneau.waitFor();
-      assert.equal(await page.evaluate(() => document.activeElement.id), 'hf-fiche-titre');
-      assert.equal(await bandeau.getByRole('button', { name: 'Fiche' }).getAttribute('aria-pressed'), 'true');
+      assert.equal(await fenetre.count(), 0, 'aucune fenêtre');
       await page.keyboard.press('Escape');
       await panneau.waitFor({ state: 'detached' });
-      await page.waitForFunction(() => document.activeElement && document.activeElement.dataset.noeud === 'agg_pharma');
-      assert.equal(parametres().get('entite'), 'agg_pharma', 'Échap ferme d’abord le panneau');
+      assert.equal(parametres().get('entite'), null);
     });
 
-    await t.test('zoom : second clic, sous-graphe, décomposition, lien ; « Vue d’ensemble »', async () => {
+    await t.test('zoom : second clic, sous-graphe, en-têtes des colonnes optionnelles, lien ; « Vue d’ensemble »', async () => {
       const bandeau = page.locator('.hf-entite');
+      const entete = cle => page.locator(`[data-entete="${cle}"]`);
       await page.goto(env.adresse);
       await page.waitForSelector('[data-noeud]');
       const tous = await page.locator('[data-noeud]').count();
+      // vue d'ensemble : les deux en-têtes optionnels sont grisés, sans intermédiaires
+      assert.equal(await entete('modes').getAttribute('aria-disabled'), 'true');
+      assert.equal(await entete('intermediaires').getAttribute('aria-disabled'), 'true');
+      assert.equal(await page.locator('[data-noeud="grossistes"]').count(), 0, 'intermédiaires masqués par défaut');
       await page.locator('[data-noeud="agg_pharma"]').click();
+      assert.equal(await entete('modes').getAttribute('aria-disabled'), 'false', 'un offreur qui a des modes, sélectionné');
       await page.locator('[data-noeud="agg_pharma"]').click();
       await page.waitForFunction(() => new URLSearchParams(location.search).get('isoler') === '1');
       await dessinAJour(page);
@@ -111,20 +117,26 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       assert.ok(isoles < tous, `sous-graphe : ${isoles} nœuds sur ${tous}`);
       assert.ok(!(await page.locator('[data-noeud="agg_es_pub"]').count()), 'les hôpitaux ne sont pas dans le zoom sur les pharmacies');
       // zoom : un seul bandeau (celui de l'entité), sans bandeau « Vue filtrée » ; sans composantes, ses flux seuls (pas de modes d'office)
-      assert.match(await bandeau.textContent(), /Vue d’ensemble.*« Pharmacies.*zoom/s);
+      assert.match(await bandeau.textContent(), /Vue d’ensemble.*Pharmacies.*Md€/s);
       assert.equal(await page.locator('.hf-filtre').count(), 0);
-      assert.equal(await page.getByLabel('Décomposer').count(), 0, 'pas de composantes : pas de sélecteur');
+      assert.equal(await page.getByLabel('Décomposer').count(), 0, 'plus de sélecteur « Décomposer »');
       assert.equal(parametres().get('modes'), null, 'pas de modes d’office');
       assert.ok(await page.locator('[data-noeud="agg_pharma"]').count(), 'flux seuls : le bloc lui-même');
-      assert.equal(await bandeau.getByRole('button', { name: 'Zoomer' }).count(), 0, 'pas de « Zoomer » sur le bloc déjà zoomé');
-      // « Par mode de rémunération » : la colonne des modes, sur demande ; un second clic la retire
-      const modes = bandeau.getByRole('button', { name: 'Par mode de rémunération' });
-      assert.equal(await modes.getAttribute('aria-pressed'), 'false');
-      await modes.click();
+      assert.equal(await page.locator('.hf-panneau').getByRole('button', { name: 'Zoomer' }).count(), 0, 'pas de « Zoomer » sur le bloc déjà zoomé');
+      // en-tête « Intermédiaires » : les grossistes-répartiteurs, sur demande ; un second clic les retire
+      assert.equal(await entete('intermediaires').getAttribute('aria-pressed'), 'false');
+      await entete('intermediaires').click();
+      await page.waitForSelector('[data-noeud="grossistes"]');
+      assert.equal(parametres().get('intermediaires'), '1');
+      assert.equal(await entete('intermediaires').getAttribute('aria-pressed'), 'true');
+      await entete('intermediaires').click();
+      await page.waitForFunction(() => !location.search.includes('intermediaires'));
+      // en-tête « Modes de rémunération » : la colonne des modes ; un second clic la retire
+      await entete('modes').click();
       await page.waitForSelector('[data-col="0.5"]');
       assert.equal(parametres().get('modes'), '1');
-      assert.equal(await modes.getAttribute('aria-pressed'), 'true');
-      await modes.click();
+      assert.equal(await entete('modes').getAttribute('aria-pressed'), 'true');
+      await entete('modes').click();
       await page.waitForFunction(() => !location.search.includes('modes'));
       // le lien ouvert dans un autre onglet donne la même vue
       const n = await page.locator('[data-noeud]').count();
@@ -141,26 +153,21 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
     });
 
     // Trois niveaux de détail des offreurs : famille › type › membre.
-    await t.test('niveaux : zoom par niveau, sélection dans le zoom, fil d’Ariane, Échap, membre, anciens liens, Explorer', async () => {
+    await t.test('niveaux : zoom décomposé, sélection dans le zoom, fil d’Ariane, Échap, membre, anciens liens, Explorer', async () => {
       const bandeau = page.locator('.hf-entite');
       const panneau = page.locator('.hf-panneau');
       const colonne1 = () => page.locator('[data-noeud][data-col="1"]').evaluateAll(ns => ns.map(n => n.dataset.noeud).sort());
-      // ancien lien d'une vue isolée : zoom sur ses flux seuls
+      // ancien lien d'une vue isolée : le zoom est décomposé d'office
       await page.goto(env.adresse + '?entite=ch&isoler=1');
-      await page.waitForSelector('[data-noeud="ch"]');
-      assert.match(await bandeau.textContent(), /Vue d’ensemble.*Hôpitaux publics.*« Centres hospitaliers »/s);
-      assert.equal(await page.locator('.hf-bandeau').count(), 1, 'zoom : un seul bandeau');
-      const choix = page.getByLabel('Décomposer');
-      assert.equal(await choix.inputValue(), 'aucune');
-      assert.deepEqual(await choix.locator('option').evaluateAll(os => os.map(o => o.value)), ['aucune', 'composantes']);
-      assert.ok(await bandeau.getByRole('button', { name: 'Par mode de rémunération' }).isVisible());
-      await choix.selectOption('composantes');
       await page.waitForSelector('[data-noeud="ch_moins_20"]');
       await dessinAJour(page);
+      assert.match(await bandeau.textContent(), /^Vue d’ensembleHôpitaux publicsCentres hospitaliers\s:\s[\d,]+\sMd€ Estimation$/);
+      assert.equal(await page.locator('.hf-bandeau').count(), 1, 'zoom : un seul bandeau');
+      assert.equal(await page.getByLabel('Décomposer').count(), 0);
+      assert.equal(await page.locator('[data-entete="modes"]').getAttribute('aria-disabled'), 'false', 'les modes, par l’en-tête du diagramme');
       assert.equal(parametres().get('detailler'), '1');
       assert.deepEqual(await colonne1(), ['ch_20_70', 'ch_70_150', 'ch_moins_20', 'ch_plus_150']);
-      assert.equal(await bandeau.locator('[aria-current="location"]').textContent(), '« Centres hospitaliers »');
-      assert.match(await bandeau.textContent(), /détail par tranche de produits/);
+      assert.equal(await bandeau.locator('[aria-current="location"]').textContent(), 'Centres hospitaliers');
       // un membre : un clic le sélectionne dans le zoom (fiche de niveau 2), un second zoome sur lui
       await page.locator('[data-noeud="ch_70_150"]').click();
       await panneau.locator('#hf-fiche-titre', { hasText: /70 à 150/ }).waitFor();
@@ -169,29 +176,32 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       assert.equal(parametres().get('detailler'), '1');
       assert.deepEqual(await colonne1(), ['ch_20_70', 'ch_70_150', 'ch_moins_20', 'ch_plus_150'], 'la sélection garde le zoom');
       assert.match(await panneau.textContent(), /Niveau 2 · Centres hospitaliers.*appliquée au montant de l’offreur.*Emplois : faute de profil propre/s);
-      assert.match(await bandeau.textContent(), /sélection : « Centres hospitaliers de 70 à 150/);
+      assert.deepEqual(await bandeau.locator('.hf-ariane li').allTextContents(), ['Vue d’ensemble', 'Hôpitaux publics', 'Centres hospitaliers', 'Centres hospitaliers de 70 à 150 M€ de produits'], 'la sélection, dernier élément du fil');
       await page.locator('[data-noeud="ch_70_150"]').click();
       await page.waitForFunction(() => new URLSearchParams(location.search).get('entite') === 'ch_70_150');
       assert.deepEqual(await colonne1(), ['ch_70_150']);
       assert.equal(parametres().get('selection'), null);
-      assert.deepEqual(await bandeau.locator('.hf-ariane li').allTextContents(), ['Vue d’ensemble', 'Hôpitaux publics', 'Centres hospitaliers', '« Centres hospitaliers de 70 à 150 M€ de produits »']);
-      assert.equal(await page.getByLabel('Décomposer').count(), 0, 'un membre n’a pas de décomposition');
+      assert.deepEqual(await bandeau.locator('.hf-ariane li').allTextContents(), ['Vue d’ensemble', 'Hôpitaux publics', 'Centres hospitaliers', 'Centres hospitaliers de 70 à 150 M€ de produits']);
       // remonter d'un niveau : l'offreur, décomposé, le membre quitté sélectionné
       await bandeau.getByRole('button', { name: 'Centres hospitaliers', exact: true }).click();
       await page.waitForSelector('[data-noeud="ch_moins_20"]');
       assert.equal(parametres().get('entite'), 'ch');
       assert.equal(parametres().get('detailler'), '1');
       assert.equal(parametres().get('selection'), 'ch_70_150');
-      // Échap : le panneau, puis un niveau de zoom (la famille, par type), puis la sélection
+      // Échap, pas à pas : la sélection dans le zoom, un niveau de zoom (la famille, par type, le bloc quitté sélectionné), cette sélection, le zoom, la sélection
       await page.locator('body').click({ position: { x: 5, y: 5 } });
       await page.keyboard.press('Escape');
-      await panneau.waitFor({ state: 'detached' });
+      await page.waitForFunction(() => !location.search.includes('selection'));
       assert.equal(parametres().get('entite'), 'ch');
+      assert.match(await panneau.locator('#hf-fiche-titre').textContent(), /^Centres hospitaliers$/, 'la fiche du bloc zoomé');
       await page.keyboard.press('Escape');
       await page.waitForSelector('[data-noeud="chu_chr"]');
       assert.equal(parametres().get('entite'), 'agg_es_pub');
       assert.equal(parametres().get('selection'), 'ch');
       assert.deepEqual(await colonne1(), ['ch', 'chu_chr']);
+      await page.keyboard.press('Escape');
+      await page.waitForFunction(() => !location.search.includes('selection'));
+      assert.equal(parametres().get('entite'), 'agg_es_pub');
       await page.keyboard.press('Escape');
       await page.waitForSelector('[data-noeud="agg_es_pub"]');
       assert.equal(parametres().get('isoler'), null);
@@ -202,7 +212,11 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       await page.goBack();
       await page.waitForFunction(() => new URLSearchParams(location.search).get('entite') === 'agg_es_pub' && !location.search.includes('isoler'));
       await page.goBack();
+      await page.waitForFunction(() => location.search.includes('isoler') && !location.search.includes('selection'));
+      await page.goBack();
       await page.waitForFunction(() => new URLSearchParams(location.search).get('selection') === 'ch');
+      await page.goForward();
+      await page.waitForFunction(() => location.search.includes('isoler') && !location.search.includes('selection'));
       await page.goForward();
       await page.waitForFunction(() => !location.search.includes('isoler'));
       // ancien lien d'un membre : zoom sur ses flux ; Échap remonte à son offreur décomposé
@@ -219,7 +233,7 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       assert.equal(parametres().get('entite'), 'chu_aphp');
       assert.deepEqual(await colonne1(), ['chu_aphp']);
       await page.goto(env.adresse + '?entite=autres_pub&isoler=1');
-      await page.waitForSelector('[data-noeud="ch"]');
+      await page.waitForSelector('[data-noeud="ch_moins_20"]');
       assert.equal(parametres().get('entite'), 'ch');
       // Explorer : un membre est sélectionné dans le zoom décomposé de son offreur, sa fiche dans le panneau
       await page.locator('body').press('/');
@@ -233,11 +247,12 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       assert.match(await panneau.locator('#hf-fiche-titre').textContent(), /Taxis/);
       assert.equal(await page.getByRole('dialog').count(), 0, 'Explorer est fermé');
       assert.equal(await page.evaluate(() => document.activeElement.id), 'hf-fiche-titre', 'le focus passe au panneau');
-      // fermer la fiche laisse la vue
-      await page.keyboard.press('Escape');
-      await panneau.waitFor({ state: 'detached' });
-      assert.equal(parametres().get('selection'), 'taxis');
+      // la croix quitte la sélection et garde le zoom, dont la fiche s'affiche
+      await panneau.getByRole('button', { name: 'Fermer la fiche et quitter la sélection' }).click();
+      await page.waitForFunction(() => !location.search.includes('selection'));
+      assert.equal(parametres().get('entite'), 'transports');
       assert.deepEqual(await colonne1(), ['ambulances_vsl', 'taxis']);
+      assert.match(await panneau.locator('#hf-fiche-titre').textContent(), /Transporteurs sanitaires/);
       assert.equal(await debordement(page), 0);
     });
 
@@ -267,15 +282,15 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       assert.equal(await page.evaluate(() => document.activeElement.dataset.col), '1', 'le focus passe à la décomposition');
     });
 
-    await t.test('une entité détaillée affiche la colonne détaillée ; fermer la fiche garde la vue', async () => {
+    await t.test('une entité détaillée affiche la colonne détaillée et sa fiche ; Échap la désélectionne', async () => {
       const panneau = page.locator('.hf-panneau');
-      await page.goto(env.adresse + '?entite=sage_femmes&panneau=fiche');
+      await page.goto(env.adresse + '?entite=sage_femmes');
       await panneau.waitFor();
       assert.match(await panneau.locator('h2').textContent(), /Sages-femmes/);
+      assert.equal(await page.locator('[data-noeud="sage_femmes"]').count(), 1);
       await page.keyboard.press('Escape');
       await panneau.waitFor({ state: 'detached' });
-      assert.equal(parametres().get('entite'), 'sage_femmes', 'fermer la fiche garde la vue');
-      assert.equal(await page.locator('[data-noeud="sage_femmes"]').count(), 1);
+      assert.equal(parametres().get('entite'), null);
     });
 
     await t.test('copier le lien', async () => {
@@ -383,7 +398,7 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       await tel.goto(env.adresse + '?entite=mk');
       await tel.waitForSelector('[data-noeud]');
       const bandeau = tel.locator('.hf-entite');
-      assert.match(await bandeau.textContent(), /Masseurs-kinés.*\d+,\d\s?Md€.*% de la CSBM.*(Officiel|Calculé|Estimation)/s);
+      assert.match(await bandeau.textContent(), /Masseurs-kinés.*\d+,\d\s?Md€\s(Officiel|Calculé|Estimation)$/s);
       const r = await bandeau.boundingBox();
       assert.ok(r.y + r.height <= 844, `bandeau visible sans défilement (bas à ${r.y + r.height})`);
       assert.equal(await debordement(tel), 0);
@@ -472,7 +487,7 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
         assert.equal(parametres().get('parcours'), 'demo');
         assert.equal(parametres().get('etape'), etape);
         assert.equal(await page.locator(`[data-noeud="${entite}"]`).getAttribute('class'), 'hf-noeud entite', `${q} : entité mise en avant`);
-        assert.match(await page.locator('.hf-entite').textContent(), /sélectionné/);
+        assert.match(await page.locator('.hf-entite').textContent(), /Hôpitaux publics\s:\s[\d,]+\sMd€/);
       }
       for (const q of ['?parcours=decideur&etape=3', '?parcours=professionnel', '?parcours=grand_public&etape=2', '?demo']) {
         await page.goto(env.adresse + q);

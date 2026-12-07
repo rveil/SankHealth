@@ -24,13 +24,16 @@
 // « entite » est le bloc sélectionné (mis en avant, fiche dans le panneau) ;
 // avec « isoler », c'est le bloc zoomé, et « selection » désigne le bloc
 // sélectionné à l'intérieur du zoom (« ?entite=chu_chr&isoler=1&detailler=1&
-// selection=chu_aphp »). « detailler=1 » vaut aussi pour un financeur composé
-// (Sécurité sociale, État et collectivités) : la colonne des financeurs est
-// alors détaillée (CSBM).
+// selection=chu_aphp »). Depuis la version 0.22.0, un zoom décompose toujours
+// le bloc qui le peut : « detailler » s'en déduit à la lecture. Il vaut aussi
+// pour un financeur composé (Sécurité sociale, État et collectivités) : la
+// colonne des financeurs est alors détaillée (CSBM).
 //
 // Module sans dépendance au navigateur (testable par node --test).
 
-export const PANNEAUX = ['fiche', 'tableau', 'limites', 'explorer', 'aide'];
+// Fenêtres de l'adresse. La fiche n'en est plus une (0.22.0) : elle suit la
+// sélection ; « panneau=fiche » des liens antérieurs est ignoré.
+export const PANNEAUX = ['tableau', 'limites', 'explorer', 'aide'];
 // Lectures guidées : la démo (« parcours=demo », ou le raccourci « ?demo ») et
 // les questions d'« Explorer ». Les parcours par profil de lecteur ont été
 // remplacés : leurs anciens liens ouvrent la démo, et « panneau=parcours »
@@ -49,13 +52,18 @@ export function etatParDefaut(modele) {
   return {
     year: modele.DEFAULT_YEAR, perimetre: 'csbm', detail: { fin: false, off: false, dest: false },
     colorMode: 'neutre', theme: 'sobre', activeFin: null, activeGroup: null, profession: '',
-    entite: null, panneau: null, isoler: false, detailler: false, modes: false, selection: null, comparer: null, parcours: null, etape: 0,
+    entite: null, panneau: null, isoler: false, detailler: false, modes: false, intermediaires: false, selection: null, comparer: null, parcours: null, etape: 0,
   };
 }
 
 // Entité de niveau 2 (membre d'un offreur, ou « Autres »).
 export function estMembre(modele, id) {
   return !!(id && modele.NIVEAUX && modele.NIVEAUX.estMembre(id));
+}
+
+// Intermédiaire (grossistes-répartiteurs, achats de biens médicaux des établissements).
+export function estIntermediaire(modele, id) {
+  return !!(id && modele.ACTEURS.some(a => a.id === id && a.interm));
 }
 
 // Mode de rémunération (colonne des modes de la vue isolée d'un offreur).
@@ -136,7 +144,6 @@ export function lireEtat(chaine, modele, parcours = [], organismes = []) {
   if (entite && (identifiantsConnus(modele).has(entite) || organismes.includes(entite))) e.entite = entite;
   const panneau = p.get('panneau') === 'parcours' ? 'explorer' : p.get('panneau');
   if (PANNEAUX.includes(panneau)) e.panneau = panneau;
-  if (e.panneau === 'fiche' && !e.entite) e.panneau = null;
   // un organisme n'est pas un nœud du diagramme : rien à isoler
   if (p.get('isoler') === '1' && e.entite && !organismes.includes(e.entite)) e.isoler = true;
   // un membre n'existe que dans la vue isolée ; hors CSBM et DCSi, pas de niveau 2
@@ -150,8 +157,10 @@ export function lireEtat(chaine, modele, parcours = [], organismes = []) {
     else { e.isoler = true; e.modes = true; }
   }
   if (p.get('modes') === '1' && e.isoler && modesPossibles(modele, e.entite, e.perimetre)) e.modes = true;
-  // « Par mode » et « Détailler » sont exclusifs : les modes l'emportent
-  if (p.get('detailler') === '1' && e.isoler && !e.modes && detaillable(modele, e.entite, e.perimetre)) e.detailler = true;
+  if (p.get('intermediaires') === '1' && e.isoler && e.entite && e.perimetre === 'csbm') e.intermediaires = true;
+  // un zoom décompose toujours le bloc qui a des composantes (0.22.0 : les
+  // liens antérieurs sans « detailler=1 » aussi) ; les modes l'emportent
+  if (e.isoler && e.entite && !e.modes && detaillable(modele, e.entite, e.perimetre)) e.detailler = true;
   // bloc sélectionné dans le zoom : identifiant connu, autre que le bloc zoomé
   const selection = p.get('selection');
   if (selection && e.isoler && selection !== e.entite && (identifiantsConnus(modele).has(selection) || organismes.includes(selection))) e.selection = selection;
@@ -187,8 +196,9 @@ export function ecrireEtat(e, modele) {
   if (e.isoler && e.entite) p.set('isoler', '1');
   if (e.detailler && e.isoler && e.entite && !e.modes) p.set('detailler', '1');
   if (e.modes && e.isoler && e.entite) p.set('modes', '1');
+  if (e.intermediaires && e.isoler && e.entite && e.perimetre === 'csbm') p.set('intermediaires', '1');
   if (e.selection && e.isoler && e.entite && e.selection !== e.entite) p.set('selection', e.selection);
-  if (e.panneau && !(e.panneau === 'fiche' && !e.entite)) p.set('panneau', e.panneau);
+  if (PANNEAUX.includes(e.panneau)) p.set('panneau', e.panneau);
   if (e.comparer != null && e.comparer !== e.year) p.set('comparer', String(e.comparer));
   if (e.parcours) { p.set('parcours', e.parcours); p.set('etape', String((e.etape || 0) + 1)); }
   return p.toString();
@@ -197,5 +207,5 @@ export function ecrireEtat(e, modele) {
 // Champs de l'état portés par l'adresse.
 export const CHAMPS_ADRESSE = Object.keys({
   year: 0, perimetre: 0, detail: 0, colorMode: 0, theme: 0, activeFin: 0, activeGroup: 0, profession: 0,
-  entite: 0, panneau: 0, isoler: 0, detailler: 0, modes: 0, selection: 0, comparer: 0, parcours: 0, etape: 0,
+  entite: 0, panneau: 0, isoler: 0, detailler: 0, modes: 0, intermediaires: 0, selection: 0, comparer: 0, parcours: 0, etape: 0,
 });

@@ -489,14 +489,58 @@ export function creerModele(donnees) {
     return g;
   }
 
+  // ---- Intermédiaires masqués ------------------------------------------------------
+  // Chaque intermédiaire (grossistes, achats des établissements) cède la place
+  // à des flux directs de ses sources vers ses destinations, au prorata : le
+  // flux a → I → x devient a → x, de montant (a → I) × (I → x) / (entrées de I).
+  // Les totaux des offreurs et des destinations sont inchangés. Les flux
+  // nouveaux s'ajoutent à un flux a → x déjà présent. Graphe modifié en place.
+  function contournerIntermediaires(graphe) {
+    const inter = Object.values(graphe.nodes).filter(n => n.kind === 'interm').map(n => n.id);
+    if (!inter.length) return graphe;
+    const estInter = new Set(inter);
+    const gardes = graphe.links.filter(l => !estInter.has(l.a) && !estInter.has(l.b));
+    const parCle = new Map(gardes.map(l => [l.a + '>' + l.b, l]));
+    const ajouter = lien => {
+      const cle = lien.a + '>' + lien.b, l = parCle.get(cle);
+      if (!l) { parCle.set(cle, lien); gardes.push(lien); return; }
+      const borne = l.bas != null || lien.bas != null;
+      if (borne) {
+        l.bas = (l.bas != null ? l.bas : l.value) + (lien.bas != null ? lien.bas : lien.value);
+        l.haut = (l.haut != null ? l.haut : l.value) + (lien.haut != null ? lien.haut : lien.value);
+      }
+      if (lien.value > l.value) l.financeur = lien.financeur;
+      l.value += lien.value;
+      l.prov = combiner(l.prov, lien.prov);
+    };
+    for (const id of inter) {
+      const entrees = graphe.links.filter(l => l.b === id), sorties = graphe.links.filter(l => l.a === id);
+      const total = entrees.reduce((s, l) => s + l.value, 0);
+      if (!(total > 0)) continue;
+      for (const e of entrees) {
+        const k = e.value / total;
+        for (const s of sorties) {
+          const lien = { a: e.a, b: s.b, value: s.value * k, financeur: e.financeur, group: s.group, kind: s.kind, prov: combiner(e.prov, s.prov) };
+          if (s.bas != null) { lien.bas = s.bas * k; lien.haut = s.haut * k; }
+          ajouter(lien);
+        }
+      }
+      delete graphe.nodes[id];
+    }
+    graphe.links = gardes;
+    return graphe;
+  }
+
   // ---- Point d'entrée ------------------------------------------------------------
   // opts : perimetre (csbm | ondam | dcsi), detailFin, detailOff, detailDest, ecarts,
   // detailMembres (offreur remplacé par ses membres de niveau 2, voir niveaux.js),
-  // modes (offreur dont les modes de rémunération forment la colonne 0,5).
+  // modes (offreur dont les modes de rémunération forment la colonne 0,5),
+  // intermediaires (false : intermédiaires masqués, flux directs au prorata).
   function buildGraph(year, opts = {}) {
     const perimetre = opts.perimetre || 'csbm';
     if (perimetre === 'ondam') return attribuerProvenance(buildOndam(year));
     const base = buildDetailed(year, perimetre, opts);
+    if (opts.intermediaires === false) contournerIntermediaires(base);
     if (!opts.detailOff && !opts.detailMembres) collapseActors(base);
     if (!opts.detailDest) collapseDest(base);
     // niveau 2 : l'offreur detailMembres cède la place à ses membres (avant la

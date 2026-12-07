@@ -30,13 +30,13 @@ import { gabarit } from '../donnees.js';
 import { LIBELLES_STATUT } from '../statut.js';
 import { construireCsv } from '../export-csv.js';
 import { legendeDeLaVue } from '../legende.js';
-import { lireEtat, ecrireEtat, etatParDefaut, CHAMPS_ADRESSE, estMembre, detaillable, estMode, modesPossibles } from '../etat.js';
+import { lireEtat, ecrireEtat, etatParDefaut, CHAMPS_ADRESSE, estMembre, detaillable, estMode, modesPossibles, estIntermediaire } from '../etat.js';
 import {
-  DECOMPOSITIONS, VUE_ENSEMBLE, decompositions, decompositionDe, etatDecomposition, blocSelectionne, idFiche, etatSelection, modesProposes, etatModes,
-  etatZoom, cheminDe, etatRemonter, etatNiveauSuperieur, etatOuverture, zoomUtile,
+  VUE_ENSEMBLE, blocSelectionne, idFiche, etatSelection, etatModes, cibleModes, modesAffiches, intermediairesAffiches, etatIntermediaires,
+  etatZoom, cheminDe, etatRemonter, etatNiveauSuperieur, etatOuverture, etatFermeture, blocDesFiltres, RETRAIT_FILTRE, zoomUtile,
 } from '../navigation.js';
 import { etatEtape } from '../parcours.js';
-import { libelleFiltres, filtresActifs } from '../vue.js';
+import { libelleFiltres, filtresActifs, intermediairesPossibles } from '../vue.js';
 import { PRORATA } from '../filtres.js';
 import { estPerimetre } from '../perspective.js';
 import { estOrganisme, idsOrganismes } from '../organismes.js';
@@ -58,8 +58,6 @@ const AGRANDISSEMENT = 1.35;
 const ZOOM_MIN = 0.4, ZOOM_MAX = 4;
 const borner = z => Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, z));
 const SAISIE = /^(INPUT|SELECT|TEXTAREA)$/;
-// Écran large : la fiche s'ouvre dans le panneau latéral dès la sélection.
-const ecranLarge = () => typeof matchMedia === 'function' && matchMedia('(min-width: 1101px)').matches;
 const mouvementReduit = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function Puce({ label, actif, accent, desactive, onClick }) {
@@ -85,7 +83,7 @@ export class App extends Component {
       Wc: 1400, Hc: 720, marge: 24,
       ...adresse,
       hoverNode: null,
-      voletAffichage: false, voletFiltres: false, menuPartager: false, ...ouverturesDeLEtat(props.donnees, adresse), legendeOuverte: false, presentation: false, exportEnCours: false, lienCopie: null,
+      voletAffichage: false, voletFiltres: false, menuPartager: false, ficheDepliee: false, ...ouverturesDeLEtat(props.donnees, adresse), legendeOuverte: false, presentation: false, exportEnCours: false, lienCopie: null,
       z: 1, px: 0, py: 0, yOver: {},
     };
     this.importations = {};
@@ -149,34 +147,53 @@ export class App extends Component {
     this.minuterieLien = setTimeout(() => this.setState({ lienCopie: null }), ok ? 2500 : 15000);
   };
   // ---- Navigation par zoom (src/navigation.js) ----
-  // Ouvre une entité (« Explorer », liens des fiches) : sa fiche dans le
-  // panneau, le focus y passe ; un membre de niveau 2 est sélectionné dans le
-  // zoom de son offreur, un mode dans celui de son offreur par mode.
-  // Un organisme (absent du diagramme) s'ouvre sans quitter le zoom en cours.
+  // Ouvre une entité (« Explorer », liens des fiches) : elle est sélectionnée,
+  // sa fiche s'affiche (dépliée sur tablette et téléphone) et le focus y
+  // passe ; un membre de niveau 2 est sélectionné dans le zoom de son offreur,
+  // un mode dans celui de son offreur par mode. Un organisme (absent du
+  // diagramme) s'ouvre sans quitter le zoom en cours.
   ouvrirEntite = (id, changes = {}) => {
     const S = this.state;
     this.focusPanneau = true;
-    if (estOrganisme(id) && S.isoler && S.entite && (changes.perimetre || S.perimetre) === S.perimetre) { this.setState({ selection: id, panneau: 'fiche', hoverNode: null }); return; }
-    this.setState({ ...etatOuverture(this.props.modele, id), hoverNode: null, yOver: {}, z: 1, px: 0, py: 0, ...changes });
+    if (estOrganisme(id) && S.isoler && S.entite && (changes.perimetre || S.perimetre) === S.perimetre) { this.setState({ selection: id, panneau: null, ficheDepliee: true, hoverNode: null }); return; }
+    this.setState({ ...etatOuverture(this.props.modele, id), ficheDepliee: true, hoverNode: null, yOver: {}, z: 1, px: 0, py: 0, ...changes });
   };
   // État d'une entrée d'« Explorer » (entité, question de profession…).
   ouvrirEtat = etat => {
-    this.focusPanneau = etat.panneau === 'fiche';
-    this.setState({ activeFin: null, activeGroup: null, profession: '', ...etat, hoverNode: null, yOver: {}, z: 1, px: 0, py: 0 });
+    this.focusPanneau = !!etat.entite;
+    if (etat.profession) this.dernierFiltre = 'prof';
+    this.setState({ activeFin: null, activeGroup: null, profession: '', ...etat, ...(etat.entite ? { ficheDepliee: true } : {}), hoverNode: null, yOver: {}, z: 1, px: 0, py: 0 });
   };
-  // Sélectionner un bloc : mis en avant avec ses flux ; au-delà de 1100 px,
-  // sa fiche s'ouvre dans le panneau latéral (en deçà, par « Fiche »). Le focus
-  // reste sur le bloc : Entrée à nouveau zoome.
-  selectionner = (id, changes = {}) => {
-    const S = this.state;
-    const panneau = ecranLarge() || S.panneau === 'fiche' ? 'fiche' : S.panneau && S.panneau !== 'fiche' ? S.panneau : null;
-    this.setState({ ...etatSelection(S, id), panneau, ...changes });
-  };
+  // Sélectionner un bloc : mis en avant avec ses flux, sa fiche s'affiche (à
+  // droite sur écran large, en barre repliée en bas en deçà de 1100 px). Le
+  // focus reste sur le bloc : Entrée à nouveau zoome.
+  selectionner = (id, changes = {}) => this.setState({ ...etatSelection(this.state, id), ...changes });
   // Quitter la sélection (dans un zoom : la sélection intérieure seulement).
   deselectionner = () => {
     const S = this.state;
     if (S.isoler && S.entite) this.setState({ selection: null, hoverNode: null });
-    else this.setState({ ...VUE_ENSEMBLE, panneau: S.panneau === 'fiche' ? null : S.panneau, hoverNode: null });
+    else this.setState({ ...VUE_ENSEMBLE, hoverNode: null });
+  };
+  // Filtre choisi : son bloc est sélectionné (sa fiche s'affiche faute
+  // d'autre bloc choisi) ; le dernier filtre changé l'emporte.
+  filtrer = (cle, changes) => {
+    this.dernierFiltre = cle;
+    this.setState({ ...changes, hoverNode: null });
+  };
+  // Bloc d'un filtre dont la fiche s'affiche, faute de bloc choisi.
+  filtreDeLaFiche() {
+    const S = this.state;
+    return idFiche(S) ? null : blocDesFiltres(this.props.modele, S, this.dernierFiltre);
+  }
+  // Croix de la fiche : fermer la fiche, c'est quitter la sélection (dans un
+  // zoom : la sélection intérieure, sinon le zoom ; pour le bloc d'un filtre,
+  // le filtre).
+  fermerFiche = () => {
+    const S = this.state, e = etatFermeture(S, this.filtreDeLaFiche());
+    if (!e) return;
+    const sortie = S.isoler && e.isoler === false;
+    if (sortie) this.transitionZoom(null, false);
+    this.setState({ ...e, hoverNode: null, ...(sortie ? { yOver: {}, z: 1, px: 0, py: 0 } : {}) });
   };
   // Zoomer sur un bloc : ses flux seuls et sa décomposition par défaut.
   zoomerSur = (id, { clavier = false } = {}) => {
@@ -204,29 +221,42 @@ export class App extends Component {
   // « Vue d'ensemble » : ni zoom ni sélection.
   vueEnsemble = () => {
     if (this.state.isoler) this.transitionZoom(null, false);
-    this.setState({ ...VUE_ENSEMBLE, panneau: this.state.panneau === 'fiche' ? null : this.state.panneau, hoverNode: null, yOver: {}, z: 1, px: 0, py: 0 });
+    this.setState({ ...VUE_ENSEMBLE, hoverNode: null, yOver: {}, z: 1, px: 0, py: 0 });
   };
-  // « Par mode de rémunération » (bandeau, fiche) : zoom avec la colonne des modes, ou retour.
+  // En-tête « Modes de rémunération » : zoom avec la colonne des modes, ou retour.
   basculerModes = id => {
     const S = this.state, entree = !(S.isoler && (S.entite === id || estMode(this.props.modele, id)));
     this.transitionZoom(entree ? id : null, entree);
     this.setState({ ...etatModes(this.props.modele, S, id), hoverNode: null, yOver: {}, z: 1, px: 0, py: 0 });
   };
-  // Sélecteur « Décomposer » du bandeau.
-  decomposer = d => this.setState({ ...etatDecomposition(d), hoverNode: null, yOver: {} });
-  // Bouton « Fiche » : ouvre ou ferme le panneau.
-  basculerFiche = () => {
-    if (this.state.panneau === 'fiche') { this.fermer(); return; }
-    this.focusPanneau = true;
-    this.setState({ panneau: 'fiche' });
-  };
+  // En-tête « Intermédiaires » : les afficher dans le zoom, ou les masquer.
+  basculerIntermediaires = () => this.setState({ ...etatIntermediaires(this.props.modele, this.state), hoverNode: null, yOver: {} });
+  // État des en-têtes des colonnes optionnelles du diagramme : grisé (la vue
+  // ne s'y prête pas), actif, enfoncé (colonne affichée).
+  colonnesOptionnelles() {
+    const S = this.state, M = this.props.modele;
+    const cible = cibleModes(M, S);
+    const nomModes = cible ? (cheminDe(M, cible).slice(-1)[0] || {}).libelle : '';
+    const modes = modesAffiches(S)
+      ? { etat: 'enfonce', titre: 'Masquer les modes de rémunération', activer: () => this.basculerModes(S.entite) }
+      : cible ? { etat: 'actif', titre: `Afficher les modes de rémunération de « ${nomModes} »`, activer: () => this.basculerModes(cible) }
+        : { etat: 'grise', titre: 'Modes de rémunération : sélectionnez un offreur qui en a (médecins, centres de santé, établissements…)', activer: null };
+    const fixe = estIntermediaire(M, S.entite);
+    const possible = fixe || intermediairesPossibles(M, S);
+    const affiches = possible && intermediairesAffiches(M, S);
+    const intermediaires = affiches
+      ? { etat: fixe ? 'grise' : 'enfonce', titre: fixe ? 'Intermédiaires affichés (bloc choisi)' : 'Masquer les intermédiaires', activer: fixe ? null : this.basculerIntermediaires }
+      : possible ? { etat: 'actif', titre: 'Afficher les intermédiaires (grossistes-répartiteurs, achats de biens médicaux des établissements)', activer: this.basculerIntermediaires }
+        : { etat: 'grise', titre: 'Intermédiaires : zoomez sur les pharmacies ou sur les établissements de santé pour les afficher', activer: null };
+    return { modes, intermediaires };
+  }
   // Changement de périmètre : pas de niveau 2 ni de modes en ONDAM.
   choisirPerimetre = p => {
     const S = this.state, M = this.props.modele;
     const entite = p === 'ondam' && estMembre(M, S.entite) ? M.NIVEAUX.membre(S.entite).parent
       : p === 'ondam' && estMode(M, S.entite) ? M.MODES.mode(S.entite).parent : S.entite;
     const selection = p === 'ondam' && (estMembre(M, S.selection) || estMode(M, S.selection)) ? null : S.selection;
-    this.setState({ perimetre: p, entite, selection, detailler: S.detailler && detaillable(M, entite, p), modes: S.modes && modesPossibles(M, entite, p) });
+    this.setState({ perimetre: p, entite, selection, detailler: S.detailler && detaillable(M, entite, p), modes: S.modes && modesPossibles(M, entite, p), intermediaires: S.intermediaires && p === 'csbm' });
   };
 
   // Transition de zoom (environ 300 ms) : le dessin précédent, copié sans ses
@@ -244,7 +274,7 @@ export class App extends Component {
     const ox = rb ? rb.left + rb.width / 2 - rz.left : rz.width / 2, oy = rb ? rb.top + rb.height / 2 - rz.top : rz.height / 2;
     const copie = svg.cloneNode(true);
     copie.querySelectorAll('text').forEach(t => t.remove());
-    copie.querySelectorAll('[data-noeud], [tabindex], [role], [aria-label]').forEach(el => ['data-noeud', 'tabindex', 'role', 'aria-label', 'aria-describedby'].forEach(a => el.removeAttribute(a)));
+    copie.querySelectorAll('[data-noeud], [data-entete], [tabindex], [role], [aria-label]').forEach(el => ['data-noeud', 'data-entete', 'tabindex', 'role', 'aria-label', 'aria-describedby', 'aria-disabled', 'aria-pressed'].forEach(a => el.removeAttribute(a)));
     const calque = document.createElement('div');
     calque.className = 'hf-transition';
     calque.setAttribute('aria-hidden', 'true');
@@ -422,8 +452,7 @@ export class App extends Component {
     if (blocSelectionne(S) === id && zoomUtile(this.props.modele, S, this.graph, id)) { this.zoomerSur(id, { clavier }); return; }
     this.survolTactile = toucher;
     this.derniereSelection = { id, t: Date.now() };
-    // au doigt, la fiche ne s'ouvre pas d'office : elle masquerait le bloc à toucher de nouveau
-    this.selectionner(id, { hoverNode: clavier || toucher ? id : S.hoverNode, ...(toucher && S.panneau !== 'fiche' ? { panneau: S.panneau } : {}) });
+    this.selectionner(id, { hoverNode: clavier || toucher ? id : S.hoverNode });
   }
   onNodeKey = id => e => {
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this.typeAppui = null; this.activer(id, { clavier: true }); }
@@ -462,12 +491,13 @@ export class App extends Component {
     const S = this.state;
     // fenêtre modale ouverte : les raccourcis sont suspendus ; le panneau de la
     // fiche et la fenêtre flottante de la démo ne les gênent pas
-    const fenetre = !!S.panneau && S.panneau !== 'fiche' && !fenetreFlottante(this);
-    // Échap, par ordre : panneau (ou fenêtre), menu « Partager », un niveau de
-    // zoom, la sélection, la présentation
+    const fenetre = !!S.panneau && !fenetreFlottante(this);
+    // Échap, par ordre : fenêtre, menu « Partager », la sélection dans le
+    // zoom, un niveau de zoom, la sélection, la présentation
     if (e.key === 'Escape') {
       if (S.panneau) this.fermer();
       else if (S.menuPartager) this.setState({ menuPartager: false });
+      else if (S.isoler && S.entite && S.selection) this.deselectionner();
       else if (S.isoler && S.entite) this.niveauSuperieur();
       else if (S.entite) this.deselectionner();
       else if (S.presentation) this.basculerPresentation(false);
@@ -490,14 +520,8 @@ export class App extends Component {
       this.basculerPresentation();
     }
   };
-  // Fermer un panneau garde la vue. La fiche d'une entité absente du diagramme
-  // (organisme, périmètre) n'a rien à laisser sélectionné : elle est quittée.
-  fermer = () => {
-    const S = this.state, id = S.panneau === 'fiche' ? idFiche(S) : null;
-    const horsDiagramme = id && (estOrganisme(id) || estPerimetre(id));
-    if (!horsDiagramme) { this.setState({ panneau: null }); return; }
-    this.setState({ panneau: null, ...(S.isoler && S.selection === id ? { selection: null } : S.entite === id ? VUE_ENSEMBLE : {}) });
-  };
+  // Fermer une fenêtre (tableau, limites, aide, « Explorer ») garde la vue.
+  fermer = () => this.setState({ panneau: null });
 
   // ---- Mode présentation ----
   basculerPresentation = (actif = !this.state.presentation) => {
@@ -561,15 +585,15 @@ export class App extends Component {
 
   reinitialiser = () => this.setState({
     activeFin: null, activeGroup: null, perimetre: 'csbm', colorMode: 'neutre', detail: DETAIL_VIDE, profession: '',
-    entite: null, isoler: false, detailler: false, modes: false, selection: null, panneau: null, comparer: null, parcours: null, etape: 0,
-    z: 1, px: 0, py: 0, yOver: {}, hoverNode: null,
+    entite: null, isoler: false, detailler: false, modes: false, intermediaires: false, selection: null, panneau: null, comparer: null, parcours: null, etape: 0,
+    z: 1, px: 0, py: 0, yOver: {}, hoverNode: null, ficheDepliee: false,
   });
 
   // ---- Couleurs et opacités ----
   palette() {
     return this.state.theme === 'editorial'
-      ? { ink: '#f3f1ea', muted: '#9aa7b3', halo: '#11161d', bg: '#10151c' }
-      : { ink: '#1c2530', muted: '#5c6773', halo: '#ffffff', bg: '#f4f2ec' };
+      ? { ink: '#f3f1ea', muted: '#9aa7b3', halo: '#11161d', bg: '#10151c', accent: '#e0843b', surAccent: '#10151c' }
+      : { ink: '#1c2530', muted: '#5c6773', halo: '#ffffff', bg: '#f4f2ec', accent: '#2f6f9f', surAccent: '#ffffff' };
   }
   nodeColor(n) {
     if (this.couleurs && this.couleurs[n.id]) return this.couleurs[n.id];
@@ -578,12 +602,12 @@ export class App extends Component {
     if (n.kind === 'dest' || n.kind === 'ecart') return (M.GROUPS[n.group] || {}).color || '#888';
     return n.color || (M.CATS[n.cat] || {}).color || '#888';
   }
-  // Nœud mis en avant : survolé, sinon le bloc sélectionné (dans un zoom sans
-  // sélection, le bloc zoomé), s'il est affiché.
+  // Nœud mis en avant : survolé, sinon le bloc sélectionné, s'il est affiché.
+  // Dans un zoom sans sélection, aucun : la vue ne montre que ses flux.
   enAvant() {
     const S = this.state;
     if (S.hoverNode) return S.hoverNode;
-    const id = S.isoler ? S.selection || S.entite : S.entite;
+    const id = S.isoler ? S.selection : S.entite;
     return id && this.graph && this.graph.nodes[id] ? id : null;
   }
   linkColor(l) {
@@ -604,13 +628,14 @@ export class App extends Component {
     if (h) return this.relie(l, h) ? 0.9 : 0.035;
     return 0.72;
   }
-  // Flux rattaché au nœud mis en avant : le touche, ou alimente un mode de
+  // Flux rattaché au nœud mis en avant : le touche, alimente un mode de
   // rémunération qui le touche (la colonne des modes ne coupe pas le chemin
-  // des financeurs à l'offreur).
+  // des financeurs à l'offreur), ou part d'un intermédiaire qu'il alimente.
   relie(l, h) {
     if (l.a === h || l.b === h) return true;
-    const G = this.graph, b = G && G.nodes[l.b];
-    return !!(b && b.kind === 'mode' && G.nodes[h] && G.nodes[h].kind !== 'mode' && G.links.some(x => x.a === l.b && x.b === h));
+    const G = this.graph, a = G && G.nodes[l.a], b = G && G.nodes[l.b];
+    if (b && b.kind === 'mode' && G.nodes[h] && G.nodes[h].kind !== 'mode' && G.links.some(x => x.a === l.b && x.b === h)) return true;
+    return !!(a && a.kind === 'interm' && G.links.some(x => x.a === h && x.b === l.a));
   }
   voisins(id) {
     if (!this.cacheVoisins || this.cacheVoisins.id !== id || this.cacheVoisins.g !== this.graph) {
@@ -650,10 +675,10 @@ export class App extends Component {
       onClick=${() => this.setState({ detail: { ...S.detail, [k]: !S.detail[k] }, yOver: {}, hoverNode: null })} />`);
     const finInactif = S.perimetre === 'ondam';
     const financeurs = FILTRES_FINANCEUR.map(([k, l]) => html`<${Puce} label=${l} actif=${!finInactif && S.activeFin === (k || null)}
-      accent=${k ? (M.FINANCEURS.find(f => f.id === k) || {}).color : null} desactive=${finInactif} onClick=${set({ activeFin: k || null })} />`);
+      accent=${k ? (M.FINANCEURS.find(f => f.id === k) || {}).color : null} desactive=${finInactif} onClick=${() => this.filtrer('fin', { activeFin: k || null })} />`);
     const destInactif = S.perimetre !== 'csbm';
     const destinations = FILTRES_DESTINATION.map(([k, l]) => html`<${Puce} label=${l} actif=${!destInactif && S.activeGroup === (k || null)}
-      accent=${k ? M.GROUPS[k].color : null} desactive=${destInactif} onClick=${set({ activeGroup: k || null })} />`);
+      accent=${k ? M.GROUPS[k].color : null} desactive=${destInactif} onClick=${() => this.filtrer('dest', { activeGroup: k || null })} />`);
 
     // Périmètres : les trois agrégats, avec leur montant, sont le sélecteur
     const choixPerimetre = ['csbm', 'ondam', 'dcsi'].map(k => ({ id: k, libelle: M.PERIMETRES[k].libelle, value: fmt(Y[k]), sub: M.PERIMETRES[k].indicateur }));
@@ -691,42 +716,37 @@ export class App extends Component {
     const vue = this.vue;
     // nœud de l'entité avant filtre (ou somme de ses descendants quand elle est détaillée)
     const nEntite = S.entite && vue ? vue.entite : null;
-    // fiche du panneau : bloc sélectionné dans le zoom, sinon l'entité
-    const idF = idFiche(S);
-    const fiche = S.panneau === 'fiche' && idF && (nEntite || estPerimetre(idF) || estOrganisme(idF)) ? contenuFiche(this, idF) : null;
+    // fiche : celle du bloc sélectionné (dans le zoom, sinon l'entité), à
+    // défaut celle du bloc du dernier filtre choisi ; elle suit la sélection
+    const idSel = idFiche(S);
+    const filtreFiche = vue ? this.filtreDeLaFiche() : null;
+    const idF = idSel || (filtreFiche ? filtreFiche.id : null);
+    const fiche = idF && (nEntite || estPerimetre(idF) || estOrganisme(idF) || filtreFiche) ? contenuFiche(this, idF) : null;
     const filtres = vue ? filtresActifs(M, S) : null;
     const libFiltre = vue && vue.filtre ? libelleFiltres(M, filtres, nEntite ? nEntite.label : S.entite) : '';
     // montants obtenus au prorata (une partie seulement d'un flux d'origine)
     const aval = vue && vue.filtre && vue.graphe.links.some(l => l.part < 1 - 1e-9);
-    const forces = vue ? vue.forces : [];
-    // montant de l'entité dans la vue complète (avant filtre)
-    const nBase = nEntite;
-    const LIB_FORCE = { off: 'offreurs', dest: 'destinations', fin: 'financeurs' };
-    // vue isolée : un seul bandeau (fil d'Ariane, montant, détail, autres filtres)
+    // zoom : le fil d'Ariane tient lieu de bandeau de filtre
     const isole = !!(nEntite && filtres && filtres.entite);
-    const N = M.NIVEAUX;
+    // fil d'Ariane : chemin du bloc choisi (du bloc zoomé, puis la sélection
+    // intérieure), suivi du seul montant et du statut de la fiche
     const chemin = nEntite ? cheminDe(M, S.entite) : [];
-    const detailEnt = isole && N ? N.detailDe(S.entite, S.perimetre) : null;
-    // bandeau : décompositions possibles du bloc zoomé, bloc sélectionné (et zoom possible sur lui)
-    const choixDecomposition = isole ? decompositions(M, S.entite, S.perimetre) : [];
-    // « Par mode de rémunération » : bloc de l'entité qui a des modes, ou mode zoomé
-    const modesBandeau = nEntite && (modesProposes(M, S.entite, S.perimetre) || (S.isoler && estMode(M, S.entite)));
-    const modesActifs = !!(S.isoler && S.modes);
+    const interieure = isole && S.selection && fiche ? { id: S.selection, libelle: fiche.titre } : null;
     const selId = blocSelectionne(S);
     const nSel = selId && g ? g.nodes[selId] || null : null;
     const zoomSel = !!selId && zoomUtile(M, S, g, selId);
-    const panneauFiche = S.panneau === 'fiche' && !!fiche;
     // annonce aux lecteurs d'écran : le focus reste sur le bloc sélectionné
-    const annonce = nSel ? `« ${nSel.label} » sélectionné${zoomSel ? ' ; Entrée à nouveau pour zoomer' : ''}${panneauFiche ? ' ; fiche ouverte' : ''}.` : '';
-    const autresFiltres = isole ? libelleFiltres(M, { ...filtres, entite: null }) : '';
-    const statutEnt = nBase && nBase.prov ? nBase.prov.statut : 'estime';
+    const annonce = nSel ? `« ${nSel.label} » sélectionné${zoomSel ? ' ; Entrée à nouveau pour zoomer' : ''}.` : '';
+    const montantAriane = fiche ? fiche.montant : nEntite ? fmt(nEntite.value) : '';
+    const statutAriane = fiche ? fiche.statut : nEntite && nEntite.prov ? nEntite.prov.statut : 'estime';
+    const ficheRepliee = !!fiche && !S.ficheDepliee;
     const site = D.site, pied = D.textes.pied_de_page;
 
     // Étiquettes des filtres actifs (volet replié ou non) : un clic les retire
     const etiquettes = [];
-    if (filtres && filtres.financeur) etiquettes.push({ cle: 'fin', lib: 'Financeur : ' + (FILTRES_FINANCEUR.find(f => f[0] === filtres.financeur) || [])[1], retirer: { activeFin: null } });
-    if (filtres && filtres.famille) etiquettes.push({ cle: 'dest', lib: 'Destination : ' + (FILTRES_DESTINATION.find(f => f[0] === filtres.famille) || [])[1], retirer: { activeGroup: null } });
-    if (filtres && filtres.profession) etiquettes.push({ cle: 'prof', lib: 'Profession : ' + filtres.profession.label, retirer: { profession: '' } });
+    if (filtres && filtres.financeur) etiquettes.push({ cle: 'fin', lib: 'Financeur : ' + (FILTRES_FINANCEUR.find(f => f[0] === filtres.financeur) || [])[1], retirer: RETRAIT_FILTRE.fin });
+    if (filtres && filtres.famille) etiquettes.push({ cle: 'dest', lib: 'Destination : ' + (FILTRES_DESTINATION.find(f => f[0] === filtres.famille) || [])[1], retirer: RETRAIT_FILTRE.dest });
+    if (filtres && filtres.profession) etiquettes.push({ cle: 'prof', lib: 'Profession : ' + filtres.profession.label, retirer: RETRAIT_FILTRE.prof });
     if (S.comparer != null) etiquettes.push({ cle: 'comp', lib: 'Comparé à ' + S.comparer, retirer: { comparer: null } });
     // réglages de chaque volet qui diffèrent de la vue par défaut
     const nFiltres = etiquettes.filter(e => e.cle !== 'comp').length;
@@ -740,7 +760,7 @@ export class App extends Component {
     // commande mise en évidence par l'étape de la démo (puis, à « Explorer », par sa suite)
     const etapeDemo = etapeDeLaDemo(this);
     const repere = etapeDemo ? (S.repereSuite && etapeDemo.puis ? etapeDemo.puis : etapeDemo.cible) || null : null;
-    const classes = 'hf-root' + (S.presentation ? ' presentation' : '') + (S.parcours ? ' avec-parcours' : '') + (fiche ? ' avec-fiche' : '');
+    const classes = 'hf-root' + (S.presentation ? ' presentation' : '') + (S.parcours ? ' avec-parcours' : '') + (fiche ? ' avec-fiche' : '') + (ficheRepliee ? ' fiche-repliee' : '');
 
     return html`<div class=${classes} data-style=${S.theme} ref=${this.refRacine}>
       <a class="hf-evitement" href="#hf-diagramme" onClick=${this.allerAuDiagramme}>Aller au diagramme</a>
@@ -830,7 +850,7 @@ export class App extends Component {
             <${Groupe} id="hf-g-destination" titre="Destination" classe="retour">${destinations}<//>
             <div class="hf-groupe">
               <label class="hf-groupe-titre" for="hf-profession">Profession</label>
-              <select class="hf-select" id="hf-profession" value=${S.profession} onChange=${e => this.setState({ profession: e.target.value, hoverNode: null })}>
+              <select class="hf-select" id="hf-profession" value=${S.profession} onChange=${e => this.filtrer('prof', { profession: e.target.value })}>
                 <option value="">Toutes les professions</option>
                 ${M.PROFESSIONS.map(p => html`<option value=${p.id}>${p.label}</option>`)}
               </select>
@@ -841,43 +861,29 @@ export class App extends Component {
         ${bandeau ? html`<div class="hf-bandeau"><strong>${bandeau.titre}</strong> · ${bandeau.note}</div>` : null}
 
         ${vue && vue.filtre && !isole ? html`<div class="hf-bandeau hf-filtre" role="status">
-          <strong>Vue filtrée</strong> (${libFiltre}) : <span class="hf-num">${fmt(g ? g.total : 0)}</span>, soit ${pct(g ? g.total : 0, g ? g.totalPerimetre : 1)} ${dePerimetre(perim.libelle)} ${S.year}.
-          ${aval ? html` <span class="hf-statut calcule">Calculé</span> ${PRORATA}` : null}
-          ${' '}Les indicateurs ci-dessus portent sur l’ensemble du périmètre.
+          <strong>Vue filtrée</strong> (${libFiltre}) : <span class="hf-num">${fmt(g ? g.total : 0)}</span>, soit ${pct(g ? g.total : 0, g ? g.totalPerimetre : 1)} ${dePerimetre(perim.libelle)} ${S.year}${aval ? html` <span class="hf-statut calcule" title=${PRORATA}>Calculé</span>` : null}.
         </div>` : null}
         ${this.comparaison ? html`<div class="hf-bandeau hf-comparaison" role="status">
           <strong>Comparaison ${this.comparaison.annee} → ${S.year}</strong> : ${fmt(this.graph.total)} contre ${fmt(this.comparaison.total.ref)}${this.comparaison.total.pct != null ? html` (<span class="hf-num">${fmtEcart(this.comparaison.total.ecart)}, ${pctEcart(this.comparaison.total.pct)}</span>)` : null} ; écart de chaque nœud entre parenthèses, dans le tableau des flux, la fiche et l’export CSV.
           <span class="hf-statut calcule">Calculé</span> ${limitesComparaison(M, D, this.comparaison, S.year)}
         </div>` : null}
         ${nEntite ? html`<div class=${'hf-bandeau hf-entite' + (isole ? ' isole' : '')}>
-          <div class="hf-entite-texte">
-            <nav class="hf-ariane" aria-label=${isole ? 'Niveaux de zoom' : 'Bloc sélectionné'}>
-              <ol>
-                <li><button type="button" class="hf-lien" title="Revenir au diagramme complet, sans sélection" onClick=${this.vueEnsemble}>Vue d’ensemble</button></li>
-                ${chemin.map((c, i) => i < chemin.length - 1
-                  ? html`<li key=${c.id}><button type="button" class="hf-lien" title=${(isole ? 'Remonter à « ' : 'Sélectionner « ') + c.libelle + ' »'} onClick=${() => (isole ? this.remonter(c.id) : this.selectionner(c.id))}>${c.libelle}</button></li>`
-                  : html`<li key=${c.id} aria-current="location">« ${c.libelle} »</li>`)}
-              </ol>
-            </nav>
-            <span role="status"> : <span class="hf-num">${fmt(nBase.value)}</span>, ${pct(nBase.value, vue.base.total)} ${dePerimetre(perim.libelle)} ${S.year}${Y.provisoire ? ' (provisoire)' : ''}
-              <span class=${'hf-statut ' + statutEnt}>${LIBELLES_STATUT[statutEnt]}</span>${isole ? ' · zoom' : ' · sélectionné'}${S.detailler && detailEnt && !vue.opts.modes ? ` · détail ${detailEnt.libelle}` : ''}${isole && S.detailler && !detailEnt && !vue.opts.modes ? ' · détail par financeur' : ''}${vue.opts.detailMembres ? ' · emplois : profil de l’offreur (hypothèse)' : ''}${vue.opts.modes && isole ? ' · par mode de rémunération' : ''}${isole && autresFiltres ? html` · ${autresFiltres} : <span class="hf-num">${fmt(g ? g.total : 0)}</span>` : null}${isole && aval ? html` · aval au prorata <span class="hf-statut calcule">Calculé</span>` : null}${!isole && forces.length ? ` · colonne des ${forces.map(f => LIB_FORCE[f]).join(' et des ')} détaillée pour l’afficher` : ''}${isole && nSel ? html` · sélection : « ${nSel.label} » (<span class="hf-num">${fmt(nSel.value)}</span>)` : null}.</span>
-          </div>
-          <span class="hf-entite-actions">
-            ${choixDecomposition.length > 1 ? html`<span class="hf-decomposer">
-              <label for="hf-decomposer">Décomposer</label>
-              <select class="hf-select" id="hf-decomposer" value=${decompositionDe(S)} onChange=${e => this.decomposer(e.target.value)}>
-                ${DECOMPOSITIONS.filter(d => choixDecomposition.includes(d.id)).map(d => html`<option value=${d.id}>${d.libelle}</option>`)}
-              </select>
-            </span>` : null}
-            ${modesBandeau ? html`<button type="button" class="hf-outil" aria-pressed=${modesActifs ? 'true' : 'false'} title="Insérer la colonne des modes de rémunération entre les financeurs et l’offreur" onClick=${() => this.basculerModes(S.entite)}>Par mode de rémunération</button>` : null}
-            ${zoomSel ? html`<button type="button" class="hf-outil hf-zoomer" title=${'Zoomer sur « ' + (nSel ? nSel.label : '') + ' » (second clic ou double-clic sur le bloc)'} onClick=${() => this.zoomerSur(selId)}>Zoomer</button>` : null}
-            <button type="button" class="hf-outil hf-fiche-bouton" aria-pressed=${panneauFiche ? 'true' : 'false'} aria-controls=${panneauFiche ? 'hf-panneau-fiche' : null} onClick=${this.basculerFiche}>Fiche</button>
-            ${selId ? html`<button type="button" class="hf-outil" onClick=${this.deselectionner}>Désélectionner</button>` : null}
-          </span>
+          <nav class="hf-ariane" aria-label=${isole ? 'Niveaux de zoom' : 'Bloc sélectionné'}>
+            <ol>
+              <li><button type="button" class="hf-lien" title="Revenir au diagramme complet, sans sélection" onClick=${this.vueEnsemble}>Vue d’ensemble</button></li>
+              ${chemin.map((c, i) => i < chemin.length - 1
+                ? html`<li key=${c.id}><button type="button" class="hf-lien" title=${(isole ? 'Remonter à « ' : 'Sélectionner « ') + c.libelle + ' »'} onClick=${() => (isole ? this.remonter(c.id) : this.selectionner(c.id))}>${c.libelle}</button></li>`
+                : interieure
+                  ? html`<li key=${c.id}><button type="button" class="hf-lien" title=${'Revenir au zoom sur « ' + c.libelle + ' », sans sélection'} onClick=${this.deselectionner}>${c.libelle}</button></li>`
+                  : html`<li key=${c.id} aria-current="location">${c.libelle}</li>`)}
+              ${interieure ? html`<li key=${'sel-' + interieure.id} aria-current="location">${interieure.libelle}</li>` : null}
+            </ol>
+          </nav>
+          <span class="hf-ariane-montant" role="status"> : <span class="hf-num">${montantAriane}</span> <span class=${'hf-statut ' + statutAriane}>${LIBELLES_STATUT[statutAriane]}</span></span>
         </div>` : null}
 
         <div class="hf-scene" onDblClick=${this.onDblClick}>
-          <div class="hf-diagramme" id="hf-diagramme" ref=${this.refConteneur} onPointerDownCapture=${this.onPointerCapture}>
+          <div class="hf-diagramme" id="hf-diagramme" tabindex="-1" ref=${this.refConteneur} onPointerDownCapture=${this.onPointerCapture}>
             ${diagramme}
             ${infobulle ? html`<div class="hf-infobulle">
               <div class="nom">${infobulle.nom}</div>
@@ -886,7 +892,8 @@ export class App extends Component {
           </div>
           ${S.parcours || fiche ? html`<div class=${'hf-cote' + (S.parcours && fiche ? ' double' : '')}>
             ${S.parcours ? html`<${CarteParcours} app=${this} />` : null}
-            <${Fiche} fiche=${fiche} fermer=${this.fermer} app=${this} retour=${blocSelectionne(S) || S.entite} />
+            <${Fiche} fiche=${fiche} fermer=${this.fermerFiche} app=${this}
+              filtre=${filtreFiche ? filtreFiche.cle : null} repliee=${ficheRepliee} deplier=${() => this.setState({ ficheDepliee: !S.ficheDepliee })} />
           </div>` : null}
         </div>
         <p class="hf-aide hf-invisible" id="hf-diagramme-aide">${D.textes.aide_diagramme}</p>

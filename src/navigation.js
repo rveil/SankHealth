@@ -1,76 +1,113 @@
-// Navigation par zoom (version 0.21.0) : sélectionner un bloc, zoomer sur lui,
-// remonter.
+// Navigation par zoom (versions 0.21.0 et 0.22.0) : sélectionner un bloc,
+// zoomer sur lui, remonter.
 //
 //   - sélection : un premier clic (ou Entrée) sur un bloc le met en avant avec
-//     ses flux et ouvre sa fiche dans le panneau latéral ; hors zoom, le bloc
-//     sélectionné est « entite » ; dans un zoom, c'est « selection » ;
+//     ses flux, et sa fiche s'affiche ; hors zoom, le bloc sélectionné est
+//     « entite » ; dans un zoom, c'est « selection ». Un filtre (financeur,
+//     destination, profession) sélectionne aussi un bloc : sa fiche s'affiche
+//     quand aucun bloc n'est choisi ;
 //   - zoom : un second clic sur le bloc sélectionné, un double-clic ou
-//     « Zoomer » n'affichent que ses flux (« isoler ») et, d'office, ses
+//     « Zoomer » n'affichent que ses flux (« isoler ») et, toujours, ses
 //     composantes quand il en a (famille → types → membres de niveau 2 ;
-//     financeur composé → financeurs détaillés) ; le sélecteur « Décomposer »
-//     du bandeau choisit « aucune » ou « composantes » ;
-//   - modes de rémunération : jamais d'office ; le bouton « Par mode de
-//     rémunération » (bandeau, fiche) zoome sur l'offreur et insère la colonne
-//     de ses modes (exclusifs des composantes), même sans composantes ;
+//     financeur composé → financeurs détaillés) ;
+//   - colonnes optionnelles, par les en-têtes du diagramme : « Modes de
+//     rémunération » (entre les financeurs et les offreurs) quand le bloc
+//     zoomé ou sélectionné a des modes ; « Intermédiaires » (entre les offreurs
+//     et les destinations) dans un zoom dont les flux passent par eux ;
 //   - remonter : fil d'Ariane (« Vue d'ensemble › … ») et Échap ; le niveau
-//     quitté reste visible et sélectionné parmi ses voisins.
+//     quitté reste visible et sélectionné parmi ses voisins ; la croix de la
+//     fiche ferme la fiche et quitte la sélection.
 //
 // Chaque fonction renvoie les champs de l'état à changer. Module sans
 // dépendance au navigateur (testé par node --test).
 
-import { estMembre, estMode, detaillable, modesPossibles } from './etat.js';
-
-// Décompositions d'un bloc zoomé, dans l'ordre du sélecteur.
-export const DECOMPOSITIONS = [
-  { id: 'aucune', libelle: 'aucune (flux seuls)' },
-  { id: 'composantes', libelle: 'composantes' },
-];
+import { estMembre, estMode, estIntermediaire, detaillable, modesPossibles } from './etat.js';
 
 // Retour à la vue d'ensemble : ni zoom ni sélection (filtres, année et
 // périmètre sont gardés).
-export const VUE_ENSEMBLE = { entite: null, isoler: false, detailler: false, modes: false, selection: null };
+export const VUE_ENSEMBLE = { entite: null, isoler: false, detailler: false, modes: false, intermediaires: false, selection: null };
 
-const champs = d => ({ detailler: d === 'composantes', modes: d === 'modes' });
+// Le bloc a-t-il des composantes (affichées d'office au zoom) ? Un membre de
+// niveau 2 et un mode n'en ont pas.
+export const aDesComposantes = (modele, id, perimetre) => !!id && !estMembre(modele, id) && !estMode(modele, id) && detaillable(modele, id, perimetre);
 
-// Décompositions possibles d'un bloc zoomé dans le périmètre (sélecteur) :
-// [« aucune », « composantes » ?]. Un membre de niveau 2 et un mode n'en ont pas.
-export function decompositions(modele, id, perimetre) {
-  if (!id || estMembre(modele, id) || estMode(modele, id)) return ['aucune'];
-  return detaillable(modele, id, perimetre) ? ['aucune', 'composantes'] : ['aucune'];
-}
-
-// Décomposition affichée d'office au zoom : composantes s'il en a, sinon aucune.
-export const decompositionParDefaut = (modele, id, perimetre) => (decompositions(modele, id, perimetre).includes('composantes') ? 'composantes' : 'aucune');
-
-// Le bouton « Par mode de rémunération » est-il proposé pour ce bloc ? Offreur
-// (ou famille d'un seul offreur) qui a des modes, hors ONDAM ; pas un membre
-// de niveau 2.
+// Les modes de rémunération sont-ils proposés pour ce bloc ? Offreur (ou
+// famille d'un seul offreur) qui a des modes, hors ONDAM ; pas un membre de
+// niveau 2.
 export const modesProposes = (modele, id, perimetre) => !!id && !estMembre(modele, id) && !estMode(modele, id) && modesPossibles(modele, id, perimetre);
 
-// Décomposition du sélecteur pour l'état affiché (« aucune » quand les modes sont affichés).
-export const decompositionDe = etat => (etat.detailler && !etat.modes ? 'composantes' : 'aucune');
-
-// Changer de décomposition (sélecteur du bandeau) : quitte les modes et la
-// sélection intérieure au zoom (elle peut disparaître avec la décomposition).
-export const etatDecomposition = d => ({ ...champs(d), selection: null });
-
-// Bouton « Par mode de rémunération » : zoom sur le bloc avec la colonne de
-// ses modes ; à nouveau, retour à sa décomposition par défaut. Pour un mode
-// zoomé, le bouton ramène à son offreur, sans les modes.
+// Modes affichés ou retour : zoom sur le bloc avec la colonne de ses modes ;
+// à nouveau, retour à ses composantes. Pour un mode zoomé, retour à son
+// offreur, sans les modes.
 export function etatModes(modele, etat, id) {
   if (estMode(modele, id)) {
     const o = modele.MODES.mode(id).parent;
-    return { entite: o, isoler: true, selection: null, ...champs(decompositionParDefaut(modele, o, etat.perimetre)) };
+    return { entite: o, isoler: true, selection: null, modes: false, detailler: aDesComposantes(modele, o, etat.perimetre) };
   }
-  if (etat.isoler && etat.entite === id && etat.modes) return { selection: null, ...champs(decompositionParDefaut(modele, id, etat.perimetre)) };
-  return { entite: id, isoler: true, selection: null, ...champs('modes') };
+  if (etat.isoler && etat.entite === id && etat.modes) return { selection: null, modes: false, detailler: aDesComposantes(modele, id, etat.perimetre) };
+  const garder = etat.isoler && etat.entite === id;
+  return { entite: id, isoler: true, selection: null, modes: true, detailler: false, ...(garder ? {} : { intermediaires: false }) };
+}
+
+// En-tête « Modes de rémunération » : bloc dont il affiche (ou retire) les
+// modes, null s'il est grisé. Bloc zoomé qui a des modes (ou mode zoomé),
+// sinon bloc sélectionné qui en a.
+export function cibleModes(modele, etat) {
+  if (etat.perimetre === 'ondam') return null;
+  if (etat.isoler && etat.entite && (estMode(modele, etat.entite) || modesProposes(modele, etat.entite, etat.perimetre))) return etat.entite;
+  const sel = blocSelectionne(etat);
+  return sel && modesProposes(modele, sel, etat.perimetre) ? sel : null;
+}
+
+// Les modes sont-ils affichés ?
+export const modesAffiches = etat => !!(etat.isoler && etat.entite && etat.modes);
+
+// Intermédiaires affichés : dans un zoom qui les demande, ou quand le bloc
+// choisi en est un (CSBM seulement).
+export const intermediairesAffiches = (modele, etat) => etat.perimetre === 'csbm'
+  && (estIntermediaire(modele, etat.entite) || !!(etat.isoler && etat.entite && etat.intermediaires));
+
+// En-tête « Intermédiaires » : les afficher, ou les masquer (une sélection
+// d'intermédiaire est alors quittée).
+export function etatIntermediaires(modele, etat) {
+  if (etat.intermediaires) return { intermediaires: false, ...(estIntermediaire(modele, etat.selection) ? { selection: null } : {}) };
+  return { intermediaires: true };
 }
 
 // Bloc sélectionné (mis en avant, « cliquer à nouveau pour zoomer »), ou null.
 export const blocSelectionne = etat => (etat.isoler ? etat.selection || null : etat.entite || null);
 
-// Entité dont la fiche s'affiche dans le panneau.
+// Entité choisie dont la fiche s'affiche : bloc sélectionné dans le zoom,
+// sinon l'entité.
 export const idFiche = etat => (etat.isoler && etat.selection ? etat.selection : etat.entite);
+
+// Blocs que les filtres sélectionnent : financeur, famille de destinations,
+// profession (son offreur, ou la famille qui réunit ses offreurs).
+export function blocsDesFiltres(modele, etat) {
+  const fin = etat.perimetre !== 'ondam' && etat.activeFin ? etat.activeFin : null;
+  const d = etat.perimetre === 'csbm' && etat.activeGroup ? modele.AGG_DEST.find(x => x.group === etat.activeGroup) : null;
+  const p = etat.perimetre !== 'ondam' && etat.profession ? modele.PROFESSIONS.find(x => x.id === etat.profession) : null;
+  let prof = null;
+  if (p && p.actorIds.length === 1) prof = p.actorIds[0];
+  else if (p && modele.NIVEAUX) {
+    const parents = new Set(p.actorIds.map(a => modele.NIVEAUX.parentDe(a, true)));
+    if (parents.size === 1) prof = [...parents][0] || null;
+  }
+  return { fin, dest: d ? d.id : null, prof };
+}
+
+// Bloc d'un filtre dont la fiche s'affiche, faute de bloc choisi : celui du
+// dernier filtre changé, sinon financeur, profession, destination.
+// { cle: 'fin' | 'dest' | 'prof', id } ou null.
+export function blocDesFiltres(modele, etat, dernier) {
+  const b = blocsDesFiltres(modele, etat);
+  if (dernier && b[dernier]) return { cle: dernier, id: b[dernier] };
+  for (const cle of ['fin', 'prof', 'dest']) if (b[cle]) return { cle, id: b[cle] };
+  return null;
+}
+
+// Retirer le filtre d'un bloc (croix de sa fiche).
+export const RETRAIT_FILTRE = { fin: { activeFin: null }, dest: { activeGroup: null }, prof: { profession: '' } };
 
 // Le bloc est-il celui du zoom affiché ?
 export const dejaZoome = (etat, id) => !!(etat.isoler && etat.entite && etat.entite === id);
@@ -79,14 +116,24 @@ export const dejaZoome = (etat, id) => !!(etat.isoler && etat.entite && etat.ent
 // devient l'entité de la vue.
 export function etatSelection(etat, id) {
   if (etat.isoler && etat.entite) return { selection: id && id !== etat.entite ? id : null };
-  return { entite: id || null, isoler: false, detailler: false, modes: false, selection: null };
+  return { entite: id || null, isoler: false, detailler: false, modes: false, intermediaires: false, selection: null };
 }
 
-// Zoomer sur un bloc : ses flux seuls, et sa décomposition par défaut ; un
-// mode s'affiche dans la colonne des modes de son offreur.
+// Croix de la fiche : fermer la fiche, c'est quitter la sélection. Dans un
+// zoom, la sélection intérieure, sinon le zoom (vue d'ensemble) ; hors zoom,
+// le bloc ; pour le bloc d'un filtre, le filtre. null si rien n'est choisi.
+export function etatFermeture(etat, filtre = null) {
+  if (etat.isoler && etat.entite && etat.selection) return { selection: null };
+  if (etat.entite) return { ...VUE_ENSEMBLE };
+  if (filtre) return { ...RETRAIT_FILTRE[filtre.cle] };
+  return null;
+}
+
+// Zoomer sur un bloc : ses flux seuls, et ses composantes s'il en a ; un mode
+// s'affiche dans la colonne des modes de son offreur.
 export function etatZoom(modele, etat, id) {
-  const d = estMode(modele, id) ? 'modes' : decompositionParDefaut(modele, id, etat.perimetre);
-  return { entite: id, isoler: true, selection: null, ...champs(d) };
+  if (estMode(modele, id)) return { entite: id, isoler: true, selection: null, detailler: false, modes: true, intermediaires: false };
+  return { entite: id, isoler: true, selection: null, detailler: aDesComposantes(modele, id, etat.perimetre), modes: false, intermediaires: false };
 }
 
 // Chemin du bloc dans la hiérarchie de sa colonne (sans « Vue d'ensemble ») :
@@ -100,14 +147,15 @@ export function cheminDe(modele, id) {
 }
 
 // Remonter au niveau id du chemin du zoom : zoom sur id, décomposé de façon à
-// montrer le niveau quitté, qui reste sélectionné.
+// montrer le niveau quitté, qui reste sélectionné. Les intermédiaires
+// affichés le restent.
 export function etatRemonter(modele, etat, id) {
   const ch = cheminDe(modele, etat.entite);
   const i = ch.findIndex(c => c.id === id);
   const enfant = i >= 0 && i < ch.length - 1 ? ch[i + 1].id : null;
-  const d = enfant && estMode(modele, enfant) && modesProposes(modele, id, etat.perimetre) ? 'modes'
-    : decompositions(modele, id, etat.perimetre).includes('composantes') ? 'composantes' : 'aucune';
-  return { entite: id, isoler: true, ...champs(d), selection: d === 'aucune' ? null : enfant };
+  const modes = !!(enfant && estMode(modele, enfant) && modesProposes(modele, id, etat.perimetre));
+  const detailler = !modes && aDesComposantes(modele, id, etat.perimetre);
+  return { entite: id, isoler: true, modes, detailler, selection: modes || detailler ? enfant : null };
 }
 
 // Échap dans un zoom : remonter d'un niveau ; au sommet, quitter le zoom en
@@ -116,27 +164,28 @@ export function etatNiveauSuperieur(modele, etat) {
   if (!etat.isoler || !etat.entite) return null;
   const ch = cheminDe(modele, etat.entite);
   if (ch.length > 1) return etatRemonter(modele, etat, ch[ch.length - 2].id);
-  return { entite: etat.entite, isoler: false, detailler: false, modes: false, selection: null };
+  return { entite: etat.entite, isoler: false, detailler: false, modes: false, intermediaires: false, selection: null };
 }
 
-// Ouvrir une entité (« Explorer », liens des fiches) : sa fiche dans le
-// panneau ; un membre de niveau 2 est sélectionné dans le zoom de son offreur,
-// décomposé ; un mode, dans le zoom de son offreur par mode de rémunération.
+// Ouvrir une entité (« Explorer », liens des fiches) : elle est sélectionnée
+// et sa fiche s'affiche (la fenêtre ouverte se ferme) ; un membre de niveau 2
+// est sélectionné dans le zoom de son offreur, décomposé ; un mode, dans le
+// zoom de son offreur par mode de rémunération.
 export function etatOuverture(modele, id) {
-  if (estMembre(modele, id)) return { entite: modele.NIVEAUX.membre(id).parent, isoler: true, detailler: true, modes: false, selection: id, panneau: 'fiche' };
-  if (estMode(modele, id)) return { entite: modele.MODES.mode(id).parent, isoler: true, detailler: false, modes: true, selection: id, panneau: 'fiche' };
-  return { entite: id, isoler: false, detailler: false, modes: false, selection: null, panneau: 'fiche' };
+  if (estMembre(modele, id)) return { entite: modele.NIVEAUX.membre(id).parent, isoler: true, detailler: true, modes: false, intermediaires: false, selection: id, panneau: null };
+  if (estMode(modele, id)) return { entite: modele.MODES.mode(id).parent, isoler: true, detailler: false, modes: true, intermediaires: false, selection: id, panneau: null };
+  return { entite: id, isoler: false, detailler: false, modes: false, intermediaires: false, selection: null, panneau: null };
 }
 
 // Un zoom sur ce bloc apporte-t-il quelque chose ? Pas pour le bloc déjà
 // zoomé, ni pour une entité absente du diagramme (organisme, périmètre) ;
-// toujours pour un bloc décomposable ; sinon, seulement si des flux du
-// diagramme affiché ne passent pas par lui (un financeur unique, en ONDAM,
-// porte tous les flux).
+// toujours pour un bloc décomposable ou qui a des modes ; sinon, seulement si
+// des flux du diagramme affiché ne passent pas par lui (un financeur unique,
+// en ONDAM, porte tous les flux).
 export function zoomUtile(modele, etat, graphe, id) {
   if (!id || dejaZoome(etat, id) || !graphe || !graphe.nodes[id]) return false;
   if (etat.isoler) return true;
-  if (decompositions(modele, id, etat.perimetre).length > 1 || modesProposes(modele, id, etat.perimetre)) return true;
+  if (aDesComposantes(modele, id, etat.perimetre) || modesProposes(modele, id, etat.perimetre)) return true;
   const amont = new Set([id]), aval = new Set([id]);
   for (let change = true; change;) {
     change = false;
