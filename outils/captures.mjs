@@ -46,6 +46,11 @@ try {
     const puce = nom => page.getByRole('button', { name: nom, exact: true });
     const noeud = id => page.locator(`[data-noeud="${id}"]`);
     await capture('csbm');
+    // depuis la version 0.8.0, détail, couleurs, filtres et style sont dans un volet replié à l'arrivée
+    await siPossible('volet « Affichage et filtres »', async () => {
+      await page.getByRole('button', { name: /Affichage et filtres/ }).click({ timeout: 2000 });
+      await capture('csbm-volet');
+    });
     await puce('ONDAM').click(); await capture('ondam');
     await noeud('agg_es_pub').click(); await capture('ondam-fiche');
     await page.keyboard.press('Escape');
@@ -80,8 +85,15 @@ try {
       await capture('tableau-flux');
       await page.keyboard.press('Escape');
     });
+    await siPossible('démo', async () => {
+      await page.getByRole('button', { name: 'Démo', exact: true }).click({ timeout: 2000 });
+      await page.getByRole('button', { name: 'Suivant →' }).click();
+      await capture('demo');
+      await page.getByRole('button', { name: 'Quitter la démo' }).click();
+    });
     await siPossible('mode présentation', async () => {
-      await page.getByRole('button', { name: 'Présentation' }).click({ timeout: 2000 });
+      await page.keyboard.press('p');
+      await page.waitForSelector('.hf-root.presentation', { timeout: 2000 });
       await capture('presentation');
       await page.keyboard.press('Escape');
     });
@@ -105,9 +117,9 @@ try {
     await capture(nom, { pleinePage: true, souris: false });
     if (nom !== 'telephone') continue;
     await siPossible('réglages dépliés', async () => {
-      await page.getByRole('button', { name: /Réglages et filtres/ }).tap({ timeout: 2000 });
+      await page.getByRole('button', { name: /(Réglages|Affichage) et filtres/ }).tap({ timeout: 2000 });
       await capture('telephone-reglages', { pleinePage: true, souris: false });
-      await page.getByRole('button', { name: /Réglages et filtres/ }).tap();
+      await page.getByRole('button', { name: /(Réglages|Affichage) et filtres/ }).tap();
     });
     const noeud = page.locator('[data-noeud="agg_es_pub"]');
     await noeud.scrollIntoViewIfNeeded();

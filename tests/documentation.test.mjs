@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { RACINE, lireJson, lireTexte, chargerTout } from './aides.mjs';
-import { SAUT, demarrer, ouvrir, debordement } from './navigateur.mjs';
+import { SAUT, demarrer, ouvrir, debordement, partager } from './navigateur.mjs';
 import { listerEnregistrements } from '../src/donnees.js';
 import { lireEtat, ecrireEtat } from '../src/etat.js';
 import { idsOrganismes } from '../src/organismes.js';
@@ -161,7 +161,7 @@ test('versions : site.json, CITATION.cff, JOURNAL.md, composants tiers', () => {
   assert.match(cff, new RegExp(`^date-released: "${site.mise_a_jour}"$`, 'm'));
   assert.match(cff, new RegExp(`^url: "${ADRESSE}"$`, 'm'));
   assert.match(lireTexte('JOURNAL.md'), new RegExp(`^## ${site.version.replace(/\./g, '\\.')} `, 'm'));
-  assert.equal(citer(site), `Raphaël Veil, « Les flux financiers de la santé en France », version ${site.version}, mise à jour le 6 décembre 2026, ${ADRESSE}`);
+  assert.equal(citer(site), `Raphaël Veil, « Les flux financiers de la santé en France », version ${site.version}, mise à jour le 7 décembre 2026, ${ADRESSE}`);
   // composants tiers de la page « À propos » : mêmes versions que vendor/LISEZMOI.md et axe
   const vendor = lireTexte('vendor/LISEZMOI.md');
   const apropos = lireTexte('a-propos.html');
@@ -198,13 +198,18 @@ test('guide : chaque lien « Essayer » ouvre un état valide de l’application
   assert.equal(vus.size, essais.length, 'liens « Essayer » distincts');
 });
 
-test('guide : un parcours décrit par profil de lecteur de data/parcours.json', () => {
-  const h = sansBalises(lireTexte('guide.html')).replace(/\s+/g, ' ');
-  const parcours = lireJson('data/parcours.json').parcours;
-  assert.ok(parcours.length >= 3);
-  for (const p of parcours) {
-    assert.ok(h.toLowerCase().includes(p.titre.toLowerCase()), `profil « ${p.titre} » absent du guide`);
-  }
+test('guide : la démo et les questions de data/parcours.json sont décrites, avec un lien « Essayer » chacune', () => {
+  const g = lireTexte('guide.html');
+  const section = (g.match(/<section class="fonctionnalite" id="demo".*?<\/section>/s) || [''])[0];
+  const h = sansBalises(section).replace(/\s+/g, ' ');
+  for (const terme of ['Démo', 'Questions', 'Explorer', 'Suivant', 'Autres questions', '?demo']) assert.ok(h.includes(terme), `« ${terme} » absent de la section du guide`);
+  const lectures = lireJson('data/parcours.json').parcours;
+  const ids = lectures.map(p => p.id);
+  const essais = [...section.matchAll(/<a class="essayer" href="index\.html\?parcours=([a-z_-]+)&amp;etape=1"/g)].map(m => m[1]);
+  assert.ok(essais.includes('demo'), 'lien « Essayer » de la démo');
+  assert.ok(essais.some(id => lectures.find(p => p.id === id && p.type === 'question')), 'lien « Essayer » d’une question');
+  for (const id of essais) assert.ok(ids.includes(id), `lecture inconnue : ${id}`);
+  assert.ok(g.includes('<a href="#demo">Démo et questions</a>'), 'entrée du sommaire');
 });
 
 test('l’application renvoie aux pages de documentation et porte la signature', () => {
@@ -388,7 +393,7 @@ test('application : pied signé avec liens de documentation, signature dans les 
       // exports : signature, version et date dans le pied de l'image
       if (nom === 'ordinateur') {
         const site = lireJson('data/site.json');
-        const [telechargement] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Exporter l\'image en SVG' }).click()]);
+        const [telechargement] = await Promise.all([page.waitForEvent('download'), partager(page, /Exporter l.image en SVG/)]);
         const svg = fs.readFileSync(await telechargement.path(), 'utf8');
         assert.ok(svg.includes(`${SIGNATURE} · version ${site.version}`), 'signature dans le SVG');
         // mode présentation : le pied est masqué, rien ne déborde

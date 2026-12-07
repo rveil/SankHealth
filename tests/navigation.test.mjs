@@ -5,7 +5,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { SAUT, demarrer, ouvrir, debordement } from './navigateur.mjs';
+import { SAUT, demarrer, ouvrir, debordement, partager } from './navigateur.mjs';
 
 const AGREGATS = JSON.parse(fs.readFileSync(new URL('../data/agregats.json', import.meta.url), 'utf8'));
 const DEF = String(AGREGATS.annee_par_defaut);
@@ -100,7 +100,7 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       await contexte.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: env.origine });
       await page.goto(env.adresse + '?perimetre=ondam');
       await page.waitForSelector('[data-noeud]');
-      await page.getByRole('button', { name: 'Copier le lien' }).click();
+      await partager(page, 'Copier le lien');
       await page.getByRole('button', { name: 'Lien copié' }).waitFor();
       assert.equal(await page.evaluate(() => navigator.clipboard.readText()), page.url());
     });
@@ -197,7 +197,7 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
     });
 
     await t.test('téléphone : le lien d’une vue d’entité montre son montant sans défilement', async () => {
-      const { page: tel, contexte: ctel } = await ouvrir(env, { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+      const { page: tel, contexte: ctel } = await ouvrir(env, { volet: 'replie', viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
       await tel.goto(env.adresse + '?entite=mk');
       await tel.waitForSelector('[data-noeud]');
       const bandeau = tel.locator('.hf-entite');
@@ -208,49 +208,104 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       await ctel.close();
     });
 
-    await t.test('parcours : choix, étapes, lien, montants injectés', async () => {
+    await t.test('démo : bouton, étapes, flèches du clavier, lien, montants injectés', async () => {
       await page.goto(env.adresse);
       await page.waitForSelector('[data-noeud]');
-      await page.getByRole('button', { name: 'Parcours', exact: true }).click();
-      await page.locator('[data-parcours="decideur"]').click();
+      await page.getByRole('button', { name: 'Démo', exact: true }).click();
       const carte = page.locator('.hf-carte-parcours');
       await carte.waitFor();
-      assert.match(await carte.textContent(), /étape 1 sur 6.*CSBM.*\d+\s?Md€/s);
-      assert.equal(parametres().get('parcours'), 'decideur');
+      assert.match(await carte.textContent(), /étape 1 sur 7.*CSBM.*\d+\s?Md€/s);
+      assert.equal(parametres().get('parcours'), 'demo');
       assert.equal(parametres().get('etape'), '1');
+      // la carte se range à côté du diagramme, sans le recouvrir
+      const [d, c] = [await page.locator('.hf-diagramme').boundingBox(), await carte.boundingBox()];
+      assert.ok(c.x >= d.x + d.width - 0.5, `carte à droite du diagramme (${d.x + d.width} ; ${c.x})`);
       await carte.getByRole('button', { name: 'Suivant →' }).click();
       assert.equal(parametres().get('etape'), '2');
-      assert.equal(parametres().get('detail'), 'fin', 'l’étape fixe l’état de l’outil');
+      assert.equal(parametres().get('couleurs'), 'amont', 'l’étape fixe l’état de l’outil');
       assert.doesNotMatch(await carte.textContent(), /\{\w+\}/, 'aucun gabarit non résolu');
+      // flèches du clavier : étape suivante, étape précédente
+      await page.locator('body').click({ position: { x: 5, y: 5 } });
+      await page.keyboard.press('ArrowRight');
+      await page.waitForFunction(() => new URLSearchParams(location.search).get('etape') === '3');
+      assert.equal(parametres().get('entite'), 'agg_es_pub');
+      await page.keyboard.press('ArrowLeft');
+      await page.waitForFunction(() => new URLSearchParams(location.search).get('etape') === '2');
       // le lien d'une étape rouvre la même étape
       const autre = await contexte.newPage();
       await autre.goto(page.url());
       await autre.locator('.hf-carte-parcours').waitFor();
-      assert.match(await autre.locator('.hf-carte-parcours').textContent(), /étape 2 sur 6/);
+      assert.match(await autre.locator('.hf-carte-parcours').textContent(), /étape 2 sur 7/);
       await autre.close();
       await page.goBack();
-      await page.waitForFunction(() => new URLSearchParams(location.search).get('etape') === '1');
-      await carte.getByRole('button', { name: 'Quitter le parcours' }).click();
+      await page.waitForFunction(() => new URLSearchParams(location.search).get('etape') === '3');
+      await carte.getByRole('button', { name: 'Quitter la démo' }).click();
+      assert.equal(await carte.count(), 0);
+      assert.equal(parametres().get('parcours'), null);
+      // dernière étape : retour à la vue par défaut, « Terminer » ferme la carte
+      await page.goto(env.adresse + '?demo=7');
+      await carte.waitFor();
+      assert.match(await carte.textContent(), /étape 7 sur 7/);
+      await carte.getByRole('button', { name: 'Terminer' }).click();
+      assert.equal(await carte.count(), 0);
+      assert.equal(page.url(), env.adresse, 'vue par défaut');
+    });
+
+    await t.test('questions d’« Explorer » : vue, carte, retour aux questions', async () => {
+      await page.goto(env.adresse);
+      await page.waitForSelector('[data-noeud]');
+      await page.getByRole('button', { name: 'Explorer', exact: true }).click();
+      const questions = page.locator('[data-question]');
+      assert.ok(await questions.count() >= 6);
+      await page.locator('[data-question="reste-a-charge"]').click();
+      await fenetre.waitFor({ state: 'detached' });
+      const carte = page.locator('.hf-carte-parcours');
+      await carte.waitFor();
+      assert.match(await carte.textContent(), /^\s*Question.*Que reste-t-il à la charge des ménages \?.*\d+\s?Md€/s);
+      assert.doesNotMatch(await carte.textContent(), /étape/);
+      assert.equal(parametres().get('parcours'), 'reste-a-charge');
+      assert.equal(parametres().get('financeur'), 'menages');
+      assert.match(await page.locator('.hf-filtre').textContent(), /Vue filtrée/);
+      await carte.getByRole('button', { name: 'Autres questions' }).click();
+      await fenetre.waitFor();
+      assert.equal(await carte.count(), 0);
+      await page.locator('[data-question="arrets-de-travail"]').click();
+      await carte.waitFor();
+      assert.equal(parametres().get('perimetre'), 'ondam');
+      assert.equal(parametres().get('entite'), 'ij');
+      assert.equal(parametres().get('financeur'), null, 'une question repart de la vue par défaut');
+      await carte.getByRole('button', { name: 'Fermer la question' }).click();
       assert.equal(await carte.count(), 0);
       assert.equal(parametres().get('parcours'), null);
     });
 
-    // Relecture de supervision : un lien qui ne porte que le parcours applique
-    // l'état de l'étape affichée.
-    await t.test('parcours : un lien direct applique l’état de l’étape', async () => {
-      for (const [q, etape, entite] of [['?parcours=professionnel', '1', 'agg_med'], ['?parcours=professionnel&etape=3', '3', 'mk']]) {
+    // Un lien qui ne porte que la lecture applique l'état de l'étape affichée ;
+    // les liens des anciens parcours par profil de lecteur ouvrent la démo.
+    await t.test('démo : lien direct, raccourci « ?demo », anciens liens de parcours', async () => {
+      for (const [q, etape, entite] of [['?parcours=demo&etape=3', '3', 'agg_es_pub'], ['?demo=3', '3', 'agg_es_pub']]) {
         await page.goto(env.adresse + q);
         await page.locator('.hf-carte-parcours').waitFor();
         assert.match(await page.locator('.hf-carte-parcours').textContent(), new RegExp('étape ' + etape + ' sur'));
         assert.equal(parametres().get('entite'), entite, `${q} : adresse complétée`);
+        assert.equal(parametres().get('parcours'), 'demo');
         assert.equal(parametres().get('etape'), etape);
         assert.equal(await page.locator(`[data-noeud="${entite}"]`).getAttribute('class'), 'hf-noeud entite', `${q} : entité mise en avant`);
         assert.match(await page.locator('.hf-entite').textContent(), /Vue centrée sur/);
       }
+      for (const q of ['?parcours=decideur&etape=3', '?parcours=professionnel', '?parcours=grand_public&etape=2', '?demo']) {
+        await page.goto(env.adresse + q);
+        await page.locator('.hf-carte-parcours').waitFor();
+        assert.match(await page.locator('.hf-carte-parcours').textContent(), /Démo · étape 1 sur 7/, q);
+        assert.equal(parametres().get('parcours'), 'demo', q);
+      }
       // précédent : revient à l'adresse précédente, sans entrée ajoutée par la complétion
+      await page.goto(env.adresse + '?demo=3');
+      await page.locator('.hf-carte-parcours').waitFor();
+      await page.goto(env.adresse + '?demo=5');
+      await page.waitForFunction(() => new URLSearchParams(location.search).get('financeur') === 'menages');
       await page.goBack();
-      await page.waitForFunction(() => new URLSearchParams(location.search).get('etape') === '1');
-      assert.equal(parametres().get('entite'), 'agg_med');
+      await page.waitForFunction(() => new URLSearchParams(location.search).get('etape') === '3');
+      assert.equal(parametres().get('entite'), 'agg_es_pub');
     });
 
     await t.test('aucune requête hors origine, aucune erreur en console', () => {

@@ -23,10 +23,32 @@ export async function demarrer(t) {
   };
 }
 
+// Le volet « Affichage et filtres » est replié à l'arrivée. Les tests qui
+// manipulent ses réglages le déplient à chaque chargement de page (script
+// d'initialisation) ; l'état replié par défaut a ses propres tests
+// (option volet: 'replie').
+export const DEPLIER_VOLET = () => {
+  const obs = new MutationObserver(() => {
+    const b = document.querySelector('.hf-replier[aria-expanded="false"]');
+    if (b) { obs.disconnect(); b.click(); }
+  });
+  obs.observe(document, { childList: true, subtree: true });
+};
+
+// Clique une entrée du menu « Partager », après l'avoir ouvert s'il est fermé.
+export async function partager(page, nom) {
+  const menu = page.getByRole('button', { name: 'Partager', exact: true });
+  if (await menu.getAttribute('aria-expanded') !== 'true') await menu.click();
+  const entree = page.locator('#hf-menu-partager').getByRole('button', { name: nom });
+  await entree.click();
+  return entree;
+}
+
 // Ouvre la page dans un nouveau contexte ; consigne les requêtes hors origine
 // et les erreurs de la page.
-export async function ouvrir(env, options = {}) {
+export async function ouvrir(env, { volet = 'ouvert', ...options } = {}) {
   const contexte = await env.navigateur.newContext({ acceptDownloads: true, ...options });
+  if (volet === 'ouvert') await contexte.addInitScript(DEPLIER_VOLET);
   const page = await contexte.newPage();
   const journal = { horsOrigine: [], erreurs: [] };
   page.on('request', r => { const u = r.url(); if (!u.startsWith(env.origine + '/') && !u.startsWith('data:') && !u.startsWith('blob:')) journal.horsOrigine.push(u); });

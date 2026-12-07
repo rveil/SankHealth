@@ -8,7 +8,13 @@
 //
 // Module sans dépendance au navigateur (testable par node --test).
 
-export const PANNEAUX = ['fiche', 'tableau', 'limites', 'explorer', 'parcours'];
+export const PANNEAUX = ['fiche', 'tableau', 'limites', 'explorer', 'aide'];
+// Lectures guidées : la démo (« parcours=demo », ou le raccourci « ?demo ») et
+// les questions d'« Explorer ». Les parcours par profil de lecteur ont été
+// remplacés : leurs anciens liens ouvrent la démo, et « panneau=parcours »
+// (ancien choix du parcours) ouvre « Explorer ».
+export const DEMO = 'demo';
+const ANCIENS_PARCOURS = ['decideur', 'professionnel', 'grand_public'];
 export const COULEURS = ['neutre', 'amont', 'aval'];
 export const STYLES = ['sobre', 'editorial'];
 export const PERIMETRES = ['csbm', 'ondam', 'dcsi'];
@@ -65,7 +71,7 @@ export function lireEtat(chaine, modele, parcours = [], organismes = []) {
   if (prof && modele.PROFESSIONS.some(x => x.id === prof)) e.profession = prof;
   const entite = p.get('entite');
   if (entite && (identifiantsConnus(modele).has(entite) || organismes.includes(entite))) e.entite = entite;
-  const panneau = p.get('panneau');
+  const panneau = p.get('panneau') === 'parcours' ? 'explorer' : p.get('panneau');
   if (PANNEAUX.includes(panneau)) e.panneau = panneau;
   if (e.panneau === 'fiche' && !e.entite) e.panneau = null;
   // un organisme n'est pas un nœud du diagramme : rien à isoler
@@ -73,7 +79,11 @@ export function lireEtat(chaine, modele, parcours = [], organismes = []) {
   const comparer = p.get('comparer');
   if (comparer && annees.includes(comparer) && +comparer !== e.year) e.comparer = +comparer;
   const parc = p.get('parcours');
-  if (parc && parcours.includes(parc)) {
+  if ((p.has('demo') || ANCIENS_PARCOURS.includes(parc)) && parcours.includes(DEMO)) {
+    e.parcours = DEMO;
+    const etape = parseInt(p.get('demo'), 10);
+    e.etape = etape > 0 ? etape - 1 : 0;
+  } else if (parc && parcours.includes(parc)) {
     e.parcours = parc;
     const etape = parseInt(p.get('etape'), 10);
     e.etape = etape > 0 ? etape - 1 : 0;

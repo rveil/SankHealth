@@ -1,5 +1,5 @@
-// Lot 3 — parcours par profil de lecteur : structure, aucun chiffre en dur,
-// gabarits résolus pour chaque année, états valides (liens).
+// Lectures guidées (démo et questions d'« Explorer ») : structure, aucun
+// chiffre en dur, gabarits résolus pour chaque année, états valides (liens).
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -14,12 +14,25 @@ const { donnees, modele } = await chargerTout();
 const P = donnees.parcours.parcours;
 const IDS = P.map(p => p.id);
 
-test('trois parcours de quatre à six étapes', () => {
-  assert.deepEqual(IDS, ['decideur', 'professionnel', 'grand_public']);
-  for (const p of P) {
-    assert.ok(p.titre && p.resume, p.id);
-    assert.ok(p.etapes.length >= 4 && p.etapes.length <= 6, `${p.id} : ${p.etapes.length} étapes`);
+test('une démo de six à huit étapes, et des questions d’une étape', () => {
+  assert.equal(IDS[0], 'demo');
+  assert.equal(new Set(IDS).size, IDS.length, 'identifiants distincts');
+  const demos = P.filter(p => p.type === 'demo'), questions = P.filter(p => p.type === 'question');
+  assert.equal(demos.length, 1);
+  assert.equal(demos.length + questions.length, P.length, 'chaque lecture est la démo ou une question');
+  assert.ok(demos[0].etapes.length >= 6 && demos[0].etapes.length <= 8, `démo : ${demos[0].etapes.length} étapes`);
+  assert.deepEqual(demos[0].etapes[0].etat, {}, 'la démo part de la vue par défaut');
+  assert.deepEqual(demos[0].etapes[demos[0].etapes.length - 1].etat, {}, 'et y revient');
+  assert.ok(questions.length >= 6, `${questions.length} questions`);
+  for (const p of P) assert.ok(p.titre && p.resume, p.id);
+  for (const q of questions) {
+    assert.equal(q.etapes.length, 1, q.id);
+    assert.match(q.id, /^[a-z-]+$/, q.id);
+    assert.match(q.titre, /\?$/, `${q.id} : une question`);
+    assert.notDeepEqual(q.etapes[0].etat, {}, `${q.id} : la question ouvre une vue qui lui est propre`);
   }
+  // les anciens parcours par profil de lecteur ne sont plus des lectures
+  for (const ancien of ['decideur', 'professionnel', 'grand_public']) assert.ok(!IDS.includes(ancien), ancien);
 });
 
 test('aucun chiffre en dur dans les textes des parcours', () => {

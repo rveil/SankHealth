@@ -2,6 +2,19 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.8.0 — 7 décembre 2026
+
+Page d'accueil repensée et démo, à la suite de la relecture du site par l'auteur.
+
+- **Trois niveaux de commandes**, une vingtaine visibles à l'arrivée au lieu d'une quarantaine. Toujours visibles : le périmètre (les cases CSBM, ONDAM et DCSi, qui portent leur montant, sont le sélecteur), l'année, « Explorer » et « Démo ». Dans le volet « Affichage et filtres », replié à l'arrivée : détail, couleurs, comparaison, style, filtres par financeur, destination et profession. Dans le menu « Partager » : copie du lien, exports SVG, PNG et CSV, mode présentation.
+- **Étiquettes des filtres actifs** dans la barre d'outils, volet ouvert ou replié : un clic retire le filtre ou la comparaison ; le bouton du volet compte les réglages modifiés.
+- **Un seul écran** : le diagramme occupe la hauteur restante de la fenêtre ; sur un écran d'ordinateur portable, titre, indicateurs, diagramme, légende et pied tiennent sans défilement. La légende est repliée sur une ligne (symbole des estimations et sources toujours visibles) et se déplie avec la note méthodologique ; l'aide des gestes passe dans une fenêtre « ? ».
+- **Alignements** : le diagramme part de la marge de la page ; chaque titre de colonne part du bord de ses nœuds ; les cases de la bande des indicateurs ont les mêmes lignes ; la note méthodologique est alignée à gauche.
+- **Démo** : une lecture unique de sept vues commentées (qui paie, qui est payé, où va l'argent, filtres, périmètres), lancée par le bouton « Démo » ou par l'adresse terminée par `?demo`, avec les flèches du clavier. La carte de lecture se range à côté du diagramme sans le recouvrir.
+- **Questions** : les parcours par profil de lecteur (décideur public, professionnel de santé, grand public averti) sont remplacés par huit questions proposées en tête d'« Explorer », qui ouvrent chacune la vue qui y répond. Les liens des anciens parcours ouvrent la démo.
+- **Sans changement** : les données, les montants et l'adresse des vues (les liens déjà partagés restent valides).
+- **Tests** : le test du zoom à la molette attend la borne au lieu d'un délai fixe ; l'instabilité signalée des tests dans un navigateur n'a pas été reproduite (dix-sept passes complètes, dont onze sous charge).
+
 ## 0.7.0 — 6 décembre 2026
 
 Lot 5, organismes.

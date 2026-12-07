@@ -10,6 +10,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { creerServeur, PREFIXE } from '../outils/serveur.mjs';
+import { DEPLIER_VOLET } from './navigateur.mjs';
 import { chargerTout, ANNEES } from './aides.mjs';
 import { fmt, fmtFourchette } from '../src/format.js';
 
@@ -30,7 +31,9 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
   const origine = `http://127.0.0.1:${serveur.address().port}`;
   const horsOrigine = [], erreurs = [];
   try {
-    const page = await (await navigateur.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
+    const contexte = await navigateur.newContext({ viewport: { width: 1440, height: 900 } });
+    await contexte.addInitScript(DEPLIER_VOLET); // réglages du volet « Affichage et filtres » manipulés ci-dessous
+    const page = await contexte.newPage();
     page.on('request', r => { if (!r.url().startsWith(origine + '/') && !r.url().startsWith('data:')) horsOrigine.push(r.url()); });
     page.on('pageerror', e => erreurs.push('pageerror : ' + e.message));
     page.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') erreurs.push(`console.${m.type()} : ${m.text()}`); });
@@ -58,7 +61,7 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
       assert.equal(await page.locator('html').getAttribute('lang'), 'fr');
       assert.ok(await liens.count() > 20);
       assert.equal(await page.locator('.hf-indicateur').count(), 5);
-      assert.match(await indicateur('CSBM ' + DEF).textContent(), md(AG[DEF].csbm.valeur));
+      assert.match(await indicateur('CSBM').textContent(), md(AG[DEF].csbm.valeur));
       assert.match(await indicateur('Importations').textContent(), md(modele.importations(+DEF)));
       assert.match(await page.locator('.hf-indicateurs').textContent(), /Réalisé/, 'ONDAM réalisé annoncé dans le bandeau');
       const fourchette = modele.importationsFourchette(+DEF);
@@ -81,11 +84,11 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
       for (const annee of ANNEES.map(String)) {
         await puce(annee).click();
         assert.ok(await enfonce(annee), annee);
-        assert.match(await indicateur('CSBM ' + annee).textContent(), md(AG[annee].csbm.valeur), annee);
+        assert.match(await indicateur('CSBM').textContent(), md(AG[annee].csbm.valeur), annee);
         assert.match(await indicateur('ONDAM').textContent(), md(AG[annee].ondam.valeur), annee);
       }
       await puce(DEF).click();
-      assert.match(await indicateur('CSBM ' + DEF).textContent(), md(AG[DEF].csbm.valeur));
+      assert.match(await indicateur('CSBM').textContent(), md(AG[DEF].csbm.valeur));
     });
 
     await t.test('style', async () => {
@@ -217,9 +220,8 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
     await t.test('lot 1 : données provisoires, édition, ONDAM, report des sages-femmes, révision', async () => {
       if (AG[DEF].donnees_provisoires) {
         assert.match(await page.locator('.reglage-note').textContent(), new RegExp('Données ' + DEF + ' provisoires'));
-        assert.match(await indicateur('CSBM ' + DEF).locator('xpath=..').textContent(), /provisoire/);
       }
-      assert.match(await page.locator('.chapo').textContent(), new RegExp('édition ' + donnees.agregats.edition_drees));
+      assert.match(await page.locator('.hf-sources').textContent(), new RegExp('édition ' + donnees.agregats.edition_drees));
       // vue ONDAM : un poste seul dans son sous-objectif n'est libellé qu'une fois
       await puce('ONDAM').click();
       const textes = await page.locator('.hf-diagramme svg text').allTextContents();

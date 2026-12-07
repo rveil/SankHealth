@@ -1,4 +1,9 @@
-// Application : réglages, bandeaux, diagramme, légende, fiche, panneau « Limites ».
+// Application : en-tête, périmètres et indicateurs, barre d'outils, volet
+// « Affichage et filtres », bandeaux, diagramme, légende, fenêtres.
+//
+// Trois niveaux de commandes : toujours visibles (périmètre, année, Explorer,
+// Démo), volet replié (détail, couleurs, filtres, comparaison, style), menu
+// « Partager » (lien, exports, présentation).
 //
 // Portage du composant du prototype d'origine (même état, mêmes interactions),
 // avec les corrections du lot 0 : fiche (montant de la vue, part du périmètre,
@@ -15,7 +20,8 @@ import { contenuFiche, Fiche, dePerimetre } from './fiche.js';
 import { Limites } from './limites.js';
 import { TableauFlux } from './tableau.js';
 import { Explorer } from './explorer.js';
-import { ChoixParcours, CarteParcours } from './parcours.js';
+import { CarteParcours, lancerDemo, avancer, lectureCourante } from './parcours.js';
+import { Aide } from './aide.js';
 import { NEUTRE } from './couleurs.js';
 import { encreSur } from './contraste.js';
 import { svgAutonome, pngDepuisSvg, telecharger } from './export-image.js';
@@ -71,7 +77,7 @@ export class App extends Component {
       Wc: 1400, Hc: 720,
       ...this.etatDeLAdresse(),
       hoverNode: null,
-      reglagesOuverts: false, presentation: false, exportEnCours: false, lienCopie: null,
+      reglagesOuverts: false, menuPartager: false, legendeOuverte: false, presentation: false, exportEnCours: false, lienCopie: null,
       z: 1, px: 0, py: 0, yOver: {},
     };
     this.importations = {};
@@ -130,6 +136,7 @@ export class App extends Component {
     window.addEventListener('pointerup', this.onUp);
     window.addEventListener('pointercancel', this.onUp);
     window.addEventListener('keydown', this.onKey);
+    document.addEventListener('pointerdown', this.onDehors);
     document.addEventListener('fullscreenchange', this.onPleinEcran);
     // les libellés sont ajustés à la place disponible : nouvelle mesure une fois les polices chargées
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => this.forceUpdate());
@@ -142,6 +149,7 @@ export class App extends Component {
     window.removeEventListener('pointerup', this.onUp);
     window.removeEventListener('pointercancel', this.onUp);
     window.removeEventListener('keydown', this.onKey);
+    document.removeEventListener('pointerdown', this.onDehors);
     document.removeEventListener('fullscreenchange', this.onPleinEcran);
     if (this.conteneur) this.conteneur.removeEventListener('wheel', this.onWheel);
   }
@@ -246,6 +254,10 @@ export class App extends Component {
     if (e && e.pointerId != null) this.pointeurs.delete(e.pointerId);
     if (!this.action || this.action.t !== 'pinch' || this.pointeurs.size < 2) this.action = null;
   };
+  // Menu « Partager » : un appui en dehors le referme.
+  onDehors = e => {
+    if (this.state.menuPartager && !(e.target instanceof Element && e.target.closest('.hf-menu'))) this.setState({ menuPartager: false });
+  };
   onBgClick = () => {
     if (this.dragged) { this.dragged = false; return; }
     this.setState({ hoverNode: null });
@@ -286,7 +298,15 @@ export class App extends Component {
     const fenetre = !!S.panneau;
     if (e.key === 'Escape') {
       if (fenetre) this.fermer();
+      else if (S.menuPartager) this.setState({ menuPartager: false });
       else if (S.presentation) this.basculerPresentation(false);
+      return;
+    }
+    const libre = !fenetre && !e.ctrlKey && !e.metaKey && !e.altKey && !SAISIE.test((e.target && e.target.tagName) || '');
+    // démo : flèches gauche et droite pour changer d'étape
+    if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && libre && S.parcours) {
+      const p = lectureCourante(this);
+      if (p && p.etapes.length > 1 && avancer(this, e.key === 'ArrowRight' ? 1 : -1)) e.preventDefault();
       return;
     }
     if (e.key === '/' && !fenetre && !e.ctrlKey && !e.metaKey && !e.altKey && !SAISIE.test((e.target && e.target.tagName) || '')) {
@@ -306,7 +326,7 @@ export class App extends Component {
   // ---- Mode présentation ----
   basculerPresentation = (actif = !this.state.presentation) => {
     if (actif === this.state.presentation) return;
-    this.setState({ presentation: actif, z: 1, px: 0, py: 0, hoverNode: null });
+    this.setState({ presentation: actif, menuPartager: false, z: 1, px: 0, py: 0, hoverNode: null });
     const racine = this.racine;
     if (actif && racine && racine.requestFullscreen && !document.fullscreenElement) {
       racine.requestFullscreen().catch(() => { /* plein écran refusé : la page seule passe en présentation */ });
@@ -438,7 +458,6 @@ export class App extends Component {
     // Réglages
     const annees = Object.keys(M.YEARS).map(y => html`<${Puce} label=${y} actif=${String(S.year) === y} onClick=${set({ year: +y, yOver: {}, comparer: S.comparer === +y ? null : S.comparer })} />`);
     const habillages = HABILLAGES.map(([k, l]) => html`<${Puce} label=${l} actif=${S.theme === k} onClick=${set({ theme: k })} />`);
-    const perimetres = ['csbm', 'ondam', 'dcsi'].map(k => html`<${Puce} label=${M.PERIMETRES[k].libelle} actif=${S.perimetre === k} onClick=${set({ perimetre: k })} />`);
     const couleurs = MODES_COULEUR.map(m => html`<${Puce} label=${m.label} actif=${S.colorMode === m.id} accent="var(--accent)" onClick=${set({ colorMode: m.id })} />`);
     const detailActif = S.perimetre === 'csbm';
     const details = DETAILS.map(([k, l]) => html`<${Puce} label=${l} actif=${detailActif && S.detail[k]} accent="var(--accent)" desactive=${!detailActif}
@@ -450,14 +469,13 @@ export class App extends Component {
     const destinations = FILTRES_DESTINATION.map(([k, l]) => html`<${Puce} label=${l} actif=${!destInactif && S.activeGroup === (k || null)}
       accent=${k ? M.GROUPS[k].color : null} desactive=${destInactif} onClick=${set({ activeGroup: k || null })} />`);
 
-    // Bandeau des indicateurs
+    // Périmètres : les trois agrégats, avec leur montant, sont le sélecteur
+    const choixPerimetre = ['csbm', 'ondam', 'dcsi'].map(k => ({ id: k, libelle: M.PERIMETRES[k].libelle, value: fmt(Y[k]), sub: M.PERIMETRES[k].indicateur }));
+    // Indicateurs
     const imports = this.importationsDe(S.year);
     const kpis = [
-      { label: 'CSBM ' + S.year + (Y.provisoire ? ' · provisoire' : ''), value: fmt(Y.csbm), sub: M.PERIMETRES.csbm.indicateur },
-      { label: 'DCSi', value: fmt(Y.dcsi), sub: M.PERIMETRES.dcsi.indicateur },
-      { label: 'ONDAM', value: fmt(Y.ondam), sub: M.PERIMETRES.ondam.indicateur },
       { label: 'Reste à charge', value: (Y.fin.menages * 100).toFixed(1).replace('.', ',') + ESPACE + '%', sub: fmt(Y.csbm * Y.fin.menages) + ' · ménages' },
-      { label: 'Importations', value: '≈ ' + fmt(imports.valeur), sub: imports.fourchette ? 'Estimation : ' + fmtFourchette(imports.fourchette) : 'Sorties du territoire (estim.)', fort: true },
+      { label: 'Importations', value: '≈ ' + fmt(imports.valeur), sub: imports.fourchette ? 'Estimation : ' + fmtFourchette(imports.fourchette) : 'Sorties du territoire (estim.)' },
     ];
 
     // Bandeau de périmètre (hors CSBM)
@@ -473,10 +491,12 @@ export class App extends Component {
       infobulle = { nom: n.label, montant: fmt(n.value), part: '· ' + pct(n.value, g.totalPerimetre) + ' ' + dePerimetre(perim.libelle) + ' · ' + geste };
     }
 
-    // Légende de la vue affichée
+    // Légende de la vue affichée : repliée par défaut (les nœuds sont libellés
+    // sur le diagramme), le symbole des estimations restant toujours visible
     const pastille = c => html`<span class="pastille" style=${{ background: c }}></span>`;
     const mode = MODES_COULEUR.find(m => m.id === S.colorMode);
     const legende = g ? legendeDeLaVue(g, M, S.perimetre) : { sections: [], estimation: false, ecart: false };
+    const legendeOuverte = !!S.legendeOuverte;
 
     // Entité choisie (vue d'entité) et filtres actifs
     const vue = this.vue;
@@ -491,125 +511,162 @@ export class App extends Component {
     const nBase = nEntite ? (vue.base.nodes[S.entite] || nEntite) : null;
     const LIB_FORCE = { off: 'offreurs', dest: 'destinations', fin: 'financeurs' };
     const site = D.site, pied = D.textes.pied_de_page;
+
+    // Étiquettes des filtres actifs (volet replié ou non) : un clic les retire
+    const etiquettes = [];
+    if (filtres && filtres.financeur) etiquettes.push({ cle: 'fin', lib: 'Financeur : ' + (FILTRES_FINANCEUR.find(f => f[0] === filtres.financeur) || [])[1], retirer: { activeFin: null } });
+    if (filtres && filtres.famille) etiquettes.push({ cle: 'dest', lib: 'Destination : ' + (FILTRES_DESTINATION.find(f => f[0] === filtres.famille) || [])[1], retirer: { activeGroup: null } });
+    if (filtres && filtres.profession) etiquettes.push({ cle: 'prof', lib: 'Profession : ' + filtres.profession.label, retirer: { profession: '' } });
+    if (S.comparer != null) etiquettes.push({ cle: 'comp', lib: 'Comparé à ' + S.comparer, retirer: { comparer: null } });
+    // réglages du volet qui diffèrent de la vue par défaut
+    const nModifs = etiquettes.length + (S.colorMode !== 'neutre' ? 1 : 0) + (detailActif ? DETAILS.filter(([k]) => S.detail[k]).length : 0);
     const classes = 'hf-root' + (S.reglagesOuverts ? ' reglages-ouverts' : '') + (S.presentation ? ' presentation' : '') + (S.parcours ? ' avec-parcours' : '');
 
     return html`<div class=${classes} data-style=${S.theme} ref=${this.refRacine}>
       <a class="hf-evitement" href="#hf-diagramme" onClick=${this.allerAuDiagramme}>Aller au diagramme</a>
       <header class="hf-entete">
         <div class="hf-titre">
-          <div class="surtitre">Cartographie interactive · Comptes de la santé</div>
           <h1>Les flux financiers de la santé en France</h1>
-          <p class="chapo">Financeurs → acteurs → intermédiaires → destinations. Survolez ou touchez un nœud pour voir le montant de chaque connecteur. <strong>Sources : DREES, comptes de la santé, édition ${D.agregats.edition_drees} ; ONDAM réalisé : Commission des comptes de la sécurité sociale.</strong> <a href="lisez-moi.html">Comment lire ce diagramme</a>.</p>
+          <p class="chapo">Qui paie, qui est payé, où va l’argent. Survolez ou touchez un nœud pour ses montants, cliquez pour sa fiche. <a href="lisez-moi.html">Comment lire ce diagramme</a>.</p>
         </div>
-        <div class="reglages">
-          <div class="reglage" role="group" aria-labelledby="hf-titre-annee"><div class="reglage-titre" id="hf-titre-annee">Année</div><div class="hf-puces">${annees}</div>${Y.provisoire ? html`<div class="reglage-note">Données ${S.year} provisoires</div>` : null}
-            <div class="reglage-comparer"><label for="hf-comparer">Comparer à</label>
-              <select class="hf-select" id="hf-comparer" value=${S.comparer == null ? '' : String(S.comparer)} onChange=${e => this.setState({ comparer: e.target.value ? +e.target.value : null })}>
-                <option value="">aucune année</option>
-                ${Object.keys(M.YEARS).filter(y => +y !== +S.year).map(y => html`<option value=${y}>${y}</option>`)}
-              </select></div></div>
-          <div class="reglage" role="group" aria-labelledby="hf-titre-style"><div class="reglage-titre" id="hf-titre-style">Style</div><div class="hf-puces">${habillages}</div></div>
+        <div class="hf-entrees">
+          <button type="button" class="hf-outil hf-explorer-bouton" aria-keyshortcuts="/" title="Explorer et rechercher (touche /)" onClick=${set({ panneau: 'explorer' })}>Explorer</button>
+          <button type="button" class="hf-outil hf-demo-bouton" title="L’outil en quelques vues commentées" onClick=${() => lancerDemo(this)}>Démo</button>
         </div>
       </header>
 
-      <section class="hf-indicateurs" aria-label="Indicateurs clés">
-        ${kpis.map(k => html`<div class=${'hf-indicateur' + (k.fort ? ' fort' : '')}>
+      <section class="hf-indicateurs" aria-label="Périmètre, indicateurs clés et année">
+        <div class="hf-perimetres" role="group" aria-label="Périmètre">
+          ${choixPerimetre.map(k => html`<div class=${'hf-indicateur choix' + (S.perimetre === k.id ? ' actif' : '')} key=${k.id}>
+            <div class="libelle"><button type="button" class="hf-puce hf-choix" aria-pressed=${S.perimetre === k.id ? 'true' : 'false'} aria-describedby=${'hf-ind-' + k.id} onClick=${set({ perimetre: k.id })}>${k.libelle}</button></div>
+            <div id=${'hf-ind-' + k.id}>
+              <div class="valeur hf-num">${k.value}</div>
+              <div class="detail">${k.sub}</div>
+            </div>
+          </div>`)}
+        </div>
+        ${kpis.map(k => html`<div class="hf-indicateur">
           <div class="libelle">${k.label}</div>
           <div class="valeur hf-num">${k.value}</div>
           <div class="detail">${k.sub}</div>
         </div>`)}
-      </section>
-
-      <button type="button" class="hf-replier" aria-expanded=${S.reglagesOuverts ? 'true' : 'false'} aria-controls="hf-reglages"
-        onClick=${() => this.setState({ reglagesOuverts: !S.reglagesOuverts })}>
-        <span aria-hidden="true">${S.reglagesOuverts ? '▾' : '▸'}</span> Réglages et filtres
-      </button>
-      <section class="hf-reglages" id="hf-reglages" aria-label="Réglages et filtres">
-        <div class="hf-barre">
-          <${Groupe} id="hf-g-perimetre" titre="Périmètre">${perimetres}<//>
-          <${Groupe} id="hf-g-couleurs" titre="Couleurs" classe="retour">${couleurs}<//>
-          <${Groupe} id="hf-g-details" titre="Détails">${details}<//>
-          <button type="button" class="hf-reinitialiser" onClick=${this.reinitialiser}>↺ Réinitialiser</button>
-        </div>
-
-        <div class="hf-barre filtres">
-          <${Groupe} id="hf-g-financeur" titre="Financeur" classe="retour">${financeurs}<//>
-          <${Groupe} id="hf-g-destination" titre="Destination" classe="retour">${destinations}<//>
-          <div class="hf-groupe">
-            <label class="hf-groupe-titre" for="hf-profession">Profession</label>
-            <select class="hf-select" id="hf-profession" value=${S.profession} onChange=${e => this.setState({ profession: e.target.value, hoverNode: null })}>
-              <option value="">Toutes les professions</option>
-              ${M.PROFESSIONS.map(p => html`<option value=${p.id}>${p.label}</option>`)}
-            </select>
-          </div>
+        <div class="hf-annees" role="group" aria-labelledby="hf-titre-annee">
+          <div class="libelle" id="hf-titre-annee">Année</div>
+          <div class="hf-puces">${annees}</div>
+          <div class="reglage-note">${Y.provisoire ? `Données ${S.year} provisoires` : ESPACE}</div>
         </div>
       </section>
-
-      ${bandeau ? html`<div class="hf-bandeau"><strong>${bandeau.titre}</strong> · ${bandeau.note}</div>` : null}
-
-      ${vue && vue.filtre ? html`<div class="hf-bandeau hf-filtre" role="status">
-        <strong>Vue filtrée</strong> (${libFiltre}) : <span class="hf-num">${fmt(g ? g.total : 0)}</span>, soit ${pct(g ? g.total : 0, g ? g.totalPerimetre : 1)} ${dePerimetre(perim.libelle)} ${S.year}.
-        ${aval ? html` <span class="hf-statut calcule">Calculé</span> ${PRORATA}` : null}
-        ${' '}Les indicateurs ci-dessus portent sur l’ensemble du périmètre.
-      </div>` : null}
-      ${this.comparaison ? html`<div class="hf-bandeau hf-comparaison" role="status">
-        <strong>Comparaison ${this.comparaison.annee} → ${S.year}</strong> : ${fmt(this.graph.total)} contre ${fmt(this.comparaison.total.ref)}${this.comparaison.total.pct != null ? html` (<span class="hf-num">${fmtEcart(this.comparaison.total.ecart)}, ${pctEcart(this.comparaison.total.pct)}</span>)` : null} ; écart de chaque nœud entre parenthèses, dans le tableau des flux, la fiche et l’export CSV.
-        <span class="hf-statut calcule">Calculé</span> ${limitesComparaison(M, D, this.comparaison, S.year)}
-      </div>` : null}
-      ${nEntite ? html`<div class="hf-bandeau hf-entite">
-        <span><strong>Vue centrée sur « ${nEntite.label} »</strong> : <span class="hf-num">${fmt(nBase.value)}</span>, ${pct(nBase.value, vue.base.total)} ${dePerimetre(perim.libelle)} ${S.year}${Y.provisoire ? ' (provisoire)' : ''}
-          <span class=${'hf-statut ' + (nBase.prov ? nBase.prov.statut : 'estime')}>${LIBELLES_STATUT[nBase.prov ? nBase.prov.statut : 'estime']}</span>${forces.length ? ` · colonne des ${forces.map(f => LIB_FORCE[f]).join(' et des ')} détaillée pour l’afficher` : ''}.</span>
-        <span class="hf-entite-actions">
-          <button type="button" class="hf-outil" onClick=${set({ panneau: 'fiche' })}>Fiche</button>
-          <button type="button" class="hf-outil" aria-pressed=${S.isoler ? 'true' : 'false'} onClick=${() => this.setState({ isoler: !S.isoler, yOver: {}, hoverNode: null })}>N’afficher que ses flux</button>
-          <button type="button" class="hf-outil" onClick=${this.quitterEntite}>Quitter la vue</button>
-        </span>
-      </div>` : null}
 
       <main class="hf-principal">
         <div class="hf-outils">
           <span class="hf-titre-presentation">${perim.libelle} ${S.year} · Les flux financiers de la santé en France</span>
-          <button type="button" class="hf-outil hf-explorer-bouton" aria-keyshortcuts="/" title="Explorer et rechercher (touche /)" onClick=${set({ panneau: 'explorer' })}>Explorer</button>
-          <button type="button" class="hf-outil" onClick=${set({ panneau: 'parcours' })}>Parcours</button>
-          <button type="button" class="hf-outil" onClick=${set({ panneau: 'tableau' })}>Tableau des flux</button>
-          <button type="button" class="hf-outil" onClick=${this.copierLien} title="Copier l’adresse de la vue affichée">${S.lienCopie === 'ok' ? 'Lien copié' : 'Copier le lien'}</button>
-          ${S.lienCopie === 'echec' ? html`<input class="hf-lien-copie" readonly value=${location.href} aria-label="Adresse de la vue à copier" onFocus=${e => e.target.select()} />` : null}
-          <div class="hf-outils-groupe" role="group" aria-labelledby="hf-g-exporter">
-            <span class="hf-outils-titre" id="hf-g-exporter">Exporter</span>
-            <button type="button" class="hf-outil" aria-label="Exporter l'image en SVG" disabled=${S.exportEnCours} onClick=${() => this.exporterImage('svg')}>SVG</button>
-            <button type="button" class="hf-outil" aria-label="Exporter l'image en PNG" disabled=${S.exportEnCours} onClick=${() => this.exporterImage('png')}>PNG</button>
-            <button type="button" class="hf-outil" aria-label="Exporter les données en CSV" onClick=${this.exporterCsv}>CSV</button>
-          </div>
-          <div class="hf-outils-groupe hf-zoom" role="group" aria-label="Zoom">
-            <button type="button" class="hf-outil" aria-label="Zoom arrière" onClick=${() => this.zoomer(1 / 1.25)}>−</button>
-            <button type="button" class="hf-outil" aria-label="Zoom avant" onClick=${() => this.zoomer(1.25)}>+</button>
-            <button type="button" class="hf-outil" aria-label="Recentrer le diagramme" onClick=${this.recentrer}>⟲</button>
-          </div>
-          <button type="button" class="hf-outil hf-presentation" aria-pressed=${S.presentation ? 'true' : 'false'} aria-keyshortcuts="P"
-            title="Mode présentation (touche P ; Échap pour sortir)" onClick=${() => this.basculerPresentation()}>
-            ${S.presentation ? 'Quitter la présentation' : 'Présentation'}
+          <button type="button" class="hf-outil hf-replier" aria-expanded=${S.reglagesOuverts ? 'true' : 'false'} aria-controls="hf-reglages"
+            onClick=${() => this.setState({ reglagesOuverts: !S.reglagesOuverts })}>
+            <span aria-hidden="true">${S.reglagesOuverts ? '▾' : '▸'}</span> Affichage et filtres${nModifs ? html` <span class="hf-compte" aria-hidden="true">${nModifs}</span><span class="hf-invisible"> (${nModifs} réglage${nModifs > 1 ? 's' : ''} modifié${nModifs > 1 ? 's' : ''})</span>` : null}
           </button>
+          ${etiquettes.map(e => html`<button type="button" class="hf-etiquette" key=${e.cle} title="Retirer" onClick=${() => this.setState({ ...e.retirer, hoverNode: null })}>
+            <span class="hf-invisible">Retirer : </span>${e.lib} <span aria-hidden="true">×</span>
+          </button>`)}
+          <button type="button" class="hf-reinitialiser" onClick=${this.reinitialiser}>↺ Réinitialiser</button>
+          <div class="hf-outils-fin">
+            <button type="button" class="hf-outil" onClick=${set({ panneau: 'tableau' })}>Tableau des flux</button>
+            <div class="hf-menu">
+              <button type="button" class="hf-outil hf-menu-bouton" aria-expanded=${S.menuPartager ? 'true' : 'false'} aria-controls="hf-menu-partager"
+                onClick=${() => this.setState({ menuPartager: !S.menuPartager })}>Partager <span aria-hidden="true">▾</span></button>
+              <div class="hf-menu-liste" id="hf-menu-partager" role="group" aria-label="Partager, exporter, présenter" hidden=${!S.menuPartager}>
+                <button type="button" class="hf-outil" onClick=${this.copierLien} title="Copier l’adresse de la vue affichée">${S.lienCopie === 'ok' ? 'Lien copié' : 'Copier le lien'}</button>
+                ${S.lienCopie === 'echec' ? html`<input class="hf-lien-copie" readonly value=${location.href} aria-label="Adresse de la vue à copier" onFocus=${e => e.target.select()} />` : null}
+                <button type="button" class="hf-outil" disabled=${S.exportEnCours} onClick=${() => this.exporterImage('svg')}>Exporter l’image en SVG</button>
+                <button type="button" class="hf-outil" disabled=${S.exportEnCours} onClick=${() => this.exporterImage('png')}>Exporter l’image en PNG</button>
+                <button type="button" class="hf-outil" onClick=${this.exporterCsv}>Exporter les données en CSV</button>
+                <button type="button" class="hf-outil" aria-keyshortcuts="P" title="Touche P ; Échap pour sortir" onClick=${() => this.basculerPresentation(true)}>Mode présentation</button>
+              </div>
+            </div>
+            <div class="hf-outils-groupe hf-zoom" role="group" aria-label="Zoom">
+              <button type="button" class="hf-outil" aria-label="Zoom arrière" onClick=${() => this.zoomer(1 / 1.25)}>−</button>
+              <button type="button" class="hf-outil" aria-label="Zoom avant" onClick=${() => this.zoomer(1.25)}>+</button>
+              <button type="button" class="hf-outil" aria-label="Recentrer le diagramme" onClick=${this.recentrer}>⟲</button>
+            </div>
+            <button type="button" class="hf-outil hf-aide-bouton" aria-label="Aide : gestes et raccourcis" onClick=${set({ panneau: 'aide' })}>?</button>
+            ${S.presentation ? html`<button type="button" class="hf-outil hf-presentation" aria-pressed="true" onClick=${() => this.basculerPresentation(false)}>Quitter la présentation</button>` : null}
+          </div>
         </div>
 
-        <div class="hf-diagramme" id="hf-diagramme" ref=${this.refConteneur} onPointerDownCapture=${this.onPointerCapture}>
-          ${diagramme}
-          ${infobulle ? html`<div class="hf-infobulle">
-            <div class="nom">${infobulle.nom}</div>
-            <div class="hf-num"><span class="montant">${infobulle.montant}</span> <span class="part">${infobulle.part}</span></div>
-          </div>` : null}
-        </div>
-        <p class="hf-aide" id="hf-diagramme-aide">${D.textes.aide_diagramme}</p>
+        <section class="hf-reglages" id="hf-reglages" aria-label="Affichage et filtres" hidden=${!S.reglagesOuverts}>
+          <div class="hf-barre">
+            <${Groupe} id="hf-g-details" titre="Détails">${details}<//>
+            <${Groupe} id="hf-g-couleurs" titre="Couleurs" classe="retour">${couleurs}<//>
+            <div class="hf-groupe">
+              <label class="hf-groupe-titre" for="hf-comparer">Comparer à</label>
+              <select class="hf-select" id="hf-comparer" value=${S.comparer == null ? '' : String(S.comparer)} onChange=${e => this.setState({ comparer: e.target.value ? +e.target.value : null })}>
+                <option value="">aucune année</option>
+                ${Object.keys(M.YEARS).filter(y => +y !== +S.year).map(y => html`<option value=${y}>${y}</option>`)}
+              </select>
+            </div>
+            <${Groupe} id="hf-g-style" titre="Style">${habillages}<//>
+          </div>
+          <div class="hf-barre filtres">
+            <${Groupe} id="hf-g-financeur" titre="Financeur" classe="retour">${financeurs}<//>
+            <${Groupe} id="hf-g-destination" titre="Destination" classe="retour">${destinations}<//>
+            <div class="hf-groupe">
+              <label class="hf-groupe-titre" for="hf-profession">Profession</label>
+              <select class="hf-select" id="hf-profession" value=${S.profession} onChange=${e => this.setState({ profession: e.target.value, hoverNode: null })}>
+                <option value="">Toutes les professions</option>
+                ${M.PROFESSIONS.map(p => html`<option value=${p.id}>${p.label}</option>`)}
+              </select>
+            </div>
+          </div>
+        </section>
 
-        <section class="hf-legende" aria-labelledby="hf-legende-titre">
-          <span class="etiquette" id="hf-legende-titre">Légende</span>
-          <span class="titre">${mode ? mode.desc : 'Couleur des nœuds'}.</span>
-          ${legende.sections.map(sec => html`<span class="section" key=${sec.id}>
-            <span class="section-titre">${sec.titre} :</span>
-            ${sec.elements.map(e => html`<span class="element">${pastille(e.couleur)}${e.libelle}</span>`)}
-          </span>`)}
-          ${legende.estimation ? html`<span class="element"><span class="hachures"></span>estimation</span>` : null}
-          ${legende.ecart ? html`<span class="element"><span class="hachures ecart"></span>${S.perimetre === 'ondam' ? 'écart d’arrondi' : 'écart de répartition'}</span>` : null}
-          <span class="methodo">${this.noteMethodologique()}</span>
+        ${bandeau ? html`<div class="hf-bandeau"><strong>${bandeau.titre}</strong> · ${bandeau.note}</div>` : null}
+
+        ${vue && vue.filtre ? html`<div class="hf-bandeau hf-filtre" role="status">
+          <strong>Vue filtrée</strong> (${libFiltre}) : <span class="hf-num">${fmt(g ? g.total : 0)}</span>, soit ${pct(g ? g.total : 0, g ? g.totalPerimetre : 1)} ${dePerimetre(perim.libelle)} ${S.year}.
+          ${aval ? html` <span class="hf-statut calcule">Calculé</span> ${PRORATA}` : null}
+          ${' '}Les indicateurs ci-dessus portent sur l’ensemble du périmètre.
+        </div>` : null}
+        ${this.comparaison ? html`<div class="hf-bandeau hf-comparaison" role="status">
+          <strong>Comparaison ${this.comparaison.annee} → ${S.year}</strong> : ${fmt(this.graph.total)} contre ${fmt(this.comparaison.total.ref)}${this.comparaison.total.pct != null ? html` (<span class="hf-num">${fmtEcart(this.comparaison.total.ecart)}, ${pctEcart(this.comparaison.total.pct)}</span>)` : null} ; écart de chaque nœud entre parenthèses, dans le tableau des flux, la fiche et l’export CSV.
+          <span class="hf-statut calcule">Calculé</span> ${limitesComparaison(M, D, this.comparaison, S.year)}
+        </div>` : null}
+        ${nEntite ? html`<div class="hf-bandeau hf-entite">
+          <span><strong>Vue centrée sur « ${nEntite.label} »</strong> : <span class="hf-num">${fmt(nBase.value)}</span>, ${pct(nBase.value, vue.base.total)} ${dePerimetre(perim.libelle)} ${S.year}${Y.provisoire ? ' (provisoire)' : ''}
+            <span class=${'hf-statut ' + (nBase.prov ? nBase.prov.statut : 'estime')}>${LIBELLES_STATUT[nBase.prov ? nBase.prov.statut : 'estime']}</span>${forces.length ? ` · colonne des ${forces.map(f => LIB_FORCE[f]).join(' et des ')} détaillée pour l’afficher` : ''}.</span>
+          <span class="hf-entite-actions">
+            <button type="button" class="hf-outil" onClick=${set({ panneau: 'fiche' })}>Fiche</button>
+            <button type="button" class="hf-outil" aria-pressed=${S.isoler ? 'true' : 'false'} onClick=${() => this.setState({ isoler: !S.isoler, yOver: {}, hoverNode: null })}>N’afficher que ses flux</button>
+            <button type="button" class="hf-outil" onClick=${this.quitterEntite}>Quitter la vue</button>
+          </span>
+        </div>` : null}
+
+        <div class="hf-scene">
+          <div class="hf-diagramme" id="hf-diagramme" ref=${this.refConteneur} onPointerDownCapture=${this.onPointerCapture}>
+            ${diagramme}
+            ${infobulle ? html`<div class="hf-infobulle">
+              <div class="nom">${infobulle.nom}</div>
+              <div class="hf-num"><span class="montant">${infobulle.montant}</span> <span class="part">${infobulle.part}</span></div>
+            </div>` : null}
+          </div>
+          ${S.parcours ? html`<${CarteParcours} app=${this} />` : null}
+        </div>
+        <p class="hf-aide hf-invisible" id="hf-diagramme-aide">${D.textes.aide_diagramme}</p>
+
+        <section class=${'hf-legende' + (legendeOuverte ? ' ouverte' : '')} aria-label="Légende et sources">
+          <div class="hf-legende-tete">
+            <button type="button" class="hf-legende-bouton" aria-expanded=${legendeOuverte ? 'true' : 'false'} aria-controls="hf-legende-detail"
+              onClick=${() => this.setState({ legendeOuverte: !legendeOuverte })}><span aria-hidden="true">${legendeOuverte ? '▾' : '▸'}</span> Légende et sources</button>
+            <span class="titre">${mode ? mode.desc : 'Couleur des nœuds'}.</span>
+            ${legende.estimation ? html`<span class="element"><span class="hachures"></span>estimation</span>` : null}
+            ${legende.ecart ? html`<span class="element"><span class="hachures ecart"></span>${S.perimetre === 'ondam' ? 'écart d’arrondi' : 'écart de répartition'}</span>` : null}
+            <span class="hf-sources">Sources : DREES, comptes de la santé, édition ${D.agregats.edition_drees} ; ONDAM réalisé : Commission des comptes de la sécurité sociale.</span>
+          </div>
+          <div class="hf-legende-detail" id="hf-legende-detail" hidden=${!legendeOuverte}>
+            ${legende.sections.map(sec => html`<div class="section" key=${sec.id}>
+              <span class="section-titre">${sec.titre} :</span>
+              <span class="elements">${sec.elements.map(e => html`<span class="element">${pastille(e.couleur)}${e.libelle}</span>`)}</span>
+            </div>`)}
+            <p class="methodo">${this.noteMethodologique()}</p>
+          </div>
         </section>
       </main>
 
@@ -628,10 +685,9 @@ export class App extends Component {
 
       <${Fiche} fiche=${fiche} fermer=${this.fermer} app=${this} />
       ${S.panneau === 'limites' ? html`<${Limites} textes=${D.textes} fermer=${this.fermer} />` : null}
+      ${S.panneau === 'aide' ? html`<${Aide} textes=${D.textes} fermer=${this.fermer} />` : null}
       ${S.panneau === 'tableau' ? html`<${TableauFlux} app=${this} fermer=${this.fermer} />` : null}
       ${S.panneau === 'explorer' ? html`<${Explorer} app=${this} fermer=${this.fermer} />` : null}
-      ${S.panneau === 'parcours' ? html`<${ChoixParcours} app=${this} fermer=${this.fermer} />` : null}
-      ${S.parcours ? html`<${CarteParcours} app=${this} />` : null}
     </div>`;
   }
 }
