@@ -112,7 +112,7 @@ Les montants rattachés aux médecins (98 M€ en 2022, 164 M€ en 2024) sont i
 ## 3. Lacunes
 
 - **Rapports « Charges et produits » de l'Assurance Maladie (2022 à 2027)** et pages ameli.fr sur la rémunération des MSP, des CPTS et des centres : non consultés. Le site assurance-maladie.ameli.fr opposait une vérification anti-robot à toute requête (7 décembre 2026) ; ameli.fr, circulaires.ameli.fr, rapport-annuel.assurance-maladie.fr, igas.gouv.fr, sante.gouv.fr, vie-publique.fr et ars.sante.fr étaient injoignables depuis l'environnement de travail. Ce sont pourtant les sources les plus probables des séries annuelles complètes : à consulter à la main.
-- **IGAS**, rapport « Centres de santé pluriprofessionnels » (février 2025) et ses annexes : non consulté (même raison).
+- **IGAS**, rapport « Centres de santé pluriprofessionnels » (février 2025) et ses annexes : non consulté lors de la première passe ; consulté depuis (§ 7).
 - **ACI MSP** : 2021, 2023 (153,5 M€ relayé par la presse, non vérifié) et 2025 manquent. **ACI CPTS** : 2021, 2024 et 2025 manquent ; pas de ventilation par mission.
 - **Accord national des centres de santé** : seulement 2022 et 2024, et seulement pour les centres médicaux et polyvalents ; rien pour les centres dentaires et infirmiers. Nouvel accord signé le 28 août 2025 (REPSS 2026, p. 11) : rupture de dispositif à partir de 2026.
 - **Année de référence** des montants ACI (exercice ou versement) : jamais précisée.
@@ -121,7 +121,7 @@ Les montants rattachés aux médecins (98 M€ en 2022, 164 M€ en 2024) sont i
 - **Rupture d'édition** : les montants 2021-2024 par profession viennent de l'édition 2025, dont le champ diffère (stomatologie comptée avec les spécialistes ; total 3 842 M€ en 2024 contre 3 925 dans l'édition 2026). Les soins infirmiers en centre baissent de 193 M€ (2024, édition 2025) à environ 117-137 M€ (2025, édition 2026) sans explication publiée : rupture probable de champ (soins de longue durée).
 - **Contrats et cotisations des centres** : 2025 non publié (la fiche 10 disparaît dans l'édition 2026).
 - **Destination du reste des ACI** dans les comptes de la santé : non publiée (§ 2). Question à poser à la DREES (bureau des comptes de la santé).
-- Pistes écartées par la règle des données publiques : Open DAMIR et toute extraction du SNDS permettraient sans doute de ventiler honoraires et forfaits des centres par catégorie de centre et par profession. À arbitrer par l'auteur.
+- Pistes écartées par la règle des données publiques : Open DAMIR et toute extraction du SNDS permettraient sans doute de ventiler honoraires et forfaits des centres par catégorie de centre et par profession. À arbitrer par l'auteur. Mise à jour : voir § 7 (Open DAMIR non exploité).
 
 ## 4. Proposition de décomposition à CSBM constante
 
@@ -175,6 +175,8 @@ Limites : les montants sont ceux que la DREES rattache aux médecins, pas les mo
 
 ## 5. Recommandation
 
+Recommandation de la première passe ; l'auteur a depuis retenu une cible à cinq membres, chiffrée au § 7.
+
 Retenir l'option légère, avec un seul membre « MSP et CPTS » repris de la DREES et un membre « Centres de santé (accord national) ». C'est la seule qui ne déplace que des montants dont la DREES dit où ils se trouvent ; elle s'appuie sur des modes de rémunération déjà présents dans le modèle. Afficher à côté, dans la fiche du nœud, les montants versés publiés par la Cour des comptes et le Sénat (ACI MSP, ACI CPTS, accord national), avec l'écart de champ, comme le site le fait déjà pour les organismes. L'option complète est utile pour montrer le poids des centres de santé (4,1 Md€ en 2025), mais ses montants 2021-2024 sont estimés et sa structure de financement n'est connue que pour 2024 ; elle gagnerait à attendre une réponse de la DREES.
 
 ## 6. Sources conservées
@@ -189,4 +191,83 @@ Extraits ajoutés pour cette note (description, adresse, empreintes et pages dan
 - `sources/plfss/` : `placss-2025-annexe1-repss-maladie-extrait.txt`, `placss-2024-annexe1-repss-maladie-extrait.txt`, `placss-2025-annexe3-ondam-extrait.txt`, `plfss-2026-annexe5-extrait.txt` ;
 - `sources/assemblee-nationale/` (nouveau) : `qosd87-2025-fir-msp-extrait.txt`, `qe2971-2026-msp-extrait.txt`, `qe5499-2026-cpts-extrait.txt`.
 
+Ajoutés au § 7 : `sources/igas/` (nouveau) : `cds-pluriprofessionnels-2025-rapport-extrait.txt`, `cds-pluriprofessionnels-2025-annexes-extrait.txt` ; `sources/fncs/` (nouveau) : `cpn-cds-2020-09-bilan-extrait.txt`, `cpn-cds-2021-02-avenant4-extrait.txt`.
+
 Tous les documents ont été consultés le 7 décembre 2026.
+
+## 7. Suite : chiffrage des cinq membres (arbitrage de l'auteur, décembre 2026)
+
+Cible arbitrée : une catégorie « Structures d'exercice coordonné » à cinq membres (maisons de santé : ACI MSP perçu par la SISA ; CPTS : ACI CPTS ; centres de santé infirmiers ; centres de santé dentaires ; centres de santé médicaux et polyvalents, honoraires et accord national compris), 2021 à 2025, à CSBM constante. Les montants versés publiés (§ 1.1 et 1.2) seront affichés dans la fiche comme repères hors champ.
+
+### 7.1 Ce qui a pu être consulté, et ce qui ne l'a pas été
+
+- **Assurance Maladie** (rapports « Charges et produits », pages ameli.fr, circulaires) : www.ameli.fr, assurance-maladie.ameli.fr et www.assurance-maladie.ameli.fr renvoient une page de vérification anti-robot (HTTP 403) ; circulaires.ameli.fr ne répond pas ; non contourné. Seule la synthèse du rapport pour 2026 (novembre 2025, copie hébergée par une caisse primaire sur rapport-annuel.assurance-maladie.fr) a pu être lue : elle ne contient aucun montant sur l'exercice coordonné.
+- **Open DAMIR** : non exploité. L'accès au portail de téléchargement a été refusé par le dispositif d'autorisation de l'environnement de travail, l'autorisation d'utiliser Open DAMIR n'étant pas confirmée par l'utilisateur dans la session. Le portail open-data-assurance-maladie.ameli.fr renvoie par ailleurs vers une page ameli soumise à la même vérification anti-robot.
+- **Comptes rendus et présentations des commissions paritaires** : les présentations de la Cnam aux commissions paritaires de l'ACI MSP et de l'ACI CPTS (dont le bilan chiffré 2018-2023 de l'ACI MSP, présenté le 6 décembre 2024) sont publiées sur le site d'un syndicat de médecins généralistes, injoignable depuis l'environnement de travail ; non consultées. Pour les centres de santé, le site de la FNCS publie des présentations de la Cnam jusqu'à février 2021 seulement (exercice 2019).
+- **IGAS** : rapport et annexes consultés (copie du rapport sur vie-publique.fr, annexes sur igas.gouv.fr).
+- **AVECsanté, FCPTS** : sites joignables ; aucun bilan chiffré trouvé.
+
+### 7.2 Nouveaux montants
+
+| Objet | Année | Montant (M€) | Champ exact | Source | Statut |
+|---|---|---|---|---|---|
+| Rémunération forfaitaire spécifique (accord national), centres dentaires | 2019 | 9,81 | 636 centres (Finess principaux) ayant atteint les prérequis | Cnam, CPN des centres de santé, 22 septembre 2020, p. 12 du PDF (`sources/fncs/cpn-cds-2020-09-bilan-extrait.txt`) | officiel |
+| idem, centres infirmiers | 2019 | 11,20 | 458 centres | idem | officiel |
+| idem, centres polyvalents et médicaux | 2019 | 30,18 | 461 centres | idem | officiel |
+| idem, total | 2019 | 51,20 (51,6 dans la présentation du 3 février 2021, 1 573 centres) | 1 555 centres sur 1 791 | idem ; `cpn-cds-2021-02-avenant4-extrait.txt`, p. 14 | officiel |
+| Honoraires des centres médicaux et polyvalents (dépassements compris) | 2016 à 2022 | 552 ; 538 ; 632 ; 696 ; 757 ; 1 022 ; 1 127 | Centres ayant saisi et validé leurs données dans e-CDS (hors centre LIVI) : minorant | IGAS, annexes, tableau 8, p. 23 du PDF | officiel |
+| Financements des centres pluriprofessionnels : total | 2021 ; 2022 | 891,2 ; 910,1 | e-CDS, centres pluriprofessionnels déclarants (525 en 2021, 586 en 2022) | IGAS, annexes, tableau 83, p. 125 ; effectifs, tableau 6, p. 22 | officiel |
+| dont honoraires | 2021 ; 2022 | 704,7 ; 723,2 | idem | idem | officiel |
+| dont rémunération forfaitaire spécifique | 2021 ; 2022 | 30,2 ; 40,1 | idem | idem | officiel |
+| dont autres forfaits (MPA, FMT, RMT, RST) et ROSP | 2021 ; 2022 | 14,3 + 3,8 ; 15,5 + 4,2 | idem | idem | officiel |
+| dont subvention « Teulade » | 2021 ; 2022 | 33,3 ; 34,9 | idem | idem | officiel |
+
+La subvention dite « Teulade » (participation de l'Assurance maladie aux cotisations des praticiens salariés, versée au centre) figure bien parmi les recettes des centres (IGAS, annexes, p. 124 et 125) : cela conforte la lecture de la « prise en charge des cotisations » des centres dans les comptes de la santé (§ 2) comme une recette de la structure, sans le démontrer.
+
+### 7.3 Clé de répartition par type de centre
+
+Les comptes de la santé ventilent les centres par profession du praticien, non par type de centre. Clé retenue pour isoler les centres médicaux et polyvalents : part de leurs honoraires (IGAS, tableau 8) dans les honoraires de l'ensemble des centres (CNS 2025 f10, tableau 1) : 1 022 / 2 618 = 39,0 % en 2021 ; 1 127 / 2 897 = 38,9 % en 2022. Moyenne retenue : 39,0 %, appliquée à toutes les années (calculé pour 2021 et 2022, estimé ensuite). C'est un minorant (couverture partielle d'e-CDS). Les centres médicaux et polyvalents prennent toute l'activité en centre des médecins, sages-femmes, kinésithérapeutes et autres auxiliaires, et, pour le surplus, une part des soins dentaires et infirmiers en centre (activité dentaire et infirmière des centres polyvalents), au prorata de ces deux montants. Le reste des soins dentaires en centre forme les centres dentaires, le reste des soins infirmiers les centres infirmiers.
+
+### 7.4 Chiffrage des cinq membres (M€)
+
+| Membre | 2021 | 2022 | 2023 | 2024 | 2025 | Statut | Retiré de |
+|---|---|---|---|---|---|---|---|
+| Maisons de santé (ACI MSP) | 31 | 53 | 67 | 89 | 66 | estimé | `mg` et `ms`, au prorata de leurs lignes « Structures territoriales » ; Sécurité sociale |
+| CPTS (ACI CPTS) | 26 | 45 | 57 | 75 | 56 | estimé | idem |
+| Centres de santé infirmiers | 128 | 144 | 160 | 173 | 122 | estimé | `ide` |
+| Centres de santé dentaires | 1 644 | 1 845 | 2 051 | 2 222 | 2 356 | estimé | `dentistes` |
+| Centres de santé médicaux et polyvalents | 1 132 | 1 270 | 1 412 | 1 530 | 1 582 | estimé (2021-2022 : calculé) | `mg`, `ms`, `sage_femmes`, `mk`, `autres_ps` (toute leur part en centre), plus 383, 349, 339, 327 et 295 M€ de `dentistes` et 30, 27, 26, 26 et 15 M€ de `ide` |
+| **Total** | **2 961** | **3 356** | **3 746** | **4 089** | **4 182** | | |
+| dont centres de santé (= `p21400`) | 2 904 | 3 258 | 3 622 | 3 925 | 4 060 | officiel | |
+| dont MSP et CPTS (= lignes DREES des médecins) | 57 | 98 | 124 | 164 | 122 | officiel | |
+
+Méthodes :
+- **MSP et CPTS** : total officiel (lignes « Structures territoriales de santé (CPTS et MSP) » des fiches 11 et 12 de l'édition 2026), partagé au prorata des montants versés en 2022, seule année où les deux sont publiés : MSP 125 / (125 + 105,8) = 54,2 % (CC 2024). Ce sont les montants que la DREES rattache aux médecins, non les montants versés (environ 40 % de ceux-ci en 2022).
+- **Centres** : décomposition par profession du § 1.2 (officielle ou calculée pour 2025, estimée pour 2021-2024), puis clé du § 7.3.
+- **Financement des centres** : structure publiée pour l'ensemble des centres en 2024 (Sécurité sociale 60,5 %, État 0,9 %, organismes complémentaires 28,3 %, ménages 10,3 %), appliquée à chaque membre et à chaque année (estimé). Pour l'ensemble des centres : Sécurité sociale 1 758, 1 972, 2 193, 2 376, 2 458 M€ ; État 26, 30, 33, 36, 37 ; complémentaires 821, 921, 1 024, 1 110, 1 148 ; ménages 299, 335, 372, 404, 417 (2021 à 2025, calculé). Le retrait dans chaque offreur se fait avec la même structure ; exception pour `sage_femmes` (part des ménages nulle dans le modèle) : retrait selon la structure propre de l'offreur. Aucun reliquat libéral négatif par financeur en 2024 et 2025 pour les autres offreurs (contrôle fait). Limite : les centres dentaires, plus orientés vers le panier « 100 % santé », ont sans doute une part de complémentaires plus élevée que les centres polyvalents ; ce n'est pas publié.
+- **MSP et CPTS** : financement Sécurité sociale à 100 %.
+
+Limites propres aux cinq membres :
+- la clé de type de centre repose sur deux années (2021, 2022) et sur un champ déclaratif partiel ; elle sous-estime probablement les centres médicaux et polyvalents ;
+- les centres infirmiers sont assimilés à l'activité infirmière en centre non absorbée par les centres polyvalents ; la rupture de 2025 (§ 3) s'y reporte entièrement (128 à 173 M€, puis 122) ;
+- les ophtalmologistes et orthoptistes des centres « ophtalmologiques », classés « médicaux » par la Cnam, sont bien dans le membre « médicaux et polyvalents » ;
+- le partage MSP / CPTS repose sur une seule année.
+
+### 7.5 Où peut se trouver le reste des ACI
+
+Écart entre montants versés et lignes DREES : 2022, 230,8 M€ versés (ACI MSP 125, ACI CPTS 105,8) contre 98 M€ rattachés aux médecins, soit 133 M€ ; 2024, au moins 181 M€ versés pour la seule ACI MSP contre 164 M€ pour MSP et CPTS. Hypothèses, par ordre de vraisemblance, toutes à confirmer par la DREES :
+1. répartition de l'ACI entre les professions membres des structures : le reste serait dans les « contrats et assimilés » des infirmiers (145 M€ en 2023), kinésithérapeutes (71), chirurgiens-dentistes (157), sages-femmes (12), que les fiches ne détaillent pas ;
+2. classement d'une partie (missions de prévention des CPTS) en prévention institutionnelle (`q20000`), hors CSBM ;
+3. classement en gouvernance (`q30000`) des crédits de fonctionnement des CPTS.
+
+Dans le premier cas, la catégorie pourrait reprendre les montants versés en les retirant aussi des contrats de ces professions ; ce n'est pas proposé tant que la DREES ne l'a pas confirmé.
+
+### 7.6 Points à faire valider
+
+- **DREES** : destination du reste des ACI (§ 7.5) ; contenu des « contrats et assimilés » et de la « prise en charge des cotisations » des centres ; possibilité d'obtenir, dans le champ de l'édition 2026, la série 2021-2025 des centres par profession, par financeur et, si la DREES la calcule, par catégorie Finess de centre.
+- **Cnam** : séries 2021-2025 de l'ACI MSP, de l'ACI CPTS et de l'accord national par type de centre (exercice et versement, tous régimes), FPMT et ROSP des centres ; ces séries figurent vraisemblablement dans les bilans présentés aux commissions paritaires et dans les rapports « Charges et produits ».
+- **Accès** : pour aller plus loin sans le SNDS, il faudrait soit confirmer explicitement l'usage d'Open DAMIR et l'accès au portail de téléchargement, soit déposer à la main les rapports « Charges et produits » et les présentations des commissions paritaires.
+
+### 7.7 Recommandation de chiffrage
+
+Les cinq membres sont chiffrables, mais seuls deux totaux sont officiels (centres : `p21400` ; MSP et CPTS ensemble : lignes DREES des médecins) ; tout le partage entre les cinq membres est estimé. Proposition : implémenter les cinq membres avec le statut « estimé » et des fourchettes, en affichant au niveau de la catégorie les deux totaux officiels, et dans la fiche de chaque membre les montants versés publiés (ACI MSP 125 M€ en 2022 et 181 M€ en 2024 ; ACI CPTS 105,8 M€ en 2022 et 121 M€ en 2023 ; accord national des centres médicaux et polyvalents 57 M€ en 2022 et 74 M€ en 2024) comme repères hors champ. Si l'auteur préfère n'afficher que des montants officiels ou calculés, regrouper en trois membres : « Centres de santé » (officiel), « MSP et CPTS » (officiel), et le détail par type de centre seulement dans la fiche.
