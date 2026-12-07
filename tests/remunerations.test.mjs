@@ -12,7 +12,7 @@ import crypto from 'node:crypto';
 import path from 'node:path';
 import { chargerTout, lireTexte, lireJson, RACINE, ANNEES } from './aides.mjs';
 import { SAUT, demarrer, ouvrir, dessinAJour, debordement } from './navigateur.mjs';
-import { OFFREURS, LACUNES, EXTRAIT, EXTRAITS, ANNEXE6, REMISES_PUBLIC, OFFREURS_EXDG, ANNEE_STRUCTURE, composantesExDG, construire, DEFICIT_HP, CITATIONS_ECART, EXTRAIT_MERRI, MERRI_CHU } from '../outils/importer-remunerations.mjs';
+import { OFFREURS, LACUNES, EXTRAIT, EXTRAITS, ANNEXE6, REMISES_PUBLIC, OFFREURS_EXDG, ANNEE_STRUCTURE, composantesExDG, construire, DEFICIT_HP, CITATIONS_ECART, EXTRAIT_MERRI, MERRI_CHU, EXTRAIT_MIG, SOCLE_MERRI, PARTS_SOCLE, RATTACHEMENT_SOCLE, partSocle } from '../outils/importer-remunerations.mjs';
 import { lireExtrait } from '../outils/importer-drees.mjs';
 import { lireEtat, ecrireEtat } from '../src/etat.js';
 import { grapheDeLaVue } from '../src/vue.js';
@@ -27,6 +27,8 @@ const EMPREINTES_019 = {
   'sources/plfss/plfss-2027-annexe6-p19.png': ['sources/plfss/LISEZMOI.md', '0b166f957ce535ef31e98b482b8d134f725d9b9fce9954c5d680011f50f432fd'],
   'sources/plfss/plfss-2027-annexe6-p20.png': ['sources/plfss/LISEZMOI.md', 'bc3a5ff051cad084213192c972bc1a662c95bb02b87280c26d17589d369f9684'],
   [EXTRAIT_MERRI]: ['sources/ccomptes/LISEZMOI.md', 'f8df3354461f12ed1e6d44b3cc7a473c5ffc1c99c3b90de71c882d3b359401f2'],
+  [EXTRAIT_MIG]: ['sources/plfss/LISEZMOI.md', '1117c581256470248c5eb09fa48d06bce432f7159f7fec0e23a1d32f96ffac02'],
+  [EXTRAITS.anm]: ['sources/academie-medecine/LISEZMOI.md', 'd33ddb73ab70145ecc7a9d30597de0f0605ff56fe03adb9d9d9a37149c2208fe'],
 };
 const EMPREINTE_PLFSS = 'd1f481db8e118b4faf18d0db892394b004b3abc0c91ff4787423685bbea91e1b';
 const PRES = 1e-9;
@@ -77,15 +79,15 @@ test('écart de champ des hôpitaux publics : déficit 2024 et méthode des comp
   }
 });
 
-test('MERRI : part des CHU citée (Cour des comptes, 2016), non appliquée ; annexe 6 du PLFSS 2027 citée, non reprise', () => {
+test('MERRI : part des CHU en 2016 citée pour mémoire (Cour des comptes) ; annexe 6 du PLFSS 2027 citée, non reprise', () => {
   const p = pagesDe(EXTRAIT_MERRI)[MERRI_CHU.page];
   assert.ok(p.includes(MERRI_CHU.texte) && p.includes('En 2016, ces financements MERRI s’élèvent à 3,5 Md€'), 'phrase de la Cour des comptes');
   for (const id of OFFREURS_EXDG) {
     const m = MO.GROUPES[id].modes.find(x => x.id === 'migac');
-    assert.match(m.financement.methode, /73 % des 3,5 Md€ de MERRI en 2016/);
+    assert.match(m.financement.methode, /73 % des MERRI allaient aux CHU en 2016/);
     for (const x of MO.GROUPES[id].modes.filter(y => y.regle === 'structure')) assert.match(x.financement.methode, /PLFSS 2027 .* n’est pas reprise/);
   }
-  for (const k of ['ccomptes_2017_chu', 'plfss_2027_annexe6']) assert.ok(donnees.sources.sources[k] && donnees.sources.sources[k].date_consultation === '2026-12-07', `source ${k}`);
+  for (const k of ['ccomptes_2017_chu', 'plfss_2027_annexe6', 'anm_2024_merri']) assert.ok(donnees.sources.sources[k] && donnees.sources.sources[k].date_consultation === '2026-12-07', `source ${k}`);
 });
 
 test('lacunes : motifs appuyés sur les tableaux des fiches 17 et 23 à 25, pages extraites', () => {
@@ -104,14 +106,14 @@ test('lacunes : motifs appuyés sur les tableaux des fiches 17 et 23 à 25, page
 });
 
 test('transcription : chaque valeur figure, dans l’ordre des années, sur sa ligne et à sa page', () => {
-  const pages = { cns: pagesDe(EXTRAIT), plfss: pagesDe(EXTRAITS.plfss) };
+  const pages = { cns: pagesDe(EXTRAIT), plfss: pagesDe(EXTRAITS.plfss), anm: pagesDe(EXTRAITS.anm) };
   const lignes = OFFREURS.flatMap(d => [
     ...(d.totaux || [d.total]).map(l => ({ d, l, quoi: 'total' })),
     ...d.modes.flatMap(m => m.lignes.map(l => ({ d, l, quoi: m.id }))),
     ...(d.controles || []).flatMap(c => c.lignes.map(l => ({ d, l, quoi: c.libelle }))),
   ]);
   const exdg = { offreur: 'ex-DG' };
-  lignes.push(...Object.entries(ANNEXE6).map(([k, l]) => ({ d: exdg, l, quoi: 'annexe 6 ' + k })), { d: exdg, l: REMISES_PUBLIC, quoi: 'remises' });
+  lignes.push(...Object.entries(ANNEXE6).map(([k, l]) => ({ d: exdg, l, quoi: 'annexe 6 ' + k })), { d: exdg, l: REMISES_PUBLIC, quoi: 'remises' }, { d: exdg, l: PARTS_SOCLE, quoi: 'parts de la dotation socle des MERRI' });
   for (const { d, l, quoi } of lignes) {
     const texte = pages[l.extrait || 'cns'][l.page];
     assert.ok(texte, `${d.offreur} ${quoi} : page ${l.page} absente de l’extrait`);
@@ -157,24 +159,42 @@ test('la somme des modes égale l’offreur, financeur par financeur, chaque ann
   }
 });
 
-test('hôpitaux publics et ESPIC : structure ex-DG par différence, parts identiques pour les trois offreurs, écart de champ', () => {
+test('hôpitaux publics et ESPIC : structure ex-DG par différence, commune hors dotation socle des MERRI, écart de champ', () => {
   const comp = composantesExDG(donnees.consommation);
   const total = somme(Object.values(comp).map(c => c.montant));
   // valeurs de l'annexe 6 : séjours tous secteurs moins les cliniques, total ex-DG plausible
   assert.ok(comp.sejours.montant > 30000 && comp.sejours.montant < ANNEXE6.mco.v[5], 'séjours ex-DG');
   assert.ok(Math.abs(comp.ace.montant - 5301.0) < 1e-9 && Math.abs(comp.migac.montant - 9158.4) < 1e-9);
   assert.ok(total > 75000 && total < 95000, `total ex-DG ${total}`);
+  const S = SOCLE_MERRI.v, horsSocle = total - S;
+  const hs = k => (k === 'migac' ? comp[k].montant - S : comp[k].montant) / horsSocle;
+  // parts de la dotation socle : rattachement exhaustif hors SSA, somme égale à 1, CHU en tête
+  assert.deepEqual(Object.values(RATTACHEMENT_SOCLE).flat().sort(), PARTS_SOCLE.colonnes.filter(c => c !== 'SSA').sort());
+  assert.ok(Math.abs(somme(OFFREURS_EXDG.map(partSocle)) - 1) < 1e-12 && partSocle('chu_chr') > 0.8);
   for (const a of ANNEES) {
-    const parts = OFFREURS_EXDG.map(id => {
-      const g = MO.GROUPES[id], amo = somme(g.modes.filter(m => m.regle === 'structure').map(m => m.financement.par_annee[a].amo));
-      return Object.fromEntries(g.modes.filter(m => m.regle === 'structure').map(m => [m.id, m.financement.par_annee[a].amo / amo]));
-    });
-    for (const k of Object.keys(parts[0])) {
-      for (const p of parts) assert.ok(Math.abs(p[k] - parts[0][k]) < 1e-5, `${a} ${k} : même part pour les trois offreurs`);
-      assert.ok(Math.abs(parts[0][k] - comp[k].montant / total) < 1e-5, `${a} ${k} : part de la structure ${ANNEE_STRUCTURE}`);
+    const amoTrois = somme(OFFREURS_EXDG.map(id => donnees.consommation.offreurs.find(o => o.id === id).financement.par_annee[a].amo));
+    let socles = 0;
+    for (const id of OFFREURS_EXDG) {
+      const g = MO.GROUPES[id], modes = g.modes.filter(m => m.regle === 'structure');
+      const amo = somme(modes.map(m => m.financement.par_annee[a].amo));
+      const socle = partSocle(id) * S / total * amoTrois;
+      socles += socle;
+      for (const m of modes) {
+        const v = m.financement.par_annee[a].amo - (m.id === 'migac' ? socle : 0);
+        assert.ok(Math.abs(v / (amo - socle) - hs(m.id)) < 1e-5, `${a} ${id} ${m.id} : part hors dotation socle`);
+        assert.equal(m.financement.statut, 'estime');
+      }
     }
-    for (const id of OFFREURS_EXDG) for (const m of MO.GROUPES[id].modes.filter(x => x.regle === 'structure')) assert.equal(m.financement.statut, 'estime');
+    // la dotation socle des trois offreurs égale sa part dans le total ex-DG, rapportée à leur financement
+    assert.ok(Math.abs(socles - S / total * amoTrois) < 1e-6, `${a} : dotation socle conservée`);
   }
+  const migac = id => MO.GROUPES[id].modes.find(m => m.id === 'migac');
+  for (const id of OFFREURS_EXDG) assert.match(migac(id).financement.methode, /dotation socle des MERRI de l’offreur/);
+  const partMigac = id => migac(id).financement.par_annee[ANNEE_STRUCTURE].amo / donnees.consommation.offreurs.find(o => o.id === id).financement.par_annee[ANNEE_STRUCTURE].amo;
+  assert.ok(partMigac('chu_chr') > partMigac('espic') && partMigac('espic') > partMigac('ch'), 'MIGAC : part plus forte pour les CHU');
+  const mig = lireTexte(EXTRAIT_MIG).split('\n').find(l => l.startsWith(`ligne ${SOCLE_MERRI.ligne}\t`));
+  assert.ok(mig && mig.includes(SOCLE_MERRI.motif) && Math.abs(Number(mig.split('\t').pop()) - S) < 0.05, 'dotation socle 2024 dans le classeur');
+  assert.ok(pagesDe(EXTRAITS.anm)[2].includes(`pour un total de ${PARTS_SOCLE.total} MdD en 2023`), 'total de la dotation socle 2023');
   const e = MO.GROUPES.ch.ecart_champ;
   assert.ok(e && Math.abs(e.valeurs.source - total / 1000) < 1e-6 && Math.abs(e.valeurs.ecart - (e.valeurs.source - e.valeurs.noeud)) < 1e-6);
   const s = donnees.sources.sources.plfss_2026_annexe6;

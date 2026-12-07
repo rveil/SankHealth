@@ -2,6 +2,16 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.20.0 — 7 décembre 2026
+
+Dotation socle des MERRI répartie entre CHU, centres hospitaliers et ESPIC, à la demande de l'auteur (accès au site de l'Académie nationale de médecine ouvert, puis répartition appliquée).
+
+- **MIGAC des hôpitaux publics et des ESPIC** : la dotation socle des MERRI (2 016,7 M€ en 2024, feuille « Détail des MIG » du classeur de l'annexe 6 du PLFSS 2027, source HAPI) n'est plus répartie au prorata du financement de chaque offreur, mais selon la part de chaque catégorie d'établissement dans la dotation socle de 2023 (Académie nationale de médecine, *Bull Acad Natl Med* 2024, tableau 1, p. 3 du PDF, d'après la première circulaire budgétaire) : CHR/U 81,1 % aux CHU et CHR ; CLCC 8,1 % et autres établissements non lucratifs 3,3 % aux ESPIC ; CH 2,5 %, GCS 2,3 %, GHT 1,4 % et CHS 0,4 % aux centres hospitaliers ; service de santé des armées (0,8 %) exclu, parts normalisées. Les autres compartiments gardent la structure commune, calculée hors dotation socle.
+- **Effet en 2024** : part des MIGAC dans le financement Sécurité sociale de 13,7 % pour les CHU et CHR (4,37 Md€, contre 3,48 Md€ en version 0.19.0), 9,0 % pour les centres hospitaliers (3,97 Md€, contre 4,80) et 10,5 % pour les ESPIC (1,34 Md€, contre 1,40) ; les autres modes des CHU baissent d'autant, ceux des centres hospitaliers augmentent. Les totaux de chaque offreur, et la somme de la dotation socle des trois, sont inchangés.
+- **Hypothèses à valider** : parts de 2023 appliquées à toutes les années ; GCS et GHT rattachés aux centres hospitaliers (une partie relève vraisemblablement des CHU) ; seule la dotation socle est répartie (part variable, enseignement hors socle et autres MIG restent dans la structure commune) ; rattachement de la colonne « CH » malgré une note du tableau qui la définit comme « centre hospitalier spécialisé ».
+- **Sources** : extrait des pages 2 et 3 du complément de rapport de l'Académie (`sources/academie-medecine/`), extrait de la feuille « Détail des MIG » (`sources/plfss/`), source `anm_2024_merri` au registre. Hôte de l'Académie nationale de médecine ajouté au réseau de l'environnement de travail, avec l'accord de l'auteur. La part de 73 % des MERRI versée aux CHU en 2016 (Cour des comptes) reste citée pour mémoire.
+- **Tests** : transcription des parts et du total de 2023, de la dotation socle de 2024, rattachement exhaustif des catégories, part hors dotation socle commune aux trois offreurs, conservation de la dotation socle, MIGAC plus lourdes pour les CHU.
+
 ## 0.19.0 — 7 décembre 2026
 
 Suites des modes de rémunération, à la demande de l'auteur (préconisations du 7 décembre 2026 : MERRI des CHU, annexe 6 du PLFSS 2027, écart de champ, autres auxiliaires médicaux, biens médicaux). Aucun montant ne change ; les fiches et les méthodes s'enrichissent.

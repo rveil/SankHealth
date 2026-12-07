@@ -1,0 +1,103 @@
+===== Classeur « Annexe-6-Donnees-PLFSS-2027.xlsx », feuille « Détail des MIG » =====
+ligne 1	Répartition des crédits des missions d'intérêt général (MIG) alloués en 2024 par nature		
+ligne 2	Nature des missions d'intérêt général		Montant
+(en millions d'euros)
+ligne 3	Missions générales de recherche médicale, d'enseignement et d'innovation	Dotation socle de financement des activités de recherche, d'enseignement et d'innovation	2016.7053686200004
+ligne 4	Missions spécifiques de recherche médicale et d'innovation en matière de soins	Préparation, conservation et mise à disposition des ressources biologiques	31.80115594
+ligne 5		Projets de recherche entrant dans le programme hospitalier de recherche clinique national (PHRCN)	39.184273
+ligne 6		Projets de recherche entrant dans le programme hospitalier de recherche clinique en cancérologie (PHRCK)	13.799749
+ligne 7		Projets de recherche entrant dans le programme hospitalier de recherche clinique interrégional (PHRCI)	11.019644
+ligne 8		Projets de recherche entrant dans le programme de recherche translationnelle en santé (PRTS)	2.12909925
+ligne 9		Projets de recherche entrant dans le programme de recherche translationnelle en cancérologie (PRTK)	1.415737
+ligne 10		Projets de recherche entrant dans le programme de recherche sur la performance du système de soins (PREPS)	4.406639
+ligne 11		Projets de recherche entrant dans le programme hospitalier de recherche infirmière et paramédicale (PHRIP)	1.968076
+ligne 12		Effort d'expertise des établissements de santé	3.0355
+ligne 13		Soutien exceptionnel à la recherche clinique et à l'innovation	2.233283
+ligne 14		Programmes de recherche médico-économique (PRME)	1.237706
+ligne 15		Les programmes de recherche médico-économique en cancérologie (PRMEK)	0.03566
+ligne 16		Organisation, surveillance et coordination de la recherche	77.597242
+ligne 17		Conception des protocoles, gestion et analyse de données	19.399313
+ligne 18		Investigation	54.598721
+ligne 19		Coordination territoriale	16.548063
+ligne 20		Qualité et performance de la recherche impliquant la personne humaine à finalité commerciale	19.97369861
+ligne 21		Les projets de recherche clinique hospitaliers dédiés aux maladies infectieuses émergentes et réémergentes (ReCH-MIE)	0.56652
+ligne 22	Missions spécifiques d'enseignement et de formation des personnels hospitaliers	Stages de résidents de radiophysiciens prévus dans le cadre de la politique nationale de lutte contre le cancer	4.635
+ligne 23		Financement des études médicales	1145.5345840300001
+ligne 24	Missions de recours exceptionnel	Financement des activités de recours exceptionnel	62.635609290000005
+ligne 25	Missions spécifiques de recherche, d'enseignement, de référence, de formation, d'expertise, de coordination et d'évaluation des soins relatifs à certaines pathologies ainsi que des activités hautement spécialisées	Centres mémoire de ressources et de recherche	14.080955
+ligne 26		Centres référents pour les troubles spécifiques d'apprentissage du langage	12.659326
+ligne 27		Centres de référence maladies rares labellisés (hors centres inclus dans les MIG F05, F06, F07)	132.811725
+ligne 28		Centres labellisés Maladies hémorragiques constitutionnelles	8.026703
+ligne 29		Centres labellisés Mucoviscidose	21.188556
+ligne 30		Centres labellisés Sclérose latérale amyotrophique	9.679136
+ligne 31		La mortalité périnatale	5.560595
+ligne 32		Centres d'implantation cochléaire et du tronc cérébral	7.632738
+ligne 33		Centres régionaux de Pathologies Professionnelles et Environnementales (CRPPE)	9.146754
+ligne 34		Services experts de lutte contre les hépatites virales	9.43504054
+ligne 35		Centres pluridisciplinaires de diagnostic prénatal (CPDPN)	15.85684
+ligne 36		Centres de diagnostic préimplantatoire (CDPI)	6.927454
+ligne 37		Centres de référence pour infections ostéo-articulaires (CIOA)	1.5921689399999999
+ligne 38		Réseaux nationaux de référence pour les cancers rares de l'adulte	7.4116
+ligne 39		Filières de santé pour les maladies rares	16.204453
+ligne 40		Centres de ressources et de recherche sur la sclérose en plaques (C2RSep)	2.8465074800000005
+ligne 41		Centre national de référence en hémobiologie périnatale	5.7685
+ligne 42		Centre national de coordination du dépistage néonatal (CNCDN)	0.683638
+ligne 43		Plateformes maladies rares	6.065
+ligne 44		Bases de données sur les maladies rares	18.278432
+ligne 45		Appui à l'expertise maladies rares	4.84
+ligne 46	Activités de soins réalisées à des fins expérimentales ou de la dispense des soins non couverts par les nomenclatures ou les tarifs	Actes de biologie et d'anatomopathologie non inscrits aux nomenclatures, à l'exception de ceux faisant l'objet d'autres financements hospitaliers	520.4007881699999
+ligne 47		Dispositifs innovants en matière de thérapie cellulaire et tissulaire	18.946565
+ligne 48	Missions de vigilance, de veille épidémiologique, d'évaluation des pratiques et d'expertise	Centres régionaux de pharmacovigilance (CRPV) et Centres d'évaluation et d'information sur la pharmacodépendance et d'addictovigilance (CEIP-A) mentionnés aux articles R. 5121-158 et R. 5132-112 du code de la santé publique	1.203399
+ligne 49		Coordonnateurs régionaux d'hémovigilance mentionnés aux articles R. 1221-32 à R. 1221-35 du code de la santé publique	3.38200857
+ligne 50		Centres antipoison mentionnés à l'article L. 6141-4 du code de la santé publique	9.97544381
+ligne 51		Registres à caractère épidémiologique mentionnés à l'article 2 de l'arrêté du 6 novembre 1995 modifié relatif au Comité national des registres	4.892885
+ligne 52		Centre national de ressources de la douleur	0.4027
+ligne 53		Centre national des soins palliatifs et de la fin de vie	1.3835
+ligne 54		Centres de coordination des soins en cancérologie (3C)	45.273164599999966
+ligne 55		Centre national pour malades jeunes, Alzheimer et apparentées (CNR-MAJ)	0.687414
+ligne 56		Centre expert national sur les médicaments et autres agents tératogènes et/ou foetotoxiques	0.7218
+ligne 57		Lutte contre les maladies vectorielles à tiques, dont la maladie de Lyme (MVT)	1.7185
+ligne 58	Missions de formation, de soutien, de coordination et d'évaluation des besoins du patient	Équipes de cancérologie pédiatrique	21.12354575
+ligne 59	Missions de collecte, conservation et distribution des produits d'origine humaine	Lactariums mentionnés à l'article L. 2323-1 du code de la santé publique	7.228110269999999
+ligne 60		Surcoûts cliniques et biologiques de l'assistance médicale à la procréation, du don d'ovocytes et de spermatozoïdes, de l'accueil d'embryon et de la préservation de la fertilité	36.000002
+ligne 61		Prélèvements de tissus lors de prélèvement multi-organes et à cœur arrêté	1.657367
+ligne 62		Prélèvements et stockage de sang placentaire	1.84706187
+ligne 63	Missions de maintien et d'accès aux soins de proximité	Mise à disposition par l'établissement de santé de moyens au bénéfice des centres de préventions et de soins et des mais	36.430950689999996
+ligne 64		Unités d'accueil et de soins des patients sourds en langue des signes	9.12263373
+ligne 65	Mission de conseil aux équipes hospitalières en matière d'éthique, de bioéthique et de protection des personnes	Espaces de réflexion éthique régionaux ou interrégionaux (ERERI)	6.09477
+ligne 66	Missions de veille sanitaire, de prévention et de gestion des risques sanitaires liés à des circonstances exceptionnelles	Actions de prévention et gestion des risques liés à des circonstances exceptionnelles	1.09214
+ligne 67		Missions des établissements de santé de référence mentionnés à l'article R. 3131-10 du code de la santé publique	13.536179
+ligne 68		Acquisition et la maintenance des moyens des établissements de santé pour la gestion des risques liés à des circonstances exceptionnelles	23.84052
+ligne 69	Intervention des équipes pluridisciplinaires pour la prise en charge de certaines pathologies	Consultations hospitalières d'addictologie	65.12526610999997
+ligne 70		Structures d'étude et de traitement de la douleur chronique	78.21606898000002
+ligne 71		Consultations hospitalières de génétique	41.54062681999999
+ligne 72		Centres experts de la maladie de Parkinson	5.014599
+ligne 73		Primoprescription de chimiothérapies orales	2.09644136
+ligne 74		Dispositifs dédiés à la prise en charge des femmes victimes de violence	11.70700678
+ligne 75	Aide médicale urgente	Services d'aide médicale urgente (SAMU) pour les missions mentionnées aux articles R. 6311-2 et R. 6311-3 du code de la santé publique	407.31417901
+ligne 76		Centres nationaux d'appels d'urgence spécifiques : centres de consultations et d'assistance télémédicale maritimes et de relai des appels passés par les personnes sourdes et malentendantes	2.124643
+ligne 77		Prise en charge des patients en situation d'obésité	1.110303
+ligne 78		Cellules d'urgence médico-psychologiques (CUMP)	13.46722275
+ligne 79		Évacuations sanitaires pour les patients des territoires ultramarins et de Corse (EVASAN)	14.66179
+ligne 80	Participation à la définition et à la mise en œuvre des politiques publiques	Rémunération des agents mis à disposition auprès des services de l'Etat chargés de la définition et de la mise en œuvre de la politique hospitalière ou de la gestion des crises sanitaires	6.733618
+ligne 81		Coordination des instances nationales de représentations des directeurs d'établissements, des présidents de commission médicale d'établissements et de conférences médicales	0.620598
+ligne 82		Rémunération des personnels mis à disposition auprès des organisations syndicales nationales représentatives des personnels des établissements hors SMR	5.670626990000001
+ligne 83		Coopération hospitalière internationale	1.073912
+ligne 84		Participation à la rémunération des agents bénéficiant des dispositions du décret 97-215 du 10 mars 1997	55.7658
+ligne 85	Activités de soins dispensés à des populations spécifiques	Unités hospitalières sécurisées interrégionales (UHSI)	20.85760587
+ligne 86		Unités sanitaires en milieu pénitentiaire (USMP)	225.27768030000004
+ligne 87		Chambres sécurisées pour les personnes détenues	12.752928030000009
+ligne 88		 Engagement maternité volet hébergement	0.1472
+ligne 89	Prise en charge des patients en situation de précarité	Dépenses  liées à la prise en charge odontologique des patients atteints de pathologies spécifiques de nature à la complexifier	1.3996735
+ligne 90	Missions relevant des soins médicaux et de réadaptation 	Accompagnement à la scolarisation des enfants hospitalisés en soins de suite et de réadaptation	5.72573318
+ligne 91		Réinsertion professionnelle en soins de suite et de réadaptation	8.66096668
+ligne 92		Rémunération des internes en stage hospitalier	3.00368698
+ligne 93		 L'effort d'expertise des établissements	0.002
+ligne 94		Hyperspécialisation des prises en charge	10.557602320000004
+ligne 95		Rémunération des personnels mis à disposition auprès des organisations syndicales nationales représentatives des personnels des établissements de SMR	0.207419
+ligne 96		Équipes mobiles en soins médicaux et de réadaptation 	20.20263047
+ligne 97		Unités cognitivo-comportementales (UCC)	34.53206070999999
+ligne 98		Activités d'expertise	377.745578
+ligne 99	Total		6047.433679
+ligne 100	Source : HAPI 2024		
+ligne 102			ok

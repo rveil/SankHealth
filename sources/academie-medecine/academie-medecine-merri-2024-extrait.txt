@@ -1,0 +1,129 @@
+===== Page 2 du PDF =====
+                                                  Bull Acad Natl Med 208 (2024) 414—417
+
+
+                                        Summary We present the principles and methodology of a project to reform research funding
+  KEYWORDS                              by the French Ministry of Health. The aim is to bring the allocation of these funds, known as
+  Clinical research;                    MERRI, into line with international practice by basing it on objective criteria of scientiﬁc quality
+  Competitive funding;                  and medical need. A minority of these funds would be allocated to hospitals on a competitive
+  Multi-year funding;                   basis and the remainder on a multi-year contractual basis, using secure and transparent distri-
+  Evaluation                            bution channels. A substantial overhead would be allocated to the host hospitals. This reform,
+                                        which aims to improve the efﬁciency of hospital research funding in France, is eagerly awaited
+                                        by all researchers and clinicians.
+                                        © 2024 l’Académie nationale de médecine. Published by Elsevier Masson SAS. All rights reserved.
+
+
+
+
+Les missions d’enseignement, de recherche,                                 actuellement à une ouverture de dépenses correspondantes
+de référence et d’innovation (MERRI)                                       à des appels à projets, dont les PHRC5 , PSTIC6 et PRME7 .
+
+Les MERRI sont des ﬁnancements de l’Assurance maladie                      Comment font les pays les plus performants
+votés dans le cadre de la loi de ﬁnancement de la sécurité                 en R&D biologie-santé ?
+sociale et alloués annuellement à tous les établissements
+de santé, publics et privés, sur la base de règles ﬁxées                   La référence absolue est celle des États-Unis avec les NIH8 ,
+par la DGOS1 . Elles remplissent trois fonctions : compenser,              qu’il n’est toutefois pas possible de concurrencer pour un
+rembourser et plus marginalement ﬁnancer. Les MERRI sont                   pays de taille moyenne comme la France. Le pays compa-
+complexes à déchiffrer car ce sont des crédits de recettes                 rable en taille mais supérieur à la France dans ce domaine
+des établissements de santé et non des autorisations de                    de R&D est le Royaume-Uni. Les moyens dont y dispose la
+dépense.                                                                   recherche en biologie-santé proviennent de deux sources
+   Une première partie des MERRI, dénommée « dotation                      ministérielles, le « Department for Science, Innovation and
+socle » compense les surcoûts ou les pertes de recettes                    Technology » (DSIT)9 et le « Department of Health and Social
+générées par l’activité de recherche et d’enseignement pour                Care » (DHSC). Le dispositif fonctionne intégralement avec
+l’établissement de santé selon trois scores : SIGAPS2 sur les              des agences de moyens indépendantes : les agences (« Coun-
+articles, SIGREC3 sur les essais cliniques, et un troisième                cils ») dépendant du DSIT attribuent leurs ﬁnancements
+concernant les étudiants. Il s’agit de montants forfaitaires               par appels concurrentiels et le National Institute of Health
+pour solde de tout compte (voir le schéma ci-dessous pour                  Research (NIHR) a la mission de distribuer les crédits du
+le circuit et les montants) (Fig. 1).                                      DHSC10 .
+   Conformément à la réglementation européenne, comme
+toutes les recettes ﬁnançant une mission d’intérêt général,
+les MERRI ne sont pas réservées à une seule catégo-                        Un alignement sur les pratiques
+rie juridique d’établissement. Le Tableau 1 ci-dessous                     internationales de l’allocation des moyens de
+indique les pourcentages d’affectation des crédits par type                la recherche hospitalière provenant de
+d’établissement4 , pour un total de 1921 MdD en 2023, soit                 l’Assurance maladie
+1468 MdD pour la recherche à partir des points SIGAPS et
+SIGREC et 453 MD pour la formation (Tableau 1).
+                                                                           Il a été proposé [1] que le ministère chargé de la Santé
+   Une autre partie des MERRI, dite part variable ﬁnance des
+                                                                           (ministère du Travail, de la Santé et des Solidarités) aligne
+appels à projets : seule cette dernière catégorie donne droit
+
+                                                                                5 Programmes hospitaliers en recherche clinique.
+                                                                             6 Programme de soutien aux techniques innovantes, coûteuses ou
+
+                                                                           non.
+                                                                             7 Programme de recherche medico-économique.
+                                                                             8 Les NIH ou National Institutes of Health est l’agence de ﬁnan-
+
+                                                                           cement de la recherche biomédicale et de santé des États-Unis.
+  1 Direction générale de l’offre de soins du ministère des Solidarités
+                                                                           Les NIH dépendent du « U.S. Department of Health and Human
+et de la Santé.                                                            Services » avec un budget annuel de 41,7 Md$. Ils sont constitués
+  2 Système d’interrogation, de gestion et d’analyse des publica-          de deux parties, l’une intra-murale (10 % du budget) menant et
+tions scientiﬁques.                                                        ﬁnançant les recherches propres de l’institut, l’autre extra-murale
+  3 Système d’information et de gestion de la recherche et des essais      (80 % du budget) soutenant des projets de recherche extérieurs aux
+cliniques.                                                                 NIH au sein des universités américaines.
+  4 CHR/U : centre hospitalier régional et/ou universitaire ; CLCC :         9 Anciennement le « Department for Business, Energy and Indus-
+
+centres de lutte contre le cancer ; EBNL : établissement à but non         trial Strategy (BEIS) » qui a fusionné en 2023 avec le « Department
+lucratif ; CH : centre hospitalier spécialisé ; GCS : groupement           for Digital, Culture, Media and Sport ».
+de coopération sanitaire ; GHT : groupement hospitalier de ter-             10 Avec un budget annuel de l’ordre de 1,2 Md, dont 25 % vont
+
+ritoire ; SSA : service de santé des armées ; CHS : centre hospitalier     aux programmes de recherche et 55 % aux infrastructures et pla-
+spécialisé.                                                                teformes.
+
+                                                                          415
+===== Page 3 du PDF =====
+                                            C. Boitard, B. Clément, T. Facon et al.
+
+
+
+
+Figure 1 Schéma du ﬁnancement de la recherche hospitalière par le ministère de la Santé et de la Prévention (MSP, LFSS 2019 vs
+2022—2023).
+
+
+ Tableau 1 Pourcentages d’affectation des crédits MERRI-socle (données 2023, 1re circulaire) en fonction de la nature du centre
+ hospitalier considéré. Les MERRI recherches sont calculées à partir du cumul des SIGAPS et des SIGREC.
+
+                CHR/U (%)       CLCC (%)     EBNL (%)      CH (%)       GCS (%)     GHT (%)       SSA (%)CHS(%)       Crédits (D )
+
+ Total          81,1             8,1         3,3           2,5          2,3         1,4           0,8         0,4     1921 M
+ Recherche      78,2            10,1         3,5           2,5          3,0         1,4           0,9         0,4     1468 M
+ Formation      90,8             1,6         2,6           2,4          0,0         1,4           0,4         0,6     453 M
+
+
+
+son processus d’allocation des crédits de recherche (essais         préciput pourrait être aligné sur celui prévu pour l’ANR11
+cliniques et autres soutiens aux recherches hospitalières) sur      dans la loi de programmation de la recherche (LPR), soit
+les bonnes pratiques internationales.                               40 %, taux qui s’appliquerait à l’ensemble des 1,65 MdD de
+    De la même façon qu’au Royaume-Uni où coexistent le            ﬁnancement. Rappelons que plus ce taux de prélèvement est
+MRC et le NIHR, il s’agirait de créer, au sein du minis-            élevé, plus il est incitatif pour la structure hébergeuse de
+tère chargé de la Santé, une instance dénommée « Conseil            favoriser les projets et équipes de haute qualité, à la condi-
+d’orientation de la recherche hospitalière » (ou CORH) qui          tion cependant qu’il n’atteigne pas un seuil qui pénaliserait
+allouerait le ﬁnancement de la recherche de ce ministère            la recherche.
+aux établissements, équipes et projets, selon des critères              Comme pour le NIHR britannique, un quart de ces crédits,
+de qualité scientiﬁque et pertinence médicale. Cette ins-           soit de l’ordre de 410 MD , serait attribué en mode com-
+tance, présidée par le ministre chargé de la Santé serait           pétitif. Les appels à projets seraient gérés par l’ANR sous
+composée de personnalités scientiﬁques désignées par les            l’autorité du CORH. Sur ce montant, 165 MD , soit 40 % du
+ministères concernés et des personnalités qualiﬁées. La pro-        total, reviendraient aux établissements hospitaliers héber-
+cédure actuelle (SIGAPS et SIGREC) d’attribution mécanique          geurs des équipes de recherche sélectionnées, et 225 MD
+des crédits MERRI n’interviendrait plus que comme un des            seraient attribuées aux équipes de recherche hospitalo-
+critères utilisés.                                                  universitaires. De l’ordre de 20 MD seraient réservés pour la
+    Le budget passant par cette instance serait de l’ordre de       gestion, la sélection et le suivi des études cliniques interven-
+1,65 MdD (1,2 MdD SIGAPS, 0,3 MdD SIGREC et 0,15Md D                tionnelles ou non sur plusieurs années. Cette composante
+des PHRC).                                                          compétitive de ﬁnancement correspond donc à une amé-
+    Cette nouvelle approche présenterait toutefois une dif-         lioration et un accroissement signiﬁcatif de la procédure
+ﬁculté pour les budgets des établissements hospitaliers.            actuelle des PHRC.
+En effet, à défaut de la compensation, les établis-                     Le reste des crédits, soit les trois quarts, 1,24 MdD ,
+sements factureraient à la recherche les surcoûts et                serait attribué sous forme d’un contrat pluriannuel entre
+pertes d’exploitation. Là aussi, les pratiques internationales      chaque établissement hospitalier (CHU et autres) et le minis-
+résolvent ce problème en attribuant un « overhead » (préci-         tère en charge de la Santé, sur le modèle du contrat
+put) signiﬁcatif aux établissements hospitaliers hébergeurs,
+ce qui a un réel caractère incitatif pour ceux-ci. Le taux de
+                                                                    11 Agence nationale de la recherche.
+
+
+
+                                                                 416
+
