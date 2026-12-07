@@ -1,4 +1,4 @@
-// Parcours guidés par profil de lecteur (data/parcours.json).
+// Lectures guidées : la démo et les questions (data/parcours.json).
 //
 // Une étape est un état de l'outil (donc un lien) et un court texte de lecture.
 // Les textes ne contiennent aucun chiffre : les montants sont injectés depuis

@@ -23,9 +23,22 @@ test('aller-retour de tous les réglages', () => {
   assert.match(q, /annee=2023/);
   assert.match(q, /detail=fin%2Cdest|detail=fin,dest/);
   assert.deepEqual(lireEtat('?' + q, modele), e);
-  // parcours
-  const p = { ...DEF, parcours: 'decideur', etape: 2, panneau: 'parcours' };
-  assert.deepEqual(lireEtat(ecrireEtat(p, modele), modele, ['decideur']), p);
+  // démo et questions
+  const p = { ...DEF, parcours: 'demo', etape: 2, panneau: 'explorer' };
+  assert.deepEqual(lireEtat(ecrireEtat(p, modele), modele, ['demo']), p);
+  const q2 = { ...DEF, parcours: 'reste-a-charge', etape: 0 };
+  assert.deepEqual(lireEtat(ecrireEtat(q2, modele), modele, ['demo', 'reste-a-charge']), q2);
+});
+
+test('démo : raccourci « ?demo », anciens liens de parcours et de choix du parcours', () => {
+  const ids = ['demo', 'reste-a-charge'];
+  assert.deepEqual(lireEtat('?demo', modele, ids), { ...DEF, parcours: 'demo', etape: 0 });
+  assert.deepEqual(lireEtat('?demo=3', modele, ids), { ...DEF, parcours: 'demo', etape: 2 });
+  for (const ancien of ['decideur', 'professionnel', 'grand_public']) {
+    assert.deepEqual(lireEtat(`?parcours=${ancien}&etape=4`, modele, ids), { ...DEF, parcours: 'demo', etape: 0 }, ancien);
+  }
+  assert.equal(lireEtat('?panneau=parcours', modele, ids).panneau, 'explorer');
+  assert.equal(ecrireEtat(lireEtat('?demo=3', modele, ids), modele), 'parcours=demo&etape=3');
 });
 
 test('valeurs invalides : chaque réglage retombe sur sa valeur par défaut, sans erreur', () => {

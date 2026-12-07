@@ -35,20 +35,17 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 .hf-chargement .titre { font-family: 'Spectral', serif; font-size: 18px; color: #1c2530; }
 .hf-chargement .sous-titre { margin-top: 8px; font-size: 12px; }
 
-/* ---- En-tête ---- */
+/* ---- En-tête : titre et points d'entrée ---- */
+.hf-root [hidden] { display: none !important; }
 .hf-entete {
-  display: flex; align-items: flex-end; justify-content: space-between; gap: 24px;
-  padding: 14px 24px 10px; border-bottom: 1px solid var(--line); background: var(--panel);
+  display: flex; align-items: center; justify-content: space-between; gap: 8px 24px;
+  padding: 10px 24px; border-bottom: 1px solid var(--line); background: var(--panel);
 }
-.hf-entete .surtitre { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
-.hf-entete h1 { font-family: 'Spectral', serif; font-weight: 700; font-size: 24px; line-height: 1.1; margin: 3px 0 0; color: var(--ink); }
-.hf-entete .chapo { font-size: 12.5px; color: var(--muted); margin: 3px 0 0; }
+.hf-entete h1 { font-family: 'Spectral', serif; font-weight: 700; font-size: 22px; line-height: 1.15; margin: 0; color: var(--ink); }
+.hf-entete .chapo { font-size: 12.5px; color: var(--muted); margin: 2px 0 0; }
 .hf-titre { min-width: 0; }
-.hf-entete .chapo strong { color: var(--accent); font-weight: 600; }
-.hf-entete .reglages { display: flex; align-items: center; gap: 16px; flex: none; }
-.hf-entete .reglage { display: flex; flex-direction: column; gap: 4px; align-items: flex-end; }
-.hf-entete .reglage-titre { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
-.hf-entete .reglage-note { font-size: 11px; font-weight: 600; color: var(--muted); }
+.hf-entrees { display: flex; gap: 8px; flex: none; }
+.hf-entrees .hf-outil { font-size: 13px; padding: 7px 16px; font-weight: 700; }
 
 /* ---- Puces (boutons de réglage) ---- */
 .hf-puces { display: flex; gap: 5px; }
@@ -65,13 +62,29 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 }
 .hf-puce:disabled { opacity: .4; cursor: not-allowed; }
 
-/* ---- Bandeau des indicateurs ---- */
-.hf-indicateurs { display: flex; background: var(--panel); border-bottom: 1px solid var(--line); }
-.hf-indicateur { flex: 1 1 0; padding: 9px 16px; border-right: 1px solid var(--line); background: transparent; }
-.hf-indicateur.fort { background: var(--accentSoft); }
-.hf-indicateur .libelle { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
-.hf-indicateur .valeur { font-family: 'Spectral', serif; font-weight: 600; font-size: 19px; color: var(--ink); line-height: 1.1; margin-top: 2px; }
-.hf-indicateur .detail { font-size: 11px; color: var(--muted); margin-top: 1px; }
+/* ---- Périmètres, indicateurs et année : une seule bande ---- */
+/* Trois lignes par case (libellé, valeur, détail), aux mêmes hauteurs partout. */
+.hf-indicateurs { display: flex; align-items: stretch; background: var(--panel); border-bottom: 1px solid var(--line); }
+.hf-perimetres { display: flex; flex: 3 1 0; min-width: 0; }
+.hf-indicateur { position: relative; flex: 1 1 0; min-width: 0; padding: 7px 16px 6px; border-right: 1px solid var(--line); border-bottom: 3px solid transparent; }
+.hf-perimetres .hf-indicateur:first-child { padding-left: 24px; }
+.hf-indicateur .libelle, .hf-annees .libelle {
+  display: flex; align-items: center; min-height: 24px;
+  font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 600;
+}
+.hf-indicateur .valeur { font-family: 'Spectral', serif; font-weight: 600; font-size: 19px; color: var(--ink); line-height: 26px; }
+.hf-indicateur .detail, .hf-annees .reglage-note { font-size: 11px; line-height: 15px; color: var(--muted); }
+.hf-indicateur.choix { cursor: pointer; }
+.hf-indicateur.choix:hover { background: var(--bg2); }
+.hf-indicateur.choix.actif { background: var(--accentSoft); border-bottom-color: var(--accent); }
+.hf-choix { padding: 3px 10px; letter-spacing: 0; text-transform: none; }
+.hf-choix::after { content: ''; position: absolute; inset: 0 0 -3px; }
+.hf-root .hf-choix:focus-visible { outline: none; }
+.hf-choix:focus-visible::after { outline: 2px solid var(--focus); outline-offset: -3px; }
+.hf-annees { flex: none; display: flex; flex-direction: column; padding: 7px 24px 6px 16px; border-bottom: 3px solid transparent; }
+.hf-annees .hf-puces { min-height: 26px; align-items: center; }
+.hf-annees .hf-puce { padding: 3px 10px; }
+.hf-annees .reglage-note { font-weight: 600; white-space: pre; }
 
 /* ---- Barres de réglages ---- */
 .hf-barre {
@@ -83,9 +96,10 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 .hf-groupe-titre { font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink); font-weight: 700; }
 .hf-barre.filtres .hf-groupe-titre { color: var(--muted); }
 .hf-reinitialiser {
-  margin-left: auto; font-family: 'Public Sans'; font-size: 12px; font-weight: 600; color: var(--muted);
-  background: transparent; border: 1px solid var(--line); border-radius: 7px; padding: 6px 12px; cursor: pointer;
+  font-family: 'Public Sans'; font-size: 12px; font-weight: 600; color: var(--muted);
+  background: transparent; border: 1px solid transparent; border-radius: 7px; padding: 5px 8px; cursor: pointer;
 }
+.hf-reinitialiser:hover { border-color: var(--line); color: var(--ink); }
 .hf-select {
   font-family: 'Public Sans', sans-serif; font-size: 12px; font-weight: 600; color: var(--ink);
   background: var(--chip); border: 1px solid var(--line); border-radius: 7px; padding: 5px 9px;
@@ -96,14 +110,19 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 .hf-bandeau { padding: 7px 24px; background: var(--accentSoft); border-bottom: 1px solid var(--line); font-size: 12px; color: var(--ink); }
 .hf-bandeau strong { color: var(--accent); }
 .hf-bandeau.hf-filtre, .hf-bandeau.hf-comparaison { background: var(--bg2); }
-.reglage-comparer { display: flex; align-items: center; gap: 6px; margin-top: 4px; font-size: 12px; color: var(--muted); justify-content: flex-end; }
-.reglage-comparer .hf-select { padding: 2px 6px; font-size: 12px; }
 .hf-bandeau .hf-statut { margin: 0 2px; background: var(--panel); }
 .hf-bandeau.hf-entite { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; background: var(--bg2); }
-/* ---- Parcours (lot 3) : carte d'étape, non modale ---- */
-.hf-carte-parcours { position: fixed; right: 16px; bottom: 16px; z-index: 40; width: min(420px, calc(100vw - 32px)); max-height: 45vh; overflow: auto;
-  background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px;
-  box-shadow: 0 6px 24px rgba(0,0,0,.18); padding: 12px 16px 14px; font-size: 13.5px; line-height: 1.45; }
+/* ---- Démo et questions : carte de lecture, non modale ---- */
+/* Écran large : la carte se range à droite du diagramme, qui se redessine dans
+   la place restante (rien n'est recouvert). Écran étroit : carte fixée en bas. */
+.hf-carte-parcours { flex: none; width: 340px; overflow: auto; display: flex; flex-direction: column;
+  background: var(--panel); color: var(--ink); border-left: 4px solid var(--accent);
+  padding: 12px 18px 14px; font-size: 13.5px; line-height: 1.5; }
+.hf-carte-parcours .hf-carte-actions { margin-top: auto; }
+@media (max-width: 1100px) {
+  .hf-carte-parcours { position: fixed; right: 16px; bottom: 16px; z-index: 40; width: min(420px, calc(100vw - 32px)); max-height: 45vh;
+    border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px; box-shadow: 0 6px 24px rgba(0,0,0,.18); }
+}
 .hf-carte-parcours h2 { font-family: 'Spectral', serif; font-size: 17px; margin: 4px 0 6px; }
 .hf-carte-parcours p { margin: 0 0 10px; }
 .hf-carte-tete { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
@@ -115,7 +134,9 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 .hf-root.presentation .hf-carte-parcours { font-size: 15px; }
 
 /* ---- Explorer (lot 3) ---- */
-.hf-outil.hf-explorer-bouton { border-color: var(--accent); color: var(--accent); font-weight: 700; }
+.hf-outil.hf-explorer-bouton { border-color: var(--accent); background: var(--accent); color: var(--chipActiveInk); }
+.hf-explorer-ligne.question button { grid-template-columns: 1fr; gap: 1px; }
+.hf-explorer-ligne.question .nom { font-weight: 600; }
 .hf-recherche { margin-top: 12px; }
 .hf-recherche label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
 .hf-recherche input { width: 100%; box-sizing: border-box; font: inherit; font-size: 15px; padding: 8px 10px; border: 1px solid var(--muted); border-radius: 6px; background: var(--panel); color: var(--ink); }
@@ -183,7 +204,10 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 .hf-lien-copie { font: inherit; font-size: 12px; min-width: 0; width: 18em; max-width: 100%; padding: 3px 6px; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); color: var(--ink); }
 
 /* ---- Diagramme ---- */
-.hf-diagramme { position: relative; flex: 1 1 auto; min-height: 520px; overflow: hidden; background: var(--bg); }
+/* Hauteur : ce qui reste de la fenêtre. Sous 520 px, le diagramme est dessiné à
+   sa taille minimale puis réduit (App.taille) ; sous 400 px, la page défile. */
+.hf-scene { flex: 1 1 auto; min-height: 380px; display: flex; }
+.hf-diagramme { position: relative; flex: 1 1 auto; min-width: 0; overflow: hidden; background: var(--bg); }
 .hf-diagramme svg { display: block; }
 .hf-infobulle {
   position: absolute; right: 14px; top: 12px; font-size: 12px; color: var(--ink); background: var(--panel);
@@ -193,20 +217,19 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 .hf-infobulle .nom { font-weight: 700; margin-bottom: 2px; }
 .hf-infobulle .montant { color: var(--accent); font-weight: 700; }
 .hf-infobulle .part { color: var(--muted); }
-/* Aide : sous le diagramme, pour ne jamais recouvrir de nœud. */
-.hf-aide { flex: none; margin: 0; padding: 4px 24px 6px; font-size: 11px; color: var(--muted); background: var(--bg); }
 
-/* ---- Légende ---- */
-.hf-legende {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 7px 16px; padding: 10px 24px;
-  background: var(--bg2); border-top: 1px solid var(--line);
-}
-.hf-legende .etiquette {
-  font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); font-weight: 800;
-  border: 1px solid var(--accent); border-radius: 6px; padding: 3px 8px;
+/* ---- Légende et sources : une ligne, dépliable ---- */
+.hf-legende { flex: none; padding: 6px 24px; background: var(--bg2); border-top: 1px solid var(--line); }
+.hf-legende-tete { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 16px; }
+.hf-legende-bouton {
+  font-family: 'Public Sans', sans-serif; font-size: 11.5px; font-weight: 700; color: var(--accent);
+  background: none; border: 1px solid var(--accent); border-radius: 6px; padding: 3px 9px; cursor: pointer;
 }
 .hf-legende .titre { font-size: 11.5px; color: var(--muted); font-weight: 600; }
-.hf-legende .section { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 5px 12px; }
+.hf-sources { margin-left: auto; font-size: 11px; color: var(--muted); }
+.hf-legende-detail { display: grid; grid-template-columns: max-content 1fr; gap: 5px 14px; align-items: baseline; padding: 8px 0 3px; }
+.hf-legende .section { display: contents; }
+.hf-legende .elements { display: flex; flex-wrap: wrap; gap: 4px 14px; }
 .hf-legende .section-titre { font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
 .hf-legende .element { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ink); font-weight: 500; }
 .hf-legende .pastille { width: 18px; height: 12px; border-radius: 3px; display: inline-block; border: 1px solid rgba(0,0,0,.12); }
@@ -215,7 +238,7 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
   background-image: repeating-linear-gradient(45deg, var(--muted) 0 1.5px, transparent 1.5px 4px);
 }
 .hf-legende .hachures.ecart { background-color: #8d8f93; background-image: repeating-linear-gradient(45deg, var(--bg) 0 1.5px, transparent 1.5px 4px); }
-.hf-legende .methodo { margin-left: auto; font-size: 11px; color: var(--muted); max-width: 480px; text-align: right; }
+.hf-legende .methodo { grid-column: 1 / -1; margin: 4px 0 0; font-size: 11px; line-height: 1.45; color: var(--muted); max-width: 150ch; }
 
 /* ---- Pied de page ---- */
 .hf-pied {
@@ -305,9 +328,32 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
    haut, la page défile, et le pied suit la légende au lieu de la recouvrir. */
 .hf-principal { flex: 1 0 auto; display: flex; flex-direction: column; }
 .hf-outils {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 5px 24px;
-  background: var(--bg); border-bottom: 1px solid var(--line);
+  flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 6px 24px;
+  background: var(--bg2); border-bottom: 1px solid var(--line);
 }
+.hf-outils-fin { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.hf-reglages, .hf-bandeau { flex: none; }
+.hf-replier { font-weight: 700; }
+.hf-compte {
+  display: inline-block; min-width: 18px; margin-left: 3px; padding: 0 5px; border-radius: 9px;
+  background: var(--accent); color: var(--chipActiveInk); font-size: 11px; line-height: 17px; text-align: center;
+}
+/* Étiquette d'un filtre actif : un clic le retire */
+.hf-etiquette {
+  font-family: 'Public Sans', sans-serif; font-size: 12px; font-weight: 600; color: var(--ink);
+  background: var(--accentSoft); border: 1px solid var(--accent); border-radius: 14px; padding: 4px 9px 4px 11px; cursor: pointer;
+}
+/* Menu « Partager » */
+.hf-menu { position: relative; }
+.hf-menu-liste {
+  position: absolute; right: 0; top: calc(100% + 5px); z-index: 30; display: flex; flex-direction: column; gap: 2px;
+  min-width: 240px; padding: 6px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.18);
+}
+.hf-menu-liste .hf-outil { text-align: left; border-color: transparent; background: none; padding: 7px 10px; }
+.hf-menu-liste .hf-outil:hover:not(:disabled) { background: var(--bg2); }
+.hf-menu-liste .hf-lien-copie { width: auto; margin: 2px 4px; }
+.hf-aide-bouton { min-width: 30px; font-weight: 700; }
 .hf-outils-groupe { display: inline-flex; align-items: center; gap: 5px; }
 .hf-outils-titre { font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 700; margin-right: 2px; }
 .hf-outil {
@@ -316,15 +362,12 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 }
 .hf-outil:disabled { opacity: .5; cursor: progress; }
 .hf-outil[aria-pressed="true"] { background: var(--chipActive); border-color: var(--chipActiveBd); color: var(--chipActiveInk); }
-.hf-presentation { margin-left: auto; }
 .hf-titre-presentation { display: none; }
 
 /* le SVG remplit la zone sans en dicter la hauteur (pas de boucle avec ses proportions) */
 .hf-diagramme > svg { position: absolute; inset: 0; }
 .hf-diagramme svg { touch-action: none; -webkit-user-select: none; user-select: none; }
-.hf-zoom { margin-left: auto; }
 .hf-zoom .hf-outil { min-width: 32px; font-size: 14px; padding: 3px 8px; }
-.hf-zoom + .hf-presentation { margin-left: 0; }
 
 /* Lien d'évitement, visible au focus */
 .hf-evitement {
@@ -333,8 +376,6 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 }
 .hf-evitement:focus { top: 10px; }
 
-/* Bouton de repli des réglages : téléphone seulement */
-.hf-replier { display: none; }
 
 /* ---- Tableau des flux ---- */
 .hf-fenetre.large { width: min(880px, 100%); }
@@ -346,34 +387,41 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 
 /* ---- Tablette ---- */
 @media (max-width: 1100px) {
-  .hf-entete { flex-wrap: wrap; align-items: flex-start; padding: 12px 16px 10px; gap: 10px 24px; }
-  .hf-entete .reglages { flex-wrap: wrap; flex: 0 1 auto; min-width: 0; max-width: 100%; }
-  .hf-entete .reglage { align-items: flex-start; }
+  .hf-entete { padding: 10px 16px; }
   .hf-indicateurs { flex-wrap: wrap; }
-  .hf-indicateur { flex: 1 1 140px; border-bottom: 1px solid var(--line); }
-  .hf-barre, .hf-barre.filtres, .hf-outils, .hf-legende, .hf-pied, .hf-bandeau, .hf-aide { padding-left: 16px; padding-right: 16px; }
+  .hf-perimetres .hf-indicateur:first-child { padding-left: 16px; }
+  /* l'année passe sous les indicateurs, sur une ligne */
+  .hf-annees { flex: 1 1 100%; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 5px 16px; border-top: 1px solid var(--line); border-bottom: 0; }
+  .hf-barre, .hf-barre.filtres, .hf-outils, .hf-legende, .hf-pied, .hf-bandeau { padding-left: 16px; padding-right: 16px; }
   .hf-puces { flex-wrap: wrap; }
-  .hf-legende .methodo { margin-left: 0; text-align: left; max-width: none; }
+  .hf-sources { margin-left: 0; }
 }
 
 /* ---- Téléphone (portrait et paysage) ---- */
 @media (max-width: 767px) {
   .hf-root { height: auto; min-height: 100vh; overflow: visible; }
+  .hf-entete { flex-wrap: wrap; }
   .hf-entete h1 { font-size: 20px; }
-  .hf-entete .chapo { font-size: 12px; }
-  .hf-indicateur { flex: 1 1 30%; padding: 7px 10px; }
+  /* le chapô (lien « Comment lire ce diagramme », repris en pied de page) et
+     l'aide des gestes à la souris ne sont pas affichés */
+  .hf-entete .chapo, .hf-aide-bouton { display: none; }
+  .hf-annees .libelle { min-height: 0; }
+  .hf-perimetres { flex: 1 1 100%; border-bottom: 1px solid var(--line); }
+  .hf-indicateur { padding: 6px 10px 5px; }
+  .hf-perimetres .hf-indicateur:first-child { padding-left: 16px; }
   .hf-indicateur .valeur { font-size: 17px; }
-  .hf-replier {
-    display: flex; align-items: center; gap: 6px; width: 100%; padding: 10px 16px; border: 0;
-    border-bottom: 1px solid var(--line); background: var(--bg2); color: var(--ink);
-    font-family: 'Public Sans', sans-serif; font-size: 12.5px; font-weight: 700; text-align: left; cursor: pointer;
-  }
-  .hf-root:not(.reglages-ouverts) .hf-reglages { display: none; }
+  .hf-indicateurs > .hf-indicateur { flex: 1 1 40%; }
+  .hf-indicateurs > .hf-indicateur:nth-child(2) { padding-left: 16px; }
+  .hf-outils-fin { margin-left: 0; }
+  /* menu « Partager » : sur la largeur de la barre d'outils */
+  .hf-outils { position: relative; }
+  .hf-menu { position: static; }
+  .hf-menu-liste { left: 16px; right: 16px; top: auto; margin-top: 5px; min-width: 0; }
   .hf-groupe { flex-wrap: wrap; }
-  .hf-reinitialiser { margin-left: 0; }
   .hf-select { max-width: 100%; }
-  .hf-puce, .hf-outil { padding: 7px 11px; }
-  .hf-diagramme { flex: none; height: max(300px, 62vh); min-height: 0; }
+  .hf-puce, .hf-outil, .hf-annees .hf-puce, .hf-choix { padding: 7px 11px; }
+  .hf-etiquette { padding: 7px 10px 7px 12px; }
+  .hf-scene { flex: none; height: max(300px, 62vh); min-height: 0; }
   .hf-infobulle { left: 10px; right: 10px; top: auto; bottom: 8px; max-width: none; }
   .hf-tableau { font-size: 12.5px; }
   .hf-tableau th, .hf-tableau td { padding-left: 4px; padding-right: 4px; }
@@ -387,24 +435,22 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
   .hf-pied .infos { margin-left: 0; }
 }
 @media (max-width: 767px) and (orientation: landscape) {
-  .hf-diagramme { height: max(280px, 82vh); }
+  .hf-scene { height: max(280px, 82vh); }
 }
 
 /* ---- Mode présentation ---- */
 .hf-root.presentation { height: 100vh; overflow: hidden; }
 .hf-root.presentation .hf-entete,
 .hf-root.presentation .hf-indicateurs,
-.hf-root.presentation .hf-replier,
 .hf-root.presentation .hf-reglages,
-.hf-root.presentation .hf-aide,
 .hf-root.presentation .hf-legende .methodo,
+.hf-root.presentation .hf-sources,
 .hf-root.presentation .hf-pied,
-.hf-root.presentation .hf-outils > .hf-outil:not(.hf-presentation),
-.hf-root.presentation .hf-outils-groupe:not(.hf-zoom) { display: none; }
-.hf-root.presentation .hf-zoom { margin-left: auto; }
+.hf-root.presentation .hf-outils > :not(.hf-titre-presentation):not(.hf-outils-fin),
+.hf-root.presentation .hf-outils-fin > :not(.hf-zoom):not(.hf-presentation) { display: none; }
 .hf-root.presentation .hf-titre-presentation { display: block; font-family: 'Spectral', serif; font-weight: 700; font-size: 22px; color: var(--ink); }
 .hf-root.presentation .hf-principal { flex: 1 1 auto; min-height: 0; }
-.hf-root.presentation .hf-diagramme { flex: 1 1 auto; height: auto; min-height: 0; }
+.hf-root.presentation .hf-scene { flex: 1 1 auto; height: auto; min-height: 0; }
 .hf-root.presentation .hf-infobulle { font-size: 16px; max-width: 420px; }
 .hf-root.presentation .hf-legende .element { font-size: 14px; }
 .hf-root.presentation .hf-bandeau { font-size: 14px; }

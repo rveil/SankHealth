@@ -94,16 +94,33 @@ test('accessibilité : axe-core (WCAG 2.1 AA) et contrastes du diagramme', { ski
         await page.waitForTimeout(300);
         assert.deepEqual(await axe(page), [], 'vue filtrée, centrée, comparée');
         await page.getByRole('button', { name: /Réinitialiser/ }).click();
-        // parcours : choix (fenêtre) puis carte d'étape
-        await page.getByRole('button', { name: 'Parcours', exact: true }).click();
+        // démo : carte d'étape ; question d'« Explorer » : carte de lecture
+        await page.getByRole('button', { name: 'Démo', exact: true }).click();
+        await page.locator('.hf-carte-parcours').waitFor();
+        await page.getByRole('button', { name: 'Suivant →' }).click();
+        await page.waitForTimeout(300);
+        assert.deepEqual(await axe(page), [], 'carte de démo');
+        await page.getByRole('button', { name: 'Quitter la démo' }).click();
+        await page.getByRole('button', { name: 'Explorer', exact: true }).click();
         await page.getByRole('dialog').waitFor();
-        assert.deepEqual(await axe(page), [], 'choix du parcours');
-        await page.locator('[data-parcours="professionnel"]').click();
+        assert.deepEqual(await axe(page), [], 'explorer : questions et index');
+        await page.locator('[data-question="generalistes"]').click();
         await page.locator('.hf-carte-parcours').waitFor();
         await page.waitForTimeout(300);
-        assert.deepEqual(await axe(page), [], 'carte de parcours');
-        await page.getByRole('button', { name: 'Quitter le parcours' }).click();
+        assert.deepEqual(await axe(page), [], 'carte de question');
+        await page.getByRole('button', { name: 'Fermer la question' }).click();
         await page.getByRole('button', { name: /Réinitialiser/ }).click();
+        // menu « Partager », légende dépliée, fenêtre d'aide
+        await page.getByRole('button', { name: 'Partager', exact: true }).click();
+        await page.getByRole('button', { name: /Légende et sources/ }).click();
+        assert.deepEqual(await axe(page), [], 'menu « Partager » et légende dépliée');
+        await page.keyboard.press('Escape');
+        await page.getByRole('button', { name: /Légende et sources/ }).click();
+        await page.getByRole('button', { name: /^Aide/ }).click();
+        await page.getByRole('dialog').waitFor();
+        assert.deepEqual(await axe(page), [], 'aide');
+        await page.keyboard.press('Escape');
+        await page.getByRole('dialog').waitFor({ state: 'detached' });
       });
       await t.test(`style ${style} : puces actives colorées`, async () => {
         const fautes = [];
@@ -120,11 +137,23 @@ test('accessibilité : axe-core (WCAG 2.1 AA) et contrastes du diagramme', { ski
     }
     await puce('Sobre').click();
 
-    await t.test('téléphone : page et réglages dépliés', async () => {
-      const { page: p } = await ouvrir(env, { viewport: { width: 375, height: 667 }, hasTouch: true, isMobile: true, reducedMotion: 'reduce' });
+    await t.test('téléphone : volet replié (page d’arrivée), puis déplié', async () => {
+      const { page: p } = await ouvrir(env, { volet: 'replie', viewport: { width: 375, height: 667 }, hasTouch: true, isMobile: true, reducedMotion: 'reduce' });
       assert.deepEqual(await axe(p), []);
-      await p.getByRole('button', { name: /Réglages et filtres/ }).tap();
+      await p.getByRole('button', { name: /^Affichage/ }).tap();
       assert.deepEqual(await axe(p), []);
+      await p.getByRole('button', { name: /^Filtres/ }).tap();
+      assert.deepEqual(await axe(p), []);
+    });
+
+    await t.test('ordinateur : page d’arrivée, volet replié, dans les deux styles', async () => {
+      for (const style of ['sobre', 'editorial']) {
+        const { page: p, contexte } = await ouvrir(env, { volet: 'replie', viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
+        await p.goto(env.adresse + '?style=' + style + '&financeur=menages&comparer=2021');
+        await p.waitForSelector('[data-noeud]');
+        assert.deepEqual(await axe(p), [], style);
+        await contexte.close();
+      }
     });
   } finally {
     await env.fermer();

@@ -40,10 +40,15 @@ export function rendreDiagramme(app) {
   const isOndam = S.perimetre === 'ondam';
   const ondamMode = S.perimetre !== 'csbm';
   const { W, H } = app.taille();
-  const dims = { w: W, h: H, padL: 118, padR: 322, padY: 26, nodeW: 13, gap: 5, groupGap: isOndam ? 44 : 16 };
   // graphe de la vue : niveau de détail effectif, filtres (lot 3)
   const vue = grapheDeLaVue(modele, S);
   const det = vue.detail;
+  // marge gauche : celle de la page (24 px, 16 px sur petit écran), convertie
+  // en unités du dessin quand celui-ci est réduit, pour aligner le diagramme
+  // sur les bandes au-dessus ; marge droite : la place des libellés de la
+  // dernière colonne, et des accolades quand les destinations sont détaillées
+  const padL = Math.min(60, (S.marge || 24) * (S.Wc > 0 ? W / S.Wc : 1));
+  const dims = { w: W, h: H, padL, padR: ondamMode || det.dest ? 322 : 200, padY: 26, nodeW: 13, gap: 5, groupGap: isOndam ? 44 : 16 };
   const g = computeGraph(vue.graphe, dims, S.yOver, modele.GROUPS);
   app.vue = vue;
   app.graph = g;
@@ -163,7 +168,8 @@ export function rendreDiagramme(app) {
   const capT = ondamMode ? ['FINANCEURS', col1Cap, '', ''] : ['FINANCEURS', col1Cap, capInterm, 'DESTINATIONS'];
   const capCols = ondamMode ? [0, 1] : [0, 1, 2, 3];
   const cap = (key, x, anchor, texte) => html`<text key=${key} x=${x} y="13" text-anchor=${anchor} font-size="10.5" font-weight="700" letter-spacing="0.1em" fill=${P.muted} font-family=${POLICE}>${texte}</text>`;
-  const titres = capCols.map(c => cap('cap' + c, g.colX(c) + dims.nodeW / 2, c === 3 ? 'end' : 'start', capT[c]));
+  // chaque titre part du bord gauche de sa colonne de nœuds
+  const titres = capCols.map(c => cap('cap' + c, g.colX(c), 'start', capT[c]));
   if (isOndam) titres.push(cap('capO', g.colX(1) + 170, 'start', 'SOUS-OBJECTIFS ONDAM'));
 
   // ----- montants des flux : au survol d'un nœud, ou dans une vue filtrée -----

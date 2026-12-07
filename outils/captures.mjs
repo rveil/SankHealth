@@ -46,6 +46,12 @@ try {
     const puce = nom => page.getByRole('button', { name: nom, exact: true });
     const noeud = id => page.locator(`[data-noeud="${id}"]`);
     await capture('csbm');
+    // depuis la version 0.8.0, détail, couleurs et style d'une part, filtres d'autre part, sont dans deux volets repliés à l'arrivée
+    await siPossible('volets « Affichage » et « Filtres »', async () => {
+      await page.getByRole('button', { name: /^Affichage/ }).click({ timeout: 2000 });
+      await page.getByRole('button', { name: /^Filtres/ }).click({ timeout: 2000 });
+      await capture('csbm-volet');
+    });
     await puce('ONDAM').click(); await capture('ondam');
     await noeud('agg_es_pub').click(); await capture('ondam-fiche');
     await page.keyboard.press('Escape');
@@ -80,8 +86,15 @@ try {
       await capture('tableau-flux');
       await page.keyboard.press('Escape');
     });
+    await siPossible('démo', async () => {
+      await page.getByRole('button', { name: 'Démo', exact: true }).click({ timeout: 2000 });
+      await page.getByRole('button', { name: 'Suivant →' }).click();
+      await capture('demo');
+      await page.getByRole('button', { name: 'Quitter la démo' }).click();
+    });
     await siPossible('mode présentation', async () => {
-      await page.getByRole('button', { name: 'Présentation' }).click({ timeout: 2000 });
+      await page.keyboard.press('p');
+      await page.waitForSelector('.hf-root.presentation', { timeout: 2000 });
       await capture('presentation');
       await page.keyboard.press('Escape');
     });
@@ -105,9 +118,13 @@ try {
     await capture(nom, { pleinePage: true, souris: false });
     if (nom !== 'telephone') continue;
     await siPossible('réglages dépliés', async () => {
-      await page.getByRole('button', { name: /Réglages et filtres/ }).tap({ timeout: 2000 });
+      // « Réglages et filtres » avant la version 0.8.0, puis deux volets : « Affichage » et « Filtres »
+      await page.getByRole('button', { name: /^(Réglages et filtres|Affichage)/ }).tap({ timeout: 2000 });
+      const filtres = page.getByRole('button', { name: /^Filtres/ });
+      if (await filtres.count()) await filtres.tap();
       await capture('telephone-reglages', { pleinePage: true, souris: false });
-      await page.getByRole('button', { name: /Réglages et filtres/ }).tap();
+      await page.getByRole('button', { name: /^(Réglages et filtres|Affichage)/ }).tap();
+      if (await filtres.count()) await filtres.tap();
     });
     const noeud = page.locator('[data-noeud="agg_es_pub"]');
     await noeud.scrollIntoViewIfNeeded();
