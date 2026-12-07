@@ -21,7 +21,6 @@ import { Limites } from './limites.js';
 import { TableauFlux } from './tableau.js';
 import { Explorer } from './explorer.js';
 import { CarteParcours, Repere, lancerDemo, avancer, lectureCourante, etapeDeLaDemo, fenetreFlottante, ouverturesDeLEtat } from './parcours.js';
-import { Video, videoDisponible } from './video.js';
 import { Aide } from './aide.js';
 import { NEUTRE } from './couleurs.js';
 import { encreSur } from './contraste.js';
@@ -99,8 +98,6 @@ export class App extends Component {
       const etape = etatEtape(M, p, Math.min(e.etape, p.etapes.length - 1), e);
       return { ...etape, panneau: e.panneau || etape.panneau };
     }
-    // la vidéo n'est ouvrable que si elle est publiée
-    if (e.panneau === 'video' && !videoDisponible(this.props.donnees)) e.panneau = null;
     return e;
   }
   onAdresse = () => {
@@ -612,7 +609,6 @@ export class App extends Component {
         <div class="hf-entrees">
           <button type="button" class="hf-outil hf-explorer-bouton" aria-keyshortcuts="/" title="Explorer et rechercher (touche /)" onClick=${set({ panneau: 'explorer' })}>Explorer</button>
           <button type="button" class="hf-outil hf-demo-bouton" title="L’outil en quelques vues commentées" onClick=${() => lancerDemo(this)}>Démo</button>
-          ${videoDisponible(D) ? html`<button type="button" class="hf-outil hf-video-bouton" title="La démo en vidéo, sous-titrée" onClick=${set({ panneau: 'video' })}>Vidéo</button>` : null}
         </div>
       </header>
 
@@ -778,7 +774,6 @@ export class App extends Component {
       ${S.panneau === 'aide' ? html`<${Aide} textes=${D.textes} fermer=${this.fermer} />` : null}
       ${S.panneau === 'tableau' ? html`<${TableauFlux} app=${this} fermer=${this.fermer} />` : null}
       ${S.panneau === 'explorer' ? html`<${Explorer} app=${this} fermer=${this.fermer} />` : null}
-      ${S.panneau === 'video' && videoDisponible(D) ? html`<${Video} app=${this} fermer=${this.fermer} />` : null}
       ${repere ? html`<${Repere} cible=${repere} />` : null}
     </div>`;
   }

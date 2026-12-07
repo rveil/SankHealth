@@ -1,6 +1,5 @@
 // Captures d'écran de la démo enrichie : trois étapes (« Explorer », fiche, vue
-// détaillée), la mise en évidence des commandes (deux styles, téléphone) et la
-// fenêtre de la vidéo.
+// détaillée), la mise en évidence des commandes (deux styles, téléphone).
 //
 // Usage : node outils/captures-demo.mjs [dossier=docs/captures/demo] [échelle=1]
 // Nécessite Playwright et Chromium (non fournis par le dépôt).
@@ -71,17 +70,6 @@ try {
   await etape(tel, numero('explorer-recherche'));
   await tel.waitForFunction(() => document.querySelector('#hf-recherche-champ').value === 'kiné');
   await capturer(tel, 'telephone-explorer');
-  // fenêtre de la vidéo (si elle est produite)
-  const video = JSON.parse(fs.readFileSync(new URL('../data/video.json', import.meta.url), 'utf8'));
-  if (video.fichier) {
-    for (const [nom, options, style] of [['video-sobre', { viewport: { width: 1280, height: 720 } }, 'sobre'], ['video-editorial', { viewport: { width: 1280, height: 720 } }, 'editorial'], ['video-telephone', { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }, 'sobre']]) {
-      const p = await ouvrir(options);
-      await p.goto(`${adresse}?panneau=video${style === 'editorial' ? '&style=editorial' : ''}`);
-      await p.getByRole('dialog', { name: 'Vidéo de présentation' }).waitFor();
-      await p.waitForFunction(() => document.querySelector('.hf-video video').readyState >= 2);
-      await capturer(p, nom);
-    }
-  } else console.log('(vidéo non produite : fenêtre de la vidéo non capturée)');
 } finally {
   await navigateur.close();
   serveur.close();
