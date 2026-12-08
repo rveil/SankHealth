@@ -116,6 +116,83 @@ test('ONDAM : chaque sous-objectif est réparti intégralement entre ses postes'
   }
 });
 
+// Version 0.36.0 : écart affiché, jamais absorbé, dans la vue ONDAM.
+test('ONDAM : les indemnités journalières égalent leur montant publié', () => {
+  for (const annee of ANNEES) {
+    const g = modele.buildGraph(annee, { perimetre: 'ondam' });
+    const publie = A.annees[annee].ij.valeur;
+    assert.ok(g.nodes.ij && proche(g.nodes.ij.value, publie, 1e-12), `${annee} : ${g.nodes.ij && g.nodes.ij.value} pour ${publie}`);
+    assert.equal(g.nodes.ij.prov.statut, A.annees[annee].ij.statut, `${annee} : statut des indemnités journalières`);
+  }
+});
+
+test('ONDAM : postes mesurés par la CSBM à leur assiette, reste du sous-objectif affiché à part', () => {
+  const ASSIETTE = C.ondam.assiette_financeurs;
+  const parRegroupement = annee => {
+    const r = {};
+    for (const o of C.offreurs) {
+      const m = o.financement.par_annee[annee] || {};
+      r[o.regroupement] = (r[o.regroupement] || 0) + ASSIETTE.reduce((s, c) => s + (m[c] || 0), 0);
+    }
+    return r;
+  };
+  let reste = 0, depasse = 0;
+  for (const annee of ANNEES) {
+    const g = modele.buildGraph(annee, { perimetre: 'ondam' });
+    const r = parRegroupement(annee);
+    for (const so of C.ondam.sous_objectifs) {
+      if (so.postes.length < 2) continue;
+      const montant = A.annees[annee].ondam_sous_objectifs.valeurs[so.id];
+      let assiettes = 0;
+      for (const id of so.postes) {
+        const p = C.ondam.postes.find(x => x.id === id);
+        assiettes += p.assiette === 'poste_hors_csbm' ? A.annees[annee][C.postes_hors_csbm.find(x => x.id === id).montant_agregat].valeur
+          : (p.regroupements || [id]).reduce((s, x) => s + (r[x] || 0), 0);
+      }
+      const ecart = montant - assiettes;
+      const nR = g.nodes[`ecart_ondam_${so.id}_reste`], nD = g.nodes[`ecart_ondam_${so.id}_depasse`];
+      const ctx = `${annee} ${so.id}`;
+      if (ecart > 0) {
+        reste++;
+        assert.ok(nR && proche(nR.value, ecart, 1e-9) && nR.kind === 'ecart' && nR.col === 1 && nR.so === so.id, `${ctx} : reste ${ecart}`);
+        assert.equal(nR.prov.statut, 'calcule', `${ctx} : statut du reste`);
+        assert.ok(!nD, `${ctx} : pas de dépassement`);
+        // chaque poste mesuré par la CSBM garde son assiette
+        for (const id of so.postes) {
+          const p = C.ondam.postes.find(x => x.id === id);
+          if (p.assiette !== 'regroupement') continue;
+          const a = (p.regroupements || [id]).reduce((s, x) => s + (r[x] || 0), 0);
+          assert.ok(proche(g.nodes[id].value, a, 1e-9) && !g.nodes[id].excedent, `${ctx} : ${id} à son assiette`);
+        }
+      } else {
+        depasse++;
+        assert.ok(nD && proche(nD.value, -ecart, 1e-9) && nD.kind === 'ecart' && nD.col === 0, `${ctx} : dépassement ${-ecart}`);
+        assert.ok(!nR, `${ctx} : pas de reste`);
+        // hauteur d'un poste = son assiette ; montant = part du sous-objectif
+        for (const id of so.postes) {
+          const p = C.ondam.postes.find(x => x.id === id);
+          if (p.assiette !== 'regroupement') continue;
+          const a = (p.regroupements || [id]).reduce((s, x) => s + (r[x] || 0), 0);
+          assert.ok(proche(g.nodes[id].value + (g.nodes[id].excedent || 0), a, 1e-9), `${ctx} : ${id}, hauteur à l'assiette`);
+        }
+        const flux = g.links.filter(l => l.a === nD.id).reduce((s, l) => s + l.value, 0);
+        assert.ok(proche(flux, nD.value, 1e-9), `${ctx} : flux du dépassement`);
+      }
+    }
+    // la colonne des postes (montants) somme toujours à l'ONDAM publié
+    const postes = somme(Object.values(g.nodes).filter(n => n.col === 1));
+    assert.ok(proche(postes, A.annees[annee].ondam.valeur, 1e-9), `${annee} : postes ${postes}`);
+  }
+  assert.ok(reste > 0 && depasse > 0, 'les deux cas sont couverts par les données');
+});
+
+test('ONDAM sans écarts : répartition au prorata de l’original, sans nœud non rapproché', () => {
+  for (const annee of ANNEES) {
+    const g = modele.buildGraph(annee, { perimetre: 'ondam', ecarts: false });
+    assert.ok(!Object.keys(g.nodes).some(id => modele.estEcartOndam(id)), `${annee}`);
+  }
+});
+
 test('le détail des financeurs conserve le total « Assurance maladie + État »', () => {
   for (const annee of ANNEES) for (const perimetre of ['csbm', 'dcsi']) for (const d of DETAILS) {
     if (d.detailFin) continue;

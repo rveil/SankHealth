@@ -30,6 +30,10 @@
   "noeuds_ecart": [
     {"id": "ecart_excedent", "libelle": "Excédent de répartition (profils > 100 %)", "colonne": 0},
     {"id": "ecart_arrondi_ondam", "libelle": "Écart d’arrondi des sous-objectifs", "colonne": 1},
+    {"id": "ecart_ondam_so_ville_reste", "libelle": "Soins de ville non rapprochés", "colonne": 1},
+    {"id": "ecart_ondam_so_etab_reste", "libelle": "Établissements non rapprochés", "colonne": 1},
+    {"id": "ecart_ondam_so_ville_depasse", "libelle": "Écart des soins de ville", "colonne": 0},
+    {"id": "ecart_ondam_so_etab_depasse", "libelle": "Écart des établissements", "colonne": 0},
     {"id": "ecart_non_reparti", "libelle": "Non réparti (profils < 100 %)", "colonne": 3}
   ],
   "perimetres": [
@@ -44,7 +48,7 @@
       "id": "ondam",
       "libelle": "ONDAM",
       "nom_complet": "Objectif national des dépenses d'assurance maladie",
-      "note": "ONDAM réalisé ({montant} en {annee}, constat de la Commission des comptes de la sécurité sociale), par sous-objectif : soins de ville, établissements de santé, médico-social, FIR, autres prises en charge. Financé par les régimes obligatoires d’assurance maladie ; la répartition à l’intérieur d’un sous-objectif est déduite de la CSBM ; aval masqué.",
+      "note": "ONDAM réalisé ({montant} en {annee}, constat de la Commission des comptes de la sécurité sociale), par sous-objectif : soins de ville, établissements de santé, médico-social, FIR, autres prises en charge. Financé par les régimes obligatoires d’assurance maladie ; à l’intérieur d’un sous-objectif, les postes sont mesurés par la CSBM (indemnités journalières : montant publié) et l’écart avec le sous-objectif est affiché à part, sans être réparti ; aval masqué.",
       "indicateur": "Réalisé (constat CCSS)"
     },
     {

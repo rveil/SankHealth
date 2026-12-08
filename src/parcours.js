@@ -20,7 +20,6 @@ export function variablesParcours(modele, donnees, annee) {
   const debut = +annees[0];
   const agr = modele.buildGraph(annee, { perimetre: 'csbm' });
   const det = modele.buildGraph(annee, { perimetre: 'csbm', detailOff: true });
-  const ond = modele.buildGraph(annee, { perimetre: 'ondam' });
   const dcsi = modele.buildGraph(annee, { perimetre: 'dcsi' });
   const ctx = contexte(donnees, annee);
   const v = {
@@ -41,7 +40,10 @@ export function variablesParcours(modele, donnees, annee) {
   noeud(agr, 'agg_salaires', 'salaires'); noeud(agr, 'agg_revenus', 'revenus'); noeud(agr, 'agg_biens_dest', 'biens');
   noeud(agr, 'centrales', 'centrales'); noeud(agr, 'grossistes', 'grossistes');
   noeud(det, 'mg', 'mg'); noeud(det, 'mk', 'mk');
-  noeud(ond, 'ij', 'ij', Y.ondam);
+  // indemnités journalières : montant publié (agrégat de l'année), et non une
+  // valeur recalculée par la vue ONDAM (version 0.36.0)
+  const ij = Y.enr.ij;
+  if (ij && ij.valeur != null) { v.ij = fmt(ij.valeur); v.ij_part = pct(ij.valeur, Y.ondam); }
   noeud(dcsi, 'sld', 'sld', Y.dcsi); noeud(dcsi, 'prevention', 'prevention', Y.dcsi);
   // niveau 2 de l'offre de soins : les CHU et CHR détaillés (vue isolée), dont l'AP-HP
   const chu = grapheDeLaVue(modele, { ...etatParDefaut(modele), year: annee, entite: 'chu_chr', isoler: true, detailler: true });

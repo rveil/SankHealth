@@ -1,0 +1,149 @@
+===== Page 9 du PDF =====
+    01   La consommation de soins et de biens médicaux
+
+                   Vue d’ensemble
+
+
+En 2024, la dépense courante de santé au sens international (DCSi) s’élève à
+333 milliards d’euros, soit 11,4 % du PIB. Elle augmente de 3,6 % en 2024 (après
++3,4 %), une progression qui se situe parmi les plus modérées au sein de l’Union
+européenne. Représentant 77 % de la DCSi, la consommation de soins et de biens
+médicaux (CSBM) connaît une augmentation comparable, de 3,7 % (après +4,8 %).
+Les volumes consommés fléchissent très légèrement (+3,0 % après +3,3 %), mais
+les prix ralentissent globalement davantage (+0,6 % après +1,4 %). Les prix de la
+CSBM augmentent ainsi moins que l’inflation en 2024 (+2,0 %), tandis qu’en valeur,
+la CSBM augmente un peu plus que le PIB (+3,3 %).
+Le volume de soins hospitaliers consommés dans le secteur public accélère un peu
+(+2,3 % après +2,1 %), mais il reste inférieur à son niveau d’avant crise. En ville, de
+nombreuses revalorisations tarifaires affectent le coût des soins (hausses des prix
+importantes pour les sages-femmes et les auxiliaires médicaux entre autres). La
+consommation de médicaments en valeur demeure très dynamique, portée par les
+volumes consommés, et une moindre baisse des prix en 2024 que les années
+précédentes.
+Le financement par les administrations publiques de la CSBM demeure à un niveau
+historiquement élevé, mais baisse de 0,5 point en 2024, à 79,4 %, au profit de celui
+des organismes complémentaires et des ménages. La baisse des remboursements
+publics de certains soins (plutôt reportés sur les organismes complémentaires) et
+la hausse des participations des assurés (plutôt à la charge directe des ménages)
+ne sont pas totalement compensées par les dispositifs de prise en charge intégrale
+des dépenses par les administrations publiques, comme les affections de longue
+durée. Toutefois, sur le champ de la DCSi, le reste à charge des ménages en France
+demeure parmi les plus faibles de l’Union européenne.
+
+La DCSi s’élève à 333 milliards d’euros en               Les soins de longue durée, deuxième composante
+2024, dont 255 milliards d’euros de CSBM                 de la DCSi après la CSBM (16 % de la DCSi), crois-
+                                                         sent à un rythme très légèrement inférieur (+3,4 %
+En 2024, la dépense courante de santé au sens in-        en 2024), s’élevant à 52,2 milliards d’euros. Les
+ternational (DCSi) s’élève à 332,6 milliards d’euros     coûts de gestion du système de santé (16,9 milliards
+(tableau 1), soit 11,4 % du PIB. Elle augmente de        d’euros en 2024, soit 5 % de la DCSi) accélèrent
+3,6 %, après +3,4 % en 2023 et +2,5 % en 2022. La        (+4,9 % en 2024, après +2,4 % en 2023), essentiel-
+DCSI est portée par la consommation de soins et de       lement en raison des charges de gestion des orga-
+biens médicaux (CSBM), en augmentation de 3,7 %          nismes complémentaires (+5,8 % après +4,5 %). En
+en 2024, et dans une moindre mesure par les dé-          2024, les dépenses de prévention augmentent de
+penses de gestion du système de santé (+4,9 % en         0,9 %, après avoir diminué de 50,4 % entre 2021 et
+2024).                                                   2023 avec la sortie progressive de la crise sanitaire.
+                                                         Depuis 2019, les dépenses de prévention ont aug-
+La CSBM, qui représente 77 % de la DCSi, s’élève         menté de 38,8 %. En 2024, si les dépenses de pré-
+à 254,8 milliards d’euros en 2024. Elle augmente de      vention liées au Covid-19 continuent de refluer, les
+3,7 %, ralentissant par rapport aux années précé-        dépenses de prévention en protection maternelle et
+dentes (+4,1 % en 2022, +4,8 % en 2023). Ce ralen-       infantile et au travail sont dynamiques.
+tissement doit toutefois être relativisé : en 2024, la
+CSBM et la DCSi augmentent un peu plus que le            En 2024, la part de la CSBM et de la DCSi dans le
+PIB (graphique 1), à l’inverse des deux années pré-      PIB se stabilisent aux mêmes niveaux qu’en 2023 :
+cédentes.                                                respectivement 8,7 % et 11,4 %. Ces parts sont re-
+                                                         lativement stables depuis dix ans, hors crise sani-
+                                                         taire.
+
+
+
+
+8                Les dépenses de santé en 2024 > Édition 2025 > DREES
+
+===== Page 10 du PDF =====
+                                                                                              Vue d’ensemble
+
+
+
+
+Tableau 1 Consommation de soins et de biens médicaux (CSBM) et dépense courante
+de santé au sens international (DCSi) par poste
+                                                                                              En millions d’euros
+                                                                                                     Évolution
+                                            2014    2020     2021     2022         2023     2024       2024
+                                                                                                      (en %)
+ Soins hospitaliers                        84 799   99 061    106      110          117      120        2,9
+ Soins hospitaliers publics                65 564   77 125    017
+                                                             81 902    741
+                                                                      85 930        385
+                                                                                   91 279    783
+                                                                                            93 644      2,6
+ Soins hospitaliers privés                 19 236   21 936   24 115   24 811       26 107   27 139      4,0
+ Soins ambulatoires                        56 421   62 557   68 683   71 239       74 839   77 825      4,0
+ Soins en cabinet libéral                  42 124   46 860   50 960   52 592       54 676   56 960      4,2
+    Soins de médecins et de
+                                           17 789   19 412   20 168   20 984       21 650   22 724      5,0
+    sages-femmes
+    Soins d’auxiliaires médicaux           13 652   16 832   18 556   19 131       20 119   21 031      4,5
+    Soins dentaires                        10 682   10 617   12 236   12 477       12 908   13 205      2,3
+ Soins en centre de santé                   1 522   2 453    2 911    3 249        3 616    3 842       6,2
+ Activités techniques et auxiliaires       12 776   13 244   14 812   15 399       16 546   17 023      2,9
+    Laboratoires de biologie médicale       4 189   4 377    4 619    4 546        4 710    4 675       -0,7
+    Imagerie médicale                       4 119   4 052    4 544    4 771        5 125    5 485       7,0
+    Transports sanitaires                   4 468   4 815    5 650    6 081        6 711    6 863       2,3
+ Biens médicaux                            46 343   47 413   50 520   52 369       53 483   56 188      5,1
+ Médicaments                               31 640   29 613   30 622   32 179       32 719   34 503      5,5
+ Dispositifs médicaux                      14 703   17 800   19 898   20 191       20 764   21 685      4,4
+    Optique médicale                        6 378   6 468    7 549    7 574        8 001    8 273       3,4
+    Dispositifs médicaux hors optique       8 325   11 332   12 349   12 616       12 762   13 412      5,1
+ CSBM                                       187       209     225      234          245      254        3,7
+ CSBM (en % du PIB)                         564
+                                             8,7      031
+                                                       9,0    219
+                                                              9,0      349
+                                                                       8,8          707
+                                                                                     8,7     796
+                                                                                             8,7
+ Dépenses hors CSBM                        56 528   67 977   77 750   76 123       75 275   77 844      3,4
+ Soins de longue durée                     35 982   43 488   44 886   47 049       50 498   52 208      3,4
+ Prévention                                 5 611   9 339    17 455   13 330       8 657    8 731       0,9
+ Gouvernance                               14 935   15 150   15 408   15 744       16 120   16 905      4,9
+ DCSi                                       244       277     302      310          320      332        3,6
+ Part en % du PIB                           092
+                                            11,3      008
+                                                      11,9    969
+                                                              12,1     473
+                                                                       11,7         983
+                                                                                    11,4     640
+                                                                                             11,4
+Sources > DREES, comptes de la santé ; Insee pour le PIB.
+
+
+Graphique 1 Taux de croissance de la CSBM, de la DCSi et du PIB en valeur
+
+                                               CSBM          DCSi            PIB
+
+       En %
+  10
+
+   8
+
+   6
+
+   4
+
+   2
+
+   0
+
+  -2
+
+  -4
+
+  -6
+        2011 2012 2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023 2024
+Sources > DREES, comptes de la santé ; Insee pour le PIB.
+
+
+
+                                       Les dépenses de santé en 2024 > Édition 2025 > DREES                      9
+
