@@ -16,9 +16,9 @@ Dénominateurs utilisés partout (CSBM, comptes de la santé, édition 2026, `so
 
 ## 1. Organismes complémentaires : les plus gros organismes par famille
 
-**Constat : le classement par entité juridique n'est pas vérifiable avec les sources accessibles.** La DREES publie la concentration du marché mais ne nomme aucun organisme ; les rapports parlementaires, de la Cour des comptes et de l'IGAS consultés ne donnent pas de classement chiffré nominatif ; les rapports SFCR sont publiés sur les sites des organismes, tous refusés par le proxy (liste au § 6), de même que l'ACPR, qui publie pourtant une étude « Les assureurs santé-prévoyance en France en 2024 » (décembre 2025).
+**Aucun classement nominatif n'est publié.** La DREES et l'ACPR (études « Les assureurs santé-prévoyance en France », éditions 2023 et 2024, `sources/oc-organismes/acpr_sante_prevoyance_2023-2024.txt`) donnent la concentration du marché et des agrégats par code, sans nommer d'organisme. Les sites des fédérations (Mutualité, CTIP, France Assureurs) n'ont pas été consultés. Le classement ci-dessous vient donc de la **comparaison des rapports SFCR lus** : il n'est établi que parmi les organismes lus, et plusieurs gros candidats manquent (voir « Rang »).
 
-**Concentration publiée par la DREES** (rapports sur la situation financière des organismes complémentaires, éditions 2022 à 2025, classeurs de data.drees et rapport 2025 p. 19 et 21 ; `sources/drees-oc-acteurs/` ; officiel). Champ : organismes assujettis à la taxe de solidarité additionnelle (TSA) et contrôlés par l'ACPR, hors mutuelles substituées à partir de l'édition 2023 ; part des cotisations santé.
+**Concentration publiée par la DREES** (rapports sur la situation financière des organismes complémentaires, éditions 2022 à 2025, classeurs de data.drees et rapport 2025 p. 19 et 21 ; `sources/drees-oc-acteurs/` ; officiel). Champ : organismes assujettis à la taxe de solidarité additionnelle et contrôlés par l'ACPR, hors mutuelles substituées à partir de l'édition 2023 ; part des cotisations santé.
 
 | Année | 10 premiers | 20 premiers | 50 premiers | 100 premiers | Mutuelles / EA / IP parmi les 10 premiers | Organismes du champ |
 |---|---|---|---|---|---|---|
@@ -27,21 +27,51 @@ Dénominateurs utilisés partout (CSBM, comptes de la santé, édition 2026, `so
 | 2023 | 41,6 % | 58,9 % | 79,4 % | 91,7 % | 3 / 4 / 3 | 336 |
 | 2024 | 40,8 % | 57,8 % | 79,4 % | 91,9 % | 3 / 4 / 3 | 327 |
 
-En 2024, les cinq premiers groupes collectent 47 % des cotisations santé (rapport 2025, p. 21) ; 85 % des cotisations sont collectées par des organismes appartenant à un groupe.
+En 2024, les cinq premiers groupes collectent 47 % des cotisations santé (rapport 2025, p. 21). Contrôle des familles : primes santé 2024 selon l'ACPR (normes françaises, étude 2024, p. 11) 18,95 Md€ (code des assurances), 20,41 (code de la mutualité), 7,83 (code de la sécurité sociale), contre 18,33 / 20,35 / 7,80 Md€ de cotisations dans les comptes détaillés de la DREES : les deux sources sont cohérentes. L'ACPR ne publie pas d'agrégat « frais médicaux » en champ Solvabilité II.
 
-**Un seul organisme chiffré : AG2R Prévoyance (institution de prévoyance).** Source : rapport SFCR unique de la SGAM AG2R LA MONDIALE, état S.05.01.02, colonne « Assurance des frais médicaux », milliers d'euros, toutes zones (pas d'état S.05.02 pour l'entité) ; documents déposés à l'AMF et diffusés par la DILA dans son flux de données ouvertes (`echanges.dila.gouv.fr/OPENDATA/AMF`) ; `sources/oc-organismes/` ; officiel.
+**Montant retenu par organisme** : état S.05.01 des SFCR, colonne C0010 « assurance des frais médicaux », ligne R0310 « charge des sinistres, brut, assurance directe » (hors acceptations, hors frais de gestion des sinistres), entité juridique (comptes solo), toutes zones (l'état S.05.02 par pays n'est pas publié pour la plupart des entités ; l'activité est essentiellement française). Montants en M€, convertis depuis l'unité du document ; officiel sauf mention. Adresses, pages et empreintes : `sources/oc-organismes/LISEZMOI.md`. Les primes émises directes (R0110) et les acceptations (R0120, R0320) sont dans les extraits.
 
-| Année | Sinistres bruts, assurance directe (R0310) | Sinistres acceptés (R0320) | Primes émises directes (R0110) | Part de la famille IP (R0310 / prestations IP DREES) |
-|---|---|---|---|---|
-| 2021 | 1 065,5 M€ | 471,5 M€ | 1 113,3 M€ | 18,3 % (calculé) |
-| 2022 | 1 215,3 M€ | 450,8 M€ | 1 262,8 M€ | 19,3 % (calculé) |
-| 2023 | 1 229,4 M€ | 403,0 M€ | 1 321,1 M€ | 18,3 % (calculé) |
-| 2024 | 1 148,6 M€ | 439,9 M€ | 1 352,3 M€ | 16,8 % (calculé) |
-| 2025 | 1 099,6 M€ | 405,2 M€ | 1 327,1 M€ | n. d. (dénominateur 2025 non publié) |
+**Dénominateur et part** (calculé) : part = R0310 / prestations santé de la famille (poste 2.1 des comptes détaillés de la DREES, affaires directes, substitutions comprises, hors acceptations, rapport 2025 p. 84 ; `sources/drees-oc/`). Dénominateurs (M€, 2021 à 2024) : mutuelles 14 964, 15 240, 15 861, 15 804 ; IP 5 838, 6 303, 6 733, 6 818 ; EA 10 774, 11 234, 12 284, 14 154. 2025 : non publié.
 
-Pages : 150 (2021), 144 (2022), 140 (2023), 145 (2024), 141 (2025) des annexes de chaque SFCR. Son rang (premier ou deuxième des IP, face à Malakoff Humanis Prévoyance) n'est pas établi.
+**Mutuelles (f210)** — R0310 en M€ (part de la famille)
 
-**Dénominateur dans le même champ** : prestations (poste 2.1) des comptes détaillés de la DREES, affaires directes, substitutions comprises, hors acceptations (rapport 2025, p. 84), déjà dans `sources/drees-oc/` (officiel, M€) : mutuelles 14 964, 15 240, 15 861, 15 804 ; IP 5 838, 6 303, 6 733, 6 818 ; EA 10 774, 11 234, 12 284, 14 154 (2021 à 2024). 2025 : non publié (édition attendue fin 2026).
+| Entité | 2021 | 2022 | 2023 | 2024 | 2025 |
+|---|---|---|---|---|---|
+| Harmonie Mutuelle | 2 207,0 (14,7 %)¹ | 2 219,3 (14,6 %) | 2 313,9 (14,6 %) | 2 289,9 (14,5 %) | 2 292,4 |
+| MGEN | n. d. | n. d. | n. d. | 1 942,9 (12,3 %)² | 1 966,5 |
+| La Mutuelle Générale (solo) | non cherché | non cherché | 753,3 (4,7 %) | 225,6 (1,4 %)³ | 189,5 |
+| Malakoff Humanis Mutuelle⁴ | 361,3 (2,4 %) | 375,4 (2,5 %) | 373,1 (2,4 %) + 133,1 (0,8 %) | 507,8 (3,2 %) | 487,3 |
+
+¹ Cellule R0310 vide dans le document de 2021 : valeur calculée (total C0200 moins la colonne C0020), statut calculé. ² En-tête de colonne du document de 2024 décalé (code C0030), structure identique à 2025 où la colonne est bien C0010 : officiel avec réserve. ³ Rupture : transfert du portefeuille santé et prévoyance « non statutaire » à la société commune avec CNP Assurances (voir recouvrements). ⁴ 2021 à 2023 : Mutuelle Malakoff Humanis (et, en 2023, Malakoff Humanis Nationale, 133,1) ; 2024 et 2025 : Malakoff Humanis Mutuelle, qui semble les regrouper (inférence) ; Malakoff Humanis Nationale 2021 non retenu (la page reprend les chiffres d'une autre entité du groupe, erreur probable du document).
+
+**Institutions de prévoyance (f220)**
+
+| Entité | 2021 | 2022 | 2023 | 2024 | 2025 |
+|---|---|---|---|---|---|
+| Malakoff Humanis Prévoyance | 1 448,7 (24,8 %) | 1 415,3 (22,5 %) | 1 410,2 (20,9 %) | 1 317,3 (19,3 %) | 1 464,9 |
+| AG2R Prévoyance | 1 065,5 (18,3 %) | 1 215,3 (19,3 %) | 1 229,4 (18,3 %) | 1 148,6 (16,8 %) | 1 099,6 |
+| Klesia Prévoyance | n. d.⁵ | 262,7 (4,2 %) | 355,6 (5,3 %) | 338,6 (5,0 %) | 368,5 |
+| IPSEC | 67,5 (1,2 %) | 70,5 (1,1 %) | non extrait | non extrait | non extrait |
+
+⁵ Tableau S.05.01 de 2021 en image, sans couche texte.
+
+**Entreprises d'assurance (f230)**
+
+| Entité | 2021 | 2022 | 2023 | 2024 | 2025 |
+|---|---|---|---|---|---|
+| Swiss Life Prévoyance et Santé | non cherché | non cherché | 1 007,0 (8,2 %) | 1 014,5 (7,2 %) | non cherché |
+| Quatrem (groupe Malakoff Humanis) | 560,8 (5,2 %) | 825,7 (7,4 %) | 927,6 (7,6 %) | 962,5 (6,8 %) | 1 030,7 |
+| Groupama Gan Vie | n. d. | n. d. | 708,6 (5,8 %) | 845,7 (6,0 %) | 944,8 |
+| Pacifica | non lu | non lu | 654 (5,3 %) | 725 (5,1 %) | n. d. (lien mort) |
+
+Generali Vie n'est pas comparable : sa santé est classée en « assurance maladie » vie (C0210), qui mêle frais de soins et prévoyance (2024 : 1 228,7 M€ de sinistres).
+
+**Malakoff Humanis : pas d'extrait dans le dépôt.** Chaque page de ses SFCR porte « Toute reproduction, même partielle, est strictement interdite sans autorisation écrite ». Les montants (Malakoff Humanis Prévoyance, Mutuelle Malakoff Humanis, Malakoff Humanis Nationale, Malakoff Humanis Mutuelle, Quatrem) sont cités avec leur référence (document, page, empreinte) dans le `LISEZMOI.md`, sans reproduction des pages.
+
+**Rang établi parmi les organismes lus**
+- Mutuelles : Harmonie Mutuelle (1re, ≈ 14,5 %), MGEN (2e en 2024, ≈ 12,3 %), puis La Mutuelle Générale (2023) et Malakoff Humanis Mutuelle. Non lus : Aésio Mutuelle (qui pourrait être 3e), MNH, Viasanté, Mutuelle générale de la Police, Matmut Mutualité.
+- IP : Malakoff Humanis Prévoyance (1re), AG2R Prévoyance (2e), Klesia Prévoyance. Non lus : BTP-Prévoyance et Apicil Prévoyance, qui peuvent dépasser Klesia.
+- EA : Swiss Life Prévoyance et Santé et Quatrem au même niveau, puis Groupama Gan Vie et Pacifica. Non lus : AXA France Vie (1re probable), Allianz Vie, CNP Assurances Protection Sociale ; Generali Vie non comparable.
 
 **Passage au champ CSBM** (calculé) : ratio CSBM de la famille / prestations de la famille.
 
@@ -52,16 +82,16 @@ Pages : 150 (2021), 144 (2022), 140 (2023), 145 (2024), 141 (2025) des annexes 
 | 2023 | 0,869 | 0,892 | 0,866 |
 | 2024 | 0,871 | 0,902 | 0,875 |
 
-Règle : CSBM de l'organisme ≈ R0310 × ratio de sa famille, ce qui revient à appliquer sa part de famille à f210, f220 ou f230 (hypothèse : même structure de dépenses que la famille ; statut estimé). Exemple AG2R Prévoyance : environ 0,97, 1,08, 1,10 et 1,04 Md€ de 2021 à 2024. Pour 2025, reconduire le ratio de 2024 (estimé).
+Règle : CSBM de l'organisme ≈ part × CSBM de la famille (f210, f220, f230), ce qui revient à R0310 × ratio de la famille ; hypothèse : même structure de dépenses que la famille ; statut estimé. Pour 2025, sans dénominateur DREES : R0310 2025 / (prestations 2024 de la famille × évolution de la CSBM de la famille 2024-2025), ou part de 2024 reconduite ; statut estimé dans les deux cas.
 
-**Recouvrements à traiter**
-- Réassurance : s'en tenir à l'assurance directe (R0310). AG2R Prévoyance accepte 0,40 à 0,47 Md€ de sinistres santé par an et en cède 0,62 à 0,72 Md€ : additionner des montants bruts totaux de plusieurs organismes créerait des doubles comptes.
-- Mutuelles substituées et unions : comptées chez la substituante ; ne pas ajouter une union et ses membres.
-- Changement de famille en 2024 : le portefeuille de La Mutuelle Générale passe à LMG Assurances (de f210 à f230 ; rapport 2025, p. 30), ce qui explique une partie du saut de f230 (10,6 → 12,4 Md€). Toute série par entité est rompue en 2024.
-- Entités d'un même groupe dans des familles différentes (Malakoff Humanis Nationale, mutuelle, et Malakoff Humanis Prévoyance, IP ; AG2R Prévoyance et Viasanté Mutuelle) : le classement se fait par entité juridique, ce qui est cohérent avec les familles DREES.
-- Délégation de gestion du régime obligatoire (mutuelles de fonctionnaires) : les remises de gestion ne sont pas des prestations santé de l'organisme.
+**Recouvrements et ruptures**
+- Acceptations : importantes (primes acceptées de 0,15 à 0,63 Md€ pour Malakoff Humanis Prévoyance, 0,4 à 0,6 pour AG2R Prévoyance, 0,25 à 0,36 pour Quatrem, 0,34 à 0,64 pour Groupama Gan Vie, ≈ 0,1 pour Harmonie Mutuelle). D'où le choix de l'assurance directe (R0310) : additionner des montants bruts totaux créerait des doubles comptes.
+- Cessions et réassurance intragroupe : Klesia Prévoyance cède environ 80 % de ses frais médicaux ; Quatrem a des sinistres acceptés négatifs en 2025 (−52 M€), signe de flux intragroupe. La cession ne change pas R0310.
+- Substitutions et unions (AG.Mut, MGEN Union, VYV) : non traitées faute de documents ; seule l'entité porteuse du risque est comptée.
+- Délégation de gestion : le régime obligatoire géré par la MGEN n'est pas dans S.05.01.
+- Entités d'un même groupe dans des familles différentes (Malakoff Humanis : mutuelle, IP et EA) : le classement par entité juridique est cohérent avec les familles DREES.
+- La Mutuelle Générale : son portefeuille santé et prévoyance « non statutaire » est transféré à une société commune d'assurances avec CNP Assurances, « dénommée CNP Assurances Protection Sociale » (SFCR 2024, faits marquants), au 31 décembre 2024 ; la DREES décrit le même mouvement comme un transfert vers « l'entreprise d'assurance LMG Assurances » (rapport 2025, p. 30), vraisemblablement la même société sous son ancien nom (à confirmer). Il fait passer ce portefeuille de f210 à f230 et explique une partie du saut de f230 en 2024. Les sinistres solo de La Mutuelle Générale baissent dès 2024 (753 → 226 M€) sans explication lue.
 
-**Adresses des SFCR localisées, non lues (hôtes refusés)** : Harmonie Mutuelle (`usine-a-site.harmonie-mutuelle.fr`), MGEN (`www.mgen.fr`), La Mutuelle Générale (`www.lamutuellegenerale.fr`), SGAM Malakoff Humanis (`www.radiance.fr`, `www.malakoffhumanis.com`), Klesia Prévoyance (`www.klesia.fr`), SGAPS Apicil (`www.groupe-apicil.com`), Aéma (`mmj.fr`), Groupama Gan Vie (`groupama.com`), Allianz Vie (`www.allianz.fr`), ACPR (`acpr.banque-france.fr`). Les adresses exactes sont dans `sources/oc-organismes/LISEZMOI.md`.
 
 ## 2. Branche AT-MP
 
@@ -152,26 +182,35 @@ Parts dans le parent, par année (2021 / 2022 / 2023 / 2024 / 2025). « Clé ac
 | `oc_mutuelles` | Mutuelles | Organismes complémentaires (f200) | 13,290 / 13,388 / 13,784 / 13,767 / 14,186 Md€ | CSBM f210 | officiel | DREES, `cns_financement` |
 | `oc_ip` | Institutions de prévoyance | Organismes complémentaires (f200) | 5,303 / 5,596 / 6,006 / 6,148 / 6,491 Md€ | CSBM f220 | officiel | idem |
 | `oc_ea` | Entreprises d'assurance | Organismes complémentaires (f200) | 9,472 / 9,825 / 10,635 / 12,383 / 12,787 Md€ | CSBM f230 | officiel | idem |
-| `oc_ip_ag2r_prevoyance` | AG2R Prévoyance (exemple, non recommandé comme nœud) | Institutions de prévoyance | 18,3 % / 19,3 % / 18,3 % / 16,8 % / n. d. | sinistres santé directs (S.05.01, R0310) / prestations IP DREES (poste 2.1) | calculé | SFCR SGAM AG2R LA MONDIALE (§ 1) |
-| `oc_<famille>_autres` | Autres organismes de la famille | chaque famille | non calculable : un seul organisme chiffré | – | – | – |
+| `oc_ip_mhp` | Malakoff Humanis Prévoyance | Institutions de prévoyance | 24,8 % / 22,5 % / 20,9 % / 19,3 % / part 2024 reconduite (R0310 2025 : 1 464,9 M€) | sinistres santé directs (S.05.01, R0310) / prestations IP DREES (poste 2.1), appliqué à f220 | calculé (2025 : estimé) | SFCR SGAM Malakoff Humanis (§ 1 ; pas d'extrait, clause de non-reproduction) |
+| `oc_ip_ag2r` | AG2R Prévoyance | Institutions de prévoyance | 18,3 % / 19,3 % / 18,3 % / 16,8 % / part 2024 reconduite (1 099,6 M€) | idem | calculé (2025 : estimé) | SFCR SGAM AG2R LA MONDIALE |
+| `oc_ip_klesia` | Klesia Prévoyance | Institutions de prévoyance | n. d. / 4,2 % / 5,3 % / 5,0 % / part 2024 reconduite (368,5 M€) | idem | calculé (2025 : estimé) | SFCR Klesia Prévoyance |
+| `oc_ip_autres` | Autres institutions de prévoyance (dont BTP-Prévoyance et Apicil Prévoyance, non lues) | Institutions de prévoyance | 56,9 %⁶ / 54,1 % / 55,5 % / 58,9 % / reconduit | f220 moins les nœuds nommés | calculé (par différence) | § 1 |
+| `oc_mut_harmonie` | Harmonie Mutuelle | Mutuelles | 14,7 % / 14,6 % / 14,6 % / 14,5 % / part 2024 reconduite (2 292,4 M€) | idem, appliqué à f210 | calculé (2021 : R0310 calculé ; 2025 : estimé) | SFCR Harmonie Mutuelle |
+| `oc_mut_mgen` | MGEN | Mutuelles | n. d. / n. d. / n. d. / 12,3 % / part 2024 reconduite (1 966,5 M€) | idem | calculé, réserve sur l'en-tête 2024 | SFCR MGEN |
+| `oc_mut_autres` | Autres mutuelles | Mutuelles | 85,3 % / 85,4 % / 85,4 % / 73,2 % / reconduit⁷ | f210 moins les nœuds nommés | calculé (par différence) | § 1 |
+| `oc_ea_*` | Entreprises d'assurance : pas de nœud nommé recommandé (AXA France Vie, 1re probable, non lue) | Entreprises d'assurance | parts lues : Swiss Life Prévoyance et Santé 8,2 % / 7,2 % (2023-2024) ; Quatrem 5,2 % à 7,6 % ; Groupama Gan Vie 5,8 % / 6,0 % ; Pacifica 5,3 % / 5,1 % | idem, appliqué à f230 | calculé | § 1 |
+
+⁶ En 2021, la part de Klesia Prévoyance (non lue) est comprise dans « Autres ». ⁷ L'absence de MGEN de 2021 à 2023 gonfle « Autres mutuelles » ces années-là (rupture apparente en 2024) : nœud MGEN à n'afficher que si sa série est complétée.
 
 ## 6. Lacunes
 
-- Organismes complémentaires : aucun montant par entité pour les mutuelles et les entreprises d'assurance ; une seule IP chiffrée ; dénominateur 2025 non publié ; rupture de 2024 (La Mutuelle Générale → LMG Assurances).
+- Organismes complémentaires : pas de classement nominatif publié ; non lus : Aésio Mutuelle, MNH, Viasanté, BTP-Prévoyance, Apicil Prévoyance, AXA France Vie, Allianz Vie, CNP Assurances Protection Sociale ; séries incomplètes : MGEN 2021-2023, Klesia Prévoyance 2021 (tableau en image), Groupama Gan Vie 2021-2022, Swiss Life Prévoyance et Santé 2021, 2022 et 2025, Pacifica 2021, 2022 et 2025, La Mutuelle Générale 2021-2022, IPSEC 2023-2025 ; dénominateur DREES 2025 non publié ; pas d'agrégat « frais médicaux » en champ Solvabilité II ; rupture de 2024 (La Mutuelle Générale → CNP Assurances Protection Sociale).
 - AT-MP : soins et indemnités journalières non séparés pour la MSA ; soins des accidents de service des fonctionnaires introuvables ; ventilation par poste limitée à 2020.
 - État et collectivités : composantes non publiées par la DREES pour 2023-2025 ; programme 169 en exécution et pour 2024-2025 non trouvé ; coût AME 2021 de la Cnam manquant ; environ 0,2 Md€ du pic de 2021 non expliqué ; aucun texte DREES ne dit à quel niveau l'AME est comptée.
 - Régimes : pas de prestations en nature ni d'ONDAM par régime ; rien sur les sections locales mutualistes ; répartition de la C2S par gestionnaire seulement pour 2022 (2021 calculable par les taux d'évolution publiés, 2023-2025 dans des rapports sur des hôtes refusés).
 - Open DAMIR non exploité : les fichiers renvoient vers `assurance-maladie.ameli.fr` (403) et `www.data.gouv.fr` coupait les connexions ce jour-là.
 
 **Hôtes refusés ou inutilisables (non contournés)**
-- Refusés par le proxy (403) : `acpr.banque-france.fr`, `www.eiopa.europa.eu`, `www.info-financiere.fr`, `bdif.amf-france.org`, `www.urssaf.fr`, `www.complementaire-sante-solidaire.gouv.fr`, `www.performance-publique.budget.gouv.fr`, `www.budget.gouv.fr`, `www.legifrance.gouv.fr`, `www.drees.solidarites-sante.gouv.fr`, `solidarites.gouv.fr`, `evaluation.securite-sociale.fr`, `questions.assemblee-nationale.fr`, `www.risquesprofessionnels.ameli.fr`, `www.msa.fr`, `www.cnmss.fr`, `www.enim.eu`, `www.cprpsncf.fr`, `www.crpcen.fr`, `www.cavimac.fr`, `www.retraitesdesmines.fr`, `www.crpratp.fr`, `www.ratp.fr`, `www.mutualite.fr`, `www.ctip.asso.fr`, `www.franceassureurs.fr`, `www.argusdelassurance.com`, et les sites des organismes complémentaires (`www.harmonie-mutuelle.fr`, `usine-a-site.harmonie-mutuelle.fr`, `www.mgen.fr`, `www.groupe-vyv.fr`, `www.lamutuellegenerale.fr`, `www.aesio.fr`, `www.mnh.fr`, `www.malakoffhumanis.com`, `www.radiance.fr`, `www.klesia.fr`, `www.ag2rlamondiale.fr`, `www.apicil.com`, `www.axa.fr`, `www.axa.com`, `www.allianz.fr`, `www.generali.fr`, `www.swisslife.fr`, `www.groupama.com`, `www.cnp.fr`).
+- Refusés par le proxy (403) : `www.eiopa.europa.eu`, `bdif.amf-france.org`, `www.urssaf.fr`, `www.complementaire-sante-solidaire.gouv.fr`, `www.performance-publique.budget.gouv.fr`, `www.budget.gouv.fr`, `www.legifrance.gouv.fr`, `www.drees.solidarites-sante.gouv.fr`, `solidarites.gouv.fr`, `evaluation.securite-sociale.fr`, `questions.assemblee-nationale.fr`, `www.risquesprofessionnels.ameli.fr`, `www.msa.fr`, `www.cnmss.fr`, `www.enim.eu`, `www.cprpsncf.fr`, `www.crpcen.fr`, `www.cavimac.fr`, `www.retraitesdesmines.fr`, `www.crpratp.fr`, `www.ratp.fr`, `www.argusdelassurance.com`.
+- Organismes complémentaires, après l'ouverture des hôtes par l'auteur : `www.allianz.fr` et `www.aesio.fr` (403) ; `www.mnh.fr` (boucle de redirection puis vérification anti-robot) ; `www.aema-groupe.fr`, `www.info-financiere.fr`, `www.groupe-apicil.com`, `usine-a-site.harmonie-mutuelle.fr`, `www.radiance.fr` (pas de réponse). Hôtes hors de la liste ouverte, non utilisés, où se trouvent des SFCR utiles : `media.axa.fr` (AXA France Vie, annexes 2020-2025), `groupe.probtp.com` (BTP-Prévoyance), `cnp-protectionsociale.fr` (CNP Assurances Protection Sociale), `mmj.fr` (Aéma, dont Aésio), `statics.groupagrica.com` (CCPMA), `groupama.com` (sans « www »). Les sites des fédérations (`www.mutualite.fr`, `www.ctip.asso.fr`, `www.franceassureurs.fr`) sont ouverts mais n'ont pas été consultés.
 - Réponse 403 ou vérification anti-robot : `www.ameli.fr`, `assurance-maladie.ameli.fr` ; `drees.solidarites-sante.gouv.fr` sert une page de vérification anti-robot à la place des PDF (panoramas lus dans les exemplaires de `www.vie-publique.fr`).
 - Connexions coupées : `www.data.gouv.fr` (à retenter).
 
 ## 7. Points à faire valider par l'auteur
 
-1. **Top 4-5 par famille.** Recommandation : y renoncer pour l'instant et garder trois feuilles par famille, avec en encadré la concentration DREES (10 premiers ≈ 41 % des cotisations ; 5 premiers groupes 47 %). Un nœud « AG2R Prévoyance » seul, avec un « reste » de 81 %, serait trompeur. Pour aller plus loin : autoriser les hôtes des organismes (SFCR) ou celui de l'ACPR, avec la clé R0310 par entité juridique.
-2. **Source DILA** (`echanges.dila.gouv.fr`) : flux officiel de l'information réglementée déposée à l'AMF, jugé admissible ; à confirmer, sinon retirer `sources/oc-organismes/`.
+1. **Principaux organismes par famille.** Proposition : institutions de prévoyance, trois nœuds (Malakoff Humanis Prévoyance, AG2R Prévoyance, Klesia Prévoyance) et « Autres », avec la mention « BTP-Prévoyance et Apicil Prévoyance non vérifiés » ; mutuelles, Harmonie Mutuelle et « Autres », MGEN seulement si sa série 2021-2023 est complétée ; entreprises d'assurance, pas de nœud nommé tant qu'AXA France Vie n'est pas lue. Pour compléter : ouvrir `media.axa.fr`, `groupe.probtp.com`, `cnp-protectionsociale.fr`, `mmj.fr`, et lever le blocage de `www.aesio.fr`, `www.mnh.fr` et `www.allianz.fr`.
+2. **Malakoff Humanis** : ses SFCR interdisent « toute reproduction, même partielle » ; montants cités avec leur référence, pages non reproduites dans le dépôt. Confirmer que la citation des montants suffit, ou retirer ces organismes (Malakoff Humanis Prévoyance est la 1re IP lue). Source DILA (`echanges.dila.gouv.fr`) : admise.
 3. **AME comptée aux crédits exécutés** dans f120 (hypothèse déduite des montants, non écrite par la DREES) ; corollaire : la part avancée par la Cnam est dans f110.
 4. **Part AT-MP** : retenir la part globale (≈ 0,56 %, 0,48 % en 2025) et la composante MSA estimée, ou seulement le régime général (calculé) ; ventilation par poste en ordre de grandeur seulement.
 5. **Clé des régimes** : passer à la colonne « PUMa » de la fiche 4.16 au lieu du total des charges nettes.
