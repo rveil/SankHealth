@@ -29,6 +29,7 @@ export const SOUS_TYPES_ORGANISMES = [
   { id: 'regime', libelle: 'Régimes d’assurance maladie obligatoire' },
   { id: 'caisse', libelle: 'Caisses et opérateurs' },
   { id: 'famille_complementaires', libelle: 'Organismes complémentaires, par famille' },
+  { id: 'organisme_complementaire', libelle: 'Principaux organismes complémentaires' },
   { id: 'categorie_etablissements', libelle: 'Établissements de santé, par catégorie' },
   { id: 'etablissement', libelle: 'Établissements de santé' },
   { id: 'groupe_etablissements', libelle: 'Groupes de cliniques privées' },
@@ -74,7 +75,8 @@ export function indexDesEntites(modele, donnees, annee) {
     if (d) for (const m of d.tous) {
       const v = F.montantAnnee(m.id, annee);
       if (!(v > 1e-9)) continue;
-      ajouter('financeurs', m.id, m.libelle, v, 'csbm', { entite: parent, isoler: true, detailler: true, selection: m.id }, niveau, { parent });
+      const p = F.parentDe(m.id);
+      ajouter('financeurs', m.id, m.libelle, v, 'csbm', { entite: p, isoler: true, detailler: true, selection: m.id }, niveau, { parent: p });
       ajouterComposantes(m.id, niveau + 1);
     }
   };
@@ -83,6 +85,8 @@ export function indexDesEntites(modele, donnees, annee) {
     if (!n) continue;
     ajouter('financeurs', f.id, f.label, n.value, 'csbm', {});
     if (f.composantes.length > 1) for (const c of f.composantes) {
+      // un financeur détaillé masqué (Sécurité sociale) n'a pas d'entrée : ses composantes sont au niveau 1
+      if (F && F.transparent(c)) { ajouterComposantes(c, 1); continue; }
       const d = det.nodes[c];
       const fd = modele.FIN_DETAIL.find(x => x.id === c);
       if (d && fd) ajouter('financeurs', c, fd.label, d.value, 'csbm', {}, 1);

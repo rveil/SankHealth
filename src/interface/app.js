@@ -43,6 +43,7 @@ import { estPerimetre } from '../perspective.js';
 import { estOrganisme, idsOrganismes } from '../organismes.js';
 import { colonneDuPanneau } from '../arborescences.js';
 import { limitesComparaison } from '../comparaison.js';
+import { ligneSources } from '../sources-methodes.js';
 
 const DETAIL_VIDE = { fin: false, off: false, dest: false };
 const MODES_COULEUR = [
@@ -114,6 +115,9 @@ export class App extends Component {
   };
   componentDidUpdate(prevProps, prevState) {
     this.apresRendu();
+    // changement de niveau de zoom : survol suspendu sur le bloc où le pointeur a atterri
+    const niveau = s => (s.isoler && s.entite ? s.entite : null);
+    if (niveau(prevState) !== niveau(this.state)) this.suspendreSurvol();
     if (this.restauration || typeof history === 'undefined') return;
     const changes = CHAMPS_ADRESSE.filter(k => prevState[k] !== this.state[k]);
     if (!changes.length) return;
@@ -447,6 +451,7 @@ export class App extends Component {
     this.action = { t: 'node', id, y: e.clientY, oy: n ? n.y : 0, k };
   };
   onMove = e => {
+    this.noterPointeur(e);
     if (this.pointeurs.has(e.pointerId)) this.pointeurs.set(e.pointerId, { x: e.clientX, y: e.clientY });
     const a = this.action;
     if (!a) return;
@@ -471,12 +476,40 @@ export class App extends Component {
   };
   // Menu « Partager » : un appui en dehors le referme.
   onDehors = e => {
+    this.noterPointeur(e);
     if (this.state.menuPartager && !(e.target instanceof Element && e.target.closest('.hf-menu'))) this.setState({ menuPartager: false });
   };
   onBgClick = () => {
     if (this.dragged) { this.dragged = false; return; }
     this.setState({ hoverNode: null });
   };
+
+  // ---- Survol après un changement de niveau de zoom (version 0.29.0) ----
+  // Un clic de zoom laisse souvent le pointeur sur un bloc du nouveau dessin :
+  // son survol donnerait l'impression que le zoom n'a pas eu lieu. Le survol
+  // est donc suspendu tant que le pointeur reste sur ce bloc (celui sous le
+  // pointeur après le nouveau dessin ; position inconnue : celui où arrive le
+  // premier mouvement) ; il reprend dès que le pointeur en sort, y compris
+  // pour ce bloc. Pointeur sur le fond : survol normal. Clavier et toucher
+  // inchangés.
+  suspendreSurvol() {
+    const p = this.pointeur;
+    if (!p) { this.survolSuspendu = { id: null }; return; }
+    const id = this.blocSousPointeur(p);
+    this.survolSuspendu = id ? { id } : null;
+  }
+  // Bloc du diagramme sous le point (x, y), hors calque de transition, ou null.
+  blocSousPointeur({ x, y }) {
+    if (typeof document.elementsFromPoint !== 'function') return null;
+    for (const el of document.elementsFromPoint(x, y)) {
+      if (el.closest('.hf-transition')) continue;
+      const g = el.closest('[data-noeud]');
+      return g && this.conteneur && this.conteneur.contains(g) ? g.dataset.noeud : null;
+    }
+    return null;
+  }
+  // Position du dernier pointeur souris ou stylet (le toucher n'a pas de survol).
+  noterPointeur = e => { if (e.pointerType !== 'touch') this.pointeur = { x: e.clientX, y: e.clientY }; };
 
   // ---- Interactions : nœuds ----
   // Souris et stylet : survol. Clavier : le focus vaut survol. Un premier clic
@@ -487,8 +520,23 @@ export class App extends Component {
     if (this.state.hoverNode !== id) this.setState({ hoverNode: id });
   }
   quitter(id) { if (this.state.hoverNode === id) this.setState({ hoverNode: null }); }
-  onNodeEnter = id => e => { if (e.pointerType !== 'touch' && !this.action) this.survoler(id); };
-  onNodeLeave = id => e => { if (e.pointerType !== 'touch' && !(this.action && this.action.t === 'node')) this.quitter(id); };
+  onNodeEnter = id => e => {
+    if (e.pointerType === 'touch' || this.action) return;
+    const s = this.survolSuspendu;
+    if (s) {
+      // position inconnue au changement de niveau : le premier bloc atteint est suspendu
+      if (s.id === null) { this.survolSuspendu = { id }; return; }
+      if (s.id === id) return;
+      this.survolSuspendu = null;
+    }
+    this.survoler(id);
+  };
+  onNodeLeave = id => e => {
+    if (e.pointerType === 'touch') return;
+    // sortir du bloc suspendu rétablit le survol
+    if (this.survolSuspendu && this.survolSuspendu.id === id) { this.survolSuspendu = null; return; }
+    if (!(this.action && this.action.t === 'node')) this.quitter(id);
+  };
   onNodeFocus = id => () => { if (this.typeAppui !== 'touch') this.survoler(id); };
   onNodeBlur = id => () => this.quitter(id);
   // Clic, toucher ou Entrée sur un bloc : le sélectionner, ou zoomer s'il l'est déjà.
@@ -616,7 +664,7 @@ export class App extends Component {
       const vue = this.vue, f = vue && vue.filtre ? ' · vue filtrée (' + libelleFiltres(M, filtresActifs(M, S), vue.entite ? vue.entite.label : '') + (S.isoler && S.detailler ? ', détaillé' : '') + ', ' + fmt(this.graph.total) + ')' : '';
       const ent = vue && vue.entite && !vue.filtres.entite ? ' · centré sur « ' + vue.entite.label + ' »' : '';
       const adresseVue = location.href;
-      const legende = `Les flux financiers de la santé en France · ${M.PERIMETRES[S.perimetre].libelle} ${S.year}${M.YEARS[S.year] && M.YEARS[S.year].provisoire ? ' (données provisoires)' : ''}${f}${ent} · Agrégats : DREES, comptes de la santé, édition ${D.agregats.edition_drees} ; ONDAM réalisé : CCSS ; découpage de travail estimé (nœuds hachurés) · ${adresseVue} · version ${site.version}`;
+      const legende = `Les flux financiers de la santé en France · ${M.PERIMETRES[S.perimetre].libelle} ${S.year}${M.YEARS[S.year] && M.YEARS[S.year].provisoire ? ' (données provisoires)' : ''}${f}${ent} · ${ligneSources(D, 4).texte} (voir «\u00a0Sources et méthodes\u00a0»)\u00a0; découpage de travail estimé (nœuds hachurés) · ${adresseVue} · version ${site.version}`;
       const signature = `${D.textes.pied_de_page.signature} · version ${site.version} · mise à jour le ${dateLongue(site.mise_a_jour)}`;
       const image = await svgAutonome(svg, { legende, signature, fond: P.bg, encre: P.muted });
       if (format === 'svg') telecharger(image.texte, this.nomFichier('svg'), 'image/svg+xml');
@@ -951,7 +999,7 @@ export class App extends Component {
             <span class="titre">${mode ? mode.desc : 'Couleur des nœuds'}.</span>
             ${legende.estimation ? html`<span class="element"><span class="hachures"></span>estimation</span>` : null}
             ${legende.ecart ? html`<span class="element"><span class="hachures ecart"></span>${S.perimetre === 'ondam' ? 'écart d’arrondi' : 'écart de répartition'}</span>` : null}
-            <span class="hf-sources">Sources : DREES, comptes de la santé, édition ${D.agregats.edition_drees} ; ONDAM réalisé : Commission des comptes de la sécurité sociale.</span>
+            <span class="hf-sources">${this.ligneDesSources || (this.ligneDesSources = ligneSources(D).texte)}\u00a0; détail\u00a0: <a href="sources-et-methodes.html">Sources et méthodes</a>.</span>
           </div>
           <div class="hf-legende-detail" id="hf-legende-detail" hidden=${!legendeOuverte}>
             ${legende.sections.map(sec => html`<div class="section" key=${sec.id}>
@@ -966,7 +1014,7 @@ export class App extends Component {
       <footer class="hf-pied">
         <span class="signature">${pied.signature}</span>
         <nav class="hf-doc" aria-label="Documentation">
-          <a href="lisez-moi.html">Lisez-moi</a><a href="guide.html">Guide</a><a href="sources-et-methodes.html">Sources et méthodes</a><a href="limites.html">Limites</a><a href="versions.html">Versions</a><a href="a-propos.html">À propos</a>
+          <a href="lisez-moi.html">Lisez-moi</a><a href="guide.html">Guide</a><a href="sources-et-methodes.html">Sources et méthodes</a><a href="limites.html">Limites</a><a href="ecarts.html">Écarts et incohérences</a><a href="versions.html">Versions</a><a href="a-propos.html">À propos</a>
         </nav>
         <span class="infos">
           <span>Version ${site.version}</span>

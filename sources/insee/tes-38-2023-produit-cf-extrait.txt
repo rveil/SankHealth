@@ -1,0 +1,11 @@
+# Feuille TRP — Tableau des ressources en produits
+C1=TABLEAU DES RESSOURCES EN PRODUITS
+C2=Année 2023
+A4=PRODUITS | C4=Production des produits (1) | D4=Importations de biens     | E4=Importations de services | F4=Importations de biens et de services | G4=Correction CAF/FAB | H4=TOTAL DES RESSOURCES (2) | I4=Marges commerciales | J4=Marges de transport | K4=Impôts sur les produits - total - | L4=dont taxes du type TVA | M4=Subventions sur les produits | N4=TOTAL DES RESSOURCES (3)
+A12=INDUSTRIE PHARMACEUTIQUE | B12=CF | C12=33166.1 | D12=37661 | F12=37661 | H12=70827.1 | I12=39960.6 | J12=1231.4 | K12=3511.8 | L12=2581.8 | N12=115530.9
+# Feuille TEF — Tableau des emplois finals
+C1=TABLEAU DES EMPLOIS FINALS
+C2=Année 2023
+A3=PRODUITS | C3=Dépense de consommation finale | I3=Formation brute de capital fixe 
+C4=Ménages | D4=Collective APU | E4=Individuelle APU | F4=Total APU | G4=ISBLSM | H4=DEPENSE TOTALE | I4=SNFEI | J4=Ménages hors EI | K4=SFEI | L4=APU | M4=ISBLSM | N4=FBCF TOTALE | O4=Acq. moins ces. d'objets de valeur | P4=Variation des stocks | Q4=FBC totale  | R4=Exportations de biens et de services | S4=Total des emplois finals
+A12=INDUSTRIE PHARMACEUTIQUE | B12=CF | C12=14879.1 | E12=32347 | F12=32347 | H12=47226.1 | P12=3724.3 | Q12=3724.3 | R12=38686 | S12=89636.4

@@ -244,6 +244,30 @@ export const FAMILLES_AMC = [
   { id: 'institutions_prevoyance', code: 'f220', libelle: 'Institutions de prévoyance', court: 'Institutions de prévoyance' },
   { id: 'entreprises_assurance', code: 'f230', libelle: 'Entreprises d’assurance', court: 'Entreprises d’assurance' },
 ];
+// Principaux organismes complémentaires (version 0.29.0) : rapports SFCR, état
+// S.05.01, colonne C0010 « assurance des frais médicaux », ligne R0310
+// « charge des sinistres, brut, assurance directe » (entité juridique), en k€ ;
+// [valeur, page du PDF, statut]. Extraits : sources/oc-organismes/ (note de
+// recherche docs/recherche/financeurs.md, § 1).
+export const DATE_SFCR = '2026-12-08';
+export const SFCR = [
+  { id: 'oc_harmonie_mutuelle', libelle: 'Harmonie Mutuelle', court: 'Harmonie Mutuelle', famille: 'mutuelles', source: 'sfcr_harmonie_mutuelle', fichier: 'sfcr_harmonie_mutuelle_2021-2025.txt',
+    valeurs: { 2021: [2206957.41, 41, 'calcule'], 2022: [2219330.117, 5], 2023: [2313882.66, 5], 2024: [2289929.48, 5], 2025: [2292433.73, 5] },
+    methode2021: 'Cellule R0310 de la colonne C0010 vide dans le document publié pour 2021 : total C0200 de la ligne (2 221 260 524 €) moins la colonne C0020 (14 303 114 €), seule autre colonne renseignée.' },
+  { id: 'oc_btp_prevoyance', libelle: 'BTP-Prévoyance', court: 'BTP-Prévoyance', famille: 'institutions_prevoyance', source: 'sfcr_btp_prevoyance', fichier: 'sfcr_btp_prevoyance_2021-2025.txt',
+    valeurs: { 2021: [1218783, 2], 2022: [1287785, 2], 2023: [1372105, 2], 2024: [1470065, 3], 2025: [1498953, 3] } },
+  { id: 'oc_malakoff_humanis_prevoyance', libelle: 'Malakoff Humanis Prévoyance', court: 'Malakoff Humanis Prév.', famille: 'institutions_prevoyance', source: 'sfcr_malakoff_humanis', fichier: 'sfcr_sgam_malakoff_humanis_2021-2025.txt',
+    valeurs: { 2021: [1448703, 115], 2022: [1415288, 114], 2023: [1410166, 117], 2024: [1317324, 114], 2025: [1464897, 118] },
+    note: 'Clause du document source, recopiée : « Toute reproduction, même partielle, est strictement interdite sans autorisation écrite de Malakoff Humanis ». Les montants sont repris avec un extrait des seules pages utiles et la citation de leur source, sans usage commercial ; l’articulation de cette clause avec le régime de réutilisation des informations publiques (code des relations entre le public et l’administration, art. L321-1 et suivants) et avec le caractère réglementaire de la publication est à faire valider par un juriste.' },
+  { id: 'oc_ag2r_prevoyance', libelle: 'AG2R Prévoyance', court: 'AG2R Prévoyance', famille: 'institutions_prevoyance', source: 'sfcr_ag2r_la_mondiale', fichier: 'sfcr_sgam_ag2r_la_mondiale_ag2r_prevoyance_2021-2025.txt',
+    valeurs: { 2021: [1065523, 150], 2022: [1215266, 144], 2023: [1229404, 140], 2024: [1148555, 145], 2025: [1099624, 141] } },
+  { id: 'oc_klesia_prevoyance', libelle: 'Klesia Prévoyance', court: 'Klesia Prévoyance', famille: 'institutions_prevoyance', source: 'sfcr_klesia_prevoyance', fichier: 'sfcr_klesia_prevoyance_2022-2025.txt',
+    valeurs: { 2022: [262660, 65], 2023: [355592, 67], 2024: [338639, 69], 2025: [368531, 69] },
+    note: 'Rang (quatrième institution de prévoyance) non vérifié : le rapport d’Apicil Prévoyance n’a pas pu être lu. Pas de montant en 2021 : le tableau S.05.01 du rapport 2021 est une image sans texte ; cette année-là, l’organisme est compté dans « Autres institutions de prévoyance ».' },
+  { id: 'oc_axa_france_vie', libelle: 'AXA France Vie', court: 'AXA France Vie', famille: 'entreprises_assurance', source: 'sfcr_axa_france_vie', fichier: 'sfcr_axa_france_vie_2021-2025.txt',
+    valeurs: { 2021: [1940017.51, 3], 2022: [2187708.48, 3], 2023: [2362116, 3], 2024: [2749981.48, 4], 2025: [2645048, 4] } },
+];
+
 // Grands postes de la CSBM (comptes de la santé) pour détailler chaque famille.
 export const POSTES_AMC = [
   ['p10000', 'soins_hospitaliers'], ['p21000', 'soins_courants_ville'], ['p22000', 'activites_techniques_auxiliaires'],
@@ -274,6 +298,9 @@ const refInval = (annee, ligne) => {
 };
 
 function enr(champs) { return { ...champs }; }
+// Source de vérification d'un enregistrement (version 0.28.0) : source autre que
+// la sienne, qui sert à contrôler ou à rapprocher la valeur sans y entrer.
+const verif = (source, controle) => ({ source, controle });
 
 // ---------------------------------------------------------------------------
 // 4. Poids des trois types d'établissements du secteur hospitalier public
@@ -829,6 +856,7 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
       reference: 'Cour des comptes, mission « Santé », note d’analyse de l’exécution budgétaire 2025, tableau n° 11 « Évolution des dépenses d’intervention du programme 183 », colonne « Exécuté » de chaque année, lignes « Dont AME de droit commun », « Dont soins urgents » et « Total AME », p. 37 du PDF.',
       date_controle: DATE,
       note: 'Millésimes 2021 à 2025 issus d’un même tableau. Le « Total AME » est la somme des dépenses de guichet (droit commun et soins urgents) et des « autres AME » (1,4 M€ en 2021) ; le FIVA n’y entre pas : il ne figure que dans la ligne « Total » du programme. Repris tel que publié.',
+      verifications: [verif('drees_cns', 'Crédits exécutés rapprochés du financement de la CSBM par les administrations publiques centrales et locales (f120) : écart de champ affiché, non rapproché.')],
     })],
     ecart_champ: enr({
       par_annee: Object.fromEntries(ANNEES.map(a => [a, { total_source: r6(AME[a].total / 1000), montant_noeud: r6(csbm(a, 'p00000', 'f120')), ecart: r6(AME[a].total / 1000 - csbm(a, 'p00000', 'f120')) }])),
@@ -878,6 +906,7 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
         par_annee: Object.fromEntries(ANNEES_OC.map(a => [a, Object.fromEntries(Object.entries(POSTES_OC).map(([cle, code]) => [cle, md(oc[a][NOMS_OC[f.id]].Ensemble[code])]))])),
         unite: 'Md€', annee: null, statut: 'officiel', source: 'drees_oc_comptes', reference: refOc(NOMS_OC[f.id], 'Ensemble', Object.values(POSTES_OC)), date_controle: DATE,
         note: 'Comptes des organismes qui couvrent le risque santé (cotisations collectées, prestations, frais, résultat technique). Non publié pour 2025.',
+        verifications: [verif('drees_cns', `Prestations rapprochées du financement de la CSBM par la famille (${f.code}) : écart de champ affiché, non réparti.`)],
       }),
       enr({
         par_annee: Object.fromEntries(ANNEES_OC.map(a => [a, {
@@ -898,6 +927,29 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
     }),
   }));
   organismes.push(...famillesAmc);
+
+  // --- principaux organismes complémentaires (SFCR) -----------------------
+  for (const s of SFCR) {
+    const fam = FAMILLES_AMC.find(f => f.id === s.famille);
+    const annees = ANNEES.filter(a => s.valeurs[a]);
+    organismes.push({
+      id: s.id, libelle: s.libelle, court: s.court, type: 'organisme_complementaire', noeuds: ['amc'], detail_de: s.famille,
+      champ: `Charge des sinistres de l’assurance des frais médicaux, brute, en assurance directe (rapport sur la solvabilité et la situation financière, état S.05.01, colonne C0010, ligne R0310) : entité juridique, hors acceptations et hors frais de gestion des sinistres, toutes zones. Champ différent de la CSBM (garanties santé hors CSBM, normes Solvabilité II) ; rapporté aux prestations de la famille « ${fam.libelle} » des comptes détaillés de la DREES pour obtenir une part de la famille.`,
+      ...(s.note ? { note: s.note } : {}),
+      mesures: annees.map(a => enr({
+        valeurs: { sinistres_frais_medicaux: r6(s.valeurs[a][0] / 1e6) }, unite: 'Md€', annee: a, statut: s.valeurs[a][2] || 'officiel', source: s.source,
+        reference: `Rapport SFCR de l’exercice ${a}, état S.05.01, colonne C0010, ligne R0310, p. ${s.valeurs[a][1]} du PDF. Extrait conservé dans sources/oc-organismes/${s.fichier}.`,
+        date_controle: DATE_SFCR,
+        ...(s.valeurs[a][2] === 'calcule' ? { methode: s.methode2021 } : {}),
+      })),
+      parts: annees.filter(a => ANNEES_OC.includes(a)).map(a => enr({
+        valeur: r6(s.valeurs[a][0] / 1000 / oc[a][NOMS_OC[s.famille]].Ensemble['2.1']), unite: 'part', annee: a, statut: 'calcule', source: s.source,
+        reference: `Rapport SFCR de l’exercice ${a} (R0310, p. ${s.valeurs[a][1]} du PDF) ; ${refOc(NOMS_OC[s.famille], 'Ensemble', ['2.1'])}`,
+        date_controle: DATE_SFCR,
+        methode: `Charge des sinistres frais médicaux en assurance directe (R0310) ÷ prestations de la famille « ${fam.libelle} » (poste 2.1 des comptes détaillés de la DREES, affaires directes). Les prestations de ${ANNEES_OC[ANNEES_OC.length - 1] + 1} ne sont pas publiées : la part de ${ANNEES_OC[ANNEES_OC.length - 1]} est reconduite.`,
+      })),
+    });
+  }
 
   // --- catégories d'établissements ---------------------------------------
   const sommeAtih = a => CATEGORIES_ATIH.reduce((s, c) => s + ATIH[a].am[c.id], 0);
@@ -1110,6 +1162,7 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
     total_source: ANNEES.map(a => enr({
       valeurs: { total: md(BRANCHE[a].total) }, unite: 'Md€', annee: a, statut: 'officiel', source: EDITIONS[a].source,
       reference: ref(a, 'branche', 'ligne « Charges nettes »'), date_controle: DATE,
+      verifications: [verif('drees_cns', 'Rapproché du financement de la CSBM par la Sécurité sociale (f110) : écart de champ affiché, non rapproché ligne à ligne.')],
     })),
     decomposition_total_source: ANNEES.map(a => enr({
       valeurs: { prestations_sociales: md(BRANCHE[a].prestations), dont_ondam: md(BRANCHE[a].ondam), dont_hors_ondam: md(BRANCHE[a].hors_ondam), transferts: md(BRANCHE[a].transferts), gestion_courante: md(BRANCHE[a].gestion), autres_charges: md(BRANCHE[a].autres) },
@@ -1156,6 +1209,7 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
     comptes_oc: enr({
       par_annee: Object.fromEntries(ANNEES_OC.map(a => [a, Object.fromEntries(Object.entries(POSTES_OC).map(([cle, code]) => [cle, md(oc[a].Ensemble.Ensemble[code])]))])),
       unite: 'Md€', annee: null, statut: 'officiel', source: 'drees_oc_comptes', reference: refOc('Ensemble', 'Ensemble', Object.values(POSTES_OC)), date_controle: DATE,
+      verifications: [verif('drees_cns', 'Prestations rapprochées du financement de la CSBM par les organismes complémentaires (f200) : écart de champ affiché, non réparti.')],
     }),
     ecart_champ_prestations_oc: enr({
       par_annee: Object.fromEntries(ANNEES_OC.map(a => [a, {
@@ -1178,6 +1232,7 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
   const partsProto = Object.fromEntries(Object.entries(POIDS_PROTOTYPE).map(([id, v]) => [id, r6(v / proto)]));
   const poids = poidsHopitaux();
 
+  const VERIF_P11000 = verif('drees_cns', 'Rapproché du financement par la Sécurité sociale du poste « Soins hospitaliers publics » (p11000) : écart de champ affiché, non rapproché ligne à ligne.');
   const hopitaux = {
     id: 'hopitaux_publics', libelle: 'Secteur hospitalier public et ESPIC', noeuds: ['chu_chr', 'ch', 'espic'],
     membres: CATEGORIES_ATIH.map(c => c.id),
@@ -1189,10 +1244,12 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
       unite: 'Md€', annee: a, statut: 'officiel', source: ATIH[a].source,
       reference: `ATIH, note d’analyse des comptes financiers ${a}, ${ATIH[a].note}, lignes « Publics », « EBNL » et « TOTAL », colonne « Produits Assurance Maladie », p. ${ATIH[a].page} du PDF.`,
       date_controle: DATE,
+      ...(a >= 2021 ? { verifications: [VERIF_P11000] } : {}),
     })), enr({
       valeurs: { produits_assurance_maladie: ATIH_2023.total }, unite: 'Md€', annee: 2023, statut: 'officiel', source: ATIH_2023.source,
       reference: `ATIH, « Situation financière des établissements de santé en 2023 » (15 janvier 2026), partie 7, p. ${ATIH_2023.page} du PDF : produits versés par l’assurance maladie (titre 1) « ${ATIH_2023.texte} » ; périmètre : ${ATIH_2023.perimetre} (encadré « Sources et méthodologie », p. ${ATIH_2023.pagePerimetre} du PDF).`,
       date_controle: DATE_FICHES,
+      verifications: [VERIF_P11000],
       note: 'La note sur l’exercice 2023 ne publie plus le tableau « Champ complet » par catégorie : ni la répartition entre établissements publics et privés à but non lucratif, ni celle entre CHU, centres hospitaliers, CLCC et autres ESPIC. Son périmètre (1 209 établissements) diffère de celui de 2022 (1 221) ; la hausse de 6,1 % qu’elle publie porte sur un champ constant de 1 029 établissements.',
     })],
     ecart_champ: [...[2021, 2022].map(a => ({ a, total: mAtih(a)(ATIH[a].total), source: ATIH[a].source, page: ATIH[a].page, note: `note d’analyse des comptes financiers ${a}` })),
@@ -1223,6 +1280,10 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
     champ: 'Soins courants de médecins spécialistes en ville hors imagerie (fiche 12 de la DREES, tableau 1) et imagerie du poste p22200 de la CSBM : même source que le nœud (comptes de la santé, édition 2026), tous financeurs.',
     total_source: Object.keys(SPECIALISTES_TOTAL).map(a => enr({
       valeurs: { soins_specialistes_hors_imagerie: md(SPECIALISTES_TOTAL[a]) }, unite: 'Md€', annee: +a, statut: 'officiel', source: 'drees_cns2026_f12', reference: refT1, date_controle: DATE_FICHES,
+      verifications: [
+        verif('drees_cns', 'Avec l’imagerie (p22200), égal au montant du nœud à l’arrondi près.'),
+        verif('ameli_honoraires', 'Honoraires des spécialistes libéraux : écart de champ affiché ; rapprochement d’ordre de grandeur en 2025.'),
+      ],
     })),
     ecart_champ: ANNEES.map(a => {
       const totalSource = r6(md(SPECIALISTES_TOTAL[a]) + totalPostes(a, ['p22200'])), noeud = msTotal(a);
@@ -1238,6 +1299,7 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
       return enr({
         valeurs: { total_edition: md(total), lignes_exclues: md(exclues), total_comparable: md(tc), total_edition_2026: md(SPECIALISTES_TOTAL[a]), ecart: r6(md(tc) - md(SPECIALISTES_TOTAL[a])) },
         unite: 'Md€', annee: a, statut: 'calcule', source,
+        verifications: [verif('drees_cns2026_f12', 'Total comparable rapproché du total de l’édition 2026 pour la même année ; écart non réparti.')],
         reference: `${refFiche(source, `${ed.detail}, ${ed.colonnes(a)}, lignes « ${ed.total.libelle} », ${ed.hors_champ.map(h => `« ${h.libelle} »`).join(', ')}`, ed.page)} Édition 2026 : ${refT1Court(a)}`,
         date_controle: DATE_FICHES,
         methode: `Total du tableau par spécialité de l’${ed.edition} moins les lignes que l’édition 2026 ne compte pas parmi les soins des médecins spécialistes (${ed.hors_champ.map(h => h.libelle.toLowerCase()).join(', ')}), comparé au total de l’édition 2026 pour la même année. L’écart restant mêle révisions des comptes et différences de champ que les fiches ne détaillent pas (l’édition 2026 exclut aussi les dépenses à but préventif : ${PREVENTION_2026[a]} M€ cette année-là, ligne « Dépenses de prévention » de son tableau 1) ; il n’est pas réparti. Les parts des spécialités de cette édition sont calculées sur le total comparable, puis appliquées au total de l’édition 2026.`,
@@ -1259,6 +1321,10 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
       return enr({
         valeurs: { honoraires_specialistes: r6(am / 1e9), specialites_hors_champ: r6(exclues / 1e9), honoraires_comparables: amC, soins_cabinets_liberaux: md(cab), remunerations_en_clinique: md(cli), drees_comparable: dr, ecart: r6(amC - dr) },
         unite: 'Md€', annee: 2025, statut: 'calcule', source: AMELI.source,
+        verifications: [
+          verif('drees_cns2026_f12', 'Soins des spécialistes en cabinet libéral (tableau 2).'),
+          verif('drees_cns2026_f09', 'Rémunérations des praticiens spécialistes en clinique (tableau 2).'),
+        ],
         reference: `${refAmeli(2025, `lignes « ${AMELI.specialistes.libelle} », ${AMELI.exclues_2025.map(x => `« ${x.libelle} »`).join(', ')}`)} ${refFiche('drees_cns2026_f12', 'tableau 2, ligne « Total médecins spécialistes », colonnes des cabinets libéraux (secteur 1, secteur 2 signataires de l’Optam, secteur 2 hors Optam)', PAGES_F12.tableau2)} ${refFiche(CLINIQUES_SPECIALISTES_2025.source, `${CLINIQUES_SPECIALISTES_2025.detail}, lignes ${CLINIQUES_SPECIALISTES_2025.lignes.map(l => `« ${l.libelle} »`).join(', ')}`, CLINIQUES_SPECIALISTES_2025.page)}`,
         date_controle: DATE_FICHES,
         methode: 'Rapprochement d’ordre de grandeur, non ligne à ligne. Assurance Maladie : honoraires de l’ensemble des spécialistes libéraux moins ceux des radiologues, médecins nucléaires, pathologistes et stomatologues (que les comptes de la santé traitent hors de la fiche des spécialistes). DREES : soins des spécialistes en cabinet libéral (fiche 12, centres de santé exclus) + rémunérations des praticiens spécialistes en clinique (fiche 9). Les deux se rejoignent à quelques pour cent près ; l’écart tient notamment aux contrats et à la prise en charge des cotisations (comptés par la DREES, absents ou partiels dans les honoraires) et aux conventions de classement des spécialités. La répartition par spécialité diffère davantage (par exemple les anesthésistes, surtout en clinique) : c’est pourquoi les parts des spécialités viennent des comptes de la santé.',
@@ -1270,6 +1336,7 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
     id: 'medecins_generalistes', libelle: 'Médecins généralistes', noeuds: ['mg'], membres: ['mg_hors_mep', 'mg_mep'], champ: CHAMP_MG_FICHE,
     total_source: Object.keys(GENERALISTES).map(Number).map(a => enr({
       valeurs: { total_en_ville: md(GENERALISTES[a].total) }, unite: 'Md€', annee: a, statut: 'officiel', source: GENERALISTES[a].source, reference: refT4(a), date_controle: DATE_FICHES,
+      verifications: [verif('drees_cns', a === 2024 ? 'Rapproché du montant du nœud (édition 2026)\u00a0: révision entre éditions, non analysée (voir «\u00a0Écarts et incohérences\u00a0»).' : 'Égal au montant du nœud à l’arrondi près.')],
     })),
     ecart_champ: Object.keys(GENERALISTES).map(Number).map(a => {
       const totalSource = md(GENERALISTES[a].total), noeud = totalPostes(a, ['p21110_p21411']);
@@ -1284,6 +1351,10 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
     // honoraires de l'Assurance Maladie (parts hors MEP / MEP de 2021 à 2023) : total de la source et écart de champ
     total_source_assurance_maladie: ANNEES.map(a => enr({
       valeurs: { hors_mep: r6(honorairesAmeli('hors_mep', a) / 1e9), mep: r6(honorairesAmeli('mep', a) / 1e9), total: r6(totalAmeliMg(a) / 1e9) }, unite: 'Md€', annee: a, statut: 'calcule', source: AMELI.source,
+      verifications: [
+        verif('drees_cns', 'Rapproché du montant du nœud : écart de champ affiché.'),
+        ...(a === 2025 ? [verif('drees_cns2026_f11', 'Soins des généralistes en cabinet libéral moins la prise en charge des cotisations (tableaux 1 et 4), comparés aux honoraires : voir la méthode de l’écart de champ.')] : []),
+      ],
       reference: refAmeli(a, `lignes « ${AMELI.hors_mep.libelle} » et « ${AMELI.mep.libelle} »`), date_controle: DATE_FICHES,
       methode: 'Honoraires sans dépassement + dépassements, par type de médecin généraliste, et leur somme (euros convertis en Md€).',
     })),
@@ -1304,6 +1375,7 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
     champ: 'Chiffre d’affaires de l’ensemble des cliniques privées à but lucratif présentes dans la SAE (comptes déposés aux greffes des tribunaux de commerce, traitements de la DREES ; recettes × part du chiffre d’affaires dans les recettes). Les parts des groupes y sont calculées ; elles sont appliquées au poste « Soins hospitaliers privés » (p12000) de la CSBM, d’un autre champ.',
     total_source: anneesCli.map(a => enr({
       valeurs: { recettes: md(CLINIQUES_DREES.recettes[iCli(a)]), chiffre_affaires: r6(caCliniques(a) / 1000) }, unite: 'Md€', annee: a, statut: 'calcule', source: CLINIQUES_DREES.source,
+      verifications: [verif('drees_cns', 'Rapproché des soins hospitaliers privés de la CSBM (p12000) : écart de champ affiché, non réparti entre les groupes.')],
       reference: refCliniquesDrees(a), date_controle: DATE_FICHES,
       methode: `Recettes publiées (M€) et chiffre d’affaires calculé : recettes × part du chiffre d’affaires dans les recettes (${String(CLINIQUES_DREES.part_ca[iCli(a)]).replace('.', ',')} %). Données ${a === 2024 ? 'provisoires ' : ''}de l’édition 2026 des établissements de santé.`,
     })),
@@ -1320,6 +1392,7 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
   // Nom court de l'objet de chaque mesure (clé de lecture pour l'interface).
   const OBJETS = {
     regime: ['charges_nettes_branche_maladie'], categorie_etablissements: ['produits_assurance_maladie'],
+    organisme_complementaire: ['sinistres_frais_medicaux_sfcr'],
     cnam: ['compte_cnam_maladie'], ccmsa: ['charges_regimes_agricoles'], cnsa: ['depenses_branche_autonomie'], cnam_atmp: ['soins_atmp_regime_general'], etat_ame: ['depenses_ame_executees'],
     cliniques: ['csbm_soins_hospitaliers_prives'], famille_complementaires: ['csbm_prestations', 'csbm_prestations_par_poste'],
     specialite: ['soins_courants_ville'], aphp: ['produits_totaux_compte_financier'], groupe_etablissements: ['chiffre_affaires_france'],
@@ -1332,6 +1405,7 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
     cnracl: ['invalidité spécifique (branche maladie)', ['total']], fonctionnaires_etat: ['invalidité spécifique (branche maladie)', ['total']],
     cnieg: ['invalidité spécifique (branche maladie)', ['total']], fspoeie: ['invalidité spécifique (branche maladie)', ['total']],
     cnam: ['compte de la Cnam-Maladie (champ PUMa)', ['charges_nettes']], ccmsa: ['régimes agricoles (PUMa + spécifique)', ['total']],
+    ...Object.fromEntries(SFCR.map(s => [s.id, ['sinistres santé en assurance directe (SFCR, R0310)', ['sinistres_frais_medicaux']]])),
     cnsa: ['dépenses de la branche autonomie', ['depenses_branche_autonomie']], cnam_atmp: ['soins de la branche AT-MP du régime général', ['soins']], etat_ame: ['crédits exécutés du programme 183', ['total_ame']],
     cliniques: ['soins hospitaliers privés de la CSBM', ['amo', 'etat', 'amc', 'menages']],
     aphp: ['produits totaux du compte financier, toutes activités (AP-HP)', ['produits_totaux']], autres_chr: ['poids dans les recettes des hôpitaux publics (DREES)', ['poids_recettes']],

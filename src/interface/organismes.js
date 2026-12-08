@@ -15,6 +15,8 @@ import { fmt, fmtPrecis, fmtEcart, pct, pctEcart } from '../format.js';
 import { LIBELLES_STATUT } from '../statut.js';
 import { LIBELLES_TYPE, PREFIXE_ORGANISME, ficheOrganisme } from '../organismes.js';
 import { Courbe } from './fiche.js';
+import { regrouperVerifications } from '../sources-methodes.js';
+import { listerEnregistrements } from '../donnees.js';
 
 export const md = v => (v == null ? '—' : Math.abs(v) >= 1 ? fmt(v) : fmtPrecis(v));
 const pastille = statut => statut ? html`<span class=${'hf-statut ' + statut}>${LIBELLES_STATUT[statut]}</span>` : null;
@@ -197,10 +199,12 @@ export function contenuFicheOrganisme(app, idEntite) {
     statut: l0.statut, controle: l0.controle,
     montant: l0.montantChamp ? md(l0.montantChamp.valeur) : '—',
     montantLibelle: `Montant · ${org.champ_court} · ${anneeCourante}`,
-    fourchette: null, part, partLibelle: `Part du nœud « ${noeuds[0].libelle} »`,
+    fourchette: null, part, partLibelle: org.type === 'organisme_complementaire' && org.detail_de ? `Part de la famille « ${(donnees.organismes.organismes.find(x => x.id === org.detail_de) || {}).libelle || org.detail_de} »` : `Part du nœud « ${noeuds[0].libelle} »`,
     ecarts: null, flux: [], fluxTitre: '', perspective: null,
     couleur: couleurNoeud(modele, org.noeud_detail || org.noeuds[0]) || 'var(--accent)',
     sources: sources.map(s => ({ id: s, ...donnees.sources.sources[s] })).filter(s => s.libelle),
+    // sources de vérification des chiffres de l'organisme, toutes années (version 0.28.0)
+    verifications: regrouperVerifications(donnees, listerEnregistrements(org).map(x => x.enr)),
     organisme: {
       noeuds, detail: org.noeud_detail || null, annees: lignesAnnees,
       // bloc de la colonne des financeurs qui reprend l'organisme (version 0.26.0)

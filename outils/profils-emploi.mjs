@@ -15,8 +15,25 @@ import { fileURLToPath } from 'node:url';
 
 const RACINE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FICHIER = path.join(RACINE, 'data/emploi.json');
-const AUJOURDHUI = '2026-12-06';
 const ANNEE = 2023;
+
+// Date du dernier contrôle de chaque source (AAAA-MM-JJ) : valeurs d'entrée
+// confrontées à la source ce jour-là et calcul reproduit. Égale à la
+// date_consultation de la source dans data/sources.json (test « donnees »).
+// Une estimation reçoit cette date seulement si sa source figure dans
+// ESTIMATIONS_CONTROLEES : toutes ses valeurs d'entrée ont alors été relues,
+// et seules ses hypothèses (fourchette) restent à l'appréciation du lecteur.
+const CONTROLES = {
+  insee_esane_2023: '2026-12-08',
+  drees_es2026_conso: '2026-12-06',
+  drees_es2026_effectifs: '2026-12-06',
+  drees_es2025_cliniques: '2026-12-06',
+};
+const ESTIMATIONS_CONTROLEES = new Set(['insee_esane_2023']);
+function dateControle(source) {
+  if (!CONTROLES[source]) throw new Error(`date de contrôle inconnue pour la source ${source}`);
+  return CONTROLES[source];
+}
 
 // ---------------------------------------------------------------------------
 // 1. Données d'entrée
@@ -129,10 +146,10 @@ function enr(valeurs, meta) {
   return { valeurs, unite: 'part', annee: ANNEE, ...meta };
 }
 function officielOuCalcule(statut, source, reference, methode, extra = {}) {
-  return { statut, source, reference, date_controle: AUJOURDHUI, ...(methode ? { methode } : {}), ...extra };
+  return { statut, source, reference, date_controle: dateControle(source), ...(methode ? { methode } : {}), ...extra };
 }
 function estime(source, reference, methode, extra = {}) {
-  return { statut: 'estime', source, reference, date_controle: null, methode, ...extra };
+  return { statut: 'estime', source, reference, date_controle: ESTIMATIONS_CONTROLEES.has(source) ? dateControle(source) : null, methode, ...extra };
 }
 
 // Répartition des consommations intermédiaires d'un groupe Ésane :

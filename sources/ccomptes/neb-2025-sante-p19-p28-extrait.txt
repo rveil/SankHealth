@@ -1,0 +1,92 @@
+===== Page 19 du PDF =====
+ANALYSE DE L’EXÉCUTION BUDGÉTAIRE                                                                       19
+
+
+
+
+ C - Une sous-budgétisation des crédits de l’aide médicale d’État (AME)
+     Les crédits ouverts en LFI 2025 prévoyaient 1 216 M€ sur le programme 183, dont
+1 137 M€ pour l’AME de droit commun. Ces montants sont stables par rapport à la LFI pour
+2024 mais inférieurs à ceux prévus en PLF 2025 pour l’ensemble du programme, à hauteur de
+1 248 M€.
+       La méthodologie retenue par le ministère a consisté, comme lors de l’exercice précédent,
+à calculer la prévision de dépense d’AME de droit commun en additionnant la projection des
+trois postes qui la composent : prestations hospitalières, produits de santé et autres soins. La
+prévision de chacun de ces trois postes de dépenses repose sur la construction d’hypothèses
+concernant l’évolution du nombre de bénéficiaires et de ceux qui consomment effectivement
+des soins (effet « volume »), ainsi que l’évolution de la dépense moyenne (effet « prix »). Ces
+éléments permettent ensuite de projeter le niveau des dépenses pour chaque poste. La somme
+de ces montants constitue la dépense totale de l’AME de droit commun.
+      L’hypothèse centrale de la prévision repose sur un retour à la tendance de long terme en
+termes de croissance du nombre de bénéficiaires, amorcée en fin d’année 2024 par un début de
+ralentissement, après plusieurs années de fort dynamisme. La croissance de la dépense d’AME
+de droit commun serait moins importante en 2025 que la tendance observée pendant la période
+post-pandémie (+13 % en 2022, +15 % en 2023 et 2024), à hauteur de +7,6 %.
+      La prévision de la dépense pour 2025 a été marquée par une indisponibilité des données
+de facturation de l’assurance maladie à partir de l’été 2024, du fait d’un incident technique au
+sein du système d’informations. Les données disponibles permettaient tout de même à la DSS
+en compte-rendu de gestion 1 et en compte rendu de gestion 2 de l’exercice 2024 d’avoir
+connaissance d’une hausse de la dépense en 2024, appelée à se poursuivre en 2025. Pour autant,
+le montant voté est resté stable par rapport à 2024, témoignant d’une absence de prise en compte
+des données de prévision alors disponibles..
+
+  Tableau n° 2 : crédits prévus en PLF, votés en LFI, exécutés et réellement payés par
+         l’assurance maladie entre 2023 et 2025 pour l’AME de droit commun
+                                                                                 Dépense réelle de la
+    En M€                          PLF            LFI       Exécutés
+                                                                                 CNAM
+
+            2023                        1 141,0   1 141,0              1 076,0                1 096,0
+            2024                        1 137,3   1 137,3              1 087,8                1 255,5
+
+            2025                        1 248,6   1 137,3              1 137,7                1 351,0
+
+Source : Cour des comptes d’après DSS
+
+      Cette insuffisante de crédits programmés par rapport à la dépense réelle est toutefois sans
+conséquence pour les bénéficiaires de l’AME. Leurs dépenses de santé sont en effet prises en
+charge par l’assurance maladie, qui est ensuite remboursée par le budget de l’Etat. Tout
+différentiel de remboursement crée donc une dette de de l’Etat vis-à-vis de la sécurité sociale.
+===== Page 28 du PDF =====
+28                                                                                                  COUR DES COMPTES
+
+
+
+
+      Tableau n° 9 : évolution des dépenses d’AME de droit commun facturées (en M€)
+                                                                                       Ecart 2023-       Ecart 2024-
+                               2023                2024              2025***
+                                                                                          2024              2025
+        Dépenses                667                767                  825               15,0 %             7,6 %
+      hospitalières*
+      Autres soins de           290                331                  353               14,1 %             6,6 %
+          ville**
+     Produits de santé          139                157                  173               12,9 %            10,2 %
+          Total              1 096,00            1 255,00             1 351,00            14,5 %             7,6 %
+* Hors actes et consultations externes (ACE). ** Y compris ACE. *** Les données 2025 correspondent à la dernière prévision
+communiquée le 12 février 2026 par la DSS
+Source : Cour des comptes, DSS, CNAM
+
+      Ces évolutions n’affectent pas substantiellement la part que représente chacune de ces
+composantes dans la dépense totale, qui reste stable, y compris par rapport à la période d’avant-
+pandémie : 61 % pour les prestations hospitalières, 13 % pour les produits de santé, et 26 %
+pour les autres soins de ville.
+
+                                 B - L’indemnisation des victimes
+      Le poste d’indemnisation des victimes correspond aux litiges amiables et contentieux de
+toute nature mis à la charge de l’État au titre des décisions prises par la DGS, par les préfets (en
+matière notamment de logement insalubre et de soins sans consentement) mais aussi par les
+directeurs généraux d’agences sanitaires lorsqu’ils agissent au nom de l’État (notamment
+l’ANSM pour les autorisations de mise sur le marché de médicaments).
+      La majorité de ces litiges concerne les accidents médicaux dus à la prise de médicaments
+(dont le benfluorex et le valproate de sodium, qui font l’objet de dispositifs spécifiques) ou à
+un dispositif médical, les accidents vaccinaux antérieurs à 2006 et l’insalubrité.
+     Les dépenses liées à ces dossiers couvrent à la fois l’indemnisation des victimes, les frais
+d’expertise et les frais d’avocat.
+      La budgétisation repose principalement sur une analyse des recours contentieux au regard
+de la jurisprudence. Toutefois, le pilotage de ces frais comporte par définition une part d’aléa
+puisque le ministère ne maîtrise ni les flux ni les montants des demandes indemnitaires, et
+encore moins les sommes qui seront définitivement mises à sa charge. Certaines dépenses
+peuvent ainsi apparaître sans avoir été anticipées, notamment lorsqu’il n’existe pas de
+jurisprudence permettant d’anticiper l’issue finale du litige.
+

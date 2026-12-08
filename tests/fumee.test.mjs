@@ -257,10 +257,11 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
       }
       await page.keyboard.press('Escape');
       await puce('Offreurs de soins').click();
-      // révision de la CSBM signalée dans les limites et la note de méthode
-      assert.match(await page.locator('.hf-legende .methodo').textContent(), /241,3\s*Md€/);
+      // révision de la CSBM signalée dans la note de méthode ; les limites renvoient à son ampleur, sur la page des écarts (version 0.28.0)
+      assert.match(await page.locator('.hf-legende .methodo').textContent(), /révisions de méthode et de champ.*Écarts et incohérences/);
       await page.getByRole('button', { name: /^Prototype/ }).click();
-      assert.match(await fenetre.textContent(), /241,3\s*Md€.*249,0\s*Md€.*révisions de méthode et de champ/s);
+      assert.match(await fenetre.textContent(), /révisions de méthode et de champ/);
+      assert.equal(await fenetre.locator('a[href="ecarts.html#revisions-editions"]').count(), 1);
       await page.keyboard.press('Escape');
       await fenetre.waitFor({ state: 'detached' });
     });

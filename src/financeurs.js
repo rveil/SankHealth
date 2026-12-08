@@ -69,14 +69,23 @@ export function creerNiveauxFinanceurs(donnees, M) {
   }
   const estNoeud = id => !!(id && NOEUDS[id]);
   const noeud = id => NOEUDS[id] || null;
-  const parentDe = id => (NOEUDS[id] ? NOEUDS[id].parent : null);
+  // Parent dans les données (nœud décomposé pour faire apparaître id), et
+  // parent visible dans l'arborescence : un financeur détaillé dont le groupe
+  // porte « masquer_parent » (la Sécurité sociale, version 0.29.0, quasi égale à
+  // « Sécurité sociale, État et collectivités ») n'est pas un niveau : ses
+  // composantes se rangent directement sous le financeur du diagramme.
+  const parentDonnees = id => (NOEUDS[id] ? NOEUDS[id].parent : null);
+  const transparent = id => !!(id && id in RACINE_DETAIL && GROUPES[id] && GROUPES[id].masquer_parent && RACINE_DETAIL[id] !== id);
+  const parentDe = id => { const p = parentDonnees(id); return transparent(p) ? RACINE_DETAIL[p] : p; };
+  // financeurs détaillés masqués d'un financeur du diagramme
+  const transparentsDe = id => { const f = M.FINANCEURS.find(x => x.id === id); return f ? f.composantes.filter(transparent) : []; };
   const libelleDe = id => (NOEUDS[id] ? NOEUDS[id].libelle : LIBELLE[id] || id);
   // financeur détaillé (clé des données) dont relève le nœud
   const detailDe = id => { let x = id; while (NOEUDS[x]) x = NOEUDS[x].parent; return x in RACINE_DETAIL ? x : null; };
   // financeur du diagramme (colonne regroupée) dont relève un identifiant de financeur
   const racineDe = id => { if (M.FINANCEURS.some(f => f.id === id)) return id; const d = detailDe(id); return d ? RACINE_DETAIL[d] : null; };
   // ancêtres sous le financeur détaillé, du plus haut au plus bas (sans l'identifiant)
-  const ancetres = id => { const r = []; for (let x = parentDe(id); x; x = parentDe(x)) r.unshift(x); return r; };
+  const ancetres = id => { const r = []; for (let x = parentDonnees(id); x; x = parentDonnees(x)) r.unshift(x); return r; };
 
   // ---- Membres d'un nœud pour une année -------------------------------------
   const memo = new Map();
@@ -170,7 +179,7 @@ export function creerNiveauxFinanceurs(donnees, M) {
         const champ = cm ? cm.libelle : orgs[(m.organismes || [])[0]] && orgs[m.organismes[0]].champ_court;
         const x = {
           id: m.id, k, prov, regle: 'parts',
-          methode: `Part de «${NB}${m.libelle}${NB}» dans ${g.denominateur ? 'les organismes du groupe' : 'son parent'} (${champ || 'champ de la source'}, ${p.annees.join(', ')}${p.reportee ? ', année la plus récente disponible' : ''})${NB}: ${pctFr(k)}, appliquée au financement de chaque offreur par «${NB}${libelleDe(id)}${NB}»${hors ? `, hors ${g.hors.libelle}` : ''}.${hors && g.hors.membre === m.id ? ` S’y ajoutent ${g.hors.libelle} (compte de la ${hors.o.court}, ${annee}), entièrement rattachés à ce régime.` : ''}${g.exclus ? ` Lignes écartées du dénominateur${NB}: ${g.exclus.motif}.` : ''} ${g.hypothese || `Hypothèse${NB}: la structure observée dans le champ de la source vaut pour la CSBM.`}`,
+          methode: `Part de «${NB}${m.libelle}${NB}» dans ${g.denominateur ? 'les organismes du groupe' : `«${NB}${libelleDe(id)}${NB}»`} (${champ || 'champ de la source'}, ${p.annees.join(', ')}${p.reportee ? ', année la plus récente disponible' : ''})${NB}: ${pctFr(k)}, appliquée au financement de chaque offreur par «${NB}${libelleDe(id)}${NB}»${hors ? `, hors ${g.hors.libelle}` : ''}.${hors && g.hors.membre === m.id ? ` S’y ajoutent ${g.hors.libelle} (compte de la ${hors.o.court}, ${annee}), entièrement rattachés à ce régime.` : ''}${g.exclus ? ` Lignes écartées du dénominateur${NB}: ${g.exclus.motif}.` : ''} ${g.hypothese || `Hypothèse${NB}: la structure observée dans le champ de la source vaut pour la CSBM.`}`,
           sources: [...new Set([...p.sources, ...(den ? den.sources : []), ...(hors && g.hors.membre === m.id ? [hors.mes.source] : [])])],
         };
         if (hors) {
@@ -258,19 +267,27 @@ export function creerNiveauxFinanceurs(donnees, M) {
   for (const id of Object.keys(GROUPES)) AENFANTS[id] = (M.ANNEES || []).some(a => !!membresAnnee(id, a));
   const aEnfants = id => !!AENFANTS[id];
 
-  // Niveau d'un identifiant de financeur : 0 pour un financeur du diagramme,
-  // 1 pour un financeur détaillé (Sécurité sociale, État), puis un de plus par
-  // groupe (les familles de complémentaires sont donc au niveau 1).
-  const niveauDe = id => (M.FINANCEURS.some(f => f.id === id) ? 0 : id in RACINE_DETAIL ? 1 : NOEUDS[id] ? niveauDe(NOEUDS[id].parent) + 1 : null);
+  // Niveau d'un identifiant de financeur : 0 pour un financeur du diagramme
+  // (et un financeur détaillé masqué), 1 pour un financeur détaillé (État),
+  // puis un de plus par groupe (groupes de régimes et familles de
+  // complémentaires au niveau 1).
+  const estRacine = id => M.FINANCEURS.some(f => f.id === id);
+  const niveauDe = id => (estRacine(id) || transparent(id) ? 0 : id in RACINE_DETAIL ? 1 : NOEUDS[id] ? niveauDe(NOEUDS[id].parent) + 1 : null);
   // Noms des niveaux qui ont des données pour l'année (fenêtre « i »).
   function nomsNiveaux(annee) {
-    const noms = [['financeur'], M.FINANCEURS.some(f => f.composantes.length > 1) ? ['composante'] : []];
-    for (const [id, g] of Object.entries(GROUPES)) {
-      if (!membresAnnee(id, annee)) continue;
-      const n = niveauDe(id) + 1;
-      (noms[n] = noms[n] || []).push(g.niveau || g.libelle);
+    const noms = [['financeur']];
+    const ajouter = (n, nom) => (noms[n] = noms[n] || []).push(nom);
+    // niveau 1, dans l'ordre des financeurs : composantes affichées ou groupes
+    for (const f of M.FINANCEURS) for (const c of f.composantes) {
+      if (GROUPES[c] && membresAnnee(c, annee) && (transparent(c) || c === f.id)) ajouter(1, GROUPES[c].niveau || GROUPES[c].libelle);
+      else if (f.composantes.length > 1 && !transparent(c)) ajouter(1, LIBELLE[c]);
     }
-    return noms.filter(l => l && l.length).map(l => [...new Set(l)].join(' ou '));
+    for (const [id, g] of Object.entries(GROUPES)) {
+      const n = niveauDe(id) + 1;
+      if (n > 1 && membresAnnee(id, annee)) ajouter(n, g.niveau || g.libelle);
+    }
+    const liste = l => { const u = [...new Set(l)]; return u.length > 1 ? u.slice(0, -1).join(', ') + ' ou ' + u[u.length - 1] : u[0]; };
+    return noms.filter(l => l && l.length).map(liste);
   }
 
   // ---- Graphe ------------------------------------------------------------------
@@ -334,8 +351,10 @@ export function creerNiveauxFinanceurs(donnees, M) {
 
   // Décompose, dans un graphe CSBM, les ancêtres de cible (pour qu'elle y
   // figure) puis cible elle-même si elle a des composantes cette année.
+  // Un financeur du diagramme (zoom sur la Sécurité sociale, État et
+  // collectivités) : ses financeurs détaillés masqués sont décomposés.
   function detaillerGraphe(graphe, cible, annee) {
-    const chaine = [...ancetres(cible).filter(x => !(x in RACINE_DETAIL) || graphe.nodes[x]), cible];
+    const chaine = estRacine(cible) ? [...transparentsDe(cible), ...(GROUPES[cible] ? [cible] : [])] : [...ancetres(cible).filter(x => !(x in RACINE_DETAIL) || graphe.nodes[x]), cible];
     for (const id of chaine) if (graphe.nodes[id]) decomposer(graphe, id, annee);
     graphe.detailFinanceur = cible;
     return graphe;
@@ -358,7 +377,7 @@ export function creerNiveauxFinanceurs(donnees, M) {
     const src = n.donnees;
     const organisme = src.organisme || (src.organismes && src.organismes.length === 1 ? src.organismes[0] : null);
     return {
-      id, libelle: n.libelle, parent: n.parent, libelleParent: libelleDe(n.parent), reste: n.reste,
+      id, libelle: n.libelle, parent: parentDe(id), libelleParent: libelleDe(parentDe(id)), reste: n.reste,
       description: src.description || null, decoupage: n.groupe.libelle,
       methode: m ? m.methode : null, reference: m ? m.reference || null : null, sources: m ? m.sources : [],
       organisme: organisme && orgs[organisme] ? { id: organisme, libelle: orgs[organisme].libelle } : null,
@@ -377,7 +396,7 @@ export function creerNiveauxFinanceurs(donnees, M) {
   const attendus = () => Object.entries(GROUPES).filter(([id]) => !AENFANTS[id] && (estNoeud(id) || id in RACINE_DETAIL)).map(([id, g]) => ({ id, libelle: libelleDe(id), attendus: g.attendus || null }));
 
   return {
-    GROUPES, NOEUDS, estNoeud, noeud, parentDe, libelleDe, niveauDe, detailDe, racineDe, ancetres, aEnfants,
+    GROUPES, NOEUDS, estNoeud, noeud, parentDe, parentDonnees, transparent, transparentsDe, libelleDe, niveauDe, detailDe, racineDe, ancetres, aEnfants,
     membresAnnee, montantOffreur, montantAnnee, nomsNiveaux, detaillerGraphe, exigeDetailFin, info, noeudDeLOrganisme, attendus, lier,
   };
 }

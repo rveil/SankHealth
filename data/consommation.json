@@ -42,6 +42,7 @@
   "detail_financeurs": [
     {
       "financeur": "amo",
+      "masquer_parent": true,
       "libelle": "par groupe de régimes",
       "niveau": "groupe de régimes",
       "regle": "parts",
@@ -310,7 +311,7 @@
           "court": "Mutuelles",
           "organisme": "mutuelles",
           "drees": {"financeur": "f210"},
-          "description": "Mutuelles régies par le code de la mutualité (financeur f210 des comptes de la santé) : prestations versées au titre de la CSBM.",
+          "description": "Mutuelles régies par le code de la mutualité (financeur f210 des comptes de la santé) : prestations versées au titre de la CSBM. Harmonie Mutuelle forme un bloc ; la MGEN et AÉSIO mutuelle, deuxième et troisième en 2024, n’ont été lues que pour cette année-là et restent dans « Autres mutuelles ».",
           "financement": {
             "par_annee": {
               "2021": {
@@ -653,24 +654,87 @@
       "libelle": "par organisme",
       "niveau": "organisme",
       "regle": "parts",
-      "membres": [],
-      "attendus": "principales mutuelles et « Autres »"
+      "hypothese": "Hypothèse : chaque organisme a la même structure de dépense que sa famille ; sa part dans les prestations de la famille (charge des sinistres frais médicaux en assurance directe de son rapport SFCR, rapportée aux prestations de la famille des comptes détaillés de la DREES ; champ Solvabilité II, plus large que la CSBM) est appliquée au financement de chaque offreur par la famille. Les prestations de 2025 n’étant pas publiées, la part de 2024 est reconduite en 2025.",
+      "membres": [
+        {
+          "id": "amc_mut_harmonie",
+          "libelle": "Harmonie Mutuelle",
+          "court": "Harmonie Mutuelle",
+          "organismes": ["oc_harmonie_mutuelle"],
+          "description": "Harmonie Mutuelle (groupe VYV), première mutuelle santé, d’après son rapport sur la solvabilité et la situation financière."
+        }
+      ],
+      "reste": {
+        "id": "amc_mut_autres",
+        "libelle": "Autres mutuelles",
+        "court": "Autres mutuelles",
+        "description": "Mutuelles autres qu’Harmonie Mutuelle, par différence. Parmi elles, la MGEN et AÉSIO mutuelle, deuxième et troisième en 2024, ne forment pas de bloc : leurs rapports n’ont été lus que pour 2024."
+      }
     },
     {
       "financeur": "amc_ip",
       "libelle": "par organisme",
       "niveau": "organisme",
       "regle": "parts",
-      "membres": [],
-      "attendus": "principales institutions de prévoyance et « Autres »"
+      "hypothese": "Hypothèse : chaque organisme a la même structure de dépense que sa famille ; sa part dans les prestations de la famille (charge des sinistres frais médicaux en assurance directe de son rapport SFCR, rapportée aux prestations de la famille des comptes détaillés de la DREES ; champ Solvabilité II, plus large que la CSBM) est appliquée au financement de chaque offreur par la famille. Les prestations de 2025 n’étant pas publiées, la part de 2024 est reconduite en 2025.",
+      "membres": [
+        {
+          "id": "amc_ip_btp",
+          "libelle": "BTP-Prévoyance",
+          "court": "BTP-Prévoyance",
+          "organismes": ["oc_btp_prevoyance"],
+          "description": "BTP-Prévoyance (groupe PRO BTP), institution de prévoyance du bâtiment et des travaux publics."
+        },
+        {
+          "id": "amc_ip_malakoff",
+          "libelle": "Malakoff Humanis Prévoyance",
+          "court": "Malakoff Humanis",
+          "organismes": ["oc_malakoff_humanis_prevoyance"],
+          "description": "Malakoff Humanis Prévoyance, institution de prévoyance du groupe Malakoff Humanis. Clause du rapport source : « Toute reproduction, même partielle, est strictement interdite sans autorisation écrite de Malakoff Humanis » ; reprise des seuls montants utiles, avec leur source, à faire valider par un juriste."
+        },
+        {
+          "id": "amc_ip_ag2r",
+          "libelle": "AG2R Prévoyance",
+          "court": "AG2R Prévoyance",
+          "organismes": ["oc_ag2r_prevoyance"],
+          "description": "AG2R Prévoyance, institution de prévoyance du groupe AG2R LA MONDIALE."
+        },
+        {
+          "id": "amc_ip_klesia",
+          "libelle": "Klesia Prévoyance",
+          "court": "Klesia Prévoyance",
+          "organismes": ["oc_klesia_prevoyance"],
+          "description": "Klesia Prévoyance, institution de prévoyance du groupe Klesia (rang non vérifié : le rapport d’Apicil Prévoyance n’a pas pu être lu). En 2021, son montant n’est pas lisible (tableau en image) : elle est comptée cette année-là dans « Autres institutions de prévoyance »."
+        }
+      ],
+      "reste": {
+        "id": "amc_ip_autres",
+        "libelle": "Autres institutions de prévoyance",
+        "court": "Autres IP",
+        "description": "Institutions de prévoyance autres que les quatre nommées, par différence (dont Apicil Prévoyance, non lue) ; en 2021, Klesia Prévoyance y est comprise."
+      }
     },
     {
       "financeur": "amc_ea",
       "libelle": "par organisme",
       "niveau": "organisme",
       "regle": "parts",
-      "membres": [],
-      "attendus": "principales entreprises d’assurance et « Autres »"
+      "hypothese": "Hypothèse : chaque organisme a la même structure de dépense que sa famille ; sa part dans les prestations de la famille (charge des sinistres frais médicaux en assurance directe de son rapport SFCR, rapportée aux prestations de la famille des comptes détaillés de la DREES ; champ Solvabilité II, plus large que la CSBM) est appliquée au financement de chaque offreur par la famille. Les prestations de 2025 n’étant pas publiées, la part de 2024 est reconduite en 2025.",
+      "membres": [
+        {
+          "id": "amc_ea_axa",
+          "libelle": "AXA France Vie",
+          "court": "AXA France Vie",
+          "organismes": ["oc_axa_france_vie"],
+          "description": "AXA France Vie, entreprise d’assurance du groupe AXA, première entreprise d’assurance en santé d’après les rapports lus."
+        }
+      ],
+      "reste": {
+        "id": "amc_ea_autres",
+        "libelle": "Autres entreprises d’assurance",
+        "court": "Autres assurances",
+        "description": "Entreprises d’assurance autres qu’AXA France Vie, par différence (dont Swiss Life Prévoyance et Santé, Quatrem, Groupama Gan Vie, Pacifica, Allianz Vie ; depuis 2024, le portefeuille de La Mutuelle Générale transféré à une société d’assurance)."
+      }
     }
   ],
   "regroupements_offreurs": [
@@ -1756,7 +1820,13 @@
               "source": "drees_cns_2026_ouvrage",
               "reference": "fiche 11 : p. 90 du PDF, ligne « Honoraires… ».",
               "date_controle": "2026-12-07",
-              "methode": "Calculé par différence : financement de l’offreur moins celui de ses autres modes, financeur par financeur. Le montant obtenu égale, aux arrondis près, celui du tableau cité."
+              "methode": "Calculé par différence : financement de l’offreur moins celui de ses autres modes, financeur par financeur. Le montant obtenu égale, aux arrondis près, celui du tableau cité.",
+              "verifications": [
+                {
+                  "source": "drees_cns",
+                  "controle": "Somme des modes égale au financement de l’offreur dans le jeu « cns_financement », financeur par financeur ; total publié du tableau égal au montant de l’offreur à 6 M€ près (contrôles de l’import)."
+                }
+              ]
             }
           },
           {
@@ -1780,7 +1850,13 @@
               "source": "drees_cns_2026_ouvrage",
               "reference": "fiche 11 : p. 92 du PDF, ligne « Forfaits médecin traitant… ».",
               "date_controle": "2026-12-07",
-              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale."
+              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale.",
+              "verifications": [
+                {
+                  "source": "drees_cns",
+                  "controle": "Somme des modes égale au financement de l’offreur dans le jeu « cns_financement », financeur par financeur ; total publié du tableau égal au montant de l’offreur à 6 M€ près (contrôles de l’import)."
+                }
+              ]
             }
           },
           {
@@ -1804,7 +1880,13 @@
               "source": "drees_cns_2026_ouvrage",
               "reference": "fiche 11 : p. 92 du PDF, ligne « Rémunérations sur objectifs… ».",
               "date_controle": "2026-12-07",
-              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale."
+              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale.",
+              "verifications": [
+                {
+                  "source": "drees_cns",
+                  "controle": "Somme des modes égale au financement de l’offreur dans le jeu « cns_financement », financeur par financeur ; total publié du tableau égal au montant de l’offreur à 6 M€ près (contrôles de l’import)."
+                }
+              ]
             }
           },
           {
@@ -1828,7 +1910,13 @@
               "source": "drees_cns_2026_ouvrage",
               "reference": "fiche 11 : p. 92 du PDF, ligne « Permanences des soins… ».",
               "date_controle": "2026-12-07",
-              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale."
+              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale.",
+              "verifications": [
+                {
+                  "source": "drees_cns",
+                  "controle": "Somme des modes égale au financement de l’offreur dans le jeu « cns_financement », financeur par financeur ; total publié du tableau égal au montant de l’offreur à 6 M€ près (contrôles de l’import)."
+                }
+              ]
             }
           },
           {
@@ -1852,7 +1940,13 @@
               "source": "drees_cns_2026_ouvrage",
               "reference": "fiche 11 : p. 92 du PDF, ligne « Aide à l’embauche… ».",
               "date_controle": "2026-12-07",
-              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale."
+              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale.",
+              "verifications": [
+                {
+                  "source": "drees_cns",
+                  "controle": "Somme des modes égale au financement de l’offreur dans le jeu « cns_financement », financeur par financeur ; total publié du tableau égal au montant de l’offreur à 6 M€ près (contrôles de l’import)."
+                }
+              ]
             }
           },
           {
@@ -1877,7 +1971,13 @@
               "source": "drees_cns_2026_ouvrage",
               "reference": "fiche 11 : p. 92 du PDF, ligne « Structures territoriales… ».",
               "date_controle": "2026-12-07",
-              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale."
+              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale.",
+              "verifications": [
+                {
+                  "source": "drees_cns",
+                  "controle": "Somme des modes égale au financement de l’offreur dans le jeu « cns_financement », financeur par financeur ; total publié du tableau égal au montant de l’offreur à 6 M€ près (contrôles de l’import)."
+                }
+              ]
             }
           },
           {
@@ -1902,7 +2002,13 @@
               "source": "drees_cns_2026_ouvrage",
               "reference": "fiche 11 : p. 92 du PDF, ligne « Expérimentation d’organisations… ».",
               "date_controle": "2026-12-07",
-              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale."
+              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale.",
+              "verifications": [
+                {
+                  "source": "drees_cns",
+                  "controle": "Somme des modes égale au financement de l’offreur dans le jeu « cns_financement », financeur par financeur ; total publié du tableau égal au montant de l’offreur à 6 M€ près (contrôles de l’import)."
+                }
+              ]
             }
           },
           {
@@ -1927,7 +2033,13 @@
               "source": "drees_cns_2026_ouvrage",
               "reference": "fiche 11 : p. 92 du PDF, ligne « Protocoles de coopération… ».",
               "date_controle": "2026-12-07",
-              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale."
+              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale.",
+              "verifications": [
+                {
+                  "source": "drees_cns",
+                  "controle": "Somme des modes égale au financement de l’offreur dans le jeu « cns_financement », financeur par financeur ; total publié du tableau égal au montant de l’offreur à 6 M€ près (contrôles de l’import)."
+                }
+              ]
             }
           },
           {
@@ -1951,7 +2063,13 @@
               "source": "drees_cns_2026_ouvrage",
               "reference": "fiche 11 : p. 92 du PDF, ligne « SAS - Service… ».",
               "date_controle": "2026-12-07",
-              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale."
+              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale.",
+              "verifications": [
+                {
+                  "source": "drees_cns",
+                  "controle": "Somme des modes égale au financement de l’offreur dans le jeu « cns_financement », financeur par financeur ; total publié du tableau égal au montant de l’offreur à 6 M€ près (contrôles de l’import)."
+                }
+              ]
             }
           },
           {
@@ -1975,7 +2093,13 @@
               "source": "drees_cns_2026_ouvrage",
               "reference": "fiche 11 : p. 92 du PDF, ligne « Autres contrats… ».",
               "date_controle": "2026-12-07",
-              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale."
+              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale.",
+              "verifications": [
+                {
+                  "source": "drees_cns",
+                  "controle": "Somme des modes égale au financement de l’offreur dans le jeu « cns_financement », financeur par financeur ; total publié du tableau égal au montant de l’offreur à 6 M€ près (contrôles de l’import)."
+                }
+              ]
             }
           },
           {
@@ -1999,7 +2123,13 @@
               "source": "drees_cns_2026_ouvrage",
               "reference": "fiche 11 : p. 90 du PDF, ligne « Prise en charge des… ».",
               "date_controle": "2026-12-07",
-              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale."
+              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale.",
+              "verifications": [
+                {
+                  "source": "drees_cns",
+                  "controle": "Somme des modes égale au financement de l’offreur dans le jeu « cns_financement », financeur par financeur ; total publié du tableau égal au montant de l’offreur à 6 M€ près (contrôles de l’import)."
+                }
+              ]
             }
           }
         ]
@@ -2030,7 +2160,13 @@
               "source": "drees_cns_2026_ouvrage",
               "reference": "fiche 12 : p. 96 du PDF, ligne « Honoraires… ».",
               "date_controle": "2026-12-07",
-              "methode": "Calculé par différence avec les autres modes, puis partagé entre « Honoraires », « Honoraires d’imagerie », « Forfaits techniques » au prorata de leurs montants publiés ; même structure de financement supposée pour chacun (hypothèse)."
+              "methode": "Calculé par différence avec les autres modes, puis partagé entre « Honoraires », « Honoraires d’imagerie », « Forfaits techniques » au prorata de leurs montants publiés ; même structure de financement supposée pour chacun (hypothèse).",
+              "verifications": [
+                {
+                  "source": "drees_cns",
+                  "controle": "Somme des modes égale au financement de l’offreur dans le jeu « cns_financement », financeur par financeur ; total publié du tableau égal au montant de l’offreur à 6 M€ près (contrôles de l’import)."
+                }
+              ]
             }
           },
           {
@@ -2054,7 +2190,13 @@
               "source": "drees_cns_2026_ouvrage",
               "reference": "fiche 12 : p. 134 du PDF, ligne « Honoraires… ».",
               "date_controle": "2026-12-07",
-              "methode": "Calculé par différence avec les autres modes, puis partagé entre « Honoraires », « Honoraires d’imagerie », « Forfaits techniques » au prorata de leurs montants publiés ; même structure de financement supposée pour chacun (hypothèse)."
+              "methode": "Calculé par différence avec les autres modes, puis partagé entre « Honoraires », « Honoraires d’imagerie », « Forfaits techniques » au prorata de leurs montants publiés ; même structure de financement supposée pour chacun (hypothèse).",
+              "verifications": [
+                {
+                  "source": "drees_cns",
+                  "controle": "Somme des modes égale au financement de l’offreur dans le jeu « cns_financement », financeur par financeur ; total publié du tableau égal au montant de l’offreur à 6 M€ près (contrôles de l’import)."
+                }
+              ]
             }
           },
           {
@@ -2078,7 +2220,13 @@
               "source": "drees_cns_2026_ouvrage",
               "reference": "fiche 12 : p. 134 du PDF, ligne « Forfaits techniques… ».",
               "date_controle": "2026-12-07",
-              "methode": "Calculé par différence avec les autres modes, puis partagé entre « Honoraires », « Honoraires d’imagerie », « Forfaits techniques » au prorata de leurs montants publiés ; même structure de financement supposée pour chacun (hypothèse)."
+              "methode": "Calculé par différence avec les autres modes, puis partagé entre « Honoraires », « Honoraires d’imagerie », « Forfaits techniques » au prorata de leurs montants publiés ; même structure de financement supposée pour chacun (hypothèse).",
+              "verifications": [
+                {
+                  "source": "drees_cns",
+                  "controle": "Somme des modes égale au financement de l’offreur dans le jeu « cns_financement », financeur par financeur ; total publié du tableau égal au montant de l’offreur à 6 M€ près (contrôles de l’import)."
+                }
+              ]
             }
           },
           {
@@ -2102,7 +2250,13 @@
               "source": "drees_cns_2026_ouvrage",
               "reference": "fiche 12 : p. 99 du PDF, ligne « Rémunérations sur objectifs… ».",
               "date_controle": "2026-12-07",
-              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale."
+              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale.",
+              "verifications": [
+                {
+                  "source": "drees_cns",
+                  "controle": "Somme des modes égale au financement de l’offreur dans le jeu « cns_financement », financeur par financeur ; total publié du tableau égal au montant de l’offreur à 6 M€ près (contrôles de l’import)."
+                }
+              ]
             }
           },
           {
@@ -2127,7 +2281,13 @@
               "source": "drees_cns_2026_ouvrage",
               "reference": "fiche 12 : p. 99 du PDF, ligne « Structures territoriales… ».",
               "date_controle": "2026-12-07",
-              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale."
+              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale.",
+              "verifications": [
+                {
+                  "source": "drees_cns",
+                  "controle": "Somme des modes égale au financement de l’offreur dans le jeu « cns_financement », financeur par financeur ; total publié du tableau égal au montant de l’offreur à 6 M€ près (contrôles de l’import)."
+                }
+              ]
             }
           },
           {
@@ -2151,7 +2311,13 @@
               "source": "drees_cns_2026_ouvrage",
               "reference": "fiche 12 : p. 99 du PDF, ligne « Aide à l’embauche… ».",
               "date_controle": "2026-12-07",
-              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale."
+              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale.",
+              "verifications": [
+                {
+                  "source": "drees_cns",
+                  "controle": "Somme des modes égale au financement de l’offreur dans le jeu « cns_financement », financeur par financeur ; total publié du tableau égal au montant de l’offreur à 6 M€ près (contrôles de l’import)."
+                }
+              ]
             }
           },
           {
@@ -2176,7 +2342,13 @@
               "source": "drees_cns_2026_ouvrage",
               "reference": "fiche 12 : p. 99 du PDF, ligne « Protocoles de coopération… ».",
               "date_controle": "2026-12-07",
-              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale."
+              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale.",
+              "verifications": [
+                {
+                  "source": "drees_cns",
+                  "controle": "Somme des modes égale au financement de l’offreur dans le jeu « cns_financement », financeur par financeur ; total publié du tableau égal au montant de l’offreur à 6 M€ près (contrôles de l’import)."
+                }
+              ]
             }
           },
           {
@@ -2200,7 +2372,13 @@
               "source": "drees_cns_2026_ouvrage",
               "reference": "fiche 12 : p. 99 du PDF, ligne « Aide à la souscription… ».",
               "date_controle": "2026-12-07",
-              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale."
+              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale.",
+              "verifications": [
+                {
+                  "source": "drees_cns",
+                  "controle": "Somme des modes égale au financement de l’offreur dans le jeu « cns_financement », financeur par financeur ; total publié du tableau égal au montant de l’offreur à 6 M€ près (contrôles de l’import)."
+                }
+              ]
             }
           },
           {
@@ -2224,7 +2402,13 @@
               "source": "drees_cns_2026_ouvrage",
               "reference": "fiche 12 : p. 99 du PDF, ligne « Forfaits médecin traitant… ».",
               "date_controle": "2026-12-07",
-              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale."
+              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale.",
+              "verifications": [
+                {
+                  "source": "drees_cns",
+                  "controle": "Somme des modes égale au financement de l’offreur dans le jeu « cns_financement », financeur par financeur ; total publié du tableau égal au montant de l’offreur à 6 M€ près (contrôles de l’import)."
+                }
+              ]
             }
           },
           {
@@ -2248,7 +2432,13 @@
               "source": "drees_cns_2026_ouvrage",
               "reference": "fiche 12 : p. 99 du PDF, ligne « Autres contrats… ».",
               "date_controle": "2026-12-07",
-              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale."
+              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale.",
+              "verifications": [
+                {
+                  "source": "drees_cns",
+                  "controle": "Somme des modes égale au financement de l’offreur dans le jeu « cns_financement », financeur par financeur ; total publié du tableau égal au montant de l’offreur à 6 M€ près (contrôles de l’import)."
+                }
+              ]
             }
           },
           {
@@ -2272,7 +2462,13 @@
               "source": "drees_cns_2026_ouvrage",
               "reference": "fiche 12 : p. 134 du PDF, ligne « Contrats et assimilés… ».",
               "date_controle": "2026-12-07",
-              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale."
+              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale.",
+              "verifications": [
+                {
+                  "source": "drees_cns",
+                  "controle": "Somme des modes égale au financement de l’offreur dans le jeu « cns_financement », financeur par financeur ; total publié du tableau égal au montant de l’offreur à 6 M€ près (contrôles de l’import)."
+                }
+              ]
             }
           },
           {
@@ -2296,7 +2492,13 @@
               "source": "drees_cns_2026_ouvrage",
               "reference": "fiche 12 : p. 96 du PDF, ligne « Prise en charge des cotisations… » ; p. 134 du PDF, ligne « Prise en charge des… ».",
               "date_controle": "2026-12-07",
-              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale. Somme de plusieurs lignes publiées."
+              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale. Somme de plusieurs lignes publiées.",
+              "verifications": [
+                {
+                  "source": "drees_cns",
+                  "controle": "Somme des modes égale au financement de l’offreur dans le jeu « cns_financement », financeur par financeur ; total publié du tableau égal au montant de l’offreur à 6 M€ près (contrôles de l’import)."
+                }
+              ]
             }
           }
         ]
@@ -2327,7 +2529,13 @@
               "source": "drees_cns_2026_ouvrage",
               "reference": "fiche 13 : p. 104 du PDF, ligne « Honoraires… ».",
               "date_controle": "2026-12-07",
-              "methode": "Calculé par différence avec les autres modes, puis partagé entre « Honoraires », « IVG en ville » au prorata de leurs montants publiés ; même structure de financement supposée pour chacun (hypothèse)."
+              "methode": "Calculé par différence avec les autres modes, puis partagé entre « Honoraires », « IVG en ville » au prorata de leurs montants publiés ; même structure de financement supposée pour chacun (hypothèse).",
+              "verifications": [
+                {
+                  "source": "drees_cns",
+                  "controle": "Somme des modes égale au financement de l’offreur dans le jeu « cns_financement », financeur par financeur ; total publié du tableau égal au montant de l’offreur à 6 M€ près (contrôles de l’import)."
+                }
+              ]
             }
           },
           {
@@ -2351,7 +2559,13 @@
               "source": "drees_cns_2026_ouvrage",
               "reference": "fiche 13 : p. 104 du PDF.",
               "date_controle": "2026-12-07",
-              "methode": "Calculé par différence avec les autres modes, puis partagé entre « Honoraires », « IVG en ville » au prorata de leurs montants publiés ; même structure de financement supposée pour chacun (hypothèse)."
+              "methode": "Calculé par différence avec les autres modes, puis partagé entre « Honoraires », « IVG en ville » au prorata de leurs montants publiés ; même structure de financement supposée pour chacun (hypothèse).",
+              "verifications": [
+                {
+                  "source": "drees_cns",
+                  "controle": "Somme des modes égale au financement de l’offreur dans le jeu « cns_financement », financeur par financeur ; total publié du tableau égal au montant de l’offreur à 6 M€ près (contrôles de l’import)."
+                }
+              ]
             }
           },
           {
@@ -2375,7 +2589,13 @@
               "source": "drees_cns_2026_ouvrage",
               "reference": "fiche 13 : p. 104 du PDF, ligne « Contrats et assimilés… ».",
               "date_controle": "2026-12-07",
-              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale."
+              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale.",
+              "verifications": [
+                {
+                  "source": "drees_cns",
+                  "controle": "Somme des modes égale au financement de l’offreur dans le jeu « cns_financement », financeur par financeur ; total publié du tableau égal au montant de l’offreur à 6 M€ près (contrôles de l’import)."
+                }
+              ]
             }
           },
           {
@@ -2399,7 +2619,13 @@
               "source": "drees_cns_2026_ouvrage",
               "reference": "fiche 13 : p. 104 du PDF.",
               "date_controle": "2026-12-07",
-              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale."
+              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale.",
+              "verifications": [
+                {
+                  "source": "drees_cns",
+                  "controle": "Somme des modes égale au financement de l’offreur dans le jeu « cns_financement », financeur par financeur ; total publié du tableau égal au montant de l’offreur à 6 M€ près (contrôles de l’import)."
+                }
+              ]
             }
           }
         ]
@@ -2430,7 +2656,13 @@
               "source": "drees_cns_2026_ouvrage",
               "reference": "fiche 14 : p. 108 du PDF, ligne « Honoraires… ».",
               "date_controle": "2026-12-07",
-              "methode": "Calculé par différence : financement de l’offreur moins celui de ses autres modes, financeur par financeur. Le montant obtenu égale, aux arrondis près, celui du tableau cité."
+              "methode": "Calculé par différence : financement de l’offreur moins celui de ses autres modes, financeur par financeur. Le montant obtenu égale, aux arrondis près, celui du tableau cité.",
+              "verifications": [
+                {
+                  "source": "drees_cns",
+                  "controle": "Somme des modes égale au financement de l’offreur dans le jeu « cns_financement », financeur par financeur ; total publié du tableau égal au montant de l’offreur à 6 M€ près (contrôles de l’import)."
+                }
+              ]
             }
           },
           {
@@ -2454,7 +2686,13 @@
               "source": "drees_cns_2026_ouvrage",
               "reference": "fiche 14 : p. 108 du PDF, ligne « Contrats et assimilés… ».",
               "date_controle": "2026-12-07",
-              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale."
+              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale.",
+              "verifications": [
+                {
+                  "source": "drees_cns",
+                  "controle": "Somme des modes égale au financement de l’offreur dans le jeu « cns_financement », financeur par financeur ; total publié du tableau égal au montant de l’offreur à 6 M€ près (contrôles de l’import)."
+                }
+              ]
             }
           },
           {
@@ -2478,7 +2716,13 @@
               "source": "drees_cns_2026_ouvrage",
               "reference": "fiche 14 : p. 108 du PDF.",
               "date_controle": "2026-12-07",
-              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale."
+              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale.",
+              "verifications": [
+                {
+                  "source": "drees_cns",
+                  "controle": "Somme des modes égale au financement de l’offreur dans le jeu « cns_financement », financeur par financeur ; total publié du tableau égal au montant de l’offreur à 6 M€ près (contrôles de l’import)."
+                }
+              ]
             }
           }
         ]
@@ -2509,7 +2753,13 @@
               "source": "drees_cns_2026_ouvrage",
               "reference": "fiche 15 : p. 117 du PDF, ligne « Soins des infirmières… ».",
               "date_controle": "2026-12-07",
-              "methode": "Calculé par différence avec les autres modes, puis partagé entre « Soins infirmiers », « Frais de déplacement » au prorata de leurs montants publiés ; même structure de financement supposée pour chacun (hypothèse)."
+              "methode": "Calculé par différence avec les autres modes, puis partagé entre « Soins infirmiers », « Frais de déplacement » au prorata de leurs montants publiés ; même structure de financement supposée pour chacun (hypothèse).",
+              "verifications": [
+                {
+                  "source": "drees_cns",
+                  "controle": "Somme des modes égale au financement de l’offreur dans le jeu « cns_financement », financeur par financeur ; total publié du tableau égal au montant de l’offreur à 6 M€ près (contrôles de l’import)."
+                }
+              ]
             }
           },
           {
@@ -2533,7 +2783,13 @@
               "source": "drees_cns_2026_ouvrage",
               "reference": "fiche 15 : p. 117 du PDF, ligne « Frais de déplacement… ».",
               "date_controle": "2026-12-07",
-              "methode": "Calculé par différence avec les autres modes, puis partagé entre « Soins infirmiers », « Frais de déplacement » au prorata de leurs montants publiés ; même structure de financement supposée pour chacun (hypothèse)."
+              "methode": "Calculé par différence avec les autres modes, puis partagé entre « Soins infirmiers », « Frais de déplacement » au prorata de leurs montants publiés ; même structure de financement supposée pour chacun (hypothèse).",
+              "verifications": [
+                {
+                  "source": "drees_cns",
+                  "controle": "Somme des modes égale au financement de l’offreur dans le jeu « cns_financement », financeur par financeur ; total publié du tableau égal au montant de l’offreur à 6 M€ près (contrôles de l’import)."
+                }
+              ]
             }
           },
           {
@@ -2557,7 +2813,13 @@
               "source": "drees_cns_2026_ouvrage",
               "reference": "fiche 15 : p. 117 du PDF, ligne « Contrats et assimilés… ».",
               "date_controle": "2026-12-07",
-              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale."
+              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale.",
+              "verifications": [
+                {
+                  "source": "drees_cns",
+                  "controle": "Somme des modes égale au financement de l’offreur dans le jeu « cns_financement », financeur par financeur ; total publié du tableau égal au montant de l’offreur à 6 M€ près (contrôles de l’import)."
+                }
+              ]
             }
           },
           {
@@ -2581,7 +2843,13 @@
               "source": "drees_cns_2026_ouvrage",
               "reference": "fiche 15 : p. 117 du PDF.",
               "date_controle": "2026-12-07",
-              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale."
+              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale.",
+              "verifications": [
+                {
+                  "source": "drees_cns",
+                  "controle": "Somme des modes égale au financement de l’offreur dans le jeu « cns_financement », financeur par financeur ; total publié du tableau égal au montant de l’offreur à 6 M€ près (contrôles de l’import)."
+                }
+              ]
             }
           }
         ]
@@ -2612,7 +2880,13 @@
               "source": "drees_cns_2026_ouvrage",
               "reference": "fiche 16 : p. 120 du PDF, ligne « Honoraires… ».",
               "date_controle": "2026-12-07",
-              "methode": "Calculé par différence : financement de l’offreur moins celui de ses autres modes, financeur par financeur. Le montant obtenu égale, aux arrondis près, celui du tableau cité."
+              "methode": "Calculé par différence : financement de l’offreur moins celui de ses autres modes, financeur par financeur. Le montant obtenu égale, aux arrondis près, celui du tableau cité.",
+              "verifications": [
+                {
+                  "source": "drees_cns",
+                  "controle": "Somme des modes égale au financement de l’offreur dans le jeu « cns_financement », financeur par financeur ; total publié du tableau égal au montant de l’offreur à 6 M€ près (contrôles de l’import)."
+                }
+              ]
             }
           },
           {
@@ -2636,7 +2910,13 @@
               "source": "drees_cns_2026_ouvrage",
               "reference": "fiche 16 : p. 120 du PDF, ligne « Contrats et assimilés… ».",
               "date_controle": "2026-12-07",
-              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale."
+              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale.",
+              "verifications": [
+                {
+                  "source": "drees_cns",
+                  "controle": "Somme des modes égale au financement de l’offreur dans le jeu « cns_financement », financeur par financeur ; total publié du tableau égal au montant de l’offreur à 6 M€ près (contrôles de l’import)."
+                }
+              ]
             }
           },
           {
@@ -2660,7 +2940,13 @@
               "source": "drees_cns_2026_ouvrage",
               "reference": "fiche 16 : p. 120 du PDF.",
               "date_controle": "2026-12-07",
-              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale."
+              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale.",
+              "verifications": [
+                {
+                  "source": "drees_cns",
+                  "controle": "Somme des modes égale au financement de l’offreur dans le jeu « cns_financement », financeur par financeur ; total publié du tableau égal au montant de l’offreur à 6 M€ près (contrôles de l’import)."
+                }
+              ]
             }
           }
         ]
@@ -2691,7 +2977,13 @@
               "source": "drees_cns_2026_ouvrage",
               "reference": "fiche 18 : p. 130 du PDF, ligne « Analyses et prélèvements… ».",
               "date_controle": "2026-12-07",
-              "methode": "Calculé par différence : financement de l’offreur moins celui de ses autres modes, financeur par financeur. Le montant obtenu égale, aux arrondis près, celui du tableau cité."
+              "methode": "Calculé par différence : financement de l’offreur moins celui de ses autres modes, financeur par financeur. Le montant obtenu égale, aux arrondis près, celui du tableau cité.",
+              "verifications": [
+                {
+                  "source": "drees_cns",
+                  "controle": "Somme des modes égale au financement de l’offreur dans le jeu « cns_financement », financeur par financeur ; total publié du tableau égal au montant de l’offreur à 6 M€ près (contrôles de l’import)."
+                }
+              ]
             }
           },
           {
@@ -2715,7 +3007,13 @@
               "source": "drees_cns_2026_ouvrage",
               "reference": "fiche 18 : p. 130 du PDF, ligne « Contrats et assimilés… ».",
               "date_controle": "2026-12-07",
-              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale."
+              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale.",
+              "verifications": [
+                {
+                  "source": "drees_cns",
+                  "controle": "Somme des modes égale au financement de l’offreur dans le jeu « cns_financement », financeur par financeur ; total publié du tableau égal au montant de l’offreur à 6 M€ près (contrôles de l’import)."
+                }
+              ]
             }
           },
           {
@@ -2739,7 +3037,13 @@
               "source": "drees_cns_2026_ouvrage",
               "reference": "fiche 18 : p. 130 du PDF.",
               "date_controle": "2026-12-07",
-              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale."
+              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale.",
+              "verifications": [
+                {
+                  "source": "drees_cns",
+                  "controle": "Somme des modes égale au financement de l’offreur dans le jeu « cns_financement », financeur par financeur ; total publié du tableau égal au montant de l’offreur à 6 M€ près (contrôles de l’import)."
+                }
+              ]
             }
           }
         ]
@@ -2770,7 +3074,13 @@
               "source": "drees_cns_2026_ouvrage",
               "reference": "fiche 20 : p. 137 du PDF, ligne « Trajets… ».",
               "date_controle": "2026-12-07",
-              "methode": "Calculé par différence : financement de l’offreur moins celui de ses autres modes, financeur par financeur. Le montant obtenu égale, aux arrondis près, celui du tableau cité."
+              "methode": "Calculé par différence : financement de l’offreur moins celui de ses autres modes, financeur par financeur. Le montant obtenu égale, aux arrondis près, celui du tableau cité.",
+              "verifications": [
+                {
+                  "source": "drees_cns",
+                  "controle": "Somme des modes égale au financement de l’offreur dans le jeu « cns_financement », financeur par financeur ; total publié du tableau égal au montant de l’offreur à 6 M€ près (contrôles de l’import)."
+                }
+              ]
             }
           },
           {
@@ -2794,7 +3104,13 @@
               "source": "drees_cns_2026_ouvrage",
               "reference": "fiche 20 : p. 139 du PDF, ligne « Indemnités de garde… ».",
               "date_controle": "2026-12-07",
-              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale."
+              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale.",
+              "verifications": [
+                {
+                  "source": "drees_cns",
+                  "controle": "Somme des modes égale au financement de l’offreur dans le jeu « cns_financement », financeur par financeur ; total publié du tableau égal au montant de l’offreur à 6 M€ près (contrôles de l’import)."
+                }
+              ]
             }
           },
           {
@@ -2818,7 +3134,13 @@
               "source": "drees_cns_2026_ouvrage",
               "reference": "fiche 20 : p. 139 du PDF, ligne « Aide transitoire… ».",
               "date_controle": "2026-12-07",
-              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale."
+              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale.",
+              "verifications": [
+                {
+                  "source": "drees_cns",
+                  "controle": "Somme des modes égale au financement de l’offreur dans le jeu « cns_financement », financeur par financeur ; total publié du tableau égal au montant de l’offreur à 6 M€ près (contrôles de l’import)."
+                }
+              ]
             }
           },
           {
@@ -2842,7 +3164,13 @@
               "source": "drees_cns_2026_ouvrage",
               "reference": "fiche 20 : p. 139 du PDF, ligne « Contrats de bonne pratique… ».",
               "date_controle": "2026-12-07",
-              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale."
+              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale.",
+              "verifications": [
+                {
+                  "source": "drees_cns",
+                  "controle": "Somme des modes égale au financement de l’offreur dans le jeu « cns_financement », financeur par financeur ; total publié du tableau égal au montant de l’offreur à 6 M€ près (contrôles de l’import)."
+                }
+              ]
             }
           },
           {
@@ -2866,7 +3194,13 @@
               "source": "drees_cns_2026_ouvrage",
               "reference": "fiche 20 : p. 139 du PDF, ligne « Autres contrats… ».",
               "date_controle": "2026-12-07",
-              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale."
+              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale.",
+              "verifications": [
+                {
+                  "source": "drees_cns",
+                  "controle": "Somme des modes égale au financement de l’offreur dans le jeu « cns_financement », financeur par financeur ; total publié du tableau égal au montant de l’offreur à 6 M€ près (contrôles de l’import)."
+                }
+              ]
             }
           }
         ]
@@ -2897,7 +3231,13 @@
               "source": "drees_cns_2026_ouvrage",
               "reference": "fiche 21 : p. 144 du PDF, ligne « Médicaments remboursables… » ; p. 144 du PDF, ligne « dont honoraires de dispensation… » (déduite).",
               "date_controle": "2026-12-07",
-              "methode": "Calculé par différence avec les autres modes, puis partagé entre « Médicaments remboursables », « Honoraires de dispensation », « Forfaits et actes » au prorata de leurs montants publiés ; même structure de financement supposée pour chacun (hypothèse). Montant publié obtenu par différence de deux lignes du tableau."
+              "methode": "Calculé par différence avec les autres modes, puis partagé entre « Médicaments remboursables », « Honoraires de dispensation », « Forfaits et actes » au prorata de leurs montants publiés ; même structure de financement supposée pour chacun (hypothèse). Montant publié obtenu par différence de deux lignes du tableau.",
+              "verifications": [
+                {
+                  "source": "drees_cns",
+                  "controle": "Somme des modes égale au financement de l’offreur dans le jeu « cns_financement », financeur par financeur ; total publié du tableau égal au montant de l’offreur à 6 M€ près (contrôles de l’import)."
+                }
+              ]
             }
           },
           {
@@ -2921,7 +3261,13 @@
               "source": "drees_cns_2026_ouvrage",
               "reference": "fiche 21 : p. 144 du PDF, ligne « dont honoraires de dispensation… ».",
               "date_controle": "2026-12-07",
-              "methode": "Calculé par différence avec les autres modes, puis partagé entre « Médicaments remboursables », « Honoraires de dispensation », « Forfaits et actes » au prorata de leurs montants publiés ; même structure de financement supposée pour chacun (hypothèse)."
+              "methode": "Calculé par différence avec les autres modes, puis partagé entre « Médicaments remboursables », « Honoraires de dispensation », « Forfaits et actes » au prorata de leurs montants publiés ; même structure de financement supposée pour chacun (hypothèse).",
+              "verifications": [
+                {
+                  "source": "drees_cns",
+                  "controle": "Somme des modes égale au financement de l’offreur dans le jeu « cns_financement », financeur par financeur ; total publié du tableau égal au montant de l’offreur à 6 M€ près (contrôles de l’import)."
+                }
+              ]
             }
           },
           {
@@ -2945,7 +3291,13 @@
               "source": "drees_cns_2026_ouvrage",
               "reference": "fiche 21 : p. 144 du PDF, ligne « Rémunérations forfaitaires et actes… ».",
               "date_controle": "2026-12-07",
-              "methode": "Calculé par différence avec les autres modes, puis partagé entre « Médicaments remboursables », « Honoraires de dispensation », « Forfaits et actes » au prorata de leurs montants publiés ; même structure de financement supposée pour chacun (hypothèse)."
+              "methode": "Calculé par différence avec les autres modes, puis partagé entre « Médicaments remboursables », « Honoraires de dispensation », « Forfaits et actes » au prorata de leurs montants publiés ; même structure de financement supposée pour chacun (hypothèse).",
+              "verifications": [
+                {
+                  "source": "drees_cns",
+                  "controle": "Somme des modes égale au financement de l’offreur dans le jeu « cns_financement », financeur par financeur ; total publié du tableau égal au montant de l’offreur à 6 M€ près (contrôles de l’import)."
+                }
+              ]
             }
           },
           {
@@ -2969,7 +3321,13 @@
               "source": "drees_cns_2026_ouvrage",
               "reference": "fiche 21 : p. 144 du PDF, ligne « Médicaments non remboursables… » ; jeu cns_financement, poste p31200.",
               "date_controle": "2026-12-07",
-              "methode": "Financement publié par la DREES pour le poste p31200 du jeu cns_financement, financeur par financeur ; montant égal, aux arrondis près, à celui du tableau cité."
+              "methode": "Financement publié par la DREES pour le poste p31200 du jeu cns_financement, financeur par financeur ; montant égal, aux arrondis près, à celui du tableau cité.",
+              "verifications": [
+                {
+                  "source": "drees_cns",
+                  "controle": "Somme des modes égale au financement de l’offreur dans le jeu « cns_financement », financeur par financeur ; total publié du tableau égal au montant de l’offreur à 6 M€ près (contrôles de l’import)."
+                }
+              ]
             }
           }
         ]
@@ -3000,7 +3358,13 @@
               "source": "drees_cns_2026_ouvrage",
               "reference": "fiche 9 : p. 77 du PDF, ligne « MCO… » ; jeu cns_financement, poste p12220.",
               "date_controle": "2026-12-07",
-              "methode": "Financement publié par la DREES pour le poste p12220 du jeu cns_financement, financeur par financeur ; montant égal, aux arrondis près, à celui du tableau cité. La DREES ne publie que le total « organismes complémentaires et ménages » de ce poste : il est partagé entre les deux selon la proportion de l’offreur la même année (estimation)."
+              "methode": "Financement publié par la DREES pour le poste p12220 du jeu cns_financement, financeur par financeur ; montant égal, aux arrondis près, à celui du tableau cité. La DREES ne publie que le total « organismes complémentaires et ménages » de ce poste : il est partagé entre les deux selon la proportion de l’offreur la même année (estimation).",
+              "verifications": [
+                {
+                  "source": "drees_cns",
+                  "controle": "Somme des modes égale au financement de l’offreur dans le jeu « cns_financement », financeur par financeur ; total publié du tableau égal au montant de l’offreur à 6 M€ près (contrôles de l’import)."
+                }
+              ]
             }
           },
           {
@@ -3024,7 +3388,13 @@
               "source": "drees_cns_2026_ouvrage",
               "reference": "fiche 9 : p. 77 du PDF, ligne « SMR… » ; jeu cns_financement, poste p12250.",
               "date_controle": "2026-12-07",
-              "methode": "Financement publié par la DREES pour le poste p12250 du jeu cns_financement, financeur par financeur ; montant égal, aux arrondis près, à celui du tableau cité. La DREES ne publie que le total « organismes complémentaires et ménages » de ce poste : il est partagé entre les deux selon la proportion de l’offreur la même année (estimation)."
+              "methode": "Financement publié par la DREES pour le poste p12250 du jeu cns_financement, financeur par financeur ; montant égal, aux arrondis près, à celui du tableau cité. La DREES ne publie que le total « organismes complémentaires et ménages » de ce poste : il est partagé entre les deux selon la proportion de l’offreur la même année (estimation).",
+              "verifications": [
+                {
+                  "source": "drees_cns",
+                  "controle": "Somme des modes égale au financement de l’offreur dans le jeu « cns_financement », financeur par financeur ; total publié du tableau égal au montant de l’offreur à 6 M€ près (contrôles de l’import)."
+                }
+              ]
             }
           },
           {
@@ -3048,7 +3418,13 @@
               "source": "drees_cns_2026_ouvrage",
               "reference": "fiche 9 : p. 77 du PDF, ligne « PSY… » ; jeu cns_financement, poste p12240.",
               "date_controle": "2026-12-07",
-              "methode": "Financement publié par la DREES pour le poste p12240 du jeu cns_financement, financeur par financeur ; montant égal, aux arrondis près, à celui du tableau cité. La DREES ne publie que le total « organismes complémentaires et ménages » de ce poste : il est partagé entre les deux selon la proportion de l’offreur la même année (estimation)."
+              "methode": "Financement publié par la DREES pour le poste p12240 du jeu cns_financement, financeur par financeur ; montant égal, aux arrondis près, à celui du tableau cité. La DREES ne publie que le total « organismes complémentaires et ménages » de ce poste : il est partagé entre les deux selon la proportion de l’offreur la même année (estimation).",
+              "verifications": [
+                {
+                  "source": "drees_cns",
+                  "controle": "Somme des modes égale au financement de l’offreur dans le jeu « cns_financement », financeur par financeur ; total publié du tableau égal au montant de l’offreur à 6 M€ près (contrôles de l’import)."
+                }
+              ]
             }
           },
           {
@@ -3072,7 +3448,13 @@
               "source": "drees_cns_2026_ouvrage",
               "reference": "fiche 9 : p. 77 du PDF, ligne « HAD… » ; jeu cns_financement, poste p12210.",
               "date_controle": "2026-12-07",
-              "methode": "Financement publié par la DREES pour le poste p12210 du jeu cns_financement, financeur par financeur ; montant égal, aux arrondis près, à celui du tableau cité. La DREES ne publie que le total « organismes complémentaires et ménages » de ce poste : il est partagé entre les deux selon la proportion de l’offreur la même année (estimation)."
+              "methode": "Financement publié par la DREES pour le poste p12210 du jeu cns_financement, financeur par financeur ; montant égal, aux arrondis près, à celui du tableau cité. La DREES ne publie que le total « organismes complémentaires et ménages » de ce poste : il est partagé entre les deux selon la proportion de l’offreur la même année (estimation).",
+              "verifications": [
+                {
+                  "source": "drees_cns",
+                  "controle": "Somme des modes égale au financement de l’offreur dans le jeu « cns_financement », financeur par financeur ; total publié du tableau égal au montant de l’offreur à 6 M€ près (contrôles de l’import)."
+                }
+              ]
             }
           },
           {
@@ -3096,7 +3478,13 @@
               "source": "drees_cns_2026_ouvrage",
               "reference": "fiche 9 : p. 77 du PDF, ligne « Dialyse… » ; jeu cns_financement, poste p12230.",
               "date_controle": "2026-12-07",
-              "methode": "Financement publié par la DREES pour le poste p12230 du jeu cns_financement, financeur par financeur ; montant égal, aux arrondis près, à celui du tableau cité. La DREES ne publie que le total « organismes complémentaires et ménages » de ce poste : il est partagé entre les deux selon la proportion de l’offreur la même année (estimation)."
+              "methode": "Financement publié par la DREES pour le poste p12230 du jeu cns_financement, financeur par financeur ; montant égal, aux arrondis près, à celui du tableau cité. La DREES ne publie que le total « organismes complémentaires et ménages » de ce poste : il est partagé entre les deux selon la proportion de l’offreur la même année (estimation).",
+              "verifications": [
+                {
+                  "source": "drees_cns",
+                  "controle": "Somme des modes égale au financement de l’offreur dans le jeu « cns_financement », financeur par financeur ; total publié du tableau égal au montant de l’offreur à 6 M€ près (contrôles de l’import)."
+                }
+              ]
             }
           },
           {
@@ -3120,7 +3508,13 @@
               "source": "drees_cns_2026_ouvrage",
               "reference": "fiche 9 : p. 77 du PDF, ligne « Médicaments en sus… » ; jeu cns_financement, poste p12300.",
               "date_controle": "2026-12-07",
-              "methode": "Financement publié par la DREES pour le poste p12300 du jeu cns_financement, financeur par financeur ; montant égal, aux arrondis près, à celui du tableau cité. Montant négatif publié pour un financeur (remises, arrondis) : mis à zéro, il réduit d’autant le mode calculé par différence."
+              "methode": "Financement publié par la DREES pour le poste p12300 du jeu cns_financement, financeur par financeur ; montant égal, aux arrondis près, à celui du tableau cité. Montant négatif publié pour un financeur (remises, arrondis) : mis à zéro, il réduit d’autant le mode calculé par différence.",
+              "verifications": [
+                {
+                  "source": "drees_cns",
+                  "controle": "Somme des modes égale au financement de l’offreur dans le jeu « cns_financement », financeur par financeur ; total publié du tableau égal au montant de l’offreur à 6 M€ près (contrôles de l’import)."
+                }
+              ]
             }
           },
           {
@@ -3144,7 +3538,13 @@
               "source": "drees_cns_2026_ouvrage",
               "reference": "fiche 9 : p. 77 du PDF, ligne « Dispositifs médicaux… » ; jeu cns_financement, poste p12100.",
               "date_controle": "2026-12-07",
-              "methode": "Financement publié par la DREES pour le poste p12100 du jeu cns_financement, financeur par financeur ; montant égal, aux arrondis près, à celui du tableau cité. Montant négatif publié pour un financeur (remises, arrondis) : mis à zéro, il réduit d’autant le mode calculé par différence."
+              "methode": "Financement publié par la DREES pour le poste p12100 du jeu cns_financement, financeur par financeur ; montant égal, aux arrondis près, à celui du tableau cité. Montant négatif publié pour un financeur (remises, arrondis) : mis à zéro, il réduit d’autant le mode calculé par différence.",
+              "verifications": [
+                {
+                  "source": "drees_cns",
+                  "controle": "Somme des modes égale au financement de l’offreur dans le jeu « cns_financement », financeur par financeur ; total publié du tableau égal au montant de l’offreur à 6 M€ près (contrôles de l’import)."
+                }
+              ]
             }
           },
           {
@@ -3168,7 +3568,13 @@
               "source": "drees_cns_2026_ouvrage",
               "reference": "fiche 9 : p. 77 du PDF, ligne « Cures thermales… » ; jeu cns_financement, poste p12500.",
               "date_controle": "2026-12-07",
-              "methode": "Financement publié par la DREES pour le poste p12500 du jeu cns_financement, financeur par financeur ; montant égal, aux arrondis près, à celui du tableau cité."
+              "methode": "Financement publié par la DREES pour le poste p12500 du jeu cns_financement, financeur par financeur ; montant égal, aux arrondis près, à celui du tableau cité.",
+              "verifications": [
+                {
+                  "source": "drees_cns",
+                  "controle": "Somme des modes égale au financement de l’offreur dans le jeu « cns_financement », financeur par financeur ; total publié du tableau égal au montant de l’offreur à 6 M€ près (contrôles de l’import)."
+                }
+              ]
             }
           },
           {
@@ -3192,7 +3598,13 @@
               "source": "drees_cns_2026_ouvrage",
               "reference": "fiche 9 : p. 77 du PDF, ligne « Honoraires des praticiens… ».",
               "date_controle": "2026-12-07",
-              "methode": "Calculé par différence : financement de l’offreur moins celui de ses autres modes, financeur par financeur. Le montant obtenu égale, aux arrondis près, celui du tableau cité."
+              "methode": "Calculé par différence : financement de l’offreur moins celui de ses autres modes, financeur par financeur. Le montant obtenu égale, aux arrondis près, celui du tableau cité.",
+              "verifications": [
+                {
+                  "source": "drees_cns",
+                  "controle": "Somme des modes égale au financement de l’offreur dans le jeu « cns_financement », financeur par financeur ; total publié du tableau égal au montant de l’offreur à 6 M€ près (contrôles de l’import)."
+                }
+              ]
             }
           },
           {
@@ -3216,7 +3628,13 @@
               "source": "drees_cns_2026_ouvrage",
               "reference": "fiche 9 : p. 77 du PDF, ligne « Contrats et assimilés… ».",
               "date_controle": "2026-12-07",
-              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale."
+              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale.",
+              "verifications": [
+                {
+                  "source": "drees_cns",
+                  "controle": "Somme des modes égale au financement de l’offreur dans le jeu « cns_financement », financeur par financeur ; total publié du tableau égal au montant de l’offreur à 6 M€ près (contrôles de l’import)."
+                }
+              ]
             }
           },
           {
@@ -3240,7 +3658,13 @@
               "source": "drees_cns_2026_ouvrage",
               "reference": "fiche 9 : p. 77 du PDF.",
               "date_controle": "2026-12-07",
-              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale."
+              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale.",
+              "verifications": [
+                {
+                  "source": "drees_cns",
+                  "controle": "Somme des modes égale au financement de l’offreur dans le jeu « cns_financement », financeur par financeur ; total publié du tableau égal au montant de l’offreur à 6 M€ près (contrôles de l’import)."
+                }
+              ]
             }
           }
         ]
@@ -3256,6 +3680,12 @@
           "source": "plfss_2026_annexe6",
           "reference": "PLFSS 2026, annexe 6, p. 20 à 22 du PDF (financements 2024, moins la part des cliniques) ; comptes de la santé 2026, poste p11000, financeur f110.",
           "date_controle": "2026-12-07",
+          "verifications": [
+            {
+              "source": "drees_cns",
+              "controle": "Rapproché du financement par la Sécurité sociale des CHU et CHR, des centres hospitaliers et des ESPIC (poste p11000, f110) : écart affiché, non réparti ; voir « Écarts et incohérences »."
+            }
+          ],
           "methode": "Total des financements de l’Assurance maladie au secteur ex-DG en 2024 reconstitué ci-dessus (champ de l’ONDAM, valorisation des recettes), comparé au financement par la Sécurité sociale des CHU et CHR, des centres hospitaliers et des ESPIC dans les comptes de la santé (champ de la CSBM, coût de production, unités de soins de longue durée exclues). L’écart est affiché, non réparti : seules les parts sont appliquées.",
           "explication": {
             "valeurs": {"deficit_hopitaux_publics": 2.9, "non_explique": 1.8574},
@@ -3547,6 +3977,12 @@
           "source": "plfss_2026_annexe6",
           "reference": "PLFSS 2026, annexe 6, p. 20 à 22 du PDF (financements 2024, moins la part des cliniques) ; comptes de la santé 2026, poste p11000, financeur f110.",
           "date_controle": "2026-12-07",
+          "verifications": [
+            {
+              "source": "drees_cns",
+              "controle": "Rapproché du financement par la Sécurité sociale des CHU et CHR, des centres hospitaliers et des ESPIC (poste p11000, f110) : écart affiché, non réparti ; voir « Écarts et incohérences »."
+            }
+          ],
           "methode": "Total des financements de l’Assurance maladie au secteur ex-DG en 2024 reconstitué ci-dessus (champ de l’ONDAM, valorisation des recettes), comparé au financement par la Sécurité sociale des CHU et CHR, des centres hospitaliers et des ESPIC dans les comptes de la santé (champ de la CSBM, coût de production, unités de soins de longue durée exclues). L’écart est affiché, non réparti : seules les parts sont appliquées.",
           "explication": {
             "valeurs": {"deficit_hopitaux_publics": 2.9, "non_explique": 1.8574},
@@ -3838,6 +4274,12 @@
           "source": "plfss_2026_annexe6",
           "reference": "PLFSS 2026, annexe 6, p. 20 à 22 du PDF (financements 2024, moins la part des cliniques) ; comptes de la santé 2026, poste p11000, financeur f110.",
           "date_controle": "2026-12-07",
+          "verifications": [
+            {
+              "source": "drees_cns",
+              "controle": "Rapproché du financement par la Sécurité sociale des CHU et CHR, des centres hospitaliers et des ESPIC (poste p11000, f110) : écart affiché, non réparti ; voir « Écarts et incohérences »."
+            }
+          ],
           "methode": "Total des financements de l’Assurance maladie au secteur ex-DG en 2024 reconstitué ci-dessus (champ de l’ONDAM, valorisation des recettes), comparé au financement par la Sécurité sociale des CHU et CHR, des centres hospitaliers et des ESPIC dans les comptes de la santé (champ de la CSBM, coût de production, unités de soins de longue durée exclues). L’écart est affiché, non réparti : seules les parts sont appliquées.",
           "explication": {
             "valeurs": {"deficit_hopitaux_publics": 2.9, "non_explique": 1.8574},

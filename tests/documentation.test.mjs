@@ -14,14 +14,14 @@ import { lireEtat, ecrireEtat } from '../src/etat.js';
 import { idsOrganismes } from '../src/organismes.js';
 import { fmt } from '../src/format.js';
 import { STATUTS } from '../src/statut.js';
-import { assemblerSourcesMethodes, valeursDocumentation, fourchettesAffichables, decrireChemin, FICHIERS_CHIFFRES, DESCRIPTEURS } from '../src/sources-methodes.js';
+import { assemblerSourcesMethodes, valeursDocumentation, fourchettesAffichables, decrireChemin, FICHIERS_CHIFFRES, FICHIERS_HORS_DIAGRAMME, DESCRIPTEURS } from '../src/sources-methodes.js';
 import { SIGNATURE, ADRESSE, citer } from '../src/documentation/citation.js';
 
 // Décision de l'auteur (6 décembre 2026) : signature « Raphaël Veil » seule partout ;
 // la mention suivante figure une seule fois, dans la page « À propos ».
 const MENTION = 'Travail réalisé à titre personnel. Il n’engage aucune institution.';
 
-const PAGES = ['lisez-moi.html', 'guide.html', 'sources-et-methodes.html', 'limites.html', 'versions.html', 'a-propos.html'];
+const PAGES = ['lisez-moi.html', 'guide.html', 'sources-et-methodes.html', 'limites.html', 'ecarts.html', 'versions.html', 'a-propos.html'];
 const FICHIERS_AUTEUR = [...PAGES, 'README.md', 'CITATION.cff', 'JOURNAL.md', 'docs/mise-a-jour.md'];
 const FICHIERS_DOC = [...FICHIERS_AUTEUR, 'assets/documentation.css', 'src/sources-methodes.js', 'src/documentation/page.js', 'src/documentation/rendu.js', 'src/documentation/citation.js'];
 
@@ -29,7 +29,7 @@ const ancres = html => new Set([...html.matchAll(/\sid="([^"]+)"/g)].map(m => m[
 const liens = html => [...html.matchAll(/<a\s[^>]*href="([^"]+)"/g)].map(m => m[1]);
 const sansBalises = html => html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<[^>]+>/g, ' ');
 
-test('les six pages existent, avec langue, titre hiérarchisé et feuille de style dédiée', () => {
+test('les sept pages existent, avec langue, titre hiérarchisé et feuille de style dédiée', () => {
   for (const p of PAGES) {
     const h = lireTexte(p);
     assert.match(h, /<html lang="fr">/, p);
@@ -147,7 +147,8 @@ test('aucune adresse électronique, aucune fonction ni employeur, aucun identifi
 });
 
 test('aucun montant écrit à la main dans les textes de la documentation', () => {
-  for (const p of ['lisez-moi.html', 'guide.html', 'a-propos.html']) {
+  // depuis la version 0.28.0, aussi le texte fixe de la page « Écarts et incohérences » (ses montants sont lus dans data/ecarts.json)
+  for (const p of ['lisez-moi.html', 'guide.html', 'a-propos.html', 'ecarts.html']) {
     const t = sansBalises(lireTexte(p));
     assert.ok(!/\d[\d  ,.]*\s*(Md€|M€|milliards?|millions?)/.test(t), `${p} : montant`);
     assert.ok(!/\d\s*%/.test(t.replace(/100\s*%/g, '')), `${p} : pourcentage écrit à la main`);
@@ -300,7 +301,8 @@ test('sources et méthodes : tous les fichiers de data/ à enregistrements chiff
   const avecEnregistrements = fs.readdirSync(path.join(RACINE, 'data')).filter(f => f.endsWith('.json')).map(f => f.replace(/\.json$/, ''))
     .filter(f => listerEnregistrements(lireJson(`data/${f}.json`), f).length > 0);
   assert.ok(avecEnregistrements.includes('perspective'));
-  assert.deepEqual(avecEnregistrements.filter(f => !FICHIERS_CHIFFRES.includes(f)), [], 'fichier de data/ à enregistrements chiffrés absent de DESCRIPTEURS (src/sources-methodes.js)');
+  assert.deepEqual(avecEnregistrements.filter(f => !FICHIERS_CHIFFRES.includes(f) && !FICHIERS_HORS_DIAGRAMME.includes(f)), [], 'fichier de data/ à enregistrements chiffrés absent de DESCRIPTEURS (src/sources-methodes.js)');
+  assert.deepEqual(FICHIERS_HORS_DIAGRAMME, ['ecarts']);
   assert.deepEqual(FICHIERS_CHIFFRES, Object.keys(DESCRIPTEURS));
   // la perspective figure dans le décompte, le registre et les listes
   const r = assemblerSourcesMethodes(donnees);
@@ -357,6 +359,9 @@ test('pages dans un navigateur : chargement, aucune requête externe, pas de dé
             assert.ok(await page.locator('#derivees tbody tr').count() >= 10);
           }
           if (p === 'limites.html') assert.ok(await page.locator('#limites-texte li').count() >= 5);
+          if (p === 'limites.html') assert.ok(await page.locator('#limites-texte a[href^="ecarts.html#"]').count() >= 1, 'renvoi vers les écarts');
+          if (p === 'ecarts.html') assert.ok(await page.locator('#ecarts-texte section.ecart-point').count() >= 10);
+          if (p === 'sources-et-methodes.html') assert.ok(await page.locator('#verifications-liste tbody tr').count() >= 10);
           if (p === 'versions.html') {
             // le journal, de la plus récente à la plus ancienne version ; la version en ligne signalée
             const site = lireJson('data/site.json');
@@ -388,7 +393,7 @@ test('application : pied signé avec liens de documentation, signature dans les 
       assert.ok(texte.includes(SIGNATURE), nom + ' : signature');
       assert.ok(!texte.includes(MENTION) && !/médecin|titre personnel/.test(texte), nom + ' : pied : le nom seul');
       assert.match(texte, /Version \d+\.\d+\.\d+/);
-      for (const [lib, href] of [['Lisez-moi', 'lisez-moi.html'], ['Guide', 'guide.html'], ['Sources et méthodes', 'sources-et-methodes.html'], ['Limites', 'limites.html'], ['Versions', 'versions.html'], ['À propos', 'a-propos.html']]) {
+      for (const [lib, href] of [['Lisez-moi', 'lisez-moi.html'], ['Guide', 'guide.html'], ['Sources et méthodes', 'sources-et-methodes.html'], ['Limites', 'limites.html'], ['Écarts et incohérences', 'ecarts.html'], ['Versions', 'versions.html'], ['À propos', 'a-propos.html']]) {
         assert.equal(await pied.locator(`a[href="${href}"]`, { hasText: lib }).count(), 1, `${nom} : lien ${lib}`);
       }
       assert.equal(await page.locator('.hf-entete .chapo a[href="lisez-moi.html"]').count(), 1);

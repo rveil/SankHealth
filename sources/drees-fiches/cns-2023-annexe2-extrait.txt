@@ -1,0 +1,67 @@
+===== Page 1 du PDF =====
+                                                           Annexe 2 > La méthodologie des comptes de la santé
+             Annexe 2
+Annexe 2 •   La méthodologie des comptes de la santé
+
+
+         Évaluer la dépense de santé nécessite de valoriser chacun des soins et biens médicaux consommés. Les
+         comptes de la santé s’appuient pour cela sur les concepts de la comptabilité nationale, qui distingue deux
+         types de biens et de services.
+          Les biens et les services « marchands » sont produits dans l’objectif d’être vendus sur le marché à un prix
+            garantissant un revenu suffisant au producteur pour couvrir a minima les coûts de production (rémunéra-
+            tions du personnel, achats des matières premières et des biens courants, loyers, impôts sur la production,
+            etc.). Dans les comptes de la santé, l’ensemble des soins ambulatoires et des soins en clinique privée
+            sont classés dans cette catégorie. La valeur retenue pour ces biens et services est le prix facturé hors
+            impôt sur produit, auquel sont rajoutées d’éventuelles subventions reçues par le producteur, au motif que
+            la prise en compte de ces subventions permet de mieux approcher la valeur économique du produit. Sur
+            ce dernier point, la définition diffère de celle du cadre central des comptes nationaux (qui évalue la con-
+            sommation au prix facturé TTC). Les conventions internationales établies par l’OCDE et Eurostat au sein
+            du System of Health Accounts (SHA) retiennent ainsi une définition spécifique de la consommation, jugée
+            plus adaptée à décrire les spécificités du secteur de la santé. Cette « consommation de soins ajustée »
+            intègre ainsi les subventions sur produits versées aux professionnels ou établissement de santé. Avec la
+            crise sanitaire liée au Covid-19, le nombre de dispositifs d’aide s’est élargi, créant une divergence plus
+            importante entre l’agrégat français, assis sur les concepts de la comptabilité nationale, et son pendant
+            international. Pour cette raison, le champ de la CSBM a été modifié à l’occasion de l’édition 2022 des
+            comptes de la santé : celui-ci est désormais calé sur les conventions SHA et intègre les subventions ver-
+            sées au secteur de la santé (notamment la prise en charge des cotisations des praticiens et auxiliaires
+            médicaux notamment). À titre exceptionnel et conformément aux instructions d’Eurostat et de l’OCDE aux
+            producteurs des données SHA, les subventions d’exploitation versées au secteur marchand dans le cadre
+            de la crise sanitaire en 2021 et 2022 (compensation des pertes de revenus liées aux mesures sanitaires)
+            ont également été intégrées au champ de la consommation de soins.
+          À l’inverse, les biens et les services « non marchands » sont produits sans objectif d’être vendus à un prix
+            garantissant un revenu suffisant au producteur. L’activité de production « non marchande » ne vise donc
+            pas à être économiquement rentable. Ces produits sont fournis en comptabilité nationale par les adminis-
+            trations publiques ou les organisations à but non lucratif (associations, etc.). Les prix affichés des biens et
+            services non marchands, lorsqu’ils existent, sont considérés comme « économiquement non significatifs »
+            et ne sont donc pas retenus pour estimer leur valeur économique « réelle ». Cette dernière est estimée
+            par la somme des coûts impliqués dans le processus de production (principalement les salaires versés et
+            les consommations intermédiaires, y compris autres impôts à la production nets des subventions d’exploi-
+            tation). En comptabilité nationale, les soins hospitaliers publics sont assimilés à des services non mar-
+            chands.
+
+         Les soins ambulatoires
+         Pour établir la consommation des soins ambulatoires, les comptes de la santé reposent principalement sur
+         les tableaux de centralisation des données comptables (TCDC) des différents régimes obligatoires de l’As-
+         surance maladie (régime général incluant la fonction publique, la Mutualité sociale agricole [MSA] et quinze
+         autres régimes spéciaux). Ces données comptables retracent les versements de l’Assurance maladie aux
+         professionnels de santé, aux distributeurs de biens médicaux et aux établissements de santé ainsi que les
+         remboursements de soins effectués par la Sécurité sociale aux assurés. Elles renseignent également, pour
+         une année donnée, les transferts au profit des professionnels de santé (rémunération sur objectifs de santé
+         publique [ROSP], rémunération sur contrat, etc.) et les dotations aux provisions permettant d’estimer les
+         dépenses qui n’ont pas encore été remboursées à la date de la clôture du compte (le concept de dépenses
+         en date de soins étant privilégié).
+
+         À compter de l’édition 2022 des comptes de la santé, la consommation de soins ambulatoire inclut également
+         les subventions sur les produits versés au secteur de la santé ainsi que les subventions sur la production
+         mise en œuvre lors de la crise sanitaire liée au Covid-19. S’agissant des soins ambulatoires, ces subventions
+         recouvrent :
+            ‒ la prise en charge des cotisations maladie et vieillesse des praticiens de santé exerçant en libéral. Les
+              praticiens libéraux ne s’acquittent que d’une partie de leurs cotisations sociales, le complément étant
+              financé par l’Assurance maladie ;
+            ‒ l’aide à la télétransmission. Il s’agit d’une aide versée par l’Assurance maladie pour inciter les praticiens
+              libéraux à transmettre leurs feuilles de soins de manière informatisée ;
+
+
+
+                                          Les dépenses de santé en 2022 > Édition 2023 > DREES                        239
+
