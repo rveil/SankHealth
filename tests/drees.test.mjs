@@ -30,7 +30,7 @@ test('les données servies sont celles que l’import recalcule depuis l’extra
 });
 
 test('la nomenclature de la DREES est additive : postes feuilles = CSBM, CSBM + hors CSBM = DCSi', () => {
-  const feuilles = [...new Set(consommation.offreurs.flatMap(o => o.drees.postes))];
+  const feuilles = [...new Set(consommation.offreurs.filter(o => o.drees).flatMap(o => o.drees.postes))];
   const hors = consommation.postes_hors_csbm.filter(p => p.drees).flatMap(p => p.drees.postes);
   for (const annee of ANNEES) for (const code of ['f000', 'f110', 'f120', 'f200', 'f300']) {
     const s = feuilles.reduce((t, p) => t + (montantsPoste(table, annee, p)[code] || 0), 0);
@@ -42,15 +42,17 @@ test('la nomenclature de la DREES est additive : postes feuilles = CSBM, CSBM + 
 
 test('chaque poste feuille de la CSBM est rattaché à un offreur et un seul groupe d’offreurs', () => {
   const vus = {};
-  for (const o of consommation.offreurs) for (const p of o.drees.postes) (vus[p] = vus[p] || new Set()).add(o.drees.postes.join('+'));
+  for (const o of consommation.offreurs.filter(x => x.drees)) for (const p of o.drees.postes) (vus[p] = vus[p] || new Set()).add(o.drees.postes.join('+'));
   for (const [p, groupes] of Object.entries(vus)) assert.equal(groupes.size, 1, p);
 });
 
 test('statut honnête : officiel si un seul poste repris tel quel, estimé s’il est réparti par un poids', () => {
+  // offreurs dont une part est retirée vers les structures d'exercice coordonné : estimés
+  const retires = new Set(['mg', 'ms', 'ide', 'mk', 'sage_femmes', 'autres_ps', 'dentistes']);
   for (const o of [...consommation.offreurs, ...consommation.postes_hors_csbm.filter(p => p.drees)]) {
     const s = o.financement.statut;
-    if (o.drees.poids) assert.equal(s, 'estime', o.id);
-    else if (o.drees.postes.length > 1 || o.drees.report_negatif || consommation.offreurs.some(x => x.drees.report_negatif && x.drees.report_negatif.vers === o.id)) assert.equal(s, 'calcule', o.id);
+    if (!o.drees || o.drees.poids || retires.has(o.id)) assert.equal(s, 'estime', o.id);
+    else if (o.drees.postes.length > 1 || o.drees.report_negatif || consommation.offreurs.some(x => x.drees && x.drees.report_negatif && x.drees.report_negatif.vers === o.id)) assert.equal(s, 'calcule', o.id);
     if (s !== 'officiel') assert.ok(o.financement.methode && o.financement.methode.length > 20, `${o.id} : méthode`);
   }
 });
@@ -70,7 +72,14 @@ test('statut affiché : financeurs et regroupements calés sur des postes publi�
     for (const id of ['agg_es_pub', 'agg_espic']) assert.equal(agrege.nodes[id].prov.statut, 'estime', `${annee} ${id}`);
     const p11000 = modele.buildGraph(annee, { detailOff: true });
     assert.ok(Math.abs(agrege.nodes.agg_es_pub.value + agrege.nodes.agg_espic.value - ['chu_chr', 'ch', 'espic'].reduce((t, id) => t + p11000.nodes[id].value, 0)) < 1e-9, `${annee} somme du poste`);
-    assert.equal(agrege.nodes.agg_med.prov.statut, 'calcule', `${annee} agg_med (somme de postes)`);
+    // médecins : postes publiés moins la part estimée des centres de santé et des structures territoriales
+    assert.equal(agrege.nodes.agg_med.prov.statut, 'estime', `${annee} agg_med`);
+    // structures d'exercice coordonné : total publié (p21400 + lignes des médecins), découpage estimé
+    const ec = agrege.nodes.agg_exercice_coordonne;
+    assert.equal(ec.prov.statut, 'calcule', `${annee} agg_exercice_coordonne`);
+    assert.ok(!ec.fourchette, `${annee} : pas de fourchette sur un total publié`);
+    assert.ok(Math.abs(ec.value - consommation.regroupements_offreurs.find(r => r.id === 'agg_exercice_coordonne').total.par_annee[annee]) < 5e-5, `${annee} total publié (arrondis des morceaux au millier d’euros)`);
+    for (const l of agrege.links.filter(x => x.b === 'agg_exercice_coordonne')) assert.equal(l.prov.statut, 'estime', `${annee} ${l.a} → catégorie`);
     const detaille = modele.buildGraph(annee, { detailOff: true, detailFin: true });
     for (const id of ['amo', 'etat']) assert.equal(detaille.nodes[id].prov.statut, 'officiel', `${annee} ${id}`);
     for (const id of ['chu_chr', 'ch', 'espic']) assert.equal(detaille.nodes[id].prov.statut, 'estime', `${annee} ${id}`);

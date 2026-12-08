@@ -252,6 +252,15 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 .hf-explorer-ligne .part.champ { color: var(--muted); font-size: 12px; text-align: right; }
 .hf-organismes { margin-top: 14px; }
 .hf-organismes h4 { font-size: 13px; margin: 12px 0 4px; color: var(--ink); }
+/* repères hors champ des structures d'exercice coordonné (0.31.0) */
+.hf-repere-serie { margin: 8px 0 12px; }
+.hf-repere-serie h4 { font-size: 12.5px; margin: 6px 0 2px; color: var(--ink); }
+.hf-reperes-table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin: 4px 0; }
+.hf-reperes-table th, .hf-reperes-table td { padding: 4px 6px; border-bottom: 1px solid var(--line); text-align: right; vertical-align: top; }
+.hf-reperes-table thead th { font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.hf-reperes-table th[scope=row], .hf-reperes-table thead th:first-child { text-align: left; font-weight: 600; }
+.hf-reperes-table td:last-child, .hf-reperes-table thead th:last-child { text-align: left; color: var(--muted); }
+.hf-reperes-table tr.annee-vue th, .hf-reperes-table tr.annee-vue td { background: var(--accentSoft); }
 .hf-organismes-table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin: 6px 0; }
 .hf-organismes-table th, .hf-organismes-table td { padding: 5px 6px; border-bottom: 1px solid var(--line); text-align: right; vertical-align: top; }
 .hf-organismes-table thead th { font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
@@ -550,7 +559,7 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
   .hf-menu { position: static; }
   .hf-menu-liste { left: 16px; right: 16px; top: auto; margin-top: 5px; min-width: 0; }
   .hf-groupe { flex-wrap: wrap; }
-  .hf-select { max-width: 100%; }
+  .hf-select { max-width: calc(100vw - 32px); min-width: 0; text-overflow: ellipsis; }
   .hf-puce, .hf-outil, .hf-annees .hf-puce, .hf-choix { padding: 7px 11px; }
   .hf-etiquette { padding: 7px 10px 7px 12px; }
   .hf-scene { flex: none; height: max(300px, 62vh); min-height: 0; }

@@ -39,7 +39,9 @@
     "SGAM Malakoff Humanis": {"court": "Malakoff Humanis"},
     "Syndicat national de l’industrie des technologies médicales (Snitem)": {"court": "Snitem"},
     "Urssaf Caisse nationale (ex-Acoss)": {"court": "Urssaf"},
-    "Vivalto Santé": {"court": "Vivalto Santé"}
+    "Vivalto Santé": {"court": "Vivalto Santé"},
+    "Sénat": {"court": "Sénat"},
+    "Inspection générale des affaires sociales (IGAS)": {"court": "IGAS"}
   },
   "sources": {
     "drees_cns": {
@@ -1047,6 +1049,61 @@
       "url": "https://www.ccomptes.fr/sites/default/files/2024-06/20240513-Organisation_territoriale-soins-premier-recours.pdf",
       "date_consultation": "2026-12-08",
       "note": "Montants versés en 2022 au titre de l’accord conventionnel interprofessionnel des maisons de santé (125 M€, p. 71 et 168 du PDF ; confirmés par la réponse de la Cnam, p. 174) et des CPTS (105,8 M€, p. 72). Relevé par l’inventaire des sources de l’exercice coordonné (7 décembre 2026) ; PDF téléchargé de nouveau le 8 décembre 2026, même empreinte ; extrait dans sources/ccomptes/premier-recours-2024-extrait.txt (voir LISEZMOI)."
+    },
+    "open_damir": {
+      "libelle": "Assurance Maladie — Open DAMIR, dépenses d’assurance maladie inter-régimes (2021 à 2025)",
+      "organisme": "Caisse nationale de l’Assurance Maladie (Cnam)",
+      "titre": "Open DAMIR : base complète des dépenses d’assurance maladie inter-régimes, fichiers mensuels (mois de traitement)",
+      "edition": "Fichiers mensuels de janvier 2021 à décembre 2025 ; lexique du 1er juillet 2021",
+      "url": "https://open-data-assurance-maladie.ameli.fr/depenses/download.php?Dir_Rep=Open_DAMIR&Annee=2024",
+      "date_consultation": "2026-12-08",
+      "consultations": ["2026-12-07", "2026-12-08"],
+      "note": "Usage confirmé par l’auteur (données ouvertes, Licence Ouverte / Etalab 2.0 ; aucune donnée du SNDS). Fichiers bruts lus en flux et non conservés ; agrégats sur les centres de santé (établissement exécutant de catégorie 2206) et les rémunérations de structure dans sources/open-damir/ (scripts, empreintes, synthèses par année ; voir LISEZMOI). Montants des remboursements traités dans l’année (mois de traitement), non de l’année de soins ; ni le type de centre, ni la part des complémentaires et des ménages n’y figurent."
+    },
+    "igas_cds_2025": {
+      "libelle": "IGAS — Évaluation du modèle économique des centres de santé pluriprofessionnels (annexes, 2025)",
+      "organisme": "Inspection générale des affaires sociales (IGAS)",
+      "titre": "Évaluation du modèle économique des centres de santé pluriprofessionnels, rapport n° 2023-034R, et ses annexes",
+      "edition": "Mars 2024, publié en février 2025",
+      "url": "https://www.igas.gouv.fr/sites/igas/files/2025-02/Rapport%20Igas%20-%20Centres%20de%20Sant%C3%A9%20pluriprofessionnels%20annexes_0.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "Annexes : honoraires des centres médicaux et polyvalents (tableau 8, p. 23 du PDF, d’où la clé de 39 % des actes), financements des centres pluriprofessionnels (tableau 83, p. 125), part des charges de personnel dans les charges d’exploitation (p. 124). Plateforme déclarative e-CDS : champ partiel, minorant. Extraits dans sources/igas/ (voir LISEZMOI)."
+    },
+    "cnam_charges_produits_2025": {
+      "libelle": "Assurance Maladie — Rapport « Charges et produits » pour 2025 (juillet 2024)",
+      "organisme": "Caisse nationale de l’Assurance Maladie (Cnam)",
+      "titre": "Améliorer la qualité du système de santé et maîtriser les dépenses : propositions de l’Assurance Maladie pour 2025 (rapport charges et produits)",
+      "edition": "Juillet 2024 (425 pages)",
+      "url": null,
+      "date_consultation": "2026-12-08",
+      "note": "PDF fourni par l’auteur (le site assurance-maladie.ameli.fr opposait une vérification anti-robot aux requêtes automatiques) ; publié par la Cnam, rubrique des rapports « Charges et produits ». Rémunération spécifique des centres de santé au titre de 2021, 2022 et 2023 (p. 212 du PDF) et par type de centre en 2023 (tableau 22, p. 212) ; ACI des maisons de santé au titre de 2023 (tableau 25, p. 216). Extrait dans sources/assurance-maladie-rapports/ (voir LISEZMOI)."
+    },
+    "cnam_aci_msp_2024": {
+      "libelle": "Assurance Maladie — Négociations ACI MSP, séance d’ouverture (6 décembre 2024)",
+      "organisme": "Caisse nationale de l’Assurance Maladie (Cnam)",
+      "titre": "Négociations conventionnelles ACI MSP — séance d’ouverture, présentation aux partenaires conventionnels",
+      "edition": "6 décembre 2024",
+      "url": "https://lesgeneralistes-csmf.fr/download/209/agocd-14-mars-2025/25419/aci-msp-presentation-ouverture-nego-06-12-2024-2.pdf",
+      "date_consultation": "2026-12-08",
+      "note": "Présentation de la Cnam publiée par un syndicat signataire. Rémunération ACI MSP au titre de chaque exercice, 2018 à 2023 (p. 14 du PDF). Extrait dans sources/cnam-commissions-paritaires/ (voir LISEZMOI)."
+    },
+    "ccomptes_2026_medecin_traitant": {
+      "libelle": "Cour des comptes — Le dispositif du médecin traitant (septembre 2026)",
+      "organisme": "Cour des comptes",
+      "titre": "Le dispositif du médecin traitant, communication à la commission des affaires sociales de l’Assemblée nationale",
+      "edition": "Septembre 2026",
+      "url": "https://www.ccomptes.fr/sites/default/files/2026-09/20260930-Dispositif-du-medecin-traitant.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "ACI des maisons de santé en 2024 (181 M€, p. 91 du PDF) ; rémunérations forfaitaires collectives des centres médicaux et polyvalents en 2024 (74 M€, p. 91). Extrait dans sources/ccomptes/ (voir LISEZMOI)."
+    },
+    "senat_2025_cpts": {
+      "libelle": "Sénat — Financement des CPTS, rapport d’information n° 32 (octobre 2025)",
+      "organisme": "Sénat",
+      "titre": "Financement des CPTS : pour un contrôle au service de l’action des professionnels de santé, rapport d’information n° 32 (2025-2026) de la MECSS",
+      "edition": "15 octobre 2025",
+      "url": "https://www.senat.fr/rap/r25-032/r25-0321.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "Sommes versées aux CPTS : 105,8 M€ en 2022 et 121 M€ en 2023 (p. 6 et 27 du PDF, chiffre de la Cnam). Extrait dans sources/senat/ (voir LISEZMOI)."
     }
   }
 }

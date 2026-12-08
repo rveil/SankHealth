@@ -65,7 +65,8 @@ test('téléphone et tablette', { skip: SAUT, timeout: 240000 }, async t => {
         // toucher un nœud : sélection (infobulle, bandeau), fiche repliée en barre au bas de l'écran
         const noeud = page.locator('[data-noeud="agg_es_pub"]');
         const toucher = async () => {
-          await noeud.scrollIntoViewIfNeeded();
+          // au milieu de l'écran : hors de la barre de la fiche repliée, en bas
+          await noeud.evaluate(e => e.scrollIntoView({ block: 'center' }));
           const r = await noeud.locator('rect').first().boundingBox();
           await page.touchscreen.tap(r.x + r.width / 2, r.y + Math.min(r.height / 2, 20));
         };

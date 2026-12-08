@@ -40,6 +40,17 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { versTexte } from './json.mjs';
 import { lireExtrait, montantsPoste, FINANCEURS_DREES } from './importer-drees.mjs';
+import { calculer as calculerEC, MEMBRES as MEMBRES_EC } from './exercice-coordonne.mjs';
+
+// Structures d'exercice coordonné (version 0.31.0) : les offreurs d'origine
+// sont diminués de la part des centres de santé et des structures
+// territoriales. Le contrôle des totaux publiés se fait sur le montant avant
+// retrait ; le mode « transfere » (lignes « Structures territoriales ») sort
+// des modes de l'offreur ; la part des centres est retirée des modes « reste »
+// (honoraires), faute de ventilation publiée des centres par mode.
+let CALC_EC = null;
+const retraitEC = id => { CALC_EC = CALC_EC || calculerEC(); return CALC_EC.retraits[id] || null; };
+const morceauxEC = (id, a, membres) => { CALC_EC = CALC_EC || calculerEC(); return CALC_EC.morceaux.filter(x => x.offreur === id && x.annee === String(a) && membres.includes(x.membre)); };
 
 const RACINE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const SOURCE = 'drees_cns_2026_ouvrage';
@@ -100,7 +111,7 @@ export const OFFREURS = [
         description: 'Rémunérations de la permanence des soins ambulatoire (PDSA) : astreintes et régulation. ' + T.contratsDef },
       { id: 'assistants', libelle: 'Aide à l’embauche d’assistants médicaux', court: 'Assistants médicaux', groupe: 'forfaits', regle: 'amo', lignes: [L(92, 'Aide à l\'embauche', [26, 40, 64, 91, 109])],
         description: 'Aide conventionnelle à l’emploi d’un assistant médical. ' + T.contratsDef },
-      { id: 'structures', libelle: 'Structures territoriales de santé (CPTS et MSP)', court: 'CPTS et MSP', groupe: 'forfaits', regle: 'amo', lignes: [L(92, 'Structures territoriales', [37, 61, 73, 95, 66])], exercice_coordonne: true,
+      { id: 'structures', libelle: 'Structures territoriales de santé (CPTS et MSP)', court: 'CPTS et MSP', groupe: 'forfaits', regle: 'amo', lignes: [L(92, 'Structures territoriales', [37, 61, 73, 95, 66])], exercice_coordonne: true, transfere: ['msp', 'cpts'],
         description: 'Rémunérations liées aux maisons de santé pluriprofessionnelles (MSP) et aux communautés professionnelles territoriales de santé (CPTS), notamment au titre de leurs accords conventionnels interprofessionnels (ACI MSP, ACI CPTS), pour la part que les comptes de la santé rattachent aux médecins généralistes. Les comptes de la santé ne publient pas le total de ces accords, toutes professions confondues.' },
       { id: 'experimentations', libelle: 'Expérimentations d’organisations innovantes (article 51)', court: 'Article 51', groupe: 'forfaits', regle: 'amo', lignes: [L(92, 'Expérimentation d\'organisations', [12, 32, 47, 52, 57])], exercice_coordonne: true,
         description: 'Financements des expérimentations d’organisations innovantes en santé (article 51 de la loi de financement de la sécurité sociale pour 2018), pour la part rattachée aux médecins généralistes.' },
@@ -126,7 +137,7 @@ export const OFFREURS = [
         description: 'Forfaits techniques rémunérant l’équipement lourd (scanner, IRM, tomographie par émission de positons), facturés en sus des honoraires.' },
       { id: 'rosp', libelle: 'Rémunérations sur objectifs, contrats et intéressement', court: 'ROSP et contrats', groupe: 'forfaits', regle: 'amo', lignes: [L(99, 'Rémunérations sur objectifs', [107, 124, 136, 149, 159])],
         description: 'Rémunération sur objectifs de santé publique, forfait structure, contrats démographiques et d’intéressement. ' + T.contratsDef },
-      { id: 'structures', libelle: 'Structures territoriales de santé (CPTS et MSP)', court: 'CPTS et MSP', groupe: 'forfaits', regle: 'amo', lignes: [L(99, 'Structures territoriales', [20, 37, 51, 69, 56])], exercice_coordonne: true,
+      { id: 'structures', libelle: 'Structures territoriales de santé (CPTS et MSP)', court: 'CPTS et MSP', groupe: 'forfaits', regle: 'amo', lignes: [L(99, 'Structures territoriales', [20, 37, 51, 69, 56])], exercice_coordonne: true, transfere: ['msp', 'cpts'],
         description: 'Rémunérations liées aux MSP et aux CPTS, notamment au titre de leurs accords conventionnels interprofessionnels (ACI), pour la part que les comptes de la santé rattachent aux médecins spécialistes.' },
       { id: 'assistants', libelle: 'Aide à l’embauche d’assistants médicaux', court: 'Assistants médicaux', groupe: 'forfaits', regle: 'amo', lignes: [L(99, 'Aide à l\'embauche', [6, 10, 20, 36, 47])],
         description: 'Aide conventionnelle à l’emploi d’un assistant médical. ' + T.contratsDef },
@@ -366,6 +377,7 @@ export function decomposerExDG(consommation, offreurId) {
 // Offreurs sans décomposition par mode dans les sources consultées.
 export const LACUNES = [
   { offreurs: ['autres_ps'], motif: 'Les soins des autres auxiliaires médicaux sont payés à l’acte. La fiche 17 des comptes de la santé les décompose par profession (psychologues, orthophonistes, orthoptistes, pédicures-podologues, ergothérapeutes, psychomotriciens, diététiciens : tableau 1, p. 123 du PDF de l’ouvrage) et, pour 2025 seulement, par financeur (tableau 3, p. 126 : l’Assurance maladie finance 7 % des soins de psychologues, par le dispositif Mon Soutien Psy, et rien des soins d’ergothérapeutes, de psychomotriciens et de diététiciens) ; elle ne publie ni contrats et assimilés ni prise en charge des cotisations.' },
+  { offreurs: ['msp', 'cpts', 'cds_infirmiers', 'cds_dentaires', 'cds_medicaux'], motif: 'Structures d’exercice coordonné : les maisons de santé et les CPTS sont rémunérées par leur accord conventionnel interprofessionnel (un seul mode ; la part que la DREES rattache aux médecins figure dans les contrats et assimilés des généralistes et des spécialistes : fiche 11, tableau 2, p. 92 du PDF de l’ouvrage, et fiche 12, tableau 3, p. 99) ; les centres de santé, par les actes de leurs praticiens salariés, la rémunération spécifique de l’accord national, le forfait patientèle médecin traitant, la ROSP et la prise en charge des cotisations. L’édition 2026 des comptes de la santé ne publie plus ce détail (la fiche des centres de santé de l’édition 2025, tableau 1, le donnait pour l’ensemble des centres, sans type de centre) ; la fiche de chaque membre donne la part des actes et des forfaits lue dans Open DAMIR.' },
   { offreurs: ['opticiens', 'audio', 'distrib_dm'], motif: 'Biens médicaux vendus à l’unité, avec la marge du distributeur, au tarif de la liste des produits et prestations ou à prix libre : la notion de mode de rémunération ne s’y applique pas. Les fiches 23 à 25 des comptes de la santé les décomposent par panier (100 % Santé ou tarif libre : optique, tableaux 1 et 3, p. 154 et 155 du PDF de l’ouvrage ; audioprothèses, tableaux 1 et 3, p. 158 et 159), par catégorie de dispositifs et par lieu de dispensation (fiche 25, tableaux 1 et 2, p. 161 et 164), remises déduites : une ventilation qui relèverait de « Détailler », non de « Par mode ».' },
 ];
 
@@ -381,8 +393,11 @@ export function decomposer(table, consommation, d) {
   const res = Object.fromEntries(d.modes.map(m => [m.id, { par_annee: {}, partages: [], negatifs: [] }]));
   const controles = [];
   ANNEES.forEach((a, i) => {
-    const N = o.financement.par_annee[a];
-    if (!N) throw new Error(`${d.offreur} : financement absent pour ${a}`);
+    const Nr = o.financement.par_annee[a];
+    if (!Nr) throw new Error(`${d.offreur} : financement absent pour ${a}`);
+    // montant avant retrait des structures d'exercice coordonné (contrôles, modes publiés)
+    const ret = retraitEC(d.offreur);
+    const N = ret ? Object.fromEntries(FINANCEURS.map(f => [f, (Nr[f] || 0) + (ret[a][f] || 0)])) : Nr;
     const total = FINANCEURS.reduce((s, f) => s + (N[f] || 0), 0);
     const publie = (d.totaux || [d.total]).reduce((s, l) => s + l.v[i], 0) / 1000;
     const sommeModes = d.modes.reduce((s, m) => s + montantLignes(m.lignes, i), 0);
@@ -411,6 +426,17 @@ export function decomposer(table, consommation, d) {
       for (const f of FINANCEURS) reste[f] -= r[f];
       fin[m.id] = r;
     }
+    // part des centres de santé (et de tout morceau non transféré par un mode) retirée du reste
+    if (ret) {
+      const transferes = d.modes.filter(m => m.transfere).flatMap(m => m.transfere);
+      const autres = Object.keys(MEMBRES_EC).filter(id => !transferes.includes(id));
+      for (const x of morceauxEC(d.offreur, a, autres)) for (const f of FINANCEURS) reste[f] -= x.financement[f] || 0;
+      // mode transféré : son montant doit égaler les morceaux retirés à ce titre
+      for (const m of d.modes.filter(x => x.transfere)) {
+        const v = morceauxEC(d.offreur, a, m.transfere).reduce((t, x) => t + x.financement.amo, 0);
+        if (Math.abs(v - fin[m.id].amo) > 1e-6) throw new Error(`${d.offreur} ${a} : mode ${m.id} ${fin[m.id].amo} ≠ morceaux retirés ${v}`);
+      }
+    }
     const restes = d.modes.filter(m => m.regle === 'reste');
     const base = restes.reduce((s, m) => s + montantLignes(m.lignes, i), 0);
     for (const f of FINANCEURS) if (reste[f] < -1e-6) throw new Error(`${d.offreur} ${a} : reste négatif pour ${f} (${reste[f]})`);
@@ -422,8 +448,8 @@ export function decomposer(table, consommation, d) {
     for (const m of d.modes) res[m.id].par_annee[a] = Object.fromEntries(FINANCEURS.map(f => [f, arrondi(fin[m.id][f])]));
     const dernier = restes[restes.length - 1];
     for (const f of FINANCEURS) {
-      const autres = d.modes.filter(m => m !== dernier).reduce((s, m) => s + res[m.id].par_annee[a][f], 0);
-      res[dernier.id].par_annee[a][f] = arrondi((N[f] || 0) - autres);
+      const autres = d.modes.filter(m => m !== dernier && !m.transfere).reduce((s, m) => s + res[m.id].par_annee[a][f], 0);
+      res[dernier.id].par_annee[a][f] = arrondi((Nr[f] || 0) - autres);
     }
   });
   return { res, controles };
@@ -441,7 +467,7 @@ export function construire(table, consommation) {
       offreur: d.offreur,
       libelle: 'par mode de rémunération',
       reference: `DREES, Les dépenses de santé en 2025 (comptes de la santé, édition 2026), ${d.reference}.`,
-      modes: d.modes.map(m => {
+      modes: d.modes.filter(m => !m.transfere).map(m => {
         const r = res[m.id];
         const phrases = [];
         let statut;
@@ -458,6 +484,11 @@ export function construire(table, consommation) {
           statut = 'calcule';
         } else {
           phrases.push(`Calculé par différence avec les autres modes, puis partagé entre ${restes.map(x => `« ${x.court} »`).join(', ')} au prorata de leurs montants publiés ; même structure de financement supposée pour chacun (hypothèse).`);
+          statut = 'estime';
+        }
+        if (m.regle === 'reste' && retraitEC(d.offreur)) {
+          const tr = d.modes.filter(x => x.transfere);
+          phrases.push(`Les soins en centre de santé sont retirés de ce mode (catégorie « Structures d’exercice coordonné »)${tr.length ? `, et la ligne « ${tr[0].libelle} » sort des modes de l’offreur` : ''} : la part des forfaits, contrats et cotisations versés aux centres, que la DREES ne ventile pas, reste comptée dans les autres modes (estimation).`);
           statut = 'estime';
         }
         if (m.lignes.length > 1) phrases.push(m.lignes.some(l => l.k < 0) ? 'Montant publié obtenu par différence de deux lignes du tableau.' : 'Somme de plusieurs lignes publiées.');

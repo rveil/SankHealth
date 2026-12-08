@@ -17,7 +17,7 @@ Usage : `outils/importer-drees.mjs` dérive de cet extrait le financement de cha
 
 ## Extraits relevés pour la recherche sur l'exercice coordonné (décembre 2026)
 
-Ces deux fichiers servent à `docs/recherche/exercice-coordonne.md` ; aucun outil ni test ne les lit.
+Ces deux fichiers servent à `docs/recherche/exercice-coordonne.md`. Depuis la version 0.31.0, l’extrait « Partage volume/prix » (poste p21400) est lu par `outils/exercice-coordonne.mjs` (total des centres de santé) et par `tests/exercice-coordonne.test.mjs` ; l’extrait SHA n’est lu par aucun outil.
 
 `cns_partage_volume_prix-centres-sante-2021-2025.csv` : extrait, sans modification des valeurs, du jeu « Les comptes de la santé - Partage volume/prix » (`comptes_de_la_sante_partage_volume_prix`) de data.drees :
 

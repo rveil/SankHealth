@@ -1,0 +1,145 @@
+===== Page 1 du PDF =====
+2025
+Juin
+
+
+
+
+Rapport
+ à la Commission
+     des comptes
+de la Sécurité
+     sociale
+       Résultats 2024 • Prévisions 2025
+
+
+
+                    securite-sociale.fr
+===== Page 85 du PDF =====
+                                                                                                                                    2 • Les dépenses
+
+
+
+
+    Tableau 1 – Évolution des prestations de soins de ville, y compris coûts « Covid »
+
+                                                                                                                            Contrib. à la
+                RÉGIME GÉNÉRAL                                                             Evolution      Part dans la                           TCAM
+                                                          2023              2024                                         croissance (points
+             (yc anciens affiliés RSI)                                                     2024/2023       dépense                             2019/2024
+                                                                                                                          de pourcentage)
+
+
+
+
+    Soins de ville                                       102 624           107 383          4,6%             100%                4,6             4,8%
+
+
+    Honoraires médicaux et dentaires                     26 951             27 979          3,8%             26%                 1,0             3,7%
+       dt Généralistes                                     6 021             6 325          5,0%              6%                 0,3              1,3%
+       dt Spécialistes                                    13 983            14 682          5,0%             14%                 0,7              4,2%
+
+       dt Sages-femmes                                     455               516            13,6%             0%                 0,1              8,6%
+       dt Dentistes                                        4 444             4 207          -5,3%             4%                 -0,2             2,8%
+       dt Rémunérations forfaitaires                       2 048             2 248          9,8%              2%                 0,2              9,7%
+
+    Honoraires paramédicaux                              14 083             14 884          5,7%             14%                 0,8             4,4%
+       dt Infirmiers                                       8 412             8 868          5,4%              8%                 0,4              4,4%
+       dt Kinésithérapeutes                                4 608             4 876          5,8%              5%                 0,3              4,2%
+       dt Orthophonistes                                   829               881            6,2%              1%                 0,1              3,5%
+       dt Orthoptistes                                     233               259            11,0%             0%                 0,0             14,2%
+
+    Laboratoires                                          3 790             3 623           -4,4%             3%                 -0,1            0,4%
+    Transports de malades                                 5 587             5 773           3,3%              5%                 0,2             6,1%
+    Produits de santé bruts                              36 561             38 373          5,0%             36%                 1,8             5,3%
+      Médicaments                                         28 610            29 938          4,6%             28%                 1,3              5,5%
+      Dispositifs médicaux                                 7 951             8 435          6,1%              8%                 0,5              4,6%
+    Indemnités journalières                              15 158             16 284          7,4%             15%                 1,1             6,8%
+    Autres                                                 494               467            -5,5%             0%                 0,0             5,3%
+    Campagne de vaccination                                116                46            -60,8%            0%                 0,0
+Source : calcul DSS, données CNAM - Champ : Régime général + anciens affiliés RSI, France entière
+Note : la ligne « Campagne de vaccination » correspond aux dépenses liées aux rémunérations des personnels en centre de vaccination ou en
+ville (cabinet, officine, …)
+
+
+
+Les remboursements des produits de santé, bruts des remises et de la clause de sauvegarde, ont augmenté de
++5,0% entre 2023 et 2024 ; cette augmentation contribue à hauteur de 1,8 point de pourcentage à la croissance
+globale des dépenses de soins de ville, ce qui représente la part de contribution la plus importante en 2024.
+Ces remboursements comprennent des remboursements relatifs aux médicaments (+4 ,6%) et aux dispositifs
+
+                                                                                                                                                         2.3 • La consommation de soins de ville
+médicaux (+6,1%). Sur la période 2019-2024, la dynamique des dépenses de dispositifs médicaux a notamment
+été soutenue par la mise en place du 100 % santé. Le dispositif 100% santé permet une meilleure prise en charge
+des soins optiques, dentaires et en audiologie. Sa mise en place, à partir de 2019, a favorisé le recours aux soins
+ciblés par ce dispositif. En 2024, l’effet du 100% santé sur la croissance des remboursements des dispositifs
+médicaux est beaucoup moins importante. En effet, après la mise en place de ce dispositif en 2019, le taux de
+pénétration des dispositifs 100% santé ont fortement augmenté et le nombre de dispositifs total également,
+notamment en audiologie. En 2024, la tendance inverse est observée : il y a une diminution des dispositifs 100%
+santé (en audiologie et dentaire) et une baisse du nombre de dispositifs total (en audiologie).                              1
+
+
+
+
+1
+    Pour plus de détails, voir la fiche 2.5.5 Dispositif 100 % Santé en optique, audiologie et dentaire du REPSS de mai 2025
+
+
+
+                                                                                             Les Comptes de la Sécurité Sociale - juin 2025 • 83
+===== Page 87 du PDF =====
+                                                                                                                             2 • Les dépenses
+
+
+
+
+Concernant les médecins généralistes, les remboursements d’honoraires ont augmenté au même rythme que
+ceux des spécialistes ; + 5,0 % entre 2023 et 2024. Entre 2019 et 2024, les remboursements augmentent
+légèrement : 1,3 % en moyenne par an, contre une augmentation annuelle de 2,1 % entre 2015 et 2019. Bien
+que le rythme de croissance soit identique pour les médecins généralistes à celui des médecins spécialistes,
+leurs déterminants diffèrent. En 2024, l’effet prix des médecins généralistes explique en grande partie
+l’augmentation globale de leurs honoraires ; estimé à 4 ,6 points, il est porté par la hausse des consultations.
+
+
+Graphique 2 ● Décomposition de la croissance des honoraires des médecins généralistes (hors
+rémunérations forfaitaires)
+
+
+
+
+Source : calcul DSS, données CNAM. - Champ : Régime général + anciens affiliés RSI, France métropolitaine, cvs-cjo, hors rémunérations
+forfaitaires. Note : l’effet « Covid » correspond aux prélèvements de tests antigéniques.
+
+
+
+Le remboursement par l’assurance maladie de l’activité des sage-femmes, après un léger ralentissement en
+2023, connaît une croissance entre 2023 et 2024 de +13,6 %, comparée à une moyenne de +8,6 % par an entre
+2019 et 2024 et de + 8,4 % par an entre 2015 et 2019.
+
+
+Les remboursements par l’assurance maladie des dépenses de soins dentaires ont augmenté de 4,8 % en 2024,
+avec un effet volume de +2,6 % et un effet prix de +2,1%. Les soins prothétiques — 29 % des honoraires — sont
+le poste ayant le plus contribué à la croissance des remboursements en 2024, à hauteur de 3,2 points de
+pourcentage. Les soins dentaires et conservateurs — 33 % des honoraires des dentistes — ont contribué à
+hauteur de 2,8 points de pourcentage, tandis que l’orthodontie — 15 % des honoraires — a contribué pour
+0,7 point. Sur la période 2019-2024, les dépenses de soins dentaires ont progressé de 5,6 % par an, à comparer
+
+                                                                                                                                                2.3 • La consommation de soins de ville
+à 2,7 % par an entre 2015 et 2019. Au global, les remboursements des soins dentaires sont tirés par un effet
+volume, dont l’évolution annuelle moyenne entre 2019 et 2024 a été de 3,5 % (contre 4,4 % entre 2015 et 2019),
+et par un effet prix de 2,1% sur 2019-2024 (contre -1,6 % entre 2015 et 2019), qui s’explique par les mesures de
+la convention dentaire.
+
+
+Les rémunérations forfaitaires ont progressé de 9,8 % entre 2023 et 2024, notamment sous l’influence du
+forfait patientèle médecin traitant (FPMT), qui compte pour 39 % des dépenses de rémunération et 2,7 points
+de contribution, et des rémunérations sur objectifs de santé publique (ROSP), qui représentent 32 % des
+dépenses et 5,4 points de contribution. L’assurance maladie verse aussi d’autres rémunérations forfaitaires aux
+médecins, telles que les forfaits pour les communautés professionnelles territoriales de santé, pour les
+auxiliaires médicaux et la permanence des soins.
+
+
+
+
+                                                                                          Les Comptes de la Sécurité Sociale - juin 2025 • 85
+
