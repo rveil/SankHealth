@@ -2,6 +2,13 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.32.1 — 8 décembre 2026
+
+Arbitrages de l'auteur (détail : `docs/arbitrages.md`). Données inchangées.
+
+- **0.32.0 validée telle quelle** : cotisations des centres de 2025 reprises de 2024 ; rémunération spécifique des centres et aide à l'installation rangées dans « ROSP et contrats » des généralistes ; part de l'État prise sur les seuls actes.
+- **Chiffres non contrôlés** : les profils d'emploi des maisons de santé et des CPTS (convention, faute de source) et l'archive des poids du prototype restent signalés « non contrôlés », avec leur motif.
+
 ## 0.32.0 — 8 décembre 2026
 
 Structures d’exercice coordonné : mise en œuvre des arbitrages de l’auteur sur la 0.31.0 (`docs/arbitrages.md`, liste « À faire », points 11 à 15). CSBM, totaux par financeur, totaux des cinq membres des centres et total de la famille inchangés.
