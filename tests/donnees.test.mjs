@@ -216,11 +216,13 @@ test('intégrité des références entre fichiers', () => {
   for (const e of N.noeuds_ecart) assert.ok(T.fiches.noeuds[e.id], `fiche du nœud ${e.id}`);
 });
 
-test('textes : fiche audioprothésistes, limites à valider ; signature du pied de page', () => {
+test('textes : fiche audioprothésistes, limites validées ; signature du pied de page', () => {
   const audio = T.fiches.categories.audio;
   assert.ok(audio && /audioproth/i.test(audio.texte), 'texte de la fiche audioprothésistes');
   assert.match(T.pied_de_page.signature, /Raphaël Veil/);
-  assert.equal(T.limites.a_valider, true);
+  // limites validées par l'auteur (version 0.30.0, docs/arbitrages.md), point « Niveaux des financeurs » compris
+  assert.equal(T.limites.a_valider, undefined);
+  assert.ok(T.limites.points.some(p => p.titre === 'Niveaux des financeurs'));
   assert.ok(T.limites.points.length >= 5);
 });
 

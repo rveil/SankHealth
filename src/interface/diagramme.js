@@ -219,9 +219,12 @@ export function rendreDiagramme(app) {
   // Boutons « i » (version 0.24.0), à droite du titre de chaque colonne : ils
   // ouvrent sa fenêtre (arborescence de la colonne, ou blocs qui rendent actif
   // le titre d'une colonne optionnelle). Hors de l'image exportée. Avec les
-  // en-têtes des colonnes optionnelles, dans l'ordre de lecture (Tab).
+  // en-têtes des colonnes optionnelles, dans l'ordre de lecture (Tab). Depuis
+  // la version 0.30.0, « ? » pour les colonnes optionnelles (modes de
+  // rémunération, intermédiaires) : la fenêtre dit comment les afficher ; nom
+  // accessible distinct de celui du bouton « ? » de l'aide des gestes.
   const infos = [];
-  const info = (colonne, x, libelle) => {
+  const info = (colonne, x, libelle, signe = 'i') => {
     if (!app.ouvrirColonne) return;
     const ouvrir = () => app.ouvrirColonne(colonne);
     const clavier = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ouvrir(); } };
@@ -230,15 +233,17 @@ export function rendreDiagramme(app) {
       <title>${libelle}</title>
       <rect x=${x} y="0" width="18" height="19" fill="transparent" />
       <circle cx=${x + 9} cy="9.5" r="6.5" fill=${P.bg} stroke=${P.accent} stroke-width="1.2" />
-      <text x=${x + 9} y="13" text-anchor="middle" font-size="10" font-weight="700" font-style="italic" font-family="Georgia, 'Times New Roman', serif" fill=${P.accent}>i</text>
+      ${signe === 'i'
+        ? html`<text x=${x + 9} y="13" text-anchor="middle" font-size="10" font-weight="700" font-style="italic" font-family="Georgia, 'Times New Roman', serif" fill=${P.accent}>i</text>`
+        : html`<text x=${x + 9} y="13" text-anchor="middle" font-size="10" font-weight="700" fill=${P.accent}>${signe}</text>`}
     </g>` });
   };
   const LIBELLES_INFO = {
     financeurs: 'Arborescence des financeurs',
     offreurs: S.perimetre === 'csbm' ? 'Arborescence des offreurs de soins' : 'Arborescence des postes de dépenses',
     destinations: 'Arborescence des destinations',
-    modes: 'Offreurs qui ont des modes de rémunération',
-    intermediaires: 'Blocs dont les flux passent par les intermédiaires',
+    modes: 'Comment afficher les modes de rémunération',
+    intermediaires: 'Comment afficher les intermédiaires',
   };
   const COLONNE_DU_TITRE = { 0: 'financeurs', 1: 'offreurs', 3: 'destinations' };
   capCols.forEach(c => { if (capT[c]) info(COLONNE_DU_TITRE[c], g.colX(c) + largeurTitre(titresAffiches[c]) + 2, LIBELLES_INFO[COLONNE_DU_TITRE[c]]); });
@@ -269,7 +274,7 @@ export function rendreDiagramme(app) {
       cle: 'modes', x, place, etat: o.etat, formes: ['MODES DE RÉMUNÉRATION', 'RÉMUNÉRATION', 'MODES'],
       libelle: 'Modes de rémunération', titre: o.titre, activer: o.activer,
     });
-    info('modes', fin + 1, LIBELLES_INFO.modes);
+    info('modes', fin + 1, LIBELLES_INFO.modes, '?');
   }
   // « Intermédiaires », entre les offreurs et les destinations (CSBM)
   if (!ondamMode && optionnelles) {
@@ -278,7 +283,7 @@ export function rendreDiagramme(app) {
       cle: 'intermediaires', x: g.colX(2), place: g.colX(3) - g.colX(2) - 8, etat: o.etat, formes: ['INTERMÉDIAIRES', 'INTERM.'],
       libelle: 'Intermédiaires', titre: o.titre, activer: o.activer,
     });
-    info('intermediaires', fin + 1, LIBELLES_INFO.intermediaires);
+    info('intermediaires', fin + 1, LIBELLES_INFO.intermediaires, '?');
   }
 
   // ----- montants des flux : au survol d'un nœud, ou dans une vue filtrée -----

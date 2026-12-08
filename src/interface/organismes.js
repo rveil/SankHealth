@@ -96,7 +96,7 @@ function Groupe({ g, dec, ouvrir, plusieurs }) {
   const titre = plusieurs && g.detail ? LIBELLES_DETAIL[g.detail] || g.detail : null;
   return html`<section class="hf-organismes-groupe" aria-label=${titre || 'Organismes'}>
     ${titre ? html`<h4>${titre}</h4>` : null}
-    ${g.ensemble && g.ensemble.note ? html`<p class="a-valider">${g.ensemble.note}</p>` : null}
+    ${g.ensemble && g.ensemble.note ? html`<p class="hf-ensemble-note">${g.ensemble.note}</p>` : null}
     <table class="hf-organismes-table">
       <caption class="hf-invisible">Décomposition par organisme, ${dec.annee}${titre ? ' : ' + titre : ''}</caption>
       <thead><tr><th scope="col">Organisme et champ de la mesure</th><th scope="col">Montant dans son champ</th><th scope="col">Part</th><th scope="col">Rapporté au nœud</th><th scope="col">Statut</th></tr></thead>
@@ -195,7 +195,7 @@ export function contenuFicheOrganisme(app, idEntite) {
   const part = l0.part ? pct(l0.part.valeur, 1) : '—';
   return {
     titre: org.libelle, nature: LIBELLES_TYPE[org.type], role: org.champ, aValider: false,
-    methode: org.note || null, methodeEntete: org.note ? 'Point à valider :' : null,
+    methode: org.note || null, methodeEntete: org.note ? 'À noter :' : null,
     statut: l0.statut, controle: l0.controle,
     montant: l0.montantChamp ? md(l0.montantChamp.valeur) : '—',
     montantLibelle: `Montant · ${org.champ_court} · ${anneeCourante}`,

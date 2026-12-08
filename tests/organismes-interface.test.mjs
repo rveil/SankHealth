@@ -69,10 +69,10 @@ test('organismes : fiches, index, recherche, clavier, accessibilité', { skip: S
         await page.goto(env.adresse + '?entite=amo&detail=fin');
         // en deçà de 1100 px, la fiche s'ouvre repliée au bas de l'écran
         if (largeur < 1100) await page.getByRole('button', { name: 'Déplier la fiche' }).click();
-        await page.locator('.hf-organismes .a-valider').waitFor();
+        await page.locator('.hf-organismes .hf-ensemble-note').waitFor();
         assert.deepEqual(await recouvrements(), [], `${largeur} × ${hauteur}`);
-        // la note à valider et l'introduction sont toutes deux entièrement visibles dans la fenêtre défilante
-        const [intro, note] = await page.evaluate(() => ['.hf-organismes > .hf-perspective-note', '.hf-organismes .a-valider'].map(s => document.querySelector(s).getBoundingClientRect().toJSON()));
+        // la note de l’ensemble et l'introduction sont toutes deux entièrement visibles dans la fenêtre défilante
+        const [intro, note] = await page.evaluate(() => ['.hf-organismes > .hf-perspective-note', '.hf-organismes .hf-ensemble-note'].map(s => document.querySelector(s).getBoundingClientRect().toJSON()));
         assert.ok(note.top >= intro.bottom - 0.5, `${largeur} : la note recouvre l’introduction`);
       }
       await page.setViewportSize({ width: 1440, height: 900 });

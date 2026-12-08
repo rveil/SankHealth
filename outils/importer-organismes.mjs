@@ -780,7 +780,7 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
     id: 'regime_general', libelle: 'Régime général (hors régimes distincts listés) et assurés rattachés à la CNAM', court: 'Régime général', type: 'regime',
     noeuds: ['secu'], noeud_detail: 'amo', caisse: 'cnam',
     champ: 'Reste des charges nettes du compte de la CNAM-Maladie (champ élargi de la PUMa) après déduction des charges « PUMa » des autres régimes de la fiche 4.16 : régime général, sections locales mutualistes, et assurés d’autres régimes rattachés à la CNAM pour le risque maladie (fonctionnaires, Banque de France, etc.). Comprend aussi les transferts aux fonds de l’ONDAM et les charges de gestion de la CNAM, que la source ne ventile pas par régime. Dérivé par soustraction : à lire comme un ordre de grandeur.',
-    note: 'À valider par l’auteur : lecture du champ de la PUMa (le compte de la CNAM retrace les charges de droit commun des autres régimes, équilibrés par dotation ; les charges « PUMa » de la fiche 4.16 en sont donc une part, déjà comprise dans les charges de la CNAM). Le montant obtenu par soustraction contient, en plus des prestations du régime général, les transferts aux fonds de l’ONDAM, les charges de gestion de la CNAM et les prestations des assurés rattachés à la CNAM dont le régime n’est pas listé.',
+    note: 'Lecture du champ de la PUMa (le compte de la CNAM retrace les charges de droit commun des autres régimes, équilibrés par dotation ; les charges « PUMa » de la fiche 4.16 en sont donc une part, déjà comprise dans les charges de la CNAM). Le montant obtenu par soustraction contient, en plus des prestations du régime général, les transferts aux fonds de l’ONDAM, les charges de gestion de la CNAM et les prestations des assurés rattachés à la CNAM dont le régime n’est pas listé.',
     mesures: ANNEES.map(a => enr({
       valeurs: { charges_cnam: md(CNAM[a].charges), puma_autres_regimes: md(base[a].puma), total: md(base[a].rg) },
       unite: 'Md€', annee: a, statut: 'calcule', source: EDITIONS[a].source,
@@ -1153,7 +1153,7 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
   const amoNoeud = a => csbm(a, 'p00000', 'f110');
   const regimesMaladie = {
     id: 'regimes_maladie', libelle: 'Branche maladie, tous régimes de base', noeuds: ['secu'], noeud_detail: 'amo',
-    note: 'À valider par l’auteur : la base de répartition (CNAM + charges spécifiques + invalidité spécifique, moins dotations d’équilibrage) retrouve le total publié de la branche maladie à 0,03 Md€ près chaque année, ce qui étaye la lecture du champ de la PUMa.',
+    note: 'La base de répartition (CNAM + charges spécifiques + invalidité spécifique, moins dotations d’équilibrage) retrouve le total publié de la branche maladie à 0,03 Md€ près chaque année, ce qui étaye la lecture du champ de la PUMa.',
     membres: [...new Set(organismes.filter(o => o.type === 'regime').map(o => o.id))],
     champ: 'Charges nettes de la branche maladie tous régimes de base de la CCSS, consolidées (hors doubles comptes entre la CNAM et les autres régimes) : prestations (ONDAM et hors ONDAM), transferts, gestion courante.',
     base: ANNEES.map(a => enr({

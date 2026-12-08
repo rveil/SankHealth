@@ -2,6 +2,19 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.30.0 — 8 décembre 2026
+
+Mise en œuvre des arbitrages de l'auteur (`docs/arbitrages.md`, liste « À faire », points 1, 2, 3, 4, 6, 7, 9 et 10). Montants inchangés.
+
+- **Notes validées** (point 1) : « À valider par l'auteur : » retiré des notes du reste du régime général et de la base de répartition des régimes (`outils/importer-organismes.mjs`, `data/organismes.json` régénéré) ; dans les fiches, la note d'un organisme s'annonce « À noter » et celle d'un ensemble n'est plus présentée comme un point à valider.
+- **Fiches des financeurs** : AT-MP du régime général, le montant de 2025 repose sur la seule édition d'octobre 2026 des comptes de la sécurité sociale, à revoir avec l'édition suivante (point 2) ; AME, part appliquée uniformément à tous les offreurs, faute de ventilation publiée par poste, alors que l'AME finance surtout des soins hospitaliers (point 3) ; « Hôpitaux militaires, invalides de guerre et autres », pic de 2021 en partie non documenté, en plus des masques payés par les collectivités, avec renvoi aux « Écarts signalés » : le point « État et collectivités : pic de 2021 » de la page « Écarts et incohérences » est désormais rattaché à ce bloc, qui l'affiche (point 4 ; aucun montant écrit à la main dans la fiche, ceux du point d'écart étant lus dans les données) ; familles des mutuelles et des entreprises d'assurance, rangs 2 à 5 non vérifiés (point 10, Klesia Prévoyance l'étant déjà).
+- **Bouton « ? »** (point 6) : à droite des titres « Modes de rémunération » et « Intermédiaires », il remplace le « i », qui reste pour les colonnes à arborescence (financeurs, offreurs de soins ou postes de dépenses, destinations). Noms accessibles « Comment afficher les modes de rémunération » et « Comment afficher les intermédiaires », distincts du bouton « ? » de l'aide des gestes ; guide mis à jour.
+- **Limites** (point 7) : nouveau point « Niveaux des financeurs » (clé « PUMa » plus large que la CSBM ; branche AT-MP du régime général seule, 2025 tirée d'une seule édition ; AME aux crédits exécutés, clé uniforme ; reste de l'État par différence, pic de 2021 en partie non documenté ; complémentaires par famille et principaux organismes estimés, rangs non tous vérifiés) ; le bloc des limites n'est plus marqué à valider.
+- **Démo** (point 9) : l'étape « Zoomer sur un bloc » mentionne le « ? » des en-têtes ; captures de la démo régénérées.
+- **Captures** : fenêtres des titres (`docs/captures/zoom/17-fenetre-offreurs`, `18-fenetre-modes`) et niveaux des financeurs (« Autres inst. de prévoyance ») régénérées.
+- **Tests** : signes « i » et « ? » des boutons et noms accessibles distincts de l'aide ; limites validées et point « Niveaux des financeurs » ; restes des financeurs reconnus comme blocs des écarts ; suites adaptées.
+- **Restent ouverts** (liste « À faire », points 5 et 8) : structures d'exercice coordonné (recherche en cours) ; marge des grossistes-répartiteurs.
+
 ## 0.29.4 — 8 décembre 2026
 
 Contrôle des chiffres, sondage des rapports SFCR et fiche des grossistes-répartiteurs (détail : `docs/controles/2026-12-08.md`, quatrième lot).
