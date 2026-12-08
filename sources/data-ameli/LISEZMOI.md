@@ -29,6 +29,19 @@ Valeurs reprises sans modification ; seules des lignes (France entière, années
 
 Extraits non conservés : 41 jeux (dont six jugés utiles : `contrats-aide-assistantsmed-infra-annuelle`, `demographie-effectifs-et-les-densites`, `file-active-medgen-annuelle`, `medgen-zones-sous-dotees-annuelle`, `patientele-medecintraitant-generalistes-annuelle`, `risques-professionnels-depenses-par-poste-maj`), faute de besoin ou, pour `risques-professionnels-depenses-par-poste-maj`, faute de licence déclarée. Les valeurs de ce dernier jeu citées dans la note sont lues dans l'export du 8 décembre 2026 (empreinte dans `catalogue.tsv`).
 
+## Pages « Méthode » consultées
+
+Pages de documentation du site, lues le 8 décembre 2026 (contenu servi dans le code HTML de la page ; texte non repris dans le dépôt, résumé au § 6 de `docs/recherche/data-ameli.md`). Le contenu d'une page peut changer : l'empreinte SHA-256 est celle du fichier HTML consulté.
+
+| Thème | Adresse | SHA-256 de la page consultée |
+|---|---|---|
+| Professionnels de santé libéraux | https://data.ameli.fr/pages/data-professionnels-sante-liberaux-methode | `13c57675aa19b4b30d6d80bc48e46c1405eca2ae0fd502be26c1826b2908154c` |
+| Pathologies | https://data.ameli.fr/pages/methode | `18aa95dfda99488852afedb83354f0e1043c4a50c24436c768acbcbd745ed4c1` |
+| Accès aux soins | https://data.ameli.fr/pages/methode-acces-aux-soins | `ff2969449635285a59068dbf35fe709a3441f3cace19e69638db11047e7d4e6e` |
+| Risques professionnels | https://data.ameli.fr/pages/data-risques-professionnels-methode | `a0e7d08105ff7484047d51a0d2628a9b7b311dee1f6b76457fbc6cf1ef4e113f` |
+
+Documents cités par ces pages et **non consultés** : composition des postes de dépenses de la cartographie, méthode détaillée d'affectation des dépenses aux pathologies, composition de la population de la cartographie, méthode détaillée du repérage (PDF) ; tableaux Excel et fiches PDF du site `ameli.fr` (rubrique « Études et données »).
+
 ## Scripts
 
 Chaîne complète, à lancer avec un répertoire de travail `TRAVAIL` hors du dépôt (les données téléchargées sont non fiables : les scripts sont lancés depuis un autre répertoire, avec `python3 -I`) :
