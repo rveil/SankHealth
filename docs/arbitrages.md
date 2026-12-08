@@ -25,6 +25,7 @@ Inventaire : 16 points en quatre séries (données et méthodes ; sources et lib
 | 8 déc. 2026 | Panneau et page « Limites » (`a_valider`), muets sur les niveaux de financeurs | 0.26.0, 0.27.0 ; `data/textes.json` | À compléter, puis validé sans nouvelle relecture | À faire : ajouter un point « Niveaux des financeurs » (clé PUMa plus large que la CSBM ; AT-MP du régime général seul, 2025 tirée d'une seule édition ; AME aux crédits exécutés, clé uniforme ; reste de l'État par différence, 0,2 Md€ non documenté en 2021 ; complémentaires par famille, principaux organismes en attente), puis retirer `a_valider` du bloc `limites` et l'assertion correspondante de `tests/donnees.test.mjs`. |
 | 8 déc. 2026 | Fiches à valider : audioprothésistes, grossistes-répartiteurs, centrales d'achat | non daté (`data/textes.json`) | Audioprothésistes et centrales validées ; grossistes gardés à valider | Fait ici : `a_valider` retiré des fiches `audio` et `centrales` ; assertion `audio.a_valider` retirée de `tests/donnees.test.mjs` (364 tests passent). À faire : sourcer la marge brute des grossistes-répartiteurs (« de l'ordre de 7 % », hypothèse), par exemple rapports de la CSRP ou de l'Autorité de la concurrence, puis retirer `a_valider`. |
 | 8 déc. 2026 | Journal publié en entier sur la page « Versions » (rubriques techniques et points « à valider » compris) | 0.25.0 | Validé tel quel | Rien. |
+| 8 déc. 2026 | Textes des douze étapes de la démo, phrases « À essayer », choix des CHU et CHR pour le niveau 2 | 0.17.0 (étapes réécrites en 0.21.0 et 0.22.0) | Étapes 4 à 12 validées, CHU et CHR compris ; étapes 1 et 3 non contestées ; étape 2 complétée par les niveaux de financeurs | Fait ici : phrase ajoutée à l'étape « Qui paie » (`data/parcours.json`) : « Zoomer sur un financeur le décompose, niveau par niveau : la Sécurité sociale en régimes (branche AT-MP du régime général comprise), l’État et les collectivités en AME et autres dépenses, les organismes complémentaires en familles d’organismes. » (364 tests passent). À faire : adapter la commande de l'étape 9 au bouton « ? » des colonnes grisées ; régénérer les captures de la démo. |
 
 ## À faire (session principale)
 
@@ -36,3 +37,8 @@ Inventaire : 16 points en quatre séries (données et méthodes ; sources et lib
 6. Bouton « ? » pour les colonnes des modes de rémunération et des intermédiaires (« i » ailleurs).
 7. Limites : point « Niveaux des financeurs », puis retrait de `a_valider` (données et test).
 8. Grossistes-répartiteurs : source de la marge brute, puis retrait de `a_valider`.
+9. Démo : commande de l'étape 9 alignée sur le bouton « ? » ; captures de la démo régénérées (étape 2 allongée).
+
+## Points reportés
+
+Aucun. Les points suivants restent ouverts par décision, en attente d'une source ou d'une recherche : marge des grossistes-répartiteurs (fiche gardée à valider), implémentation des structures d'exercice coordonné (recherche en cours), avis du juriste sur les clauses de reproduction (ATIH, CHU, SFCR).
