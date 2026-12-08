@@ -2,6 +2,19 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.32.0 — 8 décembre 2026
+
+Structures d’exercice coordonné : mise en œuvre des arbitrages de l’auteur sur la 0.31.0 (`docs/arbitrages.md`, liste « À faire », points 11 à 15). CSBM, totaux par financeur, totaux des cinq membres des centres et total de la famille inchangés.
+
+- **Modes de rémunération** (point 11) : les montants des centres sont retirés, mode par mode, des offreurs d’origine. Forfaits de leur mode : rémunération spécifique et aide à l’installation de « ROSP et contrats » des généralistes, forfait patientèle de « Forfaits médecin traitant », ROSP de « ROSP et contrats », expérimentations de « Article 51 » ; rémunération spécifique et expérimentations des centres infirmiers et dentaires de « Contrats » des infirmiers et des chirurgiens-dentistes. Prise en charge des cotisations des centres (DREES, édition 2025, fiche 10 : de 2021 à 2024 ; 2025, même part qu’en 2024) retirée des modes « cotisations », au prorata des actes. Les honoraires ne perdent plus que les actes. Forfait patientèle et ROSP sont distingués d’après les natures d’Open DAMIR. Les modes diminués passent au statut estimé ; l’import s’arrête si un mode devient négatif.
+- **Maisons de santé et CPTS** (point 12) : partage selon les montants versés de chaque année : 54,2 % pour les maisons de santé en 2022, 55,9 % en 2023 (bases différentes : exercice pour les maisons de santé, versements pour les CPTS), 49,7 % en 2024 ; 2021 reprend la part de 2022, 2025 celle de 2024. En 2023, maisons de santé 69 M€ (au lieu de 67), CPTS 55 M€ (au lieu de 57).
+- **État** (point 13) : part publiée par la DREES pour l’ensemble des centres en 2024 (35 M€ sur 3 842, soit 0,9 %), reconduite chaque année et appliquée à chacun des trois types de centres, sur leurs actes ; retirée de l’État des offreurs d’origine. Maisons de santé et CPTS : État nul.
+- **Autres actes des centres** (point 14 ; biologie, non renseigné, 16 M€ en 2025) : retirés des laboratoires au lieu des généralistes (laboratoires au statut estimé ; méthode de la fiche des centres médicaux et polyvalents mise à jour).
+- **Captures** (point 15) : `docs/captures/exercice-coordonne/` régénérées (libellé court « Centres médicaux et polyv. »).
+- **Textes** : limites (point « Structures d’exercice coordonné », point « Modes de rémunération »), guide, architecture.
+- **Dates de contrôle** : celles de la 0.31.4 (financement des membres, total de la famille) sont gardées ; les nouvelles valeurs d’entrée (part de l’État et prise en charge des cotisations des centres, fiche 10 de l’édition 2025 ; montants versés de 2023 ; forfait patientèle et ROSP d’Open DAMIR) sont lues dans les extraits déjà contrôlés, sans nouvelle relecture des sources.
+- **À valider par l’auteur** : 2025 sans prise en charge des cotisations publiée (part de 2024 reconduite) ; aide à l’installation et rémunération spécifique des centres médicaux et polyvalents retirées du mode « ROSP et contrats » des généralistes (pas de mode propre) ; part de l’État prise sur les seuls actes des centres.
+- **Tests** : `tests/exercice-coordonne.test.mjs` (part de l’État des centres, partage annuel des maisons de santé et des CPTS, forfaits et cotisations retirés de leur mode, morceaux répartis sans reste entre les modes, retraits des laboratoires) ; conservation et retraits non négatifs par financeur et par mode, chaque année de 2021 à 2025.
 ## 0.31.5 — 8 décembre 2026
 
 Arbitrages de l'auteur sur la vue « Détails » (0.31.2 ; détail : `docs/arbitrages.md`). Données inchangées.

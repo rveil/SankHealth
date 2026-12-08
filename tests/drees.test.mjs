@@ -48,7 +48,7 @@ test('chaque poste feuille de la CSBM est rattaché à un offreur et un seul gro
 
 test('statut honnête : officiel si un seul poste repris tel quel, estimé s’il est réparti par un poids', () => {
   // offreurs dont une part est retirée vers les structures d'exercice coordonné : estimés
-  const retires = new Set(['mg', 'ms', 'ide', 'mk', 'sage_femmes', 'autres_ps', 'dentistes']);
+  const retires = new Set(['mg', 'ms', 'ide', 'mk', 'sage_femmes', 'autres_ps', 'dentistes', 'labos']);
   for (const o of [...consommation.offreurs, ...consommation.postes_hors_csbm.filter(p => p.drees)]) {
     const s = o.financement.statut;
     if (!o.drees || o.drees.poids || retires.has(o.id)) assert.equal(s, 'estime', o.id);
