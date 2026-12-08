@@ -40,7 +40,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { versTexte } from './json.mjs';
 import { lireExtrait, montantsPoste, FINANCEURS_DREES } from './importer-drees.mjs';
-import { calculer as calculerEC, MEMBRES as MEMBRES_EC } from './exercice-coordonne.mjs';
+import { calculer as calculerEC, MEMBRES as MEMBRES_EC, DATE_CONTROLE_MEMBRES } from './exercice-coordonne.mjs';
 
 // Structures d'exercice coordonné (version 0.31.0) : les offreurs d'origine
 // sont diminués de la part des centres de santé et des structures
@@ -624,7 +624,7 @@ export function construire(table, consommation) {
           par_annee: Object.fromEntries(ANNEES.map(a => [a, par[m.id][a]])), unite: 'Md€', annee: null, statut: 'estime',
           source: m.id === 'cotisations' ? 'drees_cns2025_f10' : 'open_damir',
           reference: m.id === 'cotisations' ? 'Fiche 10 de l’édition 2025 des comptes de la santé, tableau 1, ligne « Prise en charge des cotisations » (2021 à 2024 ; 2025 : part de 2024 reconduite), partagée au prorata des actes en centre.' : `Open DAMIR, ${m.natures} ; sources/open-damir/synthese-AAAA.tsv et centres-AAAA.tsv.`,
-          date_controle: null,
+          date_controle: DATE_CONTROLE_MEMBRES,
           methode: m.methode + ' Montants Open DAMIR portés au champ des comptes de la santé par le coefficient p21400 / (actes + forfaits), comme le montant du centre ; la somme des modes égale le centre, financeur par financeur (les actes reçoivent l’arrondi).',
         },
       })),
