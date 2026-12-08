@@ -834,7 +834,7 @@
       "categorie": "coordonne",
       "ordre": 5,
       "total": {
-        "par_annee": {"2021": 2.997944, "2022": 3.384864, "2023": 3.774462, "2024": 4.117183, "2025": 4.221533},
+        "par_annee": {"2021": 2.960944, "2022": 3.355864, "2023": 3.746462, "2024": 4.089183, "2025": 4.193533},
         "dont": {
           "centres": {
             "libelle": "Centres de santé (poste p21400)",
@@ -842,16 +842,16 @@
           },
           "msp_cpts": {
             "libelle": "Maisons de santé et CPTS (part des accords comptée dans la consommation de soins)",
-            "par_annee": {"2021": 0.094, "2022": 0.127, "2023": 0.152, "2024": 0.192, "2025": 0.161156}
+            "par_annee": {"2021": 0.057, "2022": 0.098, "2023": 0.124, "2024": 0.164, "2025": 0.133156}
           }
         },
         "unite": "Md€",
         "annee": null,
-        "statut": "estime",
+        "statut": "calcule",
         "source": "drees_cns_volume_prix_2026",
-        "reference": "Centres de santé : data.drees, jeu « Partage volume/prix » (édition 2026), poste p21400, extrait sources/drees/cns_partage_volume_prix-centres-sante-2021-2025.csv. Maisons de santé et CPTS : DREES, Les dépenses de santé en 2025 (édition 2026), fiche 11, tableau 2, p. 92 du PDF et fiche 12, tableau 3, p. 99 du PDF (lignes « Structures territoriales de santé », « Rémunérations sur objectifs » et « Autres contrats ») ; Open DAMIR 2021 à 2025 (natures de la ROSP, du forfait structure et des aides à l’installation, hors centres de santé).",
+        "reference": "Centres de santé : data.drees, jeu « Partage volume/prix » (édition 2026), poste p21400, extrait sources/drees/cns_partage_volume_prix-centres-sante-2021-2025.csv. Maisons de santé et CPTS : DREES, Les dépenses de santé en 2025 (édition 2026), fiche 11, tableau 2, p. 92 du PDF et fiche 12, tableau 3, p. 99 du PDF (lignes « Structures territoriales de santé » et « Rémunérations sur objectifs ») ; Open DAMIR 2021 à 2025 (natures de la ROSP, du forfait structure et des aides à l’installation, hors centres de santé).",
         "date_controle": "2026-12-08",
-        "methode": "Somme du total publié des soins en centre de santé (poste p21400 de la DREES, sans détail par financeur ni par type de centre) et de la part des accords des maisons de santé et des CPTS comptée dans la consommation de soins : ligne « Structures territoriales de santé » des généralistes et des spécialistes, plus au plus l’écart que leurs lignes « ROSP et contrats » et « Autres contrats » laissent inexpliqué face à Open DAMIR (version prudente). Les montants versés au titre des accords sont des repères hors champ. Le partage entre les cinq membres et entre financeurs est estimé."
+        "methode": "Somme du total publié des soins en centre de santé (poste p21400 de la DREES, sans détail par financeur ni par type de centre) et de la part des accords des maisons de santé et des CPTS comptée dans la consommation de soins : ligne « Structures territoriales de santé » des généralistes et des spécialistes, plus au plus l’écart que leur ligne « ROSP et contrats » laisse inexpliqué face à Open DAMIR, après retrait des forfaits des centres (version prudente). Les montants versés au titre des accords sont des repères hors champ. Total calculé à partir de montants publiés (arbitrage de l’auteur, version 0.35.1) ; le partage entre les cinq membres et entre financeurs est estimé."
       },
       "reperes": {
         "description": "Montants versés par l’Assurance maladie aux structures d’exercice coordonné, publiés hors des comptes de la santé : repères affichés dans les fiches, hors champ de la CSBM (exercice ou versement, tous régimes ou régime général, champ des structures), jamais additionnés aux montants du diagramme.",
@@ -861,7 +861,7 @@
             "membres": ["msp"],
             "libelle": "ACI des maisons de santé, rémunération au titre de l’exercice",
             "champ": "Montant de l’accord conventionnel interprofessionnel versé à l’ensemble des maisons de santé sous contrat (SISA), au titre de l’exercice, versé l’année suivante ; toutes professions des structures.",
-            "ecart": "Depuis la version 0.35.0 (version prudente), le nœud « Maisons de santé » ne porte que la part de l’accord comptée dans la consommation de soins : sa part de la ligne que la DREES rattache aux médecins, plus au plus l’écart inexpliqué de leurs lignes « ROSP et contrats » et « Autres contrats ». Le reste de l’accord est vraisemblablement hors des soins de la CSBM (coordination, projets de santé) ; où la DREES le compte est une question posée (page « Écarts et incohérences »).",
+            "ecart": "Depuis la version 0.35.0 (version prudente), le nœud « Maisons de santé » ne porte que la part de l’accord comptée dans la consommation de soins : sa part de la ligne que la DREES rattache aux médecins, plus au plus l’écart inexpliqué de leur ligne « ROSP et contrats ». Le reste de l’accord est vraisemblablement hors des soins de la CSBM (coordination, projets de santé) ; où la DREES le compte est une question posée (page « Écarts et incohérences »).",
             "valeurs": [
               {
                 "valeur": 0.046635,
@@ -1012,7 +1012,7 @@
             "membres": ["msp", "cpts"],
             "libelle": "Part rattachée aux médecins par la DREES (lignes « Structures territoriales de santé »)",
             "champ": "Contrats et assimilés des généralistes et des spécialistes, ligne « Structures territoriales de santé (CPTS et MSP) », maisons de santé et CPTS réunies (édition 2026 des comptes de la santé).",
-            "ecart": "Cette ligne reste retirée des généralistes et des spécialistes ; s’y ajoute au plus l’écart que leurs lignes « ROSP et contrats » et « Autres contrats » laissent inexpliqué face à Open DAMIR. Le tout est partagé entre maisons de santé et CPTS au prorata des montants versés de l’année (statut estimé).",
+            "ecart": "Cette ligne reste retirée des généralistes et des spécialistes ; s’y ajoute au plus l’écart que leur ligne « ROSP et contrats » laisse inexpliqué face à Open DAMIR, après retrait des forfaits des centres. Le tout est partagé entre maisons de santé et CPTS au prorata des montants versés de l’année (statut estimé).",
             "valeurs": [
               {
                 "valeur": 0.057,
@@ -1412,11 +1412,11 @@
       },
       "financement": {
         "par_annee": {
-          "2021": {"amo": 7.889801, "etat": 0.03888, "amc": 1.548488, "menages": 0.466066},
-          "2022": {"amo": 8.197642, "etat": 0.040193, "amc": 1.497194, "menages": 0.544331},
-          "2023": {"amo": 8.101866, "etat": 0.040282, "amc": 1.516944, "menages": 0.564104},
-          "2024": {"amo": 8.264041, "etat": 0.041549, "amc": 1.605309, "menages": 0.715623},
-          "2025": {"amo": 8.809248, "etat": 0.043639, "amc": 1.694176, "menages": 0.747764}
+          "2021": {"amo": 7.908801, "etat": 0.03888, "amc": 1.548488, "menages": 0.466066},
+          "2022": {"amo": 8.215642, "etat": 0.040193, "amc": 1.497194, "menages": 0.544331},
+          "2023": {"amo": 8.121866, "etat": 0.040282, "amc": 1.516944, "menages": 0.564104},
+          "2024": {"amo": 8.283041, "etat": 0.041549, "amc": 1.605309, "menages": 0.715623},
+          "2025": {"amo": 8.828248, "etat": 0.043639, "amc": 1.694176, "menages": 0.747764}
         },
         "unite": "Md€",
         "annee": null,
@@ -1424,7 +1424,7 @@
         "source": "drees_cns",
         "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p21110_p21411 « Soins de médecins généralistes en centre de santé et libéral » ; financeurs f110, f120, f200, f300 ; années 2021 à 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv. Part des structures d’exercice coordonné : sources/open-damir/synthese-AAAA.tsv, sources/drees/cns_partage_volume_prix-centres-sante-2021-2025.csv (poste p21400) et ouvrage de l’édition 2026 (fiches 11 et 12).",
         "date_controle": "2026-12-06",
-        "methode": "Poste de la DREES moins la part estimée des structures d’exercice coordonné (« Centres médicaux », « Maisons de santé », « CPTS »), retirée financeur par financeur : 777 M€ en 2025. La part de chaque financeur dans le montant retiré est celle d’Open DAMIR (Assurance maladie et complémentaire santé solidaire comptées en Sécurité sociale ; le reste partagé entre complémentaires et ménages comme pour l’ensemble des centres de santé en 2024), l’État recevant pour les centres la part publiée pour leur ensemble. Méthode : fiche « Structures d’exercice coordonné »."
+        "methode": "Poste de la DREES moins la part estimée des structures d’exercice coordonné (« Centres médicaux », « Maisons de santé », « CPTS »), retirée financeur par financeur : 758 M€ en 2025. La part de chaque financeur dans le montant retiré est celle d’Open DAMIR (Assurance maladie et complémentaire santé solidaire comptées en Sécurité sociale ; le reste partagé entre complémentaires et ménages comme pour l’ensemble des centres de santé en 2024), l’État recevant pour les centres la part publiée pour leur ensemble. Méthode : fiche « Structures d’exercice coordonné »."
       }
     },
     {
@@ -1437,11 +1437,11 @@
       },
       "financement": {
         "par_annee": {
-          "2021": {"amo": 10.014427, "etat": 0.043701, "amc": 2.496861, "menages": 1.254604},
-          "2022": {"amo": 10.471886, "etat": 0.045466, "amc": 2.50712, "menages": 1.394704},
-          "2023": {"amo": 11.008186, "etat": 0.048767, "amc": 2.651625, "menages": 1.581229},
-          "2024": {"amo": 11.564707, "etat": 0.052486, "amc": 2.982031, "menages": 1.61509},
-          "2025": {"amo": 12.003296, "etat": 0.053041, "amc": 3.06123, "menages": 1.846176}
+          "2021": {"amo": 10.032427, "etat": 0.043701, "amc": 2.496861, "menages": 1.254604},
+          "2022": {"amo": 10.482886, "etat": 0.045466, "amc": 2.50712, "menages": 1.394704},
+          "2023": {"amo": 11.016186, "etat": 0.048767, "amc": 2.651625, "menages": 1.581229},
+          "2024": {"amo": 11.573707, "etat": 0.052486, "amc": 2.982031, "menages": 1.61509},
+          "2025": {"amo": 12.012296, "etat": 0.053041, "amc": 3.06123, "menages": 1.846176}
         },
         "unite": "Md€",
         "annee": null,
@@ -1449,7 +1449,7 @@
         "source": "drees_cns",
         "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), postes p21120_p21412 « Soins de médecins spécialistes en centre de santé et libéral » + p22200 « Imagerie médicale » ; financeurs f110, f120, f200, f300 ; années 2021 à 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv. Part des structures d’exercice coordonné : sources/open-damir/synthese-AAAA.tsv, sources/drees/cns_partage_volume_prix-centres-sante-2021-2025.csv (poste p21400) et ouvrage de l’édition 2026 (fiches 11 et 12).",
         "date_controle": "2026-12-06",
-        "methode": "Somme des postes DREES indiqués, financeur par financeur. Pour le poste p22200, la DREES ne publie que le total « organismes complémentaires et ménages » : la part de chacun est obtenue par différence entre le poste p22000 et les postes p22100 et p22300. Poste de la DREES moins la part estimée des structures d’exercice coordonné (« Centres médicaux », « Maisons de santé », « CPTS »), retirée financeur par financeur : 581 M€ en 2025. La part de chaque financeur dans le montant retiré est celle d’Open DAMIR (Assurance maladie et complémentaire santé solidaire comptées en Sécurité sociale ; le reste partagé entre complémentaires et ménages comme pour l’ensemble des centres de santé en 2024), l’État recevant pour les centres la part publiée pour leur ensemble. Méthode : fiche « Structures d’exercice coordonné »."
+        "methode": "Somme des postes DREES indiqués, financeur par financeur. Pour le poste p22200, la DREES ne publie que le total « organismes complémentaires et ménages » : la part de chacun est obtenue par différence entre le poste p22000 et les postes p22100 et p22300. Poste de la DREES moins la part estimée des structures d’exercice coordonné (« Centres médicaux », « Maisons de santé », « CPTS »), retirée financeur par financeur : 572 M€ en 2025. La part de chaque financeur dans le montant retiré est celle d’Open DAMIR (Assurance maladie et complémentaire santé solidaire comptées en Sécurité sociale ; le reste partagé entre complémentaires et ménages comme pour l’ensemble des centres de santé en 2024), l’État recevant pour les centres la part publiée pour leur ensemble. Méthode : fiche « Structures d’exercice coordonné »."
       }
     },
     {
@@ -1587,19 +1587,19 @@
       "exercice_coordonne": true,
       "financement": {
         "par_annee": {
-          "2021": {"amo": 0.073869, "etat": 0, "amc": 0, "menages": 0},
-          "2022": {"amo": 0.074478, "etat": 0, "amc": 0, "menages": 0},
-          "2023": {"amo": 0.08239, "etat": 0, "amc": 0, "menages": 0},
-          "2024": {"amo": 0.095446, "etat": 0, "amc": 0, "menages": 0},
-          "2025": {"amo": 0.073679, "etat": 0, "amc": 0, "menages": 0}
+          "2021": {"amo": 0.044793, "etat": 0, "amc": 0, "menages": 0},
+          "2022": {"amo": 0.057471, "etat": 0, "amc": 0, "menages": 0},
+          "2023": {"amo": 0.067213, "etat": 0, "amc": 0, "menages": 0},
+          "2024": {"amo": 0.081527, "etat": 0, "amc": 0, "menages": 0},
+          "2025": {"amo": 0.060877, "etat": 0, "amc": 0, "menages": 0}
         },
         "unite": "Md€",
         "annee": null,
         "statut": "estime",
         "source": "drees_cns_2026_ouvrage",
-        "reference": "Total : DREES, Les dépenses de santé en 2025 (édition 2026), fiche 11, tableau 2, p. 92 du PDF et fiche 12, tableau 3, p. 99 du PDF, lignes « Structures territoriales de santé (CPTS et MSP) », « Rémunérations sur objectifs » et « Autres contrats » ; Open DAMIR 2021 à 2025 (natures de la ROSP, du forfait structure et des aides à l’installation, hors centres de santé ; nature 1927 pour le partage). Partage au prorata des montants versés (Assurance Maladie et Cour des comptes pour les maisons de santé, Open DAMIR pour les CPTS). Méthode : docs/recherche/exercice-coordonne.md, § 8.3, et version 0.35.0 du journal.",
+        "reference": "Total : DREES, Les dépenses de santé en 2025 (édition 2026), fiche 11, tableau 2, p. 92 du PDF et fiche 12, tableau 3, p. 99 du PDF, lignes « Structures territoriales de santé (CPTS et MSP) » et « Rémunérations sur objectifs » ; Open DAMIR 2021 à 2025 (natures de la ROSP, du forfait structure et des aides à l’installation, hors centres de santé ; nature 1927 pour le partage). Partage au prorata des montants versés (Assurance Maladie et Cour des comptes pour les maisons de santé, Open DAMIR pour les CPTS). Méthode : docs/recherche/exercice-coordonne.md, § 8.3, et version 0.35.0 du journal.",
         "date_controle": "2026-12-08",
-        "methode": "Part de l’accord conventionnel interprofessionnel des maisons de santé comptée dans la consommation de soins (version prudente) : la ligne « Structures territoriales de santé (CPTS et MSP) » des contrats des généralistes et des spécialistes (DREES, édition 2026), plus au plus l’écart que les lignes « ROSP et contrats » et « Autres contrats » des médecins laissent inexpliqué face à Open DAMIR (28 M€ en 2024 pour les deux accords), plafonné aux montants versés ; le tout partagé entre maisons de santé et CPTS au prorata des montants versés de l’année (49,7 % pour les maisons de santé en 2024). Ce montant est retiré, à CSBM constante, des modes correspondants des généralistes et des spécialistes ; rien n’est pris sur la permanence des soins, le forfait médecin traitant, le SAS, les assistants, l’article 51, les honoraires ni sur les autres professions. Financé par la Sécurité sociale. Le montant versé (181 M€ en 2024) est un repère hors champ : l’écart (86 M€) correspond à une part de l’accord vraisemblablement hors des soins de la CSBM (coordination, projets)."
+        "methode": "Part de l’accord conventionnel interprofessionnel des maisons de santé comptée dans la consommation de soins (version prudente) : la ligne « Structures territoriales de santé (CPTS et MSP) » des contrats des généralistes et des spécialistes (DREES, édition 2026), plus au plus l’écart que la ligne « ROSP et contrats » des médecins laisse inexpliqué face à Open DAMIR, après retrait des forfaits des centres de santé (0 M€ en 2021, 0 M€ en 2022, 0 M€ en 2023, 0 M€ en 2024, 11 M€ en 2025, pour les deux accords), plafonné aux montants versés ; le tout partagé entre maisons de santé et CPTS au prorata des montants versés de l’année (49,7 % pour les maisons de santé en 2024). Ce montant est retiré, à CSBM constante, des modes correspondants des généralistes et des spécialistes ; rien n’est pris sur la permanence des soins, le forfait médecin traitant, le SAS, les assistants, l’article 51, les honoraires ni sur les autres professions. Financé par la Sécurité sociale. Le montant versé (181 M€ en 2024) est un repère hors champ : l’écart (99 M€) correspond à une part de l’accord vraisemblablement hors des soins de la CSBM (coordination, projets)."
       }
     },
     {
@@ -1611,19 +1611,19 @@
       "exercice_coordonne": true,
       "financement": {
         "par_annee": {
-          "2021": {"amo": 0.020131, "etat": 0, "amc": 0, "menages": 0},
-          "2022": {"amo": 0.052522, "etat": 0, "amc": 0, "menages": 0},
-          "2023": {"amo": 0.06961, "etat": 0, "amc": 0, "menages": 0},
-          "2024": {"amo": 0.096554, "etat": 0, "amc": 0, "menages": 0},
-          "2025": {"amo": 0.087477, "etat": 0, "amc": 0, "menages": 0}
+          "2021": {"amo": 0.012207, "etat": 0, "amc": 0, "menages": 0},
+          "2022": {"amo": 0.040529, "etat": 0, "amc": 0, "menages": 0},
+          "2023": {"amo": 0.056787, "etat": 0, "amc": 0, "menages": 0},
+          "2024": {"amo": 0.082473, "etat": 0, "amc": 0, "menages": 0},
+          "2025": {"amo": 0.072279, "etat": 0, "amc": 0, "menages": 0}
         },
         "unite": "Md€",
         "annee": null,
         "statut": "estime",
         "source": "drees_cns_2026_ouvrage",
-        "reference": "Total : DREES, Les dépenses de santé en 2025 (édition 2026), fiche 11, tableau 2, p. 92 du PDF et fiche 12, tableau 3, p. 99 du PDF, lignes « Structures territoriales de santé (CPTS et MSP) », « Rémunérations sur objectifs » et « Autres contrats » ; Open DAMIR 2021 à 2025 (natures de la ROSP, du forfait structure et des aides à l’installation, hors centres de santé ; nature 1927 pour le partage). Partage au prorata des montants versés (Assurance Maladie et Cour des comptes pour les maisons de santé, Open DAMIR pour les CPTS). Méthode : docs/recherche/exercice-coordonne.md, § 8.3, et version 0.35.0 du journal.",
+        "reference": "Total : DREES, Les dépenses de santé en 2025 (édition 2026), fiche 11, tableau 2, p. 92 du PDF et fiche 12, tableau 3, p. 99 du PDF, lignes « Structures territoriales de santé (CPTS et MSP) » et « Rémunérations sur objectifs » ; Open DAMIR 2021 à 2025 (natures de la ROSP, du forfait structure et des aides à l’installation, hors centres de santé ; nature 1927 pour le partage). Partage au prorata des montants versés (Assurance Maladie et Cour des comptes pour les maisons de santé, Open DAMIR pour les CPTS). Méthode : docs/recherche/exercice-coordonne.md, § 8.3, et version 0.35.0 du journal.",
         "date_controle": "2026-12-08",
-        "methode": "Part de l’accord conventionnel interprofessionnel des CPTS comptée dans la consommation de soins (version prudente) : la ligne « Structures territoriales de santé (CPTS et MSP) » des contrats des généralistes et des spécialistes (DREES, édition 2026), plus au plus l’écart que les lignes « ROSP et contrats » et « Autres contrats » des médecins laissent inexpliqué face à Open DAMIR (28 M€ en 2024 pour les deux accords), plafonné aux montants versés ; le tout partagé entre maisons de santé et CPTS au prorata des montants versés de l’année (50,3 % pour les CPTS en 2024). Ce montant est retiré, à CSBM constante, des modes correspondants des généralistes et des spécialistes ; rien n’est pris sur la permanence des soins, le forfait médecin traitant, le SAS, les assistants, l’article 51, les honoraires ni sur les autres professions. Financé par la Sécurité sociale. Le montant versé (183 M€ en 2024) est un repère hors champ : l’écart (87 M€) correspond à une part de l’accord vraisemblablement hors des soins de la CSBM (coordination, projets)."
+        "methode": "Part de l’accord conventionnel interprofessionnel des CPTS comptée dans la consommation de soins (version prudente) : la ligne « Structures territoriales de santé (CPTS et MSP) » des contrats des généralistes et des spécialistes (DREES, édition 2026), plus au plus l’écart que la ligne « ROSP et contrats » des médecins laisse inexpliqué face à Open DAMIR, après retrait des forfaits des centres de santé (0 M€ en 2021, 0 M€ en 2022, 0 M€ en 2023, 0 M€ en 2024, 11 M€ en 2025, pour les deux accords), plafonné aux montants versés ; le tout partagé entre maisons de santé et CPTS au prorata des montants versés de l’année (50,3 % pour les CPTS en 2024). Ce montant est retiré, à CSBM constante, des modes correspondants des généralistes et des spécialistes ; rien n’est pris sur la permanence des soins, le forfait médecin traitant, le SAS, les assistants, l’article 51, les honoraires ni sur les autres professions. Financé par la Sécurité sociale. Le montant versé (183 M€ en 2024) est un repère hors champ : l’écart (101 M€) correspond à une part de l’accord vraisemblablement hors des soins de la CSBM (coordination, projets)."
       }
     },
     {
@@ -2554,7 +2554,7 @@
               "source": "drees_cns_2026_ouvrage",
               "reference": "fiche 11 : p. 92 du PDF, ligne « Rémunérations sur objectifs… ».",
               "date_controle": "2026-12-07",
-              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale. Les forfaits versés aux centres de santé qui relèvent de ce mode (Open DAMIR, portés au champ des comptes de la santé) en sont retirés (catégorie « Structures d’exercice coordonné ») : estimation. Une part des accords conventionnels des maisons de santé et des CPTS en est aussi retirée (version prudente) : l’écart que ce mode laisse inexpliqué face à Open DAMIR, après retrait des centres de santé (« ROSP et contrats »), ou la ligne entière (« Autres contrats », contenu non publié), au plus, plafonné aux montants versés : estimation.",
+              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale. Les forfaits versés aux centres de santé qui relèvent de ce mode (Open DAMIR, portés au champ des comptes de la santé) en sont retirés (catégorie « Structures d’exercice coordonné ») : estimation. Une part des accords conventionnels des maisons de santé et des CPTS en est aussi retirée (version prudente) : l’écart que ce mode laisse inexpliqué face à Open DAMIR, après retrait des forfaits des centres de santé, au plus, plafonné aux montants versés : estimation.",
               "verifications": [
                 {
                   "source": "drees_cns",
@@ -2724,19 +2724,19 @@
             "description": "Rémunérations versées directement par l’Assurance maladie, en complément des honoraires (« contrats et assimilés » des comptes de la santé).",
             "financement": {
               "par_annee": {
-                "2021": {"amo": 0, "etat": 0, "amc": 0, "menages": 0},
-                "2022": {"amo": 0, "etat": 0, "amc": 0, "menages": 0},
-                "2023": {"amo": 0, "etat": 0, "amc": 0, "menages": 0},
-                "2024": {"amo": 0, "etat": 0, "amc": 0, "menages": 0},
-                "2025": {"amo": 0, "etat": 0, "amc": 0, "menages": 0}
+                "2021": {"amo": 0.019, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 0.018, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 0.02, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 0.019, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 0.019, "etat": 0, "amc": 0, "menages": 0}
               },
               "unite": "Md€",
               "annee": null,
-              "statut": "estime",
+              "statut": "calcule",
               "source": "drees_cns_2026_ouvrage",
               "reference": "fiche 11 : p. 92 du PDF, ligne « Autres contrats… ».",
               "date_controle": "2026-12-07",
-              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale. Une part des accords conventionnels des maisons de santé et des CPTS en est aussi retirée (version prudente) : l’écart que ce mode laisse inexpliqué face à Open DAMIR, après retrait des centres de santé (« ROSP et contrats »), ou la ligne entière (« Autres contrats », contenu non publié), au plus, plafonné aux montants versés : estimation.",
+              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale.",
               "verifications": [
                 {
                   "source": "drees_cns",
@@ -2893,7 +2893,7 @@
               "source": "drees_cns_2026_ouvrage",
               "reference": "fiche 12 : p. 99 du PDF, ligne « Rémunérations sur objectifs… ».",
               "date_controle": "2026-12-07",
-              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale. Une part des accords conventionnels des maisons de santé et des CPTS en est aussi retirée (version prudente) : l’écart que ce mode laisse inexpliqué face à Open DAMIR, après retrait des centres de santé (« ROSP et contrats »), ou la ligne entière (« Autres contrats », contenu non publié), au plus, plafonné aux montants versés : estimation.",
+              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale. Une part des accords conventionnels des maisons de santé et des CPTS en est aussi retirée (version prudente) : l’écart que ce mode laisse inexpliqué face à Open DAMIR, après retrait des forfaits des centres de santé, au plus, plafonné aux montants versés : estimation.",
               "verifications": [
                 {
                   "source": "drees_cns",
@@ -3032,19 +3032,19 @@
             "description": "Rémunérations versées directement par l’Assurance maladie, en complément des honoraires (« contrats et assimilés » des comptes de la santé).",
             "financement": {
               "par_annee": {
-                "2021": {"amo": 0, "etat": 0, "amc": 0, "menages": 0},
-                "2022": {"amo": 0, "etat": 0, "amc": 0, "menages": 0},
-                "2023": {"amo": 0, "etat": 0, "amc": 0, "menages": 0},
-                "2024": {"amo": 0, "etat": 0, "amc": 0, "menages": 0},
-                "2025": {"amo": 0, "etat": 0, "amc": 0, "menages": 0}
+                "2021": {"amo": 0.018, "etat": 0, "amc": 0, "menages": 0},
+                "2022": {"amo": 0.011, "etat": 0, "amc": 0, "menages": 0},
+                "2023": {"amo": 0.008, "etat": 0, "amc": 0, "menages": 0},
+                "2024": {"amo": 0.009, "etat": 0, "amc": 0, "menages": 0},
+                "2025": {"amo": 0.009, "etat": 0, "amc": 0, "menages": 0}
               },
               "unite": "Md€",
               "annee": null,
-              "statut": "estime",
+              "statut": "calcule",
               "source": "drees_cns_2026_ouvrage",
               "reference": "fiche 12 : p. 99 du PDF, ligne « Autres contrats… ».",
               "date_controle": "2026-12-07",
-              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale. Une part des accords conventionnels des maisons de santé et des CPTS en est aussi retirée (version prudente) : l’écart que ce mode laisse inexpliqué face à Open DAMIR, après retrait des centres de santé (« ROSP et contrats »), ou la ligne entière (« Autres contrats », contenu non publié), au plus, plafonné aux montants versés : estimation.",
+              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale.",
               "verifications": [
                 {
                   "source": "drees_cns",
@@ -5489,7 +5489,7 @@
       },
       {
         "offreurs": ["msp", "cpts"],
-        "motif": "Maisons de santé et CPTS : un seul mode, leur accord conventionnel interprofessionnel. La part que la DREES rattache aux médecins figure dans les contrats et assimilés des généralistes et des spécialistes (fiche 11, tableau 2, p. 92 du PDF de l’ouvrage, et fiche 12, tableau 3, p. 99) , à laquelle s’ajoute au plus l’écart inexpliqué de leurs lignes « ROSP et contrats » et « Autres contrats » face à Open DAMIR ; le reste des montants versés est un repère hors champ, vraisemblablement hors des soins de la CSBM. Les centres de santé ont, eux, leurs modes (actes, forfaits, rémunération spécifique, expérimentations, prise en charge des cotisations)."
+        "motif": "Maisons de santé et CPTS : un seul mode, leur accord conventionnel interprofessionnel. La part que la DREES rattache aux médecins figure dans les contrats et assimilés des généralistes et des spécialistes (fiche 11, tableau 2, p. 92 du PDF de l’ouvrage, et fiche 12, tableau 3, p. 99) , à laquelle s’ajoute au plus l’écart inexpliqué de leur ligne « ROSP et contrats » face à Open DAMIR ; le reste des montants versés est un repère hors champ, vraisemblablement hors des soins de la CSBM. Les centres de santé ont, eux, leurs modes (actes, forfaits, rémunération spécifique, expérimentations, prise en charge des cotisations)."
       },
       {
         "offreurs": ["opticiens", "audio", "distrib_dm"],

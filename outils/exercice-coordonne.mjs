@@ -86,15 +86,15 @@ export const STRUCTURES = {
 export const ACI_MSP = { '2021': 90.266537, '2022': 125.351104, '2023': 153.516599, '2024': 181, '2025': 181 };
 export const ACI_CPTS = {};
 export const ACI_CPTS_OPEN_DAMIR = ['2021', '2022', '2023', '2024', '2025'];
-// Version prudente (arbitrage de l'auteur, version 0.35.0) : dans la CSBM,
-// maisons de santé et CPTS réunies = ligne « Structures territoriales » de la
-// DREES (généralistes et spécialistes), plus au plus l'écart inexpliqué entre
-// les lignes « ROSP et contrats » et « Autres contrats » des médecins et leurs
-// montants Open DAMIR correspondants, plafonné aux montants versés. Rien n'est
-// pris sur la permanence des soins, le forfait médecin traitant, le SAS, les
-// assistants, l'article 51, les honoraires ni sur les autres professions.
-// Le tout est partagé entre maisons de santé et CPTS au prorata des montants
-// versés de l'année ; les montants versés sont des repères hors champ.
+// Version prudente (arbitrages de l'auteur, versions 0.35.0 et 0.35.1) : dans
+// la CSBM, maisons de santé et CPTS réunies = ligne « Structures territoriales »
+// de la DREES (généralistes et spécialistes), plus au plus l'écart inexpliqué
+// entre la ligne « ROSP et contrats » des médecins et ses montants Open DAMIR
+// correspondants, plafonné aux montants versés. Rien n'est pris sur les autres
+// modes des médecins (« Autres contrats » compris : montants plats, alors que
+// les accords doublent) ni sur les autres professions. Le tout est partagé
+// entre maisons de santé et CPTS au prorata des montants versés de l'année ;
+// les montants versés sont des repères hors champ.
 //   « ROSP et contrats » (M€, fiche 11, tableau 2 ; fiche 12, tableau 3 ; mêmes
 //   lignes que outils/importer-remunerations.mjs) : après retrait des forfaits
 //   des centres rangés dans ce mode (ROSP, aide à l'installation, rémunération
@@ -102,9 +102,7 @@ export const ACI_CPTS_OPEN_DAMIR = ['2021', '2022', '2023', '2024', '2025'];
 //   hors centres de santé : ROSP (1145, 1146, 1180, 1181), forfait structure
 //   (1178, 1179), aides à l'installation et contrats démographiques (1640,
 //   1646, 1647) ; seul l'écart positif est retenu.
-//   « Autres contrats » : contenu non publié, retenue entière (au plus).
 export const ROSP_DREES = { mg: [541, 561, 584, 596, 658], ms: [107, 124, 136, 149, 159] };
-export const AUTRES_CONTRATS_DREES = { mg: [19, 18, 20, 19, 19], ms: [18, 11, 8, 9, 9] };
 export const NATURES_ROSP = ['1145', '1146', '1180', '1181', '1178', '1179', '1640', '1646', '1647'];
 export const NATURES = a => `sources/open-damir/natures-${a}.tsv`;
 // Part de l'État dans le financement des centres de santé en 2024 (DREES,
@@ -325,28 +323,26 @@ export function calculer({ p21400 = lireP21400(), synthese = a => lireSynthese(a
       morceaux.push({ annee: a, membre: 'msp', offreur: o, sous: null, ligne: 'structures territoriales (part des MSP)', forfait: 'structures', financement: { amo: vm, etat: 0, amc: 0, menages: 0 } });
       morceaux.push({ annee: a, membre: 'cpts', offreur: o, sous: null, ligne: 'structures territoriales (part des CPTS)', forfait: 'structures', financement: { amo: arrondi(v - vm), etat: 0, amc: 0, menages: 0 } });
     }
-    // complément (version prudente) : écart positif des lignes « ROSP et contrats »
-    // et « Autres contrats » des médecins avec Open DAMIR, plafonné aux montants versés
+    // complément (version prudente) : écart positif de la ligne « ROSP et contrats »
+    // des médecins avec Open DAMIR, plafonné aux montants versés
     const odRosp = lireNaturesHorsCentres(a) / 1000;
     const rospRestant = Object.fromEntries(['mg', 'ms'].map(o => [o, ROSP_DREES[o][i] / 1000
       - lot.filter(x => x.offreur === o && x.modes && x.modes.rosp).reduce((t, x) => t + total(x.modes.rosp), 0)]));
     const ecartRosp = Math.max(0, rospRestant.mg + rospRestant.ms - odRosp);
-    const autres = { mg: AUTRES_CONTRATS_DREES.mg[i] / 1000, ms: AUTRES_CONTRATS_DREES.ms[i] / 1000 };
     const plafond = (verses.msp + verses.cpts) / 1000 - (STRUCTURES.mg.v[i] + STRUCTURES.ms.v[i]) / 1000;
     if (plafond < 0) throw new Error(`exercice coordonné : ${a}, montants versés inférieurs à la ligne de la DREES`);
-    const brut = ecartRosp + autres.mg + autres.ms;
+    const brut = ecartRosp;
     const r = brut > plafond ? plafond / brut : 1;
-    const complement = { rosp: arrondi(ecartRosp * r), autres: arrondi((autres.mg + autres.ms) * r), plafond: arrondi(plafond), brut: arrondi(brut), odRosp: arrondi(odRosp), rospRestant, parOffreur: {} };
-    complement.total = arrondi(complement.rosp + complement.autres);
-    for (const o of ['mg', 'ms']) {
-      const cr = arrondi(ecartRosp * r * rospRestant[o] / (rospRestant.mg + rospRestant.ms)), ca = arrondi(autres[o] * r);
-      complement.parOffreur[o] = { rosp: cr, autres_contrats: ca };
-      const crm = arrondi(cr * kM), cam = arrondi(ca * kM);
-      for (const [m, vr, va] of [['msp', crm, cam], ['cpts', arrondi(cr - crm), arrondi(ca - cam)]]) {
-        if (vr + va <= 0) continue;
-        morceaux.push({ annee: a, membre: m, offreur: o, sous: null, ligne: 'écart inexpliqué des contrats des médecins (au plus)', forfait: 'complement',
-          financement: { amo: arrondi(vr + va), etat: 0, amc: 0, menages: 0 },
-          modes: { ...(vr > 0 ? { rosp: { amo: vr, etat: 0, amc: 0, menages: 0 } } : {}), ...(va > 0 ? { autres_contrats: { amo: va, etat: 0, amc: 0, menages: 0 } } : {}) } });
+    const complement = { rosp: arrondi(ecartRosp * r), plafond: arrondi(plafond), brut: arrondi(brut), odRosp: arrondi(odRosp), rospRestant, parOffreur: {} };
+    complement.total = complement.rosp;
+    const crMg = arrondi(complement.rosp * rospRestant.mg / (rospRestant.mg + rospRestant.ms));
+    for (const [o, cr] of [['mg', crMg], ['ms', arrondi(complement.rosp - crMg)]]) {
+      complement.parOffreur[o] = cr;
+      const crm = arrondi(cr * kM);
+      for (const [m, v] of [['msp', crm], ['cpts', arrondi(cr - crm)]]) {
+        if (v <= 0) continue;
+        morceaux.push({ annee: a, membre: m, offreur: o, sous: null, ligne: 'écart inexpliqué de « ROSP et contrats » des médecins (au plus)', forfait: 'complement',
+          financement: { amo: v, etat: 0, amc: 0, menages: 0 }, modes: { rosp: { amo: v, etat: 0, amc: 0, menages: 0 } } });
       }
     }
     const retenu = Object.fromEntries(['msp', 'cpts'].map(m => [m, morceaux.filter(x => x.annee === a && x.membre === m).reduce((t, x) => t + total(x.financement), 0)]));
@@ -419,7 +415,7 @@ export function methodeMembre(id, calc) {
     const msp = id === 'msp', x = d['2024'];
     const fm = v => fmt(1000 * v);
     const v = msp ? 'maisons de santé' : 'CPTS';
-    return `Part de l’accord conventionnel interprofessionnel des ${v} comptée dans la consommation de soins (version prudente) : la ligne « Structures territoriales de santé (CPTS et MSP) » des contrats des généralistes et des spécialistes (DREES, édition 2026), plus au plus l’écart que les lignes « ROSP et contrats » et « Autres contrats » des médecins laissent inexpliqué face à Open DAMIR (${fm(x.complement.total)}\u00a0M€ en 2024 pour les deux accords), plafonné aux montants versés ; le tout partagé entre maisons de santé et CPTS au prorata des montants versés de l’année (${pct(msp ? x.partMsp : 1 - x.partMsp)} pour les ${v} en 2024). Ce montant est retiré, à CSBM constante, des modes correspondants des généralistes et des spécialistes ; rien n’est pris sur la permanence des soins, le forfait médecin traitant, le SAS, les assistants, l’article 51, les honoraires ni sur les autres professions. Financé par la Sécurité sociale. Le montant versé (${fm(x.verses[id] / 1000)}\u00a0M€ en 2024) est un repère hors champ : l’écart (${fm(x.ecart[id])}\u00a0M€) correspond à une part de l’accord vraisemblablement hors des soins de la CSBM (coordination, projets).`;
+    return `Part de l’accord conventionnel interprofessionnel des ${v} comptée dans la consommation de soins (version prudente) : la ligne « Structures territoriales de santé (CPTS et MSP) » des contrats des généralistes et des spécialistes (DREES, édition 2026), plus au plus l’écart que la ligne « ROSP et contrats » des médecins laisse inexpliqué face à Open DAMIR, après retrait des forfaits des centres de santé (${ANNEES.map(a => `${fm(d[a].complement.total)}\u00a0M€ en ${a}`).join(', ')}, pour les deux accords), plafonné aux montants versés ; le tout partagé entre maisons de santé et CPTS au prorata des montants versés de l’année (${pct(msp ? x.partMsp : 1 - x.partMsp)} pour les ${v} en 2024). Ce montant est retiré, à CSBM constante, des modes correspondants des généralistes et des spécialistes ; rien n’est pris sur la permanence des soins, le forfait médecin traitant, le SAS, les assistants, l’article 51, les honoraires ni sur les autres professions. Financé par la Sécurité sociale. Le montant versé (${fm(x.verses[id] / 1000)}\u00a0M€ en 2024) est un repère hors champ : l’écart (${fm(x.ecart[id])}\u00a0M€) correspond à une part de l’accord vraisemblablement hors des soins de la CSBM (coordination, projets).`;
   }
   const a = '2025', x = d[a];
   const membre = { cds_medicaux: 'medicaux', cds_dentaires: 'dentaires', cds_infirmiers: 'infirmiers' }[id];

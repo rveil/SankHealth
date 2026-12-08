@@ -44,6 +44,8 @@ const SEUIL_ECART = 1e-9;
 // Flux de financement non tracés (Md€) : en deçà, un montant est nul aux
 // arrondis de publication près.
 const SEUIL_FINANCEMENT = 1e-6;
+// Part du profil d'emploi au-delà de laquelle un flux est tracé même sous 1 M€ (version 0.35.1).
+const PART_TOUJOURS_TRACEE = 0.05;
 
 // Montants d'un enregistrement de financement pour une année :
 // { financeur détaillé: Md€ }, ou null si l'année n'est pas couverte.
@@ -258,7 +260,8 @@ export function creerModele(donnees) {
         let emis = 0;
         for (const dest in a.prof) {
           const val = v * a.prof[dest];
-          if (val < 0.001) continue;
+          // flux de moins de 1 M€ non tracé, sauf s'il porte au moins 5 % du nœud (petits nœuds : CPTS en 2021, version 0.35.1)
+          if (val < 0.001 && a.prof[dest] < PART_TOUJOURS_TRACEE) continue;
           const d = a.dProf[dest];
           const prov = combiner(pAmont, d.prov);
           const borne = bornes(v, d);
@@ -278,7 +281,7 @@ export function creerModele(donnees) {
         let emis = 0;
         for (const dest in a.prof) {
           const val = v * a.prof[dest];
-          if (val < 0.001 || !nodes[dest]) continue;
+          if ((val < 0.001 && a.prof[dest] < PART_TOUJOURS_TRACEE) || !nodes[dest]) continue;
           const d = a.dProf[dest];
           nodes[dest].value += val; emis += val;
           links.push({ a: a.id, b: dest, value: val, financeur: 'secu', group: nodes[dest].group, kind: 'dest', prov: combiner(pAmont, d.prov), ...bornes(v, d) });

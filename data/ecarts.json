@@ -23,7 +23,7 @@
       "rubrique": "a_verifier",
       "titre": "Accords des maisons de santé et des CPTS : où les comptes de la santé comptent-ils la part non rattachée aux médecins ?",
       "date": "2026-12-08",
-      "constat": "En 2022, les comptes de la santé rattachent {rattache_mg} aux généralistes et {rattache_ms} aux spécialistes au titre des « structures territoriales de santé (CPTS et MSP) », soit {rattache}. Les montants versés la même année au titre des deux accords conventionnels interprofessionnels sont nettement supérieurs : {aci_msp} pour les maisons de santé et {aci_cpts} pour les CPTS, soit {reste} non rattachés à un poste publié. Le site retient une version prudente : dans la consommation de soins, la ligne des médecins, plus au plus l’écart que leurs lignes « ROSP et contrats » et « Autres contrats » laissent inexpliqué face à Open DAMIR ({complement} en 2022) ; le reste des montants versés est un repère hors champ. Une partie des accords ne finance vraisemblablement pas de soins : les CPTS financent des projets à destination des professionnels (coordination, formation, structuration du territoire), et l’IGAS relève l’accumulation d’une trésorerie importante dans les CPTS (rapport n° 2026-037R, p. 34).",
+      "constat": "En 2022, les comptes de la santé rattachent {rattache_mg} aux généralistes et {rattache_ms} aux spécialistes au titre des « structures territoriales de santé (CPTS et MSP) », soit {rattache}. Les montants versés la même année au titre des deux accords conventionnels interprofessionnels sont nettement supérieurs : {aci_msp} pour les maisons de santé et {aci_cpts} pour les CPTS, soit {reste} non rattachés à un poste publié. Le site retient une version prudente : dans la consommation de soins, la ligne des médecins, plus au plus l’écart que leur ligne « ROSP et contrats » laisse inexpliqué face à Open DAMIR après retrait des forfaits des centres de santé ({complement} en 2022) ; le reste des montants versés est un repère hors champ. Une partie des accords ne finance vraisemblablement pas de soins : les CPTS financent des projets à destination des professionnels (coordination, formation, structuration du territoire), et l’IGAS relève l’accumulation d’une trésorerie importante dans les CPTS (rapport n° 2026-037R, p. 34).",
       "montants": {
         "rattache_mg": {
           "libelle": "Généralistes : structures territoriales de santé (CPTS et MSP), 2022",
@@ -90,19 +90,19 @@
           "methode": "Montants versés moins montants rattachés aux médecins. Les deux sources n’ont pas le même champ (année d’exercice ou de versement non précisée par la Cour des comptes)."
         },
         "complement": {
-          "libelle": "Écart inexpliqué des lignes « ROSP et contrats » et « Autres contrats » des médecins, compté au plus, 2022",
-          "valeur": 0.029,
+          "libelle": "Écart inexpliqué de la ligne « ROSP et contrats » des médecins, compté au plus, 2022",
+          "valeur": 0,
           "unite": "Md€",
           "annee": 2022,
           "statut": "estime",
           "source": "drees_cns_2026_ouvrage",
-          "reference": "Fiche 11, tableau 2, et fiche 12, tableau 3, lignes « Rémunérations sur objectifs » et « Autres contrats » ; Open DAMIR 2022 (sources/open-damir/natures-2022.tsv : natures 1145, 1146, 1180, 1181, 1178, 1179, 1640, 1646, 1647, hors centres de santé).",
+          "reference": "Fiche 11, tableau 2, et fiche 12, tableau 3, ligne « Rémunérations sur objectifs » ; Open DAMIR 2022 (sources/open-damir/natures-2022.tsv : natures 1145, 1146, 1180, 1181, 1178, 1179, 1640, 1646, 1647, hors centres de santé).",
           "date_controle": "2026-12-08",
-          "methode": "Écart positif entre la ligne « ROSP et contrats » des médecins, après retrait des forfaits des centres de santé rangés dans ce mode, et les natures correspondantes d’Open DAMIR versées hors centres (nul en 2022), plus la ligne « Autres contrats » entière (contenu non publié) ; plafonné aux montants versés moins la ligne des médecins (outils/exercice-coordonne.mjs)."
+          "methode": "Écart positif entre la ligne « ROSP et contrats » des médecins, après retrait des forfaits des centres de santé rangés dans ce mode, et les natures correspondantes d’Open DAMIR versées hors centres ; nul en 2022. Plafonné aux montants versés moins la ligne des médecins (outils/exercice-coordonne.mjs). « Autres contrats » n’est pas prise : montants plats, alors que les accords doublent (arbitrage de l’auteur, version 0.35.1)."
         }
       },
       "hypotheses": [
-        "Hypothèse retenue (version prudente) : le reste des accords est hors des soins de la consommation (coordination, projets de santé, trésorerie des CPTS) ; il n’est pas cherché dans les autres lignes des contrats des médecins (permanence des soins, forfait médecin traitant, SAS, assistants, article 51) ni dans les contrats des autres professions.",
+        "Hypothèse retenue (version prudente) : le reste des accords est hors des soins de la consommation (coordination, projets de santé, trésorerie des CPTS) ; il n’est pas cherché dans les autres lignes des contrats des médecins (permanence des soins, forfait médecin traitant, SAS, assistants, article 51, autres contrats) ni dans les contrats des autres professions.",
         "Une partie (missions de prévention des CPTS) serait classée en prévention institutionnelle, hors CSBM.",
         "Les crédits de fonctionnement des CPTS seraient classés en gouvernance du système de santé, hors CSBM.",
         "La DREES compterait le reste dans les contrats et assimilés des professionnels de ville (reversement de l’accord aux membres des maisons de santé, indemnisations des professionnels par les CPTS) : hypothèse des versions 0.33.0 et 0.34.0, écartée faute de source.",
