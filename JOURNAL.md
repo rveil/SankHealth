@@ -18,7 +18,7 @@ Niveaux des financeurs complétés d'après la note de recherche (`docs/recherch
   - clé « PUMa » : toujours plus large que la CSBM (indemnités journalières, invalidité et médico-social de droit commun) ; disparition de l'Assemblée nationale et du Sénat ;
   - AME : crédits exécutés supposés comptés en f120, la part avancée par l’assurance maladie en f110 (hypothèse déduite des montants, aucun texte de la DREES) ; clé uniforme sur tous les offreurs ;
   - « Hôpitaux militaires, invalides de guerre et autres » : environ 0,2 Md€ du pic de 2021 reste non documenté ; libellé court « Hôp. militaires et autres » ;
-  - points 2 et 6 de la note de recherche (source DILA, noms retirés des extraits du Sénat) : non traités ici.
+  - point 2 de la note de recherche (source DILA des SFCR) : non traité ici ; point 6 (noms retirés des extraits du Sénat) : rétablis par la branche de recherche, fusionnée.
 
 ## 0.26.0 — 8 décembre 2026
 
