@@ -1,0 +1,25 @@
+poste_ccss	ccss_regime_general_meur	od_amo_meur	od_amo_c2s_meur	rapport_amo_sur_ccss	rapport_amo_c2s_sur_ccss	perimetre_open_damir
+Généralistes et spécialistes (honoraires, hors forfaits)	21007	18971.6	19388.0	0.90	0.92	mg_ms, mg, ms : honoraires, imagerie, forfaits techniques
+Rémunérations forfaitaires (médecins)	2248	2431.7	2431.7	1.08	1.08	mg_ms : fmt, rosp, pds, assistants, structures, expérimentations, protocoles, rcp
+Sages-femmes	516	541.6	549.9	1.05	1.07	sage_femmes
+Dentistes	4207	4555.1	5534.9	1.08	1.32	dentistes
+Infirmiers	8868	9746.8	9820.3	1.10	1.11	ide
+Masseurs-kinésithérapeutes	4876	5169.7	5285.8	1.06	1.08	mk
+Orthophonistes et orthoptistes	1140	1276.1	1367.6	1.12	1.20	autres_ps (comprend aussi pédicures-podologues et psychologues)
+Laboratoires	3623	3692.0	3798.2	1.02	1.05	labos
+Transports de malades	5773	6325.0	6366.1	1.10	1.10	transports
+Médicaments	29938	31452.5	31967.3	1.05	1.07	pharmacies (rétrocession comprise, avant remises)
+Dispositifs médicaux	8435	9295.9	9556.9	1.10	1.13	opticiens, audio, distrib_dm
+Indemnités journalières	16284	21029.8	21029.8	1.29	1.29	ij : toutes les natures 6xxx (maternité et paternité comprises)
+
+# ONDAM 2024, tous régimes (data/agregats.json) et Open DAMIR : lignes de passage
+ligne	montant_meur	statut	source
+Open DAMIR : remboursé de l'Assurance maladie et de la C2S, offreurs de ville (rétrocession comprise)	95623.8	calculé	rapprochement-2024.tsv
++ indemnités journalières maladie et accidents du travail (natures 6111 à 6118, 6120, 6131, 6191)	17099.9	calculé	natures-2024.tsv
+− remises conventionnelles ou d'accès dérogatoire sur les médicaments (comptes de la santé)	-5192.0	officiel	DREES, Les dépenses de santé en 2025 (édition 2026), fiche 21, tableau 1, p. 144 du PDF
++ prise en charge des cotisations des professionnels de santé (modes « cotisations » du modèle, hors cliniques)	2130.0	officiel (DREES)	data/consommation.json, modes_remuneration
+= Open DAMIR rapporté au périmètre de l'ONDAM soins de ville	109661.7	calculé	
+ONDAM 2024, sous-objectif « soins de ville » (constat d'octobre 2025)	109900.0	officiel	data/agregats.json, ondam_sous_objectifs
+ONDAM 2024, indemnités journalières des soins de ville (hors crise)	17083.0	officiel	data/agregats.json, ij
+Open DAMIR, indemnités journalières maladie et accidents du travail	17099.9	calculé	natures-2024.tsv
+Open DAMIR, indemnités journalières de maternité, paternité et adoption (natures 6121 à 6126, 62xx)	3929.8	calculé	natures-2024.tsv

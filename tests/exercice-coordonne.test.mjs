@@ -1,0 +1,190 @@
+// Structures d'exercice coordonné (version 0.31.0) : conservation à CSBM
+// constante, retraits non négatifs, montants des cinq membres (note de
+// recherche, § 8.5, variante « parts de 2023 »), totaux publiés, repères hors
+// champ, profession et recherche.
+
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import crypto from 'node:crypto';
+import { chargerTout, lireTexte } from './aides.mjs';
+import { lireExtrait, montantsPoste } from '../outils/importer-drees.mjs';
+import { calculer, lireP21400, STRUCTURES, MEMBRES, OFFREURS_SOURCES, ANNEES } from '../outils/exercice-coordonne.mjs';
+import { reperesDuNoeud, sourcesDesReperes } from '../src/exercice-coordonne.js';
+import { indexDesEntites, rechercher } from '../src/index-entites.js';
+
+const { donnees, modele } = await chargerTout();
+const C = donnees.consommation;
+const FIN = ['amo', 'etat', 'amc', 'menages'];
+const table = lireExtrait();
+const calc = calculer();
+const offreur = id => C.offreurs.find(o => o.id === id);
+const tot = f => FIN.reduce((s, k) => s + (f[k] || 0), 0);
+const MEMBRES_IDS = Object.keys(MEMBRES);
+const R = C.regroupements_offreurs.find(r => r.id === 'agg_exercice_coordonne');
+
+test('extraits Open DAMIR : synthèses et répartition des membres identiques à celles de la branche de recherche (SHA-256 du LISEZMOI)', () => {
+  const lisezmoi = lireTexte('sources/open-damir/LISEZMOI.md');
+  for (const f of [...ANNEES.map(a => `synthese-${a}.tsv`), ...ANNEES.map(a => `centres-${a}.tsv`), 'membres-centres.tsv', 'retraits-centres.tsv']) {
+    const h = crypto.createHash('sha256').update(lireTexte('sources/open-damir/' + f)).digest('hex');
+    assert.ok(lisezmoi.includes(`\`${f}\` : \`${h}\``), f);
+  }
+});
+
+test('catégorie : cinq membres, entre « Autres professionnels de ville » et « Laboratoires de biologie »', () => {
+  const ordre = [...C.regroupements_offreurs].sort((a, b) => a.ordre - b.ordre).map(r => r.id);
+  assert.equal(ordre.indexOf('agg_exercice_coordonne'), ordre.indexOf('agg_paramed') + 1);
+  assert.equal(ordre.indexOf('agg_biologie'), ordre.indexOf('agg_exercice_coordonne') + 1);
+  assert.deepEqual(C.offreurs.filter(o => o.regroupement === 'agg_exercice_coordonne').map(o => o.id), MEMBRES_IDS);
+  for (const id of MEMBRES_IDS) assert.equal(offreur(id).financement.statut, 'estime', id);
+  // poste de l'ONDAM « soins de ville »
+  assert.ok(C.ondam.sous_objectifs.find(s => s.id === 'so_ville').postes.includes('agg_exercice_coordonne'));
+});
+
+test('CSBM constante : par année et par financeur, offreurs retirés + membres = postes de la DREES', () => {
+  for (const a of ANNEES) {
+    for (const f of FIN) {
+      const code = { amo: 'f110', etat: 'f120', amc: 'f200', menages: 'f300' }[f];
+      // ensemble des offreurs = financement de la CSBM publié
+      const s = C.offreurs.reduce((t, o) => t + o.financement.par_annee[a][f], 0);
+      assert.ok(Math.abs(s - montantsPoste(table, a, 'p00000')[code]) < 5e-6, `${a} ${f} : CSBM`);
+      // offreurs d'origine + membres = postes des offreurs d'origine
+      const postes = OFFREURS_SOURCES.flatMap(id => offreur(id).drees.postes);
+      const publie = postes.reduce((t, p) => t + (montantsPoste(table, a, p)[code] || 0), 0);
+      const apres = [...OFFREURS_SOURCES, ...MEMBRES_IDS].reduce((t, id) => t + offreur(id).financement.par_annee[a][f], 0);
+      // les sages-femmes reportent un reste à charge négatif sur les autres auxiliaires (même ensemble)
+      assert.ok(Math.abs(apres - publie) < 5e-6, `${a} ${f} : ${apres} ≠ ${publie}`);
+    }
+  }
+});
+
+test('retraits : aucun montant négatif, financeur par financeur, chaque année (offreurs, membres de niveau 2, familles de complémentaires)', () => {
+  for (const a of ANNEES) {
+    for (const id of [...OFFREURS_SOURCES, ...MEMBRES_IDS]) for (const f of FIN) assert.ok(offreur(id).financement.par_annee[a][f] >= 0, `${id} ${a} ${f}`);
+    for (const id of OFFREURS_SOURCES) for (const f of FIN) assert.ok(calc.retraits[id][a][f] >= 0, `retrait ${id} ${a} ${f}`);
+    for (const m of C.detail_offreurs.find(g => g.offreur === 'autres_ps').membres) for (const f of FIN) assert.ok(m.financement.par_annee[a][f] >= 0, `${m.id} ${a} ${f}`);
+    for (const m of C.detail_financeurs.find(g => g.financeur === 'amc').membres) for (const [o, v] of Object.entries(m.financement.par_annee[a])) assert.ok(v >= -1e-9, `${m.id} ${o} ${a}`);
+    // modes de rémunération des offreurs diminués : positifs, et totalisent l'offreur
+    for (const g of C.modes_remuneration.groupes.filter(x => OFFREURS_SOURCES.includes(x.offreur))) {
+      for (const f of FIN) {
+        const s = g.modes.reduce((t, m) => { assert.ok(m.financement.par_annee[a][f] >= -1e-9, `${g.offreur}.${m.id} ${a} ${f}`); return t + m.financement.par_annee[a][f]; }, 0);
+        assert.ok(Math.abs(s - offreur(g.offreur).financement.par_annee[a][f]) < 5e-6, `${g.offreur} ${a} ${f} : modes`);
+      }
+      assert.ok(!g.modes.some(m => m.id === 'structures'), `${g.offreur} : lignes « Structures territoriales » sorties des modes`);
+    }
+  }
+});
+
+test('membres : centres = poste p21400, maisons de santé + CPTS = lignes « Structures territoriales », répartition de la note (§ 8.5)', () => {
+  const p21400 = lireP21400();
+  const tsv = lireTexte('sources/open-damir/membres-centres.tsv').trim().split('\n').slice(1).map(l => l.split('\t')).filter(c => c[11] === 'oui' && c[5]);
+  const correspondance = { medicaux_polyvalents: 'cds_medicaux', dentaires: 'cds_dentaires', infirmiers: 'cds_infirmiers' };
+  ANNEES.forEach((a, i) => {
+    const v = id => tot(offreur(id).financement.par_annee[a]);
+    const centres = v('cds_medicaux') + v('cds_dentaires') + v('cds_infirmiers');
+    assert.ok(Math.abs(centres - p21400[a] / 1000) < 2e-5, `${a} centres : ${centres}`);
+    assert.ok(Math.abs(v('msp') + v('cpts') - (STRUCTURES.mg.v[i] + STRUCTURES.ms.v[i]) / 1000) < 2e-6, `${a} MSP + CPTS`);
+    assert.ok(Math.abs(R.total.par_annee[a] - (p21400[a] + STRUCTURES.mg.v[i] + STRUCTURES.ms.v[i]) / 1000) < 1e-6, `${a} total publié`);
+    // MSP et CPTS : Sécurité sociale seule
+    for (const id of ['msp', 'cpts']) assert.equal(tot(offreur(id).financement.par_annee[a]), offreur(id).financement.par_annee[a].amo);
+    // montants du tableau final de la note (variante retenue), au dixième de M€ près
+    for (const c of tsv.filter(x => x[0] === a)) assert.ok(Math.abs(1000 * v(correspondance[c[2]]) - Number(c[5])) < 0.06, `${a} ${c[2]} : ${1000 * v(correspondance[c[2]])} ≠ ${c[5]}`);
+    // fourchette : les deux variantes de la note encadrent la valeur
+    for (const id of ['cds_medicaux', 'cds_dentaires', 'cds_infirmiers']) {
+      const [b, h] = offreur(id).financement.fourchette_par_annee[a];
+      assert.ok(b <= v(id) + 1e-9 && v(id) <= h + 1e-9 && h - b < 0.02, `${id} ${a} fourchette`);
+    }
+  });
+  // structure de financement propre : centres dentaires financés pour moitié hors Sécurité sociale, centres infirmiers à plus de 90 % par elle
+  const p = (id, a = '2025') => offreur(id).financement.par_annee[a].amo / tot(offreur(id).financement.par_annee[a]);
+  assert.ok(p('cds_dentaires') > 0.45 && p('cds_dentaires') < 0.55);
+  assert.ok(p('cds_infirmiers') > 0.9);
+});
+
+test('retraits par offreur : ceux du tableau final de la note (retraits-centres.tsv), biologie et non renseigné retirés des généralistes', () => {
+  const t = lireTexte('sources/open-damir/retraits-centres.tsv').trim().split('\n').slice(1).map(l => l.split('\t'));
+  assert.equal(t.length, 40);
+  for (const [a, o, v] of t) {
+    const bio = o === 'autres_biologie_non_renseigne';
+    const ms = calc.morceaux.filter(x => x.annee === a && x.offreur === (bio ? 'mg' : o) && x.membre.startsWith('cds_') && (bio ? x.ligne.startsWith('autres actes') : !x.ligne.startsWith('autres actes')));
+    const s = 1000 * ms.reduce((t, x) => t + tot(x.financement), 0);
+    assert.ok(Math.abs(s - Number(v)) < 0.15, `${a} ${o} : ${s} ≠ ${v}`);
+  }
+});
+
+test('diagramme : flux conservés dans le zoom de la catégorie, total publié sans fourchette, membres estimés avec fourchette', () => {
+  for (const a of ANNEES.map(Number)) {
+    const g = modele.buildGraph(a, { perimetre: 'csbm', detailOff: true });
+    for (const id of MEMBRES_IDS) {
+      const n = g.nodes[id];
+      const entrees = g.links.filter(l => l.b === id).reduce((s, l) => s + l.value, 0);
+      const sorties = g.links.filter(l => l.a === id).reduce((s, l) => s + l.value, 0);
+      assert.ok(Math.abs(entrees - n.value) < 1e-9 && Math.abs(sorties - n.value) < 1e-6, `${a} ${id}`);
+      assert.equal(n.prov.statut, 'estime');
+    }
+    for (const id of ['cds_medicaux', 'cds_dentaires', 'cds_infirmiers']) assert.ok(g.nodes[id].fourchette, `${a} ${id} : fourchette`);
+    const agr = modele.buildGraph(a, { perimetre: 'csbm' }).nodes.agg_exercice_coordonne;
+    assert.equal(agr.prov.statut, 'calcule');
+    assert.ok(!agr.fourchette);
+    // ONDAM : la catégorie est un poste des soins de ville
+    assert.ok(modele.buildGraph(a, { perimetre: 'ondam' }).nodes.agg_exercice_coordonne.value > 0);
+  }
+  // centres de santé : salaires d'abord (profil des centres), maisons de santé et CPTS : « Autres »
+  const g = modele.buildGraph(2025, { perimetre: 'csbm', detailOff: true, detailDest: true });
+  const vers = (id, d) => g.links.filter(l => l.a === id && l.b === d).reduce((s, l) => s + l.value, 0);
+  assert.ok(vers('cds_medicaux', 'sal_prive') > 0.5 * g.nodes.cds_medicaux.value);
+  assert.ok(vers('cds_dentaires', 'rev_dentistes') === 0, 'pas de revenus libéraux pour un centre');
+  assert.ok(Math.abs(vers('msp', 'autres') - g.nodes.msp.value) < 1e-9);
+});
+
+test('repères hors champ : montants versés, sources du registre, comparaison au nœud, extraits', () => {
+  const S = donnees.sources.sources;
+  for (const s of R.reperes.series) {
+    assert.ok(s.membres.every(m => MEMBRES_IDS.includes(m)), s.id);
+    for (const v of s.valeurs) {
+      assert.ok(v.source in S, `${s.id} : ${v.source}`);
+      assert.ok(v.valeur > 0 && v.valeur < 0.3, `${s.id} ${v.annee}`);
+    }
+  }
+  // transcription : ACI MSP (présentation de la Cnam), rémunération spécifique (Charges et produits), Cour, Sénat
+  const aci = lireTexte('sources/cnam-commissions-paritaires/aci-msp-2024-12-bilan-extrait.txt');
+  const serie = id => R.reperes.series.find(s => s.id === id);
+  for (const v of serie('aci_msp').valeurs.filter(x => x.source === 'cnam_aci_msp_2024')) {
+    const m = aci.match(new RegExp(`${v.annee}\\s+([\\d ]+) €`));
+    assert.ok(m && Math.abs(Number(m[1].replace(/\s/g, '')) / 1e9 - v.valeur) < 1e-6, `ACI MSP ${v.annee}`);
+  }
+  assert.match(lireTexte('sources/assurance-maladie-rapports/charges-produits-2025-extrait.txt'), /95 millions d’euros au titre de 2023 contre 94,5 millions\s+d’euros au titre de 2022 et 71 millions d’euros au titre de 2021/);
+  assert.match(lireTexte('sources/ccomptes/medecin-traitant-2026-extrait.txt'), /montant total de 181 M€/);
+  assert.match(lireTexte('sources/senat/r25-032-cpts-extrait.txt'), /121 millions d’euros en 2023/);
+  // Open DAMIR : valeurs reprises des synthèses
+  for (const a of ANNEES) {
+    const l = lireTexte(`sources/open-damir/synthese-${a}.tsv`).split('\n').map(x => x.split('\t'));
+    const lu = p => Number(l.find(x => x[1] === p)[2]) / 1000;
+    assert.ok(Math.abs(serie('aci_cpts').valeurs.find(v => v.annee === +a && v.source === 'open_damir').valeur - lu('remuneration_cpts_1927')) < 1e-4, `CPTS ${a}`);
+    assert.ok(Math.abs(serie('rfs_centres').valeurs.find(v => v.annee === +a && v.source === 'open_damir').valeur - lu('rfs')) < 1e-4, `rémunération spécifique ${a}`);
+  }
+  // fiche : repères des maisons de santé, avec l'écart de champ de l'année affichée
+  const msp22 = tot(offreur('msp').financement.par_annee['2022']);
+  const r = reperesDuNoeud(donnees, 'msp', 2022, msp22);
+  assert.deepEqual(r.series.map(s => s.id), ['aci_msp']);
+  assert.ok(r.series[0].comparaison && Math.abs(r.series[0].comparaison.repere - 0.125351) < 1e-9 && r.series[0].comparaison.ecart > 0);
+  // fiche de la catégorie : totaux publiés et toutes les séries
+  const c = reperesDuNoeud(donnees, 'agg_exercice_coordonne', 2025, null);
+  assert.equal(c.totaux.length, 3);
+  assert.equal(c.series.length, R.reperes.series.length);
+  assert.ok(sourcesDesReperes(donnees, 'cds_dentaires').includes('cnam_charges_produits_2025'));
+  assert.equal(reperesDuNoeud(donnees, 'mg', 2025), null);
+});
+
+test('professions et recherche : un dentiste en centre n’est plus dans « Chirurgiens-dentistes » ; MSP, CPTS, centres de santé, CDS', () => {
+  const P = Object.fromEntries(modele.PROFESSIONS.map(p => [p.id, p]));
+  assert.deepEqual(P.dentistes.actorIds, ['dentistes']);
+  assert.match(P.dentistes.label, /libéraux/);
+  assert.deepEqual(P.exercice_coordonne.actorIds, MEMBRES_IDS);
+  // les professions couvrent chaque offreur de ville une seule fois
+  const couverts = modele.PROFESSIONS.flatMap(p => p.actorIds);
+  assert.equal(new Set(couverts).size, couverts.length);
+  const index = indexDesEntites(modele, donnees, 2025);
+  for (const [q, id] of [['MSP', 'msp'], ['maison de santé', 'msp'], ['CPTS', 'cpts'], ['centres de santé', 'cds_dentaires'], ['CDS', 'cds_medicaux'], ['centre infirmier', 'cds_infirmiers'], ['exercice coordonné', 'agg_exercice_coordonne']]) {
+    assert.ok(rechercher(index, q).some(e => e.id === id), `« ${q} » → ${id}`);
+  }
+});

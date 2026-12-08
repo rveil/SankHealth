@@ -29,7 +29,7 @@ Phrase reprise : « En 2016, ces financements MERRI s'élèvent à 3,5 Md€, do
 
 ## Recherche sur l'exercice coordonné (décembre 2026)
 
-Extraits relevés pour `docs/recherche/exercice-coordonne.md` (MSP, CPTS, centres de santé) ; aucun outil ni test ne les lit. Texte des pages obtenu par `pdftotext -layout`, sans modification, précédé du repère `===== Page N du PDF =====` (numéro de page du fichier PDF). Documents téléchargés le 7 décembre 2026 sur ccomptes.fr par requête HTTPS directe.
+Extraits relevés pour `docs/recherche/exercice-coordonne.md` (MSP, CPTS, centres de santé) ; repris depuis la version 0.31.0 comme repères hors champ dans les fiches des structures d’exercice coordonné (`data/consommation.json`, `reperes`), et lus par `tests/exercice-coordonne.test.mjs`. Texte des pages obtenu par `pdftotext -layout`, sans modification, précédé du repère `===== Page N du PDF =====` (numéro de page du fichier PDF). Documents téléchargés le 7 décembre 2026 sur ccomptes.fr par requête HTTPS directe.
 
 | Document | Adresse | PDF : SHA-256 | Pages extraites (PDF) | Extrait : SHA-256 |
 |---|---|---|---|---|

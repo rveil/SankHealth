@@ -240,7 +240,7 @@ test('insertion des modes : sommes conservées, toutes années, CSBM et DCSi, fi
 test('vues isolées : offreur, famille d’un seul offreur et mode, par mode de rémunération ; pas de modes pour un membre', () => {
   const total = g => somme(Object.values(g.nodes).filter(n => n.col === 0).map(n => n.value));
   for (const a of [2021, 2025]) {
-    for (const [entite, offreur] of [['mg', 'mg'], ['agg_pharma', 'pharmacies'], ['cliniques', 'cliniques'], ['chu_chr', 'chu_chr'], ['agg_espic', 'espic'], ['mode.ch.migac', 'ch'], ['mode.mg.structures', 'mg'], ['mode.transports.garde', 'transports']]) {
+    for (const [entite, offreur] of [['mg', 'mg'], ['agg_pharma', 'pharmacies'], ['cliniques', 'cliniques'], ['chu_chr', 'chu_chr'], ['agg_espic', 'espic'], ['mode.ch.migac', 'ch'], ['mode.mg.fmt', 'mg'], ['mode.transports.garde', 'transports']]) {
       if (!modele.NIVEAUX.estMembre(entite) && !MO.estMode(entite) && !modele.buildGraph(a, { perimetre: 'csbm', detailOff: true }).nodes[entite] && !modele.AGG_ACTEURS.some(x => x.id === entite)) continue;
       const e = { ...lireEtat('', modele), year: a, entite, isoler: true, modes: true };
       const v = grapheDeLaVue(modele, e, a);
@@ -269,8 +269,10 @@ test('adresse : modes=1, mode adressable, valeurs invalides ramenées à la vue 
   const lire = q => lireEtat(q, modele);
   const allerRetour = q => ecrireEtat(lire(q), modele);
   assert.equal(allerRetour('entite=mg&isoler=1&modes=1'), 'entite=mg&isoler=1&modes=1');
-  assert.equal(allerRetour('entite=mode.mg.structures'), 'entite=mode.mg.structures&isoler=1&modes=1');
-  assert.equal(allerRetour('entite=mode.mg.structures&perimetre=ondam'), 'perimetre=ondam&entite=mg');
+  assert.equal(allerRetour('entite=mode.mg.fmt'), 'entite=mode.mg.fmt&isoler=1&modes=1');
+  assert.equal(allerRetour('entite=mode.mg.fmt&perimetre=ondam'), 'perimetre=ondam&entite=mg');
+  // ancien mode « Structures territoriales » (jusqu’à la version 0.30.0) : catégorie « Structures d’exercice coordonné »
+  assert.equal(allerRetour('entite=mode.mg.structures'), 'entite=agg_exercice_coordonne');
   assert.equal(allerRetour('entite=mg&modes=1'), 'entite=mg', 'sans isolement');
   assert.equal(allerRetour('entite=autres_ps&isoler=1&modes=1'), 'entite=autres_ps&isoler=1&detailler=1', 'offreur sans modes : zoom décomposé (0.22.0)');
   assert.equal(allerRetour('entite=agg_espic&isoler=1&modes=1'), 'entite=agg_espic&isoler=1&modes=1', 'famille d’un seul offreur (ESPIC)');
@@ -282,15 +284,17 @@ test('adresse : modes=1, mode adressable, valeurs invalides ramenées à la vue 
   assert.equal(allerRetour('entite=spec_ophtalmologie&modes=1'), 'entite=spec_ophtalmologie&isoler=1', 'membre : pas de modes');
 });
 
-test('recherche : ACI, MSP, CPTS, Asalée, ROSP, GHS mènent aux modes ; chaque entité citée existe', () => {
+test('recherche : Asalée, ROSP, GHS mènent aux modes, ACI, MSP, CPTS aux structures d’exercice coordonné ; chaque entité citée existe', () => {
   const index = indexDesEntites(modele, donnees, 2025);
-  for (const [q, id] of [['ACI', 'mode.mg.structures'], ['CPTS', 'mode.mg.structures'], ['Asalée', 'mode.mg.protocoles'], ['ROSP', 'mode.mg.rosp'], ['GHS', 'mode.cliniques.mco'], ['forfait patientèle', 'mode.mg.fmt'], ['PDSA', 'mode.mg.pds']]) {
+  for (const [q, id] of [['ACI', 'agg_exercice_coordonne'], ['MSP', 'msp'], ['CPTS', 'cpts'], ['Asalée', 'mode.mg.protocoles'], ['ROSP', 'mode.mg.rosp'], ['GHS', 'mode.cliniques.mco'], ['forfait patientèle', 'mode.mg.fmt'], ['PDSA', 'mode.mg.pds']]) {
     assert.ok(rechercher(index, q).some(e => e.id === id), `« ${q} » → ${id}`);
   }
   for (const s of donnees.recherche.synonymes) for (const id of [].concat(s.entites)) if (id.startsWith('mode.')) assert.ok(MO.estMode(id), id);
-  const e = index.find(x => x.id === 'mode.mg.structures');
+  const e = index.find(x => x.id === 'mode.mg.fmt');
   // un mode est sélectionné dans le zoom de son offreur, par mode de rémunération
-  assert.equal(ecrireEtat({ ...lireEtat('', modele), ...e.etat }, modele), 'entite=mg&isoler=1&modes=1&selection=mode.mg.structures');
+  assert.equal(ecrireEtat({ ...lireEtat('', modele), ...e.etat }, modele), 'entite=mg&isoler=1&modes=1&selection=mode.mg.fmt');
+  // les lignes « Structures territoriales » ne sont plus des modes des médecins
+  for (const o of ['mg', 'ms']) assert.ok(!MO.estMode(`mode.${o}.structures`), o);
 });
 
 test('navigateur : commande, colonne des modes, fiche, téléphone, accessibilité', { skip: SAUT, timeout: 240000 }, async t => {
@@ -321,7 +325,8 @@ test('navigateur : commande, colonne des modes, fiche, téléphone, accessibilit
       await entete.click();
       await page.waitForSelector('[data-noeud^="mode.mg."]');
       await dessinAJour(page);
-      assert.equal(await page.locator('g[data-noeud^="mode.mg."]').count(), 11);
+      // dix modes : les lignes « Structures territoriales » forment les maisons de santé et les CPTS (0.31.0)
+      assert.equal(await page.locator('g[data-noeud^="mode.mg."]').count(), 10);
       assert.match(page.url(), /modes=1/);
       assert.match(page.url(), /isoler=1/);
       assert.doesNotMatch(page.url(), /detailler=1/, 'modes et composantes s’excluent');
@@ -337,11 +342,11 @@ test('navigateur : commande, colonne des modes, fiche, téléphone, accessibilit
       await page.waitForSelector('[data-noeud^="mode.mg."]');
     });
     await t.test('fiche d’un mode : description, méthode, retour à l’offreur', async () => {
-      await page.locator('[data-noeud="mode.mg.structures"]').click();
+      await page.locator('[data-noeud="mode.mg.protocoles"]').click();
       const fiche = page.locator('.hf-panneau');
       await fiche.waitFor();
-      assert.match(page.url(), /entite=mg&isoler=1&modes=1&selection=mode\.mg\.structures/, 'le mode est sélectionné dans le zoom');
-      assert.match(await fiche.textContent(), /ACI MSP, ACI CPTS/);
+      assert.match(page.url(), /entite=mg&isoler=1&modes=1&selection=mode\.mg\.protocoles/, 'le mode est sélectionné dans le zoom');
+      assert.match(await fiche.textContent(), /Asalée|protocoles de coopération/i);
       assert.match(await fiche.textContent(), /Mode de rémunération/i);
       // pointeur hors du diagramme, fin des transitions d'opacité
       await page.mouse.move(2, 2);
@@ -361,7 +366,7 @@ test('navigateur : commande, colonne des modes, fiche, téléphone, accessibilit
     });
     await t.test('fiche d’un offreur : rubrique des modes ; écart de champ pour un hôpital ; lacune pour les autres auxiliaires', async () => {
       await page.goto(env.adresse + '?entite=mg');
-      await page.locator('.hf-modes [data-mode="mode.mg.structures"]').waitFor();
+      await page.locator('.hf-modes [data-mode="mode.mg.protocoles"]').waitFor();
       // un offreur sans composantes : l'en-tête insère aussi ses modes
       await page.goto(env.adresse + '?entite=agg_pharma');
       await page.locator('[data-entete="modes"]').click();
