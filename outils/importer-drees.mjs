@@ -33,8 +33,10 @@ const CODES = Object.keys(FINANCEURS_DREES);
 // Postes dont la DREES ne publie que le total « organismes complémentaires et
 // ménages » (f200-f300) : la part de chacun est obtenue par différence entre
 // le poste parent et ses autres composantes, qui sont toutes publiées.
+// Depuis la version 0.26.0, les trois familles d'organismes complémentaires
+// (f210, f220, f230) sont obtenues de la même façon.
 export const POSTES_PAR_DIFFERENCE = {
-  p22200: { parent: 'p22000', autres: ['p22100', 'p22300'], financeurs: ['f200', 'f300'] },
+  p22200: { parent: 'p22000', autres: ['p22100', 'p22300'], financeurs: ['f200', 'f300', 'f210', 'f220', 'f230'] },
 };
 
 const md = euros => Math.round(euros / 1e3) / 1e6; // euros → Md€, au millier d'euros près
@@ -276,6 +278,74 @@ export function methodeMembre(d) {
   return phrases.join(' ');
 }
 
+// Niveaux de la colonne des financeurs (detail_financeurs, règle « postes »,
+// version 0.26.0) : financement de chaque membre (famille d'organismes
+// complémentaires : f210, f220, f230), offreur par offreur, lu dans les mêmes
+// postes que l'offreur. Règles :
+//   - part de chaque famille dans la somme des postes de l'offreur, appliquée
+//     au financement de l'offreur par le financeur parent (amc) : pour un
+//     offreur qui a un seul poste, sans poids ni report, c'est le montant
+//     publié ; pour un offreur réparti par un poids (hôpitaux publics), la
+//     part est celle du poste partagé ;
+//   - report d'un montant négatif (report_negatif) : le montant reporté sur le
+//     financeur parent garde la composition de l'offreur qui le reporte, des
+//     deux côtés, pour que la somme des offreurs égale le montant publié de
+//     chaque famille ;
+//   - la dernière famille reçoit le reste d'arrondi : les familles d'un offreur
+//     totalisent exactement son financement par le financeur parent.
+export function deriverFinanceursDetail(table, consommation) {
+  const ans = annees(table);
+  const res = {};
+  const codeParent = Object.fromEntries(Object.entries(FINANCEURS_DREES).map(([c, f]) => [f, c]));
+  for (const g of consommation.detail_financeurs || []) {
+    if (g.regle !== 'postes' || !g.membres.length) continue;
+    if (!codeParent[g.financeur]) throw new Error(`detail_financeurs : ${g.financeur} n’est pas un financeur de la DREES`);
+    const codes = g.membres.map(m => m.drees.financeur);
+    const par = Object.fromEntries(g.membres.map(m => [m.id, {}]));
+    const ajustes = new Set();
+    for (const a of ans) {
+      const brut = {}, comp = {};
+      for (const o of consommation.offreurs) {
+        const r = Object.fromEntries(codes.map(c => [c, 0]));
+        for (const p of o.drees.postes) { const x = montantsPoste(table, a, p); for (const c of codes) r[c] += x[c] || 0; }
+        const base = codes.reduce((s, c) => s + r[c], 0);
+        comp[o.id] = Object.fromEntries(codes.map(c => [c, base ? r[c] / base : 1 / codes.length]));
+        const cible = o.financement.par_annee[a][g.financeur] || 0;
+        if (!base && cible) throw new Error(`${o.id} ${a} : ${g.financeur} sans détail par famille`);
+        // part de l'offreur dans des postes partagés (poids) : même composition
+        brut[o.id] = Object.fromEntries(codes.map(c => [c, comp[o.id][c] * cible]));
+        brut[o.id]._cible = cible;
+      }
+      // report d'un montant négatif : composition de l'offreur qui reporte
+      for (const o of consommation.offreurs) {
+        const rep = o.drees.report_negatif;
+        if (!rep || rep.contrepartie !== g.financeur) continue;
+        let base = 0;
+        for (const p of o.drees.postes) base += montantsPoste(table, a, p)[codeParent[g.financeur]] || 0;
+        const n = brut[o.id]._cible - base;
+        if (Math.abs(n) < 1e-9) continue;
+        for (const c of codes) {
+          brut[o.id][c] = comp[o.id][c] * base + n * comp[o.id][c];
+          brut[rep.vers][c] -= n * (comp[o.id][c] - comp[rep.vers][c]);
+        }
+        ajustes.add(o.id); ajustes.add(rep.vers);
+      }
+      for (const o of consommation.offreurs) {
+        const b = brut[o.id];
+        let cumul = 0;
+        g.membres.forEach((m, i) => {
+          const c = m.drees.financeur;
+          const v = i === g.membres.length - 1 ? arrondi(b._cible - cumul) : arrondi(b[c]);
+          cumul = arrondi(cumul + v);
+          (par[m.id][a] = par[m.id][a] || {})[o.id] = v;
+        });
+      }
+    }
+    for (const m of g.membres) res[m.id] = { par_annee: par[m.id], code: m.drees.financeur, ajustes: [...ajustes] };
+  }
+  return res;
+}
+
 // Applique l'import aux données (objets agregats et consommation, modifiés en place).
 export function appliquer(table, agregats, consommation) {
   const ans = annees(table);
@@ -306,6 +376,18 @@ export function appliquer(table, agregats, consommation) {
       par_annee: r.par_annee, unite: 'Md€', annee: null,
       statut: r.statut, source: SOURCE, reference: reference(table, r, detail), date_controle: DATE_CONTROLE,
       ...(meth ? { methode: meth } : {}),
+    };
+  }
+  const fins = deriverFinanceursDetail(table, consommation);
+  for (const g of consommation.detail_financeurs || []) for (const m of g.membres) {
+    const r = fins[m.id];
+    if (!r) continue;
+    const ajustes = r.ajustes.map(id => consommation.offreurs.find(o => o.id === id).libelle);
+    m.financement = {
+      par_annee: r.par_annee, unite: 'Md€', annee: null, statut: 'officiel', source: SOURCE,
+      reference: `data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), postes de chaque offreur, financeur ${r.code} ; années ${listeAnnees(ans)}. Extrait conservé dans ${EXTRAIT}.`,
+      date_controle: DATE_CONTROLE,
+      methode: `Montant publié par la DREES pour cette famille d’organismes complémentaires (${r.code}) dans les postes de chaque offreur ; quand l’offreur se partage un poste avec d’autres (hôpitaux publics) ou réunit plusieurs postes, la part de la famille dans ces postes est appliquée à son financement par les organismes complémentaires, et pour le poste « Imagerie médicale » (p22200) le montant est obtenu par différence entre le poste p22000 et les postes p22100 et p22300. Les familles totalisent, offreur par offreur, le financement par les organismes complémentaires.${ajustes.length ? ` Report d’un montant négatif de reste à charge (${ajustes.join(', ')}) : le montant reporté garde la composition par famille de l’offreur qui le reporte, pour que la somme des offreurs égale le montant publié de chaque famille.` : ''}`,
     };
   }
   const ag = deriverAgregats(table);

@@ -19,6 +19,9 @@
 //   - zoom sur un financeur composé, décomposé (« detailler », CSBM) : la
 //     colonne des financeurs est détaillée, le financeur cède la place à ses
 //     composantes (Sécurité sociale, État et collectivités) ;
+//   - niveaux des financeurs (src/financeurs.js, CSBM) : une composante
+//     (régime, AME, famille de complémentaires…) s'affiche parmi celles de son
+//     parent ; zoomée et décomposée, elle cède la place aux siennes ;
 //   - modes de rémunération (src/remunerations.js) : dans la vue isolée d'un
 //     offreur qui en a (« modes »), ou d'un de ses modes, une colonne des
 //     modes s'insère entre les financeurs et l'offreur ; pas en ONDAM ;
@@ -66,9 +69,23 @@ export function optionsDeLaVue(modele, e) {
       det.off = niveau === 1 || !!d || !!e.profession;
     }
   }
+  // niveaux de la colonne des financeurs (CSBM, version 0.26.0) : une
+  // composante figure parmi celles de son parent ; zoomée, elle cède la place
+  // aux siennes (« detailler »)
+  const F = modele.FINANCEURS_NIV;
+  let detailFinanceur = null;
+  if (csbm && F && ent) {
+    if (F.estNoeud(ent)) {
+      if (F.exigeDetailFin(ent) && !det.fin) { det.fin = true; forces.push('fin'); }
+      detailFinanceur = e.isoler && e.detailler && F.aEnfants(ent) ? ent : F.parentDe(ent);
+    } else if (e.isoler && e.detailler && F.aEnfants(ent)) {
+      detailFinanceur = ent;
+      if (F.exigeDetailFin(ent)) det.fin = true;
+    }
+  }
   const intermediaires = csbm && (estIntermediaire(modele, ent) || !!(e.isoler && ent && e.intermediaires));
   return {
-    opts: { perimetre: e.perimetre, detailFin: det.fin, detailOff: det.off, detailDest: det.dest, ...(detailMembres ? { detailMembres } : {}), ...(modes ? { modes } : {}), ...(csbm && !intermediaires ? { intermediaires: false } : {}) },
+    opts: { perimetre: e.perimetre, detailFin: det.fin, detailOff: det.off, detailDest: det.dest, ...(detailMembres ? { detailMembres } : {}), ...(detailFinanceur ? { detailFinanceur } : {}), ...(modes ? { modes } : {}), ...(csbm && !intermediaires ? { intermediaires: false } : {}) },
     detail: det, forces: [...new Set(forces)],
   };
 }
@@ -94,6 +111,8 @@ export function noeudsDeLEntite(modele, g, id) {
   const descend = x => { for (let y = N.parentDe(x, true); y; y = N.parentDe(y, true)) if (y === id) return true; return false; };
   const ids = Object.keys(g.nodes).filter(descend);
   if (!ids.length && N.estMembre(id)) return noeudsDeLEntite(modele, g, N.membre(id).parent);
+  // composante de financeur sans montant cette année : représentée par son parent
+  if (!ids.length && modele.FINANCEURS_NIV && modele.FINANCEURS_NIV.estNoeud(id)) return noeudsDeLEntite(modele, g, modele.FINANCEURS_NIV.parentDe(id));
   // mode sans montant cette année : représenté par son offreur
   if (!ids.length && modele.MODES && modele.MODES.estMode(id)) return noeudsDeLEntite(modele, g, modele.MODES.mode(id).parent);
   return ids.length ? ids : [id];
@@ -106,6 +125,7 @@ function noeudEntite(modele, base, baseEntite, id) {
   const n = base.nodes[id] || baseEntite.nodes[id];
   if (n) return n;
   if (!modele.NIVEAUX || modele.NIVEAUX.estMembre(id) || (modele.MODES && modele.MODES.estMode(id))) return null;
+  if (modele.FINANCEURS_NIV && modele.FINANCEURS_NIV.estNoeud(id) && !noeudsDeLEntite(modele, base, id).some(x => base.nodes[x] && base.nodes[x].id !== modele.FINANCEURS_NIV.parentDe(id))) return null;
   const ns = noeudsDeLEntite(modele, base, id).map(x => base.nodes[x]).filter(Boolean);
   if (!ns.length) return null;
   return {

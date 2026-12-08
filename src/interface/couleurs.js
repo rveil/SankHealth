@@ -17,6 +17,8 @@ export function tableDesCouleurs(graphe, modele) {
   const table = {};
   modele.FINANCEURS.forEach(f => { table[f.id] = f.color; });
   modele.FIN_DETAIL.forEach(f => { table[f.id] = f.color; });
+  // composantes d'un financeur : nuances de sa couleur, portées par le nœud (src/financeurs.js)
+  Object.values(graphe.nodes).forEach(n => { if (n.kind === 'financeur' && n.color && !table[n.id]) table[n.id] = n.color; });
   const familles = {};
   Object.values(graphe.nodes).forEach(n => {
     if (n.kind === 'dest') (familles['g_' + n.group] = familles['g_' + n.group] || []).push(n);

@@ -227,8 +227,10 @@ export function creerNiveaux(donnees, M) {
   }
 
   // ---- Hiérarchie (fil d'Ariane, « Détailler ») -----------------------------
+  const FIN = M.FIN || null;
   const libelleDe = id => {
     if (MEMBRES[id]) return MEMBRES[id].libelle;
+    if (FIN && FIN.estNoeud(id)) return FIN.libelleDe(id);
     const x = [...M.FINANCEURS, ...M.FIN_DETAIL, ...M.AGG_ACTEURS, ...M.ACTEURS, ...M.AGG_DEST, ...M.DESTINATIONS].find(n => n.id === id);
     return x ? x.label : id;
   };
@@ -236,13 +238,15 @@ export function creerNiveaux(donnees, M) {
   const destinationsDe = agg => M.DESTINATIONS.filter(d => M.AGG_DEST_MAP[d.id] === agg).map(d => d.id);
   const estFamille = id => M.AGG_ACTEURS.some(a => a.id === id);
   const estOffreur = id => id in M.AGG_ACTEUR_MAP;
-    const FIN_COMPOSES = M.FINANCEURS.filter(f => f.composantes.length > 1);
+  const FIN_COMPOSES = M.FINANCEURS.filter(f => f.composantes.length > 1);
 
   // Parent d'un nœud dans la hiérarchie de sa colonne, ou null. Pour le fil
   // d'Ariane, une famille qui ne compte qu'un offreur ne forme pas un niveau
   // distinct ; strict : elle reste le parent de cet offreur.
   function parentDe(id, strict = false) {
     if (MEMBRES[id]) return MEMBRES[id].parent;
+    // niveaux des financeurs (financeurs.js) : composante → financeur parent
+    if (FIN && FIN.estNoeud(id)) return FIN.parentDe(id);
     if (estOffreur(id)) { const f = M.AGG_ACTEUR_MAP[id]; return strict || offreursDe(f).length > 1 ? f : null; }
     if (M.AGG_DEST_MAP[id]) return destinationsDe(M.AGG_DEST_MAP[id]).length > 1 ? M.AGG_DEST_MAP[id] : null;
     const f = FIN_COMPOSES.find(x => x.composantes.includes(id) && x.id !== id);
@@ -263,8 +267,11 @@ export function creerNiveaux(donnees, M) {
   // Détail d'un nœud de la colonne des offreurs (« Détailler ») :
   // { ids (types d'une famille) | parentMembres (offreur dont les membres
   // remplacent le nœud), libelle }, ou null. Pas de niveau 2 en ONDAM.
+  // Colonne des financeurs (version 0.26.0, CSBM seulement) : { financeur,
+  // libelle } pour un financeur qui a des composantes dans les données.
   function detailDe(id, perimetre = 'csbm') {
     if (perimetre === 'ondam') return null;
+    if (FIN && FIN.aEnfants(id)) return perimetre === 'csbm' ? { financeur: id, libelle: FIN.GROUPES[id].libelle } : null;
     if (estFamille(id)) {
       const os = offreursDe(id);
       if (os.length > 1) return { ids: os, libelle: 'par type' };

@@ -30,6 +30,7 @@
 import { combiner, provenance, HYPOTHESE } from './statut.js';
 import { creerNiveaux } from './niveaux.js';
 import { creerModes } from './remunerations.js';
+import { creerNiveauxFinanceurs } from './financeurs.js';
 
 export const ID_NON_REPARTI = 'ecart_non_reparti';
 export const ID_EXCEDENT = 'ecart_excedent';
@@ -534,6 +535,7 @@ export function creerModele(donnees) {
   // ---- Point d'entrée ------------------------------------------------------------
   // opts : perimetre (csbm | ondam | dcsi), detailFin, detailOff, detailDest, ecarts,
   // detailMembres (offreur remplacé par ses membres de niveau 2, voir niveaux.js),
+  // detailFinanceur (financeur remplacé par ses composantes, CSBM, voir financeurs.js),
   // modes (offreur dont les modes de rémunération forment la colonne 0,5),
   // intermediaires (false : intermédiaires masqués, flux directs au prorata).
   function buildGraph(year, opts = {}) {
@@ -550,6 +552,9 @@ export function creerModele(donnees) {
     // (vue isolée d'un offreur, voir remunerations.js)
     if (opts.modes) MODES.insererModes(base, opts.modes, year);
     if (opts.detailFin) splitFinanceurs(base);
+    // niveaux des financeurs (CSBM) : le financeur detailFinanceur cède la
+    // place à ses composantes, ses ancêtres aussi (voir financeurs.js)
+    if (opts.detailFinanceur && perimetre === 'csbm') FINANCEURS_NIV.detaillerGraphe(base, opts.detailFinanceur, year);
     return attribuerProvenance(base);
   }
 
@@ -613,13 +618,17 @@ export function creerModele(donnees) {
     return liste;
   }
 
+  // ---- Niveaux de détail des financeurs (CSBM, version 0.26.0) -----------------
+  const FINANCEURS_NIV = creerNiveauxFinanceurs(donnees, { FINANCEURS, FIN_DETAIL, AGG_ACTEUR_MAP, ANNEES: Object.keys(YEARS).map(Number) });
   // ---- Niveaux de détail des offreurs (familles, types, membres) ----------------
-  const NIVEAUX = creerNiveaux(donnees, { FINANCEURS, FIN_DETAIL, AGG_ACTEURS, AGG_ACTEUR_MAP, ACTEURS, DESTINATIONS, AGG_DEST, AGG_DEST_MAP });
+  const NIVEAUX = creerNiveaux(donnees, { FINANCEURS, FIN_DETAIL, AGG_ACTEURS, AGG_ACTEUR_MAP, ACTEURS, DESTINATIONS, AGG_DEST, AGG_DEST_MAP, FIN: FINANCEURS_NIV });
   // ---- Modes de rémunération (vue isolée d'un offreur) ---------------------------
   const MODES = creerModes(donnees, { FINANCEURS, AGG_ACTEUR_MAP, ACTEURS }, NIVEAUX);
+  // cible d'un flux de financement → offreur (membre de niveau 2, mode)
+  FINANCEURS_NIV.lier(id => (NIVEAUX.estMembre(id) ? NIVEAUX.membre(id).parent : MODES.estMode(id) ? MODES.mode(id).parent : null));
 
   return {
-    YEARS, DEFAULT_YEAR, NIVEAUX, MODES, FINANCEURS, FIN_IDS, FIN_DETAIL, SECU_SET, CATS, GROUPS, DESTINATIONS, ACTEURS, PERIMETRES, PROFESSIONS,
+    YEARS, DEFAULT_YEAR, NIVEAUX, MODES, FINANCEURS_NIV, FINANCEURS, FIN_IDS, FIN_DETAIL, SECU_SET, CATS, GROUPS, DESTINATIONS, ACTEURS, PERIMETRES, PROFESSIONS,
     AGG_ACTEURS, AGG_DEST, AGG_ACTEUR_MAP, SO, ID_NON_REPARTI, ID_EXCEDENT, ID_ECART_ONDAM,
     IMPORTS, IMPORTS_F, PROFILS, ONDAM_FINANCEUR,
     buildGraph, buildBase, buildOndam, importations, importationsFourchette, ecartsProfils, sourcesEmploi,

@@ -39,6 +39,565 @@
     },
     {"id": "etat", "libelle": "État et collectivités locales", "court": "État et coll.", "couleur": "#5a7d96"}
   ],
+  "detail_financeurs": [
+    {
+      "financeur": "amo",
+      "libelle": "par groupe de régimes",
+      "niveau": "groupe de régimes",
+      "regle": "parts",
+      "description": "Groupes de régimes d’assurance maladie obligatoire : régime général, régimes agricoles, régimes spéciaux.",
+      "denominateur": [
+        "regime_general",
+        "msa_exploitants",
+        "msa_salaries",
+        "sncf",
+        "cnmss",
+        "mines",
+        "crpcen",
+        "enim",
+        "ratp",
+        "cavimac",
+        "assemblee_nationale",
+        "senat"
+      ],
+      "exclus": {
+        "organismes": ["cnracl", "fonctionnaires_etat", "cnieg", "fspoeie"],
+        "motif": "invalidité spécifique, hors CSBM"
+      },
+      "hypothese": "Hypothèse : chaque régime a la même structure de dépense que l’ensemble ; la part de chacun dans les charges de la branche maladie (champ plus large que la CSBM) est appliquée au financement « Sécurité sociale » de chaque offreur.",
+      "membres": [
+        {
+          "id": "amo_rg",
+          "libelle": "Régime général et assurés rattachés",
+          "court": "Régime général",
+          "organismes": ["regime_general"],
+          "description": "Régime général et assurés d’autres régimes rattachés à la Cnam pour le risque maladie (fonctionnaires, sections locales mutualistes…)."
+        },
+        {
+          "id": "amo_msa",
+          "libelle": "Régimes agricoles (MSA)",
+          "court": "MSA",
+          "organismes": ["msa_exploitants", "msa_salaries"],
+          "organisme": "ccmsa",
+          "description": "Régimes des exploitants et des salariés agricoles, gérés par la Mutualité sociale agricole."
+        },
+        {
+          "id": "amo_rs",
+          "libelle": "Régimes spéciaux",
+          "court": "Régimes spéciaux",
+          "organismes": ["sncf", "cnmss", "mines", "crpcen", "enim", "ratp", "cavimac", "assemblee_nationale", "senat"],
+          "description": "Régimes spéciaux qui gèrent eux-mêmes le risque maladie de leurs assurés : SNCF, militaires, mines, notaires, marins, RATP, cultes, assemblées parlementaires."
+        }
+      ]
+    },
+    {
+      "financeur": "amo_rg",
+      "libelle": "par branche",
+      "niveau": "branche",
+      "regle": "parts",
+      "membres": [],
+      "attendus": "branches maladie et accidents du travail - maladies professionnelles (AT-MP) du régime général"
+    },
+    {
+      "financeur": "amo_msa",
+      "libelle": "par régime",
+      "niveau": "régime",
+      "regle": "parts",
+      "denominateur": ["msa_exploitants", "msa_salaries"],
+      "hypothese": "Hypothèse : chaque régime a la même structure de dépense que l’ensemble ; la part de chacun dans les charges de la branche maladie (champ plus large que la CSBM) est appliquée au financement « Sécurité sociale » de chaque offreur.",
+      "membres": [
+        {
+          "id": "amo_msa_exploitants",
+          "libelle": "Exploitants agricoles",
+          "court": "Exploitants",
+          "organismes": ["msa_exploitants"],
+          "description": "Régime des exploitants agricoles (non-salariés), géré par la MSA."
+        },
+        {
+          "id": "amo_msa_salaries",
+          "libelle": "Salariés agricoles",
+          "court": "Salariés",
+          "organismes": ["msa_salaries"],
+          "description": "Régime des salariés agricoles, géré par la MSA."
+        }
+      ]
+    },
+    {
+      "financeur": "amo_rs",
+      "libelle": "par régime",
+      "niveau": "régime",
+      "regle": "parts",
+      "denominateur": ["sncf", "cnmss", "mines", "crpcen", "enim", "ratp", "cavimac", "assemblee_nationale", "senat"],
+      "hypothese": "Hypothèse : chaque régime a la même structure de dépense que l’ensemble ; la part de chacun dans les charges de la branche maladie (champ plus large que la CSBM) est appliquée au financement « Sécurité sociale » de chaque offreur.",
+      "membres": [
+        {
+          "id": "amo_rs_sncf",
+          "libelle": "Régime spécial de la SNCF (CPRP SNCF)",
+          "court": "SNCF",
+          "organismes": ["sncf"],
+          "description": "Régime spécial d’assurance maladie : Régime spécial de la SNCF (CPRP SNCF)."
+        },
+        {
+          "id": "amo_rs_cnmss",
+          "libelle": "Militaires (CNMSS)",
+          "court": "Militaires",
+          "organismes": ["cnmss"],
+          "description": "Régime spécial d’assurance maladie : Militaires (CNMSS)."
+        },
+        {
+          "id": "amo_rs_mines",
+          "libelle": "Régime des mines (CANSSM)",
+          "court": "Mines",
+          "organismes": ["mines"],
+          "description": "Régime spécial d’assurance maladie : Régime des mines (CANSSM)."
+        },
+        {
+          "id": "amo_rs_crpcen",
+          "libelle": "Clercs et employés de notaires (CRPCEN)",
+          "court": "Notaires",
+          "organismes": ["crpcen"],
+          "description": "Régime spécial d’assurance maladie : Clercs et employés de notaires (CRPCEN)."
+        },
+        {
+          "id": "amo_rs_enim",
+          "libelle": "Marins (ENIM)",
+          "court": "Marins",
+          "organismes": ["enim"],
+          "description": "Régime spécial d’assurance maladie : Marins (ENIM)."
+        },
+        {
+          "id": "amo_rs_ratp",
+          "libelle": "Régime spécial de la RATP",
+          "court": "RATP",
+          "organismes": ["ratp"],
+          "description": "Régime spécial d’assurance maladie : Régime spécial de la RATP."
+        },
+        {
+          "id": "amo_rs_cavimac",
+          "libelle": "Cultes (CAVIMAC)",
+          "court": "Cultes",
+          "organismes": ["cavimac"],
+          "description": "Régime spécial d’assurance maladie : Cultes (CAVIMAC)."
+        },
+        {
+          "id": "amo_rs_assemblee_nationale",
+          "libelle": "Assemblée nationale",
+          "court": "Assemblée nat.",
+          "organismes": ["assemblee_nationale"],
+          "description": "Régime spécial d’assurance maladie : Assemblée nationale."
+        },
+        {
+          "id": "amo_rs_senat",
+          "libelle": "Sénat",
+          "court": "Sénat",
+          "organismes": ["senat"],
+          "description": "Régime spécial d’assurance maladie : Sénat."
+        }
+      ]
+    },
+    {
+      "financeur": "etat",
+      "libelle": "par dispositif",
+      "niveau": "dispositif",
+      "regle": "montant",
+      "description": "Financements de l’État et des collectivités : aide médicale de l’État, et le reste (soins des invalides de guerre, soins aux détenus, collectivités locales…).",
+      "hypothese": "Hypothèse : les crédits exécutés de l’AME, rapportés au financement de la CSBM par l’État et les collectivités, donnent une part appliquée à chaque offreur (même structure de dépense pour l’AME que pour l’ensemble).",
+      "membres": [
+        {
+          "id": "etat_ame",
+          "libelle": "Aide médicale de l’État (dont soins urgents)",
+          "court": "AME",
+          "organisme": "etat_ame",
+          "mesure": {
+            "objet": "depenses_ame_executees",
+            "cles": ["droit_commun", "soins_urgents"]
+          },
+          "description": "Aide médicale de l’État de droit commun et soins urgents (programme 183 « Protection maladie » du budget de l’État) : soins des étrangers en situation irrégulière résidant en France."
+        }
+      ],
+      "reste": {
+        "id": "etat_autres",
+        "libelle": "Autres financements de l’État et des collectivités",
+        "court": "Autres (État)",
+        "description": "Financement de la CSBM par l’État et les collectivités locales hors aide médicale de l’État, obtenu par différence : soins des invalides de guerre, soins aux détenus, collectivités locales…"
+      }
+    },
+    {
+      "financeur": "amc",
+      "libelle": "par famille d’organismes",
+      "niveau": "famille de complémentaires",
+      "regle": "postes",
+      "description": "Familles d’organismes complémentaires distinguées par les comptes de la santé : mutuelles, institutions de prévoyance, entreprises d’assurance.",
+      "membres": [
+        {
+          "id": "amc_mutuelles",
+          "libelle": "Mutuelles",
+          "court": "Mutuelles",
+          "organisme": "mutuelles",
+          "drees": {"financeur": "f210"},
+          "description": "Mutuelles régies par le code de la mutualité (financeur f210 des comptes de la santé) : prestations versées au titre de la CSBM.",
+          "financement": {
+            "par_annee": {
+              "2021": {
+                "chu_chr": 0.53069,
+                "ch": 0.732972,
+                "espic": 0.213967,
+                "cliniques": 0.625598,
+                "mg": 0.699964,
+                "ms": 1.074483,
+                "ide": 0.194835,
+                "mk": 0.498953,
+                "sage_femmes": 0.01379,
+                "autres_ps": 0.194299,
+                "dentistes": 2.92369,
+                "labos": 0.504774,
+                "transports": 0.092346,
+                "pharmacies": 1.668093,
+                "opticiens": 2.094417,
+                "audio": 0.545865,
+                "distrib_dm": 0.681598
+              },
+              "2022": {
+                "chu_chr": 0.504971,
+                "ch": 0.69745,
+                "espic": 0.203597,
+                "cliniques": 0.604052,
+                "mg": 0.717989,
+                "ms": 1.158322,
+                "ide": 0.198485,
+                "mk": 0.555139,
+                "sage_femmes": 0.016178,
+                "autres_ps": 0.198802,
+                "dentistes": 2.886809,
+                "labos": 0.499413,
+                "transports": 0.105956,
+                "pharmacies": 1.729813,
+                "opticiens": 2.098986,
+                "audio": 0.545427,
+                "distrib_dm": 0.666203
+              },
+              "2023": {
+                "chu_chr": 0.565805,
+                "ch": 0.78147,
+                "espic": 0.228124,
+                "cliniques": 0.676588,
+                "mg": 0.699473,
+                "ms": 1.176818,
+                "ide": 0.215358,
+                "mk": 0.578667,
+                "sage_femmes": 0.018924,
+                "autres_ps": 0.209512,
+                "dentistes": 2.886564,
+                "labos": 0.507064,
+                "transports": 0.100409,
+                "pharmacies": 1.725443,
+                "opticiens": 2.115881,
+                "audio": 0.608049,
+                "distrib_dm": 0.689386
+              },
+              "2024": {
+                "chu_chr": 0.561895,
+                "ch": 0.776071,
+                "espic": 0.226548,
+                "cliniques": 0.61405,
+                "mg": 0.711298,
+                "ms": 1.243868,
+                "ide": 0.207285,
+                "mk": 0.566016,
+                "sage_femmes": 0.01549,
+                "autres_ps": 0.235109,
+                "dentistes": 3.014323,
+                "labos": 0.498303,
+                "transports": 0.120183,
+                "pharmacies": 1.69768,
+                "opticiens": 2.022464,
+                "audio": 0.568896,
+                "distrib_dm": 0.687286
+              },
+              "2025": {
+                "chu_chr": 0.553451,
+                "ch": 0.764409,
+                "espic": 0.223144,
+                "cliniques": 0.724335,
+                "mg": 0.750568,
+                "ms": 1.325492,
+                "ide": 0.201072,
+                "mk": 0.590961,
+                "sage_femmes": 0.016659,
+                "autres_ps": 0.295084,
+                "dentistes": 3.071018,
+                "labos": 0.459591,
+                "transports": 0.12237,
+                "pharmacies": 1.753513,
+                "opticiens": 2.059411,
+                "audio": 0.544013,
+                "distrib_dm": 0.730516
+              }
+            },
+            "unite": "Md€",
+            "annee": null,
+            "statut": "officiel",
+            "source": "drees_cns",
+            "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), postes de chaque offreur, financeur f210 ; années 2021 à 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
+            "date_controle": "2026-12-06",
+            "methode": "Montant publié par la DREES pour cette famille d’organismes complémentaires (f210) dans les postes de chaque offreur ; quand l’offreur se partage un poste avec d’autres (hôpitaux publics) ou réunit plusieurs postes, la part de la famille dans ces postes est appliquée à son financement par les organismes complémentaires, et pour le poste « Imagerie médicale » (p22200) le montant est obtenu par différence entre le poste p22000 et les postes p22100 et p22300. Les familles totalisent, offreur par offreur, le financement par les organismes complémentaires. Report d’un montant négatif de reste à charge (Sages-femmes, Autres auxiliaires méd.) : le montant reporté garde la composition par famille de l’offreur qui le reporte, pour que la somme des offreurs égale le montant publié de chaque famille."
+          }
+        },
+        {
+          "id": "amc_ip",
+          "libelle": "Institutions de prévoyance",
+          "court": "Inst. de prévoyance",
+          "organisme": "institutions_prevoyance",
+          "drees": {"financeur": "f220"},
+          "description": "Institutions de prévoyance, paritaires, surtout en contrats collectifs d’entreprise (financeur f220 des comptes de la santé).",
+          "financement": {
+            "par_annee": {
+              "2021": {
+                "chu_chr": 0.08783,
+                "ch": 0.121309,
+                "espic": 0.035412,
+                "cliniques": 0.278138,
+                "mg": 0.308893,
+                "ms": 0.559647,
+                "ide": 0.038299,
+                "mk": 0.170841,
+                "sage_femmes": 0.020871,
+                "autres_ps": 0.094159,
+                "dentistes": 1.323442,
+                "labos": 0.227627,
+                "transports": 0.022099,
+                "pharmacies": 0.532229,
+                "opticiens": 1.160464,
+                "audio": 0.099025,
+                "distrib_dm": 0.223146
+              },
+              "2022": {
+                "chu_chr": 0.116102,
+                "ch": 0.160357,
+                "espic": 0.046811,
+                "cliniques": 0.289448,
+                "mg": 0.285823,
+                "ms": 0.509917,
+                "ide": 0.041675,
+                "mk": 0.190101,
+                "sage_femmes": 0.023679,
+                "autres_ps": 0.088606,
+                "dentistes": 1.361561,
+                "labos": 0.22103,
+                "transports": 0.028639,
+                "pharmacies": 0.624603,
+                "opticiens": 1.217043,
+                "audio": 0.15057,
+                "distrib_dm": 0.240429
+              },
+              "2023": {
+                "chu_chr": 0.134207,
+                "ch": 0.185362,
+                "espic": 0.05411,
+                "cliniques": 0.270526,
+                "mg": 0.297462,
+                "ms": 0.564658,
+                "ide": 0.047219,
+                "mk": 0.207234,
+                "sage_femmes": 0.029715,
+                "autres_ps": 0.105572,
+                "dentistes": 1.501125,
+                "labos": 0.233052,
+                "transports": 0.028132,
+                "pharmacies": 0.613776,
+                "opticiens": 1.325116,
+                "audio": 0.157103,
+                "distrib_dm": 0.251561
+              },
+              "2024": {
+                "chu_chr": 0.13203,
+                "ch": 0.182355,
+                "espic": 0.053232,
+                "cliniques": 0.325116,
+                "mg": 0.308777,
+                "ms": 0.576407,
+                "ide": 0.051681,
+                "mk": 0.205681,
+                "sage_femmes": 0.030432,
+                "autres_ps": 0.113072,
+                "dentistes": 1.5423,
+                "labos": 0.224348,
+                "transports": 0.032866,
+                "pharmacies": 0.618479,
+                "opticiens": 1.323985,
+                "audio": 0.162668,
+                "distrib_dm": 0.264671
+              },
+              "2025": {
+                "chu_chr": 0.143177,
+                "ch": 0.197751,
+                "espic": 0.057727,
+                "cliniques": 0.367677,
+                "mg": 0.318369,
+                "ms": 0.613958,
+                "ide": 0.053762,
+                "mk": 0.218923,
+                "sage_femmes": 0.035739,
+                "autres_ps": 0.130846,
+                "dentistes": 1.60973,
+                "labos": 0.22612,
+                "transports": 0.033814,
+                "pharmacies": 0.65384,
+                "opticiens": 1.378027,
+                "audio": 0.158438,
+                "distrib_dm": 0.293132
+              }
+            },
+            "unite": "Md€",
+            "annee": null,
+            "statut": "officiel",
+            "source": "drees_cns",
+            "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), postes de chaque offreur, financeur f220 ; années 2021 à 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
+            "date_controle": "2026-12-06",
+            "methode": "Montant publié par la DREES pour cette famille d’organismes complémentaires (f220) dans les postes de chaque offreur ; quand l’offreur se partage un poste avec d’autres (hôpitaux publics) ou réunit plusieurs postes, la part de la famille dans ces postes est appliquée à son financement par les organismes complémentaires, et pour le poste « Imagerie médicale » (p22200) le montant est obtenu par différence entre le poste p22000 et les postes p22100 et p22300. Les familles totalisent, offreur par offreur, le financement par les organismes complémentaires. Report d’un montant négatif de reste à charge (Sages-femmes, Autres auxiliaires méd.) : le montant reporté garde la composition par famille de l’offreur qui le reporte, pour que la somme des offreurs égale le montant publié de chaque famille."
+          }
+        },
+        {
+          "id": "amc_ea",
+          "libelle": "Entreprises d’assurance",
+          "court": "Assurances",
+          "organisme": "entreprises_assurance",
+          "drees": {"financeur": "f230"},
+          "description": "Sociétés d’assurance régies par le code des assurances (financeur f230 des comptes de la santé).",
+          "financement": {
+            "par_annee": {
+              "2021": {
+                "chu_chr": 0.285701,
+                "ch": 0.394599,
+                "espic": 0.11519,
+                "cliniques": 0.540903,
+                "mg": 0.571146,
+                "ms": 0.916204,
+                "ide": 0.098875,
+                "mk": 0.330868,
+                "sage_femmes": 0.010568,
+                "autres_ps": 0.183073,
+                "dentistes": 2.117069,
+                "labos": 0.377933,
+                "transports": 0.060033,
+                "pharmacies": 1.034713,
+                "opticiens": 1.655158,
+                "audio": 0.208922,
+                "distrib_dm": 0.571014
+              },
+              "2022": {
+                "chu_chr": 0.338846,
+                "ch": 0.468001,
+                "espic": 0.136617,
+                "cliniques": 0.509795,
+                "mg": 0.534207,
+                "ms": 0.904836,
+                "ide": 0.107673,
+                "mk": 0.383149,
+                "sage_femmes": 0.0137,
+                "autres_ps": 0.142901,
+                "dentistes": 2.104236,
+                "labos": 0.420183,
+                "transports": 0.067085,
+                "pharmacies": 1.191976,
+                "opticiens": 1.774181,
+                "audio": 0.2373,
+                "distrib_dm": 0.48997
+              },
+              "2023": {
+                "chu_chr": 0.40233,
+                "ch": 0.555686,
+                "espic": 0.162214,
+                "cliniques": 0.472072,
+                "mg": 0.588075,
+                "ms": 0.987881,
+                "ide": 0.116414,
+                "mk": 0.409402,
+                "sage_femmes": 0.015088,
+                "autres_ps": 0.168465,
+                "dentistes": 2.306147,
+                "labos": 0.419284,
+                "transports": 0.06319,
+                "pharmacies": 1.269084,
+                "opticiens": 1.965974,
+                "audio": 0.223576,
+                "distrib_dm": 0.510529
+              },
+              "2024": {
+                "chu_chr": 0.434343,
+                "ch": 0.599901,
+                "espic": 0.175121,
+                "cliniques": 0.637031,
+                "mg": 0.675428,
+                "ms": 1.250414,
+                "ide": 0.120886,
+                "mk": 0.417636,
+                "sage_femmes": 0.025895,
+                "autres_ps": 0.238088,
+                "dentistes": 2.741399,
+                "labos": 0.459613,
+                "transports": 0.08555,
+                "pharmacies": 1.418062,
+                "opticiens": 2.290307,
+                "audio": 0.240638,
+                "distrib_dm": 0.57299
+              },
+              "2025": {
+                "chu_chr": 0.454329,
+                "ch": 0.627504,
+                "espic": 0.183178,
+                "cliniques": 0.650138,
+                "mg": 0.719366,
+                "ms": 1.215669,
+                "ide": 0.122848,
+                "mk": 0.464337,
+                "sage_femmes": 0.027638,
+                "autres_ps": 0.298174,
+                "dentistes": 2.802007,
+                "labos": 0.429092,
+                "transports": 0.087039,
+                "pharmacies": 1.440584,
+                "opticiens": 2.340682,
+                "audio": 0.321274,
+                "distrib_dm": 0.603267
+              }
+            },
+            "unite": "Md€",
+            "annee": null,
+            "statut": "officiel",
+            "source": "drees_cns",
+            "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), postes de chaque offreur, financeur f230 ; années 2021 à 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
+            "date_controle": "2026-12-06",
+            "methode": "Montant publié par la DREES pour cette famille d’organismes complémentaires (f230) dans les postes de chaque offreur ; quand l’offreur se partage un poste avec d’autres (hôpitaux publics) ou réunit plusieurs postes, la part de la famille dans ces postes est appliquée à son financement par les organismes complémentaires, et pour le poste « Imagerie médicale » (p22200) le montant est obtenu par différence entre le poste p22000 et les postes p22100 et p22300. Les familles totalisent, offreur par offreur, le financement par les organismes complémentaires. Report d’un montant négatif de reste à charge (Sages-femmes, Autres auxiliaires méd.) : le montant reporté garde la composition par famille de l’offreur qui le reporte, pour que la somme des offreurs égale le montant publié de chaque famille."
+          }
+        }
+      ]
+    },
+    {
+      "financeur": "amc_mutuelles",
+      "libelle": "par organisme",
+      "niveau": "organisme",
+      "regle": "parts",
+      "membres": [],
+      "attendus": "principales mutuelles et « Autres »"
+    },
+    {
+      "financeur": "amc_ip",
+      "libelle": "par organisme",
+      "niveau": "organisme",
+      "regle": "parts",
+      "membres": [],
+      "attendus": "principales institutions de prévoyance et « Autres »"
+    },
+    {
+      "financeur": "amc_ea",
+      "libelle": "par organisme",
+      "niveau": "organisme",
+      "regle": "parts",
+      "membres": [],
+      "attendus": "principales entreprises d’assurance et « Autres »"
+    }
+  ],
   "regroupements_offreurs": [
     {"id": "agg_es_pub", "libelle": "Hôpitaux publics", "categorie": "hop_pub", "ordre": 0},
     {

@@ -7,6 +7,10 @@
 // de la vue par défaut sont écrites. Une valeur invalide est ignorée : le
 // réglage retombe sur sa valeur par défaut.
 //
+// Niveaux de la colonne des financeurs (version 0.26.0, src/financeurs.js) :
+// une composante (« entite=amo_msa ») n'existe que dans un zoom, en CSBM ;
+// hors CSBM, l'adresse ouvre son financeur du diagramme.
+//
 // Niveaux de détail des offreurs (src/niveaux.js) : « detailler=1 » détaille
 // l'entité isolée (famille → types, type → membres) ; un membre de niveau 2
 // n'existe que dans la vue isolée (« isoler » est alors implicite). Les
@@ -78,6 +82,13 @@ export function modesPossibles(modele, id, perimetre) {
   return !!(id && modele.MODES && modele.MODES.modesPossibles(id, perimetre));
 }
 
+// Composante d'un financeur détaillé (version 0.26.0, src/financeurs.js) :
+// groupe de régimes, régime, AME, famille de complémentaires… Elle n'existe
+// que dans le zoom de son parent, en CSBM.
+export function estSousFinanceur(modele, id) {
+  return !!(id && modele.FINANCEURS_NIV && modele.FINANCEURS_NIV.estNoeud(id));
+}
+
 // Financeur composé de plusieurs financeurs détaillés (« secu » : AMO, État).
 export function financeurCompose(modele, id) {
   return !!(id && modele.FINANCEURS.some(f => f.id === id && f.composantes.length > 1));
@@ -112,6 +123,7 @@ export function identifiantsConnus(modele) {
     ...PERIMETRES.map(p => 'perimetre.' + p),
     ...(modele.NIVEAUX ? Object.keys(modele.NIVEAUX.MEMBRES) : []),
     ...(modele.MODES ? Object.keys(modele.MODES.MODES) : []),
+    ...(modele.FINANCEURS_NIV ? Object.keys(modele.FINANCEURS_NIV.NOEUDS) : []),
   ]);
   Object.defineProperty(modele, '_ids', { value: ids, enumerable: false });
   return ids;
@@ -151,6 +163,12 @@ export function lireEtat(chaine, modele, parcours = [], organismes = []) {
   // un membre n'existe que dans la vue isolée ; hors CSBM et DCSi, pas de niveau 2
   if (estMembre(modele, e.entite)) {
     if (e.perimetre === 'ondam') e.entite = modele.NIVEAUX.membre(e.entite).parent;
+    else e.isoler = true;
+  }
+  // une composante de financeur n'existe que dans le zoom (CSBM) ; ailleurs,
+  // son financeur du diagramme
+  if (estSousFinanceur(modele, e.entite)) {
+    if (e.perimetre !== 'csbm') e.entite = modele.FINANCEURS_NIV.racineDe(e.entite);
     else e.isoler = true;
   }
   // un mode n'existe que dans la vue isolée de son offreur, par mode ; pas en ONDAM

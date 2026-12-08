@@ -4,6 +4,12 @@
 export function texteDuNoeud(modele, textes, n) {
   const T = textes.fiches;
   const defaut = { texte: '', sources: ['drees_cns'] };
+  // composante d'un financeur (src/financeurs.js) : description de consommation.json
+  const F = modele.FINANCEURS_NIV;
+  if (n.kind === 'financeur' && F && F.estNoeud(n.id)) {
+    const x = F.info(n.id, modele.DEFAULT_YEAR);
+    return { texte: x.description || '', sources: [...new Set([...(x.sources.length ? x.sources : []), 'drees_cns'])] };
+  }
   if (n.kind === 'financeur') return T.financeurs[n.id] || T.financeurs.secu;
   if (n.kind === 'dest') return T.familles[n.group] || defaut;
   if (n.kind === 'ecart') return T.noeuds[n.id] || defaut;

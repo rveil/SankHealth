@@ -114,3 +114,17 @@ Dossier `zoom/`, produit par `node outils/captures-zoom.mjs` (échelle 2, mouvem
 | `16-montants-millions` | Filtre « Sages-femmes » : montants inférieurs à 1 Md€ en millions d'euros (`?profession=sages_femmes`). |
 | `17-fenetre-offreurs` | Fenêtre du bouton « i » des offreurs de soins (version 0.24.0) : arborescence famille › type › détail, nombre de niveaux, pastilles (`?panneau=colonne-offreurs`). |
 | `18-fenetre-modes` | Fenêtre du bouton « i » des modes de rémunération : offreurs qui en ont, nombre de modes (`?panneau=colonne-modes`). |
+
+# Niveaux de la colonne des financeurs — version 0.26.0
+
+Dossier `financeurs/`, produit par `node outils/captures-financeurs.mjs` (échelle 2, mouvement réduit). Ordinateur 1440 × 900, 1280 × 800 et 1024 × 800 ; téléphone 390 × 844.
+
+| Fichier | Vue |
+|---|---|
+| `<largeur>-1-securite-sociale` | Zoom sur la Sécurité sociale : régime général, régimes agricoles (MSA), régimes spéciaux, en nuances de la couleur du financeur (`?entite=amo&isoler=1`). |
+| `<largeur>-2-regimes-speciaux-fiche` | Zoom sur les régimes spéciaux, SNCF sélectionnée : fiche (statut estimé, méthode, lien vers la fiche de l'organisme) (`?entite=amo_rs&isoler=1&selection=amo_rs_sncf`). |
+| `<largeur>-3-complementaires` | Zoom sur les organismes complémentaires : mutuelles, institutions de prévoyance, entreprises d'assurance (`?entite=amc&isoler=1`). |
+| `1440-4-msa`, `1440-5-etat-ame` | Régimes agricoles (exploitants sélectionnés) ; État et collectivités (AME sélectionnée, reste par différence). |
+| `1440-6-fenetre-financeurs` | Fenêtre du bouton « i » des financeurs : quatre niveaux, montants, niveaux en attente de données (`?panneau=colonne-financeurs`). |
+| `1440-7-editorial-regimes-speciaux` | Régimes spéciaux, style éditorial. |
+| `telephone-1-securite-sociale`, `telephone-2-regimes-speciaux`, `telephone-3-fiche-ame` | Téléphone : zooms et fiche de l'AME dépliée. |

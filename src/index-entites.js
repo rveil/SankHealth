@@ -66,7 +66,18 @@ export function indexDesEntites(modele, donnees, annee) {
   const det = modele.buildGraph(annee, { perimetre: 'csbm', detailFin: true, detailOff: true, detailDest: true });
   const agr = modele.buildGraph(annee, { perimetre: 'csbm' });
 
-  // Financeurs (CSBM) : regroupés, puis le détail de « Sécurité sociale, État… »
+  // Financeurs (CSBM) : regroupés, puis le détail de « Sécurité sociale, État… »,
+  // puis (version 0.26.0) leurs composantes, sélectionnées dans le zoom de leur parent
+  const F = modele.FINANCEURS_NIV;
+  const ajouterComposantes = (parent, niveau) => {
+    const d = F && F.membresAnnee(parent, annee);
+    if (d) for (const m of d.tous) {
+      const v = F.montantAnnee(m.id, annee);
+      if (!(v > 1e-9)) continue;
+      ajouter('financeurs', m.id, m.libelle, v, 'csbm', { entite: parent, isoler: true, detailler: true, selection: m.id }, niveau, { parent });
+      ajouterComposantes(m.id, niveau + 1);
+    }
+  };
   for (const f of modele.FINANCEURS) {
     const n = agr.nodes[f.id];
     if (!n) continue;
@@ -75,7 +86,8 @@ export function indexDesEntites(modele, donnees, annee) {
       const d = det.nodes[c];
       const fd = modele.FIN_DETAIL.find(x => x.id === c);
       if (d && fd) ajouter('financeurs', c, fd.label, d.value, 'csbm', {}, 1);
-    }
+      ajouterComposantes(c, 2);
+    } else ajouterComposantes(f.id, 1);
   }
 
   // Offreurs : regroupements, offreurs détaillés, puis leurs membres (niveau 2),

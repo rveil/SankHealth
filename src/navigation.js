@@ -9,7 +9,8 @@
 //   - zoom : un second clic sur le bloc sélectionné, un double-clic ou
 //     « Zoomer » n'affichent que ses flux (« isoler ») et, toujours, ses
 //     composantes quand il en a (famille → types → membres de niveau 2 ;
-//     financeur composé → financeurs détaillés) ;
+//     financeur composé → financeurs détaillés → groupes de régimes, AME,
+//     familles de complémentaires → régimes, depuis la version 0.26.0, en CSBM) ;
 //   - colonnes optionnelles, par les en-têtes du diagramme, avec la même
 //     logique depuis la version 0.23.0 : « Modes de rémunération » (entre les
 //     financeurs et les offreurs) quand le bloc zoomé ou sélectionné a des
@@ -24,7 +25,7 @@
 // Chaque fonction renvoie les champs de l'état à changer. Module sans
 // dépendance au navigateur (testé par node --test).
 
-import { estMembre, estMode, estIntermediaire, detaillable, modesPossibles } from './etat.js';
+import { estMembre, estMode, estIntermediaire, estSousFinanceur, detaillable, modesPossibles } from './etat.js';
 import { intermediairesPossibles } from './vue.js';
 
 // Retour à la vue d'ensemble : ni zoom ni sélection (filtres, année et
@@ -198,6 +199,8 @@ export function etatNiveauSuperieur(modele, etat) {
 // zoom de son offreur par mode de rémunération.
 export function etatOuverture(modele, id) {
   if (estMembre(modele, id)) return { entite: modele.NIVEAUX.membre(id).parent, isoler: true, detailler: true, modes: false, intermediaires: false, selection: id, panneau: null };
+  // composante de financeur (régime, AME, famille de complémentaires…) : dans le zoom de son parent (CSBM)
+  if (estSousFinanceur(modele, id)) return { entite: modele.FINANCEURS_NIV.parentDe(id), isoler: true, detailler: true, modes: false, intermediaires: false, selection: id, panneau: null, perimetre: 'csbm' };
   if (estMode(modele, id)) return { entite: modele.MODES.mode(id).parent, isoler: true, detailler: false, modes: true, intermediaires: false, selection: id, panneau: null };
   return { entite: id, isoler: false, detailler: false, modes: false, intermediaires: false, selection: null, panneau: null };
 }

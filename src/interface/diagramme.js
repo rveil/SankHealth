@@ -163,8 +163,9 @@ export function rendreDiagramme(app) {
       font-size=${taille} font-weight=${poids}
       font-style=${ecart ? 'italic' : null} fill=${ecart ? P.muted : P.ink} ...${lc}>${txt}${valeurEcart}</text>`);
     // montant du nœud : toujours si sa colonne est agrégée, au survol seulement
-    // si elle est détaillée ; dans la vue isolée, toujours pour les offreurs
-    const colDetailed = (n.kind === 'financeur' && det.fin) || (n.kind === 'acteur' && det.off && !vue.filtres.entite) || (n.kind === 'dest' && det.dest);
+    // si elle est détaillée ; dans la vue isolée, toujours pour les offreurs et
+    // les financeurs (composantes d'un financeur zoomé, version 0.26.0)
+    const colDetailed = (n.kind === 'financeur' && det.fin && !vue.filtres.entite) || (n.kind === 'acteur' && det.off && !vue.filtres.entite) || (n.kind === 'dest' && det.dest);
     const showVal = isOndam || ecart ? false : (!colDetailed || hov === n.id);
     if (showVal && (big || hov === n.id)) {
       obstacles.push(boiteTexte(n.x + n.w + 6, cy + 11, fmt(n.value) + ecartNoeud(n), 10.5, 600));

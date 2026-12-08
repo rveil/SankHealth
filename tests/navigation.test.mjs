@@ -325,7 +325,7 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       for (const titre of ['Périmètres', 'Financeurs', 'Professions', 'Destinations (emploi des ressources)']) {
         assert.ok(await page.getByRole('heading', { name: titre, exact: true }).isVisible(), titre);
       }
-      await champ.fill('mutuelles');
+      await champ.fill('complémentaires');
       assert.match(await page.locator('.hf-explorer-liste button').first().textContent(), /Organismes complémentaires/);
       assert.match(await page.locator('#hf-recherche-etat').textContent(), /résultat/);
       // flèche bas puis Entrée : ouvre la vue de l'entité

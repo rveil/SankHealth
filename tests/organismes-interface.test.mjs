@@ -175,8 +175,9 @@ test('organismes : fiches, index, recherche, clavier, accessibilité', { skip: S
         assert.ok(ids.includes(attendu), `« ${requete} » : ${ids.join(', ')} ne contient pas ${attendu}`);
       }
       // un nœud du diagramme passe avant un organisme à correspondance égale
+      // (depuis la version 0.26.0, le bloc « Mutuelles » de la colonne des financeurs)
       await champ.fill('mutuelles');
-      assert.equal(await page.locator('.hf-explorer-liste button').first().getAttribute('data-entite'), 'amc');
+      assert.equal(await page.locator('.hf-explorer-liste button').first().getAttribute('data-entite'), 'amc_mutuelles');
       // clavier : flèche bas jusqu'à l'organisme, Entrée ouvre sa fiche
       await champ.fill('CLCC');
       await champ.press('ArrowDown');

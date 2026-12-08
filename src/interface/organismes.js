@@ -137,7 +137,7 @@ export function BlocOrganisme({ o, app }) {
   const annees = o.annees;
   return html`<div class="hf-organisme">
     <div class="rubrique">Rattachement au diagramme</div>
-    <p class="texte">${o.noeuds.length > 1 ? 'Se rattache aux nœuds' : 'Se rattache au nœud'} ${o.noeuds.map((n, i) => html`${i ? ', ' : ''}<button type="button" class="hf-lien-organisme" onClick=${() => app.ouvrirEntite(n.entite, { perimetre: 'csbm' })}>« ${n.libelle} »</button>`)}${o.detail ? ` (${LIBELLES_DETAIL[o.detail] || o.detail})` : ''}. La lecture par organisme passe par les fiches : l’organisme n’est pas un nœud du diagramme.</p>
+    <p class="texte">${o.noeuds.length > 1 ? 'Se rattache aux nœuds' : 'Se rattache au nœud'} ${o.noeuds.map((n, i) => html`${i ? ', ' : ''}<button type="button" class="hf-lien-organisme" onClick=${() => app.ouvrirEntite(n.entite, { perimetre: 'csbm' })}>« ${n.libelle} »</button>`)}${o.detail ? ` (${LIBELLES_DETAIL[o.detail] || o.detail})` : ''}. La lecture par organisme passe par les fiches : l’organisme n’est pas un nœud du diagramme${o.bloc ? '' : '.'}${o.bloc ? html`, mais sa part de la CSBM forme le bloc <button type="button" class="hf-lien-organisme" onClick=${() => app.ouvrirEntite(o.bloc.id)}>« ${o.bloc.libelle} »</button> de la colonne des financeurs.` : null}</p>
     ${o.sansPart && !o.absence ? html`<p class="hf-perspective-note">Aucune part n’est calculée pour cet organisme : son montant reste dans son champ d’origine et ne se rapporte pas au nœud (il recouvre le champ de plusieurs lignes ou le dépasse).</p>` : null}
     ${o.absence ? html`<p class="ecart"><strong>${o.absence[0].toUpperCase() + o.absence.slice(1)}.</strong> Aucun montant n’est inventé : ce que les sources lues ne donnent pas reste sans chiffre.</p>` : null}
     ${!o.absence && !o.mesures.length && !annees.some(a => a.montantChamp) && annees.some(a => a.part) ? html`<p class="hf-perspective-note">La source ne publie que le poids de l’organisme dans le champ nommé ci-dessus : aucun montant en milliards d’euros n’est donné par elle, et aucun n’est inventé.</p>` : null}
@@ -202,7 +202,9 @@ export function contenuFicheOrganisme(app, idEntite) {
     couleur: couleurNoeud(modele, org.noeud_detail || org.noeuds[0]) || 'var(--accent)',
     sources: sources.map(s => ({ id: s, ...donnees.sources.sources[s] })).filter(s => s.libelle),
     organisme: {
-      noeuds, detail: org.noeud_detail || null, annees: lignesAnnees, anneeCourante, evolution,
+      noeuds, detail: org.noeud_detail || null, annees: lignesAnnees,
+      // bloc de la colonne des financeurs qui reprend l'organisme (version 0.26.0)
+      bloc: (() => { const F = modele.FINANCEURS_NIV, b = F && F.noeudDeLOrganisme(id); return b ? { id: b, libelle: F.libelleDe(b) } : null; })(), anneeCourante, evolution,
       mesures: l0.mesures, absence: l0.absence || null, ecartChamp: l0.ecartChamp || null, sansPart: !(org.parts || []).length,
     },
   };

@@ -80,6 +80,9 @@ export function contenuFiche(app, id) {
   if (niveau2) {
     nature = niveau2.nature; role = niveau2.role;
   }
+  // composante d'un financeur (régime, AME, famille de complémentaires…)
+  const finInfo = financeurDuNoeud(app, n);
+  if (finInfo) { nature = finInfo.nature; role = finInfo.role; }
   // mode de rémunération (colonne des modes de la vue isolée d'un offreur)
   const modeInfo = modeDuNoeud(app, n);
   if (modeInfo) nature = modeInfo.nature;
@@ -90,9 +93,10 @@ export function contenuFiche(app, id) {
     id, titre: n.label, nature, role, aValider: !!texte.a_valider, organismes,
     // méthode du montant (répartition estimée, somme de postes, report d'un montant négatif…)
     modes,
-    methode: niveau2 ? niveau2.methode : modeInfo ? modeInfo.methode : S.perimetre !== 'ondam' && (n.kind === 'acteur') && modele.ACTEURS.find(a => a.id === n.id)
+    methode: niveau2 ? niveau2.methode : finInfo ? finInfo.methode : modeInfo ? modeInfo.methode : S.perimetre !== 'ondam' && (n.kind === 'acteur') && modele.ACTEURS.find(a => a.id === n.id)
       ? modele.ACTEURS.find(a => a.id === n.id).methodeFin : null,
-    lienOrganisme: niveau2 ? niveau2.organisme : null,
+    lienOrganisme: niveau2 ? niveau2.organisme : finInfo ? finInfo.organisme : null,
+    liensOrganismes: finInfo ? finInfo.organismes : null,
     statut: n.prov ? n.prov.statut : 'estime', controle: n.prov ? n.prov.controle : null,
     montant: fmt(n.value), montantLibelle,
     // Fourchette d'une estimation, quand les profils d'emploi en donnent une.
@@ -101,7 +105,7 @@ export function contenuFiche(app, id) {
     perspective: perspectiveDuNoeud(app, id, base),
     ecarts: S.perimetre === 'csbm' && !niveau2 ? ecartsDuNoeud(app, n) : null,
     flux, fluxTitre, couleur: app.nodeColor(n),
-    sources: [...new Set([...(niveau2 ? niveau2.sources : []), ...(modes && modes.source ? [modes.source] : []), ...sourcesFiche(modele, n, texte, S.perimetre), ...sourcesOrganismes])].map(s => ({ id: s, ...donnees.sources.sources[s] })).filter(s => s.libelle),
+    sources: [...new Set([...(niveau2 ? niveau2.sources : []), ...(finInfo ? finInfo.sources : []), ...(modes && modes.source ? [modes.source] : []), ...sourcesFiche(modele, n, texte, S.perimetre), ...sourcesOrganismes])].map(s => ({ id: s, ...donnees.sources.sources[s] })).filter(s => s.libelle),
   };
 }
 
@@ -133,6 +137,28 @@ function membreDuNoeud(app, n) {
     methode: (x && x.methode ? x.methode : 'Montant non disponible pour cette année.') + emplois,
     organisme: m.organisme ? { id: idEntiteOrganisme(m.organisme), libelle: m.libelle } : null,
     sources,
+  };
+}
+
+// Composante d'un financeur (src/financeurs.js, version 0.26.0) : nature,
+// texte, méthode du montant, organisme de rattachement (fiche dans le champ
+// de la source) et sources ; null pour un autre nœud.
+function financeurDuNoeud(app, n) {
+  const { modele } = app.props, S = app.state, F = modele.FINANCEURS_NIV;
+  if (!F || !F.estNoeud(n.id)) return null;
+  const x = F.info(n.id, S.year);
+  const parent = x.libelleParent;
+  const role = x.description || (x.reste
+    ? `Part de « ${parent} » que ses composantes détaillées ne couvrent pas, obtenue par différence.`
+    : `Composante de « ${parent} » (${x.decoupage}).`);
+  // plusieurs organismes (régimes spéciaux) : un lien par organisme ; un seul : le lien de la fiche
+  const organismes = !x.organisme && x.organismes.length > 1 ? x.organismes.map(o => ({ id: idEntiteOrganisme(o.id), libelle: o.court || o.libelle })) : null;
+  return {
+    nature: `Financeur · ${parent}`, role,
+    methode: (x.methode || 'Montant non disponible pour cette année.') + ' Les flux vers chaque offreur se lisent dans le diagramme ; leurs emplois sont ceux de l’offreur, au prorata.',
+    organisme: x.organisme ? { id: idEntiteOrganisme(x.organisme.id), libelle: x.organisme.libelle } : null,
+    organismes,
+    sources: x.sources || [],
   };
 }
 
@@ -347,6 +373,8 @@ export function Fiche({ fiche, fermer, app, filtre = null, repliee = false, depl
         ${fiche.methode ? html`<p class="texte methode"><strong>${fiche.methodeEntete || 'Montant :'}</strong> ${fiche.methode}</p>` : null}
         ${fiche.lienOrganisme && app ? html`<p class="texte">Données dans le champ de la source : <button type="button" class="hf-lien-organisme"
           onClick=${() => app.ouvrirEntite(fiche.lienOrganisme.id, { perimetre: 'csbm' })}>« ${fiche.lienOrganisme.libelle} »</button>.</p>` : null}
+        ${fiche.liensOrganismes && app ? html`<p class="texte">Données dans le champ de la source : ${fiche.liensOrganismes.map((o, i) => html`${i ? ', ' : ''}<button type="button" class="hf-lien-organisme"
+          onClick=${() => app.ouvrirEntite(o.id, { perimetre: 'csbm' })}>« ${o.libelle} »</button>`)}.</p>` : null}
         ${fiche.aValider ? html`<p class="a-valider">Texte provisoire, en attente de validation.</p>` : null}
         ${fiche.ecarts ? html`<div class="ecart"><strong>Écart de répartition.</strong> ${fiche.ecarts.intro}
           ${fiche.ecarts.lignes.length ? html`<ul>${fiche.ecarts.lignes.map(l => html`<li>${l}</li>`)}</ul>` : null}</div>` : null}

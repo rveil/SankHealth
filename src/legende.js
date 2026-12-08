@@ -26,8 +26,9 @@ export function legendeDeLaVue(graphe, modele, perimetre) {
     if (n.prov && n.prov.statut === 'estime') estimation = true;
     if (n.kind === 'financeur') {
       const f = financeurs.find(x => x.id === n.id);
-      const court = perimetre === 'ondam' && modele.ONDAM_FINANCEUR ? modele.ONDAM_FINANCEUR.court : (f ? f.short : n.label);
-      ajouter(sections[0], 'f:' + n.id, court, f && f.color);
+      const court = perimetre === 'ondam' && modele.ONDAM_FINANCEUR ? modele.ONDAM_FINANCEUR.court : (f ? f.short : n.court || n.label);
+      // composante d'un financeur (src/financeurs.js) : sa nuance, portée par le nœud
+      ajouter(sections[0], 'f:' + n.id, court, f ? f.color : n.color);
     } else if (n.kind === 'dest') {
       const gr = modele.GROUPS[n.group];
       ajouter(sections[4], 'g:' + n.group, gr.label, gr.color);
