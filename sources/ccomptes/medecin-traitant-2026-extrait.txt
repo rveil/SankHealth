@@ -1,0 +1,653 @@
+===== Page 1 du PDF =====
+                    LE DISPOSITIF
+             DU MÉDECIN TRAITANT
+             Une ambition partagée à mieux soutenir
+
+
+
+
+Communication à la commission des affaires sociales de l’Assemblée Nationale
+
+
+                                                              Septembre 2026
+===== Page 19 du PDF =====
+INTRODUCTION                                                                                              19
+
+
+
+
+        Près de 49 millions d’assurés, soit 88,5 % de la population adulte, ont déclaré un médecin
+ traitant en 2025, un peu plus de 6 millions d’assurés étant dépourvus de médecin traitant. L’âge est le
+ facteur principal d’augmentation de la couverture : l’âge médian des assurés ayant un médecin traitant
+ est de 51 ans, contre 37 ans pour ceux sans médecin traitant. 96 % des patients en ALD ont déclaré
+ un médecin traitant, mais seulement 83 % des bénéficiaires de la C2S. En 2023, un tiers des patients
+ sans médecin traitant l’étaient à la suite de la cessation d’activité de leur ancien médecin. Plus d’un
+ patient sur cinq ayant un médecin traitant ne l’avait pas vu dans l’année, soit près de 11 millions
+ d’assurés.
+         Le coût du dispositif du médecin traitant (forfait médecin traitant et rémunération sur objectifs
+ de santé publique), intégralement financé par l’assurance maladie, est de 1,2 Md€, sur un total de
+ 10,7 Md€ de consommation totale de soins de médecins généralistes en ville en 2024 (dont 10,1 Md€
+ pour les seuls médecins généralistes libéraux). Ce financement représente un poids relativement
+ stable dans la rémunération globale des médecins généralistes libéraux (11,8 % en 2024 contre 9,7 %
+ en 2015), tandis que le paiement à l’acte (honoraires de consultations, essentiellement) compte
+ toujours pour près de 80 % de ce total. D’autres financements sont liés à l’activité de médecin traitant :
+ les aides à l’emploi d’assistants médicaux (99 M€ versés aux médecins généralistes libéraux en 2025)
+ et les financements collectifs versés aux MSP et centres de santé (255 M€ en 2024) dans le cadre des
+ accords interprofessionnels.
+                                                        •
+
+
+
+
+                               Le dispositif du médecin traitant - septembre 2026
+                            Cour des comptes - www.ccomptes.fr - @Courdescomptes
+===== Page 42 du PDF =====
+42                                                                                                COUR DES COMPTES
+
+
+
+
+       L’Île-de-France, en particulier, présente une couverture de la population (84 %, dont
+82 % à Paris) sensiblement inférieure aux autres régions métropolitaines. Elle concentre à elle
+seule 24 % des assurés sans médecin traitant tandis qu’elle compte pour 18 % des assurés. Cette
+situation régionale traduit la concentration plus forte d’une population jeune et urbaine mais
+aussi, pour certains territoires franciliens, une population plus précaire avec une accessibilité
+moindre aux généralistes.
+       La région Centre-Val de Loire est aussi sur-représentée dans les assurés sans médecin
+traitant, avec une couverture de 87 % qui s’est sensiblement dégradée depuis 2015. La région,
+qui connaît les tensions les plus fortes sur la démographie des médecins généralistes77, présente
+aussi le taux le plus élevé des assurés sans médecin traitant du fait de la cessation d’activité de
+leur ancien médecin (plus d’un sur deux, contre un sur trois en moyenne nationale). La CNAM
+a mis en évidence que le fait de résider dans des zones les plus touchées par les difficultés
+d'accès aux soins est défavorable au fait de retrouver rapidement un médecin traitant lorsque le
+sien a cessé son activité.
+       Les assurés sans médecin traitant constituent une population importante de 6,3 millions
+de personnes (voir supra), mais dont la vulnérabilité et le risque de santé, ainsi que la répartition
+sur le territoire, sont variables. Il est nécessaire d’améliorer la connaissance fine de ces usagers,
+à l’échelle de chaque territoire, afin de consolider les besoins et identifier les patients les plus
+prioritaires pour la réinsertion dans un parcours de soins coordonné par le médecin traitant.
+Cette priorisation est indispensable dans le contexte actuel de tensions sur la disponibilité des
+médecins généralistes, qui ne leur permet plus, dans certains territoires, de prendre en charge
+de nouveaux patients en tant que médecin traitant.
+       Depuis 2019, les CPTS se sont vu confier ce rôle d’intermédiation au titre de leur mission
+d’amélioration de l’accès aux soins. Leur action a contribué à améliorer l’accès au médecin
+traitant dans certains territoires, comme le montre l’enquête publiée en mars 2025 par la
+fédération des CPTS78, et le souligne aussi le récent rapport du Sénat consacré aux CPTS79.
+Néanmoins, l’assurance maladie ne dispose pas d’informations consolidées sur les actions
+conduites par les CPTS en la matière. L’enquête de la fédération des CPTS met en évidence
+que l’engagement des CPTS, lié à leur ancienneté et au niveau d’adhésion des professionnels
+de santé du territoire, reste variable dans les modalités, les ambitions et les résultats obtenus, de
+même que dans la traçabilité de leurs actions. Ainsi, dans l’enquête précitée, un peu moins
+d’une CPTS sur deux a mis en place une liste de patients sans médecin traitant80, une sur deux
+a renseigné un nombre de patients ayant retrouvé un médecin traitant, et une sur cinq a renseigné
+un nombre de patients identifiés par la CPTS et la part ayant trouvé une solution.
+
+
+
+
+77
+   En 2023, l'APL pour les médecins généralistes en Centre-Val de Loire est la plus basse de France métropolitaine,
+avec 2,9 consultations par habitant et par an, soit 0,9 de moins que la moyenne nationale.
+78
+   Cette enquête porte sur 200 CPTS, sur un total de 738 CPTS conventionnées et en fonctionnement, et de près de
+829 recensées par les ARS en 2025.
+79
+   Sénat, Financement des CPTS : pour un contrôle au service de l'action des professionnels de santé, octobre 2025.
+80
+   70 % des CPTS ont par ailleurs orienté les patients vers une offre existante localement, et sinon vers une ressource
+médicale du territoire à distance (téléconsultations ; 17 % des CPTS) ou complémentaire aux médecins traitants
+(médecins retraités ou internes ; 10 % des CPTS).
+
+
+
+
+                                   Le dispositif du médecin traitant - septembre 2026
+                                Cour des comptes - www.ccomptes.fr - @Courdescomptes
+===== Page 43 du PDF =====
+UN DISPOSITIF CENTRAL DU SYSTÈME DE SOINS, AU DÉPLOIEMENT INSUFFISANT
+ET AU PILOTAGE PERFECTIBLE                                                                                         43
+
+
+
+
+      Pour piloter efficacement leur action dans l’accès au médecin traitant, les CPTS devraient
+disposer d’objectifs précis pour leur territoire, articulés avec ceux de l’observatoire national de
+l’accès aux soins (par exemple s’agissant de l’objectif zéro patient ALD sans médecin traitant),
+et d’un socle commun d’indicateurs de mesure de leurs actions, déclinés à partir de ces objectifs
+et permettant un suivi consolidé par l’assurance maladie. Une telle évolution permettrait
+d’augmenter la part variable du financement des CPTS basée sur l’atteinte d’objectifs, comme
+le préconise le rapport du Sénat, et d’accroître l’engagement de l’ensemble des CPTS dans
+l’amélioration de la couverture de la population. Chaque CPTS peut percevoir un financement
+annuel de l’assurance maladie compris entre 55 000 et 155 000 € au titre de la mission
+d’amélioration de l’accès aux soins, selon sa taille et les résultats atteints, ce qui constitue une
+enveloppe nationale que la Cour a évaluée entre 39 et 109 M€ pour l’ensemble des CPTS.
+      De plus, au regard des perspectives de court terme de la démographie médicale, des
+actions davantage coordonnées de l’assurance maladie et des CPTS mériteraient aussi d’être
+déployées pour anticiper et accompagner dans chaque territoire la cessation d’activité des
+médecins traitants et la continuité du suivi de leurs patientèles.
+       Il conviendrait, enfin, de renforcer les actions de repérage et d’« aller vers » les usagers
+sans médecin traitant les plus à risque et éloignés du système de soins. Les occasions de
+détection de ces situations (et de celle de leurs aidants et accompagnants) existent, notamment
+lors d’un passage imprévu à l’hôpital ou aux urgences, d’une visite à domicile, d’un contact en
+ville pour un besoin de soins non programmés, ou dans le milieu du travail, mais elles sont
+aujourd’hui sous-exploitées. Les solutions mobiles de dépistage, à l’aide de médico-bus
+itinérants dans les zones les plus isolées et dépourvues d’offre de soins, contribuent aussi à
+améliorer la détection des publics en besoin de suivi par un médecin traitant. Une action plus
+structurée et coordonnée de l’assurance maladie81 et des CPTS, en lien avec les acteurs de soins
+et de proximité, ainsi qu’un partage accru des données de repérage, permettrait d’améliorer le
+signalement de ces patients vulnérables par les acteurs de santé en contact avec eux, afin de les
+aider à trouver un médecin traitant.
+
+             C - Le suivi effectif des assurés par leur médecin traitant
+                 à prendre en compte dans le pilotage du dispositif
+     Des études mettent en évidence les effets de l’absence de médecin traitant sur le niveau
+de recours aux soins d’un assuré (consultations avec des médecins de ville, passages aux
+urgences, hospitalisations). En revanche, l’analyse des parcours des patients disposant d’un
+médecin traitant reste peu documentée.
+      Ainsi, la CNAM relève82 un nombre de contacts annuels en ville de près de moitié
+inférieur pour les patients sans médecin traitant par rapport à ceux disposant d’un médecin
+(3,8 actes contre 6,5 actes), associé à un recours majoré aux urgences hospitalières : en 2019,
+ce dernier était de 23,3 % pour les patients sans médecin traitant, contre 19,1 % pour ceux ayant
+un médecin traitant.
+
+
+
+81
+   Les missions d’accompagnement en santé (MisAS) des caisses primaires ont pour rôle de détecter et prendre en
+charge, en lien avec leurs partenaires locaux, les publics les plus fragiles au plan médical et social, en conduisant
+des actions d'« aller-vers ».
+82
+   CNAM, Rapport sur les charges et les produits pour 2025.
+
+
+
+
+                                  Le dispositif du médecin traitant - septembre 2026
+                               Cour des comptes - www.ccomptes.fr - @Courdescomptes
+===== Page 53 du PDF =====
+UN RÔLE PIVOT DU MÉDECIN TRAITANT À MIEUX ORGANISER                                                           53
+
+
+
+
+        Tableau n° 1 : composition moyenne des professionnels de santé travaillant
+                dans une MSP rémunérée dans le cadre de l’ACI en 2023
+
+      Composition moyenne des professionnels de santé travaillant
+                                                                                       Nombre de professionnels
+                          dans une MSP
+ Médecins généralistes                                                                           4,5
+ Médecins autres spécialités                                                                     0,4
+ Pharmaciens                                                                                     1,2
+ Chirurgiens-dentistes                                                                           0,3
+ Sage-femmes                                                                                     0,5
+ Paramédicaux                                                                                    9,1
+                 Dont infirmières Diplômées d’État                                                5
+                 Dont Masseurs-Kinésithérapeutes                                                  3
+                 Dont Orthophoniste                                                              1,7
+ Autre profession                                                                                0,1
+ Total : nombre total de professionnels de santé
+                                                                                                 16
+ par MSP rémunérée
+Source : CNAM
+
+       Un plan national, avec pour objectif d’atteindre 4 000 MSP d’ici à 2027, avait été lancé
+en juin 2023 par le ministère de la santé. La dynamique de création a été soutenue au cours des
+dernières années. Pourtant, à ce jour, l’objectif visé par le Gouvernement est encore loin d’être
+atteint, la France comptant 2 800 MSP en 2025 conventionnées avec l’assurance maladie et
+réunissant 50 000 professionnels de santé au total et 17 professionnels associés en moyenne par
+structure. Ces derniers comprenaient notamment, selon la CNAM, à fin 2024, 27 %
+d’infirmiers, 21 % de médecins généralistes, 13 % de masseur-kinésithérapeutes et 7 % de
+pharmaciens103.
+     Le nombre de médecins généralistes travaillant en MSP est en fort développement : il a
+doublé entre 2019 et 2024 pour atteindre 9 714 praticiens, soit plus 17 % de l’ensemble des
+médecins généralistes libéraux.
+
+
+
+
+103
+  Le reste des professionnels est constitué de sage-femmes, de chirurgiens-dentistes et de divers auxiliaires
+médicaux (orthophoniste, pédicure, psychologue, diététicien, etc.).
+
+
+
+
+                                  Le dispositif du médecin traitant - septembre 2026
+                               Cour des comptes - www.ccomptes.fr - @Courdescomptes
+===== Page 56 du PDF =====
+56                                                                                            COUR DES COMPTES
+
+
+
+
+                             La mise en place du réseau « France santé »
+        L’annonce par le Gouvernement, fin 2025, du dispositif de labellisation dit Maisons France
+ santé destiné à bâtir un réseau national de lutte contre l’inégalité d’accès aux soins de proximité, a
+ été entérinée par l’article 63 de la loi de financement de la sécurité sociale pour 2026. Le cahier des
+ charges de ces structures figure dans les accords conventionnels des structures d’exercice coordonné
+ (maisons de santé pluriprofessionnelles et centres de santé)116.
+       Pour un financement total prévu de 130 M€ en 2026, une enveloppe de 50 000 € sera attribuée
+ à chaque structure satisfaisant à des critères dont le respect peut contribuer à renforcer le rôle du
+ médecin traitant, parmi lesquels, la nécessité d’avoir un médecin généraliste constamment présent,
+ avec une part de patientèle « médecin traitant », de disposer dans la structure ou à proximité au
+ moins un professionnel infirmier, d’ouvrir la structure au public au moins cinq jours par semaine, de
+ pratiquer des tarifs sans dépassement d’honoraires, et enfin de proposer un rendez-vous dans les
+ 48 heures pour les patients, à moins de 30 minutes de leur domicile.
+       L’objectif de la dotation financière est, selon le Gouvernement, de renforcer les équipes
+ soignantes, de favoriser les innovations organisationnelles au service du parcours patient, et
+ notamment d’atteindre 5 000 structures labellisées en 2027 pour renforcer le maillage du territoire.
+        Compte tenu de son caractère récent, ce dispositif devra faire l’objet d’une évaluation des
+ résultats de son déploiement.
+
+      L’apport des centres de santé en matière d’accès au médecin traitant et pour la réalisation des
+missions de ce dernier est également à souligner. Leur gestion est principalement assurée par des
+associations (40 %), des collectivités territoriales (23 %), notamment des communes, des
+organismes de sécurité sociale (18 %), et, dans une moindre mesure, par des organismes mutualistes
+et des établissements de santé publics ou des organismes privés à caractère commercial117. Un
+accord national organise les rapports entre l’assurance maladie et les centres de santé, auquel la
+quasi-totalité de ces derniers adhèrent. L’une des caractéristiques marquantes de ces structures
+réside dans la prise en charge des fonctions support et administratives par le gestionnaire du centre.
+      L’activité de médecin traitant s’exerce dans deux catégories de centres de santé : les
+centres de santé médicaux (centres ayant une activité médicale exclusive ou quasi-exclusive) et
+les centres de santé polyvalents (centres ayant au moins une activité médicale et une activité
+paramédicale, ou centres ayant une activité médicale et une activité d’une autre profession
+médicale, telle que chirurgien-dentiste ou sage-femme, sans activité paramédicale)118. Selon la
+CNAM, à fin 2024, on recensait 305 CDS médicaux conventionnés et rémunérés au titre de
+l‘accord national, ainsi que 846 centres polyvalents, soit 1 151 centres de santé médicaux et
+polyvalents au total. Une hausse de plus de 120 % du nombre de médecins y exerçant,
+concomitante à un recul de l’exercice libéral individuel comme évoqué précédemment, a été
+constatée entre 2012 et 2022.
+
+
+116
+    D’autres structures sont également éligibles au label France Santé, par un financement des ARS, telles que les
+cabinets médicaux libéraux, les équipes de soins primaires (ESP), les hôpitaux de proximité, les lieux de
+consultation déployés dans le cadre du dispositif « Un médecin près de chez vous », les médicobus, certaines
+pharmacies d’officine. Le rôle des CPTS dans le dispositif doit être défini dans le cadre d’un avenant
+conventionnel, d’après les informations communiquées par la CNAM.
+117
+    IGAS, Évaluation du modèle économique des centres de santé pluriprofessionnels, mars 2024.
+118
+    On compte au total quatre typologies de centres de santé. Les deux autres sont les centres de santé dentaires
+(centres ayant une activité dentaire exclusive ou quasi-exclusive, c’est-à-dire dont les honoraires dentaires
+représentent 80 % des honoraires totaux), ainsi que les centres de santé infirmiers (centres ayant une activité
+infirmière exclusive ou quasi-exclusive, c’est-à-dire dont les honoraires infirmiers représentent 80 % des
+honoraires totaux).
+
+
+
+
+                                 Le dispositif du médecin traitant - septembre 2026
+                              Cour des comptes - www.ccomptes.fr - @Courdescomptes
+===== Page 84 du PDF =====
+84                                                                                           COUR DES COMPTES
+
+
+
+
+       Parallèlement, la CNAM a introduit une rémunération complémentaire des médecins
+traitants indexée sur la qualité, en s’inspirant du programme équivalent mis en œuvre au
+Royaume-Uni dix ans plus tôt. D’abord promu au moyen d’un contrat d’amélioration des
+pratiques individuelles (CAPI) auprès de médecins volontaires, ce nouveau forfait a été généralisé
+à partir de 2013 sous la forme d’une « rémunération sur objectifs de santé publique » (ROSP) du
+médecin traitant, pour favoriser son engagement dans les priorités de santé publique. La ROSP a
+été étendue au suivi des enfants en 2018, puis aux spécialités médicales impliquées dans le suivi
+des pathologies chroniques (cardiologie, gastro-entérologie et endocrinologie) en 2019.
+      Intégralement financée par l’assurance maladie comme le FPMT, la ROSP a représenté
+282 M€ en 2024, dont 95 % pour la patientèle adulte et 99 % pour les médecins généralistes
+libéraux, soit un financement complémentaire moyen de 5 400 € pour les médecins généralistes
+libéraux non MEP.
+     Les financements complémentaires versés au titre du FPMT et de la ROSP à un médecin
+généraliste libéral non MEP au titre de son activité de médecin traitant s’élèvent donc en
+moyenne à un montant total de 23 400 € par an.
+      Le dispositif du médecin traitant s’est traduit, en 2024, par un financement de l’assurance
+maladie, au titre de ces deux enveloppes du FPMT et de la ROSP, de plus de 1,2 Md€,
+presqu’exclusivement au bénéfice des médecins généralistes libéraux219. En regard, la dépense
+totale de soins de médecins généralistes libéraux s’est élevée à 10,1 Md€ pour 2024220, la
+dépense complémentaire de 574 M€ pour les centres de santé221 conduisant à une dépense totale
+de soins de médecins généralistes de 10,7 Md€. L’assurance maladie a contribué à cette dépense
+à hauteur de 7 Md€, le reste étant assuré par les organismes complémentaires de santé ou par
+un reste à charge pour le patient. À ces aides directement liées au dispositif, viennent s’ajouter
+d’autres financements de l’assurance maladie au bénéficie des généralistes, conditionnés par ou
+indexés sur l’activité de médecin traitant (ex : aide à l’emploi des assistants médicaux ;
+quote-part des rémunérations collectives pour les structures d’exercice coordonné telles que les
+MSP et les centres de santé, détaillées ci-après).
+      Ces financements spécifiques du FPMT et de la ROSP, bien que significatifs, sont
+cependant encore trop peu discriminants pour favoriser le développement de l’activité de
+médecin traitant, l’analyse de la rémunération individuelle des médecins généralistes libéraux
+confirmant leur impact limité.
+       En effet, on observe (graphique ci-dessous) que le volume d’actes explique l’essentiel des
+écarts de rémunération entre les médecins généralistes libéraux, qu’ils soient ou non médecins
+traitants. De plus, à niveau d’activité comparable, les médecins non traitants obtiennent en
+moyenne une rémunération supérieure à celle des médecins traitants, du fait d’honoraires
+moyens à l’acte plus élevés.
+
+
+
+
+219
+    37 M€ ont été versés aux centres de santé, et 11 M€ à des médecins spécialistes libéraux.
+220
+    Cf. annexe n° 4 : Évolution et structure des honoraires des médecins généralistes libéraux. Dépense issue de
+l’ensemble des honoraires perçus par les médecins, y compris forfaits et dépassements d’honoraires, et hors prise
+en charge de certaines de leurs cotisations sociales par l’assurance maladie.
+221
+    DREES, Les dépenses de santé en 2024, résultat des comptes de la santé, édition 2025.
+
+
+
+
+                                 Le dispositif du médecin traitant - septembre 2026
+                              Cour des comptes - www.ccomptes.fr - @Courdescomptes
+===== Page 88 du PDF =====
+88                                                                                                   COUR DES COMPTES
+
+
+
+
+       Même si le maintien d’une part de paiement à l’acte peut permettre, en cas de tensions
+sur la démographie médicale, de favoriser la productivité des ressources médicales disponibles
+et donc l’accès aux soins, les études internationales228 mettent en évidence les apports du
+financement à la capitation dans la rémunération des médecins généralistes de ville, pour
+favoriser une meilleure organisation des soins primaires. Le financement à la capitation
+inciterait les médecins à développer des modes de prise en charge plus efficients au regard des
+missions confiées, notamment de prévention et de suivi des pathologies chroniques, en
+s’entourant de collaborateurs. Le paiement à l’acte ferait davantage obstacle à la délégation de
+tâches et au travail en équipe, et serait de ce fait plus adapté au financement de soins aigus et
+non programmés que complexes et chroniques. Cette incitation inhérente à la capitation peut
+aussi être renforcée pour l’emploi d’autres professionnels : en Italie, les généralistes sont incités
+à employer une infirmière par un tarif de capitation majoré de 4 € par patient inscrit. Des
+incitations comparables existent dans le financement belge à la capitation du médecin
+généraliste, en cas d’emploi d’assistants médicaux ou de professionnels paramédicaux
+(infirmiers, kinésithérapeutes, etc.).
+       Comme l’a déjà préconisé la Cour229, un meilleur équilibre entre paiement à l’acte et
+forfaitaire des médecins généralistes doit être recherché à court terme, afin de faire progresser
+la coopération et la coordination entre les professionnels de santé en ville, et de soutenir
+l’évolution vers un modèle d’intervention du médecin traitant centré sur la réponse aux besoins
+de santé plutôt que sur la production d’actes.
+       La dernière convention médicale n’a cependant pas conduit à une modification de
+l’équilibre actuel. La direction de la sécurité sociale évalue à plus de 1 Md€ l’impact à attendre,
+d’ici 2028 pour les médecins généralistes libéraux, des mesures de revalorisation des actes (dont
+plus de 900 M€ pour la revalorisation de la consultation de 26,5 € à 30 €), et à un peu plus de
+100 M€ la revalorisation des rémunérations forfaitaires. Par rapport à 2024, ces évolutions
+correspondent à une augmentation de 12 % des honoraires à l’acte et de 6 % des rémunérations
+forfaitaires. Toutes choses égales par ailleurs, cela conduirait à augmenter la part du paiement
+à l’acte à 83 %, d’ici 2028 (contre 81,7 % en 2024).
+       La nouvelle convention a toutefois été l’occasion d’opérer un redéploiement, au sein des
+rémunérations forfaitaires, en faveur des financements liés au médecin traitant 230 : le FPMT et
+la ROSP, fusionnés au sein d’un unique forfait médecin traitant (FMT) pour en améliorer la
+lisibilité, sont revalorisés de 200 M€, soit une augmentation de 16 % par rapport à 2024. Toutes
+choses égales par ailleurs, cela ne porterait le poids de ce financement qu’à 13 % en 2028,
+contre 11,8 % en 2024. Les montants investis dans la création de « consultations longues du
+médecin traitant »231 auraient pu l’être dans une majoration complémentaire du forfait médecin
+traitant, pour accroître la visibilité mais aussi la portée de ce mode de financement.
+
+
+228
+    La littérature documente et évalue les propriétés des trois principaux modes de rémunération des professionnels
+de santé que sont le salariat, la capitation et le paiement à l’acte, à partir de travaux théoriques (Allard et al., 2009 ;
+Ellis and McGuire, 1990, 1986 ; McGuire and Pauly, 1991) et de synthèses de travaux empiriques (Gosden et al.,
+2001 ; Jia et al., 2021 ; Scott and Sivey, 2022).
+229
+    RALFSS de 2022, chapitre III : « Les conventions entre les professionnels de santé de ville et l’assurance
+maladie : une contribution à l’efficience des dépenses à renforcer » ; recommandation n°9 invitant à « accroître la
+part forfaitaire de la rémunération des médecins généralistes ».
+230
+    En contrepartie d’une baisse du « forfait structure », recentré sur une seule dotation numérique.
+231
+    Consultations de 60°€, facturables une fois par an pour les patients de plus de 80 ans (ciblant la sortie
+d’hospitalisation, la déprescription de patients hyperpolymédiqués ou l’orientation vers un parcours médicosocial),
+ou pour la première consultation d’initiation du suivi d’un nouveau patient médecin traitant en ALD.
+
+
+
+
+                                    Le dispositif du médecin traitant - septembre 2026
+                                 Cour des comptes - www.ccomptes.fr - @Courdescomptes
+===== Page 90 du PDF =====
+90                                                                                                   COUR DES COMPTES
+
+
+
+
+      La prolongation du projet national de capitation (PEPS) dans un volet dédié aux MSP est
+toutefois redondante avec l’expérimentation234 prévue, jusqu’en 2027, par la dernière
+convention médicale : ses objectifs sont similaires, mais elle permet, contrairement à PEPS, le
+versement individuel, plutôt que mutualisé, de la capitation aux médecins qui le souhaitent. Les
+deux démarches, conduites à petite échelle, nécessitent d’être unifiées dès que possible235. En
+outre, au regard des difficultés rencontrées dans les expérimentations, le développement des
+financements à la capitation devrait rester progressif en étant fondé sur le volontariat, ainsi que
+sur la flexibilité s’agissant du paiement individuel ou collectif afin de favoriser une adhésion
+plus large des professionnels libéraux exerçant en MSP.
+      Le pilotage de ces différentes initiatives devrait être intégré et s’appuyer sur une
+évaluation d’ensemble commune d’ici 2027, permettant de clarifier les champs, les vecteurs de
+financements et les étapes de transposition dans le droit commun qui sont pertinents pour
+chaque cible de professionnels médecins et de structures d’exercice.
+      En parallèle, les enseignements du projet MTR-IPSO pourraient être davantage mobilisés.
+Cette expérimentation est aussi prolongée, en vue d’affiner le calibrage des forfaits pour
+améliorer leur soutenabilité financière, et d’évaluer la réplicabilité du modèle à d’autres MSP
+en dehors du groupe IPSO. Il conviendrait de s’appuyer sur les résultats de l’évaluation pour
+renforcer, d’ici la prochaine convention médicale, l’ampleur du forfait médecin traitant et
+enrichir ses critères pour mieux prendre en compte les besoins de suivi de patientèles
+spécifiques (ex : suivi de la femme, prise en compte du handicap, de l’obésité, de la
+vulnérabilité sociale, etc.)236. Les enseignements de cette expérimentation pourraient être aussi
+mobilisés pour faire émerger des modèles de partage des rémunérations plus consensuels auprès
+des médecins généralistes libéraux.
+
+          D - Des rémunérations collectives à renforcer pour favoriser
+               l’exercice coordonné autour du médecin traitant
+      Le modèle de rémunération des structures d’exercice coordonné a été propice à
+l’accélération de leur déploiement sur le territoire ainsi qu’au développement de leur activité
+de médecin traitant, soutenus par une évolution dynamique des financements conventionnels
+qui leur sont consacrés. Ces financements, qui ne bénéficient pas aux autres cabinets de groupe,
+sont souvent complétés d’aides des ARS (via le fonds d’intervention régionale – FIR – pour le
+préfinancement des projets), et des collectivités territoriales (acquisition ou mise à disposition
+de locaux et d’équipements voire, pour les centres de santé, financement ou mise à disposition
+de personnels support). Ces aides auraient atteint respectivement 100 M€ et 140 M€ selon une
+estimation antérieure de la Cour237, soit un montant total proche de l’aide conventionnelle.
+
+
+
+234
+    Appelée CaRE (Capitation : Rémunération forfaitaire en Équipe).
+235
+    PEPS 2 pour les MSP porte sur 10 structures et CaRE sur 11 autres MSP.
+236
+    Les paramètres du forfait se limitent aujourd’hui à l’âge et l’existence d’une pathologie chronique. Les pays
+européens recourant au financement du médecin traitant à la capitation l’appuient sur davantage de critères.
+237
+    Rapport précité sur « L’organisation territoriale des soins de premier recours ». De plus, dans son rapport précité sur
+« Les aides à l’installation des médecins libéraux » publié en 2025, la Cour relevait aussi que « la suppression [des aides
+individuelles aux médecins libéraux] permettrait de réaffecter des moyens vers l’exercice collectif en MSP ».
+
+
+
+
+                                    Le dispositif du médecin traitant - septembre 2026
+                                 Cour des comptes - www.ccomptes.fr - @Courdescomptes
+===== Page 91 du PDF =====
+UN CADRE À ADAPTER POUR SOUTENIR LES MISSIONS DU MÉDECIN TRAITANT                                               91
+
+
+
+
+      En 2024, l’assurance maladie a financé 2 247 MSP au titre de l’accord cadre
+interprofessionnel (ACI) signé en 2017, pour un montant total de 181 M€ (contre 916 MSP et
+56 M€ en 2019). Cela représente une enveloppe moyenne par MSP de 81 000 €, en croissance
+de 32 % depuis 2019, qui vient en complément des rémunérations individuelles de l’activité des
+professionnels libéraux. Ces financements sont versés en fonction de certains critères
+(amplitudes horaires et accueil des soins non programmés, mise en place d’une fonction de
+coordination, SI partagés, etc.) et de l’atteinte de cibles d’indicateurs. Ils sont aussi indexés sur
+la patientèle médecin traitant et la diversité des professionnels de la structure. La moitié de
+l’enveloppe allouée aux MSP est consacrée à la promotion du travail en équipe 238 : elle
+contribue à rémunérer un poste de coordination et à financer les démarches de coopération
+interprofessionnelle (protocoles, revues partagées de dossiers, etc.) qui ont été favorables à
+l’optimisation du temps médical et à l’augmentation des patientèles médecin traitant (cf. supra).
+Un avenant a renforcé, en 2022, les incitations pour intégrer des infirmiers en pratique avancée
+(IPA) et développer les missions de santé publique, mais de façon trop limitée.
+       Après avoir été suspendue à l’été 2025, la négociation d’un nouvel avenant engagée en
+2024 a été réouverte en mars 2026, dans le contexte du lancement de France Santé, et a abouti
+à sa signature en juin 2026. L’avenant emporte des orientations structurantes pour accompagner
+l’évolution du rôle du médecin traitant, telles que le renforcement, dans le calcul des
+financements, de la notion d’équipe de soins (« file active d’équipe », emploi mutualisé par la
+MSP des assistants médicaux, objectifs collectifs de qualité, de prévention et santé publique,
+etc.). L’avenant prévoit ainsi l’intégration des résultats d’expérimentations telles qu’IPEP239,
+qui porte sur un intéressement collectif à l’amélioration des dépenses de santé des assurés d’un
+territoire et de la qualité de leur prise en charge, Toutefois les modalités et le calendrier
+d’intégration ne sont pas précisés. L’avenant comporte aussi un mécanisme nouveau de
+compensation financière transitoire, en cas de départ de médecins, favorable à la pérennité de
+l’offre de médecin traitant en MSP.
+      Les orientations proposées dans le dernier avenant à l’ACI, dans l’ensemble
+consensuelles auprès des acteurs de terrain concernés, sont favorables au développement des
+missions du médecin traitant. L’assurance maladie devra toutefois veiller à prévoir un niveau
+d’exigence et de contrainte suffisant pour les indicateurs retenus, notamment en matière de
+coopération interprofessionnelle, comme déjà préconisé par la Cour240. Le caractère faiblement
+sélectif des aides apportées se reflète dans la part élevée des structures qui les perçoivent : en
+2024, selon la CNAM, elles ont été attribuées à 92 % des MSP conventionnées et à 89 % des
+centres de santé ayant déclaré les informations nécessaires.
+      Les centre de santé disposent aussi de rémunérations forfaitaires collectives241, versées
+en complément des rémunérations qu’ils perçoivent au titre de l’activité de leurs professionnels
+salariés et de leur contribution au dispositif du médecin traitant. Pour les seuls centres médicaux
+et polyvalents, ces rémunérations ont atteint 74 M€ en 2024, soit un financement par centre
+(80 000 €) du même ordre de grandeur que pour les MSP.
+
+
+238
+    Le reste du financement porte sur l’accès aux soins et la labellisation des systèmes d’informations.
+239
+    Incitation à la prise en charge partagée.
+240
+    Rapport précité sur l’organisation du 1er recours, recommandation n°4 : « pour développer la coopération entre
+professionnels de santé, conditionner l’aide apportée aux différentes structures d’exercice coordonné par la
+signature de protocoles ».
+241
+    Leurs objets sont comparables à ceux des MSP malgré des appellations parfois différentes.
+
+
+
+
+                                 Le dispositif du médecin traitant - septembre 2026
+                              Cour des comptes - www.ccomptes.fr - @Courdescomptes
+===== Page 92 du PDF =====
+92                                                                                              COUR DES COMPTES
+
+
+
+
+       L’accord conventionnel national (ACN) entre l’assurance maladie et les centres de santé,
+entré en vigueur en octobre 2025, ainsi que celui signé en juin 2026 dans le cadre de la
+labellisation France Santé, ont permis de transposer la plupart des dispositions de la convention
+médicale relatives au médecin traitant, notamment celle sur les majorations du forfait médecin
+traitant au titre des actions de prévention. Ces avenants visent aussi à mieux valoriser à terme,
+au travers des rémunérations collectives, le fonctionnement en équipe traitante des centres de
+santé et leur engagement territorial, à la fois en termes de responsabilité populationnelle, en
+matière de santé publique et d’accueil des publics précaires242, et de contribution aux besoins
+de soins primaires du territoire, en particulier les soins non programmés. Un « contrat
+d’initiative territoriale pour l’amélioration de l’offre de soins » (ITAOS) est envisagé d’ici 2028
+dans l’avenant de 2025, selon des objectifs et un contour qui restent à préciser. Enfin, cet
+avenant a entériné l’objectif de déploiement du financement à la capitation substitutive au
+paiement à l’acte, auprès des structures volontaires, sans calendrier arrêté à ce stade.
+L‘ensemble de ces orientations doit encore être affermies, concernant leur calendrier et leurs
+modalités concrètes de financement.
+      Il est prioritaire de favoriser la transition rapide des centres de santé médicaux et
+polyvalents, pour ceux qui le souhaitent, vers un financement de l’activité de médecin traitant
+à la capitation. Cette orientation s’inscrit dans les recommandations déjà formulées par
+l’IGAS243 et serait de nature à mieux prendre à compte l’intensité de leurs activités de santé
+publique et le suivi pluriprofessionnel des patients244. Le salariat des professionnels
+intervenants facilite la transition directe vers une capitation collective, à la condition d’affiner
+le modèle de rémunération des autres professionnels de santé intervenant dans les prises en
+charge. Dans cette perspective, l’expérimentation PEPS, poursuivie jusqu’en 2027 pour les
+centres de santé, teste un nouveau forfait complémentaire au paiement à l’acte des infirmiers
+en centres de santé, sans toutefois prévoir des travaux de modélisation d’une capitation.
+      Il est nécessaire de sécuriser et clarifier rapidement la feuille de route d’évolution des
+vecteurs de financement collectif des structures d’exercice coordonné. Ces financements
+doivent servir l’objectif prioritaire d’accroître l’attractivité de la fonction de médecin traitant
+auprès des médecins généralistes, mais aussi de favoriser une adhésion plus large des autres
+professionnels de santé de premiers recours à ces structures, pour améliorer leur coordination
+et leur engagement territorial : une évaluation de l’efficience de ces financements, une fois
+déployés, devra être prévue au regard de ces objectifs.
+
+
+
+
+242
+    Sont ainsi prévues dans l’avenant à l’ACN, de même qu’à celui de l’ACI des MSP, tous deux signés en juin
+2026, des incitations à l’augmentation du recours aux bilans de prévention, au dépistage de la fragilité et aux soins
+réalisés pour des patients C2S ou AME.
+243
+    IGAS, Évaluation du modèle économique des centres de santé pluriprofessionnels, février 2025.
+244
+     L’évaluation de l’expérimentation PEPS sur la capitation, réalisée par l’IRDES, met en évidence une
+augmentation des patientèles MT avec un moindre nomadisme des patients, ainsi qu’une professionnalisation et
+un transfert accrus des tâches non médicales.
+
+
+
+
+                                  Le dispositif du médecin traitant - septembre 2026
+                               Cour des comptes - www.ccomptes.fr - @Courdescomptes
+===== Page 93 du PDF =====
+UN CADRE À ADAPTER POUR SOUTENIR LES MISSIONS DU MÉDECIN TRAITANT                                                  93
+
+
+
+
+       Comme déjà souligné, cette feuille de route devra mieux intégrer, dans les financements
+conventionnels, les résultats des expérimentations issues de l’article 51 en faveur de l’évolution
+du modèle de financement du médecin traitant et, plus largement, de l’amélioration de
+l’organisation des soins primaires. Ainsi, l’expérimentation SECPA245, consacrée à la prise en
+charge des publics vulnérables par les centres et maisons de santé implantés en quartiers
+prioritaires de la ville (QPV), a reçu un avis favorable en vue de sa généralisation après son
+évaluation finale, mais reste en attente de confirmation de vecteurs de financement pérennes à
+partir de 2027.
+      Enfin, les financements individuels, qui prédominent actuellement pour les
+professionnels de santé de ville, reposent tous sur la logique d’un paiement à l’acte majoritaire.
+À cet égard, ils sont de moins en moins adaptés à l’évolution du rôle du médecin traitant qui
+s’inscrit dans un collectif, ainsi qu’à l’émergence rapide des structures d’exercice coordonné
+en ville. L’articulation insuffisante des négociations conventionnelles professionnelles entre
+elles est préjudiciable à l’exercice en équipe traitante ou même en binôme, et au partage de
+tâches par le médecin traitant, et nuit à la lisibilité et l’efficacité globale des incitations
+financières. Plusieurs expérimentations de l’article 51 ont montré des résultats favorables à
+l’amélioration de l’organisation des soins primaires et aux transformations attendues du rôle du
+médecin traitant. Cependant, elles ne trouvent pas de voie de déploiement, en dehors des
+structures d’exercice coordonné, faute de vecteurs de financements existants ou adaptés pour
+reconnaître et valoriser les prises en charge partagées entre professionnels de ville libéraux.
+       Les expérimentations de parcours coordonnés renforcés (PCR), visant la prise en charge
+pluriprofessionnelle de patients complexes ou chroniques avec un financement forfaitaire
+collectif, ont été transposées dans le droit commun par la LFSS pour 2024. Pour autant, ce
+dispositif peine à se déployer, n’ayant connu à ce jour que deux applications, sur un champ
+restreint. Le premier PCR, récemment autorisé par arrêté du 26 février 2026 pour l’obésité
+complexe chez l’adulte, reste réservé aux MSP, centres de santé et établissements de santé246.
+La généralisation en ville d’une expérimentation régionale visant le suivi à domicile en binôme
+médecin traitant-infirmier des personnes invalides ou âgées financé par un forfait commun,
+évaluée positivement et arrivée à son terme en février 2026, ne connaitra son déploiement
+effectif qu’en juillet 2027247.
+      La Cour a déjà recommandé de revoir le cadre architectural et de négociation des
+conventions, pour favoriser l’interprofessionnalité et mieux répondre aux enjeux de
+transformation du système de santé248.
+
+
+
+
+245
+    Structures d’Exercice Coordonné Participatives, initiée en 2021 et ayant déjà financé 41,7 M€ de prestations
+dérogatoires.
+246
+    Le deuxième PCR, autorisé en avril 2026, s’applique la santé des enfants protégés. Un troisième PCR pour la
+prise en charge des addictions complexes est en cours de concertation.
+247
+    Expérimentation RMSO, conduite par une MSP des Pays de la Loire. L’avenant 11 à la convention infirmière,
+signé en mai 2026, prévoyant la déclinaison conventionnelle du statut d’infirmier référent, a permis d’inscrire cette
+expérimentation en droit commun, par un financement fondé sur la mise en place d’un parcours de suivi renforcé
+(PSR) qui valorisera les visites à domicile mensuelles des infirmiers réalisées dans ce cadre.
+248
+    RALFSS de 2022, recommandations du chapitre III : « Les conventions entre les professionnels de santé de
+ville et l’assurance maladie : une contribution à l’efficience des dépenses à renforcer. »
+
+
+
+
+                                  Le dispositif du médecin traitant - septembre 2026
+                               Cour des comptes - www.ccomptes.fr - @Courdescomptes
+
