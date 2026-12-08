@@ -33,7 +33,7 @@ Conventions. Montants en millions d'euros courants (M€). « Officiel » : p
 
 ### 1.3 Conventions de calcul
 
-- Les montants sont les remboursements traités en 2024, tous soins confondus. La part des soins de 2024 est de 90 à 98 % selon l'offreur (84,6 % pour l'ensemble, indemnités journalières comprises ; colonne `soins_annee_pct`). Les soins de 2023 traités en 2024 compensent à peu près les soins de 2024 traités en 2025 : l'écart tient à la croissance de la dépense, soit moins de 1 % (estimé).
+- Les montants sont les remboursements traités en 2024, tous soins confondus. La part des soins de 2024 est de 90 à 98 % selon l'offreur (84,6 % pour l'ensemble, indemnités journalières comprises ; colonne `soins_annee_pct`). Le § 2.4 passe aux soins de 2024 avec les fichiers de 2025 : l'effet net va de −1,6 % à +1,5 % selon l'offreur (calculé).
 - « AMO » = `FLT_REM_MNT`, net des franchises et participations forfaitaires (lignes négatives, rattachées à l'offreur concerné) ; « C2S » = remboursement des lignes « ticket modérateur C2S » et « forfait C2S » ; la dépense est `FLT_PAI_MNT` (dépassements compris).
 - Centres de santé : catégorie d'établissement 2206 seule ; les dispensaires et centres de PMI (2201, 2202 : 48 M€ remboursés) sont isolés.
 - Un écart se lit « Open DAMIR moins modèle ».
@@ -124,6 +124,33 @@ Montants en M€, 2024 ; calculé (`mft-detail-2024.tsv`). Libellés officiels 
 - **`cliniques` se retrouve** : codes 7 et 14, 23 753 M€ contre 23 724 M€ (+0,1 %), et 28 138 M€ de dépense contre 27 184 M€ (+3,5 %). Les cures thermales concordent (242 M€ contre 243 M€) ; les dispositifs médicaux en sus sont à +11 % et les séjours à +3,7 %.
 - **Le type d'établissement ne suffit pas** : parmi les lignes d'établissements « privés non lucratifs » (type 6), 2 258 M€ sont tarifés par contrat avec l'ARH (donc dans `cliniques`) et le reste relève du médico-social (249 M€) ou d'un régime tarifaire inconnu ou libre (119 M€). Les établissements de type « public » portent 1 089 M€ remboursés de lignes d'établissement sous dotation globale, absentes du champ de `cliniques`.
 - **Forfaits techniques d'imagerie** : seuls 268 M€ sont facturés par des établissements tarifés par contrat avec l'ARH ; 2 428 M€ le sont par des établissements sous dotation globale (privés lucratifs 1 618 M€, publics 640 M€, PSPH 149 M€, autres 21 M€). Les forfaits techniques ne relèvent donc pas des cliniques du modèle ; l'écart de +1 474 M€ avec les 1 230 M€ de `ms` n'est pas expliqué par un double compte avec `cliniques`.
+
+### 2.4 Soins de 2024 (fichiers de 2025)
+
+| Offreur | Modèle, `amo` | Traité en 2024 | Soins de 2024 traités en 2024 | Soins de 2024 traités en 2025 | Soins de 2024 | Écart traité | Écart soins | Écart dépense, soins |
+|---|---|---|---|---|---|---|---|---|
+| mg+ms | 20 909 | 20 915 | 19 214 | 1 621 | 20 835 | 0,0 % | −0,4 % | −2,3 % |
+| mg | 8 901 | 8 551 | 7 505 | 969 | 8 473 | −3,9 % | −4,8 % | −7,6 % |
+| ms | 12 008 | 11 943 | 11 364 | 576 | 11 939 | −0,5 % | −0,6 % | −1,4 % |
+| sage_femmes | 576 | 550 | 533 | 24 | 558 | −4,5 % | −3,1 % | −3,1 % |
+| ide | 5 396 | 9 820 | 8 837 | 890 | 9 727 | +82,0 % | +80,3 % | +74,6 % |
+| mk | 4 363 | 5 286 | 4 774 | 499 | 5 274 | +21,1 % | +20,9 % | +8,8 % |
+| autres_ps | 1 526 | 1 368 | 1 296 | 85 | 1 381 | −10,4 % | −9,5 % | −58,0 % |
+| dentistes | 6 174 | 5 614 | 5 457 | 144 | 5 601 | −9,1 % | −9,3 % | −9,6 % |
+| labos | 3 459 | 3 988 | 3 791 | 146 | 3 937 | +15,3 % | +13,8 % | +11,8 % |
+| transports | 6 400 | 6 366 | 5 745 | 522 | 6 267 | −0,5 % | −2,1 % | −4,0 % |
+| pharmacies | 26 034 | 31 967 | 31 165 | 681 | 31 846 | +22,8 % | +22,3 % | +7,5 % |
+| opticiens | 342 | 233 | 226 | 5 | 231 | −31,9 % | −32,4 % | −10,7 % |
+| audio | 457 | 395 | 382 | 12 | 394 | −13,7 % | −13,8 % | −1,8 % |
+| distrib_dm | 8 707 | 8 930 | 8 220 | 720 | 8 940 | +2,6 % | +2,7 % | −1,0 % |
+| cliniques | 23 724 | 23 762 | 21 735 | 1 960 | 23 695 | +0,2 % | −0,1 % | +2,9 % |
+| ij | — | 21 030 | 19 486 | 1 470 | 20 955 | | | |
+
+Montants en M€ (AMO + C2S, offreurs ventilés comme aux § 2.2 et 2.3, cliniques = codes 7 et 14) ; calculé (`soins-2024.tsv`). Les soins de 2024 sont la somme des remboursements de 2024 dont l'année de soins est 2024 et de ceux de 2025 dont l'année de soins est 2024 (`tardifs-2025.tsv`, 41,2 millions de lignes retenues sur les douze fichiers de 2025) ; les remboursements de 2026 pour des soins de 2024, encore à venir, sont négligeables.
+
+- **Le passage aux soins de 2024 change peu** : pour la plupart des offreurs, l'écart avec le modèle bouge de moins de 2 points (médecins +0,0 % → −0,4 % ; cliniques +0,2 % → −0,1 % (+0,2 % ici contre +0,1 % au § 2.3, qui écarte les lignes de moins de 0,5 M€) ; pharmacies +22,8 % → +22,3 % ; infirmiers +82,0 % → +80,3 %). Les plus forts effets : transports −0,5 % → −2,1 %, sages-femmes −4,5 % → −3,1 %, laboratoires +15,3 % → +13,8 %. Les conclusions des § 2.1 à 2.3 tiennent donc en année de soins.
+- **Part des soins de 2024 remboursés en 2025** : 8 % pour les médecins (spécialistes 5 %, généralistes 11 %), 9 % pour les infirmiers, 8 % pour les cliniques, 2 % pour les pharmacies, 3 % pour les dentistes ; ce sont les ordres de grandeur du décalage de trésorerie entre soins et remboursement.
+- 132 combinaisons de nature et de catégorie d'exécutant de 2025 n'existaient pas dans la table de 2024 ; elles sont classées à la volée avec les règles de `correspondre.py` (montants faibles).
 
 ## 3. Rattachement de la C2S
 
@@ -267,7 +294,7 @@ ONDAM : sous-objectif « soins de ville » de 2024, constat d'octobre 2025 (`
 | Dépistages en laboratoire (prévention) | Dans Open DAMIR, hors CSBM | 396 M€ | officiel (DREES) |
 | Consultations de prévention des médecins | Dans Open DAMIR, hors CSBM | environ 170 M€ | calculé |
 | Soins non remboursables (médicaments, autres auxiliaires, honoraires libres, optique hors panier) | Dans le modèle, pas dans Open DAMIR | 2 760 M€ de médicaments, 2 117 M€ de soins d'autres auxiliaires, 1 073 M€ d'écart sur la dépense des dentistes | calculé |
-| Date de remboursement contre date de soins | Open DAMIR : mois de traitement | 2 à 10 % du remboursé porte sur des soins antérieurs ; effet net inférieur à 1 % | estimé |
+| Date de remboursement contre date de soins | Open DAMIR : mois de traitement | 2 à 10 % du remboursé porte sur des soins antérieurs ; effet net de −1,6 % à +1,5 % selon l'offreur (§ 2.4) | calculé |
 | ACI MSP | Pas de nature dans Open DAMIR | 181 M€ (Cour des comptes) | officiel |
 | C2S | Dans `amo` (fiche 23, p. 155) ; absente de la CCSS (hypothèse) | 2 868 M€ | calculé |
 | Aide médicale de l'État | Codée comme la C2S dans Open DAMIR, financée par l'État | 642 M€ | calculé |
@@ -298,7 +325,7 @@ Ce qui est confirmé, sans anomalie : forfait médecin traitant, permanence des
 ## 8. Lacunes et suite
 
 - **Levées par les nouveaux agrégats** : spécialité du médecin (séparation de `mg` et `ms`, stomatologues, anatomo-cytopathologistes), type d'établissement exécutant (cliniques lucratives, ESPIC, public) et mode de fixation des tarifs (ex-OQN contre dotation globale). Chaque lecture des douze fichiers de 2024 (11,6 Go compressés) a pris une heure en quatre flux parallèles ; les transferts coupés par le serveur ont été repris, et les tailles et empreintes reçues sont toujours celles de `fichiers-2024.tsv`.
-- **Reste hors de portée** : (1) les établissements sous dotation globale (hôpitaux publics, ESPIC ex-DG), absents d'Open DAMIR hors actes et consultations externes ; (2) la règle de rattachement des médecins de la DREES, que la spécialité administrative ne reproduit pas à mieux de 10 % entre `mg` et `ms` ; (3) l'année de soins : les soins de 2024 remboursés en 2025 exigeraient les fichiers de 2025.
+- **Reste hors de portée** : (1) les établissements sous dotation globale (hôpitaux publics, ESPIC ex-DG), absents d'Open DAMIR hors actes et consultations externes ; (2) la règle de rattachement des médecins de la DREES, que la spécialité administrative ne reproduit pas à mieux de 10 % entre `mg` et `ms`. L'année de soins est levée par la lecture des fichiers de 2025 (§ 2.4).
 - **Autres années** : la table de correspondance vaut pour toute année d'Open DAMIR, aux natures nouvelles près ; les trois scripts prennent l'année en argument (les agrégats des autres années restent à produire).
 - **Lexique** de 2021 : 227 natures sans libellé (12,7 Md€ de dépense ou de remboursé). Un lexique plus récent permettrait de remplacer les déductions.
 - **Erreur corrigée le 8 décembre** : la première version de `correspondre.py` rangeait chez les médecins de ville 362 M€ d'actes d'imagerie de médecins exerçant en établissement ; ils sont maintenant dans `cliniques` (honoraires). Les montants de ce rapport sont ceux de la version corrigée.
@@ -307,13 +334,12 @@ Ce qui est confirmé, sans anomalie : forfait médecin traitant, permanence des
 
 1. Rattachement de la C2S à la Sécurité sociale (§ 3) : l'appliquer à la note sur l'exercice coordonné et à « Sources et méthodes » ?
 2. Note d'écart de champ pour les infirmiers et les kinésithérapeutes (n° 1) : l'ajouter dans le modèle ?
-3. Lecture des fichiers de 2025 pour passer aux soins de 2024 (année de soins) : l'engager ?
-4. Affectation des natures déduites (3586 à 3589 audioprothèses ; 4231 à 4234 garde ambulancière ; 1088 assistants médicaux) : à confirmer auprès de la Cnam.
-5. Partage `mg` / `ms` du modèle (n° 11) : à faire vérifier par la DREES.
+3. Affectation des natures déduites (3586 à 3589 audioprothèses ; 4231 à 4234 garde ambulancière ; 1088 assistants médicaux) : à confirmer auprès de la Cnam.
+4. Partage `mg` / `ms` du modèle (n° 11) : à faire vérifier par la DREES.
 
 ## 10. Fichiers produits et empreintes
 
-`sources/open-damir/` : `correspondance-natures.tsv`, `correspondre.py`, `rapprocher.py`, les quatre fichiers `rapprochement-*-2024.tsv`, `agreger-ventilation.awk`, `consolider-ventilation.py`, `ventilation-2024.tsv`, `ventiler.py`, `ventilation-rapprochement-2024.tsv` `ventilation-modes-2024.tsv`, `agreger-mft.awk`, `consolider-mft.py`, `mft-2024.tsv`, `lexique-mft.tsv`, `ventiler-mft.py`, `mft-detail-2024.tsv` et `mft-rapprochement-2024.tsv`. Les douze fichiers mensuels lus pour `ventilation-2024.tsv` et `mft-2024.tsv` sont ceux de `fichiers-2024.tsv` (mêmes tailles et empreintes SHA-256 reçues). Empreintes SHA-256 (8 décembre 2026) :
+`sources/open-damir/` : `correspondance-natures.tsv`, `correspondre.py`, `rapprocher.py`, les quatre fichiers `rapprochement-*-2024.tsv`, `agreger-ventilation.awk`, `consolider-ventilation.py`, `ventilation-2024.tsv`, `ventiler.py`, `ventilation-rapprochement-2024.tsv` `ventilation-modes-2024.tsv`, `agreger-mft.awk`, `consolider-mft.py`, `mft-2024.tsv`, `lexique-mft.tsv`, `ventiler-mft.py`, `mft-detail-2024.tsv`, `mft-rapprochement-2024.tsv`, `agreger-tardifs.awk`, `consolider-tardifs.py`, `tardifs-2025.tsv`, `soins-annee.py` et `soins-2024.tsv`. Les douze fichiers de 2025 sont ceux de `fichiers-2025.tsv` (mêmes tailles et empreintes reçues). Les douze fichiers mensuels lus pour `ventilation-2024.tsv` et `mft-2024.tsv` sont ceux de `fichiers-2024.tsv` (mêmes tailles et empreintes SHA-256 reçues). Empreintes SHA-256 (8 décembre 2026) :
 
 - `correspondre.py` : `03a15941223cff33f59fccf1833ed5fef858ba080044004233627150a6e87019` ;
 - `rapprocher.py` : `49e3f722e86b337886efe1a39c4c05ba43048a553d082e64ff1fa542e7e359d2` ;
@@ -334,4 +360,9 @@ Ce qui est confirmé, sans anomalie : forfait médecin traitant, permanence des
 - `lexique-mft.tsv` : `3d900cb5f90bf434066e98748d889fc44047172f39be6495cdaea129ff800088` ;
 - `ventiler-mft.py` : `4df7a73281f49e4524db16052cd5579724550d9b5757227b423e991d29f0b5b6` ;
 - `mft-detail-2024.tsv` : `27aa98677be4fa2263c1f120e149c31d07e2765d048b6cdb9fb64127fae6b816` ;
-- `mft-rapprochement-2024.tsv` : `25e8154ce350fce33a13567084911ec7effe1b84ef97ddcd2c2744f2c2086e79` .
+- `mft-rapprochement-2024.tsv` : `25e8154ce350fce33a13567084911ec7effe1b84ef97ddcd2c2744f2c2086e79` ;
+- `agreger-tardifs.awk` : `f1cee637a24a0e5f03c02ddb43cc16db0ac4b64ff58721e4454c909101cadbc4` ;
+- `consolider-tardifs.py` : `17a1ec973ad84f4717677236e508cb2afd98e7ed7c096e400764fe379d6794f4` ;
+- `tardifs-2025.tsv` : `1ea05655a4d3e3bfda454b28c611ddf6477a617d6fd9606e88ec0cc6e6168243` ;
+- `soins-annee.py` : `4f7e150f64ca0f8cfe307e9795ae42cdd7c8cde0a586606dfd9c8906d919eb57` ;
+- `soins-2024.tsv` : `93517e287ee0cb98c3e18b514997df5eba03314383b4be8d252f37a7621a0774` .

@@ -21,6 +21,9 @@ import os
 import sys
 from collections import defaultdict
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from correspondre import PROFESSION_CAT, charger_lexique, classer  # noqa: E402
+
 ICI = os.path.dirname(os.path.abspath(__file__))
 ANNEE = sys.argv[1] if len(sys.argv) > 1 else '2024'
 SUIV = str(int(ANNEE) + 1)
@@ -46,12 +49,27 @@ def lire(nom, facultatif=False):
 def main():
     corr = {(r['PRS_NAT'], r['groupe_ete'], r['categorie_executant']): (r['offreur'], r['mode']) for r in lire('correspondance-natures.tsv')}
     S = defaultdict(lambda: dict.fromkeys(CH, 0.0))
+    lex = charger_lexique()
+    inconnues = defaultdict(float)
+
+    def cherche(nat, groupe, cat):
+        """Correspondance de la table ; à défaut (combinaison absente de 2024), règle de correspondre.py appliquée à la volée."""
+        cle = (nat, groupe, cat)
+        if cle in corr:
+            return corr[cle]
+        cat_eq = PROFESSION_CAT.get(cat, '0') if groupe == 'cds' else cat
+        off, mode, _, _ = classer(nat, lex.get(nat, ''), groupe, cat_eq)
+        if groupe == 'cds' and cat_eq == '0' and (off in ('cliniques', 'hopital_public', 'hors_modele') or mode in ('sejours_non_ventiles', 'ace')):
+            off, mode = 'cds_structure', 'forfaits_structure'
+        corr[cle] = (off, mode)
+        inconnues[cle] = 1
+        return off, mode
 
     def affecter(nat, groupe, cat, spe, mft, prof):
         if groupe == 'cds':
-            off, mode = corr[(nat, 'cds', prof)]
+            off, mode = cherche(nat, 'cds', prof)
         else:
-            off, mode = corr[(nat, groupe, cat)]
+            off, mode = cherche(nat, groupe, cat)
         if mode == 'ame':
             return None
         if groupe == 'ville' and cat == '1' and off in ('mg_ms', 'mg', 'ms'):
@@ -160,7 +178,7 @@ def main():
             tr = T(offs, ['traite']); a1 = T(offs, ['soins_dans_annee']); a2 = T(offs, ['soins_dans_suivante'])
             w.writerow([lib, '', '', f(tr['rembourse_amo'] / 1e6), f(a1['rembourse_amo'] / 1e6), f(a2['rembourse_amo'] / 1e6),
                         f((a1['rembourse_amo'] + a2['rembourse_amo']) / 1e6), '', '', f(tr['depense'] / 1e6), '', '', ''])
-    print('écrit', sortie)
+    print('écrit', sortie, '; combinaisons absentes de la table de 2024, classées à la volée :', len(inconnues))
 
 
 if __name__ == '__main__':
