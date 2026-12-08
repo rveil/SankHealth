@@ -78,8 +78,8 @@
         "sources": ["insee_esane_2023", "igas_igf_2026_distribution"]
       },
       "centrales": {
-        "texte": "Regroupe les achats de biens médicaux des établissements de santé : « achats de biens médicaux » du secteur public hospitalier (comptes de la santé) et « achats consommés » des cliniques (comptes des cliniques, qui comprennent aussi des fournitures non médicales). Ces achats passent pour partie par des centrales et groupements d'achat (UniHA, Resah, UGAP), pour partie en direct auprès des fournisseurs. Leur partage entre médicaments, dispositifs médicaux et consommables est une hypothèse bornée par des fourchettes.",
-        "sources": ["drees_es2026_conso", "drees_es2025_cliniques", "drees_es2026_hopitaux"]
+        "texte": "Regroupe les achats de biens médicaux des établissements de santé : « achats de biens médicaux » du secteur public hospitalier (comptes de la santé) et « achats consommés » des cliniques (comptes des cliniques, qui comprennent aussi des fournitures non médicales). Ces achats passent pour partie par des centrales et groupements d'achat (UniHA, Resah, UGAP), pour partie en direct auprès des fournisseurs. Leur partage entre médicaments, dispositifs médicaux et consommables reprend la structure des achats des hôpitaux publics en 2023 (comptes lus par l'IGAS et l'IGF), appliquée à tous les établissements et bornée par des fourchettes.",
+        "sources": ["drees_es2026_conso", "drees_es2025_cliniques", "drees_es2026_hopitaux", "igas_igf_2025_hopitaux", "igas_igf_2024_dm"]
       },
       "ecart_non_reparti": {
         "texte": "Recettes que le profil d'emploi d'un offreur ne répartit vers aucune destination, parce que ce profil totalise moins de 100 %. L'écart est affiché tel quel, sans être absorbé ni corrigé, en attendant la révision des profils d'emploi.",
@@ -211,7 +211,7 @@
       },
       {
         "titre": "Emploi des ressources",
-        "texte": "Les profils d'emploi des offreurs reposent sur les comptes de l'année 2023, appliqués aux autres années. Les comptes Ésane couvrent les entreprises du secteur et non les seules dépenses de la CSBM ; certaines branches ne sont pas isolées (infirmiers et sages-femmes, kinésithérapeutes et autres auxiliaires, audioprothésistes et autres distributeurs de dispositifs). Restent des hypothèses, affichées avec leur fourchette : coût des salariés des cabinets, cotisations personnelles des libéraux, cotisations patronales hospitalières, salaire des internes, application du barème de marge à toutes les ventes des grossistes, partage des achats hospitaliers entre médicaments et dispositifs, parts importées (celle des médicaments repose sur le tableau des entrées-sorties de l'Insee ; celles des dispositifs et consommables sont des hypothèses). Les charges externes des officines sont probablement surestimées, faute de détail propre au secteur."
+        "texte": "Les profils d'emploi des offreurs reposent sur les comptes de l'année 2023, appliqués aux autres années. Les comptes Ésane couvrent les entreprises du secteur et non les seules dépenses de la CSBM ; certaines branches ne sont pas isolées (infirmiers et sages-femmes, kinésithérapeutes et autres auxiliaires, audioprothésistes et autres distributeurs de dispositifs). Restent des hypothèses, affichées avec leur fourchette : coût des salariés des cabinets, cotisations personnelles des libéraux, cotisations patronales hospitalières, salaire des internes, application du barème de marge à toutes les ventes des grossistes, application à tous les établissements de la structure des achats de biens médicaux des hôpitaux publics, parts importées (celle des médicaments repose sur le tableau des entrées-sorties de l'Insee ; celles des dispositifs et consommables sont des hypothèses). Les charges externes des officines sont probablement surestimées, faute de détail propre au secteur."
       },
       {
         "titre": "Filtres",

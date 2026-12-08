@@ -49,7 +49,7 @@
     "source": "insee_tes_2023",
     "reference": "Médicaments : Insee, TES 2023 niveau 38, feuille « TRP », ligne CF « Industrie pharmaceutique » (composante 1). Dispositifs médicaux et consommables : hypothèses du prototype (composante 2).",
     "date_controle": null,
-    "methode": "Part de la dépense en biens supposée importée, par type de bien. Médicaments : part des importations dans les ressources du produit « Industrie pharmaceutique » du tableau des entrées-sorties 2023 de l'Insee (composante 1, contrôlée). Dispositifs médicaux et consommables : valeurs du prototype, sans source, bornées par des fourchettes larges (composante 2). La valeur du regroupement « Biens & imports » est la moyenne des trois types de biens pondérée par leurs montants 2023 dans le diagramme (25,3 ; 15,6 et 6,3 Md€), arrondie : 52,7 %, soit 0,53.",
+    "methode": "Part de la dépense en biens supposée importée, par type de bien. Médicaments : part des importations dans les ressources du produit « Industrie pharmaceutique » du tableau des entrées-sorties 2023 de l'Insee (composante 1, contrôlée). Dispositifs médicaux et consommables : valeurs du prototype, sans source, bornées par des fourchettes larges (composante 2). La valeur du regroupement « Biens & imports » est la moyenne des trois types de biens pondérée par leurs montants 2023 dans le diagramme (28,1 ; 13,9 et 5,3 Md€), arrondie : 52,8 %, soit 0,53.",
     "fourchette": {
       "bien_medicaments": [0.4, 0.7],
       "bien_dm": [0.45, 0.75],
@@ -98,8 +98,8 @@
       "annee": 2023,
       "statut": "estime",
       "source": "drees_es2026_effectifs",
-      "reference": "Fiche 07, tableau 1 (effectifs au 31 décembre 2023, secteur public) ; fiche 08, tableau 1 (salaires nets 2023, secteur public)",
-      "date_controle": null,
+      "reference": "Fiche 07, tableau 1 (effectifs au 31 décembre 2023, secteur public), p. 3 du PDF ; fiche 08, tableau 1 (salaires nets 2023, secteur public), p. 2 du PDF",
+      "date_controle": "2026-12-08",
       "methode": "Répartition de la masse salariale du personnel médical du secteur public : effectifs × salaire mensuel net moyen en EQTP. Médecins, chirurgiens-dentistes et pharmaciens : 92 854 × 6811 € ; sages-femmes : 13 450 × 3569 € (rangées avec les médecins) ; internes, docteurs juniors et FFI : 40 264 × 2400 €. Le salaire des internes n'est pas publié dans les fiches lues : c'est une hypothèse (fourchette 2000 à 2900 €). Les effectifs sont des personnes physiques et non des ETP.",
       "fourchette": {"sal_med_hosp": [0.85353, 0.894176], "sal_internes": [0.105824, 0.14647]}
     },
@@ -109,8 +109,8 @@
       "annee": 2023,
       "statut": "calcule",
       "source": "drees_es2026_effectifs",
-      "reference": "Fiche 07, tableau 1 (effectifs au 31 décembre 2023, secteur public) ; fiche 08, tableau 1 (salaires nets 2023, secteur public)",
-      "date_controle": "2026-12-06",
+      "reference": "Fiche 07, tableau 1 (effectifs au 31 décembre 2023, secteur public), p. 3 du PDF ; fiche 08, tableau 1 (salaires nets 2023, secteur public), p. 2 du PDF",
+      "date_controle": "2026-12-08",
       "methode": "Répartition de la masse salariale du personnel non médical du secteur public : effectifs × salaire mensuel net moyen en EQTP. Infirmiers : 2872 € ; aides-soignants (catégorie « aides-soignants et agents de service hospitalier ») : 2397 € ; autres personnels soignants : salaire moyen du personnel soignant, 2585 € ; filière administrative : 2381 € ; autres personnels non soignants : salaire du personnel technique et ouvrier, 2341 €.",
       "note": "Approximation : les effectifs sont des personnes physiques et non des ETP, et la catégorie de salaire la plus proche est appliquée aux « autres personnels » ; les cadres de direction ne sont pas isolés (ils sont compris dans la filière administrative)."
     }
@@ -129,8 +129,8 @@
           "annee": 2023,
           "statut": "estime",
           "source": "drees_es2026_conso",
-          "reference": "Fiche 24, tableau 2 (structure des coûts du secteur public hospitalier en 2024 et évolutions 2023-2024)",
-          "date_controle": null,
+          "reference": "Fiche 24, tableau 2 (structure des coûts du secteur public hospitalier en 2024 et évolutions 2023-2024), p. 3 du PDF",
+          "date_controle": "2026-12-08",
           "methode": "Rémunérations du personnel médical = 14,7 % des coûts (calculé : Part 2023 = part 2024 / (1 + évolution 2023-2024), puis normalisation à 100 % des huit postes du tableau.). Salaires bruts = rémunérations × (1 − part des cotisations patronales, supposée égale à 29,0 %, fourchette 26,0 % à 32,0 %).",
           "fourchette": [0.099794, 0.108599]
         },
@@ -141,8 +141,8 @@
           "annee": 2023,
           "statut": "estime",
           "source": "drees_es2026_conso",
-          "reference": "Fiche 24, tableau 2 (structure des coûts du secteur public hospitalier en 2024 et évolutions 2023-2024)",
-          "date_controle": null,
+          "reference": "Fiche 24, tableau 2 (structure des coûts du secteur public hospitalier en 2024 et évolutions 2023-2024), p. 3 du PDF",
+          "date_controle": "2026-12-08",
           "methode": "Rémunérations du personnel non médical = 47,1 % des coûts (calculé : Part 2023 = part 2024 / (1 + évolution 2023-2024), puis normalisation à 100 % des huit postes du tableau.). Salaires bruts = rémunérations × (1 − part des cotisations patronales, supposée égale à 29,0 %, fourchette 26,0 % à 32,0 %).",
           "fourchette": [0.320285, 0.348546]
         },
@@ -152,8 +152,8 @@
           "annee": 2023,
           "statut": "estime",
           "source": "drees_es2026_conso",
-          "reference": "Fiche 24, tableau 2 (structure des coûts du secteur public hospitalier en 2024 et évolutions 2023-2024)",
-          "date_controle": null,
+          "reference": "Fiche 24, tableau 2 (structure des coûts du secteur public hospitalier en 2024 et évolutions 2023-2024), p. 3 du PDF",
+          "date_controle": "2026-12-08",
           "methode": "Cotisations patronales = rémunérations (61,8 % des coûts) × 29,0 %. Hypothèse fondée sur les taux employeurs de la fonction publique hospitalière (CNRACL et régime général) appliqués à une masse salariale comprenant primes et praticiens contractuels ; taux non contrôlés sur leur source pendant cette session.",
           "fourchette": {"prelevements": [0.160618, 0.197684]}
         },
@@ -169,8 +169,8 @@
           "annee": 2023,
           "statut": "calcule",
           "source": "drees_es2026_conso",
-          "reference": "Fiche 24, tableau 2 (structure des coûts du secteur public hospitalier en 2024 et évolutions 2023-2024)",
-          "date_controle": "2026-12-06",
+          "reference": "Fiche 24, tableau 2 (structure des coûts du secteur public hospitalier en 2024 et évolutions 2023-2024), p. 3 du PDF",
+          "date_controle": "2026-12-08",
           "methode": "Part 2023 = part 2024 / (1 + évolution 2023-2024), puis normalisation à 100 % des huit postes du tableau. Achats de biens médicaux → achats de biens médicaux des établissements ; services de santé (sous-traitance médicale, personnels extérieurs) → autres charges externes ; énergie, chauffage, eau → énergie ; consommation de capital fixe → amortissements ; impôts nets de subventions et autres charges → autres."
         },
         {
@@ -184,8 +184,8 @@
           "annee": 2023,
           "statut": "estime",
           "source": "drees_es2026_conso",
-          "reference": "Fiche 24, tableau 2 (structure des coûts du secteur public hospitalier en 2024 et évolutions 2023-2024)",
-          "date_controle": null,
+          "reference": "Fiche 24, tableau 2 (structure des coûts du secteur public hospitalier en 2024 et évolutions 2023-2024), p. 3 du PDF",
+          "date_controle": "2026-12-08",
           "methode": "Autres achats de biens et de services = 8,4 % des coûts (calculé). Leur partage entre loyers, maintenance, services et restauration reprend, faute de source, les proportions du prototype d'origine (2 / 3 / 2,5 / 2)."
         }
       ],
@@ -204,8 +204,8 @@
           "annee": 2023,
           "statut": "calcule",
           "source": "drees_es2026_conso",
-          "reference": "Fiche 24, tableau 3 (secteur privé à but lucratif, 2023)",
-          "date_controle": "2026-12-06",
+          "reference": "Fiche 24, tableau 3 (secteur privé à but lucratif, 2023), p. 4 du PDF",
+          "date_controle": "2026-12-08",
           "methode": "Honoraires des praticiens libéraux exerçant en clinique = 6 336,7 M€ sur 26 033,3 M€ de consommation de soins du secteur privé à but lucratif (24,3 %). Ils sont répartis selon le profil des médecins spécialistes libéraux."
         },
         {
@@ -221,8 +221,8 @@
           "annee": 2023,
           "statut": "calcule",
           "source": "drees_es2025_cliniques",
-          "reference": "Fiche 24, tableau 1 (compte de résultat des cliniques privées, 2023, en % des recettes)",
-          "date_controle": "2026-12-06",
+          "reference": "Fiche 24, tableau 1 (compte de résultat des cliniques privées, 2023, en % des recettes), p. 3 du PDF",
+          "date_controle": "2026-12-08",
           "methode": "Part des rémunérations des cliniques (75,7 %) × structure de leurs emplois en % des recettes : achats consommés 19.9 ; salaires bruts 28.1 et participation 0.4 ; cotisations sociales 11, impôts et taxes 4.3 et impôts sur les bénéfices 0.9 ; dotations aux amortissements 3.9 ; charges financières 0.8 ; charges exceptionnelles 1 et résultat net 1.8.",
           "note": "Données 2023 provisoires (échantillon de 690 cliniques). Les recettes comprennent les subventions d'exploitation (4,0 % en 2023)."
         },
@@ -232,8 +232,8 @@
           "annee": 2023,
           "statut": "estime",
           "source": "drees_es2025_cliniques",
-          "reference": "Fiche 24, tableau 1 ; Ésane 2023, compte de résultat au niveau groupe, colonne 861",
-          "date_controle": null,
+          "reference": "Fiche 24, tableau 1, colonne 2023, p. 3 du PDF ; Ésane 2023, compte de résultat au niveau groupe, colonne 861",
+          "date_controle": "2026-12-08",
           "methode": "Autres achats et charges externes = 27.3 % des recettes (officiel). Part des locations et du crédit-bail reprise du groupe Ésane 861 (29,4 %)."
         },
         {
@@ -242,8 +242,8 @@
           "annee": 2023,
           "statut": "estime",
           "source": "drees_es2025_cliniques",
-          "reference": "Fiche 24, tableau 1",
-          "date_controle": null,
+          "reference": "Fiche 24, tableau 1 (compte de résultat des cliniques privées), colonne 2023, p. 3 du PDF",
+          "date_controle": "2026-12-08",
           "methode": "Reliquat non détaillé par le tableau (0,6 % des recettes) : autres charges d'exploitation et arrondis des parts publiées à une décimale. Il est montré tel quel, sans être réparti."
         }
       ],
@@ -1023,18 +1023,18 @@
       "id": "centrales",
       "libelle": "Achats de biens médicaux des établissements",
       "applique_a": ["centrales"],
-      "description": "Hypothèse bornée par des fourchettes.",
+      "description": "Structure des achats de biens médicaux des hôpitaux publics en 2023 (IGAS-IGF), bornée par des fourchettes.",
       "composantes": [
         {
-          "valeurs": {"bien_medicaments": 0.45, "bien_dm": 0.3, "bien_consommables": 0.25},
+          "valeurs": {"bien_medicaments": 0.627699, "bien_dm": 0.188015, "bien_consommables": 0.184286},
           "unite": "part",
           "annee": 2023,
           "statut": "estime",
-          "source": "prototype",
-          "reference": "",
-          "date_controle": null,
-          "methode": "Partage des achats de biens médicaux des établissements entre médicaments, dispositifs médicaux et autres consommables : hypothèse. Repères : les seuls médicaments onéreux représentent de l'ordre de 4 Md€ sur 22,8 Md€ de charges à caractère médical des hôpitaux publics en 2024 (DREES, Les établissements de santé, édition 2026, fiche 25) ; dans le secteur privé lucratif, médicaments et dispositifs médicaux facturés en sus sont du même ordre (0,8 Md€ chacun en 2023, fiche 24, tableau 3).",
-          "fourchette": {"bien_medicaments": [0.35, 0.55], "bien_dm": [0.2, 0.4], "bien_consommables": [0.15, 0.35]}
+          "source": "igas_igf_2025_hopitaux",
+          "reference": "Annexe I, tableau 9 « Détail des charges des établissements publics de santé sur la période 2019-2023 », colonne 2023, comptes 6021, 6022, 6066 et 6071, p. 121 et 122 du PDF ; partage des dispositifs médicaux : IGAS-IGF, « Revue de dépenses : les dispositifs médicaux » (mars 2024), graphique 3, p. 15 du PDF",
+          "date_controle": "2026-12-08",
+          "methode": "Partage des achats de biens médicaux des établissements selon les comptes 2023 des hôpitaux publics (M€) : médicaments = produits pharmaceutiques et produits à usage médical (6021, 9 534) et marchandises à caractère médical et pharmaceutique (6071, 61) ; dispositifs médicaux = fournitures, produits finis et petit matériel médical (6022, 4 579) hors consommables ; consommables = fournitures médicales non stockées (6066, 1 112) et, dans le compte 6022, les dispositifs non stériles à usage unique (725) et les fournitures de laboratoire et de diagnostic in vitro (980), montants 2022 de la revue de dépenses. Résultat (calculé) : médicaments 62,8 %, dispositifs médicaux 18,8 %, consommables 18,4 %. Hypothèses : la structure des hôpitaux publics vaut pour l'ensemble des établissements (les cliniques, dont les achats sont environ quatre fois moindres, achètent proportionnellement plus de dispositifs) ; le compte 6021 comprend aussi produits sanguins, solutés et gaz médicaux, et les médicaments rétrocédés aux patients ; les montants 2022 des dispositifs sont rapportés au compte 6022 de 2023.",
+          "fourchette": {"bien_medicaments": [0.55, 0.7], "bien_dm": [0.14, 0.28], "bien_consommables": [0.12, 0.25]}
         }
       ],
       "annee": 2023

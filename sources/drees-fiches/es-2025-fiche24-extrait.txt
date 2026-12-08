@@ -1,0 +1,70 @@
+===== Page 3 du PDF =====
+24       La situation économique et financière des cliniques privées à but lucratif
+
+
+
+     Tableau 1 Compte de résultat des cliniques privées depuis 2018
+
+                                                                 2018       2019      2020       2021      2022       2023
+      Recettes (en millions d’euros)                            15 093     15 264     15 918    17 689     18 692    19 632
+      Nombre de cliniques                                          984       969        944        961       965        960
+      % de cliniques répondantes                                  79,4       80,2       82,9       81,7      80,0       71,9
+      Recettes moyennes (en millions d’euros)                      15,3      15,8       16,9      18,4       19,4      20,5
+      Chiffre d’affaires (en % des recettes)                      93,3       94,1       89,8      89,7       89,0      90,5
+      Dépenses (en % des recettes)                                -97,2      -97,0     -95,9     -94,8      -95,6      -96,8
+      Achats et charges de gestion courante
+                                                                  -45,1     -45,9      -45,3     -44,9      -45,5      -47,1
+      (en % des recettes), dont :
+          achats consommés                                        -18,2      -18,4      -18,1     -18,6      -18,7     -19,9
+          autres achats et charges externes                       -26,9      -27,5     -27,2      -26,3     -26,7      -27,3
+      Frais de personnel (en % des recettes), dont :              -40,0     -39,6      -39,7     -39,4      -39,3      -39,2
+          salaires bruts                                          -28,9     -28,9      -29,0      -28,3      -28,1     -28,1
+          cotisations sociales                                     -11,1     -10,8     -10,6       -11,1     -11,1      -11,0
+      Fiscalité liée à l’exploitation (en % des recettes),
+                                                                   -4,0       -3,6       0,3       0,9        1,0       -0,2
+      dont :
+          impôts, taxes et versements assimilés                    -5,2       -4,9      -4,9       -4,6      -4,5       -4,3
+          subventions d’exploitation                                1,2        1,3       5,2        5,5       5,5        4,0
+      Excédent brut d’exploitation (en % des recettes)              4,5        5,1       5,3        6,4       5,2        3,9
+      Résultat courant de fonctionnement
+                                                                    4,5       5,0        5,2       6,3         5,1       3,9
+      (en % des recettes)
+      Autres opérations d’exploitation
+                                                                    2,1        1,9       2,5       2,4        2,7        2,5
+      (en % des recettes)
+      Dotations nettes aux amortissements
+                                                                   -3,9       -3,9      -3,9       -3,7      -3,8       -3,9
+      (en % des recettes)
+      Résultat d’exploitation (en % des recettes), dont :           2,7       3,2        3,9        5,1        4,1       2,6
+          produits d’exploitation                                  97,4      98,0       98,1      98,2       97,9       97,5
+          charges d’exploitation                                  -94,7     -94,8      -94,2      -93,1     -93,8      -95,0
+      Résultat financier (en % des recettes), dont :                0,3       0,2        0,2        0,1       0,2        0,3
+          produits financiers                                       0,8       0,8        0,6        0,4       0,6        1,2
+          charges financières                                      -0,5       -0,6      -0,4       -0,3      -0,4       -0,8
+      Résultat exceptionnel (en % des recettes), dont :            -0,2       -0,4       -0,1       0,0       0,2        0,3
+          produits exceptionnels                                    1,8        1,2       1,3        1,4        1,5       1,3
+          charges exceptionnelles                                  -2,0       -1,6       -1,4      -1,4       -1,4       -1,0
+      Participation des salariés (en % des recettes)               -0,3       -0,4      -0,4       -0,6      -0,4       -0,4
+      Impôts sur les bénéfices (en % des recettes)                 -0,6       -1,0       -1,1      -1,2       -1,1      -0,9
+      Résultat net (en % des recettes)                              1,9        1,6       2,6        3,4       3,0        1,8
+
+     Note > Données provisoires pour 2023. Les données de 2018 à 2023 peuvent être révisées lors des prochaines
+     éditions du fait de la réception de données complémentaires.
+     Les dividendes versés aux actionnaires ne figurent pas dans ce tableau. Leur montant est très mal renseigné dans
+     les liasses fiscales (moins de 6 % de remplissage depuis 2014).
+     Le nombre de cliniques correspond au nombre d’entreprises distinctes (les Siren du Système d’identification au
+     répertoire des entreprises), pour les établissements dans la catégorie juridique « privé à but non lucratif » de la SAE,
+     et quel que soit le code d’activité principale d’exercice (APE) de l’unité légale. La proportion de répondants
+     correspond au ratio du nombre de cliniques de la SAE ayant déposé leurs comptes auprès des greffes des tribunaux
+     de commerce, dont le code APE prend la valeur 8610Z « activités hospitalières » (selon la nomenclature NAF,
+     2e révision), et du nombre de cliniques précédemment décrit. À titre d’illustration, 87 % des liasses fiscales
+     des cliniques du champ SAE (sans restriction sur le code APE) sont disponibles auprès des greffes pour la période
+     2012-2023. Voir encadré Sources et méthodes pour plus de précisions.
+     Champ > Cliniques privées de France (incluant Saint-Martin et Saint-Barthélemy), présentes dans la SAE.
+     Sources > Greffes des tribunaux de commerce, SAE, traitements DREES.
+
+
+
+
+     3                           Les établissements de santé en 2023 > Édition 2025 > DREES
+

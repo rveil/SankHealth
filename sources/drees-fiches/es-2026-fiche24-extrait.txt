@@ -1,0 +1,139 @@
+===== Page 3 du PDF =====
+24       La part des établissements de santé dans la consommation de soins
+
+
+
+     Tableau 1 Consommation de soins hospitaliers par secteur en valeur,
+     volume et prix depuis 2014
+
+                                          2014     2015    2016    2017    2018    2019    2020    2021     2022    2023          2024
+     Secteur public
+                                          65,5     66,6    68,0    69,3    70,0    71,6    76,9    81,7     85,7     91,1         93,7
+     (en milliards d'euros)
+     Évolution (en %)                        2,4    1,7     2,1     1,9     1,0     2,2     7,5     6,1      4,9      6,3          2,9
+
+     Volume (en %)                           2,0    2,1     1,9     0,5     0,5     0,0     -7,7    2,7      -1,2     1,6          2,1
+
+     Prix (en %)                             0,5   -0,4     0,2     1,4     0,5     2,2    16,4     3,3      6,3      4,6          0,8
+     Part de la consommation de soins
+                                          34,9     34,9    34,9    35,0    34,9    34,9    36,8    36,3     36,6     37,1         36,8
+     dans la CSBM (en %)
+     Part de la consommation de soins
+     dans la consommation finale             4,3    4,3     4,3     4,3     4,3     4,3     4,7     4,7      4,6      4,6          4,6
+     effective des ménages (en %)
+     Secteur privé à but lucratif
+                                          19,2     19,7    20,2    20,5    20,9    21,2    21,9    24,1     24,8    26,0          27,1
+     (en milliards d'euros)
+     Évolution (en %)                        1,3    2,2     2,9     1,3     2,0     1,5     3,2    10,0      2,9      5,2          4,1
+
+     Volume (en %)                           1,5    3,5     4,4     2,9     3,2     0,8    -2,7     9,4      2,4      3,8          3,2
+
+     Prix (en %)                          -0,2      -1,2    -1,4    -1,6    -1,2    0,7     6,0     0,5      0,5      1,3          0,9
+     Part de la consommation de soins
+                                          10,2     10,3    10,4    10,3    10,4    10,3    10,5    10,7     10,6     10,6         10,6
+     dans la CSBM (en %)
+     Part de la consommation de soins
+     dans la consommation finale             1,3    1,3     1,3     1,3     1,3     1,3     1,4     1,4      1,3      1,3          1,3
+     effective des ménages (en %)
+     CSBM : consommation de soins et de biens médicaux.
+     Note > Le secteur public est défini par le mode de financement et regroupe les établissements publics et la majorité
+     des établissements privés à but non lucratif. Le secteur privé à but lucratif regroupe les établissements privés à but
+     lucratif et le reste des établissements privés à but non lucratif.
+     Champ > France (non compris Saint-Martin et Saint-Barthélemy), y compris le SSA. Les dépenses de soins de longue
+     durée ne sont pas incluses.
+     Source > Drees, comptes de la santé.
+
+
+
+     Tableau 2 Évolution des soins hospitaliers publics par poste de dépense depuis 2022
+                                                                                                                                   En %
+                                                                   2022             2023             2024           Part en 2024
+     Rémunérations du personnel médical                             6,4              5,5              3,0               14,7
+     Rémunérations du personnel non médical                         5,0              4,6              3,7               47,5
+     Services de santé                                             11,6             16,9              3,0                   2,9
+     Achats de biens médicaux                                       0,0              5,7              7,2               13,1
+     Énergie, chauffage, eau                                       13,2             77,3            -29,0                   1,7
+     Autres achats de biens et de services                          4,4              6,0             -0,6                   8,1
+     Consommation de capital fixe                                   6,8              2,9             -1,5                   5,4
+     Impôts nets de subventions et autres charges                   6,0              4,7              8,0                   6,6
+     Secteur public                                                 4,9              6,3              2,9             100,0
+     Note > Le secteur public est défini par le mode de financement et regroupe les établissements publics et la majorité
+     des établissements privés à but non lucratif. Les services de santé comptablisent des dépenses de sous-traitance
+     à caractère médical, de services extérieurs (personnels médicaux et paramédicaux), de médecins consultants
+     exceptionnels et de transports d’usagers.
+     Champ > France (non compris Saint-Martin et Saint-Barthélemy), y compris le SSA. Les dépenses de soins de longue
+     durée ne sont pas incluses.
+     Source > Drees, comptes de la santé.
+
+
+
+
+     4                         Les établissements de santé en 2024 > Édition 2026 > Drees
+===== Page 4 du PDF =====
+                                  La part des établissements de santé dans la consommation de soins                          24
+
+
+
+médical, dont la part dans les coûts de produc-               Les honoraires des praticiens libéraux sont
+tion est plus limitée (15 %), ralentissent égale-             dynamiques mais ralentissent (+4,5 %, après
+ment (+3,0 % en 2024, après +5,5 % en 2023 et                 +7,5 % en 2023). C’est aussi le cas des rémuné-
++6,4 % en 2022).                                              rations des cliniques privées, qui augmentent
+                                                              de 3,9 %, après 4,4 % en 2023. Cette hausse
+Les rémunérations des cliniques privées et                    provient d’abord de l’activité de MCO (+3,2 %)
+les honoraires de leurs praticiens libéraux,                  et du rebond des forfaits (+16,4 %, après -17,6 %
+tous deux dynamiques, ralentissent
+                                                              en 2023) 4. L’HAD est très dynamique (+11,2 %),
+Dans le secteur privé à but lucratif, les rémuné-             mais son poids reste limité (1,8 % de la rémuné-
+rations des cliniques privées (recettes générées              ration des cliniques privées). Les dépenses de
+par leurs activités de soins, hors honoraires)                psychiatrie décélèrent légèrement par rapport
+atteignent 20,5 milliards d’euros en 2024,                    à 2023, mais sont aussi dynamiques (+3,7 %,
+soit 75,6 % du total (tableau 3). Le reste de la              après +4,1 % en 2023). L’activité de SMR et les
+consommation des soins en cliniques privées                   dialyses progressent légèrement (autour de +1 %
+correspond aux honoraires des praticiens libé-                ­chacune). Les dépenses de médicaments en sus
+raux y exerçant, évalués à 6,6 milliards d’euros.              ou en accès dérogatoire augmentent de 13,6 %,
+
+
+
+Tableau 3 Décomposition de la consommation de soins hospitaliers dans le secteur
+privé à but lucratif depuis 2021
+
+                                                             Niveaux                       Structure      Évolutions
+                                                       (en millions d’euros)                 (en %)         (en %)
+                                             2021        2022        2023        2024         2024      2023     2024
+ Honoraires des praticiens                  5 701,5     5 892,1     6 336,7      6 621,6      24,4        7,5     4,5
+ Rémunérations des cliniques               18 357,2    18 861,8    19 696,5    20 474,4       75,6        4,4     3,9
+ MCO                                        9 328,1      9 427,8    10 528,1    10 864,6      40,1       11,7     3,2
+ SMR                                        2 804,3      2 715,4    2 800,8      2 828,9      10,4        3,1      1,0
+ PSY                                          906,4       994,3      1 034,6     1 073,3       4,0        4,1     3,7
+ Médicaments en sus1                          646,8       719,2        781,1       887,1       3,3        8,6    13,6
+ Dispositifs médicaux en sus1                 784,0       819,4       834,3       809,7        3,0        1,8     -2,9
+ Forfaits et assimilés2                      1 612,9     1 783,2     1 469,9     1 710,2       6,3       -17,6   16,4
+ Dialyse                                     1 271,8     1 302,9     1 369,3     1 384,9       5,1        5,1      1,1
+ HAD                                          282,1       314,9       339,4        377,3        1,4       7,8     11,2
+ Cures thermales                              218,7       299,7       346,0       372,4         1,4      15,5      7,6
+ Compensation de la perte d'activité3         502,0       485,0        193,0       166,0       0,6      -60,2    -14,0
+ Secteur privé                             24 058,7    24 753,9    26 033,3    27 096,0      100,0        5,2     4,1
+MCO : médecine, chirurgie, obstétrique et odontologie ; SMR : soins médicaux et de réadaptation ; PSY : psychiatrie ;
+HAD : hospitalisation à domicile.
+1. Y compris remises.
+2. Forfait activités isolées, forfait annuel prélèvements d’organes, forfait urgences, forfait journalier, forfait
+complémentaire santé solidaire (C2S), forfait IVG et forfait établissements situés à l’étranger.
+3. Garantie de financement (GF), sécurisation modulée à l’activité (SMA).
+Note > Le secteur public est défini par le mode de financement et regroupe les établissements publics et la majorité
+des établissements privés à but non lucratif. Le secteur privé à but lucratif regroupe les établissements privés à but
+lucratif et le reste des établissements privés à but non lucratif.
+Champ > France (non compris Saint-Martin et Saint-Barthélemy), y compris le SSA. Les dépenses de soins de longue
+durée ne sont pas incluses.
+Source > Drees, comptes de la santé.
+
+
+
+4. Les reversements au titre du coefficient prudentiel (-45 % en 2023 parmi les forfaits) et des missions d’intérêt
+général (Mig) et missions d’intérêt général et d’aide à la contractualisation (Migac) [-29 % en 2023 parmi les forfaits]
+ont le plus contribué à la baisse des forfaits et assimilés en 2023.
+
+
+
+
+                          Les établissements de santé en 2024 > Édition 2026 > Drees                                     5
+

@@ -1,0 +1,68 @@
+===== Page 15 du PDF =====
+                                                      Rapport
+
+
+Les dispositifs médicaux qui ne sont pas inscrits sur la liste en sus sont considérés comme
+intégrés aux tarifs « intra-GHS ». Il n’existe pas de suivi des dépenses de dispositifs médicaux
+en-dehors de la liste en sus, en dépit de l’existence de listes de suivi à caractère déclaratif 6, que
+les établissements ne renseignent pas de manière exhaustive.
+Le montant des dépenses de dispositifs médicaux intra-GHS peut être approché par les
+comptes d’achats des seuls hôpitaux publics et représente 3,5 Md€ en 2022. Ils
+augmentent de 3,5 % par an, recouvrant des rythmes d’évolution distincts :
+         les dispositifs médicaux stériles représentent 1,3 Md€ et ont une évolution annuelle de
+          3,2 %, proche de celle de la liste en sus ;
+         les dispositifs médicaux non stériles à usage unique, massivement utilisés dans les
+          services des soins, conservent des prix peu élevés avec moins de 1 % de hausse par an ;
+         les dispositifs médicaux de diagnostic in vitro, utilisés dans le cadre des analyses de
+          biologie et d’anatomopathologie, augmentent brutalement en 2020 avec la crise
+          sanitaire, sans baisse significative sur 2021 ou 2022 engendrant une hausse de 270 M€
+          soit de + 36 % sur 2019-2022 ;
+         les autres dispositifs médicaux, recouvrant des dispositifs techniques de dialyse,
+          endoscopie ou implantables hors liste en sus, ont une évolution inférieure à 2 %.
+
+ Graphique 3 : Évolution des charges de dispositifs médicaux des hôpitaux en M€ (2016-2022)
+
+1 500                                                  1 365
+                                1 248                          +3,2%
+          1 127
+                                                       980
+1 000                                                          +6,9%         Fournitures de laboratoire - outils de DIV
+           655                  710                                          Dispositifs mé dicaux (DM) sté r iles
+                                                               +0,9%         DM non sté r iles à usage unique
+                                                       725
+    500                                                                      Autres
+                                                               +1,8%
+           383                  376                    403
+     0
+          2016    2017   2018   2019    2020   2021    2022
+
+Source : Base Diamant. Champ : Établissements publics de santé, 2016-2022.
+
+
+
+1.2. La régulation des dispositifs médicaux est rendue complexe par
+     l’hétérogénéité du champ et l’éclatement des responsabilités entre acteurs
+
+
+1.2.1. L’hétérogénéité du champ des dispositifs médicaux se reflète dans la liste des
+       produits et prestations, outil mal adapté à la maîtrise des dépenses
+
+Le périmètre des dispositifs médicaux est hétérogène et la LPP constitue à ce jour le seul
+outil permettant la connaissance directe des dépenses associées. La LPP n’est pas
+exhaustive au regard des dispositifs médicaux visés par le droit européen, notamment tous
+ceux qui ne font pas l’objet d’un remboursement individuel, et ne constitue donc pas une
+classification de référence. La mise en place de l’identification unique des dispositifs (IUD)
+prévue n’est pas encore effective et donc n’offre pas encore de définition partagée. Enfin, à
+l’échelle des dispositifs médicaux de la liste en sus, l’utilisation de la nomenclature Cladimed
+par les établissements n’est plus obligatoire depuis la fin du contrat de bon usage, et son
+développement est hétérogène selon les établissements.
+
+
+
+6 La liste positive intra-GHS, définie à l’article L. 165-11 du code de la sécurité sociale comptabilise les volumes
+consommés, des registres spécifiques pour certains types de dispositifs médicaux comme les TAVI.
+
+
+
+                                                        -7-
+

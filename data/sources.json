@@ -283,8 +283,9 @@
       "titre": "Les établissements de santé en 2024, édition 2026 — fiche 24 « La part des établissements de santé dans la consommation de soins »",
       "edition": "Édition 2026 (données 2024)",
       "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2026-05/ES2026%20-%20Fiche%2024%20-%20La%20part%20des%20%C3%A9tablissements%20de%20sant%C3%A9%20dans%20la%20consommation%20de%20soins.pdf",
-      "date_consultation": "2026-12-06",
-      "note": "Tableau 2 : structure des coûts du secteur public hospitalier des comptes de la santé ; tableau 3 : décomposition de la consommation du secteur privé à but lucratif (honoraires, rémunérations des cliniques). L'édition 2025 (fiche 22) donnait pour 2023 une part des honoraires de 32,3 % ; l'édition 2026, révisée, retient 24,3 %."
+      "date_consultation": "2026-12-08",
+      "consultations": ["2026-12-06", "2026-12-08"],
+      "note": "Tableau 2 : structure des coûts du secteur public hospitalier des comptes de la santé ; tableau 3 : décomposition de la consommation du secteur privé à but lucratif (honoraires, rémunérations des cliniques). L'édition 2025 (fiche 22) donnait pour 2023 une part des honoraires de 32,3 % ; l'édition 2026, révisée, retient 24,3 %. PDF déposé par l’auteur le 8 décembre 2026 (le site de la DREES refuse les téléchargements automatisés) ; extrait dans sources/drees-fiches/es-2026-fiche24-extrait.txt (voir LISEZMOI)."
     },
     "drees_es2026_hopitaux": {
       "libelle": "DREES — Les établissements de santé, édition 2026, fiche 25",
@@ -301,8 +302,9 @@
       "titre": "Les établissements de santé en 2023, édition 2025 — fiche 24 « La situation économique et financière des cliniques privées à but lucratif »",
       "edition": "Édition 2025 (données 2023, provisoires)",
       "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2025-05/DREES%20-%20Pano%20-%20ES%202025%20-%20Fiche%2024_La%20situation%20%C3%A9conomique%20et%20financi%C3%A8re%20des%20cliniques%20priv%C3%A9es%20%C3%A0%20but%20lucratif_embargo.pdf",
-      "date_consultation": "2026-12-06",
-      "note": "Tableau 1 (page 3) : compte de résultat des cliniques privées depuis 2018, en % des recettes. Sources : greffes des tribunaux de commerce, SAE."
+      "date_consultation": "2026-12-08",
+      "consultations": ["2026-12-06", "2026-12-08"],
+      "note": "Tableau 1 (page 3) : compte de résultat des cliniques privées depuis 2018, en % des recettes. Sources : greffes des tribunaux de commerce, SAE. PDF déposé par l’auteur le 8 décembre 2026 (le site de la DREES refuse les téléchargements automatisés) ; extrait dans sources/drees-fiches/es-2025-fiche24-extrait.txt (voir LISEZMOI)."
     },
     "insee_tes_2023": {
       "libelle": "Insee — Tableau des entrées-sorties 2023 (comptes nationaux, base 2020)",
@@ -312,6 +314,24 @@
       "url": "https://www.insee.fr/fr/statistiques/8988861",
       "date_consultation": "2026-12-08",
       "note": "Feuille « TRP » (tableau des ressources en produits), ligne CF « Industrie pharmaceutique » : production et importations, en millions d'euros. Extrait dans sources/insee/ (voir LISEZMOI). Licence Ouverte 2.0 (Etalab)."
+    },
+    "igas_igf_2025_hopitaux": {
+      "libelle": "IGAS-IGF — Situation financière des hôpitaux publics (septembre 2025)",
+      "organisme": "Inspection générale des affaires sociales (IGAS) et Inspection générale des finances (IGF)",
+      "titre": "Face à la gravité de la situation financière des hôpitaux publics, renforcer l'efficience par une intégration territoriale, rapport IGAS n° 2025-030R, IGF n° 2025-E-023-02, septembre 2025 (publié en décembre 2025)",
+      "edition": "Septembre 2025",
+      "url": "https://www.igas.gouv.fr/sites/igas/files/2025-12/Sitiuation_financi%C3%A8re_des_h%C3%B4pitaux%20publics%2C_renforcer_l%27efficience_par_une_int%C3%A9gration_territoriale_%28Igas-IGF%29.pdf",
+      "date_consultation": "2026-12-08",
+      "note": "Annexe I, tableau 9 « Détail des charges des établissements publics de santé sur la période 2019-2023 » (Diamant, cube DGFiP), p. 121 et 122 du PDF : comptes 6021, 6022, 6066 et 6071 en 2023. Extrait dans sources/igas/ (voir LISEZMOI). Licence Etalab 2.0 (pied de page du site)."
+    },
+    "igas_igf_2024_dm": {
+      "libelle": "IGAS-IGF — Revue de dépenses : les dispositifs médicaux (mars 2024)",
+      "organisme": "Inspection générale des affaires sociales (IGAS) et Inspection générale des finances (IGF)",
+      "titre": "Revue de dépenses : les dispositifs médicaux, rapport IGAS n° 2023-117R, IGF n° 2023-M-106-03, mars 2024",
+      "edition": "Mars 2024",
+      "url": "https://www.igas.gouv.fr/sites/igas/files/2024-09/Rapport%20Igas-IGF%20dispositifs%20m%C3%A9dicaux%20%28revue%20de%20d%C3%A9penses%29.pdf",
+      "date_consultation": "2026-12-08",
+      "note": "Graphique 3 « Évolution des charges de dispositifs médicaux des hôpitaux en M€ (2016-2022) », p. 15 du PDF (base Diamant, établissements publics de santé) : dispositifs stériles, non stériles à usage unique, fournitures de laboratoire et de diagnostic in vitro, autres. Lu pour le partage des achats de biens médicaux des établissements (source igas_igf_2025_hopitaux). Extrait dans sources/igas/ (voir LISEZMOI). Licence Etalab 2.0."
     },
     "igas_igf_2026_distribution": {
       "libelle": "IGAS-IGF — La chaîne de distribution pharmaceutique (janvier 2026)",
@@ -337,8 +357,9 @@
       "titre": "Les établissements de santé en 2024, édition 2026 — fiche 07 « Les évolutions des effectifs salariés du secteur hospitalier »",
       "edition": "Édition 2026 (données 2024)",
       "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2026-07/ES%202026%20-%20Fiche%2007%20-%20Les%20%C3%A9volutions%20des%20effectifs%20salari%C3%A9s%20du%20secteur%20hospitalier.pdf",
-      "date_consultation": "2026-12-06",
-      "note": "Tableau 1 : effectifs salariés au 31 décembre par profession, secteurs public et privé, 2003 à 2024 (personnes physiques)."
+      "date_consultation": "2026-12-08",
+      "consultations": ["2026-12-06", "2026-12-08"],
+      "note": "Tableau 1 : effectifs salariés au 31 décembre par profession, secteurs public et privé, 2003 à 2024 (personnes physiques). PDF déposé par l’auteur le 8 décembre 2026 (le site de la DREES refuse les téléchargements automatisés) ; extrait dans sources/drees-fiches/es-2026-fiche07-extrait.txt (voir LISEZMOI)."
     },
     "drees_es2026_salaires": {
       "libelle": "DREES — Les établissements de santé, édition 2026, fiche 08",
@@ -346,8 +367,9 @@
       "titre": "Les établissements de santé en 2024, édition 2026 — fiche 08 « Les salaires dans les établissements de santé »",
       "edition": "Édition 2026 (données 2023)",
       "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2026-07/ES%202026%20-%20Fiche%2008%20-%20Les%20salaires%20dans%20les%20%C3%A9tablissements%20de%20sant%C3%A9.pdf",
-      "date_consultation": "2026-12-06",
-      "note": "Tableau 1 : salaires mensuels nets moyens en EQTP par catégorie socioprofessionnelle et secteur (public, privé non lucratif, privé lucratif), 2023."
+      "date_consultation": "2026-12-08",
+      "consultations": ["2026-12-06", "2026-12-08"],
+      "note": "Tableau 1 : salaires mensuels nets moyens en EQTP par catégorie socioprofessionnelle et secteur (public, privé non lucratif, privé lucratif), 2023. PDF déposé par l’auteur le 8 décembre 2026 (le site de la DREES refuse les téléchargements automatisés) ; extrait dans sources/drees-fiches/es-2026-fiche08-extrait.txt (voir LISEZMOI)."
     },
     "atih_cf_2020": {
       "libelle": "ATIH — Situation financière des établissements de santé publics et privés à but non lucratif à fin 2020",
@@ -951,7 +973,8 @@
       "titre": "Les dépenses de santé en 2025 — Résultats des comptes de la santé — Édition 2026 (Panoramas de la DREES)",
       "edition": "Édition 2026, parue le 1er octobre 2026 (PDF de 265 pages, créé le 30 septembre 2026)",
       "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2026-09/Les%20d%C3%A9penses%20de%20sant%C3%A9%20en%202025_1.pdf",
-      "date_consultation": "2026-12-07",
+      "date_consultation": "2026-12-08",
+      "consultations": ["2026-12-07", "2026-12-08"],
       "note": "Décomposition de chaque offreur par mode de rémunération : fiches 9, 11 à 16 et 18 à 21 (tableaux cités par chaque valeur, numéros de page du PDF de l’ouvrage). Extrait des pages dans sources/drees-fiches/cns-2026-ouvrage-remunerations-extrait.txt (voir LISEZMOI). Licence Ouverte 2.0 (Etalab)."
     },
     "plfss_2026_annexe6": {
@@ -996,8 +1019,8 @@
       "titre": "Les dépenses de santé en 2024 — Édition 2025, fiche 10 : les soins en centre de santé",
       "edition": "Les dépenses de santé en 2024, édition 2025 (version mise en ligne en décembre 2025)",
       "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2025-12/CNS%20-%20Fiche%2010%20-%20Les%20soins%20en%20centre%20de%20sant%C3%A9.pdf",
-      "date_consultation": null,
-      "note": "Tableau 1 (soins courants en centre de santé, 2014 et 2020 à 2024) et tableau 2 (soins par praticien et lieu d’exécution en 2024), p. 1 et 2 du PDF. Relevé par l’inventaire des sources de l’exercice coordonné (7 décembre 2026) ; extrait dans sources/drees-fiches/cns-2025-fiche10-extrait.txt (voir LISEZMOI). Montants conformes à l’extrait mais non contrôlés : le PDF n’a pas pu être relu le 8 décembre 2026 (hôte de la DREES inaccessible). Le tableau 2 est en p. 3 du PDF. Fiche supprimée dans l’édition 2026."
+      "date_consultation": "2026-12-08",
+      "note": "Tableau 1 (soins courants en centre de santé, 2014 et 2020 à 2024) et tableau 2 (soins par praticien et lieu d’exécution en 2024), p. 1 et 2 du PDF. Relevé par l’inventaire des sources de l’exercice coordonné (7 décembre 2026) ; extrait dans sources/drees-fiches/cns-2025-fiche10-extrait.txt (voir LISEZMOI). PDF déposé par l’auteur le 8 décembre 2026 (le site de la DREES refuse les téléchargements automatisés) : même empreinte que le fichier relevé le 7 décembre, pages identiques à l’extrait. Le tableau 2 est en p. 3 du PDF. Fiche supprimée dans l’édition 2026."
     },
     "drees_cns_volume_prix_2026": {
       "libelle": "DREES — Comptes de la santé, édition 2026 (jeu « Partage volume/prix »)",
