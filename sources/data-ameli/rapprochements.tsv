@@ -9,21 +9,21 @@ T01_mg_forfaits	ROSP et forfait structure	2022	561.0	475.598	M€
 T01_mg_forfaits	ROSP et forfait structure	2023	584.0	495.63	M€
 T01_mg_forfaits	ROSP et forfait structure	2024	596.0	500.424	M€
 T01_mg_forfaits	ROSP et forfait structure	2025	658.0	506.182	M€
-T01_mg_forfaits	Autres forfaits (assistants, MSP-CPTS, art. 51, protocoles, SAS, autres contrats)	2021	120.0	216.056	M€
-T01_mg_forfaits	Autres forfaits (assistants, MSP-CPTS, art. 51, protocoles, SAS, autres contrats)	2022	207.0	258.452	M€
-T01_mg_forfaits	Autres forfaits (assistants, MSP-CPTS, art. 51, protocoles, SAS, autres contrats)	2023	279.0	315.908	M€
-T01_mg_forfaits	Autres forfaits (assistants, MSP-CPTS, art. 51, protocoles, SAS, autres contrats)	2024	340.0	423.304	M€
-T01_mg_forfaits	Autres forfaits (assistants, MSP-CPTS, art. 51, protocoles, SAS, autres contrats)	2025	345.0	391.45	M€
-T01_mg_forfaits	Total hors permanence des soins	2021	1540.0	1532.638	M€
-T01_mg_forfaits	Total hors permanence des soins	2022	1657.0	1583.927	M€
-T01_mg_forfaits	Total hors permanence des soins	2023	1836.0	1668.577	M€
-T01_mg_forfaits	Total hors permanence des soins	2024	1894.0	1837.466	M€
-T01_mg_forfaits	Total hors permanence des soins	2025	2017.0	1837.19	M€
-T01_mg_forfaits	Permanence des soins (modèle seul)	2021	153.0		M€
-T01_mg_forfaits	Permanence des soins (modèle seul)	2022	165.0		M€
-T01_mg_forfaits	Permanence des soins (modèle seul)	2023	175.0		M€
-T01_mg_forfaits	Permanence des soins (modèle seul)	2024	184.0		M€
-T01_mg_forfaits	Permanence des soins (modèle seul)	2025	190.0		M€
+T01_mg_forfaits	Autres forfaits, permanence des soins comprise (assistants, MSP-CPTS, art. 51, protocoles, SAS, autres contrats, permanence des soins)	2021	273.0	216.056	M€
+T01_mg_forfaits	Autres forfaits, permanence des soins comprise (assistants, MSP-CPTS, art. 51, protocoles, SAS, autres contrats, permanence des soins)	2022	372.0	258.452	M€
+T01_mg_forfaits	Autres forfaits, permanence des soins comprise (assistants, MSP-CPTS, art. 51, protocoles, SAS, autres contrats, permanence des soins)	2023	454.0	315.908	M€
+T01_mg_forfaits	Autres forfaits, permanence des soins comprise (assistants, MSP-CPTS, art. 51, protocoles, SAS, autres contrats, permanence des soins)	2024	524.0	423.304	M€
+T01_mg_forfaits	Autres forfaits, permanence des soins comprise (assistants, MSP-CPTS, art. 51, protocoles, SAS, autres contrats, permanence des soins)	2025	535.0	391.45	M€
+T01_mg_forfaits	Total, permanence des soins comprise	2021	1693.0	1532.638	M€
+T01_mg_forfaits	Total, permanence des soins comprise	2022	1822.0	1583.927	M€
+T01_mg_forfaits	Total, permanence des soins comprise	2023	2011.0	1668.577	M€
+T01_mg_forfaits	Total, permanence des soins comprise	2024	2078.0	1837.466	M€
+T01_mg_forfaits	Total, permanence des soins comprise	2025	2207.0	1837.19	M€
+T01_mg_forfaits	Dont modes du modèle sans équivalent chez les libéraux : MSP-CPTS, article 51, protocoles de coopération (modèle seul)	2021	74.0		M€
+T01_mg_forfaits	Dont modes du modèle sans équivalent chez les libéraux : MSP-CPTS, article 51, protocoles de coopération (modèle seul)	2022	130.0		M€
+T01_mg_forfaits	Dont modes du modèle sans équivalent chez les libéraux : MSP-CPTS, article 51, protocoles de coopération (modèle seul)	2023	162.0		M€
+T01_mg_forfaits	Dont modes du modèle sans équivalent chez les libéraux : MSP-CPTS, article 51, protocoles de coopération (modèle seul)	2024	194.0		M€
+T01_mg_forfaits	Dont modes du modèle sans équivalent chez les libéraux : MSP-CPTS, article 51, protocoles de coopération (modèle seul)	2025	178.0		M€
 T02_ms_forfaits	Forfait médecin traitant	2021	30.0	6.698	M€
 T02_ms_forfaits	Forfait médecin traitant	2022	30.0	7.262	M€
 T02_ms_forfaits	Forfait médecin traitant	2023	32.0	7.445	M€

@@ -124,10 +124,12 @@ table("Tableau 1 — Médecins généralistes : rémunérations forfaitaires (M�
     ("Forfait médecin traitant", mod_meur(lambda y: mode_amo("mg", "fmt", y)), en_meur(fmt)),
     ("ROSP et forfait structure", mod_meur(lambda y: mode_amo("mg", "rosp", y)),
      {y: (None if rosp[y] is None else (rosp[y] + (fs[y] or 0)) / 1e6) for y in ANNEES}),
-    ("Autres forfaits (assistants, MSP-CPTS, art. 51, protocoles, SAS, autres contrats)", mod_meur(autres_mod), en_meur(af)),
-    ("Total hors permanence des soins", mod_meur(lambda y: somme(*[mode_amo("mg", k, y) for k in ("fmt", "rosp", "assistants", "structures", "experimentations", "protocoles", "sas", "autres_contrats")])),
+    ("Autres forfaits, permanence des soins comprise (assistants, MSP-CPTS, art. 51, protocoles, SAS, autres contrats, permanence des soins)",
+     mod_meur(lambda y: somme(autres_mod(y), mode_amo("mg", "pds", y))), en_meur(af)),
+    ("Total, permanence des soins comprise", mod_meur(lambda y: somme(*[mode_amo("mg", k, y) for k in ("fmt", "rosp", "pds", "assistants", "structures", "experimentations", "protocoles", "sas", "autres_contrats")])),
      {y: (None if rf[y] is None else rf[y] / 1e6) for y in ANNEES}),
-    ("Permanence des soins (modèle seul)", mod_meur(lambda y: mode_amo("mg", "pds", y)), None),
+    ("Dont modes du modèle sans équivalent chez les libéraux : MSP-CPTS, article 51, protocoles de coopération (modèle seul)",
+     mod_meur(lambda y: somme(*[mode_amo("mg", k, y) for k in ("structures", "experimentations", "protocoles")])), None),
 ])
 
 # ===== T2 : spécialistes =====
