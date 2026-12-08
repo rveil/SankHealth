@@ -122,8 +122,8 @@ test('organismes : fiches, index, recherche, clavier, accessibilité', { skip: S
       assert.equal(await page.locator('.hf-organisme-annees tbody tr').count(), 5);
       assert.equal(await page.getByRole('button', { name: 'Voir dans le diagramme' }).count(), 0, 'pas de nœud propre à montrer');
       await page.getByRole('button', { name: /^« Sécurité sociale/ }).click();
-      await page.locator('.hf-organismes').waitFor();
-      assert.equal(parametres().get('entite'), 'amo');
+      await page.locator('#hf-fiche-titre').filter({ hasText: 'Sécurité sociale, État' }).waitFor();
+      assert.equal(parametres().get('entite'), 'secu', 'assiette « amo » : son financeur du diagramme (0.31.2)');
       await page.goBack();
       await page.locator('#hf-fiche-titre').filter({ hasText: 'Caisse nationale' }).waitFor();
       assert.equal(parametres().get('entite'), 'org.cnam');

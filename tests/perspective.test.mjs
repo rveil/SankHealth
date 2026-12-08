@@ -6,7 +6,7 @@ import { chargerTout, ANNEES } from './aides.mjs';
 import { etatParDefaut } from '../src/etat.js';
 import { evolution, rang, parFinanceur, financementAgregat, ratios, montantEntite, contexte, effectif } from '../src/perspective.js';
 import { indexDesEntites, rechercher, normaliser, entreeDe, TYPES } from '../src/index-entites.js';
-import { grapheDeLaVue } from '../src/vue.js';
+import { grapheDeLaVue, noeudsDeLEntite } from '../src/vue.js';
 
 const { donnees, modele } = await chargerTout();
 const E = etatParDefaut(modele);
@@ -85,8 +85,11 @@ test('index : toutes les catégories, montants et parts cohérents, état menant
     const cible = e.etat.selection || e.etat.entite;
     if (e.parent) assert.ok(e.etat.isoler && e.etat.detailler && e.etat.entite === e.parent && e.etat.selection === e.id, `${e.id} : zoom décomposé de l’offreur`);
     if (e.offreur) assert.ok(e.etat.isoler && e.etat.modes && e.etat.entite === e.offreur && e.etat.selection === e.id, `${e.id} : zoom de l’offreur par mode`);
-    assert.ok(v.base.nodes[cible], `${e.id} : présent dans la vue ${e.etat.perimetre}`);
-    assert.ok(Math.abs(v.base.nodes[cible].value - e.montant) < 1e-6 * Math.max(1, e.montant) || e.type === 'professions', `${e.id} : montant`);
+    // présent, ou représenté par ses catégories (transports en vue détaillée, 0.31.2)
+    const ns = noeudsDeLEntite(modele, v.base, cible).map(x => v.base.nodes[x]);
+    assert.ok(ns.length && ns.every(Boolean), `${e.id} : présent dans la vue ${e.etat.perimetre}`);
+    const valeur = ns.reduce((s, n) => s + n.value, 0);
+    assert.ok(Math.abs(valeur - e.montant) < 1e-6 * Math.max(1, e.montant) || e.type === 'professions', `${e.id} : montant`);
   }
 });
 

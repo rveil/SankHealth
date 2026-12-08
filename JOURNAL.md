@@ -2,6 +2,33 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.31.3 — 8 décembre 2026
+
+Arbitrages de l'auteur sur les points « à valider » de la 0.31.0, structures d'exercice coordonné (détail : `docs/arbitrages.md`). Données inchangées.
+
+- **Validés** : emplois des centres et des structures ; libellés des cinq membres ; « Médecins libéraux » et professions libérales du filtre.
+- **Changements de texte** : fiches de la famille et des membres validées (fiche des maisons de santé précisée, définition des centres médicaux corrigée) ; libellé court « Centres médicaux et polyv. ».
+- **Décidés, à mettre en œuvre** : forfaits, contrats et cotisations des centres retirés de leur mode de rémunération chez l'offreur d'origine ; partage entre maisons de santé et CPTS année par année ; part de l'État (0,9 % publiée pour l'ensemble des centres) appliquée aux trois types de centres ; « autres actes » des centres retirés des laboratoires plutôt que des généralistes.
+
+## 0.31.2 — 8 décembre 2026
+
+Réglage « Affichage > Détails » de la vue d'ensemble, à la demande de l'auteur : il montre les mêmes niveaux que les zooms. Totaux inchangés.
+
+- **Détail des financeurs** : régime général et assurés rattachés, régimes agricoles (MSA), régimes spéciaux, État et collectivités, et organismes complémentaires par famille (mutuelles, institutions de prévoyance, entreprises d'assurance), au lieu de « Sécurité sociale (assurance maladie) », « État et collectivités » et « Organismes complémentaires » ; ménages inchangés. Le niveau « Sécurité sociale (assurance maladie) » n'est plus affiché nulle part : ses anciens liens, et le lien de rattachement des fiches des régimes et des caisses, ouvrent « Sécurité sociale, État et collectivités ». Le zoom sur l'un de ces blocs montre son niveau suivant (branches du régime général, exploitants et salariés agricoles, régimes spéciaux, État en AME et autres, principaux organismes de chaque famille).
+- **Détail des offreurs** : une famille d'un seul type détaillé en catégories montre ces catégories : ESPIC hors CLCC et CLCC, ambulances et VSL et taxis conventionnés. Les types détaillés en organismes restent un bloc (cliniques privées, CHU et CHR, centres hospitaliers). La règle tient à une donnée, « nature » (« categories » ou « organismes ») de chaque groupe de niveau 2 de `data/consommation.json`, reprise par `outils/importer-organismes.mjs`, et non à une liste écrite dans le code.
+- **Sélection, adresse, filtres** : un bloc de la vue détaillée se sélectionne sans zoom (adresse sans « isoler ») et détaille d'office sa colonne ; le filtre « Transporteurs sanitaires » garde ambulances et taxis ; tableau des flux, export CSV, légende (une nuance par bloc) et fiches suivent la vue.
+- **CHU et CHR** : libellé inchangé ; la fiche du type précise que presque tous les CHR sont des CHU (« 31 des 32 CHR sont des CHU », DREES, Les établissements de santé, édition 2026, annexe 2). Phrase lue dans un champ « composition » de l'organisme « Autres CHU et CHR » (`data/organismes.json`), contrôlé contre l'extrait conservé de l'annexe, sans chiffre écrit à la main dans la fiche.
+- **Captures** : `docs/captures/vue-detaillee/` (`node outils/captures-vue-detaillee.mjs`), à 1440, 1280 et 1024 px et au téléphone.
+- **Tests** : `tests/vue-detaillee.test.mjs` (blocs des deux colonnes chaque année, « nature » portée par les données, conservation des montants par financeur et par offreur, filtres, adresse, zoom et Échap, export CSV, légende, fiche « CHU et CHR ») ; suites adaptées (anciens liens de « amo » et des CLCC).
+- **À valider par l'auteur** : la fiche d'un régime cite encore, dans sa méthode, « Sécurité sociale (assurance maladie) » comme assiette de la part (exact, ce niveau restant celui du calcul) ; les médecins généralistes et spécialistes, les autres auxiliaires médicaux, détaillés en catégories mais dans une famille de plusieurs types, restent au niveau du type dans la vue détaillée ; les petits blocs (État et collectivités, taxis conventionnés) n'ont pas toujours la place de leur libellé, comme les autres petits blocs.
+## 0.31.1 — 8 décembre 2026
+
+Contrôle des chiffres, septième et huitième lots, et décision de l'auteur sur les consommables (détail : `docs/controles/2026-12-08.md`).
+
+- **Part importée des dispositifs médicaux** sourcée par l'avis du CESE de 2015 (d'après l'étude PIPAME de 2011), déposé par l'auteur : valeur inchangée, statut estimé, contrôlée.
+- **Consommables médicaux** : la même part importée leur est appliquée, faute de source propre (décision de l'auteur), au lieu de l'hypothèse du prototype. Effet : importations estimées 2023 de 24,9 à 25,5 Md€ (2021 : 23,6 Md€ ; 2025 : 27,0 Md€), fourchettes ajustées ; aucun flux ni total du diagramme ne change.
+- **Restant non contrôlé** : un seul chiffre, l'archive des poids du prototype. Les nouveaux chiffres de la 0.31.0 (structures d'exercice coordonné) sont en cours de contrôle.
+
 ## 0.31.0 — 8 décembre 2026
 
 Structures d’exercice coordonné, selon l’arbitrage de l’auteur (`docs/arbitrages.md`, point 5 de la liste « À faire » ; note de recherche `docs/recherche/exercice-coordonne.md`, § 8.3, 8.5, 9.4 et 10). CSBM, totaux par financeur et ONDAM inchangés.

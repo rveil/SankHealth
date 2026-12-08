@@ -232,7 +232,10 @@ test('adresse : identifiants connus, zoom implicite, hors CSBM, anciens liens', 
   // anciens liens : encore valides ; « amc » et « amo » se décomposent désormais au zoom
   assert.equal(rt('entite=amc&isoler=1'), 'entite=amc&isoler=1&detailler=1');
   assert.equal(rt('entite=secu&isoler=1&detailler=1&selection=amo'), 'entite=secu&isoler=1&detailler=1', 'sélection d’un niveau retiré ignorée');
-  assert.equal(rt('entite=amo'), 'entite=amo');
+  assert.equal(rt('entite=amo'), 'entite=secu', 'niveau retiré de toutes les vues (0.31.2)');
+  // régime, famille de complémentaires : blocs de la vue détaillée (0.31.2), sans zoom
+  assert.equal(rt('entite=amo_rg'), 'entite=amo_rg');
+  assert.equal(rt('entite=amc_ip&detail=fin'), 'detail=fin&entite=amc_ip');
   assert.equal(detaillable(modele, 'amc', 'dcsi'), false);
   // une composante sans montant cette année (Sénat, sans charges de droit commun) : son parent la représente
   const v = grapheDeLaVue(modele, lireEtat('entite=amo_rs_senat&isoler=1', modele));

@@ -222,13 +222,18 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       await page.goForward();
       await page.waitForFunction(() => !location.search.includes('isoler'));
       // ancien lien d'un membre : zoom sur ses flux ; Échap remonte à son offreur décomposé
-      await page.goto(env.adresse + '?entite=clcc');
-      await page.waitForSelector('[data-noeud="clcc"]');
+      await page.goto(env.adresse + '?entite=chu_hcl');
+      await page.waitForSelector('[data-noeud="chu_hcl"]');
       assert.equal(parametres().get('isoler'), '1', 'un membre n’existe que dans un zoom');
       await page.keyboard.press('Escape');
-      await page.waitForSelector('[data-noeud="espic_hors_clcc"]');
-      assert.equal(parametres().get('entite'), 'espic');
-      assert.equal(parametres().get('selection'), 'clcc');
+      await page.waitForSelector('[data-noeud="chu_aphp"]');
+      assert.equal(parametres().get('entite'), 'chu_chr');
+      assert.equal(parametres().get('selection'), 'chu_hcl');
+      // catégorie de la vue détaillée (CLCC, version 0.31.2) : sélectionnée sans zoom
+      await page.goto(env.adresse + '?entite=clcc');
+      await page.waitForSelector('[data-noeud="clcc"]');
+      assert.equal(parametres().get('isoler'), null);
+      await page.waitForSelector('[data-noeud="taxis"]');
       // anciens liens (version 0.8.0) : la composante qui reprend l'AP-HP (depuis la version 0.10.0), l'offreur qui absorbe les autres établissements publics
       await page.goto(env.adresse + '?entite=aphp&isoler=1');
       await page.waitForSelector('[data-noeud="chu_aphp"]');
