@@ -41,3 +41,12 @@ Pages 10, 11 et 138 du même PDF (copie de vie-publique.fr, téléchargée de no
 - p. 138 (fiche 21, tableau 1) : mêmes montants.
 
 Usage : CSBM et DCSi 2023 du prototype d'origine, retrouvées dans cette édition (page « Écarts et incohérences », `data/ecarts.json`).
+
+## `cns-2025-panorama-csbm-dcsi-extrait.txt` (contrôle du 8 décembre 2026)
+
+DREES, « Les dépenses de santé en 2024 — Résultats des comptes de la santé — Édition 2025 », copie de vie-publique.fr (https://www.vie-publique.fr/files/rapport/pdf/300515.pdf), téléchargée le 8 décembre 2026, empreinte du PDF `701205022646e98ac4f2cc69f6ea515d2bd41b46f811c47ec896d6c9e7a6d3df` (la même que celle de l'extrait `sources/drees-methodo/cns-2025-panorama-extraits.txt`). Pages 9 et 10 du PDF ; texte `pdftotext -layout`, sans modification. Extrait : SHA-256 `5dd94c4b758f688aecd4a270204dfeeea93d161b119f0f8fb909ab37efeb2584`.
+
+- p. 9 (vue d'ensemble) : la DCSi « s'élève à 332,6 milliards d'euros » en 2024 ; la CSBM « s'élève à 254,8 milliards d'euros » ;
+- p. 10 (vue d'ensemble, tableau 1, en millions d'euros) : CSBM 2024 254 796 ; DCSi 2024 332 640. La couche texte coupe ces nombres sur deux lignes (« 254 » puis « 796 », « 332 » puis « 640 ») ; les valeurs retenues sont celles qui s'affichent dans le PDF.
+
+Usage : CSBM et DCSi 2024 de l'édition 2025, comparées à celles de l'édition 2026 (page « Écarts et incohérences », point « Révisions des comptes de la santé d'une édition à l'autre », `data/ecarts.json`).

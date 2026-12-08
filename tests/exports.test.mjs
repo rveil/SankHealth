@@ -67,7 +67,9 @@ test('légende : reflète la vue affichée', () => {
   assert.ok(detaillee.sections[1].elements.some(e => e.libelle === 'Optique médicale'));
   const ondam = legendeDeLaVue(modele.buildGraph(2023, { perimetre: 'ondam' }), modele, 'ondam');
   assert.deepEqual(ondam.sections.map(s => s.titre), ['Financeurs', 'Postes de dépenses']);
-  assert.ok(!ondam.ecart, 'pas d’écart de répartition en vue ONDAM');
+  // depuis la version 0.36.0, la vue ONDAM affiche l'écart entre un sous-objectif et ses postes
+  assert.equal(ondam.ecart, Object.values(modele.buildGraph(2023, { perimetre: 'ondam' }).nodes).some(n => n.kind === 'ecart'), 'écart non réparti en vue ONDAM, s’il est présent');
+  assert.ok(ondam.ecart, 'écart non rapproché affiché en 2023');
   assert.ok(ondam.sections[1].elements.some(e => e.libelle === 'FIR'));
   assert.ok(ondam.sections[0].elements.some(e => e.libelle === modele.ONDAM_FINANCEUR.court), 'financeur de la vue ONDAM');
   const dcsi = legendeDeLaVue(modele.buildGraph(2023, { perimetre: 'dcsi' }), modele, 'dcsi');

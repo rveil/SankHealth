@@ -309,7 +309,7 @@
       "rubrique": "a_verifier",
       "titre": "Révisions des comptes de la santé d’une édition à l’autre",
       "date": "2026-12-08",
-      "constat": "Toutes les années du site viennent de l’édition 2026 des comptes de la santé. La CSBM 2023 y est de {csbm_2026}, contre {csbm_prototype} dans l’édition 2024, que reprenait le prototype d’origine ; la DCSi 2023, de {dcsi_2026} contre {dcsi_prototype}. Les montants par offreur sont aussi révisés : soins des généralistes 2024, {mg_2025} dans l’édition 2025 et {mg_2026} dans l’édition 2026.",
+      "constat": "Toutes les années du site viennent de l’édition 2026 des comptes de la santé. La CSBM 2023 y est de {csbm_2026}, contre {csbm_prototype} dans l’édition 2024, que reprenait le prototype d’origine ; la DCSi 2023, de {dcsi_2026} contre {dcsi_prototype}. Les montants par offreur sont aussi révisés : soins des généralistes 2024, {mg_2025} dans l’édition 2025 et {mg_2026} dans l’édition 2026. Pour 2024, l’édition 2025 publiait une CSBM de {csbm_2024_ed2025} et une DCSi de {dcsi_2024_ed2025} ; l’édition 2026 donne {csbm_2024_ed2026} et {dcsi_2024_ed2026} : la CSBM est révisée en baisse et la DCSi en hausse.",
       "montants": {
         "csbm_2026": {
           "libelle": "CSBM 2023, édition 2026",
@@ -376,6 +376,48 @@
           "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p21110_p21411.",
           "date_controle": "2026-12-06",
           "reprend": "organismes.ensembles[id=medecins_generalistes].ecart_champ.0.valeurs.montant_noeud"
+        },
+        "csbm_2024_ed2025": {
+          "libelle": "CSBM 2024, édition 2025",
+          "valeur": 254.796,
+          "unite": "Md€",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "drees_cns2025_panorama",
+          "reference": "Vue d’ensemble, tableau 1, p. 10 du PDF (en millions d’euros : 254 796) ; texte de la p. 9 : « 254,8 milliards d’euros ». Extrait : sources/drees-etat/cns-2025-panorama-csbm-dcsi-extrait.txt.",
+          "date_controle": "2026-12-08"
+        },
+        "dcsi_2024_ed2025": {
+          "libelle": "DCSi 2024, édition 2025",
+          "valeur": 332.64,
+          "unite": "Md€",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "drees_cns2025_panorama",
+          "reference": "Vue d’ensemble, tableau 1, p. 10 du PDF (en millions d’euros : 332 640) ; texte de la p. 9 : « 332,6 milliards d’euros ». Extrait : sources/drees-etat/cns-2025-panorama-csbm-dcsi-extrait.txt.",
+          "date_controle": "2026-12-08"
+        },
+        "csbm_2024_ed2026": {
+          "libelle": "CSBM 2024, édition 2026",
+          "valeur": 249.697989,
+          "unite": "Md€",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "drees_cns",
+          "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p00000.",
+          "date_controle": "2026-12-06",
+          "reprend": "agregats.annees.2024.csbm.valeur"
+        },
+        "dcsi_2024_ed2026": {
+          "libelle": "DCSi 2024, édition 2026",
+          "valeur": 342.042471,
+          "unite": "Md€",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "drees_cns",
+          "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), agrégat DCSi.",
+          "date_controle": "2026-12-06",
+          "reprend": "agregats.annees.2024.dcsi.valeur"
         }
       },
       "hypotheses": [
@@ -386,7 +428,7 @@
         "texte": "Retrouver la CSBM et la DCSi 2023 publiées par les éditions 2024 (panorama dont une copie est au registre) et 2025, puis décomposer la révision par poste à l’aide de l’annexe sur les révisions de l’édition 2026.",
         "aupres_de": "Publications de la DREES (panoramas 2024 à 2026) ; DREES (bureau des comptes de la santé) si l’annexe ne suffit pas"
       },
-      "sources": ["drees_cns", "drees_cns2025_f04", "drees_cns2024_panorama", "prototype"],
+      "sources": ["drees_cns", "drees_cns2025_f04", "drees_cns2024_panorama", "drees_cns2025_panorama", "prototype"],
       "blocs": ["perimetre.csbm", "perimetre.dcsi", "mg"]
     },
     {
@@ -489,7 +531,8 @@
         "Dans la CSBM, les soins hospitaliers publics sont valorisés au coût de production, déficit compris, alors que l’ONDAM retrace les versements de l’Assurance maladie (voir l’écart des hôpitaux publics ci-dessus) : ce poste joue en sens inverse du reste.",
         "L’ONDAM « établissements de santé » comprend les unités de soins de longue durée, comptées hors CSBM (soins de longue durée de la DCSi).",
         "Des dépenses de l’ONDAM relèvent de la prévention ou de la gouvernance dans les comptes de la santé ; à l’inverse, la complémentaire santé solidaire, financée hors ONDAM, est comptée par la DREES dans la part de la Sécurité sociale.",
-        "Les remises des laboratoires et les dépenses de crise sont traitées différemment dans les deux agrégats."
+        "Les remises des laboratoires et les dépenses de crise sont traitées différemment dans les deux agrégats.",
+        "Les honoraires des praticiens libéraux exerçant en clinique sont comptés dans la CSBM avec les cliniques (soins hospitaliers privés) ; dans l’ONDAM, ils relèvent vraisemblablement du sous-objectif « soins de ville » : le tableau de détail des dépenses des établissements de santé de la Commission des comptes (rapport de mai 2026, tableau 4, p. 85 du PDF) ne comporte pas d’honoraires (activité ex-OQN : part tarifs, liste en sus, SMR), et les honoraires des spécialistes de son tableau des soins de ville (tableau 3, p. 83 du PDF) ne se rapprochent de la CSBM qu’en les comptant. Aucun texte consulté ne l’énonce : la vue ONDAM les laisse dans l’assiette des établissements privés, et l’écart reste affiché."
       ],
       "verification": {
         "texte": "Établir un tableau de passage poste par poste entre l’ONDAM réalisé et la part de la Sécurité sociale dans la CSBM (et la DCSi), pour une année au moins.",
@@ -631,6 +674,93 @@
       },
       "sources": ["ccomptes_neb_2025_sante", "drees_cns"],
       "blocs": ["etat", "etat_ame"]
+    },
+    {
+      "id": "complementaires-familles-2024",
+      "rubrique": "a_verifier",
+      "titre": "Organismes complémentaires : saut des entreprises d’assurance en 2024",
+      "date": "2026-12-08",
+      "constat": "Le financement de la CSBM par les entreprises d’assurance passe de {ea_2023} en 2023 à {ea_2024} en 2024, quand celui des mutuelles passe de {mut_2023} à {mut_2024} et celui des institutions de prévoyance de {ip_2023} à {ip_2024}. Le site reprend la série de la DREES telle quelle : la part des mutuelles dans le financement des complémentaires recule d’autant, et celle des principaux organismes des entreprises d’assurance, estimée au prorata, progresse.",
+      "montants": {
+        "mut_2023": {
+          "libelle": "Financement de la CSBM par les mutuelles, 2023",
+          "valeur": 13.783535,
+          "unite": "Md€",
+          "annee": 2023,
+          "statut": "officiel",
+          "source": "drees_cns",
+          "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p00000, financeur f210.",
+          "date_controle": "2026-12-08"
+        },
+        "mut_2024": {
+          "libelle": "Financement de la CSBM par les mutuelles, 2024",
+          "valeur": 13.766764,
+          "unite": "Md€",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "drees_cns",
+          "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p00000, financeur f210.",
+          "date_controle": "2026-12-08"
+        },
+        "ip_2023": {
+          "libelle": "Financement de la CSBM par les institutions de prévoyance, 2023",
+          "valeur": 6.005931,
+          "unite": "Md€",
+          "annee": 2023,
+          "statut": "officiel",
+          "source": "drees_cns",
+          "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p00000, financeur f220.",
+          "date_controle": "2026-12-08"
+        },
+        "ip_2024": {
+          "libelle": "Financement de la CSBM par les institutions de prévoyance, 2024",
+          "valeur": 6.1481,
+          "unite": "Md€",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "drees_cns",
+          "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p00000, financeur f220.",
+          "date_controle": "2026-12-08"
+        },
+        "ea_2023": {
+          "libelle": "Financement de la CSBM par les entreprises d’assurance, 2023",
+          "valeur": 10.63541,
+          "unite": "Md€",
+          "annee": 2023,
+          "statut": "officiel",
+          "source": "drees_cns",
+          "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p00000, financeur f230.",
+          "date_controle": "2026-12-08"
+        },
+        "ea_2024": {
+          "libelle": "Financement de la CSBM par les entreprises d’assurance, 2024",
+          "valeur": 12.383303,
+          "unite": "Md€",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "drees_cns",
+          "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p00000, financeur f230.",
+          "date_controle": "2026-12-08"
+        }
+      },
+      "hypotheses": [
+        "Changement de champ entre familles : transfert de portefeuilles de contrats, changement de statut ou de rattachement d’un organisme, comptes de 2024 encore provisoires dans l’édition 2026.",
+        "Évolution réelle du marché : contrats collectifs, notamment la protection sociale complémentaire des agents publics, attribués à des entreprises d’assurance."
+      ],
+      "verification": {
+        "texte": "Rapprocher la série par famille des comptes détaillés des organismes complémentaires (prestations par type d’organisme) et demander la cause de la rupture.",
+        "aupres_de": "DREES (bureau des comptes de la santé ; rapport sur la situation financière des organismes complémentaires)"
+      },
+      "sources": [
+        "drees_cns",
+        "drees_oc_comptes"
+      ],
+      "blocs": [
+        "amc",
+        "amc_mutuelles",
+        "amc_ip",
+        "amc_ea"
+      ]
     },
     {
       "id": "etablissements-categories",

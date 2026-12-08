@@ -75,6 +75,14 @@ export function montantEntite(modele, e, id, annee) {
   return n ? { valeur: n.value, prov: n.prov } : null;
 }
 
+// Évolution montrée dans la fiche d'un nœud : pas pour l'aval (destinations,
+// intermédiaires), dont les profils d'emploi d'une seule année sont appliqués à
+// toutes les années : sa variation ne refléterait que celle des recettes des
+// offreurs en amont (version 0.36.0). La comparaison d'années, qui le dit dans
+// sa bannière, garde ses écarts. Pas non plus pour un nœud d'écart, qui n'est
+// pas une dépense.
+export const evolutionMontree = n => !!n && n.kind !== 'dest' && n.kind !== 'interm' && n.kind !== 'ecart';
+
 // Série des montants sur toutes les années, et variation de la première à la
 // dernière année disponible (euros courants).
 export function evolution(modele, e, id) {

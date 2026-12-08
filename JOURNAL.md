@@ -2,6 +2,23 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.36.0 — 8 décembre 2026
+
+Revue de cohérence d’ensemble (`docs/controles/2026-12-08-revue-coherence.md`) et ses suites (arbitrages de l’auteur du 8 décembre 2026). CSBM et totaux par financeur inchangés.
+
+- **Vue ONDAM, écart affiché et non absorbé** : les indemnités journalières prennent leur montant publié par la Commission des comptes de la sécurité sociale (elles étaient gonflées par la répartition au prorata : 18,5 Md€ affichés en 2024 pour 17,1 publiés). Les postes mesurés par la CSBM prennent leur assiette ; le reste du sous-objectif n’est plus réparti : « Soins de ville non rapprochés » (de 7,8 à 15,6 Md€ selon l’année) et « Écart des établissements » (dépassement du sous-objectif par la CSBM, de 0,9 à 6,8 Md€), affichés à part.
+- **Démo** (étape 6) et question « Indemnités journalières » d’Explorer : montant publié.
+- **Écarts et incohérences** : CSBM et DCSi 2024 des éditions 2025 et 2026 des comptes de la santé ; nouveau point sur le saut des entreprises d’assurance dans le financement de la CSBM en 2024 ; hypothèse sur le classement des honoraires des praticiens en clinique dans l’ONDAM (non confirmée par les rapports de la CCSS de mai et d’octobre 2026 : rien n’est basculé).
+- **Registre** : ouvrage 2025 des comptes de la santé (copie de vie-publique.fr) ; jeu `cns_financement` retéléchargé le 8 décembre (identique).
+- **Fiches de l’aval** (destinations, intermédiaires) et des nœuds d’écart : plus de ligne « Évolution », qui ne reflétait que les recettes des offreurs (profils d’emploi 2023).
+- **Textes** : ce que « contrôlé » veut dire pour une estimation (Lisez-moi, Sources et méthodes) ; fiches des indemnités journalières (maternité hors ONDAM, 2021 au régime général seul), des pharmacies (rétrocession, achats directs), des familles « Prélèvements obligatoires » et « Amortissements, résultat » (impôts des hôpitaux) ; Limites et bandeau de la vue ONDAM.
+- **Tests** : indemnités journalières égales au montant publié ; reste ou dépassement égal au sous-objectif moins les assiettes ; colonne des postes égale à l’ONDAM. La non-régression « avec écarts » ne porte plus que sur la CSBM ; la variante sans écarts reste identique à l’original.
+- **À valider par l’auteur** :
+  - libellés des nœuds d’écart : « Soins de ville non rapprochés », « Écart des établissements » (court, pour tenir à 768 px de large) ;
+  - statut « calculé » des nœuds d’écart ONDAM (différence de montants publiés) et statut « estimé » des postes mesurés par la CSBM ;
+  - honoraires des praticiens libéraux en clinique laissés dans l’assiette des établissements privés de la vue ONDAM, faute de texte de la CCSS ; à basculer en soins de ville si une source le confirme ;
+  - rédaction des hypothèses du point sur les entreprises d’assurance (rupture de champ ou évolution du marché).
+
 ## 0.35.1 — 8 décembre 2026
 
 Structures d’exercice coordonné : arbitrages de l’auteur sur la 0.35.0 (`docs/arbitrages.md`, points 22 à 24). CSBM et totaux par financeur inchangés.

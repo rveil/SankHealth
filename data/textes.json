@@ -23,7 +23,7 @@
         "sources": ["drees_cns", "cnam"]
       },
       "medicament": {
-        "texte": "Pharmacies d'officine : distribution du médicament et des produits de santé en ville. La part qui rémunère réellement le réseau officinal (marge + honoraires de dispensation) ne représente qu'une fraction du flux ; l'essentiel correspond au coût des médicaments, reversé aux laboratoires via les grossistes-répartiteurs. Enjeu de souveraineté (principes actifs souvent importés) et de lutte contre les pénuries.",
+        "texte": "Pharmacies d'officine : distribution du médicament et des produits de santé en ville. Le poste des comptes de la santé comprend aussi les médicaments rétrocédés par les pharmacies hospitalières aux patients non hospitalisés ; l'emploi de ces recettes suit pourtant le compte des officines. La part qui rémunère réellement le réseau officinal (marge + honoraires de dispensation) ne représente qu'une fraction du flux ; l'essentiel correspond au coût des médicaments, reversé aux laboratoires par les grossistes-répartiteurs ou en direct, sans distinction possible faute de clé publique. Enjeu de souveraineté (principes actifs souvent importés) et de lutte contre les pénuries.",
         "sources": ["drees_cns", "leem"]
       },
       "optique": {
@@ -43,7 +43,7 @@
         "sources": ["leem", "snitem"]
       },
       "ij": {
-        "texte": "Indemnités journalières versées par l'Assurance maladie pour compenser la perte de revenu lors des arrêts (maladie, maternité/paternité, accidents du travail et maladies professionnelles). Pur revenu de remplacement, sans production de soin : compté dans le sous-objectif « soins de ville » de l'ONDAM, mais hors CSBM et hors DCSi, qui exclut les revenus de remplacement. Dans la vue ONDAM, son montant (Commission des comptes de la sécurité sociale) sert d'assiette pour répartir le sous-objectif « soins de ville » entre ses postes. Poste très dynamique, suivi de près dans les débats sur la maîtrise des dépenses.",
+        "texte": "Indemnités journalières versées par l'Assurance maladie pour compenser la perte de revenu lors des arrêts de travail pour maladie, accident du travail ou maladie professionnelle ; celles de maternité et de paternité relèvent du risque maternité, hors ONDAM. Pur revenu de remplacement, sans production de soin : compté dans le sous-objectif « soins de ville » de l'ONDAM, mais hors CSBM et hors DCSi, qui exclut les revenus de remplacement. Dans la vue ONDAM, le poste prend le montant publié par la Commission des comptes de la sécurité sociale (hors dépenses de crise, tous régimes). Pour 2021, seul le montant du régime général est publié : c'est une borne basse, et l'évolution depuis 2021 est donc surestimée. Poste très dynamique, suivi de près dans les débats sur la maîtrise des dépenses.",
         "sources": ["ccss_2026_05", "drees_cns"]
       },
       "esms": {
@@ -71,6 +71,22 @@
       "ecart_arrondi_ondam": {
         "texte": "Écart entre l'ONDAM réalisé publié et la somme de ses sous-objectifs, publiés arrondis à 0,1 Md€. Il est affiché tel quel, sans être réparti entre les sous-objectifs.",
         "sources": ["ccss_2025_10"]
+      },
+      "ecart_ondam_so_ville_reste": {
+        "texte": "Part du sous-objectif « soins de ville » de l’ONDAM réalisé qui n’est rapprochée d’aucun poste : le sous-objectif publié par la Commission des comptes de la sécurité sociale, moins les indemnités journalières publiées et le financement par la Sécurité sociale des offreurs de ville dans les comptes de la santé (CSBM). Elle est affichée telle quelle, sans être répartie entre les postes. Elle tient aux différences de champ et de méthode entre les deux agrégats : dépenses de l’ONDAM que les comptes de la santé rangent ailleurs (prévention, dont les dépenses de crise sanitaire de 2021 et 2022), dates et modes de comptabilisation, et, vraisemblablement, les honoraires des praticiens libéraux exerçant en clinique, comptés dans la CSBM avec les cliniques (hypothèse à vérifier : page « Écarts et incohérences »).",
+        "sources": ["ccss_2025_10", "drees_cns"]
+      },
+      "ecart_ondam_so_etab_reste": {
+        "texte": "Part du sous-objectif « établissements de santé » de l’ONDAM réalisé qui n’est rapprochée d’aucun poste : le sous-objectif publié, moins le financement par la Sécurité sociale des établissements dans les comptes de la santé (CSBM). Elle est affichée telle quelle, sans être répartie entre les postes.",
+        "sources": ["ccss_2025_10", "drees_cns"]
+      },
+      "ecart_ondam_so_ville_depasse": {
+        "texte": "Écart, et non financeur : montant dont le financement par la Sécurité sociale des offreurs de ville et les indemnités journalières dépassent le sous-objectif « soins de ville » de l’ONDAM réalisé. Les postes reçoivent le sous-objectif au prorata de leur assiette ; le dépassement est dessiné à part, en flux d’écart, sans être retranché ni réparti.",
+        "sources": ["ccss_2025_10", "drees_cns"]
+      },
+      "ecart_ondam_so_etab_depasse": {
+        "texte": "Écart, et non financeur : montant dont le financement par la Sécurité sociale des établissements de santé dans les comptes de la santé (CSBM) dépasse le sous-objectif « établissements de santé » de l’ONDAM réalisé. Les postes reçoivent le sous-objectif au prorata de leur assiette ; le dépassement est dessiné à part, en flux d’écart, sans être retranché ni réparti. Les comptes de la santé valorisent les hôpitaux publics à leur coût de production, déficit compris, quand l’ONDAM retrace les versements de l’Assurance maladie ; les honoraires des praticiens libéraux exerçant en clinique, comptés dans la CSBM avec les cliniques, relèvent vraisemblablement des soins de ville dans l’ONDAM (hypothèse à vérifier : page « Écarts et incohérences »).",
+        "sources": ["ccss_2025_10", "drees_cns"]
       },
       "grossistes": {
         "texte": "Grossistes-répartiteurs : approvisionnent les officines en médicaments (obligations de service public). Reçoivent ici l'ensemble des achats de marchandises des officines, y compris ceux réalisés en direct auprès des laboratoires, faute de clé publique de partage. Reversent l'essentiel du flux aux laboratoires ; leur marge brute (6,5 % du chiffre d'affaires, d'après le barème réglementé de 6,93 % du prix fabricant, supposé appliqué à toutes les ventes) est répartie selon la structure Ésane du commerce de gros.",
@@ -161,11 +177,11 @@
         "sources": ["douanes", "leem", "snitem"]
       },
       "prelevements": {
-        "texte": "Cotisations sociales patronales, cotisations personnelles des libéraux, impôts et taxes nets de subventions, impôts sur les bénéfices. Flux qui retourne en partie au financement du système.",
+        "texte": "Cotisations sociales patronales, cotisations personnelles des libéraux, impôts et taxes nets de subventions, impôts sur les bénéfices. Pour les hôpitaux publics et les ESPIC, les impôts et taxes (taxe sur les salaires comprise) ne sont publiés qu'avec les autres charges : ils sont comptés dans « Amortissements, résultat », et seules les cotisations patronales figurent ici. Flux qui retourne en partie au financement du système.",
         "sources": ["insee_esane_2023", "drees_es2025_cliniques", "drees_es2026_conso"]
       },
       "autres": {
-        "texte": "Amortissements et provisions (consommation de capital fixe pour le secteur public), frais financiers des libéraux, résultat des cliniques et des grossistes, autres charges et reliquats non détaillés par les sources.",
+        "texte": "Amortissements et provisions (consommation de capital fixe pour le secteur public), frais financiers des libéraux, résultat des cliniques et des grossistes, autres charges et reliquats non détaillés par les sources, dont les impôts et taxes des hôpitaux publics et des ESPIC, publiés avec leurs autres charges.",
         "sources": ["drees_es2026_conso", "drees_es2025_cliniques", "insee_esane_2023"]
       }
     },
@@ -225,7 +241,7 @@
       },
       {
         "titre": "ONDAM et DCSi",
-        "texte": "L'ONDAM affiché est le réalisé, non l'objectif voté ; 2021 et 2022 comprennent les dépenses liées à la crise sanitaire. Pour 2021 à 2023, le montant retenu est le constat publié à l'automne de l'année suivante, seul disponible par sous-objectif ; la série révisée ultérieurement par la Commission des comptes donne 239,8, 246,9 et 248,4 Md€, contre 240,1, 247,1 et 247,9 Md€ affichés. À l'intérieur d'un sous-objectif, la répartition entre postes est déduite du financement de la CSBM par la Sécurité sociale, et non des données de l'assurance maladie ; les indemnités journalières 2021 sont estimées sur le seul régime général. En 2024, les sous-objectifs publiés totalisent 0,1 Md€ de moins que l'ONDAM : l'écart d'arrondi est affiché. La DCSi comprend la CSBM, les soins de longue durée, la prévention et la gouvernance, mais pas les indemnités journalières."
+        "texte": "L'ONDAM affiché est le réalisé, non l'objectif voté ; 2021 et 2022 comprennent les dépenses liées à la crise sanitaire. Pour 2021 à 2023, le montant retenu est le constat publié à l'automne de l'année suivante, seul disponible par sous-objectif ; la série révisée ultérieurement par la Commission des comptes donne 239,8, 246,9 et 248,4 Md€, contre 240,1, 247,1 et 247,9 Md€ affichés. À l'intérieur d'un sous-objectif, les postes sont mesurés par le financement de la CSBM par la Sécurité sociale, et non par les données de l'assurance maladie (estimation) ; les indemnités journalières prennent leur montant publié (pour 2021, celui du seul régime général, borne basse). Ce qui reste du sous-objectif n'est pas réparti : il est affiché à part (« Soins de ville non rapprochés »). Quand les montants de la CSBM dépassent le sous-objectif (établissements de santé), les postes en reçoivent leur part au prorata et le dépassement est dessiné comme un écart venu de la colonne des financeurs. Ces écarts tiennent aux différences de champ et de méthode entre l'ONDAM et la CSBM : dépenses de crise sanitaire de 2021 et 2022 comptées en prévention par la DREES, hôpitaux publics valorisés à leur coût de production dans la CSBM, honoraires des praticiens libéraux en clinique comptés avec les cliniques dans la CSBM et, vraisemblablement, en soins de ville dans l'ONDAM. En 2024, les sous-objectifs publiés totalisent 0,1 Md€ de moins que l'ONDAM : l'écart d'arrondi est affiché. La DCSi comprend la CSBM, les soins de longue durée, la prévention et la gouvernance, mais pas les indemnités journalières."
       },
       {
         "titre": "Sources",

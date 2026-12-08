@@ -12,6 +12,13 @@
 // la DCSi publiée sur les données servies. Les vues CSBM et ONDAM, dont la
 // logique est inchangée, restent comparées.
 //
+// Version 0.36.0 : la vue ONDAM n'absorbe plus l'écart entre un sous-objectif et
+// ses postes (indemnités journalières à leur montant publié, reste affiché à
+// part). Sans les écarts (ecarts: false), elle reste identique à l'original ;
+// avec les écarts, les montants des postes changent volontairement : la seconde
+// comparaison ne porte plus que sur la CSBM (les tests de totaux vérifient la
+// vue ONDAM sur les données servies).
+//
 // Deux comparaisons :
 //   1. modèle sans les écarts de répartition (ecarts: false) = original ;
 //   2. modèle complet, une fois retirés les nœuds et liens d'écart = original
@@ -100,8 +107,8 @@ test('graphe sans écarts identique à l\'original (48 combinaisons)', () => {
   assert.equal(n, 48);
 });
 
-test('graphe avec écarts identique à l\'original, nœuds et liens d\'écart retirés (48 combinaisons)', () => {
-  for (const c of combinaisons(ANNEES, PERIMETRES_COMPARES)) comparer(HF_DATA.buildGraph(c.annee, c.opts), sansEcarts(modele.buildGraph(c.annee, c.opts)), decrire(c));
+test('graphe avec écarts identique à l\'original, nœuds et liens d\'écart retirés (CSBM, 24 combinaisons)', () => {
+  for (const c of combinaisons(ANNEES, ['csbm'])) comparer(HF_DATA.buildGraph(c.annee, c.opts), sansEcarts(modele.buildGraph(c.annee, c.opts)), decrire(c));
 });
 
 test('graphe détaillé de la CSBM (bandeau des importations) identique à l\'original', () => {

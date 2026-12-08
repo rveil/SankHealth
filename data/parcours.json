@@ -156,7 +156,7 @@
         {
           "titre": "Les médicaments en ville",
           "etat": {"entite": "agg_pharma"},
-          "texte": "Les pharmacies d’officine et les médicaments représentent {pharma}, soit {pharma_part} de la CSBM. Leurs flux sortants distinguent l’achat des médicaments, par l’intermédiaire des grossistes-répartiteurs, de la rémunération de l’officine (salaires, revenus des pharmaciens titulaires, charges)."
+          "texte": "Les pharmacies d’officine et les médicaments représentent {pharma}, soit {pharma_part} de la CSBM. Leurs flux sortants distinguent l’achat des médicaments, aux grossistes-répartiteurs ou en direct aux laboratoires (non distingués), de la rémunération de l’officine (salaires, revenus des pharmaciens titulaires, charges)."
         }
       ]
     },

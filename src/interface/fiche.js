@@ -12,7 +12,7 @@
 
 import { html } from './html.js';
 import { fmt, fmtPrecis, fmtFourchette, pct, pctFourchette, fmtEuros, fmtEcart, pctEcart } from '../format.js';
-import { estPerimetre, PREFIXE_PERIMETRE, evolution, rang, parFinanceur, financementAgregat, ratios, montantEntite } from '../perspective.js';
+import { estPerimetre, PREFIXE_PERIMETRE, evolution, evolutionMontree, rang, parFinanceur, financementAgregat, ratios, montantEntite } from '../perspective.js';
 import { LIBELLES_STATUT } from '../statut.js';
 import { texteDuNoeud } from '../fiches.js';
 import { Panneau } from './panneau.js';
@@ -48,7 +48,7 @@ export function contenuFiche(app, id) {
   let nature;
   if (n.kind === 'financeur') nature = 'Financeur';
   else if (n.kind === 'dest') nature = 'Destination · ' + modele.GROUPS[n.group].label;
-  else if (n.kind === 'ecart') nature = n.id === modele.ID_ECART_ONDAM ? 'Écart d’arrondi de publication' : 'Écart de répartition';
+  else if (n.kind === 'ecart') nature = n.id === modele.ID_ECART_ONDAM ? 'Écart d’arrondi de publication' : (modele.estEcartOndam(n.id) ? 'Écart non rapproché · ONDAM et comptes de la santé' : 'Écart de répartition');
   else nature = (n.kind === 'interm' ? 'Intermédiaire · ' : 'Poste · ') + (modele.CATS[n.cat] || {}).label;
   let role = texte.texte;
   if (n.kind === 'dest' && n.importPart) {
@@ -205,10 +205,11 @@ function modesDeLOffreur(app, id) {
 function perspectiveDuNoeud(app, id, base) {
   const { modele, donnees } = app.props, S = app.state;
   const nb = base && base.nodes[id];
-  if (!nb) return null;
+  // nœud d'écart : ni rang, ni évolution, ni ratio (ce n'est pas une dépense)
+  if (!nb || nb.kind === 'ecart') return null;
   const r = rang(base, id);
   const fin = parFinanceur(modele, base, id);
-  const ev = evolution(modele, S, id);
+  const ev = evolutionMontree(nb) ? evolution(modele, S, id) : null;
   const montant = { valeur: nb.value, prov: nb.prov };
   const ra = ratios(donnees, id, montant, S.year);
   return mettreEnForme(app, { idEntite: id, rang: r, financeurs: fin, evolution: ev, ratios: ra, sourcesContexte: sourcesContexte(donnees, ra) });
@@ -315,6 +316,7 @@ function ecartsDuNoeud(app, n) {
   const { modele } = app.props;
   const liste = modele.ecartsProfils(app.state.year);
   let concernes;
+  if (n.kind === 'ecart' && n.id !== modele.ID_NON_REPARTI && n.id !== modele.ID_EXCEDENT) return null;
   if (n.kind === 'ecart') concernes = liste.filter(e => (n.id === modele.ID_NON_REPARTI ? e.ecart > 0 : e.ecart < 0));
   else concernes = liste.filter(e => e.id === n.id || e.regroupement === n.id);
   if (!concernes.length) return null;

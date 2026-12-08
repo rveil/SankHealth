@@ -71,6 +71,8 @@ test('les montants cités sont ceux des données', () => {
   const Y = modele.YEARS[y];
   assert.equal(v.csbm, fmt(Y.csbm));
   assert.equal(v.ondam, fmt(Y.ondam));
+  // indemnités journalières : montant publié, et non valeur recalculée (0.36.0)
+  for (const a of Object.keys(modele.YEARS)) assert.equal(variablesParcours(modele, donnees, +a).ij, fmt(modele.YEARS[a].enr.ij.valeur), `${a} : indemnités journalières`);
   assert.match(v.menages_part, /^\d+,\d\s%$/);
 });
 
