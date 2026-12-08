@@ -2,6 +2,13 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.38.1 — 8 décembre 2026
+
+Feuille de route des fonctionnalités (documentation seulement ; site inchangé).
+
+- **Lots de travail** décidés avec l’auteur, briefs dans `docs/lots/` : exports (Excel multi-onglets, JSON complet, impression, mode intégrable), évolution des montants (sparklines, taux de croissance annuel moyen, différentiel, prix et volume), Explorer (filtre par montant, questions selon le nœud), montants par spécialité et dépenses par pathologie (notes de faisabilité d’abord), prise en main et usages.
+- **Propositions écartées ou reportées**, avec leur raison : `docs/arbitrages.md`, « Points reportés ».
+
 ## 0.38.0 — 8 décembre 2026
 
 Vue ONDAM : honoraires en clinique et écarts nommés d’après leur contenu ; transfert de portefeuille des complémentaires (suites de la revue de cohérence, arbitrages de l’auteur du 8 décembre 2026). CSBM et totaux par financeur inchangés.

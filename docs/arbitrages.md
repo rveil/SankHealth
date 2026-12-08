@@ -60,6 +60,7 @@ Inventaire : 16 points en quatre séries (données et méthodes ; sources et lib
 | 8 déc. 2026 | Version prudente : textes des fiches de la famille, des maisons de santé et des CPTS | 0.35.0 | Validés, sous réserve de l'adaptation de la phrase sur l'écart (« Autres contrats » retirée) | À faire : adapter la phrase de la fiche de la famille (et toute autre mention de « Autres contrats » comme source du complément), puis retirer les trois `a_valider`. |
 | 8 déc. 2026 | Statut du total de la famille | 0.33.0 à 0.35.0 | « Calculé » (p21400 et ligne « Structures territoriales » publiés, plus un écart calculé) ; les cinq membres restent « estimés » | À faire : statut du total de la famille passé à « calculé » dans les données. |
 | 8 déc. 2026 | Flux d'emploi de moins de 1 M€ tracés s'ils portent au moins 5 % de leur nœud (motif : CPTS de 2021) | 0.35.1 | Validé | Rien. |
+| 8 déc. 2026 | Feuille de route des fonctionnalités (propositions de l'auteur) | 0.38.0 | Cinq lots retenus : exports, évolution, Explorer, montants par spécialité, dépenses par pathologie ; plus la note de prise en main et d'usages | `docs/lots/`. Lots 1 à 3 enchaînés ; notes des lots 4 et 5 et lot D en parallèle, à partir du 11 décembre 2026 (alerte de quota). |
 
 ## À faire (session principale)
 
@@ -96,3 +97,15 @@ Suivi : points 1 à 4, 6, 7, 9 et 10 faits en 0.30.0 ; point 8 en 0.29.3 et 0.29
 - Montants non contrôlés de la 0.28.0 : trois sources ajoutées pour les écarts (fiche 10 des comptes de la santé, édition 2025 ; jeu « Partage volume/prix », édition 2026 ; Cour des comptes, premier recours, 2024), dont les extraits sont restés dans la branche de recherche sur l'exercice coordonné, et montant facturé de l'AME 2023 cité sans extrait. Question laissée sans réponse par l'auteur : à reposer (proposition : rapatrier les extraits et ajouter les tests de transcription).
 
 Restent par ailleurs ouverts par décision, en attente d'une source ou d'une recherche : marge des grossistes-répartiteurs (fiche gardée à valider), implémentation des structures d'exercice coordonné (recherche en cours), avis du juriste sur les clauses de reproduction (ATIH, CHU, SFCR, Malakoff Humanis).
+
+Propositions de fonctionnalités du 8 décembre 2026 écartées ou reportées (instruction de la session principale, périmètre validé par l'auteur) :
+
+- Historique et favoris stockés dans le navigateur : contraires à la règle « rien n'est stocké » ; l'adresse « Partager » sert de favori.
+- Recherche en langage naturel par un modèle : site statique, sans serveur ni clé ; remplacée par un catalogue de questions enrichi (lot 3).
+- Revenu net estimé des professionnels : charges et cotisations sans source homogène, sujet sensible.
+- Dimension territoriale (carte, comparateur de territoires) : changement d'échelle du modèle (Open DAMIR limité à 13 zones, cartographie limitée à l'Assurance Maladie) ; relève d'un autre outil.
+- Projection démographique des dépenses : risque d'être cité comme une prévision ; à reconsidérer après la diffusion interne.
+- Comparaison internationale : autre concept (DCS au sens du SHA), faible apport pour un usage interne.
+- Scénarios « et si » (complémentaires, ONDAM) : simples règles de trois, risque de fausse précision.
+- Fil d'actualité et alertes : impossibles sur un site statique ; une page « calendrier des sources » et une veille outillée suffisent.
+- Image de partage dynamique : impossible sur GitHub Pages (images pré-générées possibles) ; livre imprimable de 20 à 30 pages et lecture audio : coût élevé pour un usage marginal.
