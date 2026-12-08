@@ -54,3 +54,34 @@ export function segments(s) {
 export function typographier(s) {
   return String(s).replace(/'/g, '’').replace(/« /g, '«\u00a0').replace(/ »/g, '\u00a0»').replace(/ ([:;?!])/g, '\u00a0$1');
 }
+
+// HTML statique de la page « Versions » (outils/generer-versions.mjs) :
+// { sommaire, sections }, chaînes échappées. La version en ligne est signalée.
+const echapper = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const enLigneHtml = s => segments(s).map(x => (x.type === 'gras' ? `<strong>${echapper(typographier(x.texte))}</strong>`
+  : x.type === 'code' ? `<code>${echapper(x.texte)}</code>` : echapper(typographier(x.texte)))).join('');
+export function journalEnHtml(versions, enLigne) {
+  const sommaire = '<ul>' + versions.map(v => `<li><a href="#${v.id}">${echapper(v.version)}</a></li>`).join('') + '</ul>';
+  const sections = versions.map(v => [
+    `<section class="version" id="${v.id}" aria-labelledby="${v.id}-titre">`,
+    `  <h2 id="${v.id}-titre">${echapper(v.version)} — ${echapper(typographier(v.date))}${v.version === enLigne ? ' <span class="statut officiel">version en ligne</span>' : ''}</h2>`,
+    ...v.blocs.map(b => (b.type === 'liste'
+      ? '  <ul>\n' + b.items.map(i => `    <li>${enLigneHtml(i)}</li>`).join('\n') + '\n  </ul>'
+      : `  <p>${enLigneHtml(b.texte)}</p>`)),
+    '</section>',
+  ].join('\n')).join('\n');
+  return { sommaire, sections };
+}
+
+// Page « Versions » régénérée : contenu entre les marqueurs remplacé.
+export const MARQUEURS = { sommaire: ['<!-- debut-sommaire -->', '<!-- fin-sommaire -->'], journal: ['<!-- debut-journal -->', '<!-- fin-journal -->'] };
+export function pageVersions(page, journal, enLigne) {
+  const { sommaire, sections } = journalEnHtml(analyserJournal(journal), enLigne);
+  let r = page;
+  for (const [cle, contenu] of [['sommaire', sommaire], ['journal', sections]]) {
+    const [a, b] = MARQUEURS[cle], i = r.indexOf(a), j = r.indexOf(b);
+    if (i < 0 || j < i) throw new Error(`versions.html : marqueurs ${cle} absents`);
+    r = r.slice(0, i + a.length) + '\n' + contenu + '\n' + r.slice(j);
+  }
+  return r;
+}

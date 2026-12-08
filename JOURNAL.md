@@ -2,6 +2,12 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.26.1 — 8 décembre 2026
+
+Correction de la page « Versions », signalée par l'auteur (constat : chargement lent, la page attendait toutes les données du site avant d'afficher le journal). Données inchangées.
+
+- **Page « Versions » en HTML statique** : régénérée à partir de `JOURNAL.md` à chaque version par `outils/generer-versions.mjs` ; elle s'affiche sans attendre les données ni JavaScript. Un test refuse une page qui ne correspond pas au journal ; la procédure de publication (`docs/mise-a-jour.md`) inclut l'étape.
+
 ## 0.26.0 — 8 décembre 2026
 
 Niveaux de la colonne des financeurs, à la demande de l'auteur (constat : la colonne s'arrête à « Sécurité sociale » et « État et collectivités », sans les régimes, l'AME ni les types de complémentaires). À CSBM constante : chaque niveau répartit son parent offreur par offreur ; totaux par offreur et par financeur inchangés.
