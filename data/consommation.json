@@ -311,7 +311,7 @@
           "court": "Mutuelles",
           "organisme": "mutuelles",
           "drees": {"financeur": "f210"},
-          "description": "Mutuelles régies par le code de la mutualité (financeur f210 des comptes de la santé) : prestations versées au titre de la CSBM. Harmonie Mutuelle forme un bloc ; la MGEN et AÉSIO mutuelle, deuxième et troisième en 2024, n’ont été lues que pour cette année-là et restent dans « Autres mutuelles ». Le classement des mutuelles n’est pas publié : au-delà d’Harmonie Mutuelle, les rangs 2 à 5 ne sont pas vérifiés.",
+          "description": "Mutuelles régies par le code de la mutualité (financeur f210 des comptes de la santé) : prestations versées au titre de la CSBM. Harmonie Mutuelle forme un bloc ; la MGEN et AÉSIO mutuelle, deuxième et troisième en 2024, n’ont été lues que pour cette année-là et restent dans « Autres mutuelles ». Le classement des mutuelles n’est pas publié : au-delà d’Harmonie Mutuelle, les rangs 2 à 5 ne sont pas vérifiés. En 2024, le portefeuille santé de La Mutuelle Générale passe à l’entreprise d’assurance LMG Assurances : le financement des mutuelles en recule d’autant (voir la famille des entreprises d’assurance).",
           "financement": {
             "par_annee": {
               "2021": {
@@ -589,7 +589,7 @@
           "court": "Assurances",
           "organisme": "entreprises_assurance",
           "drees": {"financeur": "f230"},
-          "description": "Sociétés d’assurance régies par le code des assurances (financeur f230 des comptes de la santé). AXA France Vie est la première entreprise d’assurance parmi les rapports lus ; le classement n’étant pas publié, les rangs 2 à 5 ne sont pas vérifiés.",
+          "description": "Sociétés d’assurance régies par le code des assurances (financeur f230 des comptes de la santé). AXA France Vie est la première entreprise d’assurance parmi les rapports lus ; le classement n’étant pas publié, les rangs 2 à 5 ne sont pas vérifiés. En 2024, la famille reçoit le portefeuille santé de La Mutuelle Générale, transféré à l’entreprise d’assurance LMG Assurances : une part de la hausse de son financement cette année-là, et du recul de celui des mutuelles, tient à ce changement de famille, et non à l’activité (DREES, rapport 2025 sur la situation financière des organismes complémentaires, fiche 2.1 ; page « Écarts et incohérences »).",
           "financement": {
             "par_annee": {
               "2021": {
@@ -2519,7 +2519,7 @@
         "categorie": "hop_priv",
         "assiette": "regroupement"
       },
-      {"id": "agg_med", "libelle": "Médecins libéraux", "categorie": "ville", "assiette": "regroupement"},
+      {"id": "agg_med", "libelle": "Médecins libéraux", "categorie": "ville", "assiette": "regroupement", "transferts": [{"de": "agg_es_priv", "offreur": "cliniques", "mode": "honoraires", "methode": "Dans la vue ONDAM, le poste comprend aussi les honoraires des praticiens libéraux exerçant en clinique (part de la Sécurité sociale du mode « Honoraires des praticiens » des cliniques), que les comptes de la santé rangent dans les soins hospitaliers privés : l’ONDAM les compte vraisemblablement en soins de ville. Deux indices concordent, sans texte qui le dise : le tableau de détail des dépenses des établissements de santé de la Commission des comptes ne comporte aucune ligne d’honoraires (rapport de mai 2026, tableau 4, p. 85 du PDF), et ses honoraires de spécialistes en ville (tableau 3, p. 83) ne se rapprochent de la CSBM qu’en les comptant ; un indicateur du rapport d’évaluation des politiques de sécurité sociale « Maladie » les retire des soins de ville pour les affecter aux dépenses hospitalières (PLACSS 2025, annexe 1, p. 63 du PDF). Estimation.", "methode_origine": "Dans la vue ONDAM, le poste ne comprend pas les honoraires des praticiens libéraux exerçant en clinique, comptés avec les médecins libéraux (sous-objectif « soins de ville ») : voir la fiche de ce poste. Estimation."}]},
       {"id": "agg_paramed", "libelle": "Autres PS libéraux", "categorie": "ville", "assiette": "regroupement"},
       {
         "id": "agg_exercice_coordonne",
@@ -2551,7 +2551,7 @@
             "methode": "Somme des paiements rattachés à l’exercice (année de soins) et traités de 2021 à 2025 ; dernier exercice : montant traité dans l’année, multiplié par le rapport observé, pour l’exercice précédent, entre le montant connu après un an et le montant traité dans l’année (estimation).",
             "date_controle": "2026-12-08"
           },
-          "methode": "Dans la vue ONDAM, l’assiette du poste prend, pour les maisons de santé et les CPTS, les montants dus par l’Assurance Maladie au titre de l’exercice de leurs accords (181 M€ et 182,4 M€ en 2024 ; dernier exercice estimé pour les deux), au lieu de la part comptée dans la consommation de soins ; les centres de santé gardent leur financement par la Sécurité sociale dans la CSBM. La différence est prise sur le poste « Soins de ville non rapprochés », sans toucher aux autres postes."
+          "methode": "Dans la vue ONDAM, l’assiette du poste prend, pour les maisons de santé et les CPTS, les montants dus par l’Assurance Maladie au titre de l’exercice de leurs accords (181 M€ et 182,4 M€ en 2024 ; dernier exercice estimé pour les deux), au lieu de la part comptée dans la consommation de soins ; les centres de santé gardent leur financement par la Sécurité sociale dans la CSBM. La différence est prise sur le poste « Soins de ville hors CSBM », sans toucher aux autres postes."
         }
       },
       {

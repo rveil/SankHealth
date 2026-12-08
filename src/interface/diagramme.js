@@ -153,7 +153,10 @@ export function rendreDiagramme(app) {
     const taille = n.col === 0 && !ecart ? 12.5 : 11.5, poids = n.col === 0 && !ecart ? 700 : 600;
     const txt0 = n.kind === 'dest' ? tronquer(n.label, 30) : n.label;
     const xTexte = n.x + n.w + 6;
-    const txt = ecart ? txt0 : ajusterLibelle(txt0, taille, poids, limiteDroite(n) - xTexte, financeursCourts[n.id] || n.court);
+    // nœud d'écart (version 0.38.0) : libellé ajusté lui aussi, place du montant déduite
+    const txt = ecart
+      ? ajusterLibelle(txt0, taille, poids, limiteDroite(n) - xTexte - largeurTexte(' · ' + fmt(n.value), 10.5, poids), n.court)
+      : ajusterLibelle(txt0, taille, poids, limiteDroite(n) - xTexte, financeursCourts[n.id] || n.court);
     // nœud d'écart : libellé et montant sur une seule ligne, pour rester dans
     // l'emprise du nœud (souvent placé en bas de colonne)
     const valeurEcart = ecart ? html`<tspan font-style="normal" font-size="10.5">${' · ' + fmt(n.value)}</tspan>` : null;

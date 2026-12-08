@@ -30,10 +30,10 @@
   "noeuds_ecart": [
     {"id": "ecart_excedent", "libelle": "Excédent de répartition (profils > 100 %)", "colonne": 0},
     {"id": "ecart_arrondi_ondam", "libelle": "Écart d’arrondi des sous-objectifs", "colonne": 1},
-    {"id": "ecart_ondam_so_ville_reste", "libelle": "Soins de ville non rapprochés", "colonne": 1},
-    {"id": "ecart_ondam_so_etab_reste", "libelle": "Établissements non rapprochés", "colonne": 1},
-    {"id": "ecart_ondam_so_ville_depasse", "libelle": "Écart des soins de ville", "colonne": 0},
-    {"id": "ecart_ondam_so_etab_depasse", "libelle": "Écart des établissements", "colonne": 0},
+    {"id": "ecart_ondam_so_ville_reste", "libelle": "Soins de ville hors CSBM", "court": "Hors CSBM", "colonne": 1},
+    {"id": "ecart_ondam_so_etab_reste", "libelle": "Établissements hors CSBM", "court": "Hors CSBM", "colonne": 1},
+    {"id": "ecart_ondam_so_ville_depasse", "libelle": "Soins de ville : CSBM au-delà de l’ONDAM", "court": "Ville : CSBM au-delà", "colonne": 0},
+    {"id": "ecart_ondam_so_etab_depasse", "libelle": "Déficit hospitalier et autres écarts", "court": "Déficit et autres", "colonne": 0},
     {"id": "ecart_non_reparti", "libelle": "Non réparti (profils < 100 %)", "colonne": 3}
   ],
   "perimetres": [

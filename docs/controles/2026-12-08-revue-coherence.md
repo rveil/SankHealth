@@ -172,3 +172,54 @@ Revue de cohérence d'ensemble (docs/controles/2026-12-08-revue-coherence.md) et
 - Honoraires des praticiens libéraux en clinique : laissés dans l'assiette des établissements privés de la vue ONDAM, faute de texte de la CCSS qui en fixe le classement (indices concordants : tableaux 3 et 4 du rapport de mai 2026). Les basculer en soins de ville si une source le confirme.
 - Rédaction des hypothèses du nouveau point sur les entreprises d'assurance (rupture de champ ou évolution du marché).
 ```
+
+## Seconde suite (arbitrages du 8 décembre 2026, après la 0.37.0)
+
+Branche repartie de `main` (0.37.0, accords des maisons de santé et des CPTS). `node --test` : 408 tests, tous verts ; vue ONDAM vérifiée en 2021 et 2025 à 1440 × 900, 1024 × 768, 768 × 1024 et sur iPhone 13, sans erreur en console.
+
+### Honoraires des praticiens libéraux en clinique
+
+- `data/consommation.json`, `ondam.postes` : le poste « Médecins libéraux » porte un `transferts` (de « Établissements privés », mode « honoraires » des cliniques). `src/modele.js` (`buildOndam`, vue avec écarts seulement) retire la part Sécurité sociale de ce mode de l'assiette des établissements privés et l'ajoute à celle des médecins libéraux ; statut « estimé » (date de contrôle du mode) ; méthode affichée dans les fiches des deux postes, avec les deux indices : CCSS de mai 2026, tableaux 3 et 4 (p. 83 et 85 du PDF), et PLACSS 2025, annexe 1, REPSS « Maladie » (p. 63 du PDF ; source ajoutée au registre, `placss_2025_repss_maladie`). La CSBM ne change pas.
+- Montants transférés : 4,3 à 4,8 Md€ selon l'année **[calcul]**. Établissements privés de la vue ONDAM : 19,3 Md€ en 2025, à rapprocher de l'activité ex-OQN de la CCSS (15,3 Md€, hors dotations) **[source]**.
+
+### Écarts après la bascule **[calcul]**
+
+| Année | Soins de ville hors CSBM | Établissements hors CSBM | Déficit hospitalier et autres écarts |
+|---|---|---|---|
+| 2021 | 11,2 | 3,4 | — |
+| 2022 | 9,3 | 0,2 | — |
+| 2023 | 3,0 | — | 1,5 |
+| 2024 | 3,6 | — | 2,2 |
+| 2025 | 4,4 | — | 1,1 |
+
+Contenu sourcé (fiches des nœuds, `data/textes.json`) : DREES, Les dépenses de santé en 2025, édition 2026, annexe 2 (p. 227 du PDF : soins infirmiers et de kinésithérapie aux personnes dépendantes et actes de prévention hors CSBM), fiches 15, 16 et 18 (montants en « dont »), annexe 1 (p. 218 : déficit hospitalier compris dans la CSBM, versements dans l'ONDAM), déficit de 2,9 Md€ en 2024 (p. 87). La prise en charge des cotisations des professionnels est dans la CSBM de l'édition 2026 : elle n'explique pas l'écart de ville.
+
+Libellés (`data/nomenclature.json`) : « Soins de ville hors CSBM » et « Établissements hors CSBM » (forme courte « Hors CSBM » dans le diagramme), « Déficit hospitalier et autres écarts » (forme courte « Déficit et autres »), « Soins de ville : CSBM au-delà de l'ONDAM » (jamais atteint). Le diagramme ajuste désormais les libellés des nœuds d'écart à la place disponible (`src/interface/diagramme.js`). Fiche : nature « Écart de champ · ONDAM et comptes de la santé ».
+
+### Assureurs
+
+Point « Organismes complémentaires : transfert de portefeuille de 2024 entre familles » (rubrique « non disponible ») ; source séparée pour la fiche 2.1 du rapport de la DREES (`drees_oc_2025_f21`), le rapport complet restant non consulté (`drees_oc_2025`, lacunes inchangées) ; fiches des familles des mutuelles et des entreprises d'assurance.
+
+### Autres
+
+Lisez-moi raccourci (la note de lecture doit tenir sur deux pages imprimées) ; « Limites » (ONDAM et DCSi) et point « ONDAM réalisé et part de la Sécurité sociale dans la CSBM » mis à jour ; `docs/architecture.md` (`transferts`, libellés) ; `outils/importer-drees.mjs` (méthode des accords : nouveau libellé). Tests : bascule et libellés (`tests/totaux.test.mjs`), accords en tenant compte de la bascule (`tests/exercice-coordonne.test.mjs`).
+
+### Proposition d'entrée du journal
+
+```markdown
+## 0.38.0 — 8 décembre 2026
+
+### Données et méthodes
+- Vue ONDAM : les honoraires des praticiens libéraux exerçant en clinique, comptés avec les cliniques dans la CSBM, sont rangés avec les médecins libéraux en soins de ville, comme l'ONDAM le fait vraisemblablement (estimation : tableaux 3 et 4 du rapport de mai 2026 de la Commission des comptes ; indicateur du REPSS « Maladie », annexe 1 du PLACSS 2025). La CSBM ne change pas.
+- Écarts de la vue ONDAM renommés d'après leur contenu, sourcé par la DREES (édition 2026, annexes 1 et 2) : « Soins de ville hors CSBM » (soins infirmiers et de kinésithérapie aux personnes dépendantes, actes de prévention, nets d'éléments en sens inverse ; 3,0 à 4,4 Md€ de 2023 à 2025) ; « Déficit hospitalier et autres écarts » (la CSBM compte les soins financés par le déficit des hôpitaux publics, l'ONDAM les seuls versements ; 1,1 à 2,2 Md€ de 2023 à 2025) ; « Établissements hors CSBM » en 2021 et 2022.
+- Organismes complémentaires : le saut des entreprises d'assurance en 2024 tient en partie au transfert du portefeuille santé de La Mutuelle Générale vers LMG Assurances (DREES, rapport 2025, fiche 2.1) ; point d'écart réécrit, fiches des familles complétées.
+
+### Interface et textes
+- Libellés des nœuds d'écart ajustés à la place disponible (formes courtes).
+- Lisez-moi, « Limites » et fiches mis à jour.
+
+### À valider par l'auteur
+- Formes courtes « Hors CSBM » et « Déficit et autres », affichées quand la place manque.
+- Libellés « Établissements hors CSBM » (2021 et 2022) et « Soins de ville : CSBM au-delà de l'ONDAM » (jamais atteint).
+- Statut « estimé » des postes « Médecins libéraux » et « Établissements privés » de la vue ONDAM (date de contrôle du mode des cliniques).
+```
