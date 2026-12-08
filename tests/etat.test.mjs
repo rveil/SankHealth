@@ -59,7 +59,7 @@ test('entités : tous les nœuds de toutes les vues et les périmètres', () => 
   for (const id of ['secu', 'mg', 'agg_med', 'grossistes', 'sal_ide', 'agg_salaires', 'ij', 'perimetre.ondam']) {
     assert.equal(lireEtat('entite=' + encodeURIComponent(id), modele).entite, id, id);
   }
-  // « amo » n'est plus affiché nulle part (version 0.30.4) : son financeur du diagramme
+  // « amo » n'est plus affiché nulle part (version 0.31.2) : son financeur du diagramme
   assert.equal(lireEtat('entite=amo&detail=fin', modele).entite, 'secu');
 });
 
@@ -81,7 +81,7 @@ test('niveaux de détail : detailler, membres, anciens liens, valeurs invalides'
   // famille : détaillée par type
   assert.equal(lire('entite=agg_es_pub&isoler=1&detailler=1').detailler, true);
   // membre de niveau 2 : n'existe que dans la vue isolée, sauf une catégorie
-  // affichée dans la vue détaillée (version 0.30.4 : CLCC)
+  // affichée dans la vue détaillée (version 0.31.2 : CLCC)
   assert.deepEqual(lire('entite=clcc'), { ...DEF, entite: 'clcc' });
   assert.deepEqual(lire('entite=ch_moins_20&panneau=fiche'), { ...DEF, entite: 'ch_moins_20', isoler: true });
   assert.equal(lire('entite=clcc&perimetre=ondam').entite, 'espic', 'en ONDAM, un membre renvoie à son offreur');

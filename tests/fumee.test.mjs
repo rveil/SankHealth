@@ -141,7 +141,7 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
     });
 
     await t.test('détails', async () => {
-      // vue détaillée : mêmes niveaux que les zooms (0.30.4)
+      // vue détaillée : mêmes niveaux que les zooms (0.31.2)
       await puce('Financeurs').click();
       for (const id of ['amo_rg', 'amo_msa', 'amo_rs', 'etat', 'amc_mutuelles', 'amc_ip', 'amc_ea', 'menages']) assert.equal(await noeud(id).count(), 1, id);
       assert.equal(await noeud('amo').count(), 0);

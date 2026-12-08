@@ -1014,7 +1014,7 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
     id: 'autres_chr', libelle: 'Autres CHU et CHR (31 centres hospitaliers régionaux hors AP-HP)', court: 'Autres CHU et CHR', type: 'categorie_etablissements', noeuds: ['chu_chr'], detail_de: 'chu',
     champ: CHAMP_CHR + ' Les 31 centres hospitaliers régionaux (CHR) hors AP-HP, non isolés dans la source. Contenu vérifié : la fiche 25 compte 1 établissement pour l’AP-HP et 31 pour les autres CHR, et l’annexe 2 de la même édition (page 1 du PDF) indique que « 31 des 32 CHR sont des CHU » ; les CHU, dont les Hospices civils de Lyon et l’AP-HM, sont donc tous dans cette catégorie, avec un CHR qui n’est pas un CHU. Aucune liste nominative des CHR n’a été consultée.',
     mesures: [], parts: poidsChr('autres', 'Autres CHR'),
-    // composition des CHR (version 0.30.4) : reprise par la fiche de l'offreur « CHU et CHR »
+    // composition des CHR (version 0.31.2) : reprise par la fiche de l'offreur « CHU et CHR »
     composition: COMPOSITION_CHR,
   });
   // CHU isolés : montant de leur source (compte financier ou plaquette), part = montant ÷ recettes totales des

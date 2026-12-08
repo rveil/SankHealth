@@ -1,0 +1,296 @@
+===== Page 1 du PDF =====
+Evaluation du modèle économique des centres de
+santé pluriprofessionnels
+
+
+
+
+Annexes
+
+
+
+
+  Carole LÉPINE                  Dr Pierre LOULERGUE                       Antoine MAGNIER
+
+
+                  Membres de l’inspection générale des affaires sociales
+
+
+
+
+                       Avec la participation du pôle data de l’IGAS
+
+
+
+                                        2023-034R
+                                        Mars 2024
+===== Page 22 du PDF =====
+                                               RAPPORT IGAS N°2023-034R (ANNEXES)
+
+
+De 2016 à 2022, l’augmentation du nombre de CDS pluriprofessionnels a été de 55 % pour ceux
+d’entre eux classés comme polyvalents au sens de la CNAM et déclarant employer des auxiliaires
+médicaux, tandis que le nombre de ceux classés comme centres de santé médicaux et centres
+polyvalents déclarant ne pas employer d’auxiliaires médicaux ont quasiment triplé et doublé au
+cours de la période (+209 % et +112 % respectivement) (tableau 6).
+
+Tableau 6 :            Evolution du nombre de CDS pluriprofessionnels par catégories CNAM de
+                                         CDS de 2016 à 2022
+                                                       2016   2017   2018   2019   2020   2021   2022   Part en        Taux de croissance, en %
+                                                                                                         2022     2019/2016 2022/2019 2022/2016
+Centre de santé dentaire                                5      8      7      8      7      9      5       0,9        60,0        -37,5        0,0
+Centre de santé infirmier                               7      8      7      8      9      9      7       1,2        14,3        -12,5        0,0
+Centre de santé médical                                22     22     30     20     36     54     68      11,6        -9,1        240,0       209,1
+Centre de santé polyvalent avec auxiliaires médicaux   304    327    375    385    395    433    472     80,5        26,6         22,6        55,3
+Centre de santé polyvalent sans auxiliaires médicaux   16     12             4     10     20     34       5,8       -75,0        750,0       112,5
+Total                                                  354    377    419    425    457    525    586     100         20,1         37,9        65,5
+
+
+Source : e-CDS, calculs mission et pôle d’analyse des données de l’IGAS ;
+
+Champ : CDS pluriprofessionnels (ayant ainsi fourni des données dans e-CDS et les ayant validées) ;
+
+
+Alors que la part des CDS pluriprofessionnels qui adhérent à l’accord national des centres de
+santé est très élevée - 96,6 % en 2022 pour l’ensemble17 - les évolutions récentes sont du même
+ordre pour ceux-ci, la hausse étant encore plus spectaculaire pour le nombre de CDS
+pluriprofessionnels médicaux (350 % de 2016 à 2022) (tableau 7).
+
+     Tableau 7 : Evolution du nombre de CDS pluriprofessionnels adhérant à l’accord
+              national des CDS par catégories CNAM de CDS de 2016 à 2022
+Étiquettes de lignes                                   2016   2017   2018   2019   2020   2021   2022   Part en        Taux de croissance, en %
+                                                                                                         2022     2019/2016 2022/2019 2022/2016
+Centre de santé dentaire                                5      8      7      8      7      9      5       0,9        60,0        -37,5        0,0
+Centre de santé infirmier                               6      8      6      7      9      9      7       1,2        16,7         0,0         16,7
+Centre de santé médical                                14     17     22     17     25     46     63      11,1        21,4        270,6       350,0
+Centre de santé polyvalent avec auxiliaires médicaux   293    318    348    364    370    407    458     80,9        24,2         25,8        56,3
+Centre de santé polyvalent sans auxiliaires médicaux   15     11             3     10     19     33       5,8       -80,0       1000,0       120,0
+Total                                                  333    362    383    399    421    490    566     100,0       19,8         41,9        70,0
+
+
+Source : e-CDS, calculs mission
+
+Champ : CDS pluriprofessionnels (ayant ainsi fourni des données dans e-CDS et les ayant validées) ;
+
+
+
+
+17
+  97 % pour ceux d’entre eux classés comme polyvalents avec ou sans auxiliaires médicaux, 92 % pour ceux
+classés en centres médicaux et 100 % pour le petit nombre de ceux classés en centres de santé dentaires ou
+en CSI.
+
+
+                                                                      - 22 -
+===== Page 23 du PDF =====
+                                      RAPPORT IGAS N°2023-034R (ANNEXES)
+
+
+2.3 Les honoraires des CDS pluriprofessionnels : près de 1,2 % seulement
+    des dépenses de soins de ville en France en 2022, après un peu plus de
+    0,9 % en 2016
+
+Les CDS pluriprofessionnels représentent encore une part très limitée de l’offre de soins primaires
+au niveau national.
+
+Selon les données issues d’e-CDS, le montant des honoraires perçus ou à percevoir par l’ensemble
+des CDS pluriprofessionnels au titre de l’année 2022 s’est établi à 723 M€. Le montant des
+honoraires des CDS pluriprofessionnels a augmenté de 11 % entre 2016 et 2019 et de 31 % entre
+2019 et 2022, soit une augmentation de 45 % sur l’ensemble de la période. Le montant des
+honoraires perçus à percevoir au titre de l’année 2022 par l’ensemble des CDS pluriprofessionnels
+représentait près de 1,2 % seulement des dépenses de soins de ville en France calculées dans les
+comptes de la santé établis par la direction de la recherche, des études, de l'évaluation et des
+statistiques (DREES), après un peu plus de 0,9 % en 2016 et près de 1,0 % en 2019 (tableau 8).
+
+Il est à noter que les honoraires de l’ensemble des CDS médicaux et polyvalents ont augmenté
+plus fortement au cours de la période (+104 % de 2016 à 2022). Ils représentaient ainsi 1,8 % des
+dépenses de soins de ville en France en 2022, contre 1,0 % en 2016 et 1,2 % en 2019.
+
+  Tableau 8 : Evolution des honoraires totaux des CDS médicaux et polyvalents, des
+  CDS pluriprofessionnels et des dépenses de soins de ville en France de 2016 à 2022
+                                           2016   2017   2018    2019   2020   2021   2022      Taux de croissance, en %
+                                                                                             2019/2016 2022/2019 2022/2016
+Honoraires totaux avec dépassement des
+CDS médicaux et polyvalents, en M€ (1)     552    538    632    696    757 1 022 1 127         26,2       61,9      104,3
+Honoraires totaux avec dépassement des
+CDS pluriprofessionnels, en M€ (2)         498    499    550    552    539    705    723       11,0       30,9      45,3
+Dépenses de soins de ville en France, en
+M€ (3)                                    52 767 53 768 54 907 56 602 54 797 60 288 62 157      7,3       9,8       17,8
+Part des honoraires totaux avec
+dépassement des CDS médicaux et
+polyvalents dans les dépenses de soins de
+ville en France, en % (1)/(3)              1,05 1,00 1,15 1,23 1,38 1,69 1,81                    …         …          …
+Part des honoraires totaux avec
+dépassement des CDS pluriprofessionels
+dans les dépenses de soins de ville en
+France, en % (2)/(3)                       0,94 0,93 1,00 0,98 0,98 1,17 1,16                   …          …         …
+
+Source : e-CDS, DREES, calculs mission et pôle d’analyse des données de l’IGAS ;
+
+Champ : CDS ayant fourni des données dans e-CDS et les ayant validées, hors le CDS LIVI qui constitue essentiellement
+une plateforme d’offre de téléconsultations (Cf. la partie 2.7 infra) ;
+Note : les dépenses de soins de ville correspondent à la définition retenue dans les comptes de la santé établis par la
+DREES ; selon cette définition, les soins de ville ne comprennent ni les honoraires en cliniques privées, ni les dépenses de
+biens médicaux et de transports sanitaires habituellement inclus dans le concept de soins de ville des régimes d’assurance
+maladie ;
+
+
+
+
+                                                          - 23 -
+===== Page 124 du PDF =====
+                                      RAPPORT IGAS N°2023-034R (ANNEXES)
+
+
+Lecture : la moitié des CDS de l'échantillon ont une part de charges de personnel dans le total des charges d’exploitation
+inférieur ou supérieur à 78,9 % ; pour un quart des CDS, cette part est supérieure à 85,2 % alors que pour 10 % des CDS elle
+est inférieure à 57,7 % ; avertissements : la moyenne présentée ici est calculée comme une moyenne arithmétique du ratio
+sur l’ensemble des CDS, soit en accordant le même poids à chaque CDS, indépendamment de sa taille ; les valeurs
+minimales et maximales de certaines parts calculées sont très fortement affectées par des données extrêmes pouvant
+refléter pour certaines des erreurs de déclaration des CDS ; la moyenne et les mesures relatives aux déciles extrêmes des
+parts calculées peuvent être aussi significativement affectées par de telles valeurs extrêmes ;
+
+
+5.3 Des financements des CDS pluriprofessionnels principalement
+    constitués des honoraires, une forte hausse récente de la part des
+    rémunérations forfaitaires, une structure de financement variable
+    selon les centres
+
+5.3.1      Une part prépondérante des paiements liés aux actes dans les recettes,
+           une forte hausse récente des rémunérations forfaitaires
+
+Selon les données de la base e-CDS, le total des financements des CDS pluriprofessionnels, hors
+le CDS LIVI, s’élevait à 910,1 M€ en 2022 (tableau 83, graphique 21), dont un total de 859,0 M€
+hors ceux issus des ARS et des autres sources de financement que l’assurance maladie, les
+organismes complémentaires et les patients.
+
+Les financements liés aux actes à savoir les honoraires avec ou sans dépassement représentent de
+loin la plus grande part de ces financements (723,2 M€ en 2022, soit 79,5 % du total). Parmi ceux-
+ci, le montant des honoraires sans dépassement s’élève à 638,7 M€ (70,2 %) et le montant des
+honoraires avec dépassement à 84,5 M€ (9,3 %), en lien selon toute vraisemblance en grande
+partie avec les activités de soins dentaires d’une parte des centres.
+
+Viennent ensuite, loin derrière, la rémunération forfaitaire spécifique issue de l’accord national
+des centres de santé (40,1 M€ en 2022, 4,4 %), ceux des autres forfaits de rémunération (15,5 M€,
+1,7 %) et celle de la rémunération forfaitaire sur objectif de santé publique (4,2 M€, 0,5 %). Selon
+les données saisies, les montants de subvention Teulade perçus par les centres se sont limités à
+34,9 M€ en 2022 (3,8 % des financements), tandis que les paiements effectués par les patients ou
+les organismes complémentaires au titre des actes non remboursables se sont élevés à 28,6 M€
+(3,1 %). Les financements apportés par les ARS représentaient une part marginale des recettes des
+centres (2,3 M€ en 2022, soit 0,3 %) tandis que les centres ont bénéficié de 48,7 M€ de
+financements issus d’autres sources que l’assurance maladie, les organismes complémentaires, les
+patients et l’ARS (5,4 % du total).
+
+
+
+
+                                                          - 124 -
+===== Page 125 du PDF =====
+                                                    RAPPORT IGAS N°2023-034R (ANNEXES)
+
+
+ Tableau 83 : Evolution des financements des CDS pluriprofessionnels de 2016 à 2022,
+                                       en M€
+                                                                   2016    2017    2018    2019    2020    2021    2022   Part en       Taux de croissance, en %
+                                                                                                                         2022 en % 2019/2016 2022/2019 2022/2016
+Honoraires totaux                                                  497,7   498,5   550,2   552,4   538,7   704,7   723,2    79,5      11,0        30,9       45,3
+   Honoraires sans dépassement                                     420,3   420,9   471,3   478,1   478,8   617,1   638,7    70,2      13,8        33,6       52,0
+   Honoraires avec dépassement                                     77,4    77,6    78,9    74,3    60,0    87,7    84,5      9,3       -4,0       13,7        9,1
+Financements forfaitaires                                          18,5    31,2    36,1    39,3    42,9    48,4    59,9      6,6      112,5       52,3       223,7
+   Rémunération forfaitaire spécifique (RFS)                       11,0    21,4    21,2    24,1    26,9    30,2    40,1      4,4      119,7       66,5       265,8
+   Autres forfaits (MPA, FMT, RMT, RST)                             4,6     6,7    11,1    12,0    12,6    14,3    15,5      1,7      159,7       29,4       236,0
+   Rémunération sur objectif de santé publique (ROSP)               2,3     2,5     3,0     3,2     3,2     3,8     4,2      0,5      42,2        31,1       86,4
+   Financement au titre des aides démographiques                    0,6     0,6     0,7     0,0     0,1     0,0     0,0      0,0     -100,0         …       -100,0
+Financement au titre de la permanence des soins                     0,0     0,0     0,0     0,0     0,0     0,0     0,0      0,0      18,2        31,3       55,2
+Subvention Teulade                                                 24,1    26,8    27,5    29,1    28,9    33,3    34,9      3,8      21,1        19,9       45,2
+Financement de la prévention (hors RFS)                             1,9     1,3     1,1     1,1     2,3     4,1     2,5      0,3      -40,0       118,4      31,0
+Financement de l'éducation thérapeutique (hors RFS)                 0,2     0,2     0,2     0,2     0,3     1,7     1,7      0,2        5,3       770,4      816,1
+Financement de l'éducation pour la santé par la Cnam (hors RFS)     0,0     1,5     1,5     1,5     1,6     0,2     0,2      0,0     7403,5       -88,1      791,5
+Financement des protocoles entre professionnels (hors RFS)          0,0     0,0     0,1     0,0     0,0     0,0     0,0      0,0         ..         …        469,4
+Paiements effectués par les patients ou par l'organisme
+complémentaire au titre des actes non remboursables                36,2    43,6    36,2    34,9    20,9    32,3    28,6      3,1      -3,4      -18,0     -20,9
+Autres recettes liées à l'activité non financées directement par
+l'assurance maladie                                                 5,5     7,3     5,6     8,0     5,7     3,6     8,0      0,9      47,0       -0,1     46,8
+Financements de l'ARS                                               6,2     3,9     4,1     5,8     4,0     6,4     2,3      0,3      -6,5      -59,9     -62,5
+Financements issus d'autres sources que l'assurance-maladie, les
+organismes complémentaires, les patients et l'ARS                  39,3    32,3    40,2    44,5    55,4    56,5    48,7      5,4      13,3        9,5      24,0
+Total des financements                                             629,5   646,6   702,7   717,0   700,7   891,2   910,1    100,0     13,9       26,9      44,6
+
+
+Source : e-CDC ; calculs mission et pôle d’analyse des données de l’IGAS ;
+
+Champ : CDS pluriprofessionnels (ayant ainsi fourni des données dans e-CDS et les ayant validées), hors le CDS LIVI ;
+avertissement : les données de ce tableau doivent être interprétées avec prudence, compte tenu de la possibilité
+d’erreurs de déclaration de certains centres pour certains des financements qu’ils doivent saisir dans e-CDS ;
+
+
+
+
+                                                                              - 125 -
+===== Page 128 du PDF =====
+                                      RAPPORT IGAS N°2023-034R (ANNEXES)
+
+
+Le montant des honoraires totaux a augmenté de +45 % de 2016 à 2022 (+11 % entre 2016 et 2019
+et +31 % entre 2019 à 2022), soit une hausse un peu plus forte que celle des ETP annuels de
+personnels employés par les centres sur la période (+43 % entre 2016 et 2022, à la suite d’une
+hausse de l’ordre de 14,5 % entre 2016 et 2019 et de 24,5 % entre 2019 et 2022) (graphique 23).
+Les montants correspondant à la rémunération forfaitaire spécifique issu de l’accord national des
+centres de santé et ceux des autres rémunérations forfaitaires ont augmenté pour leur part de
+manière spectaculaire (+266 % et +236 % de 2016 à 2022), en lien avec les dispositions de l’accord
+et la mise en oeuvre de ces quatre premiers avenants76.
+
+     Graphique 23 :    Taux de croissance annuels des financements et des ETP annuels
+         des CDS pluriprofessionnels pris de manière agrégée de 2016 à 2022 en %
+
+                  35
+
+                  30
+
+                  25
+
+                  20
+
+                  15
+
+                  10
+
+                   5
+
+                   0
+                           2017          2018         2019          2020          2021          2022
+                   -5
+
+                               Honoraires totaux         ETP annuels          Total des financements
+
+
+Source : e-CDS, calculs mission et pôle d’analyse des données de l’IGAS
+
+Champ : CDS pluriprofessionnels (ayant ainsi fourni des données dans e-CDS et les ayant validées), hors le CDS LIVI ;
+avertissement : les données de ce tableau doivent être interprétées avec prudence, compte tenu de la possibilité
+d’erreurs de déclaration de certains centres ;
+
+
+5.3.2      Les financements alloués par les ARS aux CDS pluriprofessionnels : une
+           part très faible du total de leurs financements
+
+Les financements apportés par les ARS aux CDS pluriprofessionnels ont constitué une part très
+faible du total de leurs financements au cours des années récentes.
+
+Selon les données d’e-CDS, le montant des financements apportés par les ARS aux CDS
+pluriprofessionnels s’est limité à 2,3 M€ en 2022, après 6,4 M€ en 2021 (tableau 84)77. Seules 6
+
+
+
+
+76
+   Les effets du 4ème avenant signé le 14 avril 2022 ne se sont fait ressentir que partiellement sur les montants
+de recettes de l’année 2022.
+77
+   Les données agrégées pour l’année 2022 sont affectées, dans une faible mesure, par le fait que les services
+de l’ARS Bourgogne-Franche-Comté ont omis début 2023 de saisir et de valider leurs données de
+financement pour l’année 2022.
+
+
+                                                          - 128 -
+

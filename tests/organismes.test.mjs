@@ -3,6 +3,7 @@
 // valeurs lues dans les extraits conservés dans sources/.
 
 import test from 'node:test';
+import { calculer as calculerEC } from '../outils/exercice-coordonne.mjs';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -42,7 +43,7 @@ test('schéma : chaque enregistrement chiffré porte valeur, unité, année, sta
       : 'par_annee' in enr ? Object.values(enr.par_annee).flatMap(o => Object.values(o)) : null;
     assert.ok(valeurs && valeurs.length, `${chemin} : ni valeur, ni valeurs, ni série par année`);
     for (const v of valeurs) assert.ok(typeof v === 'number' && Number.isFinite(v), `${chemin} : valeur non numérique`);
-    // dénombrement (composition des CHR, version 0.30.4) : nombre d'établissements
+    // dénombrement (composition des CHR, version 0.31.2) : nombre d'établissements
     assert.ok(['Md€', 'part', 'établissements'].includes(enr.unite), `${chemin} : unité`);
     if ('par_annee' in enr) {
       assert.equal(enr.annee, null, `${chemin} : année d’une série par année`);
@@ -132,7 +133,7 @@ test('sommes de parts : régimes, familles d’organismes complémentaires, cat�
   }
   // les poids appliqués portent sur les trois offreurs du secteur hospitalier public ; les poids
   // d'avant le lot 5 gardent les cinq offreurs du prototype (aphp et autres_pub retirés en 0.9.0)
-  const ids = C.offreurs.filter(o => o.drees.poids).map(o => o.id).sort();
+  const ids = C.offreurs.filter(o => o.drees && o.drees.poids).map(o => o.id).sort();
   assert.deepEqual(ids, ['ch', 'chu_chr', 'espic']);
   assert.deepEqual(Object.keys(h.poids_avant.valeurs).sort(), Object.keys(POIDS_PROTOTYPE).sort());
   assert.deepEqual(Object.keys(h.poids_appliques.valeurs).sort(), ids);
@@ -326,7 +327,7 @@ test('transcription : spécialités, généralistes et poids de l’AP-HP figure
   // annexe 2 : les 31 autres CHR comprennent tous les CHU hors AP-HP (contenu de la catégorie, cité dans le champ)
   assert.match(normaliser(pagesDe('drees_es2026_a02')[1]), /Aujourd’hui, 31 des 32 CHR/);
   assert.match(normaliser(pagesDe('drees_es2026_a02')[1]), /sont des CHU\. Ce sont des centres de soins/);
-  // composition reprise par la fiche « CHU et CHR » (0.30.4) : citation et nombres de l'extrait
+  // composition reprise par la fiche « CHU et CHR » (0.31.2) : citation et nombres de l'extrait
   const C = COMPOSITION_CHR;
   // (texte sur deux colonnes : la citation court sur deux lignes de l'extrait)
   const pageC = normaliser(pagesDe(C.source)[C.page]);
@@ -460,7 +461,9 @@ test('transcription : honoraires de l’Assurance Maladie lus dans l’extrait d
 });
 
 test('niveau fin : parts, mesures et écarts de champ des spécialités, des généralistes et des CHR', () => {
-  const ms = a => ['amo', 'etat', 'amc', 'menages'].reduce((t, f) => t + C.offreurs.find(o => o.id === 'ms').financement.par_annee[a][f], 0);
+  // montant de l'offreur avant retrait des structures d'exercice coordonné (poste entier de la DREES)
+  const retMs = calculerEC().retraits.ms;
+  const ms = a => ['amo', 'etat', 'amc', 'menages'].reduce((t, f) => t + C.offreurs.find(o => o.id === 'ms').financement.par_annee[a][f] + retMs[a][f], 0);
   // spécialités : la part appliquée au montant de l'offreur redonne le montant de la fiche
   const en = (o, a, cle = 'parts') => o[cle].find(p => p.annee === a);
   for (const s of SPECIALITES_2025) {
@@ -601,7 +604,7 @@ test('extraits conservés : empreintes SHA-256 conformes aux LISEZMOI', () => {
 
 test('poids des hôpitaux publics : trois groupes ATIH, fourchettes, conservation', () => {
   const poids = poidsHopitaux();
-  const offreurs = C.offreurs.filter(o => o.drees.poids);
+  const offreurs = C.offreurs.filter(o => o.drees && o.drees.poids);
   assert.deepEqual(offreurs.map(o => o.id), ['chu_chr', 'ch', 'espic']);
   assert.ok(proche(Object.values(poids).reduce((t, p) => t + p.valeur, 0), 1, 1e-5));
   for (const o of offreurs) {

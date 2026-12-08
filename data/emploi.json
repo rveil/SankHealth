@@ -42,18 +42,18 @@
     {"id": "agg_autres", "libelle": "Amortissements, résultat", "famille": "autres", "ordre": 5}
   ],
   "parts_importees": {
-    "valeurs": {"bien_medicaments": 0.531731, "bien_dm": 0.55, "bien_consommables": 0.45, "agg_biens_dest": 0.53},
+    "valeurs": {"bien_medicaments": 0.531731, "bien_dm": 0.55, "bien_consommables": 0.55, "agg_biens_dest": 0.54},
     "unite": "part",
     "annee": 2023,
     "statut": "estime",
     "source": "insee_tes_2023",
-    "reference": "Médicaments : Insee, TES 2023 niveau 38, feuille « TRP », ligne CF « Industrie pharmaceutique » (composante 1). Dispositifs médicaux et consommables : hypothèses du prototype (composante 2).",
-    "date_controle": null,
-    "methode": "Part de la dépense en biens supposée importée, par type de bien. Médicaments : part des importations dans les ressources du produit « Industrie pharmaceutique » du tableau des entrées-sorties 2023 de l'Insee (composante 1, contrôlée). Dispositifs médicaux et consommables : valeurs du prototype, sans source, bornées par des fourchettes larges (composante 2). La valeur du regroupement « Biens & imports » est la moyenne des trois types de biens pondérée par leurs montants 2023 dans le diagramme (28,1 ; 13,9 et 5,3 Md€), arrondie : 52,8 %, soit 0,53.",
+    "reference": "Médicaments : Insee, TES 2023 niveau 38, feuille « TRP », ligne CF « Industrie pharmaceutique » (composante 1). Dispositifs médicaux et consommables : avis du CESE de 2015, d’après l’étude PIPAME de 2011 (composante 2).",
+    "date_controle": "2026-12-08",
+    "methode": "Part de la dépense en biens supposée importée, par type de bien. Médicaments : part des importations dans les ressources du produit « Industrie pharmaceutique » du tableau des entrées-sorties 2023 de l'Insee (composante 1, contrôlée). Dispositifs médicaux et consommables : part publiée par le CESE en 2015, d’après l’étude PIPAME de 2011 (composante 2, contrôlée). La valeur du regroupement « Biens & imports » est la moyenne des trois types de biens pondérée par leurs montants 2023 dans le diagramme (28,1 ; 13,9 et 5,3 Md€), arrondie : 53,9 %, soit 0,54. Toutes les valeurs reposent sur les deux composantes contrôlées.",
     "fourchette": {
       "bien_medicaments": [0.4, 0.7],
       "bien_dm": [0.45, 0.75],
-      "bien_consommables": [0.3, 0.6],
+      "bien_consommables": [0.4, 0.75],
       "agg_biens_dest": [0.4, 0.7]
     },
     "note": "Importations au sens large : biens fabriqués à l'étranger, quel que soit le circuit de distribution. Les marges de distribution sur ces biens sont comptées chez les distributeurs.",
@@ -70,15 +70,15 @@
         "fourchette": {"bien_medicaments": [0.4, 0.7]}
       },
       {
-        "valeurs": {"bien_dm": 0.55, "bien_consommables": 0.45},
+        "valeurs": {"bien_dm": 0.55, "bien_consommables": 0.55},
         "unite": "part",
         "annee": 2023,
         "statut": "estime",
-        "source": "prototype",
-        "reference": "",
-        "date_controle": null,
-        "methode": "Valeurs centrales du prototype, sans source, bornées par des fourchettes larges. Le tableau des entrées-sorties de l'Insee ne les isole pas au niveau 38 : les dispositifs médicaux relèvent des produits CM (autres industries manufacturières, réparation et installation) et CI (produits informatiques, électroniques et optiques), beaucoup plus larges. Source à exploiter : statistiques douanières par code de la nomenclature combinée (chapitre 90 notamment), rapportées à la production nationale.",
-        "fourchette": {"bien_dm": [0.45, 0.75], "bien_consommables": [0.3, 0.6]}
+        "source": "cese_2015_dm",
+        "reference": "Avis du CESE, p. 24 du PDF (p. 22 de l’avis) : « 55 % des dispositifs médicaux sont importés », d’après l’étude PIPAME de 2011 (ministère de l’Économie et des Finances) ; appliquée aux dispositifs médicaux et aux consommables.",
+        "date_controle": "2026-12-08",
+        "methode": "Part des dispositifs médicaux importés publiée par le CESE (2015), qui reprend l’étude PIPAME de 2011 (données de la fin des années 2000), appliquée à 2023. Elle vaut aussi pour les consommables (dispositifs non stériles à usage unique, fournitures de laboratoire et de diagnostic in vitro, fournitures médicales), qui sont pour l’essentiel des dispositifs médicaux : aucune source ne donne leur part à part (décision de l’auteur, 8 décembre 2026 ; le prototype retenait 45 %). Hypothèses : la part n’a pas changé depuis la fin des années 2000, et elle porte sur la consommation française (l’avis ne précise ni l’unité ni le champ). Fourchettes larges : 45 à 75 % pour les dispositifs, 40 à 75 % pour les consommables.",
+        "fourchette": {"bien_dm": [0.45, 0.75], "bien_consommables": [0.4, 0.75]}
       }
     ]
   },
@@ -602,6 +602,173 @@
           "date_controle": "2026-12-08",
           "methode": "Revenu du praticien avant cotisations personnelles = frais de personnel − coût des salariés + résultat courant avant impôts = 47,7 % du chiffre d'affaires (Ésane comptabilise les cotisations personnelles de l'exploitant dans les frais de personnel, et la rémunération des gérants de sociétés d'exercice dans les salaires). Cotisations personnelles supposées égales à 30,0 % de ce revenu (fourchette 25,0 % à 35,0 %) ; le reste est le revenu, avant impôt sur le revenu.",
           "fourchette": {"rev_dentistes": [0.296114, 0.373218], "prelevements": [0.11389, 0.174168]}
+        }
+      ],
+      "annee": 2023
+    },
+    {
+      "id": "msp",
+      "libelle": "Maisons de santé pluriprofessionnelles",
+      "applique_a": ["msp"],
+      "description": "Emploi de l’accord conventionnel non publié.",
+      "composantes": [
+        {
+          "valeurs": {"autres": 1},
+          "unite": "part",
+          "annee": 2023,
+          "statut": "estime",
+          "source": "ccomptes_2024_premier_recours",
+          "reference": "Aucun emploi chiffré des accords conventionnels dans les sources consultées (Cour des comptes, 2024 ; Sénat, rapport sur les CPTS, 2025 ; rapports « Charges et produits » de l’Assurance Maladie)",
+          "date_controle": null,
+          "methode": "Emploi de la rémunération des maisons de santé pluriprofessionnelles non publié : selon les sources consultées, elle finance la coordination (coordinateur, temps de concertation), le système d’information et les missions, et peut être reversée aux professionnels associés ; aucune répartition nationale n’est publiée. Le montant est montré tel quel, vers « Autres », sans être réparti."
+        }
+      ],
+      "annee": 2023
+    },
+    {
+      "id": "cpts",
+      "libelle": "Communautés professionnelles territoriales de santé",
+      "applique_a": ["cpts"],
+      "description": "Emploi de l’accord conventionnel non publié.",
+      "composantes": [
+        {
+          "valeurs": {"autres": 1},
+          "unite": "part",
+          "annee": 2023,
+          "statut": "estime",
+          "source": "ccomptes_2024_premier_recours",
+          "reference": "Aucun emploi chiffré des accords conventionnels dans les sources consultées (Cour des comptes, 2024 ; Sénat, rapport sur les CPTS, 2025 ; rapports « Charges et produits » de l’Assurance Maladie)",
+          "date_controle": null,
+          "methode": "Emploi de la rémunération des communautés professionnelles territoriales de santé non publié : selon les sources consultées, elle finance la coordination (coordinateur, temps de concertation), le système d’information et les missions, et peut être reversée aux professionnels associés ; aucune répartition nationale n’est publiée. Le montant est montré tel quel, vers « Autres », sans être réparti."
+        }
+      ],
+      "annee": 2023
+    },
+    {
+      "id": "cds_infirmiers",
+      "libelle": "Centres de santé infirmiers",
+      "applique_a": ["cds_infirmiers"],
+      "description": "IGAS (charges de personnel des centres de santé) et Insee, Ésane 2023, sous-classe 8690D.",
+      "composantes": [
+        {
+          "valeurs": {"sal_prive": 0.567234, "prelevements": 0.221766},
+          "unite": "part",
+          "annee": 2023,
+          "statut": "estime",
+          "source": "igas_cds_2025",
+          "reference": "Annexes du rapport, p. 124 du PDF (part des charges de personnel dans les charges d’exploitation, centres pluriprofessionnels de l’échantillon e-CDS : médiane, premier décile, troisième quartile) ; extrait sources/igas/cds-pluriprofessionnels-2025-annexes-extrait.txt ; Ésane 2023, compte de résultat au niveau groupe, colonne 861",
+          "date_controle": null,
+          "methode": "Les praticiens des centres de santé sont salariés : la rémunération des centres va d’abord aux salaires. Charges de personnel = 78,9 % des recettes (médiane de la part des charges de personnel dans les charges d’exploitation des centres pluriprofessionnels, IGAS ; fourchette du premier décile, 57,7 %, au troisième quartile, 85,2 %), en supposant les recettes égales aux charges ; partage entre salaires et cotisations patronales selon le ratio du groupe Ésane 861, activités hospitalières (charges patronales = 28,1 % des frais de personnel). Hypothèse : le ratio des centres pluriprofessionnels vaut pour les centres infirmiers.",
+          "fourchette": {"sal_prive": [0.414822, 0.612527], "prelevements": [0.162178, 0.239473]}
+        },
+        {
+          "valeurs": {
+            "prelevements": 0.035635,
+            "amortissements": 0.02921,
+            "bien_consommables": 0.016779,
+            "chg_loyers": 0.027195,
+            "chg_autres": 0.102181
+          },
+          "unite": "part",
+          "annee": 2023,
+          "statut": "estime",
+          "source": "insee_esane_2023",
+          "reference": "Ésane 2023, principales caractéristiques au niveau sous-classe, ligne 1473 (8690D — Activités des infirmiers et des sages-femmes) ; Ésane 2023, compte de résultat au niveau groupe, colonne 869",
+          "date_controle": "2026-12-08",
+          "methode": "Autres charges (21,1 % des recettes) réparties comme les charges hors personnel et hors revenu du praticien du secteur libéral correspondant (Ésane 8690D) : impôts et taxes, amortissements, achats, locations et autres charges externes. Hypothèse : même structure en centre qu’en cabinet.",
+          "fourchette": {
+            "prelevements": [0.024995, 0.07144],
+            "amortissements": [0.020488, 0.058558],
+            "bien_consommables": [0.011769, 0.033638],
+            "chg_loyers": [0.019075, 0.054519],
+            "chg_autres": [0.071672, 0.204846]
+          }
+        }
+      ],
+      "annee": 2023
+    },
+    {
+      "id": "cds_dentaires",
+      "libelle": "Centres de santé dentaires",
+      "applique_a": ["cds_dentaires"],
+      "description": "IGAS (charges de personnel des centres de santé) et Insee, Ésane 2023, sous-classe 8623Z.",
+      "composantes": [
+        {
+          "valeurs": {"sal_prive": 0.567234, "prelevements": 0.221766},
+          "unite": "part",
+          "annee": 2023,
+          "statut": "estime",
+          "source": "igas_cds_2025",
+          "reference": "Annexes du rapport, p. 124 du PDF (part des charges de personnel dans les charges d’exploitation, centres pluriprofessionnels de l’échantillon e-CDS : médiane, premier décile, troisième quartile) ; extrait sources/igas/cds-pluriprofessionnels-2025-annexes-extrait.txt ; Ésane 2023, compte de résultat au niveau groupe, colonne 861",
+          "date_controle": null,
+          "methode": "Les praticiens des centres de santé sont salariés : la rémunération des centres va d’abord aux salaires. Charges de personnel = 78,9 % des recettes (médiane de la part des charges de personnel dans les charges d’exploitation des centres pluriprofessionnels, IGAS ; fourchette du premier décile, 57,7 %, au troisième quartile, 85,2 %), en supposant les recettes égales aux charges ; partage entre salaires et cotisations patronales selon le ratio du groupe Ésane 861, activités hospitalières (charges patronales = 28,1 % des frais de personnel). Hypothèse : le ratio des centres pluriprofessionnels vaut pour les centres dentaires.",
+          "fourchette": {"sal_prive": [0.414822, 0.612527], "prelevements": [0.162178, 0.239473]}
+        },
+        {
+          "valeurs": {
+            "prelevements": 0.016042,
+            "amortissements": 0.012403,
+            "bien_dm": 0.041708,
+            "chg_loyers": 0.034679,
+            "chg_autres": 0.106168
+          },
+          "unite": "part",
+          "annee": 2023,
+          "statut": "estime",
+          "source": "insee_esane_2023",
+          "reference": "Ésane 2023, principales caractéristiques au niveau sous-classe, ligne 1467 (8623Z — Pratique dentaire) ; Ésane 2023, compte de résultat au niveau groupe, colonne 862",
+          "date_controle": "2026-12-08",
+          "methode": "Autres charges (21,1 % des recettes) réparties comme les charges hors personnel et hors revenu du praticien du secteur libéral correspondant (Ésane 8623Z) : impôts et taxes, amortissements, achats, locations et autres charges externes. Hypothèse : même structure en centre qu’en cabinet.",
+          "fourchette": {
+            "prelevements": [0.011252, 0.032159],
+            "amortissements": [0.0087, 0.024865],
+            "bien_dm": [0.029255, 0.083613],
+            "chg_loyers": [0.024325, 0.069523],
+            "chg_autres": [0.074469, 0.212839]
+          }
+        }
+      ],
+      "annee": 2023
+    },
+    {
+      "id": "cds_medicaux",
+      "libelle": "Centres de santé médicaux et polyvalents",
+      "applique_a": ["cds_medicaux"],
+      "description": "IGAS (charges de personnel des centres de santé pluriprofessionnels) et Insee, Ésane 2023, sous-classe 8621Z.",
+      "composantes": [
+        {
+          "valeurs": {"sal_prive": 0.567236, "prelevements": 0.221766},
+          "unite": "part",
+          "annee": 2023,
+          "statut": "estime",
+          "source": "igas_cds_2025",
+          "reference": "Annexes du rapport, p. 124 du PDF (part des charges de personnel dans les charges d’exploitation, centres pluriprofessionnels de l’échantillon e-CDS : médiane, premier décile, troisième quartile) ; extrait sources/igas/cds-pluriprofessionnels-2025-annexes-extrait.txt ; Ésane 2023, compte de résultat au niveau groupe, colonne 861",
+          "date_controle": null,
+          "methode": "Les praticiens des centres de santé sont salariés : la rémunération des centres va d’abord aux salaires. Charges de personnel = 78,9 % des recettes (médiane de la part des charges de personnel dans les charges d’exploitation des centres pluriprofessionnels, IGAS ; fourchette du premier décile, 57,7 %, au troisième quartile, 85,2 %), en supposant les recettes égales aux charges ; partage entre salaires et cotisations patronales selon le ratio du groupe Ésane 861, activités hospitalières (charges patronales = 28,1 % des frais de personnel). Hypothèse : le ratio des centres pluriprofessionnels vaut pour les centres médicaux et polyvalents.",
+          "fourchette": {"sal_prive": [0.414822, 0.612527], "prelevements": [0.162178, 0.239473]}
+        },
+        {
+          "valeurs": {
+            "prelevements": 0.027662,
+            "amortissements": 0.029234,
+            "bien_consommables": 0.035207,
+            "chg_loyers": 0.029274,
+            "chg_autres": 0.089621
+          },
+          "unite": "part",
+          "annee": 2023,
+          "statut": "estime",
+          "source": "insee_esane_2023",
+          "reference": "Ésane 2023, principales caractéristiques au niveau sous-classe, ligne 1461 (8621Z — Activité des médecins généralistes) ; Ésane 2023, compte de résultat au niveau groupe, colonne 862",
+          "date_controle": "2026-12-08",
+          "methode": "Autres charges (21,1 % des recettes) réparties comme les charges hors personnel et hors revenu du praticien du secteur libéral correspondant (Ésane 8621Z) : impôts et taxes, amortissements, achats, locations et autres charges externes. Hypothèse : même structure en centre qu’en cabinet.",
+          "fourchette": {
+            "prelevements": [0.019403, 0.055456],
+            "amortissements": [0.020506, 0.058607],
+            "bien_consommables": [0.024695, 0.070582],
+            "chg_loyers": [0.020534, 0.058688],
+            "chg_autres": [0.062862, 0.179668]
+          }
         }
       ],
       "annee": 2023

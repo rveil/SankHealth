@@ -229,7 +229,7 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       await page.waitForSelector('[data-noeud="chu_aphp"]');
       assert.equal(parametres().get('entite'), 'chu_chr');
       assert.equal(parametres().get('selection'), 'chu_hcl');
-      // catégorie de la vue détaillée (CLCC, version 0.30.4) : sélectionnée sans zoom
+      // catégorie de la vue détaillée (CLCC, version 0.31.2) : sélectionnée sans zoom
       await page.goto(env.adresse + '?entite=clcc');
       await page.waitForSelector('[data-noeud="clcc"]');
       assert.equal(parametres().get('isoler'), null);

@@ -361,7 +361,7 @@ export function creerNiveauxFinanceurs(donnees, M) {
   }
 
   // Financeurs du diagramme décomposés dans la vue détaillée des financeurs
-  // (« Affichage > Détails », version 0.30.4) : ceux dont un financeur détaillé
+  // (« Affichage > Détails », version 0.31.2) : ceux dont un financeur détaillé
   // est masqué (Sécurité sociale, État et collectivités : ses régimes) ou qui
   // ont des composantes (organismes complémentaires : leurs familles). La vue
   // détaillée montre ainsi les niveaux qu'affichent les zooms.

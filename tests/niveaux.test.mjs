@@ -6,6 +6,7 @@
 // fictifs : ils servent à exercer le mécanisme, pas à décrire la réalité.
 
 import test from 'node:test';
+import { calculer as calculerEC } from '../outils/exercice-coordonne.mjs';
 import assert from 'node:assert/strict';
 import { chargerTout, chargerReference, ANNEES } from './aides.mjs';
 import { creerModele } from '../src/modele.js';
@@ -113,7 +114,11 @@ test('niveau 2 : membres par parts (ATIH, DREES) et par sous-postes (DREES), sta
   assert.ok(ms25.autres && ms25.autres.k > 0 && ms25.autres.k < 0.2, 'autres spécialités : reste de l’offreur');
   for (const m of ms25.membres) assert.equal(m.prov.statut, 'calcule', m.id);
   const oph = ms25.membres.find(m => m.id === 'spec_ophtalmologie');
-  assert.ok(Math.abs(oph.valeur - 2.307) < 2e-5, 'ophtalmologie 2025 : 2 307 M€ (fiche 12, tableau 2)');
+  // part de la fiche 12 (2 307 M€ sur le poste entier) appliquée à l'offreur diminué des centres de santé
+  // et des structures territoriales (catégorie « Structures d’exercice coordonné »)
+  const ret = calculerEC().retraits.ms['2025'], tot = f => f.amo + f.etat + f.amc + f.menages;
+  const ms = tot(donnees.consommation.offreurs.find(o => o.id === 'ms').financement.par_annee['2025']);
+  assert.ok(Math.abs(oph.valeur - 2.307 * ms / (ms + tot(ret))) < 2e-5, 'ophtalmologie 2025 : 2 307 M€ (fiche 12, tableau 2), hors structures d’exercice coordonné');
   // 2021 à 2024 : éditions antérieures de la fiche, structure ramenée au total de l'édition 2026 (calculé)
   for (const a of [2021, 2022, 2023, 2024]) {
     const d = N.membresAnnee('ms', a);
@@ -130,7 +135,9 @@ test('niveau 2 : membres par parts (ATIH, DREES) et par sous-postes (DREES), sta
   const mg25 = N.membresAnnee('mg', 2025);
   assert.deepEqual(mg25.membres.map(m => m.id), ['mg_hors_mep', 'mg_mep']);
   assert.ok(Math.abs(somme(mg25.membres.map(m => m.k)) - 1) < 1e-9);
-  assert.ok(Math.abs(mg25.membres[1].valeur - 0.659) < 2e-5, 'MEP 2025 : 659 M€ (fiche 11, tableau 4)');
+  const retMg = calculerEC().retraits.mg['2025'];
+  const mg = tot(donnees.consommation.offreurs.find(o => o.id === 'mg').financement.par_annee['2025']);
+  assert.ok(Math.abs(mg25.membres[1].valeur - 0.659 * mg / (mg + tot(retMg))) < 2e-5, 'MEP 2025 : 659 M€ (fiche 11, tableau 4), hors structures d’exercice coordonné');
   for (const m of mg25.membres) assert.equal(m.prov.statut, 'calcule', m.id);
   const mg23 = N.membresAnnee('mg', 2023);
   assert.deepEqual(mg23.membres.map(m => m.id), ['mg_hors_mep', 'mg_mep']);

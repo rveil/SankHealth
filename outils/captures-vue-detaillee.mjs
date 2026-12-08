@@ -1,5 +1,5 @@
 // Captures d'écran de la vue détaillée de la vue d'ensemble (« Affichage >
-// Détails », version 0.30.4) : régimes et familles de complémentaires dans la
+// Détails », version 0.31.2) : régimes et familles de complémentaires dans la
 // colonne des financeurs, catégories des familles d'un seul type (ESPIC et
 // CLCC, transports) dans celle des offreurs, sélection et zoom d'un de ces
 // blocs, fiche « CHU et CHR », tableau des flux ; à 1440, 1280 et 1024 px et

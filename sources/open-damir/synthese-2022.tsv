@@ -1,0 +1,15 @@
+champ	poste	depense_meur	depassement_meur	base_meur	rembourse_amo_meur	rembourse_c2s_meur	part_amo	part_c2s	part_reste
+actes	dentaire	1838.5	620.3	987.6	679.2	228.7	0.369	0.124	0.506
+actes	medecin_generaliste	285.7	0.1	237.7	228.3	7.2	0.799	0.025	0.176
+actes	medecin_specialiste	352.4	0.1	305.5	260.9	10.4	0.740	0.029	0.230
+actes	infirmier	189.4	0.0	169.3	172.8	1.3	0.912	0.007	0.081
+actes	auxiliaires_hors_infirmiers	79.8	0.0	76.0	51.4	4.5	0.645	0.056	0.299
+actes	sage_femme	9.7	0.0	8.1	7.8	0.3	0.805	0.029	0.166
+actes	kinesitherapeute	4.9	0.1	4.4	3.5	0.1	0.716	0.026	0.258
+actes	autres	27.5	0.0	24.7	23.6	0.8	0.860	0.030	0.110
+forfait	rfs	78.1	0.0	73.0	78.1	0.0	1.000	0.000	0.000
+forfait	fpmt_rosp	25.6	0.0	25.4	25.6	0.0	1.000	0.000	0.000
+forfait	article51	15.5	0.0	10.9	15.5	0.0	1.000	0.000	0.000
+forfait	autres_forfaits	1.0	0.0	0.2	1.0	0.0	1.000	0.000	0.000
+hors_centres	remuneration_cpts_1927	88.4	0.0	68.3	88.4	0.0	1.000	0.000	0.000
+actes	total	2787.9	620.7	1813.2	1427.5	253.2	0.512	0.091	0.397

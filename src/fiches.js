@@ -2,7 +2,7 @@
 // data/textes.json. Partagé par la fiche et l'export des données.
 
 // Composition publiée d'un nœud (organismes.json, champ « composition » d'un
-// organisme qui s'y rattache ; version 0.30.4 : 31 des 32 CHR sont des CHU),
+// organisme qui s'y rattache ; version 0.31.2 : 31 des 32 CHR sont des CHU),
 // lue dans les données plutôt qu'écrite à la main.
 const NB = '\u00a0';
 function compositions(organismes, id) {

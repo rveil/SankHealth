@@ -115,7 +115,7 @@ Dossier `zoom/`, produit par `node outils/captures-zoom.mjs` (échelle 2, mouvem
 | `17-fenetre-offreurs` | Fenêtre du bouton « i » des offreurs de soins (version 0.24.0) : arborescence famille › type › détail, nombre de niveaux, pastilles (`?panneau=colonne-offreurs`). |
 | `18-fenetre-modes` | Fenêtre du bouton « i » des modes de rémunération : offreurs qui en ont, nombre de modes (`?panneau=colonne-modes`). |
 
-# Vue détaillée de la vue d'ensemble — version 0.30.4
+# Vue détaillée de la vue d'ensemble — version 0.31.2
 
 Dossier `vue-detaillee/`, produit par `node outils/captures-vue-detaillee.mjs` (échelle 2, mouvement réduit). Ordinateur 1440 × 900, 1280 × 800 et 1024 × 800 ; téléphone 390 × 844.
 

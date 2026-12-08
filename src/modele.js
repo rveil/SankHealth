@@ -145,11 +145,13 @@ export function creerModele(donnees) {
   // finAn(année) : montants par financeur détaillé ; montant(année) : total (Md€).
   const ACTEURS = [
     ...C.offreurs.map(o => ({
-      id: o.id, label: o.libelle, col: 1, cat: o.categorie,
+      id: o.id, label: o.libelle, court: o.court || null, col: 1, cat: o.categorie,
       finAn: y => financementAnnee(o.financement, y),
       prof: profilDe[o.id] ? profilDe[o.id].valeurs : {},
       pFin: provenance(o.financement), dProf: profilDe[o.id] ? profilDe[o.id].detail : {},
       methodeFin: o.financement.methode || null,
+      // fourchette du montant de l'offreur, par année (Md€) : structures d'exercice coordonné
+      fourchetteAn: y => (o.financement.fourchette_par_annee && o.financement.fourchette_par_annee[y]) || null,
     })),
     ...E.intermediaires.map(i => ({
       id: i.id, label: i.libelle, col: 2, cat: i.categorie, interm: true, color: i.couleur, finAn: () => null,
@@ -187,6 +189,12 @@ export function creerModele(donnees) {
       return { statut: d.postes.length > 1 ? 'calcule' : 'officiel', controle: o.financement.date_controle || null };
     }));
   }
+  // Regroupement dont le total est publié (structures d'exercice coordonné :
+  // poste p21400 et lignes « Structures territoriales » de la DREES) alors que
+  // le partage entre ses offreurs et par financeur est estimé : le nœud prend
+  // la provenance du total, ses flux restent estimés et sans fourchette.
+  const TOTAL_REGROUPEMENT = {};
+  for (const r of C.regroupements_offreurs) if (r.total) TOTAL_REGROUPEMENT[r.id] = provenance(r.total);
   const AGG_DEST = E.regroupements_destinations.map(d => ({ id: d.id, label: d.libelle, group: d.famille, order: d.ordre, importPart: IMPORTS[d.id] }));
   const GROUP_TO_AGG = Object.fromEntries(AGG_DEST.map(d => [d.group, d.id]));
   const AGG_DEST_MAP = {};
@@ -212,7 +220,7 @@ export function creerModele(donnees) {
     DESTINATIONS.forEach((d, i) => { nodes[d.id] = { id: d.id, label: d.label, kind: 'dest', col: 3, group: d.group, importPart: d.importPart || 0, value: 0, order: i }; });
     ACTEURS.forEach((a, i) => {
       if (!inP(a)) return;
-      nodes[a.id] = { id: a.id, label: a.label, kind: a.interm ? 'interm' : 'acteur', col: a.col, cat: a.cat, color: a.color || null, value: 0, order: i, blockOrder: CATS[a.cat] && CATS[a.cat].ordre };
+      nodes[a.id] = { id: a.id, label: a.label, ...(a.court ? { court: a.court } : {}), kind: a.interm ? 'interm' : 'acteur', col: a.col, cat: a.cat, color: a.color || null, value: 0, order: i, blockOrder: CATS[a.cat] && CATS[a.cat].ordre };
     });
     // Financeur majoritaire d'un offreur (attribution des flux en aval).
     const finAgr = {};
@@ -230,13 +238,15 @@ export function creerModele(donnees) {
       if (!m) throw new Error(`${a.id} : financement absent pour ${year}`);
       const prov = a.pFin;
       const agr = finAgr[a.id] = agreger(m);
-      nodes[a.id].value = sommeValeurs(m);
+      const total = nodes[a.id].value = sommeValeurs(m);
+      // fourchette du montant de l'offreur : bornes réparties au prorata des financeurs
+      const fo = a.fourchetteAn ? a.fourchetteAn(year) : null;
       FINANCEURS.forEach(f => {
         const val = agr[f.id];
         if (val < SEUIL_FINANCEMENT) return;
         nodes[f.id].value += val;
         const detail = Object.fromEntries(f.composantes.map(c => [c, m[c] || 0]));
-        links.push({ a: f.id, b: a.id, value: val, financeur: f.id, group: null, kind: 'fin', prov, detail });
+        links.push({ a: f.id, b: a.id, value: val, financeur: f.id, group: null, kind: 'fin', prov, detail, ...(fo && total ? { bas: val * fo[0] / total, haut: val * fo[1] / total } : {}) });
       });
     });
 
@@ -363,6 +373,11 @@ export function creerModele(donnees) {
     // financement d'un regroupement : provenance du regroupement (voir PROV_REGROUPEMENT)
     base.links.forEach(l => { if (l.kind === 'fin' && PROV_REGROUPEMENT[l.b]) l.prov = PROV_REGROUPEMENT[l.b]; });
     AGG_ACTEURS.forEach(a => { if (base.nodes[a.id] && PROV_REGROUPEMENT[a.id]) base.nodes[a.id].prov = PROV_REGROUPEMENT[a.id]; });
+    for (const [id, prov] of Object.entries(TOTAL_REGROUPEMENT)) {
+      if (!base.nodes[id]) continue;
+      base.nodes[id].prov = prov;
+      base.links.forEach(l => { if (l.b === id || l.a === id) { delete l.bas; delete l.haut; } });
+    }
     return base;
   }
 
@@ -632,7 +647,7 @@ export function creerModele(donnees) {
   return {
     YEARS, DEFAULT_YEAR, NIVEAUX, MODES, FINANCEURS_NIV, FINANCEURS, FIN_IDS, FIN_DETAIL, SECU_SET, CATS, GROUPS, DESTINATIONS, ACTEURS, PERIMETRES, PROFESSIONS,
     AGG_ACTEURS, AGG_DEST, AGG_ACTEUR_MAP, SO, ID_NON_REPARTI, ID_EXCEDENT, ID_ECART_ONDAM,
-    IMPORTS, IMPORTS_F, PROFILS, ONDAM_FINANCEUR,
+    IMPORTS, IMPORTS_F, PROFILS, ONDAM_FINANCEUR, TOTAL_REGROUPEMENT,
     buildGraph, buildBase, buildOndam, importations, importationsFourchette, ecartsProfils, sourcesEmploi,
   };
 }

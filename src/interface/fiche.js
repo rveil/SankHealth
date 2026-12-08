@@ -22,6 +22,7 @@ import { estOrganisme, decomposerEntite, idEntiteOrganisme } from '../organismes
 import { ParOrganisme, BlocOrganisme, contenuFicheOrganisme } from './organismes.js';
 import { verificationsDuBloc, regrouperVerifications } from '../sources-methodes.js';
 import { ecartsDuBloc } from '../ecarts.js';
+import { reperesDuNoeud, sourcesDesReperes } from '../exercice-coordonne.js';
 
 // « de la CSBM », « de l'ONDAM », « de la DCSi »
 export function dePerimetre(libelle) {
@@ -107,7 +108,9 @@ export function contenuFiche(app, id) {
     perspective: perspectiveDuNoeud(app, id, base),
     ecarts: S.perimetre === 'csbm' && !niveau2 ? ecartsDuNoeud(app, n) : null,
     flux, fluxTitre, couleur: app.nodeColor(n),
-    sources: [...new Set([...(niveau2 ? niveau2.sources : []), ...(finInfo ? finInfo.sources : []), ...(modes && modes.source ? [modes.source] : []), ...sourcesFiche(modele, n, texte, S.perimetre), ...sourcesOrganismes])].map(s => ({ id: s, ...donnees.sources.sources[s] })).filter(s => s.libelle),
+    // structures d'exercice coordonné : totaux publiés et repères hors champ (version 0.31.0)
+    reperes: S.perimetre === 'csbm' && !niveau2 ? reperesDuNoeud(donnees, id, S.year, n.value) : null,
+    sources: [...new Set([...(niveau2 ? niveau2.sources : []), ...(S.perimetre === 'csbm' ? sourcesDesReperes(donnees, id) : []), ...(finInfo ? finInfo.sources : []), ...(modes && modes.source ? [modes.source] : []), ...sourcesFiche(modele, n, texte, S.perimetre), ...sourcesOrganismes])].map(s => ({ id: s, ...donnees.sources.sources[s] })).filter(s => s.libelle),
     // sources de vérification (version 0.28.0) et écarts signalés sur la page « Écarts et incohérences »
     verifications: verificationsDuBloc(donnees, id, S.year),
     ecartsSignales: ecartsDuBloc(donnees, id),
@@ -385,6 +388,7 @@ export function Fiche({ fiche, fermer, app, filtre = null, repliee = false, depl
         ${fiche.aValider ? html`<p class="a-valider">Texte provisoire, en attente de validation.</p>` : null}
         ${fiche.ecarts ? html`<div class="ecart"><strong>Écart de répartition.</strong> ${fiche.ecarts.intro}
           ${fiche.ecarts.lignes.length ? html`<ul>${fiche.ecarts.lignes.map(l => html`<li>${l}</li>`)}</ul>` : null}</div>` : null}
+        ${fiche.reperes ? html`<${Reperes} r=${fiche.reperes} sources=${app ? app.props.donnees.sources : {}} annee=${app ? app.state.year : null} />` : null}
         ${fiche.modes ? html`<${ModesRemuneration} m=${fiche.modes} app=${app} />` : null}
         ${fiche.perspective ? html`<${Perspective} p=${fiche.perspective} />` : null}
         ${fiche.organismes && app ? html`<${ParOrganisme} dec=${fiche.organismes} app=${app} />` : null}
@@ -414,6 +418,38 @@ export function Fiche({ fiche, fermer, app, filtre = null, repliee = false, depl
         </div>` : null}
       </div>
   <//>`;
+}
+
+// Rubrique « Totaux publiés et repères hors champ » (structures d'exercice coordonné).
+function Reperes({ r, sources, annee }) {
+  const md = v => (Math.abs(v) >= 1 ? fmt(v) : fmtPrecis(v));
+  // source : forme courte de l'organisme et édition ; titre complet et référence au survol
+  const src = id => {
+    const x = sources.sources ? sources.sources[id] : null, o = x && sources.organismes && sources.organismes[x.organisme];
+    return x ? `${o ? o.court : x.organisme}, ${x.edition}` : id;
+  };
+  return html`<div class="hf-reperes">
+    ${r.totaux.length ? html`<div class="rubrique">Totaux publiés · ${annee}</div>
+      <div class="flux">${r.totaux.map(t => html`<div class="flux-ligne"><span class="flux-nom">${t.libelle}</span><span class="flux-valeur hf-num">${md(t.valeur)} ${pastille(t.prov.statut)}</span></div>`)}</div>
+      ${r.methodeTotal ? html`<p class="hf-perspective-note">${r.methodeTotal}</p>` : null}` : null}
+    ${r.series.length ? html`<div class="rubrique">Repères hors champ · montants versés</div>
+      ${r.description ? html`<p class="hf-perspective-note">${r.description}</p>` : null}
+      ${r.series.map(s => html`<section class="hf-repere-serie" data-repere=${s.id} aria-label=${s.libelle}>
+        <h4>${s.libelle}</h4>
+        <p class="hf-perspective-note">${s.champ}</p>
+        <table class="hf-reperes-table">
+          <caption class="hf-invisible">${s.libelle}</caption>
+          <thead><tr><th scope="col">Année</th><th scope="col">Montant</th><th scope="col">Source</th></tr></thead>
+          <tbody>${s.valeurs.map(v => html`<tr class=${v.annee === annee ? 'annee-vue' : ''}>
+            <th scope="row" class="hf-num">${v.annee}</th>
+            <td class="hf-num">${md(v.valeur)} ${pastille(v.prov.statut)}</td>
+            <td><span title=${(sources.sources && sources.sources[v.source] ? sources.sources[v.source].libelle + ' — ' : '') + v.reference}>${src(v.source)}</span></td>
+          </tr>`)}</tbody>
+        </table>
+        ${s.comparaison ? html`<p class="ecart hf-ecart-champ"><strong>Écart de champ (${s.comparaison.annee}).</strong> ${md(s.comparaison.repere)} versés contre ${md(s.comparaison.noeud)} pour le nœud, soit ${fmtEcart(s.comparaison.ecart)}. ${s.ecart}</p>`
+          : html`<p class="hf-perspective-note"><strong>Champ.</strong> ${s.ecart}</p>`}
+      </section>`)}` : null}
+  </div>`;
 }
 
 // Rubrique « Modes de rémunération » de la fiche d'un offreur.

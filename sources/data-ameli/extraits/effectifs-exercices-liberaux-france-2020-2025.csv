@@ -1,0 +1,457 @@
+annee;profession_sante;type_exercice_liberal;libelle_type_exercice_liberal;effectif
+2020;Allergologues;1;libéral exclusif;147
+2020;Allergologues;2;libéral mixte;56
+2021;Allergologues;1;libéral exclusif;148
+2021;Allergologues;2;libéral mixte;58
+2022;Allergologues;1;libéral exclusif;164
+2022;Allergologues;2;libéral mixte;67
+2023;Allergologues;1;libéral exclusif;190
+2023;Allergologues;2;libéral mixte;73
+2024;Allergologues;1;libéral exclusif;198
+2024;Allergologues;2;libéral mixte;79
+2025;Allergologues;1;libéral exclusif;204
+2025;Allergologues;2;libéral mixte;80
+2020;Anesthésistes-réanimateurs;1;libéral exclusif;3283
+2020;Anesthésistes-réanimateurs;2;libéral mixte;458
+2021;Anesthésistes-réanimateurs;1;libéral exclusif;3324
+2021;Anesthésistes-réanimateurs;2;libéral mixte;441
+2022;Anesthésistes-réanimateurs;1;libéral exclusif;3364
+2022;Anesthésistes-réanimateurs;2;libéral mixte;451
+2023;Anesthésistes-réanimateurs;1;libéral exclusif;3407
+2023;Anesthésistes-réanimateurs;2;libéral mixte;455
+2024;Anesthésistes-réanimateurs;1;libéral exclusif;3469
+2024;Anesthésistes-réanimateurs;2;libéral mixte;477
+2025;Anesthésistes-réanimateurs;1;libéral exclusif;3511
+2025;Anesthésistes-réanimateurs;2;libéral mixte;493
+2020;Autres médecins;1;libéral exclusif;692
+2020;Autres médecins;2;libéral mixte;339
+2021;Autres médecins;1;libéral exclusif;705
+2021;Autres médecins;2;libéral mixte;345
+2022;Autres médecins;1;libéral exclusif;722
+2022;Autres médecins;2;libéral mixte;340
+2023;Autres médecins;1;libéral exclusif;767
+2023;Autres médecins;2;libéral mixte;341
+2024;Autres médecins;1;libéral exclusif;810
+2024;Autres médecins;2;libéral mixte;359
+2025;Autres médecins;1;libéral exclusif;854
+2025;Autres médecins;2;libéral mixte;371
+2020;Cardiologues;1;libéral exclusif;3139
+2020;Cardiologues;2;libéral mixte;1718
+2021;Cardiologues;1;libéral exclusif;3180
+2021;Cardiologues;2;libéral mixte;1694
+2022;Cardiologues;1;libéral exclusif;3267
+2022;Cardiologues;2;libéral mixte;1676
+2023;Cardiologues;1;libéral exclusif;3345
+2023;Cardiologues;2;libéral mixte;1646
+2024;Cardiologues;1;libéral exclusif;3377
+2024;Cardiologues;2;libéral mixte;1641
+2025;Cardiologues;1;libéral exclusif;3423
+2025;Cardiologues;2;libéral mixte;1666
+2020;Chirurgiens;1;libéral exclusif;4907
+2020;Chirurgiens;2;libéral mixte;2474
+2021;Chirurgiens;1;libéral exclusif;5024
+2021;Chirurgiens;2;libéral mixte;2472
+2022;Chirurgiens;1;libéral exclusif;5161
+2022;Chirurgiens;2;libéral mixte;2502
+2023;Chirurgiens;1;libéral exclusif;5313
+2023;Chirurgiens;2;libéral mixte;2522
+2024;Chirurgiens;1;libéral exclusif;5441
+2024;Chirurgiens;2;libéral mixte;2562
+2025;Chirurgiens;1;libéral exclusif;5526
+2025;Chirurgiens;2;libéral mixte;2608
+2020;Chirurgiens-dentistes (hors spécialistes d'orthopédie dento-faciale - ODF);1;libéral exclusif;33637
+2020;Chirurgiens-dentistes (hors spécialistes d'orthopédie dento-faciale - ODF);2;libéral mixte;1435
+2021;Chirurgiens-dentistes (hors spécialistes d'orthopédie dento-faciale - ODF);1;libéral exclusif;33883
+2021;Chirurgiens-dentistes (hors spécialistes d'orthopédie dento-faciale - ODF);2;libéral mixte;1461
+2022;Chirurgiens-dentistes (hors spécialistes d'orthopédie dento-faciale - ODF);1;libéral exclusif;34168
+2022;Chirurgiens-dentistes (hors spécialistes d'orthopédie dento-faciale - ODF);2;libéral mixte;1544
+2023;Chirurgiens-dentistes (hors spécialistes d'orthopédie dento-faciale - ODF);1;libéral exclusif;34520
+2023;Chirurgiens-dentistes (hors spécialistes d'orthopédie dento-faciale - ODF);2;libéral mixte;1667
+2024;Chirurgiens-dentistes (hors spécialistes d'orthopédie dento-faciale - ODF);1;libéral exclusif;35147
+2024;Chirurgiens-dentistes (hors spécialistes d'orthopédie dento-faciale - ODF);2;libéral mixte;1896
+2025;Chirurgiens-dentistes (hors spécialistes d'orthopédie dento-faciale - ODF);1;libéral exclusif;35966
+2025;Chirurgiens-dentistes (hors spécialistes d'orthopédie dento-faciale - ODF);2;libéral mixte;2099
+2020;Chirurgiens-dentistes spécialistes d'orthopédie dento-faciale (ODF);1;libéral exclusif;1845
+2020;Chirurgiens-dentistes spécialistes d'orthopédie dento-faciale (ODF);2;libéral mixte;271
+2021;Chirurgiens-dentistes spécialistes d'orthopédie dento-faciale (ODF);1;libéral exclusif;1842
+2021;Chirurgiens-dentistes spécialistes d'orthopédie dento-faciale (ODF);2;libéral mixte;272
+2022;Chirurgiens-dentistes spécialistes d'orthopédie dento-faciale (ODF);1;libéral exclusif;1839
+2022;Chirurgiens-dentistes spécialistes d'orthopédie dento-faciale (ODF);2;libéral mixte;266
+2023;Chirurgiens-dentistes spécialistes d'orthopédie dento-faciale (ODF);1;libéral exclusif;1814
+2023;Chirurgiens-dentistes spécialistes d'orthopédie dento-faciale (ODF);2;libéral mixte;280
+2024;Chirurgiens-dentistes spécialistes d'orthopédie dento-faciale (ODF);1;libéral exclusif;1800
+2024;Chirurgiens-dentistes spécialistes d'orthopédie dento-faciale (ODF);2;libéral mixte;283
+2025;Chirurgiens-dentistes spécialistes d'orthopédie dento-faciale (ODF);1;libéral exclusif;1788
+2025;Chirurgiens-dentistes spécialistes d'orthopédie dento-faciale (ODF);2;libéral mixte;296
+2020;Dermatologues;1;libéral exclusif;1965
+2020;Dermatologues;2;libéral mixte;725
+2021;Dermatologues;1;libéral exclusif;1901
+2021;Dermatologues;2;libéral mixte;691
+2022;Dermatologues;1;libéral exclusif;1878
+2022;Dermatologues;2;libéral mixte;667
+2023;Dermatologues;1;libéral exclusif;1820
+2023;Dermatologues;2;libéral mixte;646
+2024;Dermatologues;1;libéral exclusif;1801
+2024;Dermatologues;2;libéral mixte;633
+2025;Dermatologues;1;libéral exclusif;1816
+2025;Dermatologues;2;libéral mixte;618
+2020;Endocrinologues;1;libéral exclusif;503
+2020;Endocrinologues;2;libéral mixte;329
+2021;Endocrinologues;1;libéral exclusif;514
+2021;Endocrinologues;2;libéral mixte;332
+2022;Endocrinologues;1;libéral exclusif;532
+2022;Endocrinologues;2;libéral mixte;318
+2023;Endocrinologues;1;libéral exclusif;534
+2023;Endocrinologues;2;libéral mixte;314
+2024;Endocrinologues;1;libéral exclusif;538
+2024;Endocrinologues;2;libéral mixte;315
+2025;Endocrinologues;1;libéral exclusif;548
+2025;Endocrinologues;2;libéral mixte;313
+2020;Ensemble des auxiliaires médicaux;1;libéral exclusif;198256
+2020;Ensemble des auxiliaires médicaux;2;libéral mixte;7087
+2021;Ensemble des auxiliaires médicaux;1;libéral exclusif;201314
+2021;Ensemble des auxiliaires médicaux;2;libéral mixte;6955
+2022;Ensemble des auxiliaires médicaux;1;libéral exclusif;204125
+2022;Ensemble des auxiliaires médicaux;2;libéral mixte;7173
+2023;Ensemble des auxiliaires médicaux;1;libéral exclusif;207866
+2023;Ensemble des auxiliaires médicaux;2;libéral mixte;7344
+2024;Ensemble des auxiliaires médicaux;1;libéral exclusif;211556
+2024;Ensemble des auxiliaires médicaux;2;libéral mixte;7601
+2025;Ensemble des auxiliaires médicaux;1;libéral exclusif;215740
+2025;Ensemble des auxiliaires médicaux;2;libéral mixte;7717
+2020;Ensemble des chirurgiens-dentistes;1;libéral exclusif;35482
+2020;Ensemble des chirurgiens-dentistes;2;libéral mixte;1706
+2021;Ensemble des chirurgiens-dentistes;1;libéral exclusif;35725
+2021;Ensemble des chirurgiens-dentistes;2;libéral mixte;1733
+2022;Ensemble des chirurgiens-dentistes;1;libéral exclusif;36007
+2022;Ensemble des chirurgiens-dentistes;2;libéral mixte;1810
+2023;Ensemble des chirurgiens-dentistes;1;libéral exclusif;36334
+2023;Ensemble des chirurgiens-dentistes;2;libéral mixte;1947
+2024;Ensemble des chirurgiens-dentistes;1;libéral exclusif;36947
+2024;Ensemble des chirurgiens-dentistes;2;libéral mixte;2179
+2025;Ensemble des chirurgiens-dentistes;1;libéral exclusif;37754
+2025;Ensemble des chirurgiens-dentistes;2;libéral mixte;2395
+2020;Ensemble des médecins;1;libéral exclusif;91668
+2020;Ensemble des médecins;2;libéral mixte;21446
+2021;Ensemble des médecins;1;libéral exclusif;91263
+2021;Ensemble des médecins;2;libéral mixte;20914
+2022;Ensemble des médecins;1;libéral exclusif;91474
+2022;Ensemble des médecins;2;libéral mixte;20510
+2023;Ensemble des médecins;1;libéral exclusif;91693
+2023;Ensemble des médecins;2;libéral mixte;20197
+2024;Ensemble des médecins;1;libéral exclusif;92032
+2024;Ensemble des médecins;2;libéral mixte;20127
+2025;Ensemble des médecins;1;libéral exclusif;93009
+2025;Ensemble des médecins;2;libéral mixte;20342
+2020;Ensemble des médecins généralistes;1;libéral exclusif;53343
+2020;Ensemble des médecins généralistes;2;libéral mixte;4604
+2021;Ensemble des médecins généralistes;1;libéral exclusif;52694
+2021;Ensemble des médecins généralistes;2;libéral mixte;4462
+2022;Ensemble des médecins généralistes;1;libéral exclusif;52294
+2022;Ensemble des médecins généralistes;2;libéral mixte;4312
+2023;Ensemble des médecins généralistes;1;libéral exclusif;51751
+2023;Ensemble des médecins généralistes;2;libéral mixte;4228
+2024;Ensemble des médecins généralistes;1;libéral exclusif;51382
+2024;Ensemble des médecins généralistes;2;libéral mixte;4164
+2025;Ensemble des médecins généralistes;1;libéral exclusif;51704
+2025;Ensemble des médecins généralistes;2;libéral mixte;4301
+2020;Ensemble des médecins spécialistes (hors généralistes);1;libéral exclusif;38325
+2020;Ensemble des médecins spécialistes (hors généralistes);2;libéral mixte;16842
+2021;Ensemble des médecins spécialistes (hors généralistes);1;libéral exclusif;38569
+2021;Ensemble des médecins spécialistes (hors généralistes);2;libéral mixte;16452
+2022;Ensemble des médecins spécialistes (hors généralistes);1;libéral exclusif;39180
+2022;Ensemble des médecins spécialistes (hors généralistes);2;libéral mixte;16198
+2023;Ensemble des médecins spécialistes (hors généralistes);1;libéral exclusif;39942
+2023;Ensemble des médecins spécialistes (hors généralistes);2;libéral mixte;15969
+2024;Ensemble des médecins spécialistes (hors généralistes);1;libéral exclusif;40650
+2024;Ensemble des médecins spécialistes (hors généralistes);2;libéral mixte;15963
+2025;Ensemble des médecins spécialistes (hors généralistes);1;libéral exclusif;41305
+2025;Ensemble des médecins spécialistes (hors généralistes);2;libéral mixte;16041
+2020;Gynécologues médicaux et obstétriciens;1;libéral exclusif;3074
+2020;Gynécologues médicaux et obstétriciens;2;libéral mixte;1600
+2021;Gynécologues médicaux et obstétriciens;1;libéral exclusif;3027
+2021;Gynécologues médicaux et obstétriciens;2;libéral mixte;1512
+2022;Gynécologues médicaux et obstétriciens;1;libéral exclusif;3023
+2022;Gynécologues médicaux et obstétriciens;2;libéral mixte;1431
+2023;Gynécologues médicaux et obstétriciens;1;libéral exclusif;3015
+2023;Gynécologues médicaux et obstétriciens;2;libéral mixte;1363
+2024;Gynécologues médicaux et obstétriciens;1;libéral exclusif;3056
+2024;Gynécologues médicaux et obstétriciens;2;libéral mixte;1302
+2025;Gynécologues médicaux et obstétriciens;1;libéral exclusif;3074
+2025;Gynécologues médicaux et obstétriciens;2;libéral mixte;1278
+2020;Hépato-gastro-entérologues;1;libéral exclusif;1353
+2020;Hépato-gastro-entérologues;2;libéral mixte;737
+2021;Hépato-gastro-entérologues;1;libéral exclusif;1351
+2021;Hépato-gastro-entérologues;2;libéral mixte;693
+2022;Hépato-gastro-entérologues;1;libéral exclusif;1373
+2022;Hépato-gastro-entérologues;2;libéral mixte;666
+2023;Hépato-gastro-entérologues;1;libéral exclusif;1381
+2023;Hépato-gastro-entérologues;2;libéral mixte;641
+2024;Hépato-gastro-entérologues;1;libéral exclusif;1404
+2024;Hépato-gastro-entérologues;2;libéral mixte;616
+2025;Hépato-gastro-entérologues;1;libéral exclusif;1413
+2025;Hépato-gastro-entérologues;2;libéral mixte;607
+2020;Infirmiers;1;libéral exclusif;95476
+2020;Infirmiers;2;libéral mixte;2538
+2021;Infirmiers;1;libéral exclusif;96528
+2021;Infirmiers;2;libéral mixte;2571
+2022;Infirmiers;1;libéral exclusif;96651
+2022;Infirmiers;2;libéral mixte;2855
+2023;Infirmiers;1;libéral exclusif;96370
+2023;Infirmiers;2;libéral mixte;3102
+2024;Infirmiers;1;libéral exclusif;95698
+2024;Infirmiers;2;libéral mixte;3325
+2025;Infirmiers;1;libéral exclusif;95956
+2025;Infirmiers;2;libéral mixte;3479
+2020;Masseurs-kinésithérapeutes;1;libéral exclusif;69725
+2020;Masseurs-kinésithérapeutes;2;libéral mixte;2106
+2021;Masseurs-kinésithérapeutes;1;libéral exclusif;71428
+2021;Masseurs-kinésithérapeutes;2;libéral mixte;2029
+2022;Masseurs-kinésithérapeutes;1;libéral exclusif;73612
+2022;Masseurs-kinésithérapeutes;2;libéral mixte;1998
+2023;Masseurs-kinésithérapeutes;1;libéral exclusif;76797
+2023;Masseurs-kinésithérapeutes;2;libéral mixte;1972
+2024;Masseurs-kinésithérapeutes;1;libéral exclusif;80093
+2024;Masseurs-kinésithérapeutes;2;libéral mixte;2008
+2025;Masseurs-kinésithérapeutes;1;libéral exclusif;82533
+2025;Masseurs-kinésithérapeutes;2;libéral mixte;1995
+2020;Médecins généralistes (hors médecins à expertise particulière - MEP);1;libéral exclusif;48771
+2020;Médecins généralistes (hors médecins à expertise particulière - MEP);2;libéral mixte;3815
+2021;Médecins généralistes (hors médecins à expertise particulière - MEP);1;libéral exclusif;48541
+2021;Médecins généralistes (hors médecins à expertise particulière - MEP);2;libéral mixte;3750
+2022;Médecins généralistes (hors médecins à expertise particulière - MEP);1;libéral exclusif;48485
+2022;Médecins généralistes (hors médecins à expertise particulière - MEP);2;libéral mixte;3684
+2023;Médecins généralistes (hors médecins à expertise particulière - MEP);1;libéral exclusif;48277
+2023;Médecins généralistes (hors médecins à expertise particulière - MEP);2;libéral mixte;3653
+2024;Médecins généralistes (hors médecins à expertise particulière - MEP);1;libéral exclusif;48139
+2024;Médecins généralistes (hors médecins à expertise particulière - MEP);2;libéral mixte;3636
+2025;Médecins généralistes (hors médecins à expertise particulière - MEP);1;libéral exclusif;48626
+2025;Médecins généralistes (hors médecins à expertise particulière - MEP);2;libéral mixte;3826
+2020;Médecins généralistes à expertise particulière (MEP);1;libéral exclusif;4572
+2020;Médecins généralistes à expertise particulière (MEP);2;libéral mixte;789
+2021;Médecins généralistes à expertise particulière (MEP);1;libéral exclusif;4153
+2021;Médecins généralistes à expertise particulière (MEP);2;libéral mixte;712
+2022;Médecins généralistes à expertise particulière (MEP);1;libéral exclusif;3809
+2022;Médecins généralistes à expertise particulière (MEP);2;libéral mixte;628
+2023;Médecins généralistes à expertise particulière (MEP);1;libéral exclusif;3474
+2023;Médecins généralistes à expertise particulière (MEP);2;libéral mixte;575
+2024;Médecins généralistes à expertise particulière (MEP);1;libéral exclusif;3243
+2024;Médecins généralistes à expertise particulière (MEP);2;libéral mixte;528
+2025;Médecins généralistes à expertise particulière (MEP);1;libéral exclusif;3078
+2025;Médecins généralistes à expertise particulière (MEP);2;libéral mixte;475
+2020;Médecins nucléaires;1;libéral exclusif;194
+2020;Médecins nucléaires;2;libéral mixte;181
+2021;Médecins nucléaires;1;libéral exclusif;209
+2021;Médecins nucléaires;2;libéral mixte;198
+2022;Médecins nucléaires;1;libéral exclusif;220
+2022;Médecins nucléaires;2;libéral mixte;221
+2023;Médecins nucléaires;1;libéral exclusif;238
+2023;Médecins nucléaires;2;libéral mixte;230
+2024;Médecins nucléaires;1;libéral exclusif;246
+2024;Médecins nucléaires;2;libéral mixte;237
+2025;Médecins nucléaires;1;libéral exclusif;262
+2025;Médecins nucléaires;2;libéral mixte;245
+2020;Médecins pathologistes;1;libéral exclusif;547
+2020;Médecins pathologistes;2;libéral mixte;79
+2021;Médecins pathologistes;1;libéral exclusif;553
+2021;Médecins pathologistes;2;libéral mixte;79
+2022;Médecins pathologistes;1;libéral exclusif;557
+2022;Médecins pathologistes;2;libéral mixte;78
+2023;Médecins pathologistes;1;libéral exclusif;554
+2023;Médecins pathologistes;2;libéral mixte;78
+2024;Médecins pathologistes;1;libéral exclusif;575
+2024;Médecins pathologistes;2;libéral mixte;90
+2025;Médecins pathologistes;1;libéral exclusif;565
+2025;Médecins pathologistes;2;libéral mixte;100
+2020;Médecins vasculaires;1;libéral exclusif;265
+2020;Médecins vasculaires;2;libéral mixte;84
+2021;Médecins vasculaires;1;libéral exclusif;384
+2021;Médecins vasculaires;2;libéral mixte;113
+2022;Médecins vasculaires;1;libéral exclusif;521
+2022;Médecins vasculaires;2;libéral mixte;141
+2023;Médecins vasculaires;1;libéral exclusif;662
+2023;Médecins vasculaires;2;libéral mixte;167
+2024;Médecins vasculaires;1;libéral exclusif;739
+2024;Médecins vasculaires;2;libéral mixte;202
+2025;Médecins vasculaires;1;libéral exclusif;818
+2025;Médecins vasculaires;2;libéral mixte;218
+2020;Neurologues;1;libéral exclusif;568
+2020;Neurologues;2;libéral mixte;396
+2021;Neurologues;1;libéral exclusif;586
+2021;Neurologues;2;libéral mixte;397
+2022;Neurologues;1;libéral exclusif;626
+2022;Neurologues;2;libéral mixte;387
+2023;Neurologues;1;libéral exclusif;654
+2023;Neurologues;2;libéral mixte;385
+2024;Neurologues;1;libéral exclusif;689
+2024;Neurologues;2;libéral mixte;383
+2025;Neurologues;1;libéral exclusif;726
+2025;Neurologues;2;libéral mixte;385
+2020;Néphrologues;1;libéral exclusif;321
+2020;Néphrologues;2;libéral mixte;172
+2021;Néphrologues;1;libéral exclusif;334
+2021;Néphrologues;2;libéral mixte;167
+2022;Néphrologues;1;libéral exclusif;360
+2022;Néphrologues;2;libéral mixte;162
+2023;Néphrologues;1;libéral exclusif;373
+2023;Néphrologues;2;libéral mixte;162
+2024;Néphrologues;1;libéral exclusif;384
+2024;Néphrologues;2;libéral mixte;167
+2025;Néphrologues;1;libéral exclusif;398
+2025;Néphrologues;2;libéral mixte;169
+2020;Ophtalmologues;1;libéral exclusif;3339
+2020;Ophtalmologues;2;libéral mixte;1182
+2021;Ophtalmologues;1;libéral exclusif;3255
+2021;Ophtalmologues;2;libéral mixte;1128
+2022;Ophtalmologues;1;libéral exclusif;3222
+2022;Ophtalmologues;2;libéral mixte;1100
+2023;Ophtalmologues;1;libéral exclusif;3241
+2023;Ophtalmologues;2;libéral mixte;1066
+2024;Ophtalmologues;1;libéral exclusif;3245
+2024;Ophtalmologues;2;libéral mixte;1042
+2025;Ophtalmologues;1;libéral exclusif;3276
+2025;Ophtalmologues;2;libéral mixte;1047
+2020;Orthophonistes;1;libéral exclusif;18528
+2020;Orthophonistes;2;libéral mixte;1897
+2021;Orthophonistes;1;libéral exclusif;18620
+2021;Orthophonistes;2;libéral mixte;1793
+2022;Orthophonistes;1;libéral exclusif;18959
+2022;Orthophonistes;2;libéral mixte;1723
+2023;Orthophonistes;1;libéral exclusif;19520
+2023;Orthophonistes;2;libéral mixte;1671
+2024;Orthophonistes;1;libéral exclusif;20137
+2024;Orthophonistes;2;libéral mixte;1626
+2025;Orthophonistes;1;libéral exclusif;20817
+2025;Orthophonistes;2;libéral mixte;1578
+2020;Orthoptistes;1;libéral exclusif;2344
+2020;Orthoptistes;2;libéral mixte;360
+2021;Orthoptistes;1;libéral exclusif;2434
+2021;Orthoptistes;2;libéral mixte;380
+2022;Orthoptistes;1;libéral exclusif;2505
+2022;Orthoptistes;2;libéral mixte;410
+2023;Orthoptistes;1;libéral exclusif;2641
+2023;Orthoptistes;2;libéral mixte;420
+2024;Orthoptistes;1;libéral exclusif;2774
+2024;Orthoptistes;2;libéral mixte;471
+2025;Orthoptistes;1;libéral exclusif;2962
+2025;Orthoptistes;2;libéral mixte;491
+2020;Oto-rhino-laryngologistes;1;libéral exclusif;1286
+2020;Oto-rhino-laryngologistes;2;libéral mixte;784
+2021;Oto-rhino-laryngologistes;1;libéral exclusif;1280
+2021;Oto-rhino-laryngologistes;2;libéral mixte;751
+2022;Oto-rhino-laryngologistes;1;libéral exclusif;1288
+2022;Oto-rhino-laryngologistes;2;libéral mixte;718
+2023;Oto-rhino-laryngologistes;1;libéral exclusif;1298
+2023;Oto-rhino-laryngologistes;2;libéral mixte;677
+2024;Oto-rhino-laryngologistes;1;libéral exclusif;1283
+2024;Oto-rhino-laryngologistes;2;libéral mixte;673
+2025;Oto-rhino-laryngologistes;1;libéral exclusif;1287
+2025;Oto-rhino-laryngologistes;2;libéral mixte;661
+2020;Pneumologues;1;libéral exclusif;820
+2020;Pneumologues;2;libéral mixte;383
+2021;Pneumologues;1;libéral exclusif;814
+2021;Pneumologues;2;libéral mixte;376
+2022;Pneumologues;1;libéral exclusif;831
+2022;Pneumologues;2;libéral mixte;365
+2023;Pneumologues;1;libéral exclusif;844
+2023;Pneumologues;2;libéral mixte;352
+2024;Pneumologues;1;libéral exclusif;885
+2024;Pneumologues;2;libéral mixte;338
+2025;Pneumologues;1;libéral exclusif;907
+2025;Pneumologues;2;libéral mixte;344
+2020;Psychiatres;1;libéral exclusif;3933
+2020;Psychiatres;2;libéral mixte;2224
+2021;Psychiatres;1;libéral exclusif;4004
+2021;Psychiatres;2;libéral mixte;2168
+2022;Psychiatres;1;libéral exclusif;4068
+2022;Psychiatres;2;libéral mixte;2102
+2023;Psychiatres;1;libéral exclusif;4228
+2023;Psychiatres;2;libéral mixte;2036
+2024;Psychiatres;1;libéral exclusif;4305
+2024;Psychiatres;2;libéral mixte;2003
+2025;Psychiatres;1;libéral exclusif;4371
+2025;Psychiatres;2;libéral mixte;1978
+2020;Pédiatres;1;libéral exclusif;1814
+2020;Pédiatres;2;libéral mixte;868
+2021;Pédiatres;1;libéral exclusif;1841
+2021;Pédiatres;2;libéral mixte;836
+2022;Pédiatres;1;libéral exclusif;1858
+2022;Pédiatres;2;libéral mixte;818
+2023;Pédiatres;1;libéral exclusif;1908
+2023;Pédiatres;2;libéral mixte;803
+2024;Pédiatres;1;libéral exclusif;1925
+2024;Pédiatres;2;libéral mixte;793
+2025;Pédiatres;1;libéral exclusif;1969
+2025;Pédiatres;2;libéral mixte;799
+2020;Pédicures-podologues;1;libéral exclusif;12183
+2020;Pédicures-podologues;2;libéral mixte;186
+2021;Pédicures-podologues;1;libéral exclusif;12304
+2021;Pédicures-podologues;2;libéral mixte;182
+2022;Pédicures-podologues;1;libéral exclusif;12398
+2022;Pédicures-podologues;2;libéral mixte;187
+2023;Pédicures-podologues;1;libéral exclusif;12538
+2023;Pédicures-podologues;2;libéral mixte;179
+2024;Pédicures-podologues;1;libéral exclusif;12854
+2024;Pédicures-podologues;2;libéral mixte;171
+2025;Pédicures-podologues;1;libéral exclusif;13472
+2025;Pédicures-podologues;2;libéral mixte;174
+2020;Radiologues;1;libéral exclusif;4264
+2020;Radiologues;2;libéral mixte;1186
+2021;Radiologues;1;libéral exclusif;4251
+2021;Radiologues;2;libéral mixte;1165
+2022;Radiologues;1;libéral exclusif;4274
+2022;Radiologues;2;libéral mixte;1180
+2023;Radiologues;1;libéral exclusif;4315
+2023;Radiologues;2;libéral mixte;1203
+2024;Radiologues;1;libéral exclusif;4435
+2024;Radiologues;2;libéral mixte;1242
+2025;Radiologues;1;libéral exclusif;4508
+2025;Radiologues;2;libéral mixte;1247
+2020;Radiothérapeutes;1;libéral exclusif;322
+2020;Radiothérapeutes;2;libéral mixte;133
+2021;Radiothérapeutes;1;libéral exclusif;329
+2021;Radiothérapeutes;2;libéral mixte;135
+2022;Radiothérapeutes;1;libéral exclusif;341
+2022;Radiothérapeutes;2;libéral mixte;146
+2023;Radiothérapeutes;1;libéral exclusif;344
+2023;Radiothérapeutes;2;libéral mixte;161
+2024;Radiothérapeutes;1;libéral exclusif;349
+2024;Radiothérapeutes;2;libéral mixte;177
+2025;Radiothérapeutes;1;libéral exclusif;363
+2025;Radiothérapeutes;2;libéral mixte;194
+2020;Rhumatologues;1;libéral exclusif;1045
+2020;Rhumatologues;2;libéral mixte;497
+2021;Rhumatologues;1;libéral exclusif;1044
+2021;Rhumatologues;2;libéral mixte;477
+2022;Rhumatologues;1;libéral exclusif;1028
+2022;Rhumatologues;2;libéral mixte;449
+2023;Rhumatologues;1;libéral exclusif;1016
+2023;Rhumatologues;2;libéral mixte;438
+2024;Rhumatologues;1;libéral exclusif;1007
+2024;Rhumatologues;2;libéral mixte;425
+2025;Rhumatologues;1;libéral exclusif;1000
+2025;Rhumatologues;2;libéral mixte;420
+2020;Sages-femmes;1;libéral exclusif;5466
+2020;Sages-femmes;2;libéral mixte;1332
+2021;Sages-femmes;1;libéral exclusif;5814
+2021;Sages-femmes;2;libéral mixte;1409
+2022;Sages-femmes;1;libéral exclusif;6249
+2022;Sages-femmes;2;libéral mixte;1443
+2023;Sages-femmes;1;libéral exclusif;6525
+2023;Sages-femmes;2;libéral mixte;1450
+2024;Sages-femmes;1;libéral exclusif;6721
+2024;Sages-femmes;2;libéral mixte;1469
+2025;Sages-femmes;1;libéral exclusif;7004
+2025;Sages-femmes;2;libéral mixte;1486
+2020;Stomatologues;1;libéral exclusif;544
+2020;Stomatologues;2;libéral mixte;237
+2021;Stomatologues;1;libéral exclusif;511
+2021;Stomatologues;2;libéral mixte;224
+2022;Stomatologues;1;libéral exclusif;502
+2022;Stomatologues;2;libéral mixte;213
+2023;Stomatologues;1;libéral exclusif;495
+2023;Stomatologues;2;libéral mixte;210
+2024;Stomatologues;1;libéral exclusif;489
+2024;Stomatologues;2;libéral mixte;207
+2025;Stomatologues;1;libéral exclusif;486
+2025;Stomatologues;2;libéral mixte;200

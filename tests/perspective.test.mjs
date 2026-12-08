@@ -85,7 +85,7 @@ test('index : toutes les catégories, montants et parts cohérents, état menant
     const cible = e.etat.selection || e.etat.entite;
     if (e.parent) assert.ok(e.etat.isoler && e.etat.detailler && e.etat.entite === e.parent && e.etat.selection === e.id, `${e.id} : zoom décomposé de l’offreur`);
     if (e.offreur) assert.ok(e.etat.isoler && e.etat.modes && e.etat.entite === e.offreur && e.etat.selection === e.id, `${e.id} : zoom de l’offreur par mode`);
-    // présent, ou représenté par ses catégories (transports en vue détaillée, 0.30.4)
+    // présent, ou représenté par ses catégories (transports en vue détaillée, 0.31.2)
     const ns = noeudsDeLEntite(modele, v.base, cible).map(x => v.base.nodes[x]);
     assert.ok(ns.length && ns.every(Boolean), `${e.id} : présent dans la vue ${e.etat.perimetre}`);
     const valeur = ns.reduce((s, n) => s + n.value, 0);

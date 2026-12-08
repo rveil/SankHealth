@@ -283,7 +283,7 @@ export function creerNiveaux(donnees, M) {
     return null;
   }
 
-  // Vue détaillée des offreurs (« Affichage > Détails », version 0.30.4) : le
+  // Vue détaillée des offreurs (« Affichage > Détails », version 0.31.2) : le
   // type unique d'une famille n'y ajoute rien ; s'il est détaillé en
   // catégories (« nature »: « categories » : ESPIC et CLCC, modes de
   // transport), ce sont elles qui s'affichent. Des organismes (« nature »:

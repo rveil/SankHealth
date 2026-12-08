@@ -1,4 +1,4 @@
-// Vue détaillée de la vue d'ensemble (« Affichage > Détails », version 0.30.4) :
+// Vue détaillée de la vue d'ensemble (« Affichage > Détails », version 0.31.2) :
 // mêmes niveaux que les zooms. Financeurs : régimes d'assurance maladie, État
 // et collectivités, familles de complémentaires (le niveau « assurance
 // maladie » n'est plus affiché) ; offreurs : une famille d'un seul type

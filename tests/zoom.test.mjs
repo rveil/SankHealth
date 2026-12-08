@@ -27,7 +27,7 @@ test('composantes d’office au zoom ; modes par l’en-tête du diagramme seule
   assert.equal(aDesComposantes(M, 'chu_chr', 'ondam'), false, 'pas de niveau 2 en ONDAM');
   assert.equal(aDesComposantes(M, 'agg_pharma', 'csbm'), false, 'pharmacies : pas de composantes');
   assert.equal(aDesComposantes(M, 'chu_aphp', 'csbm'), false, 'membre de niveau 2');
-  assert.equal(aDesComposantes(M, 'mode.mg.structures', 'csbm'), false, 'mode');
+  assert.equal(aDesComposantes(M, 'mode.mg.fmt', 'csbm'), false, 'mode');
   assert.equal(aDesComposantes(M, 'menages', 'csbm'), false, 'financeur simple');
   assert.equal(aDesComposantes(M, 'agg_salaires', 'csbm'), false, 'destination');
   // financeur composé : composantes en CSBM seulement (la colonne des financeurs n'est détaillée qu'en CSBM)
@@ -43,7 +43,7 @@ test('composantes d’office au zoom ; modes par l’en-tête du diagramme seule
   assert.deepEqual(etatModes(M, D, 'agg_pharma'), { entite: 'agg_pharma', isoler: true, selection: null, detailler: false, modes: true, intermediaires: false });
   const parMode = avec({ entite: 'chu_chr', isoler: true, modes: true });
   assert.deepEqual(etatModes(M, parMode, 'chu_chr'), { selection: null, detailler: true, modes: false }, 'à nouveau : retour aux composantes');
-  assert.deepEqual(etatModes(M, avec({ entite: 'mode.mg.structures', isoler: true, modes: true }), 'mode.mg.structures'), { entite: 'mg', isoler: true, selection: null, detailler: true, modes: false });
+  assert.deepEqual(etatModes(M, avec({ entite: 'mode.mg.fmt', isoler: true, modes: true }), 'mode.mg.fmt'), { entite: 'mg', isoler: true, selection: null, detailler: true, modes: false });
 });
 
 test('en-tête « Modes de rémunération » : grisé sans offreur qui en a, actif sur la sélection ou le zoom, enfoncé quand ils sont affichés', () => {
@@ -152,7 +152,7 @@ test('remonter : fil d’Ariane et Échap ; le niveau quitté reste sélectionn�
   assert.deepEqual(etatNiveauSuperieur(M, avec({ entite: 'agg_es_pub', isoler: true, detailler: true })), { entite: 'agg_es_pub', isoler: false, detailler: false, modes: false, intermediaires: false, selection: null });
   assert.equal(etatNiveauSuperieur(M, avec({ entite: 'agg_es_pub' })), null, 'hors zoom : rien à remonter');
   // un mode remonte à son offreur, par mode
-  assert.deepEqual(etatNiveauSuperieur(M, avec({ entite: 'mode.mg.structures', isoler: true, modes: true })), { entite: 'mg', isoler: true, detailler: false, modes: true, selection: 'mode.mg.structures' });
+  assert.deepEqual(etatNiveauSuperieur(M, avec({ entite: 'mode.mg.fmt', isoler: true, modes: true })), { entite: 'mg', isoler: true, detailler: false, modes: true, selection: 'mode.mg.fmt' });
   // un financeur détaillé remonte au financeur composé, décomposé
   assert.deepEqual(etatNiveauSuperieur(M, avec({ entite: 'amo', isoler: true })), { entite: 'secu', isoler: true, detailler: true, modes: false, selection: 'amo' });
   // une destination remonte à sa famille, en flux seuls : la destination n'y est pas un bloc
@@ -166,7 +166,7 @@ test('remonter : fil d’Ariane et Échap ; le niveau quitté reste sélectionn�
 test('ouvrir une entité (« Explorer », liens des fiches) : elle est sélectionnée, la fenêtre se ferme', () => {
   assert.deepEqual(etatOuverture(M, 'agg_pharma'), { entite: 'agg_pharma', isoler: false, detailler: false, modes: false, intermediaires: false, selection: null, panneau: null });
   assert.deepEqual(etatOuverture(M, 'chu_aphp'), { entite: 'chu_chr', isoler: true, detailler: true, modes: false, intermediaires: false, selection: 'chu_aphp', panneau: null });
-  assert.deepEqual(etatOuverture(M, 'mode.mg.structures'), { entite: 'mg', isoler: true, detailler: false, modes: true, intermediaires: false, selection: 'mode.mg.structures', panneau: null });
+  assert.deepEqual(etatOuverture(M, 'mode.mg.fmt'), { entite: 'mg', isoler: true, detailler: false, modes: true, intermediaires: false, selection: 'mode.mg.fmt', panneau: null });
 });
 
 test('zoom utile : pas pour le bloc déjà zoomé, ni pour l’unique financeur de l’ONDAM, ni hors du diagramme', () => {
@@ -209,9 +209,10 @@ test('adresse : sélection et zoom ont chacun la leur ; anciens liens valides ; 
   // liens des versions précédentes
   assert.equal(allerRetour('entite=ch&isoler=1&detailler=1'), 'entite=ch&isoler=1&detailler=1');
   assert.equal(allerRetour('entite=ch&isoler=1'), 'entite=ch&isoler=1&detailler=1', 'un zoom décompose toujours (0.22.0)');
-  assert.equal(allerRetour('entite=clcc'), 'entite=clcc', 'catégorie de la vue détaillée (0.30.4)');
+  assert.equal(allerRetour('entite=clcc'), 'entite=clcc', 'catégorie de la vue détaillée (0.31.2)');
   assert.equal(allerRetour('entite=ch_moins_20'), 'entite=ch_moins_20&isoler=1');
-  assert.equal(allerRetour('entite=mode.mg.structures'), 'entite=mode.mg.structures&isoler=1&modes=1');
+  assert.equal(allerRetour('entite=mode.mg.fmt'), 'entite=mode.mg.fmt&isoler=1&modes=1');
+  assert.equal(allerRetour('entite=mode.mg.structures'), 'entite=agg_exercice_coordonne', 'ancien mode des structures territoriales (0.30.0)');
 });
 
 test('navigateur : transition de zoom (décorative, brève, supprimée en mouvement réduit), fondu enchaîné sans changement de niveau, panneau à 1280 × 720', { skip: SAUT, timeout: 120000 }, async t => {

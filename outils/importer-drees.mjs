@@ -20,6 +20,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { versTexte } from './json.mjs';
+import * as EC from './exercice-coordonne.mjs';
 
 const RACINE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const EXTRAIT = 'sources/drees/cns_financement-2021-2025.csv';
@@ -203,7 +204,7 @@ export function deriverAgregats(table) {
 //     membres au prorata de leur montant pour ce financeur (statut « calcule »).
 const SEUIL_AJUSTEMENT = 2e-6;
 const LIBELLES_FINANCEURS = { amo: 'assurance maladie', etat: 'État', amc: 'organismes complémentaires', menages: 'ménages' };
-export function deriverMembres(table, consommation, financeurs = ['amo', 'etat', 'amc', 'menages']) {
+export function deriverMembres(table, consommation, financeurs = ['amo', 'etat', 'amc', 'menages'], retraitsSous = {}) {
   const ans = annees(table);
   const res = {};
   for (const g of consommation.detail_offreurs || []) {
@@ -231,6 +232,9 @@ export function deriverMembres(table, consommation, financeurs = ['amo', 'etat',
         // montant négatif publié (par exemple un reste à charge négatif) : mis à
         // zéro et reporté, par l'ajustement ci-dessous, sur les autres membres
         // financés par le même financeur (un flux du diagramme est positif)
+        // structures d'exercice coordonné : part du membre retirée (centres de santé)
+        const ret = retraitsSous[m.id] && retraitsSous[m.id][a];
+        if (ret) { for (const f of financeurs) r[f] -= ret[f] || 0; etat[m.id].retire = true; }
         for (const f of financeurs) if (r[f] < 0) { etat[m.id].negatifs.push(`${a}, ${LIBELLES_FINANCEURS[f] || f} : ${arrondi(r[f]).toString().replace('-', '−').replace('.', ',')}\u00a0Md€`); r[f] = 0; }
         etat[m.id].par_annee[a] = Object.fromEntries(Object.entries(r).map(([f, v]) => [f, arrondi(v)]));
       }
@@ -256,7 +260,7 @@ export function deriverMembres(table, consommation, financeurs = ['amo', 'etat',
       e.ajustements = [...new Set(e.ajustements)];
       res[m.id] = {
         ...e, postes: m.drees.postes,
-        statut: e.partages.length ? 'estime' : (m.drees.postes.length > 1 || e.derives.length || e.ajustements.length || e.negatifs.length ? 'calcule' : 'officiel'),
+        statut: e.partages.length || e.retire ? 'estime' : (m.drees.postes.length > 1 || e.derives.length || e.ajustements.length || e.negatifs.length ? 'calcule' : 'officiel'),
         parent: parent.libelle,
       };
     }
@@ -274,6 +278,7 @@ export function methodeMembre(d) {
   }
   if (d.partages.length) phrases.push(`La DREES ne publie, pour ce sous-poste, que le total « organismes complémentaires et ménages » (f200-f300) : il est partagé entre les deux selon la proportion du poste de « ${d.parent} » la même année (estimation, ${d.partages.length} année${d.partages.length > 1 ? 's' : ''}). Sécurité sociale et État sont repris tels quels.`);
   if (d.negatifs && d.negatifs.length) phrases.push(`Montant négatif publié par la DREES (${d.negatifs.join(' ; ')}) : mis à zéro et reporté sur les autres sous-postes du même financeur, au prorata.`);
+  if (d.retire) phrases.push('Part des centres de santé retirée (catégorie « Structures d’exercice coordonné ») : actes de la profession dans les centres d’après Open DAMIR, portés au champ des comptes de la santé (estimation).');
   if (d.ajustements.length) phrases.push(`Ajusté au financement de « ${d.parent} » (${d.ajustements.join(' ; ')}) : l’écart entre l’offreur et la somme de ses sous-postes (report d’un montant négatif publié, arrondis) est réparti entre les membres au prorata de leur montant pour ce financeur.`);
   return phrases.join(' ');
 }
@@ -293,7 +298,10 @@ export function methodeMembre(d) {
 //     chaque famille ;
 //   - la dernière famille reçoit le reste d'arrondi : les familles d'un offreur
 //     totalisent exactement son financement par le financeur parent.
-export function deriverFinanceursDetail(table, consommation) {
+// Structures d'exercice coordonné (calc, voir exercice-coordonne.mjs) : un
+// membre n'a pas de poste ; sa composition par famille est celle des offreurs
+// dont ses morceaux sont retirés, au prorata de leur montant pour le financeur.
+export function deriverFinanceursDetail(table, consommation, calc = null) {
   const ans = annees(table);
   const res = {};
   const codeParent = Object.fromEntries(Object.entries(FINANCEURS_DREES).map(([c, f]) => [f, c]));
@@ -306,6 +314,7 @@ export function deriverFinanceursDetail(table, consommation) {
     for (const a of ans) {
       const brut = {}, comp = {};
       for (const o of consommation.offreurs) {
+        if (!o.drees) continue;
         const r = Object.fromEntries(codes.map(c => [c, 0]));
         for (const p of o.drees.postes) { const x = montantsPoste(table, a, p); for (const c of codes) r[c] += x[c] || 0; }
         const base = codes.reduce((s, c) => s + r[c], 0);
@@ -316,16 +325,25 @@ export function deriverFinanceursDetail(table, consommation) {
         brut[o.id] = Object.fromEntries(codes.map(c => [c, comp[o.id][c] * cible]));
         brut[o.id]._cible = cible;
       }
+      for (const o of consommation.offreurs) {
+        if (o.drees) continue;
+        const ms = calc ? calc.morceaux.filter(x => x.annee === a && x.membre === o.id) : [];
+        const cible = o.financement.par_annee[a][g.financeur] || 0;
+        brut[o.id] = Object.fromEntries(codes.map(c => [c, ms.reduce((s, x) => s + (x.financement[g.financeur] || 0) * comp[x.offreur][c], 0)]));
+        brut[o.id]._cible = cible;
+      }
       // report d'un montant négatif : composition de l'offreur qui reporte
       for (const o of consommation.offreurs) {
-        const rep = o.drees.report_negatif;
+        const rep = o.drees && o.drees.report_negatif;
         if (!rep || rep.contrepartie !== g.financeur) continue;
         let base = 0;
         for (const p of o.drees.postes) base += montantsPoste(table, a, p)[codeParent[g.financeur]] || 0;
-        const n = brut[o.id]._cible - base;
+        // montant reporté : le financement de l'offreur avant retrait des structures d'exercice coordonné
+        const retire = calc && calc.retraits[o.id] ? calc.retraits[o.id][a][g.financeur] || 0 : 0;
+        const n = brut[o.id]._cible + retire - base;
         if (Math.abs(n) < 1e-9) continue;
         for (const c of codes) {
-          brut[o.id][c] = comp[o.id][c] * base + n * comp[o.id][c];
+          brut[o.id][c] = comp[o.id][c] * brut[o.id]._cible;
           brut[rep.vers][c] -= n * (comp[o.id][c] - comp[rep.vers][c]);
         }
         ajustes.add(o.id); ajustes.add(rep.vers);
@@ -351,7 +369,7 @@ export function appliquer(table, agregats, consommation) {
   const ans = annees(table);
   const detail = ['amo', 'etat', 'amc', 'menages'];
   const elements = [
-    ...consommation.offreurs.map(o => ({ e: o, financeurs: detail })),
+    ...consommation.offreurs.filter(o => o.drees).map(o => ({ e: o, financeurs: detail })),
     ...consommation.postes_hors_csbm.filter(p => p.drees).map(p => ({ e: p, financeurs: [...detail, 'entreprises'] })),
   ];
   for (const fins of [detail, [...detail, 'entreprises']]) {
@@ -367,7 +385,50 @@ export function appliquer(table, agregats, consommation) {
       };
     }
   }
-  const membres = deriverMembres(table, consommation, detail);
+  // structures d'exercice coordonné (version 0.31.0) : retrait des offreurs
+  // d'origine, financement des cinq membres
+  const calc = EC.appliquerOffreurs(consommation, EC.calculer());
+  for (const id of Object.keys(calc.retraits)) {
+    const o = consommation.offreurs.find(x => x.id === id);
+    o.financement.statut = 'estime';
+    o.financement.methode = [o.financement.methode, EC.methodeRetrait(id, calc)].filter(Boolean).join(' ');
+    o.financement.reference += ` Part des structures d’exercice coordonné : ${EC.SYNTHESE('AAAA')}, ${EC.EXTRAIT_VP} (poste p21400) et ouvrage de l’édition 2026 (fiches 11 et 12).`;
+  }
+  for (const o of consommation.offreurs) {
+    if (o.drees) continue;
+    const m = calc.membres[o.id];
+    if (!m) throw new Error(`offreur ${o.id} : ni règle « drees » ni membre des structures d’exercice coordonné`);
+    const centre = o.id.startsWith('cds_');
+    o.financement = {
+      par_annee: m.par_annee, unite: 'Md€', annee: null, statut: 'estime',
+      source: centre ? 'open_damir' : 'drees_cns_2026_ouvrage',
+      reference: centre
+        ? `Total : data.drees, jeu « Partage volume/prix » (édition 2026), poste p21400 « Centres de santé », extrait ${EC.EXTRAIT_VP}. Part du membre et financement : Open DAMIR 2021 à 2025, établissements exécutants de catégorie 2206 (${EC.SYNTHESE('AAAA')}, sources/open-damir/centres-AAAA.tsv pour les auxiliaires) ; rémunération spécifique : rapport « Charges et produits » pour 2025, tableau 22 ; clé de l’IGAS (annexes du rapport sur les centres pluriprofessionnels, tableau 8). Méthode : docs/recherche/exercice-coordonne.md, § 8.3 et 8.5.`
+        : `Total : DREES, Les dépenses de santé en 2025 (édition 2026), ${EC.STRUCTURES.mg.reference} et ${EC.STRUCTURES.ms.reference}, lignes « Structures territoriales de santé (CPTS et MSP) ». Partage : montants versés (Cour des comptes, 2024 et 2026 ; Open DAMIR, nature 1927). Méthode : docs/recherche/exercice-coordonne.md, § 8.3.`,
+      date_controle: null,
+      methode: EC.methodeMembre(o.id, calc),
+      ...(m.fourchette ? { fourchette_par_annee: m.fourchette } : {}),
+      ...(centre ? { verifications: [{ source: 'drees_cns_volume_prix_2026', controle: 'Les trois types de centres totalisent exactement le poste p21400 de chaque année (contrôle de l’import, tests).' }] } : {}),
+    };
+  }
+  // total publié de la catégorie : poste p21400 + lignes « Structures territoriales »
+  const regroupement = consommation.regroupements_offreurs.find(r => r.id === 'agg_exercice_coordonne');
+  if (regroupement) {
+    const p21400 = EC.lireP21400();
+    const ar = x => Math.round(x * 1e6) / 1e6;
+    regroupement.total = {
+      par_annee: Object.fromEntries(EC.ANNEES.map((a, i) => [a, ar((p21400[a] + EC.STRUCTURES.mg.v[i] + EC.STRUCTURES.ms.v[i]) / 1000)])),
+      dont: {
+        centres: { libelle: 'Centres de santé (poste p21400)', par_annee: Object.fromEntries(EC.ANNEES.map(a => [a, ar(p21400[a] / 1000)])) },
+        msp_cpts: { libelle: 'Maisons de santé et CPTS (lignes « Structures territoriales de santé » des médecins)', par_annee: Object.fromEntries(EC.ANNEES.map((a, i) => [a, ar((EC.STRUCTURES.mg.v[i] + EC.STRUCTURES.ms.v[i]) / 1000)])) },
+      },
+      unite: 'Md€', annee: null, statut: 'calcule', source: 'drees_cns_volume_prix_2026',
+      reference: `Centres de santé : data.drees, jeu « Partage volume/prix » (édition 2026), poste p21400, extrait ${EC.EXTRAIT_VP}. Maisons de santé et CPTS : DREES, Les dépenses de santé en 2025 (édition 2026), ${EC.STRUCTURES.mg.reference} et ${EC.STRUCTURES.ms.reference}.`,
+      date_controle: null,
+      methode: 'Somme de deux totaux publiés par la DREES : soins en centre de santé (poste p21400, sans détail par financeur ni par type de centre) et rémunérations des structures territoriales de santé rattachées aux généralistes et aux spécialistes. Le partage entre les cinq membres et entre financeurs est estimé.',
+    };
+  }
+  const membres = deriverMembres(table, consommation, detail, calc.retraitsSous);
   for (const g of consommation.detail_offreurs || []) for (const m of g.membres) {
     const r = membres[m.id];
     if (!r) continue;
@@ -378,16 +439,17 @@ export function appliquer(table, agregats, consommation) {
       ...(meth ? { methode: meth } : {}),
     };
   }
-  const fins = deriverFinanceursDetail(table, consommation);
+  const fins = deriverFinanceursDetail(table, consommation, calc);
   for (const g of consommation.detail_financeurs || []) for (const m of g.membres) {
     const r = fins[m.id];
     if (!r) continue;
     const ajustes = r.ajustes.map(id => consommation.offreurs.find(o => o.id === id).libelle);
+    const ec = ' Structures d’exercice coordonné (sans poste propre) : composition par famille des offreurs dont leurs montants sont retirés, au prorata de ces montants.';
     m.financement = {
       par_annee: r.par_annee, unite: 'Md€', annee: null, statut: 'officiel', source: SOURCE,
       reference: `data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), postes de chaque offreur, financeur ${r.code} ; années ${listeAnnees(ans)}. Extrait conservé dans ${EXTRAIT}.`,
       date_controle: DATE_CONTROLE,
-      methode: `Montant publié par la DREES pour cette famille d’organismes complémentaires (${r.code}) dans les postes de chaque offreur ; quand l’offreur se partage un poste avec d’autres (hôpitaux publics) ou réunit plusieurs postes, la part de la famille dans ces postes est appliquée à son financement par les organismes complémentaires, et pour le poste « Imagerie médicale » (p22200) le montant est obtenu par différence entre le poste p22000 et les postes p22100 et p22300. Les familles totalisent, offreur par offreur, le financement par les organismes complémentaires.${ajustes.length ? ` Report d’un montant négatif de reste à charge (${ajustes.join(', ')}) : le montant reporté garde la composition par famille de l’offreur qui le reporte, pour que la somme des offreurs égale le montant publié de chaque famille.` : ''}`,
+      methode: `Montant publié par la DREES pour cette famille d’organismes complémentaires (${r.code}) dans les postes de chaque offreur ; quand l’offreur se partage un poste avec d’autres (hôpitaux publics) ou réunit plusieurs postes, la part de la famille dans ces postes est appliquée à son financement par les organismes complémentaires, et pour le poste « Imagerie médicale » (p22200) le montant est obtenu par différence entre le poste p22000 et les postes p22100 et p22300. Les familles totalisent, offreur par offreur, le financement par les organismes complémentaires.${ajustes.length ? ` Report d’un montant négatif de reste à charge (${ajustes.join(', ')}) : le montant reporté garde la composition par famille de l’offreur qui le reporte, pour que la somme des offreurs égale le montant publié de chaque famille.` : ''}${ec}`,
     };
   }
   const ag = deriverAgregats(table);

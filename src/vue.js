@@ -19,10 +19,10 @@
 //   - zoom sur un financeur composé, décomposé (« detailler », CSBM) : la
 //     colonne des financeurs est détaillée, le financeur cède la place à ses
 //     composantes (Sécurité sociale, État et collectivités) ;
-//   - vue détaillée des offreurs (CSBM, version 0.30.4) : une famille d'un
+//   - vue détaillée des offreurs (CSBM, version 0.31.2) : une famille d'un
 //     seul type détaillé en catégories (« nature » du groupe de niveaux.js)
 //     montre ces catégories, hors zoom sur une entité de la colonne ;
-//   - vue détaillée des financeurs (CSBM, version 0.30.4) : régimes
+//   - vue détaillée des financeurs (CSBM, version 0.31.2) : régimes
 //     d'assurance maladie, État et collectivités, familles de complémentaires,
 //     comme dans les zooms (le niveau « assurance maladie » n'est pas affiché) ;
 //   - niveaux des financeurs (src/financeurs.js, CSBM) : une composante
@@ -96,14 +96,14 @@ export function optionsDeLaVue(modele, e) {
       if (F.exigeDetailFin(ent)) det.fin = true;
     }
   }
-  // vue détaillée des offreurs (version 0.30.4) : le type unique d'une famille
+  // vue détaillée des offreurs (version 0.31.2) : le type unique d'une famille
   // cède la place à ses catégories (ESPIC et CLCC, modes de transport), sauf
   // dans le zoom d'une entité de la colonne, qui en fixe le niveau
   if (csbm && N && det.off && !detailMembres && !zoomOffreurs) {
     const o = N.offreursEnMembres();
     if (o.length) detailMembres = o;
   }
-  // vue détaillée des financeurs (version 0.30.4) : mêmes niveaux que les
+  // vue détaillée des financeurs (version 0.31.2) : mêmes niveaux que les
   // zooms, régimes d'assurance maladie et familles de complémentaires
   if (csbm && F && det.fin && !detailFinanceur) {
     const r = F.racinesDetaillees();

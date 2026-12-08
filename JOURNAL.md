@@ -2,7 +2,7 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
-## 0.30.4 — 8 décembre 2026
+## 0.31.2 — 8 décembre 2026
 
 Réglage « Affichage > Détails » de la vue d'ensemble, à la demande de l'auteur : il montre les mêmes niveaux que les zooms. Totaux inchangés.
 
@@ -13,6 +13,37 @@ Réglage « Affichage > Détails » de la vue d'ensemble, à la demande de l'a
 - **Captures** : `docs/captures/vue-detaillee/` (`node outils/captures-vue-detaillee.mjs`), à 1440, 1280 et 1024 px et au téléphone.
 - **Tests** : `tests/vue-detaillee.test.mjs` (blocs des deux colonnes chaque année, « nature » portée par les données, conservation des montants par financeur et par offreur, filtres, adresse, zoom et Échap, export CSV, légende, fiche « CHU et CHR ») ; suites adaptées (anciens liens de « amo » et des CLCC).
 - **À valider par l'auteur** : la fiche d'un régime cite encore, dans sa méthode, « Sécurité sociale (assurance maladie) » comme assiette de la part (exact, ce niveau restant celui du calcul) ; les médecins généralistes et spécialistes, les autres auxiliaires médicaux, détaillés en catégories mais dans une famille de plusieurs types, restent au niveau du type dans la vue détaillée ; les petits blocs (État et collectivités, taxis conventionnés) n'ont pas toujours la place de leur libellé, comme les autres petits blocs.
+## 0.31.1 — 8 décembre 2026
+
+Contrôle des chiffres, septième et huitième lots, et décision de l'auteur sur les consommables (détail : `docs/controles/2026-12-08.md`).
+
+- **Part importée des dispositifs médicaux** sourcée par l'avis du CESE de 2015 (d'après l'étude PIPAME de 2011), déposé par l'auteur : valeur inchangée, statut estimé, contrôlée.
+- **Consommables médicaux** : la même part importée leur est appliquée, faute de source propre (décision de l'auteur), au lieu de l'hypothèse du prototype. Effet : importations estimées 2023 de 24,9 à 25,5 Md€ (2021 : 23,6 Md€ ; 2025 : 27,0 Md€), fourchettes ajustées ; aucun flux ni total du diagramme ne change.
+- **Restant non contrôlé** : un seul chiffre, l'archive des poids du prototype. Les nouveaux chiffres de la 0.31.0 (structures d'exercice coordonné) sont en cours de contrôle.
+
+## 0.31.0 — 8 décembre 2026
+
+Structures d’exercice coordonné, selon l’arbitrage de l’auteur (`docs/arbitrages.md`, point 5 de la liste « À faire » ; note de recherche `docs/recherche/exercice-coordonne.md`, § 8.3, 8.5, 9.4 et 10). CSBM, totaux par financeur et ONDAM inchangés.
+
+- **Nouvelle famille d’offreurs de soins de ville**, entre « Autres professionnels de ville » et « Laboratoires de biologie » : « Structures d’exercice coordonné », cinq membres au statut estimé — maisons de santé pluriprofessionnelles (ACI MSP), CPTS (ACI CPTS), centres de santé infirmiers, dentaires, médicaux et polyvalents. Deux totaux publiés au niveau de la famille (statut calculé, sans fourchette) : soins en centre de santé (poste p21400 du jeu « Partage volume/prix » de la DREES, édition 2026) et lignes « Structures territoriales de santé (CPTS et MSP) » des contrats des généralistes et des spécialistes. En 2025 : centres médicaux et polyvalents 1,66 Md€, dentaires 2,22 Md€, infirmiers 0,19 Md€, maisons de santé et CPTS 61 M€ chacune ; 4,18 Md€ au total.
+- **Répartition** : tableau final de la note (variante « parts de 2023 » retenue par l’auteur : rémunération spécifique des centres répartie selon le rapport « Charges et produits » pour 2025, tableau 22 ; clé de l’IGAS, 39 % des actes aux centres médicaux et polyvalents ; montants Open DAMIR portés au champ des comptes de la santé), recalculé par `outils/exercice-coordonne.mjs` à partir des synthèses d’Open DAMIR et retrouvé au dixième de million d’euros près. Maisons de santé et CPTS : lignes de la DREES partagées au prorata des montants versés (2022 pour 2021 à 2023, 2024 pour 2024 et 2025). Fourchette des trois types de centres : écart avec la variante de la consigne initiale (Cour des comptes).
+- **Financement propre à chaque membre** : Assurance maladie et complémentaire santé solidaire d’après Open DAMIR, profession par profession, comptées en Sécurité sociale (classement de la DREES, fiche 23 de l’édition 2026) ; reste partagé entre complémentaires et ménages comme pour l’ensemble des centres en 2024 ; État nul. Les centres dentaires sont financés à moitié par la Sécurité sociale, les centres infirmiers à plus de 90 %.
+- **Retraits à CSBM constante**, financeur par financeur, des offreurs où la DREES range ces montants : en 2025, chirurgiens-dentistes 2,51 Md€, généralistes 0,77 Md€ (dont les autres actes des centres, biologie et non renseigné, faute de poste propre dans p21400, et la part des lignes « Structures territoriales »), spécialistes 0,57 Md€, infirmiers 0,21 Md€, autres auxiliaires 98 M€ (retirés de leurs membres orthoptistes, orthophonistes et podologues), sages-femmes 19 M€, kinésithérapeutes 10 M€. L’import s’arrête si un montant devient négatif ; aucun ne l’est, chaque année de 2021 à 2025, y compris pour les familles de complémentaires (composition reprise des offreurs d’origine) et les modes de rémunération. Ces offreurs passent au statut estimé ; « Médecins (libéral et centres de santé) » devient « Médecins libéraux ».
+- **Modes de rémunération** : les lignes « Structures territoriales de santé (CPTS et MSP) » quittent les modes des généralistes et des spécialistes (leurs anciens liens ouvrent la nouvelle famille) ; la part des centres est retirée des honoraires (modes calculés par différence, désormais estimés). Les cinq membres n’ont pas de modes (lacune motivée).
+- **Emplois** : centres de santé d’après la part des charges de personnel des centres pluriprofessionnels publiée par l’IGAS (médiane, fourchette du premier décile au troisième quartile), le reste comme les charges du secteur libéral correspondant (Ésane) ; maisons de santé et CPTS vers « Autres », l’emploi des accords n’étant pas publié.
+- **Fiches** : textes des six nœuds (à valider) ; rubrique « Totaux publiés » de la famille ; « Repères hors champ » des membres (montants versés : ACI MSP 2018 à 2024, présentations de l’Assurance Maladie aux partenaires conventionnels et Cour des comptes ; ACI CPTS, Cour des comptes, Sénat et Open DAMIR ; rémunération spécifique des centres, rapport « Charges et produits » et Open DAMIR), avec l’écart de champ de l’année affichée pour les maisons de santé et les CPTS. Six sources ajoutées au registre (Open DAMIR, IGAS, rapport « Charges et produits » pour 2025, présentation ACI MSP, Cour des comptes 2026, Sénat 2025).
+- **Professions, recherche, Explorer** : filtre « Profession » avec « Exercice coordonné » ; les professions libérales sont nommées comme telles (un dentiste en centre n’est plus dans « Chirurgiens-dentistes libéraux ») ; la recherche connaît MSP, maison de santé, CPTS, centres de santé, CDS, centre dentaire, centre infirmier, ACI, exercice coordonné. Poste ONDAM « Structures d’exercice coordonné » dans les soins de ville.
+- **Écarts et incohérences** : point des accords des maisons de santé et des CPTS mis à jour (le reste non rattaché est un repère hors champ) ; nouveau point « Centres de santé : montants par type de centre et par financeur non publiés ». Limites : nouveau point « Structures d’exercice coordonné ». Guide : nouvelle rubrique ; lisez-moi et architecture mis à jour.
+- **Sources** : extraits de la branche de recherche rapatriés avec leurs LISEZMOI (Open DAMIR, Assurance Maladie, Cour des comptes, Sénat, IGAS, FNCS, PLFSS, CCSS, data.ameli…) et les notes `exercice-coordonne.md`, `verification-open-damir.md`, `data-ameli.md`.
+- **Interface** : libellé court des offreurs (« Maisons de santé », « CPTS »…) ; liste « Profession » contenue dans la largeur du téléphone.
+- **Tests** : `tests/exercice-coordonne.test.mjs` (conservation par année et financeur, retraits non négatifs, montants des membres et retraits de la note, totaux publiés, repères et transcription des extraits, professions et recherche) ; suites adaptées (statuts des offreurs diminués, spécialités et médecins à expertise particulière appliqués à l’offreur diminué, modes des médecins, ancien mode « Structures territoriales »).
+- **À valider par l’auteur** :
+  - textes des fiches de la famille et des cinq membres ; libellés courts ; nom « Médecins libéraux » et professions « libérales » du filtre ;
+  - « autres actes » des centres (biologie, non renseigné) retirés des généralistes plutôt que des laboratoires ;
+  - part des forfaits, contrats et cotisations versés aux centres laissée dans les modes des offreurs d’origine (seuls les honoraires sont diminués) ;
+  - emplois : charges de personnel des centres pluriprofessionnels appliquées aux trois types de centres ; maisons de santé et CPTS vers « Autres » (« Amortissements, résultat » en vue regroupée) ;
+  - État nul dans le financement des membres (la DREES publiait 0,9 % pour l’ensemble des centres en 2024) ;
+  - partage des maisons de santé et des CPTS sur deux années de montants versés.
 
 ## 0.30.3 — 8 décembre 2026
 

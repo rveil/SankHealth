@@ -161,21 +161,21 @@ export function lireEtat(chaine, modele, parcours = [], organismes = []) {
   // un organisme n'est pas un nœud du diagramme : rien à isoler
   if (p.get('isoler') === '1' && e.entite && !organismes.includes(e.entite)) e.isoler = true;
   // un membre n'existe que dans la vue isolée, sauf une catégorie de la vue
-  // détaillée des offreurs (CSBM, version 0.30.4) ; hors CSBM et DCSi, pas de niveau 2
+  // détaillée des offreurs (CSBM, version 0.31.2) ; hors CSBM et DCSi, pas de niveau 2
   if (estMembre(modele, e.entite)) {
     if (e.perimetre === 'ondam') e.entite = modele.NIVEAUX.membre(e.entite).parent;
     else if (!(e.perimetre === 'csbm' && modele.NIVEAUX.dansVueDetaillee(e.entite))) e.isoler = true;
   }
   // une composante de financeur n'existe que dans le zoom (CSBM), sauf un
   // régime ou une famille de complémentaires de la vue détaillée (version
-  // 0.30.4) ; ailleurs, son financeur du diagramme
+  // 0.31.2) ; ailleurs, son financeur du diagramme
   if (estSousFinanceur(modele, e.entite)) {
     if (e.perimetre !== 'csbm') e.entite = modele.FINANCEURS_NIV.racineDe(e.entite);
     else if (!modele.FINANCEURS_NIV.dansVueDetaillee(e.entite)) e.isoler = true;
   }
   // financeur détaillé masqué de l'arborescence (« amo », version 0.29.0) :
   // c'est son financeur du diagramme (anciens liens ; depuis la version
-  // 0.30.4, aucune vue ne l'affiche)
+  // 0.31.2, aucune vue ne l'affiche)
   const FN = modele.FINANCEURS_NIV;
   if (FN && FN.transparent(e.entite)) e.entite = FN.racineDe(e.entite);
   // un mode n'existe que dans la vue isolée de son offreur, par mode ; pas en ONDAM
