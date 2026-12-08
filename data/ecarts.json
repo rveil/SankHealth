@@ -23,7 +23,7 @@
       "rubrique": "a_verifier",
       "titre": "Accords des maisons de santé et des CPTS : part non rattachée par la DREES, répartie par hypothèse",
       "date": "2026-12-08",
-      "constat": "En 2022, les comptes de la santé rattachent {rattache_mg} aux généralistes et {rattache_ms} aux spécialistes au titre des « structures territoriales de santé (CPTS et MSP) », soit {rattache}. Les montants versés la même année au titre des deux accords conventionnels interprofessionnels sont nettement supérieurs : {aci_msp} pour les maisons de santé et {aci_cpts} pour les CPTS. Le site retient les montants versés ; le reste, {reste}, qui n’est rattaché à aucun poste publié, est retiré des contrats et assimilés des infirmiers, des kinésithérapeutes, des sages-femmes et des chirurgiens-dentistes, au prorata de leurs contrats.",
+      "constat": "En 2022, les comptes de la santé rattachent {rattache_mg} aux généralistes et {rattache_ms} aux spécialistes au titre des « structures territoriales de santé (CPTS et MSP) », soit {rattache}. Les montants versés la même année au titre des deux accords conventionnels interprofessionnels sont nettement supérieurs : {aci_msp} pour les maisons de santé et {aci_cpts} pour les CPTS. Le site retient les montants versés ; le reste, {reste}, qui n’est rattaché à aucun poste publié, est retiré des contrats et assimilés de toutes les professions de ville, médecins compris, au prorata de leurs contrats. Indice qu’une partie des accords ne finance pas encore de soins : l’IGAS relève l’accumulation d’une trésorerie importante dans les CPTS (rapport n° 2026-037R, p. 34), sans que le classement des comptes de la santé en soit changé.",
       "montants": {
         "rattache_mg": {
           "libelle": "Généralistes : structures territoriales de santé (CPTS et MSP), 2022",
@@ -91,7 +91,7 @@
         }
       },
       "hypotheses": [
-        "Hypothèse retenue : la société interprofessionnelle reverse l’accord aux professionnels membres, et la DREES le compte dans leurs contrats et assimilés, que les fiches ne détaillent pas.",
+        "Hypothèse retenue : la DREES compte le reste des accords dans les contrats et assimilés des professionnels de ville (reversement de l’accord aux membres des maisons de santé, indemnisations des professionnels par les CPTS), que les fiches ne détaillent pas.",
         "Une partie (missions de prévention des CPTS) serait classée en prévention institutionnelle, hors CSBM.",
         "Les crédits de fonctionnement des CPTS seraient classés en gouvernance du système de santé, hors CSBM.",
         "L’écart tient en partie au décalage d’un an entre l’exercice et le versement de la rémunération."
@@ -100,7 +100,7 @@
         "texte": "Demander où sont classés les montants des deux accords qui ne figurent pas dans les contrats des médecins (contrats des autres professions, prévention ou gouvernance), et obtenir les séries annuelles des accords, par exercice et tous régimes.",
         "aupres_de": "DREES (bureau des comptes de la santé) ; Assurance Maladie pour les séries des accords"
       },
-      "sources": ["drees_cns_2026_ouvrage", "ccomptes_2024_premier_recours"],
+      "sources": ["drees_cns_2026_ouvrage", "ccomptes_2024_premier_recours", "igas_cpts_2026"],
       "blocs": ["msp", "cpts", "agg_exercice_coordonne", "mg", "ms", "ide", "mk", "sage_femmes", "dentistes"]
     },
     {

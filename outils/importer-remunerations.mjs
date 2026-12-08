@@ -454,9 +454,21 @@ export function decomposer(table, consommation, d) {
       const autres = Object.keys(MEMBRES_EC).filter(id => !transferes.includes(id));
       // mode par mode (version 0.32.0) : forfaits des centres retirés de leur mode,
       // prise en charge des cotisations du mode « cotisations », le reste des honoraires
-      for (const x of morceauxEC(d.offreur, a, autres)) {
+      for (const x of morceauxEC(d.offreur, a, Object.keys(MEMBRES_EC)).filter(y => y.modes)) {
         for (const [mode, v] of Object.entries(x.modes)) {
           if (mode === '_reste') { for (const f of FINANCEURS) reste[f] -= v[f] || 0; continue; }
+          if (mode === '_contrats') {
+            // accords des maisons de santé et des CPTS au-delà de la ligne des médecins (version 0.34.0) :
+            // répartis entre les modes de contrats de l'offreur, au prorata de leur montant
+            const ids = (d.controles && d.controles[0] ? d.controles[0].modes : ['contrats']).filter(id => !d.modes.find(m => m.id === id).transfere);
+            const base = ids.reduce((t, id) => t + fin[id].amo, 0);
+            if (v.amo > base + 1e-9) throw new Error(`${d.offreur} ${a} : contrats insuffisants pour les accords`);
+            for (const id of ids) {
+              fin[id].amo -= v.amo * (base ? fin[id].amo / base : 0);
+              (CENTRES_RETIRES[d.offreur + '.' + id] = CENTRES_RETIRES[d.offreur + '.' + id] || new Set()).add('accords');
+            }
+            continue;
+          }
           if (!fin[mode]) throw new Error(`${d.offreur} ${a} : mode ${mode} absent (exercice coordonné)`);
           for (const f of FINANCEURS) {
             fin[mode][f] -= v[f] || 0;
@@ -467,7 +479,7 @@ export function decomposer(table, consommation, d) {
       }
       // mode transféré : son montant doit égaler les morceaux retirés à ce titre
       for (const m of d.modes.filter(x => x.transfere)) {
-        const v = morceauxEC(d.offreur, a, m.transfere).reduce((t, x) => t + x.financement.amo, 0);
+        const v = morceauxEC(d.offreur, a, m.transfere).filter(y => y.forfait === 'structures').reduce((t, x) => t + x.financement.amo, 0);
         if (Math.abs(v - fin[m.id].amo) > 1e-6) throw new Error(`${d.offreur} ${a} : mode ${m.id} ${fin[m.id].amo} ≠ morceaux retirés ${v}`);
       }
     }
@@ -529,7 +541,7 @@ export function construire(table, consommation) {
           const quoi = CENTRES_RETIRES[d.offreur + '.' + m.id];
           if (m.id === 'cotisations') phrases.push('La prise en charge des cotisations des praticiens des centres de santé (publiée par la DREES pour l’ensemble des centres jusqu’en 2024 ; 2025 : même part qu’en 2024), partagée au prorata des actes en centre, est retirée de ce mode (catégorie « Structures d’exercice coordonné ») : estimation.');
           else if (quoi.has('centres')) phrases.push('Les forfaits versés aux centres de santé qui relèvent de ce mode (Open DAMIR, portés au champ des comptes de la santé) en sont retirés (catégorie « Structures d’exercice coordonné ») : estimation.');
-          if (quoi.has('accords')) phrases.push('Une part des accords conventionnels des maisons de santé et des CPTS en est aussi retirée : montants versés au-delà de la ligne que la DREES rattache aux médecins, partagés entre les contrats des infirmiers, kinésithérapeutes, sages-femmes et chirurgiens-dentistes au prorata de leurs contrats (hypothèse : la société interprofessionnelle reverse l’accord aux professionnels membres) : estimation.');
+          if (quoi.has('accords')) phrases.push('Une part des accords conventionnels des maisons de santé et des CPTS en est aussi retirée : montants versés au-delà de la ligne que la DREES rattache aux médecins, partagés entre les contrats et assimilés de toutes les professions de ville (médecins compris) au prorata de leurs contrats, puis entre les modes de contrats de l’offreur au prorata de leur montant (hypothèse : la DREES compte le reste de l’accord dans les contrats des professionnels) : estimation.');
           statut = 'estime';
         }
         if (m.lignes.length > 1) phrases.push(m.lignes.some(l => l.k < 0) ? 'Montant publié obtenu par différence de deux lignes du tableau.' : 'Somme de plusieurs lignes publiées.');
