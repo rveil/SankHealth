@@ -2,6 +2,13 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.33.1 — 8 décembre 2026
+
+Contrôle des chiffres de la 0.33.0 (détail : `docs/controles/2026-12-08.md`, onzième lot). Seules des dates de contrôle changent.
+
+- **Conformes** : part de la ligne « Structures territoriales » rattachée aux médecins (2021 à 2025) ; modes de rémunération des trois types de centres de santé (somme des modes égale au centre) ; montants versés des accords des maisons de santé et des CPTS, relus à leurs sources (Assurance Maladie, Cour des comptes, Sénat, Open DAMIR) ; surplus retiré des autres professions de ville, vérifié offreur par offreur.
+- **Reste non contrôlé** : le profil d'emploi des maisons de santé (convention, faute de source).
+
 ## 0.33.0 — 8 décembre 2026
 
 Structures d’exercice coordonné : maisons de santé et CPTS aux montants versés, modes de rémunération des centres de santé (décisions de l’auteur transmises par la session principale). CSBM et totaux par financeur inchangés.
