@@ -1,23 +1,23 @@
 # Vérification des chiffres du modèle avec Open DAMIR (2024)
 
-Note de recherche du 8 décembre 2026, Raphaël Veil. Objet : confronter, pour 2024, les montants d'Open DAMIR aux financements du modèle (`data/consommation.json`), offreur par offreur, et proposer ce qu'il faudrait corriger. Suite de `docs/recherche/exercice-coordonne.md` (§§ 8 et 9). Aucune donnée du SNDS. Première version fondée sur `natures-2024.tsv` ; mise à jour le même jour avec un nouvel agrégat (`ventilation-2024.tsv`, douze fichiers mensuels relus en entier) qui ajoute la spécialité du médecin et le type d'établissement exécutant (§ 2.2). Rien n'est corrigé dans `data/`, `src/`, `tests/` ni `outils/` : les corrections sont seulement proposées (§ 7).
+Note de recherche du 8 décembre 2026, Raphaël Veil. Objet : confronter, pour 2024, les montants d'Open DAMIR aux financements du modèle (`data/consommation.json`), offreur par offreur, et proposer ce qu'il faudrait corriger. Suite de `docs/recherche/exercice-coordonne.md` (§§ 8 et 9). Aucune donnée du SNDS. Première version fondée sur `natures-2024.tsv` ; mise à jour le même jour avec un nouvel agrégat (`ventilation-2024.tsv`, douze fichiers mensuels relus en entier) qui ajoute la spécialité du médecin et le type d'établissement exécutant (§ 2.2), puis une troisième lecture avec le mode de fixation des tarifs de l'établissement (`MFT_COD`, § 2.3). Rien n'est corrigé dans `data/`, `src/`, `tests/` ni `outils/` : les corrections sont seulement proposées (§ 7).
 
 Conventions. Montants en millions d'euros courants (M€). « Officiel » : publié tel quel ; « calculé » : obtenu par une formule explicite à partir de chiffres officiels ou des agrégats ; « estimé » : repose sur une hypothèse. « Modèle » : année 2024 de `data/consommation.json`, soit le financement par la Sécurité sociale (`amo`, poste f110 de la DREES), soit le total des quatre financeurs (`amo`, `etat`, `amc`, `menages`). « Open DAMIR » : remboursements **traités** en 2024 (mois de traitement de janvier à décembre).
 
 ## En bref
 
 - **Concordance d'ensemble là où le champ est le même** (calculé). Remboursé de l'Assurance maladie (AMO) et de la C2S contre `amo` : médecins +0,0 % avec la ventilation par spécialité (§ 2.2 ; +1,3 % sans elle), +6,6 % hors prise en charge des cotisations (absente d'Open DAMIR) ; transporteurs −0,5 % ; distributeurs de dispositifs médicaux +2,6 % ; sages-femmes −4,5 % (−1,8 % hors cotisations) ; dentistes −1,3 % sur les seuls honoraires (+0,1 % avec les stomatologues) ; établissements facturant à l'activité (cliniques privées + ESPIC ex-OQN) +2,7 %. Dépense contre total du modèle : médecins −1,9 %, transporteurs −2,5 %, dispositifs médicaux −1,1 %, audioprothésistes −1,7 %. Passé au périmètre de l'ONDAM « soins de ville », Open DAMIR donne 109 662 M€ contre 109 900 M€ publiés (−0,2 %), et les indemnités journalières maladie et accidents du travail 17 100 M€ contre 17 083 M€ (+0,1 %).
-- **Les gros écarts viennent du champ, pas d'une erreur du modèle.** Infirmiers (+82 %) et kinésithérapeutes (+21 %) : la CSBM exclut les soins de longue durée fournis par ces professions (bilans de soins infirmiers, patients dépendants à domicile), que les comptes de la santé classent en soins de longue durée (5 257 M€ pour les infirmiers, 1 235 M€ pour les kinésithérapeutes en 2024) ; avec ces montants, la dépense d'Open DAMIR est à −6,5 % et −8,7 % du total. Pharmacies (+22,8 %) : les remises sur les médicaments (5 192 M€) ne sont pas déduites dans Open DAMIR ; après déduction, +2,8 %. Laboratoires (+9,8 %) : les dépistages en laboratoire sont classés en prévention par la DREES (396 M€). Cliniques : le modèle suit le champ « marchand » des comptes de la santé (ex-OQN), qui comprend des ESPIC ; avec le type d'établissement, le rapprochement tombe à +2,7 % (§ 2.2).
+- **Les gros écarts viennent du champ, pas d'une erreur du modèle.** Infirmiers (+82 %) et kinésithérapeutes (+21 %) : la CSBM exclut les soins de longue durée fournis par ces professions (bilans de soins infirmiers, patients dépendants à domicile), que les comptes de la santé classent en soins de longue durée (5 257 M€ pour les infirmiers, 1 235 M€ pour les kinésithérapeutes en 2024) ; avec ces montants, la dépense d'Open DAMIR est à −6,5 % et −8,7 % du total. Pharmacies (+22,8 %) : les remises sur les médicaments (5 192 M€) ne sont pas déduites dans Open DAMIR ; après déduction, +2,8 %. Laboratoires (+9,8 %) : les dépistages en laboratoire sont classés en prévention par la DREES (396 M€). Cliniques : le modèle suit le champ des établissements tarifés par contrat avec l'ARH (ex-OQN), ESPIC facturant à l'activité compris, et les établissements thermaux ; avec le mode de fixation des tarifs, le rapprochement tombe à +0,1 % (§ 2.3).
 - **La C2S est comptée dans la Sécurité sociale** (`amo`) par les comptes de la santé (officiel : fiche 23, tableau 3, p. 155 du PDF), ce que les agrégats confirment : sur les honoraires des dentistes, AMO seule −18,8 %, AMO + C2S −1,3 % ; pour les centres de santé, 60,8 % de la dépense contre 60,5 % (§ 3). Ce point, laissé ouvert au § 8.4 de la note sur l'exercice coordonné, est donc réglé.
 - **Les rémunérations forfaitaires des médecins se retrouvent presque à l'euro** : 2 432 M€ dans Open DAMIR (natures forfaitaires reconnues) contre 2 471 M€ dans le modèle hors cotisations (§ 4) ; permanence des soins 185 contre 184, forfait médecin traitant 952 contre 968, aide à l'assurance en responsabilité civile 36 contre 37.
-- **Deux ventilations, lues dans un nouvel agrégat.** Spécialité du médecin (`PSE_SPE_SNDS`) : généralistes 8 551 M€ contre `amo` 8 901 M€ (−3,9 % ; +4,5 % hors cotisations), spécialistes 11 943 M€ contre 12 008 M€ (−0,5 % ; +4,3 % hors cotisations). Type d'établissement (`ETE_TYP_SNDS`) : privés lucratifs 21 607 M€ contre 23 724 M€ pour `cliniques` (−8,9 %), mais privés lucratifs + ESPIC facturant à l'activité 24 375 M€ (+2,7 %) ; les ESPIC sous dotation et les hôpitaux publics sont hors Open DAMIR, sauf leurs actes et consultations externes (3 562 M€).
+- **Trois ventilations, lues dans de nouveaux agrégats.** Spécialité du médecin (`PSE_SPE_SNDS`) : généralistes 8 551 M€ contre `amo` 8 901 M€ (−3,9 % ; +4,5 % hors cotisations), spécialistes 11 943 M€ contre 12 008 M€ (−0,5 % ; +4,3 % hors cotisations). Type d'établissement (`ETE_TYP_SNDS`) : privés lucratifs 21 607 M€ contre 23 724 M€ pour `cliniques` (−8,9 %). Mode de fixation des tarifs (`MFT_COD`) : établissements tarifés par contrat avec l'ARH (code 7, privés lucratifs et ESPIC) + établissements thermaux (code 14) 23 753 M€ contre 23 724 M€ (+0,1 %) ; les dotations globales (hôpitaux publics, ESPIC ex-DG) sont hors Open DAMIR, sauf leurs actes et consultations externes.
 - **Anomalies proposées** (§ 7) : notes d'écart de champ à ajouter pour les infirmiers, les kinésithérapeutes, les pharmacies et les laboratoires ; rattachement de la C2S à documenter et à reprendre dans la note sur l'exercice coordonné ; des découpages « estimés » à recaler quand la ventilation par établissement sera disponible ; un écart non expliqué sur les opticiens et audioprothésistes.
 
 ## 1. Méthode
 
 ### 1.1 Données
 
-- **Open DAMIR** : `sources/open-damir/natures-2024.tsv` (toutes les natures de prestation de 2024, par groupe d'établissement exécutant : `cds` centres de santé, `ville` exécutant sans établissement, `autre` établissements ; par catégorie et statut de l'exécutant ; par année de soins), `centres-2024.tsv` (profession de l'exécutant dans les centres de santé), `lexique-nomenclatures.tsv`, et `ventilation-2024.tsv` (nouvel agrégat des mêmes douze fichiers mensuels, relus en entier : 442 809 171 lignes, mêmes tailles et empreintes que la première lecture ; ajoute la spécialité du médecin `PSE_SPE_SNDS`, le type `ETE_TYP_SNDS` et la catégorie `ETE_CAT_SNDS` de l'établissement exécutant ; mêmes totaux que `natures-2024.tsv` au centime). Au total : remboursé de l'Assurance maladie 157 310 M€, dépense 167 785 M€, remboursé de la C2S 3 511 M€ (calculé). Sur ces 3 511 M€, 642 M€ sont l'aide médicale de l'État, codée comme la C2S (natures 2237, 2250, 2253) et financée par l'État : mise à part.
+- **Open DAMIR** : `sources/open-damir/natures-2024.tsv` (toutes les natures de prestation de 2024, par groupe d'établissement exécutant : `cds` centres de santé, `ville` exécutant sans établissement, `autre` établissements ; par catégorie et statut de l'exécutant ; par année de soins), `centres-2024.tsv` (profession de l'exécutant dans les centres de santé), `lexique-nomenclatures.tsv`, et `ventilation-2024.tsv` (nouvel agrégat des mêmes douze fichiers mensuels, relus en entier : 442 809 171 lignes, mêmes tailles et empreintes que la première lecture ; ajoute la spécialité du médecin `PSE_SPE_SNDS`, le type `ETE_TYP_SNDS` et la catégorie `ETE_CAT_SNDS` de l'établissement exécutant ; mêmes totaux que `natures-2024.tsv` au centime) ; `mft-2024.tsv` (troisième lecture, établissements exécutants hors centres de santé : ajoute le mode de fixation des tarifs `MFT_COD`, dont les libellés officiels sont repris dans `lexique-mft.tsv` ; même total). Au total : remboursé de l'Assurance maladie 157 310 M€, dépense 167 785 M€, remboursé de la C2S 3 511 M€ (calculé). Sur ces 3 511 M€, 642 M€ sont l'aide médicale de l'État, codée comme la C2S (natures 2237, 2250, 2253) et financée par l'État : mise à part.
 - **Modèle** : financement 2024 de chaque offreur (`offreurs[].financement.par_annee`) et de chaque mode de rémunération (`modes_remuneration`), tels qu'importés des comptes de la santé de la DREES (édition 2026).
 - **Autres sources** : DREES, *Les dépenses de santé en 2025* (extraits `sources/drees-fiches/cns-2026-ouvrage-remunerations-extrait.txt`) ; CCSS, rapport de juin 2025 (`sources/ccss/ccss-2025-06-remunerations-forfaitaires-extrait.txt`) ; `data/agregats.json` (ONDAM).
 
@@ -44,9 +44,10 @@ Conventions. Montants en millions d'euros courants (M€). « Officiel » : p
 python3 sources/open-damir/correspondre.py   # produit correspondance-natures.tsv
 python3 sources/open-damir/rapprocher.py     # produit rapprochement-2024.tsv, -modes-, -natures-, -ccss-
 python3 sources/open-damir/ventiler.py       # produit ventilation-rapprochement-2024.tsv et ventilation-modes-2024.tsv
+python3 sources/open-damir/ventiler-mft.py   # produit mft-detail-2024.tsv et mft-rapprochement-2024.tsv
 ```
 
-`ventilation-2024.tsv` vient de `agreger-ventilation.awk` (lancé par `lancer.sh` avec `AWKSCRIPT=…/agreger-ventilation.awk`, qui n'écrit pas dans `centres-` ni `natures-` mais réutilise leurs noms de fichiers mensuels) puis de `consolider-ventilation.py`.
+`ventilation-2024.tsv` vient de `agreger-ventilation.awk` (lancé par `lancer.sh` avec `AWKSCRIPT=…/agreger-ventilation.awk`, qui n'écrit pas dans `centres-` ni `natures-` mais réutilise leurs noms de fichiers mensuels) puis de `consolider-ventilation.py` ; `mft-2024.tsv` vient de même de `agreger-mft.awk` et de `consolider-mft.py`.
 
 Les deux premiers scripts ne lisent que les agrégats et `data/*.json`. Le second produit `rapprochement-2024.tsv` (par offreur), `rapprochement-modes-2024.tsv` (par mode), `rapprochement-natures-2024.tsv` (natures qui composent chaque offreur et mode) et `rapprochement-ccss-2024.tsv`.
 
@@ -83,7 +84,7 @@ Montants en M€, 2024. Écart = Open DAMIR − modèle, pour AMO + C2S (`amo`) 
 - **Pharmacies** (+22,8 %, dépense +7,9 %, confiance moyenne). Les comptes de la santé nettent les médicaments de 5 192 M€ de remises conventionnelles ou d'accès dérogatoire (fiche 21, tableau 1, p. 144 du PDF, officiel) ; Open DAMIR est brut. Après déduction : 26 260 M€ pour l'AMO seule contre 26 034 M€ (+0,9 %), 26 775 M€ avec la C2S (+2,8 %). La dépense concorde poste par poste : médicaments délivrés en ville 30 263 M€ contre 30 175 M€ (+0,3 %), rétrocession hospitalière 2 242 contre 2 325 M€, honoraires de dispensation 4 432 contre 4 182 M€ (+6,0 %). Le total du modèle comprend 2 760 M€ de médicaments non remboursables, absents d'Open DAMIR.
 - **Opticiens** (−31,9 %, rattachement fiable) et **audioprothésistes** (−13,7 %, rattachement moyennement fiable). La dépense concorde (−9,9 % et −1,7 %), pas le remboursé : 233 M€ (AMO 97, C2S 135) contre 342 M€ pour l'optique ; 395 M€ contre 457 M€ pour l'audioprothèse. Écart non expliqué ; Open DAMIR ne retrouve que 135 M€ de C2S sur l'optique en 2024, contre 216 M€ publiés par la DREES pour 2025 (fiche 23, tableau 3, p. 155 du PDF) : l'agrégat sous-estime peut-être la C2S de ce poste. À instruire (§ 7).
 - **Distributeurs de dispositifs médicaux** (+2,6 %, dépense −1,1 %, confiance moyenne). Concordance.
-- **Cliniques privées** (sans ventilation : +8,3 % ; avec le type d'établissement du § 2.2 : privés lucratifs −8,9 %, privés lucratifs + ESPIC facturant à l'activité +2,7 % ; confiance moyenne). Les comptes de la santé placent dans `cliniques` (poste p12000) les établissements « marchands » (ex-OQN : privés lucratifs et ESPIC facturant à l'activité) et dans `chu_chr`, `ch` et `espic` (p11000) les établissements sous dotation : le rapprochement se fait donc sur les types 4, 6, 2 et 3 réunis (24 375 M€ contre 23 724 M€ ; dépense 28 914 M€ contre 27 184 M€, +6,4 %). Les lignes d'établissements publics (type 1) n'entrent pas dans cette comparaison : 3 562 M€, dont 2 949 M€ d'actes et consultations externes (`hopital_public`).
+- **Cliniques privées** (sans ventilation : +8,3 % ; privés lucratifs seuls −8,9 % ; avec le mode de fixation des tarifs du § 2.3 : +0,1 %, dépense +3,5 % ; confiance haute). Les comptes de la santé placent dans `cliniques` (poste p12000) les établissements « marchands » : tarifs par contrat avec l'ARH (code 7 : privés lucratifs, 21 251 M€, et privés non lucratifs facturant comme eux, 2 258 M€) et établissements thermaux (code 14 : 244 M€). Total 23 753 M€ contre 23 724 M€ pour `cliniques`. Les ESPIC sous dotation globale et les hôpitaux publics sont dans `chu_chr`, `ch` et `espic` du modèle, hors Open DAMIR sauf leurs actes et consultations externes (2 949 M€ repérés dans `hopital_public`).
 
 ### 2.2 Ventilation par spécialité du médecin et par type d'établissement
 
@@ -102,7 +103,27 @@ Montants en M€, 2024 ; calculé (`ventilation-rapprochement-2024.tsv`). Règl
 
 - **Généralistes et spécialistes** : la somme concorde (+0,0 %), pas le partage. Hors cotisations, Open DAMIR dépasse `amo` de 4,5 % pour `mg` (8 551 contre 8 181 M€) et de 4,3 % pour `ms` (11 943 contre 11 447 M€, forfaits techniques compris). Dans le détail, les honoraires de généralistes sont à +11 % (6 787 M€ contre 6 103 M€, nets de 326 M€ de franchises et avec 318 M€ d'imagerie : +11 %) et ceux des spécialistes, imagerie comprise, à −9 % (8 931 contre 9 824 M€ nets de franchises) : la spécialité administrative du médecin ne coïncide pas avec le rattachement de la DREES, qui part vraisemblablement de l'activité effective (estimé). Il vaut mieux ne comparer que `mg` + `ms`.
 - **Forfaits** : permanence des soins 182 M€ pour les généralistes (modèle 184), assistants médicaux 94 contre 91, forfait médecin traitant 915 contre 958 ; ROSP, structure et contrats 566 contre 679 (le modèle y range les protocoles de coopération et le SAS) ; la rémunération des CPTS (181) n'est attribuée à personne.
-- **Établissements** : les établissements privés lucratifs seuls sont à −8,9 % de `cliniques`, les ESPIC facturant à l'activité (2 768 M€) comblent l'écart (+2,7 %). L'`espic` du modèle (12 813 M€) est donc surtout sous dotation, hors Open DAMIR. Le type d'établissement ne dit pas le régime tarifaire d'un ESPIC (ex-DG ou ex-OQN) : la variable `MFT_COD` (mode de fixation des tarifs) le dirait (§ 8).
+- **Établissements** : les établissements privés lucratifs seuls sont à −8,9 % de `cliniques` ; avec les ESPIC dont l'ensemble des lignes est classé par type (types 6, 2 et 3), +2,7 %. Le type d'établissement ne dit pas le régime tarifaire, que `MFT_COD` donne (§ 2.3) : l'écart de 2,7 % vient de lignes d'ESPIC sous dotation globale ou médico-sociales.
+
+### 2.3 Mode de fixation des tarifs de l'établissement
+
+| Lignes d'établissement | Type d'établissement | AMO + C2S | Dépense |
+|---|---|---|---|
+| Séjours, forfaits et honoraires en établissement, tarifs par contrat avec l'ARH (code 7) | privé lucratif 21 251 ; privé non lucratif 2 258 | 23 509 | 27 761 |
+| Cures : établissements thermaux (code 14) | privé lucratif 200 ; public 41 ; privé non lucratif 3 | 244 | 376 |
+| Dotations globales (codes 2, 3, 4 et 15) | public 1 152 ; PSPH 113 ; privé lucratif 66 ; ex-PJP 18 ; privé non lucratif 3 | 1 351 | 1 995 |
+| Médico-social et divers (codes 5, 9 à 11, 16 à 25, 40 à 51) | privé non lucratif 249 ; public 128 ; privé lucratif 10 | 387 | 360 |
+| Mode de fixation des tarifs inconnu ou libre (codes 99, 1, 36) | privé non lucratif 119 ; privé lucratif 79 ; public 1 | 200 | 276 |
+| Actes et consultations externes : dotations globales | public 2 235 ; PSPH 323 ; ex-PJP 25 ; privé lucratif 17 | 2 599 | 2 977 |
+| Actes et consultations externes : autres régimes | privé lucratif 235 ; privé non lucratif 109 ; public 2 | 346 | 354 |
+| Forfaits techniques d'imagerie : dotations globales (code 2, 3, 4) | privé lucratif 1 618 ; public 640 ; PSPH 149 ; privé non lucratif 18 ; ex-PJP 3 | 2 427 | 2 427 |
+| Forfaits techniques d'imagerie : tarifs par contrat avec l'ARH (code 7) et autres | privé lucratif 249 ; privé non lucratif 27 | 276 | 276 |
+
+Montants en M€, 2024 ; calculé (`mft-detail-2024.tsv`). Libellés officiels (lexique de 2021, onglet `MFT_COD`, repris dans `lexique-mft.tsv`) : 7 « tarifs par contrat avec ARH pour établissements privés » ; 14 « organismes nationaux de sécurité sociale et établissements thermaux » ; 2 « dotation globale fixée par autorité ministérielle » ; 3 et 4 « dotation globale fixée par ARH » pour les établissements publics et pour les établissements privés PSPH ; 15 « dotation pour établissements privés hors PSPH ». L'aide médicale de l'État est écartée.
+
+- **`cliniques` se retrouve** : codes 7 et 14, 23 753 M€ contre 23 724 M€ (+0,1 %), et 28 138 M€ de dépense contre 27 184 M€ (+3,5 %). Les cures thermales concordent (242 M€ contre 243 M€) ; les dispositifs médicaux en sus sont à +11 % et les séjours à +3,7 %.
+- **Le type d'établissement ne suffit pas** : parmi les lignes d'établissements « privés non lucratifs » (type 6), 2 258 M€ sont tarifés par contrat avec l'ARH (donc dans `cliniques`) et le reste relève du médico-social (249 M€) ou d'un régime tarifaire inconnu ou libre (119 M€). Les établissements de type « public » portent 1 089 M€ remboursés de lignes d'établissement sous dotation globale, absentes du champ de `cliniques`.
+- **Forfaits techniques d'imagerie** : seuls 268 M€ sont facturés par des établissements tarifés par contrat avec l'ARH ; 2 428 M€ le sont par des établissements sous dotation globale (privés lucratifs 1 618 M€, publics 640 M€, PSPH 149 M€, autres 21 M€). Les forfaits techniques ne relèvent donc pas des cliniques du modèle ; l'écart de +1 474 M€ avec les 1 230 M€ de `ms` n'est pas expliqué par un double compte avec `cliniques`.
 
 ## 3. Rattachement de la C2S
 
@@ -186,22 +207,22 @@ Pharmacies :
 | Franchises (lignes propres à Open DAMIR) | — | −927 | 0 | −927 |
 | **Total** | **26 034** | **31 452** | **515** | **+5 933** |
 
-Cliniques privées (établissements privés lucratifs et ESPIC facturant à l'activité, types d'établissement 4, 6, 2 et 3 ; § 2.2) :
+Cliniques privées (établissements tarifés par contrat avec l'ARH et établissements thermaux, codes 7 et 14 de `MFT_COD` ; § 2.3) :
 
 | Mode | Modèle, `amo` | Open DAMIR, AMO | Open DAMIR, C2S | Écart (AMO + C2S) |
 |---|---|---|---|---|
-| Séjours et séances MCO, SMR, psychiatrie, HAD (`mco`, `smr`, `psy`, `had`) ; Open DAMIR : frais de séjour, forfaits, suppléments et MIG non ventilés | 15 172 | 16 262 | 68 | +1 158 |
-| Dialyse (`dialyse`) | 1 488 | 1 037 | 2 | −449 |
-| Médicaments en sus (`medicaments_sus`) | 880 | 1 500 | 0 | +621 |
-| Dispositifs médicaux en sus (`dm_sus`) | 972 | 1 083 | 0 | +111 |
-| Cures thermales (`cures`) | 243 | 201 | 0 | −42 |
-| Honoraires des praticiens (`honoraires`) | 4 645 | 4 226 | 3 | −417 |
+| Séjours et séances MCO, SMR, psychiatrie, HAD (`mco`, `smr`, `psy`, `had`) ; Open DAMIR : frais de séjour, forfaits, suppléments et MIG non ventilés | 15 172 | 15 676 | 57 | +561 |
+| Dialyse (`dialyse`) | 1 488 | 1 029 | 2 | −457 |
+| Médicaments en sus (`medicaments_sus`) | 880 | 1 493 | 0 | +613 |
+| Dispositifs médicaux en sus (`dm_sus`) | 972 | 1 079 | 0 | +107 |
+| Cures thermales (`cures`) | 243 | 242 | 0 | −1 |
+| Honoraires des praticiens (`honoraires`) | 4 645 | 4 190 | 2 | −453 |
 | Contrats et assimilés (`contrats`) | 195 | 87 | 0 | −108 |
 | Prise en charge des cotisations (`cotisations`) | 129 | 0 | 0 | −129 |
-| Expérimentations, franchises et participations (lignes propres à Open DAMIR) | — | −94 | 1 | −94 |
-| **Total** | **23 724** | **24 301** | **74** | **+651** |
+| Expérimentations, franchises et participations (lignes propres à Open DAMIR) | — | −104 | 0 | −104 |
+| **Total** | **23 724** | **23 692** | **62** | **+30** |
 
-Montants en M€. Statut : calculé (`ventilation-modes-2024.tsv`). Séjours +7,6 % ; dialyse −30 % (les centres de dialyse associatifs relèvent peut-être d'une autre catégorie d'établissement : à vérifier) ; médicaments en sus +71 % (hypothèse non vérifiée : le modèle les compte nets de remises, comme les autres médicaments) ; dispositifs médicaux en sus +11 % ; cures thermales −17 % ; honoraires des praticiens −9 % ; contrats −55 %. Le découpage par mode du modèle est « estimé » : ces écarts ne prouvent pas d'erreur.
+Montants en M€. Statut : calculé (`mft-rapprochement-2024.tsv`). Total à +0,1 %. Par mode : séjours +3,7 % ; dialyse −31 % (centres de dialyse associatifs ou hospitaliers hors de ce régime tarifaire : à vérifier) ; médicaments en sus +70 % (hypothèse non vérifiée : le modèle les compte nets de remises, comme les autres médicaments) ; dispositifs médicaux en sus +11 % ; cures thermales −0,3 % ; honoraires des praticiens −10 % ; contrats −55 %. Le découpage par mode du modèle est « estimé » : ces écarts ne prouvent pas d'erreur.
 
 ## 5. ONDAM et CCSS
 
@@ -268,7 +289,7 @@ Aucune valeur de `data/` n'est modifiée. Les corrections concernent des notes d
 | 6 | Modes `protocoles` (83 M€), `sas` (36 M€) et `contrats_imagerie` (47 M€) sans nature reconnue ; leur somme avec `rosp` correspond à Open DAMIR (911 contre 887 M€). | Ne pas recouper ces modes séparément ; les signaler comme regroupés avec `rosp` dans la vue comparative. | bas |
 | 7 | Transports : `aide_ars` (88 M€) et `bonne_pratique` (26 M€) sans nature reconnue ; 67 M€ de natures de contrats d'affectation incertaine. | Laisser tel quel ; à confirmer avec la Cnam. | bas |
 | 8 | Opticiens (342 M€) et audioprothésistes (457 M€) : Open DAMIR donne 233 et 395 M€ (AMO + C2S). La dépense est proche (−9,9 % et −1,7 %). | Vérifier le contenu de `amo` du poste (paniers 100 % santé, C2S : Open DAMIR n'en retrouve que 135 M€ pour l'optique contre 216 M€ publiés en 2025). Pour l'audioprothèse, les natures 3586 à 3589 sont déduites. | moyen |
-| 9 | `cliniques`, ventilé par type d'établissement : total à +2,7 %, mais modes `dialyse` (1 488 contre 1 039 M€), `medicaments_sus` (880 contre 1 501 M€), honoraires (4 645 contre 4 228 M€), contrats (195 contre 87 M€) éloignés. | Ne rien corriger : le découpage du modèle est « estimé ». Interroger la DREES sur le champ de la dialyse et sur le traitement des remises des médicaments en sus. | moyen |
+| 9 | `cliniques`, selon le mode de fixation des tarifs : total à +0,1 %, mais modes `dialyse` (1 488 contre 1 031 M€), `medicaments_sus` (880 contre 1 493 M€), honoraires (4 645 contre 4 192 M€), contrats (195 contre 87 M€) éloignés. | Ne rien corriger : le découpage du modèle est « estimé ». Interroger la DREES sur le champ de la dialyse et sur le traitement des remises des médicaments en sus. | moyen |
 | 11 | Partage `mg` / `ms` : à partir de la spécialité administrative, les honoraires de généralistes sont à +11 % et ceux des spécialistes à −9 % ; la somme concorde. | Ne pas présenter `mg` et `ms` séparément comme vérifiés par Open DAMIR ; vérifier la règle de rattachement de la DREES. | moyen |
 | 10 | Autres auxiliaires (`autres_ps`) : −158 M€ d'AMO sans explication. | À rapprocher des fiches de la DREES (fiche 17) ; pas d'action sur le modèle. | bas |
 
@@ -276,8 +297,8 @@ Ce qui est confirmé, sans anomalie : forfait médecin traitant, permanence des
 
 ## 8. Lacunes et suite
 
-- **Levées par le nouvel agrégat** : spécialité du médecin (séparation de `mg` et `ms`, stomatologues, anatomo-cytopathologistes) et type d'établissement exécutant (cliniques lucratives, ESPIC, public). Les douze fichiers de 2024 ont été relus en entier (11,6 Go compressés, une heure en quatre flux parallèles) ; un transfert coupé par le serveur a été repris.
-- **Reste hors de portée** : (1) le régime tarifaire des ESPIC (ex-DG ou ex-OQN), que le type d'établissement ne donne pas : la variable `MFT_COD` (mode de fixation des tarifs) le donnerait, au prix d'une troisième lecture ; (2) les ESPIC sous dotation et les hôpitaux publics, absents d'Open DAMIR hors actes et consultations externes ; (3) la règle de rattachement des médecins de la DREES, que la spécialité administrative ne reproduit pas à mieux de 10 % entre `mg` et `ms` ; (4) l'année de soins : les soins de 2024 remboursés en 2025 exigeraient les fichiers de 2025.
+- **Levées par les nouveaux agrégats** : spécialité du médecin (séparation de `mg` et `ms`, stomatologues, anatomo-cytopathologistes), type d'établissement exécutant (cliniques lucratives, ESPIC, public) et mode de fixation des tarifs (ex-OQN contre dotation globale). Chaque lecture des douze fichiers de 2024 (11,6 Go compressés) a pris une heure en quatre flux parallèles ; les transferts coupés par le serveur ont été repris, et les tailles et empreintes reçues sont toujours celles de `fichiers-2024.tsv`.
+- **Reste hors de portée** : (1) les établissements sous dotation globale (hôpitaux publics, ESPIC ex-DG), absents d'Open DAMIR hors actes et consultations externes ; (2) la règle de rattachement des médecins de la DREES, que la spécialité administrative ne reproduit pas à mieux de 10 % entre `mg` et `ms` ; (3) l'année de soins : les soins de 2024 remboursés en 2025 exigeraient les fichiers de 2025.
 - **Autres années** : la table de correspondance vaut pour toute année d'Open DAMIR, aux natures nouvelles près ; les trois scripts prennent l'année en argument (les agrégats des autres années restent à produire).
 - **Lexique** de 2021 : 227 natures sans libellé (12,7 Md€ de dépense ou de remboursé). Un lexique plus récent permettrait de remplacer les déductions.
 - **Erreur corrigée le 8 décembre** : la première version de `correspondre.py` rangeait chez les médecins de ville 362 M€ d'actes d'imagerie de médecins exerçant en établissement ; ils sont maintenant dans `cliniques` (honoraires). Les montants de ce rapport sont ceux de la version corrigée.
@@ -286,13 +307,13 @@ Ce qui est confirmé, sans anomalie : forfait médecin traitant, permanence des
 
 1. Rattachement de la C2S à la Sécurité sociale (§ 3) : l'appliquer à la note sur l'exercice coordonné et à « Sources et méthodes » ?
 2. Note d'écart de champ pour les infirmiers et les kinésithérapeutes (n° 1) : l'ajouter dans le modèle ?
-3. Lecture supplémentaire avec `MFT_COD` (régime tarifaire des ESPIC) et, éventuellement, la région de l'exécutant : l'engager ?
+3. Lecture des fichiers de 2025 pour passer aux soins de 2024 (année de soins) : l'engager ?
 4. Affectation des natures déduites (3586 à 3589 audioprothèses ; 4231 à 4234 garde ambulancière ; 1088 assistants médicaux) : à confirmer auprès de la Cnam.
 5. Partage `mg` / `ms` du modèle (n° 11) : à faire vérifier par la DREES.
 
 ## 10. Fichiers produits et empreintes
 
-`sources/open-damir/` : `correspondance-natures.tsv`, `correspondre.py`, `rapprocher.py`, les quatre fichiers `rapprochement-*-2024.tsv`, `agreger-ventilation.awk`, `consolider-ventilation.py`, `ventilation-2024.tsv`, `ventiler.py`, `ventilation-rapprochement-2024.tsv` et `ventilation-modes-2024.tsv`. Les douze fichiers mensuels lus pour `ventilation-2024.tsv` sont ceux de `fichiers-2024.tsv` (mêmes tailles et empreintes SHA-256 reçues). Empreintes SHA-256 (8 décembre 2026) :
+`sources/open-damir/` : `correspondance-natures.tsv`, `correspondre.py`, `rapprocher.py`, les quatre fichiers `rapprochement-*-2024.tsv`, `agreger-ventilation.awk`, `consolider-ventilation.py`, `ventilation-2024.tsv`, `ventiler.py`, `ventilation-rapprochement-2024.tsv` `ventilation-modes-2024.tsv`, `agreger-mft.awk`, `consolider-mft.py`, `mft-2024.tsv`, `lexique-mft.tsv`, `ventiler-mft.py`, `mft-detail-2024.tsv` et `mft-rapprochement-2024.tsv`. Les douze fichiers mensuels lus pour `ventilation-2024.tsv` et `mft-2024.tsv` sont ceux de `fichiers-2024.tsv` (mêmes tailles et empreintes SHA-256 reçues). Empreintes SHA-256 (8 décembre 2026) :
 
 - `correspondre.py` : `03a15941223cff33f59fccf1833ed5fef858ba080044004233627150a6e87019` ;
 - `rapprocher.py` : `49e3f722e86b337886efe1a39c4c05ba43048a553d082e64ff1fa542e7e359d2` ;
@@ -306,4 +327,11 @@ Ce qui est confirmé, sans anomalie : forfait médecin traitant, permanence des
 - `ventilation-2024.tsv` : `55b3c83de037df72541fe331ae29c9fb1cb682cfaccfa51af99e4ff791070145` ;
 - `ventiler.py` : `72d7c3f180594a212e43c8cdf11df0404f978e14b5acd696bd31ea28ca3b274a` ;
 - `ventilation-rapprochement-2024.tsv` : `3074d01ab74860c8432f381ea955a1a684e5a0dbf06683e0a43360f4146c72f5` ;
-- `ventilation-modes-2024.tsv` : `7aa34058c310eb20e776af743bb2d16d12d9266ebb821b4de84f740d0e1d80f9` .
+- `ventilation-modes-2024.tsv` : `7aa34058c310eb20e776af743bb2d16d12d9266ebb821b4de84f740d0e1d80f9` ;
+- `agreger-mft.awk` : `ab1d8bfb2362c87b91e38949b63b6b7b828f58a300fd3496be78e88e86506f80` ;
+- `consolider-mft.py` : `9e4472ed88a34b4988d80888669d4030bc10ed72a676f01d3859f52e21b09ccf` ;
+- `mft-2024.tsv` : `4409e7dab9f66bb348140adf0d7547d4c101d13d61371fad7f4f87670d171cc9` ;
+- `lexique-mft.tsv` : `3d900cb5f90bf434066e98748d889fc44047172f39be6495cdaea129ff800088` ;
+- `ventiler-mft.py` : `4df7a73281f49e4524db16052cd5579724550d9b5757227b423e991d29f0b5b6` ;
+- `mft-detail-2024.tsv` : `27aa98677be4fa2263c1f120e149c31d07e2765d048b6cdb9fb64127fae6b816` ;
+- `mft-rapprochement-2024.tsv` : `25e8154ce350fce33a13567084911ec7effe1b84ef97ddcd2c2744f2c2086e79` .
