@@ -43,6 +43,7 @@ import { estPerimetre } from '../perspective.js';
 import { estOrganisme, idsOrganismes } from '../organismes.js';
 import { colonneDuPanneau } from '../arborescences.js';
 import { limitesComparaison } from '../comparaison.js';
+import { ligneSources } from '../sources-methodes.js';
 
 const DETAIL_VIDE = { fin: false, off: false, dest: false };
 const MODES_COULEUR = [
@@ -616,7 +617,7 @@ export class App extends Component {
       const vue = this.vue, f = vue && vue.filtre ? ' · vue filtrée (' + libelleFiltres(M, filtresActifs(M, S), vue.entite ? vue.entite.label : '') + (S.isoler && S.detailler ? ', détaillé' : '') + ', ' + fmt(this.graph.total) + ')' : '';
       const ent = vue && vue.entite && !vue.filtres.entite ? ' · centré sur « ' + vue.entite.label + ' »' : '';
       const adresseVue = location.href;
-      const legende = `Les flux financiers de la santé en France · ${M.PERIMETRES[S.perimetre].libelle} ${S.year}${M.YEARS[S.year] && M.YEARS[S.year].provisoire ? ' (données provisoires)' : ''}${f}${ent} · Agrégats : DREES, comptes de la santé, édition ${D.agregats.edition_drees} ; ONDAM réalisé : CCSS ; découpage de travail estimé (nœuds hachurés) · ${adresseVue} · version ${site.version}`;
+      const legende = `Les flux financiers de la santé en France · ${M.PERIMETRES[S.perimetre].libelle} ${S.year}${M.YEARS[S.year] && M.YEARS[S.year].provisoire ? ' (données provisoires)' : ''}${f}${ent} · ${ligneSources(D, 4).texte} (voir «\u00a0Sources et méthodes\u00a0»)\u00a0; découpage de travail estimé (nœuds hachurés) · ${adresseVue} · version ${site.version}`;
       const signature = `${D.textes.pied_de_page.signature} · version ${site.version} · mise à jour le ${dateLongue(site.mise_a_jour)}`;
       const image = await svgAutonome(svg, { legende, signature, fond: P.bg, encre: P.muted });
       if (format === 'svg') telecharger(image.texte, this.nomFichier('svg'), 'image/svg+xml');
@@ -951,7 +952,7 @@ export class App extends Component {
             <span class="titre">${mode ? mode.desc : 'Couleur des nœuds'}.</span>
             ${legende.estimation ? html`<span class="element"><span class="hachures"></span>estimation</span>` : null}
             ${legende.ecart ? html`<span class="element"><span class="hachures ecart"></span>${S.perimetre === 'ondam' ? 'écart d’arrondi' : 'écart de répartition'}</span>` : null}
-            <span class="hf-sources">Sources : DREES, comptes de la santé, édition ${D.agregats.edition_drees} ; ONDAM réalisé : Commission des comptes de la sécurité sociale.</span>
+            <span class="hf-sources">${this.ligneDesSources || (this.ligneDesSources = ligneSources(D).texte)}\u00a0; détail\u00a0: <a href="sources-et-methodes.html">Sources et méthodes</a>.</span>
           </div>
           <div class="hf-legende-detail" id="hf-legende-detail" hidden=${!legendeOuverte}>
             ${legende.sections.map(sec => html`<div class="section" key=${sec.id}>
@@ -966,7 +967,7 @@ export class App extends Component {
       <footer class="hf-pied">
         <span class="signature">${pied.signature}</span>
         <nav class="hf-doc" aria-label="Documentation">
-          <a href="lisez-moi.html">Lisez-moi</a><a href="guide.html">Guide</a><a href="sources-et-methodes.html">Sources et méthodes</a><a href="limites.html">Limites</a><a href="versions.html">Versions</a><a href="a-propos.html">À propos</a>
+          <a href="lisez-moi.html">Lisez-moi</a><a href="guide.html">Guide</a><a href="sources-et-methodes.html">Sources et méthodes</a><a href="limites.html">Limites</a><a href="ecarts.html">Écarts et incohérences</a><a href="versions.html">Versions</a><a href="a-propos.html">À propos</a>
         </nav>
         <span class="infos">
           <span>Version ${site.version}</span>

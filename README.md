@@ -1,6 +1,6 @@
 # SankHealth
 
-**Les flux financiers de la santé en France** : diagramme de Sankey interactif qui montre qui finance la dépense de santé, quels offreurs de soins la reçoivent et ce qu'ils en font. Chaque chiffre affiche sa source, son millésime et son statut (officiel, calculé, estimé).
+**Les flux financiers de la santé en France** : diagramme de Sankey interactif qui montre qui finance la dépense de santé, quels offreurs de soins la reçoivent et ce qu'ils en font. Chaque chiffre affiche sa source, son millésime et son statut (officiel, calculé, estimé). Les sources sont celles du registre `data/sources.json` : comptes de la santé de la DREES et rapports de la Commission des comptes de la sécurité sociale d'abord, puis ATIH, Insee, annexes du PLFSS, Assurance Maladie, Cour des comptes, comptes des CHU et des groupes de cliniques, entre autres ; la ligne « Sources » du diagramme en est tirée.
 
 Site : <https://rveil.github.io/SankHealth/>
 
@@ -12,8 +12,9 @@ La documentation destinée aux lecteurs est dans le site lui-même, et non rép�
 
 - [`lisez-moi.html`](lisez-moi.html) : note de lecture (ce que montre l'outil, périmètres, statuts des chiffres) ;
 - [`guide.html`](guide.html) : guide d'utilisation par fonctionnalité ;
-- [`sources-et-methodes.html`](sources-et-methodes.html) : registre des sources, méthodes, valeurs estimées et non contrôlées, construite à partir des données ;
-- [`limites.html`](limites.html) : limites connues de la version, lues dans `data/textes.json` ;
+- [`sources-et-methodes.html`](sources-et-methodes.html) : registre des sources (source initiale de chaque chiffre et sources qui le vérifient), méthodes, valeurs estimées et non contrôlées, construite à partir des données ;
+- [`limites.html`](limites.html) : limites connues de la version (choix de méthode, limites structurelles), lues dans `data/textes.json` ;
+- [`ecarts.html`](ecarts.html) : écarts inexpliqués, écarts à vérifier et données non disponibles en ligne, lus dans `data/ecarts.json` ;
 - [`versions.html`](versions.html) : journal des versions, lu dans `JOURNAL.md` ;
 - [`a-propos.html`](a-propos.html) : auteur, manière de citer, contact, composants tiers, vie privée.
 
@@ -35,7 +36,7 @@ Les tests dans un navigateur s'exécutent si Playwright est installé ; sinon il
 
 ## Où sont les données et la documentation technique
 
-- `data/` : tous les chiffres et tous les textes, chaque chiffre avec son statut, sa source et sa date de contrôle ;
+- `data/` : tous les chiffres et tous les textes, chaque chiffre avec son statut, sa source, ses sources de vérification éventuelles et sa date de contrôle ; `data/ecarts.json` : écarts et incohérences ;
 - `src/`, `assets/`, `vendor/`, `index.html` : le site ;
 - [`docs/architecture.md`](docs/architecture.md) : schéma des données, modèle de calcul, choix techniques ;
 - [`docs/mise-a-jour.md`](docs/mise-a-jour.md) : procédure annuelle de mise à jour ;
