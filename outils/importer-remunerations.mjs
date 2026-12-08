@@ -376,10 +376,30 @@ export function decomposerExDG(consommation, offreurId) {
   return { res, comp, total, compHS, horsSocle, partSocle: p, socle };
 }
 
+// Modes des centres de santé (version 0.33.0).
+const FORFAIT_CENTRE = { fpmt: 'forfaits', rosp: 'forfaits', installation: 'forfaits', rfs: 'rfs', article51: 'experimentations' };
+export const MODES_CENTRES = [
+  { id: 'actes', libelle: 'Actes des praticiens salariés (honoraires)', court: 'Actes', groupe: 'activite', natures: 'actes des praticiens du centre (hors natures de forfaits)',
+    description: 'Consultations, actes techniques, soins et prothèses dentaires, soins infirmiers… facturés par le centre pour ses praticiens salariés, au tarif conventionnel (dépassements compris).',
+    methode: 'Actes des centres d’Open DAMIR attribués au type de centre (clé de l’IGAS), moins leur part de prise en charge des cotisations ; financement de l’Assurance maladie et de la complémentaire santé solidaire lu dans Open DAMIR, reste partagé entre complémentaires et ménages, part de l’État publiée pour l’ensemble des centres.' },
+  { id: 'forfaits', libelle: 'Forfait médecin traitant, ROSP et autres forfaits', court: 'Forfaits médecin traitant et ROSP', groupe: 'forfaits', natures: 'natures 1173 (forfait patientèle médecin traitant), 1145, 1146, 1180, 1181, 1148 (ROSP) et 1640 (aide à l’installation)',
+    description: 'Forfait patientèle médecin traitant, rémunération sur objectifs de santé publique et aides de la convention médicale versés au centre pour ses médecins.',
+    methode: 'Forfaits versés aux centres de santé dans Open DAMIR, attribués aux centres médicaux et polyvalents ; financés par la Sécurité sociale.' },
+  { id: 'rfs', libelle: 'Rémunération spécifique (accord national des centres de santé)', court: 'Rémunération spécifique', groupe: 'forfaits', natures: 'natures 4379 (avance) et 4380 (solde) de la rémunération forfaitaire spécifique',
+    description: 'Rémunération forfaitaire de l’accord national des centres de santé (accès aux soins, travail en équipe, système d’information), versée au gestionnaire.',
+    methode: 'Rémunération spécifique versée aux centres dans Open DAMIR, partagée entre types de centres selon les parts de 2023 du rapport « Charges et produits » pour 2025 (tableau 22) ; financée par la Sécurité sociale.' },
+  { id: 'experimentations', libelle: 'Expérimentations d’organisations innovantes (article 51)', court: 'Article 51', groupe: 'forfaits', natures: 'nature 1195 (fonds pour l’innovation du système de santé)',
+    description: 'Financements des expérimentations de l’article 51 de la loi de financement de la sécurité sociale pour 2018 versés aux centres.',
+    methode: 'Expérimentations versées aux centres dans Open DAMIR ; part des centres infirmiers de 2024 reconduite ; financées par la Sécurité sociale.' },
+  { id: 'cotisations', libelle: 'Prise en charge des cotisations', court: 'Cotisations', groupe: 'cotisations', natures: '',
+    description: 'Participation de l’Assurance maladie aux cotisations sociales des praticiens salariés des centres, conventionnés en secteur 1, versée au gestionnaire.',
+    methode: 'Prise en charge des cotisations des centres publiée par la DREES (édition 2025, fiche 10), partagée entre centres au prorata de leurs actes ; financée par la Sécurité sociale.' },
+];
+
 // Offreurs sans décomposition par mode dans les sources consultées.
 export const LACUNES = [
   { offreurs: ['autres_ps'], motif: 'Les soins des autres auxiliaires médicaux sont payés à l’acte. La fiche 17 des comptes de la santé les décompose par profession (psychologues, orthophonistes, orthoptistes, pédicures-podologues, ergothérapeutes, psychomotriciens, diététiciens : tableau 1, p. 123 du PDF de l’ouvrage) et, pour 2025 seulement, par financeur (tableau 3, p. 126 : l’Assurance maladie finance 7 % des soins de psychologues, par le dispositif Mon Soutien Psy, et rien des soins d’ergothérapeutes, de psychomotriciens et de diététiciens) ; elle ne publie ni contrats et assimilés ni prise en charge des cotisations.' },
-  { offreurs: ['msp', 'cpts', 'cds_infirmiers', 'cds_dentaires', 'cds_medicaux'], motif: 'Structures d’exercice coordonné : les maisons de santé et les CPTS sont rémunérées par leur accord conventionnel interprofessionnel (un seul mode ; la part que la DREES rattache aux médecins figure dans les contrats et assimilés des généralistes et des spécialistes : fiche 11, tableau 2, p. 92 du PDF de l’ouvrage, et fiche 12, tableau 3, p. 99) ; les centres de santé, par les actes de leurs praticiens salariés, la rémunération spécifique de l’accord national, le forfait patientèle médecin traitant, la ROSP et la prise en charge des cotisations. L’édition 2026 des comptes de la santé ne publie plus ce détail (la fiche des centres de santé de l’édition 2025, tableau 1, le donnait pour l’ensemble des centres, sans type de centre) ; la fiche de chaque membre donne la part des actes et des forfaits lue dans Open DAMIR.' },
+  { offreurs: ['msp', 'cpts'], motif: 'Maisons de santé et CPTS : un seul mode, leur accord conventionnel interprofessionnel. La part que la DREES rattache aux médecins figure dans les contrats et assimilés des généralistes et des spécialistes (fiche 11, tableau 2, p. 92 du PDF de l’ouvrage, et fiche 12, tableau 3, p. 99) ; le reste des montants versés est supposé compté dans les contrats des autres professions de ville. Les centres de santé ont, eux, leurs modes (actes, forfaits, rémunération spécifique, expérimentations, prise en charge des cotisations).' },
   { offreurs: ['opticiens', 'audio', 'distrib_dm'], motif: 'Biens médicaux vendus à l’unité, avec la marge du distributeur, au tarif de la liste des produits et prestations ou à prix libre : la notion de mode de rémunération ne s’y applique pas. Les fiches 23 à 25 des comptes de la santé les décomposent par panier (100 % Santé ou tarif libre : optique, tableaux 1 et 3, p. 154 et 155 du PDF de l’ouvrage ; audioprothèses, tableaux 1 et 3, p. 158 et 159), par catégorie de dispositifs et par lieu de dispensation (fiche 25, tableaux 1 et 2, p. 161 et 164), remises déduites : une ventilation qui relèverait de « Détailler », non de « Par mode ».' },
 ];
 
@@ -442,7 +462,7 @@ export function decomposer(table, consommation, d) {
             fin[mode][f] -= v[f] || 0;
             if (fin[mode][f] < -1e-9) throw new Error(`${d.offreur} ${a} : mode ${mode} négatif pour ${f} après retrait des centres (${fin[mode][f]})`);
           }
-          (CENTRES_RETIRES[d.offreur + '.' + mode] = CENTRES_RETIRES[d.offreur + '.' + mode] || new Set()).add(String(a));
+          (CENTRES_RETIRES[d.offreur + '.' + mode] = CENTRES_RETIRES[d.offreur + '.' + mode] || new Set()).add(x.membre.startsWith('cds_') ? 'centres' : 'accords');
         }
       }
       // mode transféré : son montant doit égaler les morceaux retirés à ce titre
@@ -506,9 +526,10 @@ export function construire(table, consommation) {
           statut = 'estime';
         }
         if (m.regle === 'amo' && CENTRES_RETIRES[d.offreur + '.' + m.id]) {
-          phrases.push(m.id === 'cotisations'
-            ? 'La prise en charge des cotisations des praticiens des centres de santé (publiée par la DREES pour l’ensemble des centres jusqu’en 2024 ; 2025 : même part qu’en 2024), partagée au prorata des actes en centre, est retirée de ce mode (catégorie « Structures d’exercice coordonné ») : estimation.'
-            : 'Les forfaits versés aux centres de santé qui relèvent de ce mode (Open DAMIR, portés au champ des comptes de la santé) en sont retirés (catégorie « Structures d’exercice coordonné ») : estimation.');
+          const quoi = CENTRES_RETIRES[d.offreur + '.' + m.id];
+          if (m.id === 'cotisations') phrases.push('La prise en charge des cotisations des praticiens des centres de santé (publiée par la DREES pour l’ensemble des centres jusqu’en 2024 ; 2025 : même part qu’en 2024), partagée au prorata des actes en centre, est retirée de ce mode (catégorie « Structures d’exercice coordonné ») : estimation.');
+          else if (quoi.has('centres')) phrases.push('Les forfaits versés aux centres de santé qui relèvent de ce mode (Open DAMIR, portés au champ des comptes de la santé) en sont retirés (catégorie « Structures d’exercice coordonné ») : estimation.');
+          if (quoi.has('accords')) phrases.push('Une part des accords conventionnels des maisons de santé et des CPTS en est aussi retirée : montants versés au-delà de la ligne que la DREES rattache aux médecins, partagés entre les contrats des infirmiers, kinésithérapeutes, sages-femmes et chirurgiens-dentistes au prorata de leurs contrats (hypothèse : la société interprofessionnelle reverse l’accord aux professionnels membres) : estimation.');
           statut = 'estime';
         }
         if (m.lignes.length > 1) phrases.push(m.lignes.some(l => l.k < 0) ? 'Montant publié obtenu par différence de deux lignes du tableau.' : 'Somme de plusieurs lignes publiées.');
@@ -572,6 +593,41 @@ export function construire(table, consommation) {
           methode: 'Financement de l’offreur par ' + (m.financeurs.length > 1 ? 'les organismes complémentaires et les ménages' : 'l’État et les collectivités') + ', repris tel quel (montant de l’offreur, lui-même part estimée du poste des soins hospitaliers publics).',
         },
       }))],
+    });
+  }
+  // centres de santé (version 0.33.0) : modes tirés des morceaux d'Open DAMIR
+  // et de la prise en charge des cotisations (DREES), par type de centre
+  CALC_EC = CALC_EC || calculerEC();
+  for (const id of ['cds_infirmiers', 'cds_dentaires', 'cds_medicaux']) {
+    const par = Object.fromEntries(MODES_CENTRES.map(m => [m.id, {}]));
+    for (const x of CALC_EC.morceaux.filter(y => y.membre === id)) {
+      for (const [cle, v] of Object.entries(x.modes)) {
+        const mode = cle === '_reste' ? 'actes' : cle === 'cotisations' ? 'cotisations' : FORFAIT_CENTRE[x.forfait];
+        const f = par[mode][x.annee] || (par[mode][x.annee] = Object.fromEntries(FINANCEURS.map(k => [k, 0])));
+        for (const k of FINANCEURS) f[k] = arrondi(f[k] + (v[k] || 0));
+      }
+    }
+    // le dernier mode présent reçoit l'arrondi : la somme des modes égale le membre, financeur par financeur
+    const o = consommation.offreurs.find(x => x.id === id);
+    const presents = MODES_CENTRES.filter(m => ANNEES.some(a => par[m.id][a] && FINANCEURS.some(k => par[m.id][a][k] > 0)));
+    for (const a of ANNEES) {
+      for (const m of presents) par[m.id][a] = par[m.id][a] || Object.fromEntries(FINANCEURS.map(k => [k, 0]));
+      const actes = par.actes[a];
+      for (const k of FINANCEURS) actes[k] = arrondi(o.financement.par_annee[a][k] - presents.filter(m => m.id !== 'actes').reduce((t, m) => t + par[m.id][a][k], 0));
+    }
+    groupes.push({
+      offreur: id, libelle: 'par mode de rémunération',
+      reference: 'Open DAMIR 2021 à 2025 (natures de prestation des établissements exécutants de catégorie 2206 : actes, rémunération spécifique 4379 et 4380, forfait patientèle 1173, ROSP, aide à l’installation 1640, expérimentations 1195) et DREES, édition 2025, fiche 10, tableau 1 (prise en charge des cotisations des centres).',
+      modes: presents.map(m => ({
+        id: m.id, libelle: m.libelle, court: m.court, groupe: m.groupe, regle: 'centre', description: m.description,
+        financement: {
+          par_annee: Object.fromEntries(ANNEES.map(a => [a, par[m.id][a]])), unite: 'Md€', annee: null, statut: 'estime',
+          source: m.id === 'cotisations' ? 'drees_cns2025_f10' : 'open_damir',
+          reference: m.id === 'cotisations' ? 'Fiche 10 de l’édition 2025 des comptes de la santé, tableau 1, ligne « Prise en charge des cotisations » (2021 à 2024 ; 2025 : part de 2024 reconduite), partagée au prorata des actes en centre.' : `Open DAMIR, ${m.natures} ; sources/open-damir/synthese-AAAA.tsv et centres-AAAA.tsv.`,
+          date_controle: null,
+          methode: m.methode + ' Montants Open DAMIR portés au champ des comptes de la santé par le coefficient p21400 / (actes + forfaits), comme le montant du centre ; la somme des modes égale le centre, financeur par financeur (les actes reçoivent l’arrondi).',
+        },
+      })),
     });
   }
   return { groupes, lacunes: LACUNES.map(l => ({ ...l })) };

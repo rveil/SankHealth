@@ -61,6 +61,9 @@ try {
   await capture('1440-6-filtre-profession', '?profession=exercice_coordonne', ecran(1440));
   await capture('1440-7-editorial-zoom', '?entite=agg_exercice_coordonne&isoler=1&detailler=1&style=editorial', ecran(1440));
   await capture('1440-8-medecins-par-mode', '?entite=mg&isoler=1&modes=1', ecran(1440));
+  for (const largeur of [1440, 1024]) await capture(`${largeur}-9-centres-medicaux-par-mode`, '?entite=cds_medicaux&isoler=1&modes=1', ecran(largeur));
+  await capture('1440-10-infirmiers-par-mode', '?entite=ide&isoler=1&modes=1&selection=mode.ide.contrats', ecran(1440));
+  await capture('telephone-4-centres-dentaires-par-mode', '?entite=cds_dentaires&isoler=1&modes=1', telephone);
   await capture('telephone-1-vue-ensemble', '', telephone);
   await capture('telephone-2-zoom-famille', '?entite=agg_exercice_coordonne&isoler=1&detailler=1', telephone);
   await capture('telephone-3-fiche-maisons-de-sante', '?entite=msp', telephone, async p => {

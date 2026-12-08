@@ -74,7 +74,7 @@ test('retraits : aucun montant négatif, financeur par financeur, chaque année 
   }
 });
 
-test('membres : centres = poste p21400, maisons de santé + CPTS = lignes « Structures territoriales », répartition de la note (§ 8.5)', () => {
+test('membres : centres = poste p21400, maisons de santé et CPTS = montants versés, répartition de la note (§ 8.5)', () => {
   const p21400 = lireP21400();
   const tsv = lireTexte('sources/open-damir/membres-centres.tsv').trim().split('\n').slice(1).map(l => l.split('\t')).filter(c => c[11] === 'oui' && c[5]);
   const correspondance = { medicaux_polyvalents: 'cds_medicaux', dentaires: 'cds_dentaires', infirmiers: 'cds_infirmiers' };
@@ -82,8 +82,13 @@ test('membres : centres = poste p21400, maisons de santé + CPTS = lignes « Str
     const v = id => tot(offreur(id).financement.par_annee[a]);
     const centres = v('cds_medicaux') + v('cds_dentaires') + v('cds_infirmiers');
     assert.ok(Math.abs(centres - p21400[a] / 1000) < 2e-5, `${a} centres : ${centres}`);
-    assert.ok(Math.abs(v('msp') + v('cpts') - (STRUCTURES.mg.v[i] + STRUCTURES.ms.v[i]) / 1000) < 2e-6, `${a} MSP + CPTS`);
-    assert.ok(Math.abs(R.total.par_annee[a] - (p21400[a] + STRUCTURES.mg.v[i] + STRUCTURES.ms.v[i]) / 1000) < 1e-6, `${a} total publié`);
+    // maisons de santé et CPTS : montants versés (version 0.33.0)
+    const d = calc.details[a];
+    assert.ok(Math.abs(v('msp') - d.verses.msp / 1000) < 2e-6 && Math.abs(v('cpts') - d.verses.cpts / 1000) < 2e-6, `${a} MSP, CPTS`);
+    assert.ok(Math.abs(R.total.par_annee[a] - p21400[a] / 1000 - (d.verses.msp + d.verses.cpts) / 1000) < 1e-6, `${a} total`);
+    // dont la ligne de la DREES, retirée des généralistes et des spécialistes
+    const ligne = calc.morceaux.filter(x => x.annee === a && ['mg', 'ms'].includes(x.offreur) && x.forfait === 'structures').reduce((t, x) => t + x.financement.amo, 0);
+    assert.ok(Math.abs(ligne - (STRUCTURES.mg.v[i] + STRUCTURES.ms.v[i]) / 1000) < 2e-6, `${a} ligne de la DREES`);
     // MSP et CPTS : Sécurité sociale seule
     for (const id of ['msp', 'cpts']) assert.equal(tot(offreur(id).financement.par_annee[a]), offreur(id).financement.par_annee[a].amo);
     // montants du tableau final de la note (variante retenue), au dixième de M€ près
@@ -119,16 +124,15 @@ test('arbitrages de la 0.32.0 : État des centres, partage MSP / CPTS année par
       assert.ok(Math.abs(f.etat / tot(f) - 35 / 3842) < 1e-5, `${id} ${a} : part de l’État`);
     }
     for (const id of ['msp', 'cpts']) assert.equal(offreur(id).financement.par_annee[a].etat, 0);
-    // maisons de santé : part des montants versés de l'année (2021 : 2022 ; 2025 : 2024)
-    const part = tot(offreur('msp').financement.par_annee[a]) / (tot(offreur('msp').financement.par_annee[a]) + tot(offreur('cpts').financement.par_annee[a]));
-    const attendu = { 2021: 125 / 230.8, 2022: 125 / 230.8, 2023: 153.5 / 274.5, 2024: 181 / 364.1, 2025: 181 / 364.1 }[a];
-    assert.ok(Math.abs(part - attendu) < 2e-4, `${a} : part des maisons de santé ${part}`);
+    // maisons de santé et CPTS : montants versés de l'année (version 0.33.0)
+    const attendu = { 2021: [90.266537, 24.6], 2022: [125.351104, 105.8], 2023: [153.516599, 121], 2024: [181, 183.1], 2025: [181, 214.9] }[a];
+    assert.ok(Math.abs(1000 * tot(offreur('msp').financement.par_annee[a]) - attendu[0]) < 0.01 && Math.abs(1000 * tot(offreur('cpts').financement.par_annee[a]) - attendu[1]) < 0.01, `${a} : montants versés`);
     // chaque morceau d'un centre se répartit entre les modes de son offreur d'origine sans reste
     for (const x of calc.morceaux.filter(m => m.annee === a && m.membre.startsWith('cds_'))) {
       for (const f of FIN) assert.ok(Math.abs(Object.values(x.modes).reduce((t, v) => t + v[f], 0) - x.financement[f]) < 2e-6, `${x.offreur} ${x.ligne} ${a} ${f}`);
     }
   }
-  assert.ok(Math.abs(calc.details['2023'].partMsp - 0.559) < 5e-4, '2023 : 55,9 %');
+  assert.ok(Math.abs(calc.details['2023'].partMsp - 0.559) < 5e-4, '2023 : 55,9 % de la ligne de la DREES aux maisons de santé');
   // les forfaits des centres sont retirés de leur mode : le mode diminue d'autant (2024, forfait patientèle des généralistes)
   const mode = (o, m, a = '2024') => C.modes_remuneration.groupes.find(g => g.offreur === o).modes.find(x => x.id === m).financement;
   const fpmt = calc.morceaux.filter(x => x.annee === '2024' && x.offreur === 'mg' && x.forfait === 'fpmt').reduce((t, x) => t + x.financement.amo, 0);
@@ -139,6 +143,32 @@ test('arbitrages de la 0.32.0 : État des centres, partage MSP / CPTS année par
   assert.ok(Math.abs(cotis - 0.246) < 2e-5, `cotisations retirées en 2024 : ${cotis}`);
   // labos : autres actes des centres, non plus les généralistes
   assert.ok(calc.retraits.labos && !calc.morceaux.some(x => x.offreur === 'mg' && x.ligne.startsWith('autres actes')));
+});
+
+test('version 0.33.0 : surplus des accords retiré des contrats des autres professions ; modes des centres de santé', () => {
+  const PRO = ['ide', 'mk', 'sage_femmes', 'dentistes'];
+  for (const a of ANNEES) {
+    const d = calc.details[a];
+    // surplus = montants versés − ligne de la DREES, tout entier pris sur les contrats (ils suffisent chaque année)
+    assert.equal(d.surContrats, 1, `${a} : contrats suffisants`);
+    const pris = calc.morceaux.filter(x => x.annee === a && x.forfait === 'aci');
+    assert.deepEqual([...new Set(pris.map(x => x.offreur))].sort(), [...PRO].sort());
+    assert.ok(Math.abs(pris.reduce((t, x) => t + x.modes.contrats.amo, 0) - (d.surplus.msp + d.surplus.cpts)) < 2e-5, `${a} surplus`);
+    for (const x of pris) assert.equal(x.financement.amo, tot(x.financement), 'Sécurité sociale seule');
+  }
+  // modes des centres : cinq au plus, somme égale au centre, financeur par financeur ; pas de modes pour MSP et CPTS
+  const G = Object.fromEntries(C.modes_remuneration.groupes.map(g => [g.offreur, g]));
+  assert.deepEqual(G.cds_medicaux.modes.map(m => m.id), ['actes', 'forfaits', 'rfs', 'experimentations', 'cotisations']);
+  assert.deepEqual(G.cds_dentaires.modes.map(m => m.id), ['actes', 'rfs', 'cotisations']);
+  assert.deepEqual(G.cds_infirmiers.modes.map(m => m.id), ['actes', 'rfs', 'experimentations', 'cotisations']);
+  for (const id of ['cds_infirmiers', 'cds_dentaires', 'cds_medicaux']) for (const a of ANNEES) for (const f of FIN) {
+    const s = G[id].modes.reduce((t, m) => { assert.ok(m.financement.par_annee[a][f] >= -1e-9, `${id}.${m.id} ${a} ${f}`); return t + m.financement.par_annee[a][f]; }, 0);
+    assert.ok(Math.abs(s - offreur(id).financement.par_annee[a][f]) < 2e-6, `${id} ${a} ${f}`);
+  }
+  // cotisations des centres de 2024 : celles de la DREES (246 M€)
+  assert.ok(Math.abs(['cds_infirmiers', 'cds_dentaires', 'cds_medicaux'].reduce((t, id) => t + G[id].modes.find(m => m.id === 'cotisations').financement.par_annee['2024'].amo, 0) - 0.246) < 2e-5);
+  assert.ok(!G.msp && !G.cpts && C.modes_remuneration.lacunes.some(l => l.offreurs.includes('msp') && l.offreurs.includes('cpts')));
+  assert.ok(modele.MODES.modesPossibles('cds_dentaires') && !modele.MODES.modesPossibles('msp'));
 });
 
 test('diagramme : flux conservés dans le zoom de la catégorie, total publié sans fourchette, membres estimés avec fourchette', () => {
@@ -153,7 +183,7 @@ test('diagramme : flux conservés dans le zoom de la catégorie, total publié s
     }
     for (const id of ['cds_medicaux', 'cds_dentaires', 'cds_infirmiers']) assert.ok(g.nodes[id].fourchette, `${a} ${id} : fourchette`);
     const agr = modele.buildGraph(a, { perimetre: 'csbm' }).nodes.agg_exercice_coordonne;
-    assert.equal(agr.prov.statut, 'calcule');
+    assert.equal(agr.prov.statut, 'estime');
     assert.ok(!agr.fourchette);
     // ONDAM : la catégorie est un poste des soins de ville
     assert.ok(modele.buildGraph(a, { perimetre: 'ondam' }).nodes.agg_exercice_coordonne.value > 0);
@@ -195,8 +225,9 @@ test('repères hors champ : montants versés, sources du registre, comparaison a
   // fiche : repères des maisons de santé, avec l'écart de champ de l'année affichée
   const msp22 = tot(offreur('msp').financement.par_annee['2022']);
   const r = reperesDuNoeud(donnees, 'msp', 2022, msp22);
-  assert.deepEqual(r.series.map(s => s.id), ['aci_msp']);
-  assert.ok(r.series[0].comparaison && Math.abs(r.series[0].comparaison.repere - 0.125351) < 1e-9 && r.series[0].comparaison.ecart > 0);
+  assert.deepEqual(r.series.map(s => s.id), ['aci_msp', 'ligne_drees']);
+  // le nœud reprend le montant versé (plus de comparaison) ; la ligne de la DREES est un repère
+  assert.ok(Math.abs(msp22 - 0.125351) < 1e-6 && !r.series[0].comparaison);
   // fiche de la catégorie : totaux publiés et toutes les séries
   const c = reperesDuNoeud(donnees, 'agg_exercice_coordonne', 2025, null);
   assert.equal(c.totaux.length, 3);

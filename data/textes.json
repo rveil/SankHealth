@@ -78,7 +78,13 @@
       },
       "centrales": {
         "texte": "Regroupe les achats de biens médicaux des établissements de santé : « achats de biens médicaux » du secteur public hospitalier (comptes de la santé) et « achats consommés » des cliniques (comptes des cliniques, qui comprennent aussi des fournitures non médicales). Ces achats passent pour partie par des centrales et groupements d'achat (UniHA, Resah, UGAP), pour partie en direct auprès des fournisseurs. Leur partage entre médicaments, dispositifs médicaux et consommables reprend la structure des achats des hôpitaux publics en 2023 (comptes lus par l'IGAS et l'IGF), appliquée à tous les établissements et bornée par des fourchettes.",
-        "sources": ["drees_es2026_conso", "drees_es2025_cliniques", "drees_es2026_hopitaux", "igas_igf_2025_hopitaux", "igas_igf_2024_dm"]
+        "sources": [
+          "drees_es2026_conso",
+          "drees_es2025_cliniques",
+          "drees_es2026_hopitaux",
+          "igas_igf_2025_hopitaux",
+          "igas_igf_2024_dm"
+        ]
       },
       "ecart_non_reparti": {
         "texte": "Recettes que le profil d'emploi d'un offreur ne répartit vers aucune destination, parce que ce profil totalise moins de 100 %. L'écart est affiché tel quel, sans être absorbé ni corrigé, en attendant la révision des profils d'emploi.",
@@ -89,27 +95,30 @@
         "sources": ["prototype"]
       },
       "agg_exercice_coordonne": {
-        "texte": "Centres de santé, maisons de santé pluriprofessionnelles (MSP) et communautés professionnelles territoriales de santé (CPTS), à consommation de soins constante : les comptes de la santé rangent leurs montants dans les soins des médecins, des chirurgiens-dentistes, des infirmiers et des autres professions ; le site les en retire, financeur par financeur, pour les réunir ici. Deux totaux sont publiés par la DREES : les soins en centre de santé et la part des accords des MSP et des CPTS rattachée aux médecins. Le partage entre les cinq membres et entre financeurs est estimé (Open DAMIR, IGAS, Assurance Maladie). Les montants versés par l’Assurance maladie aux structures, publiés ailleurs, sont donnés en repères hors champ : ils ne s’ajoutent pas au diagramme.",
+        "texte": "Centres de santé, maisons de santé pluriprofessionnelles (MSP) et communautés professionnelles territoriales de santé (CPTS), à consommation de soins constante : les comptes de la santé rangent leurs montants dans les soins des médecins, des chirurgiens-dentistes, des infirmiers et des autres professions ; le site les en retire, financeur par financeur, pour les réunir ici. Les soins en centre de santé ont un total publié par la DREES ; les maisons de santé et les CPTS sont aux montants versés au titre de leurs accords (Assurance Maladie, Cour des comptes, Sénat, Open DAMIR), dont la DREES ne rattache qu’une partie aux médecins : le reste est supposé compté dans les contrats des autres professions de ville, d’où il est retiré. Le partage entre les membres et entre financeurs est estimé (Open DAMIR, IGAS, Assurance Maladie).",
         "sources": [
           "drees_cns_volume_prix_2026",
           "drees_cns_2026_ouvrage",
           "open_damir",
           "cnam_charges_produits_2025",
           "igas_cds_2025"
-        ]
+        ],
+        "a_valider": true
       },
       "msp": {
-        "texte": "Maisons de santé pluriprofessionnelles : professionnels libéraux (médecins, infirmiers, kinésithérapeutes…) regroupés autour d’un projet de santé, en société interprofessionnelle de soins ambulatoires (SISA). Les soins de leurs membres restent comptés avec leur profession ; le nœud ne porte que la rémunération de la structure par l’accord conventionnel interprofessionnel (ACI), pour la part que les comptes de la santé rattachent aux médecins. Le montant versé au titre de l’accord, nettement plus élevé, est donné en repère : le nœud sous-estime donc la rémunération des maisons de santé.",
+        "texte": "Maisons de santé pluriprofessionnelles : professionnels libéraux (médecins, infirmiers, kinésithérapeutes…) regroupés autour d’un projet de santé, en société interprofessionnelle de soins ambulatoires (SISA). Les soins de leurs membres restent comptés avec leur profession ; le nœud porte la rémunération de la structure par l’accord conventionnel interprofessionnel (ACI), au montant versé au titre de chaque exercice (2025 : montant de 2024 reconduit).",
         "sources": [
           "drees_cns_2026_ouvrage",
           "ccomptes_2024_premier_recours",
           "ccomptes_2026_medecin_traitant",
           "cnam_aci_msp_2024"
-        ]
+        ],
+        "a_valider": true
       },
       "cpts": {
-        "texte": "Communautés professionnelles territoriales de santé : associations de professionnels d’un territoire (accès à un médecin traitant, soins non programmés, parcours, prévention). Le nœud porte leur rémunération par l’accord conventionnel interprofessionnel (ACI), pour la part que les comptes de la santé rattachent aux médecins ; les sommes versées aux CPTS, plus élevées, sont données en repère.",
-        "sources": ["drees_cns_2026_ouvrage", "ccomptes_2024_premier_recours", "senat_2025_cpts", "open_damir"]
+        "texte": "Communautés professionnelles territoriales de santé : associations de professionnels d’un territoire (accès à un médecin traitant, soins non programmés, parcours, prévention). Le nœud porte leur rémunération par l’accord conventionnel interprofessionnel (ACI), aux sommes versées : Cour des comptes en 2022, Sénat en 2023, Open DAMIR (paiements de l’année) en 2021, 2024 et 2025.",
+        "sources": ["drees_cns_2026_ouvrage", "ccomptes_2024_premier_recours", "senat_2025_cpts", "open_damir"],
+        "a_valider": true
       },
       "cds_infirmiers": {
         "texte": "Centres de santé infirmiers (centres de soins infirmiers) : infirmiers salariés d’un gestionnaire, souvent associatif. Soins infirmiers en centre de santé et part de la rémunération spécifique de l’accord national des centres de santé ; les comptes de la santé les rangent avec les soins infirmiers.",
@@ -228,7 +237,7 @@
       },
       {
         "titre": "Modes de rémunération",
-        "texte": "Les modes de rémunération (en-tête « Modes de rémunération » du diagramme, pour un offreur sélectionné ou zoomé) viennent des fiches des comptes de la santé, dans le même champ que le montant de l'offreur ; leur somme l'égale, financeur par financeur. Leur financement est une reconstitution : contrats et prise en charge des cotisations sont attribués à l'Assurance maladie, le reste aux honoraires ou aux autres modes calculés par différence, au prorata quand ils sont plusieurs (estimation). Les protocoles de coopération (dont Asalée) et les expérimentations de l'article 51 n'apparaissent que pour la part que les comptes de la santé rattachent aux médecins ; les accords des maisons de santé et des CPTS et les soins en centre de santé forment la famille « Structures d’exercice coordonné » : ils sont retirés des modes des offreurs d'origine, mode par mode : forfaits des centres (rémunération spécifique, forfait patientèle, ROSP, expérimentations) de leur mode, prise en charge des cotisations des centres du mode « cotisations », actes des honoraires (estimation). Pour les hôpitaux publics et les ESPIC, que les comptes de la santé valorisent au coût de production, les modes sont estimés : structure 2024 des financements de l'Assurance maladie au secteur ex-DG (annexe 6 du PLFSS 2026, part des cliniques déduite ; MIGAC, dotations des urgences, IFAQ et consultations externes supposés entièrement publics), appliquée à toutes les années et aux CHU comme aux centres hospitaliers ; l'écart de champ avec les comptes de la santé est affiché. Les autres auxiliaires médicaux et les biens médicaux n'ont pas de décomposition par mode.",
+        "texte": "Les modes de rémunération (en-tête « Modes de rémunération » du diagramme, pour un offreur sélectionné ou zoomé) viennent des fiches des comptes de la santé, dans le même champ que le montant de l'offreur ; leur somme l'égale, financeur par financeur. Leur financement est une reconstitution : contrats et prise en charge des cotisations sont attribués à l'Assurance maladie, le reste aux honoraires ou aux autres modes calculés par différence, au prorata quand ils sont plusieurs (estimation). Les protocoles de coopération (dont Asalée) et les expérimentations de l'article 51 n'apparaissent que pour la part que les comptes de la santé rattachent aux médecins ; les accords des maisons de santé et des CPTS et les soins en centre de santé forment la famille « Structures d’exercice coordonné » : ils sont retirés des modes des offreurs d'origine, mode par mode : forfaits des centres (rémunération spécifique, forfait patientèle, ROSP, expérimentations) de leur mode, prise en charge des cotisations des centres du mode « cotisations », actes des honoraires (estimation). Pour les hôpitaux publics et les ESPIC, que les comptes de la santé valorisent au coût de production, les modes sont estimés : structure 2024 des financements de l'Assurance maladie au secteur ex-DG (annexe 6 du PLFSS 2026, part des cliniques déduite ; MIGAC, dotations des urgences, IFAQ et consultations externes supposés entièrement publics), appliquée à toutes les années et aux CHU comme aux centres hospitaliers ; l'écart de champ avec les comptes de la santé est affiché. Les modes des centres de santé sont estimés d’après Open DAMIR (actes, forfaits, rémunération spécifique, expérimentations) et la DREES (prise en charge des cotisations, publiée jusqu’en 2024). Une part des accords des maisons de santé et des CPTS est retirée, par hypothèse, des contrats des autres professions de ville. Les autres auxiliaires médicaux, les maisons de santé, les CPTS et les biens médicaux n'ont pas de décomposition par mode.",
         "renvoi": {
           "page": "ecarts.html#aci-msp-cpts",
           "libelle": "Écarts et incohérences, accords des maisons de santé et des CPTS"
@@ -236,7 +245,7 @@
       },
       {
         "titre": "Structures d’exercice coordonné",
-        "texte": "Les centres de santé, les maisons de santé et les CPTS sont retirés, financeur par financeur, des offreurs où les comptes de la santé les rangent ; seuls deux totaux sont publiés (soins en centre de santé, part des accords des maisons de santé et des CPTS rattachée aux médecins). Le partage entre les cinq membres est estimé : Open DAMIR compte les remboursements traités dans l’année, non les soins de l’année, et ne donne ni le type de centre ni la part des complémentaires et des ménages ; la part des centres médicaux et polyvalents vient de l’IGAS (deux années, centres qui déclarent leurs données) ; celle des maisons de santé et des CPTS, des montants versés de chaque année connue (2022 à 2024 ; bases différentes en 2023, exercice pour les maisons de santé et versements pour les CPTS), 2021 et 2025 reprenant les parts voisines ; la part de l’État des centres est celle publiée pour leur ensemble en 2024. Les montants versés au titre des accords, plus élevés que ce que la DREES rattache aux médecins, ne sont que des repères. L’emploi des accords des maisons de santé et des CPTS n’est pas publié : il est montré vers « Autres ».",
+        "texte": "Les centres de santé, les maisons de santé et les CPTS sont retirés, financeur par financeur, des offreurs où les comptes de la santé les rangent ; le total des centres est publié par la DREES, les maisons de santé et les CPTS sont aux montants versés au titre de leurs accords (exercice pour les maisons de santé, versements pour les CPTS selon les années ; 2025 : accord des maisons de santé de 2024 reconduit). Le partage entre les cinq membres est estimé : Open DAMIR compte les remboursements traités dans l’année, non les soins de l’année, et ne donne ni le type de centre ni la part des complémentaires et des ménages ; la part des centres médicaux et polyvalents vient de l’IGAS (deux années, centres qui déclarent leurs données) ; la part de l’État des centres est celle publiée pour leur ensemble en 2024. La DREES ne rattache aux médecins qu’une partie des accords : le reste est retiré, par hypothèse, des contrats des infirmiers, kinésithérapeutes, sages-femmes et chirurgiens-dentistes, au prorata de leurs contrats. L’emploi des accords des maisons de santé et des CPTS n’est pas publié : il est montré vers « Autres ».",
         "renvoi": {
           "page": "ecarts.html#centres-sante-types",
           "libelle": "Écarts et incohérences, centres de santé par type"
