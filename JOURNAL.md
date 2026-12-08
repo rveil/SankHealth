@@ -13,12 +13,19 @@ Niveaux des financeurs complétés d'après la note de recherche (`docs/recherch
 - **Moteur** (`src/financeurs.js`) : clé lue dans une mesure (`cle_mesure`), montant pris avant la clé et versé à un membre (`hors`), montant réparti par blocs d'offreurs (`blocs`), nœud ancré sur le montant lu (`ancre`), reste calculé offreur par offreur dès qu'une composante n'est pas uniforme ; une composante sans valeur l'année n'est pas affichée.
 - **Recherche** : AT-MP, accidents du travail, hôpitaux militaires, invalides de guerre, service de santé des armées.
 - **Tests** : `tests/financeurs.test.mjs` (AT-MP : valeurs lues dans l'extrait à la page citée, total égal au montant publié, établissements aux établissements, clé PUMa appliquée hors AT-MP, maladie = régime général − AT-MP offreur par offreur ; conservation chaque année, offreur par offreur et flux par flux, sur six nœuds décomposés ; statuts ; zoom, adresse, fenêtre « i ») ; captures `docs/captures/financeurs/` régénérées, dont le zoom sur le régime général.
+- **Relecture** : fusion avec la 0.26.1 (page « Versions » statique) ; la page « Versions » rend désormais les sous-listes du journal (points « à valider » détaillés), au lieu de les mettre bout à bout.
 - **À valider par l'auteur** :
   - répartition des soins AT-MP par bloc (établissements de santé : hôpitaux publics, ESPIC, cliniques ; ville : tous les autres offreurs, médicaments et biens médicaux compris) ; baisse de 2025 (−9,6 % en ville, −15,2 % en établissements) tirée de la seule édition d'octobre 2026 ;
   - clé « PUMa » : toujours plus large que la CSBM (indemnités journalières, invalidité et médico-social de droit commun) ; disparition de l'Assemblée nationale et du Sénat ;
   - AME : crédits exécutés supposés comptés en f120, la part avancée par l’assurance maladie en f110 (hypothèse déduite des montants, aucun texte de la DREES) ; clé uniforme sur tous les offreurs ;
   - « Hôpitaux militaires, invalides de guerre et autres » : environ 0,2 Md€ du pic de 2021 reste non documenté ; libellé court « Hôp. militaires et autres » ;
   - point 2 de la note de recherche (source DILA des SFCR) : non traité ici ; point 6 (noms retirés des extraits du Sénat) : rétablis par la branche de recherche, fusionnée.
+
+## 0.26.1 — 8 décembre 2026
+
+Correction de la page « Versions », signalée par l'auteur (constat : chargement lent, la page attendait toutes les données du site avant d'afficher le journal). Données inchangées.
+
+- **Page « Versions » en HTML statique** : régénérée à partir de `JOURNAL.md` à chaque version par `outils/generer-versions.mjs` ; elle s'affiche sans attendre les données ni JavaScript. Un test refuse une page qui ne correspond pas au journal ; la procédure de publication (`docs/mise-a-jour.md`) inclut l'étape.
 
 ## 0.26.0 — 8 décembre 2026
 

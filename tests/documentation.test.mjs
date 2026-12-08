@@ -416,7 +416,7 @@ test('application : pied signé avec liens de documentation, signature dans les 
   } finally { await env.fermer(); }
 });
 
-test('page « Versions » : le journal analysé tel quel, sans copie', async () => {
+test('page « Versions » : le journal régénéré, conforme à JOURNAL.md', async () => {
   const { analyserJournal, segments, idVersion, typographier } = await import('../src/documentation/journal.js');
   const site = lireJson('data/site.json');
   const v = analyserJournal(lireTexte('JOURNAL.md'));
@@ -428,6 +428,8 @@ test('page « Versions » : le journal analysé tel quel, sans copie', async () 
   assert.equal(idVersion('0.24.0'), 'v0-24-0');
   assert.equal(idVersion('Avant 0.1.0'), 'avant-0-1-0');
   assert.deepEqual(segments('**Tests** : `a.js` et texte'), [{ type: 'gras', texte: 'Tests' }, { type: 'texte', texte: ' : ' }, { type: 'code', texte: 'a.js' }, { type: 'texte', texte: ' et texte' }]);
-  // la page ne recopie pas le journal
-  assert.ok(!lireTexte('versions.html').includes(v[0].blocs[0].texte || v[0].blocs[0].items[0]));
+  // la page est le journal régénéré (outils/generer-versions.mjs) : à jour à chaque version
+  const { pageVersions } = await import('../src/documentation/journal.js');
+  assert.equal(pageVersions(lireTexte('versions.html'), lireTexte('JOURNAL.md'), site.version), lireTexte('versions.html'),
+    'versions.html ne correspond pas au journal : lancer node outils/generer-versions.mjs');
 });
