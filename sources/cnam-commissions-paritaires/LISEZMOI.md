@@ -1,0 +1,11 @@
+# Présentations de la Cnam aux commissions paritaires de l'exercice coordonné — extraits
+
+Documents de la Caisse nationale de l'Assurance Maladie (DDGOS) présentés aux partenaires conventionnels, publiés par le syndicat Les Généralistes-CSMF sur son site (rubrique de téléchargement des instances). Extraits relevés pour `docs/recherche/exercice-coordonne.md` (§ 9.5) ; aucun outil ni test ne les lit. Texte par `pdftotext -layout`, sans modification, précédé du repère `===== Page N du PDF =====`. Documents téléchargés le 8 décembre 2026 par requête HTTPS directe. Les pages qui nomment les participants ne sont pas reprises.
+
+| Document | Adresse | PDF : SHA-256 | Pages extraites (PDF) | Extrait : SHA-256 |
+|---|---|---|---|---|
+| Cnam, « Négociations conventionnelles ACI MSP — séance d'ouverture », 6 décembre 2024 (bilan de la rémunération ACI MSP 2018-2023, rémunération par axe 2019-2023) | https://lesgeneralistes-csmf.fr/download/209/agocd-14-mars-2025/25419/aci-msp-presentation-ouverture-nego-06-12-2024-2.pdf | `f9cbb0cc1387e1b2460e93d497bd8c5165a5f2810763823888d086f84b094de7` | 1, 14, 19 | `aci-msp-2024-12-bilan-extrait.txt` : `5fa462c033868df23e5986b686f367329f63034c7c134d592c5338ac7f887f96` |
+| Cnam, « Commission paritaire nationale des structures pluriprofessionnelles — relevé des échanges de la réunion du 8 juin 2022 » (bilan des paiements au titre de 2021) | https://lesgeneralistes-csmf.fr/download/190/cd_09_12_2022/21525/cpn-msp-compte-rendu-reunion-8-juin-2022_vf.pdf | `d8acd61920bf0145b9b1ae703d1eec0442757d1e3648ad46d077b50d5c68f6dd` | 3 | `cpn-msp-2022-06-compte-rendu-extrait.txt` : `cf25426de04ebd2930aedb0e9ae0b00f286bdb91d78c95ce6e3b16e8064ec512` |
+| Cnam, « Réunion sur l'exercice coordonné », 10 juin 2020 (bilan des rémunérations ACI 2019) | https://lesgeneralistes-csmf.fr/download/140/comite-directeur-24-juin-2020/17031/cpn-aci-cpts-diaporama-10-06-2020.pdf | `f0687a0eab28c7f29c5284250c1444d02becf8d6515b351fbe052ddd64fe5282` | 1, 10 | `cpn-exercice-coordonne-2020-06-extrait.txt` : `b81316181cf8bbfbcd7fdde6db7c41009c745dafd25eb2148786a6cfd5ea979e` |
+
+Aucun bilan chiffré de l'ACI CPTS postérieur à 2020 n'a été trouvé sur ce site (recherche du 8 décembre 2026).
