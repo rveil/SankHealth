@@ -115,8 +115,45 @@ Hôte : `acpr.banque-france.fr`. Extrait : `acpr_sante_prevoyance_2023-2024.tx
 
 Ces études ne nomment aucun organisme ; elles donnent les primes santé (affaires directes, normes comptables françaises) par code : 2022 : Code des assurances 15,07 Md€, Code de la mutualité 18,87, Code de la sécurité sociale 7,07 ; 2023 : 16,44 / 19,66 / 7,49 ; 2024 : 18,95 / 20,41 / 7,83.
 
+## 11. AXA France Vie (entreprise d’assurance) et AXA France IARD
+
+Hôte : `media.axa.fr` (liens publiés sur https://www.axa.fr/configuration-securite/informations-financieres.html). Extrait : `sfcr_axa_france_vie_2021-2025.txt`, SHA-256 `74ae367068ac981452e5ca05bd5f44bd8ed879fa1f5d55f3d70d849c380db11f`. Unité : « in thousand EUR ». Annexes rédigées en anglais (colonne C0010 « Medical expense insurance »). Aucune clause de réutilisation relevée.
+
+| Exercice | Adresse | SHA-256 du PDF | Pages (PDF) |
+|---|---|---|---|
+| 2021 | https://media.axa.fr/content/dam/axa-fr/image/particuliers/informations/pdf/rapports-annuels-et-annexes/pdf-annexe-etats-quantitatifs-afv-2021.pdf | `e67f96a6ca4a50e9509ddc04c0c0dae3ad3d851573755cb4ce9a8ed87ca11128` | 3 (S.05.01), 4 (S.05.02) |
+| 2022 | https://media.axa.fr/content/dam/axa-fr/image/particuliers/informations/pdf/rapports-annuels-et-annexes/pdf-annexe-etats-quantitatifs-afv-2022.pdf | `e4ca7bf380d935e1f2d59793bd165b6f22b4d1a194bc50563f891614c3e23315` | 3 |
+| 2023 | https://media.axa.fr/content/dam/axa-fr/image/particuliers/informations/pdf/rapports-annuels-et-annexes/pdf-annexe-etats-quantitatifs-afv-2023.pdf | `c19d746baa885582916079a6919ca96950d88f66ef2855dbb98d4b6617174edc` | 3 |
+| 2024 | https://media.axa.fr/content/dam/axa-fr/image/particuliers/informations/pdf/rapports-annuels-et-annexes/pdf-annexe-etats-quantitatifs-afv-2024.pdf | `6d751e2f821cee298dae766bb9659f107e34152ded5cdb209921278f21e7893a` | 4 |
+| 2025 | https://media.axa.fr/content/dam/axa-fr/image/particuliers/informations/pdf/rapports-annuels-et-annexes/pdf-annexe-etats-quantitatifs-afv-2025.pdf | `b61e6f402b830ae0ac38f4be8631e46c1f2fb53accb88bc5c13d11c5ddfc790a` | 4 |
+| AXA France IARD 2023 | https://media.axa.fr/content/dam/axa-fr/image/particuliers/informations/pdf/rapports-annuels-et-annexes/pdf-annexe-etats-quantitatifs-afi-2023.pdf | `1d22e06b92464577d4614d30eb672f8707ca383c7537e57baf039d3397522af6` | 3 |
+
+Le fichier 2021 n’est pas listé sur la page d’AXA ; il est servi à l’adresse indiquée (pdfinfo y voit une page, pdftotext lit les pages 1 à 4 une à une). AXA France IARD : colonne C0010 négligeable (4,91 k€ de primes en 2023).
+
+## 12. BTP-Prévoyance (institution de prévoyance, groupe PRO BTP)
+
+Hôte : `groupe.probtp.com` (page https://groupe.probtp.com/accueil/presse-et-publications/publications-institutionnelles/rapports-solvabilite.html). Extrait : `sfcr_btp_prevoyance_2021-2025.txt`, SHA-256 `49629d4e4aab637ed30f3f4af94aa8d26b07cdefb79c86d362a734c4da121898`. Unité : k€ (indiquée à partir de 2023 ; non indiquée en 2021 et 2022, ordre de grandeur identique). Aucune clause de réutilisation relevée.
+
+| Exercice | Adresse | SHA-256 du PDF | Pages (PDF) |
+|---|---|---|---|
+| 2021 | https://groupe.probtp.com/files/live/sites/probtp-groupe/files/pdfs/solvabilit%c3%a9/annexes-rssf-2021-btp-prevoyance.pdf | `6a22b480ada2a6cdb9a0fc3c1a0d7351883051e37447008044a847e36048ed84` | 2 |
+| 2022 | https://groupe.probtp.com/files/live/sites/probtp-groupe/files/pdfs/solvabilit%c3%a9/annexe-btpp2022.pdf | `2ba259e04422da00a4271da0af0dc9949132db15c5cabd95585d770013ab8637` | 2, 4 |
+| 2023 | https://groupe.probtp.com/files/live/sites/probtp-groupe/files/pdfs/solvabilit%c3%a9/2023/Annexes%20BTP-PREVOYANCE.pdf | `b59dea25f418c6d4be43fe91a4866611f64fe1917b40a8e15fe7ece3c6a1e2cd` | 2 |
+| 2024 | https://groupe.probtp.com/files/live/sites/probtp-groupe/files/pdfs/solvabilit%c3%a9/2024/BTP%20PREVOYANCE/BTPP%20SFCR_S%202024-12-31%20annexe.pdf | `6feb531b9ebedd889d1428d18db234da8bb86880f7310f6e253aeb78ff235b0e` | 3 |
+| 2025 | https://groupe.probtp.com/files/live/sites/probtp-groupe/files/pdfs/SFCR%202025/BTP-PR%c3%89VOYANCE%20Annexe_S2_SFCR_S%20FR%20969500FVIB819A1ZWJ75%20SIG1_SFCR_S%202025-12-31%20annexe.pdf | `93dcf9dda8358a61ce0c7e2dfcc412df38b0b754b0c5ae5e19141d9d84003dd8` | 3 |
+
+Le groupe PRO BTP ne publie pas de SFCR de mutuelle : ses entités publiées sont BTP-Prévoyance (IP), SAF BTP Vie, SAF BTP IARD et Prodigéo Assurances (entreprises d’assurance ; Prodigéo : 66,5 M€ de primes frais médicaux en 2025, non retenue).
+
+## 13. Aéma Groupe, rapport unique SFCR 2024 (AÉSIO mutuelle, Apivia Macif Mutuelle, Abeille IARD & Santé)
+
+Hôte : `mmj.fr` (https://mmj.fr/media/2753/download). SHA-256 du PDF (640 pages) : `c7b377f01fd9e6924c023cc439af5b9bb2b8781de106bf217db77cc246489c20`. Extrait : `sfcr_aema_2024_aesio_apivia_abeille.txt`, SHA-256 `3ba7f34bc9ab709dcfb197c7b33563264d96264e4dc50e7c381a43096bedc9cd` (pages 20, 472, 523, 622). Les tableaux S.05.01 des annexes QRT sont des images pivotées : l’extrait ne contient que les en-têtes ; les montants ont été lus sur l’image (rendu à 300 dpi) et contrôlés par l’identité brut + acceptations − part des réassureurs = net. Unité non indiquée dans les annexes : euros avec centimes pour AÉSIO mutuelle (p. 523) et Abeille IARD & Santé (p. 622), milliers d’euros pour Apivia Macif Mutuelle (p. 472 ; cohérent avec ses cotisations santé de 749 638 + 81 957 k€ au tableau de la p. 140). Aucune clause de réutilisation relevée.
+
+## 14. Transfert de La Mutuelle Générale vers CNP Assurances Protection Sociale (ex-LMG Assurances)
+
+Extrait : `sfcr_lmg_transfert_cnp_aps.txt`, SHA-256 `1c5d791de55853ff99daea431569cf61eeda851442f7c0b4574195836d7c115a` : SFCR groupe LMG 2023, page 12 du PDF (création de LMG Assurances en 2021, agrément au 1er janvier 2023) et SFCR groupe LMG 2024, pages 5 et 6 du PDF (« L’apport en nature à sa filiale, dénommée CNP Assurances Protection Sociale, des contrats d’assurance Santé et Prévoyance non statutaires de La Mutuelle Générale », transfert à effet du 31 décembre 2024). Adresses et empreintes des PDF : section 6. Les SFCR de CNP Assurances Protection Sociale (www.cnp-protectionsociale.fr) n’ont pas pu être lus (refus du proxy).
+
 ## Document lu mais non retenu
 
-Generali Vie, annexe QRT 2024 (https://www.generali.fr/sites/default/files-d8/2025-04/Annexe_RSSF_QRT_GVIE_2024.pdf, SHA-256 `d30a449d8c6a76ba997cd779c58c9c80f6244a3eb4fe0075808a4b62aea9dad6`, page 5, image sans couche texte) : la santé y est classée en « Assurance maladie » vie (C0210), qui mélange frais de soins et prévoyance ; non comparable à C0010.Hôte : `www.malakoffhumanis.com` (page https://www.malakoffhumanis.com/groupe/communication-financiere). Extrait : `sfcr_sgam_malakoff_humanis_2021-2025.txt`, SHA-256 `bf884368733e29180422fbdfc22c30f72e748c97a29cf8b6c303df86de9b635a` (pages citées ci-dessous, texte `pdftotext -layout` sans modification). Unité : K€.
+Generali Vie, annexe QRT 2024 (https://www.generali.fr/sites/default/files-d8/2025-04/Annexe_RSSF_QRT_GVIE_2024.pdf, SHA-256 `d30a449d8c6a76ba997cd779c58c9c80f6244a3eb4fe0075808a4b62aea9dad6`, page 5, image sans couche texte) : la santé y est classée en « Assurance maladie » vie (C0210), qui mélange frais de soins et prévoyance ; non comparable à C0010.Hôte : `www.malakoffhumanis.com` (page https://www.malakoffhumanis.com/groupe/communication-financiere). Extrait : `sfcr_sgam_malakoff_humanis_2021-2025.txt`, SHA-256 `bf884368733e29180422fbdfc22c30f72e748c97a29cf8b6c303df86de9b635a` (pages citées ci-dessous, texte `pdftotext -layout` sans modification). Unité : K€.
 
-Clause de réutilisation : chaque page porte la mention « Toute reproduction, même partielle, est strictement interdite sans autorisation écrite de Malakoff Humanis » (« Any reproduction, even partial, is strictly prohibited… » dans les versions anglaises). Comme pour les comptes de CHU aux mentions restrictives, l'auteur a choisi de reprendre les montants avec un extrait des seules pages utiles et la citation de leur source, sans usage commercial ; l'articulation de cette clause avec le régime de réutilisation des informations publiques (code des relations entre le public et l'administration, art. L321-1 et suivants) et avec le caractère réglementaire de la publication des SFCR reste à faire valider par un juriste.
+Clause de réutilisation : chaque page porte la mention « Toute reproduction, même partielle, est strictement interdite sans autorisation écrite de Malakoff Humanis » (« Any reproduction, even partial, is strictly prohibited… » dans les versions anglaises). Comme pour les comptes de CHU aux mentions restrictives, l'auteur a choisi de reprendre les montants avec un extrait des seules pages utiles et la citation de leur source, sans usage commercial ; l'articulation de cette clause avec le régime de réutilisation des informations publiques (code des relations entre le public et l'administration, art. L321-1 et suivants) et avec le caractère réglementaire de la publication des SFCR reste à faire valider par un juriste.
