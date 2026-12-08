@@ -2,6 +2,14 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.30.3 — 8 décembre 2026
+
+Contrôle des chiffres, sixième lot, à la demande de l'auteur (détail : `docs/controles/2026-12-08.md`).
+
+- **CSBM et DCSi 2023 du prototype** : ce sont les montants de l'édition 2024 des comptes de la santé ; officiels et contrôlés, sans changement de valeur ; constat de la page des écarts ajusté.
+- **Achats de biens médicaux des établissements** : partage entre médicaments, dispositifs médicaux et consommables tiré des comptes 2023 des hôpitaux publics et de la ventilation des dispositifs (rapports IGAS-IGF de septembre 2025 et de mars 2024) au lieu des parts du prototype ; statut estimé, contrôlé. Effet : importations estimées 2023 de 24,89 à 24,94 Md€ ; totaux inchangés.
+- **Restent non contrôlés** : parts importées des dispositifs médicaux et des consommables, poids antérieurs (archive).
+
 ## 0.30.2 — 8 décembre 2026
 
 Navigation dans la documentation, à la demande de l'auteur. Données inchangées.

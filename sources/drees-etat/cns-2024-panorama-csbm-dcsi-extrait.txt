@@ -1,0 +1,180 @@
+===== Page 10 du PDF =====
+    Vue d’ensemble
+
+                   Vue d’ensemble
+
+
+En 2023, la dépense courante de santé au sens international (DCSi) s’élève à
+325 milliards d’euros. Elle accélère à nouveau (+3,5 % en 2023, après +2,2 %) en
+dépit de la chute des dépenses de prévention liée au reflux de l’épidémie de Covid-
+19. Après avoir atteint un maximum en 2021, la part des dépenses de prévention
+dans la DCSi retrouve, en 2023, son niveau d’avant la crise.
+C’est le dynamisme des soins courants qui soutient la croissance des dépenses de
+santé en 2023 : la consommation de soins et de biens médicaux (CSBM) accélère
+(+5,2 % après +4,0 % en 2022) et atteint 249 milliards d’euros. Cette hausse de la
+CSBM provient essentiellement des soins hospitaliers, portés à nouveau par une
+hausse de prix mais également par le rebond du volume de soins. À l’exception des
+soins de médecins généralistes, l’ensemble des soins ambulatoires sont
+dynamiques, tandis que la consommation de médicaments reste soutenue par
+certains médicaments innovants. Après un ralentissement en 2022, les dépenses
+des trois secteurs concernés par la réforme du 100 % santé (optique médicale,
+audioprothèses et soins dentaires) accélèrent à nouveau en 2023.
+En 2023, la part du financement de la CSBM restant à la charge des ménages diminue
+légèrement, à 7,5 %. Sur quatre ans, le taux de reste à charge baisse de près de
+1 point, essentiellement en raison de la montée en charge du dispositif 100 % santé
+et du financement accru de l’hôpital public par la Sécurité sociale.
+
+La dépense courante de santé au sens                      d'euros, contre 4,3 milliards d'euros dépensés en
+international accélère à nouveau en 2023                  2022.
+malgré la chute des dépenses
+de prévention                                             Les soins hospitaliers représentent une
+                                                          plus grande part des dépenses depuis
+En 2023, la dépense courante de santé au sens in-
+                                                          l’épidémie de Covid-19
+ternational1 (DCSi) s’élève à 325,1 milliards d’euros
+(tableau 1), soit 11,5 % du PIB. La DCSi accélère à       De 2019 à 2023, la crise sanitaire déforme la struc-
+nouveau en 2023 à +3,5 %, après +2,2 % en 2022            ture des dépenses de santé. La part de la prévention
+(graphique 1). Elle progresse ainsi à un rythme su-       atteint un maximum en 2021 à 5 % de la DCSi (gra-
+périeur à celui observé avant la crise sanitaire          phique 2) lorsque les dépenses liées aux cam-
+(+1,9 % en moyenne par an entre 2013 et 2019).            pagnes de dépistage et de vaccination contre le Co-
+                                                          vid-19 sont au plus haut. En 2023, elle retrouve un
+La croissance de la DCSi est soutenue par celle de        niveau proche de celui d’avant la crise (2 % en 2023
+la consommation de soins et de biens médicaux             comme en 2019).
+(CSBM), en hausse de 5,2 % en 2023) et celle des
+soins de longue durée (SLD) [+6,2 %], tandis que          La crise sanitaire se traduit par une forte hausse de
+les dépenses de prévention baissent fortement             la part des soins hospitaliers, de 36 % de la DCSI en
+(-38,3 %).                                                2019 à 38 % en 2023. Les hausses pérennes des
+                                                          rémunérations à l’hôpital public prennent le relais
+La forte croissance de la DCSi est limitée par la         des dépenses exceptionnelles de la crise sanitaire
+chute des dépenses dédiées à la lutte contre le Co-       (consommation de masques, primes exception-
+vid-19, dépenses principalement comptabilisées en         nelles, etc.).
+dépenses de prévention (encadré « Synthèse des
+dépenses liées à la crise »). Celles-ci se replient à     La part des soins ambulatoires avait baissé forte-
+nouveau en 2023 à 1,4 milliard d'euros après un pic       ment en 2020 (21 % en 2020 contre 23 % en 2019),
+de 17,1 milliards d'euros en 2021, puis à 8,3 mil-        en raison principalement de l’effet des mesures de
+liards d'euros en 2022. Le reflux de l’épidémie en-       restriction sanitaire sur l’activité des soins en ville.
+traîne une forte baisse de tous les types de dé-          Elle se redresse ensuite chaque année mais reste
+penses liées, en particulier à des coûts associés aux     en 2023 (22 %) à un niveau inférieur à celui d’avant
+tests de dépistage du virus qui chutent à 0,4 milliard    crise.
+
+
+1 La dépense courante de santé au sens international
+est l’agrégat utilisé pour les comparaisons internatio-
+nales. Sa méthodologie est définie par l’OCDE et Euros-
+tat dans le manuel System of Health Accounts (SHA).
+
+
+
+8                 Les dépenses de santé en 2023 > édition 2024 > DREES
+===== Page 11 du PDF =====
+                                                                                                  Vue d’ensemble
+
+
+
+La part de la consommation de biens médicaux                     La part des soins de longue durée reste quasi stable
+baisse également : 17 % en 2023 contre 18 % en                   (16 % en 2023 comme en 2019), le secteur des éta-
+2019. Cette baisse est limitée durant la crise par les           blissements médico-sociaux ayant également béné-
+achats de masques sanitaires.                                    ficié de mesures de soutien. La part des dépenses
+                                                                 de gouvernance se replie à 5 %, contre 6 % en
+                                                                 2019.
+
+
+
+Tableau 1 Consommation de soins et de biens médicaux (CSBM) et dépense courante
+de santé au sens international (DCSi) par poste
+                                                                                                  En milliards d’euros
+                                                                                      Évolution         Évolution
+                                        2019    2020      2021     2022    2023      2022/20223        2019/20223
+                                                                                       (en %)            (en %)
+ Soins hospitaliers                     97,7    103,3     110,7    115,5   122,1        5,7                25,1
+    Hôpitaux du secteur public          74,5    79,8      85,0      88,9   93,7         5,4                25,8
+    Hôpitaux du secteur privé           23,1    23,5      25,7      26,6   28,4         6,7                22,7
+ Soins ambulatoires                     62,2    60,2      66,1      68,4   72,2         5,7                16,2
+    Soins de médecins
+                                        23,3    22,8      24,0      25,0   26,2         4,5                12,2
+    et de sages-femmes
+    Soins d’auxiliaires médicaux        15,9    15,7      17,2      17,6   18,7         6,0                17,9
+    Soins dentaires                     13,0    12,3      14,3      14,7   15,5         5,3                19,3
+    Laboratoires de biologie médicale    4,5     4,5       4,6      4,6     4,8         4,7                5,7
+    Transports sanitaires                5,1     4,8       5,6      6,1     6,8         10,8               32,0
+    Cures thermales                      0,4     0,1       0,2      0,3     0,4         16,0               -4,9
+ Biens médicaux                         48,3    47,7      50,8      52,9   54,6         3,2                12,9
+    Médicaments                         30,7    29,8      30,8      32,4   33,4         3,1                8,7
+    Optique médicale                     7,1     6,4       7,5      7,5     8,1         8,0                14,6
+    Dispositifs médicaux
+                                        10,5    11,4      12,5      12,9   13,0         0,9                24,2
+    hors optique
+ Consommation de soins
+                                        208,2   211,2     227,6    236,7   249,0        5,2                19,6
+ et de biens médicaux (CSBM)
+ CSBM (en % du PIB)                      8,6     9,1       9,1      8,9     8,8
+ Dépenses hors CSBM                     63,6    70,1      79,6      77,4   76,2         -1,5               19,7
+ Soins de longue durée                  42,8    45,6      47,7      49,5   52,6         6,2                22,8
+ Prévention institutionnelle             5,7     9,3      16,5      12,2    7,5         -38,3              32,7
+ Gouvernance                            15,2    15,2      15,4      15,7   16,1         2,5                6,1
+ Dépense courante de santé
+                                        271,8   281,3     307,2    314,1   325,1        3,5                19,6
+ au sens international (DCSi)
+ Part en % du PIB                       11,2    12,1      12,2      11,8   11,5
+Source > DREES, comptes de la santé, Insee pour le PIB.
+
+
+
+
+                                   Les dépenses de santé en 2023 > édition 2024 > DREES                             9
+===== Page 138 du PDF =====
+  20
+   20    La dépense courante de santé au sens international et son financement
+                  Fiche 21 •   La dépense courante de santé au sens
+                               international et son financement
+
+
+La dépense courante de santé au sens international (DCSi) s’élève à 325 milliards
+d’euros en 2023 ; elle accélère, après un ralentissement en 2022 lié au contrecoup
+de la crise sanitaire (+3,5 % après +2,2 % en 2022 et +9,2 % en 2021). Les dépenses
+en dehors du champ de la consommation de soins et de biens médicaux (CSBM)
+continuent de se replier en 2023 (-1,5 % après -2,8 %) du fait de la forte baisse des
+dépenses de prévention (-26,3 % après -38,3 %), malgré le dynamisme des soins de
+longue durée (+6,2 % en 2023). Les dépenses de gouvernance, majoritairement
+composées des frais de gestion des organismes complémentaires, augmentent à un
+rythme moins soutenu (+2,5 %). Le taux de reste à charge des ménages augmente
+un peu en 2023, à 9,3 % de la DCSi (après 9,2 % en 2022), tandis que le taux de prise
+en charge de la DCSi par les administrations publiques diminue (78,1 % après 78,4 %
+en 2022).
+
+La dépense courante de santé représente                           En 2023, les dépenses de prévention (fiche 21) di-
+11,5 % du PIB en 2023                                             minuent encore plus rapidement qu’en 2022 (-
+                                                                  38,3 % après -26,3 %), tirées à la baisse par la di-
+La dépense courante de santé au sens international                minution des dépenses relatives au Covid-19. Les
+(DCSi) s’élève à 325,1 milliards d’euros en 2023 (ta-             dépenses de prévention (graphique 1) limitent ainsi
+bleau 1). Elle accélère à nouveau, après avoir ralenti            la croissance de la DCSi en 2023, soutenue par la
+en 2022 (+3,5 % après +2,2 % en 2022 et +9,2 %                    consommation de soins et de biens médicaux
+en 2021) [graphique 1]. La part de la DCSi dans le                (CSBM) [+5,2 %] et les soins de longue durée
+PIB continue de diminuer en 2023, atteignant                      (+6,2 %). Les dépenses de gestion du système de
+11,5 % en 2023, après 11,8 % en 2022 et 12,2 % en                 santé (+2,5 %) contribuent également à la crois-
+2021. Cette part reste néanmoins plus élevée                      sance de la DCSi mais dans une moindre mesure.
+qu’avant le déclenchement de la crise sanitaire liée
+au Covid-19 (11,2 % en 2019).
+
+Tableau 1 Dépense courante de santé au sens international (DCSi) entre 2013 et 2022
+
+                                                                                                     En milliards d’euros
+                                                                                                               Évolution
+                                                           2013      2019    2020    2021     2022    2023     2022-2023
+                                                                                                                 (en %)
+ Consommation de soins et de biens médicaux                186,8     208,2   211,2   227,6   236,7    249,0        5,2
+ Hors consommation de soins et de biens médicaux            56,7     63,6    70,1    79,6     77,4     76,2       -1,5
+ Soins de longue durée                                      36,4     42,8    45,6    47,7     49,5     52,6        6,2
+ Prévention institutionnelle                                5,5       5,7     9,3    16,5     12,2     7,5        -38,3
+ Gouvernance                                                14,8     15,2    15,2    15,4     15,7     16,1        2,5
+ Dépense courante de santé au sens international           243,5     271,8   281,3   307,2   314,1    325,1        3,5
+ DCSi (en % du PIB)                                         11,5     11,2    12,1    12,2     11,8     11,5
+Lecture > En 2023, la dépense courante de santé au sens international s'élève à 325,1 milliards d'euros, soit 11,5 % du PIB.
+Elle augmente de 3,5 % en 2023.
+Sources > DREES, comptes de la santé ; Insee pour le PIB.
+
+
+
+
+136                   Les dépenses de santé en 2023 > édition 2024 > DREES
+

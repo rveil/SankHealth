@@ -29,8 +29,9 @@ const CONTROLES = {
   drees_es2026_effectifs: '2026-12-08',
   drees_es2025_cliniques: '2026-12-08',
   igas_igf_2026_distribution: '2026-12-08',
+  igas_igf_2025_hopitaux: '2026-12-08',
 };
-const ESTIMATIONS_CONTROLEES = new Set(['insee_esane_2023', 'igas_igf_2026_distribution', 'drees_es2026_conso', 'drees_es2026_effectifs', 'drees_es2025_cliniques']);
+const ESTIMATIONS_CONTROLEES = new Set(['insee_esane_2023', 'igas_igf_2026_distribution', 'igas_igf_2025_hopitaux', 'drees_es2026_conso', 'drees_es2026_effectifs', 'drees_es2025_cliniques']);
 function dateControle(source) {
   if (!CONTROLES[source]) throw new Error(`date de contrôle inconnue pour la source ${source}`);
   return CONTROLES[source];
@@ -359,10 +360,27 @@ function profilCliniques() {
   ];
 }
 
+// IGAS-IGF, « Situation financière des hôpitaux publics » (décembre 2025),
+// annexe I, tableau 9, p. 121 et 122 du PDF : charges des établissements publics
+// de santé en 2023 (M€, Diamant, cube DGFiP).
+const ACHATS_EPS_2023 = { c6021: 9534, c6071: 61, c6022: 4579, c6066: 1112 };
+// IGAS-IGF, « Revue de dépenses : les dispositifs médicaux » (mars 2024),
+// graphique 3, p. 15 du PDF : dispositifs médicaux « intra-GHS » des
+// établissements publics en 2022 (M€, base Diamant), par catégorie.
+const DM_INTRA_GHS_2022 = { steriles: 1365, labo_div: 980, non_steriles_uu: 725, autres: 403 };
+
 function profilCentrales() {
-  return [enr({ bien_medicaments: 0.45, bien_dm: 0.3, bien_consommables: 0.25 }, estime('prototype', '',
-    "Partage des achats de biens médicaux des établissements entre médicaments, dispositifs médicaux et autres consommables : hypothèse. Repères : les seuls médicaments onéreux représentent de l'ordre de 4 Md€ sur 22,8 Md€ de charges à caractère médical des hôpitaux publics en 2024 (DREES, Les établissements de santé, édition 2026, fiche 25) ; dans le secteur privé lucratif, médicaments et dispositifs médicaux facturés en sus sont du même ordre (0,8 Md€ chacun en 2023, fiche 24, tableau 3).",
-    { fourchette: { bien_medicaments: [0.35, 0.55], bien_dm: [0.2, 0.4], bien_consommables: [0.15, 0.35] } }))];
+  const A = ACHATS_EPS_2023, D = DM_INTRA_GHS_2022;
+  const consommables6022 = D.non_steriles_uu + D.labo_div;
+  const medicaments = A.c6021 + A.c6071;
+  const consommables = A.c6066 + consommables6022;
+  const dm = A.c6022 - consommables6022;
+  const t = medicaments + dm + consommables;
+  const m = n => n.toLocaleString('fr-FR');
+  return [enr({ bien_medicaments: medicaments / t, bien_dm: dm / t, bien_consommables: consommables / t }, estime('igas_igf_2025_hopitaux',
+    'Annexe I, tableau 9 « Détail des charges des établissements publics de santé sur la période 2019-2023 », colonne 2023, comptes 6021, 6022, 6066 et 6071, p. 121 et 122 du PDF ; partage des dispositifs médicaux : IGAS-IGF, « Revue de dépenses : les dispositifs médicaux » (mars 2024), graphique 3, p. 15 du PDF',
+    `Partage des achats de biens médicaux des établissements selon les comptes 2023 des hôpitaux publics (M€) : médicaments = produits pharmaceutiques et produits à usage médical (6021, ${m(A.c6021)}) et marchandises à caractère médical et pharmaceutique (6071, ${m(A.c6071)}) ; dispositifs médicaux = fournitures, produits finis et petit matériel médical (6022, ${m(A.c6022)}) hors consommables ; consommables = fournitures médicales non stockées (6066, ${m(A.c6066)}) et, dans le compte 6022, les dispositifs non stériles à usage unique (${m(D.non_steriles_uu)}) et les fournitures de laboratoire et de diagnostic in vitro (${m(D.labo_div)}), montants 2022 de la revue de dépenses. Résultat (calculé) : médicaments ${pct(medicaments / t)}, dispositifs médicaux ${pct(dm / t)}, consommables ${pct(consommables / t)}. Hypothèses : la structure des hôpitaux publics vaut pour l'ensemble des établissements (les cliniques, dont les achats sont environ quatre fois moindres, achètent proportionnellement plus de dispositifs) ; le compte 6021 comprend aussi produits sanguins, solutés et gaz médicaux, et les médicaments rétrocédés aux patients ; les montants 2022 des dispositifs sont rapportés au compte 6022 de 2023.`,
+    { fourchette: { bien_medicaments: [0.55, 0.7], bien_dm: [0.14, 0.28], bien_consommables: [0.12, 0.25] } }))];
 }
 
 function profilGrossistes() {
@@ -416,7 +434,7 @@ const PROFILS = [
     composantes: profilSociete({ code: '4774Z', groupeCI: '477', groupeFP: '477', revenu: 'rev_distrib_dm', achat: 'bien_dm', libRevenu: 'résultat' }) },
   { id: 'distrib_dm', libelle: 'Distributeurs DM (matériel, orthopédie)', applique_a: ['distrib_dm'], description: "Insee, Ésane 2023, sous-classe 4774Z (commerce de détail d'articles médicaux et orthopédiques).",
     composantes: profilSociete({ code: '4774Z', groupeCI: '477', groupeFP: '477', revenu: 'rev_distrib_dm', achat: 'bien_dm', libRevenu: 'résultat' }) },
-  { id: 'centrales', libelle: 'Achats de biens médicaux des établissements', applique_a: ['centrales'], description: 'Hypothèse bornée par des fourchettes.', composantes: profilCentrales() },
+  { id: 'centrales', libelle: 'Achats de biens médicaux des établissements', applique_a: ['centrales'], description: 'Structure des achats de biens médicaux des hôpitaux publics en 2023 (IGAS-IGF), bornée par des fourchettes.', composantes: profilCentrales() },
   { id: 'grossistes', libelle: 'Grossistes-répartiteurs', applique_a: ['grossistes'], description: 'Marge réglementée des répartiteurs (barème cité par l’IGAS et l’IGF, 2026), emploi de la marge selon Ésane.', composantes: profilGrossistes() },
 ];
 
