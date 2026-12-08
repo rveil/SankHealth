@@ -21,7 +21,7 @@ Champ et conventions :
 | Fichier | Contenu |
 |---|---|
 | `agreger.awk`, `lancer.sh`, `consolider.py` | Scripts (agrégation en flux, téléchargement avec contrôle de taille, consolidation annuelle ; `consolider.py` prend l'année en argument facultatif, 2024 par défaut, qui fixe le nom des sorties). |
-| `lister.py`, `synthetiser.py`, `membres-centres.py` | Scripts : `fichiers-AAAA.tsv` à partir des journaux de `lancer.sh` ; `synthese-AAAA.tsv` à partir de `centres-AAAA.tsv` et `natures-AAAA.tsv` (reproduit `synthese-2024.tsv` à l'identique) ; répartition des trois membres « centres » (`membres-centres.tsv`, voir § 8.5 de la note). |
+| `lister.py`, `synthetiser.py`, `membres-centres.py` | Scripts : `fichiers-AAAA.tsv` à partir des journaux de `lancer.sh` ; `synthese-AAAA.tsv` à partir de `centres-AAAA.tsv` et `natures-AAAA.tsv` (reproduit `synthese-2024.tsv` à l'identique) ; répartition des trois membres « centres » (`membres-centres.tsv`, variante retenue le 8 décembre 2026 : colonne `retenue`) et retraits par offreur (`retraits-centres.tsv`), voir §§ 8.5 et 9.4 de la note. |
 | `lexique-nomenclatures.tsv` | Nomenclatures extraites du lexique officiel. |
 | `fichiers-AAAA.tsv` (2021 à 2025) | Pour chaque mois : taille annoncée, taille reçue, empreinte SHA-256 du fichier `.csv.gz` téléchargé, nombre de lignes lues. |
 | `centres-AAAA.tsv` (2021 à 2025) | Établissements exécutants 2201, 2202, 2206, par profession, statut juridique, nature de prestation, type d'enveloppe, année de soins. |
@@ -47,7 +47,7 @@ Empreintes SHA-256 des fichiers produits (7 et 8 décembre 2026) :
 - `consolider.py` : `bc041dee8c7fba658b3d5293f5b88dd8f054e9ae43a251e016717102aeb83dcb` ;
 - `lister.py` : `d62ec8333a84fcedd046342d790e696e1d14ab52ef4e388cac05e3099d8b04db` ;
 - `synthetiser.py` : `78613a1e5b589827eeb12991c6dec1b151e8c7b9e46d7969e4b9483b7b1a5371` ;
-- `membres-centres.py` : `7e2645f2dea70ef5acaa7ef95b6d17372c19752d0286e81d7bf31fb04ca7c9eb` ;
+- `membres-centres.py` : `384a79828aeba1b1e20e70cb4b20caaeafa7974ccadbb9ac9f115c54f0a77c9a` ;
 - `lexique-nomenclatures.tsv` : `c5a5e0f2f307ed0740b230d1c4270d0f6dcd3a5e071eb909f3c23e87a1b9c74d` ;
 - `fichiers-2021.tsv` : `366dff791a6fbc08c216e37093d48398d4ca9a5c0b1972cf299123db33433eed` ;
 - `fichiers-2022.tsv` : `328c82b26f7df94df1a515fe4a8f19ff7f8b20bff168ca875941879c77fd7292` ;
@@ -69,4 +69,5 @@ Empreintes SHA-256 des fichiers produits (7 et 8 décembre 2026) :
 - `synthese-2023.tsv` : `a7c594942f7c01d6ea85518e65113e101f65df4abe2fec0087585dfe4c0c2d78` ;
 - `synthese-2024.tsv` : `5507b16718391fb310eb7c9c7a1e3969c7c12296cb42f0c1622ec614d104b558` ;
 - `synthese-2025.tsv` : `5124e43a05be81aae51cdd1dd1cfd5572b1022f11d306a87cef1f07dcc9705d6` ;
-- `membres-centres.tsv` : `011ec7efe7e1b05a9cbc77f4abfee91b6edc76f5a6ca4c2351ece3153cd89240` .
+- `membres-centres.tsv` : `074df802d08ab8594451357f0b201006ddbe7a614aafa33d41d1ff8a9058c7a6`  ;
+- `retraits-centres.tsv` : `11cdddcf833e15fe4b18a631aa4f5880e9188b5c38bd7ea2865a3ab239ca457c`.

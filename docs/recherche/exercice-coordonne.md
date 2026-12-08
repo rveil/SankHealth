@@ -457,40 +457,31 @@ Mêmes scripts et même lecture que pour 2024 (§ 8.1) : douze fichiers mensuels
 | Écart en % de `p21400` | 8,1 % | 10,7 % | 9,9 % | 10,3 % | 8,4 % |
 | Coefficient de passage au champ | 1,0880 | 1,1203 | 1,1097 | 1,1145 | 1,0917 |
 
-**Variante principale (consigne : 57 M€ en 2022 et 74 M€ en 2024 selon la Cour, part de 2024 les autres années)**
-
-| Membre (M€, champ comptes de la santé) | 2021 | 2022 | 2023 | 2024 | 2025 | AMO 2025 | C2S 2025 | Reste 2025 |
-|---|---|---|---|---|---|---|---|---|
-| Centres médicaux et polyvalents | 1 171 | 1 328 | 1 475 | 1 600 | 1 656 | 67,4 % | 5,6 % | 27,0 % |
-| Centres dentaires | 1 533 | 1 738 | 1 957 | 2 121 | 2 205 | 33,7 % | 16,6 % | 49,7 % |
-| Centres infirmiers | 200 | 192 | 191 | 204 | 200 | 92,3 % | 0,7 % | 7,0 % |
-| Rémunération spécifique du membre, médicaux et polyvalents (M€ Open DAMIR) | 45,0 | 57,0 | 68,3 | 74,0 | 82,1 | | | |
-| Part d'actes dentaires et infirmiers prélevée pour atteindre 39 % | 18,3 % | 16,1 % | 14,6 % | 12,1 % | 11,8 % | | | |
-
-**Variante « parts de 2023 » (58/94, 25/94, 11/94 du rapport Charges et produits 2025, toutes années)**
+**Variante retenue par l'auteur (8 décembre 2026) : parts de 2023** (58/94, 25/94, 11/94 du rapport Charges et produits 2025, tableau 22, appliquées à toutes les années)
 
 | Membre (M€, champ comptes de la santé) | 2021 | 2022 | 2023 | 2024 | 2025 | AMO 2025 | C2S 2025 | Reste 2025 |
 |---|---|---|---|---|---|---|---|---|
 | Centres médicaux et polyvalents | 1 170 | 1 318 | 1 474 | 1 599 | 1 656 | 67,4 % | 5,6 % | 27,0 % |
 | Centres dentaires | 1 540 | 1 750 | 1 968 | 2 133 | 2 218 | 34,1 % | 16,5 % | 49,5 % |
 | Centres infirmiers | 194 | 190 | 180 | 193 | 187 | 91,8 % | 0,8 % | 7,4 % |
-| Rémunération spécifique du membre, médicaux et polyvalents (M€ Open DAMIR) | 44,8 | 48,2 | 68,0 | 73,7 | 81,8 | | | |
+| Rémunération spécifique des centres médicaux et polyvalents (M€ Open DAMIR) | 44,8 | 48,2 | 68,0 | 73,7 | 81,8 | | | |
 | Part d'actes dentaires et infirmiers prélevée pour atteindre 39 % | 18,3 % | 16,1 % | 14,6 % | 12,1 % | 11,8 % | | | |
 
+**Variante non retenue (consigne initiale)** : 57 M€ en 2022 et 74 M€ en 2024 selon la Cour, part de 2024 les autres années
 
-#### Ce que montrent les cinq années
+| Membre (M€, champ comptes de la santé) | 2021 | 2022 | 2023 | 2024 | 2025 | AMO 2025 | C2S 2025 | Reste 2025 |
+|---|---|---|---|---|---|---|---|---|
+| Centres médicaux et polyvalents | 1 171 | 1 328 | 1 475 | 1 600 | 1 656 | 67,4 % | 5,6 % | 27,0 % |
+| Centres dentaires | 1 533 | 1 738 | 1 957 | 2 121 | 2 205 | 33,7 % | 16,6 % | 49,7 % |
+| Centres infirmiers | 200 | 192 | 191 | 204 | 200 | 92,3 % | 0,7 % | 7,0 % |
+| Rémunération spécifique des centres médicaux et polyvalents (M€ Open DAMIR) | 45,0 | 57,0 | 68,3 | 74,0 | 82,1 | | | |
+| Part d'actes dentaires et infirmiers prélevée pour atteindre 39 % | 18,3 % | 16,1 % | 14,6 % | 12,1 % | 11,8 % | | | |
 
-- **Rémunération spécifique des centres** (4379 et 4380, versements) : 72,6 ; 78,1 ; 110,2 ; 119,4 ; 132,5 M€ de 2021 à 2025. Le rapport Charges et produits donne 71, 94,5 et 95 M€ « au titre de » 2021, 2022 et 2023 : concordance en 2021, écarts en 2022 (−16,4) et 2023 (+15,2) dus au décalage entre exercice et versements (avance puis solde l'année suivante). Calculé.
-- **FPMT et ROSP des centres** : 21,2 ; 25,6 ; 29,5 ; 36,1 ; 41,8 M€. La part ROSP (1145, 1146, 1180, 1181, 1148) est de 5,0 ; 6,3 ; 7,2 M€ en 2021 à 2023, contre 4,99 ; 5,91 ; 7,06 M€ publiés (§ 9.4) : même ordre de grandeur, périmètre de natures à confirmer. Calculé.
-- **CPTS** (1927, toutes catégories d'exécutant) : 24,6 ; 88,4 ; 129,7 ; 183,1 ; 214,9 M€ (mois de traitement). Repères publiés : 105,8 M€ en 2022 (Cour) et 121 M€ en 2023 (Sénat) : écarts de −17,4 et +8,7 M€, compatibles avec le décalage entre exercice et versements. Calculé.
-- **Rapprochement avec la DREES** : Open DAMIR (actes et forfaits des centres 2206) représente 89,3 à 91,9 % du poste `p21400`, l'écart (235 à 403 M€) étant celui déjà expliqué en § 8.2 (prise en charge des cotisations, soins non remboursables, décalage soins et remboursements). Le coefficient de passage varie de 1,088 à 1,120 ; il est le plus élevé en 2022 et le plus bas en 2021 et 2025. Le nombre de lignes de 2025 est inférieur à celui de 2024 (412 contre 443 millions) : non expliqué, à signaler si 2025 est utilisé comme référence. Calculé.
-- **Répartition par membre** : la structure par profession est stable (dentaire 64 à 67 % des actes) ; la part d'actes dentaires et infirmiers à rattacher aux centres polyvalents pour atteindre 39 % baisse de 18,3 % (2021) à 11,8 % (2025), parce que les actes de médecins, auxiliaires et sages-femmes progressent plus vite que les actes dentaires. Les trois membres somment exactement au poste `p21400` de chaque année. Estimé (clé IGAS déclarative, deux années ; coefficient appliqué uniformément aux trois membres).
+Hypothèses : clé IGAS de 39 % constante sur toute la période ; rémunération spécifique (natures 4379 et 4380 d'Open DAMIR) répartie entre centres médicaux et polyvalents, dentaires et infirmiers selon les parts de 2023 du rapport Charges et produits 2025 (polyvalents 47 et médicaux 11, dentaires 25, infirmiers 11 M€ ; somme des types 94 M€ pour un total publié de 95, arrondi), soit 58/94, 25/94 et 11/94, pour toutes les années ; part des expérimentations « article 51 » des centres infirmiers de 2024 (2,0 sur 22,3 M€) ; FPMT, ROSP et aide à l'installation rattachés aux centres médicaux et polyvalents.
 
-Hypothèses : clé IGAS de 39 % constante sur toute la période ; rémunération spécifique de la variante principale conforme à la consigne (57 M€ en 2022 et 74 M€ en 2024 selon la Cour ; part de 2024, 62,0 %, les autres années, soit 45,0 M€ en 2021, 68,3 en 2023 et 82,1 en 2025 ; le reste partagé entre dentaires et infirmiers dans les proportions de 2024, 21,2 et 24,2) ; part des expérimentations « article 51 » des centres infirmiers de 2024 (2,0 sur 22,3 M€) ; FPMT, ROSP et aide à l'installation rattachés aux centres médicaux et polyvalents.
+**Choix de la variante.** La consigne initiale (57 M€ en 2022 et 74 M€ en 2024 selon la Cour, part de 2024 les autres années) donnait, pour la rémunération spécifique, un résultat peu différent : moins de 1 % d'écart pour les centres médicaux et polyvalents et dentaires (au plus 12 M€), 6,2 % pour les centres infirmiers en 2025 (12,4 M€). L'auteur a retenu les parts de 2023, publiées par type de centre et applicables à toutes les années (décision transmise par la session principale le 8 décembre 2026).
 
-**Variante proposée par la session parente (à arbitrer).** Le rapport Charges et produits 2025 (tableau 22) donne la rémunération au titre de 2023 par type de centre (polyvalents 47, médicaux 11, dentaires 25, infirmiers 11 ; total 95 M€). La variante ci-dessous applique à toutes les années les parts de 2023 (58/94, 25/94, 11/94, la somme des types étant 94 pour un total publié de 95 par arrondi) au montant Open DAMIR des natures 4379 et 4380. Elle ne change pas la consigne de départ : je la présente à côté de la variante principale, la différence restant inférieure à 1 % pour les centres médicaux et polyvalents et pour les centres dentaires (au plus 12 M€) et atteignant 6,2 % pour les centres infirmiers en 2025 (12,4 M€).
-
-Fichiers : `sources/open-damir/synthese-AAAA.tsv`, `membres-centres.tsv` (toutes parts de financement par année et par variante), scripts `synthetiser.py` et `membres-centres.py`.
+Fichiers : `sources/open-damir/synthese-AAAA.tsv`, `membres-centres.tsv` (toutes parts de financement par année et par variante ; colonne `retenue`), `retraits-centres.tsv` (retraits par offreur, variante retenue), scripts `synthetiser.py` et `membres-centres.py`.
 
 ## 9. Rapports « Charges et produits », data.ameli et forfaits dans Open DAMIR (8 décembre 2026)
 
@@ -536,15 +527,47 @@ L'ACI CPTS (1927) et l'accord national des centres (4379, 4380 ; FPMT et ROSP de
 
 ### 9.4 Effet sur le chiffrage
 
-Avec la clé de 2023 pour la rémunération spécifique (§ 9.1), le chiffrage 2024 du § 8.3 devient : centres médicaux et polyvalents 1 598 M€, centres dentaires 2 133 M€, centres infirmiers 193 M€ (estimé ; total inchangé, 3 925 M€). Les années 2021 à 2023 et 2025 seront recalculées par la session Open DAMIR dédiée (§ 8.5).
+**Tableau final des cinq membres, 2021 à 2025** (variante retenue par l'auteur le 8 décembre 2026 : rémunération spécifique des centres répartie selon les parts de 2023 du rapport Charges et produits 2025, § 8.5 ; M€, champ des comptes de la santé).
+
+| Membre (M€) | 2021 | 2022 | 2023 | 2024 | 2025 | Statut |
+|---|---|---|---|---|---|---|
+| Maisons de santé (ACI MSP) | 31 | 53 | 67 | 82 | 61 | estimé (ligne DREES « structures territoriales » partagée au prorata des montants versés, § 8.3) |
+| CPTS (ACI CPTS) | 26 | 45 | 57 | 82 | 61 | estimé (idem) |
+| Centres de santé infirmiers | 194 | 190 | 180 | 193 | 187 | estimé (Open DAMIR, porté au champ par le coefficient `p21400` / montants Open DAMIR) |
+| Centres de santé dentaires | 1 540 | 1 750 | 1 968 | 2 133 | 2 218 | estimé (Open DAMIR, porté au champ par le coefficient `p21400` / montants Open DAMIR) |
+| Centres de santé médicaux et polyvalents | 1 170 | 1 318 | 1 474 | 1 599 | 1 656 | estimé (Open DAMIR, porté au champ par le coefficient `p21400` / montants Open DAMIR) |
+| **Total** | **2 961** | **3 356** | **3 746** | **4 089** | **4 182** | totaux officiels, à l'arrondi près |
+
+Financement des centres (variante retenue ; part AMO / part C2S / reste, en % du montant ; calculé sur Open DAMIR). MSP et CPTS : Sécurité sociale 100 %. Le « reste » peut être partagé entre complémentaires et ménages à 73 % et 27 % (rapport publié par la DREES pour l'ensemble des centres en 2024 ; estimé). Le classement de la C2S dans les comptes de la santé est à vérifier.
+
+| Membre | 2021 | 2022 | 2023 | 2024 | 2025 |
+|---|---|---|---|---|---|
+| Centres médicaux et polyvalents | 67,2 / 5,6 / 27,3 | 68,2 / 5,1 / 26,7 | 67,1 / 5,4 / 27,5 | 67,4 / 5,3 / 27,3 | 67,4 / 5,6 / 27,0 |
+| Centres dentaires | 37,4 / 12,5 / 50,0 | 37,8 / 12,3 / 49,9 | 37,4 / 13,1 / 49,5 | 34,3 / 14,8 / 50,9 | 34,1 / 16,5 / 49,5 |
+| Centres infirmiers | 91,6 / 0,6 / 7,8 | 91,8 / 0,6 / 7,6 | 91,7 / 0,6 / 7,7 | 91,8 / 0,7 / 7,5 | 91,8 / 0,8 / 7,4 |
+
+Retraits par offreur du modèle (M€, estimé ; leur somme égale le poste `p21400` de chaque année) :
+
+| Offreur | 2021 | 2022 | 2023 | 2024 | 2025 | Contenu |
+|---|---|---|---|---|---|---|
+| `dentistes` | 1 880 | 2 083 | 2 298 | 2 423 | 2 510 | centres dentaires + part dentaire des centres polyvalents |
+| `ide` | 234 | 224 | 208 | 217 | 210 | centres infirmiers + part infirmière des centres polyvalents |
+| `mg` | 362 | 420 | 529 | 651 | 684 | actes des généralistes en centre, rémunération spécifique des centres médicaux et polyvalents, FPMT et ROSP, expérimentations (part des médecins), aide à l'installation |
+| `ms` | 320 | 395 | 447 | 491 | 514 | actes des spécialistes en centre (radiologie comprise) |
+| `sage_femmes` | 7 | 11 | 14 | 17 | 19 | actes des sages-femmes |
+| `mk` | 6 | 6 | 7 | 8 | 10 | actes des kinésithérapeutes |
+| `autres_ps` | 66 | 89 | 99 | 99 | 98 | orthoptistes, orthophonistes, podologues |
+| `autres_biologie_non_renseigne` | 28 | 31 | 19 | 20 | 16 | biologie et non renseigné : à retirer de `labos` ou de `mg` |
+
+Les montants retirés ne dépassent nulle part ceux de l'offreur, financeur par financeur : contrôle à refaire à l'implémentation. Fichiers : `sources/open-damir/membres-centres.tsv` (colonne `retenue`), `retraits-centres.tsv`.
 
 Repères hors champ, désormais complets ou presque, à afficher dans les fiches (montants versés, Assurance maladie) :
 
 | | 2021 | 2022 | 2023 | 2024 | 2025 |
 |---|---|---|---|---|---|
 | ACI MSP (au titre de l'exercice) | 90,3 | 125,4 | 153,5 | 181 (Cour) | non publié |
-| ACI CPTS (versements) | non publié | 105,8 (Cour) | 121 (Sénat, d'après la Cnam) | 183,1 (Open DAMIR) | à lire dans Open DAMIR |
-| Rémunération spécifique des centres (au titre de l'exercice) | 71 | 94,5 | 95 | non publié (119,4 versés aux centres en 2024, Open DAMIR) | non publié |
+| ACI CPTS (versements) | 24,6 (Open DAMIR) | 105,8 (Cour) ; 88,4 (Open DAMIR) | 121 (Sénat, d'après la Cnam) ; 129,7 (Open DAMIR) | 183,1 (Open DAMIR) | 214,9 (Open DAMIR) |
+| Rémunération spécifique des centres (au titre de l'exercice) | 71 | 94,5 | 95 | non publié (versés, Open DAMIR : 72,6 ; 78,1 ; 110,2 ; 119,4 ; 132,5 de 2021 à 2025) | non publié |
 | ROSP des centres | 4,99 | 5,91 | 7,06 | non publié | non publié |
 
 ### 9.5 Bilans de l'ACI MSP présentés par la Cnam aux partenaires conventionnels

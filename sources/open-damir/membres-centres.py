@@ -15,7 +15,10 @@ Deux variantes pour la rémunération spécifique (natures 4379 et 4380 d'Open D
   les autres années ; le reste est partagé entre dentaires et infirmiers comme en 2024 (21,2 / 24,2) ;
 - « 2023 » : parts de 2023 du rapport Charges et produits 2025, soit 58/94, 25/94 et 11/94 (somme des types ; le total publié, 95, est arrondi), pour toutes les années.
 Part de l'article 51 des centres infirmiers : celle de 2024 (2,0 / 22,3).
-Sortie : membres-centres.tsv (dans le dossier du script).
+Variante retenue par l'auteur (8 décembre 2026) : « 2023 » (colonne `retenue`).
+Sorties (dossier du script) : membres-centres.tsv (colonne `retenue` = oui pour la variante retenue) et retraits-centres.tsv
+(variante retenue : montants à retirer de chaque offreur du modèle, M€ au champ des comptes de la santé ; leur somme égale
+le poste p21400 de l'année).
 """
 import csv
 import os
@@ -53,10 +56,11 @@ def add(*vs):
 
 
 sortie = [['annee', 'variante', 'membre', 'montant_open_damir_meur', 'coefficient', 'montant_champ_meur', 'part_du_total',
-           'part_amo', 'part_c2s', 'part_reste', 'rfs_membre_meur']]
+           'part_amo', 'part_c2s', 'part_reste', 'rfs_membre_meur', 'retenue']]
+retraits = [['annee', 'offreur', 'montant_meur']]
 for a in ANNEES:
     s = lire(a)
-    actes_tot = s['total'][0]
+    actes_tot = sum(s[p][0] for p in ('dentaire', 'medecin_generaliste', 'medecin_specialiste', 'infirmier', 'auxiliaires_hors_infirmiers', 'sage_femme', 'kinesitherapeute', 'autres'))   # somme des postes arrondis : les retraits somment exactement à p21400
     base_med = add(*[s[p] for p in ('medecin_generaliste', 'medecin_specialiste', 'auxiliaires_hors_infirmiers', 'sage_femme',
                                     'kinesitherapeute', 'autres')])
     dent, inf = s['dentaire'], s['infirmier']
@@ -83,7 +87,19 @@ for a in ANNEES:
         for nom, v, r in (('medicaux_polyvalents', med, rfs[0]), ('dentaires', den, rfs[1]), ('infirmiers', ifm, rfs[2])):
             sortie.append([a, variante, nom, f'{v[0]:.1f}', f'{coef:.4f}', f'{v[0] * coef:.1f}',
                            f'{v[0] / total_od:.3f}', f'{v[1] / v[0]:.3f}', f'{v[2] / v[0]:.3f}',
-                           f'{1 - (v[1] + v[2]) / v[0]:.3f}', f'{r:.1f}'])
-        sortie.append([a, variante, 'cle_igas_part_prelevee', f'{k:.4f}', '', '', '', '', '', '', ''])
+                           f'{1 - (v[1] + v[2]) / v[0]:.3f}', f'{r:.1f}', 'oui' if variante == '2023' else 'non'])
+        sortie.append([a, variante, 'cle_igas_part_prelevee', f'{k:.4f}', '', '', '', '', '', '', '', 'oui' if variante == '2023' else 'non'])
+        if variante == '2023':
+            c = coef
+            ret = {'dentistes': (den[0] + k * dent[0]) * c, 'ide': (ifm[0] + k * inf[0]) * c,
+                   'mg': (s['medecin_generaliste'][0] + rfs[0] + forf['fpmt_rosp'][0] + forf['autres_forfaits'][0]
+                          + forf['article51'][0] - art_inf) * c,
+                   'ms': s['medecin_specialiste'][0] * c, 'sage_femmes': s['sage_femme'][0] * c,
+                   'mk': s['kinesitherapeute'][0] * c, 'autres_ps': s['auxiliaires_hors_infirmiers'][0] * c,
+                   'autres_biologie_non_renseigne': s['autres'][0] * c}
+            assert abs(sum(ret.values()) - p21400[a]) < 0.01, (a, sum(ret.values()), p21400[a])
+            retraits += [[a, o, f'{v:.1f}'] for o, v in ret.items()]
 with open(os.path.join(ICI, 'membres-centres.tsv'), 'w', newline='', encoding='utf-8') as f:
     csv.writer(f, delimiter='\t', lineterminator='\n').writerows(sortie)
+with open(os.path.join(ICI, 'retraits-centres.tsv'), 'w', newline='', encoding='utf-8') as f:
+    csv.writer(f, delimiter='\t', lineterminator='\n').writerows(retraits)
