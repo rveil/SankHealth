@@ -50,6 +50,8 @@ import { calculer as calculerEC, MEMBRES as MEMBRES_EC } from './exercice-coordo
 // (honoraires), faute de ventilation publiée des centres par mode.
 let CALC_EC = null;
 const retraitEC = id => { CALC_EC = CALC_EC || calculerEC(); return CALC_EC.retraits[id] || null; };
+// modes « amo » diminués d'une part des centres (offreur.mode → années)
+const CENTRES_RETIRES = {};
 const morceauxEC = (id, a, membres) => { CALC_EC = CALC_EC || calculerEC(); return CALC_EC.morceaux.filter(x => x.offreur === id && x.annee === String(a) && membres.includes(x.membre)); };
 
 const RACINE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -430,7 +432,19 @@ export function decomposer(table, consommation, d) {
     if (ret) {
       const transferes = d.modes.filter(m => m.transfere).flatMap(m => m.transfere);
       const autres = Object.keys(MEMBRES_EC).filter(id => !transferes.includes(id));
-      for (const x of morceauxEC(d.offreur, a, autres)) for (const f of FINANCEURS) reste[f] -= x.financement[f] || 0;
+      // mode par mode (version 0.32.0) : forfaits des centres retirés de leur mode,
+      // prise en charge des cotisations du mode « cotisations », le reste des honoraires
+      for (const x of morceauxEC(d.offreur, a, autres)) {
+        for (const [mode, v] of Object.entries(x.modes)) {
+          if (mode === '_reste') { for (const f of FINANCEURS) reste[f] -= v[f] || 0; continue; }
+          if (!fin[mode]) throw new Error(`${d.offreur} ${a} : mode ${mode} absent (exercice coordonné)`);
+          for (const f of FINANCEURS) {
+            fin[mode][f] -= v[f] || 0;
+            if (fin[mode][f] < -1e-9) throw new Error(`${d.offreur} ${a} : mode ${mode} négatif pour ${f} après retrait des centres (${fin[mode][f]})`);
+          }
+          (CENTRES_RETIRES[d.offreur + '.' + mode] = CENTRES_RETIRES[d.offreur + '.' + mode] || new Set()).add(String(a));
+        }
+      }
       // mode transféré : son montant doit égaler les morceaux retirés à ce titre
       for (const m of d.modes.filter(x => x.transfere)) {
         const v = morceauxEC(d.offreur, a, m.transfere).reduce((t, x) => t + x.financement.amo, 0);
@@ -488,7 +502,13 @@ export function construire(table, consommation) {
         }
         if (m.regle === 'reste' && retraitEC(d.offreur)) {
           const tr = d.modes.filter(x => x.transfere);
-          phrases.push(`Les soins en centre de santé sont retirés de ce mode (catégorie « Structures d’exercice coordonné »)${tr.length ? `, et la ligne « ${tr[0].libelle} » sort des modes de l’offreur` : ''} : la part des forfaits, contrats et cotisations versés aux centres, que la DREES ne ventile pas, reste comptée dans les autres modes (estimation).`);
+          phrases.push(`Les actes en centre de santé sont retirés de ce mode (catégorie « Structures d’exercice coordonné »), hors leur part de prise en charge des cotisations${tr.length ? `, et la ligne « ${tr[0].libelle} » sort des modes de l’offreur` : ''} (estimation).`);
+          statut = 'estime';
+        }
+        if (m.regle === 'amo' && CENTRES_RETIRES[d.offreur + '.' + m.id]) {
+          phrases.push(m.id === 'cotisations'
+            ? 'La prise en charge des cotisations des praticiens des centres de santé (publiée par la DREES pour l’ensemble des centres jusqu’en 2024 ; 2025 : même part qu’en 2024), partagée au prorata des actes en centre, est retirée de ce mode (catégorie « Structures d’exercice coordonné ») : estimation.'
+            : 'Les forfaits versés aux centres de santé qui relèvent de ce mode (Open DAMIR, portés au champ des comptes de la santé) en sont retirés (catégorie « Structures d’exercice coordonné ») : estimation.');
           statut = 'estime';
         }
         if (m.lignes.length > 1) phrases.push(m.lignes.some(l => l.k < 0) ? 'Montant publié obtenu par différence de deux lignes du tableau.' : 'Somme de plusieurs lignes publiées.');

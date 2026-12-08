@@ -100,15 +100,45 @@ test('membres : centres = poste p21400, maisons de santé + CPTS = lignes « Str
   assert.ok(p('cds_infirmiers') > 0.9);
 });
 
-test('retraits par offreur : ceux du tableau final de la note (retraits-centres.tsv), biologie et non renseigné retirés des généralistes', () => {
+test('retraits par offreur : ceux du tableau final de la note (retraits-centres.tsv), biologie et non renseigné retirés des laboratoires', () => {
   const t = lireTexte('sources/open-damir/retraits-centres.tsv').trim().split('\n').slice(1).map(l => l.split('\t'));
   assert.equal(t.length, 40);
   for (const [a, o, v] of t) {
     const bio = o === 'autres_biologie_non_renseigne';
-    const ms = calc.morceaux.filter(x => x.annee === a && x.offreur === (bio ? 'mg' : o) && x.membre.startsWith('cds_') && (bio ? x.ligne.startsWith('autres actes') : !x.ligne.startsWith('autres actes')));
+    const ms = calc.morceaux.filter(x => x.annee === a && x.offreur === (bio ? 'labos' : o) && x.membre.startsWith('cds_'));
     const s = 1000 * ms.reduce((t, x) => t + tot(x.financement), 0);
     assert.ok(Math.abs(s - Number(v)) < 0.15, `${a} ${o} : ${s} ≠ ${v}`);
   }
+});
+
+test('arbitrages de la 0.32.0 : État des centres, partage MSP / CPTS année par année, forfaits et cotisations retirés de leur mode', () => {
+  for (const a of ANNEES) {
+    // État : 35 / 3 842 du montant de chaque type de centre ; nul pour les maisons de santé et les CPTS
+    for (const id of ['cds_infirmiers', 'cds_dentaires', 'cds_medicaux']) {
+      const f = offreur(id).financement.par_annee[a];
+      assert.ok(Math.abs(f.etat / tot(f) - 35 / 3842) < 1e-5, `${id} ${a} : part de l’État`);
+    }
+    for (const id of ['msp', 'cpts']) assert.equal(offreur(id).financement.par_annee[a].etat, 0);
+    // maisons de santé : part des montants versés de l'année (2021 : 2022 ; 2025 : 2024)
+    const part = tot(offreur('msp').financement.par_annee[a]) / (tot(offreur('msp').financement.par_annee[a]) + tot(offreur('cpts').financement.par_annee[a]));
+    const attendu = { 2021: 125 / 230.8, 2022: 125 / 230.8, 2023: 153.5 / 274.5, 2024: 181 / 364.1, 2025: 181 / 364.1 }[a];
+    assert.ok(Math.abs(part - attendu) < 2e-4, `${a} : part des maisons de santé ${part}`);
+    // chaque morceau d'un centre se répartit entre les modes de son offreur d'origine sans reste
+    for (const x of calc.morceaux.filter(m => m.annee === a && m.membre.startsWith('cds_'))) {
+      for (const f of FIN) assert.ok(Math.abs(Object.values(x.modes).reduce((t, v) => t + v[f], 0) - x.financement[f]) < 2e-6, `${x.offreur} ${x.ligne} ${a} ${f}`);
+    }
+  }
+  assert.ok(Math.abs(calc.details['2023'].partMsp - 0.559) < 5e-4, '2023 : 55,9 %');
+  // les forfaits des centres sont retirés de leur mode : le mode diminue d'autant (2024, forfait patientèle des généralistes)
+  const mode = (o, m, a = '2024') => C.modes_remuneration.groupes.find(g => g.offreur === o).modes.find(x => x.id === m).financement;
+  const fpmt = calc.morceaux.filter(x => x.annee === '2024' && x.offreur === 'mg' && x.forfait === 'fpmt').reduce((t, x) => t + x.financement.amo, 0);
+  assert.ok(fpmt > 0.02 && Math.abs(mode('mg', 'fmt').par_annee['2024'].amo - (0.958 - fpmt)) < 2e-6, 'forfaits médecin traitant des généralistes');
+  assert.equal(mode('mg', 'fmt').statut, 'estime');
+  // cotisations : celles des centres (246 M€ en 2024) retirées, au total, des modes « cotisations »
+  const cotis = calc.morceaux.filter(x => x.annee === '2024' && x.modes && x.modes.cotisations).reduce((t, x) => t + x.modes.cotisations.amo, 0);
+  assert.ok(Math.abs(cotis - 0.246) < 2e-5, `cotisations retirées en 2024 : ${cotis}`);
+  // labos : autres actes des centres, non plus les généralistes
+  assert.ok(calc.retraits.labos && !calc.morceaux.some(x => x.offreur === 'mg' && x.ligne.startsWith('autres actes')));
 });
 
 test('diagramme : flux conservés dans le zoom de la catégorie, total publié sans fourchette, membres estimés avec fourchette', () => {

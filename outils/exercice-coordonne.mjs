@@ -69,11 +69,26 @@ export const STRUCTURES = {
   mg: { v: [37, 61, 73, 95, 66], reference: 'fiche 11, tableau 2, p. 92 du PDF' },
   ms: { v: [20, 37, 51, 69, 56], reference: 'fiche 12, tableau 3, p. 99 du PDF' },
 };
-// Part des MSP dans les montants versés : 2021 à 2023, montants de 2022
-// (ACI MSP 125 M€, ACI CPTS 105,8 M€, Cour des comptes 2024) ; 2024 et 2025,
-// montants de 2024 (ACI MSP 181 M€, Cour des comptes 2026 ; rémunération des
-// CPTS 183,1 M€ versés, Open DAMIR).
-export const PART_MSP = { '2021': 125 / 230.8, '2022': 125 / 230.8, '2023': 125 / 230.8, '2024': 181 / 364.1, '2025': 181 / 364.1 };
+// Part des MSP dans les montants versés, année par année (arbitrage de
+// l'auteur, version 0.32.0) : 2022, ACI MSP 125 M€ et ACI CPTS 105,8 M€ (Cour
+// des comptes 2024) ; 2023, ACI MSP 153,5 M€ au titre de l'exercice
+// (présentation de l'Assurance Maladie du 6 décembre 2024) et ACI CPTS 121 M€
+// versés (Sénat, chiffre de l'Assurance Maladie) ; 2024, ACI MSP 181 M€ (Cour
+// des comptes 2026) et rémunération des CPTS 183,1 M€ versés (Open DAMIR).
+// 2021 : part de 2022 ; 2025 : part de 2024 (montants non publiés).
+export const VERSES_MSP_CPTS = {
+  '2022': { msp: 125, cpts: 105.8 }, '2023': { msp: 153.5, cpts: 121 }, '2024': { msp: 181, cpts: 183.1 },
+};
+const partMsp = a => { const v = VERSES_MSP_CPTS[a]; return v.msp / (v.msp + v.cpts); };
+export const PART_MSP = { '2021': partMsp('2022'), '2022': partMsp('2022'), '2023': partMsp('2023'), '2024': partMsp('2024'), '2025': partMsp('2024') };
+// Part de l'État dans le financement des centres de santé en 2024 (DREES,
+// édition 2025, fiche 10, tableau 3 : 35 M€ sur 3 842), reconduite chaque
+// année et appliquée aux trois types de centres (arbitrage, version 0.32.0).
+export const ETAT_CENTRES = 35 / 3842;
+// Prise en charge des cotisations des praticiens des centres (DREES, édition
+// 2025, fiche 10, tableau 1, M€) ; 2025 non publiée : part de 2024 dans les
+// soins en centre de santé (246 / 3 842) appliquée au poste p21400 de 2025.
+export const COTISATIONS = { '2021': 182, '2022': 206, '2023': 214, '2024': 246, part2025: 246 / 3842 };
 
 // Membres de la catégorie (identifiant d'offreur).
 export const MEMBRES = {
@@ -83,7 +98,17 @@ export const MEMBRES = {
   cds_dentaires: { libelle: 'Centres de santé dentaires', court: 'Centres dentaires' },
   cds_medicaux: { libelle: 'Centres de santé médicaux et polyvalents', court: 'Centres médicaux' },
 };
-export const OFFREURS_SOURCES = ['mg', 'ms', 'sage_femmes', 'mk', 'autres_ps', 'dentistes', 'ide'];
+export const OFFREURS_SOURCES = ['mg', 'ms', 'sage_femmes', 'mk', 'autres_ps', 'dentistes', 'ide', 'labos'];
+// Mode de rémunération de l'offreur d'origine dont chaque forfait des centres
+// est retiré (arbitrage de l'auteur, version 0.32.0) ; les actes sont retirés
+// des honoraires (modes « reste »), sauf leur part de prise en charge des
+// cotisations, retirée du mode « cotisations ».
+export const MODE_FORFAIT = {
+  mg: { fpmt: 'fmt', rosp: 'rosp', installation: 'rosp', rfs: 'rosp', article51: 'experimentations', structures: null },
+  ms: { structures: null },
+  dentistes: { rfs: 'contrats' },
+  ide: { rfs: 'contrats', article51: 'contrats' },
+};
 // Offreurs dont le financement ne porte pas de reste à charge publié : la part
 // « ménages » de leurs morceaux va aux complémentaires (sages-femmes : reste à
 // charge nul après report d'un montant négatif publié, voir importer-drees).
@@ -133,13 +158,28 @@ export function lireAuxiliaires(a, texte = lire(CENTRES(a))) {
   return r;
 }
 
+// Forfait patientèle médecin traitant (nature 1173) et ROSP (1145, 1146, 1180,
+// 1181, 1148) versés aux centres : part du forfait patientèle dans leur somme.
+export function lirePartFpmt(a, texte = lire(CENTRES(a))) {
+  const [entete, ...lignes] = texte.trim().split('\n');
+  const col = entete.split('\t'), i = n => col.indexOf(n);
+  let fpmt = 0, rosp = 0;
+  for (const l of lignes) {
+    const c = l.split('\t');
+    if (c[i('ETE_CAT_SNDS')] !== '2206') continue;
+    const n = c[i('PRS_NAT')], v = Number(c[i('depense')]);
+    if (n === '1173') fpmt += v; else if (['1145', '1146', '1180', '1181', '1148'].includes(n)) rosp += v;
+  }
+  return fpmt / (fpmt + rosp);
+}
+
 const mul = (v, k) => ({ dep: v.dep * k, amo: v.amo * k, c2s: v.c2s * k });
 const forfait = x => ({ dep: x, amo: x, c2s: 0 });
 
 // Répartition des trois membres « centres » pour une année et une variante
 // (« 2023 » : retenue ; « cour » : bornes). Renvoie les morceaux en M€ (champ
 // Open DAMIR, avant coefficient) et le coefficient de passage au champ.
-export function centresAnnee(a, s, aux, p21400, variante = '2023') {
+export function centresAnnee(a, s, aux, p21400, variante = '2023', partFpmt = 0.8) {
   // total des actes : somme des lignes par profession, comme membres-centres.py
   // (la ligne « total » de la synthèse, arrondie à part, en diffère de quelques
   // centaines de milliers d'euros) ; les trois membres totalisent exactement p21400
@@ -163,14 +203,16 @@ export function centresAnnee(a, s, aux, p21400, variante = '2023') {
   }
   const artInf = s.article51.dep * ART51_INF;
   const auxTot = Object.values(aux).reduce((t, x) => t + x.dep, 0);
-  // [membre, offreur, membre de niveau 2 de l'offreur ou null, ligne, montants]
+  // [membre, offreur, membre de niveau 2 de l'offreur ou null, ligne, montants, forfait (clé de MODE_FORFAIT) ou null]
   const m = [
     ['cds_medicaux', 'mg', null, 'actes de médecins généralistes', s.medecin_generaliste],
-    ['cds_medicaux', 'mg', null, 'autres actes (biologie, non renseigné)', s.autres],
-    ['cds_medicaux', 'mg', null, 'forfait patientèle médecin traitant et ROSP', s.fpmt_rosp],
-    ['cds_medicaux', 'mg', null, 'aide à l’installation', s.autres_forfaits],
-    ['cds_medicaux', 'mg', null, 'rémunération spécifique', forfait(rfs.medicaux)],
-    ['cds_medicaux', 'mg', null, 'expérimentations « article 51 »', forfait(s.article51.dep - artInf)],
+    // autres actes (biologie, non renseigné) : retirés des laboratoires (arbitrage, version 0.32.0)
+    ['cds_medicaux', 'labos', null, 'autres actes (biologie, non renseigné)', s.autres],
+    ['cds_medicaux', 'mg', null, 'forfait patientèle médecin traitant', mul(s.fpmt_rosp, partFpmt), 'fpmt'],
+    ['cds_medicaux', 'mg', null, 'ROSP', mul(s.fpmt_rosp, 1 - partFpmt), 'rosp'],
+    ['cds_medicaux', 'mg', null, 'aide à l’installation', s.autres_forfaits, 'installation'],
+    ['cds_medicaux', 'mg', null, 'rémunération spécifique', forfait(rfs.medicaux), 'rfs'],
+    ['cds_medicaux', 'mg', null, 'expérimentations « article 51 »', forfait(s.article51.dep - artInf), 'article51'],
     ['cds_medicaux', 'ms', null, 'actes de médecins spécialistes', s.medecin_specialiste],
     // auxiliaires : répartis entre les membres d'autres_ps selon la profession
     // (la synthèse et le détail par profession concordent au dixième de M€)
@@ -180,11 +222,11 @@ export function centresAnnee(a, s, aux, p21400, variante = '2023') {
     ['cds_medicaux', 'dentistes', null, 'actes dentaires des centres polyvalents', mul(dent, k)],
     ['cds_medicaux', 'ide', null, 'actes infirmiers des centres polyvalents', mul(inf, k)],
     ['cds_dentaires', 'dentistes', null, 'actes dentaires', mul(dent, 1 - k)],
-    ['cds_dentaires', 'dentistes', null, 'rémunération spécifique', forfait(rfs.dentaires)],
+    ['cds_dentaires', 'dentistes', null, 'rémunération spécifique', forfait(rfs.dentaires), 'rfs'],
     ['cds_infirmiers', 'ide', null, 'actes infirmiers', mul(inf, 1 - k)],
-    ['cds_infirmiers', 'ide', null, 'rémunération spécifique', forfait(rfs.infirmiers)],
-    ['cds_infirmiers', 'ide', null, 'expérimentations « article 51 »', forfait(artInf)],
-  ].map(([membre, offreur, sous, ligne, v]) => ({ membre, offreur, sous, ligne, ...v }));
+    ['cds_infirmiers', 'ide', null, 'rémunération spécifique', forfait(rfs.infirmiers), 'rfs'],
+    ['cds_infirmiers', 'ide', null, 'expérimentations « article 51 »', forfait(artInf), 'article51'],
+  ].map(([membre, offreur, sous, ligne, v, forf = null]) => ({ membre, offreur, sous, ligne, forfait: forf, ...v }));
   return { morceaux: m, coef, k, totalOD, rfs };
 }
 
@@ -201,25 +243,54 @@ const total = f => f.amo + f.etat + f.amc + f.menages;
 // Calcul complet : { morceaux: [{ annee, membre, offreur, sous, ligne, financement }],
 // membres: { id: { par_annee, fourchette } }, retraits: { offreur: { annee: fin } },
 // retraitsSous: { membreNiveau2: { annee: fin } }, details: { annee: {...} } }.
-export function calculer({ p21400 = lireP21400(), synthese = a => lireSynthese(a), auxiliaires = a => lireAuxiliaires(a) } = {}) {
+export function calculer({ p21400 = lireP21400(), synthese = a => lireSynthese(a), auxiliaires = a => lireAuxiliaires(a), partFpmt = a => lirePartFpmt(a) } = {}) {
   const morceaux = [], details = {};
   for (const a of ANNEES) {
-    const s = synthese(a), aux = auxiliaires(a);
-    const c = centresAnnee(a, s, aux, p21400, '2023');
-    const cour = centresAnnee(a, s, aux, p21400, 'cour');
-    for (const x of c.morceaux) morceaux.push({ annee: a, membre: x.membre, offreur: x.offreur, sous: x.sous, ligne: x.ligne, financement: financer(x, c.coef, x.offreur) });
+    const s = synthese(a), aux = auxiliaires(a), pf = partFpmt(a);
+    const c = centresAnnee(a, s, aux, p21400, '2023', pf);
+    const cour = centresAnnee(a, s, aux, p21400, 'cour', pf);
+    const lot = c.morceaux.map(x => ({ annee: a, membre: x.membre, offreur: x.offreur, sous: x.sous, ligne: x.ligne, forfait: x.forfait, financement: financer(x, c.coef, x.offreur) }));
+    // État : part publiée pour l'ensemble des centres, appliquée à chaque type
+    // de centre ; prise sur ses actes (les forfaits sont versés par
+    // l'Assurance maladie), au prorata, les autres financeurs diminués d'autant
+    for (const id of ['cds_infirmiers', 'cds_dentaires', 'cds_medicaux']) {
+      const du = lot.filter(x => x.membre === id), actes = du.filter(x => !x.forfait);
+      const etat = ETAT_CENTRES * du.reduce((t, x) => t + total(x.financement), 0);
+      const base = actes.reduce((t, x) => t + total(x.financement), 0);
+      for (const x of actes) {
+        const f = x.financement, t = total(f), e = etat * t / base, k = 1 - e / t;
+        x.financement = { amo: arrondi(f.amo * k), etat: arrondi(e), amc: arrondi(f.amc * k), menages: arrondi(f.menages * k) };
+      }
+    }
+    // modes de rémunération chez l'offreur d'origine : forfait → son mode ;
+    // actes → prise en charge des cotisations (part des cotisations des centres
+    // au prorata des actes, Sécurité sociale) et honoraires (« _reste »)
+    const cotis = COTISATIONS[a] != null ? COTISATIONS[a] : COTISATIONS.part2025 * p21400[a];
+    const actesTot = lot.filter(x => !x.forfait).reduce((t, x) => t + total(x.financement), 0);
+    for (const x of lot) {
+      if (x.forfait) {
+        const mode = MODE_FORFAIT[x.offreur] && MODE_FORFAIT[x.offreur][x.forfait];
+        if (!mode) throw new Error(`exercice coordonné : mode inconnu pour ${x.offreur} ${x.forfait}`);
+        x.modes = { [mode]: { ...x.financement } };
+      } else {
+        const c_ = arrondi(cotis / 1000 * total(x.financement) / actesTot);
+        if (c_ > x.financement.amo) throw new Error(`exercice coordonné : cotisations au-delà de la Sécurité sociale (${x.offreur} ${a})`);
+        x.modes = { cotisations: { amo: c_, etat: 0, amc: 0, menages: 0 }, _reste: { ...x.financement, amo: arrondi(x.financement.amo - c_) } };
+      }
+      morceaux.push(x);
+    }
     const i = ANNEES.indexOf(a);
     for (const o of ['mg', 'ms']) {
       const v = STRUCTURES[o].v[i] / 1000, kM = PART_MSP[a];
-      morceaux.push({ annee: a, membre: 'msp', offreur: o, sous: null, ligne: 'structures territoriales (part des MSP)', financement: { amo: arrondi(v * kM), etat: 0, amc: 0, menages: 0 } });
-      morceaux.push({ annee: a, membre: 'cpts', offreur: o, sous: null, ligne: 'structures territoriales (part des CPTS)', financement: { amo: arrondi(v - arrondi(v * kM)), etat: 0, amc: 0, menages: 0 } });
+      morceaux.push({ annee: a, membre: 'msp', offreur: o, sous: null, ligne: 'structures territoriales (part des MSP)', forfait: 'structures', financement: { amo: arrondi(v * kM), etat: 0, amc: 0, menages: 0 } });
+      morceaux.push({ annee: a, membre: 'cpts', offreur: o, sous: null, ligne: 'structures territoriales (part des CPTS)', forfait: 'structures', financement: { amo: arrondi(v - arrondi(v * kM)), etat: 0, amc: 0, menages: 0 } });
     }
     const parMembre = v => {
       const r = {};
       for (const x of v.morceaux) r[x.membre] = (r[x.membre] || 0) + x.dep * v.coef;
       return r;
     };
-    details[a] = { coef: c.coef, k: c.k, totalOD: c.totalOD, rfs: c.rfs, p21400: p21400[a], champ2023: parMembre(c), champCour: parMembre(cour), partMsp: PART_MSP[a] };
+    details[a] = { coef: c.coef, k: c.k, totalOD: c.totalOD, rfs: c.rfs, p21400: p21400[a], champ2023: parMembre(c), champCour: parMembre(cour), partMsp: PART_MSP[a], cotisations: cotis, partFpmt: pf };
   }
   const membres = {};
   for (const id of Object.keys(MEMBRES)) {
@@ -273,21 +344,21 @@ const pct = x => fmt(100 * x, 1) + ' %';
 export function methodeRetrait(id, calc) {
   const membres = [...new Set(calc.morceaux.filter(x => x.offreur === id).map(x => x.membre))].map(m => `« ${MEMBRES[m].court} »`);
   const r = calc.retraits[id]['2025'];
-  return `Poste de la DREES moins la part estimée des structures d’exercice coordonné (${membres.join(', ')}), retirée financeur par financeur : ${fmt(1000 * total(r))} M€ en 2025. La part de chaque financeur dans le montant retiré est celle d’Open DAMIR (Assurance maladie et complémentaire santé solidaire comptées en Sécurité sociale ; le reste partagé entre complémentaires et ménages comme pour l’ensemble des centres de santé en 2024)${SANS_MENAGES.has(id) ? ', reste à charge nul ici : la part des ménages est retirée des complémentaires' : ''}. Méthode : fiche « Structures d’exercice coordonné ».`;
+  return `Poste de la DREES moins la part estimée des structures d’exercice coordonné (${membres.join(', ')}), retirée financeur par financeur : ${fmt(1000 * total(r))} M€ en 2025. La part de chaque financeur dans le montant retiré est celle d’Open DAMIR (Assurance maladie et complémentaire santé solidaire comptées en Sécurité sociale ; le reste partagé entre complémentaires et ménages comme pour l’ensemble des centres de santé en 2024), l’État recevant pour les centres la part publiée pour leur ensemble${SANS_MENAGES.has(id) ? ' ; reste à charge nul ici : la part des ménages est retirée des complémentaires' : ''}. Méthode : fiche « Structures d’exercice coordonné ».`;
 }
 
 export function methodeMembre(id, calc) {
   const d = calc.details;
   if (id === 'msp' || id === 'cpts') {
-    return `Total officiel des maisons de santé et des CPTS : lignes « Structures territoriales de santé (CPTS et MSP) » que la DREES range dans les contrats et assimilés des généralistes et des spécialistes (édition 2026). Partage estimé au prorata des montants versés : part des maisons de santé ${pct(d['2021'].partMsp)} de 2021 à 2023 (ACI MSP 125 M€ et ACI CPTS 105,8 M€ en 2022, Cour des comptes), ${pct(d['2024'].partMsp)} en 2024 et 2025 (ACI MSP 181 M€, Cour des comptes ; rémunération des CPTS 183,1 M€ versés en 2024, Open DAMIR). Financé par la Sécurité sociale. Ces montants ne sont qu’une partie des montants versés (repères de la fiche) : la DREES ne dit pas où elle classe le reste.`;
+    return `Total officiel des maisons de santé et des CPTS : lignes « Structures territoriales de santé (CPTS et MSP) » que la DREES range dans les contrats et assimilés des généralistes et des spécialistes (édition 2026). Partage estimé au prorata des montants versés, année par année : part des maisons de santé ${pct(d['2022'].partMsp)} en 2022 (ACI MSP 125 M€ et ACI CPTS 105,8 M€, Cour des comptes), ${pct(d['2023'].partMsp)} en 2023 (ACI MSP 153,5 M€ au titre de l’exercice, Assurance Maladie ; ACI CPTS 121 M€ versés, Sénat d’après l’Assurance Maladie : bases différentes, exercice pour les maisons de santé, versements pour les CPTS), ${pct(d['2024'].partMsp)} en 2024 (ACI MSP 181 M€, Cour des comptes ; rémunération des CPTS 183,1 M€ versés, Open DAMIR) ; 2021 reprend la part de 2022 et 2025 celle de 2024, les montants de ces deux années n’étant pas publiés pour les deux accords. Financé par la Sécurité sociale. Ces montants ne sont qu’une partie des montants versés (repères de la fiche) : la DREES ne dit pas où elle classe le reste.`;
   }
   const a = '2025', x = d[a];
   const membre = { cds_medicaux: 'medicaux', cds_dentaires: 'dentaires', cds_infirmiers: 'infirmiers' }[id];
   const t = RFS_2023.medicaux + RFS_2023.dentaires + RFS_2023.infirmiers;
   const desc = {
-    cds_medicaux: `actes de médecins, sages-femmes, kinésithérapeutes, auxiliaires et autres actes des centres de santé, plus la part des actes dentaires et infirmiers qui porte leur total à ${pct(CLE_IGAS)} des actes (clé de l’IGAS : part des centres médicaux et polyvalents dans les honoraires des centres en 2021 et 2022 ; ${pct(x.k)} des actes dentaires et infirmiers en ${a}), forfait patientèle médecin traitant, ROSP, aide à l’installation et expérimentations « article 51 » (hors part des centres infirmiers)`,
+    cds_medicaux: `actes de médecins, sages-femmes, kinésithérapeutes, auxiliaires et autres actes (biologie, non renseigné : retirés des laboratoires) des centres de santé, plus la part des actes dentaires et infirmiers qui porte leur total à ${pct(CLE_IGAS)} des actes (clé de l’IGAS : part des centres médicaux et polyvalents dans les honoraires des centres en 2021 et 2022 ; ${pct(x.k)} des actes dentaires et infirmiers en ${a}), forfait patientèle médecin traitant, ROSP, aide à l’installation et expérimentations « article 51 » (hors part des centres infirmiers)`,
     cds_dentaires: `actes dentaires des centres de santé, hors la part rattachée aux centres polyvalents (${pct(1 - x.k)} en ${a})`,
     cds_infirmiers: `actes infirmiers des centres de santé, hors la part rattachée aux centres polyvalents (${pct(1 - x.k)} en ${a}), et ${pct(ART51_INF)} des expérimentations « article 51 » des centres (part de 2024)`,
   }[id];
-  return `Total officiel des centres de santé : poste p21400 de la DREES (${fmt(x.p21400)} M€ en ${a}). Part du membre estimée sur Open DAMIR (remboursements traités dans l’année, établissements exécutants de catégorie 2206) : ${desc}, plus ${fmt(RFS_2023[membre])}/${t} de la rémunération spécifique des centres (parts de 2023 du rapport « Charges et produits » pour 2025, tableau 22). Montants portés au champ des comptes de la santé par le coefficient p21400 / (actes + forfaits d’Open DAMIR) : ${fmt(x.coef, 4)} en ${a} (prise en charge des cotisations, soins non remboursables, décalage entre soins et remboursements). Financement : Assurance maladie et complémentaire santé solidaire (comptée en Sécurité sociale par la DREES) d’après Open DAMIR, profession par profession ; reste partagé entre complémentaires et ménages comme pour l’ensemble des centres en 2024 (${fmt(PARTAGE_RESTE.amc, 1)} et ${fmt(PARTAGE_RESTE.menages, 1)} % du poste). Fourchette : variante où la rémunération spécifique des centres médicaux et polyvalents suit les montants de la Cour des comptes (57 M€ en 2022, 74 M€ en 2024).`;
+  return `Total officiel des centres de santé : poste p21400 de la DREES (${fmt(x.p21400)} M€ en ${a}). Part du membre estimée sur Open DAMIR (remboursements traités dans l’année, établissements exécutants de catégorie 2206) : ${desc}, plus ${fmt(RFS_2023[membre])}/${t} de la rémunération spécifique des centres (parts de 2023 du rapport « Charges et produits » pour 2025, tableau 22). Montants portés au champ des comptes de la santé par le coefficient p21400 / (actes + forfaits d’Open DAMIR) : ${fmt(x.coef, 4)} en ${a} (prise en charge des cotisations, soins non remboursables, décalage entre soins et remboursements). Financement : Assurance maladie et complémentaire santé solidaire (comptée en Sécurité sociale par la DREES) d’après Open DAMIR, profession par profession ; reste partagé entre complémentaires et ménages comme pour l’ensemble des centres en 2024 (${fmt(PARTAGE_RESTE.amc, 1)} et ${fmt(PARTAGE_RESTE.menages, 1)} % du poste) ; État : ${pct(ETAT_CENTRES)} du montant (part publiée pour l’ensemble des centres en 2024, reconduite), prise sur les actes. Chez l’offreur d’origine, chaque forfait est retiré de son mode de rémunération, et la prise en charge des cotisations des centres (publiée par la DREES jusqu’en 2024 ; 2025 : même part qu’en 2024) du mode « cotisations », au prorata des actes. Fourchette : variante où la rémunération spécifique des centres médicaux et polyvalents suit les montants de la Cour des comptes (57 M€ en 2022, 74 M€ en 2024).`;
 }
