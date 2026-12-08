@@ -1,0 +1,89 @@
+offreur	mode	ETE_TYP_SNDS	type_etablissement	MFT_COD	libelle_MFT	regime	depense_meur	rembourse_amo_meur	rembourse_c2s_meur
+cliniques	sejours_non_ventiles	4	privé lucratif	7	TARIFS PAR CONTRAT AVEC ARH POUR ETABLISSEMENT PRIVES	oqn	16381.2	14054.9	54.8
+cliniques	honoraires	4	privé lucratif	7	TARIFS PAR CONTRAT AVEC ARH POUR ETABLISSEMENT PRIVES	oqn	5795.8	4065.9	2.4
+hopital_public	ace	1	public	3	PJ/DOTATION GLOBALE FIXES PAR ARH . POUR ETABLISSEMENTS PUBLICS	dotation	2303.5	1968.8	30.7
+ms_ft	forfaits_techniques	4	privé lucratif	2	PJ/DOTATION GLOBALE FIXES PAR AUTORITE MINISTERIELLE	dotation	1617.9	1617.5	0.0
+cliniques	medicaments_sus	4	privé lucratif	7	TARIFS PAR CONTRAT AVEC ARH POUR ETABLISSEMENT PRIVES	oqn	1443.2	1440.4	0.3
+cliniques	sejours_non_ventiles	6	privé non lucratif	7	TARIFS PAR CONTRAT AVEC ARH POUR ETABLISSEMENT PRIVES	oqn	1365.5	1291.8	2.0
+cliniques	dm_sus	4	privé lucratif	7	TARIFS PAR CONTRAT AVEC ARH POUR ETABLISSEMENT PRIVES	oqn	1046.0	1044.9	0.0
+cliniques	sejours_non_ventiles	1	public	3	PJ/DOTATION GLOBALE FIXES PAR ARH . POUR ETABLISSEMENTS PUBLICS	dotation	1299.0	823.4	53.8
+cliniques	dialyse	6	privé non lucratif	7	TARIFS PAR CONTRAT AVEC ARH POUR ETABLISSEMENT PRIVES	oqn	718.2	716.0	1.8
+ms_ft	forfaits_techniques	1	public	3	PJ/DOTATION GLOBALE FIXES PAR ARH . POUR ETABLISSEMENTS PUBLICS	dotation	564.1	564.0	0.0
+cliniques	dialyse	4	privé lucratif	7	TARIFS PAR CONTRAT AVEC ARH POUR ETABLISSEMENT PRIVES	oqn	313.9	313.3	0.4
+hopital_public	ace	2	PSPH	4	PJ/DOTATION GLOBALE FIXES PAR ARH . POUR ETAB.PRIV.P.S.P.H	dotation	346.2	306.2	2.3
+cliniques	smr	4	privé lucratif	7	TARIFS PAR CONTRAT AVEC ARH POUR ETABLISSEMENT PRIVES	oqn	289.7	289.7	0.0
+ms_ft	forfaits_techniques	4	privé lucratif	7	TARIFS PAR CONTRAT AVEC ARH POUR ETABLISSEMENT PRIVES	oqn	247.7	247.6	0.0
+cliniques	sejours_non_ventiles	6	privé non lucratif	5	PJ/FORFAITS FIXES PAR PREFECTURE POUR ETABS. PUB. , PRIV.ET MEDI-SOC	médico-social et divers	231.4	241.0	6.2
+hopital_public	ace	1	public	2	PJ/DOTATION GLOBALE FIXES PAR AUTORITE MINISTERIELLE	dotation	266.3	231.8	3.7
+cliniques	cures	4	privé lucratif	14	ORGANISMES NATIONAUX DE SECURITE SOCIALE ET ETS THERMAUX	thermal	307.2	198.1	0.2
+cliniques	honoraires	1	public	3	PJ/DOTATION GLOBALE FIXES PAR ARH . POUR ETABLISSEMENTS PUBLICS	dotation	212.0	195.6	0.0
+ms_ft	forfaits_techniques	2	PSPH	4	PJ/DOTATION GLOBALE FIXES PAR ARH . POUR ETAB.PRIV.P.S.P.H	dotation	147.3	147.4	0.0
+cliniques	sejours_non_ventiles	1	public	5	PJ/FORFAITS FIXES PAR PREFECTURE POUR ETABS. PUB. , PRIV.ET MEDI-SOC	médico-social et divers	116.9	123.2	4.4
+cliniques	honoraires	6	privé non lucratif	7	TARIFS PAR CONTRAT AVEC ARH POUR ETABLISSEMENT PRIVES	oqn	190.3	122.7	0.1
+hopital_public	ace	4	privé lucratif	7	TARIFS PAR CONTRAT AVEC ARH POUR ETABLISSEMENT PRIVES	oqn	123.3	116.4	0.4
+hopital_public	forfaits_structure	4	privé lucratif	1	tarification libre, spéciale ou sans tarification	libre ou conventionnel	113.3	113.3	0.0
+cliniques	franchises_participations	4	privé lucratif	7	TARIFS PAR CONTRAT AVEC ARH POUR ETABLISSEMENT PRIVES	oqn	0.5	-106.0	0.0
+cliniques	sejours_non_ventiles	6	privé non lucratif	99	VALEUR INCONNUE	inconnu	137.7	93.8	0.3
+cliniques	sejours_non_ventiles	2	PSPH	4	PJ/DOTATION GLOBALE FIXES PAR ARH . POUR ETAB.PRIV.P.S.P.H	dotation	187.6	93.4	3.2
+cliniques	sejours_non_ventiles	1	public	2	PJ/DOTATION GLOBALE FIXES PAR AUTORITE MINISTERIELLE	dotation	112.2	92.7	6.2
+cliniques	contrats	4	privé lucratif	7	TARIFS PAR CONTRAT AVEC ARH POUR ETABLISSEMENT PRIVES	oqn	85.4	85.4	0.0
+ms_ft	forfaits_techniques	1	public	2	PJ/DOTATION GLOBALE FIXES PAR AUTORITE MINISTERIELLE	dotation	75.5	75.5	0.0
+cliniques	sejours_non_ventiles	4	privé lucratif	99	VALEUR INCONNUE	inconnu	70.7	67.0	0.1
+cliniques	franchises_participations	1	public	3	PJ/DOTATION GLOBALE FIXES PAR ARH . POUR ETABLISSEMENTS PUBLICS	dotation	5.6	-65.4	2.8
+cliniques	medicaments_sus	6	privé non lucratif	7	TARIFS PAR CONTRAT AVEC ARH POUR ETABLISSEMENT PRIVES	oqn	52.7	52.4	0.0
+hopital_public	ace	6	privé non lucratif	7	TARIFS PAR CONTRAT AVEC ARH POUR ETABLISSEMENT PRIVES	oqn	48.4	48.2	0.1
+cliniques	sejours_non_ventiles	4	privé lucratif	2	PJ/DOTATION GLOBALE FIXES PAR AUTORITE MINISTERIELLE	dotation	43.8	43.8	0.0
+cliniques	cures	1	public	14	ORGANISMES NATIONAUX DE SECURITE SOCIALE ET ETS THERMAUX	thermal	62.0	40.9	0.0
+cliniques	smr	6	privé non lucratif	7	TARIFS PAR CONTRAT AVEC ARH POUR ETABLISSEMENT PRIVES	oqn	38.6	38.6	0.0
+hopital_public	forfaits_structure	6	privé non lucratif	1	tarification libre, spéciale ou sans tarification	libre ou conventionnel	37.9	37.9	0.0
+cliniques	dm_sus	6	privé non lucratif	7	TARIFS PAR CONTRAT AVEC ARH POUR ETABLISSEMENT PRIVES	oqn	34.4	34.3	0.0
+hopital_public	ace	3	ex-PJP	15	PJ/DOTATION  POUR ETS. PRIVES HORS PSPH  FIXES PAR ARH	dotation	28.4	24.7	0.5
+cliniques	medicaments_sus	1	public	3	PJ/DOTATION GLOBALE FIXES PAR ARH . POUR ETABLISSEMENTS PUBLICS	dotation	24.3	24.2	0.0
+cliniques	honoraires	4	privé lucratif	2	PJ/DOTATION GLOBALE FIXES PAR AUTORITE MINISTERIELLE	dotation	23.9	21.9	0.1
+ms_ft	forfaits_techniques	6	privé non lucratif	7	TARIFS PAR CONTRAT AVEC ARH POUR ETABLISSEMENT PRIVES	oqn	20.3	20.2	0.0
+cliniques	sejours_non_ventiles	3	ex-PJP	15	PJ/DOTATION  POUR ETS. PRIVES HORS PSPH  FIXES PAR ARH	dotation	25.5	18.3	0.3
+ms_ft	forfaits_techniques	6	privé non lucratif	2	PJ/DOTATION GLOBALE FIXES PAR AUTORITE MINISTERIELLE	dotation	18.2	18.2	0.0
+hopital_public	ace	4	privé lucratif	2	PJ/DOTATION GLOBALE FIXES PAR AUTORITE MINISTERIELLE	dotation	16.9	16.6	0.0
+hopital_public	ace	2	PSPH	15	PJ/DOTATION  POUR ETS. PRIVES HORS PSPH  FIXES PAR ARH	dotation	16.0	13.9	0.3
+cliniques	sejours_non_ventiles	2	PSPH	15	PJ/DOTATION  POUR ETS. PRIVES HORS PSPH  FIXES PAR ARH	dotation	14.9	11.5	0.2
+cliniques	experimentations	1	public	3	PJ/DOTATION GLOBALE FIXES PAR ARH . POUR ETABLISSEMENTS PUBLICS	dotation	11.1	11.1	0.0
+hopital_public	forfaits_structure	6	privé non lucratif	99	VALEUR INCONNUE	inconnu	10.4	10.4	0.0
+cliniques	sejours_non_ventiles	4	privé lucratif	5	PJ/FORFAITS FIXES PAR PREFECTURE POUR ETABS. PUB. , PRIV.ET MEDI-SOC	médico-social et divers	10.1	9.8	0.5
+cliniques	honoraires	6	privé non lucratif	99	VALEUR INCONNUE	inconnu	35.9	9.3	0.0
+cliniques	franchises_participations	2	PSPH	4	PJ/DOTATION GLOBALE FIXES PAR ARH . POUR ETAB.PRIV.P.S.P.H	dotation	1.4	-8.6	0.4
+hopital_public	ace	6	privé non lucratif	99	VALEUR INCONNUE	inconnu	9.1	7.8	0.0
+cliniques	dialyse	6	privé non lucratif	99	VALEUR INCONNUE	inconnu	7.5	7.5	0.0
+cliniques	franchises_participations	1	public	2	PJ/DOTATION GLOBALE FIXES PAR AUTORITE MINISTERIELLE	dotation	0.4	-7.4	0.3
+ms_ft	forfaits_techniques	6	privé non lucratif	99	VALEUR INCONNUE	inconnu	7.2	7.2	0.0
+cliniques	experimentations	2	PSPH	4	PJ/DOTATION GLOBALE FIXES PAR ARH . POUR ETAB.PRIV.P.S.P.H	dotation	7.2	7.2	0.0
+cliniques	honoraires	1	public	2	PJ/DOTATION GLOBALE FIXES PAR AUTORITE MINISTERIELLE	dotation	9.2	6.6	0.0
+cliniques	medicaments_sus	2	PSPH	4	PJ/DOTATION GLOBALE FIXES PAR ARH . POUR ETAB.PRIV.P.S.P.H	dotation	5.6	5.6	0.0
+hopital_public	ace	4	privé lucratif	1	tarification libre, spéciale ou sans tarification	libre ou conventionnel	5.4	5.2	0.0
+cliniques	sejours_non_ventiles	4	privé lucratif	1	tarification libre, spéciale ou sans tarification	libre ou conventionnel	4.9	4.9	0.0
+cliniques	dm_sus	1	public	3	PJ/DOTATION GLOBALE FIXES PAR ARH . POUR ETABLISSEMENTS PUBLICS	dotation	4.6	4.6	0.0
+cliniques	experimentations	4	privé lucratif	1	tarification libre, spéciale ou sans tarification	libre ou conventionnel	4.4	4.4	0.0
+cliniques	experimentations	4	privé lucratif	7	TARIFS PAR CONTRAT AVEC ARH POUR ETABLISSEMENT PRIVES	oqn	4.3	4.3	0.0
+hopital_public	forfaits_structure	6	privé non lucratif	36	Tarifs conventionnel Assurance Maladie	libre ou conventionnel	4.3	4.3	0.0
+cliniques	experimentations	6	privé non lucratif	36	Tarifs conventionnel Assurance Maladie	libre ou conventionnel	3.8	3.8	0.0
+cliniques	franchises_participations	6	privé non lucratif	7	TARIFS PAR CONTRAT AVEC ARH POUR ETABLISSEMENT PRIVES	oqn	0.0	-3.1	0.0
+cliniques	cures	6	privé non lucratif	14	ORGANISMES NATIONAUX DE SECURITE SOCIALE ET ETS THERMAUX	thermal	4.3	2.8	0.0
+ms_ft	forfaits_techniques	3	ex-PJP	15	PJ/DOTATION  POUR ETS. PRIVES HORS PSPH  FIXES PAR ARH	dotation	2.7	2.7	0.0
+cliniques	honoraires	6	privé non lucratif	2	PJ/DOTATION GLOBALE FIXES PAR AUTORITE MINISTERIELLE	dotation	3.1	2.6	0.1
+cliniques	experimentations	6	privé non lucratif	1	tarification libre, spéciale ou sans tarification	libre ou conventionnel	2.2	2.2	0.0
+cliniques	honoraires	4	privé lucratif	99	VALEUR INCONNUE	inconnu	4.6	1.9	0.0
+cliniques	medicaments_sus	1	public	2	PJ/DOTATION GLOBALE FIXES PAR AUTORITE MINISTERIELLE	dotation	1.9	1.9	0.0
+cliniques	contrats	6	privé non lucratif	7	TARIFS PAR CONTRAT AVEC ARH POUR ETABLISSEMENT PRIVES	oqn	1.6	1.6	0.0
+hopital_public	ace	1	public	1	tarification libre, spéciale ou sans tarification	libre ou conventionnel	1.6	1.5	0.0
+ms_ft	forfaits_techniques	2	PSPH	15	PJ/DOTATION  POUR ETS. PRIVES HORS PSPH  FIXES PAR ARH	dotation	1.4	1.4	0.0
+cliniques	experimentations	1	public	2	PJ/DOTATION GLOBALE FIXES PAR AUTORITE MINISTERIELLE	dotation	1.4	1.4	0.0
+cliniques	medicaments_sus	6	privé non lucratif	99	VALEUR INCONNUE	inconnu	1.3	1.3	0.0
+cliniques	experimentations	6	privé non lucratif	45	ARS TP HAS NPUI	médico-social et divers	1.2	1.2	0.0
+cliniques	dm_sus	6	privé non lucratif	99	VALEUR INCONNUE	inconnu	1.2	1.2	0.0
+cliniques	honoraires	4	privé lucratif	14	ORGANISMES NATIONAUX DE SECURITE SOCIALE ET ETS THERMAUX	thermal	1.5	1.2	0.0
+cliniques	sejours_non_ventiles	4	privé lucratif	14	ORGANISMES NATIONAUX DE SECURITE SOCIALE ET ETS THERMAUX	thermal	1.2	1.0	0.0
+cliniques	dm_sus	4	privé lucratif	99	VALEUR INCONNUE	inconnu	1.0	1.0	0.0
+ms_ft	forfaits_techniques	4	privé lucratif	5	PJ/FORFAITS FIXES PAR PREFECTURE POUR ETABS. PUB. , PRIV.ET MEDI-SOC	médico-social et divers	1.0	1.0	0.0
+cliniques	sejours_non_ventiles	1	public	1	tarification libre, spéciale ou sans tarification	libre ou conventionnel	0.9	0.9	0.0
+cliniques	franchises_participations	3	ex-PJP	15	PJ/DOTATION  POUR ETS. PRIVES HORS PSPH  FIXES PAR ARH	dotation	0.1	-0.8	0.1
+cliniques	experimentations	6	privé non lucratif	5	PJ/FORFAITS FIXES PAR PREFECTURE POUR ETABS. PUB. , PRIV.ET MEDI-SOC	médico-social et divers	0.8	0.8	0.0
+hopital_public	forfaits_structure	1	public	1	tarification libre, spéciale ou sans tarification	libre ou conventionnel	0.6	0.6	0.0

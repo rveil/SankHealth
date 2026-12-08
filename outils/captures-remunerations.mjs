@@ -38,7 +38,7 @@ async function capture(nom, requete, options, avant) {
 const ordi = { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 };
 try {
   await capture('mg-par-mode', '?entite=mg&isoler=1&modes=1', ordi);
-  await capture('mg-structures-fiche', '?entite=mode.mg.structures', ordi);
+  await capture('mg-protocoles-fiche', '?entite=mode.mg.protocoles', ordi);
   await capture('cliniques-par-mode', '?entite=cliniques&isoler=1&modes=1', ordi);
   await capture('pharmacies-par-mode', '?entite=agg_pharma&isoler=1&modes=1', ordi);
   await capture('ms-par-mode', '?entite=ms&isoler=1&modes=1', ordi);

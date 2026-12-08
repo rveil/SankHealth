@@ -143,7 +143,7 @@ export function indexDesEntites(modele, donnees, annee) {
       if (r && membres.length === ids.length && membres.every(id => ids.includes(id))) cible = r;
     }
     const etat = cible ? { entite: cible } : { entite: null, panneau: null, profession: p.id };
-    ajouter('professions', 'profession.' + p.id, p.label, montant, 'csbm', etat, 0, { note: 'Exercice libéral et centres de santé (comptes de la santé).' });
+    ajouter('professions', 'profession.' + p.id, p.label, montant, 'csbm', etat, 0, { note: p.id === 'exercice_coordonne' ? 'Centres de santé, maisons de santé et CPTS (estimation, totaux de la DREES).' : 'Exercice libéral (comptes de la santé), hors structures d’exercice coordonné.' });
   }
 
   // Intermédiaires

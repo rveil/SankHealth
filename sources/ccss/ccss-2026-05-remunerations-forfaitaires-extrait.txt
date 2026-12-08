@@ -1,0 +1,220 @@
+===== Page 1 du PDF =====
+2026
+Mai
+
+
+
+
+Rapport
+ à la Commission
+     des comptes
+de la Sécurité
+     sociale
+  Résultats 2025 • Prévisions 2026
+
+
+
+                securite-sociale.fr
+===== Page 83 du PDF =====
+                                                                                                                    2 • Les dépenses
+
+
+
+
+Des dépenses de soins de ville inférieures de 0,3 Md€ à l’objectif rectifié en LFSS pour 2026, un
+dépassement de 0,5 Md€ par rapport à la LFSS pour 2025
+Globalement, les dépenses de soins de ville progressent de 3,5% en 2025, en sous-consommation de 0,3 Md€
+par rapport à l’objectif rectifié en LFSS pour 2026 dont 0,1 Md€ sur les produits de santé (PdS) nets des remises,
+et de la clause de sauvegarde (PdS « super nets ») ; et 0,2 Md€ de légèrement moindres dépenses sur les
+honoraires médicaux et dentaires, les honoraires paramédicaux, les transports, les indemnités journalières, et
+sur la rémunération des professionnels de santé effectuant la vaccination contre la Covid-19.
+
+
+ Tableau 3 ● Détail sur les dépenses de soins de ville en 2025
+
+
+                                                                     Constat          Ecart aux      Ecart aux
+                                          Objectifs    Objectifs                                                       Taux
+                                                                    comptable         objectifs      objectifs
+                      en M€                initiaux    rectifiés                                                    d'évolution
+                                                                       2025          réctifiés en    initiaux en
+                                          LFSS 2025    LFSS 2026                                                       2025
+                                                                    (mars 2026)       LFSS 2026      LFSS 2025
+
+    Soins de ville                         113 193     113 932       113 681             -251           488            3,5%
+    hors prestations                       2 717        2 730         2 753               23             36            -1,1%
+      dt taxe Unocam                            -387        -405          -395                  10             -7         6,2%
+      dt prise en charge de cotisations
+                                              2 794        2 821         2 821                  0              27         2,8%
+      sociales
+    Prestations                            110 476      111 202       110 928            -274           452            3,6%
+    Prestations hors PdS super nets        75 833       76 106        75 906             -200            73            4,2%
+    Honoraires médicaux et dentaires       28 527       28 358        28 279             -79            -248           5,6%
+      dt Généralistes                          7 081       6 933         6 905                 -28         -175           6,8%
+      dt Spécialistes                         16 174       16 113       16 088                 -25            -86         5,1%
+      dt Dentistes                            4 668        4 716         4 715                  -1             47         5,7%
+    Rémunérations forfaitaires              2 585        2 695         2 749              54            164           10,9%
+    Honoraires paramédicaux                16 864       16 750        16 691             -60            -173           3,5%
+      dt Infirmiers                           10 171      10 091        10 034                 -57         -137           2,4%
+      dt Masseurs- kinésithérapeutes          5 399        5 316         5 315                  -1            -84         4,2%
+    Laboratoires                            3 323        3 332         3 352              21             29            -3,5%
+    Transports                              6 486        6 400         6 338             -62            -148           0,6%
+    Indemnités journalières                17 465       17 968        17 913             -55            448            4,6%
+    Autres                                   504          532          539                8              35           17,2%
+    Rémunération PS pour vaccination
+                                             78           71            44               -27            -34           -63,8%
+    Covid
+    Prestations PdS super nets             34 643       35 096        35 022             -73            379            2,4%
+    Médicaments super nets                 25 314       25 787        25 720             -67            406            1,9%
+    Dispositifs médicaux nets               9 329        9 309         9 303              -6            -26            3,9%
+Source : DSS/6B                                                                                                                        2.2 • L’ ONDAM en 2025 et 2026
+
+Par rapport à l’objectif fixé par la LFSS pour 2025, les dépenses de soins de ville sont en dépassement de
+0,5 Md€, dont 0,4 Md€ sur les dépenses de produits de santé nets des remises et de la clause de sauvegarde.
+Les dépenses hors PdS super nets sont en dépassement de 0,1 Md€ (cf. Graphique 3), dépassement résultant
+de 0,2 Md€ de moindres dépenses liées aux mesures nouvelles nettes des économies (pour plus de détails, cf.
+fiche CCSS 2.2 octobre 2025), 0,3 Md€ de moindres dépenses liées à la révision de la base 2024 et 0,6 Md€ de
+dépassement des volumes de consommation de soins (cf. fiche CCSS 2.3 sur la consommation des soins de
+ville).
+Ce dépassement de 0,6 Md€ s’explique en grande partie (0,5 Md€) par les dépenses d’indemnités journalières
+(IJ) du fait, notamment, d’une dynamique très forte des IJ AT-MP (+ 8,0 % en volume et + 3,2 % d’effet prix pour
+le régime général) et des IJ maladie de plus de trois mois (+ 4,8 % en volume et + 2,1 % d’effet prix pour le régime
+général). A l’inverse, les IJ maladie de moins de trois mois connaissent une dynamique plus modérée en volume
+depuis fin 2023 (retour sur la tendance pré-crise sanitaire), qui s’est poursuivie sur l’année 2025, auquel s’est
+ajouté un fort effet prix négatif résultant de la baisse du plafond des revenus pris en compte pour le calcul des
+IJ au 1er avril 2025 (+ 1,9 % en volume et - 3,6 % d’effet prix pour le régime général, pour plus de détails cf. fiche
+CCSS 2.3 sur la consommation des soins de ville). Cette progression plus importante que prévu intervient dans
+
+
+                                                                                  Les Comptes de la Sécurité Sociale - mai 2026 • 81
+===== Page 94 du PDF =====
+                                           2.3 La consommation de soins de ville
+
+                                            L’année 2025 a été marquée par une forte dynamique de l’activité des soins de ville. En effet, les dépenses des
+                                            soins de ville ont augmenté de 4,9 %1 entre 2024 et 2025, en termes bruts, c’est-à-dire avant prise en compte
+                                            des remises et de la clause de sauvegarde. Cette évolution est marquée par une progression importante des
+                                            honoraires médicaux et dentaires et par une dynamique soutenue des dépenses des produits de santé bruts
+                                            des remises et de la clause de sauvegarde2. Elle est cependant atténuée par une décélération des dépenses des
+                                            indemnités journalières en raison d’une forte diminution de l’effet prix dans un contexte de baisse de l’inflation
+                                            et de la réforme du plafonnement des IJSS entrée en vigueur le 1er avril 2025 à 1,4 fois le montant du Smic
+                                            mensuel contre 1,8 fois précédemment. Les dépenses de biologie médicale et de transports de malades
+                                            connaissent également une décélération en 2025, ce qui modère également la dynamique générale des
+                                            dépenses des soins de ville.
+
+
+
+                                          Des dépenses de soins de ville dynamiques portées par une hausse des dépenses
+                                          des produits de santé et des honoraires médicaux et dentaires
+                                            Premier poste de dépense des soins de ville représentant 36% des dépenses totales des soins de ville, les
+                                            produits de santé bruts ont observé une augmentation en 2025 de 5,3% et ont contribué pour 1,9 points à la
+                                            croissance globale. Parmi eux, les médicaments3 qui représentent 28% des dépenses de soins de ville, ont connu
+                                            une augmentation de 5,5% en 2025 soit 0,5 point de plus que l’année précédente. L’évolution annuelle
+                                            moyenne des dépenses de médicaments est de 5,6% entre 2019 et 2025, nettement plus élevée que celle
+                                            observée entre 2015 et 2019 qui était de 1,1%. En 2025, la dynamique des dépenses de médicaments résulte
+                                            principalement d’une augmentation de l’effet volume de 10,5% (contre 8,9% l’année précédente). Les effets
+                                            du prix et du taux de remboursement sont en baisse de respectivement -4,4% et -0,1%. Contrairement aux
+                                            médicaments, l’année 2025 a marqué un ralentissement de l’augmentation des dépenses des dispositifs
+                                            médicaux. La dynamique de ces dépenses reste soutenue, avec une augmentation de 4,6% (contre 6,2% en
+                                            2024) et est notamment portée par un effet volume important de 5,2%.
+
+                                                Tableau 1 – Évolution des prestations de soins de ville
+                                                                                                                         Montant des                       Part dans la
+                                                           RÉGIME GÉNÉRAL              Montant des dépenses en M€                             Evolution                     Contribution à la     TCAM
+                                                                                                                       dépenses en M€                     dépense totale
+                                                         (yc anciens affiliés RSI)                2024                                       2025/2024                         croissance       2019/2025
+                                                                                                                            2025                              2025
+                                             Soins de ville                                      107 017                   112 269                4,9%        100%                4,9             4,8%
+
+
+                                                Honoraires médicaux et dentaires                  27 961                   29 757                 6,4%        27%                  1,7            4,1%
+                                                   dt Généralistes                                6 319                     6 804                 7,7%         6%                 0,5             2,3%
+                                                   dt Spécialistes                                14 672                    15 495                5,6%        14%                 0,8             4,4%
+                                                   dt Sages-femmes                                 518                       545                  5,2%         0%                 0,0             8,0%
+                                                   dt Dentistes                                   4 204                     4 439                 5,6%         4%                 0,2             3,3%
+                                                   dt Rémunérations forfaitaires                  2 248                     2 475                 10,1%        2%                 0,2             9,8%
+2.3 • La consommation de soins de ville
+
+
+
+
+                                                Honoraires paramédicaux                           14 869                    15 375                3,4%        14%                 0,5             4,2%
+                                                   dt Infirmiers                                  8 856                     9 090                 2,6%         8%                 0,2             4,1%
+                                                   dt Kinésithérapeutes                           4 873                     5 103                 4,7%         5%                 0,2             4,3%
+                                                   dt Orthophonistes                               881                       906                  2,9%         1%                 0,0             3,4%
+                                                   dt Orthoptistes                                 259                       276                  6,4%         0%                 0,0             12,9%
+                                                Laboratoires                                      3 617                     3 601                 -0,4%        3%                 0,0             0,3%
+                                                Transports de malades                             5 795                     5 858                 1,1%         5%                  0,1            5,3%
+                                                Produits de santé bruts                           38 485                   40 528                 5,3%        36%                  1,9            5,4%
+                                                 Médicaments                                      30 043                    31 699                5,5%        28%                  1,6            5,6%
+                                                 Dispositifs médicaux                             8 442                     8 829                 4,6%         8%                 0,4             4,6%
+                                                Indemnités journalières                           15 645                    16 445                5,1%        15%                 0,7             6,2%
+                                                Autres                                             689                       728                  5,8%         1%                  0,1            11,8%
+
+                                            Source : calcul DSS, données CNAM - Champ : Régime général + anciens affiliés RSI, France entière –
+                                            Note : Les montants présentés sont des dépenses remboursées corrigées des variations saisonnières. Pour les indemnités journalières, les montants ne comprennent
+                                            pas les IJ exceptionnelles liées au Covid.
+
+
+
+
+                                            1
+                                                Taux d’évolution y compris remises et clause de sauvegarde, en dépenses remboursées pour le régime général, France entière. Ce champ est
+                                            identique pour le reste des données chiffrées.
+                                            2
+                                                La croissance des dépenses de produits de santé nettes des remises et de la clause de sauvegarde hors avoirs et dépréciation pour créances
+                                            est à 3,0%.
+                                            3
+                                                Les dépenses sont brutes des remises et de la clause de sauvegarde.
+
+
+
+                                            92 • Les Comptes de la Sécurité Sociale - mai 2026
+===== Page 96 du PDF =====
+                                          2 • Les dépenses
+
+
+
+
+                                          L’année 2025 marque une reprise nette des honoraires dentaires avec une augmentation de 5,6% (contre -5,4%
+                                          en 2024). Cette hausse se perçoit tout particulièrement au niveau des actes de radiologie (6,0% en 2025 contre
+                                          -5,8% en 2024) portés par un effet volume important de 5,8% en 2025. Les actes médicaux, de chirurgie et
+                                          parodontologie ont également connu une forte augmentation en 2025 de 5,5% (contre 0,8% en 2024) résultant
+                                          principalement d’un effet volume de 4,3%. L’année 2025 se caractérise également par une reprise des soins
+                                          dentaires, principal poste des honoraires dentaires – 41% des honoraires – avec une augmentation de 6,6%
+                                          (contre -5,6% en 2024) porté par un effet prix en augmentation de 3,1% (contre 2,8% en 2024). Ils ont contribué
+                                          le plus fortement à la croissance des honoraires dentaires à hauteur de 2,7 points. Les soins prothétiques – 24%
+                                          des honoraires – reprennent également une dynamique à la hausse mais plus légère de 1,2% et ont contribué
+                                          plus faiblement à la croissance (0,3 point). A l’inverse, les actes d’orthodontie ont connu un ralentissement de
+                                          leur évolution avec une croissance de 2,7% en 2025 contre 4,2% en 2024 et leur contribution à la croissance a
+                                          dès lors diminué (0,4 point contre 0,6 point en 2024).
+
+
+                                            Graphique 3 ● Décomposition de la croissance des honoraires des dentistes par poste de
+                                            dépenses en 2025
+2.3 • La consommation de soins de ville
+
+
+
+
+                                          Source : calcul DSS, données CNAM. - Champ : Régime général + anciens affiliés RSI, France entière, cvs-cjo, hors rémunérations forfaitaires.
+
+
+
+                                          Les rémunérations forfaitaires, qui représentent 2% des dépenses de soins de ville et contribuent pour 0,2 point
+                                          à leur croissance, maintiennent une dynamique soutenue en 2025 avec une augmentation de 10,1%
+                                          similairement à la moyenne annuelle observée entre 2019 et 2025 de 9,8%. En 2025 cette dynamique est
+                                          principalement portée par le forfait patientèle médecin traitant (FPMT) et les rémunérations sur objectifs de
+                                          santé publique (ROSP) qui représentent respectivement 36% et 31% des dépenses de rémunérations. Plusieurs
+                                          contrats ont été particulièrement dynamiques entre 2024 et 2025 tels que les contrats démographiques, les
+                                          forfaits structures et les communautés professionnelles territoriales qui augmenté de respectivement 23,2%,
+                                          25,4% et 14,2%.
+                                          Après une année 2024 marquée par une forte hausse des dépenses liées à l’activité des sage-femmes (+13,4%),
+                                          l’année 2025 se caractérise par un ralentissement de cette croissance qui est évaluée à 5,2%. Cela résulte d’une
+                                          forte baisse de l’effet prix passant de 7,5% en 2024 à 2,2% en 2025 qui se rapproche désormais de la moyenne
+                                          annuelle observée entre 2019 et 2025 à 2,0%.
+
+
+
+
+                                          94 • Les Comptes de la Sécurité Sociale - mai 2026
+

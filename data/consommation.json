@@ -319,13 +319,18 @@
                 "ch": 0.732972,
                 "espic": 0.213967,
                 "cliniques": 0.625598,
-                "mg": 0.699964,
-                "ms": 1.074483,
-                "ide": 0.194835,
-                "mk": 0.498953,
-                "sage_femmes": 0.01379,
-                "autres_ps": 0.194299,
-                "dentistes": 2.92369,
+                "mg": 0.684733,
+                "ms": 1.051731,
+                "ide": 0.186877,
+                "mk": 0.498436,
+                "sage_femmes": 0.013425,
+                "autres_ps": 0.187972,
+                "dentistes": 2.606128,
+                "msp": 0,
+                "cpts": 0,
+                "cds_infirmiers": 0.006503,
+                "cds_dentaires": 0.259501,
+                "cds_medicaux": 0.104707,
                 "labos": 0.504774,
                 "transports": 0.092346,
                 "pharmacies": 1.668093,
@@ -338,13 +343,18 @@
                 "ch": 0.69745,
                 "espic": 0.203597,
                 "cliniques": 0.604052,
-                "mg": 0.717989,
-                "ms": 1.158322,
-                "ide": 0.198485,
-                "mk": 0.555139,
-                "sage_femmes": 0.016178,
-                "autres_ps": 0.198802,
-                "dentistes": 2.886809,
+                "mg": 0.697553,
+                "ms": 1.128336,
+                "ide": 0.191314,
+                "mk": 0.554614,
+                "sage_femmes": 0.015637,
+                "autres_ps": 0.189439,
+                "dentistes": 2.539471,
+                "msp": 0,
+                "cpts": 0,
+                "cds_infirmiers": 0.006013,
+                "cds_dentaires": 0.291281,
+                "cds_medicaux": 0.118066,
                 "labos": 0.499413,
                 "transports": 0.105956,
                 "pharmacies": 1.729813,
@@ -357,13 +367,18 @@
                 "ch": 0.78147,
                 "espic": 0.228124,
                 "cliniques": 0.676588,
-                "mg": 0.699473,
-                "ms": 1.176818,
-                "ide": 0.215358,
-                "mk": 0.578667,
-                "sage_femmes": 0.018924,
-                "autres_ps": 0.209512,
-                "dentistes": 2.886564,
+                "mg": 0.66827,
+                "ms": 1.142963,
+                "ide": 0.208608,
+                "mk": 0.578076,
+                "sage_femmes": 0.018199,
+                "autres_ps": 0.199978,
+                "dentistes": 2.526151,
+                "msp": 0,
+                "cpts": 0,
+                "cds_infirmiers": 0.005765,
+                "cds_dentaires": 0.307822,
+                "cds_medicaux": 0.129483,
                 "labos": 0.507064,
                 "transports": 0.100409,
                 "pharmacies": 1.725443,
@@ -376,13 +391,18 @@
                 "ch": 0.776071,
                 "espic": 0.226548,
                 "cliniques": 0.61405,
-                "mg": 0.711298,
-                "ms": 1.243868,
-                "ide": 0.207285,
-                "mk": 0.566016,
-                "sage_femmes": 0.01549,
-                "autres_ps": 0.235109,
-                "dentistes": 3.014323,
+                "mg": 0.672185,
+                "ms": 1.207591,
+                "ide": 0.200731,
+                "mk": 0.565316,
+                "sage_femmes": 0.014865,
+                "autres_ps": 0.225881,
+                "dentistes": 2.639907,
+                "msp": 0,
+                "cpts": 0,
+                "cds_infirmiers": 0.005759,
+                "cds_dentaires": 0.328957,
+                "cds_medicaux": 0.132199,
                 "labos": 0.498303,
                 "transports": 0.120183,
                 "pharmacies": 1.69768,
@@ -395,13 +415,18 @@
                 "ch": 0.764409,
                 "espic": 0.223144,
                 "cliniques": 0.724335,
-                "mg": 0.750568,
-                "ms": 1.325492,
-                "ide": 0.201072,
-                "mk": 0.590961,
-                "sage_femmes": 0.016659,
-                "autres_ps": 0.295084,
-                "dentistes": 3.071018,
+                "mg": 0.709788,
+                "ms": 1.285648,
+                "ide": 0.194893,
+                "mk": 0.590033,
+                "sage_femmes": 0.016,
+                "autres_ps": 0.285799,
+                "dentistes": 2.696721,
+                "msp": 0,
+                "cpts": 0,
+                "cds_infirmiers": 0.005448,
+                "cds_dentaires": 0.330027,
+                "cds_medicaux": 0.136497,
                 "labos": 0.459591,
                 "transports": 0.12237,
                 "pharmacies": 1.753513,
@@ -416,7 +441,7 @@
             "source": "drees_cns",
             "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), postes de chaque offreur, financeur f210 ; années 2021 à 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
             "date_controle": "2026-12-06",
-            "methode": "Montant publié par la DREES pour cette famille d’organismes complémentaires (f210) dans les postes de chaque offreur ; quand l’offreur se partage un poste avec d’autres (hôpitaux publics) ou réunit plusieurs postes, la part de la famille dans ces postes est appliquée à son financement par les organismes complémentaires, et pour le poste « Imagerie médicale » (p22200) le montant est obtenu par différence entre le poste p22000 et les postes p22100 et p22300. Les familles totalisent, offreur par offreur, le financement par les organismes complémentaires. Report d’un montant négatif de reste à charge (Sages-femmes, Autres auxiliaires méd.) : le montant reporté garde la composition par famille de l’offreur qui le reporte, pour que la somme des offreurs égale le montant publié de chaque famille."
+            "methode": "Montant publié par la DREES pour cette famille d’organismes complémentaires (f210) dans les postes de chaque offreur ; quand l’offreur se partage un poste avec d’autres (hôpitaux publics) ou réunit plusieurs postes, la part de la famille dans ces postes est appliquée à son financement par les organismes complémentaires, et pour le poste « Imagerie médicale » (p22200) le montant est obtenu par différence entre le poste p22000 et les postes p22100 et p22300. Les familles totalisent, offreur par offreur, le financement par les organismes complémentaires. Report d’un montant négatif de reste à charge (Sages-femmes, Autres auxiliaires méd.) : le montant reporté garde la composition par famille de l’offreur qui le reporte, pour que la somme des offreurs égale le montant publié de chaque famille. Structures d’exercice coordonné (sans poste propre) : composition par famille des offreurs dont leurs montants sont retirés, au prorata de ces montants."
           }
         },
         {
@@ -433,13 +458,18 @@
                 "ch": 0.121309,
                 "espic": 0.035412,
                 "cliniques": 0.278138,
-                "mg": 0.308893,
-                "ms": 0.559647,
-                "ide": 0.038299,
-                "mk": 0.170841,
-                "sage_femmes": 0.020871,
-                "autres_ps": 0.094159,
-                "dentistes": 1.323442,
+                "mg": 0.302172,
+                "ms": 0.547797,
+                "ide": 0.036735,
+                "mk": 0.170664,
+                "sage_femmes": 0.020318,
+                "autres_ps": 0.091741,
+                "dentistes": 1.179694,
+                "msp": 0,
+                "cpts": 0,
+                "cds_infirmiers": 0.001278,
+                "cds_dentaires": 0.117466,
+                "cds_medicaux": 0.048287,
                 "labos": 0.227627,
                 "transports": 0.022099,
                 "pharmacies": 0.532229,
@@ -452,13 +482,18 @@
                 "ch": 0.160357,
                 "espic": 0.046811,
                 "cliniques": 0.289448,
-                "mg": 0.285823,
-                "ms": 0.509917,
-                "ide": 0.041675,
-                "mk": 0.190101,
-                "sage_femmes": 0.023679,
-                "autres_ps": 0.088606,
-                "dentistes": 1.361561,
+                "mg": 0.277688,
+                "ms": 0.496716,
+                "ide": 0.040169,
+                "mk": 0.189921,
+                "sage_femmes": 0.022887,
+                "autres_ps": 0.085005,
+                "dentistes": 1.197739,
+                "msp": 0,
+                "cpts": 0,
+                "cds_infirmiers": 0.001263,
+                "cds_dentaires": 0.137383,
+                "cds_medicaux": 0.052591,
                 "labos": 0.22103,
                 "transports": 0.028639,
                 "pharmacies": 0.624603,
@@ -471,13 +506,18 @@
                 "ch": 0.185362,
                 "espic": 0.05411,
                 "cliniques": 0.270526,
-                "mg": 0.297462,
-                "ms": 0.564658,
-                "ide": 0.047219,
-                "mk": 0.207234,
-                "sage_femmes": 0.029715,
-                "autres_ps": 0.105572,
-                "dentistes": 1.501125,
+                "mg": 0.284192,
+                "ms": 0.548414,
+                "ide": 0.045739,
+                "mk": 0.207022,
+                "sage_femmes": 0.028576,
+                "autres_ps": 0.101207,
+                "dentistes": 1.313696,
+                "msp": 0,
+                "cpts": 0,
+                "cds_infirmiers": 0.001264,
+                "cds_dentaires": 0.16008,
+                "cds_medicaux": 0.062794,
                 "labos": 0.233052,
                 "transports": 0.028132,
                 "pharmacies": 0.613776,
@@ -490,13 +530,18 @@
                 "ch": 0.182355,
                 "espic": 0.053232,
                 "cliniques": 0.325116,
-                "mg": 0.308777,
-                "ms": 0.576407,
-                "ide": 0.051681,
-                "mk": 0.205681,
-                "sage_femmes": 0.030432,
-                "autres_ps": 0.113072,
-                "dentistes": 1.5423,
+                "mg": 0.291798,
+                "ms": 0.559596,
+                "ide": 0.050047,
+                "mk": 0.205427,
+                "sage_femmes": 0.029204,
+                "autres_ps": 0.108867,
+                "dentistes": 1.350727,
+                "msp": 0,
+                "cpts": 0,
+                "cds_infirmiers": 0.001436,
+                "cds_dentaires": 0.168313,
+                "cds_medicaux": 0.062936,
                 "labos": 0.224348,
                 "transports": 0.032866,
                 "pharmacies": 0.618479,
@@ -509,13 +554,18 @@
                 "ch": 0.197751,
                 "espic": 0.057727,
                 "cliniques": 0.367677,
-                "mg": 0.318369,
-                "ms": 0.613958,
-                "ide": 0.053762,
-                "mk": 0.218923,
-                "sage_femmes": 0.035739,
-                "autres_ps": 0.130846,
-                "dentistes": 1.60973,
+                "mg": 0.301071,
+                "ms": 0.595503,
+                "ide": 0.05211,
+                "mk": 0.218579,
+                "sage_femmes": 0.034325,
+                "autres_ps": 0.126913,
+                "dentistes": 1.413536,
+                "msp": 0,
+                "cpts": 0,
+                "cds_infirmiers": 0.001457,
+                "cds_dentaires": 0.17299,
+                "cds_medicaux": 0.064844,
                 "labos": 0.22612,
                 "transports": 0.033814,
                 "pharmacies": 0.65384,
@@ -530,7 +580,7 @@
             "source": "drees_cns",
             "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), postes de chaque offreur, financeur f220 ; années 2021 à 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
             "date_controle": "2026-12-06",
-            "methode": "Montant publié par la DREES pour cette famille d’organismes complémentaires (f220) dans les postes de chaque offreur ; quand l’offreur se partage un poste avec d’autres (hôpitaux publics) ou réunit plusieurs postes, la part de la famille dans ces postes est appliquée à son financement par les organismes complémentaires, et pour le poste « Imagerie médicale » (p22200) le montant est obtenu par différence entre le poste p22000 et les postes p22100 et p22300. Les familles totalisent, offreur par offreur, le financement par les organismes complémentaires. Report d’un montant négatif de reste à charge (Sages-femmes, Autres auxiliaires méd.) : le montant reporté garde la composition par famille de l’offreur qui le reporte, pour que la somme des offreurs égale le montant publié de chaque famille."
+            "methode": "Montant publié par la DREES pour cette famille d’organismes complémentaires (f220) dans les postes de chaque offreur ; quand l’offreur se partage un poste avec d’autres (hôpitaux publics) ou réunit plusieurs postes, la part de la famille dans ces postes est appliquée à son financement par les organismes complémentaires, et pour le poste « Imagerie médicale » (p22200) le montant est obtenu par différence entre le poste p22000 et les postes p22100 et p22300. Les familles totalisent, offreur par offreur, le financement par les organismes complémentaires. Report d’un montant négatif de reste à charge (Sages-femmes, Autres auxiliaires méd.) : le montant reporté garde la composition par famille de l’offreur qui le reporte, pour que la somme des offreurs égale le montant publié de chaque famille. Structures d’exercice coordonné (sans poste propre) : composition par famille des offreurs dont leurs montants sont retirés, au prorata de ces montants."
           }
         },
         {
@@ -547,13 +597,18 @@
                 "ch": 0.394599,
                 "espic": 0.11519,
                 "cliniques": 0.540903,
-                "mg": 0.571146,
-                "ms": 0.916204,
-                "ide": 0.098875,
-                "mk": 0.330868,
-                "sage_femmes": 0.010568,
-                "autres_ps": 0.183073,
-                "dentistes": 2.117069,
+                "mg": 0.558718,
+                "ms": 0.896804,
+                "ide": 0.094837,
+                "mk": 0.330525,
+                "sage_femmes": 0.010289,
+                "autres_ps": 0.177001,
+                "dentistes": 1.88712,
+                "msp": 0,
+                "cpts": 0,
+                "cds_infirmiers": 0.0033,
+                "cds_dentaires": 0.187907,
+                "cds_medicaux": 0.081303,
                 "labos": 0.377933,
                 "transports": 0.060033,
                 "pharmacies": 1.034713,
@@ -566,13 +621,18 @@
                 "ch": 0.468001,
                 "espic": 0.136617,
                 "cliniques": 0.509795,
-                "mg": 0.534207,
-                "ms": 0.904836,
-                "ide": 0.107673,
-                "mk": 0.383149,
-                "sage_femmes": 0.0137,
-                "autres_ps": 0.142901,
-                "dentistes": 2.104236,
+                "mg": 0.519001,
+                "ms": 0.881412,
+                "ide": 0.103784,
+                "mk": 0.382786,
+                "sage_femmes": 0.013241,
+                "autres_ps": 0.136244,
+                "dentistes": 1.851057,
+                "msp": 0,
+                "cpts": 0,
+                "cds_infirmiers": 0.003262,
+                "cds_dentaires": 0.212319,
+                "cds_medicaux": 0.087596,
                 "labos": 0.420183,
                 "transports": 0.067085,
                 "pharmacies": 1.191976,
@@ -585,13 +645,18 @@
                 "ch": 0.555686,
                 "espic": 0.162214,
                 "cliniques": 0.472072,
-                "mg": 0.588075,
-                "ms": 0.987881,
-                "ide": 0.116414,
-                "mk": 0.409402,
-                "sage_femmes": 0.015088,
-                "autres_ps": 0.168465,
-                "dentistes": 2.306147,
+                "mg": 0.561841,
+                "ms": 0.959462,
+                "ide": 0.112765,
+                "mk": 0.408985,
+                "sage_femmes": 0.01451,
+                "autres_ps": 0.160797,
+                "dentistes": 2.018204,
+                "msp": 0,
+                "cpts": 0,
+                "cds_infirmiers": 0.003117,
+                "cds_dentaires": 0.245927,
+                "cds_medicaux": 0.105866,
                 "labos": 0.419284,
                 "transports": 0.06319,
                 "pharmacies": 1.269084,
@@ -604,13 +669,18 @@
                 "ch": 0.599901,
                 "espic": 0.175121,
                 "cliniques": 0.637031,
-                "mg": 0.675428,
-                "ms": 1.250414,
-                "ide": 0.120886,
-                "mk": 0.417636,
-                "sage_femmes": 0.025895,
-                "autres_ps": 0.238088,
-                "dentistes": 2.741399,
+                "mg": 0.638288,
+                "ms": 1.213946,
+                "ide": 0.117063,
+                "mk": 0.417119,
+                "sage_femmes": 0.02485,
+                "autres_ps": 0.228845,
+                "dentistes": 2.400883,
+                "msp": 0,
+                "cpts": 0,
+                "cds_infirmiers": 0.003358,
+                "cds_dentaires": 0.299172,
+                "cds_medicaux": 0.126219,
                 "labos": 0.459613,
                 "transports": 0.08555,
                 "pharmacies": 1.418062,
@@ -623,13 +693,18 @@
                 "ch": 0.627504,
                 "espic": 0.183178,
                 "cliniques": 0.650138,
-                "mg": 0.719366,
-                "ms": 1.215669,
-                "ide": 0.122848,
-                "mk": 0.464337,
-                "sage_femmes": 0.027638,
-                "autres_ps": 0.298174,
-                "dentistes": 2.802007,
+                "mg": 0.680281,
+                "ms": 1.179126,
+                "ide": 0.119073,
+                "mk": 0.463608,
+                "sage_femmes": 0.026545,
+                "autres_ps": 0.288861,
+                "dentistes": 2.460497,
+                "msp": 0,
+                "cpts": 0,
+                "cds_infirmiers": 0.003328,
+                "cds_dentaires": 0.301117,
+                "cds_medicaux": 0.127602,
                 "labos": 0.429092,
                 "transports": 0.087039,
                 "pharmacies": 1.440584,
@@ -644,7 +719,7 @@
             "source": "drees_cns",
             "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), postes de chaque offreur, financeur f230 ; années 2021 à 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
             "date_controle": "2026-12-06",
-            "methode": "Montant publié par la DREES pour cette famille d’organismes complémentaires (f230) dans les postes de chaque offreur ; quand l’offreur se partage un poste avec d’autres (hôpitaux publics) ou réunit plusieurs postes, la part de la famille dans ces postes est appliquée à son financement par les organismes complémentaires, et pour le poste « Imagerie médicale » (p22200) le montant est obtenu par différence entre le poste p22000 et les postes p22100 et p22300. Les familles totalisent, offreur par offreur, le financement par les organismes complémentaires. Report d’un montant négatif de reste à charge (Sages-femmes, Autres auxiliaires méd.) : le montant reporté garde la composition par famille de l’offreur qui le reporte, pour que la somme des offreurs égale le montant publié de chaque famille."
+            "methode": "Montant publié par la DREES pour cette famille d’organismes complémentaires (f230) dans les postes de chaque offreur ; quand l’offreur se partage un poste avec d’autres (hôpitaux publics) ou réunit plusieurs postes, la part de la famille dans ces postes est appliquée à son financement par les organismes complémentaires, et pour le poste « Imagerie médicale » (p22200) le montant est obtenu par différence entre le poste p22000 et les postes p22100 et p22300. Les familles totalisent, offreur par offreur, le financement par les organismes complémentaires. Report d’un montant négatif de reste à charge (Sages-femmes, Autres auxiliaires méd.) : le montant reporté garde la composition par famille de l’offreur qui le reporte, pour que la somme des offreurs égale le montant publié de chaque famille. Structures d’exercice coordonné (sans poste propre) : composition par famille des offreurs dont leurs montants sont retirés, au prorata de ces montants."
           }
         }
       ]
@@ -751,12 +826,353 @@
       "categorie": "hop_priv",
       "ordre": 2
     },
-    {"id": "agg_med", "libelle": "Médecins (libéral et centres de santé)", "categorie": "ville", "ordre": 3},
+    {"id": "agg_med", "libelle": "Médecins libéraux", "categorie": "ville", "ordre": 3},
     {"id": "agg_paramed", "libelle": "Autres professionnels de ville", "categorie": "ville", "ordre": 4},
-    {"id": "agg_biologie", "libelle": "Laboratoires de biologie", "categorie": "labo", "ordre": 5},
-    {"id": "agg_transport", "libelle": "Transports sanitaires", "categorie": "transport", "ordre": 6},
-    {"id": "agg_pharma", "libelle": "Pharmacies / médicaments", "categorie": "medicament", "ordre": 7},
-    {"id": "agg_biens", "libelle": "Optique & dispositifs médicaux", "categorie": "dm", "ordre": 8}
+    {
+      "id": "agg_exercice_coordonne",
+      "libelle": "Structures d’exercice coordonné",
+      "categorie": "coordonne",
+      "ordre": 5,
+      "total": {
+        "par_annee": {"2021": 2.960944, "2022": 3.355864, "2023": 3.746462, "2024": 4.089183, "2025": 4.182377},
+        "dont": {
+          "centres": {
+            "libelle": "Centres de santé (poste p21400)",
+            "par_annee": {"2021": 2.903944, "2022": 3.257864, "2023": 3.622462, "2024": 3.925183, "2025": 4.060377}
+          },
+          "msp_cpts": {
+            "libelle": "Maisons de santé et CPTS (lignes « Structures territoriales de santé » des médecins)",
+            "par_annee": {"2021": 0.057, "2022": 0.098, "2023": 0.124, "2024": 0.164, "2025": 0.122}
+          }
+        },
+        "unite": "Md€",
+        "annee": null,
+        "statut": "calcule",
+        "source": "drees_cns_volume_prix_2026",
+        "reference": "Centres de santé : data.drees, jeu « Partage volume/prix » (édition 2026), poste p21400, extrait sources/drees/cns_partage_volume_prix-centres-sante-2021-2025.csv. Maisons de santé et CPTS : DREES, Les dépenses de santé en 2025 (édition 2026), fiche 11, tableau 2, p. 92 du PDF et fiche 12, tableau 3, p. 99 du PDF.",
+        "date_controle": null,
+        "methode": "Somme de deux totaux publiés par la DREES : soins en centre de santé (poste p21400, sans détail par financeur ni par type de centre) et rémunérations des structures territoriales de santé rattachées aux généralistes et aux spécialistes. Le partage entre les cinq membres et entre financeurs est estimé."
+      },
+      "reperes": {
+        "description": "Montants versés par l’Assurance maladie aux structures d’exercice coordonné, publiés hors des comptes de la santé : repères affichés dans les fiches, hors champ de la CSBM (exercice ou versement, tous régimes ou régime général, champ des structures), jamais additionnés aux montants du diagramme.",
+        "series": [
+          {
+            "id": "aci_msp",
+            "membres": ["msp"],
+            "libelle": "ACI des maisons de santé, rémunération au titre de l’exercice",
+            "champ": "Montant de l’accord conventionnel interprofessionnel versé à l’ensemble des maisons de santé sous contrat (SISA), au titre de l’exercice, versé l’année suivante ; toutes professions des structures.",
+            "ecart": "Le nœud « Maisons de santé » ne reprend que la part que la DREES rattache aux contrats des médecins (lignes « Structures territoriales de santé », partagées avec les CPTS) : environ 40 % des montants versés. La DREES ne publie pas où elle classe le reste (point « Accords des maisons de santé et des CPTS » de la page « Écarts et incohérences »).",
+            "valeurs": [
+              {
+                "valeur": 0.046635,
+                "unite": "Md€",
+                "annee": 2018,
+                "statut": "officiel",
+                "source": "cnam_aci_msp_2024",
+                "reference": "Présentation de la Cnam du 6 décembre 2024, p. 14 du PDF (rémunération ACI MSP au titre de chaque exercice) ; extrait sources/cnam-commissions-paritaires/aci-msp-2024-12-bilan-extrait.txt.",
+                "date_controle": null
+              },
+              {
+                "valeur": 0.055586,
+                "unite": "Md€",
+                "annee": 2019,
+                "statut": "officiel",
+                "source": "cnam_aci_msp_2024",
+                "reference": "Présentation de la Cnam du 6 décembre 2024, p. 14 du PDF (rémunération ACI MSP au titre de chaque exercice) ; extrait sources/cnam-commissions-paritaires/aci-msp-2024-12-bilan-extrait.txt.",
+                "date_controle": null
+              },
+              {
+                "valeur": 0.072398,
+                "unite": "Md€",
+                "annee": 2020,
+                "statut": "officiel",
+                "source": "cnam_aci_msp_2024",
+                "reference": "Présentation de la Cnam du 6 décembre 2024, p. 14 du PDF (rémunération ACI MSP au titre de chaque exercice) ; extrait sources/cnam-commissions-paritaires/aci-msp-2024-12-bilan-extrait.txt.",
+                "date_controle": null
+              },
+              {
+                "valeur": 0.090267,
+                "unite": "Md€",
+                "annee": 2021,
+                "statut": "officiel",
+                "source": "cnam_aci_msp_2024",
+                "reference": "Présentation de la Cnam du 6 décembre 2024, p. 14 du PDF (rémunération ACI MSP au titre de chaque exercice) ; extrait sources/cnam-commissions-paritaires/aci-msp-2024-12-bilan-extrait.txt.",
+                "date_controle": null
+              },
+              {
+                "valeur": 0.125351,
+                "unite": "Md€",
+                "annee": 2022,
+                "statut": "officiel",
+                "source": "cnam_aci_msp_2024",
+                "reference": "Présentation de la Cnam du 6 décembre 2024, p. 14 du PDF (rémunération ACI MSP au titre de chaque exercice) ; extrait sources/cnam-commissions-paritaires/aci-msp-2024-12-bilan-extrait.txt.",
+                "date_controle": null
+              },
+              {
+                "valeur": 0.153517,
+                "unite": "Md€",
+                "annee": 2023,
+                "statut": "officiel",
+                "source": "cnam_aci_msp_2024",
+                "reference": "Présentation de la Cnam du 6 décembre 2024, p. 14 du PDF (rémunération ACI MSP au titre de chaque exercice) ; extrait sources/cnam-commissions-paritaires/aci-msp-2024-12-bilan-extrait.txt.",
+                "date_controle": null
+              },
+              {
+                "valeur": 0.181,
+                "unite": "Md€",
+                "annee": 2024,
+                "statut": "officiel",
+                "source": "ccomptes_2026_medecin_traitant",
+                "reference": "p. 91 du PDF (« pour un montant total de 181 M€ », 2 247 MSP financées) ; extrait sources/ccomptes/medecin-traitant-2026-extrait.txt.",
+                "date_controle": null
+              }
+            ],
+            "comparer": true
+          },
+          {
+            "id": "aci_cpts",
+            "membres": ["cpts"],
+            "libelle": "ACI des CPTS, sommes versées",
+            "champ": "Sommes versées aux CPTS au titre de leur accord conventionnel interprofessionnel (fonctionnement et missions) ; la Cour des comptes et le Sénat donnent des montants annuels sans préciser exercice ou versement, Open DAMIR les remboursements traités dans l’année.",
+            "ecart": "Le nœud « CPTS » ne reprend que la part que la DREES rattache aux contrats des médecins : moins de la moitié des sommes versées. Le reste peut être classé dans les contrats d’autres professions ou hors de la CSBM (prévention, gouvernance) : la DREES ne le publie pas.",
+            "valeurs": [
+              {
+                "valeur": 0.1058,
+                "unite": "Md€",
+                "annee": 2022,
+                "statut": "officiel",
+                "source": "ccomptes_2024_premier_recours",
+                "reference": "p. 72 du PDF, note 115 (« Le montant global avait atteint 105,8 M€ ») ; extrait sources/ccomptes/premier-recours-2024-extrait.txt.",
+                "date_controle": null
+              },
+              {
+                "valeur": 0.121,
+                "unite": "Md€",
+                "annee": 2023,
+                "statut": "officiel",
+                "source": "senat_2025_cpts",
+                "reference": "p. 6 et 27 du PDF (« 121 millions d’euros en 2023 », chiffre transmis par la Cnam) ; extrait sources/senat/r25-032-cpts-extrait.txt.",
+                "date_controle": null
+              },
+              {
+                "valeur": 0.0246,
+                "unite": "Md€",
+                "annee": 2021,
+                "statut": "calcule",
+                "source": "open_damir",
+                "reference": "Open DAMIR 2021, nature de prestation 1927 « rémunération CPTS », toutes catégories d’exécutant, remboursements traités dans l’année (sources/open-damir/synthese-2021.tsv, ligne hors_centres).",
+                "date_controle": null,
+                "methode": "Somme des remboursements de l’année lus dans les agrégats d’Open DAMIR (données publiées, agrégées sans retraitement)."
+              },
+              {
+                "valeur": 0.0884,
+                "unite": "Md€",
+                "annee": 2022,
+                "statut": "calcule",
+                "source": "open_damir",
+                "reference": "Open DAMIR 2022, nature de prestation 1927 « rémunération CPTS », toutes catégories d’exécutant, remboursements traités dans l’année (sources/open-damir/synthese-2022.tsv, ligne hors_centres).",
+                "date_controle": null,
+                "methode": "Somme des remboursements de l’année lus dans les agrégats d’Open DAMIR (données publiées, agrégées sans retraitement)."
+              },
+              {
+                "valeur": 0.1297,
+                "unite": "Md€",
+                "annee": 2023,
+                "statut": "calcule",
+                "source": "open_damir",
+                "reference": "Open DAMIR 2023, nature de prestation 1927 « rémunération CPTS », toutes catégories d’exécutant, remboursements traités dans l’année (sources/open-damir/synthese-2023.tsv, ligne hors_centres).",
+                "date_controle": null,
+                "methode": "Somme des remboursements de l’année lus dans les agrégats d’Open DAMIR (données publiées, agrégées sans retraitement)."
+              },
+              {
+                "valeur": 0.1831,
+                "unite": "Md€",
+                "annee": 2024,
+                "statut": "calcule",
+                "source": "open_damir",
+                "reference": "Open DAMIR 2024, nature de prestation 1927 « rémunération CPTS », toutes catégories d’exécutant, remboursements traités dans l’année (sources/open-damir/synthese-2024.tsv, ligne hors_centres).",
+                "date_controle": null,
+                "methode": "Somme des remboursements de l’année lus dans les agrégats d’Open DAMIR (données publiées, agrégées sans retraitement)."
+              },
+              {
+                "valeur": 0.2149,
+                "unite": "Md€",
+                "annee": 2025,
+                "statut": "calcule",
+                "source": "open_damir",
+                "reference": "Open DAMIR 2025, nature de prestation 1927 « rémunération CPTS », toutes catégories d’exécutant, remboursements traités dans l’année (sources/open-damir/synthese-2025.tsv, ligne hors_centres).",
+                "date_controle": null,
+                "methode": "Somme des remboursements de l’année lus dans les agrégats d’Open DAMIR (données publiées, agrégées sans retraitement)."
+              }
+            ],
+            "comparer": true
+          },
+          {
+            "id": "rfs_centres",
+            "membres": ["cds_infirmiers", "cds_dentaires", "cds_medicaux"],
+            "libelle": "Rémunération spécifique des centres de santé (accord national), tous types de centres",
+            "champ": "Rémunération forfaitaire de l’accord national des centres de santé, au titre de l’exercice (rapport « Charges et produits ») ou versée dans l’année (avance et solde, Open DAMIR).",
+            "ecart": "Comprise dans le montant des centres de santé du diagramme, qui ajoute les actes, les autres forfaits et la prise en charge des cotisations ; la rémunération d’un exercice est versée en partie l’année suivante (avance, puis solde), d’où l’écart entre les deux séries.",
+            "valeurs": [
+              {
+                "valeur": 0.071,
+                "unite": "Md€",
+                "annee": 2021,
+                "statut": "officiel",
+                "source": "cnam_charges_produits_2025",
+                "reference": "p. 212 du PDF (« 95 millions d’euros au titre de 2023 contre 94,5 millions d’euros au titre de 2022 et 71 millions d’euros au titre de 2021 ») ; extrait sources/assurance-maladie-rapports/charges-produits-2025-extrait.txt.",
+                "date_controle": null
+              },
+              {
+                "valeur": 0.0945,
+                "unite": "Md€",
+                "annee": 2022,
+                "statut": "officiel",
+                "source": "cnam_charges_produits_2025",
+                "reference": "p. 212 du PDF (« 95 millions d’euros au titre de 2023 contre 94,5 millions d’euros au titre de 2022 et 71 millions d’euros au titre de 2021 ») ; extrait sources/assurance-maladie-rapports/charges-produits-2025-extrait.txt.",
+                "date_controle": null
+              },
+              {
+                "valeur": 0.095,
+                "unite": "Md€",
+                "annee": 2023,
+                "statut": "officiel",
+                "source": "cnam_charges_produits_2025",
+                "reference": "p. 212 du PDF (« 95 millions d’euros au titre de 2023 contre 94,5 millions d’euros au titre de 2022 et 71 millions d’euros au titre de 2021 ») ; extrait sources/assurance-maladie-rapports/charges-produits-2025-extrait.txt.",
+                "date_controle": null
+              },
+              {
+                "valeur": 0.0726,
+                "unite": "Md€",
+                "annee": 2021,
+                "statut": "calcule",
+                "source": "open_damir",
+                "reference": "Open DAMIR 2021, natures 4379 (avance) et 4380 (solde) de la rémunération spécifique, établissements exécutants de catégorie 2206, remboursements traités dans l’année (sources/open-damir/synthese-2021.tsv, ligne rfs).",
+                "date_controle": null,
+                "methode": "Somme des remboursements de l’année lus dans les agrégats d’Open DAMIR (données publiées, agrégées sans retraitement)."
+              },
+              {
+                "valeur": 0.0781,
+                "unite": "Md€",
+                "annee": 2022,
+                "statut": "calcule",
+                "source": "open_damir",
+                "reference": "Open DAMIR 2022, natures 4379 (avance) et 4380 (solde) de la rémunération spécifique, établissements exécutants de catégorie 2206, remboursements traités dans l’année (sources/open-damir/synthese-2022.tsv, ligne rfs).",
+                "date_controle": null,
+                "methode": "Somme des remboursements de l’année lus dans les agrégats d’Open DAMIR (données publiées, agrégées sans retraitement)."
+              },
+              {
+                "valeur": 0.1102,
+                "unite": "Md€",
+                "annee": 2023,
+                "statut": "calcule",
+                "source": "open_damir",
+                "reference": "Open DAMIR 2023, natures 4379 (avance) et 4380 (solde) de la rémunération spécifique, établissements exécutants de catégorie 2206, remboursements traités dans l’année (sources/open-damir/synthese-2023.tsv, ligne rfs).",
+                "date_controle": null,
+                "methode": "Somme des remboursements de l’année lus dans les agrégats d’Open DAMIR (données publiées, agrégées sans retraitement)."
+              },
+              {
+                "valeur": 0.1194,
+                "unite": "Md€",
+                "annee": 2024,
+                "statut": "calcule",
+                "source": "open_damir",
+                "reference": "Open DAMIR 2024, natures 4379 (avance) et 4380 (solde) de la rémunération spécifique, établissements exécutants de catégorie 2206, remboursements traités dans l’année (sources/open-damir/synthese-2024.tsv, ligne rfs).",
+                "date_controle": null,
+                "methode": "Somme des remboursements de l’année lus dans les agrégats d’Open DAMIR (données publiées, agrégées sans retraitement)."
+              },
+              {
+                "valeur": 0.1325,
+                "unite": "Md€",
+                "annee": 2025,
+                "statut": "calcule",
+                "source": "open_damir",
+                "reference": "Open DAMIR 2025, natures 4379 (avance) et 4380 (solde) de la rémunération spécifique, établissements exécutants de catégorie 2206, remboursements traités dans l’année (sources/open-damir/synthese-2025.tsv, ligne rfs).",
+                "date_controle": null,
+                "methode": "Somme des remboursements de l’année lus dans les agrégats d’Open DAMIR (données publiées, agrégées sans retraitement)."
+              }
+            ]
+          },
+          {
+            "id": "rfs_medicaux",
+            "membres": ["cds_medicaux"],
+            "libelle": "Rémunération forfaitaire des centres médicaux et polyvalents",
+            "champ": "Part des centres médicaux et polyvalents dans la rémunération de l’accord national (rapport « Charges et produits » : au titre de 2023) ou « rémunérations forfaitaires collectives » de ces centres (Cour des comptes).",
+            "ecart": "Comprise dans le montant du nœud, qui ajoute les actes des praticiens et les autres forfaits. Les deux sources ne coïncident pas (voir les montants ci-dessus) : exercice et champ diffèrent ; la fourchette du nœud en tient compte.",
+            "valeurs": [
+              {
+                "valeur": 0.057,
+                "unite": "Md€",
+                "annee": 2022,
+                "statut": "officiel",
+                "source": "ccomptes_2024_premier_recours",
+                "reference": "p. 168 du PDF et réponse de la Cnam, p. 174 (« 57 millions d’euros qui ont été accordés aux centres de santé polyvalents et médicaux ») ; extrait sources/ccomptes/premier-recours-2024-extrait.txt.",
+                "date_controle": null
+              },
+              {
+                "valeur": 0.058,
+                "unite": "Md€",
+                "annee": 2023,
+                "statut": "calcule",
+                "source": "cnam_charges_produits_2025",
+                "reference": "Tableau 22, p. 212 du PDF : polyvalents 47 M€ et médicaux 11 M€ au titre de 2023.",
+                "date_controle": null,
+                "methode": "Somme des colonnes « Polyvalents » et « Médicaux » du tableau."
+              },
+              {
+                "valeur": 0.074,
+                "unite": "Md€",
+                "annee": 2024,
+                "statut": "officiel",
+                "source": "ccomptes_2026_medecin_traitant",
+                "reference": "p. 91 du PDF (« ces rémunérations ont atteint 74 M€ en 2024 ») ; extrait sources/ccomptes/medecin-traitant-2026-extrait.txt.",
+                "date_controle": null
+              }
+            ]
+          },
+          {
+            "id": "rfs_dentaires",
+            "membres": ["cds_dentaires"],
+            "libelle": "Rémunération forfaitaire des centres dentaires",
+            "champ": "Part des centres dentaires dans la rémunération de l’accord national, au titre de 2023.",
+            "ecart": "Comprise dans le montant du nœud, qui ajoute les actes des chirurgiens-dentistes salariés.",
+            "valeurs": [
+              {
+                "valeur": 0.025,
+                "unite": "Md€",
+                "annee": 2023,
+                "statut": "officiel",
+                "source": "cnam_charges_produits_2025",
+                "reference": "Tableau 22, p. 212 du PDF, colonne « Dentaire ».",
+                "date_controle": null
+              }
+            ]
+          },
+          {
+            "id": "rfs_infirmiers",
+            "membres": ["cds_infirmiers"],
+            "libelle": "Rémunération forfaitaire des centres infirmiers",
+            "champ": "Part des centres infirmiers dans la rémunération de l’accord national, au titre de 2023.",
+            "ecart": "Comprise dans le montant du nœud, qui ajoute les actes des infirmiers salariés.",
+            "valeurs": [
+              {
+                "valeur": 0.011,
+                "unite": "Md€",
+                "annee": 2023,
+                "statut": "officiel",
+                "source": "cnam_charges_produits_2025",
+                "reference": "Tableau 22, p. 212 du PDF, colonne « Infirmiers ».",
+                "date_controle": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {"id": "agg_biologie", "libelle": "Laboratoires de biologie", "categorie": "labo", "ordre": 6},
+    {"id": "agg_transport", "libelle": "Transports sanitaires", "categorie": "transport", "ordre": 7},
+    {"id": "agg_pharma", "libelle": "Pharmacies / médicaments", "categorie": "medicament", "ordre": 8},
+    {"id": "agg_biens", "libelle": "Optique & dispositifs médicaux", "categorie": "dm", "ordre": 9}
   ],
   "offreurs": [
     {
@@ -937,18 +1353,19 @@
       },
       "financement": {
         "par_annee": {
-          "2021": {"amo": 8.261975, "etat": 0.041622, "amc": 1.580003, "menages": 0.477537},
-          "2022": {"amo": 8.637457, "etat": 0.043347, "amc": 1.538019, "menages": 0.559189},
-          "2023": {"amo": 8.62736, "etat": 0.044255, "amc": 1.58501, "menages": 0.588877},
-          "2024": {"amo": 8.900691, "etat": 0.046606, "amc": 1.695503, "menages": 0.748449},
-          "2025": {"amo": 9.452726, "etat": 0.048954, "amc": 1.788303, "menages": 0.782022}
+          "2021": {"amo": 7.881569, "etat": 0.041622, "amc": 1.545623, "menages": 0.465024},
+          "2022": {"amo": 8.185707, "etat": 0.043347, "amc": 1.494242, "menages": 0.543256},
+          "2023": {"amo": 8.102296, "etat": 0.044255, "amc": 1.514303, "menages": 0.563143},
+          "2024": {"amo": 8.262623, "etat": 0.046606, "amc": 1.602271, "menages": 0.714517},
+          "2025": {"amo": 8.819273, "etat": 0.048954, "amc": 1.69114, "menages": 0.746659}
         },
         "unite": "Md€",
         "annee": null,
-        "statut": "officiel",
+        "statut": "estime",
         "source": "drees_cns",
-        "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p21110_p21411 « Soins de médecins généralistes en centre de santé et libéral » ; financeurs f110, f120, f200, f300 ; années 2021 à 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
-        "date_controle": "2026-12-06"
+        "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p21110_p21411 « Soins de médecins généralistes en centre de santé et libéral » ; financeurs f110, f120, f200, f300 ; années 2021 à 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv. Part des structures d’exercice coordonné : sources/open-damir/synthese-AAAA.tsv, sources/drees/cns_partage_volume_prix-centres-sante-2021-2025.csv (poste p21400) et ouvrage de l’édition 2026 (fiches 11 et 12).",
+        "date_controle": "2026-12-06",
+        "methode": "Poste de la DREES moins la part estimée des structures d’exercice coordonné (« Centres médicaux », « Maisons de santé », « CPTS »), retirée financeur par financeur : 766 M€ en 2025. La part de chaque financeur dans le montant retiré est celle d’Open DAMIR (Assurance maladie et complémentaire santé solidaire comptées en Sécurité sociale ; le reste partagé entre complémentaires et ménages comme pour l’ensemble des centres de santé en 2024). Méthode : fiche « Structures d’exercice coordonné »."
       }
     },
     {
@@ -961,19 +1378,19 @@
       },
       "financement": {
         "par_annee": {
-          "2021": {"amo": 10.296334, "etat": 0.046835, "amc": 2.550334, "menages": 1.274065},
-          "2022": {"amo": 10.820821, "etat": 0.049356, "amc": 2.573075, "menages": 1.418708},
-          "2023": {"amo": 11.403932, "etat": 0.053243, "amc": 2.729357, "menages": 1.60952},
-          "2024": {"amo": 12.00791, "etat": 0.05741, "amc": 3.070689, "menages": 1.647357},
-          "2025": {"amo": 12.451492, "etat": 0.058205, "amc": 3.155119, "menages": 1.880347}
+          "2021": {"amo": 10.030014, "etat": 0.046835, "amc": 2.496332, "menages": 1.254411},
+          "2022": {"amo": 10.479891, "etat": 0.049356, "amc": 2.506464, "menages": 1.394465},
+          "2023": {"amo": 11.012782, "etat": 0.053243, "amc": 2.650839, "menages": 1.580943},
+          "2024": {"amo": 11.570008, "etat": 0.05741, "amc": 2.981133, "menages": 1.614763},
+          "2025": {"amo": 12.010905, "etat": 0.058205, "amc": 3.060277, "menages": 1.845829}
         },
         "unite": "Md€",
         "annee": null,
-        "statut": "calcule",
+        "statut": "estime",
         "source": "drees_cns",
-        "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), postes p21120_p21412 « Soins de médecins spécialistes en centre de santé et libéral » + p22200 « Imagerie médicale » ; financeurs f110, f120, f200, f300 ; années 2021 à 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
+        "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), postes p21120_p21412 « Soins de médecins spécialistes en centre de santé et libéral » + p22200 « Imagerie médicale » ; financeurs f110, f120, f200, f300 ; années 2021 à 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv. Part des structures d’exercice coordonné : sources/open-damir/synthese-AAAA.tsv, sources/drees/cns_partage_volume_prix-centres-sante-2021-2025.csv (poste p21400) et ouvrage de l’édition 2026 (fiches 11 et 12).",
         "date_controle": "2026-12-06",
-        "methode": "Somme des postes DREES indiqués, financeur par financeur. Pour le poste p22200, la DREES ne publie que le total « organismes complémentaires et ménages » : la part de chacun est obtenue par différence entre le poste p22000 et les postes p22100 et p22300."
+        "methode": "Somme des postes DREES indiqués, financeur par financeur. Pour le poste p22200, la DREES ne publie que le total « organismes complémentaires et ménages » : la part de chacun est obtenue par différence entre le poste p22000 et les postes p22100 et p22300. Poste de la DREES moins la part estimée des structures d’exercice coordonné (« Centres médicaux », « Maisons de santé », « CPTS »), retirée financeur par financeur : 570 M€ en 2025. La part de chaque financeur dans le montant retiré est celle d’Open DAMIR (Assurance maladie et complémentaire santé solidaire comptées en Sécurité sociale ; le reste partagé entre complémentaires et ménages comme pour l’ensemble des centres de santé en 2024). Méthode : fiche « Structures d’exercice coordonné »."
       }
     },
     {
@@ -986,18 +1403,19 @@
       },
       "financement": {
         "par_annee": {
-          "2021": {"amo": 5.560603, "etat": 0.029533, "amc": 0.332009, "menages": 0.123677},
-          "2022": {"amo": 5.585051, "etat": 0.030994, "amc": 0.347833, "menages": 0.120306},
-          "2023": {"amo": 5.479702, "etat": 0.031916, "amc": 0.378991, "menages": 0.103634},
-          "2024": {"amo": 5.396109, "etat": 0.032384, "amc": 0.379852, "menages": 0.136036},
-          "2025": {"amo": 5.291731, "etat": 0.031156, "amc": 0.377682, "menages": 0.128938}
+          "2021": {"amo": 5.344576, "etat": 0.029533, "amc": 0.318449, "menages": 0.118742},
+          "2022": {"amo": 5.378216, "etat": 0.030994, "amc": 0.335267, "menages": 0.115732},
+          "2023": {"amo": 5.287542, "etat": 0.031916, "amc": 0.367112, "menages": 0.09931},
+          "2024": {"amo": 5.19564, "etat": 0.032384, "amc": 0.367841, "menages": 0.131664},
+          "2025": {"amo": 5.097585, "etat": 0.031156, "amc": 0.366076, "menages": 0.124714}
         },
         "unite": "Md€",
         "annee": null,
-        "statut": "officiel",
+        "statut": "estime",
         "source": "drees_cns",
-        "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p21210_p21431 « Soins infirmiers en centre de santé et libéral » ; financeurs f110, f120, f200, f300 ; années 2021 à 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
-        "date_controle": "2026-12-06"
+        "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p21210_p21431 « Soins infirmiers en centre de santé et libéral » ; financeurs f110, f120, f200, f300 ; années 2021 à 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv. Part des structures d’exercice coordonné : sources/open-damir/synthese-AAAA.tsv, sources/drees/cns_partage_volume_prix-centres-sante-2021-2025.csv (poste p21400) et ouvrage de l’édition 2026 (fiches 11 et 12).",
+        "date_controle": "2026-12-06",
+        "methode": "Poste de la DREES moins la part estimée des structures d’exercice coordonné (« Centres médicaux », « Centres infirmiers »), retirée financeur par financeur : 210 M€ en 2025. La part de chaque financeur dans le montant retiré est celle d’Open DAMIR (Assurance maladie et complémentaire santé solidaire comptées en Sécurité sociale ; le reste partagé entre complémentaires et ménages comme pour l’ensemble des centres de santé en 2024). Méthode : fiche « Structures d’exercice coordonné »."
       }
     },
     {
@@ -1010,18 +1428,19 @@
       },
       "financement": {
         "par_annee": {
-          "2021": {"amo": 3.61573, "etat": 0.016449, "amc": 1.000662, "menages": 0.601689},
-          "2022": {"amo": 3.787859, "etat": 0.017144, "amc": 1.128389, "menages": 0.53853},
-          "2023": {"amo": 4.046546, "etat": 0.018992, "amc": 1.195303, "menages": 0.644769},
-          "2024": {"amo": 4.363267, "etat": 0.020709, "amc": 1.189333, "menages": 0.825284},
-          "2025": {"amo": 4.528108, "etat": 0.021698, "amc": 1.274221, "menages": 0.872113}
+          "2021": {"amo": 3.611596, "etat": 0.016449, "amc": 0.999625, "menages": 0.601312},
+          "2022": {"amo": 3.783826, "etat": 0.017144, "amc": 1.127321, "menages": 0.538141},
+          "2023": {"amo": 4.041441, "etat": 0.018992, "amc": 1.194083, "menages": 0.644325},
+          "2024": {"amo": 4.357583, "etat": 0.020709, "amc": 1.187862, "menages": 0.824749},
+          "2025": {"amo": 4.521121, "etat": 0.021698, "amc": 1.27222, "menages": 0.871385}
         },
         "unite": "Md€",
         "annee": null,
-        "statut": "officiel",
+        "statut": "estime",
         "source": "drees_cns",
-        "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p21220_p21432 « Soins de kinésithérapie en centre de santé et libéral » ; financeurs f110, f120, f200, f300 ; années 2021 à 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
-        "date_controle": "2026-12-06"
+        "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p21220_p21432 « Soins de kinésithérapie en centre de santé et libéral » ; financeurs f110, f120, f200, f300 ; années 2021 à 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv. Part des structures d’exercice coordonné : sources/open-damir/synthese-AAAA.tsv, sources/drees/cns_partage_volume_prix-centres-sante-2021-2025.csv (poste p21400) et ouvrage de l’édition 2026 (fiches 11 et 12).",
+        "date_controle": "2026-12-06",
+        "methode": "Poste de la DREES moins la part estimée des structures d’exercice coordonné (« Centres médicaux »), retirée financeur par financeur : 10 M€ en 2025. La part de chaque financeur dans le montant retiré est celle d’Open DAMIR (Assurance maladie et complémentaire santé solidaire comptées en Sécurité sociale ; le reste partagé entre complémentaires et ménages comme pour l’ensemble des centres de santé en 2024). Méthode : fiche « Structures d’exercice coordonné »."
       }
     },
     {
@@ -1035,19 +1454,19 @@
       },
       "financement": {
         "par_annee": {
-          "2021": {"amo": 0.452957, "etat": 0.003238, "amc": 0.045229, "menages": 0},
-          "2022": {"amo": 0.479869, "etat": 0.003618, "amc": 0.053557, "menages": 0},
-          "2023": {"amo": 0.504115, "etat": 0.004024, "amc": 0.063727, "menages": 0},
-          "2024": {"amo": 0.575813, "etat": 0.004717, "amc": 0.071817, "menages": 0},
-          "2025": {"amo": 0.610697, "etat": 0.005113, "amc": 0.080036, "menages": 0}
+          "2021": {"amo": 0.446755, "etat": 0.003238, "amc": 0.044032, "menages": 0},
+          "2022": {"amo": 0.470795, "etat": 0.003618, "amc": 0.051765, "menages": 0},
+          "2023": {"amo": 0.492462, "etat": 0.004024, "amc": 0.061285, "menages": 0},
+          "2024": {"amo": 0.561547, "etat": 0.004717, "amc": 0.068919, "menages": 0},
+          "2025": {"amo": 0.594868, "etat": 0.005113, "amc": 0.07687, "menages": 0}
         },
         "unite": "Md€",
         "annee": null,
-        "statut": "calcule",
+        "statut": "estime",
         "source": "drees_cns",
-        "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p21130_p21413 « Soins de sages-femmes en centre de santé et libéral » ; financeurs f110, f120, f200, f300 ; années 2021 à 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
+        "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p21130_p21413 « Soins de sages-femmes en centre de santé et libéral » ; financeurs f110, f120, f200, f300 ; années 2021 à 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv. Part des structures d’exercice coordonné : sources/open-damir/synthese-AAAA.tsv, sources/drees/cns_partage_volume_prix-centres-sante-2021-2025.csv (poste p21400) et ouvrage de l’édition 2026 (fiches 11 et 12).",
         "date_controle": "2026-12-06",
-        "methode": "Montant négatif publié pour le reste à charge (2021 : menages -0,058 Md€ ; 2022 : menages -0,037 Md€ ; 2023 : menages -0,029 Md€ ; 2024 : menages -0,018 Md€ ; 2025 : menages -0,016 Md€) : porté à zéro et compensé sur les organismes complémentaires ; l'opération inverse est faite sur « Autres auxiliaires méd. », pour que les totaux par financeur restent ceux de la DREES. La DREES ne détaille pas le partage entre complémentaires et ménages pour ce poste."
+        "methode": "Montant négatif publié pour le reste à charge (2021 : menages -0,058 Md€ ; 2022 : menages -0,037 Md€ ; 2023 : menages -0,029 Md€ ; 2024 : menages -0,018 Md€ ; 2025 : menages -0,016 Md€) : porté à zéro et compensé sur les organismes complémentaires ; l'opération inverse est faite sur « Autres auxiliaires méd. », pour que les totaux par financeur restent ceux de la DREES. La DREES ne détaille pas le partage entre complémentaires et ménages pour ce poste. Poste de la DREES moins la part estimée des structures d’exercice coordonné (« Centres médicaux »), retirée financeur par financeur : 19 M€ en 2025. La part de chaque financeur dans le montant retiré est celle d’Open DAMIR (Assurance maladie et complémentaire santé solidaire comptées en Sécurité sociale ; le reste partagé entre complémentaires et ménages comme pour l’ensemble des centres de santé en 2024), reste à charge nul ici : la part des ménages est retirée des complémentaires. Méthode : fiche « Structures d’exercice coordonné »."
       }
     },
     {
@@ -1060,19 +1479,19 @@
       },
       "financement": {
         "par_annee": {
-          "2021": {"amo": 1.184626, "etat": 0.004802, "amc": 0.471531, "menages": 1.671243},
-          "2022": {"amo": 1.251131, "etat": 0.00571, "amc": 0.430309, "menages": 1.886995},
-          "2023": {"amo": 1.363334, "etat": 0.00662, "amc": 0.483549, "menages": 2.011825},
-          "2024": {"amo": 1.525514, "etat": 0.007579, "amc": 0.586269, "menages": 2.103721},
-          "2025": {"amo": 1.611033, "etat": 0.008291, "amc": 0.724104, "menages": 2.09219}
+          "2021": {"amo": 1.138577, "etat": 0.004802, "amc": 0.456714, "menages": 1.665851},
+          "2022": {"amo": 1.188496, "etat": 0.00571, "amc": 0.410688, "menages": 1.879854},
+          "2023": {"amo": 1.293646, "etat": 0.00662, "amc": 0.461982, "menages": 2.003976},
+          "2024": {"amo": 1.457252, "etat": 0.007579, "amc": 0.563593, "menages": 2.095467},
+          "2025": {"amo": 1.543844, "etat": 0.008291, "amc": 0.701573, "menages": 2.08399}
         },
         "unite": "Md€",
         "annee": null,
-        "statut": "calcule",
+        "statut": "estime",
         "source": "drees_cns",
-        "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), postes p21230_p21433 « Soins des orthophonistes en centre de santé et libéral » + p21240_p21434 « Soins des orthoptistes en centre de santé et libéral » + p21250_p21435 « Soins des pédicures-podologues en centre de santé et libéral » + p21260_p21436 « Soins des autres auxiliaires médicaux en centre de santé et libéral » ; financeurs f110, f120, f200, f300 ; années 2021 à 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
+        "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), postes p21230_p21433 « Soins des orthophonistes en centre de santé et libéral » + p21240_p21434 « Soins des orthoptistes en centre de santé et libéral » + p21250_p21435 « Soins des pédicures-podologues en centre de santé et libéral » + p21260_p21436 « Soins des autres auxiliaires médicaux en centre de santé et libéral » ; financeurs f110, f120, f200, f300 ; années 2021 à 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv. Part des structures d’exercice coordonné : sources/open-damir/synthese-AAAA.tsv, sources/drees/cns_partage_volume_prix-centres-sante-2021-2025.csv (poste p21400) et ouvrage de l’édition 2026 (fiches 11 et 12).",
         "date_controle": "2026-12-06",
-        "methode": "Somme des postes DREES indiqués, financeur par financeur. Reçoit la compensation du montant négatif de reste à charge publié pour les sages-femmes (2021 (sage_femmes) ; 2022 (sage_femmes) ; 2023 (sage_femmes) ; 2024 (sage_femmes) ; 2025 (sage_femmes)) : reste à charge diminué et complémentaires augmentées d'autant ; totaux par financeur inchangés."
+        "methode": "Somme des postes DREES indiqués, financeur par financeur. Reçoit la compensation du montant négatif de reste à charge publié pour les sages-femmes (2021 (sage_femmes) ; 2022 (sage_femmes) ; 2023 (sage_femmes) ; 2024 (sage_femmes) ; 2025 (sage_femmes)) : reste à charge diminué et complémentaires augmentées d'autant ; totaux par financeur inchangés. Poste de la DREES moins la part estimée des structures d’exercice coordonné (« Centres médicaux »), retirée financeur par financeur : 98 M€ en 2025. La part de chaque financeur dans le montant retiré est celle d’Open DAMIR (Assurance maladie et complémentaire santé solidaire comptées en Sécurité sociale ; le reste partagé entre complémentaires et ménages comme pour l’ensemble des centres de santé en 2024). Méthode : fiche « Structures d’exercice coordonné »."
       }
     },
     {
@@ -1085,18 +1504,178 @@
       },
       "financement": {
         "par_annee": {
-          "2021": {"amo": 5.686898, "etat": 0.025519, "amc": 6.364201, "menages": 2.30947},
-          "2022": {"amo": 5.921163, "etat": 0.029042, "amc": 6.352606, "menages": 2.507903},
-          "2023": {"amo": 6.17596, "etat": 0.033959, "amc": 6.693836, "menages": 2.560125},
-          "2024": {"amo": 6.174355, "etat": 0.037223, "amc": 7.298022, "menages": 2.451689},
-          "2025": {"amo": 6.456454, "etat": 0.037227, "amc": 7.482755, "menages": 2.388567}
+          "2021": {"amo": 4.749806, "etat": 0.025519, "amc": 5.672942, "menages": 2.057881},
+          "2022": {"amo": 4.880799, "etat": 0.029042, "amc": 5.588267, "menages": 2.229716},
+          "2023": {"amo": 5.017553, "etat": 0.033959, "amc": 5.858051, "menages": 2.255934},
+          "2024": {"amo": 4.987788, "etat": 0.037223, "amc": 6.391517, "menages": 2.12176},
+          "2025": {"amo": 5.190538, "etat": 0.037227, "amc": 6.570754, "menages": 2.056637}
         },
         "unite": "Md€",
         "annee": null,
-        "statut": "officiel",
+        "statut": "estime",
         "source": "drees_cns",
-        "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p21300_p21420 « Soins dentaires en centre de santé et libéral » ; financeurs f110, f120, f200, f300 ; années 2021 à 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
-        "date_controle": "2026-12-06"
+        "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p21300_p21420 « Soins dentaires en centre de santé et libéral » ; financeurs f110, f120, f200, f300 ; années 2021 à 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv. Part des structures d’exercice coordonné : sources/open-damir/synthese-AAAA.tsv, sources/drees/cns_partage_volume_prix-centres-sante-2021-2025.csv (poste p21400) et ouvrage de l’édition 2026 (fiches 11 et 12).",
+        "date_controle": "2026-12-06",
+        "methode": "Poste de la DREES moins la part estimée des structures d’exercice coordonné (« Centres médicaux », « Centres dentaires »), retirée financeur par financeur : 2 510 M€ en 2025. La part de chaque financeur dans le montant retiré est celle d’Open DAMIR (Assurance maladie et complémentaire santé solidaire comptées en Sécurité sociale ; le reste partagé entre complémentaires et ménages comme pour l’ensemble des centres de santé en 2024). Méthode : fiche « Structures d’exercice coordonné »."
+      }
+    },
+    {
+      "id": "msp",
+      "libelle": "Maisons de santé pluriprofessionnelles (ACI)",
+      "court": "Maisons de santé",
+      "categorie": "coordonne",
+      "regroupement": "agg_exercice_coordonne",
+      "exercice_coordonne": true,
+      "financement": {
+        "par_annee": {
+          "2021": {"amo": 0.030871, "etat": 0, "amc": 0, "menages": 0},
+          "2022": {"amo": 0.053076, "etat": 0, "amc": 0, "menages": 0},
+          "2023": {"amo": 0.067157, "etat": 0, "amc": 0, "menages": 0},
+          "2024": {"amo": 0.081527, "etat": 0, "amc": 0, "menages": 0},
+          "2025": {"amo": 0.060649, "etat": 0, "amc": 0, "menages": 0}
+        },
+        "unite": "Md€",
+        "annee": null,
+        "statut": "estime",
+        "source": "drees_cns_2026_ouvrage",
+        "reference": "Total : DREES, Les dépenses de santé en 2025 (édition 2026), fiche 11, tableau 2, p. 92 du PDF et fiche 12, tableau 3, p. 99 du PDF, lignes « Structures territoriales de santé (CPTS et MSP) ». Partage : montants versés (Cour des comptes, 2024 et 2026 ; Open DAMIR, nature 1927). Méthode : docs/recherche/exercice-coordonne.md, § 8.3.",
+        "date_controle": null,
+        "methode": "Total officiel des maisons de santé et des CPTS : lignes « Structures territoriales de santé (CPTS et MSP) » que la DREES range dans les contrats et assimilés des généralistes et des spécialistes (édition 2026). Partage estimé au prorata des montants versés : part des maisons de santé 54,2 % de 2021 à 2023 (ACI MSP 125 M€ et ACI CPTS 105,8 M€ en 2022, Cour des comptes), 49,7 % en 2024 et 2025 (ACI MSP 181 M€, Cour des comptes ; rémunération des CPTS 183,1 M€ versés en 2024, Open DAMIR). Financé par la Sécurité sociale. Ces montants ne sont qu’une partie des montants versés (repères de la fiche) : la DREES ne dit pas où elle classe le reste."
+      }
+    },
+    {
+      "id": "cpts",
+      "libelle": "Communautés professionnelles territoriales de santé (ACI)",
+      "court": "CPTS",
+      "categorie": "coordonne",
+      "regroupement": "agg_exercice_coordonne",
+      "exercice_coordonne": true,
+      "financement": {
+        "par_annee": {
+          "2021": {"amo": 0.026129, "etat": 0, "amc": 0, "menages": 0},
+          "2022": {"amo": 0.044924, "etat": 0, "amc": 0, "menages": 0},
+          "2023": {"amo": 0.056843, "etat": 0, "amc": 0, "menages": 0},
+          "2024": {"amo": 0.082473, "etat": 0, "amc": 0, "menages": 0},
+          "2025": {"amo": 0.061351, "etat": 0, "amc": 0, "menages": 0}
+        },
+        "unite": "Md€",
+        "annee": null,
+        "statut": "estime",
+        "source": "drees_cns_2026_ouvrage",
+        "reference": "Total : DREES, Les dépenses de santé en 2025 (édition 2026), fiche 11, tableau 2, p. 92 du PDF et fiche 12, tableau 3, p. 99 du PDF, lignes « Structures territoriales de santé (CPTS et MSP) ». Partage : montants versés (Cour des comptes, 2024 et 2026 ; Open DAMIR, nature 1927). Méthode : docs/recherche/exercice-coordonne.md, § 8.3.",
+        "date_controle": null,
+        "methode": "Total officiel des maisons de santé et des CPTS : lignes « Structures territoriales de santé (CPTS et MSP) » que la DREES range dans les contrats et assimilés des généralistes et des spécialistes (édition 2026). Partage estimé au prorata des montants versés : part des maisons de santé 54,2 % de 2021 à 2023 (ACI MSP 125 M€ et ACI CPTS 105,8 M€ en 2022, Cour des comptes), 49,7 % en 2024 et 2025 (ACI MSP 181 M€, Cour des comptes ; rémunération des CPTS 183,1 M€ versés en 2024, Open DAMIR). Financé par la Sécurité sociale. Ces montants ne sont qu’une partie des montants versés (repères de la fiche) : la DREES ne dit pas où elle classe le reste."
+      }
+    },
+    {
+      "id": "cds_infirmiers",
+      "libelle": "Centres de santé infirmiers",
+      "court": "Centres infirmiers",
+      "categorie": "coordonne",
+      "regroupement": "agg_exercice_coordonne",
+      "exercice_coordonne": true,
+      "financement": {
+        "par_annee": {
+          "2021": {"amo": 0.178391, "etat": 0, "amc": 0.011081, "menages": 0.004033},
+          "2022": {"amo": 0.175358, "etat": 0, "amc": 0.010538, "menages": 0.003836},
+          "2023": {"amo": 0.166541, "etat": 0, "amc": 0.010146, "menages": 0.003693},
+          "2024": {"amo": 0.17829, "etat": 0, "amc": 0.010553, "menages": 0.003841},
+          "2025": {"amo": 0.173397, "etat": 0, "amc": 0.010233, "menages": 0.003724}
+        },
+        "unite": "Md€",
+        "annee": null,
+        "statut": "estime",
+        "source": "open_damir",
+        "reference": "Total : data.drees, jeu « Partage volume/prix » (édition 2026), poste p21400 « Centres de santé », extrait sources/drees/cns_partage_volume_prix-centres-sante-2021-2025.csv. Part du membre et financement : Open DAMIR 2021 à 2025, établissements exécutants de catégorie 2206 (sources/open-damir/synthese-AAAA.tsv, sources/open-damir/centres-AAAA.tsv pour les auxiliaires) ; rémunération spécifique : rapport « Charges et produits » pour 2025, tableau 22 ; clé de l’IGAS (annexes du rapport sur les centres pluriprofessionnels, tableau 8). Méthode : docs/recherche/exercice-coordonne.md, § 8.3 et 8.5.",
+        "date_controle": null,
+        "methode": "Total officiel des centres de santé : poste p21400 de la DREES (4 060 M€ en 2025). Part du membre estimée sur Open DAMIR (remboursements traités dans l’année, établissements exécutants de catégorie 2206) : actes infirmiers des centres de santé, hors la part rattachée aux centres polyvalents (88,2 % en 2025), et 9,0 % des expérimentations « article 51 » des centres (part de 2024), plus 11/94 de la rémunération spécifique des centres (parts de 2023 du rapport « Charges et produits » pour 2025, tableau 22). Montants portés au champ des comptes de la santé par le coefficient p21400 / (actes + forfaits d’Open DAMIR) : 1,0916 en 2025 (prise en charge des cotisations, soins non remboursables, décalage entre soins et remboursements). Financement : Assurance maladie et complémentaire santé solidaire (comptée en Sécurité sociale par la DREES) d’après Open DAMIR, profession par profession ; reste partagé entre complémentaires et ménages comme pour l’ensemble des centres en 2024 (28,3 et 10,3 % du poste). Fourchette : variante où la rémunération spécifique des centres médicaux et polyvalents suit les montants de la Cour des comptes (57 M€ en 2022, 74 M€ en 2024).",
+        "fourchette_par_annee": {
+          "2021": [0.193505, 0.200271],
+          "2022": [0.189732, 0.192093],
+          "2023": [0.18038, 0.190856],
+          "2024": [0.192684, 0.204083],
+          "2025": [0.187354, 0.199744]
+        },
+        "verifications": [
+          {
+            "source": "drees_cns_volume_prix_2026",
+            "controle": "Les trois types de centres totalisent exactement le poste p21400 de chaque année (contrôle de l’import, tests)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "cds_dentaires",
+      "libelle": "Centres de santé dentaires",
+      "court": "Centres dentaires",
+      "categorie": "coordonne",
+      "regroupement": "agg_exercice_coordonne",
+      "exercice_coordonne": true,
+      "financement": {
+        "par_annee": {
+          "2021": {"amo": 0.769601, "etat": 0, "amc": 0.564874, "menages": 0.20559},
+          "2022": {"amo": 0.876216, "etat": 0, "amc": 0.640983, "menages": 0.233291},
+          "2023": {"amo": 0.994121, "etat": 0, "amc": 0.713829, "menages": 0.259804},
+          "2024": {"amo": 1.046797, "etat": 0, "amc": 0.796442, "menages": 0.289871},
+          "2025": {"amo": 1.12074, "etat": 0, "amc": 0.804134, "menages": 0.292671}
+        },
+        "unite": "Md€",
+        "annee": null,
+        "statut": "estime",
+        "source": "open_damir",
+        "reference": "Total : data.drees, jeu « Partage volume/prix » (édition 2026), poste p21400 « Centres de santé », extrait sources/drees/cns_partage_volume_prix-centres-sante-2021-2025.csv. Part du membre et financement : Open DAMIR 2021 à 2025, établissements exécutants de catégorie 2206 (sources/open-damir/synthese-AAAA.tsv, sources/open-damir/centres-AAAA.tsv pour les auxiliaires) ; rémunération spécifique : rapport « Charges et produits » pour 2025, tableau 22 ; clé de l’IGAS (annexes du rapport sur les centres pluriprofessionnels, tableau 8). Méthode : docs/recherche/exercice-coordonne.md, § 8.3 et 8.5.",
+        "date_controle": null,
+        "methode": "Total officiel des centres de santé : poste p21400 de la DREES (4 060 M€ en 2025). Part du membre estimée sur Open DAMIR (remboursements traités dans l’année, établissements exécutants de catégorie 2206) : actes dentaires des centres de santé, hors la part rattachée aux centres polyvalents (88,2 % en 2025), plus 25/94 de la rémunération spécifique des centres (parts de 2023 du rapport « Charges et produits » pour 2025, tableau 22). Montants portés au champ des comptes de la santé par le coefficient p21400 / (actes + forfaits d’Open DAMIR) : 1,0916 en 2025 (prise en charge des cotisations, soins non remboursables, décalage entre soins et remboursements). Financement : Assurance maladie et complémentaire santé solidaire (comptée en Sécurité sociale par la DREES) d’après Open DAMIR, profession par profession ; reste partagé entre complémentaires et ménages comme pour l’ensemble des centres en 2024 (28,3 et 10,3 % du poste). Fourchette : variante où la rémunération spécifique des centres médicaux et polyvalents suit les montants de la Cour des comptes (57 M€ en 2022, 74 M€ en 2024).",
+        "fourchette_par_annee": {
+          "2021": [1.533083, 1.540066],
+          "2022": [1.738258, 1.75049],
+          "2023": [1.956943, 1.967755],
+          "2024": [2.121345, 2.13311],
+          "2025": [2.204758, 2.217545]
+        },
+        "verifications": [
+          {
+            "source": "drees_cns_volume_prix_2026",
+            "controle": "Les trois types de centres totalisent exactement le poste p21400 de chaque année (contrôle de l’import, tests)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "cds_medicaux",
+      "libelle": "Centres de santé médicaux et polyvalents",
+      "court": "Centres médicaux, polyvalents",
+      "categorie": "coordonne",
+      "regroupement": "agg_exercice_coordonne",
+      "exercice_coordonne": true,
+      "financement": {
+        "par_annee": {
+          "2021": {"amo": 0.851238, "etat": 0, "amc": 0.234297, "menages": 0.084837},
+          "2022": {"amo": 0.966047, "etat": 0, "amc": 0.258253, "menages": 0.09334},
+          "2023": {"amo": 1.068565, "etat": 0, "amc": 0.298143, "menages": 0.107622},
+          "2024": {"amo": 1.162131, "etat": 0, "amc": 0.321354, "menages": 0.115904},
+          "2025": {"amo": 1.20797, "etat": 0, "amc": 0.328943, "menages": 0.118568}
+        },
+        "unite": "Md€",
+        "annee": null,
+        "statut": "estime",
+        "source": "open_damir",
+        "reference": "Total : data.drees, jeu « Partage volume/prix » (édition 2026), poste p21400 « Centres de santé », extrait sources/drees/cns_partage_volume_prix-centres-sante-2021-2025.csv. Part du membre et financement : Open DAMIR 2021 à 2025, établissements exécutants de catégorie 2206 (sources/open-damir/synthese-AAAA.tsv, sources/open-damir/centres-AAAA.tsv pour les auxiliaires) ; rémunération spécifique : rapport « Charges et produits » pour 2025, tableau 22 ; clé de l’IGAS (annexes du rapport sur les centres pluriprofessionnels, tableau 8). Méthode : docs/recherche/exercice-coordonne.md, § 8.3 et 8.5.",
+        "date_controle": null,
+        "methode": "Total officiel des centres de santé : poste p21400 de la DREES (4 060 M€ en 2025). Part du membre estimée sur Open DAMIR (remboursements traités dans l’année, établissements exécutants de catégorie 2206) : actes de médecins, sages-femmes, kinésithérapeutes, auxiliaires et autres actes des centres de santé, plus la part des actes dentaires et infirmiers qui porte leur total à 39,0 % des actes (clé de l’IGAS : part des centres médicaux et polyvalents dans les honoraires des centres en 2021 et 2022 ; 11,8 % des actes dentaires et infirmiers en 2025), forfait patientèle médecin traitant, ROSP, aide à l’installation et expérimentations « article 51 » (hors part des centres infirmiers), plus 58/94 de la rémunération spécifique des centres (parts de 2023 du rapport « Charges et produits » pour 2025, tableau 22). Montants portés au champ des comptes de la santé par le coefficient p21400 / (actes + forfaits d’Open DAMIR) : 1,0916 en 2025 (prise en charge des cotisations, soins non remboursables, décalage entre soins et remboursements). Financement : Assurance maladie et complémentaire santé solidaire (comptée en Sécurité sociale par la DREES) d’après Open DAMIR, profession par profession ; reste partagé entre complémentaires et ménages comme pour l’ensemble des centres en 2024 (28,3 et 10,3 % du poste). Fourchette : variante où la rémunération spécifique des centres médicaux et polyvalents suit les montants de la Cour des comptes (57 M€ en 2022, 74 M€ en 2024).",
+        "fourchette_par_annee": {
+          "2021": [1.170372, 1.170589],
+          "2022": [1.31764, 1.327512],
+          "2023": [1.474328, 1.474663],
+          "2024": [1.599389, 1.599755],
+          "2025": [1.655479, 1.655876]
+        },
+        "verifications": [
+          {
+            "source": "drees_cns_volume_prix_2026",
+            "controle": "Les trois types de centres totalisent exactement le poste p21400 de chaque année (contrôle de l’import, tests)."
+          }
+        ]
       }
     },
     {
@@ -1465,19 +2044,19 @@
           },
           "financement": {
             "par_annee": {
-              "2021": {"amo": 0.911365, "etat": 0.003383, "amc": 0.223438, "menages": 0.022305},
-              "2022": {"amo": 0.924493, "etat": 0.003931, "amc": 0.200684, "menages": 0.036949},
-              "2023": {"amo": 0.99426, "etat": 0.004525, "amc": 0.237483, "menages": 0.019223},
-              "2024": {"amo": 1.079291, "etat": 0.005217, "amc": 0.29001, "menages": 0},
-              "2025": {"amo": 1.087523, "etat": 0.005734, "amc": 0.353975, "menages": 0}
+              "2021": {"amo": 0.909989, "etat": 0.003383, "amc": 0.224145, "menages": 0.022208},
+              "2022": {"amo": 0.923076, "etat": 0.003931, "amc": 0.201297, "menages": 0.036849},
+              "2023": {"amo": 0.992823, "etat": 0.004525, "amc": 0.237894, "menages": 0.019119},
+              "2024": {"amo": 1.077773, "etat": 0.005217, "amc": 0.29007, "menages": 0},
+              "2025": {"amo": 1.086046, "etat": 0.005734, "amc": 0.353948, "menages": 0}
             },
             "unite": "Md€",
             "annee": null,
-            "statut": "calcule",
+            "statut": "estime",
             "source": "drees_cns",
             "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p21230_p21433 « Soins des orthophonistes en centre de santé et libéral » ; financeurs f110, f120, f200, f300 ; années 2021 à 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
             "date_controle": "2026-12-06",
-            "methode": "Montant négatif publié par la DREES (2024, ménages : −0,023505 Md€ ; 2025, ménages : −0,083046 Md€) : mis à zéro et reporté sur les autres sous-postes du même financeur, au prorata. Ajusté au financement de « Autres auxiliaires méd. » (2021, organismes complémentaires ; 2021, ménages ; 2022, organismes complémentaires ; 2022, ménages ; 2023, organismes complémentaires ; 2023, ménages ; 2024, organismes complémentaires ; 2025, organismes complémentaires) : l’écart entre l’offreur et la somme de ses sous-postes (report d’un montant négatif publié, arrondis) est réparti entre les membres au prorata de leur montant pour ce financeur."
+            "methode": "Montant négatif publié par la DREES (2024, ménages : −0,023616 Md€ ; 2025, ménages : −0,083149 Md€) : mis à zéro et reporté sur les autres sous-postes du même financeur, au prorata. Part des centres de santé retirée (catégorie « Structures d’exercice coordonné ») : actes de la profession dans les centres d’après Open DAMIR, portés au champ des comptes de la santé (estimation). Ajusté au financement de « Autres auxiliaires méd. » (2021, organismes complémentaires ; 2021, ménages ; 2022, organismes complémentaires ; 2022, ménages ; 2023, organismes complémentaires ; 2023, ménages ; 2024, organismes complémentaires ; 2025, organismes complémentaires) : l’écart entre l’offreur et la somme de ses sous-postes (report d’un montant négatif publié, arrondis) est réparti entre les membres au prorata de leur montant pour ce financeur."
           }
         },
         {
@@ -1489,19 +2068,19 @@
           },
           "financement": {
             "par_annee": {
-              "2021": {"amo": 0.215962, "etat": 0.001297, "amc": 0.071777, "menages": 0.029334},
-              "2022": {"amo": 0.247877, "etat": 0.001614, "amc": 0.066851, "menages": 0.041664},
-              "2023": {"amo": 0.272175, "etat": 0.001905, "amc": 0.077461, "menages": 0.039185},
-              "2024": {"amo": 0.302542, "etat": 0.002111, "amc": 0.098823, "menages": 0.029449},
-              "2025": {"amo": 0.317802, "etat": 0.002186, "amc": 0.119938, "menages": 0.014183}
+              "2021": {"amo": 0.17163, "etat": 0.001297, "amc": 0.055594, "menages": 0.024258},
+              "2022": {"amo": 0.187044, "etat": 0.001614, "amc": 0.046052, "menages": 0.034813},
+              "2023": {"amo": 0.204392, "etat": 0.001905, "amc": 0.055172, "menages": 0.031615},
+              "2024": {"amo": 0.236378, "etat": 0.002111, "amc": 0.076107, "menages": 0.021557},
+              "2025": {"amo": 0.252723, "etat": 0.002186, "amc": 0.097539, "menages": 0.00655}
             },
             "unite": "Md€",
             "annee": null,
-            "statut": "calcule",
+            "statut": "estime",
             "source": "drees_cns",
             "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p21240_p21434 « Soins des orthoptistes en centre de santé et libéral » ; financeurs f110, f120, f200, f300 ; années 2021 à 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
             "date_controle": "2026-12-06",
-            "methode": "Ajusté au financement de « Autres auxiliaires méd. » (2021, organismes complémentaires ; 2021, ménages ; 2022, organismes complémentaires ; 2022, ménages ; 2023, organismes complémentaires ; 2023, ménages ; 2024, organismes complémentaires ; 2024, ménages ; 2025, organismes complémentaires ; 2025, ménages) : l’écart entre l’offreur et la somme de ses sous-postes (report d’un montant négatif publié, arrondis) est réparti entre les membres au prorata de leur montant pour ce financeur."
+            "methode": "Part des centres de santé retirée (catégorie « Structures d’exercice coordonné ») : actes de la profession dans les centres d’après Open DAMIR, portés au champ des comptes de la santé (estimation). Ajusté au financement de « Autres auxiliaires méd. » (2021, organismes complémentaires ; 2021, ménages ; 2022, organismes complémentaires ; 2022, ménages ; 2023, organismes complémentaires ; 2023, ménages ; 2024, organismes complémentaires ; 2024, ménages ; 2025, organismes complémentaires ; 2025, ménages) : l’écart entre l’offreur et la somme de ses sous-postes (report d’un montant négatif publié, arrondis) est réparti entre les membres au prorata de leur montant pour ce financeur."
           }
         },
         {
@@ -1513,19 +2092,19 @@
           },
           "financement": {
             "par_annee": {
-              "2021": {"amo": 0.05683, "etat": 0.000122, "amc": 0.176316, "menages": 0.070711},
-              "2022": {"amo": 0.068662, "etat": 0.000149, "amc": 0.162773, "menages": 0.086955},
-              "2023": {"amo": 0.077129, "etat": 0.000164, "amc": 0.168599, "menages": 0.069618},
-              "2024": {"amo": 0.09932, "etat": 0.000202, "amc": 0.197418, "menages": 0.042395},
-              "2025": {"amo": 0.101356, "etat": 0.000224, "amc": 0.250153, "menages": 0.006781}
+              "2021": {"amo": 0.056489, "etat": 0.000122, "amc": 0.176975, "menages": 0.07066},
+              "2022": {"amo": 0.068277, "etat": 0.000149, "amc": 0.163338, "menages": 0.086891},
+              "2023": {"amo": 0.076661, "etat": 0.000164, "amc": 0.168909, "menages": 0.069548},
+              "2024": {"amo": 0.09874, "etat": 0.000202, "amc": 0.197399, "menages": 0.042295},
+              "2025": {"amo": 0.100723, "etat": 0.000224, "amc": 0.250049, "menages": 0.006681}
             },
             "unite": "Md€",
             "annee": null,
-            "statut": "calcule",
+            "statut": "estime",
             "source": "drees_cns",
             "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p21250_p21435 « Soins des pédicures-podologues en centre de santé et libéral » ; financeurs f110, f120, f200, f300 ; années 2021 à 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
             "date_controle": "2026-12-06",
-            "methode": "Ajusté au financement de « Autres auxiliaires méd. » (2021, organismes complémentaires ; 2021, ménages ; 2022, organismes complémentaires ; 2022, ménages ; 2023, organismes complémentaires ; 2023, ménages ; 2024, organismes complémentaires ; 2024, ménages ; 2025, organismes complémentaires ; 2025, ménages) : l’écart entre l’offreur et la somme de ses sous-postes (report d’un montant négatif publié, arrondis) est réparti entre les membres au prorata de leur montant pour ce financeur."
+            "methode": "Part des centres de santé retirée (catégorie « Structures d’exercice coordonné ») : actes de la profession dans les centres d’après Open DAMIR, portés au champ des comptes de la santé (estimation). Ajusté au financement de « Autres auxiliaires méd. » (2021, organismes complémentaires ; 2021, ménages ; 2022, organismes complémentaires ; 2022, ménages ; 2023, organismes complémentaires ; 2023, ménages ; 2024, organismes complémentaires ; 2024, ménages ; 2025, organismes complémentaires ; 2025, ménages) : l’écart entre l’offreur et la somme de ses sous-postes (report d’un montant négatif publié, arrondis) est réparti entre les membres au prorata de leur montant pour ce financeur."
           }
         },
         {
@@ -1537,11 +2116,11 @@
           },
           "financement": {
             "par_annee": {
-              "2021": {"amo": 0.000469, "etat": 0, "amc": 0, "menages": 1.548893},
-              "2022": {"amo": 0.010099, "etat": 0.000016, "amc": 0.000001, "menages": 1.721427},
-              "2023": {"amo": 0.01977, "etat": 0.000026, "amc": 0.000006, "menages": 1.883799},
-              "2024": {"amo": 0.044361, "etat": 0.000049, "amc": 0.000018, "menages": 2.031877},
-              "2025": {"amo": 0.104352, "etat": 0.000147, "amc": 0.000038, "menages": 2.071226}
+              "2021": {"amo": 0.000469, "etat": 0, "amc": 0, "menages": 1.548725},
+              "2022": {"amo": 0.010099, "etat": 0.000016, "amc": 0.000001, "menages": 1.721301},
+              "2023": {"amo": 0.01977, "etat": 0.000026, "amc": 0.000007, "menages": 1.883694},
+              "2024": {"amo": 0.044361, "etat": 0.000049, "amc": 0.000017, "menages": 2.031615},
+              "2025": {"amo": 0.104352, "etat": 0.000147, "amc": 0.000037, "menages": 2.070759}
             },
             "unite": "Md€",
             "annee": null,
@@ -1622,6 +2201,18 @@
       "libelle": "Autres établissements publics",
       "vers": "ch",
       "note": "Nœud de niveau 1 jusqu’à la version 0.8.0, sans équivalent dans les sources (l’ATIH ne distingue pas cette catégorie) : compris depuis dans « Centres hospitaliers »."
+    },
+    {
+      "id": "mode.mg.structures",
+      "libelle": "Structures territoriales de santé (CPTS et MSP), mode de rémunération des médecins généralistes",
+      "vers": "agg_exercice_coordonne",
+      "note": "Mode de rémunération jusqu’à la version 0.30.0. Depuis la version 0.31.0, ces rémunérations forment le total des maisons de santé et des CPTS, dans la catégorie « Structures d’exercice coordonné » : le lien mène à cette catégorie."
+    },
+    {
+      "id": "mode.ms.structures",
+      "libelle": "Structures territoriales de santé (CPTS et MSP), mode de rémunération des médecins spécialistes",
+      "vers": "agg_exercice_coordonne",
+      "note": "Mode de rémunération jusqu’à la version 0.30.0. Depuis la version 0.31.0, ces rémunérations forment le total des maisons de santé et des CPTS, dans la catégorie « Structures d’exercice coordonné » : le lien mène à cette catégorie."
     }
   ],
   "postes_hors_csbm": [
@@ -1713,7 +2304,16 @@
       {
         "id": "so_ville",
         "libelle": "Soins de ville",
-        "postes": ["agg_med", "agg_paramed", "agg_biologie", "agg_transport", "agg_pharma", "agg_biens", "ij"]
+        "postes": [
+          "agg_med",
+          "agg_paramed",
+          "agg_exercice_coordonne",
+          "agg_biologie",
+          "agg_transport",
+          "agg_pharma",
+          "agg_biens",
+          "ij"
+        ]
       },
       {
         "id": "so_etab",
@@ -1752,6 +2352,12 @@
       },
       {"id": "agg_med", "libelle": "Médecins libéraux", "categorie": "ville", "assiette": "regroupement"},
       {"id": "agg_paramed", "libelle": "Autres PS libéraux", "categorie": "ville", "assiette": "regroupement"},
+      {
+        "id": "agg_exercice_coordonne",
+        "libelle": "Structures d’exercice coordonné",
+        "categorie": "coordonne",
+        "assiette": "regroupement"
+      },
       {
         "id": "agg_biologie",
         "libelle": "Laboratoires de biologie",
@@ -1808,19 +2414,19 @@
             "description": "Consultations, visites, téléconsultations et actes techniques, dépassements compris, facturés en cabinet libéral ou en centre de santé.",
             "financement": {
               "par_annee": {
-                "2021": {"amo": 5.831975, "etat": 0.041622, "amc": 1.580003, "menages": 0.477537},
-                "2022": {"amo": 6.007457, "etat": 0.043347, "amc": 1.538019, "menages": 0.559189},
-                "2023": {"amo": 5.92936, "etat": 0.044255, "amc": 1.58501, "menages": 0.588877},
-                "2024": {"amo": 6.102691, "etat": 0.046606, "amc": 1.695503, "menages": 0.748449},
-                "2025": {"amo": 6.523726, "etat": 0.048954, "amc": 1.788303, "menages": 0.782022}
+                "2021": {"amo": 5.488569, "etat": 0.041622, "amc": 1.545623, "menages": 0.465024},
+                "2022": {"amo": 5.616707, "etat": 0.043347, "amc": 1.494242, "menages": 0.543256},
+                "2023": {"amo": 5.477296, "etat": 0.044255, "amc": 1.514303, "menages": 0.563143},
+                "2024": {"amo": 5.559623, "etat": 0.046606, "amc": 1.602271, "menages": 0.714517},
+                "2025": {"amo": 5.956273, "etat": 0.048954, "amc": 1.69114, "menages": 0.746659}
               },
               "unite": "Md€",
               "annee": null,
-              "statut": "calcule",
+              "statut": "estime",
               "source": "drees_cns_2026_ouvrage",
               "reference": "fiche 11 : p. 90 du PDF, ligne « Honoraires… ».",
               "date_controle": "2026-12-07",
-              "methode": "Calculé par différence : financement de l’offreur moins celui de ses autres modes, financeur par financeur. Le montant obtenu égale, aux arrondis près, celui du tableau cité.",
+              "methode": "Calculé par différence : financement de l’offreur moins celui de ses autres modes, financeur par financeur. Le montant obtenu égale, aux arrondis près, celui du tableau cité. Les soins en centre de santé sont retirés de ce mode (catégorie « Structures d’exercice coordonné »), et la ligne « Structures territoriales de santé (CPTS et MSP) » sort des modes de l’offreur : la part des forfaits, contrats et cotisations versés aux centres, que la DREES ne ventile pas, reste comptée dans les autres modes (estimation).",
               "verifications": [
                 {
                   "source": "drees_cns",
@@ -1939,37 +2545,6 @@
               "statut": "calcule",
               "source": "drees_cns_2026_ouvrage",
               "reference": "fiche 11 : p. 92 du PDF, ligne « Aide à l’embauche… ».",
-              "date_controle": "2026-12-07",
-              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale.",
-              "verifications": [
-                {
-                  "source": "drees_cns",
-                  "controle": "Somme des modes égale au financement de l’offreur dans le jeu « cns_financement », financeur par financeur ; total publié du tableau égal au montant de l’offreur à 6 M€ près (contrôles de l’import)."
-                }
-              ]
-            }
-          },
-          {
-            "id": "structures",
-            "libelle": "Structures territoriales de santé (CPTS et MSP)",
-            "court": "CPTS et MSP",
-            "groupe": "forfaits",
-            "regle": "amo",
-            "exercice_coordonne": true,
-            "description": "Rémunérations liées aux maisons de santé pluriprofessionnelles (MSP) et aux communautés professionnelles territoriales de santé (CPTS), notamment au titre de leurs accords conventionnels interprofessionnels (ACI MSP, ACI CPTS), pour la part que les comptes de la santé rattachent aux médecins généralistes. Les comptes de la santé ne publient pas le total de ces accords, toutes professions confondues.",
-            "financement": {
-              "par_annee": {
-                "2021": {"amo": 0.037, "etat": 0, "amc": 0, "menages": 0},
-                "2022": {"amo": 0.061, "etat": 0, "amc": 0, "menages": 0},
-                "2023": {"amo": 0.073, "etat": 0, "amc": 0, "menages": 0},
-                "2024": {"amo": 0.095, "etat": 0, "amc": 0, "menages": 0},
-                "2025": {"amo": 0.066, "etat": 0, "amc": 0, "menages": 0}
-              },
-              "unite": "Md€",
-              "annee": null,
-              "statut": "calcule",
-              "source": "drees_cns_2026_ouvrage",
-              "reference": "fiche 11 : p. 92 du PDF, ligne « Structures territoriales… ».",
               "date_controle": "2026-12-07",
               "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale.",
               "verifications": [
@@ -2148,11 +2723,11 @@
             "description": "Consultations, visites et actes techniques des médecins spécialistes en ville (cabinet libéral, centre de santé), dépassements compris, hors radiologues et médecins nucléaires.",
             "financement": {
               "par_annee": {
-                "2021": {"amo": 6.315428, "etat": 0.031249, "amc": 1.701625, "menages": 0.850077},
-                "2022": {"amo": 6.613718, "etat": 0.032963, "amc": 1.718459, "menages": 0.947501},
-                "2023": {"amo": 7.003762, "etat": 0.035477, "amc": 1.818656, "menages": 1.072473},
-                "2024": {"amo": 7.338081, "etat": 0.038111, "amc": 2.038461, "menages": 1.093589},
-                "2025": {"amo": 7.700089, "etat": 0.038745, "amc": 2.100256, "menages": 1.251684}
+                "2021": {"amo": 6.151079, "etat": 0.031249, "amc": 1.665594, "menages": 0.836964},
+                "2022": {"amo": 6.410735, "etat": 0.032963, "amc": 1.673972, "menages": 0.93131},
+                "2023": {"amo": 6.777109, "etat": 0.035477, "amc": 1.766337, "menages": 1.053432},
+                "2024": {"amo": 7.093187, "etat": 0.038111, "amc": 1.97901, "menages": 1.071952},
+                "2025": {"amo": 7.444083, "etat": 0.038745, "amc": 2.037123, "menages": 1.228706}
               },
               "unite": "Md€",
               "annee": null,
@@ -2160,7 +2735,7 @@
               "source": "drees_cns_2026_ouvrage",
               "reference": "fiche 12 : p. 96 du PDF, ligne « Honoraires… ».",
               "date_controle": "2026-12-07",
-              "methode": "Calculé par différence avec les autres modes, puis partagé entre « Honoraires », « Honoraires d’imagerie », « Forfaits techniques » au prorata de leurs montants publiés ; même structure de financement supposée pour chacun (hypothèse).",
+              "methode": "Calculé par différence avec les autres modes, puis partagé entre « Honoraires », « Honoraires d’imagerie », « Forfaits techniques » au prorata de leurs montants publiés ; même structure de financement supposée pour chacun (hypothèse). Les soins en centre de santé sont retirés de ce mode (catégorie « Structures d’exercice coordonné »), et la ligne « Structures territoriales de santé (CPTS et MSP) » sort des modes de l’offreur : la part des forfaits, contrats et cotisations versés aux centres, que la DREES ne ventile pas, reste comptée dans les autres modes (estimation).",
               "verifications": [
                 {
                   "source": "drees_cns",
@@ -2178,11 +2753,11 @@
             "description": "Honoraires des radiologues et des médecins nucléaires (fiche 19 des comptes de la santé).",
             "financement": {
               "par_annee": {
-                "2021": {"amo": 2.206638, "etat": 0.010919, "amc": 0.594555, "menages": 0.297021},
-                "2022": {"amo": 2.275596, "etat": 0.011342, "amc": 0.591274, "menages": 0.326009},
-                "2023": {"amo": 2.40135, "etat": 0.012164, "amc": 0.623555, "menages": 0.367714},
-                "2024": {"amo": 2.485366, "etat": 0.012908, "amc": 0.690415, "menages": 0.370393},
-                "2025": {"amo": 2.571094, "etat": 0.012937, "amc": 0.701285, "menages": 0.417943}
+                "2021": {"amo": 2.149214, "etat": 0.010919, "amc": 0.581966, "menages": 0.292439},
+                "2022": {"amo": 2.205755, "etat": 0.011342, "amc": 0.575967, "menages": 0.320438},
+                "2023": {"amo": 2.323639, "etat": 0.012164, "amc": 0.605616, "menages": 0.361186},
+                "2024": {"amo": 2.402422, "etat": 0.012908, "amc": 0.670279, "menages": 0.363064},
+                "2025": {"amo": 2.485612, "etat": 0.012937, "amc": 0.680204, "menages": 0.41027}
               },
               "unite": "Md€",
               "annee": null,
@@ -2190,7 +2765,7 @@
               "source": "drees_cns_2026_ouvrage",
               "reference": "fiche 12 : p. 134 du PDF, ligne « Honoraires… ».",
               "date_controle": "2026-12-07",
-              "methode": "Calculé par différence avec les autres modes, puis partagé entre « Honoraires », « Honoraires d’imagerie », « Forfaits techniques » au prorata de leurs montants publiés ; même structure de financement supposée pour chacun (hypothèse).",
+              "methode": "Calculé par différence avec les autres modes, puis partagé entre « Honoraires », « Honoraires d’imagerie », « Forfaits techniques » au prorata de leurs montants publiés ; même structure de financement supposée pour chacun (hypothèse). Les soins en centre de santé sont retirés de ce mode (catégorie « Structures d’exercice coordonné »), et la ligne « Structures territoriales de santé (CPTS et MSP) » sort des modes de l’offreur : la part des forfaits, contrats et cotisations versés aux centres, que la DREES ne ventile pas, reste comptée dans les autres modes (estimation).",
               "verifications": [
                 {
                   "source": "drees_cns",
@@ -2208,11 +2783,11 @@
             "description": "Forfaits techniques rémunérant l’équipement lourd (scanner, IRM, tomographie par émission de positons), facturés en sus des honoraires.",
             "financement": {
               "par_annee": {
-                "2021": {"amo": 0.943268, "etat": 0.004667, "amc": 0.254154, "menages": 0.126967},
-                "2022": {"amo": 1.013507, "etat": 0.005051, "amc": 0.263342, "menages": 0.145198},
-                "2023": {"amo": 1.10582, "etat": 0.005602, "amc": 0.287146, "menages": 0.169333},
-                "2024": {"amo": 1.230463, "etat": 0.006391, "amc": 0.341813, "menages": 0.183375},
-                "2025": {"amo": 1.296309, "etat": 0.006523, "amc": 0.353578, "menages": 0.21072}
+                "2021": {"amo": 0.918721, "etat": 0.004667, "amc": 0.248772, "menages": 0.125008},
+                "2022": {"amo": 0.982401, "etat": 0.005051, "amc": 0.256525, "menages": 0.142717},
+                "2023": {"amo": 1.070034, "etat": 0.005602, "amc": 0.278886, "menages": 0.166325},
+                "2024": {"amo": 1.189399, "etat": 0.006391, "amc": 0.331844, "menages": 0.179747},
+                "2025": {"amo": 1.25321, "etat": 0.006523, "amc": 0.34295, "menages": 0.206853}
               },
               "unite": "Md€",
               "annee": null,
@@ -2220,7 +2795,7 @@
               "source": "drees_cns_2026_ouvrage",
               "reference": "fiche 12 : p. 134 du PDF, ligne « Forfaits techniques… ».",
               "date_controle": "2026-12-07",
-              "methode": "Calculé par différence avec les autres modes, puis partagé entre « Honoraires », « Honoraires d’imagerie », « Forfaits techniques » au prorata de leurs montants publiés ; même structure de financement supposée pour chacun (hypothèse).",
+              "methode": "Calculé par différence avec les autres modes, puis partagé entre « Honoraires », « Honoraires d’imagerie », « Forfaits techniques » au prorata de leurs montants publiés ; même structure de financement supposée pour chacun (hypothèse). Les soins en centre de santé sont retirés de ce mode (catégorie « Structures d’exercice coordonné »), et la ligne « Structures territoriales de santé (CPTS et MSP) » sort des modes de l’offreur : la part des forfaits, contrats et cotisations versés aux centres, que la DREES ne ventile pas, reste comptée dans les autres modes (estimation).",
               "verifications": [
                 {
                   "source": "drees_cns",
@@ -2249,37 +2824,6 @@
               "statut": "calcule",
               "source": "drees_cns_2026_ouvrage",
               "reference": "fiche 12 : p. 99 du PDF, ligne « Rémunérations sur objectifs… ».",
-              "date_controle": "2026-12-07",
-              "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale.",
-              "verifications": [
-                {
-                  "source": "drees_cns",
-                  "controle": "Somme des modes égale au financement de l’offreur dans le jeu « cns_financement », financeur par financeur ; total publié du tableau égal au montant de l’offreur à 6 M€ près (contrôles de l’import)."
-                }
-              ]
-            }
-          },
-          {
-            "id": "structures",
-            "libelle": "Structures territoriales de santé (CPTS et MSP)",
-            "court": "CPTS et MSP",
-            "groupe": "forfaits",
-            "regle": "amo",
-            "exercice_coordonne": true,
-            "description": "Rémunérations liées aux MSP et aux CPTS, notamment au titre de leurs accords conventionnels interprofessionnels (ACI), pour la part que les comptes de la santé rattachent aux médecins spécialistes.",
-            "financement": {
-              "par_annee": {
-                "2021": {"amo": 0.02, "etat": 0, "amc": 0, "menages": 0},
-                "2022": {"amo": 0.037, "etat": 0, "amc": 0, "menages": 0},
-                "2023": {"amo": 0.051, "etat": 0, "amc": 0, "menages": 0},
-                "2024": {"amo": 0.069, "etat": 0, "amc": 0, "menages": 0},
-                "2025": {"amo": 0.056, "etat": 0, "amc": 0, "menages": 0}
-              },
-              "unite": "Md€",
-              "annee": null,
-              "statut": "calcule",
-              "source": "drees_cns_2026_ouvrage",
-              "reference": "fiche 12 : p. 99 du PDF, ligne « Structures territoriales… ».",
               "date_controle": "2026-12-07",
               "methode": "Montant publié par la DREES (tableau cité), versé par l’Assurance maladie : financé par la Sécurité sociale.",
               "verifications": [
@@ -2517,11 +3061,11 @@
             "description": "Actes et consultations des sages-femmes en ville.",
             "financement": {
               "par_annee": {
-                "2021": {"amo": 0.426159, "etat": 0.003224, "amc": 0.045039, "menages": 0},
-                "2022": {"amo": 0.451204, "etat": 0.003597, "amc": 0.053243, "menages": 0},
-                "2023": {"amo": 0.475605, "etat": 0.003995, "amc": 0.06326, "menages": 0},
-                "2024": {"amo": 0.534432, "etat": 0.004679, "amc": 0.071233, "menages": 0},
-                "2025": {"amo": 0.578454, "etat": 0.005067, "amc": 0.079317, "menages": 0}
+                "2021": {"amo": 0.419983, "etat": 0.003224, "amc": 0.043847, "menages": 0},
+                "2022": {"amo": 0.442184, "etat": 0.003597, "amc": 0.051461, "menages": 0},
+                "2023": {"amo": 0.464037, "etat": 0.003995, "amc": 0.060836, "menages": 0},
+                "2024": {"amo": 0.520282, "etat": 0.004679, "amc": 0.068359, "menages": 0},
+                "2025": {"amo": 0.562767, "etat": 0.005067, "amc": 0.07618, "menages": 0}
               },
               "unite": "Md€",
               "annee": null,
@@ -2529,7 +3073,7 @@
               "source": "drees_cns_2026_ouvrage",
               "reference": "fiche 13 : p. 104 du PDF, ligne « Honoraires… ».",
               "date_controle": "2026-12-07",
-              "methode": "Calculé par différence avec les autres modes, puis partagé entre « Honoraires », « IVG en ville » au prorata de leurs montants publiés ; même structure de financement supposée pour chacun (hypothèse).",
+              "methode": "Calculé par différence avec les autres modes, puis partagé entre « Honoraires », « IVG en ville » au prorata de leurs montants publiés ; même structure de financement supposée pour chacun (hypothèse). Les soins en centre de santé sont retirés de ce mode (catégorie « Structures d’exercice coordonné ») : la part des forfaits, contrats et cotisations versés aux centres, que la DREES ne ventile pas, reste comptée dans les autres modes (estimation).",
               "verifications": [
                 {
                   "source": "drees_cns",
@@ -2547,11 +3091,11 @@
             "description": "Interruptions volontaires de grossesse médicamenteuses réalisées en ville, rémunérées par forfait.",
             "financement": {
               "par_annee": {
-                "2021": {"amo": 0.001798, "etat": 0.000014, "amc": 0.00019, "menages": 0},
-                "2022": {"amo": 0.002665, "etat": 0.000021, "amc": 0.000314, "menages": 0},
-                "2023": {"amo": 0.00351, "etat": 0.000029, "amc": 0.000467, "menages": 0},
-                "2024": {"amo": 0.004381, "etat": 0.000038, "amc": 0.000584, "menages": 0},
-                "2025": {"amo": 0.005243, "etat": 0.000046, "amc": 0.000719, "menages": 0}
+                "2021": {"amo": 0.001772, "etat": 0.000014, "amc": 0.000185, "menages": 0},
+                "2022": {"amo": 0.002611, "etat": 0.000021, "amc": 0.000304, "menages": 0},
+                "2023": {"amo": 0.003425, "etat": 0.000029, "amc": 0.000449, "menages": 0},
+                "2024": {"amo": 0.004265, "etat": 0.000038, "amc": 0.00056, "menages": 0},
+                "2025": {"amo": 0.005101, "etat": 0.000046, "amc": 0.00069, "menages": 0}
               },
               "unite": "Md€",
               "annee": null,
@@ -2559,7 +3103,7 @@
               "source": "drees_cns_2026_ouvrage",
               "reference": "fiche 13 : p. 104 du PDF.",
               "date_controle": "2026-12-07",
-              "methode": "Calculé par différence avec les autres modes, puis partagé entre « Honoraires », « IVG en ville » au prorata de leurs montants publiés ; même structure de financement supposée pour chacun (hypothèse).",
+              "methode": "Calculé par différence avec les autres modes, puis partagé entre « Honoraires », « IVG en ville » au prorata de leurs montants publiés ; même structure de financement supposée pour chacun (hypothèse). Les soins en centre de santé sont retirés de ce mode (catégorie « Structures d’exercice coordonné ») : la part des forfaits, contrats et cotisations versés aux centres, que la DREES ne ventile pas, reste comptée dans les autres modes (estimation).",
               "verifications": [
                 {
                   "source": "drees_cns",
@@ -2644,19 +3188,19 @@
             "description": "Honoraires des chirurgiens-dentistes, des orthodontistes et des médecins spécialistes des soins dentaires : soins conservateurs et prothèses, dépassements compris.",
             "financement": {
               "par_annee": {
-                "2021": {"amo": 5.259898, "etat": 0.025519, "amc": 6.364201, "menages": 2.30947},
-                "2022": {"amo": 5.411163, "etat": 0.029042, "amc": 6.352606, "menages": 2.507903},
-                "2023": {"amo": 5.65996, "etat": 0.033959, "amc": 6.693836, "menages": 2.560125},
-                "2024": {"amo": 5.588355, "etat": 0.037223, "amc": 7.298022, "menages": 2.451689},
-                "2025": {"amo": 5.910454, "etat": 0.037227, "amc": 7.482755, "menages": 2.388567}
+                "2021": {"amo": 4.322806, "etat": 0.025519, "amc": 5.672942, "menages": 2.057881},
+                "2022": {"amo": 4.370799, "etat": 0.029042, "amc": 5.588267, "menages": 2.229716},
+                "2023": {"amo": 4.501553, "etat": 0.033959, "amc": 5.858051, "menages": 2.255934},
+                "2024": {"amo": 4.401788, "etat": 0.037223, "amc": 6.391517, "menages": 2.12176},
+                "2025": {"amo": 4.644538, "etat": 0.037227, "amc": 6.570754, "menages": 2.056637}
               },
               "unite": "Md€",
               "annee": null,
-              "statut": "calcule",
+              "statut": "estime",
               "source": "drees_cns_2026_ouvrage",
               "reference": "fiche 14 : p. 108 du PDF, ligne « Honoraires… ».",
               "date_controle": "2026-12-07",
-              "methode": "Calculé par différence : financement de l’offreur moins celui de ses autres modes, financeur par financeur. Le montant obtenu égale, aux arrondis près, celui du tableau cité.",
+              "methode": "Calculé par différence : financement de l’offreur moins celui de ses autres modes, financeur par financeur. Le montant obtenu égale, aux arrondis près, celui du tableau cité. Les soins en centre de santé sont retirés de ce mode (catégorie « Structures d’exercice coordonné ») : la part des forfaits, contrats et cotisations versés aux centres, que la DREES ne ventile pas, reste comptée dans les autres modes (estimation).",
               "verifications": [
                 {
                   "source": "drees_cns",
@@ -2741,11 +3285,11 @@
             "description": "Actes infirmiers (soins techniques, bilans de soins infirmiers) facturés en ville.",
             "financement": {
               "par_annee": {
-                "2021": {"amo": 4.157552, "etat": 0.023573, "amc": 0.265012, "menages": 0.09872},
-                "2022": {"amo": 4.170869, "etat": 0.024731, "amc": 0.27755, "menages": 0.095997},
-                "2023": {"amo": 4.096307, "etat": 0.025536, "amc": 0.303233, "menages": 0.082918},
-                "2024": {"amo": 3.983452, "etat": 0.025448, "amc": 0.298499, "menages": 0.106901},
-                "2025": {"amo": 3.891535, "etat": 0.024615, "amc": 0.298385, "menages": 0.101866}
+                "2021": {"amo": 3.985117, "etat": 0.023573, "amc": 0.254189, "menages": 0.094781},
+                "2022": {"amo": 4.005827, "etat": 0.024731, "amc": 0.267523, "menages": 0.092347},
+                "2023": {"amo": 3.942558, "etat": 0.025536, "amc": 0.293729, "menages": 0.079459},
+                "2024": {"amo": 3.825917, "etat": 0.025448, "amc": 0.28906, "menages": 0.103465},
+                "2025": {"amo": 3.738151, "etat": 0.024615, "amc": 0.289215, "menages": 0.098529}
               },
               "unite": "Md€",
               "annee": null,
@@ -2753,7 +3297,7 @@
               "source": "drees_cns_2026_ouvrage",
               "reference": "fiche 15 : p. 117 du PDF, ligne « Soins des infirmières… ».",
               "date_controle": "2026-12-07",
-              "methode": "Calculé par différence avec les autres modes, puis partagé entre « Soins infirmiers », « Frais de déplacement » au prorata de leurs montants publiés ; même structure de financement supposée pour chacun (hypothèse).",
+              "methode": "Calculé par différence avec les autres modes, puis partagé entre « Soins infirmiers », « Frais de déplacement » au prorata de leurs montants publiés ; même structure de financement supposée pour chacun (hypothèse). Les soins en centre de santé sont retirés de ce mode (catégorie « Structures d’exercice coordonné ») : la part des forfaits, contrats et cotisations versés aux centres, que la DREES ne ventile pas, reste comptée dans les autres modes (estimation).",
               "verifications": [
                 {
                   "source": "drees_cns",
@@ -2771,11 +3315,11 @@
             "description": "Indemnités forfaitaires et kilométriques de déplacement au domicile des patients.",
             "financement": {
               "par_annee": {
-                "2021": {"amo": 1.051051, "etat": 0.00596, "amc": 0.066997, "menages": 0.024957},
-                "2022": {"amo": 1.056182, "etat": 0.006263, "amc": 0.070283, "menages": 0.024309},
-                "2023": {"amo": 1.023395, "etat": 0.00638, "amc": 0.075758, "menages": 0.020716},
-                "2024": {"amo": 1.085657, "etat": 0.006936, "amc": 0.081353, "menages": 0.029135},
-                "2025": {"amo": 1.034196, "etat": 0.006541, "amc": 0.079297, "menages": 0.027072}
+                "2021": {"amo": 1.007459, "etat": 0.00596, "amc": 0.06426, "menages": 0.023961},
+                "2022": {"amo": 1.014389, "etat": 0.006263, "amc": 0.067744, "menages": 0.023385},
+                "2023": {"amo": 0.984984, "etat": 0.00638, "amc": 0.073383, "menages": 0.019851},
+                "2024": {"amo": 1.042723, "etat": 0.006936, "amc": 0.078781, "menages": 0.028199},
+                "2025": {"amo": 0.993434, "etat": 0.006541, "amc": 0.076861, "menages": 0.026185}
               },
               "unite": "Md€",
               "annee": null,
@@ -2783,7 +3327,7 @@
               "source": "drees_cns_2026_ouvrage",
               "reference": "fiche 15 : p. 117 du PDF, ligne « Frais de déplacement… ».",
               "date_controle": "2026-12-07",
-              "methode": "Calculé par différence avec les autres modes, puis partagé entre « Soins infirmiers », « Frais de déplacement » au prorata de leurs montants publiés ; même structure de financement supposée pour chacun (hypothèse).",
+              "methode": "Calculé par différence avec les autres modes, puis partagé entre « Soins infirmiers », « Frais de déplacement » au prorata de leurs montants publiés ; même structure de financement supposée pour chacun (hypothèse). Les soins en centre de santé sont retirés de ce mode (catégorie « Structures d’exercice coordonné ») : la part des forfaits, contrats et cotisations versés aux centres, que la DREES ne ventile pas, reste comptée dans les autres modes (estimation).",
               "verifications": [
                 {
                   "source": "drees_cns",
@@ -2868,19 +3412,19 @@
             "description": "Actes de masso-kinésithérapie facturés en ville.",
             "financement": {
               "par_annee": {
-                "2021": {"amo": 3.41273, "etat": 0.016449, "amc": 1.000662, "menages": 0.601689},
-                "2022": {"amo": 3.518859, "etat": 0.017144, "amc": 1.128389, "menages": 0.53853},
-                "2023": {"amo": 3.818546, "etat": 0.018992, "amc": 1.195303, "menages": 0.644769},
-                "2024": {"amo": 4.058267, "etat": 0.020709, "amc": 1.189333, "menages": 0.825284},
-                "2025": {"amo": 4.261108, "etat": 0.021698, "amc": 1.274221, "menages": 0.872113}
+                "2021": {"amo": 3.408596, "etat": 0.016449, "amc": 0.999625, "menages": 0.601312},
+                "2022": {"amo": 3.514826, "etat": 0.017144, "amc": 1.127321, "menages": 0.538141},
+                "2023": {"amo": 3.813441, "etat": 0.018992, "amc": 1.194083, "menages": 0.644325},
+                "2024": {"amo": 4.052583, "etat": 0.020709, "amc": 1.187862, "menages": 0.824749},
+                "2025": {"amo": 4.254121, "etat": 0.021698, "amc": 1.27222, "menages": 0.871385}
               },
               "unite": "Md€",
               "annee": null,
-              "statut": "calcule",
+              "statut": "estime",
               "source": "drees_cns_2026_ouvrage",
               "reference": "fiche 16 : p. 120 du PDF, ligne « Honoraires… ».",
               "date_controle": "2026-12-07",
-              "methode": "Calculé par différence : financement de l’offreur moins celui de ses autres modes, financeur par financeur. Le montant obtenu égale, aux arrondis près, celui du tableau cité.",
+              "methode": "Calculé par différence : financement de l’offreur moins celui de ses autres modes, financeur par financeur. Le montant obtenu égale, aux arrondis près, celui du tableau cité. Les soins en centre de santé sont retirés de ce mode (catégorie « Structures d’exercice coordonné ») : la part des forfaits, contrats et cotisations versés aux centres, que la DREES ne ventile pas, reste comptée dans les autres modes (estimation).",
               "verifications": [
                 {
                   "source": "drees_cns",
@@ -4565,6 +5109,10 @@
       {
         "offreurs": ["autres_ps"],
         "motif": "Les soins des autres auxiliaires médicaux sont payés à l’acte. La fiche 17 des comptes de la santé les décompose par profession (psychologues, orthophonistes, orthoptistes, pédicures-podologues, ergothérapeutes, psychomotriciens, diététiciens : tableau 1, p. 123 du PDF de l’ouvrage) et, pour 2025 seulement, par financeur (tableau 3, p. 126 : l’Assurance maladie finance 7 % des soins de psychologues, par le dispositif Mon Soutien Psy, et rien des soins d’ergothérapeutes, de psychomotriciens et de diététiciens) ; elle ne publie ni contrats et assimilés ni prise en charge des cotisations."
+      },
+      {
+        "offreurs": ["msp", "cpts", "cds_infirmiers", "cds_dentaires", "cds_medicaux"],
+        "motif": "Structures d’exercice coordonné : les maisons de santé et les CPTS sont rémunérées par leur accord conventionnel interprofessionnel (un seul mode ; la part que la DREES rattache aux médecins figure dans les contrats et assimilés des généralistes et des spécialistes : fiche 11, tableau 2, p. 92 du PDF de l’ouvrage, et fiche 12, tableau 3, p. 99) ; les centres de santé, par les actes de leurs praticiens salariés, la rémunération spécifique de l’accord national, le forfait patientèle médecin traitant, la ROSP et la prise en charge des cotisations. L’édition 2026 des comptes de la santé ne publie plus ce détail (la fiche des centres de santé de l’édition 2025, tableau 1, le donnait pour l’ensemble des centres, sans type de centre) ; la fiche de chaque membre donne la part des actes et des forfaits lue dans Open DAMIR."
       },
       {
         "offreurs": ["opticiens", "audio", "distrib_dm"],

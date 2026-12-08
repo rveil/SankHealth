@@ -23,7 +23,7 @@
       "rubrique": "inexplique",
       "titre": "Accords des maisons de santé et des CPTS : reste non rattaché par la DREES",
       "date": "2026-12-08",
-      "constat": "En 2022, les comptes de la santé rattachent {rattache_mg} aux généralistes et {rattache_ms} aux spécialistes au titre des « structures territoriales de santé (CPTS et MSP) », soit {rattache}. Les montants versés la même année au titre des deux accords conventionnels interprofessionnels sont nettement supérieurs : {aci_msp} pour les maisons de santé et {aci_cpts} pour les CPTS. Le reste, {reste}, n’est rattaché à aucun poste publié.",
+      "constat": "En 2022, les comptes de la santé rattachent {rattache_mg} aux généralistes et {rattache_ms} aux spécialistes au titre des « structures territoriales de santé (CPTS et MSP) », soit {rattache} : c’est le total que le site retient pour les maisons de santé et les CPTS, à CSBM constante. Les montants versés la même année au titre des deux accords conventionnels interprofessionnels sont nettement supérieurs : {aci_msp} pour les maisons de santé et {aci_cpts} pour les CPTS. Le reste, {reste}, n’est rattaché à aucun poste publié : le site ne le reprend pas et l’affiche comme repère hors champ dans les fiches des deux membres.",
       "montants": {
         "rattache_mg": {
           "libelle": "Généralistes : structures territoriales de santé (CPTS et MSP), 2022",
@@ -34,8 +34,7 @@
           "source": "drees_cns_2026_ouvrage",
           "reference": "Fiche 11, tableau 2, ligne « Structures territoriales de santé (CPTS et MSP) » ; mode de rémunération repris dans data/consommation.json.",
           "date_controle": "2026-12-07",
-          "reprend": "consommation.modes_remuneration.groupes[offreur=mg].modes[id=structures].financement.par_annee.2022.amo",
-          "methode": "Montant du mode de rémunération, financé par la Sécurité sociale."
+          "methode": "Ligne publiée par la DREES ; le site la reprend dans le total des maisons de santé et des CPTS (structures d’exercice coordonné)."
         },
         "rattache_ms": {
           "libelle": "Spécialistes : structures territoriales de santé (CPTS et MSP), 2022",
@@ -46,8 +45,7 @@
           "source": "drees_cns_2026_ouvrage",
           "reference": "Fiche 12, tableau 3, ligne « Structures territoriales de santé (CPTS et MSP) » ; mode de rémunération repris dans data/consommation.json.",
           "date_controle": "2026-12-07",
-          "reprend": "consommation.modes_remuneration.groupes[offreur=ms].modes[id=structures].financement.par_annee.2022.amo",
-          "methode": "Montant du mode de rémunération, financé par la Sécurité sociale."
+          "methode": "Ligne publiée par la DREES ; le site la reprend dans le total des maisons de santé et des CPTS (structures d’exercice coordonné)."
         },
         "rattache": {
           "libelle": "Rattaché aux médecins, 2022",
@@ -103,7 +101,7 @@
         "aupres_de": "DREES (bureau des comptes de la santé) ; Assurance Maladie pour les séries des accords"
       },
       "sources": ["drees_cns_2026_ouvrage", "ccomptes_2024_premier_recours"],
-      "blocs": ["mg", "ms"]
+      "blocs": ["msp", "cpts", "agg_exercice_coordonne", "mg", "ms"]
     },
     {
       "id": "hopitaux-ecart-ondam",
@@ -514,7 +512,19 @@
         "aupres_de": "DREES (bureau des comptes de la santé)"
       },
       "sources": ["drees_cns2025_f10", "drees_cns_volume_prix_2026", "drees_cns_2026_ouvrage"],
-      "blocs": ["mg", "ms", "dentistes", "ide", "mk", "sage_femmes", "autres_ps"]
+      "blocs": [
+        "cds_medicaux",
+        "cds_dentaires",
+        "cds_infirmiers",
+        "agg_exercice_coordonne",
+        "mg",
+        "ms",
+        "dentistes",
+        "ide",
+        "mk",
+        "sage_femmes",
+        "autres_ps"
+      ]
     },
     {
       "id": "ame-credits-executes",
@@ -762,6 +772,49 @@
       },
       "sources": ["drees_oc_comptes", "drees_cns"],
       "blocs": ["amc", "amc_mutuelles", "amc_ip", "amc_ea"]
+    },
+    {
+      "id": "centres-sante-types",
+      "rubrique": "non_disponible",
+      "titre": "Centres de santé : montants par type de centre et par financeur non publiés",
+      "date": "2026-12-08",
+      "constat": "Les comptes de la santé publient le total des soins en centre de santé ({total_2025} en 2025) sans le ventiler par type de centre (médical, polyvalent, dentaire, infirmier) ni par financeur. Le site estime les trois types de centres à partir d’Open DAMIR, qui ne donne pas non plus le type de centre : les centres médicaux et polyvalents reçoivent {cle_igas} des actes, part calculée par l’IGAS sur les centres qui déclarent leurs données, et le reste des actes dentaires et infirmiers forme les centres dentaires et infirmiers. Les parts des complémentaires et des ménages, absentes d’Open DAMIR, suivent la structure publiée pour l’ensemble des centres en 2024.",
+      "montants": {
+        "total_2025": {
+          "libelle": "Centres de santé (poste p21400), 2025",
+          "valeur": 4.060377,
+          "unite": "Md€",
+          "annee": 2025,
+          "statut": "calcule",
+          "source": "drees_cns_volume_prix_2026",
+          "reference": "Poste p21400 « Centres de santé », année 2025 ; extrait sources/drees/cns_partage_volume_prix-centres-sante-2021-2025.csv.",
+          "date_controle": null,
+          "reprend": "consommation.regroupements_offreurs[id=agg_exercice_coordonne].total.dont.centres.par_annee.2025",
+          "methode": "Montant du poste converti en milliards d’euros ; repris du total publié de la catégorie « Structures d’exercice coordonné »."
+        },
+        "cle_igas": {
+          "libelle": "Part des centres médicaux et polyvalents dans les honoraires des centres (clé de l’IGAS)",
+          "valeur": 0.39,
+          "unite": "part",
+          "annee": 2022,
+          "statut": "calcule",
+          "source": "igas_cds_2025",
+          "reference": "Annexes du rapport, tableau 8, p. 23 du PDF (honoraires des centres médicaux et polyvalents, 2021 et 2022), rapportés aux honoraires de l’ensemble des centres (fiche 10 de l’édition 2025 des comptes de la santé, tableau 1) : 39,0 % en 2021 et 38,9 % en 2022.",
+          "date_controle": null,
+          "methode": "Moyenne des deux années, appliquée de 2021 à 2025 (docs/recherche/exercice-coordonne.md, § 7.3)."
+        }
+      },
+      "hypotheses": [
+        "La clé de l’IGAS, établie sur deux années et sur les centres qui déclarent leurs données, sous-estime probablement les centres médicaux et polyvalents.",
+        "Les centres dentaires, plus orientés vers les prothèses sans reste à charge, ont sans doute une part de complémentaires plus élevée que les autres centres : Open DAMIR le suggère (part de l’Assurance maladie plus faible), sans donner la part des complémentaires.",
+        "Les maisons de santé et les CPTS ne sont pas des centres : leur rémunération est un accord conventionnel, dont l’emploi n’est pas publié (montré vers « Autres » dans le diagramme)."
+      ],
+      "verification": {
+        "texte": "Obtenir la série des soins en centre de santé par catégorie de centre et par financeur, dans le champ de l’édition 2026 ; à défaut, la catégorie de centre dans les données ouvertes de l’Assurance Maladie.",
+        "aupres_de": "DREES (bureau des comptes de la santé) ; Assurance Maladie (Open DAMIR)"
+      },
+      "sources": ["drees_cns_volume_prix_2026", "open_damir", "igas_cds_2025", "drees_cns2025_f10"],
+      "blocs": ["agg_exercice_coordonne", "cds_medicaux", "cds_dentaires", "cds_infirmiers"]
     },
     {
       "id": "regimes-prestations",
