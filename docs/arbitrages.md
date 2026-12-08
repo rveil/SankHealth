@@ -44,6 +44,9 @@ Inventaire : 16 points en quatre séries (données et méthodes ; sources et lib
 | 8 déc. 2026 | Vue « Détails » : généralistes, spécialistes et autres auxiliaires médicaux restent au niveau du type (famille de plusieurs types) | 0.31.2 | Validé tel quel | Rien. |
 | 8 déc. 2026 | Vue « Détails » : petits blocs sans place pour leur libellé (État et collectivités, taxis conventionnés) | 0.31.2 | Validé tel quel (même règle qu'en 0.23.0) | Rien. |
 | 8 déc. 2026 | Trois valeurs non contrôlées par nature : profils d'emploi des maisons de santé et des CPTS (« Autres » à 100 %, convention) ; archive des poids du prototype (`organismes.ensembles.2.poids_avant`) | 0.31.4 ; `docs/controles/2026-12-08.md` | Laissées « non contrôlées », avec leur motif | Rien. |
+| 8 déc. 2026 | Exercice coordonné : prise en charge des cotisations des centres 2025 (non publiée), part de 2024 reconduite | 0.32.0 | Validé tel quel | Rien. |
+| 8 déc. 2026 | Exercice coordonné : aide à l'installation et rémunération spécifique des centres médicaux et polyvalents retirées du mode « ROSP et contrats » des généralistes | 0.32.0 | Validé tel quel | Rien. |
+| 8 déc. 2026 | Exercice coordonné : part de l'État (0,9 %, DREES 2024) appliquée aux seuls actes des centres | 0.32.0 | Validé tel quel | Rien. |
 
 ## À faire (session principale)
 
