@@ -12,7 +12,16 @@ Structures d’exercice coordonné : mise en œuvre des arbitrages de l’auteur
 - **Autres actes des centres** (point 14 ; biologie, non renseigné, 16 M€ en 2025) : retirés des laboratoires au lieu des généralistes (laboratoires au statut estimé ; méthode de la fiche des centres médicaux et polyvalents mise à jour).
 - **Captures** (point 15) : `docs/captures/exercice-coordonne/` régénérées (libellé court « Centres médicaux et polyv. »).
 - **Textes** : limites (point « Structures d’exercice coordonné », point « Modes de rémunération »), guide, architecture.
+- **Dates de contrôle** : celles de la 0.31.4 (financement des membres, total de la famille) sont gardées ; les nouvelles valeurs d’entrée (part de l’État et prise en charge des cotisations des centres, fiche 10 de l’édition 2025 ; montants versés de 2023 ; forfait patientèle et ROSP d’Open DAMIR) sont lues dans les extraits déjà contrôlés, sans nouvelle relecture des sources.
+- **À valider par l’auteur** : 2025 sans prise en charge des cotisations publiée (part de 2024 reconduite) ; aide à l’installation et rémunération spécifique des centres médicaux et polyvalents retirées du mode « ROSP et contrats » des généralistes (pas de mode propre) ; part de l’État prise sur les seuls actes des centres.
 - **Tests** : `tests/exercice-coordonne.test.mjs` (part de l’État des centres, partage annuel des maisons de santé et des CPTS, forfaits et cotisations retirés de leur mode, morceaux répartis sans reste entre les modes, retraits des laboratoires) ; conservation et retraits non négatifs par financeur et par mode, chaque année de 2021 à 2025.
+## 0.31.4 — 8 décembre 2026
+
+Contrôle des chiffres de la 0.31.0, structures d'exercice coordonné (détail : `docs/controles/2026-12-08.md`, huitième lot). Seules des dates de contrôle changent.
+
+- **Conformes** : trente-huit chiffres sur quarante — repères des fiches (ACI des maisons de santé 2018 à 2024, Cour des comptes, Sénat, rapport « Charges et produits », Open DAMIR), financement des cinq membres et total de la catégorie, profils d'emploi des centres, montants du point « centres de santé » de la page des écarts.
+- **Open DAMIR, par sondage** : un mois retéléchargé (même empreinte), recalculé de façon indépendante au centime près ; synthèses annuelles reproduites à l'identique ; retraits chez les généralistes et les chirurgiens-dentistes conformes, financeur par financeur.
+- **Restent non contrôlés** : profils d'emploi des maisons de santé et des CPTS (convention, faute de source) et archive des poids du prototype.
 
 ## 0.31.3 — 8 décembre 2026
 

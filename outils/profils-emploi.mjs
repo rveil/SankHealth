@@ -30,8 +30,9 @@ const CONTROLES = {
   drees_es2025_cliniques: '2026-12-08',
   igas_igf_2026_distribution: '2026-12-08',
   igas_igf_2025_hopitaux: '2026-12-08',
+  igas_cds_2025: '2026-12-08',
 };
-const ESTIMATIONS_CONTROLEES = new Set(['insee_esane_2023', 'igas_igf_2026_distribution', 'igas_igf_2025_hopitaux', 'drees_es2026_conso', 'drees_es2026_effectifs', 'drees_es2025_cliniques']);
+const ESTIMATIONS_CONTROLEES = new Set(['igas_cds_2025', 'insee_esane_2023', 'igas_igf_2026_distribution', 'igas_igf_2025_hopitaux', 'drees_es2026_conso', 'drees_es2026_effectifs', 'drees_es2025_cliniques']);
 function dateControle(source) {
   if (!CONTROLES[source]) throw new Error(`date de contrôle inconnue pour la source ${source}`);
   return CONTROLES[source];

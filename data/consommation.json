@@ -850,7 +850,7 @@
         "statut": "calcule",
         "source": "drees_cns_volume_prix_2026",
         "reference": "Centres de santé : data.drees, jeu « Partage volume/prix » (édition 2026), poste p21400, extrait sources/drees/cns_partage_volume_prix-centres-sante-2021-2025.csv. Maisons de santé et CPTS : DREES, Les dépenses de santé en 2025 (édition 2026), fiche 11, tableau 2, p. 92 du PDF et fiche 12, tableau 3, p. 99 du PDF.",
-        "date_controle": null,
+        "date_controle": "2026-12-08",
         "methode": "Somme de deux totaux publiés par la DREES : soins en centre de santé (poste p21400, sans détail par financeur ni par type de centre) et rémunérations des structures territoriales de santé rattachées aux généralistes et aux spécialistes. Le partage entre les cinq membres et entre financeurs est estimé."
       },
       "reperes": {
@@ -870,7 +870,7 @@
                 "statut": "officiel",
                 "source": "cnam_aci_msp_2024",
                 "reference": "Présentation de la Cnam du 6 décembre 2024, p. 14 du PDF (rémunération ACI MSP au titre de chaque exercice) ; extrait sources/cnam-commissions-paritaires/aci-msp-2024-12-bilan-extrait.txt.",
-                "date_controle": null
+                "date_controle": "2026-12-08"
               },
               {
                 "valeur": 0.055586,
@@ -879,7 +879,7 @@
                 "statut": "officiel",
                 "source": "cnam_aci_msp_2024",
                 "reference": "Présentation de la Cnam du 6 décembre 2024, p. 14 du PDF (rémunération ACI MSP au titre de chaque exercice) ; extrait sources/cnam-commissions-paritaires/aci-msp-2024-12-bilan-extrait.txt.",
-                "date_controle": null
+                "date_controle": "2026-12-08"
               },
               {
                 "valeur": 0.072398,
@@ -888,7 +888,7 @@
                 "statut": "officiel",
                 "source": "cnam_aci_msp_2024",
                 "reference": "Présentation de la Cnam du 6 décembre 2024, p. 14 du PDF (rémunération ACI MSP au titre de chaque exercice) ; extrait sources/cnam-commissions-paritaires/aci-msp-2024-12-bilan-extrait.txt.",
-                "date_controle": null
+                "date_controle": "2026-12-08"
               },
               {
                 "valeur": 0.090267,
@@ -897,7 +897,7 @@
                 "statut": "officiel",
                 "source": "cnam_aci_msp_2024",
                 "reference": "Présentation de la Cnam du 6 décembre 2024, p. 14 du PDF (rémunération ACI MSP au titre de chaque exercice) ; extrait sources/cnam-commissions-paritaires/aci-msp-2024-12-bilan-extrait.txt.",
-                "date_controle": null
+                "date_controle": "2026-12-08"
               },
               {
                 "valeur": 0.125351,
@@ -906,7 +906,7 @@
                 "statut": "officiel",
                 "source": "cnam_aci_msp_2024",
                 "reference": "Présentation de la Cnam du 6 décembre 2024, p. 14 du PDF (rémunération ACI MSP au titre de chaque exercice) ; extrait sources/cnam-commissions-paritaires/aci-msp-2024-12-bilan-extrait.txt.",
-                "date_controle": null
+                "date_controle": "2026-12-08"
               },
               {
                 "valeur": 0.153517,
@@ -915,7 +915,7 @@
                 "statut": "officiel",
                 "source": "cnam_aci_msp_2024",
                 "reference": "Présentation de la Cnam du 6 décembre 2024, p. 14 du PDF (rémunération ACI MSP au titre de chaque exercice) ; extrait sources/cnam-commissions-paritaires/aci-msp-2024-12-bilan-extrait.txt.",
-                "date_controle": null
+                "date_controle": "2026-12-08"
               },
               {
                 "valeur": 0.181,
@@ -924,7 +924,7 @@
                 "statut": "officiel",
                 "source": "ccomptes_2026_medecin_traitant",
                 "reference": "p. 91 du PDF (« pour un montant total de 181 M€ », 2 247 MSP financées) ; extrait sources/ccomptes/medecin-traitant-2026-extrait.txt.",
-                "date_controle": null
+                "date_controle": "2026-12-08"
               }
             ],
             "comparer": true
@@ -943,7 +943,7 @@
                 "statut": "officiel",
                 "source": "ccomptes_2024_premier_recours",
                 "reference": "p. 72 du PDF, note 115 (« Le montant global avait atteint 105,8 M€ ») ; extrait sources/ccomptes/premier-recours-2024-extrait.txt.",
-                "date_controle": null
+                "date_controle": "2026-12-08"
               },
               {
                 "valeur": 0.121,
@@ -952,7 +952,7 @@
                 "statut": "officiel",
                 "source": "senat_2025_cpts",
                 "reference": "p. 6 et 27 du PDF (« 121 millions d’euros en 2023 », chiffre transmis par la Cnam) ; extrait sources/senat/r25-032-cpts-extrait.txt.",
-                "date_controle": null
+                "date_controle": "2026-12-08"
               },
               {
                 "valeur": 0.0246,
@@ -961,7 +961,7 @@
                 "statut": "calcule",
                 "source": "open_damir",
                 "reference": "Open DAMIR 2021, nature de prestation 1927 « rémunération CPTS », toutes catégories d’exécutant, remboursements traités dans l’année (sources/open-damir/synthese-2021.tsv, ligne hors_centres).",
-                "date_controle": null,
+                "date_controle": "2026-12-08",
                 "methode": "Somme des remboursements de l’année lus dans les agrégats d’Open DAMIR (données publiées, agrégées sans retraitement)."
               },
               {
@@ -971,7 +971,7 @@
                 "statut": "calcule",
                 "source": "open_damir",
                 "reference": "Open DAMIR 2022, nature de prestation 1927 « rémunération CPTS », toutes catégories d’exécutant, remboursements traités dans l’année (sources/open-damir/synthese-2022.tsv, ligne hors_centres).",
-                "date_controle": null,
+                "date_controle": "2026-12-08",
                 "methode": "Somme des remboursements de l’année lus dans les agrégats d’Open DAMIR (données publiées, agrégées sans retraitement)."
               },
               {
@@ -981,7 +981,7 @@
                 "statut": "calcule",
                 "source": "open_damir",
                 "reference": "Open DAMIR 2023, nature de prestation 1927 « rémunération CPTS », toutes catégories d’exécutant, remboursements traités dans l’année (sources/open-damir/synthese-2023.tsv, ligne hors_centres).",
-                "date_controle": null,
+                "date_controle": "2026-12-08",
                 "methode": "Somme des remboursements de l’année lus dans les agrégats d’Open DAMIR (données publiées, agrégées sans retraitement)."
               },
               {
@@ -991,7 +991,7 @@
                 "statut": "calcule",
                 "source": "open_damir",
                 "reference": "Open DAMIR 2024, nature de prestation 1927 « rémunération CPTS », toutes catégories d’exécutant, remboursements traités dans l’année (sources/open-damir/synthese-2024.tsv, ligne hors_centres).",
-                "date_controle": null,
+                "date_controle": "2026-12-08",
                 "methode": "Somme des remboursements de l’année lus dans les agrégats d’Open DAMIR (données publiées, agrégées sans retraitement)."
               },
               {
@@ -1001,7 +1001,7 @@
                 "statut": "calcule",
                 "source": "open_damir",
                 "reference": "Open DAMIR 2025, nature de prestation 1927 « rémunération CPTS », toutes catégories d’exécutant, remboursements traités dans l’année (sources/open-damir/synthese-2025.tsv, ligne hors_centres).",
-                "date_controle": null,
+                "date_controle": "2026-12-08",
                 "methode": "Somme des remboursements de l’année lus dans les agrégats d’Open DAMIR (données publiées, agrégées sans retraitement)."
               }
             ],
@@ -1021,7 +1021,7 @@
                 "statut": "officiel",
                 "source": "cnam_charges_produits_2025",
                 "reference": "p. 212 du PDF (« 95 millions d’euros au titre de 2023 contre 94,5 millions d’euros au titre de 2022 et 71 millions d’euros au titre de 2021 ») ; extrait sources/assurance-maladie-rapports/charges-produits-2025-extrait.txt.",
-                "date_controle": null
+                "date_controle": "2026-12-08"
               },
               {
                 "valeur": 0.0945,
@@ -1030,7 +1030,7 @@
                 "statut": "officiel",
                 "source": "cnam_charges_produits_2025",
                 "reference": "p. 212 du PDF (« 95 millions d’euros au titre de 2023 contre 94,5 millions d’euros au titre de 2022 et 71 millions d’euros au titre de 2021 ») ; extrait sources/assurance-maladie-rapports/charges-produits-2025-extrait.txt.",
-                "date_controle": null
+                "date_controle": "2026-12-08"
               },
               {
                 "valeur": 0.095,
@@ -1039,7 +1039,7 @@
                 "statut": "officiel",
                 "source": "cnam_charges_produits_2025",
                 "reference": "p. 212 du PDF (« 95 millions d’euros au titre de 2023 contre 94,5 millions d’euros au titre de 2022 et 71 millions d’euros au titre de 2021 ») ; extrait sources/assurance-maladie-rapports/charges-produits-2025-extrait.txt.",
-                "date_controle": null
+                "date_controle": "2026-12-08"
               },
               {
                 "valeur": 0.0726,
@@ -1048,7 +1048,7 @@
                 "statut": "calcule",
                 "source": "open_damir",
                 "reference": "Open DAMIR 2021, natures 4379 (avance) et 4380 (solde) de la rémunération spécifique, établissements exécutants de catégorie 2206, remboursements traités dans l’année (sources/open-damir/synthese-2021.tsv, ligne rfs).",
-                "date_controle": null,
+                "date_controle": "2026-12-08",
                 "methode": "Somme des remboursements de l’année lus dans les agrégats d’Open DAMIR (données publiées, agrégées sans retraitement)."
               },
               {
@@ -1058,7 +1058,7 @@
                 "statut": "calcule",
                 "source": "open_damir",
                 "reference": "Open DAMIR 2022, natures 4379 (avance) et 4380 (solde) de la rémunération spécifique, établissements exécutants de catégorie 2206, remboursements traités dans l’année (sources/open-damir/synthese-2022.tsv, ligne rfs).",
-                "date_controle": null,
+                "date_controle": "2026-12-08",
                 "methode": "Somme des remboursements de l’année lus dans les agrégats d’Open DAMIR (données publiées, agrégées sans retraitement)."
               },
               {
@@ -1068,7 +1068,7 @@
                 "statut": "calcule",
                 "source": "open_damir",
                 "reference": "Open DAMIR 2023, natures 4379 (avance) et 4380 (solde) de la rémunération spécifique, établissements exécutants de catégorie 2206, remboursements traités dans l’année (sources/open-damir/synthese-2023.tsv, ligne rfs).",
-                "date_controle": null,
+                "date_controle": "2026-12-08",
                 "methode": "Somme des remboursements de l’année lus dans les agrégats d’Open DAMIR (données publiées, agrégées sans retraitement)."
               },
               {
@@ -1078,7 +1078,7 @@
                 "statut": "calcule",
                 "source": "open_damir",
                 "reference": "Open DAMIR 2024, natures 4379 (avance) et 4380 (solde) de la rémunération spécifique, établissements exécutants de catégorie 2206, remboursements traités dans l’année (sources/open-damir/synthese-2024.tsv, ligne rfs).",
-                "date_controle": null,
+                "date_controle": "2026-12-08",
                 "methode": "Somme des remboursements de l’année lus dans les agrégats d’Open DAMIR (données publiées, agrégées sans retraitement)."
               },
               {
@@ -1088,7 +1088,7 @@
                 "statut": "calcule",
                 "source": "open_damir",
                 "reference": "Open DAMIR 2025, natures 4379 (avance) et 4380 (solde) de la rémunération spécifique, établissements exécutants de catégorie 2206, remboursements traités dans l’année (sources/open-damir/synthese-2025.tsv, ligne rfs).",
-                "date_controle": null,
+                "date_controle": "2026-12-08",
                 "methode": "Somme des remboursements de l’année lus dans les agrégats d’Open DAMIR (données publiées, agrégées sans retraitement)."
               }
             ]
@@ -1107,7 +1107,7 @@
                 "statut": "officiel",
                 "source": "ccomptes_2024_premier_recours",
                 "reference": "p. 168 du PDF et réponse de la Cnam, p. 174 (« 57 millions d’euros qui ont été accordés aux centres de santé polyvalents et médicaux ») ; extrait sources/ccomptes/premier-recours-2024-extrait.txt.",
-                "date_controle": null
+                "date_controle": "2026-12-08"
               },
               {
                 "valeur": 0.058,
@@ -1116,7 +1116,7 @@
                 "statut": "calcule",
                 "source": "cnam_charges_produits_2025",
                 "reference": "Tableau 22, p. 212 du PDF : polyvalents 47 M€ et médicaux 11 M€ au titre de 2023.",
-                "date_controle": null,
+                "date_controle": "2026-12-08",
                 "methode": "Somme des colonnes « Polyvalents » et « Médicaux » du tableau."
               },
               {
@@ -1126,7 +1126,7 @@
                 "statut": "officiel",
                 "source": "ccomptes_2026_medecin_traitant",
                 "reference": "p. 91 du PDF (« ces rémunérations ont atteint 74 M€ en 2024 ») ; extrait sources/ccomptes/medecin-traitant-2026-extrait.txt.",
-                "date_controle": null
+                "date_controle": "2026-12-08"
               }
             ]
           },
@@ -1144,7 +1144,7 @@
                 "statut": "officiel",
                 "source": "cnam_charges_produits_2025",
                 "reference": "Tableau 22, p. 212 du PDF, colonne « Dentaire ».",
-                "date_controle": null
+                "date_controle": "2026-12-08"
               }
             ]
           },
@@ -1162,7 +1162,7 @@
                 "statut": "officiel",
                 "source": "cnam_charges_produits_2025",
                 "reference": "Tableau 22, p. 212 du PDF, colonne « Infirmiers ».",
-                "date_controle": null
+                "date_controle": "2026-12-08"
               }
             ]
           }
@@ -1539,7 +1539,7 @@
         "statut": "estime",
         "source": "drees_cns_2026_ouvrage",
         "reference": "Total : DREES, Les dépenses de santé en 2025 (édition 2026), fiche 11, tableau 2, p. 92 du PDF et fiche 12, tableau 3, p. 99 du PDF, lignes « Structures territoriales de santé (CPTS et MSP) ». Partage : montants versés (Cour des comptes, 2024 et 2026 ; Open DAMIR, nature 1927). Méthode : docs/recherche/exercice-coordonne.md, § 8.3.",
-        "date_controle": null,
+        "date_controle": "2026-12-08",
         "methode": "Total officiel des maisons de santé et des CPTS : lignes « Structures territoriales de santé (CPTS et MSP) » que la DREES range dans les contrats et assimilés des généralistes et des spécialistes (édition 2026). Partage estimé au prorata des montants versés, année par année : part des maisons de santé 54,2 % en 2022 (ACI MSP 125 M€ et ACI CPTS 105,8 M€, Cour des comptes), 55,9 % en 2023 (ACI MSP 153,5 M€ au titre de l’exercice, Assurance Maladie ; ACI CPTS 121 M€ versés, Sénat d’après l’Assurance Maladie : bases différentes, exercice pour les maisons de santé, versements pour les CPTS), 49,7 % en 2024 (ACI MSP 181 M€, Cour des comptes ; rémunération des CPTS 183,1 M€ versés, Open DAMIR) ; 2021 reprend la part de 2022 et 2025 celle de 2024, les montants de ces deux années n’étant pas publiés pour les deux accords. Financé par la Sécurité sociale. Ces montants ne sont qu’une partie des montants versés (repères de la fiche) : la DREES ne dit pas où elle classe le reste."
       }
     },
@@ -1563,7 +1563,7 @@
         "statut": "estime",
         "source": "drees_cns_2026_ouvrage",
         "reference": "Total : DREES, Les dépenses de santé en 2025 (édition 2026), fiche 11, tableau 2, p. 92 du PDF et fiche 12, tableau 3, p. 99 du PDF, lignes « Structures territoriales de santé (CPTS et MSP) ». Partage : montants versés (Cour des comptes, 2024 et 2026 ; Open DAMIR, nature 1927). Méthode : docs/recherche/exercice-coordonne.md, § 8.3.",
-        "date_controle": null,
+        "date_controle": "2026-12-08",
         "methode": "Total officiel des maisons de santé et des CPTS : lignes « Structures territoriales de santé (CPTS et MSP) » que la DREES range dans les contrats et assimilés des généralistes et des spécialistes (édition 2026). Partage estimé au prorata des montants versés, année par année : part des maisons de santé 54,2 % en 2022 (ACI MSP 125 M€ et ACI CPTS 105,8 M€, Cour des comptes), 55,9 % en 2023 (ACI MSP 153,5 M€ au titre de l’exercice, Assurance Maladie ; ACI CPTS 121 M€ versés, Sénat d’après l’Assurance Maladie : bases différentes, exercice pour les maisons de santé, versements pour les CPTS), 49,7 % en 2024 (ACI MSP 181 M€, Cour des comptes ; rémunération des CPTS 183,1 M€ versés, Open DAMIR) ; 2021 reprend la part de 2022 et 2025 celle de 2024, les montants de ces deux années n’étant pas publiés pour les deux accords. Financé par la Sécurité sociale. Ces montants ne sont qu’une partie des montants versés (repères de la fiche) : la DREES ne dit pas où elle classe le reste."
       }
     },
@@ -1587,7 +1587,7 @@
         "statut": "estime",
         "source": "open_damir",
         "reference": "Total : data.drees, jeu « Partage volume/prix » (édition 2026), poste p21400 « Centres de santé », extrait sources/drees/cns_partage_volume_prix-centres-sante-2021-2025.csv. Part du membre et financement : Open DAMIR 2021 à 2025, établissements exécutants de catégorie 2206 (sources/open-damir/synthese-AAAA.tsv, sources/open-damir/centres-AAAA.tsv pour les auxiliaires) ; rémunération spécifique : rapport « Charges et produits » pour 2025, tableau 22 ; clé de l’IGAS (annexes du rapport sur les centres pluriprofessionnels, tableau 8). Méthode : docs/recherche/exercice-coordonne.md, § 8.3 et 8.5.",
-        "date_controle": null,
+        "date_controle": "2026-12-08",
         "methode": "Total officiel des centres de santé : poste p21400 de la DREES (4 060 M€ en 2025). Part du membre estimée sur Open DAMIR (remboursements traités dans l’année, établissements exécutants de catégorie 2206) : actes infirmiers des centres de santé, hors la part rattachée aux centres polyvalents (88,2 % en 2025), et 9,0 % des expérimentations « article 51 » des centres (part de 2024), plus 11/94 de la rémunération spécifique des centres (parts de 2023 du rapport « Charges et produits » pour 2025, tableau 22). Montants portés au champ des comptes de la santé par le coefficient p21400 / (actes + forfaits d’Open DAMIR) : 1,0916 en 2025 (prise en charge des cotisations, soins non remboursables, décalage entre soins et remboursements). Financement : Assurance maladie et complémentaire santé solidaire (comptée en Sécurité sociale par la DREES) d’après Open DAMIR, profession par profession ; reste partagé entre complémentaires et ménages comme pour l’ensemble des centres en 2024 (28,3 et 10,3 % du poste) ; État : 0,9 % du montant (part publiée pour l’ensemble des centres en 2024, reconduite), prise sur les actes. Chez l’offreur d’origine, chaque forfait est retiré de son mode de rémunération, et la prise en charge des cotisations des centres (publiée par la DREES jusqu’en 2024 ; 2025 : même part qu’en 2024) du mode « cotisations », au prorata des actes. Fourchette : variante où la rémunération spécifique des centres médicaux et polyvalents suit les montants de la Cour des comptes (57 M€ en 2022, 74 M€ en 2024).",
         "fourchette_par_annee": {
           "2021": [0.193505, 0.200271],
@@ -1624,7 +1624,7 @@
         "statut": "estime",
         "source": "open_damir",
         "reference": "Total : data.drees, jeu « Partage volume/prix » (édition 2026), poste p21400 « Centres de santé », extrait sources/drees/cns_partage_volume_prix-centres-sante-2021-2025.csv. Part du membre et financement : Open DAMIR 2021 à 2025, établissements exécutants de catégorie 2206 (sources/open-damir/synthese-AAAA.tsv, sources/open-damir/centres-AAAA.tsv pour les auxiliaires) ; rémunération spécifique : rapport « Charges et produits » pour 2025, tableau 22 ; clé de l’IGAS (annexes du rapport sur les centres pluriprofessionnels, tableau 8). Méthode : docs/recherche/exercice-coordonne.md, § 8.3 et 8.5.",
-        "date_controle": null,
+        "date_controle": "2026-12-08",
         "methode": "Total officiel des centres de santé : poste p21400 de la DREES (4 060 M€ en 2025). Part du membre estimée sur Open DAMIR (remboursements traités dans l’année, établissements exécutants de catégorie 2206) : actes dentaires des centres de santé, hors la part rattachée aux centres polyvalents (88,2 % en 2025), plus 25/94 de la rémunération spécifique des centres (parts de 2023 du rapport « Charges et produits » pour 2025, tableau 22). Montants portés au champ des comptes de la santé par le coefficient p21400 / (actes + forfaits d’Open DAMIR) : 1,0916 en 2025 (prise en charge des cotisations, soins non remboursables, décalage entre soins et remboursements). Financement : Assurance maladie et complémentaire santé solidaire (comptée en Sécurité sociale par la DREES) d’après Open DAMIR, profession par profession ; reste partagé entre complémentaires et ménages comme pour l’ensemble des centres en 2024 (28,3 et 10,3 % du poste) ; État : 0,9 % du montant (part publiée pour l’ensemble des centres en 2024, reconduite), prise sur les actes. Chez l’offreur d’origine, chaque forfait est retiré de son mode de rémunération, et la prise en charge des cotisations des centres (publiée par la DREES jusqu’en 2024 ; 2025 : même part qu’en 2024) du mode « cotisations », au prorata des actes. Fourchette : variante où la rémunération spécifique des centres médicaux et polyvalents suit les montants de la Cour des comptes (57 M€ en 2022, 74 M€ en 2024).",
         "fourchette_par_annee": {
           "2021": [1.533083, 1.540066],
@@ -1661,7 +1661,7 @@
         "statut": "estime",
         "source": "open_damir",
         "reference": "Total : data.drees, jeu « Partage volume/prix » (édition 2026), poste p21400 « Centres de santé », extrait sources/drees/cns_partage_volume_prix-centres-sante-2021-2025.csv. Part du membre et financement : Open DAMIR 2021 à 2025, établissements exécutants de catégorie 2206 (sources/open-damir/synthese-AAAA.tsv, sources/open-damir/centres-AAAA.tsv pour les auxiliaires) ; rémunération spécifique : rapport « Charges et produits » pour 2025, tableau 22 ; clé de l’IGAS (annexes du rapport sur les centres pluriprofessionnels, tableau 8). Méthode : docs/recherche/exercice-coordonne.md, § 8.3 et 8.5.",
-        "date_controle": null,
+        "date_controle": "2026-12-08",
         "methode": "Total officiel des centres de santé : poste p21400 de la DREES (4 060 M€ en 2025). Part du membre estimée sur Open DAMIR (remboursements traités dans l’année, établissements exécutants de catégorie 2206) : actes de médecins, sages-femmes, kinésithérapeutes, auxiliaires et autres actes (biologie, non renseigné : retirés des laboratoires) des centres de santé, plus la part des actes dentaires et infirmiers qui porte leur total à 39,0 % des actes (clé de l’IGAS : part des centres médicaux et polyvalents dans les honoraires des centres en 2021 et 2022 ; 11,8 % des actes dentaires et infirmiers en 2025), forfait patientèle médecin traitant, ROSP, aide à l’installation et expérimentations « article 51 » (hors part des centres infirmiers), plus 58/94 de la rémunération spécifique des centres (parts de 2023 du rapport « Charges et produits » pour 2025, tableau 22). Montants portés au champ des comptes de la santé par le coefficient p21400 / (actes + forfaits d’Open DAMIR) : 1,0916 en 2025 (prise en charge des cotisations, soins non remboursables, décalage entre soins et remboursements). Financement : Assurance maladie et complémentaire santé solidaire (comptée en Sécurité sociale par la DREES) d’après Open DAMIR, profession par profession ; reste partagé entre complémentaires et ménages comme pour l’ensemble des centres en 2024 (28,3 et 10,3 % du poste) ; État : 0,9 % du montant (part publiée pour l’ensemble des centres en 2024, reconduite), prise sur les actes. Chez l’offreur d’origine, chaque forfait est retiré de son mode de rémunération, et la prise en charge des cotisations des centres (publiée par la DREES jusqu’en 2024 ; 2025 : même part qu’en 2024) du mode « cotisations », au prorata des actes. Fourchette : variante où la rémunération spécifique des centres médicaux et polyvalents suit les montants de la Cour des comptes (57 M€ en 2022, 74 M€ en 2024).",
         "fourchette_par_annee": {
           "2021": [1.170371, 1.170589],

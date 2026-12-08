@@ -657,7 +657,7 @@
           "statut": "estime",
           "source": "igas_cds_2025",
           "reference": "Annexes du rapport, p. 124 du PDF (part des charges de personnel dans les charges d’exploitation, centres pluriprofessionnels de l’échantillon e-CDS : médiane, premier décile, troisième quartile) ; extrait sources/igas/cds-pluriprofessionnels-2025-annexes-extrait.txt ; Ésane 2023, compte de résultat au niveau groupe, colonne 861",
-          "date_controle": null,
+          "date_controle": "2026-12-08",
           "methode": "Les praticiens des centres de santé sont salariés : la rémunération des centres va d’abord aux salaires. Charges de personnel = 78,9 % des recettes (médiane de la part des charges de personnel dans les charges d’exploitation des centres pluriprofessionnels, IGAS ; fourchette du premier décile, 57,7 %, au troisième quartile, 85,2 %), en supposant les recettes égales aux charges ; partage entre salaires et cotisations patronales selon le ratio du groupe Ésane 861, activités hospitalières (charges patronales = 28,1 % des frais de personnel). Hypothèse : le ratio des centres pluriprofessionnels vaut pour les centres infirmiers.",
           "fourchette": {"sal_prive": [0.414822, 0.612527], "prelevements": [0.162178, 0.239473]}
         },
@@ -700,7 +700,7 @@
           "statut": "estime",
           "source": "igas_cds_2025",
           "reference": "Annexes du rapport, p. 124 du PDF (part des charges de personnel dans les charges d’exploitation, centres pluriprofessionnels de l’échantillon e-CDS : médiane, premier décile, troisième quartile) ; extrait sources/igas/cds-pluriprofessionnels-2025-annexes-extrait.txt ; Ésane 2023, compte de résultat au niveau groupe, colonne 861",
-          "date_controle": null,
+          "date_controle": "2026-12-08",
           "methode": "Les praticiens des centres de santé sont salariés : la rémunération des centres va d’abord aux salaires. Charges de personnel = 78,9 % des recettes (médiane de la part des charges de personnel dans les charges d’exploitation des centres pluriprofessionnels, IGAS ; fourchette du premier décile, 57,7 %, au troisième quartile, 85,2 %), en supposant les recettes égales aux charges ; partage entre salaires et cotisations patronales selon le ratio du groupe Ésane 861, activités hospitalières (charges patronales = 28,1 % des frais de personnel). Hypothèse : le ratio des centres pluriprofessionnels vaut pour les centres dentaires.",
           "fourchette": {"sal_prive": [0.414822, 0.612527], "prelevements": [0.162178, 0.239473]}
         },
@@ -743,7 +743,7 @@
           "statut": "estime",
           "source": "igas_cds_2025",
           "reference": "Annexes du rapport, p. 124 du PDF (part des charges de personnel dans les charges d’exploitation, centres pluriprofessionnels de l’échantillon e-CDS : médiane, premier décile, troisième quartile) ; extrait sources/igas/cds-pluriprofessionnels-2025-annexes-extrait.txt ; Ésane 2023, compte de résultat au niveau groupe, colonne 861",
-          "date_controle": null,
+          "date_controle": "2026-12-08",
           "methode": "Les praticiens des centres de santé sont salariés : la rémunération des centres va d’abord aux salaires. Charges de personnel = 78,9 % des recettes (médiane de la part des charges de personnel dans les charges d’exploitation des centres pluriprofessionnels, IGAS ; fourchette du premier décile, 57,7 %, au troisième quartile, 85,2 %), en supposant les recettes égales aux charges ; partage entre salaires et cotisations patronales selon le ratio du groupe Ésane 861, activités hospitalières (charges patronales = 28,1 % des frais de personnel). Hypothèse : le ratio des centres pluriprofessionnels vaut pour les centres médicaux et polyvalents.",
           "fourchette": {"sal_prive": [0.414822, 0.612527], "prelevements": [0.162178, 0.239473]}
         },
