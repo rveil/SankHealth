@@ -1,0 +1,198 @@
+===== ACPR, Analyses et synthèses n° 166, Le marché de l’assurance santé-prévoyance en 2023 (20241220_as166_sante_prevoyance.pdf), page 12 du PDF =====
+comparable à la moyenne de marché (6 %), mais un ratio de frais d’administration supérieur (8 % contre 6 %).
+Leur rentabilité est par ailleurs pénalisée par un ratio de revenus financiers qui s’établit 0,4 %, alors que celui des
+contrats collectifs est en moyenne de 0,5 %.
+
+Les institutions de prévoyance ont un ratio de résultat technique de - 4,8 % sur les contrats collectifs de
+santé (Graphique 2). Cette rentabilité négative s’explique dans un premier lieu par un ratio combiné dégradé de
+107 % (Graphique 3). Il est imputable à la sinistralité plus élevée que la moyenne (Graphique 4), alors que les
+frais de gestion des institutions de prévoyance sont légèrement inférieurs au marché sur ce segment (Graphique
+6). A l’instar des mutuelles, les institutions de prévoyance ont, en outre, un ratio de revenus financiers plus faible
+(0,4%) que les sociétés d’assurance (Graphique 9).
+
+                  Évolution des primes en assurance santé, en milliards d’euros
+
+
+                                                           2022          2023       Variation
+                       Ensemble                            41,01         43,59         6,3%
+                       Code des assurances                 15,07         16,44         9,1%
+                       Code de la mutualité                18,87         19,66         4,2%
+                       Code de la sécurité sociale          7,07          7,49         6,0%
+                       Individuel                          20,62         21,53         4,4%
+                       Collectif                           20,39         22,06         8,2%
+ Périmètre : Ensemble des organismes d’assurance agréés ou autorisés, assurant le risque de santé.
+ Source : ACPR.
+
+
+
+
+                                                      Le marché de l’assurance santé-prévoyance en 2023               12
+
+===== ACPR, Analyses et synthèses, Le marché de l’assurance santé-prévoyance en 2024 (20251217_AS_sante_prevoyance_2024.pdf), page 6 du PDF =====
+Les organismes d’assurance spécialisés en santé ou
+prévoyance ont une rentabilité réduite mais stable
+
+
+Avec 84,5 milliards d’euros de primes en affaires directes en 2024, l’assurance de santé et de prévoyance est le
+premier risque assuré en France. Elle se décompose en :
+   • 68 milliards d’euros de dommages corporels (catégories ministérielles 20 et 21), activité qui relève
+        principalement de l’assurance non-vie ; et
+   • 16 milliards d’euros d’assurance vie de personnes au titre des décès (catégories ministérielles 3 et 6),
+        parmi lesquels on retrouve la partie décès des assurances emprunteurs et les autres contrats
+        d’assurances de personnes en cas de décès.
+
+L’activité dommages corporels est constituée de :
+    • 47 milliards d’euros (soit 69%) de remboursements des frais de soin et biens médicaux au titre de l’activité
+          d’assurance santé complémentaire des organismes d’assurance ;
+    • 21 milliards d’euros (soit 31%) d’autres dommages corporels recouvrant les incapacités temporaires
+          (arrêts de travail) mais aussi les risques liés à la dépendance, l’invalidité …
+
+Ces activités d’assurance représentent un rouage important de la protection des personnes 4. Elles constituent un
+secteur clé du marché de l’assurance en raison de l’accroissement des dépenses de santé-prévoyance. Ce
+marché s’est développé notamment grâce à des dispositifs comme l’Accord National Interprofessionnel (ANI) du
+11 janvier 2013, entré en vigueur le 1er janvier 2016, qui impose aux entreprises de proposer une complémentaire
+santé collective à ses salariés, à laquelle leur adhésion est obligatoire.
+
+L’analyse des comptes des organismes spécialisés 5 dans la santé et la prévoyance permet non seulement
+d’évaluer leur situation financière en termes de rentabilité et de solvabilité, mais aussi d’éclairer les mécanismes
+de fixation des primes d’assurance selon les segments de marché et la typologie des contrats (individuels ou
+collectifs). En santé comme en prévoyance, la rentabilité technique des contrats collectifs est sensiblement plus
+faible que celle des contrats individuels (cf. graphiques 2 et 8). C’est particulièrement marquant en santé où la
+rentabilité technique reste négative en collectif (-1,8%) alors qu’elle est positive en individuel (+5,3%).
+
+L’activité santé et prévoyance est un marché en hausse structurelle, en lien direct avec le vieillissement de la
+population. La santé dépend en outre fortement des évolutions légales et réglementaires : la réforme de l’ANI a
+influé sur l’évolution du nombre de bénéficiaires, la réforme du « 100% santé » a affecté la répartition des charges
+entre AMC et AMO et enfin l’évolution du plafond de la sécurité sociale a des conséquences sur les primes
+collectées et sur le niveau des frais engagés pour faire face aux sinistres. Le plafond de la sécurité sociale est
+attendu en hausse de 2% au 1er janvier 20266, après 1,6% en 2025 et des progressions de respectivement 5,4%
+en 2024 et 6,9% en 2023.
+
+
+
+
+4 Les assurances emprunteurs et les contrats individuels sont des dispositifs d’assurance des personnes qui n’entrent pas dans le champ de
+la protection sociale selon la définition des comptes nationaux en base 2020.
+5
+  Dans cette étude, les organismes sont considérés comme spécialisés en santé / prévoyance s’ils réalisent au moins 50 % de leurs primes
+en affaires directes dans ces activités (catégories ministérielles 3 et 6 pour les décès et 20 et 21 pour les dommages corporels).
+6
+  Communiqué du 21/10 du bulletin officiel de la sécurité sociale (Le plafond de la sécurité sociale au 1er janvier 2026 - Boss.gouv.fr)
+
+
+                                                                 Le marché de l’assurance santé-prévoyance en 2024                           6
+
+===== ACPR, Analyses et synthèses, Le marché de l’assurance santé-prévoyance en 2024 (20251217_AS_sante_prevoyance_2024.pdf), page 10 du PDF =====
+Le résultat technique en assurance santé se
+redresse en 2024, en individuel comme en collectif
+
+
+
+Cette partie porte sur l’ensemble de l’activité santé au sens des catégories ministérielles 20 et 21 (dommages
+corporels, frais de soin), indépendamment de la part que cette activité représente dans les primes des organismes
+d’assurance. Contrairement à la partie générale recentrée sur les organismes spécialisés en santé prévoyance,
+cette partie traite aussi des organismes pour lesquels l’activité santé est minoritaire.
+
+Le résultat technique redevient positif en 2024, avec 790 millions d'euros après -130 millions d'euros en 2023.
+L'amélioration de la rentabilité technique bénéficie à l'ensemble des types d'organismes d’assurance (tableau 3):
+
+     •    Les mutuelles connaissent la hausse la plus forte : leur résultat technique atteint 490 millions d'euros en
+          2024, alors qu’il était négatif de 70 millions d’euros en 2023. L'amélioration de leur rentabilité est portée
+          par la dynamique des primes (+740 millions d'euros, soit +3,8%) alors que les charges, notamment les
+          sinistres, restent contenues (+150 millions d'euros).
+
+     •    Les sociétés d'assurance et les institutions de prévoyance connaissent aussi une amélioration de leur
+          résultat technique. Cette progression, moins marquée (respectivement +230 et +140 M€), reflète des
+          dynamiques différentes :
+         o Les sociétés d'assurance voient leurs primes progresser fortement : leurs primes sont en hausse de
+            15% en 2024. Les prestations et les charges de gestion augmentent elles aussi significativement mais
+            à un degré moindre, avec respectivement +11,7% et +11,2%. La variation des provisions (+510 M€)
+            absorbe la majeure partie du différentiel entre les primes et les charges. Leur résultat technique atteint
+            410 M€ en 2024 après 180 M€ en 2023.
+         o Les institutions de prévoyance connaissent elles une progression plus rapide de leurs prestations
+            (+5,8 %) que de leurs primes (+4,5 %), alors que leurs charges d'acquisition et de gestion nettes sont
+            contenues (+2,4 %). Leur résultat technique reste négatif à -100 M€ en 2024 après -240 M€ en 2023.
+
+
+     Assurance santé individuelle : Hausse du résultat technique en 2024 (1,23 Md€ après
+     670 M€ en 2023), les primes acquises (+7,1%) progressent plus que les prestations
+     (+4,6%)
+
+Les institutions de prévoyance, spécialistes des risques collectifs 8, ne sont pas commentées dans cette partie.
+
+Les mutuelles, premiers acteurs avec 59% de part de marché sur les primes, améliorent le plus fortement leur
+résultat technique (+440 M€), suivi par les sociétés d’assurance (+120 M€). Leur ratio de résultat technique
+s’établit à 5,8 % pour les mutuelles et 4,4 % pour les sociétés d’assurances en 2024 (graphique 2). Il était
+respectivement de 2,7 % (mutuelles) et 3,3 % (assurances) en 2023.
+
+Les sociétés d’assurance voient leurs primes progresser de 10% en 2024, soit le double de la progression des
+mutuelles (+5 %). Le ratio de sinistralité moyen est un peu plus élevé chez les mutuelles que chez les sociétés
+
+
+
+8 Les institutions de prévoyance sont des organismes paritaires qui ont vocation à couvrir les salariés d’entreprises au travers de contrats
+collectifs. Ils commercialisent de manière secondaire des contrats individuels à destination des anciens salariés. Leurs primes « santé » en
+2024 se répartissent en 88 % en collectif et 12% en individuel.
+
+
+                                                                Le marché de l’assurance santé-prévoyance en 2024                          10
+
+===== ACPR, Analyses et synthèses, Le marché de l’assurance santé-prévoyance en 2024 (20251217_AS_sante_prevoyance_2024.pdf), page 11 du PDF =====
+d’assurance : respectivement 78 % et 75 %. Les sociétés d’assurance se distinguent par un niveau élevé des
+charges de provisions (330 M€ en 2024).
+
+Les frais de gestion des sociétés d’assurance sont eux largement supérieurs à ceux des mutuelles (21 % contre
+16% en moyenne). Les entreprises d’assurance affichent des frais d’acquisition particulièrement élevés de
+13 % contre 7 % chez les mutuelles. Les frais d’administration sont eux comparables avec respectivement 8 %
+pour les entreprises d’assurance et 9 % pour les mutuelles.
+
+
+    Assurance santé collective : la perte technique est quasiment divisée par deux en
+    2024 passant de -800 M€ à -440 M€ grâce à une activité dynamique (primes en
+    hausse de 9,3 %)
+
+Le marché de la santé collectif est beaucoup plus ouvert : les sociétés d’assurance sont leaders avec 43 % des
+primes, mais les mutuelles et les institutions de prévoyance sont aussi des acteurs significatifs avec 28 % et
+29 % du marché.
+
+La rentabilité des contrats collectifs est inférieure à celle des contrats individuels, en lien direct avec le ratio de
+sinistralité. Le ratio de sinistralité9 moyen est plus élevé sur les contrats collectifs que sur les contrats individuels,
+avec un écart qui est de 13 points chez les sociétés d’assurance et 14 points chez les mutuelles. Les institutions
+de prévoyance ont le ratio de sinistralité le plus élevé à 91 %, suivies par les mutuelles à 90 % et les sociétés
+d’assurance à 88 % (cf. graphique 4). Les frais de gestion sont plus faibles en collectif (12 % en moyenne, tous
+organismes) qu’en individuel (17 %) (graphique 6).
+
+Les sociétés d’assurance reviennent à l’équilibre en 2024, avec un ratio de résultat technique de +0,4%, tandis
+que les mutuelles enregistrent une perte technique de -4,2 % (après -6,2 % en 2023) (graphique 2).
+
+
+
+Notes relatives aux tableaux et graphiques de la partie « assurance santé »
+Périmètre : Ensemble des organismes d’assurance agréés ou autorisés, assurant le risque de santé.
+Remarque : les provisions pour primes non acquises, les provisions pour sinistres, les provisions pour égalisation, les autres
+provisions techniques et les prévisions de recours sont assimilées à la charge de provision.
+
+
+
+
+                  Évolution des primes en assurance santé, en milliards d’euros
+
+                                                                2023        2024       Variation
+                        Ensemble                                43,60       47,19        8,2%
+                        Code des assurances                     16,44       18,95       15,2%
+                        Code de la mutualité                    19,66       20,41        3,8%
+                        Code de la sécurité sociale              7,49        7,83        4,5%
+                        Individuel                              21,53       23,06        7,1%
+                        Collectif                               22,06       24,13        9,3%
+ Source et calculs : ACPR.
+
+
+
+9 L’écart constaté sur le ratio de sinistralité entre les contrats individuels et les contrats collectifs peut venir aussi
+
+bien du numérateur -charge des sinistres – que du dénominateur -primes collectées ; et donc dépendre des
+différences sur les paniers de soin, les caractéristiques des populations couvertes (salariés vs non-salariés ou
+retraités) et du pouvoir de négociation commercial des entreprises sur les contrats collectifs, plutôt que sur la
+fréquence des sinistres.
+
+                                                        Le marché de l’assurance santé-prévoyance en 2024                  11

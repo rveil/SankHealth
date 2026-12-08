@@ -91,7 +91,7 @@ function financeurs(modele, b) {
     if (!d) return { enfants: [], decoupage: null };
     const enfants = d.tous.map(m => {
       const s = sousNiveaux(m.id);
-      return noeud(m.id, m.libelle, F.montantAnnee(m.id, b.year), etatBloc(modele, b, m.id, id), s.enfants, { decoupage: s.decoupage });
+      return noeud(m.id, m.libelle, F.montantAnnee(m.id, b.year), etatBloc(modele, b, m.id, F.parentDe(m.id)), s.enfants, { decoupage: s.decoupage });
     }).filter(n => n.montant > 1e-9);
     return { enfants, decoupage: d.groupe.libelle };
   };
@@ -101,9 +101,11 @@ function financeurs(modele, b) {
     if (!n) continue;
     let enfants = [], decoupage = null;
     if (b.perimetre === 'csbm' && f.composantes.length > 1) {
-      enfants = f.composantes.filter(c => det.nodes[c]).map(c => {
+      // un financeur détaillé masqué (Sécurité sociale, version 0.29.0) cède la place à ses composantes
+      enfants = f.composantes.filter(c => det.nodes[c]).flatMap(c => {
         const s = sousNiveaux(c);
-        return noeud(c, det.nodes[c].label, det.nodes[c].value, etatBloc(modele, b, c, f.id), s.enfants, { decoupage: s.decoupage });
+        if (F && F.transparent(c)) { decoupage = s.decoupage; return s.enfants; }
+        return [noeud(c, det.nodes[c].label, det.nodes[c].value, etatBloc(modele, b, c, f.id), s.enfants, { decoupage: s.decoupage })];
       });
     } else ({ enfants, decoupage } = sousNiveaux(f.id));
     noeuds.push(noeud(f.id, n.label, n.value, etatBloc(modele, b, f.id, null), enfants, { decoupage }));
@@ -112,7 +114,7 @@ function financeurs(modele, b) {
   return {
     colonne: 'financeurs', niveaux: F ? F.nomsNiveaux(b.year) : ['financeur'],
     intro: b.perimetre === 'ondam' ? 'En ONDAM, un seul financeur : les régimes obligatoires d’assurance maladie.'
-      : b.perimetre === 'csbm' ? 'Un financeur qui a des composantes se décompose au zoom : Sécurité sociale par groupe de régimes, puis par branche ou par régime, État et collectivités (aide médicale de l’État, hôpitaux militaires et autres), organismes complémentaires par famille.'
+      : b.perimetre === 'csbm' ? 'Un financeur qui a des composantes se décompose au zoom : Sécurité sociale, État et collectivités en groupes de régimes (puis branches ou régimes) et en État et collectivités (aide médicale de l’État, hôpitaux militaires et autres), organismes complémentaires par famille.'
         : 'En DCSi, les financeurs ne se décomposent pas.',
     groupes: [{ titre: null, note: attendus.length ? `Niveaux en attente de données : ${attendus.map(x => x.attendus).join(' ; ')}.` : null, noeuds }], vide: null,
   };
@@ -239,7 +241,7 @@ function intermediaires(modele, b) {
   for (const f of modele.FINANCEURS) {
     const n = agr.nodes[f.id];
     if (!n || !passe(f.id)) continue;
-    const enfants = f.composantes.length > 1 ? f.composantes.filter(c => det.nodes[c] && passe(c)).map(c => bloc(c, det.nodes[c].label, det.nodes[c].value)) : [];
+    const enfants = f.composantes.length > 1 ? f.composantes.filter(c => det.nodes[c] && passe(c) && !(modele.FINANCEURS_NIV && modele.FINANCEURS_NIV.transparent(c))).map(c => bloc(c, det.nodes[c].label, det.nodes[c].value)) : [];
     fins.push(bloc(f.id, n.label, n.value, enfants));
   }
   // offreurs : familles et types (le détail d'un type suit son type)

@@ -244,6 +244,30 @@ export const FAMILLES_AMC = [
   { id: 'institutions_prevoyance', code: 'f220', libelle: 'Institutions de prévoyance', court: 'Institutions de prévoyance' },
   { id: 'entreprises_assurance', code: 'f230', libelle: 'Entreprises d’assurance', court: 'Entreprises d’assurance' },
 ];
+// Principaux organismes complémentaires (version 0.29.0) : rapports SFCR, état
+// S.05.01, colonne C0010 « assurance des frais médicaux », ligne R0310
+// « charge des sinistres, brut, assurance directe » (entité juridique), en k€ ;
+// [valeur, page du PDF, statut]. Extraits : sources/oc-organismes/ (note de
+// recherche docs/recherche/financeurs.md, § 1).
+export const DATE_SFCR = '2026-12-08';
+export const SFCR = [
+  { id: 'oc_harmonie_mutuelle', libelle: 'Harmonie Mutuelle', court: 'Harmonie Mutuelle', famille: 'mutuelles', source: 'sfcr_harmonie_mutuelle', fichier: 'sfcr_harmonie_mutuelle_2021-2025.txt',
+    valeurs: { 2021: [2206957.41, 41, 'calcule'], 2022: [2219330.117, 5], 2023: [2313882.66, 5], 2024: [2289929.48, 5], 2025: [2292433.73, 5] },
+    methode2021: 'Cellule R0310 de la colonne C0010 vide dans le document publié pour 2021 : total C0200 de la ligne (2 221 260 524 €) moins la colonne C0020 (14 303 114 €), seule autre colonne renseignée.' },
+  { id: 'oc_btp_prevoyance', libelle: 'BTP-Prévoyance', court: 'BTP-Prévoyance', famille: 'institutions_prevoyance', source: 'sfcr_btp_prevoyance', fichier: 'sfcr_btp_prevoyance_2021-2025.txt',
+    valeurs: { 2021: [1218783, 2], 2022: [1287785, 2], 2023: [1372105, 2], 2024: [1470065, 3], 2025: [1498953, 3] } },
+  { id: 'oc_malakoff_humanis_prevoyance', libelle: 'Malakoff Humanis Prévoyance', court: 'Malakoff Humanis Prév.', famille: 'institutions_prevoyance', source: 'sfcr_malakoff_humanis', fichier: 'sfcr_sgam_malakoff_humanis_2021-2025.txt',
+    valeurs: { 2021: [1448703, 115], 2022: [1415288, 114], 2023: [1410166, 117], 2024: [1317324, 114], 2025: [1464897, 118] },
+    note: 'Clause du document source, recopiée : « Toute reproduction, même partielle, est strictement interdite sans autorisation écrite de Malakoff Humanis ». Les montants sont repris avec un extrait des seules pages utiles et la citation de leur source, sans usage commercial ; l’articulation de cette clause avec le régime de réutilisation des informations publiques (code des relations entre le public et l’administration, art. L321-1 et suivants) et avec le caractère réglementaire de la publication est à faire valider par un juriste.' },
+  { id: 'oc_ag2r_prevoyance', libelle: 'AG2R Prévoyance', court: 'AG2R Prévoyance', famille: 'institutions_prevoyance', source: 'sfcr_ag2r_la_mondiale', fichier: 'sfcr_sgam_ag2r_la_mondiale_ag2r_prevoyance_2021-2025.txt',
+    valeurs: { 2021: [1065523, 150], 2022: [1215266, 144], 2023: [1229404, 140], 2024: [1148555, 145], 2025: [1099624, 141] } },
+  { id: 'oc_klesia_prevoyance', libelle: 'Klesia Prévoyance', court: 'Klesia Prévoyance', famille: 'institutions_prevoyance', source: 'sfcr_klesia_prevoyance', fichier: 'sfcr_klesia_prevoyance_2022-2025.txt',
+    valeurs: { 2022: [262660, 65], 2023: [355592, 67], 2024: [338639, 69], 2025: [368531, 69] },
+    note: 'Rang (quatrième institution de prévoyance) non vérifié : le rapport d’Apicil Prévoyance n’a pas pu être lu. Pas de montant en 2021 : le tableau S.05.01 du rapport 2021 est une image sans texte ; cette année-là, l’organisme est compté dans « Autres institutions de prévoyance ».' },
+  { id: 'oc_axa_france_vie', libelle: 'AXA France Vie', court: 'AXA France Vie', famille: 'entreprises_assurance', source: 'sfcr_axa_france_vie', fichier: 'sfcr_axa_france_vie_2021-2025.txt',
+    valeurs: { 2021: [1940017.51, 3], 2022: [2187708.48, 3], 2023: [2362116, 3], 2024: [2749981.48, 4], 2025: [2645048, 4] } },
+];
+
 // Grands postes de la CSBM (comptes de la santé) pour détailler chaque famille.
 export const POSTES_AMC = [
   ['p10000', 'soins_hospitaliers'], ['p21000', 'soins_courants_ville'], ['p22000', 'activites_techniques_auxiliaires'],
@@ -904,6 +928,29 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
   }));
   organismes.push(...famillesAmc);
 
+  // --- principaux organismes complémentaires (SFCR) -----------------------
+  for (const s of SFCR) {
+    const fam = FAMILLES_AMC.find(f => f.id === s.famille);
+    const annees = ANNEES.filter(a => s.valeurs[a]);
+    organismes.push({
+      id: s.id, libelle: s.libelle, court: s.court, type: 'organisme_complementaire', noeuds: ['amc'], detail_de: s.famille,
+      champ: `Charge des sinistres de l’assurance des frais médicaux, brute, en assurance directe (rapport sur la solvabilité et la situation financière, état S.05.01, colonne C0010, ligne R0310) : entité juridique, hors acceptations et hors frais de gestion des sinistres, toutes zones. Champ différent de la CSBM (garanties santé hors CSBM, normes Solvabilité II) ; rapporté aux prestations de la famille « ${fam.libelle} » des comptes détaillés de la DREES pour obtenir une part de la famille.`,
+      ...(s.note ? { note: s.note } : {}),
+      mesures: annees.map(a => enr({
+        valeurs: { sinistres_frais_medicaux: r6(s.valeurs[a][0] / 1e6) }, unite: 'Md€', annee: a, statut: s.valeurs[a][2] || 'officiel', source: s.source,
+        reference: `Rapport SFCR de l’exercice ${a}, état S.05.01, colonne C0010, ligne R0310, p. ${s.valeurs[a][1]} du PDF. Extrait conservé dans sources/oc-organismes/${s.fichier}.`,
+        date_controle: DATE_SFCR,
+        ...(s.valeurs[a][2] === 'calcule' ? { methode: s.methode2021 } : {}),
+      })),
+      parts: annees.filter(a => ANNEES_OC.includes(a)).map(a => enr({
+        valeur: r6(s.valeurs[a][0] / 1000 / oc[a][NOMS_OC[s.famille]].Ensemble['2.1']), unite: 'part', annee: a, statut: 'calcule', source: s.source,
+        reference: `Rapport SFCR de l’exercice ${a} (R0310, p. ${s.valeurs[a][1]} du PDF) ; ${refOc(NOMS_OC[s.famille], 'Ensemble', ['2.1'])}`,
+        date_controle: DATE_SFCR,
+        methode: `Charge des sinistres frais médicaux en assurance directe (R0310) ÷ prestations de la famille « ${fam.libelle} » (poste 2.1 des comptes détaillés de la DREES, affaires directes). Les prestations de ${ANNEES_OC[ANNEES_OC.length - 1] + 1} ne sont pas publiées : la part de ${ANNEES_OC[ANNEES_OC.length - 1]} est reconduite.`,
+      })),
+    });
+  }
+
   // --- catégories d'établissements ---------------------------------------
   const sommeAtih = a => CATEGORIES_ATIH.reduce((s, c) => s + ATIH[a].am[c.id], 0);
   const mAtih = a => ATIH[a].decimales === 1 ? mdd : md;
@@ -1345,6 +1392,7 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
   // Nom court de l'objet de chaque mesure (clé de lecture pour l'interface).
   const OBJETS = {
     regime: ['charges_nettes_branche_maladie'], categorie_etablissements: ['produits_assurance_maladie'],
+    organisme_complementaire: ['sinistres_frais_medicaux_sfcr'],
     cnam: ['compte_cnam_maladie'], ccmsa: ['charges_regimes_agricoles'], cnsa: ['depenses_branche_autonomie'], cnam_atmp: ['soins_atmp_regime_general'], etat_ame: ['depenses_ame_executees'],
     cliniques: ['csbm_soins_hospitaliers_prives'], famille_complementaires: ['csbm_prestations', 'csbm_prestations_par_poste'],
     specialite: ['soins_courants_ville'], aphp: ['produits_totaux_compte_financier'], groupe_etablissements: ['chiffre_affaires_france'],
@@ -1357,6 +1405,7 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
     cnracl: ['invalidité spécifique (branche maladie)', ['total']], fonctionnaires_etat: ['invalidité spécifique (branche maladie)', ['total']],
     cnieg: ['invalidité spécifique (branche maladie)', ['total']], fspoeie: ['invalidité spécifique (branche maladie)', ['total']],
     cnam: ['compte de la Cnam-Maladie (champ PUMa)', ['charges_nettes']], ccmsa: ['régimes agricoles (PUMa + spécifique)', ['total']],
+    ...Object.fromEntries(SFCR.map(s => [s.id, ['sinistres santé en assurance directe (SFCR, R0310)', ['sinistres_frais_medicaux']]])),
     cnsa: ['dépenses de la branche autonomie', ['depenses_branche_autonomie']], cnam_atmp: ['soins de la branche AT-MP du régime général', ['soins']], etat_ame: ['crédits exécutés du programme 183', ['total_ame']],
     cliniques: ['soins hospitaliers privés de la CSBM', ['amo', 'etat', 'amc', 'menages']],
     aphp: ['produits totaux du compte financier, toutes activités (AP-HP)', ['produits_totaux']], autres_chr: ['poids dans les recettes des hôpitaux publics (DREES)', ['poids_recettes']],

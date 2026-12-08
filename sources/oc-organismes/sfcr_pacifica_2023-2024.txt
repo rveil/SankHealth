@@ -1,0 +1,83 @@
+===== Pacifica, SFCR 2023 (PAC_2023.pdf), page 58 du PDF =====
+S.05.01.02     Primes, sinistres et dépenses par ligne d'activité                                                                                                                                                                  1/3
+
+
+                                                                        Ligne d’activité pour: engagements d’assurance et de réassurance non-vie (assurance directe et réassurance proportionnelle acceptée)
+
+                                                                                                                         Assurance de             Autre         Assurance
+                                                                              Assurance de           Assurance                                                                    Assurance incendie et   Assurance de      Assurance crédit
+                                                             Assurance des                                               responsabilité       assurance des      maritime,
+                                                                              protection du       d'indemnisation                                                                 autres dommages aux     responsabilité           et
+                                                             frais médicaux                                                   civile           véhicules à      aérienne et
+                                                                                 revenu           des travailleurs                                                                        biens           civile générale    cautionnement
+                                                                                                                           automobile            moteur          transport
+
+   En millions d'euros                                          C0010            C0020                C0030                 C0040                C0050            C0060                  C0070                C0080             C0090
+Primes émises
+   Brut – assurance directe                          R0110              862              396                         -              515                  953                  3                  1 843                176                  -
+   Brut – Réassurance proportionnelle acceptée       R0120                -                   -                      -               12                     -                 -                      2                  -                  -
+   Brut – Réassurance non proportionnelle acceptée   R0130
+   Brut – assurance directe                          R0140                -                1                         -               13                   29                  -                    189                  5                  -
+   Net                                               R0200              862              395                         -              515                  924                  3                  1 656                171                  -
+Primes acquises
+   Brut – assurance directe                          R0210              827              386                         -              508                  915                  3                  1 793                170                  -
+   Brut – Réassurance proportionnelle acceptée       R0220                -                   -                      -               12                     -                 -                      2                  -                  -
+   Brut – Réassurance non proportionnelle acceptée   R0230
+   Part des réassureurs                              R0240                -                1                         -               12                   28                  -                    183                  5                  -
+   Net                                               R0300              827              384                         -              508                  888                  3                  1 613                165                  -
+Charge des sinistres
+   Brut – assurance directe                          R0310              654              115                         -              451                  699                  1                  1 533                 60                  -
+   Brut – Réassurance proportionnelle acceptée       R0320                -                   -                      -                3                     -                 -                      2                  -                  -
+   Brut – Réassurance non proportionnelle acceptée   R0330
+   Part des réassureurs                              R0340                -              (2)                         -               (6)                 (19)                 -                    304                (2)                  -
+   Net                                               R0400              654              117                         -              460                  718                  1                  1 231                 61                  -
+   Dépenses engagées                                 R0550              150              183                         -               99                  211                  1                    514                 47                  -
+   Solde - autres dépenses/revenus techniques        R1210                -                   -                      -                    -                 -                 -                       -                 -                  -
+Total des dépenses                                   R1300                -                   -                      -                    -                 -                 -                       -                 -                  -
+
+
+
+
+                                                                                                                                                                                        PACIFICA              SFCR 2023          58
+
+===== Pacifica, SFCR 2024 (PAC_2024.pdf), page 56 du PDF =====
+S.05.01.02 Primes, sinistres et dépenses par ligne d'activité                                                                                                                                                                      1/3
+
+
+                                                                        Ligne d’activité pour : engagements d’assurance et de réassurance non-vie (assurance directe et réassurance proportionnelle acceptée)
+
+                                                                                                                         Assurance de             Autre        Assurance
+                                                                              Assurance de           Assurance                                                                   Assurance incendie et   Assurance de       Assurance crédit
+                                                             Assurance des                                               responsabilité       assurance des     maritime,
+                                                                              protection du       d'indemnisation                                                                autres dommages aux     responsabilité            et
+                                                             frais médicaux                                                   civile           véhicules à     aérienne et
+                                                                                 revenu           des travailleurs                                                                       biens           civile générale     cautionnement
+                                                                                                                           automobile            moteur         transport
+
+   En millions d'euros                                          C0010            C0020                C0030                 C0040                C0050           C0060                  C0070                C0080              C0090
+Primes émises
+   Brut – assurance directe                          R0110              962              412                         -              551               1 041                  3                  2 004                193                   -
+   Brut – Réassurance proportionnelle acceptée       R0120                -                   -                      -               12                    -                 -                      4                  -                   -
+   Brut – Réassurance non proportionnelle acceptée   R0130
+   Brut – assurance directe                          R0140                -                1                         -               14                  34                  -                    224                  6                   -
+   Net                                               R0200              962              411                         -              549               1 007                  3                  1 784                186                   -
+Primes acquises
+   Brut – assurance directe                          R0210              920              405                         -              534               1 008                  3                  1 937                185                   -
+   Brut – Réassurance proportionnelle acceptée       R0220                -                   -                      -               12                    -                 -                      4                  -                   -
+   Brut – Réassurance non proportionnelle acceptée   R0230
+   Part des réassureurs                              R0240                -                1                         -               14                  32                  -                    215                  6                   -
+   Net                                               R0300              920              404                         -              533                  975                 3                  1 726                180                   -
+Charge des sinistres
+   Brut – assurance directe                          R0310              725              151                         -              476                  729                 1                  1 285                 91                   -
+   Brut – Réassurance proportionnelle acceptée       R0320                -                   -                      -                4                    -                 -                      1                  2                   -
+   Brut – Réassurance non proportionnelle acceptée   R0330
+   Part des réassureurs                              R0340                -                1                         -               53                    1                 -                    146                 26                   -
+   Net                                               R0400              725              149                         -              427                  729                 1                  1 139                 66                   -
+   Dépenses engagées                                 R0550              180              200                         -              116                  226                 1                    576                 60                   -
+   Solde - autres dépenses/revenus techniques        R1210                -                   -                      -                    -                -                 -                       -                 -                   -
+Total des dépenses                                   R1300                -                   -                      -                    -                -                 -                       -                 -                   -
+
+
+
+
+                                                                                                                                                                             PACIFICA           SFCR 2024                  56

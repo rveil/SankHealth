@@ -1,0 +1,1327 @@
+===== SGAM Malakoff Humanis, Single SFCR report 2021 (version anglaise) (MH_2021en.pdf), page 115 du PDF =====
+Single 2021 SFCR report SGAM Malakoff Humanis
+
+                                                     Malakoff Humanis Prévoyance
+                                                                  S.05.01
+                                              Premiums, claims and expenses by line of business
+
+
+
+                                                              Line of Business for: non-life insurance and reinsurance
+                                                               obligations (direct business and accepted proportional
+                                                                                     reinsurance)
+                                                                                                                                              Total
+
+
+                                                              Medical expense insurance Income protection insurance   Assistance
+
+
+
+                                                                       C0010                      C0020                C0110                  C0200
+
+Premiums written
+
+  Gross - Direct Business                            R0110               €1,676,422K                  €779,294K                            €2,455,716K
+  Gross - Proportional reinsurance accepted          R0120                 €256,580K                   €37,742K                              €294,322K
+  Gross - Non-proportional reinsurance accepted      R0130
+
+  Reinsurers' share                                  R0140.                €464,158K                  €122,106K                              €586,264K
+  Net                                                R0200               €1,468,844K                  €694,930K                            €2,163,774K
+Premiums earned
+
+  Gross - Direct Business                            R0210               €1,646,624K                  €783,871K                            €2,430,495K
+  Gross - Proportional reinsurance accepted          R0220                 €229,053K                   €96,493K                              €325,546K
+  Gross - Non-proportional reinsurance accepted      R0230
+
+  Reinsurers' share                                  R0240                 €337,607K                  €143,370K                              €480,977K
+  Net                                                R0300               €1,538,070K                  €736,994K                            €2,275,064K
+Claims incurred
+
+  Gross - Direct Business                            R0310               €1,448,703K                  €394,175K                            €1,842,878K
+  Gross - Proportional reinsurance accepted          R0320                 €189,197K                   €35,782K                              €224,980K
+  Gross - Non-proportional reinsurance accepted      R0330
+
+  Reinsurers' share                                  R0340                €2,99,046K                   €46,510K                              €325,556K
+  Net                                                R0400               €1,358,854K                  €383,447K                          €1,742,301,000
+Changes in other technical provisions
+
+  Gross - Direct Business                            R0410                   -€3,910K                  -€24,641K                              -€28,551K
+  Gross - Proportional reinsurance accepted          R0420                                              -€1,849K                                  -€1,849K
+  Gross - Non-proportional reinsurance accepted      R0430
+
+  Reinsurers' share                                  R0440                                             €12,550K                               €12,550K
+  Net                                                R0500                   -€3,910K                  -€39,039K                              €42,949K
+Expenses incurred                                    R0550                 €316,407K                   €70,437K                              €386,844K
+Other expenses                                       R1200
+
+Total expenses                                       R1300                                                                                   €386,844K
+
+
+
+
+                                                                                                                                   Page 115/280
+Any reproduction, even partial, is strictly prohibited without written permission from Malakoff Humanis
+
+===== SGAM Malakoff Humanis, Single SFCR report 2021 (version anglaise) (MH_2021en.pdf), page 126 du PDF =====
+Single 2021 SFCR report SGAM Malakoff Humanis
+
+                                                                     IPSEC
+                                                                     S.05.01
+                                                 Premiums, claims and expenses by line of business
+
+
+
+                                                                 Line of Business for: non-life insurance and reinsurance
+                                                                  obligations (direct business and accepted proportional
+                                                                                        reinsurance)
+                                                                                                                                                 Total
+
+
+                                                                 Medical expense insurance Income protection insurance   Assistance
+
+
+
+                                                                          C0010                      C0020                C0110                  C0200
+
+Premiums written
+
+ Gross - Direct Business                                R0110                     €77,054K                   €42,921K                            €119,976K
+ Gross - Proportional reinsurance accepted              R0120                      €2,462K                    €2,204K                                 €4,666K
+ Gross - Non-proportional reinsurance accepted          R0130
+
+ Reinsurers' share                                      R0140.                    €24,995K                   €22,861K                                €47,857K
+ Net                                                    R0200                     €54,521K                   €22,264K                                €76,785K
+Premiums earned
+
+ Gross - Direct Business                                R0210                     €77,054K                   €42,921K                            €119,976K
+ Gross - Proportional reinsurance accepted              R0220                      €2,462K                    €2,204K                                 €4,666K
+ Gross - Non-proportional reinsurance accepted          R0230
+
+ Reinsurers' share                                      R0240                     €24,995K                   €22,861K                                €47,857K
+ Net                                                    R0300                     €54,521K                   €22,264K                                €76,785K
+Claims incurred
+
+ Gross - Direct Business                                R0310                     €67,500K                   €31,020K                                €98,519K
+ Gross - Proportional reinsurance accepted              R0320                      €2,870K                    €1,389K                                 €4,259K
+ Gross - Non-proportional reinsurance accepted          R0330
+
+ Reinsurers' share                                      R0340                     €24,681K                   €18,491K                                €43,172K
+ Net                                                    R0400                     €45,689K                   €13,917K                                €59,607K
+Changes in other technical provisions
+
+ Gross - Direct Business                                R0410                        €49K                      €359K                                     €310K
+ Gross - Proportional reinsurance accepted              R0420                      -€230K                      €264K                                     €34K
+ Gross - Non-proportional reinsurance accepted          R0430
+
+ Reinsurers' share                                      R0440
+
+ Net                                                    R0500                      -€279K                      €623K                                     €344K
+Expenses incurred                                       R0550                      €8,090K                    €1,820K                                 €9,909K
+Other expenses                                          R1200
+
+Total expenses                                          R1300                                                                                         €9,909K
+
+
+
+
+                                                                                                                                      Page 126/280
+Any reproduction, even partial, is strictly prohibited without written permission from Malakoff Humanis
+
+===== SGAM Malakoff Humanis, Single SFCR report 2021 (version anglaise) (MH_2021en.pdf), page 159 du PDF =====
+Single 2021 SFCR report SGAM Malakoff Humanis
+
+
+
+                                                           Mutuelle Malakoff Humanis
+                                                                     S.05.01
+                                                 Premiums, claims and expenses by line of business
+
+
+                                                                 Line of Business for: non-life insurance and reinsurance
+                                                                  obligations (direct business and accepted proportional
+                                                                                        reinsurance)                                             Total
+
+                                                                 Medical expense insurance Income protection insurance   Assistance
+
+
+                                                                          C0010                      C0020                C0110                  C0200
+
+Premiums written
+
+ Gross - Direct Business                                R0110                 €463,538K                                                         €463,538K
+ Gross - Proportional reinsurance accepted              R0120                  €17,948K                                                          €17,948K
+ Gross - Non-proportional reinsurance accepted          R0130
+
+ Reinsurers' share                                      R0140.                 €8,9168K                                                          €89,168K
+ Net                                                    R0200                 €392,319K                                                         €392,319K
+Premiums earned
+
+ Gross - Direct Business                                R0210                 €475,132K                                                         €475,132K
+ Gross - Proportional reinsurance accepted              R0220                  €37,853K                                                          €37,853K
+ Gross - Non-proportional reinsurance accepted          R0230
+
+ Reinsurers' share                                      R0240                  €22,575K                                                          €22,575K
+ Net                                                    R0300                 €490,410K                                                         €490,410K
+Claims incurred
+
+ Gross - Direct Business                                R0310                 €361,310K                                                         €361,310K
+ Gross - Proportional reinsurance accepted              R0320                  €31,644K                                                          €31,644K
+ Gross - Non-proportional reinsurance accepted          R0330
+
+ Reinsurers' share                                      R0340                  €15,392K                                                          €15,392K
+ Net                                                    R0400                 €377,562K                                                         €377,562K
+Changes in other technical provisions
+
+ Gross - Direct Business                                R0410
+
+ Gross - Proportional reinsurance accepted              R0420
+
+ Gross - Non-proportional reinsurance accepted          R0430
+
+ Reinsurers' share                                      R0440
+
+ Net                                                    R0500
+
+Expenses incurred                                       R0550                  €82,905K                                                          €82,905K
+Other expenses                                          R1200
+
+Total expenses                                          R1300                                                                                    €82,905K
+
+
+
+
+                                                                                                                                      Page 159/280
+Any reproduction, even partial, is strictly prohibited without written permission from Malakoff Humanis
+
+===== SGAM Malakoff Humanis, Single SFCR report 2021 (version anglaise) (MH_2021en.pdf), page 170 du PDF =====
+Single 2021 SFCR report SGAM Malakoff Humanis
+
+                                                          Malakoff Humanis Nationale
+                                                                     S.05.01
+                                                 Premiums, claims and expenses by line of business
+
+
+
+                                                                 Line of Business for: non-life insurance and reinsurance
+                                                                  obligations (direct business and accepted proportional
+                                                                                        reinsurance)                                             Total
+
+                                                                 Medical expense insurance Income protection insurance   Assistance
+
+
+                                                                          C0010                      C0020                C0110                  C0200
+
+Premiums written
+
+ Gross - Direct Business                                R0110                     €25,293K                   €12,596K                                €37,890K
+ Gross - Proportional reinsurance accepted              R0120                        €18K                                                                €18K
+ Gross - Non-proportional reinsurance accepted          R0130
+
+ Reinsurers' share                                      R0140.                     €1,023K                      €77K                                  €1,100K
+ Net                                                    R0200                     €24,288K                   €12,520K                                €36,808K
+Premiums earned
+
+ Gross - Direct Business                                R0210                     €23,952K                   €12,673K                                €36,625K
+ Gross - Proportional reinsurance accepted              R0220                       €524K                       €34K                                     €557K
+ Gross - Non-proportional reinsurance accepted          R0230
+
+ Reinsurers' share                                      R0240                     €25,726K                   €11,457K                                €37,183K
+ Net                                                    R0300                     -€1,250K                    €1,249K                                     -€1K
+Claims incurred
+
+ Gross - Direct Business                                R0310                     €18,506K                    €8,230K                                €26,736K
+ Gross - Proportional reinsurance accepted              R0320                       €421K                        €6K                                     €427K
+ Gross - Non-proportional reinsurance accepted          R0330
+
+ Reinsurers' share                                      R0340                     €20,227K                    €7,413K                                €27,640K
+ Net                                                    R0400                     -€1,300K                     €824K                                  -€476K
+Changes in other technical provisions
+
+ Gross - Direct Business                                R0410
+
+ Gross - Proportional reinsurance accepted              R0420
+
+ Gross - Non-proportional reinsurance accepted          R0430
+
+ Reinsurers' share                                      R0440
+
+ Net                                                    R0500
+
+Expenses incurred                                       R0550                      €1,306K                     €276K                                  €1,583K
+Other expenses                                          R1200
+
+Total expenses                                          R1300                                                                                         €1,583K
+
+
+
+
+                                                                                                                                      Page 170/280
+Any reproduction, even partial, is strictly prohibited without written permission from Malakoff Humanis
+
+===== SGAM Malakoff Humanis, Single SFCR report 2021 (version anglaise) (MH_2021en.pdf), page 224 du PDF =====
+Single 2021 SFCR report SGAM Malakoff Humanis
+
+
+                                                                   Quatrem
+                                                                    S.05.01
+                                                Premiums, claims and expenses by line of business
+
+
+                                                                Line of Business for: non-life insurance and reinsurance
+                                                                 obligations (direct business and accepted proportional
+                                                                                       reinsurance)                                            Total
+                                                                                            Income protection insur-
+                                                                Medical expense insurance                              Assistance
+                                                                                                     ance
+
+                                                                         C0010                      C0020               C0110                  C0200
+
+Premiums written
+
+Gross - Direct Business                                R0110                  €664,482K                   €144,672K                                €809,154K
+Gross - Proportional reinsurance accepted              R0120                     €46,891K                   €20,062K                                €66,954K
+Gross - Non-proportional reinsurance accepted          R0130
+
+Reinsurers' share                                      R0140.                    €58,217K                    €6,991K                                €65,207K
+Net                                                    R0200                  €653,157K                   €157,744K                                €810,901K
+Premiums earned
+
+Gross - Direct Business                                R0210                  €696,053K                   €165,365K                                €861,418K
+Gross - Proportional reinsurance accepted              R0220                  €199,726K                     €59,364K                               €259,089K
+Gross - Non-proportional reinsurance accepted          R0230
+
+Reinsurers' share                                      R0240                     €94,791K                   €22,392K                                €117,183
+Net                                                    R0300                  €800,987K                   €202,337K                           €1,003,324K
+Claims incurred
+
+Gross - Direct Business                                R0310                  €560,747K                     €89,760K                               €650,507K
+Gross - Proportional reinsurance accepted              R0320                  €161,737K                     €47,094K                               €208,831K
+Gross - Non-proportional reinsurance accepted          R0330
+
+Reinsurers' share                                      R0340                     €80,624K                   €22,452K                               €103,076K
+Net                                                    R0400                  €641,860K                   €114,402K                                €756,262K
+Changes in other technical provisions
+
+Gross - Direct Business                                R0410                                                -€7,063K                                -€7,063K
+Gross - Proportional reinsurance accepted              R0420
+
+Gross - Non-proportional reinsurance accepted          R0430
+
+Reinsurers' share                                      R0440                                                -€4,797K                                -€4,797K
+Net                                                    R0500                                                -€2,266K                                -€2,266K
+Expenses incurred                                      R0550                  €188,190K                     €41,664K                               €229,854K
+Other expenses                                         R1200
+
+Total expenses                                         R1300                                                                                       €229,854K
+
+
+
+
+                                                                                                                                    Page 224/280
+Any reproduction, even partial, is strictly prohibited without written permission from Malakoff Humanis
+
+===== SGAM Malakoff Humanis, Single SFCR report 2021 (version anglaise) (MH_2021en.pdf), page 246 du PDF =====
+Single 2021 SFCR report SGAM Malakoff Humanis
+
+                                                        Malakoff Humanis Assurances
+                                                                     S.05.01
+                                                 Premiums, claims and expenses by line of business
+
+
+                                                                 Line of Business for: non-life insurance and reinsurance
+                                                                  obligations (direct business and accepted proportional
+                                                                                        reinsurance)                                             Total
+
+                                                                 Medical expense insurance Income protection insurance   Assistance
+
+
+                                                                          C0010                      C0020                C0110                  C0200
+
+Premiums written
+
+ Gross - Direct Business                                R0110                     €25,293K                   €12,596K                                €37,890K
+ Gross - Proportional reinsurance accepted              R0120                        €18K                                                                €18K
+ Gross - Non-proportional reinsurance accepted          R0130
+
+ Reinsurers' share                                      R0140.                     €1,023K                      €77K                                  €1,100K
+ Net                                                    R0200                     €24,288K                   €12,520K                                €36,808K
+Premiums earned
+
+ Gross - Direct Business                                R0210                     €23,952K                   €12,673K                                €36,625K
+ Gross - Proportional reinsurance accepted              R0220                       €524K                       €34K                                     €557K
+ Gross - Non-proportional reinsurance accepted          R0230
+
+ Reinsurers' share                                      R0240                     €25,726K                   €11,457K                                €37,183K
+Net                                                     R0300                     -€1,250K                    €1,249K                                     -€1K
+Claims incurred
+
+ Gross - Direct Business                                R0310                     €18,506K                    €8,230K                                €26,736K
+ Gross - Proportional reinsurance accepted              R0320                       €421K                        €6K                                     €427K
+ Gross - Non-proportional reinsurance accepted          R0330
+
+ Reinsurers' share                                      R0340                     €20,227K                    €7,413K                                €27,640K
+ Net                                                    R0400                     -€1,300K                     €824K                                  -€476K
+Changes in other technical provisions
+
+ Gross - Direct Business                                R0410
+
+ Gross - Proportional reinsurance accepted              R0420
+
+ Gross - Non-proportional reinsurance accepted          R0430
+
+ Reinsurers' share                                      R0440
+
+ Net                                                    R0500
+
+Expenses incurred                                       R0550                      €1,306K                     €276K                                  €1,583K
+Other expenses                                          R1200
+
+Total expenses                                          R1300                                                                                         €1,583K
+
+
+
+
+                                                                                                                                      Page 246/280
+Any reproduction, even partial, is strictly prohibited without written permission from Malakoff Humanis
+
+===== SGAM Malakoff Humanis, Single SFCR report 2022 (version anglaise) (MH_2022en.pdf), page 114 du PDF =====
+Single 2022 SFCR report SGAM Malakoff Humanis
+
+
+                                                Malakoff Humanis Prévoyance
+                                                             S.05.01
+                                         Premiums, claims and expenses by line of business
+
+
+
+                                                                             Line of Business for:
+                                                            non-life insurance and reinsurance obligations (direct
+                                                              business and accepted proportional reinsurance)
+                                                                                                                            Total
+
+                                                                Medical expense        Income protection
+                                                                                                             Assistance
+                                                                  insurance                insurance
+
+                                                                    C0010                   C0020              C0110        C0200
+ Premiums written
+   Gross - Direct Business                          R0110            1 558 550 K€             748 458 K€                  2 307 008 K€
+   Gross - Proportional reinsurance accepted        R0120              147 378 K€               72 360 K€                   219 738 K€
+   Gross - Non-proportional reinsurance accepted    R0130
+   Reinsurers' share                                R0140              229 373 K€             113 845 K€                    343 218 K€
+   Net                                              R0200            1 476 555 K€             706 972 K€                  2 183 527 K€
+ Premiums earned
+   Gross - Direct Business                          R0210            1 585 716 K€             775 402 K€                  2 361 118 K€
+   Gross - Proportional reinsurance accepted        R0220              238 193 K€             100 390 K€                    338 583 K€
+   Gross - Non-proportional reinsurance accepted    R0230
+   Reinsurers' share                                R0240              378 212 K€             200 834 K€                    579 046 K€
+   Net                                              R0300            1 445 697 K€             674 958 K€                  2 120 655 K€
+ Claims incurred
+   Gross - Direct Business                          R0310            1 415 288 K€             484 705 K€                  1 899 993 K€
+   Gross - Proportional reinsurance accepted        R0320              214 123 K€               39 220 K€                   253 343 K€
+   Gross - Non-proportional reinsurance accepted    R0330
+   Reinsurers' share                                R0340              357 197 K€             110 518 K€                    467 716 K€
+   Net                                              R0400            1 272 214 K€             413 407 K€                  1 685 620 K€
+ Changes in other technical provisions
+   Gross - Direct Business                          R0410                   -179K€            -177 215K€                   -177 394K€
+   Gross - Proportional reinsurance accepted        R0420                                           -400K€                     -400K€
+   Gross - Non-proportional reinsurance accepted    R0430
+   Reinsurers' share                                R0440                                       -43 931K€                   -43 931K€
+   Net                                              R0500                   -179K€            -133 684K€                   -133 863K€
+ Expenses incurred                                  R0550              304 273K€                76 637K€                    380 909K€
+ Other expenses                                     R1200
+ Total expenses                                     R1300                                                                   380 909K€
+
+
+
+
+Any reproduction, even partial, is strictly prohibited without written permission from Malakoff Humanis                      Page 113/268
+
+===== SGAM Malakoff Humanis, Single SFCR report 2022 (version anglaise) (MH_2022en.pdf), page 125 du PDF =====
+Single 2022 SFCR report SGAM Malakoff Humanis
+
+
+                                                             IPSEC
+                                                             S.05.01
+                                         Premiums, claims and expenses by line of business
+
+
+
+                                                                             Line of Business for:
+                                                            non-life insurance and reinsurance obligations (direct
+                                                              business and accepted proportional reinsurance)
+                                                                                                                          Total
+
+                                                                Medical expense        Income protection
+                                                                                                             Assistance
+                                                                  insurance                insurance
+
+                                                                    C0010                   C0020              C0110       C0200
+ Premiums written
+   Gross - Direct Business                          R0110               77 512 K€               41 843 K€                 119 355 K€
+   Gross - Proportional reinsurance accepted        R0120                6 819 K€                1 320 K€                   8 139 K€
+   Gross - Non-proportional reinsurance accepted    R0130
+   Reinsurers' share                                R0140               28 403 K€               23 544 K€                  51 948 K€
+   Net                                              R0200               55 928 K€               19 619 K€                  75 547 K€
+ Premiums earned
+   Gross - Direct Business                          R0210               77 512 K€               41 843 K€                 119 355 K€
+   Gross - Proportional reinsurance accepted        R0220                6 819 K€                1 320 K€                   8 139 K€
+   Gross - Non-proportional reinsurance accepted    R0230
+   Reinsurers' share                                R0240               28 403 K€               23 544 K€                  51 948 K€
+   Net                                              R0300               55 928 K€               19 619 K€                  75 547 K€
+ Claims incurred
+   Gross - Direct Business                          R0310               70 488 K€               57 572 K€                 128 060 K€
+   Gross - Proportional reinsurance accepted        R0320                6 870 K€                   676 K€                  7 545 K€
+   Gross - Non-proportional reinsurance accepted    R0330
+   Reinsurers' share                                R0340               23 320 K€               32 576 K€                  55 896 K€
+   Net                                              R0400               54 037 K€               25 672 K€                  79 709 K€
+ Changes in other technical provisions
+   Gross - Direct Business                          R0410                   -608K€                   -60K€                    -667K€
+   Gross - Proportional reinsurance accepted        R0420                   -193K€                  -638K€                    -831K€
+   Gross - Non-proportional reinsurance accepted    R0430
+   Reinsurers' share                                R0440
+   Net                                              R0500                   -801K€                  -697K€                 -1 498K€
+ Expenses incurred                                  R0550                 9 208K€                5 583K€                   14 791K€
+ Other expenses                                     R1200
+ Total expenses                                     R1300                                                                  14 791K€
+
+
+
+
+Any reproduction, even partial, is strictly prohibited without written permission from Malakoff Humanis                     Page 124/268
+
+===== SGAM Malakoff Humanis, Single SFCR report 2022 (version anglaise) (MH_2022en.pdf), page 158 du PDF =====
+Single 2022 SFCR report SGAM Malakoff Humanis
+
+
+                                                   Mutuelle Malakoff Humanis
+                                                             S.05.01
+                                         Premiums, claims and expenses by line of business
+
+
+
+                                                                             Line of Business for:
+                                                            non-life insurance and reinsurance obligations (direct
+                                                              business and accepted proportional reinsurance)
+                                                                                                                        Total
+
+                                                                Medical expense        Income protection
+                                                                                                           Assistance
+                                                                  insurance                insurance
+
+                                                                    C0010                   C0020            C0110       C0200
+ Premiums written
+   Gross - Direct Business                          R0110              431 472 K€                                       431 472 K€
+   Gross - Proportional reinsurance accepted        R0120                   578 K€                                          578 K€
+   Gross - Non-proportional reinsurance accepted    R0130
+   Reinsurers' share                                R0140                6 257 K€                                         6 257 K€
+   Net                                              R0200              425 793 K€                                       425 793 K€
+ Premiums earned
+   Gross - Direct Business                          R0210              452 688 K€                                       452 688 K€
+   Gross - Proportional reinsurance accepted        R0220               23 200 K€                                        23 200 K€
+   Gross - Non-proportional reinsurance accepted    R0230
+   Reinsurers' share                                R0240               70 349 K€                                        70 349 K€
+   Net                                              R0300              405 539 K€                                       405 539 K€
+ Claims incurred
+   Gross - Direct Business                          R0310              375 440 K€                                       375 440 K€
+   Gross - Proportional reinsurance accepted        R0320               17 420 K€                                        17 420 K€
+   Gross - Non-proportional reinsurance accepted    R0330
+   Reinsurers' share                                R0340               58 296 K€                                        58 296 K€
+   Net                                              R0400              334 563 K€                                       334 563 K€
+ Changes in other technical provisions
+   Gross - Direct Business                          R0410
+   Gross - Proportional reinsurance accepted        R0420
+   Gross - Non-proportional reinsurance accepted    R0430
+   Reinsurers' share                                R0440
+   Net                                              R0500
+ Expenses incurred                                  R0550               77 981K€                                         77 981K€
+ Other expenses                                     R1200
+ Total expenses                                     R1300                                                                77 981K€
+
+
+
+
+Any reproduction, even partial, is strictly prohibited without written permission from Malakoff Humanis                   Page 157/268
+
+===== SGAM Malakoff Humanis, Single SFCR report 2022 (version anglaise) (MH_2022en.pdf), page 169 du PDF =====
+Single 2022 SFCR report SGAM Malakoff Humanis
+
+
+                                                  Malakoff Humanis Nationale
+                                                             S.05.01
+                                         Premiums, claims and expenses by line of business
+
+
+
+                                                                             Line of Business for:
+                                                            non-life insurance and reinsurance obligations (direct
+                                                              business and accepted proportional reinsurance)
+                                                                                                                        Total
+
+                                                                Medical expense        Income protection
+                                                                                                           Assistance
+                                                                  insurance                insurance
+
+                                                                    C0010                   C0020            C0110       C0200
+ Premiums written
+   Gross - Direct Business                          R0110              153 073 K€                                       153 073 K€
+   Gross - Proportional reinsurance accepted        R0120                   891 K€                                          891 K€
+   Gross - Non-proportional reinsurance accepted    R0130
+   Reinsurers' share                                R0140               58 343 K€                                        58 343 K€
+   Net                                              R0200               95 621 K€                                        95 621 K€
+ Premiums earned
+   Gross - Direct Business                          R0210              158 003 K€                                       158 003 K€
+   Gross - Proportional reinsurance accepted        R0220               21 747 K€                                        21 747 K€
+   Gross - Non-proportional reinsurance accepted    R0230
+   Reinsurers' share                                R0240               37 838 K€                                        37 838 K€
+   Net                                              R0300              141 911 K€                                       141 911 K€
+ Claims incurred
+   Gross - Direct Business                          R0310              129 985 K€                                       129 985 K€
+   Gross - Proportional reinsurance accepted        R0320               15 362 K€                                        15 362 K€
+   Gross - Non-proportional reinsurance accepted    R0330
+   Reinsurers' share                                R0340               25 473 K€                                        25 473 K€
+   Net                                              R0400              119 874 K€                                       119 874 K€
+ Changes in other technical provisions
+   Gross - Direct Business                          R0410
+   Gross - Proportional reinsurance accepted        R0420
+   Gross - Non-proportional reinsurance accepted    R0430
+   Reinsurers' share                                R0440
+   Net                                              R0500
+ Expenses incurred                                  R0550               28 306K€                                         28 306K€
+ Other expenses                                     R1200
+ Total expenses                                     R1300                                                                28 306K€
+
+
+
+
+Any reproduction, even partial, is strictly prohibited without written permission from Malakoff Humanis                   Page 168/268
+
+===== SGAM Malakoff Humanis, Single SFCR report 2022 (version anglaise) (MH_2022en.pdf), page 224 du PDF =====
+Single 2022 SFCR report SGAM Malakoff Humanis
+
+
+                                                            Quatrem
+                                                             S.05.01
+                                         Premiums, claims and expenses by line of business
+
+
+
+                                                                             Line of Business for:
+                                                            non-life insurance and reinsurance obligations (direct
+                                                              business and accepted proportional reinsurance)
+                                                                                                                            Total
+
+                                                                Medical expense        Income protection
+                                                                                                             Assistance
+                                                                  insurance                insurance
+
+                                                                    C0010                   C0020              C0110        C0200
+ Premiums written
+   Gross - Direct Business                          R0110              953 795 K€             203 687 K€                  1 157 482 K€
+   Gross - Proportional reinsurance accepted        R0120              356 717 K€                5 803 K€                   362 520 K€
+   Gross - Non-proportional reinsurance accepted    R0130
+   Reinsurers' share                                R0140               76 855 K€               47 147 K€                   124 002 K€
+   Net                                              R0200            1 233 658 K€             162 343 K€                  1 396 001 K€
+ Premiums earned
+   Gross - Direct Business                          R0210              959 879 K€             217 337 K€                  1 177 216 K€
+   Gross - Proportional reinsurance accepted        R0220              322 268 K€                2 182 K€                   324 449 K€
+   Gross - Non-proportional reinsurance accepted    R0230
+   Reinsurers' share                                R0240              199 537 K€               58 511 K€                   258 048 K€
+   Net                                              R0300            1 082 610 K€             161 007 K€                  1 243 617 K€
+ Claims incurred
+   Gross - Direct Business                          R0310              825 737 K€               67 494 K€                  893 231 K€
+   Gross - Proportional reinsurance accepted        R0320              295 564 K€                   670 K€                 296 234 K€
+   Gross - Non-proportional reinsurance accepted    R0330
+   Reinsurers' share                                R0340              176 673 K€              -21 125 K€                   155 548 K€
+   Net                                              R0400              944 628 K€               89 288 K€                 1 033 916 K€
+ Changes in other technical provisions
+   Gross - Direct Business                          R0410                                       -10 224K€                   -10 224K€
+   Gross - Proportional reinsurance accepted        R0420                                           191K€                       191K€
+   Gross - Non-proportional reinsurance accepted    R0430
+   Reinsurers' share                                R0440                                       30 295K€                     30 295K€
+   Net                                              R0500                                       -40 328K€                   -40 328K€
+ Expenses incurred                                  R0550              280 606K€                22 974K€                    303 580K€
+ Other expenses                                     R1200
+ Total expenses                                     R1300                                                                   303 580K€
+
+
+
+
+Any reproduction, even partial, is strictly prohibited without written permission from Malakoff Humanis                      Page 223/268
+
+===== SGAM Malakoff Humanis, rapport SFCR unique 2023 (MH_2023.pdf), page 117 du PDF =====
+Rapport SFCR 2023 Unique SGAM Malakoff Humanis
+
+
+                                                 Malakoff Humanis Prévoyance
+                                                               S.05.01
+                                          Primes, sinistres et dépenses par ligne d'activité
+
+
+                                                                            Ligne d'activité pour :
+                                                             engagements d'assurance et de réassurance non-vie
+                                                              (assurance directe et réassurance proportionnelle
+                                                                                  acceptée)                                  Total
+
+                                                              Assurance des frais   Assurance de protection
+                                                                                                              Assistance
+                                                                  médicaux                du revenu
+
+                                                                    C0010                   C0020               C0110        C0200
+ Primes émises
+   Brut — Assurance directe                          R0110           1 518 077 K€             812 724 K€                   2 330 801 K€
+   Brut — Réassurance proportionnelle acceptée       R0120            634 032 K€              269 816 K€                     903 848 K€
+   Brut — Réassurance non proportionnelle acceptée   R0130
+   Part des réassureurs                              R0140            658 970 K€              293 056 K€                     952 027 K€
+   Net                                               R0200           1 493 139 K€             789 483 K€                   2 282 622 K€
+ Primes acquises
+   Brut — Assurance directe                          R0210           1 585 136 K€             837 286 K€                   2 422 422 K€
+   Brut — Réassurance proportionnelle acceptée       R0220            332 201 K€              117 820 K€                     450 022 K€
+   Brut — Réassurance non proportionnelle acceptée   R0230
+   Part des réassureurs                              R0240            420 194 K€              185 856 K€                     606 050 K€
+   Net                                               R0300           1 497 143 K€             769 250 K€                   2 266 394 K€
+ Charge des sinistres
+   Brut — Assurance directe                          R0310           1 410 166 K€             296 982 K€                   1 707 148 K€
+   Brut — Réassurance proportionnelle acceptée       R0320            318 564 K€                68 052 K€                    386 616 K€
+   Brut — Réassurance non proportionnelle acceptée   R0330
+   Part des réassureurs                              R0340            395 962 K€                96 816 K€                    492 778 K€
+   Net                                               R0400           1 332 769 K€             268 217 K€                   1 600 986 K€
+ Variation des autres provisions techniques
+   Brut — Assurance directe                          R0410
+   Brut — Réassurance proportionnelle acceptée       R0420
+   Brut — Réassurance non proportionnelle acceptée   R0430
+   Part des réassureurs                              R0440
+   Net                                               R0500
+ Dépenses engagées                                   R0550             303 233K€                68 685K€                     371 918K€
+ Autres dépenses                                     R1200
+ Total des dépenses                                  R1300                                                                   371 918K€
+
+
+
+
+Toute reproduction, même partielle, est strictement interdite sans autorisation écrite de Malakoff Humanis                    Page 117/273
+
+===== SGAM Malakoff Humanis, rapport SFCR unique 2023 (MH_2023.pdf), page 118 du PDF =====
+Rapport SFCR 2023 Unique SGAM Malakoff Humanis
+
+                                                                                                   Malakoff Humanis Prévoyance
+                                                                                                                 S.05.01
+                                                                                            Primes, sinistres et dépenses par ligne d'activité
+
+
+                                                                                                                                                                                                               Engagements de
+                                                                                                   Ligne d'activité pour : engagements d'assurance vie
+                                                                                                                                                                                                               réassurance vie
+
+                                                                                                                                                                               Rentes découlant des
+                                                                                                                                                     Rentes découlant des contrats d'assurance non-
+                                                                             Assurance avec                                                         contrats d'assurance non-      vie et liées aux                                                Total
+                                                                                                   Assurance indexée et en
+                                                       Assurance maladie     participation aux                                Autres assurances vie      vie et liées aux          engagements       Réassurance maladie    Réassurance vie
+                                                                                                      unités de compte
+                                                                                bénéfices                                                                 engagements         d'assurance autres que
+                                                                                                                                                       d'assurance santé         les engagements
+                                                                                                                                                                                 d'assurance santé
+
+                                                            C0210                 C0220                     C0230                     C0240                 C0250                   C0260                  C0270                C0280              C0300
+  Primes émises
+   Brut                                        R1410            10 938 K€             12 906 K€                  5 179 K€               571 515 K€                  254 K€                                         298 K€         168 500 K€      769 591 K€
+   Part des réassureurs                        R1420            12 680 K€                 304 K€                    39 K€               244 509 K€                                                                                  12 879 K€     270 412 K€
+   Net                                         R1500             -1 743 K€            12 602 K€                  5 140 K€               327 006 K€                  254 K€                                         298 K€         155 621 K€      499 179 K€
+  Primes acquises
+   Brut                                        R1510            12 024 K€             13 416 K€                  4 578 K€               625 133 K€                  276 K€                                         361 K€         168 095 K€      823 883 K€
+   Part des réassureurs                        R1520             6 300 K€                 608 K€                    78 K€               130 200 K€                   42 K€                                                          15 300 K€     152 530 K€
+   Net                                         R1600             5 724 K€             12 808 K€                  4 500 K€               494 933 K€                  233 K€                                         361 K€         152 795 K€      671 353 K€
+  Charge des sinistres
+   Brut                                        R1610             1 562 K€             47 933 K€                  8 108 K€               536 620 K€            476 584 K€                                      89 903 K€             70 389 K€    1 231 099 K€
+   Part des réassureurs                        R1620             8 797 K€              5 959 K€                     97 K€                 77 093 K€           131 322 K€                                      19 705 K€             11 418 K€      254 391 K€
+   Net                                         R1700            -7 234 K€             41 974 K€                  8 011 K€               459 527 K€            345 262 K€                                      70 198 K€             58 971 K€      976 709 K€
+  Variation des autres provisions techniques
+   Brut                                        R1710
+   Part des réassureurs                        R1720
+   Net                                         R1800
+  Dépenses engagées                            R1900             2 768 K€              8 595 K€                     -52 K€              121 169 K€             80 401 K€                                        7 208 K€            10 315 K€     230 405 K€
+  Autres dépenses                              R2500
+  Total des dépenses                           R2600                                                                                                                                                                                              230 405 K€
+
+
+
+
+Toute reproduction, même partielle, est strictement interdite sans autorisation écrite de Malakoff Humanis                                                                                                                                      Page 118/273
+
+===== SGAM Malakoff Humanis, rapport SFCR unique 2023 (MH_2023.pdf), page 161 du PDF =====
+Rapport SFCR 2023 Unique SGAM Malakoff Humanis
+
+
+                                                   Mutuelle Malakoff Humanis
+                                                               S.05.01
+                                          Primes, sinistres et dépenses par ligne d'activité
+
+
+                                                                            Ligne d'activité pour :
+                                                             engagements d'assurance et de réassurance non-vie
+                                                              (assurance directe et réassurance proportionnelle
+                                                                                  acceptée)                                Total
+
+                                                              Assurance des frais   Assurance de protection
+                                                                                                              Assistance
+                                                                   médicaux               du revenu
+
+                                                                    C0010                   C0020               C0110       C0200
+ Primes émises
+   Brut — Assurance directe                          R0110             444 483 K€                                          444 483 K€
+   Brut — Réassurance proportionnelle acceptée       R0120             139 340 K€                                          139 340 K€
+   Brut — Réassurance non proportionnelle acceptée   R0130
+   Part des réassureurs                              R0140             130 968 K€                                          130 968 K€
+   Net                                               R0200             452 856 K€                                          452 856 K€
+ Primes acquises
+   Brut — Assurance directe                          R0210             467 193 K€                                          467 193 K€
+   Brut — Réassurance proportionnelle acceptée       R0220              26 725 K€                                           26 725 K€
+   Brut — Réassurance non proportionnelle acceptée   R0230
+   Part des réassureurs                              R0240              73 542 K€                                           73 542 K€
+   Net                                               R0300             420 377 K€                                          420 377 K€
+ Charge des sinistres
+   Brut — Assurance directe                          R0310             373 047 K€                                          373 047 K€
+   Brut — Réassurance proportionnelle acceptée       R0320              20 366 K€                                           20 366 K€
+   Brut — Réassurance non proportionnelle acceptée   R0330
+   Part des réassureurs                              R0340              60 681 K€                                           60 681 K€
+   Net                                               R0400             332 732 K€                                          332 732 K€
+ Variation des autres provisions techniques
+   Brut — Assurance directe                          R0410
+   Brut — Réassurance proportionnelle acceptée       R0420
+   Brut — Réassurance non proportionnelle acceptée   R0430
+   Part des réassureurs                              R0440
+   Net                                               R0500
+ Dépenses engagées                                   R0550              74 726K€                                            74 726K€
+ Autres dépenses                                     R1200
+ Total des dépenses                                  R1300                                                                  74 726K€
+
+
+
+
+Toute reproduction, même partielle, est strictement interdite sans autorisation écrite de Malakoff Humanis                   Page 161/273
+
+===== SGAM Malakoff Humanis, rapport SFCR unique 2023 (MH_2023.pdf), page 162 du PDF =====
+Rapport SFCR 2023 Unique SGAM Malakoff Humanis
+
+                                                                                                      Mutuelle Malakoff Humanis
+                                                                                                                  S.05.01
+                                                                                             Primes, sinistres et dépenses par ligne d'activité
+
+
+                                                                                                                                                                                                                     Engagements de
+                                                                                                   Ligne d'activité pour : engagements d'assurance vie
+                                                                                                                                                                                                                     réassurance vie
+
+                                                                                                                                                                                  Rentes découlant des
+                                                                                                                                                         Rentes découlant des     contrats d'assurance
+                                                                             Assurance avec                                                              contrats d'assurance      non-vie et liées aux
+                                                                                                   Assurance indexée et en
+                                                       Assurance maladie     participation aux                                Autres assurances vie       non-vie et liées aux        engagements         Réassurance maladie   Réassurance vie
+                                                                                                      unités de compte
+                                                                                 bénéfices                                                                   engagements         d'assurance autres que
+                                                                                                                                                           d'assurance santé        les engagements
+                                                                                                                                                                                    d'assurance santé
+
+                                                            C0210                 C0220                     C0230                     C0240                      C0250                   C0260                   C0270              C0280            C0300
+  Primes émises
+   Brut                                        R1410                209 K€                156 K€                                                                                                                                                        364 K€
+   Part des réassureurs                        R1420
+   Net                                         R1500                209 K€                156 K€                                                                                                                                                        364 K€
+  Primes acquises
+   Brut                                        R1510                219 K€                156 K€                                                                                                                                                        374 K€
+   Part des réassureurs                        R1520
+   Net                                         R1600                219 K€                156 K€                                                                                                                                                        374 K€
+  Charge des sinistres
+   Brut                                        R1610                 58 K€                  4 K€                                                                                                                                                         62 K€
+   Part des réassureurs                        R1620
+   Net                                         R1700                 58 K€                  4 K€                                                                                                                                                         62 K€
+  Variation des autres provisions techniques
+   Brut                                        R1710
+   Part des réassureurs                        R1720
+   Net                                         R1800
+  Dépenses engagées                            R1900                 19 K€                 58 K€                                                                                                                                                         77 K€
+  Autres dépenses                              R2500
+  Total des dépenses                           R2600                                                                                                                                                                                                     77 K€
+
+
+
+
+Toute reproduction, même partielle, est strictement interdite sans autorisation écrite de Malakoff Humanis                                                                                                                                        Page 162/273
+
+===== SGAM Malakoff Humanis, rapport SFCR unique 2023 (MH_2023.pdf), page 172 du PDF =====
+Rapport SFCR 2023 Unique SGAM Malakoff Humanis
+
+
+                                                   Malakoff Humanis Nationale
+                                                               S.05.01
+                                          Primes, sinistres et dépenses par ligne d'activité
+
+
+                                                                            Ligne d'activité pour :
+                                                             engagements d'assurance et de réassurance non-vie
+                                                              (assurance directe et réassurance proportionnelle
+                                                                                  acceptée)                                Total
+
+                                                              Assurance des frais   Assurance de protection
+                                                                                                              Assistance
+                                                                  médicaux                du revenu
+
+                                                                    C0010                   C0020               C0110       C0200
+ Primes émises
+   Brut — Assurance directe                          R0110            163 327 K€                                           163 327 K€
+   Brut — Réassurance proportionnelle acceptée       R0120              81 192 K€                                           81 192 K€
+   Brut — Réassurance non proportionnelle acceptée   R0130
+   Part des réassureurs                              R0140              85 196 K€                                           85 196 K€
+   Net                                               R0200            159 323 K€                                           159 323 K€
+ Primes acquises
+   Brut — Assurance directe                          R0210            164 764 K€                                           164 764 K€
+   Brut — Réassurance proportionnelle acceptée       R0220              29 771 K€                                           29 771 K€
+   Brut — Réassurance non proportionnelle acceptée   R0230
+   Part des réassureurs                              R0240              52 093 K€                                           52 093 K€
+   Net                                               R0300            142 442 K€                                           142 442 K€
+ Charge des sinistres
+   Brut — Assurance directe                          R0310            133 108 K€                                           133 108 K€
+   Brut — Réassurance proportionnelle acceptée       R0320              21 618 K€                                           21 618 K€
+   Brut — Réassurance non proportionnelle acceptée   R0330
+   Part des réassureurs                              R0340              53 807 K€                                           53 807 K€
+   Net                                               R0400            100 919 K€                                           100 919 K€
+ Variation des autres provisions techniques
+   Brut — Assurance directe                          R0410
+   Brut — Réassurance proportionnelle acceptée       R0420
+   Brut — Réassurance non proportionnelle acceptée   R0430
+   Part des réassureurs                              R0440
+   Net                                               R0500
+ Dépenses engagées                                   R0550              29 183K€                                            29 183K€
+ Autres dépenses                                     R1200
+ Total des dépenses                                  R1300                                                                  29 183K€
+
+
+
+
+Toute reproduction, même partielle, est strictement interdite sans autorisation écrite de Malakoff Humanis                   Page 172/273
+
+===== SGAM Malakoff Humanis, rapport SFCR unique 2023 (MH_2023.pdf), page 173 du PDF =====
+Rapport SFCR 2023 Unique SGAM Malakoff Humanis
+
+                                                                                                   Malakoff Humanis Nationale
+                                                                                                               S.05.01
+                                                                                          Primes, sinistres et dépenses par ligne d'activité
+
+
+                                                                                                                                                                                                             Engagements de
+                                                                                                 Ligne d'activité pour : engagements d'assurance vie
+                                                                                                                                                                                                             réassurance vie
+
+                                                                                                                                                                             Rentes découlant des
+                                                                                                                                                   Rentes découlant des contrats d'assurance non-
+                                                                           Assurance avec                                                         contrats d'assurance non-      vie et liées aux                                               Total
+                                                                                                 Assurance indexée et en
+                                                       Assurance maladie   participation aux                                Autres assurances vie      vie et liées aux          engagements       Réassurance maladie   Réassurance vie
+                                                                                                    unités de compte
+                                                                              bénéfices                                                                 engagements         d'assurance autres que
+                                                                                                                                                     d'assurance santé         les engagements
+                                                                                                                                                                               d'assurance santé
+
+                                                            C0210               C0220                     C0230                     C0240                 C0250                   C0260                  C0270               C0280              C0300
+  Primes émises
+   Brut                                        R1410                                 2 097 K€                                               327 K€                                                                                               2 424 K€
+   Part des réassureurs                        R1420                                    906 K€                                              215 K€                                                                                               1 120 K€
+   Net                                         R1500                                 1 191 K€                                               113 K€                                                                                               1 304 K€
+  Primes acquises
+   Brut                                        R1510                                 2 060 K€                                               338 K€                                                                                               2 397 K€
+   Part des réassureurs                        R1520
+   Net                                         R1600                                 2 060 K€                                               338 K€                                                                                               2 397 K€
+  Charge des sinistres
+   Brut                                        R1610                                 1 945 K€                                               166 K€                                                                                   -0 K€       2 111 K€
+   Part des réassureurs                        R1620
+   Net                                         R1700                                 1 945 K€                                               166 K€                                                                                   -0 K€       2 111 K€
+  Variation des autres provisions techniques
+   Brut                                        R1710
+   Part des réassureurs                        R1720
+   Net                                         R1800
+  Dépenses engagées                            R1900                                    739 K€                                               64 K€                                                                                    0 K€         804 K€
+  Autres dépenses                              R2500
+  Total des dépenses                           R2600                                                                                                                                                                                               804 K€
+
+
+
+
+Toute reproduction, même partielle, est strictement interdite sans autorisation écrite de Malakoff Humanis                                                                                                                                   Page 173/273
+
+===== SGAM Malakoff Humanis, rapport SFCR unique 2023 (MH_2023.pdf), page 227 du PDF =====
+Rapport SFCR 2023 Unique SGAM Malakoff Humanis
+
+
+                                                              Quatrem
+                                                               S.05.01
+                                          Primes, sinistres et dépenses par ligne d'activité
+
+
+                                                                            Ligne d'activité pour :
+                                                             engagements d'assurance et de réassurance non-vie
+                                                              (assurance directe et réassurance proportionnelle
+                                                                                  acceptée)                                  Total
+
+                                                              Assurance des frais   Assurance de protection
+                                                                                                              Assistance
+                                                                   médicaux               du revenu
+
+                                                                    C0010                   C0020               C0110        C0200
+ Primes émises
+   Brut — Assurance directe                          R0110           1 115 413 K€              238 320 K€                  1 353 733 K€
+   Brut — Réassurance proportionnelle acceptée       R0120             284 642 K€              102 027 K€                    386 669 K€
+   Brut — Réassurance non proportionnelle acceptée   R0130
+   Part des réassureurs                              R0140             218 734 K€               33 252 K€                    251 985 K€
+   Net                                               R0200           1 181 322 K€              307 095 K€                  1 488 416 K€
+ Primes acquises
+   Brut — Assurance directe                          R0210           1 128 685 K€              247 916 K€                  1 376 600 K€
+   Brut — Réassurance proportionnelle acceptée       R0220             319 336 K€               98 959 K€                    418 295 K€
+   Brut — Réassurance non proportionnelle acceptée   R0230
+   Part des réassureurs                              R0240             183 090 K€               59 394 K€                    242 484 K€
+   Net                                               R0300           1 264 931 K€              287 481 K€                  1 552 411 K€
+ Charge des sinistres
+   Brut — Assurance directe                          R0310             927 593 K€              102 388 K€                  1 029 980 K€
+   Brut — Réassurance proportionnelle acceptée       R0320             274 172 K€               39 923 K€                    314 096 K€
+   Brut — Réassurance non proportionnelle acceptée   R0330
+   Part des réassureurs                              R0340             149 297 K€               13 118 K€                    162 415 K€
+   Net                                               R0400           1 052 469 K€              129 193 K€                  1 181 661 K€
+ Variation des autres provisions techniques
+   Brut — Assurance directe                          R0410
+   Brut — Réassurance proportionnelle acceptée       R0420
+   Brut — Réassurance non proportionnelle acceptée   R0430
+   Part des réassureurs                              R0440
+   Net                                               R0500
+ Dépenses engagées                                   R0550             279 479K€                36 397K€                     315 876K€
+ Autres dépenses                                     R1200
+ Total des dépenses                                  R1300                                                                   315 876K€
+
+
+
+
+Toute reproduction, même partielle, est strictement interdite sans autorisation écrite de Malakoff Humanis                    Page 227/273
+
+===== SGAM Malakoff Humanis, rapport SFCR unique 2023 (MH_2023.pdf), page 228 du PDF =====
+Rapport SFCR 2023 Unique SGAM Malakoff Humanis
+
+                                                                                                                  Quatrem
+                                                                                                                  S.05.01
+                                                                                             Primes, sinistres et dépenses par ligne d'activité
+
+
+                                                                                                                                                                                                                    Engagements de
+                                                                                                  Ligne d'activité pour : engagements d'assurance vie
+                                                                                                                                                                                                                    réassurance vie
+
+                                                                                                                                                                                 Rentes découlant des
+                                                                                                                                                        Rentes découlant des     contrats d'assurance
+                                                                             Assurance avec                                                             contrats d'assurance      non-vie et liées aux                                                Total
+                                                                                                  Assurance indexée et en
+                                                       Assurance maladie     participation aux                               Autres assurances vie       non-vie et liées aux        engagements         Réassurance maladie   Réassurance vie
+                                                                                                     unités de compte
+                                                                                 bénéfices                                                                  engagements         d'assurance autres que
+                                                                                                                                                          d'assurance santé        les engagements
+                                                                                                                                                                                   d'assurance santé
+
+                                                            C0210                 C0220                    C0230                     C0240                      C0250                   C0260                   C0270              C0280              C0300
+  Primes émises
+   Brut                                        R1410            43 645 K€            133 121 K€                11 873 K€               281 502 K€                                                                       3 K€          152 283 K€     622 427 K€
+   Part des réassureurs                        R1420             4 553 K€                                                                41 597 K€                                                                                      3 431 K€      49 581 K€
+   Net                                         R1500             39 092 K€           133 121 K€                11 873 K€               239 904 K€                                                                       3 K€          148 852 K€     572 845 K€
+  Primes acquises
+   Brut                                        R1510            44 710 K€            113 032 K€                10 508 K€               290 666 K€                                                                   1 897 K€           74 877 K€     535 689 K€
+   Part des réassureurs                        R1520            22 393 K€             -1 563 K€                                          97 341 K€                                                                                     12 920 K€     131 091 K€
+   Net                                         R1600            22 317 K€            114 595 K€                10 508 K€               193 325 K€                                                                   1 897 K€           61 957 K€     404 598 K€
+  Charge des sinistres
+   Brut                                        R1610            11 855 K€            243 911 K€                22 774 K€               170 485 K€                  57 606 K€                                       26 489 K€           67 294 K€     600 413 K€
+   Part des réassureurs                        R1620            -1 831 K€             20 075 K€                                          14 963 K€                  5 279 K€                                        2 467 K€           28 921 K€      69 874 K€
+   Net                                         R1700            13 685 K€            223 836 K€                22 774 K€               155 522 K€                  52 326 K€                                       24 022 K€           38 373 K€     530 539 K€
+  Variation des autres provisions techniques
+   Brut                                        R1710
+   Part des réassureurs                        R1720
+   Net                                         R1800
+  Dépenses engagées                            R1900            12 600 K€             36 020 K€                 8 777 K€                 64 293 K€                 19 942 K€                                        4 978 K€           11 580 K€     158 189 K€
+  Autres dépenses                              R2500
+  Total des dépenses                           R2600                                                                                                                                                                                                 158 189 K€
+
+
+
+
+Toute reproduction, même partielle, est strictement interdite sans autorisation écrite de Malakoff Humanis                                                                                                                                         Page 228/273
+
+===== SGAM Malakoff Humanis, rapport SFCR unique 2024 (MH_2024.pdf), page 114 du PDF =====
+Rapport SFCR 2024 Unique SGAM Malakoff Humanis
+
+                                                                                                                                                                                                           Malakoff Humanis Prévoyance
+                                                                                                                                                                                                                         S.05.01
+                                                                                                                                                                                                    Primes, sinistres et dépenses par ligne d'activité
+
+
+
+                                                                                                                                                                           Ligne d'activité pour :                                                                                                                                                           Ligne d'activité pour :
+                                                                                                                                 engagements d'assurance et de réassurance non-vie (assurance directe et réassurance proportionnelle acceptée)                                                                                                      réassurance non proportionnelle acceptée
+                                                                                                                                                                                                                                                                                                                                                                                                               Total
+
+                                                                                                                Assurance              Assurance de                                                       Assurance incendie et      Assurance de
+                                                           Assurance des frais   Assurance de protection                                                    Autre assurance des   Assurance maritime,                                                     Assurance crédit et   Assurance de protection                Pertes pécuniaires                                Assurance maritime,
+                                                                                                           d'indemnisation des      responsabilité civile                                                 autres dommages aux     responsabilité civile                                                   Assistance                        Santé          Accidents                             Biens
+                                                               médicaux                du revenu                                                             véhicules à moteur   aérienne et transport                                                     cautionnement              juridique                            diverses                                     aérienne et transport
+                                                                                                                travailleurs            automobile                                                                biens                générale
+
+                                                                 C0010                   C0020                   C0030                     C0040                  C0050                  C0060                   C0070                   C0080                  C0090                   C0100               C0110            C0120          C0130            C0140              C0150            C0160         C0200
+Primes émises
+    Brut — Assurance directe                      R0110        1 782 680 K€             816 210 K€                                                                                                                                                                                                                                                                                                         2 598 890 K€
+    Brut — Réassurance proportionnelle acceptée   R0120         376 545 K€              193 948 K€                                                                                                                                                                                                                                                                                                           570 494 K€
+    Brut — Réassurance non proportionnelle accepté R0130
+    Part des réassureurs                          R0140         440 220 K€              154 257 K€                                                                                                                                                                                                                                                                                                           594 477 K€
+    Net                                           R0200        1 719 005 K€             855 902 K€                                                                                                                                                                                                                                                                                                         2 574 907 K€
+Primes acquises
+    Brut — Assurance directe                      R0210        1 586 690 K€             795 963 K€                                                                                                                                                                                                                                                                                                         2 382 653 K€
+    Brut — Réassurance proportionnelle acceptée   R0220         374 117 K€              173 361 K€                                                                                                                                                                                                                                                                                                           547 477 K€
+    Brut — Réassurance non proportionnelle accepté R0230
+    Part des réassureurs                          R0240         383 928 K€              150 566 K€                                                                                                                                                                                                                                                                                                           534 495 K€
+    Net                                           R0300        1 576 878 K€             818 758 K€                                                                                                                                                                                                                                                                                                         2 395 636 K€
+Charge des sinistres
+    Brut — Assurance directe                      R0310        1 317 324 K€             312 288 K€                                                                                                                                                                                                                                                                                                         1 629 612 K€
+    Brut — Réassurance proportionnelle acceptée   R0320         306 949 K€                75 496 K€                                                                                                                                                                                                                                                                                                          382 444 K€
+    Brut — Réassurance non proportionnelle accepté R0330
+    Part des réassureurs                          R0340         346 544 K€                66 753 K€                                                                                                                                                                                                                                                                                                          413 297 K€
+    Net                                           R0400        1 277 729 K€             321 031 K€                                                                                                                                                                                                                                                                                                         1 598 760 K€
+Dépenses engagées                                 R0550          249 915K€                73 204K€                                                                                                                                                                                                                                                                                                            323 120K€
+Solde – Autres dépenses/recettes techniques       R1210
+Total des dépenses                                R1300                                                                                                                                                                                                                                                                                                                                                      323 120K€
+
+
+
+
+Toute reproduction, même partielle, est strictement interdite sans autorisation écrite de Malakoff Humanis                                                                                                                                                                                                                                                                                               Page 114/256
+
+===== SGAM Malakoff Humanis, rapport SFCR unique 2024 (MH_2024.pdf), page 158 du PDF =====
+Rapport SFCR 2024 Unique SGAM Malakoff Humanis
+
+                                                                                                                                                                                                             Malakoff Humanis Mutuelle
+                                                                                                                                                                                                                         S.05.01
+                                                                                                                                                                                                    Primes, sinistres et dépenses par ligne d'activité
+
+
+
+                                                                                                                                                                           Ligne d'activité pour :                                                                                                                                                           Ligne d'activité pour :
+                                                                                                                                 engagements d'assurance et de réassurance non-vie (assurance directe et réassurance proportionnelle acceptée)                                                                                                      réassurance non proportionnelle acceptée
+                                                                                                                                                                                                                                                                                                                                                                                                               Total
+
+                                                                                                                Assurance              Assurance de                                                       Assurance incendie et      Assurance de
+                                                           Assurance des frais   Assurance de protection                                                    Autre assurance des   Assurance maritime,                                                     Assurance crédit et   Assurance de protection                Pertes pécuniaires                                Assurance maritime,
+                                                                                                           d'indemnisation des      responsabilité civile                                                 autres dommages aux     responsabilité civile                                                   Assistance                        Santé          Accidents                             Biens
+                                                               médicaux                du revenu                                                             véhicules à moteur   aérienne et transport                                                     cautionnement              juridique                            diverses                                     aérienne et transport
+                                                                                                                travailleurs            automobile                                                                biens                générale
+
+                                                                 C0010                   C0020                   C0030                     C0040                  C0050                  C0060                   C0070                   C0080                  C0090                   C0100               C0110            C0120          C0130            C0140              C0150            C0160         C0200
+Primes émises
+    Brut — Assurance directe                      R0110         652 941 K€                                                                                                                                                                                                                                                                                                                                  652 941 K€
+    Brut — Réassurance proportionnelle acceptée   R0120           26 602 K€                                                                                                                                                                                                                                                                                                                                  26 602 K€
+    Brut — Réassurance non proportionnelle accepté R0130
+    Part des réassureurs                          R0140         129 080 K€                                                                                                                                                                                                                                                                                                                                  129 080 K€
+    Net                                           R0200         550 462 K€                                                                                                                                                                                                                                                                                                                                  550 462 K€
+Primes acquises
+    Brut — Assurance directe                      R0210         659 571 K€                                                                                                                                                                                                                                                                                                                                  659 571 K€
+    Brut — Réassurance proportionnelle acceptée   R0220           35 972 K€                                                                                                                                                                                                                                                                                                                                  35 972 K€
+    Brut — Réassurance non proportionnelle accepté R0230
+    Part des réassureurs                          R0240         102 861 K€                                                                                                                                                                                                                                                                                                                                  102 861 K€
+    Net                                           R0300         592 682 K€                                                                                                                                                                                                                                                                                                                                  592 682 K€
+Charge des sinistres
+    Brut — Assurance directe                      R0310         507 840 K€                                                                                                                                                                                                                                                                                                                                  507 840 K€
+    Brut — Réassurance proportionnelle acceptée   R0320           27 958 K€                                                                                                                                                                                                                                                                                                                                  27 958 K€
+    Brut — Réassurance non proportionnelle accepté R0330
+    Part des réassureurs                          R0340           89 388 K€                                                                                                                                                                                                                                                                                                                                  89 388 K€
+    Net                                           R0400         446 410 K€                                                                                                                                                                                                                                                                                                                                  446 410 K€
+Dépenses engagées                                 R0550          115 878K€                                                                                                                                                                                                                                                                                                                                   115 878K€
+Solde – Autres dépenses/recettes techniques       R1210
+Total des dépenses                                R1300                                                                                                                                                                                                                                                                                                                                                      115 878K€
+
+
+
+
+Toute reproduction, même partielle, est strictement interdite sans autorisation écrite de Malakoff Humanis                                                                                                                                                                                                                                                                                               Page 158/256
+
+===== SGAM Malakoff Humanis, rapport SFCR unique 2024 (MH_2024.pdf), page 222 du PDF =====
+Rapport SFCR 2024 Unique SGAM Malakoff Humanis
+
+                                                                                                                                                                                                                       QUATREM
+                                                                                                                                                                                                                         S.05.01
+                                                                                                                                                                                                    Primes, sinistres et dépenses par ligne d'activité
+
+
+
+                                                                                                                                                                           Ligne d'activité pour :                                                                                                                                                           Ligne d'activité pour :
+                                                                                                                                 engagements d'assurance et de réassurance non-vie (assurance directe et réassurance proportionnelle acceptée)                                                                                                      réassurance non proportionnelle acceptée
+                                                                                                                                                                                                                                                                                                                                                                                                               Total
+
+                                                                                                                Assurance              Assurance de                                                       Assurance incendie et      Assurance de
+                                                           Assurance des frais   Assurance de protection                                                    Autre assurance des   Assurance maritime,                                                     Assurance crédit et   Assurance de protection                Pertes pécuniaires                                Assurance maritime,
+                                                                                                           d'indemnisation des      responsabilité civile                                                 autres dommages aux     responsabilité civile                                                   Assistance                        Santé          Accidents                             Biens
+                                                               médicaux                du revenu                                                             véhicules à moteur   aérienne et transport                                                     cautionnement              juridique                            diverses                                     aérienne et transport
+                                                                                                                travailleurs            automobile                                                                biens                générale
+
+                                                                 C0010                   C0020                   C0030                     C0040                  C0050                  C0060                   C0070                   C0080                  C0090                   C0100               C0110            C0120          C0130            C0140              C0150            C0160         C0200
+Primes émises
+    Brut — Assurance directe                      R0110        1 182 376 K€             255 687 K€                                                                                                                                                                                                                                                                                                         1 438 064 K€
+    Brut — Réassurance proportionnelle acceptée   R0120         270 867 K€                52 165 K€                                                                                                                                                                                                                                                                                                          323 032 K€
+    Brut — Réassurance non proportionnelle accepté R0130
+    Part des réassureurs                          R0140         137 285 K€                95 475 K€                                                                                                                                                                                                                                                                                                          232 760 K€
+    Net                                           R0200        1 315 958 K€             212 378 K€                                                                                                                                                                                                                                                                                                         1 528 335 K€
+Primes acquises
+    Brut — Assurance directe                      R0210        1 255 692 K€             280 567 K€                                                                                                                                                                                                                                                                                                         1 536 259 K€
+    Brut — Réassurance proportionnelle acceptée   R0220         206 709 K€                23 387 K€                                                                                                                                                                                                                                                                                                          230 096 K€
+    Brut — Réassurance non proportionnelle accepté R0230
+    Part des réassureurs                          R0240         196 841 K€                54 043 K€                                                                                                                                                                                                                                                                                                          250 885 K€
+    Net                                           R0300        1 265 560 K€             249 911 K€                                                                                                                                                                                                                                                                                                         1 515 471 K€
+Charge des sinistres
+    Brut — Assurance directe                      R0310         962 515 K€              139 860 K€                                                                                                                                                                                                                                                                                                         1 102 376 K€
+    Brut — Réassurance proportionnelle acceptée   R0320         170 491 K€                27 825 K€                                                                                                                                                                                                                                                                                                          198 316 K€
+    Brut — Réassurance non proportionnelle accepté R0330
+    Part des réassureurs                          R0340         146 946 K€                52 047 K€                                                                                                                                                                                                                                                                                                          198 992 K€
+    Net                                           R0400         986 060 K€              115 639 K€                                                                                                                                                                                                                                                                                                         1 101 699 K€
+Dépenses engagées                                 R0550          332 667K€                42 955K€                                                                                                                                                                                                                                                                                                            375 623K€
+Solde – Autres dépenses/recettes techniques       R1210
+Total des dépenses                                R1300                                                                                                                                                                                                                                                                                                                                                      375 623K€
+
+
+
+
+Toute reproduction, même partielle, est strictement interdite sans autorisation écrite de Malakoff Humanis                                                                                                                                                                                                                                                                                               Page 222/256
+
+===== SGAM Malakoff Humanis, rapport SFCR unique 2025 (MH_2025.pdf), page 118 du PDF =====
+Rapport SFCR 2025 Unique SGAM Malakoff Humanis
+
+                                                                                                                                                                                            Malakoff Humanis Prévoyance
+                                                                                                                                                                                                          S.05.01
+                                                                                                                                                                                     Primes, sinistres et dépenses par ligne d'activité
+
+
+                                                                                                                                                                    Ligne d'activité pour :                                                                                                                                              Ligne d'activité pour :
+                                                                                                                          engagements d'assurance et de réassurance non-vie (assurance directe et réassurance proportionnelle acceptée)                                                                                         réassurance non proportionnelle acceptée
+                                                                                                                                                                                                                                                                                                                                                                                         Total
+                                                                                                         Assurance             Assurance de                                                 Assurance incendie      Assurance de
+                                                           Assurance des frais    Assurance de                                                    Autre assurance des Assurance maritime,                                                Assurance crédit et     Assurance de                      Pertes pécuniaires                                Assurance maritime,
+                                                                                                    d'indemnisation des     responsabilité civile                                           et autres dommages   responsabilité civile                                                Assistance                        Santé           Accidents                            Biens
+                                                               médicaux        protection du revenu                                                véhicules à moteur aérienne et transport                                                cautionnement       protection juridique                     diverses                                     aérienne et transport
+                                                                                                         travailleurs           automobile                                                        aux biens           générale
+                                                                 C0010                C0020                C0030                  C0040                C0050                 C0060                C0070                 C0080                   C0090                 C0100             C0110            C0120          C0130            C0140              C0150            C0160       C0200
+Primes émises
+    Brut — Assurance directe                      R0110        1 759 690 K€          777 236 K€                                                                                                                                                                                                                                                                                      2 536 926 K€
+    Brut — Réassurance proportionnelle acceptée   R0120          286 575 K€           83 140 K€                                                                                                                                                                                                                                                                                        369 715 K€
+    Brut — Réassurance non proportionnelle accepté R0130
+    Part des réassureurs                          R0140          435 920 K€          255 320 K€                                                                                                                                                                                                                                                                                        691 240 K€
+    Net                                           R0200        1 610 345 K€          605 057 K€                                                                                                                                                                                                                                                                                      2 215 402 K€
+Primes acquises
+    Brut — Assurance directe                      R0210        1 739 238 K€          753 294 K€                                                                                                                                                                                                                                                                                      2 492 532 K€
+    Brut — Réassurance proportionnelle acceptée   R0220          252 688 K€          135 933 K€                                                                                                                                                                                                                                                                                        388 621 K€
+    Brut — Réassurance non proportionnelle accepté R0230
+    Part des réassureurs                          R0240          311 567 K€          153 459 K€                                                                                                                                                                                                                                                                                        465 026 K€
+    Net                                           R0300        1 680 359 K€          735 769 K€                                                                                                                                                                                                                                                                                      2 416 128 K€
+Charge des sinistres
+    Brut — Assurance directe                      R0310        1 464 897 K€          330 964 K€                                                                                                                                                                                                                                                                                      1 795 861 K€
+    Brut — Réassurance proportionnelle acceptée   R0320          225 074 K€           25 130 K€                                                                                                                                                                                                                                                                                        250 204 K€
+    Brut — Réassurance non proportionnelle accepté R0330
+    Part des réassureurs                          R0340          132 330 K€           31 926 K€                                                                                                                                                                                                                                                                                        164 256 K€
+    Net                                           R0400        1 557 641 K€          324 168 K€                                                                                                                                                                                                                                                                                      1 881 809 K€
+Dépenses engagées                                 R0550          268 248K€             66 700K€                                                                                                                                                                                                                                                                                         334 948K€
+Solde – Autres dépenses/recettes techniques       R1210
+Total des dépenses                                R1300                                                                                                                                                                                                                                                                                                                                334 948K€
+
+
+
+
+Toute reproduction, même partielle, est strictement interdite sans autorisation écrite de Malakoff Humanis                                                                                                                                                                                                                                                                      Page 118/250
+
+===== SGAM Malakoff Humanis, rapport SFCR unique 2025 (MH_2025.pdf), page 151 du PDF =====
+Rapport SFCR 2025 Unique SGAM Malakoff Humanis
+
+                                                                                                                                                                                              Malakoff Humanis Mutuelle
+                                                                                                                                                                                                          S.05.01
+                                                                                                                                                                                     Primes, sinistres et dépenses par ligne d'activité
+
+
+
+                                                                                                                                                                    Ligne d'activité pour :                                                                                                                                              Ligne d'activité pour :
+                                                                                                                          engagements d'assurance et de réassurance non-vie (assurance directe et réassurance proportionnelle acceptée)                                                                                         réassurance non proportionnelle acceptée
+                                                                                                                                                                                                                                                                                                                                                                                      Total
+
+                                                                                                         Assurance             Assurance de                                                 Assurance incendie      Assurance de
+                                                           Assurance des frais    Assurance de                                                    Autre assurance des Assurance maritime,                                                Assurance crédit et     Assurance de                      Pertes pécuniaires                               Assurance maritime,
+                                                                                                    d'indemnisation des     responsabilité civile                                           et autres dommages   responsabilité civile                                                Assistance                        Santé          Accidents                            Biens
+                                                               médicaux        protection du revenu                                                véhicules à moteur aérienne et transport                                                cautionnement       protection juridique                     diverses                                    aérienne et transport
+                                                                                                         travailleurs           automobile                                                        aux biens           générale
+                                                                 C0010                C0020                C0030                  C0040                C0050                 C0060                C0070                 C0080                   C0090                 C0100             C0110            C0120          C0130            C0140              C0150           C0160      C0200
+Primes émises
+    Brut — Assurance directe                      R0110          685 757 K€                                                                                                                                                                                                                                                                                                         685 757 K€
+    Brut — Réassurance proportionnelle acceptée   R0120           59 990 K€                                                                                                                                                                                                                                                                                                          59 990 K€
+    Brut — Réassurance non proportionnelle accepté R0130
+    Part des réassureurs                          R0140           48 395 K€                                                                                                                                                                                                                                                                                                          48 395 K€
+    Net                                           R0200          697 352 K€                                                                                                                                                                                                                                                                                                         697 352 K€
+Primes acquises
+    Brut — Assurance directe                      R0210          628 076 K€                                                                                                                                                                                                                                                                                                         628 076 K€
+    Brut — Réassurance proportionnelle acceptée   R0220           65 625 K€                                                                                                                                                                                                                                                                                                          65 625 K€
+    Brut — Réassurance non proportionnelle accepté R0230
+    Part des réassureurs                          R0240           58 672 K€                                                                                                                                                                                                                                                                                                          58 672 K€
+    Net                                           R0300          635 029 K€                                                                                                                                                                                                                                                                                                         635 029 K€
+Charge des sinistres
+    Brut — Assurance directe                      R0310          487 245 K€                                                                                                                                                                                                                                                                                                         487 245 K€
+    Brut — Réassurance proportionnelle acceptée   R0320           38 697 K€                                                                                                                                                                                                                                                                                                          38 697 K€
+    Brut — Réassurance non proportionnelle accepté R0330
+    Part des réassureurs                          R0340           44 367 K€                                                                                                                                                                                                                                                                                                          44 367 K€
+    Net                                           R0400          481 575 K€                                                                                                                                                                                                                                                                                                         481 575 K€
+Dépenses engagées                                 R0550          132 665K€                                                                                                                                                                                                                                                                                                           132 665K€
+Solde – Autres dépenses/recettes techniques       R1210
+Total des dépenses                                R1300                                                                                                                                                                                                                                                                                                                             132 665K€
+
+
+
+
+Toute reproduction, même partielle, est strictement interdite sans autorisation écrite de Malakoff Humanis                                                                                                                                                                                                                                                                     Page 151/250
+
+===== SGAM Malakoff Humanis, rapport SFCR unique 2025 (MH_2025.pdf), page 216 du PDF =====
+Rapport SFCR 2025 Unique SGAM Malakoff Humanis
+
+                                                                                                                                                                                                        QUATREM
+                                                                                                                                                                                                          S.05.01
+                                                                                                                                                                                     Primes, sinistres et dépenses par ligne d'activité
+
+
+
+                                                                                                                                                                    Ligne d'activité pour :                                                                                                                                              Ligne d'activité pour :
+                                                                                                                          engagements d'assurance et de réassurance non-vie (assurance directe et réassurance proportionnelle acceptée)                                                                                         réassurance non proportionnelle acceptée
+                                                                                                                                                                                                                                                                                                                                                                                        Total
+
+                                                                                                         Assurance             Assurance de                                                 Assurance incendie      Assurance de
+                                                           Assurance des frais    Assurance de                                                    Autre assurance des Assurance maritime,                                                Assurance crédit et     Assurance de                      Pertes pécuniaires                               Assurance maritime,
+                                                                                                    d'indemnisation des     responsabilité civile                                           et autres dommages   responsabilité civile                                                Assistance                        Santé          Accidents                            Biens
+                                                               médicaux        protection du revenu                                                véhicules à moteur aérienne et transport                                                cautionnement       protection juridique                     diverses                                    aérienne et transport
+                                                                                                         travailleurs           automobile                                                        aux biens           générale
+                                                                 C0010                C0020                C0030                  C0040                C0050                 C0060                C0070                 C0080                   C0090                 C0100             C0110            C0120          C0130            C0140              C0150           C0160       C0200
+Primes émises
+    Brut — Assurance directe                      R0110        1 226 953 K€           262 204 K€                                                                                                                                                                                                                                                                                    1 489 156 K€
+    Brut — Réassurance proportionnelle acceptée   R0120          255 283 K€           110 408 K€                                                                                                                                                                                                                                                                                      365 690 K€
+    Brut — Réassurance non proportionnelle accepté R0130
+    Part des réassureurs                          R0140          165 259 K€            80 550 K€                                                                                                                                                                                                                                                                                      245 809 K€
+    Net                                           R0200        1 316 976 K€           292 062 K€                                                                                                                                                                                                                                                                                    1 609 038 K€
+Primes acquises
+    Brut — Assurance directe                      R0210        1 369 651 K€           295 157 K€                                                                                                                                                                                                                                                                                    1 664 808 K€
+    Brut — Réassurance proportionnelle acceptée   R0220          110 558 K€            15 453 K€                                                                                                                                                                                                                                                                                      126 011 K€
+    Brut — Réassurance non proportionnelle accepté R0230
+    Part des réassureurs                          R0240          201 682 K€            70 462 K€                                                                                                                                                                                                                                                                                      272 144 K€
+    Net                                           R0300        1 278 527 K€           240 148 K€                                                                                                                                                                                                                                                                                    1 518 675 K€
+Charge des sinistres
+    Brut — Assurance directe                      R0310        1 030 653 K€           204 129 K€                                                                                                                                                                                                                                                                                    1 234 782 K€
+    Brut — Réassurance proportionnelle acceptée   R0320          -52 052 K€          -172 488 K€                                                                                                                                                                                                                                                                                     -224 540 K€
+    Brut — Réassurance non proportionnelle accepté R0330
+    Part des réassureurs                          R0340          155 188 K€            38 978 K€                                                                                                                                                                                                                                                                                     194 167 K€
+    Net                                           R0400          823 413 K€            -7 338 K€                                                                                                                                                                                                                                                                                     816 075 K€
+Dépenses engagées                                 R0550          347 978K€             45 886K€                                                                                                                                                                                                                                                                                       393 864K€
+Solde – Autres dépenses/recettes techniques       R1210
+Total des dépenses                                R1300                                                                                                                                                                                                                                                                                                                               393 864K€
+
+
+
+
+Toute reproduction, même partielle, est strictement interdite sans autorisation écrite de Malakoff Humanis                                                                                                                                                                                                                                                                     Page 216/250
