@@ -67,7 +67,7 @@ export function indexDesEntites(modele, donnees, annee) {
   const agr = modele.buildGraph(annee, { perimetre: 'csbm' });
 
   // Financeurs (CSBM) : regroupés, puis le détail de « Sécurité sociale, État… »,
-  // puis (version 0.25.0) leurs composantes, sélectionnées dans le zoom de leur parent
+  // puis (version 0.26.0) leurs composantes, sélectionnées dans le zoom de leur parent
   const F = modele.FINANCEURS_NIV;
   const ajouterComposantes = (parent, niveau) => {
     const d = F && F.membresAnnee(parent, annee);

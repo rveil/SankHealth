@@ -69,7 +69,7 @@ export function optionsDeLaVue(modele, e) {
       det.off = niveau === 1 || !!d || !!e.profession;
     }
   }
-  // niveaux de la colonne des financeurs (CSBM, version 0.25.0) : une
+  // niveaux de la colonne des financeurs (CSBM, version 0.26.0) : une
   // composante figure parmi celles de son parent ; zoomée, elle cède la place
   // aux siennes (« detailler »)
   const F = modele.FINANCEURS_NIV;

@@ -1,4 +1,4 @@
-// Niveaux de la colonne des financeurs (version 0.25.0, src/financeurs.js) :
+// Niveaux de la colonne des financeurs (version 0.26.0, src/financeurs.js) :
 // conservation (chaque niveau répartit son parent offreur par offreur, à CSBM
 // constante), statut des montants, navigation par zoom sur chaque niveau,
 // adresse, fenêtre « i », « Explorer », fiche, export ; dans un navigateur,

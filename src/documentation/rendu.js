@@ -3,6 +3,7 @@
 
 import { dateLongue } from '../format.js';
 import { LIBELLES_STATUT, STATUTS } from '../statut.js';
+import { segments, typographier } from './journal.js';
 
 export function el(nom, attributs = {}, ...enfants) {
   const e = document.createElement(nom);
@@ -15,6 +16,7 @@ export function el(nom, attributs = {}, ...enfants) {
 }
 
 const statut = s => el('span', { class: 'statut ' + s }, LIBELLES_STATUT[s]);
+const segmentsDom = s => segments(s).map(x => (x.type === 'gras' ? el('strong', {}, typographier(x.texte)) : x.type === 'code' ? el('code', {}, x.texte) : typographier(x.texte)));
 const annees = a => (a.length > 2 ? `${a[0]} à ${a[a.length - 1]}` : a.join(', '));
 const lien = (url, texte) => (url ? el('a', { href: url, rel: 'noopener' }, texte) : texte);
 const pluriel = (n, un, plusieurs) => `${n} ${n > 1 ? plusieurs : un}`;
@@ -83,4 +85,18 @@ export function rendreLimites(textes) {
     el('ul', {}, L.points.map(p => el('li', {}, el('strong', {}, p.titre + '. '), p.texte))),
     L.a_valider ? el('p', { class: 'note provisoire' }, 'Ce texte est provisoire : il attend la validation de l’auteur.') : null,
   ];
+}
+
+// Page « Versions » : sommaire des versions et une section par version
+// (journal analysé par ../documentation/journal.js). La version en ligne est
+// signalée.
+export function rendreJournal(versions, enLigne) {
+  const enLigneAussi = v => (v.version === enLigne ? el('span', { class: 'statut officiel' }, 'version en ligne') : null);
+  const ligne = s => segmentsDom(s);
+  const sommaire = el('ul', {}, versions.map(v => el('li', {}, el('a', { href: '#' + v.id }, v.version))));
+  const sections = versions.map(v => el('section', { class: 'version', id: v.id, 'aria-labelledby': v.id + '-titre' },
+    el('h2', { id: v.id + '-titre' }, `${v.version} — ${v.date} `, enLigneAussi(v)),
+    v.blocs.map(b => (b.type === 'liste' ? el('ul', {}, b.items.map(i => el('li', {}, ligne(i)))) : el('p', {}, ligne(b.texte)))),
+  ));
+  return { sommaire, sections };
 }

@@ -618,7 +618,7 @@ export function creerModele(donnees) {
     return liste;
   }
 
-  // ---- Niveaux de détail des financeurs (CSBM, version 0.25.0) -----------------
+  // ---- Niveaux de détail des financeurs (CSBM, version 0.26.0) -----------------
   const FINANCEURS_NIV = creerNiveauxFinanceurs(donnees, { FINANCEURS, FIN_DETAIL, AGG_ACTEUR_MAP, ANNEES: Object.keys(YEARS).map(Number) });
   // ---- Niveaux de détail des offreurs (familles, types, membres) ----------------
   const NIVEAUX = creerNiveaux(donnees, { FINANCEURS, FIN_DETAIL, AGG_ACTEURS, AGG_ACTEUR_MAP, ACTEURS, DESTINATIONS, AGG_DEST, AGG_DEST_MAP, FIN: FINANCEURS_NIV });

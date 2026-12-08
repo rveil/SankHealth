@@ -203,7 +203,7 @@ export function contenuFicheOrganisme(app, idEntite) {
     sources: sources.map(s => ({ id: s, ...donnees.sources.sources[s] })).filter(s => s.libelle),
     organisme: {
       noeuds, detail: org.noeud_detail || null, annees: lignesAnnees,
-      // bloc de la colonne des financeurs qui reprend l'organisme (version 0.25.0)
+      // bloc de la colonne des financeurs qui reprend l'organisme (version 0.26.0)
       bloc: (() => { const F = modele.FINANCEURS_NIV, b = F && F.noeudDeLOrganisme(id); return b ? { id: b, libelle: F.libelleDe(b) } : null; })(), anneeCourante, evolution,
       mesures: l0.mesures, absence: l0.absence || null, ecartChamp: l0.ecartChamp || null, sansPart: !(org.parts || []).length,
     },

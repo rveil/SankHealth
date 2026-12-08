@@ -267,7 +267,7 @@ export function creerNiveaux(donnees, M) {
   // Détail d'un nœud de la colonne des offreurs (« Détailler ») :
   // { ids (types d'une famille) | parentMembres (offreur dont les membres
   // remplacent le nœud), libelle }, ou null. Pas de niveau 2 en ONDAM.
-  // Colonne des financeurs (version 0.25.0, CSBM seulement) : { financeur,
+  // Colonne des financeurs (version 0.26.0, CSBM seulement) : { financeur,
   // libelle } pour un financeur qui a des composantes dans les données.
   function detailDe(id, perimetre = 'csbm') {
     if (perimetre === 'ondam') return null;

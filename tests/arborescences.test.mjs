@@ -49,7 +49,7 @@ test('arborescences : niveaux, montants et blocs de la colonne (CSBM)', () => {
   const b = base('csbm');
   const g = M.buildGraph(b.year, { perimetre: 'csbm' });
   // financeurs : la Sécurité sociale se décompose (quatre niveaux depuis la
-  // version 0.25.0 : composante, groupe de régimes, régime)
+  // version 0.26.0 : composante, groupe de régimes, régime)
   const fin = contenuColonne(M, b, 'financeurs');
   assert.deepEqual(fin.niveaux, ['financeur', 'composante ou famille de complémentaires', 'groupe de régimes ou dispositif', 'régime']);
   const secu = fin.groupes[0].noeuds.find(n => n.id === 'secu');

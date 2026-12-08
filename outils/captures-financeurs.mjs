@@ -1,4 +1,4 @@
-// Captures d'écran des niveaux de la colonne des financeurs (version 0.25.0),
+// Captures d'écran des niveaux de la colonne des financeurs (version 0.26.0),
 // pour la revue : zoom sur la Sécurité sociale (groupes de régimes), sur les
 // régimes spéciaux (fiche d'un régime), sur les régimes agricoles, sur l'État
 // et les collectivités (AME), sur les organismes complémentaires (familles),

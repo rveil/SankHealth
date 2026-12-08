@@ -10,7 +10,7 @@
 //     « Zoomer » n'affichent que ses flux (« isoler ») et, toujours, ses
 //     composantes quand il en a (famille → types → membres de niveau 2 ;
 //     financeur composé → financeurs détaillés → groupes de régimes, AME,
-//     familles de complémentaires → régimes, depuis la version 0.25.0, en CSBM) ;
+//     familles de complémentaires → régimes, depuis la version 0.26.0, en CSBM) ;
 //   - colonnes optionnelles, par les en-têtes du diagramme, avec la même
 //     logique depuis la version 0.23.0 : « Modes de rémunération » (entre les
 //     financeurs et les offreurs) quand le bloc zoomé ou sélectionné a des

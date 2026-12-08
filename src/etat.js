@@ -7,7 +7,7 @@
 // de la vue par défaut sont écrites. Une valeur invalide est ignorée : le
 // réglage retombe sur sa valeur par défaut.
 //
-// Niveaux de la colonne des financeurs (version 0.25.0, src/financeurs.js) :
+// Niveaux de la colonne des financeurs (version 0.26.0, src/financeurs.js) :
 // une composante (« entite=amo_msa ») n'existe que dans un zoom, en CSBM ;
 // hors CSBM, l'adresse ouvre son financeur du diagramme.
 //
@@ -82,7 +82,7 @@ export function modesPossibles(modele, id, perimetre) {
   return !!(id && modele.MODES && modele.MODES.modesPossibles(id, perimetre));
 }
 
-// Composante d'un financeur détaillé (version 0.25.0, src/financeurs.js) :
+// Composante d'un financeur détaillé (version 0.26.0, src/financeurs.js) :
 // groupe de régimes, régime, AME, famille de complémentaires… Elle n'existe
 // que dans le zoom de son parent, en CSBM.
 export function estSousFinanceur(modele, id) {

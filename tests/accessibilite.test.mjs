@@ -76,7 +76,7 @@ test('accessibilité : axe-core (WCAG 2.1 AA) et contrastes du diagramme', { ski
         await page.getByRole('dialog').waitFor();
         assert.deepEqual(await axe(page), [], 'tableau des flux');
         await page.keyboard.press('Escape');
-        await page.getByRole('button', { name: 'Limites', exact: true }).click();
+        await page.getByRole('button', { name: /^Prototype/ }).click();
         await page.getByRole('dialog').waitFor();
         assert.deepEqual(await axe(page), [], 'limites');
         await page.keyboard.press('Escape');

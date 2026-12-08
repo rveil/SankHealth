@@ -33,7 +33,7 @@ const CODES = Object.keys(FINANCEURS_DREES);
 // Postes dont la DREES ne publie que le total « organismes complémentaires et
 // ménages » (f200-f300) : la part de chacun est obtenue par différence entre
 // le poste parent et ses autres composantes, qui sont toutes publiées.
-// Depuis la version 0.25.0, les trois familles d'organismes complémentaires
+// Depuis la version 0.26.0, les trois familles d'organismes complémentaires
 // (f210, f220, f230) sont obtenues de la même façon.
 export const POSTES_PAR_DIFFERENCE = {
   p22200: { parent: 'p22000', autres: ['p22100', 'p22300'], financeurs: ['f200', 'f300', 'f210', 'f220', 'f230'] },
@@ -279,7 +279,7 @@ export function methodeMembre(d) {
 }
 
 // Niveaux de la colonne des financeurs (detail_financeurs, règle « postes »,
-// version 0.25.0) : financement de chaque membre (famille d'organismes
+// version 0.26.0) : financement de chaque membre (famille d'organismes
 // complémentaires : f210, f220, f230), offreur par offreur, lu dans les mêmes
 // postes que l'offreur. Règles :
 //   - part de chaque famille dans la somme des postes de l'offreur, appliquée

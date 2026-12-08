@@ -78,7 +78,7 @@ const grapheAgrege = (modele, b) => modele.buildGraph(b.year, { perimetre: b.per
 const grapheDetaille = (modele, b) => modele.buildGraph(b.year, { perimetre: b.perimetre, detailFin: b.perimetre === 'csbm', detailOff: b.perimetre !== 'ondam', detailDest: b.perimetre === 'csbm' });
 
 // ----- Financeurs : financeur › composante › … (CSBM) -----
-// Depuis la version 0.25.0, les composantes des financeurs détaillés
+// Depuis la version 0.26.0, les composantes des financeurs détaillés
 // (src/financeurs.js) : groupes de régimes et régimes, AME, familles
 // d'organismes complémentaires ; autant de niveaux que les données en ont
 // pour l'année. Un reste (« Autres », par différence) n'est pas cliquable

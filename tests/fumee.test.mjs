@@ -259,7 +259,7 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
       await puce('Offreurs de soins').click();
       // révision de la CSBM signalée dans les limites et la note de méthode
       assert.match(await page.locator('.hf-legende .methodo').textContent(), /241,3\s*Md€/);
-      await page.getByRole('button', { name: 'Limites', exact: true }).click();
+      await page.getByRole('button', { name: /^Prototype/ }).click();
       assert.match(await fenetre.textContent(), /241,3\s*Md€.*249,0\s*Md€.*révisions de méthode et de champ/s);
       await page.keyboard.press('Escape');
       await fenetre.waitFor({ state: 'detached' });
@@ -314,7 +314,7 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
       await page.keyboard.press('Escape');
       await panneau.waitFor({ state: 'detached' });
       await page.keyboard.press('Escape');
-      await page.getByRole('button', { name: 'Limites', exact: true }).click();
+      await page.getByRole('button', { name: /^Prototype/ }).click();
       assert.match(await fenetre.textContent(), /Limites de cette version/);
       await page.keyboard.press('Escape');
       await fenetre.waitFor({ state: 'detached' });

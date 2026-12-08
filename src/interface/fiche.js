@@ -140,7 +140,7 @@ function membreDuNoeud(app, n) {
   };
 }
 
-// Composante d'un financeur (src/financeurs.js, version 0.25.0) : nature,
+// Composante d'un financeur (src/financeurs.js, version 0.26.0) : nature,
 // texte, méthode du montant, organisme de rattachement (fiche dans le champ
 // de la source) et sources ; null pour un autre nœud.
 function financeurDuNoeud(app, n) {

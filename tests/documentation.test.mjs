@@ -21,7 +21,7 @@ import { SIGNATURE, ADRESSE, citer } from '../src/documentation/citation.js';
 // la mention suivante figure une seule fois, dans la page « À propos ».
 const MENTION = 'Travail réalisé à titre personnel. Il n’engage aucune institution.';
 
-const PAGES = ['lisez-moi.html', 'guide.html', 'sources-et-methodes.html', 'a-propos.html'];
+const PAGES = ['lisez-moi.html', 'guide.html', 'sources-et-methodes.html', 'limites.html', 'versions.html', 'a-propos.html'];
 const FICHIERS_AUTEUR = [...PAGES, 'README.md', 'CITATION.cff', 'JOURNAL.md', 'docs/mise-a-jour.md'];
 const FICHIERS_DOC = [...FICHIERS_AUTEUR, 'assets/documentation.css', 'src/sources-methodes.js', 'src/documentation/page.js', 'src/documentation/rendu.js', 'src/documentation/citation.js'];
 
@@ -29,7 +29,7 @@ const ancres = html => new Set([...html.matchAll(/\sid="([^"]+)"/g)].map(m => m[
 const liens = html => [...html.matchAll(/<a\s[^>]*href="([^"]+)"/g)].map(m => m[1]);
 const sansBalises = html => html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<[^>]+>/g, ' ');
 
-test('les quatre pages existent, avec langue, titre hiérarchisé et feuille de style dédiée', () => {
+test('les six pages existent, avec langue, titre hiérarchisé et feuille de style dédiée', () => {
   for (const p of PAGES) {
     const h = lireTexte(p);
     assert.match(h, /<html lang="fr">/, p);
@@ -176,7 +176,7 @@ test('la page « Limites » : le texte du panneau est lu dans textes.json, non r
     assert.ok(!t.includes(limites.introduction.slice(0, 40)), p);
     for (const pt of limites.points) assert.ok(!t.includes(pt.texte.slice(0, 40)), p);
   }
-  assert.match(lireTexte('sources-et-methodes.html'), /id="limites-texte"/);
+  assert.match(lireTexte('limites.html'), /id="limites-texte"/);
 });
 
 test('guide : chaque lien « Essayer » ouvre un état valide de l’application', async () => {
@@ -355,7 +355,14 @@ test('pages dans un navigateur : chargement, aucune requête externe, pas de dé
           if (p === 'sources-et-methodes.html') {
             assert.ok(await page.locator('#registre tbody tr').count() >= 10);
             assert.ok(await page.locator('#derivees tbody tr').count() >= 10);
-            assert.ok(await page.locator('#limites-texte li').count() >= 5);
+          }
+          if (p === 'limites.html') assert.ok(await page.locator('#limites-texte li').count() >= 5);
+          if (p === 'versions.html') {
+            // le journal, de la plus récente à la plus ancienne version ; la version en ligne signalée
+            const site = lireJson('data/site.json');
+            assert.ok(await page.locator('#journal section.version').count() >= 20);
+            assert.match(await page.locator('#journal h2').first().textContent(), new RegExp(`^${site.version.replace(/\./g, '\\.')} — .*version en ligne`));
+            assert.equal(await page.locator('#versions-sommaire a').count(), await page.locator('#journal section.version').count());
           }
           if (nom === 'ordinateur' && p === 'lisez-moi.html') {
             const pdf = await page.pdf({ format: 'A4', preferCSSPageSize: true });
@@ -381,13 +388,13 @@ test('application : pied signé avec liens de documentation, signature dans les 
       assert.ok(texte.includes(SIGNATURE), nom + ' : signature');
       assert.ok(!texte.includes(MENTION) && !/médecin|titre personnel/.test(texte), nom + ' : pied : le nom seul');
       assert.match(texte, /Version \d+\.\d+\.\d+/);
-      for (const [lib, href] of [['Lisez-moi', 'lisez-moi.html'], ['Guide', 'guide.html'], ['Sources et méthodes', 'sources-et-methodes.html'], ['À propos', 'a-propos.html']]) {
+      for (const [lib, href] of [['Lisez-moi', 'lisez-moi.html'], ['Guide', 'guide.html'], ['Sources et méthodes', 'sources-et-methodes.html'], ['Limites', 'limites.html'], ['Versions', 'versions.html'], ['À propos', 'a-propos.html']]) {
         assert.equal(await pied.locator(`a[href="${href}"]`, { hasText: lib }).count(), 1, `${nom} : lien ${lib}`);
       }
       assert.equal(await page.locator('.hf-entete .chapo a[href="lisez-moi.html"]').count(), 1);
       assert.equal(await debordement(page), 0, nom + ' : débordement horizontal');
-      // panneau « Limites » : renvoi vers « Sources et méthodes »
-      await page.getByRole('button', { name: 'Limites', exact: true }).click();
+      // panneau « Limites », ouvert par la mention « Prototype » du pied : renvoi vers « Sources et méthodes »
+      await page.getByRole('button', { name: /^Prototype/ }).click();
       assert.equal(await page.locator('.hf-fenetre a[href="sources-et-methodes.html"]').count(), 1);
       await page.keyboard.press('Escape');
       // exports : signature, version et date dans le pied de l'image
@@ -407,4 +414,20 @@ test('application : pied signé avec liens de documentation, signature dans les 
       await contexte.close();
     }
   } finally { await env.fermer(); }
+});
+
+test('page « Versions » : le journal analysé tel quel, sans copie', async () => {
+  const { analyserJournal, segments, idVersion, typographier } = await import('../src/documentation/journal.js');
+  const site = lireJson('data/site.json');
+  const v = analyserJournal(lireTexte('JOURNAL.md'));
+  assert.equal(v[0].version, site.version, 'la plus récente d’abord');
+  assert.ok(v.length >= 20);
+  assert.ok(v.every(x => x.blocs.length > 0 && x.date), 'chaque version a une date et un contenu');
+  assert.equal(new Set(v.map(x => x.id)).size, v.length, 'ancres uniques');
+  assert.equal(typographier("l'auteur : « oui »"), 'l’auteur\u00a0: «\u00a0oui\u00a0»');
+  assert.equal(idVersion('0.24.0'), 'v0-24-0');
+  assert.equal(idVersion('Avant 0.1.0'), 'avant-0-1-0');
+  assert.deepEqual(segments('**Tests** : `a.js` et texte'), [{ type: 'gras', texte: 'Tests' }, { type: 'texte', texte: ' : ' }, { type: 'code', texte: 'a.js' }, { type: 'texte', texte: ' et texte' }]);
+  // la page ne recopie pas le journal
+  assert.ok(!lireTexte('versions.html').includes(v[0].blocs[0].texte || v[0].blocs[0].items[0]));
 });

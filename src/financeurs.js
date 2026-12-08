@@ -1,4 +1,4 @@
-// Niveaux de détail de la colonne des financeurs (version 0.25.0).
+// Niveaux de détail de la colonne des financeurs (version 0.26.0).
 //
 // Sous les financeurs détaillés (Sécurité sociale, État et collectivités,
 // organismes complémentaires), chaque niveau répartit son parent offreur par
