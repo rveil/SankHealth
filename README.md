@@ -12,7 +12,9 @@ La documentation destinée aux lecteurs est dans le site lui-même, et non rép�
 
 - [`lisez-moi.html`](lisez-moi.html) : note de lecture (ce que montre l'outil, périmètres, statuts des chiffres) ;
 - [`guide.html`](guide.html) : guide d'utilisation par fonctionnalité ;
-- [`sources-et-methodes.html`](sources-et-methodes.html) : registre des sources, méthodes, valeurs estimées et non contrôlées, limites, construite à partir des données ;
+- [`sources-et-methodes.html`](sources-et-methodes.html) : registre des sources, méthodes, valeurs estimées et non contrôlées, construite à partir des données ;
+- [`limites.html`](limites.html) : limites connues de la version, lues dans `data/textes.json` ;
+- [`versions.html`](versions.html) : journal des versions, lu dans `JOURNAL.md` ;
 - [`a-propos.html`](a-propos.html) : auteur, manière de citer, contact, composants tiers, vie privée.
 
 ## Lancer en local

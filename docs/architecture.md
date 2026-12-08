@@ -14,7 +14,7 @@ Ce document fixe la structure du site, la forme exacte des données et la façon
 
 ```
 index.html              page unique : métadonnées, carte d'import, écran de chargement
-lisez-moi.html, guide.html, sources-et-methodes.html, a-propos.html   pages de documentation (§ 5.2)
+lisez-moi.html, guide.html, sources-et-methodes.html, limites.html, versions.html, a-propos.html   pages de documentation (§ 5.2)
 .nojekyll               GitHub Pages sert les fichiers tels quels
 assets/
   styles.css            styles (thèmes clair « Sobre » et sombre « Éditorial »)
@@ -299,7 +299,7 @@ Le modèle et la mise en page sont des portages du prototype d'origine ; sur la 
 
 ### 5.2 Documentation (lot 6)
 
-Quatre pages HTML à la racine (`lisez-moi.html`, `guide.html`, `sources-et-methodes.html`, `a-propos.html`), imprimables, avec `assets/documentation.css` et une navigation commune. Elles chargent `src/documentation/page.js`, qui lit les données comme l'application et remplit les zones repérées : `data-donnee` (valeurs de la note de lecture, version, date) et les zones de la page « Sources et méthodes ». Aucun montant n'est écrit à la main dans un texte. Le guide est une suite de sections de même forme (« à quoi ça sert », souris, clavier, toucher, « à savoir ») ; chaque section d'une fonctionnalité qui a un état d'adresse porte un lien « Essayer » vers `index.html?…`, contrôlé par `lireEtat`. L'application renvoie à ces pages depuis son pied, son en-tête et le panneau « Limites ». La signature est dans `data/textes.json` (`pied_de_page`) et dans `src/documentation/citation.js`.
+Six pages HTML à la racine (`lisez-moi.html`, `guide.html`, `sources-et-methodes.html`, `limites.html`, `versions.html`, `a-propos.html`), imprimables, avec `assets/documentation.css` et une navigation commune. Elles chargent `src/documentation/page.js`, qui lit les données comme l'application et remplit les zones repérées : `data-donnee` (valeurs de la note de lecture, version, date) et les zones des pages « Sources et méthodes » et « Limites » (`data/textes.json`, `limites`). Depuis la version 0.25.0, la page « Versions » lit `JOURNAL.md` tel quel (`src/documentation/journal.js` : titres de version, paragraphes, listes, gras et code ; titre et introduction du fichier écartés) et signale la version en ligne. Aucun montant n'est écrit à la main dans un texte. Le guide est une suite de sections de même forme (« à quoi ça sert », souris, clavier, toucher, « à savoir ») ; chaque section d'une fonctionnalité qui a un état d'adresse porte un lien « Essayer » vers `index.html?…`, contrôlé par `lireEtat`. L'application renvoie à ces pages depuis son pied, son en-tête et le panneau « Limites », que le libellé « Prototype : chiffres en cours de fiabilisation » du pied ouvre depuis la version 0.25.0. La signature est dans `data/textes.json` (`pied_de_page`) et dans `src/documentation/citation.js`.
 
 ## 6. Faire évoluer les données
 

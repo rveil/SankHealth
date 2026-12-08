@@ -2,6 +2,16 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.25.0 — 8 décembre 2026
+
+Documentation réorganisée, à la demande de l'auteur. Données inchangées.
+
+- **Page « Limites »** : les limites connues de la version forment une page de la documentation, après « Sources et méthodes » (qui ne les reprend plus) ; le texte reste lu dans `data/textes.json`.
+- **Page « Versions »** : le journal des versions (`JOURNAL.md`) lu tel quel et mis en forme, de la plus récente à la plus ancienne, avec un sommaire et la version en ligne signalée ; aucune copie du journal dans la page.
+- **Navigation** : « Lisez-moi, Guide d'utilisation, Sources et méthodes, Limites, Versions, À propos », dans les pages de documentation et le pied du diagramme. Dans le pied, la mention « Prototype : chiffres en cours de fiabilisation » ouvre le panneau des limites, à la place du bouton « Limites ».
+- **Tests** : six pages de documentation contrôlées (liens, titres, axe-core, téléphone) ; analyse du journal.
+- **À valider par l'auteur** : le journal est publié en entier, y compris ses rubriques techniques (tests, documentation) et les points « à valider ».
+
 ## 0.24.0 — 7 décembre 2026
 
 Fenêtres des titres de colonnes, à la demande de l'auteur (constat : la profondeur de zoom de chaque colonne ne se voit pas, ni ce qui active les colonnes optionnelles). Données inchangées.

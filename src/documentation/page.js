@@ -4,7 +4,8 @@
 import { chargerDonnees, lireParHttp } from '../donnees.js';
 import { fmt, dateLongue } from '../format.js';
 import { assemblerSourcesMethodes, valeursDocumentation } from '../sources-methodes.js';
-import { rendreDecompte, rendreRegistre, rendreDerivees, rendreNonControlees, rendreLimites } from './rendu.js';
+import { rendreDecompte, rendreRegistre, rendreDerivees, rendreNonControlees, rendreLimites, rendreJournal } from './rendu.js';
+import { analyserJournal } from './journal.js';
 import { citer } from './citation.js';
 
 function remplir(id, contenu) {
@@ -32,6 +33,14 @@ try {
     remplir('non-controlees', rendreNonControlees(r.nonControlees));
   }
   if (document.getElementById('limites-texte')) remplir('limites-texte', rendreLimites(donnees.textes));
+  // page « Versions » : le journal, lu tel quel
+  if (document.getElementById('journal')) {
+    const reponse = await fetch('JOURNAL.md', { cache: 'no-cache' });
+    if (!reponse.ok) throw new Error('JOURNAL.md : ' + reponse.status);
+    const { sommaire, sections } = rendreJournal(analyserJournal(await reponse.text()), donnees.site.version);
+    remplir('versions-sommaire', sommaire);
+    remplir('journal', sections);
+  }
   document.documentElement.dataset.charge = 'oui';
 } catch (erreur) {
   console.error(erreur);
