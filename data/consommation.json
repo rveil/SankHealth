@@ -1019,7 +1019,7 @@
                 "statut": "calcule",
                 "source": "drees_cns_2026_ouvrage",
                 "reference": "Fiche 11, tableau 2, p. 92 du PDF, et fiche 12, tableau 3, p. 99 : somme des deux lignes « Structures territoriales de santé (CPTS et MSP) ».",
-                "date_controle": null,
+                "date_controle": "2026-12-08",
                 "methode": "Somme des lignes des généralistes et des spécialistes."
               },
               {
@@ -1029,7 +1029,7 @@
                 "statut": "calcule",
                 "source": "drees_cns_2026_ouvrage",
                 "reference": "Fiche 11, tableau 2, p. 92 du PDF, et fiche 12, tableau 3, p. 99 : somme des deux lignes « Structures territoriales de santé (CPTS et MSP) ».",
-                "date_controle": null,
+                "date_controle": "2026-12-08",
                 "methode": "Somme des lignes des généralistes et des spécialistes."
               },
               {
@@ -1039,7 +1039,7 @@
                 "statut": "calcule",
                 "source": "drees_cns_2026_ouvrage",
                 "reference": "Fiche 11, tableau 2, p. 92 du PDF, et fiche 12, tableau 3, p. 99 : somme des deux lignes « Structures territoriales de santé (CPTS et MSP) ».",
-                "date_controle": null,
+                "date_controle": "2026-12-08",
                 "methode": "Somme des lignes des généralistes et des spécialistes."
               },
               {
@@ -1049,7 +1049,7 @@
                 "statut": "calcule",
                 "source": "drees_cns_2026_ouvrage",
                 "reference": "Fiche 11, tableau 2, p. 92 du PDF, et fiche 12, tableau 3, p. 99 : somme des deux lignes « Structures territoriales de santé (CPTS et MSP) ».",
-                "date_controle": null,
+                "date_controle": "2026-12-08",
                 "methode": "Somme des lignes des généralistes et des spécialistes."
               },
               {
@@ -1059,7 +1059,7 @@
                 "statut": "calcule",
                 "source": "drees_cns_2026_ouvrage",
                 "reference": "Fiche 11, tableau 2, p. 92 du PDF, et fiche 12, tableau 3, p. 99 : somme des deux lignes « Structures territoriales de santé (CPTS et MSP) ».",
-                "date_controle": null,
+                "date_controle": "2026-12-08",
                 "methode": "Somme des lignes des généralistes et des spécialistes."
               }
             ]
@@ -5195,7 +5195,7 @@
               "statut": "estime",
               "source": "open_damir",
               "reference": "Open DAMIR, actes des praticiens du centre (hors natures de forfaits) ; sources/open-damir/synthese-AAAA.tsv et centres-AAAA.tsv.",
-              "date_controle": null,
+              "date_controle": "2026-12-08",
               "methode": "Actes des centres d’Open DAMIR attribués au type de centre (clé de l’IGAS), moins leur part de prise en charge des cotisations ; financement de l’Assurance maladie et de la complémentaire santé solidaire lu dans Open DAMIR, reste partagé entre complémentaires et ménages, part de l’État publiée pour l’ensemble des centres. Montants Open DAMIR portés au champ des comptes de la santé par le coefficient p21400 / (actes + forfaits), comme le montant du centre ; la somme des modes égale le centre, financeur par financeur (les actes reçoivent l’arrondi)."
             }
           },
@@ -5219,7 +5219,7 @@
               "statut": "estime",
               "source": "open_damir",
               "reference": "Open DAMIR, natures 4379 (avance) et 4380 (solde) de la rémunération forfaitaire spécifique ; sources/open-damir/synthese-AAAA.tsv et centres-AAAA.tsv.",
-              "date_controle": null,
+              "date_controle": "2026-12-08",
               "methode": "Rémunération spécifique versée aux centres dans Open DAMIR, partagée entre types de centres selon les parts de 2023 du rapport « Charges et produits » pour 2025 (tableau 22) ; financée par la Sécurité sociale. Montants Open DAMIR portés au champ des comptes de la santé par le coefficient p21400 / (actes + forfaits), comme le montant du centre ; la somme des modes égale le centre, financeur par financeur (les actes reçoivent l’arrondi)."
             }
           },
@@ -5243,7 +5243,7 @@
               "statut": "estime",
               "source": "open_damir",
               "reference": "Open DAMIR, nature 1195 (fonds pour l’innovation du système de santé) ; sources/open-damir/synthese-AAAA.tsv et centres-AAAA.tsv.",
-              "date_controle": null,
+              "date_controle": "2026-12-08",
               "methode": "Expérimentations versées aux centres dans Open DAMIR ; part des centres infirmiers de 2024 reconduite ; financées par la Sécurité sociale. Montants Open DAMIR portés au champ des comptes de la santé par le coefficient p21400 / (actes + forfaits), comme le montant du centre ; la somme des modes égale le centre, financeur par financeur (les actes reçoivent l’arrondi)."
             }
           },
@@ -5267,7 +5267,7 @@
               "statut": "estime",
               "source": "drees_cns2025_f10",
               "reference": "Fiche 10 de l’édition 2025 des comptes de la santé, tableau 1, ligne « Prise en charge des cotisations » (2021 à 2024 ; 2025 : part de 2024 reconduite), partagée au prorata des actes en centre.",
-              "date_controle": null,
+              "date_controle": "2026-12-08",
               "methode": "Prise en charge des cotisations des centres publiée par la DREES (édition 2025, fiche 10), partagée entre centres au prorata de leurs actes ; financée par la Sécurité sociale. Montants Open DAMIR portés au champ des comptes de la santé par le coefficient p21400 / (actes + forfaits), comme le montant du centre ; la somme des modes égale le centre, financeur par financeur (les actes reçoivent l’arrondi)."
             }
           }
@@ -5298,7 +5298,7 @@
               "statut": "estime",
               "source": "open_damir",
               "reference": "Open DAMIR, actes des praticiens du centre (hors natures de forfaits) ; sources/open-damir/synthese-AAAA.tsv et centres-AAAA.tsv.",
-              "date_controle": null,
+              "date_controle": "2026-12-08",
               "methode": "Actes des centres d’Open DAMIR attribués au type de centre (clé de l’IGAS), moins leur part de prise en charge des cotisations ; financement de l’Assurance maladie et de la complémentaire santé solidaire lu dans Open DAMIR, reste partagé entre complémentaires et ménages, part de l’État publiée pour l’ensemble des centres. Montants Open DAMIR portés au champ des comptes de la santé par le coefficient p21400 / (actes + forfaits), comme le montant du centre ; la somme des modes égale le centre, financeur par financeur (les actes reçoivent l’arrondi)."
             }
           },
@@ -5322,7 +5322,7 @@
               "statut": "estime",
               "source": "open_damir",
               "reference": "Open DAMIR, natures 4379 (avance) et 4380 (solde) de la rémunération forfaitaire spécifique ; sources/open-damir/synthese-AAAA.tsv et centres-AAAA.tsv.",
-              "date_controle": null,
+              "date_controle": "2026-12-08",
               "methode": "Rémunération spécifique versée aux centres dans Open DAMIR, partagée entre types de centres selon les parts de 2023 du rapport « Charges et produits » pour 2025 (tableau 22) ; financée par la Sécurité sociale. Montants Open DAMIR portés au champ des comptes de la santé par le coefficient p21400 / (actes + forfaits), comme le montant du centre ; la somme des modes égale le centre, financeur par financeur (les actes reçoivent l’arrondi)."
             }
           },
@@ -5346,7 +5346,7 @@
               "statut": "estime",
               "source": "drees_cns2025_f10",
               "reference": "Fiche 10 de l’édition 2025 des comptes de la santé, tableau 1, ligne « Prise en charge des cotisations » (2021 à 2024 ; 2025 : part de 2024 reconduite), partagée au prorata des actes en centre.",
-              "date_controle": null,
+              "date_controle": "2026-12-08",
               "methode": "Prise en charge des cotisations des centres publiée par la DREES (édition 2025, fiche 10), partagée entre centres au prorata de leurs actes ; financée par la Sécurité sociale. Montants Open DAMIR portés au champ des comptes de la santé par le coefficient p21400 / (actes + forfaits), comme le montant du centre ; la somme des modes égale le centre, financeur par financeur (les actes reçoivent l’arrondi)."
             }
           }
@@ -5377,7 +5377,7 @@
               "statut": "estime",
               "source": "open_damir",
               "reference": "Open DAMIR, actes des praticiens du centre (hors natures de forfaits) ; sources/open-damir/synthese-AAAA.tsv et centres-AAAA.tsv.",
-              "date_controle": null,
+              "date_controle": "2026-12-08",
               "methode": "Actes des centres d’Open DAMIR attribués au type de centre (clé de l’IGAS), moins leur part de prise en charge des cotisations ; financement de l’Assurance maladie et de la complémentaire santé solidaire lu dans Open DAMIR, reste partagé entre complémentaires et ménages, part de l’État publiée pour l’ensemble des centres. Montants Open DAMIR portés au champ des comptes de la santé par le coefficient p21400 / (actes + forfaits), comme le montant du centre ; la somme des modes égale le centre, financeur par financeur (les actes reçoivent l’arrondi)."
             }
           },
@@ -5401,7 +5401,7 @@
               "statut": "estime",
               "source": "open_damir",
               "reference": "Open DAMIR, natures 1173 (forfait patientèle médecin traitant), 1145, 1146, 1180, 1181, 1148 (ROSP) et 1640 (aide à l’installation) ; sources/open-damir/synthese-AAAA.tsv et centres-AAAA.tsv.",
-              "date_controle": null,
+              "date_controle": "2026-12-08",
               "methode": "Forfaits versés aux centres de santé dans Open DAMIR, attribués aux centres médicaux et polyvalents ; financés par la Sécurité sociale. Montants Open DAMIR portés au champ des comptes de la santé par le coefficient p21400 / (actes + forfaits), comme le montant du centre ; la somme des modes égale le centre, financeur par financeur (les actes reçoivent l’arrondi)."
             }
           },
@@ -5425,7 +5425,7 @@
               "statut": "estime",
               "source": "open_damir",
               "reference": "Open DAMIR, natures 4379 (avance) et 4380 (solde) de la rémunération forfaitaire spécifique ; sources/open-damir/synthese-AAAA.tsv et centres-AAAA.tsv.",
-              "date_controle": null,
+              "date_controle": "2026-12-08",
               "methode": "Rémunération spécifique versée aux centres dans Open DAMIR, partagée entre types de centres selon les parts de 2023 du rapport « Charges et produits » pour 2025 (tableau 22) ; financée par la Sécurité sociale. Montants Open DAMIR portés au champ des comptes de la santé par le coefficient p21400 / (actes + forfaits), comme le montant du centre ; la somme des modes égale le centre, financeur par financeur (les actes reçoivent l’arrondi)."
             }
           },
@@ -5449,7 +5449,7 @@
               "statut": "estime",
               "source": "open_damir",
               "reference": "Open DAMIR, nature 1195 (fonds pour l’innovation du système de santé) ; sources/open-damir/synthese-AAAA.tsv et centres-AAAA.tsv.",
-              "date_controle": null,
+              "date_controle": "2026-12-08",
               "methode": "Expérimentations versées aux centres dans Open DAMIR ; part des centres infirmiers de 2024 reconduite ; financées par la Sécurité sociale. Montants Open DAMIR portés au champ des comptes de la santé par le coefficient p21400 / (actes + forfaits), comme le montant du centre ; la somme des modes égale le centre, financeur par financeur (les actes reçoivent l’arrondi)."
             }
           },
@@ -5473,7 +5473,7 @@
               "statut": "estime",
               "source": "drees_cns2025_f10",
               "reference": "Fiche 10 de l’édition 2025 des comptes de la santé, tableau 1, ligne « Prise en charge des cotisations » (2021 à 2024 ; 2025 : part de 2024 reconduite), partagée au prorata des actes en centre.",
-              "date_controle": null,
+              "date_controle": "2026-12-08",
               "methode": "Prise en charge des cotisations des centres publiée par la DREES (édition 2025, fiche 10), partagée entre centres au prorata de leurs actes ; financée par la Sécurité sociale. Montants Open DAMIR portés au champ des comptes de la santé par le coefficient p21400 / (actes + forfaits), comme le montant du centre ; la somme des modes égale le centre, financeur par financeur (les actes reçoivent l’arrondi)."
             }
           }
