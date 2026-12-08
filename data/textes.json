@@ -141,10 +141,7 @@
   },
   "note_methodologique": "Données {annee}{provisoire}. CSBM, DCSi et financement : DREES, comptes de la santé, édition {edition}, série de l'édition {edition}, dont les niveaux diffèrent des éditions précédentes (révisions de méthode et de champ, voir l'annexe sur les révisions du panorama de la DREES ; leur ampleur : page « Écarts et incohérences »). ONDAM réalisé : Commission des comptes de la sécurité sociale. Estimés : répartition du secteur hospitalier public, répartition interne des sous-objectifs de l'ONDAM. Emploi des ressources par les offreurs : comptes publiés (Insee, Ésane 2023 ; DREES, comptes de la santé et comptes des établissements), complétés d'hypothèses bornées par des fourchettes ; {profils}. Nœuds hachurés = estimation.",
   "aide_diagramme": "Molette ou deux doigts : agrandir ou réduire le dessin · glisser le fond : déplacer · glisser un nœud : réordonner · survol ou Tab : montants des connecteurs · clic, toucher ou Entrée : sélectionner le bloc, sa fiche s’ouvre à côté du diagramme · second clic, double-clic ou Entrée à nouveau : zoomer sur le bloc, ses flux et sa décomposition · fil d’Ariane du bandeau : remonter · « i » à droite du titre d’une colonne : son arborescence, ou les blocs qui l’activent · Échap : fermer la fiche, puis remonter d’un niveau, puis désélectionner · / : explorer et rechercher · P : mode présentation, Échap pour en sortir",
-  "pied_de_page": {
-    "signature": "Raphaël Veil",
-    "prototype": "Prototype : chiffres en cours de fiabilisation"
-  },
+  "pied_de_page": {"signature": "Raphaël Veil", "prototype": "Prototype : chiffres en cours de fiabilisation"},
   "limites": {
     "titre": "Limites de cette version",
     "introduction": "Ce diagramme est un prototype : il donne des ordres de grandeur, et ses chiffres sont en cours de fiabilisation. Chaque fiche indique si le montant affiché est officiel, calculé ou estimé, et s'il a été contrôlé sur sa source. Les principales limites connues sont les suivantes.",
@@ -156,7 +153,10 @@
       {
         "titre": "Années et révisions",
         "texte": "Toutes les années viennent de l'édition 2026 des comptes de la santé, qui révise les années antérieures : les niveaux diffèrent donc de ceux des éditions précédentes, y compris pour des années déjà publiées (révisions de méthode et de champ, voir l'annexe sur les révisions du panorama de la DREES). Les données 2025 sont provisoires, pour la DREES comme pour l'ONDAM. L'ampleur des révisions n'est pas encore décomposée poste par poste.",
-        "renvoi": {"page": "ecarts.html#revisions-editions", "libelle": "Écarts et incohérences, révisions d’une édition à l’autre"}
+        "renvoi": {
+          "page": "ecarts.html#revisions-editions",
+          "libelle": "Écarts et incohérences, révisions d’une édition à l’autre"
+        }
       },
       {
         "titre": "Emploi des ressources",
@@ -185,17 +185,23 @@
       {
         "titre": "Modes de rémunération",
         "texte": "Les modes de rémunération (en-tête « Modes de rémunération » du diagramme, pour un offreur sélectionné ou zoomé) viennent des fiches des comptes de la santé, dans le même champ que le montant de l'offreur ; leur somme l'égale, financeur par financeur. Leur financement est une reconstitution : contrats et prise en charge des cotisations sont attribués à l'Assurance maladie, le reste aux honoraires ou aux autres modes calculés par différence, au prorata quand ils sont plusieurs (estimation). Les dispositifs d'exercice coordonné (accords conventionnels des maisons de santé et des CPTS, protocoles de coopération dont Asalée, expérimentations de l'article 51) n'apparaissent que pour la part que les comptes de la santé rattachent aux médecins ; l'accord national des centres de santé n'est pas isolé. Pour les hôpitaux publics et les ESPIC, que les comptes de la santé valorisent au coût de production, les modes sont estimés : structure 2024 des financements de l'Assurance maladie au secteur ex-DG (annexe 6 du PLFSS 2026, part des cliniques déduite ; MIGAC, dotations des urgences, IFAQ et consultations externes supposés entièrement publics), appliquée à toutes les années et aux CHU comme aux centres hospitaliers ; l'écart de champ avec les comptes de la santé est affiché. Les autres auxiliaires médicaux et les biens médicaux n'ont pas de décomposition par mode.",
-        "renvoi": {"page": "ecarts.html#aci-msp-cpts", "libelle": "Écarts et incohérences, accords des maisons de santé et des CPTS"}
+        "renvoi": {
+          "page": "ecarts.html#aci-msp-cpts",
+          "libelle": "Écarts et incohérences, accords des maisons de santé et des CPTS"
+        }
       },
       {
         "titre": "Lecture par organisme",
         "texte": "Les montants par organisme (régimes, caisses, familles d'organismes complémentaires, catégories d'établissements) sont donnés dans le champ de leur source, qui diffère de la CSBM : branche maladie de la Commission des comptes de la sécurité sociale, comptes des organismes complémentaires de la DREES, produits d'assurance maladie des établissements (ATIH), crédits de l'AME. Pour les rapporter à un nœud, on applique une part (clé de répartition) : le montant rapporté est une estimation, et l'écart entre le total de la source et le montant du nœud est affiché sous le tableau, sans être réparti. Le reste du régime général est obtenu par soustraction : il contient aussi les transferts aux fonds de l'ONDAM et les frais de gestion de la Cnam. Au niveau de détail le plus fin, les parts viennent de sources dont le champ change selon l'année : spécialités médicales des éditions 2024, 2025 et 2026 des comptes de la santé (nomenclature propre à chaque édition, structure ramenée au total de l'édition 2026) ; médecins à expertise particulière d'après les honoraires de l'Assurance Maladie (data.ameli.fr) de 2021 à 2023, puis d'après les comptes de la santé, d'où une rupture de série en 2024 ; groupes de cliniques d'après le chiffre d'affaires qu'ils publient (France, exercice clos au 30 juin pour Ramsay Santé ; France, arrondi à 0,1 Md€ pour Elsan et Vivalto Santé ; groupe, Canada compris, pour Almaviva Santé), rapporté au chiffre d'affaires des cliniques publié par la DREES, d'un champ plus étroit que les soins hospitaliers privés de la CSBM (sans les honoraires des praticiens libéraux) : l'écart est affiché ; CHU isolés d'après le total des produits de leur compte ou rapport financier (AP-HM, CHU de Lille, de Bordeaux, de Nice et de Dijon) ou les recettes de leur plaquette annuelle (Hospices civils de Lyon, périmètre non précisé ; CHU de Montpellier, recettes d'exploitation présentées comme le compte principal), rapporté aux recettes de l'ensemble des hôpitaux publics publiées par la DREES (le total des produits d'un compte financier est un peu plus large : 9,3 % pour l'AP-HP en 2022, contre 9,2 % publiés). Ne sont pas publiés ou pas consultés : les comptes des autres CHU (compris dans « Autres CHU et CHR » ; ceux de Toulouse, Strasbourg, Nantes, Rennes, Nancy, Rouen, Grenoble et Tours ne sont pas en ligne), les groupes Vivalto Santé et Almaviva Santé avant 2023, les produits des établissements après 2022, les comptes des organismes complémentaires en 2025, la complémentaire santé solidaire par famille, la discipline (MCO, psychiatrie, SMR, HAD) et l'AME facturée (seuls les crédits exécutés sont repris)."
       },
       {
+        "titre": "Niveaux des financeurs",
+        "texte": "Zoomés, les financeurs se décomposent, en CSBM seulement, à totaux inchangés ; la plupart des composantes sont des estimations. Les régimes d’assurance maladie se partagent le financement de la Sécurité sociale selon leurs charges de droit commun (« PUMa ») de la branche maladie, champ plus large que la CSBM, en supposant la même structure de dépense pour tous. Seule la branche AT-MP du régime général est isolée (celle des régimes agricoles reste dans leur part) ; son montant de 2025 repose sur une seule édition des comptes de la sécurité sociale. L’aide médicale de l’État est comptée à ses crédits exécutés, et sa part est appliquée uniformément à tous les offreurs, alors qu’elle finance surtout l’hôpital. Le reste du financement de l’État et des collectivités est obtenu par différence ; une partie de son pic de 2021 n’est pas documentée. Les familles d’organismes complémentaires sont publiées par la DREES ; leurs principaux organismes sont estimés d’après leurs rapports de solvabilité (autre champ, part de 2024 reconduite en 2025), et leurs rangs, faute de classement publié, ne sont pas tous vérifiés."
+      },
+      {
         "titre": "Comparaison d’années",
         "texte": "Les écarts sont en euros courants, sans correction de l'inflation, entre deux années de l'édition 2026 des comptes de la santé ; la dernière année est provisoire. L'emploi des ressources reposant sur des profils d'une seule année, les écarts en aval ne reflètent que ceux des montants des offreurs."
       }
-    ],
-    "a_valider": true
+    ]
   }
 }

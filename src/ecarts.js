@@ -59,7 +59,8 @@ export function blocsConnus(donnees) {
   const ajouter = (liste, cle = 'id') => { for (const x of liste || []) if (x && x[cle]) t[x[cle]] = x.libelle || x.court || x[cle]; };
   const C = donnees.consommation || {}, E = donnees.emploi || {};
   ajouter(C.financeurs); ajouter(C.financeurs_detail); ajouter(C.offreurs); ajouter(C.regroupements_offreurs); ajouter(C.postes_hors_csbm);
-  for (const g of C.detail_financeurs || []) ajouter(g.membres);
+  // composantes des financeurs, restes compris (« Hôpitaux militaires, invalides de guerre et autres »)
+  for (const g of C.detail_financeurs || []) { ajouter(g.membres); if (g.reste) ajouter([g.reste]); }
   for (const g of C.detail_offreurs || []) ajouter(g.membres);
   ajouter(E.destinations); ajouter(E.regroupements_destinations); ajouter(E.intermediaires);
   // périmètres (fiche d'un agrégat : CSBM, DCSi, ONDAM)

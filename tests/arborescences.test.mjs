@@ -141,6 +141,13 @@ test('navigateur : boutons « i » des titres de colonnes, fenêtre, bloc ouvert
       ['financeurs', 'en-tête modes', 'modes', 'offreurs', 'en-tête intermediaires', 'intermediaires', 'destinations']);
     assert.equal(await page.locator('[data-info="offreurs"]').getAttribute('aria-label'), 'Arborescence des offreurs de soins');
     assert.equal(await page.locator('[data-info="modes"]').getAttribute('role'), 'button');
+    // « i » pour les colonnes à arborescence, « ? » pour les colonnes optionnelles (version 0.30.0), au nom
+    // accessible distinct de celui du bouton « ? » de l'aide des gestes
+    assert.deepEqual(await page.locator('[data-info] text').evaluateAll(l => l.map(t => t.textContent)), ['i', '?', 'i', '?', 'i']);
+    assert.equal(await page.locator('[data-info="modes"]').getAttribute('aria-label'), 'Comment afficher les modes de rémunération');
+    assert.equal(await page.locator('[data-info="intermediaires"]').getAttribute('aria-label'), 'Comment afficher les intermédiaires');
+    const aide = await page.locator('.hf-aide-bouton').getAttribute('aria-label');
+    assert.ok(aide && !['Comment afficher les modes de rémunération', 'Comment afficher les intermédiaires'].includes(aide), 'noms distincts');
     // au clavier : Entrée ouvre la fenêtre (dans l'adresse), Échap la ferme et rend le focus au bouton
     await page.locator('[data-info="offreurs"]').focus();
     await page.keyboard.press('Enter');

@@ -27,9 +27,9 @@ import { intermediairesPossibles } from './vue.js';
 // dans l'adresse), titre, nature.
 export const COLONNES = [
   { id: 'financeurs', titre: 'Financeurs', nature: 'Arborescence de la colonne', libelle: 'Arborescence des financeurs' },
-  { id: 'modes', titre: 'Modes de rémunération', nature: 'Colonne optionnelle', libelle: 'Offreurs qui ont des modes de rémunération' },
+  { id: 'modes', titre: 'Modes de rémunération', nature: 'Colonne optionnelle', libelle: 'Comment afficher les modes de rémunération' },
   { id: 'offreurs', titre: 'Offreurs de soins', nature: 'Arborescence de la colonne', libelle: 'Arborescence des offreurs de soins' },
-  { id: 'intermediaires', titre: 'Intermédiaires', nature: 'Colonne optionnelle', libelle: 'Blocs dont les flux passent par les intermédiaires' },
+  { id: 'intermediaires', titre: 'Intermédiaires', nature: 'Colonne optionnelle', libelle: 'Comment afficher les intermédiaires' },
   { id: 'destinations', titre: 'Destinations', nature: 'Arborescence de la colonne', libelle: 'Arborescence des destinations' },
 ].map(c => ({ ...c, panneau: PANNEAUX_COLONNES.find(p => p === 'colonne-' + c.id) }));
 export const colonneDuPanneau = panneau => COLONNES.find(c => c.panneau === panneau) || null;
