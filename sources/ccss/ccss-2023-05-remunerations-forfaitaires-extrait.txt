@@ -1,0 +1,163 @@
+===== Page 1 du PDF =====
+ LES COMPTES
+DE LA SÉCURITÉ
+   SOCIALE
+
+
+
+
+ RÉSULTATS 2022
+ PRÉVISIONS 2023
+
+
+
+
+     RAPPORT
+     Mai 2023
+===== Page 79 du PDF =====
+                                                                                                                                                       2 • Les dépenses
+
+
+
+
+Hors dépenses de dépistage de la Covid-19, les dépenses de biologie ont baissé de 3,7% entre 2021 et 2022,
+soit une augmentation de seulement 0,7% par an entre 2019 et 2022, contre 1,4% entre 2015 et 2019.
+ Tableau 1 ● Evolution des prestations de soins de ville, y compris coûts Covid
+                                                                                   Contrib. à la
+       RÉGIME GÉNÉRAL                                    Evolution Part dans la                                                                             TCAM
+                                2021         2022                               croissance (points
+    (yc anciens affiliés RSI)                           2022/2021   dépense                                                                               2019/2022
+                                                                                 de pourcentage)
+ Soins de ville                                       96 829               99 408                    2,7%             100,0%               2,7              6,6%
+
+
+  Honoraires médicaux et dentaires                    24 001               25 004                    4,2%             25,2%                1,1              3,3%
+      dt Généralistes                                  5 630                   5 791                  2,9%             5,8%                0,2               0,6%
+      dt Spécialistes                                  12 328                  12 772                 3,6%            12,8%                0,5               3,0%
+      dt Sages-femmes                                   378                     403                   6,6%             0,4%                0,0               8,1%
+      dt Dentistes                                     4 021                   4 159                  3,4%             4,2%                0,1               5,3%
+      dt Rémunérations forfaitaires                    1 645                   1 879                 14,3%             1,9%                0,3              10,0%
+  Honoraires paramédicaux                             12 747               12 915                    1,3%             13,0%                0,2              4,5%
+      dt Infirmiers                                    7 821                   7 891                  0,9%             7,9%                0,1               5,9%
+      dt Kinésithérapeutes                             4 024                   4 090                  1,7%             4,1%                0,1               2,3%
+      dt Orthophonistes                                 726                     732                   0,9%             0,7%                0,0               0,6%
+      dt Orthoptistes                                   177                     202                  14,2%             0,2%                0,0              16,3%
+  Laboratoires                                         7 181                   5 272                 -26,6%           5,3%                 -1,4             15,7%
+  Transports de malades                                4 506                   4 844                 7,5%             4,9%                 0,4              5,9%
+  Produits de santé bruts                             32 984               34 873                    5,7%             35,1%                2,0              6,9%
+    Médicaments                                        25 993                  27 645                 6,4%            27,8%                1,8               7,7%
+    Dispositifs médicaux                               6 992                   7 228                  3,4%             7,3%                0,2               3,8%
+  Indemnités journalières                             13 921               15 727                    13,0%            15,8%                2,1              10,7%
+  Autres                                                345                     402                  16,6%            0,4%                 0,1              3,5%
+  Campagne de vaccination                              1 144                    371                  -67,5%           0,4%                 -1,6
+Source : calcul DSS, données CNAM - Champ : Régime général + anciens affiliés RSI, France métropolitaine
+Note : Campagne de vaccination correspond aux dépenses liées aux rémunérations des personnels en centre de vaccination ou en ville (cabinet, officine, …)
+
+
+ Tableau 2 ● Evolution des prestations de soins de ville, hors coûts Covid
+                                                                                                                               TCAM                    contribution à la
+         RÉGIME GÉNÉRAL                                             2021                 2022         Evolution 2022/2021                    TCAM
+                                              2019                                                                           2019/2022                 croissance 22/21
+      (yc anciens affiliés RSI)                                 (hors Covid)          (hors Covid)        (hors Covid)                     2015/2019
+                                                                                                                            (hors Covid)                 (hors Covid)
+  Soins de ville                             81 974               88 801                93 317                5,1%             4,4%          2,9%            5,1
+
+
+  Honoraires médicaux et dentaires           22 669               23 894                24 896                4,2%             3,2%          3,2%            1,1
+     dt Généralistes                          5 694                5 551                 5 695                2,6%             0,0%          2,0%            0,2
+     dt Spécialistes                          11 682              12 300                 12 760               3,7%             3,0%          3,5%            0,5
+
+
+                                                                                                                                                                           2.3 • La consommation de soins de ville
+     dt Sages-femmes                           319                  378                   403                 6,6%             8,1%          8,7%            0,0
+     dt Dentistes                             3 560                4 021                 4 159                3,4%             5,3%          2,9%            0,2
+     dt Rémunérations forfaitaires            1 414                1 645                 1 879                14,3%            10,0%          n.s            0,3
+  Honoraires paramédicaux                    11 303               12 340                12 598                2,1%             3,7%          4,2%            0,3
+     dt Infirmiers                            6 637                7 413                 7 573                2,2%             4,5%          4,5%            0,2
+     dt Kinésithérapeutes                     3 818                4 024                 4 090                1,7%             2,3%          3,5%            0,1
+     dt Orthophonistes                         720                  726                   732                 0,9%             0,6%          4,3%            0,0
+     dt Orthoptistes                           129                  177                   202                 14,2%            16,3%        16,5%            0,0
+  Laboratoires                                3 408                3 609                 3 476                -3,7%            0,7%          1,4%           -0,2
+  Transports de malades                       4 077                4 506                 4 844                7,5%             5,9%          4,0%            0,4
+  Produits de santé bruts                    28 571               31 040                33 074                6,6%             5,0%          1,8%            2,3
+   Médicaments                                22 110              24 049                 25 846               7,5%             5,3%          1,0%            2,0
+   Dispositifs médicaux                       6 461                6 992                 7 228                3,4%             3,8%          4,8%            0,3
+  Indemnités journalières                    11 584               13 067                14 028                7,4%             6,6%          4,4%            1,1
+  Autres                                       362                  345                   402                16,6%             3,5%          4,3%            0,1
+  Campagne de vaccination                                                                                                                                    0,0
+Source : calcul DSS, données CNAM - Champ : Régime générale + anciens affiliés RSI, France métropolitaine
+
+
+
+
+                                                                                                                Les Comptes de la Sécurité Sociale - mai 2023 • 79
+===== Page 80 du PDF =====
+                                            2 • Les dépenses
+
+
+
+
+                                          Les honoraires médicaux repartent légèrement à la hausse19
+                                            Le remboursement par l’assurance maladie des honoraires de médecins spécialistes (hors forfaits) a augmenté
+                                            de 3,6% entre 2021 et 2022, de 3,0% par an entre 2019 et 2022, à comparer à 3,5% par an entre 2015 et 2019,
+                                            soulignant un retour à la normale de l’évolution des honoraires des spécialistes, après la crise sanitaire. Hors
+                                            rémunérations liées au Covid (prélèvements nasopharyngés pour tests PCR, représentant une faible part de
+                                            leurs honoraires), l’évolution des honoraires des spécialistes a été de 3,7% entre 2021 et 2022.
+                                            Les actes techniques — 69% des honoraires des spécialistes, y compris forfaits — sont le poste ayant le plus
+                                            contribué à la croissance de leurs honoraires entre 2021 et 2022, à hauteur de 2,1 points de pourcentage. Les
+                                            consultations — 19% des honoraires — ont contribué pour 0,8 point et les forfaits techniques — 10% des
+                                            honoraires — ont contribué pour 0,7 point. Cette évolution a été principalement tirée par un effet volume
+                                            plutôt qu’un effet prix (2,6% en moyenne annuelle entre 2019 et 2022 pour le volume et 0,2% pour le prix).
+                                            Les forfaits techniques d’imagerie médicale maintiennent une croissance annuelle de 7% par an entre 2019 et
+                                            2022 (contre 6% entre 2015 et 2019), tandis que les consultations présentent une dynamique moindre, de 0,7%
+                                            entre 2019 et 2022 (contre 2,0% entre 2015 et 2019).
+
+
+                                            Les remboursements de prestations (hors forfaits et hors rémunération pour la réalisation de tests
+                                            antigéniques) de médecine générale ont augmenté de 2,6% entre 2021 et 2022 et ont stagné entre 2019 et 2022
+                                            (0,0%), contre une augmentation annuelle de 2,0% entre 2015 et 2019.
+                                            Entre 2021 et 2022, les consultations restent le principal moteur de croissance des remboursements de
+                                            l’assurance maladie, avec une contribution à la croissance de 3,6 points, là où les visites et les actes techniques
+                                            tirent à la baisse l’évolution des remboursements (respectivement de -0,4 point et de -0,5 point).
+                                            L’année 2022 confirme le maintien du recours aux téléconsultations, remboursées à hauteur de 250 M€ par
+                                            l’assurance maladie. En outre, 67% des remboursements de l’AM en 2022 pour les médecins généralistes étaient
+                                            pour des consultations ou téléconsultations, contre 65% en 2019, laissant penser que les téléconsultations
+                                            permettent aux médecins de faire plus de consultations au global. Ce qui se confirme par le fait que malgré
+                                            une baisse du nombre de médecins généralistes libéraux, les montants alloués aux consultations et
+                                            téléconsultations ont augmenté de 4,5 Md€ en 2019 à 4,8 Md€ en 2022.
+                                            Le vieillissement de la population et son impact sur la hausse de la prévalence des personnes en affection
+                                            longue durée (ALD) s’observe par l’augmentation de la part de consultations sans ticket modérateur. En effet,
+                                            , les remboursements de consultations sans ticket modérateur représentaient 38% des consultations en 2022
+                                            contre 33% en 2019.
+                                            Le remboursement par l’assurance maladie de l’activité des sages-femmes marque un léger ralentissement,
+                                            avec une croissance entre 2021 et 2022 de 6,6%, soit une moyenne de 8,1% par an entre 2019 et 2022 et de
+                                            8,7% par an entre 2015 et 2019.
+
+                                            Les rémunérations forfaitaires ont progressé de 14,3% entre 2021 et 2022, notamment sous l’influence de la
+                                            montée en charge des communautés professionnelles territoriales de santé (CPTS) dont l’évolution aura
+2.3 • La consommation de soins de ville
+
+
+
+
+                                            contribué à hauteur de 5,3 points à la croissance des rémunérations forfaitaires. Le forfait patientèle médecin
+                                            traitant (FPMT), comptabilisant pour 47% des dépenses de rémunération forfaitaire, aura apporté une
+                                            contribution de 0,5 point à la croissance des dépenses et les rémunérations sur objectifs de santé publique
+                                            (ROSP), qui représentent 33% des dépenses, 1,1 point. L’assurance maladie expérimente également de
+                                            nouveaux modes de rémunération pour les médecins, qui auront contribué pour 2,1 points à la croissance entre
+                                            2021 et 2022, ainsi que la rémunération des assistants médicaux (0,9 point).
+                                            Au global, sur une évolution de 5,1% — hors Covid — des soins de ville entre 2021 et 2022, les honoraires
+                                            médicaux auront contribué à hauteur de 1,0 point de pourcentage à cette évolution.
+
+
+
+
+                                            19
+                                                 Voir la fiche éclairage 3.1 du rapport de la CCSS de juillet 2022 pour plus de détails sur l’évolution des honoraires des médecins (spécialistes
+                                            et généralistes).
+
+
+
+
+                                            80 • Les Comptes de la Sécurité Sociale - mai 2023
+

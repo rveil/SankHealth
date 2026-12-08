@@ -1,0 +1,191 @@
+annee;profession_sante;nombre_patients_uniques;nombre_patients_medecin_traitant
+2021;Allergologues;1687;NC
+2022;Allergologues;1650;NC
+2023;Allergologues;1710;NC
+2024;Allergologues;1724;NC
+2025;Allergologues;1737;NC
+2021;Anesthésistes-réanimateurs;2351;NC
+2022;Anesthésistes-réanimateurs;2376;NC
+2023;Anesthésistes-réanimateurs;2482;NC
+2024;Anesthésistes-réanimateurs;2476;NC
+2025;Anesthésistes-réanimateurs;2473;NC
+2021;Autres médecins;930;NC
+2022;Autres médecins;900;NC
+2023;Autres médecins;935;NC
+2024;Autres médecins;962;NC
+2025;Autres médecins;975;NC
+2021;Cardiologues;1670;NC
+2022;Cardiologues;1674;NC
+2023;Cardiologues;1739;NC
+2024;Cardiologues;1784;NC
+2025;Cardiologues;1805;NC
+2021;Chirurgiens;1001;NC
+2022;Chirurgiens;1036;NC
+2023;Chirurgiens;1075;NC
+2024;Chirurgiens;1094;NC
+2025;Chirurgiens;1106;NC
+2021;Chirurgiens-dentistes (hors spécialistes d'orthopédie dento-faciale - ODF);809;NC
+2022;Chirurgiens-dentistes (hors spécialistes d'orthopédie dento-faciale - ODF);815;NC
+2023;Chirurgiens-dentistes (hors spécialistes d'orthopédie dento-faciale - ODF);828;NC
+2024;Chirurgiens-dentistes (hors spécialistes d'orthopédie dento-faciale - ODF);832;NC
+2025;Chirurgiens-dentistes (hors spécialistes d'orthopédie dento-faciale - ODF);837;NC
+2021;Chirurgiens-dentistes spécialistes d'orthopédie dento-faciale (ODF);1110;NC
+2022;Chirurgiens-dentistes spécialistes d'orthopédie dento-faciale (ODF);1113;NC
+2023;Chirurgiens-dentistes spécialistes d'orthopédie dento-faciale (ODF);1135;NC
+2024;Chirurgiens-dentistes spécialistes d'orthopédie dento-faciale (ODF);1150;NC
+2025;Chirurgiens-dentistes spécialistes d'orthopédie dento-faciale (ODF);1166;NC
+2021;Dermatologues;2276;NC
+2022;Dermatologues;2257;NC
+2023;Dermatologues;2321;NC
+2024;Dermatologues;2334;NC
+2025;Dermatologues;2318;NC
+2021;Endocrinologues;1345;NC
+2022;Endocrinologues;1343;NC
+2023;Endocrinologues;1374;NC
+2024;Endocrinologues;1392;NC
+2025;Endocrinologues;1409;NC
+2021;Ensemble des auxiliaires médicaux;272;NC
+2022;Ensemble des auxiliaires médicaux;270;NC
+2023;Ensemble des auxiliaires médicaux;229;NC
+2024;Ensemble des auxiliaires médicaux;229;NC
+2025;Ensemble des auxiliaires médicaux;230;NC
+2021;Ensemble des chirurgiens-dentistes;826;NC
+2022;Ensemble des chirurgiens-dentistes;831;NC
+2023;Ensemble des chirurgiens-dentistes;845;NC
+2024;Ensemble des chirurgiens-dentistes;849;NC
+2025;Ensemble des chirurgiens-dentistes;854;NC
+2021;Ensemble des médecins;1924;NC
+2022;Ensemble des médecins;1951;NC
+2023;Ensemble des médecins;1969;NC
+2024;Ensemble des médecins;2002;NC
+2025;Ensemble des médecins;1992;NC
+2021;Ensemble des médecins généralistes;1572;946
+2022;Ensemble des médecins généralistes;1615;963
+2023;Ensemble des médecins généralistes;1590;979
+2024;Ensemble des médecins généralistes;1616;989
+2025;Ensemble des médecins généralistes;1584;993
+2021;Ensemble des médecins spécialistes (hors généralistes);2291;NC
+2022;Ensemble des médecins spécialistes (hors généralistes);2295;NC
+2023;Ensemble des médecins spécialistes (hors généralistes);2351;NC
+2024;Ensemble des médecins spécialistes (hors généralistes);2385;NC
+2025;Ensemble des médecins spécialistes (hors généralistes);2396;NC
+2021;Gynécologues médicaux et obstétriciens;1672;NC
+2022;Gynécologues médicaux et obstétriciens;1649;NC
+2023;Gynécologues médicaux et obstétriciens;1660;NC
+2024;Gynécologues médicaux et obstétriciens;1647;NC
+2025;Gynécologues médicaux et obstétriciens;1660;NC
+2021;Hépato-gastro-entérologues;1437;NC
+2022;Hépato-gastro-entérologues;1446;NC
+2023;Hépato-gastro-entérologues;1472;NC
+2024;Hépato-gastro-entérologues;1492;NC
+2025;Hépato-gastro-entérologues;1486;NC
+2021;Infirmiers;351;NC
+2022;Infirmiers;342;NC
+2023;Infirmiers;256;NC
+2024;Infirmiers;251;NC
+2025;Infirmiers;251;NC
+2021;Masseurs-kinésithérapeutes;210;NC
+2022;Masseurs-kinésithérapeutes;213;NC
+2023;Masseurs-kinésithérapeutes;210;NC
+2024;Masseurs-kinésithérapeutes;209;NC
+2025;Masseurs-kinésithérapeutes;210;NC
+2021;Médecins généralistes (hors médecins à expertise particulière - MEP);1577;1001
+2022;Médecins généralistes (hors médecins à expertise particulière - MEP);1623;1014
+2023;Médecins généralistes (hors médecins à expertise particulière - MEP);1595;1025
+2024;Médecins généralistes (hors médecins à expertise particulière - MEP);1615;1033
+2025;Médecins généralistes (hors médecins à expertise particulière - MEP);1582;1033
+2021;Médecins généralistes à expertise particulière (MEP);1515;368
+2022;Médecins généralistes à expertise particulière (MEP);1526;379
+2023;Médecins généralistes à expertise particulière (MEP);1531;389
+2024;Médecins généralistes à expertise particulière (MEP);1618;392
+2025;Médecins généralistes à expertise particulière (MEP);1608;398
+2021;Médecins nucléaires;2202;NC
+2022;Médecins nucléaires;2123;NC
+2023;Médecins nucléaires;2275;NC
+2024;Médecins nucléaires;2360;NC
+2025;Médecins nucléaires;2425;NC
+2021;Médecins pathologistes;11159;NC
+2022;Médecins pathologistes;11347;NC
+2023;Médecins pathologistes;11032;NC
+2024;Médecins pathologistes;10662;NC
+2025;Médecins pathologistes;10636;NC
+2021;Médecins vasculaires;1927;NC
+2022;Médecins vasculaires;1994;NC
+2023;Médecins vasculaires;2052;NC
+2024;Médecins vasculaires;2066;NC
+2025;Médecins vasculaires;2123;NC
+2021;Neurologues;1347;NC
+2022;Neurologues;1325;NC
+2023;Neurologues;1342;NC
+2024;Neurologues;1348;NC
+2025;Neurologues;1350;NC
+2021;Néphrologues;578;NC
+2022;Néphrologues;589;NC
+2023;Néphrologues;633;NC
+2024;Néphrologues;656;NC
+2025;Néphrologues;680;NC
+2021;Ophtalmologues;4379;NC
+2022;Ophtalmologues;4383;NC
+2023;Ophtalmologues;4564;NC
+2024;Ophtalmologues;4652;NC
+2025;Ophtalmologues;4707;NC
+2021;Orthophonistes;73;NC
+2022;Orthophonistes;73;NC
+2023;Orthophonistes;74;NC
+2024;Orthophonistes;75;NC
+2025;Orthophonistes;75;NC
+2021;Orthoptistes;784;NC
+2022;Orthoptistes;807;NC
+2023;Orthoptistes;844;NC
+2024;Orthoptistes;858;NC
+2025;Orthoptistes;862;NC
+2021;Oto-rhino-laryngologistes;2266;NC
+2022;Oto-rhino-laryngologistes;2315;NC
+2023;Oto-rhino-laryngologistes;2361;NC
+2024;Oto-rhino-laryngologistes;2352;NC
+2025;Oto-rhino-laryngologistes;2321;NC
+2021;Pneumologues;1601;NC
+2022;Pneumologues;1615;NC
+2023;Pneumologues;1668;NC
+2024;Pneumologues;1703;NC
+2025;Pneumologues;1704;NC
+2021;Psychiatres;296;NC
+2022;Psychiatres;302;NC
+2023;Psychiatres;308;NC
+2024;Psychiatres;318;NC
+2025;Psychiatres;328;NC
+2021;Pédiatres;1238;295
+2022;Pédiatres;1240;318
+2023;Pédiatres;1201;338
+2024;Pédiatres;1221;367
+2025;Pédiatres;1194;391
+2021;Pédicures-podologues;219;NC
+2022;Pédicures-podologues;231;NC
+2023;Pédicures-podologues;249;NC
+2024;Pédicures-podologues;284;NC
+2025;Pédicures-podologues;297;NC
+2021;Radiologues;7004;NC
+2022;Radiologues;6996;NC
+2023;Radiologues;7213;NC
+2024;Radiologues;7317;NC
+2025;Radiologues;7373;NC
+2021;Radiothérapeutes;806;NC
+2022;Radiothérapeutes;810;NC
+2023;Radiothérapeutes;827;NC
+2024;Radiothérapeutes;838;NC
+2025;Radiothérapeutes;838;NC
+2021;Rhumatologues;1454;NC
+2022;Rhumatologues;1461;NC
+2023;Rhumatologues;1483;NC
+2024;Rhumatologues;1497;NC
+2025;Rhumatologues;1487;NC
+2021;Sages-femmes;457;NC
+2022;Sages-femmes;497;NC
+2023;Sages-femmes;527;NC
+2024;Sages-femmes;560;NC
+2025;Sages-femmes;588;NC
+2021;Stomatologues;1099;NC
+2022;Stomatologues;1120;NC
+2023;Stomatologues;1142;NC
+2024;Stomatologues;1151;NC
+2025;Stomatologues;1144;NC

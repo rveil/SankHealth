@@ -3,6 +3,7 @@
 // valeurs lues dans les extraits conservés dans sources/.
 
 import test from 'node:test';
+import { calculer as calculerEC } from '../outils/exercice-coordonne.mjs';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -131,7 +132,7 @@ test('sommes de parts : régimes, familles d’organismes complémentaires, cat�
   }
   // les poids appliqués portent sur les trois offreurs du secteur hospitalier public ; les poids
   // d'avant le lot 5 gardent les cinq offreurs du prototype (aphp et autres_pub retirés en 0.9.0)
-  const ids = C.offreurs.filter(o => o.drees.poids).map(o => o.id).sort();
+  const ids = C.offreurs.filter(o => o.drees && o.drees.poids).map(o => o.id).sort();
   assert.deepEqual(ids, ['ch', 'chu_chr', 'espic']);
   assert.deepEqual(Object.keys(h.poids_avant.valeurs).sort(), Object.keys(POIDS_PROTOTYPE).sort());
   assert.deepEqual(Object.keys(h.poids_appliques.valeurs).sort(), ids);
@@ -452,7 +453,9 @@ test('transcription : honoraires de l’Assurance Maladie lus dans l’extrait d
 });
 
 test('niveau fin : parts, mesures et écarts de champ des spécialités, des généralistes et des CHR', () => {
-  const ms = a => ['amo', 'etat', 'amc', 'menages'].reduce((t, f) => t + C.offreurs.find(o => o.id === 'ms').financement.par_annee[a][f], 0);
+  // montant de l'offreur avant retrait des structures d'exercice coordonné (poste entier de la DREES)
+  const retMs = calculerEC().retraits.ms;
+  const ms = a => ['amo', 'etat', 'amc', 'menages'].reduce((t, f) => t + C.offreurs.find(o => o.id === 'ms').financement.par_annee[a][f] + retMs[a][f], 0);
   // spécialités : la part appliquée au montant de l'offreur redonne le montant de la fiche
   const en = (o, a, cle = 'parts') => o[cle].find(p => p.annee === a);
   for (const s of SPECIALITES_2025) {
@@ -593,7 +596,7 @@ test('extraits conservés : empreintes SHA-256 conformes aux LISEZMOI', () => {
 
 test('poids des hôpitaux publics : trois groupes ATIH, fourchettes, conservation', () => {
   const poids = poidsHopitaux();
-  const offreurs = C.offreurs.filter(o => o.drees.poids);
+  const offreurs = C.offreurs.filter(o => o.drees && o.drees.poids);
   assert.deepEqual(offreurs.map(o => o.id), ['chu_chr', 'ch', 'espic']);
   assert.ok(proche(Object.values(poids).reduce((t, p) => t + p.valeur, 0), 1, 1e-5));
   for (const o of offreurs) {

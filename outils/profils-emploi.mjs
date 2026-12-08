@@ -359,6 +359,43 @@ function profilCliniques() {
   ];
 }
 
+// Structures d'exercice coordonné (version 0.31.0).
+// Centres de santé : IGAS, annexes du rapport sur les centres de santé
+// pluriprofessionnels (2025), p. 124 du PDF : part des charges de personnel
+// dans les charges d'exploitation des centres de l'échantillon e-CDS, médiane
+// 78,9 % (premier décile 57,7 %, troisième quartile 85,2 %).
+const CDS_PERSONNEL = [0.789, 0.577, 0.852];
+const REF_IGAS_CDS = 'Annexes du rapport, p. 124 du PDF (part des charges de personnel dans les charges d’exploitation, centres pluriprofessionnels de l’échantillon e-CDS : médiane, premier décile, troisième quartile) ; extrait sources/igas/cds-pluriprofessionnels-2025-annexes-extrait.txt';
+function profilCentre({ code, groupeCI, achat, libelle }) {
+  const S = ESANE[code], CA = S.CA;
+  const [p0, pBas, pHaut] = CDS_PERSONNEL;
+  // employeurs de salariés : ratio du groupe 861 (activités hospitalières), le
+  // groupe 862 mêlant les cotisations personnelles des praticiens libéraux
+  const r = rho('861');
+  const st = structureCI(groupeCI);
+  // reste des charges : structure des charges hors personnel et hors revenu du secteur libéral
+  const hors = { prelevements: (S.VA - S.FP - S.EBE) / CA, amortissements: (S.EBE - S.RCAI) / CA,
+    [achat]: (CA - S.VA) / CA * st.achats, chg_loyers: (CA - S.VA) / CA * st.loyers, chg_autres: (CA - S.VA) / CA * st.autres };
+  const th = Object.values(hors).reduce((a, b) => a + b, 0);
+  const parts = k => Object.fromEntries(Object.entries(hors).map(([d, v]) => [d, k * v / th]));
+  return [
+    enr({ sal_prive: p0 * (1 - r), prelevements: p0 * r }, estime('igas_cds_2025', `${REF_IGAS_CDS} ; ${REF.groupe('861')}`,
+      `Les praticiens des centres de santé sont salariés : la rémunération des centres va d’abord aux salaires. Charges de personnel = ${pct(p0)} des recettes (médiane de la part des charges de personnel dans les charges d’exploitation des centres pluriprofessionnels, IGAS ; fourchette du premier décile, ${pct(pBas)}, au troisième quartile, ${pct(pHaut)}), en supposant les recettes égales aux charges ; partage entre salaires et cotisations patronales selon le ratio du groupe Ésane 861, activités hospitalières (charges patronales = ${pct(r)} des frais de personnel). Hypothèse : le ratio des centres pluriprofessionnels vaut pour les ${libelle}.`,
+      { fourchette: { sal_prive: [pBas * (1 - r), pHaut * (1 - r)], prelevements: [pBas * r, pHaut * r] } })),
+    enr(parts(1 - p0), estime('insee_esane_2023', `${REF.esane(code)} ; ${REF.groupe(groupeCI)}`,
+      `Autres charges (${pct(1 - p0)} des recettes) réparties comme les charges hors personnel et hors revenu du praticien du secteur libéral correspondant (Ésane ${code}) : impôts et taxes, amortissements, achats, locations et autres charges externes. Hypothèse : même structure en centre qu’en cabinet.`,
+      { fourchette: Object.fromEntries(Object.keys(hors).map(d => [d, [parts(1 - pHaut)[d], parts(1 - pBas)[d]]])) })),
+  ];
+}
+
+// Maisons de santé et CPTS : l’emploi des accords conventionnels (rémunération
+// des professionnels associés, coordinateur, système d’information, missions)
+// n’est pas publié au niveau national.
+function profilStructure(libelle) {
+  return [enr({ autres: 1 }, estime('ccomptes_2024_premier_recours', 'Aucun emploi chiffré des accords conventionnels dans les sources consultées (Cour des comptes, 2024 ; Sénat, rapport sur les CPTS, 2025 ; rapports « Charges et produits » de l’Assurance Maladie)',
+    `Emploi de la rémunération des ${libelle} non publié : selon les sources consultées, elle finance la coordination (coordinateur, temps de concertation), le système d’information et les missions, et peut être reversée aux professionnels associés ; aucune répartition nationale n’est publiée. Le montant est montré tel quel, vers « Autres », sans être réparti.`))];
+}
+
 function profilCentrales() {
   return [enr({ bien_medicaments: 0.45, bien_dm: 0.3, bien_consommables: 0.25 }, estime('prototype', '',
     "Partage des achats de biens médicaux des établissements entre médicaments, dispositifs médicaux et autres consommables : hypothèse. Repères : les seuls médicaments onéreux représentent de l'ordre de 4 Md€ sur 22,8 Md€ de charges à caractère médical des hôpitaux publics en 2024 (DREES, Les établissements de santé, édition 2026, fiche 25) ; dans le secteur privé lucratif, médicaments et dispositifs médicaux facturés en sus sont du même ordre (0,8 Md€ chacun en 2023, fiche 24, tableau 3).",
@@ -404,6 +441,14 @@ const PROFILS = [
     composantes: profilLiberal({ code: '8690E', groupeCI: '869', revenu: 'rev_autres_ps', achat: 'bien_consommables', libCout: libCab }) },
   { id: 'dentistes', libelle: 'Chirurgiens-dentistes', applique_a: ['dentistes'], description: 'Insee, Ésane 2023, sous-classe 8623Z.',
     composantes: profilLiberal({ code: '8623Z', groupeCI: '862', revenu: 'rev_dentistes', achat: 'bien_dm', libCout: libCab }) },
+  { id: 'msp', libelle: 'Maisons de santé pluriprofessionnelles', applique_a: ['msp'], description: 'Emploi de l’accord conventionnel non publié.', composantes: profilStructure('maisons de santé pluriprofessionnelles') },
+  { id: 'cpts', libelle: 'Communautés professionnelles territoriales de santé', applique_a: ['cpts'], description: 'Emploi de l’accord conventionnel non publié.', composantes: profilStructure('communautés professionnelles territoriales de santé') },
+  { id: 'cds_infirmiers', libelle: 'Centres de santé infirmiers', applique_a: ['cds_infirmiers'], description: 'IGAS (charges de personnel des centres de santé) et Insee, Ésane 2023, sous-classe 8690D.',
+    composantes: profilCentre({ code: '8690D', groupeCI: '869', achat: 'bien_consommables', libelle: 'centres infirmiers' }) },
+  { id: 'cds_dentaires', libelle: 'Centres de santé dentaires', applique_a: ['cds_dentaires'], description: 'IGAS (charges de personnel des centres de santé) et Insee, Ésane 2023, sous-classe 8623Z.',
+    composantes: profilCentre({ code: '8623Z', groupeCI: '862', achat: 'bien_dm', libelle: 'centres dentaires' }) },
+  { id: 'cds_medicaux', libelle: 'Centres de santé médicaux et polyvalents', applique_a: ['cds_medicaux'], description: 'IGAS (charges de personnel des centres de santé pluriprofessionnels) et Insee, Ésane 2023, sous-classe 8621Z.',
+    composantes: profilCentre({ code: '8621Z', groupeCI: '862', achat: 'bien_consommables', libelle: 'centres médicaux et polyvalents' }) },
   { id: 'labos', libelle: 'Laboratoires de biologie', applique_a: ['labos'], description: 'Insee, Ésane 2023, sous-classe 8690B.',
     composantes: profilSociete({ code: '8690B', groupeCI: '869', groupeFP: '861', revenu: 'rev_biologistes', achat: 'bien_consommables', libRevenu: 'résultat' }) },
   { id: 'transports', libelle: 'Transporteurs sanitaires', applique_a: ['transports'], description: 'Insee, Ésane 2023, sous-classe 8690A (ambulances).',

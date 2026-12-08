@@ -1,0 +1,18 @@
+offreur	libelle	modele_amo_meur	modele_total_meur	od_rembourse_amo_meur	od_rembourse_c2s_meur	od_amo_c2s_meur	ecart_amo_c2s_meur	ecart_amo_c2s_pct	od_depense_meur	ecart_depense_meur	ecart_depense_pct	regle
+mg	Médecins généralistes (spécialité 1), centres de santé compris	8900.7	11391.2	8306.1	244.7	8550.9	-349.8	-3.9	10603.9	-787.3	-6.9	spécialité PSE_SPE_SNDS = 1 ; forfaits attribués par la spécialité du médecin bénéficiaire
+ms	Médecins spécialistes, imagerie et forfaits techniques compris	12007.9	16783.4	11780.2	163.1	11943.3	-64.7	-0.5	16571.0	-212.4	-1.3	autres spécialités ; forfaits techniques d'imagerie versés aux établissements (tous types)
+ms_hors_ft	Médecins spécialistes, hors forfaits techniques			9077.0	163.1	9240.1			13867.3			spécialistes de ville et des centres de santé
+ft_cliniques	Forfaits techniques d'imagerie versés aux établissements : cliniques			1866.5	0.0	1866.5			1867.0			natures 2350 à 2399
+ft_espic	Forfaits techniques d'imagerie versés aux établissements : espic			197.2	0.0	197.2			197.2			natures 2350 à 2399
+ft_public	Forfaits techniques d'imagerie versés aux établissements : public			639.5	0.0	639.5			639.6			natures 2350 à 2399
+ft_non_attribue	Forfaits techniques d'imagerie versés aux établissements : non_attribue			0.0	0.0	0.0			0.0			natures 2350 à 2399
+mg+ms+nv	Généralistes, spécialistes et non attribué	20908.6	28174.6	20504.6	410.6	20915.2	6.6	+0.0	27633.3	-541.3	-1.9	avec la spécialité 0 ou 99 et les forfaits versés à des structures (CPTS, expérimentations)
+dentistes	Chirurgiens-dentistes, stomatologues compris	6174.4	15961.3	4632.5	981.2	5613.7	-560.6	-9.1	14470.1	-1491.2	-9.3	catégorie dentiste + spécialités 18 et 36 des médecins
+dentistes_hors	Chirurgiens-dentistes, hors stomatologues	6174.4	15961.3	4555.1	979.9	5534.9	-639.4	-10.4	14302.5	-1658.7	-10.4	catégorie dentiste seule (comme rapprocher.py)
+labos	Laboratoires, anatomo-cytopathologistes compris	3458.8	4959.3	3877.5	110.7	3988.2	529.4	+15.3	5603.3	644.0	+13.0	catégorie laboratoire + spécialités 37 et 38 des médecins
+cliniques	Cliniques privées : établissements privés lucratifs	23724.1	27184.2	21548.3	58.7	21607.0	-2117.1	-8.9	25834.0	-1350.2	-5.0	ETE_TYP_SNDS = 4
+espic	ESPIC facturant à l'activité (ex-OQN) : privé non lucratif, PSPH, ex-PJP	12813.3	13537.8	2753.2	14.8	2767.9	-10045.4	-78.4	3080.1	-10457.7	-77.2	ETE_TYP_SNDS = 6, 2, 3 ; ne couvre qu'une part des ESPIC (les autres sont sous dotation, hors Open DAMIR)
+cliniques_oqn	Établissements facturant à l'activité (ex-OQN) : privés lucratifs + ESPIC	23724.1	27184.2	24301.4	73.5	24374.9	650.8	+2.7	28914.0	1729.9	+6.4	ETE_TYP_SNDS = 4, 6, 2, 3 : champ des soins hospitaliers privés (p12000) des comptes de la santé
+cliniques+espic	Cliniques privées + ESPIC (modèle : cliniques + espic)	36537.3	40722.0	24301.4	73.5	24374.9	-12162.4	-33.3	28914.0	-11807.9	-29.0	somme
+public_ace	Établissements publics : actes et consultations externes et autres lignes d'établissement			3460.2	101.9	3562.2			4437.6			ETE_TYP_SNDS = 1 ; hors modèle (le modèle estime l'ACE des hôpitaux)
+non_attribue	Établissements sans type renseigné			4.4	0.0	4.5			14.9			ETE_TYP_SNDS = 99 ou autre
