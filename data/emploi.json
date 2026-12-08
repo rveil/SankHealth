@@ -637,7 +637,7 @@
           "annee": 2023,
           "statut": "estime",
           "source": "igas_cpts_2026",
-          "reference": "Rapport IGAS n° 2026-037R : note 72, p. 50 du PDF (« Les indemnisations et rémunérations représentent 26 % des dépenses des CPTS selon les réponses à l’enquête IGAS ») ; professions des présidents de CPTS, p. 40 du PDF ; dépenses de fonctionnement, immobilier et trésorerie, p. 34 et 36 du PDF",
+          "reference": "Rapport IGAS n° 2026-037R : note 72, p. 50 du PDF (« Les indemnisations et rémunérations représentent 26 % des dépenses des CPTS selon les réponses à l’enquête IGAS ») ; professions des présidents de CPTS, p. 40 du PDF ; dépenses de fonctionnement, immobilier et trésorerie, p. 34 à 36 du PDF",
           "date_controle": "2026-12-08",
           "methode": "Indemnisations et rémunérations des professionnels de santé (temps consacré aux missions, animation, gouvernance) = 26,0 % des dépenses des CPTS (enquête de l’IGAS, juillet 2026). Partage entre professions selon la profession des présidents de CPTS, faute de mieux : médecins généralistes 55,8 % ; autres professions 44,2 % (infirmiers 12,3 %, pharmaciens 9,1 %, masseurs-kinésithérapeutes 8,1 %, autres 14,7 %), regroupées dans les revenus des autres professionnels de santé libéraux. Cotisations personnelles supposées égales à 30,0 % de ces sommes (fourchette 25,0 % à 35,0 %), comme pour les autres professionnels libéraux.",
           "fourchette": {
@@ -652,7 +652,7 @@
           "annee": 2023,
           "statut": "estime",
           "source": "igas_cpts_2026",
-          "reference": "Rapport IGAS n° 2026-037R : note 72, p. 50 du PDF (« Les indemnisations et rémunérations représentent 26 % des dépenses des CPTS selon les réponses à l’enquête IGAS ») ; professions des présidents de CPTS, p. 40 du PDF ; dépenses de fonctionnement, immobilier et trésorerie, p. 34 et 36 du PDF",
+          "reference": "Rapport IGAS n° 2026-037R : note 72, p. 50 du PDF (« Les indemnisations et rémunérations représentent 26 % des dépenses des CPTS selon les réponses à l’enquête IGAS ») ; professions des présidents de CPTS, p. 40 du PDF ; dépenses de fonctionnement, immobilier et trésorerie, p. 34 à 36 du PDF",
           "date_controle": "2026-12-08",
           "methode": "Reste des financements (74,0 %), non ventilé par les sources : salaires et charges des équipes salariées (deux à trois salariés dans six CPTS sur dix en 2026 ; salaire moyen d’un coordonnateur, 45 560 euros bruts annuels, enquête de la FCPTS citée par l’IGAS), fonctionnement (dont immobilier, 6,4 % des dépenses de fonctionnement), actions des missions, et trésorerie accumulée (223 K€ de disponibilités en moyenne en 2025 : les dépenses restent inférieures aux financements). L’IGAS note que les comptes des CPTS ne détaillent pas leurs dépenses. Montré tel quel, vers « Autres »."
         }
