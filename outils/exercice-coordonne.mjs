@@ -49,6 +49,12 @@ export const DATE = '2026-12-08';
 // Clé de l'IGAS : part des centres médicaux et polyvalents dans les honoraires
 // de l'ensemble des centres (2021 et 2022 : 39,0 %), note § 7.3.
 export const CLE_IGAS = 0.39;
+// Date de contrôle des financements des membres et du total de la catégorie
+// (outils/importer-drees.mjs) : valeurs d'entrée relues le 8 décembre 2026
+// (DREES, Cour des comptes, Sénat, IGAS, rapport « Charges et produits » ;
+// Open DAMIR par sondage : fichier de décembre 2023 retéléchargé, même
+// empreinte, agrégats recalculés indépendamment ; voir docs/controles/2026-12-08.md).
+export const DATE_CONTROLE_MEMBRES = '2026-12-08';
 // Rémunération spécifique « au titre de 2023 » par type de centre (rapport
 // Charges et produits pour 2025, tableau 22, M€) : polyvalents 47 et médicaux
 // 11, dentaires 25, infirmiers 11 ; somme des types 94 (total publié 95, arrondi).

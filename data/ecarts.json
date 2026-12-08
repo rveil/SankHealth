@@ -788,7 +788,7 @@
           "statut": "calcule",
           "source": "drees_cns_volume_prix_2026",
           "reference": "Poste p21400 « Centres de santé », année 2025 ; extrait sources/drees/cns_partage_volume_prix-centres-sante-2021-2025.csv.",
-          "date_controle": null,
+          "date_controle": "2026-12-08",
           "reprend": "consommation.regroupements_offreurs[id=agg_exercice_coordonne].total.dont.centres.par_annee.2025",
           "methode": "Montant du poste converti en milliards d’euros ; repris du total publié de la catégorie « Structures d’exercice coordonné »."
         },
@@ -800,7 +800,7 @@
           "statut": "calcule",
           "source": "igas_cds_2025",
           "reference": "Annexes du rapport, tableau 8, p. 23 du PDF (honoraires des centres médicaux et polyvalents, 2021 et 2022), rapportés aux honoraires de l’ensemble des centres (fiche 10 de l’édition 2025 des comptes de la santé, tableau 1) : 39,0 % en 2021 et 38,9 % en 2022.",
-          "date_controle": null,
+          "date_controle": "2026-12-08",
           "methode": "Moyenne des deux années, appliquée de 2021 à 2025 (docs/recherche/exercice-coordonne.md, § 7.3)."
         }
       },

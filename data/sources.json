@@ -1066,7 +1066,8 @@
       "titre": "Évaluation du modèle économique des centres de santé pluriprofessionnels, rapport n° 2023-034R, et ses annexes",
       "edition": "Mars 2024, publié en février 2025",
       "url": "https://www.igas.gouv.fr/sites/igas/files/2025-02/Rapport%20Igas%20-%20Centres%20de%20Sant%C3%A9%20pluriprofessionnels%20annexes_0.pdf",
-      "date_consultation": "2026-12-07",
+      "date_consultation": "2026-12-08",
+      "consultations": ["2026-12-07", "2026-12-08"],
       "note": "Annexes : honoraires des centres médicaux et polyvalents (tableau 8, p. 23 du PDF, d’où la clé de 39 % des actes), financements des centres pluriprofessionnels (tableau 83, p. 125), part des charges de personnel dans les charges d’exploitation (p. 124). Plateforme déclarative e-CDS : champ partiel, minorant. Extraits dans sources/igas/ (voir LISEZMOI)."
     },
     "cnam_charges_produits_2025": {
@@ -1093,7 +1094,8 @@
       "titre": "Le dispositif du médecin traitant, communication à la commission des affaires sociales de l’Assemblée nationale",
       "edition": "Septembre 2026",
       "url": "https://www.ccomptes.fr/sites/default/files/2026-09/20260930-Dispositif-du-medecin-traitant.pdf",
-      "date_consultation": "2026-12-07",
+      "date_consultation": "2026-12-08",
+      "consultations": ["2026-12-07", "2026-12-08"],
       "note": "ACI des maisons de santé en 2024 (181 M€, p. 91 du PDF) ; rémunérations forfaitaires collectives des centres médicaux et polyvalents en 2024 (74 M€, p. 91). Extrait dans sources/ccomptes/ (voir LISEZMOI)."
     },
     "senat_2025_cpts": {
@@ -1102,7 +1104,8 @@
       "titre": "Financement des CPTS : pour un contrôle au service de l’action des professionnels de santé, rapport d’information n° 32 (2025-2026) de la MECSS",
       "edition": "15 octobre 2025",
       "url": "https://www.senat.fr/rap/r25-032/r25-0321.pdf",
-      "date_consultation": "2026-12-07",
+      "date_consultation": "2026-12-08",
+      "consultations": ["2026-12-07", "2026-12-08"],
       "note": "Sommes versées aux CPTS : 105,8 M€ en 2022 et 121 M€ en 2023 (p. 6 et 27 du PDF, chiffre de la Cnam). Extrait dans sources/senat/ (voir LISEZMOI)."
     }
   }
