@@ -66,7 +66,7 @@ En 2024, les cinq premiers groupes collectent 47 % des cotisations santé (rappo
 
 Generali Vie n'est pas comparable : sa santé est classée en « assurance maladie » vie (C0210), qui mêle frais de soins et prévoyance (2024 : 1 228,7 M€ de sinistres).
 
-**Malakoff Humanis : pas d'extrait dans le dépôt.** Chaque page de ses SFCR porte « Toute reproduction, même partielle, est strictement interdite sans autorisation écrite ». Les montants (Malakoff Humanis Prévoyance, Mutuelle Malakoff Humanis, Malakoff Humanis Nationale, Malakoff Humanis Mutuelle, Quatrem) sont cités avec leur référence (document, page, empreinte) dans le `LISEZMOI.md`, sans reproduction des pages.
+**Malakoff Humanis** : chaque page de ses SFCR porte « Toute reproduction, même partielle, est strictement interdite sans autorisation écrite ». Selon la règle de l'auteur (déjà appliquée aux comptes de CHU), les montants sont repris avec un extrait des pages utiles (`sources/oc-organismes/sfcr_sgam_malakoff_humanis_2021-2025.txt`) et la citation ; la clause est recopiée dans le `LISEZMOI.md` et son articulation avec le code des relations entre le public et l'administration (art. L321-1 et suivants) est à faire valider par un juriste.
 
 **Rang établi parmi les organismes lus**
 - Mutuelles : Harmonie Mutuelle (1re, ≈ 14,5 %), MGEN (2e en 2024, ≈ 12,3 %), puis La Mutuelle Générale (2023) et Malakoff Humanis Mutuelle. Non lus : Aésio Mutuelle (qui pourrait être 3e), MNH, Viasanté, Mutuelle générale de la Police, Matmut Mutualité.
@@ -210,7 +210,7 @@ Parts dans le parent, par année (2021 / 2022 / 2023 / 2024 / 2025). « Clé ac
 ## 7. Points à faire valider par l'auteur
 
 1. **Principaux organismes par famille.** Proposition : institutions de prévoyance, trois nœuds (Malakoff Humanis Prévoyance, AG2R Prévoyance, Klesia Prévoyance) et « Autres », avec la mention « BTP-Prévoyance et Apicil Prévoyance non vérifiés » ; mutuelles, Harmonie Mutuelle et « Autres », MGEN seulement si sa série 2021-2023 est complétée ; entreprises d'assurance, pas de nœud nommé tant qu'AXA France Vie n'est pas lue. Pour compléter : ouvrir `media.axa.fr`, `groupe.probtp.com`, `cnp-protectionsociale.fr`, `mmj.fr`, et lever le blocage de `www.aesio.fr`, `www.mnh.fr` et `www.allianz.fr`.
-2. **Malakoff Humanis** : ses SFCR interdisent « toute reproduction, même partielle » ; montants cités avec leur référence, pages non reproduites dans le dépôt. Confirmer que la citation des montants suffit, ou retirer ces organismes (Malakoff Humanis Prévoyance est la 1re IP lue). Source DILA (`echanges.dila.gouv.fr`) : admise.
+2. **Malakoff Humanis** : clause « toute reproduction interdite » ; extrait des pages utiles ajouté selon la règle de l'auteur ; articulation avec le CRPA (art. L321-1 et suivants) à faire valider par un juriste. Source DILA (`echanges.dila.gouv.fr`) : admise.
 3. **AME comptée aux crédits exécutés** dans f120 (hypothèse déduite des montants, non écrite par la DREES) ; corollaire : la part avancée par la Cnam est dans f110.
 4. **Part AT-MP** : retenir la part globale (≈ 0,56 %, 0,48 % en 2025) et la composante MSA estimée, ou seulement le régime général (calculé) ; ventilation par poste en ordre de grandeur seulement.
 5. **Clé des régimes** : passer à la colonne « PUMa » de la fiche 4.16 au lieu du total des charges nettes.
