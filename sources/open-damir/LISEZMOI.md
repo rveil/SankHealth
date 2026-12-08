@@ -25,4 +25,17 @@ Champ et conventions :
 | `fichiers-2024.tsv` | Pour chaque mois : taille annoncée, taille reçue, empreinte SHA-256 du fichier `.csv.gz` téléchargé, nombre de lignes lues. |
 | `centres-2024.tsv` | Établissements exécutants 2201, 2202, 2206, par profession, statut juridique, nature de prestation, type d'enveloppe, année de soins. |
 | `natures-2024.tsv` | Toutes les natures de prestation, par groupe d'établissement exécutant (`cds`, `ville` pour exécutant sans établissement, `autre`), catégorie et statut de l'exécutant, année de soins. |
-| `synthese-2024.tsv` | Montants retenus pour la note (voir `docs/recherche/exercice-coordonne.md`, § 8). |
+| `synthese-2024.tsv` | Montants retenus pour la note (voir `docs/recherche/exercice-coordonne.md`, § 8) : actes des centres de santé (catégorie 2206) par profession, forfaits versés aux centres (rémunération spécifique, FPMT et ROSP, expérimentations), rémunération des CPTS ; dépense, dépassements, base, remboursements de l'Assurance maladie et de la C2S, parts calculées. |
+
+Résultat de contrôle : les douze fichiers de 2024 ont été reçus en entier (taille reçue égale à la taille annoncée), soit 442 809 171 lignes et 11,56 Go compressés. Aucune nature de prestation correspondant à l'ACI des maisons de santé n'a été trouvée.
+
+Empreintes SHA-256 des fichiers produits (7 et 8 décembre 2026) :
+
+- `agreger.awk` : `4fbea2e5bfcb24405af2f45e4361854cef74c822dd210add6254841451a52657` ;
+- `lancer.sh` : `23a3174512dce1a680fb2d1aafc2a8b8d68867bdd0524f353de295dcd57b8f63` ;
+- `consolider.py` : `d276793e88003e13279f0051b2724c111f3e99d1a6f3b8b83a18b8bc07f6c6c8` ;
+- `lexique-nomenclatures.tsv` : `c5a5e0f2f307ed0740b230d1c4270d0f6dcd3a5e071eb909f3c23e87a1b9c74d` ;
+- `fichiers-2024.tsv` : `33b280ecea567bfa889c88fc9c219cd6035217436a3dcfe59fd8b5d070340432` ;
+- `centres-2024.tsv` : `5f37cecbb304c6a00f2932aa95830be8104ce5f5725a2e96c5ed5c5b7b2eff26` ;
+- `natures-2024.tsv` : `8a95572d88e2e70436b6721465a0ef0cd31fc1e0abc9f67a70a0ac17eb637ffa` ;
+- `synthese-2024.tsv` : `5507b16718391fb310eb7c9c7a1e3969c7c12296cb42f0c1622ec614d104b558`.

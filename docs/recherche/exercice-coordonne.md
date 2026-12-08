@@ -271,3 +271,75 @@ Dans le premier cas, la catégorie pourrait reprendre les montants versés en le
 ### 7.7 Recommandation de chiffrage
 
 Les cinq membres sont chiffrables, mais seuls deux totaux sont officiels (centres : `p21400` ; MSP et CPTS ensemble : lignes DREES des médecins) ; tout le partage entre les cinq membres est estimé. Proposition : implémenter les cinq membres avec le statut « estimé » et des fourchettes, en affichant au niveau de la catégorie les deux totaux officiels, et dans la fiche de chaque membre les montants versés publiés (ACI MSP 125 M€ en 2022 et 181 M€ en 2024 ; ACI CPTS 105,8 M€ en 2022 et 121 M€ en 2023 ; accord national des centres médicaux et polyvalents 57 M€ en 2022 et 74 M€ en 2024) comme repères hors champ. Si l'auteur préfère n'afficher que des montants officiels ou calculés, regrouper en trois membres : « Centres de santé » (officiel), « MSP et CPTS » (officiel), et le détail par type de centre seulement dans la fiche.
+
+## 8. Open DAMIR 2024 (usage confirmé par l'auteur le 7 décembre 2026)
+
+### 8.1 Données et contrôles
+
+Douze fichiers mensuels Open DAMIR de 2024 (mois de traitement janvier à décembre), lus en flux sans conservation du brut : 442,8 millions de lignes, 11,6 Go compressés. Pour chaque mois, la taille reçue est égale à la taille annoncée par le serveur ; empreintes dans `sources/open-damir/fichiers-2024.tsv`. Le serveur coupe parfois les transferts longs : les mois concernés ont été repris en entier. Scripts, nomenclatures et agrégats dans `sources/open-damir/` (voir son LISEZMOI). Le lexique officiel date de 2021 ; plusieurs natures de prestation récentes n'y ont pas de libellé.
+
+Limites propres à Open DAMIR : les montants sont ceux des remboursements **traités** en 2024 (5,2 % de la dépense des centres porte sur des soins de 2023 ou antérieurs) ; aucune variable ne donne le **type** de centre (dentaire, infirmier, médical, polyvalent) : les centres de santé sont identifiés par la catégorie de l'établissement exécutant (2206), leur activité par la profession du praticien ; la base ne retrace ni la part des complémentaires ni celle des ménages, seulement la dépense, la base, le remboursement de l'Assurance maladie et celui de la complémentaire santé solidaire (C2S).
+
+### 8.2 Montants 2024 (`sources/open-damir/synthese-2024.tsv`)
+
+Établissements exécutants « centres de santé » (catégorie 2206), en M€ ; statut : officiel au sens de la donnée publiée (agrégation de la base, sans retraitement) ; les parts sont calculées.
+
+| Poste | Dépense | dont dépassements | Remboursé AMO | Remboursé C2S | Part AMO | Part C2S |
+|---|---|---|---|---|---|---|
+| Actes dentaires | 2 142,3 | 702,5 | 711,3 | 321,6 | 33,2 % | 15,0 % |
+| Actes de médecins généralistes | 452,5 | 0,1 | 325,7 | 15,3 | 72,0 % | 3,4 % |
+| Actes de médecins spécialistes (radiologie comprise) | 440,6 | 0,2 | 316,0 | 15,0 | 71,7 % | 3,4 % |
+| Actes infirmiers | 178,6 | 0,0 | 162,5 | 1,4 | 91,0 % | 0,8 % |
+| Actes d'orthoptistes, orthophonistes, podologues | 89,0 | 0,0 | 56,0 | 5,3 | 62,9 % | 5,9 % |
+| Actes de sages-femmes | 15,4 | 0,0 | 12,3 | 0,5 | 79,7 % | 3,3 % |
+| Actes de kinésithérapeutes | 6,9 | 0,2 | 4,9 | 0,2 | 71,4 % | 2,4 % |
+| Autres actes (biologie, non renseigné) | 17,5 | 0,0 | 14,4 | 0,5 | 82,5 % | 3,1 % |
+| **Total des actes** | **3 342,7** | **702,9** | **1 603,0** | **359,8** | **48,0 %** | **10,8 %** |
+| Rémunération spécifique des centres (natures 4379 avance et 4380 solde) | 119,4 | | 119,4 | | 100 % | |
+| Forfait patientèle médecin traitant et ROSP (1173, 1145, 1146, 1180, 1181, 1148) | 36,1 | | 36,1 | | 100 % | |
+| Expérimentations « article 51 » (1195) | 22,3 | | 22,3 | | 100 % | |
+| Hors centres : rémunération des CPTS (nature 1927, toutes catégories d'exécutant) | 183,1 | | 183,1 | | 100 % | |
+
+Rapprochements :
+- **Centres de santé, total** : actes et forfaits, 3 521,9 M€, contre 3 842 M€ (CNS 2025 f10, édition 2025) et 3 925 M€ (`p21400`, édition 2026) dans les comptes de la santé pour 2024. L'écart (320 à 403 M€) tient au moins à la prise en charge des cotisations (246 M€ dans les comptes de la santé, absente d'Open DAMIR), aux soins non remboursables et aux différences de date (soins contre remboursements). Calculé.
+- **Par profession** : la structure est proche de celle de la DREES (CNS 2025 f10, tableau 2) : actes dentaires 64,1 % des actes contre 64,4 % ; généralistes 13,5 % contre 14,9 % ; spécialistes 13,2 % contre 12,2 % ; infirmiers 5,3 % contre 5,0 %. Calculé.
+- **FPMT et ROSP des centres** : 36,1 M€, conformes aux 37 M€ publiés par la Cour (CC 2026, p. 84, note 219).
+- **Rémunération spécifique** : 119,4 M€ pour l'ensemble des centres ; la Cour en donne 74 M€ pour les centres médicaux et polyvalents : le reste, 45,4 M€, irait aux centres dentaires et infirmiers (calculé ; même ordre de grandeur que leur part en 2019, 21 M€ sur 51,2 M€, `sources/fncs/`).
+- **CPTS** : 183,1 M€ versés en 2024 (mois de traitement), après 105,8 M€ en 2022 et 121 M€ en 2023 (Cour, Sénat). C'est plus que la ligne « Structures territoriales de santé (CPTS et MSP) » que la DREES rattache aux médecins en 2024 (164 M€) : confirmation que la DREES ne rattache aux médecins qu'une partie des ACI.
+- **ACI MSP** : aucune nature de prestation d'Open DAMIR ne correspond (recherche sur les natures versées à des structures, par montant, nombre de paiements et calendrier). L'ACI MSP est vraisemblablement payé par un circuit que la base ne retrace pas ; le montant publié de la Cour (181 M€ en 2024) reste la seule référence.
+- **Financement** : sur les actes, Assurance maladie 48,0 %, C2S 10,8 %, reste (complémentaires et ménages) 41,3 % ; la DREES donne 60,5 % pour la Sécurité sociale sur l'ensemble du poste, cotisations et forfaits compris. Le classement de la C2S (Sécurité sociale ou organismes complémentaires) dans les comptes de la santé est à vérifier avant de reprendre ces parts.
+
+### 8.3 Chiffrage révisé des cinq membres
+
+Les centres sont recalculés à partir d'Open DAMIR 2024, puis portés au champ des comptes de la santé :
+1. centres médicaux et polyvalents : actes de médecins, sages-femmes, kinésithérapeutes, auxiliaires et autres, plus la part des actes dentaires et infirmiers nécessaire pour atteindre 39,0 % des actes (clé IGAS, § 7.3), soit 281,8 M€ pris au prorata sur les actes dentaires et infirmiers ; plus la rémunération spécifique des centres médicaux et polyvalents (74 M€, Cour), FPMT et ROSP, expérimentations (part des médecins) ;
+2. centres dentaires : le reste des actes dentaires, plus 21,2 M€ de rémunération spécifique ;
+3. centres infirmiers : le reste des actes infirmiers, plus 24,2 M€ de rémunération spécifique et 2,0 M€ d'expérimentations ;
+4. passage au champ CSBM : coefficient 3 925,2 / 3 521,9 = 1,1145 appliqué aux trois membres (le poste de la DREES comprend en plus la prise en charge des cotisations et les soins non remboursables) ;
+5. autres années : parts de 2024 (40,8 %, 54,0 % et 5,2 %) appliquées au poste `p21400` de chaque année.
+
+MSP et CPTS : la ligne DREES (total officiel) est partagée au prorata des montants versés : 2024 et 2025, MSP 181 / (181 + 183,1) = 49,7 % ; 2021 à 2023, 54,2 % (2022, § 7.4).
+
+| Membre (M€) | 2021 | 2022 | 2023 | 2024 | 2025 | Statut | Financement (part du montant) |
+|---|---|---|---|---|---|---|---|
+| Maisons de santé (ACI MSP) | 31 | 53 | 67 | 82 | 61 | estimé (total MSP + CPTS officiel) | Sécurité sociale 100 % |
+| CPTS (ACI CPTS) | 26 | 45 | 57 | 82 | 61 | estimé (idem) | Sécurité sociale 100 % |
+| Centres de santé infirmiers | 151 | 169 | 188 | 204 | 211 | estimé (2024 : calculé sur Open DAMIR, puis porté au champ) | AMO 92,3 %, C2S 0,7 %, reste 7,1 % |
+| Centres de santé dentaires | 1 569 | 1 761 | 1 958 | 2 121 | 2 194 | idem | AMO 33,9 %, C2S 14,8 %, reste 51,2 % |
+| Centres de santé médicaux et polyvalents | 1 184 | 1 328 | 1 476 | 1 600 | 1 655 | idem | AMO 67,4 %, C2S 5,3 %, reste 27,3 % |
+| **Total** | **2 961** | **3 356** | **3 746** | **4 089** | **4 182** | totaux officiels | |
+
+Parts de financement : calculées sur Open DAMIR 2024 (actes et forfaits de chaque membre). Pour le modèle, le « reste » peut être partagé entre complémentaires et ménages dans le rapport publié par la DREES pour l'ensemble des centres en 2024 (28,3 / 10,3, soit 73 % et 27 %) : centres dentaires AMC 37,5 %, ménages 13,7 % ; centres médicaux et polyvalents AMC 20,0 %, ménages 7,3 % ; centres infirmiers AMC 5,2 %, ménages 1,9 % (estimé). La part de la C2S est à rattacher selon le classement de la DREES (à vérifier).
+
+Retrait dans les autres offreurs (2024, M€, estimé) : `dentistes` 2 121 + la part dentaire des centres polyvalents (290, soit 260,1 × 1,1145) = 2 411 ; `ide` 204 + 24 (part infirmière des centres polyvalents) = 228 ; `mg`, `ms`, `sage_femmes`, `mk`, `autres_ps` : leurs actes en centre (Open DAMIR, portés au champ), soit respectivement 504 + 40 (FPMT, ROSP) + 23 (expérimentations) + 82 (rémunération spécifique des centres médicaux et polyvalents, rattachée aux généralistes), 491, 17, 8 et 99 ; les 20 M€ d'autres actes (biologie, non renseigné) sont à retirer de `labos` ou de `mg` ; plus, pour `mg` et `ms`, les lignes « Structures territoriales » (95 et 69). Les montants retirés ne dépassent nulle part ceux de l'offreur, financeur par financeur (contrôle à refaire à l'implémentation).
+
+Changements par rapport au § 7.4 : les centres infirmiers et dentaires sont un peu plus élevés en 2024, les centres médicaux et polyvalents un peu plus élevés aussi, au détriment de la part dentaire absorbée ; surtout, la structure de financement est désormais propre à chaque membre (les centres dentaires sont financés pour moitié hors Assurance maladie, les centres infirmiers à plus de 90 % par elle).
+
+### 8.4 Lacunes et points à valider après Open DAMIR
+
+- **ACI MSP** : absent d'Open DAMIR. Seuls les montants publiés par la Cour et la présentation de la Cnam (non consultée) le renseignent.
+- **Type de centre** : non disponible dans Open DAMIR ; la clé IGAS (39 %) reste la seule base, sur deux années et un champ déclaratif partiel.
+- **Années 2021 à 2023 et 2025** : la même méthode demanderait de lire les fichiers de ces années (environ 12 Go chacune, une heure de traitement environ) ; non fait. Les parts de 2024 sont appliquées aux autres années.
+- **Prise en charge des cotisations des centres** (246 M€ dans les comptes de la santé) : absente d'Open DAMIR ; elle est répartie au prorata entre les trois membres « centres » par le coefficient de passage au champ.
+- **C2S** : rattachement dans les comptes de la santé à vérifier auprès de la DREES.
+- **Recommandation** : implémenter les cinq membres avec les montants ci-dessus, le statut « estimé » et des fourchettes ; afficher les totaux officiels (centres : `p21400` ; MSP et CPTS : lignes DREES) et, comme repères hors champ, les montants versés : ACI MSP 181 M€ (2024, Cour), rémunération des CPTS 183 M€ (2024, Open DAMIR), rémunération spécifique des centres 119 M€ (2024, Open DAMIR, dont 74 M€ pour les centres médicaux et polyvalents selon la Cour).
