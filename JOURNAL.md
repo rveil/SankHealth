@@ -2,6 +2,19 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.37.0 — 8 décembre 2026
+
+Accords des maisons de santé et des CPTS au titre de l’exercice (session de recherche dédiée, note `docs/recherche/aci-structures.md` ; arbitrages de l’auteur du 8 décembre 2026). CSBM et totaux par financeur inchangés.
+
+- **Base de l’exercice pour les deux accords** : l’accord des maisons de santé reprend la série de l’Assurance Maladie (2021 à 2023) et la Cour des comptes (2024) ; son exercice 2025, non publié, est estimé par sa dernière croissance annuelle, la croissance ralentissant chaque année. L’accord des CPTS est lu dans Open DAMIR par année de soins, exercice de rattachement des paiements (nouveau tableau `sources/open-damir/cpts-annee-soins.tsv`) ; son exercice 2025 est estimé à un an de recul.
+- **Consommation de soins inchangée** : maisons de santé et CPTS gardent la part des accords comptée par la DREES, partagée au prorata des montants dus de l’année (exercices 2025 estimés compris).
+- **Vue ONDAM** : le poste « Structures d’exercice coordonné » prend les montants dus des deux accords au lieu de leur part de la CSBM ; l’écart est pris sur le reste non rapproché des soins de ville, les autres postes sont inchangés et le sous-objectif reste égal au montant publié.
+- **Fiches** : série de l’IGAS (rapport n° 2026-037R) et crédits du fonds d’intervention régional attribués par les agences régionales de santé, en repères « FIR (ARS), hors ACI » (le FIR est un sous-objectif de l’ONDAM).
+- **Point d’écart « aci-msp-cpts »** : la part rattachée aux médecins est stable (de 42 à 45 % des montants dus de 2021 à 2024) ; question à la DREES reformulée, exercice 2025 de l’accord des maisons de santé demandé à l’Assurance Maladie.
+- **Tests** : assiette exacte du poste dans la vue ONDAM, autres postes inchangés, somme égale au sous-objectif publié, exercices 2025 estimés, absence du libellé « hors Assurance Maladie ».
+- **À valider par l’auteur** :
+  - méthode d’estimation de l’exercice 2025 de l’accord des maisons de santé : dernière croissance annuelle (213,4 M€) plutôt que la moyenne de 2022 à 2024 (217,5 M€).
+
 ## 0.36.0 — 8 décembre 2026
 
 Revue de cohérence d’ensemble (`docs/controles/2026-12-08-revue-coherence.md`) et ses suites (arbitrages de l’auteur du 8 décembre 2026). CSBM et totaux par financeur inchangés.

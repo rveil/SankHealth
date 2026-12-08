@@ -41,7 +41,8 @@
     "Urssaf Caisse nationale (ex-Acoss)": {"court": "Urssaf"},
     "Vivalto Santé": {"court": "Vivalto Santé"},
     "Sénat": {"court": "Sénat"},
-    "Inspection générale des affaires sociales (IGAS)": {"court": "IGAS"}
+    "Inspection générale des affaires sociales (IGAS)": {"court": "IGAS"},
+    "Assemblée nationale": {"court": "Assemblée nationale"}
   },
   "sources": {
     "drees_cns": {
@@ -1068,7 +1069,7 @@
       "url": "https://open-data-assurance-maladie.ameli.fr/depenses/download.php?Dir_Rep=Open_DAMIR&Annee=2024",
       "date_consultation": "2026-12-08",
       "consultations": ["2026-12-07", "2026-12-08"],
-      "note": "Usage confirmé par l’auteur (données ouvertes, Licence Ouverte / Etalab 2.0 ; aucune donnée du SNDS). Fichiers bruts lus en flux et non conservés ; agrégats sur les centres de santé (établissement exécutant de catégorie 2206) et les rémunérations de structure dans sources/open-damir/ (scripts, empreintes, synthèses par année ; voir LISEZMOI). Montants des remboursements traités dans l’année (mois de traitement), non de l’année de soins ; ni le type de centre, ni la part des complémentaires et des ménages n’y figurent."
+      "note": "Usage confirmé par l’auteur (données ouvertes, Licence Ouverte / Etalab 2.0 ; aucune donnée du SNDS). Fichiers bruts lus en flux et non conservés ; agrégats sur les centres de santé (établissement exécutant de catégorie 2206) et les rémunérations de structure dans sources/open-damir/ (scripts, empreintes, synthèses par année ; voir LISEZMOI). Montants des remboursements traités dans l’année (mois de traitement), non de l’année de soins ; ni le type de centre, ni la part des complémentaires et des ménages n’y figurent. Rémunération des CPTS (nature 1927) aussi ventilée par année de soins, exercice de rattachement du forfait (sources/open-damir/cpts-annee-soins.tsv, version 0.36.0)."
     },
     "igas_cpts_2026": {
       "libelle": "IGAS — Communautés professionnelles territoriales de santé : changer de modèle pour en améliorer l’impact (novembre 2026)",
@@ -1077,7 +1078,17 @@
       "edition": "Novembre 2026",
       "url": "https://www.igas.gouv.fr/sites/igas/files/2026-12/Rapport%20CPTS%20-%20changer%20de%20mod%C3%A8le%20pour%20en%20am%C3%A9liorer%20l%27impact.pdf",
       "date_consultation": "2026-12-08",
-      "note": "Enquête de l’IGAS auprès des CPTS (juillet 2026) : indemnisations et rémunérations des professionnels, 26 % des dépenses (note 72, p. 50 du PDF) ; professions des présidents de CPTS (p. 40) ; trésorerie, dépenses de fonctionnement et immobilier (p. 34 à 36). Extrait dans sources/igas/ (voir LISEZMOI). Signalé par l’auteur le 8 décembre 2026. Licence Etalab 2.0 (pied de page du site)."
+      "note": "Enquête de l’IGAS auprès des CPTS (juillet 2026) : indemnisations et rémunérations des professionnels, 26 % des dépenses (note 72, p. 50 du PDF) ; professions des présidents de CPTS (p. 40) ; trésorerie, dépenses de fonctionnement et immobilier (p. 34 à 36). Montants versés par l’Assurance Maladie aux CPTS, 2021 à 2025 (DCIR, tableau 6, p. 32, et annexe 1, tableau 2, p. 131) ; crédits du FIR aux CPTS en 2024 (annexe 1, § 23, p. 133). Extraits dans sources/igas/ (voir LISEZMOI). Signalé par l’auteur le 8 décembre 2026. Licence Etalab 2.0 (pied de page du site)."
+    },
+    "an_qosd87_2025": {
+      "libelle": "Assemblée nationale — Question orale sans débat n° 87, réponse du ministre (janvier 2025)",
+      "organisme": "Assemblée nationale",
+      "titre": "Question orale sans débat n° 87 (XVIIe législature), réponse du ministre publiée au Journal officiel du 22 janvier 2025",
+      "edition": "22 janvier 2025",
+      "url": "https://www.assemblee-nationale.fr/dyn/17/questions/QANR5L17QOSD87.pdf",
+      "date_consultation": "2026-12-08",
+      "consultations": ["2026-12-07", "2026-12-08"],
+      "note": "Crédits du FIR accordés aux maisons de santé en 2024 : 27 M€ (p. 3 du PDF). Extrait dans sources/assemblee-nationale/ (voir LISEZMOI). Réutilisation : aucune clause lue ; publié au Journal officiel."
     },
     "igas_cds_2025": {
       "libelle": "IGAS — Évaluation du modèle économique des centres de santé pluriprofessionnels (annexes, 2025)",

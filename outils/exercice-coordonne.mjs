@@ -20,8 +20,8 @@
 //     spécifique, par les parts de 2023 du rapport « Charges et produits »
 //     pour 2025 (tableau 22) ; portés au champ des comptes de la santé par le
 //     coefficient p21400 / (actes + forfaits d'Open DAMIR) ;
-//   - MSP et CPTS : lignes de la DREES partagées au prorata des montants
-//     versés (2022 : Cour des comptes ; 2024 : Cour des comptes et Open DAMIR).
+//   - MSP et CPTS : lignes de la DREES partagées au prorata des montants dus
+//     au titre de l'exercice (aciMsp, aciCpts ; exercice 2025 estimé pour les deux).
 // Financement de chaque morceau : part de l'Assurance maladie et de la C2S
 // (Open DAMIR, profession par profession) comptée en Sécurité sociale (la
 // DREES y range la C2S : édition 2026, fiche 23, tableau 3) ; le reste est
@@ -75,17 +75,52 @@ export const STRUCTURES = {
   mg: { v: [37, 61, 73, 95, 66], reference: 'fiche 11, tableau 2, p. 92 du PDF' },
   ms: { v: [20, 37, 51, 69, 56], reference: 'fiche 12, tableau 3, p. 99 du PDF' },
 };
-// Maisons de santé et CPTS : montants versés par l'Assurance maladie (décision
-// de l'auteur, version 0.33.0), en M€.
-//   ACI MSP, au titre de l'exercice : 2021 à 2023, présentation de l'Assurance
-//   Maladie aux partenaires conventionnels du 6 décembre 2024 (série officielle) ;
-//   2024, Cour des comptes 2026 (181 M€) ; 2025, montant de 2024 reconduit (estimé).
-//   ACI CPTS : versements de l'année dans Open DAMIR, 2021 à 2025 (nature 1927,
-//   toutes catégories d'exécutant, lus dans les synthèses ; arbitrage de
-//   l'auteur, version 0.34.0). Cour des comptes (2022) et Sénat (2023) : repères.
-export const ACI_MSP = { '2021': 90.266537, '2022': 125.351104, '2023': 153.516599, '2024': 181, '2025': 181 };
-export const ACI_CPTS = {};
-export const ACI_CPTS_OPEN_DAMIR = ['2021', '2022', '2023', '2024', '2025'];
+// Maisons de santé et CPTS : montants dus par l'Assurance maladie au titre de
+// l'exercice (arbitrage de l'auteur, version 0.36.0 ; note
+// docs/recherche/aci-structures.md), en M€.
+//   ACI MSP : 2021 à 2023, présentation de l'Assurance Maladie aux partenaires
+//   conventionnels du 6 décembre 2024 (série officielle) ; 2024, Cour des
+//   comptes 2026 (181 M€) ; 2025, non publié, estimé par la dernière croissance
+//   annuelle (2023 à 2024 : la croissance ralentit chaque année, 39, 22 puis
+//   18 % : la moyenne de 2022 à 2024 surpondérerait une année plus ancienne et
+//   plus rapide ; arbitrage de l'auteur, version 0.37.0).
+//   ACI CPTS : Open DAMIR, nature 1927 par année de soins (exercice de
+//   rattachement du forfait), traitements de 2021 à 2025
+//   (sources/open-damir/cpts-annee-soins.tsv) ; 2024 sans les soldes traités
+//   en 2026 (minorant) ; 2025 estimé à un an de recul, comme 2024 : montant
+//   traité en 2025 × (exercice 2024 connu / exercice 2024 traité en 2024).
+export const ACI_MSP = { '2021': 90.266537, '2022': 125.351104, '2023': 153.516599, '2024': 181 };
+// Série ACI MSP par exercice : { annee: { valeur (M€), statut } } ; années
+// manquantes estimées par la dernière croissance annuelle publiée.
+export function aciMsp(publie = ACI_MSP) {
+  const r = {};
+  for (const a of ANNEES) {
+    if (publie[a] != null) { r[a] = { valeur: publie[a], statut: 'officiel' }; continue; }
+    const p = String(+a - 1), pp = String(+a - 2);
+    if (!r[p] || publie[p] == null || publie[pp] == null) throw new Error(`ACI MSP ${a} : pas de tendance publiée`);
+    const croissance = publie[p] / publie[pp];
+    r[a] = { valeur: r[p].valeur * croissance, statut: 'estime', croissance };
+  }
+  return r;
+}
+export const CPTS_EXERCICE = 'sources/open-damir/cpts-annee-soins.tsv';
+export function lireCptsExercice(texte = lire(CPTS_EXERCICE)) {
+  const [entete, ...lignes] = texte.trim().split('\n').map(l => l.split('\t'));
+  const r = {};
+  for (const c of lignes) {
+    if (!ANNEES.includes(c[0])) continue;
+    r[c[0]] = { total: Number(c[entete.indexOf('total_traite_2021_2025')]), memeAnnee: Number(c[entete.indexOf(`traite_${c[0]}`)]) };
+  }
+  return r;
+}
+// Série ACI CPTS par exercice : { annee: { valeur (M€), statut } }.
+export function aciCpts(lu = lireCptsExercice()) {
+  const r = {};
+  for (const a of ANNEES) r[a] = { valeur: lu[a].total, statut: 'calcule' };
+  const recul = lu['2024'].total / lu['2024'].memeAnnee;
+  r['2025'] = { valeur: lu['2025'].memeAnnee * recul, statut: 'estime', recul };
+  return r;
+}
 // Version prudente (arbitrages de l'auteur, versions 0.35.0 et 0.35.1) : dans
 // la CSBM, maisons de santé et CPTS réunies = ligne « Structures territoriales »
 // de la DREES (généralistes et spécialistes), plus au plus l'écart inexpliqué
@@ -276,8 +311,9 @@ const total = f => f.amo + f.etat + f.amc + f.menages;
 // Calcul complet : { morceaux: [{ annee, membre, offreur, sous, ligne, financement }],
 // membres: { id: { par_annee, fourchette } }, retraits: { offreur: { annee: fin } },
 // retraitsSous: { membreNiveau2: { annee: fin } }, details: { annee: {...} } }.
-export function calculer({ p21400 = lireP21400(), synthese = a => lireSynthese(a), auxiliaires = a => lireAuxiliaires(a), partFpmt = a => lirePartFpmt(a) } = {}) {
+export function calculer({ p21400 = lireP21400(), synthese = a => lireSynthese(a), auxiliaires = a => lireAuxiliaires(a), partFpmt = a => lirePartFpmt(a), aciCptsEx = aciCpts(), aciMspEx = aciMsp() } = {}) {
   const morceaux = [], details = {};
+  const cptsEx = aciCptsEx, mspEx = aciMspEx;
   for (const a of ANNEES) {
     const s = synthese(a), aux = auxiliaires(a), pf = partFpmt(a);
     const c = centresAnnee(a, s, aux, p21400, '2023', pf);
@@ -314,7 +350,7 @@ export function calculer({ p21400 = lireP21400(), synthese = a => lireSynthese(a
     }
     const i = ANNEES.indexOf(a);
     // maisons de santé et CPTS : montants versés
-    const verses = { msp: ACI_MSP[a], cpts: ACI_CPTS_OPEN_DAMIR.includes(a) ? s.remuneration_cpts_1927.dep : ACI_CPTS[a] };
+    const verses = { msp: mspEx[a].valeur, cpts: cptsEx[a].valeur };
     const kM = verses.msp / (verses.msp + verses.cpts);
     const ligne = {};
     for (const o of ['mg', 'ms']) {
@@ -352,7 +388,7 @@ export function calculer({ p21400 = lireP21400(), synthese = a => lireSynthese(a
       for (const x of v.morceaux) r[x.membre] = (r[x.membre] || 0) + x.dep * v.coef;
       return r;
     };
-    details[a] = { coef: c.coef, k: c.k, totalOD: c.totalOD, rfs: c.rfs, p21400: p21400[a], champ2023: parMembre(c), champCour: parMembre(cour), partMsp: kM, verses, ligne, complement, retenu, ecart, cotisations: cotis, partFpmt: pf };
+    details[a] = { coef: c.coef, k: c.k, totalOD: c.totalOD, rfs: c.rfs, p21400: p21400[a], champ2023: parMembre(c), champCour: parMembre(cour), partMsp: kM, verses, statutCpts: cptsEx[a].statut, statutMsp: mspEx[a].statut, ligne, complement, retenu, ecart, cotisations: cotis, partFpmt: pf };
   }
   const membres = {};
   for (const id of Object.keys(MEMBRES)) {
@@ -415,7 +451,7 @@ export function methodeMembre(id, calc) {
     const msp = id === 'msp', x = d['2024'];
     const fm = v => fmt(1000 * v);
     const v = msp ? 'maisons de santé' : 'CPTS';
-    return `Part de l’accord conventionnel interprofessionnel des ${v} comptée dans la consommation de soins (version prudente) : la ligne « Structures territoriales de santé (CPTS et MSP) » des contrats des généralistes et des spécialistes (DREES, édition 2026), plus au plus l’écart que la ligne « ROSP et contrats » des médecins laisse inexpliqué face à Open DAMIR, après retrait des forfaits des centres de santé (${ANNEES.map(a => `${fm(d[a].complement.total)}\u00a0M€ en ${a}`).join(', ')}, pour les deux accords), plafonné aux montants versés ; le tout partagé entre maisons de santé et CPTS au prorata des montants versés de l’année (${pct(msp ? x.partMsp : 1 - x.partMsp)} pour les ${v} en 2024). Ce montant est retiré, à CSBM constante, des modes correspondants des généralistes et des spécialistes ; rien n’est pris sur la permanence des soins, le forfait médecin traitant, le SAS, les assistants, l’article 51, les honoraires ni sur les autres professions. Financé par la Sécurité sociale. Le montant versé (${fm(x.verses[id] / 1000)}\u00a0M€ en 2024) est un repère hors champ : l’écart (${fm(x.ecart[id])}\u00a0M€) correspond à une part de l’accord vraisemblablement hors des soins de la CSBM (coordination, projets).`;
+    return `Part de l’accord conventionnel interprofessionnel des ${v} comptée dans la consommation de soins (version prudente) : la ligne « Structures territoriales de santé (CPTS et MSP) » des contrats des généralistes et des spécialistes (DREES, édition 2026), plus au plus l’écart que la ligne « ROSP et contrats » des médecins laisse inexpliqué face à Open DAMIR, après retrait des forfaits des centres de santé (${ANNEES.map(a => `${fm(d[a].complement.total)}\u00a0M€ en ${a}`).join(', ')}, pour les deux accords), plafonné aux montants dus ; le tout partagé entre maisons de santé et CPTS au prorata des montants dus au titre de l’exercice de l’année (ACI des maisons de santé : Assurance Maladie et Cour des comptes ; ACI des CPTS : Open DAMIR par année de soins ; ${pct(msp ? x.partMsp : 1 - x.partMsp)} pour les ${v} en 2024). Les exercices 2025 sont estimés : accord des maisons de santé par sa dernière croissance annuelle, accord des CPTS à un an de recul des paiements. Ce montant est retiré, à CSBM constante, des modes correspondants des généralistes et des spécialistes ; rien n’est pris sur la permanence des soins, le forfait médecin traitant, le SAS, les assistants, l’article 51, les honoraires ni sur les autres professions. Financé par la Sécurité sociale. Le montant dû au titre de l’exercice (${fm(x.verses[id] / 1000)}\u00a0M€ en 2024) est un repère hors champ : l’écart (${fm(x.ecart[id])}\u00a0M€) correspond à une part de l’accord vraisemblablement hors des soins de la CSBM (coordination, projets).`;
   }
   const a = '2025', x = d[a];
   const membre = { cds_medicaux: 'medicaux', cds_dentaires: 'dentaires', cds_infirmiers: 'infirmiers' }[id];
