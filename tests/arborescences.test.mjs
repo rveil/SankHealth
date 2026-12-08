@@ -51,7 +51,7 @@ test('arborescences : niveaux, montants et blocs de la colonne (CSBM)', () => {
   // financeurs : « Sécurité sociale, État et collectivités » se décompose en groupes de régimes
   // et État, puis en branches, régimes ou dispositifs (trois niveaux depuis la version 0.28.0)
   const fin = contenuColonne(M, b, 'financeurs');
-  assert.deepEqual(fin.niveaux, ['financeur', 'groupe de régimes, État et collectivités locales ou famille de complémentaires', 'branche, régime ou dispositif']);
+  assert.deepEqual(fin.niveaux, ['financeur', 'groupe de régimes, État et collectivités locales ou famille de complémentaires', 'branche, régime, dispositif ou organisme']);
   const secu = fin.groupes[0].noeuds.find(n => n.id === 'secu');
   assert.deepEqual(secu.enfants.map(e => e.id), ['amo_rg', 'amo_msa', 'amo_rs', 'etat']);
   assert.equal(secu.niveaux, 3);

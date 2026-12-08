@@ -33,7 +33,7 @@ const PARENTS = Object.keys(F.GROUPES).filter(id => F.aEnfants(id));
 const OFFREURS = donnees.consommation.offreurs.map(o => o.id);
 
 test('données : arborescence décidée, parents connus, identifiants uniques, aucun chiffre écrit à la main', () => {
-  assert.deepEqual(PARENTS, ['amo', 'amo_rg', 'amo_msa', 'amo_rs', 'etat', 'amc']);
+  assert.deepEqual(PARENTS, ['amo', 'amo_rg', 'amo_msa', 'amo_rs', 'etat', 'amc', 'amc_mutuelles', 'amc_ip', 'amc_ea']);
   assert.deepEqual(F.membresAnnee('amo_rg', 2025).tous.map(m => m.id), ['amo_rg_atmp', 'amo_rg_maladie']);
   assert.deepEqual(F.membresAnnee('amo', 2025).tous.map(m => m.id), ['amo_rg', 'amo_msa', 'amo_rs']);
   assert.deepEqual(F.membresAnnee('amo_msa', 2025).tous.map(m => m.id), ['amo_msa_exploitants', 'amo_msa_salaries']);
@@ -42,12 +42,13 @@ test('données : arborescence décidée, parents connus, identifiants uniques, a
   for (const a of ANNEES) assert.deepEqual(F.membresAnnee('amo_rs', a).tous.map(m => m.id), ['amo_rs_sncf', 'amo_rs_cnmss', 'amo_rs_mines', 'amo_rs_crpcen', 'amo_rs_enim', 'amo_rs_ratp', 'amo_rs_cavimac'], `${a}`);
   assert.deepEqual(F.membresAnnee('etat', 2025).tous.map(m => m.id), ['etat_ame', 'etat_autres']);
   assert.deepEqual(F.membresAnnee('amc', 2025).tous.map(m => m.id), ['amc_mutuelles', 'amc_ip', 'amc_ea']);
-  // niveaux attendus, sans données : déclarés, non affichés
-  for (const id of ['amc_mutuelles', 'amc_ip', 'amc_ea']) {
-    assert.ok(F.GROUPES[id], id);
-    assert.equal(F.aEnfants(id), false, id);
-    for (const a of ANNEES) assert.equal(F.membresAnnee(id, a), null, `${id} ${a}`);
-  }
+  // principaux organismes complémentaires (0.28.0) ; Klesia Prévoyance sans montant en 2021 : dans « Autres »
+  assert.deepEqual(F.membresAnnee('amc_mutuelles', 2025).tous.map(m => m.id), ['amc_mut_harmonie', 'amc_mut_autres']);
+  assert.deepEqual(F.membresAnnee('amc_ea', 2025).tous.map(m => m.id), ['amc_ea_axa', 'amc_ea_autres']);
+  assert.deepEqual(F.membresAnnee('amc_ip', 2025).tous.map(m => m.id), ['amc_ip_btp', 'amc_ip_malakoff', 'amc_ip_ag2r', 'amc_ip_klesia', 'amc_ip_autres']);
+  assert.deepEqual(F.membresAnnee('amc_ip', 2021).tous.map(m => m.id), ['amc_ip_btp', 'amc_ip_malakoff', 'amc_ip_ag2r', 'amc_ip_autres']);
+  // plus aucun niveau en attente
+  assert.deepEqual(F.attendus(), []);
   // les invalidités spécifiques (hors CSBM) ne sont pas au dénominateur des régimes
   const g = F.GROUPES.amo;
   for (const o of ['cnracl', 'fonctionnaires_etat', 'cnieg', 'fspoeie']) assert.ok(!g.denominateur.includes(o), o);
@@ -173,7 +174,7 @@ test('navigation : zoom sur chaque niveau, sélection, fil d’Ariane, Échap, o
   const vue = e => grapheDeLaVue(modele, { ...DEF, ...e });
   // depuis la version 0.28.0, « secu » montre directement les groupes de régimes et l'État (la Sécurité sociale n'est plus un niveau)
   const composantes = p => (p === 'secu' ? [...F.membresAnnee('amo', DEF.year).tous.map(m => m.id), 'etat'] : F.membresAnnee(p, DEF.year).tous.map(m => m.id));
-  for (const p of ['secu', 'amc', 'etat', 'amo_rg', 'amo_msa', 'amo_rs']) {
+  for (const p of ['secu', 'amc', 'etat', 'amo_rg', 'amo_msa', 'amo_rs', 'amc_mutuelles', 'amc_ip', 'amc_ea']) {
     assert.ok(aDesComposantes(modele, p, 'csbm'), p);
     assert.equal(aDesComposantes(modele, p, 'dcsi'), false, `${p} : pas de détail hors CSBM`);
     const z = etatZoom(modele, DEF, p);
@@ -188,7 +189,7 @@ test('navigation : zoom sur chaque niveau, sélection, fil d’Ariane, Échap, o
     assert.ok(zoomUtile(modele, { ...DEF, ...z }, v.graphe, enfant), `${enfant} : zoom utile`);
   }
   // feuilles : zoom sur leurs seuls flux, parmi les composantes de leur parent
-  for (const id of ['amo_rg_atmp', 'amo_rg_maladie', 'amo_msa_exploitants', 'amo_rs_cavimac', 'etat_ame', 'etat_autres', 'amc_ip']) {
+  for (const id of ['amo_rg_atmp', 'amo_rg_maladie', 'amo_msa_exploitants', 'amo_rs_cavimac', 'etat_ame', 'etat_autres', 'amc_ip_btp', 'amc_ip_autres', 'amc_ea_axa']) {
     const z = etatZoom(modele, DEF, id);
     assert.equal(z.detailler, false, id);
     const v = vue(z);
@@ -242,9 +243,8 @@ test('adresse : identifiants connus, zoom implicite, hors CSBM, anciens liens', 
 test('fenêtre « i », « Explorer », fiche, export CSV', () => {
   for (const annee of ANNEES) {
     const c = contenuColonne(modele, { ...DEF, year: annee }, 'financeurs');
-    assert.deepEqual(c.niveaux, ['financeur', 'groupe de régimes, État et collectivités locales ou famille de complémentaires', 'branche, régime ou dispositif'], `${annee}`);
-    assert.match(c.groupes[0].note, /principales mutuelles/);
-    assert.doesNotMatch(c.groupes[0].note, /AT-MP/);
+    assert.deepEqual(c.niveaux, ['financeur', 'groupe de régimes, État et collectivités locales ou famille de complémentaires', 'branche, régime, dispositif ou organisme'], `${annee}`);
+    assert.equal(c.groupes[0].note, null, 'aucun niveau en attente');
     const parcourir = (n, parent) => {
       if (n.enfants.length) assert.ok(proche(somme(n.enfants.map(e => e.montant)), n.montant, 1e-5), `${annee} ${n.id}`);
       // l'état de chaque bloc l'ouvre : il figure dans le graphe de cet état
@@ -259,7 +259,7 @@ test('fenêtre « i », « Explorer », fiche, export CSV', () => {
     const secu = c.groupes[0].noeuds.find(n => n.id === 'secu'), amc = c.groupes[0].noeuds.find(n => n.id === 'amc');
     assert.equal(secu.niveaux, 3);
     assert.deepEqual(secu.enfants.map(e => e.id), ['amo_rg', 'amo_msa', 'amo_rs', 'etat']);
-    assert.equal(amc.niveaux, 2);
+    assert.equal(amc.niveaux, 3, 'famille, puis principaux organismes (0.28.0)');
   }
   // « Explorer » : chaque composante, sous son parent, sélectionnée dans son zoom ; recherche
   const ix = indexDesEntites(modele, donnees, DEF.year);
@@ -292,6 +292,54 @@ test('fenêtre « i », « Explorer », fiche, export CSV', () => {
   assert.ok(lignes.some(l => l[0] === 'Flux' && l[1].startsWith('amo_rs_sncf>')));
 });
 
+test('principaux organismes complémentaires : R0310 des SFCR lus dans les extraits, part de la famille, 2025 reconduite, estimés', () => {
+  const O = Object.fromEntries(donnees.organismes.organismes.map(o => [o.id, o]));
+  const NOEUDS_OC = { amc_mut_harmonie: 'oc_harmonie_mutuelle', amc_ip_btp: 'oc_btp_prevoyance', amc_ip_malakoff: 'oc_malakoff_humanis_prevoyance', amc_ip_ag2r: 'oc_ag2r_prevoyance', amc_ip_klesia: 'oc_klesia_prevoyance', amc_ea_axa: 'oc_axa_france_vie' };
+  // nombres d'un extrait (format français, espaces de milliers)
+  const nombres = t => [...t.matchAll(/(?<![\d,])\d{1,3}(?:[   ]\d{3})+(?:,\d+)?/g)].map(m => Number(m[0].replace(/[   ]/g, '').replace(',', '.')));
+  // versions anglaises (Malakoff Humanis 2021, 2022) : « €1,448,703K »
+  const nombresEn = t => [...t.matchAll(/€(\d{1,3}(?:,\d{3})+)K/g)].map(m => Number(m[1].replace(/,/g, '')));
+  for (const [noeud, id] of Object.entries(NOEUDS_OC)) {
+    const o = O[id];
+    assert.equal(o.type, 'organisme_complementaire');
+    assert.ok(O[o.detail_de] && O[o.detail_de].type === 'famille_complementaires', `${id} : famille`);
+    assert.equal(F.info(noeud, DEF.year).organisme.id, id, `${noeud} : lien vers la fiche de l’organisme`);
+    for (const m of o.mesures) {
+      const fichier = m.reference.match(/sources\/oc-organismes\/[\w.-]+\.txt/)[0];
+      const k = m.valeurs.sinistres_frais_medicaux * 1e6; // k€
+      // valeur calculée (Harmonie Mutuelle 2021 : cellule vide, total moins C0020) : méthode écrite
+      if (m.statut === 'calcule') { assert.match(m.methode, /C0200/); continue; }
+      assert.ok([...nombres(lireTexte(fichier)), ...nombresEn(lireTexte(fichier))].some(n => Math.abs(n - k) < 1 || Math.abs(n / 1000 - k) < 1), `${id} ${m.annee} : ${k} k€ absent de ${fichier}`);
+    }
+    // part = R0310 / prestations de la famille (DREES, poste 2.1), 2021-2024 ; 2025 reconduite
+    const fam = O[o.detail_de].comptes_oc.find(c => c.objet === 'comptes_oc');
+    for (const p of o.parts) {
+      const r = o.mesures.find(m => m.annee === p.annee).valeurs.sinistres_frais_medicaux;
+      assert.ok(Math.abs(p.valeur - r / fam.par_annee[p.annee].prestations) < 2e-6, `${id} ${p.annee} : part`);
+    }
+    assert.ok(!o.parts.some(p => p.annee === 2025), `${id} : pas de part 2025 inventée`);
+    const parent = F.parentDe(noeud);
+    for (const annee of ANNEES) {
+      const d = F.membresAnnee(parent, annee), x = d.membres.find(m => m.id === noeud);
+      if (!o.parts.some(p => p.annee <= annee)) { assert.ok(!x, `${noeud} ${annee} : absent, compté dans « Autres »`); continue; }
+      assert.equal(x.prov.statut, 'estime', `${noeud} ${annee}`);
+      const p = o.parts.filter(q => q.annee <= annee).sort((a, b) => b.annee - a.annee)[0];
+      assert.ok(Math.abs(x.k - p.valeur) < 1e-12, `${noeud} ${annee} : part de la famille`);
+      if (annee === 2025) assert.match(x.methode, /année la plus récente disponible/);
+    }
+  }
+  // Klesia Prévoyance : pas de part en 2021, comptée dans « Autres » (dit dans les fiches)
+  assert.match(F.info('amc_ip_klesia', 2021).description, /2021/);
+  assert.match(F.info('amc_ip_autres', 2021).description, /Klesia/);
+  // Malakoff Humanis : clause recopiée, à faire valider par un juriste
+  assert.match(O.oc_malakoff_humanis_prevoyance.note, /Toute reproduction, même partielle, est strictement interdite/);
+  assert.match(O.oc_malakoff_humanis_prevoyance.note, /juriste/);
+  assert.match(F.info('amc_ip_malakoff', DEF.year).description, /juriste/);
+  // MGEN et AÉSIO mutuelle : mentionnées dans la fiche de la famille, sans bloc
+  assert.match(F.info('amc_mutuelles', DEF.year).description, /MGEN.*AÉSIO/);
+  assert.ok(!Object.keys(F.NOEUDS).some(id => /mgen|aesio/.test(id)));
+});
+
 test('un niveau s’ajoute par les données seules ; sans données, il n’est pas affiché (jeu fictif)', () => {
   const d = structuredClone(donnees);
   const O = d.organismes.organismes;
@@ -300,6 +348,7 @@ test('un niveau s’ajoute par les données seules ; sans données, il n’est p
   O.push(fictif('mut_a', 0.2), fictif('mut_b', 0.1));
   const g = d.consommation.detail_financeurs.find(x => x.financeur === 'amc_mutuelles');
   g.membres = [{ id: 'amc_mut_a', libelle: 'Mutuelle A', organismes: ['mut_a'] }, { id: 'amc_mut_b', libelle: 'Mutuelle B', organismes: ['mut_b'] }];
+  delete g.reste;
   const M = creerModele(d);
   const FF = M.FINANCEURS_NIV;
   assert.ok(FF.aEnfants('amc_mutuelles'));

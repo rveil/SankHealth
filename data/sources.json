@@ -360,6 +360,60 @@
       "date_consultation": "2026-12-06",
       "note": "Tableau n° 11, p. 37 du PDF : dépenses d’intervention du programme 183 « Protection maladie » (AME de droit commun, soins urgents, autres dispositifs), LFI et exécuté, 2021 à 2025. Extrait conservé dans sources/ccomptes/ (voir LISEZMOI)."
     },
+    "sfcr_harmonie_mutuelle": {
+      "libelle": "Harmonie Mutuelle — rapports sur la solvabilité et la situation financière (SFCR), exercices 2021 à 2025",
+      "organisme": "Harmonie Mutuelle",
+      "titre": "Harmonie Mutuelle — rapports sur la solvabilité et la situation financière (SFCR), exercices 2021 à 2025",
+      "edition": "2021 à 2025",
+      "url": "https://www.harmonie-mutuelle.fr/sites/default/files/pdf/HM_Annexes-Public-Disclosure-2025.pdf",
+      "date_consultation": "2026-12-08",
+      "note": "Adresse de l’exercice 2025 ; les autres exercices et leurs empreintes sont dans sources/oc-organismes/LISEZMOI.md. État S.05.01, colonne C0010, ligne R0310."
+    },
+    "sfcr_btp_prevoyance": {
+      "libelle": "BTP-Prévoyance — annexes des rapports SFCR, exercices 2021 à 2025",
+      "organisme": "BTP-Prévoyance (groupe PRO BTP)",
+      "titre": "BTP-Prévoyance — annexes des rapports SFCR, exercices 2021 à 2025",
+      "edition": "2021 à 2025",
+      "url": "https://groupe.probtp.com/accueil/presse-et-publications/publications-institutionnelles/rapports-solvabilite.html",
+      "date_consultation": "2026-12-08",
+      "note": "Page des rapports ; adresses des PDF par exercice dans sources/oc-organismes/LISEZMOI.md. État S.05.01, colonne C0010, ligne R0310."
+    },
+    "sfcr_malakoff_humanis": {
+      "libelle": "SGAM Malakoff Humanis — rapports SFCR uniques, exercices 2021 à 2025",
+      "organisme": "SGAM Malakoff Humanis",
+      "titre": "SGAM Malakoff Humanis — rapports SFCR uniques, exercices 2021 à 2025",
+      "edition": "2021 à 2025",
+      "url": "https://www.malakoffhumanis.com/groupe/communication-financiere",
+      "date_consultation": "2026-12-08",
+      "note": "Malakoff Humanis Prévoyance, état S.05.01, colonne C0010, ligne R0310 ; versions anglaises pour 2021 et 2022. Clause du document : « Toute reproduction, même partielle, est strictement interdite sans autorisation écrite de Malakoff Humanis » (à faire valider par un juriste). Adresses par exercice : sources/oc-organismes/LISEZMOI.md."
+    },
+    "sfcr_ag2r_la_mondiale": {
+      "libelle": "SGAM AG2R LA MONDIALE — rapports SFCR uniques, exercices 2021 à 2025 (flux AMF de la DILA)",
+      "organisme": "SGAM AG2R LA MONDIALE",
+      "titre": "SGAM AG2R LA MONDIALE — rapports SFCR uniques, exercices 2021 à 2025 (flux AMF de la DILA)",
+      "edition": "2021 à 2025",
+      "url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/107/2026/04/FC107623335_20260409.pdf",
+      "date_consultation": "2026-12-08",
+      "note": "AG2R Prévoyance, état S.05.01, colonne C0010, ligne R0310 ; adresse de l’exercice 2025, les autres dans sources/oc-organismes/LISEZMOI.md."
+    },
+    "sfcr_klesia_prevoyance": {
+      "libelle": "Klesia Prévoyance — rapports SFCR, exercices 2022 à 2025",
+      "organisme": "Klesia Prévoyance",
+      "titre": "Klesia Prévoyance — rapports SFCR, exercices 2022 à 2025",
+      "edition": "2021 à 2025",
+      "url": "https://www.klesia.fr/etats-financiers",
+      "date_consultation": "2026-12-08",
+      "note": "État S.05.01, colonne C0010, ligne R0310 ; 2021 : tableau en image, non lu. Adresses par exercice : sources/oc-organismes/LISEZMOI.md."
+    },
+    "sfcr_axa_france_vie": {
+      "libelle": "AXA France Vie — annexes des rapports SFCR (états quantitatifs), exercices 2021 à 2025",
+      "organisme": "AXA France Vie",
+      "titre": "AXA France Vie — annexes des rapports SFCR (états quantitatifs), exercices 2021 à 2025",
+      "edition": "2021 à 2025",
+      "url": "https://www.axa.fr/configuration-securite/informations-financieres.html",
+      "date_consultation": "2026-12-08",
+      "note": "État S.05.01, colonne C0010 « Medical expense insurance », ligne R0310. Adresses par exercice : sources/oc-organismes/LISEZMOI.md."
+    },
     "drees_cns2024_panorama": {
       "libelle": "DREES — Les dépenses de santé en 2023, édition 2024 des comptes de la santé (panorama)",
       "organisme": "Direction de la recherche, des études, de l’évaluation et des statistiques (DREES)",

@@ -197,7 +197,7 @@ export function contenuFicheOrganisme(app, idEntite) {
     statut: l0.statut, controle: l0.controle,
     montant: l0.montantChamp ? md(l0.montantChamp.valeur) : '—',
     montantLibelle: `Montant · ${org.champ_court} · ${anneeCourante}`,
-    fourchette: null, part, partLibelle: `Part du nœud « ${noeuds[0].libelle} »`,
+    fourchette: null, part, partLibelle: org.type === 'organisme_complementaire' && org.detail_de ? `Part de la famille « ${(donnees.organismes.organismes.find(x => x.id === org.detail_de) || {}).libelle || org.detail_de} »` : `Part du nœud « ${noeuds[0].libelle} »`,
     ecarts: null, flux: [], fluxTitre: '', perspective: null,
     couleur: couleurNoeud(modele, org.noeud_detail || org.noeuds[0]) || 'var(--accent)',
     sources: sources.map(s => ({ id: s, ...donnees.sources.sources[s] })).filter(s => s.libelle),

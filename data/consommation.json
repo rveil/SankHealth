@@ -311,7 +311,7 @@
           "court": "Mutuelles",
           "organisme": "mutuelles",
           "drees": {"financeur": "f210"},
-          "description": "Mutuelles régies par le code de la mutualité (financeur f210 des comptes de la santé) : prestations versées au titre de la CSBM.",
+          "description": "Mutuelles régies par le code de la mutualité (financeur f210 des comptes de la santé) : prestations versées au titre de la CSBM. Harmonie Mutuelle forme un bloc ; la MGEN et AÉSIO mutuelle, deuxième et troisième en 2024, n’ont été lues que pour cette année-là et restent dans « Autres mutuelles ».",
           "financement": {
             "par_annee": {
               "2021": {
@@ -654,24 +654,87 @@
       "libelle": "par organisme",
       "niveau": "organisme",
       "regle": "parts",
-      "membres": [],
-      "attendus": "principales mutuelles et « Autres »"
+      "hypothese": "Hypothèse : chaque organisme a la même structure de dépense que sa famille ; sa part dans les prestations de la famille (charge des sinistres frais médicaux en assurance directe de son rapport SFCR, rapportée aux prestations de la famille des comptes détaillés de la DREES ; champ Solvabilité II, plus large que la CSBM) est appliquée au financement de chaque offreur par la famille. Les prestations de 2025 n’étant pas publiées, la part de 2024 est reconduite en 2025.",
+      "membres": [
+        {
+          "id": "amc_mut_harmonie",
+          "libelle": "Harmonie Mutuelle",
+          "court": "Harmonie Mutuelle",
+          "organismes": ["oc_harmonie_mutuelle"],
+          "description": "Harmonie Mutuelle (groupe VYV), première mutuelle santé, d’après son rapport sur la solvabilité et la situation financière."
+        }
+      ],
+      "reste": {
+        "id": "amc_mut_autres",
+        "libelle": "Autres mutuelles",
+        "court": "Autres mutuelles",
+        "description": "Mutuelles autres qu’Harmonie Mutuelle, par différence. Parmi elles, la MGEN et AÉSIO mutuelle, deuxième et troisième en 2024, ne forment pas de bloc : leurs rapports n’ont été lus que pour 2024."
+      }
     },
     {
       "financeur": "amc_ip",
       "libelle": "par organisme",
       "niveau": "organisme",
       "regle": "parts",
-      "membres": [],
-      "attendus": "principales institutions de prévoyance et « Autres »"
+      "hypothese": "Hypothèse : chaque organisme a la même structure de dépense que sa famille ; sa part dans les prestations de la famille (charge des sinistres frais médicaux en assurance directe de son rapport SFCR, rapportée aux prestations de la famille des comptes détaillés de la DREES ; champ Solvabilité II, plus large que la CSBM) est appliquée au financement de chaque offreur par la famille. Les prestations de 2025 n’étant pas publiées, la part de 2024 est reconduite en 2025.",
+      "membres": [
+        {
+          "id": "amc_ip_btp",
+          "libelle": "BTP-Prévoyance",
+          "court": "BTP-Prévoyance",
+          "organismes": ["oc_btp_prevoyance"],
+          "description": "BTP-Prévoyance (groupe PRO BTP), institution de prévoyance du bâtiment et des travaux publics."
+        },
+        {
+          "id": "amc_ip_malakoff",
+          "libelle": "Malakoff Humanis Prévoyance",
+          "court": "Malakoff Humanis",
+          "organismes": ["oc_malakoff_humanis_prevoyance"],
+          "description": "Malakoff Humanis Prévoyance, institution de prévoyance du groupe Malakoff Humanis. Clause du rapport source : « Toute reproduction, même partielle, est strictement interdite sans autorisation écrite de Malakoff Humanis » ; reprise des seuls montants utiles, avec leur source, à faire valider par un juriste."
+        },
+        {
+          "id": "amc_ip_ag2r",
+          "libelle": "AG2R Prévoyance",
+          "court": "AG2R Prévoyance",
+          "organismes": ["oc_ag2r_prevoyance"],
+          "description": "AG2R Prévoyance, institution de prévoyance du groupe AG2R LA MONDIALE."
+        },
+        {
+          "id": "amc_ip_klesia",
+          "libelle": "Klesia Prévoyance",
+          "court": "Klesia Prévoyance",
+          "organismes": ["oc_klesia_prevoyance"],
+          "description": "Klesia Prévoyance, institution de prévoyance du groupe Klesia (rang non vérifié : le rapport d’Apicil Prévoyance n’a pas pu être lu). En 2021, son montant n’est pas lisible (tableau en image) : elle est comptée cette année-là dans « Autres institutions de prévoyance »."
+        }
+      ],
+      "reste": {
+        "id": "amc_ip_autres",
+        "libelle": "Autres institutions de prévoyance",
+        "court": "Autres IP",
+        "description": "Institutions de prévoyance autres que les quatre nommées, par différence (dont Apicil Prévoyance, non lue) ; en 2021, Klesia Prévoyance y est comprise."
+      }
     },
     {
       "financeur": "amc_ea",
       "libelle": "par organisme",
       "niveau": "organisme",
       "regle": "parts",
-      "membres": [],
-      "attendus": "principales entreprises d’assurance et « Autres »"
+      "hypothese": "Hypothèse : chaque organisme a la même structure de dépense que sa famille ; sa part dans les prestations de la famille (charge des sinistres frais médicaux en assurance directe de son rapport SFCR, rapportée aux prestations de la famille des comptes détaillés de la DREES ; champ Solvabilité II, plus large que la CSBM) est appliquée au financement de chaque offreur par la famille. Les prestations de 2025 n’étant pas publiées, la part de 2024 est reconduite en 2025.",
+      "membres": [
+        {
+          "id": "amc_ea_axa",
+          "libelle": "AXA France Vie",
+          "court": "AXA France Vie",
+          "organismes": ["oc_axa_france_vie"],
+          "description": "AXA France Vie, entreprise d’assurance du groupe AXA, première entreprise d’assurance en santé d’après les rapports lus."
+        }
+      ],
+      "reste": {
+        "id": "amc_ea_autres",
+        "libelle": "Autres entreprises d’assurance",
+        "court": "Autres assurances",
+        "description": "Entreprises d’assurance autres qu’AXA France Vie, par différence (dont Swiss Life Prévoyance et Santé, Quatrem, Groupama Gan Vie, Pacifica, Allianz Vie ; depuis 2024, le portefeuille de La Mutuelle Générale transféré à une société d’assurance)."
+      }
     }
   ],
   "regroupements_offreurs": [

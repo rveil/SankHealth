@@ -29,6 +29,7 @@ export const SOUS_TYPES_ORGANISMES = [
   { id: 'regime', libelle: 'Régimes d’assurance maladie obligatoire' },
   { id: 'caisse', libelle: 'Caisses et opérateurs' },
   { id: 'famille_complementaires', libelle: 'Organismes complémentaires, par famille' },
+  { id: 'organisme_complementaire', libelle: 'Principaux organismes complémentaires' },
   { id: 'categorie_etablissements', libelle: 'Établissements de santé, par catégorie' },
   { id: 'etablissement', libelle: 'Établissements de santé' },
   { id: 'groupe_etablissements', libelle: 'Groupes de cliniques privées' },
