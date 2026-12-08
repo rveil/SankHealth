@@ -2,6 +2,13 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.31.5 — 8 décembre 2026
+
+Arbitrages de l'auteur sur la vue « Détails » (0.31.2 ; détail : `docs/arbitrages.md`). Données inchangées.
+
+- **Validés tels quels** : généralistes, spécialistes et autres auxiliaires au niveau du type dans la vue détaillée ; petits blocs sans libellé quand la place manque (libellé au survol, dans la fiche et le tableau des flux).
+- **Méthode des fiches des régimes** : l'assiette de leur part est nommée « Sécurité sociale (hors État et collectivités) », le niveau « Sécurité sociale (assurance maladie) » n'étant plus affiché ; calcul inchangé.
+
 ## 0.31.4 — 8 décembre 2026
 
 Contrôle des chiffres de la 0.31.0, structures d'exercice coordonné (détail : `docs/controles/2026-12-08.md`, huitième lot). Seules des dates de contrôle changent.

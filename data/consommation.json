@@ -33,7 +33,7 @@
   "financeurs_detail": [
     {
       "id": "amo",
-      "libelle": "Sécurité sociale (assurance maladie)",
+      "libelle": "Sécurité sociale (hors État et collectivités)",
       "court": "Sécurité sociale",
       "couleur": "#235e84"
     },
