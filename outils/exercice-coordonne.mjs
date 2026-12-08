@@ -75,18 +75,29 @@ export const STRUCTURES = {
   mg: { v: [37, 61, 73, 95, 66], reference: 'fiche 11, tableau 2, p. 92 du PDF' },
   ms: { v: [20, 37, 51, 69, 56], reference: 'fiche 12, tableau 3, p. 99 du PDF' },
 };
-// Part des MSP dans les montants versés, année par année (arbitrage de
-// l'auteur, version 0.32.0) : 2022, ACI MSP 125 M€ et ACI CPTS 105,8 M€ (Cour
-// des comptes 2024) ; 2023, ACI MSP 153,5 M€ au titre de l'exercice
-// (présentation de l'Assurance Maladie du 6 décembre 2024) et ACI CPTS 121 M€
-// versés (Sénat, chiffre de l'Assurance Maladie) ; 2024, ACI MSP 181 M€ (Cour
-// des comptes 2026) et rémunération des CPTS 183,1 M€ versés (Open DAMIR).
-// 2021 : part de 2022 ; 2025 : part de 2024 (montants non publiés).
-export const VERSES_MSP_CPTS = {
-  '2022': { msp: 125, cpts: 105.8 }, '2023': { msp: 153.5, cpts: 121 }, '2024': { msp: 181, cpts: 183.1 },
-};
-const partMsp = a => { const v = VERSES_MSP_CPTS[a]; return v.msp / (v.msp + v.cpts); };
-export const PART_MSP = { '2021': partMsp('2022'), '2022': partMsp('2022'), '2023': partMsp('2023'), '2024': partMsp('2024'), '2025': partMsp('2024') };
+// Maisons de santé et CPTS : montants versés par l'Assurance maladie (décision
+// de l'auteur, version 0.33.0), en M€.
+//   ACI MSP, au titre de l'exercice : 2021 à 2023, présentation de l'Assurance
+//   Maladie aux partenaires conventionnels du 6 décembre 2024 (série officielle) ;
+//   2024, Cour des comptes 2026 (181 M€) ; 2025, montant de 2024 reconduit (estimé).
+//   ACI CPTS : 2022, Cour des comptes 2024 (105,8 M€) ; 2023, Sénat d'après la
+//   Cnam (121 M€) ; 2021, 2024 et 2025, Open DAMIR (nature 1927, versements de
+//   l'année, lus dans les synthèses).
+export const ACI_MSP = { '2021': 90.266537, '2022': 125.351104, '2023': 153.516599, '2024': 181, '2025': 181 };
+export const ACI_CPTS = { '2022': 105.8, '2023': 121 };
+export const ACI_CPTS_OPEN_DAMIR = ['2021', '2024', '2025'];
+// La ligne « Structures territoriales » de la DREES reste retirée des
+// généralistes et des spécialistes, partagée entre maisons de santé et CPTS au
+// prorata des montants versés de l'année ; le surplus (montants versés moins
+// cette ligne) est retiré des contrats et assimilés des autres professions de
+// ville (hypothèse : la SISA reverse l'accord aux professionnels membres et la
+// DREES le compte dans leurs contrats), au prorata de leurs contrats après
+// retrait des centres, financé par la Sécurité sociale. Les autres auxiliaires
+// n'ont pas de contrats publiés.
+export const PROFESSIONS_SURPLUS = ['ide', 'mk', 'sage_femmes', 'dentistes'];
+// Contrats et assimilés publiés (M€, 2021 à 2025 ; ouvrage de l'édition 2026,
+// fiches 13 à 16 ; mêmes lignes que outils/importer-remunerations.mjs).
+export const CONTRATS = { sage_femmes: [9, 12, 12, 21, 8], dentistes: [91, 128, 157, 195, 141], ide: [70, 91, 145, 116, 146], mk: [48, 59, 71, 95, 64] };
 // Part de l'État dans le financement des centres de santé en 2024 (DREES,
 // édition 2025, fiche 10, tableau 3 : 35 M€ sur 3 842), reconduite chaque
 // année et appliquée aux trois types de centres (arbitrage, version 0.32.0).
@@ -286,17 +297,45 @@ export function calculer({ p21400 = lireP21400(), synthese = a => lireSynthese(a
       morceaux.push(x);
     }
     const i = ANNEES.indexOf(a);
+    // maisons de santé et CPTS : montants versés
+    const verses = { msp: ACI_MSP[a], cpts: ACI_CPTS_OPEN_DAMIR.includes(a) ? s.remuneration_cpts_1927.dep : ACI_CPTS[a] };
+    const kM = verses.msp / (verses.msp + verses.cpts);
+    const ligne = {};
     for (const o of ['mg', 'ms']) {
-      const v = STRUCTURES[o].v[i] / 1000, kM = PART_MSP[a];
-      morceaux.push({ annee: a, membre: 'msp', offreur: o, sous: null, ligne: 'structures territoriales (part des MSP)', forfait: 'structures', financement: { amo: arrondi(v * kM), etat: 0, amc: 0, menages: 0 } });
-      morceaux.push({ annee: a, membre: 'cpts', offreur: o, sous: null, ligne: 'structures territoriales (part des CPTS)', forfait: 'structures', financement: { amo: arrondi(v - arrondi(v * kM)), etat: 0, amc: 0, menages: 0 } });
+      const v = STRUCTURES[o].v[i] / 1000, vm = arrondi(v * kM);
+      ligne[o] = { msp: vm, cpts: arrondi(v - vm) };
+      morceaux.push({ annee: a, membre: 'msp', offreur: o, sous: null, ligne: 'structures territoriales (part des MSP)', forfait: 'structures', financement: { amo: vm, etat: 0, amc: 0, menages: 0 } });
+      morceaux.push({ annee: a, membre: 'cpts', offreur: o, sous: null, ligne: 'structures territoriales (part des CPTS)', forfait: 'structures', financement: { amo: arrondi(v - vm), etat: 0, amc: 0, menages: 0 } });
+    }
+    // surplus : contrats des autres professions, au prorata de leurs contrats après retrait des centres
+    const dispo = Object.fromEntries(PROFESSIONS_SURPLUS.map(o => [o, CONTRATS[o][i] / 1000 - lot.filter(x => x.offreur === o && x.modes.contrats).reduce((t, x) => t + x.modes.contrats.amo, 0)]));
+    const totalDispo = Object.values(dispo).reduce((t, v) => t + v, 0);
+    const surplus = {};
+    for (const m of ['msp', 'cpts']) {
+      surplus[m] = verses[m] / 1000 - ligne.mg[m] - ligne.ms[m];
+      if (surplus[m] < 0) throw new Error(`exercice coordonné : ${m} ${a}, montant versé inférieur à la ligne de la DREES`);
+    }
+    const surplusTot = surplus.msp + surplus.cpts;
+    // si les contrats ne suffisent pas, le reste est pris sur les honoraires, au même prorata
+    const surContrats = Math.min(1, totalDispo / surplusTot);
+    for (const m of ['msp', 'cpts']) {
+      let cumul = 0;
+      PROFESSIONS_SURPLUS.forEach((o, j) => {
+        const dernier = j === PROFESSIONS_SURPLUS.length - 1;
+        const v = dernier ? arrondi(surplus[m] - cumul) : arrondi(surplus[m] * dispo[o] / totalDispo);
+        cumul = arrondi(cumul + v);
+        const c_ = arrondi(v * surContrats);
+        morceaux.push({ annee: a, membre: m, offreur: o, sous: null, ligne: 'accord conventionnel au-delà de la ligne des médecins (hypothèse)', forfait: 'aci',
+          financement: { amo: v, etat: 0, amc: 0, menages: 0 },
+          modes: { contrats: { amo: c_, etat: 0, amc: 0, menages: 0 }, ...(v - c_ > 0 ? { _reste: { amo: arrondi(v - c_), etat: 0, amc: 0, menages: 0 } } : {}) } });
+      });
     }
     const parMembre = v => {
       const r = {};
       for (const x of v.morceaux) r[x.membre] = (r[x.membre] || 0) + x.dep * v.coef;
       return r;
     };
-    details[a] = { coef: c.coef, k: c.k, totalOD: c.totalOD, rfs: c.rfs, p21400: p21400[a], champ2023: parMembre(c), champCour: parMembre(cour), partMsp: PART_MSP[a], cotisations: cotis, partFpmt: pf };
+    details[a] = { coef: c.coef, k: c.k, totalOD: c.totalOD, rfs: c.rfs, p21400: p21400[a], champ2023: parMembre(c), champCour: parMembre(cour), partMsp: kM, verses, surplus, contratsDisponibles: totalDispo, surContrats, cotisations: cotis, partFpmt: pf };
   }
   const membres = {};
   for (const id of Object.keys(MEMBRES)) {
@@ -356,7 +395,12 @@ export function methodeRetrait(id, calc) {
 export function methodeMembre(id, calc) {
   const d = calc.details;
   if (id === 'msp' || id === 'cpts') {
-    return `Total officiel des maisons de santé et des CPTS : lignes « Structures territoriales de santé (CPTS et MSP) » que la DREES range dans les contrats et assimilés des généralistes et des spécialistes (édition 2026). Partage estimé au prorata des montants versés, année par année : part des maisons de santé ${pct(d['2022'].partMsp)} en 2022 (ACI MSP 125 M€ et ACI CPTS 105,8 M€, Cour des comptes), ${pct(d['2023'].partMsp)} en 2023 (ACI MSP 153,5 M€ au titre de l’exercice, Assurance Maladie ; ACI CPTS 121 M€ versés, Sénat d’après l’Assurance Maladie : bases différentes, exercice pour les maisons de santé, versements pour les CPTS), ${pct(d['2024'].partMsp)} en 2024 (ACI MSP 181 M€, Cour des comptes ; rémunération des CPTS 183,1 M€ versés, Open DAMIR) ; 2021 reprend la part de 2022 et 2025 celle de 2024, les montants de ces deux années n’étant pas publiés pour les deux accords. Financé par la Sécurité sociale. Ces montants ne sont qu’une partie des montants versés (repères de la fiche) : la DREES ne dit pas où elle classe le reste.`;
+    const msp = id === 'msp', x = d['2024'];
+    const fm = v => fmt(1000 * v);
+    return (msp
+      ? `Montant versé au titre de l’accord conventionnel interprofessionnel des maisons de santé, au titre de l’exercice : 2021 à 2023, série de l’Assurance Maladie présentée aux partenaires conventionnels (6 décembre 2024) ; 2024, Cour des comptes (2026) ; 2025, montant de 2024 reconduit (estimation, non publié).`
+      : `Sommes versées aux CPTS au titre de leur accord conventionnel interprofessionnel : 2022, Cour des comptes (2024) ; 2023, Sénat, d’après l’Assurance Maladie ; 2021, 2024 et 2025, Open DAMIR (nature 1927, versements traités dans l’année).`)
+      + ` Ce montant est retiré, à CSBM constante, des offreurs où la DREES le range ou est supposée le ranger : la ligne « Structures territoriales de santé (CPTS et MSP) » des généralistes et des spécialistes (édition 2026), partagée entre maisons de santé et CPTS au prorata des montants versés de l’année ; le surplus, ${fm(x.surplus[id])}\u00a0M€ en 2024, des contrats et assimilés des infirmiers, kinésithérapeutes, sages-femmes et chirurgiens-dentistes, au prorata de leurs contrats après retrait des centres de santé (hypothèse : la société interprofessionnelle reverse l’accord aux professionnels membres et la DREES le compte dans leurs contrats). Financé par la Sécurité sociale.`;
   }
   const a = '2025', x = d[a];
   const membre = { cds_medicaux: 'medicaux', cds_dentaires: 'dentaires', cds_infirmiers: 'infirmiers' }[id];

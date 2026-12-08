@@ -416,16 +416,18 @@ export function appliquer(table, agregats, consommation) {
   if (regroupement) {
     const p21400 = EC.lireP21400();
     const ar = x => Math.round(x * 1e6) / 1e6;
+    // version 0.33.0 : maisons de santé et CPTS aux montants versés
+    const verse = a => (calc.details[a].verses.msp + calc.details[a].verses.cpts) / 1000;
     regroupement.total = {
-      par_annee: Object.fromEntries(EC.ANNEES.map((a, i) => [a, ar((p21400[a] + EC.STRUCTURES.mg.v[i] + EC.STRUCTURES.ms.v[i]) / 1000)])),
+      par_annee: Object.fromEntries(EC.ANNEES.map(a => [a, ar(p21400[a] / 1000 + verse(a))])),
       dont: {
         centres: { libelle: 'Centres de santé (poste p21400)', par_annee: Object.fromEntries(EC.ANNEES.map(a => [a, ar(p21400[a] / 1000)])) },
-        msp_cpts: { libelle: 'Maisons de santé et CPTS (lignes « Structures territoriales de santé » des médecins)', par_annee: Object.fromEntries(EC.ANNEES.map((a, i) => [a, ar((EC.STRUCTURES.mg.v[i] + EC.STRUCTURES.ms.v[i]) / 1000)])) },
+        msp_cpts: { libelle: 'Maisons de santé et CPTS (montants versés au titre des accords)', par_annee: Object.fromEntries(EC.ANNEES.map(a => [a, ar(verse(a))])) },
       },
-      unite: 'Md€', annee: null, statut: 'calcule', source: 'drees_cns_volume_prix_2026',
-      reference: `Centres de santé : data.drees, jeu « Partage volume/prix » (édition 2026), poste p21400, extrait ${EC.EXTRAIT_VP}. Maisons de santé et CPTS : DREES, Les dépenses de santé en 2025 (édition 2026), ${EC.STRUCTURES.mg.reference} et ${EC.STRUCTURES.ms.reference}.`,
+      unite: 'Md€', annee: null, statut: 'estime', source: 'drees_cns_volume_prix_2026',
+      reference: `Centres de santé : data.drees, jeu « Partage volume/prix » (édition 2026), poste p21400, extrait ${EC.EXTRAIT_VP}. Maisons de santé : rémunération ACI MSP au titre de l’exercice (présentation de l’Assurance Maladie du 6 décembre 2024 ; Cour des comptes, 2026). CPTS : Cour des comptes (2024), Sénat (2025), Open DAMIR (nature 1927).`,
       date_controle: EC.DATE_CONTROLE_MEMBRES,
-      methode: 'Somme de deux totaux publiés par la DREES : soins en centre de santé (poste p21400, sans détail par financeur ni par type de centre) et rémunérations des structures territoriales de santé rattachées aux généralistes et aux spécialistes. Le partage entre les cinq membres et entre financeurs est estimé.',
+      methode: 'Somme du total publié des soins en centre de santé (poste p21400 de la DREES, sans détail par financeur ni par type de centre) et des montants versés au titre des accords des maisons de santé et des CPTS (publiés de 2021 à 2024 ; 2025 : accord des maisons de santé de 2024 reconduit, estimation). Le partage entre les cinq membres et entre financeurs, et le retrait des accords des contrats des professions de ville au-delà de la ligne des médecins, sont estimés.',
     };
   }
   const membres = deriverMembres(table, consommation, detail, calc.retraitsSous);

@@ -2,6 +2,23 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.33.0 — 8 décembre 2026
+
+Structures d’exercice coordonné : maisons de santé et CPTS aux montants versés, modes de rémunération des centres de santé (décisions de l’auteur transmises par la session principale). CSBM et totaux par financeur inchangés.
+
+- **Maisons de santé et CPTS aux montants versés** au lieu de la part de la ligne « Structures territoriales » de la DREES. Maisons de santé, au titre de l’exercice : 90 M€ en 2021, 125 M€ en 2022, 154 M€ en 2023 (série de l’Assurance Maladie présentée aux partenaires conventionnels), 181 M€ en 2024 (Cour des comptes), 181 M€ en 2025 (2024 reconduit, estimation). CPTS : 25 M€ en 2021, 183 M€ en 2024 et 215 M€ en 2025 (Open DAMIR, versements de l’année), 106 M€ en 2022 (Cour des comptes), 121 M€ en 2023 (Sénat, d’après l’Assurance Maladie). Bases différentes (exercice ou versement) précisées dans les fiches.
+- **Retraits** : la ligne de la DREES reste retirée des généralistes et des spécialistes, partagée entre maisons de santé et CPTS au prorata des montants versés de l’année ; le surplus (58 M€ en 2021, 200 M€ en 2024, 274 M€ en 2025) est retiré des contrats et assimilés des infirmiers, kinésithérapeutes, sages-femmes et chirurgiens-dentistes, au prorata de leurs contrats après retrait des centres, financé par la Sécurité sociale (hypothèse : la société interprofessionnelle reverse l’accord aux professionnels membres et la DREES le compte dans leurs contrats ; statut estimé). Les contrats suffisent chaque année (en 2025, il en reste 28 M€ au total) : aucun recours aux honoraires. Les autres auxiliaires n’ont pas de contrats publiés.
+- **Total de la famille** : poste p21400 plus montants versés ; statut estimé (accord des maisons de santé de 2025 reconduit ; retrait du surplus par hypothèse). En 2025 : 4,46 Md€ (au lieu de 4,18).
+- **Modes de rémunération des centres de santé** : actes des praticiens salariés ; forfait médecin traitant, ROSP et aide à l’installation ; rémunération spécifique de l’accord national ; expérimentations de l’article 51 ; prise en charge des cotisations (DREES, édition 2025, fiche 10 ; 2025 : part de 2024 reconduite) ; montants d’Open DAMIR portés au champ des comptes de la santé ; leur somme égale le centre, financeur par financeur. En-tête « Modes de rémunération » actif pour les trois types de centres ; maisons de santé et CPTS : pas de modes (lacune motivée).
+- **Écarts et incohérences** : le point des accords des maisons de santé et des CPTS passe en « Écarts à vérifier » (le reste non rattaché est réparti par hypothèse). **Fiches** : textes de la famille, des maisons de santé et des CPTS réécrits (à valider) ; repère « Part rattachée aux médecins par la DREES » ajouté. Limites, guide et architecture mis à jour.
+- **Captures** : vues par mode des centres (1 440, 1 024 px, téléphone) et contrats des infirmiers ajoutées à `docs/captures/exercice-coordonne/`.
+- **Tests** : montants versés, ligne de la DREES et surplus (contrats suffisants, Sécurité sociale seule), modes des centres (somme égale au centre, cotisations 2024 de la DREES), total estimé ; conservation et non-négativité par financeur et par mode, chaque année.
+- **À valider par l’auteur** :
+  - hypothèse du surplus dans les contrats des autres professions : en 2025, il absorbe presque tous leurs contrats (ceux des kinésithérapeutes et des sages-femmes tombent à 6 M€ et moins de 1 M€) ;
+  - accord des maisons de santé de 2025 reconduit ; CPTS aux versements d’Open DAMIR, de base différente de la Cour et du Sénat ;
+  - textes des fiches de la famille, des maisons de santé et des CPTS ;
+  - total de la famille au statut estimé.
+
 ## 0.32.1 — 8 décembre 2026
 
 Arbitrages de l'auteur (détail : `docs/arbitrages.md`). Données inchangées.
