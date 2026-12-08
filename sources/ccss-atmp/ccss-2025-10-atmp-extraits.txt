@@ -1,0 +1,362 @@
+===== CCSS, rapport d’octobre 2025, page 25 du PDF =====
+            Synthèse
+
+
+
+
+            Les prestations sous ONDAM resteraient très dynamiques (+ 6,8 %), en lien avec la dynamique tendancielle des
+            indemnités journalières (+ 7,3 %), tout comme les prestations hors ONDAM (+ 3,7 %), sous l’effet de
+            l’achèvement de la montée en charge du FIPU, dont les dépenses atteindraient 0,2 Md€ après 0,1 Md€ en 2025.
+            Les rentes pour incapacité permanente augmenteraient de 2,2 % en 2026, avant mesures du PLFSS, sous l’effet
+            d’une revalorisation de 1,1 % en moyenne annuelle et de la montée en charge des mesures de la LFSS 2025
+            visant à améliorer l’indemnisation en cas d’accident de travail ou de maladie professionnelle et à clarifier le
+            caractère dual de la rente (professionnel et fonctionnel), notamment en cas de faute inexcusable de
+            l’employeur1. Dans un sens opposé, les cotisations reculeraient (- 2,2 %). Outre le contrecoup des recettes
+            supplémentaires issues des contrôles de l’année précédente, cette évolution résulte d’une nouvelle baisse de
+            0,09 point du taux de cotisations décidée en LFRSS pour 2023, en contrepartie d’une hausse équivalente de
+            taux de cotisations vieillesse, pour un montant prévisionnel de 0,7 Md€.
+
+                Tableau 11 ● Dépenses, recettes et solde de la branche AT-MP (2023-2026)
+                                                                                                                                            En millions d’euros
+                                                                                   2023         %     2024         %     2025 (p)    %      2026 (p)      %
+                Charges nettes                                                     15 408      6,6    16 257      5,5     17 465     7,4      18 103     3,7
+                  Prestations sociales nettes                                      12 188      5,1    13 014      6,8     13 635     4,8      14 343     5,2
+                   Prestations légales du champ ONDAM                               5 837      6,9     6 338      8,6      6 838     7,9       7 302     6,8
+                   Prestations légales hors champ ONDAM                             6 181      3,5     6 506      5,3      6 628     1,9       6 871     3,7
+                   Autres prestations                                                 170      6,9       170      -0,1       170    -0,4          170    0,4
+                  Transferts versés                                                 2 123      24,7    2 060      -3,0      2 571   24,8       2 509     -2,4
+                   Dont transfert pour sous-déclaration des accidents du travail    1 200      9,1     1 200      0,0       1 600   33,3        1 600    0,0
+                   Dont transfert de compensation Acoss/RG lié aux AG Unédic         378       ++        129       --        104    -19,4          28     --
+                  Charges de gestion courante                                       1 088      -3,9     1 171     7,7       1 253    7,0       1 245     -0,6
+                  Autres charges nettes                                                   9     --           12   33,3          6    --             6    -2,1
+                Produits nets                                                      16 774      3,8    16 930      0,9     16 926     0,0      16 637     -1,7
+                  Cotisations, impôts, et produits affectés nets                   16 001      3,6    15 921      -0,5    16 074     1,0      15 791     -1,8
+                   Cotisations sociales brutes (yc PEC Etat)                       15 905      4,4    15 628      -1,7    15 970     2,2      15 623     -2,2
+                   Contributions, impôts et taxes bruts                               341      3,9       348      2,3        344    -1,4         346     0,7
+                   Majorations et pénalités                                               13   ++            15   11,5         15   -1,1           12   -17,0
+                   Charges liées au non-recouvrement                                 -258      ++        -70       --       -255     ++          -191   -25,1
+                  Transferts reçus                                                    70       -2,9       78      11,5        74    -5,0           74    -0,3
+                  Autres produits nets                                               703       9,4       931      32,5       777    -16,5        772     -0,7
+                Résultat net                                                        1 366                673                -539               -1 466
+           Source : DSS/SD6/6A
+Synthèse
+
+
+
+
+            1
+                Cf. encadrés 2 et 3 de la fiche éclairage 3.4 du rapport de la CCSS de juin 2024.
+
+
+
+            24 • Les Comptes de la Sécurité Sociale - octobre 2025
+
+===== CCSS, rapport d’octobre 2025, page 115 du PDF =====
+                                                            3.1 Les dépenses de la Complémentaire santé solidaire
+
+                                                            La complémentaire santé solidaire (C2S) a été mise en place en 2019. Elle est issue de la fusion de la couverture
+                                                            maladie universelle complémentaire (CMU-C), créée en 2000, et de l’Aide à l’acquisition d’une complémentaire
+                                                            santé (ACS) créée en 2004. À partir d’un panier de soins commun, la C2S se décline en deux dispositifs : la
+                                                            complémentaire santé solidaire sans participation financière de ses bénéficiaires (C2SG1) et la complémentaire
+                                                            santé solidaire avec participation (C2SP). La C2SP est ouverte aux personnes dont les ressources sont
+                                                            supérieures au plafond de la C2SG et inférieures à un plafond qui est fixé à 35 % au-dessus de celui de la C2SG.
+                                                            La C2S prend en charge, sans avance de frais, le ticket modérateur pour les soins de ville et à l’hôpital, le forfait
+                                                            journalier hospitalier sans limitation de durée, des dépassements fixés réglementairement pour les soins
+                                                            prothétiques dentaires, ainsi que l’accès au 100 % santé pour l’optique et les prothèses auditives. Les
+                                                            bénéficiaires de la C2S sont par ailleurs exonérés des participations forfaitaires et des franchises médicales.
+                                                            En 2024, la C2S couvre 7,7 millions de bénéficiaires, pour une dépense engagée de 3,8 Md€2. La dépense de
+                                                            C2S a augmenté de 21,8 % entre 2021 et 20243 un tiers environ de cette hausse étant due à la progression du
+                                                            nombre de bénéficiaires. Le reste de l’accroissement de la dépense est lié à l’augmentation du coût moyen par
+                                                            bénéficiaire, notamment sous l’effet du relèvement du ticket modérateur sur les soins dentaires et de la
+                                                            réévaluation des tarifs C2S des soins dentaires.
+
+
+
+                                                          L’évolution du coût de la C2S est fortement liée à l’augmentation du nombre de
+                                                          bénéficiaires et aux évolutions tarifaires et de prise en charge des soins dentaires
+                                                            La dépense engagée au titre de la C2S par les régimes                       Active (RSA), et depuis juillet 2024, les allocataires
+                                                            obligatoires de base d’assurance maladie et les                             de l’Allocation Supplémentaire Invalidité (ASI),
+                                                            organismes d’assurance maladie complémentaire                               bénéficient d’un accès facilité (les caisses
+                                                            (OC) augmente légèrement en 2022, de 1,9 %, puis à                          d’assurance           maladie             transmettent
+                                                            un rythme plus dynamique en 2023 (10,4 %) et en                             systématiquement aux bénéficiaires l’ensemble des
+                                                            2024 (8,2 %). Elle augmente ainsi de 21,8 % sur la                          documents permettant de devenir bénéficiaire du
+                                                            période 2021-2024.                                                          dispositif) à la C2S avec participation financière ;
+                                                            Deux facteurs principaux influent sur l’augmentation                        par ailleurs, afin de renforcer la convergence des
+                                                            de la dépense : la progression des effectifs et les                         droits sociaux à Mayotte, la C2S est mise en œuvre
+3.1 • Les dépenses de la Complémentaire santé solidaire
+
+
+
+
+                                                            évolutions tarifaires des soins dentaires.                                  sur ce territoire depuis le 1er janvier 2024.
+
+                                                            L’augmentation de la dépense est liée pour
+                                                            environ un tiers à une augmentation du                                        Tableau 1 ● Dépense, effectifs et dépense
+                                                            nombre de bénéficiaires                                                       moyenne par bénéficiaire pour la C2S, de 2021
+                                                                                                                                          à 2024
+                                                            Les effectifs annuels moyens de la C2S ont très
+                                                                                                                                                                                                   2021 /
+                                                            légèrement baissé en 2022 (-0,2 %), puis ont progressé                                                 2021    2022    2023    2024
+                                                                                                                                                                                                    2024
+                                                            de 3 % en 2023 et de 3,7 % en 2024, pour atteindre
+                                                                                                                                           Dépense en millions
+                                                            7,7 millions de bénéficiaires en 2024 (6 millions pour                                                 3 150   3 211   3 545   3 835    22%
+                                                                                                                                                 d'euros
+                                                            la C2SG et 1,7 million pour la C2SP), soit une
+                                                            augmentation de 7% entre 2021 et 2024, qui explique                            Effectifs en milliers   7 218   7 202   7 421   7 693     7%
+                                                            un peu moins d’un tiers de l’augmentation de la
+                                                                                                                                          Dépense moyenne par
+                                                            dépense.                                                                                               436 €   446 €   478 €   499 €    14%
+                                                                                                                                               bénéficiaire
+                                                            Cette hausse des effectifs est liée notamment aux
+                                                                                                                                        Source : URSSAF caisse nationale, CNAM, CCMSA, Régimes spéciaux,
+                                                            évolutions de la réglementation des années récentes,                        Sections locales mutualistes, OC gestionnaires de la C2S.
+                                                            qui ont visé à renforcer l’accès à la C2S : depuis 2022,                    Champ : France entière, dépense engagée, sans prise en compte de la
+                                                            les allocataires de l’Allocation de Solidarité aux                          participation des assurés.
+                                                            Personnes Agées (ASPA) et du Revenu de Solidarité
+
+
+                                                            1
+                                                                Pour des raisons de lisibilité l’acronyme de la complémentaire santé solidaire sans participation : C2SSP, n’est pas retenu et il est remplacé
+                                                            par C2SG (complémentaire santé solidaire gratuite).
+                                                            2
+                                                                La dépense engagée ne tient pas compte des participations versées par les bénéficiaires de la C2SP (271 M€ en 2024) et des frais de gestions
+                                                            versé aux OC gestionnaires de la C2SP attribuée à certains bénéficiaires (11 M€ en 2024).
+                                                            3
+                                                                Calculée en appliquant aux effectifs totaux de bénéficiaires de la C2S de 2024 et aux dépenses moyennes respectives des bénéficiaires de la
+                                                            C2SG et de la C2SP de 2024 la répartition de 2021 de la population des bénéficiaires entre C2SP et C2SG.
+
+
+
+                                                            114 • Les Comptes de la Sécurité Sociale - octobre 2025
+
+===== CCSS, rapport d’octobre 2025, page 162 du PDF =====
+                                                                                                                  4 • Les comptes des régimes de base et du FSV
+
+
+
+
+clarifiant le caractère dual de la rente (professionnel et fonctionnel), notamment en cas de faute inexcusable
+de l’employeur (cf encadré 2 et 3 de la fiche éclairage 3.4 du rapport de la CCSS de juin 2024).
+Dans un sens opposé, les cotisations reculeraient (-2,5%), conséquence d’une nouvelle réduction du taux de
+cotisations décidée en LFRSS pour 2023 (- 0,09 point, soit 0,7 Md€), en contrepartie d’une hausse équivalente
+de taux de cotisations vieillesse et du contrecoup des opérations exceptionnelles de contrôle de l’année
+précédente.
+
+ Tableau 1 ● Evolution des charges et des produits nets de la CNAM AT-MP
+                                                                                                                                                       En millions d’euros
+                                                                                                       2023       %    2024      %     2025 (p)    %     2026 (p)       %
+
+    CHARGES NETTES                                                                                     13 823    6,6   14 594 5,6        15 840 8,5        16 433      3,7
+     PRESTATIONS SOCIALES NETTES                                                                       10 418    4,6    11 231 7,8        11 891 5,9       12 563      5,6
+      Prestations ONDAM nettes                                                                          5 481    7,4    6 007 9,6         6 499 8,2         6 957      7,0
+        Prestations exécutées en ville                                                                  4 994    7,8     5 511 10,3       5 995 8,8         6 433      7,3
+         Prestations en nature                                                                            493    0,6      556 12,7          532 -4,3          555      4,3
+         Indemnités journalières                                                                        4 501    8,6    4 955 10,1        5 463 10,3        5 877      7,6
+        Prestations exécutées en établissements                                                           486    4,0      495 1,9           503 1,6           524      4,2
+        Soins des français à l'étranger                                                                     0 --        1 ++                  0 --              0 -17,9
+     Prestations hors ONDAM nettes                                                                      4 937 1,7   5 224 5,8             5 392 3,2         5 606 4,0
+        Prestations d'incapacité permanente                                                             4 524 2,7 4 689 3,6               4 771 1,7         4 873 2,1
+        Allocations ACAATA                                                                                206 -3,0    223 8,1               233 4,4           238 2,2
+        Actions de prévention (C2P, FIPU, FNPAT)                                                          167 -16,7   262 ++                339 29,4          446 ++
+        Autres prestations (dont soins des étrangers)                                                      40 11,0     50 24,9               49 -1,2           49 -0,2
+     TRANSFERTS NETS                                                                                    2 486 21,0 2 398 -3,5             2 904 21,1        2 835 -2,4
+      Transferts avec d'autres régimes de base                                                          2 188 24,1 1 965 -10,2            2 356 19,9        2 278 -3,3
+       Transfert d'équilibrage                                                                            385 3,0     368 -4,4              362 -1,8          358 -1,0
+       Prise en charge de cotisations au titre de l'ACAATA                                                 42 -1,2     45 6,9                47 4,4            48 2,2
+       Prises en charge de prestations                                                                    182 12,4    222 21,7              243 9,5           244 0,3
+        Reversement à la CNAV au titre de la pénibilité (2010, départs dérogatoires retraite C2P)         124 29,0    163 ++                190 17,0          200 5,0
+        Reversement à la CNAV au titre de l'amiante                                                        58 -11,8    59 2,1                53 -11,3          44 -16,6
+       Transfert pour sous-déclaration des accidents du travail                                         1 200 9,1   1 200 0,0             1 600 ++          1 600 0,0
+       Transfert de compensation Acoss/RG lié aux AG Unédic                                               378 ++      129 --                104 -19,4          28 --
+      Transfert avec des fonds                                                                            245 0,7     381 ++                493 29,5          501 1,5
+       Fonds amiante (FIVA)                                                                               220 0,0     353 ++                465 ++            472 1,5
+       FIR, fonds ONDAM                                                                                    24 10,6     27 10,6               27 1,6            27 1,3
+       Autres fonds                                                                                         1 --        1 12,8                1 0,0             1 0,0
+      Transferts avec les complémentaires (PEC cotisations ACAATA)                                         53 12,6     53 -1,3               55 4,7            56 2,2
+     CHARGES DE GESTION COURANTE                                                                          913 -1,5    957 4,8             1 042 8,8         1 032 -0,9
+     AUTRES CHARGES NETTES                                                                                  5 --        7 ++                  2 --              2 1,5
+    PRODUITS NETS                                                                                      15 173 4,0 15 280 0,7             15 288 0,0        14 996 -1,9
+     COTISATIONS, IMPÔTS ET PRODUITS AFFECTES NETS                                                     14 616 3,6 14 507 -0,7            14 644 0,9        14 343 -2,1
+      Cotisations sociales brutes                                                                      14 754 4,6 14 440 -2,1            14 762 2,2        14 397 -2,5
+       Cotisations sociales salariés                                                                   14 744 4,6 14 430 -2,1            14 744 2,2        14 366 -2,6
+       Autres cotisations sociales                                                                         10 1,0          10 -3,4           18 ++              31 ++
+      Cotisations prises en charge par l’État nettes                                                      110 -12,6       124 12,6          124 0,0            125 0,6
+      Impôts et taxes                                                                                       0 ++            0 --              0 --               0
+      Majorations et pénalités                                                                             11 ++           11 -5,1           12 9,0                 11 -4,0
+      Charges liées au non-recouvrement                                                                  -259 ++         -68      --       -254 ++            -190 -25,1
+     TRANSFERTS NETS                                                                                       12 -14,5       17     ++          17 0,0             17 0,0
+     AUTRES PRODUITS NETS                                                                                 545 17,8       756     ++         627 -17,1          636 1,5
+    RESULTAT NET                                                                                        1 350            687               -552             -1 436
+   Source : DSS/SDEPF/6A.
+
+
+ Tableau 2 ● Contribution des principaux facteurs à l’évolution des charges et des produits nets
+                                                                                                                                                     En points
+                                                                                                        2023            2024           2025(p)     2026(p)
+            Charges nettes                                                                                      6,6            5,6           8,5             3,7
+             Prestations sociales nettes                                                                        3,5            5,9           4,5             4,2
+                Prestations d'incapacité temporaire (ONDAM)
+                Prestations d'incapacité permanente
+                                                                                                                2,9
+                                                                                                                0,9
+                                                                                                                               3,8
+                                                                                                                               1,2
+                                                                                                                                             3,4
+                                                                                                                                             0,6
+                                                                                                                                                             2,9
+                                                                                                                                                             0,6
+                                                                                                                                                                              4.4 • Les comptes de la CNAM AT-MP
+                Allocations ACAATA                                                                              0,0            0,1           0,1             0,0
+                Actions de prévention du compte personnel de prévention (C2P, FIPU, FNAT)                     -0,3             0,7           0,5             0,7
+                Autres prestations                                                                              0,0            0,1           0,0             0,0
+             Transferts versés                                                                                  3,3           -0,6           3,5            -0,4
+                Transfert d'équilibrage (yc FCAT)                                                               0,1            -0,1          0,0             0,0
+                Cotisations au titre de l'ACAATA (yc complémentaires)                                           0,0            0,0           0,0             0,0
+                Sous-décalaration des AT                                                                        0,8            0,0           2,7             0,0
+                Transfert de compensation Acoss/RG lié aux AG Unédic                                            2,3            -1,8         -0,2            -0,5
+                Autres transferts (FIVA, pénibilité, amiante, FIR, fonds ONDAM et autres)                       0,2            1,3           0,9             0,1
+             Charges de gestion courante                                                                        -0,1           0,3           0,6             -0,1
+             Autres charges nettes                                                                              -0,1           0,0           0,0             0,0
+            Produits nets                                                                                       4,0            0,7           0,0             -1,9
+             Cotisations sociales                                                                               4,4            -2,1          2,1            -2,4
+             Cotisations prises en charge par l'Etat                                                            -0,1           0,1           0,0             0,0
+             Impôts, taxes et contributions sociales                                                            0,0            0,0           0,0             0,0
+             Majorations et pénalités                                                                           0,1            0,0           0,0             0,0
+             Charges liées au non-recouvrement                                                                -0,9             1,3          -1,2             0,4
+             Transferts nets                                                                                    0,0            0,0           0,0             0,0
+             Autres produits nets                                                                               0,6            1,4          -0,8             0,1
+
+         Source : DSS/SDEPF/6A.
+
+
+
+
+                                                                                                    Les Comptes de la Sécurité Sociale - octobre 2025 • 161
+
+===== CCSS, rapport d’octobre 2025, page 200 du PDF =====
+                                                                                                                                        4 • Les comptes des régimes de base et du FSV
+
+
+
+
+Tableau 1 ● Charges nettes, soldes et effectifs des branches AT-MP
+                                                                                                                                        Effectifs en fin d’année
+                                                                                            2023           %        2024            %        2025 (p)       %          2026 (p)       %
+                                                               TOTAL CHARGES NETTES           1 742         5,9       1 797         3,2         1 750       -2,6          1 789       2,2
+                                                                TOTAL PRODUITS NETS           1 758         1,6       1 784          1,4        1 763       -1,2          1 759       -0,2
+                                                                     TOTAL RESULTATS             16           --       -14            --       13            ++         -30              --
+                                      Cotisants                                           1 095 588         0,1 1 098 225           0,2 1 099 855            0,1 1 098 309            -0,1
+                                      Bénéficiaires                                       1 945 441         0,2 1 952 742           0,4 1 960 553            0,4 1 966 435            0,3
+                                    CHARGES NETTES                                              677         3,2         702         3,7           719        2,4            744       3,5
+                                      PRESTATIONS SOCIALES NETTES                               616         3,4         629         2,0           648        3,1            669       3,3
+                                        Prestations légales nettes                              597         2,9         606          1,6          627        3,4            648       3,3
+                                          Prestations d'incapacité temporaire nettes            266        -0,8         258         -3,1          265        2,7            272       2,6
+                                          Prestations d'incapacité permanente nettes            330         6,1         347         5,2           361        4,0            375       3,8
+                                        Autres prestations nettes                                20        20,7          22        13,8            21       -5,0             22       2,8
+                                      TRANSFERTS NETS                                              9       17,2            17        ++            14 -16,3                  18      26,0
+                                          dont pénibilité                                          9       17,1         12         33,7           10       -21,6            13       38,4
+                                        Transferts des régimes de base avec les fonds              0       27,5            0         0,1            0        0,0              0       0,0
+                        MSA           CHARGES DE GESTION COURANTE                                  51       2,7          56         11,3           56        0,0             57       0,9
+                       salariés       AUTRES CHARGES NETTES                                        0           --          0 -30,7                  0 -24,0                   0       0,9
+                                    PRODUITS NETS                                               737         3,1         738         0,2           755      2,2              778      3,1
+                                      COTISATIONS, CONTRIBUTIONS ET IMPÔTS NETS                 563         1,3         568          1,0          579      2,0              597      3,0
+                                        Cotisations sociales                                    527         2,0         536          1,7          556        3,8            575       3,4
+                                        Majorations et pénalités                                       1     ++            2         ++             2        2,7              0             --
+                                        Cotisations prises en charge par l’État                  22         3,1            19      -17,1           20        5,1             20       3,5
+                                        Impôts et taxes                                            18        ++            16 -12,0                 7             --          7       3,9
+                                        Charges liées au non recouvrement                          -6          --          -4      29,9             -5 -28,7                  -5      -5,7
+                                      TRANSFERTS NETS                                           144         6,7         145         0,8           150      3,5              156      3,8
+                                        dont transfert venant du régime général                 142        7,5          143         0,9           148      3,5              154      3,8
+                                      AUTRES PRODUITS NETS                                         31 22,7               25 -19,2                  25      0,2               25      1,2
+                                    RESULTAT                                                     61                    36                      36                       34
+                                      Cotisants                                            423 043          -1,4 415 287            -1,8 407 279             -1,9  401 821            -1,3
+                                      Bénéficiaires                                        1 122 114       -3,3 1 086 872           -3,1 1 048 513          -3,5 1 015 924            -3,1
+                                    CHARGES NETTES                                              375        16,6         424        13,2           359 -15,5                 373       4,0
+                                      PRESTATIONS SOCIALES NETTES                               266        49,8         280         5,3           217 -22,2                 231       6,2
+                                        Prestations légales nettes                              258          ++         271         4,7           209 -23,0                 222       6,4
+                                          Prestations d'incapacité temporaire nettes             70         2,2          56 -20,5                  56        1,0             56       -1,0
+                                          Prestations d'incapacité permanente nettes            188          ++         215         14,1          152 -29,2                 166       9,2
+                                        Autres prestations nettes                                  7       36,6            9       24,5             9        0,5              9        1,7
+                                      TRANSFERTS NETS                                              5       -11,5           5         4,1            6        4,4              6        4,1
+                                          dont pénibilité                                          3       9,5             4       33,4            5       5,5               5       5,1
+                        MSA
+                                      CHARGES DE GESTION COURANTE                               101 -24,4               135        33,6           132       -2,0            133       0,6
+                     exploitants
+                                      AUTRES CHARGES NETTES                                        3 -34,1                 4       39,8             3 -23,3                   3       -5,0
+                                    PRODUITS NETS                                               324        -3,7         373         15,1          348 -6,9                  331 -4,8
+                                      COTISATIONS, CONTRIBUTIONS ET IMPÔTS NETS                 213         9,3         221         3,8           219      -1,2             216      -1,2
+                                        Cotisations sociales                                    209        11,5         220         5,2           215       -1,9            213       -1,3
+                                        Majorations et pénalités                                       1     ++            2         ++                1          --             1    -1,3
+                                        Cotisations prises en charge par l’État                    0           --          0            -           0             -           0             -
+                                        Impôts et taxes                                            4       -3,3            4        -2,1            4       -2,7              4       -2,4
+                                        Charges liées au non recouvrement                          -1          --          -4           --          -2       ++               -1 20,4
+                                      AUTRES PRODUITS NETS                                       111 -21,7              152        37,1           129 -15,1                 115 -11,0
+                                    RESULTAT                                                   -51                      -51                        -11                      -42
+                                      Cotisants                                                755         -9,5        677 -10,3                  638       -5,8            599       -6,0
+                                      Bénéficiaires                                         75 900          -7,1     70 391 -7,3               65 666       -6,7         61 455       -6,4
+                                    CHARGES NETTES                                              188        -0,2         154 -18,3                 142       -7,6            133       -6,1
+                                      PRESTATIONS SOCIALES NETTES                               187        -0,6         153        -18,1          141       -7,6            133       -6,1
+                                        Prestations légales nettes                              177        -5,3         170         -4,3          160       -5,5            152       -5,4
+                                          Prestations d'incapacité temporaire nettes                   1 -21,0                 1 -21,2                 1    14,3                 1     0,1
+                                          Prestations d'incapacité permanente nettes            176         -5,1        169         -4,2          159       -5,7            150       -5,5
+                                        Autres prestations nettes                                  9         ++          -17            --         -19 -13,5                 -19      0,0
+                      CANSSM
+                                      CHARGES DE GESTION COURANTE                                      1     ++                1        --             1     0,0                 1    0,0
+                                      AUTRES CHARGES NETTES                                        0           --          0            --          0        0,0              0       0,0
+
+
+
+
+                                                                                                                                                                                                 4.17 • Le risque AT-MP des autres régimes de base
+                                    PRODUITS NETS                                               188        -0,2         154 -18,3                 142 -7,6                  133      -6,1
+                                      COTISATIONS, CONTRIBUTIONS ET IMPÔTS NETS                    0       -8,0            0        9,4             0      -3,1               0 -3,2
+                                      TRANSFERTS NETS                                           181        -0,2         166         -8,5          153 -7,5                  144      -6,1
+                                        dont transfert venant du régime général                 181        -0,2         166        -8,5           153      -7,5             144      -6,1
+                                      AUTRES PRODUITS NETS                                         7        0,3          -12            --         -12     5,9               -11     6,0
+                                    RESULTAT                                                      0                     0                       0                        0
+                                      Cotisants                                           2 144 492        -2,0 2 151 694           0,3 2 154 694            0,1 2 155 194            0,0
+                                      Bénéficiaires                                       2 144 492        -2,0 2 151 694           0,3 2 154 694            0,1 2 155 194            0,0
+                                    CHARGES NETTES                                              221         8,7         234         5,7           244        4,5            252       3,3
+                                      PRESTATIONS SOCIALES NETTES                               212         9,7         225          6,1          235        4,6            243       3,4
+                                        Prestations légales nettes                              212         9,7         225          6,1          235        4,6            243       3,4
+                                          Prestations d'incapacité permanente nettes            212         9,7         225         6,0           235        4,7            243       3,4
+                                          Dotations nettes pour créances sur prestations et pertes 0           --          0         ++             0             --          0       0,0
+                      CNRACL
+                                      CHARGES DE GESTION COURANTE                                  9        7,5            9        4,3             9        1,6              9       0,0
+                                      AUTRES CHARGES NETTES                                            1       --          0            --          0 -48,8                   0       0,0
+                                    PRODUITS NETS                                               226         6,2         231         2,0           232      0,5              231 -0,5
+                                      COTISATIONS, CONTRIBUTIONS ET IMPÔTS NETS                 219         4,1         223          1,8          224      0,3              224      0,1
+                                        Cotisations sociales                                    219         4,1         223          1,8          224      0,3              224      0,1
+                                      AUTRES PRODUITS NETS                                         7         ++            8        7,6             8      6,8                7 -18,3
+                                    RESULTAT                                                      5 -46,4                 -3            --        -12       --              -21       --
+                                      Cotisants                                             111 690                  107 951                  104 713                   101 571
+                        SNCF          Bénéficiaires                                        405 092                  390 669                  377 492                   364 097
+                                    CHARGES NETTES                                               72         1,2          73         2,6            73 -0,5                   72      -1,2
+                       CNIEG        CHARGES NETTES                                              63         -0,2          65         3,2            67      2,2               67      0,5
+                                     Cotisants                                              30 317                   30 622                    29 961                    29 260
+                        ENIM         Bénéficiaires                                          82 005                   85 665                    81 273                    79 155
+                                    CHARGES NETTES                                               60         3,0          57         -5,3           57       1,1              57      0,0
+                                      Bénéficiaires                                           6 882                   6 652                     6 431                     6 250
+                                    CHARGES NETTES                                               54         2,5          54         0,0            54 -0,7                   54 -0,5
+                     RATOCEM
+                                    PRODUITS NETS                                                55         2,6          58         5,3            54 -6,7                   54 -0,5
+                                    RESULTAT                                                           1   11,6            4         ++             0       --                0        -
+                                      Cotisants                                              39 001                  41 835                    39 668                    27 257
+                        RATP          Bénéficiaires                                         103 393                 106 849                   104 451                    84 087
+                                    CHARGES NETTES                                               28         7,4          30         5,3            31       4,1              31      1,7
+                        BDF         CHARGES NETTES                                                 3       -3,6            3        -0,3            3       1,7               3      0,9
+                                      Bénéficiaires                                             203                     188                       178                       170
+                     Mairie Paris
+                                    CHARGES NETTES                                                     1 -10,9                 1    -6,8               1 -2,9                    1 -3,1
+                                      Cotisants                                                   0                       0                         0                         0
+                      AP Paris        Bénéficiaires                                             245                     237                       231                       223
+                                    CHARGES NETTES                                                     1   10,0                1    3,2                1 -2,5                    1 -1,8
+
+                    Source : DSS/SDEPF/6A et régimes de sécurité sociale
+
+
+
+
+                                                                                                               Les Comptes de la Sécurité Sociale - octobre 2025 • 199
+

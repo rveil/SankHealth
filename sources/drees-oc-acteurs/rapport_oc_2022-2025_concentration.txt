@@ -1,0 +1,131 @@
+===== Rapport OC 2022.xlsx (DREES, data.drees), feuille « 1.3 » =====
+Retour sommaire;;;;;;
+;Tableau 1.3 – Parts de marché des plus grands acteurs de la complémentaire santé en 2021;;;;;
+;Nombre d'organismes, et parts de marché en % des cotisations collectées;;;;;
+;Classement;Mutuelles;Entreprises d'assurance;Institutions de prévoyance;Parts de marché 2021;Parts de marché 2011
+;Top 10;4;3;3;40.7935086465228;29.345542132372
+;Top 20;7;10;3;57.7597419204278;44.733729577234
+;Top 50;22;19;9;78.3473958247788;68.7405836089467
+;Top 100;50;35;15;90.9366250076748;84.6466203500803
+;Note : Les plus grands organismes de 2021 ne sont pas nécessairement les mêmes que ceux de 2011.
+Lecture : Les 10 plus grands organismes en matière de chiffre d’affaires en santé (4 mutuelles, 3 institutions de prévoyance et 3 entreprises d'assurance en 2021, soit 2,4 % de l’ensemble des organismes) représentent 41 % des cotisations collectées en 2021. En 2011, les 10 plus grands organismes concentraient 29 % des cotisations collectées.
+Champ : Organismes assujettis à la taxe de solidarité additionnelle et contrôlés par l’ACPR au 31/12 de chaque année.
+Source : ACPR.;;;;;
+
+===== Rapport OC 2023.xlsx (DREES, data.drees), feuille « 1.6 » =====
+Retour sommaire;;;;;;
+;Tableau 1.6 – Parts de marché des plus grands acteurs de la complémentaire santé en 2022;;;;;
+;Nombre d'organismes, et parts de marché en % des cotisations collectées en santé;;;;;
+;Classement;Mutuelles;Entreprises d'assurance;Institutions de prévoyance;Parts de marché 2022;Parts de marché 2011
+;Top 10;3;4;3;41.2948697958372;29.2042650588048
+;Top 20;8;9;3;58.5202601006752;44.5183697663328
+;Top 50;22;18;10;77.9519464781837;68.4096485577636
+;Top 100;52;33;15;90.3586624013325;84.2391095003413
+;Ensemble du champ : 340 organismes;227;88;25;100;100
+;Note : Les plus grands organismes de 2022 ne sont pas nécessairement les mêmes que ceux de 2011.
+Lecture : En 2022, les 10 plus grands organismes en matière de chiffre d’affaires en santé (3 mutuelles, 4 entreprises d'assurance et 3 institutions de prévoyance) ont collecté 41 % de l'ensemble des cotisations en santé en 2022. En 2011, les 10 plus grands organismes avaient collecté 29 % des cotisations totales.
+Champ : Organismes d'assurance assujettis à la taxe de solidarité additionnelle au titre de leurs contrats santé (hors indemnités journalières) et contrôlés par l’ACPR au 31/12 de chaque année, hors mutuelles substituées (voir annexe 1).
+Source : ACPR, calculs DREES.;;;;;
+
+===== Rapport OC 2024.xlsx (DREES, data.drees), feuille « 1.6 » =====
+Retour sommaire;;;;;;
+;Tableau 1.6 – Parts de marché des plus grands acteurs de la complémentaire santé en 2023;;;;;
+;Nombre d'organismes, et parts de marché en % des cotisations collectées en santé;;;;;
+;Classement;Mutuelles;Entreprises d'assurance;Institutions de prévoyance;Parts de marché 2023;Parts de marché 2011
+;Top 10;3;4;3;41.5998821262502;29.2042650588048
+;Top 20;7;10;3;58.928550254507;44.5183697663328
+;Top 50;21;19;10;79.4460250027308;68.4096485577636
+;Top 100;51;34;15;91.7348782486132;84.2391095003413
+;Ensemble du champ : 336 organismes;224;87;25;100;100
+;Note : Les plus grands organismes de 2023 ne sont pas nécessairement les mêmes que ceux de 2011.
+Lecture : En 2023, les 10 plus grands organismes en matière de chiffre d’affaires en santé (3 mutuelles, 4 entreprises d'assurance et 3 institutions de prévoyance) ont collecté 42 % de l'ensemble des cotisations en santé en 2023. En 2011, les 10 plus grands organismes avaient collecté 29 % des cotisations totales.
+Champ : Organismes d'assurance assujettis à la taxe de solidarité additionnelle au titre de leurs contrats santé (hors indemnités journalières) et contrôlés par l’ACPR au 31/12 de chaque année, hors mutuelles substituées (voir annexe 1).
+Source : ACPR, calculs DREES.;;;;;
+
+===== Rapport OC 2025.xlsx (DREES, data.drees), feuille « 1.6 » =====
+;Tableau 1.6 – Parts de marché des plus grands acteurs de la complémentaire santé en 2024;;;;;
+;Nombre d'organismes, et parts de marché en % des cotisations collectées en santé;;;;;
+;Classement;Mutuelles;Entreprises d'assurance;Institutions de prévoyance;Parts de marché 2024;Parts de marché 2011
+;Top 10;3;4;3;40.7686414027345;29.2042650588048
+;Top 20;6;11;3;57.8324618545757;44.5183697663328
+;Top 50;21;19;10;79.4331087256526;68.4096485577636
+;Top 100;48;37;15;91.9144253676492;84.2391095003413
+;Ensemble du champ : 327 organismes;214;89;24;100;100
+;Note : Les plus grands organismes de 2024 ne sont pas nécessairement les mêmes que ceux de 2011.
+Lecture : En 2024, les 10 plus grands organismes en matière de chiffre d’affaires en santé (3 mutuelles, 4 entreprises d'assurance et 3 institutions de prévoyance) ont collecté 41 % de l'ensemble des cotisations en santé en 2024. En 2011, les 10 plus grands organismes avaient collecté 29 % des cotisations totales.
+Champ : Organismes d'assurance assujettis à la taxe de solidarité additionnelle au titre de leurs contrats santé (hors indemnités journalières) et contrôlés par l’ACPR au 31/12 de chaque année, hors mutuelles substituées (voir annexe 1).
+Source : ACPR, calculs DREES.;;;;;
+
+===== Rapport OC 2025.xlsx (DREES, data.drees), feuille « 1.7 » =====
+;Tableau 1.7 – Montant de cotisations en santé en 2024;;;
+;En milliards d’euros;;;
+;Type d'organismes complémentaires;Données de l'Urssaf Caisse nationale;Données issues des états comptables, prudentiels et statistiques collectés par l’ACPR;Écart
+(en %)
+;Mutuelles;20.19406505475;20.3492390942905;0.768414081661284
+;Entreprises d'assurance;17.23954951925;18.3329878976158;6.34261572290431
+;Institutions de prévoyance;7.617414166;7.80171504274;2.41946771862056
+;Ensemble;45.05102874;46.4839420346464;3.18064500350488
+;Note : Les cotisations présentées ici, pour les données de l'Urssaf Caisse nationale comme pour les données de l'ACPR, sont les cotisations émises nettes (voir glossaire) en santé (hors indemnités journalières).
+Lecture : En 2024, les mutuelles ont collecté 20,2 milliards d'euros d'après les données de l'Urssaf Caisse nationale et 20,3 milliards d'euros d'après les calculs de la DREES réalisés sur la base des états comptables, prudentiels et statistiques collectés par l'ACPR, soit un écart de 0,8 % entre les deux sources de données.
+Champ : Organismes d'assurance assujettis à la taxe de solidarité additionnelle au titre de leurs contrats santé (hors indemnités journalières).
+Source : Urssaf Caisse nationale, ACPR, calculs DREES.;;;
+
+===== Rapport OC 2025.xlsx (DREES, data.drees), feuille « 1.8 » =====
+;Tableau 1.8 – Nombre d'organismes et de groupes d'assurance présents sur le marché de l'assurance santé en 2024;;;;;;;
+;En nombre de groupes et d'organismes;;;;;;;
+;Catégorie;Type de
+la tête
+de groupe;Nombre
+de
+groupes;Nombre
+total
+d’organismes
+actifs en santé;dont Mutuelles;dont Entreprises
+d'assurance;dont Institutions
+de
+prévoyance;Part
+dans les
+cotisations
+santé (en %)
+;Non capitalistiques;UMG;5;18;18;0;0;15
+;Non capitalistiques;SGAM;11;46;18;19;9;28
+;Non capitalistiques;SGAPS;9;23;11;3;9;9
+;Capitalistiques;Mutuelle;4;6;5;1;0;1
+;Capitalistiques;Entreprise d'assurance;11;28;0;28;0;15
+;Capitalistiques;Institution de prévoyance;0;0;0;0;0;0
+;Capitalistiques;SGA;11;18;0;18;0;18
+;Ensemble des groupes;;51;139;52;69;18;85
+;Organismes indépendants;;;188;162;20;6;15
+;Ensemble des organismes;;;327;214;89;24;100
+;SGA : société de groupe d’assurance ; SGAM : société de groupe d’assurance mutuelle ; SGAPS : société de groupe assurantiel de protection sociale ; UMG : union mutualiste de groupe.
+1 - Pour des raisons de champ légèrement différent (mutuelles substituées notamment), le nombre total d’organismes est ici inférieur à celui présenté dans d’autres tableaux ou graphiques du présent ouvrage (pour plus de détails, voir annexe 1).
+Note : Les organismes complémentaires peuvent également faire partie d’autres types de groupes (notamment bancaires), non référencés dans ce tableau.
+Lecture : En 2024, les groupes actifs en santé et dont la tête de groupe est une mutuelle sont au nombre de 4, et contiennent 5 mutuelles et 1 entreprise d’assurance actives en santé.
+Champ : Organismes assujettis à la taxe de solidarité additionnelle (TSA) en 2024, et contrôlés par l’Autorité de contrôle prudentiel et de résolution (ACPR) au 31 décembre 2024, hors mutuelles substituées.
+Source : ACPR, calculs DREES.;;;;;;;
+
+===== Rapport OC 2025.xlsx (DREES, data.drees), feuille « 1.9 » =====
+;Graphique 1.9 – Parts des cotisations collectées par des organismes indépendants ou en groupe, par type d’organismes, en 2024;;;;
+;En % des cotisations collectées;;;;
+;Type d'organismes;Mutuelles;Entreprises d'assurance;Institutions de
+prévoyance;Ensemble
+;Organismes en groupe;71.0785863539352;97.2250807475085;90.5059957611594;84.6512406917714
+;Organismes indépendants;28.9214136460648;2.77491925249146;9.4940042388406;15.3487593082286
+;Lecture :  En 2024, 29 % des parts de marché (en matière de cotisations santé) des mutuelles ont été collectés par
+des mutuelles indépendantes, 71 % par des mutuelles faisant partie de groupes d’assurance.
+Champ :  Organismes assujettis à la taxe de solidarité additionnelle (TSA) en 2024 et contrôlés par l’Autorité 
+de contrôle prudentiel et de résolution (ACPR) au 31 décembre 2024, hors mutuelles substituées.
+Source : ACPR, calculs DREES.;;;;
+
+===== Rapport OC 2025.xlsx (DREES, data.drees), feuille « 2.3 » =====
+;Graphique 2.3 – Parts de marché en santé des trois catégories d’organismes;;;;;;;;;;;;;;;;;;;;;;;;
+;En % des cotisations collectées;;;;;;;;;;;;;;;;;;;;;;;;
+;Type d'organismes complémentaires;2001;2002;2003;2004;2005;2006;2007;2008;2009;2010;2011;2012;2013;2014;2015;2016;2017;2018;2019;2020;2021;2022;2023;2024
+;Mutuelles;58.8891728605812;58.2548081109132;57.6179694914058;57.3552676118592;57.3724980837477;57.0885789320116;56.519636967579;54.6657636491639;54.4276570805864;54.4529586780998;54.0247202413502;53.2776115694826;52.4669452263339;52.7337758740965;52.307587652216;51.2881665176617;50.3880648187173;49.8657439365298;49.137251719853;48.4983396479381;47.1742511798064;46.8224685914684;45.7519585657063;43.7769221016655
+;Entreprises d'assurance;20.3491786397811;23.046026486563;24.0718466298327;25.1007606324184;25.6583393541976;26.39939374897;26.6500644772524;28.0825739950662;28.5769988267512;29.1504922129362;29.399020185459;29.7918880940486;29.833258969544;29.6012316780505;30.0766959930587;30.6588567962891;31.5029747210037;32.6293146386117;33.8683821593764;34.9210407496463;35.5134966001676;35.7457669496031;36.8122107651178;39.4394001351079
+;Institutions de prévoyance;20.7616484996377;18.6991654025238;18.3101838787615;17.5439717557224;16.9691625620547;16.5120273190183;16.8302985551686;17.2516623557699;16.9953440926624;16.396549108964;16.5762595731908;16.9305003364688;17.6997958041222;17.6649924478528;17.6157163547252;18.0529766860492;18.108960460279;17.5049414248585;16.9943661207706;16.5806196024154;17.312252220026;17.4317644589286;17.4358306691761;16.7836777632264
+;Note : La source Fonds C2S ayant une plus grande profondeur historique que la source ACPR, les données ACPR ont été rétropolées pour les années avant 2011, sur la base des données du Fonds C2S.
+Lecture : En 2024, les cotisations collectées en santé par les mutuelles ont représenté 44 % de l'ensemble des cotisations collectées en santé par les trois types d'organismes complémentaires.
+Champ : Organismes d'assurance assujettis à la taxe de solidarité additionnelle (à partir de 2011) ou à la contribution CMU (avant 2011) au titre de leurs contrats santé (hors indemnités journalières). Parts de marché en matière de cotisations collectées.
+Source : Données ACPR, rétropolées avant 2011 sur la base des données du Fonds C2S, calculs DREES.;;;;;;;;;;;;;;;;;;;;;;;;
+

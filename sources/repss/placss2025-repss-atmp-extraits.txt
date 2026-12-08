@@ -1,0 +1,244 @@
+===== PLACSS 2025, annexe 1 REPSS AT-MP (édition 2026), page 22 du PDF =====
+1 • Données de cadrage
+
+
+
+
+1.2. Niveau de prise en charge des AT-MP
+1.2.1. Prise en charge des accidents du travail-maladies professionnelles et prestations en nature
+Lorsqu’un sinistre est reconnu comme ayant une origine             service et dans l’exercice des fonctions est présumé
+professionnelle, il ouvre droit à une prise en charge              imputable à l’employeur. De même, un accident de trajet
+spécifique, distincte de celle appliquée aux affections de         sur un itinéraire normal, dans un temps normal au regard
+droit commun. Cette prise en charge concerne à la fois les         des horaires de service.
+soins, les indemnités journalières et les rentes, ainsi que,
+le cas échéant, les dispositifs d’accompagnement
+associés.                                                          La procédure de reconnaissance des maladies
+                                                                   professionnelles est plus complexe. Elle se caractérise par
+Cette fiche présente les procédures de reconnaissance              une exposition habituelle à un risque sans qu'il ne soit
+des accidents et maladies professionnels (AT-MP) et les            possible de déterminer avec exactitude le lieu, le moment
+particularités de la prise en charge dans le secteur privé et      et la cause du sinistre.
+la fonction publique. Elle présente aussi les prestations en
+                                                                   Ainsi, une maladie est dite professionnelle si elle est la
+nature de la branche AT-MP.
+                                                                   conséquence directe de l'exposition d'un travailleur à un
+                                                                   risque physique, chimique ou biologique, ou résulte des
+La présomption d’imputabilité, contrepartie de                     conditions dans lesquelles il exerce son activité
+l’immunité civile de l’employeur                                   professionnelle. Lorsqu’un salarié pense être atteint d’une
+                                                                   maladie liée à son travail, il doit, après échange avec son
+La protection des salariés en cas d’accident du travail ou         médecin traitant, le déclarer à l’assurance maladie pour
+maladie professionnelle (AT-MP) est le premier risque qui          demander à en faire reconnaître le caractère
+a été assuré historiquement et cela, dès 1898. La loi du           professionnel. En cas de décès, les ayants droit peuvent
+9 avril 1898 relative aux responsabilités des accidents dont       également procéder à la déclaration. Deux situations
+les ouvriers sont victimes dans leur travail, prévoyait le         existent : pour certaines pathologies recensées dans des
+versement d’une indemnisation reposant sur le principe de          tableaux qui décrivent les symptômes, le type et les durées
+la réparation automatique en cas d’absence de                      d’exposition, le délai de prise en charge depuis la date de
+responsabilité de l’employé, application de la présomption         fin d’exposition ainsi que la liste des travaux, la
+d’imputabilité professionnelle. Cette indemnisation est            reconnaissance est automatique. En revanche, si la
+toutefois partielle, et son montant est forfaitaire ou             pathologie ne fait pas l’objet d’un tableau ou que l’assuré
+proportionnel au revenu, selon le niveau de l’incapacité.          n’en remplit pas les critères, un comité de médecins, le
+Cette indemnisation a été élargie aux maladies                     Comité Régional de Reconnaissance des Maladies
+professionnelles en 1919. Lorsque l’accident ou la maladie         Professionnelles (CRRMP) statue sur le caractère
+était suivi du décès de l’assuré, une pension était versée         imputable à l’activité professionnelle. Les pathologies non
+au conjoint, aux descendants ou ascendants dépendants              désignées dans les tableaux de maladies professionnelles
+du salarié. En outre, depuis 1919, à la suite d’un préjudice       doivent avoir entraîné un taux d’incapacité permanente
+imputé au milieu professionnel, les salariés ont droit à la        prévisible d’au moins 25 % au moment de la demande ou
+prise en charge totale de leurs soins. Ils peuvent en plus         le décès pour pouvoir faire l’objet d’une saisine du
+bénéficier du versement d’indemnités journalières en cas           CRRMP. Le processus de reconnaissance, à compter de
+d’incapacité temporaire.                                           la soumission d’un dossier réglementairement complet, est
+La prise en charge des AT-MP aujourd’hui résulte d’un              de quatre mois pour les pathologies remplissant les
+compromis historique entre organisations de salariés et            critères d’un tableau, huit mois pour les autres.
+d’employeurs :      en    échange      d’une    présomption
+d’imputabilité au travail des accidents ou maladies,               Les prestations en nature versées au titre des
+l’employeur bénéficie d’une immunité civile, sauf en cas de
+faute intentionnelle ou inexcusable (FIE), et l’assuré peut
+                                                                   AT-MP aux salariés du privé
+bénéficier d’une réparation partielle du préjudice subi.           Pour les salariés du privé, il existe schématiquement deux
+                                                                   types de prestations prises en charge par la branche AT-
+                                                                   MP : les prestations en nature, y compris celles exécutées
+La procédure de reconnaissance d’accident du                       en établissement, et les prestations en espèces.
+travail, de trajet ou de maladie professionnelle                   Les prestations en nature correspondent aux frais
+                                                                   médicaux liés au sinistre reconnu comme relevant d’un
+Les salariés peuvent être victimes d'un accident du travail        accident du travail, de trajet ou d’une maladie
+ou de trajet. L'employeur doit, comme le salarié, effectuer        professionnelle. Le taux de couverture par l’assurance AT-
+des démarches auprès de l'assurance maladie afin de faire          MP est supérieur au taux de couverture de droit commun
+reconnaitre le caractère professionnel de l'accident et            de l’assurance maladie.
+déclencher la prise en charge des soins par la branche AT-         Sont ainsi couverts à 100 % :
+MP. Le délai total de reconnaissance d’un accident du
+travail (ou d’un accident de trajet) est d’un mois dans les            •   les soins de ville (consultations médicales,
+cas simples (sans contestation de l’employeur ou                           radiographies, examens de laboratoire, etc.). Ainsi, la
+demande de contrôle de la caisse primaire d’assurance                      consultation d’un médecin généraliste de secteur 1,
+maladie). Depuis 2019, il est de quatre-vingt-dix jours                    facturée 30 €, est prise en charge dans le droit
+francs dans les cas complexes.                                             commun par l’assurance maladie à hauteur de 19 €
+Dans la fonction publique, des dispositifs comparables                     et en totalité pour une victime d’AT-MP ;
+existent : l’accident du travail est dit « accident de                 •   l'hospitalisation : le forfait journalier, habituellement
+service » pour les agents titulaires et stagiaires. Un                     dû par l’assuré pour chaque journée d'hospitalisation,
+accident survenu sur le lieu de travail, pendant le temps de
+
+
+20 • Rapport d'évaluation des politiques de sécurité sociale - AT-MP
+
+===== PLACSS 2025, annexe 1 REPSS AT-MP (édition 2026), page 23 du PDF =====
+                                                                                                               1 • Données de cadrage
+
+
+
+      et d’un montant de 20 € par jour, est pris en charge              Ces prestations représentent 87 % des prestations nettes
+      en cas d’AT-MP ;                                                  servies en 2025 pour un total de 10,3 Md€ au régime
+ •    les transports sanitaires médicalement justifiés.                 général.
+                                                                        La branche ne se limite pas à ces prestations, elle finance
+Sont couverts à 150 % :
+                                                                        également des dispositifs de prévention, tels que le
+ •    les prothèses dentaires ;                                         Compte professionnel de prévention (C2P), ainsi que
+ •    certains produits d'appareillage comme les fauteuils              l’allocation de cessation anticipée d’activité des travailleurs
+      roulants ou le petit appareillage orthopédique, dès               de l’amiante (ACAATA). Par ailleurs, les salariés atteints
+      lors qu’ils sont médicalement justifiés, liés à la                d’une pathologie liée à l’amiante peuvent obtenir, en plus
+      nécessité du traitement et inscrits sur une liste de              de la réparation pour IP versée par la branche AT-MP, une
+      produits et prestations.                                          indemnisation complémentaire auprès du FIVA, destinée à
+                                                                        couvrir l’ensemble de leurs préjudices selon le principe de
+                                                                        la réparation intégrale, fonds financé par la branche ATMP.
+Ces prestations représentent 8 % de l’ensemble des
+prestations nettes servies par la branche AT-MP pour les
+salariés du régime général en 2025 pour un total de plus                Le risque AT-MP dans la fonction publique
+de 0,9 Md€.
+                                                                        Les fonctionnaires bénéficient, du fait de leur statut, d’un
+En 2020, dernière année disponible, les frais médicaux
+                                                                        régime spécial de prise en charge défini par l’article 21 bis
+(dépenses de ville hors produits de santé) représentent
+                                                                        de la loi du 13 juillet 1983.
+près de deux tiers des prestations en nature
+(cf. Graphique 1).                                                      Un fonctionnaire victime d’un accident de service, de trajet,
+                                                                        ou d’une maladie professionnelle, a le droit, s’il est par
+Les médicaments les plus consommés sont les
+                                                                        conséquent dans l’incapacité d’exercer ses fonctions, à un
+analgésiques, comme dans l’ensemble de la population,
+                                                                        congé pour invalidité temporaire imputable au service
+au premier rang desquels le paracétamol représente à lui
+                                                                        (Citis). Il ne perçoit pas d’indemnités journalières (IJ), mais
+seul 13 % du montant remboursé et 19 % des délivrances
+                                                                        il continue à recevoir l'intégralité de sa rémunération : son
+de médicaments (en 2020).
+                                                                        traitement indiciaire, son supplément familial de traitement,
+Les prestations en espèces correspondent aux revenus de                 et ses primes et indemnités. Il conserve également ses
+remplacement versés en situation d’incapacité temporaire                droits à avancement d’échelon et de grade. De plus,
+(indemnités journalières versées en cas d’arrêt de travail)             pendant cette période, il conserve ou acquiert ses droits
+ou en situation d’incapacité permanente (indemnité en                   sociaux : par exemple, les périodes sont prises en compte
+capital ou rentes).                                                     pour la constitution et la liquidation des droits à retraite.
+
+  Graphique 1 ● Répartition des prestations en nature AT-MP pour les salariés du régime général, en 2020
+       en %
+  100
+               10                  10                 9                  9
+   90                                                                                  Pharmacie
+
+     80           24                      18
+                                                                                          27
+                                                                   33
+     70                                                                                                    Frais d'hospitalisation
+     60
+     50
+                                                                                                           Frais médicaux
+     40
+                  67                      71
+     30                                                                                   64
+                                                                   58
+     20
+     10
+     0
+          Accidents de travail Accidents de trajet             Maladies               Ensemble
+                                                           professionnelles
+
+Source : Cnam-DRP. Cette donnée n’est pas disponible pour les années les plus récentes.
+Note : Les frais médicaux recouvrent les dépenses de ville hors produits de santé.
+
+
+
+Organisme responsable de la production de l’indicateur : DSS
+
+
+
+
+                                                                  Rapport d'évaluation des politiques de sécurité sociale - AT-MP • 21
+
+===== PLACSS 2025, annexe 1 REPSS AT-MP (édition 2026), page 24 du PDF =====
+1 • Données de cadrage
+
+
+
+1.2.2. Prestations indemnisant l’incapacité temporaire : indemnités journalières versées par la
+branche AT-MP
+
+A la suite d’un sinistre dont l’origine professionnelle est                longue durée). Les IJ AT-MP sont soumises au taux
+reconnue, qui donne lieu à une incapacité temporaire                       de CSG de 6,2 %, à un taux de CRDS de 0,5 % et ne
+nécessitant un arrêt de travail, les assurés peuvent                       sont fiscalisées qu’à hauteur de 50 % ;
+bénéficier d’une prise en charge spécifique. Cette fiche
+présente les prestations indemnisant cette incapacité
+                                                                       •   En conditions d’accès : dans le cadre d’une prise
+temporaire liée à un accident du travail, un accident de                   en charge en AT-MP, il n’est pas exigé d’ancienneté
+trajet ou à une maladie professionnelle, et plus                           de cotisation. Alors qu’un délai de carence de 3 jours
+précisément les indemnités journalières AT-MP.                             existe pour un IJ maladie, l’IJ AT-MP est versée dès
+                                                                           le premier jour.
+
+Des indemnités journalières (IJ) AT-MP plus
+favorables que les IJ maladie
+                                                                   Depuis 2024, les indemnités journalières sont le
+En cas d'arrêt de travail médicalement constaté, et pour           premier poste de dépenses de la branche AT-MP
+compenser la perte de salaire, les assurés perçoivent des
+indemnités journalières (IJ).                                      En 2025, 5,5 Md€ d’IJ ont été versés par la branche AT-
+Il existe plusieurs valorisations pour les IJ AT-MP :              MP du régime général, soit une augmentation de 11 % par
+                                                                   rapport à 2024. Cette même année, elles représentent
+ •   les « IJ normales » versées pour les 28 premiers              34 % des charges nettes de la branche AT-MP, et 46 %
+                                                                   des prestations nettes versées par la branche. Auparavant
+     jours d’arrêt - 60 % du salaire journalier de base ;
+                                                                   second poste de dépense, les IJ AT-MP constituent depuis
+ •   les « IJ majorées » qui interviennent à partir du 29e         2024 le premier poste de dépense de la branche AT-MP
+     jour - 80 % du salaire journalier de base ;                   devant les prestations indemnisant les incapacités
+ •   les « IJ temps partiel » qui indemnisent les situations       permanentes. L’IJ journalière moyenne est de 57,3 €
+     de reprise en travail aménagé ou à temps partiel ;            en 2024. Les maladies professionnelles, représentent
+ •   les « indemnités temporaires d’inaptitude » (ITI) qui         23 % des dépenses, les accidents du travail, 66 %, et les
+     sont versées entre le moment où un travailleur est            accidents de trajets, 10 %.
+     déclaré inapte à son poste dans l’entreprise par un           En 2024, 75 % des accidents de travail ont donné lieu au
+     médecin et son reclassement, la loi donnant un délai          versement d’IJ AT-MP avecune durée moyenne de
+     d’un mois à l’employeur pour proposer un                      75 jours (74 jours pour les arrêts de trajets). Deux-tiers des
+     reclassement.                                                 maladies professionnelles ont donné lieu au versement
+                                                                   d’IJ AT-MP avec une durée moyenne nettement
+Pour les IJ « temps partiel » et les ITI, les règles               supérieure à celle en cas d’accident de travail (231 jours).
+d’indemnisation sont les mêmes que pour les IJ                     Tous risques AT-MP confondus (maladie professionnelle,
+« normales » et « majorées ». Pour les IJ « temps                  travail et travail), l’IJ moyenne s’établit à 82,4 jours en
+partiel », la CPAM peut toutefois réduire l’indemnisation de       2024.
+l’IJ en fonction de la rémunération perçue par le salarié au       En 2024, les sinistres avec moins de 3 mois d’arrêt
+cours de son temps partiel.                                        cumulés représentent 65 % des sinistres avec IJ pour
+Lorsque l’origine de cet arrêt de travail est imputée au           15 % des jours d’IJ versés. A l’inverse, les sinistres avec
+milieu professionnel, les IJ versées sont plus favorables à        plus d’un an d’arrêt cumulé représentent 17 % des
+l’assuré que les IJ versées pour un sinistre dont l’origine        sinistres avec IJ et près de 54 % des jours d’IJ versés. La
+n’est pas professionnelle :                                        hausse du nombre d’IJ AT-MP (6 % par rapport à 2023)
+ •   En      montant :       en    l’absence    d’imputation       s’explique à 35 % par la contribution des sinistres, dont la
+     professionnelle du sinistre, l’IJ d’assurance maladie         durée d’arrêt est d’un à deux ans, à 35 % par la
+                                                                   contribution des sinistres de deux à trois ans et à 16 % par
+     est calculée sur 50 % du gain journalier de base. En
+                                                                   la contribution des sinistres de trois ans et plus.
+     ATMP, le calcul intègre 60 % du salaire journalier de
+                                                                   Parmi les montants d’IJ versées en 2024, 82 % étaient des
+     base pendant les 28 premiers jours et 80 % au-delà.
+                                                                   « IJ majorées » ; 13 % des « IJ normales ». 4 % des
+     Le plafond de salaire pris en compte dans la
+                                                                   montants étaient versés au titre de la reprise en travail
+     détermination du SJR est également plus élevé en              aménagé ou à temps partiel et 1% correspondent à des
+     AT-MP (équivalent 6,6 SMIC contre 1,4 SMIC en                 l’indemnités temporaire d’inaptitude (ITI). (cf. graphique 1).
+     maladie) ;                                                    Les secteurs dont les montants d’IJ sont les plus élevés
+ •   En durée : l’assurance maladie verse au maximum               sont les secteurs ayant une sinistralité AT-MP forte et un
+     12 mois d'IJ par période de 3 ans consécutifs. Dans           grand nombre de salariés exposés. Les travaux de
+     le cadre d’une prise en charge en ATMP, le                    construction spécialisés occupent la première place (10 %
+     versement des IJ est prolongé jusqu’à consolidation           des montants en 2024, suivis par le secteur du commerce
+     de la situation de la personne, sans limite de                de détail (8 %) et les transports terrestres (7 %).
+     durée jusqu’en 2027 (date à partir de laquelle elle           Les bénéficiaires d’IJ AT-MP ont en moyenne 40,1 ans en
+     sera fixée à 4 ans) ;                                         2024. Les bénéficiaires de plus de 55 ans représentent
+ •   En matière de prélèvements sociaux et de                      21 % des sinistres avec IJ contre 32 % des montants d’IJ
+     fiscalité : les IJ versées par l’assurance maladie sont       et, à l’inverse, les bénéficiaires de moins de 30 ans
+     soumises à la contribution sociale généralisée (CSG           représentent 22 % des sinistres et 10 % des IJ.
+     - taux réduit à 8,3 %), à la contribution pour le
+     remboursement de la dette sociale (CRDS - 0,5 %) et
+     à l’impôt sur le revenu (sauf en cas d’affection de
+
+
+22 • Rapport d'évaluation des politiques de sécurité sociale - AT-MP
+
