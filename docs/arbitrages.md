@@ -4,7 +4,7 @@ Session d'arbitrage du 8 décembre 2026, sur la branche `claude/arbitrages`. Ell
 
 Points écartés de l'inventaire parce qu'ils sont déjà tranchés : ceux qu'une entrée ultérieure du journal règle, et les décisions prises avec la session principale (0.23.0, 0.24.0, financeurs, exercice coordonné, mentions restrictives de reproduction des CHU et des SFCR). Les points de `docs/cible-industrielle.md` (§ 9) ne sont pas repris : ils relèvent de la DREES, d'experts du SNDS, d'un juriste ou d'un décideur, pas de l'auteur du site.
 
-Inventaire : 16 points en quatre séries (données et méthodes ; sources et libellés ; interface ; documentation).
+Inventaire : 16 points en quatre séries (données et méthodes ; sources et libellés ; interface ; documentation), puis une série sur les textes de la démo ; après la fusion de main (0.28.0 et 0.29.0), 10 points nouveaux en deux séries.
 
 ## Décisions
 
@@ -26,6 +26,10 @@ Inventaire : 16 points en quatre séries (données et méthodes ; sources et lib
 | 8 déc. 2026 | Fiches à valider : audioprothésistes, grossistes-répartiteurs, centrales d'achat | non daté (`data/textes.json`) | Audioprothésistes et centrales validées ; grossistes gardés à valider | Fait ici : `a_valider` retiré des fiches `audio` et `centrales` ; assertion `audio.a_valider` retirée de `tests/donnees.test.mjs` (364 tests passent). À faire : sourcer la marge brute des grossistes-répartiteurs (« de l'ordre de 7 % », hypothèse), par exemple rapports de la CSRP ou de l'Autorité de la concurrence, puis retirer `a_valider`. |
 | 8 déc. 2026 | Journal publié en entier sur la page « Versions » (rubriques techniques et points « à valider » compris) | 0.25.0 | Validé tel quel | Rien. |
 | 8 déc. 2026 | Textes des douze étapes de la démo, phrases « À essayer », choix des CHU et CHR pour le niveau 2 | 0.17.0 (étapes réécrites en 0.21.0 et 0.22.0) | Étapes 4 à 12 validées, CHU et CHR compris ; étapes 1 et 3 non contestées ; étape 2 complétée par les niveaux de financeurs | Fait ici : phrase ajoutée à l'étape « Qui paie » (`data/parcours.json`) : « Zoomer sur un financeur le décompose, niveau par niveau : la Sécurité sociale en régimes (branche AT-MP du régime général comprise), l’État et les collectivités en AME et autres dépenses, les organismes complémentaires en familles d’organismes. » (364 tests passent). À faire : adapter la commande de l'étape 9 au bouton « ? » des colonnes grisées ; régénérer les captures de la démo. |
+| 8 déc. 2026 | Principaux organismes complémentaires : clé R0310 / prestations de la famille (DREES), part 2024 reconduite en 2025 ; un seul organisme nommé pour les mutuelles et les entreprises d'assurance ; rang de Klesia Prévoyance non vérifié | 0.29.0 | Validé ; rangs non vérifiés signalés | À faire : vérifier que les fiches des familles et de Klesia disent que les rangs ne sont pas vérifiés (Klesia : déjà dit ; mutuelles et entreprises d'assurance : rangs 2 à 5) ; poursuivre la recherche (Apicil Prévoyance, MGEN 2021-2023, CNP, Allianz). |
+| 8 déc. 2026 | Libellés courts « Malakoff Humanis », « Autres IP », « Autres assurances » | 0.29.0 | « Autres IP » devient « Autres inst. de prévoyance » ; les deux autres sont validés | Fait ici : `data/consommation.json` (reste `amc_ip_autres`, champ `court`) ; 384 tests passent. À faire : régénérer les captures `docs/captures/financeurs/` concernées. |
+| 8 déc. 2026 | Vue détaillée des financeurs : « Sécurité sociale » et « État et collectivités » gardés ; zoomer sur « Sécurité sociale » ouvre le zoom du financeur entier, État compris | 0.29.0 | Validé tel quel | Rien. |
+| 8 déc. 2026 | Libellé du premier niveau de la fenêtre « i » des financeurs ; survol suspendu aussi après un changement de niveau au clavier | 0.29.0 | Validés tels quels | Rien. |
 
 ## À faire (session principale)
 
@@ -38,6 +42,7 @@ Inventaire : 16 points en quatre séries (données et méthodes ; sources et lib
 7. Limites : point « Niveaux des financeurs », puis retrait de `a_valider` (données et test).
 8. Grossistes-répartiteurs : source de la marge brute, puis retrait de `a_valider`.
 9. Démo : commande de l'étape 9 alignée sur le bouton « ? » ; captures de la démo régénérées (étape 2 allongée).
+10. Organismes complémentaires : rangs non vérifiés signalés dans les fiches ; captures des financeurs régénérées (« Autres inst. de prévoyance »).
 
 ## Points reportés
 
