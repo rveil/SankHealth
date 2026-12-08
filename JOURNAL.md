@@ -2,6 +2,14 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.31.4 — 8 décembre 2026
+
+Contrôle des chiffres de la 0.31.0, structures d'exercice coordonné (détail : `docs/controles/2026-12-08.md`, huitième lot). Seules des dates de contrôle changent.
+
+- **Conformes** : trente-huit chiffres sur quarante — repères des fiches (ACI des maisons de santé 2018 à 2024, Cour des comptes, Sénat, rapport « Charges et produits », Open DAMIR), financement des cinq membres et total de la catégorie, profils d'emploi des centres, montants du point « centres de santé » de la page des écarts.
+- **Open DAMIR, par sondage** : un mois retéléchargé (même empreinte), recalculé de façon indépendante au centime près ; synthèses annuelles reproduites à l'identique ; retraits chez les généralistes et les chirurgiens-dentistes conformes, financeur par financeur.
+- **Restent non contrôlés** : profils d'emploi des maisons de santé et des CPTS (convention, faute de source) et archive des poids du prototype.
+
 ## 0.31.3 — 8 décembre 2026
 
 Arbitrages de l'auteur sur les points « à valider » de la 0.31.0, structures d'exercice coordonné (détail : `docs/arbitrages.md`). Données inchangées.
