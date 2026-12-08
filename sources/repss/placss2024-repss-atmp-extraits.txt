@@ -1,0 +1,152 @@
+===== PLACSS 2024, annexe 1 REPSS AT-MP (édition 2025), page 20 du PDF =====
+1 • Données de cadrage
+
+
+
+
+1.2. Niveau de prise en charge des AT-MP
+1.2.1. Modalités et montants moyens de prise en charge
+Cette fiche présente les principes de reconnaissance                   automatique. En revanche, si la pathologie ne fait pas
+des accidents et maladies professionnels dans le                       l’objet d’un tableau ou que l’assuré n’en remplit pas les
+secteur privé et la fonction publique.                                 critères, un comité d’experts, le Comité Régional de
+                                                                       Reconnaissance des Maladies Professionnelles
+                                                                       (CRRMP) statue sur le caractère imputable à l’activité
+La procédure de reconnaissance en accident du                          professionnelle. Les pathologies non désignées dans
+travail, accident de trajet ou maladie                                 les tableaux de maladies professionnelles doivent avoir
+professionnelle                                                        entraîné un taux d’incapacité permanente prévisible
+                                                                       d’au moins 25 % au moment de la demande ou le décès
+Les salariés peuvent être victimes d'un accident du                    pour pouvoir faire l’objet d’une saisine du CRRMP. Le
+travail ou de trajet. L'employeur doit, comme le salarié,              processus de reconnaissance, à compter de la
+effectuer des démarches auprès de l'assurance maladie                  soumission d’un dossier réglementairement complet,
+afin de faire reconnaitre le caractère professionnel de                est de quatre mois pour les pathologies remplissant les
+l'accident et déclencher la prise en charge des soins par              critères d’un tableau, huit mois pour les autres.
+la branche AT-MP. Le délai total de reconnaissance
+d’un accident du travail (ou d’un accident de trajet) est              Les     statistiques   comparées     des     délais   de
+d’un mois dans les cas simples (sans contestation de                   reconnaissance montrent un allongement des délais
+l’employeur ou demande de contrôle de la caisse                        moyens sur l’ensemble du champ entre 2020 et 2021,
+primaire d’assurance maladie). Depuis 2019, il est de                  imputable à la crise sanitaire et à l’adaptation de la
+quatre-vingts jours dans les cas « complexes ».                        règlementation pendant cette période d’exception.
+Dans la fonction publique, des dispositifs comparables                 ..Entre 2021 et 2023, le délai moyen de reconnaissance
+existent : l’accident de travail est dit « accident de                 reste stable pour les accidents du travail et diminue de
+service » pour les titulaires ou stagiaires mais pas pour              6 jours côté maladies professionnelles la dernière
+les non titulaires. Un accident survenu sur le lieu,                   année. (Rapport de gestion Cnam-TS)
+pendant le temps de service et dans l’exercice des
+fonctions est présumé imputable à l’employeur. De
+même, un accident de trajet sur un itinéraire normal,                  Les prestations en nature versées au titre des
+dans un temps normal par rapport aux horaires de                       AT-MP aux salariés du privé
+services est reconnu imputable à l’employeur.
+                                                                       Il existe schématiquement deux types de prestations :
+                                                                           •    Les prestations en nature et prestations
+La procédure de reconnaissance des maladies                                     exécutées      en       établissement,      qui
+professionnelles est plus complexe. Elle se caractérise                         correspondent aux divers frais médicaux :
+par une exposition habituelle à un risque sans qu'il ne                         consultations,    médicaments,      examens,
+soit possible de déterminer avec exactitude le lieu, le                         analyses, hospitalisations, prothèses etc. Ces
+moment et la cause du sinistre.                                                 prestations représentent 9 % de l’ensemble
+Ainsi, une maladie est dite professionnelle si elle est la                      des prestations nettes servies par la branche
+conséquence directe de l'exposition d'un travailleur à un                       AT/MP en 2024 pour un total de 1,1 M€.
+risque physique, chimique ou biologique, ou résulte des
+                                                                           •     Les prestations en espèces, revenus de
+conditions dans lesquelles il exerce son activité
+                                                                                 remplacement en situation d’incapacité
+professionnelle. Lorsqu’un salarié pense être atteint
+                                                                                 temporaire (indemnités journalières versées
+d’une maladie liée à son travail, il doit, après échanges
+                                                                                 en cas d’arrêt de travail) ou en situation
+avec son médecin traitant, le déclarer à l’assurance
+                                                                                 d’incapacité permanente (rentes). Ces
+maladie pour demander à en faire reconnaître le
+                                                                                 prestations représentent 86 % des prestations
+caractère professionnel. En cas de décès, les ayants
+                                                                                 nettes servies en 2024 pour un total de 9,6 M€
+droit peuvent également procéder à la déclaration. Deux
+situations existent : pour certaines pathologies                       D’autres prestations sont versées par la branche, par
+recensées dans des tableaux qui décrivent les                          exemple au titre des actions prévention (C2P…) ou des
+symptômes, le type et les durées d’exposition, ainsi que               allocations ACAATA.
+le délai depuis l’exposition, la reconnaissance est
+
+
+
+
+18 • Rapport d'évaluation des politiques de sécurité sociale - AT-MP
+
+===== PLACSS 2024, annexe 1 REPSS AT-MP (édition 2025), page 21 du PDF =====
+                                                                                                                   1 • Données de cadrage
+
+
+
+  Graphique 1 ● Répartition des prestations en nature AT-MP pour les salariés du régime général, en 2020
+         en %
+  100
+                   10                        10                        9                      9
+   90                                                                                                          Pharmacie
+
+   80              24                        18
+                                                                                             27
+                                                                      33
+   70                                                                                                          Frais d'hospitalisation
+   60
+   50
+                                                                                                               Frais médicaux
+   40
+                   67                        71
+   30                                                                                        64
+                                                                      58
+   20
+   10
+    0
+         Accidents de travail Accidents de trajet                Maladies                 Ensemble
+                                                             professionnelles
+
+Source : Cnam-DRP. Cette donnée n’est pas disponible pour les années les plus récentes.
+
+
+En 2020, dernière année disponible, les frais médicaux                     ou supérieur à 10 % ont droit à une rente viagère. Cette
+représentent près de deux tiers des prestations en nature                  dernière est calculée sur la base du salaire des 12 mois
+(cf. Graphique 1).                                                         précédant l’arrêt de travail consécutif à l’accident du travail
+Les médicaments les plus consommés sont les                                ou la maladie professionnelle. Elle ne peut pas être
+analgésiques, comme dans l’ensemble de la population,                      calculée sur un montant inférieur au salaire minimal des
+au premier rang desquels le paracétamol représente à lui                   rentes (21 327,85 € depuis le 1er avril 2025). Le salaire
+seul 13 % du montant remboursé et 19 % des délivrances                     précédent de l’assuré est pris en compte totalement
+de médicaments.                                                            jusqu’à 2 fois ce seuil, la fraction de salaire entre 2 et 8 fois
+                                                                           ce seuil est prise en compte à hauteur d’un tiers, la
+Les indemnités journalières (IJ) et rentes de                              rémunération au-delà de 8 fois ce seuil n’est pas prise en
+victimes versées aux salariés du privé                                     compte.
+
+En cas d'arrêt de travail médicalement constaté dû à un                    Avec 4,6 Md€ en 2024 sur le champ du régime général, les
+accident du travail, et pour compenser la perte de salaire,                prestations liées à l’incapacité permanente (IP) constituent
+les assurés perçoivent des indemnités journalières (IJ).                   l’un des principaux postes de dépenses de l’Assurance
+Celles-ci correspondent à 60 % du salaire journalier de                    Maladie - Risques Professionnels des salariés. 56 % de
+base pendant 28 jours et 80 % au-delà.                                     ces montants sont versés à la suite d’un accident du
+                                                                           travail, 16 % d’un accident de trajet, 28 % d’une maladie
+En 2024, 5,0 Md€ ont été versés au titre de la branche AT-
+                                                                           professionnelle.
+MP du régime général à ce titre, soit 34 % des charges
+nettes de la branche, et 44 % des prestations nettes                       Ces prestations peuvent être :
+versées par la branche.                                                         -    des rentes servies à des victimes (70 % des
+En moyenne, trois quarts des accidents de travail de 2023                            montants en 2023),
+ont donné lieu au versement d’au moins une IJ (ou                               -    des rentes servies à des ayants droit (28 % des
+prestation en espèces). Pour chacun d’eux, 71 jours                                  montants en 2023), c’est-à-dire du conjoint ou
+d’indemnités journalières sont en moyenne versés (au                                 des enfants,
+cours de l’année civile de l’accident ou des années                             -    et des indemnités en capital.
+ultérieures). Deux-tiers des maladies professionnelles ont
+donné lieu à versement d’IJ, le nombre de jours moyen par                  Parmi les nouveaux bénéficiaires d’une incapacité
+assuré étant nettement supérieur (229.                                     permanente, en 2023, près de 60% donnent lieu au
+                                                                           versement d’indemnités en capital. Cela ne représente
+                                                                           néanmoins que 2 % des montants en 2023. A l’inverse,
+Après la consolidation de l’état résultant d’un accident du                des taux d’IP supérieurs ou égaux à 40 % concernent
+travail ou d’une maladie professionnelle, si les séquelles le              moins de 5 % des nouveaux bénéficiaires, mais plus de
+justifient, un taux d'incapacité permanente (IP) est attribué              40% des coûts. Le risque AT concerne 65 % des rentes
+à l’assuré par un médecin-conseil. Il ouvre droit à une                    payées ou régularisées en 2023, et 47 % des nouvelles
+indemnité en capital ou à une rente. Après le décès de                     rentes de l’année. A l’inverse, le risque MP ne concerne
+l’assuré, ses ayants droit peuvent eux aussi bénéficier                    que 21 % de l’ensemble des rentes payées ou régularisées
+d’une aide financière.                                                     en 2023, mais 45 % des nouvelles rentes.
+Si le taux d'incapacité permanente est inférieur à 10 %,
+l’assuré perçoit une indemnité en capital, versée en une
+seule fois, forfaitaire selon le taux d’incapacité et fixée par
+décret. Pour un taux d’incapacité de 5 %, elle est ainsi de
+2 277,57 € depuis le 1er avril 2025 (ameli.fr). Les
+personnes dont le taux d’incapacité permanente est égal
+
+
+                                                                      Rapport d'évaluation des politiques de sécurité sociale - AT-MP • 19
+
