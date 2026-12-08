@@ -2,6 +2,19 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.38.0 — 8 décembre 2026
+
+Vue ONDAM : honoraires en clinique et écarts nommés d’après leur contenu ; transfert de portefeuille des complémentaires (suites de la revue de cohérence, arbitrages de l’auteur du 8 décembre 2026). CSBM et totaux par financeur inchangés.
+
+- **Honoraires des praticiens libéraux en clinique** : comptés avec les cliniques dans la CSBM, ils sont rangés avec les médecins libéraux en soins de ville dans la vue ONDAM, comme l’ONDAM le fait vraisemblablement (estimation sur indices : tableaux 3 et 4 du rapport de mai 2026 de la Commission des comptes de la sécurité sociale ; indicateur du REPSS « Maladie », annexe 1 du PLACSS 2025).
+- **Écarts de la vue ONDAM nommés d’après leur contenu**, sourcé par la DREES (édition 2026, annexes 1 et 2) : « Soins de ville hors CSBM » (soins infirmiers et de kinésithérapie aux personnes dépendantes, actes de prévention, nets d’éléments en sens inverse) ; « Déficit hospitalier et autres écarts » (la CSBM compte les soins financés par le déficit des hôpitaux publics, l’ONDAM les seuls versements de l’Assurance Maladie) ; « Établissements hors CSBM » en 2021 et 2022, quand l’écart change de sens. Les fiches donnent les montants sourcés en « dont », sans décomposer l’écart.
+- **Organismes complémentaires** : le saut des entreprises d’assurance en 2024 tient en partie au transfert du portefeuille santé de La Mutuelle Générale vers LMG Assurances (DREES, rapport 2025 sur les organismes complémentaires, fiche 2.1) ; point d’écart réécrit (part du transfert dans la CSBM non publiée), fiches des familles complétées.
+- **Diagramme** : libellés des nœuds d’écart ajustés à la place disponible, avec des formes courtes.
+- **Textes** : Lisez-moi (resserré pour tenir en deux pages imprimées), Limites, point d’écart ONDAM-CSBM et fiches mis à jour.
+- **À valider par l’auteur** :
+  - formes courtes affichées quand la place manque : « Hors CSBM » et « Déficit et autres » ;
+  - statut « estimé » des postes « Médecins libéraux » et « Établissements privés » de la vue ONDAM.
+
 ## 0.37.0 — 8 décembre 2026
 
 Accords des maisons de santé et des CPTS au titre de l’exercice (session de recherche dédiée, note `docs/recherche/aci-structures.md` ; arbitrages de l’auteur du 8 décembre 2026). CSBM et totaux par financeur inchangés.

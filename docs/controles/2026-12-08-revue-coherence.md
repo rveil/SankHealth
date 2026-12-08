@@ -194,7 +194,7 @@ Branche repartie de `main` (0.37.0, accords des maisons de santé et des CPTS). 
 
 Contenu sourcé (fiches des nœuds, `data/textes.json`) : DREES, Les dépenses de santé en 2025, édition 2026, annexe 2 (p. 227 du PDF : soins infirmiers et de kinésithérapie aux personnes dépendantes et actes de prévention hors CSBM), fiches 15, 16 et 18 (montants en « dont »), annexe 1 (p. 218 : déficit hospitalier compris dans la CSBM, versements dans l'ONDAM), déficit de 2,9 Md€ en 2024 (p. 87). La prise en charge des cotisations des professionnels est dans la CSBM de l'édition 2026 : elle n'explique pas l'écart de ville.
 
-Libellés (`data/nomenclature.json`) : « Soins de ville hors CSBM » et « Établissements hors CSBM » (forme courte « Hors CSBM » dans le diagramme), « Déficit hospitalier et autres écarts » (forme courte « Déficit et autres écarts »), « Soins de ville : CSBM au-delà de l'ONDAM » (jamais atteint). Le diagramme ajuste désormais les libellés des nœuds d'écart à la place disponible (`src/interface/diagramme.js`). Fiche : nature « Écart de champ · ONDAM et comptes de la santé ».
+Libellés (`data/nomenclature.json`) : « Soins de ville hors CSBM » et « Établissements hors CSBM » (forme courte « Hors CSBM » dans le diagramme), « Déficit hospitalier et autres écarts » (forme courte « Déficit et autres »), « Soins de ville : CSBM au-delà de l'ONDAM » (jamais atteint). Le diagramme ajuste désormais les libellés des nœuds d'écart à la place disponible (`src/interface/diagramme.js`). Fiche : nature « Écart de champ · ONDAM et comptes de la santé ».
 
 ### Assureurs
 
@@ -219,7 +219,7 @@ Lisez-moi raccourci (la note de lecture doit tenir sur deux pages imprimées) ; 
 - Lisez-moi, « Limites » et fiches mis à jour.
 
 ### À valider par l'auteur
-- Formes courtes « Hors CSBM » et « Déficit et autres écarts », affichées quand la place manque.
+- Formes courtes « Hors CSBM » et « Déficit et autres », affichées quand la place manque.
 - Libellés « Établissements hors CSBM » (2021 et 2022) et « Soins de ville : CSBM au-delà de l'ONDAM » (jamais atteint).
 - Statut « estimé » des postes « Médecins libéraux » et « Établissements privés » de la vue ONDAM (date de contrôle du mode des cliniques).
 ```
