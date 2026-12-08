@@ -51,6 +51,6 @@ Les tests de conservation et de totaux signalent tout flux qui ne se conserve pl
 
 1. Incrémenter la version dans `data/site.json` (`version`, `mise_a_jour`) : dernier chiffre pour une correction de données ou de texte, chiffre du milieu pour une fonctionnalité ou une nouvelle édition de données.
 2. Reporter la même version et la même date dans `CITATION.cff` (`version`, `date-released`) ; un test vérifie la concordance.
-3. Ajouter une entrée en tête de `JOURNAL.md` : version, date, ce qui change pour le lecteur, ce qui change dans les données (édition, années), points restant à contrôler.
+3. Ajouter une entrée en tête de `JOURNAL.md` : version, date, ce qui change pour le lecteur, ce qui change dans les données (édition, années), points restant à contrôler. Puis régénérer la page « Versions » : `node outils/generer-versions.mjs` (un test refuse une page qui ne correspond pas au journal).
 4. Si les captures d'écran de `docs/captures/` sont utiles à la revue, les refaire avec `node outils/captures.mjs` (la démo : `node outils/captures-demo.mjs`).
 5. Fusionner dans `main` : GitHub Pages publie le site.
