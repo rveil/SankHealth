@@ -52,3 +52,12 @@ Les montants viennent de la plateforme déclarative e-CDS : champ limité aux ce
 - empreinte SHA-256 de l'extrait : `7ac1f22d8623100e084b19369620ea6b9bab4df45b49e1ccbb8b585e20e93f28`.
 
 Usage : profil d'emploi des CPTS (`outils/profils-emploi.mjs`, `IGAS_CPTS`). Les pages de titre, qui nomment les membres de la mission, ne sont pas reprises.
+
+## `igas-2026-cpts-financements-extrait.txt`
+
+- document : même rapport que `igas-2026-cpts-extrait.txt` (IGAS n° 2026-037R, novembre 2026), même PDF (SHA-256 `f1689d13ce3345c5edaf1f60f1c72adb4b8e55021af342dd189e6af922a44427`), relu le 8 décembre 2026 ;
+- pages extraites : 4 (synthèse : « 175 M€ versés en 2025, soit 572 M€ depuis 2021 »), 32 (tableau 6 : montants versés par l'assurance maladie aux CPTS, par taille, 2021 à 2025 ; source « SNDS, DCIR en année de soin avec 4 mois de recul (04/2026) »), 131 (annexe 1, tableau 2 : même série, avec la note « On ne retrouve pas forcément de montant liquidé pour toutes les CPTS signataires de l'ACI sur l'année » ; graphique 1 : répartition déclarative 2020-2024 entre fonctionnement et missions) et 133 (ressources complémentaires des CPTS ; FIR 2024 : amorçage 7,3 M€, structures d'appui 2,6 M€, financements thématiques 6,8 M€, d'après le rapport IGAS-IGF sur le FIR) ;
+- texte par `pdftotext -layout`, sans modification, précédé du repère `===== Page N du PDF =====` ;
+- empreinte SHA-256 de l'extrait : `3f7c78abd14a2ab0a82f9139e7333fa08771e8fbb1a5d70e4e36ac8f0baa40eb`.
+
+Usage : note `docs/recherche/aci-structures.md` (§ 1.2 et 1.3) ; montants non encore repris dans les données. Licence Etalab 2.0 (pied de page du site).

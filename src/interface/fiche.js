@@ -96,7 +96,7 @@ export function contenuFiche(app, id) {
     id, titre: n.label, nature, role, aValider: !!texte.a_valider, organismes,
     // méthode du montant (répartition estimée, somme de postes, report d'un montant négatif…)
     modes,
-    methode: niveau2 ? niveau2.methode : finInfo ? finInfo.methode : modeInfo ? modeInfo.methode : S.perimetre !== 'ondam' && (n.kind === 'acteur') && modele.ACTEURS.find(a => a.id === n.id)
+    methode: niveau2 ? niveau2.methode : finInfo ? finInfo.methode : modeInfo ? modeInfo.methode : S.perimetre === 'ondam' ? n.methodeOndam || null : (n.kind === 'acteur') && modele.ACTEURS.find(a => a.id === n.id)
       ? modele.ACTEURS.find(a => a.id === n.id).methodeFin : null,
     lienOrganisme: niveau2 ? niveau2.organisme : finInfo ? finInfo.organisme : null,
     liensOrganismes: finInfo ? finInfo.organismes : null,
@@ -448,7 +448,7 @@ function Reperes({ r, sources, annee }) {
             <td><span title=${(sources.sources && sources.sources[v.source] ? sources.sources[v.source].libelle + ' — ' : '') + v.reference}>${src(v.source)}</span></td>
           </tr>`)}</tbody>
         </table>
-        ${s.comparaison ? html`<p class="ecart hf-ecart-champ"><strong>Écart de champ (${s.comparaison.annee}).</strong> ${md(s.comparaison.repere)} versés contre ${md(s.comparaison.noeud)} pour le nœud, soit ${fmtEcart(s.comparaison.ecart)}. ${s.ecart}</p>`
+        ${s.comparaison ? html`<p class="ecart hf-ecart-champ"><strong>Écart de champ (${s.comparaison.annee}).</strong> ${md(s.comparaison.repere)} dus au titre de l’exercice contre ${md(s.comparaison.noeud)} pour le nœud, soit ${fmtEcart(s.comparaison.ecart)}. ${s.ecart}</p>`
           : html`<p class="hf-perspective-note"><strong>Champ.</strong> ${s.ecart}</p>`}
       </section>`)}` : null}
   </div>`;

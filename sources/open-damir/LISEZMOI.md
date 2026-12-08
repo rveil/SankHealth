@@ -75,3 +75,10 @@ Empreintes SHA-256 des fichiers produits (7 et 8 décembre 2026) :
 - `synthese-2025.tsv` : `5124e43a05be81aae51cdd1dd1cfd5572b1022f11d306a87cef1f07dcc9705d6` ;
 - `membres-centres.tsv` : `074df802d08ab8594451357f0b201006ddbe7a614aafa33d41d1ff8a9058c7a6`  ;
 - `retraits-centres.tsv` : `11cdddcf833e15fe4b18a631aa4f5880e9188b5c38bd7ea2865a3ab239ca457c`.
+
+## Rémunération des CPTS par exercice (8 décembre 2026)
+
+`cpts-annee-soins.py` relit les agrégats `natures-2021.tsv` à `natures-2025.tsv` (aucun nouveau téléchargement) et écrit `cpts-annee-soins.tsv` : montant remboursé par l'Assurance maladie pour la nature 1927 « Rémunération CPTS », toutes catégories d'exécutant, par année de soins (exercice de rattachement du forfait) et par année de traitement. Les totaux par année de traitement retrouvent la ligne `remuneration_cpts_1927` de `synthese-AAAA.tsv`. Usage : `docs/recherche/aci-structures.md`, § 1.2.
+
+- `cpts-annee-soins.py` : `89837b8f12e028fd525688525e8c90604224b3cbf3dfb485c87bccb79e58e751` ;
+- `cpts-annee-soins.tsv` : `34c0c10b7f39e6c478c1f7c657857b6ff514ff9fcedf87f2efbb8c4c0789f276`.

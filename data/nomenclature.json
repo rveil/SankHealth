@@ -48,7 +48,7 @@
       "id": "ondam",
       "libelle": "ONDAM",
       "nom_complet": "Objectif national des dépenses d'assurance maladie",
-      "note": "ONDAM réalisé ({montant} en {annee}, constat de la Commission des comptes de la sécurité sociale), par sous-objectif : soins de ville, établissements de santé, médico-social, FIR, autres prises en charge. Financé par les régimes obligatoires d’assurance maladie ; à l’intérieur d’un sous-objectif, les postes sont mesurés par la CSBM (indemnités journalières : montant publié) et l’écart avec le sous-objectif est affiché à part, sans être réparti ; aval masqué.",
+      "note": "ONDAM réalisé ({montant} en {annee}, constat de la Commission des comptes de la sécurité sociale), par sous-objectif : soins de ville, établissements de santé, médico-social, FIR, autres prises en charge. Financé par les régimes obligatoires d’assurance maladie ; à l’intérieur d’un sous-objectif, les postes sont mesurés par la CSBM (indemnités journalières : montant publié ; accords des maisons de santé et des CPTS : montant dû au titre de l’exercice) et l’écart avec le sous-objectif est affiché à part, sans être réparti ; aval masqué.",
       "indicateur": "Réalisé (constat CCSS)"
     },
     {
