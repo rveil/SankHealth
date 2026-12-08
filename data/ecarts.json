@@ -56,8 +56,8 @@
           "annee": 2022,
           "statut": "calcule",
           "source": "drees_cns_2026_ouvrage",
-          "reference": "Somme des deux lignes ci-dessus.",
-          "date_controle": null,
+          "reference": "Somme des deux lignes ci-dessus : 61 + 37 = 98 M€ (fiche 11, tableau 2, p. 92 du PDF de l’ouvrage ; fiche 12, tableau 3, p. 99).",
+          "date_controle": "2026-12-08",
           "methode": "Généralistes + spécialistes."
         },
         "aci_msp": {
@@ -472,7 +472,7 @@
           "statut": "officiel",
           "source": "drees_cns2025_f10",
           "reference": "Tableau 1, ligne « Soins courants (en millions d’euros) », colonne 2024, p. 1 du PDF.",
-          "date_controle": null
+          "date_controle": "2026-12-08"
         },
         "edition_2026": {
           "libelle": "Centres de santé (poste p21400), 2024, édition 2026",
@@ -502,7 +502,7 @@
           "statut": "officiel",
           "source": "drees_cns2025_f10",
           "reference": "Tableau 2, ligne « dont infirmières », colonne « Centres », p. 3 du PDF.",
-          "date_controle": null
+          "date_controle": "2026-12-08"
         }
       },
       "hypotheses": [

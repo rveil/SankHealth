@@ -25,12 +25,12 @@ const ANNEE = 2023;
 // et seules ses hypothèses (fourchette) restent à l'appréciation du lecteur.
 const CONTROLES = {
   insee_esane_2023: '2026-12-08',
-  drees_es2026_conso: '2026-12-06',
-  drees_es2026_effectifs: '2026-12-06',
-  drees_es2025_cliniques: '2026-12-06',
+  drees_es2026_conso: '2026-12-08',
+  drees_es2026_effectifs: '2026-12-08',
+  drees_es2025_cliniques: '2026-12-08',
   igas_igf_2026_distribution: '2026-12-08',
 };
-const ESTIMATIONS_CONTROLEES = new Set(['insee_esane_2023', 'igas_igf_2026_distribution']);
+const ESTIMATIONS_CONTROLEES = new Set(['insee_esane_2023', 'igas_igf_2026_distribution', 'drees_es2026_conso', 'drees_es2026_effectifs', 'drees_es2025_cliniques']);
 function dateControle(source) {
   if (!CONTROLES[source]) throw new Error(`date de contrôle inconnue pour la source ${source}`);
   return CONTROLES[source];
@@ -288,13 +288,13 @@ function blocsHospitaliers() {
   return {
     salaires_hospitaliers_medicaux: {
       valeurs: med, unite: 'part', annee: ANNEE,
-      ...estime('drees_es2026_effectifs', 'Fiche 07, tableau 1 (effectifs au 31 décembre 2023, secteur public) ; fiche 08, tableau 1 (salaires nets 2023, secteur public)',
+      ...estime('drees_es2026_effectifs', 'Fiche 07, tableau 1 (effectifs au 31 décembre 2023, secteur public), p. 3 du PDF ; fiche 08, tableau 1 (salaires nets 2023, secteur public), p. 2 du PDF',
         `Répartition de la masse salariale du personnel médical du secteur public : effectifs × salaire mensuel net moyen en EQTP. Médecins, chirurgiens-dentistes et pharmaciens : ${E.medecins.toLocaleString('fr-FR')} × ${W.medecins} € ; sages-femmes : ${E.sages_femmes.toLocaleString('fr-FR')} × ${W.sages_femmes} € (rangées avec les médecins) ; internes, docteurs juniors et FFI : ${E.internes.toLocaleString('fr-FR')} × ${i0} €. Le salaire des internes n'est pas publié dans les fiches lues : c'est une hypothèse (fourchette ${iBas} à ${iHaut} €). Les effectifs sont des personnes physiques et non des ETP.`,
         { fourchette: { sal_med_hosp: [r6(mHaut.sal_med_hosp), r6(mBas.sal_med_hosp)], sal_internes: [r6(mBas.sal_internes), r6(mHaut.sal_internes)] } }),
     },
     salaires_hospitaliers_non_medicaux: {
       valeurs: nonMed, unite: 'part', annee: ANNEE,
-      ...officielOuCalcule('calcule', 'drees_es2026_effectifs', 'Fiche 07, tableau 1 (effectifs au 31 décembre 2023, secteur public) ; fiche 08, tableau 1 (salaires nets 2023, secteur public)',
+      ...officielOuCalcule('calcule', 'drees_es2026_effectifs', 'Fiche 07, tableau 1 (effectifs au 31 décembre 2023, secteur public), p. 3 du PDF ; fiche 08, tableau 1 (salaires nets 2023, secteur public), p. 2 du PDF',
         `Répartition de la masse salariale du personnel non médical du secteur public : effectifs × salaire mensuel net moyen en EQTP. Infirmiers : ${W.infirmiers} € ; aides-soignants (catégorie « aides-soignants et agents de service hospitalier ») : ${W.aides_soignants} € ; autres personnels soignants : salaire moyen du personnel soignant, ${W.personnel_soignant} € ; filière administrative : ${W.personnel_administratif} € ; autres personnels non soignants : salaire du personnel technique et ouvrier, ${W.personnel_technique} €.`,
         { note: "Approximation : les effectifs sont des personnes physiques et non des ETP, et la catégorie de salaire la plus proche est appliquée aux « autres personnels » ; les cadres de direction ne sont pas isolés (ils sont compris dans la filière administrative)." }),
     },
@@ -309,7 +309,7 @@ function profilPublic() {
   // clé de partage des « autres achats de biens et services » : celle du prototype (loyers 2, maintenance 3, services 2,5, restauration 2)
   const cle = { chg_loyers: 2, chg_maintenance: 3, chg_services: 2.5, chg_restauration: 2 };
   const tc = Object.values(cle).reduce((a, b) => a + b, 0);
-  const refCns = 'Fiche 24, tableau 2 (structure des coûts du secteur public hospitalier en 2024 et évolutions 2023-2024)';
+  const refCns = 'Fiche 24, tableau 2 (structure des coûts du secteur public hospitalier en 2024 et évolutions 2023-2024), p. 3 du PDF';
   const methodeCns = 'Part 2023 = part 2024 / (1 + évolution 2023-2024), puis normalisation à 100 % des huit postes du tableau.';
   return [
     { bloc: 'salaires_hospitaliers_medicaux', valeur: p.remu_medical * (1 - c0), unite: 'part', annee: ANNEE,
@@ -344,17 +344,17 @@ function profilCliniques() {
   const reliquat = 100 - somme;
   return [
     { profil: 'ms', valeur: hon, unite: 'part', annee: ANNEE,
-      ...officielOuCalcule('calcule', 'drees_es2026_conso', 'Fiche 24, tableau 3 (secteur privé à but lucratif, 2023)',
+      ...officielOuCalcule('calcule', 'drees_es2026_conso', 'Fiche 24, tableau 3 (secteur privé à but lucratif, 2023), p. 4 du PDF',
         `Honoraires des praticiens libéraux exerçant en clinique = ${CNS_PRIVE_2023.honoraires.toLocaleString('fr-FR')} M€ sur ${CNS_PRIVE_2023.total.toLocaleString('fr-FR')} M€ de consommation de soins du secteur privé à but lucratif (${pct(hon)}). Ils sont répartis selon le profil des médecins spécialistes libéraux.`) },
     enr({ centrales: k * C.achats_consommes, sal_prive: k * (C.salaires_bruts + C.participation), prelevements: k * (C.cotisations_sociales + C.impots_taxes + C.impots_benefices),
       amortissements: k * C.dotations_amortissements, chg_financiers: k * C.charges_financieres, autres: k * (C.charges_exceptionnelles + C.resultat_net) },
-      officielOuCalcule('calcule', 'drees_es2025_cliniques', 'Fiche 24, tableau 1 (compte de résultat des cliniques privées, 2023, en % des recettes)',
+      officielOuCalcule('calcule', 'drees_es2025_cliniques', 'Fiche 24, tableau 1 (compte de résultat des cliniques privées, 2023, en % des recettes), p. 3 du PDF',
         `Part des rémunérations des cliniques (${pct(1 - hon)}) × structure de leurs emplois en % des recettes : achats consommés ${C.achats_consommes} ; salaires bruts ${C.salaires_bruts} et participation ${C.participation} ; cotisations sociales ${C.cotisations_sociales}, impôts et taxes ${C.impots_taxes} et impôts sur les bénéfices ${C.impots_benefices} ; dotations aux amortissements ${C.dotations_amortissements} ; charges financières ${C.charges_financieres} ; charges exceptionnelles ${C.charges_exceptionnelles} et résultat net ${C.resultat_net}.`,
         { note: 'Données 2023 provisoires (échantillon de 690 cliniques). Les recettes comprennent les subventions d\'exploitation (4,0 % en 2023).' })),
     enr({ chg_loyers: k * C.autres_achats_charges_externes * loyers, chg_autres: k * C.autres_achats_charges_externes * (1 - loyers) },
-      estime('drees_es2025_cliniques', `Fiche 24, tableau 1 ; ${REF.groupe('861')}`,
+      estime('drees_es2025_cliniques', `Fiche 24, tableau 1, colonne 2023, p. 3 du PDF ; ${REF.groupe('861')}`,
         `Autres achats et charges externes = ${C.autres_achats_charges_externes} % des recettes (officiel). Part des locations et du crédit-bail reprise du groupe Ésane 861 (${pct(loyers)}).`)),
-    enr({ autres: k * reliquat }, estime('drees_es2025_cliniques', 'Fiche 24, tableau 1',
+    enr({ autres: k * reliquat }, estime('drees_es2025_cliniques', 'Fiche 24, tableau 1 (compte de résultat des cliniques privées), colonne 2023, p. 3 du PDF',
       `Reliquat non détaillé par le tableau (${reliquat.toFixed(1).replace('.', ',')} % des recettes) : autres charges d'exploitation et arrondis des parts publiées à une décimale. Il est montré tel quel, sans être réparti.`)),
   ];
 }
