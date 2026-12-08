@@ -343,3 +343,71 @@ Changements par rapport au § 7.4 : les centres infirmiers et dentaires sont un 
 - **Prise en charge des cotisations des centres** (246 M€ dans les comptes de la santé) : absente d'Open DAMIR ; elle est répartie au prorata entre les trois membres « centres » par le coefficient de passage au champ.
 - **C2S** : rattachement dans les comptes de la santé à vérifier auprès de la DREES.
 - **Recommandation** : implémenter les cinq membres avec les montants ci-dessus, le statut « estimé » et des fourchettes ; afficher les totaux officiels (centres : `p21400` ; MSP et CPTS : lignes DREES) et, comme repères hors champ, les montants versés : ACI MSP 181 M€ (2024, Cour), rémunération des CPTS 183 M€ (2024, Open DAMIR), rémunération spécifique des centres 119 M€ (2024, Open DAMIR, dont 74 M€ pour les centres médicaux et polyvalents selon la Cour).
+
+## 9. Rapports « Charges et produits », data.ameli et forfaits dans Open DAMIR (8 décembre 2026)
+
+### 9.1 Rapports « Charges et produits » 2023 à 2027
+
+Les cinq rapports (propositions pour 2023 à 2027, juillet 2022 à juillet 2026) ont été fournis par l'auteur ; extraits dans `sources/assurance-maladie-rapports/`. Seul le rapport pour 2025 (juillet 2024) contient un bilan chiffré de l'exercice coordonné ; les rapports pour 2026 et 2027 n'en contiennent pas ; aucun ne donne le montant de l'ACI CPTS.
+
+| Objet | Exercice (« au titre de ») | Montant | Source | Statut |
+|---|---|---|---|---|
+| ACI MSP, rémunération totale | 2023 | 153 M€ (+ 22 % sur 2022) ; 1 953 MSP adhérentes, 1 918 rémunérées ; 80 036 € en moyenne | Rapport pour 2025, tableau 25, p. 216 du PDF | officiel |
+| ACI MSP | 2022 | + 39 % sur 2021 | Rapport pour 2024, p. 183 | officiel (taux) |
+| ACI MSP | 2022 ; 2021 | 125,4 ; 90,2 M€ | 153 / 1,22 et 125,4 / 1,39 ; cohérent avec les 125 M€ de la Cour (§ 1.1) | calculé |
+| Accord national des centres de santé, rémunération forfaitaire spécifique, total | 2021 ; 2022 ; 2023 | 71 ; 94,5 ; 95 M€ | Rapport pour 2025, p. 212 | officiel |
+| idem, par type de centre | 2023 | polyvalents 47, médicaux 11, dentaires 25, infirmiers 11 M€ ; 836, 328, 1 225 et 446 centres ; 671, 237, 994 et 339 rémunérés | idem, tableau 22 | officiel |
+| ROSP versée aux centres de santé | 2021 ; 2022 ; 2023 | 4,99 ; 5,91 ; 7,06 M€ (681, 822 et 950 centres) ; série depuis 2017 | idem, tableau 23, p. 213 | officiel |
+| Centres de santé adhérents à l'accord national | 2023 | 2 899, dont 1 252 dentaires, 448 infirmiers, 333 médicaux, 866 polyvalents | idem, p. 209 | officiel |
+| Effectifs fin 2022 | 2022 | 1 755 MSP en ACI, 2 498 centres adhérents, 416 CPTS en ACI | Rapport pour 2024, p. 183 | officiel |
+
+Ces montants sont rattachés à l'exercice et versés l'année suivante ; Open DAMIR, lui, enregistre les paiements à leur date de traitement (la rémunération spécifique payée en 2024, 119,4 M€, mêle avances et soldes de deux exercices). Pour l'année 2023, la répartition par type (médicaux et polyvalents 58 M€, dentaires 25, infirmiers 11) diffère de celle retenue au § 8.3 (74 M€ pour les médicaux et polyvalents selon la Cour, qui porte vraisemblablement sur un autre exercice ou un autre champ). Clé retenue désormais : parts de 2023 (61 %, 26 %, 12 %).
+
+### 9.2 data.ameli
+
+Le site data.ameli.fr (Cnam) ne s'appuie pas sur Open DAMIR : chaque jeu de dépenses consulté indique « Les données sont issues du système national des données de santé (SNDS) » (jeux `honoraires`, `honoraires-detailles`, `prescriptions`, `depenses`). Aucun des 51 jeux du catalogue ne distingue les centres de santé, les MSP, les SISA ou les CPTS. Le jeu `honoraires-detailles` ventile les honoraires des professionnels libéraux par type (actes, consultations, « rémunérations forfaitaires »), sans les rémunérations versées aux structures. data.ameli.fr n'est pas joignable depuis l'environnement de travail (consultation par l'outil de lecture de pages web, 8 décembre 2026).
+
+### 9.3 Les rémunérations forfaitaires dans Open DAMIR
+
+Open DAMIR n'a pas de variable « rémunération forfaitaire » (dictionnaire des 55 variables : `sources/open-damir/dictionnaire-variables.md`) : chaque forfait est une nature de prestation (`PRS_NAT`). Natures forfaitaires de 2024 (mois de traitement), en M€ :
+
+| Nature | Libellé | Montant 2024 | Versé à |
+|---|---|---|---|
+| 1173 | Forfait patientèle médecin traitant | 952,3 | médecins (923,7), centres de santé (28,7) |
+| 1178, 1179 | Forfait structure médecin (et complément) | 333,5 | médecins |
+| 1145, 1146, 1180, 1181 | ROSP (dont ROSP médecin traitant de l'enfant) | 303 | médecins, centres de santé (7,2) |
+| 1927 | Rémunération CPTS | 183,1 | structures (exécutant « établissement », hors catégorie Finess connue) |
+| 1907 | Rémunération des soins de proximité | 167,6 | établissements (hôpitaux de proximité, vraisemblablement) |
+| 4379, 4380 | Avance et solde de la rémunération spécifique des centres de santé | 119,9 | centres de santé |
+| 1195 | Fonds pour l'innovation (expérimentations « article 51 ») | 106,0 | établissements, centres de santé (22,6), médecins |
+| 3101 | Forfait structure des auxiliaires médicaux | 91,1 | infirmiers, kinésithérapeutes, etc. |
+| 1640, 1646, 1647 | Aides à l'installation et contrats démographiques des médecins | 56,8 | médecins |
+| 1991 à 1999 | Régulation et permanence des soins | 182,8 (natures de plus de 1 M€) | médecins |
+
+L'ACI CPTS (1927) et l'accord national des centres (4379, 4380 ; FPMT et ROSP des centres) sont donc bien dans les rémunérations forfaitaires d'Open DAMIR, chacun sous un code propre. L'**ACI MSP** n'y figure pas : aucune nature, libellée ou non, n'a le profil attendu (environ 150 à 180 M€ par an, environ 2 000 bénéficiaires, versements groupés). La rémunération des SISA passe vraisemblablement par un circuit de paiement que la base ne retrace pas ; à confirmer auprès de la Cnam.
+
+### 9.4 Effet sur le chiffrage
+
+Avec la clé de 2023 pour la rémunération spécifique (§ 9.1), le chiffrage 2024 du § 8.3 devient : centres médicaux et polyvalents 1 598 M€, centres dentaires 2 133 M€, centres infirmiers 193 M€ (estimé ; total inchangé, 3 925 M€). Les années 2021 à 2023 et 2025 seront recalculées par la session Open DAMIR dédiée (§ 8.5).
+
+Repères hors champ, désormais complets ou presque, à afficher dans les fiches (montants versés, Assurance maladie) :
+
+| | 2021 | 2022 | 2023 | 2024 | 2025 |
+|---|---|---|---|---|---|
+| ACI MSP (au titre de l'exercice) | 90,3 | 125,4 | 153,5 | 181 (Cour) | non publié |
+| ACI CPTS (versements) | non publié | 105,8 (Cour) | 121 (Sénat, d'après la Cnam) | 183,1 (Open DAMIR) | à lire dans Open DAMIR |
+| Rémunération spécifique des centres (au titre de l'exercice) | 71 | 94,5 | 95 | non publié (119,4 versés aux centres en 2024, Open DAMIR) | non publié |
+| ROSP des centres | 4,99 | 5,91 | 7,06 | non publié | non publié |
+
+### 9.5 Bilans de l'ACI MSP présentés par la Cnam aux partenaires conventionnels
+
+Présentations publiées par le syndicat Les Généralistes-CSMF (extraits : `sources/cnam-commissions-paritaires/`). Elles donnent la série officielle de l'ACI MSP, au titre de chaque exercice :
+
+| Exercice | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 |
+|---|---|---|---|---|---|---|
+| Rémunération ACI MSP (€) | 46 634 777 | 55 585 538 | 72 397 890 | 90 266 537 | 125 351 104 | 153 516 599 |
+| MSP rémunérées | | 916 | | 1 455 | non trouvé | 1 918 |
+
+Source : présentation du 6 décembre 2024, p. 14 du PDF (série 2018-2023) ; relevé de la CPN du 8 juin 2022, p. 3 (1 455 MSP et 90,3 M€ au titre de 2021) ; présentation du 10 juin 2020, p. 10 (916 structures au titre de 2019) ; rapport « Charges et produits » pour 2025, tableau 25 (1 918 MSP en 2023). Statut : officiel. La même présentation donne aussi une répartition par axe (accès aux soins, travail en équipe, système d'information) dont le total diffère légèrement (153,9 M€ en 2023, « hors majoration, hors proratisation ») ; la série ci-dessus est retenue. Le montant calculé du § 9.1 pour 2021 (90,2 M€) est confirmé à 0,1 M€ près.
+
+Aucun bilan chiffré de l'ACI CPTS postérieur à 2020 n'a été trouvé ; Open DAMIR (183,1 M€ versés en 2024) et la Cour et le Sénat (105,8 M€ en 2022, 121 M€ en 2023) restent les seules références.

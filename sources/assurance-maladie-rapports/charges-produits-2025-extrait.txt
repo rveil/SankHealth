@@ -1,0 +1,361 @@
+===== Page 1 du PDF =====
+AMÉLIORER LA QUALITÉ
+DU SYSTÈME DE SANTÉ ET
+MAÎTRISER LES DÉPENSES
+
+
+
+
+Propositions de l’Assurance Maladie pour 2025
+Rapport au ministère chargé de la Sécurité sociale et au Parlement sur
+l’évolution des charges et des produits de l’Assurance Maladie au titre de
+2025 (loi du 13 août 2004)
+JUILLET 2024
+===== Page 209 du PDF =====
+Les professionnels de santé doivent répondre chaque jour à des besoins de soins croissants (augmentation du
+nombre de patients en affection de longue durée – ALD –, vieillissement de la population). Face à cette situation,
+il est crucial de les aider dans la structuration de leur offre et d’œuvrer pour la mise en place de régulations
+efficaces afin de garantir que les ressources humaines et financières du système de santé soient allouées au plus
+près des besoins.
+
+Ainsi, le rapport Charges et produits pour 2025 présente des analyses en faveur d’une meilleure régulation de
+l’offre de soins non programmés, la gestion de l’accès direct aux professionnels de santé et l’approfondissement
+de la structuration offerte par l’exercice coordonné.
+
+
+
+8.1. Centres de santé : perspectives d’évolution du modèle économique
+
+8.1.1.   Le développement constant des centres de santé malgré un modèle économique fragile
+Les centres de santé, structures sanitaires de proximité, sont des acteurs indispensables à la réduction des
+inégalités d’accès aux soins et à l’amélioration de la prise en charge des patients sur l’ensemble du territoire. Ils
+appliquent les nomenclatures « de ville » applicables aux professionnels de santé libéraux et, en complément, un
+accord national des centres de santé a été signé le 8 juillet 2015 entre les organisations représentatives des
+gestionnaires des centres de santé et l’Assurance Maladie. Depuis, cet accord a été complété par cinq avenants
+dont le dernier en date a été conclu le 30 novembre 2023.
+
+En 2023, 2 899 centres de santé sont adhérents à l’accord national. Ils sont répartis de la manière suivante :
+
+-   1 252 centres de santé dentaire ;
+-   448 centres de santé infirmiers ;
+-   333 centres de santé médicaux ;
+-   866 centres de santé polyvalents (avec ou sans auxiliaire médical).
+
+
+               Tableau 21 : Évolution du nombre de centres de santé par type de centre, entre 2020 et 2023
+
+
+
+
+              Source : Cnam (plateforme e-CDS)
+
+On observe ainsi une majorité de centres de santé dentaire. Pour réguler leur installation et dans les suites des
+dispositions prévues par la convention nationale des chirurgiens-dentistes libéraux, l’avenant 5 à l’accord national
+des centres de santé a instauré un principe de régulation du conventionnement des centres de santé situés en
+zones « non prioritaires » (terme pour désigner les zones surdotées) en chirurgiens-dentistes.
+
+Ainsi, à partir du 1er janvier 2025 :
+
+-   plus aucun conventionnement pour l’installation d’un nouveau centre de santé dentaire dans les zones non
+    prioritaires ne sera possible ;
+-   les centres de santé dentaire et les centres de santé polyvalents avec activité dentaire installés en zones non
+    prioritaires ne pourront plus augmenter leur nombre d’équivalents temps plein (ETP) chirurgiens-dentistes
+    omnipraticiens salariés.
+
+Les centres de santé demeurent fortement concentrés en Île-de-France (923 centres de santé adhérant à l’accord
+national et ayant complété les informations relatives à la rémunération sur la plateforme nationale e-CDS en
+2023). Ils sont également nombreux en Auvergne-Rhône-Alpes (278 centres de santé adhérant à l’accord national
+et ayant complété les informations relatives à la rémunération sur la plateforme nationale e-CDS en 2023).
+
+                                                          209
+===== Page 212 du PDF =====
+l’Inspection générale des affaires sociales (Igas) réalise actuellement des travaux sur le nouveau modèle
+économique des centres de santé.
+
+
+
+
+8.1.2.   Des rémunérations forfaitaires spécifiques des centres de santé en augmentation
+
+
+La rémunération forfaitaire spécifique des centres de santé
+
+L’accord national des centres de santé prévoit le versement d’une rémunération forfaitaire spécifique conditionnée
+à l’atteinte d’indicateurs socles et prérequis (accessibilité du centre, fonction de coordination, système
+d’information labellisé par l’Agence du numérique en santé – ANS).
+
+Au titre de l’année 2023, 2 241 centres de santé (ou regroupements de centres) obtiennent une rémunération,
+soit 79 % des centres de santé conventionnés (80 % des centres de santé polyvalents ; 72 % des centres de
+santé médicaux ; 81 % des centres de santé dentaire ; 76 % des centres de soins infirmiers).
+
+Au total, pour ces structures, l’Assurance Maladie a versé 95 millions d’euros au titre de 2023 contre 94,5 millions
+d’euros au titre de 2022 et 71 millions d’euros au titre de 2021.
+
+En moyenne, les centres de santé ont perçu une rémunération égale à 42 645 euros au titre de 2023 (versée en
+2024).
+
+Le montant moyen par type de centre de santé reste plus important en centre de santé polyvalent avec
+70 747 euros. On constate une baisse de la rémunération pour les centres de soins infirmiers (qui s’explique par
+la diminution continue du nombre de centres de santé en activité).
+
+
+Tableau 22 : Montants des rémunérations versées aux centres de santé (CDS) au titre de l’année 2023 et évolution entre 2022
+                                                         et 2023
+
+
+                           Polyvalents         Médicaux             Dentaire           Infirmiers             Total
+ Nb total de
+                                836               328                 1 225               446                2 835
+ CDS 2023
+ Montant total 2023           47 M€              11 M€               25 M€               11 M€               95 M€
+ % Variation
+                               -1%                19 %                5%                 - 14 %               1%
+ rémunération 23//22
+ Nb de CDS
+                                671               237                 994                 339                2 241
+ rémunérés
+ Montant moyen par
+                                  70 747 €           47 300 €            25 153 €            35 058 €            42 645 €
+ CDS
+               Source : données e-CDS
+
+Autres rémunérations forfaitaires
+
+Outre la rémunération forfaitaire fixée à l’accord national, les centres de santé peuvent prétendre aux
+rémunérations forfaitaires conventionnelles prévues par la convention nationale des médecins libéraux.
+
+Depuis 2017, le nombre de centres de santé bénéficiant de la rémunération sur objectifs de santé publique (Rosp)
+a été multiplié par 2,6.
+
+
+
+
+                                                           212
+===== Page 213 du PDF =====
+ Tableau 23 : Évolution des montants de la rémunération sur objectifs de santé publique (Rosp) versée aux centres de santé
+                                                 (CDS), de 2017 à 2023
+
+                                  Nombre de CDS
+                   Année                                     Montant total         Montant par centre
+                                    rémunérés
+                    2017                 369                  2 771 996 €                7 512 €
+                    2018                 436                  3 339 807 €                7 660 €
+                    2019                 511                  4 036 381 €                7 899 €
+                    2020                 520                  4 007 995 €                7 707 €
+                    2021                 681                  4 985 286 €                7 321 €
+                    2022                 822                  5 912 988 €                7 193 €
+                    2023                 950                  7 063 243 €                7 435 €
+              Source : données Cnam
+
+
+
+
+8.1.3.   Proposition d’évolution du modèle économique des centres de santé polyvalents
+
+
+L’équilibre économique et financier des centres de santé polyvalents est aujourd’hui fragile ; selon les données
+déclaratives disponibles sur la plateforme Atih, le déficit moyen d’exploitation s’établit à près de 10 % des
+dépenses ; celui-ci est cependant très variable, mais seul un tiers des centres de santé dégagent un excédent.
+
+Cet équilibre dépend en effet de multiples facteurs et en premier lieu de la productivité des médecins. Il est donc
+notamment proposé de lier davantage les rémunérations des centres de santé sur l’activité réalisée.
+
+À la suite de l’avenant 5 à la convention nationale (signature en décembre 2023), l’Assurance Maladie souhaite
+engager dans les prochains mois des discussions avec les partenaires conventionnels afin d’adapter le modèle
+économique des centres dans les suites de la mission de l’Igas sur l’« Évaluation du modèle économique des
+centres de santé pluriprofessionnels » et en tenant compte des premiers résultats des expérimentations
+« article 51 ».
+
+Par ailleurs, l’analyse de la situation économique, financière et de l’organisation actuelle des centres de santé
+devrait amener l’Assurance Maladie, en concertation avec les représentants des centres de santé, à faire émerger
+un nouveau modèle de financement pour les centres de santé dont les professionnels s’engagent, organisent et
+mettent en pratique le partage des tâches notamment entre médecins généralistes et infirmiers.
+
+Enfin, cette négociation devra permettre de mieux prendre en compte la spécificité de la patientèle des centres
+de santé en renforçant les rémunérations liées à la précarité.
+
+
+
+
+                                                           213
+===== Page 214 du PDF =====
+8.2.       Les maisons de santé pluriprofessionnelles : perspectives
+           d’évolution de l’accord conventionnel interprofessionnel relatif aux
+           structures de santé pluriprofessionnelles
+
+
+8.2.1.     Le développement constant des maisons de santé pluriprofessionnelles
+
+
+La prise en charge coordonnée des patients dans le cadre des maisons de santé pluriprofessionnelles (MSP)
+contribue à l’amélioration de la qualité et de l’efficience des soins, conforte l’offre de soins de premier recours, et
+améliore la continuité du parcours de soins du patient entre les secteurs sanitaires, médicosociaux et sociaux.
+
+Le mode d’exercice regroupé est aujourd’hui privilégié par les jeunes diplômés et permet d’attirer des
+professionnels de santé au sein des territoires en tension d’un point de vue démographique.
+
+Le développement et la structuration des maisons de santé pluriprofessionnelles sont soutenus par l’accord
+conventionnel interprofessionnel (ACI MSP) signé le 20 avril 2017 (publié le 5 août 2017 au Journal officiel) par
+l’Union nationale des caisses d’assurance maladie (Uncam) et les représentants d’organisations représentatives
+des médecins libéraux, infirmiers, pharmaciens, sages-femmes, biologistes, orthoptistes, pédicures-podologues,
+centres de santé et fournisseurs d’appareillage.
+
+Depuis, cet accord a été complété par un avenant signé le 4 mars 2022 (publié le 3 août 2022 au Journal officiel).
+Cet accord fixe notamment le principe d’une rémunération conventionnelle versée aux structures, modulée en
+fonction de l’atteinte d’indicateurs organisés autour de trois axes : l’accès aux soins, le travail en équipe et
+l’utilisation d’un système d’information partagé.
+
+Pour pouvoir prétendre à une rémunération, chaque structure doit respecter des indicateurs socles et prérequis :
+horaires d’ouverture et soins non programmés/réponses aux crises sanitaires graves/fonction de
+coordination/système d’information niveau standard.
+
+Le développement des MSP est dynamique sur le territoire avec un objectif public de 4 000 MSP à
+l’horizon 2027217. Au titre de l’année 2023, l’Assurance Maladie a recensé 1 953 MSP adhérentes à l’ACI. Les
+maisons de santé demeurent fortement concentrées en Auvergne-Rhône-Alpes (280 MSP adhérentes à l’ACI) et
+en Occitanie (216 MSP adhérentes à l’ACI).
+
+
+  Figure 99 : Répartition géographique des maisons de santé pluriprofessionnelles (MSP) adhérentes à l’accord conventionnel
+                                             interprofessionnel (ACI), en 2023
+
+
+
+
+                  Source : Cnam (outil SoinsProxi)
+
+
+
+
+217 Plan d’action « 4 000 maisons de santé pluriprofessionnelles » juin 2023 – ministère en charge de la Sécurité sociale.
+
+                                                                        214
+===== Page 215 du PDF =====
+      Figure 100 : Évolution du nombre de signatures (en date d’effet) et de fins de contrat ACI MSP (maisons de santé
+                                           pluriprofessionnelles) de 2015 à 2023
+
+
+  2500
+
+                                                                                                              2031
+  2000                                                                                           1817
+
+                                                                                      1522
+  1500
+                                                                          1229
+                                                             988
+  1000
+                                                  770
+                                       569
+   500
+
+            63 3         69                                        43         51          58          78           89
+                              8              17         19
+     0
+            2015          2016          2017      2018        2019          2020       2021        2022         2023
+
+                            Nombre de signatures cumulé            Nombre de fins de contrat cumulé
+
+
+              Source : Cnam (outil SoinsProxi)
+
+Les professionnels de santé les plus représentés dans les MSP sont les infirmiers et les médecins généralistes.
+Les masseurs-kinésithérapeutes sont également bien représentés.
+
+
+ Tableau 24 : Nombre et répartition des professionnels de santé exerçant en maisons de santé pluriprofessionnelles (MSP) au
+                                                     31 décembre 2023
+
+
+                              Profession                                   Effectif                     %
+
+                      Infirmier diplômé d’État                              11 722                    29 %
+                        Médecin généraliste                                  9 082                    23 %
+                     Masseur-kinésithérapeute                                4 964                    12 %
+                            Pharmacien                                       2 729                    7%
+                        Médecin spécialiste                                  2 056                    5%
+                           Orthophoniste                                     1 636                    4%
+                        Pédicure-podologue                                   1 384                    3%
+                            Sage-femme                                       1 342                    3%
+                            Psychologue                                      1 256                    3%
+                             Diététicien                                     1 007                    3%
+                        Chirurgien-dentiste                                   892                     2%
+                             Ostéopathe                                       551                     1%
+                               Autres                                        1 354                    3%
+                                  TOTAL                                     39 975                    100 %
+
+              Source : Cnam (outil SoinsProxi)
+
+
+
+
+                                                             215
+===== Page 216 du PDF =====
+Des rémunérations forfaitaires spécifiques aux maisons de santé pluriprofessionnelles (MSP) en
+augmentation
+
+Parmi les 1 953 structures ayant signé un contrat ACI au 31 décembre 2023 et éligibles à la rémunération de
+l’exercice 2023, 1 918 MSP ont atteint les prérequis et ont bénéficié d’une rémunération. À compter de 2023, La
+rémunération conventionnelle versée aux structures est modulée en fonction de l’atteinte d’indicateurs organisés
+autour de trois axes : l’accès aux soins, le travail en équipe et l’utilisation d’un système d’information partagé.
+Pour pouvoir prétendre à une rémunération, chaque structure doit respecter des indicateurs socles et prérequis :
+horaires d’ouverture et soins non programmés, réponses aux crises sanitaires graves, fonction de coordination et
+système d’information niveau standard.
+
+
+    Tableau 25 : Détail de la rémunération conventionnelle versée aux maisons de santé pluriprofessionnelles (MSP) au titre de
+                                                           l’année 2023
+
+
+                                                                           2023                     % évolution 2023/2022
+
+            Nombre de MSP adhérentes à l’ACI                               1 953                            11 %
+
+               Nombre de MSP rémunérées                                    1 918                            11 %
+
+     Nombre de nouvelles MSP (adhésion dans l’année)                        213                            - 27 %
+
+         Montant total de la rémunération en euros                        153 M€                            22 %
+
+        Montant moyen de la rémunération par MSP
+                                                                          80 036 €                          11 %
+                      (rémunérée)
+
+    Montant moyen de la rémunération pour les MSP déjà
+                                                                          84 877 €                          6%
+                existantes et rémunérées
+
+                 Source : Cnam (outil SoinsProxi)
+
+En moyenne, les MSP ont perçu 80 040 euros en 2024 (au titre de 2023) contre 72 415 euros en moyenne en
+2023 (au titre de 2022), soit une évolution de 11 %. Entre 2018 et 2023, la rémunération des MSP a évolué de
+229 %. Cette évolution est liée à l’augmentation du nombre de :
+
+-     MSP éligibles à la rémunération (+ 11 % par rapport à 2022) ;
+-     MSP rémunérées sur l’ensemble de l’année (90 % en 2023 ; 85 % en 2022 : + 5 points) ;
+-     MSP qui comptent la présence d’infirmiers en pratique avancée (+ 44 % par rapport à 2022), et de patients
+      « médecin traitant » (+ 16 % par rapport à 2022) ;
+-     MSP rémunérées pour l’indicateur « Préparation du plan de crise sanitaire » (31 % en 2022 contre 99 % en
+      2023).
+
+
+    Figure 101 : Évolution des rémunérations conventionnelles versées aux maisons de santé pluriprofessionnelles (MSP) entre
+                                                         2018 et 2023
+
+                            €200 000 000
+
+                            €150 000 000
+
+                            €100 000 000
+
+                              €50 000 000
+
+                                         €0
+                                                    2018   2019    2020      2021    2022    2023
+
+
+                 Source : Cnam (outil SoinsProxi)
+
+
+
+                                                                  216
+
