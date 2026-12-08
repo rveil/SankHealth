@@ -32,8 +32,7 @@
       },
       "audio": {
         "texte": "Audioprothésistes : professionnels de santé qui choisissent, adaptent et suivent les aides auditives prescrites par un médecin, en indépendant ou au sein d'enseignes. L'essentiel de la dépense correspond au prix des appareils, conçus par quelques fabricants internationaux et largement importés. Depuis 2021, la réforme « 100 % santé » permet de s'équiper sans reste à charge avec un panier d'appareils : l'équipement a fortement progressé et la part financée par l'Assurance maladie et les complémentaires s'est accrue.",
-        "sources": ["drees_cns", "snitem"],
-        "a_valider": true
+        "sources": ["drees_cns", "snitem"]
       },
       "dm": {
         "texte": "Distribution des dispositifs médicaux (audioprothèses, orthopédie, matériel à domicile, pansements…). Marché très internationalisé et innovant. Financement partagé AMO / complémentaires / ménages selon le produit ; l'audioprothèse est concernée par le « 100 % santé ».",
@@ -76,8 +75,7 @@
       },
       "centrales": {
         "texte": "Regroupe les achats de biens médicaux des établissements de santé : « achats de biens médicaux » du secteur public hospitalier (comptes de la santé) et « achats consommés » des cliniques (comptes des cliniques, qui comprennent aussi des fournitures non médicales). Ces achats passent pour partie par des centrales et groupements d'achat (UniHA, Resah, UGAP), pour partie en direct auprès des fournisseurs. Leur partage entre médicaments, dispositifs médicaux et consommables est une hypothèse bornée par des fourchettes.",
-        "sources": ["drees_es2026_conso", "drees_es2025_cliniques", "drees_es2026_hopitaux"],
-        "a_valider": true
+        "sources": ["drees_es2026_conso", "drees_es2025_cliniques", "drees_es2026_hopitaux"]
       },
       "ecart_non_reparti": {
         "texte": "Recettes que le profil d'emploi d'un offreur ne répartit vers aucune destination, parce que ce profil totalise moins de 100 %. L'écart est affiché tel quel, sans être absorbé ni corrigé, en attendant la révision des profils d'emploi.",

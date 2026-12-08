@@ -22,6 +22,9 @@ Inventaire : 16 points en quatre séries (données et méthodes ; sources et lib
 | 8 déc. 2026 | Montants sous 1 Md€ en M€ à deux chiffres significatifs (écarts et montants par organisme au million près, export CSV en Md€) | 0.23.0 | Validé tel quel | Rien. |
 | 8 déc. 2026 | Recherche : « mutuelles » et « MSA » ouvrent le bloc du diagramme avant la fiche de l'organisme ; « AME » ouvre le bloc AME | 0.26.0 | Validé tel quel | Rien. |
 | 8 déc. 2026 | Points mineurs : lien de la MSA vers la CCMSA et des régimes spéciaux vers chaque régime ; détail des types d'offreurs non listé dans la fenêtre des intermédiaires ; diagramme redessiné plus étroit à l'ouverture du panneau | 0.21.0, 0.24.0, 0.26.0 | Validés tels quels | Rien. |
+| 8 déc. 2026 | Panneau et page « Limites » (`a_valider`), muets sur les niveaux de financeurs | 0.26.0, 0.27.0 ; `data/textes.json` | À compléter, puis validé sans nouvelle relecture | À faire : ajouter un point « Niveaux des financeurs » (clé PUMa plus large que la CSBM ; AT-MP du régime général seul, 2025 tirée d'une seule édition ; AME aux crédits exécutés, clé uniforme ; reste de l'État par différence, 0,2 Md€ non documenté en 2021 ; complémentaires par famille, principaux organismes en attente), puis retirer `a_valider` du bloc `limites` et l'assertion correspondante de `tests/donnees.test.mjs`. |
+| 8 déc. 2026 | Fiches à valider : audioprothésistes, grossistes-répartiteurs, centrales d'achat | non daté (`data/textes.json`) | Audioprothésistes et centrales validées ; grossistes gardés à valider | Fait ici : `a_valider` retiré des fiches `audio` et `centrales` ; assertion `audio.a_valider` retirée de `tests/donnees.test.mjs` (364 tests passent). À faire : sourcer la marge brute des grossistes-répartiteurs (« de l'ordre de 7 % », hypothèse), par exemple rapports de la CSRP ou de l'Autorité de la concurrence, puis retirer `a_valider`. |
+| 8 déc. 2026 | Journal publié en entier sur la page « Versions » (rubriques techniques et points « à valider » compris) | 0.25.0 | Validé tel quel | Rien. |
 
 ## À faire (session principale)
 
@@ -31,3 +34,5 @@ Inventaire : 16 points en quatre séries (données et méthodes ; sources et lib
 4. Fiche `etat_autres` : mention des 0,2 Md€ non documentés en 2021.
 5. Structures d'exercice coordonné : cinq membres estimés, à implémenter quand la recherche sera close.
 6. Bouton « ? » pour les colonnes des modes de rémunération et des intermédiaires (« i » ailleurs).
+7. Limites : point « Niveaux des financeurs », puis retrait de `a_valider` (données et test).
+8. Grossistes-répartiteurs : source de la marge brute, puis retrait de `a_valider`.
