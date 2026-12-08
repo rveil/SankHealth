@@ -13,7 +13,7 @@ Méthode du § 8.3 de docs/recherche/exercice-coordonne.md :
 Deux variantes pour la rémunération spécifique (natures 4379 et 4380 d'Open DAMIR) :
 - « cour » : centres médicaux et polyvalents 57 M€ en 2022 et 74 M€ en 2024 (Cour des comptes), part de 2024 (74 / 119,4)
   les autres années ; le reste est partagé entre dentaires et infirmiers comme en 2024 (21,2 / 24,2) ;
-- « 2023 » : parts de 2023 du rapport Charges et produits 2025, soit 58/95, 25/95 et 11/95, pour toutes les années.
+- « 2023 » : parts de 2023 du rapport Charges et produits 2025, soit 58/94, 25/94 et 11/94 (somme des types ; le total publié, 95, est arrondi), pour toutes les années.
 Part de l'article 51 des centres infirmiers : celle de 2024 (2,0 / 22,3).
 Sortie : membres-centres.tsv (dans le dossier du script).
 """
@@ -28,7 +28,7 @@ CLE = 0.39
 COUR = {'2022': 57.0, '2024': 74.0}
 PART_MED_2024 = 74.0 / 119.4
 DENT_INF = (21.2, 24.2)          # rémunération spécifique 2024 hors centres médicaux et polyvalents
-PARTS_2023 = (58 / 95, 25 / 95, 11 / 95)
+PARTS_2023 = (58 / 94, 25 / 94, 11 / 94)   # la somme des types (94) diffère du total publié (95) : arrondis
 ART51_INF = 2.0 / 22.3
 
 p21400 = {}

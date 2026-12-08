@@ -467,14 +467,14 @@ Mêmes scripts et même lecture que pour 2024 (§ 8.1) : douze fichiers mensuels
 | Rémunération spécifique du membre, médicaux et polyvalents (M€ Open DAMIR) | 45,0 | 57,0 | 68,3 | 74,0 | 82,1 | | | |
 | Part d'actes dentaires et infirmiers prélevée pour atteindre 39 % | 18,3 % | 16,1 % | 14,6 % | 12,1 % | 11,8 % | | | |
 
-**Variante « parts de 2023 » (58/95, 25/95, 11/95 du rapport Charges et produits 2025, toutes années)**
+**Variante « parts de 2023 » (58/94, 25/94, 11/94 du rapport Charges et produits 2025, toutes années)**
 
 | Membre (M€, champ comptes de la santé) | 2021 | 2022 | 2023 | 2024 | 2025 | AMO 2025 | C2S 2025 | Reste 2025 |
 |---|---|---|---|---|---|---|---|---|
-| Centres médicaux et polyvalents | 1 170 | 1 317 | 1 474 | 1 598 | 1 654 | 67,4 % | 5,6 % | 27,1 % |
-| Centres dentaires | 1 540 | 1 750 | 1 967 | 2 133 | 2 217 | 34,1 % | 16,5 % | 49,5 % |
-| Centres infirmiers | 193 | 190 | 180 | 192 | 187 | 91,8 % | 0,8 % | 7,5 % |
-| Rémunération spécifique du membre, médicaux et polyvalents (M€ Open DAMIR) | 44,3 | 47,7 | 67,3 | 72,9 | 80,9 | | | |
+| Centres médicaux et polyvalents | 1 170 | 1 318 | 1 474 | 1 599 | 1 656 | 67,4 % | 5,6 % | 27,0 % |
+| Centres dentaires | 1 540 | 1 750 | 1 968 | 2 133 | 2 218 | 34,1 % | 16,5 % | 49,5 % |
+| Centres infirmiers | 194 | 190 | 180 | 193 | 187 | 91,8 % | 0,8 % | 7,4 % |
+| Rémunération spécifique du membre, médicaux et polyvalents (M€ Open DAMIR) | 44,8 | 48,2 | 68,0 | 73,7 | 81,8 | | | |
 | Part d'actes dentaires et infirmiers prélevée pour atteindre 39 % | 18,3 % | 16,1 % | 14,6 % | 12,1 % | 11,8 % | | | |
 
 
@@ -488,7 +488,7 @@ Mêmes scripts et même lecture que pour 2024 (§ 8.1) : douze fichiers mensuels
 
 Hypothèses : clé IGAS de 39 % constante sur toute la période ; rémunération spécifique de la variante principale conforme à la consigne (57 M€ en 2022 et 74 M€ en 2024 selon la Cour ; part de 2024, 62,0 %, les autres années, soit 45,0 M€ en 2021, 68,3 en 2023 et 82,1 en 2025 ; le reste partagé entre dentaires et infirmiers dans les proportions de 2024, 21,2 et 24,2) ; part des expérimentations « article 51 » des centres infirmiers de 2024 (2,0 sur 22,3 M€) ; FPMT, ROSP et aide à l'installation rattachés aux centres médicaux et polyvalents.
 
-**Variante proposée par la session parente (à arbitrer).** Le rapport Charges et produits 2025 (tableau 22) donne la rémunération au titre de 2023 par type de centre (polyvalents 47, médicaux 11, dentaires 25, infirmiers 11 ; total 95 M€). La variante ci-dessous applique à toutes les années les parts de 2023 (58/95, 25/95, 11/95) au montant Open DAMIR des natures 4379 et 4380. Elle ne change pas la consigne de départ : je la présente à côté de la variante principale, la différence restant inférieure à 1 % pour les centres médicaux et polyvalents et pour les centres dentaires (au plus 12 M€) et atteignant 6,3 % pour les centres infirmiers en 2025 (12,6 M€).
+**Variante proposée par la session parente (à arbitrer).** Le rapport Charges et produits 2025 (tableau 22) donne la rémunération au titre de 2023 par type de centre (polyvalents 47, médicaux 11, dentaires 25, infirmiers 11 ; total 95 M€). La variante ci-dessous applique à toutes les années les parts de 2023 (58/94, 25/94, 11/94, la somme des types étant 94 pour un total publié de 95 par arrondi) au montant Open DAMIR des natures 4379 et 4380. Elle ne change pas la consigne de départ : je la présente à côté de la variante principale, la différence restant inférieure à 1 % pour les centres médicaux et polyvalents et pour les centres dentaires (au plus 12 M€) et atteignant 6,2 % pour les centres infirmiers en 2025 (12,4 M€).
 
 Fichiers : `sources/open-damir/synthese-AAAA.tsv`, `membres-centres.tsv` (toutes parts de financement par année et par variante), scripts `synthetiser.py` et `membres-centres.py`.
 
