@@ -175,5 +175,5 @@ Parts dans le parent, par année (2021 / 2022 / 2023 / 2024 / 2025). « Clé ac
 3. **AME comptée aux crédits exécutés** dans f120 (hypothèse déduite des montants, non écrite par la DREES) ; corollaire : la part avancée par la Cnam est dans f110.
 4. **Part AT-MP** : retenir la part globale (≈ 0,56 %, 0,48 % en 2025) et la composante MSA estimée, ou seulement le régime général (calculé) ; ventilation par poste en ordre de grandeur seulement.
 5. **Clé des régimes** : passer à la colonne « PUMa » de la fiche 4.16 au lieu du total des charges nettes.
-6. **Extraits du Sénat** (`sources/ccomptes-ame/`) : des noms d'auteurs d'un rapport cité en note y sont remplacés par « [noms retirés] », ce qui déroge à la règle « extraits sans modification » ; à confirmer (ce sont des personnes publiques) ou rétablir.
+6. **Extraits du Sénat** (`sources/ccomptes-ame/`) : les noms d'auteurs d'un rapport cité en note, d'abord remplacés par « [noms retirés] », sont rétablis ; les extraits sont conformes à leur source (point réglé).
 7. **Correction de la note de `etat_ame`** (FIVA) dans `data/organismes.json`, à transmettre à la session qui code.
