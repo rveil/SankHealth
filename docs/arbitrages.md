@@ -33,6 +33,10 @@ Inventaire : 16 points en quatre séries (données et méthodes ; sources et lib
 | 8 déc. 2026 | Noms harmonisés des sources (« Assurance Maladie », « CCSS », « PLFSS (DSS, DGOS) ») ; six organismes dans la ligne « Sources », quatre dans la légende des images exportées | 0.28.0 | Validé tel quel | Rien. |
 | 8 déc. 2026 | Page « Écarts et incohérences » : choix, rubrique et formulation des douze points | 0.28.0 | Validé tel quel ; le point AME reste « à vérifier » auprès de la DREES (l'hypothèse f120 / f110 validée en série 1 est une hypothèse de travail) | Rien. Les fiches AME et `etat_autres` listent déjà leurs « Écarts signalés » : les points 3 et 4 de la liste « À faire » peuvent s'appuyer sur ces points plutôt que les répéter. |
 | 8 déc. 2026 | CSBM et DCSi 2023 du prototype gardées comme comparaison (estimation) ; un rapprochement avec un autre champ compte comme vérification ; interlocuteurs proposés (DREES, DSS, ATIH, Assurance Maladie) | 0.28.0 | Validés ; la nature du contrôle déjà affichée suffit ; les demandes aux interlocuteurs seront faites par l'auteur | Rien. |
+| 8 déc. 2026 | Exercice coordonné : forfaits, contrats et cotisations des centres laissés dans les modes des offreurs d'origine (seuls les honoraires diminués) | 0.31.0 | Retirer les montants connus des centres du mode qui leur correspond | À faire : dans l'import (`outils/exercice-coordonne.mjs`), retirer de chaque offreur d'origine, mode par mode, la prise en charge des cotisations des centres (DREES), la rémunération spécifique, la FPMT et la ROSP des centres (Open DAMIR), et des honoraires le reste seulement ; contrôle de non-négativité par mode et par financeur. |
+| 8 déc. 2026 | Exercice coordonné : partage maisons de santé / CPTS sur deux années de montants versés (2022, 2024) | 0.31.0 | Part de chaque année connue | À faire : parts de 2022, 2023 (MSP 153,5 M€ au titre de l'exercice, Cnam ; CPTS 121 M€, Sénat d'après la Cnam : 55,9 %, calculé) et 2024, chacune pour son année ; 2021 avec la part de 2022, 2025 avec celle de 2024 ; fiche : bases différentes (exercice pour les MSP, versements pour les CPTS). |
+| 8 déc. 2026 | Exercice coordonné : État nul dans le financement des membres (DREES : 0,9 % pour l'ensemble des centres en 2024) | 0.31.0 | Appliquer 0,9 % aux trois types de centres | À faire : part de l'État de la DREES (ensemble des centres, 2024, reconduite chaque année) appliquée aux centres infirmiers, dentaires, médicaux et polyvalents, retirée de l'État des offreurs d'origine ; maisons de santé et CPTS : État nul. |
+| 8 déc. 2026 | Exercice coordonné : « autres actes » des centres (biologie, non renseigné ; ≈ 20 M€ au champ CSBM en 2024) retirés des généralistes | 0.31.0 | Retirer des laboratoires | À faire : retrait de `labos` au lieu de `mg` (contrôle de non-négativité par financeur) ; méthode de la fiche des centres médicaux et polyvalents mise à jour. |
 
 ## À faire (session principale)
 
@@ -46,6 +50,13 @@ Inventaire : 16 points en quatre séries (données et méthodes ; sources et lib
 8. Grossistes-répartiteurs : source de la marge brute, puis retrait de `a_valider`.
 9. Démo : commande de l'étape 9 alignée sur le bouton « ? » ; captures de la démo régénérées (étape 2 allongée).
 10. Organismes complémentaires : rangs non vérifiés signalés dans les fiches ; captures des financeurs régénérées (« Autres inst. de prévoyance »).
+
+Suivi : points 1 à 4, 6, 7, 9 et 10 faits en 0.30.0 ; point 8 en 0.29.3 et 0.29.4 ; point 5 en 0.31.0.
+
+11. Exercice coordonné : forfaits, contrats et cotisations des centres retirés de leur mode chez l'offreur d'origine.
+12. Exercice coordonné : partage maisons de santé / CPTS année par année (2022, 2023, 2024).
+13. Exercice coordonné : part de l'État de 0,9 % appliquée aux trois types de centres.
+14. Exercice coordonné : « autres actes » des centres retirés des laboratoires.
 
 ## Points reportés
 
