@@ -344,6 +344,154 @@ Changements par rapport au § 7.4 : les centres infirmiers et dentaires sont un 
 - **C2S** : rattachement dans les comptes de la santé à vérifier auprès de la DREES.
 - **Recommandation** : implémenter les cinq membres avec les montants ci-dessus, le statut « estimé » et des fourchettes ; afficher les totaux officiels (centres : `p21400` ; MSP et CPTS : lignes DREES) et, comme repères hors champ, les montants versés : ACI MSP 181 M€ (2024, Cour), rémunération des CPTS 183 M€ (2024, Open DAMIR), rémunération spécifique des centres 119 M€ (2024, Open DAMIR, dont 74 M€ pour les centres médicaux et polyvalents selon la Cour).
 
+### 8.5 Open DAMIR 2021 à 2025
+
+#### Données et contrôles
+
+Mêmes scripts et même lecture que pour 2024 (§ 8.1) : douze fichiers mensuels par année (2025 est publiée en entier), lus en flux sans conservation du brut ; pour chaque fichier, la taille reçue est égale à la taille annoncée (`sources/open-damir/fichiers-AAAA.tsv`, empreintes comprises). Lignes lues : 413,4 millions (2021), 423,7 (2022), 431,6 (2023), 442,8 (2024), 412,4 (2025). Les transferts coupés par le serveur ont été repris en entier. Les natures 4379, 4380, 1173, 1145, 1146, 1180, 1181, 1148, 1195, 1640 et 1927 existent chaque année : aucun autre code n'a été nécessaire pour la rémunération spécifique des centres ni pour les CPTS (1927 : 24,6 M€ dès 2021, année de montée en charge). Le poste « aide à l'installation » (1640, 1,3 M€ en 2024) est le « poste forfaitaire divers » de la synthèse 2024 ; je l'ai identifié par son montant et sa base, la correspondance est calculée et non documentée par la Cnam. 2024 n'a pas été relancé (agrégats mensuels non conservés) ; `consolider.py` modifié redonne à l'identique, sur 2021, les fichiers de la version précédente, et `synthetiser.py` redonne `synthese-2024.tsv` à l'identique. Statut : montants de la base publiée (officiel au sens de la donnée), parts et rapprochements calculés. Mêmes réserves qu'en § 8.1 (mois de traitement, pas année de soins ; pas de type de centre).
+
+#### Synthèse par année (centres de santé, catégorie 2206, M€)
+
+#### 2021
+
+| Poste | Dépense | dont dépassements | Remboursé AMO | Remboursé C2S | Part AMO | Part C2S | Part des actes |
+|---|---|---|---|---|---|---|---|
+| Actes dentaires | 1 708,6 | 578,7 | 624,8 | 217,2 | 36,6 % | 12,7 % | 66,6 % |
+| Actes de médecins généralistes | 257,3 | 0,8 | 211,0 | 6,4 | 82,0 % | 2,5 % | 10,0 % |
+| Actes de médecins spécialistes (radiologie comprise) | 294,1 | 0,1 | 217,7 | 8,7 | 74,0 % | 2,9 % | 11,5 % |
+| Actes infirmiers | 206,2 | 0,0 | 188,0 | 1,2 | 91,2 % | 0,6 % | 8,0 % |
+| Actes d'orthoptistes, orthophonistes, podologues | 60,9 | 0,0 | 38,9 | 3,4 | 63,9 % | 5,6 % | 2,4 % |
+| Actes de sages-femmes | 6,8 | 0,0 | 5,5 | 0,2 | 80,6 % | 3,0 % | 0,3 % |
+| Actes de kinésithérapeutes | 5,1 | 0,2 | 3,6 | 0,2 | 70,8 % | 3,1 % | 0,2 % |
+| Autres actes (biologie, non renseigné) | 26,1 | 0,0 | 21,9 | 1,0 | 84,1 % | 3,9 % | 1,0 % |
+| **Total des actes** | 2 565,1 | 579,8 | 1 311,4 | 238,3 | 51,1 % | 9,3 % | 100,0 % |
+| Rémunération spécifique des centres (4379, 4380) | 72,6 | | 72,6 | | 100 % | | |
+| FPMT et ROSP (1173, 1145, 1146, 1180, 1181, 1148) | 21,2 | | 21,2 | | 100 % | | |
+| Article 51 (1195) | 9,6 | | 9,6 | | 100 % | | |
+| Aide à l'installation (1640) | 0,6 | | 0,6 | | 100 % | | |
+| Hors centres : rémunération des CPTS (1927) | 24,6 | | 24,6 | | 100 % | | |
+
+#### 2022
+
+| Poste | Dépense | dont dépassements | Remboursé AMO | Remboursé C2S | Part AMO | Part C2S | Part des actes |
+|---|---|---|---|---|---|---|---|
+| Actes dentaires | 1 838,5 | 620,3 | 679,2 | 228,7 | 36,9 % | 12,4 % | 65,9 % |
+| Actes de médecins généralistes | 285,7 | 0,1 | 228,3 | 7,2 | 79,9 % | 2,5 % | 10,2 % |
+| Actes de médecins spécialistes (radiologie comprise) | 352,4 | 0,1 | 260,9 | 10,4 | 74,0 % | 2,9 % | 12,6 % |
+| Actes infirmiers | 189,4 | 0,0 | 172,8 | 1,3 | 91,2 % | 0,7 % | 6,8 % |
+| Actes d'orthoptistes, orthophonistes, podologues | 79,8 | 0,0 | 51,4 | 4,5 | 64,5 % | 5,6 % | 2,9 % |
+| Actes de sages-femmes | 9,7 | 0,0 | 7,8 | 0,3 | 80,5 % | 2,9 % | 0,3 % |
+| Actes de kinésithérapeutes | 4,9 | 0,1 | 3,5 | 0,1 | 71,6 % | 2,6 % | 0,2 % |
+| Autres actes (biologie, non renseigné) | 27,5 | 0,0 | 23,6 | 0,8 | 86,0 % | 3,0 % | 1,0 % |
+| **Total des actes** | 2 787,9 | 620,7 | 1 427,5 | 253,2 | 51,2 % | 9,1 % | 100,0 % |
+| Rémunération spécifique des centres (4379, 4380) | 78,1 | | 78,1 | | 100 % | | |
+| FPMT et ROSP (1173, 1145, 1146, 1180, 1181, 1148) | 25,6 | | 25,6 | | 100 % | | |
+| Article 51 (1195) | 15,5 | | 15,5 | | 100 % | | |
+| Aide à l'installation (1640) | 1,0 | | 1,0 | | 100 % | | |
+| Hors centres : rémunération des CPTS (1927) | 88,4 | | 88,4 | | 100 % | | |
+
+#### 2023
+
+| Poste | Dépense | dont dépassements | Remboursé AMO | Remboursé C2S | Part AMO | Part C2S | Part des actes |
+|---|---|---|---|---|---|---|---|
+| Actes dentaires | 2 041,7 | 677,6 | 741,8 | 272,7 | 36,3 % | 13,4 % | 65,8 % |
+| Actes de médecins généralistes | 357,7 | 0,4 | 261,5 | 11,7 | 73,1 % | 3,3 % | 11,5 % |
+| Actes de médecins spécialistes (radiologie comprise) | 403,0 | 0,2 | 293,4 | 13,1 | 72,8 % | 3,3 % | 13,0 % |
+| Actes infirmiers | 172,8 | 0,0 | 157,0 | 1,2 | 90,9 % | 0,7 % | 5,6 % |
+| Actes d'orthoptistes, orthophonistes, podologues | 89,3 | 0,0 | 57,6 | 5,2 | 64,5 % | 5,8 % | 2,9 % |
+| Actes de sages-femmes | 12,7 | 0,0 | 10,1 | 0,4 | 79,4 % | 3,3 % | 0,4 % |
+| Actes de kinésithérapeutes | 6,1 | 0,2 | 4,4 | 0,2 | 71,5 % | 2,5 % | 0,2 % |
+| Autres actes (biologie, non renseigné) | 17,3 | 0,0 | 14,3 | 0,6 | 82,2 % | 3,7 % | 0,6 % |
+| **Total des actes** | 3 100,8 | 678,4 | 1 540,1 | 305,1 | 49,7 % | 9,8 % | 100,0 % |
+| Rémunération spécifique des centres (4379, 4380) | 110,2 | | 110,2 | | 100 % | | |
+| FPMT et ROSP (1173, 1145, 1146, 1180, 1181, 1148) | 29,5 | | 29,5 | | 100 % | | |
+| Article 51 (1195) | 22,9 | | 22,9 | | 100 % | | |
+| Aide à l'installation (1640) | 0,9 | | 0,9 | | 100 % | | |
+| Hors centres : rémunération des CPTS (1927) | 129,7 | | 129,7 | | 100 % | | |
+
+#### 2024
+
+| Poste | Dépense | dont dépassements | Remboursé AMO | Remboursé C2S | Part AMO | Part C2S | Part des actes |
+|---|---|---|---|---|---|---|---|
+| Actes dentaires | 2 142,3 | 702,5 | 711,3 | 321,6 | 33,2 % | 15,0 % | 64,1 % |
+| Actes de médecins généralistes | 452,5 | 0,1 | 325,7 | 15,3 | 72,0 % | 3,4 % | 13,5 % |
+| Actes de médecins spécialistes (radiologie comprise) | 440,6 | 0,2 | 316,0 | 15,0 | 71,7 % | 3,4 % | 13,2 % |
+| Actes infirmiers | 178,6 | 0,0 | 162,5 | 1,4 | 91,0 % | 0,8 % | 5,3 % |
+| Actes d'orthoptistes, orthophonistes, podologues | 89,0 | -0,0 | 56,0 | 5,3 | 62,9 % | 5,9 % | 2,7 % |
+| Actes de sages-femmes | 15,4 | 0,0 | 12,3 | 0,5 | 79,7 % | 3,3 % | 0,5 % |
+| Actes de kinésithérapeutes | 6,9 | 0,2 | 4,9 | 0,2 | 71,4 % | 2,4 % | 0,2 % |
+| Autres actes (biologie, non renseigné) | 17,5 | 0,0 | 14,4 | 0,5 | 82,5 % | 3,1 % | 0,5 % |
+| **Total des actes** | 3 342,7 | 702,9 | 1 603,0 | 359,8 | 48,0 % | 10,8 % | 100,0 % |
+| Rémunération spécifique des centres (4379, 4380) | 119,4 | | 119,4 | | 100 % | | |
+| FPMT et ROSP (1173, 1145, 1146, 1180, 1181, 1148) | 36,1 | | 36,1 | | 100 % | | |
+| Article 51 (1195) | 22,3 | | 22,3 | | 100 % | | |
+| Aide à l'installation (1640) | 1,3 | | 1,3 | | 100 % | | |
+| Hors centres : rémunération des CPTS (1927) | 183,1 | | 183,1 | | 100 % | | |
+
+#### 2025
+
+| Poste | Dépense | dont dépassements | Remboursé AMO | Remboursé C2S | Part AMO | Part C2S | Part des actes |
+|---|---|---|---|---|---|---|---|
+| Actes dentaires | 2 263,9 | 720,2 | 745,2 | 379,2 | 32,9 % | 16,8 % | 64,2 % |
+| Actes de médecins généralistes | 484,6 | 0,3 | 349,1 | 16,7 | 72,0 % | 3,5 % | 13,7 % |
+| Actes de médecins spécialistes (radiologie comprise) | 470,8 | 0,2 | 336,3 | 16,0 | 71,4 % | 3,4 % | 13,4 % |
+| Actes infirmiers | 175,2 | 0,0 | 159,2 | 1,5 | 90,9 % | 0,8 % | 5,0 % |
+| Actes d'orthoptistes, orthophonistes, podologues | 89,7 | 0,0 | 56,1 | 5,4 | 62,6 % | 6,0 % | 2,5 % |
+| Actes de sages-femmes | 17,4 | 0,0 | 13,9 | 0,6 | 79,6 % | 3,3 % | 0,5 % |
+| Actes de kinésithérapeutes | 8,9 | 0,2 | 6,2 | 0,2 | 70,5 % | 2,6 % | 0,3 % |
+| Autres actes (biologie, non renseigné) | 15,1 | 0,0 | 12,1 | 0,4 | 80,5 % | 2,6 % | 0,4 % |
+| **Total des actes** | 3 525,5 | 721,0 | 1 678,2 | 420,0 | 47,6 % | 11,9 % | 100,0 % |
+| Rémunération spécifique des centres (4379, 4380) | 132,5 | | 132,5 | | 100 % | | |
+| FPMT et ROSP (1173, 1145, 1146, 1180, 1181, 1148) | 41,8 | | 41,8 | | 100 % | | |
+| Article 51 (1195) | 18,3 | | 18,3 | | 100 % | | |
+| Aide à l'installation (1640) | 1,3 | | 1,3 | | 100 % | | |
+| Hors centres : rémunération des CPTS (1927) | 214,9 | | 214,9 | | 100 % | | |
+
+#### Rapprochement avec les comptes de la santé (poste `p21400`, édition 2026)
+
+| M€ | 2021 | 2022 | 2023 | 2024 | 2025 |
+|---|---|---|---|---|---|
+| Open DAMIR, centres 2206 (actes et forfaits) | 2 669,1 | 2 908,1 | 3 264,3 | 3 521,8 | 3 719,4 |
+| `p21400` (DREES) | 2 903,9 | 3 257,9 | 3 622,5 | 3 925,2 | 4 060,4 |
+| Écart | 234,8 | 349,8 | 358,2 | 403,4 | 341,0 |
+| Écart en % de `p21400` | 8,1 % | 10,7 % | 9,9 % | 10,3 % | 8,4 % |
+| Coefficient de passage au champ | 1,0880 | 1,1203 | 1,1097 | 1,1145 | 1,0917 |
+
+**Variante principale (consigne : 57 M€ en 2022 et 74 M€ en 2024 selon la Cour, part de 2024 les autres années)**
+
+| Membre (M€, champ comptes de la santé) | 2021 | 2022 | 2023 | 2024 | 2025 | AMO 2025 | C2S 2025 | Reste 2025 |
+|---|---|---|---|---|---|---|---|---|
+| Centres médicaux et polyvalents | 1 171 | 1 328 | 1 475 | 1 600 | 1 656 | 67,4 % | 5,6 % | 27,0 % |
+| Centres dentaires | 1 533 | 1 738 | 1 957 | 2 121 | 2 205 | 33,7 % | 16,6 % | 49,7 % |
+| Centres infirmiers | 200 | 192 | 191 | 204 | 200 | 92,3 % | 0,7 % | 7,0 % |
+| Rémunération spécifique du membre, médicaux et polyvalents (M€ Open DAMIR) | 45,0 | 57,0 | 68,3 | 74,0 | 82,1 | | | |
+| Part d'actes dentaires et infirmiers prélevée pour atteindre 39 % | 18,3 % | 16,1 % | 14,6 % | 12,1 % | 11,8 % | | | |
+
+**Variante « parts de 2023 » (58/95, 25/95, 11/95 du rapport Charges et produits 2025, toutes années)**
+
+| Membre (M€, champ comptes de la santé) | 2021 | 2022 | 2023 | 2024 | 2025 | AMO 2025 | C2S 2025 | Reste 2025 |
+|---|---|---|---|---|---|---|---|---|
+| Centres médicaux et polyvalents | 1 170 | 1 317 | 1 474 | 1 598 | 1 654 | 67,4 % | 5,6 % | 27,1 % |
+| Centres dentaires | 1 540 | 1 750 | 1 967 | 2 133 | 2 217 | 34,1 % | 16,5 % | 49,5 % |
+| Centres infirmiers | 193 | 190 | 180 | 192 | 187 | 91,8 % | 0,8 % | 7,5 % |
+| Rémunération spécifique du membre, médicaux et polyvalents (M€ Open DAMIR) | 44,3 | 47,7 | 67,3 | 72,9 | 80,9 | | | |
+| Part d'actes dentaires et infirmiers prélevée pour atteindre 39 % | 18,3 % | 16,1 % | 14,6 % | 12,1 % | 11,8 % | | | |
+
+
+#### Ce que montrent les cinq années
+
+- **Rémunération spécifique des centres** (4379 et 4380, versements) : 72,6 ; 78,1 ; 110,2 ; 119,4 ; 132,5 M€ de 2021 à 2025. Le rapport Charges et produits donne 71, 94,5 et 95 M€ « au titre de » 2021, 2022 et 2023 : concordance en 2021, écarts en 2022 (−16,4) et 2023 (+15,2) dus au décalage entre exercice et versements (avance puis solde l'année suivante). Calculé.
+- **FPMT et ROSP des centres** : 21,2 ; 25,6 ; 29,5 ; 36,1 ; 41,8 M€. La part ROSP (1145, 1146, 1180, 1181, 1148) est de 5,0 ; 6,3 ; 7,2 M€ en 2021 à 2023, contre 4,99 ; 5,91 ; 7,06 M€ publiés (§ 9.4) : même ordre de grandeur, périmètre de natures à confirmer. Calculé.
+- **CPTS** (1927, toutes catégories d'exécutant) : 24,6 ; 88,4 ; 129,7 ; 183,1 ; 214,9 M€ (mois de traitement). Repères publiés : 105,8 M€ en 2022 (Cour) et 121 M€ en 2023 (Sénat) : écarts de −17,4 et +8,7 M€, compatibles avec le décalage entre exercice et versements. Calculé.
+- **Rapprochement avec la DREES** : Open DAMIR (actes et forfaits des centres 2206) représente 89,3 à 91,9 % du poste `p21400`, l'écart (235 à 403 M€) étant celui déjà expliqué en § 8.2 (prise en charge des cotisations, soins non remboursables, décalage soins et remboursements). Le coefficient de passage varie de 1,088 à 1,120 ; il est le plus élevé en 2022 et le plus bas en 2021 et 2025. Le nombre de lignes de 2025 est inférieur à celui de 2024 (412 contre 443 millions) : non expliqué, à signaler si 2025 est utilisé comme référence. Calculé.
+- **Répartition par membre** : la structure par profession est stable (dentaire 64 à 67 % des actes) ; la part d'actes dentaires et infirmiers à rattacher aux centres polyvalents pour atteindre 39 % baisse de 18,3 % (2021) à 11,8 % (2025), parce que les actes de médecins, auxiliaires et sages-femmes progressent plus vite que les actes dentaires. Les trois membres somment exactement au poste `p21400` de chaque année. Estimé (clé IGAS déclarative, deux années ; coefficient appliqué uniformément aux trois membres).
+
+Hypothèses : clé IGAS de 39 % constante sur toute la période ; rémunération spécifique de la variante principale conforme à la consigne (57 M€ en 2022 et 74 M€ en 2024 selon la Cour ; part de 2024, 62,0 %, les autres années, soit 45,0 M€ en 2021, 68,3 en 2023 et 82,1 en 2025 ; le reste partagé entre dentaires et infirmiers dans les proportions de 2024, 21,2 et 24,2) ; part des expérimentations « article 51 » des centres infirmiers de 2024 (2,0 sur 22,3 M€) ; FPMT, ROSP et aide à l'installation rattachés aux centres médicaux et polyvalents.
+
+**Variante proposée par la session parente (à arbitrer).** Le rapport Charges et produits 2025 (tableau 22) donne la rémunération au titre de 2023 par type de centre (polyvalents 47, médicaux 11, dentaires 25, infirmiers 11 ; total 95 M€). La variante ci-dessous applique à toutes les années les parts de 2023 (58/95, 25/95, 11/95) au montant Open DAMIR des natures 4379 et 4380. Elle ne change pas la consigne de départ : je la présente à côté de la variante principale, la différence restant inférieure à 1 % pour les centres médicaux et polyvalents et pour les centres dentaires (au plus 12 M€) et atteignant 6,3 % pour les centres infirmiers en 2025 (12,6 M€).
+
+Fichiers : `sources/open-damir/synthese-AAAA.tsv`, `membres-centres.tsv` (toutes parts de financement par année et par variante), scripts `synthetiser.py` et `membres-centres.py`.
+
 ## 9. Rapports « Charges et produits », data.ameli et forfaits dans Open DAMIR (8 décembre 2026)
 
 ### 9.1 Rapports « Charges et produits » 2023 à 2027
