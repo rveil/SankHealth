@@ -56,6 +56,7 @@ outils/
   importer-remunerations.mjs  modes de rémunération par offreur (ouvrage des comptes de la santé 2026) ; produit modes_remuneration de data/consommation.json
   captures-remunerations.mjs  captures de la vue par mode de rémunération (docs/captures/remunerations/)
   captures-zoom.mjs     captures de la navigation par zoom (docs/captures/zoom/, échelle 2)
+  captures-exercice-coordonne.mjs  captures des structures d'exercice coordonné (docs/captures/exercice-coordonne/, 1440, 1280, 1024 px et téléphone)
   captures-financeurs.mjs  captures des niveaux de la colonne des financeurs (docs/captures/financeurs/, 1440, 1280, 1024 px et téléphone)
   importer-organismes.mjs  valeurs lues par organisme (CCSS, ATIH) et règles de calcul des parts ; produit data/organismes.json
 tests/                  tests node --test (§ 7), fichiers de référence, outils de test
