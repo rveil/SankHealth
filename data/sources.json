@@ -136,6 +136,15 @@
       "date_consultation": "2026-12-06",
       "note": "Détail des soins de ville 2024 sur le champ de l’ONDAM (indemnités journalières) : tableau 4, p. 76 du PDF."
     },
+    "placss_2025_repss_maladie": {
+      "libelle": "PLACSS 2025, annexe 1 — Rapport d’évaluation des politiques de sécurité sociale « Maladie »",
+      "organisme": "Direction de la sécurité sociale et direction générale de l’offre de soins (annexes du PLFSS)",
+      "titre": "Projet de loi d’approbation des comptes de la sécurité sociale 2025, annexe 1 : rapport d’évaluation des politiques de sécurité sociale (REPSS) « Maladie »",
+      "edition": "mai 2026",
+      "url": "https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1113002/file/PLACSS%202025%20Annexe%201%20-%20REPSS%20Maladie%202026.pdf",
+      "date_consultation": "2026-12-07",
+      "note": "Précisions méthodologiques d’un indicateur de recours aux soins, p. 63 du PDF : les honoraires facturés dans les établissements hospitaliers privés « ont été exclus des dépenses de soins de ville et ont été au contraire affectés aux dépenses hospitalières », indice que les catégories de l’assurance maladie les rangent en ville. Extrait : sources/plfss/placss-2025-annexe1-repss-maladie-extrait.txt (voir LISEZMOI)."
+    },
     "ccss_2026_05": {
       "libelle": "Commission des comptes de la sécurité sociale — rapport de mai 2026",
       "organisme": "Commission des comptes de la sécurité sociale (CCSS)",
@@ -424,10 +433,19 @@
       "libelle": "DREES — Rapport 2025 sur la situation financière des organismes complémentaires assurant une couverture santé",
       "organisme": "Direction de la recherche, des études, de l’évaluation et des statistiques (DREES)",
       "titre": "Rapport 2025 sur la situation financière des organismes complémentaires assurant une couverture santé",
-      "edition": "Rapport 2025 (données 2024), décembre 2025",
+      "edition": null,
       "url": "https://www.drees.solidarites-sante.gouv.fr/publications-communique-de-presse-documents-de-reference/rapports/251218-rapport-organismes-complementaires",
+      "date_consultation": null,
+      "note": "Non consulté : l’accès automatisé au site de la DREES est refusé depuis l’environnement de travail. Adresse relevée par une recherche. À consulter pour les frais de gestion, les contrats individuels et collectifs et la complémentaire santé solidaire par famille. La fiche 2.1, publiée à part, est consultée (source « drees_oc_2025_f21 »)."
+    },
+    "drees_oc_2025_f21": {
+      "libelle": "DREES — Rapport 2025 sur les organismes complémentaires, fiche 2.1 « Les cotisations en santé ont été très dynamiques en 2024 »",
+      "organisme": "Direction de la recherche, des études, de l’évaluation et des statistiques (DREES)",
+      "titre": "Rapport 2025 sur la situation financière des organismes complémentaires assurant une couverture santé — fiche 2.1 « Les cotisations en santé ont été très dynamiques en 2024 »",
+      "edition": "Rapport 2025 (données 2024), décembre 2025",
+      "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2025-12/2.1%20Les%20cotisations%20en%20sant%C3%A9%20ont%20%C3%A9t%C3%A9%20tr%C3%A8s%20dynamiques%20en%202024.pdf",
       "date_consultation": "2026-12-08",
-      "note": "Fiche 2.1 « Les cotisations en santé ont été très dynamiques en 2024 » (PDF de la fiche, p. 1 et 2 ; p. 28 et 29 du rapport) : transfert de portefeuille de La Mutuelle Générale (mutuelle) vers LMG Assurances (entreprise d’assurance) en 2024. Extrait : sources/drees-oc/rapport-2025-fiche21-extrait.txt (voir LISEZMOI). Le rapport complet n’a pas été obtenu (accès automatisé au site de la DREES refusé ou interrompu) : à consulter pour les frais de gestion, les contrats individuels et collectifs et la complémentaire santé solidaire par famille."
+      "note": "PDF de la fiche, p. 1 et 2 (p. 28 et 29 du rapport) : transfert de portefeuille de La Mutuelle Générale (mutuelle) vers LMG Assurances (entreprise d’assurance) en 2024. Extrait : sources/drees-oc/rapport-2025-fiche21-extrait.txt (voir LISEZMOI)."
     },
     "aphp_cf_2023": {
       "libelle": "AP-HP — Comptes financiers 2023",

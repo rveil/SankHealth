@@ -126,6 +126,35 @@ test('ONDAM : les indemnités journalières égalent leur montant publié', () =
   }
 });
 
+// Part Sécurité sociale (assiette de la vue ONDAM) d'un mode de rémunération transféré.
+const honorairesClinique = (annee, t) => {
+  const mode = C.modes_remuneration.groupes.find(g => g.offreur === t.offreur).modes.find(m => m.id === t.mode);
+  const m = mode.financement.par_annee[annee] || {};
+  return C.ondam.assiette_financeurs.reduce((s, c) => s + (m[c] || 0), 0);
+};
+
+test('ONDAM : honoraires des praticiens en clinique rangés en soins de ville (version 0.38.0), CSBM inchangée', () => {
+  const p = C.ondam.postes.find(x => x.id === 'agg_med');
+  assert.deepEqual(p.transferts.map(t => [t.de, t.offreur, t.mode]), [['agg_es_priv', 'cliniques', 'honoraires']]);
+  for (const annee of ANNEES) {
+    const avec = modele.buildGraph(annee, { perimetre: 'ondam' });
+    const h = honorairesClinique(annee, p.transferts[0]);
+    assert.ok(h > 3 && h < 6, `${annee} : ${h}`);
+    for (const id of ['agg_med', 'agg_es_priv']) {
+      assert.equal(avec.nodes[id].prov.statut, 'estime', `${annee} : ${id} estimé`);
+      assert.match(avec.nodes[id].methodeOndam || '', /clinique/, `${annee} : méthode de ${id}`);
+    }
+    // vue CSBM : les cliniques gardent leurs honoraires
+    const csbm = modele.buildGraph(annee, { perimetre: 'csbm' });
+    const cl = C.offreurs.find(o => o.id === 'cliniques').financement.par_annee[annee];
+    assert.ok(proche(csbm.nodes.agg_es_priv.value, Object.values(cl).reduce((s, x) => s + x, 0)), `${annee} : CSBM des cliniques`);
+  }
+  // libellés des écarts choisis par l'auteur
+  const N = Object.fromEntries(donnees.nomenclature.noeuds_ecart.map(e => [e.id, e.libelle]));
+  assert.equal(N.ecart_ondam_so_ville_reste, 'Soins de ville hors CSBM');
+  assert.equal(N.ecart_ondam_so_etab_depasse, 'Déficit hospitalier et autres écarts');
+});
+
 test('ONDAM : postes mesurés par la CSBM à leur assiette, reste du sous-objectif affiché à part', () => {
   const ASSIETTE = C.ondam.assiette_financeurs;
   const parRegroupement = annee => {
@@ -152,6 +181,11 @@ test('ONDAM : postes mesurés par la CSBM à leur assiette, reste du sous-object
     const g = modele.buildGraph(annee, { perimetre: 'ondam' });
     const r = parRegroupement(annee);
     for (const p of C.ondam.postes) if (p.accords) r[p.id] += accords(annee, p.id);
+    // honoraires des praticiens en clinique (version 0.38.0) : des établissements privés aux médecins libéraux
+    for (const p of C.ondam.postes) for (const t of p.transferts || []) {
+      const h = honorairesClinique(annee, t);
+      r[p.id] += h; r[t.de] -= h;
+    }
     for (const so of C.ondam.sous_objectifs) {
       if (so.postes.length < 2) continue;
       const montant = A.annees[annee].ondam_sous_objectifs.valeurs[so.id];

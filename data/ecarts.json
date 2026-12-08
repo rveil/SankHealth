@@ -530,15 +530,15 @@
       "hypotheses": [
         "Dans la CSBM, les soins hospitaliers publics sont valorisés au coût de production, déficit compris, alors que l’ONDAM retrace les versements de l’Assurance maladie (voir l’écart des hôpitaux publics ci-dessus) : ce poste joue en sens inverse du reste.",
         "L’ONDAM « établissements de santé » comprend les unités de soins de longue durée, comptées hors CSBM (soins de longue durée de la DCSi).",
-        "Des dépenses de l’ONDAM relèvent de la prévention ou de la gouvernance dans les comptes de la santé ; à l’inverse, la complémentaire santé solidaire, financée hors ONDAM, est comptée par la DREES dans la part de la Sécurité sociale.",
+        "Des dépenses de l’ONDAM relèvent de la prévention, des soins de longue durée (soins infirmiers et de kinésithérapie aux personnes dépendantes : DREES, édition 2026, annexe 2, p. 227 du PDF) ou de la gouvernance dans les comptes de la santé ; à l’inverse, la complémentaire santé solidaire, financée hors ONDAM, est comptée par la DREES dans la part de la Sécurité sociale.",
         "Les remises des laboratoires et les dépenses de crise sont traitées différemment dans les deux agrégats.",
-        "Les honoraires des praticiens libéraux exerçant en clinique sont comptés dans la CSBM avec les cliniques (soins hospitaliers privés) ; dans l’ONDAM, ils relèvent vraisemblablement du sous-objectif « soins de ville » : le tableau de détail des dépenses des établissements de santé de la Commission des comptes (rapport de mai 2026, tableau 4, p. 85 du PDF) ne comporte pas d’honoraires (activité ex-OQN : part tarifs, liste en sus, SMR), et les honoraires des spécialistes de son tableau des soins de ville (tableau 3, p. 83 du PDF) ne se rapprochent de la CSBM qu’en les comptant. Aucun texte consulté ne l’énonce : la vue ONDAM les laisse dans l’assiette des établissements privés, et l’écart reste affiché."
+        "Les honoraires des praticiens libéraux exerçant en clinique sont comptés dans la CSBM avec les cliniques (soins hospitaliers privés) ; dans l’ONDAM, ils relèvent vraisemblablement du sous-objectif « soins de ville » : le tableau de détail des dépenses des établissements de santé de la Commission des comptes (rapport de mai 2026, tableau 4, p. 85 du PDF) ne comporte pas d’honoraires (activité ex-OQN : part tarifs, liste en sus, SMR), et les honoraires des spécialistes de son tableau des soins de ville (tableau 3, p. 83 du PDF) ne se rapprochent de la CSBM qu’en les comptant. Aucun texte consulté ne l’énonce : la vue ONDAM les range, par estimation, avec les médecins libéraux (version 0.38.0)."
       ],
       "verification": {
         "texte": "Établir un tableau de passage poste par poste entre l’ONDAM réalisé et la part de la Sécurité sociale dans la CSBM (et la DCSi), pour une année au moins.",
         "aupres_de": "DREES (bureau des comptes de la santé) ; direction de la sécurité sociale (suivi de l’ONDAM)"
       },
-      "sources": ["ccss_2025_10", "ccss_2025_06", "drees_cns", "drees_cns_2026_ouvrage"],
+      "sources": ["ccss_2025_10", "ccss_2025_06", "drees_cns", "drees_cns_2026_ouvrage", "ccss_2026_05", "placss_2025_repss_maladie"],
       "blocs": ["perimetre.ondam", "perimetre.csbm", "secu", "amo"]
     },
     {
@@ -904,7 +904,7 @@
           "unite": "part",
           "annee": 2024,
           "statut": "officiel",
-          "source": "drees_oc_2025",
+          "source": "drees_oc_2025_f21",
           "reference": "Fiche 2.1 « Les cotisations en santé ont été très dynamiques en 2024 », p. 1 du PDF de la fiche (p. 28 du rapport). Extrait : sources/drees-oc/rapport-2025-fiche21-extrait.txt.",
           "date_controle": "2026-12-08"
         },
@@ -914,7 +914,7 @@
           "unite": "part",
           "annee": 2024,
           "statut": "officiel",
-          "source": "drees_oc_2025",
+          "source": "drees_oc_2025_f21",
           "reference": "Fiche 2.1 « Les cotisations en santé ont été très dynamiques en 2024 », p. 1 du PDF de la fiche (p. 28 du rapport). Extrait : sources/drees-oc/rapport-2025-fiche21-extrait.txt.",
           "date_controle": "2026-12-08",
           "note": "Évolution calculée par la DREES sans le transfert de portefeuille de La Mutuelle Générale vers LMG Assurances."
@@ -925,7 +925,7 @@
           "unite": "part",
           "annee": 2024,
           "statut": "officiel",
-          "source": "drees_oc_2025",
+          "source": "drees_oc_2025_f21",
           "reference": "Fiche 2.1 « Les cotisations en santé ont été très dynamiques en 2024 », p. 1 du PDF de la fiche (p. 28 du rapport). Extrait : sources/drees-oc/rapport-2025-fiche21-extrait.txt.",
           "date_controle": "2026-12-08"
         },
@@ -935,7 +935,7 @@
           "unite": "part",
           "annee": 2024,
           "statut": "officiel",
-          "source": "drees_oc_2025",
+          "source": "drees_oc_2025_f21",
           "reference": "Fiche 2.1 « Les cotisations en santé ont été très dynamiques en 2024 », p. 1 du PDF de la fiche (p. 28 du rapport). Extrait : sources/drees-oc/rapport-2025-fiche21-extrait.txt.",
           "date_controle": "2026-12-08",
           "note": "Évolution calculée par la DREES sans le transfert de portefeuille de La Mutuelle Générale vers LMG Assurances."
@@ -950,7 +950,7 @@
       },
       "sources": [
         "drees_cns",
-        "drees_oc_2025",
+        "drees_oc_2025_f21",
         "drees_oc_comptes"
       ],
       "blocs": [

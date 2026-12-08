@@ -456,7 +456,7 @@ export function appliquer(table, agregats, consommation) {
         methode: 'Somme des paiements rattachés à l’exercice (année de soins) et traités de 2021 à 2025 ; dernier exercice : montant traité dans l’année, multiplié par le rapport observé, pour l’exercice précédent, entre le montant connu après un an et le montant traité dans l’année (estimation).',
         date_controle: EC.DATE_CONTROLE_MEMBRES,
       },
-      methode: `Dans la vue ONDAM, l’assiette du poste prend, pour les maisons de santé et les CPTS, les montants dus par l’Assurance Maladie au titre de l’exercice de leurs accords (${fm(d24.verses.msp)} et ${fm(d24.verses.cpts)} en 2024 ; dernier exercice estimé pour les deux), au lieu de la part comptée dans la consommation de soins ; les centres de santé gardent leur financement par la Sécurité sociale dans la CSBM. La différence est prise sur le poste « Soins de ville non rapprochés », sans toucher aux autres postes.`,
+      methode: `Dans la vue ONDAM, l’assiette du poste prend, pour les maisons de santé et les CPTS, les montants dus par l’Assurance Maladie au titre de l’exercice de leurs accords (${fm(d24.verses.msp)} et ${fm(d24.verses.cpts)} en 2024 ; dernier exercice estimé pour les deux), au lieu de la part comptée dans la consommation de soins ; les centres de santé gardent leur financement par la Sécurité sociale dans la CSBM. La différence est prise sur le poste « Soins de ville hors CSBM », sans toucher aux autres postes.`,
     };
   }
   const membres = deriverMembres(table, consommation, detail, calc.retraitsSous);

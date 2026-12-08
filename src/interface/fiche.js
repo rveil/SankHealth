@@ -48,7 +48,7 @@ export function contenuFiche(app, id) {
   let nature;
   if (n.kind === 'financeur') nature = 'Financeur';
   else if (n.kind === 'dest') nature = 'Destination · ' + modele.GROUPS[n.group].label;
-  else if (n.kind === 'ecart') nature = n.id === modele.ID_ECART_ONDAM ? 'Écart d’arrondi de publication' : (modele.estEcartOndam(n.id) ? 'Écart non rapproché · ONDAM et comptes de la santé' : 'Écart de répartition');
+  else if (n.kind === 'ecart') nature = n.id === modele.ID_ECART_ONDAM ? 'Écart d’arrondi de publication' : (modele.estEcartOndam(n.id) ? 'Écart de champ · ONDAM et comptes de la santé' : 'Écart de répartition');
   else nature = (n.kind === 'interm' ? 'Intermédiaire · ' : 'Poste · ') + (modele.CATS[n.cat] || {}).label;
   let role = texte.texte;
   if (n.kind === 'dest' && n.importPart) {

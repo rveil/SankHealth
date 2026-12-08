@@ -130,6 +130,8 @@ export function creerModele(donnees) {
   const CATS = Object.fromEntries(N.categories.map(c => [c.id, { label: c.libelle, color: c.couleur, ordre: c.ordre }]));
   const GROUPS = Object.fromEntries(N.familles.map(g => [g.id, { label: g.libelle, color: g.couleur, order: g.ordre }]));
   const LIB_ECART = Object.fromEntries(N.noeuds_ecart.map(e => [e.id, e.libelle]));
+  // forme courte d'un nœud d'écart, quand la place manque (version 0.38.0)
+  const COURT_ECART = Object.fromEntries(N.noeuds_ecart.filter(e => e.court).map(e => [e.id, e.court]));
   const PERIMETRES = Object.fromEntries(N.perimetres.map(p => [p.id, p]));
   const PROFESSIONS = N.professions.map(p => ({ id: p.id, label: p.libelle, actorIds: p.offreurs.slice() }));
   const IMPORTS = E.parts_importees.valeurs;
@@ -430,7 +432,10 @@ export function creerModele(donnees) {
   // des financeurs, compté dans leur hauteur et non dans leur montant (comme
   // l'« Excédent de répartition »). Écart affiché, jamais absorbé.
   // Option ecarts: false : répartition au prorata de l'original, sans écart
-  // (non-régression).
+  // (non-régression). Version 0.38.0 : les honoraires des praticiens libéraux
+  // en clinique passent des établissements privés aux médecins libéraux (voir
+  // buildOndam) ; libellés des écarts : « Soins de ville hors CSBM »,
+  // « Déficit hospitalier et autres écarts ».
   // Sous-objectif de plusieurs postes, écarts affichés (voir ci-dessus).
   // Renvoie le rang d'affichage suivant.
   function ondamAvecEcarts(so, year, raw, pRaw, nodes, links, ord) {
@@ -467,13 +472,13 @@ export function creerModele(donnees) {
     });
     if (reste > SEUIL_ARRONDI_ONDAM) {
       const id = idEcartOndam(so, 'reste');
-      nodes[id] = { id, label: LIB_ECART[id] || `${so.libelle} : non rapproché`, kind: 'ecart', col: 1, group: 'ecart', so: so.id, value: reste, order: ord, blockOrder: ord, prov: provReste };
+      nodes[id] = { id, label: LIB_ECART[id] || `${so.libelle} : hors CSBM`, ...(COURT_ECART[id] ? { court: COURT_ECART[id] } : {}), kind: 'ecart', col: 1, group: 'ecart', so: so.id, value: reste, order: ord, blockOrder: ord, prov: provReste };
       ord++;
       nodes.secu.value += reste;
       links.push({ a: 'secu', b: id, value: reste, financeur: 'secu', group: 'ecart', kind: 'ecart', prov: provReste });
     } else if (reste < -SEUIL_ARRONDI_ONDAM) {
       const id = idEcartOndam(so, 'depasse');
-      nodes[id] = { id, label: LIB_ECART[id] || `${so.libelle} : au-delà du sous-objectif`, kind: 'ecart', col: 0, group: 'ecart', value: -reste, order: ORDRE_ECART, prov: provReste };
+      nodes[id] = { id, label: LIB_ECART[id] || `${so.libelle} : au-delà du sous-objectif`, ...(COURT_ECART[id] ? { court: COURT_ECART[id] } : {}), kind: 'ecart', col: 0, group: 'ecart', value: -reste, order: ORDRE_ECART, prov: provReste };
       variables.forEach(v => {
         const n = nodes[v];
         const x = (raw[v] || 0) - n.value;
@@ -538,6 +543,32 @@ export function creerModele(donnees) {
         remplace = true;
       }
       if (remplace && p.accords.methode) methodesOndam[id] = p.accords.methode;
+    }));
+    // Honoraires des praticiens libéraux en clinique (version 0.38.0) : comptés
+    // dans la CSBM avec les cliniques, mais dans le sous-objectif « soins de
+    // ville » de l'ONDAM. Dans la vue avec écarts, leur part Sécurité sociale
+    // (mode de rémunération de l'offreur, data : ondam.postes[].transferts)
+    // passe de l'assiette du poste d'origine à celle du poste d'accueil
+    // (statut estimé : classement déduit de deux indices concordants).
+    if (avecEcarts) SO.forEach(so => so.postes.forEach(id => {
+      const p = ONDAM_POSTES[id];
+      if (!p || !p.transferts) return;
+      for (const t of p.transferts) {
+        const groupe = (C.modes_remuneration && C.modes_remuneration.groupes || []).find(g => g.offreur === t.offreur);
+        const mode = groupe && groupe.modes.find(m => m.id === t.mode);
+        if (!mode) throw new Error(`ONDAM : mode ${t.offreur}.${t.mode} introuvable`);
+        const m = mode.financement.par_annee[year] || {};
+        const v = ONDAM_ASSIETTE.reduce((s, c) => s + (m[c] || 0), 0);
+        raw[id] = (raw[id] || 0) + v;
+        raw[t.de] = (raw[t.de] || 0) - v;
+        // estimation (classement déduit d'indices) dont la valeur d'entrée, le
+        // mode publié, est contrôlée : la date de contrôle est celle du mode
+        const prov = combiner(provenance(mode.financement), { statut: 'estime', controle: mode.financement.date_controle || null });
+        pRaw[id] = combiner(pRaw[id], prov);
+        pRaw[t.de] = combiner(pRaw[t.de], prov);
+        if (t.methode) methodesOndam[id] = methodesOndam[id] ? methodesOndam[id] + ' ' + t.methode : t.methode;
+        if (t.methode_origine) methodesOndam[t.de] = methodesOndam[t.de] ? methodesOndam[t.de] + ' ' + t.methode_origine : t.methode_origine;
+      }
     }));
     const nodes = {}, links = [];
     nodes.secu = { id: 'secu', label: ONDAM_FINANCEUR.libelle, kind: 'financeur', col: 0, finId: 'secu', value: 0, order: 0, prov: pOndam };
