@@ -2,6 +2,14 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.32.2 — 8 décembre 2026
+
+Contrôle des chiffres, dixième lot, à la demande de l'auteur (détail : `docs/controles/2026-12-08.md`).
+
+- **Emploi des ressources des CPTS** sourcé par le rapport de l'IGAS sur les CPTS (novembre 2026) : une part des dépenses va aux indemnisations et rémunérations des professionnels (partagées entre médecins généralistes et autres professions de ville, avec les cotisations correspondantes) ; le reste, que l'IGAS ne ventile pas (salariés, fonctionnement, trésorerie), demeure dans « Autres ». Statut estimé, contrôlé.
+- **Maisons de santé** : aucune source chiffrée sur l'usage de l'ACI (Sénat, Cour des comptes, IRDES) ; la convention (« Autres ») est gardée et reste le seul chiffre non contrôlé.
+- **Archive des poids du prototype** supprimée des données, du script d'import et des tests (conservée dans l'historique du dépôt).
+
 ## 0.32.1 — 8 décembre 2026
 
 Arbitrages de l'auteur (détail : `docs/arbitrages.md`). Données inchangées.

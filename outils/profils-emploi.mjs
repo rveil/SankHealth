@@ -31,8 +31,9 @@ const CONTROLES = {
   igas_igf_2026_distribution: '2026-12-08',
   igas_igf_2025_hopitaux: '2026-12-08',
   igas_cds_2025: '2026-12-08',
+  igas_cpts_2026: '2026-12-08',
 };
-const ESTIMATIONS_CONTROLEES = new Set(['igas_cds_2025', 'insee_esane_2023', 'igas_igf_2026_distribution', 'igas_igf_2025_hopitaux', 'drees_es2026_conso', 'drees_es2026_effectifs', 'drees_es2025_cliniques']);
+const ESTIMATIONS_CONTROLEES = new Set(['igas_cpts_2026', 'igas_cds_2025', 'insee_esane_2023', 'igas_igf_2026_distribution', 'igas_igf_2025_hopitaux', 'drees_es2026_conso', 'drees_es2026_effectifs', 'drees_es2025_cliniques']);
 function dateControle(source) {
   if (!CONTROLES[source]) throw new Error(`date de contrôle inconnue pour la source ${source}`);
   return CONTROLES[source];
@@ -403,8 +404,39 @@ function profilCentre({ code, groupeCI, achat, libelle }) {
 // des professionnels associés, coordinateur, système d’information, missions)
 // n’est pas publié au niveau national.
 function profilStructure(libelle) {
-  return [enr({ autres: 1 }, estime('ccomptes_2024_premier_recours', 'Aucun emploi chiffré des accords conventionnels dans les sources consultées (Cour des comptes, 2024 ; Sénat, rapport sur les CPTS, 2025 ; rapports « Charges et produits » de l’Assurance Maladie)',
+  return [enr({ autres: 1 }, estime('ccomptes_2024_premier_recours', 'Aucun emploi chiffré de l’accord conventionnel des maisons de santé dans les sources consultées (Cour des comptes, 2024 et 2026 ; Sénat, rapport sur les CPTS, 2025 ; rapports « Charges et produits » de l’Assurance Maladie ; IRDES, rapport n° 559, 2014, sur les expérimentations de nouveaux modes de rémunération, qui ne donne que la fréquence des usages et non leur montant)',
     `Emploi de la rémunération des ${libelle} non publié : selon les sources consultées, elle finance la coordination (coordinateur, temps de concertation), le système d’information et les missions, et peut être reversée aux professionnels associés ; aucune répartition nationale n’est publiée. Le montant est montré tel quel, vers « Autres », sans être réparti.`))];
+}
+
+// IGAS, « Communautés professionnelles territoriales de santé : changer de
+// modèle pour en améliorer l'impact » (rapport n° 2026-037R, novembre 2026) :
+// indemnisations et rémunérations des professionnels = 26 % des dépenses des
+// CPTS (enquête IGAS, note 72, p. 50 du PDF) ; professions des présidents de
+// CPTS (p. 40) ; dépenses de fonctionnement, immobilier, trésorerie (p. 34 et 36).
+const IGAS_CPTS = {
+  indemnisations: 0.26,
+  presidents: { rev_mg: 55.8, rev_ide: 12.3, rev_pharma: 9.1, rev_mk: 8.1 },
+};
+
+function profilCpts() {
+  const I = IGAS_CPTS;
+  const autresPresidents = 100 - Object.values(I.presidents).reduce((a, b) => a + b, 0);
+  // Médecins généralistes à part ; les autres professions sont regroupées dans
+  // « autres professionnels de santé libéraux » (le modèle n'affiche pas les
+  // flux de moins de 1 M€, que donnerait un partage plus fin).
+  const parts = { rev_mg: I.presidents.rev_mg / 100, rev_autres_ps: 1 - I.presidents.rev_mg / 100 };
+  const [t0, tBas, tHaut] = H.cotisations_exploitant;
+  const rev = t => Object.fromEntries(Object.entries(parts).map(([k, v]) => [k, I.indemnisations * v * (1 - t)]));
+  const r0 = rev(t0), rBas = rev(tHaut), rHaut = rev(tBas);
+  const fmt = x => x.toLocaleString('fr-FR', { maximumFractionDigits: 1 });
+  const refIgas = 'Rapport IGAS n° 2026-037R : note 72, p. 50 du PDF (« Les indemnisations et rémunérations représentent 26 % des dépenses des CPTS selon les réponses à l’enquête IGAS ») ; professions des présidents de CPTS, p. 40 du PDF ; dépenses de fonctionnement, immobilier et trésorerie, p. 34 à 36 du PDF';
+  return [
+    enr({ ...r0, prelevements: I.indemnisations * t0 }, estime('igas_cpts_2026', refIgas,
+      `Indemnisations et rémunérations des professionnels de santé (temps consacré aux missions, animation, gouvernance) = ${pct(I.indemnisations)} des dépenses des CPTS (enquête de l’IGAS, juillet 2026). Partage entre professions selon la profession des présidents de CPTS, faute de mieux : médecins généralistes ${fmt(I.presidents.rev_mg)} % ; autres professions ${fmt(100 - I.presidents.rev_mg)} % (infirmiers ${fmt(I.presidents.rev_ide)} %, pharmaciens ${fmt(I.presidents.rev_pharma)} %, masseurs-kinésithérapeutes ${fmt(I.presidents.rev_mk)} %, autres ${fmt(autresPresidents)} %), regroupées dans les revenus des autres professionnels de santé libéraux. Cotisations personnelles supposées égales à ${pct(t0)} de ces sommes (fourchette ${pct(tBas)} à ${pct(tHaut)}), comme pour les autres professionnels libéraux.`,
+      { fourchette: { ...Object.fromEntries(Object.keys(r0).map(k => [k, [rBas[k], rHaut[k]]])), prelevements: [I.indemnisations * tBas, I.indemnisations * tHaut] } })),
+    enr({ autres: 1 - I.indemnisations }, estime('igas_cpts_2026', refIgas,
+      `Reste des financements (${pct(1 - I.indemnisations)}), non ventilé par les sources : salaires et charges des équipes salariées (deux à trois salariés dans six CPTS sur dix en 2026 ; salaire moyen d’un coordonnateur, 45 560 euros bruts annuels, enquête de la FCPTS citée par l’IGAS), fonctionnement (dont immobilier, 6,4 % des dépenses de fonctionnement), actions des missions, et trésorerie accumulée (223 K€ de disponibilités en moyenne en 2025 : les dépenses restent inférieures aux financements). L’IGAS note que les comptes des CPTS ne détaillent pas leurs dépenses. Montré tel quel, vers « Autres ».`)),
+  ];
 }
 
 function profilCentrales() {
@@ -461,7 +493,7 @@ const PROFILS = [
   { id: 'dentistes', libelle: 'Chirurgiens-dentistes', applique_a: ['dentistes'], description: 'Insee, Ésane 2023, sous-classe 8623Z.',
     composantes: profilLiberal({ code: '8623Z', groupeCI: '862', revenu: 'rev_dentistes', achat: 'bien_dm', libCout: libCab }) },
   { id: 'msp', libelle: 'Maisons de santé pluriprofessionnelles', applique_a: ['msp'], description: 'Emploi de l’accord conventionnel non publié.', composantes: profilStructure('maisons de santé pluriprofessionnelles') },
-  { id: 'cpts', libelle: 'Communautés professionnelles territoriales de santé', applique_a: ['cpts'], description: 'Emploi de l’accord conventionnel non publié.', composantes: profilStructure('communautés professionnelles territoriales de santé') },
+  { id: 'cpts', libelle: 'Communautés professionnelles territoriales de santé', applique_a: ['cpts'], description: 'Indemnisations des professionnels d’après l’enquête de l’IGAS (2026) ; le reste n’est pas ventilé.', composantes: profilCpts() },
   { id: 'cds_infirmiers', libelle: 'Centres de santé infirmiers', applique_a: ['cds_infirmiers'], description: 'IGAS (charges de personnel des centres de santé) et Insee, Ésane 2023, sous-classe 8690D.',
     composantes: profilCentre({ code: '8690D', groupeCI: '869', achat: 'bien_consommables', libelle: 'centres infirmiers' }) },
   { id: 'cds_dentaires', libelle: 'Centres de santé dentaires', applique_a: ['cds_dentaires'], description: 'IGAS (charges de personnel des centres de santé) et Insee, Ésane 2023, sous-classe 8623Z.',

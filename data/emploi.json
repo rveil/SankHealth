@@ -618,7 +618,7 @@
           "annee": 2023,
           "statut": "estime",
           "source": "ccomptes_2024_premier_recours",
-          "reference": "Aucun emploi chiffré des accords conventionnels dans les sources consultées (Cour des comptes, 2024 ; Sénat, rapport sur les CPTS, 2025 ; rapports « Charges et produits » de l’Assurance Maladie)",
+          "reference": "Aucun emploi chiffré de l’accord conventionnel des maisons de santé dans les sources consultées (Cour des comptes, 2024 et 2026 ; Sénat, rapport sur les CPTS, 2025 ; rapports « Charges et produits » de l’Assurance Maladie ; IRDES, rapport n° 559, 2014, sur les expérimentations de nouveaux modes de rémunération, qui ne donne que la fréquence des usages et non leur montant)",
           "date_controle": null,
           "methode": "Emploi de la rémunération des maisons de santé pluriprofessionnelles non publié : selon les sources consultées, elle finance la coordination (coordinateur, temps de concertation), le système d’information et les missions, et peut être reversée aux professionnels associés ; aucune répartition nationale n’est publiée. Le montant est montré tel quel, vers « Autres », sans être réparti."
         }
@@ -629,17 +629,32 @@
       "id": "cpts",
       "libelle": "Communautés professionnelles territoriales de santé",
       "applique_a": ["cpts"],
-      "description": "Emploi de l’accord conventionnel non publié.",
+      "description": "Indemnisations des professionnels d’après l’enquête de l’IGAS (2026) ; le reste n’est pas ventilé.",
       "composantes": [
         {
-          "valeurs": {"autres": 1},
+          "valeurs": {"rev_mg": 0.101556, "rev_autres_ps": 0.080444, "prelevements": 0.078},
           "unite": "part",
           "annee": 2023,
           "statut": "estime",
-          "source": "ccomptes_2024_premier_recours",
-          "reference": "Aucun emploi chiffré des accords conventionnels dans les sources consultées (Cour des comptes, 2024 ; Sénat, rapport sur les CPTS, 2025 ; rapports « Charges et produits » de l’Assurance Maladie)",
-          "date_controle": null,
-          "methode": "Emploi de la rémunération des communautés professionnelles territoriales de santé non publié : selon les sources consultées, elle finance la coordination (coordinateur, temps de concertation), le système d’information et les missions, et peut être reversée aux professionnels associés ; aucune répartition nationale n’est publiée. Le montant est montré tel quel, vers « Autres », sans être réparti."
+          "source": "igas_cpts_2026",
+          "reference": "Rapport IGAS n° 2026-037R : note 72, p. 50 du PDF (« Les indemnisations et rémunérations représentent 26 % des dépenses des CPTS selon les réponses à l’enquête IGAS ») ; professions des présidents de CPTS, p. 40 du PDF ; dépenses de fonctionnement, immobilier et trésorerie, p. 34 à 36 du PDF",
+          "date_controle": "2026-12-08",
+          "methode": "Indemnisations et rémunérations des professionnels de santé (temps consacré aux missions, animation, gouvernance) = 26,0 % des dépenses des CPTS (enquête de l’IGAS, juillet 2026). Partage entre professions selon la profession des présidents de CPTS, faute de mieux : médecins généralistes 55,8 % ; autres professions 44,2 % (infirmiers 12,3 %, pharmaciens 9,1 %, masseurs-kinésithérapeutes 8,1 %, autres 14,7 %), regroupées dans les revenus des autres professionnels de santé libéraux. Cotisations personnelles supposées égales à 30,0 % de ces sommes (fourchette 25,0 % à 35,0 %), comme pour les autres professionnels libéraux.",
+          "fourchette": {
+            "rev_mg": [0.094302, 0.10881],
+            "rev_autres_ps": [0.074698, 0.08619],
+            "prelevements": [0.065, 0.091]
+          }
+        },
+        {
+          "valeurs": {"autres": 0.74},
+          "unite": "part",
+          "annee": 2023,
+          "statut": "estime",
+          "source": "igas_cpts_2026",
+          "reference": "Rapport IGAS n° 2026-037R : note 72, p. 50 du PDF (« Les indemnisations et rémunérations représentent 26 % des dépenses des CPTS selon les réponses à l’enquête IGAS ») ; professions des présidents de CPTS, p. 40 du PDF ; dépenses de fonctionnement, immobilier et trésorerie, p. 34 à 36 du PDF",
+          "date_controle": "2026-12-08",
+          "methode": "Reste des financements (74,0 %), non ventilé par les sources : salaires et charges des équipes salariées (deux à trois salariés dans six CPTS sur dix en 2026 ; salaire moyen d’un coordonnateur, 45 560 euros bruts annuels, enquête de la FCPTS citée par l’IGAS), fonctionnement (dont immobilier, 6,4 % des dépenses de fonctionnement), actions des missions, et trésorerie accumulée (223 K€ de disponibilités en moyenne en 2025 : les dépenses restent inférieures aux financements). L’IGAS note que les comptes des CPTS ne détaillent pas leurs dépenses. Montré tel quel, vers « Autres »."
         }
       ],
       "annee": 2023
