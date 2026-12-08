@@ -136,10 +136,23 @@ test('ONDAM : postes mesurés par la CSBM à leur assiette, reste du sous-object
     }
     return r;
   };
+  // accords des maisons de santé et des CPTS (version 0.36.1) : montants dus au
+  // titre de l'exercice à la place de la part de ces offreurs dans la CSBM
+  const accords = (annee, id) => {
+    const p = C.ondam.postes.find(x => x.id === id);
+    if (!p || !p.accords) return 0;
+    return ['msp', 'cpts'].reduce((s, o) => {
+      const v = p.accords[o].par_annee[annee];
+      if (v == null) return s;
+      const m = C.offreurs.find(x => x.id === o).financement.par_annee[annee] || {};
+      return s + v - ASSIETTE.reduce((t, c) => t + (m[c] || 0), 0);
+    }, 0);
+  };
   let reste = 0, depasse = 0;
   for (const annee of ANNEES) {
     const g = modele.buildGraph(annee, { perimetre: 'ondam' });
     const r = parRegroupement(annee);
+    for (const p of C.ondam.postes) if (p.accords) r[p.id] += accords(annee, p.id);
     for (const so of C.ondam.sous_objectifs) {
       if (so.postes.length < 2) continue;
       const montant = A.annees[annee].ondam_sous_objectifs.valeurs[so.id];

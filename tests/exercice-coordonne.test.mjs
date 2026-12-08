@@ -337,6 +337,45 @@ test('accords par exercice (version 0.36.0) : ACI CPTS d’Open DAMIR par année
   }
 });
 
+test('vue ONDAM (version 0.36.1) : accords aux montants dus, écart pris sur le poste non rapproché, part de la CSBM gardée sans montant publié', () => {
+  const C = donnees.consommation;
+  const P = C.ondam.postes.find(p => p.id === 'agg_exercice_coordonne');
+  const assiette = id => { const f = offreur(id).financement.par_annee; return y => C.ondam.assiette_financeurs.reduce((t, c) => t + (f[y][c] || 0), 0); };
+  const membres = C.offreurs.filter(o => o.regroupement === 'agg_exercice_coordonne').map(o => o.id);
+  for (const a of ANNEES) {
+    const d = calc.details[a];
+    // données : montants dus repris du calcul (Md€), ACI MSP 2025 non publié
+    assert.ok(Math.abs(P.accords.cpts.par_annee[a] - d.verses.cpts / 1000) < 1e-6, `${a} CPTS`);
+    assert.equal(P.accords.msp.par_annee[a] ?? null, d.verses.msp == null ? null : Math.round(d.verses.msp * 1e3) / 1e6, `${a} MSP`);
+    const g = modele.buildGraph(+a, { perimetre: 'ondam' });
+    const base = membres.reduce((t, id) => t + assiette(id)(a), 0);
+    let attendu = base;
+    for (const m of ['msp', 'cpts']) if (P.accords[m].par_annee[a] != null) attendu += P.accords[m].par_annee[a] - assiette(m)(a);
+    assert.equal(a in P.accords.msp.par_annee, a !== '2025', `${a} : exercice non publié absent de la série`);
+    assert.ok(Math.abs(g.nodes.agg_exercice_coordonne.value - attendu) < 1e-9, `${a} : poste aux montants dus`);
+    // sans écart affiché (non-régression), la vue garde l'assiette de la CSBM ; avec écarts, seul le non rapproché compense
+    const g0 = modele.buildGraph(+a, { perimetre: 'ondam', ecarts: false });
+    assert.ok(g0.nodes.agg_exercice_coordonne);
+    const so = Object.values(g.nodes).filter(n => n.so === 'so_ville');
+    const autres = so.filter(n => n.id !== 'agg_exercice_coordonne' && n.kind !== 'ecart');
+    for (const n of autres) if (n.id !== 'ij') {
+      const r = C.ondam.postes.find(p => p.id === n.id);
+      if (r && r.assiette === 'regroupement') assert.ok(Math.abs(n.value - C.offreurs.filter(o => o.regroupement === n.id).reduce((t, o) => t + assiette(o.id)(a), 0)) < 1e-9, `${a} ${n.id} inchangé`);
+    }
+    assert.ok(Math.abs(so.reduce((t, n) => t + n.value, 0) - donnees.agregats.annees[a].ondam_sous_objectifs.valeurs.so_ville) < 1e-9, `${a} : postes et non rapproché = sous-objectif publié`);
+    assert.ok(g.nodes.ecart_ondam_so_ville_reste.value > 0, `${a} : reste non rapproché positif`);
+    // provenance : estimation (hypothèse de l'assiette) ; méthode affichée dans la fiche
+    assert.equal(g.nodes.agg_exercice_coordonne.prov.statut, 'estime');
+    assert.equal(g.nodes.agg_exercice_coordonne.methodeOndam, P.accords.methode);
+  }
+  // 2025 : la part des maisons de santé dans la CSBM est gardée
+  const g25 = modele.buildGraph(2025, { perimetre: 'ondam' });
+  const ecart25 = g25.nodes.agg_exercice_coordonne.value - membres.reduce((t, id) => t + assiette(id)('2025'), 0);
+  assert.ok(Math.abs(ecart25 - (P.accords.cpts.par_annee['2025'] - assiette('cpts')('2025'))) < 1e-9);
+  assert.equal(P.accords.cpts.statut_par_annee['2025'], 'estime');
+  assert.match(P.accords.methode, /non rapprochés/);
+});
+
 test('professions et recherche : un dentiste en centre n’est plus dans « Chirurgiens-dentistes » ; MSP, CPTS, centres de santé, CDS', () => {
   const P = Object.fromEntries(modele.PROFESSIONS.map(p => [p.id, p]));
   assert.deepEqual(P.dentistes.actorIds, ['dentistes']);

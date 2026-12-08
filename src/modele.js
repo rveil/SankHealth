@@ -516,6 +516,28 @@ export function creerModele(donnees) {
       if (p.assiette === 'poste_hors_csbm') { raw[id] = PAR_ID[id].montantAn(year) || 0; pRaw[id] = PAR_ID[id].provAn(year); }
       else if (p.assiette === 'sous_objectif') { raw[id] = montantSO(so, year); pRaw[id] = null; }
     }));
+    // Accords des maisons de santé et des CPTS (version 0.36.1) : dans la vue
+    // avec écarts, l'assiette du poste prend les montants dus au titre de
+    // l'exercice au lieu de la part de ces offreurs dans la CSBM (montant
+    // manquant : part de la CSBM gardée) ; la différence diminue le reste non
+    // rapproché du sous-objectif.
+    const methodesOndam = {};
+    if (avecEcarts) SO.forEach(so => so.postes.forEach(id => {
+      const p = ONDAM_POSTES[id];
+      if (!p || !p.accords) return;
+      let remplace = false;
+      for (const [o, rec] of Object.entries(p.accords)) {
+        if (!rec || !rec.par_annee) continue;
+        const v = rec.par_annee[year];
+        if (v == null || !PAR_ID[o]) continue;
+        const m = PAR_ID[o].finAn(year) || {};
+        raw[id] = (raw[id] || 0) + v - ONDAM_ASSIETTE.reduce((s, c) => s + (m[c] || 0), 0);
+        const st = (rec.statut_par_annee && rec.statut_par_annee[year]) || rec.statut;
+        pRaw[id] = combiner(pRaw[id], { statut: st, controle: rec.date_controle || null });
+        remplace = true;
+      }
+      if (remplace && p.accords.methode) methodesOndam[id] = p.accords.methode;
+    }));
     const nodes = {}, links = [];
     nodes.secu = { id: 'secu', label: ONDAM_FINANCEUR.libelle, kind: 'financeur', col: 0, finId: 'secu', value: 0, order: 0, prov: pOndam };
     let ord = 0;
@@ -537,6 +559,7 @@ export function creerModele(donnees) {
         links.push({ a: 'secu', b: id, value: v, financeur: 'secu', group: null, kind: 'fin', prov });
       });
     });
+    for (const [id, m] of Object.entries(methodesOndam)) if (nodes[id]) nodes[id].methodeOndam = m;
     // Écart d'arrondi de publication : les sous-objectifs publiés, arrondis à
     // 0,1 Md€, peuvent ne pas totaliser exactement l'ONDAM publié. L'écart est
     // affiché comme un poste à part, sans être réparti.

@@ -1,7 +1,8 @@
 // Captures d'écran des structures d'exercice coordonné (version 0.31.0), pour
 // la revue : vue d'ensemble, zoom sur la famille (cinq membres), fiches de la
 // famille (totaux publiés) et des maisons de santé (repères hors champ),
-// fenêtre « i » des offreurs ; à 1440, 1280 et 1024 px et au téléphone.
+// fenêtre « i » des offreurs, vue ONDAM (fiche du poste) ; à 1440, 1280 et 1024 px
+// et au téléphone.
 // Échelle 2. Nécessite Playwright et Chromium (non fournis par le dépôt).
 //
 // Usage : node outils/captures-exercice-coordonne.mjs [dossier=docs/captures/exercice-coordonne]
@@ -59,6 +60,9 @@ try {
     await p.locator('.hf-reperes').scrollIntoViewIfNeeded();
   });
   await capture('1440-6-filtre-profession', '?profession=exercice_coordonne', ecran(1440));
+  // vue ONDAM (version 0.36.1) : accords aux montants dus, écart pris sur le poste non rapproché
+  for (const largeur of [1440, 1024]) await capture(`${largeur}-11-ondam-fiche-structures`, '?perimetre=ondam&entite=agg_exercice_coordonne', ecran(largeur));
+  await capture('telephone-5-ondam', '?perimetre=ondam&entite=agg_exercice_coordonne', telephone);
   await capture('1440-7-editorial-zoom', '?entite=agg_exercice_coordonne&isoler=1&detailler=1&style=editorial', ecran(1440));
   await capture('1440-8-medecins-par-mode', '?entite=mg&isoler=1&modes=1', ecran(1440));
   for (const largeur of [1440, 1024]) await capture(`${largeur}-9-centres-medicaux-par-mode`, '?entite=cds_medicaux&isoler=1&modes=1', ecran(largeur));

@@ -430,6 +430,33 @@ export function appliquer(table, agregats, consommation) {
       methode: 'Somme du total publié des soins en centre de santé (poste p21400 de la DREES, sans détail par financeur ni par type de centre) et de la part des accords des maisons de santé et des CPTS comptée dans la consommation de soins : ligne « Structures territoriales de santé » des généralistes et des spécialistes, plus au plus l’écart que leur ligne « ROSP et contrats » laisse inexpliqué face à Open DAMIR, après retrait des forfaits des centres (version prudente). Les montants dus au titre des accords sont des repères hors champ. Total calculé à partir de montants publiés (arbitrage de l’auteur, version 0.35.1) ; le partage entre les cinq membres et entre financeurs est estimé.',
     };
   }
+  // vue ONDAM (version 0.36.1) : montants dus au titre de l'exercice des deux
+  // accords, qui remplacent dans l'assiette du poste la part des maisons de
+  // santé et des CPTS comptée dans la CSBM ; montant manquant (null) : la part
+  // de la CSBM est gardée. L'écart se reporte sur le poste non rapproché.
+  const posteOndam = consommation.ondam && consommation.ondam.postes.find(p => p.id === 'agg_exercice_coordonne');
+  if (posteOndam) {
+    const ar = x => (x == null ? null : Math.round(x * 1e3) / 1e6);
+    // exercice non publié : année absente de la série
+    const serie = m => Object.fromEntries(EC.ANNEES.filter(a => calc.details[a].verses[m] != null).map(a => [a, ar(calc.details[a].verses[m])]));
+    const fm = x => (x == null ? 'non publié' : `${(Math.round(x * 10) / 10).toLocaleString('fr-FR')}\u00a0M€`);
+    const d24 = calc.details['2024'];
+    posteOndam.accords = {
+      msp: {
+        libelle: 'ACI des maisons de santé, montant dû au titre de l’exercice', par_annee: serie('msp'), unite: 'Md€', annee: null, statut: 'officiel', source: 'cnam_aci_msp_2024',
+        reference: 'Présentation de la Cnam du 6 décembre 2024, p. 14 du PDF (2021 à 2023) ; Cour des comptes, septembre 2026, p. 91 (2024) ; exercice 2025 non publié.',
+        date_controle: EC.DATE_CONTROLE_MEMBRES,
+      },
+      cpts: {
+        libelle: 'ACI des CPTS, montant dû au titre de l’exercice', par_annee: serie('cpts'), unite: 'Md€', annee: null, statut: 'calcule',
+        statut_par_annee: Object.fromEntries(EC.ANNEES.filter(a => calc.details[a].statutCpts !== 'calcule').map(a => [a, calc.details[a].statutCpts])),
+        source: 'open_damir', reference: `Open DAMIR, nature 1927 par année de soins (${EC.CPTS_EXERCICE}) ; dernier exercice estimé à un an de recul.`,
+        methode: 'Somme des paiements rattachés à l’exercice (année de soins) et traités de 2021 à 2025 ; dernier exercice : montant traité dans l’année, multiplié par le rapport observé, pour l’exercice précédent, entre le montant connu après un an et le montant traité dans l’année (estimation).',
+        date_controle: EC.DATE_CONTROLE_MEMBRES,
+      },
+      methode: `Dans la vue ONDAM, l’assiette du poste prend, pour les maisons de santé et les CPTS, les montants dus par l’Assurance Maladie au titre de l’exercice de leurs accords (${fm(d24.verses.msp)} et ${fm(d24.verses.cpts)} en 2024), au lieu de la part comptée dans la consommation de soins ; les centres de santé gardent leur financement par la Sécurité sociale dans la CSBM. Quand l’accord des maisons de santé n’est pas publié pour l’année, la part de la CSBM est gardée. La différence est prise sur le poste « Soins de ville non rapprochés », sans toucher aux autres postes.`,
+    };
+  }
   const membres = deriverMembres(table, consommation, detail, calc.retraitsSous);
   for (const g of consommation.detail_offreurs || []) for (const m of g.membres) {
     const r = membres[m.id];

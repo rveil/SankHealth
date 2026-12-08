@@ -2515,7 +2515,32 @@
         "id": "agg_exercice_coordonne",
         "libelle": "Structures d’exercice coordonné",
         "categorie": "coordonne",
-        "assiette": "regroupement"
+        "assiette": "regroupement",
+        "accords": {
+          "msp": {
+            "libelle": "ACI des maisons de santé, montant dû au titre de l’exercice",
+            "par_annee": {"2021": 0.090267, "2022": 0.125351, "2023": 0.153517, "2024": 0.181},
+            "unite": "Md€",
+            "annee": null,
+            "statut": "officiel",
+            "source": "cnam_aci_msp_2024",
+            "reference": "Présentation de la Cnam du 6 décembre 2024, p. 14 du PDF (2021 à 2023) ; Cour des comptes, septembre 2026, p. 91 (2024) ; exercice 2025 non publié.",
+            "date_controle": "2026-12-08"
+          },
+          "cpts": {
+            "libelle": "ACI des CPTS, montant dû au titre de l’exercice",
+            "par_annee": {"2021": 0.04704, "2022": 0.10639, "2023": 0.13931, "2024": 0.18244, "2025": 0.207844},
+            "unite": "Md€",
+            "annee": null,
+            "statut": "calcule",
+            "statut_par_annee": {"2025": "estime"},
+            "source": "open_damir",
+            "reference": "Open DAMIR, nature 1927 par année de soins (sources/open-damir/cpts-annee-soins.tsv) ; dernier exercice estimé à un an de recul.",
+            "methode": "Somme des paiements rattachés à l’exercice (année de soins) et traités de 2021 à 2025 ; dernier exercice : montant traité dans l’année, multiplié par le rapport observé, pour l’exercice précédent, entre le montant connu après un an et le montant traité dans l’année (estimation).",
+            "date_controle": "2026-12-08"
+          },
+          "methode": "Dans la vue ONDAM, l’assiette du poste prend, pour les maisons de santé et les CPTS, les montants dus par l’Assurance Maladie au titre de l’exercice de leurs accords (181 M€ et 182,4 M€ en 2024), au lieu de la part comptée dans la consommation de soins ; les centres de santé gardent leur financement par la Sécurité sociale dans la CSBM. Quand l’accord des maisons de santé n’est pas publié pour l’année, la part de la CSBM est gardée. La différence est prise sur le poste « Soins de ville non rapprochés », sans toucher aux autres postes."
+        }
       },
       {
         "id": "agg_biologie",
