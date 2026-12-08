@@ -10,7 +10,7 @@ mg+ms	protocoles	Protocoles de coopération entre professionnels	forfaits	83.0	8
 mg+ms	sas	Service d’accès aux soins (SAS)	forfaits	36.0	36.0	0.0	0.0	0.0
 mg+ms	autres_contrats	Autres contrats et rémunérations assimilées	forfaits	28.0	28.0	16.3	0.0	16.3
 mg+ms	cotisations	Prise en charge des cotisations	cotisations	1281.0	1281.0	0.0	0.0	0.0
-mg+ms	honoraires_imagerie	Honoraires d’imagerie (radiologues, médecine nucléaire)	activite	2485.4	3559.1	3781.0	66.0	5318.8
+mg+ms	honoraires_imagerie	Honoraires d’imagerie (radiologues, médecine nucléaire)	activite	2485.4	3559.1	3418.4	65.1	4927.2
 mg+ms	forfaits_techniques	Forfaits techniques d’imagerie	activite	1230.5	1762.0	2704.9	0.0	2705.4
 mg+ms	rcp	Aide à l’assurance en responsabilité civile professionnelle	forfaits	37.0	37.0	36.3	0.0	36.3
 mg+ms	contrats_imagerie	Contrats et assimilés de l’imagerie	forfaits	47.0	47.0	0.0	0.0	0.0
@@ -48,7 +48,7 @@ cliniques	dialyse	Séances de dialyse	activite	1488.5	1531.2	1036.9	2.3	1039.6
 cliniques	medicaments_sus	Médicaments en sus	activite	879.9	887.7	1526.4	0.3	1529.7
 cliniques	dm_sus	Dispositifs médicaux en sus	activite	971.8	977.1	1087.6	0.0	1088.8
 cliniques	cures	Cures thermales (forfaits)	activite	242.8	371.3	246.3	0.2	388.4
-cliniques	honoraires	Honoraires des praticiens	activite	4645.4	6449.2	4065.5	1.8	5885.3
+cliniques	honoraires	Honoraires des praticiens	activite	4645.4	6449.2	4428.0	2.7	6276.9
 cliniques	contrats	Contrats et assimilés des praticiens	forfaits	195.0	195.0	87.5	0.0	87.5
 cliniques	cotisations	Prise en charge des cotisations	cotisations	129.0	129.0	0.0	0.0	0.0
 
