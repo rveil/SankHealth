@@ -2,6 +2,14 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.31.3 — 8 décembre 2026
+
+Arbitrages de l'auteur sur les points « à valider » de la 0.31.0, structures d'exercice coordonné (détail : `docs/arbitrages.md`). Données inchangées.
+
+- **Validés** : emplois des centres et des structures ; libellés des cinq membres ; « Médecins libéraux » et professions libérales du filtre.
+- **Changements de texte** : fiches de la famille et des membres validées (fiche des maisons de santé précisée, définition des centres médicaux corrigée) ; libellé court « Centres médicaux et polyv. ».
+- **Décidés, à mettre en œuvre** : forfaits, contrats et cotisations des centres retirés de leur mode de rémunération chez l'offreur d'origine ; partage entre maisons de santé et CPTS année par année ; part de l'État (0,9 % publiée pour l'ensemble des centres) appliquée aux trois types de centres ; « autres actes » des centres retirés des laboratoires plutôt que des généralistes.
+
 ## 0.31.2 — 8 décembre 2026
 
 Réglage « Affichage > Détails » de la vue d'ensemble, à la demande de l'auteur : il montre les mêmes niveaux que les zooms. Totaux inchangés.
