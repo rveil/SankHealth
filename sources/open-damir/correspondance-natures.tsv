@@ -211,14 +211,14 @@ PRS_NAT	libelle_PRS_NAT	groupe_ete	categorie_executant	libelle_categorie	offreur
 1323	ACTE D'ANESTHESIE CCAM	autre	1	médecin	cliniques	honoraires	lexique	moyenne	honoraires des médecins exerçant dans un établissement	825.496
 1323	ACTE D'ANESTHESIE CCAM	autre	3	laboratoire	labos	analyses	lexique	haute	actes de biologie et prélèvements	0.000
 1324	ACTE D'ECHOGRAPHIE CCAM	autre	0	établissement	hopital_public	ace	lexique	faible	actes et consultations externes facturés par l'établissement (établissements publics depuis la facturation directe)	334.683
-1324	ACTE D'ECHOGRAPHIE CCAM	autre	1	médecin	mg_ms	honoraires_imagerie	lexique	moyenne	actes d'imagerie et d'échographie (CCAM) : imagerie des comptes de la santé	80.080
+1324	ACTE D'ECHOGRAPHIE CCAM	autre	1	médecin	cliniques	honoraires	lexique	moyenne	honoraires des médecins exerçant dans un établissement	80.080
 1324	ACTE D'ECHOGRAPHIE CCAM	autre	5	sage-femme	sage_femmes	honoraires	lexique	haute	honoraires de sages-femmes	0.044
 1325		autre	0	établissement	hopital_public	ace	déduit	faible	actes et consultations externes facturés par l'établissement (établissements publics depuis la facturation directe)	18.264
 1325		autre	1	médecin	cliniques	honoraires	déduit	moyenne	honoraires des médecins exerçant dans un établissement	45.689
 1325		autre	4	dentiste	dentistes	honoraires	déduit	haute	actes dentaires	15.968
 1331	ACTES DE RADIOLOGIE	autre	0	établissement	hopital_public	ace	lexique	faible	actes et consultations externes facturés par l'établissement (établissements publics depuis la facturation directe)	0.009
 1351	ACTE D'IMAGERIE (hors ECHOGRAPHIE) CCAM	autre	0	établissement	hopital_public	ace	lexique	faible	actes et consultations externes facturés par l'établissement (établissements publics depuis la facturation directe)	503.714
-1351	ACTE D'IMAGERIE (hors ECHOGRAPHIE) CCAM	autre	1	médecin	mg_ms	honoraires_imagerie	lexique	moyenne	actes d'imagerie et d'échographie (CCAM) : imagerie des comptes de la santé	282.458
+1351	ACTE D'IMAGERIE (hors ECHOGRAPHIE) CCAM	autre	1	médecin	cliniques	honoraires	lexique	moyenne	honoraires des médecins exerçant dans un établissement	282.458
 1351	ACTE D'IMAGERIE (hors ECHOGRAPHIE) CCAM	autre	3	laboratoire	labos	analyses	lexique	haute	actes de biologie et prélèvements	0.000
 1351	ACTE D'IMAGERIE (hors ECHOGRAPHIE) CCAM	autre	4	dentiste	dentistes	honoraires	lexique	haute	actes dentaires	0.000
 1352	ACTES TECHNIQUES MEDICAUX  (hors IMAGERIE) CCAM	autre	0	établissement	hopital_public	ace	lexique	faible	actes et consultations externes facturés par l'établissement (établissements publics depuis la facturation directe)	485.711

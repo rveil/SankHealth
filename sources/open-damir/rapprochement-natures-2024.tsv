@@ -110,6 +110,8 @@ cliniques	franchises_participations	2283	5.3	-0.0	3.6
 cliniques	honoraires	1321	2719.5	1604.9	0.0
 cliniques	honoraires	1352	1157.5	1017.8	0.7
 cliniques	honoraires	1323	1302.0	825.5	0.0
+cliniques	honoraires	1351	305.5	282.5	0.8
+cliniques	honoraires	1324	86.1	80.1	0.1
 cliniques	honoraires	1113	80.1	73.1	0.6
 cliniques	honoraires	1112	65.2	59.7	0.1
 cliniques	honoraires	1103	59.1	57.6	0.0
@@ -699,8 +701,8 @@ mg_ms	honoraires	1401	1.5	0.2	0.0
 mg_ms	honoraires	1420	0.7	0.1	0.0
 mg_ms	honoraires	1419	0.9	0.1	0.0
 mg_ms	honoraires	1402	0.7	0.1	0.0
-mg_ms	honoraires_imagerie	1351	2892.3	2051.7	33.2
-mg_ms	honoraires_imagerie	1324	2342.2	1665.9	30.2
+mg_ms	honoraires_imagerie	1351	2586.7	1769.3	32.3
+mg_ms	honoraires_imagerie	1324	2256.1	1585.8	30.1
 mg_ms	ivg	3329	4.3	4.3	0.0
 mg_ms	pds	1991	92.7	92.7	0.0
 mg_ms	pds	1992	34.8	34.8	0.0
