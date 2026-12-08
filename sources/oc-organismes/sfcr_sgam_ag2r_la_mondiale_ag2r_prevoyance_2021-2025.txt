@@ -1,0 +1,583 @@
+===== SGAM AG2R LA MONDIALE, rapport sur la solvabilité et la situation financière, Rapport 2022 sur les données au 31 décembre 2021 (FC182442254_20220428.pdf), page 127 du PDF =====
+Rapport sur
+la solvabilité
+et la situation
+financière
+SGAM AG2R LA
+MONDIALE
+
+
+Annexe
+États de reporting quantitatifs publics
+31 décembre 2021 - Données en milliers d’euros
+
+===== SGAM AG2R LA MONDIALE, rapport sur la solvabilité et la situation financière, Rapport 2022 sur les données au 31 décembre 2021 (FC182442254_20220428.pdf), page 147 du PDF =====
+AG2R Prévoyance
+
+
+
+le modèle S.02.01.02 pour la communication d'informations sur le bilan établies selon les principes de     Applicable
+valorisation de l'article 75 de la Directive 2009/138/CE
+
+le modèle S.05.01.02 pour la communication d'informations sur les primes, sinistres et dépenses par        Applicable
+lignes d’activités
+
+le modèle S.05.02.01 pour la communication d'informations sur les primes, sinistres et dépenses par        Non applicable
+pays
+
+le modèle S.12.01.02 pour la communication d'informations sur les provisions techniques d'assurance        Applicable
+vie et d'assurance santé exercée sur une base technique similaire à celle de l'assurance vie (ci-après
+« santé similaire à la vie »), par ligne d'activité au sens de l'annexe I du Règlement délégué (UE)
+2015/35
+
+le modèle S.17.01.02 pour la communication d'informations sur les provisions techniques non-vie pour       Applicable
+chaque ligne d'activité au sens de l'annexe I du Règlement délégué (UE) 2015/35
+
+le modèle S.19.01.21 pour la communication d'informations sur les sinistres en non-vie sous la forme de    Applicable
+triangles de développement
+
+le modèle S.22.01.21 pour la communication d'informations sur l'impact des mesures relatives aux           Applicable
+garanties de long terme et des mesures transitoires
+
+le modèle S.23.01.01 pour la communication d'informations sur les fonds propres, y compris les fonds       Applicable
+propres de base et les fonds propres auxiliaires
+
+le modèle S.25.01.21 pour la communication d'informations sur le capital de solvabilité requis calculé à   Applicable
+l'aide de la formule standard
+
+le modèle S.25.02.21 pour la communication d'informations sur le capital de solvabilité requis calculé à   Non applicable
+l'aide de la formule standard et d'un modèle interne partiel
+
+le modèle S.25.03.21 pour la communication d'informations sur le capital de solvabilité requis calculé à   Non applicable
+l'aide d'un modèle interne intégral
+
+le modèle S.28.01.01 concernant le minimum de capital requis pour les entreprises d'assurance et de        Non applicable
+réassurance exerçant une activité d'assurance ou de réassurance uniquement vie ou uniquement
+non-vie
+
+le modèle S.28.02.01 concernant le minimum de capital requis pour les entreprises d'assurance              Applicable
+exerçant des activités à la fois en vie et en non-vie.
+
+
+
+
+Rapport sur la solvabilité et la situation financière SGAM AG2R LA MONDIALE - Annexes                                   147
+
+===== SGAM AG2R LA MONDIALE, rapport sur la solvabilité et la situation financière, Rapport 2022 sur les données au 31 décembre 2021 (FC182442254_20220428.pdf), page 150 du PDF =====
+      S.05.01.02 - 01- Primes, sinistres et dépenses par ligne d’activité
+
+
+
+
+150
+                                                   Ligne d’activité pour: engagements d’assurance et de réassurance non-vie (assurance directe et réassurance proportionnelle acceptée)                  Ligne d’activité pour: réassurance non proportionnelle
+                                                                                                                                                                                                                                 acceptée
+                                     Assurance    Assurance    Assurance      Assurance      Autre      Assurance      Assurance    Assurance     Assurance     Assurance     Assistance     Pertes        Santé       Accidents     Assurance        Biens         Total
+                                      des frais   de protec-   d'indemni-     de respon-   assurance     maritime,    incendie et   de respon-     crédit et    de protec-                 pécuniaires                                maritime,
+                                     médicaux       tion du    sation des       sabilité   des véhi-    aérienne et      autres       sabilité    cautionne-        tion                    diverses                                 aérienne et
+                                                    revenu     travailleurs      civile     cules à      transport    dommages         civile        ment        juridique                                                            transport
+                                                                              automobile    moteur                     aux biens     générale
+                                      C0010        C0020         C0030         C0040        C0050         C0060         C0070         C0080         C0090         C0100         C0110        C0120         C0130         C0140         C0150          C0160        C0200
+      Primes émises
+      Brut - assurance       R0110
+                                     1 113 320     417 915                                                                                                                                                                                                        1 531 235
+      directe
+      Brut - Réassurance     R0120
+      proportionnelle                465 260       126 068                                                                                                                                                                                                        591 329
+      acceptée
+      Brut - Réassurance     R0130
+      non proportionnelle
+      acceptée
+      Part des réassureurs   R0140    676 917      261 771                                                                                                                                                                                                        938 688
+      Net                    R0200    901 664      282 212                                                                                                                                                                                                        1 183 876
+      Primes acquises
+      Brut - assurance       R0210
+                                     1 202 497     473 204                                                                                                                                                                                                        1 675 701
+      directe
+      Brut - Réassurance     R0220
+      proportionnelle                 567 426      181 372                                                                                                                                                                                                        748 798
+      acceptée
+      Brut - Réassurance     R0230
+      non proportionnelle
+      acceptée
+      Part des réassureurs   R0240    747 437      288 647                                                                                                                                                                                                        1 036 083
+      Net                    R0300   1 022 486     365 929                                                                                                                                                                                                        1 388 415
+      Charge des sinistres
+      Brut - assurance       R0310
+                                     1 065 523     599 384                                                                                                                                                                                                        1 664 906
+      directe
+      Brut - Réassurance     R0320
+      proportionnelle                 471 451      146 188                                                                                                                                                                                                        617 639
+      acceptée
+      Brut - Réassurance     R0330
+      non proportionnelle
+      acceptée
+      Part des réassureurs   R0340    670 259      315 202                                                                                                                                                                                                        985 461
+      Net                    R0400    866 716      430 369                                                                                                                                                                                                        1 297 084
+
+===== SGAM AG2R LA MONDIALE, rapport sur la solvabilité et la situation financière, Rapport 2023 sur les données au 31 décembre 2022 (FC182483662_20230515.pdf), page 123 du PDF =====
+Rapport sur
+la solvabilité
+et la situation
+financière
+SGAM AG2R LA
+MONDIALE
+
+
+Annexe
+États de reporting quantitatifs publics
+31 décembre 2022 - Données en milliers d’euros
+
+===== SGAM AG2R LA MONDIALE, rapport sur la solvabilité et la situation financière, Rapport 2023 sur les données au 31 décembre 2022 (FC182483662_20230515.pdf), page 141 du PDF =====
+AG2R Prévoyance
+
+
+
+le modèle S.02.01.02 pour la communication d'informations sur le bilan établies selon les principes de     Applicable
+valorisation de l'article 75 de la Directive 2009/138/CE
+
+le modèle S.05.01.02 pour la communication d'informations sur les primes, sinistres et dépenses par        Applicable
+lignes d’activités
+
+le modèle S.05.02.01 pour la communication d'informations sur les primes, sinistres et dépenses par        Non applicable
+pays
+
+le modèle S.12.01.02 pour la communication d'informations sur les provisions techniques d'assurance        Applicable
+vie et d'assurance santé exercée sur une base technique similaire à celle de l'assurance vie (ci-après
+« santé similaire à la vie »), par ligne d'activité au sens de l'annexe I du Règlement délégué (UE)
+2015/35
+
+le modèle S.17.01.02 pour la communication d'informations sur les provisions techniques non-vie pour       Applicable
+chaque ligne d'activité au sens de l'annexe I du Règlement délégué (UE) 2015/35
+
+le modèle S.19.01.21 pour la communication d'informations sur les sinistres en non-vie sous la forme de    Applicable
+triangles de développement
+
+le modèle S.22.01.21 pour la communication d'informations sur l'impact des mesures relatives aux           Applicable
+garanties de long terme et des mesures transitoires
+
+le modèle S.23.01.01 pour la communication d'informations sur les fonds propres, y compris les fonds       Applicable
+propres de base et les fonds propres auxiliaires
+
+le modèle S.25.01.21 pour la communication d'informations sur le capital de solvabilité requis calculé à   Applicable
+l'aide de la formule standard
+
+le modèle S.25.02.21 pour la communication d'informations sur le capital de solvabilité requis calculé à   Non applicable
+l'aide de la formule standard et d'un modèle interne partiel
+
+le modèle S.25.03.21 pour la communication d'informations sur le capital de solvabilité requis calculé à   Non applicable
+l'aide d'un modèle interne intégral
+
+le modèle S.28.01.01 concernant le minimum de capital requis pour les entreprises d'assurance et de        Non applicable
+réassurance exerçant une activité d'assurance ou de réassurance uniquement vie ou uniquement
+non-vie
+
+le modèle S.28.02.01 concernant le minimum de capital requis pour les entreprises d'assurance              Applicable
+exerçant des activités à la fois en vie et en non-vie.
+
+
+
+
+Rapport sur la solvabilité et la situation financière SGAM AG2R LA MONDIALE - Annexes                                   141
+
+===== SGAM AG2R LA MONDIALE, rapport sur la solvabilité et la situation financière, Rapport 2023 sur les données au 31 décembre 2022 (FC182483662_20230515.pdf), page 144 du PDF =====
+      S.05.01.02 - 01- Primes, sinistres et dépenses par ligne d’activité
+
+
+
+
+144
+                                                   Ligne d’activité pour: engagements d’assurance et de réassurance non-vie (assurance directe et réassurance proportionnelle acceptée)                  Ligne d’activité pour: réassurance non proportionnelle
+                                                                                                                                                                                                                                 acceptée
+                                     Assurance    Assurance    Assurance      Assurance      Autre      Assurance      Assurance    Assurance     Assurance     Assurance     Assistance     Pertes        Santé       Accidents     Assurance        Biens         Total
+                                      des frais   de protec-   d'indemni-     de respon-   assurance     maritime,    incendie et   de respon-     crédit et    de protec-                 pécuniaires                                maritime,
+                                     médicaux       tion du    sation des       sabilité   des véhi-    aérienne et      autres       sabilité    cautionne-        tion                    diverses                                 aérienne et
+                                                    revenu     travailleurs      civile     cules à      transport    dommages         civile        ment        juridique                                                            transport
+                                                                              automobile    moteur                     aux biens     générale
+                                      C0010        C0020         C0030         C0040        C0050         C0060         C0070         C0080         C0090         C0100         C0110        C0120         C0130         C0140         C0150          C0160        C0200
+      Primes émises
+      Brut - assurance       R0110
+                                     1 262 811     519 625                                                                                                                                                                                                        1 782 436
+      directe
+      Brut - Réassurance     R0120
+      proportionnelle                500 842       80 355                                                                                                                                                                                                          581 197
+      acceptée
+      Brut - Réassurance     R0130
+      non proportionnelle
+      acceptée
+      Part des réassureurs   R0140    753 975      230 653                                                                                                                                                                                                        984 628
+      Net                    R0200   1 009 678     369 327                                                                                                                                                                                                        1 379 005
+      Primes acquises
+      Brut - assurance       R0210
+                                     1 287 282     542 215                                                                                                                                                                                                        1 829 497
+      directe
+      Brut - Réassurance     R0220
+      proportionnelle                 548 884      95 797                                                                                                                                                                                                         644 682
+      acceptée
+      Brut - Réassurance     R0230
+      non proportionnelle
+      acceptée
+      Part des réassureurs   R0240    772 047      240 604                                                                                                                                                                                                        1 012 651
+      Net                    R0300   1 064 120     397 408                                                                                                                                                                                                        1 461 528
+      Charge des sinistres
+      Brut - assurance       R0310
+                                     1 215 266     592 152                                                                                                                                                                                                        1 807 418
+      directe
+      Brut - Réassurance     R0320
+      proportionnelle                 450 755      64 599                                                                                                                                                                                                         515 355
+      acceptée
+      Brut - Réassurance     R0330
+      non proportionnelle
+      acceptée
+      Part des réassureurs   R0340    718 552      211 926                                                                                                                                                                                                        930 478
+      Net                    R0400    947 470      444 826                                                                                                                                                                                                        1 392 295
+
+===== SGAM AG2R LA MONDIALE, rapport sur la solvabilité et la situation financière, Rapport 2024 sur les données au 31 décembre 2023 (FC107528334_20240424.pdf), page 119 du PDF =====
+Annexes
+États de reporting quantitatifs publics
+31 décembre 2023 - Données en milliers d’euros
+
+===== SGAM AG2R LA MONDIALE, rapport sur la solvabilité et la situation financière, Rapport 2024 sur les données au 31 décembre 2023 (FC107528334_20240424.pdf), page 137 du PDF =====
+AG2R Prévoyance
+
+
+
+le modèle S.02.01.02 pour la communication d'informations sur le bilan établies selon les principes de     Applicable
+valorisation de l'article 75 de la Directive 2009/138/CE
+
+le modèle S.04.05.21 pour la communication d'informations sur les primes, sinistres et dépenses par        Non applicable
+lignes d’activités
+
+le modèle S.05.01.02 pour la communication d'informations sur les primes, sinistres et dépenses par        Applicable
+pays
+
+le modèle S.12.01.02 pour la communication d'informations sur les provisions techniques d'assurance        Applicable
+vie et d'assurance santé exercée sur une base technique similaire à celle de l'assurance vie (ci-après
+« santé similaire à la vie »), par ligne d'activité au sens de l'annexe I du Règlement délégué (UE)
+2015/35
+
+le modèle S.17.01.02 pour la communication d'informations sur les provisions techniques non-vie pour       Applicable
+chaque ligne d'activité au sens de l'annexe I du Règlement délégué (UE) 2015/35
+
+le modèle S.19.01.21 pour la communication d'informations sur les sinistres en non-vie sous la forme de    Applicable
+triangles de développement
+
+le modèle S.22.01.21 pour la communication d'informations sur l'impact des mesures relatives aux           Applicable
+garanties de long terme et des mesures transitoires
+
+le modèle S.23.01.01 pour la communication d'informations sur les fonds propres, y compris les fonds       Applicable
+propres de base et les fonds propres auxiliaires
+
+le modèle S.25.01.21 pour la communication d'informations sur le capital de solvabilité requis calculé à   Applicable
+l'aide de la formule standard
+
+le modèle S.25.02.21 pour la communication d'informations sur le capital de solvabilité requis calculé à   Non applicable
+l'aide de la formule standard et d'un modèle interne partiel
+
+le modèle S.25.03.21 pour la communication d'informations sur le capital de solvabilité requis calculé à   Non applicable
+l'aide d'un modèle interne intégral
+
+le modèle S.28.01.01 concernant le minimum de capital requis pour les entreprises d'assurance et de        Non applicable
+réassurance exerçant une activité d'assurance ou de réassurance uniquement vie ou uniquement
+non-vie
+
+le modèle S.28.02.01 concernant le minimum de capital requis pour les entreprises d'assurance              Applicable
+exerçant des activités à la fois en vie et en non-vie.
+
+
+
+
+Rapport sur la solvabilité et la situation financière SGAM AG2R LA MONDIALE - Annexes                                   137
+
+===== SGAM AG2R LA MONDIALE, rapport sur la solvabilité et la situation financière, Rapport 2024 sur les données au 31 décembre 2023 (FC107528334_20240424.pdf), page 140 du PDF =====
+      S.05.01.02 - 01 - Primes, sinistres et dépenses par ligne d’activité
+
+
+
+
+140
+                                                       Ligne d’activité pour: engagements d’assurance et de réassurance non-vie (assurance directe et réassurance proportionnelle acceptée)                         Ligne d’activité pour: réassurance             Total
+                                                                                                                                                                                                                      non proportionnelle acceptée
+                                          Assurance    Assurance    Assurance      Assurance      Autre      Assurance      Assurance    Assurance    Assurance     Assurance    Assistance     Pertes      Santé       Accidents    Assurance           Biens     Total
+                                           des frais   de protec-   d'indemni-     de respon-   assurance     maritime,    incendie et   de respon-    crédit et    de protec-                pécuniaires                             maritime,
+                                          médicaux       tion du    sation des       sabilité   des véhi-    aérienne et      autres       sabilité   cautionne-        tion                   diverses                              aérienne et
+                                                         revenu     travailleurs      civile     cules à      transport    dommages         civile       ment        juridique                                                        transport
+                                                                                   automobile    moteur                     aux biens     générale
+                                           C0010        C0020         C0030         C0040        C0050         C0060         C0070        C0080         C0090         C0100         C0110       C0120       C0130        C0140         C0150             C0160    C0200
+      Primes émises
+      Brutes – Assurance          R0110
+                                          1 321 051     592 867                                                                                                                                                                                                  1 913 918
+      directe
+      Brutes – Réassurance        R0120
+                                          563 403       158 102                                                                                                                                                                                                  721 505
+      proportionnelle acceptée
+      Brutes – Réassurance non    R0130
+      proportionnelle acceptée
+      Part des réassureurs        R0140    773 822      272 384                                                                                                                                                                                                  1 046 206
+      Nettes                      R0200   1 110 632     478 585                                                                                                                                                                                                  1 589 217
+      Primes acquises
+      Brutes – Assurance          R0210
+                                          1 365 509     623 519                                                                                                                                                                                                  1 989 027
+      directe
+      Brutes – Réassurance        R0220
+                                           526 030      150 071                                                                                                                                                                                                   676 101
+      proportionnelle acceptée
+      Brutes – Réassurance non    R0230
+      proportionnelle acceptée
+      Part des réassureurs        R0240    742 174      280 271                                                                                                                                                                                                  1 022 445
+      Nettes                      R0300   1 149 365     493 318                                                                                                                                                                                                  1 642 683
+      Charge des sinistres
+      Brute – Assurance directe   R0310   1 229 404     675 105                                                                                                                                                                                                  1 904 509
+      Brute – Réassurance         R0320
+                                          402 968       319 700                                                                                                                                                                                                  722 668
+      proportionnelle acceptée
+      Brute – Réassurance non     R0330
+      proportionnelle acceptée
+      Part des réassureurs        R0340    658 452      343 506                                                                                                                                                                                                  1 001 957
+      Nette                       R0400    973 920      651 300                                                                                                                                                                                                  1 625 220
+      Dépenses engagées           R0550    223 755      64 333                                                                                                                                                                                                   288 089
+      Solde – Autres dépenses/    R1200
+      recettes techniques
+      Total des dépenses          R1300                                                                                                                                                                                                                          288 089
+
+===== SGAM AG2R LA MONDIALE, rapport sur la solvabilité et la situation financière, Rapport 2025 sur les données au 31 décembre 2024 (FC107577826_20250409.pdf), page 123 du PDF =====
+Annexes
+États de reporting quantitatifs publics
+31 décembre 2024
+Données en milliers d’euros
+
+===== SGAM AG2R LA MONDIALE, rapport sur la solvabilité et la situation financière, Rapport 2025 sur les données au 31 décembre 2024 (FC107577826_20250409.pdf), page 142 du PDF =====
+AG2R Prévoyance
+
+
+
+le modèle S.02.01.02 pour la communication d'informations sur le bilan établies selon les principes de     Applicable
+valorisation de l'article 75 de la Directive 2009/138/CE
+
+le modèle S.04.05.21 pour la communication d'informations sur les primes, sinistres et dépenses par        Non applicable
+lignes d’activités
+
+le modèle S.05.01.02 pour la communication d'informations sur les primes, sinistres et dépenses par        Applicable
+pays
+
+le modèle S.12.01.02 pour la communication d'informations sur les provisions techniques d'assurance        Applicable
+vie et d'assurance santé exercée sur une base technique similaire à celle de l'assurance vie (ci-après
+« santé similaire à la vie »), par ligne d'activité au sens de l'annexe I du Règlement délégué (UE)
+2015/35
+
+le modèle S.17.01.02 pour la communication d'informations sur les provisions techniques non-vie pour       Applicable
+chaque ligne d'activité au sens de l'annexe I du Règlement délégué (UE) 2015/35
+
+le modèle S.19.01.21 pour la communication d'informations sur les sinistres en non-vie sous la forme de    Applicable
+triangles de développement
+
+le modèle S.22.01.21 pour la communication d'informations sur l'impact des mesures relatives aux           Applicable
+garanties de long terme et des mesures transitoires
+
+le modèle S.23.01.01 pour la communication d'informations sur les fonds propres, y compris les fonds       Applicable
+propres de base et les fonds propres auxiliaires
+
+le modèle S.25.01.21 pour la communication d'informations sur le capital de solvabilité requis calculé à   Applicable
+l'aide de la formule standard
+
+le modèle S.25.02.21 pour la communication d'informations sur le capital de solvabilité requis calculé à   Non applicable
+l'aide de la formule standard et d'un modèle interne partiel
+
+le modèle S.25.03.21 pour la communication d'informations sur le capital de solvabilité requis calculé à   Non applicable
+l'aide d'un modèle interne intégral
+
+le modèle S.28.01.01 concernant le minimum de capital requis pour les entreprises d'assurance et de        Non applicable
+réassurance exerçant une activité d'assurance ou de réassurance uniquement vie ou uniquement
+non-vie
+
+le modèle S.28.02.01 concernant le minimum de capital requis pour les entreprises d'assurance              Applicable
+exerçant des activités à la fois en vie et en non-vie.
+
+
+
+
+142
+
+===== SGAM AG2R LA MONDIALE, rapport sur la solvabilité et la situation financière, Rapport 2025 sur les données au 31 décembre 2024 (FC107577826_20250409.pdf), page 145 du PDF =====
+                                                                                        S.05.01.02 – 01 - Primes, sinistres et dépenses par ligne d’activité
+                                                                                                                              Ligne d’activité pour : engagements d’assurance et de réassurance non-vie (assurance directe et réassurance proportionnelle acceptée)         Ligne d’activité pour: réassurance non      Total
+                                                                                                                                                                                                                                                                                  proportionnelle acceptée
+                                                                                                                       Assurance    Assurance Assurance Assurance       Autre   Assurance Assurance Assurance Assurance Assurance Assistance   Pertes                     Santé   Accidents Assurance         Biens
+                                                                                                                        des frais       de     d'indemni- de respon- assurance maritime, incendie et de respon- crédit et       de           pécuniaires                                     maritime,
+                                                                                                                       médicaux     protection sation des    sabilité des véhi- aérienne et  autres    sabilité cautionne- protection         diverses                                      aérienne et
+                                                                                                                                    du revenu travailleurs    civile   cules à   transport dommages     civile    ment      juridique                                                        transport
+                                                                                                                                                           automobile  moteur               aux biens générale
+                                                                                                                        C0010        C0020       C0030       C0040        C0050       C0060        C0070       C0080        C0090        C0100       C0110        C0120   C0130     C0140       C0150        C0160     C0200
+                                                                                        Primes émises
+                                                                                        Brutes - Assurance     R0110
+                                                                                                                       1 352 277     613 939                                                                                                                                                                          1 966 216
+                                                                                        directe
+                                                                                        Brutes - Réassurance R0120
+                                                                                        proportionnelle                598 672       88 693                                                                                                                                                                           687 365
+                                                                                        acceptée
+                                                                                        Brutes - Réassurance R0130
+                                                                                        non proportionnelle                                                                                                                                                                                                              0
+                                                                                        acceptée
+                                                                                        Part des réassureurs   R0140   795 034       267 743                                                                                                                                                                          1 062 776
+                                                                                        Nettes                 R0200   1 155 916    434 889                                                                                                                                                                           1 590 805
+                                                                                        Primes acquises
+                                                                                        Brutes - Assurance     R0210
+                                                                                                                       1 288 053     593 123                                                                                                                                                                          1 881 176
+                                                                                        directe
+                                                                                        Brutes - Réassu-       R0220
+                                                                                        rance proportion-               571 848      108 742                                                                                                                                                                          680 590
+                                                                                        nelle acceptée
+                                                                                        Brutes - Réassu-       R0230
+                                                                                        rance non propor-                                                                                                                                                                                                                0
+                                                                                        tionnelle acceptée
+                                                                                        Part des réassureurs R0240      773 911      266 412                                                                                                                                                                          1 040 323
+                                                                                        Nettes                 R0300 1 085 990      435 453                                                                                                                                                                           1 521 443
+                                                                                        Charge des sinistres
+                                                                                        Brute - Assurance      R0310
+                                                                                                                       1 148 555    362 745                                                                                                                                                                           1 511 300
+
+
+
+
+Rapport sur la solvabilité et la situation financière SGAM AG2R LA MONDIALE - Annexes
+                                                                                        directe
+                                                                                        Brute - Réassurance R0320
+                                                                                        proportionnelle                439 896       57 959                                                                                                                                                                           497 855
+                                                                                        acceptée
+                                                                                        Brute - Réassurance R0330
+                                                                                        non proportionnelle                                                                                                                                                                                                              0
+                                                                                        acceptée
+                                                                                        Part des réassureurs R0340      685 418      86 747                                                                                                                                                                            772 165
+                                                                                        Nette                  R0400   903 033      333 957                                                                                                                                                                           1 236 990
+                                                                                        Dépenses engagées R0550         237 512      45 932                                                                                                                                                                           283 444
+                                                                                        Solde – Autres         R1200
+                                                                                        dépenses/recettes
+                                                                                        techniques
+                                                                                        Total des dépenses     R1300                                                                                                                                                                                                  283 444
+
+
+
+
+145
+
+===== SGAM AG2R LA MONDIALE, rapport sur la solvabilité et la situation financière, Rapport 2026 sur les données au 31 décembre 2025 (FC107623335_20260409.pdf), page 119 du PDF =====
+Annexes
+États de reporting quantitatifs publics
+31 décembre 2025
+Données en milliers d’euros
+
+===== SGAM AG2R LA MONDIALE, rapport sur la solvabilité et la situation financière, Rapport 2026 sur les données au 31 décembre 2025 (FC107623335_20260409.pdf), page 138 du PDF =====
+AG2R Prévoyance
+
+
+
+le modèle S.02.01.02 pour la communication d'informations sur le bilan établies selon les principes de     Applicable
+valorisation de l'article 75 de la Directive 2009/138/CE
+
+le modèle S.04.05.21 pour la communication d'informations sur les primes, sinistres et dépenses par        Non applicable
+lignes d’activités
+
+le modèle S.05.01.02 pour la communication d'informations sur les primes, sinistres et dépenses par        Applicable
+pays
+
+le modèle S.12.01.02 pour la communication d'informations sur les provisions techniques d'assurance        Applicable
+vie et d'assurance santé exercée sur une base technique similaire à celle de l'assurance vie (ci-après
+« santé similaire à la vie »), par ligne d'activité au sens de l'annexe I du Règlement délégué (UE)
+2015/35
+
+le modèle S.17.01.02 pour la communication d'informations sur les provisions techniques non-vie pour       Applicable
+chaque ligne d'activité au sens de l'annexe I du Règlement délégué (UE) 2015/35
+
+le modèle S.19.01.21 pour la communication d'informations sur les sinistres en non-vie sous la forme de    Applicable
+triangles de développement
+
+le modèle S.22.01.21 pour la communication d'informations sur l'impact des mesures relatives aux           Applicable
+garanties de long terme et des mesures transitoires
+
+le modèle S.23.01.01 pour la communication d'informations sur les fonds propres, y compris les fonds       Applicable
+propres de base et les fonds propres auxiliaires
+
+le modèle S.25.01.21 pour la communication d'informations sur le capital de solvabilité requis calculé à   Applicable
+l'aide de la formule standard
+
+le modèle S.25.02.21 pour la communication d'informations sur le capital de solvabilité requis calculé à   Non applicable
+l'aide de la formule standard et d'un modèle interne partiel
+
+le modèle S.25.03.21 pour la communication d'informations sur le capital de solvabilité requis calculé à   Non applicable
+l'aide d'un modèle interne intégral
+
+le modèle S.28.01.01 concernant le minimum de capital requis pour les entreprises d'assurance et de        Non applicable
+réassurance exerçant une activité d'assurance ou de réassurance uniquement vie ou uniquement
+non-vie
+
+le modèle S.28.02.01 concernant le minimum de capital requis pour les entreprises d'assurance              Applicable
+exerçant des activités à la fois en vie et en non-vie.
+
+
+
+
+138
+
+===== SGAM AG2R LA MONDIALE, rapport sur la solvabilité et la situation financière, Rapport 2026 sur les données au 31 décembre 2025 (FC107623335_20260409.pdf), page 141 du PDF =====
+                                                                                        S.05.01.02 - 01 - Primes, sinistres et dépenses par ligne d’activité
+                                                                                                                              Ligne d’activité pour : engagements d’assurance et de réassurance non-vie (assurance directe et réassurance proportionnelle acceptée)         Ligne d’activité pour: réassurance non      Total
+                                                                                                                                                                                                                                                                                  proportionnelle acceptée
+                                                                                                                       Assurance    Assurance Assurance Assurance       Autre   Assurance Assurance Assurance Assurance Assurance Assistance   Pertes                     Santé   Accidents Assurance         Biens
+                                                                                                                        des frais       de     d'indemni- de respon- assurance maritime, incendie et de respon- crédit et       de           pécuniaires                                     maritime,
+                                                                                                                       médicaux     protection sation des    sabilité des véhi- aérienne et  autres    sabilité cautionne- protection         diverses                                      aérienne et
+                                                                                                                                    du revenu travailleurs    civile   cules à   transport dommages     civile    ment      juridique                                                        transport
+                                                                                                                                                           automobile  moteur               aux biens générale
+                                                                                                                        C0010        C0020       C0030       C0040        C0050       C0060        C0070       C0080        C0090        C0100       C0110        C0120   C0130     C0140       C0150        C0160     C0200
+                                                                                        Primes émises
+                                                                                        Brutes – Assurance     R0110                                                                                                                                                                                                   2 306
+                                                                                                                       1 327 139     979 160        0           0            0           0            0           0            0           0            0             0
+                                                                                        directe                                                                                                                                                                                                                         299
+                                                                                        Brutes – Réassurance R0120
+                                                                                        proportionnelle                423 902       156 827       0            0            0           0            0           0            0           0            0             0                                               580 729
+                                                                                        acceptée
+                                                                                        Brutes – Réassurance R0130
+                                                                                        non proportionnelle                                                                                                                                                                0          0            0            0        0
+                                                                                        acceptée
+                                                                                        Part des réassureurs   R0140    731 503     448 567        0            0            0           0            0           0            0           0            0             0    0          0            0            0     1 180 070
+                                                                                        Nettes                 R0200   1 019 538     687 421       0            0            0           0            0           0            0           0            0             0    0          0            0            0     1 706 958
+                                                                                        Primes acquises
+                                                                                        Brutes – Assurance     R0210
+                                                                                                                       1 343 253    995 945        0            0            0           0            0           0            0           0            0             0                                               2 339 198
+                                                                                        directe
+                                                                                        Brutes – Réassu-       R0220
+                                                                                        rance proportion-              537 862       133 238       0            0            0           0            0           0            0           0            0             0                                                671 100
+                                                                                        nelle acceptée
+                                                                                        Brutes – Réassu-       R0230
+                                                                                        rance non propor-                                                                                                                                                                  0          0            0            0        0
+                                                                                        tionnelle acceptée
+                                                                                        Part des réassureurs R0240      753 337     449 285        0            0           0            0            0           0            0           0            0             0    0          0            0            0     1 202 623
+                                                                                        Nettes                 R0300   1 127 778    679 897        0            0           0            0            0           0            0           0            0             0    0          0            0            0     1 807 676
+                                                                                        Charge des sinistres
+                                                                                        Brutes – Assurance     R0310
+                                                                                                                       1 099 624     511 245       0            0           0            0            0           0            0           0            0             0                                               1 610 869
+
+
+
+
+Rapport sur la solvabilité et la situation financière SGAM AG2R LA MONDIALE - Annexes
+                                                                                        directe
+                                                                                        Brutes – Réassu-       R0320
+                                                                                        rance proportion-               405 217      113 584       0            0           0            0            0           0            0           0            0             0                                                518 801
+                                                                                        nelle acceptée
+                                                                                        Brutes – Réassu-       R0330
+                                                                                        rance non propor-                                                                                                                                                                  0          0            0            0        0
+                                                                                        tionnelle acceptée
+                                                                                        Part des réassureurs R0340      621 898     239 215        0            0           0            0           0            0            0           0            0             0    0          0            0            0      861 113
+                                                                                        Nettes                 R0400   882 944       385 613       0            0           0            0           0            0            0           0            0             0    0          0            0            0     1 268 557
+                                                                                        Dépenses engagées R0550         238 710      50 096        0            0           0            0           0            0            0           0            0             0    0          0            0            0     288 805
+                                                                                        Solde – Autres         R1210
+                                                                                        dépenses/recettes
+                                                                                        techniques
+                                                                                        Total des dépenses     R1300
+                                                                                                                                                                                                                                                                                                                      288 805
+                                                                                        techniques
+
+
+
+
+141

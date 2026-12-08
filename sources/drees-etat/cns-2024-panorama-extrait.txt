@@ -1,0 +1,427 @@
+===== DREES, Les dépenses de santé en 2023, édition 2024, page 41 du PDF =====
+                                                                                                     Les soins hospitaliers               02
+
+
+
+
+Tableau 3 Décomposition de la dépense des soins hospitaliers dans le secteur privé
+de 2021 à 2023
+
+                                                          Niveaux                                                    Évolutions
+                                                    (en millions d’euros)             Répartition en 2023              (en %)
+                                                                                            (en %)
+                                                 2021         2022          2023                                   2022       2023
+ Honoraires des praticiens                       7 930        8 399         9 166               32                  5,9        9,1
+ Rémunérations des cliniques                     17 747       18 217        19 244              68                  2,6        5,6
+ MCO                                             11 832       12 060        12 967              46                  1,9        7,5
+ SMR (ex-SSR)                                    2 613        2 668         2 753               10                  2,1        3,2
+ PSY                                              954          999          1 038                4                  4,8        3,8
+ Médicaments en sus1                              689          755           844                 3                  9,6       11,7
+ Dispositifs médicaux en sus1                     800          842           890                 3                  5,3        5,7
+ Forfaits et assimilés2                           859          893           753                 3                  3,9       -15,7
+  Secteur privé                                 25 677     26 616      28 410                  100                   5,3        5,7
+1. Y compris remises.
+2. Forfait activités isolées, forfait annuel prélèvements d’organes, forfait urgences, forfait journalier, forfait C2S, forfait IVG et
+forfait établissements situés à l’étranger.
+Champ > France.
+Source > DREES, comptes de la santé.
+
+
+ Graphique 3 Répartition des honoraires versés en 2023 par type de praticiens libéraux
+en clinique privée
+
+        En %
+
+                                      1      2     3
+                                                          4
+
+
+
+                                                                                            Autres honoraires
+                                                                       17                   Soins de kinésithérapie
+                                                                                            Soins de généralistes
+                                                                                            Analyses médicales
+                                                                                            Imagerie médicale
+                                                                                            Autres soins de spécialistes
+                               69
+
+
+
+
+Source > DREES, comptes de la santé.
+
+Une répartition du financement stable                                  des anciens combattants). Les organismes complé-
+par rapport à 2022                                                     mentaires financent, par ailleurs, des frais d’héber-
+                                                                       gement à l’hôpital (suppléments chambres particu-
+La Sécurité sociale est le principal financeur des                     lières, télévision, frais de long séjour, etc.) qui ne
+soins hospitaliers (tableau 4). En 2023, elle prend en                 sont pas comptabilisés dans le champ de la CSBM
+charge 93,9 % de la dépense de soins hospitaliers                      détaillé ici (fiche 18).
+publics et 88,4 % de celle du secteur privé.
+                                                                       Le reste à charge des ménages représente, en
+Les autres acteurs financent une part nécessaire-
+                                                                       2023, 1,8 % des dépenses pour les soins hospita-
+ment beaucoup plus faible des soins hospitaliers :
+                                                                       liers publics. Le reste à charge en secteur privé est
+entre 3 % et 5 % selon le secteur pour les orga-                       sensiblement plus élevé, à 6,9 % en 2023. ■
+nismes complémentaires, autour de 1 % pour l’État
+(aide médicale de l’État [AME] et dépenses au titre
+
+
+
+
+                                       Les dépenses de santé en 2023 > édition 2024 > DREES                                          39
+
+===== DREES, Les dépenses de santé en 2023, édition 2024, page 114 du PDF =====
+  16
+  16     Le financement de la consommation de soins et de biens médicaux
+                    Fiche 17 •   Le financement de la consommation de
+                                 soins et de biens médicaux
+
+
+L’Assurance maladie est le principal financeur de la consommation de soins et de
+biens médicaux (CSBM) : en 2023, elle prend en charge 79,5 % de la CSBM. Les
+organismes complémentaires constituent le second financeur, à hauteur de 12,4 %
+de la dépense. Le reste à charge des ménages, de nouveau en baisse en 2023,
+s’élève à 7,5 % de la CSBM. L’Assurance maladie finance principalement les soins
+hospitaliers. Les organismes complémentaires et les ménages financent plus
+particulièrement les biens médicaux, moins pris en charge par l’Assurance maladie,
+ainsi que les dépassements d’honoraires des professionnels de santé.
+
+La structure du financement des dépenses                    charge en 2023, soit 198,0 milliards d’euros (ta-
+de santé se stabilise en 2023                               bleaux 1 et 2). L’État1 finance 0,6 % de la dépense
+                                                            (1,5 milliard d’euros), les organismes complémen-
+La Sécurité sociale est l’acteur majeur du finance-
+                                                            taires (OC) 12,4 % (30,9 milliards d’euros) et les mé-
+ment de la consommation de soins et de biens mé-
+                                                            nages 7,5 % (18,6 milliards d’euros).
+dicaux (CSBM), avec 79,5 % de la dépense prise en
+
+
+Tableau 1 Dépenses de santé par financeur en 2023
+                                                                                                  En milliards d’euros
+                                                                        Organismes
+                                            Sécurité
+                                                            État          complé-        Ménages            Total
+                                            sociale
+                                                                         mentaires
+ Soins hospitaliers                           113,1          1,1            4,3             3,7             122,1
+ Soins de médecins et sages-femmes            19,3           0,1            4,5             2,3             26,2
+ Soins dentaires1                              6,1           0,0            6,8             2,6             15,5
+ Soins d'auxiliaires médicaux                 15,0           0,0            2,2             1,5             18,7
+ Autres soins ambulatoires2                   10,0           0,1            1,5             0,4             11,9
+ Biens médicaux                               34,5           0,2            11,6            8,3             54,6
+ Total                                        198,0          1,5            30,9           18,6             249,0
+1. Au sens des comptes de la santé, les soins dentaires incluent la fourniture et la pose de prothèses dentaires.
+2. Activité des laboratoires d’analyses médicales, transports sanitaires, soins en cures thermales.
+Source > DREES, comptes de la santé.
+
+Cette structure de financement de la CSBM est très          Après avoir baissé de manière significative au début
+proche de celle de 2022. La part du financement par         de la crise sanitaire, la part financée par les orga-
+les administrations publiques (Sécurité sociale et          nismes complémentaires (OC) est restée quasi
+État) se stabilise autour de 80 % en 2023, soit             stable depuis 2021 (12,4 % en 2023). Elle reste in-
+1,5 point de plus qu’en 2019, avant la crise sanitaire.     férieure de 0,6 point au niveau d’avant la crise sani-
+La part du financement de la CSBM par la Sécurité           taire. En particulier, la prise en charge par les OC
+sociale progresse légèrement en 2023 (+0,1 point            diminue entre 2019 et 2023 pour les soins hospita-
+par rapport à 2022), tandis que la part financée par        liers, les autres soins ambulatoires, ainsi que les
+l’État reste stable. Cette progression est portée par       soins de médecins et de sages-femmes.
+la légère hausse du financement par la Sécurité so-
+ciale des soins hospitaliers (+0,1 point en 2023), des      Avec la crise sanitaire, le reste à charge des mé-
+biens médicaux (+0,3 point) et des autres soins am-         nages a chuté de 0,7 point entre 2019 et 2020, pour
+bulatoires2. Par rapport à 2019, la part financée par       se stabiliser à 7,7 % de la CSBM de 2020 à 2022.
+la Sécurité sociale a fortement augmenté pour les           En 2023, il diminue à nouveau, à 7,5 % de la CSBM.
+soins dentaires, sous l’effet de la montée en charge        Cette baisse s’explique par la diminution du reste à
+de la réforme du 100 % santé (+6,9 points entre             charge sur les soins hospitaliers (-0,1 point) et les
+2019 et 2022).                                              biens médicaux (-0,2 point). Entre 2019 et 2022, la
+                                                            baisse du reste à charge des ménages était princi-
+                                                            palement la conséquence de la baisse du reste à
+                                                            charge sur les soins hospitaliers (-0,7 point) mais
+
+1 Les dépenses de l’État recouvrent les prestations ver-    2 Les autres soins ambulatoires regroupent l’activité des
+sées aux anciens combattants et celles versées au titre     laboratoires d’analyse médicale, les transports sani-
+de l’aide médicale de l’État (AME), ainsi que le finance-   taires et les soins en cures thermales.
+ment des hôpitaux militaires.
+
+
+
+112                     Les dépenses de santé en 2023 > édition 2024 > DREES
+
+===== DREES, Les dépenses de santé en 2023, édition 2024, page 121 du PDF =====
+  17
+                                          Le financement de la CSBM par la Sécurité sociale et l’État             17
+                    Fiche 18 •   Le financement de la CSBM par la
+                                 Sécurité sociale et l’État
+
+
+En 2023, les administrations publiques financent 199,4 milliards d’euros, soit 80,1 %
+de la consommation de soins et de biens médicaux (CSBM) ; la Sécurité sociale fi-
+nance 198,0 milliards d’euros (soit 79,5 % de la CSBM) et l’État 1,5 milliard d’euros
+(soit 0,6 %). Entre 2022 et 2023, la part de la CSBM financée par la Sécurité sociale
+est restée stable, à un niveau supérieur de 2,6 points à celui de 2019.
+
+En 2023, la part de la CSBM financée par                        bliques lors de la crise sanitaire (dispositif d'indem-
+les administrations publiques reste stable                      nisation pour perte d'activité, mesures de soutien
+et au-dessus du niveau de 2019                                  aux hôpitaux, etc.) liée au Covid-19 se sont traduites
+                                                                par une forte hausse du financement public de la
+En 2023, l’ensemble des administrations publiques               santé cette année-là. Les mesures pérennes du Sé-
+(APU) financent 199,4 milliards d’euros, soit 80,1 %            gur de la santé de revalorisation des salaires dans
+de la consommation de soins et de biens médicaux                les établissements de santé ont maintenu à un ni-
+(CSBM) [tableau 1]. La quasi-totalité du finance-               veau élevé la part de financement des administra-
+ment est assuré par la Sécurité sociale (y compris              tions publiques malgré le reflux de l’épidémie. Entre
+régimes complémentaires de la Camieg et de l’Al-                2019 et 2023, la part de la CSBM financée par les
+sace-Moselle) : elle contribue pour 198,0 milliards             administrations publiques a augmenté de 1,5 point,
+d’euros, soit 79,5 % de la CSBM. Le financement de              de 78,6 % à 80,1 %.
+l’État représente 1,5 milliard d’euros (0,6 % de la
+CSBM) et recouvre l’aide médicale de l’État (AME),              Par ailleurs, l’intégration en 2021 des prestations
+les soins à destination des anciens combattants                 versées au titre de la complémentaire santé soli-
+ainsi que le financement des hôpitaux militaires.               daire (C2S) au sein du périmètre de la Sécurité so-
+                                                                ciale modifie la structure du financement de la
+De 2013 à 2019, la part de la CSBM financée par la              CSBM par les administrations publiques. Un nou-
+Sécurité sociale et l’État a augmenté de 1,5 point.             veau fonds créé en 2021 au sein de la Caisse natio-
+Cette hausse tendancielle s’explique notamment                  nale de l’Assurance maladie s’est en effet substitué
+par la forte progression du nombre de personnes                 au précédent fonds rattaché à l’État. Par consé-
+exonérées de ticket modérateur au titre des affec-              quent, la part financée par l’État a baissé de
+tions de longue durée (ALD), qui découle du vieillis-           1,1 point entre 2019 et 2023.
+sement de la population mais aussi de la plus forte
+prévalence d’ALD à âge donné. En 2020, les me-                  En 2023, les dépenses engagées par la C2S s’élè-
+sures mises en œuvre par les administrations pu-                vent à 3,5 milliards d’euros (dont 0,1 milliard d’euros
+                                                                gérés par les organismes complémentaires).
+
+Tableau 1 Financement de la CSBM par les administrations publiques
+a. Niveau
+                                                                                                    En milliards d’euros
+                                                      2013        2018     2019     2020     2021       2022     2023
+ Ensemble des administrations publiques               144,0      159,9     163,5    169,7    181,7      189,4    199,4
+ État                                                  2,9        3,4       3,5      5,4      1,9        1,4      1,5
+ Sécurité sociale                                     141,1      156,5     160,0    164,2    179,8      187,0    198,0
+Lecture > En 2023, les administrations publiques ont financé la CSBM à hauteur de 199,4 milliards d’euros, dont
+198,0 milliards versés par les administrations de sécurité sociale.
+Source > DREES, comptes de la santé.
+
+b. Part
+                                                                                                                  En %
+                                                        2013       2018     2019     2020     2021       2022    2023
+ Ensemble des administrations publiques                  77,1       78,4    78,6     80,3     79,8       80,0    80,1
+ État                                                    1,6        1,6      1,7      2,6      0,8       0,6      0,6
+ Sécurité sociale                                        75,5       76,7    76,9     77,8     79,0       79,4    79,5
+Lecture > En 2023, les administrations publiques ont financé 80,1 % de la CSBM.
+Source > DREES, comptes de la santé.
+
+
+
+
+                                      Les dépenses de santé en 2023 > édition 2024 > DREES                         119
+
+===== DREES, Les dépenses de santé en 2023, édition 2024, page 247 du PDF =====
+                                                         Annexe 1 > Les agrégats des comptes de la santé
+
+
+
+La CSBM est ventilée par poste et par financeur. La ventilation des postes est héritée de la nomenclature
+des comptes des régimes de sécurité sociale et adaptée si nécessaire au cadre des comptes de la santé. La
+ventilation des postes affiche ainsi la séparation entre « hôpital » et « ambulatoire », car l’affectation d’une
+dépense dans la CSBM repose en première instance sur le lieu d’exécution (par exemple, la consultation
+réalisée par un médecin libéral au sein d’une clinique sera comptabilisée en « soins des hôpitaux privés »,
+alors que l’Assurance maladie classe cette dépense en « soins ambulatoires » puisqu’il s’agit d’honoraires
+de consultation et non d’une hospitalisation).
+
+La ventilation par financeur s’appuie sur les secteurs institutionnels de la comptabilité nationale. Ces secteurs
+sont regroupés pour décrire de façon synthétique le système de financement du système de santé français :
+État (y compris organismes divers d’administrations centrales) et collectivités territoriales (secteurs institu-
+tionnels S1311 et S1313 de la comptabilité nationale), Sécurité sociale (secteur institutionnel S1314), orga-
+nismes complémentaires (secteur institutionnel S12) et ménages (secteur institutionnel S14).
+
+La CSBM est utilisée pour l’élaboration des comptes nationaux par l’Insee sur le champ de la santé.
+
+La dépense courante de santé au sens international (DCSi)
+La dépense courante de santé au sens international (DCSi) est un agrégat plus large des comptes de la
+santé. Il s’agit de la consommation finale individuelle ou collective de biens et services de santé directement
+consommée par les ménages ou indirectement via la puissance publique, le secteur associatif (institutions à
+but non lucratif), les entreprises, etc. Son périmètre est défini par Eurostat au sein du System of Health
+Accounts (SHA), base de données internationales sur les dépenses de santé gérée par l’OCDE, Eurostat et
+l’OMS. Ainsi, les comptes de la santé alimentent les comparaisons internationales.
+
+La DCSi comprend les dépenses de la CSBM ainsi que les dépenses liées à la gouvernance du système de
+santé, à la prévention et aux soins de longue durée. Elle est qualifiée de « courante », car elle exclut les
+dépenses d’investissement, qui relèvent de la formation brute de capital fixe du système de santé en comp-
+tabilité nationale. Elle exclut également les dépenses de formation des professionnels de santé qui sont
+considérées comme relevant du champ de l’éducation. La DCSi est définie sur le champ de la consommation
+des résidents1 sur le territoire national pour les données harmonisées au niveau international. Cependant,
+pour les données françaises, le périmètre retenu est le même que celui de la CSBM, c’est-à-dire sur le champ
+des consommations effectuées sur le territoire national (sans soustraire la consommation des non-résidents
+sur le territoire national, ni ajouter la consommation des résidents hors du territoire national).
+
+Si la CSBM ventile les dépenses selon deux dimensions – une dimension « poste » pour la dépense et une
+dimension « secteur institutionnel » pour le financement –, le SHA ventile les dépenses sur trois axes : la
+fonction de la dépense (codée en HC), le prestataire de la dépense (codé en HP) et le financeur de la dé-
+pense (codé en HF).
+La dimension « poste » de la CSBM est donc dédoublée sur les deux axes : la fonction de la dépense (HC)
+et le prestataire (HP). En France, il existe une forte correspondance entre la fonction de la dépense HC et le
+prestataire HP.
+
+L’axe HC lié à la fonction de la DCSi
+L’axe HC (« health care ») correspond à la fonction de la dépense. Dans le cadre d’une présentation d’un
+point de vue du système de santé français (mais également repris dans la partie internationale), un libellé
+concret et court est préféré à la traduction complète du libellé, sauf lorsqu’il pourrait nuire à la compréhension.
+• La catégorie HC.1 (« curative care ») est désignée dans l’ouvrage par « soins courants curatifs ». Cette
+   catégorie recouvre les soins qui visent à éliminer complètement la perturbation de l’état de santé. Il s’agit
+   typiquement d’une consultation usuelle chez le médecin généraliste, d’une hospitalisation pour une ap-
+   pendicectomie, etc.
+• La catégorie HC.2 (« rehabilitative care ») est désignée dans l’ouvrage par « soins courants de réhabilita-
+   tion ». Cette catégorie recouvre les soins qui visent à améliorer ou à restaurer l’état de santé afin de ga-
+   rantir au patient une qualité de vie et une participation non limitée à la vie sociale. Il s’agit par exemple des
+   soins médicaux et de réadaptation (ex-soins de suite et de réadaptation) en établissement de santé, les
+   actes de rééducation ostéo-articulaire des kinésithérapeutes ou des actes des orthophonistes.
+
+
+
+1 En comptabilité nationale, les unités résidentes sont les unités (ici les ménages) qui ont un centre d’intérêt écono-
+mique sur le territoire considéré. Usuellement, un ménage est considéré comme résident s’il effectue des opérations
+économiques pendant un an ou plus sur le territoire, sans aucune notion de nationalité ou de légalité du séjour.
+
+
+                                   Les dépenses de santé en 2023 > édition 2024 > DREES                           245
+
+===== DREES, Les dépenses de santé en 2023, édition 2024, page 254 du PDF =====
+  Annexe 2 > Sources et méthodes
+
+
+
+Pour l’évaluation des dépenses de santé non remboursables par l’Assurance maladie, diverses sources sont
+utilisées, fournies notamment par la Caisse nationale de l’Assurance maladie (CNAM) pour les profession-
+nels non conventionnés, par la Fédération des syndicats pharmaceutiques de France (FSPF) pour les dé-
+penses de médicaments non remboursables ou par l’association NèreS pour celles de dispositifs médicaux
+non remboursables et de médicaments achetés sans prescription (automédication).
+
+Enfin, certaines dépenses non recensées dans les sources disponibles sont estimées en proportion de la
+dépense connue, par exemple les actes non remboursables des médecins.
+
+Sources pour les biens et services non marchands
+La méthodologie utilisée pour calculer la consommation de soins de santé dans le secteur hospitalier public
+diffère de celle utilisée notamment pour les soins en ambulatoire, qui relèvent du secteur marchand.
+
+Les données mobilisées sont fournies par l’Insee à partir de remontées financières des établissements col-
+lectées par la Direction générale des finances publiques (DGFiP) pour le secteur public hors hôpitaux mili-
+taires et par l’Agence technique de l'information sur l'hospitalisation (ATIH) pour le secteur privé non lucratif.
+La dépense en hôpitaux militaires est évaluée, faute d’autres données, à partir du montant de leurs finance-
+ments.
+
+Ces sources permettent d’établir la production non marchande financée par les administrations publiques
+(Sécurité sociale et État) ainsi que celle à la charge des ménages ou des organismes complémentaires
+(paiement partiel des ménages).
+
+La consommation de soins du secteur public (hors hôpitaux militaires) est évaluée dans le cadre central des
+comptes nationaux comme la partie non-marchande (voir supra) de la production du secteur hospitalier sur
+le champ de la santé. Tout d’abord, la production totale du secteur est obtenue en regroupant les coûts des
+différents facteurs de production utilisés : rémunération des salariés, consommations intermédiaires, autres
+impôts sur la production nets des subventions d’exploitation, consommation de capital fixe (c’est-à-dire dé-
+préciation subie par le capital investi précédemment, par exemple l’usure des appareils d’imagerie médicale).
+De cette production sont ensuite retirées les ventes résiduelles correspondant à une production marchande
+recouvrant, par exemple, la mise à disposition de personnel facturé, les majorations pour chambre particu-
+lière, repas et lit pour accompagnant, etc.
+
+Le montant ainsi obtenu correspond à la production non marchande du secteur hospitalier qui recouvre éga-
+lement des activités non sanitaires telles que la formation ou l’hébergement. Le champ de la consommation
+de soins et de biens médicaux retenu dans les comptes de la santé est finalement obtenu en se restreignant
+à l’activité sanitaire.
+
+Le secteur hospitalier public étant déficitaire, la valeur de la production estimée par les coûts est supérieure
+à ses recettes. Par convention, dans les comptes de la santé, la part financée par la Sécurité sociale intègre
+le déficit des hôpitaux (part des coûts non couverts la même année par des recettes).
+
+
+
+                              (1) Facteurs de production tirés des emplois
+                                  Consommation intermédiaire
+                                  Rémunération des salariés
+                                  Impôts sur la production nets des subventions
+                                  Consommation de capital fixe
+                              (2) Corrections - Hors champ
+                                   Ventes résiduelles
+                                   Production non marchande de services non
+                                  sanitaires et corrections
+                              (1) - (2) = Soins de santé du secteur public
+
+À la production des hôpitaux publics civils ainsi calculée s’ajoute la production de santé des hôpitaux mili-
+taires afin d’obtenir la dépense totale de santé du secteur public hospitalier1.
+
+
+1. Voir l’éclairage de l’édition 2015 des comptes de la santé « Les hôpitaux du secteur public hospitalier de 2009 à
+2013 ».
+
+
+
+252               Les dépenses de santé en 2023 > édition 2024 > DREES
+
+===== DREES, Les dépenses de santé en 2023, édition 2024, page 278 du PDF =====
+  Annexe 6 > Glossaire
+
+
+
+publiques ou des institutions sans but lucratif au      Dépense courante de santé au sens internatio-
+service des ménages (ISBLSM), donnent lieu à des        nal (DCSi) : voir annexe 1.
+transferts sociaux en nature de leur part vers les
+ménages.                                                Dépenses de consommation finale
+                                                        des ménages
+Contrats au premier euro                                Comprennent les dépenses effectivement réalisées
+Les contrats dits au « premier euro » sont des          par les ménages résidents pour acquérir des biens
+contrats d’assurance santé à destination des            et des services destinés à la satisfaction de leurs
+personnes, travailleurs frontaliers ou expatriés par    besoins.
+exemple, qui ne sont pas affiliés à l’assurance
+maladie obligatoire.                                    Dépenses de consommation individualisables
+                                                        des administrations publiques
+Contrats d’amélioration de la qualité                   Recouvrent les dépenses dont le consommateur
+et de l’organisation des soins (Caqos)                  effectif est identifiable et dont le bénéfice ultime
+Introduits par la loi de financement de la Sécurité     revient aux ménages (dépenses d’éducation et de
+sociale pour 2011, ils permettent à l’Assurance         santé pour l’essentiel, mais aussi de culture, d’aides
+maladie et aux agences régionales de santé              au logement, etc.).
+d’accompagner,        pendant      trois   ans,   les   La dépense de consommation finale des
+établissements publics de santé dont les dépenses       administrations publiques est ainsi séparée entre les
+prescrites de transports et/ou de médicaments ont       dépenses individualisables et les dépenses
+sensiblement progressé, au-delà des taux                collectives.
+d’évolution fixés. Ces contrats ont été renouvelés en
+avril 2017 pour effet au 1er janvier 2018.              Données de consommation interrégimes (DCIR)
+                                                        Base de données du SNDS qui permet de réaliser
+Couverture maladie universelle complémentaire           des études et des statistiques sur les soins qui ont
+(CMU-C)                                                 été réalisés en ville et présentés au remboursement
+Dispositif en faveur des ménages à revenus              de l’Assurance Maladie. Ces soins peuvent
+modestes permettant une prise en charge plus            également être chaînés aux bases du PMSI et
+complète que celle assurée par les régimes de base      serviront à reconstituer le parcours de soins ville-
+d’assurance maladie. Elle est attribuée sous            hôpital des patients. Le DCIR sert également à
+condition de résidence et de ressources. La CMU-C       connaître l’activité des professionnels de santé
+a été remplacée par la complémentaire santé soli-       libéraux ou à réaliser des études sur les pathologies.
+daire en 2019. La CMU-C était gérée soit par la         Les causes de décès peuvent également être
+caisse d’assurance maladie de l’assuré (organisme       utilisées à cet effet, conjointement avec les données
+de base), soit par un organisme complémentaire          du DCIR.
+(mutuelle, société d’assurance, institution de
+                                                        Dispositif d’indemnisation à la perte d’activité
+prévoyance) habilité à gérer la CMU-C. Les
+                                                        (DIPA)
+garanties offertes sont les mêmes dans les deux
+cas. Dans les comptes de la santé, les dépenses         Indemnité versée aux praticiens libéraux par l’Assu-
+complémentaires des bénéficiaires de la CMU-C           rance maladie afin de compenser la baisse d’activité
+gérées par leur caisse d’assurance maladie sont         provoquée par les restrictions sanitaires mises en
+regroupées dans l’item « CMU-C organismes de            œuvre pour lutter contre l’épidémie de Covid-19.
+base ».     Cette      dépense       globale     est    Dotation de fonctionnement (clinique privé) :
+conventionnellement regroupée dans les comptes          voir MIGAC.
+avec les dépenses de l’État qui recouvrent, outre
+l’AME et les soins urgents, les prestations versées     Enfance inadaptée
+aux invalides de guerre. À l’inverse, les dépenses      Ensemble des enfants éprouvant des difficultés à
+complémentaires des bénéficiaires de la CMU-C           s’intégrer au milieu familial ou scolaire, et à ce titre,
+gérées par un organisme complémentaire sont             faisant l’objet d’une politique qui vise à leur
+intégrées dans les comptes de la santé aux              réinsertion dans un cadre normal par des
+dépenses des organismes complémentaires. Enfin,         traitements adaptés à leur cas particulier.
+les dépenses de base des bénéficiaires de la
+CMU-C, qu’ils soient gérés par un organisme de          Effet qualité
+base ou par un organisme complémentaire, sont           Concept de comptabilité nationale intervenant dans
+incluses dans les dépenses de Sécurité sociale, le      un partage du volume, qui découle lui-même d’un
+système d’information ne permettant pas de les          partage de la valeur entre volume et prix (voir
+distinguer des autres bénéficiaires.                    annexe 4). L’effet qualité et l’effet quantité sont les
+                                                        deux sous-composantes de l’évolution du volume.
+                                                        L’effet qualité mesure la variation des volumes qui
+                                                        n’est pas liée à une variation de la quantité (mesure
+                                                        physique de l’activité). L’effet qualité est un concept
+
+
+
+276              Les dépenses de santé en 2023 > édition 2024 > DREES
+

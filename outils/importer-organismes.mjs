@@ -157,6 +157,20 @@ export const AME = {
   2025: { droit_commun: 1137.8, soins_urgents: 70, total: 1208.75 },
 };
 
+// Branche AT-MP du régime général (version 0.26.0 → 0.27.0) : soins, compte de
+// la CNAM AT-MP, fiche 4.4, tableau 1 « Évolution des charges et des produits
+// nets de la CNAM AT-MP » (M€), lignes « Prestations en nature » (sous
+// « Prestations exécutées en ville ») et « Prestations exécutées en
+// établissements » ; une édition par année, comme la branche maladie.
+// Extraits : sources/ccss-atmp/.
+export const ATMP_RG = {
+  2021: { ville: 471, etablissements: 444, fichier: 'ccss-2023-09-atmp-extraits.txt', page: 183 },
+  2022: { ville: 490, etablissements: 468, fichier: 'ccss-2024-10-atmp-extraits.txt', page: 168 },
+  2023: { ville: 493, etablissements: 486, fichier: 'ccss-2025-10-atmp-extraits.txt', page: 162 },
+  2024: { ville: 556, etablissements: 495, fichier: 'ccss-2026-10-atmp-extraits.txt', page: 175 },
+  2025: { ville: 503, etablissements: 420, fichier: 'ccss-2026-10-atmp-extraits.txt', page: 175 },
+};
+
 // Comptes détaillés des organismes complémentaires santé (DREES, rapport annuel
 // sur la situation financière des organismes complémentaires), en M€ : extrait
 // sources/drees-oc/ du jeu « organismes_complementaires_comptes_detailles ».
@@ -811,13 +825,13 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
   });
   caisses.push({
     id: 'etat_ame', libelle: 'État (aide médicale de l’État)', court: 'État (AME)', type: 'caisse', noeuds: ['secu'], noeud_detail: 'etat',
-    champ: 'Dépenses exécutées du programme 183 « Protection maladie » du budget de l’État au titre de l’aide médicale de l’État : AME de droit commun, soins urgents et autres dispositifs (« Total AME » de la Cour des comptes). Ce sont des crédits exécutés, qui peuvent différer de la dépense effective facturée par l’assurance maladie (en 2023, 1,096 Md€ facturés pour l’AME de droit commun contre 1,076 Md€ exécutés ; en 2025, la note signale des dépenses effectives supérieures aux crédits). Le financeur « administrations publiques centrales et locales » des comptes de la santé (f120) couvre un champ plus large que l’AME.',
+    champ: 'Dépenses exécutées du programme 183 « Protection maladie » du budget de l’État au titre de l’aide médicale de l’État : AME de droit commun, soins urgents et « autres AME » (« Total AME » de la Cour des comptes, hors FIVA, qui n’entre que dans le total du programme). Ce sont des crédits exécutés, qui peuvent différer de la dépense effective facturée par l’assurance maladie (en 2023, 1,096 Md€ facturés pour l’AME de droit commun contre 1,076 Md€ exécutés ; en 2025, la note signale des dépenses effectives supérieures aux crédits). Le financeur « administrations publiques centrales et locales » des comptes de la santé (f120) couvre un champ plus large que l’AME.',
     mesures: [enr({
       par_annee: Object.fromEntries(ANNEES.map(a => [a, { droit_commun: r6(AME[a].droit_commun / 1000), soins_urgents: r6(AME[a].soins_urgents / 1000), total_ame: r6(AME[a].total / 1000) }])),
       unite: 'Md€', annee: null, statut: 'officiel', source: 'ccomptes_neb_2025_sante',
       reference: 'Cour des comptes, mission « Santé », note d’analyse de l’exécution budgétaire 2025, tableau n° 11 « Évolution des dépenses d’intervention du programme 183 », colonne « Exécuté » de chaque année, lignes « Dont AME de droit commun », « Dont soins urgents » et « Total AME », p. 37 du PDF.',
       date_controle: DATE,
-      note: 'Millésimes 2021 à 2025 issus d’un même tableau. Le « Total AME » comprend aussi les autres dispositifs (ligne « Dont autres AME ») ; il est repris tel que publié. Le FIVA n’entre que dans la ligne « Total » du programme, non reprise.',
+      note: 'Millésimes 2021 à 2025 issus d’un même tableau. Le « Total AME » est la somme des dépenses de guichet (droit commun et soins urgents) et des « autres AME » (1,4 M€ en 2021) ; le FIVA n’y entre pas : il ne figure que dans la ligne « Total » du programme. Repris tel que publié.',
       verifications: [verif('drees_cns', 'Crédits exécutés rapprochés du financement de la CSBM par les administrations publiques centrales et locales (f120) : écart de champ affiché (ecart_champ), non rapproché.')],
     })],
     ecart_champ: enr({
@@ -825,8 +839,19 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
       unite: 'Md€', annee: null, statut: 'calcule', source: 'ccomptes_neb_2025_sante',
       reference: 'Cour des comptes, note d’exécution budgétaire 2025 de la mission « Santé », tableau n° 11, p. 37 du PDF. Nœud : ' + REF_DREES('p00000', 'f120'),
       date_controle: DATE,
-      methode: 'Total AME exécuté (programme 183) moins financement de la CSBM par les administrations publiques centrales et locales (DREES, f120). Champs différents : l’AME comprend des dépenses hors CSBM (autres dispositifs) et la CSBM de l’État comprend d’autres dépenses que l’AME ; l’écart n’est pas rapproché.',
+      methode: 'Total AME exécuté (programme 183) moins financement de la CSBM par les administrations publiques centrales et locales (DREES, f120). Champs différents : crédits exécutés, qui peuvent différer de la dépense facturée, et la CSBM de l’État comprend d’autres dépenses que l’AME (hôpitaux militaires, soins des invalides de guerre ; masques payés par les collectivités en 2021) ; l’écart n’est pas rapproché.',
     }),
+  });
+  caisses.push({
+    id: 'cnam_atmp', libelle: 'Branche accidents du travail et maladies professionnelles du régime général (CNAM AT-MP)', court: 'Cnam AT-MP', type: 'caisse', noeuds: ['secu'], noeud_detail: 'amo',
+    champ: 'Soins pris en charge par la branche AT-MP du régime général : prestations en nature servies en ville et prestations exécutées en établissements (compte de la CNAM AT-MP). Hors indemnités journalières et rentes, hors AT-MP des régimes agricoles et des autres régimes. Les comptes de la santé comptent ces soins dans le financement « Sécurité sociale » de la CSBM, sans les distinguer.',
+    mesures: ANNEES.map(a => enr({
+      valeurs: { prestations_nature_ville: md(ATMP_RG[a].ville), prestations_etablissements: md(ATMP_RG[a].etablissements), soins: md(ATMP_RG[a].ville + ATMP_RG[a].etablissements) },
+      unite: 'Md€', annee: a, statut: 'calcule', source: EDITIONS[a].source,
+      reference: `CCSS, rapport de ${EDITIONS[a].rapport}, fiche 4.4, tableau 1 « Évolution des charges et des produits nets de la CNAM AT-MP », colonne ${a}, lignes « Prestations en nature » et « Prestations exécutées en établissements », p. ${ATMP_RG[a].page} du PDF. Extrait conservé dans sources/ccss-atmp/${ATMP_RG[a].fichier}.`,
+      date_controle: DATE,
+      methode: 'Soins = prestations en nature servies en ville + prestations exécutées en établissements (somme des deux lignes publiées).',
+    })),
   });
   organismes.push(...caisses);
 
@@ -1320,7 +1345,7 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
   // Nom court de l'objet de chaque mesure (clé de lecture pour l'interface).
   const OBJETS = {
     regime: ['charges_nettes_branche_maladie'], categorie_etablissements: ['produits_assurance_maladie'],
-    cnam: ['compte_cnam_maladie'], ccmsa: ['charges_regimes_agricoles'], cnsa: ['depenses_branche_autonomie'], etat_ame: ['depenses_ame_executees'],
+    cnam: ['compte_cnam_maladie'], ccmsa: ['charges_regimes_agricoles'], cnsa: ['depenses_branche_autonomie'], cnam_atmp: ['soins_atmp_regime_general'], etat_ame: ['depenses_ame_executees'],
     cliniques: ['csbm_soins_hospitaliers_prives'], famille_complementaires: ['csbm_prestations', 'csbm_prestations_par_poste'],
     specialite: ['soins_courants_ville'], aphp: ['produits_totaux_compte_financier'], groupe_etablissements: ['chiffre_affaires_france'],
     almaviva_sante: ['chiffre_affaires_groupe'], etablissement: ['produits_totaux_compte_financier'],
@@ -1332,7 +1357,7 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
     cnracl: ['invalidité spécifique (branche maladie)', ['total']], fonctionnaires_etat: ['invalidité spécifique (branche maladie)', ['total']],
     cnieg: ['invalidité spécifique (branche maladie)', ['total']], fspoeie: ['invalidité spécifique (branche maladie)', ['total']],
     cnam: ['compte de la Cnam-Maladie (champ PUMa)', ['charges_nettes']], ccmsa: ['régimes agricoles (PUMa + spécifique)', ['total']],
-    cnsa: ['dépenses de la branche autonomie', ['depenses_branche_autonomie']], etat_ame: ['crédits exécutés du programme 183', ['total_ame']],
+    cnsa: ['dépenses de la branche autonomie', ['depenses_branche_autonomie']], cnam_atmp: ['soins de la branche AT-MP du régime général', ['soins']], etat_ame: ['crédits exécutés du programme 183', ['total_ame']],
     cliniques: ['soins hospitaliers privés de la CSBM', ['amo', 'etat', 'amc', 'menages']],
     aphp: ['produits totaux du compte financier, toutes activités (AP-HP)', ['produits_totaux']], autres_chr: ['poids dans les recettes des hôpitaux publics (DREES)', ['poids_recettes']],
     almaviva_sante: ['chiffre d’affaires du groupe, Canada compris', ['chiffre_affaires_groupe']],

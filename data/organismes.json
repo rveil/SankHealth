@@ -2117,7 +2117,7 @@
       "type": "caisse",
       "noeuds": ["secu"],
       "noeud_detail": "etat",
-      "champ": "Dépenses exécutées du programme 183 « Protection maladie » du budget de l’État au titre de l’aide médicale de l’État : AME de droit commun, soins urgents et autres dispositifs (« Total AME » de la Cour des comptes). Ce sont des crédits exécutés, qui peuvent différer de la dépense effective facturée par l’assurance maladie (en 2023, 1,096 Md€ facturés pour l’AME de droit commun contre 1,076 Md€ exécutés ; en 2025, la note signale des dépenses effectives supérieures aux crédits). Le financeur « administrations publiques centrales et locales » des comptes de la santé (f120) couvre un champ plus large que l’AME.",
+      "champ": "Dépenses exécutées du programme 183 « Protection maladie » du budget de l’État au titre de l’aide médicale de l’État : AME de droit commun, soins urgents et « autres AME » (« Total AME » de la Cour des comptes, hors FIVA, qui n’entre que dans le total du programme). Ce sont des crédits exécutés, qui peuvent différer de la dépense effective facturée par l’assurance maladie (en 2023, 1,096 Md€ facturés pour l’AME de droit commun contre 1,076 Md€ exécutés ; en 2025, la note signale des dépenses effectives supérieures aux crédits). Le financeur « administrations publiques centrales et locales » des comptes de la santé (f120) couvre un champ plus large que l’AME.",
       "mesures": [
         {
           "objet": "depenses_ame_executees",
@@ -2134,7 +2134,7 @@
           "source": "ccomptes_neb_2025_sante",
           "reference": "Cour des comptes, mission « Santé », note d’analyse de l’exécution budgétaire 2025, tableau n° 11 « Évolution des dépenses d’intervention du programme 183 », colonne « Exécuté » de chaque année, lignes « Dont AME de droit commun », « Dont soins urgents » et « Total AME », p. 37 du PDF.",
           "date_controle": "2026-12-06",
-          "note": "Millésimes 2021 à 2025 issus d’un même tableau. Le « Total AME » comprend aussi les autres dispositifs (ligne « Dont autres AME ») ; il est repris tel que publié. Le FIVA n’entre que dans la ligne « Total » du programme, non reprise.",
+          "note": "Millésimes 2021 à 2025 issus d’un même tableau. Le « Total AME » est la somme des dépenses de guichet (droit commun et soins urgents) et des « autres AME » (1,4 M€ en 2021) ; le FIVA n’y entre pas : il ne figure que dans la ligne « Total » du programme. Repris tel que publié.",
           "verifications": [
             {
               "source": "drees_cns",
@@ -2157,10 +2157,78 @@
         "source": "ccomptes_neb_2025_sante",
         "reference": "Cour des comptes, note d’exécution budgétaire 2025 de la mission « Santé », tableau n° 11, p. 37 du PDF. Nœud : data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p00000, financeurs f120 ; années 2021 à 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
         "date_controle": "2026-12-06",
-        "methode": "Total AME exécuté (programme 183) moins financement de la CSBM par les administrations publiques centrales et locales (DREES, f120). Champs différents : l’AME comprend des dépenses hors CSBM (autres dispositifs) et la CSBM de l’État comprend d’autres dépenses que l’AME ; l’écart n’est pas rapproché."
+        "methode": "Total AME exécuté (programme 183) moins financement de la CSBM par les administrations publiques centrales et locales (DREES, f120). Champs différents : crédits exécutés, qui peuvent différer de la dépense facturée, et la CSBM de l’État comprend d’autres dépenses que l’AME (hôpitaux militaires, soins des invalides de guerre ; masques payés par les collectivités en 2021) ; l’écart n’est pas rapproché."
       },
       "champ_court": "crédits exécutés du programme 183",
       "principal": ["total_ame"]
+    },
+    {
+      "id": "cnam_atmp",
+      "libelle": "Branche accidents du travail et maladies professionnelles du régime général (CNAM AT-MP)",
+      "court": "Cnam AT-MP",
+      "type": "caisse",
+      "noeuds": ["secu"],
+      "noeud_detail": "amo",
+      "champ": "Soins pris en charge par la branche AT-MP du régime général : prestations en nature servies en ville et prestations exécutées en établissements (compte de la CNAM AT-MP). Hors indemnités journalières et rentes, hors AT-MP des régimes agricoles et des autres régimes. Les comptes de la santé comptent ces soins dans le financement « Sécurité sociale » de la CSBM, sans les distinguer.",
+      "mesures": [
+        {
+          "objet": "soins_atmp_regime_general",
+          "valeurs": {"prestations_nature_ville": 0.471, "prestations_etablissements": 0.444, "soins": 0.915},
+          "unite": "Md€",
+          "annee": 2021,
+          "statut": "calcule",
+          "source": "ccss_2023_09",
+          "reference": "CCSS, rapport de septembre 2023, fiche 4.4, tableau 1 « Évolution des charges et des produits nets de la CNAM AT-MP », colonne 2021, lignes « Prestations en nature » et « Prestations exécutées en établissements », p. 183 du PDF. Extrait conservé dans sources/ccss-atmp/ccss-2023-09-atmp-extraits.txt.",
+          "date_controle": "2026-12-06",
+          "methode": "Soins = prestations en nature servies en ville + prestations exécutées en établissements (somme des deux lignes publiées)."
+        },
+        {
+          "objet": "soins_atmp_regime_general",
+          "valeurs": {"prestations_nature_ville": 0.49, "prestations_etablissements": 0.468, "soins": 0.958},
+          "unite": "Md€",
+          "annee": 2022,
+          "statut": "calcule",
+          "source": "ccss_2024_10",
+          "reference": "CCSS, rapport de octobre 2024, fiche 4.4, tableau 1 « Évolution des charges et des produits nets de la CNAM AT-MP », colonne 2022, lignes « Prestations en nature » et « Prestations exécutées en établissements », p. 168 du PDF. Extrait conservé dans sources/ccss-atmp/ccss-2024-10-atmp-extraits.txt.",
+          "date_controle": "2026-12-06",
+          "methode": "Soins = prestations en nature servies en ville + prestations exécutées en établissements (somme des deux lignes publiées)."
+        },
+        {
+          "objet": "soins_atmp_regime_general",
+          "valeurs": {"prestations_nature_ville": 0.493, "prestations_etablissements": 0.486, "soins": 0.979},
+          "unite": "Md€",
+          "annee": 2023,
+          "statut": "calcule",
+          "source": "ccss_2025_10",
+          "reference": "CCSS, rapport de octobre 2025, fiche 4.4, tableau 1 « Évolution des charges et des produits nets de la CNAM AT-MP », colonne 2023, lignes « Prestations en nature » et « Prestations exécutées en établissements », p. 162 du PDF. Extrait conservé dans sources/ccss-atmp/ccss-2025-10-atmp-extraits.txt.",
+          "date_controle": "2026-12-06",
+          "methode": "Soins = prestations en nature servies en ville + prestations exécutées en établissements (somme des deux lignes publiées)."
+        },
+        {
+          "objet": "soins_atmp_regime_general",
+          "valeurs": {"prestations_nature_ville": 0.556, "prestations_etablissements": 0.495, "soins": 1.051},
+          "unite": "Md€",
+          "annee": 2024,
+          "statut": "calcule",
+          "source": "ccss_2026_10",
+          "reference": "CCSS, rapport de octobre 2026, fiche 4.4, tableau 1 « Évolution des charges et des produits nets de la CNAM AT-MP », colonne 2024, lignes « Prestations en nature » et « Prestations exécutées en établissements », p. 175 du PDF. Extrait conservé dans sources/ccss-atmp/ccss-2026-10-atmp-extraits.txt.",
+          "date_controle": "2026-12-06",
+          "methode": "Soins = prestations en nature servies en ville + prestations exécutées en établissements (somme des deux lignes publiées)."
+        },
+        {
+          "objet": "soins_atmp_regime_general",
+          "valeurs": {"prestations_nature_ville": 0.503, "prestations_etablissements": 0.42, "soins": 0.923},
+          "unite": "Md€",
+          "annee": 2025,
+          "statut": "calcule",
+          "source": "ccss_2026_10",
+          "reference": "CCSS, rapport de octobre 2026, fiche 4.4, tableau 1 « Évolution des charges et des produits nets de la CNAM AT-MP », colonne 2025, lignes « Prestations en nature » et « Prestations exécutées en établissements », p. 175 du PDF. Extrait conservé dans sources/ccss-atmp/ccss-2026-10-atmp-extraits.txt.",
+          "date_controle": "2026-12-06",
+          "methode": "Soins = prestations en nature servies en ville + prestations exécutées en établissements (somme des deux lignes publiées)."
+        }
+      ],
+      "champ_court": "soins de la branche AT-MP du régime général",
+      "principal": ["soins"]
     },
     {
       "id": "mutuelles",

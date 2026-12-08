@@ -337,6 +337,7 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 }
 .hf-legende .titre { font-size: 11.5px; color: var(--muted); font-weight: 600; }
 .hf-sources { margin-left: auto; font-size: 11px; color: var(--muted); }
+.hf-sources a { color: inherit; text-decoration: underline; }
 .hf-legende-detail { display: grid; grid-template-columns: max-content 1fr; gap: 5px 14px; align-items: baseline; padding: 8px 0 3px; }
 .hf-legende .section { display: contents; }
 .hf-legende .elements { display: flex; flex-wrap: wrap; gap: 4px 14px; }

@@ -393,6 +393,15 @@
       "date_consultation": "2026-12-06",
       "note": "Tableau n° 11, p. 37 du PDF : dépenses d’intervention du programme 183 « Protection maladie » (AME de droit commun, soins urgents, autres dispositifs), LFI et exécuté, 2021 à 2025. Extrait conservé dans sources/ccomptes/ (voir LISEZMOI)."
     },
+    "drees_cns2024_panorama": {
+      "libelle": "DREES — Les dépenses de santé en 2023, édition 2024 des comptes de la santé (panorama)",
+      "organisme": "Direction de la recherche, des études, de l’évaluation et des statistiques (DREES)",
+      "titre": "Les dépenses de santé en 2023 — Résultats des comptes de la santé, édition 2024",
+      "edition": "2024",
+      "url": "https://www.vie-publique.fr/files/rapport/pdf/296549.pdf",
+      "date_consultation": "2026-12-08",
+      "note": "Composition du financeur « État et collectivités » (f120) : p. 114, 121, 254 et 278 du PDF ; copie publiée par vie-publique.fr, le site de la DREES n’étant pas accessible depuis l’environnement de travail. Extrait : sources/drees-etat/."
+    },
     "insee_bilan_demo_2025": {
       "libelle": "INSEE — Bilan démographique 2025, population au 1er janvier (tableau POP1)",
       "organisme": "Institut national de la statistique et des études économiques (Insee)",

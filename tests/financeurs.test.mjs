@@ -11,7 +11,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
-import { chargerTout, ANNEES, RACINE } from './aides.mjs';
+import { chargerTout, ANNEES, RACINE, lireTexte } from './aides.mjs';
 import { creerModele } from '../src/modele.js';
 import { etatParDefaut, lireEtat, ecrireEtat, detaillable, estSousFinanceur } from '../src/etat.js';
 import { grapheDeLaVue } from '../src/vue.js';
@@ -33,14 +33,17 @@ const PARENTS = Object.keys(F.GROUPES).filter(id => F.aEnfants(id));
 const OFFREURS = donnees.consommation.offreurs.map(o => o.id);
 
 test('données : arborescence décidée, parents connus, identifiants uniques, aucun chiffre écrit à la main', () => {
-  assert.deepEqual(PARENTS, ['amo', 'amo_msa', 'amo_rs', 'etat', 'amc']);
+  assert.deepEqual(PARENTS, ['amo', 'amo_rg', 'amo_msa', 'amo_rs', 'etat', 'amc']);
+  assert.deepEqual(F.membresAnnee('amo_rg', 2025).tous.map(m => m.id), ['amo_rg_atmp', 'amo_rg_maladie']);
   assert.deepEqual(F.membresAnnee('amo', 2025).tous.map(m => m.id), ['amo_rg', 'amo_msa', 'amo_rs']);
   assert.deepEqual(F.membresAnnee('amo_msa', 2025).tous.map(m => m.id), ['amo_msa_exploitants', 'amo_msa_salaries']);
-  assert.equal(F.membresAnnee('amo_rs', 2025).tous.length, 9);
+  // clé « PUMa » (0.27.0) : l'Assemblée nationale et le Sénat n'ont pas de charges de droit commun
+  // (leurs assurés sont rattachés à la Cnam) : pas de part, pas de nœud
+  for (const a of ANNEES) assert.deepEqual(F.membresAnnee('amo_rs', a).tous.map(m => m.id), ['amo_rs_sncf', 'amo_rs_cnmss', 'amo_rs_mines', 'amo_rs_crpcen', 'amo_rs_enim', 'amo_rs_ratp', 'amo_rs_cavimac'], `${a}`);
   assert.deepEqual(F.membresAnnee('etat', 2025).tous.map(m => m.id), ['etat_ame', 'etat_autres']);
   assert.deepEqual(F.membresAnnee('amc', 2025).tous.map(m => m.id), ['amc_mutuelles', 'amc_ip', 'amc_ea']);
   // niveaux attendus, sans données : déclarés, non affichés
-  for (const id of ['amo_rg', 'amc_mutuelles', 'amc_ip', 'amc_ea']) {
+  for (const id of ['amc_mutuelles', 'amc_ip', 'amc_ea']) {
     assert.ok(F.GROUPES[id], id);
     assert.equal(F.aEnfants(id), false, id);
     for (const a of ANNEES) assert.equal(F.membresAnnee(id, a), null, `${id} ${a}`);
@@ -51,7 +54,7 @@ test('données : arborescence décidée, parents connus, identifiants uniques, a
   assert.deepEqual([...g.membres.flatMap(m => m.organismes)].sort(), [...g.denominateur].sort(), 'les groupes couvrent le dénominateur');
   // groupes à parts et à montant : aucun nombre dans les données, tout vient de organismes.json
   for (const x of donnees.consommation.detail_financeurs.filter(x => x.regle !== 'postes')) {
-    assert.ok(!/\d+[,.]\d/.test(JSON.stringify(x)), `${x.financeur} : nombre écrit à la main`);
+    assert.ok(!/\d+[,.]\d/.test(JSON.stringify(x).replace(/fiche \d+\.\d+/g, '')), `${x.financeur} : nombre écrit à la main`);
   }
   // identifiants : ni offreur, ni financeur, ni membre de niveau 2
   for (const id of Object.keys(F.NOEUDS)) {
@@ -118,7 +121,7 @@ test('familles de complémentaires : montants publiés par la DREES (f210, f220,
 
 test('statut : régimes et AME estimés (autre champ, même structure supposée), reste par différence estimé', () => {
   for (const annee of ANNEES) {
-    for (const [p, ids] of [['amo', ['amo_rg', 'amo_msa', 'amo_rs']], ['amo_rs', ['amo_rs_sncf', 'amo_rs_senat']], ['etat', ['etat_ame', 'etat_autres']]]) {
+    for (const [p, ids] of [['amo', ['amo_rg', 'amo_msa', 'amo_rs']], ['amo_rs', ['amo_rs_sncf', 'amo_rs_cavimac']], ['amo_rg', ['amo_rg_maladie']], ['etat', ['etat_ame', 'etat_autres']]]) {
       const g = modele.buildGraph(annee, { perimetre: 'csbm', detailFin: true, detailFinanceur: p });
       for (const id of ids) {
         assert.equal(g.nodes[id].prov.statut, 'estime', `${annee} ${id}`);
@@ -130,12 +133,45 @@ test('statut : régimes et AME estimés (autre champ, même structure supposée)
     assert.match(d.membres[0].methode, /crédits exécutés/);
     assert.match(d.reste.methode, /Par différence/);
     assert.match(F.membresAnnee('amo', annee).membres[0].methode, /invalidité spécifique/);
+    assert.match(F.membresAnnee('amo', annee).membres[1].methode, /PUMa/);
+    // AT-MP du régime général : montant calculé (CCSS), réparti entre offreurs (estimé)
+    const g = modele.buildGraph(annee, { perimetre: 'csbm', detailFin: true, detailFinanceur: 'amo_rg' });
+    assert.equal(g.nodes.amo_rg_atmp.prov.statut, 'calcule', `${annee} AT-MP`);
+    for (const l of g.links.filter(x => x.a === 'amo_rg_atmp')) assert.equal(l.prov.statut, 'estime', `${annee} AT-MP → ${l.b}`);
+  }
+});
+
+test('AT-MP du régime général : soins de la CCSS (fiche 4.4), par bloc établissements et ville, pris avant la clé des régimes', () => {
+  const O = Object.fromEntries(donnees.organismes.organismes.map(o => [o.id, o]));
+  const HOP = ['chu_chr', 'ch', 'espic', 'cliniques'];
+  for (const annee of ANNEES) {
+    const mes = O.cnam_atmp.mesures.find(m => m.annee === annee).valeurs;
+    assert.ok(proche(mes.soins, mes.prestations_nature_ville + mes.prestations_etablissements, 1e-9));
+    // valeurs lues dans l'extrait de la CCSS, page citée
+    const r = O.cnam_atmp.mesures.find(m => m.annee === annee).reference;
+    const fichier = r.match(/sources\/ccss-atmp\/[\w-]+\.txt/)[0], page = r.match(/p\. (\d+) du PDF/)[1];
+    const texte = lireTexte(fichier).split(/^=====.*page (\d+) du PDF =====$/m);
+    const i = texte.findIndex((x, k) => k % 2 === 1 && x === page);
+    assert.ok(i > 0, `${annee} : page ${page}`);
+    const corps = texte[i + 1];
+    for (const [ligne, v] of [['Prestations en nature', mes.prestations_nature_ville], ['Prestations exécutées en établissements', mes.prestations_etablissements]]) {
+      assert.match(corps, new RegExp(ligne + '[^\\n]*\\b' + Math.round(v * 1000) + '\\b'), `${annee} ${ligne}`);
+    }
+    // le nœud AT-MP égale le montant publié ; établissements et ville vont à leurs offreurs
+    assert.ok(proche(F.montantAnnee('amo_rg_atmp', annee), mes.soins, 1e-9), `${annee} total`);
+    const hop = somme(HOP.map(o => F.montantOffreur('amo_rg_atmp', o, annee)));
+    assert.ok(proche(hop, mes.prestations_etablissements, 1e-9), `${annee} établissements`);
+    // la clé « PUMa » s'applique au financement hors AT-MP : MSA et régimes spéciaux n'en reçoivent rien
+    const k = F.membresAnnee('amo', annee).membres.find(m => m.id === 'amo_msa').k;
+    assert.ok(proche(F.montantAnnee('amo_msa', annee), k * (F.montantAnnee('amo', annee) - mes.soins), 1e-8), `${annee} MSA`);
+    // régime général maladie = régime général − AT-MP, offreur par offreur
+    for (const o of OFFREURS) assert.ok(proche(F.montantOffreur('amo_rg_maladie', o, annee), F.montantOffreur('amo_rg', o, annee) - F.montantOffreur('amo_rg_atmp', o, annee), 1e-12), `${annee} ${o}`);
   }
 });
 
 test('navigation : zoom sur chaque niveau, sélection, fil d’Ariane, Échap, ouverture', () => {
   const vue = e => grapheDeLaVue(modele, { ...DEF, ...e });
-  for (const p of ['amc', 'amo', 'etat', 'amo_msa', 'amo_rs']) {
+  for (const p of ['amc', 'amo', 'etat', 'amo_rg', 'amo_msa', 'amo_rs']) {
     assert.ok(aDesComposantes(modele, p, 'csbm'), p);
     assert.equal(aDesComposantes(modele, p, 'dcsi'), false, `${p} : pas de détail hors CSBM`);
     const z = etatZoom(modele, DEF, p);
@@ -150,7 +186,7 @@ test('navigation : zoom sur chaque niveau, sélection, fil d’Ariane, Échap, o
     assert.ok(zoomUtile(modele, { ...DEF, ...z }, v.graphe, enfant), `${enfant} : zoom utile`);
   }
   // feuilles : zoom sur leurs seuls flux, parmi les composantes de leur parent
-  for (const id of ['amo_rg', 'amo_msa_exploitants', 'amo_rs_senat', 'etat_ame', 'etat_autres', 'amc_ip']) {
+  for (const id of ['amo_rg_atmp', 'amo_rg_maladie', 'amo_msa_exploitants', 'amo_rs_cavimac', 'etat_ame', 'etat_autres', 'amc_ip']) {
     const z = etatZoom(modele, DEF, id);
     assert.equal(z.detailler, false, id);
     const v = vue(z);
@@ -189,16 +225,18 @@ test('adresse : identifiants connus, zoom implicite, hors CSBM, anciens liens', 
   assert.equal(rt('entite=secu&isoler=1&detailler=1&selection=amo'), 'entite=secu&isoler=1&detailler=1&selection=amo');
   assert.equal(rt('entite=amo'), 'entite=amo');
   assert.equal(detaillable(modele, 'amc', 'dcsi'), false);
-  // une composante sans montant (niveau sans données) : le bloc parent la représente
-  const v = grapheDeLaVue(modele, lireEtat('entite=amo_rg&isoler=1', modele));
-  assert.ok(v.graphe.nodes.amo_rg && v.entite.id === 'amo_rg');
+  // une composante sans montant cette année (Sénat, sans charges de droit commun) : son parent la représente
+  const v = grapheDeLaVue(modele, lireEtat('entite=amo_rs_senat&isoler=1', modele));
+  assert.ok(!v.graphe.nodes.amo_rs_senat && v.graphe.nodes.amo_rs_sncf, 'Sénat représenté par les régimes spéciaux');
+  assert.equal(rt('entite=amo_rg&isoler=1'), 'entite=amo_rg&isoler=1&detailler=1');
 });
 
 test('fenêtre « i », « Explorer », fiche, export CSV', () => {
   for (const annee of ANNEES) {
     const c = contenuColonne(modele, { ...DEF, year: annee }, 'financeurs');
-    assert.deepEqual(c.niveaux, ['financeur', 'composante ou famille de complémentaires', 'groupe de régimes ou dispositif', 'régime'], `${annee}`);
-    assert.match(c.groupes[0].note, /AT-MP/);
+    assert.deepEqual(c.niveaux, ['financeur', 'composante ou famille de complémentaires', 'groupe de régimes ou dispositif', 'branche ou régime'], `${annee}`);
+    assert.match(c.groupes[0].note, /principales mutuelles/);
+    assert.doesNotMatch(c.groupes[0].note, /AT-MP/);
     const parcourir = (n, parent) => {
       if (n.enfants.length) assert.ok(proche(somme(n.enfants.map(e => e.montant)), n.montant, 1e-5), `${annee} ${n.id}`);
       // l'état de chaque bloc l'ouvre : il figure dans le graphe de cet état
@@ -229,6 +267,8 @@ test('fenêtre « i », « Explorer », fiche, export CSV', () => {
   const info = F.info('amo_msa_exploitants', DEF.year);
   assert.equal(info.organisme.id, 'msa_exploitants');
   assert.equal(F.info('amo_rs', DEF.year).organismes.length, 9);
+  assert.equal(F.info('amo_rg_atmp', DEF.year).organisme.id, 'cnam_atmp');
+  assert.match(F.info('etat_autres', DEF.year).description, /hôpitaux militaires/);
   assert.equal(F.info('amc_ip', DEF.year).organisme.id, 'institutions_prevoyance');
   assert.equal(F.info('etat_ame', DEF.year).organisme.id, 'etat_ame');
   assert.equal(F.noeudDeLOrganisme('sncf'), 'amo_rs_sncf');

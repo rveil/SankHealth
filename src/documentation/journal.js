@@ -6,7 +6,7 @@
 //
 // Module sans dépendance au navigateur (testé par node --test).
 
-// [{ version, date, id, blocs: [{ type: 'paragraphe', texte } | { type: 'liste', items }] }]
+// [{ version, date, id, blocs: [{ type: 'paragraphe', texte } | { type: 'liste', items: [{ texte, sous: [texte] }] }] }]
 export function analyserJournal(texte) {
   const versions = [];
   let v = null, bloc = null;
@@ -20,11 +20,16 @@ export function analyserJournal(texte) {
     }
     if (!v) continue;
     if (!ligne.trim()) { bloc = null; continue; }
-    const puce = /^[-*] (.*)$/.exec(ligne);
+    const puce = /^[-*] (.*)$/.exec(ligne), sousPuce = /^\s{2,}[-*] (.*)$/.exec(ligne);
+    const dernier = () => bloc.items[bloc.items.length - 1];
     if (puce) {
       if (!bloc || bloc.type !== 'liste') { bloc = { type: 'liste', items: [] }; v.blocs.push(bloc); }
-      bloc.items.push(puce[1].trim());
-    } else if (bloc && bloc.type === 'liste') bloc.items[bloc.items.length - 1] += ' ' + ligne.trim();
+      bloc.items.push({ texte: puce[1].trim(), sous: [] });
+    } else if (sousPuce && bloc && bloc.type === 'liste') dernier().sous.push(sousPuce[1].trim());
+    else if (bloc && bloc.type === 'liste') {
+      const d = dernier();
+      if (d.sous.length) d.sous[d.sous.length - 1] += ' ' + ligne.trim(); else d.texte += ' ' + ligne.trim();
+    }
     else if (bloc) bloc.texte += ' ' + ligne.trim();
     else { bloc = { type: 'paragraphe', texte: ligne.trim() }; v.blocs.push(bloc); }
   }
@@ -66,7 +71,7 @@ export function journalEnHtml(versions, enLigne) {
     `<section class="version" id="${v.id}" aria-labelledby="${v.id}-titre">`,
     `  <h2 id="${v.id}-titre">${echapper(v.version)} — ${echapper(typographier(v.date))}${v.version === enLigne ? ' <span class="statut officiel">version en ligne</span>' : ''}</h2>`,
     ...v.blocs.map(b => (b.type === 'liste'
-      ? '  <ul>\n' + b.items.map(i => `    <li>${enLigneHtml(i)}</li>`).join('\n') + '\n  </ul>'
+      ? '  <ul>\n' + b.items.map(i => `    <li>${enLigneHtml(i.texte)}${i.sous.length ? '\n      <ul>\n' + i.sous.map(x => `        <li>${enLigneHtml(x)}</li>`).join('\n') + '\n      </ul>\n    ' : ''}</li>`).join('\n') + '\n  </ul>'
       : `  <p>${enLigneHtml(b.texte)}</p>`)),
     '</section>',
   ].join('\n')).join('\n');

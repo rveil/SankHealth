@@ -1,0 +1,516 @@
+===== DREES, Les dépenses de santé en 2024, édition 2025 (copie vie-publique.fr), page 41 du PDF =====
+03     Le secteur hospitalier
+
+
+
+     Ces      paiements     comportent      deux    volets :             honoraires libéraux), éventuellement réduits d’une
+     l’hébergement et les soins. Premièrement, la                        participation des organismes complémentaires. Les
+     participation aux frais d’hébergement est calculée                  frais connexes au séjour, tels que la facturation
+     grâce au forfait journalier hospitalier (FJH) multiplié             d’une chambre particulière, ne sont pas compris
+     par la durée du séjour. Deuxièmement, la                            dans l’activité de santé en comptabilité nationale
+     participation aux soins dépend du secteur. Dans le                  (fiche 20).
+     secteur public, cette participation aux soins est
+     usuellement payée selon la durée du séjour via un                   La consommation de soins hospitaliers dans les
+     tarif journalier de prestation (TJP) qui est propre à               secteurs public et privé suit des logiques diffé-
+     chaque établissement. Dans le secteur privé, la                     rentes. Afin de rendre compte de la dimension
+     participation du patient aux soins généraux est                     lucrative, dans le secteur privé lucratif, la
+     usuellement de 20 % du tarif de référence du séjour.                consommation est évaluée à partir des factures
+     Les honoraires des médecins (chirurgiens par                        adressées aux patients et à l’Assurance maladie. La
+     exemple) sont facturés en sus, et sont, comme tout                  logique marchande de ce secteur assure que ces
+     honoraire, pris en charge partiellement par                         ressources couvrent a minima les coûts engendrés
+     l’Assurance maladie. Ces grands principes de                        par l’activité (personnel, produits médicaux,
+     tarification connaissent des exceptions : dispositif                entretien, chauffage, réparation, etc.). Dans le
+     affection de longue durée (ALD), accidents du                       secteur public, la consommation est évaluée à partir
+     travail, maternité, actes coûteux, etc. Le reste à                  des coûts nécessaires à l’activité, car la logique non
+     charge des ménages à l’hôpital comprend                             marchande ne garantit pas que les factures
+     l’ensemble des paiements des patients (y compris                    adressées aux tiers couvrent les coûts. ■
+
+
+
+     Tableau 2 Modalités générales de tarification du patient en hospitalisation complète
+
+                                                              Séjour                                    Médecins libéraux
+           Patient          Secteur                                                                                     Patient
+                                            Assurance                    Patient                Assurance
+                                                                                                                   (et complémen-
+                                             maladie              (et complémentaire)            maladie
+                                                                                                                         taire)
+                                          80 % du tarif de      max (20% x TJP x durée ;
+                             Public                                                                Aucun                Aucun
+                                          référence public        FJH x durée) + FJH
+        Patient sans
+            motif                                                  max (20% x tarif de                             30 % du tarif de
+                                                                                                70 % du tarif
+       d'exonération                      80 % du tarif de          référence privé x                              remboursement
+                             Privé                                                              de rembour-
+                                          référence privé          durée ; FJH x durée)                            + dépassement
+                                                                                                  sement
+                                                                          + FJH                                      d’honoraires
+                                         100 % du tarif de
+       Patient avec                                                     24 euros
+                             Public      référence public -                                        Aucun                Aucun
+          séjour                                                   + FJH x (durée + 1)
+                                            Part patient
+      comprenant un
+       acte coûteux                                                                                                30 % du tarif de
+                                         100 % du tarif de                                      70 % du tarif
+       (hors patient                                                    24 euros                                   remboursement
+                             Privé       référence privé -                                      de rembour-
+         en ALD)                                                    + FJH x (durée + 1)                            + dépassement
+                                            Part patient                                          sement
+                                                                                                                     d’honoraires
+                                         100 % du tarif de
+                             Public      référence public -         FJH x (durée + 1)              Aucun                Aucun
+      Patient en ALD                        Part patient
+      ou en invalidité                   100 % du tarif de                                     100 % du tarif
+                                                                                                                    Dépassement
+                             Privé       référence privé -          FJH x (durée + 1)           de rembour-
+                                                                                                                    d’honoraires
+                                            Part patient                                          sement
+                                         100 % du tarif de
+                             Public                                          0                     Aucun                Aucun
+           Patient                       référence public
+        en maternité                                                                           100 % du tarif
+        ou en AT-MP                      100 % du tarif de                                                          Dépassement
+                             Privé                                           0                  de rembour-
+                                          référence privé                                                           d’honoraires
+                                                                                                  sement
+     TJP : tarif journalier de prestation ; FJH : forfait journalier hospitalier ; ALD : affection de longue durée ; AT-MP : accidents
+     du travail et maladies professionnelles. Durée en jours. Le terme « +1 » correspond au forfait journalier de sortie.
+     Source > DREES.
+
+
+       Pour en savoir plus
+       > Cazenave-Lacroutz, A. (2025). Les établissements de santé en 2023 – Édition 2025. Paris, France :
+         DREES, coll. Panoramas de la DREES-Santé.
+
+
+
+
+     40                  Les dépenses de santé en 2024 > Édition 2025 > DREES
+
+===== DREES, Les dépenses de santé en 2024, édition 2025 (copie vie-publique.fr), page 114 du PDF =====
+19     Le financement de la CSBM par la Sécurité sociale et l’État
+
+
+
+     Les soins hospitaliers constituent plus de                      Le financement public des biens médicaux atteint
+     la moitié du financement des                                    36,1 milliards d’euros en 2024, soit 64,3 % de la dé-
+     administrations publiques                                       pense totale de ce poste. La part des médicaments
+                                                                     en ambulatoire financée par les administrations pu-
+     En moyenne, le financement de la santé par les ad-              bliques est de 76,6 % et celle des dispositifs médi-
+     ministrations publiques atteint 2 956 euros par habi-           caux de 44,8 %. Cette part est plus faible que celle
+     tant en 2024 (graphique 2). Les soins hospitaliers              des autres postes mais elle augmente de 2,6 points
+     sont le poste de remboursement le plus important en             entre 2014 et 2024. Cette tendance haussière s’ac-
+     montant (1 657 euros par habitant en moyenne). La               célère sur les dernières années : la part des dispo-
+     contribution de la Sécurité sociale et de l’État aux            sitifs médicaux financée par la Sécurité sociale et
+     soins hospitaliers s’élève à 113,4 milliards d’euros            l’État croît en 2024 de 5,9 % malgré la baisse de la
+     en 2024 (tableau 3). Elle constitue son premier                 part de la CSBM financée par les administrations pu-
+     poste de dépenses et représente plus de la moitié               bliques. Cela s’explique en particulier par la réforme
+     de l’ensemble du financement de la CSBM par les                 du 100 % santé, qui voit la Sécurité sociale prendre
+     administrations publiques (56 %).                               en charge une partie du financement des prothèses
+                                                                     dentaires, des lunettes et des audioprothèses.
+     En 2024, les soins hospitaliers sont financés à
+     93,9 % par la Sécurité sociale (essentiellement) et
+                                                                     En 2024, les dépenses au titre du
+     l’État (marginalement) [tableau 2]. Entre 2014 et
+                                                                     dispositif ALD représentent 58 %
+     2024, la part des administrations publiques dans le
+     financement des soins hospitaliers a augmenté de                du financement du reste à charge
+     1,6 point, avec une inflexion depuis la fin de la pan-          par les administrations publiques hors
+     démie de Covid-19. Cette participation de la Sécu-              hôpital public
+     rité sociale et de l’État est plus élevée dans le sec-          En 2024, les dix-neuf dispositifs de financement du
+     teur public (95,5 %) que dans le privé (88,3 %).                reste à charge représentent une dépense totale de
+                                                                     27,8 milliards d’euros, dont 26,4 milliards d’euros
+     La consommation de soins ambulatoires est finan-                pour la Sécurité sociale, hors prise en charge à l’hô-
+     cée à 67,8 % par la Sécurité sociale et l’État en 2024          pital public (tableau 4). L’État contribue pour 1,4 mil-
+     pour un montant total de 52,8 milliards d’euros.                liard, incluant la prise en charge à l’hôpital public.
+     Cette part, qui a augmenté entre 2014 et 2023
+     (+1,7 point), diminue de 1,1 point en 2024. Les ef-             La majorité des dépenses (71,6 % de l’ensemble en
+     fets de la baisse constatée de la part de la CSBM               2024) concernent les dispositifs dépendants de
+     financée par les administrations publiques en 2024              l’état du patient. Historiquement, il s’agit des pre-
+     sur la structure du financement de la santé sont ainsi          miers dispositifs, dédiés à la couverture des frais liés
+     concentrés sur les soins ambulatoires. L’effet est              à la maternité, à l’invalidité, aux accidents du travail
+     particulièrement significatif sur les soins dentaires           et maladies professionnelles (AT-MP) et aux affec-
+     en cabinet libéral pour lesquels la part financée par           tions de longue durée (ALD). La prise en charge
+     la Sécurité sociale et l’État baisse de 1,6 point, con-         pour ALD est le dispositif principal : 16,1 milliards en
+     séquence de la baisse du taux de remboursement                  2024, soit 58,1 % des montants de l’ensemble des
+     des soins dentaires de 70 % à 60 % à partir du                  dispositifs (hors hôpital public).
+     15 octobre 2023.
+
+      Graphique 1 Comparaison des évolutions de la CSBM, du financement par les
+     administrations publiques et des dispositifs de financement du reste à charge
+                                   CSBM
+                                   Financement par les administrations publiques
+                                   Dispositifs de financement du reste à charge hors dispositifs Covid-19
+            Base 100
+     120
+
+
+     115
+
+
+     110
+
+
+     105
+
+
+     100
+        2021                                  2022                                  2023                                  2024
+     Champ > Dispositifs de financement du reste à charge hors prise en charge par la Sécurité sociale à l’hôpital public et hors
+     dispositifs Covid-19.
+     Source > DREES, comptes de la santé.
+
+
+
+     114                Les dépenses de santé en 2024 > Édition 2025 > DREES
+
+===== DREES, Les dépenses de santé en 2024, édition 2025 (copie vie-publique.fr), page 115 du PDF =====
+                                                Le financement de la CSBM par la Sécurité sociale et l’État                    19
+
+
+
+
+Graphique 2 Montant moyen de remboursement par les administrations publiques par
+habitant et part de financement par les administrations publiques par secteur
+
+a. Montant remboursé par habitant                                b. Part dans la dépense totale du poste
+ En euros
+                   2 956
+
+                                                      Soins hospitaliers                                           93,9
+
+
+
+
+                   1 657                            Soins ambulatoires                                 67,8
+
+
+
+
+                                         Médicaments en ambulatoire                                         76,6
+
+                    771
+
+
+                                                  Dispositifs médicaux                        44,8
+                    386
+
+                    142
+                                                                           0      20    40     60       80     100
+                                                                                                               En %
+Lecture > En 2024, le remboursement par les administrations publiques représente 93,9 % du total de la consommation de
+soins hospitaliers, soit une dépense de 1 657 euros en moyenne par habitant.
+Source > DREES, comptes de la santé.
+
+
+Tableau 3 Décomposition par poste du financement de la consommation de soins et de
+biens médicaux par les administrations publiques
+                                                                           Part dans la dépense totale         Structure
+                                       Niveaux (en milliards d’euros)
+                                                                                 du poste (en %)                 2024
+                                        2022       2023        2024        2022        2023          2024       (en %)
+ Ensemble                              186,7       196,2      202,3        79,7        79,9          79,4          100
+ Soins hospitaliers                    104,0       110,5      113,4        93,9        94,1          93,9           56
+ Secteur public                         81,8       87,3        89,5        95,2        95,6          95,5           44
+ Secteur privé                          22,2       23,2        24,0        89,5        88,9          88,3           12
+ Soins ambulatoires                     49,3       51,6        52,8        69,2        68,9          67,8           26
+ Soins des médecins et sages-
+                                        15,7       16,0        16,5        74,7        74,1          72,9           8
+ femmes en cabinet libéral
+ Soins des auxiliaires médicaux
+                                        14,0       14,5        15,0        73,3        72,2          71,4           7
+ en cabinet libéral
+ Soins dentaires en cabinet libéral      4,7        4,9         4,8        37,8        37,7          36,1           2
+ Soins en centres de santé               2,1        2,3         2,4        63,5        62,8          61,6           1
+ Activités techniques et auxiliaires    12,8       13,9        14,1        83,3        83,7          82,6           7
+ Biens médicaux                         33,4       34,2        36,1        63,8        63,9          64,3           18
+ Médicaments en ambulatoire             24,6       25,0        26,4        76,4        76,4          76,6           13
+ Dispositifs médicaux                    8,8        9,2         9,7        43,8        44,2          44,8           5
+Source > DREES, comptes de la santé.
+
+
+
+
+                     Les dépenses de santé en 2024 > Édition 2025 > DREES                                                115
+
+===== DREES, Les dépenses de santé en 2024, édition 2025 (copie vie-publique.fr), page 116 du PDF =====
+19     Le financement de la CSBM par la Sécurité sociale et l’État
+
+
+
+      Tableau 4 Dispositifs de financement du reste à charge hors hôpital public par les
+     administrations publiques par catégorie
+                                                                                                              En millions d’euros
+                                                                                                                         Structure
+                                                                        2021         2022         2023         2024        2024
+                                                                                                                          (en %)
+      Ensemble des dispositifs de financement du reste
+                                                                       25 794       25 473       26 356       27 791       100,0
+      à charge
+      Contingents à l'état du patient                                  16 987       17 628       18 764       19 896        71,6
+      Affections de longue durée (ALD)                                 13 504       14 122       15 130       16 147        58,1
+      Invalidité                                                        2 795       2 846        3 000        3 100         11,2
+      Maternité                                                          410         390          362          368          1,3
+      Accidents du travail-maladies professionnelles (AT-MP)             199         194          197          207          0,7
+      Invalides de guerre                                                121         100          114          118          0,4
+      Nouveaux nés                                                       12           12           12           12          0,0
+      Contingents aux ressources                                        2 933       2 990        3 281        3 580         12,9
+      Complémentaire santé solidaire (C2S)                              2 340       2 350        2 557        2 792         10,0
+      Aide médicale de l’État (AME)                                      898         942         1 098        1 242         4,5
+      Allocation de solidarité aux personnes âgées (Aspa)                219         239          273          297          1,1
+      Soins de ville à Mayotte                                            1            2            3            0          0,0
+      Limitant le RAC sur certains soins                                1 950       1 991        2 137        2 227         8,0
+      Ticket modérateur forfaitaire                                     1 418       1 456        1 578        1 647         5,9
+      Orthodontie couteuse                                               467         491          515          530          1,9
+      Hospitalisation de plus de 30 jours                                65           43           44           49          0,2
+      Prévention individuelle                                             1            1            1            1          0,0
+      Locaux et spéciaux                                                 756         764          798          850          3,1
+      Alsace-Moselle                                                     308         317          340          378          1,4
+      Régimes spéciaux                                                   343         346          356          368          1,3
+      Détenus                                                            102          99          100          101          0,4
+      Cas dérogatoires pour dépassements d'honoraires (vic-
+                                                                          2            2            2            3          0,0
+      times du terrorisme, etc.)
+      Dispositifs Covid-19                                              2 320       1 251         396          162          0,6
+      Non classées ailleurs                                              269         272          280          268          1,0
+     Champ > Hors prises en charge par la Sécurité sociale à l’hôpital public, hors participations forfaitaires, franchises médicales
+     et forfait patient urgences.
+     Source > DREES, comptes de la santé.
+
+     Les dispositifs liés aux ressources (12,9 % de l’en-              Sécurité sociale, pour un montant de 49 millions
+     semble en 2024) ouvrent un droit à exonérations                   d’euros dans le secteur hospitalier privé. Par ail-
+     pour les foyers aux revenus les plus modestes. La                 leurs, pour certains actes dits lourds, dont le tarif est
+     complémentaire santé solidaire (C2S) fait office de               au moins égal à 120 euros, le ticket modérateur de-
+     complémentaire santé et prend en charge le ticket                 vient forfaitaire, fixé à 24 euros. Ce dispositif réduit
+     modérateur, les franchises, les participations forfai-            les dépenses des patients de 1,6 milliard d’euros en
+     taires et les forfaits 100 % santé, pour un total de              2024.
+     2,8 milliards d’euros. Certains dispositifs sont par
+     ailleurs conditionnés par des critères additionnels,              Les régimes locaux et spéciaux (3,1 % de l’en-
+     notamment d’âge pour l’allocation de solidarité aux               semble en 2024) font essentiellement référence au
+     personnes âgées (Aspa) et de situation administra-                régime de Sécurité sociale d’Alsace-Moselle
+     tive pour l’aide médicale de l’État (AME).                        (378 millions d’euros) et aux régimes spéciaux
+                                                                       comme la Caisse d'assurance maladie des indus-
+     Sans conditionnement à la situation du patient, les               tries électriques et gazières (Camieg) [368 millions
+     dispositifs limitant le reste à charge sur certains               d’euros]. Ces assurés bénéficient de taux de cou-
+     soins (8,0 % de l’ensemble en 2024) sont attachés                 verture médicale plus avantageux sur certains
+     à des prestations médicales pour lesquelles les pou-              soins, allant jusqu’à inclure une prise en charge de
+     voirs publics souhaitent faire baisser les coûts. Par             certains dépassements pour la Camieg.
+     exemple, au-delà de 30 jours, les coûts d’une hospi-
+     talisation sont intégralement pris en charge par la
+
+
+
+
+     116                 Les dépenses de santé en 2024 > Édition 2025 > DREES
+
+===== DREES, Les dépenses de santé en 2024, édition 2025 (copie vie-publique.fr), page 142 du PDF =====
+  25 Les indemnités journalières
+  25     Les indemnités journalières
+
+                 Fiche 25 •
+
+
+
+
+Les indemnités journalières (IJ) versées par les régimes de base augmentent de
+6,2 % en 2024, à 21,4 milliards d’euros. La crise sanitaire avait induit une importante
+augmentation des IJ en raison des indemnités liées au Covid-19 (5,2 milliards
+d’euros au total de 2020 à 2023). En 2024, les IJ maladie hors Covid-19 progressent
+de nouveau fortement : +7,0 % après +5,6 % en 2023. En complément des régimes
+de base de sécurité sociale, les organismes complémentaires versent 7,4 milliards
+d’euros de compléments d’indemnités journalières en 2024, soit 7,2 % de plus qu’en
+2023.
+
+La Sécurité sociale a versé 21,4 milliards                  est élargi à cette occasion, avec la mise en place de
+d’euros d’indemnités journalières en 2024                   mesures temporaires et dérogatoires destinées à
+                                                            couvrir les personnes dans l’incapacité de pour-
+Les indemnités journalières (IJ) comptabilisées ici         suivre leur activité professionnelle ou les assurés
+recouvrent celles versées au titre des risques              considérés particulièrement à risque ou ceux vivant
+maladie,       accidents    du      travail-maladies        avec des personnes vulnérables.
+professionnelles (AT-MP) et maternité (y compris
+congés paternité et congés de naissance), d’une             Les évolutions particulièrement heurtées des IJ
+part par les régimes de base d’assurance sociale            entre 2020 et 2023 sont le reflet de l’intensité de
+(hors fonctionnaires1) et, d’autre part, par les            l’épidémie. En particulier, les années 2020 (2,4 mil-
+organismes complémentaires. Les IJ sont un revenu           liards d'euros d’IJ liées au Covid-192) et 2022
+de remplacement et ne correspondent pas à une               (1,8 milliard d'euros) sont marquées respectivement
+dépense de santé ; c’est pourquoi elles sont hors           par la première vague de l’épidémie et par la reprise
+champ des agrégats des comptes de la santé                  de l’épidémie liée à l’apparition du variant Omicron.
+– centrés sur la consommation de biens et services.         En 2023, dernière année concernée par des me-
+En revanche, les IJ constituent une composante              sures dérogatoires3, les IJ liées au Covid-19 ne re-
+importante des dépenses du système de santé et              présentent plus que 0,1 milliard d'euros.
+font partie – pour ce qui concerne leur part dédiée
+au risque maladie – de l’Objectif national de
+                                                            Les IJ augmentent nettement depuis la
+dépenses d’assurance maladie (Ondam).
+                                                            crise, même hors IJ liées au Covid-19
+En 2024, les IJ versées par la Sécurité sociale s’élè-      La pandémie n’explique cependant pas l’intégralité
+vent à 21,3 milliards d’euros (tableau 1), dont 57 %        de la croissance des IJ. Même hors indemnités liées
+au titre de la maladie (soit 12,1 milliards d’euros),       au Covid-19, les IJ augmentent nettement depuis
+25 % pour les accidents du travail-maladies profes-         2019 : +5,8 % en moyenne entre 2019 et 2023,
+sionnelles (5,3 milliards d’euros) et 18 % pour les         +6,8 % en 2024 (contre +3,2 % en moyenne avant
+congés maternité et paternité (3,9 milliards d’euros).      crise entre 2014 et 2019).
+
+Une forte augmentation des indemnités                       Au cours de cette période, de nouvelles mesures
+journalières durant la crise sanitaire                      soutiennent les dépenses d’IJ hors Covid-19. Le
+                                                            versement des IJ a ainsi été étendu aux
+Entre 2014 et 2019, avant la crise sanitaire, les IJ        professionnels libéraux (autres que les artisans, les
+augmentaient de 3,2 % en moyenne par an, malgré             commerçants et les exploitants agricoles) qui ne
+une inflation limitée sur la période (+0,8 % en             bénéficiaient pas d’indemnités journalières en cas
+moyenne par an). Les montants d’IJ ont fortement            d’arrêt de travail pour cause de maladie avant la
+augmenté au déclenchement de la crise sanitaire             crise4. Par ailleurs, l’allongement de la durée du
+liée au Covid-19 (+20,0 % en 2020) et se maintien-          congé paternité accroît les IJ maternité-paternité.
+nent à des niveaux élevés depuis. Le champ des IJ
+
+1 Dans la fonction publique, l’employeur maintient direc-   4 Un régime dérogatoire a, dans un premier temps, été
+tement le salaire des agents fonctionnaires, sans que       accordé aux professions libérales médicales. Il a en-
+cette dépense soit identifiée spécifiquement. Ces dé-       suite été pérennisé en juillet 2021 et élargi à l’ensemble
+penses ne sont donc pas comptabilisées dans cette           des professions libérales (à l’exception des avocats),
+fiche.                                                      qui bénéficient désormais d’IJ maladie en cas d’arrêt de
+2 IJ versées au titre des arrêts dérogatoires pour Covid-   travail. Le coût de cet élargissement est estimé à un peu
+19 et au titre des arrêts de droit commun ayant pour mo-    moins de 200 millions d’euros en 2022 (Cour des
+tif le Covid-19.                                            comptes, 2024). Par ailleurs, un régime dérogatoire a
+3 Décret n° 2023-37 du 27 janvier 2023 relatif aux arrêts   été accordé pour le calcul des IJ pour les indépendants
+de travail dérogatoires délivrés aux personnes contami-     (neutralisation des revenus 2020).
+nées par le Covid-19.
+
+
+
+144                  Les dépenses de santé en 2024 > Édition 2025 > DREES
+
+===== DREES, Les dépenses de santé en 2024, édition 2025 (copie vie-publique.fr), page 143 du PDF =====
+                                                                                   Les indemnités journalières            25
+
+
+
+Hors indemnités liées au Covid-19, les IJ maladie             • l’évolution de l’emploi privé, qui agit
+augmentent à un rythme plus élevé qu’avant                      mécaniquement sur le volume des IJ ;
+l’épidémie : +6,6 % en moyenne par an entre 2019              • un effet de structure démographique lié au
+et 2024, contre +3,7 % entre 2014 et 2019                       vieillissement de la population. La population
+(graphique 2). En 2024, les dépenses d’IJ maladie               active vieillit, et les actifs les plus âgés ont des
+sont ainsi supérieures de 38 % à leur niveau de                 arrêts plus longs compte tenu d’une dégradation
+2019.                                                           tendancielle de l’état de santé avec l’âge. Le
+                                                                vieillissement de la population active est accentué
+Jusqu’en 2021, la forte progression des indemnités              par les réformes des retraites ;
+journalières (hors Covid-19) est principalement due à         • la précarité de l’emploi, associée à un moindre
+la hausse du volume d‘IJ. À partir de 2022,                     recours aux IJ ;
+l’augmentation du volume d’IJ s’accompagne                    • l’augmentation de la sinistralité (taux de recours
+également d’un fort effet prix qui devient prépondérant         et durée des arrêts, à âge donné).
+l’année suivante. En 2023, la hausse des IJ est en
+effet tirée par l’inflation et ses effets haussiers sur les   Les deux autres composantes des IJ (AT-MP et IJ
+salaires, en particulier à travers les augmentations          maternité-paternité) ont également fortement
+successives du smic1. En effet, les revalorisations du        augmenté depuis 2019. Entre 2019 et 2024, les
+smic augmentent les salaires et donc le montant des           indemnités pour accidents du travail-maladies
+IJ, indexé sur les salaires ; les IJ augmentent               professionnelles augmentent de 7,2 % en moyenne
+également sous l’effet du relèvement du plafond du            (contre +5,2 % entre 2014 et 2019).
+salaire pris en compte pour le calcul des IJ2.
+                                                              Après avoir été soutenues, en 2021 et 2022, par
+Sur longue période, la dynamique des IJ, maladie en           l’allongement du congé de paternité3, les dépenses
+particulier, est liée à plusieurs facteurs (Colinot, De-      d’IJ maternité-paternité sont de nouveau freinées
+beugny, Pollak, 2024) :                                       par la baisse du nombre de naissances4. En 2024,
+• l’évolution moyenne des salaires, qui servent de            les IJ maternité-paternité augmentent de 0,5 %
+  base au calcul des IJ ;                                     (après -1,0 % en 2023).
+
+
+
+Tableau 1 Indemnités journalières versées par les régimes de base
+                                                                                                   En milliards d’euros
+                                                              2014      2020      2021      2022       2023     2024
+ Maladie                                                       7,4       11,8     10,8      12,5       11,4     12,1
+    dont indemnités hors Covid-19                              7,4       9,4       9,9      10,7       11,3     12,1
+    dont indemnités liées au Covid-19                                    2,4       0,9       1,8        0,1
+ Accidents du travail-maladies professionnelles                2,9       3,9       4,2       4,5        4,8      5,3
+ Maternité-paternité                                           3,3       3,3       3,6       3,9        3,8      3,9
+ Ensemble                                                      13,6      19,1     18,7      20,9       20,1     21,3
+ Évolution (en %)                                              4,1       20,0      -2,3     12,0       -4,0      6,2
+ Ensemble hors liées au Covid-19                               13,6      16,7     17,7      19,1       20,0     21,3
+ Évolution (en %)                                              4,1       4,9       6,0       7,9        4,4      6,8
+Champ > France, ensemble des régimes de base d’assurance maladie, hors fonction publique (données non disponibles).
+Source > CNAM, DSS ; calculs DREES.
+
+
+
+
+1 Le smic a été revalorisé de 14,9 % entre 2019 et 2023,      par l’employeur, la durée totale du congé paternité
+le smic horaire brut étant passé de 10,03 euros au            s’élève à 28 jours, contre 14 jours auparavant. En cas
+1er janvier 2019 à 11,52 euros à partir du 1er mai 2023.      de naissances multiples, la durée est portée à 35 jours
+2 Le montant journalier des IJ de base est plafonné à         contre 21 auparavant.
+1,8 fois le montant du smic en vigueur lors du mois pré-      4 Baisse du nombre de naissance de 2,1 % en moyenne
+cédant l’arrêt.                                               entre 2014 et 2024 (source : Insee, statistiques et esti-
+3 Depuis le 1er juillet 2021, la durée du congé de pater-     mations d'état civil.)
+nité et d’accueil de l’enfant est doublée : en prenant en
+compte le congé de naissance de trois jours rémunérés
+
+
+                                    Les dépenses de santé en 2024 > Édition 2025 > DREES                          145
+
+===== DREES, Les dépenses de santé en 2024, édition 2025 (copie vie-publique.fr), page 195 du PDF =====
+  Annexe 2 > Sources et méthodes
+
+
+
+Les établissements hospitaliers du secteur public sont composés :
+• des hôpitaux publics stricto sensu ;
+• des hôpitaux militaires ;
+• des établissements de santé privés à but non lucratif financés selon la grille tarifaire ex-dotation globale
+  (ex-DG).
+
+Le secteur privé est, quant à lui, composé :
+• des établissements privés à but lucratif ;
+• des établissements de santé privés à but non lucratif financés selon la grille tarifaire ex-objectif quantifié
+  national (ex-OQN).
+
+Les données mobilisées sont fournies par l’Insee à partir de remontées financières des établissements col-
+lectées par la Direction générale des finances publiques (DGFiP) pour le secteur public hors hôpitaux mili-
+taires et par l’Agence technique de l'information sur l'hospitalisation (ATIH) pour le secteur privé non lucratif.
+La dépense en hôpitaux militaires est évaluée à partir des financements que l’État leur verse.
+
+Ces sources permettent d’établir la production non marchande financée par les administrations publiques
+(Sécurité sociale et État) ainsi que celle à la charge des ménages ou des organismes complémentaires
+(paiements partiels des ménages).
+
+La consommation de soins du secteur hospitalier public est évaluée en sommant les coûts des différents
+facteurs de production utilisés : rémunération du personnel, consommation intermédiaire, impôts, subven-
+tions et autres charges, ainsi que la consommation de capital fixe. Le montant ainsi obtenu correspond à la
+production non marchande du secteur hospitalier, qui recouvre également des activités non sanitaires telles
+que la formation, l’hôtellerie et la recherche. Le champ de la consommation de soins et de biens médicaux
+retenu dans les comptes de la santé est finalement obtenu en se restreignant à l’activité sanitaire, et en
+excluant les soins hospitaliers publics en unité de soins de longue durée (classés en soins de longue durée
+et non en CSBM en accord avec les conventions internationales régissant les comptes de la santé).
+
+Le secteur hospitalier public étant déficitaire, la valeur de la production estimée par les coûts est supérieure
+à ses recettes. Dans les comptes de la santé, la part financée par la Sécurité sociale intègre donc le déficit
+des hôpitaux (part des coûts non couverts la même année par des recettes).
+
+L’estimation des soins en clinique et ambulatoire ainsi que des biens médicaux
+Les comptes de la santé sont calculés sur le champ de la production marchande à partir des informations
+sur la consommation de soins et de biens médicaux présentes dans le Système national de données de
+santé (SNDS).
+
+Le SNDS couvre l’ensemble des dépenses de santé totalement ou partiellement (avec un reste à charge)
+financées par les caisses d’assurance maladie. Cela inclut les dépenses au titre de dispositifs comme la
+complémentaire santé solidaire (C2S) ou l’Aide médicale de l’État, dont les versements sont assurés par ces
+caisses malgré leur financement particulier. Le SNDS est mobilisé par les comptes de la santé pour l’en-
+semble des régimes d’affiliation, excepté les régimes spéciaux des parlementaires qui en sont absents, et
+pour la France entière y compris les versements du régime local d’Alsace-Moselle.
+
+Les montants des dépenses de santé issues du SNDS sont ensuite calés sur les montants comptables des
+tableaux de centralisation des données comptables (TCDC) produits par les différents régimes obligatoires
+de l’Assurance maladie, pour chaque poste comptable. Les TCDC, fournis par la Direction de la Sécurité
+sociale du ministère de la Santé, permettent également de connaître certaines dépenses des régimes d’as-
+surance maladie qui n’apparaissent pas dans le SNDS, principalement leurs participations aux cotisations
+sociales de certains médecins et auxiliaires médicaux.
+
+Pour l’évaluation des dépenses de santé non remboursables par l’Assurance maladie, diverses sources sont
+utilisées, fournies notamment par la Caisse nationale de l’Assurance maladie (CNAM) pour les soins des
+professionnels non conventionnés, par l’entreprise OpenHealth pour celles des médicaments et dispositifs
+médicaux non remboursés et par l’Union nationale des associations agrées pour les soins des auxiliaires
+médicaux non remboursables (psychologues, ergothérapeutes, diététiciens, psychomotriciens, soins non pris
+en charge des pédicures-podologues).
+
+
+
+
+198               Les dépenses de santé en 2024 > Édition 2025 > DREES
+

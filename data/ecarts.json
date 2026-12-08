@@ -252,7 +252,7 @@
         }
       },
       "hypotheses": [
-        "Masques consommés à l’hôpital public et payés par les collectivités locales en 2020 et 2021, que les tableaux annexes de l’édition 2023 des comptes de la santé isolent (relevé par la note de recherche sur les financeurs, non repris dans les données).",
+        "Masques consommés à l’hôpital public et payés par les collectivités locales en 2020 et 2021 : la DREES les cite parmi les composantes du financeur, et les tableaux annexes de l’édition 2023 en donnent le montant, qui n’explique qu’une partie du pic (note de recherche sur les financeurs).",
         "Rupture de série en 2021 : la complémentaire santé solidaire passe du financement de l’État à celui de la Sécurité sociale.",
         "Le reste de f120 (hôpitaux militaires, soins des invalides de guerre) varie peu d’une année à l’autre : il n’explique pas le pic."
       ],
@@ -260,7 +260,7 @@
         "texte": "Obtenir la composition annuelle du financeur « administrations publiques centrales et locales » (f120) de 2021 à 2025.",
         "aupres_de": "DREES (bureau des comptes de la santé)"
       },
-      "sources": ["drees_cns", "ccomptes_neb_2025_sante"],
+      "sources": ["drees_cns", "ccomptes_neb_2025_sante", "drees_cns2024_panorama"],
       "blocs": ["etat", "etat_ame"]
     },
     {
@@ -342,10 +342,10 @@
         "Le prototype d’origine attribue sa CSBM 2023 à l’édition 2024 des comptes de la santé (« éd. 2024, données 2023 », sans page) : le montant n’a pas été confronté à cette publication."
       ],
       "verification": {
-        "texte": "Retrouver la CSBM et la DCSi 2023 publiées par les éditions 2024 et 2025, puis décomposer la révision par poste à l’aide de l’annexe sur les révisions de l’édition 2026.",
+        "texte": "Retrouver la CSBM et la DCSi 2023 publiées par les éditions 2024 (panorama dont une copie est au registre) et 2025, puis décomposer la révision par poste à l’aide de l’annexe sur les révisions de l’édition 2026.",
         "aupres_de": "Publications de la DREES (panoramas 2024 à 2026) ; DREES (bureau des comptes de la santé) si l’annexe ne suffit pas"
       },
-      "sources": ["drees_cns", "drees_cns2025_f04", "prototype"],
+      "sources": ["drees_cns", "drees_cns2025_f04", "drees_cns2024_panorama", "prototype"],
       "blocs": ["perimetre.csbm", "perimetre.dcsi", "mg"]
     },
     {
@@ -768,7 +768,7 @@
       "rubrique": "non_disponible",
       "titre": "Régimes d’assurance maladie : prestations en nature par régime non publiées",
       "date": "2026-12-08",
-      "constat": "La part de chaque régime dans la colonne des financeurs vient de ses charges dans la branche maladie, d’un champ plus large que la CSBM : en 2024, les charges nettes de la branche dépassent de {ecart_2024} la CSBM financée par la Sécurité sociale. Aucune source en ligne ne donne les prestations en nature ni l’ONDAM par régime.",
+      "constat": "La part de chaque régime dans la colonne des financeurs vient de ses charges de droit commun dans la branche maladie (colonne « PUMa » de la Commission des comptes), d’un champ plus large que la CSBM : en 2024, les charges nettes de la branche dépassent de {ecart_2024} la CSBM financée par la Sécurité sociale. Aucune source en ligne ne donne les prestations en nature ni l’ONDAM par régime.",
       "montants": {
         "ecart_2024": {
           "libelle": "Charges nettes de la branche maladie moins CSBM financée par la Sécurité sociale, 2024",
@@ -784,8 +784,8 @@
         }
       },
       "hypotheses": [
-        "Les régimes n’ont pas la même structure de dépenses (âge des assurés, indemnités journalières, invalidité) : la clé actuelle surestime sans doute la part des régimes à forte invalidité ou à fortes indemnités journalières.",
-        "Les dépenses AT-MP, comprises dans la part de la Sécurité sociale, relèvent surtout du régime général."
+        "Les régimes n’ont pas la même structure de dépenses (âge des assurés, indemnités journalières, invalidité et médico-social de droit commun) : la clé surestime sans doute la part des régimes où ces dépenses pèsent le plus.",
+        "Les soins AT-MP du régime général sont isolés avant la clé ; ceux des régimes agricoles, mêlés aux indemnités journalières dans les comptes publiés, restent répartis comme la maladie."
       ],
       "verification": {
         "texte": "Rechercher les prestations en nature de chaque régime (rapports annuels des caisses, sur des sites non accessibles depuis l’environnement de travail) ou une ventilation de l’ONDAM par régime.",

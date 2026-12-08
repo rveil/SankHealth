@@ -1,0 +1,420 @@
+===== DREES, Rapport 2025 sur la situation financière des organismes complémentaires assurant une couverture santé (PDF, vie-publique.fr 301675), page 19 du PDF =====
+1 Mutuelles, entreprises d’assurance et institutions de prévoyance se partagent le marché de l’assurance santé,
+qui a tendance à se concentrer depuis plusieurs années
+
+Tableau 1.6 – Parts de marché des plus grands acteurs de la complémentaire santé en 2024
+
+Nombre d’organismes, et parts de marché en % des cotisations collectées en santé
+
+                                                                         Institutions        Parts de
+                                                      Entreprises                                             Parts de
+                                     Mutuelles                                de             marché
+                                                      d'assurance                                            marché 2011
+                                                                         prévoyance           2024
+
+    Top 10                                3                  4                 3                 41                 29
+
+    Top 20                                6                 11                 3                 58                 45
+
+    Top 50                               21                 19                10                 79                 68
+
+    Top 100                              48                 37                15                 92                 84
+
+    Ensemble du champ :
+                                         214                89                24                100                100
+    327 organismes
+Note : Les plus grands organismes de 2024 ne sont pas nécessairement les mêmes que ceux de 2011.
+Lecture : En 2024, les 10 plus grands organismes en matière de chiffre d’affaires en santé (3 mutuelles, 4 entreprises d’assurance
+et 3 institutions de prévoyance) ont collecté 41 % de l’ensemble des cotisations en santé en 2024. En 2011, les 10 plus grands
+organismes avaient collecté 29 % des cotisations totales.
+Champ : Organismes d’assurance assujettis à la taxe de solidarité additionnelle au titre de leurs contrats santé (hors indemnités
+journalières) et contrôlés par l’ACPR au 31/12 de chaque année, hors mutuelles substituées (voir annexe 1).
+Source : ACPR, calculs DREES.
+
+
+
+
+Encadré 2 : Les états comptables, prudentiels et statistiques collectés par l’ACPR
+
+L’Autorité de contrôle prudentiel et de résolution (ACPR) est l’organe de supervision français de la
+banque et de l’assurance. Autorité administrative indépendante, elle veille à la préservation de la
+stabilité du système financier et à la protection des clients, assurés, adhérents et bénéficiaires des
+organismes soumis à son contrôle.
+
+Afin d’assurer sa mission, l’ACPR collecte chaque année auprès des organismes d’assurance divers
+éléments comptables et financiers, appelés « états comptables et prudentiels ». L’ACPR collecte
+également, pour le compte de la DREES, quatre états supplémentaires, appelés « états statistiques ».
+L’ACPR transmet l’ensemble de ces états à la DREES, à des fins statistiques, en vertu de l’article L862-
+7 e) du code de la sécurité sociale. Ces états constituent la source de données principale du présent
+rapport. Ils alimentent également les comptes nationaux de la santé et ceux de la protection sociale,
+dont la DREES a la charge.
+
+Les principaux états utilisés pour réaliser ce rapport sont les suivants :
+
+     •    bilans (états FR.02.01 et S.02.01) : actifs et passifs du bilan des organismes ;
+     •    comptes de résultat technique (états FR.03.01, FR.03.02 et FR.03.03) : produits, charges et
+          résultat technique ;
+     •    comptes de résultat technique par catégorie d’assurances (états FR.13.01, FR.13.02 et
+          FR.13.03) : produits, charges et résultat technique, par catégorie d’assurances ;
+     •    états Solvabilité 2 (état S.23.01) pour les organismes soumis à Solvabilité 2, engagements
+          réglementés et marge de solvabilité (états C5 et C6) pour ceux qui restent soumis à
+          Solvabilité 1 ;
+     •    nombre de personnes assurées, couvertes et de bénéficiaires par type de garanties (état
+          FR.14.01) ;
+     •    cotisations et prestations par type de garanties (état FR.14.02) ;
+     •    prestations santé par type de soins (état FR.14.03) ;
+     •    frais de gestion des organismes complémentaires (état FR.14.04).
+
+
+
+                                                                 18
+
+===== DREES, Rapport 2025 sur la situation financière des organismes complémentaires assurant une couverture santé (PDF, vie-publique.fr 301675), page 21 du PDF =====
+1 Mutuelles, entreprises d’assurance et institutions de prévoyance se partagent le marché de l’assurance santé,
+qui a tendance à se concentrer depuis plusieurs années
+
+2011 (moins de 5 % des cotisations étaient encore concernées par la contribution en 2011). Les
+données de 2011 sont exprimées ici hors taxe, de manière à pouvoir être comparées à celles des
+années suivantes. Ce rapport présente ainsi systématiquement des séries à partir de l’année 2011. En
+revanche, les années 2010 et antérieures nécessitant des retraitements plus lourds pour être
+comparables aux années 2011 et suivantes, elles ne sont pas présentées dans ce rapport.
+
+
+
+
+1.6    Le marché de la complémentaire santé est majoritairement constitué en groupes,
+qui ont collecté 85 % des cotisations santé en 2024
+Outre les fusions et absorptions, les organismes se rapprochent aussi par le biais de groupes
+d’assurance qui permettent à leurs membres de nouer des solidarités financières et de coordonner leurs
+stratégies. Ces groupes peuvent être capitalistiques ou non, et peuvent mêler à la fois des mutuelles,
+des entreprises d’assurance et des institutions de prévoyance.
+
+L’établissement d’un groupe non capitalistique nécessite la création d’une structure dédiée qui peut
+relever du Code de la mutualité (union mutualiste de groupe [UMG]), du Code de la Sécurité sociale
+(société de groupe assurantiel de protection sociale [SGAPS]) ou du Code des assurances (société de
+groupe d’assurance mutuelle [SGAM]). Au sein des groupes non capitalistiques, les organismes nouent
+des relations financières fortes et durables sous l’égide de la structure qui exerce, au moyen d’une
+coordination centralisée, une influence dominante sur les décisions des organismes affiliés, y compris
+financières, et des pouvoirs de contrôle sur ceux-ci.
+
+Les groupes capitalistiques sont quant à eux caractérisés par des liens de capital : ils ont à leur tête une
+entreprise-mère, qui peut être un organisme détenant des parts financières des autres membres, ou
+une société de groupe d’assurance (SGA) régie par le Code des assurances. Les organismes
+d’assurance peuvent également dépendre de groupes bancaires. D’autres formes de groupements
+existent également, permettant simplement à leurs membres de mettre en commun des moyens ou
+d’établir des partenariats. Dans ces autres formes de groupements toutefois, les membres gardent toute
+leur autonomie de décision et peuvent donc être en concurrence.
+
+En 2024, 51 groupes sont présents sur le marché de l’assurance santé (tableau 1.8), dont 25 groupes
+non capitalistiques et 26 groupes capitalistiques. Ce nombre est quasi-stable par rapport à 2017 (50
+groupes en 2017). Ces groupes recouvrent un peu moins de la moitié des organismes complémentaires,
+mais ils représentent la grande majorité du marché : en 2024, ils ont collecté 85 % des cotisations santé.
+La concentration du marché est plus marquée en considérant les groupes qu’en considérant les
+organismes : les 5 plus grands groupes ont récolté 47 % des cotisations santé totales en 2024.
+
+
+
+
+                                                       20
+
+===== DREES, Rapport 2025 sur la situation financière des organismes complémentaires assurant une couverture santé (PDF, vie-publique.fr 301675), page 30 du PDF =====
+2                         Les cotisations collectées en santé ont augmenté fortement en 2024
+
+
+Graphique 2.3 – Parts de marché en santé des trois catégories d’organismes
+
+En % des cotisations collectées
+
+
+
+
+Note : La source Fonds C2S ayant une plus grande profondeur historique que la source ACPR, les données ACPR ont été
+rétropolées pour les années avant 2011, sur la base des données du Fonds C2S.
+Lecture : En 2024, les cotisations collectées en santé par les mutuelles ont représenté 44 % de l’ensemble des cotisations
+collectées en santé par les trois types d’organismes complémentaires.
+Champ : Organismes d’assurance assujettis à la taxe de solidarité additionnelle (à partir de 2011) ou à la contribution CMU (avant
+2011) au titre de leurs contrats santé (hors indemnités journalières). Parts de marché en matière de cotisations collectées.
+Source : Données ACPR, rétropolées avant 2011 sur la base des données du Fonds C2S, calculs DREES.
+
+Chaque année, des organismes peuvent entrer ou sortir du périmètre de surveillance de l’ACPR ou
+changer de catégorie d’organismes 17. Ces mouvements de champ peuvent expliquer une partie des
+évolutions des cotisations et des parts de marché des trois catégories. En 2024, il n’y a pas eu de
+mouvements entre types d’organismes hormis l’important transfert de portefeuille de la mutuelle La
+Mutuelle Générale vers l’entreprise d’assurance LMG Assurances.
+
+
+
+2.2    En 2024, les masses totales de cotisations collectives et de cotisations
+individuelles ont été de même ampleur
+En 2024, les cotisations collectives en santé ont augmenté de 9,5 % (+2,1 milliards d’euros), ce qui est
+la plus forte hausse annuelle des cotisations collectives depuis 2012 (première année de disponibilité
+des données). Les cotisations individuelles 18 ont progressé de 6,8 % (+1,5 milliard d’euros,
+graphique 2.4), également au rythme le plus élevé depuis 2012. Depuis 2012, à l’exception de 2014,
+les cotisations collectives en santé ont davantage augmenté que les cotisations individuelles 19 20 ; ce
+
+17
+   Chaque année, des sociétés entrent ou sortent du champ du secteur de la complémentaire santé ou sont transférées d’un
+secteur à l’autre : certaines sociétés entrent sur le marché de la complémentaire santé, ou absorbent tout ou partie du portefeuille
+d’un organisme d’un autre secteur ; certaines interrompent ou cèdent tout ou partie de leur activité santé ; d’autres peuvent être
+rachetées ou cédées par une société étrangère qui ne fournit donc pas ses comptes à l’ACPR. Ces mouvements de champ
+peuvent expliquer une partie des évolutions, au niveau le plus agrégé ou par famille d’organismes (mutuelles, entreprises
+d’assurance ou institutions de prévoyance).
+
+18
+  Le transfert de la mutuelle La Mutuelle Générale vers l’entreprise d’assurance LMG Assurances est sans effet sur la répartition
+des cotisations entre contrats individuels et contrats collectifs.
+
+19
+  En 2014, la hausse des cotisations individuelles (+1,8 %) avait été plus forte que celle des cotisations collectives (+1,1 %). Cela
+s’explique par des sorties de champ : les entreprises d’assurance Allianz Vie et Allianz IARD avaient en effet cédé leur activité
+de couverture santé « internationale » (principalement des contrats collectifs à l’étranger) à une autre filiale du groupe Allianz,
+hors du champ du présent rapport. Pour les organismes présents à la fois en 2013 et 2014, les cotisations des contrats collectifs
+avaient augmenté plus vite (+3,1 %) que celles des contrats individuels (+1,8 %).
+
+20
+   En 2023, il apparaît que les cotisations collectées par les mutuelles croissent plus vite en individuel qu’en collectif, à rebours
+de ce qui s’observe pour les entreprises d’assurance et les institutions de prévoyance. Cependant, le partage des cotisations
+collectées par les mutuelles pour l’année 2022 entre individuel et collectif est biaisé par la non-réponse ponctuelle d’une mutuelle
+importante, et réalisant quasiment toute son activité en individuel. Cette non-réponse entraine une sous-estimation de la part de
+
+                                                                29
+
+===== DREES, Rapport 2025 sur la situation financière des organismes complémentaires assurant une couverture santé (PDF, vie-publique.fr 301675), page 79 du PDF =====
+Annexes
+
+
+
+Annexe 1 : Le champ du rapport et les redressements opérés sur les données
+Le champ de la « complémentaire santé » en France est défini par l’ensemble des organismes assujettis
+en à la taxe de solidarité additionnelle aux cotisations d’assurance, dite « TSA », au titre de leurs
+contrats santé (hors indemnités journalières 35) : en 2024, ce champ recouvre 373 organismes
+(tableau A1.1, colonne (1)). Le produit de cette taxe finance notamment la complémentaire santé
+solidaire. La taxe porte sur l’ensemble des cotisations que les organismes collectent dans l’année au
+titre de leur activité d’assurance santé, souscrite par des personnes physiques ou morales résidant en
+France. Les complémentaires obligatoires indivisibles du régime de base (Alsace-Moselle, industries
+électriques et gazières, etc.) sont en revanche hors du champ de la taxe. Le taux de cette taxe peut
+varier selon les types de contrats mais dans le cas général (contrats de complémentaire santé
+responsables « classiques », c’est-à-dire à destination du grand public), son taux s’élève à 13,27 %
+(encadré 4).
+
+Le champ des organismes assujettis à la TSA et contrôlés par l’ACPR au 31 décembre 2024 est un peu
+plus réduit que celui de la complémentaire santé. C’est le seul champ sur lequel des données détaillées
+de l’ACPR sur l’activité assurantielle sont disponibles, soit 355 organismes en 2024 (tableau A1.1,
+colonne (2)). Ce champ est très proche de celui des seuls organismes assujettis à la TSA –
+tableau A1.1, colonne (1). L’écart entre les deux s’explique surtout par des fusions, absorptions et
+scissions ayant eu lieu courant 2024, ainsi que, pour les entreprises d’assurance, par la présence de
+quelques sociétés étrangères qui ne sont pas contrôlées par l’ACPR mais par l’autorité de contrôle du
+pays dont elles dépendent. L’activité santé de ces organismes hors champ est toutefois mineure : elle
+représente seulement 39 millions sur les 46,5 milliards d’euros de cotisations collectées en
+complémentaire santé en 2024 (soit 0,08 % des cotisations). Les rapprochements, fusions, absorptions,
+transferts de portefeuilles et scissions doivent être traités pour mettre en cohérence les deux sources
+de données, ACPR et Urssaf Caisse nationale.
+
+Le champ du rapport – tableau A1.1, colonne (3) – exclut également les mutuelles substituées : en effet,
+les cotisations et prestations d’une mutuelle substituée sont déjà comptabilisées dans les comptes de
+la mutuelle substituante dans les données de l’ACPR. Les mutuelles substituées doivent donc être
+écartées afin d’éviter des doubles comptes.
+
+Parmi les 327 organismes du champ du rapport, 241 (dits « organismes répondants ») ont fourni à
+l’ACPR leurs états comptables et prudentiels à la date du 20 octobre 2025 – tableau A1.1, colonne (4).
+Sont considérés comme ayant fourni leurs comptes les organismes ayant renseigné au minimum les
+états comptables et le compte de résultat technique par type de contrats (états prudentiels « FR.13 »,
+ex « C1 », voir encadré 2).
+
+Les résultats présentés dans ce rapport sont donc calculés à partir des comptes des 241 organismes
+assujettis à la taxe de solidarité additionnelle (TSA) au titre de leurs contrats santé (hors indemnités
+journalières) et ayant fourni à l’ACPR leurs comptes pour l’année 2024, hors mutuelles substituées. Ce
+champ est en effet le seul pour lequel on peut disposer des données comptables de l’ACPR (cotisations,
+prestations, charges de gestion, etc.). Il présente une très bonne représentativité du marché de la
+complémentaire santé en France (99,4 % du marché en matière de cotisations collectées –
+tableau A1.1, colonne (5)). Les organismes qui n’ont pas encore, au moment de l’élaboration de ce
+rapport, renseigné leurs comptes ACPR sont en général de petites structures dont la non-réponse peut
+être compensée par un jeu de pondération approprié. La repondération est effectuée par type
+d’organismes et, pour les mutuelles, également en fonction de leur taille.
+
+
+
+
+35
+    Plus précisément, parmi les huit sous-assiettes concernées par la TSA, seules les six suivantes constituent le champ de la
+« complémentaire santé » dans ce rapport : (i) contrats classiques responsables, (ii) contrats classiques non responsables,
+(iii) contrats agriculteurs responsables, (iv) contrats agriculteurs non responsables, (v) contrats relevant de l’article 998-1 du code
+général des impôts et (vi) contrats au premier euro. Les deux autres sous-assiettes, à savoir (i) les contrats indemnités
+journalières solidaires et (ii) les contrats indemnités journalières non solidaires, sont exclues du champ dans la mesure où elles
+ne relèvent pas d’une garantie « frais de soins » mais d’une garantie « autres dommages corporels ». Les indemnités journalières
+représentent une faible part de l’assiette de la TSA (2,6 % en 2024).
+
+
+
+                                                                 78
+
+===== DREES, Rapport 2025 sur la situation financière des organismes complémentaires assurant une couverture santé (PDF, vie-publique.fr 301675), page 84 du PDF =====
+Glossaire
+
+
+
+Glossaire
+ACS (Aide à la complémentaire santé) : Aide créée par la loi du 13 août 2004 et mise en place en
+2005, destinée aux personnes dont les revenus se situaient entre le seuil d’attribution de la CMU-C (voir
+CMU-C) et ce même seuil majoré de 35 %. Elle visait à les aider à financer un contrat d’assurance
+complémentaire santé individuel. La CMU-C (couverture maladie universelle complémentaire) et l’ACS
+(aide au paiement d’une complémentaire santé) ont été remplacées par la complémentaire santé
+solidaire depuis le 1er novembre 2019. Les contrats ACS en cours à cette date pouvaient aller jusqu’à
+leur terme. Le dispositif ACS a été définitivement clôturé au 31 octobre 2020.
+
+Affaires directes : Cotisations collectées, hors cotisations collectées au titre de la prise en réassurance,
+mais incluant les cotisations prises en substitution (voir substitution). Le concept d’affaires directes
+permet d’éviter les doubles comptes dus à la réassurance (voir réassurance).
+
+Agrément : Les entreprises qui souhaitent exercer une activité d’assurance doivent être agréées par
+l’ACPR avant de pouvoir la pratiquer. À chaque branche d’activité assurantielle correspond un
+agrément.
+
+Apériteur : En coassurance, désigne l’organisme qui gère pour le compte de tous les coassureurs.
+
+Autorité de Contrôle Prudentiel et de Résolution : L’ACPR est une autorité administrative chargée
+du contrôle des banques et des assurances. Elle veille à la préservation de la stabilité du système
+financier et à la protection des clients, assurés, adhérents et bénéficiaires des personnes soumises à
+son contrôle. Elle assure également la mission de lutte contre le blanchiment des capitaux et le
+financement du terrorisme. Le code monétaire et financier établit son indépendance pour l’exercice de
+ses missions et l’autonomie financière. Pour son fonctionnement, l’ACPR est adossée à la Banque de
+France, qui lui procure ses moyens, notamment humains et informatiques. L’ACPR supervise le secteur
+des assurances dans le cadre d’une harmonisation de la réglementation européenne promue par
+l’autorité européenne des assurances et des pensions professionnelles (EIOPA, ou AEAPP) et à
+laquelle l’ACPR participe activement.
+
+Autres charges techniques : Partie des charges d’un organisme assureur incluant les autres charges
+liées à l’évolution des systèmes d’information, des exigences réglementaires, etc.
+
+Branches : Il existe 25 branches d’assurance, correspondant à toutes les opérations qui peuvent être
+exercées par des organismes assureurs : maladie, incendie, responsabilité civile générale, vie-décès,
+etc. Pour pouvoir pratiquer dans une branche, un organisme assureur doit au préalable avoir reçu une
+autorisation spécifique, dénommée agrément, de la part de l’ACPR. Les activités de certaines branches
+(dommages aux biens, responsabilité civile par exemple) ne peuvent être exercées que par des
+entreprises d’assurance.
+
+Charges de gestion : Charges liées au fonctionnement des organismes pour leur activité d’assurance.
+Elles comprennent les « frais de gestion des sinistres », les « frais d’acquisition » et les « frais
+d’administration et autres charges techniques nettes de produits techniques ».
+
+Charges de prestations : Charges liées à l’indemnisation des assurés. Elles comprennent les
+« sinistres payés », les « variations de provisions » (estimation des sinistres qui restent à payer) et les
+« frais de gestion des sinistres ».
+
+CMU-C (Couverture maladie universelle complémentaire) : Il s’agissait d’une complémentaire santé
+individuelle gratuite accordée aux plus modestes. La CMU−C pouvait être gérée, au choix du
+bénéficiaire, soit par son organisme d’Assurance maladie d’affiliation soit par un organisme
+complémentaire inscrit sur la liste nationale des organismes volontaires pour la gérer. Depuis le
+1er novembre 2019, la CMU-C (couverture maladie universelle complémentaire) et l’ACS (aide au
+paiement d’une complémentaire santé) ont été remplacées par la complémentaire santé solidaire.
+
+Coassurance : Contrat permettant à plusieurs organismes d’assurance de s’associer pour couvrir un
+risque important soit en raison de l’importance des capitaux à assurer, soit en raison de la gravité des
+risques. C’est une technique de dispersion des risques, au même titre que la réassurance (voir
+réassurance).
+
+
+
+
+                                                    83
+
+===== DREES, Rapport 2025 sur la situation financière des organismes complémentaires assurant une couverture santé (PDF, vie-publique.fr 301675), page 89 du PDF =====
+Glossaire
+
+
+Provisions pour sinistres à payer : Provisions lorsque le sinistre a eu lieu mais n’a pas encore été
+réglé, soit parce que le sinistre a été déclaré à l’organisme assureur mais non encore indemnisé (dossier
+non finalisé), soit parce que le sinistre n’a pas encore été déclaré mais qu’il est statistiquement
+prévisible.
+
+Provisions techniques : Elles représentent pour les organismes une évaluation du coût futur des
+prestations à verser aux assurés. En assurance Non vie, elles représentent les dépenses à prévoir pour
+faire face à la sinistralité déclarée mais non encore réglée ou à la sinistralité non déclarée mais
+statistiquement prévisible des contrats en cours (provisions pour sinistres à payer). En assurance Vie,
+il s’agit des provisions mathématiques.
+
+Réassurance : La réassurance correspond à un contrat par lequel une société spécialisée (le
+réassureur ou le cessionnaire) prend en charge une partie (il s’agit d’« acceptations ») des risques
+souscrits par un organisme assureur (la cédante) auprès de ses assurés. Par cette opération, le
+réassureur s’engage à rembourser à l’organisme assureur en cas de réalisation du risque, une partie
+des sommes versées au titre des sinistres et perçoit en contrepartie une cotisation ou une portion des
+cotisations originales versées par le ou les assurés. La réassurance permet de mieux disperser les
+risques.
+
+Remises de gestion : Montants versés par l’Assurance maladie obligatoire à certains organismes
+complémentaires, telles que les mutuelles de fonctionnaires, en contrepartie de leur gestion du régime
+obligatoire de certains groupes d’assurés en lieu et place de l’Assurance maladie (voir « Délégation de
+gestion d’un régime obligatoire »).
+
+Résultat net : Bénéfice ou perte de l’exercice. Différence entre l’ensemble des ressources et l’ensemble
+des charges, que ces ressources et charges soient techniques, c’est-à-dire liées à l’activité
+assurantielle, ou non techniques, comme les produits financiers issus des placements des fonds
+propres, la fiscalité, etc.
+
+Résultat technique : Différence entre les ressources (cotisations et produits financiers) et les charges
+(indemnisation des sinistres, charges de gestion, etc.) liées à un périmètre d’activité assurantielle.
+
+SCR (Solvency Capital Requirement, Solvabilité 2) : Capital cible requis dans le cadre de la
+réglementation européenne Solvabilité 2. Le SCR correspond au montant de fonds propres estimé
+comme nécessaire pour absorber le choc provoqué par une sinistralité exceptionnelle et limiter le risque
+de ruine à un an à 0,5 %. Son calcul est basé sur l’exposition aux risques liés à l’activité des organismes
+d’assurance, c’est-à-dire principalement le risque de souscription, le risque de crédit, le risque
+opérationnel, le risque de liquidité et le risque de marché. Les compagnies peuvent choisir entre deux
+modèles de calcul du SCR : une approche standard ou un modèle interne.
+
+Sinistre : Survenance du risque prévu par le contrat d’assurance ; il entraîne la mise en jeu de la
+garantie.
+
+Solvabilité 2 : Nom donné à la directive 2009/138/CE du Parlement européen et du Conseil du
+25 novembre 2009 ainsi qu’aux règles qu’elle met en place en matière de régulation des organismes
+d’assurance (mutuelles et institutions de prévoyance incluses). Les exigences de Solvabilité 2 sont
+réparties en trois piliers. Le premier pilier porte sur les règles de valorisation des actifs et des passifs,
+ainsi que les exigences de capital, le deuxième pilier regroupe les exigences qualitatives telles que les
+règles de gouvernance et de gestion des risques, enfin le troisième harmonise au niveau européen les
+informations publiées par les organismes d’assurance ainsi que celles remises aux superviseurs.
+
+Souscripteur : Entité (personne physique ou morale) qui signe le contrat d’assurance et paie la
+cotisation, et qui peut être différent de l’assuré (entité qui court le risque). En assurance décès collective
+par exemple, l’entreprise souscrit, le salarié est l’assuré, et les ayant-droits sont les bénéficiaires.
+
+Substitution : Une convention de substitution permet à une mutuelle (dite « substituée ») de transférer
+son risque assurantiel à une autre mutuelle (dénommée « substituante »), tout en conservant une
+autonomie juridique et la relation avec ses adhérents. La conclusion d’une telle convention n’entraîne
+pas la disparition de l’entité substituée, contrairement à la fusion, opération au terme de laquelle la
+mutuelle absorbée est dissoute. La substitution diffère de la réassurance principalement sur le plan
+juridique : les mutuelles substituées ne sont pas soumises aux dispositions fixant les règles
+prudentielles et n’ont donc pas besoin d’un agrément pour exercer leur activité. En revanche, la
+substituante doit obligatoirement être agréée pour les branches prises en substitution. Pour une
+
+                                                     88
+
+===== DREES, Rapport 2025 sur la situation financière des organismes complémentaires assurant une couverture santé (PDF, vie-publique.fr 301675), page 90 du PDF =====
+Glossaire
+
+
+mutuelle substituante, les opérations prises en substitution sont considérées comme des opérations
+directes et doivent être intégrées dans les comptes de l’organisme.
+
+Surcomplémentaire santé : Assurance santé qui vient étendre la couverture de la complémentaire
+santé classique (appelée aussi couverture de troisième niveau). Elle s’adresse notamment aux salariés
+qui souhaitent une meilleure couverture que celle offerte par la complémentaire santé imposée par leur
+entreprise.
+
+TSA : Taxe de solidarité additionnelle aux cotisations d’assurance, prélevée en France sur tous les
+contrats de complémentaire santé (y compris sur les contrats d’indemnités journalières), et finançant la
+complémentaire santé solidaire (encadré 4).
+
+Union de mutuelles : Entité regroupant plusieurs mutuelles. Il peut s’agir soit d’une plateforme comme
+« MFP services » qui n’est pas un organisme d’assurance en tant que tel mais permet de mettre en
+commun des moyens techniques, soit d’une véritable mutuelle du livre II prenant en substitution un
+ensemble d’autres mutuelles.
+
+Unités de compte (contrats en) : Contrat sur lequel l’assureur garantit non pas la valeur d’un capital,
+mais un nombre d’unités de compte (exemple : nombre d’actions d’une entreprise, et non la valeur de
+ces actions). Dans les contrats en unités de compte, c’est l’assuré, et non l’assureur, qui porte le risque
+financier lié à l’évolution des marchés.
+
+
+
+
+                                                    89
