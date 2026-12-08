@@ -46,6 +46,34 @@
       "niveau": "groupe de régimes",
       "regle": "parts",
       "description": "Groupes de régimes d’assurance maladie obligatoire : régime général, régimes agricoles, régimes spéciaux.",
+      "cle_mesure": {
+        "libelle": "charges de droit commun « PUMa » de la branche maladie",
+        "cles": ["puma"],
+        "cles_par_organisme": {
+          "regime_general": ["total"]
+        }
+      },
+      "hors": {
+        "membre": "amo_rg",
+        "libelle": "les soins de la branche AT-MP du régime général",
+        "organisme": "cnam_atmp",
+        "mesure": {
+          "objet": "soins_atmp_regime_general",
+          "cles": ["soins"]
+        },
+        "blocs": [
+          {
+            "libelle": "prestations exécutées en établissements",
+            "cles": ["prestations_etablissements"],
+            "offreurs": ["chu_chr", "ch", "espic", "cliniques"]
+          },
+          {
+            "libelle": "prestations en nature servies en ville",
+            "cles": ["prestations_nature_ville"],
+            "offreurs": "autres"
+          }
+        ]
+      },
       "denominateur": [
         "regime_general",
         "msa_exploitants",
@@ -64,7 +92,7 @@
         "organismes": ["cnracl", "fonctionnaires_etat", "cnieg", "fspoeie"],
         "motif": "invalidité spécifique, hors CSBM"
       },
-      "hypothese": "Hypothèse : chaque régime a la même structure de dépense que l’ensemble ; la part de chacun dans les charges de la branche maladie (champ plus large que la CSBM) est appliquée au financement « Sécurité sociale » de chaque offreur.",
+      "hypothese": "Hypothèse : chaque régime a la même structure de dépense que l’ensemble ; la part de chacun dans les charges de droit commun « PUMa » de la branche maladie (fiche 4.16 de la CCSS, régime général par soustraction ; champ plus large que la CSBM, indemnités journalières et invalidité comprises) est appliquée au financement « Sécurité sociale » de chaque offreur.",
       "membres": [
         {
           "id": "amo_rg",
@@ -94,17 +122,56 @@
       "financeur": "amo_rg",
       "libelle": "par branche",
       "niveau": "branche",
-      "regle": "parts",
-      "membres": [],
-      "attendus": "branches maladie et accidents du travail - maladies professionnelles (AT-MP) du régime général"
+      "regle": "montant",
+      "description": "Branches maladie et accidents du travail et maladies professionnelles (AT-MP) du régime général.",
+      "membres": [
+        {
+          "id": "amo_rg_atmp",
+          "libelle": "Branche accidents du travail et maladies professionnelles",
+          "court": "AT-MP",
+          "organisme": "cnam_atmp",
+          "mesure": {
+            "objet": "soins_atmp_regime_general",
+            "cles": ["soins"]
+          },
+          "blocs": [
+            {
+              "libelle": "prestations exécutées en établissements",
+              "cles": ["prestations_etablissements"],
+              "offreurs": ["chu_chr", "ch", "espic", "cliniques"]
+            },
+            {
+              "libelle": "prestations en nature servies en ville",
+              "cles": ["prestations_nature_ville"],
+              "offreurs": "autres"
+            }
+          ],
+          "ancre": true,
+          "description": "Soins pris en charge par la branche AT-MP du régime général (CNAM AT-MP) : prestations en nature servies en ville et prestations exécutées en établissements, hors indemnités journalières et rentes. L’AT-MP des régimes agricoles reste dans les régimes agricoles.",
+          "hypothese": "Hypothèse : les soins AT-MP se répartissent entre offreurs, dans chaque bloc (établissements de santé, ville), comme le financement « Sécurité sociale » du régime général ; la ventilation plus fine par poste n’est publiée que pour 2020, sur un autre champ."
+        }
+      ],
+      "reste": {
+        "id": "amo_rg_maladie",
+        "libelle": "Branche maladie du régime général",
+        "court": "Maladie",
+        "description": "Branche maladie du régime général et des assurés rattachés à la Cnam : financement « Sécurité sociale » du régime général moins les soins de la branche AT-MP, obtenu par différence."
+      }
     },
     {
       "financeur": "amo_msa",
       "libelle": "par régime",
       "niveau": "régime",
       "regle": "parts",
+      "cle_mesure": {
+        "libelle": "charges de droit commun « PUMa » de la branche maladie",
+        "cles": ["puma"],
+        "cles_par_organisme": {
+          "regime_general": ["total"]
+        }
+      },
       "denominateur": ["msa_exploitants", "msa_salaries"],
-      "hypothese": "Hypothèse : chaque régime a la même structure de dépense que l’ensemble ; la part de chacun dans les charges de la branche maladie (champ plus large que la CSBM) est appliquée au financement « Sécurité sociale » de chaque offreur.",
+      "hypothese": "Hypothèse : chaque régime a la même structure de dépense que l’ensemble ; la part de chacun dans les charges de droit commun « PUMa » de la branche maladie (fiche 4.16 de la CCSS, régime général par soustraction ; champ plus large que la CSBM, indemnités journalières et invalidité comprises) est appliquée au financement « Sécurité sociale » de chaque offreur.",
       "membres": [
         {
           "id": "amo_msa_exploitants",
@@ -127,8 +194,15 @@
       "libelle": "par régime",
       "niveau": "régime",
       "regle": "parts",
+      "cle_mesure": {
+        "libelle": "charges de droit commun « PUMa » de la branche maladie",
+        "cles": ["puma"],
+        "cles_par_organisme": {
+          "regime_general": ["total"]
+        }
+      },
       "denominateur": ["sncf", "cnmss", "mines", "crpcen", "enim", "ratp", "cavimac", "assemblee_nationale", "senat"],
-      "hypothese": "Hypothèse : chaque régime a la même structure de dépense que l’ensemble ; la part de chacun dans les charges de la branche maladie (champ plus large que la CSBM) est appliquée au financement « Sécurité sociale » de chaque offreur.",
+      "hypothese": "Hypothèse : chaque régime a la même structure de dépense que l’ensemble ; la part de chacun dans les charges de droit commun « PUMa » de la branche maladie (fiche 4.16 de la CCSS, régime général par soustraction ; champ plus large que la CSBM, indemnités journalières et invalidité comprises) est appliquée au financement « Sécurité sociale » de chaque offreur.",
       "membres": [
         {
           "id": "amo_rs_sncf",
@@ -200,8 +274,8 @@
       "libelle": "par dispositif",
       "niveau": "dispositif",
       "regle": "montant",
-      "description": "Financements de l’État et des collectivités : aide médicale de l’État, et le reste (soins des invalides de guerre, soins aux détenus, collectivités locales…).",
-      "hypothese": "Hypothèse : les crédits exécutés de l’AME, rapportés au financement de la CSBM par l’État et les collectivités, donnent une part appliquée à chaque offreur (même structure de dépense pour l’AME que pour l’ensemble).",
+      "description": "Financements de l’État et des collectivités : aide médicale de l’État, puis, par différence, hôpitaux militaires, soins des invalides de guerre et, en 2021, masques payés par les collectivités.",
+      "hypothese": "Hypothèse : les comptes de la santé comptent l’AME pour ses crédits exécutés (seule lecture compatible avec le montant de l’État dans la CSBM, aucun texte de la DREES ne le précisant) ; la part ainsi obtenue est appliquée au financement de chaque offreur par l’État et les collectivités (même structure de dépense).",
       "membres": [
         {
           "id": "etat_ame",
@@ -210,16 +284,17 @@
           "organisme": "etat_ame",
           "mesure": {
             "objet": "depenses_ame_executees",
-            "cles": ["droit_commun", "soins_urgents"]
+            "cles": ["total_ame"]
           },
-          "description": "Aide médicale de l’État de droit commun et soins urgents (programme 183 « Protection maladie » du budget de l’État) : soins des étrangers en situation irrégulière résidant en France."
+          "description": "Aide médicale de l’État (programme 183 « Protection maladie » du budget de l’État) : AME de droit commun, soins urgents et « autres AME », crédits exécutés. Soins des étrangers en situation irrégulière résidant en France. La part avancée par la Cnam au-delà des crédits et le complément de soins urgents payé par l’assurance maladie sont supposés comptés en « Sécurité sociale »."
         }
       ],
       "reste": {
         "id": "etat_autres",
-        "libelle": "Autres financements de l’État et des collectivités",
-        "court": "Autres (État)",
-        "description": "Financement de la CSBM par l’État et les collectivités locales hors aide médicale de l’État, obtenu par différence : soins des invalides de guerre, soins aux détenus, collectivités locales…"
+        "libelle": "Hôpitaux militaires, invalides de guerre et autres",
+        "court": "Hôp. militaires et autres",
+        "description": "Financement de la CSBM par l’État et les collectivités hors aide médicale de l’État, obtenu par différence. Selon la DREES, il recouvre le financement des hôpitaux militaires du service de santé des armées et les soins des anciens combattants et invalides de guerre (soins médicaux gratuits) ; en 2021 s’y ajoutent des masques consommés à l’hôpital public et payés par les collectivités locales. La DREES ne publie pas ces composantes chaque année : elles ne sont pas isolées.",
+        "sources": ["drees_cns2024_panorama"]
       }
     },
     {

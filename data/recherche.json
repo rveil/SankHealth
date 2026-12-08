@@ -28,6 +28,8 @@
     {"termes": ["régime général", "Cnam", "CPAM", "salariés"], "entites": ["amo_rg"]},
     {"termes": ["MSA", "mutualité sociale agricole", "régime agricole", "agriculteurs"], "entites": ["amo_msa"]},
     {"termes": ["régimes spéciaux", "régime spécial"], "entites": ["amo_rs"]},
+    {"termes": ["AT-MP", "ATMP", "accidents du travail", "maladies professionnelles", "risques professionnels"], "entites": ["amo_rg_atmp"]},
+    {"termes": ["hôpitaux militaires", "service de santé des armées", "SSA", "invalides de guerre", "anciens combattants"], "entites": ["etat_autres"]},
     {"termes": ["CPRP SNCF", "cheminots"], "entites": ["amo_rs_sncf"]},
     {"termes": ["militaires", "armées"], "entites": ["amo_rs_cnmss"]},
     {"termes": ["IP", "prévoyance", "contrats collectifs"], "entites": ["amc_ip"]},
