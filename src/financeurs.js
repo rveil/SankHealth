@@ -36,6 +36,7 @@ export const PREFIXE_AUTRES_FINANCEUR = 'autres.';
 const SEUIL = 1e-6;
 const SEUIL_FLUX = 1e-9;
 const pctFr = k => (100 * k).toFixed(1).replace('.', ',') + ' %';
+const NB = '\u00a0';
 
 // M : FINANCEURS, FIN_DETAIL, AGG_ACTEUR_MAP, ANNEES.
 export function creerNiveauxFinanceurs(donnees, M) {
@@ -86,50 +87,113 @@ export function creerNiveauxFinanceurs(donnees, M) {
     return memo.get(cle);
   }
 
-  function partsOrganismes(ids, annee) {
+  // Clé d'un ensemble d'organismes pour l'année : somme de leurs parts
+  // (organismes.json, part la plus récente reportée, signalée), ou, avec
+  // « cle_mesure » (version 0.27.0), somme de clés de leur mesure de l'année
+  // (colonne « PUMa » de la CCSS, par exemple ; clés propres à un organisme :
+  // « cles_par_organisme »). null si l'un d'eux n'a pas de valeur.
+  function cleOrganismes(ids, annee, cm) {
+    if (!ids.length) return null;
+    if (cm) {
+      const xs = ids.map(id => {
+        const o = orgs[id];
+        const cles = (cm.cles_par_organisme && cm.cles_par_organisme[id]) || cm.cles;
+        const mes = o && mesuresAnnee(o, annee).find(m => (!cm.objet || m.objet === cm.objet) && m.valeurs && cles.every(c => typeof m.valeurs[c] === 'number'));
+        return mes ? { valeur: cles.reduce((t, c) => t + mes.valeurs[c], 0), mes } : null;
+      });
+      if (xs.some(x => !x)) return null;
+      return {
+        valeur: xs.reduce((t, x) => t + x.valeur, 0), prov: combiner(...xs.map(x => provenance(x.mes))),
+        reportee: false, annees: [annee], sources: [...new Set(xs.map(x => x.mes.source))],
+      };
+    }
     const ps = ids.map(o => (orgs[o] ? partAnnee(orgs[o], annee) : null));
-    if (!ps.length || ps.some(p => !p)) return null;
+    if (ps.some(p => !p)) return null;
     return {
-      valeur: ps.reduce((s, p) => s + p.valeur, 0),
+      valeur: ps.reduce((t, p) => t + p.valeur, 0),
       prov: combiner(...ps.map(p => ({ statut: p.statut, controle: p.date_controle || null })), ...(ps.some(p => p.reportee) ? [HYPOTHESE] : [])),
       reportee: ps.some(p => p.reportee), annees: [...new Set(ps.map(p => p.anneePart))],
       sources: [...new Set(ps.map(p => p.source))],
     };
   }
 
+  // Montant lu dans une mesure d'organisme (spec : { organisme, mesure: { objet,
+  // cles }, blocs? }), réparti entre les offreurs au prorata de leur montant
+  // pour le nœud parentId : uniformément, ou bloc par bloc (« blocs » : clés
+  // de la mesure et offreurs du bloc, « autres » pour le reste des offreurs).
+  // { parOffreur, total, mes } ou null (mesure absente, ou montant supérieur au
+  // parent pour un offreur).
+  function repartirMesure(spec, parentId, annee) {
+    const o = orgs[spec.organisme];
+    const mes = o && mesuresAnnee(o, annee).find(m => m.objet === spec.mesure.objet);
+    const vals = mes && mes.valeurs;
+    const blocs = spec.blocs || [{ cles: spec.mesure.cles, offreurs: 'autres' }];
+    if (!vals || !blocs.every(b => b.cles.every(c => typeof vals[c] === 'number'))) return null;
+    const pris = new Set(blocs.filter(b => b.offreurs !== 'autres').flatMap(b => b.offreurs));
+    const parOffreur = {};
+    let total = 0;
+    for (const b of blocs) {
+      const ids = b.offreurs === 'autres' ? OFFREURS.map(x => x.id).filter(x => !pris.has(x)) : b.offreurs;
+      const v = b.cles.reduce((t, c) => t + vals[c], 0);
+      const base = ids.reduce((t, x) => t + montantOffreur(parentId, x, annee), 0);
+      if (!(base > 0)) return null;
+      for (const x of ids) {
+        const m = v * montantOffreur(parentId, x, annee) / base;
+        if (m > montantOffreur(parentId, x, annee) + SEUIL) return null;
+        parOffreur[x] = m;
+      }
+      total += v;
+    }
+    return { parOffreur, total, mes, o };
+  }
+  const descBlocs = spec => (spec.blocs
+    ? ` Répartition entre offreurs par bloc : ${spec.blocs.map(b => `${b.libelle}${NB}: ${b.offreurs === 'autres' ? 'les autres offreurs' : b.offreurs.length + ' offreurs'}`).join(' ; ')}, au prorata de leur financement par «${NB}${libelleDe(spec.parent)}${NB}» à l’intérieur de chaque bloc.`
+    : ' Répartition uniforme entre offreurs, au prorata de leur financement par ce financeur.');
+
   function calculerMembres(id, annee) {
     const g = GROUPES[id];
     if (!g || !g.membres.length) return null;
     const liste = [];
     if (g.regle === 'parts') {
-      const den = g.denominateur && g.denominateur.length ? partsOrganismes(g.denominateur, annee) : null;
+      const cm = g.cle_mesure || null;
+      const den = g.denominateur && g.denominateur.length ? cleOrganismes(g.denominateur, annee, cm) : null;
       if (g.denominateur && g.denominateur.length && !(den && den.valeur > 0)) return null;
+      // montant pris avant la clé (AT-MP du régime général) : versé à un membre
+      const hors = g.hors ? repartirMesure({ ...g.hors, parent: id }, id, annee) : null;
+      if (g.hors && !hors) return null;
       for (const m of g.membres) {
-        const p = partsOrganismes(m.organismes || [], annee);
+        const p = cleOrganismes(m.organismes || [], annee, cm);
         if (!p) continue;
         const k = den ? p.valeur / den.valeur : p.valeur;
+        if (!(k > 0) && !(hors && g.hors.membre === m.id)) continue;
         const prov = combiner(p.prov, den && den.prov, ...(g.meme_champ ? [] : [HYPOTHESE]));
-        const champ = orgs[(m.organismes || [])[0]] && orgs[m.organismes[0]].champ_court;
-        liste.push({
+        const champ = cm ? cm.libelle : orgs[(m.organismes || [])[0]] && orgs[m.organismes[0]].champ_court;
+        const x = {
           id: m.id, k, prov, regle: 'parts',
-          methode: `Part de « ${m.libelle} » dans ${g.denominateur ? 'les organismes du groupe' : 'son parent'} (${champ || 'champ de la source'}, ${p.annees.join(', ')}${p.reportee ? ', année la plus récente disponible' : ''}) : ${pctFr(k)}, appliquée au financement de chaque offreur par « ${libelleDe(id)} ».${g.exclus ? ` Lignes écartées du dénominateur : ${g.exclus.motif}.` : ''} ${g.hypothese || 'Hypothèse : la structure observée dans le champ de la source vaut pour la CSBM.'}`,
-          sources: [...new Set([...p.sources, ...(den ? den.sources : [])])],
-        });
+          methode: `Part de «${NB}${m.libelle}${NB}» dans ${g.denominateur ? 'les organismes du groupe' : 'son parent'} (${champ || 'champ de la source'}, ${p.annees.join(', ')}${p.reportee ? ', année la plus récente disponible' : ''})${NB}: ${pctFr(k)}, appliquée au financement de chaque offreur par «${NB}${libelleDe(id)}${NB}»${hors ? `, hors ${g.hors.libelle}` : ''}.${hors && g.hors.membre === m.id ? ` S’y ajoutent ${g.hors.libelle} (compte de la ${hors.o.court}, ${annee}), entièrement rattachés à ce régime.` : ''}${g.exclus ? ` Lignes écartées du dénominateur${NB}: ${g.exclus.motif}.` : ''} ${g.hypothese || `Hypothèse${NB}: la structure observée dans le champ de la source vaut pour la CSBM.`}`,
+          sources: [...new Set([...p.sources, ...(den ? den.sources : []), ...(hors && g.hors.membre === m.id ? [hors.mes.source] : [])])],
+        };
+        if (hors) {
+          x.parOffreur = Object.fromEntries(OFFREURS.map(o => [o.id, k * (montantOffreur(id, o.id, annee) - (hors.parOffreur[o.id] || 0)) + (g.hors.membre === m.id ? hors.parOffreur[o.id] || 0 : 0)]));
+          if (g.hors.membre === m.id) x.prov = combiner(x.prov, provenance(hors.mes));
+        }
+        liste.push(x);
       }
     } else if (g.regle === 'montant') {
       const total = montantAnnee(id, annee);
       for (const m of g.membres) {
-        const o = orgs[m.organisme];
-        const mes = o && mesuresAnnee(o, annee).find(x => x.objet === m.mesure.objet);
-        const vals = mes && mes.valeurs;
-        if (!vals || !m.mesure.cles.every(c => typeof vals[c] === 'number') || !(total > 0)) continue;
-        const v = m.mesure.cles.reduce((s, c) => s + vals[c], 0);
-        const k = v / total;
-        liste.push({
-          id: m.id, k, prov: combiner(provenance(mes), HYPOTHESE), regle: 'montant',
-          methode: `Montant de la source (${o.champ_court || 'champ de la source'}, ${annee}) rapporté au financement de la CSBM par « ${libelleDe(id)} » : ${pctFr(k)}, appliquée au financement de chaque offreur par ce financeur. ${g.hypothese || ''}`.trim(),
-          sources: [mes.source, 'drees_cns'],
-        });
+        const r = total > 0 ? repartirMesure({ ...m, parent: id }, id, annee) : null;
+        if (!r || !(r.total > 0)) continue;
+        const k = r.total / total;
+        const x = {
+          id: m.id, prov: combiner(provenance(r.mes), HYPOTHESE), regle: 'montant',
+          methode: `Montant de la source (${r.o.champ_court || 'champ de la source'}, ${annee}) rapporté au financement de la CSBM par «${NB}${libelleDe(id)}${NB}»${NB}: ${pctFr(k)}.${descBlocs({ ...m, parent: id })} ${m.hypothese || g.hypothese || ''}`.trim(),
+          sources: [...new Set([r.mes.source, 'drees_cns'])],
+        };
+        if (m.blocs) x.parOffreur = r.parOffreur; else x.k = k;
+        // « ancre » : le nœud porte le statut du montant lu (sa somme est ce montant)
+        if (m.ancre) x.provNoeud = provenance(r.mes);
+        liste.push(x);
       }
     } else if (g.regle === 'postes') {
       for (const m of g.membres) {
@@ -142,28 +206,28 @@ export function creerNiveauxFinanceurs(donnees, M) {
       }
     } else throw new Error(`detail_financeurs : règle inconnue ${g.regle}`);
     if (!liste.length) return null;
-    // reste : uniforme (parts, montant) ou offreur par offreur (postes)
+    // reste : uniforme si toutes les composantes le sont, sinon offreur par offreur
     const rid = g.reste ? g.reste.id : PREFIXE_AUTRES_FINANCEUR + id;
     let reste = null;
-    if (g.regle === 'postes') {
+    if (liste.some(m => m.parOffreur)) {
       const par = {};
       let max = 0;
       for (const o of OFFREURS) {
-        const v = montantOffreur(id, o.id, annee) - liste.reduce((s, m) => s + (m.parOffreur[o.id] || 0), 0);
+        const v = montantOffreur(id, o.id, annee) - liste.reduce((t, m) => t + (m.parOffreur ? m.parOffreur[o.id] || 0 : m.k * montantOffreur(id, o.id, annee)), 0);
         if (v < -SEUIL) throw new Error(`${id} ${annee} : les membres dépassent le parent pour ${o.id}`);
         par[o.id] = Math.max(0, v); max = Math.max(max, v);
       }
       if (max > SEUIL) reste = { id: rid, parOffreur: par };
     } else {
-      const k = 1 - liste.reduce((s, m) => s + m.k, 0);
+      const k = 1 - liste.reduce((t, m) => t + m.k, 0);
       if (k < -SEUIL) throw new Error(`${id} ${annee} : les membres dépassent le parent (${pctFr(-k)})`);
       if (k > SEUIL) reste = { id: rid, k };
     }
     if (reste) {
       Object.assign(reste, {
         regle: g.regle, prov: combiner(...liste.map(m => m.prov)), reste: true,
-        methode: `Par différence : « ${libelleDe(id)} » moins ${liste.length > 1 ? 'ses composantes détaillées' : `« ${libelleDe(liste[0].id)} »`}, offreur par offreur.`,
-        sources: [...new Set(liste.flatMap(m => m.sources))],
+        methode: `Par différence${NB}: «${NB}${libelleDe(id)}${NB}» moins ${liste.length > 1 ? 'ses composantes détaillées' : `«${NB}${libelleDe(liste[0].id)}${NB}»`}, offreur par offreur.`,
+        sources: [...new Set([...liste.flatMap(m => m.sources), ...((g.reste && g.reste.sources) || [])])],
       });
     }
     const tous = [...liste, ...(reste ? [reste] : [])].map(m => ({ ...m, libelle: NOEUDS[m.id].libelle, court: NOEUDS[m.id].court }));
@@ -261,6 +325,7 @@ export function creerNiveauxFinanceurs(donnees, M) {
         membreDeFinanceur: id, racine: racineDe(id), niveauFinanceur: prof, regle: m.regle, ...(m.reste ? { autres: true } : {}),
         // familles de complémentaires : montant publié (somme de tous les offreurs)
         ...(m.regle === 'postes' && !m.reste ? { prov: m.prov } : {}),
+        ...(m.provNoeud ? { prov: m.provNoeud } : {}),
       };
     });
     graphe.links = [...autres, ...nouveaux];

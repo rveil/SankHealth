@@ -1,0 +1,50 @@
+===== CNS2023 - Annexes tableaux détaillés.xlsx (archive « CNS édition 2023 maj fév 24.zip »), feuille « ANN3 Tab11 » (cellules non vides séparées par « ; », valeurs sans modification) =====
+Tableau 11 - Révisions des dépenses financées par l’État ou les collectivités locales
+
+
+
+
+En millions d’euros
+2016 ; 2017 ; 2018 ; 2019 ; 2020 ; 2021 ; 2022
+Reclassement du financement de la ; 392 ; 375 ; 368 ; 373 ; 375 ; 379 ; 397
+dotation des hôpitaux militaires par l’État
+Reclassement du financement d’une partie des masques consommés à l’hôpital ; 266 ; 252
+public par les collectivités locales 
+Total ; 392 ; 375 ; 368 ; 373 ; 641 ; 630 ; 397
+Source > DREES, comptes de la santé.
+
+===== CNS2023 - Annexes tableaux détaillés.xlsx (archive « CNS édition 2023 maj fév 24.zip »), feuille « ANN3 Tab12 » (cellules non vides séparées par « ; », valeurs sans modification) =====
+Tableau 12 - Révision des dépenses de santé entre l’édition 2022 et l’édition 2023, 
+par financeur
+
+
+
+
+
+  ; En millions d’euros ; En point de pourcentage
+2019 ; 2020 ; 2021 ; 2019 ; 2020 ; 2021
+Sécurité sociale ; -851.9659836390056 ; -1284.5647479369945 ; -450.5702708979952 ; -0.5017151827822062 ; -0.7030047771591938 ; -0.2797198214500298
+État ; 375.4754476104704 ; 639.13519775744 ; 651.1525953740729 ; 0.17952745155594996 ; 0.30189117738601 ; 0.2865114104992665
+Organismes complémentaires ; -137.86839949820205 ; -120.97278929489767 ; -269.9937218683008 ; -0.08218001069273484 ; -0.07168699021998926 ; -0.13206493838240085
+Ménages ; 854.8453737275995 ; 1010.9619770641002 ; 300.3534708898005 ; 0.4043677419189171 ; 0.47280058999346775 ; 0.1252733493329714
+CSBM ; 240.4864382010128 ; 244.5596375890018 ; 230.94207349800854 ; 0 ; 0 ; 0
+Lecture > Dans l’édition 2023 de cet ouvrage, la CSBM a été révisée à la baisse de 231 millions d’euros pour l’année 2021. Les dépenses de santé prises en charge par les ménages ont été révisées à la hausse de 300 millions d’euros. Dans l’édition 2022, la part des dépenses à la charge des ménages représente 7,1 % de la CSBM, contre 7,0 % dans la précédente édition, soit une révision de +0,1 point de pourcentage.
+Source > DREES, comptes de la santé.
+
+===== CNS2023 - Fiches 18 à 22.xlsx (archive « CNS édition 2023 maj fév 24.zip »), feuille « F19 Tab1 » (cellules non vides séparées par « ; », valeurs sans modification) =====
+ Tableau 1 - Financement de la CSBM par la Sécurité sociale et l’État
+a - Niveau  ; En milliards d'euros
+2012 ; 2017 ; 2018 ; 2019 ; 2020 ; 2021 ; 2022
+Ensemble des administrations publiques ; 140.9 ; 158.2 ; 160 ; 163.8 ; 170 ; 182 ; 189
+État ; 2.8 ; 3.2 ; 3.3 ; 3.5 ; 4 ; 1.6 ; 1.4
+Sécurité sociale ; 138.1 ; 155 ; 156.7 ; 160.3 ; 166.1 ; 180.4 ; 187.6
+Lecture > En 2022, les administrations publiques ont financé la CSBM à hauteur de 189,0 milliards d’euros, dont 187,6 milliards versés par les administrations de Sécurité sociale.
+Source > DREES, comptes de la santé.
+b - Part dans la CSBM ; En %
+2012 ; 2017 ; 2018 ; 2019 ; 2020 ; 2021 ; 2022
+Ensemble des administrations publiques ; 77.50973212564901 ; 78.97271316176521 ; 78.92631627222848 ; 79.05854020346457 ; 80.80957640593182 ; 80.18723479828512 ; 80.1555651256094
+État ; 1.5457151477334425 ; 1.6006014607329537 ; 1.6487472126046212 ; 1.6749513783008632 ; 1.8902894658103329 ; 0.7112797949620088 ; 0.5986484484421412
+Sécurité sociale ; 75.96401697791558 ; 77.37211170103225 ; 77.27756905962386 ; 77.3835888251637 ; 78.91928694012148 ; 79.4759550033231 ; 79.55691667716727
+Lecture > En 2022, les administrations publiques ont financé 80,2 % de la CSBM.
+Source > DREES, comptes de la santé.
+

@@ -112,7 +112,7 @@ function financeurs(modele, b) {
   return {
     colonne: 'financeurs', niveaux: F ? F.nomsNiveaux(b.year) : ['financeur'],
     intro: b.perimetre === 'ondam' ? 'En ONDAM, un seul financeur : les régimes obligatoires d’assurance maladie.'
-      : b.perimetre === 'csbm' ? 'Un financeur qui a des composantes se décompose au zoom : Sécurité sociale par groupe de régimes puis par régime, État et collectivités (aide médicale de l’État et autres), organismes complémentaires par famille.'
+      : b.perimetre === 'csbm' ? 'Un financeur qui a des composantes se décompose au zoom : Sécurité sociale par groupe de régimes, puis par branche ou par régime, État et collectivités (aide médicale de l’État, hôpitaux militaires et autres), organismes complémentaires par famille.'
         : 'En DCSi, les financeurs ne se décomposent pas.',
     groupes: [{ titre: null, note: attendus.length ? `Niveaux en attente de données : ${attendus.map(x => x.attendus).join(' ; ')}.` : null, noeuds }], vide: null,
   };

@@ -1,0 +1,202 @@
+===== PLFSS 2026, annexe 1 « Présentation des régimes obligatoires de base de la sécurité sociale », page 9 du PDF =====
+Périmètre et principes fondamentaux d’organisation de la sécurité sociale
+
+
+
+Les déterminants des dépenses et de leur évolution sont nombreux et complexes. L’évolution démographique
+et notamment le vieillissement de la population, le développement de thérapies innovantes pour améliorer les
+conditions de vie ainsi que les pratiques à risque et notamment les pratiques addictives (tabac, alcool, drogue)
+tendent à accroître fortement les dépenses dans la durée. L’inflation a également une incidence directe sur le
+coût des prestations et les dépenses des établissements notamment. La prévention, l’amélioration de l’état
+général de la santé de la population, la pertinence des soins concourent à réguler cette évolution. L’annexe 5
+au projet de loi de financement détaille l’ensemble des facteurs d’évolution des dépenses entrant dans le
+champ de l’ONDAM et l’annexe 3 détaille les prévisions de dépenses par branche.
+
+      1.1.2. Le risque « accidents du travail – maladies professionnelles » est couvert par une
+      branche dédiée
+
+
+Encadré 3 ● Le risque « accidents du travail – maladies professionnelles » (AT-MP)
+Fondement et définition
+Le risque de subir, dans le cadre même de son activité professionnelle, un accident ou une maladie
+préjudiciable à sa santé mais aussi à sa capacité de travail constitue le plus ancien risque couvert par le système
+de protection sociale. Il fait l’objet d’une indemnisation obligatoire depuis la loi du 9 avril 1898 qui a créé le
+premier régime spécial de responsabilité sans faute dont la contrepartie est une obligation d’indemnisation
+forfaitaire, c’est-à-dire en partie décorrélée du préjudice ; elle a conduit ultérieurement à la création du
+premier système d’assurance de ce risque de sécurité sociale. Intégré en 1945 au sein de la sécurité sociale, le
+risque « AT-MP » répond encore aujourd’hui à des logiques qui lui sont propres en termes d’assurance et de
+prévention des risques au niveau de l’employeur.
+
+
+Organisation
+La couverture du risque est unifiée au sein d’une branche qui assure la gestion de la couverture des accidents
+du travail (fait accidentel entraînant l’apparition d’une lésion) et des maladies professionnelles (toute maladie
+contractée en lien avec une activité professionnelle, y compris si elle apparaît plus tardivement).
+Ce risque est couvert dans plusieurs régimes. Il concerne par nature les salariés, aussi les principaux régimes en
+assurant la couverture sont le régime général et le régime des salariés agricoles. Les exploitants agricoles
+bénéficient également d’une couverture au titre de ce risque.
+
+
+Principales prestations servies1
+La couverture du risque correspond à parts quasiment égales à :
+-       Des prises en charge à l’hôpital et plus encore en ville, qui sont d’ailleurs retracées en tant que telles dans
+        l’ONDAM ; il s’agit en grande partie d’indemnités journalières (5,2 Md€ en 2024), mais aussi des prestations
+        en nature en ville (0,6 Md€ en 2024) ou exécutées en établissement (0,5 Md€) ;
+-       Des allocations et prestations notamment en rente versées directement aux bénéficiaires en raison non
+        pas des conséquences immédiates des accidents ou des maladies, mais de leurs conséquences sur leur
+        capacité de travail ; il s’agit notamment des prestations d’incapacité permanente (6,0 Md€ tous régimes
+        confondus en 2024) servies en capital ou en rente aux bénéficiaires ou à leurs ayants droits.
+
+
+Enjeux financiers et financement
+Le risque « AT-MP » représentait 2 % des dépenses totales, avant consolidation, de l’ensemble des régimes de
+base en 2024.
+Sur le plan de ses recettes, il a la double particularité d’être à la fois le seul à être entièrement financé par des
+cotisations, d’une part, et par des cotisations entièrement dues par l’employeur et calculées sur la base d’une
+« tarification » du risque, c’est-à-dire la facturation aux employeurs, dans un cadre plus ou moins individualisé
+en fonction de la taille de l’entreprise (mutualisation pour les plus petites, individualisation en fonction des
+accidents et maladies déclarées pour les plus grandes et système mixte entre les deux) du coût effectif des
+accidents et maladies professionnelles de leurs propres salariés, d’autre part.
+Les dépenses dépendent essentiellement de la fréquence des accidents et maladies professionnels, dont les
+coûts (qu’il s’agisse des soins ou de l’indemnisation de leurs conséquences) sont quant à eux soumis à des
+
+
+
+
+1
+    Pour plus de précisions sur ces prestations, se référer au chapitre 2.5 (p. 90 et suivantes) du dernier rapport à la Commission
+des comptes de la sécurité sociale (Les comptes de la sécurité sociale – juin 2025 (securite-sociale.fr))
+
+
+8 • PLFSS 2026 - Annexe 1
+
+===== PLFSS 2026, annexe 1 « Présentation des régimes obligatoires de base de la sécurité sociale », page 21 du PDF =====
+Les régimes obligatoires de base de sécurité sociale
+
+
+
+2.2. Cette multiplicité des régimes ne doit pas faire oublier la part prépondérante du
+régime général, hors risque « vieillesse »
+En raison de l’universalité de la branche famille et de la mise en œuvre de la protection universelle maladie
+(PUMa), les régimes de base autres que le régime général ont essentiellement en charge des dépenses au titre
+du risque vieillesse et, dans une moindre mesure, au titre du risque AT-MP. Ainsi, les dépenses d’assurance
+vieillesse représentaient 97,3 % des dépenses nettes consolidées portées par les autres régimes de base
+en 2023 (cf. graphique 1), tandis qu’elles ne représentaient que 32,1 % de celles du régime général. Ce dernier
+porte néanmoins seul les dépenses famille et autonomie et presque la totalité des dépenses d’assurance
+maladie puisqu’il inclut toutes celles qui sont dans le champ de la protection universelle maladie.
+L’ensemble des régimes de base (hors FSV) de sécurité sociale ont enregistré au total 642,8 Md€ de dépenses
+nettes consolidées en 2024 (cf. graphique 1) ; sur ce total, seuls 124,2 Md€ étaient portés par les régimes de
+base hors RG, soit 19,3 %, et le régime général ne représentait que 58,6% des dépenses nettes des ROBSS et du
+FSV en branche vieillesse.
+Le même constat peut être fait sur les recettes : au total, l’ensemble des régimes de base ont perçu 626,4 Md€
+de recettes nettes consolidées en 2024, dont 122,4 Md€ si l’on ne considère que les régimes de base hors RG,
+soit 19,5 %. S’agissant du seul risque vieillesse, la part des recettes nettes consolidées des autres régimes de
+base représentait en revanche 41,5 % de l’ensemble et, pour le risque AT-MP, cette part s’élevait à 9,7%.
+
+
+
+Graphique 1 ● Répartition par branche des dépenses et recettes consolidées en 2024 pour
+l’ensemble des régimes obligatoires de base de sécurité sociale (ROBSS), le régime général (RG) et
+les autres régimes de base (ARB)
+
+
+
+
+Source : DSS/SDEPF/6A
+
+Les populations couvertes par ces régimes sont beaucoup plus circonscrites que celles du RG. Ainsi, par
+exemple, les autres régimes de base représentent 8,5 millions de bénéficiaires vieillesse contre 15,2 millions à
+la caisse nationale d’assurance vieillesse (CNAV) y compris MSA salariés (cf. tableau 2). Au sein de ces régimes,
+les situations sont contrastées avec des régimes comptant des millions de bénéficiaires (les régimes agricoles
+principalement) et d’autres moins d’une dizaine (ex : caisse de retraite du chemin de fer franco-éthiopien).
+Par ailleurs, il convient de rappeler qu’une même personne peut, au titre de deux activités professionnelles
+différentes, relever simultanément de deux régimes différents au cours de sa vie active et bénéficier plus tard
+de pensions d’assurance vieillesse de plusieurs régimes différents. Ainsi, de nombreuses personnes
+
+
+20 • PLFSS 2026 - Annexe 1
+
+===== PLFSS 2026, annexe 1 « Présentation des régimes obligatoires de base de la sécurité sociale », page 22 du PDF =====
+                                                                                              Les régimes obligatoires de base de sécurité sociale
+
+
+
+bénéficiaires de pensions de retraite d’un régime spécial bénéficient également d’une pension du régime
+général.
+
+
+
+Tableau 2 ● Effectifs de bénéficiaires et de cotisants des régimes de base hors régime général en
+2024
+                                                                                                 Branche vieillesse et invalidité         Branche maladie et AT-MP
+                                                                                            bénéficiaires   bénéficiaires
+                                                                                                                             cotisants   bénéficiaires   cotisants
+                                                                                             vieillesse      invalidité
+ Caisse centrale de la mutualité sociale agricole des salariés - CCMSA salariés              2 199 236         31 039        764 922      1 952 742      1 098 225
+ Caisse centrale de la mutualité sociale agricole des exploitants - CCMSA exploitants        1 138 955         11 508        420 847      1 086 872       415 287
+ Caisse nationale militaire de sécurité sociale - CNMSS                                                                                    733 650        372 206
+ Fonctionnaires - CAS pensions du SRE                                                        2 273 642        257 382       2 008 352
+ FSPOEIE                                                                                       80 384          10 711         16 612
+ Caisse nationale de retraite des agents des collectivités locales - CNRACL                  1 352 056        211 390
+                                                                                                                            2 151 694                    2 151 694
+ Fonds d'allocation temporaire d'invalidité des agents des collectivités locales - ATIACL                      97 484                     2 151 694
+ Mines - CANSSM                                                                               178 290             45           699          70 391         700
+ Caisse nationale des industries électriques et gazières - CNIEG                              182 396           3 173        133 091
+ Régime spécial des agents de la SNCF                                                         226 762                        108 877       390 669        107 951
+ Régime spécial des agents de la RATP                                                          51 853           271           39 334       106 849         41 835
+ Caisse nationale d'assurance vieillesse des professions libérales - CNAVPL                   515 730                        882 980
+ Établissement national des invalides de la marine - ENIM                                     102 001          6 641          30 132        85 665        30 622
+ Caisse de retraite et de prévoyance des clercs et employés de notaires - CRPCEN               81 468          1 038          55 263       139 216        58 778
+ Service de l’allocation de solidarité aux personnes âgées - SASPA                             64 223
+ Banque de France                                                                              17 103           515            6 639
+ Caisse nationale des barreaux français - CNBF                                                 21 479                         78 047
+ Caisse d’assurance vieillesse, invalidité et maladie des cultes - CAVIMAC                     32 301            70           17 683        39 918        16 833
+ Assemblée nationale                                                                              nd             nd             nd            nd            nd
+ Ex-SEITA                                                                                       6 102
+ Sénat                                                                                            nd             nd             nd            nd            nd
+ Rentes accidents du travail des ouvriers civils des établissements militaires - RATOCEM                                                    6 652
+ Caisse de de retraites des personnels de l’Opéra national de Paris - CROP                     1 930             30           1 769
+ Régime d’indemnisation des sapeurs-pompiers volontaires - RISP                                                1 597
+ Régime de retraites des personnels de la Comédie Française - CRRPCF                            443              10            352
+ Caisse de retraites des régies férroviares d'outre-mer - CRRFOM                                 40
+ Rentes accidents du travail de la mairie de Paris - M-PARIS                                                                                6 408          1 553
+ Rentes accidents de travail de l'assistance publique de Paris - A-PARIS                                                                     237
+ Préfecture du haut-Rhin - PREF HR                                                               1
+ Caisse de retraite du chemin de fer franco éthiopien - CRCFE                                    3
+ Total autres régimes                                                                        8 526 398        632 904       6 717 293     6 770 962      4 295 685
+
+                                                                                                   Source : régimes de base de sécurité sociale, DSS
+
+
+2.3. Les régimes peuvent eux-mêmes abriter des organisations de nature différente
+L’organisation de certains régimes est fondée sur une caisse unique tandis que les régimes de taille plus
+importante (régime général, régimes agricoles) disposent de caisses locales et d’une caisse nationale.
+Les organismes gèrent l’ensemble des risques couverts par le régime (selon la définition résultant des éléments
+figurant ci-dessus), à l’exception du régime général qui dispose d’une organisation spécialisée par risque et
+isole l’activité chargée du recouvrement. Dans les départements d’outre-mer, une organisation spécifique est
+mise en œuvre. Font également exception les régimes spéciaux dont l’organisation diffère selon les régimes et
+les risques couverts, qu’ils continuent (régimes ouverts) ou non (régimes fermés) à recruter de nouveaux affiliés.
+Ainsi les assurés des IEG et de la RATP relèvent de deux caisses distinctes pour les risques couverts par les
+branches vieillesse et maladie, tandis que les assurés de la SNCF, de la CRPCEN et les marins relèvent d’une
+unique caisse pour l’ensemble des risques. Les fonctionnaires relèvent soit d’une caisse pour les fonctionnaires
+territoriaux et hospitaliers (CNRACL), soit d’un service de l’État pour les fonctionnaires d’État, les magistrats et
+les militaires (SRE), les militaires relevant par ailleurs d’une caisse spécifique pour le risque maladie (CNMSS).
+Enfin, les ouvriers d’Etat sont gérés par un fonds (FSPOEIE).
+Par ailleurs, peuvent être signalées les particularités suivantes :
+     -      Certaines catégories d’assurés sont rattachées au régime général (artistes auteurs, étudiants, ministres
+            des cultes notamment) et l’organisation qui leur est applicable est parfois qualifiée elle-même, de
+            manière cette fois abusive, de régime, alors qu’il ne s’agit que de gestions spécifiques tenant compte
+            des particularités de ces assurés. Les règles qui leur sont applicables demeurent celles du régime
+            général (c’est le cas par exemple des artistes-auteurs au sein du régime général ou encore plus
+            récemment des travailleurs indépendants affiliés au régime général qui se voient appliquer un grand
+            nombre de règles qui leur sont spécifiques). Parmi ces particularités, seule est indiquée dans le tableau
+            ci-dessus la Caisse d'Assurance Vieillesse, Invalidité et Maladie des Cultes (CAVIMAC), en raison de
+            l’existence d’une caisse spécifique et des règles applicables en matière de prestations et cotisations
+            relativement spécifiques qui tendent à assimiler davantage cette situation à celle caractérisant un
+            régime au sens strict ;
+     -      Certaines prestations propres à des régimes fermés qui ne versent plus que des rentes ont été
+            retracées dans des « fonds » particuliers ;
+
+
+                                                                                                                                    PLFSS 2026 - Annexe 1 • 21
+

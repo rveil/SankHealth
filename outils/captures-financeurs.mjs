@@ -53,6 +53,9 @@ try {
     await capture(`${largeur}-2-regimes-speciaux-fiche`, '?entite=amo_rs&isoler=1&selection=amo_rs_sncf', ecran(largeur));
     await capture(`${largeur}-3-complementaires`, '?entite=amc&isoler=1', ecran(largeur));
   }
+  await capture('1440-8-regime-general-atmp', '?entite=amo_rg&isoler=1&selection=amo_rg_atmp', ecran(1440));
+  await capture('1024-8-regime-general-atmp', '?entite=amo_rg&isoler=1', ecran(1024));
+  await capture('telephone-4-regime-general', '?entite=amo_rg&isoler=1', telephone);
   await capture('1440-4-msa', '?entite=amo_msa&isoler=1&selection=amo_msa_exploitants', ecran(1440));
   await capture('1440-5-etat-ame', '?entite=etat&isoler=1&selection=etat_ame', ecran(1440));
   await capture('1440-6-fenetre-financeurs', '?panneau=colonne-financeurs', ecran(1440), p => p.locator('.hf-colonne').waitFor());
