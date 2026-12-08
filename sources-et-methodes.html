@@ -19,7 +19,7 @@
         <span class="surtitre">Les flux financiers de la santé en France · Documentation</span>
         <a class="doc-retour" href="index.html">← Retour au diagramme</a>
       </div>
-      <nav class="doc-nav" aria-label="Documentation"><ul><li><a href="lisez-moi.html">Lisez-moi</a></li><li><a href="guide.html">Guide d’utilisation</a></li><li><a href="sources-et-methodes.html" aria-current="page">Sources et méthodes</a></li><li><a href="limites.html">Limites</a></li><li><a href="versions.html">Versions</a></li><li><a href="a-propos.html">À propos</a></li></ul></nav>
+      <nav class="doc-nav" aria-label="Documentation"><ul><li><a href="lisez-moi.html">Lisez-moi</a></li><li><a href="guide.html">Guide d’utilisation</a></li><li><a href="sources-et-methodes.html" aria-current="page">Sources et méthodes</a></li><li><a href="limites.html">Limites</a></li><li><a href="ecarts.html">Écarts et incohérences</a></li><li><a href="versions.html">Versions</a></li><li><a href="a-propos.html">À propos</a></li></ul></nav>
     </div>
   </header>
   <main id="contenu">
@@ -30,6 +30,7 @@
       <ul>
         <li><a href="#statuts">Statuts et décompte</a></li>
         <li><a href="#sources">Registre des sources</a></li>
+        <li><a href="#verifications">Source initiale et sources de vérification</a></li>
         <li><a href="#valeurs-derivees">Valeurs calculées et estimées</a></li>
         <li><a href="#valeurs-non-controlees">Valeurs non contrôlées</a></li>
       </ul>
@@ -41,8 +42,13 @@
     <div id="decompte" aria-busy="true">Chargement…</div>
 
     <h2 id="sources">Registre des sources</h2>
-    <p>Pour chaque source : l’organisme, le document, l’édition, la date de consultation et les chiffres qui en dépendent. Les numéros de page cités dans les références sont ceux du fichier PDF, non ceux imprimés en pied de page.</p>
+    <p>Pour chaque source : l’organisme, le document, l’édition, la date de consultation, les chiffres qui en dépendent, ceux qu’elle vérifie et les points de la page <a href="ecarts.html">Écarts et incohérences</a> qui la citent. Les numéros de page cités dans les références sont ceux du fichier PDF, non ceux imprimés en pied de page.</p>
     <div id="registre" aria-busy="true">Chargement…</div>
+
+    <h2 id="verifications">Source initiale et sources de vérification</h2>
+    <p>Chaque chiffre est lu dans une seule source, sa <strong>source initiale</strong> : c’est elle que cite sa fiche, avec la référence précise (tableau, page). D’autres sources peuvent servir à le <strong>vérifier</strong> : elles ne changent pas sa valeur, mais permettent de la contrôler (même montant publié ailleurs, somme égale à un total) ou de la rapprocher d’un montant voisin, d’un autre champ, en affichant l’écart sans le répartir. Seuls les contrôles et rapprochements effectivement faits sont indiqués ; ils figurent aussi dans les fiches, sous « Vérifié avec ».</p>
+    <p>Le registre ci-dessus donne, pour chaque source, le nombre de chiffres dont elle est la source initiale et le nombre de chiffres qu’elle vérifie. Les écarts qu’un rapprochement laisse inexpliqués, ou qui demandent une vérification plus poussée, sont sur la page <a href="ecarts.html">Écarts et incohérences</a>.</p>
+    <div id="verifications-liste" aria-busy="true">Chargement…</div>
 
     <h2 id="valeurs-derivees">Valeurs calculées et estimées</h2>
     <p>Une valeur calculée est dérivée de chiffres officiels par une règle explicite ; une valeur estimée est une hypothèse de l’auteur. La méthode est indiquée pour chacune, avec sa fourchette quand elle existe.</p>

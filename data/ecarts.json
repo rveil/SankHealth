@@ -1,0 +1,798 @@
+{
+  "description": "Écarts et incohérences (version 0.28.0) : écarts que le site ne sait pas expliquer, écarts qui demandent une vérification plus poussée, écarts qui attendent des données non disponibles en ligne. Chaque point porte sa rubrique, son titre, son constat (texte dont les montants {cle} sont lus dans « montants », enregistrements chiffrés comme le reste des données ; « reprend » donne le chemin de la même valeur dans les autres fichiers, contrôlé par les tests), ses hypothèses, la vérification nécessaire et auprès de qui, ses sources (identifiants du registre), les blocs du diagramme concernés et sa date. Les choix de méthode et les limites structurelles sont dans le panneau « Limites » (textes.json), et ne sont pas répétés ici. Page : ecarts.html.",
+  "rubriques": [
+    {
+      "id": "inexplique",
+      "titre": "Écarts inexpliqués",
+      "description": "Écarts mesurés entre deux sources ou deux agrégats, que les sources consultées n’expliquent pas. Ils sont affichés, jamais répartis."
+    },
+    {
+      "id": "a_verifier",
+      "titre": "Écarts à vérifier",
+      "description": "Écarts dont une explication est connue ou probable, mais qui demandent une vérification plus poussée avant d’être tenus pour expliqués."
+    },
+    {
+      "id": "non_disponible",
+      "titre": "Données non disponibles en ligne",
+      "description": "Écarts ou reports qui tiennent à des données non publiées, ou pas encore, ou non accessibles en ligne."
+    }
+  ],
+  "points": [
+    {
+      "id": "aci-msp-cpts",
+      "rubrique": "inexplique",
+      "titre": "Accords des maisons de santé et des CPTS : reste non rattaché par la DREES",
+      "date": "2026-12-08",
+      "constat": "En 2022, les comptes de la santé rattachent {rattache_mg} aux généralistes et {rattache_ms} aux spécialistes au titre des « structures territoriales de santé (CPTS et MSP) », soit {rattache}. Les montants versés la même année au titre des deux accords conventionnels interprofessionnels sont nettement supérieurs : {aci_msp} pour les maisons de santé et {aci_cpts} pour les CPTS. Le reste, {reste}, n’est rattaché à aucun poste publié.",
+      "montants": {
+        "rattache_mg": {
+          "libelle": "Généralistes : structures territoriales de santé (CPTS et MSP), 2022",
+          "valeur": 0.061,
+          "unite": "Md€",
+          "annee": 2022,
+          "statut": "calcule",
+          "source": "drees_cns_2026_ouvrage",
+          "reference": "Fiche 11, tableau 2, ligne « Structures territoriales de santé (CPTS et MSP) » ; mode de rémunération repris dans data/consommation.json.",
+          "date_controle": "2026-12-07",
+          "reprend": "consommation.modes_remuneration.groupes[offreur=mg].modes[id=structures].financement.par_annee.2022.amo",
+          "methode": "Montant du mode de rémunération, financé par la Sécurité sociale."
+        },
+        "rattache_ms": {
+          "libelle": "Spécialistes : structures territoriales de santé (CPTS et MSP), 2022",
+          "valeur": 0.037,
+          "unite": "Md€",
+          "annee": 2022,
+          "statut": "calcule",
+          "source": "drees_cns_2026_ouvrage",
+          "reference": "Fiche 12, tableau 3, ligne « Structures territoriales de santé (CPTS et MSP) » ; mode de rémunération repris dans data/consommation.json.",
+          "date_controle": "2026-12-07",
+          "reprend": "consommation.modes_remuneration.groupes[offreur=ms].modes[id=structures].financement.par_annee.2022.amo",
+          "methode": "Montant du mode de rémunération, financé par la Sécurité sociale."
+        },
+        "rattache": {
+          "libelle": "Rattaché aux médecins, 2022",
+          "valeur": 0.098,
+          "unite": "Md€",
+          "annee": 2022,
+          "statut": "calcule",
+          "source": "drees_cns_2026_ouvrage",
+          "reference": "Somme des deux lignes ci-dessus.",
+          "date_controle": null,
+          "methode": "Généralistes + spécialistes."
+        },
+        "aci_msp": {
+          "libelle": "ACI des maisons de santé pluriprofessionnelles, montant versé, 2022",
+          "valeur": 0.125,
+          "unite": "Md€",
+          "annee": 2022,
+          "statut": "officiel",
+          "source": "ccomptes_2024_premier_recours",
+          "reference": "p. 71 et 168 du PDF ; réponse de la Cnam, p. 174.",
+          "date_controle": null
+        },
+        "aci_cpts": {
+          "libelle": "ACI des CPTS, montant versé, 2022",
+          "valeur": 0.1058,
+          "unite": "Md€",
+          "annee": 2022,
+          "statut": "officiel",
+          "source": "ccomptes_2024_premier_recours",
+          "reference": "p. 72 du PDF (note 115) et p. 168.",
+          "date_controle": null
+        },
+        "reste": {
+          "libelle": "Reste non rattaché, 2022",
+          "valeur": 0.1328,
+          "unite": "Md€",
+          "annee": 2022,
+          "statut": "calcule",
+          "source": "ccomptes_2024_premier_recours",
+          "reference": "ACI des maisons de santé + ACI des CPTS − montants rattachés aux médecins.",
+          "date_controle": null,
+          "methode": "Montants versés moins montants rattachés aux médecins. Les deux sources n’ont pas le même champ (année d’exercice ou de versement non précisée par la Cour des comptes)."
+        }
+      },
+      "hypotheses": [
+        "La DREES répartit les accords entre les professions membres des structures : le reste serait dans les contrats des infirmiers, des kinésithérapeutes, des chirurgiens-dentistes et des sages-femmes, que les fiches ne détaillent pas.",
+        "Une partie (missions de prévention des CPTS) serait classée en prévention institutionnelle, hors CSBM.",
+        "Les crédits de fonctionnement des CPTS seraient classés en gouvernance du système de santé, hors CSBM.",
+        "L’écart tient en partie au décalage d’un an entre l’exercice et le versement de la rémunération."
+      ],
+      "verification": {
+        "texte": "Demander où sont classés les montants des deux accords qui ne figurent pas dans les contrats des médecins, et obtenir les séries annuelles des accords, par exercice et tous régimes.",
+        "aupres_de": "DREES (bureau des comptes de la santé) ; Assurance Maladie pour les séries des accords"
+      },
+      "sources": ["drees_cns_2026_ouvrage", "ccomptes_2024_premier_recours"],
+      "blocs": ["mg", "ms"]
+    },
+    {
+      "id": "hopitaux-ecart-ondam",
+      "rubrique": "inexplique",
+      "titre": "Hôpitaux publics et ESPIC : écart entre financements de l’ONDAM et comptes de la santé",
+      "date": "2026-12-07",
+      "constat": "En 2024, les financements de l’Assurance maladie au secteur ex-DG reconstitués à partir de l’annexe 6 du PLFSS (cliniques déduites) atteignent {source}, contre {noeud} de financement par la Sécurité sociale des CHU et CHR, des centres hospitaliers et des ESPIC dans les comptes de la santé, soit un écart de {ecart}. Le déficit des hôpitaux publics, compté dans la CSBM, en explique {deficit} ; le reste, {non_explique}, n’est pas expliqué.",
+      "montants": {
+        "source": {
+          "libelle": "Financements de l’Assurance maladie au secteur ex-DG, 2024",
+          "valeur": 83.729645,
+          "unite": "Md€",
+          "annee": 2024,
+          "statut": "calcule",
+          "source": "plfss_2026_annexe6",
+          "reference": "Annexe 6 du PLFSS 2026, financements 2024 (p. 20 à 22 du PDF), part des cliniques déduite.",
+          "date_controle": "2026-12-07",
+          "reprend": "consommation.modes_remuneration.groupes[offreur=chu_chr].ecart_champ.valeurs.source",
+          "methode": "Lignes « Total » des tableaux de l’annexe 6, moins la part des cliniques privées (comptes de la santé)."
+        },
+        "noeud": {
+          "libelle": "Financement par la Sécurité sociale des hôpitaux publics et des ESPIC, 2024",
+          "valeur": 88.487045,
+          "unite": "Md€",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "drees_cns",
+          "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p11000, financeur f110.",
+          "date_controle": "2026-12-06",
+          "reprend": "consommation.modes_remuneration.groupes[offreur=chu_chr].ecart_champ.valeurs.noeud"
+        },
+        "ecart": {
+          "libelle": "Écart, 2024",
+          "valeur": -4.7574,
+          "unite": "Md€",
+          "annee": 2024,
+          "statut": "calcule",
+          "source": "plfss_2026_annexe6",
+          "reference": "Différence des deux montants ci-dessus.",
+          "date_controle": "2026-12-07",
+          "reprend": "consommation.modes_remuneration.groupes[offreur=chu_chr].ecart_champ.valeurs.ecart",
+          "methode": "Financements ex-DG moins financement Sécurité sociale des comptes de la santé."
+        },
+        "deficit": {
+          "libelle": "Déficit global des hôpitaux publics, 2024",
+          "valeur": 2.9,
+          "unite": "Md€",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "drees_cns_2026_ouvrage",
+          "reference": "p. 87 du PDF ; méthode : p. 218 et 227.",
+          "date_controle": "2026-12-07",
+          "reprend": "consommation.modes_remuneration.groupes[offreur=chu_chr].ecart_champ.explication.valeurs.deficit_hopitaux_publics"
+        },
+        "non_explique": {
+          "libelle": "Reste non expliqué, 2024",
+          "valeur": 1.8574,
+          "unite": "Md€",
+          "annee": 2024,
+          "statut": "calcule",
+          "source": "drees_cns_2026_ouvrage",
+          "reference": "Écart moins déficit des hôpitaux publics.",
+          "date_controle": "2026-12-07",
+          "reprend": "consommation.modes_remuneration.groupes[offreur=chu_chr].ecart_champ.explication.valeurs.non_explique",
+          "methode": "Valeur absolue de l’écart moins le déficit des hôpitaux publics."
+        }
+      },
+      "hypotheses": [
+        "Déficit des ESPIC, compté comme celui des hôpitaux publics dans la valorisation au coût de production, mais non publié dans l’ouvrage.",
+        "Écarts de valorisation entre coûts de production (comptes de la santé) et recettes versées (ONDAM).",
+        "Dépenses comptées dans l’un des deux champs seulement (unités de soins de longue durée, exclues de la CSBM ; produits en sus et remises)."
+      ],
+      "verification": {
+        "texte": "Obtenir le déficit des ESPIC et le passage entre recettes d’assurance maladie et coûts de production retenu pour le poste des soins hospitaliers publics.",
+        "aupres_de": "DREES (bureau des comptes de la santé) ; ATIH pour les comptes financiers des ESPIC"
+      },
+      "sources": ["plfss_2026_annexe6", "drees_cns", "drees_cns_2026_ouvrage"],
+      "blocs": ["chu_chr", "ch", "espic"]
+    },
+    {
+      "id": "etat-collectivites-2021",
+      "rubrique": "inexplique",
+      "titre": "État et collectivités : pic de 2021 hors aide médicale de l’État",
+      "date": "2026-12-08",
+      "constat": "Le financement de la CSBM par l’État et les collectivités dépasse les crédits exécutés de l’AME de {ecart_2021} en 2021, contre {ecart_2022} en 2022, {ecart_2023} en 2023, {ecart_2024} en 2024 et {ecart_2025} en 2025. Le surplus de 2021 n’est pas documenté par les comptes de la santé.",
+      "montants": {
+        "ecart_2021": {
+          "libelle": "Financement par l’État et les collectivités moins AME exécutée, 2021",
+          "valeur": 0.896963,
+          "unite": "Md€",
+          "annee": 2021,
+          "statut": "calcule",
+          "source": "ccomptes_neb_2025_sante",
+          "reference": "Cour des comptes, note d’exécution budgétaire 2025 de la mission « Santé », tableau n° 11, p. 37 du PDF ; data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p00000, financeur f120.",
+          "date_controle": "2026-12-06",
+          "reprend": "-organismes.organismes[id=etat_ame].ecart_champ.par_annee.2021.ecart",
+          "methode": "Opposé de l’écart de champ de la fiche de l’AME : financement f120 de la CSBM moins « Total AME » exécuté."
+        },
+        "ecart_2022": {
+          "libelle": "Financement par l’État et les collectivités moins AME exécutée, 2022",
+          "valeur": 0.473785,
+          "unite": "Md€",
+          "annee": 2022,
+          "statut": "calcule",
+          "source": "ccomptes_neb_2025_sante",
+          "reference": "Cour des comptes, note d’exécution budgétaire 2025 de la mission « Santé », tableau n° 11, p. 37 du PDF ; data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p00000, financeur f120.",
+          "date_controle": "2026-12-06",
+          "reprend": "-organismes.organismes[id=etat_ame].ecart_champ.par_annee.2022.ecart",
+          "methode": "Opposé de l’écart de champ de la fiche de l’AME : financement f120 de la CSBM moins « Total AME » exécuté."
+        },
+        "ecart_2023": {
+          "libelle": "Financement par l’État et les collectivités moins AME exécutée, 2023",
+          "valeur": 0.446339,
+          "unite": "Md€",
+          "annee": 2023,
+          "statut": "calcule",
+          "source": "ccomptes_neb_2025_sante",
+          "reference": "Cour des comptes, note d’exécution budgétaire 2025 de la mission « Santé », tableau n° 11, p. 37 du PDF ; data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p00000, financeur f120.",
+          "date_controle": "2026-12-06",
+          "reprend": "-organismes.organismes[id=etat_ame].ecart_champ.par_annee.2023.ecart",
+          "methode": "Opposé de l’écart de champ de la fiche de l’AME : financement f120 de la CSBM moins « Total AME » exécuté."
+        },
+        "ecart_2024": {
+          "libelle": "Financement par l’État et les collectivités moins AME exécutée, 2024",
+          "valeur": 0.387613,
+          "unite": "Md€",
+          "annee": 2024,
+          "statut": "calcule",
+          "source": "ccomptes_neb_2025_sante",
+          "reference": "Cour des comptes, note d’exécution budgétaire 2025 de la mission « Santé », tableau n° 11, p. 37 du PDF ; data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p00000, financeur f120.",
+          "date_controle": "2026-12-06",
+          "reprend": "-organismes.organismes[id=etat_ame].ecart_champ.par_annee.2024.ecart",
+          "methode": "Opposé de l’écart de champ de la fiche de l’AME : financement f120 de la CSBM moins « Total AME » exécuté."
+        },
+        "ecart_2025": {
+          "libelle": "Financement par l’État et les collectivités moins AME exécutée, 2025",
+          "valeur": 0.449948,
+          "unite": "Md€",
+          "annee": 2025,
+          "statut": "calcule",
+          "source": "ccomptes_neb_2025_sante",
+          "reference": "Cour des comptes, note d’exécution budgétaire 2025 de la mission « Santé », tableau n° 11, p. 37 du PDF ; data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p00000, financeur f120.",
+          "date_controle": "2026-12-06",
+          "reprend": "-organismes.organismes[id=etat_ame].ecart_champ.par_annee.2025.ecart",
+          "methode": "Opposé de l’écart de champ de la fiche de l’AME : financement f120 de la CSBM moins « Total AME » exécuté."
+        }
+      },
+      "hypotheses": [
+        "Masques consommés à l’hôpital public et payés par les collectivités locales en 2020 et 2021, que les tableaux annexes de l’édition 2023 des comptes de la santé isolent (relevé par la note de recherche sur les financeurs, non repris dans les données).",
+        "Rupture de série en 2021 : la complémentaire santé solidaire passe du financement de l’État à celui de la Sécurité sociale.",
+        "Le reste de f120 (hôpitaux militaires, soins des invalides de guerre) varie peu d’une année à l’autre : il n’explique pas le pic."
+      ],
+      "verification": {
+        "texte": "Obtenir la composition annuelle du financeur « administrations publiques centrales et locales » (f120) de 2021 à 2025.",
+        "aupres_de": "DREES (bureau des comptes de la santé)"
+      },
+      "sources": ["drees_cns", "ccomptes_neb_2025_sante"],
+      "blocs": ["etat", "etat_ame"]
+    },
+    {
+      "id": "revisions-editions",
+      "rubrique": "a_verifier",
+      "titre": "Révisions des comptes de la santé d’une édition à l’autre",
+      "date": "2026-12-08",
+      "constat": "Toutes les années du site viennent de l’édition 2026 des comptes de la santé. La CSBM 2023 y est de {csbm_2026}, contre {csbm_prototype} dans les données du prototype d’origine ; la DCSi 2023, de {dcsi_2026} contre {dcsi_prototype}. Les montants par offreur sont aussi révisés : soins des généralistes 2024, {mg_2025} dans l’édition 2025 et {mg_2026} dans l’édition 2026.",
+      "montants": {
+        "csbm_2026": {
+          "libelle": "CSBM 2023, édition 2026",
+          "valeur": 241.333672,
+          "unite": "Md€",
+          "annee": 2023,
+          "statut": "officiel",
+          "source": "drees_cns",
+          "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p00000.",
+          "date_controle": "2026-12-06",
+          "reprend": "agregats.annees.2023.csbm.valeur"
+        },
+        "csbm_prototype": {
+          "libelle": "CSBM 2023, prototype d’origine",
+          "valeur": 249,
+          "unite": "Md€",
+          "annee": 2023,
+          "statut": "estime",
+          "source": "prototype",
+          "reference": "Prototype d’origine, data/agregats.json avant la version 0.4.0 (« Comptes de la santé 2023 », sans référence).",
+          "date_controle": null,
+          "note": "Valeur saisie dans le prototype, attribuée par son en-tête à l’édition 2024 des comptes de la santé, sans page citée."
+        },
+        "dcsi_2026": {
+          "libelle": "DCSi 2023, édition 2026",
+          "valeur": 330.354381,
+          "unite": "Md€",
+          "annee": 2023,
+          "statut": "officiel",
+          "source": "drees_cns",
+          "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), agrégat DCSi.",
+          "date_controle": "2026-12-06",
+          "reprend": "agregats.annees.2023.dcsi.valeur"
+        },
+        "dcsi_prototype": {
+          "libelle": "DCSi 2023, prototype d’origine",
+          "valeur": 325,
+          "unite": "Md€",
+          "annee": 2023,
+          "statut": "estime",
+          "source": "prototype",
+          "reference": "Prototype d’origine, data/agregats.json avant la version 0.4.0, sans référence.",
+          "date_controle": null,
+          "note": "Valeur saisie dans le prototype, sans édition ni page citées."
+        },
+        "mg_2025": {
+          "libelle": "Soins des médecins généralistes 2024, édition 2025",
+          "valeur": 11.283,
+          "unite": "Md€",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "drees_cns2025_f04",
+          "reference": "Fiche 4, tableau 4, ligne « Médecins généralistes ».",
+          "date_controle": "2026-12-07",
+          "reprend": "organismes.ensembles[id=medecins_generalistes].ecart_champ.0.valeurs.total_source"
+        },
+        "mg_2026": {
+          "libelle": "Soins des médecins généralistes 2024, édition 2026",
+          "valeur": 11.391249,
+          "unite": "Md€",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "drees_cns",
+          "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p21110_p21411.",
+          "date_controle": "2026-12-06",
+          "reprend": "organismes.ensembles[id=medecins_generalistes].ecart_champ.0.valeurs.montant_noeud"
+        }
+      },
+      "hypotheses": [
+        "Révisions de méthode et de champ décrites par l’annexe du panorama de la DREES consacrée aux révisions, que le site n’a pas encore rapprochées poste par poste.",
+        "Le prototype d’origine attribue sa CSBM 2023 à l’édition 2024 des comptes de la santé (« éd. 2024, données 2023 », sans page) : le montant n’a pas été confronté à cette publication."
+      ],
+      "verification": {
+        "texte": "Retrouver la CSBM et la DCSi 2023 publiées par les éditions 2024 et 2025, puis décomposer la révision par poste à l’aide de l’annexe sur les révisions de l’édition 2026.",
+        "aupres_de": "Publications de la DREES (panoramas 2024 à 2026) ; DREES (bureau des comptes de la santé) si l’annexe ne suffit pas"
+      },
+      "sources": ["drees_cns", "drees_cns2025_f04", "prototype"],
+      "blocs": ["perimetre.csbm", "perimetre.dcsi", "mg"]
+    },
+    {
+      "id": "ondam-csbm",
+      "rubrique": "a_verifier",
+      "titre": "ONDAM réalisé et part de la Sécurité sociale dans la CSBM",
+      "date": "2026-12-08",
+      "constat": "En 2024, l’ONDAM réalisé atteint {ondam}. Une fois retirés les indemnités journalières ({ij}), le médico-social ({medico_social}), le FIR ({fir}) et les autres prises en charge ({autres}), il reste {ondam_comparable}, contre {csbm_secu} de CSBM financée par la Sécurité sociale : {reste} ne sont pas rapprochés.",
+      "montants": {
+        "ondam": {
+          "libelle": "ONDAM réalisé, 2024",
+          "valeur": 256.4,
+          "unite": "Md€",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "ccss_2025_10",
+          "reference": "Tableau 1, ligne « ONDAM TOTAL », constat 2024.",
+          "date_controle": "2026-12-06",
+          "reprend": "agregats.annees.2024.ondam.valeur"
+        },
+        "ij": {
+          "libelle": "Indemnités journalières des soins de ville, 2024",
+          "valeur": 17.083,
+          "unite": "Md€",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "ccss_2025_06",
+          "reference": "Détail des soins de ville, ligne des indemnités journalières.",
+          "date_controle": "2026-12-06",
+          "reprend": "agregats.annees.2024.ij.valeur"
+        },
+        "medico_social": {
+          "libelle": "Sous-objectif « Établissements et services médico-sociaux », 2024",
+          "valeur": 31.2,
+          "unite": "Md€",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "ccss_2025_10",
+          "reference": "Tableau 1, ligne « Établissements et services médico-sociaux ».",
+          "date_controle": "2026-12-06",
+          "reprend": "agregats.annees.2024.ondam_sous_objectifs.valeurs.so_ms"
+        },
+        "fir": {
+          "libelle": "Sous-objectif « FIR et soutien national à l’investissement », 2024",
+          "valeur": 6.6,
+          "unite": "Md€",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "ccss_2025_10",
+          "reference": "Tableau 1, ligne « Dépenses relatives au Fonds d’intervention régional et soutien national à l’investissement ».",
+          "date_controle": "2026-12-06",
+          "reprend": "agregats.annees.2024.ondam_sous_objectifs.valeurs.so_fir"
+        },
+        "autres": {
+          "libelle": "Sous-objectif « Autres prises en charge », 2024",
+          "valeur": 3.2,
+          "unite": "Md€",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "ccss_2025_10",
+          "reference": "Tableau 1, ligne « Autres prises en charge ».",
+          "date_controle": "2026-12-06",
+          "reprend": "agregats.annees.2024.ondam_sous_objectifs.valeurs.so_autres"
+        },
+        "ondam_comparable": {
+          "libelle": "ONDAM hors indemnités journalières, médico-social, FIR et autres prises en charge, 2024",
+          "valeur": 198.317,
+          "unite": "Md€",
+          "annee": 2024,
+          "statut": "calcule",
+          "source": "ccss_2025_10",
+          "reference": "Différence des montants ci-dessus.",
+          "date_controle": "2026-12-06",
+          "methode": "ONDAM réalisé − indemnités journalières − médico-social − FIR − autres prises en charge."
+        },
+        "csbm_secu": {
+          "libelle": "CSBM financée par la Sécurité sociale, 2024",
+          "valeur": 196.553899,
+          "unite": "Md€",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "drees_cns",
+          "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p00000, financeur f110.",
+          "date_controle": "2026-12-06",
+          "reprend": "agregats.annees.2024.financement_csbm.valeurs.amo"
+        },
+        "reste": {
+          "libelle": "Reste non rapproché, 2024",
+          "valeur": 1.763101,
+          "unite": "Md€",
+          "annee": 2024,
+          "statut": "calcule",
+          "source": "ccss_2025_10",
+          "reference": "Différence des deux montants ci-dessus.",
+          "date_controle": "2026-12-06",
+          "methode": "ONDAM comparable moins CSBM financée par la Sécurité sociale. Solde de mouvements de sens contraires, non identifiés un à un."
+        }
+      },
+      "hypotheses": [
+        "Dans la CSBM, les soins hospitaliers publics sont valorisés au coût de production, déficit compris, alors que l’ONDAM retrace les versements de l’Assurance maladie (voir l’écart des hôpitaux publics ci-dessus) : ce poste joue en sens inverse du reste.",
+        "L’ONDAM « établissements de santé » comprend les unités de soins de longue durée, comptées hors CSBM (soins de longue durée de la DCSi).",
+        "Des dépenses de l’ONDAM relèvent de la prévention ou de la gouvernance dans les comptes de la santé ; à l’inverse, la complémentaire santé solidaire, financée hors ONDAM, est comptée par la DREES dans la part de la Sécurité sociale.",
+        "Les remises des laboratoires et les dépenses de crise sont traitées différemment dans les deux agrégats."
+      ],
+      "verification": {
+        "texte": "Établir un tableau de passage poste par poste entre l’ONDAM réalisé et la part de la Sécurité sociale dans la CSBM (et la DCSi), pour une année au moins.",
+        "aupres_de": "DREES (bureau des comptes de la santé) ; direction de la sécurité sociale (suivi de l’ONDAM)"
+      },
+      "sources": ["ccss_2025_10", "ccss_2025_06", "drees_cns", "drees_cns_2026_ouvrage"],
+      "blocs": ["perimetre.ondam", "perimetre.csbm", "secu", "amo"]
+    },
+    {
+      "id": "centres-sante-editions",
+      "rubrique": "a_verifier",
+      "titre": "Centres de santé : rupture entre les éditions 2025 et 2026 des comptes de la santé",
+      "date": "2026-12-08",
+      "constat": "L’édition 2026 supprime le poste des soins en centre de santé et répartit ses dépenses entre les postes de soins courants par profession. Pour 2024, l’édition 2025 publiait {edition_2025} de soins en centre de santé ; l’édition 2026 en publie {edition_2026} dans un jeu séparé, et {annee_2025} pour 2025. Dans l’édition 2025, les soins infirmiers en centre de santé atteignaient {infirmiers_2024} en 2024 ; l’édition 2026 n’en donne plus qu’une part, nettement inférieure.",
+      "montants": {
+        "edition_2025": {
+          "libelle": "Soins courants en centre de santé, 2024, édition 2025",
+          "valeur": 3.842,
+          "unite": "Md€",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "drees_cns2025_f10",
+          "reference": "Tableau 1, ligne « Soins courants (en millions d’euros) », colonne 2024, p. 1 du PDF.",
+          "date_controle": null
+        },
+        "edition_2026": {
+          "libelle": "Centres de santé (poste p21400), 2024, édition 2026",
+          "valeur": 3.925183,
+          "unite": "Md€",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "drees_cns_volume_prix_2026",
+          "reference": "Poste p21400, type « valeur », année 2024.",
+          "date_controle": null
+        },
+        "annee_2025": {
+          "libelle": "Centres de santé (poste p21400), 2025, édition 2026",
+          "valeur": 4.060377,
+          "unite": "Md€",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_cns_volume_prix_2026",
+          "reference": "Poste p21400, type « valeur », année 2025.",
+          "date_controle": null
+        },
+        "infirmiers_2024": {
+          "libelle": "Soins infirmiers en centre de santé, 2024, édition 2025",
+          "valeur": 0.193,
+          "unite": "Md€",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "drees_cns2025_f10",
+          "reference": "Tableau 2, ligne « dont infirmières », colonne « Centres », p. 2 du PDF.",
+          "date_controle": null
+        }
+      },
+      "hypotheses": [
+        "Changement de champ entre les deux éditions (stomatologie comptée avec les spécialistes dans l’édition 2025 ; soins infirmiers en centre reclassés en partie en soins de longue durée).",
+        "Révision ordinaire des données de 2024 entre deux éditions."
+      ],
+      "verification": {
+        "texte": "Obtenir, dans le champ de l’édition 2026, la série 2021-2025 des soins en centre de santé par profession et par financeur, et l’explication de la baisse des soins infirmiers en centre.",
+        "aupres_de": "DREES (bureau des comptes de la santé)"
+      },
+      "sources": ["drees_cns2025_f10", "drees_cns_volume_prix_2026", "drees_cns_2026_ouvrage"],
+      "blocs": ["mg", "ms", "dentistes", "ide", "mk", "sage_femmes", "autres_ps"]
+    },
+    {
+      "id": "ame-credits-executes",
+      "rubrique": "a_verifier",
+      "titre": "Aide médicale de l’État : crédits exécutés ou dépense facturée",
+      "date": "2026-12-08",
+      "constat": "Le site compte l’AME à ses crédits exécutés : {total_2025} en 2025, soit l’essentiel des {f120_2025} de CSBM financée par l’État et les collectivités. La dépense effective est plus élevée : en 2023, {facture_2023} facturés pour l’AME de droit commun contre {execute_2023} exécutés, et la Cour des comptes signale pour 2025 des dépenses effectives supérieures aux crédits.",
+      "montants": {
+        "total_2025": {
+          "libelle": "Total AME exécuté (programme 183), 2025",
+          "valeur": 1.20875,
+          "unite": "Md€",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "ccomptes_neb_2025_sante",
+          "reference": "Tableau n° 11, ligne « Total AME », colonne « Exécuté » 2025, p. 37 du PDF.",
+          "date_controle": "2026-12-06",
+          "reprend": "organismes.organismes[id=etat_ame].mesures.0.par_annee.2025.total_ame"
+        },
+        "f120_2025": {
+          "libelle": "CSBM financée par l’État et les collectivités, 2025",
+          "valeur": 1.658698,
+          "unite": "Md€",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_cns",
+          "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p00000, financeur f120.",
+          "date_controle": "2026-12-06",
+          "reprend": "agregats.annees.2025.financement_csbm.valeurs.etat"
+        },
+        "execute_2023": {
+          "libelle": "AME de droit commun exécutée, 2023",
+          "valeur": 1.076,
+          "unite": "Md€",
+          "annee": 2023,
+          "statut": "officiel",
+          "source": "ccomptes_neb_2025_sante",
+          "reference": "Tableau n° 11, ligne « Dont AME de droit commun », colonne « Exécuté » 2023, p. 37 du PDF.",
+          "date_controle": "2026-12-06",
+          "reprend": "organismes.organismes[id=etat_ame].mesures.0.par_annee.2023.droit_commun"
+        },
+        "facture_2023": {
+          "libelle": "AME de droit commun facturée, 2023",
+          "valeur": 1.096,
+          "unite": "Md€",
+          "annee": 2023,
+          "statut": "officiel",
+          "source": "ccomptes_neb_2025_sante",
+          "reference": "Cité par la description du champ de l’AME (data/organismes.json) ; page de la note non conservée dans l’extrait.",
+          "date_controle": null,
+          "note": "Montant cité dans les données sans extrait de la page : non contrôlé."
+        }
+      },
+      "hypotheses": [
+        "La DREES compte l’AME aux crédits exécutés dans le financement de l’État (f120) : c’est ce que suggèrent les montants, aucun texte de la DREES ne le dit.",
+        "La part avancée par l’Assurance maladie au-delà des crédits, et le complément des soins urgents, seraient alors comptés dans la part de la Sécurité sociale (f110)."
+      ],
+      "verification": {
+        "texte": "Confirmer à quel niveau (crédits exécutés ou dépense facturée) et chez quel financeur l’AME est comptée dans les comptes de la santé ; obtenir la dépense facturée de chaque année.",
+        "aupres_de": "DREES (bureau des comptes de la santé) ; direction de la sécurité sociale"
+      },
+      "sources": ["ccomptes_neb_2025_sante", "drees_cns"],
+      "blocs": ["etat", "etat_ame"]
+    },
+    {
+      "id": "etablissements-categories",
+      "rubrique": "non_disponible",
+      "titre": "Établissements de santé : produits par catégorie après 2022",
+      "date": "2026-12-07",
+      "constat": "La note de l’ATIH sur l’exercice 2023 ne publie plus les produits d’assurance maladie par catégorie d’établissement : seul leur total, {total_2023}, est repris. Les parts de 2022 (CHU, centres hospitaliers par taille, CLCC, autres ESPIC) sont donc appliquées de 2023 à 2025. Rapproché du financement par la Sécurité sociale des soins hospitaliers publics, le total de l’ATIH s’en écarte de {ecart_2021} en 2021, {ecart_2022} en 2022 et {ecart_2023} en 2023.",
+      "montants": {
+        "total_2023": {
+          "libelle": "Produits versés par l’assurance maladie, établissements publics et privés à but non lucratif, 2023",
+          "valeur": 86,
+          "unite": "Md€",
+          "annee": 2023,
+          "statut": "officiel",
+          "source": "atih_cf_2023",
+          "reference": "Partie 7 de la note « Situation financière des établissements de santé en 2023 ».",
+          "date_controle": "2026-12-07",
+          "reprend": "organismes.ensembles[id=hopitaux_publics].total_source.3.valeurs.produits_assurance_maladie"
+        },
+        "ecart_2021": {
+          "libelle": "Écart ATIH − CSBM, 2021",
+          "valeur": -0.72539,
+          "unite": "Md€",
+          "annee": 2021,
+          "statut": "calcule",
+          "source": "atih_cf_2021",
+          "reference": "Écart de champ de l’ensemble « hôpitaux publics » (data/organismes.json).",
+          "date_controle": "2026-12-06",
+          "reprend": "organismes.ensembles[id=hopitaux_publics].ecart_champ.0.valeurs.ecart",
+          "methode": "Produits de l’ATIH moins financement Sécurité sociale du poste p11000."
+        },
+        "ecart_2022": {
+          "libelle": "Écart ATIH − CSBM, 2022",
+          "valeur": 1.689706,
+          "unite": "Md€",
+          "annee": 2022,
+          "statut": "calcule",
+          "source": "atih_cf_2022",
+          "reference": "Écart de champ de l’ensemble « hôpitaux publics » (data/organismes.json).",
+          "date_controle": "2026-12-06",
+          "reprend": "organismes.ensembles[id=hopitaux_publics].ecart_champ.1.valeurs.ecart",
+          "methode": "Produits de l’ATIH moins financement Sécurité sociale du poste p11000."
+        },
+        "ecart_2023": {
+          "libelle": "Écart ATIH − CSBM, 2023",
+          "valeur": -0.008968,
+          "unite": "Md€",
+          "annee": 2023,
+          "statut": "calcule",
+          "source": "atih_cf_2023",
+          "reference": "Écart de champ de l’ensemble « hôpitaux publics » (data/organismes.json).",
+          "date_controle": "2026-12-07",
+          "reprend": "organismes.ensembles[id=hopitaux_publics].ecart_champ.2.valeurs.ecart",
+          "methode": "Produits de l’ATIH moins financement Sécurité sociale du poste p11000."
+        }
+      },
+      "hypotheses": [
+        "Les parts des catégories bougent peu d’une année à l’autre ; l’erreur introduite par leur report reste inconnue.",
+        "L’écart de champ change de signe en 2022 : périmètre des établissements répondants différent d’une note à l’autre (1 221 en 2022, 1 209 en 2023)."
+      ],
+      "verification": {
+        "texte": "Rechercher les produits par catégorie d’établissement de 2023 à 2025 (notes de l’ATIH sur 2024 et 2025, données ScanSanté).",
+        "aupres_de": "ATIH"
+      },
+      "sources": ["atih_cf_2021", "atih_cf_2022", "atih_cf_2023", "drees_cns"],
+      "blocs": [
+        "chu_chr",
+        "ch",
+        "espic",
+        "ch_moins_20",
+        "ch_20_70",
+        "ch_70_150",
+        "ch_plus_150",
+        "espic_hors_clcc",
+        "clcc"
+      ]
+    },
+    {
+      "id": "parts-2025-reportees",
+      "rubrique": "non_disponible",
+      "titre": "AP-HP, autres CHR et groupes de cliniques : parts de 2024 reportées en 2025",
+      "date": "2026-12-07",
+      "constat": "Le poids de l’AP-HP dans les recettes des hôpitaux publics ({aphp_2024} en 2024) et les parts des groupes de cliniques dans le chiffre d’affaires des cliniques sont reportés de 2024 à 2025 : la DREES ne publie la situation financière des hôpitaux publics et des cliniques de 2025 que dans l’édition 2027 des « Établissements de santé ».",
+      "montants": {
+        "aphp_2024": {
+          "libelle": "Poids de l’AP-HP dans les recettes des hôpitaux publics, 2024",
+          "valeur": 0.092,
+          "unite": "part",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "drees_es2026_f25",
+          "reference": "Tableau « Excédent ou déficit des hôpitaux publics ».",
+          "date_controle": "2026-12-07",
+          "reprend": "organismes.organismes[id=aphp].parts.3.valeur"
+        }
+      },
+      "hypotheses": ["Les poids évoluent lentement : le report d’un an introduit une erreur faible, non mesurée."],
+      "verification": {
+        "texte": "Reprendre les poids et les parts de 2025 à la parution de l’édition 2027 des « Établissements de santé » et des documents annuels des groupes.",
+        "aupres_de": "Publications de la DREES et des groupes de cliniques"
+      },
+      "sources": ["drees_es2026_f25", "drees_es2026_f26"],
+      "blocs": ["chu_chr", "chu_aphp", "cliniques", "ramsay_sante", "elsan", "vivalto_sante", "almaviva_sante"]
+    },
+    {
+      "id": "generalistes-mep",
+      "rubrique": "non_disponible",
+      "titre": "Médecins généralistes : rupture de série des médecins à expertise particulière en 2024",
+      "date": "2026-12-07",
+      "constat": "Les comptes de la santé ne distinguent les médecins à expertise particulière qu’à partir des données 2024 : {part_cns_2024} des soins des généralistes en 2024. Pour 2021 à 2023, le site reprend leur part dans les honoraires publiés par l’Assurance Maladie, d’un autre champ : {part_honoraires_2023} en 2023, et {part_honoraires_2024} en 2024 selon la même source.",
+      "montants": {
+        "part_cns_2024": {
+          "libelle": "Part des médecins à expertise particulière, comptes de la santé, 2024",
+          "valeur": 0.054152,
+          "unite": "part",
+          "annee": 2024,
+          "statut": "calcule",
+          "source": "drees_cns2025_f04",
+          "reference": "Fiche 4 des comptes de la santé (édition 2025), tableau 4, ligne des médecins à expertise particulière.",
+          "date_controle": "2026-12-07",
+          "reprend": "organismes.organismes[id=mg_mep].parts.3.valeur",
+          "methode": "Soins des médecins à expertise particulière ÷ soins de l’ensemble des généralistes."
+        },
+        "part_honoraires_2023": {
+          "libelle": "Part des médecins à expertise particulière, honoraires, 2023",
+          "valeur": 0.069576,
+          "unite": "part",
+          "annee": 2023,
+          "statut": "calcule",
+          "source": "ameli_honoraires",
+          "reference": "Honoraires des médecins généralistes libéraux, lignes France entière.",
+          "date_controle": "2026-12-07",
+          "reprend": "organismes.organismes[id=mg_mep].parts.2.valeur",
+          "methode": "Honoraires des médecins à expertise particulière ÷ honoraires de l’ensemble des généralistes libéraux."
+        },
+        "part_honoraires_2024": {
+          "libelle": "Part des médecins à expertise particulière, honoraires, 2024",
+          "valeur": 0.065174,
+          "unite": "part",
+          "annee": 2024,
+          "statut": "calcule",
+          "source": "ameli_honoraires",
+          "reference": "Honoraires des médecins généralistes libéraux, lignes France entière ; part calculée.",
+          "date_controle": "2026-12-07",
+          "methode": "Honoraires des médecins à expertise particulière ÷ honoraires de l’ensemble des généralistes libéraux."
+        }
+      },
+      "hypotheses": [
+        "L’écart entre les deux sources tient au champ (honoraires seuls, contre soins des comptes de la santé avec contrats, forfaits et centres de santé) ; la série du site est rompue en 2024."
+      ],
+      "verification": {
+        "texte": "Rechercher, dans le champ des comptes de la santé, la part des médecins à expertise particulière pour 2021 à 2023.",
+        "aupres_de": "DREES (bureau des comptes de la santé)"
+      },
+      "sources": ["drees_cns2025_f04", "ameli_honoraires"],
+      "blocs": ["mg", "mg_mep", "mg_hors_mep"]
+    },
+    {
+      "id": "complementaires-2025",
+      "rubrique": "non_disponible",
+      "titre": "Organismes complémentaires : comptes de 2025 non publiés",
+      "date": "2026-12-08",
+      "constat": "Les prestations inscrites dans les comptes des organismes complémentaires dépassent leur financement de la CSBM de {ecart_2024} en 2024 (prestations hors CSBM, organismes hors champ des comptes de la santé). Les comptes de 2025 ne sont pas encore publiés : l’écart ne peut pas être calculé pour la dernière année.",
+      "montants": {
+        "ecart_2024": {
+          "libelle": "Prestations des comptes des organismes complémentaires moins CSBM financée par eux, 2024",
+          "valeur": 4.476833,
+          "unite": "Md€",
+          "annee": 2024,
+          "statut": "calcule",
+          "source": "drees_oc_comptes",
+          "reference": "Écart de champ de l’ensemble « organismes complémentaires » (data/organismes.json).",
+          "date_controle": "2026-12-06",
+          "reprend": "organismes.ensembles[id=complementaires].ecart_champ_prestations_oc.par_annee.2024.ecart",
+          "methode": "Prestations (poste 2.1) moins financement f200 de la CSBM."
+        }
+      },
+      "hypotheses": ["L’écart, stable depuis 2023, devrait le rester en 2025."],
+      "verification": {
+        "texte": "Reprendre les comptes détaillés de 2025 à la parution du prochain rapport annuel de la DREES sur la situation financière des organismes complémentaires.",
+        "aupres_de": "Publications de la DREES"
+      },
+      "sources": ["drees_oc_comptes", "drees_cns"],
+      "blocs": ["amc", "amc_mutuelles", "amc_ip", "amc_ea"]
+    },
+    {
+      "id": "regimes-prestations",
+      "rubrique": "non_disponible",
+      "titre": "Régimes d’assurance maladie : prestations en nature par régime non publiées",
+      "date": "2026-12-08",
+      "constat": "La part de chaque régime dans la colonne des financeurs vient de ses charges dans la branche maladie, d’un champ plus large que la CSBM : en 2024, les charges nettes de la branche dépassent de {ecart_2024} la CSBM financée par la Sécurité sociale. Aucune source en ligne ne donne les prestations en nature ni l’ONDAM par régime.",
+      "montants": {
+        "ecart_2024": {
+          "libelle": "Charges nettes de la branche maladie moins CSBM financée par la Sécurité sociale, 2024",
+          "valeur": 56.459101,
+          "unite": "Md€",
+          "annee": 2024,
+          "statut": "calcule",
+          "source": "ccss_2026_10",
+          "reference": "Écart de champ de l’ensemble « régimes » (data/organismes.json).",
+          "date_controle": "2026-12-06",
+          "reprend": "organismes.ensembles[id=regimes_maladie].ecart_champ.3.valeurs.ecart",
+          "methode": "Charges nettes de la branche maladie (CCSS) moins financement f110 de la CSBM."
+        }
+      },
+      "hypotheses": [
+        "Les régimes n’ont pas la même structure de dépenses (âge des assurés, indemnités journalières, invalidité) : la clé actuelle surestime sans doute la part des régimes à forte invalidité ou à fortes indemnités journalières.",
+        "Les dépenses AT-MP, comprises dans la part de la Sécurité sociale, relèvent surtout du régime général."
+      ],
+      "verification": {
+        "texte": "Rechercher les prestations en nature de chaque régime (rapports annuels des caisses, sur des sites non accessibles depuis l’environnement de travail) ou une ventilation de l’ONDAM par régime.",
+        "aupres_de": "Caisses des régimes ; direction de la sécurité sociale"
+      },
+      "sources": ["ccss_2026_10", "drees_cns"],
+      "blocs": ["amo", "amo_rg", "amo_msa", "amo_rs"]
+    }
+  ]
+}

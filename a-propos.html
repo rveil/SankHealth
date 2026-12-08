@@ -19,7 +19,7 @@
         <span class="surtitre">Les flux financiers de la santé en France · Documentation</span>
         <a class="doc-retour" href="index.html">← Retour au diagramme</a>
       </div>
-      <nav class="doc-nav" aria-label="Documentation"><ul><li><a href="lisez-moi.html">Lisez-moi</a></li><li><a href="guide.html">Guide d’utilisation</a></li><li><a href="sources-et-methodes.html">Sources et méthodes</a></li><li><a href="limites.html">Limites</a></li><li><a href="versions.html">Versions</a></li><li><a href="a-propos.html" aria-current="page">À propos</a></li></ul></nav>
+      <nav class="doc-nav" aria-label="Documentation"><ul><li><a href="lisez-moi.html">Lisez-moi</a></li><li><a href="guide.html">Guide d’utilisation</a></li><li><a href="sources-et-methodes.html">Sources et méthodes</a></li><li><a href="limites.html">Limites</a></li><li><a href="ecarts.html">Écarts et incohérences</a></li><li><a href="versions.html">Versions</a></li><li><a href="a-propos.html" aria-current="page">À propos</a></li></ul></nav>
     </div>
   </header>
   <main id="contenu">
@@ -28,7 +28,7 @@
     <p>Travail réalisé à titre personnel. Il n’engage aucune institution.</p>
 
     <h2 id="objet">Objet du site</h2>
-    <p>Ce site propose une lecture, sous forme de diagramme de Sankey, des flux financiers de la santé en France : qui finance la dépense, qui la reçoit et ce que les offreurs de soins en font. Il n’utilise que des données publiques. Chaque chiffre affiche sa source, son millésime et son statut. Voir le <a href="lisez-moi.html">Lisez-moi</a> pour la note de lecture et <a href="sources-et-methodes.html">Sources et méthodes</a> pour l’origine des chiffres.</p>
+    <p>Ce site propose une lecture, sous forme de diagramme de Sankey, des flux financiers de la santé en France : qui finance la dépense, qui la reçoit et ce que les offreurs de soins en font. Il n’utilise que des données publiques. Chaque chiffre affiche sa source, son millésime et son statut. Il s’appuie sur <span data-donnee="nb-sources">…</span> sources de <span data-donnee="nb-organismes">…</span> organismes, principalement <span data-donnee="sources-principales">…</span>. Voir le <a href="lisez-moi.html">Lisez-moi</a> pour la note de lecture, <a href="sources-et-methodes.html">Sources et méthodes</a> pour l’origine des chiffres et leurs vérifications, et <a href="ecarts.html">Écarts et incohérences</a> pour ce qui reste à expliquer.</p>
 
     <h2 id="version">Version</h2>
     <p>Version <span data-donnee="version">—</span>, mise à jour le <span data-donnee="mise-a-jour-longue">—</span>. Le journal des modifications est dans le fichier <a href="https://github.com/rveil/SankHealth/blob/main/JOURNAL.md">JOURNAL.md</a> du dépôt.</p>
@@ -55,7 +55,7 @@
         <tr><th scope="row">Insee</th><td>Les informations de l’Insee sont diffusées sous la Licence Ouverte 2.0 (Etalab), à condition de mentionner la source sous la forme « Source : Insee », la date de dernière mise à jour des données lorsqu’elle est connue, et de ne pas altérer le sens des informations (page « Mentions légales et crédits », mise à jour le 13 avril 2026). Voir les <a href="https://www.insee.fr/fr/information/2008466">mentions légales de l’Insee</a>.</td></tr>
       </tbody>
     </table></div>
-    <p>Les autres sources citées dans les fiches (organismes professionnels, caisses de retraite, douanes, OCDE) n’ont pas été examinées sous cet angle. Les chiffres du site sont des reprises ou des dérivés de ces publications ; ils ne se substituent pas à elles.</p>
+    <p>Les sources des autres organismes du registre (<span data-donnee="autres-organismes">…</span>) n’ont pas été examinées ici sous cet angle ; pour certaines (ATIH, Assurance Maladie, CHU, groupes de cliniques), les conditions relevées sont recopiées dans les fichiers LISEZMOI du dossier <code>sources</code> du dépôt. Les chiffres du site sont des reprises ou des dérivés de ces publications ; ils ne se substituent pas à elles.</p>
 
     <h2 id="composants">Composants tiers embarqués</h2>
     <p>Le site n’appelle aucun service extérieur : les composants suivants sont copiés dans le dépôt.</p>

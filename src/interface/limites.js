@@ -16,9 +16,9 @@ export function Limites({ textes, fermer }) {
       </div>
       <div class="corps">
         <p class="texte">${L.introduction}</p>
-        <p class="texte">Pour savoir d’où vient chaque chiffre : <a href="sources-et-methodes.html">Sources et méthodes</a> ; pour lire le diagramme : <a href="lisez-moi.html">Lisez-moi</a>.</p>
+        <p class="texte">Pour savoir d’où vient chaque chiffre\u00a0: <a href="sources-et-methodes.html">Sources et méthodes</a>\u00a0; pour les écarts que le site ne sait pas encore expliquer\u00a0: <a href="ecarts.html">Écarts et incohérences</a>\u00a0; pour lire le diagramme\u00a0: <a href="lisez-moi.html">Lisez-moi</a>.</p>
         <ul class="limites">
-          ${L.points.map(p => html`<li><strong>${p.titre}.</strong> ${p.texte}</li>`)}
+          ${L.points.map(p => html`<li><strong>${p.titre}.</strong> ${p.texte}${p.renvoi ? html` Voir aussi\u00a0: <a href=${p.renvoi.page}>${p.renvoi.libelle}</a>.` : null}</li>`)}
         </ul>
       </div>
   <//>`;

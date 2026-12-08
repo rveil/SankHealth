@@ -2134,7 +2134,13 @@
           "source": "ccomptes_neb_2025_sante",
           "reference": "Cour des comptes, mission « Santé », note d’analyse de l’exécution budgétaire 2025, tableau n° 11 « Évolution des dépenses d’intervention du programme 183 », colonne « Exécuté » de chaque année, lignes « Dont AME de droit commun », « Dont soins urgents » et « Total AME », p. 37 du PDF.",
           "date_controle": "2026-12-06",
-          "note": "Millésimes 2021 à 2025 issus d’un même tableau. Le « Total AME » comprend aussi les autres dispositifs (autres AME, FIVA) ; il est repris tel que publié."
+          "note": "Millésimes 2021 à 2025 issus d’un même tableau. Le « Total AME » comprend aussi les autres dispositifs (ligne « Dont autres AME ») ; il est repris tel que publié. Le FIVA n’entre que dans la ligne « Total » du programme, non reprise.",
+          "verifications": [
+            {
+              "source": "drees_cns",
+              "controle": "Crédits exécutés rapprochés du financement de la CSBM par les administrations publiques centrales et locales (f120) : écart de champ affiché (ecart_champ), non rapproché."
+            }
+          ]
         }
       ],
       "ecart_champ": {
@@ -2151,7 +2157,7 @@
         "source": "ccomptes_neb_2025_sante",
         "reference": "Cour des comptes, note d’exécution budgétaire 2025 de la mission « Santé », tableau n° 11, p. 37 du PDF. Nœud : data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p00000, financeurs f120 ; années 2021 à 2025. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
         "date_controle": "2026-12-06",
-        "methode": "Total AME exécuté (programme 183) moins financement de la CSBM par les administrations publiques centrales et locales (DREES, f120). Champs différents : l’AME comprend des dépenses hors CSBM (FIVA, autres dispositifs) et la CSBM de l’État comprend d’autres dépenses que l’AME ; l’écart n’est pas rapproché."
+        "methode": "Total AME exécuté (programme 183) moins financement de la CSBM par les administrations publiques centrales et locales (DREES, f120). Champs différents : l’AME comprend des dépenses hors CSBM (autres dispositifs) et la CSBM de l’État comprend d’autres dépenses que l’AME ; l’écart n’est pas rapproché."
       },
       "champ_court": "crédits exécutés du programme 183",
       "principal": ["total_ame"]
@@ -2303,7 +2309,13 @@
           "source": "drees_oc_comptes",
           "reference": "DREES, jeu « organismes_complementaires_comptes_detailles » (rapport annuel sur la situation financière des organismes complémentaires, mis à jour le 16 décembre 2025), organismes : Mutuelles ; contrats : Ensemble ; codes de poste 1.1, 1.2, 2.1, 2.2, 2.3, 2.4, 2.5, 3 ; années 2021 à 2024. Extrait conservé dans sources/drees-oc/.",
           "date_controle": "2026-12-06",
-          "note": "Comptes des organismes qui couvrent le risque santé (cotisations collectées, prestations, frais, résultat technique). Non publié pour 2025."
+          "note": "Comptes des organismes qui couvrent le risque santé (cotisations collectées, prestations, frais, résultat technique). Non publié pour 2025.",
+          "verifications": [
+            {
+              "source": "drees_cns",
+              "controle": "Prestations rapprochées du financement de la CSBM par la famille (f210) : écart de champ affiché (ecart_champ), non réparti."
+            }
+          ]
         },
         {
           "objet": "comptes_oc_par_contrat",
@@ -2506,7 +2518,13 @@
           "source": "drees_oc_comptes",
           "reference": "DREES, jeu « organismes_complementaires_comptes_detailles » (rapport annuel sur la situation financière des organismes complémentaires, mis à jour le 16 décembre 2025), organismes : Institutions de prévoyance ; contrats : Ensemble ; codes de poste 1.1, 1.2, 2.1, 2.2, 2.3, 2.4, 2.5, 3 ; années 2021 à 2024. Extrait conservé dans sources/drees-oc/.",
           "date_controle": "2026-12-06",
-          "note": "Comptes des organismes qui couvrent le risque santé (cotisations collectées, prestations, frais, résultat technique). Non publié pour 2025."
+          "note": "Comptes des organismes qui couvrent le risque santé (cotisations collectées, prestations, frais, résultat technique). Non publié pour 2025.",
+          "verifications": [
+            {
+              "source": "drees_cns",
+              "controle": "Prestations rapprochées du financement de la CSBM par la famille (f220) : écart de champ affiché (ecart_champ), non réparti."
+            }
+          ]
         },
         {
           "objet": "comptes_oc_par_contrat",
@@ -2709,7 +2727,13 @@
           "source": "drees_oc_comptes",
           "reference": "DREES, jeu « organismes_complementaires_comptes_detailles » (rapport annuel sur la situation financière des organismes complémentaires, mis à jour le 16 décembre 2025), organismes : Entreprises d'assurance ; contrats : Ensemble ; codes de poste 1.1, 1.2, 2.1, 2.2, 2.3, 2.4, 2.5, 3 ; années 2021 à 2024. Extrait conservé dans sources/drees-oc/.",
           "date_controle": "2026-12-06",
-          "note": "Comptes des organismes qui couvrent le risque santé (cotisations collectées, prestations, frais, résultat technique). Non publié pour 2025."
+          "note": "Comptes des organismes qui couvrent le risque santé (cotisations collectées, prestations, frais, résultat technique). Non publié pour 2025.",
+          "verifications": [
+            {
+              "source": "drees_cns",
+              "controle": "Prestations rapprochées du financement de la CSBM par la famille (f230) : écart de champ affiché (ecart_champ), non réparti."
+            }
+          ]
         },
         {
           "objet": "comptes_oc_par_contrat",
@@ -6219,7 +6243,13 @@
           "statut": "officiel",
           "source": "ccss_2023_09",
           "reference": "CCSS, rapport de septembre 2023, tableau 14 « Charges et produits de la branche maladie tous régimes (2021-2024), avant mesures nouvelles du PLFSS 2024 », colonne 2021, p. 27 du PDF ; ligne « Charges nettes ».",
-          "date_controle": "2026-12-06"
+          "date_controle": "2026-12-06",
+          "verifications": [
+            {
+              "source": "drees_cns",
+              "controle": "Rapproché du financement de la CSBM par la Sécurité sociale (f110) : écart de champ affiché (ecart_champ), non rapproché ligne à ligne."
+            }
+          ]
         },
         {
           "valeurs": {"total": 242.178},
@@ -6228,7 +6258,13 @@
           "statut": "officiel",
           "source": "ccss_2024_10",
           "reference": "CCSS, rapport de octobre 2024, tableau 9 « Charges et produits de la branche maladie tous régimes (2021-2025) », colonne 2022, p. 18 du PDF ; ligne « Charges nettes ».",
-          "date_controle": "2026-12-06"
+          "date_controle": "2026-12-06",
+          "verifications": [
+            {
+              "source": "drees_cns",
+              "controle": "Rapproché du financement de la CSBM par la Sécurité sociale (f110) : écart de champ affiché (ecart_champ), non rapproché ligne à ligne."
+            }
+          ]
         },
         {
           "valeurs": {"total": 243.967},
@@ -6237,7 +6273,13 @@
           "statut": "officiel",
           "source": "ccss_2025_10",
           "reference": "CCSS, rapport de octobre 2025, tableau 10 « Dépenses, recettes et solde de la branche maladie (2023-2026) », colonne 2023, p. 23 du PDF ; ligne « Charges nettes ».",
-          "date_controle": "2026-12-06"
+          "date_controle": "2026-12-06",
+          "verifications": [
+            {
+              "source": "drees_cns",
+              "controle": "Rapproché du financement de la CSBM par la Sécurité sociale (f110) : écart de champ affiché (ecart_champ), non rapproché ligne à ligne."
+            }
+          ]
         },
         {
           "valeurs": {"total": 253.013},
@@ -6246,7 +6288,13 @@
           "statut": "officiel",
           "source": "ccss_2026_10",
           "reference": "CCSS, rapport de octobre 2026, tableau 10 « Charges, produits et solde de la branche maladie (2024-2027) », colonne 2024, p. 27 du PDF ; ligne « Charges nettes ».",
-          "date_controle": "2026-12-06"
+          "date_controle": "2026-12-06",
+          "verifications": [
+            {
+              "source": "drees_cns",
+              "controle": "Rapproché du financement de la CSBM par la Sécurité sociale (f110) : écart de champ affiché (ecart_champ), non rapproché ligne à ligne."
+            }
+          ]
         },
         {
           "valeurs": {"total": 262.617},
@@ -6255,7 +6303,13 @@
           "statut": "officiel",
           "source": "ccss_2026_10",
           "reference": "CCSS, rapport de octobre 2026, tableau 10 « Charges, produits et solde de la branche maladie (2024-2027) », colonne 2025, p. 27 du PDF ; ligne « Charges nettes ».",
-          "date_controle": "2026-12-06"
+          "date_controle": "2026-12-06",
+          "verifications": [
+            {
+              "source": "drees_cns",
+              "controle": "Rapproché du financement de la CSBM par la Sécurité sociale (f110) : écart de champ affiché (ecart_champ), non rapproché ligne à ligne."
+            }
+          ]
         }
       ],
       "decomposition_total_source": [
@@ -6565,7 +6619,13 @@
         "statut": "officiel",
         "source": "drees_oc_comptes",
         "reference": "DREES, jeu « organismes_complementaires_comptes_detailles » (rapport annuel sur la situation financière des organismes complémentaires, mis à jour le 16 décembre 2025), organismes : Ensemble ; contrats : Ensemble ; codes de poste 1.1, 1.2, 2.1, 2.2, 2.3, 2.4, 2.5, 3 ; années 2021 à 2024. Extrait conservé dans sources/drees-oc/.",
-        "date_controle": "2026-12-06"
+        "date_controle": "2026-12-06",
+        "verifications": [
+          {
+            "source": "drees_cns",
+            "controle": "Prestations rapprochées du financement de la CSBM par les organismes complémentaires (f200) : écart de champ affiché (ecart_champ_prestations_oc), non réparti."
+          }
+        ]
       },
       "ecart_champ_prestations_oc": {
         "par_annee": {
@@ -6659,7 +6719,13 @@
           "statut": "officiel",
           "source": "atih_cf_2021",
           "reference": "ATIH, note d’analyse des comptes financiers 2021, comptes financiers 2021, tableau « Champ complet » de l’annexe 1 (méthodologie), lignes « Publics », « EBNL » et « TOTAL », colonne « Produits Assurance Maladie », p. 21 du PDF.",
-          "date_controle": "2026-12-06"
+          "date_controle": "2026-12-06",
+          "verifications": [
+            {
+              "source": "drees_cns",
+              "controle": "Rapproché du financement par la Sécurité sociale du poste « Soins hospitaliers publics » (p11000) : écart de champ affiché (ecart_champ), non rapproché ligne à ligne."
+            }
+          ]
         },
         {
           "valeurs": {"produits_assurance_maladie": 82.325, "dont_publics": 70.403, "dont_ebnl": 11.921},
@@ -6668,7 +6734,13 @@
           "statut": "officiel",
           "source": "atih_cf_2022",
           "reference": "ATIH, note d’analyse des comptes financiers 2022, comptes financiers 2022, tableau « Champ complet » de l’annexe 1 (méthodologie), lignes « Publics », « EBNL » et « TOTAL », colonne « Produits Assurance Maladie », p. 27 du PDF.",
-          "date_controle": "2026-12-06"
+          "date_controle": "2026-12-06",
+          "verifications": [
+            {
+              "source": "drees_cns",
+              "controle": "Rapproché du financement par la Sécurité sociale du poste « Soins hospitaliers publics » (p11000) : écart de champ affiché (ecart_champ), non rapproché ligne à ligne."
+            }
+          ]
         },
         {
           "valeurs": {"produits_assurance_maladie": 86},
@@ -6678,6 +6750,12 @@
           "source": "atih_cf_2023",
           "reference": "ATIH, « Situation financière des établissements de santé en 2023 » (15 janvier 2026), partie 7, p. 9 du PDF : produits versés par l’assurance maladie (titre 1) « 86,0 milliards d'euros » ; périmètre : 1 209 établissements, environ 97 % de la masse financière du secteur public et 96 % de celle du secteur privé à but non lucratif (encadré « Sources et méthodologie », p. 17 du PDF).",
           "date_controle": "2026-12-07",
+          "verifications": [
+            {
+              "source": "drees_cns",
+              "controle": "Rapproché du financement par la Sécurité sociale du poste « Soins hospitaliers publics » (p11000) : écart de champ affiché (ecart_champ), non rapproché ligne à ligne."
+            }
+          ],
           "note": "La note sur l’exercice 2023 ne publie plus le tableau « Champ complet » par catégorie : ni la répartition entre établissements publics et privés à but non lucratif, ni celle entre CHU, centres hospitaliers, CLCC et autres ESPIC. Son périmètre (1 209 établissements) diffère de celui de 2022 (1 221) ; la hausse de 6,1 % qu’elle publie porte sur un champ constant de 1 029 établissements."
         }
       ],
@@ -6765,7 +6843,17 @@
           "statut": "officiel",
           "source": "drees_cns2026_f12",
           "reference": "DREES, Les dépenses de santé en 2025 (édition 2026), fiche 12 « Les soins des médecins spécialistes », tableau 1 « Consommation de soins courants de médecins spécialistes en ville (hors médecins généralistes) », ligne « Soins des médecins spécialistes (en millions d’euros) », p. 1 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/cns-2026-fiche12-extrait.txt.",
-          "date_controle": "2026-12-07"
+          "date_controle": "2026-12-07",
+          "verifications": [
+            {
+              "source": "drees_cns",
+              "controle": "Avec l’imagerie (p22200), égal au montant du nœud à l’arrondi près (ecart_champ)."
+            },
+            {
+              "source": "ameli_honoraires",
+              "controle": "Honoraires des spécialistes libéraux : écart de champ affiché (ecart_champ_assurance_maladie) ; rapprochement d’ordre de grandeur en 2025."
+            }
+          ]
         },
         {
           "valeurs": {"soins_specialistes_hors_imagerie": 10.012},
@@ -6774,7 +6862,17 @@
           "statut": "officiel",
           "source": "drees_cns2026_f12",
           "reference": "DREES, Les dépenses de santé en 2025 (édition 2026), fiche 12 « Les soins des médecins spécialistes », tableau 1 « Consommation de soins courants de médecins spécialistes en ville (hors médecins généralistes) », ligne « Soins des médecins spécialistes (en millions d’euros) », p. 1 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/cns-2026-fiche12-extrait.txt.",
-          "date_controle": "2026-12-07"
+          "date_controle": "2026-12-07",
+          "verifications": [
+            {
+              "source": "drees_cns",
+              "controle": "Avec l’imagerie (p22200), égal au montant du nœud à l’arrondi près (ecart_champ)."
+            },
+            {
+              "source": "ameli_honoraires",
+              "controle": "Honoraires des spécialistes libéraux : écart de champ affiché (ecart_champ_assurance_maladie) ; rapprochement d’ordre de grandeur en 2025."
+            }
+          ]
         },
         {
           "valeurs": {"soins_specialistes_hors_imagerie": 10.624},
@@ -6783,7 +6881,17 @@
           "statut": "officiel",
           "source": "drees_cns2026_f12",
           "reference": "DREES, Les dépenses de santé en 2025 (édition 2026), fiche 12 « Les soins des médecins spécialistes », tableau 1 « Consommation de soins courants de médecins spécialistes en ville (hors médecins généralistes) », ligne « Soins des médecins spécialistes (en millions d’euros) », p. 1 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/cns-2026-fiche12-extrait.txt.",
-          "date_controle": "2026-12-07"
+          "date_controle": "2026-12-07",
+          "verifications": [
+            {
+              "source": "drees_cns",
+              "controle": "Avec l’imagerie (p22200), égal au montant du nœud à l’arrondi près (ecart_champ)."
+            },
+            {
+              "source": "ameli_honoraires",
+              "controle": "Honoraires des spécialistes libéraux : écart de champ affiché (ecart_champ_assurance_maladie) ; rapprochement d’ordre de grandeur en 2025."
+            }
+          ]
         },
         {
           "valeurs": {"soins_specialistes_hors_imagerie": 11.255},
@@ -6792,7 +6900,17 @@
           "statut": "officiel",
           "source": "drees_cns2026_f12",
           "reference": "DREES, Les dépenses de santé en 2025 (édition 2026), fiche 12 « Les soins des médecins spécialistes », tableau 1 « Consommation de soins courants de médecins spécialistes en ville (hors médecins généralistes) », ligne « Soins des médecins spécialistes (en millions d’euros) », p. 1 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/cns-2026-fiche12-extrait.txt.",
-          "date_controle": "2026-12-07"
+          "date_controle": "2026-12-07",
+          "verifications": [
+            {
+              "source": "drees_cns",
+              "controle": "Avec l’imagerie (p22200), égal au montant du nœud à l’arrondi près (ecart_champ)."
+            },
+            {
+              "source": "ameli_honoraires",
+              "controle": "Honoraires des spécialistes libéraux : écart de champ affiché (ecart_champ_assurance_maladie) ; rapprochement d’ordre de grandeur en 2025."
+            }
+          ]
         },
         {
           "valeurs": {"soins_specialistes_hors_imagerie": 11.784},
@@ -6801,7 +6919,17 @@
           "statut": "officiel",
           "source": "drees_cns2026_f12",
           "reference": "DREES, Les dépenses de santé en 2025 (édition 2026), fiche 12 « Les soins des médecins spécialistes », tableau 1 « Consommation de soins courants de médecins spécialistes en ville (hors médecins généralistes) », ligne « Soins des médecins spécialistes (en millions d’euros) », p. 1 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/cns-2026-fiche12-extrait.txt.",
-          "date_controle": "2026-12-07"
+          "date_controle": "2026-12-07",
+          "verifications": [
+            {
+              "source": "drees_cns",
+              "controle": "Avec l’imagerie (p22200), égal au montant du nœud à l’arrondi près (ecart_champ)."
+            },
+            {
+              "source": "ameli_honoraires",
+              "controle": "Honoraires des spécialistes libéraux : écart de champ affiché (ecart_champ_assurance_maladie) ; rapprochement d’ordre de grandeur en 2025."
+            }
+          ]
         }
       ],
       "ecart_champ": [
@@ -6869,6 +6997,12 @@
           "annee": 2021,
           "statut": "calcule",
           "source": "drees_cns2024_f05",
+          "verifications": [
+            {
+              "source": "drees_cns2026_f12",
+              "controle": "Total comparable rapproché du total de l’édition 2026 pour la même année ; écart non réparti."
+            }
+          ],
           "reference": "DREES, Les dépenses de santé en 2023 (édition 2024), fiche 5 « Les soins des médecins spécialistes », tableau 3 « Décomposition par spécialités des montants des soins courants des médecins spécialistes en ville (hors médecins généralistes) », colonne « 2021 » des niveaux, lignes « Total médecins spécialistes (hors médecins généralistes) », « Imagerie médicale », « Anatomocytopathologie », « Chirurgie orale, maxillo-faciale et stomatologie », « Spécialités « non classées ailleurs » », p. 5 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/cns-2024-fiche05-extrait.txt. Édition 2026 : DREES, Les dépenses de santé en 2025 (édition 2026), fiche 12 « Les soins des médecins spécialistes », tableau 1, ligne « Soins des médecins spécialistes (en millions d’euros) », colonne « 2021 », p. 1 du PDF.",
           "date_controle": "2026-12-07",
           "methode": "Total du tableau par spécialité de l’édition 2024 moins les lignes que l’édition 2026 ne compte pas parmi les soins des médecins spécialistes (imagerie médicale, anatomocytopathologie, chirurgie orale, maxillo-faciale et stomatologie, spécialités « non classées ailleurs »), comparé au total de l’édition 2026 pour la même année. L’écart restant mêle révisions des comptes et différences de champ que les fiches ne détaillent pas (l’édition 2026 exclut aussi les dépenses à but préventif : 319 M€ cette année-là, ligne « Dépenses de prévention » de son tableau 1) ; il n’est pas réparti. Les parts des spécialités de cette édition sont calculées sur le total comparable, puis appliquées au total de l’édition 2026."
@@ -6885,6 +7019,12 @@
           "annee": 2022,
           "statut": "calcule",
           "source": "drees_cns2024_f05",
+          "verifications": [
+            {
+              "source": "drees_cns2026_f12",
+              "controle": "Total comparable rapproché du total de l’édition 2026 pour la même année ; écart non réparti."
+            }
+          ],
           "reference": "DREES, Les dépenses de santé en 2023 (édition 2024), fiche 5 « Les soins des médecins spécialistes », tableau 3 « Décomposition par spécialités des montants des soins courants des médecins spécialistes en ville (hors médecins généralistes) », colonne « 2022 » des niveaux, lignes « Total médecins spécialistes (hors médecins généralistes) », « Imagerie médicale », « Anatomocytopathologie », « Chirurgie orale, maxillo-faciale et stomatologie », « Spécialités « non classées ailleurs » », p. 5 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/cns-2024-fiche05-extrait.txt. Édition 2026 : DREES, Les dépenses de santé en 2025 (édition 2026), fiche 12 « Les soins des médecins spécialistes », tableau 1, ligne « Soins des médecins spécialistes (en millions d’euros) », colonne « 2022 », p. 1 du PDF.",
           "date_controle": "2026-12-07",
           "methode": "Total du tableau par spécialité de l’édition 2024 moins les lignes que l’édition 2026 ne compte pas parmi les soins des médecins spécialistes (imagerie médicale, anatomocytopathologie, chirurgie orale, maxillo-faciale et stomatologie, spécialités « non classées ailleurs »), comparé au total de l’édition 2026 pour la même année. L’écart restant mêle révisions des comptes et différences de champ que les fiches ne détaillent pas (l’édition 2026 exclut aussi les dépenses à but préventif : 267 M€ cette année-là, ligne « Dépenses de prévention » de son tableau 1) ; il n’est pas réparti. Les parts des spécialités de cette édition sont calculées sur le total comparable, puis appliquées au total de l’édition 2026."
@@ -6901,6 +7041,12 @@
           "annee": 2023,
           "statut": "calcule",
           "source": "drees_cns2024_f05",
+          "verifications": [
+            {
+              "source": "drees_cns2026_f12",
+              "controle": "Total comparable rapproché du total de l’édition 2026 pour la même année ; écart non réparti."
+            }
+          ],
           "reference": "DREES, Les dépenses de santé en 2023 (édition 2024), fiche 5 « Les soins des médecins spécialistes », tableau 3 « Décomposition par spécialités des montants des soins courants des médecins spécialistes en ville (hors médecins généralistes) », colonne « 2023 » des niveaux, lignes « Total médecins spécialistes (hors médecins généralistes) », « Imagerie médicale », « Anatomocytopathologie », « Chirurgie orale, maxillo-faciale et stomatologie », « Spécialités « non classées ailleurs » », p. 5 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/cns-2024-fiche05-extrait.txt. Édition 2026 : DREES, Les dépenses de santé en 2025 (édition 2026), fiche 12 « Les soins des médecins spécialistes », tableau 1, ligne « Soins des médecins spécialistes (en millions d’euros) », colonne « 2023 », p. 1 du PDF.",
           "date_controle": "2026-12-07",
           "methode": "Total du tableau par spécialité de l’édition 2024 moins les lignes que l’édition 2026 ne compte pas parmi les soins des médecins spécialistes (imagerie médicale, anatomocytopathologie, chirurgie orale, maxillo-faciale et stomatologie, spécialités « non classées ailleurs »), comparé au total de l’édition 2026 pour la même année. L’écart restant mêle révisions des comptes et différences de champ que les fiches ne détaillent pas (l’édition 2026 exclut aussi les dépenses à but préventif : 299 M€ cette année-là, ligne « Dépenses de prévention » de son tableau 1) ; il n’est pas réparti. Les parts des spécialités de cette édition sont calculées sur le total comparable, puis appliquées au total de l’édition 2026."
@@ -6917,6 +7063,12 @@
           "annee": 2024,
           "statut": "calcule",
           "source": "drees_cns2025_f05",
+          "verifications": [
+            {
+              "source": "drees_cns2026_f12",
+              "controle": "Total comparable rapproché du total de l’édition 2026 pour la même année ; écart non réparti."
+            }
+          ],
           "reference": "DREES, Les dépenses de santé en 2024 (édition 2025), fiche 5 « Les soins des médecins spécialistes », tableau 2 « Décomposition par spécialité des montants des soins courants des médecins spécialistes en ville (hors médecins généralistes) en 2024 », colonne « Total en ville », lignes « Total médecins spécialistes (hors médecins généralistes) », « Anatomocytopathologie », « Stomatologie, chirurgie orale et chirurgie maxillo-faciale », « Spécialités non classées ailleurs », p. 3 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/cns-2025-fiche05-extrait.txt. Édition 2026 : DREES, Les dépenses de santé en 2025 (édition 2026), fiche 12 « Les soins des médecins spécialistes », tableau 1, ligne « Soins des médecins spécialistes (en millions d’euros) », colonne « 2024 », p. 1 du PDF.",
           "date_controle": "2026-12-07",
           "methode": "Total du tableau par spécialité de l’édition 2025 moins les lignes que l’édition 2026 ne compte pas parmi les soins des médecins spécialistes (anatomocytopathologie, stomatologie, chirurgie orale et chirurgie maxillo-faciale, spécialités non classées ailleurs), comparé au total de l’édition 2026 pour la même année. L’écart restant mêle révisions des comptes et différences de champ que les fiches ne détaillent pas (l’édition 2026 exclut aussi les dépenses à but préventif : 286 M€ cette année-là, ligne « Dépenses de prévention » de son tableau 1) ; il n’est pas réparti. Les parts des spécialités de cette édition sont calculées sur le total comparable, puis appliquées au total de l’édition 2026."
@@ -6988,6 +7140,16 @@
         "annee": 2025,
         "statut": "calcule",
         "source": "ameli_honoraires",
+        "verifications": [
+          {
+            "source": "drees_cns2026_f12",
+            "controle": "Soins des spécialistes en cabinet libéral (tableau 2)."
+          },
+          {
+            "source": "drees_cns2026_f09",
+            "controle": "Rémunérations des praticiens spécialistes en clinique (tableau 2)."
+          }
+        ],
         "reference": "Assurance Maladie, jeu de données « Professionnels de santé libéraux : montants des honoraires par territoire (département, région) » (data.ameli.fr, identifiant « honoraires »), lignes « France entière » (région 99, département 999), année 2025, lignes « Ensemble des médecins spécialistes (hors généralistes) », « Radiologues », « Médecins nucléaires », « Médecins pathologistes », « Stomatologues », colonnes « hono_sans_depassement_totaux » et « depassements_totaux » (euros, convertis en Md€). Extrait conservé dans sources/assurance-maladie-honoraires/honoraires-france-medecins-extrait.csv. DREES, Les dépenses de santé en 2025 (édition 2026), fiche 12 « Les soins des médecins spécialistes », tableau 2, ligne « Total médecins spécialistes », colonnes des cabinets libéraux (secteur 1, secteur 2 signataires de l’Optam, secteur 2 hors Optam), p. 3 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/cns-2026-fiche12-extrait.txt. DREES, Les dépenses de santé en 2025 (édition 2026), fiche 9 « Les soins hospitaliers privés », tableau 2 « Rémunérations des praticiens en clinique par catégorie en 2025 », colonne « 2025 », lignes « Spécialités de médecine », « Spécialités de chirurgie », « Spécialités médico-chirurgicales », « Spécialités de plateaux techniques », p. 3 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/cns-2026-fiche09-extrait.txt.",
         "date_controle": "2026-12-07",
         "methode": "Rapprochement d’ordre de grandeur, non ligne à ligne. Assurance Maladie : honoraires de l’ensemble des spécialistes libéraux moins ceux des radiologues, médecins nucléaires, pathologistes et stomatologues (que les comptes de la santé traitent hors de la fiche des spécialistes). DREES : soins des spécialistes en cabinet libéral (fiche 12, centres de santé exclus) + rémunérations des praticiens spécialistes en clinique (fiche 9). Les deux se rejoignent à quelques pour cent près ; l’écart tient notamment aux contrats et à la prise en charge des cotisations (comptés par la DREES, absents ou partiels dans les honoraires) et aux conventions de classement des spécialités. La répartition par spécialité diffère davantage (par exemple les anesthésistes, surtout en clinique) : c’est pourquoi les parts des spécialités viennent des comptes de la santé."
@@ -7007,7 +7169,13 @@
           "statut": "officiel",
           "source": "drees_cns2025_f04",
           "reference": "DREES, Les dépenses de santé en 2024 (édition 2025), fiche 4 « Les soins des médecins généralistes », tableau 4 « Décomposition des soins courants en cabinet libéral par type de médecin généraliste en 2024 », colonne « Total en ville », ligne « Médecins généralistes », p. 5 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/cns-2025-fiche04-extrait.txt.",
-          "date_controle": "2026-12-07"
+          "date_controle": "2026-12-07",
+          "verifications": [
+            {
+              "source": "drees_cns",
+              "controle": "Rapproché du montant du nœud (édition 2026) : révision entre éditions, non analysée (ecart_champ)."
+            }
+          ]
         },
         {
           "valeurs": {"total_en_ville": 12.072},
@@ -7016,7 +7184,10 @@
           "statut": "officiel",
           "source": "drees_cns2026_f11",
           "reference": "DREES, Les dépenses de santé en 2025 (édition 2026), fiche 11 « Les soins des médecins généralistes », tableau 4 « Décomposition des soins courants par type de médecin généraliste en 2025 », colonne « Total en ville », ligne « Médecins généralistes », p. 4 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/cns-2026-fiche11-extrait.txt.",
-          "date_controle": "2026-12-07"
+          "date_controle": "2026-12-07",
+          "verifications": [
+            {"source": "drees_cns", "controle": "Égal au montant du nœud à l’arrondi près (ecart_champ)."}
+          ]
         }
       ],
       "ecart_champ": [
@@ -7048,6 +7219,12 @@
           "annee": 2021,
           "statut": "calcule",
           "source": "ameli_honoraires",
+          "verifications": [
+            {
+              "source": "drees_cns",
+              "controle": "Rapproché du montant du nœud : écart de champ affiché (ecart_champ_assurance_maladie)."
+            }
+          ],
           "reference": "Assurance Maladie, jeu de données « Professionnels de santé libéraux : montants des honoraires par territoire (département, région) » (data.ameli.fr, identifiant « honoraires »), lignes « France entière » (région 99, département 999), année 2021, lignes « Médecins généralistes (hors médecins à expertise particulière - MEP) » et « Médecins généralistes à expertise particulière (MEP) », colonnes « hono_sans_depassement_totaux » et « depassements_totaux » (euros, convertis en Md€). Extrait conservé dans sources/assurance-maladie-honoraires/honoraires-france-medecins-extrait.csv.",
           "date_controle": "2026-12-07",
           "methode": "Honoraires sans dépassement + dépassements, par type de médecin généraliste, et leur somme (euros convertis en Md€)."
@@ -7058,6 +7235,12 @@
           "annee": 2022,
           "statut": "calcule",
           "source": "ameli_honoraires",
+          "verifications": [
+            {
+              "source": "drees_cns",
+              "controle": "Rapproché du montant du nœud : écart de champ affiché (ecart_champ_assurance_maladie)."
+            }
+          ],
           "reference": "Assurance Maladie, jeu de données « Professionnels de santé libéraux : montants des honoraires par territoire (département, région) » (data.ameli.fr, identifiant « honoraires »), lignes « France entière » (région 99, département 999), année 2022, lignes « Médecins généralistes (hors médecins à expertise particulière - MEP) » et « Médecins généralistes à expertise particulière (MEP) », colonnes « hono_sans_depassement_totaux » et « depassements_totaux » (euros, convertis en Md€). Extrait conservé dans sources/assurance-maladie-honoraires/honoraires-france-medecins-extrait.csv.",
           "date_controle": "2026-12-07",
           "methode": "Honoraires sans dépassement + dépassements, par type de médecin généraliste, et leur somme (euros convertis en Md€)."
@@ -7068,6 +7251,12 @@
           "annee": 2023,
           "statut": "calcule",
           "source": "ameli_honoraires",
+          "verifications": [
+            {
+              "source": "drees_cns",
+              "controle": "Rapproché du montant du nœud : écart de champ affiché (ecart_champ_assurance_maladie)."
+            }
+          ],
           "reference": "Assurance Maladie, jeu de données « Professionnels de santé libéraux : montants des honoraires par territoire (département, région) » (data.ameli.fr, identifiant « honoraires »), lignes « France entière » (région 99, département 999), année 2023, lignes « Médecins généralistes (hors médecins à expertise particulière - MEP) » et « Médecins généralistes à expertise particulière (MEP) », colonnes « hono_sans_depassement_totaux » et « depassements_totaux » (euros, convertis en Md€). Extrait conservé dans sources/assurance-maladie-honoraires/honoraires-france-medecins-extrait.csv.",
           "date_controle": "2026-12-07",
           "methode": "Honoraires sans dépassement + dépassements, par type de médecin généraliste, et leur somme (euros convertis en Md€)."
@@ -7078,6 +7267,12 @@
           "annee": 2024,
           "statut": "calcule",
           "source": "ameli_honoraires",
+          "verifications": [
+            {
+              "source": "drees_cns",
+              "controle": "Rapproché du montant du nœud : écart de champ affiché (ecart_champ_assurance_maladie)."
+            }
+          ],
           "reference": "Assurance Maladie, jeu de données « Professionnels de santé libéraux : montants des honoraires par territoire (département, région) » (data.ameli.fr, identifiant « honoraires »), lignes « France entière » (région 99, département 999), année 2024, lignes « Médecins généralistes (hors médecins à expertise particulière - MEP) » et « Médecins généralistes à expertise particulière (MEP) », colonnes « hono_sans_depassement_totaux » et « depassements_totaux » (euros, convertis en Md€). Extrait conservé dans sources/assurance-maladie-honoraires/honoraires-france-medecins-extrait.csv.",
           "date_controle": "2026-12-07",
           "methode": "Honoraires sans dépassement + dépassements, par type de médecin généraliste, et leur somme (euros convertis en Md€)."
@@ -7088,6 +7283,16 @@
           "annee": 2025,
           "statut": "calcule",
           "source": "ameli_honoraires",
+          "verifications": [
+            {
+              "source": "drees_cns",
+              "controle": "Rapproché du montant du nœud : écart de champ affiché (ecart_champ_assurance_maladie)."
+            },
+            {
+              "source": "drees_cns2026_f11",
+              "controle": "Soins des généralistes en cabinet libéral moins la prise en charge des cotisations (tableaux 1 et 4), comparés aux honoraires : voir la méthode de l’écart de champ."
+            }
+          ],
           "reference": "Assurance Maladie, jeu de données « Professionnels de santé libéraux : montants des honoraires par territoire (département, région) » (data.ameli.fr, identifiant « honoraires »), lignes « France entière » (région 99, département 999), année 2025, lignes « Médecins généralistes (hors médecins à expertise particulière - MEP) » et « Médecins généralistes à expertise particulière (MEP) », colonnes « hono_sans_depassement_totaux » et « depassements_totaux » (euros, convertis en Md€). Extrait conservé dans sources/assurance-maladie-honoraires/honoraires-france-medecins-extrait.csv.",
           "date_controle": "2026-12-07",
           "methode": "Honoraires sans dépassement + dépassements, par type de médecin généraliste, et leur somme (euros convertis en Md€)."
@@ -7159,6 +7364,12 @@
           "annee": 2021,
           "statut": "calcule",
           "source": "drees_es2026_f26",
+          "verifications": [
+            {
+              "source": "drees_cns",
+              "controle": "Rapproché des soins hospitaliers privés de la CSBM (p12000) : écart de champ affiché (ecart_champ), non réparti entre les groupes."
+            }
+          ],
           "reference": "DREES, Les établissements de santé en 2024 (édition 2026), fiche 26 « La situation économique et financière des cliniques privées à but lucratif », tableau 1 « Compte de résultat des cliniques privées depuis 2019 », lignes « Recettes (en millions d’euros) » et « Chiffre d’affaires (en % des recettes) », colonne « 2021 », p. 2 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/es-2026-fiche26-extrait.txt.",
           "date_controle": "2026-12-07",
           "methode": "Recettes publiées (M€) et chiffre d’affaires calculé : recettes × part du chiffre d’affaires dans les recettes (89,7 %). Données de l’édition 2026 des établissements de santé."
@@ -7169,6 +7380,12 @@
           "annee": 2022,
           "statut": "calcule",
           "source": "drees_es2026_f26",
+          "verifications": [
+            {
+              "source": "drees_cns",
+              "controle": "Rapproché des soins hospitaliers privés de la CSBM (p12000) : écart de champ affiché (ecart_champ), non réparti entre les groupes."
+            }
+          ],
           "reference": "DREES, Les établissements de santé en 2024 (édition 2026), fiche 26 « La situation économique et financière des cliniques privées à but lucratif », tableau 1 « Compte de résultat des cliniques privées depuis 2019 », lignes « Recettes (en millions d’euros) » et « Chiffre d’affaires (en % des recettes) », colonne « 2022 », p. 2 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/es-2026-fiche26-extrait.txt.",
           "date_controle": "2026-12-07",
           "methode": "Recettes publiées (M€) et chiffre d’affaires calculé : recettes × part du chiffre d’affaires dans les recettes (89 %). Données de l’édition 2026 des établissements de santé."
@@ -7179,6 +7396,12 @@
           "annee": 2023,
           "statut": "calcule",
           "source": "drees_es2026_f26",
+          "verifications": [
+            {
+              "source": "drees_cns",
+              "controle": "Rapproché des soins hospitaliers privés de la CSBM (p12000) : écart de champ affiché (ecart_champ), non réparti entre les groupes."
+            }
+          ],
           "reference": "DREES, Les établissements de santé en 2024 (édition 2026), fiche 26 « La situation économique et financière des cliniques privées à but lucratif », tableau 1 « Compte de résultat des cliniques privées depuis 2019 », lignes « Recettes (en millions d’euros) » et « Chiffre d’affaires (en % des recettes) », colonne « 2023 », p. 2 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/es-2026-fiche26-extrait.txt.",
           "date_controle": "2026-12-07",
           "methode": "Recettes publiées (M€) et chiffre d’affaires calculé : recettes × part du chiffre d’affaires dans les recettes (90,4 %). Données de l’édition 2026 des établissements de santé."
@@ -7189,6 +7412,12 @@
           "annee": 2024,
           "statut": "calcule",
           "source": "drees_es2026_f26",
+          "verifications": [
+            {
+              "source": "drees_cns",
+              "controle": "Rapproché des soins hospitaliers privés de la CSBM (p12000) : écart de champ affiché (ecart_champ), non réparti entre les groupes."
+            }
+          ],
           "reference": "DREES, Les établissements de santé en 2024 (édition 2026), fiche 26 « La situation économique et financière des cliniques privées à but lucratif », tableau 1 « Compte de résultat des cliniques privées depuis 2019 », lignes « Recettes (en millions d’euros) » et « Chiffre d’affaires (en % des recettes) », colonne « 2024 », p. 2 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/es-2026-fiche26-extrait.txt.",
           "date_controle": "2026-12-07",
           "methode": "Recettes publiées (M€) et chiffre d’affaires calculé : recettes × part du chiffre d’affaires dans les recettes (90,7 %). Données provisoires de l’édition 2026 des établissements de santé."

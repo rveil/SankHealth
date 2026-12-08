@@ -4,7 +4,8 @@
 import { chargerDonnees, lireParHttp } from '../donnees.js';
 import { fmt, dateLongue } from '../format.js';
 import { assemblerSourcesMethodes, valeursDocumentation } from '../sources-methodes.js';
-import { rendreDecompte, rendreRegistre, rendreDerivees, rendreNonControlees, rendreLimites } from './rendu.js';
+import { rendreDecompte, rendreRegistre, rendreDerivees, rendreNonControlees, rendreLimites, rendreVerifications, rendreEcarts, rendreSommaireEcarts } from './rendu.js';
+import { assemblerEcarts } from '../ecarts.js';
 import { citer } from './citation.js';
 
 function remplir(id, contenu) {
@@ -30,6 +31,14 @@ try {
     remplir('registre', rendreRegistre(r.sources));
     remplir('derivees', rendreDerivees(r.derivees));
     remplir('non-controlees', rendreNonControlees(r.nonControlees));
+    remplir('verifications-liste', rendreVerifications(r.verifications, r.sources));
+  }
+  if (document.getElementById('ecarts-texte')) {
+    const e = assemblerEcarts(donnees);
+    remplir('ecarts-sommaire', rendreSommaireEcarts(e));
+    remplir('ecarts-texte', rendreEcarts(e));
+    // ancre demandée par l'adresse (lien d'une fiche du diagramme) : la page est remplie après le chargement
+    if (location.hash) { const cible = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (cible) cible.scrollIntoView(); }
   }
   if (document.getElementById('limites-texte')) remplir('limites-texte', rendreLimites(donnees.textes));
   document.documentElement.dataset.charge = 'oui';

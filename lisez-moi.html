@@ -19,7 +19,7 @@
         <span class="surtitre">Les flux financiers de la santé en France · Documentation</span>
         <a class="doc-retour" href="index.html">← Retour au diagramme</a>
       </div>
-      <nav class="doc-nav" aria-label="Documentation"><ul><li><a href="lisez-moi.html" aria-current="page">Lisez-moi</a></li><li><a href="guide.html">Guide d’utilisation</a></li><li><a href="sources-et-methodes.html">Sources et méthodes</a></li><li><a href="limites.html">Limites</a></li><li><a href="versions.html">Versions</a></li><li><a href="a-propos.html">À propos</a></li></ul></nav>
+      <nav class="doc-nav" aria-label="Documentation"><ul><li><a href="lisez-moi.html" aria-current="page">Lisez-moi</a></li><li><a href="guide.html">Guide d’utilisation</a></li><li><a href="sources-et-methodes.html">Sources et méthodes</a></li><li><a href="limites.html">Limites</a></li><li><a href="ecarts.html">Écarts et incohérences</a></li><li><a href="versions.html">Versions</a></li><li><a href="a-propos.html">À propos</a></li></ul></nav>
     </div>
   </header>
   <main id="contenu">
@@ -27,7 +27,7 @@
     <p class="chapo">Note de lecture : ce que montre le diagramme, comment le lire et ce qu’il faut savoir avant de citer un chiffre.</p>
 
     <h2 id="ce-que-montre-l-outil">Ce que montre l’outil</h2>
-    <p>Le diagramme donne les <strong>ordres de grandeur</strong> de la dépense de santé en France : qui la finance, quels offreurs de soins la reçoivent, et ce que ces offreurs en font (salaires, revenus, charges, biens importés, prélèvements). Il couvre les années <span data-donnee="annee-premiere">…</span> à <span data-donnee="annee-derniere">…</span>, d’après les comptes de la santé de la DREES (édition <span data-donnee="edition-drees">…</span>) et l’ONDAM réalisé de la Commission des comptes de la sécurité sociale.</p>
+    <p>Le diagramme donne les <strong>ordres de grandeur</strong> de la dépense de santé en France : qui la finance, quels offreurs de soins la reçoivent, et ce que ces offreurs en font (salaires, revenus, charges, biens importés, prélèvements). Il couvre les années <span data-donnee="annee-premiere">…</span> à <span data-donnee="annee-derniere">…</span>, d’après les comptes de la santé de la DREES (édition <span data-donnee="edition-drees">…</span>) et l’ONDAM réalisé de la Commission des comptes de la sécurité sociale. Le détail des offreurs, des financeurs et de l’emploi des ressources s’appuie sur <span data-donnee="nb-sources">…</span> sources de <span data-donnee="nb-organismes">…</span> organismes, dont les principales sont celles de <span data-donnee="sources-principales">…</span> : chacune est décrite sur la page <a href="sources-et-methodes.html#sources">Sources et méthodes</a>, avec les chiffres qu’elle fournit et ceux qu’elle sert à vérifier.</p>
     <p>Il ne montre ni les patients, ni les actes, ni les prix, ni les dépenses d’un régime ou d’une caisse en particulier, ni de projection. Aucune donnée individuelle n’y figure. Ce n’est pas une publication officielle : c’est une lecture personnelle de données publiques (voir <a href="a-propos.html">À propos</a>).</p>
 
     <h2 id="lire-le-diagramme">Lire le diagramme</h2>
@@ -53,7 +53,7 @@
       <li><span class="statut calcule">Calculé</span> : dérivé de chiffres officiels par une règle explicite (somme, différence, répartition, ratio, écart entre deux années) ;</li>
       <li><span class="statut estime">Estimation</span> : hypothèse de l’auteur, avec sa méthode et, si possible, une <strong>fourchette</strong> (bornes basse et haute, exprimées dans l’unité de la valeur) qui encadre la valeur centrale.</li>
     </ul>
-    <p>Un chiffre qui dépend de plusieurs autres prend le statut le plus faible d’entre eux. Un chiffre dont la valeur n’a pas encore été confrontée à sa source est signalé « non contrôlé ». La liste des valeurs calculées, estimées et non contrôlées est sur la page <a href="sources-et-methodes.html">Sources et méthodes</a>.</p>
+    <p>Un chiffre qui dépend de plusieurs autres prend le statut le plus faible d’entre eux. Un chiffre dont la valeur n’a pas encore été confrontée à sa source est signalé « non contrôlé ». Chaque chiffre est lu dans une seule source, sa source initiale ; d’autres sources peuvent servir à le vérifier, sans changer sa valeur (fiche, rubrique « Vérifié avec »). La liste des valeurs calculées, estimées et non contrôlées, et celle des vérifications, sont sur la page <a href="sources-et-methodes.html">Sources et méthodes</a>.</p>
 
     <h2 id="ecarts">Écarts affichés</h2>
     <p>Un écart n’est jamais absorbé : il est affiché. Si une répartition ne totalise pas 100 %, la part non répartie apparaît sous la forme d’un nœud « Non réparti » (ou « Excédent de répartition » dans le cas inverse) ; les données actuelles n’en comportent plus. En vue ONDAM, les sous-objectifs publiés sont arrondis : leur somme peut s’écarter de l’ONDAM publié, et l’écart d’arrondi est alors représenté par un nœud.</p>
@@ -62,7 +62,7 @@
     <p>Toutes les années viennent d’une même édition des comptes de la santé (édition <span data-donnee="edition-drees">…</span>), qui révise les années antérieures : les niveaux diffèrent donc de ceux des éditions précédentes, y compris pour des années déjà publiées. Les données de l’année <span data-donnee="annees-provisoires">…</span> sont provisoires. Une nouvelle édition peut modifier tous ces chiffres ; la version du site et sa date de mise à jour sont rappelées en bas de chaque page.</p>
 
     <h2 id="limites">Limites</h2>
-    <p>Ce diagramme est un prototype : chaque vue a ses limites, rassemblées sur la page <a href="limites.html">Limites</a>, que le pied du diagramme ouvre aussi ; ce qui a changé d’une version à l’autre est sur la page <a href="versions.html">Versions</a>. Pour apprendre à se servir de l’outil, voir le <a href="guide.html">Guide d’utilisation</a>.</p>
+    <p>Ce diagramme est un prototype : chaque vue a ses limites, rassemblées sur la page <a href="limites.html">Limites</a>, que le pied du diagramme ouvre aussi ; les écarts que le site ne sait pas encore expliquer, ceux qui demandent une vérification et ceux qui attendent des données non disponibles en ligne sont sur la page <a href="ecarts.html">Écarts et incohérences</a>, et signalés dans la fiche des blocs concernés ; ce qui a changé d’une version à l’autre est sur la page <a href="versions.html">Versions</a>. Pour apprendre à se servir de l’outil, voir le <a href="guide.html">Guide d’utilisation</a>.</p>
 
   </main>
   <footer class="doc-pied">

@@ -469,6 +469,8 @@ export function construire(table, consommation) {
             par_annee: r.par_annee, unite: 'Md€', annee: null, statut, source: SOURCE,
             reference: `${d.reference.split(' ; ')[0].split(',')[0]} : ${refLignes(m.lignes, d)}${m.postes ? ` ; jeu cns_financement, poste ${m.postes.join(', ')}` : ''}.`,
             date_controle: DATE, methode: phrases.join(' '),
+            // contrôle de l'import (version 0.28.0 : champ « verifications ») : somme des modes = offreur
+            verifications: [{ source: 'drees_cns', controle: 'Somme des modes égale au financement de l’offreur dans le jeu « cns_financement », financeur par financeur ; total publié du tableau égal au montant de l’offreur à 6 M€ près (contrôles de l’import).' }],
           },
         };
       }),
@@ -492,6 +494,7 @@ export function construire(table, consommation) {
         valeurs: { source: arrondi(total / 1000), noeud: arrondi(amo), ecart: arrondi(total / 1000 - amo) }, unite: 'Md€', annee: ANNEE_STRUCTURE,
         statut: 'calcule', source: SOURCE_PLFSS, reference: 'PLFSS 2026, annexe 6, p. 20 à 22 du PDF (financements 2024, moins la part des cliniques) ; comptes de la santé 2026, poste p11000, financeur f110.',
         date_controle: DATE,
+        verifications: [{ source: 'drees_cns', controle: 'Rapproché du financement par la Sécurité sociale des CHU et CHR, des centres hospitaliers et des ESPIC (poste p11000, f110) : écart affiché, non réparti ; voir « Écarts et incohérences ».' }],
         methode: 'Total des financements de l’Assurance maladie au secteur ex-DG en 2024 reconstitué ci-dessus (champ de l’ONDAM, valorisation des recettes), comparé au financement par la Sécurité sociale des CHU et CHR, des centres hospitaliers et des ESPIC dans les comptes de la santé (champ de la CSBM, coût de production, unités de soins de longue durée exclues). L’écart est affiché, non réparti : seules les parts sont appliquées.',
         explication: {
           valeurs: { deficit_hopitaux_publics: DEFICIT_HP.v, non_explique: arrondi(amo - total / 1000 - DEFICIT_HP.v) }, unite: 'Md€', annee: DEFICIT_HP.annee,

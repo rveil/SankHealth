@@ -20,6 +20,8 @@ import { zoomUtile } from '../navigation.js';
 import { PRORATA } from '../filtres.js';
 import { estOrganisme, decomposerEntite, idEntiteOrganisme } from '../organismes.js';
 import { ParOrganisme, BlocOrganisme, contenuFicheOrganisme } from './organismes.js';
+import { verificationsDuBloc, regrouperVerifications } from '../sources-methodes.js';
+import { ecartsDuBloc } from '../ecarts.js';
 
 // « de la CSBM », « de l'ONDAM », « de la DCSi »
 export function dePerimetre(libelle) {
@@ -106,6 +108,9 @@ export function contenuFiche(app, id) {
     ecarts: S.perimetre === 'csbm' && !niveau2 ? ecartsDuNoeud(app, n) : null,
     flux, fluxTitre, couleur: app.nodeColor(n),
     sources: [...new Set([...(niveau2 ? niveau2.sources : []), ...(finInfo ? finInfo.sources : []), ...(modes && modes.source ? [modes.source] : []), ...sourcesFiche(modele, n, texte, S.perimetre), ...sourcesOrganismes])].map(s => ({ id: s, ...donnees.sources.sources[s] })).filter(s => s.libelle),
+    // sources de vérification (version 0.28.0) et écarts signalés sur la page « Écarts et incohérences »
+    verifications: verificationsDuBloc(donnees, id, S.year),
+    ecartsSignales: ecartsDuBloc(donnees, id),
   };
 }
 
@@ -229,6 +234,8 @@ function ficheDuPerimetre(app, p) {
     perspective: mettreEnForme(app, { rang: null, financeurs: null, evolution: ev, ratios: ra, sourcesContexte: sourcesContexte(donnees, ra) }),
     sources: [p === 'ondam' ? Y.enr.ondam.source : 'drees_cns', ...sourcesContexte(donnees, ra)]
       .map(s => ({ id: s, ...(donnees.sources.sources[s] || {}) })).filter(s => s.libelle),
+    verifications: regrouperVerifications(donnees, [Y.enr[p]].filter(Boolean)),
+    ecartsSignales: ecartsDuBloc(donnees, PREFIXE_PERIMETRE + p),
     perimetre: p,
   };
   void textes;
@@ -389,12 +396,22 @@ export function Fiche({ fiche, fermer, app, filtre = null, repliee = false, depl
             <span class="flux-valeur hf-num">${c.value}</span>
           </div>`)}
         </div>
+        ${fiche.ecartsSignales && fiche.ecartsSignales.length ? html`<div class="hf-ecarts-signales">
+          <div class="rubrique">Écarts signalés</div>
+          <ul>${fiche.ecartsSignales.map(e => html`<li><a href=${'ecarts.html#' + e.id}>${e.titre}</a> <span class="hf-perspective-note">(${e.rubrique.toLowerCase()})</span></li>`)}</ul>
+        </div>` : null}
         <div class="rubrique">Sources</div>
         <div class="sources">
           ${fiche.sources.map(s => s.url
             ? html`<a href=${s.url} target="_blank" rel="noopener">↗ ${s.libelle}<span class="hf-invisible"> (nouvel onglet)</span></a>`
             : html`<span>${s.libelle}</span>`)}
         </div>
+        ${fiche.verifications && fiche.verifications.length ? html`<div class="hf-verifications">
+          <p class="hf-verifie-titre">Vérifié avec :</p>
+          <ul>${fiche.verifications.map(v => html`<li>${v.url
+            ? html`<a href=${v.url} target="_blank" rel="noopener">↗ ${v.libelle}<span class="hf-invisible"> (nouvel onglet)</span></a>`
+            : v.libelle}${v.controles.length ? html` <span class="hf-perspective-note">${v.controles.slice(0, 2).join(' ')}</span>` : null}</li>`)}</ul>
+        </div>` : null}
       </div>
   <//>`;
 }
