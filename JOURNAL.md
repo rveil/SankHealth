@@ -2,6 +2,20 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.34.0 — 8 décembre 2026
+
+Structures d’exercice coordonné : surplus des accords pris sur toutes les professions de ville, CPTS aux versements d’Open DAMIR (arbitrages de l’auteur, `docs/arbitrages.md`, points 17 à 19). CSBM et totaux par financeur inchangés.
+
+- **Surplus des accords** (montants versés moins ligne « Structures territoriales » de la DREES) : retiré au prorata des contrats et assimilés de toutes les professions de ville, médecins compris (généralistes, spécialistes, infirmiers, kinésithérapeutes, sages-femmes, chirurgiens-dentistes), après retrait des centres et de la ligne de la DREES, au lieu des seules autres professions. Dans chaque offreur, la part retirée est répartie entre ses modes de contrats au prorata. Surplus : 58 M€ en 2021, 116 M€ en 2022, 159 M€ en 2023, 200 M€ en 2024, 274 M€ en 2025 ; en 2025, 210 M€ sont pris sur les généralistes, 32 M€ sur les spécialistes, 14 M€ sur les infirmiers, 11 M€ sur les chirurgiens-dentistes, 7 M€ sur les kinésithérapeutes et moins de 1 M€ sur les sages-femmes. Aucun mode ni offreur négatif, chaque année, financeur par financeur.
+- **CPTS aux versements d’Open DAMIR** (nature 1927) de 2021 à 2025 : 25, 88, 130, 183 et 215 M€. Les montants de la Cour des comptes (2022) et du Sénat (2023) deviennent des repères de la fiche. Maisons de santé inchangées. Le partage de la ligne de la DREES suit (part des maisons de santé en 2023 : 54 % au lieu de 56 %).
+- **Trésorerie des CPTS** (IGAS, rapport n° 2026-037R, p. 34) citée dans la fiche des CPTS et dans le point d’écart des accords, comme indice qu’une partie de l’accord ne finance pas encore de soins ; le classement de la DREES ne change pas.
+- **Fiches** : textes de la famille, des maisons de santé et des CPTS réécrits (à valider). Limites, guide et architecture mis à jour ; la limite et le guide précisent que l’emploi de l’accord des CPTS suit l’enquête de l’IGAS (version 0.32.2).
+- **Tests** : versements des CPTS, prorata du surplus par profession, contrats des généralistes après retraits, non-négativité de tous les modes et offreurs.
+- **À valider par l’auteur** :
+  - en 2025, les modes de contrats des généralistes portent 210 M€ du surplus (permanence des soins : 170 M€ au lieu de 190 M€ publiés, par le prorata) ;
+  - réduction des contrats répartie entre les modes au prorata, faute de savoir sur quelle ligne la DREES compte l’accord ;
+  - textes des fiches de la famille, des maisons de santé et des CPTS.
+
 ## 0.33.1 — 8 décembre 2026
 
 Contrôle des chiffres de la 0.33.0 (détail : `docs/controles/2026-12-08.md`, onzième lot). Seules des dates de contrôle changent.

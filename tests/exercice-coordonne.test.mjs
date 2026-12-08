@@ -124,19 +124,24 @@ test('arbitrages de la 0.32.0 : État des centres, partage MSP / CPTS année par
       assert.ok(Math.abs(f.etat / tot(f) - 35 / 3842) < 1e-5, `${id} ${a} : part de l’État`);
     }
     for (const id of ['msp', 'cpts']) assert.equal(offreur(id).financement.par_annee[a].etat, 0);
-    // maisons de santé et CPTS : montants versés de l'année (version 0.33.0)
-    const attendu = { 2021: [90.266537, 24.6], 2022: [125.351104, 105.8], 2023: [153.516599, 121], 2024: [181, 183.1], 2025: [181, 214.9] }[a];
+    // maisons de santé et CPTS : montants versés de l'année (version 0.33.0) ; CPTS aux versements d'Open DAMIR (version 0.34.0)
+    const attendu = { 2021: [90.266537, 24.6], 2022: [125.351104, 88.4], 2023: [153.516599, 129.7], 2024: [181, 183.1], 2025: [181, 214.9] }[a];
     assert.ok(Math.abs(1000 * tot(offreur('msp').financement.par_annee[a]) - attendu[0]) < 0.01 && Math.abs(1000 * tot(offreur('cpts').financement.par_annee[a]) - attendu[1]) < 0.01, `${a} : montants versés`);
     // chaque morceau d'un centre se répartit entre les modes de son offreur d'origine sans reste
     for (const x of calc.morceaux.filter(m => m.annee === a && m.membre.startsWith('cds_'))) {
       for (const f of FIN) assert.ok(Math.abs(Object.values(x.modes).reduce((t, v) => t + v[f], 0) - x.financement[f]) < 2e-6, `${x.offreur} ${x.ligne} ${a} ${f}`);
     }
   }
-  assert.ok(Math.abs(calc.details['2023'].partMsp - 0.559) < 5e-4, '2023 : 55,9 % de la ligne de la DREES aux maisons de santé');
+  assert.ok(Math.abs(calc.details['2023'].partMsp - 153.516599 / (153.516599 + calc.details['2023'].verses.cpts)) < 1e-9 && Math.abs(calc.details['2023'].verses.cpts - 129.7) < 0.05, '2023 : ligne de la DREES partagée au prorata des montants versés');
   // les forfaits des centres sont retirés de leur mode : le mode diminue d'autant (2024, forfait patientèle des généralistes)
   const mode = (o, m, a = '2024') => C.modes_remuneration.groupes.find(g => g.offreur === o).modes.find(x => x.id === m).financement;
   const fpmt = calc.morceaux.filter(x => x.annee === '2024' && x.offreur === 'mg' && x.forfait === 'fpmt').reduce((t, x) => t + x.financement.amo, 0);
-  assert.ok(fpmt > 0.02 && Math.abs(mode('mg', 'fmt').par_annee['2024'].amo - (0.958 - fpmt)) < 2e-6, 'forfaits médecin traitant des généralistes');
+  // depuis la 0.34.0, le mode porte aussi sa part du surplus des accords, au prorata des contrats et assimilés
+  const contratsMg = ['fmt', 'rosp', 'pds', 'assistants', 'experimentations', 'protocoles', 'sas', 'autres_contrats'];
+  const aciMg = calc.morceaux.filter(x => x.annee === '2024' && x.offreur === 'mg' && x.forfait === 'aci').reduce((t, x) => t + x.financement.amo, 0);
+  const autresForfaits = calc.morceaux.filter(x => x.annee === '2024' && x.offreur === 'mg' && x.forfait && x.forfait !== 'aci').reduce((t, x) => t + x.financement.amo, 0);
+  assert.ok(fpmt > 0.02 && aciMg > 0 && mode('mg', 'fmt').par_annee['2024'].amo < 0.958 - fpmt, 'forfaits médecin traitant des généralistes');
+  assert.ok(Math.abs(contratsMg.reduce((t, m) => t + mode('mg', m).par_annee['2024'].amo, 0) - (2.078 - autresForfaits - aciMg)) < 2e-5, 'contrats des généralistes après retraits');
   assert.equal(mode('mg', 'fmt').statut, 'estime');
   // cotisations : celles des centres (246 M€ en 2024) retirées, au total, des modes « cotisations »
   const cotis = calc.morceaux.filter(x => x.annee === '2024' && x.modes && x.modes.cotisations).reduce((t, x) => t + x.modes.cotisations.amo, 0);
@@ -145,16 +150,30 @@ test('arbitrages de la 0.32.0 : État des centres, partage MSP / CPTS année par
   assert.ok(calc.retraits.labos && !calc.morceaux.some(x => x.offreur === 'mg' && x.ligne.startsWith('autres actes')));
 });
 
-test('version 0.33.0 : surplus des accords retiré des contrats des autres professions ; modes des centres de santé', () => {
-  const PRO = ['ide', 'mk', 'sage_femmes', 'dentistes'];
+test('version 0.34.0 : surplus des accords retiré des contrats de toutes les professions de ville ; modes des centres de santé', () => {
+  const PRO = ['mg', 'ms', 'ide', 'mk', 'sage_femmes', 'dentistes'];
   for (const a of ANNEES) {
     const d = calc.details[a];
     // surplus = montants versés − ligne de la DREES, tout entier pris sur les contrats (ils suffisent chaque année)
     assert.equal(d.surContrats, 1, `${a} : contrats suffisants`);
     const pris = calc.morceaux.filter(x => x.annee === a && x.forfait === 'aci');
     assert.deepEqual([...new Set(pris.map(x => x.offreur))].sort(), [...PRO].sort());
-    assert.ok(Math.abs(pris.reduce((t, x) => t + x.modes.contrats.amo, 0) - (d.surplus.msp + d.surplus.cpts)) < 2e-5, `${a} surplus`);
+    assert.ok(Math.abs(pris.reduce((t, x) => t + x.modes._contrats.amo, 0) - (d.surplus.msp + d.surplus.cpts)) < 2e-5, `${a} surplus`);
     for (const x of pris) assert.equal(x.financement.amo, tot(x.financement), 'Sécurité sociale seule');
+    // au prorata des contrats disponibles (après retrait des centres et de la ligne de la DREES)
+    for (const o of PRO) {
+      const v = pris.filter(x => x.offreur === o).reduce((t, x) => t + x.financement.amo, 0);
+      assert.ok(d.contratsParProfession[o] > 0 && Math.abs(v - (d.surplus.msp + d.surplus.cpts) * d.contratsParProfession[o] / d.contratsDisponibles) < 2e-5, `${o} ${a} prorata`);
+    }
+  }
+  // aucun mode ni offreur négatif, chaque année, financeur par financeur
+  for (const g of C.modes_remuneration.groupes) for (const m of g.modes) for (const a of ANNEES) for (const f of FIN) {
+    const v = m.financement.par_annee[a] && m.financement.par_annee[a][f];
+    if (v !== undefined) assert.ok(v >= -1e-9, `${g.offreur}.${m.id} ${a} ${f} : ${v}`);
+  }
+  for (const o of C.offreurs) for (const a of ANNEES) for (const f of FIN) {
+    const v = o.financement && o.financement.par_annee[a] && o.financement.par_annee[a][f];
+    if (v !== undefined) assert.ok(v >= -1e-9, `${o.id} ${a} ${f} : ${v}`);
   }
   // modes des centres : cinq au plus, somme égale au centre, financeur par financeur ; pas de modes pour MSP et CPTS
   const G = Object.fromEntries(C.modes_remuneration.groupes.map(g => [g.offreur, g]));

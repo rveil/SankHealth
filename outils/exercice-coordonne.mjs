@@ -80,24 +80,27 @@ export const STRUCTURES = {
 //   ACI MSP, au titre de l'exercice : 2021 à 2023, présentation de l'Assurance
 //   Maladie aux partenaires conventionnels du 6 décembre 2024 (série officielle) ;
 //   2024, Cour des comptes 2026 (181 M€) ; 2025, montant de 2024 reconduit (estimé).
-//   ACI CPTS : 2022, Cour des comptes 2024 (105,8 M€) ; 2023, Sénat d'après la
-//   Cnam (121 M€) ; 2021, 2024 et 2025, Open DAMIR (nature 1927, versements de
-//   l'année, lus dans les synthèses).
+//   ACI CPTS : versements de l'année dans Open DAMIR, 2021 à 2025 (nature 1927,
+//   toutes catégories d'exécutant, lus dans les synthèses ; arbitrage de
+//   l'auteur, version 0.34.0). Cour des comptes (2022) et Sénat (2023) : repères.
 export const ACI_MSP = { '2021': 90.266537, '2022': 125.351104, '2023': 153.516599, '2024': 181, '2025': 181 };
-export const ACI_CPTS = { '2022': 105.8, '2023': 121 };
-export const ACI_CPTS_OPEN_DAMIR = ['2021', '2024', '2025'];
+export const ACI_CPTS = {};
+export const ACI_CPTS_OPEN_DAMIR = ['2021', '2022', '2023', '2024', '2025'];
 // La ligne « Structures territoriales » de la DREES reste retirée des
 // généralistes et des spécialistes, partagée entre maisons de santé et CPTS au
 // prorata des montants versés de l'année ; le surplus (montants versés moins
-// cette ligne) est retiré des contrats et assimilés des autres professions de
-// ville (hypothèse : la SISA reverse l'accord aux professionnels membres et la
-// DREES le compte dans leurs contrats), au prorata de leurs contrats après
-// retrait des centres, financé par la Sécurité sociale. Les autres auxiliaires
-// n'ont pas de contrats publiés.
-export const PROFESSIONS_SURPLUS = ['ide', 'mk', 'sage_femmes', 'dentistes'];
-// Contrats et assimilés publiés (M€, 2021 à 2025 ; ouvrage de l'édition 2026,
-// fiches 13 à 16 ; mêmes lignes que outils/importer-remunerations.mjs).
-export const CONTRATS = { sage_femmes: [9, 12, 12, 21, 8], dentistes: [91, 128, 157, 195, 141], ide: [70, 91, 145, 116, 146], mk: [48, 59, 71, 95, 64] };
+// cette ligne) est retiré des contrats et assimilés de toutes les professions
+// de ville, médecins compris (arbitrage de l'auteur, version 0.34.0 ;
+// hypothèse : la DREES compte le reste de l'accord dans les contrats des
+// professionnels), au prorata de leurs contrats après retrait des centres de
+// santé et de la ligne « Structures territoriales », financé par la Sécurité
+// sociale. Les autres auxiliaires n'ont pas de contrats publiés.
+export const PROFESSIONS_SURPLUS = ['mg', 'ms', 'ide', 'mk', 'sage_femmes', 'dentistes'];
+// Contrats et assimilés publiés (M€, 2021 à 2025 ; ouvrage de l'édition 2026 :
+// fiche 11, tableau 1 ; fiche 12, tableau 1 ; fiches 13 à 16 ; mêmes lignes que
+// outils/importer-remunerations.mjs). Généralistes et spécialistes : ligne
+// « Structures territoriales » comprise (déduite plus bas).
+export const CONTRATS = { mg: [1693, 1823, 2010, 2078, 2208], ms: [225, 263, 307, 346, 358], sage_femmes: [9, 12, 12, 21, 8], dentistes: [91, 128, 157, 195, 141], ide: [70, 91, 145, 116, 146], mk: [48, 59, 71, 95, 64] };
 // Part de l'État dans le financement des centres de santé en 2024 (DREES,
 // édition 2025, fiche 10, tableau 3 : 35 M€ sur 3 842), reconduite chaque
 // année et appliquée aux trois types de centres (arbitrage, version 0.32.0).
@@ -307,8 +310,11 @@ export function calculer({ p21400 = lireP21400(), synthese = a => lireSynthese(a
       morceaux.push({ annee: a, membre: 'msp', offreur: o, sous: null, ligne: 'structures territoriales (part des MSP)', forfait: 'structures', financement: { amo: vm, etat: 0, amc: 0, menages: 0 } });
       morceaux.push({ annee: a, membre: 'cpts', offreur: o, sous: null, ligne: 'structures territoriales (part des CPTS)', forfait: 'structures', financement: { amo: arrondi(v - vm), etat: 0, amc: 0, menages: 0 } });
     }
-    // surplus : contrats des autres professions, au prorata de leurs contrats après retrait des centres
-    const dispo = Object.fromEntries(PROFESSIONS_SURPLUS.map(o => [o, CONTRATS[o][i] / 1000 - lot.filter(x => x.offreur === o && x.modes.contrats).reduce((t, x) => t + x.modes.contrats.amo, 0)]));
+    // surplus : contrats de toutes les professions de ville, médecins compris, au prorata de leurs contrats après retrait des centres
+    // contrats disponibles : ligne publiée moins forfaits des centres retirés de
+    // modes de contrats (tous modes sauf actes et cotisations) et ligne des structures
+    const forfaitsCentres = o => lot.filter(x => x.offreur === o && x.forfait).reduce((t, x) => t + total(x.financement), 0);
+    const dispo = Object.fromEntries(PROFESSIONS_SURPLUS.map(o => [o, CONTRATS[o][i] / 1000 - forfaitsCentres(o) - (STRUCTURES[o] ? STRUCTURES[o].v[i] / 1000 : 0)]));
     const totalDispo = Object.values(dispo).reduce((t, v) => t + v, 0);
     const surplus = {};
     for (const m of ['msp', 'cpts']) {
@@ -327,7 +333,8 @@ export function calculer({ p21400 = lireP21400(), synthese = a => lireSynthese(a
         const c_ = arrondi(v * surContrats);
         morceaux.push({ annee: a, membre: m, offreur: o, sous: null, ligne: 'accord conventionnel au-delà de la ligne des médecins (hypothèse)', forfait: 'aci',
           financement: { amo: v, etat: 0, amc: 0, menages: 0 },
-          modes: { contrats: { amo: c_, etat: 0, amc: 0, menages: 0 }, ...(v - c_ > 0 ? { _reste: { amo: arrondi(v - c_), etat: 0, amc: 0, menages: 0 } } : {}) } });
+          // « _contrats » : réparti par l'import des modes entre les modes de contrats de l'offreur, au prorata
+          modes: { _contrats: { amo: c_, etat: 0, amc: 0, menages: 0 }, ...(v - c_ > 0 ? { _reste: { amo: arrondi(v - c_), etat: 0, amc: 0, menages: 0 } } : {}) } });
       });
     }
     const parMembre = v => {
@@ -335,7 +342,7 @@ export function calculer({ p21400 = lireP21400(), synthese = a => lireSynthese(a
       for (const x of v.morceaux) r[x.membre] = (r[x.membre] || 0) + x.dep * v.coef;
       return r;
     };
-    details[a] = { coef: c.coef, k: c.k, totalOD: c.totalOD, rfs: c.rfs, p21400: p21400[a], champ2023: parMembre(c), champCour: parMembre(cour), partMsp: kM, verses, surplus, contratsDisponibles: totalDispo, surContrats, cotisations: cotis, partFpmt: pf };
+    details[a] = { coef: c.coef, k: c.k, totalOD: c.totalOD, rfs: c.rfs, p21400: p21400[a], champ2023: parMembre(c), champCour: parMembre(cour), partMsp: kM, verses, surplus, contratsDisponibles: totalDispo, contratsParProfession: dispo, surContrats, cotisations: cotis, partFpmt: pf };
   }
   const membres = {};
   for (const id of Object.keys(MEMBRES)) {
@@ -399,8 +406,8 @@ export function methodeMembre(id, calc) {
     const fm = v => fmt(1000 * v);
     return (msp
       ? `Montant versé au titre de l’accord conventionnel interprofessionnel des maisons de santé, au titre de l’exercice : 2021 à 2023, série de l’Assurance Maladie présentée aux partenaires conventionnels (6 décembre 2024) ; 2024, Cour des comptes (2026) ; 2025, montant de 2024 reconduit (estimation, non publié).`
-      : `Sommes versées aux CPTS au titre de leur accord conventionnel interprofessionnel : 2022, Cour des comptes (2024) ; 2023, Sénat, d’après l’Assurance Maladie ; 2021, 2024 et 2025, Open DAMIR (nature 1927, versements traités dans l’année).`)
-      + ` Ce montant est retiré, à CSBM constante, des offreurs où la DREES le range ou est supposée le ranger : la ligne « Structures territoriales de santé (CPTS et MSP) » des généralistes et des spécialistes (édition 2026), partagée entre maisons de santé et CPTS au prorata des montants versés de l’année ; le surplus, ${fm(x.surplus[id])}\u00a0M€ en 2024, des contrats et assimilés des infirmiers, kinésithérapeutes, sages-femmes et chirurgiens-dentistes, au prorata de leurs contrats après retrait des centres de santé (hypothèse : la société interprofessionnelle reverse l’accord aux professionnels membres et la DREES le compte dans leurs contrats). Financé par la Sécurité sociale.`;
+      : `Sommes versées aux CPTS au titre de leur accord conventionnel interprofessionnel : versements traités dans l’année d’après Open DAMIR (nature 1927, toutes catégories d’exécutant), de 2021 à 2025 ; les montants de la Cour des comptes (2022) et du Sénat (2023) sont donnés en repères.`)
+      + ` Ce montant est retiré, à CSBM constante, des offreurs où la DREES le range ou est supposée le ranger : la ligne « Structures territoriales de santé (CPTS et MSP) » des généralistes et des spécialistes (édition 2026), partagée entre maisons de santé et CPTS au prorata des montants versés de l’année ; le surplus, ${fm(x.surplus[id])}\u00a0M€ en 2024, des contrats et assimilés de toutes les professions de ville (généralistes, spécialistes, infirmiers, kinésithérapeutes, sages-femmes, chirurgiens-dentistes), au prorata de leurs contrats après retrait des centres de santé et de la ligne des structures (hypothèse : la DREES compte le reste de l’accord dans les contrats des professionnels). Financé par la Sécurité sociale.`;
   }
   const a = '2025', x = d[a];
   const membre = { cds_medicaux: 'medicaux', cds_dentaires: 'dentaires', cds_infirmiers: 'infirmiers' }[id];
