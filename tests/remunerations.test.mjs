@@ -8,6 +8,7 @@
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { datesConsultation } from '../src/donnees.js';
 import crypto from 'node:crypto';
 import path from 'node:path';
 import { chargerTout, lireTexte, lireJson, RACINE, ANNEES } from './aides.mjs';
@@ -130,7 +131,8 @@ test('données servies identiques à l’import ; source au registre', () => {
   const { groupes, lacunes } = construire(lireExtrait(), donnees.consommation);
   assert.deepEqual(donnees.consommation.modes_remuneration, { groupes, lacunes });
   const s = donnees.sources.sources.drees_cns_2026_ouvrage;
-  assert.ok(s && s.url && s.date_consultation === '2026-12-07');
+  // modes de rémunération contrôlés le 7 décembre 2026 ; l'ouvrage a pu être consulté de nouveau depuis
+  assert.ok(s && s.url && datesConsultation(s).includes('2026-12-07'));
 });
 
 test('chaque offreur a des modes (douze au plus) ou une lacune documentée ; aucun offreur n’a les deux', () => {

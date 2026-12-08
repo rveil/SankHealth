@@ -2,6 +2,13 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.30.1 — 8 décembre 2026
+
+Contrôle des chiffres, cinquième lot (détail : `docs/controles/2026-12-08.md`). Aucune valeur ne change.
+
+- **Publications de la DREES** déposées par l'auteur (le site refuse les téléchargements automatisés) : les dix chiffres qui en dépendaient sont contrôlés et conformes (salaires médicaux des établissements de santé, profils d'emploi des hôpitaux publics et des cliniques, part des structures territoriales rattachée aux médecins, centres de santé de l'édition 2025). Extraits et empreintes dans `sources/drees-fiches/`.
+- **Restent non contrôlés** : six valeurs du prototype d'origine, sans source publique isolable (parts importées des dispositifs médicaux et des consommables, partage des achats hospitaliers, poids antérieurs, CSBM et DCSi du prototype gardées pour comparaison).
+
 ## 0.30.0 — 8 décembre 2026
 
 Mise en œuvre des arbitrages de l'auteur (`docs/arbitrages.md`, liste « À faire », points 1, 2, 3, 4, 6, 7, 9 et 10). Montants inchangés.
