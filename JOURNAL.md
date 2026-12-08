@@ -15,6 +15,13 @@ Structures d’exercice coordonné : mise en œuvre des arbitrages de l’auteur
 - **Dates de contrôle** : celles de la 0.31.4 (financement des membres, total de la famille) sont gardées ; les nouvelles valeurs d’entrée (part de l’État et prise en charge des cotisations des centres, fiche 10 de l’édition 2025 ; montants versés de 2023 ; forfait patientèle et ROSP d’Open DAMIR) sont lues dans les extraits déjà contrôlés, sans nouvelle relecture des sources.
 - **À valider par l’auteur** : 2025 sans prise en charge des cotisations publiée (part de 2024 reconduite) ; aide à l’installation et rémunération spécifique des centres médicaux et polyvalents retirées du mode « ROSP et contrats » des généralistes (pas de mode propre) ; part de l’État prise sur les seuls actes des centres.
 - **Tests** : `tests/exercice-coordonne.test.mjs` (part de l’État des centres, partage annuel des maisons de santé et des CPTS, forfaits et cotisations retirés de leur mode, morceaux répartis sans reste entre les modes, retraits des laboratoires) ; conservation et retraits non négatifs par financeur et par mode, chaque année de 2021 à 2025.
+## 0.31.5 — 8 décembre 2026
+
+Arbitrages de l'auteur sur la vue « Détails » (0.31.2 ; détail : `docs/arbitrages.md`). Données inchangées.
+
+- **Validés tels quels** : généralistes, spécialistes et autres auxiliaires au niveau du type dans la vue détaillée ; petits blocs sans libellé quand la place manque (libellé au survol, dans la fiche et le tableau des flux).
+- **Méthode des fiches des régimes** : l'assiette de leur part est nommée « Sécurité sociale (hors État et collectivités) », le niveau « Sécurité sociale (assurance maladie) » n'étant plus affiché ; calcul inchangé.
+
 ## 0.31.4 — 8 décembre 2026
 
 Contrôle des chiffres de la 0.31.0, structures d'exercice coordonné (détail : `docs/controles/2026-12-08.md`, huitième lot). Seules des dates de contrôle changent.

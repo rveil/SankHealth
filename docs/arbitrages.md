@@ -40,6 +40,9 @@ Inventaire : 16 points en quatre séries (données et méthodes ; sources et lib
 | 8 déc. 2026 | Exercice coordonné : emplois (charges de personnel des centres pluriprofessionnels, IGAS, appliquées aux trois types de centres ; maisons de santé et CPTS vers « Autres ») | 0.31.0 | Validé tel quel | Rien. |
 | 8 déc. 2026 | Exercice coordonné : libellés des membres, « Médecins libéraux », professions « libérales » du filtre | 0.31.0 | Validés ; le court « Centres médicaux, polyvalents » devient « Centres médicaux et polyv. » | Fait ici : `data/consommation.json` (`cds_medicaux`, champ `court`). À faire : captures de la famille régénérées. |
 | 8 déc. 2026 | Exercice coordonné : textes des fiches de la catégorie, de la famille et des cinq membres | 0.31.0 | Validés ; fiche des maisons de santé précisée (le nœud sous-estime leur rémunération) ; définition des centres médicaux corrigée (médecins seulement, souvent d'une seule spécialité) | Fait ici : `data/textes.json`, sept `a_valider` retirés, deux phrases modifiées ; 393 tests passent. |
+| 8 déc. 2026 | Méthode des fiches des régimes : « Sécurité sociale (assurance maladie) » cité comme assiette de la part, alors que ce niveau n'est plus affiché | 0.31.2 | Reformuler | À faire : dans la méthode des fiches des régimes (et partout où le texte est montré au lecteur), « financement par la Sécurité sociale (hors État et collectivités) » au lieu du nom d'un bloc qui n'existe plus ; le calcul ne change pas. |
+| 8 déc. 2026 | Vue « Détails » : généralistes, spécialistes et autres auxiliaires médicaux restent au niveau du type (famille de plusieurs types) | 0.31.2 | Validé tel quel | Rien. |
+| 8 déc. 2026 | Vue « Détails » : petits blocs sans place pour leur libellé (État et collectivités, taxis conventionnés) | 0.31.2 | Validé tel quel (même règle qu'en 0.23.0) | Rien. |
 
 ## À faire (session principale)
 
@@ -61,6 +64,7 @@ Suivi : points 1 à 4, 6, 7, 9 et 10 faits en 0.30.0 ; point 8 en 0.29.3 et 0.29
 13. Exercice coordonné : part de l'État de 0,9 % appliquée aux trois types de centres.
 14. Exercice coordonné : « autres actes » des centres retirés des laboratoires.
 15. Exercice coordonné : captures de la famille régénérées (court « Centres médicaux et polyv. »).
+16. Fiches des régimes : assiette reformulée (« financement par la Sécurité sociale (hors État et collectivités) »).
 
 ## Points reportés
 
