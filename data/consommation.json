@@ -854,13 +854,13 @@
         "methode": "Somme du total publié des soins en centre de santé (poste p21400 de la DREES, sans détail par financeur ni par type de centre) et de la part des accords des maisons de santé et des CPTS comptée dans la consommation de soins : ligne « Structures territoriales de santé » des généralistes et des spécialistes, plus au plus l’écart que leur ligne « ROSP et contrats » laisse inexpliqué face à Open DAMIR, après retrait des forfaits des centres (version prudente). Les montants dus au titre des accords sont des repères hors champ. Total calculé à partir de montants publiés (arbitrage de l’auteur, version 0.35.1) ; le partage entre les cinq membres et entre financeurs est estimé."
       },
       "reperes": {
-        "description": "Montants versés aux structures d’exercice coordonné, publiés hors des comptes de la santé : repères affichés dans les fiches, hors champ de la CSBM, jamais additionnés aux montants du diagramme. Versés par l’Assurance Maladie, sauf les séries marquées « hors Assurance Maladie » (financements des agences régionales de santé).",
+        "description": "Montants versés aux structures d’exercice coordonné, publiés hors des comptes de la santé : repères affichés dans les fiches, hors champ de la CSBM, jamais additionnés aux montants du diagramme. Versés par l’Assurance Maladie au titre des accords, sauf les séries « FIR (ARS), hors ACI » : crédits du fonds d’intervention régional attribués par les agences régionales de santé, sous-objectif de l’ONDAM financé pour l’essentiel par l’Assurance Maladie.",
         "series": [
           {
             "id": "aci_msp",
             "membres": ["msp"],
             "libelle": "ACI des maisons de santé, rémunération au titre de l’exercice",
-            "champ": "Montant de l’accord conventionnel interprofessionnel dû à l’ensemble des maisons de santé sous contrat (SISA) au titre de l’exercice, versé en partie l’année même (avance) et pour le solde l’année suivante ; toutes professions des structures, tous régimes. L’exercice 2025, versé en 2026, n’est pas publié : non disponible.",
+            "champ": "Montant de l’accord conventionnel interprofessionnel dû à l’ensemble des maisons de santé sous contrat (SISA) au titre de l’exercice, versé en partie l’année même (avance) et pour le solde l’année suivante ; toutes professions des structures, tous régimes. L’exercice 2025, versé en 2026, n’est pas publié : il est estimé par la dernière croissance annuelle publiée.",
             "ecart": "Depuis la version 0.35.0 (version prudente), le nœud « Maisons de santé » ne porte que la part de l’accord comptée dans la consommation de soins : sa part de la ligne que la DREES rattache aux médecins, plus au plus l’écart inexpliqué de leur ligne « ROSP et contrats ». Le reste de l’accord dû au titre de l’exercice est vraisemblablement hors des soins de la CSBM (coordination, projets de santé) ; où la DREES le compte est une question posée (page « Écarts et incohérences »).",
             "valeurs": [
               {
@@ -925,6 +925,16 @@
                 "source": "ccomptes_2026_medecin_traitant",
                 "reference": "p. 91 du PDF (« pour un montant total de 181 M€ », 2 247 MSP financées) ; extrait sources/ccomptes/medecin-traitant-2026-extrait.txt.",
                 "date_controle": "2026-12-08"
+              },
+              {
+                "valeur": 0.213404,
+                "unite": "Md€",
+                "annee": 2025,
+                "statut": "estime",
+                "source": "ccomptes_2026_medecin_traitant",
+                "reference": "Exercice 2024 (Cour des comptes, septembre 2026, p. 91 du PDF : 181 M€) et exercice 2023 (présentation de la Cnam du 6 décembre 2024, p. 14 : 153,5 M€).",
+                "date_controle": "2026-12-08",
+                "methode": "Exercice 2024 multiplié par la croissance de 2023 à 2024 (181 / 153,5). La dernière croissance annuelle est retenue parce que la croissance ralentit chaque année (39, 22 puis 18 %) : une moyenne sur 2022 à 2024 surpondérerait une année plus ancienne et plus rapide (arbitrage de l’auteur, version 0.36.1)."
               }
             ],
             "comparer": true
@@ -932,8 +942,8 @@
           {
             "id": "fir_msp",
             "membres": ["msp"],
-            "libelle": "Financements des ARS aux maisons de santé (FIR), hors Assurance Maladie",
-            "champ": "Crédits du fonds d’intervention régional accordés aux maisons de santé par les agences régionales de santé (déclaration du ministre en réponse à une question parlementaire). Hors Assurance Maladie au sens des versements aux structures ; le FIR est un sous-objectif de l’ONDAM.",
+            "libelle": "Maisons de santé : FIR (ARS), hors ACI",
+            "champ": "Crédits du fonds d’intervention régional accordés aux maisons de santé par les agences régionales de santé (déclaration du ministre en réponse à une question parlementaire). Le FIR est un sous-objectif de l’ONDAM, financé pour l’essentiel par l’Assurance Maladie ; ces crédits s’ajoutent à l’accord conventionnel interprofessionnel (ACI), hors du nœud.",
             "ecart": "Hors du nœud et hors du diagramme : repère seulement.",
             "valeurs": [
               {
@@ -1082,8 +1092,8 @@
           {
             "id": "fir_cpts",
             "membres": ["cpts"],
-            "libelle": "Financements des ARS aux CPTS (FIR), hors Assurance Maladie",
-            "champ": "Crédits du fonds d’intervention régional attribués par les agences régionales de santé aux CPTS : amorçage des projets avant (ou après) la signature de l’accord et financements thématiques (accès aux soins, prévention). Hors Assurance Maladie au sens des versements aux structures ; le FIR est un sous-objectif de l’ONDAM. Les financements des structures d’appui aux CPTS (inter-CPTS, fédérations régionales) n’y sont pas.",
+            "libelle": "CPTS : FIR (ARS), hors ACI",
+            "champ": "Crédits du fonds d’intervention régional attribués par les agences régionales de santé aux CPTS : amorçage des projets avant (ou après) la signature de l’accord et financements thématiques (accès aux soins, prévention). Le FIR est un sous-objectif de l’ONDAM, financé pour l’essentiel par l’Assurance Maladie ; ces crédits s’ajoutent à l’accord conventionnel interprofessionnel (ACI), hors du nœud. Les financements des structures d’appui aux CPTS (inter-CPTS, fédérations régionales) n’y sont pas.",
             "ecart": "Hors du nœud et hors du diagramme : repère seulement.",
             "valeurs": [
               {
@@ -1103,7 +1113,7 @@
             "membres": ["msp", "cpts"],
             "libelle": "Part rattachée aux médecins par la DREES (lignes « Structures territoriales de santé »)",
             "champ": "Contrats et assimilés des généralistes et des spécialistes, ligne « Structures territoriales de santé (CPTS et MSP) », maisons de santé et CPTS réunies (édition 2026 des comptes de la santé).",
-            "ecart": "Cette ligne reste retirée des généralistes et des spécialistes ; s’y ajoute au plus l’écart que leur ligne « ROSP et contrats » laisse inexpliqué face à Open DAMIR, après retrait des forfaits des centres. Le tout est partagé entre maisons de santé et CPTS au prorata des montants dus au titre de l’exercice de l’année, celui de 2024 étant reconduit en 2025 (statut estimé).",
+            "ecart": "Cette ligne reste retirée des généralistes et des spécialistes ; s’y ajoute au plus l’écart que leur ligne « ROSP et contrats » laisse inexpliqué face à Open DAMIR, après retrait des forfaits des centres. Le tout est partagé entre maisons de santé et CPTS au prorata des montants dus au titre de l’exercice de l’année, exercice 2025 estimé (statut estimé).",
             "valeurs": [
               {
                 "valeur": 0.057,
@@ -1682,15 +1692,15 @@
           "2022": {"amo": 0.05301, "etat": 0, "amc": 0, "menages": 0},
           "2023": {"amo": 0.065008, "etat": 0, "amc": 0, "menages": 0},
           "2024": {"amo": 0.081675, "etat": 0, "amc": 0, "menages": 0},
-          "2025": {"amo": 0.066314, "etat": 0, "amc": 0, "menages": 0}
+          "2025": {"amo": 0.067458, "etat": 0, "amc": 0, "menages": 0}
         },
         "unite": "Md€",
         "annee": null,
         "statut": "estime",
         "source": "drees_cns_2026_ouvrage",
-        "reference": "Total : DREES, Les dépenses de santé en 2025 (édition 2026), fiche 11, tableau 2, p. 92 du PDF et fiche 12, tableau 3, p. 99 du PDF, lignes « Structures territoriales de santé (CPTS et MSP) » et « Rémunérations sur objectifs » ; Open DAMIR 2021 à 2025 (natures de la ROSP, du forfait structure et des aides à l’installation, hors centres de santé ; nature 1927 pour le partage). Partage au prorata des montants dus au titre de l’exercice (Assurance Maladie et Cour des comptes pour les maisons de santé ; Open DAMIR par année de soins, sources/open-damir/cpts-annee-soins.tsv, pour les CPTS ; 2025 : partage de 2024 reconduit). Méthode : docs/recherche/exercice-coordonne.md, § 8.3, docs/recherche/aci-structures.md, § 4, et versions 0.35.0 et 0.36.0 du journal.",
+        "reference": "Total : DREES, Les dépenses de santé en 2025 (édition 2026), fiche 11, tableau 2, p. 92 du PDF et fiche 12, tableau 3, p. 99 du PDF, lignes « Structures territoriales de santé (CPTS et MSP) » et « Rémunérations sur objectifs » ; Open DAMIR 2021 à 2025 (natures de la ROSP, du forfait structure et des aides à l’installation, hors centres de santé ; nature 1927 pour le partage). Partage au prorata des montants dus au titre de l’exercice (Assurance Maladie et Cour des comptes pour les maisons de santé ; Open DAMIR par année de soins, sources/open-damir/cpts-annee-soins.tsv, pour les CPTS ; exercices 2025 estimés). Méthode : docs/recherche/exercice-coordonne.md, § 8.3, docs/recherche/aci-structures.md, § 4, et versions 0.35.0 et 0.36.0 du journal.",
         "date_controle": "2026-12-08",
-        "methode": "Part de l’accord conventionnel interprofessionnel des maisons de santé comptée dans la consommation de soins (version prudente) : la ligne « Structures territoriales de santé (CPTS et MSP) » des contrats des généralistes et des spécialistes (DREES, édition 2026), plus au plus l’écart que la ligne « ROSP et contrats » des médecins laisse inexpliqué face à Open DAMIR, après retrait des forfaits des centres de santé (0 M€ en 2021, 0 M€ en 2022, 0 M€ en 2023, 0 M€ en 2024, 11 M€ en 2025, pour les deux accords), plafonné aux montants dus connus ; le tout partagé entre maisons de santé et CPTS au prorata des montants dus au titre de l’exercice de l’année (ACI des maisons de santé : Assurance Maladie et Cour des comptes ; ACI des CPTS : Open DAMIR par année de soins ; 49,8 % pour les maisons de santé en 2024). En 2025, l’accord des maisons de santé n’étant pas publié, le partage de 2024 est reconduit. Ce montant est retiré, à CSBM constante, des modes correspondants des généralistes et des spécialistes ; rien n’est pris sur la permanence des soins, le forfait médecin traitant, le SAS, les assistants, l’article 51, les honoraires ni sur les autres professions. Financé par la Sécurité sociale. Le montant dû au titre de l’exercice (181 M€ en 2024) est un repère hors champ : l’écart (99 M€) correspond à une part de l’accord vraisemblablement hors des soins de la CSBM (coordination, projets)."
+        "methode": "Part de l’accord conventionnel interprofessionnel des maisons de santé comptée dans la consommation de soins (version prudente) : la ligne « Structures territoriales de santé (CPTS et MSP) » des contrats des généralistes et des spécialistes (DREES, édition 2026), plus au plus l’écart que la ligne « ROSP et contrats » des médecins laisse inexpliqué face à Open DAMIR, après retrait des forfaits des centres de santé (0 M€ en 2021, 0 M€ en 2022, 0 M€ en 2023, 0 M€ en 2024, 11 M€ en 2025, pour les deux accords), plafonné aux montants dus ; le tout partagé entre maisons de santé et CPTS au prorata des montants dus au titre de l’exercice de l’année (ACI des maisons de santé : Assurance Maladie et Cour des comptes ; ACI des CPTS : Open DAMIR par année de soins ; 49,8 % pour les maisons de santé en 2024). Les exercices 2025 sont estimés : accord des maisons de santé par sa dernière croissance annuelle, accord des CPTS à un an de recul des paiements. Ce montant est retiré, à CSBM constante, des modes correspondants des généralistes et des spécialistes ; rien n’est pris sur la permanence des soins, le forfait médecin traitant, le SAS, les assistants, l’article 51, les honoraires ni sur les autres professions. Financé par la Sécurité sociale. Le montant dû au titre de l’exercice (181 M€ en 2024) est un repère hors champ : l’écart (99 M€) correspond à une part de l’accord vraisemblablement hors des soins de la CSBM (coordination, projets)."
       }
     },
     {
@@ -1706,15 +1716,15 @@
           "2022": {"amo": 0.04499, "etat": 0, "amc": 0, "menages": 0},
           "2023": {"amo": 0.058992, "etat": 0, "amc": 0, "menages": 0},
           "2024": {"amo": 0.082325, "etat": 0, "amc": 0, "menages": 0},
-          "2025": {"amo": 0.066842, "etat": 0, "amc": 0, "menages": 0}
+          "2025": {"amo": 0.065698, "etat": 0, "amc": 0, "menages": 0}
         },
         "unite": "Md€",
         "annee": null,
         "statut": "estime",
         "source": "drees_cns_2026_ouvrage",
-        "reference": "Total : DREES, Les dépenses de santé en 2025 (édition 2026), fiche 11, tableau 2, p. 92 du PDF et fiche 12, tableau 3, p. 99 du PDF, lignes « Structures territoriales de santé (CPTS et MSP) » et « Rémunérations sur objectifs » ; Open DAMIR 2021 à 2025 (natures de la ROSP, du forfait structure et des aides à l’installation, hors centres de santé ; nature 1927 pour le partage). Partage au prorata des montants dus au titre de l’exercice (Assurance Maladie et Cour des comptes pour les maisons de santé ; Open DAMIR par année de soins, sources/open-damir/cpts-annee-soins.tsv, pour les CPTS ; 2025 : partage de 2024 reconduit). Méthode : docs/recherche/exercice-coordonne.md, § 8.3, docs/recherche/aci-structures.md, § 4, et versions 0.35.0 et 0.36.0 du journal.",
+        "reference": "Total : DREES, Les dépenses de santé en 2025 (édition 2026), fiche 11, tableau 2, p. 92 du PDF et fiche 12, tableau 3, p. 99 du PDF, lignes « Structures territoriales de santé (CPTS et MSP) » et « Rémunérations sur objectifs » ; Open DAMIR 2021 à 2025 (natures de la ROSP, du forfait structure et des aides à l’installation, hors centres de santé ; nature 1927 pour le partage). Partage au prorata des montants dus au titre de l’exercice (Assurance Maladie et Cour des comptes pour les maisons de santé ; Open DAMIR par année de soins, sources/open-damir/cpts-annee-soins.tsv, pour les CPTS ; exercices 2025 estimés). Méthode : docs/recherche/exercice-coordonne.md, § 8.3, docs/recherche/aci-structures.md, § 4, et versions 0.35.0 et 0.36.0 du journal.",
         "date_controle": "2026-12-08",
-        "methode": "Part de l’accord conventionnel interprofessionnel des CPTS comptée dans la consommation de soins (version prudente) : la ligne « Structures territoriales de santé (CPTS et MSP) » des contrats des généralistes et des spécialistes (DREES, édition 2026), plus au plus l’écart que la ligne « ROSP et contrats » des médecins laisse inexpliqué face à Open DAMIR, après retrait des forfaits des centres de santé (0 M€ en 2021, 0 M€ en 2022, 0 M€ en 2023, 0 M€ en 2024, 11 M€ en 2025, pour les deux accords), plafonné aux montants dus connus ; le tout partagé entre maisons de santé et CPTS au prorata des montants dus au titre de l’exercice de l’année (ACI des maisons de santé : Assurance Maladie et Cour des comptes ; ACI des CPTS : Open DAMIR par année de soins ; 50,2 % pour les CPTS en 2024). En 2025, l’accord des maisons de santé n’étant pas publié, le partage de 2024 est reconduit. Ce montant est retiré, à CSBM constante, des modes correspondants des généralistes et des spécialistes ; rien n’est pris sur la permanence des soins, le forfait médecin traitant, le SAS, les assistants, l’article 51, les honoraires ni sur les autres professions. Financé par la Sécurité sociale. Le montant dû au titre de l’exercice (182 M€ en 2024) est un repère hors champ : l’écart (100 M€) correspond à une part de l’accord vraisemblablement hors des soins de la CSBM (coordination, projets)."
+        "methode": "Part de l’accord conventionnel interprofessionnel des CPTS comptée dans la consommation de soins (version prudente) : la ligne « Structures territoriales de santé (CPTS et MSP) » des contrats des généralistes et des spécialistes (DREES, édition 2026), plus au plus l’écart que la ligne « ROSP et contrats » des médecins laisse inexpliqué face à Open DAMIR, après retrait des forfaits des centres de santé (0 M€ en 2021, 0 M€ en 2022, 0 M€ en 2023, 0 M€ en 2024, 11 M€ en 2025, pour les deux accords), plafonné aux montants dus ; le tout partagé entre maisons de santé et CPTS au prorata des montants dus au titre de l’exercice de l’année (ACI des maisons de santé : Assurance Maladie et Cour des comptes ; ACI des CPTS : Open DAMIR par année de soins ; 50,2 % pour les CPTS en 2024). Les exercices 2025 sont estimés : accord des maisons de santé par sa dernière croissance annuelle, accord des CPTS à un an de recul des paiements. Ce montant est retiré, à CSBM constante, des modes correspondants des généralistes et des spécialistes ; rien n’est pris sur la permanence des soins, le forfait médecin traitant, le SAS, les assistants, l’article 51, les honoraires ni sur les autres professions. Financé par la Sécurité sociale. Le montant dû au titre de l’exercice (182 M€ en 2024) est un repère hors champ : l’écart (100 M€) correspond à une part de l’accord vraisemblablement hors des soins de la CSBM (coordination, projets)."
       }
     },
     {
@@ -2519,12 +2529,14 @@
         "accords": {
           "msp": {
             "libelle": "ACI des maisons de santé, montant dû au titre de l’exercice",
-            "par_annee": {"2021": 0.090267, "2022": 0.125351, "2023": 0.153517, "2024": 0.181},
+            "par_annee": {"2021": 0.090267, "2022": 0.125351, "2023": 0.153517, "2024": 0.181, "2025": 0.213404},
             "unite": "Md€",
             "annee": null,
             "statut": "officiel",
+            "statut_par_annee": {"2025": "estime"},
             "source": "cnam_aci_msp_2024",
-            "reference": "Présentation de la Cnam du 6 décembre 2024, p. 14 du PDF (2021 à 2023) ; Cour des comptes, septembre 2026, p. 91 (2024) ; exercice 2025 non publié.",
+            "reference": "Présentation de la Cnam du 6 décembre 2024, p. 14 du PDF (2021 à 2023) ; Cour des comptes, septembre 2026, p. 91 (2024) ; exercice 2025 non publié, estimé.",
+            "methode": "Montants publiés ; exercice non publié estimé par la dernière croissance annuelle publiée (de 2023 à 2024), la croissance ralentissant chaque année.",
             "date_controle": "2026-12-08"
           },
           "cpts": {
@@ -2539,7 +2551,7 @@
             "methode": "Somme des paiements rattachés à l’exercice (année de soins) et traités de 2021 à 2025 ; dernier exercice : montant traité dans l’année, multiplié par le rapport observé, pour l’exercice précédent, entre le montant connu après un an et le montant traité dans l’année (estimation).",
             "date_controle": "2026-12-08"
           },
-          "methode": "Dans la vue ONDAM, l’assiette du poste prend, pour les maisons de santé et les CPTS, les montants dus par l’Assurance Maladie au titre de l’exercice de leurs accords (181 M€ et 182,4 M€ en 2024), au lieu de la part comptée dans la consommation de soins ; les centres de santé gardent leur financement par la Sécurité sociale dans la CSBM. Quand l’accord des maisons de santé n’est pas publié pour l’année, la part de la CSBM est gardée. La différence est prise sur le poste « Soins de ville non rapprochés », sans toucher aux autres postes."
+          "methode": "Dans la vue ONDAM, l’assiette du poste prend, pour les maisons de santé et les CPTS, les montants dus par l’Assurance Maladie au titre de l’exercice de leurs accords (181 M€ et 182,4 M€ en 2024 ; dernier exercice estimé pour les deux), au lieu de la part comptée dans la consommation de soins ; les centres de santé gardent leur financement par la Sécurité sociale dans la CSBM. La différence est prise sur le poste « Soins de ville non rapprochés », sans toucher aux autres postes."
         }
       },
       {

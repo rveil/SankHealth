@@ -143,7 +143,6 @@ test('ONDAM : postes mesurés par la CSBM à leur assiette, reste du sous-object
     if (!p || !p.accords) return 0;
     return ['msp', 'cpts'].reduce((s, o) => {
       const v = p.accords[o].par_annee[annee];
-      if (v == null) return s;
       const m = C.offreurs.find(x => x.id === o).financement.par_annee[annee] || {};
       return s + v - ASSIETTE.reduce((t, c) => t + (m[c] || 0), 0);
     }, 0);

@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 import { chargerTout, lireTexte } from './aides.mjs';
 import { lireExtrait, montantsPoste } from '../outils/importer-drees.mjs';
-import { calculer, lireP21400, lireNaturesHorsCentres, STRUCTURES, ROSP_DREES, MEMBRES, OFFREURS_SOURCES, ANNEES, ACI_MSP, aciCpts, lireCptsExercice } from '../outils/exercice-coordonne.mjs';
+import { calculer, lireP21400, lireNaturesHorsCentres, STRUCTURES, ROSP_DREES, MEMBRES, OFFREURS_SOURCES, ANNEES, ACI_MSP, aciMsp, aciCpts, lireCptsExercice } from '../outils/exercice-coordonne.mjs';
 import { OFFREURS as REM } from '../outils/importer-remunerations.mjs';
 import { reperesDuNoeud, sourcesDesReperes } from '../src/exercice-coordonne.js';
 import { indexDesEntites, rechercher } from '../src/index-entites.js';
@@ -129,20 +129,17 @@ test('arbitrages de la 0.32.0 : État des centres, partage MSP / CPTS année par
     }
     for (const id of ['msp', 'cpts']) assert.equal(offreur(id).financement.par_annee[a].etat, 0);
     // montants dus au titre de l'exercice (version 0.36.0) : clé du partage MSP / CPTS ;
-    // ACI MSP 2025 non publié (partage de 2024 reconduit), ACI CPTS 2025 estimé à un an de recul
-    const attendu = { 2021: [90.266537, 47.04], 2022: [125.351104, 106.39], 2023: [153.516599, 139.31], 2024: [181, 182.44], 2025: [null, 207.84] }[a];
+    // exercices 2025 estimés : ACI MSP par sa dernière croissance annuelle, ACI CPTS à un an de recul (version 0.36.1)
+    const attendu = { 2021: [90.266537, 47.04], 2022: [125.351104, 106.39], 2023: [153.516599, 139.31], 2024: [181, 182.44], 2025: [181 * 181 / 153.516599, 207.84] }[a];
     const d = calc.details[a];
-    assert.equal(d.verses.msp, attendu[0], `${a} : ACI MSP`);
+    assert.ok(Math.abs(d.verses.msp - attendu[0]) < 1e-9, `${a} : ACI MSP`);
+    assert.equal(d.statutMsp, a === '2025' ? 'estime' : 'officiel');
     assert.ok(Math.abs(d.verses.cpts - attendu[1]) < 0.01, `${a} : ACI CPTS par exercice`);
     assert.equal(d.statutCpts, a === '2025' ? 'estime' : 'calcule');
     const msp = tot(offreur('msp').financement.par_annee[a]), cpts = tot(offreur('cpts').financement.par_annee[a]);
     assert.ok(Math.abs(msp / (msp + cpts) - d.partMsp) < 1e-4, `${a} : partage au prorata des montants dus`);
-    const b = a === '2025' ? '2024' : a;
-    assert.ok(Math.abs(d.partMsp - ACI_MSP[b] / (ACI_MSP[b] + calc.details[b].verses.cpts)) < 1e-12, `${a} : partage de l’exercice ${b}`);
-    for (const m of ['msp', 'cpts']) {
-      if (d.verses[m] == null) { assert.equal(d.ecart[m], null, `${a} ${m} : écart non disponible`); continue; }
-      assert.ok(Math.abs(d.verses[m] / 1000 - d.retenu[m] - d.ecart[m]) < 2e-6 && d.ecart[m] > 0, `${a} ${m} : écart au montant dû`);
-    }
+    assert.ok(Math.abs(d.partMsp - d.verses.msp / (d.verses.msp + d.verses.cpts)) < 1e-12, `${a} : partage de l’exercice de l’année`);
+    for (const m of ['msp', 'cpts']) assert.ok(Math.abs(d.verses[m] / 1000 - d.retenu[m] - d.ecart[m]) < 2e-6 && d.ecart[m] > 0, `${a} ${m} : écart au montant dû`);
     // chaque morceau d'un centre se répartit entre les modes de son offreur d'origine sans reste
     for (const x of calc.morceaux.filter(m => m.annee === a && m.membre.startsWith('cds_'))) {
       for (const f of FIN) assert.ok(Math.abs(Object.values(x.modes).reduce((t, v) => t + v[f], 0) - x.financement[f]) < 2e-6, `${x.offreur} ${x.ligne} ${a} ${f}`);
@@ -310,22 +307,27 @@ test('accords par exercice (version 0.36.0) : ACI CPTS d’Open DAMIR par année
   assert.ok(ex['2025'].valeur > lu['2025'].total && ex['2025'].valeur < 215, '2025 : au-dessus du montant connu, sous les versements de l’année');
   // la Cour des comptes (2022) confirme le montant par exercice à 1 % près
   assert.ok(Math.abs(ex['2022'].valeur - 105.8) / 105.8 < 0.01);
-  // ACI MSP 2025 : non disponible (aucun repère, pas de comparaison au nœud)
-  assert.equal(ACI_MSP['2025'], null);
-  assert.ok(!serie('aci_msp').valeurs.some(v => v.annee === 2025));
-  assert.equal(reperesDuNoeud(donnees, 'msp', 2025, 0.06).series.find(s => s.id === 'aci_msp').comparaison, null);
+  // ACI MSP 2025 : non publié, estimé par la dernière croissance annuelle (2023 à 2024), repère au statut estimé comparé au nœud
+  assert.equal(ACI_MSP['2025'], undefined);
+  const msp = aciMsp();
+  assert.equal(msp['2025'].statut, 'estime');
+  assert.ok(Math.abs(msp['2025'].valeur - ACI_MSP['2024'] * ACI_MSP['2024'] / ACI_MSP['2023']) < 1e-9);
+  const r25 = serie('aci_msp').valeurs.find(v => v.annee === 2025);
+  assert.ok(r25 && r25.statut === 'estime' && Math.abs(r25.valeur - msp['2025'].valeur / 1000) < 1e-6);
+  assert.ok(Math.abs(reperesDuNoeud(donnees, 'msp', 2025, 0.06).series.find(s => s.id === 'aci_msp').comparaison.repere - r25.valeur) < 1e-12);
   // série de l'IGAS : transcription du tableau (ligne « Total général »)
   const igas = lireTexte('sources/igas/igas-2026-cpts-financements-extrait.txt');
   const total = igas.match(/Total général\s+([\d €]+)/)[1].trim().split(/\s*€\s*/).filter(Boolean).map(x => Number(x.replace(/\s/g, '')) / 1e9);
   assert.deepEqual(serie('aci_cpts_igas').valeurs.map(v => v.valeur), total.map(x => Math.round(x * 1e6) / 1e6));
   assert.match(igas, /175 M€ versés en 2025, soit 572 M€ depuis 2021/);
-  // FIR des ARS : repères hors Assurance Maladie, sans flux dans le diagramme
+  // FIR des ARS : repères « FIR (ARS), hors ACI », sans flux dans le diagramme
   assert.match(igas, /7,3 M€ versés aux CPTS au titre de\s+l’amorçage/);
   assert.match(igas, /6,8 M€ en 2024/);
   assert.ok(Math.abs(serie('fir_cpts').valeurs[0].valeur - (0.0073 + 0.0068)) < 1e-9);
   assert.match(lireTexte('sources/assemblee-nationale/qosd87-2025-fir-msp-extrait.txt'), /en 2024, 27 millions ont été accordés au titre du FIR/);
-  for (const id of ['fir_cpts', 'fir_msp']) assert.match(serie(id).libelle, /hors Assurance Maladie/);
-  assert.match(R.reperes.description, /hors Assurance Maladie/);
+  for (const id of ['fir_cpts', 'fir_msp']) assert.match(serie(id).libelle, /FIR \(ARS\), hors ACI$/);
+  assert.match(R.reperes.description, /FIR \(ARS\), hors ACI/);
+  assert.ok(!JSON.stringify(R.reperes).includes('hors Assurance Maladie'));
   assert.deepEqual(reperesDuNoeud(donnees, 'cpts', 2024, 0.08).series.map(s => s.id), ['aci_cpts', 'aci_cpts_igas', 'fir_cpts', 'ligne_drees']);
   // part des accords comptée dans la CSBM : stable, celle du point d'écart
   const P = donnees.ecarts.points.find(p => p.id === 'aci-msp-cpts').montants;
@@ -337,21 +339,20 @@ test('accords par exercice (version 0.36.0) : ACI CPTS d’Open DAMIR par année
   }
 });
 
-test('vue ONDAM (version 0.36.1) : accords aux montants dus, écart pris sur le poste non rapproché, part de la CSBM gardée sans montant publié', () => {
+test('vue ONDAM (version 0.36.1) : accords aux montants dus, écart pris sur le poste non rapproché, exercices 2025 estimés', () => {
   const C = donnees.consommation;
   const P = C.ondam.postes.find(p => p.id === 'agg_exercice_coordonne');
   const assiette = id => { const f = offreur(id).financement.par_annee; return y => C.ondam.assiette_financeurs.reduce((t, c) => t + (f[y][c] || 0), 0); };
   const membres = C.offreurs.filter(o => o.regroupement === 'agg_exercice_coordonne').map(o => o.id);
   for (const a of ANNEES) {
     const d = calc.details[a];
-    // données : montants dus repris du calcul (Md€), ACI MSP 2025 non publié
+    // données : montants dus repris du calcul (Md€), exercices 2025 estimés
     assert.ok(Math.abs(P.accords.cpts.par_annee[a] - d.verses.cpts / 1000) < 1e-6, `${a} CPTS`);
-    assert.equal(P.accords.msp.par_annee[a] ?? null, d.verses.msp == null ? null : Math.round(d.verses.msp * 1e3) / 1e6, `${a} MSP`);
+    assert.ok(Math.abs(P.accords.msp.par_annee[a] - d.verses.msp / 1000) < 1e-6, `${a} MSP`);
     const g = modele.buildGraph(+a, { perimetre: 'ondam' });
     const base = membres.reduce((t, id) => t + assiette(id)(a), 0);
     let attendu = base;
-    for (const m of ['msp', 'cpts']) if (P.accords[m].par_annee[a] != null) attendu += P.accords[m].par_annee[a] - assiette(m)(a);
-    assert.equal(a in P.accords.msp.par_annee, a !== '2025', `${a} : exercice non publié absent de la série`);
+    for (const m of ['msp', 'cpts']) attendu += P.accords[m].par_annee[a] - assiette(m)(a);
     assert.ok(Math.abs(g.nodes.agg_exercice_coordonne.value - attendu) < 1e-9, `${a} : poste aux montants dus`);
     // sans écart affiché (non-régression), la vue garde l'assiette de la CSBM ; avec écarts, seul le non rapproché compense
     const g0 = modele.buildGraph(+a, { perimetre: 'ondam', ecarts: false });
@@ -368,11 +369,9 @@ test('vue ONDAM (version 0.36.1) : accords aux montants dus, écart pris sur le 
     assert.equal(g.nodes.agg_exercice_coordonne.prov.statut, 'estime');
     assert.equal(g.nodes.agg_exercice_coordonne.methodeOndam, P.accords.methode);
   }
-  // 2025 : la part des maisons de santé dans la CSBM est gardée
-  const g25 = modele.buildGraph(2025, { perimetre: 'ondam' });
-  const ecart25 = g25.nodes.agg_exercice_coordonne.value - membres.reduce((t, id) => t + assiette(id)('2025'), 0);
-  assert.ok(Math.abs(ecart25 - (P.accords.cpts.par_annee['2025'] - assiette('cpts')('2025'))) < 1e-9);
-  assert.equal(P.accords.cpts.statut_par_annee['2025'], 'estime');
+  // 2025 : les deux exercices sont estimés
+  for (const m of ['msp', 'cpts']) assert.deepEqual(P.accords[m].statut_par_annee, { 2025: 'estime' });
+  assert.doesNotMatch(P.accords.methode, /gardée/);
   assert.match(P.accords.methode, /non rapprochés/);
 });
 

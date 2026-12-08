@@ -518,9 +518,9 @@ export function creerModele(donnees) {
     }));
     // Accords des maisons de santé et des CPTS (version 0.36.1) : dans la vue
     // avec écarts, l'assiette du poste prend les montants dus au titre de
-    // l'exercice au lieu de la part de ces offreurs dans la CSBM (montant
-    // manquant : part de la CSBM gardée) ; la différence diminue le reste non
-    // rapproché du sous-objectif.
+    // l'exercice (dernier exercice estimé) au lieu de la part de ces offreurs
+    // dans la CSBM ; la différence diminue le reste non rapproché du
+    // sous-objectif.
     const methodesOndam = {};
     if (avecEcarts) SO.forEach(so => so.postes.forEach(id => {
       const p = ONDAM_POSTES[id];
@@ -529,7 +529,8 @@ export function creerModele(donnees) {
       for (const [o, rec] of Object.entries(p.accords)) {
         if (!rec || !rec.par_annee) continue;
         const v = rec.par_annee[year];
-        if (v == null || !PAR_ID[o]) continue;
+        if (!PAR_ID[o]) continue;
+        if (v == null) throw new Error(`ONDAM ${year} : montant de l’accord ${o} manquant`);
         const m = PAR_ID[o].finAn(year) || {};
         raw[id] = (raw[id] || 0) + v - ONDAM_ASSIETTE.reduce((s, c) => s + (m[c] || 0), 0);
         const st = (rec.statut_par_annee && rec.statut_par_annee[year]) || rec.statut;

@@ -404,7 +404,7 @@ export function appliquer(table, agregats, consommation) {
       source: centre ? 'open_damir' : 'drees_cns_2026_ouvrage',
       reference: centre
         ? `Total : data.drees, jeu « Partage volume/prix » (édition 2026), poste p21400 « Centres de santé », extrait ${EC.EXTRAIT_VP}. Part du membre et financement : Open DAMIR 2021 à 2025, établissements exécutants de catégorie 2206 (${EC.SYNTHESE('AAAA')}, sources/open-damir/centres-AAAA.tsv pour les auxiliaires) ; rémunération spécifique : rapport « Charges et produits » pour 2025, tableau 22 ; clé de l’IGAS (annexes du rapport sur les centres pluriprofessionnels, tableau 8). Méthode : docs/recherche/exercice-coordonne.md, § 8.3 et 8.5.`
-        : `Total : DREES, Les dépenses de santé en 2025 (édition 2026), ${EC.STRUCTURES.mg.reference} et ${EC.STRUCTURES.ms.reference}, lignes « Structures territoriales de santé (CPTS et MSP) » et « Rémunérations sur objectifs » ; Open DAMIR 2021 à 2025 (natures de la ROSP, du forfait structure et des aides à l’installation, hors centres de santé ; nature 1927 pour le partage). Partage au prorata des montants dus au titre de l’exercice (Assurance Maladie et Cour des comptes pour les maisons de santé ; Open DAMIR par année de soins, ${EC.CPTS_EXERCICE}, pour les CPTS ; 2025 : partage de 2024 reconduit). Méthode : docs/recherche/exercice-coordonne.md, § 8.3, docs/recherche/aci-structures.md, § 4, et versions 0.35.0 et 0.36.0 du journal.`,
+        : `Total : DREES, Les dépenses de santé en 2025 (édition 2026), ${EC.STRUCTURES.mg.reference} et ${EC.STRUCTURES.ms.reference}, lignes « Structures territoriales de santé (CPTS et MSP) » et « Rémunérations sur objectifs » ; Open DAMIR 2021 à 2025 (natures de la ROSP, du forfait structure et des aides à l’installation, hors centres de santé ; nature 1927 pour le partage). Partage au prorata des montants dus au titre de l’exercice (Assurance Maladie et Cour des comptes pour les maisons de santé ; Open DAMIR par année de soins, ${EC.CPTS_EXERCICE}, pour les CPTS ; exercices 2025 estimés). Méthode : docs/recherche/exercice-coordonne.md, § 8.3, docs/recherche/aci-structures.md, § 4, et versions 0.35.0 et 0.36.0 du journal.`,
       date_controle: EC.DATE_CONTROLE_MEMBRES,
       methode: EC.methodeMembre(o.id, calc),
       ...(m.fourchette ? { fourchette_par_annee: m.fourchette } : {}),
@@ -431,30 +431,32 @@ export function appliquer(table, agregats, consommation) {
     };
   }
   // vue ONDAM (version 0.36.1) : montants dus au titre de l'exercice des deux
-  // accords, qui remplacent dans l'assiette du poste la part des maisons de
-  // santé et des CPTS comptée dans la CSBM ; montant manquant (null) : la part
-  // de la CSBM est gardée. L'écart se reporte sur le poste non rapproché.
+  // accords (dernier exercice estimé), qui remplacent dans l'assiette du poste
+  // la part des maisons de santé et des CPTS comptée dans la CSBM. L'écart se
+  // reporte sur le poste non rapproché.
   const posteOndam = consommation.ondam && consommation.ondam.postes.find(p => p.id === 'agg_exercice_coordonne');
   if (posteOndam) {
     const ar = x => (x == null ? null : Math.round(x * 1e3) / 1e6);
-    // exercice non publié : année absente de la série
-    const serie = m => Object.fromEntries(EC.ANNEES.filter(a => calc.details[a].verses[m] != null).map(a => [a, ar(calc.details[a].verses[m])]));
-    const fm = x => (x == null ? 'non publié' : `${(Math.round(x * 10) / 10).toLocaleString('fr-FR')}\u00a0M€`);
+    const serie = m => Object.fromEntries(EC.ANNEES.map(a => [a, ar(calc.details[a].verses[m])]));
+    const statuts = cle => Object.fromEntries(EC.ANNEES.filter(a => calc.details[a][cle] !== 'officiel' && calc.details[a][cle] !== 'calcule').map(a => [a, calc.details[a][cle]]));
+    const fm = x => `${(Math.round(x * 10) / 10).toLocaleString('fr-FR')}\u00a0M€`;
     const d24 = calc.details['2024'];
     posteOndam.accords = {
       msp: {
-        libelle: 'ACI des maisons de santé, montant dû au titre de l’exercice', par_annee: serie('msp'), unite: 'Md€', annee: null, statut: 'officiel', source: 'cnam_aci_msp_2024',
-        reference: 'Présentation de la Cnam du 6 décembre 2024, p. 14 du PDF (2021 à 2023) ; Cour des comptes, septembre 2026, p. 91 (2024) ; exercice 2025 non publié.',
+        libelle: 'ACI des maisons de santé, montant dû au titre de l’exercice', par_annee: serie('msp'), unite: 'Md€', annee: null, statut: 'officiel',
+        statut_par_annee: statuts('statutMsp'), source: 'cnam_aci_msp_2024',
+        reference: 'Présentation de la Cnam du 6 décembre 2024, p. 14 du PDF (2021 à 2023) ; Cour des comptes, septembre 2026, p. 91 (2024) ; exercice 2025 non publié, estimé.',
+        methode: 'Montants publiés ; exercice non publié estimé par la dernière croissance annuelle publiée (de 2023 à 2024), la croissance ralentissant chaque année.',
         date_controle: EC.DATE_CONTROLE_MEMBRES,
       },
       cpts: {
         libelle: 'ACI des CPTS, montant dû au titre de l’exercice', par_annee: serie('cpts'), unite: 'Md€', annee: null, statut: 'calcule',
-        statut_par_annee: Object.fromEntries(EC.ANNEES.filter(a => calc.details[a].statutCpts !== 'calcule').map(a => [a, calc.details[a].statutCpts])),
+        statut_par_annee: statuts('statutCpts'),
         source: 'open_damir', reference: `Open DAMIR, nature 1927 par année de soins (${EC.CPTS_EXERCICE}) ; dernier exercice estimé à un an de recul.`,
         methode: 'Somme des paiements rattachés à l’exercice (année de soins) et traités de 2021 à 2025 ; dernier exercice : montant traité dans l’année, multiplié par le rapport observé, pour l’exercice précédent, entre le montant connu après un an et le montant traité dans l’année (estimation).',
         date_controle: EC.DATE_CONTROLE_MEMBRES,
       },
-      methode: `Dans la vue ONDAM, l’assiette du poste prend, pour les maisons de santé et les CPTS, les montants dus par l’Assurance Maladie au titre de l’exercice de leurs accords (${fm(d24.verses.msp)} et ${fm(d24.verses.cpts)} en 2024), au lieu de la part comptée dans la consommation de soins ; les centres de santé gardent leur financement par la Sécurité sociale dans la CSBM. Quand l’accord des maisons de santé n’est pas publié pour l’année, la part de la CSBM est gardée. La différence est prise sur le poste « Soins de ville non rapprochés », sans toucher aux autres postes.`,
+      methode: `Dans la vue ONDAM, l’assiette du poste prend, pour les maisons de santé et les CPTS, les montants dus par l’Assurance Maladie au titre de l’exercice de leurs accords (${fm(d24.verses.msp)} et ${fm(d24.verses.cpts)} en 2024 ; dernier exercice estimé pour les deux), au lieu de la part comptée dans la consommation de soins ; les centres de santé gardent leur financement par la Sécurité sociale dans la CSBM. La différence est prise sur le poste « Soins de ville non rapprochés », sans toucher aux autres postes.`,
     };
   }
   const membres = deriverMembres(table, consommation, detail, calc.retraitsSous);
