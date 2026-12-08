@@ -59,6 +59,7 @@ Inventaire : 16 points en quatre séries (données et méthodes ; sources et lib
 | 8 déc. 2026 | Version prudente : partage maisons de santé / CPTS au prorata des montants versés de l'année | 0.35.0 | Validé | Rien. |
 | 8 déc. 2026 | Version prudente : textes des fiches de la famille, des maisons de santé et des CPTS | 0.35.0 | Validés, sous réserve de l'adaptation de la phrase sur l'écart (« Autres contrats » retirée) | À faire : adapter la phrase de la fiche de la famille (et toute autre mention de « Autres contrats » comme source du complément), puis retirer les trois `a_valider`. |
 | 8 déc. 2026 | Statut du total de la famille | 0.33.0 à 0.35.0 | « Calculé » (p21400 et ligne « Structures territoriales » publiés, plus un écart calculé) ; les cinq membres restent « estimés » | À faire : statut du total de la famille passé à « calculé » dans les données. |
+| 8 déc. 2026 | Flux d'emploi de moins de 1 M€ tracés s'ils portent au moins 5 % de leur nœud (motif : CPTS de 2021) | 0.35.1 | Validé | Rien. |
 
 ## À faire (session principale)
 
