@@ -123,3 +123,39 @@ Le pied de page du site de la DREES indique : « Sauf mention contraire, tous le
 - `drees_es2023_f07`, `drees_es2024_f27`, `drees_es2025_f23`, `drees_es2026_f25` : poids de l'AP-HP et des autres CHR dans les recettes des hôpitaux publics, 2021 à 2024 (tableau 1, colonne « Poids dans les recettes ») ;
 - `drees_es2026_a02` : vérification du contenu de la catégorie « Autres CHR » (31 des 32 CHR sont des CHU, dont les Hospices civils de Lyon et l'AP-HM) ;
 - `drees_es2026_f26` : chiffre d'affaires de l'ensemble des cliniques privées à but lucratif, 2021 à 2024 (recettes × part du chiffre d'affaires), dénominateur des parts des groupes de cliniques (voir `sources/groupes-cliniques/`).
+
+## Recherche sur l'exercice coordonné (décembre 2026)
+
+Extraits relevés pour `docs/recherche/exercice-coordonne.md` ; ils ne sont lus par aucun outil ni aucun test et ne modifient pas les données du site.
+
+### `cns-2025-fiche10-extrait.txt`
+
+- publication : Les dépenses de santé en 2024 (comptes de la santé, édition 2025), fiche 10 « Les soins en centre de santé » (version mise en ligne en décembre 2025) ;
+- adresse : https://drees.solidarites-sante.gouv.fr/sites/default/files/2025-12/CNS%20-%20Fiche%2010%20-%20Les%20soins%20en%20centre%20de%20sant%C3%A9.pdf ;
+- consulté et téléchargé le 7 décembre 2026 ; le site de la DREES refusant ce jour-là les requêtes HTTPS directes (page de vérification anti-robot), le PDF a été obtenu par l'outil de lecture de pages web de l'environnement de travail. Empreinte SHA-256 du PDF (3 pages) : `4d55504efd12a52d2fd967c0000960269d8ef44a69b56de073c881223ed7a945` ;
+- pages extraites : 1 à 3 (tableau 1 : consommation de soins courants en centre de santé, 2014 et 2020 à 2024, avec honoraires, contrats et assimilés, prise en charge des cotisations ; tableau 2 : soins ambulatoires par praticien et lieu d'exécution en 2024 ; tableau 3 : financement par financeur et lieu d'exécution en 2024) ;
+- empreinte SHA-256 de l'extrait : `d1c8ba97f6d52c0fec8ecc35728a1b99004b8886173f60f4edc4f5d2556c90eb`.
+
+Point relevé : le texte de la page 1 donne à la fois 3 826 et 3 842 millions d'euros pour 2024 ; le tableau 1 donne 3 842. Cette fiche n'existe plus dans l'édition 2026 (le poste « soins en centre de santé » est supprimé, voir ci-dessous).
+
+### `cns-2026-ouvrage-centres-sante-extrait.txt`
+
+- publication : Les dépenses de santé en 2025 — Résultats des comptes de la santé — Édition 2026 (Panoramas de la DREES, 1er octobre 2026), ouvrage complet ; même PDF que `cns-2026-ouvrage-remunerations-extrait.txt` (empreinte `701218541a1154381ee1af22ab33f6e8616185a4663d36c66b2b13117d6988ef`, obtenu de nouveau le 7 décembre 2026 par l'outil de lecture de pages web) ;
+- pages extraites (numéros de page du PDF) : 33 (vue d'ensemble : volumes des généralistes en centre de santé), 92 (fiche 11, tableau 2 : contrats et assimilés des généralistes, dont « Structures territoriales de santé (CPTS et MSP) »), 97 (fiche 12 : part des centres de santé dans les soins des spécialistes), 99 (fiche 12, tableau 3 : contrats et assimilés des spécialistes), 105 (fiche 13 : sages-femmes en centre de santé), 110 et 111 (fiche 14 : part des soins dentaires en centre de santé, graphique 3), 116 (fiche 15 : 2 % des soins infirmiers en centre de santé), 120 (fiche 16 : 10 M€ de kinésithérapie en centre de santé), 123 (fiche 17, tableau 1 : auxiliaires médicaux en centre de santé), 230 (annexe 3 : suppression du poste des soins en centre de santé et répartition de ses 4,0 Md€ de 2025 entre les postes de soins courants), 236 (annexe 3 : intégration des centres de santé dans les postes par profession), 251 (glossaire : définition du centre de santé) ;
+- empreinte SHA-256 de l'extrait : `b80a24ca36fb559cba77c890985a15abd41d9d188f7ad285b5e3f9c5685a5aba`.
+
+Les pages 92, 99, 120 et 123 figurent aussi dans `cns-2026-ouvrage-remunerations-extrait.txt` ; elles sont reprises ici pour que l'extrait se suffise à lui-même.
+
+### `cns-2025-fiche04-contrats-extrait.txt`
+
+- publication : Les dépenses de santé en 2024 (comptes de la santé, édition 2025), fiche 4 « Les soins des médecins généralistes », version de décembre 2025 (différente de celle de septembre 2025 relevée dans `cns-2025-fiche04-extrait.txt`) ;
+- adresse : https://drees.solidarites-sante.gouv.fr/sites/default/files/2025-12/CNS%20-%20Fiche%2004%20-%20Les%20soins%20des%20m%C3%A9decins%20g%C3%A9n%C3%A9ralistes.pdf ; PDF obtenu le 7 décembre 2026 par l'outil de lecture de pages web (même raison que ci-dessus), empreinte SHA-256 `7b0a205c20f892ca911b0f58982033466c40f5880fadcb5f1bfea9608305d70b` ;
+- pages extraites : 1 et 3 (tableau 2 : contrats et assimilés des généralistes en cabinet libéral, 2021 à 2024, dont la ligne « CPTS ») ;
+- empreinte SHA-256 de l'extrait : `60da79cd6cd5aa9b2f482e957c5d1281e4f0b057fdf0f88dc7ca96147946473f`.
+
+### `cns-2023-annexe2-extrait.txt`
+
+- publication : Les dépenses de santé en 2022 (comptes de la santé, édition 2023), annexe 2 « La méthodologie des comptes de la santé » ;
+- adresse : https://drees.solidarites-sante.gouv.fr/sites/default/files/2023-11/Annexe%202%20-%20La%20m%C3%A9thodologie%20des%20comptes%20de%20la%20sant%C3%A9.pdf ; PDF obtenu le 7 décembre 2026 par l'outil de lecture de pages web, empreinte SHA-256 `ee91a2507668a7e9056b45f8950103841dcff66b803c3c3f4176c02b0af0027f` ;
+- page extraite : 1 (sources des soins ambulatoires : données comptables de l'Assurance maladie, transferts au profit des professionnels de santé) ;
+- empreinte SHA-256 de l'extrait : `13dac907d698633f6de6ed5992475627a5fadaf9705033ceccc70a565a9a1f24`.

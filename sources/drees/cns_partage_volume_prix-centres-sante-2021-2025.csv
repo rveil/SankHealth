@@ -1,0 +1,86 @@
+annee;poste_niv;poste;poste_lib;type;montant
+2021;2;p21000;Soins courants en ville;valeur;49386908000.0
+2021;3;p21400;Centres de santé;valeur;2903944000.0
+2021;4;p21411_p21110;Soins de médecins généralistes en centre de santé et libéral;valeur;10361137000.0
+2021;4;p21412_p21120;Soins de médecins spécialistes en centre de santé et libéral;valeur;9525705000.0
+2021;4;p21413_p21130;Soins de sages-femmes en centre de santé et libéral;valeur;501424000.0
+2021;4;p21421_p21310;Soins dentaires conservateurs remboursables en centre de santé et libéral;valeur;4147961000.0
+2021;4;p21422_p21320;Soins dentaires prothétiques remboursables en centre de santé et libéral;valeur;6914884000.0
+2021;4;p21423_p21330;Soins dentaires non remboursables en centre de santé et libéral;valeur;1009613000.0
+2021;4;p21424_p21340;Orthodontie remboursable en centre de santé et libéral;valeur;1886988000.0
+2021;4;p21425_p21350;Contrats et assimilés dentaires en centre de santé et libéral;valeur;426642000.0
+2021;4;p21431_p21210;Soins infirmiers en centre de santé et libéral;valeur;6045822000.0
+2021;4;p21432_p21220;Soins des kinésithérapeutes en centre de santé et libéral;valeur;5234530000.0
+2021;4;p21433_p21230;Soins des orthophonistes en centre de santé et libéral;valeur;1133914000.0
+2021;4;p21434_p21240;Soins des orthoptistes en centre de santé et libéral;valeur;310598000.0
+2021;4;p21435_p21250;Soins des pédicures-podologues en centre de santé et libéral;valeur;284842000.0
+2021;4;p21436_p21260;Soins des autres auxiliaires médicaux en centre de santé et libéral;valeur;1602848000.0
+2021;4;p2143X_p212X0;Soins des auxiliaires médicaux hors infirmiers et kinésithérapeutes en centre de santé et libéral;valeur;3332202000.0
+2022;2;p21000;Soins courants en ville;valeur;51268351000.0
+2022;3;p21400;Centres de santé;valeur;3257864000.0
+2022;4;p21411_p21110;Soins de médecins généralistes en centre de santé et libéral;valeur;10778012000.0
+2022;4;p21412_p21120;Soins de médecins spécialistes en centre de santé et libéral;valeur;10012330000.0
+2022;4;p21413_p21130;Soins de sages-femmes en centre de santé et libéral;valeur;537044000.0
+2022;4;p21421_p21310;Soins dentaires conservateurs remboursables en centre de santé et libéral;valeur;4354680000.0
+2022;4;p21422_p21320;Soins dentaires prothétiques remboursables en centre de santé et libéral;valeur;6906819000.0
+2022;4;p21423_p21330;Soins dentaires non remboursables en centre de santé et libéral;valeur;1038275000.0
+2022;4;p21424_p21340;Orthodontie remboursable en centre de santé et libéral;valeur;2000525000.0
+2022;4;p21425_p21350;Contrats et assimilés dentaires en centre de santé et libéral;valeur;510415000.0
+2022;4;p21431_p21210;Soins infirmiers en centre de santé et libéral;valeur;6084184000.0
+2022;4;p21432_p21220;Soins des kinésithérapeutes en centre de santé et libéral;valeur;5471922000.0
+2022;4;p21433_p21230;Soins des orthophonistes en centre de santé et libéral;valeur;1149407000.0
+2022;4;p21434_p21240;Soins des orthoptistes en centre de santé et libéral;valeur;353039000.0
+2022;4;p21435_p21250;Soins des pédicures-podologues en centre de santé et libéral;valeur;306159000.0
+2022;4;p21436_p21260;Soins des autres auxiliaires médicaux en centre de santé et libéral;valeur;1765540000.0
+2022;4;p2143X_p212X0;Soins des auxiliaires médicaux hors infirmiers et kinésithérapeutes en centre de santé et libéral;valeur;3574145000.0
+2023;2;p21000;Soins courants en ville;valeur;53270340000.0
+2023;3;p21400;Centres de santé;valeur;3622462000.0
+2023;4;p21411_p21110;Soins de médecins généralistes en centre de santé et libéral;valeur;10845502000.0
+2023;4;p21412_p21120;Soins de médecins spécialistes en centre de santé et libéral;valeur;10623911000.0
+2023;4;p21413_p21130;Soins de sages-femmes en centre de santé et libéral;valeur;571866000.0
+2023;4;p21421_p21310;Soins dentaires conservateurs remboursables en centre de santé et libéral;valeur;4647042000.0
+2023;4;p21422_p21320;Soins dentaires prothétiques remboursables en centre de santé et libéral;valeur;7088319000.0
+2023;4;p21423_p21330;Soins dentaires non remboursables en centre de santé et libéral;valeur;1084854000.0
+2023;4;p21424_p21340;Orthodontie remboursable en centre de santé et libéral;valeur;2128050000.0
+2023;4;p21425_p21350;Contrats et assimilés dentaires en centre de santé et libéral;valeur;515615000.0
+2023;4;p21431_p21210;Soins infirmiers en centre de santé et libéral;valeur;5994243000.0
+2023;4;p21432_p21220;Soins des kinésithérapeutes en centre de santé et libéral;valeur;5905610000.0
+2023;4;p21433_p21230;Soins des orthophonistes en centre de santé et libéral;valeur;1241417000.0
+2023;4;p21434_p21240;Soins des orthoptistes en centre de santé et libéral;valeur;386613000.0
+2023;4;p21435_p21250;Soins des pédicures-podologues en centre de santé et libéral;valeur;306331000.0
+2023;4;p21436_p21260;Soins des autres auxiliaires médicaux en centre de santé et libéral;valeur;1930967000.0
+2023;4;p2143X_p212X0;Soins des auxiliaires médicaux hors infirmiers et kinésithérapeutes en centre de santé et libéral;valeur;3865328000.0
+2024;2;p21000;Soins courants en ville;valeur;55826135000.0
+2024;3;p21400;Centres de santé;valeur;3925183000.0
+2024;4;p21411_p21110;Soins de médecins généralistes en centre de santé et libéral;valeur;11391249000.0
+2024;4;p21412_p21120;Soins de médecins spécialistes en centre de santé et libéral;valeur;11255193000.0
+2024;4;p21413_p21130;Soins de sages-femmes en centre de santé et libéral;valeur;652347000.0
+2024;4;p21421_p21310;Soins dentaires conservateurs remboursables en centre de santé et libéral;valeur;4870119000.0
+2024;4;p21422_p21320;Soins dentaires prothétiques remboursables en centre de santé et libéral;valeur;7143280000.0
+2024;4;p21423_p21330;Soins dentaires non remboursables en centre de santé et libéral;valeur;1116700000.0
+2024;4;p21424_p21340;Orthodontie remboursable en centre de santé et libéral;valeur;2244315000.0
+2024;4;p21425_p21350;Contrats et assimilés dentaires en centre de santé et libéral;valeur;586875000.0
+2024;4;p21431_p21210;Soins infirmiers en centre de santé et libéral;valeur;5944381000.0
+2024;4;p21432_p21220;Soins des kinésithérapeutes en centre de santé et libéral;valeur;6398593000.0
+2024;4;p21433_p21230;Soins des orthophonistes en centre de santé et libéral;valeur;1342000000.0
+2024;4;p21434_p21240;Soins des orthoptistes en centre de santé et libéral;valeur;430438000.0
+2024;4;p21435_p21250;Soins des pédicures-podologues en centre de santé et libéral;valeur;334040000.0
+2024;4;p21436_p21260;Soins des autres auxiliaires médicaux en centre de santé et libéral;valeur;2116605000.0
+2024;4;p2143X_p212X0;Soins des auxiliaires médicaux hors infirmiers et kinésithérapeutes en centre de santé et libéral;valeur;4223083000.0
+2025;2;p21000;Soins courants en ville;valeur;57878156000.0
+2025;3;p21400;Centres de santé;valeur;4060377000.0
+2025;4;p21411_p21110;Soins de médecins généralistes en centre de santé et libéral;valeur;12072005000.0
+2025;4;p21412_p21120;Soins de médecins spécialistes en centre de santé et libéral;valeur;11784037000.0
+2025;4;p21413_p21130;Soins de sages-femmes en centre de santé et libéral;valeur;695846000.0
+2025;4;p21421_p21310;Soins dentaires conservateurs remboursables en centre de santé et libéral;valeur;5161989000.0
+2025;4;p21422_p21320;Soins dentaires prothétiques remboursables en centre de santé et libéral;valeur;7222862000.0
+2025;4;p21423_p21330;Soins dentaires non remboursables en centre de santé et libéral;valeur;1147092000.0
+2025;4;p21424_p21340;Orthodontie remboursable en centre de santé et libéral;valeur;2287035000.0
+2025;4;p21425_p21350;Contrats et assimilés dentaires en centre de santé et libéral;valeur;546025000.0
+2025;4;p21431_p21210;Soins infirmiers en centre de santé et libéral;valeur;5829507000.0
+2025;4;p21432_p21220;Soins des kinésithérapeutes en centre de santé et libéral;valeur;6696140000.0
+2025;4;p21433_p21230;Soins des orthophonistes en centre de santé et libéral;valeur;1356205000.0
+2025;4;p21434_p21240;Soins des orthoptistes en centre de santé et libéral;valeur;452079000.0
+2025;4;p21435_p21250;Soins des pédicures-podologues en centre de santé et libéral;valeur;353196000.0
+2025;4;p21436_p21260;Soins des autres auxiliaires médicaux en centre de santé et libéral;valeur;2274138000.0
+2025;4;p2143X_p212X0;Soins des auxiliaires médicaux hors infirmiers et kinésithérapeutes en centre de santé et libéral;valeur;4435618000.0

@@ -270,8 +270,8 @@
       "titre": "Caractéristiques comptables, financières et d'emploi des entreprises en 2023 (Ésane) : principales caractéristiques au niveau sous-classe ; comptes de résultat au niveau groupe (secteurs G et Q)",
       "edition": "Ésane 2023, année 2023",
       "url": "https://www.insee.fr/fr/statistiques/8611562",
-      "date_consultation": "2026-12-06",
-      "note": "Fichiers lus : DD_esane23m23ep_caracteristiques.xlsx (page 8611562), CR_NV_25_Sante_humaine_action_sociale_niveau_groupe_23m23.xlsx (page 8611630), CR_NV_16_Commerce_reparation_d_automobiles_et_de_motocycles_niveau_groupe_23m23.xlsx (page 8611612). Champ : entreprises marchandes. Les frais de personnel comprennent les cotisations personnelles de l'exploitant individuel (voir la source « insee_esane_definitions »)."
+      "date_consultation": "2026-12-08",
+      "note": "Fichiers lus : DD_esane23m23ep_caracteristiques.xlsx (page 8611562), CR_NV_25_Sante_humaine_action_sociale_niveau_groupe_23m23.xlsx (page 8611630), CR_NV_16_Commerce_reparation_d_automobiles_et_de_motocycles_niveau_groupe_23m23.xlsx (page 8611612). Champ : entreprises marchandes. Les frais de personnel comprennent les cotisations personnelles de l'exploitant individuel (voir la source « insee_esane_definitions »). Fichiers parus le 18 septembre 2025, téléchargés de nouveau le 8 décembre 2026 : extraits et empreintes dans sources/insee/ (voir LISEZMOI)."
     },
     "drees_es2026_conso": {
       "libelle": "DREES — Les établissements de santé, édition 2026, fiche 24",
@@ -973,7 +973,7 @@
       "edition": "Les dépenses de santé en 2024, édition 2025 (version mise en ligne en décembre 2025)",
       "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2025-12/CNS%20-%20Fiche%2010%20-%20Les%20soins%20en%20centre%20de%20sant%C3%A9.pdf",
       "date_consultation": null,
-      "note": "Tableau 1 (soins courants en centre de santé, 2014 et 2020 à 2024) et tableau 2 (soins par praticien et lieu d’exécution en 2024), p. 1 et 2 du PDF. Relevé par l’inventaire des sources de l’exercice coordonné (7 décembre 2026) ; extrait non encore versé au dépôt : montants non contrôlés. Fiche supprimée dans l’édition 2026."
+      "note": "Tableau 1 (soins courants en centre de santé, 2014 et 2020 à 2024) et tableau 2 (soins par praticien et lieu d’exécution en 2024), p. 1 et 2 du PDF. Relevé par l’inventaire des sources de l’exercice coordonné (7 décembre 2026) ; extrait dans sources/drees-fiches/cns-2025-fiche10-extrait.txt (voir LISEZMOI). Montants conformes à l’extrait mais non contrôlés : le PDF n’a pas pu être relu le 8 décembre 2026 (hôte de la DREES inaccessible). Le tableau 2 est en p. 3 du PDF. Fiche supprimée dans l’édition 2026."
     },
     "drees_cns_volume_prix_2026": {
       "libelle": "DREES — Comptes de la santé, édition 2026 (jeu « Partage volume/prix »)",
@@ -981,8 +981,8 @@
       "titre": "Les comptes de la santé — partage volume/prix (jeu de données « comptes_de_la_sante_partage_volume_prix »)",
       "edition": "Édition 2026, jeu modifié le 1er octobre 2026",
       "url": "https://data.drees.solidarites-sante.gouv.fr/explore/dataset/comptes_de_la_sante_partage_volume_prix/information/",
-      "date_consultation": null,
-      "note": "Poste p21400 « Centres de santé » (un « dont » des soins courants en ville, sans financeur ; absent du jeu « cns_financement »). Relevé par l’inventaire des sources de l’exercice coordonné (7 décembre 2026) ; extrait non encore versé au dépôt : montants non contrôlés."
+      "date_consultation": "2026-12-08",
+      "note": "Poste p21400 « Centres de santé » (un « dont » des soins courants en ville, sans financeur ; absent du jeu « cns_financement »). Relevé par l’inventaire des sources de l’exercice coordonné (7 décembre 2026) ; fichier complet téléchargé de nouveau le 8 décembre 2026, même empreinte ; extrait dans sources/drees/cns_partage_volume_prix-centres-sante-2021-2025.csv (voir LISEZMOI). Licence Ouverte v2.0 (Etalab)."
     },
     "ccomptes_2024_premier_recours": {
       "libelle": "Cour des comptes — L’organisation territoriale des soins de premier recours (mai 2024)",
@@ -990,8 +990,8 @@
       "titre": "L’organisation territoriale des soins de premier recours, rapport public thématique (mai 2024), avec la réponse de la Cnam",
       "edition": "Mai 2024",
       "url": "https://www.ccomptes.fr/sites/default/files/2024-06/20240513-Organisation_territoriale-soins-premier-recours.pdf",
-      "date_consultation": null,
-      "note": "Montants versés en 2022 au titre de l’accord conventionnel interprofessionnel des maisons de santé (125 M€, p. 71 et 168 du PDF ; confirmés par la réponse de la Cnam, p. 174) et des CPTS (105,8 M€, p. 72). Relevé par l’inventaire des sources de l’exercice coordonné (7 décembre 2026) ; extrait non encore versé au dépôt : montants non contrôlés."
+      "date_consultation": "2026-12-08",
+      "note": "Montants versés en 2022 au titre de l’accord conventionnel interprofessionnel des maisons de santé (125 M€, p. 71 et 168 du PDF ; confirmés par la réponse de la Cnam, p. 174) et des CPTS (105,8 M€, p. 72). Relevé par l’inventaire des sources de l’exercice coordonné (7 décembre 2026) ; PDF téléchargé de nouveau le 8 décembre 2026, même empreinte ; extrait dans sources/ccomptes/premier-recours-2024-extrait.txt (voir LISEZMOI)."
     }
   }
 }

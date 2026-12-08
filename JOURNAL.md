@@ -2,6 +2,18 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.29.1 — 8 décembre 2026
+
+Contrôle des chiffres « non contrôlés », à la demande de l'auteur (compte rendu détaillé : `docs/controles/2026-12-08.md`). Aucune valeur ni aucun total ne change.
+
+- **Profils d'emploi (INSEE, Ésane)** : trente estimations contrôlées (cent trente valeurs d'entrée relues, calcul reproduit à l'identique) ; le script `outils/profils-emploi.mjs` date désormais le contrôle par source.
+- **Page des écarts** : cinq montants conformes (accords des maisons de santé et des CPTS, reste non rattaché, centres de santé 2024 et 2025) ; référence de la fiche 10 de l'édition 2025 corrigée ; montant facturé de l'AME 2023 retrouvé (note d'exécution budgétaire de la Cour des comptes), extrait ajouté.
+- **Extraits** : sources de la page des écarts reprises de la branche de recherche sur l'exercice coordonné, avec leurs LISEZMOI ; extraits INSEE (Ésane, tableau entrées-sorties 2023).
+- **Restent non contrôlés** : chiffres tirés des fiches PDF de la DREES (site inaccessible aux contrôles automatiques), estimations ATIH et valeurs dont la source a été consultée un autre jour (règle de datation), valeurs du prototype d'origine.
+- **À valider par l'auteur** :
+  - datation d'un contrôle fait un autre jour que la consultation enregistrée de la source ; datation des estimations dont les entrées et le calcul sont vérifiés ;
+  - remplacement de valeurs du prototype par des sources publiques proposées (part importée des médicaments, marge des grossistes-répartiteurs).
+
 ## 0.29.0 — 8 décembre 2026
 
 Trois demandes de l'auteur : un niveau de financeurs en moins, un survol qui ne masque plus l'effet d'un zoom, et les principaux organismes complémentaires (note de recherche, `docs/recherche/financeurs.md`, § 1, 5, 6 et 7). Totaux par offreur et par financeur inchangés.

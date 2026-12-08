@@ -67,8 +67,8 @@
           "annee": 2022,
           "statut": "officiel",
           "source": "ccomptes_2024_premier_recours",
-          "reference": "p. 71 et 168 du PDF ; réponse de la Cnam, p. 174.",
-          "date_controle": null
+          "reference": "p. 71 du PDF (« un montant total de 125 M€ » en 2022) et p. 168 (« 125 M € aux MSP en 2022 ») ; réponse de la Cnam, p. 174 (montant confirmé). Extrait : sources/ccomptes/premier-recours-2024-extrait.txt.",
+          "date_controle": "2026-12-08"
         },
         "aci_cpts": {
           "libelle": "ACI des CPTS, montant versé, 2022",
@@ -77,8 +77,8 @@
           "annee": 2022,
           "statut": "officiel",
           "source": "ccomptes_2024_premier_recours",
-          "reference": "p. 72 du PDF (note 115) et p. 168.",
-          "date_controle": null
+          "reference": "p. 72 du PDF, note 115 (« Le montant global avait atteint 105,8 M€ », 2022) ; p. 168 donne 105 M€ (arrondi). Extrait : sources/ccomptes/premier-recours-2024-extrait.txt.",
+          "date_controle": "2026-12-08"
         },
         "reste": {
           "libelle": "Reste non rattaché, 2022",
@@ -87,8 +87,8 @@
           "annee": 2022,
           "statut": "calcule",
           "source": "ccomptes_2024_premier_recours",
-          "reference": "ACI des maisons de santé + ACI des CPTS − montants rattachés aux médecins.",
-          "date_controle": null,
+          "reference": "ACI des maisons de santé + ACI des CPTS − montants rattachés aux médecins : 125 + 105,8 − 98 = 132,8 M€.",
+          "date_controle": "2026-12-08",
           "methode": "Montants versés moins montants rattachés aux médecins. Les deux sources n’ont pas le même champ (année d’exercice ou de versement non précisée par la Cour des comptes)."
         }
       },
@@ -481,8 +481,8 @@
           "annee": 2024,
           "statut": "officiel",
           "source": "drees_cns_volume_prix_2026",
-          "reference": "Poste p21400, type « valeur », année 2024.",
-          "date_controle": null
+          "reference": "Poste p21400, type « valeur », année 2024 : 3 925 183 000 €. Extrait : sources/drees/cns_partage_volume_prix-centres-sante-2021-2025.csv.",
+          "date_controle": "2026-12-08"
         },
         "annee_2025": {
           "libelle": "Centres de santé (poste p21400), 2025, édition 2026",
@@ -491,8 +491,8 @@
           "annee": 2025,
           "statut": "officiel",
           "source": "drees_cns_volume_prix_2026",
-          "reference": "Poste p21400, type « valeur », année 2025.",
-          "date_controle": null
+          "reference": "Poste p21400, type « valeur », année 2025 : 4 060 377 000 €. Extrait : sources/drees/cns_partage_volume_prix-centres-sante-2021-2025.csv.",
+          "date_controle": "2026-12-08"
         },
         "infirmiers_2024": {
           "libelle": "Soins infirmiers en centre de santé, 2024, édition 2025",
@@ -501,7 +501,7 @@
           "annee": 2024,
           "statut": "officiel",
           "source": "drees_cns2025_f10",
-          "reference": "Tableau 2, ligne « dont infirmières », colonne « Centres », p. 2 du PDF.",
+          "reference": "Tableau 2, ligne « dont infirmières », colonne « Centres », p. 3 du PDF.",
           "date_controle": null
         }
       },
@@ -563,9 +563,9 @@
           "annee": 2023,
           "statut": "officiel",
           "source": "ccomptes_neb_2025_sante",
-          "reference": "Cité par la description du champ de l’AME (data/organismes.json) ; page de la note non conservée dans l’extrait.",
+          "reference": "Tableau n° 9 « Évolution des dépenses d’AME de droit commun facturées (en M€) », ligne « Total », colonne 2023, p. 28 du PDF (1 096,00) ; même montant au tableau n° 2, colonne « Dépense réelle de la CNAM », p. 19 du PDF. Extrait : sources/ccomptes/neb-2025-sante-p19-p28-extrait.txt.",
           "date_controle": null,
-          "note": "Montant cité dans les données sans extrait de la page : non contrôlé."
+          "note": "Montant relu le 8 décembre 2026 dans la note (fichier identique à celui consulté le 6 décembre) ; laissé sans date de contrôle, car la date de consultation de la source (6 décembre) vaut pour tous ses chiffres : voir docs/controles/2026-12-08.md."
         }
       },
       "hypotheses": [

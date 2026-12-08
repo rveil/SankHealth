@@ -26,7 +26,7 @@ L'édition paraît chaque année en automne ; elle révise les années précéde
 
 ## 3. Autres sources (profils d'emploi)
 
-Les profils d'emploi des offreurs viennent de `outils/profils-emploi.mjs` (valeurs lues, localisation, règles). Après une nouvelle publication de l'Insee (Ésane) ou de la DREES (établissements de santé), modifier le script, contrôler les totaux avec `node outils/profils-emploi.mjs`, puis écrire avec `--ecrire`.
+Les profils d'emploi des offreurs viennent de `outils/profils-emploi.mjs` (valeurs lues, localisation, règles). Après une nouvelle publication de l'Insee (Ésane) ou de la DREES (établissements de santé), modifier le script, contrôler les totaux avec `node outils/profils-emploi.mjs`, puis écrire avec `--ecrire`. Les dates de contrôle sont fixées par source (`CONTROLES`, égales à la `date_consultation` du registre) ; une estimation n'est datée que si sa source figure dans `ESTIMATIONS_CONTROLEES`, c'est-à-dire si toutes ses valeurs d'entrée ont été relues ce jour-là (ses hypothèses restent des estimations).
 
 ## 3 bis. Modes de rémunération (comptes de la santé, ouvrage complet)
 

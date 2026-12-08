@@ -1,0 +1,145 @@
+annee;hc_niv;hc;hc_lib;hp_niv;hp;hp_lib;hf_niv;hf;hf_lib;montant
+2021;0;HC_0;Total;2;HP_34;Ambulatory health care centres;0;HF_0;Total;5271489000.0
+2021;0;HC_0;Total;2;HP_34;Ambulatory health care centres;1;HF_1;Government schemes and compulsory contributory health care financing schemes;4580536000.0
+2021;0;HC_0;Total;2;HP_34;Ambulatory health care centres;2;HF_11;Government schemes;911420000.0
+2021;0;HC_0;Total;2;HP_34;Ambulatory health care centres;2;HF_12;Compulsory contributory health insurance schemes;3669116000.0
+2021;0;HC_0;Total;2;HP_34;Ambulatory health care centres;3;HF_121;Social health insurance schemes;3209393000.0
+2021;0;HC_0;Total;2;HP_34;Ambulatory health care centres;3;HF_122;Compulsory private insurance schemes;459723000.0
+2021;0;HC_0;Total;2;HP_34;Ambulatory health care centres;1;HF_2;Voluntary health care payment schemes;366104000.0
+2021;0;HC_0;Total;2;HP_34;Ambulatory health care centres;2;HF_21;Voluntary health insurance schemes;351454000.0
+2021;0;HC_0;Total;2;HP_34;Ambulatory health care centres;2;HF_23;Enterprise financing schemes;14650000.0
+2021;0;HC_0;Total;2;HP_34;Ambulatory health care centres;1;HF_3;Household out-of-pocket payment;324849000.0
+2021;0;HC_0;Total;2;HP_34;Ambulatory health care centres;2;HF_31;Out-of-pocket excluding cost-sharing;102348000.0
+2021;0;HC_0;Total;2;HP_34;Ambulatory health care centres;2;HF_32;Cost sharing with third-party payers;222501000.0
+2021;1;HC_1;Curative care;2;HP_34;Ambulatory health care centres;0;HF_0;Total;4167269000.0
+2021;2;HC_12;Day curative care;2;HP_34;Ambulatory health care centres;0;HF_0;Total;1400064000.0
+2021;2;HC_13;Outpatient curative care;2;HP_34;Ambulatory health care centres;0;HF_0;Total;2594383000.0
+2021;3;HC_131;General outpatient curative care;2;HP_34;Ambulatory health care centres;0;HF_0;Total;272408000.0
+2021;3;HC_132;Dental outpatient curative care;2;HP_34;Ambulatory health care centres;0;HF_0;Total;1964458000.0
+2021;3;HC_133;Specialised outpatient curative care;2;HP_34;Ambulatory health care centres;0;HF_0;Total;357517000.0
+2021;2;HC_14;Home-based curative care;2;HP_34;Ambulatory health care centres;0;HF_0;Total;172822000.0
+2021;1;HC_2;Rehabilitative care;2;HP_34;Ambulatory health care centres;0;HF_0;Total;72884000.0
+2021;2;HC_23;Outpatient rehabilitative care;2;HP_34;Ambulatory health care centres;0;HF_0;Total;72612000.0
+2021;2;HC_24;Home-based rehabilitative care;2;HP_34;Ambulatory health care centres;0;HF_0;Total;272000.0
+2021;1;HC_4;Ancillary services (non-specified by function);2;HP_34;Ambulatory health care centres;0;HF_0;Total;102818000.0
+2021;2;HC_42;Imaging services;2;HP_34;Ambulatory health care centres;0;HF_0;Total;102818000.0
+2021;1;HC_6;Preventive care;2;HP_34;Ambulatory health care centres;0;HF_0;Total;928518000.0
+2021;2;HC_61;Information, education and counseling programmes;2;HP_34;Ambulatory health care centres;0;HF_0;Total;110705000.0
+2021;2;HC_62;Immunisation programmes;2;HP_34;Ambulatory health care centres;0;HF_0;Total;38783000.0
+2021;2;HC_64;Healthy condition monitoring programmes;2;HP_34;Ambulatory health care centres;0;HF_0;Total;779030000.0
+2022;0;HC_0;Total;2;HP_34;Ambulatory health care centres;0;HF_0;Total;5699413000.0
+2022;0;HC_0;Total;2;HP_34;Ambulatory health care centres;1;HF_1;Government schemes and compulsory contributory health care financing schemes;4915694000.0
+2022;0;HC_0;Total;2;HP_34;Ambulatory health care centres;2;HF_11;Government schemes;966365000.0
+2022;0;HC_0;Total;2;HP_34;Ambulatory health care centres;2;HF_12;Compulsory contributory health insurance schemes;3949329000.0
+2022;0;HC_0;Total;2;HP_34;Ambulatory health care centres;3;HF_121;Social health insurance schemes;3472579000.0
+2022;0;HC_0;Total;2;HP_34;Ambulatory health care centres;3;HF_122;Compulsory private insurance schemes;476750000.0
+2022;0;HC_0;Total;2;HP_34;Ambulatory health care centres;1;HF_2;Voluntary health care payment schemes;390286000.0
+2022;0;HC_0;Total;2;HP_34;Ambulatory health care centres;2;HF_21;Voluntary health insurance schemes;374680000.0
+2022;0;HC_0;Total;2;HP_34;Ambulatory health care centres;2;HF_23;Enterprise financing schemes;15606000.0
+2022;0;HC_0;Total;2;HP_34;Ambulatory health care centres;1;HF_3;Household out-of-pocket payment;393433000.0
+2022;0;HC_0;Total;2;HP_34;Ambulatory health care centres;2;HF_31;Out-of-pocket excluding cost-sharing;109632000.0
+2022;0;HC_0;Total;2;HP_34;Ambulatory health care centres;2;HF_32;Cost sharing with third-party payers;283801000.0
+2022;1;HC_1;Curative care;2;HP_34;Ambulatory health care centres;0;HF_0;Total;4539421000.0
+2022;2;HC_12;Day curative care;2;HP_34;Ambulatory health care centres;0;HF_0;Total;1451251000.0
+2022;2;HC_13;Outpatient curative care;2;HP_34;Ambulatory health care centres;0;HF_0;Total;2874385000.0
+2022;3;HC_131;General outpatient curative care;2;HP_34;Ambulatory health care centres;0;HF_0;Total;315221000.0
+2022;3;HC_132;Dental outpatient curative care;2;HP_34;Ambulatory health care centres;0;HF_0;Total;2140383000.0
+2022;3;HC_133;Specialised outpatient curative care;2;HP_34;Ambulatory health care centres;0;HF_0;Total;418748000.0
+2022;3;HC_139;All other outpatient curative care;2;HP_34;Ambulatory health care centres;0;HF_0;Total;33000.0
+2022;2;HC_14;Home-based curative care;2;HP_34;Ambulatory health care centres;0;HF_0;Total;213785000.0
+2022;1;HC_2;Rehabilitative care;2;HP_34;Ambulatory health care centres;0;HF_0;Total;95463000.0
+2022;2;HC_23;Outpatient rehabilitative care;2;HP_34;Ambulatory health care centres;0;HF_0;Total;95206000.0
+2022;2;HC_24;Home-based rehabilitative care;2;HP_34;Ambulatory health care centres;0;HF_0;Total;257000.0
+2022;1;HC_4;Ancillary services (non-specified by function);2;HP_34;Ambulatory health care centres;0;HF_0;Total;114876000.0
+2022;2;HC_42;Imaging services;2;HP_34;Ambulatory health care centres;0;HF_0;Total;114876000.0
+2022;1;HC_6;Preventive care;2;HP_34;Ambulatory health care centres;0;HF_0;Total;949653000.0
+2022;2;HC_61;Information, education and counseling programmes;2;HP_34;Ambulatory health care centres;0;HF_0;Total;133861000.0
+2022;2;HC_62;Immunisation programmes;2;HP_34;Ambulatory health care centres;0;HF_0;Total;8010000.0
+2022;2;HC_64;Healthy condition monitoring programmes;2;HP_34;Ambulatory health care centres;0;HF_0;Total;807782000.0
+2023;0;HC_0;Total;2;HP_34;Ambulatory health care centres;0;HF_0;Total;6209227000.0
+2023;0;HC_0;Total;2;HP_34;Ambulatory health care centres;1;HF_1;Government schemes and compulsory contributory health care financing schemes;5332768000.0
+2023;0;HC_0;Total;2;HP_34;Ambulatory health care centres;2;HF_11;Government schemes;1068149000.0
+2023;0;HC_0;Total;2;HP_34;Ambulatory health care centres;2;HF_12;Compulsory contributory health insurance schemes;4264619000.0
+2023;0;HC_0;Total;2;HP_34;Ambulatory health care centres;3;HF_121;Social health insurance schemes;3722963000.0
+2023;0;HC_0;Total;2;HP_34;Ambulatory health care centres;3;HF_122;Compulsory private insurance schemes;541656000.0
+2023;0;HC_0;Total;2;HP_34;Ambulatory health care centres;1;HF_2;Voluntary health care payment schemes;431263000.0
+2023;0;HC_0;Total;2;HP_34;Ambulatory health care centres;2;HF_21;Voluntary health insurance schemes;415670000.0
+2023;0;HC_0;Total;2;HP_34;Ambulatory health care centres;2;HF_23;Enterprise financing schemes;15593000.0
+2023;0;HC_0;Total;2;HP_34;Ambulatory health care centres;1;HF_3;Household out-of-pocket payment;445196000.0
+2023;0;HC_0;Total;2;HP_34;Ambulatory health care centres;2;HF_31;Out-of-pocket excluding cost-sharing;114390000.0
+2023;0;HC_0;Total;2;HP_34;Ambulatory health care centres;2;HF_32;Cost sharing with third-party payers;330806000.0
+2023;1;HC_1;Curative care;2;HP_34;Ambulatory health care centres;0;HF_0;Total;4936370000.0
+2023;2;HC_12;Day curative care;2;HP_34;Ambulatory health care centres;0;HF_0;Total;1505214000.0
+2023;2;HC_13;Outpatient curative care;2;HP_34;Ambulatory health care centres;0;HF_0;Total;3170406000.0
+2023;3;HC_131;General outpatient curative care;2;HP_34;Ambulatory health care centres;0;HF_0;Total;357545000.0
+2023;3;HC_132;Dental outpatient curative care;2;HP_34;Ambulatory health care centres;0;HF_0;Total;2363161000.0
+2023;3;HC_133;Specialised outpatient curative care;2;HP_34;Ambulatory health care centres;0;HF_0;Total;449563000.0
+2023;3;HC_139;All other outpatient curative care;2;HP_34;Ambulatory health care centres;0;HF_0;Total;137000.0
+2023;2;HC_14;Home-based curative care;2;HP_34;Ambulatory health care centres;0;HF_0;Total;260750000.0
+2023;1;HC_2;Rehabilitative care;2;HP_34;Ambulatory health care centres;0;HF_0;Total;104537000.0
+2023;2;HC_23;Outpatient rehabilitative care;2;HP_34;Ambulatory health care centres;0;HF_0;Total;104231000.0
+2023;2;HC_24;Home-based rehabilitative care;2;HP_34;Ambulatory health care centres;0;HF_0;Total;306000.0
+2023;1;HC_4;Ancillary services (non-specified by function);2;HP_34;Ambulatory health care centres;0;HF_0;Total;128870000.0
+2023;2;HC_42;Imaging services;2;HP_34;Ambulatory health care centres;0;HF_0;Total;128870000.0
+2023;1;HC_6;Preventive care;2;HP_34;Ambulatory health care centres;0;HF_0;Total;1039450000.0
+2023;2;HC_61;Information, education and counseling programmes;2;HP_34;Ambulatory health care centres;0;HF_0;Total;152760000.0
+2023;2;HC_62;Immunisation programmes;2;HP_34;Ambulatory health care centres;0;HF_0;Total;4747000.0
+2023;2;HC_64;Healthy condition monitoring programmes;2;HP_34;Ambulatory health care centres;0;HF_0;Total;881943000.0
+2024;0;HC_0;Total;2;HP_34;Ambulatory health care centres;0;HF_0;Total;6615823000.0
+2024;0;HC_0;Total;2;HP_34;Ambulatory health care centres;1;HF_1;Government schemes and compulsory contributory health care financing schemes;5670562000.0
+2024;0;HC_0;Total;2;HP_34;Ambulatory health care centres;2;HF_11;Government schemes;1151178000.0
+2024;0;HC_0;Total;2;HP_34;Ambulatory health care centres;2;HF_12;Compulsory contributory health insurance schemes;4519384000.0
+2024;0;HC_0;Total;2;HP_34;Ambulatory health care centres;3;HF_121;Social health insurance schemes;3912392000.0
+2024;0;HC_0;Total;2;HP_34;Ambulatory health care centres;3;HF_122;Compulsory private insurance schemes;606992000.0
+2024;0;HC_0;Total;2;HP_34;Ambulatory health care centres;1;HF_2;Voluntary health care payment schemes;486448000.0
+2024;0;HC_0;Total;2;HP_34;Ambulatory health care centres;2;HF_21;Voluntary health insurance schemes;469289000.0
+2024;0;HC_0;Total;2;HP_34;Ambulatory health care centres;2;HF_23;Enterprise financing schemes;17159000.0
+2024;0;HC_0;Total;2;HP_34;Ambulatory health care centres;1;HF_3;Household out-of-pocket payment;458813000.0
+2024;0;HC_0;Total;2;HP_34;Ambulatory health care centres;2;HF_31;Out-of-pocket excluding cost-sharing;108693000.0
+2024;0;HC_0;Total;2;HP_34;Ambulatory health care centres;2;HF_32;Cost sharing with third-party payers;350120000.0
+2024;1;HC_1;Curative care;2;HP_34;Ambulatory health care centres;0;HF_0;Total;5256633000.0
+2024;2;HC_12;Day curative care;2;HP_34;Ambulatory health care centres;0;HF_0;Total;1531199000.0
+2024;2;HC_13;Outpatient curative care;2;HP_34;Ambulatory health care centres;0;HF_0;Total;3416284000.0
+2024;3;HC_131;General outpatient curative care;2;HP_34;Ambulatory health care centres;0;HF_0;Total;420791000.0
+2024;3;HC_132;Dental outpatient curative care;2;HP_34;Ambulatory health care centres;0;HF_0;Total;2502281000.0
+2024;3;HC_133;Specialised outpatient curative care;2;HP_34;Ambulatory health care centres;0;HF_0;Total;492912000.0
+2024;3;HC_139;All other outpatient curative care;2;HP_34;Ambulatory health care centres;0;HF_0;Total;300000.0
+2024;2;HC_14;Home-based curative care;2;HP_34;Ambulatory health care centres;0;HF_0;Total;309150000.0
+2024;1;HC_2;Rehabilitative care;2;HP_34;Ambulatory health care centres;0;HF_0;Total;105466000.0
+2024;2;HC_23;Outpatient rehabilitative care;2;HP_34;Ambulatory health care centres;0;HF_0;Total;105065000.0
+2024;2;HC_24;Home-based rehabilitative care;2;HP_34;Ambulatory health care centres;0;HF_0;Total;401000.0
+2024;1;HC_4;Ancillary services (non-specified by function);2;HP_34;Ambulatory health care centres;0;HF_0;Total;136647000.0
+2024;2;HC_42;Imaging services;2;HP_34;Ambulatory health care centres;0;HF_0;Total;136647000.0
+2024;1;HC_6;Preventive care;2;HP_34;Ambulatory health care centres;0;HF_0;Total;1117077000.0
+2024;2;HC_61;Information, education and counseling programmes;2;HP_34;Ambulatory health care centres;0;HF_0;Total;155564000.0
+2024;2;HC_62;Immunisation programmes;2;HP_34;Ambulatory health care centres;0;HF_0;Total;4423000.0
+2024;2;HC_64;Healthy condition monitoring programmes;2;HP_34;Ambulatory health care centres;0;HF_0;Total;957090000.0
+2025;0;HC_0;Total;2;HP_34;Ambulatory health care centres;0;HF_0;Total;6811540000.0
+2025;0;HC_0;Total;2;HP_34;Ambulatory health care centres;1;HF_1;Government schemes and compulsory contributory health care financing schemes;5847211000.0
+2025;0;HC_0;Total;2;HP_34;Ambulatory health care centres;2;HF_11;Government schemes;1206693000.0
+2025;0;HC_0;Total;2;HP_34;Ambulatory health care centres;2;HF_12;Compulsory contributory health insurance schemes;4640518000.0
+2025;0;HC_0;Total;2;HP_34;Ambulatory health care centres;3;HF_121;Social health insurance schemes;4008639000.0
+2025;0;HC_0;Total;2;HP_34;Ambulatory health care centres;3;HF_122;Compulsory private insurance schemes;631879000.0
+2025;0;HC_0;Total;2;HP_34;Ambulatory health care centres;1;HF_2;Voluntary health care payment schemes;484783000.0
+2025;0;HC_0;Total;2;HP_34;Ambulatory health care centres;2;HF_21;Voluntary health insurance schemes;466666000.0
+2025;0;HC_0;Total;2;HP_34;Ambulatory health care centres;2;HF_23;Enterprise financing schemes;18117000.0
+2025;0;HC_0;Total;2;HP_34;Ambulatory health care centres;1;HF_3;Household out-of-pocket payment;479546000.0
+2025;0;HC_0;Total;2;HP_34;Ambulatory health care centres;2;HF_31;Out-of-pocket excluding cost-sharing;107388000.0
+2025;0;HC_0;Total;2;HP_34;Ambulatory health care centres;2;HF_32;Cost sharing with third-party payers;372158000.0
+2025;1;HC_1;Curative care;2;HP_34;Ambulatory health care centres;0;HF_0;Total;5399182000.0
+2025;2;HC_12;Day curative care;2;HP_34;Ambulatory health care centres;0;HF_0;Total;1545161000.0
+2025;2;HC_13;Outpatient curative care;2;HP_34;Ambulatory health care centres;0;HF_0;Total;3568200000.0
+2025;3;HC_131;General outpatient curative care;2;HP_34;Ambulatory health care centres;0;HF_0;Total;461402000.0
+2025;3;HC_132;Dental outpatient curative care;2;HP_34;Ambulatory health care centres;0;HF_0;Total;2584111000.0
+2025;3;HC_133;Specialised outpatient curative care;2;HP_34;Ambulatory health care centres;0;HF_0;Total;521886000.0
+2025;3;HC_139;All other outpatient curative care;2;HP_34;Ambulatory health care centres;0;HF_0;Total;801000.0
+2025;2;HC_14;Home-based curative care;2;HP_34;Ambulatory health care centres;0;HF_0;Total;285821000.0
+2025;1;HC_2;Rehabilitative care;2;HP_34;Ambulatory health care centres;0;HF_0;Total;107737000.0
+2025;2;HC_23;Outpatient rehabilitative care;2;HP_34;Ambulatory health care centres;0;HF_0;Total;107519000.0
+2025;2;HC_24;Home-based rehabilitative care;2;HP_34;Ambulatory health care centres;0;HF_0;Total;218000.0
+2025;1;HC_4;Ancillary services (non-specified by function);2;HP_34;Ambulatory health care centres;0;HF_0;Total;138555000.0
+2025;2;HC_42;Imaging services;2;HP_34;Ambulatory health care centres;0;HF_0;Total;138555000.0
+2025;1;HC_6;Preventive care;2;HP_34;Ambulatory health care centres;0;HF_0;Total;1166066000.0
+2025;2;HC_61;Information, education and counseling programmes;2;HP_34;Ambulatory health care centres;0;HF_0;Total;191780000.0
+2025;2;HC_62;Immunisation programmes;2;HP_34;Ambulatory health care centres;0;HF_0;Total;1941000.0
+2025;2;HC_64;Healthy condition monitoring programmes;2;HP_34;Ambulatory health care centres;0;HF_0;Total;972345000.0

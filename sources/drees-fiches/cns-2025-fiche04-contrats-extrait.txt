@@ -1,0 +1,138 @@
+===== Page 1 du PDF =====
+  04 Les soins des médecins généralistes
+   04     Les soins des médecins généralistes
+
+                    Fiche 04 •
+
+
+
+
+La consommation de soins courants des médecins généralistes en cabinet libéral
+s’élève à 10,7 milliards d’euros en 2024. Elle accélère nettement (+4,2 % après
++0,6 %), en raison de la revalorisation des tarifs de consultation en novembre 2023.
+Les dépassements d’honoraires représentent une très faible part des honoraires des
+médecins généralistes (2,4 %). Par ailleurs, les effectifs des médecins généralistes
+(hors salariés hospitaliers exclusifs) sont stables en 2024. La part des soins
+courants dispensée par les généralistes à la charge des ménages augmente de
+nouveau en 2024, et s’établit à 6,4 %, en hausse de 1,1 point du fait notamment du
+doublement de la participation forfaitaire en mai 2024.
+
+Les dépenses de soins courants des                               des patients et des médecins généralistes baisse de
+médecins généralistes accélèrent en 2024                         2,4 % en 20241.
+
+La consommation de soins courants des médecins                   La croissance des soins courants des médecins gé-
+généralistes en ville s’élève, en 2024, à 11,3 milliards         néralistes en 2024 s’explique essentiellement par
+d’euros, soit 4,4 % de la consommation de soins et de            l’accélération des prix des honoraires (+4,9 %),
+biens médicaux (CSBM) [tableau 1]. Les soins assu-               après +1,4 % en 2023 et +0,5 % en 2022 (gra-
+rés par les médecins généralistes en cabinet libéral             phique 2). Cette hausse résulte de la revalorisation
+(95 % du total) affichent une dynamique nettement                des tarifs intervenue en 2023. En effet, depuis le
+plus soutenue en 2024 (+4,2 %) qu’en 2023 (+0,6 %),              1er novembre 2023, les consultations des médecins
+pour s’établir à 10,7 milliards d’euros. Ils augmentent          généralistes conventionnés avec l’Assurance mala-
+davantage que le PIB en valeur (+3,3 %).                         die ont été revalorisées de 1,50 euro en métropole
+                                                                 (de 25 euros à 26,50 euros, pour une consultation
+À la suite de la crise liée au Covid-19, l’augmenta-             en secteur 1) et de 1,80 euro dans les départements
+tion de l’activité des médecins généralistes a été               et régions d’outre-mer (DROM). À la suite de la si-
+portée par une croissance soutenue du volume de                  gnature de la convention médicale le 4 juin 2024, le
+soins jusqu’en 2022 (graphique 1). Depuis, le vo-                tarif est passé à 30 euros le 22 décembre 2024, ce
+lume de soins diminue (-0,8 %, après -0,7 % en                   qui a un effet marginal sur les dépenses en 2024.
+2023). En parallèle, le nombre de rencontres entre
+
+Tableau 1 Consommation de soins courants de médecins généralistes en ville
+                                                               2014       2020       2021       2022       2023       2024
+ Soins en cabinet libéral (en millions d’euros)               9 480       9 748      9 868     10 217     10 282     10 709
+ Honoraires1                                                  8 692       7 514      7 762      7 911      7 860      8 236
+ Contrats et assimilés2                                        183        1 715      1 627      1 799      1 983      2 050
+ Prise en charge des cotisations                               605         519        480        507        438        424
+ Évolution (en %)                                               1,6       -3,8        1,2        3,5        0,6        4,2
+     dont volume (en %)                                         1,4       -5,9        3,0        3,0        -0,7       -0,8
+     dont prix (en %)                                           0,2        2,2        -1,7       0,5        1,4        4,9
+ Soins en centre de santé (en millions d’euros)                182         308        314        396        487        574
+ Soins en ville (en millions d’euros)                         9 662      10 056     10 182     10 613     10 769     11 283
+1. Les honoraires sont versés au titre des consultations, des visites, des actes techniques et des téléconsultations.
+2. Ce poste comprend les rémunérations liées aux contrats, les dépenses forfaitaires, les aides liées à la télétransmission, le
+forfait patientèle médecin traitant (FPMT) et le dispositif d’indemnisation de la perte d’activité (Dipa).
+Lecture > En 2024, la consommation de soins de médecins généralistes en cabinet libéral s’élève à 10 709 millions d'euros,
+dont 424 millions d’euros de prise en charge des cotisations sociales par l'Assurance maladie. Elle augmente en 2024 de 4,2 %
+en valeur. Cette évolution se décompose en une baisse de 0,8 % du volume de soins et en une hausse de 4,9 % du prix.
+Sources > DREES, comptes de la santé ; Insee pour les indices de prix.
+
+
+
+
+1 Le volume de soins est calculé comme la valeur des             ou le nombre de soins prodigués au cours des ren-
+soins déflatée par les prix. La dynamique des volumes            contres évoluent d’une année sur l’autre (glossaire).
+de soins peut différer de celle des rencontres si le type
+
+
+
+42                      Les dépenses de santé en 2024 > Édition 2025 > DREES
+===== Page 3 du PDF =====
+04     Les soins des médecins généralistes
+
+
+
+     En 2024, les dépenses de consultations                           Les montants de la prise en charge des cotisations
+     repartent à la hausse                                            pour les médecins signataires de l’option pratique
+                                                                      tarifaire maîtrisée (Optam)1, après avoir atteint un
+     En 2024, la structure de la consommation de soins                pic en 2022 (507 millions d’euros), baisse pour la
+     courants dispensés par les médecins généralistes                 deuxième année consécutive, et s’établit à
+     en cabinet libéral est globalement stable par rapport            424 millions d’euros en 2024.
+     à 2023. Les honoraires versés au titre de la consul-
+     tation (hors téléconsultation) et des visites consti-            Les contrats et assimilés ralentissent (+3,3 % en
+     tuent encore la plus grande part de la consommation              2024, après +10,2 % en 2023). Depuis 2022, 61 %
+     de soins (70 % en 2024) [graphique 3]. Viennent en-              de l’augmentation s’explique par la rémunération sur
+     suite les contrats et forfaits (19 %), les actes tech-           objectifs de santé publique (ROSP) : elle s‘élève à
+     niques (6 %), les prises en charge de cotisations                693 millions d’euros en 2024 (+28 % par rapport à
+     (4 %) et les téléconsultations (1 %).                            2022). Premier poste de rémunération des méde-
+                                                                      cins généralistes, le forfait patientèle médecin
+     La croissance des soins des médecins généralistes                traitant (FPMT) s’établit à 928 millions d’euros en
+     en 2024 est ainsi soutenue par les consultations et              2024 (contre 948 millions en 2023) [tableau 2].
+     visites (+5,0 %), du fait de la revalorisation tarifaire
+     de novembre 2023.
+
+      Graphique 3 Structure de la dépense de soins courants des médecins généralistes
+     en 2024
+
+                                 Consultations et visites                    Contrats et assimilés
+                                 Actes techniques                            Prise en charge des cotisations
+                                 Téléconsultations
+
+
+       Cabinets libéraux                                    70                                       19             6   4
+
+
+       Centres de santé                            46                        14      4        7           29
+
+
+            Total en ville                                  69                                     19           6       4
+
+                             0                20                 40               60                 80                  100
+                                                                                                                        En %
+
+     Source > DREES, comptes de la santé.
+
+
+      Tableau 2 Montants des contrats et assimilés des médecins généralistes
+     en cabinet libéral
+                                                                                                          En millions d’euros
+                                                                                         2021     2022      2023            2024
+      Contrats et assimilés                                                              1 627    1 799     1 983           2 050
+      FPMT – Forfait patientèle médecin traitant                                         861      868        948            928
+      ROSP – Rémunération sur objectifs de santé publique                                513      540        638            693
+      Permanences des soins                                                              153      165        174            181
+      Aide à l'embauche d'assistants médicaux                                             21       32          67            78
+      CPTS – Communautés professionnelles territoriales de santé                          32       47          51            44
+      Protocoles de coopération entre professionnels de santé                             25       36          25            43
+      SAS - Service d'accès aux soins                                                     1        19          33            32
+      Expérimentation d'organisations innovantes en santé                                 4        19          28            31
+      Autres contrats et rémunérations assimilés                                          17       72          20            19
+     Source > DREES, comptes de la santé.
+
+     1 Un médecin autorisé à facturer des dépassements                dépassements d’honoraires. En contrepartie, le méde-
+     d’honoraires ayant souscrit à l’Optam s’engage auprès            cin peut bénéficier de rémunérations supplémentaires
+     de l’Assurance maladie à respecter des taux moyens de            (glossaire).
+
+
+
+     44                 Les dépenses de santé en 2024 > Édition 2025 > DREES
+
