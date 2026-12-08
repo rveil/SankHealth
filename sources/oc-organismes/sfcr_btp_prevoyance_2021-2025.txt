@@ -1,0 +1,263 @@
+===== BTP-Prévoyance, annexes RSSF 2021 (BTPPA_2021.pdf), page 2 du PDF =====
+Nom légal : BTP PREVOYANCE, Date d'arrêté : 31/12/2021
+Devise d'affichage : k EUR
+
+S.05.01.02 - 01
+Primes, sinistres et dépenses par ligne d’activité
+
+
+                                                                 Ligne d’activité pour: engagements d’assurance
+                                                                 et de réassurance non-vie (assurance directe et
+                                                                     réassurance proportionnelle acceptée)
+                                                                                                                   Total
+
+
+
+                                                                  Assurance des frais           Assurance de
+                                                                      médicaux              protection du revenu
+
+                                                                        C0010                     C0020            C0200
+Primes émises
+Brut - assurance directe                                 R0110         1 493 704                    794 458        2 288 162
+Brut - Réassurance proportionnelle acceptée              R0120           157 436                      9 379          166 814
+Brut - Réassurance non proportionnelle acceptée          R0130
+Part des réassureurs                                     R0140           393 844                     43 499          437 343
+Net                                                      R0200         1 257 296                    760 338        2 017 633
+Primes acquises
+Brut - assurance directe                                 R0210         1 493 704                    794 458        2 288 162
+Brut - Réassurance proportionnelle acceptée              R0220           157 436                      9 379          166 814
+Brut - Réassurance non proportionnelle acceptée          R0230
+Part des réassureurs                                     R0240           393 844                     43 499          437 343
+Net                                                      R0300         1 257 296                    760 338        2 017 633
+Charge des sinistres
+Brut - assurance directe                                 R0310         1 218 783                    561 296        1 780 079
+Brut - Réassurance proportionnelle acceptée              R0320           139 434                      8 069          147 503
+Brut - Réassurance non proportionnelle acceptée          R0330
+Part des réassureurs                                     R0340           327 832                     19 658          347 490
+Net                                                      R0400         1 030 385                    549 707        1 580 092
+Variation des autres provisions techniques
+Brut - assurance directe                                 R0410                          0            -12 770         -12 770
+Brut - Réassurance proportionnelle acceptée              R0420                          0              1 363           1 363
+Brut - Réassurance non proportionnelle acceptée          R0430
+Part des réassureurs                                     R0440                  0                      2 628          2 628
+Net                                                      R0500                  0                    -14 035        -14 035
+Dépenses engagées                                        R0550            133 142                     60 370        193 512
+Autres dépenses                                          R1200                                                       22 502
+Total des dépenses                                       R1300                                                      216 015
+
+===== BTP-Prévoyance, annexe 2022 (BTPPA_2022.pdf), page 2 du PDF =====
+Nom légal : BTP PREVOYANCE, Date d'arrêté : 31/12/2022
+Devise d'affichage : k EUR
+
+S.05.01.02 - 01
+Primes, sinistres et dépenses par ligne d’activité
+
+                                                                                                                                         Ligne d’activité pour: engagements d’assurance et de réassurance non-vie (assurance directe et réassurance proportionnelle acceptée)                                                                                 Ligne d’activité pour: réassurance non proportionnelle acceptée
+                                                                                                                    Assurance          Assurance de                                                         Assurance incendie et        Assurance de                                                                                                                                                                                        Total
+                                                                 Assurance des frais       Assurance de                                                     Autre assurance des     Assurance maritime,                                                        Assurance crédit et      Assurance de                         Pertes pécuniaires                                                Assurance maritime,
+                                                                                                              d'indemnisation des   responsabilité civile                                                   autres dommages aux       responsabilité civile                                                 Assistance                                Santé                 Accidents                                           Biens
+                                                                     médicaux          protection du revenu                                                 véhicules à moteur      aérienne et transport                                                       cautionnement        protection juridique                         diverses                                                     aérienne et transport
+                                                                                                                   travailleurs         automobile                                                                  biens                  générale
+                                                                      C0010                  C0020                 C0030                  C0040                   C0050                   C0060                    C0070                    C0080                   C0090                  C0100             C0110                C0120               C0130                  C0140                   C0150                      C0160       C0200
+Primes émises
+Brut - assurance directe                                 R0110        1 526 669                835 751                          0                       0                      0                        0                       0                         0                      0                      0                0                        0                                                                                         2 362 421
+Brut - Réassurance proportionnelle acceptée              R0120          170 512                  9 393                          0                       0                      0                        0                       0                         0                      0                      0                0                        0                                                                                           179 905
+Brut - Réassurance non proportionnelle acceptée          R0130
+Part des réassureurs                                     R0140          393 694                 43 284                          0                       0                      0                        0                       0                         0                      0                      0                0                        0              0                        0                        0                    0     436 978
+Net                                                      R0200        1 303 487                801 860                          0                       0                      0                        0                       0                         0                      0                      0                0                        0              0                        0                        0                    0   2 105 347
+Primes acquises
+Brut - assurance directe                                 R0210        1 526 669                835 751                          0                       0                      0                        0                       0                         0                      0                      0                0                        0                                                                                         2 362 421
+Brut - Réassurance proportionnelle acceptée              R0220          170 512                  9 393                          0                       0                      0                        0                       0                         0                      0                      0                0                        0                                                                                           179 905
+Brut - Réassurance non proportionnelle acceptée          R0230
+Part des réassureurs                                     R0240          393 694                 43 284                          0                       0                      0                        0                       0                         0                      0                      0                0                        0              0                        0                        0                    0     436 978
+Net                                                      R0300        1 303 487                801 860                          0                       0                      0                        0                       0                         0                      0                      0                0                        0              0                        0                        0                    0   2 105 347
+Charge des sinistres
+Brut - assurance directe                                 R0310        1 287 785                583 322                          0                       0                      0                        0                       0                         0                      0                      0                0                        0                                                                                         1 871 106
+Brut - Réassurance proportionnelle acceptée              R0320          154 175                  8 536                          0                       0                      0                        0                       0                         0                      0                      0                0                        0                                                                                           162 711
+Brut - Réassurance non proportionnelle acceptée          R0330
+Part des réassureurs                                     R0340          339 032                 19 519                          0                       0                      0                        0                       0                         0                      0                      0                0                        0              0                        0                        0                    0     358 551
+Net                                                      R0400        1 102 928                572 338                          0                       0                      0                        0                       0                         0                      0                      0                0                        0              0                        0                        0                    0   1 675 266
+Variation des autres provisions techniques
+Brut - assurance directe                                 R0410                     0             34 468                         0                       0                      0                        0                       0                         0                      0                      0                0                        0                                                                                             34 468
+Brut - Réassurance proportionnelle acceptée              R0420                     0              2 446                         0                       0                      0                        0                       0                         0                      0                      0                0                        0                                                                                              2 446
+Brut - Réassurance non proportionnelle acceptée          R0430
+Part des réassureurs                                     R0440                 0                  3 601                         0                       0                      0                        0                       0                         0                      0                      0                0                        0              0                        0                        0                    0       3 601
+Net                                                      R0500                 0                 33 313                         0                       0                      0                        0                       0                         0                      0                      0                0                        0              0                        0                        0                    0      33 313
+Dépenses engagées                                        R0550           140 060                 62 259                         0                       0                      0                        0                       0                         0                      0                      0                0                        0              0                        0                        0                    0     202 319
+Autres dépenses                                          R1200                                                                                                                                                                                                                                                                                                                                                                                 29 305
+Total des dépenses                                       R1300                                                                                                                                                                                                                                                                                                                                                                                231 624
+
+===== BTP-Prévoyance, annexe 2022 (BTPPA_2022.pdf), page 4 du PDF =====
+Nom légal : BTP PREVOYANCE, Date d'arrêté : 31/12/2022
+Devise d'affichage : k EUR
+
+S.05.01.02 - 01
+Primes, sinistres et dépenses par ligne d’activité
+
+                                                                                                                                         Ligne d’activité pour: engagements d’assurance et de réassurance non-vie (assurance directe et réassurance proportionnelle acceptée)                                                                                 Ligne d’activité pour: réassurance non proportionnelle acceptée
+                                                                                                                    Assurance          Assurance de                                                         Assurance incendie et        Assurance de                                                                                                                                                                                        Total
+                                                                 Assurance des frais       Assurance de                                                     Autre assurance des     Assurance maritime,                                                        Assurance crédit et      Assurance de                         Pertes pécuniaires                                                Assurance maritime,
+                                                                                                              d'indemnisation des   responsabilité civile                                                   autres dommages aux       responsabilité civile                                                 Assistance                                Santé                 Accidents                                           Biens
+                                                                     médicaux          protection du revenu                                                 véhicules à moteur      aérienne et transport                                                       cautionnement        protection juridique                         diverses                                                     aérienne et transport
+                                                                                                                   travailleurs         automobile                                                                  biens                  générale
+                                                                      C0010                  C0020                 C0030                  C0040                   C0050                   C0060                    C0070                    C0080                   C0090                  C0100             C0110                C0120               C0130                  C0140                   C0150                      C0160       C0200
+Primes émises
+Brut - assurance directe                                 R0110        1 526 669                835 751                          0                       0                      0                        0                       0                         0                      0                      0                0                        0                                                                                         2 362 421
+Brut - Réassurance proportionnelle acceptée              R0120          170 512                  9 393                          0                       0                      0                        0                       0                         0                      0                      0                0                        0                                                                                           179 905
+Brut - Réassurance non proportionnelle acceptée          R0130
+Part des réassureurs                                     R0140          393 694                 43 284                          0                       0                      0                        0                       0                         0                      0                      0                0                        0              0                        0                        0                    0     436 978
+Net                                                      R0200        1 303 487                801 860                          0                       0                      0                        0                       0                         0                      0                      0                0                        0              0                        0                        0                    0   2 105 347
+Primes acquises
+Brut - assurance directe                                 R0210        1 526 669                835 751                          0                       0                      0                        0                       0                         0                      0                      0                0                        0                                                                                         2 362 421
+Brut - Réassurance proportionnelle acceptée              R0220          170 512                  9 393                          0                       0                      0                        0                       0                         0                      0                      0                0                        0                                                                                           179 905
+Brut - Réassurance non proportionnelle acceptée          R0230
+Part des réassureurs                                     R0240          393 694                 43 284                          0                       0                      0                        0                       0                         0                      0                      0                0                        0              0                        0                        0                    0     436 978
+Net                                                      R0300        1 303 487                801 860                          0                       0                      0                        0                       0                         0                      0                      0                0                        0              0                        0                        0                    0   2 105 347
+Charge des sinistres
+Brut - assurance directe                                 R0310        1 287 785                583 322                          0                       0                      0                        0                       0                         0                      0                      0                0                        0                                                                                         1 871 106
+Brut - Réassurance proportionnelle acceptée              R0320          154 175                  8 536                          0                       0                      0                        0                       0                         0                      0                      0                0                        0                                                                                           162 711
+Brut - Réassurance non proportionnelle acceptée          R0330
+Part des réassureurs                                     R0340          339 032                 19 519                          0                       0                      0                        0                       0                         0                      0                      0                0                        0              0                        0                        0                    0     358 551
+Net                                                      R0400        1 102 928                572 338                          0                       0                      0                        0                       0                         0                      0                      0                0                        0              0                        0                        0                    0   1 675 266
+Variation des autres provisions techniques
+Brut - assurance directe                                 R0410                     0             34 468                         0                       0                      0                        0                       0                         0                      0                      0                0                        0                                                                                             34 468
+Brut - Réassurance proportionnelle acceptée              R0420                     0              2 446                         0                       0                      0                        0                       0                         0                      0                      0                0                        0                                                                                              2 446
+Brut - Réassurance non proportionnelle acceptée          R0430
+Part des réassureurs                                     R0440                 0                  3 601                         0                       0                      0                        0                       0                         0                      0                      0                0                        0              0                        0                        0                    0       3 601
+Net                                                      R0500                 0                 33 313                         0                       0                      0                        0                       0                         0                      0                      0                0                        0              0                        0                        0                    0      33 313
+Dépenses engagées                                        R0550           140 060                 62 259                         0                       0                      0                        0                       0                         0                      0                      0                0                        0              0                        0                        0                    0     202 319
+Autres dépenses                                          R1200                                                                                                                                                                                                                                                                                                                                                                                 29 305
+Total des dépenses                                       R1300                                                                                                                                                                                                                                                                                                                                                                                231 624
+
+===== BTP-Prévoyance, annexes 2023 (BTPPA_2023.pdf), page 2 du PDF =====
+S.05.01.02 - 01
+Primes, sinistres et dépenses par ligne d’activité
+
+
+
+                                                             Ligne d’activité pour: engagements d’assurance et de
+                                                             réassurance non-vie (assurance directe et réassurance
+                                                                            proportionnelle acceptée)
+
+
+
+                                                                                                                       Total
+
+
+                                                                Assurance des frais       Assurance de protection du
+                                                                    médicaux                       revenu
+
+
+
+
+                                                                      C0010                        C0020               C0200
+Primes émises
+Brut - assurance directe                             R0110                    1 599 544                      922 094     2 521 637
+Brut - Réassurance proportionnelle acceptée          R0120                      183 938                       13 091       197 029
+Brut - Réassurance non proportionnelle acceptée      R0130
+Part des réassureurs                                 R0140                      416 628                       45 743       462 371
+Net                                                  R0200                    1 366 853                      889 442     2 256 295
+Primes acquises
+Brut - assurance directe                             R0210                    1 599 544                      922 094     2 521 637
+Brut - Réassurance proportionnelle acceptée          R0220                      183 938                       13 091       197 029
+Brut - Réassurance non proportionnelle acceptée      R0230
+Part des réassureurs                                 R0240                      416 628                       45 743       462 371
+Net                                                  R0300                    1 366 853                      889 442     2 256 295
+Charge des sinistres
+Brut - assurance directe                             R0310                    1 372 105                      509 031     1 881 135
+Brut - Réassurance proportionnelle acceptée          R0320                      160 915                        9 133       170 048
+Brut - Réassurance non proportionnelle acceptée      R0330
+Part des réassureurs                                 R0340                      347 766                       19 690       367 456
+Net                                                  R0400                    1 185 254                      498 473     1 683 727
+Dépenses engagées                                    R0550                      182 359                      155 429       337 788
+Balance - other technical expenses/income            R1210                                                                   9 235
+Total des dépenses                                   R1300                                                                 347 023
+
+===== BTP-Prévoyance, annexe SFCR 2024 (BTPPA_2024.pdf), page 3 du PDF =====
+                                        ANNEXE SFCR - BTP PREVOYANCE 2024
+
+
+
+
+Etat S.05.02-01: Primes, sinistres et dépenses par ligne d’activité.
+
+Entité: BTP-P                                                     Ligne d’activité pour: engagements d’assurance et de
+Date: 31/12/2024                                                 réassurance non-vie (assurance directe et réassurance
+Unité: €                                                                         proportionnelle acceptée)
+                                                                                        Assurance de
+                                                               Assurance des frais
+                                                                                       protection du         Total
+                                                                    médicaux
+                                                                                           revenu
+                                                                     C0010                 C0020             C0200
+Primes émises
+Brut - assurance directe                               R0110           1 653 227             880 611          2 533 837
+Brut - Réassurance proportionnelle acceptée            R0120             196 109              15 012            211 121
+Brut - Réassurance non proportionnelle acceptée        R0130
+Part des réassureurs                                   R0140              430 390            43 865              474 255
+Net                                                    R0200           1 418 946            851 757           2 270 704
+Primes acquises
+Brut - assurance directe                               R0210           1 653 227             880 611          2 533 837
+Brut - Réassurance proportionnelle acceptée            R0220             196 109              15 012            211 121
+Brut - Réassurance non proportionnelle acceptée        R0230
+Part des réassureurs                                   R0240              430 390            43 865              474 255
+Net                                                    R0300           1 418 946            851 757           2 270 704
+Charge des sinistres
+Brut - assurance directe                               R0310           1 470 065             516 708          1 986 772
+Brut - Réassurance proportionnelle acceptée            R0320             178 500              12 504            191 004
+Brut - Réassurance non proportionnelle acceptée        R0330
+Part des réassureurs                                   R0340              380 737            26 655              407 392
+Net                                                    R0400           1 267 827            502 557           1 770 385
+Dépenses engagées                                      R0550             198 107            143 334             341 441
+Balance - other technical expenses/income              R1210
+Total des dépenses                                     R1300                                                   341 441
+
+
+
+
+                                       ETATS DE REPPORTING QUANTITATIF (QRT)                                               Page 03
+
+===== BTP-Prévoyance, annexe SFCR 2025 (BTPPA_2025.pdf), page 3 du PDF =====
+                                        ANNEXE SFCR - BTP PREVOYANCE 2025
+
+
+
+
+Etat S.05.01.02 - 01: Primes, sinistres et dépenses par ligne d’activité.
+
+Entité: BTP-P                                                     Ligne d’activité pour: engagements d’assurance et de
+Date: 31/12/2025                                                  réassurance non-vie (assurance directe et réassurance
+Unité: €                                                                         proportionnelle acceptée)
+                                                                                      Assurance de
+                                                               Assurance des frais
+                                                                                      protection du            Total
+                                                                    méicaux
+                                                                                          revenu
+                                                                     C0010                C0020                C0200
+Primes émises
+Brut - assurance directe                               R0110            1 768 191             882 019           2 650 210
+Brut - Réassurance proportionnelle acceptée            R0120              215 546              16 327             231 873
+Brut - Réassurance non proportionnelle acceptée        R0130
+Part des réassureurs                                   R0140              452 350             45 905               498 256
+Net                                                    R0200           1 531 387             852 441            2 383 828
+Primes acquises
+Brut - assurance directe                               R0210            1 768 191             882 019           2 650 210
+Brut - Réassurance proportionnelle acceptée            R0220              215 546              16 327             231 873
+Brut - Réassurance non proportionnelle acceptée        R0230
+Part des réassureurs                                   R0240              452 350             45 905               498 256
+Net                                                    R0300           1 531 387             852 441            2 383 828
+Charge des sinistres
+Brut - assurance directe                               R0310            1 498 953             561 310           2 060 264
+Brut - Réassurance proportionnelle acceptée            R0320              185 623              14 796             200 418
+Brut - Réassurance non proportionnelle acceptée        R0330
+Part des réassureurs                                   R0340              377 971             21 984               399 956
+Net                                                    R0400           1 306 605             554 122            1 860 726
+Dépenses engagées                                      R0550             182 610             120 452              303 062
+Balance - other technical expenses/income              R1210
+Total des dépenses                                     R1300                                                      303 062
+
+
+
+
+                                       ETATS DE REPPORTING QUANTITATIF (QRT)                                                 Page 03
+

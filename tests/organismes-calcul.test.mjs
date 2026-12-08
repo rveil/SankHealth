@@ -71,9 +71,19 @@ test('Sécurité sociale (État) : l’AME garde son champ et son écart propres
 test('organismes complémentaires : mêmes champs, somme exacte, comptes de la DREES en regard', () => {
   for (const annee of ANNEES) {
     const g = decomposerNoeud(donnees, 'amc', annee).groupes[0];
-    assert.equal(g.lignes.length, 3);
+    const familles = g.lignes.filter(l => l.type === 'famille_complementaires');
+    assert.equal(familles.length, 3);
     assert.ok(Math.abs(g.ecartRepartition) < 1e-5, `${annee} : ${g.ecartRepartition}`);
-    for (const l of g.lignes) {
+    // principaux organismes (0.29.0) : détaillent leur famille, hors somme ; part de la famille × montant de la famille, estimé
+    for (const l of g.lignes.filter(x => x.type === 'organisme_complementaire')) {
+      assert.equal(l.inclusDansSomme, false, `${annee} ${l.id}`);
+      if (!l.montantRapporte) continue;
+      const fam = familles.find(f => f.id === donnees.organismes.organismes.find(o => o.id === l.id).detail_de);
+      const csbmFam = fam.mesures.find(m => m.objet === 'csbm_prestations').valeurs.csbm;
+      assert.ok(proche(l.montantRapporte.valeur, l.part.valeur * csbmFam, 1e-6), `${annee} ${l.id}`);
+      assert.equal(l.montantRapporte.statut, 'estime');
+    }
+    for (const l of familles) {
       // même champ que le nœud : le montant rapporté est le montant CSBM de la famille, calculé et non estimé
       const csbm = l.mesures.find(m => m.objet === 'csbm_prestations').valeurs.csbm;
       assert.ok(proche(l.montantRapporte.valeur, csbm, 2e-5), `${annee} ${l.id}`);

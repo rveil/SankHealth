@@ -77,8 +77,10 @@ export function optionsDeLaVue(modele, e) {
   if (csbm && F && ent) {
     if (F.estNoeud(ent)) {
       if (F.exigeDetailFin(ent) && !det.fin) { det.fin = true; forces.push('fin'); }
-      detailFinanceur = e.isoler && e.detailler && F.aEnfants(ent) ? ent : F.parentDe(ent);
-    } else if (e.isoler && e.detailler && F.aEnfants(ent)) {
+      detailFinanceur = e.isoler && e.detailler && F.aEnfants(ent) ? ent : F.parentDonnees(ent);
+    } else if (e.isoler && e.detailler && (F.aEnfants(ent) || F.transparentsDe(ent).length)) {
+      // financeur du diagramme dont un financeur détaillé est masqué (Sécurité
+      // sociale, État et collectivités) : ses composantes apparaissent directement
       detailFinanceur = ent;
       if (F.exigeDetailFin(ent)) det.fin = true;
     }

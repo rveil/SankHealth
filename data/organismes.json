@@ -2858,6 +2858,619 @@
       "principal": ["csbm"]
     },
     {
+      "id": "oc_harmonie_mutuelle",
+      "libelle": "Harmonie Mutuelle",
+      "court": "Harmonie Mutuelle",
+      "type": "organisme_complementaire",
+      "noeuds": ["amc"],
+      "detail_de": "mutuelles",
+      "champ": "Charge des sinistres de l’assurance des frais médicaux, brute, en assurance directe (rapport sur la solvabilité et la situation financière, état S.05.01, colonne C0010, ligne R0310) : entité juridique, hors acceptations et hors frais de gestion des sinistres, toutes zones. Champ différent de la CSBM (garanties santé hors CSBM, normes Solvabilité II) ; rapporté aux prestations de la famille « Mutuelles » des comptes détaillés de la DREES pour obtenir une part de la famille.",
+      "mesures": [
+        {
+          "objet": "sinistres_frais_medicaux_sfcr",
+          "valeurs": {"sinistres_frais_medicaux": 2.206957},
+          "unite": "Md€",
+          "annee": 2021,
+          "statut": "calcule",
+          "source": "sfcr_harmonie_mutuelle",
+          "reference": "Rapport SFCR de l’exercice 2021, état S.05.01, colonne C0010, ligne R0310, p. 41 du PDF. Extrait conservé dans sources/oc-organismes/sfcr_harmonie_mutuelle_2021-2025.txt.",
+          "date_controle": "2026-12-08",
+          "methode": "Cellule R0310 de la colonne C0010 vide dans le document publié pour 2021 : total C0200 de la ligne (2 221 260 524 €) moins la colonne C0020 (14 303 114 €), seule autre colonne renseignée."
+        },
+        {
+          "objet": "sinistres_frais_medicaux_sfcr",
+          "valeurs": {"sinistres_frais_medicaux": 2.21933},
+          "unite": "Md€",
+          "annee": 2022,
+          "statut": "officiel",
+          "source": "sfcr_harmonie_mutuelle",
+          "reference": "Rapport SFCR de l’exercice 2022, état S.05.01, colonne C0010, ligne R0310, p. 5 du PDF. Extrait conservé dans sources/oc-organismes/sfcr_harmonie_mutuelle_2021-2025.txt.",
+          "date_controle": "2026-12-08"
+        },
+        {
+          "objet": "sinistres_frais_medicaux_sfcr",
+          "valeurs": {"sinistres_frais_medicaux": 2.313883},
+          "unite": "Md€",
+          "annee": 2023,
+          "statut": "officiel",
+          "source": "sfcr_harmonie_mutuelle",
+          "reference": "Rapport SFCR de l’exercice 2023, état S.05.01, colonne C0010, ligne R0310, p. 5 du PDF. Extrait conservé dans sources/oc-organismes/sfcr_harmonie_mutuelle_2021-2025.txt.",
+          "date_controle": "2026-12-08"
+        },
+        {
+          "objet": "sinistres_frais_medicaux_sfcr",
+          "valeurs": {"sinistres_frais_medicaux": 2.289929},
+          "unite": "Md€",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "sfcr_harmonie_mutuelle",
+          "reference": "Rapport SFCR de l’exercice 2024, état S.05.01, colonne C0010, ligne R0310, p. 5 du PDF. Extrait conservé dans sources/oc-organismes/sfcr_harmonie_mutuelle_2021-2025.txt.",
+          "date_controle": "2026-12-08"
+        },
+        {
+          "objet": "sinistres_frais_medicaux_sfcr",
+          "valeurs": {"sinistres_frais_medicaux": 2.292434},
+          "unite": "Md€",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "sfcr_harmonie_mutuelle",
+          "reference": "Rapport SFCR de l’exercice 2025, état S.05.01, colonne C0010, ligne R0310, p. 5 du PDF. Extrait conservé dans sources/oc-organismes/sfcr_harmonie_mutuelle_2021-2025.txt.",
+          "date_controle": "2026-12-08"
+        }
+      ],
+      "parts": [
+        {
+          "valeur": 0.147484,
+          "unite": "part",
+          "annee": 2021,
+          "statut": "calcule",
+          "source": "sfcr_harmonie_mutuelle",
+          "reference": "Rapport SFCR de l’exercice 2021 (R0310, p. 41 du PDF) ; DREES, jeu « organismes_complementaires_comptes_detailles » (rapport annuel sur la situation financière des organismes complémentaires, mis à jour le 16 décembre 2025), organismes : Mutuelles ; contrats : Ensemble ; codes de poste 2.1 ; années 2021 à 2024. Extrait conservé dans sources/drees-oc/.",
+          "date_controle": "2026-12-08",
+          "methode": "Charge des sinistres frais médicaux en assurance directe (R0310) ÷ prestations de la famille « Mutuelles » (poste 2.1 des comptes détaillés de la DREES, affaires directes). Les prestations de 2025 ne sont pas publiées : la part de 2024 est reconduite."
+        },
+        {
+          "valeur": 0.145625,
+          "unite": "part",
+          "annee": 2022,
+          "statut": "calcule",
+          "source": "sfcr_harmonie_mutuelle",
+          "reference": "Rapport SFCR de l’exercice 2022 (R0310, p. 5 du PDF) ; DREES, jeu « organismes_complementaires_comptes_detailles » (rapport annuel sur la situation financière des organismes complémentaires, mis à jour le 16 décembre 2025), organismes : Mutuelles ; contrats : Ensemble ; codes de poste 2.1 ; années 2021 à 2024. Extrait conservé dans sources/drees-oc/.",
+          "date_controle": "2026-12-08",
+          "methode": "Charge des sinistres frais médicaux en assurance directe (R0310) ÷ prestations de la famille « Mutuelles » (poste 2.1 des comptes détaillés de la DREES, affaires directes). Les prestations de 2025 ne sont pas publiées : la part de 2024 est reconduite."
+        },
+        {
+          "valeur": 0.145885,
+          "unite": "part",
+          "annee": 2023,
+          "statut": "calcule",
+          "source": "sfcr_harmonie_mutuelle",
+          "reference": "Rapport SFCR de l’exercice 2023 (R0310, p. 5 du PDF) ; DREES, jeu « organismes_complementaires_comptes_detailles » (rapport annuel sur la situation financière des organismes complémentaires, mis à jour le 16 décembre 2025), organismes : Mutuelles ; contrats : Ensemble ; codes de poste 2.1 ; années 2021 à 2024. Extrait conservé dans sources/drees-oc/.",
+          "date_controle": "2026-12-08",
+          "methode": "Charge des sinistres frais médicaux en assurance directe (R0310) ÷ prestations de la famille « Mutuelles » (poste 2.1 des comptes détaillés de la DREES, affaires directes). Les prestations de 2025 ne sont pas publiées : la part de 2024 est reconduite."
+        },
+        {
+          "valeur": 0.144896,
+          "unite": "part",
+          "annee": 2024,
+          "statut": "calcule",
+          "source": "sfcr_harmonie_mutuelle",
+          "reference": "Rapport SFCR de l’exercice 2024 (R0310, p. 5 du PDF) ; DREES, jeu « organismes_complementaires_comptes_detailles » (rapport annuel sur la situation financière des organismes complémentaires, mis à jour le 16 décembre 2025), organismes : Mutuelles ; contrats : Ensemble ; codes de poste 2.1 ; années 2021 à 2024. Extrait conservé dans sources/drees-oc/.",
+          "date_controle": "2026-12-08",
+          "methode": "Charge des sinistres frais médicaux en assurance directe (R0310) ÷ prestations de la famille « Mutuelles » (poste 2.1 des comptes détaillés de la DREES, affaires directes). Les prestations de 2025 ne sont pas publiées : la part de 2024 est reconduite."
+        }
+      ],
+      "champ_court": "sinistres santé en assurance directe (SFCR, R0310)",
+      "principal": ["sinistres_frais_medicaux"]
+    },
+    {
+      "id": "oc_btp_prevoyance",
+      "libelle": "BTP-Prévoyance",
+      "court": "BTP-Prévoyance",
+      "type": "organisme_complementaire",
+      "noeuds": ["amc"],
+      "detail_de": "institutions_prevoyance",
+      "champ": "Charge des sinistres de l’assurance des frais médicaux, brute, en assurance directe (rapport sur la solvabilité et la situation financière, état S.05.01, colonne C0010, ligne R0310) : entité juridique, hors acceptations et hors frais de gestion des sinistres, toutes zones. Champ différent de la CSBM (garanties santé hors CSBM, normes Solvabilité II) ; rapporté aux prestations de la famille « Institutions de prévoyance » des comptes détaillés de la DREES pour obtenir une part de la famille.",
+      "mesures": [
+        {
+          "objet": "sinistres_frais_medicaux_sfcr",
+          "valeurs": {"sinistres_frais_medicaux": 1.218783},
+          "unite": "Md€",
+          "annee": 2021,
+          "statut": "officiel",
+          "source": "sfcr_btp_prevoyance",
+          "reference": "Rapport SFCR de l’exercice 2021, état S.05.01, colonne C0010, ligne R0310, p. 2 du PDF. Extrait conservé dans sources/oc-organismes/sfcr_btp_prevoyance_2021-2025.txt.",
+          "date_controle": "2026-12-08"
+        },
+        {
+          "objet": "sinistres_frais_medicaux_sfcr",
+          "valeurs": {"sinistres_frais_medicaux": 1.287785},
+          "unite": "Md€",
+          "annee": 2022,
+          "statut": "officiel",
+          "source": "sfcr_btp_prevoyance",
+          "reference": "Rapport SFCR de l’exercice 2022, état S.05.01, colonne C0010, ligne R0310, p. 2 du PDF. Extrait conservé dans sources/oc-organismes/sfcr_btp_prevoyance_2021-2025.txt.",
+          "date_controle": "2026-12-08"
+        },
+        {
+          "objet": "sinistres_frais_medicaux_sfcr",
+          "valeurs": {"sinistres_frais_medicaux": 1.372105},
+          "unite": "Md€",
+          "annee": 2023,
+          "statut": "officiel",
+          "source": "sfcr_btp_prevoyance",
+          "reference": "Rapport SFCR de l’exercice 2023, état S.05.01, colonne C0010, ligne R0310, p. 2 du PDF. Extrait conservé dans sources/oc-organismes/sfcr_btp_prevoyance_2021-2025.txt.",
+          "date_controle": "2026-12-08"
+        },
+        {
+          "objet": "sinistres_frais_medicaux_sfcr",
+          "valeurs": {"sinistres_frais_medicaux": 1.470065},
+          "unite": "Md€",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "sfcr_btp_prevoyance",
+          "reference": "Rapport SFCR de l’exercice 2024, état S.05.01, colonne C0010, ligne R0310, p. 3 du PDF. Extrait conservé dans sources/oc-organismes/sfcr_btp_prevoyance_2021-2025.txt.",
+          "date_controle": "2026-12-08"
+        },
+        {
+          "objet": "sinistres_frais_medicaux_sfcr",
+          "valeurs": {"sinistres_frais_medicaux": 1.498953},
+          "unite": "Md€",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "sfcr_btp_prevoyance",
+          "reference": "Rapport SFCR de l’exercice 2025, état S.05.01, colonne C0010, ligne R0310, p. 3 du PDF. Extrait conservé dans sources/oc-organismes/sfcr_btp_prevoyance_2021-2025.txt.",
+          "date_controle": "2026-12-08"
+        }
+      ],
+      "parts": [
+        {
+          "valeur": 0.208767,
+          "unite": "part",
+          "annee": 2021,
+          "statut": "calcule",
+          "source": "sfcr_btp_prevoyance",
+          "reference": "Rapport SFCR de l’exercice 2021 (R0310, p. 2 du PDF) ; DREES, jeu « organismes_complementaires_comptes_detailles » (rapport annuel sur la situation financière des organismes complémentaires, mis à jour le 16 décembre 2025), organismes : Institutions de prévoyance ; contrats : Ensemble ; codes de poste 2.1 ; années 2021 à 2024. Extrait conservé dans sources/drees-oc/.",
+          "date_controle": "2026-12-08",
+          "methode": "Charge des sinistres frais médicaux en assurance directe (R0310) ÷ prestations de la famille « Institutions de prévoyance » (poste 2.1 des comptes détaillés de la DREES, affaires directes). Les prestations de 2025 ne sont pas publiées : la part de 2024 est reconduite."
+        },
+        {
+          "valeur": 0.204313,
+          "unite": "part",
+          "annee": 2022,
+          "statut": "calcule",
+          "source": "sfcr_btp_prevoyance",
+          "reference": "Rapport SFCR de l’exercice 2022 (R0310, p. 2 du PDF) ; DREES, jeu « organismes_complementaires_comptes_detailles » (rapport annuel sur la situation financière des organismes complémentaires, mis à jour le 16 décembre 2025), organismes : Institutions de prévoyance ; contrats : Ensemble ; codes de poste 2.1 ; années 2021 à 2024. Extrait conservé dans sources/drees-oc/.",
+          "date_controle": "2026-12-08",
+          "methode": "Charge des sinistres frais médicaux en assurance directe (R0310) ÷ prestations de la famille « Institutions de prévoyance » (poste 2.1 des comptes détaillés de la DREES, affaires directes). Les prestations de 2025 ne sont pas publiées : la part de 2024 est reconduite."
+        },
+        {
+          "valeur": 0.203788,
+          "unite": "part",
+          "annee": 2023,
+          "statut": "calcule",
+          "source": "sfcr_btp_prevoyance",
+          "reference": "Rapport SFCR de l’exercice 2023 (R0310, p. 2 du PDF) ; DREES, jeu « organismes_complementaires_comptes_detailles » (rapport annuel sur la situation financière des organismes complémentaires, mis à jour le 16 décembre 2025), organismes : Institutions de prévoyance ; contrats : Ensemble ; codes de poste 2.1 ; années 2021 à 2024. Extrait conservé dans sources/drees-oc/.",
+          "date_controle": "2026-12-08",
+          "methode": "Charge des sinistres frais médicaux en assurance directe (R0310) ÷ prestations de la famille « Institutions de prévoyance » (poste 2.1 des comptes détaillés de la DREES, affaires directes). Les prestations de 2025 ne sont pas publiées : la part de 2024 est reconduite."
+        },
+        {
+          "valeur": 0.215615,
+          "unite": "part",
+          "annee": 2024,
+          "statut": "calcule",
+          "source": "sfcr_btp_prevoyance",
+          "reference": "Rapport SFCR de l’exercice 2024 (R0310, p. 3 du PDF) ; DREES, jeu « organismes_complementaires_comptes_detailles » (rapport annuel sur la situation financière des organismes complémentaires, mis à jour le 16 décembre 2025), organismes : Institutions de prévoyance ; contrats : Ensemble ; codes de poste 2.1 ; années 2021 à 2024. Extrait conservé dans sources/drees-oc/.",
+          "date_controle": "2026-12-08",
+          "methode": "Charge des sinistres frais médicaux en assurance directe (R0310) ÷ prestations de la famille « Institutions de prévoyance » (poste 2.1 des comptes détaillés de la DREES, affaires directes). Les prestations de 2025 ne sont pas publiées : la part de 2024 est reconduite."
+        }
+      ],
+      "champ_court": "sinistres santé en assurance directe (SFCR, R0310)",
+      "principal": ["sinistres_frais_medicaux"]
+    },
+    {
+      "id": "oc_malakoff_humanis_prevoyance",
+      "libelle": "Malakoff Humanis Prévoyance",
+      "court": "Malakoff Humanis Prév.",
+      "type": "organisme_complementaire",
+      "noeuds": ["amc"],
+      "detail_de": "institutions_prevoyance",
+      "champ": "Charge des sinistres de l’assurance des frais médicaux, brute, en assurance directe (rapport sur la solvabilité et la situation financière, état S.05.01, colonne C0010, ligne R0310) : entité juridique, hors acceptations et hors frais de gestion des sinistres, toutes zones. Champ différent de la CSBM (garanties santé hors CSBM, normes Solvabilité II) ; rapporté aux prestations de la famille « Institutions de prévoyance » des comptes détaillés de la DREES pour obtenir une part de la famille.",
+      "note": "Clause du document source, recopiée : « Toute reproduction, même partielle, est strictement interdite sans autorisation écrite de Malakoff Humanis ». Les montants sont repris avec un extrait des seules pages utiles et la citation de leur source, sans usage commercial ; l’articulation de cette clause avec le régime de réutilisation des informations publiques (code des relations entre le public et l’administration, art. L321-1 et suivants) et avec le caractère réglementaire de la publication est à faire valider par un juriste.",
+      "mesures": [
+        {
+          "objet": "sinistres_frais_medicaux_sfcr",
+          "valeurs": {"sinistres_frais_medicaux": 1.448703},
+          "unite": "Md€",
+          "annee": 2021,
+          "statut": "officiel",
+          "source": "sfcr_malakoff_humanis",
+          "reference": "Rapport SFCR de l’exercice 2021, état S.05.01, colonne C0010, ligne R0310, p. 115 du PDF. Extrait conservé dans sources/oc-organismes/sfcr_sgam_malakoff_humanis_2021-2025.txt.",
+          "date_controle": "2026-12-08"
+        },
+        {
+          "objet": "sinistres_frais_medicaux_sfcr",
+          "valeurs": {"sinistres_frais_medicaux": 1.415288},
+          "unite": "Md€",
+          "annee": 2022,
+          "statut": "officiel",
+          "source": "sfcr_malakoff_humanis",
+          "reference": "Rapport SFCR de l’exercice 2022, état S.05.01, colonne C0010, ligne R0310, p. 114 du PDF. Extrait conservé dans sources/oc-organismes/sfcr_sgam_malakoff_humanis_2021-2025.txt.",
+          "date_controle": "2026-12-08"
+        },
+        {
+          "objet": "sinistres_frais_medicaux_sfcr",
+          "valeurs": {"sinistres_frais_medicaux": 1.410166},
+          "unite": "Md€",
+          "annee": 2023,
+          "statut": "officiel",
+          "source": "sfcr_malakoff_humanis",
+          "reference": "Rapport SFCR de l’exercice 2023, état S.05.01, colonne C0010, ligne R0310, p. 117 du PDF. Extrait conservé dans sources/oc-organismes/sfcr_sgam_malakoff_humanis_2021-2025.txt.",
+          "date_controle": "2026-12-08"
+        },
+        {
+          "objet": "sinistres_frais_medicaux_sfcr",
+          "valeurs": {"sinistres_frais_medicaux": 1.317324},
+          "unite": "Md€",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "sfcr_malakoff_humanis",
+          "reference": "Rapport SFCR de l’exercice 2024, état S.05.01, colonne C0010, ligne R0310, p. 114 du PDF. Extrait conservé dans sources/oc-organismes/sfcr_sgam_malakoff_humanis_2021-2025.txt.",
+          "date_controle": "2026-12-08"
+        },
+        {
+          "objet": "sinistres_frais_medicaux_sfcr",
+          "valeurs": {"sinistres_frais_medicaux": 1.464897},
+          "unite": "Md€",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "sfcr_malakoff_humanis",
+          "reference": "Rapport SFCR de l’exercice 2025, état S.05.01, colonne C0010, ligne R0310, p. 118 du PDF. Extrait conservé dans sources/oc-organismes/sfcr_sgam_malakoff_humanis_2021-2025.txt.",
+          "date_controle": "2026-12-08"
+        }
+      ],
+      "parts": [
+        {
+          "valeur": 0.248151,
+          "unite": "part",
+          "annee": 2021,
+          "statut": "calcule",
+          "source": "sfcr_malakoff_humanis",
+          "reference": "Rapport SFCR de l’exercice 2021 (R0310, p. 115 du PDF) ; DREES, jeu « organismes_complementaires_comptes_detailles » (rapport annuel sur la situation financière des organismes complémentaires, mis à jour le 16 décembre 2025), organismes : Institutions de prévoyance ; contrats : Ensemble ; codes de poste 2.1 ; années 2021 à 2024. Extrait conservé dans sources/drees-oc/.",
+          "date_controle": "2026-12-08",
+          "methode": "Charge des sinistres frais médicaux en assurance directe (R0310) ÷ prestations de la famille « Institutions de prévoyance » (poste 2.1 des comptes détaillés de la DREES, affaires directes). Les prestations de 2025 ne sont pas publiées : la part de 2024 est reconduite."
+        },
+        {
+          "valeur": 0.224542,
+          "unite": "part",
+          "annee": 2022,
+          "statut": "calcule",
+          "source": "sfcr_malakoff_humanis",
+          "reference": "Rapport SFCR de l’exercice 2022 (R0310, p. 114 du PDF) ; DREES, jeu « organismes_complementaires_comptes_detailles » (rapport annuel sur la situation financière des organismes complémentaires, mis à jour le 16 décembre 2025), organismes : Institutions de prévoyance ; contrats : Ensemble ; codes de poste 2.1 ; années 2021 à 2024. Extrait conservé dans sources/drees-oc/.",
+          "date_controle": "2026-12-08",
+          "methode": "Charge des sinistres frais médicaux en assurance directe (R0310) ÷ prestations de la famille « Institutions de prévoyance » (poste 2.1 des comptes détaillés de la DREES, affaires directes). Les prestations de 2025 ne sont pas publiées : la part de 2024 est reconduite."
+        },
+        {
+          "valeur": 0.209441,
+          "unite": "part",
+          "annee": 2023,
+          "statut": "calcule",
+          "source": "sfcr_malakoff_humanis",
+          "reference": "Rapport SFCR de l’exercice 2023 (R0310, p. 117 du PDF) ; DREES, jeu « organismes_complementaires_comptes_detailles » (rapport annuel sur la situation financière des organismes complémentaires, mis à jour le 16 décembre 2025), organismes : Institutions de prévoyance ; contrats : Ensemble ; codes de poste 2.1 ; années 2021 à 2024. Extrait conservé dans sources/drees-oc/.",
+          "date_controle": "2026-12-08",
+          "methode": "Charge des sinistres frais médicaux en assurance directe (R0310) ÷ prestations de la famille « Institutions de prévoyance » (poste 2.1 des comptes détaillés de la DREES, affaires directes). Les prestations de 2025 ne sont pas publiées : la part de 2024 est reconduite."
+        },
+        {
+          "valeur": 0.193213,
+          "unite": "part",
+          "annee": 2024,
+          "statut": "calcule",
+          "source": "sfcr_malakoff_humanis",
+          "reference": "Rapport SFCR de l’exercice 2024 (R0310, p. 114 du PDF) ; DREES, jeu « organismes_complementaires_comptes_detailles » (rapport annuel sur la situation financière des organismes complémentaires, mis à jour le 16 décembre 2025), organismes : Institutions de prévoyance ; contrats : Ensemble ; codes de poste 2.1 ; années 2021 à 2024. Extrait conservé dans sources/drees-oc/.",
+          "date_controle": "2026-12-08",
+          "methode": "Charge des sinistres frais médicaux en assurance directe (R0310) ÷ prestations de la famille « Institutions de prévoyance » (poste 2.1 des comptes détaillés de la DREES, affaires directes). Les prestations de 2025 ne sont pas publiées : la part de 2024 est reconduite."
+        }
+      ],
+      "champ_court": "sinistres santé en assurance directe (SFCR, R0310)",
+      "principal": ["sinistres_frais_medicaux"]
+    },
+    {
+      "id": "oc_ag2r_prevoyance",
+      "libelle": "AG2R Prévoyance",
+      "court": "AG2R Prévoyance",
+      "type": "organisme_complementaire",
+      "noeuds": ["amc"],
+      "detail_de": "institutions_prevoyance",
+      "champ": "Charge des sinistres de l’assurance des frais médicaux, brute, en assurance directe (rapport sur la solvabilité et la situation financière, état S.05.01, colonne C0010, ligne R0310) : entité juridique, hors acceptations et hors frais de gestion des sinistres, toutes zones. Champ différent de la CSBM (garanties santé hors CSBM, normes Solvabilité II) ; rapporté aux prestations de la famille « Institutions de prévoyance » des comptes détaillés de la DREES pour obtenir une part de la famille.",
+      "mesures": [
+        {
+          "objet": "sinistres_frais_medicaux_sfcr",
+          "valeurs": {"sinistres_frais_medicaux": 1.065523},
+          "unite": "Md€",
+          "annee": 2021,
+          "statut": "officiel",
+          "source": "sfcr_ag2r_la_mondiale",
+          "reference": "Rapport SFCR de l’exercice 2021, état S.05.01, colonne C0010, ligne R0310, p. 150 du PDF. Extrait conservé dans sources/oc-organismes/sfcr_sgam_ag2r_la_mondiale_ag2r_prevoyance_2021-2025.txt.",
+          "date_controle": "2026-12-08"
+        },
+        {
+          "objet": "sinistres_frais_medicaux_sfcr",
+          "valeurs": {"sinistres_frais_medicaux": 1.215266},
+          "unite": "Md€",
+          "annee": 2022,
+          "statut": "officiel",
+          "source": "sfcr_ag2r_la_mondiale",
+          "reference": "Rapport SFCR de l’exercice 2022, état S.05.01, colonne C0010, ligne R0310, p. 144 du PDF. Extrait conservé dans sources/oc-organismes/sfcr_sgam_ag2r_la_mondiale_ag2r_prevoyance_2021-2025.txt.",
+          "date_controle": "2026-12-08"
+        },
+        {
+          "objet": "sinistres_frais_medicaux_sfcr",
+          "valeurs": {"sinistres_frais_medicaux": 1.229404},
+          "unite": "Md€",
+          "annee": 2023,
+          "statut": "officiel",
+          "source": "sfcr_ag2r_la_mondiale",
+          "reference": "Rapport SFCR de l’exercice 2023, état S.05.01, colonne C0010, ligne R0310, p. 140 du PDF. Extrait conservé dans sources/oc-organismes/sfcr_sgam_ag2r_la_mondiale_ag2r_prevoyance_2021-2025.txt.",
+          "date_controle": "2026-12-08"
+        },
+        {
+          "objet": "sinistres_frais_medicaux_sfcr",
+          "valeurs": {"sinistres_frais_medicaux": 1.148555},
+          "unite": "Md€",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "sfcr_ag2r_la_mondiale",
+          "reference": "Rapport SFCR de l’exercice 2024, état S.05.01, colonne C0010, ligne R0310, p. 145 du PDF. Extrait conservé dans sources/oc-organismes/sfcr_sgam_ag2r_la_mondiale_ag2r_prevoyance_2021-2025.txt.",
+          "date_controle": "2026-12-08"
+        },
+        {
+          "objet": "sinistres_frais_medicaux_sfcr",
+          "valeurs": {"sinistres_frais_medicaux": 1.099624},
+          "unite": "Md€",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "sfcr_ag2r_la_mondiale",
+          "reference": "Rapport SFCR de l’exercice 2025, état S.05.01, colonne C0010, ligne R0310, p. 141 du PDF. Extrait conservé dans sources/oc-organismes/sfcr_sgam_ag2r_la_mondiale_ag2r_prevoyance_2021-2025.txt.",
+          "date_controle": "2026-12-08"
+        }
+      ],
+      "parts": [
+        {
+          "valeur": 0.182515,
+          "unite": "part",
+          "annee": 2021,
+          "statut": "calcule",
+          "source": "sfcr_ag2r_la_mondiale",
+          "reference": "Rapport SFCR de l’exercice 2021 (R0310, p. 150 du PDF) ; DREES, jeu « organismes_complementaires_comptes_detailles » (rapport annuel sur la situation financière des organismes complémentaires, mis à jour le 16 décembre 2025), organismes : Institutions de prévoyance ; contrats : Ensemble ; codes de poste 2.1 ; années 2021 à 2024. Extrait conservé dans sources/drees-oc/.",
+          "date_controle": "2026-12-08",
+          "methode": "Charge des sinistres frais médicaux en assurance directe (R0310) ÷ prestations de la famille « Institutions de prévoyance » (poste 2.1 des comptes détaillés de la DREES, affaires directes). Les prestations de 2025 ne sont pas publiées : la part de 2024 est reconduite."
+        },
+        {
+          "valeur": 0.192808,
+          "unite": "part",
+          "annee": 2022,
+          "statut": "calcule",
+          "source": "sfcr_ag2r_la_mondiale",
+          "reference": "Rapport SFCR de l’exercice 2022 (R0310, p. 144 du PDF) ; DREES, jeu « organismes_complementaires_comptes_detailles » (rapport annuel sur la situation financière des organismes complémentaires, mis à jour le 16 décembre 2025), organismes : Institutions de prévoyance ; contrats : Ensemble ; codes de poste 2.1 ; années 2021 à 2024. Extrait conservé dans sources/drees-oc/.",
+          "date_controle": "2026-12-08",
+          "methode": "Charge des sinistres frais médicaux en assurance directe (R0310) ÷ prestations de la famille « Institutions de prévoyance » (poste 2.1 des comptes détaillés de la DREES, affaires directes). Les prestations de 2025 ne sont pas publiées : la part de 2024 est reconduite."
+        },
+        {
+          "valeur": 0.182594,
+          "unite": "part",
+          "annee": 2023,
+          "statut": "calcule",
+          "source": "sfcr_ag2r_la_mondiale",
+          "reference": "Rapport SFCR de l’exercice 2023 (R0310, p. 140 du PDF) ; DREES, jeu « organismes_complementaires_comptes_detailles » (rapport annuel sur la situation financière des organismes complémentaires, mis à jour le 16 décembre 2025), organismes : Institutions de prévoyance ; contrats : Ensemble ; codes de poste 2.1 ; années 2021 à 2024. Extrait conservé dans sources/drees-oc/.",
+          "date_controle": "2026-12-08",
+          "methode": "Charge des sinistres frais médicaux en assurance directe (R0310) ÷ prestations de la famille « Institutions de prévoyance » (poste 2.1 des comptes détaillés de la DREES, affaires directes). Les prestations de 2025 ne sont pas publiées : la part de 2024 est reconduite."
+        },
+        {
+          "valeur": 0.168459,
+          "unite": "part",
+          "annee": 2024,
+          "statut": "calcule",
+          "source": "sfcr_ag2r_la_mondiale",
+          "reference": "Rapport SFCR de l’exercice 2024 (R0310, p. 145 du PDF) ; DREES, jeu « organismes_complementaires_comptes_detailles » (rapport annuel sur la situation financière des organismes complémentaires, mis à jour le 16 décembre 2025), organismes : Institutions de prévoyance ; contrats : Ensemble ; codes de poste 2.1 ; années 2021 à 2024. Extrait conservé dans sources/drees-oc/.",
+          "date_controle": "2026-12-08",
+          "methode": "Charge des sinistres frais médicaux en assurance directe (R0310) ÷ prestations de la famille « Institutions de prévoyance » (poste 2.1 des comptes détaillés de la DREES, affaires directes). Les prestations de 2025 ne sont pas publiées : la part de 2024 est reconduite."
+        }
+      ],
+      "champ_court": "sinistres santé en assurance directe (SFCR, R0310)",
+      "principal": ["sinistres_frais_medicaux"]
+    },
+    {
+      "id": "oc_klesia_prevoyance",
+      "libelle": "Klesia Prévoyance",
+      "court": "Klesia Prévoyance",
+      "type": "organisme_complementaire",
+      "noeuds": ["amc"],
+      "detail_de": "institutions_prevoyance",
+      "champ": "Charge des sinistres de l’assurance des frais médicaux, brute, en assurance directe (rapport sur la solvabilité et la situation financière, état S.05.01, colonne C0010, ligne R0310) : entité juridique, hors acceptations et hors frais de gestion des sinistres, toutes zones. Champ différent de la CSBM (garanties santé hors CSBM, normes Solvabilité II) ; rapporté aux prestations de la famille « Institutions de prévoyance » des comptes détaillés de la DREES pour obtenir une part de la famille.",
+      "note": "Rang (quatrième institution de prévoyance) non vérifié : le rapport d’Apicil Prévoyance n’a pas pu être lu. Pas de montant en 2021 : le tableau S.05.01 du rapport 2021 est une image sans texte ; cette année-là, l’organisme est compté dans « Autres institutions de prévoyance ».",
+      "mesures": [
+        {
+          "objet": "sinistres_frais_medicaux_sfcr",
+          "valeurs": {"sinistres_frais_medicaux": 0.26266},
+          "unite": "Md€",
+          "annee": 2022,
+          "statut": "officiel",
+          "source": "sfcr_klesia_prevoyance",
+          "reference": "Rapport SFCR de l’exercice 2022, état S.05.01, colonne C0010, ligne R0310, p. 65 du PDF. Extrait conservé dans sources/oc-organismes/sfcr_klesia_prevoyance_2022-2025.txt.",
+          "date_controle": "2026-12-08"
+        },
+        {
+          "objet": "sinistres_frais_medicaux_sfcr",
+          "valeurs": {"sinistres_frais_medicaux": 0.355592},
+          "unite": "Md€",
+          "annee": 2023,
+          "statut": "officiel",
+          "source": "sfcr_klesia_prevoyance",
+          "reference": "Rapport SFCR de l’exercice 2023, état S.05.01, colonne C0010, ligne R0310, p. 67 du PDF. Extrait conservé dans sources/oc-organismes/sfcr_klesia_prevoyance_2022-2025.txt.",
+          "date_controle": "2026-12-08"
+        },
+        {
+          "objet": "sinistres_frais_medicaux_sfcr",
+          "valeurs": {"sinistres_frais_medicaux": 0.338639},
+          "unite": "Md€",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "sfcr_klesia_prevoyance",
+          "reference": "Rapport SFCR de l’exercice 2024, état S.05.01, colonne C0010, ligne R0310, p. 69 du PDF. Extrait conservé dans sources/oc-organismes/sfcr_klesia_prevoyance_2022-2025.txt.",
+          "date_controle": "2026-12-08"
+        },
+        {
+          "objet": "sinistres_frais_medicaux_sfcr",
+          "valeurs": {"sinistres_frais_medicaux": 0.368531},
+          "unite": "Md€",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "sfcr_klesia_prevoyance",
+          "reference": "Rapport SFCR de l’exercice 2025, état S.05.01, colonne C0010, ligne R0310, p. 69 du PDF. Extrait conservé dans sources/oc-organismes/sfcr_klesia_prevoyance_2022-2025.txt.",
+          "date_controle": "2026-12-08"
+        }
+      ],
+      "parts": [
+        {
+          "valeur": 0.041672,
+          "unite": "part",
+          "annee": 2022,
+          "statut": "calcule",
+          "source": "sfcr_klesia_prevoyance",
+          "reference": "Rapport SFCR de l’exercice 2022 (R0310, p. 65 du PDF) ; DREES, jeu « organismes_complementaires_comptes_detailles » (rapport annuel sur la situation financière des organismes complémentaires, mis à jour le 16 décembre 2025), organismes : Institutions de prévoyance ; contrats : Ensemble ; codes de poste 2.1 ; années 2021 à 2024. Extrait conservé dans sources/drees-oc/.",
+          "date_controle": "2026-12-08",
+          "methode": "Charge des sinistres frais médicaux en assurance directe (R0310) ÷ prestations de la famille « Institutions de prévoyance » (poste 2.1 des comptes détaillés de la DREES, affaires directes). Les prestations de 2025 ne sont pas publiées : la part de 2024 est reconduite."
+        },
+        {
+          "valeur": 0.052813,
+          "unite": "part",
+          "annee": 2023,
+          "statut": "calcule",
+          "source": "sfcr_klesia_prevoyance",
+          "reference": "Rapport SFCR de l’exercice 2023 (R0310, p. 67 du PDF) ; DREES, jeu « organismes_complementaires_comptes_detailles » (rapport annuel sur la situation financière des organismes complémentaires, mis à jour le 16 décembre 2025), organismes : Institutions de prévoyance ; contrats : Ensemble ; codes de poste 2.1 ; années 2021 à 2024. Extrait conservé dans sources/drees-oc/.",
+          "date_controle": "2026-12-08",
+          "methode": "Charge des sinistres frais médicaux en assurance directe (R0310) ÷ prestations de la famille « Institutions de prévoyance » (poste 2.1 des comptes détaillés de la DREES, affaires directes). Les prestations de 2025 ne sont pas publiées : la part de 2024 est reconduite."
+        },
+        {
+          "valeur": 0.049668,
+          "unite": "part",
+          "annee": 2024,
+          "statut": "calcule",
+          "source": "sfcr_klesia_prevoyance",
+          "reference": "Rapport SFCR de l’exercice 2024 (R0310, p. 69 du PDF) ; DREES, jeu « organismes_complementaires_comptes_detailles » (rapport annuel sur la situation financière des organismes complémentaires, mis à jour le 16 décembre 2025), organismes : Institutions de prévoyance ; contrats : Ensemble ; codes de poste 2.1 ; années 2021 à 2024. Extrait conservé dans sources/drees-oc/.",
+          "date_controle": "2026-12-08",
+          "methode": "Charge des sinistres frais médicaux en assurance directe (R0310) ÷ prestations de la famille « Institutions de prévoyance » (poste 2.1 des comptes détaillés de la DREES, affaires directes). Les prestations de 2025 ne sont pas publiées : la part de 2024 est reconduite."
+        }
+      ],
+      "champ_court": "sinistres santé en assurance directe (SFCR, R0310)",
+      "principal": ["sinistres_frais_medicaux"]
+    },
+    {
+      "id": "oc_axa_france_vie",
+      "libelle": "AXA France Vie",
+      "court": "AXA France Vie",
+      "type": "organisme_complementaire",
+      "noeuds": ["amc"],
+      "detail_de": "entreprises_assurance",
+      "champ": "Charge des sinistres de l’assurance des frais médicaux, brute, en assurance directe (rapport sur la solvabilité et la situation financière, état S.05.01, colonne C0010, ligne R0310) : entité juridique, hors acceptations et hors frais de gestion des sinistres, toutes zones. Champ différent de la CSBM (garanties santé hors CSBM, normes Solvabilité II) ; rapporté aux prestations de la famille « Entreprises d’assurance » des comptes détaillés de la DREES pour obtenir une part de la famille.",
+      "mesures": [
+        {
+          "objet": "sinistres_frais_medicaux_sfcr",
+          "valeurs": {"sinistres_frais_medicaux": 1.940018},
+          "unite": "Md€",
+          "annee": 2021,
+          "statut": "officiel",
+          "source": "sfcr_axa_france_vie",
+          "reference": "Rapport SFCR de l’exercice 2021, état S.05.01, colonne C0010, ligne R0310, p. 3 du PDF. Extrait conservé dans sources/oc-organismes/sfcr_axa_france_vie_2021-2025.txt.",
+          "date_controle": "2026-12-08"
+        },
+        {
+          "objet": "sinistres_frais_medicaux_sfcr",
+          "valeurs": {"sinistres_frais_medicaux": 2.187708},
+          "unite": "Md€",
+          "annee": 2022,
+          "statut": "officiel",
+          "source": "sfcr_axa_france_vie",
+          "reference": "Rapport SFCR de l’exercice 2022, état S.05.01, colonne C0010, ligne R0310, p. 3 du PDF. Extrait conservé dans sources/oc-organismes/sfcr_axa_france_vie_2021-2025.txt.",
+          "date_controle": "2026-12-08"
+        },
+        {
+          "objet": "sinistres_frais_medicaux_sfcr",
+          "valeurs": {"sinistres_frais_medicaux": 2.362116},
+          "unite": "Md€",
+          "annee": 2023,
+          "statut": "officiel",
+          "source": "sfcr_axa_france_vie",
+          "reference": "Rapport SFCR de l’exercice 2023, état S.05.01, colonne C0010, ligne R0310, p. 3 du PDF. Extrait conservé dans sources/oc-organismes/sfcr_axa_france_vie_2021-2025.txt.",
+          "date_controle": "2026-12-08"
+        },
+        {
+          "objet": "sinistres_frais_medicaux_sfcr",
+          "valeurs": {"sinistres_frais_medicaux": 2.749981},
+          "unite": "Md€",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "sfcr_axa_france_vie",
+          "reference": "Rapport SFCR de l’exercice 2024, état S.05.01, colonne C0010, ligne R0310, p. 4 du PDF. Extrait conservé dans sources/oc-organismes/sfcr_axa_france_vie_2021-2025.txt.",
+          "date_controle": "2026-12-08"
+        },
+        {
+          "objet": "sinistres_frais_medicaux_sfcr",
+          "valeurs": {"sinistres_frais_medicaux": 2.645048},
+          "unite": "Md€",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "sfcr_axa_france_vie",
+          "reference": "Rapport SFCR de l’exercice 2025, état S.05.01, colonne C0010, ligne R0310, p. 4 du PDF. Extrait conservé dans sources/oc-organismes/sfcr_axa_france_vie_2021-2025.txt.",
+          "date_controle": "2026-12-08"
+        }
+      ],
+      "parts": [
+        {
+          "valeur": 0.180065,
+          "unite": "part",
+          "annee": 2021,
+          "statut": "calcule",
+          "source": "sfcr_axa_france_vie",
+          "reference": "Rapport SFCR de l’exercice 2021 (R0310, p. 3 du PDF) ; DREES, jeu « organismes_complementaires_comptes_detailles » (rapport annuel sur la situation financière des organismes complémentaires, mis à jour le 16 décembre 2025), organismes : Entreprises d'assurance ; contrats : Ensemble ; codes de poste 2.1 ; années 2021 à 2024. Extrait conservé dans sources/drees-oc/.",
+          "date_controle": "2026-12-08",
+          "methode": "Charge des sinistres frais médicaux en assurance directe (R0310) ÷ prestations de la famille « Entreprises d’assurance » (poste 2.1 des comptes détaillés de la DREES, affaires directes). Les prestations de 2025 ne sont pas publiées : la part de 2024 est reconduite."
+        },
+        {
+          "valeur": 0.19474,
+          "unite": "part",
+          "annee": 2022,
+          "statut": "calcule",
+          "source": "sfcr_axa_france_vie",
+          "reference": "Rapport SFCR de l’exercice 2022 (R0310, p. 3 du PDF) ; DREES, jeu « organismes_complementaires_comptes_detailles » (rapport annuel sur la situation financière des organismes complémentaires, mis à jour le 16 décembre 2025), organismes : Entreprises d'assurance ; contrats : Ensemble ; codes de poste 2.1 ; années 2021 à 2024. Extrait conservé dans sources/drees-oc/.",
+          "date_controle": "2026-12-08",
+          "methode": "Charge des sinistres frais médicaux en assurance directe (R0310) ÷ prestations de la famille « Entreprises d’assurance » (poste 2.1 des comptes détaillés de la DREES, affaires directes). Les prestations de 2025 ne sont pas publiées : la part de 2024 est reconduite."
+        },
+        {
+          "valeur": 0.192292,
+          "unite": "part",
+          "annee": 2023,
+          "statut": "calcule",
+          "source": "sfcr_axa_france_vie",
+          "reference": "Rapport SFCR de l’exercice 2023 (R0310, p. 3 du PDF) ; DREES, jeu « organismes_complementaires_comptes_detailles » (rapport annuel sur la situation financière des organismes complémentaires, mis à jour le 16 décembre 2025), organismes : Entreprises d'assurance ; contrats : Ensemble ; codes de poste 2.1 ; années 2021 à 2024. Extrait conservé dans sources/drees-oc/.",
+          "date_controle": "2026-12-08",
+          "methode": "Charge des sinistres frais médicaux en assurance directe (R0310) ÷ prestations de la famille « Entreprises d’assurance » (poste 2.1 des comptes détaillés de la DREES, affaires directes). Les prestations de 2025 ne sont pas publiées : la part de 2024 est reconduite."
+        },
+        {
+          "valeur": 0.19429,
+          "unite": "part",
+          "annee": 2024,
+          "statut": "calcule",
+          "source": "sfcr_axa_france_vie",
+          "reference": "Rapport SFCR de l’exercice 2024 (R0310, p. 4 du PDF) ; DREES, jeu « organismes_complementaires_comptes_detailles » (rapport annuel sur la situation financière des organismes complémentaires, mis à jour le 16 décembre 2025), organismes : Entreprises d'assurance ; contrats : Ensemble ; codes de poste 2.1 ; années 2021 à 2024. Extrait conservé dans sources/drees-oc/.",
+          "date_controle": "2026-12-08",
+          "methode": "Charge des sinistres frais médicaux en assurance directe (R0310) ÷ prestations de la famille « Entreprises d’assurance » (poste 2.1 des comptes détaillés de la DREES, affaires directes). Les prestations de 2025 ne sont pas publiées : la part de 2024 est reconduite."
+        }
+      ],
+      "champ_court": "sinistres santé en assurance directe (SFCR, R0310)",
+      "principal": ["sinistres_frais_medicaux"]
+    },
+    {
       "id": "chu",
       "libelle": "CHU et CHR (AP-HP vraisemblablement comprise)",
       "court": "CHU et CHR (AP-HP vraisemblablement comprise)",

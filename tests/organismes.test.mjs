@@ -77,7 +77,7 @@ test('références croisées : nœuds du diagramme, rattachements, ensembles et 
   const offreurs = new Set(C.offreurs.map(o => o.id));
   const ids = O.organismes.map(o => o.id);
   assert.equal(new Set(ids).size, ids.length, 'identifiants uniques');
-  const types = new Set(['regime', 'caisse', 'famille_complementaires', 'categorie_etablissements', 'etablissement', 'groupe_etablissements', 'specialite']);
+  const types = new Set(['regime', 'caisse', 'famille_complementaires', 'organisme_complementaire', 'categorie_etablissements', 'etablissement', 'groupe_etablissements', 'specialite']);
   for (const o of O.organismes) {
     assert.ok(types.has(o.type), `${o.id} : type`);
     assert.ok(o.libelle && o.court && o.champ.length > 40, `${o.id} : libellés et champ en clair`);

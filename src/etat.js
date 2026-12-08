@@ -171,6 +171,10 @@ export function lireEtat(chaine, modele, parcours = [], organismes = []) {
     if (e.perimetre !== 'csbm') e.entite = modele.FINANCEURS_NIV.racineDe(e.entite);
     else e.isoler = true;
   }
+  // financeur détaillé masqué de l'arborescence (« amo », version 0.29.0) :
+  // zoomé, c'est le zoom de son financeur du diagramme (anciens liens)
+  const FN = modele.FINANCEURS_NIV;
+  if (e.isoler && FN && FN.transparent(e.entite)) e.entite = FN.racineDe(e.entite);
   // un mode n'existe que dans la vue isolée de son offreur, par mode ; pas en ONDAM
   if (estMode(modele, e.entite)) {
     if (e.perimetre === 'ondam') e.entite = modele.MODES.mode(e.entite).parent;
@@ -183,7 +187,7 @@ export function lireEtat(chaine, modele, parcours = [], organismes = []) {
   if (e.isoler && e.entite && !e.modes && detaillable(modele, e.entite, e.perimetre)) e.detailler = true;
   // bloc sélectionné dans le zoom : identifiant connu, autre que le bloc zoomé
   const selection = p.get('selection');
-  if (selection && e.isoler && selection !== e.entite && (identifiantsConnus(modele).has(selection) || organismes.includes(selection))) e.selection = selection;
+  if (selection && e.isoler && selection !== e.entite && !(FN && FN.transparent(selection)) && (identifiantsConnus(modele).has(selection) || organismes.includes(selection))) e.selection = selection;
   const comparer = p.get('comparer');
   if (comparer && annees.includes(comparer) && +comparer !== e.year) e.comparer = +comparer;
   const parc = p.get('parcours');
