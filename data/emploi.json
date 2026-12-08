@@ -47,9 +47,9 @@
     "annee": 2023,
     "statut": "estime",
     "source": "insee_tes_2023",
-    "reference": "Médicaments : Insee, TES 2023 niveau 38, feuille « TRP », ligne CF « Industrie pharmaceutique » (composante 1). Dispositifs médicaux et consommables : hypothèses du prototype (composante 2).",
+    "reference": "Médicaments : Insee, TES 2023 niveau 38, feuille « TRP », ligne CF « Industrie pharmaceutique » (composante 1). Dispositifs médicaux : avis du CESE de 2015, d’après l’étude PIPAME de 2011 (composante 2). Consommables : hypothèse du prototype (composante 3).",
     "date_controle": null,
-    "methode": "Part de la dépense en biens supposée importée, par type de bien. Médicaments : part des importations dans les ressources du produit « Industrie pharmaceutique » du tableau des entrées-sorties 2023 de l'Insee (composante 1, contrôlée). Dispositifs médicaux et consommables : valeurs du prototype, sans source, bornées par des fourchettes larges (composante 2). La valeur du regroupement « Biens & imports » est la moyenne des trois types de biens pondérée par leurs montants 2023 dans le diagramme (28,1 ; 13,9 et 5,3 Md€), arrondie : 52,8 %, soit 0,53.",
+    "methode": "Part de la dépense en biens supposée importée, par type de bien. Médicaments : part des importations dans les ressources du produit « Industrie pharmaceutique » du tableau des entrées-sorties 2023 de l'Insee (composante 1, contrôlée). Dispositifs médicaux : part publiée par le CESE en 2015, d’après l’étude PIPAME de 2011 (composante 2, contrôlée). Consommables : valeur du prototype, sans source (composante 3). La valeur du regroupement « Biens & imports » est la moyenne des trois types de biens pondérée par leurs montants 2023 dans le diagramme (28,1 ; 13,9 et 5,3 Md€), arrondie : 52,8 %, soit 0,53.",
     "fourchette": {
       "bien_medicaments": [0.4, 0.7],
       "bien_dm": [0.45, 0.75],
@@ -70,15 +70,26 @@
         "fourchette": {"bien_medicaments": [0.4, 0.7]}
       },
       {
-        "valeurs": {"bien_dm": 0.55, "bien_consommables": 0.45},
+        "valeurs": {"bien_dm": 0.55},
+        "unite": "part",
+        "annee": 2023,
+        "statut": "estime",
+        "source": "cese_2015_dm",
+        "reference": "Avis du CESE, p. 24 du PDF (p. 22 de l’avis) : « 55 % des dispositifs médicaux sont importés », d’après l’étude PIPAME de 2011 (ministère de l’Économie et des Finances).",
+        "date_controle": "2026-12-08",
+        "methode": "Part des dispositifs médicaux importés publiée par le CESE (2015), qui reprend l’étude PIPAME de 2011 (données de la fin des années 2000), appliquée à 2023. Hypothèses : la part n’a pas changé depuis, et elle porte sur la consommation française de dispositifs médicaux (l’avis ne précise ni l’unité ni le champ). Fourchette large : 45 à 75 %.",
+        "fourchette": {"bien_dm": [0.45, 0.75]}
+      },
+      {
+        "valeurs": {"bien_consommables": 0.45},
         "unite": "part",
         "annee": 2023,
         "statut": "estime",
         "source": "prototype",
         "reference": "",
         "date_controle": null,
-        "methode": "Valeurs centrales du prototype, sans source, bornées par des fourchettes larges. Le tableau des entrées-sorties de l'Insee ne les isole pas au niveau 38 : les dispositifs médicaux relèvent des produits CM (autres industries manufacturières, réparation et installation) et CI (produits informatiques, électroniques et optiques), beaucoup plus larges. Source à exploiter : statistiques douanières par code de la nomenclature combinée (chapitre 90 notamment), rapportées à la production nationale.",
-        "fourchette": {"bien_dm": [0.45, 0.75], "bien_consommables": [0.3, 0.6]}
+        "methode": "Valeur centrale du prototype, sans source, bornée par une fourchette large (30 à 60 %). Les consommables (dispositifs non stériles à usage unique, fournitures de laboratoire et de diagnostic in vitro, fournitures médicales) sont pour l’essentiel des dispositifs médicaux : la part de 55 % publiée par le CESE pour l’ensemble des dispositifs pourrait leur être appliquée, mais aucune source ne la donne pour eux seuls. Le tableau des entrées-sorties de l’Insee ne les isole pas.",
+        "fourchette": {"bien_consommables": [0.3, 0.6]}
       }
     ]
   },
