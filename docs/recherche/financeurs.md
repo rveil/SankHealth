@@ -198,7 +198,7 @@ Parts dans le parent, par année (2021 / 2022 / 2023 / 2024 / 2025). « Clé ac
 | `oc_ea_axa` | AXA France Vie | Entreprises d'assurance | 18,0 % / 19,5 % / 19,2 % / 19,4 % / part 2024 reconduite (R0310 2025 : 2 645,1 M€) | idem, appliqué à f230 | calculé (2025 : estimé) | SFCR AXA France Vie |
 | `oc_ea_autres` | Autres entreprises d'assurance (dont Swiss Life Prévoyance et Santé, Quatrem, Groupama Gan Vie, Pacifica, Allianz Vie, CNP Assurances Protection Sociale) | Entreprises d'assurance | 82,0 % / 80,5 % / 80,8 % / 80,6 % / reconduit | f230 moins AXA France Vie | calculé (par différence) | § 1 |
 
-⁶ En 2021, la part de Klesia Prévoyance (tableau en image) est comprise dans « Autres ». ⁷ Les parts de 2025 reconduisent celles de 2024, faute de dénominateur DREES ; les montants R0310 de 2025 permettent de les recalculer dès la parution des comptes détaillés 2025.
+⁶ En 2021, la part de Klesia Prévoyance (tableau en image) est comprise dans « Autres ». Les parts de 2025 reconduisent celles de 2024, faute de dénominateur DREES ; les montants R0310 de 2025 permettent de les recalculer dès la parution des comptes détaillés 2025.
 
 ## 6. Lacunes
 
