@@ -2,6 +2,14 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.29.4 — 8 décembre 2026
+
+Contrôle des chiffres, sondage des rapports SFCR et fiche des grossistes-répartiteurs (détail : `docs/controles/2026-12-08.md`, quatrième lot).
+
+- **Sondage des rapports SFCR** des six organismes complémentaires nommés : deux années par organisme (2022 et 2024) relues à la page citée, dénominateurs de la DREES et parts recalculées : tout est conforme, aucune date changée.
+- **Fiche des grossistes-répartiteurs** validée par l'auteur, sa marge étant désormais sourcée (rapport IGAS-IGF de janvier 2026, ajouté à ses sources).
+- **Publications de la DREES** : dix chiffres restent non contrôlés, le site opposant une vérification anti-robot à la lecture automatique de ses PDF ; l'auteur déposera les fiches concernées.
+
 ## 0.29.3 — 8 décembre 2026
 
 Contrôle des chiffres, deuxième lot, selon les décisions de l'auteur (détail : `docs/controles/2026-12-08.md`, troisième lot).
