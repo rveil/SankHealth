@@ -1,0 +1,141 @@
+annee;profession_sante;effectif_medecin_optam;taux_evolution_annuel;taux_adhesion
+2021;Allergologues;26;0.000;0.531
+2022;Allergologues;26;0.000;0.456
+2023;Allergologues;24;-0.077;0.338
+2024;Allergologues;30;0.250;0.376
+2025;Allergologues;29;-0.033;0.305
+2021;Anesthésistes-réanimateurs;965;0.122;0.462
+2022;Anesthésistes-réanimateurs;1055;0.093;0.482
+2023;Anesthésistes-réanimateurs;1160;0.100;0.478
+2024;Anesthésistes-réanimateurs;1288;0.110;0.497
+2025;Anesthésistes-réanimateurs;1007;-0.218;0.357
+2021;Autres médecins;234;0.035;0.617
+2022;Autres médecins;230;-0.017;0.603
+2023;Autres médecins;253;0.100;0.599
+2024;Autres médecins;265;0.047;0.58
+2025;Autres médecins;275;0.038;0.556
+2021;Cardiologues;781;0.088;0.62
+2022;Cardiologues;854;0.093;0.642
+2023;Cardiologues;928;0.087;0.638
+2024;Cardiologues;999;0.077;0.656
+2025;Cardiologues;998;-0.001;0.601
+2021;Chirurgiens;3198;0.056;0.567
+2022;Chirurgiens;3370;0.054;0.579
+2023;Chirurgiens;3554;0.055;0.577
+2024;Chirurgiens;3785;0.065;0.593
+2025;Chirurgiens;3018;-0.203;0.456
+2021;Dermatologues;372;0.019;0.344
+2022;Dermatologues;372;0.000;0.346
+2023;Dermatologues;375;0.008;0.346
+2024;Dermatologues;392;0.045;0.338
+2025;Dermatologues;360;-0.082;0.279
+2021;Endocrinologues;289;0.059;0.583
+2022;Endocrinologues;300;0.038;0.591
+2023;Endocrinologues;305;0.017;0.585
+2024;Endocrinologues;312;0.023;0.579
+2025;Endocrinologues;305;-0.022;0.524
+2021;Ensemble des médecins;14948;0.037;0.518
+2022;Ensemble des médecins;15554;0.041;0.526
+2023;Ensemble des médecins;16293;0.048;0.52
+2024;Ensemble des médecins;17293;0.061;0.527
+2025;Ensemble des médecins;15461;-0.106;0.445
+2021;Ensemble des médecins généralistes;1904;-0.106;0.694
+2022;Ensemble des médecins généralistes;1709;-0.102;0.707
+2023;Ensemble des médecins généralistes;1551;-0.092;0.683
+2024;Ensemble des médecins généralistes;1460;-0.059;0.672
+2025;Ensemble des médecins généralistes;1330;-0.089;0.639
+2021;Ensemble des médecins spécialistes (hors généralistes);13044;0.062;0.5
+2022;Ensemble des médecins spécialistes (hors généralistes);13845;0.061;0.51
+2023;Ensemble des médecins spécialistes (hors généralistes);14742;0.065;0.507
+2024;Ensemble des médecins spécialistes (hors généralistes);15833;0.074;0.517
+2025;Ensemble des médecins spécialistes (hors généralistes);14131;-0.107;0.433
+2021;Gynécologues médicaux et obstétriciens;1663;0.018;0.594
+2022;Gynécologues médicaux et obstétriciens;1726;0.038;0.602
+2023;Gynécologues médicaux et obstétriciens;1770;0.025;0.584
+2024;Gynécologues médicaux et obstétriciens;1832;0.035;0.588
+2025;Gynécologues médicaux et obstétriciens;1412;-0.229;0.431
+2021;Hépato-gastro-entérologues;558;0.047;0.59
+2022;Hépato-gastro-entérologues;588;0.054;0.601
+2023;Hépato-gastro-entérologues;613;0.043;0.603
+2024;Hépato-gastro-entérologues;640;0.044;0.596
+2025;Hépato-gastro-entérologues;600;-0.063;0.524
+2021;Médecins généralistes (hors médecins à expertise particulière - MEP);1309;-0.089;0.752
+2022;Médecins généralistes (hors médecins à expertise particulière - MEP);1207;-0.078;0.768
+2023;Médecins généralistes (hors médecins à expertise particulière - MEP);1117;-0.075;0.734
+2024;Médecins généralistes (hors médecins à expertise particulière - MEP);1066;-0.046;0.717
+2025;Médecins généralistes (hors médecins à expertise particulière - MEP);990;-0.071;0.677
+2021;Médecins généralistes à expertise particulière (MEP);595;-0.140;0.593
+2022;Médecins généralistes à expertise particulière (MEP);502;-0.156;0.593
+2023;Médecins généralistes à expertise particulière (MEP);434;-0.135;0.578
+2024;Médecins généralistes à expertise particulière (MEP);394;-0.092;0.573
+2025;Médecins généralistes à expertise particulière (MEP);340;-0.137;0.546
+2021;Médecins nucléaires;22;0.048;0.759
+2022;Médecins nucléaires;26;0.182;0.771
+2023;Médecins nucléaires;35;0.346;0.745
+2024;Médecins nucléaires;40;0.143;0.854
+2025;Médecins nucléaires;41;0.025;0.843
+2021;Médecins pathologistes;126;0.059;0.778
+2022;Médecins pathologistes;139;0.103;0.782
+2023;Médecins pathologistes;144;0.036;0.759
+2024;Médecins pathologistes;165;0.146;0.827
+2025;Médecins pathologistes;179;0.085;0.831
+2021;Médecins vasculaires;76;0.490;0.634
+2022;Médecins vasculaires;105;0.382;0.648
+2023;Médecins vasculaires;141;0.343;0.624
+2024;Médecins vasculaires;174;0.234;0.662
+2025;Médecins vasculaires;179;0.029;0.538
+2021;Neurologues;276;0.122;0.69
+2022;Neurologues;304;0.101;0.69
+2023;Neurologues;333;0.095;0.686
+2024;Neurologues;376;0.129;0.691
+2025;Neurologues;399;0.061;0.658
+2021;Néphrologues;12;-0.077;0.435
+2022;Néphrologues;13;0.083;0.462
+2023;Néphrologues;14;0.077;0.438
+2024;Néphrologues;23;0.643;0.615
+2025;Néphrologues;26;0.130;0.545
+2021;Ophtalmologues;707;0.065;0.264
+2022;Ophtalmologues;754;0.066;0.278
+2023;Ophtalmologues;826;0.095;0.295
+2024;Ophtalmologues;897;0.086;0.305
+2025;Ophtalmologues;830;-0.075;0.271
+2021;Oto-rhino-laryngologistes;568;0.044;0.43
+2022;Oto-rhino-laryngologistes;577;0.016;0.439
+2023;Oto-rhino-laryngologistes;578;0.002;0.435
+2024;Oto-rhino-laryngologistes;602;0.042;0.441
+2025;Oto-rhino-laryngologistes;539;-0.105;0.377
+2021;Pneumologues;186;0.069;0.657
+2022;Pneumologues;203;0.091;0.661
+2023;Pneumologues;215;0.059;0.641
+2024;Pneumologues;250;0.163;0.665
+2025;Pneumologues;261;0.044;0.626
+2021;Psychiatres;968;0.082;0.395
+2022;Psychiatres;1017;0.051;0.384
+2023;Psychiatres;1101;0.083;0.385
+2024;Psychiatres;1160;0.054;0.387
+2025;Psychiatres;1164;0.003;0.368
+2021;Pédiatres;735;0.059;0.6
+2022;Pédiatres;797;0.084;0.61
+2023;Pédiatres;854;0.072;0.599
+2024;Pédiatres;907;0.062;0.596
+2025;Pédiatres;891;-0.018;0.559
+2021;Radiologues;750;0.098;0.527
+2022;Radiologues;849;0.132;0.548
+2023;Radiologues;945;0.113;0.532
+2024;Radiologues;1106;0.170;0.554
+2025;Radiologues;1089;-0.015;0.482
+2021;Radiothérapeutes;62;0.069;0.816
+2022;Radiothérapeutes;67;0.081;0.819
+2023;Radiothérapeutes;75;0.119;0.826
+2024;Radiothérapeutes;80;0.067;0.833
+2025;Radiothérapeutes;86;0.075;0.843
+2021;Rhumatologues;371;0.042;0.464
+2022;Rhumatologues;372;0.003;0.456
+2023;Rhumatologues;384;0.032;0.449
+2024;Rhumatologues;395;0.029;0.446
+2025;Rhumatologues;355;-0.101;0.387
+2021;Stomatologues;99;-0.029;0.267
+2022;Stomatologues;101;0.020;0.278
+2023;Stomatologues;115;0.139;0.273
+2024;Stomatologues;115;0.000;0.272
+2025;Stomatologues;88;-0.235;0.191
