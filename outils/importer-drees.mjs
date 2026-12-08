@@ -405,7 +405,7 @@ export function appliquer(table, agregats, consommation) {
       reference: centre
         ? `Total : data.drees, jeu « Partage volume/prix » (édition 2026), poste p21400 « Centres de santé », extrait ${EC.EXTRAIT_VP}. Part du membre et financement : Open DAMIR 2021 à 2025, établissements exécutants de catégorie 2206 (${EC.SYNTHESE('AAAA')}, sources/open-damir/centres-AAAA.tsv pour les auxiliaires) ; rémunération spécifique : rapport « Charges et produits » pour 2025, tableau 22 ; clé de l’IGAS (annexes du rapport sur les centres pluriprofessionnels, tableau 8). Méthode : docs/recherche/exercice-coordonne.md, § 8.3 et 8.5.`
         : `Total : DREES, Les dépenses de santé en 2025 (édition 2026), ${EC.STRUCTURES.mg.reference} et ${EC.STRUCTURES.ms.reference}, lignes « Structures territoriales de santé (CPTS et MSP) ». Partage : montants versés (Cour des comptes, 2024 et 2026 ; Open DAMIR, nature 1927). Méthode : docs/recherche/exercice-coordonne.md, § 8.3.`,
-      date_controle: null,
+      date_controle: EC.DATE_CONTROLE_MEMBRES,
       methode: EC.methodeMembre(o.id, calc),
       ...(m.fourchette ? { fourchette_par_annee: m.fourchette } : {}),
       ...(centre ? { verifications: [{ source: 'drees_cns_volume_prix_2026', controle: 'Les trois types de centres totalisent exactement le poste p21400 de chaque année (contrôle de l’import, tests).' }] } : {}),
@@ -424,7 +424,7 @@ export function appliquer(table, agregats, consommation) {
       },
       unite: 'Md€', annee: null, statut: 'calcule', source: 'drees_cns_volume_prix_2026',
       reference: `Centres de santé : data.drees, jeu « Partage volume/prix » (édition 2026), poste p21400, extrait ${EC.EXTRAIT_VP}. Maisons de santé et CPTS : DREES, Les dépenses de santé en 2025 (édition 2026), ${EC.STRUCTURES.mg.reference} et ${EC.STRUCTURES.ms.reference}.`,
-      date_controle: null,
+      date_controle: EC.DATE_CONTROLE_MEMBRES,
       methode: 'Somme de deux totaux publiés par la DREES : soins en centre de santé (poste p21400, sans détail par financeur ni par type de centre) et rémunérations des structures territoriales de santé rattachées aux généralistes et aux spécialistes. Le partage entre les cinq membres et entre financeurs est estimé.',
     };
   }
