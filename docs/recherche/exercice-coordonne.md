@@ -394,7 +394,20 @@ Repères hors champ, désormais complets ou presque, à afficher dans les fiches
 
 | | 2021 | 2022 | 2023 | 2024 | 2025 |
 |---|---|---|---|---|---|
-| ACI MSP (au titre de l'exercice) | 90,2 (calculé) | 125 | 153 | 181 (Cour) | non publié |
+| ACI MSP (au titre de l'exercice) | 90,3 | 125,4 | 153,5 | 181 (Cour) | non publié |
 | ACI CPTS (versements) | non publié | 105,8 (Cour) | 121 (Sénat, d'après la Cnam) | 183,1 (Open DAMIR) | à lire dans Open DAMIR |
 | Rémunération spécifique des centres (au titre de l'exercice) | 71 | 94,5 | 95 | non publié (119,4 versés aux centres en 2024, Open DAMIR) | non publié |
 | ROSP des centres | 4,99 | 5,91 | 7,06 | non publié | non publié |
+
+### 9.5 Bilans de l'ACI MSP présentés par la Cnam aux partenaires conventionnels
+
+Présentations publiées par le syndicat Les Généralistes-CSMF (extraits : `sources/cnam-commissions-paritaires/`). Elles donnent la série officielle de l'ACI MSP, au titre de chaque exercice :
+
+| Exercice | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 |
+|---|---|---|---|---|---|---|
+| Rémunération ACI MSP (€) | 46 634 777 | 55 585 538 | 72 397 890 | 90 266 537 | 125 351 104 | 153 516 599 |
+| MSP rémunérées | | 916 | | 1 455 | non trouvé | 1 918 |
+
+Source : présentation du 6 décembre 2024, p. 14 du PDF (série 2018-2023) ; relevé de la CPN du 8 juin 2022, p. 3 (1 455 MSP et 90,3 M€ au titre de 2021) ; présentation du 10 juin 2020, p. 10 (916 structures au titre de 2019) ; rapport « Charges et produits » pour 2025, tableau 25 (1 918 MSP en 2023). Statut : officiel. La même présentation donne aussi une répartition par axe (accès aux soins, travail en équipe, système d'information) dont le total diffère légèrement (153,9 M€ en 2023, « hors majoration, hors proratisation ») ; la série ci-dessus est retenue. Le montant calculé du § 9.1 pour 2021 (90,2 M€) est confirmé à 0,1 M€ près.
+
+Aucun bilan chiffré de l'ACI CPTS postérieur à 2020 n'a été trouvé ; Open DAMIR (183,1 M€ versés en 2024) et la Cour et le Sénat (105,8 M€ en 2022, 121 M€ en 2023) restent les seules références.
