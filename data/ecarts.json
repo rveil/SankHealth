@@ -645,93 +645,6 @@
       "blocs": ["etat", "etat_ame"]
     },
     {
-      "id": "complementaires-familles-2024",
-      "rubrique": "a_verifier",
-      "titre": "Organismes complémentaires : saut des entreprises d’assurance en 2024",
-      "date": "2026-12-08",
-      "constat": "Le financement de la CSBM par les entreprises d’assurance passe de {ea_2023} en 2023 à {ea_2024} en 2024, quand celui des mutuelles passe de {mut_2023} à {mut_2024} et celui des institutions de prévoyance de {ip_2023} à {ip_2024}. Le site reprend la série de la DREES telle quelle : la part des mutuelles dans le financement des complémentaires recule d’autant, et celle des principaux organismes des entreprises d’assurance, estimée au prorata, progresse.",
-      "montants": {
-        "mut_2023": {
-          "libelle": "Financement de la CSBM par les mutuelles, 2023",
-          "valeur": 13.783535,
-          "unite": "Md€",
-          "annee": 2023,
-          "statut": "officiel",
-          "source": "drees_cns",
-          "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p00000, financeur f210.",
-          "date_controle": "2026-12-08"
-        },
-        "mut_2024": {
-          "libelle": "Financement de la CSBM par les mutuelles, 2024",
-          "valeur": 13.766764,
-          "unite": "Md€",
-          "annee": 2024,
-          "statut": "officiel",
-          "source": "drees_cns",
-          "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p00000, financeur f210.",
-          "date_controle": "2026-12-08"
-        },
-        "ip_2023": {
-          "libelle": "Financement de la CSBM par les institutions de prévoyance, 2023",
-          "valeur": 6.005931,
-          "unite": "Md€",
-          "annee": 2023,
-          "statut": "officiel",
-          "source": "drees_cns",
-          "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p00000, financeur f220.",
-          "date_controle": "2026-12-08"
-        },
-        "ip_2024": {
-          "libelle": "Financement de la CSBM par les institutions de prévoyance, 2024",
-          "valeur": 6.1481,
-          "unite": "Md€",
-          "annee": 2024,
-          "statut": "officiel",
-          "source": "drees_cns",
-          "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p00000, financeur f220.",
-          "date_controle": "2026-12-08"
-        },
-        "ea_2023": {
-          "libelle": "Financement de la CSBM par les entreprises d’assurance, 2023",
-          "valeur": 10.63541,
-          "unite": "Md€",
-          "annee": 2023,
-          "statut": "officiel",
-          "source": "drees_cns",
-          "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p00000, financeur f230.",
-          "date_controle": "2026-12-08"
-        },
-        "ea_2024": {
-          "libelle": "Financement de la CSBM par les entreprises d’assurance, 2024",
-          "valeur": 12.383303,
-          "unite": "Md€",
-          "annee": 2024,
-          "statut": "officiel",
-          "source": "drees_cns",
-          "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p00000, financeur f230.",
-          "date_controle": "2026-12-08"
-        }
-      },
-      "hypotheses": [
-        "Changement de champ entre familles : transfert de portefeuilles de contrats, changement de statut ou de rattachement d’un organisme, comptes de 2024 encore provisoires dans l’édition 2026.",
-        "Évolution réelle du marché : contrats collectifs, notamment la protection sociale complémentaire des agents publics, attribués à des entreprises d’assurance."
-      ],
-      "verification": {
-        "texte": "Rapprocher la série par famille des comptes détaillés des organismes complémentaires (prestations par type d’organisme) et demander la cause de la rupture.",
-        "aupres_de": "DREES (bureau des comptes de la santé ; rapport sur la situation financière des organismes complémentaires)"
-      },
-      "sources": [
-        "drees_cns",
-        "drees_oc_comptes"
-      ],
-      "blocs": [
-        "amc",
-        "amc_mutuelles",
-        "amc_ip",
-        "amc_ea"
-      ]
-    },
-    {
       "id": "etablissements-categories",
       "rubrique": "non_disponible",
       "titre": "Établissements de santé : produits par catégorie après 2022",
@@ -886,6 +799,135 @@
       },
       "sources": ["drees_cns2025_f04", "ameli_honoraires"],
       "blocs": ["mg", "mg_mep", "mg_hors_mep"]
+    },
+    {
+      "id": "complementaires-transfert-2024",
+      "rubrique": "non_disponible",
+      "titre": "Organismes complémentaires : transfert de portefeuille de 2024 entre familles",
+      "date": "2026-12-08",
+      "constat": "Le financement de la CSBM par les entreprises d’assurance passe de {ea_2023} en 2023 à {ea_2024} en 2024, quand celui des mutuelles passe de {mut_2023} à {mut_2024} et celui des institutions de prévoyance de {ip_2023} à {ip_2024}. La DREES explique en partie ce saut par le transfert du portefeuille santé de la mutuelle La Mutuelle Générale vers l’entreprise d’assurance LMG Assurances : les cotisations santé des entreprises d’assurance augmentent de {ea_cotisations} en 2024, et en auraient augmenté de {ea_hors_transfert} sans ce transfert ; celles des mutuelles de {mut_cotisations}, et en auraient augmenté de {mut_hors_transfert}. Aucun autre mouvement entre familles n’a eu lieu en 2024. La part de ce transfert dans le financement de la CSBM n’est pas publiée : le site reprend la série des comptes de la santé telle quelle, et la comparaison des familles entre 2023 et 2024 mêle activité et changement de champ.",
+      "montants": {
+        "mut_2023": {
+          "libelle": "Financement de la CSBM par les mutuelles, 2023",
+          "valeur": 13.783535,
+          "unite": "Md€",
+          "annee": 2023,
+          "statut": "officiel",
+          "source": "drees_cns",
+          "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p00000, financeur f210.",
+          "date_controle": "2026-12-08"
+        },
+        "mut_2024": {
+          "libelle": "Financement de la CSBM par les mutuelles, 2024",
+          "valeur": 13.766764,
+          "unite": "Md€",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "drees_cns",
+          "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p00000, financeur f210.",
+          "date_controle": "2026-12-08"
+        },
+        "ip_2023": {
+          "libelle": "Financement de la CSBM par les institutions de prévoyance, 2023",
+          "valeur": 6.005931,
+          "unite": "Md€",
+          "annee": 2023,
+          "statut": "officiel",
+          "source": "drees_cns",
+          "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p00000, financeur f220.",
+          "date_controle": "2026-12-08"
+        },
+        "ip_2024": {
+          "libelle": "Financement de la CSBM par les institutions de prévoyance, 2024",
+          "valeur": 6.1481,
+          "unite": "Md€",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "drees_cns",
+          "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p00000, financeur f220.",
+          "date_controle": "2026-12-08"
+        },
+        "ea_2023": {
+          "libelle": "Financement de la CSBM par les entreprises d’assurance, 2023",
+          "valeur": 10.63541,
+          "unite": "Md€",
+          "annee": 2023,
+          "statut": "officiel",
+          "source": "drees_cns",
+          "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p00000, financeur f230.",
+          "date_controle": "2026-12-08"
+        },
+        "ea_2024": {
+          "libelle": "Financement de la CSBM par les entreprises d’assurance, 2024",
+          "valeur": 12.383303,
+          "unite": "Md€",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "drees_cns",
+          "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p00000, financeur f230.",
+          "date_controle": "2026-12-08"
+        },
+        "ea_cotisations": {
+          "libelle": "Évolution des cotisations santé des entreprises d’assurance, 2024",
+          "valeur": 0.159,
+          "unite": "part",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "drees_oc_2025",
+          "reference": "Fiche 2.1 « Les cotisations en santé ont été très dynamiques en 2024 », p. 1 du PDF de la fiche (p. 28 du rapport). Extrait : sources/drees-oc/rapport-2025-fiche21-extrait.txt.",
+          "date_controle": "2026-12-08"
+        },
+        "ea_hors_transfert": {
+          "libelle": "Évolution des cotisations santé des entreprises d’assurance hors transfert de portefeuille, 2024",
+          "valeur": 0.123,
+          "unite": "part",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "drees_oc_2025",
+          "reference": "Fiche 2.1 « Les cotisations en santé ont été très dynamiques en 2024 », p. 1 du PDF de la fiche (p. 28 du rapport). Extrait : sources/drees-oc/rapport-2025-fiche21-extrait.txt.",
+          "date_controle": "2026-12-08",
+          "note": "Évolution calculée par la DREES sans le transfert de portefeuille de La Mutuelle Générale vers LMG Assurances."
+        },
+        "mut_cotisations": {
+          "libelle": "Évolution des cotisations santé des mutuelles, 2024",
+          "valeur": 0.035,
+          "unite": "part",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "drees_oc_2025",
+          "reference": "Fiche 2.1 « Les cotisations en santé ont été très dynamiques en 2024 », p. 1 du PDF de la fiche (p. 28 du rapport). Extrait : sources/drees-oc/rapport-2025-fiche21-extrait.txt.",
+          "date_controle": "2026-12-08"
+        },
+        "mut_hors_transfert": {
+          "libelle": "Évolution des cotisations santé des mutuelles hors transfert de portefeuille, 2024",
+          "valeur": 0.064,
+          "unite": "part",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "drees_oc_2025",
+          "reference": "Fiche 2.1 « Les cotisations en santé ont été très dynamiques en 2024 », p. 1 du PDF de la fiche (p. 28 du rapport). Extrait : sources/drees-oc/rapport-2025-fiche21-extrait.txt.",
+          "date_controle": "2026-12-08",
+          "note": "Évolution calculée par la DREES sans le transfert de portefeuille de La Mutuelle Générale vers LMG Assurances."
+        }
+      },
+      "hypotheses": [
+        "Le portefeuille transféré pèse dans la CSBM comme dans les cotisations : son effet sur le financement par famille serait alors du même ordre que l’écart entre les évolutions avec et sans transfert."
+      ],
+      "verification": {
+        "texte": "Obtenir la part du transfert de portefeuille dans le financement de la CSBM par famille, ou une série des comptes de la santé à champ constant.",
+        "aupres_de": "DREES (bureau des comptes de la santé ; rapport sur la situation financière des organismes complémentaires)"
+      },
+      "sources": [
+        "drees_cns",
+        "drees_oc_2025",
+        "drees_oc_comptes"
+      ],
+      "blocs": [
+        "amc",
+        "amc_mutuelles",
+        "amc_ip",
+        "amc_ea"
+      ]
     },
     {
       "id": "complementaires-2025",

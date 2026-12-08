@@ -311,7 +311,7 @@
           "court": "Mutuelles",
           "organisme": "mutuelles",
           "drees": {"financeur": "f210"},
-          "description": "Mutuelles régies par le code de la mutualité (financeur f210 des comptes de la santé) : prestations versées au titre de la CSBM. Harmonie Mutuelle forme un bloc ; la MGEN et AÉSIO mutuelle, deuxième et troisième en 2024, n’ont été lues que pour cette année-là et restent dans « Autres mutuelles ». Le classement des mutuelles n’est pas publié : au-delà d’Harmonie Mutuelle, les rangs 2 à 5 ne sont pas vérifiés.",
+          "description": "Mutuelles régies par le code de la mutualité (financeur f210 des comptes de la santé) : prestations versées au titre de la CSBM. Harmonie Mutuelle forme un bloc ; la MGEN et AÉSIO mutuelle, deuxième et troisième en 2024, n’ont été lues que pour cette année-là et restent dans « Autres mutuelles ». Le classement des mutuelles n’est pas publié : au-delà d’Harmonie Mutuelle, les rangs 2 à 5 ne sont pas vérifiés. En 2024, le portefeuille santé de La Mutuelle Générale passe à l’entreprise d’assurance LMG Assurances : le financement des mutuelles en recule d’autant (voir la famille des entreprises d’assurance).",
           "financement": {
             "par_annee": {
               "2021": {
@@ -589,7 +589,7 @@
           "court": "Assurances",
           "organisme": "entreprises_assurance",
           "drees": {"financeur": "f230"},
-          "description": "Sociétés d’assurance régies par le code des assurances (financeur f230 des comptes de la santé). AXA France Vie est la première entreprise d’assurance parmi les rapports lus ; le classement n’étant pas publié, les rangs 2 à 5 ne sont pas vérifiés.",
+          "description": "Sociétés d’assurance régies par le code des assurances (financeur f230 des comptes de la santé). AXA France Vie est la première entreprise d’assurance parmi les rapports lus ; le classement n’étant pas publié, les rangs 2 à 5 ne sont pas vérifiés. En 2024, la famille reçoit le portefeuille santé de La Mutuelle Générale, transféré à l’entreprise d’assurance LMG Assurances : une part de la hausse de son financement cette année-là, et du recul de celui des mutuelles, tient à ce changement de famille, et non à l’activité (DREES, rapport 2025 sur la situation financière des organismes complémentaires, fiche 2.1 ; page « Écarts et incohérences »).",
           "financement": {
             "par_annee": {
               "2021": {

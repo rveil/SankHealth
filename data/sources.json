@@ -423,10 +423,10 @@
       "libelle": "DREES — Rapport 2025 sur la situation financière des organismes complémentaires assurant une couverture santé",
       "organisme": "Direction de la recherche, des études, de l’évaluation et des statistiques (DREES)",
       "titre": "Rapport 2025 sur la situation financière des organismes complémentaires assurant une couverture santé",
-      "edition": null,
+      "edition": "Rapport 2025 (données 2024), décembre 2025",
       "url": "https://www.drees.solidarites-sante.gouv.fr/publications-communique-de-presse-documents-de-reference/rapports/251218-rapport-organismes-complementaires",
-      "date_consultation": null,
-      "note": "Non consulté : l’accès automatisé au site de la DREES est refusé depuis l’environnement de travail. Adresse relevée par une recherche. À consulter pour les frais de gestion, les contrats individuels et collectifs et la complémentaire santé solidaire par famille."
+      "date_consultation": "2026-12-08",
+      "note": "Fiche 2.1 « Les cotisations en santé ont été très dynamiques en 2024 » (PDF de la fiche, p. 1 et 2 ; p. 28 et 29 du rapport) : transfert de portefeuille de La Mutuelle Générale (mutuelle) vers LMG Assurances (entreprise d’assurance) en 2024. Extrait : sources/drees-oc/rapport-2025-fiche21-extrait.txt (voir LISEZMOI). Le rapport complet n’a pas été obtenu (accès automatisé au site de la DREES refusé ou interrompu) : à consulter pour les frais de gestion, les contrats individuels et collectifs et la complémentaire santé solidaire par famille."
     },
     "aphp_cf_2023": {
       "libelle": "AP-HP — Comptes financiers 2023",
