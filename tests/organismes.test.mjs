@@ -14,7 +14,7 @@ import { lireExtrait } from '../outils/importer-drees.mjs';
 import {
   construire, poidsHopitaux, partsGroupes, POIDS_PROTOTYPE, lireOc, EXTRAIT_OC, ANNEES_OC, NOMS_OC, AME, ANNEES, EDITIONS, BRANCHE, CNAM, REGIMES, TOTAUX_REGIMES, DOTATIONS, INVALIDITE, TOTAL_INVALIDITE,
   AUTONOMIE, ATIH, ATIH_2023, CATEGORIES_ATIH, FAMILLES_AMC, POSTES_AMC,
-  SPECIALITES_2025, SPECIALISTES_TOTAL, PAGES_F12, GENERALISTES, POIDS_CHR, RECETTES_EPS, groupesFins, FICHES, APHP_CF,
+  SPECIALITES_2025, SPECIALISTES_TOTAL, PAGES_F12, GENERALISTES, POIDS_CHR, RECETTES_EPS, COMPOSITION_CHR, groupesFins, FICHES, APHP_CF,
   SPECIALITES_EDITIONS, valeurEdition, totalComparable, AMELI, honorairesAmeli, CLINIQUES_SPECIALISTES_2025, SPECIALISTES_2025_TOTAL, PREVENTION_2026,
   CLINIQUES_DREES, caCliniques, GROUPES_CLINIQUES, fichierGroupe, TITRES_GROUPES,
   CHU_ISOLES, TITRES_CHU, D_CHU, LIGNE_CF, montantChu, eurosChu,
@@ -43,7 +43,8 @@ test('schéma : chaque enregistrement chiffré porte valeur, unité, année, sta
       : 'par_annee' in enr ? Object.values(enr.par_annee).flatMap(o => Object.values(o)) : null;
     assert.ok(valeurs && valeurs.length, `${chemin} : ni valeur, ni valeurs, ni série par année`);
     for (const v of valeurs) assert.ok(typeof v === 'number' && Number.isFinite(v), `${chemin} : valeur non numérique`);
-    assert.ok(['Md€', 'part'].includes(enr.unite), `${chemin} : unité`);
+    // dénombrement (composition des CHR, version 0.31.2) : nombre d'établissements
+    assert.ok(['Md€', 'part', 'établissements'].includes(enr.unite), `${chemin} : unité`);
     if ('par_annee' in enr) {
       assert.equal(enr.annee, null, `${chemin} : année d’une série par année`);
       for (const a of Object.keys(enr.par_annee)) assert.match(a, /^\d{4}$/, `${chemin} : année ${a}`);
@@ -326,6 +327,13 @@ test('transcription : spécialités, généralistes et poids de l’AP-HP figure
   // annexe 2 : les 31 autres CHR comprennent tous les CHU hors AP-HP (contenu de la catégorie, cité dans le champ)
   assert.match(normaliser(pagesDe('drees_es2026_a02')[1]), /Aujourd’hui, 31 des 32 CHR/);
   assert.match(normaliser(pagesDe('drees_es2026_a02')[1]), /sont des CHU\. Ce sont des centres de soins/);
+  // composition reprise par la fiche « CHU et CHR » (0.31.2) : citation et nombres de l'extrait
+  const C = COMPOSITION_CHR;
+  // (texte sur deux colonnes : la citation court sur deux lignes de l'extrait)
+  const pageC = normaliser(pagesDe(C.source)[C.page]);
+  const { dont, ensemble } = C.valeurs;
+  assert.equal(C.citation, `${dont} des ${ensemble} CHR sont des CHU`);
+  assert.ok(pageC.includes(`${dont} des ${ensemble} CHR`) && pageC.includes('sont des CHU.'), 'citation de la composition');
   // éditions 2024 et 2025 de la fiche des spécialistes : chaque ligne reprise (spécialités, lignes hors champ, total),
   // avec tous les nombres imprimés, près de son intitulé (qui peut courir sur deux lignes du PDF)
   const cherche = (lignes, x, quoi) => {

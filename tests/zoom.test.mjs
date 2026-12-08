@@ -209,7 +209,8 @@ test('adresse : sélection et zoom ont chacun la leur ; anciens liens valides ; 
   // liens des versions précédentes
   assert.equal(allerRetour('entite=ch&isoler=1&detailler=1'), 'entite=ch&isoler=1&detailler=1');
   assert.equal(allerRetour('entite=ch&isoler=1'), 'entite=ch&isoler=1&detailler=1', 'un zoom décompose toujours (0.22.0)');
-  assert.equal(allerRetour('entite=clcc'), 'entite=clcc&isoler=1');
+  assert.equal(allerRetour('entite=clcc'), 'entite=clcc', 'catégorie de la vue détaillée (0.31.2)');
+  assert.equal(allerRetour('entite=ch_moins_20'), 'entite=ch_moins_20&isoler=1');
   assert.equal(allerRetour('entite=mode.mg.fmt'), 'entite=mode.mg.fmt&isoler=1&modes=1');
   assert.equal(allerRetour('entite=mode.mg.structures'), 'entite=agg_exercice_coordonne', 'ancien mode des structures territoriales (0.30.0)');
 });

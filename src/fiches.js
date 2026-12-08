@@ -1,7 +1,26 @@
 // Texte descriptif d'un nœud (fiche) et sources associées, d'après
 // data/textes.json. Partagé par la fiche et l'export des données.
 
-export function texteDuNoeud(modele, textes, n) {
+// Composition publiée d'un nœud (organismes.json, champ « composition » d'un
+// organisme qui s'y rattache ; version 0.31.2 : 31 des 32 CHR sont des CHU),
+// lue dans les données plutôt qu'écrite à la main.
+const NB = '\u00a0';
+function compositions(organismes, id) {
+  if (!organismes || !id) return [];
+  return organismes.organismes.filter(o => o.composition && (o.noeuds || []).includes(id)).map(o => o.composition);
+}
+export function texteComposition(c) {
+  return `Presque tous les ${c.libelle_ensemble} sont des ${c.libelle_dont}${NB}: «${NB}${c.citation}${NB}» selon la DREES (${c.reference_courte}).`;
+}
+
+export function texteDuNoeud(modele, textes, n, organismes = null) {
+  const t = texteBrut(modele, textes, n);
+  const cs = n.kind === 'financeur' ? [] : compositions(organismes, n.id);
+  if (!cs.length) return t;
+  return { ...t, texte: [t.texte, ...cs.map(texteComposition)].filter(Boolean).join(' '), sources: [...new Set([...t.sources, ...cs.map(c => c.source)])] };
+}
+
+function texteBrut(modele, textes, n) {
   const T = textes.fiches;
   const defaut = { texte: '', sources: ['drees_cns'] };
   // composante d'un financeur (src/financeurs.js) : description de consommation.json
@@ -23,7 +42,7 @@ export function texteDuNoeud(modele, textes, n) {
 
 // Libellés des sources d'un nœud, dans l'ordre de la fiche.
 export function sourcesDuNoeud(modele, donnees, n) {
-  return texteDuNoeud(modele, donnees.textes, n).sources
+  return texteDuNoeud(modele, donnees.textes, n, donnees.organismes).sources
     .map(s => donnees.sources.sources[s])
     .filter(s => s && s.libelle)
     .map(s => s.libelle);

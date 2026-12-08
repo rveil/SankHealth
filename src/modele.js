@@ -549,8 +549,10 @@ export function creerModele(donnees) {
 
   // ---- Point d'entrée ------------------------------------------------------------
   // opts : perimetre (csbm | ondam | dcsi), detailFin, detailOff, detailDest, ecarts,
-  // detailMembres (offreur remplacé par ses membres de niveau 2, voir niveaux.js),
-  // detailFinanceur (financeur remplacé par ses composantes, CSBM, voir financeurs.js),
+  // detailMembres (offreur, ou liste d'offreurs, remplacé par ses membres de
+  // niveau 2, voir niveaux.js),
+  // detailFinanceur (financeur, ou liste de financeurs, remplacé par ses
+  // composantes, CSBM, voir financeurs.js),
   // modes (offreur dont les modes de rémunération forment la colonne 0,5),
   // intermediaires (false : intermédiaires masqués, flux directs au prorata).
   function buildGraph(year, opts = {}) {
@@ -562,14 +564,14 @@ export function creerModele(donnees) {
     if (!opts.detailDest) collapseDest(base);
     // niveau 2 : l'offreur detailMembres cède la place à ses membres (avant la
     // ventilation des financeurs, qui lit le détail de chaque flux)
-    if (opts.detailMembres) NIVEAUX.detaillerGraphe(base, opts.detailMembres, year);
+    if (opts.detailMembres) for (const o of [].concat(opts.detailMembres)) NIVEAUX.detaillerGraphe(base, o, year);
     // modes de rémunération : colonne entre les financeurs et l'offreur
     // (vue isolée d'un offreur, voir remunerations.js)
     if (opts.modes) MODES.insererModes(base, opts.modes, year);
     if (opts.detailFin) splitFinanceurs(base);
     // niveaux des financeurs (CSBM) : le financeur detailFinanceur cède la
     // place à ses composantes, ses ancêtres aussi (voir financeurs.js)
-    if (opts.detailFinanceur && perimetre === 'csbm') FINANCEURS_NIV.detaillerGraphe(base, opts.detailFinanceur, year);
+    if (opts.detailFinanceur && perimetre === 'csbm') for (const c of [].concat(opts.detailFinanceur)) FINANCEURS_NIV.detaillerGraphe(base, c, year);
     return attribuerProvenance(base);
   }
 
