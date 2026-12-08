@@ -15,6 +15,14 @@ Mise en œuvre des arbitrages de l'auteur (`docs/arbitrages.md`, liste « À fai
 - **Tests** : signes « i » et « ? » des boutons et noms accessibles distincts de l'aide ; limites validées et point « Niveaux des financeurs » ; restes des financeurs reconnus comme blocs des écarts ; suites adaptées.
 - **Restent ouverts** (liste « À faire », points 5 et 8) : structures d'exercice coordonné (recherche en cours) ; marge des grossistes-répartiteurs.
 
+## 0.29.4 — 8 décembre 2026
+
+Contrôle des chiffres, sondage des rapports SFCR et fiche des grossistes-répartiteurs (détail : `docs/controles/2026-12-08.md`, quatrième lot).
+
+- **Sondage des rapports SFCR** des six organismes complémentaires nommés : deux années par organisme (2022 et 2024) relues à la page citée, dénominateurs de la DREES et parts recalculées : tout est conforme, aucune date changée.
+- **Fiche des grossistes-répartiteurs** validée par l'auteur, sa marge étant désormais sourcée (rapport IGAS-IGF de janvier 2026, ajouté à ses sources).
+- **Publications de la DREES** : dix chiffres restent non contrôlés, le site opposant une vérification anti-robot à la lecture automatique de ses PDF ; l'auteur déposera les fiches concernées.
+
 ## 0.29.3 — 8 décembre 2026
 
 Contrôle des chiffres, deuxième lot, selon les décisions de l'auteur (détail : `docs/controles/2026-12-08.md`, troisième lot).

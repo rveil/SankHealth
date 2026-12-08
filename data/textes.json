@@ -70,8 +70,7 @@
       },
       "grossistes": {
         "texte": "Grossistes-répartiteurs : approvisionnent les officines en médicaments (obligations de service public). Reçoivent ici l'ensemble des achats de marchandises des officines, y compris ceux réalisés en direct auprès des laboratoires, faute de clé publique de partage. Reversent l'essentiel du flux aux laboratoires ; leur marge brute (6,5 % du chiffre d'affaires, d'après le barème réglementé de 6,93 % du prix fabricant, supposé appliqué à toutes les ventes) est répartie selon la structure Ésane du commerce de gros.",
-        "sources": ["insee_esane_2023"],
-        "a_valider": true
+        "sources": ["insee_esane_2023", "igas_igf_2026_distribution"]
       },
       "centrales": {
         "texte": "Regroupe les achats de biens médicaux des établissements de santé : « achats de biens médicaux » du secteur public hospitalier (comptes de la santé) et « achats consommés » des cliniques (comptes des cliniques, qui comprennent aussi des fournitures non médicales). Ces achats passent pour partie par des centrales et groupements d'achat (UniHA, Resah, UGAP), pour partie en direct auprès des fournisseurs. Leur partage entre médicaments, dispositifs médicaux et consommables est une hypothèse bornée par des fourchettes.",
