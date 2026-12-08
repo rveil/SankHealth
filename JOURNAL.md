@@ -2,6 +2,15 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.29.2 — 8 décembre 2026
+
+Arbitrages de l'auteur sur les points « à valider » des versions 0.14.0 à 0.29.0, tranchés en séance (détail : `docs/arbitrages.md`). Données inchangées.
+
+- **Validés tels quels** : clé « PUMa » des régimes et lecture de son champ ; répartition des soins AT-MP par bloc ; hypothèse de l'AME aux crédits exécutés, clé uniforme ; libellés des financeurs ; intermédiaires masqués hors des zooms qui les proposent ; montants en M€ ; recherche des mutuelles, de la MSA et de l'AME ; journal publié en entier ; page « Écarts et incohérences » ; noms harmonisés des sources ; vue détaillée des financeurs ; survol suspendu au clavier ; principaux organismes complémentaires (rangs non vérifiés à signaler) ; textes de la démo (étapes 1 et 3 à 12).
+- **Changements de texte** : phrase « à valider » retirée du point « Lecture par organisme » des limites ; fiches des audioprothésistes et des centrales d'achat validées ; étape « Qui paie » de la démo complétée par les niveaux de financeurs ; libellé court « Autres inst. de prévoyance ».
+- **Décidés, à mettre en œuvre** : bouton « ? » pour les colonnes optionnelles (« i » pour les colonnes à arborescence) ; point « Niveaux des financeurs » dans les limites ; mentions dans les fiches AT-MP (2025 tirée d'une seule édition), AME (clé uniforme) et « Hôpitaux militaires, invalides de guerre et autres » (0,2 Md€ non documenté en 2021) ; structures d'exercice coordonné en cinq membres estimés, quand la recherche sera close.
+- **Restent ouverts** : marge des grossistes-répartiteurs (source en cours de contrôle) ; avis d'un juriste sur les clauses de reproduction (ATIH, CHU, SFCR).
+
 ## 0.29.1 — 8 décembre 2026
 
 Contrôle des chiffres « non contrôlés », à la demande de l'auteur (compte rendu détaillé : `docs/controles/2026-12-08.md`). Aucune valeur ni aucun total ne change.

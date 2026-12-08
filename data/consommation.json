@@ -710,7 +710,7 @@
       "reste": {
         "id": "amc_ip_autres",
         "libelle": "Autres institutions de prévoyance",
-        "court": "Autres IP",
+        "court": "Autres inst. de prévoyance",
         "description": "Institutions de prévoyance autres que les quatre nommées, par différence (dont Apicil Prévoyance, non lue) ; en 2021, Klesia Prévoyance y est comprise."
       }
     },

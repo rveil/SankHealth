@@ -19,7 +19,7 @@
           "etat": {"colorMode": "amont"},
           "cible": "couleur-amont",
           "commande": "Dans « Affichage », rubrique « Couleurs » : la puce « Amont » colore chaque flux selon son financeur.",
-          "texte": "La Sécurité sociale, l’État et les collectivités financent {secu} de la CSBM ({secu_part}), les organismes complémentaires {amc} ({amc_part}) et les ménages {menages} ({menages_part}) : ce dernier montant est le reste à charge. Les flux prennent ici la couleur de leur financeur."
+          "texte": "La Sécurité sociale, l’État et les collectivités financent {secu} de la CSBM ({secu_part}), les organismes complémentaires {amc} ({amc_part}) et les ménages {menages} ({menages_part}) : ce dernier montant est le reste à charge. Les flux prennent ici la couleur de leur financeur. Zoomer sur un financeur le décompose, niveau par niveau : la Sécurité sociale en régimes (branche AT-MP du régime général comprise), l’État et les collectivités en AME et autres dépenses, les organismes complémentaires en familles d’organismes."
         },
         {
           "titre": "Qui est payé",
