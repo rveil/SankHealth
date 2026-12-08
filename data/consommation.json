@@ -1644,7 +1644,7 @@
     {
       "id": "cds_medicaux",
       "libelle": "Centres de santé médicaux et polyvalents",
-      "court": "Centres médicaux, polyvalents",
+      "court": "Centres médicaux et polyv.",
       "categorie": "coordonne",
       "regroupement": "agg_exercice_coordonne",
       "exercice_coordonne": true,
