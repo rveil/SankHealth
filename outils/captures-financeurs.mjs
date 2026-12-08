@@ -49,7 +49,7 @@ const ecran = largeur => ({ viewport: { width: largeur, height: largeur >= 1440 
 const telephone = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true };
 try {
   for (const largeur of [1440, 1280, 1024]) {
-    await capture(`${largeur}-1-securite-sociale`, '?entite=amo&isoler=1', ecran(largeur));
+    await capture(`${largeur}-1-securite-sociale`, '?entite=secu&isoler=1', ecran(largeur));
     await capture(`${largeur}-2-regimes-speciaux-fiche`, '?entite=amo_rs&isoler=1&selection=amo_rs_sncf', ecran(largeur));
     await capture(`${largeur}-3-complementaires`, '?entite=amc&isoler=1', ecran(largeur));
   }
@@ -60,7 +60,7 @@ try {
   await capture('1440-5-etat-ame', '?entite=etat&isoler=1&selection=etat_ame', ecran(1440));
   await capture('1440-6-fenetre-financeurs', '?panneau=colonne-financeurs', ecran(1440), p => p.locator('.hf-colonne').waitFor());
   await capture('1440-7-editorial-regimes-speciaux', '?entite=amo_rs&isoler=1&style=editorial', ecran(1440));
-  await capture('telephone-1-securite-sociale', '?entite=amo&isoler=1', telephone);
+  await capture('telephone-1-securite-sociale', '?entite=secu&isoler=1', telephone);
   await capture('telephone-2-regimes-speciaux', '?entite=amo_rs&isoler=1', telephone);
   await capture('telephone-3-fiche-ame', '?entite=etat&isoler=1&selection=etat_ame', telephone, async p => {
     await p.locator('.hf-deplier').click();

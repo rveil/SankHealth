@@ -171,14 +171,16 @@ test('AT-MP du régime général : soins de la CCSS (fiche 4.4), par bloc établ
 
 test('navigation : zoom sur chaque niveau, sélection, fil d’Ariane, Échap, ouverture', () => {
   const vue = e => grapheDeLaVue(modele, { ...DEF, ...e });
-  for (const p of ['amc', 'amo', 'etat', 'amo_rg', 'amo_msa', 'amo_rs']) {
+  // depuis la version 0.28.0, « secu » montre directement les groupes de régimes et l'État (la Sécurité sociale n'est plus un niveau)
+  const composantes = p => (p === 'secu' ? [...F.membresAnnee('amo', DEF.year).tous.map(m => m.id), 'etat'] : F.membresAnnee(p, DEF.year).tous.map(m => m.id));
+  for (const p of ['secu', 'amc', 'etat', 'amo_rg', 'amo_msa', 'amo_rs']) {
     assert.ok(aDesComposantes(modele, p, 'csbm'), p);
     assert.equal(aDesComposantes(modele, p, 'dcsi'), false, `${p} : pas de détail hors CSBM`);
     const z = etatZoom(modele, DEF, p);
     assert.equal(z.detailler, true, p);
     const v = vue(z);
     const col0 = Object.values(v.graphe.nodes).filter(n => n.col === 0).map(n => n.id).sort();
-    assert.deepEqual(col0, F.membresAnnee(p, DEF.year).tous.map(m => m.id).sort(), `${p} : composantes seules`);
+    assert.deepEqual(col0, composantes(p).sort(), `${p} : composantes seules`);
     assert.ok(proche(v.graphe.total, v.entite.value), `${p} : total du zoom = montant du bloc`);
     // un clic sur une composante la sélectionne dans le zoom ; un second zoome
     const enfant = col0[0];
@@ -195,12 +197,16 @@ test('navigation : zoom sur chaque niveau, sélection, fil d’Ariane, Échap, o
     assert.ok(proche(v.entite.value, F.montantAnnee(id, DEF.year), 1e-6), `${id} : montant du bloc`);
   }
   // fil d'Ariane et Échap
-  assert.deepEqual(cheminDe(modele, 'amo_msa_exploitants').map(c => c.id), ['secu', 'amo', 'amo_msa', 'amo_msa_exploitants']);
+  assert.deepEqual(cheminDe(modele, 'amo_msa_exploitants').map(c => c.id), ['secu', 'amo_msa', 'amo_msa_exploitants']);
+  assert.deepEqual(cheminDe(modele, 'amo_rg_atmp').map(c => c.id), ['secu', 'amo_rg', 'amo_rg_atmp']);
+  // la Sécurité sociale seule n'est plus un niveau : son zoom est celui du financeur
+  assert.deepEqual(etatZoom(modele, DEF, 'amo'), etatZoom(modele, DEF, 'secu'));
   assert.deepEqual(cheminDe(modele, 'amc_ip').map(c => c.id), ['amc', 'amc_ip']);
   assert.deepEqual(cheminDe(modele, 'etat_ame').map(c => c.libelle), ['Sécurité sociale, État et collectivités', 'État et collectivités locales', 'Aide médicale de l’État (dont soins urgents)']);
   const z = { ...DEF, ...etatZoom(modele, DEF, 'amo_msa_exploitants') };
   assert.deepEqual(etatNiveauSuperieur(modele, z), { entite: 'amo_msa', isoler: true, modes: false, detailler: true, selection: 'amo_msa_exploitants' });
-  assert.deepEqual(etatRemonter(modele, z, 'amo'), { entite: 'amo', isoler: true, modes: false, detailler: true, selection: 'amo_msa' });
+  assert.deepEqual(etatRemonter(modele, z, 'secu'), { entite: 'secu', isoler: true, modes: false, detailler: true, selection: 'amo_msa' });
+  assert.deepEqual(etatNiveauSuperieur(modele, { ...DEF, ...etatZoom(modele, DEF, 'amo_msa') }), { entite: 'secu', isoler: true, modes: false, detailler: true, selection: 'amo_msa' });
   assert.deepEqual(etatNiveauSuperieur(modele, { ...DEF, ...etatZoom(modele, DEF, 'amc') }).isoler, false);
   // ouverture (« Explorer », liens) : sélection dans le zoom du parent, en CSBM
   assert.deepEqual(etatOuverture(modele, 'amo_rs_sncf'), { entite: 'amo_rs', isoler: true, detailler: true, modes: false, intermediaires: false, selection: 'amo_rs_sncf', panneau: null, perimetre: 'csbm' });
@@ -216,13 +222,15 @@ test('adresse : identifiants connus, zoom implicite, hors CSBM, anciens liens', 
   for (const id of Object.keys(F.NOEUDS)) assert.ok(estSousFinanceur(modele, id), id);
   assert.equal(rt('entite=amo_msa_exploitants'), 'entite=amo_msa_exploitants&isoler=1');
   assert.equal(rt('entite=amo_msa&isoler=1'), 'entite=amo_msa&isoler=1&detailler=1');
-  assert.equal(rt('entite=amo&isoler=1&selection=amo_rs'), 'entite=amo&isoler=1&detailler=1&selection=amo_rs');
+  // anciens liens du zoom sur la Sécurité sociale (0.26.0, 0.27.0) : zoom du financeur
+  assert.equal(rt('entite=amo&isoler=1&selection=amo_rs'), 'entite=secu&isoler=1&detailler=1&selection=amo_rs');
+  assert.equal(rt('entite=amo&isoler=1&detailler=1'), 'entite=secu&isoler=1&detailler=1');
   assert.equal(rt('entite=etat_ame&perimetre=ondam'), 'perimetre=ondam&entite=secu', 'hors CSBM : le financeur du diagramme');
   assert.equal(rt('entite=amc_ip&perimetre=dcsi'), 'perimetre=dcsi&entite=amc');
   assert.equal(rt('entite=amo_inconnu&isoler=1'), '', 'identifiant inconnu ignoré');
   // anciens liens : encore valides ; « amc » et « amo » se décomposent désormais au zoom
   assert.equal(rt('entite=amc&isoler=1'), 'entite=amc&isoler=1&detailler=1');
-  assert.equal(rt('entite=secu&isoler=1&detailler=1&selection=amo'), 'entite=secu&isoler=1&detailler=1&selection=amo');
+  assert.equal(rt('entite=secu&isoler=1&detailler=1&selection=amo'), 'entite=secu&isoler=1&detailler=1', 'sélection d’un niveau retiré ignorée');
   assert.equal(rt('entite=amo'), 'entite=amo');
   assert.equal(detaillable(modele, 'amc', 'dcsi'), false);
   // une composante sans montant cette année (Sénat, sans charges de droit commun) : son parent la représente
@@ -234,7 +242,7 @@ test('adresse : identifiants connus, zoom implicite, hors CSBM, anciens liens', 
 test('fenêtre « i », « Explorer », fiche, export CSV', () => {
   for (const annee of ANNEES) {
     const c = contenuColonne(modele, { ...DEF, year: annee }, 'financeurs');
-    assert.deepEqual(c.niveaux, ['financeur', 'composante ou famille de complémentaires', 'groupe de régimes ou dispositif', 'branche ou régime'], `${annee}`);
+    assert.deepEqual(c.niveaux, ['financeur', 'groupe de régimes, État et collectivités locales ou famille de complémentaires', 'branche, régime ou dispositif'], `${annee}`);
     assert.match(c.groupes[0].note, /principales mutuelles/);
     assert.doesNotMatch(c.groupes[0].note, /AT-MP/);
     const parcourir = (n, parent) => {
@@ -249,7 +257,8 @@ test('fenêtre « i », « Explorer », fiche, export CSV', () => {
     };
     c.groupes[0].noeuds.forEach(n => parcourir(n, null));
     const secu = c.groupes[0].noeuds.find(n => n.id === 'secu'), amc = c.groupes[0].noeuds.find(n => n.id === 'amc');
-    assert.equal(secu.niveaux, 4);
+    assert.equal(secu.niveaux, 3);
+    assert.deepEqual(secu.enfants.map(e => e.id), ['amo_rg', 'amo_msa', 'amo_rs', 'etat']);
     assert.equal(amc.niveaux, 2);
   }
   // « Explorer » : chaque composante, sous son parent, sélectionnée dans son zoom ; recherche
@@ -308,7 +317,7 @@ test('un niveau s’ajoute par les données seules ; sans données, il n’est p
   const v21 = grapheDeLaVue(M, { ...etatParDefaut(M), ...z, year: 2021 });
   assert.deepEqual(Object.values(v21.graphe.nodes).filter(n => n.col === 0).map(n => n.id), ['amc_mutuelles']);
   assert.deepEqual(cheminDe(M, 'amc_mut_a').map(c => c.id), ['amc', 'amc_mutuelles', 'amc_mut_a']);
-  assert.equal(contenuColonne(M, { ...etatParDefaut(M), year: 2025 }, 'financeurs').niveaux.length, 4);
+  assert.equal(contenuColonne(M, { ...etatParDefaut(M), year: 2025 }, 'financeurs').niveaux.length, 3);
   // un groupe dont le dénominateur manque n'est pas affiché, sans erreur
   const d2 = structuredClone(donnees);
   d2.consommation.detail_financeurs.find(x => x.financeur === 'amo_msa').denominateur.push('organisme_absent');
@@ -328,14 +337,12 @@ test('navigateur : zoom par clics, fiche d’une composante, fenêtre « i », a
   };
   try {
     const { page, journal } = await ouvrir(env, { viewport: { width: 1440, height: 900 }, volet: 'replie', reducedMotion: 'reduce' });
-    await t.test('Sécurité sociale › AMO › MSA par clics, puis Échap', async () => {
+    await t.test('Sécurité sociale, État et collectivités › MSA par clics, puis Échap', async () => {
       await page.locator('[data-noeud="secu"]').dblclick();
-      await page.waitForSelector('[data-noeud="amo"]');
-      await page.locator('[data-noeud="amo"]').click();
-      await page.waitForURL(/selection=amo/);
-      await page.locator('[data-noeud="amo"]').click();
       await page.waitForSelector('[data-noeud="amo_msa"]');
-      assert.match(page.url(), /entite=amo&isoler=1&detailler=1/);
+      assert.match(page.url(), /entite=secu&isoler=1&detailler=1/);
+      assert.equal(await page.locator('[data-noeud="amo"]').count(), 0, 'la Sécurité sociale seule n’est pas un niveau');
+      assert.ok(await page.locator('[data-noeud="etat"]').count());
       await page.locator('[data-noeud="amo_msa"]').click();
       await page.waitForURL(/selection=amo_msa/);
       await page.locator('[data-noeud="amo_msa"]').click();
@@ -343,7 +350,42 @@ test('navigateur : zoom par clics, fiche d’une composante, fenêtre « i », a
       await dessinAJour(page);
       assert.deepEqual(await chevauchementsLibelles(page), []);
       await page.keyboard.press('Escape');
-      await page.waitForURL(/entite=amo&isoler=1&detailler=1&selection=amo_msa/);
+      await page.waitForURL(/entite=secu&isoler=1&detailler=1&selection=amo_msa/);
+    });
+    await t.test('survol suspendu après un zoom, tant que la souris reste sur le bloc où elle a atterri (0.28.0)', async () => {
+      await page.goto(env.adresse);
+      await page.waitForSelector('[data-noeud="secu"]');
+      await dessinAJour(page);
+      const infobulle = () => page.locator('.hf-infobulle').count();
+      const centre = async id => { const r = await page.locator(`[data-noeud="${id}"] rect`).first().boundingBox(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; };
+      const sous = (x, y) => page.evaluate(([x, y]) => { const g = document.elementFromPoint(x, y); const n = g && g.closest('[data-noeud]'); return n ? n.dataset.noeud : null; }, [x, y]);
+      const c = await centre('secu');
+      await page.mouse.move(c.x, c.y);
+      assert.equal(await infobulle(), 1, 'survol avant le zoom');
+      await page.mouse.click(c.x, c.y);
+      await page.mouse.click(c.x, c.y);
+      await page.waitForURL(/entite=secu&isoler=1/);
+      await page.waitForSelector('[data-noeud="amo_rg"]');
+      await dessinAJour(page);
+      const atterri = await sous(c.x, c.y);
+      assert.ok(atterri, 'la souris a atterri sur un bloc du zoom');
+      // de petits mouvements sur ce bloc : pas de survol
+      await page.mouse.move(c.x + 2, c.y + 3);
+      await page.mouse.move(c.x + 1, c.y - 2);
+      await page.waitForTimeout(100);
+      assert.equal(await infobulle(), 0, `pas de survol sur « ${atterri} » après le zoom`);
+      // sortie sur le fond, puis retour sur le même bloc : survol normal
+      await page.mouse.move(c.x + 400, 20);
+      await page.mouse.move(c.x, c.y);
+      await page.locator('.hf-infobulle').waitFor();
+      // remontée au clavier, pointeur sur le fond : survol normal dès l'entrée sur un bloc
+      await page.mouse.move(c.x + 400, 20);
+      await page.keyboard.press('Escape');
+      await page.waitForFunction(() => new URLSearchParams(location.search).get('isoler') !== '1');
+      await dessinAJour(page);
+      const d = await centre('amc');
+      await page.mouse.move(d.x, d.y);
+      await page.locator('.hf-infobulle').waitFor();
     });
     await t.test('fiche d’une composante : nature, statut, méthode, lien vers l’organisme ; accessibilité', async () => {
       await page.goto(env.adresse + '?entite=amo_rs&isoler=1&selection=amo_rs_sncf');
@@ -370,7 +412,7 @@ test('navigateur : zoom par clics, fiche d’une composante, fenêtre « i », a
       await page.goto(env.adresse + '?panneau=colonne-financeurs');
       const f = page.locator('.hf-colonne');
       await f.waitFor();
-      assert.match(await f.textContent(), /Jusqu’à quatre niveaux/);
+      assert.match(await f.textContent(), /Jusqu’à trois niveaux/);
       await f.locator('[data-bloc="etat_ame"]').click();
       await page.waitForURL(/entite=etat&isoler=1&detailler=1&selection=etat_ame/);
     });

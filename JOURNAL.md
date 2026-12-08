@@ -2,6 +2,19 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.28.0 — 8 décembre 2026
+
+Deux demandes de l'auteur : un niveau de financeurs en moins, et un survol qui ne masque plus l'effet d'un zoom. Données et montants inchangés.
+
+- **« Sécurité sociale (assurance maladie) » n'est plus un niveau** du zoom : quasi égale à « Sécurité sociale, État et collectivités » (la Sécurité sociale représente environ 99 % du financeur en CSBM), elle n'apportait qu'un clic de plus. Le zoom sur « Sécurité sociale, État et collectivités » montre directement le régime général et les assurés rattachés, les régimes agricoles (MSA), les régimes spéciaux et l'État et les collectivités ; sous-niveaux inchangés (régime général › branche maladie, AT-MP ; MSA › exploitants, salariés ; régimes spéciaux › SNCF, militaires…). Conservation inchangée : le financement « Sécurité sociale » reste la base des clés. Données : `masquer_parent` sur le groupe `amo` de `detail_financeurs` ; code : parent visible (`parentDe`) distinct du parent des données (`parentDonnees`).
+- **Fil d'Ariane, adresse, « Explorer », fenêtre « i »** : `Sécurité sociale, État et collectivités › Régimes agricoles (MSA) › Exploitants agricoles` ; fenêtre des financeurs en trois niveaux (financeur › groupe de régimes, État et collectivités locales ou famille de complémentaires › branche, régime ou dispositif) ; « Explorer » range les groupes de régimes au premier niveau sous le financeur. Anciens liens : `entite=amo&isoler=1` ouvre le zoom de « Sécurité sociale, État et collectivités » (sélection gardée) ; `selection=amo` est ignorée ; `entite=amo` sans zoom reste valide (vue détaillée des financeurs, réglage « Détails », inchangée).
+- **Survol après un zoom** : après tout changement de niveau de zoom (entrée, zoom plus fin, remontée, fil d'Ariane, Échap, en-têtes, fenêtres « i », historique), le survol est suspendu tant que la souris reste sur le bloc où elle a atterri (celui sous le pointeur après le nouveau dessin ; position inconnue : celui où arrive le premier mouvement) ; il reprend dès qu'elle en sort, y compris pour ce bloc. Pointeur sur le fond : survol normal. Clavier et toucher inchangés.
+- **Tests** : zoom de `secu` (composantes, montants égaux au financeur), fil d'Ariane, Échap, anciens liens, fenêtre « i » à trois niveaux, « Explorer » ; au navigateur, zoom par clics sans niveau « amo », survol suspendu puis rétabli (le test échoue sans la correction), pointeur sur le fond après une remontée ; suites adaptées (synonyme « sécu » rattaché à « secu » seul, lien « Essayer » du guide).
+- **À valider par l'auteur** :
+  - la vue détaillée des financeurs (réglage « Détails » de la vue d'ensemble) garde « Sécurité sociale » et « État et collectivités » ; zoomer sur « Sécurité sociale » ouvre le zoom du financeur entier, État compris ;
+  - libellé du premier niveau dans la fenêtre « i » (« groupe de régimes, État et collectivités locales ou famille de complémentaires ») ;
+  - survol suspendu aussi quand le niveau change par le clavier si la souris est restée sur un bloc.
+
 ## 0.27.0 — 8 décembre 2026
 
 Niveaux des financeurs complétés d'après la note de recherche (`docs/recherche/financeurs.md`, § 2 à 5 et 7) et les décisions de l'auteur. Totaux par offreur et par financeur toujours inchangés.

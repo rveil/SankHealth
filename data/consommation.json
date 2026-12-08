@@ -42,6 +42,7 @@
   "detail_financeurs": [
     {
       "financeur": "amo",
+      "masquer_parent": true,
       "libelle": "par groupe de régimes",
       "niveau": "groupe de régimes",
       "regle": "parts",

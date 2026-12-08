@@ -22,7 +22,7 @@
     {"termes": ["privé non lucratif", "ESPIC", "EBNL", "établissement privé d’intérêt collectif"], "entites": ["espic", "espic_hors_clcc"]},
     {"termes": ["labo", "labos", "laboratoire", "analyses", "biologie médicale", "prise de sang"], "entites": ["labos", "agg_biologie"]},
     {"termes": ["labo pharmaceutique", "laboratoires pharmaceutiques", "industrie pharmaceutique", "médicaments"], "entites": ["bien_medicaments"]},
-    {"termes": ["sécu", "Sécurité sociale", "assurance maladie", "AMO", "régime obligatoire", "CPAM", "Cnam"], "entites": ["amo", "secu"]},
+    {"termes": ["sécu", "Sécurité sociale", "assurance maladie", "AMO", "régime obligatoire", "CPAM", "Cnam"], "entites": ["secu"]},
     {"termes": ["État", "collectivités", "CSS", "complémentaire santé solidaire"], "entites": ["etat"]},
     {"termes": ["AME", "aide médicale de l’État", "soins urgents", "étrangers en situation irrégulière"], "entites": ["etat_ame"]},
     {"termes": ["régime général", "Cnam", "CPAM", "salariés"], "entites": ["amo_rg"]},

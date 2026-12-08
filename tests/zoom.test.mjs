@@ -188,7 +188,9 @@ test('zoom sur un financeur composé : ses composantes, dont la somme égale le 
     const base = grapheDeLaVue(M, avec({ year: +annee, entite: 'secu' })).base;
     const v = grapheDeLaVue(M, avec({ year: +annee, entite: 'secu', isoler: true, detailler: true }));
     assert.equal(v.base.nodes.secu, undefined, annee);
-    const somme = ['amo', 'etat'].reduce((s, id) => s + (v.base.nodes[id] ? v.base.nodes[id].value : 0), 0);
+    // depuis la version 0.28.0 : groupes de régimes et État (la Sécurité sociale n'est plus un niveau)
+    assert.equal(v.base.nodes.amo, undefined, annee);
+    const somme = ['amo_rg', 'amo_msa', 'amo_rs', 'etat'].reduce((s, id) => s + (v.base.nodes[id] ? v.base.nodes[id].value : 0), 0);
     assert.ok(Math.abs(somme - base.nodes.secu.value) < 1e-9, `${annee} : ${somme} contre ${base.nodes.secu.value}`);
     assert.ok(Math.abs(v.entite.value - base.nodes.secu.value) < 1e-9, `${annee} : montant du bandeau`);
   }

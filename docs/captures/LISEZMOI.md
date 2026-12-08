@@ -121,7 +121,7 @@ Dossier `financeurs/`, produit par `node outils/captures-financeurs.mjs` (échel
 
 | Fichier | Vue |
 |---|---|
-| `<largeur>-1-securite-sociale` | Zoom sur la Sécurité sociale : régime général, régimes agricoles (MSA), régimes spéciaux, en nuances de la couleur du financeur (`?entite=amo&isoler=1`). |
+| `<largeur>-1-securite-sociale` | Zoom sur « Sécurité sociale, État et collectivités » (version 0.28.0, sans le niveau « Sécurité sociale ») : régime général, régimes agricoles (MSA), régimes spéciaux, État et collectivités, en nuances de la couleur du financeur (`?entite=secu&isoler=1`). |
 | `<largeur>-2-regimes-speciaux-fiche` | Zoom sur les régimes spéciaux, SNCF sélectionnée : fiche (statut estimé, méthode, lien vers la fiche de l'organisme) (`?entite=amo_rs&isoler=1&selection=amo_rs_sncf`). |
 | `<largeur>-3-complementaires` | Zoom sur les organismes complémentaires : mutuelles, institutions de prévoyance, entreprises d'assurance (`?entite=amc&isoler=1`). |
 | `1440-4-msa`, `1440-5-etat-ame` | Régimes agricoles (exploitants sélectionnés) ; État et collectivités (AME sélectionnée, reste par différence). |

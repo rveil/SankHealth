@@ -219,7 +219,8 @@ test('clavier, tableau des flux, exports, présentation, légende', { skip: SAUT
       assert.equal(new URL(page.url()).searchParams.get('detailler'), '1');
       await page.waitForFunction(() => document.activeElement && document.activeElement.getAttribute('data-col') === '0');
       assert.equal(await page.locator('[data-noeud="secu"]').count(), 0);
-      assert.ok(await page.locator('[data-noeud="amo"]').count(), 'composantes du financeur');
+      // depuis la version 0.28.0, la Sécurité sociale n'est plus un niveau : groupes de régimes et État
+      assert.ok(await page.locator('[data-noeud="amo_rg"]').count() && await page.locator('[data-noeud="etat"]').count(), 'composantes du financeur');
       // Échap : un niveau plus haut (la sélection), puis la vue d'ensemble
       await page.keyboard.press('Escape');
       await page.waitForFunction(() => !new URLSearchParams(location.search).get('isoler'));
