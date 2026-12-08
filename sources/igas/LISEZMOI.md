@@ -11,3 +11,21 @@
 Usage : marge brute des grossistes-répartiteurs du profil d'emploi « grossistes » (`outils/profils-emploi.mjs`, `BAREME_REPARTITEURS`). Les pages de titre, qui nomment les membres de la mission, ne sont pas reprises.
 
 Réutilisation : pied de page du site de l'IGAS (consulté le 8 décembre 2026) : « Sauf mention explicite de propriété intellectuelle détenue par des tiers, les contenus de ce site sont proposés sous licence etalab-2.0. »
+
+## `igas-igf-2025-hopitaux-extrait.txt`
+
+- document : rapport conjoint IGAS (n° 2025-030R) et IGF (n° 2025-E-023-02), « Face à la gravité de la situation financière des hôpitaux publics, renforcer l'efficience par une intégration territoriale », septembre 2025, publié en décembre 2025 ;
+- adresse du PDF : https://www.igas.gouv.fr/sites/igas/files/2025-12/Sitiuation_financi%C3%A8re_des_h%C3%B4pitaux%20publics%2C_renforcer_l%27efficience_par_une_int%C3%A9gration_territoriale_%28Igas-IGF%29.pdf (578 pages), téléchargé le 8 décembre 2026 par requête HTTPS directe ;
+- empreinte SHA-256 du PDF : `a53e0462af2da8527dc1c4374e154dad512ba6f3af00bfd24dbcaeff126628f0` ;
+- pages extraites : 121 et 122 (annexe I, tableau 9 « Détail des charges des établissements publics de santé sur la période 2019-2023 », Diamant, cube DGFiP : comptes 6021 « Produits pharmaceutiques et produits à usage médical », 6022 « Fournitures, produits finis et petit matériel médical et médico-technique », 6066 « Fournitures médicales », 6071, total des charges de titre 2) ;
+- empreinte SHA-256 de l'extrait : `f26671a1feacf451c59b6fdec2a30df1d14195ebea989724703b6d57c27dd25e`.
+
+## `igas-igf-2024-dm-extrait.txt`
+
+- document : rapport conjoint IGAS (n° 2023-117R) et IGF (n° 2023-M-106-03), « Revue de dépenses : les dispositifs médicaux », mars 2024 ;
+- adresse du PDF : https://www.igas.gouv.fr/sites/igas/files/2024-09/Rapport%20Igas-IGF%20dispositifs%20m%C3%A9dicaux%20%28revue%20de%20d%C3%A9penses%29.pdf (277 pages), téléchargé le 8 décembre 2026 ;
+- empreinte SHA-256 du PDF : `85dba22a73de82173cacad94a55dbec7e043639842de444439903bbfaa5c3b9c` ;
+- page extraite : 15 (graphique 3 « Évolution des charges de dispositifs médicaux des hôpitaux en M€ (2016-2022) », base Diamant, établissements publics de santé ; valeurs 2022 contrôlées sur l'image de la page : dispositifs stériles 1 365, fournitures de laboratoire et outils de diagnostic in vitro 980, dispositifs non stériles à usage unique 725, autres 403) ;
+- empreinte SHA-256 de l'extrait : `fe4e0a7aaae45c16408e68d077b28872963ac2ce08d09f8c504756ea80890bbe`.
+
+Usage des deux rapports : partage des achats de biens médicaux des établissements entre médicaments, dispositifs médicaux et consommables (`outils/profils-emploi.mjs`, `ACHATS_EPS_2023`, `DM_INTRA_GHS_2022`). Les pages de titre, qui nomment les membres des missions, ne sont pas reprises.

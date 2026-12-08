@@ -49,7 +49,7 @@
     "source": "insee_tes_2023",
     "reference": "Médicaments : Insee, TES 2023 niveau 38, feuille « TRP », ligne CF « Industrie pharmaceutique » (composante 1). Dispositifs médicaux et consommables : hypothèses du prototype (composante 2).",
     "date_controle": null,
-    "methode": "Part de la dépense en biens supposée importée, par type de bien. Médicaments : part des importations dans les ressources du produit « Industrie pharmaceutique » du tableau des entrées-sorties 2023 de l'Insee (composante 1, contrôlée). Dispositifs médicaux et consommables : valeurs du prototype, sans source, bornées par des fourchettes larges (composante 2). La valeur du regroupement « Biens & imports » est la moyenne des trois types de biens pondérée par leurs montants 2023 dans le diagramme (25,3 ; 15,6 et 6,3 Md€), arrondie : 52,7 %, soit 0,53.",
+    "methode": "Part de la dépense en biens supposée importée, par type de bien. Médicaments : part des importations dans les ressources du produit « Industrie pharmaceutique » du tableau des entrées-sorties 2023 de l'Insee (composante 1, contrôlée). Dispositifs médicaux et consommables : valeurs du prototype, sans source, bornées par des fourchettes larges (composante 2). La valeur du regroupement « Biens & imports » est la moyenne des trois types de biens pondérée par leurs montants 2023 dans le diagramme (28,1 ; 13,9 et 5,3 Md€), arrondie : 52,8 %, soit 0,53.",
     "fourchette": {
       "bien_medicaments": [0.4, 0.7],
       "bien_dm": [0.45, 0.75],
@@ -856,18 +856,18 @@
       "id": "centrales",
       "libelle": "Achats de biens médicaux des établissements",
       "applique_a": ["centrales"],
-      "description": "Hypothèse bornée par des fourchettes.",
+      "description": "Structure des achats de biens médicaux des hôpitaux publics en 2023 (IGAS-IGF), bornée par des fourchettes.",
       "composantes": [
         {
-          "valeurs": {"bien_medicaments": 0.45, "bien_dm": 0.3, "bien_consommables": 0.25},
+          "valeurs": {"bien_medicaments": 0.627699, "bien_dm": 0.188015, "bien_consommables": 0.184286},
           "unite": "part",
           "annee": 2023,
           "statut": "estime",
-          "source": "prototype",
-          "reference": "",
-          "date_controle": null,
-          "methode": "Partage des achats de biens médicaux des établissements entre médicaments, dispositifs médicaux et autres consommables : hypothèse. Repères : les seuls médicaments onéreux représentent de l'ordre de 4 Md€ sur 22,8 Md€ de charges à caractère médical des hôpitaux publics en 2024 (DREES, Les établissements de santé, édition 2026, fiche 25) ; dans le secteur privé lucratif, médicaments et dispositifs médicaux facturés en sus sont du même ordre (0,8 Md€ chacun en 2023, fiche 24, tableau 3).",
-          "fourchette": {"bien_medicaments": [0.35, 0.55], "bien_dm": [0.2, 0.4], "bien_consommables": [0.15, 0.35]}
+          "source": "igas_igf_2025_hopitaux",
+          "reference": "Annexe I, tableau 9 « Détail des charges des établissements publics de santé sur la période 2019-2023 », colonne 2023, comptes 6021, 6022, 6066 et 6071, p. 121 et 122 du PDF ; partage des dispositifs médicaux : IGAS-IGF, « Revue de dépenses : les dispositifs médicaux » (mars 2024), graphique 3, p. 15 du PDF",
+          "date_controle": "2026-12-08",
+          "methode": "Partage des achats de biens médicaux des établissements selon les comptes 2023 des hôpitaux publics (M€) : médicaments = produits pharmaceutiques et produits à usage médical (6021, 9 534) et marchandises à caractère médical et pharmaceutique (6071, 61) ; dispositifs médicaux = fournitures, produits finis et petit matériel médical (6022, 4 579) hors consommables ; consommables = fournitures médicales non stockées (6066, 1 112) et, dans le compte 6022, les dispositifs non stériles à usage unique (725) et les fournitures de laboratoire et de diagnostic in vitro (980), montants 2022 de la revue de dépenses. Résultat (calculé) : médicaments 62,8 %, dispositifs médicaux 18,8 %, consommables 18,4 %. Hypothèses : la structure des hôpitaux publics vaut pour l'ensemble des établissements (les cliniques, dont les achats sont environ quatre fois moindres, achètent proportionnellement plus de dispositifs) ; le compte 6021 comprend aussi produits sanguins, solutés et gaz médicaux, et les médicaments rétrocédés aux patients ; les montants 2022 des dispositifs sont rapportés au compte 6022 de 2023.",
+          "fourchette": {"bien_medicaments": [0.55, 0.7], "bien_dm": [0.14, 0.28], "bien_consommables": [0.12, 0.25]}
         }
       ],
       "annee": 2023

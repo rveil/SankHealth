@@ -31,3 +31,13 @@ Trois feuilles (valeurs des cellules non vides, sans modification, séparées pa
   - même fichier, feuille « ANN3 Tab12 » (révision 2022 → 2023 par financeur : État +651 M€ pour 2021) ;
   - « CNS2023 - Fiches 18 à 22.xlsx », feuille « F19 Tab1 » (financement de la CSBM par la Sécurité sociale et l’État, édition 2023 : État 1,6 Md€ en 2021, 1,4 en 2022).
 - réutilisation : Licence Ouverte v2.0 (Etalab), selon les métadonnées du jeu sur data.drees.
+
+## `cns-2024-panorama-csbm-dcsi-extrait.txt` (contrôle du 8 décembre 2026)
+
+Pages 10, 11 et 138 du même PDF (copie de vie-publique.fr, téléchargée de nouveau le 8 décembre 2026, même empreinte `d7f6d2e34935f20e1f1e4aa659e5283c95561badde09ed938857c2740ecf8382`) ; texte `pdftotext -layout`, sans modification. Extrait : SHA-256 `dc0c98a4fcdbbee53dee40b755d009cf52c60f698612c76021847ac702a4a470`.
+
+- p. 10 (vue d'ensemble) : la DCSi « s'élève à 325 milliards d'euros » en 2023 ; la CSBM « atteint 249 milliards d'euros » ;
+- p. 11 (vue d'ensemble, tableau 1) : CSBM 2023 249,0 Md€ ; DCSi 2023 325,1 Md€ ;
+- p. 138 (fiche 21, tableau 1) : mêmes montants.
+
+Usage : CSBM et DCSi 2023 du prototype d'origine, retrouvées dans cette édition (page « Écarts et incohérences », `data/ecarts.json`).

@@ -268,7 +268,7 @@
       "rubrique": "a_verifier",
       "titre": "Révisions des comptes de la santé d’une édition à l’autre",
       "date": "2026-12-08",
-      "constat": "Toutes les années du site viennent de l’édition 2026 des comptes de la santé. La CSBM 2023 y est de {csbm_2026}, contre {csbm_prototype} dans les données du prototype d’origine ; la DCSi 2023, de {dcsi_2026} contre {dcsi_prototype}. Les montants par offreur sont aussi révisés : soins des généralistes 2024, {mg_2025} dans l’édition 2025 et {mg_2026} dans l’édition 2026.",
+      "constat": "Toutes les années du site viennent de l’édition 2026 des comptes de la santé. La CSBM 2023 y est de {csbm_2026}, contre {csbm_prototype} dans l’édition 2024, que reprenait le prototype d’origine ; la DCSi 2023, de {dcsi_2026} contre {dcsi_prototype}. Les montants par offreur sont aussi révisés : soins des généralistes 2024, {mg_2025} dans l’édition 2025 et {mg_2026} dans l’édition 2026.",
       "montants": {
         "csbm_2026": {
           "libelle": "CSBM 2023, édition 2026",
@@ -282,15 +282,15 @@
           "reprend": "agregats.annees.2023.csbm.valeur"
         },
         "csbm_prototype": {
-          "libelle": "CSBM 2023, prototype d’origine",
+          "libelle": "CSBM 2023, édition 2024 (reprise par le prototype d’origine)",
           "valeur": 249,
           "unite": "Md€",
           "annee": 2023,
-          "statut": "estime",
-          "source": "prototype",
-          "reference": "Prototype d’origine, data/agregats.json avant la version 0.4.0 (« Comptes de la santé 2023 », sans référence).",
-          "date_controle": null,
-          "note": "Valeur saisie dans le prototype, attribuée par son en-tête à l’édition 2024 des comptes de la santé, sans page citée."
+          "statut": "officiel",
+          "source": "drees_cns2024_panorama",
+          "reference": "Vue d’ensemble, p. 10 du PDF : la CSBM « atteint 249 milliards d’euros » en 2023 ; tableau 1, p. 11 du PDF (249,0 Md€) ; fiche 21, tableau 1, p. 138. Extrait : sources/drees-etat/cns-2024-panorama-csbm-dcsi-extrait.txt.",
+          "date_controle": "2026-12-08",
+          "note": "Valeur saisie dans le prototype d’origine (data/agregats.json avant la version 0.4.0, « Comptes de la santé 2023 », sans référence) : c’est celle de l’édition 2024 des comptes de la santé, retrouvée le 8 décembre 2026."
         },
         "dcsi_2026": {
           "libelle": "DCSi 2023, édition 2026",
@@ -304,15 +304,15 @@
           "reprend": "agregats.annees.2023.dcsi.valeur"
         },
         "dcsi_prototype": {
-          "libelle": "DCSi 2023, prototype d’origine",
+          "libelle": "DCSi 2023, édition 2024 (reprise par le prototype d’origine)",
           "valeur": 325,
           "unite": "Md€",
           "annee": 2023,
-          "statut": "estime",
-          "source": "prototype",
-          "reference": "Prototype d’origine, data/agregats.json avant la version 0.4.0, sans référence.",
-          "date_controle": null,
-          "note": "Valeur saisie dans le prototype, sans édition ni page citées."
+          "statut": "officiel",
+          "source": "drees_cns2024_panorama",
+          "reference": "Vue d’ensemble, p. 10 du PDF : la DCSi « s’élève à 325 milliards d’euros » en 2023 ; tableau 1, p. 11 du PDF (325,1 Md€) ; fiche 21, tableau 1, p. 138. Extrait : sources/drees-etat/cns-2024-panorama-csbm-dcsi-extrait.txt.",
+          "date_controle": "2026-12-08",
+          "note": "Valeur saisie dans le prototype d’origine (data/agregats.json avant la version 0.4.0, sans référence) : c’est le montant arrondi de l’édition 2024 des comptes de la santé (325,1 Md€), retrouvé le 8 décembre 2026."
         },
         "mg_2025": {
           "libelle": "Soins des médecins généralistes 2024, édition 2025",
