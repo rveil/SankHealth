@@ -219,10 +219,10 @@ def classer(nat, lib, groupe, cat):
         return 'hors_modele', 'autres', 'faible', 'catégorie d\'exécutant sans offreur'
     off = par_cat
     if cat in ('1', 'mg', 'ms'):
-        if n in (1324, 1331, 1351):
-            return off, 'honoraires_imagerie', 'moyenne', 'actes d\'imagerie et d\'échographie (CCAM) : imagerie des comptes de la santé'
         if groupe == 'autre':
             return 'cliniques', 'honoraires', 'moyenne', 'honoraires des médecins exerçant dans un établissement'
+        if n in (1324, 1331, 1351):
+            return off, 'honoraires_imagerie', 'moyenne', 'actes d\'imagerie et d\'échographie (CCAM) : imagerie des comptes de la santé'
         if 'GENERAL' in L or n in (1209, 1210, 1214, 1224, 1226):
             return 'mg', 'honoraires', 'moyenne', 'consultation, visite ou majoration propre aux généralistes (borne basse pour mg)'
         if 'SPECIALISTE' in L or 'CONSULTANT' in L or n in (1112, 1113, 1114, 1126, 1127, 1132, 1312, 1321, 1322, 1323):
