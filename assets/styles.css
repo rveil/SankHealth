@@ -242,6 +242,7 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 .hf-perspective-ligne dt { color: var(--muted); font-weight: 600; }
 .hf-perspective-ligne dd { margin: 0; color: var(--ink); }
 .hf-perspective-note { font-size: 12px; color: var(--muted); margin: 3px 0; }
+.hf-ensemble-note { font-size: 12px; color: var(--muted); margin: 6px 0 3px; }
 .hf-courbe { display: block; color: var(--accent); margin-bottom: 2px; }
 .hf-barre-fin { display: grid; grid-template-columns: minmax(8em, 1.3fr) 2fr auto; align-items: center; gap: 8px; font-size: 12.5px; padding: 3px 0; }
 .hf-barre-fin .jauge { height: 8px; background: var(--bg2); border-radius: 4px; overflow: hidden; }

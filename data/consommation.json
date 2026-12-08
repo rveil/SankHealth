@@ -148,7 +148,7 @@
             }
           ],
           "ancre": true,
-          "description": "Soins pris en charge par la branche AT-MP du régime général (CNAM AT-MP) : prestations en nature servies en ville et prestations exécutées en établissements, hors indemnités journalières et rentes. L’AT-MP des régimes agricoles reste dans les régimes agricoles.",
+          "description": "Soins pris en charge par la branche AT-MP du régime général (CNAM AT-MP) : prestations en nature servies en ville et prestations exécutées en établissements, hors indemnités journalières et rentes. L’AT-MP des régimes agricoles reste dans les régimes agricoles. Le montant de 2025 repose sur la seule édition d’octobre 2026 du rapport de la Commission des comptes de la sécurité sociale : à revoir avec l’édition suivante.",
           "hypothese": "Hypothèse : les soins AT-MP se répartissent entre offreurs, dans chaque bloc (établissements de santé, ville), comme le financement « Sécurité sociale » du régime général ; la ventilation plus fine par poste n’est publiée que pour 2020, sur un autre champ."
         }
       ],
@@ -287,14 +287,14 @@
             "objet": "depenses_ame_executees",
             "cles": ["total_ame"]
           },
-          "description": "Aide médicale de l’État (programme 183 « Protection maladie » du budget de l’État) : AME de droit commun, soins urgents et « autres AME », crédits exécutés. Soins des étrangers en situation irrégulière résidant en France. La part avancée par la Cnam au-delà des crédits et le complément de soins urgents payé par l’assurance maladie sont supposés comptés en « Sécurité sociale »."
+          "description": "Aide médicale de l’État (programme 183 « Protection maladie » du budget de l’État) : AME de droit commun, soins urgents et « autres AME », crédits exécutés. Soins des étrangers en situation irrégulière résidant en France. La part avancée par la Cnam au-delà des crédits et le complément de soins urgents payé par l’assurance maladie sont supposés comptés en « Sécurité sociale ». Sa part est appliquée uniformément à tous les offreurs, faute de ventilation publiée par poste, alors que l’AME finance surtout des soins hospitaliers."
         }
       ],
       "reste": {
         "id": "etat_autres",
         "libelle": "Hôpitaux militaires, invalides de guerre et autres",
         "court": "Hôp. militaires et autres",
-        "description": "Financement de la CSBM par l’État et les collectivités hors aide médicale de l’État, obtenu par différence. Selon la DREES, il recouvre le financement des hôpitaux militaires du service de santé des armées et les soins des anciens combattants et invalides de guerre (soins médicaux gratuits) ; en 2021 s’y ajoutent des masques consommés à l’hôpital public et payés par les collectivités locales. La DREES ne publie pas ces composantes chaque année : elles ne sont pas isolées.",
+        "description": "Financement de la CSBM par l’État et les collectivités hors aide médicale de l’État, obtenu par différence. Selon la DREES, il recouvre le financement des hôpitaux militaires du service de santé des armées et les soins des anciens combattants et invalides de guerre (soins médicaux gratuits) ; en 2021 s’y ajoutent des masques consommés à l’hôpital public et payés par les collectivités locales. La DREES ne publie pas ces composantes chaque année : elles ne sont pas isolées. En 2021, son montant est nettement plus élevé que les autres années : les masques payés par les collectivités n’expliquent qu’une partie du surplus, dont le reste n’est pas documenté (voir les « Écarts signalés »).",
         "sources": ["drees_cns2024_panorama"]
       }
     },
@@ -311,7 +311,7 @@
           "court": "Mutuelles",
           "organisme": "mutuelles",
           "drees": {"financeur": "f210"},
-          "description": "Mutuelles régies par le code de la mutualité (financeur f210 des comptes de la santé) : prestations versées au titre de la CSBM. Harmonie Mutuelle forme un bloc ; la MGEN et AÉSIO mutuelle, deuxième et troisième en 2024, n’ont été lues que pour cette année-là et restent dans « Autres mutuelles ».",
+          "description": "Mutuelles régies par le code de la mutualité (financeur f210 des comptes de la santé) : prestations versées au titre de la CSBM. Harmonie Mutuelle forme un bloc ; la MGEN et AÉSIO mutuelle, deuxième et troisième en 2024, n’ont été lues que pour cette année-là et restent dans « Autres mutuelles ». Le classement des mutuelles n’est pas publié : au-delà d’Harmonie Mutuelle, les rangs 2 à 5 ne sont pas vérifiés.",
           "financement": {
             "par_annee": {
               "2021": {
@@ -539,7 +539,7 @@
           "court": "Assurances",
           "organisme": "entreprises_assurance",
           "drees": {"financeur": "f230"},
-          "description": "Sociétés d’assurance régies par le code des assurances (financeur f230 des comptes de la santé).",
+          "description": "Sociétés d’assurance régies par le code des assurances (financeur f230 des comptes de la santé). AXA France Vie est la première entreprise d’assurance parmi les rapports lus ; le classement n’étant pas publié, les rangs 2 à 5 ne sont pas vérifiés.",
           "financement": {
             "par_annee": {
               "2021": {

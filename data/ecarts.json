@@ -261,7 +261,7 @@
         "aupres_de": "DREES (bureau des comptes de la santé)"
       },
       "sources": ["drees_cns", "ccomptes_neb_2025_sante", "drees_cns2024_panorama"],
-      "blocs": ["etat", "etat_ame"]
+      "blocs": ["etat", "etat_ame", "etat_autres"]
     },
     {
       "id": "revisions-editions",
