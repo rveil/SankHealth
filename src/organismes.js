@@ -142,7 +142,7 @@ function ligne(donnees, organisme, noeud, annee, detail, nm, bloc) {
   let rapporte = null;
   if (part && nm) {
     let base = nm.valeur, fraction = 1, provBase = { statut: nm.statut, controle: nm.controle };
-    // organisme complémentaire (version 0.28.0) : sa part est celle de sa famille, appliquée au montant de la famille
+    // organisme complémentaire (version 0.29.0) : sa part est celle de sa famille, appliquée au montant de la famille
     const famille = organisme.detail_de && donnees.organismes.organismes.find(x => x.id === organisme.detail_de && x.type === 'famille_complementaires');
     const mf = famille && montantPrincipal(famille, mesuresAnnee(famille, annee));
     if (mf) { base = mf.valeur; provBase = { statut: mf.statut, controle: mf.controle }; }

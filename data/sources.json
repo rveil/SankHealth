@@ -1,9 +1,48 @@
 {
-  "description": "Registre des sources. Chaque enregistrement chiffré des fichiers data/*.json renvoie à une entrée de ce registre par son identifiant. Champs : libelle (affiché dans les fiches), organisme, titre, edition, url, date_consultation (AAAA-MM-JJ, vide tant que la source n'a pas été consultée pour contrôle), note. Convention : dans les références, les numéros de page sont ceux du fichier PDF (« p. 72 du PDF »), et non ceux imprimés en pied de page, qui en diffèrent souvent d’une ou deux pages.",
+  "description": "Registre des sources. Chaque enregistrement chiffré des fichiers data/*.json renvoie à une entrée de ce registre par son identifiant. Champs : libelle (affiché dans les fiches), organisme (nom harmonisé, déclaré dans « organismes »), titre, edition, url, date_consultation (AAAA-MM-JJ, vide tant que la source n'a pas été consultée pour contrôle), note. Convention : dans les références, les numéros de page sont ceux du fichier PDF (« p. 72 du PDF »), et non ceux imprimés en pied de page, qui en diffèrent souvent d’une ou deux pages.",
+  "organismes": {
+    "Académie nationale de médecine": {"court": "Académie nationale de médecine"},
+    "Agence technique de l’information sur l’hospitalisation (ATIH)": {"court": "ATIH"},
+    "Almaviva Santé": {"court": "Almaviva Santé"},
+    "Assistance publique – Hôpitaux de Marseille (AP-HM)": {"court": "AP-HM"},
+    "Assistance publique – Hôpitaux de Paris (AP-HP)": {"court": "AP-HP"},
+    "AXA France Vie": {"court": "AXA France Vie"},
+    "BTP-Prévoyance": {"court": "BTP-Prévoyance"},
+    "Caisse autonome de retraite des chirurgiens-dentistes et des sages-femmes (CARCDSF)": {"court": "CARCDSF"},
+    "Caisse autonome de retraite des médecins de France (CARMF)": {"court": "CARMF"},
+    "Caisse autonome de retraite et de prévoyance des auxiliaires médicaux (CARPIMKO)": {"court": "CARPIMKO"},
+    "Caisse nationale de l’Assurance Maladie (Cnam)": {"court": "Assurance Maladie"},
+    "Centre hospitalier universitaire de Bordeaux": {"court": "CHU de Bordeaux"},
+    "Centre hospitalier universitaire de Lille": {"court": "CHU de Lille"},
+    "Centre hospitalier universitaire de Montpellier": {"court": "CHU de Montpellier"},
+    "Centre hospitalier universitaire de Nice": {"court": "CHU de Nice"},
+    "Centre hospitalier universitaire Dijon Bourgogne": {"court": "CHU Dijon Bourgogne"},
+    "Commission des comptes de la sécurité sociale (CCSS)": {"court": "CCSS"},
+    "Cour des comptes": {"court": "Cour des comptes"},
+    "Direction de la recherche, des études, de l’évaluation et des statistiques (DREES)": {"court": "DREES"},
+    "Direction de la sécurité sociale et direction générale de l’offre de soins (annexes du PLFSS)": {"court": "PLFSS (DSS, DGOS)"},
+    "Direction générale des douanes et droits indirects (Douanes)": {"court": "Douanes"},
+    "Elsan": {"court": "Elsan"},
+    "Fédération de l’hospitalisation privée (FHP)": {"court": "FHP"},
+    "Fédération hospitalière de France (FHF)": {"court": "FHF"},
+    "Harmonie Mutuelle": {"court": "Harmonie Mutuelle"},
+    "Hospices civils de Lyon (HCL)": {"court": "Hospices civils de Lyon"},
+    "Institut national de la statistique et des études économiques (Insee)": {"court": "Insee"},
+    "Klesia Prévoyance": {"court": "Klesia Prévoyance"},
+    "Les entreprises du médicament (Leem)": {"court": "Leem"},
+    "Organisation de coopération et de développement économiques (OCDE)": {"court": "OCDE"},
+    "Ramsay Santé": {"court": "Ramsay Santé"},
+    "SankHealth (prototype d’origine)": {"court": "prototype d’origine"},
+    "SGAM AG2R LA MONDIALE": {"court": "AG2R LA MONDIALE"},
+    "SGAM Malakoff Humanis": {"court": "Malakoff Humanis"},
+    "Syndicat national de l’industrie des technologies médicales (Snitem)": {"court": "Snitem"},
+    "Urssaf Caisse nationale (ex-Acoss)": {"court": "Urssaf"},
+    "Vivalto Santé": {"court": "Vivalto Santé"}
+  },
   "sources": {
     "drees_cns": {
       "libelle": "DREES — Comptes de la santé, édition 2026 (jeu « cns_financement »)",
-      "organisme": "DREES",
+      "organisme": "Direction de la recherche, des études, de l’évaluation et des statistiques (DREES)",
       "titre": "Les comptes de la santé — répartition par financeur (jeu de données « cns_financement », issu du panorama « Les dépenses de santé en 2025 », édition 2026)",
       "edition": "Édition 2026 (données 2010 à 2025), jeu mis à jour le 26 novembre 2026",
       "url": "https://data.drees.solidarites-sante.gouv.fr/explore/dataset/cns_financement/information/",
@@ -12,7 +51,7 @@
     },
     "ccss_2022_09": {
       "libelle": "Commission des comptes de la sécurité sociale — rapport de septembre 2022",
-      "organisme": "Commission des comptes de la sécurité sociale (direction de la sécurité sociale)",
+      "organisme": "Commission des comptes de la sécurité sociale (CCSS)",
       "titre": "Les comptes de la sécurité sociale — rapport de septembre 2022",
       "edition": "septembre 2022",
       "url": "https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/CCSS/2022/2022-09-CCSS.pdf",
@@ -21,7 +60,7 @@
     },
     "ccss_2023_09": {
       "libelle": "Commission des comptes de la sécurité sociale — rapport de septembre 2023",
-      "organisme": "Commission des comptes de la sécurité sociale (direction de la sécurité sociale)",
+      "organisme": "Commission des comptes de la sécurité sociale (CCSS)",
       "titre": "Les comptes de la sécurité sociale — rapport de septembre 2023",
       "edition": "septembre 2023",
       "url": "https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/CCSS/2023/CCSS-Sept2023.pdf",
@@ -30,7 +69,7 @@
     },
     "ccss_2024_10": {
       "libelle": "Commission des comptes de la sécurité sociale — rapport d’octobre 2024",
-      "organisme": "Commission des comptes de la sécurité sociale (direction de la sécurité sociale)",
+      "organisme": "Commission des comptes de la sécurité sociale (CCSS)",
       "titre": "Les comptes de la sécurité sociale — rapport d’octobre 2024",
       "edition": "octobre 2024",
       "url": "https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/CCSS/2024/CCSS-octobre%202024.pdf",
@@ -39,7 +78,7 @@
     },
     "ccss_2025_10": {
       "libelle": "Commission des comptes de la sécurité sociale — rapport d’octobre 2025",
-      "organisme": "Commission des comptes de la sécurité sociale (direction de la sécurité sociale)",
+      "organisme": "Commission des comptes de la sécurité sociale (CCSS)",
       "titre": "Les comptes de la sécurité sociale — rapport d’octobre 2025",
       "edition": "octobre 2025",
       "url": "https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/CCSS/2025/CCSS_octobre%202025_VDEF.pdf",
@@ -48,7 +87,7 @@
     },
     "ccss_2026_10": {
       "libelle": "Commission des comptes de la sécurité sociale — rapport d’octobre 2026",
-      "organisme": "Commission des comptes de la sécurité sociale (direction de la sécurité sociale)",
+      "organisme": "Commission des comptes de la sécurité sociale (CCSS)",
       "titre": "Les comptes de la sécurité sociale — rapport d’octobre 2026",
       "edition": "octobre 2026",
       "url": "https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/CCSS/2026/CCSS-octobre-2026_assemble_VDEF.pdf",
@@ -57,7 +96,7 @@
     },
     "ccss_2022_07": {
       "libelle": "Commission des comptes de la sécurité sociale — rapport de juillet 2022",
-      "organisme": "Commission des comptes de la sécurité sociale (direction de la sécurité sociale)",
+      "organisme": "Commission des comptes de la sécurité sociale (CCSS)",
       "titre": "Les comptes de la sécurité sociale — rapport de juillet 2022",
       "edition": "juillet 2022",
       "url": "https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/CCSS/2022/CCSS-Rapport-juillet-2022.pdf",
@@ -66,7 +105,7 @@
     },
     "ccss_2023_05": {
       "libelle": "Commission des comptes de la sécurité sociale — rapport de mai 2023",
-      "organisme": "Commission des comptes de la sécurité sociale (direction de la sécurité sociale)",
+      "organisme": "Commission des comptes de la sécurité sociale (CCSS)",
       "titre": "Les comptes de la sécurité sociale — rapport de mai 2023",
       "edition": "mai 2023",
       "url": "https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/DSS/2023/CCSS-Mai2023.pdf",
@@ -75,7 +114,7 @@
     },
     "ccss_2024_05": {
       "libelle": "Commission des comptes de la sécurité sociale — rapport de mai 2024",
-      "organisme": "Commission des comptes de la sécurité sociale (direction de la sécurité sociale)",
+      "organisme": "Commission des comptes de la sécurité sociale (CCSS)",
       "titre": "Les comptes de la sécurité sociale — rapport de mai 2024",
       "edition": "mai 2024",
       "url": "https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/CCSS/2024/CCSS-mai%202024.pdf",
@@ -84,7 +123,7 @@
     },
     "ccss_2025_06": {
       "libelle": "Commission des comptes de la sécurité sociale — rapport de juin 2025",
-      "organisme": "Commission des comptes de la sécurité sociale (direction de la sécurité sociale)",
+      "organisme": "Commission des comptes de la sécurité sociale (CCSS)",
       "titre": "Les comptes de la sécurité sociale — rapport de juin 2025",
       "edition": "juin 2025",
       "url": "https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/CCSS/2025/Rapport%20CCSS%20juin_BAT_%20avec%20couverture.pdf",
@@ -93,7 +132,7 @@
     },
     "ccss_2026_05": {
       "libelle": "Commission des comptes de la sécurité sociale — rapport de mai 2026",
-      "organisme": "Commission des comptes de la sécurité sociale (direction de la sécurité sociale)",
+      "organisme": "Commission des comptes de la sécurité sociale (CCSS)",
       "titre": "Les comptes de la sécurité sociale — rapport de mai 2026",
       "edition": "mai 2026",
       "url": "https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/CCSS/2026/CCSS%20mai%202026_assembl%c3%a9_V2.pdf",
@@ -102,7 +141,7 @@
     },
     "cnam": {
       "libelle": "CNAM — Rapports « Charges et produits »",
-      "organisme": "Cnam",
+      "organisme": "Caisse nationale de l’Assurance Maladie (Cnam)",
       "titre": "Rapports « Charges et produits »",
       "edition": null,
       "url": "https://www.assurance-maladie.ameli.fr/etudes-et-donnees/par-theme/rapports-charges-produits-assurance-maladie/rapports-charges-et-produits",
@@ -111,7 +150,7 @@
     },
     "carmf": {
       "libelle": "CARMF — Revenus des médecins libéraux",
-      "organisme": "CARMF",
+      "organisme": "Caisse autonome de retraite des médecins de France (CARMF)",
       "titre": "Revenus des médecins libéraux",
       "edition": null,
       "url": "https://www.carmf.fr/page.php?page=chiffrescles/statistiques/revenus.htm",
@@ -120,7 +159,7 @@
     },
     "carpimko": {
       "libelle": "CARPIMKO — Revenus IDE/MK libéraux",
-      "organisme": "CARPIMKO",
+      "organisme": "Caisse autonome de retraite et de prévoyance des auxiliaires médicaux (CARPIMKO)",
       "titre": "Revenus IDE/MK libéraux",
       "edition": null,
       "url": "https://www.carpimko.com",
@@ -129,7 +168,7 @@
     },
     "ccsf": {
       "libelle": "CARCDSF — Revenus dentistes & sages-femmes",
-      "organisme": "CARCDSF",
+      "organisme": "Caisse autonome de retraite des chirurgiens-dentistes et des sages-femmes (CARCDSF)",
       "titre": "Revenus dentistes & sages-femmes",
       "edition": null,
       "url": "https://www.carcdsf.fr",
@@ -138,7 +177,7 @@
     },
     "urssaf": {
       "libelle": "URSSAF / ACOSS — Cotisations sociales",
-      "organisme": "URSSAF / ACOSS",
+      "organisme": "Urssaf Caisse nationale (ex-Acoss)",
       "titre": "Cotisations sociales (observatoire économique)",
       "edition": null,
       "url": "https://www.urssaf.org/accueil/observatoire-economique.html",
@@ -147,7 +186,7 @@
     },
     "insee": {
       "libelle": "INSEE — Comptes nationaux (salaires, branches)",
-      "organisme": "INSEE",
+      "organisme": "Institut national de la statistique et des études économiques (Insee)",
       "titre": "Comptes nationaux (salaires, branches)",
       "edition": null,
       "url": "https://www.insee.fr/fr/statistiques/8242387",
@@ -155,7 +194,7 @@
     },
     "fhf": {
       "libelle": "FHF — Finances hospitalières publiques",
-      "organisme": "FHF",
+      "organisme": "Fédération hospitalière de France (FHF)",
       "titre": "Finances hospitalières publiques",
       "edition": null,
       "url": "https://www.fhf.fr",
@@ -164,7 +203,7 @@
     },
     "fhp": {
       "libelle": "FHP — Hospitalisation privée",
-      "organisme": "FHP",
+      "organisme": "Fédération de l’hospitalisation privée (FHP)",
       "titre": "Hospitalisation privée",
       "edition": null,
       "url": "https://www.fhp.fr",
@@ -173,7 +212,7 @@
     },
     "atih": {
       "libelle": "ATIH — Analyse financière des hôpitaux",
-      "organisme": "ATIH",
+      "organisme": "Agence technique de l’information sur l’hospitalisation (ATIH)",
       "titre": "Analyse financière des hôpitaux",
       "edition": null,
       "url": "https://www.atih.sante.fr",
@@ -182,7 +221,7 @@
     },
     "leem": {
       "libelle": "LEEM — Économie du médicament",
-      "organisme": "LEEM",
+      "organisme": "Les entreprises du médicament (Leem)",
       "titre": "Économie du médicament",
       "edition": null,
       "url": "https://www.leem.org/economie-et-financement",
@@ -191,7 +230,7 @@
     },
     "snitem": {
       "libelle": "SNITEM — Dispositifs médicaux",
-      "organisme": "SNITEM",
+      "organisme": "Syndicat national de l’industrie des technologies médicales (Snitem)",
       "titre": "Dispositifs médicaux",
       "edition": null,
       "url": "https://www.snitem.fr",
@@ -200,7 +239,7 @@
     },
     "douanes": {
       "libelle": "Douanes — Commerce extérieur pharma/DM",
-      "organisme": "Douanes",
+      "organisme": "Direction générale des douanes et droits indirects (Douanes)",
       "titre": "Commerce extérieur pharma/DM (données ouvertes)",
       "edition": null,
       "url": "https://www.douane.gouv.fr/la-douane/opendata",
@@ -209,7 +248,7 @@
     },
     "ocde": {
       "libelle": "OCDE — Health at a Glance",
-      "organisme": "OCDE",
+      "organisme": "Organisation de coopération et de développement économiques (OCDE)",
       "titre": "Health at a Glance",
       "edition": null,
       "url": "https://www.oecd.org/health/health-at-a-glance/",
@@ -218,7 +257,7 @@
     },
     "prototype": {
       "libelle": "Paramétrage du prototype d'origine (hypothèse de l'auteur)",
-      "organisme": "SankHealth",
+      "organisme": "SankHealth (prototype d’origine)",
       "titre": "Paramètres saisis à la main dans le prototype d'origine",
       "edition": "index.html empaqueté, commit 3cdb023 (15 juin 2026)",
       "url": null,
@@ -227,7 +266,7 @@
     },
     "insee_esane_2023": {
       "libelle": "Insee — Ésane 2023, caractéristiques comptables des entreprises",
-      "organisme": "Insee",
+      "organisme": "Institut national de la statistique et des études économiques (Insee)",
       "titre": "Caractéristiques comptables, financières et d'emploi des entreprises en 2023 (Ésane) : principales caractéristiques au niveau sous-classe ; comptes de résultat au niveau groupe (secteurs G et Q)",
       "edition": "Ésane 2023, année 2023",
       "url": "https://www.insee.fr/fr/statistiques/8611562",
@@ -236,7 +275,7 @@
     },
     "drees_es2026_conso": {
       "libelle": "DREES — Les établissements de santé, édition 2026, fiche 24",
-      "organisme": "DREES",
+      "organisme": "Direction de la recherche, des études, de l’évaluation et des statistiques (DREES)",
       "titre": "Les établissements de santé en 2024, édition 2026 — fiche 24 « La part des établissements de santé dans la consommation de soins »",
       "edition": "Édition 2026 (données 2024)",
       "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2026-05/ES2026%20-%20Fiche%2024%20-%20La%20part%20des%20%C3%A9tablissements%20de%20sant%C3%A9%20dans%20la%20consommation%20de%20soins.pdf",
@@ -245,7 +284,7 @@
     },
     "drees_es2026_hopitaux": {
       "libelle": "DREES — Les établissements de santé, édition 2026, fiche 25",
-      "organisme": "DREES",
+      "organisme": "Direction de la recherche, des études, de l’évaluation et des statistiques (DREES)",
       "titre": "Les établissements de santé en 2024, édition 2026 — fiche 25 « La situation économique et financière des hôpitaux publics »",
       "edition": "Édition 2026 (données 2024)",
       "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2026-05/ES2026%20-%20Fiche%2025%20-%20La%20situation%20financie%CC%80re%20des%20ho%CC%82pitaux%20publics.pdf",
@@ -254,7 +293,7 @@
     },
     "drees_es2025_cliniques": {
       "libelle": "DREES — Les établissements de santé, édition 2025, fiche 24",
-      "organisme": "DREES",
+      "organisme": "Direction de la recherche, des études, de l’évaluation et des statistiques (DREES)",
       "titre": "Les établissements de santé en 2023, édition 2025 — fiche 24 « La situation économique et financière des cliniques privées à but lucratif »",
       "edition": "Édition 2025 (données 2023, provisoires)",
       "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2025-05/DREES%20-%20Pano%20-%20ES%202025%20-%20Fiche%2024_La%20situation%20%C3%A9conomique%20et%20financi%C3%A8re%20des%20cliniques%20priv%C3%A9es%20%C3%A0%20but%20lucratif_embargo.pdf",
@@ -263,7 +302,7 @@
     },
     "insee_esane_definitions": {
       "libelle": "Insee — Liste et définition des variables Ésane",
-      "organisme": "Insee",
+      "organisme": "Institut national de la statistique et des études économiques (Insee)",
       "titre": "Liste et définition des variables Ésane",
       "edition": "Juin 2020",
       "url": "https://www.insee.fr/fr/statistiques/fichier/6482871/Definition-Esane-2020.pdf",
@@ -272,7 +311,7 @@
     },
     "drees_es2026_effectifs": {
       "libelle": "DREES — Les établissements de santé, édition 2026, fiche 07",
-      "organisme": "DREES",
+      "organisme": "Direction de la recherche, des études, de l’évaluation et des statistiques (DREES)",
       "titre": "Les établissements de santé en 2024, édition 2026 — fiche 07 « Les évolutions des effectifs salariés du secteur hospitalier »",
       "edition": "Édition 2026 (données 2024)",
       "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2026-07/ES%202026%20-%20Fiche%2007%20-%20Les%20%C3%A9volutions%20des%20effectifs%20salari%C3%A9s%20du%20secteur%20hospitalier.pdf",
@@ -281,7 +320,7 @@
     },
     "drees_es2026_salaires": {
       "libelle": "DREES — Les établissements de santé, édition 2026, fiche 08",
-      "organisme": "DREES",
+      "organisme": "Direction de la recherche, des études, de l’évaluation et des statistiques (DREES)",
       "titre": "Les établissements de santé en 2024, édition 2026 — fiche 08 « Les salaires dans les établissements de santé »",
       "edition": "Édition 2026 (données 2023)",
       "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2026-07/ES%202026%20-%20Fiche%2008%20-%20Les%20salaires%20dans%20les%20%C3%A9tablissements%20de%20sant%C3%A9.pdf",
@@ -290,7 +329,7 @@
     },
     "atih_cf_2020": {
       "libelle": "ATIH — Situation financière des établissements de santé publics et privés à but non lucratif à fin 2020",
-      "organisme": "ATIH (Agence technique de l’information sur l’hospitalisation)",
+      "organisme": "Agence technique de l’information sur l’hospitalisation (ATIH)",
       "titre": "Situation financière des établissements de santé publics et privés à but non lucratif à fin 2020 — analyse des comptes financiers",
       "edition": "Comptes financiers 2020 (données arrêtées en 2021)",
       "url": "https://www.atih.sante.fr/sites/default/files/content/documents/analyse_cf_2020.pdf",
@@ -299,7 +338,7 @@
     },
     "atih_cf_2021": {
       "libelle": "ATIH — Situation financière des établissements de santé publics et privés à but non lucratif à fin 2021",
-      "organisme": "ATIH (Agence technique de l’information sur l’hospitalisation)",
+      "organisme": "Agence technique de l’information sur l’hospitalisation (ATIH)",
       "titre": "Situation financière des établissements de santé publics et privés à but non lucratif à fin 2021 — analyse des comptes financiers",
       "edition": "Comptes financiers 2021 (comptes mis en ligne le 20 mai 2022, arrêtés au 7 novembre 2022)",
       "url": "https://www.atih.sante.fr/sites/default/files/content/documents/analyse_cf_2021.pdf",
@@ -308,7 +347,7 @@
     },
     "atih_cf_2022": {
       "libelle": "ATIH — Situation financière des établissements de santé publics et privés à but non lucratif à fin 2022",
-      "organisme": "ATIH (Agence technique de l’information sur l’hospitalisation)",
+      "organisme": "Agence technique de l’information sur l’hospitalisation (ATIH)",
       "titre": "Situation financière des établissements de santé publics et privés à but non lucratif à fin 2022 — analyse des comptes financiers",
       "edition": "Comptes financiers 2022 (note d’analyse de l’exercice 2022)",
       "url": "https://www.atih.sante.fr/sites/default/files/content/documents/analyse_cf_2022.pdf",
@@ -317,7 +356,7 @@
     },
     "atih_cf_2023": {
       "libelle": "ATIH — Situation financière des établissements de santé en 2023",
-      "organisme": "ATIH (Agence technique de l’information sur l’hospitalisation)",
+      "organisme": "Agence technique de l’information sur l’hospitalisation (ATIH)",
       "titre": "Situation financière des établissements de santé en 2023 — secteurs public et privé non lucratif, synthèse",
       "edition": "Comptes financiers 2023 (note publiée le 15 janvier 2026)",
       "url": "https://www.atih.sante.fr/sites/default/files/content/documents/analyse_de_la_situation_financiere_2023.pdf",
@@ -326,7 +365,7 @@
     },
     "drees_oc_2025": {
       "libelle": "DREES — Rapport 2025 sur la situation financière des organismes complémentaires assurant une couverture santé",
-      "organisme": "DREES",
+      "organisme": "Direction de la recherche, des études, de l’évaluation et des statistiques (DREES)",
       "titre": "Rapport 2025 sur la situation financière des organismes complémentaires assurant une couverture santé",
       "edition": null,
       "url": "https://www.drees.solidarites-sante.gouv.fr/publications-communique-de-presse-documents-de-reference/rapports/251218-rapport-organismes-complementaires",
@@ -335,7 +374,7 @@
     },
     "aphp_cf_2023": {
       "libelle": "AP-HP — Comptes financiers 2023",
-      "organisme": "Assistance publique – Hôpitaux de Paris",
+      "organisme": "Assistance publique – Hôpitaux de Paris (AP-HP)",
       "titre": "Comptes financiers 2023 de l’AP-HP (édités le 14/06/2024)",
       "edition": "exercice 2023, édité le 14 juin 2024",
       "url": "https://www.aphp.fr/sites/default/files/comptes_financiers_2023_0.pdf",
@@ -344,7 +383,7 @@
     },
     "drees_oc_comptes": {
       "libelle": "DREES — Organismes complémentaires santé, comptes détaillés (rapport 2025)",
-      "organisme": "DREES",
+      "organisme": "Direction de la recherche, des études, de l’évaluation et des statistiques (DREES)",
       "titre": "Organismes complémentaires santé — Comptes détaillés (jeu « organismes_complementaires_comptes_detailles » de data.drees), issu du rapport 2025 sur la situation financière des organismes complémentaires assurant une couverture santé",
       "edition": "Rapport 2025 (données 2011 à 2024), jeu mis à jour le 16 décembre 2025",
       "url": "https://data.drees.solidarites-sante.gouv.fr/explore/dataset/organismes_complementaires_comptes_detailles/information/",
@@ -371,7 +410,7 @@
     },
     "sfcr_btp_prevoyance": {
       "libelle": "BTP-Prévoyance — annexes des rapports SFCR, exercices 2021 à 2025",
-      "organisme": "BTP-Prévoyance (groupe PRO BTP)",
+      "organisme": "BTP-Prévoyance",
       "titre": "BTP-Prévoyance — annexes des rapports SFCR, exercices 2021 à 2025",
       "edition": "2021 à 2025",
       "url": "https://groupe.probtp.com/accueil/presse-et-publications/publications-institutionnelles/rapports-solvabilite.html",
@@ -425,7 +464,7 @@
     },
     "insee_bilan_demo_2025": {
       "libelle": "INSEE — Bilan démographique 2025, population au 1er janvier (tableau POP1)",
-      "organisme": "INSEE",
+      "organisme": "Institut national de la statistique et des études économiques (Insee)",
       "titre": "Bilan démographique 2025 — Chiffres détaillés, tableau POP1 « Population au 1er janvier et composantes de l’évolution démographique »",
       "edition": "Paru le 13 janvier 2026 (tableau POP1 republié le 26 février 2026, sans effet sur la série France) ; populations 2024 à 2026 provisoires",
       "url": "https://www.insee.fr/fr/statistiques/8721185?sommaire=8721209",
@@ -434,7 +473,7 @@
     },
     "insee_comptes_nation_2025": {
       "libelle": "INSEE — Comptes nationaux annuels (base 2020), PIB à prix courants (tableau 1.101)",
-      "organisme": "INSEE",
+      "organisme": "Institut national de la statistique et des études économiques (Insee)",
       "titre": "Les comptes de la Nation en 2025 — tableau 1.101 « Le produit intérieur brut et ses composantes à prix courants »",
       "edition": "Campagne de mai 2026 : 2025 provisoire, 2024 semi-définitif, 2021 à 2023 définitifs",
       "url": "https://www.insee.fr/fr/statistiques/8988797?sommaire=8988934",
@@ -443,7 +482,7 @@
     },
     "drees_demographie_ps": {
       "libelle": "DREES — La démographie des professionnels de santé depuis 2012 (RPPS)",
-      "organisme": "DREES",
+      "organisme": "Direction de la recherche, des études, de l’évaluation et des statistiques (DREES)",
       "titre": "La démographie des professionnels de santé depuis 2012 — effectifs au 1er janvier par profession et mode d’exercice",
       "edition": "Fichiers RPPS 2012-2026 publiés le 2 juillet 2026 (jeu modifié le 17 novembre 2026)",
       "url": "https://data.drees.solidarites-sante.gouv.fr/explore/dataset/la-demographie-des-professionnels-de-sante-depuis-2012/information/",
@@ -452,7 +491,7 @@
     },
     "drees_cns2026_f12": {
       "libelle": "DREES — Comptes de la santé 2026, fiche 12 « Les soins des médecins spécialistes »",
-      "organisme": "DREES",
+      "organisme": "Direction de la recherche, des études, de l’évaluation et des statistiques (DREES)",
       "titre": "Les dépenses de santé en 2025 — Édition 2026, fiche 12 : les soins des médecins spécialistes",
       "edition": "Les dépenses de santé en 2025, édition 2026 (septembre 2026)",
       "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2026-09/CNS2026%20-%20Fiche%2012%20-%20Les%20soins%20des%20m%C3%A9decins%20sp%C3%A9cialistes.pdf",
@@ -461,7 +500,7 @@
     },
     "drees_cns2026_f11": {
       "libelle": "DREES — Comptes de la santé 2026, fiche 11 « Les soins des médecins généralistes »",
-      "organisme": "DREES",
+      "organisme": "Direction de la recherche, des études, de l’évaluation et des statistiques (DREES)",
       "titre": "Les dépenses de santé en 2025 — Édition 2026, fiche 11 : les soins des médecins généralistes",
       "edition": "Les dépenses de santé en 2025, édition 2026 (septembre 2026)",
       "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2026-09/CNS2026%20-%20Fiche%2011%20-%20Les%20soins%20des%20m%C3%A9decins%20g%C3%A9n%C3%A9ralistes.pdf",
@@ -470,7 +509,7 @@
     },
     "drees_cns2025_f04": {
       "libelle": "DREES — Comptes de la santé 2025, fiche 4 « Les soins des médecins généralistes »",
-      "organisme": "DREES",
+      "organisme": "Direction de la recherche, des études, de l’évaluation et des statistiques (DREES)",
       "titre": "Les dépenses de santé en 2024 — Édition 2025, fiche 4 : les soins des médecins généralistes",
       "edition": "Les dépenses de santé en 2024, édition 2025 (septembre 2025)",
       "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2025-09/CNS%20-%20Fiche%2004%20-%20Les%20soins%20des%20m%C3%A9decins%20g%C3%A9n%C3%A9ralistes.pdf",
@@ -479,7 +518,7 @@
     },
     "drees_cns2025_f05": {
       "libelle": "DREES — Comptes de la santé 2025, fiche 5 « Les soins des médecins spécialistes »",
-      "organisme": "DREES",
+      "organisme": "Direction de la recherche, des études, de l’évaluation et des statistiques (DREES)",
       "titre": "Les dépenses de santé en 2024 — Édition 2025, fiche 5 : les soins des médecins spécialistes",
       "edition": "Les dépenses de santé en 2024, édition 2025 (fiche mise en ligne en décembre 2025)",
       "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2025-12/CNS%20-%20Fiche%2005%20-%20Les%20soins%20des%20m%C3%A9decins%20sp%C3%A9cialistes.pdf",
@@ -488,7 +527,7 @@
     },
     "drees_cns2024_f05": {
       "libelle": "DREES — Comptes de la santé 2024, fiche 5 « Les soins des médecins spécialistes »",
-      "organisme": "DREES",
+      "organisme": "Direction de la recherche, des études, de l’évaluation et des statistiques (DREES)",
       "titre": "Les dépenses de santé en 2023 — Édition 2024, fiche 5 : les soins des médecins spécialistes",
       "edition": "Les dépenses de santé en 2023, édition 2024",
       "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2025-02/CNS24%20-%20Fiche%2005%20-%20Les%20soins%20des%20m%C3%A9decins%20sp%C3%A9cialistes.pdf",
@@ -497,7 +536,7 @@
     },
     "drees_cns2026_f09": {
       "libelle": "DREES — Comptes de la santé 2026, fiche 9 « Les soins hospitaliers privés »",
-      "organisme": "DREES",
+      "organisme": "Direction de la recherche, des études, de l’évaluation et des statistiques (DREES)",
       "titre": "Les dépenses de santé en 2025 — Édition 2026, fiche 9 : les soins hospitaliers privés",
       "edition": "Les dépenses de santé en 2025, édition 2026 (septembre 2026)",
       "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2026-09/CNS2026%20-%20Fiche%2009%20-%20Les%20soins%20hospitaliers%20priv%C3%A9s.pdf",
@@ -506,7 +545,7 @@
     },
     "ameli_honoraires": {
       "libelle": "Assurance Maladie — Honoraires des professionnels de santé libéraux (data.ameli.fr)",
-      "organisme": "Caisse nationale de l’Assurance Maladie",
+      "organisme": "Caisse nationale de l’Assurance Maladie (Cnam)",
       "titre": "Professionnels de santé libéraux : montants des honoraires par territoire (département, région)",
       "edition": "jeu « honoraires », mis à jour le 28 octobre 2026 (données 2025 ajoutées le 12 octobre 2026)",
       "url": "https://data.ameli.fr/api/explore/v2.1/catalog/datasets/honoraires/exports/csv?use_labels=false",
@@ -515,7 +554,7 @@
     },
     "drees_es2023_f07": {
       "libelle": "DREES — Les établissements de santé en 2021, fiche 7 « La situation économique et financière des hôpitaux publics »",
-      "organisme": "DREES",
+      "organisme": "Direction de la recherche, des études, de l’évaluation et des statistiques (DREES)",
       "titre": "Les établissements de santé en 2021 (Les Dossiers de la DREES n° 111) — fiche 7 : la situation économique et financière des hôpitaux publics",
       "edition": "Édition 2023 (juillet 2023), données 2021",
       "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2023-07/7%20-%20La%20situation%20%C3%A9conomique%20et%20financi%C3%A8re%20des%20h%C3%B4pitaux%20publics.pdf",
@@ -524,7 +563,7 @@
     },
     "drees_es2024_f27": {
       "libelle": "DREES — Les établissements de santé en 2022, fiche 27 « La situation économique et financière des hôpitaux publics »",
-      "organisme": "DREES",
+      "organisme": "Direction de la recherche, des études, de l’évaluation et des statistiques (DREES)",
       "titre": "Les établissements de santé en 2022 — Édition 2024, fiche 27 : la situation économique et financière des hôpitaux publics",
       "edition": "Édition 2024 (juillet 2024), données 2022",
       "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2024-07/ES24%20-%20Fiche%2027%20-%20La%20situation%20%C3%A9conomique%20et%20financi%C3%A8re%20des%20h%C3%B4pitaux%20publics.pdf",
@@ -533,7 +572,7 @@
     },
     "drees_es2025_f23": {
       "libelle": "DREES — Les établissements de santé en 2023, fiche 23 « La situation économique et financière des hôpitaux publics »",
-      "organisme": "DREES",
+      "organisme": "Direction de la recherche, des études, de l’évaluation et des statistiques (DREES)",
       "titre": "Les établissements de santé en 2023 — Édition 2025, fiche 23 : la situation économique et financière des hôpitaux publics",
       "edition": "Édition 2025 (juillet 2025), données 2023",
       "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2025-07/ES%202025%20-%20Fiche%2023%20-%20La%20situation%20%C3%A9conomique%20et%20financi%C3%A8re%20des%20h%C3%B4pitaux%20publics.pdf",
@@ -542,7 +581,7 @@
     },
     "drees_es2026_f25": {
       "libelle": "DREES — Les établissements de santé en 2024, fiche 25 « La situation économique et financière des hôpitaux publics »",
-      "organisme": "DREES",
+      "organisme": "Direction de la recherche, des études, de l’évaluation et des statistiques (DREES)",
       "titre": "Les établissements de santé en 2024 — Édition 2026, fiche 25 : la situation économique et financière des hôpitaux publics",
       "edition": "Édition 2026 (juillet 2026), données 2024",
       "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2026-07/ES%202026%20-%20Fiche%2025%20-%20La%20situation%20%C3%A9conomique%20et%20financi%C3%A8re%20des%20h%C3%B4pitaux%20publics.pdf",
@@ -551,7 +590,7 @@
     },
     "drees_es2026_a02": {
       "libelle": "DREES — Les établissements de santé en 2024, annexe 2 « Cadre juridique et institutionnel des établissements de santé »",
-      "organisme": "DREES",
+      "organisme": "Direction de la recherche, des études, de l’évaluation et des statistiques (DREES)",
       "titre": "Les établissements de santé en 2024 — Édition 2026, annexe 2 : cadre juridique et institutionnel des établissements de santé",
       "edition": "Édition 2026 (juillet 2026)",
       "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2026-07/ES%202026%20-%20Annexe%202%20-%20Cadre%20juridique%20et%20institutionnel%20des%20%C3%A9tablissements%20de%20sant%C3%A9.pdf",
@@ -560,7 +599,7 @@
     },
     "drees_es2026_f26": {
       "libelle": "DREES — Les établissements de santé 2026, fiche 26 « La situation économique et financière des cliniques privées à but lucratif »",
-      "organisme": "DREES",
+      "organisme": "Direction de la recherche, des études, de l’évaluation et des statistiques (DREES)",
       "titre": "Les établissements de santé en 2024 — Édition 2026, fiche 26 : la situation économique et financière des cliniques privées à but lucratif",
       "edition": "Les établissements de santé en 2024, édition 2026 (juillet 2026)",
       "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2026-07/ES%202026%20-%20Fiche%2026%20-%20La%20situation%20%C3%A9conomique%20et%20financi%C3%A8re%20des%20cliniques%20priv%C3%A9es%20%C3%A0%20but%20lucratif.pdf",
@@ -686,7 +725,7 @@
     },
     "hcl_cc_2021": {
       "libelle": "Hospices civils de Lyon — chiffres clés 2021",
-      "organisme": "Hospices civils de Lyon",
+      "organisme": "Hospices civils de Lyon (HCL)",
       "titre": "« Les HCL en chiffres » 2021 (plaquette annuelle des HCL)",
       "edition": "année 2021",
       "url": "https://www.chu-lyon.fr/sites/default/files/chiffres-cles-hcl-2021.pdf",
@@ -695,7 +734,7 @@
     },
     "hcl_cc_2022": {
       "libelle": "Hospices civils de Lyon — chiffres clés 2022",
-      "organisme": "Hospices civils de Lyon",
+      "organisme": "Hospices civils de Lyon (HCL)",
       "titre": "Chiffres clefs 2022 (plaquette annuelle des HCL)",
       "edition": "année 2022",
       "url": "https://www.chu-lyon.fr/sites/default/files/chiffres-clefs-2022.pdf",
@@ -704,7 +743,7 @@
     },
     "hcl_cc_2023": {
       "libelle": "Hospices civils de Lyon — chiffres clés 2023",
-      "organisme": "Hospices civils de Lyon",
+      "organisme": "Hospices civils de Lyon (HCL)",
       "titre": "Chiffres clefs 2023 (plaquette annuelle des HCL)",
       "edition": "année 2023",
       "url": "https://www.chu-lyon.fr/sites/default/files/chiffres-clefs-2023.pdf",
@@ -713,7 +752,7 @@
     },
     "hcl_cc_2024": {
       "libelle": "Hospices civils de Lyon — chiffres clés 2024",
-      "organisme": "Hospices civils de Lyon",
+      "organisme": "Hospices civils de Lyon (HCL)",
       "titre": "Chiffres clefs 2024 (plaquette annuelle des HCL)",
       "edition": "année 2024",
       "url": "https://www.chu-lyon.fr/sites/default/files/chiffres-clefs-2024.pdf",
@@ -722,7 +761,7 @@
     },
     "hcl_cc_2025": {
       "libelle": "Hospices civils de Lyon — chiffres clés 2025",
-      "organisme": "Hospices civils de Lyon",
+      "organisme": "Hospices civils de Lyon (HCL)",
       "titre": "Chiffres clés 2025 (plaquette annuelle des HCL)",
       "edition": "année 2025",
       "url": "https://www.chu-lyon.fr/sites/default/files/chiffres-cles-2025.pdf",
@@ -731,7 +770,7 @@
     },
     "aphm_cf_2022": {
       "libelle": "AP-HM — Compte financier 2022",
-      "organisme": "Assistance publique – Hôpitaux de Marseille",
+      "organisme": "Assistance publique – Hôpitaux de Marseille (AP-HM)",
       "titre": "Compte financier 2022",
       "edition": "exercice 2022",
       "url": "https://fr.ap-hm.fr/sites/default/files/files/2023-06-26-compte-financier-2022.pdf",
@@ -740,7 +779,7 @@
     },
     "aphm_cf_2024": {
       "libelle": "AP-HM — Compte financier 2024",
-      "organisme": "Assistance publique – Hôpitaux de Marseille",
+      "organisme": "Assistance publique – Hôpitaux de Marseille (AP-HM)",
       "titre": "Compte financier 2024 (définitif)",
       "edition": "exercice 2024",
       "url": "https://fr.ap-hm.fr/sites/default/files/files/daf/compte-financier/2025-07-21-compte-financier-2024.pdf",
@@ -749,7 +788,7 @@
     },
     "aphm_cf_2025": {
       "libelle": "AP-HM — Compte financier 2025",
-      "organisme": "Assistance publique – Hôpitaux de Marseille",
+      "organisme": "Assistance publique – Hôpitaux de Marseille (AP-HM)",
       "titre": "Compte financier 2025 (définitif, édité le 18/06/2026)",
       "edition": "exercice 2025",
       "url": "https://fr.ap-hm.fr/sites/default/files/files/daf/compte-financier/2026-07-21-compte-financier-2025.pdf",
@@ -884,7 +923,7 @@
     },
     "drees_cns_2026_ouvrage": {
       "libelle": "DREES — Les dépenses de santé en 2025, comptes de la santé, édition 2026 (ouvrage complet)",
-      "organisme": "DREES",
+      "organisme": "Direction de la recherche, des études, de l’évaluation et des statistiques (DREES)",
       "titre": "Les dépenses de santé en 2025 — Résultats des comptes de la santé — Édition 2026 (Panoramas de la DREES)",
       "edition": "Édition 2026, parue le 1er octobre 2026 (PDF de 265 pages, créé le 30 septembre 2026)",
       "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2026-09/Les%20d%C3%A9penses%20de%20sant%C3%A9%20en%202025_1.pdf",
@@ -893,7 +932,7 @@
     },
     "plfss_2026_annexe6": {
       "libelle": "PLFSS 2026, annexe 6 — Situation financière des établissements de santé et des établissements médico-sociaux",
-      "organisme": "Gouvernement (direction de la sécurité sociale, direction générale de l’offre de soins)",
+      "organisme": "Direction de la sécurité sociale et direction générale de l’offre de soins (annexes du PLFSS)",
       "titre": "Projet de loi de financement de la sécurité sociale pour 2026, annexe 6 : situation financière des établissements de santé et des établissements médico-sociaux financés par les régimes obligatoires de base de la sécurité sociale",
       "edition": "PLFSS 2026, octobre 2025 (PDF du 13 octobre 2025, 95 pages) ; financements 2024 par compartiment et par région",
       "url": "https://www.assemblee-nationale.fr/dyn/contenu/visualisation/1088685/file/PLFSS2026-Annexe6-2025-10-13_avec%20couverture.pdf",
@@ -902,7 +941,7 @@
     },
     "plfss_2027_annexe6": {
       "libelle": "PLFSS 2027, annexe 6 — Les modalités de financement des établissements de santé et médico-sociaux",
-      "organisme": "Gouvernement (direction de la sécurité sociale, direction générale de l’offre de soins)",
+      "organisme": "Direction de la sécurité sociale et direction générale de l’offre de soins (annexes du PLFSS)",
       "titre": "Projet de loi de financement de la sécurité sociale pour 2027, annexe 6 : les modalités de financement des établissements de santé et médico-sociaux",
       "edition": "PLFSS 2027, octobre 2026 (PDF du 9 octobre 2026, 87 pages) ; financements 2025 par compartiment et par région",
       "url": "https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/PLFSS/2027/PLFSS2027-Annexe6-vdef.pdf",
@@ -926,6 +965,33 @@
       "url": "https://www.academie-medecine.fr/wp-content/uploads/2024/02/Compl-ment-de-rapport-Comment-r-former-les-financemen_2024_Bulletin-de-l-Ac.pdf",
       "date_consultation": "2026-12-07",
       "note": "Tableau 1, p. 3 du PDF : pourcentages d’affectation de la dotation socle des MERRI en 2023 par catégorie d’établissement (1 921 M€). Appliqués à la dotation socle de 2024 pour répartir celle-ci entre CHU et CHR, centres hospitaliers et ESPIC. Extrait dans sources/academie-medecine/ (voir LISEZMOI)."
+    },
+    "drees_cns2025_f10": {
+      "libelle": "DREES — Comptes de la santé 2025, fiche 10 « Les soins en centre de santé »",
+      "organisme": "Direction de la recherche, des études, de l’évaluation et des statistiques (DREES)",
+      "titre": "Les dépenses de santé en 2024 — Édition 2025, fiche 10 : les soins en centre de santé",
+      "edition": "Les dépenses de santé en 2024, édition 2025 (version mise en ligne en décembre 2025)",
+      "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2025-12/CNS%20-%20Fiche%2010%20-%20Les%20soins%20en%20centre%20de%20sant%C3%A9.pdf",
+      "date_consultation": null,
+      "note": "Tableau 1 (soins courants en centre de santé, 2014 et 2020 à 2024) et tableau 2 (soins par praticien et lieu d’exécution en 2024), p. 1 et 2 du PDF. Relevé par l’inventaire des sources de l’exercice coordonné (7 décembre 2026) ; extrait non encore versé au dépôt : montants non contrôlés. Fiche supprimée dans l’édition 2026."
+    },
+    "drees_cns_volume_prix_2026": {
+      "libelle": "DREES — Comptes de la santé, édition 2026 (jeu « Partage volume/prix »)",
+      "organisme": "Direction de la recherche, des études, de l’évaluation et des statistiques (DREES)",
+      "titre": "Les comptes de la santé — partage volume/prix (jeu de données « comptes_de_la_sante_partage_volume_prix »)",
+      "edition": "Édition 2026, jeu modifié le 1er octobre 2026",
+      "url": "https://data.drees.solidarites-sante.gouv.fr/explore/dataset/comptes_de_la_sante_partage_volume_prix/information/",
+      "date_consultation": null,
+      "note": "Poste p21400 « Centres de santé » (un « dont » des soins courants en ville, sans financeur ; absent du jeu « cns_financement »). Relevé par l’inventaire des sources de l’exercice coordonné (7 décembre 2026) ; extrait non encore versé au dépôt : montants non contrôlés."
+    },
+    "ccomptes_2024_premier_recours": {
+      "libelle": "Cour des comptes — L’organisation territoriale des soins de premier recours (mai 2024)",
+      "organisme": "Cour des comptes",
+      "titre": "L’organisation territoriale des soins de premier recours, rapport public thématique (mai 2024), avec la réponse de la Cnam",
+      "edition": "Mai 2024",
+      "url": "https://www.ccomptes.fr/sites/default/files/2024-06/20240513-Organisation_territoriale-soins-premier-recours.pdf",
+      "date_consultation": null,
+      "note": "Montants versés en 2022 au titre de l’accord conventionnel interprofessionnel des maisons de santé (125 M€, p. 71 et 168 du PDF ; confirmés par la réponse de la Cnam, p. 174) et des CPTS (105,8 M€, p. 72). Relevé par l’inventaire des sources de l’exercice coordonné (7 décembre 2026) ; extrait non encore versé au dépôt : montants non contrôlés."
     }
   }
 }

@@ -19,7 +19,7 @@
         <span class="surtitre">Les flux financiers de la santé en France · Documentation</span>
         <a class="doc-retour" href="index.html">← Retour au diagramme</a>
       </div>
-      <nav class="doc-nav" aria-label="Documentation"><ul><li><a href="lisez-moi.html">Lisez-moi</a></li><li><a href="guide.html" aria-current="page">Guide d’utilisation</a></li><li><a href="sources-et-methodes.html">Sources et méthodes</a></li><li><a href="limites.html">Limites</a></li><li><a href="versions.html">Versions</a></li><li><a href="a-propos.html">À propos</a></li></ul></nav>
+      <nav class="doc-nav" aria-label="Documentation"><ul><li><a href="lisez-moi.html">Lisez-moi</a></li><li><a href="guide.html" aria-current="page">Guide d’utilisation</a></li><li><a href="sources-et-methodes.html">Sources et méthodes</a></li><li><a href="limites.html">Limites</a></li><li><a href="ecarts.html">Écarts et incohérences</a></li><li><a href="versions.html">Versions</a></li><li><a href="a-propos.html">À propos</a></li></ul></nav>
     </div>
   </header>
   <main id="contenu">
@@ -89,13 +89,13 @@
     </section>
     <section class="fonctionnalite" id="fiche" aria-labelledby="fiche-titre">
       <h2 id="fiche-titre">Fiche d’un nœud</h2>
-      <p><strong>À quoi ça sert.</strong> Lire le montant d’un nœud, sa part du périmètre, son statut (officiel, calculé, estimé), sa date de contrôle, sa fourchette, ses principaux flux, ses sources et sa <a href="#perspective">mise en perspective</a>.</p>
+      <p><strong>À quoi ça sert.</strong> Lire le montant d’un nœud, sa part du périmètre, son statut (officiel, calculé, estimé), sa date de contrôle, sa fourchette, ses principaux flux, ses sources, les sources qui servent à le vérifier, les écarts qui le touchent et sa <a href="#perspective">mise en perspective</a>.</p>
       <dl>
         <dt>À la souris</dt><dd>Survoler un nœud : une infobulle donne le montant et la part, et les montants des flux qui le touchent sont posés sur leur tracé. Cliquer sélectionne le bloc : ses flux sont mis en avant et sa fiche s’affiche dans un panneau, à côté du diagramme, qui reste visible et manipulable. La fiche accompagne la sélection : sa croix la ferme et désélectionne le bloc.</dd>
         <dt>Au clavier</dt><dd>Tab parcourt les nœuds dans l’ordre des colonnes ; le focus vaut survol ; Entrée ou Espace sélectionne le bloc et affiche sa fiche, le focus restant sur le bloc (Entrée à nouveau zoome). Échap désélectionne le bloc et ferme sa fiche ; le focus revient au diagramme.</dd>
         <dt>Au toucher</dt><dd>Un toucher sélectionne le bloc et affiche ses montants ; sur une tablette ou un téléphone, sa fiche apparaît repliée au bas de l’écran (nom, montant, statut) : un toucher sur sa tête, ou ▴, la déplie, ▾ la replie. Un second toucher sur le bloc zoome.</dd>
       </dl>
-      <p><strong>À savoir.</strong> La fiche affiche « Non contrôlé » tant que le chiffre n’a pas été confronté à sa source. Un texte de fiche marqué provisoire attend la validation de l’auteur. Le panneau n’est pas une fenêtre modale : ni voile ni piège de focus. Au-delà de 1 100 pixels de large, il se range à droite du diagramme, qui se redessine dans la place restante ; en deçà, il forme une barre repliée au bas de l’écran. Dans une fiche étroite, chaque ligne d’un tableau s’empile, ses colonnes nommées, sans défilement horizontal. Un filtre sélectionne aussi un bloc : le financeur, la famille de destinations, ou l’offreur de la profession (sa famille pour les médecins) ; faute d’autre bloc choisi, sa fiche s’affiche, celle du dernier filtre choisi, et sa croix retire le filtre. « Zoomer », en tête de la fiche, zoome sur le bloc (voir <a href="#entite">sélection et zoom</a>).</p>
+      <p><strong>À savoir.</strong> La fiche affiche « Non contrôlé » tant que le chiffre n’a pas été confronté à sa source. Sous les sources, « Vérifié avec » nomme les autres sources qui ont servi à contrôler ou à rapprocher ses chiffres, avec la nature du contrôle (voir <a href="sources-et-methodes.html#verifications">Sources et méthodes</a>) ; « Écarts signalés » renvoie aux points de la page <a href="ecarts.html">Écarts et incohérences</a> qui le concernent. Un texte de fiche marqué provisoire attend la validation de l’auteur. Le panneau n’est pas une fenêtre modale : ni voile ni piège de focus. Au-delà de 1 100 pixels de large, il se range à droite du diagramme, qui se redessine dans la place restante ; en deçà, il forme une barre repliée au bas de l’écran. Dans une fiche étroite, chaque ligne d’un tableau s’empile, ses colonnes nommées, sans défilement horizontal. Un filtre sélectionne aussi un bloc : le financeur, la famille de destinations, ou l’offreur de la profession (sa famille pour les médecins) ; faute d’autre bloc choisi, sa fiche s’affiche, celle du dernier filtre choisi, et sa croix retire le filtre. « Zoomer », en tête de la fiche, zoome sur le bloc (voir <a href="#entite">sélection et zoom</a>).</p>
       <p><a class="essayer" href="index.html?entite=mg">Essayer : la fiche des médecins généralistes</a></p>
     </section>
     <section class="fonctionnalite" id="perspective" aria-labelledby="perspective-titre">
@@ -264,7 +264,7 @@
         <dt>Au clavier</dt><dd>Tab jusqu’à « Légende et sources », Entrée pour déplier ou replier.</dd>
         <dt>Au toucher</dt><dd>Toucher « Légende et sources » ; faire défiler sous le diagramme.</dd>
       </dl>
-      <p><strong>À savoir.</strong> La légende ne présente que les couleurs effectivement dessinées. Elle rappelle le statut d’estimation (nœud hachuré) et, s’il y en a, les écarts. La note méthodologique qui l’accompagne cite les sources et les estimations de l’année affichée.</p>
+      <p><strong>À savoir.</strong> La légende ne présente que les couleurs effectivement dessinées. Elle rappelle le statut d’estimation (nœud hachuré) et, s’il y en a, les écarts. Sa ligne « Sources » est tirée du registre des sources : les principaux organismes dont viennent les chiffres, puis le nombre des autres, détaillés sur la page <a href="sources-et-methodes.html#sources">Sources et méthodes</a> ; l’image exportée reprend cette ligne. La note méthodologique qui l’accompagne cite les sources et les estimations de l’année affichée.</p>
     </section>
     <section class="fonctionnalite" id="limites" aria-labelledby="limites-titre">
       <h2 id="limites-titre">Panneau « Limites »</h2>
@@ -274,7 +274,7 @@
         <dt>Au clavier</dt><dd>Tab jusqu’à « Prototype : chiffres en cours de fiabilisation », Entrée pour ouvrir, Échap pour fermer.</dd>
         <dt>Au toucher</dt><dd>Toucher « Prototype : chiffres en cours de fiabilisation ».</dd>
       </dl>
-      <p><strong>À savoir.</strong> Le même texte forme la page <a href="limites.html">Limites</a> de la documentation ; ce qui change d’une version à l’autre est sur la page <a href="versions.html">Versions</a>, qui reprend le journal des versions.</p>
+      <p><strong>À savoir.</strong> Le même texte forme la page <a href="limites.html">Limites</a> de la documentation ; les écarts que le site ne sait pas encore expliquer sont sur la page <a href="ecarts.html">Écarts et incohérences</a> ; ce qui change d’une version à l’autre est sur la page <a href="versions.html">Versions</a>, qui reprend le journal des versions.</p>
       <p><a class="essayer" href="index.html?panneau=limites">Essayer : le panneau « Limites »</a></p>
     </section>
     <section class="fonctionnalite" id="mobile" aria-labelledby="mobile-titre">

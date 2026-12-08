@@ -2,10 +2,12 @@
 //
 // Rien n'est recopié à la main : le registre des sources, le décompte des
 // enregistrements par statut, la liste des valeurs calculées et estimées avec
-// leur méthode et leur fourchette, et les valeurs non contrôlées sont lus dans
-// data/*.json. Ce module ne dépend pas du navigateur (testé sous Node).
+// leur méthode et leur fourchette, les valeurs non contrôlées et les sources
+// de vérification (version 0.28.0) sont lus dans data/*.json. Ce module ne
+// dépend pas du navigateur (testé sous Node).
 
 import { listerEnregistrements } from './donnees.js';
+import { sourcesDesEcarts } from './ecarts.js';
 import { STATUTS } from './statut.js';
 import { fmtFourchette, pctFourchette } from './format.js';
 
@@ -79,6 +81,65 @@ export const DESCRIPTEURS = {
 
 // Fichiers couverts par la page (dérivés des descripteurs).
 export const FICHIERS_CHIFFRES = Object.keys(DESCRIPTEURS);
+
+// Fichiers à enregistrements chiffrés qui ne décrivent pas le diagramme : les
+// montants des écarts (data/ecarts.json, page « Écarts et incohérences ») ne
+// sont pas des chiffres du diagramme ; le registre compte seulement les points
+// qui citent chaque source.
+export const FICHIERS_HORS_DIAGRAMME = ['ecarts'];
+
+// Sources de vérification d'un enregistrement (champ facultatif « verifications ») :
+// [{ source, controle }], une chaîne valant { source } ; doublons retirés.
+export function verificationsDe(enr) {
+  const vues = new Set();
+  return (enr && enr.verifications || []).map(v => (typeof v === 'string' ? { source: v } : v))
+    .filter(v => v && v.source && !vues.has(v.source) && vues.add(v.source))
+    .map(v => ({ source: v.source, controle: v.controle || null }));
+}
+
+// Enregistrements des fichiers du diagramme : [{ chemin, enr }].
+function enregistrementsDuDiagramme(donnees) {
+  return FICHIERS_CHIFFRES.filter(f => donnees[f]).flatMap(f => listerEnregistrements(donnees[f], f));
+}
+
+// Nom court d'un organisme du registre (« organismes »), sinon son nom.
+export function organismeCourt(donnees, nom) {
+  const o = donnees.sources && donnees.sources.organismes && donnees.sources.organismes[nom];
+  return (o && o.court) || nom;
+}
+
+// Principales sources du diagramme, d'après le registre : organismes classés
+// par nombre de chiffres dont ils sont la source initiale (prototype exclu).
+// Renvoie { principales: [{ organisme, court, enregistrements, verifications }],
+// autres }, où `autres` est le nombre des autres organismes du registre
+// (chiffres, vérifications, textes des fiches, écarts ; prototype exclu).
+export function sourcesPrincipales(donnees, n = 6) {
+  const registre = donnees.sources.sources;
+  const parOrganisme = new Map();
+  const compter = (id, k) => {
+    const s = registre[id];
+    if (!s || id === 'prototype') return;
+    const o = parOrganisme.get(s.organisme) || { organisme: s.organisme, court: organismeCourt(donnees, s.organisme), enregistrements: 0, verifications: 0 };
+    o[k]++;
+    parOrganisme.set(s.organisme, o);
+  };
+  for (const { enr } of enregistrementsDuDiagramme(donnees)) {
+    compter(enr.source, 'enregistrements');
+    for (const v of verificationsDe(enr)) compter(v.source, 'verifications');
+  }
+  const classes = [...parOrganisme.values()].filter(o => o.enregistrements > 0)
+    .sort((a, b) => b.enregistrements - a.enregistrements || a.court.localeCompare(b.court, 'fr'));
+  const tous = new Set(Object.entries(registre).filter(([id]) => id !== 'prototype').map(([, s]) => s.organisme));
+  return { principales: classes.slice(0, n), autres: tous.size - Math.min(n, classes.length) };
+}
+
+// Ligne « Sources : … » du diagramme et de la légende des images exportées,
+// produite à partir du registre : principales sources, puis renvoi.
+export function ligneSources(donnees, n = 6) {
+  const { principales, autres } = sourcesPrincipales(donnees, n);
+  const noms = principales.map(o => (o.court === 'DREES' && donnees.agregats ? `DREES (édition ${donnees.agregats.edition_drees})` : o.court));
+  return { noms, autres, texte: `Sources\u00a0: ${noms.join(', ')}${autres ? ` et ${autres} autres organismes` : ''}` };
+}
 
 // Description d'un enregistrement à partir de son chemin dans les données.
 export function decrireChemin(chemin, donnees) {
@@ -172,6 +233,27 @@ export function assemblerSourcesMethodes(donnees) {
   }
   const decompte = { total: enregistrements.length, parStatut, controles, nonControles: enregistrements.length - controles };
 
+  // Sources de vérification : chiffres vérifiés par chaque source, et liste des
+  // chiffres vérifiés (source initiale, sources de vérification, nature du contrôle).
+  const verifies = {};
+  const verifications = [];
+  for (const e of enregistrements) {
+    const v = verificationsDe(e.enr);
+    if (!v.length) continue;
+    for (const x of v) verifies[x.source] = (verifies[x.source] || 0) + 1;
+    verifications.push({ chemin: e.chemin, libelle: e.libelle, annees: e.annees, statut: e.enr.statut, source: e.enr.source, verifications: v });
+  }
+  // regroupées par libellé et par source initiale, comme les chiffres du registre
+  const verificationsGroupees = [];
+  for (const v of verifications) {
+    const cle = v.libelle + '|' + v.source + '|' + v.verifications.map(x => x.source).join(',');
+    let g = verificationsGroupees.find(x => x.cle === cle);
+    if (!g) verificationsGroupees.push(g = { cle, libelle: v.libelle, source: v.source, annees: new Set(), nb: 0, verifications: v.verifications });
+    v.annees.forEach(a => g.annees.add(a));
+    g.nb++;
+  }
+  const citesEcarts = sourcesDesEcarts(donnees);
+
   // Chiffres qui dépendent de chaque source, regroupés par libellé.
   const sources = Object.entries(registre).map(([id, s]) => {
     const dependants = enregistrements.filter(e => e.enr.source === id);
@@ -189,9 +271,9 @@ export function assemblerSourcesMethodes(donnees) {
     for (const e of dependants) { statuts[e.enr.statut]++; if (!e.enr.date_controle) nonControles++; }
     return {
       id,
-      libelle: s.libelle, organisme: s.organisme, titre: s.titre, edition: s.edition || null, url: s.url || null,
+      libelle: s.libelle, organisme: s.organisme, organismeCourt: organismeCourt(donnees, s.organisme), titre: s.titre, edition: s.edition || null, url: s.url || null,
       dateConsultation: s.date_consultation || null, note: s.note || null,
-      enregistrements: dependants.length, parStatut: statuts, nonControles,
+      enregistrements: dependants.length, verifie: verifies[id] || 0, ecarts: citesEcarts[id] || 0, parStatut: statuts, nonControles,
       chiffres: [...groupes.values()].map(g => ({
         libelle: g.libelle, annees: [...g.annees].sort(), statut: plusFaible(g.statuts), nonControles: g.nonControles, nb: g.nb,
       })),
@@ -215,10 +297,14 @@ export function assemblerSourcesMethodes(donnees) {
     .filter(e => !e.enr.date_controle)
     .map(({ chemin, enr, libelle, annees }) => ({ chemin, libelle, annees, statut: enr.statut, source: enr.source }));
 
-  // Sources du registre qu'aucun chiffre n'utilise (textes de fiches seulement).
+  // Sources du registre qu'aucun chiffre n'utilise (textes de fiches, vérifications, écarts).
   const sansChiffre = sources.filter(s => s.enregistrements === 0).map(s => s.id);
 
-  return { decompte, sources, derivees, nonControlees, sansChiffre };
+  return {
+    decompte, sources, derivees, nonControlees, sansChiffre,
+    verifications: verificationsGroupees.map(({ cle, annees, ...g }) => ({ ...g, annees: [...annees].sort() })),
+    nbVerifies: verifications.length,
+  };
 }
 
 // Valeurs lues dans les données pour les textes de la documentation : la note
@@ -245,5 +331,61 @@ export function valeursDocumentation(donnees, formaterMontant) {
   if (anneesProfils.length) v['annee-profils'] = String(Math.max(...anneesProfils));
   const provisoires = annees.filter(a => ag.annees[a].donnees_provisoires);
   v['annees-provisoires'] = provisoires.join(', ');
+  // registre des sources (version 0.28.0) : nombres et noms lus dans data/sources.json
+  if (donnees.sources && donnees.sources.sources) {
+    const R = Object.entries(donnees.sources.sources).filter(([id]) => id !== 'prototype');
+    const organismes = [...new Set(R.map(([, s]) => s.organisme))];
+    const { principales } = sourcesPrincipales(donnees);
+    const lister = noms => (noms.length > 1 ? noms.slice(0, -1).join(', ') + ' et ' + noms[noms.length - 1] : noms.join(''));
+    v['nb-sources'] = String(R.length);
+    v['nb-organismes'] = String(organismes.length);
+    v['sources-principales'] = lister(principales.map(o => o.court));
+    const examines = ['DREES', 'CCSS', 'Insee'];
+    v['autres-organismes'] = lister(organismes.map(n => organismeCourt(donnees, n)).filter(c => !examines.includes(c)).sort((a, b) => a.localeCompare(b, 'fr')));
+  }
+  if (donnees.ecarts) v['nb-ecarts'] = String(donnees.ecarts.points.length);
   return v;
+}
+
+// Années couvertes par un enregistrement (sans chemin) : null s'il n'en a pas.
+const anneesEnr = enr => (enr.par_annee ? Object.keys(enr.par_annee) : enr.annee != null ? [String(enr.annee)] : null);
+
+// Sources de vérification des chiffres d'un bloc du diagramme pour une année
+// (fiche du bloc) : enregistrements des organismes et des ensembles rattachés
+// au bloc, de ses modes de rémunération et de son financement.
+// Renvoie [{ source, libelle, url, controles: [texte] }], sources du registre seulement.
+export function verificationsDuBloc(donnees, id, annee) {
+  const O = donnees.organismes || {}, C = donnees.consommation || {};
+  const racines = [];
+  const rattache = x => (x.noeuds || []).includes(id) || x.noeud_detail === id;
+  const orgs = new Set((O.organismes || []).filter(rattache).map(o => o.id));
+  for (const g of [...(C.detail_financeurs || []), ...(C.detail_offreurs || [])]) for (const m of g.membres || []) {
+    if (m.id !== id) continue;
+    if (m.organisme) orgs.add(m.organisme);
+    for (const o of m.organismes || []) orgs.add(o);
+  }
+  for (const o of O.organismes || []) if (orgs.has(o.id)) racines.push(o);
+  for (const e of O.ensembles || []) if (rattache(e)) racines.push(e);
+  for (const g of (C.modes_remuneration && C.modes_remuneration.groupes) || []) if (g.offreur === id) racines.push(g);
+  const o = (C.offreurs || []).find(x => x.id === id);
+  if (o) racines.push(o.financement);
+  return regrouperVerifications(donnees, racines.flatMap(r => listerEnregistrements(r).map(x => x.enr)), annee);
+}
+
+// Sources de vérification d'enregistrements donnés, pour une année (null : toutes).
+export function regrouperVerifications(donnees, enregistrements, annee = null) {
+  const registre = donnees.sources.sources;
+  const parSource = new Map();
+  for (const enr of enregistrements) {
+    const a = anneesEnr(enr);
+    if (annee != null && a && !a.includes(String(annee))) continue;
+    for (const v of verificationsDe(enr)) {
+      const s = registre[v.source];
+      if (!s) continue;
+      const x = parSource.get(v.source) || { source: v.source, libelle: s.libelle, url: s.url || null, controles: [] };
+      if (v.controle && !x.controles.includes(v.controle)) x.controles.push(v.controle);
+      parSource.set(v.source, x);
+    }
+  }
+  return [...parSource.values()];
 }

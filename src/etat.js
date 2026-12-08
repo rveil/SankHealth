@@ -171,7 +171,7 @@ export function lireEtat(chaine, modele, parcours = [], organismes = []) {
     if (e.perimetre !== 'csbm') e.entite = modele.FINANCEURS_NIV.racineDe(e.entite);
     else e.isoler = true;
   }
-  // financeur détaillé masqué de l'arborescence (« amo », version 0.28.0) :
+  // financeur détaillé masqué de l'arborescence (« amo », version 0.29.0) :
   // zoomé, c'est le zoom de son financeur du diagramme (anciens liens)
   const FN = modele.FINANCEURS_NIV;
   if (e.isoler && FN && FN.transparent(e.entite)) e.entite = FN.racineDe(e.entite);

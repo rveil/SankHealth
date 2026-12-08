@@ -71,7 +71,7 @@ export function creerNiveauxFinanceurs(donnees, M) {
   const noeud = id => NOEUDS[id] || null;
   // Parent dans les données (nœud décomposé pour faire apparaître id), et
   // parent visible dans l'arborescence : un financeur détaillé dont le groupe
-  // porte « masquer_parent » (la Sécurité sociale, version 0.28.0, quasi égale à
+  // porte « masquer_parent » (la Sécurité sociale, version 0.29.0, quasi égale à
   // « Sécurité sociale, État et collectivités ») n'est pas un niveau : ses
   // composantes se rangent directement sous le financeur du diagramme.
   const parentDonnees = id => (NOEUDS[id] ? NOEUDS[id].parent : null);

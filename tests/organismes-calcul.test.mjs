@@ -74,7 +74,7 @@ test('organismes complémentaires : mêmes champs, somme exacte, comptes de la D
     const familles = g.lignes.filter(l => l.type === 'famille_complementaires');
     assert.equal(familles.length, 3);
     assert.ok(Math.abs(g.ecartRepartition) < 1e-5, `${annee} : ${g.ecartRepartition}`);
-    // principaux organismes (0.28.0) : détaillent leur famille, hors somme ; part de la famille × montant de la famille, estimé
+    // principaux organismes (0.29.0) : détaillent leur famille, hors somme ; part de la famille × montant de la famille, estimé
     for (const l of g.lignes.filter(x => x.type === 'organisme_complementaire')) {
       assert.equal(l.inclusDansSomme, false, `${annee} ${l.id}`);
       if (!l.montantRapporte) continue;

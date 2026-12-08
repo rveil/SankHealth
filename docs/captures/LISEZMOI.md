@@ -121,12 +121,12 @@ Dossier `financeurs/`, produit par `node outils/captures-financeurs.mjs` (échel
 
 | Fichier | Vue |
 |---|---|
-| `<largeur>-1-securite-sociale` | Zoom sur « Sécurité sociale, État et collectivités » (version 0.28.0, sans le niveau « Sécurité sociale ») : régime général, régimes agricoles (MSA), régimes spéciaux, État et collectivités, en nuances de la couleur du financeur (`?entite=secu&isoler=1`). |
+| `<largeur>-1-securite-sociale` | Zoom sur « Sécurité sociale, État et collectivités » (version 0.29.0, sans le niveau « Sécurité sociale ») : régime général, régimes agricoles (MSA), régimes spéciaux, État et collectivités, en nuances de la couleur du financeur (`?entite=secu&isoler=1`). |
 | `<largeur>-2-regimes-speciaux-fiche` | Zoom sur les régimes spéciaux, SNCF sélectionnée : fiche (statut estimé, méthode, lien vers la fiche de l'organisme) (`?entite=amo_rs&isoler=1&selection=amo_rs_sncf`). |
 | `<largeur>-3-complementaires` | Zoom sur les organismes complémentaires : mutuelles, institutions de prévoyance, entreprises d'assurance (`?entite=amc&isoler=1`). |
 | `1440-4-msa`, `1440-5-etat-ame` | Régimes agricoles (exploitants sélectionnés) ; État et collectivités (AME sélectionnée, reste par différence). |
 | `1440-8-regime-general-atmp`, `1024-8-regime-general-atmp`, `telephone-4-regime-general` | Régime général par branche (version 0.27.0) : branche maladie et AT-MP, fiche de l'AT-MP (statut calculé, répartition par bloc) (`?entite=amo_rg&isoler=1&selection=amo_rg_atmp`). |
-| `1440-9-institutions-prevoyance`, `1024-9-institutions-prevoyance`, `telephone-5-mutuelles` | Principaux organismes complémentaires (version 0.28.0) : institutions de prévoyance (Malakoff Humanis Prévoyance sélectionnée, fiche avec la clause de reproduction), mutuelles au téléphone. |
+| `1440-9-institutions-prevoyance`, `1024-9-institutions-prevoyance`, `telephone-5-mutuelles` | Principaux organismes complémentaires (version 0.29.0) : institutions de prévoyance (Malakoff Humanis Prévoyance sélectionnée, fiche avec la clause de reproduction), mutuelles au téléphone. |
 | `1440-6-fenetre-financeurs` | Fenêtre du bouton « i » des financeurs : quatre niveaux, montants, niveaux en attente de données (`?panneau=colonne-financeurs`). |
 | `1440-7-editorial-regimes-speciaux` | Régimes spéciaux, style éditorial. |
 | `telephone-1-securite-sociale`, `telephone-2-regimes-speciaux`, `telephone-3-fiche-ame` | Téléphone : zooms et fiche de l'AME dépliée. |

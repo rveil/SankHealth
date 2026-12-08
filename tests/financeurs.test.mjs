@@ -42,7 +42,7 @@ test('données : arborescence décidée, parents connus, identifiants uniques, a
   for (const a of ANNEES) assert.deepEqual(F.membresAnnee('amo_rs', a).tous.map(m => m.id), ['amo_rs_sncf', 'amo_rs_cnmss', 'amo_rs_mines', 'amo_rs_crpcen', 'amo_rs_enim', 'amo_rs_ratp', 'amo_rs_cavimac'], `${a}`);
   assert.deepEqual(F.membresAnnee('etat', 2025).tous.map(m => m.id), ['etat_ame', 'etat_autres']);
   assert.deepEqual(F.membresAnnee('amc', 2025).tous.map(m => m.id), ['amc_mutuelles', 'amc_ip', 'amc_ea']);
-  // principaux organismes complémentaires (0.28.0) ; Klesia Prévoyance sans montant en 2021 : dans « Autres »
+  // principaux organismes complémentaires (0.29.0) ; Klesia Prévoyance sans montant en 2021 : dans « Autres »
   assert.deepEqual(F.membresAnnee('amc_mutuelles', 2025).tous.map(m => m.id), ['amc_mut_harmonie', 'amc_mut_autres']);
   assert.deepEqual(F.membresAnnee('amc_ea', 2025).tous.map(m => m.id), ['amc_ea_axa', 'amc_ea_autres']);
   assert.deepEqual(F.membresAnnee('amc_ip', 2025).tous.map(m => m.id), ['amc_ip_btp', 'amc_ip_malakoff', 'amc_ip_ag2r', 'amc_ip_klesia', 'amc_ip_autres']);
@@ -172,7 +172,7 @@ test('AT-MP du régime général : soins de la CCSS (fiche 4.4), par bloc établ
 
 test('navigation : zoom sur chaque niveau, sélection, fil d’Ariane, Échap, ouverture', () => {
   const vue = e => grapheDeLaVue(modele, { ...DEF, ...e });
-  // depuis la version 0.28.0, « secu » montre directement les groupes de régimes et l'État (la Sécurité sociale n'est plus un niveau)
+  // depuis la version 0.29.0, « secu » montre directement les groupes de régimes et l'État (la Sécurité sociale n'est plus un niveau)
   const composantes = p => (p === 'secu' ? [...F.membresAnnee('amo', DEF.year).tous.map(m => m.id), 'etat'] : F.membresAnnee(p, DEF.year).tous.map(m => m.id));
   for (const p of ['secu', 'amc', 'etat', 'amo_rg', 'amo_msa', 'amo_rs', 'amc_mutuelles', 'amc_ip', 'amc_ea']) {
     assert.ok(aDesComposantes(modele, p, 'csbm'), p);
@@ -259,7 +259,7 @@ test('fenêtre « i », « Explorer », fiche, export CSV', () => {
     const secu = c.groupes[0].noeuds.find(n => n.id === 'secu'), amc = c.groupes[0].noeuds.find(n => n.id === 'amc');
     assert.equal(secu.niveaux, 3);
     assert.deepEqual(secu.enfants.map(e => e.id), ['amo_rg', 'amo_msa', 'amo_rs', 'etat']);
-    assert.equal(amc.niveaux, 3, 'famille, puis principaux organismes (0.28.0)');
+    assert.equal(amc.niveaux, 3, 'famille, puis principaux organismes (0.29.0)');
   }
   // « Explorer » : chaque composante, sous son parent, sélectionnée dans son zoom ; recherche
   const ix = indexDesEntites(modele, donnees, DEF.year);
@@ -401,7 +401,7 @@ test('navigateur : zoom par clics, fiche d’une composante, fenêtre « i », a
       await page.keyboard.press('Escape');
       await page.waitForURL(/entite=secu&isoler=1&detailler=1&selection=amo_msa/);
     });
-    await t.test('survol suspendu après un zoom, tant que la souris reste sur le bloc où elle a atterri (0.28.0)', async () => {
+    await t.test('survol suspendu après un zoom, tant que la souris reste sur le bloc où elle a atterri (0.29.0)', async () => {
       await page.goto(env.adresse);
       await page.waitForSelector('[data-noeud="secu"]');
       await dessinAJour(page);

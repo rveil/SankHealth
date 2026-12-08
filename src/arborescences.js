@@ -101,7 +101,7 @@ function financeurs(modele, b) {
     if (!n) continue;
     let enfants = [], decoupage = null;
     if (b.perimetre === 'csbm' && f.composantes.length > 1) {
-      // un financeur détaillé masqué (Sécurité sociale, version 0.28.0) cède la place à ses composantes
+      // un financeur détaillé masqué (Sécurité sociale, version 0.29.0) cède la place à ses composantes
       enfants = f.composantes.filter(c => det.nodes[c]).flatMap(c => {
         const s = sousNiveaux(c);
         if (F && F.transparent(c)) { decoupage = s.decoupage; return s.enfants; }
