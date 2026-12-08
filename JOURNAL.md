@@ -2,6 +2,10 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.38.2 — 8 décembre 2026
+
+Feuille de route (documentation seulement ; site inchangé) : le lot 1 (exports) reprend le cadrage des images PNG et SVG, mal cadrées (ligne de sources coupée à droite, largeur de la fenêtre au lieu de celle du dessin, ni marge ni titre).
+
 ## 0.38.1 — 8 décembre 2026
 
 Feuille de route des fonctionnalités (documentation seulement ; site inchangé).
