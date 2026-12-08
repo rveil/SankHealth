@@ -30,6 +30,9 @@ Inventaire : 16 points en quatre séries (données et méthodes ; sources et lib
 | 8 déc. 2026 | Libellés courts « Malakoff Humanis », « Autres IP », « Autres assurances » | 0.29.0 | « Autres IP » devient « Autres inst. de prévoyance » ; les deux autres sont validés | Fait ici : `data/consommation.json` (reste `amc_ip_autres`, champ `court`) ; 384 tests passent. À faire : régénérer les captures `docs/captures/financeurs/` concernées. |
 | 8 déc. 2026 | Vue détaillée des financeurs : « Sécurité sociale » et « État et collectivités » gardés ; zoomer sur « Sécurité sociale » ouvre le zoom du financeur entier, État compris | 0.29.0 | Validé tel quel | Rien. |
 | 8 déc. 2026 | Libellé du premier niveau de la fenêtre « i » des financeurs ; survol suspendu aussi après un changement de niveau au clavier | 0.29.0 | Validés tels quels | Rien. |
+| 8 déc. 2026 | Noms harmonisés des sources (« Assurance Maladie », « CCSS », « PLFSS (DSS, DGOS) ») ; six organismes dans la ligne « Sources », quatre dans la légende des images exportées | 0.28.0 | Validé tel quel | Rien. |
+| 8 déc. 2026 | Page « Écarts et incohérences » : choix, rubrique et formulation des douze points | 0.28.0 | Validé tel quel ; le point AME reste « à vérifier » auprès de la DREES (l'hypothèse f120 / f110 validée en série 1 est une hypothèse de travail) | Rien. Les fiches AME et `etat_autres` listent déjà leurs « Écarts signalés » : les points 3 et 4 de la liste « À faire » peuvent s'appuyer sur ces points plutôt que les répéter. |
+| 8 déc. 2026 | CSBM et DCSi 2023 du prototype gardées comme comparaison (estimation) ; un rapprochement avec un autre champ compte comme vérification ; interlocuteurs proposés (DREES, DSS, ATIH, Assurance Maladie) | 0.28.0 | Validés ; la nature du contrôle déjà affichée suffit ; les demandes aux interlocuteurs seront faites par l'auteur | Rien. |
 
 ## À faire (session principale)
 
@@ -46,4 +49,6 @@ Inventaire : 16 points en quatre séries (données et méthodes ; sources et lib
 
 ## Points reportés
 
-Aucun. Les points suivants restent ouverts par décision, en attente d'une source ou d'une recherche : marge des grossistes-répartiteurs (fiche gardée à valider), implémentation des structures d'exercice coordonné (recherche en cours), avis du juriste sur les clauses de reproduction (ATIH, CHU, SFCR).
+- Montants non contrôlés de la 0.28.0 : trois sources ajoutées pour les écarts (fiche 10 des comptes de la santé, édition 2025 ; jeu « Partage volume/prix », édition 2026 ; Cour des comptes, premier recours, 2024), dont les extraits sont restés dans la branche de recherche sur l'exercice coordonné, et montant facturé de l'AME 2023 cité sans extrait. Question laissée sans réponse par l'auteur : à reposer (proposition : rapatrier les extraits et ajouter les tests de transcription).
+
+Restent par ailleurs ouverts par décision, en attente d'une source ou d'une recherche : marge des grossistes-répartiteurs (fiche gardée à valider), implémentation des structures d'exercice coordonné (recherche en cours), avis du juriste sur les clauses de reproduction (ATIH, CHU, SFCR, Malakoff Humanis).
