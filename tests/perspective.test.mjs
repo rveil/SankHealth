@@ -95,7 +95,10 @@ test('recherche : synonymes courants, accents et casse ignorés', () => {
   const premier = q => (rechercher(ix, q)[0] || {}).id;
   const ids = q => rechercher(ix, q).map(e => e.id);
   assert.ok(['mk', 'profession.kines'].includes(premier('kiné')));
-  assert.equal(premier('mutuelles'), 'amc');
+  assert.equal(premier('mutuelles'), 'amc_mutuelles');
+  assert.equal(premier('complémentaires'), 'amc');
+  assert.equal(premier('AME'), 'etat_ame');
+  assert.equal(premier('régimes spéciaux'), 'amo_rs');
   assert.equal(premier('IJ'), 'ij');
   assert.equal(premier('Reste à charge'), 'menages');
   assert.ok(ids('hopital').includes('agg_es_pub'));

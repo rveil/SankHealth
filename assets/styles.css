@@ -230,6 +230,7 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 .hf-explorer-ligne button:hover { background: var(--bg2); }
 .hf-explorer-ligne.sous button { padding-left: 22px; font-size: 13px; }
 .hf-explorer-ligne.sous2 button { padding-left: 38px; font-size: 12.5px; }
+.hf-explorer-ligne.sous3 button { padding-left: 54px; font-size: 12.5px; }
 .hf-explorer-ligne .type { color: var(--muted); font-size: 12px; }
 .hf-explorer-ligne .montant { font-weight: 700; text-align: right; }
 .hf-explorer-ligne .part { color: var(--muted); font-size: 12px; text-align: right; }
@@ -596,6 +597,7 @@ button.hf-arbre-ligne:hover { background: var(--bg2); }
 .hf-arbre-noeud.niveau0 > .hf-arbre-ligne .nom { font-weight: 600; }
 .hf-arbre-noeud.niveau1 > .hf-arbre-ligne { font-size: 13px; padding: 5px 6px; }
 .hf-arbre-noeud.niveau2 > .hf-arbre-ligne { font-size: 12.5px; padding: 3px 6px; }
+.hf-arbre-noeud.niveau3 > .hf-arbre-ligne { font-size: 12.5px; padding: 3px 6px; }
 .hf-arbre-ligne .decoupage, .hf-arbre-ligne .repere { color: var(--muted); font-size: 12px; font-weight: 400; }
 .hf-arbre-ligne .repere { text-align: right; white-space: nowrap; }
 .hf-arbre-ligne .montant { font-weight: 700; text-align: right; }

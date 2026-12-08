@@ -241,7 +241,10 @@ test('hiérarchie : fil d’Ariane et détail de chaque niveau', () => {
   assert.equal(N.detailDe('agg_transport').parentMembres, 'transports');
   assert.equal(N.detailDe('ch').parentMembres, 'ch');
   assert.equal(N.detailDe('ch_moins_20'), null);
-  assert.equal(N.detailDe('amo'), null, 'la commande « Détailler » ne vaut que pour les offreurs');
+  // depuis la version 0.25.0, les financeurs détaillés se décomposent aussi, en CSBM seulement
+  assert.equal(N.detailDe('amo').financeur, 'amo');
+  assert.equal(N.detailDe('amo', 'dcsi'), null);
+  assert.equal(N.detailDe('menages'), null);
 });
 
 test('vues isolées : famille regroupée, détaillée par type, offreur détaillé, membre', () => {

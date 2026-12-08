@@ -643,7 +643,7 @@ export class App extends Component {
   nodeColor(n) {
     if (this.couleurs && this.couleurs[n.id]) return this.couleurs[n.id];
     const M = this.props.modele;
-    if (n.kind === 'financeur') { const f = M.FINANCEURS.find(x => x.id === n.id); return f ? f.color : '#888'; }
+    if (n.kind === 'financeur') { const f = M.FINANCEURS.find(x => x.id === n.id); return f ? f.color : n.color || '#888'; }
     if (n.kind === 'dest' || n.kind === 'ecart') return (M.GROUPS[n.group] || {}).color || '#888';
     return n.color || (M.CATS[n.cat] || {}).color || '#888';
   }

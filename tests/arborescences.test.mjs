@@ -48,12 +48,13 @@ test('colonnes : contenu pour chaque année et chaque périmètre, sans erreur',
 test('arborescences : niveaux, montants et blocs de la colonne (CSBM)', () => {
   const b = base('csbm');
   const g = M.buildGraph(b.year, { perimetre: 'csbm' });
-  // financeurs : la Sécurité sociale se décompose (deux niveaux)
+  // financeurs : la Sécurité sociale se décompose (quatre niveaux depuis la
+  // version 0.25.0 : composante, groupe de régimes, régime)
   const fin = contenuColonne(M, b, 'financeurs');
-  assert.deepEqual(fin.niveaux, ['financeur', 'composante']);
+  assert.deepEqual(fin.niveaux, ['financeur', 'composante ou famille de complémentaires', 'groupe de régimes ou dispositif', 'régime']);
   const secu = fin.groupes[0].noeuds.find(n => n.id === 'secu');
   assert.deepEqual(secu.enfants.map(e => e.id), ['amo', 'etat']);
-  assert.equal(secu.niveaux, 2);
+  assert.equal(secu.niveaux, 4);
   assert.ok(proche(secu.enfants.reduce((s, e) => s + e.montant, 0), secu.montant));
   // offreurs : chaque famille du diagramme, trois niveaux pour les hôpitaux publics
   const off = contenuColonne(M, b, 'offreurs');

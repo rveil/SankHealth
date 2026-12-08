@@ -134,7 +134,9 @@ export function contraintesDeLaVue(g, modele, { financeur, famille, offreurs, en
   const cs = [];
   const nodes = Object.values(g.nodes);
   if (financeur) {
-    const ok = id => (financeur === 'secu' ? !!modele.SECU_SET[id] : id === financeur);
+    // un financeur couvre ses composantes (financeurs détaillés, niveaux de financeurs.js)
+    const F = modele.FINANCEURS_NIV;
+    const ok = id => id === financeur || (financeur === 'secu' && !!modele.SECU_SET[id]) || !!(F && F.racineDe(id) === financeur);
     cs.push(new Set(nodes.filter(n => n.kind === 'financeur' && ok(n.id)).map(n => n.id)));
   }
   if (famille) cs.push(new Set(nodes.filter(n => n.kind === 'dest' && n.group === famille).map(n => n.id)));

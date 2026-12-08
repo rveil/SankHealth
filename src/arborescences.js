@@ -77,23 +77,44 @@ export function contenuColonne(modele, etat, colonne) {
 const grapheAgrege = (modele, b) => modele.buildGraph(b.year, { perimetre: b.perimetre });
 const grapheDetaille = (modele, b) => modele.buildGraph(b.year, { perimetre: b.perimetre, detailFin: b.perimetre === 'csbm', detailOff: b.perimetre !== 'ondam', detailDest: b.perimetre === 'csbm' });
 
-// ----- Financeurs : financeur › composante (CSBM) -----
+// ----- Financeurs : financeur › composante › … (CSBM) -----
+// Depuis la version 0.25.0, les composantes des financeurs détaillés
+// (src/financeurs.js) : groupes de régimes et régimes, AME, familles
+// d'organismes complémentaires ; autant de niveaux que les données en ont
+// pour l'année. Un reste (« Autres », par différence) n'est pas cliquable
+// s'il n'a pas de fiche propre.
 function financeurs(modele, b) {
   const agr = grapheAgrege(modele, b), det = grapheDetaille(modele, b);
+  const F = b.perimetre === 'csbm' ? modele.FINANCEURS_NIV : null;
+  const sousNiveaux = id => {
+    const d = F && F.membresAnnee(id, b.year);
+    if (!d) return { enfants: [], decoupage: null };
+    const enfants = d.tous.map(m => {
+      const s = sousNiveaux(m.id);
+      return noeud(m.id, m.libelle, F.montantAnnee(m.id, b.year), etatBloc(modele, b, m.id, id), s.enfants, { decoupage: s.decoupage });
+    }).filter(n => n.montant > 1e-9);
+    return { enfants, decoupage: d.groupe.libelle };
+  };
   const noeuds = [];
   for (const f of modele.FINANCEURS) {
     const n = agr.nodes[f.id];
     if (!n) continue;
-    const enfants = aDesComposantes(modele, f.id, b.perimetre)
-      ? f.composantes.filter(c => det.nodes[c]).map(c => noeud(c, det.nodes[c].label, det.nodes[c].value, etatBloc(modele, b, c, f.id)))
-      : [];
-    noeuds.push(noeud(f.id, n.label, n.value, etatBloc(modele, b, f.id, null), enfants));
+    let enfants = [], decoupage = null;
+    if (b.perimetre === 'csbm' && f.composantes.length > 1) {
+      enfants = f.composantes.filter(c => det.nodes[c]).map(c => {
+        const s = sousNiveaux(c);
+        return noeud(c, det.nodes[c].label, det.nodes[c].value, etatBloc(modele, b, c, f.id), s.enfants, { decoupage: s.decoupage });
+      });
+    } else ({ enfants, decoupage } = sousNiveaux(f.id));
+    noeuds.push(noeud(f.id, n.label, n.value, etatBloc(modele, b, f.id, null), enfants, { decoupage }));
   }
+  const attendus = F ? F.attendus().filter(x => x.attendus) : [];
   return {
-    colonne: 'financeurs', niveaux: b.perimetre === 'csbm' ? ['financeur', 'composante'] : ['financeur'],
+    colonne: 'financeurs', niveaux: F ? F.nomsNiveaux(b.year) : ['financeur'],
     intro: b.perimetre === 'ondam' ? 'En ONDAM, un seul financeur : les régimes obligatoires d’assurance maladie.'
-      : b.perimetre === 'csbm' ? 'Un financeur composé se décompose au zoom.' : 'En DCSi, les financeurs ne se décomposent pas.',
-    groupes: [{ titre: null, note: null, noeuds }], vide: null,
+      : b.perimetre === 'csbm' ? 'Un financeur qui a des composantes se décompose au zoom : Sécurité sociale par groupe de régimes puis par régime, État et collectivités (aide médicale de l’État et autres), organismes complémentaires par famille.'
+        : 'En DCSi, les financeurs ne se décomposent pas.',
+    groupes: [{ titre: null, note: attendus.length ? `Niveaux en attente de données : ${attendus.map(x => x.attendus).join(' ; ')}.` : null, noeuds }], vide: null,
   };
 }
 
