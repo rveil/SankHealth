@@ -2,6 +2,14 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.31.1 — 8 décembre 2026
+
+Contrôle des chiffres, septième et huitième lots, et décision de l'auteur sur les consommables (détail : `docs/controles/2026-12-08.md`).
+
+- **Part importée des dispositifs médicaux** sourcée par l'avis du CESE de 2015 (d'après l'étude PIPAME de 2011), déposé par l'auteur : valeur inchangée, statut estimé, contrôlée.
+- **Consommables médicaux** : la même part importée leur est appliquée, faute de source propre (décision de l'auteur), au lieu de l'hypothèse du prototype. Effet : importations estimées 2023 de 24,9 à 25,5 Md€ (2021 : 23,6 Md€ ; 2025 : 27,0 Md€), fourchettes ajustées ; aucun flux ni total du diagramme ne change.
+- **Restant non contrôlé** : un seul chiffre, l'archive des poids du prototype. Les nouveaux chiffres de la 0.31.0 (structures d'exercice coordonné) sont en cours de contrôle.
+
 ## 0.31.0 — 8 décembre 2026
 
 Structures d’exercice coordonné, selon l’arbitrage de l’auteur (`docs/arbitrages.md`, point 5 de la liste « À faire » ; note de recherche `docs/recherche/exercice-coordonne.md`, § 8.3, 8.5, 9.4 et 10). CSBM, totaux par financeur et ONDAM inchangés.
