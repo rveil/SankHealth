@@ -337,6 +337,7 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 }
 .hf-legende .titre { font-size: 11.5px; color: var(--muted); font-weight: 600; }
 .hf-sources { margin-left: auto; font-size: 11px; color: var(--muted); }
+.hf-sources a { color: inherit; text-decoration: underline; }
 .hf-legende-detail { display: grid; grid-template-columns: max-content 1fr; gap: 5px 14px; align-items: baseline; padding: 8px 0 3px; }
 .hf-legende .section { display: contents; }
 .hf-legende .elements { display: flex; flex-wrap: wrap; gap: 4px 14px; }
@@ -425,6 +426,14 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 .hf-fenetre .sources { display: flex; flex-direction: column; gap: 5px; }
 .hf-fenetre .sources a, .hf-fenetre .sources span { font-size: 12.5px; color: var(--accent); text-decoration: none; }
 .hf-fenetre .sources span { color: var(--muted); }
+/* version 0.28.0 : sources de vérification et écarts signalés (fiche) */
+.hf-fenetre .hf-verifications { margin-top: 8px; }
+.hf-fenetre .hf-verifie-titre { font-size: 12.5px; color: var(--muted); margin: 0 0 3px; }
+.hf-fenetre .hf-verifications ul, .hf-fenetre .hf-ecarts-signales ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
+.hf-fenetre .hf-verifications li, .hf-fenetre .hf-ecarts-signales li { font-size: 12.5px; }
+.hf-fenetre .hf-verifications a, .hf-fenetre .hf-ecarts-signales a { color: var(--accent); text-decoration: none; }
+.hf-fenetre .hf-verifications a:hover, .hf-fenetre .hf-ecarts-signales a:hover { text-decoration: underline; }
+.hf-fenetre .hf-verifications .hf-perspective-note { display: block; margin: 1px 0 0; }
 .hf-fenetre .limites { font-size: 13.5px; line-height: 1.55; color: var(--ink); margin: 0; padding-left: 18px; }
 .hf-fenetre .limites li { margin-bottom: 8px; }
 

@@ -30,7 +30,13 @@
         "source": "ccss_2022_09",
         "date_controle": "2026-12-06",
         "reference": "Tableau 1 « Réalisations dans le champ de l’ONDAM en 2021 », ligne « ONDAM TOTAL », colonne « Constat 2021 », p. 72 du PDF.",
-        "note": "ONDAM réalisé (constat de la Commission des comptes de la sécurité sociale), non l’objectif voté. Constat publié à l’automne 2022, seul disponible par sous-objectif ; la série révisée ultérieurement donne 239,8 Md€ (rapport de mai 2026, graphique 4, p. 18 du PDF, source DSS/SDEPF/6B). Comprend 18,3 Md€ de dépenses liées à la crise sanitaire (rapport de septembre 2022, p. 18 du PDF)."
+        "note": "ONDAM réalisé (constat de la Commission des comptes de la sécurité sociale), non l’objectif voté. Constat publié à l’automne 2022, seul disponible par sous-objectif ; la série révisée ultérieurement donne 239,8 Md€ (rapport de mai 2026, graphique 4, p. 18 du PDF, source DSS/SDEPF/6B). Comprend 18,3 Md€ de dépenses liées à la crise sanitaire (rapport de septembre 2022, p. 18 du PDF).",
+        "verifications": [
+          {
+            "source": "ccss_2026_05",
+            "controle": "Rapproché de la série révisée de l’ONDAM réalisé (graphique 4, p. 18 du PDF) : l’écart est cité dans la note ; le constat publié avec ses sous-objectifs est conservé."
+          }
+        ]
       },
       "financement_csbm": {
         "valeurs": {"amo": 173.4649, "etat": 1.891263, "amc": 28.065734, "menages": 17.650601},
@@ -103,7 +109,13 @@
         "source": "ccss_2023_09",
         "date_controle": "2026-12-06",
         "reference": "Tableau 1 « Réalisations dans le champ de l’ONDAM en 2022 », ligne « ONDAM TOTAL », colonne « Constat 2022 », p. 77 du PDF.",
-        "note": "ONDAM réalisé (constat de la Commission des comptes de la sécurité sociale), non l’objectif voté. Constat publié à l’automne 2023, seul disponible par sous-objectif ; la série révisée ultérieurement donne 246,9 Md€ (rapport de mai 2026, graphique 4, p. 18 du PDF, source DSS/SDEPF/6B). Comprend 11,7 Md€ de dépenses liées à la crise sanitaire (rapport de mai 2023, p. 14 du PDF)."
+        "note": "ONDAM réalisé (constat de la Commission des comptes de la sécurité sociale), non l’objectif voté. Constat publié à l’automne 2023, seul disponible par sous-objectif ; la série révisée ultérieurement donne 246,9 Md€ (rapport de mai 2026, graphique 4, p. 18 du PDF, source DSS/SDEPF/6B). Comprend 11,7 Md€ de dépenses liées à la crise sanitaire (rapport de mai 2023, p. 14 du PDF).",
+        "verifications": [
+          {
+            "source": "ccss_2026_05",
+            "controle": "Rapproché de la série révisée de l’ONDAM réalisé (graphique 4, p. 18 du PDF) : l’écart est cité dans la note ; le constat publié avec ses sous-objectifs est conservé."
+          }
+        ]
       },
       "financement_csbm": {
         "valeurs": {"amo": 181.212488, "etat": 1.488085, "amc": 28.808642, "menages": 18.345504},
@@ -176,7 +188,13 @@
         "source": "ccss_2024_10",
         "date_controle": "2026-12-06",
         "reference": "Tableau 1 « Réalisations dans le champ de l’ONDAM en 2023 », ligne « ONDAM TOTAL », colonne « Constat 2023, septembre 2024 », p. 63 du PDF.",
-        "note": "ONDAM réalisé (constat de la Commission des comptes de la sécurité sociale), non l’objectif voté. Constat actualisé en septembre 2024, publié à l’automne 2024, seul disponible par sous-objectif ; la série révisée ultérieurement donne 248,4 Md€ (rapport de mai 2026, graphique 4, p. 18 du PDF, source DSS/SDEPF/6B)."
+        "note": "ONDAM réalisé (constat de la Commission des comptes de la sécurité sociale), non l’objectif voté. Constat actualisé en septembre 2024, publié à l’automne 2024, seul disponible par sous-objectif ; la série révisée ultérieurement donne 248,4 Md€ (rapport de mai 2026, graphique 4, p. 18 du PDF, source DSS/SDEPF/6B).",
+        "verifications": [
+          {
+            "source": "ccss_2026_05",
+            "controle": "Rapproché de la série révisée de l’ONDAM réalisé (graphique 4, p. 18 du PDF) : l’écart est cité dans la note ; le constat publié avec ses sous-objectifs est conservé."
+          }
+        ]
       },
       "financement_csbm": {
         "valeurs": {"amo": 190.704463, "etat": 1.592339, "amc": 30.424876, "menages": 18.611994},
@@ -354,7 +372,13 @@
         "source": "ccss_2026_05",
         "reference": "Tableau 3 « Détail sur les dépenses de soins de ville en 2025 », ligne « Indemnités journalières », colonne « Constat comptable 2025 (mars 2026) », p. 83 du PDF (M€).",
         "date_controle": "2026-12-06",
-        "note": "Indemnités journalières comprises dans le sous-objectif « soins de ville », hors dépenses de crise, tous régimes ; constat le plus récent publié avec ce détail. Sert seulement d’assiette pour répartir ce sous-objectif entre ses postes. Le rapport d’octobre 2026 (p. 79 du PDF) signale une révision de −38 M€ des indemnités journalières 2025, sans redonner le détail des soins de ville."
+        "note": "Indemnités journalières comprises dans le sous-objectif « soins de ville », hors dépenses de crise, tous régimes ; constat le plus récent publié avec ce détail. Sert seulement d’assiette pour répartir ce sous-objectif entre ses postes. Le rapport d’octobre 2026 (p. 79 du PDF) signale une révision de −38 M€ des indemnités journalières 2025, sans redonner le détail des soins de ville.",
+        "verifications": [
+          {
+            "source": "ccss_2026_10",
+            "controle": "Rapport d’octobre 2026, p. 79 du PDF : révision des indemnités journalières 2025 signalée dans la note, sans nouveau détail des soins de ville."
+          }
+        ]
       }
     }
   }
