@@ -1,0 +1,241 @@
+===== SwissLife Prévoyance et Santé, SFCR 2023 (SLPS_2023.pdf), page 91 du PDF =====
+                                                                                                                                                                          Annexe                 91
+
+
+
+
+     S.05.01.02            Primes, sinistres et dépenses par ligne d’activité
+                     									
+                                                                                                                                                                                           		
+     au 31 décembre 2023                                       		
+                                                               Ligne d’activité pour: engagements d’assurance et de réassurance non-vie (assurance directe et réassurance proportionnelle acceptée)
+                                                                                                               Assurance                     Assurance
+                                                                                                 Assurance     de respon-          Autre     maritime,      Assurance       Assurance         Assu-
+                                                                                  Assurance       d’indem-         sabilité    assurance      aérienne        incendie      de respon-        rance
+                                                                    Assurance     de protec-       nisation           civile         des            et        et autres         sabilité   crédit et
+                                                                      des frais      tion du        des tra-         auto-      véhicules    transport     dommages               civile   caution-
+                                                                    médicaux          revenu       vailleurs       mobile       à moteur     insurance       aux biens        générale      nement
+
+     en milliers d’euros                                               C0010         C0020          C0030          C0040          C0050         C0060          C0070            C0080       C0090
+     PRIMES ÉMISES
+     Brut — Assurance directe                          R0110       1 275 819       164 398                0               0            0             0               0                0           0
+     Brut — Réassurance proportionnelle acceptée       R0120        161 689        173 420                0               0            0             0               0                0           0
+     Brut — Réassurance non proportionnelle
+     acceptée                                          R0130          n             n              n             n              n              n              n               n            n
+     Part des réassureurs                              R0140          48 021        18 749                0               0            0             0               0                0           0
+     Net                                               R0200      1 389 487        319 068                0               0            0             0               0                0           0
+     PRIMES ACQUISES
+     Brut — Assurance directe                          R0210      1 277 156        164 314                0               0            0             0               0                0           0
+     Brut — Réassurance proportionnelle acceptée       R0220        162 077        173 420                0               0            0             0               0                0           0
+     Brut — Réassurance non proportionnelle
+     acceptée                                          R0230          n             n              n             n              n              n              n               n            n
+     Part des réassureurs                              R0240          48 066        18 749                0               0            0             0               0                0           0
+     Net                                               R0300      1 391 168        318 984                0               0            0             0               0                0           0
+     CHARGE DES SINISTRES
+     Brut — Assurance directe                          R0310      1 006 972        133 044                0               0            0             0               0                0           0
+     Brut — Réassurance proportionnelle acceptée       R0320        100 716        108 942                0               0            0             0               0                0           0
+     Brut — Réassurance non proportionnelle
+     acceptée                                          R0330          n             n              n             n              n              n              n               n            n
+     Part des réassureurs                              R0340          35 929        10 739                0               0            0             0               0                0           0
+     Net                                               R0400      1 071 759        231 247                0               0            0             0               0                0           0
+     VARIATION DES AUTRES PROVISIONS TECHNIQUES
+     Brut — Assurance directe                          R0410
+
+     Brut — Réassurance proportionnelle acceptée       R0420
+
+     Brut — Réassurance non proportionnelle
+     acceptée                                          R0430          n             n              n             n              n              n              n               n            n
+     Part des réassureurs                              R0440
+
+     Net                                               R0500
+
+     Dépenses engagées                                 R0550        362 987         77 892                0              0             0             0               0                0           0
+     Solde – autres charges/revenus techniques         R1200          n             n              n             n              n              n              n               n            n
+     TOTAL DES CHARGES TECHNIQUES                      R1300          n             n              n             n              n              n              n               n            n
+
+
+
+
+        ﻿
+08.04.2024/11:03                                                          SwissLife Prévoyance et Santé – Rapport sur la solvabilité et la situation financière 2023
+
+===== SwissLife Prévoyance et Santé, SFCR 2023 (SLPS_2023.pdf), page 92 du PDF =====
+     92                    Annexe
+
+
+
+
+     S.05.01.02            Primes, sinistres et dépenses par ligne d’activité (suite)
+                     							
+                                                                                                                                                                                  		
+     au 31 décembre 2023                                         		  Ligne d’activité pour: engagements                                                                           		
+                                                                  d’assurance et de réassurance non-vie                                                                              		
+                                                                       (assurance directe et réassurance                    Ligne d’activité pour: réassurance non proportionnelle		
+                                                                              proportionnelle acceptée)                                                                  acceptée
+                                                                      Assurance                                                                       Assurance
+                                                                      de protec-                       Pertes                                          maritime,
+                                                                       tion juri-                 pécuniaires                                         aérienne et
+                                                                          dique     Assistance       diverses           Santé        Accidents         transport             Biens             Total
+
+     en milliers d’euros                                                 C0100         C0110          C0120         C0130               C0140             C0150             C0160            C0200
+     PRIMES ÉMISES
+     Brut — Assurance directe                            R0110                 0            0           655        n                  n                 n                 n               1 440 871
+     Brut — Réassurance proportionnelle acceptée         R0120                 0            0              0       n                  n                 n                 n                335 109
+     Brut — Réassurance non proportionnelle
+     acceptée                                            R0130          n             n             n
+     Part des réassureurs                                R0140                 0            0           500                                                                                 67 270
+     Net                                                 R0200                 0            0           155                                                                               1 708 710
+     PRIMES ACQUISES
+     Brut — Assurance directe                            R0210                 0            0           655        n                  n                 n                 n               1 442 124
+     Brut — Réassurance proportionnelle acceptée         R0220                 0            0              0       n                  n                 n                 n                335 497
+     Brut — Réassurance non proportionnelle
+     acceptée                                            R0230          n             n             n
+     Part des réassureurs                                R0240                 0            0           500                                                                                  67 315
+     Net                                                 R0300                 0            0           155                                                                               1 710 306
+     CHARGE DES SINISTRES
+     Brut — Assurance directe                            R0310                 0            0           236        n                  n                 n                 n               1 140 252
+     Brut — Réassurance proportionnelle acceptée         R0320                 0            0              0       n                  n                 n                 n                209 658
+     Brut — Réassurance non proportionnelle
+     acceptée                                            R0330          n             n             n
+     Part des réassureurs                                R0340                 0            0              8                                                                                46 676
+     Net                                                 R0400                 0            0           228                                                                               1 303 234
+     VARIATION DES AUTRES PROVISIONS TECHNIQUES
+     Brut — Assurance directe                            R0410                                                     n                  n                 n                 n
+     Brut — Réassurance proportionnelle acceptée         R0420                                                     n                  n                 n                 n
+     Brut — Réassurance non proportionnelle
+     acceptée                                            R0430          n             n             n
+     Part des réassureurs                                R0440
+
+     Net                                                 R0500
+
+     Dépenses engagées                                   R0550          n             n             n              n                  n                 n                 n                440 990
+     Solde – autres charges/revenus techniques           R1200          n             n             n              n                  n                 n                 n
+     TOTAL DES CHARGES TECHNIQUES                        R1300          n             n             n              n                  n                 n                 n                440 990
+
+
+
+
+        ﻿
+08.04.2024/11:03           SwissLife Prévoyance et Santé – Rapport sur la solvabilité et la situation financière 2023
+
+===== SwissLife Prévoyance et Santé, SFCR 2024 (SLPS_2024.pdf), page 92 du PDF =====
+                                                                                               Annexe
+
+
+
+
+     S.05.01.02 Primes, sinistres et dépenses par ligne d’activité
+                     									
+                                                                                                                                                                                         		
+     au 31 décembre 2024                                       		
+                                                               Ligne d’activité pour: engagements d’assurance et de réassurance non-vie (assurance directe et réassurance proportionnelle acceptée)
+                                                                                                               Assurance                     Assurance
+                                                                                                 Assurance     de respon-          Autre     maritime,      Assurance     Assurance           Assu-
+                                                                                  Assurance       d’indem-         sabilité    assurance      aérienne        incendie    de respon-          rance
+                                                                    Assurance     de protec-       nisation           civile         des            et        et autres       sabilité     crédit et
+                                                                      des frais      tion du        des tra-         auto-      véhicules    transport     dommages             civile     caution-
+                                                                    médicaux          revenu       vailleurs       mobile       à moteur     insurance       aux biens      générale        nement
+
+     en milliers d’euros                                               C0010         C0020           C0030         C0040          C0050         C0060          C0070          C0080         C0090
+     PRIMES ÉMISES
+     Brut — Assurance directe                           R0110     1 314 286        177 376                0               0            0             0               0              0             0
+     Brut — Réassurance proportionnelle acceptée       R0120         155 818       191 268                0               0            0             0               0              0             0
+     Brut — Réassurance non proportionnelle
+     acceptée                                          R0130        ¢ ¢ ¢ ¢ ¢ ¢ ¢ ¢ ¢
+     Part des réassureurs                              R0140          48 510        19 676                0               0            0             0               0              0             0
+     Net                                               R0200      1 421 593        348 968                0               0            0             0               0              0             0
+     PRIMES ACQUISES
+     Brut — Assurance directe                          R0210      1 314 205        177 278                0               0            0             0               0              0             0
+     Brut — Réassurance proportionnelle acceptée       R0220        155 637        191 268                0               0            0             0               0              0             0
+     Brut — Réassurance non proportionnelle
+     acceptée                                          R0230        ¢ ¢ ¢ ¢ ¢ ¢ ¢ ¢ ¢
+     Part des réassureurs                              R0240          48 496        19 676                0               0            0             0               0              0             0
+     Net                                               R0300      1 421 345        348 870                0               0            0             0               0              0             0
+     CHARGE DES SINISTRES
+     Brut — Assurance directe                          R0310      1 014 530        114 918                0               0            0             0               0              0             0
+     Brut — Réassurance proportionnelle acceptée       R0320          97 737       128 972                0               0            0             0               0              0             0
+     Brut — Réassurance non proportionnelle
+     acceptée                                          R0330        ¢ ¢ ¢ ¢ ¢ ¢ ¢ ¢ ¢
+     Part des réassureurs                              R0340          35 064          9 359               0               0            0             0               0              0             0
+     Net                                               R0400      1 077 203        234 532                0               0            0             0               0              0             0
+     VARIATION DES AUTRES PROVISIONS TECHNIQUES
+     Brut — Assurance directe                          R0410
+
+     Brut — Réassurance proportionnelle acceptée       R0420
+
+     Brut — Réassurance non proportionnelle
+     acceptée                                          R0430        ¢ ¢ ¢ ¢ ¢ ¢ ¢ ¢ ¢
+     Part des réassureurs                              R0440
+
+     Net                                               R0500
+
+     Dépenses engagées                                 R0550        350 372         82 370                0              0             0             0               0              0             0
+     Solde – autres charges/revenus techniques         R1200        ¢ ¢ ¢ ¢ ¢ ¢ ¢ ¢ ¢
+     TOTAL DES CHARGES TECHNIQUES                      R1300        ¢ ¢ ¢ ¢ ¢ ¢ ¢ ¢ ¢
+
+
+
+
+                                           Rapport sur la solvabilité et la situation financière 2024 – SwissLife Prévoyance et Santé
+04.04.2025/15:36
+                                                                                                92
+
+===== SwissLife Prévoyance et Santé, SFCR 2024 (SLPS_2024.pdf), page 93 du PDF =====
+                                                                                         Annexe
+
+
+
+
+     S.05.01.02 Primes, sinistres et dépenses par ligne d’activité (suite)
+                     							
+                                                                                                                                                                          		
+     au 31 décembre 2024                                     		  Ligne d’activité pour: engagements                                                                       		
+                                                              d’assurance et de réassurance non-vie                                                                          		
+                                                                   (assurance directe et réassurance                Ligne d’activité pour: réassurance non proportionnelle		
+                                                                          proportionnelle acceptée)                                                              acceptée
+                                                                  Assurance                                                                   Assurance
+                                                                  de protec-                           Pertes                                  maritime,
+                                                                   tion juri-                     pécuniaires                                 aérienne et
+                                                                      dique     Assistance           diverses   Santé        Accidents         transport             Biens             Total
+
+     en milliers d’euros                                             C0100         C0110              C0120     C0130           C0140             C0150             C0160            C0200
+     PRIMES ÉMISES
+     Brut — Assurance directe                        R0110                 0       9 671                645     ¢           ¢                 ¢                 ¢                 1 501 978
+     Brut — Réassurance proportionnelle acceptée     R0120                 0            0                  0    ¢           ¢                 ¢                 ¢                  347 086
+     Brut — Réassurance non proportionnelle
+     acceptée                                        R0130        ¢             ¢                 ¢
+     Part des réassureurs                            R0140                 0            0               500                                                                         68 687
+     Net                                             R0200                 0       9 670                145                                                                       1 780 377
+     PRIMES ACQUISES
+     Brut — Assurance directe                        R0210                 0       8 014                645     ¢           ¢                 ¢                 ¢                 1 500 142
+     Brut — Réassurance proportionnelle acceptée     R0220                 0            0                  0    ¢           ¢                 ¢                 ¢                  346 905
+     Brut — Réassurance non proportionnelle
+     acceptée                                        R0230        ¢             ¢                 ¢
+     Part des réassureurs                            R0240                 0            0               500                                                                         68 672
+     Net                                             R0300                 0       8 014                145                                                                       1 778 375
+     CHARGE DES SINISTRES
+     Brut — Assurance directe                        R0310                 0       4 128                222     ¢           ¢                 ¢                 ¢                 1 133 798
+     Brut — Réassurance proportionnelle acceptée     R0320                 0            0                  0    ¢           ¢                 ¢                 ¢                  226 709
+     Brut — Réassurance non proportionnelle
+     acceptée                                        R0330        ¢             ¢                 ¢
+     Part des réassureurs                            R0340                 0            0                  0                                                                        44 423
+     Net                                            R0400                  0       4 128                222                                                                       1 316 084
+     VARIATION DES AUTRES PROVISIONS TECHNIQUES
+     Brut — Assurance directe                        R0410                                                      ¢           ¢                 ¢                 ¢
+     Brut — Réassurance proportionnelle acceptée     R0420                                                      ¢           ¢                 ¢                 ¢
+     Brut — Réassurance non proportionnelle
+     acceptée                                        R0430        ¢             ¢                 ¢
+     Part des réassureurs                           R0440
+
+     Net                                             R0500
+
+     Dépenses engagées                               R0550        ¢             ¢                 ¢             ¢           ¢                 ¢                 ¢                  432 705
+     Solde – autres charges/revenus techniques       R1200        ¢             ¢                 ¢             ¢           ¢                 ¢                 ¢
+     TOTAL DES CHARGES TECHNIQUES                    R1300        ¢             ¢                 ¢             ¢           ¢                 ¢                 ¢                  432 705
+
+
+
+
+                                           Rapport sur la solvabilité et la situation financière 2024 – SwissLife Prévoyance et Santé
+04.04.2025/15:36
+                                                                                             93
