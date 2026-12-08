@@ -12,7 +12,7 @@ import { listerEnregistrements, datesConsultation } from '../src/donnees.js';
 import { STATUTS } from '../src/statut.js';
 import { lireExtrait } from '../outils/importer-drees.mjs';
 import {
-  construire, poidsHopitaux, partsGroupes, POIDS_PROTOTYPE, lireOc, EXTRAIT_OC, ANNEES_OC, NOMS_OC, AME, ANNEES, EDITIONS, BRANCHE, CNAM, REGIMES, TOTAUX_REGIMES, DOTATIONS, INVALIDITE, TOTAL_INVALIDITE,
+  construire, poidsHopitaux, partsGroupes, lireOc, EXTRAIT_OC, ANNEES_OC, NOMS_OC, AME, ANNEES, EDITIONS, BRANCHE, CNAM, REGIMES, TOTAUX_REGIMES, DOTATIONS, INVALIDITE, TOTAL_INVALIDITE,
   AUTONOMIE, ATIH, ATIH_2023, CATEGORIES_ATIH, FAMILLES_AMC, POSTES_AMC,
   SPECIALITES_2025, SPECIALISTES_TOTAL, PAGES_F12, GENERALISTES, POIDS_CHR, RECETTES_EPS, COMPOSITION_CHR, groupesFins, FICHES, APHP_CF,
   SPECIALITES_EDITIONS, valeurEdition, totalComparable, AMELI, honorairesAmeli, CLINIQUES_SPECIALISTES_2025, SPECIALISTES_2025_TOTAL, PREVENTION_2026,
@@ -128,14 +128,12 @@ test('sommes de parts : régimes, familles d’organismes complémentaires, cat�
     assert.ok(proche(s, 1, 1e-5), `catégories ${a} : ${s}`);
   }
   const h = ensemble('hopitaux_publics');
-  for (const [nom, enr] of [['poids avant', h.poids_avant], ['poids appliqués', h.poids_appliques]]) {
-    assert.ok(proche(Object.values(enr.valeurs).reduce((t, v) => t + v, 0), 1, 1e-5), nom);
-  }
-  // les poids appliqués portent sur les trois offreurs du secteur hospitalier public ; les poids
-  // d'avant le lot 5 gardent les cinq offreurs du prototype (aphp et autres_pub retirés en 0.9.0)
+  assert.ok(proche(Object.values(h.poids_appliques.valeurs).reduce((t, v) => t + v, 0), 1, 1e-5), 'poids appliqués');
+  // les poids appliqués portent sur les trois offreurs du secteur hospitalier public ; l'archive des
+  // poids du prototype (poids_avant) est retirée (décision de l'auteur, 8 décembre 2026)
+  assert.ok(!('poids_avant' in h), 'archive des poids du prototype retirée');
   const ids = C.offreurs.filter(o => o.drees && o.drees.poids).map(o => o.id).sort();
   assert.deepEqual(ids, ['ch', 'chu_chr', 'espic']);
-  assert.deepEqual(Object.keys(h.poids_avant.valeurs).sort(), Object.keys(POIDS_PROTOTYPE).sort());
   assert.deepEqual(Object.keys(h.poids_appliques.valeurs).sort(), ids);
 });
 

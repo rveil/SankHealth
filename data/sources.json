@@ -1060,6 +1060,15 @@
       "consultations": ["2026-12-07", "2026-12-08"],
       "note": "Usage confirmé par l’auteur (données ouvertes, Licence Ouverte / Etalab 2.0 ; aucune donnée du SNDS). Fichiers bruts lus en flux et non conservés ; agrégats sur les centres de santé (établissement exécutant de catégorie 2206) et les rémunérations de structure dans sources/open-damir/ (scripts, empreintes, synthèses par année ; voir LISEZMOI). Montants des remboursements traités dans l’année (mois de traitement), non de l’année de soins ; ni le type de centre, ni la part des complémentaires et des ménages n’y figurent."
     },
+    "igas_cpts_2026": {
+      "libelle": "IGAS — Communautés professionnelles territoriales de santé : changer de modèle pour en améliorer l’impact (novembre 2026)",
+      "organisme": "Inspection générale des affaires sociales (IGAS)",
+      "titre": "Communautés professionnelles territoriales de santé : changer de modèle pour en améliorer l’impact, rapport IGAS n° 2026-037R, novembre 2026 (publié le 7 décembre 2026)",
+      "edition": "Novembre 2026",
+      "url": "https://www.igas.gouv.fr/sites/igas/files/2026-12/Rapport%20CPTS%20-%20changer%20de%20mod%C3%A8le%20pour%20en%20am%C3%A9liorer%20l%27impact.pdf",
+      "date_consultation": "2026-12-08",
+      "note": "Enquête de l’IGAS auprès des CPTS (juillet 2026) : indemnisations et rémunérations des professionnels, 26 % des dépenses (note 72, p. 50 du PDF) ; professions des présidents de CPTS (p. 40) ; trésorerie, dépenses de fonctionnement et immobilier (p. 34 à 36). Extrait dans sources/igas/ (voir LISEZMOI). Signalé par l’auteur le 8 décembre 2026. Licence Etalab 2.0 (pied de page du site)."
+    },
     "igas_cds_2025": {
       "libelle": "IGAS — Évaluation du modèle économique des centres de santé pluriprofessionnels (annexes, 2025)",
       "organisme": "Inspection générale des affaires sociales (IGAS)",
