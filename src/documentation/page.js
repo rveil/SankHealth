@@ -8,6 +8,18 @@ import { rendreDecompte, rendreRegistre, rendreDerivees, rendreNonControlees, re
 import { assemblerEcarts } from '../ecarts.js';
 import { citer } from './citation.js';
 
+// Bandeau toujours visible (0.30.2) : les ancres s'arrêtent sous lui (hauteur
+// mesurée) ; au téléphone, l'onglet de la page est amené dans la ligne
+// d'onglets qui défile horizontalement.
+function ajusterBandeau() {
+  const entete = document.querySelector('.doc-entete');
+  if (entete) document.documentElement.style.setProperty('--hauteur-entete', entete.offsetHeight + 8 + 'px');
+  const liste = document.querySelector('.doc-nav ul'), courant = document.querySelector('.doc-nav [aria-current="page"]');
+  if (liste && courant && liste.scrollWidth > liste.clientWidth) liste.scrollLeft = courant.offsetLeft - (liste.clientWidth - courant.offsetWidth) / 2;
+}
+ajusterBandeau();
+addEventListener('resize', ajusterBandeau);
+
 function remplir(id, contenu) {
   const zone = document.getElementById(id);
   if (!zone) return;

@@ -16,11 +16,14 @@ body {
 a { color: var(--accent-fort); text-decoration-thickness: 1px; text-underline-offset: 2px; }
 a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 2px; }
-.evitement { position: absolute; left: 8px; top: -60px; background: var(--ink); color: #fff; padding: 8px 14px; z-index: 10; border-radius: 6px; }
+.evitement { position: absolute; left: 8px; top: -60px; background: var(--ink); color: #fff; padding: 8px 14px; z-index: 30; border-radius: 6px; }
 .evitement:focus { top: 8px; }
 
 /* ---- En-tête et navigation commune ---- */
-.doc-entete { background: var(--panel); border-bottom: 1px solid var(--line); }
+/* Bandeau toujours visible (version 0.30.2) : il reste en haut quand la page
+   défile ; les ancres s'arrêtent sous lui. */
+.doc-entete { background: var(--panel); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20; }
+html { scroll-padding-top: var(--hauteur-entete, 120px); }
 .doc-entete-interieur { max-width: 60rem; margin: 0 auto; padding: 14px 16px 0; }
 .doc-marque { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; justify-content: space-between; }
 .doc-marque .surtitre { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
@@ -91,6 +94,12 @@ summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
   h2 { font-size: 1.3rem; }
   .doc-nav a { padding: 12px 10px; }
   table { font-size: .88rem; }
+  /* téléphone : bandeau compact, onglets sur une ligne qui défile horizontalement */
+  .doc-entete-interieur { padding-top: 8px; }
+  .doc-marque .surtitre { display: none; }
+  .doc-nav ul { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-top: 2px; }
+  .doc-nav ul::-webkit-scrollbar { display: none; }
+  .doc-nav li { flex: none; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
 
@@ -100,6 +109,7 @@ summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
   body { background: #fff; font-size: 10.5pt; line-height: 1.4; color: #000; }
   .doc-nav, .doc-retour, .evitement, .essayer, .sommaire { display: none; }
   .doc-entete, .doc-pied { background: none; border: 0; }
+  .doc-entete { position: static; }
   .doc-entete-interieur, main, .doc-pied-interieur { max-width: none; padding-left: 0; padding-right: 0; }
   main { padding-top: 8px; padding-bottom: 0; }
   h1 { font-size: 20pt; } h2 { font-size: 13pt; margin-top: 12pt; break-after: avoid; } h3 { font-size: 11pt; break-after: avoid; }
