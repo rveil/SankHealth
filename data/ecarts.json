@@ -23,8 +23,30 @@
       "rubrique": "a_verifier",
       "titre": "Accords des maisons de santé et des CPTS : où les comptes de la santé comptent-ils la part non rattachée aux médecins ?",
       "date": "2026-12-08",
-      "constat": "En 2022, les comptes de la santé rattachent {rattache_mg} aux généralistes et {rattache_ms} aux spécialistes au titre des « structures territoriales de santé (CPTS et MSP) », soit {rattache}. Les montants versés la même année au titre des deux accords conventionnels interprofessionnels sont nettement supérieurs : {aci_msp} pour les maisons de santé et {aci_cpts} pour les CPTS, soit {reste} non rattachés à un poste publié. Le site retient une version prudente : dans la consommation de soins, la ligne des médecins, plus au plus l’écart que leur ligne « ROSP et contrats » laisse inexpliqué face à Open DAMIR après retrait des forfaits des centres de santé ({complement} en 2022) ; le reste des montants versés est un repère hors champ. Une partie des accords ne finance vraisemblablement pas de soins : les CPTS financent des projets à destination des professionnels (coordination, formation, structuration du territoire), et l’IGAS relève l’accumulation d’une trésorerie importante dans les CPTS (rapport n° 2026-037R, p. 34).",
+      "constat": "Les comptes de la santé rattachent aux généralistes et aux spécialistes, au titre des « structures territoriales de santé (CPTS et MSP) », une part stable des montants dus par l’Assurance Maladie au titre des deux accords conventionnels interprofessionnels : {part_2021} en 2021, {part_2024} en 2024. En 2022, la ligne vaut {rattache_mg} pour les généralistes et {rattache_ms} pour les spécialistes, soit {rattache}, pour {aci_msp} dus aux maisons de santé et {aci_cpts} aux CPTS au titre de l’exercice : {reste} ne sont rattachés à aucun poste publié. Le site retient une version prudente : dans la consommation de soins, la ligne des médecins, plus au plus l’écart que leur ligne « ROSP et contrats » laisse inexpliqué face à Open DAMIR après retrait des forfaits des centres de santé ({complement} en 2022) ; le reste des montants dus est un repère hors champ. Une part aussi stable évoque une clé de répartition fixe plutôt qu’un rattachement au fil des paiements. Une partie des accords ne finance vraisemblablement pas de soins : les CPTS financent des projets à destination des professionnels (coordination, formation, structuration du territoire), et l’IGAS relève l’accumulation d’une trésorerie importante dans les CPTS (rapport n° 2026-037R, p. 34).",
       "montants": {
+        "part_2021": {
+          "libelle": "Part des montants dus au titre des deux accords rattachée aux médecins par la DREES, 2021",
+          "valeur": 0.41513,
+          "unite": "part",
+          "annee": 2021,
+          "statut": "calcule",
+          "source": "drees_cns_2026_ouvrage",
+          "reference": "Montants dus au titre de l’exercice : ACI des maisons de santé (Assurance Maladie, présentation du 6 décembre 2024, p. 14 ; Cour des comptes 2026, p. 91, pour 2024) et ACI des CPTS (Open DAMIR, nature 1927 par année de soins, sources/open-damir/cpts-annee-soins.tsv) ; lignes « Structures territoriales de santé » des fiches 11 et 12 de l’édition 2026 des comptes de la santé.",
+          "date_controle": "2026-12-08",
+          "methode": "Ligne de la DREES (57 M€) divisée par la somme des montants dus au titre de l’exercice (90,3 M€ pour les maisons de santé, 47,0 M€ pour les CPTS)."
+        },
+        "part_2024": {
+          "libelle": "Part des montants dus au titre des deux accords rattachée aux médecins par la DREES, 2024",
+          "valeur": 0.451244,
+          "unite": "part",
+          "annee": 2024,
+          "statut": "calcule",
+          "source": "drees_cns_2026_ouvrage",
+          "reference": "Montants dus au titre de l’exercice : ACI des maisons de santé (Assurance Maladie, présentation du 6 décembre 2024, p. 14 ; Cour des comptes 2026, p. 91, pour 2024) et ACI des CPTS (Open DAMIR, nature 1927 par année de soins, sources/open-damir/cpts-annee-soins.tsv) ; lignes « Structures territoriales de santé » des fiches 11 et 12 de l’édition 2026 des comptes de la santé.",
+          "date_controle": "2026-12-08",
+          "methode": "Ligne de la DREES (164 M€) divisée par la somme des montants dus au titre de l’exercice (181 M€ pour les maisons de santé, 182,4 M€ pour les CPTS)."
+        },
         "rattache_mg": {
           "libelle": "Généralistes : structures territoriales de santé (CPTS et MSP), 2022",
           "valeur": 0.061,
@@ -59,35 +81,38 @@
           "methode": "Généralistes + spécialistes."
         },
         "aci_msp": {
-          "libelle": "ACI des maisons de santé pluriprofessionnelles, montant versé, 2022",
-          "valeur": 0.125,
+          "libelle": "ACI des maisons de santé, montant dû au titre de l’exercice 2022",
+          "valeur": 0.125351,
           "unite": "Md€",
           "annee": 2022,
           "statut": "officiel",
-          "source": "ccomptes_2024_premier_recours",
-          "reference": "p. 71 du PDF (« un montant total de 125 M€ » en 2022) et p. 168 (« 125 M € aux MSP en 2022 ») ; réponse de la Cnam, p. 174 (montant confirmé). Extrait : sources/ccomptes/premier-recours-2024-extrait.txt.",
-          "date_controle": "2026-12-08"
+          "source": "cnam_aci_msp_2024",
+          "reference": "Présentation de la Cnam du 6 décembre 2024, p. 14 du PDF ; extrait sources/cnam-commissions-paritaires/aci-msp-2024-12-bilan-extrait.txt. Montant confirmé par la Cour des comptes (2024, p. 71 et 168 : 125 M€).",
+          "date_controle": "2026-12-08",
+          "reprend": "consommation.regroupements_offreurs[id=agg_exercice_coordonne].reperes.series[id=aci_msp].valeurs.4.valeur"
         },
         "aci_cpts": {
-          "libelle": "ACI des CPTS, montant versé, 2022",
-          "valeur": 0.1058,
-          "unite": "Md€",
-          "annee": 2022,
-          "statut": "officiel",
-          "source": "ccomptes_2024_premier_recours",
-          "reference": "p. 72 du PDF, note 115 (« Le montant global avait atteint 105,8 M€ », 2022) ; p. 168 donne 105 M€ (arrondi). Extrait : sources/ccomptes/premier-recours-2024-extrait.txt.",
-          "date_controle": "2026-12-08"
-        },
-        "reste": {
-          "libelle": "Reste non rattaché, 2022",
-          "valeur": 0.1328,
+          "libelle": "ACI des CPTS, montant dû au titre de l’exercice 2022",
+          "valeur": 0.10639,
           "unite": "Md€",
           "annee": 2022,
           "statut": "calcule",
-          "source": "ccomptes_2024_premier_recours",
-          "reference": "ACI des maisons de santé + ACI des CPTS − montants rattachés aux médecins : 125 + 105,8 − 98 = 132,8 M€.",
+          "source": "open_damir",
+          "reference": "Open DAMIR, nature 1927 « rémunération CPTS », montants rattachés à l’exercice 2022 et traités de 2022 à 2025 (sources/open-damir/cpts-annee-soins.tsv). La Cour des comptes donne 105,8 M€ (2024, p. 72, note 115).",
           "date_controle": "2026-12-08",
-          "methode": "Montants versés moins montants rattachés aux médecins. Les deux sources n’ont pas le même champ (année d’exercice ou de versement non précisée par la Cour des comptes)."
+          "methode": "Somme des montants rattachés à l’exercice 2022 dans les agrégats d’Open DAMIR.",
+          "reprend": "consommation.regroupements_offreurs[id=agg_exercice_coordonne].reperes.series[id=aci_cpts].valeurs.3.valeur"
+        },
+        "reste": {
+          "libelle": "Reste non rattaché, 2022",
+          "valeur": 0.133741,
+          "unite": "Md€",
+          "annee": 2022,
+          "statut": "calcule",
+          "source": "open_damir",
+          "reference": "ACI des maisons de santé + ACI des CPTS, au titre de l’exercice 2022, − montants rattachés aux médecins.",
+          "date_controle": "2026-12-08",
+          "methode": "Montants dus au titre de l’exercice moins la ligne que la DREES rattache aux médecins."
         },
         "complement": {
           "libelle": "Écart inexpliqué de la ligne « ROSP et contrats » des médecins, compté au plus, 2022",
@@ -102,17 +127,23 @@
         }
       },
       "hypotheses": [
+        "La DREES répartirait l’accord entre les professions membres des structures selon une clé fixe, la ligne « Structures territoriales de santé » n’en gardant que la part des médecins : la stabilité de cette part va dans ce sens, sans le démontrer.",
         "Hypothèse retenue (version prudente) : le reste des accords est hors des soins de la consommation (coordination, projets de santé, trésorerie des CPTS) ; il n’est pas cherché dans les autres lignes des contrats des médecins (permanence des soins, forfait médecin traitant, SAS, assistants, article 51, autres contrats) ni dans les contrats des autres professions.",
         "Une partie (missions de prévention des CPTS) serait classée en prévention institutionnelle, hors CSBM.",
         "Les crédits de fonctionnement des CPTS seraient classés en gouvernance du système de santé, hors CSBM.",
-        "La DREES compterait le reste dans les contrats et assimilés des professionnels de ville (reversement de l’accord aux membres des maisons de santé, indemnisations des professionnels par les CPTS) : hypothèse des versions 0.33.0 et 0.34.0, écartée faute de source.",
-        "L’écart tient en partie au décalage d’un an entre l’exercice et le versement de la rémunération."
+        "La DREES compterait le reste dans les contrats et assimilés des professionnels de ville (reversement de l’accord aux membres des maisons de santé, indemnisations des professionnels par les CPTS) : hypothèse des versions 0.33.0 et 0.34.0, écartée faute de source."
       ],
       "verification": {
-        "texte": "Demander à la DREES où sont comptés l’ACI des maisons de santé et l’ACI des CPTS au-delà de la ligne « Structures territoriales de santé » (soins de la consommation, prévention ou gouvernance), et à l’Assurance Maladie les séries annuelles des accords, par exercice et tous régimes.",
-        "aupres_de": "DREES (bureau des comptes de la santé) ; Assurance Maladie pour les séries des accords"
+        "texte": "Demander à la DREES : la ligne « Structures territoriales de santé (CPTS et MSP) » des fiches 11 et 12 représente une part stable des montants dus au titre de l’ACI des maisons de santé et de l’ACI des CPTS (voir le constat) ; le reste est-il réparti entre les contrats des autres professions, et selon quelle clé, compté en prévention ou en gouvernance, ou laissé hors des comptes ? Demander à l’Assurance Maladie l’exercice 2025 de l’ACI des maisons de santé.",
+        "aupres_de": "DREES (bureau des comptes de la santé) ; Assurance Maladie pour l’exercice 2025 de l’accord des maisons de santé"
       },
-      "sources": ["drees_cns_2026_ouvrage", "ccomptes_2024_premier_recours", "igas_cpts_2026"],
+      "sources": [
+        "drees_cns_2026_ouvrage",
+        "ccomptes_2024_premier_recours",
+        "igas_cpts_2026",
+        "cnam_aci_msp_2024",
+        "open_damir"
+      ],
       "blocs": ["msp", "cpts", "agg_exercice_coordonne", "mg", "ms"]
     },
     {
