@@ -1,0 +1,649 @@
+annee;profession_sante;secteur_conventionnel;libelle_secteur_conventionnel;effectif
+2020;Allergologues;1;conventionnés de secteur 1;148
+2020;Allergologues;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;26
+2020;Allergologues;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;28
+2020;Allergologues;5;non conventionnés;1
+2021;Allergologues;1;conventionnés de secteur 1;152
+2021;Allergologues;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;26
+2021;Allergologues;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;27
+2021;Allergologues;5;non conventionnés;1
+2022;Allergologues;1;conventionnés de secteur 1;173
+2022;Allergologues;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;26
+2022;Allergologues;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;30
+2022;Allergologues;5;non conventionnés;2
+2023;Allergologues;1;conventionnés de secteur 1;191
+2023;Allergologues;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;24
+2023;Allergologues;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;46
+2023;Allergologues;5;non conventionnés;2
+2024;Allergologues;1;conventionnés de secteur 1;194
+2024;Allergologues;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;30
+2024;Allergologues;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;51
+2024;Allergologues;5;non conventionnés;2
+2025;Allergologues;1;conventionnés de secteur 1;193
+2025;Allergologues;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;29
+2025;Allergologues;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;60
+2025;Allergologues;5;non conventionnés;2
+2020;Anesthésistes-réanimateurs;1;conventionnés de secteur 1;1669
+2020;Anesthésistes-réanimateurs;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;860
+2020;Anesthésistes-réanimateurs;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;1207
+2020;Anesthésistes-réanimateurs;5;non conventionnés;5
+2021;Anesthésistes-réanimateurs;1;conventionnés de secteur 1;1554
+2021;Anesthésistes-réanimateurs;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;965
+2021;Anesthésistes-réanimateurs;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;1242
+2021;Anesthésistes-réanimateurs;5;non conventionnés;4
+2022;Anesthésistes-réanimateurs;1;conventionnés de secteur 1;1484
+2022;Anesthésistes-réanimateurs;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;1055
+2022;Anesthésistes-réanimateurs;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;1272
+2022;Anesthésistes-réanimateurs;5;non conventionnés;4
+2023;Anesthésistes-réanimateurs;1;conventionnés de secteur 1;1387
+2023;Anesthésistes-réanimateurs;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;1160
+2023;Anesthésistes-réanimateurs;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;1312
+2023;Anesthésistes-réanimateurs;5;non conventionnés;3
+2024;Anesthésistes-réanimateurs;1;conventionnés de secteur 1;1310
+2024;Anesthésistes-réanimateurs;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;1288
+2024;Anesthésistes-réanimateurs;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;1344
+2024;Anesthésistes-réanimateurs;5;non conventionnés;4
+2025;Anesthésistes-réanimateurs;1;conventionnés de secteur 1;1236
+2025;Anesthésistes-réanimateurs;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;1007
+2025;Anesthésistes-réanimateurs;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;1758
+2025;Anesthésistes-réanimateurs;5;non conventionnés;3
+2020;Autres médecins;1;conventionnés de secteur 1;580
+2020;Autres médecins;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;226
+2020;Autres médecins;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;219
+2020;Autres médecins;5;non conventionnés;6
+2021;Autres médecins;1;conventionnés de secteur 1;585
+2021;Autres médecins;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;234
+2021;Autres médecins;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;223
+2021;Autres médecins;5;non conventionnés;8
+2022;Autres médecins;1;conventionnés de secteur 1;607
+2022;Autres médecins;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;230
+2022;Autres médecins;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;220
+2022;Autres médecins;5;non conventionnés;5
+2023;Autres médecins;1;conventionnés de secteur 1;626
+2023;Autres médecins;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;253
+2023;Autres médecins;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;223
+2023;Autres médecins;5;non conventionnés;6
+2024;Autres médecins;1;conventionnés de secteur 1;662
+2024;Autres médecins;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;265
+2024;Autres médecins;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;235
+2024;Autres médecins;5;non conventionnés;7
+2025;Autres médecins;1;conventionnés de secteur 1;676
+2025;Autres médecins;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;275
+2025;Autres médecins;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;267
+2025;Autres médecins;5;non conventionnés;7
+2020;Cardiologues;1;conventionnés de secteur 1;3634
+2020;Cardiologues;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;718
+2020;Cardiologues;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;503
+2020;Cardiologues;5;non conventionnés;2
+2021;Cardiologues;1;conventionnés de secteur 1;3591
+2021;Cardiologues;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;781
+2021;Cardiologues;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;499
+2021;Cardiologues;5;non conventionnés;3
+2022;Cardiologues;1;conventionnés de secteur 1;3574
+2022;Cardiologues;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;854
+2022;Cardiologues;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;512
+2022;Cardiologues;5;non conventionnés;3
+2023;Cardiologues;1;conventionnés de secteur 1;3528
+2023;Cardiologues;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;928
+2023;Cardiologues;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;533
+2023;Cardiologues;5;non conventionnés;2
+2024;Cardiologues;1;conventionnés de secteur 1;3475
+2024;Cardiologues;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;999
+2024;Cardiologues;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;538
+2024;Cardiologues;5;non conventionnés;6
+2025;Cardiologues;1;conventionnés de secteur 1;3446
+2025;Cardiologues;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;998
+2025;Cardiologues;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;637
+2025;Cardiologues;5;non conventionnés;8
+2020;Chirurgiens;1;conventionnés de secteur 1;1188
+2020;Chirurgiens;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;3027
+2020;Chirurgiens;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;3103
+2020;Chirurgiens;5;non conventionnés;63
+2021;Chirurgiens;1;conventionnés de secteur 1;1154
+2021;Chirurgiens;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;3198
+2021;Chirurgiens;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;3080
+2021;Chirurgiens;5;non conventionnés;64
+2022;Chirurgiens;1;conventionnés de secteur 1;1124
+2022;Chirurgiens;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;3370
+2022;Chirurgiens;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;3107
+2022;Chirurgiens;5;non conventionnés;62
+2023;Chirurgiens;1;conventionnés de secteur 1;1096
+2023;Chirurgiens;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;3554
+2023;Chirurgiens;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;3127
+2023;Chirurgiens;5;non conventionnés;58
+2024;Chirurgiens;1;conventionnés de secteur 1;1068
+2024;Chirurgiens;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;3785
+2024;Chirurgiens;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;3095
+2024;Chirurgiens;5;non conventionnés;55
+2025;Chirurgiens;1;conventionnés de secteur 1;1054
+2025;Chirurgiens;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;3018
+2025;Chirurgiens;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;4013
+2025;Chirurgiens;5;non conventionnés;49
+2020;Dermatologues;1;conventionnés de secteur 1;1460
+2020;Dermatologues;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;365
+2020;Dermatologues;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;839
+2020;Dermatologues;5;non conventionnés;26
+2021;Dermatologues;1;conventionnés de secteur 1;1369
+2021;Dermatologues;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;372
+2021;Dermatologues;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;823
+2021;Dermatologues;5;non conventionnés;28
+2022;Dermatologues;1;conventionnés de secteur 1;1318
+2022;Dermatologues;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;372
+2022;Dermatologues;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;825
+2022;Dermatologues;5;non conventionnés;30
+2023;Dermatologues;1;conventionnés de secteur 1;1231
+2023;Dermatologues;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;375
+2023;Dermatologues;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;827
+2023;Dermatologues;5;non conventionnés;33
+2024;Dermatologues;1;conventionnés de secteur 1;1149
+2024;Dermatologues;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;392
+2024;Dermatologues;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;858
+2024;Dermatologues;5;non conventionnés;35
+2025;Dermatologues;1;conventionnés de secteur 1;1066
+2025;Dermatologues;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;360
+2025;Dermatologues;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;967
+2025;Dermatologues;5;non conventionnés;41
+2020;Endocrinologues;1;conventionnés de secteur 1;305
+2020;Endocrinologues;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;273
+2020;Endocrinologues;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;250
+2020;Endocrinologues;5;non conventionnés;4
+2021;Endocrinologues;1;conventionnés de secteur 1;297
+2021;Endocrinologues;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;289
+2021;Endocrinologues;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;256
+2021;Endocrinologues;5;non conventionnés;4
+2022;Endocrinologues;1;conventionnés de secteur 1;293
+2022;Endocrinologues;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;300
+2022;Endocrinologues;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;252
+2022;Endocrinologues;5;non conventionnés;5
+2023;Endocrinologues;1;conventionnés de secteur 1;285
+2023;Endocrinologues;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;305
+2023;Endocrinologues;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;252
+2023;Endocrinologues;5;non conventionnés;6
+2024;Endocrinologues;1;conventionnés de secteur 1;284
+2024;Endocrinologues;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;312
+2024;Endocrinologues;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;252
+2024;Endocrinologues;5;non conventionnés;5
+2025;Endocrinologues;1;conventionnés de secteur 1;268
+2025;Endocrinologues;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;305
+2025;Endocrinologues;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;283
+2025;Endocrinologues;5;non conventionnés;5
+2020;Ensemble des médecins;1;conventionnés de secteur 1;81443
+2020;Ensemble des médecins;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;14410
+2020;Ensemble des médecins;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;16450
+2020;Ensemble des médecins;5;non conventionnés;812
+2021;Ensemble des médecins;1;conventionnés de secteur 1;80032
+2021;Ensemble des médecins;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;14948
+2021;Ensemble des médecins;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;16401
+2021;Ensemble des médecins;5;non conventionnés;796
+2022;Ensemble des médecins;1;conventionnés de secteur 1;79172
+2022;Ensemble des médecins;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;15554
+2022;Ensemble des médecins;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;16515
+2022;Ensemble des médecins;5;non conventionnés;743
+2023;Ensemble des médecins;1;conventionnés de secteur 1;77980
+2023;Ensemble des médecins;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;16293
+2023;Ensemble des médecins;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;16817
+2023;Ensemble des médecins;5;non conventionnés;800
+2024;Ensemble des médecins;1;conventionnés de secteur 1;76910
+2024;Ensemble des médecins;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;17293
+2024;Ensemble des médecins;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;17029
+2024;Ensemble des médecins;5;non conventionnés;927
+2025;Ensemble des médecins;1;conventionnés de secteur 1;76862
+2025;Ensemble des médecins;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;15461
+2025;Ensemble des médecins;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;20089
+2025;Ensemble des médecins;5;non conventionnés;939
+2020;Ensemble des médecins spécialistes (hors généralistes);1;conventionnés de secteur 1;27496
+2020;Ensemble des médecins spécialistes (hors généralistes);3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;12281
+2020;Ensemble des médecins spécialistes (hors généralistes);4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;15168
+2020;Ensemble des médecins spécialistes (hors généralistes);5;non conventionnés;222
+2021;Ensemble des médecins spécialistes (hors généralistes);1;conventionnés de secteur 1;26510
+2021;Ensemble des médecins spécialistes (hors généralistes);3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;13044
+2021;Ensemble des médecins spécialistes (hors généralistes);4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;15243
+2021;Ensemble des médecins spécialistes (hors généralistes);5;non conventionnés;224
+2022;Ensemble des médecins spécialistes (hors généralistes);1;conventionnés de secteur 1;25870
+2022;Ensemble des médecins spécialistes (hors généralistes);3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;13845
+2022;Ensemble des médecins spécialistes (hors généralistes);4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;15447
+2022;Ensemble des médecins spécialistes (hors généralistes);5;non conventionnés;216
+2023;Ensemble des médecins spécialistes (hors généralistes);1;conventionnés de secteur 1;25130
+2023;Ensemble des médecins spécialistes (hors généralistes);3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;14742
+2023;Ensemble des médecins spécialistes (hors généralistes);4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;15824
+2023;Ensemble des médecins spécialistes (hors généralistes);5;non conventionnés;215
+2024;Ensemble des médecins spécialistes (hors généralistes);1;conventionnés de secteur 1;24465
+2024;Ensemble des médecins spécialistes (hors généralistes);3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;15833
+2024;Ensemble des médecins spécialistes (hors généralistes);4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;16095
+2024;Ensemble des médecins spécialistes (hors généralistes);5;non conventionnés;220
+2025;Ensemble des médecins spécialistes (hors généralistes);1;conventionnés de secteur 1;23847
+2025;Ensemble des médecins spécialistes (hors généralistes);3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;14131
+2025;Ensemble des médecins spécialistes (hors généralistes);4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;19149
+2025;Ensemble des médecins spécialistes (hors généralistes);5;non conventionnés;219
+2020;Gynécologues médicaux et obstétriciens;1;conventionnés de secteur 1;1487
+2020;Gynécologues médicaux et obstétriciens;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;1633
+2020;Gynécologues médicaux et obstétriciens;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;1538
+2020;Gynécologues médicaux et obstétriciens;5;non conventionnés;16
+2021;Gynécologues médicaux et obstétriciens;1;conventionnés de secteur 1;1334
+2021;Gynécologues médicaux et obstétriciens;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;1663
+2021;Gynécologues médicaux et obstétriciens;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;1527
+2021;Gynécologues médicaux et obstétriciens;5;non conventionnés;15
+2022;Gynécologues médicaux et obstétriciens;1;conventionnés de secteur 1;1207
+2022;Gynécologues médicaux et obstétriciens;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;1726
+2022;Gynécologues médicaux et obstétriciens;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;1506
+2022;Gynécologues médicaux et obstétriciens;5;non conventionnés;15
+2023;Gynécologues médicaux et obstétriciens;1;conventionnés de secteur 1;1072
+2023;Gynécologues médicaux et obstétriciens;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;1770
+2023;Gynécologues médicaux et obstétriciens;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;1526
+2023;Gynécologues médicaux et obstétriciens;5;non conventionnés;10
+2024;Gynécologues médicaux et obstétriciens;1;conventionnés de secteur 1;963
+2024;Gynécologues médicaux et obstétriciens;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;1832
+2024;Gynécologues médicaux et obstétriciens;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;1552
+2024;Gynécologues médicaux et obstétriciens;5;non conventionnés;11
+2025;Gynécologues médicaux et obstétriciens;1;conventionnés de secteur 1;910
+2025;Gynécologues médicaux et obstétriciens;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;1412
+2025;Gynécologues médicaux et obstétriciens;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;2021
+2025;Gynécologues médicaux et obstétriciens;5;non conventionnés;9
+2020;Hépato-gastro-entérologues;1;conventionnés de secteur 1;1129
+2020;Hépato-gastro-entérologues;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;533
+2020;Hépato-gastro-entérologues;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;427
+2020;Hépato-gastro-entérologues;5;non conventionnés;1
+2021;Hépato-gastro-entérologues;1;conventionnés de secteur 1;1061
+2021;Hépato-gastro-entérologues;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;558
+2021;Hépato-gastro-entérologues;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;424
+2021;Hépato-gastro-entérologues;5;non conventionnés;1
+2022;Hépato-gastro-entérologues;1;conventionnés de secteur 1;1025
+2022;Hépato-gastro-entérologues;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;588
+2022;Hépato-gastro-entérologues;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;425
+2022;Hépato-gastro-entérologues;5;non conventionnés;1
+2023;Hépato-gastro-entérologues;1;conventionnés de secteur 1;970
+2023;Hépato-gastro-entérologues;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;613
+2023;Hépato-gastro-entérologues;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;438
+2023;Hépato-gastro-entérologues;5;non conventionnés;1
+2024;Hépato-gastro-entérologues;1;conventionnés de secteur 1;929
+2024;Hépato-gastro-entérologues;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;640
+2024;Hépato-gastro-entérologues;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;451
+2024;Hépato-gastro-entérologues;5;non conventionnés;0
+2025;Hépato-gastro-entérologues;1;conventionnés de secteur 1;902
+2025;Hépato-gastro-entérologues;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;600
+2025;Hépato-gastro-entérologues;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;518
+2025;Hépato-gastro-entérologues;5;non conventionnés;0
+2020;Médecins généralistes (hors médecins à expertise particulière - MEP);1;conventionnés de secteur 1;50180
+2020;Médecins généralistes (hors médecins à expertise particulière - MEP);3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;1437
+2020;Médecins généralistes (hors médecins à expertise particulière - MEP);4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;574
+2020;Médecins généralistes (hors médecins à expertise particulière - MEP);5;non conventionnés;396
+2021;Médecins généralistes (hors médecins à expertise particulière - MEP);1;conventionnés de secteur 1;50035
+2021;Médecins généralistes (hors médecins à expertise particulière - MEP);3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;1309
+2021;Médecins généralistes (hors médecins à expertise particulière - MEP);4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;548
+2021;Médecins généralistes (hors médecins à expertise particulière - MEP);5;non conventionnés;399
+2022;Médecins généralistes (hors médecins à expertise particulière - MEP);1;conventionnés de secteur 1;50059
+2022;Médecins généralistes (hors médecins à expertise particulière - MEP);3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;1207
+2022;Médecins généralistes (hors médecins à expertise particulière - MEP);4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;519
+2022;Médecins généralistes (hors médecins à expertise particulière - MEP);5;non conventionnés;384
+2023;Médecins généralistes (hors médecins à expertise particulière - MEP);1;conventionnés de secteur 1;49865
+2023;Médecins généralistes (hors médecins à expertise particulière - MEP);3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;1117
+2023;Médecins généralistes (hors médecins à expertise particulière - MEP);4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;506
+2023;Médecins généralistes (hors médecins à expertise particulière - MEP);5;non conventionnés;442
+2024;Médecins généralistes (hors médecins à expertise particulière - MEP);1;conventionnés de secteur 1;49665
+2024;Médecins généralistes (hors médecins à expertise particulière - MEP);3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;1066
+2024;Médecins généralistes (hors médecins à expertise particulière - MEP);4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;484
+2024;Médecins généralistes (hors médecins à expertise particulière - MEP);5;non conventionnés;560
+2025;Médecins généralistes (hors médecins à expertise particulière - MEP);1;conventionnés de secteur 1;50360
+2025;Médecins généralistes (hors médecins à expertise particulière - MEP);3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;990
+2025;Médecins généralistes (hors médecins à expertise particulière - MEP);4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;527
+2025;Médecins généralistes (hors médecins à expertise particulière - MEP);5;non conventionnés;575
+2020;Médecins généralistes à expertise particulière (MEP);1;conventionnés de secteur 1;3767
+2020;Médecins généralistes à expertise particulière (MEP);3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;692
+2020;Médecins généralistes à expertise particulière (MEP);4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;708
+2020;Médecins généralistes à expertise particulière (MEP);5;non conventionnés;194
+2021;Médecins généralistes à expertise particulière (MEP);1;conventionnés de secteur 1;3487
+2021;Médecins généralistes à expertise particulière (MEP);3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;595
+2021;Médecins généralistes à expertise particulière (MEP);4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;610
+2021;Médecins généralistes à expertise particulière (MEP);5;non conventionnés;173
+2022;Médecins généralistes à expertise particulière (MEP);1;conventionnés de secteur 1;3243
+2022;Médecins généralistes à expertise particulière (MEP);3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;502
+2022;Médecins généralistes à expertise particulière (MEP);4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;549
+2022;Médecins généralistes à expertise particulière (MEP);5;non conventionnés;143
+2023;Médecins généralistes à expertise particulière (MEP);1;conventionnés de secteur 1;2985
+2023;Médecins généralistes à expertise particulière (MEP);3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;434
+2023;Médecins généralistes à expertise particulière (MEP);4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;487
+2023;Médecins généralistes à expertise particulière (MEP);5;non conventionnés;143
+2024;Médecins généralistes à expertise particulière (MEP);1;conventionnés de secteur 1;2780
+2024;Médecins généralistes à expertise particulière (MEP);3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;394
+2024;Médecins généralistes à expertise particulière (MEP);4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;450
+2024;Médecins généralistes à expertise particulière (MEP);5;non conventionnés;147
+2025;Médecins généralistes à expertise particulière (MEP);1;conventionnés de secteur 1;2655
+2025;Médecins généralistes à expertise particulière (MEP);3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;340
+2025;Médecins généralistes à expertise particulière (MEP);4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;413
+2025;Médecins généralistes à expertise particulière (MEP);5;non conventionnés;145
+2020;Médecins nucléaires;1;conventionnés de secteur 1;349
+2020;Médecins nucléaires;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;21
+2020;Médecins nucléaires;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;5
+2020;Médecins nucléaires;5;non conventionnés;0
+2021;Médecins nucléaires;1;conventionnés de secteur 1;377
+2021;Médecins nucléaires;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;22
+2021;Médecins nucléaires;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;8
+2021;Médecins nucléaires;5;non conventionnés;0
+2022;Médecins nucléaires;1;conventionnés de secteur 1;407
+2022;Médecins nucléaires;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;26
+2022;Médecins nucléaires;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;8
+2022;Médecins nucléaires;5;non conventionnés;0
+2023;Médecins nucléaires;1;conventionnés de secteur 1;425
+2023;Médecins nucléaires;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;35
+2023;Médecins nucléaires;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;8
+2023;Médecins nucléaires;5;non conventionnés;0
+2024;Médecins nucléaires;1;conventionnés de secteur 1;437
+2024;Médecins nucléaires;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;40
+2024;Médecins nucléaires;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;6
+2024;Médecins nucléaires;5;non conventionnés;0
+2025;Médecins nucléaires;1;conventionnés de secteur 1;459
+2025;Médecins nucléaires;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;41
+2025;Médecins nucléaires;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;7
+2025;Médecins nucléaires;5;non conventionnés;0
+2020;Médecins pathologistes;1;conventionnés de secteur 1;481
+2020;Médecins pathologistes;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;119
+2020;Médecins pathologistes;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;26
+2020;Médecins pathologistes;5;non conventionnés;0
+2021;Médecins pathologistes;1;conventionnés de secteur 1;476
+2021;Médecins pathologistes;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;126
+2021;Médecins pathologistes;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;30
+2021;Médecins pathologistes;5;non conventionnés;0
+2022;Médecins pathologistes;1;conventionnés de secteur 1;462
+2022;Médecins pathologistes;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;139
+2022;Médecins pathologistes;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;34
+2022;Médecins pathologistes;5;non conventionnés;0
+2023;Médecins pathologistes;1;conventionnés de secteur 1;450
+2023;Médecins pathologistes;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;144
+2023;Médecins pathologistes;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;38
+2023;Médecins pathologistes;5;non conventionnés;0
+2024;Médecins pathologistes;1;conventionnés de secteur 1;466
+2024;Médecins pathologistes;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;165
+2024;Médecins pathologistes;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;34
+2024;Médecins pathologistes;5;non conventionnés;0
+2025;Médecins pathologistes;1;conventionnés de secteur 1;460
+2025;Médecins pathologistes;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;179
+2025;Médecins pathologistes;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;26
+2025;Médecins pathologistes;5;non conventionnés;0
+2020;Médecins vasculaires;1;conventionnés de secteur 1;262
+2020;Médecins vasculaires;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;51
+2020;Médecins vasculaires;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;36
+2020;Médecins vasculaires;5;non conventionnés;0
+2021;Médecins vasculaires;1;conventionnés de secteur 1;374
+2021;Médecins vasculaires;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;76
+2021;Médecins vasculaires;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;47
+2021;Médecins vasculaires;5;non conventionnés;0
+2022;Médecins vasculaires;1;conventionnés de secteur 1;495
+2022;Médecins vasculaires;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;105
+2022;Médecins vasculaires;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;62
+2022;Médecins vasculaires;5;non conventionnés;0
+2023;Médecins vasculaires;1;conventionnés de secteur 1;607
+2023;Médecins vasculaires;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;141
+2023;Médecins vasculaires;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;79
+2023;Médecins vasculaires;5;non conventionnés;2
+2024;Médecins vasculaires;1;conventionnés de secteur 1;676
+2024;Médecins vasculaires;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;174
+2024;Médecins vasculaires;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;90
+2024;Médecins vasculaires;5;non conventionnés;1
+2025;Médecins vasculaires;1;conventionnés de secteur 1;712
+2025;Médecins vasculaires;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;179
+2025;Médecins vasculaires;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;144
+2025;Médecins vasculaires;5;non conventionnés;1
+2020;Neurologues;1;conventionnés de secteur 1;579
+2020;Neurologues;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;246
+2020;Neurologues;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;136
+2020;Neurologues;5;non conventionnés;3
+2021;Neurologues;1;conventionnés de secteur 1;569
+2021;Neurologues;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;276
+2021;Neurologues;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;135
+2021;Neurologues;5;non conventionnés;3
+2022;Neurologues;1;conventionnés de secteur 1;559
+2022;Neurologues;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;304
+2022;Neurologues;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;147
+2022;Neurologues;5;non conventionnés;3
+2023;Neurologues;1;conventionnés de secteur 1;546
+2023;Neurologues;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;333
+2023;Neurologues;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;157
+2023;Neurologues;5;non conventionnés;3
+2024;Neurologues;1;conventionnés de secteur 1;532
+2024;Neurologues;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;376
+2024;Neurologues;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;162
+2024;Neurologues;5;non conventionnés;2
+2025;Neurologues;1;conventionnés de secteur 1;516
+2025;Neurologues;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;399
+2025;Neurologues;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;194
+2025;Neurologues;5;non conventionnés;2
+2020;Néphrologues;1;conventionnés de secteur 1;468
+2020;Néphrologues;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;13
+2020;Néphrologues;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;12
+2020;Néphrologues;5;non conventionnés;0
+2021;Néphrologues;1;conventionnés de secteur 1;475
+2021;Néphrologues;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;12
+2021;Néphrologues;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;14
+2021;Néphrologues;5;non conventionnés;0
+2022;Néphrologues;1;conventionnés de secteur 1;491
+2022;Néphrologues;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;13
+2022;Néphrologues;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;18
+2022;Néphrologues;5;non conventionnés;0
+2023;Néphrologues;1;conventionnés de secteur 1;502
+2023;Néphrologues;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;14
+2023;Néphrologues;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;19
+2023;Néphrologues;5;non conventionnés;0
+2024;Néphrologues;1;conventionnés de secteur 1;509
+2024;Néphrologues;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;23
+2024;Néphrologues;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;19
+2024;Néphrologues;5;non conventionnés;0
+2025;Néphrologues;1;conventionnés de secteur 1;522
+2025;Néphrologues;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;26
+2025;Néphrologues;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;19
+2025;Néphrologues;5;non conventionnés;0
+2020;Ophtalmologues;1;conventionnés de secteur 1;1631
+2020;Ophtalmologues;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;664
+2020;Ophtalmologues;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;2198
+2020;Ophtalmologues;5;non conventionnés;28
+2021;Ophtalmologues;1;conventionnés de secteur 1;1481
+2021;Ophtalmologues;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;707
+2021;Ophtalmologues;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;2170
+2021;Ophtalmologues;5;non conventionnés;25
+2022;Ophtalmologues;1;conventionnés de secteur 1;1363
+2022;Ophtalmologues;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;754
+2022;Ophtalmologues;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;2183
+2022;Ophtalmologues;5;non conventionnés;22
+2023;Ophtalmologues;1;conventionnés de secteur 1;1281
+2023;Ophtalmologues;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;826
+2023;Ophtalmologues;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;2178
+2023;Ophtalmologues;5;non conventionnés;22
+2024;Ophtalmologues;1;conventionnés de secteur 1;1193
+2024;Ophtalmologues;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;897
+2024;Ophtalmologues;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;2176
+2024;Ophtalmologues;5;non conventionnés;21
+2025;Ophtalmologues;1;conventionnés de secteur 1;1128
+2025;Ophtalmologues;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;830
+2025;Ophtalmologues;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;2347
+2025;Ophtalmologues;5;non conventionnés;18
+2020;Oto-rhino-laryngologistes;1;conventionnés de secteur 1;685
+2020;Oto-rhino-laryngologistes;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;544
+2020;Oto-rhino-laryngologistes;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;839
+2020;Oto-rhino-laryngologistes;5;non conventionnés;2
+2021;Oto-rhino-laryngologistes;1;conventionnés de secteur 1;626
+2021;Oto-rhino-laryngologistes;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;568
+2021;Oto-rhino-laryngologistes;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;833
+2021;Oto-rhino-laryngologistes;5;non conventionnés;4
+2022;Oto-rhino-laryngologistes;1;conventionnés de secteur 1;600
+2022;Oto-rhino-laryngologistes;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;577
+2022;Oto-rhino-laryngologistes;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;825
+2022;Oto-rhino-laryngologistes;5;non conventionnés;4
+2023;Oto-rhino-laryngologistes;1;conventionnés de secteur 1;570
+2023;Oto-rhino-laryngologistes;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;578
+2023;Oto-rhino-laryngologistes;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;823
+2023;Oto-rhino-laryngologistes;5;non conventionnés;4
+2024;Oto-rhino-laryngologistes;1;conventionnés de secteur 1;526
+2024;Oto-rhino-laryngologistes;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;602
+2024;Oto-rhino-laryngologistes;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;823
+2024;Oto-rhino-laryngologistes;5;non conventionnés;5
+2025;Oto-rhino-laryngologistes;1;conventionnés de secteur 1;488
+2025;Oto-rhino-laryngologistes;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;539
+2025;Oto-rhino-laryngologistes;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;914
+2025;Oto-rhino-laryngologistes;5;non conventionnés;7
+2020;Pneumologues;1;conventionnés de secteur 1;929
+2020;Pneumologues;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;174
+2020;Pneumologues;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;100
+2020;Pneumologues;5;non conventionnés;0
+2021;Pneumologues;1;conventionnés de secteur 1;898
+2021;Pneumologues;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;186
+2021;Pneumologues;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;106
+2021;Pneumologues;5;non conventionnés;0
+2022;Pneumologues;1;conventionnés de secteur 1;879
+2022;Pneumologues;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;203
+2022;Pneumologues;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;114
+2022;Pneumologues;5;non conventionnés;0
+2023;Pneumologues;1;conventionnés de secteur 1;859
+2023;Pneumologues;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;215
+2023;Pneumologues;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;122
+2023;Pneumologues;5;non conventionnés;0
+2024;Pneumologues;1;conventionnés de secteur 1;847
+2024;Pneumologues;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;250
+2024;Pneumologues;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;126
+2024;Pneumologues;5;non conventionnés;0
+2025;Pneumologues;1;conventionnés de secteur 1;836
+2025;Pneumologues;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;261
+2025;Pneumologues;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;154
+2025;Pneumologues;5;non conventionnés;0
+2020;Psychiatres;1;conventionnés de secteur 1;3608
+2020;Psychiatres;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;895
+2020;Psychiatres;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;1601
+2020;Psychiatres;5;non conventionnés;53
+2021;Psychiatres;1;conventionnés de secteur 1;3494
+2021;Psychiatres;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;968
+2021;Psychiatres;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;1660
+2021;Psychiatres;5;non conventionnés;50
+2022;Psychiatres;1;conventionnés de secteur 1;3364
+2022;Psychiatres;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;1017
+2022;Psychiatres;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;1741
+2022;Psychiatres;5;non conventionnés;48
+2023;Psychiatres;1;conventionnés de secteur 1;3296
+2023;Psychiatres;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;1101
+2023;Psychiatres;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;1817
+2023;Psychiatres;5;non conventionnés;50
+2024;Psychiatres;1;conventionnés de secteur 1;3216
+2024;Psychiatres;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;1160
+2024;Psychiatres;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;1880
+2024;Psychiatres;5;non conventionnés;52
+2025;Psychiatres;1;conventionnés de secteur 1;3125
+2025;Psychiatres;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;1164
+2025;Psychiatres;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;2005
+2025;Psychiatres;5;non conventionnés;55
+2020;Pédiatres;1;conventionnés de secteur 1;1445
+2020;Pédiatres;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;694
+2020;Pédiatres;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;535
+2020;Pédiatres;5;non conventionnés;8
+2021;Pédiatres;1;conventionnés de secteur 1;1388
+2021;Pédiatres;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;735
+2021;Pédiatres;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;546
+2021;Pédiatres;5;non conventionnés;8
+2022;Pédiatres;1;conventionnés de secteur 1;1334
+2022;Pédiatres;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;797
+2022;Pédiatres;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;539
+2022;Pédiatres;5;non conventionnés;6
+2023;Pédiatres;1;conventionnés de secteur 1;1268
+2023;Pédiatres;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;854
+2023;Pédiatres;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;582
+2023;Pédiatres;5;non conventionnés;7
+2024;Pédiatres;1;conventionnés de secteur 1;1206
+2024;Pédiatres;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;907
+2024;Pédiatres;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;597
+2024;Pédiatres;5;non conventionnés;8
+2025;Pédiatres;1;conventionnés de secteur 1;1182
+2025;Pédiatres;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;891
+2025;Pédiatres;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;690
+2025;Pédiatres;5;non conventionnés;5
+2020;Radiologues;1;conventionnés de secteur 1;4047
+2020;Radiologues;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;683
+2020;Radiologues;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;720
+2020;Radiologues;5;non conventionnés;0
+2021;Radiologues;1;conventionnés de secteur 1;3937
+2021;Radiologues;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;750
+2021;Radiologues;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;729
+2021;Radiologues;5;non conventionnés;0
+2022;Radiologues;1;conventionnés de secteur 1;3846
+2022;Radiologues;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;849
+2022;Radiologues;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;759
+2022;Radiologues;5;non conventionnés;0
+2023;Radiologues;1;conventionnés de secteur 1;3750
+2023;Radiologues;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;945
+2023;Radiologues;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;823
+2023;Radiologues;5;non conventionnés;0
+2024;Radiologues;1;conventionnés de secteur 1;3681
+2024;Radiologues;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;1106
+2024;Radiologues;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;890
+2024;Radiologues;5;non conventionnés;0
+2025;Radiologues;1;conventionnés de secteur 1;3562
+2025;Radiologues;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;1089
+2025;Radiologues;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;1103
+2025;Radiologues;5;non conventionnés;1
+2020;Radiothérapeutes;1;conventionnés de secteur 1;387
+2020;Radiothérapeutes;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;58
+2020;Radiothérapeutes;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;10
+2020;Radiothérapeutes;5;non conventionnés;0
+2021;Radiothérapeutes;1;conventionnés de secteur 1;390
+2021;Radiothérapeutes;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;62
+2021;Radiothérapeutes;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;12
+2021;Radiothérapeutes;5;non conventionnés;0
+2022;Radiothérapeutes;1;conventionnés de secteur 1;407
+2022;Radiothérapeutes;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;67
+2022;Radiothérapeutes;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;13
+2022;Radiothérapeutes;5;non conventionnés;0
+2023;Radiothérapeutes;1;conventionnés de secteur 1;416
+2023;Radiothérapeutes;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;75
+2023;Radiothérapeutes;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;14
+2023;Radiothérapeutes;5;non conventionnés;0
+2024;Radiothérapeutes;1;conventionnés de secteur 1;436
+2024;Radiothérapeutes;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;80
+2024;Radiothérapeutes;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;10
+2024;Radiothérapeutes;5;non conventionnés;0
+2025;Radiothérapeutes;1;conventionnés de secteur 1;460
+2025;Radiothérapeutes;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;86
+2025;Radiothérapeutes;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;11
+2025;Radiothérapeutes;5;non conventionnés;0
+2020;Rhumatologues;1;conventionnés de secteur 1;698
+2020;Rhumatologues;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;356
+2020;Rhumatologues;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;484
+2020;Rhumatologues;5;non conventionnés;4
+2021;Rhumatologues;1;conventionnés de secteur 1;657
+2021;Rhumatologues;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;371
+2021;Rhumatologues;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;488
+2021;Rhumatologues;5;non conventionnés;5
+2022;Rhumatologues;1;conventionnés de secteur 1;604
+2022;Rhumatologues;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;372
+2022;Rhumatologues;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;496
+2022;Rhumatologues;5;non conventionnés;5
+2023;Rhumatologues;1;conventionnés de secteur 1;552
+2023;Rhumatologues;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;384
+2023;Rhumatologues;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;513
+2023;Rhumatologues;5;non conventionnés;5
+2024;Rhumatologues;1;conventionnés de secteur 1;507
+2024;Rhumatologues;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;395
+2024;Rhumatologues;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;524
+2024;Rhumatologues;5;non conventionnés;6
+2025;Rhumatologues;1;conventionnés de secteur 1;471
+2025;Rhumatologues;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;355
+2025;Rhumatologues;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;588
+2025;Rhumatologues;5;non conventionnés;6
+2020;Stomatologues;1;conventionnés de secteur 1;327
+2020;Stomatologues;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;102
+2020;Stomatologues;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;352
+2020;Stomatologues;5;non conventionnés;0
+2021;Stomatologues;1;conventionnés de secteur 1;271
+2021;Stomatologues;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;99
+2021;Stomatologues;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;364
+2021;Stomatologues;5;non conventionnés;1
+2022;Stomatologues;1;conventionnés de secteur 1;254
+2022;Stomatologues;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;101
+2022;Stomatologues;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;359
+2022;Stomatologues;5;non conventionnés;1
+2023;Stomatologues;1;conventionnés de secteur 1;222
+2023;Stomatologues;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;115
+2023;Stomatologues;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;367
+2023;Stomatologues;5;non conventionnés;1
+2024;Stomatologues;1;conventionnés de secteur 1;199
+2024;Stomatologues;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;115
+2024;Stomatologues;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;382
+2024;Stomatologues;5;non conventionnés;0
+2025;Stomatologues;1;conventionnés de secteur 1;175
+2025;Stomatologues;3;conventionnés de secteur 2 ayant adhéré à l'Optam/Optam-CO;88
+2025;Stomatologues;4;conventionnés de secteur 2 n'ayant pas adhéré à l'Optam/Optam-CO;423
+2025;Stomatologues;5;non conventionnés;0

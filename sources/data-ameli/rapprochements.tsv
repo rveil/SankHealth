@@ -1,0 +1,490 @@
+tableau	ligne	annee	modele	data_ameli	unite
+T01_mg_forfaits	Forfait médecin traitant	2021	879.0	835.282	M€
+T01_mg_forfaits	Forfait médecin traitant	2022	889.0	849.877	M€
+T01_mg_forfaits	Forfait médecin traitant	2023	973.0	857.04	M€
+T01_mg_forfaits	Forfait médecin traitant	2024	958.0	913.738	M€
+T01_mg_forfaits	Forfait médecin traitant	2025	1014.0	939.558	M€
+T01_mg_forfaits	ROSP et forfait structure	2021	541.0	481.3	M€
+T01_mg_forfaits	ROSP et forfait structure	2022	561.0	475.598	M€
+T01_mg_forfaits	ROSP et forfait structure	2023	584.0	495.63	M€
+T01_mg_forfaits	ROSP et forfait structure	2024	596.0	500.424	M€
+T01_mg_forfaits	ROSP et forfait structure	2025	658.0	506.182	M€
+T01_mg_forfaits	Autres forfaits (assistants, MSP-CPTS, art. 51, protocoles, SAS, autres contrats)	2021	120.0	216.056	M€
+T01_mg_forfaits	Autres forfaits (assistants, MSP-CPTS, art. 51, protocoles, SAS, autres contrats)	2022	207.0	258.452	M€
+T01_mg_forfaits	Autres forfaits (assistants, MSP-CPTS, art. 51, protocoles, SAS, autres contrats)	2023	279.0	315.908	M€
+T01_mg_forfaits	Autres forfaits (assistants, MSP-CPTS, art. 51, protocoles, SAS, autres contrats)	2024	340.0	423.304	M€
+T01_mg_forfaits	Autres forfaits (assistants, MSP-CPTS, art. 51, protocoles, SAS, autres contrats)	2025	345.0	391.45	M€
+T01_mg_forfaits	Total hors permanence des soins	2021	1540.0	1532.638	M€
+T01_mg_forfaits	Total hors permanence des soins	2022	1657.0	1583.927	M€
+T01_mg_forfaits	Total hors permanence des soins	2023	1836.0	1668.577	M€
+T01_mg_forfaits	Total hors permanence des soins	2024	1894.0	1837.466	M€
+T01_mg_forfaits	Total hors permanence des soins	2025	2017.0	1837.19	M€
+T01_mg_forfaits	Permanence des soins (modèle seul)	2021	153.0		M€
+T01_mg_forfaits	Permanence des soins (modèle seul)	2022	165.0		M€
+T01_mg_forfaits	Permanence des soins (modèle seul)	2023	175.0		M€
+T01_mg_forfaits	Permanence des soins (modèle seul)	2024	184.0		M€
+T01_mg_forfaits	Permanence des soins (modèle seul)	2025	190.0		M€
+T02_ms_forfaits	Forfait médecin traitant	2021	30.0	6.698	M€
+T02_ms_forfaits	Forfait médecin traitant	2022	30.0	7.262	M€
+T02_ms_forfaits	Forfait médecin traitant	2023	32.0	7.445	M€
+T02_ms_forfaits	Forfait médecin traitant	2024	10.0	8.335	M€
+T02_ms_forfaits	Forfait médecin traitant	2025	10.0	9.051	M€
+T02_ms_forfaits	ROSP et forfait structure	2021	107.0	99.231	M€
+T02_ms_forfaits	ROSP et forfait structure	2022	124.0	104.215	M€
+T02_ms_forfaits	ROSP et forfait structure	2023	136.0	115.101	M€
+T02_ms_forfaits	ROSP et forfait structure	2024	149.0	122.181	M€
+T02_ms_forfaits	ROSP et forfait structure	2025	159.0	132.272	M€
+T02_ms_forfaits	Autres forfaits (assistants, MSP-CPTS, protocoles, RC, imagerie, autres contrats)	2021	113.0	189.567	M€
+T02_ms_forfaits	Autres forfaits (assistants, MSP-CPTS, protocoles, RC, imagerie, autres contrats)	2022	140.0	206.178	M€
+T02_ms_forfaits	Autres forfaits (assistants, MSP-CPTS, protocoles, RC, imagerie, autres contrats)	2023	179.0	229.474	M€
+T02_ms_forfaits	Autres forfaits (assistants, MSP-CPTS, protocoles, RC, imagerie, autres contrats)	2024	234.0	253.534	M€
+T02_ms_forfaits	Autres forfaits (assistants, MSP-CPTS, protocoles, RC, imagerie, autres contrats)	2025	232.0	267.046	M€
+T02_ms_forfaits	Total	2021	250.0	295.496	M€
+T02_ms_forfaits	Total	2022	294.0	317.655	M€
+T02_ms_forfaits	Total	2023	347.0	352.019	M€
+T02_ms_forfaits	Total	2024	393.0	384.05	M€
+T02_ms_forfaits	Total	2025	401.0	408.368	M€
+T03_contrats	Infirmiers	2021	70.0	74.548	M€
+T03_contrats	Infirmiers	2022	91.0	52.539	M€
+T03_contrats	Infirmiers	2023	145.0	51.511	M€
+T03_contrats	Infirmiers	2024	116.0	47.545	M€
+T03_contrats	Infirmiers	2025	146.0	47.845	M€
+T03_contrats	Masseurs-kinésithérapeutes	2021	48.0	50.461	M€
+T03_contrats	Masseurs-kinésithérapeutes	2022	59.0	46.64	M€
+T03_contrats	Masseurs-kinésithérapeutes	2023	71.0	45.677	M€
+T03_contrats	Masseurs-kinésithérapeutes	2024	95.0	49.886	M€
+T03_contrats	Masseurs-kinésithérapeutes	2025	64.0	65.099	M€
+T03_contrats	Sages-femmes	2021	9.0	9.023	M€
+T03_contrats	Sages-femmes	2022	12.0	9.363	M€
+T03_contrats	Sages-femmes	2023	12.0	9.658	M€
+T03_contrats	Sages-femmes	2024	21.0	13.112	M€
+T03_contrats	Sages-femmes	2025	8.0	24.308	M€
+T03_contrats	Chirurgiens-dentistes	2021	91.0	20.34	M€
+T03_contrats	Chirurgiens-dentistes	2022	128.0	15.465	M€
+T03_contrats	Chirurgiens-dentistes	2023	157.0	16.65	M€
+T03_contrats	Chirurgiens-dentistes	2024	195.0	20.327	M€
+T03_contrats	Chirurgiens-dentistes	2025	141.0	43.26	M€
+T07_honoraires	Médecins généralistes	2021	10361.137	9844.786	M€
+T07_honoraires	Médecins généralistes	2022	10778.012	9638.752	M€
+T07_honoraires	Médecins généralistes	2023	10845.502	9566.233	M€
+T07_honoraires	Médecins généralistes	2024	11391.249	10059.112	M€
+T07_honoraires	Médecins généralistes	2025	12072.005	10557.848	M€
+T07_honoraires	Médecins spécialistes (dont imagerie)	2021	14167.568	17625.495	M€
+T07_honoraires	Médecins spécialistes (dont imagerie)	2022	14861.96	18126.465	M€
+T07_honoraires	Médecins spécialistes (dont imagerie)	2023	15796.052	19398.369	M€
+T07_honoraires	Médecins spécialistes (dont imagerie)	2024	16783.366	20456.141	M€
+T07_honoraires	Médecins spécialistes (dont imagerie)	2025	17545.163	21512.448	M€
+T07_honoraires	Infirmiers	2021	6045.822	9745.492	M€
+T07_honoraires	Infirmiers	2022	6084.184	9862.651	M€
+T07_honoraires	Infirmiers	2023	5994.243	9808.985	M€
+T07_honoraires	Infirmiers	2024	5944.381	10317.859	M€
+T07_honoraires	Infirmiers	2025	5829.507	10516.103	M€
+T07_honoraires	Masseurs-kinésithérapeutes	2021	5234.53	5983.481	M€
+T07_honoraires	Masseurs-kinésithérapeutes	2022	5471.922	6128.186	M€
+T07_honoraires	Masseurs-kinésithérapeutes	2023	5905.61	6574.742	M€
+T07_honoraires	Masseurs-kinésithérapeutes	2024	6398.593	6989.441	M€
+T07_honoraires	Masseurs-kinésithérapeutes	2025	6696.14	7322.934	M€
+T07_honoraires	Sages-femmes	2021	501.424	482.939	M€
+T07_honoraires	Sages-femmes	2022	537.044	512.842	M€
+T07_honoraires	Sages-femmes	2023	571.866	544.554	M€
+T07_honoraires	Sages-femmes	2024	652.347	613.352	M€
+T07_honoraires	Sages-femmes	2025	695.846	666.286	M€
+T07_honoraires	Chirurgiens-dentistes	2021	14386.088	11316.324	M€
+T07_honoraires	Chirurgiens-dentistes	2022	14810.714	11428.295	M€
+T07_honoraires	Chirurgiens-dentistes	2023	15463.88	11838.182	M€
+T07_honoraires	Chirurgiens-dentistes	2024	15961.289	12156.021	M€
+T07_honoraires	Chirurgiens-dentistes	2025	16365.003	12529.438	M€
+T07_honoraires	Autres auxiliaires (orthophonistes, orthoptistes, pédicures-podologues)	2021	3332.202	1318.164	M€
+T07_honoraires	Autres auxiliaires (orthophonistes, orthoptistes, pédicures-podologues)	2022	3574.145	1346.115	M€
+T07_honoraires	Autres auxiliaires (orthophonistes, orthoptistes, pédicures-podologues)	2023	3865.328	1471.535	M€
+T07_honoraires	Autres auxiliaires (orthophonistes, orthoptistes, pédicures-podologues)	2024	4223.083	1601.771	M€
+T07_honoraires	Autres auxiliaires (orthophonistes, orthoptistes, pédicures-podologues)	2025	4435.618	2138.626	M€
+T08_champ_liberaux	Médecins généralistes	2021	9310.137	9844.786	M€
+T08_champ_liberaux	Médecins généralistes	2022	9574.012	9638.752	M€
+T08_champ_liberaux	Médecins généralistes	2023	9671.502	9566.233	M€
+T08_champ_liberaux	Médecins généralistes	2024	10097.249	10059.112	M€
+T08_champ_liberaux	Médecins généralistes	2025	10724.005	10557.848	M€
+T08_champ_liberaux	Médecins spécialistes (dont imagerie)	2021	13276.568	17625.495	M€
+T08_champ_liberaux	Médecins spécialistes (dont imagerie)	2022	13860.96	18126.465	M€
+T08_champ_liberaux	Médecins spécialistes (dont imagerie)	2023	14822.052	19398.369	M€
+T08_champ_liberaux	Médecins spécialistes (dont imagerie)	2024	15752.366	20456.141	M€
+T08_champ_liberaux	Médecins spécialistes (dont imagerie)	2025	16552.163	21512.448	M€
+T08_champ_liberaux	Infirmiers	2021	5605.822	9745.492	M€
+T08_champ_liberaux	Infirmiers	2022	5646.184	9862.651	M€
+T08_champ_liberaux	Infirmiers	2023	5593.243	9808.985	M€
+T08_champ_liberaux	Infirmiers	2024	5534.381	10317.859	M€
+T08_champ_liberaux	Infirmiers	2025	5472.507	10516.103	M€
+T08_champ_liberaux	Masseurs-kinésithérapeutes	2021	5072.53	5983.481	M€
+T08_champ_liberaux	Masseurs-kinésithérapeutes	2022	5254.922	6128.186	M€
+T08_champ_liberaux	Masseurs-kinésithérapeutes	2023	5740.61	6574.742	M€
+T08_champ_liberaux	Masseurs-kinésithérapeutes	2024	6180.593	6989.441	M€
+T08_champ_liberaux	Masseurs-kinésithérapeutes	2025	6483.14	7322.934	M€
+T08_champ_liberaux	Sages-femmes	2021	464.424	482.939	M€
+T08_champ_liberaux	Sages-femmes	2022	500.044	512.842	M€
+T08_champ_liberaux	Sages-femmes	2023	533.866	544.554	M€
+T08_champ_liberaux	Sages-femmes	2024	609.347	613.352	M€
+T08_champ_liberaux	Sages-femmes	2025	649.846	666.286	M€
+T08_champ_liberaux	Chirurgiens-dentistes	2021	12023.088	11316.324	M€
+T08_champ_liberaux	Chirurgiens-dentistes	2022	12234.714	11428.295	M€
+T08_champ_liberaux	Chirurgiens-dentistes	2023	12714.88	11838.182	M€
+T08_champ_liberaux	Chirurgiens-dentistes	2024	13021.289	12156.021	M€
+T08_champ_liberaux	Chirurgiens-dentistes	2025	13309.003	12529.438	M€
+T08_champ_liberaux	Autres auxiliaires (orthophonistes, orthoptistes, pédicures-podologues)	2021	3265.202	1318.164	M€
+T08_champ_liberaux	Autres auxiliaires (orthophonistes, orthoptistes, pédicures-podologues)	2022	3484.145	1346.115	M€
+T08_champ_liberaux	Autres auxiliaires (orthophonistes, orthoptistes, pédicures-podologues)	2023	3767.328	1471.535	M€
+T08_champ_liberaux	Autres auxiliaires (orthophonistes, orthoptistes, pédicures-podologues)	2024	4125.083	1601.771	M€
+T08_champ_liberaux	Autres auxiliaires (orthophonistes, orthoptistes, pédicures-podologues)	2025	4336.618	2138.626	M€
+T09_ide	Actes (data.ameli) / soins infirmiers (modèle, tous financeurs)	2021	4544.857	7823.418	M€
+T09_ide	Actes (data.ameli) / soins infirmiers (modèle, tous financeurs)	2022	4569.147	7921.246	M€
+T09_ide	Actes (data.ameli) / soins infirmiers (modèle, tous financeurs)	2023	4507.994	7821.287	M€
+T09_ide	Actes (data.ameli) / soins infirmiers (modèle, tous financeurs)	2024	4414.3	8100.499	M€
+T09_ide	Actes (data.ameli) / soins infirmiers (modèle, tous financeurs)	2025	4316.401	8297.817	M€
+T09_ide	Indemnités de déplacement / frais de déplacement	2021	1148.965	1814.394	M€
+T09_ide	Indemnités de déplacement / frais de déplacement	2022	1157.037	1886.036	M€
+T09_ide	Indemnités de déplacement / frais de déplacement	2023	1126.249	1933.316	M€
+T09_ide	Indemnités de déplacement / frais de déplacement	2024	1203.081	2166.76	M€
+T09_ide	Indemnités de déplacement / frais de déplacement	2025	1147.106	2167.586	M€
+T05_assistants	montant par contrat (k€)	2021	13.013		k€
+T05_assistants	contrats	2021		2459.0	nombre
+T05_assistants	montant par contrat (k€)	2022	14.061		k€
+T05_assistants	contrats	2022		3556.0	nombre
+T05_assistants	montant par contrat (k€)	2023	14.75		k€
+T05_assistants	contrats	2023		5695.0	nombre
+T05_assistants	montant par contrat (k€)	2024	16.58		k€
+T05_assistants	contrats	2024		7660.0	nombre
+T05_assistants	montant par contrat (k€)	2025	16.767		k€
+T05_assistants	contrats	2025		9304.0	nombre
+T13_effectifs	Généralistes — DREES, libéral exclusif (modèle)	2021		57533	personnes
+T13_effectifs	Généralistes — DREES, libéral exclusif (modèle)	2022		57033	personnes
+T13_effectifs	Généralistes — DREES, libéral exclusif (modèle)	2023		56738	personnes
+T13_effectifs	Généralistes — DREES, libéral exclusif (modèle)	2024		55747	personnes
+T13_effectifs	Généralistes — DREES, libéral exclusif (modèle)	2025		55841	personnes
+T13_effectifs	Généralistes — DREES, libéral exclusif + mixte (modèle)	2021		65898	personnes
+T13_effectifs	Généralistes — DREES, libéral exclusif + mixte (modèle)	2022		65470	personnes
+T13_effectifs	Généralistes — DREES, libéral exclusif + mixte (modèle)	2023		65305	personnes
+T13_effectifs	Généralistes — DREES, libéral exclusif + mixte (modèle)	2024		65055	personnes
+T13_effectifs	Généralistes — DREES, libéral exclusif + mixte (modèle)	2025		65537	personnes
+T13_effectifs	Généralistes — Cnam au 31 décembre N − 1, exclusif	2021		53343.0	personnes
+T13_effectifs	Généralistes — Cnam au 31 décembre N − 1, exclusif	2022		52694.0	personnes
+T13_effectifs	Généralistes — Cnam au 31 décembre N − 1, exclusif	2023		52294.0	personnes
+T13_effectifs	Généralistes — Cnam au 31 décembre N − 1, exclusif	2024		51751.0	personnes
+T13_effectifs	Généralistes — Cnam au 31 décembre N − 1, exclusif	2025		51382.0	personnes
+T13_effectifs	Généralistes — Cnam au 31 décembre N − 1, exclusif + mixte	2021		57947.0	personnes
+T13_effectifs	Généralistes — Cnam au 31 décembre N − 1, exclusif + mixte	2022		57156.0	personnes
+T13_effectifs	Généralistes — Cnam au 31 décembre N − 1, exclusif + mixte	2023		56606.0	personnes
+T13_effectifs	Généralistes — Cnam au 31 décembre N − 1, exclusif + mixte	2024		55979.0	personnes
+T13_effectifs	Généralistes — Cnam au 31 décembre N − 1, exclusif + mixte	2025		55546.0	personnes
+T13_effectifs	Généralistes — Cnam au 31 décembre N, exclusif + mixte	2021		57156.0	personnes
+T13_effectifs	Généralistes — Cnam au 31 décembre N, exclusif + mixte	2022		56606.0	personnes
+T13_effectifs	Généralistes — Cnam au 31 décembre N, exclusif + mixte	2023		55979.0	personnes
+T13_effectifs	Généralistes — Cnam au 31 décembre N, exclusif + mixte	2024		55546.0	personnes
+T13_effectifs	Généralistes — Cnam au 31 décembre N, exclusif + mixte	2025		56005.0	personnes
+T13_effectifs	Spécialistes — DREES, libéral exclusif (modèle)	2021		42895	personnes
+T13_effectifs	Spécialistes — DREES, libéral exclusif (modèle)	2022		43066	personnes
+T13_effectifs	Spécialistes — DREES, libéral exclusif (modèle)	2023		43679	personnes
+T13_effectifs	Spécialistes — DREES, libéral exclusif (modèle)	2024		44370	personnes
+T13_effectifs	Spécialistes — DREES, libéral exclusif (modèle)	2025		44898	personnes
+T13_effectifs	Spécialistes — DREES, libéral exclusif + mixte (modèle)	2021		62000	personnes
+T13_effectifs	Spécialistes — DREES, libéral exclusif + mixte (modèle)	2022		62040	personnes
+T13_effectifs	Spécialistes — DREES, libéral exclusif + mixte (modèle)	2023		62822	personnes
+T13_effectifs	Spécialistes — DREES, libéral exclusif + mixte (modèle)	2024		64182	personnes
+T13_effectifs	Spécialistes — DREES, libéral exclusif + mixte (modèle)	2025		64961	personnes
+T13_effectifs	Spécialistes — Cnam au 31 décembre N − 1, exclusif	2021		38325.0	personnes
+T13_effectifs	Spécialistes — Cnam au 31 décembre N − 1, exclusif	2022		38569.0	personnes
+T13_effectifs	Spécialistes — Cnam au 31 décembre N − 1, exclusif	2023		39180.0	personnes
+T13_effectifs	Spécialistes — Cnam au 31 décembre N − 1, exclusif	2024		39942.0	personnes
+T13_effectifs	Spécialistes — Cnam au 31 décembre N − 1, exclusif	2025		40650.0	personnes
+T13_effectifs	Spécialistes — Cnam au 31 décembre N − 1, exclusif + mixte	2021		55167.0	personnes
+T13_effectifs	Spécialistes — Cnam au 31 décembre N − 1, exclusif + mixte	2022		55021.0	personnes
+T13_effectifs	Spécialistes — Cnam au 31 décembre N − 1, exclusif + mixte	2023		55378.0	personnes
+T13_effectifs	Spécialistes — Cnam au 31 décembre N − 1, exclusif + mixte	2024		55911.0	personnes
+T13_effectifs	Spécialistes — Cnam au 31 décembre N − 1, exclusif + mixte	2025		56613.0	personnes
+T13_effectifs	Spécialistes — Cnam au 31 décembre N, exclusif + mixte	2021		55021.0	personnes
+T13_effectifs	Spécialistes — Cnam au 31 décembre N, exclusif + mixte	2022		55378.0	personnes
+T13_effectifs	Spécialistes — Cnam au 31 décembre N, exclusif + mixte	2023		55911.0	personnes
+T13_effectifs	Spécialistes — Cnam au 31 décembre N, exclusif + mixte	2024		56613.0	personnes
+T13_effectifs	Spécialistes — Cnam au 31 décembre N, exclusif + mixte	2025		57346.0	personnes
+T13_effectifs	Masseurs-kinésithérapeutes — DREES, libéral exclusif (modèle)	2021		76004	personnes
+T13_effectifs	Masseurs-kinésithérapeutes — DREES, libéral exclusif (modèle)	2022		78047	personnes
+T13_effectifs	Masseurs-kinésithérapeutes — DREES, libéral exclusif (modèle)	2023		81000	personnes
+T13_effectifs	Masseurs-kinésithérapeutes — DREES, libéral exclusif (modèle)	2024		83869	personnes
+T13_effectifs	Masseurs-kinésithérapeutes — DREES, libéral exclusif (modèle)	2025		87044	personnes
+T13_effectifs	Masseurs-kinésithérapeutes — DREES, libéral exclusif + mixte (modèle)	2021		78363	personnes
+T13_effectifs	Masseurs-kinésithérapeutes — DREES, libéral exclusif + mixte (modèle)	2022		80417	personnes
+T13_effectifs	Masseurs-kinésithérapeutes — DREES, libéral exclusif + mixte (modèle)	2023		83487	personnes
+T13_effectifs	Masseurs-kinésithérapeutes — DREES, libéral exclusif + mixte (modèle)	2024		86574	personnes
+T13_effectifs	Masseurs-kinésithérapeutes — DREES, libéral exclusif + mixte (modèle)	2025		89817	personnes
+T13_effectifs	Masseurs-kinésithérapeutes — Cnam au 31 décembre N − 1, exclusif	2021		69725.0	personnes
+T13_effectifs	Masseurs-kinésithérapeutes — Cnam au 31 décembre N − 1, exclusif	2022		71428.0	personnes
+T13_effectifs	Masseurs-kinésithérapeutes — Cnam au 31 décembre N − 1, exclusif	2023		73612.0	personnes
+T13_effectifs	Masseurs-kinésithérapeutes — Cnam au 31 décembre N − 1, exclusif	2024		76797.0	personnes
+T13_effectifs	Masseurs-kinésithérapeutes — Cnam au 31 décembre N − 1, exclusif	2025		80093.0	personnes
+T13_effectifs	Masseurs-kinésithérapeutes — Cnam au 31 décembre N − 1, exclusif + mixte	2021		71831.0	personnes
+T13_effectifs	Masseurs-kinésithérapeutes — Cnam au 31 décembre N − 1, exclusif + mixte	2022		73457.0	personnes
+T13_effectifs	Masseurs-kinésithérapeutes — Cnam au 31 décembre N − 1, exclusif + mixte	2023		75610.0	personnes
+T13_effectifs	Masseurs-kinésithérapeutes — Cnam au 31 décembre N − 1, exclusif + mixte	2024		78769.0	personnes
+T13_effectifs	Masseurs-kinésithérapeutes — Cnam au 31 décembre N − 1, exclusif + mixte	2025		82101.0	personnes
+T13_effectifs	Masseurs-kinésithérapeutes — Cnam au 31 décembre N, exclusif + mixte	2021		73457.0	personnes
+T13_effectifs	Masseurs-kinésithérapeutes — Cnam au 31 décembre N, exclusif + mixte	2022		75610.0	personnes
+T13_effectifs	Masseurs-kinésithérapeutes — Cnam au 31 décembre N, exclusif + mixte	2023		78769.0	personnes
+T13_effectifs	Masseurs-kinésithérapeutes — Cnam au 31 décembre N, exclusif + mixte	2024		82101.0	personnes
+T13_effectifs	Masseurs-kinésithérapeutes — Cnam au 31 décembre N, exclusif + mixte	2025		84528.0	personnes
+T13_effectifs	Sages-femmes — DREES, libéral exclusif (modèle)	2021		5471	personnes
+T13_effectifs	Sages-femmes — DREES, libéral exclusif (modèle)	2022		5915	personnes
+T13_effectifs	Sages-femmes — DREES, libéral exclusif (modèle)	2023		6219	personnes
+T13_effectifs	Sages-femmes — DREES, libéral exclusif (modèle)	2024		6352	personnes
+T13_effectifs	Sages-femmes — DREES, libéral exclusif (modèle)	2025		6593	personnes
+T13_effectifs	Sages-femmes — DREES, libéral exclusif + mixte (modèle)	2021		7929	personnes
+T13_effectifs	Sages-femmes — DREES, libéral exclusif + mixte (modèle)	2022		8347	personnes
+T13_effectifs	Sages-femmes — DREES, libéral exclusif + mixte (modèle)	2023		8694	personnes
+T13_effectifs	Sages-femmes — DREES, libéral exclusif + mixte (modèle)	2024		8959	personnes
+T13_effectifs	Sages-femmes — DREES, libéral exclusif + mixte (modèle)	2025		9207	personnes
+T13_effectifs	Sages-femmes — Cnam au 31 décembre N − 1, exclusif	2021		5466.0	personnes
+T13_effectifs	Sages-femmes — Cnam au 31 décembre N − 1, exclusif	2022		5814.0	personnes
+T13_effectifs	Sages-femmes — Cnam au 31 décembre N − 1, exclusif	2023		6249.0	personnes
+T13_effectifs	Sages-femmes — Cnam au 31 décembre N − 1, exclusif	2024		6525.0	personnes
+T13_effectifs	Sages-femmes — Cnam au 31 décembre N − 1, exclusif	2025		6721.0	personnes
+T13_effectifs	Sages-femmes — Cnam au 31 décembre N − 1, exclusif + mixte	2021		6798.0	personnes
+T13_effectifs	Sages-femmes — Cnam au 31 décembre N − 1, exclusif + mixte	2022		7223.0	personnes
+T13_effectifs	Sages-femmes — Cnam au 31 décembre N − 1, exclusif + mixte	2023		7692.0	personnes
+T13_effectifs	Sages-femmes — Cnam au 31 décembre N − 1, exclusif + mixte	2024		7975.0	personnes
+T13_effectifs	Sages-femmes — Cnam au 31 décembre N − 1, exclusif + mixte	2025		8190.0	personnes
+T13_effectifs	Sages-femmes — Cnam au 31 décembre N, exclusif + mixte	2021		7223.0	personnes
+T13_effectifs	Sages-femmes — Cnam au 31 décembre N, exclusif + mixte	2022		7692.0	personnes
+T13_effectifs	Sages-femmes — Cnam au 31 décembre N, exclusif + mixte	2023		7975.0	personnes
+T13_effectifs	Sages-femmes — Cnam au 31 décembre N, exclusif + mixte	2024		8190.0	personnes
+T13_effectifs	Sages-femmes — Cnam au 31 décembre N, exclusif + mixte	2025		8490.0	personnes
+T13_effectifs	Chirurgiens-dentistes — DREES, libéral exclusif (modèle)	2021		34010	personnes
+T13_effectifs	Chirurgiens-dentistes — DREES, libéral exclusif (modèle)	2022		34246	personnes
+T13_effectifs	Chirurgiens-dentistes — DREES, libéral exclusif (modèle)	2023		34524	personnes
+T13_effectifs	Chirurgiens-dentistes — DREES, libéral exclusif (modèle)	2024		34447	personnes
+T13_effectifs	Chirurgiens-dentistes — DREES, libéral exclusif (modèle)	2025		35464	personnes
+T13_effectifs	Chirurgiens-dentistes — DREES, libéral exclusif + mixte (modèle)	2021		36895	personnes
+T13_effectifs	Chirurgiens-dentistes — DREES, libéral exclusif + mixte (modèle)	2022		37235	personnes
+T13_effectifs	Chirurgiens-dentistes — DREES, libéral exclusif + mixte (modèle)	2023		37646	personnes
+T13_effectifs	Chirurgiens-dentistes — DREES, libéral exclusif + mixte (modèle)	2024		37652	personnes
+T13_effectifs	Chirurgiens-dentistes — DREES, libéral exclusif + mixte (modèle)	2025		39136	personnes
+T13_effectifs	Chirurgiens-dentistes — Cnam au 31 décembre N − 1, exclusif	2021		35482.0	personnes
+T13_effectifs	Chirurgiens-dentistes — Cnam au 31 décembre N − 1, exclusif	2022		35725.0	personnes
+T13_effectifs	Chirurgiens-dentistes — Cnam au 31 décembre N − 1, exclusif	2023		36007.0	personnes
+T13_effectifs	Chirurgiens-dentistes — Cnam au 31 décembre N − 1, exclusif	2024		36334.0	personnes
+T13_effectifs	Chirurgiens-dentistes — Cnam au 31 décembre N − 1, exclusif	2025		36947.0	personnes
+T13_effectifs	Chirurgiens-dentistes — Cnam au 31 décembre N − 1, exclusif + mixte	2021		37188.0	personnes
+T13_effectifs	Chirurgiens-dentistes — Cnam au 31 décembre N − 1, exclusif + mixte	2022		37458.0	personnes
+T13_effectifs	Chirurgiens-dentistes — Cnam au 31 décembre N − 1, exclusif + mixte	2023		37817.0	personnes
+T13_effectifs	Chirurgiens-dentistes — Cnam au 31 décembre N − 1, exclusif + mixte	2024		38281.0	personnes
+T13_effectifs	Chirurgiens-dentistes — Cnam au 31 décembre N − 1, exclusif + mixte	2025		39126.0	personnes
+T13_effectifs	Chirurgiens-dentistes — Cnam au 31 décembre N, exclusif + mixte	2021		37458.0	personnes
+T13_effectifs	Chirurgiens-dentistes — Cnam au 31 décembre N, exclusif + mixte	2022		37817.0	personnes
+T13_effectifs	Chirurgiens-dentistes — Cnam au 31 décembre N, exclusif + mixte	2023		38281.0	personnes
+T13_effectifs	Chirurgiens-dentistes — Cnam au 31 décembre N, exclusif + mixte	2024		39126.0	personnes
+T13_effectifs	Chirurgiens-dentistes — Cnam au 31 décembre N, exclusif + mixte	2025		40149.0	personnes
+T12_postes	Généralistes (modèle : honoraires, hors forfaits et cotisations)	2021	5831.975	5837.222	M€
+T12_postes	Généralistes (modèle : honoraires, hors forfaits et cotisations)	2022	6007.457	5963.294	M€
+T12_postes	Généralistes (modèle : honoraires, hors forfaits et cotisations)	2023	5929.36	5904.253	M€
+T12_postes	Généralistes (modèle : honoraires, hors forfaits et cotisations)	2024	6102.691	6100.218	M€
+T12_postes	Généralistes (modèle : honoraires, hors forfaits et cotisations)	2025	6523.726		M€
+T12_postes	Autres spécialistes (modèle : honoraires + imagerie + forfaits techniques)	2021	9465.334	9441.131	M€
+T12_postes	Autres spécialistes (modèle : honoraires + imagerie + forfaits techniques)	2022	9902.821	9813.113	M€
+T12_postes	Autres spécialistes (modèle : honoraires + imagerie + forfaits techniques)	2023	10510.932	10390.189	M€
+T12_postes	Autres spécialistes (modèle : honoraires + imagerie + forfaits techniques)	2024	11053.91	10938.178	M€
+T12_postes	Autres spécialistes (modèle : honoraires + imagerie + forfaits techniques)	2025	11567.492		M€
+T12_postes	Infirmiers (modèle : tout le financement de l'offreur)	2021	5560.603	8955.858	M€
+T12_postes	Infirmiers (modèle : tout le financement de l'offreur)	2022	5585.051	9146.368	M€
+T12_postes	Infirmiers (modèle : tout le financement de l'offreur)	2023	5479.702	9102.9	M€
+T12_postes	Infirmiers (modèle : tout le financement de l'offreur)	2024	5396.109	9555.065	M€
+T12_postes	Infirmiers (modèle : tout le financement de l'offreur)	2025	5291.731		M€
+T12_postes	Kinésithérapie	2021	3615.73	4218.931	M€
+T12_postes	Kinésithérapie	2022	3787.859	4299.78	M€
+T12_postes	Kinésithérapie	2023	4046.546	4604.988	M€
+T12_postes	Kinésithérapie	2024	4363.267	4837.985	M€
+T12_postes	Kinésithérapie	2025	4528.108		M€
+T12_postes	Sages-femmes	2021	452.957	409.876	M€
+T12_postes	Sages-femmes	2022	479.869	431.62	M€
+T12_postes	Sages-femmes	2023	504.115	450.614	M€
+T12_postes	Sages-femmes	2024	575.813	506.065	M€
+T12_postes	Sages-femmes	2025	610.697		M€
+T12_postes	Soins dentaires	2021	5686.898	4299.785	M€
+T12_postes	Soins dentaires	2022	5921.163	4444.856	M€
+T12_postes	Soins dentaires	2023	6175.96	4582.5	M€
+T12_postes	Soins dentaires	2024	6174.355	4345.682	M€
+T12_postes	Soins dentaires	2025	6456.454		M€
+T12_postes	Autres paramédicaux	2021	1184.626	999.608	M€
+T12_postes	Autres paramédicaux	2022	1251.131	1046.049	M€
+T12_postes	Autres paramédicaux	2023	1363.334	1159.1	M€
+T12_postes	Autres paramédicaux	2024	1525.514	1294.806	M€
+T12_postes	Autres paramédicaux	2025	1611.033		M€
+T12_postes	Biologie	2021	3445.808	6177.733	M€
+T12_postes	Biologie	2022	3421.605	4745.503	M€
+T12_postes	Biologie	2023	3611.939	3315.276	M€
+T12_postes	Biologie	2024	3458.796	3032.526	M€
+T12_postes	Biologie	2025	3360.251		M€
+T12_postes	Transports	2021	5268.118	4838.678	M€
+T12_postes	Transports	2022	5684.511	5192.28	M€
+T12_postes	Transports	2023	6286.672	5646.149	M€
+T12_postes	Transports	2024	6400.522	5881.188	M€
+T12_postes	Transports	2025	6394.226		M€
+T12_postes	Indemnités journalières maladie et AT-MP (modèle : IJ du sous-objectif soins de ville)	2021	13845.0	13802.085	M€
+T12_postes	Indemnités journalières maladie et AT-MP (modèle : IJ du sous-objectif soins de ville)	2022	14969.0	14822.429	M€
+T12_postes	Indemnités journalières maladie et AT-MP (modèle : IJ du sous-objectif soins de ville)	2023	15811.0	15572.873	M€
+T12_postes	Indemnités journalières maladie et AT-MP (modèle : IJ du sous-objectif soins de ville)	2024	17083.0	16750.726	M€
+T12_postes	Indemnités journalières maladie et AT-MP (modèle : IJ du sous-objectif soins de ville)	2025	17913.0		M€
+T12_postes	Hospitalisations tous secteurs (modèle : CHU, CH, ESPIC, cliniques)	2021	97720.286	78506.065	M€
+T12_postes	Hospitalisations tous secteurs (modèle : CHU, CH, ESPIC, cliniques)	2022	102533.369	81910.921	M€
+T12_postes	Hospitalisations tous secteurs (modèle : CHU, CH, ESPIC, cliniques)	2023	109074.805	88743.293	M€
+T12_postes	Hospitalisations tous secteurs (modèle : CHU, CH, ESPIC, cliniques)	2024	112211.102	94018.303	M€
+T12_postes	Hospitalisations tous secteurs (modèle : CHU, CH, ESPIC, cliniques)	2025	115291.405		M€
+T14_prescriptions	soins infirmiers (prescrit)	2021		5402.465	M€
+T14_prescriptions	soins infirmiers (prescrit)	2022		5520.116	M€
+T14_prescriptions	soins infirmiers (prescrit)	2023		5598.805	M€
+T14_prescriptions	soins infirmiers (prescrit)	2024		5817.565	M€
+T14_prescriptions	soins infirmiers (prescrit)	2025		5855.234	M€
+T14_prescriptions	kinésithérapie (prescrit)	2021		4537.299	M€
+T14_prescriptions	kinésithérapie (prescrit)	2022		4609.381	M€
+T14_prescriptions	kinésithérapie (prescrit)	2023		4904.94	M€
+T14_prescriptions	kinésithérapie (prescrit)	2024		5160.588	M€
+T14_prescriptions	kinésithérapie (prescrit)	2025		5340.743	M€
+T14_prescriptions	transports des malades (prescrit)	2021		1794.641	M€
+T14_prescriptions	transports des malades (prescrit)	2022		1861.638	M€
+T14_prescriptions	transports des malades (prescrit)	2023		1918.816	M€
+T14_prescriptions	transports des malades (prescrit)	2024		1982.363	M€
+T14_prescriptions	transports des malades (prescrit)	2025		1920.784	M€
+T14_prescriptions	biologie (prescrit)	2021		4820.268	M€
+T14_prescriptions	biologie (prescrit)	2022		4279.002	M€
+T14_prescriptions	biologie (prescrit)	2023		3857.258	M€
+T14_prescriptions	biologie (prescrit)	2024		3665.169	M€
+T14_prescriptions	biologie (prescrit)	2025		3477.187	M€
+T14_prescriptions	médicaments (prescrit)	2021		17752.338	M€
+T14_prescriptions	médicaments (prescrit)	2022		18515.79	M€
+T14_prescriptions	médicaments (prescrit)	2023		18926.862	M€
+T14_prescriptions	médicaments (prescrit)	2024		19519.638	M€
+T14_prescriptions	médicaments (prescrit)	2025		20264.135	M€
+T06_fmt_patient	patients MT estimés (M)	2021		52.343	millions
+T06_fmt_patient	forfait par patient (€)	2021		15.445	€
+T06_fmt_patient	patients MT estimés (M)	2022		52.899	millions
+T06_fmt_patient	forfait par patient (€)	2022		15.583	€
+T06_fmt_patient	patients MT estimés (M)	2023		53.228	millions
+T06_fmt_patient	forfait par patient (€)	2023		15.647	€
+T06_fmt_patient	patients MT estimés (M)	2024		53.484	millions
+T06_fmt_patient	forfait par patient (€)	2024		16.64	€
+T06_fmt_patient	patients MT estimés (M)	2025		54.183	millions
+T06_fmt_patient	forfait par patient (€)	2025		16.914	€
+T10_autres_aux	Orthophonistes (p21230_p21433)	2021	1133.914	1089.806	M€
+T10_autres_aux	Orthophonistes (p21230_p21433)	2022	1149.407	1101.91	M€
+T10_autres_aux	Orthophonistes (p21230_p21433)	2023	1241.417	1203.107	M€
+T10_autres_aux	Orthophonistes (p21230_p21433)	2024	1342.0	1284.787	M€
+T10_autres_aux	Orthophonistes (p21230_p21433)	2025	1356.205	1325.448	M€
+T10_autres_aux	Orthoptistes (p21240_p21434)	2021	310.598	174.336	M€
+T10_autres_aux	Orthoptistes (p21240_p21434)	2022	353.039	180.653	M€
+T10_autres_aux	Orthoptistes (p21240_p21434)	2023	386.613	195.995	M€
+T10_autres_aux	Orthoptistes (p21240_p21434)	2024	430.438	223.718	M€
+T10_autres_aux	Orthoptistes (p21240_p21434)	2025	452.079	237.761	M€
+T10_autres_aux	Pédicures-podologues (p21250_p21435)	2021	284.842	54.022	M€
+T10_autres_aux	Pédicures-podologues (p21250_p21435)	2022	306.159	63.551	M€
+T10_autres_aux	Pédicures-podologues (p21250_p21435)	2023	306.331	72.433	M€
+T10_autres_aux	Pédicures-podologues (p21250_p21435)	2024	334.04	93.265	M€
+T10_autres_aux	Pédicures-podologues (p21250_p21435)	2025	353.196	575.417	M€
+T10_autres_aux	Autres auxiliaires : psychologues, ergothérapeutes, psychomotriciens, diététiciens (p21260_p21436)	2021	1602.848		M€
+T10_autres_aux	Autres auxiliaires : psychologues, ergothérapeutes, psychomotriciens, diététiciens (p21260_p21436)	2022	1765.54		M€
+T10_autres_aux	Autres auxiliaires : psychologues, ergothérapeutes, psychomotriciens, diététiciens (p21260_p21436)	2023	1930.967		M€
+T10_autres_aux	Autres auxiliaires : psychologues, ergothérapeutes, psychomotriciens, diététiciens (p21260_p21436)	2024	2116.605		M€
+T10_autres_aux	Autres auxiliaires : psychologues, ergothérapeutes, psychomotriciens, diététiciens (p21260_p21436)	2025	2274.138		M€
+T11_depassements	Médecins généralistes	2021		162.409	M€
+T11_depassements	Médecins généralistes	2022		158.045	M€
+T11_depassements	Médecins généralistes	2023		168.16	M€
+T11_depassements	Médecins généralistes	2024		187.525	M€
+T11_depassements	Médecins généralistes	2025		165.616	M€
+T11_depassements	Médecins spécialistes	2021		3283.852	M€
+T11_depassements	Médecins spécialistes	2022		3520.492	M€
+T11_depassements	Médecins spécialistes	2023		3963.641	M€
+T11_depassements	Médecins spécialistes	2024		4357.15	M€
+T11_depassements	Médecins spécialistes	2025		4703.997	M€
+T11_depassements	Chirurgiens-dentistes	2021		5707.023	M€
+T11_depassements	Chirurgiens-dentistes	2022		5777.605	M€
+T11_depassements	Chirurgiens-dentistes	2023		5921.367	M€
+T11_depassements	Chirurgiens-dentistes	2024		5994.29	M€
+T11_depassements	Chirurgiens-dentistes	2025		6046.325	M€
+T11_depassements	Masseurs-kinésithérapeutes	2021		122.277	M€
+T11_depassements	Masseurs-kinésithérapeutes	2022		134.728	M€
+T11_depassements	Masseurs-kinésithérapeutes	2023		164.992	M€
+T11_depassements	Masseurs-kinésithérapeutes	2024		187.202	M€
+T11_depassements	Masseurs-kinésithérapeutes	2025		205.117	M€
+T17_pathologies	Total consommants tous régimes	2021		186939.956	M€
+T17_pathologies	Total consommants tous régimes	2022		193764.233	M€
+T17_pathologies	Total consommants tous régimes	2023		202228.965	M€
+T17_pathologies	Total consommants tous régimes	2024		212579.415	M€
+T17_pathologies	Hospitalisations hors pathologies repérées (avec ou sans pathologies, traitements ou maternité)	2021		38839.302	M€
+T17_pathologies	Hospitalisations hors pathologies repérées (avec ou sans pathologies, traitements ou maternité)	2022		40806.137	M€
+T17_pathologies	Hospitalisations hors pathologies repérées (avec ou sans pathologies, traitements ou maternité)	2023		44460.644	M€
+T17_pathologies	Hospitalisations hors pathologies repérées (avec ou sans pathologies, traitements ou maternité)	2024		47123.487	M€
+T17_pathologies	Cancers	2021		23244.898	M€
+T17_pathologies	Cancers	2022		24667.237	M€
+T17_pathologies	Cancers	2023		27147.818	M€
+T17_pathologies	Cancers	2024		29344.09	M€
+T17_pathologies	Maladies cardioneurovasculaires	2021		20283.127	M€
+T17_pathologies	Maladies cardioneurovasculaires	2022		20962.873	M€
+T17_pathologies	Maladies cardioneurovasculaires	2023		22328.315	M€
+T17_pathologies	Maladies cardioneurovasculaires	2024		23500.059	M€
+T17_pathologies	Maladies psychiatriques	2021		17412.258	M€
+T17_pathologies	Maladies psychiatriques	2022		18498.484	M€
+T17_pathologies	Maladies psychiatriques	2023		19514.098	M€
+T17_pathologies	Maladies psychiatriques	2024		20316.569	M€
+T17_pathologies	Pas de pathologie repérée, traitement, maternité, hospitalisation ou traitement antalgique ou anti-inflammatoire	2021		14925.434	M€
+T17_pathologies	Pas de pathologie repérée, traitement, maternité, hospitalisation ou traitement antalgique ou anti-inflammatoire	2022		14583.322	M€
+T17_pathologies	Pas de pathologie repérée, traitement, maternité, hospitalisation ou traitement antalgique ou anti-inflammatoire	2023		13708.359	M€
+T17_pathologies	Pas de pathologie repérée, traitement, maternité, hospitalisation ou traitement antalgique ou anti-inflammatoire	2024		13998.745	M€
+T17_pathologies	Diabète	2021		9829.795	M€
+T17_pathologies	Diabète	2022		10354.624	M€
+T17_pathologies	Diabète	2023		10897.725	M€
+T17_pathologies	Diabète	2024		11502.299	M€
+T17_pathologies	Maternité (avec ou sans pathologies)	2021		9077.054	M€
+T17_pathologies	Maternité (avec ou sans pathologies)	2022		9149.649	M€
+T17_pathologies	Maternité (avec ou sans pathologies)	2023		9065.661	M€
+T17_pathologies	Maternité (avec ou sans pathologies)	2024		9350.675	M€
+T17_pathologies	Maladies neurologiques	2021		7858.281	M€
+T17_pathologies	Maladies neurologiques	2022		8144.833	M€
+T17_pathologies	Maladies neurologiques	2023		8593.327	M€
+T17_pathologies	Maladies neurologiques	2024		9098.43	M€
+T17_pathologies	Maladies inflammatoires ou rares ou infection VIH	2021		7039.014	M€
+T17_pathologies	Maladies inflammatoires ou rares ou infection VIH	2022		7774.345	M€
+T17_pathologies	Maladies inflammatoires ou rares ou infection VIH	2023		8404.699	M€
+T17_pathologies	Maladies inflammatoires ou rares ou infection VIH	2024		8882.833	M€
+T17_pathologies	Traitements psychotropes (hors pathologies)	2021		7754.144	M€
+T17_pathologies	Traitements psychotropes (hors pathologies)	2022		8066.642	M€
+T17_pathologies	Traitements psychotropes (hors pathologies)	2023		8219.279	M€
+T17_pathologies	Traitements psychotropes (hors pathologies)	2024		8784.688	M€
+T17_pathologies	Traitements du risque vasculaire (hors pathologies)	2021		6504.032	M€
+T17_pathologies	Traitements du risque vasculaire (hors pathologies)	2022		6832.637	M€
+T17_pathologies	Traitements du risque vasculaire (hors pathologies)	2023		7111.541	M€
+T17_pathologies	Traitements du risque vasculaire (hors pathologies)	2024		7447.479	M€
+T17_pathologies	Soins courants	2021		7364.652	M€
+T17_pathologies	Soins courants	2022		7176.086	M€
+T17_pathologies	Soins courants	2023		6213.471	M€
+T17_pathologies	Soins courants	2024		5985.099	M€
+T17_pathologies	Insuffisance rénale chronique terminale	2021		4268.019	M€
+T17_pathologies	Insuffisance rénale chronique terminale	2022		4367.178	M€
+T17_pathologies	Insuffisance rénale chronique terminale	2023		4569.078	M€
+T17_pathologies	Insuffisance rénale chronique terminale	2024		4788.022	M€
+T17_pathologies	Maladies respiratoires chroniques (hors mucoviscidose)	2021		3821.252	M€
+T17_pathologies	Maladies respiratoires chroniques (hors mucoviscidose)	2022		4181.556	M€
+T17_pathologies	Maladies respiratoires chroniques (hors mucoviscidose)	2023		4361.115	M€
+T17_pathologies	Maladies respiratoires chroniques (hors mucoviscidose)	2024		4749.479	M€
+T17_pathologies	Affections de longue durée (dont 31 et 32) pour d'autres causes	2021		3660.118	M€
+T17_pathologies	Affections de longue durée (dont 31 et 32) pour d'autres causes	2022		3791.905	M€
+T17_pathologies	Affections de longue durée (dont 31 et 32) pour d'autres causes	2023		4019.156	M€
+T17_pathologies	Affections de longue durée (dont 31 et 32) pour d'autres causes	2024		4231.891	M€
+T17_pathologies	Maladies du foie ou du pancréas (hors mucoviscidose)	2021		1419.02	M€
+T17_pathologies	Maladies du foie ou du pancréas (hors mucoviscidose)	2022		1400.454	M€
+T17_pathologies	Maladies du foie ou du pancréas (hors mucoviscidose)	2023		1481.061	M€
+T17_pathologies	Maladies du foie ou du pancréas (hors mucoviscidose)	2024		1545.008	M€
+T17_pathologies	Traitements antalgiques ou anti-inflammatoires (hors pathologies, traitements, maternité ou hospitalisations)	2021		1382.839	M€
+T17_pathologies	Traitements antalgiques ou anti-inflammatoires (hors pathologies, traitements, maternité ou hospitalisations)	2022		1636.431	M€
+T17_pathologies	Traitements antalgiques ou anti-inflammatoires (hors pathologies, traitements, maternité ou hospitalisations)	2023		1509.351	M€
+T17_pathologies	Traitements antalgiques ou anti-inflammatoires (hors pathologies, traitements, maternité ou hospitalisations)	2024		1494.094	M€
+T17_pathologies	Hospitalisation pour Covid-19	2021		2256.716	M€
+T17_pathologies	Hospitalisation pour Covid-19	2022		1369.841	M€
+T17_pathologies	Hospitalisation pour Covid-19	2023		624.267	M€
+T17_pathologies	Hospitalisation pour Covid-19	2024		436.47	M€
+T04_open_damir	Forfait patientèle médecin traitant, versé aux médecins (natures 1173)	2024	923.7	922.073	M€
+T04_open_damir	Forfait structure médecin (natures 1178 et 1179)	2024	333.5	328.544	M€
+T04_open_damir	ROSP versée aux médecins (natures 1145, 1146, 1180, 1181 : 303 M€ dont 7,2 M€ aux centres de santé)	2024	295.8	294.061	M€
