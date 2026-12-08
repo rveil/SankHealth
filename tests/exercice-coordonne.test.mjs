@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 import { chargerTout, lireTexte } from './aides.mjs';
 import { lireExtrait, montantsPoste } from '../outils/importer-drees.mjs';
-import { calculer, lireP21400, lireNaturesHorsCentres, STRUCTURES, ROSP_DREES, AUTRES_CONTRATS_DREES, MEMBRES, OFFREURS_SOURCES, ANNEES } from '../outils/exercice-coordonne.mjs';
+import { calculer, lireP21400, lireNaturesHorsCentres, STRUCTURES, ROSP_DREES, MEMBRES, OFFREURS_SOURCES, ANNEES } from '../outils/exercice-coordonne.mjs';
 import { OFFREURS as REM } from '../outils/importer-remunerations.mjs';
 import { reperesDuNoeud, sourcesDesReperes } from '../src/exercice-coordonne.js';
 import { indexDesEntites, rechercher } from '../src/index-entites.js';
@@ -89,7 +89,7 @@ test('membres : centres = poste p21400, maisons de santé et CPTS = part des acc
     assert.ok(Math.abs(v('msp') + v('cpts') - ligneTot - d.complement.total) < 2e-5, `${a} MSP, CPTS`);
     assert.ok(v('msp') <= d.verses.msp / 1000 + 1e-9 && v('cpts') <= d.verses.cpts / 1000 + 1e-9, `${a} au plus les montants versés`);
     assert.ok(Math.abs(R.total.par_annee[a] - p21400[a] / 1000 - v('msp') - v('cpts')) < 2e-5, `${a} total`);
-    assert.equal(R.total.statut, 'estime');
+    assert.equal(R.total.statut, 'calcule');
     // dont la ligne de la DREES, retirée des généralistes et des spécialistes
     const ligne = calc.morceaux.filter(x => x.annee === a && ['mg', 'ms'].includes(x.offreur) && x.forfait === 'structures').reduce((t, x) => t + x.financement.amo, 0);
     assert.ok(Math.abs(ligne - (STRUCTURES.mg.v[i] + STRUCTURES.ms.v[i]) / 1000) < 2e-6, `${a} ligne de la DREES`);
@@ -154,22 +154,22 @@ test('arbitrages de la 0.32.0 : État des centres, partage MSP / CPTS année par
   assert.ok(calc.retraits.labos && !calc.morceaux.some(x => x.offreur === 'mg' && x.ligne.startsWith('autres actes')));
 });
 
-test('version 0.35.0 : version prudente des accords (ligne de la DREES + écart inexpliqué des contrats des médecins) ; modes des centres de santé', () => {
-  // modes publiés (M€) intacts au titre des accords : seuls « structures », « rosp » et « autres_contrats » des médecins sont touchés
+test('versions 0.35.0 et 0.35.1 : version prudente des accords (ligne de la DREES + écart inexpliqué de « ROSP et contrats ») ; modes des centres de santé', () => {
+  // modes publiés (M€) intacts au titre des accords : seuls « structures » et « rosp » des médecins sont touchés
   const groupe = o => C.modes_remuneration.groupes.find(g => g.offreur === o);
   // lignes publiées des modes (définitions de outils/importer-remunerations.mjs) : intactes hors rosp, autres_contrats, structures et forfaits des centres
   const publie = (o, id, i) => { const m = REM.find(d => d.offreur === o).modes.find(x => x.id === id); return m.lignes.reduce((t, l) => t + l.k * l.v[i], 0) / 1000; };
-  const INTACTS = { mg: ['pds', 'sas', 'assistants', 'protocoles'], ms: ['assistants', 'protocoles', 'rcp'] };
+  const INTACTS = { mg: ['pds', 'sas', 'assistants', 'protocoles', 'autres_contrats'], ms: ['assistants', 'protocoles', 'rcp', 'autres_contrats'] };
   ANNEES.forEach((a, i) => {
     const d = calc.details[a], k = d.complement;
-    // complément : écart positif de « ROSP et contrats » (après retrait des centres) face à Open DAMIR, plus « Autres contrats », plafonné
+    // complément : écart positif de « ROSP et contrats » (après retrait des centres) face à Open DAMIR, plafonné ; « Autres contrats » non prise (0.35.1)
     const odRosp = lireNaturesHorsCentres(a) / 1000;
-    const brut = Math.max(0, k.rospRestant.mg + k.rospRestant.ms - odRosp) + (AUTRES_CONTRATS_DREES.mg[i] + AUTRES_CONTRATS_DREES.ms[i]) / 1000;
+    const brut = Math.max(0, k.rospRestant.mg + k.rospRestant.ms - odRosp);
     assert.ok(Math.abs(k.total - Math.min(brut, k.plafond)) < 2e-6, `${a} complément`);
     assert.ok(k.total <= k.plafond + 1e-9 && k.plafond > 0, `${a} plafond`);
-    // pris sur les seuls modes rosp et autres_contrats des médecins, Sécurité sociale seule
+    // pris sur le seul mode rosp des médecins, Sécurité sociale seule
     const pris = calc.morceaux.filter(x => x.annee === a && x.forfait === 'complement');
-    assert.ok(pris.every(x => ['mg', 'ms'].includes(x.offreur) && Object.keys(x.modes).every(m => ['rosp', 'autres_contrats'].includes(m)) && x.financement.amo === tot(x.financement)), `${a} modes touchés`);
+    assert.ok(pris.every(x => ['mg', 'ms'].includes(x.offreur) && Object.keys(x.modes).every(m => m === 'rosp') && x.financement.amo === tot(x.financement)), `${a} modes touchés`);
     assert.ok(Math.abs(pris.reduce((t, x) => t + x.financement.amo, 0) - k.total) < 2e-5, `${a} complément retiré`);
     // aucun morceau des accords chez les autres professions
     assert.ok(!calc.morceaux.some(x => x.annee === a && ['msp', 'cpts'].includes(x.membre) && !['mg', 'ms'].includes(x.offreur)), `${a} autres professions`);
@@ -181,9 +181,17 @@ test('version 0.35.0 : version prudente des accords (ligne de la DREES + écart 
       for (const id of INTACTS[o]) assert.ok(Math.abs(tot(groupe(o).modes.find(x => x.id === id).financement.par_annee[a]) - publie(o, id, i)) < 2e-6, `${o}.${id} ${a} intact`);
     }
   });
-  // 2024 : la ROSP des médecins hors centres dépasse ce qu'il reste de la ligne : seul « Autres contrats » est retenu
-  assert.equal(calc.details['2024'].complement.rosp, 0);
-  assert.ok(Math.abs(calc.details['2024'].complement.total - 0.028) < 1e-6);
+  // 2021 à 2024 : la ROSP des médecins hors centres dépasse ce qu'il reste de la ligne : rien au-delà de la ligne de la DREES ; 2025 : environ 11 M€
+  for (const a of ['2021', '2022', '2023', '2024']) {
+    assert.equal(calc.details[a].complement.total, 0, a);
+    assert.ok(Math.abs(calc.details[a].retenu.msp + calc.details[a].retenu.cpts - (STRUCTURES.mg.v[ANNEES.indexOf(a)] + STRUCTURES.ms.v[ANNEES.indexOf(a)]) / 1000) < 2e-6, a);
+  }
+  assert.ok(calc.details['2025'].complement.total > 0.010 && calc.details['2025'].complement.total < 0.012);
+  // fiches de la famille, des maisons de santé et des CPTS validées par l'auteur (version 0.35.1)
+  for (const id of ['agg_exercice_coordonne', 'msp', 'cpts']) {
+    const f = donnees.textes.fiches.noeuds[id];
+    assert.ok(!f.a_valider && !/Autres contrats/.test(f.texte), id);
+  }
   // aucun mode ni offreur négatif, chaque année, financeur par financeur
   for (const g of C.modes_remuneration.groupes) for (const m of g.modes) for (const a of ANNEES) for (const f of FIN) {
     const v = m.financement.par_annee[a] && m.financement.par_annee[a][f];
@@ -220,7 +228,8 @@ test('diagramme : flux conservés dans le zoom de la catégorie, total publié s
     }
     for (const id of ['cds_medicaux', 'cds_dentaires', 'cds_infirmiers']) assert.ok(g.nodes[id].fourchette, `${a} ${id} : fourchette`);
     const agr = modele.buildGraph(a, { perimetre: 'csbm' }).nodes.agg_exercice_coordonne;
-    assert.equal(agr.prov.statut, 'estime');
+    // total de la famille calculé (arbitrage de l'auteur, version 0.35.1) ; membres estimés
+    assert.equal(agr.prov.statut, 'calcule');
     assert.ok(!agr.fourchette);
     // ONDAM : la catégorie est un poste des soins de ville
     assert.ok(modele.buildGraph(a, { perimetre: 'ondam' }).nodes.agg_exercice_coordonne.value > 0);

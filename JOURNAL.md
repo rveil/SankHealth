@@ -2,6 +2,16 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.35.1 — 8 décembre 2026
+
+Structures d’exercice coordonné : arbitrages de l’auteur sur la 0.35.0 (`docs/arbitrages.md`, points 22 à 24). CSBM et totaux par financeur inchangés.
+
+- **« Autres contrats » des médecins non prise pour les accords** (montants plats, alors que les accords doublent) : le complément se limite à l’écart positif de « ROSP et contrats » face à Open DAMIR hors centres, nul de 2021 à 2024 et de 11 M€ en 2025. Maisons de santé et CPTS réunies : 57, 98, 124, 164 et 133 M€ de 2021 à 2025 (la ligne « Structures territoriales » de la DREES, plus 11 M€ en 2025). « Autres contrats » des généralistes et des spécialistes revient au montant publié. Déduction des forfaits des centres avant comparaison et partage au prorata des montants versés : validés.
+- **Fiches** de la famille, des maisons de santé et des CPTS validées par l’auteur, phrase sur l’écart adaptée ; marques « à valider » retirées. Limites, guide, architecture, point d’écart et note de recherche mis à jour.
+- **Total de la famille** au statut « calculé » (poste p21400 et montants publiés) ; les membres restent estimés. 4,19 Md€ en 2025.
+- **Diagramme** : un flux d’emploi de moins de 1 M€ est désormais tracé s’il porte au moins 5 % de son nœud. Sans cela, les CPTS de 2021 (12 M€) auraient montré 2 M€ « non répartis » (cotisations et revenus des autres professionnels, moins de 1 M€ chacun). Les autres nœuds ne changent pas.
+- **Tests** : complément limité à « ROSP et contrats », « Autres contrats » égal au montant publié, total calculé, fiches validées ; conservation et non-négativité inchangées.
+
 ## 0.35.0 — 8 décembre 2026
 
 Structures d’exercice coordonné : version prudente des accords des maisons de santé et des CPTS (arbitrages de l’auteur, `docs/arbitrages.md`, points 20 et 21). CSBM et totaux par financeur inchangés.

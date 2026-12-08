@@ -76,8 +76,8 @@ test('statut affiché : financeurs et regroupements calés sur des postes publi�
     assert.equal(agrege.nodes.agg_med.prov.statut, 'estime', `${annee} agg_med`);
     // structures d'exercice coordonné : total publié (p21400 + lignes des médecins), découpage estimé
     const ec = agrege.nodes.agg_exercice_coordonne;
-    // total : poste p21400 + montants versés aux maisons de santé et aux CPTS (2025 : accord des maisons de santé reconduit) : estimé
-    assert.equal(ec.prov.statut, 'estime', `${annee} agg_exercice_coordonne`);
+    // total : poste p21400 + part des accords comptée dans la CSBM (ligne des médecins, écart de « ROSP et contrats ») : calculé
+    assert.equal(ec.prov.statut, 'calcule', `${annee} agg_exercice_coordonne (total calculé, version 0.35.1)`);
     assert.ok(!ec.fourchette, `${annee} : pas de fourchette sur un total publié`);
     assert.ok(Math.abs(ec.value - consommation.regroupements_offreurs.find(r => r.id === 'agg_exercice_coordonne').total.par_annee[annee]) < 5e-5, `${annee} total publié (arrondis des morceaux au millier d’euros)`);
     for (const l of agrege.links.filter(x => x.b === 'agg_exercice_coordonne')) assert.equal(l.prov.statut, 'estime', `${annee} ${l.a} → catégorie`);
