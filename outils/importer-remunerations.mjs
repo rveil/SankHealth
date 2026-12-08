@@ -73,7 +73,7 @@ export const ANNEES = [2021, 2022, 2023, 2024, 2025];
 // (Md€) : arrondis des tableaux au million d'euros
 export const TOLERANCE = 0.006;
 const FINANCEURS = ['amo', 'etat', 'amc', 'menages'];
-const arrondi = x => Math.round(x * 1e6) / 1e6;
+const arrondi = x => Math.round(x * 1e6) / 1e6 + 0; // « + 0 » : pas de -0 (identité avec le JSON écrit)
 
 // Ligne d'un tableau : page du PDF de l'ouvrage, début du libellé tel qu'il
 // figure sur la ligne des montants (pdftotext), montants 2021 à 2025 (M€).
@@ -399,7 +399,7 @@ export const MODES_CENTRES = [
 // Offreurs sans décomposition par mode dans les sources consultées.
 export const LACUNES = [
   { offreurs: ['autres_ps'], motif: 'Les soins des autres auxiliaires médicaux sont payés à l’acte. La fiche 17 des comptes de la santé les décompose par profession (psychologues, orthophonistes, orthoptistes, pédicures-podologues, ergothérapeutes, psychomotriciens, diététiciens : tableau 1, p. 123 du PDF de l’ouvrage) et, pour 2025 seulement, par financeur (tableau 3, p. 126 : l’Assurance maladie finance 7 % des soins de psychologues, par le dispositif Mon Soutien Psy, et rien des soins d’ergothérapeutes, de psychomotriciens et de diététiciens) ; elle ne publie ni contrats et assimilés ni prise en charge des cotisations.' },
-  { offreurs: ['msp', 'cpts'], motif: 'Maisons de santé et CPTS : un seul mode, leur accord conventionnel interprofessionnel. La part que la DREES rattache aux médecins figure dans les contrats et assimilés des généralistes et des spécialistes (fiche 11, tableau 2, p. 92 du PDF de l’ouvrage, et fiche 12, tableau 3, p. 99) ; le reste des montants versés est supposé compté dans les contrats des autres professions de ville. Les centres de santé ont, eux, leurs modes (actes, forfaits, rémunération spécifique, expérimentations, prise en charge des cotisations).' },
+  { offreurs: ['msp', 'cpts'], motif: 'Maisons de santé et CPTS : un seul mode, leur accord conventionnel interprofessionnel. La part que la DREES rattache aux médecins figure dans les contrats et assimilés des généralistes et des spécialistes (fiche 11, tableau 2, p. 92 du PDF de l’ouvrage, et fiche 12, tableau 3, p. 99) , à laquelle s’ajoute au plus l’écart inexpliqué de leurs lignes « ROSP et contrats » et « Autres contrats » face à Open DAMIR ; le reste des montants versés est un repère hors champ, vraisemblablement hors des soins de la CSBM. Les centres de santé ont, eux, leurs modes (actes, forfaits, rémunération spécifique, expérimentations, prise en charge des cotisations).' },
   { offreurs: ['opticiens', 'audio', 'distrib_dm'], motif: 'Biens médicaux vendus à l’unité, avec la marge du distributeur, au tarif de la liste des produits et prestations ou à prix libre : la notion de mode de rémunération ne s’y applique pas. Les fiches 23 à 25 des comptes de la santé les décomposent par panier (100 % Santé ou tarif libre : optique, tableaux 1 et 3, p. 154 et 155 du PDF de l’ouvrage ; audioprothèses, tableaux 1 et 3, p. 158 et 159), par catégorie de dispositifs et par lieu de dispensation (fiche 25, tableaux 1 et 2, p. 161 et 164), remises déduites : une ventilation qui relèverait de « Détailler », non de « Par mode ».' },
 ];
 
@@ -457,18 +457,6 @@ export function decomposer(table, consommation, d) {
       for (const x of morceauxEC(d.offreur, a, Object.keys(MEMBRES_EC)).filter(y => y.modes)) {
         for (const [mode, v] of Object.entries(x.modes)) {
           if (mode === '_reste') { for (const f of FINANCEURS) reste[f] -= v[f] || 0; continue; }
-          if (mode === '_contrats') {
-            // accords des maisons de santé et des CPTS au-delà de la ligne des médecins (version 0.34.0) :
-            // répartis entre les modes de contrats de l'offreur, au prorata de leur montant
-            const ids = (d.controles && d.controles[0] ? d.controles[0].modes : ['contrats']).filter(id => !d.modes.find(m => m.id === id).transfere);
-            const base = ids.reduce((t, id) => t + fin[id].amo, 0);
-            if (v.amo > base + 1e-9) throw new Error(`${d.offreur} ${a} : contrats insuffisants pour les accords`);
-            for (const id of ids) {
-              fin[id].amo -= v.amo * (base ? fin[id].amo / base : 0);
-              (CENTRES_RETIRES[d.offreur + '.' + id] = CENTRES_RETIRES[d.offreur + '.' + id] || new Set()).add('accords');
-            }
-            continue;
-          }
           if (!fin[mode]) throw new Error(`${d.offreur} ${a} : mode ${mode} absent (exercice coordonné)`);
           for (const f of FINANCEURS) {
             fin[mode][f] -= v[f] || 0;
@@ -541,7 +529,7 @@ export function construire(table, consommation) {
           const quoi = CENTRES_RETIRES[d.offreur + '.' + m.id];
           if (m.id === 'cotisations') phrases.push('La prise en charge des cotisations des praticiens des centres de santé (publiée par la DREES pour l’ensemble des centres jusqu’en 2024 ; 2025 : même part qu’en 2024), partagée au prorata des actes en centre, est retirée de ce mode (catégorie « Structures d’exercice coordonné ») : estimation.');
           else if (quoi.has('centres')) phrases.push('Les forfaits versés aux centres de santé qui relèvent de ce mode (Open DAMIR, portés au champ des comptes de la santé) en sont retirés (catégorie « Structures d’exercice coordonné ») : estimation.');
-          if (quoi.has('accords')) phrases.push('Une part des accords conventionnels des maisons de santé et des CPTS en est aussi retirée : montants versés au-delà de la ligne que la DREES rattache aux médecins, partagés entre les contrats et assimilés de toutes les professions de ville (médecins compris) au prorata de leurs contrats, puis entre les modes de contrats de l’offreur au prorata de leur montant (hypothèse : la DREES compte le reste de l’accord dans les contrats des professionnels) : estimation.');
+          if (quoi.has('accords')) phrases.push('Une part des accords conventionnels des maisons de santé et des CPTS en est aussi retirée (version prudente) : l’écart que ce mode laisse inexpliqué face à Open DAMIR, après retrait des centres de santé (« ROSP et contrats »), ou la ligne entière (« Autres contrats », contenu non publié), au plus, plafonné aux montants versés : estimation.');
           statut = 'estime';
         }
         if (m.lignes.length > 1) phrases.push(m.lignes.some(l => l.k < 0) ? 'Montant publié obtenu par différence de deux lignes du tableau.' : 'Somme de plusieurs lignes publiées.');

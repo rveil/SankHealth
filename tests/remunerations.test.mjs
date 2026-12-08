@@ -325,8 +325,10 @@ test('navigateur : commande, colonne des modes, fiche, téléphone, accessibilit
       await entete.click();
       await page.waitForSelector('[data-noeud^="mode.mg."]');
       await dessinAJour(page);
-      // dix modes : les lignes « Structures territoriales » forment les maisons de santé et les CPTS (0.31.0)
-      assert.equal(await page.locator('g[data-noeud^="mode.mg."]').count(), 10);
+      // neuf modes : les lignes « Structures territoriales » forment les maisons de santé et les CPTS (0.31.0) ;
+      // « Autres contrats » est retenue entière pour leurs accords, au plus (version prudente, 0.35.0)
+      assert.equal(await page.locator('g[data-noeud^="mode.mg."]').count(), 9);
+      assert.equal(await page.locator('g[data-noeud="mode.mg.autres_contrats"]').count(), 0);
       assert.match(page.url(), /modes=1/);
       assert.match(page.url(), /isoler=1/);
       assert.doesNotMatch(page.url(), /detailler=1/, 'modes et composantes s’excluent');

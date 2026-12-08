@@ -404,7 +404,7 @@ export function appliquer(table, agregats, consommation) {
       source: centre ? 'open_damir' : 'drees_cns_2026_ouvrage',
       reference: centre
         ? `Total : data.drees, jeu « Partage volume/prix » (édition 2026), poste p21400 « Centres de santé », extrait ${EC.EXTRAIT_VP}. Part du membre et financement : Open DAMIR 2021 à 2025, établissements exécutants de catégorie 2206 (${EC.SYNTHESE('AAAA')}, sources/open-damir/centres-AAAA.tsv pour les auxiliaires) ; rémunération spécifique : rapport « Charges et produits » pour 2025, tableau 22 ; clé de l’IGAS (annexes du rapport sur les centres pluriprofessionnels, tableau 8). Méthode : docs/recherche/exercice-coordonne.md, § 8.3 et 8.5.`
-        : `Total : DREES, Les dépenses de santé en 2025 (édition 2026), ${EC.STRUCTURES.mg.reference} et ${EC.STRUCTURES.ms.reference}, lignes « Structures territoriales de santé (CPTS et MSP) ». Partage : montants versés (Cour des comptes, 2024 et 2026 ; Open DAMIR, nature 1927). Méthode : docs/recherche/exercice-coordonne.md, § 8.3.`,
+        : `Total : DREES, Les dépenses de santé en 2025 (édition 2026), ${EC.STRUCTURES.mg.reference} et ${EC.STRUCTURES.ms.reference}, lignes « Structures territoriales de santé (CPTS et MSP) », « Rémunérations sur objectifs » et « Autres contrats » ; Open DAMIR 2021 à 2025 (natures de la ROSP, du forfait structure et des aides à l’installation, hors centres de santé ; nature 1927 pour le partage). Partage au prorata des montants versés (Assurance Maladie et Cour des comptes pour les maisons de santé, Open DAMIR pour les CPTS). Méthode : docs/recherche/exercice-coordonne.md, § 8.3, et version 0.35.0 du journal.`,
       date_controle: EC.DATE_CONTROLE_MEMBRES,
       methode: EC.methodeMembre(o.id, calc),
       ...(m.fourchette ? { fourchette_par_annee: m.fourchette } : {}),
@@ -416,18 +416,18 @@ export function appliquer(table, agregats, consommation) {
   if (regroupement) {
     const p21400 = EC.lireP21400();
     const ar = x => Math.round(x * 1e6) / 1e6;
-    // version 0.33.0 : maisons de santé et CPTS aux montants versés
-    const verse = a => (calc.details[a].verses.msp + calc.details[a].verses.cpts) / 1000;
+    // version 0.35.0 (version prudente) : maisons de santé et CPTS pour la part comptée dans la CSBM
+    const verse = a => calc.details[a].retenu.msp + calc.details[a].retenu.cpts;
     regroupement.total = {
       par_annee: Object.fromEntries(EC.ANNEES.map(a => [a, ar(p21400[a] / 1000 + verse(a))])),
       dont: {
         centres: { libelle: 'Centres de santé (poste p21400)', par_annee: Object.fromEntries(EC.ANNEES.map(a => [a, ar(p21400[a] / 1000)])) },
-        msp_cpts: { libelle: 'Maisons de santé et CPTS (montants versés au titre des accords)', par_annee: Object.fromEntries(EC.ANNEES.map(a => [a, ar(verse(a))])) },
+        msp_cpts: { libelle: 'Maisons de santé et CPTS (part des accords comptée dans la consommation de soins)', par_annee: Object.fromEntries(EC.ANNEES.map(a => [a, ar(verse(a))])) },
       },
       unite: 'Md€', annee: null, statut: 'estime', source: 'drees_cns_volume_prix_2026',
-      reference: `Centres de santé : data.drees, jeu « Partage volume/prix » (édition 2026), poste p21400, extrait ${EC.EXTRAIT_VP}. Maisons de santé : rémunération ACI MSP au titre de l’exercice (présentation de l’Assurance Maladie du 6 décembre 2024 ; Cour des comptes, 2026). CPTS : Cour des comptes (2024), Sénat (2025), Open DAMIR (nature 1927).`,
+      reference: `Centres de santé : data.drees, jeu « Partage volume/prix » (édition 2026), poste p21400, extrait ${EC.EXTRAIT_VP}. Maisons de santé et CPTS : DREES, Les dépenses de santé en 2025 (édition 2026), ${EC.STRUCTURES.mg.reference} et ${EC.STRUCTURES.ms.reference} (lignes « Structures territoriales de santé », « Rémunérations sur objectifs » et « Autres contrats ») ; Open DAMIR 2021 à 2025 (natures de la ROSP, du forfait structure et des aides à l’installation, hors centres de santé).`,
       date_controle: EC.DATE_CONTROLE_MEMBRES,
-      methode: 'Somme du total publié des soins en centre de santé (poste p21400 de la DREES, sans détail par financeur ni par type de centre) et des montants versés au titre des accords des maisons de santé et des CPTS (publiés de 2021 à 2024 ; 2025 : accord des maisons de santé de 2024 reconduit, estimation). Le partage entre les cinq membres et entre financeurs, et le retrait des accords des contrats des professions de ville au-delà de la ligne des médecins, sont estimés.',
+      methode: 'Somme du total publié des soins en centre de santé (poste p21400 de la DREES, sans détail par financeur ni par type de centre) et de la part des accords des maisons de santé et des CPTS comptée dans la consommation de soins : ligne « Structures territoriales de santé » des généralistes et des spécialistes, plus au plus l’écart que leurs lignes « ROSP et contrats » et « Autres contrats » laissent inexpliqué face à Open DAMIR (version prudente). Les montants versés au titre des accords sont des repères hors champ. Le partage entre les cinq membres et entre financeurs est estimé.',
     };
   }
   const membres = deriverMembres(table, consommation, detail, calc.retraitsSous);

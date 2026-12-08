@@ -38,7 +38,8 @@ export function reperesDuNoeud(donnees, id, annee, valeurNoeud = null) {
       const valeurs = s.valeurs.map(v => ({ annee: v.annee, valeur: v.valeur, prov: provenance(v), source: v.source, reference: v.reference, methode: v.methode || null }))
         .sort((p, q) => p.annee - q.annee || (p.prov.statut === 'officiel' ? -1 : 1));
       const memeAnnee = valeurs.filter(v => v.annee === +annee);
-      const ref = memeAnnee.find(v => v.prov.statut === 'officiel') || memeAnnee[0];
+      // comparer : true (montant officiel de préférence) ou identifiant de la source à comparer (version 0.35.0)
+      const ref = (typeof s.comparer === 'string' && memeAnnee.find(v => v.source === s.comparer)) || memeAnnee.find(v => v.prov.statut === 'officiel') || memeAnnee[0];
       const comparaison = s.comparer && membre && ref && valeurNoeud != null ? { annee: +annee, repere: ref.valeur, noeud: valeurNoeud, ecart: ref.valeur - valeurNoeud } : null;
       return { id: s.id, libelle: s.libelle, champ: s.champ, ecart: s.ecart, valeurs, comparaison };
     });

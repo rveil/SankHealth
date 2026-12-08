@@ -2,6 +2,24 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.35.0 — 8 décembre 2026
+
+Structures d’exercice coordonné : version prudente des accords des maisons de santé et des CPTS (arbitrages de l’auteur, `docs/arbitrages.md`, points 20 et 21). CSBM et totaux par financeur inchangés.
+
+- **Maisons de santé et CPTS dans la CSBM** : ligne « Structures territoriales de santé » des généralistes et des spécialistes, plus au plus l’écart que les lignes « ROSP et contrats » et « Autres contrats » des médecins laissent inexpliqué face à Open DAMIR, plafonné aux montants versés. Analyse refaite pour chaque année (note de recherche, § 11) : une fois déduits les forfaits des centres que le modèle range dans « ROSP et contrats » (rémunération spécifique des centres médicaux et polyvalents surtout, arbitrage 0.32.0), Open DAMIR verse aux médecins hors centres plus que ce qui reste de la ligne de 2021 à 2024 (écart nul) ; 11 M€ en 2025. « Autres contrats », de contenu non publié, est retenue entière. Complément : 37, 29, 28, 28 et 39 M€ de 2021 à 2025. Maisons de santé et CPTS réunies : 94, 127, 152, 192 et 161 M€ (au lieu des montants versés, 115 à 396 M€).
+- **Surplus des versions 0.33.0 et 0.34.0 annulé** : rien n’est pris sur la permanence des soins, le forfait médecin traitant, le SAS, les assistants, l’article 51, les honoraires ni sur les autres professions de ville ; leurs modes reviennent aux lignes publiées (moins les centres de santé). « Autres contrats » des généralistes tombe à zéro (retenue entière pour les accords).
+- **Partage** entre maisons de santé et CPTS au prorata des montants versés de l’année (en 2024 : 95 et 97 M€).
+- **Montants versés en repères hors champ** : les fiches des maisons de santé et des CPTS comparent le montant versé au nœud (en 2024, 181 contre 95 M€ et 183 contre 97 M€) et expliquent l’écart (part de l’accord vraisemblablement hors des soins de la CSBM : coordination, projets ; trésorerie des CPTS). Les CPTS sont comparées au versement d’Open DAMIR. Le point d’écart des accords pose la question à la DREES (soins de la CSBM, prévention ou gouvernance).
+- **Total de la famille** : poste p21400 plus la part comptée des accords ; 4,22 Md€ en 2025 (au lieu de 4,46), statut estimé.
+- **Fiches** : famille, maisons de santé et CPTS réécrites (CPTS : financement de projets pour les professionnels, non de soins) ; limites, guide, architecture et note de recherche mis à jour.
+- **Tests** : complément recalculé depuis Open DAMIR et plafonné, modes touchés limités à « ROSP et contrats » et « Autres contrats » des médecins, autres modes égaux aux lignes publiées, partage au prorata, écart au montant versé, non-négativité de tous les modes et offreurs. Import des modes : plus de « -0 » dans les montants recalculés.
+- **À valider par l’auteur** :
+  - méthode de l’écart : déduire les forfaits des centres rangés dans « ROSP et contrats » avant de comparer à Open DAMIR hors centres (sans cette déduction, l’écart brut serait de 17 à 100 M€ selon l’année, 51 M€ en 2024) ;
+  - « Autres contrats » retenue entière (au plus), ce qui vide ce mode chez les généralistes ;
+  - partage au prorata des montants versés (proposition ; l’autre option était d’attribuer la ligne à l’un des deux) ;
+  - textes des fiches de la famille, des maisons de santé et des CPTS ;
+  - statut du total de la famille : laissé « estimé », à réinstruire une fois la ventilation finalisée (arbitrage du 8 décembre 2026).
+
 ## 0.34.0 — 8 décembre 2026
 
 Structures d’exercice coordonné : surplus des accords pris sur toutes les professions de ville, CPTS aux versements d’Open DAMIR (arbitrages de l’auteur, `docs/arbitrages.md`, points 17 à 19). CSBM et totaux par financeur inchangés.
