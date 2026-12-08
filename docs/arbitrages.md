@@ -37,6 +37,9 @@ Inventaire : 16 points en quatre séries (données et méthodes ; sources et lib
 | 8 déc. 2026 | Exercice coordonné : partage maisons de santé / CPTS sur deux années de montants versés (2022, 2024) | 0.31.0 | Part de chaque année connue | À faire : parts de 2022, 2023 (MSP 153,5 M€ au titre de l'exercice, Cnam ; CPTS 121 M€, Sénat d'après la Cnam : 55,9 %, calculé) et 2024, chacune pour son année ; 2021 avec la part de 2022, 2025 avec celle de 2024 ; fiche : bases différentes (exercice pour les MSP, versements pour les CPTS). |
 | 8 déc. 2026 | Exercice coordonné : État nul dans le financement des membres (DREES : 0,9 % pour l'ensemble des centres en 2024) | 0.31.0 | Appliquer 0,9 % aux trois types de centres | À faire : part de l'État de la DREES (ensemble des centres, 2024, reconduite chaque année) appliquée aux centres infirmiers, dentaires, médicaux et polyvalents, retirée de l'État des offreurs d'origine ; maisons de santé et CPTS : État nul. |
 | 8 déc. 2026 | Exercice coordonné : « autres actes » des centres (biologie, non renseigné ; ≈ 20 M€ au champ CSBM en 2024) retirés des généralistes | 0.31.0 | Retirer des laboratoires | À faire : retrait de `labos` au lieu de `mg` (contrôle de non-négativité par financeur) ; méthode de la fiche des centres médicaux et polyvalents mise à jour. |
+| 8 déc. 2026 | Exercice coordonné : emplois (charges de personnel des centres pluriprofessionnels, IGAS, appliquées aux trois types de centres ; maisons de santé et CPTS vers « Autres ») | 0.31.0 | Validé tel quel | Rien. |
+| 8 déc. 2026 | Exercice coordonné : libellés des membres, « Médecins libéraux », professions « libérales » du filtre | 0.31.0 | Validés ; le court « Centres médicaux, polyvalents » devient « Centres médicaux et polyv. » | Fait ici : `data/consommation.json` (`cds_medicaux`, champ `court`). À faire : captures de la famille régénérées. |
+| 8 déc. 2026 | Exercice coordonné : textes des fiches de la catégorie, de la famille et des cinq membres | 0.31.0 | Validés ; fiche des maisons de santé précisée (le nœud sous-estime leur rémunération) ; définition des centres médicaux corrigée (médecins seulement, souvent d'une seule spécialité) | Fait ici : `data/textes.json`, sept `a_valider` retirés, deux phrases modifiées ; 393 tests passent. |
 
 ## À faire (session principale)
 
@@ -57,6 +60,7 @@ Suivi : points 1 à 4, 6, 7, 9 et 10 faits en 0.30.0 ; point 8 en 0.29.3 et 0.29
 12. Exercice coordonné : partage maisons de santé / CPTS année par année (2022, 2023, 2024).
 13. Exercice coordonné : part de l'État de 0,9 % appliquée aux trois types de centres.
 14. Exercice coordonné : « autres actes » des centres retirés des laboratoires.
+15. Exercice coordonné : captures de la famille régénérées (court « Centres médicaux et polyv. »).
 
 ## Points reportés
 
