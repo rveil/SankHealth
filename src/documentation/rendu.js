@@ -18,6 +18,12 @@ const statut = s => el('span', { class: 'statut ' + s }, LIBELLES_STATUT[s]);
 const annees = a => (a.length > 2 ? `${a[0]} à ${a[a.length - 1]}` : a.join(', '));
 const lien = (url, texte) => (url ? el('a', { href: url, rel: 'noopener' }, texte) : texte);
 const pluriel = (n, un, plusieurs) => `${n} ${n > 1 ? plusieurs : un}`;
+// Date de consultation d'une source ; les consultations antérieures entre parenthèses.
+const consultee = s => {
+  if (!s.dateConsultation) return 'non renseignée';
+  const avant = (s.consultations || []).filter(d => d !== s.dateConsultation);
+  return avant.length ? `${dateLongue(s.dateConsultation)} (aussi le ${avant.map(dateLongue).join(', le ')})` : dateLongue(s.dateConsultation);
+};
 
 function tableau(legende, entetes, lignes, classes = []) {
   return el('div', { class: 'defile', tabindex: '0', role: 'region', 'aria-label': legende }, el('table', {},
@@ -48,7 +54,7 @@ export function rendreRegistre(sources) {
     return [
       nomSource(s),
       s.edition || '—',
-      s.dateConsultation ? dateLongue(s.dateConsultation) : 'non renseignée',
+      consultee(s),
       el('span', {}, `${pluriel(s.enregistrements, 'chiffre', 'chiffres')} `, el('br'), STATUTS.filter(k => s.parStatut[k]).map(k => el('span', {}, statut(k), ` ${s.parStatut[k]} `))),
       verifie(s),
       ecarts(s),
@@ -60,7 +66,7 @@ export function rendreRegistre(sources) {
     el('h3', { id: 'sources-citees' }, 'Autres sources\u00a0: vérifications, écarts et textes des fiches'),
     el('p', {}, 'Aucun chiffre du diagramme n’y est lu : elles servent à vérifier des chiffres lus ailleurs, à établir un écart, ou à étayer les textes des fiches. Plusieurs renvoient à une page d’accueil ou de rubrique, non à un document précis.'),
     tableau('Sources sans chiffre propre', ['Source', 'Édition', 'Consultée le', 'Vérifie', 'Écarts'],
-      autres.map(s => [el('span', {}, el('strong', {}, lien(s.url, s.titre)), el('br'), s.organisme, s.note ? el('br') : null, s.note || null), s.edition || '—', s.dateConsultation ? dateLongue(s.dateConsultation) : 'non renseignée', verifie(s), ecarts(s)]),
+      autres.map(s => [el('span', {}, el('strong', {}, lien(s.url, s.titre)), el('br'), s.organisme, s.note ? el('br') : null, s.note || null), s.edition || '—', consultee(s), verifie(s), ecarts(s)]),
       ['', '', '', 'nombre', 'nombre']),
   ];
 }

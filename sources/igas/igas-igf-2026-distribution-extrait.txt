@@ -1,0 +1,107 @@
+===== Page 12 du PDF =====
+                                                    Rapport
+
+
+1.2. La rémunération réglementée des intermédiaires dépend de moins en
+     moins du chiffre d’affaires mais reste corrélée au volume de médicaments
+     dispensés
+
+Le prix fabricant hors taxe (PFHT) ou prix facial des médicaments est fixé par le CEPS et
+publié au Bulletin officiel des produits de santé. La fixation des prix se fait dans un cadre
+négocié avec Les Entreprises du Médicament (LEEM) 4. En ce qui concerne les médicaments
+génériques, biosimilaires et hybrides, le PFHT est défini par décote du prix de la spécialité de
+référence.
+Ainsi, pour les spécialités génériques dispensées en officine, le PFHT est fixé par rapport au
+PFHT du princeps de référence avec une décote de 60 %. Le PFHT du princeps de référence est
+décoté de 20 %. Par ailleurs, le CEPS dispose de certains outils complémentaires pour amplifier
+les taux de pénétration 5.
+Pour les spécialités biosimilaires dispensées en officine, le PFHT est fixé par rapport au PFHT
+du médicament biologique de référence avec une décote de 40 %. Le PFHT du référent est
+décoté de 20 %. En outre, après 24 mois et 42 mois de commercialisation, une décote est
+appliquée en fonction des parts de marchés observées.
+Pour les médicaments hybrides, l’accord-cadre prévoit un avenant spécifique qui n’a pas été
+adopté à la date de la mission. Le rapport d’activité 2023 du CEPS précise qu’une décote de prix
+de 30 % est appliquée par rapport au prix net du médicament de référence. Ce niveau de décote
+peut être revu à la hausse lorsqu’une substitution est possible ou qu’un générique est introduit
+sur la même spécialité de référence.
+Quelle que soit la catégorie du médicament, le CEPS récupère une partie du prix fabricant via
+un mécanisme de remises, payé par les laboratoires, qui permet de maintenir un prix facial
+plus élevé, mais cohérent avec les prix pratiqués dans d’autres pays, sans impacter le coût
+global pour la collectivité.
+Les grossistes-répartiteurs et les officines sont rémunérés d’une part par la marge
+réglementée, d’autre part par des honoraires versés par l’Assurance maladie.
+La marge du grossiste-répartiteur, ou marge distributeur est fixée en proportion du PFHT
+(~ 7%) avec un plafond à 32,50 € et un plancher à 0,3 €. Pour les spécialités qui se conservent
+au froid, un forfait de 0,63 € par conditionnement s’y ajoute.
+Or, pour les médicaments génériques, qui représentent près d’une boite sur deux distribuée,
+les grossistes répartiteurs abandonnent leur marge au profit des pharmaciens d’officine et sont
+au moins compensés par les fabricants par l’intermédiaire de contrats de prestation. Cette
+pratique leur permet de concurrencer la vente directe, qui n’est pas facturée aux pharmaciens,
+par un mécanisme de franco de port avec un minimum de commande. L’abandon systématique
+de cette marge pour les génériques interroge sur l’intérêt de la maintenir.
+La marge de l’officine est fixée en proportion du PFHT avec un plafond à 97,65 € (cf. tableau 2
+et figure 2). Pour les génériques, les hybrides substituables et les biosimilaires substituables,
+la marge est la même que celle de la spécialité de référence qui est substituée 6.
+En y ajoutant, la taxe sur la valeur ajoutée (TVA), on obtient le prix public toutes taxes
+comprises, qui sert de base au remboursement par l’Assurance maladie.
+
+
+4 Accord cadre du 5 mars 2021 entre le CEPS et le Leem.
+
+5 Tarif forfaitaire de responsabilité, baisse de prix après 18 mois, convergence des prix au sein d’une même classe
+thérapeutique baisse de prix en fonction des prix pratiqués dans d’autres pays, réduction de l’écart de prix entre
+princeps et générique.
+6 Article 2 de l’arrêté du 4 août 1987 relatif aux prix et aux marges des médicaments remboursables et des vaccins
+et des allergènes préparés spécialement pour un individu.
+
+
+
+                                                       -6-
+===== Page 13 du PDF =====
+                                                    Rapport
+
+
+       Tableau 2 : Barème de calcul des marges des officines et des grossistes-répartiteurs
+ Prix fabricant hors taxe (PFHT)                  Pharmaciens                    Grossistes-répartiteurs
+Inférieur à 1,91 €                                              10,0 %
+1,92 à 22,90 €                                                   7,0 % 6,93 % avec un plancher de 0,30 €
+22,91 à 150,00 €                                                 5,5 %          et un plafond de 32,50 €
+150,01 à 468,97                               5,0 % avec un plafond de
+468,98 à 1 930,00 €                                             97,65€
+                                                                                                   0,0 %
+Supérieur à 1 930 €                                              0,0 %
+Source : Mission d’après l’arrêté du 4 août 1987 relatif aux prix et aux marges des médicaments remboursables et des
+vaccins et des allergènes préparés spécialement pour un individu.
+Note : Le barème est cumulatif par tranche de prix.
+
+                            Figure 2 : Décomposition du prix du médicament
+
+
+
+
+Source : Mission.
+
+Par ailleurs, l’officine est rémunérée, conformément à la convention du 9 mars 2022 et à
+l’avenant 1 du 10 juin 2024, par des honoraires de dispensation au conditionnement et à
+l’ordonnance selon le type de patient et de pathologie, par exemple :
+• 1,02 € par conditionnement dispensé (2,76 € pour un conditionnement de trois mois) ;
+• 0,61 € par ordonnance simple ;
+         o 0,31 € par ordonnance complexe (plus de cinq lignes) ;
+         o 1,58 € par ordonnance pour les enfants de moins de trois ans et les patients de plus
+           de 70 ans ;
+         o 3,57 € par ordonnance comportant des médicaments dits spécifiques.
+La mise en place des honoraires de dispensation en 2015 avait pour objectif de décorréler
+partiellement la rémunération du pharmacien du prix et, dans une moindre mesure des
+volumes, de médicaments. Fin 2024, la part des honoraires atteint 48 % de la rémunération du
+pharmacien pour les médicaments remboursés alors que la marge dégressive représente 19 %
+de sa rémunération (cf. graphique 2). Mais l’objectif de décorrélation au volume n’est que
+partiellement atteint car les honoraires de dispensation à la boite représentent, en 2024,
+2,6 Md€ contre 1,6 Md€ pour les autres honoraires. En y ajoutant les différentes remises et la
+marge réglementée, la part de la rémunération indexée sur le volume de boîtes reste à 71 %
+en 2024.
+
+
+
+
+                                                       -7-
+

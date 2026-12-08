@@ -38,9 +38,9 @@ Chaque édition des comptes de la santé décompose la consommation de chaque of
 
 ## 4. Dates de contrôle
 
-Une valeur n'a de `date_controle` que si elle a été confrontée à sa source ce jour-là, source consultée à cette même date (test `donnees`). Après chaque mise à jour :
+Une valeur n'a de `date_controle` que si elle a été confrontée à sa source ce jour-là, source consultée à cette même date (test `donnees`). Une estimation peut être datée quand ses valeurs d'entrée ont été relues à la source et son calcul reproduit ; son statut reste « estimé ». Après chaque mise à jour :
 
-1. Contrôler les valeurs modifiées, puis renseigner leur `date_controle` (AAAA-MM-JJ) et la `date_consultation` de leur source.
+1. Contrôler les valeurs modifiées, puis renseigner leur `date_controle` (AAAA-MM-JJ) et la `date_consultation` de leur source. Si la source avait déjà été consultée un autre jour, garder les chiffres contrôlés ce jour-là et inscrire toutes les dates dans `consultations` (liste croissante, la dernière égale à `date_consultation`) : un chiffre relu le jour d'une nouvelle consultation prend cette date, sans redater les autres. Dans les scripts d'import, la date d'un chiffre est celle de sa dernière relecture (`DATE`, `DATE_POIDS` dans `importer-organismes.mjs` ; `CONTROLES` dans `profils-emploi.mjs`).
 2. Consulter la liste « Valeurs non contrôlées » de la page `sources-et-methodes.html` (ou lancer le serveur local) : elle donne ce qui reste à confronter. Laisser `null` toute valeur non contrôlée ; ne jamais le renseigner sans contrôle.
 
 ## 5. Vérifier

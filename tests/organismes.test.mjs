@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import { lireJson, lireTexte } from './aides.mjs';
-import { listerEnregistrements } from '../src/donnees.js';
+import { listerEnregistrements, datesConsultation } from '../src/donnees.js';
 import { STATUTS } from '../src/statut.js';
 import { lireExtrait } from '../outils/importer-drees.mjs';
 import {
@@ -54,9 +54,9 @@ test('schéma : chaque enregistrement chiffré porte valeur, unité, année, sta
     if (enr.statut !== 'officiel') assert.ok((enr.methode || '').length > 20, `${chemin} : méthode d’un chiffre ${enr.statut}`);
     if (enr.date_controle !== null) {
       assert.notEqual(enr.source, 'prototype', chemin);
-      assert.equal(S[enr.source].date_consultation, enr.date_controle, `${chemin} : date de consultation de la source`);
+      assert.ok(datesConsultation(S[enr.source]).includes(enr.date_controle), `${chemin} : date de contrôle hors des consultations de la source`);
     }
-    if (enr.statut === 'estime') assert.equal(enr.date_controle, null, `${chemin} : une estimation n’est pas contrôlée dans une source`);
+    // une estimation peut être datée : ses entrées ont été relues à la source et son calcul reproduit (son hypothèse reste une estimation)
     if ('fourchette' in enr) {
       assert.equal(enr.statut, 'estime', `${chemin} : une fourchette accompagne une estimation`);
       for (const [k, [bas, haut]] of Object.entries(enr.fourchette)) {
