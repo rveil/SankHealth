@@ -115,6 +115,22 @@ Dossier `zoom/`, produit par `node outils/captures-zoom.mjs` (échelle 2, mouvem
 | `17-fenetre-offreurs` | Fenêtre du bouton « i » des offreurs de soins (version 0.24.0) : arborescence famille › type › détail, nombre de niveaux, pastilles (`?panneau=colonne-offreurs`). |
 | `18-fenetre-modes` | Fenêtre du bouton « i » des modes de rémunération : offreurs qui en ont, nombre de modes (`?panneau=colonne-modes`). |
 
+# Vue détaillée de la vue d'ensemble — version 0.30.4
+
+Dossier `vue-detaillee/`, produit par `node outils/captures-vue-detaillee.mjs` (échelle 2, mouvement réduit). Ordinateur 1440 × 900, 1280 × 800 et 1024 × 800 ; téléphone 390 × 844.
+
+| Fichier | Vue |
+|---|---|
+| `<largeur>-1-financeurs` | Détail des financeurs : régime général et assurés rattachés, régimes agricoles, régimes spéciaux, État et collectivités, mutuelles, institutions de prévoyance, entreprises d'assurance, ménages (`?detail=fin`). |
+| `<largeur>-2-offreurs` | Détail des offreurs : ESPIC hors CLCC et CLCC, ambulances et VSL, taxis conventionnés ; cliniques privées, CHU et CHR, centres hospitaliers en un bloc (`?detail=off`). |
+| `<largeur>-3-tout` | Vue entièrement détaillée (`?detail=fin,off,dest`). |
+| `1440-4-regime-general-selectionne` | Régime général sélectionné dans la vue d'ensemble, sans zoom : fiche, fil d'Ariane (`?detail=fin&entite=amo_rg`). |
+| `1440-5-zoom-regimes-agricoles` | Zoom sur les régimes agricoles depuis la vue détaillée : exploitants et salariés (`?detail=fin&entite=amo_msa&isoler=1`). |
+| `1280-6-clcc-selectionne` | CLCC sélectionnés dans la vue d'ensemble (`?detail=off&entite=clcc`). |
+| `1440-7-fiche-chu-chr` | Fiche « CHU et CHR » : 31 des 32 CHR sont des CHU, phrase lue dans les données (`?detail=off&entite=chu_chr`). |
+| `1440-8-tableau-des-flux` | Tableau des flux de la vue détaillée (`?detail=fin,off&panneau=tableau`). |
+| `telephone-1-financeurs`, `telephone-2-offreurs`, `telephone-3-taxis` | Téléphone : vues détaillées, taxis conventionnés sélectionnés. |
+
 # Niveaux de la colonne des financeurs — version 0.26.0
 
 Dossier `financeurs/`, produit par `node outils/captures-financeurs.mjs` (échelle 2, mouvement réduit). Ordinateur 1440 × 900, 1280 × 800 et 1024 × 800 ; téléphone 390 × 844.

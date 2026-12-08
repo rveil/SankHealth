@@ -4246,6 +4246,20 @@
           "date_controle": "2026-12-07"
         }
       ],
+      "composition": {
+        "valeurs": {"ensemble": 32, "dont": 31},
+        "unite": "établissements",
+        "annee": 2024,
+        "statut": "officiel",
+        "date_controle": "2026-12-07",
+        "libelle_ensemble": "centres hospitaliers régionaux (CHR)",
+        "libelle_dont": "centres hospitaliers universitaires (CHU)",
+        "citation": "31 des 32 CHR sont des CHU",
+        "source": "drees_es2026_a02",
+        "page": 1,
+        "reference_courte": "Les établissements de santé, édition 2026, annexe 2",
+        "reference": "DREES, Les établissements de santé en 2024 (édition 2026), annexe 2 « Cadre juridique et institutionnel des établissements de santé », p. 1 du PDF."
+      },
       "champ_court": "poids dans les recettes des hôpitaux publics (DREES)",
       "principal": ["poids_recettes"]
     },

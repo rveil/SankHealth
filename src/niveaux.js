@@ -222,7 +222,7 @@ export function creerNiveaux(donnees, M) {
       };
     });
     graphe.links = [...autresLiens, ...nouveaux];
-    graphe.detailMembres = parentId;
+    graphe.detailMembres = graphe.detailMembres ? [].concat(graphe.detailMembres, parentId) : parentId;
     return graphe;
   }
 
@@ -283,8 +283,16 @@ export function creerNiveaux(donnees, M) {
     return null;
   }
 
+  // Vue détaillée des offreurs (« Affichage > Détails », version 0.30.4) : le
+  // type unique d'une famille n'y ajoute rien ; s'il est détaillé en
+  // catégories (« nature »: « categories » : ESPIC et CLCC, modes de
+  // transport), ce sont elles qui s'affichent. Des organismes (« nature »:
+  // « organismes » : CHU, groupes de cliniques) restent réservés au zoom.
+  const offreursEnMembres = () => Object.keys(GROUPES).filter(id => GROUPES[id].nature === 'categories' && offreursDe(M.AGG_ACTEUR_MAP[id]).length === 1);
+  const dansVueDetaillee = id => !!MEMBRES[id] && offreursEnMembres().includes(MEMBRES[id].parent);
+
   return {
-    GROUPES, MEMBRES, ANCIENS, estMembre, membre, groupe, aMembres, ancien,
+    GROUPES, MEMBRES, ANCIENS, estMembre, membre, groupe, aMembres, ancien, offreursEnMembres, dansVueDetaillee,
     membresAnnee, detaillerGraphe, parentDe, chemin, niveauDe, detailDe, libelleDe,
   };
 }

@@ -356,9 +356,18 @@ export function creerNiveauxFinanceurs(donnees, M) {
   function detaillerGraphe(graphe, cible, annee) {
     const chaine = estRacine(cible) ? [...transparentsDe(cible), ...(GROUPES[cible] ? [cible] : [])] : [...ancetres(cible).filter(x => !(x in RACINE_DETAIL) || graphe.nodes[x]), cible];
     for (const id of chaine) if (graphe.nodes[id]) decomposer(graphe, id, annee);
-    graphe.detailFinanceur = cible;
+    graphe.detailFinanceur = graphe.detailFinanceur ? [].concat(graphe.detailFinanceur, cible) : cible;
     return graphe;
   }
+
+  // Financeurs du diagramme décomposés dans la vue détaillée des financeurs
+  // (« Affichage > Détails », version 0.30.4) : ceux dont un financeur détaillé
+  // est masqué (Sécurité sociale, État et collectivités : ses régimes) ou qui
+  // ont des composantes (organismes complémentaires : leurs familles). La vue
+  // détaillée montre ainsi les niveaux qu'affichent les zooms.
+  const racinesDetaillees = () => M.FINANCEURS.map(f => f.id).filter(id => transparentsDe(id).length || aEnfants(id));
+  // Composante affichée dans la vue détaillée (régime, famille de complémentaires)
+  const dansVueDetaillee = id => estNoeud(id) && niveauDe(id) === 1 && racinesDetaillees().includes(racineDe(id));
 
   // Le nœud cible (ou ses ancêtres) exige-t-il la vue détaillée des financeurs
   // (Sécurité sociale, État) ?
@@ -397,6 +406,6 @@ export function creerNiveauxFinanceurs(donnees, M) {
 
   return {
     GROUPES, NOEUDS, estNoeud, noeud, parentDe, parentDonnees, transparent, transparentsDe, libelleDe, niveauDe, detailDe, racineDe, ancetres, aEnfants,
-    membresAnnee, montantOffreur, montantAnnee, nomsNiveaux, detaillerGraphe, exigeDetailFin, info, noeudDeLOrganisme, attendus, lier,
+    membresAnnee, montantOffreur, montantAnnee, nomsNiveaux, detaillerGraphe, racinesDetaillees, dansVueDetaillee, exigeDetailFin, info, noeudDeLOrganisme, attendus, lier,
   };
 }

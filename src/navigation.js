@@ -201,6 +201,10 @@ export function etatNiveauSuperieur(modele, etat) {
 // est sélectionné dans le zoom de son offreur, décomposé ; un mode, dans le
 // zoom de son offreur par mode de rémunération.
 export function etatOuverture(modele, id) {
+  // financeur détaillé masqué (« amo », assiette des parts des régimes) : aucune
+  // vue ne l'affiche depuis la version 0.30.4, son financeur du diagramme
+  const F = modele.FINANCEURS_NIV;
+  if (F && F.transparent(id)) id = F.racineDe(id);
   if (estMembre(modele, id)) return { entite: modele.NIVEAUX.membre(id).parent, isoler: true, detailler: true, modes: false, intermediaires: false, selection: id, panneau: null };
   // composante de financeur (régime, AME, famille de complémentaires…) : dans le zoom de son parent (CSBM)
   if (estSousFinanceur(modele, id)) return { entite: modele.FINANCEURS_NIV.parentDe(id), isoler: true, detailler: true, modes: false, intermediaires: false, selection: id, panneau: null, perimetre: 'csbm' };

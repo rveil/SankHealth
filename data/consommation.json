@@ -1247,6 +1247,7 @@
   "detail_offreurs": [
     {
       "offreur": "chu_chr",
+      "nature": "organismes",
       "libelle": "AP-HP et principaux CHU (DREES, comptes financiers)",
       "regle": "parts",
       "denominateur": ["aphp", "autres_chr"],
@@ -1282,6 +1283,7 @@
     },
     {
       "offreur": "ch",
+      "nature": "organismes",
       "libelle": "par tranche de produits (ATIH)",
       "regle": "parts",
       "denominateur": ["ch_moins_20", "ch_20_70", "ch_70_150", "ch_plus_150"],
@@ -1314,6 +1316,7 @@
     },
     {
       "offreur": "espic",
+      "nature": "categories",
       "libelle": "CLCC et autres ESPIC (ATIH)",
       "regle": "parts",
       "denominateur": ["espic_hors_clcc", "clcc"],
@@ -1334,6 +1337,7 @@
     },
     {
       "offreur": "cliniques",
+      "nature": "organismes",
       "libelle": "principaux groupes (chiffre d’affaires publié)",
       "regle": "parts",
       "membres": [
@@ -1362,6 +1366,7 @@
     },
     {
       "offreur": "mg",
+      "nature": "categories",
       "libelle": "selon le mode d’exercice (DREES)",
       "regle": "parts",
       "meme_champ": true,
@@ -1383,6 +1388,7 @@
     },
     {
       "offreur": "ms",
+      "nature": "categories",
       "libelle": "par spécialité (DREES)",
       "regle": "parts",
       "meme_champ": true,
@@ -1453,6 +1459,7 @@
     },
     {
       "offreur": "autres_ps",
+      "nature": "categories",
       "libelle": "par profession (DREES)",
       "regle": "postes",
       "membres": [
@@ -1556,6 +1563,7 @@
     },
     {
       "offreur": "transports",
+      "nature": "categories",
       "libelle": "par mode de transport (DREES)",
       "regle": "postes",
       "membres": [

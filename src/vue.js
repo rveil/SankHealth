@@ -19,6 +19,12 @@
 //   - zoom sur un financeur composé, décomposé (« detailler », CSBM) : la
 //     colonne des financeurs est détaillée, le financeur cède la place à ses
 //     composantes (Sécurité sociale, État et collectivités) ;
+//   - vue détaillée des offreurs (CSBM, version 0.30.4) : une famille d'un
+//     seul type détaillé en catégories (« nature » du groupe de niveaux.js)
+//     montre ces catégories, hors zoom sur une entité de la colonne ;
+//   - vue détaillée des financeurs (CSBM, version 0.30.4) : régimes
+//     d'assurance maladie, État et collectivités, familles de complémentaires,
+//     comme dans les zooms (le niveau « assurance maladie » n'est pas affiché) ;
 //   - niveaux des financeurs (src/financeurs.js, CSBM) : une composante
 //     (régime, AME, famille de complémentaires…) s'affiche parmi celles de son
 //     parent ; zoomée et décomposée, elle cède la place aux siennes ;
@@ -42,6 +48,10 @@ export function optionsDeLaVue(modele, e) {
   if (csbm) {
     const ent = e.entite;
     if (ent && modele.AGG_ACTEUR_MAP[ent] && !det.off) { det.off = true; forces.push('off'); }
+    // bloc de la vue détaillée choisi dans la vue d'ensemble (catégorie d'un
+    // offreur, régime, famille de complémentaires) : la colonne est détaillée
+    if (ent && !e.isoler && N && N.dansVueDetaillee(ent) && !det.off) { det.off = true; forces.push('off'); }
+    if (ent && !e.isoler && modele.FINANCEURS_NIV && modele.FINANCEURS_NIV.dansVueDetaillee(ent) && !det.fin) { det.fin = true; forces.push('fin'); }
     if (ent && modele.DESTINATIONS.some(d => d.id === ent) && !det.dest) { det.dest = true; forces.push('dest'); }
     if (ent && modele.FIN_DETAIL.some(f => f.id === ent) && !det.fin) { det.fin = true; forces.push('fin'); }
     if (e.profession && !det.off) { det.off = true; forces.push('off'); }
@@ -57,6 +67,7 @@ export function optionsDeLaVue(modele, e) {
   // « Par mode » et « Détailler » sont exclusifs : les modes l'emportent
   if (MO && e.isoler && ent && e.perimetre !== 'ondam' && (e.modes || MO.estMode(ent))) modes = MO.offreurDe(ent);
   if (modes) e = { ...e, detailler: false };
+  const zoomOffreurs = !!(N && e.isoler && ent && e.perimetre !== 'ondam' && ((MO && MO.estMode(ent)) || N.niveauDe(ent) != null));
   if (N && e.isoler && ent && e.perimetre !== 'ondam' && MO && MO.estMode(ent)) {
     // un mode s'affiche avec son offreur, au niveau 1
     det.off = true;
@@ -74,7 +85,7 @@ export function optionsDeLaVue(modele, e) {
   // aux siennes (« detailler »)
   const F = modele.FINANCEURS_NIV;
   let detailFinanceur = null;
-  if (csbm && F && ent) {
+  if (csbm && F && ent && !(!e.isoler && F.dansVueDetaillee(ent))) {
     if (F.estNoeud(ent)) {
       if (F.exigeDetailFin(ent) && !det.fin) { det.fin = true; forces.push('fin'); }
       detailFinanceur = e.isoler && e.detailler && F.aEnfants(ent) ? ent : F.parentDonnees(ent);
@@ -84,6 +95,19 @@ export function optionsDeLaVue(modele, e) {
       detailFinanceur = ent;
       if (F.exigeDetailFin(ent)) det.fin = true;
     }
+  }
+  // vue détaillée des offreurs (version 0.30.4) : le type unique d'une famille
+  // cède la place à ses catégories (ESPIC et CLCC, modes de transport), sauf
+  // dans le zoom d'une entité de la colonne, qui en fixe le niveau
+  if (csbm && N && det.off && !detailMembres && !zoomOffreurs) {
+    const o = N.offreursEnMembres();
+    if (o.length) detailMembres = o;
+  }
+  // vue détaillée des financeurs (version 0.30.4) : mêmes niveaux que les
+  // zooms, régimes d'assurance maladie et familles de complémentaires
+  if (csbm && F && det.fin && !detailFinanceur) {
+    const r = F.racinesDetaillees();
+    if (r.length) detailFinanceur = r;
   }
   const intermediaires = csbm && (estIntermediaire(modele, ent) || !!(e.isoler && ent && e.intermediaires));
   return {
