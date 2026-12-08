@@ -1,6 +1,6 @@
 # Insee — Ésane 2023 et tableau des entrées-sorties 2023 — extraits
 
-Extraits, sans modification des valeurs, de fichiers publiés par l'Insee sur `www.insee.fr`, téléchargés le 8 décembre 2026 par requête HTTPS directe. Ils servent au contrôle des profils d'emploi (`outils/profils-emploi.mjs`, `data/emploi.json`) et à la proposition de source pour la part importée des médicaments (`docs/controles/2026-12-08.md`).
+Extraits, sans modification des valeurs, de fichiers publiés par l'Insee sur `www.insee.fr`, téléchargés le 8 décembre 2026 par requête HTTPS directe. Ils servent au contrôle des profils d'emploi (`outils/profils-emploi.mjs`, `data/emploi.json`) et à la part importée des médicaments (`data/emploi.json`, `parts_importees`, source `insee_tes_2023`).
 
 ## `esane-2023-caracteristiques-extrait.csv`
 

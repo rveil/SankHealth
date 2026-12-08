@@ -4,7 +4,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { chargerTout } from './aides.mjs';
-import { FICHIERS, listerEnregistrements } from '../src/donnees.js';
+import { FICHIERS, listerEnregistrements, datesConsultation } from '../src/donnees.js';
 import { STATUTS } from '../src/statut.js';
 
 const { donnees } = await chargerTout();
@@ -68,12 +68,12 @@ test('un chiffre officiel renvoie à une source autre que le prototype', () => {
   }
 });
 
-test('un chiffre n’est marqué contrôlé que s’il a une source documentée, consultée à cette date', () => {
+test('un chiffre n’est marqué contrôlé que s’il a une source documentée, consultée à cette date (l’une de ses consultations)', () => {
   for (const { chemin, enr } of enregistrements) {
     if (enr.date_controle === null) continue;
     assert.notEqual(enr.source, 'prototype', chemin);
     assert.ok(enr.reference.length > 20, `${chemin} : référence précise attendue`);
-    assert.equal(REGISTRE[enr.source].date_consultation, enr.date_controle, `${chemin} : date de consultation de la source`);
+    assert.ok(datesConsultation(REGISTRE[enr.source]).includes(enr.date_controle), `${chemin} : date de contrôle ${enr.date_controle} hors des consultations de la source`);
   }
 });
 
@@ -121,6 +121,13 @@ test('registre des sources : libellé, organisme, adresse sûre', () => {
     if (s.date_consultation) assert.ok(s.edition, `${id} : édition`);
     assert.ok(s.url === null || /^https:\/\/[^\s]+$/.test(s.url), `${id} : adresse ${s.url}`);
     assert.ok(s.date_consultation === null || DATE.test(s.date_consultation), `${id} : date de consultation`);
+    // plusieurs consultations : liste croissante, sans doublon, dont la dernière est date_consultation
+    if ('consultations' in s) {
+      const c = s.consultations;
+      assert.ok(Array.isArray(c) && c.length >= 2 && c.every(d => DATE.test(d)), `${id} : consultations`);
+      assert.ok(c.every((d, i) => i === 0 || c[i - 1] < d), `${id} : consultations croissantes, sans doublon`);
+      assert.equal(c[c.length - 1], s.date_consultation, `${id} : la dernière consultation est date_consultation`);
+    }
   }
   // toute source citée existe
   const citees = new Set(enregistrements.map(e => e.enr.source));

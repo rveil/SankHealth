@@ -28,8 +28,9 @@ const CONTROLES = {
   drees_es2026_conso: '2026-12-06',
   drees_es2026_effectifs: '2026-12-06',
   drees_es2025_cliniques: '2026-12-06',
+  igas_igf_2026_distribution: '2026-12-08',
 };
-const ESTIMATIONS_CONTROLEES = new Set(['insee_esane_2023']);
+const ESTIMATIONS_CONTROLEES = new Set(['insee_esane_2023', 'igas_igf_2026_distribution']);
 function dateControle(source) {
   if (!CONTROLES[source]) throw new Error(`date de contrôle inconnue pour la source ${source}`);
   return CONTROLES[source];
@@ -123,9 +124,15 @@ const H = {
   cout_salarie_officine: null,
   // Cotisations personnelles du praticien en part de son revenu avant cotisations.
   cotisations_exploitant: [0.30, 0.25, 0.35],
-  // Marge brute des grossistes-répartiteurs en part de leur chiffre d'affaires.
-  marge_grossistes: [0.07, 0.05, 0.08],
+  // Marge brute des grossistes-répartiteurs en part de leur chiffre d'affaires :
+  // barème réglementé (voir BAREME_REPARTITEURS), fourchette de 5 à 7 %.
+  marge_grossistes: null,
 };
+// IGAS-IGF, « La chaîne de distribution pharmaceutique » (janvier 2026),
+// tableau 2, p. 13 du PDF : marge des grossistes-répartiteurs de 6,93 % du prix
+// fabricant hors taxe (PFHT), plancher 0,30 €, plafond 32,50 € ; texte p. 12.
+const BAREME_REPARTITEURS = { taux: 0.0693, plancher: 0.30, plafond: 32.50 };
+H.marge_grossistes = [BAREME_REPARTITEURS.taux / (1 + BAREME_REPARTITEURS.taux), 0.05, 0.07];
 const coutRef = (code) => ESANE[code].FP / ESANE[code].ETP; // M€ par ETP
 H.cout_salarie_cabinet = [coutRef('8690A'), coutRef('8690A') * 0.8, coutRef('8690A') * 1.2];
 H.cout_salarie_officine = [coutRef('8610Z'), coutRef('8610Z') * 0.8, coutRef('8610Z') * 1.2];
@@ -365,8 +372,8 @@ function profilGrossistes() {
   const usages = { chg_autres: G.e + G.f + G.g - G.h + G.i, prelevements: G.j - G.k + G.n, sal_prive: G.m, autres: G.EBE };
   const tu = Object.values(usages).reduce((a, b) => a + b, 0);
   return [
-    enr({ bien_medicaments: 1 - m0 }, estime('prototype', '',
-      `Achats de médicaments auprès des laboratoires = 1 − marge brute. Marge brute supposée égale à ${pct(m0)} du chiffre d'affaires (fourchette ${pct(mBas)} à ${pct(mHaut)}), ordre de grandeur de la marge réglementée des grossistes-répartiteurs ; l'arrêté qui la fixe n'a pas pu être consulté pendant cette session. Les données Ésane de la sous-classe 4646Z ne sont pas utilisables : elles regroupent répartiteurs, dépositaires et filiales de distribution des laboratoires.`,
+    enr({ bien_medicaments: 1 - m0 }, estime('igas_igf_2026_distribution', 'Tableau 2 « Barème de calcul des marges des officines et des grossistes-répartiteurs », colonne « Grossistes-répartiteurs », p. 13 du PDF ; texte de la p. 12 (plafond, plancher, forfait froid)',
+      `Achats de médicaments auprès des laboratoires = 1 − marge brute. Le barème réglementé (arrêté du 4 août 1987 modifié) fixe la marge des grossistes-répartiteurs à ${(100 * BAREME_REPARTITEURS.taux).toFixed(2).replace('.', ',')} % du prix fabricant hors taxe, avec un plancher de 0,30 € et un plafond de 32,50 € par boîte : vendu au prix fabricant majoré de la marge, un médicament laisse au répartiteur ${pct(m0)} de son prix de vente (calculé : 6,93 / 106,93). Hypothèse : ce taux s'applique à tout le chiffre d'affaires en 2023 (barème décrit en janvier 2026, en vigueur depuis 2020 selon des sources secondaires non relues). Fourchette ${pct(mBas)} à ${pct(mHaut)} : en deçà, le plafond des médicaments chers et l'abandon de la marge sur les génériques au profit des officines (compensé par des prestations payées par les fabricants) ; au-delà, le forfait de 0,63 € des produits conservés au froid et les marges libres des produits non remboursables. Les données Ésane de la sous-classe 4646Z ne sont pas utilisables : elles regroupent répartiteurs, dépositaires et filiales de distribution des laboratoires.`,
       { fourchette: { bien_medicaments: [1 - mHaut, 1 - mBas] } })),
     enr(Object.fromEntries(Object.entries(usages).map(([k, v]) => [k, m0 * v / tu])), estime('insee_esane_2023', REF.groupe('464'),
       `Emploi de la marge brute selon la structure du groupe Ésane 464 (commerce de gros de biens domestiques) : autres consommations ${pct(usages.chg_autres / tu)}, impôts et cotisations patronales ${pct(usages.prelevements / tu)}, salaires ${pct(usages.sal_prive / tu)}, excédent brut d'exploitation ${pct(usages.autres / tu)} (marge brute du groupe : ${Math.round(marge).toLocaleString('fr-FR')} M€).`)),
@@ -410,7 +417,7 @@ const PROFILS = [
   { id: 'distrib_dm', libelle: 'Distributeurs DM (matériel, orthopédie)', applique_a: ['distrib_dm'], description: "Insee, Ésane 2023, sous-classe 4774Z (commerce de détail d'articles médicaux et orthopédiques).",
     composantes: profilSociete({ code: '4774Z', groupeCI: '477', groupeFP: '477', revenu: 'rev_distrib_dm', achat: 'bien_dm', libRevenu: 'résultat' }) },
   { id: 'centrales', libelle: 'Achats de biens médicaux des établissements', applique_a: ['centrales'], description: 'Hypothèse bornée par des fourchettes.', composantes: profilCentrales() },
-  { id: 'grossistes', libelle: 'Grossistes-répartiteurs', applique_a: ['grossistes'], description: 'Marge supposée, emploi de la marge selon Ésane.', composantes: profilGrossistes() },
+  { id: 'grossistes', libelle: 'Grossistes-répartiteurs', applique_a: ['grossistes'], description: 'Marge réglementée des répartiteurs (barème cité par l’IGAS et l’IGF, 2026), emploi de la marge selon Ésane.', composantes: profilGrossistes() },
 ];
 
 for (const p of PROFILS) {

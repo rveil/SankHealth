@@ -37,6 +37,10 @@ import { lireExtrait, appliquer, montantsPoste } from './importer-drees.mjs';
 const RACINE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const SORTIE = 'data/organismes.json';
 export const DATE = '2026-12-06';
+// Contrôle des estimations de poids hospitaliers (poids des offreurs, poids
+// appliqués) : notes ATIH 2021 et 2022 relues le 8 décembre 2026 (mêmes
+// fichiers), parts recalculées ; date ajoutée aux consultations de atih_cf_2022.
+export const DATE_POIDS = '2026-12-08';
 export const ANNEES = [2021, 2022, 2023, 2024, 2025];
 
 const md = m => Math.round(m) / 1000;            // M€ entiers → Md€
@@ -345,7 +349,7 @@ export function poidsHopitaux() {
     methode: `Part du groupe « ${libelle} » dans la somme des produits assurance maladie des sept catégories ATIH (CHU ; centres hospitaliers en quatre tranches ; établissements privés à but non lucratif hors et dans les CLCC), en 2022. En 2021 : ${(100 * g21[k]).toFixed(1).replace('.', ',')} %. ${CHAMP_POIDS}`,
   });
   return Object.fromEntries(Object.entries(GROUPES_HOPITAUX).map(([id, [k, libelle, phrase]]) => [id, {
-    valeur: r6(g22[k]), unite: 'part', annee: 2022, statut: 'estime', source: 'atih_cf_2022', reference: REF_ATIH_GROUPES, date_controle: null,
+    valeur: r6(g22[k]), unite: 'part', annee: 2022, statut: 'estime', source: 'atih_cf_2022', reference: REF_ATIH_GROUPES, date_controle: DATE_POIDS,
     methode: `${phrase} ${CHAMP_POIDS} Fourchette : étendue 2021-2022 de la part du groupe.`,
     fourchette: borne(k).map(r6), composantes: [groupe(k, libelle)],
   }]));
@@ -1267,7 +1271,7 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
     }),
     poids_appliques: enr({
       valeurs: Object.fromEntries(Object.entries(poids).map(([id, p]) => [id, p.valeur])), unite: 'part', annee: 2022, statut: 'estime', source: 'atih_cf_2022',
-      reference: REF_ATIH_GROUPES, date_controle: null,
+      reference: REF_ATIH_GROUPES, date_controle: DATE_POIDS,
       methode: 'Poids repris dans data/consommation.json (drees.poids de chaque offreur) : parts ATIH 2022 des groupes CHU, centres hospitaliers et ESPIC. Voir le détail et les fourchettes dans consommation.json. Jusqu’à la version 0.8.0, l’AP-HP et les « autres établissements publics » étaient isolés à l’intérieur des deux premiers groupes selon les proportions du prototype (voir poids_avant).',
       fourchette: Object.fromEntries(Object.entries(poids).map(([id, p]) => [id, p.fourchette])),
     }),

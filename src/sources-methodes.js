@@ -6,7 +6,7 @@
 // de vérification (version 0.28.0) sont lus dans data/*.json. Ce module ne
 // dépend pas du navigateur (testé sous Node).
 
-import { listerEnregistrements } from './donnees.js';
+import { listerEnregistrements, datesConsultation } from './donnees.js';
 import { sourcesDesEcarts } from './ecarts.js';
 import { STATUTS } from './statut.js';
 import { fmtFourchette, pctFourchette } from './format.js';
@@ -272,7 +272,7 @@ export function assemblerSourcesMethodes(donnees) {
     return {
       id,
       libelle: s.libelle, organisme: s.organisme, organismeCourt: organismeCourt(donnees, s.organisme), titre: s.titre, edition: s.edition || null, url: s.url || null,
-      dateConsultation: s.date_consultation || null, note: s.note || null,
+      dateConsultation: s.date_consultation || null, consultations: datesConsultation(s), note: s.note || null,
       enregistrements: dependants.length, verifie: verifies[id] || 0, ecarts: citesEcarts[id] || 0, parStatut: statuts, nonControles,
       chiffres: [...groupes.values()].map(g => ({
         libelle: g.libelle, annees: [...g.annees].sort(), statut: plusFaible(g.statuts), nonControles: g.nonControles, nb: g.nb,
