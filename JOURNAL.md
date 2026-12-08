@@ -2,6 +2,12 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.30.2 — 8 décembre 2026
+
+Navigation dans la documentation, à la demande de l'auteur. Données inchangées.
+
+- **Bandeau toujours visible** : dans les pages de documentation (Lisez-moi, Guide, Sources et méthodes, Limites, Écarts et incohérences, Versions, À propos), le bandeau et ses onglets restent en haut de l'écran quand la page défile ; les liens vers une section s'arrêtent sous lui. Au téléphone, le bandeau est compact et les onglets tiennent sur une ligne qui défile horizontalement, l'onglet de la page affiché. À l'impression, le bandeau reste en tête de la première page seulement.
+
 ## 0.30.1 — 8 décembre 2026
 
 Contrôle des chiffres, cinquième lot (détail : `docs/controles/2026-12-08.md`). Aucune valeur ne change.
