@@ -47,15 +47,15 @@ test('ligne « Sources » du diagramme : produite à partir du registre, princip
   const organismes = new Set(Object.entries(REGISTRE).filter(([id]) => id !== 'prototype').map(([, s]) => s.organisme));
   assert.equal(autres, organismes.size - principales.length);
   const { texte } = ligneSources(donnees);
-  assert.ok(texte.startsWith(`Sources : DREES (comptes de la santé, édition ${donnees.agregats.edition_drees}), Commission des comptes de la sécurité sociale`), texte);
+  assert.ok(texte.startsWith(`Sources\u00a0: DREES (édition ${donnees.agregats.edition_drees}), CCSS, ATIH`), texte);
   assert.match(texte, new RegExp(` et ${autres} autres organismes$`));
   for (const o of ['ATIH', 'Insee', 'Assurance Maladie']) assert.ok(texte.includes(o), o);
   // aucune liste de sources écrite à la main dans l'application
   const app = lireTexte('src/interface/app.js');
   assert.ok(!/Sources : DREES|Agrégats : DREES|ONDAM réalisé : (CCSS|Commission)/.test(app));
   assert.match(app, /ligneSources\(D\)\.texte/);
-  assert.match(app, /ligneSources\(D, 4\)\.texte\} \(voir « Sources et méthodes »\)/, 'légende des images exportées');
-  assert.match(app, /détail dans <a href="sources-et-methodes\.html">Sources et méthodes<\/a>/);
+  assert.match(app, /ligneSources\(D, 4\)\.texte\} \(voir «\\u00a0Sources et méthodes\\u00a0»\)/, 'légende des images exportées');
+  assert.match(app, /détail\\u00a0: <a href="sources-et-methodes\.html">Sources et méthodes<\/a>/);
 });
 
 // ---- Sources de vérification ----
@@ -220,6 +220,7 @@ test('écarts : sources du registre, blocs existants, renvois des fiches et de �
   for (const id of ['revisions-editions', 'aci-msp-cpts', 'centres-sante-editions', 'ame-credits-executes', 'ondam-csbm']) assert.ok(X.points.some(p => p.id === id), id);
   // « Limites » ne répète plus les montants des révisions
   assert.ok(!donnees.textes.limites.points.some(x => /241,3|249,0/.test(x.texte)));
+  assert.ok(!/241,3|249,0/.test(donnees.textes.note_methodologique), 'note méthodologique de la légende');
 });
 
 test('écarts : mise en forme des montants et assemblage de la page', () => {

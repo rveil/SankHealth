@@ -137,7 +137,7 @@ export function sourcesPrincipales(donnees, n = 6) {
 // produite à partir du registre : principales sources, puis renvoi.
 export function ligneSources(donnees, n = 6) {
   const { principales, autres } = sourcesPrincipales(donnees, n);
-  const noms = principales.map(o => (o.court === 'DREES' && donnees.agregats ? `DREES (comptes de la santé, édition ${donnees.agregats.edition_drees})` : o.court));
+  const noms = principales.map(o => (o.court === 'DREES' && donnees.agregats ? `DREES (édition ${donnees.agregats.edition_drees})` : o.court));
   return { noms, autres, texte: `Sources\u00a0: ${noms.join(', ')}${autres ? ` et ${autres} autres organismes` : ''}` };
 }
 
@@ -340,7 +340,7 @@ export function valeursDocumentation(donnees, formaterMontant) {
     v['nb-sources'] = String(R.length);
     v['nb-organismes'] = String(organismes.length);
     v['sources-principales'] = lister(principales.map(o => o.court));
-    const examines = ['DREES', 'Commission des comptes de la sécurité sociale', 'Insee'];
+    const examines = ['DREES', 'CCSS', 'Insee'];
     v['autres-organismes'] = lister(organismes.map(n => organismeCourt(donnees, n)).filter(c => !examines.includes(c)).sort((a, b) => a.localeCompare(b, 'fr')));
   }
   if (donnees.ecarts) v['nb-ecarts'] = String(donnees.ecarts.points.length);

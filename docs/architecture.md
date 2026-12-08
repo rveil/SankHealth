@@ -14,7 +14,7 @@ Ce document fixe la structure du site, la forme exacte des données et la façon
 
 ```
 index.html              page unique : métadonnées, carte d'import, écran de chargement
-lisez-moi.html, guide.html, sources-et-methodes.html, limites.html, versions.html, a-propos.html   pages de documentation (§ 5.2)
+lisez-moi.html, guide.html, sources-et-methodes.html, limites.html, ecarts.html, versions.html, a-propos.html   pages de documentation (§ 5.2)
 .nojekyll               GitHub Pages sert les fichiers tels quels
 assets/
   styles.css            styles (thèmes clair « Sobre » et sombre « Éditorial »)
@@ -66,7 +66,7 @@ docs/                   cadrage, architecture, captures avant/après
 
 | Fichier | Contenu |
 |---|---|
-| `sources.json` | Registre des sources : chaque chiffre y renvoie par un identifiant. |
+| `sources.json` | Registre des sources : chaque chiffre y renvoie par un identifiant ; noms d'organismes harmonisés, déclarés dans `organismes` avec leur forme courte (version 0.28.0). |
 | `agregats.json` | Agrégats publiés par année : CSBM, DCSi et leur financement par financeur (DREES), ONDAM réalisé et ses sous-objectifs, indemnités journalières des soins de ville de l'ONDAM. |
 | `consommation.json` | **Bloc consommation** (financeur → poste → offreur) : financeurs, offreurs avec leur règle de correspondance aux postes de la DREES et leur financement par année et par financeur, postes hors CSBM, sous-objectifs et postes de l'ONDAM. |
 | `emploi.json` | **Bloc emploi des ressources** : destinations, profils d'emploi des offreurs, intermédiaires, clés de répartition communes (« blocs »), parts importées. |
@@ -76,6 +76,7 @@ docs/                   cadrage, architecture, captures avant/après
 | `perspective.json` | Données de mise en perspective (lot 3) : population au 1er janvier, PIB à prix courants, effectifs de professionnels ; correspondances entre offreurs et effectifs. |
 | `recherche.json` | Synonymes de la recherche (« kiné », « mutuelles », « IJ »…) reliés aux entités. Pas de chiffre. |
 | `parcours.json` | Lectures guidées : la démo (dix à douze étapes) et les questions d'« Explorer » (une étape) ; chaque étape est un état de l'outil et un texte à gabarits ; une étape de la démo désigne aussi la commande qu'elle met en évidence. Pas de chiffre. |
+| `ecarts.json` | **Écarts et incohérences** (version 0.28.0) : écarts inexpliqués, écarts à vérifier, données non disponibles en ligne ; page `ecarts.html` (§ 3.5). Ses montants sont des enregistrements, hors des chiffres du diagramme. |
 | `site.json` | Version et date de mise à jour du site. |
 
 Les deux blocs sont séparés parce qu'ils n'ont pas la même origine : la consommation pourra être alimentée par un système décisionnel (lot 7) ; l'emploi des ressources relève des comptes des offreurs (lot 2).
@@ -96,6 +97,7 @@ Tout chiffre est porté par un **enregistrement** : un objet qui contient un cha
 | `methode` | si `estime` ou `calcule` | Comment la valeur a été obtenue. Un chiffre estimé sans méthode doit au moins porter une `note`. |
 | `note` | non | Réserve ou point à vérifier. |
 | `fourchette` | non | Bornes d'une estimation (statut `estime`), dans l'unité de la valeur : `[bas, haut]` pour une `valeur`, `{ clé: [bas, haut] }` pour une série `valeurs` (toutes les clés n'ont pas à être bornées). |
+| `verifications` | non | Depuis la version 0.28.0 : sources qui servent à **vérifier** la valeur sans y entrer, `[{ "source": identifiant, "controle": nature du contrôle }]` (`controle` facultatif). `source` reste la **source initiale**, la seule où la valeur est lue. Une source de vérification est un identifiant du registre, autre que la source initiale et que `prototype` ; elle n'est indiquée que pour un contrôle ou un rapprochement effectivement fait, décrit par les données (écart de champ, série révisée, contrôle d'import) ; test `ecarts`. Dans `organismes.json` et `modes_remuneration`, elles sont écrites par les scripts d'import. |
 
 Exemples :
 
@@ -149,6 +151,8 @@ Les profils et les blocs sont produits par `outils/profils-emploi.mjs`, qui cont
 }
 ```
 
+`organisme` est le nom harmonisé de l'organisme, déclaré une seule fois dans l'objet `organismes` du registre avec sa forme courte (`court`), qui sert à la ligne « Sources » du diagramme et aux décomptes ; un test refuse un nom non déclaré, un nom déclaré sans source et deux variantes d'un même organisme. La ligne « Sources » du diagramme et de la légende des images exportées est produite par `ligneSources` (`src/sources-methodes.js`) : les organismes classés par nombre de chiffres dont ils sont la source initiale, puis le nombre des autres organismes du registre et un renvoi à « Sources et méthodes ».
+
 `libelle` est le texte affiché dans les fiches ; `url` pointe vers le document ou le jeu de données utilisé, et vaut `null` quand aucun lien n'est disponible (le libellé est alors affiché sans lien). Une source consultée renseigne `edition` et `date_consultation` ; un chiffre n'a de `date_controle` que si sa source a été consultée ce jour-là (test).
 
 ### 3.4 Forme des autres fichiers
@@ -188,6 +192,10 @@ Les profils et les blocs sont produits par `outils/profils-emploi.mjs`, qui cont
 **`nomenclature.json`** : `categories` et `familles` (`{ id, libelle, couleur, ordre }`), `noeuds_ecart` (`{ id, libelle, colonne }`), `perimetres` (`{ id, libelle, nom_complet, note, indicateur }` ; la note peut contenir `{montant}` (agrégat du périmètre) et `{annee}` ; `indicateur` est le sous-titre du bandeau), `professions` (`{ id, libelle, offreurs }`).
 
 **`textes.json`** : `fiches.categories`, `fiches.noeuds`, `fiches.familles`, `fiches.financeurs`, chacun `{ id: { texte, sources, a_valider? } }` ; `note_methodologique` (peut contenir `{annee}`, `{edition}` et `{provisoire}`), `aide_diagramme` ; `pied_de_page` (`signature`, `prototype`) ; `limites` (`titre`, `introduction`, `points: [{ titre, texte }]`). `a_valider: true` signale un texte provisoire : la fiche l'indique au lecteur.
+
+### 3.5 Écarts et incohérences
+
+`ecarts.json` (version 0.28.0) porte `rubriques` (`inexplique`, `a_verifier`, `non_disponible`, avec titre et description) et `points`. Chaque point : `id` (ancre de la page), `rubrique`, `titre`, `date` (relevé), `constat` (texte dont les `{cle}` sont remplacées par les montants), `montants` (`{ cle: enregistrement }`, avec `libelle` ; `reprend` donne, s'il y a lieu, le chemin de la même valeur dans un autre fichier, `[cle=valeur]` choisissant un élément de tableau et un « - » initial l'opposé : un test vérifie l'égalité), `hypotheses`, `verification` (`texte`, `aupres_de`), `sources` (identifiants du registre, dont ceux des montants) et `blocs` (identifiants de blocs du diagramme, ou `perimetre.csbm`, `perimetre.dcsi`, `perimetre.ondam`). Aucun montant n'est écrit dans les textes (test). Les choix de méthode et les limites structurelles restent dans le panneau « Limites » (`textes.json`), qui renvoie à un point par `renvoi` (`page`, `libelle`) ; chaque idée est à un seul endroit. La fiche d'un bloc liste ses points (« Écarts signalés ») avec un lien vers `ecarts.html#<id>` (`ecartsDuBloc`, `src/ecarts.js`).
 
 ## 4. Modèle de calcul
 
@@ -306,7 +314,7 @@ Le modèle et la mise en page sont des portages du prototype d'origine ; sur la 
 
 ### 5.2 Documentation (lot 6)
 
-Six pages HTML à la racine (`lisez-moi.html`, `guide.html`, `sources-et-methodes.html`, `limites.html`, `versions.html`, `a-propos.html`), imprimables, avec `assets/documentation.css` et une navigation commune. Elles chargent `src/documentation/page.js`, qui lit les données comme l'application et remplit les zones repérées : `data-donnee` (valeurs de la note de lecture, version, date) et les zones des pages « Sources et méthodes » et « Limites » (`data/textes.json`, `limites`). La page « Versions » reprend `JOURNAL.md` (`src/documentation/journal.js` : titres de version, paragraphes, listes, gras et code ; titre et introduction du fichier écartés ; version en ligne signalée) : lue par le navigateur en 0.25.0, elle est depuis la version 0.26.1 du HTML statique régénéré à chaque version par `outils/generer-versions.mjs`, entre des marqueurs ; un test vérifie qu'elle correspond au journal. Aucun montant n'est écrit à la main dans un texte. Le guide est une suite de sections de même forme (« à quoi ça sert », souris, clavier, toucher, « à savoir ») ; chaque section d'une fonctionnalité qui a un état d'adresse porte un lien « Essayer » vers `index.html?…`, contrôlé par `lireEtat`. L'application renvoie à ces pages depuis son pied, son en-tête et le panneau « Limites », que le libellé « Prototype : chiffres en cours de fiabilisation » du pied ouvre depuis la version 0.25.0. La signature est dans `data/textes.json` (`pied_de_page`) et dans `src/documentation/citation.js`.
+Sept pages HTML à la racine (`lisez-moi.html`, `guide.html`, `sources-et-methodes.html`, `limites.html`, `ecarts.html`, `versions.html`, `a-propos.html`), imprimables, avec `assets/documentation.css` et une navigation commune. Elles chargent `src/documentation/page.js`, qui lit les données comme l'application et remplit les zones repérées : `data-donnee` (valeurs de la note de lecture, version, date) et les zones des pages « Sources et méthodes » (dont, depuis la version 0.28.0, la section « Source initiale et sources de vérification » et, dans le registre, le nombre de chiffres dont chaque source est la source initiale, de chiffres qu'elle vérifie et de points d'écart qui la citent), « Limites » (`data/textes.json`, `limites`) et « Écarts et incohérences » (`data/ecarts.json`, `src/ecarts.js`, rendu par `rendreEcarts`). La page « Versions » reprend `JOURNAL.md` (`src/documentation/journal.js` : titres de version, paragraphes, listes, gras et code ; titre et introduction du fichier écartés ; version en ligne signalée) : lue par le navigateur en 0.25.0, elle est depuis la version 0.26.1 du HTML statique régénéré à chaque version par `outils/generer-versions.mjs`, entre des marqueurs ; un test vérifie qu'elle correspond au journal. Aucun montant n'est écrit à la main dans un texte. Le guide est une suite de sections de même forme (« à quoi ça sert », souris, clavier, toucher, « à savoir ») ; chaque section d'une fonctionnalité qui a un état d'adresse porte un lien « Essayer » vers `index.html?…`, contrôlé par `lireEtat`. L'application renvoie à ces pages depuis son pied, son en-tête et le panneau « Limites », que le libellé « Prototype : chiffres en cours de fiabilisation » du pied ouvre depuis la version 0.25.0. La signature est dans `data/textes.json` (`pied_de_page`) et dans `src/documentation/citation.js`.
 
 ## 6. Faire évoluer les données
 
@@ -371,6 +379,7 @@ node --test
 | `etat`, `filtres`, `perspective`, `comparaison`, `parcours` | Lot 3 : lecture et écriture de l'adresse, valeurs invalides ; conservation et totaux des vues filtrées, prorata ; série, rang, financement, ratios ; index et recherche ; écarts entre années ; démo et questions (états valides, aucun chiffre en dur, commandes désignées connues). |
 | `navigation` | Si Playwright est installé : adresse restaurée au chargement, précédent et suivant, copie du lien, vue d'entité et sous-graphe, Explorer et recherche au clavier, comparaison, démo (bouton, étapes, flèches du clavier, lien, raccourci `?demo`, anciens liens de parcours) et questions. |
 | `financeurs` | Niveaux de la colonne des financeurs (version 0.26.0) : arborescence décidée, aucun nombre écrit à la main dans les groupes à parts ; conservation (somme des composantes = parent, offreur par offreur et au total, chaque année ; dans le graphe, flux par flux, offreurs et autres financeurs inchangés, familles et types d'offreurs) ; familles de complémentaires égales aux montants publiés (f210, f220, f230), statut officiel ; régimes, AME et reste estimés ; zoom sur chaque niveau, sélection, fil d'Ariane, Échap, ouverture, filtre ; adresse (identifiants, zoom implicite, hors CSBM, anciens liens) ; fenêtre « i », « Explorer », fiche, export CSV ; un niveau ajouté par les données seules (jeu fictif), sans données non affiché ; dans un navigateur, zoom par clics, fiche et lien vers l'organisme, WCAG 2.1 AA (deux styles), 1280 et 1024 px sans chevauchement de libellés, téléphone sans débordement. |
+| `ecarts` | Version 0.28.0 : registre (organismes déclarés une fois, forme courte, aucune variante), ligne « Sources » produite à partir du registre (diagramme et légende des images exportées), sources de vérification (identifiants du registre, ni la source initiale ni le prototype, sans doublon, présentes là où les données décrivent un rapprochement), décomptes du registre, sources de vérification d'un bloc ; écarts : rubriques, champs obligatoires, montants enregistrés et cités, aucun montant écrit à la main ni espace typographique manquant, valeurs reprises égales aux autres fichiers, sources du registre, blocs existants, renvois des fiches et de « Limites » ; dans un navigateur, page (rubriques, points, ancres du sommaire, ancre de l'adresse), section des vérifications, fiche (« Vérifié avec », « Écarts signalés »), axe-core à l'ordinateur et au téléphone. |
 | `accessibilite` | Si Playwright est installé : règles WCAG 2.1 A et AA d'axe-core sur la page et les fenêtres, dans les deux styles et sur téléphone ; contrastes calculés des textes du diagramme et des puces actives. |
 
 Captures d'écran de la version courante (Playwright requis) : `node outils/captures.mjs <dossier> [échelle] [format] [racine]`, sur ordinateur, téléphone et tablette ; `racine` sert une autre copie du site (version antérieure). Les captures avant/après du lot 0 sont dans `docs/captures/`, celles des lots 1 à 4 dans `docs/captures/lot-1/` à `docs/captures/lot-4/`.

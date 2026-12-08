@@ -2138,7 +2138,7 @@
           "verifications": [
             {
               "source": "drees_cns",
-              "controle": "Crédits exécutés rapprochés du financement de la CSBM par les administrations publiques centrales et locales (f120) : écart de champ affiché (ecart_champ), non rapproché."
+              "controle": "Crédits exécutés rapprochés du financement de la CSBM par les administrations publiques centrales et locales (f120) : écart de champ affiché, non rapproché."
             }
           ]
         }
@@ -2381,7 +2381,7 @@
           "verifications": [
             {
               "source": "drees_cns",
-              "controle": "Prestations rapprochées du financement de la CSBM par la famille (f210) : écart de champ affiché (ecart_champ), non réparti."
+              "controle": "Prestations rapprochées du financement de la CSBM par la famille (f210) : écart de champ affiché, non réparti."
             }
           ]
         },
@@ -2590,7 +2590,7 @@
           "verifications": [
             {
               "source": "drees_cns",
-              "controle": "Prestations rapprochées du financement de la CSBM par la famille (f220) : écart de champ affiché (ecart_champ), non réparti."
+              "controle": "Prestations rapprochées du financement de la CSBM par la famille (f220) : écart de champ affiché, non réparti."
             }
           ]
         },
@@ -2799,7 +2799,7 @@
           "verifications": [
             {
               "source": "drees_cns",
-              "controle": "Prestations rapprochées du financement de la CSBM par la famille (f230) : écart de champ affiché (ecart_champ), non réparti."
+              "controle": "Prestations rapprochées du financement de la CSBM par la famille (f230) : écart de champ affiché, non réparti."
             }
           ]
         },
@@ -6315,7 +6315,7 @@
           "verifications": [
             {
               "source": "drees_cns",
-              "controle": "Rapproché du financement de la CSBM par la Sécurité sociale (f110) : écart de champ affiché (ecart_champ), non rapproché ligne à ligne."
+              "controle": "Rapproché du financement de la CSBM par la Sécurité sociale (f110) : écart de champ affiché, non rapproché ligne à ligne."
             }
           ]
         },
@@ -6330,7 +6330,7 @@
           "verifications": [
             {
               "source": "drees_cns",
-              "controle": "Rapproché du financement de la CSBM par la Sécurité sociale (f110) : écart de champ affiché (ecart_champ), non rapproché ligne à ligne."
+              "controle": "Rapproché du financement de la CSBM par la Sécurité sociale (f110) : écart de champ affiché, non rapproché ligne à ligne."
             }
           ]
         },
@@ -6345,7 +6345,7 @@
           "verifications": [
             {
               "source": "drees_cns",
-              "controle": "Rapproché du financement de la CSBM par la Sécurité sociale (f110) : écart de champ affiché (ecart_champ), non rapproché ligne à ligne."
+              "controle": "Rapproché du financement de la CSBM par la Sécurité sociale (f110) : écart de champ affiché, non rapproché ligne à ligne."
             }
           ]
         },
@@ -6360,7 +6360,7 @@
           "verifications": [
             {
               "source": "drees_cns",
-              "controle": "Rapproché du financement de la CSBM par la Sécurité sociale (f110) : écart de champ affiché (ecart_champ), non rapproché ligne à ligne."
+              "controle": "Rapproché du financement de la CSBM par la Sécurité sociale (f110) : écart de champ affiché, non rapproché ligne à ligne."
             }
           ]
         },
@@ -6375,7 +6375,7 @@
           "verifications": [
             {
               "source": "drees_cns",
-              "controle": "Rapproché du financement de la CSBM par la Sécurité sociale (f110) : écart de champ affiché (ecart_champ), non rapproché ligne à ligne."
+              "controle": "Rapproché du financement de la CSBM par la Sécurité sociale (f110) : écart de champ affiché, non rapproché ligne à ligne."
             }
           ]
         }
@@ -6691,7 +6691,7 @@
         "verifications": [
           {
             "source": "drees_cns",
-            "controle": "Prestations rapprochées du financement de la CSBM par les organismes complémentaires (f200) : écart de champ affiché (ecart_champ_prestations_oc), non réparti."
+            "controle": "Prestations rapprochées du financement de la CSBM par les organismes complémentaires (f200) : écart de champ affiché, non réparti."
           }
         ]
       },
@@ -6791,7 +6791,7 @@
           "verifications": [
             {
               "source": "drees_cns",
-              "controle": "Rapproché du financement par la Sécurité sociale du poste « Soins hospitaliers publics » (p11000) : écart de champ affiché (ecart_champ), non rapproché ligne à ligne."
+              "controle": "Rapproché du financement par la Sécurité sociale du poste « Soins hospitaliers publics » (p11000) : écart de champ affiché, non rapproché ligne à ligne."
             }
           ]
         },
@@ -6806,7 +6806,7 @@
           "verifications": [
             {
               "source": "drees_cns",
-              "controle": "Rapproché du financement par la Sécurité sociale du poste « Soins hospitaliers publics » (p11000) : écart de champ affiché (ecart_champ), non rapproché ligne à ligne."
+              "controle": "Rapproché du financement par la Sécurité sociale du poste « Soins hospitaliers publics » (p11000) : écart de champ affiché, non rapproché ligne à ligne."
             }
           ]
         },
@@ -6821,7 +6821,7 @@
           "verifications": [
             {
               "source": "drees_cns",
-              "controle": "Rapproché du financement par la Sécurité sociale du poste « Soins hospitaliers publics » (p11000) : écart de champ affiché (ecart_champ), non rapproché ligne à ligne."
+              "controle": "Rapproché du financement par la Sécurité sociale du poste « Soins hospitaliers publics » (p11000) : écart de champ affiché, non rapproché ligne à ligne."
             }
           ],
           "note": "La note sur l’exercice 2023 ne publie plus le tableau « Champ complet » par catégorie : ni la répartition entre établissements publics et privés à but non lucratif, ni celle entre CHU, centres hospitaliers, CLCC et autres ESPIC. Son périmètre (1 209 établissements) diffère de celui de 2022 (1 221) ; la hausse de 6,1 % qu’elle publie porte sur un champ constant de 1 029 établissements."
@@ -6915,11 +6915,11 @@
           "verifications": [
             {
               "source": "drees_cns",
-              "controle": "Avec l’imagerie (p22200), égal au montant du nœud à l’arrondi près (ecart_champ)."
+              "controle": "Avec l’imagerie (p22200), égal au montant du nœud à l’arrondi près."
             },
             {
               "source": "ameli_honoraires",
-              "controle": "Honoraires des spécialistes libéraux : écart de champ affiché (ecart_champ_assurance_maladie) ; rapprochement d’ordre de grandeur en 2025."
+              "controle": "Honoraires des spécialistes libéraux : écart de champ affiché ; rapprochement d’ordre de grandeur en 2025."
             }
           ]
         },
@@ -6934,11 +6934,11 @@
           "verifications": [
             {
               "source": "drees_cns",
-              "controle": "Avec l’imagerie (p22200), égal au montant du nœud à l’arrondi près (ecart_champ)."
+              "controle": "Avec l’imagerie (p22200), égal au montant du nœud à l’arrondi près."
             },
             {
               "source": "ameli_honoraires",
-              "controle": "Honoraires des spécialistes libéraux : écart de champ affiché (ecart_champ_assurance_maladie) ; rapprochement d’ordre de grandeur en 2025."
+              "controle": "Honoraires des spécialistes libéraux : écart de champ affiché ; rapprochement d’ordre de grandeur en 2025."
             }
           ]
         },
@@ -6953,11 +6953,11 @@
           "verifications": [
             {
               "source": "drees_cns",
-              "controle": "Avec l’imagerie (p22200), égal au montant du nœud à l’arrondi près (ecart_champ)."
+              "controle": "Avec l’imagerie (p22200), égal au montant du nœud à l’arrondi près."
             },
             {
               "source": "ameli_honoraires",
-              "controle": "Honoraires des spécialistes libéraux : écart de champ affiché (ecart_champ_assurance_maladie) ; rapprochement d’ordre de grandeur en 2025."
+              "controle": "Honoraires des spécialistes libéraux : écart de champ affiché ; rapprochement d’ordre de grandeur en 2025."
             }
           ]
         },
@@ -6972,11 +6972,11 @@
           "verifications": [
             {
               "source": "drees_cns",
-              "controle": "Avec l’imagerie (p22200), égal au montant du nœud à l’arrondi près (ecart_champ)."
+              "controle": "Avec l’imagerie (p22200), égal au montant du nœud à l’arrondi près."
             },
             {
               "source": "ameli_honoraires",
-              "controle": "Honoraires des spécialistes libéraux : écart de champ affiché (ecart_champ_assurance_maladie) ; rapprochement d’ordre de grandeur en 2025."
+              "controle": "Honoraires des spécialistes libéraux : écart de champ affiché ; rapprochement d’ordre de grandeur en 2025."
             }
           ]
         },
@@ -6991,11 +6991,11 @@
           "verifications": [
             {
               "source": "drees_cns",
-              "controle": "Avec l’imagerie (p22200), égal au montant du nœud à l’arrondi près (ecart_champ)."
+              "controle": "Avec l’imagerie (p22200), égal au montant du nœud à l’arrondi près."
             },
             {
               "source": "ameli_honoraires",
-              "controle": "Honoraires des spécialistes libéraux : écart de champ affiché (ecart_champ_assurance_maladie) ; rapprochement d’ordre de grandeur en 2025."
+              "controle": "Honoraires des spécialistes libéraux : écart de champ affiché ; rapprochement d’ordre de grandeur en 2025."
             }
           ]
         }
@@ -7241,7 +7241,7 @@
           "verifications": [
             {
               "source": "drees_cns",
-              "controle": "Rapproché du montant du nœud (édition 2026) : révision entre éditions, non analysée (ecart_champ)."
+              "controle": "Rapproché du montant du nœud (édition 2026) : révision entre éditions, non analysée (voir « Écarts et incohérences »)."
             }
           ]
         },
@@ -7254,7 +7254,7 @@
           "reference": "DREES, Les dépenses de santé en 2025 (édition 2026), fiche 11 « Les soins des médecins généralistes », tableau 4 « Décomposition des soins courants par type de médecin généraliste en 2025 », colonne « Total en ville », ligne « Médecins généralistes », p. 4 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/cns-2026-fiche11-extrait.txt.",
           "date_controle": "2026-12-07",
           "verifications": [
-            {"source": "drees_cns", "controle": "Égal au montant du nœud à l’arrondi près (ecart_champ)."}
+            {"source": "drees_cns", "controle": "Égal au montant du nœud à l’arrondi près."}
           ]
         }
       ],
@@ -7288,10 +7288,7 @@
           "statut": "calcule",
           "source": "ameli_honoraires",
           "verifications": [
-            {
-              "source": "drees_cns",
-              "controle": "Rapproché du montant du nœud : écart de champ affiché (ecart_champ_assurance_maladie)."
-            }
+            {"source": "drees_cns", "controle": "Rapproché du montant du nœud : écart de champ affiché."}
           ],
           "reference": "Assurance Maladie, jeu de données « Professionnels de santé libéraux : montants des honoraires par territoire (département, région) » (data.ameli.fr, identifiant « honoraires »), lignes « France entière » (région 99, département 999), année 2021, lignes « Médecins généralistes (hors médecins à expertise particulière - MEP) » et « Médecins généralistes à expertise particulière (MEP) », colonnes « hono_sans_depassement_totaux » et « depassements_totaux » (euros, convertis en Md€). Extrait conservé dans sources/assurance-maladie-honoraires/honoraires-france-medecins-extrait.csv.",
           "date_controle": "2026-12-07",
@@ -7304,10 +7301,7 @@
           "statut": "calcule",
           "source": "ameli_honoraires",
           "verifications": [
-            {
-              "source": "drees_cns",
-              "controle": "Rapproché du montant du nœud : écart de champ affiché (ecart_champ_assurance_maladie)."
-            }
+            {"source": "drees_cns", "controle": "Rapproché du montant du nœud : écart de champ affiché."}
           ],
           "reference": "Assurance Maladie, jeu de données « Professionnels de santé libéraux : montants des honoraires par territoire (département, région) » (data.ameli.fr, identifiant « honoraires »), lignes « France entière » (région 99, département 999), année 2022, lignes « Médecins généralistes (hors médecins à expertise particulière - MEP) » et « Médecins généralistes à expertise particulière (MEP) », colonnes « hono_sans_depassement_totaux » et « depassements_totaux » (euros, convertis en Md€). Extrait conservé dans sources/assurance-maladie-honoraires/honoraires-france-medecins-extrait.csv.",
           "date_controle": "2026-12-07",
@@ -7320,10 +7314,7 @@
           "statut": "calcule",
           "source": "ameli_honoraires",
           "verifications": [
-            {
-              "source": "drees_cns",
-              "controle": "Rapproché du montant du nœud : écart de champ affiché (ecart_champ_assurance_maladie)."
-            }
+            {"source": "drees_cns", "controle": "Rapproché du montant du nœud : écart de champ affiché."}
           ],
           "reference": "Assurance Maladie, jeu de données « Professionnels de santé libéraux : montants des honoraires par territoire (département, région) » (data.ameli.fr, identifiant « honoraires »), lignes « France entière » (région 99, département 999), année 2023, lignes « Médecins généralistes (hors médecins à expertise particulière - MEP) » et « Médecins généralistes à expertise particulière (MEP) », colonnes « hono_sans_depassement_totaux » et « depassements_totaux » (euros, convertis en Md€). Extrait conservé dans sources/assurance-maladie-honoraires/honoraires-france-medecins-extrait.csv.",
           "date_controle": "2026-12-07",
@@ -7336,10 +7327,7 @@
           "statut": "calcule",
           "source": "ameli_honoraires",
           "verifications": [
-            {
-              "source": "drees_cns",
-              "controle": "Rapproché du montant du nœud : écart de champ affiché (ecart_champ_assurance_maladie)."
-            }
+            {"source": "drees_cns", "controle": "Rapproché du montant du nœud : écart de champ affiché."}
           ],
           "reference": "Assurance Maladie, jeu de données « Professionnels de santé libéraux : montants des honoraires par territoire (département, région) » (data.ameli.fr, identifiant « honoraires »), lignes « France entière » (région 99, département 999), année 2024, lignes « Médecins généralistes (hors médecins à expertise particulière - MEP) » et « Médecins généralistes à expertise particulière (MEP) », colonnes « hono_sans_depassement_totaux » et « depassements_totaux » (euros, convertis en Md€). Extrait conservé dans sources/assurance-maladie-honoraires/honoraires-france-medecins-extrait.csv.",
           "date_controle": "2026-12-07",
@@ -7352,10 +7340,7 @@
           "statut": "calcule",
           "source": "ameli_honoraires",
           "verifications": [
-            {
-              "source": "drees_cns",
-              "controle": "Rapproché du montant du nœud : écart de champ affiché (ecart_champ_assurance_maladie)."
-            },
+            {"source": "drees_cns", "controle": "Rapproché du montant du nœud : écart de champ affiché."},
             {
               "source": "drees_cns2026_f11",
               "controle": "Soins des généralistes en cabinet libéral moins la prise en charge des cotisations (tableaux 1 et 4), comparés aux honoraires : voir la méthode de l’écart de champ."
@@ -7435,7 +7420,7 @@
           "verifications": [
             {
               "source": "drees_cns",
-              "controle": "Rapproché des soins hospitaliers privés de la CSBM (p12000) : écart de champ affiché (ecart_champ), non réparti entre les groupes."
+              "controle": "Rapproché des soins hospitaliers privés de la CSBM (p12000) : écart de champ affiché, non réparti entre les groupes."
             }
           ],
           "reference": "DREES, Les établissements de santé en 2024 (édition 2026), fiche 26 « La situation économique et financière des cliniques privées à but lucratif », tableau 1 « Compte de résultat des cliniques privées depuis 2019 », lignes « Recettes (en millions d’euros) » et « Chiffre d’affaires (en % des recettes) », colonne « 2021 », p. 2 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/es-2026-fiche26-extrait.txt.",
@@ -7451,7 +7436,7 @@
           "verifications": [
             {
               "source": "drees_cns",
-              "controle": "Rapproché des soins hospitaliers privés de la CSBM (p12000) : écart de champ affiché (ecart_champ), non réparti entre les groupes."
+              "controle": "Rapproché des soins hospitaliers privés de la CSBM (p12000) : écart de champ affiché, non réparti entre les groupes."
             }
           ],
           "reference": "DREES, Les établissements de santé en 2024 (édition 2026), fiche 26 « La situation économique et financière des cliniques privées à but lucratif », tableau 1 « Compte de résultat des cliniques privées depuis 2019 », lignes « Recettes (en millions d’euros) » et « Chiffre d’affaires (en % des recettes) », colonne « 2022 », p. 2 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/es-2026-fiche26-extrait.txt.",
@@ -7467,7 +7452,7 @@
           "verifications": [
             {
               "source": "drees_cns",
-              "controle": "Rapproché des soins hospitaliers privés de la CSBM (p12000) : écart de champ affiché (ecart_champ), non réparti entre les groupes."
+              "controle": "Rapproché des soins hospitaliers privés de la CSBM (p12000) : écart de champ affiché, non réparti entre les groupes."
             }
           ],
           "reference": "DREES, Les établissements de santé en 2024 (édition 2026), fiche 26 « La situation économique et financière des cliniques privées à but lucratif », tableau 1 « Compte de résultat des cliniques privées depuis 2019 », lignes « Recettes (en millions d’euros) » et « Chiffre d’affaires (en % des recettes) », colonne « 2023 », p. 2 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/es-2026-fiche26-extrait.txt.",
@@ -7483,7 +7468,7 @@
           "verifications": [
             {
               "source": "drees_cns",
-              "controle": "Rapproché des soins hospitaliers privés de la CSBM (p12000) : écart de champ affiché (ecart_champ), non réparti entre les groupes."
+              "controle": "Rapproché des soins hospitaliers privés de la CSBM (p12000) : écart de champ affiché, non réparti entre les groupes."
             }
           ],
           "reference": "DREES, Les établissements de santé en 2024 (édition 2026), fiche 26 « La situation économique et financière des cliniques privées à but lucratif », tableau 1 « Compte de résultat des cliniques privées depuis 2019 », lignes « Recettes (en millions d’euros) » et « Chiffre d’affaires (en % des recettes) », colonne « 2024 », p. 2 du PDF de la fiche. Extrait conservé dans sources/drees-fiches/es-2026-fiche26-extrait.txt.",

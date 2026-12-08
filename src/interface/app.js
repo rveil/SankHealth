@@ -617,7 +617,7 @@ export class App extends Component {
       const vue = this.vue, f = vue && vue.filtre ? ' · vue filtrée (' + libelleFiltres(M, filtresActifs(M, S), vue.entite ? vue.entite.label : '') + (S.isoler && S.detailler ? ', détaillé' : '') + ', ' + fmt(this.graph.total) + ')' : '';
       const ent = vue && vue.entite && !vue.filtres.entite ? ' · centré sur « ' + vue.entite.label + ' »' : '';
       const adresseVue = location.href;
-      const legende = `Les flux financiers de la santé en France · ${M.PERIMETRES[S.perimetre].libelle} ${S.year}${M.YEARS[S.year] && M.YEARS[S.year].provisoire ? ' (données provisoires)' : ''}${f}${ent} · ${ligneSources(D, 4).texte} (voir « Sources et méthodes ») ; découpage de travail estimé (nœuds hachurés) · ${adresseVue} · version ${site.version}`;
+      const legende = `Les flux financiers de la santé en France · ${M.PERIMETRES[S.perimetre].libelle} ${S.year}${M.YEARS[S.year] && M.YEARS[S.year].provisoire ? ' (données provisoires)' : ''}${f}${ent} · ${ligneSources(D, 4).texte} (voir «\u00a0Sources et méthodes\u00a0»)\u00a0; découpage de travail estimé (nœuds hachurés) · ${adresseVue} · version ${site.version}`;
       const signature = `${D.textes.pied_de_page.signature} · version ${site.version} · mise à jour le ${dateLongue(site.mise_a_jour)}`;
       const image = await svgAutonome(svg, { legende, signature, fond: P.bg, encre: P.muted });
       if (format === 'svg') telecharger(image.texte, this.nomFichier('svg'), 'image/svg+xml');
@@ -952,7 +952,7 @@ export class App extends Component {
             <span class="titre">${mode ? mode.desc : 'Couleur des nœuds'}.</span>
             ${legende.estimation ? html`<span class="element"><span class="hachures"></span>estimation</span>` : null}
             ${legende.ecart ? html`<span class="element"><span class="hachures ecart"></span>${S.perimetre === 'ondam' ? 'écart d’arrondi' : 'écart de répartition'}</span>` : null}
-            <span class="hf-sources">${this.ligneDesSources || (this.ligneDesSources = ligneSources(D).texte)}\u00a0; détail dans <a href="sources-et-methodes.html">Sources et méthodes</a>.</span>
+            <span class="hf-sources">${this.ligneDesSources || (this.ligneDesSources = ligneSources(D).texte)}\u00a0; détail\u00a0: <a href="sources-et-methodes.html">Sources et méthodes</a>.</span>
           </div>
           <div class="hf-legende-detail" id="hf-legende-detail" hidden=${!legendeOuverte}>
             ${legende.sections.map(sec => html`<div class="section" key=${sec.id}>

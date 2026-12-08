@@ -284,7 +284,7 @@ test('clavier, tableau des flux, exports, présentation, légende', { skip: SAUT
       assert.match(texte, /<svg[^>]+xmlns="http:\/\/www\.w3\.org\/2000\/svg"/);
       assert.match(texte, /@font-face/);
       assert.match(texte, /Hôpitaux publics/);
-      assert.match(texte, /DREES, comptes de la santé, édition \d{4}/);
+      assert.match(texte, /Sources.{1,8}DREES \(édition \d{4}\), CCSS, .* autres organismes \(voir «.Sources et méthodes.»\)/);
       if (PROV) assert.match(texte, /données provisoires/, 'caractère provisoire dans l’image exportée');
       assert.match(texte, /translate\(0,0\) scale\(1\)/);
       assert.ok(!/tabindex/.test(texte));
