@@ -2,6 +2,15 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.29.3 — 8 décembre 2026
+
+Contrôle des chiffres, deuxième lot, selon les décisions de l'auteur (détail : `docs/controles/2026-12-08.md`, troisième lot).
+
+- **Consultations multiples d'une source** : le registre accepte la liste des dates de consultation (`consultations`) ; un chiffre est daté du jour où il a été relu, si la source a été consultée ce jour-là ; la page « Sources et méthodes » affiche toutes les dates. Montant facturé de l'AME 2023 contrôlé.
+- **Estimations contrôlées** : une estimation dont les entrées sont relues à la source et le calcul reproduit porte une date de contrôle (statut inchangé) ; poids ATIH des catégories d'établissements contrôlés.
+- **Valeurs du prototype remplacées par des sources publiques** : part importée des médicaments, 53,2 % au lieu de 55 % (Insee, tableau entrées-sorties 2023) ; marge des grossistes-répartiteurs, 6,48 % du chiffre d'affaires au lieu de 7 %, fourchette de 5 à 7 % (rapport IGAS-IGF de janvier 2026). Effet : importations estimées en baisse d'environ 0,4 Md€ par an (2023 : 25,3 → 24,9 Md€) ; flux total des grossistes et totaux du diagramme inchangés. Dispositifs médicaux et consommables : hypothèses du prototype gardées, faute de produit isolé dans le tableau entrées-sorties.
+- **Restent non contrôlés** : seize chiffres, dix tirés de publications de la DREES (contrôle en cours), six du prototype.
+
 ## 0.29.2 — 8 décembre 2026
 
 Arbitrages de l'auteur sur les points « à valider » des versions 0.14.0 à 0.29.0, tranchés en séance (détail : `docs/arbitrages.md`). Données inchangées.
