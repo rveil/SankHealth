@@ -586,3 +586,28 @@ Aucun bilan chiffré de l'ACI CPTS postérieur à 2020 n'a été trouvé ; Open 
 ## 10. Mise en œuvre dans le site (version 0.31.0)
 
 Le tableau final du § 9.4 est repris tel quel : `outils/exercice-coordonne.mjs` refait le calcul à partir des synthèses d'Open DAMIR et retrouve `membres-centres.tsv` (variante retenue) et `retraits-centres.tsv` au dixième de million d'euros près (`tests/exercice-coordonne.test.mjs`). Choix d'implémentation : C2S comptée en Sécurité sociale (classement de la DREES, fiche 23 de l'édition 2026, tableau 3 ; voir `docs/recherche/verification-open-damir.md`) ; « autres actes » des centres (biologie, non renseigné) retirés des généralistes, le poste p21400 ne comprenant que des postes de soins courants par profession ; actes des auxiliaires partagés entre orthoptistes, orthophonistes et pédicures-podologues d'après `centres-AAAA.tsv` ; part des ménages des actes de sages-femmes portée aux complémentaires (reste à charge nul dans le modèle). Emplois : centres de santé d'après la part des charges de personnel publiée par l'IGAS (annexes, p. 124) ; maisons de santé et CPTS vers « Autres », faute de source. Voir `JOURNAL.md`, version 0.31.0.
+
+
+## 11. Version prudente des accords (version 0.35.0, 8 décembre 2026)
+
+Arbitrage de l'auteur (`docs/arbitrages.md`, points 20 et 21) : dans la CSBM, maisons de santé et CPTS réunies valent la ligne « Structures territoriales de santé » des généralistes et des spécialistes, plus au plus l'écart que les lignes « ROSP et contrats » et « Autres contrats » des médecins laissent inexpliqué face à Open DAMIR ; rien n'est pris sur les autres modes des médecins ni sur les autres professions ; les montants versés sont des repères hors champ. Partage entre les deux membres : au prorata des montants versés de l'année (proposition à valider).
+
+Méthode (calculée, `outils/exercice-coordonne.mjs`) : la ligne « ROSP et contrats » (fiche 11, tableau 2 ; fiche 12, tableau 3) contient, dans le modèle, la ROSP, l'aide à l'installation et la rémunération spécifique des centres médicaux et polyvalents (arbitrage 0.32.0) ; ces montants, déjà retirés vers les centres, sont déduits avant la comparaison, faite aux natures d'Open DAMIR versées hors centres de santé (ROSP 1145, 1146, 1180, 1181 ; forfait structure 1178, 1179 ; aides à l'installation et contrats démographiques 1640, 1646, 1647 ; dépense de l'année de traitement, `sources/open-damir/natures-AAAA.tsv`). La ligne « Autres contrats » (contenu non publié) est retenue entière, au plus. Le tout est plafonné aux montants versés moins la ligne « Structures territoriales ». M€ :
+
+| « ROSP et contrats » des médecins, DREES | 648 | 685 | 720 | 745 | 817 |
+| dont forfaits des centres rangés dans ce mode (ROSP, installation, rémunération spécifique) | 54,8 | 62,1 | 84,4 | 91,8 | 99,8 |
+| Reste, hors centres | 593,2 | 622,9 | 635,6 | 653,2 | 717,2 |
+| Open DAMIR hors centres : ROSP, forfait structure, aides à l’installation | 625,2 | 628,6 | 668,9 | 683,7 | 706,1 |
+| Écart positif retenu | 0,0 | 0,0 | 0,0 | 0,0 | 11,2 |
+| « Autres contrats » des médecins, DREES (retenus entiers) | 37,0 | 29,0 | 28,0 | 28,0 | 28,0 |
+| Plafond : montants versés moins ligne « Structures territoriales » | 57,9 | 115,8 | 159,2 | 200,1 | 273,9 |
+| **Complément retenu** | **37,0** | **29,0** | **28,0** | **28,0** | **39,2** |
+| Ligne « Structures territoriales » (généralistes et spécialistes) | 57 | 98 | 124 | 164 | 122 |
+| **Maisons de santé et CPTS dans la CSBM** | **94,0** | **127,0** | **152,0** | **192,0** | **161,2** |
+| dont maisons de santé | 73,9 | 74,5 | 82,4 | 95,4 | 73,7 |
+| dont CPTS | 20,1 | 52,5 | 69,6 | 96,6 | 87,5 |
+| Montants versés (maisons de santé + CPTS), repères | 114,9 | 213,8 | 283,2 | 364,1 | 395,9 |
+
+| Pour mémoire : écart brut, tous exécutants, sans déduire les forfaits des centres (analyse de la session d'arbitrage pour 2024) | 17,0 | 49,2 | 43,0 | 51,3 | 99,6 |
+
+Lecture : une fois déduits les forfaits des centres que le modèle range dans « ROSP et contrats », Open DAMIR verse aux médecins hors centres plus que ce qui reste de la ligne de 2021 à 2024 ; seule la ligne « Autres contrats » laisse de la place pour une part des accords. L'écart brut (50 M€ en 2024, 80 M€ avec « Autres contrats ») tient, pour l'essentiel, à la rémunération spécifique des centres médicaux et polyvalents (82 M€ en 2024 dans le modèle). Le reste des montants versés (de 21 M€ en 2021 à 235 M€ en 2025) est vraisemblablement hors des soins de la CSBM (coordination, projets, trésorerie des CPTS : IGAS, rapport n° 2026-037R, p. 34) ; la question est posée à la DREES (point d'écart `aci-msp-cpts`).

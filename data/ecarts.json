@@ -21,9 +21,9 @@
     {
       "id": "aci-msp-cpts",
       "rubrique": "a_verifier",
-      "titre": "Accords des maisons de santé et des CPTS : part non rattachée par la DREES, répartie par hypothèse",
+      "titre": "Accords des maisons de santé et des CPTS : où les comptes de la santé comptent-ils la part non rattachée aux médecins ?",
       "date": "2026-12-08",
-      "constat": "En 2022, les comptes de la santé rattachent {rattache_mg} aux généralistes et {rattache_ms} aux spécialistes au titre des « structures territoriales de santé (CPTS et MSP) », soit {rattache}. Les montants versés la même année au titre des deux accords conventionnels interprofessionnels sont nettement supérieurs : {aci_msp} pour les maisons de santé et {aci_cpts} pour les CPTS. Le site retient les montants versés ; le reste, {reste}, qui n’est rattaché à aucun poste publié, est retiré des contrats et assimilés de toutes les professions de ville, médecins compris, au prorata de leurs contrats. Indice qu’une partie des accords ne finance pas encore de soins : l’IGAS relève l’accumulation d’une trésorerie importante dans les CPTS (rapport n° 2026-037R, p. 34), sans que le classement des comptes de la santé en soit changé.",
+      "constat": "En 2022, les comptes de la santé rattachent {rattache_mg} aux généralistes et {rattache_ms} aux spécialistes au titre des « structures territoriales de santé (CPTS et MSP) », soit {rattache}. Les montants versés la même année au titre des deux accords conventionnels interprofessionnels sont nettement supérieurs : {aci_msp} pour les maisons de santé et {aci_cpts} pour les CPTS, soit {reste} non rattachés à un poste publié. Le site retient une version prudente : dans la consommation de soins, la ligne des médecins, plus au plus l’écart que leurs lignes « ROSP et contrats » et « Autres contrats » laissent inexpliqué face à Open DAMIR ({complement} en 2022) ; le reste des montants versés est un repère hors champ. Une partie des accords ne finance vraisemblablement pas de soins : les CPTS financent des projets à destination des professionnels (coordination, formation, structuration du territoire), et l’IGAS relève l’accumulation d’une trésorerie importante dans les CPTS (rapport n° 2026-037R, p. 34).",
       "montants": {
         "rattache_mg": {
           "libelle": "Généralistes : structures territoriales de santé (CPTS et MSP), 2022",
@@ -88,20 +88,32 @@
           "reference": "ACI des maisons de santé + ACI des CPTS − montants rattachés aux médecins : 125 + 105,8 − 98 = 132,8 M€.",
           "date_controle": "2026-12-08",
           "methode": "Montants versés moins montants rattachés aux médecins. Les deux sources n’ont pas le même champ (année d’exercice ou de versement non précisée par la Cour des comptes)."
+        },
+        "complement": {
+          "libelle": "Écart inexpliqué des lignes « ROSP et contrats » et « Autres contrats » des médecins, compté au plus, 2022",
+          "valeur": 0.029,
+          "unite": "Md€",
+          "annee": 2022,
+          "statut": "estime",
+          "source": "drees_cns_2026_ouvrage",
+          "reference": "Fiche 11, tableau 2, et fiche 12, tableau 3, lignes « Rémunérations sur objectifs » et « Autres contrats » ; Open DAMIR 2022 (sources/open-damir/natures-2022.tsv : natures 1145, 1146, 1180, 1181, 1178, 1179, 1640, 1646, 1647, hors centres de santé).",
+          "date_controle": "2026-12-08",
+          "methode": "Écart positif entre la ligne « ROSP et contrats » des médecins, après retrait des forfaits des centres de santé rangés dans ce mode, et les natures correspondantes d’Open DAMIR versées hors centres (nul en 2022), plus la ligne « Autres contrats » entière (contenu non publié) ; plafonné aux montants versés moins la ligne des médecins (outils/exercice-coordonne.mjs)."
         }
       },
       "hypotheses": [
-        "Hypothèse retenue : la DREES compte le reste des accords dans les contrats et assimilés des professionnels de ville (reversement de l’accord aux membres des maisons de santé, indemnisations des professionnels par les CPTS), que les fiches ne détaillent pas.",
+        "Hypothèse retenue (version prudente) : le reste des accords est hors des soins de la consommation (coordination, projets de santé, trésorerie des CPTS) ; il n’est pas cherché dans les autres lignes des contrats des médecins (permanence des soins, forfait médecin traitant, SAS, assistants, article 51) ni dans les contrats des autres professions.",
         "Une partie (missions de prévention des CPTS) serait classée en prévention institutionnelle, hors CSBM.",
         "Les crédits de fonctionnement des CPTS seraient classés en gouvernance du système de santé, hors CSBM.",
+        "La DREES compterait le reste dans les contrats et assimilés des professionnels de ville (reversement de l’accord aux membres des maisons de santé, indemnisations des professionnels par les CPTS) : hypothèse des versions 0.33.0 et 0.34.0, écartée faute de source.",
         "L’écart tient en partie au décalage d’un an entre l’exercice et le versement de la rémunération."
       ],
       "verification": {
-        "texte": "Demander où sont classés les montants des deux accords qui ne figurent pas dans les contrats des médecins (contrats des autres professions, prévention ou gouvernance), et obtenir les séries annuelles des accords, par exercice et tous régimes.",
+        "texte": "Demander à la DREES où sont comptés l’ACI des maisons de santé et l’ACI des CPTS au-delà de la ligne « Structures territoriales de santé » (soins de la consommation, prévention ou gouvernance), et à l’Assurance Maladie les séries annuelles des accords, par exercice et tous régimes.",
         "aupres_de": "DREES (bureau des comptes de la santé) ; Assurance Maladie pour les séries des accords"
       },
       "sources": ["drees_cns_2026_ouvrage", "ccomptes_2024_premier_recours", "igas_cpts_2026"],
-      "blocs": ["msp", "cpts", "agg_exercice_coordonne", "mg", "ms", "ide", "mk", "sage_femmes", "dentistes"]
+      "blocs": ["msp", "cpts", "agg_exercice_coordonne", "mg", "ms"]
     },
     {
       "id": "hopitaux-ecart-ondam",
