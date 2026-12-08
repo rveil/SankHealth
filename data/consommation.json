@@ -773,7 +773,7 @@
           "statut": "estime",
           "source": "atih_cf_2022",
           "reference": "ATIH, notes d’analyse des comptes financiers 2022 (p. 27 du PDF) et 2021 (p. 21), tableau « Champ complet » de l’annexe 1, colonne « Produits Assurance Maladie » ; voir data/organismes.json, catégories d’établissements.",
-          "date_controle": null,
+          "date_controle": "2026-12-08",
           "methode": "Poids des CHU et CHR (AP-HP comprise) : part du groupe CHU (ATIH 2022). Les parts sont celles des produits versés par l’assurance maladie (titre 1 des comptes financiers, y compris forfaits et dotations, établissements répondants) ; elles sont appliquées au poste « Soins hospitaliers publics » de la CSBM, qui couvre tous les financeurs et la consommation de soins : les deux champs diffèrent. Fourchette : étendue 2021-2022 de la part du groupe.",
           "fourchette": [0.35915, 0.370137],
           "composantes": [
@@ -821,7 +821,7 @@
           "statut": "estime",
           "source": "atih_cf_2022",
           "reference": "ATIH, notes d’analyse des comptes financiers 2022 (p. 27 du PDF) et 2021 (p. 21), tableau « Champ complet » de l’annexe 1, colonne « Produits Assurance Maladie » ; voir data/organismes.json, catégories d’établissements.",
-          "date_controle": null,
+          "date_controle": "2026-12-08",
           "methode": "Poids des centres hospitaliers : part des centres hospitaliers, toutes tranches de produits (ATIH 2022), qui comprennent les établissements publics que le prototype distinguait sous « autres établissements publics ». Les parts sont celles des produits versés par l’assurance maladie (titre 1 des comptes financiers, y compris forfaits et dotations, établissements répondants) ; elles sont appliquées au poste « Soins hospitaliers publics » de la CSBM, qui couvre tous les financeurs et la consommation de soins : les deux champs diffèrent. Fourchette : étendue 2021-2022 de la part du groupe.",
           "fourchette": [0.4952, 0.496046],
           "composantes": [
@@ -869,7 +869,7 @@
           "statut": "estime",
           "source": "atih_cf_2022",
           "reference": "ATIH, notes d’analyse des comptes financiers 2022 (p. 27 du PDF) et 2021 (p. 21), tableau « Champ complet » de l’annexe 1, colonne « Produits Assurance Maladie » ; voir data/organismes.json, catégories d’établissements.",
-          "date_controle": null,
+          "date_controle": "2026-12-08",
           "methode": "Poids des ESPIC : part des établissements privés à but non lucratif, CLCC compris (ATIH 2022). Les parts sont celles des produits versés par l’assurance maladie (titre 1 des comptes financiers, y compris forfaits et dotations, établissements répondants) ; elles sont appliquées au poste « Soins hospitaliers publics » de la CSBM, qui couvre tous les financeurs et la consommation de soins : les deux champs diffèrent. Fourchette : étendue 2021-2022 de la part du groupe.",
           "fourchette": [0.134663, 0.144804],
           "composantes": [

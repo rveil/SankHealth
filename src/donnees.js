@@ -21,6 +21,15 @@ export function lireParHttp(base = new URL('../data/', import.meta.url)) {
   };
 }
 
+// Dates de consultation d'une source du registre (AAAA-MM-JJ, ordre croissant) :
+// la liste « consultations » quand la source a été consultée plusieurs fois,
+// sinon sa seule date_consultation. Un chiffre peut être daté de l'une d'elles.
+export function datesConsultation(source) {
+  if (!source) return [];
+  if (Array.isArray(source.consultations)) return source.consultations.slice();
+  return source.date_consultation ? [source.date_consultation] : [];
+}
+
 // Parcourt tous les enregistrements chiffrés d'une structure de données :
 // tout objet qui porte un « statut ». Renvoie [{ chemin, enr }].
 export function listerEnregistrements(objet, chemin = '') {

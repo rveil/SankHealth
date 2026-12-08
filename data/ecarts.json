@@ -564,8 +564,8 @@
           "statut": "officiel",
           "source": "ccomptes_neb_2025_sante",
           "reference": "Tableau n° 9 « Évolution des dépenses d’AME de droit commun facturées (en M€) », ligne « Total », colonne 2023, p. 28 du PDF (1 096,00) ; même montant au tableau n° 2, colonne « Dépense réelle de la CNAM », p. 19 du PDF. Extrait : sources/ccomptes/neb-2025-sante-p19-p28-extrait.txt.",
-          "date_controle": null,
-          "note": "Montant relu le 8 décembre 2026 dans la note (fichier identique à celui consulté le 6 décembre) ; laissé sans date de contrôle, car la date de consultation de la source (6 décembre) vaut pour tous ses chiffres : voir docs/controles/2026-12-08.md."
+          "date_controle": "2026-12-08",
+          "note": "Montant relu le 8 décembre 2026 dans la note (fichier identique à celui consulté le 6 décembre)."
         }
       },
       "hypotheses": [

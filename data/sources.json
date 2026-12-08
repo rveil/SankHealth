@@ -28,6 +28,7 @@
     "Harmonie Mutuelle": {"court": "Harmonie Mutuelle"},
     "Hospices civils de Lyon (HCL)": {"court": "Hospices civils de Lyon"},
     "Institut national de la statistique et des études économiques (Insee)": {"court": "Insee"},
+    "Inspection générale des affaires sociales (IGAS) et Inspection générale des finances (IGF)": {"court": "IGAS-IGF"},
     "Klesia Prévoyance": {"court": "Klesia Prévoyance"},
     "Les entreprises du médicament (Leem)": {"court": "Leem"},
     "Organisation de coopération et de développement économiques (OCDE)": {"court": "OCDE"},
@@ -271,6 +272,7 @@
       "edition": "Ésane 2023, année 2023",
       "url": "https://www.insee.fr/fr/statistiques/8611562",
       "date_consultation": "2026-12-08",
+      "consultations": ["2026-12-06", "2026-12-08"],
       "note": "Fichiers lus : DD_esane23m23ep_caracteristiques.xlsx (page 8611562), CR_NV_25_Sante_humaine_action_sociale_niveau_groupe_23m23.xlsx (page 8611630), CR_NV_16_Commerce_reparation_d_automobiles_et_de_motocycles_niveau_groupe_23m23.xlsx (page 8611612). Champ : entreprises marchandes. Les frais de personnel comprennent les cotisations personnelles de l'exploitant individuel (voir la source « insee_esane_definitions »). Fichiers parus le 18 septembre 2025, téléchargés de nouveau le 8 décembre 2026 : extraits et empreintes dans sources/insee/ (voir LISEZMOI)."
     },
     "drees_es2026_conso": {
@@ -299,6 +301,24 @@
       "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2025-05/DREES%20-%20Pano%20-%20ES%202025%20-%20Fiche%2024_La%20situation%20%C3%A9conomique%20et%20financi%C3%A8re%20des%20cliniques%20priv%C3%A9es%20%C3%A0%20but%20lucratif_embargo.pdf",
       "date_consultation": "2026-12-06",
       "note": "Tableau 1 (page 3) : compte de résultat des cliniques privées depuis 2018, en % des recettes. Sources : greffes des tribunaux de commerce, SAE."
+    },
+    "insee_tes_2023": {
+      "libelle": "Insee — Tableau des entrées-sorties 2023 (comptes nationaux, base 2020)",
+      "organisme": "Institut national de la statistique et des études économiques (Insee)",
+      "titre": "Tableaux de synthèse : TES et TEE en 2025 (comptes nationaux annuels, base 2020) — tableau des entrées-sorties 2023, niveau 38",
+      "edition": "Publication du 5 août 2026 (fichier TES_38_2023_fr.xlsx)",
+      "url": "https://www.insee.fr/fr/statistiques/8988861",
+      "date_consultation": "2026-12-08",
+      "note": "Feuille « TRP » (tableau des ressources en produits), ligne CF « Industrie pharmaceutique » : production et importations, en millions d'euros. Extrait dans sources/insee/ (voir LISEZMOI). Licence Ouverte 2.0 (Etalab)."
+    },
+    "igas_igf_2026_distribution": {
+      "libelle": "IGAS-IGF — La chaîne de distribution pharmaceutique (janvier 2026)",
+      "organisme": "Inspection générale des affaires sociales (IGAS) et Inspection générale des finances (IGF)",
+      "titre": "La chaîne de distribution pharmaceutique, rapport IGAS n° 2025-094R, IGF n° 2025-E-094-03, janvier 2026 (publié le 7 mai 2026)",
+      "edition": "Janvier 2026",
+      "url": "https://www.igas.gouv.fr/sites/igas/files/2026-05/Rapport%20IGAS-IGF%20chaine%20de%20distribution%20pharmaceutique%20%282026%29.pdf",
+      "date_consultation": "2026-12-08",
+      "note": "Tableau 2 « Barème de calcul des marges des officines et des grossistes-répartiteurs » (p. 13 du PDF) et texte de la p. 12 : marge des grossistes-répartiteurs de 6,93 % du prix fabricant hors taxe, plancher 0,30 €, plafond 32,50 €, forfait de 0,63 € pour les produits conservés au froid, d'après l'arrêté du 4 août 1987 modifié. Extrait dans sources/igas/ (voir LISEZMOI). Licence Etalab 2.0 (pied de page du site)."
     },
     "insee_esane_definitions": {
       "libelle": "Insee — Liste et définition des variables Ésane",
@@ -351,7 +371,8 @@
       "titre": "Situation financière des établissements de santé publics et privés à but non lucratif à fin 2022 — analyse des comptes financiers",
       "edition": "Comptes financiers 2022 (note d’analyse de l’exercice 2022)",
       "url": "https://www.atih.sante.fr/sites/default/files/content/documents/analyse_cf_2022.pdf",
-      "date_consultation": "2026-12-06",
+      "date_consultation": "2026-12-08",
+      "consultations": ["2026-12-06", "2026-12-08"],
       "note": "Produits versés par l’assurance maladie (titre 1, y compris forfaits et dotations) par catégorie d’établissement : tableau « Champ complet » de l’annexe 1, p. 27 du PDF. Extrait conservé dans sources/atih/ (voir LISEZMOI)."
     },
     "atih_cf_2023": {
@@ -396,7 +417,8 @@
       "titre": "Mission « Santé » du budget général de l’État — Note d’analyse de l’exécution budgétaire 2025",
       "edition": "Exercice 2025 (note publiée en avril 2026)",
       "url": "https://www.ccomptes.fr/sites/default/files/2026-04/NEB-2026-Sante.pdf",
-      "date_consultation": "2026-12-06",
+      "date_consultation": "2026-12-08",
+      "consultations": ["2026-12-06", "2026-12-08"],
       "note": "Tableau n° 11, p. 37 du PDF : dépenses d’intervention du programme 183 « Protection maladie » (AME de droit commun, soins urgents, autres dispositifs), LFI et exécuté, 2021 à 2025. Extrait conservé dans sources/ccomptes/ (voir LISEZMOI)."
     },
     "sfcr_harmonie_mutuelle": {

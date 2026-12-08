@@ -7489,7 +7489,7 @@
         "statut": "estime",
         "source": "atih_cf_2022",
         "reference": "ATIH, notes d’analyse des comptes financiers 2022 (p. 27 du PDF) et 2021 (p. 21), tableau « Champ complet » de l’annexe 1, colonne « Produits Assurance Maladie » ; voir data/organismes.json, catégories d’établissements.",
-        "date_controle": null,
+        "date_controle": "2026-12-08",
         "methode": "Poids repris dans data/consommation.json (drees.poids de chaque offreur) : parts ATIH 2022 des groupes CHU, centres hospitaliers et ESPIC. Voir le détail et les fourchettes dans consommation.json. Jusqu’à la version 0.8.0, l’AP-HP et les « autres établissements publics » étaient isolés à l’intérieur des deux premiers groupes selon les proportions du prototype (voir poids_avant).",
         "fourchette": {
           "chu_chr": [0.35915, 0.370137],

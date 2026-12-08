@@ -42,21 +42,45 @@
     {"id": "agg_autres", "libelle": "Amortissements, résultat", "famille": "autres", "ordre": 5}
   ],
   "parts_importees": {
-    "valeurs": {"bien_medicaments": 0.55, "bien_dm": 0.55, "bien_consommables": 0.45, "agg_biens_dest": 0.54},
+    "valeurs": {"bien_medicaments": 0.531731, "bien_dm": 0.55, "bien_consommables": 0.45, "agg_biens_dest": 0.53},
     "unite": "part",
     "annee": 2023,
     "statut": "estime",
-    "source": "prototype",
-    "reference": "",
+    "source": "insee_tes_2023",
+    "reference": "Médicaments : Insee, TES 2023 niveau 38, feuille « TRP », ligne CF « Industrie pharmaceutique » (composante 1). Dispositifs médicaux et consommables : hypothèses du prototype (composante 2).",
     "date_controle": null,
-    "methode": "Part de la dépense en biens supposée importée, par type de bien : valeurs centrales du prototype, bornées par des fourchettes larges. La part importée d'un bien consommé en France ne se lit pas directement dans les statistiques douanières, qui donnent les importations et les exportations mais non la production nationale consommée sur place ; les sources sectorielles (LEEM, SNITEM) n'ont pas pu être exploitées pendant cette session. La valeur du regroupement « Biens & imports » est la moyenne des trois types de biens pondérée par leurs montants 2023 dans le diagramme, arrondie.",
+    "methode": "Part de la dépense en biens supposée importée, par type de bien. Médicaments : part des importations dans les ressources du produit « Industrie pharmaceutique » du tableau des entrées-sorties 2023 de l'Insee (composante 1, contrôlée). Dispositifs médicaux et consommables : valeurs du prototype, sans source, bornées par des fourchettes larges (composante 2). La valeur du regroupement « Biens & imports » est la moyenne des trois types de biens pondérée par leurs montants 2023 dans le diagramme (25,3 ; 15,6 et 6,3 Md€), arrondie : 52,7 %, soit 0,53.",
     "fourchette": {
       "bien_medicaments": [0.4, 0.7],
       "bien_dm": [0.45, 0.75],
       "bien_consommables": [0.3, 0.6],
       "agg_biens_dest": [0.4, 0.7]
     },
-    "note": "Importations au sens large : biens fabriqués à l'étranger, quel que soit le circuit de distribution. Les marges de distribution sur ces biens sont comptées chez les distributeurs."
+    "note": "Importations au sens large : biens fabriqués à l'étranger, quel que soit le circuit de distribution. Les marges de distribution sur ces biens sont comptées chez les distributeurs.",
+    "composantes": [
+      {
+        "valeurs": {"bien_medicaments": 0.531731},
+        "unite": "part",
+        "annee": 2023,
+        "statut": "estime",
+        "source": "insee_tes_2023",
+        "reference": "TES 2023 niveau 38 (TES_38_2023_fr.xlsx), feuille « TRP », ligne 12, CF « Industrie pharmaceutique » : « Production des produits » 33 166,1 M€ (cellule C12), « Importations de biens et de services » 37 661 M€ (cellule F12).",
+        "date_controle": "2026-12-08",
+        "methode": "Part des importations dans les ressources du produit aux prix de base : 37 661 / (33 166,1 + 37 661) = 53,2 % (calculé). Hypothèse : la part importée est la même pour tous les emplois du produit, consommation intérieure comme exportations (convention des tableaux symétriques). Le rapport des importations à la demande intérieure (production + importations − exportations, 38 686 M€ exportés) dépasse 100 %, à cause des réexportations, et ne peut pas servir. Le produit CF couvre toute l'industrie pharmaceutique (médicaments à usage humain et vétérinaire, produits pharmaceutiques de base).",
+        "fourchette": {"bien_medicaments": [0.4, 0.7]}
+      },
+      {
+        "valeurs": {"bien_dm": 0.55, "bien_consommables": 0.45},
+        "unite": "part",
+        "annee": 2023,
+        "statut": "estime",
+        "source": "prototype",
+        "reference": "",
+        "date_controle": null,
+        "methode": "Valeurs centrales du prototype, sans source, bornées par des fourchettes larges. Le tableau des entrées-sorties de l'Insee ne les isole pas au niveau 38 : les dispositifs médicaux relèvent des produits CM (autres industries manufacturières, réparation et installation) et CI (produits informatiques, électroniques et optiques), beaucoup plus larges. Source à exploiter : statistiques douanières par code de la nomenclature combinée (chapitre 90 notamment), rapportées à la production nationale.",
+        "fourchette": {"bien_dm": [0.45, 0.75], "bien_consommables": [0.3, 0.6]}
+      }
+    ]
   },
   "intermediaires": [
     {
@@ -852,21 +876,21 @@
       "id": "grossistes",
       "libelle": "Grossistes-répartiteurs",
       "applique_a": ["grossistes"],
-      "description": "Marge supposée, emploi de la marge selon Ésane.",
+      "description": "Marge réglementée des répartiteurs (barème cité par l’IGAS et l’IGF, 2026), emploi de la marge selon Ésane.",
       "composantes": [
         {
-          "valeurs": {"bien_medicaments": 0.930001},
+          "valeurs": {"bien_medicaments": 0.935191},
           "unite": "part",
           "annee": 2023,
           "statut": "estime",
-          "source": "prototype",
-          "reference": "",
-          "date_controle": null,
-          "methode": "Achats de médicaments auprès des laboratoires = 1 − marge brute. Marge brute supposée égale à 7,0 % du chiffre d'affaires (fourchette 5,0 % à 8,0 %), ordre de grandeur de la marge réglementée des grossistes-répartiteurs ; l'arrêté qui la fixe n'a pas pu être consulté pendant cette session. Les données Ésane de la sous-classe 4646Z ne sont pas utilisables : elles regroupent répartiteurs, dépositaires et filiales de distribution des laboratoires.",
-          "fourchette": {"bien_medicaments": [0.92, 0.95]}
+          "source": "igas_igf_2026_distribution",
+          "reference": "Tableau 2 « Barème de calcul des marges des officines et des grossistes-répartiteurs », colonne « Grossistes-répartiteurs », p. 13 du PDF ; texte de la p. 12 (plafond, plancher, forfait froid)",
+          "date_controle": "2026-12-08",
+          "methode": "Achats de médicaments auprès des laboratoires = 1 − marge brute. Le barème réglementé (arrêté du 4 août 1987 modifié) fixe la marge des grossistes-répartiteurs à 6,93 % du prix fabricant hors taxe, avec un plancher de 0,30 € et un plafond de 32,50 € par boîte : vendu au prix fabricant majoré de la marge, un médicament laisse au répartiteur 6,5 % de son prix de vente (calculé : 6,93 / 106,93). Hypothèse : ce taux s'applique à tout le chiffre d'affaires en 2023 (barème décrit en janvier 2026, en vigueur depuis 2020 selon des sources secondaires non relues). Fourchette 5,0 % à 7,0 % : en deçà, le plafond des médicaments chers et l'abandon de la marge sur les génériques au profit des officines (compensé par des prestations payées par les fabricants) ; au-delà, le forfait de 0,63 € des produits conservés au froid et les marges libres des produits non remboursables. Les données Ésane de la sous-classe 4646Z ne sont pas utilisables : elles regroupent répartiteurs, dépositaires et filiales de distribution des laboratoires.",
+          "fourchette": {"bien_medicaments": [0.93, 0.95]}
         },
         {
-          "valeurs": {"chg_autres": 0.031986, "prelevements": 0.010962, "sal_prive": 0.011799, "autres": 0.015252},
+          "valeurs": {"chg_autres": 0.029614, "prelevements": 0.01015, "sal_prive": 0.010924, "autres": 0.014121},
           "unite": "part",
           "annee": 2023,
           "statut": "estime",
