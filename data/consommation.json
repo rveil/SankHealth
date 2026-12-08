@@ -934,7 +934,7 @@
                 "source": "ccomptes_2026_medecin_traitant",
                 "reference": "Exercice 2024 (Cour des comptes, septembre 2026, p. 91 du PDF : 181 M€) et exercice 2023 (présentation de la Cnam du 6 décembre 2024, p. 14 : 153,5 M€).",
                 "date_controle": "2026-12-08",
-                "methode": "Exercice 2024 multiplié par la croissance de 2023 à 2024 (181 / 153,5). La dernière croissance annuelle est retenue parce que la croissance ralentit chaque année (39, 22 puis 18 %) : une moyenne sur 2022 à 2024 surpondérerait une année plus ancienne et plus rapide (arbitrage de l’auteur, version 0.36.1)."
+                "methode": "Exercice 2024 multiplié par la croissance de 2023 à 2024 (181 / 153,5). La dernière croissance annuelle est retenue parce que la croissance ralentit chaque année (39, 22 puis 18 %) : une moyenne sur 2022 à 2024 surpondérerait une année plus ancienne et plus rapide (arbitrage de l’auteur, version 0.37.0)."
               }
             ],
             "comparer": true

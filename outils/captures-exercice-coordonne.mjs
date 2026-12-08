@@ -60,7 +60,7 @@ try {
     await p.locator('.hf-reperes').scrollIntoViewIfNeeded();
   });
   await capture('1440-6-filtre-profession', '?profession=exercice_coordonne', ecran(1440));
-  // vue ONDAM (version 0.36.1) : accords aux montants dus, écart pris sur le poste non rapproché
+  // vue ONDAM (version 0.37.0) : accords aux montants dus, écart pris sur le poste non rapproché
   for (const largeur of [1440, 1024]) await capture(`${largeur}-11-ondam-fiche-structures`, '?perimetre=ondam&entite=agg_exercice_coordonne', ecran(largeur));
   await capture('telephone-5-ondam', '?perimetre=ondam&entite=agg_exercice_coordonne', telephone);
   await capture('1440-7-editorial-zoom', '?entite=agg_exercice_coordonne&isoler=1&detailler=1&style=editorial', ecran(1440));

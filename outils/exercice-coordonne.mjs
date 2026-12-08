@@ -83,7 +83,7 @@ export const STRUCTURES = {
 //   comptes 2026 (181 M€) ; 2025, non publié, estimé par la dernière croissance
 //   annuelle (2023 à 2024 : la croissance ralentit chaque année, 39, 22 puis
 //   18 % : la moyenne de 2022 à 2024 surpondérerait une année plus ancienne et
-//   plus rapide ; arbitrage de l'auteur, version 0.36.1).
+//   plus rapide ; arbitrage de l'auteur, version 0.37.0).
 //   ACI CPTS : Open DAMIR, nature 1927 par année de soins (exercice de
 //   rattachement du forfait), traitements de 2021 à 2025
 //   (sources/open-damir/cpts-annee-soins.tsv) ; 2024 sans les soldes traités

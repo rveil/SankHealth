@@ -430,7 +430,7 @@ export function appliquer(table, agregats, consommation) {
       methode: 'Somme du total publié des soins en centre de santé (poste p21400 de la DREES, sans détail par financeur ni par type de centre) et de la part des accords des maisons de santé et des CPTS comptée dans la consommation de soins : ligne « Structures territoriales de santé » des généralistes et des spécialistes, plus au plus l’écart que leur ligne « ROSP et contrats » laisse inexpliqué face à Open DAMIR, après retrait des forfaits des centres (version prudente). Les montants dus au titre des accords sont des repères hors champ. Total calculé à partir de montants publiés (arbitrage de l’auteur, version 0.35.1) ; le partage entre les cinq membres et entre financeurs est estimé.',
     };
   }
-  // vue ONDAM (version 0.36.1) : montants dus au titre de l'exercice des deux
+  // vue ONDAM (version 0.37.0) : montants dus au titre de l'exercice des deux
   // accords (dernier exercice estimé), qui remplacent dans l'assiette du poste
   // la part des maisons de santé et des CPTS comptée dans la CSBM. L'écart se
   // reporte sur le poste non rapproché.

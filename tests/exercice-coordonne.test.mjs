@@ -129,7 +129,7 @@ test('arbitrages de la 0.32.0 : État des centres, partage MSP / CPTS année par
     }
     for (const id of ['msp', 'cpts']) assert.equal(offreur(id).financement.par_annee[a].etat, 0);
     // montants dus au titre de l'exercice (version 0.36.0) : clé du partage MSP / CPTS ;
-    // exercices 2025 estimés : ACI MSP par sa dernière croissance annuelle, ACI CPTS à un an de recul (version 0.36.1)
+    // exercices 2025 estimés : ACI MSP par sa dernière croissance annuelle, ACI CPTS à un an de recul (version 0.37.0)
     const attendu = { 2021: [90.266537, 47.04], 2022: [125.351104, 106.39], 2023: [153.516599, 139.31], 2024: [181, 182.44], 2025: [181 * 181 / 153.516599, 207.84] }[a];
     const d = calc.details[a];
     assert.ok(Math.abs(d.verses.msp - attendu[0]) < 1e-9, `${a} : ACI MSP`);
@@ -339,7 +339,7 @@ test('accords par exercice (version 0.36.0) : ACI CPTS d’Open DAMIR par année
   }
 });
 
-test('vue ONDAM (version 0.36.1) : accords aux montants dus, écart pris sur le poste non rapproché, exercices 2025 estimés', () => {
+test('vue ONDAM (version 0.37.0) : accords aux montants dus, écart pris sur le poste non rapproché, exercices 2025 estimés', () => {
   const C = donnees.consommation;
   const P = C.ondam.postes.find(p => p.id === 'agg_exercice_coordonne');
   const assiette = id => { const f = offreur(id).financement.par_annee; return y => C.ondam.assiette_financeurs.reduce((t, c) => t + (f[y][c] || 0), 0); };

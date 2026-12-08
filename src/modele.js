@@ -516,7 +516,7 @@ export function creerModele(donnees) {
       if (p.assiette === 'poste_hors_csbm') { raw[id] = PAR_ID[id].montantAn(year) || 0; pRaw[id] = PAR_ID[id].provAn(year); }
       else if (p.assiette === 'sous_objectif') { raw[id] = montantSO(so, year); pRaw[id] = null; }
     }));
-    // Accords des maisons de santé et des CPTS (version 0.36.1) : dans la vue
+    // Accords des maisons de santé et des CPTS (version 0.37.0) : dans la vue
     // avec écarts, l'assiette du poste prend les montants dus au titre de
     // l'exercice (dernier exercice estimé) au lieu de la part de ces offreurs
     // dans la CSBM ; la différence diminue le reste non rapproché du

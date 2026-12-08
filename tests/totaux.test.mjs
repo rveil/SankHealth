@@ -136,7 +136,7 @@ test('ONDAM : postes mesurés par la CSBM à leur assiette, reste du sous-object
     }
     return r;
   };
-  // accords des maisons de santé et des CPTS (version 0.36.1) : montants dus au
+  // accords des maisons de santé et des CPTS (version 0.37.0) : montants dus au
   // titre de l'exercice à la place de la part de ces offreurs dans la CSBM
   const accords = (annee, id) => {
     const p = C.ondam.postes.find(x => x.id === id);
