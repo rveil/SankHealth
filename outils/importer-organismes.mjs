@@ -320,11 +320,10 @@ const verif = (source, controle) => ({ source, controle });
 // source. Depuis la version 0.9.0 (trois niveaux de détail), l'AP-HP est un
 // organisme de niveau 2 de « CHU et CHR » (montant à collecter) et les autres
 // établissements publics, que l'ATIH ne distingue pas, sont compris dans les
-// centres hospitaliers. Les proportions du prototype restent consignées dans
-// l'ensemble « hopitaux_publics » (poids_avant).
+// centres hospitaliers. L'ensemble « hopitaux_publics » a consigné les
+// proportions du prototype jusqu'à la version 0.32 ; elles ont été retirées
+// (décision de l'auteur, 8 décembre 2026) : l'historique git les conserve.
 // ---------------------------------------------------------------------------
-
-export const POIDS_PROTOTYPE = { aphp: 9.5, chu_chr: 30, ch: 45, autres_pub: 9.2, espic: 6 };
 
 export function partsGroupes(a) {
   const am = ATIH[a].am, s = CATEGORIES_ATIH.reduce((t, c) => t + am[c.id], 0);
@@ -1247,8 +1246,6 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
   };
 
   // --- hôpitaux publics : parts et proposition de poids -------------------
-  const proto = Object.values(POIDS_PROTOTYPE).reduce((t, v) => t + v, 0);
-  const partsProto = Object.fromEntries(Object.entries(POIDS_PROTOTYPE).map(([id, v]) => [id, r6(v / proto)]));
   const poids = poidsHopitaux();
 
   const VERIF_P11000 = verif('drees_cns', 'Rapproché du financement par la Sécurité sociale du poste « Soins hospitaliers publics » (p11000) : écart de champ affiché, non rapproché ligne à ligne.');
@@ -1279,15 +1276,10 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
       date_controle: a === ATIH_2023.annee ? DATE_FICHES : DATE,
       methode: 'Produits assurance maladie des établissements publics et privés à but non lucratif répondants (ATIH) moins financement par la Sécurité sociale du poste « Soins hospitaliers publics » (DREES, f110). L’ATIH compte les produits du titre 1, y compris dotations (MIGAC, aide à la contractualisation) et forfaits, sur les établissements répondants ; la DREES compte la consommation de soins de la CSBM du secteur public, ESPIC compris pour la majorité. L’écart n’est pas rapproché ligne à ligne.',
     })),
-    poids_avant: enr({
-      valeurs: partsProto, unite: 'part', annee: 2023, statut: 'estime', source: 'prototype',
-      reference: 'Prototype d’origine : montants 2023 des offreurs aphp, chu_chr, ch, autres_pub et espic de data/consommation.json (drees.poids) avant le lot 5 (commit 170de82), sans référence documentée.', date_controle: null,
-      methode: 'Poids de chaque offreur dans la répartition du poste « Soins hospitaliers publics » avant le lot 5 : montants 2023 saisis à la main dans le prototype d’origine, sans source documentée (9,5 ; 30 ; 45 ; 9,2 ; 6), ramenés à leur somme. Les offreurs « aphp » et « autres_pub » ne sont plus des nœuds du diagramme depuis la version 0.9.0.',
-    }),
     poids_appliques: enr({
       valeurs: Object.fromEntries(Object.entries(poids).map(([id, p]) => [id, p.valeur])), unite: 'part', annee: 2022, statut: 'estime', source: 'atih_cf_2022',
       reference: REF_ATIH_GROUPES, date_controle: DATE_POIDS,
-      methode: 'Poids repris dans data/consommation.json (drees.poids de chaque offreur) : parts ATIH 2022 des groupes CHU, centres hospitaliers et ESPIC. Voir le détail et les fourchettes dans consommation.json. Jusqu’à la version 0.8.0, l’AP-HP et les « autres établissements publics » étaient isolés à l’intérieur des deux premiers groupes selon les proportions du prototype (voir poids_avant).',
+      methode: 'Poids repris dans data/consommation.json (drees.poids de chaque offreur) : parts ATIH 2022 des groupes CHU, centres hospitaliers et ESPIC. Voir le détail et les fourchettes dans consommation.json. Jusqu’à la version 0.8.0, l’AP-HP et les « autres établissements publics » étaient isolés à l’intérieur des deux premiers groupes selon les proportions du prototype, sans source (archive retirée en décembre 2026, conservée dans l’historique du dépôt).',
       fourchette: Object.fromEntries(Object.entries(poids).map(([id, p]) => [id, p.fourchette])),
     }),
   };
@@ -1492,6 +1484,6 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       console.log(a, 'somme des parts des régimes', r6(s));
     }
     const h = sortie.ensembles.find(e => e.id === 'hopitaux_publics');
-    console.log(JSON.stringify(h.poids_appliques.valeurs), JSON.stringify(h.poids_avant.valeurs));
+    console.log(JSON.stringify(h.poids_appliques.valeurs));
   }
 }

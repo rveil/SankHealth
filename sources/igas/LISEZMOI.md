@@ -42,3 +42,13 @@ Extraits relevés pour `docs/recherche/exercice-coordonne.md` ; repris dans les 
 | idem, annexes | https://www.igas.gouv.fr/sites/igas/files/2025-02/Rapport%20Igas%20-%20Centres%20de%20Sant%C3%A9%20pluriprofessionnels%20annexes_0.pdf | `ffb1b38664e70ae421dca4f89e367430c93f783e224530f6e8f23cd21fbd8d16` | 1, 22, 23, 124, 125, 128 | `cds-pluriprofessionnels-2025-annexes-extrait.txt` : `531571795b3b387eeb9ff99b51c073008313d1c7f1f691a0e534d3b29162d2db` |
 
 Les montants viennent de la plateforme déclarative e-CDS : champ limité aux centres qui ont saisi et validé leurs données (hors centre LIVI ; les centres des collectivités territoriales y sont peu présents). Ce sont des minorants pour l'ensemble des centres.
+
+## `igas-2026-cpts-extrait.txt`
+
+- document : rapport IGAS n° 2026-037R, « Communautés professionnelles territoriales de santé : changer de modèle pour en améliorer l'impact », novembre 2026, publié le 7 décembre 2026 (page https://www.igas.gouv.fr/communautes-professionnelles-territoriales-de-sante-changer-de-modele-pour-en-ameliorer-limpact, signalée par l'auteur) ;
+- adresse du PDF : https://www.igas.gouv.fr/sites/igas/files/2026-12/Rapport%20CPTS%20-%20changer%20de%20mod%C3%A8le%20pour%20en%20am%C3%A9liorer%20l%27impact.pdf (254 pages), téléchargé le 8 décembre 2026 par requête HTTPS directe ;
+- empreinte SHA-256 du PDF : `f1689d13ce3345c5edaf1f60f1c72adb4b8e55021af342dd189e6af922a44427` ;
+- pages extraites : 34 (trésorerie des CPTS, 223 K€ de disponibilités en moyenne en 2025 ; libre utilisation des financements), 36 (dépenses immobilières, 6,4 % des dépenses de fonctionnement), 40 (professions des présidents de CPTS : médecins généralistes 55,8 %, infirmiers 12,3 %, pharmaciens 9,1 %, masseurs-kinésithérapeutes 8,1 %) et 50 (note 72 : « Les indemnisations et rémunérations représentent 26 % des dépenses des CPTS selon les réponses à l'enquête IGAS ») ;
+- empreinte SHA-256 de l'extrait : `d331ce36e68a004ba53dac4f9b9b2791dd99e099e11d3c9c8cbfde9e50a4fafb`.
+
+Usage : profil d'emploi des CPTS (`outils/profils-emploi.mjs`, `IGAS_CPTS`). Les pages de titre, qui nomment les membres de la mission, ne sont pas reprises.

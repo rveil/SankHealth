@@ -7486,16 +7486,6 @@
           "methode": "Produits assurance maladie des établissements publics et privés à but non lucratif répondants (ATIH) moins financement par la Sécurité sociale du poste « Soins hospitaliers publics » (DREES, f110). L’ATIH compte les produits du titre 1, y compris dotations (MIGAC, aide à la contractualisation) et forfaits, sur les établissements répondants ; la DREES compte la consommation de soins de la CSBM du secteur public, ESPIC compris pour la majorité. L’écart n’est pas rapproché ligne à ligne."
         }
       ],
-      "poids_avant": {
-        "valeurs": {"aphp": 0.095286, "chu_chr": 0.300903, "ch": 0.451354, "autres_pub": 0.092277, "espic": 0.060181},
-        "unite": "part",
-        "annee": 2023,
-        "statut": "estime",
-        "source": "prototype",
-        "reference": "Prototype d’origine : montants 2023 des offreurs aphp, chu_chr, ch, autres_pub et espic de data/consommation.json (drees.poids) avant le lot 5 (commit 170de82), sans référence documentée.",
-        "date_controle": null,
-        "methode": "Poids de chaque offreur dans la répartition du poste « Soins hospitaliers publics » avant le lot 5 : montants 2023 saisis à la main dans le prototype d’origine, sans source documentée (9,5 ; 30 ; 45 ; 9,2 ; 6), ramenés à leur somme. Les offreurs « aphp » et « autres_pub » ne sont plus des nœuds du diagramme depuis la version 0.9.0."
-      },
       "poids_appliques": {
         "valeurs": {"chu_chr": 0.35915, "ch": 0.496046, "espic": 0.144804},
         "unite": "part",
@@ -7504,7 +7494,7 @@
         "source": "atih_cf_2022",
         "reference": "ATIH, notes d’analyse des comptes financiers 2022 (p. 27 du PDF) et 2021 (p. 21), tableau « Champ complet » de l’annexe 1, colonne « Produits Assurance Maladie » ; voir data/organismes.json, catégories d’établissements.",
         "date_controle": "2026-12-08",
-        "methode": "Poids repris dans data/consommation.json (drees.poids de chaque offreur) : parts ATIH 2022 des groupes CHU, centres hospitaliers et ESPIC. Voir le détail et les fourchettes dans consommation.json. Jusqu’à la version 0.8.0, l’AP-HP et les « autres établissements publics » étaient isolés à l’intérieur des deux premiers groupes selon les proportions du prototype (voir poids_avant).",
+        "methode": "Poids repris dans data/consommation.json (drees.poids de chaque offreur) : parts ATIH 2022 des groupes CHU, centres hospitaliers et ESPIC. Voir le détail et les fourchettes dans consommation.json. Jusqu’à la version 0.8.0, l’AP-HP et les « autres établissements publics » étaient isolés à l’intérieur des deux premiers groupes selon les proportions du prototype, sans source (archive retirée en décembre 2026, conservée dans l’historique du dépôt).",
         "fourchette": {
           "chu_chr": [0.35915, 0.370137],
           "ch": [0.4952, 0.496046],
