@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { chargerTout, ANNEES } from './aides.mjs';
 import { etatParDefaut } from '../src/etat.js';
-import { evolution, rang, parFinanceur, financementAgregat, ratios, montantEntite, contexte, effectif } from '../src/perspective.js';
+import { evolution, evolutionMontree, rang, parFinanceur, financementAgregat, ratios, montantEntite, contexte, effectif } from '../src/perspective.js';
 import { indexDesEntites, rechercher, normaliser, entreeDe, TYPES } from '../src/index-entites.js';
 import { grapheDeLaVue, noeudsDeLEntite } from '../src/vue.js';
 
@@ -24,6 +24,15 @@ test('évolution : une valeur par année, variation en Md€ et en %, statut au 
   // agrégat : série publiée
   const c = evolution(modele, E, 'perimetre.csbm');
   for (const p of c.serie) assert.equal(p.valeur, modele.YEARS[p.annee].csbm);
+});
+
+test('évolution : montrée pour les financeurs et les offreurs, pas pour l’aval (profils d’une seule année)', () => {
+  const g = modele.buildGraph(Y, { perimetre: 'csbm', detailOff: true, detailDest: true, intermediaires: true });
+  for (const n of Object.values(g.nodes)) assert.equal(evolutionMontree(n), n.kind !== 'dest' && n.kind !== 'interm', n.id);
+  const o = modele.buildGraph(Y, { perimetre: 'ondam' });
+  const ecarts = Object.values(o.nodes).filter(n => n.kind === 'ecart');
+  assert.ok(ecarts.length && ecarts.every(n => !evolutionMontree(n)), 'nœuds d’écart de la vue ONDAM');
+  assert.ok(Object.values(g.nodes).some(n => n.kind === 'dest') && Object.values(g.nodes).some(n => n.kind === 'interm'));
 });
 
 test('rang et part : cohérents avec la vue', () => {

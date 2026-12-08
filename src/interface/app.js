@@ -998,7 +998,7 @@ export class App extends Component {
               onClick=${() => this.setState({ legendeOuverte: !legendeOuverte })}><span aria-hidden="true">${legendeOuverte ? '▾' : '▸'}</span> Légende et sources</button>
             <span class="titre">${mode ? mode.desc : 'Couleur des nœuds'}.</span>
             ${legende.estimation ? html`<span class="element"><span class="hachures"></span>estimation</span>` : null}
-            ${legende.ecart ? html`<span class="element"><span class="hachures ecart"></span>${S.perimetre === 'ondam' ? 'écart d’arrondi' : 'écart de répartition'}</span>` : null}
+            ${legende.ecart ? html`<span class="element"><span class="hachures ecart"></span>${S.perimetre === 'ondam' ? 'écart non réparti' : 'écart de répartition'}</span>` : null}
             <span class="hf-sources">${this.ligneDesSources || (this.ligneDesSources = ligneSources(D).texte)}\u00a0; détail\u00a0: <a href="sources-et-methodes.html">Sources et méthodes</a>.</span>
           </div>
           <div class="hf-legende-detail" id="hf-legende-detail" hidden=${!legendeOuverte}>

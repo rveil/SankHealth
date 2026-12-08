@@ -419,9 +419,77 @@ export function creerModele(donnees) {
   }
 
   // ---- Vue ONDAM ----------------------------------------------------------------
-  // Chaque sous-objectif (montant de l'année) est réparti entre ses postes au
-  // prorata de leur assiette.
-  function buildOndam(year) {
+  // Chaque sous-objectif (montant de l'année) est réparti entre ses postes.
+  // Depuis la version 0.36.0, un poste dont le montant est publié (indemnités
+  // journalières) prend ce montant ; un poste mesuré par la CSBM prend son
+  // assiette (financement par la Sécurité sociale de ses offreurs). Le reste du
+  // sous-objectif n'est pas réparti : s'il est positif, il forme un poste « non
+  // rapproché » (colonne des postes) ; s'il est négatif (assiettes de la CSBM
+  // au-delà du sous-objectif), les postes reçoivent le sous-objectif au prorata
+  // de leur assiette et le dépassement vient d'un nœud d'écart de la colonne
+  // des financeurs, compté dans leur hauteur et non dans leur montant (comme
+  // l'« Excédent de répartition »). Écart affiché, jamais absorbé.
+  // Option ecarts: false : répartition au prorata de l'original, sans écart
+  // (non-régression).
+  // Sous-objectif de plusieurs postes, écarts affichés (voir ci-dessus).
+  // Renvoie le rang d'affichage suivant.
+  function ondamAvecEcarts(so, year, raw, pRaw, nodes, links, ord) {
+    const Y = YEARS[year];
+    const total = montantSO(so, year);
+    const pSO = combiner(provenance(Y.enr.ondam_sous_objectifs), provenance(Y.enr.ondam));
+    const fixe = id => ONDAM_POSTES[id] && ONDAM_POSTES[id].assiette === 'poste_hors_csbm';
+    const fixes = so.postes.filter(id => ONDAM_POSTES[id] && fixe(id));
+    const variables = so.postes.filter(id => ONDAM_POSTES[id] && !fixe(id));
+    const sFixe = fixes.reduce((s, id) => s + (raw[id] || 0), 0);
+    const sVar = variables.reduce((s, id) => s + (raw[id] || 0), 0);
+    const reste = total - sFixe - sVar;
+    if (total - sFixe < -SEUIL_ARRONDI_ONDAM) throw new Error(`ONDAM ${year} : les postes publiés dépassent le sous-objectif ${so.id}`);
+    // facteur des postes mesurés par la CSBM : 1, sauf si leurs assiettes dépassent le sous-objectif
+    const f = reste < 0 && sVar > 0 ? (total - sFixe) / sVar : 1;
+    // Le reste est une différence de montants publiés (sous-objectif, financement
+    // de la CSBM par la Sécurité sociale pour l'ensemble des offreurs du
+    // sous-objectif, postes publiés) : statut « calculé » au plus.
+    const pEcart = combiner(pSO, ...fixes.map(id => pRaw[id]), ...variables.map(id => pRaw[id] || HYPOTHESE));
+    const provReste = { statut: pEcart.statut === 'officiel' ? 'officiel' : 'calcule', controle: pEcart.controle };
+    const poste = (id, v, prov) => {
+      const m = ONDAM_POSTES[id];
+      nodes[id] = { id, label: m.libelle, kind: 'acteur', col: 1, cat: m.categorie, so: so.id, value: v, order: ord, blockOrder: ord, prov };
+      ord++;
+      nodes.secu.value += v;
+      links.push({ a: 'secu', b: id, value: v, financeur: 'secu', group: null, kind: 'fin', prov });
+    };
+    so.postes.forEach(id => {
+      if (!ONDAM_POSTES[id]) return;
+      // poste publié : son montant et sa provenance ; poste mesuré par la
+      // CSBM : hypothèse que l'ONDAM le finance comme la CSBM (estimé)
+      if (fixe(id)) poste(id, raw[id] || 0, combiner(pRaw[id] || HYPOTHESE));
+      else poste(id, (raw[id] || 0) * f, combiner(pSO, pRaw[id] || HYPOTHESE, HYPOTHESE));
+    });
+    if (reste > SEUIL_ARRONDI_ONDAM) {
+      const id = idEcartOndam(so, 'reste');
+      nodes[id] = { id, label: LIB_ECART[id] || `${so.libelle} : non rapproché`, kind: 'ecart', col: 1, group: 'ecart', so: so.id, value: reste, order: ord, blockOrder: ord, prov: provReste };
+      ord++;
+      nodes.secu.value += reste;
+      links.push({ a: 'secu', b: id, value: reste, financeur: 'secu', group: 'ecart', kind: 'ecart', prov: provReste });
+    } else if (reste < -SEUIL_ARRONDI_ONDAM) {
+      const id = idEcartOndam(so, 'depasse');
+      nodes[id] = { id, label: LIB_ECART[id] || `${so.libelle} : au-delà du sous-objectif`, kind: 'ecart', col: 0, group: 'ecart', value: -reste, order: ORDRE_ECART, prov: provReste };
+      variables.forEach(v => {
+        const n = nodes[v];
+        const x = (raw[v] || 0) - n.value;
+        if (x <= SEUIL_FINANCEMENT) return;
+        n.excedent = (n.excedent || 0) + x;
+        links.push({ a: id, b: v, value: x, financeur: 'ecart', group: null, kind: 'ecart', prov: provReste });
+      });
+    }
+    return ord;
+  }
+
+  const idEcartOndam = (so, sens) => `ecart_ondam_${so.id}_${sens}`;
+  // Nœud d'écart de la vue ONDAM entre un sous-objectif et ses postes.
+  const estEcartOndam = id => typeof id === 'string' && id.startsWith('ecart_ondam_');
+  function buildOndam(year, opts = {}) {
+    const avecEcarts = opts.ecarts !== false;
     if (!YEARS[year]) year = DEFAULT_YEAR;
     const Y = YEARS[year];
     const pOndam = provenance(Y.enr.ondam);
@@ -452,6 +520,7 @@ export function creerModele(donnees) {
     nodes.secu = { id: 'secu', label: ONDAM_FINANCEUR.libelle, kind: 'financeur', col: 0, finId: 'secu', value: 0, order: 0, prov: pOndam };
     let ord = 0;
     SO.forEach(so => {
+      if (avecEcarts && so.postes.length > 1) { ord = ondamAvecEcarts(so, year, raw, pRaw, nodes, links, ord); return; }
       const sum = so.postes.reduce((s, id) => s + (raw[id] || 0), 0) || 1;
       const f = montantSO(so, year) / sum;
       // Un poste seul dans son sous-objectif reçoit le montant du sous-objectif ;
@@ -560,7 +629,7 @@ export function creerModele(donnees) {
   // intermediaires (false : intermédiaires masqués, flux directs au prorata).
   function buildGraph(year, opts = {}) {
     const perimetre = opts.perimetre || 'csbm';
-    if (perimetre === 'ondam') return attribuerProvenance(buildOndam(year));
+    if (perimetre === 'ondam') return attribuerProvenance(buildOndam(year, opts));
     const base = buildDetailed(year, perimetre, opts);
     if (opts.intermediaires === false) contournerIntermediaires(base);
     if (!opts.detailOff && !opts.detailMembres) collapseActors(base);
@@ -649,7 +718,7 @@ export function creerModele(donnees) {
 
   return {
     YEARS, DEFAULT_YEAR, NIVEAUX, MODES, FINANCEURS_NIV, FINANCEURS, FIN_IDS, FIN_DETAIL, SECU_SET, CATS, GROUPS, DESTINATIONS, ACTEURS, PERIMETRES, PROFESSIONS,
-    AGG_ACTEURS, AGG_DEST, AGG_ACTEUR_MAP, SO, ID_NON_REPARTI, ID_EXCEDENT, ID_ECART_ONDAM,
+    AGG_ACTEURS, AGG_DEST, AGG_ACTEUR_MAP, SO, ID_NON_REPARTI, ID_EXCEDENT, ID_ECART_ONDAM, estEcartOndam,
     IMPORTS, IMPORTS_F, PROFILS, ONDAM_FINANCEUR, TOTAL_REGROUPEMENT,
     buildGraph, buildBase, buildOndam, importations, importationsFourchette, ecartsProfils, sourcesEmploi,
   };

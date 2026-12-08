@@ -4,7 +4,7 @@
 
 - adresse : https://data.drees.solidarites-sante.gouv.fr/explore/dataset/cns_financement/information/ ;
 - édition : comptes de la santé, édition 2026 (panorama « Les dépenses de santé en 2025 »), données 2010 à 2025 ; jeu mis à jour le 26 novembre 2026 ;
-- téléchargé le 6 décembre 2026 par l'export CSV de l'interface de programmation de data.drees (`/api/explore/v2.1/catalog/datasets/cns_financement/exports/csv`), fichier complet de 5 400 lignes, empreinte SHA-256 `ab7e0b5ba7b08ad56b514aba105013a10c4887b42eece62b70eedf7fb2de636d` ;
+- téléchargé le 6 décembre 2026 par l'export CSV de l'interface de programmation de data.drees (`/api/explore/v2.1/catalog/datasets/cns_financement/exports/csv`), fichier complet de 5 400 lignes, empreinte SHA-256 `ab7e0b5ba7b08ad56b514aba105013a10c4887b42eece62b70eedf7fb2de636d` ; téléchargé de nouveau le 8 décembre 2026 : même empreinte ;
 - extrait : années 2021 à 2025 (2 107 lignes), triées par année, poste et financeur ; colonnes d'origine ; montants en euros. Empreinte SHA-256 de l'extrait : `a1ac91e576c597262981b5b4358814e5a149211b8896546f291738805fb41161` (contrôlée par `tests/drees.test.mjs`).
 
 Colonnes : `annee`, `poste_niv`, `poste`, `poste_lib`, `financeur_niv`, `financeur`, `financeur_lib`, `montant`.

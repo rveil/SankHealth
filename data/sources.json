@@ -50,8 +50,9 @@
       "titre": "Les comptes de la santé — répartition par financeur (jeu de données « cns_financement », issu du panorama « Les dépenses de santé en 2025 », édition 2026)",
       "edition": "Édition 2026 (données 2010 à 2025), jeu mis à jour le 26 novembre 2026",
       "url": "https://data.drees.solidarites-sante.gouv.fr/explore/dataset/cns_financement/information/",
-      "date_consultation": "2026-12-06",
-      "note": "Source unique de la CSBM, de la DCSi et de leur financement, pour toutes les années affichées. Extrait 2021-2025 conservé dans sources/drees/ (voir LISEZMOI). La page du panorama sur drees.solidarites-sante.gouv.fr n’a pas pu être consultée (accès automatisé refusé) : la référence est le jeu de données."
+      "date_consultation": "2026-12-08",
+      "consultations": ["2026-12-06", "2026-12-08"],
+      "note": "Source unique de la CSBM, de la DCSi et de leur financement, pour toutes les années affichées. Extrait 2021-2025 conservé dans sources/drees/ (voir LISEZMOI). Jeu téléchargé de nouveau le 8 décembre 2026 : fichier identique (même empreinte). La page du panorama sur drees.solidarites-sante.gouv.fr n’a pas pu être consultée (accès automatisé refusé) : la référence est le jeu de données."
     },
     "ccss_2022_09": {
       "libelle": "Commission des comptes de la sécurité sociale — rapport de septembre 2022",
@@ -517,6 +518,15 @@
       "url": "https://www.vie-publique.fr/files/rapport/pdf/296549.pdf",
       "date_consultation": "2026-12-08",
       "note": "Composition du financeur « État et collectivités » (f120) : p. 114, 121, 254 et 278 du PDF ; copie publiée par vie-publique.fr, le site de la DREES n’étant pas accessible depuis l’environnement de travail. Extrait : sources/drees-etat/."
+    },
+    "drees_cns2025_panorama": {
+      "libelle": "DREES — Les dépenses de santé en 2024, édition 2025 des comptes de la santé (panorama)",
+      "organisme": "Direction de la recherche, des études, de l’évaluation et des statistiques (DREES)",
+      "titre": "Les dépenses de santé en 2024 — Résultats des comptes de la santé, édition 2025",
+      "edition": "2025",
+      "url": "https://www.vie-publique.fr/files/rapport/pdf/300515.pdf",
+      "date_consultation": "2026-12-08",
+      "note": "Vue d’ensemble, tableau 1 (CSBM et DCSi par poste, 2014 à 2024) : p. 9 et 10 du PDF ; copie publiée par vie-publique.fr, le site de la DREES n’étant pas accessible depuis l’environnement de travail. Extrait : sources/drees-etat/cns-2025-panorama-csbm-dcsi-extrait.txt."
     },
     "insee_bilan_demo_2025": {
       "libelle": "INSEE — Bilan démographique 2025, population au 1er janvier (tableau POP1)",

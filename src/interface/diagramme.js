@@ -71,8 +71,11 @@ export function rendreDiagramme(app) {
   const lisible = c => assurerContraste(c, P.bg, 4.5);
 
   // ----- flux -----
+  const fluxDessine = l => !ondamMode || l.kind === 'fin' || (l.kind === 'ecart' && g.nodes[l.b] && g.nodes[l.b].col <= 1);
   const liens = g.links
-    .filter(l => !ondamMode || l.kind === 'fin')
+    // aval masqué (ONDAM, DCSi) : flux de financement, et flux d'écart entre
+    // financeurs et postes (vue ONDAM, version 0.36.0)
+    .filter(l => fluxDessine(l))
     .sort((a, b) => app.linkOpacity(a) - app.linkOpacity(b))
     .map(l => html`<path key=${l.a + '>' + l.b} d=${linkPath(l)} fill="none" stroke=${app.linkColor(l)}
       stroke-width=${l.width} stroke-opacity=${app.linkOpacity(l)} stroke-linecap="butt" style="transition: stroke-opacity .2s" />`);
@@ -290,9 +293,9 @@ export function rendreDiagramme(app) {
   const montants = [];
   let aMontrer = null;
   if (!isOndam) {
-    if (hov) aMontrer = g.links.filter(l => (l.a === hov || l.b === hov) && (!ondamMode || l.kind === 'fin'));
+    if (hov) aMontrer = g.links.filter(l => (l.a === hov || l.b === hov) && fluxDessine(l));
     // vue filtrée : flux assez épais, hors financement (les financeurs portent déjà leur montant)
-    else if (g.filtre) aMontrer = g.links.filter(l => (!ondamMode || l.kind === 'fin') && (ondamMode || g.nodes[l.a].col > 0) && l.width >= 8);
+    else if (g.filtre) aMontrer = g.links.filter(l => fluxDessine(l) && (ondamMode || g.nodes[l.a].col > 0) && l.width >= 8);
   }
   if (aMontrer) {
     // les plus gros flux d'abord ; un montant qui recouvrirait un libellé, un
