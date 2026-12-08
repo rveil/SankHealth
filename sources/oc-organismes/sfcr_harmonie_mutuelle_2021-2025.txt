@@ -1,0 +1,473 @@
+===== Harmonie Mutuelle, SFCR exercice 2021 (HM_2021x.pdf), page 41 du PDF =====
+ S.05.01.02 - PRIMES, SINISTRES ET DÉPENSES PAR LIGNE D’ACTIVITÉ
+
+
+
+
+                                                                                                                                                                                                                                                          Ligne d’activité pour :
+                                                                     Ligne d'activité pour : engagements d'assurance et de réassurance non-vie (assurance directe et réassurance proportionnelle acceptée)
+                                                                                                                                                                                                                                                 réassurance non proportionnelle acceptée
+                                                                                              Assurance de         Autre        Assurance        Assurance       Assurance de                                                                                          Assurance
+                                           Assurance       Assurance          Assurance                                                                                             Assurance       Assurance                      Pertes                                                        Total
+                                                                                              responsabilité    assurance        maritime,        incendie       responsabilité                                                                                         maritime,
+                                            des frais       des frais      d'indemnisation                                                                                           crédit et     de protection    Assistance   pécuniaires     Santé    Accidents                  Biens
+                                                                                                  civile       des véhicules    aérienne et       et autres          civile                                                                                            aérienne et
+                                           médicaux        médicaux        des travailleurs                                                                                       cautionnement      juridique          (11)      diverses        (13)      (15)                      (14)
+                                                                                               automobile        à moteur        transport       dommages           générale                                                                                            transport
+                                               (1)            (2)                 (3)                                                                                                   (9)             (10)                        (12)
+                                                                                                   (4)              (5)             (6)         aux biens (7)         (8)                                                                                                  (16)
+                                             C0010           C0020             C0030             C0040            C0050           C0060            C0070            C0080            C0090            C0100           C0110        C0120         C0130     C0140         C0150       C0160      C0200
+Primes émises
+ Brut – Assurance directe         R0110                    39 957 143,0                 0,0              0,0              0,0             0,0              0,0              0,0              0,0              0,0          0,0             0,0      0,0          0,0           0,0      0,0   2 640 928 777,0
+
+ Brut – Réassurance               R0120   89 398 970,0      8 743 617,0                 0,0              0,0              0,0             0,0              0,0              0,0              0,0              0,0          0,0             0,0      0,0          0,0           0,0      0,0      98 142 587,0
+ proportionnelle acceptée
+ Brut – Réassurance non           R0130              0,0             0,0                0,0              0,0              0,0             0,0              0,0              0,0              0,0              0,0          0,0             0,0      0,0          0,0           0,0      0,0              0,0
+ proportionnelle acceptée
+ Part des réassureurs             R0140   128 477 615,0     9 167 188,0                 0,0              0,0              0,0             0,0              0,0              0,0              0,0              0,0          0,0             0,0      0,0          0,0           0,0      0,0    137 644 803,0
+ Net                              R0200                    39 533 572,0                 0,0              0,0              0,0             0,0              0,0              0,0              0,0              0,0          0,0             0,0      0,0          0,0           0,0      0,0   2 601 426 561,0
+
+Primes acquises
+ Brut – Assurance directe         R0210                    39 957 143,0                 0,0              0,0              0,0             0,0              0,0              0,0              0,0              0,0          0,0             0,0      0,0          0,0           0,0      0,0   2 640 928 777,0
+
+ Brut – Réassurance               R0220   89 398 970,0      8 743 617,0                 0,0              0,0              0,0             0,0              0,0              0,0              0,0              0,0          0,0             0,0      0,0          0,0           0,0      0,0      98 142 587,0
+ proportionnelle acceptée
+ Brut – Réassurance non           R0230              0,0             0,0                0,0              0,0              0,0             0,0              0,0              0,0              0,0              0,0          0,0             0,0      0,0          0,0           0,0      0,0              0,0
+ proportionnelle acceptée
+ Part des réassureurs             R0240   128 477 615,0     9 167 188,0                 0,0              0,0              0,0             0,0              0,0              0,0              0,0              0,0          0,0             0,0      0,0          0,0           0,0      0,0    137 644 803,0
+ Net                              R0300                    39 533 572,0                 0,0              0,0              0,0             0,0              0,0              0,0              0,0              0,0          0,0             0,0      0,0          0,0           0,0      0,0   2 601 426 561,0
+
+Charge des sinistres
+ Brut – Assurance directe         R0310                    14 303 114,0                 0,0              0,0              0,0             0,0              0,0              0,0              0,0              0,0          0,0             0,0      0,0          0,0           0,0      0,0   2 221 260 524,0
+
+ Brut – Réassurance               R0320    77 259 136,0    9 776 300,0                  0,0              0,0              0,0             0,0              0,0              0,0              0,0              0,0          0,0             0,0      0,0          0,0           0,0      0,0     87 035 436,0
+ proportionnelle acceptée
+ Brut – Réassurance non           R0330              0,0             0,0                0,0              0,0              0,0             0,0              0,0              0,0              0,0              0,0          0,0             0,0      0,0          0,0           0,0      0,0              0,0
+ proportionnelle acceptée
+ Part des réassureurs             R0340    118 170 963,0   7 909 492,0                  0,0              0,0              0,0             0,0              0,0              0,0              0,0              0,0          0,0             0,0      0,0          0,0           0,0      0,0    126 080 455,0
+ Net                              R0400                    16 169 922,0                 0,0              0,0              0,0             0,0              0,0              0,0              0,0              0,0          0,0             0,0      0,0          0,0           0,0      0,0   2 182 215 505,0
+
+Variation des autres provisions
+techniques
+ Brut – Assurance directe         R0410    -2 223 050,0       -28 169,0                 0,0              0,0              0,0             0,0              0,0              0,0              0,0              0,0          0,0             0,0      0,0          0,0           0,0      0,0      -2 251 219,0
+ Brut – Réassurance               R0420    -1 844 763,0       199 941,0                 0,0              0,0              0,0             0,0              0,0              0,0              0,0              0,0          0,0             0,0      0,0          0,0           0,0      0,0      -1 644 822,0
+ proportionnelle acceptée
+ Brut – Réassurance non           R0430              0,0             0,0                0,0              0,0              0,0             0,0              0,0              0,0              0,0              0,0          0,0             0,0      0,0          0,0           0,0      0,0               0,0
+ proportionnelle acceptée
+ Part des réassureurs             R0440     -4 152 110,0      199 941,0                 0,0              0,0              0,0             0,0              0,0              0,0              0,0              0,0          0,0             0,0      0,0          0,0           0,0      0,0      -3 952 169,0
+ Net                              R0500        84 297,0       -28 169,0                 0,0              0,0              0,0             0,0              0,0              0,0              0,0              0,0          0,0             0,0      0,0          0,0           0,0      0,0          56 128,0
+Dépenses engagées                 R0550   450 287 870,0     5 327 744,0                 0,0              0,0              0,0             0,0              0,0              0,0              0,0              0,0          0,0             0,0      0,0          0,0           0,0      0,0    455 615 614,0
+Autres dépenses                   R1200                                                                                                                                                                                                                                                                   0,0
+
+Total des dépenses                R1300                                                                                                                                                                                                                                                        455 615 614,0
+
+
+
+
+       HARMONIE MUTUELLE - RAPPORT SUR LA SOLVABILITÉ ET LA SITUATION FINANCIÈRE (SFCR) - EXERCICE 2021                                                                                                                                                                                       80
+
+===== Harmonie Mutuelle, SFCR exercice 2021 (HM_2021x.pdf), page 43 du PDF =====
+S.05.02.01 PRIMES, SINISTRES ET CHARGES PAR PAYS
+
+Harmonie Mutuelle n’est pas concernée par cet état.
+
+
+
+
+  HARMONIE MUTUELLE - RAPPORT SUR LA SOLVABILITÉ ET LA SITUATION FINANCIÈRE (SFCR) - EXERCICE 2021   82
+
+===== Harmonie Mutuelle, annexes SFCR exercice 2022 (HM_2022.pdf), page 5 du PDF =====
+              S.05.01.02 PRIMES, SINISTRES ET CHARGES PAR LIGNE D’ACTIVITÉ
+
+
+
+                                                                                                                                                                                                                                      LIGNE D’ACTIVITÉ POUR : RÉASSURANCE
+                                               LIGNE D'ACTIVITÉ POUR : ENGAGEMENTS D'ASSURANCE ET DE RÉASSURANCE NON-VIE (ASSURANCE DIRECTE ET RÉASSURANCE PROPORTIONNELLE ACCEPTÉE)
+                                                                                                                                                                                                                                        NON PROPORTIONNELLE ACCEPTÉE
+                                                                                                            Autre       Assurance          Assurance                                                                                                          Assurance
+                                                     Assurance           Assurance       Assurance de                                                     Assurance de        Assurance      Assurance                    Pertes                                                         TOTAL
+                                   Assurance des                                                         assurance       maritime,          incendie                                                                                                           maritime,
+                                                      des frais       d'indemnisation    responsabilité                                                   responsabilité       crédit et    de protection Assistance    pécuniaires            Accidents
+                                   frais médicaux                                                       des véhicules   aérienne et         et autres                                                                               Santé (13)                aérienne et Biens (14)
+                                                     médicaux         des travailleurs       civile                                                       civile générale   cautionnement     juridique       (11)       diverses                (15)
+                                          (1)                                                             à moteur       transport         dommages                                                                                                            transport
+                                                        (2)                  (3)         automobile (4)                                                          (8)              (9)            (10)                      (12)
+                                                                                                             (5)            (6)           aux biens (7)                                                                                                           (16)
+                                       C0010          C0020               C0030             C0040          C0050           C0060             C0070            C0080            C0090           C0100        C0110         C0120       C0130       C0140          C0150     C0160         C0200
+PRIMES ÉMISES
+Brut   Assurance directe   R0110    2 647 527 747     41 482 734                     0                0             0                 0               0                 0               0              0            0             0                                                    2 689 010 481
+Brut Réassurance           R0120
+                                       117 491 590    41 247 031                     0                0             0                 0               0                 0               0              0            0             0                                                      158 738 621
+proportionnelle acceptée
+Brut Réassurance non       R0130
+                                                                                                                                                                                                                                              0           0             0         0               0
+proportionnelle acceptée
+Part des réassureurs       R0140       112 073 163    9 636 866                      0                0             0                 0               0                 0               0              0            0             0           0           0             0         0      121 710 029
+Net                        R0200    2 652 946 174    73 092 899                      0                0             0                 0               0                 0               0              0            0             0           0           0             0         0    2 726 039 073
+PRIMES ACQUISES
+Brut   Assurance directe   R0210    2 640 513 544     41 482 734                     0                0             0                 0               0                 0               0              0            0             0                                                    2 681 996 278
+Brut Réassurance           R0220
+                                       117 491 590    41 247 031                     0                0             0                 0               0                 0               0              0            0             0                                                      158 738 621
+proportionnelle acceptée
+Brut Réassurance non       R0230
+                                                                                                                                                                                                                                              0           0             0         0               0
+proportionnelle acceptée
+Part des réassureurs       R0240       112 073 163    9 636 866                      0                0             0                 0               0                 0               0              0            0             0           0           0             0         0      121 710 029
+Net                        R0300     2 645 931 971   73 092 899                      0                0             0                 0               0                 0               0              0            0             0           0           0             0         0    2 719 024 870
+CHARGE DES SINISTRES
+Brut   Assurance directe   R0310     2 219 330 117    11 186 489                     0                0             0                 0               0                 0               0              0            0             0                                                    2 230 516 606
+Brut Réassurance           R0320
+                                      104 167 606      5 197 409                     0                0             0                 0               0                 0               0              0            0             0                                                     109 365 015
+proportionnelle acceptée
+Brut Réassurance non       R0330
+                                                                                                                                                                                                                                              0           0             0         0               0
+proportionnelle acceptée
+Part des réassureurs       R0340      98 454 826      -5 122 549                     0                0             0                 0               0                 0               0              0            0             0           0           0             0         0       93 332 277
+Net                        R0400    2 225 042 897     21 506 447                     0                0             0                 0               0                 0               0              0            0             0           0           0             0         0 2 246 549 344
+VARIATION DES AUTRES PROVISIONS TECHNIQUES
+Brut   Assurance directe   R0410      50 886 535                  1                  0                0             0                 0               0                 0               0              0            0             0                                                      50 886 536
+Brut Réassurance           R0420
+                                          493 118      -209 552                      0                0             0                 0               0                 0               0              0            0             0                                                         283 566
+proportionnelle acceptée
+Brut Réassurance non       R0430
+                                                                                                                                                                                                                                              0           0             0         0               0
+proportionnelle acceptée
+Part des réassureurs       R0440        3 356 980       -56 398                      0                0             0                 0               0                 0               0              0            0             0           0           0             0         0       3 300 582
+Net                        R0500       48 022 673       -153 153                     0                0             0                 0               0                 0               0              0            0             0           0           0             0         0      47 869 520
+DÉPENSES ENGAGÉES          R0550     456 382 985      6 429 879                      0                0             0                 0               0                 0               0              0            0             0           0           0             0         0     462 812 864
+Autres dépenses            R1200                                                                                                                                                                                                                                                                  0
+TOTAL DES DÉPENSES         R1300                                                                                                                                                                                                                                                       462 812 864
+
+
+
+
+                                                                                                                                                                                                           ANNEXES SFCR : PUBLIC DISCLOSURE - EXERCICE 2022                                   5
+
+===== Harmonie Mutuelle, annexes SFCR exercice 2023 (HM_2023.pdf), page 2 du PDF =====
+   SOMMAIRE
+
+  S.02.01.02   BILAN . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+
+  S.05.01.02   PRIMES, SINISTRES ET CHARGES PAR LIGNE D’ACTIVITÉ . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+
+  S.05.02.01   PRIMES, SINISTRES ET CHARGES PAR PAYS . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+
+  S.12.01.02   PROVISIONS TECHNIQUES VIE ET SANTÉ UTILISANT DES TECHNIQUES
+		             ACTUARIELLES VIE . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+
+  S.17.01.02   PROVISIONS TECHNIQUES – NON-VIE . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+
+  S.19.01.21   TRIANGLES NON-VIE . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+
+  S.22.01.21   IMPACT DES GARANTIES LONG TERME ET DES MESURES TRANSITOIRES . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+
+  S.23.01.01   FONDS PROPRES . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+
+  S.25.01.21   SCR POUR LES ENTREPRISES UTILISANT LA FORMULE STANDARD . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+
+  S.25.02.21   SCR POUR LES ENTREPRISES UTILISANT LA FORMULE STANDARD
+		             ET DES MODÈLES INTERNES PARTIELS . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+
+  S.25.03.21   SCR POUR LES ENTREPRISES UTILISANT DES MODÈLES INTERNES PARTIELS. . . . . . . . . . . . . . . . . . . . 16
+
+  S.28.01.21   MCR - ENTREPRISES VIE OU NON-VIE .. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+
+  S.28.02.01   MCR - ENTREPRISES MIXTES . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+
+
+
+
+Les montants dans la présentation sont exprimés en k€.
+
+
+
+
+                                                                                                                                                                      ANNEXES SFCR : PUBLIC DISCLOSURE - EXERCICE 2023                                                                                                                 2
+
+===== Harmonie Mutuelle, annexes SFCR exercice 2023 (HM_2023.pdf), page 5 du PDF =====
+               S.05.01.02 PRIMES, SINISTRES ET CHARGES PAR LIGNE D’ACTIVITÉ
+
+
+
+                                                                                                                                                                                                                               LIGNE D’ACTIVITÉ POUR : RÉASSURANCE
+                                             LIGNE D'ACTIVITÉ POUR : ENGAGEMENTS D'ASSURANCE ET DE RÉASSURANCE NON-VIE (ASSURANCE DIRECTE ET RÉASSURANCE PROPORTIONNELLE ACCEPTÉE)
+                                                                                                                                                                                                                                 NON PROPORTIONNELLE ACCEPTÉE
+                                                                                                                                    Assurance
+                                                   Assurance                        Assurance de         Autre       Assurance                                                                                                                                                TOTAL
+                                   Assurance                        Assurance                                                        incendie     Assurance de        Assurance        Assurance                   Pertes                           Maritime,
+                                                       de                           responsabilité    assurance       maritime,                                                                     Assurance                                                     Im-
+                                    des frais                    d'indemnisation                                                     et autres    responsabilité       crédit et      de protection              pécuniaires   Santé    Accidents   aérienne,
+                                                   protection                           civile       des véhicules   aérienne et                                                                    assistance                                                  mobiliers
+                                   médicaux                      des travailleurs                                                   dommages      civile générale   cautionnement       juridique                 diverses                          transport
+                                                   du revenu                         automobile        à moteur       transport
+                                                                                                                                     aux biens
+                                     C0010          C0020            C0030             C0040            C0050          C0060          C0070           C0080            C0090             C0100        C0110        C0120       C0130     C0140       C0150       C0160        C0200
+PRIMES ÉMISES
+Brut - Assurance directe   R0110   2 782 781,83     39 559,57                0,00             0,00           0,00            0,00          0,00             0,00               0,00           0,00        0,00         0,00                                                 2 822 341,39
+Brut - Réassurance         R0120
+                                      107 411,15    20 257,63                0,00             0,00           0,00            0,00          0,00             0,00               0,00           0,00        0,00         0,00                                                   127 668,77
+proportionnelle acceptée
+Brut - Réassurance non     R0130
+                                                                                                                                                                                                                                 0,00        0,00        0,00       0,00           0,00
+proportionnelle acceptée
+Part des réassureurs       R0140     120 892,97      9 855,85                0,00             0,00           0,00            0,00          0,00             0,00               0,00           0,00        0,00         0,00      0,00        0,00        0,00       0,00      130 748,82
+Net                        R0200   2 769 300,00     49 961,34                0,00             0,00           0,00            0,00          0,00             0,00               0,00           0,00        0,00         0,00      0,00        0,00        0,00       0,00    2 819 261,34
+PRIMES ACQUISES
+Brut - Assurance directe   R0210   2 775 543,79     39 559,57                0,00             0,00           0,00            0,00          0,00             0,00               0,00           0,00        0,00         0,00                                                 2 815 103,36
+Brut - Réassurance         R0220
+                                      107 411,15    20 257,63                0,00             0,00           0,00            0,00          0,00             0,00               0,00           0,00        0,00         0,00                                                   127 668,77
+proportionnelle acceptée
+Brut - Réassurance non     R0230
+                                                                                                                                                                                                                                 0,00        0,00        0,00       0,00           0,00
+proportionnelle acceptée
+Part des réassureurs       R0240     120 892,97      9 855,85                0,00             0,00           0,00            0,00          0,00             0,00               0,00           0,00        0,00         0,00      0,00        0,00        0,00       0,00      130 748,82
+Net                        R0300   2 762 061,97     49 961,34                0,00             0,00           0,00            0,00          0,00             0,00               0,00           0,00        0,00         0,00      0,00        0,00        0,00       0,00    2 812 023,31
+CHARGE DES SINISTRES
+Brut - Assurance directe   R0310   2 313 882,66      14 617,72               0,00             0,00           0,00            0,00          0,00             0,00               0,00           0,00        0,00         0,00                                                 2 328 500,38
+Brut - Réassurance         R0320
+                                     99 738,48      15 420,33                0,00             0,00           0,00            0,00          0,00             0,00               0,00           0,00        0,00         0,00                                                   115 158,81
+proportionnelle acceptée
+Brut - Réassurance non     R0330
+                                                                                                                                                                                                                                 0,00        0,00        0,00       0,00           0,00
+proportionnelle acceptée
+Part des réassureurs       R0340     110 976,56      7 870,29                0,00             0,00           0,00            0,00          0,00             0,00               0,00           0,00        0,00         0,00      0,00        0,00        0,00       0,00     118 846,84
+Net                        R0400   2 302 644,59      22 167,76               0,00             0,00           0,00            0,00          0,00             0,00               0,00           0,00        0,00         0,00      0,00        0,00        0,00       0,00    2 324 812,35
+DÉPENSES ENGAGÉES          R0550     378 451,48       4 423,13               0,00             0,00           0,00            0,00          0,00             0,00               0,00           0,00        0,00         0,00      0,00        0,00        0,00       0,00      382 874,61
+SOLDE - AUTRES CHARGES/    R1210
+                                                                                                                                                                                                                                                                              136 318,85
+PRODUITS TECHNIQUES
+TOTAL DES DÉPENSES         R1300                                                                                                                                                                                                                                              519 193,46
+
+
+
+
+                                                                                                                                                                                                     ANNEXES SFCR : PUBLIC DISCLOSURE - EXERCICE 2023                              5
+
+===== Harmonie Mutuelle, annexes SFCR exercice 2024 (HM_2024.pdf), page 2 du PDF =====
+   SOMMAIRE
+
+  S.02.01.02   BILAN . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+
+  S.05.01.02   PRIMES, SINISTRES ET CHARGES PAR LIGNE D’ACTIVITÉ . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+
+  S.05.02.01   PRIMES, SINISTRES ET CHARGES PAR PAYS . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+
+  S.12.01.02   PROVISIONS TECHNIQUES VIE ET SANTÉ
+		             UTILISANT DES TECHNIQUES ACTUARIELLES VIE . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+
+  S.17.01.02   PROVISIONS TECHNIQUES - NON-VIE .. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+
+  S.19.01.21   TRIANGLES NON-VIE . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+
+  S.22.01.21   IMPACT DES GARANTIES LONG TERME ET DES MESURES TRANSITOIRES . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+
+  S.23.01.01   FONDS PROPRES . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+
+  S.25.01.21   SCR POUR LES ENTREPRISES UTILISANT LA FORMULE STANDARD . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+
+  S.25.02.21   SCR POUR LES ENTREPRISES UTILISANT LA FORMULE STANDARD
+		             ET DES MODÈLES INTERNES PARTIELS . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+
+  S.25.03.21   SCR POUR LES ENTREPRISES UTILISANT DES MODÈLES INTERNES PARTIELS. . . . . . . . . . . . . . . . . . . . 14
+
+  S.28.01.21   MCR - ENTREPRISES VIE OU NON-VIE .. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+
+  S.28.02.01   MCR - ENTREPRISES MIXTES . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+
+
+
+
+Les montants dans la présentation sont exprimés en k€.
+
+
+
+
+                                                                                                                                                                     ANNEXES SFCR : PUBLIC DISCLOSURE - EXERCICE 2024                                                                                                                  2
+
+===== Harmonie Mutuelle, annexes SFCR exercice 2024 (HM_2024.pdf), page 5 du PDF =====
+               S.05.01.02 PRIMES, SINISTRES ET CHARGES PAR LIGNE D’ACTIVITÉ
+
+
+
+                                                                                                                                                                                                                               LIGNE D’ACTIVITÉ POUR : RÉASSURANCE
+                                             LIGNE D'ACTIVITÉ POUR : ENGAGEMENTS D'ASSURANCE ET DE RÉASSURANCE NON-VIE (ASSURANCE DIRECTE ET RÉASSURANCE PROPORTIONNELLE ACCEPTÉE)
+                                                                                                                                                                                                                                 NON PROPORTIONNELLE ACCEPTÉE
+                                                                                                                                    Assurance
+                                                   Assurance                        Assurance de         Autre       Assurance                                                                                                                                                TOTAL
+                                   Assurance                        Assurance                                                        incendie     Assurance de        Assurance        Assurance                   Pertes                           Maritime,
+                                                       de                           responsabilité    assurance       maritime,                                                                     Assurance                                                     Im-
+                                    des frais                    d'indemnisation                                                     et autres    responsabilité       crédit et      de protection              pécuniaires   Santé    Accidents   aérienne,
+                                                   protection                           civile       des véhicules   aérienne et                                                                    assistance                                                  mobiliers
+                                   médicaux                      des travailleurs                                                   dommages      civile générale   cautionnement       juridique                 diverses                          transport
+                                                   du revenu                         automobile        à moteur       transport
+                                                                                                                                     aux biens
+                                     C0010          C0020            C0030             C0040            C0050          C0060          C0070           C0080            C0090             C0100        C0110        C0120       C0130     C0140       C0150       C0160        C0200
+PRIMES ÉMISES
+
+Brut - Assurance directe   R0110   2 960 993,90     28 451,59                0,00             0,00           0,00            0,00          0,00             0,00               0,00           0,00        0,00         0,00                                                 2 989 445,49
+
+Brut - Réassurance
+                           R0120      131 776,52     18 817,74               0,00             0,00           0,00            0,00          0,00             0,00               0,00           0,00        0,00         0,00                                                   150 594,25
+proportionnelle acceptée
+Brut - Réassurance non
+                           R0130                                                                                                                                                                                                 0,00        0,00        0,00       0,00            0,00
+proportionnelle acceptée
+
+Part des réassureurs       R0140     113 092,64      11 246,73               0,00             0,00           0,00            0,00          0,00             0,00               0,00           0,00        0,00         0,00      0,00        0,00        0,00       0,00      124 339,37
+
+Net                        R0200   2 979 677,77     36 022,60                0,00             0,00           0,00            0,00          0,00             0,00               0,00           0,00        0,00         0,00      0,00        0,00        0,00       0,00    3 015 700,37
+
+PRIMES ACQUISES
+
+Brut - Assurance directe   R0210   2 959 937,60     28 431,95                0,00             0,00           0,00            0,00          0,00             0,00               0,00           0,00        0,00         0,00                                                 2 988 369,55
+
+Brut - Réassurance
+                           R0220      131 776,52     18 817,74               0,00             0,00           0,00            0,00          0,00             0,00               0,00           0,00        0,00          0,00                                                  150 594,25
+proportionnelle acceptée
+Brut - Réassurance non
+                           R0230                                                                                                                                                                                                 0,00        0,00        0,00       0,00            0,00
+proportionnelle acceptée
+
+Part des réassureurs       R0240     113 092,64      11 246,73               0,00             0,00           0,00            0,00          0,00             0,00               0,00           0,00        0,00          0,00     0,00        0,00        0,00       0,00      124 339,37
+
+Net                        R0300    2 978 621,47    36 002,96                0,00             0,00           0,00            0,00          0,00             0,00               0,00           0,00        0,00          0,00     0,00        0,00        0,00       0,00    3 014 624,43
+
+CHARGE DES SINISTRES
+
+Brut - Assurance directe   R0310   2 289 929,48     13 280,28                0,00             0,00           0,00            0,00          0,00             0,00               0,00           0,00        0,00          0,00                                                2 303 209,76
+
+Brut - Réassurance
+                           R0320      110 880,10     11 497,79               0,00             0,00           0,00            0,00          0,00             0,00               0,00           0,00        0,00          0,00                                                  122 377,90
+proportionnelle acceptée
+Brut - Réassurance non
+                           R0330                                                                                                                                                                                                 0,00        0,00        0,00       0,00            0,00
+proportionnelle acceptée
+
+Part des réassureurs       R0340     98 805,54       6 041,60                0,00             0,00           0,00            0,00          0,00             0,00               0,00           0,00        0,00          0,00     0,00        0,00        0,00       0,00      104 847,15
+
+Net                        R0400   2 302 004,04     18 736,47                0,00             0,00           0,00            0,00          0,00             0,00               0,00           0,00        0,00          0,00     0,00        0,00        0,00       0,00     2 320 740,51
+
+DÉPENSES ENGAGÉES          R0550     401 609,19      4 078,02                0,00             0,00           0,00            0,00          0,00             0,00               0,00           0,00        0,00          0,00     0,00        0,00        0,00       0,00      405 687,21
+
+SOLDE - AUTRES CHARGES/
+                           R1210                                                                                                                                                                                                                                              162 150,89
+PRODUITS TECHNIQUES
+
+TOTAL DES DÉPENSES         R1300                                                                                                                                                                                                                                              567 838,10
+
+
+
+
+                                                                                                                                                                                                     ANNEXES SFCR : PUBLIC DISCLOSURE - EXERCICE 2024                               5
+
+===== Harmonie Mutuelle, annexes SFCR exercice 2025 (HM_2025.pdf), page 2 du PDF =====
+   SOMMAIRE
+
+  S.02.01.02   BILAN . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+
+  S.05.01.02   PRIMES, SINISTRES ET CHARGES PAR LIGNE D’ACTIVITÉ . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+
+  S.05.02.01   PRIMES, SINISTRES ET CHARGES PAR PAYS . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+
+  S.12.01.02   PROVISIONS TECHNIQUES VIE ET SANTÉ
+		             UTILISANT DES TECHNIQUES ACTUARIELLES VIE . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+
+  S.17.01.02   PROVISIONS TECHNIQUES - NON-VIE .. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+
+  S.19.01.21   TRIANGLES NON-VIE . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+
+  S.22.01.21   IMPACT DES GARANTIES LONG TERME ET DES MESURES TRANSITOIRES . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+
+  S.23.01.01   FONDS PROPRES . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+
+  S.25.01.21   SCR POUR LES ENTREPRISES UTILISANT LA FORMULE STANDARD . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+
+  S.28.01.21   MCR - ENTREPRISES VIE OU NON-VIE .. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+
+  S.28.02.01   MCR - ENTREPRISES MIXTES . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+
+
+
+
+Les montants dans la présentation sont exprimés en k€.
+
+
+
+
+                                                                                                                                                                      ANNEXES SFCR : PUBLIC DISCLOSURE - EXERCICE 2025                                                                                                                 2
+
+===== Harmonie Mutuelle, annexes SFCR exercice 2025 (HM_2025.pdf), page 5 du PDF =====
+               S.05.01.02 PRIMES, SINISTRES ET CHARGES PAR LIGNE D’ACTIVITÉ
+
+
+                                                                                                                                                                                                              LIGNE D’ACTIVITÉ POUR : RÉASSURANCE NON
+                                        LIGNE D'ACTIVITÉ POUR : ENGAGEMENTS D'ASSURANCE ET DE RÉASSURANCE NON-VIE (ASSURANCE DIRECTE ET RÉASSURANCE PROPORTIONNELLE ACCEPTÉE)
+                                                                                                                                                                                                                    PROPORTIONNELLE ACCEPTÉE
+                                                                                                                    Assurance
+                                                                                   Assurance de         Autre                                                                                                                                                  TOTAL
+                                   Assurance         Assurance       Assurance                                       incendie     Assurance de      Assurance    Assurance                       Pertes                             Maritime,
+                                                                                   responsabilité    assurance                                                                  Assurance
+                                    des frais       de protection d'indemnisation                                    et autres    responsabilité     crédit et  de protection                  pécuniaires    Santé     Accidents   aérienne,   Immobiliers
+                                                                                       civile       des véhicules                                                               assistance
+                                   médicaux          du revenu    des travailleurs                                  dommages      civile générale cautionnement   juridique                     diverses                            transport
+                                                                                    automobile        à moteur
+                                                                                                                     aux biens
+                                     C0010             C0020           C0030          C0040            C0050          C0070          C0080          C0090          C0100          C0110          C0120        C0130      C0140       C0150        C0160        C0200
+PRIMES ÉMISES
+
+Brut - Assurance directe   R0110   2 978 580,42         31 949,84            0,00           0,00             0,00          0,00            0,00           0,00           0,00          0,00            0,00                                                   3 010 530,26
+
+Brut - Réassurance
+                           R0120     133 328,51          21 468,15           0,00           0,00             0,00          0,00            0,00           0,00           0,00          0,00            0,00                                                    154 796,66
+proportionnelle acceptée
+Brut - Réassurance non
+                           R0130                                                                                                                                                                                 0,00        0,00        0,00         0,00           0,00
+proportionnelle acceptée
+
+Part des réassureurs       R0140       111 771,18        6 634,17            0,00           0,00             0,00          0,00            0,00           0,00           0,00          0,00            0,00      0,00        0,00        0,00         0,00      118 405,35
+
+Net                        R0200   3 000 137,75         46 783,82            0,00           0,00             0,00          0,00            0,00           0,00           0,00          0,00            0,00      0,00        0,00        0,00         0,00    3 046 921,57
+
+PRIMES ACQUISES
+
+Brut - Assurance directe   R0210   2 975 966,84         31 969,49            0,00           0,00             0,00          0,00            0,00           0,00           0,00          0,00            0,00                                                   3 007 936,33
+
+Brut - Réassurance
+                           R0220     133 328,51          21 468,15           0,00           0,00             0,00          0,00            0,00           0,00           0,00          0,00            0,00                                                    154 796,66
+proportionnelle acceptée
+Brut - Réassurance non
+                           R0230                                                                                                                                                                                 0,00        0,00        0,00         0,00           0,00
+proportionnelle acceptée
+
+Part des réassureurs       R0240       111 771,18        6 634,17            0,00           0,00             0,00          0,00            0,00           0,00           0,00          0,00            0,00      0,00        0,00        0,00         0,00      118 405,35
+
+Net                        R0300   2 997 524,17        46 803,46             0,00           0,00             0,00          0,00            0,00           0,00           0,00          0,00            0,00      0,00        0,00        0,00         0,00    3 044 327,64
+
+CHARGE DES SINISTRES
+
+Brut - Assurance directe   R0310   2 292 433,73         12 816,09            0,00           0,00             0,00          0,00            0,00           0,00           0,00          0,00            0,00                                                   2 305 249,81
+
+Brut - Réassurance
+                           R0320     107 603,02          15 157,43           0,00           0,00             0,00          0,00            0,00           0,00           0,00          0,00            0,00                                                     122 760,45
+proportionnelle acceptée
+Brut - Réassurance non
+                           R0330                                                                                                                                                                                 0,00        0,00        0,00         0,00           0,00
+proportionnelle acceptée
+
+Part des réassureurs       R0340      89 527,98          8 535,82            0,00           0,00             0,00          0,00            0,00           0,00           0,00          0,00            0,00      0,00        0,00        0,00         0,00      98 063,80
+
+Net                        R0400   2 310 508,77         19 437,70            0,00           0,00             0,00          0,00            0,00           0,00           0,00          0,00            0,00      0,00        0,00        0,00         0,00    2 329 946,47
+
+DÉPENSES ENGAGÉES          R0550     371 250,74          3 956,78           0,00            0,00             0,00          0,00            0,00           0,00           0,00          0,00            0,00      0,00        0,00        0,00         0,00      375 207,52
+
+SOLDE - AUTRES CHARGES/
+                           R1210                                                                                                                                                                                                                                192 681,04
+PRODUITS TECHNIQUES
+TOTAL
+                           R1300                                                                                                                                                                                                                               567 888,56
+DES DÉPENSES TECHNIQUES
+
+
+
+
+                                                                                                                                                                                             ANNEXES SFCR : PUBLIC DISCLOSURE - EXERCICE 2025                        5

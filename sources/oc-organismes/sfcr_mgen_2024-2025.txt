@@ -1,0 +1,206 @@
+===== MGEN, SFCR 2024 (MGEN_2024fr.pdf), page 3 du PDF =====
+RAPPORT SFCR 202401
+
+
+
+
+Préambule
+Le présent rapport s’inscrit dans le cadre des obligations de
+reporting prévues par le Pilier 3 de la directive Solvabilité II. Il a pour
+objet de communiquer auprès du public les activités de la mutuelle
+MGEN, des informations sur son système de gouvernance, les
+risques auxquels elle est exposée et son système de gestion
+des risques, les principes d’évaluation qu’elle applique à des fins
+de solvabilité, et enfin la structure de son capital, ses besoins en
+capital et la gestion de son capital.
+Le présent rapport sur la solvabilité et la situation financière (SFCR)
+a été approuvé par le Conseil d’administration du 2 avril 2025
+pour transmission à l’ACPR et publication sur le site internet de la
+mutuelle.
+Les informations présentées dans le document sont établies sur la
+base des éléments connus au 31 décembre 2024. Sauf indication
+contraire, les différents montants présentés dans ce document
+sont indiqués en milliers d’euros (K€).
+
+===== MGEN, SFCR 2024 (MGEN_2024fr.pdf), page 48 du PDF =====
+46                                                                                                                                                                                                                                                                                                                                            RAPPORT SFCR 2024
+
+
+
+Annexe  III
+
+                       
+S.05.01.02 Primes, sinistres et dépenses par ligne d’activité
+
+
+                                                                                       Ligne d’activité pour: engagements d’assurance et de réassurance non-vie (assurance directe et réassurance proportionnelle acceptée)                                       Line of Business for: accepted non-proportional reinsurance
+
+                                                                                                                                                   Assurance
+                                                                                                                          Assurance                                                                                                                                                                                                    Total
+S.05.01.02 - Premiums, claims and expenses                   Assurance         Assurance de         Autre assurance                                 incendie         Assurance de                            Assurance                              Pertes                                             Maritime,
+                                                                                                                           maritime,                                                   Assurance crédit                        Assurance
+by line of business (K€) - 31/12/2024                     d’indemnisation     responsabilité         des véhicules                                  et autres        responsabilité                         de protection                         pécuniaires      Santé         Accidents             aérienne,    Immobiliers
+                                                                                                                          aérienne et                                                  et cautionnement                        assistance
+                                                          des travailleurs   civile automobile         à moteur                                    dommages          civile générale                          juridique                            diverses                                            transport
+                                                                                                                           transport
+                                                                                                                                                    aux biens
+
+                                                             C0030              C0040                  C0050               C0060                   C0070             C0080                  C0090            C0100             C0110              C0120         C0130           C0140              C0150           C0160             C0200
+
+Primes émises
+Brut - assurance directe                          R0110   2 505 262            277 786                36 509                    0                       0                  0                    0                   0             0                   0             0                0                                            2 819 556
+Brut - Réassurance proportionnelle acceptée       R0120      61 184               2 814                     0                   0                       0                  0                    0                   0             0                   0             0                0                                              63 998
+Brut - Réassurance non proportionnelle acceptée   R0130                                                                                                                                                                                                                                                   0             0                 0
+Part des réassureurs                              R0140      35 910              18 657                   337                   0                       0                  0                    0                   0             0                   0             0                0                    0             0           54 905
+Net                                               R0200   2 530 535            261 942                 36 171                   0                       0                  0                    0                   0             0                   0             0                0                    0             0         2 828 648
+Primes acquises
+Brut - assurance directe                          R0210   2 503 850            277 773                36 509                    0                       0                  0                    0                   0             0                   0             0                0                                             2 818 131
+Brut - Réassurance proportionnelle acceptée       R0220     60 262                2 814                     0                   0                       0                  0                    0                   0             0                   0           208                0                                              63 284
+Brut - Réassurance non proportionnelle acceptée   R0230                                                                                                                                                                                                                                                   0             0                 0
+Part des réassureurs                              R0240     35 960              18 654                    337                   0                       0                  0                    0                   0             0                   0             0                0                    0             0           54 952
+Net                                               R0300   2 528 152            261 932                 36 171                   0                       0                  0                    0                   0             0                   0           208                0                    0             0         2 826 464
+Charge des sinistres
+Brut - assurance directe                          R0310   1 942 890             151 056                22 239                   0                       0                  0                    0                   0             0                   0             0                0                                             2 116 185
+Brut - Réassurance proportionnelle acceptée       R0320     40 889               8 892                      0                   0                       0                  0                    0                   0             0                   0            151               0                                              49 932
+Brut - Réassurance non proportionnelle acceptée   R0330                                                                                                                                                                                                                                                   0             0                 0
+Part des réassureurs                              R0340     25 826               2 664                      0                   0                       0                  0                    0                   0             0                   0             0                0                    0             0           28 490
+Net                                               R0400   1 957 952            157 285                 22 239                   0                       0                  0                    0                   0             0                   0            151               0                    0             0         2 137 627
+Dépenses engagées                                 R0550     501 726              56 917                11 263                   0                       0                  0                    0                   0             0                   0          - 178               0                    0             0          569 729
+Solde - autres charges/produits techniques        R1210                                                                                                                                                                                                                                                                              10 564
+Total technical expenses                          R1300                                                                                                                                                                                                                                                                            580 293
+
+
+
+                                                                                                                Ligne d’activité pour: engagements d’assurance vie                                                                        Engagements de réassurance vie
+
+                                                                                                                                                                                               Rentes découlant des contrats
+                                                                                                                                                            Rentes découlant des contrats                                                                                                  Total
+                                                                                  Assurance avec                                                                                                d’assurance non-vie et liées
+                                                              Assurance                                  Assurance indexée et           Autres               d’assurance non-vie et liées                                              Réassurance              Réassurance
+                                                                                    participation                                                                                              aux engagements d’assurance
+                                                                santé                                    en unités de compte        assurances vie          aux engagements d’assurance                                                   santé                     vie
+                                                                                   aux bénéfices                                                                                                autres que les engagements
+                                                                                                                                                                       santé
+                                                                                                                                                                                                     d’assurance santé
+
+                                                                 C0210                    C0220                 C0230                    C0240                           C0250                             C0260                         C0270                      C0280                  C0300
+
+Primes émises
+Brut                                              R1410               0                      0                        0                 186 863                                0                                0                        9 530                       7 233               203 626
+Part des réassureurs                              R1420               0                      0                        0                   6 452                                0                                0                            0                             0                 6 452
+Net                                               R1500               0                      0                        0                  180 411                               0                                0                        9 530                      7 233                  197 174
+Primes acquises
+Brut                                              R1510               0                      0                        0                 186 748                                0                                0                        9 530                      7 233                 203 511
+Part des réassureurs                              R1520               0                      0                        0                   6 377                                0                                0                            0                             0                 6 377
+Net                                               R1600               0                      0                        0                 180 371                                0                                0                        9 530                      7 233                 197 134
+Charge des sinistres
+Brut                                              R1610               0                      0                        0                 153 559                          52 568                                 0                           508                     2 989                209 625
+Part des réassureurs                              R1620               0                      0                        0                    2 110                          8 424                                 0                            0                             0               10 534
+Net                                               R1700               0                      0                        0                 151 449                          44 144                                 0                           508                     2 989                 199 091
+Dépenses engagées                                 R1900               0                      0                        0                  31 436                            1 601                                0                        2 739                           849              36 624
+Solde - autres charges/produits techniques        R2510                                                                                                                                                                                                                                      11 233
+Total des dépenses                                R2600                                                                                                                                                                                                                                    47 857
+Montant total des rachats                         R2700               0                      0                        0                       0                                0                                0                            0                             0                       0
+
+===== MGEN, SFCR 2025 (MGEN_2025.pdf), page 3 du PDF =====
+Préambule
+Le présent rapport s’inscrit dans le cadre des obligations de
+reporting prévues par le Pilier 3 de la directive Solvabilité II. Il a pour
+objet de communiquer auprès du public les activités de MGEN, des
+informations sur son système de gouvernance, les risques auxquels
+elle est exposée et son système de gestion des risques, les principes
+d’évaluation qu’elle applique à des ﬁns de solvabilité, et enﬁn la
+structure de son capital, ses besoins en capital et la gestion de son
+capital.
+
+Le présent rapport sur la solvabilité et la situation financière (SFCR)
+a été approuvé par le Conseil d’administration du 2 avril 2026 pour
+transmission à l’ACPR et publication sur le site internet de la mutuelle.
+
+Les informations présentées dans le document sont établies sur la
+base des éléments connus au 31 décembre 2025. Sauf indication
+contraire, les différents montants présentés dans ce document sont
+indiqués en milliers d’euros (K€).
+
+===== MGEN, SFCR 2025 (MGEN_2025.pdf), page 48 du PDF =====
+46                                                                                                                                                                                                                                                                                                                                       MGEN - RAPPORT SFCR 2025
+
+
+
+
+Annexe      III
+
+                     
+S.05.01.02 Primes, sinistres et dépenses par ligne d’activité
+
+                                                                                                 Ligne d’activité pour: engagements d’assurance et de réassurance Non-vie (assurance directe et réassurance proportionnelle acceptée)                                                       Line of Business for: accepted non-proportional reinsurance
+
+                                                                                                                                                                                    Assurance
+                                                                                                                                                               Assurance                                                                                                                                                                                     TOTAL
+ S.05.01.02 - Premiums, claims and expenses                  Assurance     Assurance          Assurance              Assurance de         Autre assurance                            incendie    Assurance de                            Assurance                         Pertes                                         Maritime,
+                                                                                                                                                                maritime,                                          Assurance crédit                     Assurance
+                                                              des frais   de protection    d’indemnisation          responsabilité         des véhicules                             et autres   responsabilité                         de protection                    pécuniaires        Santé        Accidents        aérienne,        Immobiliers
+ by line of business (K€) - 31/12/2025                       médicaux      du revenu       des travailleurs        civile automobile         à moteur
+                                                                                                                                                               aérienne et
+                                                                                                                                                                                    dommages     civile générale
+                                                                                                                                                                                                                   et cautionnement
+                                                                                                                                                                                                                                          juridique
+                                                                                                                                                                                                                                                        assistance
+                                                                                                                                                                                                                                                                          diverses                                        transport
+                                                                                                                                                                transport
+                                                                                                                                                                                     aux biens
+
+                                                              C0010         C0020              C0030                  C0040                    C0050            C0060                C0070         C0080               C0090              C0100          C0110            C0120            C0130         C0140               C0150           C0160           C0200
+
+ Primes émises
+  Brut - assurance directe                          R0110   2 582 348     267 426              42 222                         -                        -                -                -                -                    -                -            -                -                                                                           2 891 997
+  Brut - Réassurance proportionnelle acceptée       R0120     108 179        2 262                     -                      -                        -                -                -                -                    -                -            -                -                                                                              110 441
+  Brut - Réassurance non proportionnelle acceptée   R0130                                                                                                                                                                                                                                     -              -                   -                 -                 -
+  Part des réassureurs                              R0140     35 645        17 659                 371                        -                        -                -                -                -                    -                -            -                -               -              -                   -                 -         53 675
+  Net                                               R0200   2 654 883     252 028              41 852                         -                        -                -                -                -                    -                -            -                -               -              -                   -                 -      2 948 763
+ Primes acquises
+  Brut - assurance directe                          R0210   2 583 872     267 349               39 711                        -                        -                -                -                -                    -                -            -                -                                                                           2 890 933
+  Brut - Réassurance proportionnelle acceptée       R0220     109 353        2 262                     -                      -                        -                -                -                -                    -                -         236                 -                                                                              111 851
+  Brut - Réassurance non proportionnelle acceptée   R0230                                                                                                                                                                                                                                     -              -                   -                 -                 -
+  Part des réassureurs                              R0240     35 668        17 609                 371                        -                        -                -                -                -                    -                -            -                -               -              -                   -                 -        53 648
+  Net                                               R0300   2 657 557     252 002              39 340                         -                        -                -                -                -                    -                -         236                 -               -              -                   -                 -      2 949 135
+ Charge des sinistres
+  Brut - assurance directe                          R0310   1 966 466      131 195             18 564                         -                        -                -                -                -                    -                -            -                -                                                                            2 116 225
+  Brut - Réassurance proportionnelle acceptée       R0320     53 256         2 692                     -                      -                        -                -                -                -                    -                -           50                -                                                                             55 998
+  Brut - Réassurance non proportionnelle acceptée   R0330                                                                                                                                                                                                                                     -              -                   -                 -                 -
+  Part des réassureurs                              R0340     26 032        3 662                      -                      -                        -                -                -                -                    -                -            -                -               -              -                   -                 -        29 694
+  Net                                               R0400   1 993 690     130 225              18 564                         -                        -                -                -                -                    -                -           50                -               -              -                   -                 -      2 142 528
+ Dépenses engagées                                  R0550    606 983       62 728              13 464                         -                        -                -                -                -                    -                -          134                -               -              -                   -                 -       683 309
+ Solde - autres charges/produits techniques         R1210                                                                                                                                                                                                                                                                                                    10 160
+ TOTAL des dépenses techniques                      R1300                                                                                                                                                                                                                                                                                                  693 469
+
+
+
+                                                                                                                             Ligne d’activité pour: engagements d’assurance vie                                                                               Engagements de réassurance vie
+
+
+                                                                             Assurance avec                                                                  Rentes découlant des contrats              Rentes découlant des contrats d’assurance                                                                    TOTAL
+                                                              Assurance                           Assurance indexée et                Autres                                                                                                              Réassurance
+                                                                               participation                                                                d’assurance Non-vie et liées aux          Non-vie et liées aux engagements d’assurance                                     Réassurance vie
+                                                                santé                             en unités de compte             assurances vie                                                                                                             santé
+                                                                              aux bénéfices                                                                 engagements d’assurance santé             autres que les engagements d’assurance santé
+
+
+                                                               C0210             C0220                     C0230                       C0240                            C0250                                          C0260                                C0270                         C0280                      C0300
+
+ Primes émises
+  Brut                                              R1410          -                 -                        -                   190 260                                       -                                            -                              9 663                          6 108                 206 031
+  Part des réassureurs                              R1420          -                 -                        -                        8 726                                    -                                            -                                       -                      359                      9 085
+  Net                                               R1500          -                 -                        -                   181 534                                       -                                            -                              9 663                         5 749                  196 946
+ Primes acquises
+  Brut                                              R1510          -                 -                        -                   190 456                                       -                                            -                              9 663                          6 109                 206 229
+  Part des réassureurs                              R1520          -                 -                        -                        8 918                                    -                                            -                                       -                      359                      9 277
+  Net                                               R1600          -                 -                        -                   181 538                                       -                                            -                              9 663                         5 750                  196 952
+ Charge des sinistres
+  Brut                                              R1610          -                 -                        -                   145 777                               53 224                                               -                               2 916                        4 535                  206 451
+  Part des réassureurs                              R1620          -                 -                        -                        3 440                                7 284                                            -                                       -                        70                     10 794
+  Net                                               R1700          -                 -                        -                   142 336                               45 939                                               -                               2 916                        4 465                   195 657
+ Dépenses engagées                                  R1900          -                 -                        -                   43 583                                    4 968                                            -                               -205                           626                    48 972
+ Solde - autres charges/produits techniques         R2510                                                                                                                                                                                                                                                            1 995
+ TOTAL des dépenses                                 R2600                                                                                                                                                                                                                                                         50 967
+ Montant total des rachats                          R2700          -                 -                        -                            -                                    -                                            -                                       -                         -                             -

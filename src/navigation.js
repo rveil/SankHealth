@@ -158,6 +158,9 @@ export function etatFermeture(etat, filtre = null) {
 // Zoomer sur un bloc : ses flux seuls, et ses composantes s'il en a ; un mode
 // s'affiche dans la colonne des modes de son offreur.
 export function etatZoom(modele, etat, id) {
+  // financeur détaillé masqué (Sécurité sociale, version 0.29.0) : zoom sur son financeur du diagramme
+  const F = modele.FINANCEURS_NIV;
+  if (F && F.transparent(id)) id = F.racineDe(id);
   if (estMode(modele, id)) return { entite: id, isoler: true, selection: null, detailler: false, modes: true, intermediaires: false };
   return { entite: id, isoler: true, selection: null, detailler: aDesComposantes(modele, id, etat.perimetre), modes: false, intermediaires: false };
 }

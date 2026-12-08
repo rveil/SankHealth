@@ -41,6 +41,7 @@ export const LIBELLES_TYPE = {
   etablissement: 'Établissement de santé',
   groupe_etablissements: 'Groupe de cliniques privées',
   specialite: 'Spécialité ou mode d’exercice médical',
+  organisme_complementaire: 'Organisme complémentaire',
 };
 
 const somme = (liste, f = x => x) => liste.reduce((t, x) => t + f(x), 0);
@@ -141,6 +142,10 @@ function ligne(donnees, organisme, noeud, annee, detail, nm, bloc) {
   let rapporte = null;
   if (part && nm) {
     let base = nm.valeur, fraction = 1, provBase = { statut: nm.statut, controle: nm.controle };
+    // organisme complémentaire (version 0.29.0) : sa part est celle de sa famille, appliquée au montant de la famille
+    const famille = organisme.detail_de && donnees.organismes.organismes.find(x => x.id === organisme.detail_de && x.type === 'famille_complementaires');
+    const mf = famille && montantPrincipal(famille, mesuresAnnee(famille, annee));
+    if (mf) { base = mf.valeur; provBase = { statut: mf.statut, controle: mf.controle }; }
     if ((organisme.type === 'categorie_etablissements' || organisme.type === 'etablissement') && bloc && organisme.noeuds.every(n => bloc.ids.includes(n))) {
       // la part se lit sur l'ensemble du poste hospitalier public ; elle est répartie entre
       // les offreurs qui partagent la catégorie, selon leurs poids
