@@ -1,15 +1,17 @@
 """Consolide les agrégats mensuels Open DAMIR produits par lancer.sh / agreger.awk.
 
-Usage : python3 consolider.py DOSSIER_DES_AGREGATS_MENSUELS DOSSIER_DE_SORTIE
+Usage : python3 consolider.py DOSSIER_DES_AGREGATS_MENSUELS DOSSIER_DE_SORTIE [ANNEE]
+
+L'année (2024 par défaut) ne fixe que le nom des sorties.
 
 Entrées : A<AAAAMM>-centres.tsv et A<AAAAMM>-natures.tsv (un couple par mois),
 lexique-nomenclatures.tsv (dans le dossier du script).
 
 Sorties :
-- centres-2024.tsv : lignes des établissements exécutants « centres de santé » et assimilés
+- centres-AAAA.tsv : lignes des établissements exécutants « centres de santé » et assimilés
   (catégories 2201, 2202, 2206), par catégorie d'établissement, groupe de profession de
   l'exécutant, nature de prestation (avec libellé), année de soins ;
-- natures-2024.tsv : toutes les natures de prestation, par groupe d'établissement exécutant
+- natures-AAAA.tsv : toutes les natures de prestation, par groupe d'établissement exécutant
   (cds, ville, autre), catégorie et statut juridique de l'exécutant, année de soins ;
 - les montants, en euros : depense (FLT_PAI_MNT, préfiltré : hors lignes C2S et prestations pour
   information, ce qui évite de compter deux fois la dépense d'un acte remboursé aussi au titre
@@ -25,6 +27,7 @@ import sys
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 ENTREE, SORTIE = sys.argv[1], sys.argv[2]
+ANNEE = sys.argv[3] if len(sys.argv) > 3 else '2024'
 
 LEX = {}
 for r in csv.DictReader(open(os.path.join(ICI, 'lexique-nomenclatures.tsv'), encoding='utf-8'), delimiter='\t'):
@@ -106,7 +109,7 @@ for r in lignes('A*-natures.tsv'):
     ajouter(natures, cle, montants(r))
 
 os.makedirs(SORTIE, exist_ok=True)
-with open(os.path.join(SORTIE, 'centres-2024.tsv'), 'w', newline='', encoding='utf-8') as f:
+with open(os.path.join(SORTIE, f'centres-{ANNEE}.tsv'), 'w', newline='', encoding='utf-8') as f:
     w = csv.writer(f, delimiter='\t', lineterminator='\n')
     w.writerow(['ETE_CAT_SNDS', 'profession', 'PSE_STJ_SNDS', 'PRS_NAT', 'libelle_PRS_NAT', 'CPT_ENV_TYP', 'SOI_ANN'] + CHAMPS)
     for cle in sorted(centres):
@@ -114,7 +117,7 @@ with open(os.path.join(SORTIE, 'centres-2024.tsv'), 'w', newline='', encoding='u
         if all(abs(s[k]) < 0.005 for k in CHAMPS):
             continue
         w.writerow(list(cle[:4]) + [LEX.get(('PRS_NAT', cle[3]), '')] + list(cle[4:]) + [f'{s[k]:.2f}' for k in CHAMPS])
-with open(os.path.join(SORTIE, 'natures-2024.tsv'), 'w', newline='', encoding='utf-8') as f:
+with open(os.path.join(SORTIE, f'natures-{ANNEE}.tsv'), 'w', newline='', encoding='utf-8') as f:
     w = csv.writer(f, delimiter='\t', lineterminator='\n')
     w.writerow(['PRS_NAT', 'libelle_PRS_NAT', 'groupe_ete', 'PSE_ACT_CAT', 'PSE_STJ_SNDS', 'SOI_ANN'] + CHAMPS)
     for cle in sorted(natures):
