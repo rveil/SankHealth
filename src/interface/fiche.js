@@ -44,7 +44,7 @@ export function contenuFiche(app, id) {
   const n = g && g.nodes[id];
   if (!n) return null;
   const S = app.state;
-  const texte = texteDuNoeud(modele, donnees.textes, n);
+  const texte = texteDuNoeud(modele, donnees.textes, n, donnees.organismes);
   let nature;
   if (n.kind === 'financeur') nature = 'Financeur';
   else if (n.kind === 'dest') nature = 'Destination · ' + modele.GROUPS[n.group].label;

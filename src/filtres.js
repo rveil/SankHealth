@@ -127,7 +127,7 @@ function vide(g) {
 //   financeur : id du filtre (secu, amc, menages) — en vue détaillée des
 //               financeurs, « secu » couvre ses composantes ;
 //   famille   : famille de destinations (salaires, revenus…) ;
-//   offreurs  : identifiants d'offreurs (profession) ;
+//   offreurs  : identifiants d'offreurs (profession), qui couvrent leurs membres ;
 //   entite    : nœud isolé, ou liste des nœuds qui le représentent (ses
 //               descendants quand il est détaillé).
 export function contraintesDeLaVue(g, modele, { financeur, famille, offreurs, entite }) {
@@ -140,7 +140,8 @@ export function contraintesDeLaVue(g, modele, { financeur, famille, offreurs, en
     cs.push(new Set(nodes.filter(n => n.kind === 'financeur' && ok(n.id)).map(n => n.id)));
   }
   if (famille) cs.push(new Set(nodes.filter(n => n.kind === 'dest' && n.group === famille).map(n => n.id)));
-  if (offreurs && offreurs.length) cs.push(new Set(offreurs.filter(id => g.nodes[id])));
+  // un offreur remplacé par ses membres (niveau 2) : ses membres
+  if (offreurs && offreurs.length) cs.push(new Set(nodes.filter(n => offreurs.includes(n.id) || offreurs.includes(n.membreDe)).map(n => n.id)));
   const entites = entite ? [].concat(entite).filter(id => g.nodes[id]) : [];
   if (entites.length) cs.push(new Set(entites));
   // une contrainte vide rend la vue vide : on la garde pour le signaler

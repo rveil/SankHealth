@@ -56,9 +56,11 @@ test('valeurs invalides : chaque réglage retombe sur sa valeur par défaut, san
 });
 
 test('entités : tous les nœuds de toutes les vues et les périmètres', () => {
-  for (const id of ['secu', 'amo', 'mg', 'agg_med', 'grossistes', 'sal_ide', 'agg_salaires', 'ij', 'perimetre.ondam']) {
+  for (const id of ['secu', 'mg', 'agg_med', 'grossistes', 'sal_ide', 'agg_salaires', 'ij', 'perimetre.ondam']) {
     assert.equal(lireEtat('entite=' + encodeURIComponent(id), modele).entite, id, id);
   }
+  // « amo » n'est plus affiché nulle part (version 0.31.2) : son financeur du diagramme
+  assert.equal(lireEtat('entite=amo&detail=fin', modele).entite, 'secu');
 });
 
 // Niveaux de détail des offreurs (src/niveaux.js) : « detailler », membres de
@@ -78,8 +80,9 @@ test('niveaux de détail : detailler, membres, anciens liens, valeurs invalides'
   for (const q of ['entite=ch&isoler=1', 'entite=ch&isoler=1&detailler=oui']) assert.equal(lire(q).detailler, true, q);
   // famille : détaillée par type
   assert.equal(lire('entite=agg_es_pub&isoler=1&detailler=1').detailler, true);
-  // membre de niveau 2 : n'existe que dans la vue isolée
-  assert.deepEqual(lire('entite=clcc'), { ...DEF, entite: 'clcc', isoler: true });
+  // membre de niveau 2 : n'existe que dans la vue isolée, sauf une catégorie
+  // affichée dans la vue détaillée (version 0.31.2 : CLCC)
+  assert.deepEqual(lire('entite=clcc'), { ...DEF, entite: 'clcc' });
   assert.deepEqual(lire('entite=ch_moins_20&panneau=fiche'), { ...DEF, entite: 'ch_moins_20', isoler: true });
   assert.equal(lire('entite=clcc&perimetre=ondam').entite, 'espic', 'en ONDAM, un membre renvoie à son offreur');
   // anciens identifiants : le membre de niveau 2 qui reprend l'organisme (l'AP-HP depuis la version 0.10.0), sinon l'offreur qui les absorbe

@@ -716,12 +716,25 @@ export const TITRES_GROUPES = {
   almaviva_dpef_2024: 'Almaviva Santé, Déclaration de performance extra-financière 2024',
 };
 
+// Composition des centres hospitaliers régionaux (annexe 2 de l'édition 2026,
+// page 1 du PDF) : citation contrôlée dans l'extrait conservé (tests).
+export const COMPOSITION_CHR = {
+  valeurs: { ensemble: 32, dont: 31 }, unite: 'établissements', annee: 2024, statut: 'officiel', date_controle: DATE_FICHES,
+  libelle_ensemble: 'centres hospitaliers régionaux (CHR)', libelle_dont: 'centres hospitaliers universitaires (CHU)',
+  citation: '31 des 32 CHR sont des CHU', source: 'drees_es2026_a02', page: 1,
+  reference_courte: 'Les établissements de santé, édition 2026, annexe 2',
+  reference: 'DREES, Les établissements de santé en 2024 (édition 2026), annexe 2 « Cadre juridique et institutionnel des établissements de santé », p. 1 du PDF.',
+};
+
 // Groupes de niveau 2 (consommation.json, detail_offreurs) qui s'appuient sur ces organismes.
+// « nature » : membres « organismes » (zoom seulement) ou « categories »
+// (affichées dans la vue détaillée quand l'offreur est seul dans sa famille,
+// src/niveaux.js).
 export function groupesFins() {
   const m = (id, libelle, court) => ({ id, libelle, ...(court ? { court } : {}), organisme: id });
   return {
     chu_chr: {
-      offreur: 'chu_chr', libelle: 'AP-HP et principaux CHU (DREES, comptes financiers)', regle: 'parts', denominateur: ['aphp', 'autres_chr'],
+      offreur: 'chu_chr', nature: 'organismes', libelle: 'AP-HP et principaux CHU (DREES, comptes financiers)', regle: 'parts', denominateur: ['aphp', 'autres_chr'],
       membres: [
         { id: 'chu_aphp', libelle: 'AP-HP', court: 'AP-HP', organisme: 'aphp' },
         ...CHU_ISOLES.map(c => ({ id: c.membre, libelle: c.libelle_membre || c.libelle, court: c.court, organisme: c.id })),
@@ -730,17 +743,17 @@ export function groupesFins() {
       attendus: ['autres CHU isolés'], lacune: 'etablissements_chu_hors_aphp',
     },
     mg: {
-      offreur: 'mg', libelle: 'selon le mode d’exercice (DREES)', regle: 'parts', meme_champ: true,
+      offreur: 'mg', nature: 'categories', libelle: 'selon le mode d’exercice (DREES)', regle: 'parts', meme_champ: true,
       membres: [m('mg_hors_mep', 'Médecins généralistes hors médecins à expertise particulière (MEP)', 'MG hors MEP'), m('mg_mep', 'Médecins généralistes à expertise particulière (MEP, exclusifs ou non)', 'MG à expertise particulière (MEP)')],
       lacune: 'mg_mep_avant_2024',
     },
     ms: {
-      offreur: 'ms', libelle: 'par spécialité (DREES)', regle: 'parts', meme_champ: true,
+      offreur: 'ms', nature: 'categories', libelle: 'par spécialité (DREES)', regle: 'parts', meme_champ: true,
       membres: [...SPECIALITES_2025.map(s => m(s.id, s.libelle, s.court)), m('imagerie', 'Imagerie médicale (actes et forfaits techniques)', 'Imagerie médicale')],
       lacune: 'ms_specialites_2021_2024',
     },
     cliniques: {
-      offreur: 'cliniques', libelle: 'principaux groupes (chiffre d’affaires publié)', regle: 'parts',
+      offreur: 'cliniques', nature: 'organismes', libelle: 'principaux groupes (chiffre d’affaires publié)', regle: 'parts',
       membres: GROUPES_CLINIQUES.map(g => m(g.id, g.libelle, g.court)),
       attendus: ['autres groupes et cliniques indépendantes'], lacune: 'cliniques_groupes',
     },
@@ -1001,6 +1014,8 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
     id: 'autres_chr', libelle: 'Autres CHU et CHR (31 centres hospitaliers régionaux hors AP-HP)', court: 'Autres CHU et CHR', type: 'categorie_etablissements', noeuds: ['chu_chr'], detail_de: 'chu',
     champ: CHAMP_CHR + ' Les 31 centres hospitaliers régionaux (CHR) hors AP-HP, non isolés dans la source. Contenu vérifié : la fiche 25 compte 1 établissement pour l’AP-HP et 31 pour les autres CHR, et l’annexe 2 de la même édition (page 1 du PDF) indique que « 31 des 32 CHR sont des CHU » ; les CHU, dont les Hospices civils de Lyon et l’AP-HM, sont donc tous dans cette catégorie, avec un CHR qui n’est pas un CHU. Aucune liste nominative des CHR n’a été consultée.',
     mesures: [], parts: poidsChr('autres', 'Autres CHR'),
+    // composition des CHR (version 0.31.2) : reprise par la fiche de l'offreur « CHU et CHR »
+    composition: COMPOSITION_CHR,
   });
   // CHU isolés : montant de leur source (compte financier ou plaquette), part = montant ÷ recettes totales des
   // hôpitaux publics publiées par la DREES (même édition que les poids de l'AP-HP et des autres CHR).
