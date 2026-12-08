@@ -231,8 +231,8 @@
       "titre": "Caractéristiques comptables, financières et d'emploi des entreprises en 2023 (Ésane) : principales caractéristiques au niveau sous-classe ; comptes de résultat au niveau groupe (secteurs G et Q)",
       "edition": "Ésane 2023, année 2023",
       "url": "https://www.insee.fr/fr/statistiques/8611562",
-      "date_consultation": "2026-12-06",
-      "note": "Fichiers lus : DD_esane23m23ep_caracteristiques.xlsx (page 8611562), CR_NV_25_Sante_humaine_action_sociale_niveau_groupe_23m23.xlsx (page 8611630), CR_NV_16_Commerce_reparation_d_automobiles_et_de_motocycles_niveau_groupe_23m23.xlsx (page 8611612). Champ : entreprises marchandes. Les frais de personnel comprennent les cotisations personnelles de l'exploitant individuel (voir la source « insee_esane_definitions »)."
+      "date_consultation": "2026-12-08",
+      "note": "Fichiers lus : DD_esane23m23ep_caracteristiques.xlsx (page 8611562), CR_NV_25_Sante_humaine_action_sociale_niveau_groupe_23m23.xlsx (page 8611630), CR_NV_16_Commerce_reparation_d_automobiles_et_de_motocycles_niveau_groupe_23m23.xlsx (page 8611612). Champ : entreprises marchandes. Les frais de personnel comprennent les cotisations personnelles de l'exploitant individuel (voir la source « insee_esane_definitions »). Fichiers parus le 18 septembre 2025, téléchargés de nouveau le 8 décembre 2026 : extraits et empreintes dans sources/insee/ (voir LISEZMOI)."
     },
     "drees_es2026_conso": {
       "libelle": "DREES — Les établissements de santé, édition 2026, fiche 24",

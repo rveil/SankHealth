@@ -1,0 +1,32 @@
+# Insee — Ésane 2023 et tableau des entrées-sorties 2023 — extraits
+
+Extraits, sans modification des valeurs, de fichiers publiés par l'Insee sur `www.insee.fr`, téléchargés le 8 décembre 2026 par requête HTTPS directe. Ils servent au contrôle des profils d'emploi (`outils/profils-emploi.mjs`, `data/emploi.json`) et à la proposition de source pour la part importée des médicaments (`docs/controles/2026-12-08.md`).
+
+## `esane-2023-caracteristiques-extrait.csv`
+
+- publication : « Principales caractéristiques des entreprises en 2023 » (Ésane 2023, année 2023), parue le 18 septembre 2025 ;
+- page : https://www.insee.fr/fr/statistiques/8611562 ; fichier : https://www.insee.fr/fr/statistiques/fichier/8611562/DD_esane23m23ep_caracteristiques.xlsx ;
+- empreinte SHA-256 du fichier téléchargé : `566d44b2d794e1432e328ac5fcaa1e74499db3d0ea45222a43df16938d7de8b7` ;
+- contenu de l'extrait : ligne d'en-tête (ligne 12 de la feuille `princ_caract`) et lignes des sous-classes utilisées (4773Z, 4774Z, 4778A, 8610Z, 8621Z, 8622 et ses trois sous-classes, 8623Z, 8690A, 8690B, 8690D, 8690E), précédées de leur numéro de ligne dans la feuille ; valeurs en millions d'euros, effectifs en ETP ; séparateur « ; » ;
+- empreinte SHA-256 de l'extrait : `a14c9d514700a80530a7a006e768f414a305e46483574a9603978da8afc5a601`.
+
+## `esane-2023-cr-groupes-extrait.csv`
+
+- publications : « Compte de résultat des entreprises en 2023 — Secteur Q — Santé humaine et action sociale » (https://www.insee.fr/fr/statistiques/8611630) et « — Secteur G — Commerce ; réparation d'automobiles et de motocycles » (https://www.insee.fr/fr/statistiques/8611612), parues le 18 septembre 2025 ;
+- fichiers : `CR_NV_25_Sante_humaine_action_sociale_niveau_groupe_23m23.xlsx` (SHA-256 `cca88344d476279b89926ce41b9f6564e9f472b894342a6e56fab717dfc26ffa`) et `CR_NV_16_Commerce_reparation_d_automobiles_et_de_motocycles_niveau_groupe_23m23.xlsx` (SHA-256 `22560e93d7a5c4bbe6e30b572639da9bae38b079432979a882d27811f822c75d`), sous `https://www.insee.fr/fr/statistiques/fichier/<page>/` ;
+- contenu de l'extrait : toutes les lignes du compte de résultat (à partir de la ligne 7, en-tête des groupes), pour les colonnes des groupes 861, 862 et 869 (secteur Q) puis 464 et 477 (secteur G), précédées du numéro de ligne ; en millions d'euros ;
+- empreinte SHA-256 de l'extrait : `24008e31499e902dcf33dc301ecbbaffbbd1386eb87ac3f4b9ce94363dc7e9bf`.
+
+Contrôle du 8 décembre 2026 : les 130 valeurs d'entrée recopiées dans `outils/profils-emploi.mjs` (`ESANE` : chiffre d'affaires, valeur ajoutée, frais de personnel, EBE, résultat courant avant impôts, ETP, numéro de ligne ; `GROUPES` : postes b, c, e, f, g, locations, crédit-bail, h, i, j, k, m, n, EBE) sont identiques aux cellules des fichiers. Seul écart, de libellé : la sous-classe 8622 s'intitule « Activité des médecins spécialistes » ; le script y ajoute « (8622A à C) ».
+
+## `tes-38-2023-produit-cf-extrait.txt`
+
+- publication : « Tableaux de synthèse : TES et TEE en 2025 » (comptes nationaux annuels, base 2020), parue le 5 août 2026 ;
+- page : https://www.insee.fr/fr/statistiques/8988861 ; fichier : https://www.insee.fr/fr/statistiques/fichier/8988861/TES_38_2023_fr.xlsx (tableau des entrées-sorties 2023, niveau 38, en millions d'euros) ;
+- empreinte SHA-256 du fichier téléchargé : `9c6e730b924c18fd8ddba6d29d2c40d00e9729227c95ed6f59de489c1cfef658` ;
+- contenu de l'extrait : titres et en-têtes des feuilles « TRP » (tableau des ressources en produits) et « TEF » (tableau des emplois finals), puis la ligne du produit CF « Industrie pharmaceutique », cellule par cellule (référence de cellule = valeur) ; le classeur n'est pas lisible par openpyxl (feuille de style non conforme) : les cellules ont été lues directement dans le XML du classeur ;
+- empreinte SHA-256 de l'extrait : `250426cefaf0810bcdbba4a5ce5908e96fddd305aa16783e9366f0acc7f49aff`.
+
+## Conditions de réutilisation
+
+Mentions légales du site de l'Insee (https://www.insee.fr/fr/information/2008466, consultées le 8 décembre 2026), rubrique « Propriété intellectuelle et liens » : « Sauf mention contraire, les informations publiques diffusées sur ce site (données, bases de données, publications, fichiers téléchargeables) sont mises à disposition sous la Licence Ouverte / Open Licence version 2.0 (Etalab). Cette licence autorise la réutilisation libre, y compris à des fins commerciales, sous réserve de mentionner la source sous la forme « Source : Insee », de mentionner la date de dernière mise à jour des données lorsque celle-ci est connue et de ne pas altérer le sens des informations ou induire en erreur quant à leur interprétation. »
