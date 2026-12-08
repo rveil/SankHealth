@@ -47,6 +47,10 @@ Inventaire : 16 points en quatre séries (données et méthodes ; sources et lib
 | 8 déc. 2026 | Exercice coordonné : prise en charge des cotisations des centres 2025 (non publiée), part de 2024 reconduite | 0.32.0 | Validé tel quel | Rien. |
 | 8 déc. 2026 | Exercice coordonné : aide à l'installation et rémunération spécifique des centres médicaux et polyvalents retirées du mode « ROSP et contrats » des généralistes | 0.32.0 | Validé tel quel | Rien. |
 | 8 déc. 2026 | Exercice coordonné : part de l'État (0,9 %, DREES 2024) appliquée aux seuls actes des centres | 0.32.0 | Validé tel quel | Rien. |
+| 8 déc. 2026 | Exercice coordonné : surplus des accords MSP et CPTS (montants versés moins la part DREES des médecins) retiré des contrats des infirmiers, kinésithérapeutes, sages-femmes et chirurgiens-dentistes, qu'il épuise presque en 2025 | 0.33.0 | Surplus retiré au prorata des « contrats et assimilés » de toutes les professions de ville, médecins compris (après retrait des centres) ; trésorerie des CPTS (IGAS n° 2026-037R, p. 34) citée comme indice qu'une partie de l'accord ne finance pas des soins | À faire : retrait du surplus étendu aux contrats des généralistes et des spécialistes ; contrôle de non-négativité par mode et par financeur ; fiche CPTS et point d'écart « à vérifier » : mention de la trésorerie (stock, aval du nœud ; elle ne change pas l'endroit où la DREES compte les versements). |
+| 8 déc. 2026 | Exercice coordonné : séries des montants versés (CPTS de sources différentes selon l'année ; accord MSP 2025 reconduit) | 0.33.0 | CPTS : toute la série en versements d'Open DAMIR (2021 à 2025) ; MSP : non tranché séparément, série inchangée | À faire : lire les fichiers Open DAMIR 2022 et 2023 (environ 12 Go chacun, nature 1927) ; montants de la Cour des comptes (2022) et du Sénat (2023) gardés en repères hors champ. |
+| 8 déc. 2026 | Exercice coordonné : textes réécrits des fiches de la famille, des maisons de santé et des CPTS | 0.33.0 | Reporté | Les `a_valider` restent ; textes à reprendre après la mise en œuvre des deux points ci-dessus, puis à soumettre de nouveau. |
+| 8 déc. 2026 | Exercice coordonné : total de la famille au statut « estimé » | 0.33.0 | Reporté, à trancher après les trois points précédents | Rien pour l'instant. |
 
 ## À faire (session principale)
 
@@ -69,6 +73,9 @@ Suivi : points 1 à 4, 6, 7, 9 et 10 faits en 0.30.0 ; point 8 en 0.29.3 et 0.29
 14. Exercice coordonné : « autres actes » des centres retirés des laboratoires.
 15. Exercice coordonné : captures de la famille régénérées (court « Centres médicaux et polyv. »).
 16. Fiches des régimes : assiette reformulée (« financement par la Sécurité sociale (hors État et collectivités) »).
+17. Exercice coordonné : surplus des accords retiré au prorata des contrats de toutes les professions de ville, médecins compris ; trésorerie des CPTS citée (fiche CPTS, point d'écart).
+18. Exercice coordonné : série des CPTS entièrement en versements d'Open DAMIR (lecture des fichiers 2022 et 2023).
+19. Exercice coordonné : fiches de la famille, des maisons de santé et des CPTS à réécrire en conséquence, puis à soumettre à l'auteur avec le statut du total.
 
 ## Points reportés
 
