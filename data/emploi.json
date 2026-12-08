@@ -42,18 +42,18 @@
     {"id": "agg_autres", "libelle": "Amortissements, résultat", "famille": "autres", "ordre": 5}
   ],
   "parts_importees": {
-    "valeurs": {"bien_medicaments": 0.531731, "bien_dm": 0.55, "bien_consommables": 0.45, "agg_biens_dest": 0.53},
+    "valeurs": {"bien_medicaments": 0.531731, "bien_dm": 0.55, "bien_consommables": 0.55, "agg_biens_dest": 0.54},
     "unite": "part",
     "annee": 2023,
     "statut": "estime",
     "source": "insee_tes_2023",
-    "reference": "Médicaments : Insee, TES 2023 niveau 38, feuille « TRP », ligne CF « Industrie pharmaceutique » (composante 1). Dispositifs médicaux : avis du CESE de 2015, d’après l’étude PIPAME de 2011 (composante 2). Consommables : hypothèse du prototype (composante 3).",
-    "date_controle": null,
-    "methode": "Part de la dépense en biens supposée importée, par type de bien. Médicaments : part des importations dans les ressources du produit « Industrie pharmaceutique » du tableau des entrées-sorties 2023 de l'Insee (composante 1, contrôlée). Dispositifs médicaux : part publiée par le CESE en 2015, d’après l’étude PIPAME de 2011 (composante 2, contrôlée). Consommables : valeur du prototype, sans source (composante 3). La valeur du regroupement « Biens & imports » est la moyenne des trois types de biens pondérée par leurs montants 2023 dans le diagramme (28,1 ; 13,9 et 5,3 Md€), arrondie : 52,8 %, soit 0,53.",
+    "reference": "Médicaments : Insee, TES 2023 niveau 38, feuille « TRP », ligne CF « Industrie pharmaceutique » (composante 1). Dispositifs médicaux et consommables : avis du CESE de 2015, d’après l’étude PIPAME de 2011 (composante 2).",
+    "date_controle": "2026-12-08",
+    "methode": "Part de la dépense en biens supposée importée, par type de bien. Médicaments : part des importations dans les ressources du produit « Industrie pharmaceutique » du tableau des entrées-sorties 2023 de l'Insee (composante 1, contrôlée). Dispositifs médicaux et consommables : part publiée par le CESE en 2015, d’après l’étude PIPAME de 2011 (composante 2, contrôlée). La valeur du regroupement « Biens & imports » est la moyenne des trois types de biens pondérée par leurs montants 2023 dans le diagramme (28,1 ; 13,9 et 5,3 Md€), arrondie : 53,9 %, soit 0,54. Toutes les valeurs reposent sur les deux composantes contrôlées.",
     "fourchette": {
       "bien_medicaments": [0.4, 0.7],
       "bien_dm": [0.45, 0.75],
-      "bien_consommables": [0.3, 0.6],
+      "bien_consommables": [0.4, 0.75],
       "agg_biens_dest": [0.4, 0.7]
     },
     "note": "Importations au sens large : biens fabriqués à l'étranger, quel que soit le circuit de distribution. Les marges de distribution sur ces biens sont comptées chez les distributeurs.",
@@ -70,26 +70,15 @@
         "fourchette": {"bien_medicaments": [0.4, 0.7]}
       },
       {
-        "valeurs": {"bien_dm": 0.55},
+        "valeurs": {"bien_dm": 0.55, "bien_consommables": 0.55},
         "unite": "part",
         "annee": 2023,
         "statut": "estime",
         "source": "cese_2015_dm",
-        "reference": "Avis du CESE, p. 24 du PDF (p. 22 de l’avis) : « 55 % des dispositifs médicaux sont importés », d’après l’étude PIPAME de 2011 (ministère de l’Économie et des Finances).",
+        "reference": "Avis du CESE, p. 24 du PDF (p. 22 de l’avis) : « 55 % des dispositifs médicaux sont importés », d’après l’étude PIPAME de 2011 (ministère de l’Économie et des Finances) ; appliquée aux dispositifs médicaux et aux consommables.",
         "date_controle": "2026-12-08",
-        "methode": "Part des dispositifs médicaux importés publiée par le CESE (2015), qui reprend l’étude PIPAME de 2011 (données de la fin des années 2000), appliquée à 2023. Hypothèses : la part n’a pas changé depuis, et elle porte sur la consommation française de dispositifs médicaux (l’avis ne précise ni l’unité ni le champ). Fourchette large : 45 à 75 %.",
-        "fourchette": {"bien_dm": [0.45, 0.75]}
-      },
-      {
-        "valeurs": {"bien_consommables": 0.45},
-        "unite": "part",
-        "annee": 2023,
-        "statut": "estime",
-        "source": "prototype",
-        "reference": "",
-        "date_controle": null,
-        "methode": "Valeur centrale du prototype, sans source, bornée par une fourchette large (30 à 60 %). Les consommables (dispositifs non stériles à usage unique, fournitures de laboratoire et de diagnostic in vitro, fournitures médicales) sont pour l’essentiel des dispositifs médicaux : la part de 55 % publiée par le CESE pour l’ensemble des dispositifs pourrait leur être appliquée, mais aucune source ne la donne pour eux seuls. Le tableau des entrées-sorties de l’Insee ne les isole pas.",
-        "fourchette": {"bien_consommables": [0.3, 0.6]}
+        "methode": "Part des dispositifs médicaux importés publiée par le CESE (2015), qui reprend l’étude PIPAME de 2011 (données de la fin des années 2000), appliquée à 2023. Elle vaut aussi pour les consommables (dispositifs non stériles à usage unique, fournitures de laboratoire et de diagnostic in vitro, fournitures médicales), qui sont pour l’essentiel des dispositifs médicaux : aucune source ne donne leur part à part (décision de l’auteur, 8 décembre 2026 ; le prototype retenait 45 %). Hypothèses : la part n’a pas changé depuis la fin des années 2000, et elle porte sur la consommation française (l’avis ne précise ni l’unité ni le champ). Fourchettes larges : 45 à 75 % pour les dispositifs, 40 à 75 % pour les consommables.",
+        "fourchette": {"bien_dm": [0.45, 0.75], "bien_consommables": [0.4, 0.75]}
       }
     ]
   },
