@@ -24,5 +24,5 @@ Propositions écartées ou reportées, avec la raison : `docs/arbitrages.md`, se
 - Typographie française dans les textes lus par le lecteur. Aucun montant ni pourcentage écrit à la main dans le Lisez-moi, le guide, À propos et le texte fixe des pages.
 - Tests : `node --test` entièrement vert ; ajouter des tests pour toute nouvelle fonction. Vérification visuelle à 1440, 1024, 768 et 390 px : ni erreur de console, ni défilement horizontal, ni libellé tronqué.
 - Ne pas toucher à `data/site.json`, `CITATION.cff` ni `JOURNAL.md`. Proposer dans le compte rendu le texte de l'entrée du journal, avec sa rubrique « À valider par l'auteur ».
-- Ni fonction professionnelle ni adresse électronique dans le dépôt. Commits terminés par les lignes d'attribution demandées par l'environnement ; pas de PR.
+- Ni fonction professionnelle ni adresse électronique dans le dépôt (seule exception : l'alias de la page « Retours », assemblé dans `src/documentation/retours.js`). Commits terminés par les lignes d'attribution demandées par l'environnement ; pas de PR.
 - Rendre compte à la session principale avec send_message : décisions à prendre par l'auteur sous forme de questions fermées (2 à 4 options, option recommandée en tête).

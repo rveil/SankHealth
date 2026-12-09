@@ -61,6 +61,7 @@ Inventaire : 16 points en quatre séries (données et méthodes ; sources et lib
 | 8 déc. 2026 | Statut du total de la famille | 0.33.0 à 0.35.0 | « Calculé » (p21400 et ligne « Structures territoriales » publiés, plus un écart calculé) ; les cinq membres restent « estimés » | À faire : statut du total de la famille passé à « calculé » dans les données. |
 | 8 déc. 2026 | Flux d'emploi de moins de 1 M€ tracés s'ils portent au moins 5 % de leur nœud (motif : CPTS de 2021) | 0.35.1 | Validé | Rien. |
 | 8 déc. 2026 | Feuille de route des fonctionnalités (propositions de l'auteur) | 0.38.0 | Cinq lots retenus : exports, évolution, Explorer, montants par spécialité, dépenses par pathologie ; plus la note de prise en main et d'usages | `docs/lots/`. Lots 1 à 3 enchaînés ; notes des lots 4 et 5 et lot D en parallèle, à partir du 11 décembre 2026 (alerte de quota). |
+| 9 déc. 2026 | Recueil des retours des utilisateurs | 0.38.2 | Page « Retours » : formulaire (type, importance, profil, message, vue d'origine) qui prépare un courriel vers l'alias `+sankhealth` de la boîte de l'auteur ; exception à la règle « aucune adresse électronique dans le dépôt », adresse assemblée au clic ; relevé hebdomadaire par tâche planifiée, synthèse anonymisée dans `docs/retours.md`, courriels mis à la corbeille | Fait en 0.39.0. |
 
 ## À faire (session principale)
 
