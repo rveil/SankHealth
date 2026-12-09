@@ -2,6 +2,19 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.39.0 — 9 décembre 2026
+
+Retours des utilisateurs (demande de l’auteur du 9 décembre 2026).
+
+- **Page « Retours »** dans la documentation (onglet entre « Versions » et « À propos », lien dans le pied du diagramme) : formulaire avec type de retour (erreur ou problème de données, bug, demande d’évolution, question, remarque), importance, profil, message et vue d’origine, remplie depuis le diagramme. Il prépare un courriel que la messagerie de l’utilisateur envoie ; rien n’est envoyé ni stocké par le site. Texte de repli à copier si la messagerie ne s’ouvre pas.
+- **Traitement** décrit sur la page : relevé hebdomadaire, synthèse anonymisée dans `docs/retours.md` (dépôt public), courriel supprimé ensuite ; ni information confidentielle ni donnée de patient.
+- **Adresse** : alias dédié de la boîte de l’auteur, assemblé au clic (exception à la règle « aucune adresse électronique dans le dépôt », `docs/arbitrages.md`).
+- **À propos** : rubriques « Contact » et « Vie privée » mises à jour. Onglet « Guide d’utilisation » renommé « Guide » pour que les huit onglets tiennent sur une ligne.
+- **Tests** : composition du courriel, vue d’origine, contrôle des champs, aucune requête externe, messagerie ouverte une fois, page dans la navigation commune.
+- **À valider par l’auteur** :
+  - libellés des choix du formulaire (types, importance, profils) ;
+  - texte « Ce que deviennent les retours ».
+
 ## 0.38.2 — 8 décembre 2026
 
 Feuille de route (documentation seulement ; site inchangé) : le lot 1 (exports) reprend le cadrage des images PNG et SVG, mal cadrées (ligne de sources coupée à droite, largeur de la fenêtre au lieu de celle du dessin, ni marge ni titre).

@@ -21,9 +21,9 @@ import { SIGNATURE, ADRESSE, citer } from '../src/documentation/citation.js';
 // la mention suivante figure une seule fois, dans la page « À propos ».
 const MENTION = 'Travail réalisé à titre personnel. Il n’engage aucune institution.';
 
-const PAGES = ['lisez-moi.html', 'guide.html', 'sources-et-methodes.html', 'limites.html', 'ecarts.html', 'versions.html', 'a-propos.html'];
+const PAGES = ['lisez-moi.html', 'guide.html', 'sources-et-methodes.html', 'limites.html', 'ecarts.html', 'versions.html', 'retours.html', 'a-propos.html'];
 const FICHIERS_AUTEUR = [...PAGES, 'README.md', 'CITATION.cff', 'JOURNAL.md', 'docs/mise-a-jour.md'];
-const FICHIERS_DOC = [...FICHIERS_AUTEUR, 'assets/documentation.css', 'src/sources-methodes.js', 'src/documentation/page.js', 'src/documentation/rendu.js', 'src/documentation/citation.js'];
+const FICHIERS_DOC = [...FICHIERS_AUTEUR, 'assets/documentation.css', 'src/sources-methodes.js', 'src/documentation/page.js', 'src/documentation/rendu.js', 'src/documentation/citation.js', 'src/documentation/retours.js', 'docs/retours.md'];
 
 const ancres = html => new Set([...html.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]));
 const liens = html => [...html.matchAll(/<a\s[^>]*href="([^"]+)"/g)].map(m => m[1]);
@@ -148,7 +148,7 @@ test('aucune adresse électronique, aucune fonction ni employeur, aucun identifi
 
 test('aucun montant écrit à la main dans les textes de la documentation', () => {
   // depuis la version 0.28.0, aussi le texte fixe de la page « Écarts et incohérences » (ses montants sont lus dans data/ecarts.json)
-  for (const p of ['lisez-moi.html', 'guide.html', 'a-propos.html', 'ecarts.html']) {
+  for (const p of ['lisez-moi.html', 'guide.html', 'a-propos.html', 'ecarts.html', 'retours.html']) {
     const t = sansBalises(lireTexte(p));
     assert.ok(!/\d[\d  ,.]*\s*(Md€|M€|milliards?|millions?)/.test(t), `${p} : montant`);
     assert.ok(!/\d\s*%/.test(t.replace(/100\s*%/g, '')), `${p} : pourcentage écrit à la main`);
@@ -162,7 +162,7 @@ test('versions : site.json, CITATION.cff, JOURNAL.md, composants tiers', () => {
   assert.match(cff, new RegExp(`^date-released: "${site.mise_a_jour}"$`, 'm'));
   assert.match(cff, new RegExp(`^url: "${ADRESSE}"$`, 'm'));
   assert.match(lireTexte('JOURNAL.md'), new RegExp(`^## ${site.version.replace(/\./g, '\\.')} `, 'm'));
-  assert.equal(citer(site), `Raphaël Veil, « Les flux financiers de la santé en France », version ${site.version}, mise à jour le 8 décembre 2026, ${ADRESSE}`);
+  assert.match(citer(site), new RegExp(`^Raphaël Veil, « Les flux financiers de la santé en France », version ${site.version.replace(/\./g, '\\.')}, mise à jour le \\d{1,2} \\p{L}+ \\d{4}, ${ADRESSE.replace(/[.?/]/g, '\\$&')}$`, 'u'));
   // composants tiers de la page « À propos » : mêmes versions que vendor/LISEZMOI.md et axe
   const vendor = lireTexte('vendor/LISEZMOI.md');
   const apropos = lireTexte('a-propos.html');
@@ -215,7 +215,7 @@ test('guide : la démo et les questions de data/parcours.json sont décrites, av
 
 test('l’application renvoie aux pages de documentation et porte la signature', () => {
   const app = lireTexte('src/interface/app.js');
-  for (const p of PAGES) assert.ok(app.includes(`href="${p}"`), `app.js → ${p}`);
+  for (const p of PAGES) assert.ok(app.includes(`href="${p}"`) || (p === 'retours.html' && app.includes("href=${'retours.html'")), `app.js → ${p}`);
   assert.ok(lireTexte('src/interface/limites.js').includes('href="sources-et-methodes.html"'));
   const T = lireJson('data/textes.json').pied_de_page;
   assert.equal(T.signature, SIGNATURE);
@@ -393,8 +393,8 @@ test('application : pied signé avec liens de documentation, signature dans les 
       assert.ok(texte.includes(SIGNATURE), nom + ' : signature');
       assert.ok(!texte.includes(MENTION) && !/médecin|titre personnel/.test(texte), nom + ' : pied : le nom seul');
       assert.match(texte, /Version \d+\.\d+\.\d+/);
-      for (const [lib, href] of [['Lisez-moi', 'lisez-moi.html'], ['Guide', 'guide.html'], ['Sources et méthodes', 'sources-et-methodes.html'], ['Limites', 'limites.html'], ['Écarts et incohérences', 'ecarts.html'], ['Versions', 'versions.html'], ['À propos', 'a-propos.html']]) {
-        assert.equal(await pied.locator(`a[href="${href}"]`, { hasText: lib }).count(), 1, `${nom} : lien ${lib}`);
+      for (const [lib, href] of [['Lisez-moi', 'lisez-moi.html'], ['Guide', 'guide.html'], ['Sources et méthodes', 'sources-et-methodes.html'], ['Limites', 'limites.html'], ['Écarts et incohérences', 'ecarts.html'], ['Versions', 'versions.html'], ['Retours', 'retours.html'], ['À propos', 'a-propos.html']]) {
+        assert.equal(await pied.locator(`a[href^="${href}"]`, { hasText: lib }).count(), 1, `${nom} : lien ${lib}`);
       }
       assert.equal(await page.locator('.hf-entete .chapo a[href="lisez-moi.html"]').count(), 1);
       assert.equal(await debordement(page), 0, nom + ' : débordement horizontal');

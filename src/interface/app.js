@@ -1014,7 +1014,7 @@ export class App extends Component {
       <footer class="hf-pied">
         <span class="signature">${pied.signature}</span>
         <nav class="hf-doc" aria-label="Documentation">
-          <a href="lisez-moi.html">Lisez-moi</a><a href="guide.html">Guide</a><a href="sources-et-methodes.html">Sources et méthodes</a><a href="limites.html">Limites</a><a href="ecarts.html">Écarts et incohérences</a><a href="versions.html">Versions</a><a href="a-propos.html">À propos</a>
+          <a href="lisez-moi.html">Lisez-moi</a><a href="guide.html">Guide</a><a href="sources-et-methodes.html">Sources et méthodes</a><a href="limites.html">Limites</a><a href="ecarts.html">Écarts et incohérences</a><a href="versions.html">Versions</a><a href=${'retours.html' + (ecrireEtat(S, M) ? '?depuis=' + encodeURIComponent(ecrireEtat(S, M)) : '')}>Retours</a><a href="a-propos.html">À propos</a>
         </nav>
         <span class="infos">
           <span>Version ${site.version}</span>

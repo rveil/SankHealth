@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Retours — Les flux financiers de la santé en France</title>
+  <meta name="description" content="Signaler une erreur, un problème de données ou un bug, poser une question, proposer une évolution : formulaire de retour à l’auteur.">
+  <meta name="author" content="Raphaël Veil">
+  <link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/polices.css">
+  <link rel="stylesheet" href="assets/documentation.css">
+  <script type="module" src="src/documentation/page.js"></script>
+  <script type="module" src="src/documentation/retours.js"></script>
+</head>
+<body>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+  <header class="doc-entete">
+    <div class="doc-entete-interieur">
+      <div class="doc-marque">
+        <span class="surtitre">Les flux financiers de la santé en France · Documentation</span>
+        <a class="doc-retour" href="index.html">← Retour au diagramme</a>
+      </div>
+      <nav class="doc-nav" aria-label="Documentation"><ul><li><a href="lisez-moi.html">Lisez-moi</a></li><li><a href="guide.html">Guide</a></li><li><a href="sources-et-methodes.html">Sources et méthodes</a></li><li><a href="limites.html">Limites</a></li><li><a href="ecarts.html">Écarts et incohérences</a></li><li><a href="versions.html">Versions</a></li><li><a href="retours.html" aria-current="page">Retours</a></li><li><a href="a-propos.html">À propos</a></li></ul></nav>
+    </div>
+  </header>
+  <main id="contenu">
+    <h1>Retours</h1>
+    <p class="chapo">Une erreur dans un chiffre, un problème de données, un bug, une question, une idée d’évolution : ce formulaire prépare un courriel à l’auteur, que votre messagerie envoie.</p>
+
+    <form id="retour" class="formulaire" novalidate>
+      <fieldset>
+        <legend>Type de retour</legend>
+        <label><input type="radio" name="type" value="Erreur ou problème de données" required> Erreur ou problème de données</label>
+        <label><input type="radio" name="type" value="Bug ou affichage"> Bug ou affichage</label>
+        <label><input type="radio" name="type" value="Demande d’évolution"> Demande d’évolution</label>
+        <label><input type="radio" name="type" value="Question"> Question</label>
+        <label><input type="radio" name="type" value="Remarque"> Remarque</label>
+      </fieldset>
+
+      <div class="champ">
+        <label for="priorite">Importance pour vous</label>
+        <select id="priorite" name="priorite">
+          <option value="">Non précisée</option>
+          <option>Bloquante (chiffre faux, page inutilisable)</option>
+          <option>Importante</option>
+          <option>Mineure</option>
+        </select>
+      </div>
+
+      <div class="champ">
+        <label for="profil">Vous êtes</label>
+        <select id="profil" name="profil">
+          <option value="">Non précisé</option>
+          <option>Assurance Maladie</option>
+          <option>Autre organisme de protection sociale</option>
+          <option>Administration ou agence publique</option>
+          <option>Professionnel de santé ou établissement</option>
+          <option>Recherche, enseignement ou presse</option>
+          <option>Autre</option>
+        </select>
+      </div>
+
+      <div class="champ">
+        <label for="message">Votre message <span class="requis">(obligatoire)</span></label>
+        <textarea id="message" name="message" rows="7" required aria-describedby="message-aide"></textarea>
+        <p id="message-aide" class="aide">Pour un chiffre : la vue, l’année et le nœud concernés, et la source qui vous paraît juste.</p>
+      </div>
+
+      <div class="champ">
+        <label for="vue">Vue concernée</label>
+        <input id="vue" name="vue" type="text" readonly aria-describedby="vue-aide">
+        <p id="vue-aide" class="aide">Remplie automatiquement quand vous venez du diagramme ; vous pouvez la laisser vide.</p>
+      </div>
+
+      <p class="erreur-formulaire" id="erreur" role="alert" hidden></p>
+      <p><button type="submit" class="bouton">Préparer le courriel</button></p>
+      <div id="repli" class="note" hidden>
+        <p>Si votre messagerie ne s’est pas ouverte, copiez ce texte et envoyez-le à l’adresse <strong id="repli-adresse"></strong> :</p>
+        <pre id="repli-texte" tabindex="0"></pre>
+        <p><button type="button" class="bouton secondaire" id="copier">Copier le texte</button> <span id="copie-etat" role="status"></span></p>
+      </div>
+    </form>
+
+    <h2 id="suite">Ce que deviennent les retours</h2>
+    <p>Les courriels arrivent dans la boîte de l’auteur. Chaque semaine, ils sont relus et reportés sous forme de synthèse anonymisée (type, importance, profil, résumé reformulé, suite donnée) dans le fichier <a href="https://github.com/rveil/SankHealth/blob/main/docs/retours.md">docs/retours.md</a> du dépôt, qui est public ; le courriel est ensuite supprimé. Les corrections qui en découlent figurent dans les <a href="versions.html">Versions</a>.</p>
+    <div class="note">
+      <p>N’indiquez ni information confidentielle, ni donnée concernant un patient. Votre nom et votre adresse ne sont jamais publiés ; ils servent seulement à vous répondre si besoin. Pour faire supprimer un retour, écrivez à la même adresse.</p>
+    </div>
+    <p>Avec un compte GitHub, vous pouvez aussi ouvrir une « issue » publique dans le <a href="https://github.com/rveil/SankHealth/issues">dépôt du site</a>.</p>
+
+  </main>
+  <footer class="doc-pied">
+    <div class="doc-pied-interieur">
+      <p>Raphaël Veil</p>
+      <p>Version <span data-donnee="version">—</span> · mise à jour le <span data-donnee="mise-a-jour-longue">—</span></p>
+    </div>
+  </footer>
+</body>
+</html>
