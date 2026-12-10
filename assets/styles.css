@@ -261,6 +261,15 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 .hf-reperes-table th[scope=row], .hf-reperes-table thead th:first-child { text-align: left; font-weight: 600; }
 .hf-reperes-table td:last-child, .hf-reperes-table thead th:last-child { text-align: left; color: var(--muted); }
 .hf-reperes-table tr.annee-vue th, .hf-reperes-table tr.annee-vue td { background: var(--accentSoft); }
+.hf-honoraires-table { font-size: 12px; }
+.hf-honoraires-table th, .hf-honoraires-table td { padding: 4px 3px; }
+.hf-honoraires-table th:first-child { padding-left: 0; }
+.hf-honoraires-table td:last-child { text-align: right; color: inherit; padding-right: 0; }
+.hf-honoraires-table thead th { text-transform: none; letter-spacing: 0; font-size: 11px; white-space: normal; vertical-align: bottom; }
+.hf-honoraires-table td { white-space: nowrap; }
+.hf-honoraires-table thead th:last-child { text-align: right; }
+.hf-honoraires-table th[scope=row] { font-weight: 500; }
+.hf-honoraires-table .hf-etiquette-mode { display: block; font-size: 11px; color: var(--muted); font-weight: 400; }
 .hf-organismes-table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin: 6px 0; }
 .hf-organismes-table th, .hf-organismes-table td { padding: 5px 6px; border-bottom: 1px solid var(--line); text-align: right; vertical-align: top; }
 .hf-organismes-table thead th { font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }

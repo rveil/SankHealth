@@ -634,8 +634,18 @@
       "titre": "Professionnels de santé libéraux : montants des honoraires par territoire (département, région)",
       "edition": "jeu « honoraires », mis à jour le 28 octobre 2026 (données 2025 ajoutées le 12 octobre 2026)",
       "url": "https://data.ameli.fr/api/explore/v2.1/catalog/datasets/honoraires/exports/csv?use_labels=false",
-      "date_consultation": "2026-12-07",
-      "note": "Lignes France entière (région 99, département 999) des médecins, 2021 à 2025 : honoraires sans dépassement et dépassements, en euros ; extrait conservé dans sources/assurance-maladie-honoraires/ (voir LISEZMOI, avec l’adresse de l’export et l’empreinte du fichier complet). Statistiques agrégées publiques issues du SNDS, publiées par l’Assurance Maladie ; aucun accès à la base. Sert aux parts des généralistes MEP et hors MEP de 2021 à 2023 et au rapprochement avec les comptes de la santé. Licence : Open Database License (ODbL) 1.0, d’après la fiche du jeu."
+      "date_consultation": "2026-12-08",
+      "consultations": ["2026-12-07", "2026-12-08"],
+      "note": "Lignes France entière (région 99, département 999) des médecins, 2021 à 2025 : honoraires sans dépassement et dépassements, en euros ; extrait conservé dans sources/assurance-maladie-honoraires/ (voir LISEZMOI, avec l’adresse de l’export et l’empreinte du fichier complet). Statistiques agrégées publiques issues du SNDS, publiées par l’Assurance Maladie ; aucun accès à la base. Sert aux parts des généralistes MEP et hors MEP de 2021 à 2023 et au rapprochement avec les comptes de la santé. Consultation du 8 décembre 2026 : extrait toutes professions, France entière, 2021 à 2025 (sources/data-ameli/extraits/, voir LISEZMOI), qui sert aux honoraires par professionnel libéral des fiches (data/perspective.json, honoraires_liberaux). Licence : Open Database License (ODbL) 1.0, d’après la fiche du jeu."
+    },
+    "ameli_demographie_liberaux": {
+      "libelle": "Assurance Maladie — Effectifs des professionnels de santé libéraux par type d’exercice (data.ameli.fr)",
+      "organisme": "Caisse nationale de l’Assurance Maladie (Cnam)",
+      "titre": "Professionnels de santé libéraux : effectifs par type d’exercice libéral (exclusif, mixte)",
+      "edition": "jeu « demographie-exercices-liberaux », mis à jour le 12 octobre 2026",
+      "url": "https://data.ameli.fr/api/explore/v2.1/catalog/datasets/demographie-exercices-liberaux/exports/csv?use_labels=false&delimiter=%3B",
+      "date_consultation": "2026-12-08",
+      "note": "Lignes France entière, 2020 à 2025, toutes catégories de professionnels : effectifs libéraux exclusifs et mixtes au 31 décembre, ayant perçu au moins un euro d’honoraires ; extrait conservé dans sources/data-ameli/extraits/ (voir LISEZMOI, avec l’empreinte du fichier complet). Statistiques agrégées publiques issues du SNDS, publiées par l’Assurance Maladie ; aucun accès à la base. Sert au dénominateur des honoraires par professionnel libéral des fiches. Licence : Open Database License (ODbL) 1.0, d’après la fiche du jeu."
     },
     "drees_es2023_f07": {
       "libelle": "DREES — Les établissements de santé en 2021, fiche 7 « La situation économique et financière des hôpitaux publics »",

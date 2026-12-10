@@ -56,4 +56,4 @@ Les scripts utilisent `curl` pour les transferts (le client HTTP de Python n'a p
 
 ## Usage
 
-Aucun outil ni test du site ne lit ces fichiers. Pour intégrer un chiffre au modèle, voir les propositions du § 5 de `docs/recherche/data-ameli.md` : elles supposent l'accord de l'auteur et la vérification de la licence.
+Deux extraits servent au site depuis le lot 4 (décembre 2026) : `honoraires-france-2021-2025-toutes-professions.csv` et `effectifs-exercices-liberaux-france-2020-2025.csv`, repris dans `data/perspective.json` (`honoraires_liberaux`, `effectifs_liberaux` : honoraires par professionnel libéral des fiches, pédicures-podologues exclus) ; `tests/perspective.test.mjs` vérifie que les valeurs du site sont celles des extraits. Les autres fichiers ne sont lus par aucun outil ni test. Pour intégrer un chiffre au modèle, voir les propositions du § 5 de `docs/recherche/data-ameli.md` : elles supposent l'accord de l'auteur et la vérification de la licence.

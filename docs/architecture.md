@@ -77,7 +77,7 @@ docs/                   cadrage, architecture, captures avant/après
 | `organismes.json` | **Lecture par organisme** (lot 5) : régimes d'assurance maladie obligatoire, caisses, familles d'organismes complémentaires, catégories d'établissements. Chaque montant est dans son champ d'origine, nommé ; les parts et les écarts de champ permettent de le rattacher à un nœud du diagramme. Pas encore lu par le site (phase B). |
 | `nomenclature.json` | Catégories d'offreurs, familles de destinations, nœuds d'écart, périmètres, professions. Pas de chiffre. |
 | `textes.json` | Textes des fiches, note méthodologique, aide, pied de page, panneau « Limites ». |
-| `perspective.json` | Données de mise en perspective (lot 3) : population au 1er janvier, PIB à prix courants, effectifs de professionnels ; correspondances entre offreurs et effectifs. |
+| `perspective.json` | Données de mise en perspective (lot 3) : population au 1er janvier, PIB à prix courants, effectifs de professionnels ; correspondances entre offreurs et effectifs ; honoraires et effectifs des libéraux par spécialité et par profession (Assurance Maladie, lot 4 de décembre 2026 : `honoraires_liberaux`, `effectifs_liberaux`, `categories_liberaux`, `correspondances_honoraires`, `tableaux_honoraires`). |
 | `recherche.json` | Synonymes de la recherche (« kiné », « mutuelles », « IJ »…) reliés aux entités. Pas de chiffre. |
 | `parcours.json` | Lectures guidées : la démo (dix à douze étapes) et les questions d'« Explorer » (une étape) ; chaque étape est un état de l'outil et un texte à gabarits ; une étape de la démo désigne aussi la commande qu'elle met en évidence. Pas de chiffre. |
 | `ecarts.json` | **Écarts et incohérences** (version 0.28.0) : écarts inexpliqués, écarts à vérifier, données non disponibles en ligne ; page `ecarts.html` (§ 3.5). Ses montants sont des enregistrements, hors des chiffres du diagramme. |
@@ -266,7 +266,7 @@ Ainsi, ce qui entre dans un nœud en sort. La fiche d'un offreur concerné et ce
 | `niveaux.js` | `creerNiveaux(donnees, nomenclatures)`, exposé par le modèle (`NIVEAUX`) : `membresAnnee(offreur, année)` (membres, parts, provenance, « Autres », plafond de 12 nœuds), `detaillerGraphe`, `chemin(id)` (fil d'Ariane), `parentDe`, `detailDe(id, périmètre)` (décomposition « composantes » d'un offreur ou d'une famille). |
 | `vue.js` | Graphe de la vue affichée : niveau de détail effectif (détaillé d'office pour une entité ou une profession ; dans la vue isolée, niveau de l'entité), filtres actifs, intermédiaires masqués hors du zoom qui les demande, `grapheDeLaVue(modele, état, année)` (avec `entite` : nœud de l'entité, ou somme de ses descendants quand elle est détaillée), `noeudsDeLEntite`, `intermediairesPossibles` (le zoom d'une vue passerait-il par un intermédiaire ? en-tête « Intermédiaires »). |
 | `filtres.js` | `filtrerGraphe(graphe, contraintes)` : flux passant par des ensembles de nœuds, au prorata (§ 5.1). |
-| `perspective.js` | Mise en perspective d'une entité : rang, financement, évolution, ratios par habitant, par professionnel, part du PIB. |
+| `perspective.js` | Mise en perspective d'une entité : rang, financement, évolution, ratios par habitant, par professionnel, part du PIB ; honoraires par professionnel libéral (`honorairesParProfessionnel` : lignes de la fiche d'un nœud, tableau des spécialités dans celle des médecins spécialistes). |
 | `index-entites.js` | Index des entités par type et recherche (libellés et synonymes). |
 | `comparaison.js` | Écarts par nœud et par flux avec une année de référence ; texte des limites. |
 | `interface/explorer.js` | Fenêtre « Explorer » : questions de lecture, index et recherche au clavier. |
@@ -352,7 +352,9 @@ Sept pages HTML à la racine (`lisez-moi.html`, `guide.html`, `sources-et-method
 
 **Ajouter un synonyme.** Ajouter des `termes` à une entrée de `recherche.json`, ou une entrée avec ses `entites` ; le test vérifie que chaque entité existe.
 
-**Mettre à jour la population, le PIB ou les effectifs.** Modifier les séries `par_annee` de `perspective.json` avec leur `reference`, `provisoires` et `date_controle`, et la source dans le registre. Un effectif est associé à un offreur par `correspondances_effectifs` (`cles` additionnées, `libelle`, `champ`).
+**Mettre à jour la population, le PIB ou les effectifs.** Modifier les séries `par_annee` de `perspective.json` avec leur `reference`, `provisoires` et `date_controle`, et la source dans le registre. Un effectif est associé à un offreur par `correspondances_effectifs` (`cles` additionnées, `libelle`, `champ`, `note` facultative affichée sous le ratio).
+
+**Mettre à jour les honoraires par professionnel libéral.** Refaire les extraits France entière de data.ameli (`sources/data-ameli/`, jeux `honoraires` et `demographie-exercices-liberaux`), puis ajouter l'année dans `honoraires_liberaux` et `effectifs_liberaux` de `perspective.json` (honoraires sans dépassement + dépassements en Md€ ; effectif libéral exclusif + mixte), une clé par catégorie de `categories_liberaux` ; mettre à jour `date_controle` et les consultations des sources `ameli_honoraires` et `ameli_demographie_liberaux`. Un nœud est relié à une ou plusieurs lignes par `correspondances_honoraires` (`cles` additionnées) ; `tableaux_honoraires` désigne le nœud qui affiche le tableau d'un groupe de catégories. `tests/perspective.test.mjs` vérifie les valeurs contre les extraits.
 
 **Publier une version.** Mettre à jour `data/site.json` (`version`, `mise_a_jour`).
 
