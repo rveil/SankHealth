@@ -12,7 +12,7 @@ import { listerEnregistrements, datesConsultation } from '../src/donnees.js';
 import { STATUTS } from '../src/statut.js';
 import { lireExtrait } from '../outils/importer-drees.mjs';
 import {
-  construire, poidsHopitaux, partsGroupes, lireOc, EXTRAIT_OC, ANNEES_OC, NOMS_OC, AME, ANNEES, EDITIONS, BRANCHE, CNAM, REGIMES, TOTAUX_REGIMES, DOTATIONS, INVALIDITE, TOTAL_INVALIDITE,
+  construire, poidsHopitaux, partsGroupes, lireOc, EXTRAIT_OC, ANNEES_OC, NOMS_OC, AME, ANNEES, EDITIONS, BRANCHE, CNAM, REGIMES, TOTAUX_REGIMES, DOTATIONS, INVALIDITE, TOTAL_INVALIDITE, EQUILIBRAGE, CANSSM_REPORT, cleFinancement,
   AUTONOMIE, ATIH, ATIH_2023, CATEGORIES_ATIH, FAMILLES_AMC, POSTES_AMC,
   SPECIALITES_2025, SPECIALISTES_TOTAL, PAGES_F12, GENERALISTES, POIDS_CHR, RECETTES_EPS, COMPOSITION_CHR, groupesFins, FICHES, APHP_CF,
   SPECIALITES_EDITIONS, valeurEdition, totalComparable, AMELI, honorairesAmeli, CLINIQUES_SPECIALISTES_2025, SPECIALISTES_2025_TOTAL, PREVENTION_2026,
@@ -255,6 +255,59 @@ test('transcription : régimes, invalidité, dotations, CNAM, branche maladie et
   for (const a of ANNEES) {
     const t = AUTONOMIE[a], pages = pagesDe(t.source);
     assert.ok(Object.entries(pages).some(([n, p]) => Number(n) === t.page && ligneContient(p, /Dépenses/, t.v)), `${a} autonomie ${t.v}`);
+  }
+});
+
+// Vue financière des régimes (0.40.0) : dotations d'équilibrage par régime et charges de gestion
+// (fiche 4.16, tableau 1), colonne de l'année dans l'édition de l'année.
+test('transcription : dotations d’équilibrage par régime et charges de gestion des charges spécifiques', () => {
+  const premiere = { ccss_2023_09: 2021, ccss_2024_10: 2022, ccss_2025_10: 2023, ccss_2026_10: 2024 };
+  const LIGNES = { cnmss: 'CNMSS', msa_exploitants: 'Régime des exploitants agricoles', cavimac: 'CAVIMAC', enim: 'ENIM', sncf: 'CPRP SNCF', mines: 'CANSSM', crpcen: 'CRPCEN' };
+  const colonne = (ligne, i) => ligne.trim().replace(/^[^\d-]*?(?=-?\d)/, '').split(/\s+/)[i];
+  for (const a of ANNEES) {
+    const e = EDITIONS[a], page = pagesDe(e.source)[e.pages.regimes].split('\n');
+    const i = a - premiere[e.source];
+    const debut = page.findIndex(l => /Transferts d.équilibrage/.test(l)), fin = page.findIndex((l, k) => k > debut && /RESULTAT NET/.test(l));
+    assert.ok(debut > 0 && fin > debut, `${a} : tableau 1`);
+    const bloc = page.slice(debut + 1, fin);
+    for (const [id, v] of Object.entries(EQUILIBRAGE[a].dotations)) {
+      const l = bloc.find(x => x.trim().startsWith(LIGNES[id]));
+      assert.ok(l, `${a} ${LIGNES[id]}`);
+      assert.equal(Number(colonne(l, i)), v, `${a} dotation ${id}`);
+    }
+    // la somme des dotations par régime retrouve leur total publié, à l'arrondi près
+    assert.ok(Math.abs(Object.values(EQUILIBRAGE[a].dotations).reduce((s, x) => s + x, 0) - DOTATIONS[a]) <= 1, `${a} somme des dotations`);
+    const gestion = page.find(l => /CHARGES DE GESTION COURANTE/.test(l));
+    assert.equal(Number(colonne(gestion, i)), EQUILIBRAGE[a].gestion, `${a} gestion`);
+    const canssm = page.find(l => /Dont CANSSM/.test(l));
+    if (EQUILIBRAGE[a].canssm == null) assert.ok(!canssm && CANSSM_REPORT[a], `${a} : gestion de la CANSSM non publiée, reportée`);
+    else assert.equal(Number(colonne(canssm, i)), EQUILIBRAGE[a].canssm, `${a} gestion CANSSM`);
+  }
+});
+
+test('clé de financement des régimes : règle, conservation, mesures écrites dans organismes.json', () => {
+  const O = Object.fromEntries(lireJson('data/organismes.json').organismes.map(o => [o.id, o]));
+  for (const a of ANNEES) {
+    const c = cleFinancement(a);
+    const ids = Object.keys(REGIMES);
+    // identité : la clé totale égale les prestations de la CNAM plus les charges spécifiques hors gestion
+    const total = c.regime_general.cle + ids.reduce((s, id) => s + c[id].cle, 0);
+    const attendu = CNAM[a].prestations + ids.reduce((s, id) => s + c[id].prestations, 0);
+    assert.ok(Math.abs(total - attendu) < 1e-9, `${a} : conservation de la clé`);
+    // gestion retirée : celle de la CANSSM pour les mines, le reste au prorata
+    assert.ok(Math.abs(ids.reduce((s, id) => s + c[id].gestion, 0) - EQUILIBRAGE[a].gestion) < 1e-9, `${a} : toute la gestion retirée`);
+    assert.equal(c.mines.gestion, EQUILIBRAGE[a].canssm ?? EQUILIBRAGE[CANSSM_REPORT[a]].canssm);
+    // régimes sans part financée : salariés agricoles (pas de charges spécifiques), CNMSS et CAVIMAC (couvertes par la dotation)
+    for (const id of ['msa_salaries', 'cnmss', 'cavimac']) assert.ok(Math.abs(c[id].cle) < 1e-9, `${a} ${id}`);
+    for (const id of ['assemblee_nationale', 'senat', 'sncf', 'mines', 'msa_exploitants']) assert.ok(c[id].cle > 0, `${a} ${id}`);
+    // mesure « cle_financement » de chaque régime (Md€), estimée en 2021 (gestion de la CANSSM reportée)
+    for (const id of ['regime_general', ...ids]) {
+      const m = O[id].mesures.find(x => x.objet === 'cle_financement' && x.annee === a);
+      assert.ok(m && Math.abs(m.valeurs.cle - c[id].cle / 1000) < 1e-6, `${a} ${id} : mesure`);
+      assert.equal(m.statut, a === 2021 ? 'estime' : 'calcule', `${a} ${id} : statut`);
+      // la lecture par caisse gestionnaire reste la mesure principale
+      assert.equal(O[id].mesures[0].objet, 'charges_nettes_branche_maladie', `${a} ${id} : mesure principale`);
+    }
   }
 });
 

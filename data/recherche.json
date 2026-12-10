@@ -33,7 +33,6 @@
     {"termes": ["AT-MP", "ATMP", "accidents du travail", "maladies professionnelles", "risques professionnels"], "entites": ["amo_rg_atmp"]},
     {"termes": ["hôpitaux militaires", "service de santé des armées", "SSA", "invalides de guerre", "anciens combattants"], "entites": ["etat_autres"]},
     {"termes": ["CPRP SNCF", "cheminots"], "entites": ["amo_rs_sncf"]},
-    {"termes": ["militaires", "armées"], "entites": ["amo_rs_cnmss"]},
     {"termes": ["IP", "prévoyance", "contrats collectifs"], "entites": ["amc_ip"]},
     {"termes": ["assureurs", "sociétés d’assurance", "compagnies d’assurance"], "entites": ["amc_ea"]},
     {"termes": ["médecin", "médecins", "docteur"], "entites": ["agg_med", "profession.medecins"]},
