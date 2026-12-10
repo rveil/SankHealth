@@ -376,8 +376,9 @@ export function Fiche({ fiche, fermer, app, filtre = null, repliee = false, depl
             ${fiche.fourchette ? html`<div class="chiffre-fourchette hf-num">${fiche.fourchette}</div>` : null}</div>
           <div><div class="chiffre-libelle">${fiche.partLibelle}</div><div class="chiffre hf-num">${fiche.part}</div></div>
         </div>
-        ${zoom ? html`<div class="hf-fiche-actions">
-          <button type="button" class="hf-outil hf-zoomer" title="N’afficher que ses flux et sa décomposition (second clic ou double-clic sur le bloc)" onClick=${() => app.zoomerSur(fiche.id)}>Zoomer</button>
+        ${zoom || app ? html`<div class="hf-fiche-actions">
+          ${zoom ? html`<button type="button" class="hf-outil hf-zoomer" title="N’afficher que ses flux et sa décomposition (second clic ou double-clic sur le bloc)" onClick=${() => app.zoomerSur(fiche.id)}>Zoomer</button>` : null}
+          ${app && app.imprimer ? html`<button type="button" class="hf-outil hf-imprimer-fiche" title="Montants, sources, écarts et mise en perspective ; « Enregistrer en PDF » dans la fenêtre d’impression" onClick=${() => app.imprimer('fiche')}>Imprimer la fiche</button>` : null}
         </div>` : null}
       </div>
       <div class="corps" id="hf-fiche-corps">

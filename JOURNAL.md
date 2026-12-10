@@ -2,6 +2,19 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.41.0 — 11 décembre 2026
+
+Exports (lot 1 de la feuille de route, `docs/lots/lot-1-exports.md`).
+
+- **Classeur Excel de la vue** : six onglets (Lisez-moi, Flux, Nœuds, Séries 2021 à la dernière année avec statut, Sources, Écarts), totaux égaux au diagramme.
+- **Jeu de données complet en JSON**, avec ses métadonnées (statut, source, date de contrôle) ; schéma documenté dans `docs/schema-export-json.md`.
+- **Impression** de la vue (une page A4 paysage) et de la fiche d’un nœud (portrait) ; « Enregistrer en PDF » passe par l’impression du navigateur.
+- **Mode intégrable** (`?integre=1`) : le seul diagramme, avec le lien vers le site et la citation ; code `<iframe>` dans « Partager ». Survol seul, sans fiche ni zoom.
+- **Images PNG et SVG** recadrées sur le dessin : marge régulière, titre (vue, périmètre, année, filtres, comparaison), pied renvoyé à la ligne dans la largeur.
+- **Bibliothèque embarquée** : SheetJS 0.18.5 dans `vendor/xlsx/`, chargée au clic seulement ; le site n’appelle toujours aucun service extérieur. Sa faille connue (CVE-2023-30533) touche la lecture de fichiers, que le site ne fait pas. Le test des domaines tiers admet, pour ce seul fichier, une liste figée d’identifiants d’espaces de noms XML jamais chargés (autorisation de l’auteur du 10 décembre 2026).
+- **Tests** : onglets et totaux pour chaque périmètre et année, relecture du fichier produit, JSON complet, impression, mode intégrable et menu « Partager » à quatre tailles, images cadrées sur neuf cas, empreinte de la bibliothèque.
+- **À valider par l’auteur** : contenu des onglets du classeur (colonnes de « Séries », onglet « Écarts » en texte brut).
+
 ## 0.40.0 — 10 décembre 2026
 
 Régimes d’assurance maladie en vue financière, à la demande de l’auteur (`docs/recherche/regimes-puma.md`). Total de la Sécurité sociale inchangé chaque année.

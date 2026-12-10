@@ -628,3 +628,84 @@ button.hf-pastille { cursor: pointer; }
 button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); }
 .hf-pastille .montant { color: var(--muted); font-weight: 600; margin-left: 2px; }
 .hf-pastille.inactive { border-style: dashed; color: var(--muted); }
+
+/* ---- Message de l'export du classeur (menu « Partager ») ---- */
+.hf-message-export { margin: 4px 6px; max-width: 24em; font-size: 12px; color: var(--muted); }
+
+/* ---- Mode intégrable (version 0.41.0) : le seul diagramme, un pied avec le lien et la citation ---- */
+.hf-impression-entete, .hf-impression-pied, .hf-integre-pied { display: none; }
+.hf-root.integre { height: 100vh; overflow: auto; }
+.hf-root.integre .hf-entete,
+.hf-root.integre .hf-indicateurs,
+.hf-root.integre .hf-outils,
+.hf-root.integre .hf-reglages,
+.hf-root.integre .hf-bandeau,
+.hf-root.integre .hf-legende,
+.hf-root.integre .hf-pied,
+.hf-root.integre .hf-cote,
+.hf-root.integre .hf-evitement { display: none !important; }
+.hf-root.integre .hf-diagramme [data-info] { display: none; }
+.hf-root.integre .hf-principal { flex: 1 1 auto; min-height: 0; }
+.hf-root.integre .hf-scene { flex: 1 1 auto; min-height: 280px; height: auto; }
+.hf-root.integre .hf-integre-pied {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; padding: 6px 16px 7px; flex: none;
+  background: var(--panel); border-top: 1px solid var(--line); font-size: 11.5px; line-height: 1.4; color: var(--muted);
+}
+.hf-integre-pied .titre { font-weight: 600; color: var(--ink); }
+.hf-integre-pied a { color: var(--accent); font-weight: 600; }
+.hf-integre-pied .citation { flex: 1 1 100%; }
+
+/* ---- Impression (version 0.41.0) : « Imprimer la vue » et « Imprimer la fiche » ----
+   « Enregistrer en PDF » passe par l'impression du navigateur. Le script pose la
+   palette claire (state.impression) ; ici, ne reste que ce qui s'imprime. */
+@media print {
+  @page { size: A4 landscape; margin: 12mm; }
+  @page fiche { size: A4 portrait; margin: 14mm; }
+  html, body { background: #fff !important; height: auto !important; overflow: visible !important; }
+  .hf-root, .hf-root.impression { display: block !important; height: auto !important; min-height: 0 !important; overflow: visible !important; padding: 0 !important; background: #fff; color: #1c2530; font-size: 10pt; }
+  .hf-evitement, .hf-entete, .hf-indicateurs, .hf-reglages, .hf-outils, .hf-pied, .hf-infobulle, .hf-voile, .hf-fenetre:not(.hf-panneau),
+  .hf-carte-parcours, .hf-repere, .hf-legende-bouton, .hf-integre-pied { display: none !important; }
+  .hf-impression-entete { display: block; margin: 0 0 4mm; }
+  .hf-impression-entete h2 { font-family: 'Spectral', serif; font-size: 16pt; line-height: 1.2; margin: 0; color: #1c2530; }
+  .hf-impression-entete p { margin: 1mm 0 0; font-size: 10pt; color: #394552; }
+  .hf-impression-pied { display: block; margin-top: 3mm; padding-top: 2mm; border-top: 0.3mm solid #b8bdc4; font-size: 8pt; line-height: 1.35; color: #394552; overflow-wrap: anywhere; }
+  .hf-impression-pied p { margin: 0 0 1mm; }
+  /* une page : le diagramme prend la hauteur que laissent le titre, les bandeaux, la légende et le pied */
+  .hf-principal { display: flex !important; flex-direction: column; height: 166mm; overflow: hidden; }
+  .hf-principal > * { flex: none; }
+  .hf-scene { display: flex !important; flex: 1 1 0 !important; height: auto !important; min-height: 45mm !important; }
+  .hf-diagramme { display: block !important; position: relative; flex: 1 1 auto; width: 100% !important; height: auto !important; overflow: visible; break-inside: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .hf-diagramme > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hf-diagramme [data-info] { display: none; }
+  .hf-cote { display: none !important; }
+  .hf-bandeau { padding: 1.5mm 2mm; margin: 0 0 2mm; font-size: 8.5pt; border: 0.3mm solid #b8bdc4; border-radius: 1mm; break-inside: avoid; }
+  .hf-bandeau .hf-ariane button { color: #1c2530; text-decoration: none; }
+  .hf-legende { display: block !important; position: static; border: 0; padding: 2mm 0 0; background: none; break-inside: avoid; }
+  .hf-legende-tete { display: block; font-size: 8.5pt; }
+  .hf-legende, .hf-legende * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .hf-legende-tete .titre, .hf-legende-tete .element { display: inline; margin-right: 3mm; }
+  .hf-legende .hf-sources { display: none !important; } /* repris dans le pied imprimé */
+  .hf-legende-detail { display: block !important; font-size: 8pt; line-height: 1.35; }
+  .hf-legende-detail .section { margin: 0.5mm 0; }
+  .hf-legende .methodo { margin: 1mm 0 0; font-size: 7.5pt; }
+  .hf-legende a { color: inherit; text-decoration: none; }
+
+  /* fiche d'un bloc : seule la fiche, sur une page portrait */
+  .hf-root.impression-fiche { page: fiche; }
+  .hf-root.impression-fiche .hf-principal { display: block !important; height: auto; overflow: visible; }
+  .hf-root.impression-fiche .hf-scene { display: block !important; }
+  .hf-root.impression-fiche .hf-diagramme,
+  .hf-root.impression-fiche .hf-legende,
+  .hf-root.impression-fiche .hf-bandeau { display: none !important; }
+  .hf-root.impression-fiche .hf-cote { display: block !important; position: static !important; width: auto !important; contain: none !important; border: 0 !important; background: none !important; }
+  .hf-root.impression-fiche .hf-fenetre.hf-panneau { position: static !important; display: block !important; width: auto !important; height: auto !important; max-height: none !important; overflow: visible !important;
+    border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: none !important; font-size: 10pt; }
+  .hf-root.impression-fiche .hf-panneau .corps { display: block !important; padding: 0 !important; }
+  .hf-root.impression-fiche .hf-panneau .tete { padding: 0 0 3mm !important; }
+  .hf-root.impression-fiche .hf-panneau .chiffres > div { display: block !important; }
+  .hf-root.impression-fiche .hf-fiche-boutons, .hf-root.impression-fiche .hf-fiche-actions { display: none !important; }
+  .hf-root.impression-fiche .hf-panneau h2 { font-size: 15pt; }
+  .hf-root.impression-fiche .hf-panneau a { color: inherit; text-decoration: none; }
+  .hf-root.impression-fiche .hf-panneau a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 7.5pt; overflow-wrap: anywhere; }
+  .hf-root.impression-fiche .hf-panneau section, .hf-root.impression-fiche .hf-panneau .ecart { break-inside: avoid; }
+}

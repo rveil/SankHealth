@@ -286,18 +286,22 @@ test('clavier, tableau des flux, exports, présentation, légende', { skip: SAUT
       assert.match(texte, /<svg[^>]+xmlns="http:\/\/www\.w3\.org\/2000\/svg"/);
       assert.match(texte, /@font-face/);
       assert.match(texte, /Hôpitaux publics/);
-      assert.match(texte, /Sources.{1,8}DREES \(édition \d{4}\), CCSS, .* autres organismes \(voir «.Sources et méthodes.»\)/);
-      if (PROV) assert.match(texte, /données provisoires/, 'caractère provisoire dans l’image exportée');
-      assert.match(texte, /translate\(0,0\) scale\(1\)/);
+      // le pied est renvoyé à la ligne : le texte se lit à la suite des lignes
+      const plat = texte.replace(/<style[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+      assert.match(plat, /Sources.{1,8}DREES \(édition \d{4}\), CCSS, .* autres organismes \(voir «.Sources et méthodes.»\)/);
+      if (PROV) assert.match(plat, /données provisoires/, 'caractère provisoire dans l’image exportée');
+      assert.match(plat, /Les flux financiers de la santé en France CSBM/, 'titre : vue, périmètre, année');
+      assert.match(texte, /translate\(-?[\d.]+,-?[\d.]+\) scale\(1\)/);
       assert.ok(!/tabindex/.test(texte));
       const [png] = await Promise.all([page.waitForEvent('download', { timeout: 30000 }), partager(page, /Exporter l.image en PNG/)]);
       assert.equal(png.suggestedFilename(), `sankhealth-csbm-${DEF}.png`);
       const o = fs.readFileSync(await png.path());
       assert.deepEqual([...o.subarray(0, 8)], [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a], 'signature PNG');
       const largeur = o.readUInt32BE(16), hauteur = o.readUInt32BE(20);
-      const vb = (await page.locator('.hf-diagramme svg').getAttribute('viewBox')).split(' ').map(Number);
-      assert.equal(largeur, vb[2] * 2);
-      assert.equal(hauteur, (vb[3] + 48) * 2);
+      // image recadrée sur le dessin : sa taille est celle du SVG exporté, à l'échelle 2
+      const [, w, h] = texte.match(/<svg[^>]*? width="(\d+)" height="(\d+)"/);
+      assert.equal(largeur, Number(w) * 2);
+      assert.equal(hauteur, Number(h) * 2);
     });
 
     await t.test('mode présentation : bouton et raccourci', async () => {
