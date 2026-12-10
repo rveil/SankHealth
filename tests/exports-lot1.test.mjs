@@ -1,4 +1,4 @@
-// Lot 1 (version 0.40.0) — exports : classeur Excel, jeu de données JSON,
+// Lot 1 (version 0.41.0) — exports : classeur Excel, jeu de données JSON,
 // impression, mode intégrable, cadrage des images PNG et SVG.
 
 import test from 'node:test';
@@ -136,7 +136,7 @@ test('JSON : le schéma documenté décrit chaque fichier et la version du sché
 test('cadrage : retour à la ligne dans la largeur, adresse comprise', () => {
   const mesure = t => 6 * t.length;
   const adresse = 'http://127.0.0.1:40625/SankHealth/?perimetre=ondam&annee=2025&financeur=secu&detail=fin,off,dest&comparer=2023';
-  const texte = `Sources : DREES (édition 2026), CCSS, ATIH · ${adresse} · version 0.40.0`;
+  const texte = `Sources : DREES (édition 2026), CCSS, ATIH · ${adresse} · version 0.41.0`;
   for (const largeur of [300, 480, 800]) {
     const lignes = decouper(texte, largeur, mesure);
     assert.ok(lignes.every(l => mesure(l) <= largeur), `largeur ${largeur} : ${lignes.map(l => l.length)}`);

@@ -191,7 +191,7 @@ export function lireEtat(chaine, modele, parcours = [], organismes = []) {
   // bloc sélectionné dans le zoom : identifiant connu, autre que le bloc zoomé
   const selection = p.get('selection');
   if (selection && e.isoler && selection !== e.entite && !(FN && FN.transparent(selection)) && (identifiantsConnus(modele).has(selection) || organismes.includes(selection))) e.selection = selection;
-  // mode intégrable (version 0.40.0) : le seul diagramme, pour un <iframe>
+  // mode intégrable (version 0.41.0) : le seul diagramme, pour un <iframe>
   if (p.get('integre') === '1') e.integre = true;
   const comparer = p.get('comparer');
   if (comparer && annees.includes(comparer) && +comparer !== e.year) e.comparer = +comparer;

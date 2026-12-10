@@ -732,7 +732,7 @@ export class App extends Component {
     }
   };
 
-  // ---- Impression (version 0.40.0) ----
+  // ---- Impression (version 0.41.0) ----
   // « Enregistrer en PDF » passe par l'impression du navigateur. Pendant
   // l'impression, la page prend la palette claire (la feuille de style
   // d'impression masque les commandes) ; mode : « vue » (diagramme, bandeaux,
@@ -744,7 +744,7 @@ export class App extends Component {
   avantImpression = () => { if (!this.state.impression) this.setState({ impression: 'vue' }); };
   apresImpression = () => { this.imprimeParBouton = false; if (this.state.impression) this.setState({ impression: null }); };
 
-  // ---- Intégration (version 0.40.0) ----
+  // ---- Intégration (version 0.41.0) ----
   // Adresse de la vue en mode intégrable, et sans (site complet).
   adresseVue(integre) {
     const q = ecrireEtat({ ...this.state, integre, panneau: null, parcours: null, etape: 0, selection: null }, this.props.modele);

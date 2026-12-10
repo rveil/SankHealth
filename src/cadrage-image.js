@@ -1,4 +1,4 @@
-// Cadrage des images exportées (version 0.40.0) : retour à la ligne des textes
+// Cadrage des images exportées (version 0.41.0) : retour à la ligne des textes
 // du titre et du pied dans la largeur de l'image. Sans navigateur (testé sous
 // Node) : la largeur d'un texte est fournie par l'appelant.
 

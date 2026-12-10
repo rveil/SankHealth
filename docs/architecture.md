@@ -41,8 +41,8 @@ src/
   fiches.js             texte et sources de la fiche d'un nœud
   organismes.js         décomposition d'un nœud (financeur ou offreur) par organisme : montant dans son champ, part, montant rapporté, écart de champ, statut (sans navigateur, testé)
   export-csv.js         export des données de la vue (CSV pour tableur français)
-  export-donnees.js     feuilles du classeur Excel de la vue et jeu de données complet en JSON (version 0.40.0 ; schéma : docs/schema-export-json.md)
-  cadrage-image.js      retour à la ligne des textes du titre et du pied des images exportées (version 0.40.0)
+  export-donnees.js     feuilles du classeur Excel de la vue et jeu de données complet en JSON (version 0.41.0 ; schéma : docs/schema-export-json.md)
+  cadrage-image.js      retour à la ligne des textes du titre et du pied des images exportées (version 0.41.0)
   legende.js            légende de la vue affichée
   interface/            composants : app, diagramme, fiche et son panneau latéral, limites,
                         tableau des flux, fenêtre modale, export d'image, couleurs, contrastes
@@ -385,7 +385,7 @@ node --test
 | `fumee` | Si Playwright est installé : chargement depuis un serveur local, aucune requête hors origine, aucune erreur en console, réglages et interactions de l'inventaire (§ 3), toutes les années des données proposées, valeurs du bandeau conformes aux données. Sinon, le test est sauté. |
 | `documentation` | Pages présentes, reliées, sans lien cassé ni ressource tierce ; liens « Essayer » valides ; signature à l'identique ; module « sources et méthodes » ; cohérence des versions ; si Playwright est installé : rendu, accessibilité, impression de la note de lecture (deux pages au plus). |
 | `exports` | Export CSV (format tableur français, cohérence avec les totaux pour chaque année, périmètre et niveau de détail), légende de la vue, calcul des contrastes. |
-| `exports-lot1` | Lot 1 (version 0.40.0) : contenu des onglets du classeur (totaux égaux au graphe, pour chaque périmètre et année), JSON complet et valide, schéma documenté, mode intégrable (adresse, rendu sans en-tête, extrait `<iframe>`), impression de la vue et de la fiche (une page, sans débordement), images cadrées (trois vues, deux largeurs, comparaison, filtre). La bibliothèque du classeur est lue dans `vendor/xlsx/` pour relire les fichiers produits. |
+| `exports-lot1` | Lot 1 (version 0.41.0) : contenu des onglets du classeur (totaux égaux au graphe, pour chaque périmètre et année), JSON complet et valide, schéma documenté, mode intégrable (adresse, rendu sans en-tête, extrait `<iframe>`), impression de la vue et de la fiche (une page, sans débordement), images cadrées (trois vues, deux largeurs, comparaison, filtre). La bibliothèque du classeur est lue dans `vendor/xlsx/` pour relire les fichiers produits. |
 | `usage-en-direct` | Si Playwright est installé : téléphone et tablette (aucun débordement horizontal, réglages, toucher d'un nœud, déplacement et zoom à deux doigts), parcours au clavier, tableau des flux, exports CSV, SVG et PNG, mode présentation, légende, mouvement réduit ; page d'arrivée sur un seul écran d'ordinateur portable, volet replié, étiquettes des filtres, menu « Partager », alignements. |
 | `demo` | Si Playwright est installé : à chaque étape de la démo, halo autour de la commande (à l'ordinateur et au téléphone), volets ouverts, texte « À essayer », mouvement réduit ; zoom sur « Explorer » (saisie progressive, rubrique « Questions », fenêtre non bloquante) ; fiche, vue isolée, détail ; accessibilité de chaque étape dans les deux styles. |
 | `etat`, `filtres`, `perspective`, `comparaison`, `parcours` | Lot 3 : lecture et écriture de l'adresse, valeurs invalides ; conservation et totaux des vues filtrées, prorata ; série, rang, financement, ratios ; index et recherche ; écarts entre années ; démo et questions (états valides, aucun chiffre en dur, commandes désignées connues). |
