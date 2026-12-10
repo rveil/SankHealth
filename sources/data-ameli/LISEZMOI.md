@@ -57,4 +57,9 @@ Les scripts utilisent `curl` pour les transferts (le client HTTP de Python n'a p
 
 ## Usage
 
-Seul l'extrait `depenses-pathologies-tous-niveaux-2021-2024.csv` est lu par le site, au travers de `outils/importer-pathologies.mjs` (qui écrit `data/pathologies.json`) et de `tests/pathologies.test.mjs` (empreinte, recalcul). Licence ODbL : reprise avec attribution (Cnam, data.ameli.fr), sur le précédent des honoraires ; clause de partage dans les mêmes conditions à soumettre au juriste avec les autres clauses de réutilisation. Pour les autres extraits, pour intégrer un chiffre au modèle, voir les propositions du § 5 de `docs/recherche/data-ameli.md` : elles supposent l'accord de l'auteur et la vérification de la licence.
+Trois extraits servent au site :
+
+- `depenses-pathologies-tous-niveaux-2021-2024.csv`, lu par `outils/importer-pathologies.mjs` (qui écrit `data/pathologies.json`) et par `tests/pathologies.test.mjs` (empreinte, recalcul) ;
+- `honoraires-france-2021-2025-toutes-professions.csv` et `effectifs-exercices-liberaux-france-2020-2025.csv`, repris dans `data/perspective.json` depuis le lot 4 (`honoraires_liberaux`, `effectifs_liberaux` : honoraires par professionnel libéral des fiches, pédicures-podologues exclus) ; `tests/perspective.test.mjs` vérifie que les valeurs du site sont celles des extraits.
+
+Licence ODbL : reprise avec attribution (Cnam, data.ameli.fr) ; clause de partage dans les mêmes conditions à soumettre au juriste avec les autres clauses de réutilisation. Les autres fichiers ne sont lus par aucun outil ni test. Pour intégrer un chiffre au modèle, voir les propositions du § 5 de `docs/recherche/data-ameli.md` : elles supposent l'accord de l'auteur et la vérification de la licence.
