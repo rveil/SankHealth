@@ -2,6 +2,12 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.39.1 — 10 décembre 2026
+
+- **Prise en main et usages** (lot D, documentation seulement) : note `docs/prise-en-main.md`, avec la critique de la démo, trois parcours ciblés pour un public interne, le script et le storyboard d’une vidéo de 2 min 30, les publics et les limites, les conditions d’une diffusion interne, les pistes de valorisation et les questions au déontologue.
+- **À propos** : la rubrique « Contact » renvoie désormais à la page « Retours » (correction de la 0.39.0, qui l’annonçait sans l’avoir faite).
+- **À valider par l’auteur** : forme de la démo, forme et priorité des parcours, production de la vidéo, canal des retours internes, date du choix de la licence (questions posées le 10 décembre 2026).
+
 ## 0.39.0 — 9 décembre 2026
 
 Retours des utilisateurs (demande de l’auteur du 9 décembre 2026).
