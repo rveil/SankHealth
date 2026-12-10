@@ -125,6 +125,56 @@ export const REGIMES = {
 export const TOTAUX_REGIMES = { 2021: [17433, 932, 18365], 2022: [17782, 990, 18772], 2023: [17796, 955, 18750], 2024: [17200, 983, 18183], 2025: [17937, 982, 18920] };
 export const DOTATIONS = { 2021: 387, 2022: 404, 2023: 352, 2024: 320, 2025: 326 };
 
+// Vue financière des régimes (version 0.40.0, docs/recherche/regimes-puma.md) :
+// fiche 4.16, tableau 1 « Les charges et les produits spécifiques des
+// (autres) régimes », édition de l'année (même page que le tableau 2) :
+// transferts d'équilibrage versés par le régime général, régime par régime,
+// et charges de gestion courante des charges spécifiques, dont CANSSM (M€).
+// La gestion de la CANSSM n'est pas publiée pour 2021 (rapport de septembre
+// 2023) : la valeur de 2022 (rapport d'octobre 2024) est reportée, le rapport
+// de septembre 2023 décrivant ces charges comme stables de 2020 à 2022.
+export const EQUILIBRAGE = {
+  2021: { dotations: { cnmss: 9, msa_exploitants: 35, cavimac: 1, enim: 15, sncf: 118, mines: 139, crpcen: 69 }, gestion: 344, canssm: null },
+  2022: { dotations: { cnmss: 9, msa_exploitants: 29, cavimac: 1, enim: 23, sncf: 118, mines: 147, crpcen: 76 }, gestion: 344, canssm: 307 },
+  2023: { dotations: { cnmss: 9, msa_exploitants: 2, cavimac: 1, enim: 9, sncf: 124, mines: 128, crpcen: 79 }, gestion: 348, canssm: 311 },
+  2024: { dotations: { cnmss: 9, msa_exploitants: -4, cavimac: 1, enim: 11, sncf: 128, mines: 96, crpcen: 79 }, gestion: 353, canssm: 316 },
+  2025: { dotations: { cnmss: 9, msa_exploitants: 12, cavimac: 2, enim: 15, sncf: 128, mines: 87, crpcen: 74 }, gestion: 357, canssm: 319 },
+};
+export const CANSSM_REPORT = { 2021: 2022 };
+
+// Clé de financement des régimes (blocs du diagramme) : part des prestations
+// de la branche maladie que chaque régime finance lui-même.
+//   - autre régime r : ses charges spécifiques s, moins ses charges de gestion
+//     g (CANSSM pour les mines ; pour les autres, gestion hors CANSSM répartie
+//     au prorata de leurs charges spécifiques, faute de détail publié), soit
+//     ses prestations p = s − g ; la dotation d'équilibrage d reçue du régime
+//     général couvrant ses charges au prorata, le régime finance p × (1 − d/s) ;
+//   - régime général : prestations sociales nettes du compte de la CNAM-Maladie
+//     (droit commun de tous les régimes intégrés, fiche 4.3) plus la part des
+//     dotations qui couvre des prestations, Σ p × d/s.
+// Frais de gestion exclus partout (CNAM comprise). M€ ; renvoie aussi le détail.
+export function cleFinancement(a) {
+  const eq = EQUILIBRAGE[a];
+  const canssm = eq.canssm ?? EQUILIBRAGE[CANSSM_REPORT[a]].canssm;
+  const ids = Object.keys(REGIMES);
+  const spec = id => REGIMES[id][a][1];
+  const sAutres = ids.filter(id => id !== 'mines').reduce((t, id) => t + spec(id), 0);
+  const gAutres = eq.gestion - canssm;
+  const r = {};
+  let dotPrest = 0;
+  for (const id of ids) {
+    const s = spec(id), d = eq.dotations[id] || 0;
+    const g = id === 'mines' ? canssm : s ? gAutres * s / sAutres : 0;
+    const p = s - g;
+    const cle = s ? p * (1 - d / s) : 0;
+    if (s) dotPrest += p * d / s;
+    r[id] = { specifique: s, gestion: g, prestations: p, dotation: d, cle };
+  }
+  r.regime_general = { prestations_cnam: CNAM[a].prestations, dotations_prestations: dotPrest, cle: CNAM[a].prestations + dotPrest };
+  r.canssm = canssm;
+  return r;
+}
+
 // Invalidité « spécifique » de régimes vieillesse classée en branche maladie
 // (fiche 4.16, encadré 1) : charges nettes.
 export const INVALIDITE = {
@@ -779,6 +829,16 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
   }
 
   const organismes = [];
+  // clé de financement des blocs (vue financière, version 0.40.0) : mesure « cle_financement »
+  const refCle = a => `CCSS, rapport de ${EDITIONS[a].rapport}, colonne ${a} : fiche 4.3, ${EDITIONS[a].tabCnam.split(', colonne')[0]}, ligne « Prestations sociales nettes » (p. ${EDITIONS[a].pages.cnam} du PDF) ; fiche 4.16, tableau 1, lignes « Charges de gestion courante »${EQUILIBRAGE[a].canssm == null ? '' : ', « Dont CANSSM »'} et « Transferts d’équilibrage » par régime, et tableau 2, colonne « Spécifique » (p. ${EDITIONS[a].pages.regimes})${EQUILIBRAGE[a].canssm == null ? ` ; gestion de la CANSSM : rapport d’octobre 2024, fiche 4.16, tableau 1, ligne « Dont CANSSM », colonne ${CANSSM_REPORT[a]} (p. ${EDITIONS[CANSSM_REPORT[a]].pages.regimes} du PDF), reportée` : ''}.`;
+  const METHODE_CLE = 'Part des prestations de la branche maladie que le régime finance lui-même (vue financière). Autres régimes : charges spécifiques (fiche 4.16, tableau 2) moins leurs charges de gestion (CANSSM pour les mines ; pour les autres régimes, charges de gestion hors CANSSM réparties au prorata de leurs charges spécifiques, faute de détail publié), multipliées par (1 − dotation d’équilibrage reçue du régime général ÷ charges spécifiques), la dotation étant supposée couvrir prestations et gestion au prorata. Régime général : prestations sociales nettes de la CNAM-Maladie, qui portent les prestations de droit commun de tous les régimes intégrés financièrement (fiche 4.3), plus la part des dotations d’équilibrage qui couvre des prestations des autres régimes. Frais de gestion exclus partout.';
+  const recCle = (a, valeurs) => enr({
+    objet: 'cle_financement', valeurs, unite: 'Md€', annee: a, statut: EQUILIBRAGE[a].canssm == null ? 'estime' : 'calcule', source: EDITIONS[a].source,
+    reference: refCle(a), date_controle: DATE,
+    methode: METHODE_CLE + (EQUILIBRAGE[a].canssm == null ? ` En ${a}, la gestion de la CANSSM n’est pas publiée : valeur de ${CANSSM_REPORT[a]} reportée (le rapport de septembre 2023 la décrit stable de 2020 à 2022), d’où une estimation.` : ''),
+  });
+  const CLES = Object.fromEntries(ANNEES.map(a => [a, cleFinancement(a)]));
+  const mdc = x => r6(x / 1000);
   const champRegime = 'Charges nettes de la branche maladie du régime, en millions d’euros convertis en Md€ : charges de droit commun (« PUMa »), déjà comprises dans les charges nettes de la CNAM, et prestations spécifiques du régime ; hors dotations d’équilibrage. Champ de la Commission des comptes de la sécurité sociale, distinct de la part « Sécurité sociale » de la CSBM.';
 
   const refBase = a => `CCSS, rapport de ${EDITIONS[a].rapport}, colonne ${a} : fiche 4.3, tableau 2, ligne « Charges nettes » (p. ${EDITIONS[a].pages.cnam} du PDF) ; fiche 4.16, tableau 2 (p. ${EDITIONS[a].pages.regimes}) ; fiche 4.16, encadré 1 (p. ${EDITIONS[a].pages.invalidite}).`;
@@ -790,16 +850,18 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
   // Régime général
   organismes.push({
     id: 'regime_general', libelle: 'Régime général (hors régimes distincts listés) et assurés rattachés à la CNAM', court: 'Régime général', type: 'regime',
+    // vue financière (version 0.40.0) : le bloc du diagramme « Régime général et régimes intégrés »
+    // porte aussi le droit commun des régimes intégrés financièrement (mesure « cle_financement »)
     noeuds: ['secu'], noeud_detail: 'amo', caisse: 'cnam',
     champ: 'Reste des charges nettes du compte de la CNAM-Maladie (champ élargi de la PUMa) après déduction des charges « PUMa » des autres régimes de la fiche 4.16 : régime général, sections locales mutualistes, et assurés d’autres régimes rattachés à la CNAM pour le risque maladie (fonctionnaires, Banque de France, etc.). Comprend aussi les transferts aux fonds de l’ONDAM et les charges de gestion de la CNAM, que la source ne ventile pas par régime. Dérivé par soustraction : à lire comme un ordre de grandeur.',
-    note: 'Lecture du champ de la PUMa (le compte de la CNAM retrace les charges de droit commun des autres régimes, équilibrés par dotation ; les charges « PUMa » de la fiche 4.16 en sont donc une part, déjà comprise dans les charges de la CNAM). Le montant obtenu par soustraction contient, en plus des prestations du régime général, les transferts aux fonds de l’ONDAM, les charges de gestion de la CNAM et les prestations des assurés rattachés à la CNAM dont le régime n’est pas listé.',
+    note: 'Lecture du champ de la PUMa (le compte de la CNAM retrace les charges de droit commun des autres régimes, équilibrés par dotation ; les charges « PUMa » de la fiche 4.16 en sont donc une part, déjà comprise dans les charges de la CNAM). Le montant obtenu par soustraction contient, en plus des prestations du régime général, les transferts aux fonds de l’ONDAM, les charges de gestion de la CNAM et les prestations des assurés rattachés à la CNAM dont le régime n’est pas listé. Ce montant est la lecture par caisse gestionnaire ; dans le diagramme, le bloc « Régime général et régimes intégrés » suit la lecture financière : le régime général finance aussi les prestations de droit commun des régimes intégrés financièrement depuis la LFSS pour 2016 (mesure « Clé de financement »).',
     mesures: ANNEES.map(a => enr({
       valeurs: { charges_cnam: md(CNAM[a].charges), puma_autres_regimes: md(base[a].puma), total: md(base[a].rg) },
       unite: 'Md€', annee: a, statut: 'calcule', source: EDITIONS[a].source,
       reference: `CCSS, rapport de ${EDITIONS[a].rapport}, colonne ${a} : fiche 4.3, tableau 2, ligne « Charges nettes » (p. ${EDITIONS[a].pages.cnam} du PDF) ; fiche 4.16, tableau 2, colonne « PUMA », somme des lignes des régimes (p. ${EDITIONS[a].pages.regimes}).`,
       date_controle: DATE,
       methode: 'Charges nettes de la CNAM-Maladie (champ élargi de la PUMa) moins la somme des charges « PUMa » des autres régimes (fiche 4.16, tableau 2). La différence regroupe le régime général stricto sensu et les assurés rattachés à la CNAM pour la maladie ; les transferts aux fonds de l’ONDAM et les charges de gestion de la CNAM y figurent, faute de ventilation publiée.',
-    })),
+    })).concat(ANNEES.map(a => recCle(a, { prestations_cnam: md(CNAM[a].prestations), dotations_prestations: mdc(CLES[a].regime_general.dotations_prestations), cle: mdc(CLES[a].regime_general.cle) }))),
     parts: ANNEES.map(a => recPart(a, base[a].rg / base[a].total, 'Charges du régime ÷ base de répartition de l’année (charges nettes de la CNAM-Maladie + charges spécifiques des autres régimes + invalidité spécifique classée en branche maladie) ; les parts de tous les régimes totalisent 100 %.')),
   });
 
@@ -807,13 +869,14 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
   for (const [id, r] of Object.entries(REGIMES)) {
     organismes.push({
       id, libelle: r.libelle, court: r.court, type: 'regime', noeuds: ['secu'], noeud_detail: 'amo', ...(r.caisse ? { caisse: r.caisse } : {}),
-      champ: champRegime + (r.libelle.startsWith('Assemblée') || r.libelle === 'Sénat' ? ' Prestations spécifiques seulement : les assurés sont rattachés à la CNAM pour le risque maladie de droit commun.' : ''),
+      champ: champRegime + (r.libelle.startsWith('Assemblée') || r.libelle === 'Sénat' ? ' Toutes les charges du régime sont classées « spécifiques » par la Commission des comptes : régime propre de l’assemblée, absent des régimes intégrés financièrement à la CNAM (rapport d’octobre 2026, fiche 5.3, tableau 1).' : ''),
+      note: 'Lecture par caisse gestionnaire (charges « PUMa » et spécifiques servies par le régime). Dans le diagramme, le bloc du régime suit la lecture financière : les charges de droit commun des régimes intégrés financièrement sont financées par le régime général depuis la LFSS pour 2016 ; le régime ne garde que la part de ses prestations spécifiques qu’il finance lui-même, hors gestion (mesure « Clé de financement »).',
       mesures: ANNEES.map(a => enr({
         valeurs: { puma: md(r[a][0]), specifique: md(r[a][1]), total: md(r[a][2]) },
         unite: 'Md€', annee: a, statut: 'officiel', source: EDITIONS[a].source,
         reference: ref(a, 'regimes', `ligne « ${r.ligne} », colonnes « PUMA », « Spécifique » et « Total »`),
         date_controle: DATE,
-      })),
+      })).concat(ANNEES.map(a => { const c = CLES[a][id]; return recCle(a, { specifique: md(c.specifique), gestion: mdc(c.gestion), dotation: md(c.dotation), cle: mdc(c.cle) }); })),
       parts: ANNEES.map(a => recPart(a, (r[a][0] + r[a][1]) / base[a].total, 'Charges du régime (PUMa + spécifique, somme des deux colonnes publiées) ÷ base de répartition de l’année ; les parts de tous les régimes totalisent 100 %.')),
     });
   }

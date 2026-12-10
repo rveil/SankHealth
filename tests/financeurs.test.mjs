@@ -36,10 +36,11 @@ test('données : arborescence décidée, parents connus, identifiants uniques, a
   assert.deepEqual(PARENTS, ['amo', 'amo_rg', 'amo_msa', 'amo_rs', 'etat', 'amc', 'amc_mutuelles', 'amc_ip', 'amc_ea']);
   assert.deepEqual(F.membresAnnee('amo_rg', 2025).tous.map(m => m.id), ['amo_rg_atmp', 'amo_rg_maladie']);
   assert.deepEqual(F.membresAnnee('amo', 2025).tous.map(m => m.id), ['amo_rg', 'amo_msa', 'amo_rs']);
-  assert.deepEqual(F.membresAnnee('amo_msa', 2025).tous.map(m => m.id), ['amo_msa_exploitants', 'amo_msa_salaries']);
-  // clé « PUMa » (0.27.0) : l'Assemblée nationale et le Sénat n'ont pas de charges de droit commun
-  // (leurs assurés sont rattachés à la Cnam) : pas de part, pas de nœud
-  for (const a of ANNEES) assert.deepEqual(F.membresAnnee('amo_rs', a).tous.map(m => m.id), ['amo_rs_sncf', 'amo_rs_cnmss', 'amo_rs_mines', 'amo_rs_crpcen', 'amo_rs_enim', 'amo_rs_ratp', 'amo_rs_cavimac'], `${a}`);
+  // vue financière (0.40.0) : les salariés agricoles, la CNMSS et la CAVIMAC ne financent aucune
+  // prestation eux-mêmes (charges spécifiques nulles ou couvertes par la dotation) : pas de bloc ;
+  // l'Assemblée nationale et le Sénat, dont toutes les charges sont spécifiques, en ont un
+  for (const a of ANNEES) assert.deepEqual(F.membresAnnee('amo_msa', a).tous.map(m => m.id), ['amo_msa_exploitants'], `${a}`);
+  for (const a of ANNEES) assert.deepEqual(F.membresAnnee('amo_rs', a).tous.map(m => m.id), ['amo_rs_sncf', 'amo_rs_mines', 'amo_rs_crpcen', 'amo_rs_enim', 'amo_rs_ratp', 'amo_rs_assemblee_nationale', 'amo_rs_senat'], `${a}`);
   assert.deepEqual(F.membresAnnee('etat', 2025).tous.map(m => m.id), ['etat_ame', 'etat_autres']);
   assert.deepEqual(F.membresAnnee('amc', 2025).tous.map(m => m.id), ['amc_mutuelles', 'amc_ip', 'amc_ea']);
   // principaux organismes complémentaires (0.29.0) ; Klesia Prévoyance sans montant en 2021 : dans « Autres »
@@ -90,7 +91,8 @@ test('conservation dans le graphe : décomposer ne change ni les offreurs, ni le
     const ctx = `${annee} ${p} off=${+detailOff}`;
     assert.ok(g0.nodes[p] && !g.nodes[p], `${ctx} : le parent cède la place`);
     const enfants = ent(g.nodes).filter(n => n.membreDeFinanceur === p);
-    assert.ok(enfants.length >= 2, ctx);
+    // un seul régime agricole finance des prestations lui-même (0.40.0)
+    assert.ok(enfants.length >= (p === 'amo_msa' ? 1 : 2), ctx);
     assert.ok(proche(somme(enfants.map(n => n.value)), g0.nodes[p].value), `${ctx} : montant`);
     for (const l0 of g0.links.filter(l => l.a === p)) {
       const v = somme(g.links.filter(l => l.b === l0.b && enfants.some(e => e.id === l.a)).map(l => l.value));
@@ -122,7 +124,7 @@ test('familles de complémentaires : montants publiés par la DREES (f210, f220,
 
 test('statut : régimes et AME estimés (autre champ, même structure supposée), reste par différence estimé', () => {
   for (const annee of ANNEES) {
-    for (const [p, ids] of [['amo', ['amo_rg', 'amo_msa', 'amo_rs']], ['amo_rs', ['amo_rs_sncf', 'amo_rs_cavimac']], ['amo_rg', ['amo_rg_maladie']], ['etat', ['etat_ame', 'etat_autres']]]) {
+    for (const [p, ids] of [['amo', ['amo_rg', 'amo_msa', 'amo_rs']], ['amo_rs', ['amo_rs_sncf', 'amo_rs_senat']], ['amo_rg', ['amo_rg_maladie']], ['etat', ['etat_ame', 'etat_autres']]]) {
       const g = modele.buildGraph(annee, { perimetre: 'csbm', detailFin: true, detailFinanceur: p });
       for (const id of ids) {
         assert.equal(g.nodes[id].prov.statut, 'estime', `${annee} ${id}`);
@@ -134,7 +136,7 @@ test('statut : régimes et AME estimés (autre champ, même structure supposée)
     assert.match(d.membres[0].methode, /crédits exécutés/);
     assert.match(d.reste.methode, /Par différence/);
     assert.match(F.membresAnnee('amo', annee).membres[0].methode, /invalidité spécifique/);
-    assert.match(F.membresAnnee('amo', annee).membres[1].methode, /PUMa/);
+    assert.match(F.membresAnnee('amo', annee).membres[1].methode, /financées par le régime lui-même/);
     // AT-MP du régime général : montant calculé (CCSS), réparti entre offreurs (estimé)
     const g = modele.buildGraph(annee, { perimetre: 'csbm', detailFin: true, detailFinanceur: 'amo_rg' });
     assert.equal(g.nodes.amo_rg_atmp.prov.statut, 'calcule', `${annee} AT-MP`);
@@ -162,12 +164,34 @@ test('AT-MP du régime général : soins de la CCSS (fiche 4.4), par bloc établ
     assert.ok(proche(F.montantAnnee('amo_rg_atmp', annee), mes.soins, 1e-9), `${annee} total`);
     const hop = somme(HOP.map(o => F.montantOffreur('amo_rg_atmp', o, annee)));
     assert.ok(proche(hop, mes.prestations_etablissements, 1e-9), `${annee} établissements`);
-    // la clé « PUMa » s'applique au financement hors AT-MP : MSA et régimes spéciaux n'en reçoivent rien
+    // la clé de financement s'applique au financement hors AT-MP : MSA et régimes spéciaux n'en reçoivent rien
     const k = F.membresAnnee('amo', annee).membres.find(m => m.id === 'amo_msa').k;
     assert.ok(proche(F.montantAnnee('amo_msa', annee), k * (F.montantAnnee('amo', annee) - mes.soins), 1e-8), `${annee} MSA`);
     // régime général maladie = régime général − AT-MP, offreur par offreur
     for (const o of OFFREURS) assert.ok(proche(F.montantOffreur('amo_rg_maladie', o, annee), F.montantOffreur('amo_rg', o, annee) - F.montantOffreur('amo_rg_atmp', o, annee), 1e-12), `${annee} ${o}`);
   }
+});
+
+// Vue financière des régimes (0.40.0, docs/recherche/regimes-puma.md) : le régime général porte le
+// droit commun de tous les régimes intégrés ; les autres régimes, la part de leurs prestations
+// spécifiques qu'ils financent eux-mêmes, hors gestion. Total de la Sécurité sociale inchangé.
+test('vue financière des régimes : clé, total inchangé, régimes sans bloc nommés dans la fiche', () => {
+  for (const annee of ANNEES) {
+    const amo = F.montantAnnee('amo', annee);
+    assert.ok(proche(F.montantAnnee('amo_rg', annee) + F.montantAnnee('amo_msa', annee) + F.montantAnnee('amo_rs', annee), amo, 1e-9), `${annee} : total`);
+    assert.ok(F.montantAnnee('amo_rg', annee) / amo > 0.99, `${annee} : le régime général finance l’essentiel`);
+    for (const id of ['amo_rs_assemblee_nationale', 'amo_rs_senat']) assert.ok(F.montantAnnee(id, annee) > 0, `${annee} ${id} : une part, suivant la CCSS`);
+    for (const id of ['amo_msa_salaries', 'amo_rs_cnmss', 'amo_rs_cavimac']) assert.equal(F.montantAnnee(id, annee), 0, `${annee} ${id}`);
+  }
+  assert.equal(F.libelleDe('amo_rg'), 'Régime général et régimes intégrés');
+  const t = id => texteDuNoeud(modele, donnees.textes, { id, kind: 'financeur' }, donnees.organismes).texte;
+  assert.match(t('amo_msa'), /Sans bloc[^.]*: salariés agricoles\./);
+  assert.match(t('amo_rs'), /Sans bloc[^.]*: militaires \(CNMSS\), cultes \(CAVIMAC\)\./);
+  assert.doesNotMatch(t('amo_rg'), /Sans bloc/);
+  // fiches des organismes : la lecture par caisse gestionnaire reste, la clé du bloc s'y ajoute
+  const O = Object.fromEntries(donnees.organismes.organismes.map(o => [o.id, o]));
+  assert.match(O.msa_salaries.note, /lecture financière/);
+  assert.match(O.assemblee_nationale.champ, /classées « spécifiques »/);
 });
 
 test('navigation : zoom sur chaque niveau, sélection, fil d’Ariane, Échap, ouverture', () => {
@@ -189,7 +213,7 @@ test('navigation : zoom sur chaque niveau, sélection, fil d’Ariane, Échap, o
     assert.ok(zoomUtile(modele, { ...DEF, ...z }, v.graphe, enfant), `${enfant} : zoom utile`);
   }
   // feuilles : zoom sur leurs seuls flux, parmi les composantes de leur parent
-  for (const id of ['amo_rg_atmp', 'amo_rg_maladie', 'amo_msa_exploitants', 'amo_rs_cavimac', 'etat_ame', 'etat_autres', 'amc_ip_btp', 'amc_ip_autres', 'amc_ea_axa']) {
+  for (const id of ['amo_rg_atmp', 'amo_rg_maladie', 'amo_msa_exploitants', 'amo_rs_senat', 'etat_ame', 'etat_autres', 'amc_ip_btp', 'amc_ip_autres', 'amc_ea_axa']) {
     const z = etatZoom(modele, DEF, id);
     assert.equal(z.detailler, false, id);
     const v = vue(z);
@@ -237,9 +261,9 @@ test('adresse : identifiants connus, zoom implicite, hors CSBM, anciens liens', 
   assert.equal(rt('entite=amo_rg'), 'entite=amo_rg');
   assert.equal(rt('entite=amc_ip&detail=fin'), 'detail=fin&entite=amc_ip');
   assert.equal(detaillable(modele, 'amc', 'dcsi'), false);
-  // une composante sans montant cette année (Sénat, sans charges de droit commun) : son parent la représente
-  const v = grapheDeLaVue(modele, lireEtat('entite=amo_rs_senat&isoler=1', modele));
-  assert.ok(!v.graphe.nodes.amo_rs_senat && v.graphe.nodes.amo_rs_sncf, 'Sénat représenté par les régimes spéciaux');
+  // une composante sans montant cette année (CNMSS, charges spécifiques couvertes par la dotation) : son parent la représente
+  const v = grapheDeLaVue(modele, lireEtat('entite=amo_rs_cnmss&isoler=1', modele));
+  assert.ok(!v.graphe.nodes.amo_rs_cnmss && v.graphe.nodes.amo_rs_sncf, 'CNMSS représentée par les régimes spéciaux');
   assert.equal(rt('entite=amo_rg&isoler=1'), 'entite=amo_rg&isoler=1&detailler=1');
 });
 

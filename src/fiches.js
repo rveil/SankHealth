@@ -27,7 +27,11 @@ function texteBrut(modele, textes, n) {
   const F = modele.FINANCEURS_NIV;
   if (n.kind === 'financeur' && F && F.estNoeud(n.id)) {
     const x = F.info(n.id, modele.DEFAULT_YEAR);
-    return { texte: x.description || '', sources: [...new Set([...(x.sources.length ? x.sources : []), 'drees_cns'])] };
+    // régimes sans bloc (part financée nulle), nommés dans la fiche de leur groupe
+    const sb = F.sansBloc(n.id, modele.DEFAULT_YEAR);
+    const minuscule = l => (/^.[a-zà-ÿ]/.test(l) ? l[0].toLowerCase() + l.slice(1) : l);
+    const mention = sb ? ` ${sb.motif} ${sb.libelles.map(minuscule).join(', ')}.` : '';
+    return { texte: (x.description || '') + mention, sources: [...new Set([...(x.sources.length ? x.sources : []), 'drees_cns'])] };
   }
   if (n.kind === 'financeur') return T.financeurs[n.id] || T.financeurs.secu;
   if (n.kind === 'dest') return T.familles[n.group] || defaut;

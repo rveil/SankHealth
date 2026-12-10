@@ -2,6 +2,27 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.40.0 — 10 décembre 2026
+
+Régimes d’assurance maladie en vue financière, à la demande de l’auteur (`docs/recherche/regimes-puma.md`). Total de la Sécurité sociale inchangé chaque année.
+
+- **Qui paie** : depuis la LFSS pour 2016 (protection universelle maladie), la branche maladie du régime général finance les prestations de droit commun des régimes agricoles et de la plupart des régimes spéciaux, qui les gèrent. Le bloc « Régime général et régimes intégrés » (ancien « Régime général et assurés rattachés ») les porte. Chaque autre régime ne garde que la part de ses prestations spécifiques qu’il finance lui-même : charges spécifiques hors frais de gestion, moins la part couverte par la dotation d’équilibrage du régime général (CCSS, fiche 4.16, tableaux 1 et 2 ; fiche 4.3). La clé remplace les charges de droit commun « PUMa », qui décrivaient la caisse gestionnaire.
+- **Effet** : les régimes agricoles passent d’environ 10 Md€ à moins de 0,2 Md€ de la CSBM, les régimes spéciaux d’environ 4 Md€ à moins de 0,2 Md€. Les salariés agricoles, la CNMSS et la CAVIMAC n’ont plus de bloc (rien de financé par eux-mêmes) ; la fiche de leur groupe les nomme. L’Assemblée nationale et le Sénat, dont la CCSS classe toutes les charges en « spécifique », ont désormais une part ; la phrase du guide qui les disait rattachés à la Caisse nationale est corrigée.
+- **Fiches des organismes** : la lecture par caisse gestionnaire (charges « PUMa » et spécifiques) reste la mesure principale ; la clé de financement du bloc s’y ajoute, avec sa méthode.
+- **Données** : dotations d’équilibrage par régime et charges de gestion des charges spécifiques, dont celles de la CANSSM, transcrites des rapports de la CCSS de 2023 à 2026. La gestion de la CANSSM n’est pas publiée pour 2021 : la valeur de 2022 est reportée, et la clé de 2021 est estimée.
+- **Textes** : point « Niveaux des financeurs » de la page « Limites », guide, notes de `outils/importer-organismes.mjs`.
+- **Tests** : transcription des dotations et de la gestion, règle de la clé et sa conservation, régimes sans bloc nommés dans la fiche, total inchangé.
+- **À valider par l’auteur** :
+  - dotation d’équilibrage supposée couvrir prestations et gestion au prorata, et gestion hors CANSSM répartie entre régimes au prorata, faute de détail publié ;
+  - report de la gestion de la CANSSM de 2022 sur 2021 ;
+  - même structure de dépense supposée pour tous les régimes, alors que les charges spécifiques des exploitants agricoles sont sans doute surtout des indemnités journalières.
+
+## 0.39.1 — 10 décembre 2026
+
+- **Prise en main et usages** (lot D, documentation seulement) : note `docs/prise-en-main.md`, avec la critique de la démo, trois parcours ciblés pour un public interne, le script et le storyboard d’une vidéo de 2 min 30, les publics et les limites, les conditions d’une diffusion interne, les pistes de valorisation et les questions au déontologue.
+- **À propos** : la rubrique « Contact » renvoie désormais à la page « Retours » (correction de la 0.39.0, qui l’annonçait sans l’avoir faite).
+- **À valider par l’auteur** : forme de la démo, forme et priorité des parcours, production de la vidéo, canal des retours internes, date du choix de la licence (questions posées le 10 décembre 2026).
+
 ## 0.39.0 — 9 décembre 2026
 
 Retours des utilisateurs (demande de l’auteur du 9 décembre 2026).

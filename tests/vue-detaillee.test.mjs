@@ -113,7 +113,7 @@ test('filtres, adresse, zoom et Échap depuis la vue détaillée', () => {
   assert.equal(rt('entite=amo_rg_atmp'), 'entite=amo_rg_atmp&isoler=1', 'niveau inférieur : zoom');
   assert.equal(rt('entite=chu_hcl'), 'entite=chu_hcl&isoler=1', 'organisme : zoom');
   // zoom sur un bloc de la vue détaillée : son niveau suivant
-  const suivant = { amo_rg: ['amo_rg_atmp', 'amo_rg_maladie'], amo_msa: ['amo_msa_exploitants', 'amo_msa_salaries'], amc_ip: ['amc_ip_btp'], etat: ['etat_ame'] };
+  const suivant = { amo_rg: ['amo_rg_atmp', 'amo_rg_maladie'], amo_msa: ['amo_msa_exploitants'], amc_ip: ['amc_ip_btp'], etat: ['etat_ame'] };
   for (const [id, enfants] of Object.entries(suivant)) {
     const e = { ...DEF, detail: { fin: true, off: false, dest: false }, ...etatZoom(modele, DEF, id) };
     const g = grapheDeLaVue(modele, e).graphe;

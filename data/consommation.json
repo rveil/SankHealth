@@ -46,13 +46,11 @@
       "libelle": "par groupe de régimes",
       "niveau": "groupe de régimes",
       "regle": "parts",
-      "description": "Groupes de régimes d’assurance maladie obligatoire : régime général, régimes agricoles, régimes spéciaux.",
+      "description": "Groupes de régimes d’assurance maladie obligatoire, selon qui finance : régime général (et régimes intégrés), régimes agricoles, régimes spéciaux.",
       "cle_mesure": {
-        "libelle": "charges de droit commun « PUMa » de la branche maladie",
-        "cles": ["puma"],
-        "cles_par_organisme": {
-          "regime_general": ["total"]
-        }
+        "libelle": "prestations de la branche maladie financées par le régime lui-même",
+        "objet": "cle_financement",
+        "cles": ["cle"]
       },
       "hors": {
         "membre": "amo_rg",
@@ -93,14 +91,14 @@
         "organismes": ["cnracl", "fonctionnaires_etat", "cnieg", "fspoeie"],
         "motif": "invalidité spécifique, hors CSBM"
       },
-      "hypothese": "Hypothèse : chaque régime a la même structure de dépense que l’ensemble ; la part de chacun dans les charges de droit commun « PUMa » de la branche maladie (fiche 4.16 de la CCSS, régime général par soustraction ; champ plus large que la CSBM, indemnités journalières et invalidité comprises) est appliquée au financement « Sécurité sociale » de chaque offreur.",
+      "hypothese": "Hypothèse : chaque régime a la même structure de dépense que l’ensemble ; sa part dans les prestations de la branche maladie qu’il finance lui-même (vue financière : le régime général porte les prestations de droit commun de tous les régimes intégrés financièrement depuis la LFSS pour 2016, chaque autre régime la part de ses prestations spécifiques qu’il ne reçoit pas en dotation d’équilibrage, frais de gestion exclus ; CCSS, fiche 4.3 et fiche 4.16 ; champ plus large que la CSBM, indemnités journalières et invalidité comprises) est appliquée au financement « Sécurité sociale » de chaque offreur.",
       "membres": [
         {
           "id": "amo_rg",
-          "libelle": "Régime général et assurés rattachés",
+          "libelle": "Régime général et régimes intégrés",
           "court": "Régime général",
           "organismes": ["regime_general"],
-          "description": "Régime général et assurés d’autres régimes rattachés à la Cnam pour le risque maladie (fonctionnaires, sections locales mutualistes…)."
+          "description": "Régime général et régimes intégrés financièrement : depuis la LFSS pour 2016, la branche maladie du régime général finance les prestations de droit commun des régimes agricoles et de la plupart des régimes spéciaux, qui en assurent la gestion, ainsi que celles des assurés rattachés à la Cnam (fonctionnaires, sections locales mutualistes…)."
         },
         {
           "id": "amo_msa",
@@ -108,14 +106,14 @@
           "court": "MSA",
           "organismes": ["msa_exploitants", "msa_salaries"],
           "organisme": "ccmsa",
-          "description": "Régimes des exploitants et des salariés agricoles, gérés par la Mutualité sociale agricole."
+          "description": "Régimes des exploitants et des salariés agricoles, gérés par la Mutualité sociale agricole : part de leurs prestations spécifiques qu’ils financent eux-mêmes ; leurs prestations de droit commun sont financées par le régime général."
         },
         {
           "id": "amo_rs",
           "libelle": "Régimes spéciaux",
           "court": "Régimes spéciaux",
           "organismes": ["sncf", "cnmss", "mines", "crpcen", "enim", "ratp", "cavimac", "assemblee_nationale", "senat"],
-          "description": "Régimes spéciaux qui gèrent eux-mêmes le risque maladie de leurs assurés : SNCF, militaires, mines, notaires, marins, RATP, cultes, assemblées parlementaires."
+          "description": "Régimes spéciaux (SNCF, militaires, mines, notaires, marins, RATP, cultes, assemblées parlementaires) : part de leurs prestations spécifiques qu’ils financent eux-mêmes ; les prestations de droit commun des régimes intégrés sont financées par le régime général."
         }
       ]
     },
@@ -156,7 +154,7 @@
         "id": "amo_rg_maladie",
         "libelle": "Branche maladie du régime général",
         "court": "Maladie",
-        "description": "Branche maladie du régime général et des assurés rattachés à la Cnam : financement « Sécurité sociale » du régime général moins les soins de la branche AT-MP, obtenu par différence."
+        "description": "Branche maladie du régime général, qui finance aussi le droit commun des régimes intégrés : financement « Sécurité sociale » du bloc moins les soins de la branche AT-MP, obtenu par différence."
       }
     },
     {
@@ -165,14 +163,12 @@
       "niveau": "régime",
       "regle": "parts",
       "cle_mesure": {
-        "libelle": "charges de droit commun « PUMa » de la branche maladie",
-        "cles": ["puma"],
-        "cles_par_organisme": {
-          "regime_general": ["total"]
-        }
+        "libelle": "prestations de la branche maladie financées par le régime lui-même",
+        "objet": "cle_financement",
+        "cles": ["cle"]
       },
       "denominateur": ["msa_exploitants", "msa_salaries"],
-      "hypothese": "Hypothèse : chaque régime a la même structure de dépense que l’ensemble ; la part de chacun dans les charges de droit commun « PUMa » de la branche maladie (fiche 4.16 de la CCSS, régime général par soustraction ; champ plus large que la CSBM, indemnités journalières et invalidité comprises) est appliquée au financement « Sécurité sociale » de chaque offreur.",
+      "hypothese": "Hypothèse : chaque régime a la même structure de dépense que l’ensemble ; sa part dans les prestations de la branche maladie qu’il finance lui-même (vue financière : le régime général porte les prestations de droit commun de tous les régimes intégrés financièrement depuis la LFSS pour 2016, chaque autre régime la part de ses prestations spécifiques qu’il ne reçoit pas en dotation d’équilibrage, frais de gestion exclus ; CCSS, fiche 4.3 et fiche 4.16 ; champ plus large que la CSBM, indemnités journalières et invalidité comprises) est appliquée au financement « Sécurité sociale » de chaque offreur.",
       "membres": [
         {
           "id": "amo_msa_exploitants",
@@ -188,7 +184,8 @@
           "organismes": ["msa_salaries"],
           "description": "Régime des salariés agricoles, géré par la MSA."
         }
-      ]
+      ],
+      "sans_bloc": "Sans bloc, faute de prestations financées par le régime lui-même (prestations spécifiques nulles, ou entièrement couvertes par la dotation d’équilibrage du régime général) :"
     },
     {
       "financeur": "amo_rs",
@@ -196,14 +193,12 @@
       "niveau": "régime",
       "regle": "parts",
       "cle_mesure": {
-        "libelle": "charges de droit commun « PUMa » de la branche maladie",
-        "cles": ["puma"],
-        "cles_par_organisme": {
-          "regime_general": ["total"]
-        }
+        "libelle": "prestations de la branche maladie financées par le régime lui-même",
+        "objet": "cle_financement",
+        "cles": ["cle"]
       },
       "denominateur": ["sncf", "cnmss", "mines", "crpcen", "enim", "ratp", "cavimac", "assemblee_nationale", "senat"],
-      "hypothese": "Hypothèse : chaque régime a la même structure de dépense que l’ensemble ; la part de chacun dans les charges de droit commun « PUMa » de la branche maladie (fiche 4.16 de la CCSS, régime général par soustraction ; champ plus large que la CSBM, indemnités journalières et invalidité comprises) est appliquée au financement « Sécurité sociale » de chaque offreur.",
+      "hypothese": "Hypothèse : chaque régime a la même structure de dépense que l’ensemble ; sa part dans les prestations de la branche maladie qu’il finance lui-même (vue financière : le régime général porte les prestations de droit commun de tous les régimes intégrés financièrement depuis la LFSS pour 2016, chaque autre régime la part de ses prestations spécifiques qu’il ne reçoit pas en dotation d’équilibrage, frais de gestion exclus ; CCSS, fiche 4.3 et fiche 4.16 ; champ plus large que la CSBM, indemnités journalières et invalidité comprises) est appliquée au financement « Sécurité sociale » de chaque offreur.",
       "membres": [
         {
           "id": "amo_rs_sncf",
@@ -268,7 +263,8 @@
           "organismes": ["senat"],
           "description": "Régime spécial d’assurance maladie : Sénat."
         }
-      ]
+      ],
+      "sans_bloc": "Sans bloc, faute de prestations financées par le régime lui-même (prestations spécifiques nulles, ou entièrement couvertes par la dotation d’équilibrage du régime général) :"
     },
     {
       "financeur": "etat",
@@ -2519,7 +2515,21 @@
         "categorie": "hop_priv",
         "assiette": "regroupement"
       },
-      {"id": "agg_med", "libelle": "Médecins libéraux", "categorie": "ville", "assiette": "regroupement", "transferts": [{"de": "agg_es_priv", "offreur": "cliniques", "mode": "honoraires", "methode": "Dans la vue ONDAM, le poste comprend aussi les honoraires des praticiens libéraux exerçant en clinique (part de la Sécurité sociale du mode « Honoraires des praticiens » des cliniques), que les comptes de la santé rangent dans les soins hospitaliers privés : l’ONDAM les compte vraisemblablement en soins de ville. Deux indices concordent, sans texte qui le dise : le tableau de détail des dépenses des établissements de santé de la Commission des comptes ne comporte aucune ligne d’honoraires (rapport de mai 2026, tableau 4, p. 85 du PDF), et ses honoraires de spécialistes en ville (tableau 3, p. 83) ne se rapprochent de la CSBM qu’en les comptant ; un indicateur du rapport d’évaluation des politiques de sécurité sociale « Maladie » les retire des soins de ville pour les affecter aux dépenses hospitalières (PLACSS 2025, annexe 1, p. 63 du PDF). Estimation.", "methode_origine": "Dans la vue ONDAM, le poste ne comprend pas les honoraires des praticiens libéraux exerçant en clinique, comptés avec les médecins libéraux (sous-objectif « soins de ville ») : voir la fiche de ce poste. Estimation."}]},
+      {
+        "id": "agg_med",
+        "libelle": "Médecins libéraux",
+        "categorie": "ville",
+        "assiette": "regroupement",
+        "transferts": [
+          {
+            "de": "agg_es_priv",
+            "offreur": "cliniques",
+            "mode": "honoraires",
+            "methode": "Dans la vue ONDAM, le poste comprend aussi les honoraires des praticiens libéraux exerçant en clinique (part de la Sécurité sociale du mode « Honoraires des praticiens » des cliniques), que les comptes de la santé rangent dans les soins hospitaliers privés : l’ONDAM les compte vraisemblablement en soins de ville. Deux indices concordent, sans texte qui le dise : le tableau de détail des dépenses des établissements de santé de la Commission des comptes ne comporte aucune ligne d’honoraires (rapport de mai 2026, tableau 4, p. 85 du PDF), et ses honoraires de spécialistes en ville (tableau 3, p. 83) ne se rapprochent de la CSBM qu’en les comptant ; un indicateur du rapport d’évaluation des politiques de sécurité sociale « Maladie » les retire des soins de ville pour les affecter aux dépenses hospitalières (PLACSS 2025, annexe 1, p. 63 du PDF). Estimation.",
+            "methode_origine": "Dans la vue ONDAM, le poste ne comprend pas les honoraires des praticiens libéraux exerçant en clinique, comptés avec les médecins libéraux (sous-objectif « soins de ville ») : voir la fiche de ce poste. Estimation."
+          }
+        ]
+      },
       {"id": "agg_paramed", "libelle": "Autres PS libéraux", "categorie": "ville", "assiette": "regroupement"},
       {
         "id": "agg_exercice_coordonne",

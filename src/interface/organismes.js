@@ -22,7 +22,7 @@ export const md = v => (v == null ? '—' : Math.abs(v) >= 1 ? fmt(v) : fmtPreci
 const pastille = statut => statut ? html`<span class=${'hf-statut ' + statut}>${LIBELLES_STATUT[statut]}</span>` : null;
 
 const LIBELLES_OBJET = {
-  charges_nettes_branche_maladie: 'Charges nettes de la branche maladie du régime', compte_cnam_maladie: 'Compte de la Cnam-Maladie (champ PUMa)',
+  charges_nettes_branche_maladie: 'Charges nettes de la branche maladie du régime', cle_financement: 'Clé de financement du bloc du diagramme (prestations financées par le régime)', compte_cnam_maladie: 'Compte de la Cnam-Maladie (champ PUMa)',
   charges_regimes_agricoles: 'Charges des régimes agricoles', depenses_branche_autonomie: 'Dépenses de la branche autonomie',
   depenses_ame_executees: 'Dépenses d’AME exécutées (programme 183)', csbm_prestations: 'Prestations dans la CSBM',
   csbm_prestations_par_poste: 'Prestations dans la CSBM, par grand poste', comptes_oc: 'Comptes des organismes complémentaires (DREES)',
@@ -32,7 +32,7 @@ const LIBELLES_OBJET = {
   produits_totaux_compte_financier: 'Produits totaux du compte financier (toutes activités)', honoraires_liberaux_assurance_maladie: 'Honoraires des libéraux (Assurance Maladie), autre champ que le nœud', chiffre_affaires_france: 'Chiffre d’affaires France publié par le groupe', chiffre_affaires_groupe: 'Chiffre d’affaires du groupe (Canada compris)', recettes_plaquette_chiffres_cles: 'Recettes de la plaquette « chiffres clés » (somme des catégories)',
 };
 const LIBELLES_CLES = {
-  puma: 'Charges de droit commun (PUMa)', specifique: 'Prestations spécifiques', total: 'Total', charges_cnam: 'Charges nettes de la Cnam',
+  puma: 'Charges de droit commun (PUMa)', specifique: 'Prestations spécifiques', gestion: 'dont charges de gestion', dotation: 'Dotation d’équilibrage reçue du régime général', cle: 'Clé de financement', prestations_cnam: 'Prestations sociales nettes de la Cnam (tous régimes intégrés)', dotations_prestations: 'Dotations d’équilibrage versées, part des prestations', total: 'Total', charges_cnam: 'Charges nettes de la Cnam',
   puma_autres_regimes: 'dont charges PUMa des autres régimes', charges_nettes: 'Charges nettes', prestations_sociales_nettes: 'Prestations sociales nettes',
   charges_gestion_courante: 'Charges de gestion courante', depenses_branche_autonomie: 'Dépenses de la branche', droit_commun: 'AME de droit commun',
   soins_urgents: 'Soins urgents', total_ame: 'Total AME', csbm: 'CSBM, prestations de la famille', soins_hospitaliers: 'Soins hospitaliers',
