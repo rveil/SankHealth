@@ -4,7 +4,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { createRequire } from 'node:module';
+import { createHash } from 'node:crypto';
 import { chargerTout, ANNEES, lireTexte, lireJson } from './aides.mjs';
 import { feuillesClasseur, jeuDeDonnees, construireJson, NOMS_FEUILLES, FICHIERS_JSON, VERSION_SCHEMA_JSON } from '../src/export-donnees.js';
 import { grapheDeLaVue } from '../src/vue.js';
@@ -16,8 +16,8 @@ import { assemblerEcarts } from '../src/ecarts.js';
 import { SAUT, playwright, demarrer, ouvrir, debordement, partager, dessinAJour } from './navigateur.mjs';
 
 const { donnees, modele } = await chargerTout();
-const requireCjs = createRequire(import.meta.url);
-const XLSX = requireCjs('./outils/xlsx/xlsx.full.min.cjs');
+// bibliothèque embarquée (script classique) : exécutée comme module CommonJS
+const XLSX = (() => { const m = { exports: {} }; new Function('module', 'exports', lireTexte('vendor/xlsx/xlsx.full.min.js'))(m, m.exports); return m.exports; })();
 const feuilleDe = (feuilles, nom) => feuilles.find(f => f.nom === nom).lignes;
 const somme = (lignes, col, filtre = () => true) => lignes.slice(1).filter(filtre).reduce((s, l) => s + l[col], 0);
 
@@ -90,10 +90,15 @@ test('classeur : écriture .xlsx et relecture, onglets et montants', () => {
   assert.ok(Math.abs(fin - graphe.total) < 0.01);
 });
 
-test('classeur : bibliothèque à version figée, chargée au clic seulement', () => {
-  assert.match(ADRESSE_BIBLIOTHEQUE, /^https:\/\/cdnjs\.cloudflare\.com\/ajax\/libs\/xlsx\/\d+\.\d+\.\d+\/xlsx\.full\.min\.js$/);
+test('classeur : bibliothèque embarquée, chargée au clic seulement', () => {
+  assert.match(ADRESSE_BIBLIOTHEQUE, /\/vendor\/xlsx\/xlsx\.full\.min\.js$/);
+  const vendor = lireTexte('vendor/LISEZMOI.md');
+  assert.ok(vendor.includes('xlsx@0.18.5') && vendor.includes('CVE-2023-30533'));
+  assert.ok(vendor.includes(createHash('sha256').update(fs.readFileSync(new URL('../vendor/xlsx/xlsx.full.min.js', import.meta.url))).digest('hex')), 'empreinte');
+  assert.ok(fs.existsSync(new URL('../vendor/xlsx/LICENSE', import.meta.url)));
+  assert.ok(!/cdnjs|jsdelivr/.test(lireTexte('src/interface/export-classeur.js')), 'aucun CDN');
   const html = lireTexte('index.html');
-  assert.ok(!/cdnjs|jsdelivr|xlsx/.test(html), 'aucune bibliothèque dans la page d’accueil');
+  assert.ok(!/xlsx/.test(html), 'aucune bibliothèque dans la page d’accueil');
   assert.ok(!/import .*export-classeur/.test(lireTexte('src/main.js')));
   assert.match(lireTexte('src/interface/export-classeur.js'), /document\.createElement\('script'\)/);
 });
@@ -237,15 +242,13 @@ test('classeur Excel dans le navigateur : bibliothèque chargée au clic, onglet
   if (!env) return;
   try {
     const { page, contexte, journal } = await ouvrir(env, { viewport: { width: 1440, height: 900 }, volet: 'replie' });
-    const bib = fs.readFileSync(new URL('./outils/xlsx/xlsx.full.min.cjs', import.meta.url));
-    let demandes = 0;
-    await page.route(ADRESSE_BIBLIOTHEQUE, route => { demandes++; route.fulfill({ status: 200, contentType: 'application/javascript', body: bib, headers: { 'access-control-allow-origin': '*' } }); });
-    assert.equal(demandes, 0, 'rien avant le clic');
-    assert.ok(!journal.horsOrigine.some(u => /cdnjs/.test(u)), 'aucune requête externe au chargement');
+    const demandes = [];
+    page.on('request', r => { if (r.url().includes('/vendor/xlsx/')) demandes.push(r.url()); });
+    assert.equal(demandes.length, 0, 'rien avant le clic');
     const [d] = await Promise.all([page.waitForEvent('download', { timeout: 30000 }), partager(page, /classeur Excel/)]);
     assert.equal(d.suggestedFilename(), `sankhealth-csbm-${donnees.agregats.annee_par_defaut}.xlsx`);
-    assert.equal(demandes, 1);
-    assert.deepEqual(journal.horsOrigine, [ADRESSE_BIBLIOTHEQUE], 'une seule requête externe : la bibliothèque, au clic');
+    assert.equal(demandes.length, 1, 'la bibliothèque est lue au clic, une fois');
+    assert.deepEqual(journal.horsOrigine, [], 'aucune requête hors du site');
     const relu = XLSX.read(fs.readFileSync(await d.path()), { type: 'buffer' });
     assert.deepEqual(relu.SheetNames, NOMS_FEUILLES);
     const noeuds = XLSX.utils.sheet_to_json(relu.Sheets['Nœuds']);
@@ -253,11 +256,6 @@ test('classeur Excel dans le navigateur : bibliothèque chargée au clic, onglet
     const indicateur = await page.locator('.hf-indicateur', { hasText: 'CSBM' }).locator('.valeur').textContent();
     assert.equal(Math.round(fin), Number(indicateur.replace(/\D/g, '')), 'total du classeur = indicateur');
     assert.ok(XLSX.utils.sheet_to_json(relu.Sheets['Séries']).length === noeuds.length);
-    // bibliothèque injoignable : message, aucune erreur bloquante
-    const autre = await ouvrir(env, { viewport: { width: 1440, height: 900 }, volet: 'replie' });
-    await partager(autre.page, /classeur Excel/);
-    await autre.page.locator('.hf-message-export').getByText(/Classeur impossible/).waitFor();
-    await autre.contexte.close();
     await contexte.close();
   } finally { await env.fermer(); }
 });

@@ -1,9 +1,9 @@
-// Classeur Excel de la vue affichée. La bibliothèque (SheetJS, édition
-// communautaire) n'est pas dans le dépôt : elle est chargée depuis cdnjs, à
-// version figée, au premier clic sur l'export seulement, pour ne pas alourdir
-// le chargement du site. Aucune autre requête, rien n'est conservé.
+// Classeur Excel de la vue. La bibliothèque (SheetJS 0.18.5, édition
+// communautaire) est embarquée dans vendor/xlsx/ : elle n'est ajoutée à la page
+// qu'au premier clic sur l'export, pour ne pas alourdir le chargement du site.
+// Aucune requête vers un domaine tiers, rien n'est conservé.
 
-export const ADRESSE_BIBLIOTHEQUE = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+export const ADRESSE_BIBLIOTHEQUE = new URL('../../vendor/xlsx/xlsx.full.min.js', import.meta.url).href;
 
 let chargement = null;
 
@@ -14,8 +14,6 @@ export function chargerBibliotheque() {
       const script = document.createElement('script');
       script.src = ADRESSE_BIBLIOTHEQUE;
       script.async = true;
-      script.crossOrigin = 'anonymous';
-      script.referrerPolicy = 'no-referrer';
       script.onload = () => (window.XLSX ? ok(window.XLSX) : ko(new Error('Bibliothèque du classeur absente')));
       script.onerror = () => { script.remove(); ko(new Error('Bibliothèque du classeur injoignable')); };
       document.head.append(script);
