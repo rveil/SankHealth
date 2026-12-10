@@ -395,6 +395,17 @@ export function creerNiveauxFinanceurs(donnees, M) {
     };
   }
 
+  // Membres du groupe de id sans bloc pour l'année (version 0.40.0 : régimes dont
+  // la part financée est nulle), si le groupe porte « sans_bloc » (leur motif).
+  function sansBloc(id, annee) {
+    const g = GROUPES[id];
+    if (!g || !g.sans_bloc) return null;
+    const d = membresAnnee(id, annee);
+    const presents = new Set(d ? d.membres.map(m => m.id) : []);
+    const absents = g.membres.filter(m => !presents.has(m.id)).map(m => m.libelle);
+    return absents.length ? { motif: g.sans_bloc, libelles: absents } : null;
+  }
+
   // Nœud de financeur qui reprend un organisme (lien de la fiche de l'organisme).
   const noeudDeLOrganisme = o => {
     const n = Object.values(NOEUDS).find(x => x.donnees.organisme === o || (x.donnees.organismes && x.donnees.organismes.length === 1 && x.donnees.organismes[0] === o));
@@ -406,6 +417,6 @@ export function creerNiveauxFinanceurs(donnees, M) {
 
   return {
     GROUPES, NOEUDS, estNoeud, noeud, parentDe, parentDonnees, transparent, transparentsDe, libelleDe, niveauDe, detailDe, racineDe, ancetres, aEnfants,
-    membresAnnee, montantOffreur, montantAnnee, nomsNiveaux, detaillerGraphe, racinesDetaillees, dansVueDetaillee, exigeDetailFin, info, noeudDeLOrganisme, attendus, lier,
+    membresAnnee, montantOffreur, montantAnnee, sansBloc, nomsNiveaux, detaillerGraphe, racinesDetaillees, dansVueDetaillee, exigeDetailFin, info, noeudDeLOrganisme, attendus, lier,
   };
 }

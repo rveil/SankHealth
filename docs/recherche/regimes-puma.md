@@ -40,7 +40,7 @@ Consultées et conservées (`sources/ccss/`, extraits page par page, empreintes 
 - CCSS, rapport d'octobre 2024 : fiche 4.16, tableaux 1 et 2 (p. 204, colonne 2022).
 - CCSS, rapport de septembre 2023 : fiche 4.16, tableaux 1 et 2 (p. 219, colonne 2021).
 
-Non consultées, à citer après lecture (aucune affirmation de la note n'en dépend) :
+Non consultées, à citer après lecture (aucune affirmation de la note n'en dépend ; le 10 décembre, Légifrance a refusé la lecture automatisée, réponse 403, et le site du Journal officiel n'était pas joignable depuis l'environnement de travail) :
 
 - Loi n° 2015-1702 du 21 décembre 2015 de financement de la sécurité sociale pour 2016, article 59 (PUMa), sur Légifrance.
 - Décret n° 2016-1212 du 9 septembre 2016, relations financières entre le régime général et les autres régimes dans le cadre de la PUMa (référence relevée par une recherche, texte non lu).
@@ -132,3 +132,23 @@ Limite commune aux deux variantes : la clé « charges spécifiques » mêle 
 4. Le libellé du bloc du régime général : (a) « Régime général (CNAM, droit commun de tous les régimes) » ; (b) « Régime général et régimes intégrés » ; (c) garder « Régime général et assurés rattachés » ; (d) autre.
 5. Les régimes à montant nul ou quasi nul (salariés agricoles, militaires et cultes dans la variante B) : (a) les retirer de l'arborescence et le dire dans la fiche du groupe ; (b) garder des blocs à zéro dans l'arborescence « i » ; (c) autre.
 6. Faut-il garder la lecture par caisse gestionnaire, par exemple dans les fiches des organismes (montants « PUMa + spécifique » des régimes, inchangés), tout en changeant les blocs du diagramme ? (a) oui ; (b) non ; (c) autre.
+
+## 7. Règle retenue (décision de l'auteur, 10 décembre 2026) et mise en œuvre
+
+L'auteur a retenu la variante B, sans frais de gestion : le régime général reçoit la dotation d'équilibrage qu'il verse ; l'Assemblée nationale et le Sénat ont une part, suivant la CCSS ; le bloc du régime général s'appelle « Régime général et régimes intégrés » ; les régimes à montant nul n'ont pas de bloc et sont nommés dans la fiche de leur groupe ; les fiches des organismes gardent la lecture par caisse gestionnaire (charges « PUMa » et spécifiques).
+
+**Règle de calcul** (`cleFinancement`, `outils/importer-organismes.mjs` ; mesure « cle_financement » de chaque régime dans `data/organismes.json`), en M€, année par année :
+
+- autre régime r : charges spécifiques s (fiche 4.16, tableau 2) ; charges de gestion g = celles de la CANSSM pour les mines (fiche 4.16, tableau 1, ligne « Dont CANSSM ») ; pour les autres régimes, charges de gestion des charges spécifiques hors CANSSM (même tableau, ligne « Charges de gestion courante », moins la CANSSM) réparties au prorata de leurs charges spécifiques ; prestations p = s − g ; la dotation d'équilibrage d reçue du régime général (même tableau, ligne du régime sous « Transferts d'équilibrage ») couvre prestations et gestion au prorata : le régime finance p × (1 − d / s) ;
+- régime général : prestations sociales nettes de la CNAM-Maladie (fiche 4.3, tableau 2), qui comprennent le droit commun de tous les régimes intégrés, plus la part des dotations qui couvre des prestations, Σ p × d / s ;
+- les frais de gestion sont exclus partout, ceux de la CNAM compris ; la clé totale égale donc les prestations de la CNAM plus les charges spécifiques hors gestion. Elle s'applique comme aujourd'hui au financement « Sécurité sociale » de chaque offreur, hors soins AT-MP du régime général : le total de la Sécurité sociale est inchangé chaque année.
+
+**Points qui restent ambigus** (signalés dans la méthode de la mesure et la page « Limites ») :
+
+1. La répartition de la dotation entre prestations et gestion est supposée proportionnelle : la CCSS ne dit pas ce que la dotation finance. Une autre règle (la dotation couvre d'abord la gestion, par exemple) changerait surtout la part des mines.
+2. Les charges de gestion hors CANSSM (38 M€ en 2025) ne sont pas publiées par régime : elles sont réparties au prorata des charges spécifiques.
+3. La gestion de la CANSSM n'est pas publiée pour 2021 : la valeur de 2022 est reportée (le rapport de septembre 2023 décrit ces charges comme stables de 2020 à 2022) ; les clés de 2021 sont donc estimées.
+4. Les charges spécifiques des exploitants agricoles sont sans doute surtout des indemnités journalières (intégration « hors IJ ») et celles des autres régimes comprennent des prestations hors ONDAM : la même structure de dépense reste supposée pour tous, comme avant.
+5. Une dotation négative (exploitants agricoles en 2024 : le régime reverse un excédent) augmente la part du régime.
+
+**Montants 2021 à 2025** (Md€, CSBM) : régime général 173,20 / 180,91 / 190,40 / 196,22 / 201,32 ; régimes agricoles 0,105 / 0,126 / 0,142 / 0,153 / 0,140 (exploitants seuls) ; régimes spéciaux 0,157 / 0,173 / 0,166 / 0,179 / 0,176, dont l'Assemblée nationale 0,021 à 0,022 et le Sénat 0,011 à 0,012. Les salariés agricoles, la CNMSS et la CAVIMAC n'ont pas de bloc (charges spécifiques nulles ou entièrement couvertes par la dotation).
