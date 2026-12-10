@@ -10,7 +10,7 @@
       "noeud_detail": "amo",
       "caisse": "cnam",
       "champ": "Reste des charges nettes du compte de la CNAM-Maladie (champ élargi de la PUMa) après déduction des charges « PUMa » des autres régimes de la fiche 4.16 : régime général, sections locales mutualistes, et assurés d’autres régimes rattachés à la CNAM pour le risque maladie (fonctionnaires, Banque de France, etc.). Comprend aussi les transferts aux fonds de l’ONDAM et les charges de gestion de la CNAM, que la source ne ventile pas par régime. Dérivé par soustraction : à lire comme un ordre de grandeur.",
-      "note": "Lecture du champ de la PUMa (le compte de la CNAM retrace les charges de droit commun des autres régimes, équilibrés par dotation ; les charges « PUMa » de la fiche 4.16 en sont donc une part, déjà comprise dans les charges de la CNAM). Le montant obtenu par soustraction contient, en plus des prestations du régime général, les transferts aux fonds de l’ONDAM, les charges de gestion de la CNAM et les prestations des assurés rattachés à la CNAM dont le régime n’est pas listé.",
+      "note": "Lecture du champ de la PUMa (le compte de la CNAM retrace les charges de droit commun des autres régimes, équilibrés par dotation ; les charges « PUMa » de la fiche 4.16 en sont donc une part, déjà comprise dans les charges de la CNAM). Le montant obtenu par soustraction contient, en plus des prestations du régime général, les transferts aux fonds de l’ONDAM, les charges de gestion de la CNAM et les prestations des assurés rattachés à la CNAM dont le régime n’est pas listé. Ce montant est la lecture par caisse gestionnaire ; dans le diagramme, le bloc « Régime général et régimes intégrés » suit la lecture financière : le régime général finance aussi les prestations de droit commun des régimes intégrés financièrement depuis la LFSS pour 2016 (mesure « Clé de financement »).",
       "mesures": [
         {
           "objet": "charges_nettes_branche_maladie",
@@ -66,6 +66,61 @@
           "reference": "CCSS, rapport de octobre 2026, colonne 2025 : fiche 4.3, tableau 2, ligne « Charges nettes » (p. 173 du PDF) ; fiche 4.16, tableau 2, colonne « PUMA », somme des lignes des régimes (p. 211).",
           "date_controle": "2026-12-06",
           "methode": "Charges nettes de la CNAM-Maladie (champ élargi de la PUMa) moins la somme des charges « PUMa » des autres régimes (fiche 4.16, tableau 2). La différence regroupe le régime général stricto sensu et les assurés rattachés à la CNAM pour la maladie ; les transferts aux fonds de l’ONDAM et les charges de gestion de la CNAM y figurent, faute de ventilation publiée."
+        },
+        {
+          "objet": "cle_financement",
+          "valeurs": {"prestations_cnam": 212.082, "dotations_prestations": 0.265067, "cle": 212.347067},
+          "unite": "Md€",
+          "annee": 2021,
+          "statut": "estime",
+          "source": "ccss_2023_09",
+          "reference": "CCSS, rapport de septembre 2023, colonne 2021 : fiche 4.3, tableau 2 « Charges et produits nets de la CNAM », ligne « Prestations sociales nettes » (p. 181 du PDF) ; fiche 4.16, tableau 1, lignes « Charges de gestion courante » et « Transferts d’équilibrage » par régime, et tableau 2, colonne « Spécifique » (p. 219) ; gestion de la CANSSM : rapport d’octobre 2024, fiche 4.16, tableau 1, ligne « Dont CANSSM », colonne 2022 (p. 204 du PDF), reportée.",
+          "date_controle": "2026-12-06",
+          "methode": "Part des prestations de la branche maladie que le régime finance lui-même (vue financière). Autres régimes : charges spécifiques (fiche 4.16, tableau 2) moins leurs charges de gestion (CANSSM pour les mines ; pour les autres régimes, charges de gestion hors CANSSM réparties au prorata de leurs charges spécifiques, faute de détail publié), multipliées par (1 − dotation d’équilibrage reçue du régime général ÷ charges spécifiques), la dotation étant supposée couvrir prestations et gestion au prorata. Régime général : prestations sociales nettes de la CNAM-Maladie, qui portent les prestations de droit commun de tous les régimes intégrés financièrement (fiche 4.3), plus la part des dotations d’équilibrage qui couvre des prestations des autres régimes. Frais de gestion exclus partout. En 2021, la gestion de la CANSSM n’est pas publiée : valeur de 2022 reportée (le rapport de septembre 2023 la décrit stable de 2020 à 2022), d’où une estimation."
+        },
+        {
+          "objet": "cle_financement",
+          "valeurs": {"prestations_cnam": 220.05, "dotations_prestations": 0.278418, "cle": 220.328418},
+          "unite": "Md€",
+          "annee": 2022,
+          "statut": "calcule",
+          "source": "ccss_2024_10",
+          "reference": "CCSS, rapport de octobre 2024, colonne 2022 : fiche 4.3, tableau 2 « Charges et produits nets de la CNAM-Maladie », ligne « Prestations sociales nettes » (p. 166 du PDF) ; fiche 4.16, tableau 1, lignes « Charges de gestion courante », « Dont CANSSM » et « Transferts d’équilibrage » par régime, et tableau 2, colonne « Spécifique » (p. 204).",
+          "date_controle": "2026-12-06",
+          "methode": "Part des prestations de la branche maladie que le régime finance lui-même (vue financière). Autres régimes : charges spécifiques (fiche 4.16, tableau 2) moins leurs charges de gestion (CANSSM pour les mines ; pour les autres régimes, charges de gestion hors CANSSM réparties au prorata de leurs charges spécifiques, faute de détail publié), multipliées par (1 − dotation d’équilibrage reçue du régime général ÷ charges spécifiques), la dotation étant supposée couvrir prestations et gestion au prorata. Régime général : prestations sociales nettes de la CNAM-Maladie, qui portent les prestations de droit commun de tous les régimes intégrés financièrement (fiche 4.3), plus la part des dotations d’équilibrage qui couvre des prestations des autres régimes. Frais de gestion exclus partout."
+        },
+        {
+          "objet": "cle_financement",
+          "valeurs": {"prestations_cnam": 224.5, "dotations_prestations": 0.239435, "cle": 224.739435},
+          "unite": "Md€",
+          "annee": 2023,
+          "statut": "calcule",
+          "source": "ccss_2025_10",
+          "reference": "CCSS, rapport de octobre 2025, colonne 2023 : fiche 4.3, tableau 2 « Charges et produits nets de la CNAM-Maladie », ligne « Prestations sociales nettes » (p. 160 du PDF) ; fiche 4.16, tableau 1, lignes « Charges de gestion courante », « Dont CANSSM » et « Transferts d’équilibrage » par régime, et tableau 2, colonne « Spécifique » (p. 198).",
+          "date_controle": "2026-12-06",
+          "methode": "Part des prestations de la branche maladie que le régime finance lui-même (vue financière). Autres régimes : charges spécifiques (fiche 4.16, tableau 2) moins leurs charges de gestion (CANSSM pour les mines ; pour les autres régimes, charges de gestion hors CANSSM réparties au prorata de leurs charges spécifiques, faute de détail publié), multipliées par (1 − dotation d’équilibrage reçue du régime général ÷ charges spécifiques), la dotation étant supposée couvrir prestations et gestion au prorata. Régime général : prestations sociales nettes de la CNAM-Maladie, qui portent les prestations de droit commun de tous les régimes intégrés financièrement (fiche 4.3), plus la part des dotations d’équilibrage qui couvre des prestations des autres régimes. Frais de gestion exclus partout."
+        },
+        {
+          "objet": "cle_financement",
+          "valeurs": {"prestations_cnam": 232.938, "dotations_prestations": 0.232133, "cle": 233.170133},
+          "unite": "Md€",
+          "annee": 2024,
+          "statut": "calcule",
+          "source": "ccss_2026_10",
+          "reference": "CCSS, rapport de octobre 2026, colonne 2024 : fiche 4.3, tableau 2 « Charges et produits nets de la CNAM-Maladie », ligne « Prestations sociales nettes » (p. 173 du PDF) ; fiche 4.16, tableau 1, lignes « Charges de gestion courante », « Dont CANSSM » et « Transferts d’équilibrage » par régime, et tableau 2, colonne « Spécifique » (p. 211).",
+          "date_controle": "2026-12-06",
+          "methode": "Part des prestations de la branche maladie que le régime finance lui-même (vue financière). Autres régimes : charges spécifiques (fiche 4.16, tableau 2) moins leurs charges de gestion (CANSSM pour les mines ; pour les autres régimes, charges de gestion hors CANSSM réparties au prorata de leurs charges spécifiques, faute de détail publié), multipliées par (1 − dotation d’équilibrage reçue du régime général ÷ charges spécifiques), la dotation étant supposée couvrir prestations et gestion au prorata. Régime général : prestations sociales nettes de la CNAM-Maladie, qui portent les prestations de droit commun de tous les régimes intégrés financièrement (fiche 4.3), plus la part des dotations d’équilibrage qui couvre des prestations des autres régimes. Frais de gestion exclus partout."
+        },
+        {
+          "objet": "cle_financement",
+          "valeurs": {"prestations_cnam": 242.359, "dotations_prestations": 0.243421, "cle": 242.602421},
+          "unite": "Md€",
+          "annee": 2025,
+          "statut": "calcule",
+          "source": "ccss_2026_10",
+          "reference": "CCSS, rapport de octobre 2026, colonne 2025 : fiche 4.3, tableau 2 « Charges et produits nets de la CNAM-Maladie », ligne « Prestations sociales nettes » (p. 173 du PDF) ; fiche 4.16, tableau 1, lignes « Charges de gestion courante », « Dont CANSSM » et « Transferts d’équilibrage » par régime, et tableau 2, colonne « Spécifique » (p. 211).",
+          "date_controle": "2026-12-06",
+          "methode": "Part des prestations de la branche maladie que le régime finance lui-même (vue financière). Autres régimes : charges spécifiques (fiche 4.16, tableau 2) moins leurs charges de gestion (CANSSM pour les mines ; pour les autres régimes, charges de gestion hors CANSSM réparties au prorata de leurs charges spécifiques, faute de détail publié), multipliées par (1 − dotation d’équilibrage reçue du régime général ÷ charges spécifiques), la dotation étant supposée couvrir prestations et gestion au prorata. Régime général : prestations sociales nettes de la CNAM-Maladie, qui portent les prestations de droit commun de tous les régimes intégrés financièrement (fiche 4.3), plus la part des dotations d’équilibrage qui couvre des prestations des autres régimes. Frais de gestion exclus partout."
         }
       ],
       "parts": [
@@ -132,6 +187,7 @@
       "noeud_detail": "amo",
       "caisse": "ccmsa",
       "champ": "Charges nettes de la branche maladie du régime, en millions d’euros convertis en Md€ : charges de droit commun (« PUMa »), déjà comprises dans les charges nettes de la CNAM, et prestations spécifiques du régime ; hors dotations d’équilibrage. Champ de la Commission des comptes de la sécurité sociale, distinct de la part « Sécurité sociale » de la CSBM.",
+      "note": "Lecture par caisse gestionnaire (charges « PUMa » et spécifiques servies par le régime). Dans le diagramme, le bloc du régime suit la lecture financière : les charges de droit commun des régimes intégrés financièrement sont financées par le régime général depuis la LFSS pour 2016 ; le régime ne garde que la part de ses prestations spécifiques qu’il finance lui-même, hors gestion (mesure « Clé de financement »).",
       "mesures": [
         {
           "objet": "charges_nettes_branche_maladie",
@@ -182,6 +238,61 @@
           "source": "ccss_2026_10",
           "reference": "CCSS, rapport de octobre 2026, fiche 4.16, tableau 2 « Charges PUMa et spécifiques des régimes d’assurance maladie autres que le régime général », colonne 2025, p. 211 du PDF ; ligne « Régime des exploitants agricoles », colonnes « PUMA », « Spécifique » et « Total ».",
           "date_controle": "2026-12-06"
+        },
+        {
+          "objet": "cle_financement",
+          "valeurs": {"specifique": 0.175, "gestion": 0.012476, "dotation": 0.035, "cle": 0.130019},
+          "unite": "Md€",
+          "annee": 2021,
+          "statut": "estime",
+          "source": "ccss_2023_09",
+          "reference": "CCSS, rapport de septembre 2023, colonne 2021 : fiche 4.3, tableau 2 « Charges et produits nets de la CNAM », ligne « Prestations sociales nettes » (p. 181 du PDF) ; fiche 4.16, tableau 1, lignes « Charges de gestion courante » et « Transferts d’équilibrage » par régime, et tableau 2, colonne « Spécifique » (p. 219) ; gestion de la CANSSM : rapport d’octobre 2024, fiche 4.16, tableau 1, ligne « Dont CANSSM », colonne 2022 (p. 204 du PDF), reportée.",
+          "date_controle": "2026-12-06",
+          "methode": "Part des prestations de la branche maladie que le régime finance lui-même (vue financière). Autres régimes : charges spécifiques (fiche 4.16, tableau 2) moins leurs charges de gestion (CANSSM pour les mines ; pour les autres régimes, charges de gestion hors CANSSM réparties au prorata de leurs charges spécifiques, faute de détail publié), multipliées par (1 − dotation d’équilibrage reçue du régime général ÷ charges spécifiques), la dotation étant supposée couvrir prestations et gestion au prorata. Régime général : prestations sociales nettes de la CNAM-Maladie, qui portent les prestations de droit commun de tous les régimes intégrés financièrement (fiche 4.3), plus la part des dotations d’équilibrage qui couvre des prestations des autres régimes. Frais de gestion exclus partout. En 2021, la gestion de la CANSSM n’est pas publiée : valeur de 2022 reportée (le rapport de septembre 2023 la décrit stable de 2020 à 2022), d’où une estimation."
+        },
+        {
+          "objet": "cle_financement",
+          "valeurs": {"specifique": 0.194, "gestion": 0.012593, "dotation": 0.029, "cle": 0.154289},
+          "unite": "Md€",
+          "annee": 2022,
+          "statut": "calcule",
+          "source": "ccss_2024_10",
+          "reference": "CCSS, rapport de octobre 2024, colonne 2022 : fiche 4.3, tableau 2 « Charges et produits nets de la CNAM-Maladie », ligne « Prestations sociales nettes » (p. 166 du PDF) ; fiche 4.16, tableau 1, lignes « Charges de gestion courante », « Dont CANSSM » et « Transferts d’équilibrage » par régime, et tableau 2, colonne « Spécifique » (p. 204).",
+          "date_controle": "2026-12-06",
+          "methode": "Part des prestations de la branche maladie que le régime finance lui-même (vue financière). Autres régimes : charges spécifiques (fiche 4.16, tableau 2) moins leurs charges de gestion (CANSSM pour les mines ; pour les autres régimes, charges de gestion hors CANSSM réparties au prorata de leurs charges spécifiques, faute de détail publié), multipliées par (1 − dotation d’équilibrage reçue du régime général ÷ charges spécifiques), la dotation étant supposée couvrir prestations et gestion au prorata. Régime général : prestations sociales nettes de la CNAM-Maladie, qui portent les prestations de droit commun de tous les régimes intégrés financièrement (fiche 4.3), plus la part des dotations d’équilibrage qui couvre des prestations des autres régimes. Frais de gestion exclus partout."
+        },
+        {
+          "objet": "cle_financement",
+          "valeurs": {"specifique": 0.183, "gestion": 0.012447, "dotation": 0.002, "cle": 0.168689},
+          "unite": "Md€",
+          "annee": 2023,
+          "statut": "calcule",
+          "source": "ccss_2025_10",
+          "reference": "CCSS, rapport de octobre 2025, colonne 2023 : fiche 4.3, tableau 2 « Charges et produits nets de la CNAM-Maladie », ligne « Prestations sociales nettes » (p. 160 du PDF) ; fiche 4.16, tableau 1, lignes « Charges de gestion courante », « Dont CANSSM » et « Transferts d’équilibrage » par régime, et tableau 2, colonne « Spécifique » (p. 198).",
+          "date_controle": "2026-12-06",
+          "methode": "Part des prestations de la branche maladie que le régime finance lui-même (vue financière). Autres régimes : charges spécifiques (fiche 4.16, tableau 2) moins leurs charges de gestion (CANSSM pour les mines ; pour les autres régimes, charges de gestion hors CANSSM réparties au prorata de leurs charges spécifiques, faute de détail publié), multipliées par (1 − dotation d’équilibrage reçue du régime général ÷ charges spécifiques), la dotation étant supposée couvrir prestations et gestion au prorata. Régime général : prestations sociales nettes de la CNAM-Maladie, qui portent les prestations de droit commun de tous les régimes intégrés financièrement (fiche 4.3), plus la part des dotations d’équilibrage qui couvre des prestations des autres régimes. Frais de gestion exclus partout."
+        },
+        {
+          "objet": "cle_financement",
+          "valeurs": {"specifique": 0.192, "gestion": 0.012507, "dotation": -0.004, "cle": 0.183232},
+          "unite": "Md€",
+          "annee": 2024,
+          "statut": "calcule",
+          "source": "ccss_2026_10",
+          "reference": "CCSS, rapport de octobre 2026, colonne 2024 : fiche 4.3, tableau 2 « Charges et produits nets de la CNAM-Maladie », ligne « Prestations sociales nettes » (p. 173 du PDF) ; fiche 4.16, tableau 1, lignes « Charges de gestion courante », « Dont CANSSM » et « Transferts d’équilibrage » par régime, et tableau 2, colonne « Spécifique » (p. 211).",
+          "date_controle": "2026-12-06",
+          "methode": "Part des prestations de la branche maladie que le régime finance lui-même (vue financière). Autres régimes : charges spécifiques (fiche 4.16, tableau 2) moins leurs charges de gestion (CANSSM pour les mines ; pour les autres régimes, charges de gestion hors CANSSM réparties au prorata de leurs charges spécifiques, faute de détail publié), multipliées par (1 − dotation d’équilibrage reçue du régime général ÷ charges spécifiques), la dotation étant supposée couvrir prestations et gestion au prorata. Régime général : prestations sociales nettes de la CNAM-Maladie, qui portent les prestations de droit commun de tous les régimes intégrés financièrement (fiche 4.3), plus la part des dotations d’équilibrage qui couvre des prestations des autres régimes. Frais de gestion exclus partout."
+        },
+        {
+          "objet": "cle_financement",
+          "valeurs": {"specifique": 0.194, "gestion": 0.012843, "dotation": 0.012, "cle": 0.169951},
+          "unite": "Md€",
+          "annee": 2025,
+          "statut": "calcule",
+          "source": "ccss_2026_10",
+          "reference": "CCSS, rapport de octobre 2026, colonne 2025 : fiche 4.3, tableau 2 « Charges et produits nets de la CNAM-Maladie », ligne « Prestations sociales nettes » (p. 173 du PDF) ; fiche 4.16, tableau 1, lignes « Charges de gestion courante », « Dont CANSSM » et « Transferts d’équilibrage » par régime, et tableau 2, colonne « Spécifique » (p. 211).",
+          "date_controle": "2026-12-06",
+          "methode": "Part des prestations de la branche maladie que le régime finance lui-même (vue financière). Autres régimes : charges spécifiques (fiche 4.16, tableau 2) moins leurs charges de gestion (CANSSM pour les mines ; pour les autres régimes, charges de gestion hors CANSSM réparties au prorata de leurs charges spécifiques, faute de détail publié), multipliées par (1 − dotation d’équilibrage reçue du régime général ÷ charges spécifiques), la dotation étant supposée couvrir prestations et gestion au prorata. Régime général : prestations sociales nettes de la CNAM-Maladie, qui portent les prestations de droit commun de tous les régimes intégrés financièrement (fiche 4.3), plus la part des dotations d’équilibrage qui couvre des prestations des autres régimes. Frais de gestion exclus partout."
         }
       ],
       "parts": [
@@ -248,6 +359,7 @@
       "noeud_detail": "amo",
       "caisse": "ccmsa",
       "champ": "Charges nettes de la branche maladie du régime, en millions d’euros convertis en Md€ : charges de droit commun (« PUMa »), déjà comprises dans les charges nettes de la CNAM, et prestations spécifiques du régime ; hors dotations d’équilibrage. Champ de la Commission des comptes de la sécurité sociale, distinct de la part « Sécurité sociale » de la CSBM.",
+      "note": "Lecture par caisse gestionnaire (charges « PUMa » et spécifiques servies par le régime). Dans le diagramme, le bloc du régime suit la lecture financière : les charges de droit commun des régimes intégrés financièrement sont financées par le régime général depuis la LFSS pour 2016 ; le régime ne garde que la part de ses prestations spécifiques qu’il finance lui-même, hors gestion (mesure « Clé de financement »).",
       "mesures": [
         {
           "objet": "charges_nettes_branche_maladie",
@@ -298,6 +410,61 @@
           "source": "ccss_2026_10",
           "reference": "CCSS, rapport de octobre 2026, fiche 4.16, tableau 2 « Charges PUMa et spécifiques des régimes d’assurance maladie autres que le régime général », colonne 2025, p. 211 du PDF ; ligne « Régime des salariés agricoles », colonnes « PUMA », « Spécifique » et « Total ».",
           "date_controle": "2026-12-06"
+        },
+        {
+          "objet": "cle_financement",
+          "valeurs": {"specifique": 0, "gestion": 0, "dotation": 0, "cle": 0},
+          "unite": "Md€",
+          "annee": 2021,
+          "statut": "estime",
+          "source": "ccss_2023_09",
+          "reference": "CCSS, rapport de septembre 2023, colonne 2021 : fiche 4.3, tableau 2 « Charges et produits nets de la CNAM », ligne « Prestations sociales nettes » (p. 181 du PDF) ; fiche 4.16, tableau 1, lignes « Charges de gestion courante » et « Transferts d’équilibrage » par régime, et tableau 2, colonne « Spécifique » (p. 219) ; gestion de la CANSSM : rapport d’octobre 2024, fiche 4.16, tableau 1, ligne « Dont CANSSM », colonne 2022 (p. 204 du PDF), reportée.",
+          "date_controle": "2026-12-06",
+          "methode": "Part des prestations de la branche maladie que le régime finance lui-même (vue financière). Autres régimes : charges spécifiques (fiche 4.16, tableau 2) moins leurs charges de gestion (CANSSM pour les mines ; pour les autres régimes, charges de gestion hors CANSSM réparties au prorata de leurs charges spécifiques, faute de détail publié), multipliées par (1 − dotation d’équilibrage reçue du régime général ÷ charges spécifiques), la dotation étant supposée couvrir prestations et gestion au prorata. Régime général : prestations sociales nettes de la CNAM-Maladie, qui portent les prestations de droit commun de tous les régimes intégrés financièrement (fiche 4.3), plus la part des dotations d’équilibrage qui couvre des prestations des autres régimes. Frais de gestion exclus partout. En 2021, la gestion de la CANSSM n’est pas publiée : valeur de 2022 reportée (le rapport de septembre 2023 la décrit stable de 2020 à 2022), d’où une estimation."
+        },
+        {
+          "objet": "cle_financement",
+          "valeurs": {"specifique": 0, "gestion": 0, "dotation": 0, "cle": 0},
+          "unite": "Md€",
+          "annee": 2022,
+          "statut": "calcule",
+          "source": "ccss_2024_10",
+          "reference": "CCSS, rapport de octobre 2024, colonne 2022 : fiche 4.3, tableau 2 « Charges et produits nets de la CNAM-Maladie », ligne « Prestations sociales nettes » (p. 166 du PDF) ; fiche 4.16, tableau 1, lignes « Charges de gestion courante », « Dont CANSSM » et « Transferts d’équilibrage » par régime, et tableau 2, colonne « Spécifique » (p. 204).",
+          "date_controle": "2026-12-06",
+          "methode": "Part des prestations de la branche maladie que le régime finance lui-même (vue financière). Autres régimes : charges spécifiques (fiche 4.16, tableau 2) moins leurs charges de gestion (CANSSM pour les mines ; pour les autres régimes, charges de gestion hors CANSSM réparties au prorata de leurs charges spécifiques, faute de détail publié), multipliées par (1 − dotation d’équilibrage reçue du régime général ÷ charges spécifiques), la dotation étant supposée couvrir prestations et gestion au prorata. Régime général : prestations sociales nettes de la CNAM-Maladie, qui portent les prestations de droit commun de tous les régimes intégrés financièrement (fiche 4.3), plus la part des dotations d’équilibrage qui couvre des prestations des autres régimes. Frais de gestion exclus partout."
+        },
+        {
+          "objet": "cle_financement",
+          "valeurs": {"specifique": 0, "gestion": 0, "dotation": 0, "cle": 0},
+          "unite": "Md€",
+          "annee": 2023,
+          "statut": "calcule",
+          "source": "ccss_2025_10",
+          "reference": "CCSS, rapport de octobre 2025, colonne 2023 : fiche 4.3, tableau 2 « Charges et produits nets de la CNAM-Maladie », ligne « Prestations sociales nettes » (p. 160 du PDF) ; fiche 4.16, tableau 1, lignes « Charges de gestion courante », « Dont CANSSM » et « Transferts d’équilibrage » par régime, et tableau 2, colonne « Spécifique » (p. 198).",
+          "date_controle": "2026-12-06",
+          "methode": "Part des prestations de la branche maladie que le régime finance lui-même (vue financière). Autres régimes : charges spécifiques (fiche 4.16, tableau 2) moins leurs charges de gestion (CANSSM pour les mines ; pour les autres régimes, charges de gestion hors CANSSM réparties au prorata de leurs charges spécifiques, faute de détail publié), multipliées par (1 − dotation d’équilibrage reçue du régime général ÷ charges spécifiques), la dotation étant supposée couvrir prestations et gestion au prorata. Régime général : prestations sociales nettes de la CNAM-Maladie, qui portent les prestations de droit commun de tous les régimes intégrés financièrement (fiche 4.3), plus la part des dotations d’équilibrage qui couvre des prestations des autres régimes. Frais de gestion exclus partout."
+        },
+        {
+          "objet": "cle_financement",
+          "valeurs": {"specifique": 0, "gestion": 0, "dotation": 0, "cle": 0},
+          "unite": "Md€",
+          "annee": 2024,
+          "statut": "calcule",
+          "source": "ccss_2026_10",
+          "reference": "CCSS, rapport de octobre 2026, colonne 2024 : fiche 4.3, tableau 2 « Charges et produits nets de la CNAM-Maladie », ligne « Prestations sociales nettes » (p. 173 du PDF) ; fiche 4.16, tableau 1, lignes « Charges de gestion courante », « Dont CANSSM » et « Transferts d’équilibrage » par régime, et tableau 2, colonne « Spécifique » (p. 211).",
+          "date_controle": "2026-12-06",
+          "methode": "Part des prestations de la branche maladie que le régime finance lui-même (vue financière). Autres régimes : charges spécifiques (fiche 4.16, tableau 2) moins leurs charges de gestion (CANSSM pour les mines ; pour les autres régimes, charges de gestion hors CANSSM réparties au prorata de leurs charges spécifiques, faute de détail publié), multipliées par (1 − dotation d’équilibrage reçue du régime général ÷ charges spécifiques), la dotation étant supposée couvrir prestations et gestion au prorata. Régime général : prestations sociales nettes de la CNAM-Maladie, qui portent les prestations de droit commun de tous les régimes intégrés financièrement (fiche 4.3), plus la part des dotations d’équilibrage qui couvre des prestations des autres régimes. Frais de gestion exclus partout."
+        },
+        {
+          "objet": "cle_financement",
+          "valeurs": {"specifique": 0, "gestion": 0, "dotation": 0, "cle": 0},
+          "unite": "Md€",
+          "annee": 2025,
+          "statut": "calcule",
+          "source": "ccss_2026_10",
+          "reference": "CCSS, rapport de octobre 2026, colonne 2025 : fiche 4.3, tableau 2 « Charges et produits nets de la CNAM-Maladie », ligne « Prestations sociales nettes » (p. 173 du PDF) ; fiche 4.16, tableau 1, lignes « Charges de gestion courante », « Dont CANSSM » et « Transferts d’équilibrage » par régime, et tableau 2, colonne « Spécifique » (p. 211).",
+          "date_controle": "2026-12-06",
+          "methode": "Part des prestations de la branche maladie que le régime finance lui-même (vue financière). Autres régimes : charges spécifiques (fiche 4.16, tableau 2) moins leurs charges de gestion (CANSSM pour les mines ; pour les autres régimes, charges de gestion hors CANSSM réparties au prorata de leurs charges spécifiques, faute de détail publié), multipliées par (1 − dotation d’équilibrage reçue du régime général ÷ charges spécifiques), la dotation étant supposée couvrir prestations et gestion au prorata. Régime général : prestations sociales nettes de la CNAM-Maladie, qui portent les prestations de droit commun de tous les régimes intégrés financièrement (fiche 4.3), plus la part des dotations d’équilibrage qui couvre des prestations des autres régimes. Frais de gestion exclus partout."
         }
       ],
       "parts": [
@@ -363,6 +530,7 @@
       "noeuds": ["secu"],
       "noeud_detail": "amo",
       "champ": "Charges nettes de la branche maladie du régime, en millions d’euros convertis en Md€ : charges de droit commun (« PUMa »), déjà comprises dans les charges nettes de la CNAM, et prestations spécifiques du régime ; hors dotations d’équilibrage. Champ de la Commission des comptes de la sécurité sociale, distinct de la part « Sécurité sociale » de la CSBM.",
+      "note": "Lecture par caisse gestionnaire (charges « PUMa » et spécifiques servies par le régime). Dans le diagramme, le bloc du régime suit la lecture financière : les charges de droit commun des régimes intégrés financièrement sont financées par le régime général depuis la LFSS pour 2016 ; le régime ne garde que la part de ses prestations spécifiques qu’il finance lui-même, hors gestion (mesure « Clé de financement »).",
       "mesures": [
         {
           "objet": "charges_nettes_branche_maladie",
@@ -413,6 +581,61 @@
           "source": "ccss_2026_10",
           "reference": "CCSS, rapport de octobre 2026, fiche 4.16, tableau 2 « Charges PUMa et spécifiques des régimes d’assurance maladie autres que le régime général », colonne 2025, p. 211 du PDF ; ligne « CPRP SNCF », colonnes « PUMA », « Spécifique » et « Total ».",
           "date_controle": "2026-12-06"
+        },
+        {
+          "objet": "cle_financement",
+          "valeurs": {"specifique": 0.166, "gestion": 0.011834, "dotation": 0.118, "cle": 0.044578},
+          "unite": "Md€",
+          "annee": 2021,
+          "statut": "estime",
+          "source": "ccss_2023_09",
+          "reference": "CCSS, rapport de septembre 2023, colonne 2021 : fiche 4.3, tableau 2 « Charges et produits nets de la CNAM », ligne « Prestations sociales nettes » (p. 181 du PDF) ; fiche 4.16, tableau 1, lignes « Charges de gestion courante » et « Transferts d’équilibrage » par régime, et tableau 2, colonne « Spécifique » (p. 219) ; gestion de la CANSSM : rapport d’octobre 2024, fiche 4.16, tableau 1, ligne « Dont CANSSM », colonne 2022 (p. 204 du PDF), reportée.",
+          "date_controle": "2026-12-06",
+          "methode": "Part des prestations de la branche maladie que le régime finance lui-même (vue financière). Autres régimes : charges spécifiques (fiche 4.16, tableau 2) moins leurs charges de gestion (CANSSM pour les mines ; pour les autres régimes, charges de gestion hors CANSSM réparties au prorata de leurs charges spécifiques, faute de détail publié), multipliées par (1 − dotation d’équilibrage reçue du régime général ÷ charges spécifiques), la dotation étant supposée couvrir prestations et gestion au prorata. Régime général : prestations sociales nettes de la CNAM-Maladie, qui portent les prestations de droit commun de tous les régimes intégrés financièrement (fiche 4.3), plus la part des dotations d’équilibrage qui couvre des prestations des autres régimes. Frais de gestion exclus partout. En 2021, la gestion de la CANSSM n’est pas publiée : valeur de 2022 reportée (le rapport de septembre 2023 la décrit stable de 2020 à 2022), d’où une estimation."
+        },
+        {
+          "objet": "cle_financement",
+          "valeurs": {"specifique": 0.181, "gestion": 0.011749, "dotation": 0.118, "cle": 0.058911},
+          "unite": "Md€",
+          "annee": 2022,
+          "statut": "calcule",
+          "source": "ccss_2024_10",
+          "reference": "CCSS, rapport de octobre 2024, colonne 2022 : fiche 4.3, tableau 2 « Charges et produits nets de la CNAM-Maladie », ligne « Prestations sociales nettes » (p. 166 du PDF) ; fiche 4.16, tableau 1, lignes « Charges de gestion courante », « Dont CANSSM » et « Transferts d’équilibrage » par régime, et tableau 2, colonne « Spécifique » (p. 204).",
+          "date_controle": "2026-12-06",
+          "methode": "Part des prestations de la branche maladie que le régime finance lui-même (vue financière). Autres régimes : charges spécifiques (fiche 4.16, tableau 2) moins leurs charges de gestion (CANSSM pour les mines ; pour les autres régimes, charges de gestion hors CANSSM réparties au prorata de leurs charges spécifiques, faute de détail publié), multipliées par (1 − dotation d’équilibrage reçue du régime général ÷ charges spécifiques), la dotation étant supposée couvrir prestations et gestion au prorata. Régime général : prestations sociales nettes de la CNAM-Maladie, qui portent les prestations de droit commun de tous les régimes intégrés financièrement (fiche 4.3), plus la part des dotations d’équilibrage qui couvre des prestations des autres régimes. Frais de gestion exclus partout."
+        },
+        {
+          "objet": "cle_financement",
+          "valeurs": {"specifique": 0.177, "gestion": 0.012039, "dotation": 0.124, "cle": 0.049395},
+          "unite": "Md€",
+          "annee": 2023,
+          "statut": "calcule",
+          "source": "ccss_2025_10",
+          "reference": "CCSS, rapport de octobre 2025, colonne 2023 : fiche 4.3, tableau 2 « Charges et produits nets de la CNAM-Maladie », ligne « Prestations sociales nettes » (p. 160 du PDF) ; fiche 4.16, tableau 1, lignes « Charges de gestion courante », « Dont CANSSM » et « Transferts d’équilibrage » par régime, et tableau 2, colonne « Spécifique » (p. 198).",
+          "date_controle": "2026-12-06",
+          "methode": "Part des prestations de la branche maladie que le régime finance lui-même (vue financière). Autres régimes : charges spécifiques (fiche 4.16, tableau 2) moins leurs charges de gestion (CANSSM pour les mines ; pour les autres régimes, charges de gestion hors CANSSM réparties au prorata de leurs charges spécifiques, faute de détail publié), multipliées par (1 − dotation d’équilibrage reçue du régime général ÷ charges spécifiques), la dotation étant supposée couvrir prestations et gestion au prorata. Régime général : prestations sociales nettes de la CNAM-Maladie, qui portent les prestations de droit commun de tous les régimes intégrés financièrement (fiche 4.3), plus la part des dotations d’équilibrage qui couvre des prestations des autres régimes. Frais de gestion exclus partout."
+        },
+        {
+          "objet": "cle_financement",
+          "valeurs": {"specifique": 0.188, "gestion": 0.012246, "dotation": 0.128, "cle": 0.056092},
+          "unite": "Md€",
+          "annee": 2024,
+          "statut": "calcule",
+          "source": "ccss_2026_10",
+          "reference": "CCSS, rapport de octobre 2026, colonne 2024 : fiche 4.3, tableau 2 « Charges et produits nets de la CNAM-Maladie », ligne « Prestations sociales nettes » (p. 173 du PDF) ; fiche 4.16, tableau 1, lignes « Charges de gestion courante », « Dont CANSSM » et « Transferts d’équilibrage » par régime, et tableau 2, colonne « Spécifique » (p. 211).",
+          "date_controle": "2026-12-06",
+          "methode": "Part des prestations de la branche maladie que le régime finance lui-même (vue financière). Autres régimes : charges spécifiques (fiche 4.16, tableau 2) moins leurs charges de gestion (CANSSM pour les mines ; pour les autres régimes, charges de gestion hors CANSSM réparties au prorata de leurs charges spécifiques, faute de détail publié), multipliées par (1 − dotation d’équilibrage reçue du régime général ÷ charges spécifiques), la dotation étant supposée couvrir prestations et gestion au prorata. Régime général : prestations sociales nettes de la CNAM-Maladie, qui portent les prestations de droit commun de tous les régimes intégrés financièrement (fiche 4.3), plus la part des dotations d’équilibrage qui couvre des prestations des autres régimes. Frais de gestion exclus partout."
+        },
+        {
+          "objet": "cle_financement",
+          "valeurs": {"specifique": 0.192, "gestion": 0.012711, "dotation": 0.128, "cle": 0.059763},
+          "unite": "Md€",
+          "annee": 2025,
+          "statut": "calcule",
+          "source": "ccss_2026_10",
+          "reference": "CCSS, rapport de octobre 2026, colonne 2025 : fiche 4.3, tableau 2 « Charges et produits nets de la CNAM-Maladie », ligne « Prestations sociales nettes » (p. 173 du PDF) ; fiche 4.16, tableau 1, lignes « Charges de gestion courante », « Dont CANSSM » et « Transferts d’équilibrage » par régime, et tableau 2, colonne « Spécifique » (p. 211).",
+          "date_controle": "2026-12-06",
+          "methode": "Part des prestations de la branche maladie que le régime finance lui-même (vue financière). Autres régimes : charges spécifiques (fiche 4.16, tableau 2) moins leurs charges de gestion (CANSSM pour les mines ; pour les autres régimes, charges de gestion hors CANSSM réparties au prorata de leurs charges spécifiques, faute de détail publié), multipliées par (1 − dotation d’équilibrage reçue du régime général ÷ charges spécifiques), la dotation étant supposée couvrir prestations et gestion au prorata. Régime général : prestations sociales nettes de la CNAM-Maladie, qui portent les prestations de droit commun de tous les régimes intégrés financièrement (fiche 4.3), plus la part des dotations d’équilibrage qui couvre des prestations des autres régimes. Frais de gestion exclus partout."
         }
       ],
       "parts": [
@@ -478,6 +701,7 @@
       "noeuds": ["secu"],
       "noeud_detail": "amo",
       "champ": "Charges nettes de la branche maladie du régime, en millions d’euros convertis en Md€ : charges de droit commun (« PUMa »), déjà comprises dans les charges nettes de la CNAM, et prestations spécifiques du régime ; hors dotations d’équilibrage. Champ de la Commission des comptes de la sécurité sociale, distinct de la part « Sécurité sociale » de la CSBM.",
+      "note": "Lecture par caisse gestionnaire (charges « PUMa » et spécifiques servies par le régime). Dans le diagramme, le bloc du régime suit la lecture financière : les charges de droit commun des régimes intégrés financièrement sont financées par le régime général depuis la LFSS pour 2016 ; le régime ne garde que la part de ses prestations spécifiques qu’il finance lui-même, hors gestion (mesure « Clé de financement »).",
       "mesures": [
         {
           "objet": "charges_nettes_branche_maladie",
@@ -528,6 +752,61 @@
           "source": "ccss_2026_10",
           "reference": "CCSS, rapport de octobre 2026, fiche 4.16, tableau 2 « Charges PUMa et spécifiques des régimes d’assurance maladie autres que le régime général », colonne 2025, p. 211 du PDF ; ligne « CANSSM », colonnes « PUMA », « Spécifique » et « Total ».",
           "date_controle": "2026-12-06"
+        },
+        {
+          "objet": "cle_financement",
+          "valeurs": {"specifique": 0.413, "gestion": 0.307, "dotation": 0.139, "cle": 0.070324},
+          "unite": "Md€",
+          "annee": 2021,
+          "statut": "estime",
+          "source": "ccss_2023_09",
+          "reference": "CCSS, rapport de septembre 2023, colonne 2021 : fiche 4.3, tableau 2 « Charges et produits nets de la CNAM », ligne « Prestations sociales nettes » (p. 181 du PDF) ; fiche 4.16, tableau 1, lignes « Charges de gestion courante » et « Transferts d’équilibrage » par régime, et tableau 2, colonne « Spécifique » (p. 219) ; gestion de la CANSSM : rapport d’octobre 2024, fiche 4.16, tableau 1, ligne « Dont CANSSM », colonne 2022 (p. 204 du PDF), reportée.",
+          "date_controle": "2026-12-06",
+          "methode": "Part des prestations de la branche maladie que le régime finance lui-même (vue financière). Autres régimes : charges spécifiques (fiche 4.16, tableau 2) moins leurs charges de gestion (CANSSM pour les mines ; pour les autres régimes, charges de gestion hors CANSSM réparties au prorata de leurs charges spécifiques, faute de détail publié), multipliées par (1 − dotation d’équilibrage reçue du régime général ÷ charges spécifiques), la dotation étant supposée couvrir prestations et gestion au prorata. Régime général : prestations sociales nettes de la CNAM-Maladie, qui portent les prestations de droit commun de tous les régimes intégrés financièrement (fiche 4.3), plus la part des dotations d’équilibrage qui couvre des prestations des autres régimes. Frais de gestion exclus partout. En 2021, la gestion de la CANSSM n’est pas publiée : valeur de 2022 reportée (le rapport de septembre 2023 la décrit stable de 2020 à 2022), d’où une estimation."
+        },
+        {
+          "objet": "cle_financement",
+          "valeurs": {"specifique": 0.418, "gestion": 0.307, "dotation": 0.147, "cle": 0.071964},
+          "unite": "Md€",
+          "annee": 2022,
+          "statut": "calcule",
+          "source": "ccss_2024_10",
+          "reference": "CCSS, rapport de octobre 2024, colonne 2022 : fiche 4.3, tableau 2 « Charges et produits nets de la CNAM-Maladie », ligne « Prestations sociales nettes » (p. 166 du PDF) ; fiche 4.16, tableau 1, lignes « Charges de gestion courante », « Dont CANSSM » et « Transferts d’équilibrage » par régime, et tableau 2, colonne « Spécifique » (p. 204).",
+          "date_controle": "2026-12-06",
+          "methode": "Part des prestations de la branche maladie que le régime finance lui-même (vue financière). Autres régimes : charges spécifiques (fiche 4.16, tableau 2) moins leurs charges de gestion (CANSSM pour les mines ; pour les autres régimes, charges de gestion hors CANSSM réparties au prorata de leurs charges spécifiques, faute de détail publié), multipliées par (1 − dotation d’équilibrage reçue du régime général ÷ charges spécifiques), la dotation étant supposée couvrir prestations et gestion au prorata. Régime général : prestations sociales nettes de la CNAM-Maladie, qui portent les prestations de droit commun de tous les régimes intégrés financièrement (fiche 4.3), plus la part des dotations d’équilibrage qui couvre des prestations des autres régimes. Frais de gestion exclus partout."
+        },
+        {
+          "objet": "cle_financement",
+          "valeurs": {"specifique": 0.409, "gestion": 0.311, "dotation": 0.128, "cle": 0.06733},
+          "unite": "Md€",
+          "annee": 2023,
+          "statut": "calcule",
+          "source": "ccss_2025_10",
+          "reference": "CCSS, rapport de octobre 2025, colonne 2023 : fiche 4.3, tableau 2 « Charges et produits nets de la CNAM-Maladie », ligne « Prestations sociales nettes » (p. 160 du PDF) ; fiche 4.16, tableau 1, lignes « Charges de gestion courante », « Dont CANSSM » et « Transferts d’équilibrage » par régime, et tableau 2, colonne « Spécifique » (p. 198).",
+          "date_controle": "2026-12-06",
+          "methode": "Part des prestations de la branche maladie que le régime finance lui-même (vue financière). Autres régimes : charges spécifiques (fiche 4.16, tableau 2) moins leurs charges de gestion (CANSSM pour les mines ; pour les autres régimes, charges de gestion hors CANSSM réparties au prorata de leurs charges spécifiques, faute de détail publié), multipliées par (1 − dotation d’équilibrage reçue du régime général ÷ charges spécifiques), la dotation étant supposée couvrir prestations et gestion au prorata. Régime général : prestations sociales nettes de la CNAM-Maladie, qui portent les prestations de droit commun de tous les régimes intégrés financièrement (fiche 4.3), plus la part des dotations d’équilibrage qui couvre des prestations des autres régimes. Frais de gestion exclus partout."
+        },
+        {
+          "objet": "cle_financement",
+          "valeurs": {"specifique": 0.414, "gestion": 0.316, "dotation": 0.096, "cle": 0.075275},
+          "unite": "Md€",
+          "annee": 2024,
+          "statut": "calcule",
+          "source": "ccss_2026_10",
+          "reference": "CCSS, rapport de octobre 2026, colonne 2024 : fiche 4.3, tableau 2 « Charges et produits nets de la CNAM-Maladie », ligne « Prestations sociales nettes » (p. 173 du PDF) ; fiche 4.16, tableau 1, lignes « Charges de gestion courante », « Dont CANSSM » et « Transferts d’équilibrage » par régime, et tableau 2, colonne « Spécifique » (p. 211).",
+          "date_controle": "2026-12-06",
+          "methode": "Part des prestations de la branche maladie que le régime finance lui-même (vue financière). Autres régimes : charges spécifiques (fiche 4.16, tableau 2) moins leurs charges de gestion (CANSSM pour les mines ; pour les autres régimes, charges de gestion hors CANSSM réparties au prorata de leurs charges spécifiques, faute de détail publié), multipliées par (1 − dotation d’équilibrage reçue du régime général ÷ charges spécifiques), la dotation étant supposée couvrir prestations et gestion au prorata. Régime général : prestations sociales nettes de la CNAM-Maladie, qui portent les prestations de droit commun de tous les régimes intégrés financièrement (fiche 4.3), plus la part des dotations d’équilibrage qui couvre des prestations des autres régimes. Frais de gestion exclus partout."
+        },
+        {
+          "objet": "cle_financement",
+          "valeurs": {"specifique": 0.41, "gestion": 0.319, "dotation": 0.087, "cle": 0.07169},
+          "unite": "Md€",
+          "annee": 2025,
+          "statut": "calcule",
+          "source": "ccss_2026_10",
+          "reference": "CCSS, rapport de octobre 2026, colonne 2025 : fiche 4.3, tableau 2 « Charges et produits nets de la CNAM-Maladie », ligne « Prestations sociales nettes » (p. 173 du PDF) ; fiche 4.16, tableau 1, lignes « Charges de gestion courante », « Dont CANSSM » et « Transferts d’équilibrage » par régime, et tableau 2, colonne « Spécifique » (p. 211).",
+          "date_controle": "2026-12-06",
+          "methode": "Part des prestations de la branche maladie que le régime finance lui-même (vue financière). Autres régimes : charges spécifiques (fiche 4.16, tableau 2) moins leurs charges de gestion (CANSSM pour les mines ; pour les autres régimes, charges de gestion hors CANSSM réparties au prorata de leurs charges spécifiques, faute de détail publié), multipliées par (1 − dotation d’équilibrage reçue du régime général ÷ charges spécifiques), la dotation étant supposée couvrir prestations et gestion au prorata. Régime général : prestations sociales nettes de la CNAM-Maladie, qui portent les prestations de droit commun de tous les régimes intégrés financièrement (fiche 4.3), plus la part des dotations d’équilibrage qui couvre des prestations des autres régimes. Frais de gestion exclus partout."
         }
       ],
       "parts": [
@@ -593,6 +872,7 @@
       "noeuds": ["secu"],
       "noeud_detail": "amo",
       "champ": "Charges nettes de la branche maladie du régime, en millions d’euros convertis en Md€ : charges de droit commun (« PUMa »), déjà comprises dans les charges nettes de la CNAM, et prestations spécifiques du régime ; hors dotations d’équilibrage. Champ de la Commission des comptes de la sécurité sociale, distinct de la part « Sécurité sociale » de la CSBM.",
+      "note": "Lecture par caisse gestionnaire (charges « PUMa » et spécifiques servies par le régime). Dans le diagramme, le bloc du régime suit la lecture financière : les charges de droit commun des régimes intégrés financièrement sont financées par le régime général depuis la LFSS pour 2016 ; le régime ne garde que la part de ses prestations spécifiques qu’il finance lui-même, hors gestion (mesure « Clé de financement »).",
       "mesures": [
         {
           "objet": "charges_nettes_branche_maladie",
@@ -643,6 +923,61 @@
           "source": "ccss_2026_10",
           "reference": "CCSS, rapport de octobre 2026, fiche 4.16, tableau 2 « Charges PUMa et spécifiques des régimes d’assurance maladie autres que le régime général », colonne 2025, p. 211 du PDF ; ligne « CNMSS », colonnes « PUMA », « Spécifique » et « Total ».",
           "date_controle": "2026-12-06"
+        },
+        {
+          "objet": "cle_financement",
+          "valeurs": {"specifique": 0.009, "gestion": 0.000642, "dotation": 0.009, "cle": 0},
+          "unite": "Md€",
+          "annee": 2021,
+          "statut": "estime",
+          "source": "ccss_2023_09",
+          "reference": "CCSS, rapport de septembre 2023, colonne 2021 : fiche 4.3, tableau 2 « Charges et produits nets de la CNAM », ligne « Prestations sociales nettes » (p. 181 du PDF) ; fiche 4.16, tableau 1, lignes « Charges de gestion courante » et « Transferts d’équilibrage » par régime, et tableau 2, colonne « Spécifique » (p. 219) ; gestion de la CANSSM : rapport d’octobre 2024, fiche 4.16, tableau 1, ligne « Dont CANSSM », colonne 2022 (p. 204 du PDF), reportée.",
+          "date_controle": "2026-12-06",
+          "methode": "Part des prestations de la branche maladie que le régime finance lui-même (vue financière). Autres régimes : charges spécifiques (fiche 4.16, tableau 2) moins leurs charges de gestion (CANSSM pour les mines ; pour les autres régimes, charges de gestion hors CANSSM réparties au prorata de leurs charges spécifiques, faute de détail publié), multipliées par (1 − dotation d’équilibrage reçue du régime général ÷ charges spécifiques), la dotation étant supposée couvrir prestations et gestion au prorata. Régime général : prestations sociales nettes de la CNAM-Maladie, qui portent les prestations de droit commun de tous les régimes intégrés financièrement (fiche 4.3), plus la part des dotations d’équilibrage qui couvre des prestations des autres régimes. Frais de gestion exclus partout. En 2021, la gestion de la CANSSM n’est pas publiée : valeur de 2022 reportée (le rapport de septembre 2023 la décrit stable de 2020 à 2022), d’où une estimation."
+        },
+        {
+          "objet": "cle_financement",
+          "valeurs": {"specifique": 0.009, "gestion": 0.000584, "dotation": 0.009, "cle": 0},
+          "unite": "Md€",
+          "annee": 2022,
+          "statut": "calcule",
+          "source": "ccss_2024_10",
+          "reference": "CCSS, rapport de octobre 2024, colonne 2022 : fiche 4.3, tableau 2 « Charges et produits nets de la CNAM-Maladie », ligne « Prestations sociales nettes » (p. 166 du PDF) ; fiche 4.16, tableau 1, lignes « Charges de gestion courante », « Dont CANSSM » et « Transferts d’équilibrage » par régime, et tableau 2, colonne « Spécifique » (p. 204).",
+          "date_controle": "2026-12-06",
+          "methode": "Part des prestations de la branche maladie que le régime finance lui-même (vue financière). Autres régimes : charges spécifiques (fiche 4.16, tableau 2) moins leurs charges de gestion (CANSSM pour les mines ; pour les autres régimes, charges de gestion hors CANSSM réparties au prorata de leurs charges spécifiques, faute de détail publié), multipliées par (1 − dotation d’équilibrage reçue du régime général ÷ charges spécifiques), la dotation étant supposée couvrir prestations et gestion au prorata. Régime général : prestations sociales nettes de la CNAM-Maladie, qui portent les prestations de droit commun de tous les régimes intégrés financièrement (fiche 4.3), plus la part des dotations d’équilibrage qui couvre des prestations des autres régimes. Frais de gestion exclus partout."
+        },
+        {
+          "objet": "cle_financement",
+          "valeurs": {"specifique": 0.009, "gestion": 0.000612, "dotation": 0.009, "cle": 0},
+          "unite": "Md€",
+          "annee": 2023,
+          "statut": "calcule",
+          "source": "ccss_2025_10",
+          "reference": "CCSS, rapport de octobre 2025, colonne 2023 : fiche 4.3, tableau 2 « Charges et produits nets de la CNAM-Maladie », ligne « Prestations sociales nettes » (p. 160 du PDF) ; fiche 4.16, tableau 1, lignes « Charges de gestion courante », « Dont CANSSM » et « Transferts d’équilibrage » par régime, et tableau 2, colonne « Spécifique » (p. 198).",
+          "date_controle": "2026-12-06",
+          "methode": "Part des prestations de la branche maladie que le régime finance lui-même (vue financière). Autres régimes : charges spécifiques (fiche 4.16, tableau 2) moins leurs charges de gestion (CANSSM pour les mines ; pour les autres régimes, charges de gestion hors CANSSM réparties au prorata de leurs charges spécifiques, faute de détail publié), multipliées par (1 − dotation d’équilibrage reçue du régime général ÷ charges spécifiques), la dotation étant supposée couvrir prestations et gestion au prorata. Régime général : prestations sociales nettes de la CNAM-Maladie, qui portent les prestations de droit commun de tous les régimes intégrés financièrement (fiche 4.3), plus la part des dotations d’équilibrage qui couvre des prestations des autres régimes. Frais de gestion exclus partout."
+        },
+        {
+          "objet": "cle_financement",
+          "valeurs": {"specifique": 0.009, "gestion": 0.000586, "dotation": 0.009, "cle": 0},
+          "unite": "Md€",
+          "annee": 2024,
+          "statut": "calcule",
+          "source": "ccss_2026_10",
+          "reference": "CCSS, rapport de octobre 2026, colonne 2024 : fiche 4.3, tableau 2 « Charges et produits nets de la CNAM-Maladie », ligne « Prestations sociales nettes » (p. 173 du PDF) ; fiche 4.16, tableau 1, lignes « Charges de gestion courante », « Dont CANSSM » et « Transferts d’équilibrage » par régime, et tableau 2, colonne « Spécifique » (p. 211).",
+          "date_controle": "2026-12-06",
+          "methode": "Part des prestations de la branche maladie que le régime finance lui-même (vue financière). Autres régimes : charges spécifiques (fiche 4.16, tableau 2) moins leurs charges de gestion (CANSSM pour les mines ; pour les autres régimes, charges de gestion hors CANSSM réparties au prorata de leurs charges spécifiques, faute de détail publié), multipliées par (1 − dotation d’équilibrage reçue du régime général ÷ charges spécifiques), la dotation étant supposée couvrir prestations et gestion au prorata. Régime général : prestations sociales nettes de la CNAM-Maladie, qui portent les prestations de droit commun de tous les régimes intégrés financièrement (fiche 4.3), plus la part des dotations d’équilibrage qui couvre des prestations des autres régimes. Frais de gestion exclus partout."
+        },
+        {
+          "objet": "cle_financement",
+          "valeurs": {"specifique": 0.009, "gestion": 0.000596, "dotation": 0.009, "cle": 0},
+          "unite": "Md€",
+          "annee": 2025,
+          "statut": "calcule",
+          "source": "ccss_2026_10",
+          "reference": "CCSS, rapport de octobre 2026, colonne 2025 : fiche 4.3, tableau 2 « Charges et produits nets de la CNAM-Maladie », ligne « Prestations sociales nettes » (p. 173 du PDF) ; fiche 4.16, tableau 1, lignes « Charges de gestion courante », « Dont CANSSM » et « Transferts d’équilibrage » par régime, et tableau 2, colonne « Spécifique » (p. 211).",
+          "date_controle": "2026-12-06",
+          "methode": "Part des prestations de la branche maladie que le régime finance lui-même (vue financière). Autres régimes : charges spécifiques (fiche 4.16, tableau 2) moins leurs charges de gestion (CANSSM pour les mines ; pour les autres régimes, charges de gestion hors CANSSM réparties au prorata de leurs charges spécifiques, faute de détail publié), multipliées par (1 − dotation d’équilibrage reçue du régime général ÷ charges spécifiques), la dotation étant supposée couvrir prestations et gestion au prorata. Régime général : prestations sociales nettes de la CNAM-Maladie, qui portent les prestations de droit commun de tous les régimes intégrés financièrement (fiche 4.3), plus la part des dotations d’équilibrage qui couvre des prestations des autres régimes. Frais de gestion exclus partout."
         }
       ],
       "parts": [
@@ -708,6 +1043,7 @@
       "noeuds": ["secu"],
       "noeud_detail": "amo",
       "champ": "Charges nettes de la branche maladie du régime, en millions d’euros convertis en Md€ : charges de droit commun (« PUMa »), déjà comprises dans les charges nettes de la CNAM, et prestations spécifiques du régime ; hors dotations d’équilibrage. Champ de la Commission des comptes de la sécurité sociale, distinct de la part « Sécurité sociale » de la CSBM.",
+      "note": "Lecture par caisse gestionnaire (charges « PUMa » et spécifiques servies par le régime). Dans le diagramme, le bloc du régime suit la lecture financière : les charges de droit commun des régimes intégrés financièrement sont financées par le régime général depuis la LFSS pour 2016 ; le régime ne garde que la part de ses prestations spécifiques qu’il finance lui-même, hors gestion (mesure « Clé de financement »).",
       "mesures": [
         {
           "objet": "charges_nettes_branche_maladie",
@@ -758,6 +1094,61 @@
           "source": "ccss_2026_10",
           "reference": "CCSS, rapport de octobre 2026, fiche 4.16, tableau 2 « Charges PUMa et spécifiques des régimes d’assurance maladie autres que le régime général », colonne 2025, p. 211 du PDF ; ligne « CRPCEN », colonnes « PUMA », « Spécifique » et « Total ».",
           "date_controle": "2026-12-06"
+        },
+        {
+          "objet": "cle_financement",
+          "valeurs": {"specifique": 0.091, "gestion": 0.006487, "dotation": 0.069, "cle": 0.020432},
+          "unite": "Md€",
+          "annee": 2021,
+          "statut": "estime",
+          "source": "ccss_2023_09",
+          "reference": "CCSS, rapport de septembre 2023, colonne 2021 : fiche 4.3, tableau 2 « Charges et produits nets de la CNAM », ligne « Prestations sociales nettes » (p. 181 du PDF) ; fiche 4.16, tableau 1, lignes « Charges de gestion courante » et « Transferts d’équilibrage » par régime, et tableau 2, colonne « Spécifique » (p. 219) ; gestion de la CANSSM : rapport d’octobre 2024, fiche 4.16, tableau 1, ligne « Dont CANSSM », colonne 2022 (p. 204 du PDF), reportée.",
+          "date_controle": "2026-12-06",
+          "methode": "Part des prestations de la branche maladie que le régime finance lui-même (vue financière). Autres régimes : charges spécifiques (fiche 4.16, tableau 2) moins leurs charges de gestion (CANSSM pour les mines ; pour les autres régimes, charges de gestion hors CANSSM réparties au prorata de leurs charges spécifiques, faute de détail publié), multipliées par (1 − dotation d’équilibrage reçue du régime général ÷ charges spécifiques), la dotation étant supposée couvrir prestations et gestion au prorata. Régime général : prestations sociales nettes de la CNAM-Maladie, qui portent les prestations de droit commun de tous les régimes intégrés financièrement (fiche 4.3), plus la part des dotations d’équilibrage qui couvre des prestations des autres régimes. Frais de gestion exclus partout. En 2021, la gestion de la CANSSM n’est pas publiée : valeur de 2022 reportée (le rapport de septembre 2023 la décrit stable de 2020 à 2022), d’où une estimation."
+        },
+        {
+          "objet": "cle_financement",
+          "valeurs": {"specifique": 0.098, "gestion": 0.006361, "dotation": 0.076, "cle": 0.020572},
+          "unite": "Md€",
+          "annee": 2022,
+          "statut": "calcule",
+          "source": "ccss_2024_10",
+          "reference": "CCSS, rapport de octobre 2024, colonne 2022 : fiche 4.3, tableau 2 « Charges et produits nets de la CNAM-Maladie », ligne « Prestations sociales nettes » (p. 166 du PDF) ; fiche 4.16, tableau 1, lignes « Charges de gestion courante », « Dont CANSSM » et « Transferts d’équilibrage » par régime, et tableau 2, colonne « Spécifique » (p. 204).",
+          "date_controle": "2026-12-06",
+          "methode": "Part des prestations de la branche maladie que le régime finance lui-même (vue financière). Autres régimes : charges spécifiques (fiche 4.16, tableau 2) moins leurs charges de gestion (CANSSM pour les mines ; pour les autres régimes, charges de gestion hors CANSSM réparties au prorata de leurs charges spécifiques, faute de détail publié), multipliées par (1 − dotation d’équilibrage reçue du régime général ÷ charges spécifiques), la dotation étant supposée couvrir prestations et gestion au prorata. Régime général : prestations sociales nettes de la CNAM-Maladie, qui portent les prestations de droit commun de tous les régimes intégrés financièrement (fiche 4.3), plus la part des dotations d’équilibrage qui couvre des prestations des autres régimes. Frais de gestion exclus partout."
+        },
+        {
+          "objet": "cle_financement",
+          "valeurs": {"specifique": 0.097, "gestion": 0.006597, "dotation": 0.079, "cle": 0.016776},
+          "unite": "Md€",
+          "annee": 2023,
+          "statut": "calcule",
+          "source": "ccss_2025_10",
+          "reference": "CCSS, rapport de octobre 2025, colonne 2023 : fiche 4.3, tableau 2 « Charges et produits nets de la CNAM-Maladie », ligne « Prestations sociales nettes » (p. 160 du PDF) ; fiche 4.16, tableau 1, lignes « Charges de gestion courante », « Dont CANSSM » et « Transferts d’équilibrage » par régime, et tableau 2, colonne « Spécifique » (p. 198).",
+          "date_controle": "2026-12-06",
+          "methode": "Part des prestations de la branche maladie que le régime finance lui-même (vue financière). Autres régimes : charges spécifiques (fiche 4.16, tableau 2) moins leurs charges de gestion (CANSSM pour les mines ; pour les autres régimes, charges de gestion hors CANSSM réparties au prorata de leurs charges spécifiques, faute de détail publié), multipliées par (1 − dotation d’équilibrage reçue du régime général ÷ charges spécifiques), la dotation étant supposée couvrir prestations et gestion au prorata. Régime général : prestations sociales nettes de la CNAM-Maladie, qui portent les prestations de droit commun de tous les régimes intégrés financièrement (fiche 4.3), plus la part des dotations d’équilibrage qui couvre des prestations des autres régimes. Frais de gestion exclus partout."
+        },
+        {
+          "objet": "cle_financement",
+          "valeurs": {"specifique": 0.101, "gestion": 0.006579, "dotation": 0.079, "cle": 0.020567},
+          "unite": "Md€",
+          "annee": 2024,
+          "statut": "calcule",
+          "source": "ccss_2026_10",
+          "reference": "CCSS, rapport de octobre 2026, colonne 2024 : fiche 4.3, tableau 2 « Charges et produits nets de la CNAM-Maladie », ligne « Prestations sociales nettes » (p. 173 du PDF) ; fiche 4.16, tableau 1, lignes « Charges de gestion courante », « Dont CANSSM » et « Transferts d’équilibrage » par régime, et tableau 2, colonne « Spécifique » (p. 211).",
+          "date_controle": "2026-12-06",
+          "methode": "Part des prestations de la branche maladie que le régime finance lui-même (vue financière). Autres régimes : charges spécifiques (fiche 4.16, tableau 2) moins leurs charges de gestion (CANSSM pour les mines ; pour les autres régimes, charges de gestion hors CANSSM réparties au prorata de leurs charges spécifiques, faute de détail publié), multipliées par (1 − dotation d’équilibrage reçue du régime général ÷ charges spécifiques), la dotation étant supposée couvrir prestations et gestion au prorata. Régime général : prestations sociales nettes de la CNAM-Maladie, qui portent les prestations de droit commun de tous les régimes intégrés financièrement (fiche 4.3), plus la part des dotations d’équilibrage qui couvre des prestations des autres régimes. Frais de gestion exclus partout."
+        },
+        {
+          "objet": "cle_financement",
+          "valeurs": {"specifique": 0.097, "gestion": 0.006422, "dotation": 0.074, "cle": 0.021477},
+          "unite": "Md€",
+          "annee": 2025,
+          "statut": "calcule",
+          "source": "ccss_2026_10",
+          "reference": "CCSS, rapport de octobre 2026, colonne 2025 : fiche 4.3, tableau 2 « Charges et produits nets de la CNAM-Maladie », ligne « Prestations sociales nettes » (p. 173 du PDF) ; fiche 4.16, tableau 1, lignes « Charges de gestion courante », « Dont CANSSM » et « Transferts d’équilibrage » par régime, et tableau 2, colonne « Spécifique » (p. 211).",
+          "date_controle": "2026-12-06",
+          "methode": "Part des prestations de la branche maladie que le régime finance lui-même (vue financière). Autres régimes : charges spécifiques (fiche 4.16, tableau 2) moins leurs charges de gestion (CANSSM pour les mines ; pour les autres régimes, charges de gestion hors CANSSM réparties au prorata de leurs charges spécifiques, faute de détail publié), multipliées par (1 − dotation d’équilibrage reçue du régime général ÷ charges spécifiques), la dotation étant supposée couvrir prestations et gestion au prorata. Régime général : prestations sociales nettes de la CNAM-Maladie, qui portent les prestations de droit commun de tous les régimes intégrés financièrement (fiche 4.3), plus la part des dotations d’équilibrage qui couvre des prestations des autres régimes. Frais de gestion exclus partout."
         }
       ],
       "parts": [
@@ -823,6 +1214,7 @@
       "noeuds": ["secu"],
       "noeud_detail": "amo",
       "champ": "Charges nettes de la branche maladie du régime, en millions d’euros convertis en Md€ : charges de droit commun (« PUMa »), déjà comprises dans les charges nettes de la CNAM, et prestations spécifiques du régime ; hors dotations d’équilibrage. Champ de la Commission des comptes de la sécurité sociale, distinct de la part « Sécurité sociale » de la CSBM.",
+      "note": "Lecture par caisse gestionnaire (charges « PUMa » et spécifiques servies par le régime). Dans le diagramme, le bloc du régime suit la lecture financière : les charges de droit commun des régimes intégrés financièrement sont financées par le régime général depuis la LFSS pour 2016 ; le régime ne garde que la part de ses prestations spécifiques qu’il finance lui-même, hors gestion (mesure « Clé de financement »).",
       "mesures": [
         {
           "objet": "charges_nettes_branche_maladie",
@@ -873,6 +1265,61 @@
           "source": "ccss_2026_10",
           "reference": "CCSS, rapport de octobre 2026, fiche 4.16, tableau 2 « Charges PUMa et spécifiques des régimes d’assurance maladie autres que le régime général », colonne 2025, p. 211 du PDF ; ligne « ENIM », colonnes « PUMA », « Spécifique » et « Total ».",
           "date_controle": "2026-12-06"
+        },
+        {
+          "objet": "cle_financement",
+          "valeurs": {"specifique": 0.022, "gestion": 0.001568, "dotation": 0.015, "cle": 0.006501},
+          "unite": "Md€",
+          "annee": 2021,
+          "statut": "estime",
+          "source": "ccss_2023_09",
+          "reference": "CCSS, rapport de septembre 2023, colonne 2021 : fiche 4.3, tableau 2 « Charges et produits nets de la CNAM », ligne « Prestations sociales nettes » (p. 181 du PDF) ; fiche 4.16, tableau 1, lignes « Charges de gestion courante » et « Transferts d’équilibrage » par régime, et tableau 2, colonne « Spécifique » (p. 219) ; gestion de la CANSSM : rapport d’octobre 2024, fiche 4.16, tableau 1, ligne « Dont CANSSM », colonne 2022 (p. 204 du PDF), reportée.",
+          "date_controle": "2026-12-06",
+          "methode": "Part des prestations de la branche maladie que le régime finance lui-même (vue financière). Autres régimes : charges spécifiques (fiche 4.16, tableau 2) moins leurs charges de gestion (CANSSM pour les mines ; pour les autres régimes, charges de gestion hors CANSSM réparties au prorata de leurs charges spécifiques, faute de détail publié), multipliées par (1 − dotation d’équilibrage reçue du régime général ÷ charges spécifiques), la dotation étant supposée couvrir prestations et gestion au prorata. Régime général : prestations sociales nettes de la CNAM-Maladie, qui portent les prestations de droit commun de tous les régimes intégrés financièrement (fiche 4.3), plus la part des dotations d’équilibrage qui couvre des prestations des autres régimes. Frais de gestion exclus partout. En 2021, la gestion de la CANSSM n’est pas publiée : valeur de 2022 reportée (le rapport de septembre 2023 la décrit stable de 2020 à 2022), d’où une estimation."
+        },
+        {
+          "objet": "cle_financement",
+          "valeurs": {"specifique": 0.03, "gestion": 0.001947, "dotation": 0.023, "cle": 0.006546},
+          "unite": "Md€",
+          "annee": 2022,
+          "statut": "calcule",
+          "source": "ccss_2024_10",
+          "reference": "CCSS, rapport de octobre 2024, colonne 2022 : fiche 4.3, tableau 2 « Charges et produits nets de la CNAM-Maladie », ligne « Prestations sociales nettes » (p. 166 du PDF) ; fiche 4.16, tableau 1, lignes « Charges de gestion courante », « Dont CANSSM » et « Transferts d’équilibrage » par régime, et tableau 2, colonne « Spécifique » (p. 204).",
+          "date_controle": "2026-12-06",
+          "methode": "Part des prestations de la branche maladie que le régime finance lui-même (vue financière). Autres régimes : charges spécifiques (fiche 4.16, tableau 2) moins leurs charges de gestion (CANSSM pour les mines ; pour les autres régimes, charges de gestion hors CANSSM réparties au prorata de leurs charges spécifiques, faute de détail publié), multipliées par (1 − dotation d’équilibrage reçue du régime général ÷ charges spécifiques), la dotation étant supposée couvrir prestations et gestion au prorata. Régime général : prestations sociales nettes de la CNAM-Maladie, qui portent les prestations de droit commun de tous les régimes intégrés financièrement (fiche 4.3), plus la part des dotations d’équilibrage qui couvre des prestations des autres régimes. Frais de gestion exclus partout."
+        },
+        {
+          "objet": "cle_financement",
+          "valeurs": {"specifique": 0.021, "gestion": 0.001428, "dotation": 0.009, "cle": 0.011184},
+          "unite": "Md€",
+          "annee": 2023,
+          "statut": "calcule",
+          "source": "ccss_2025_10",
+          "reference": "CCSS, rapport de octobre 2025, colonne 2023 : fiche 4.3, tableau 2 « Charges et produits nets de la CNAM-Maladie », ligne « Prestations sociales nettes » (p. 160 du PDF) ; fiche 4.16, tableau 1, lignes « Charges de gestion courante », « Dont CANSSM » et « Transferts d’équilibrage » par régime, et tableau 2, colonne « Spécifique » (p. 198).",
+          "date_controle": "2026-12-06",
+          "methode": "Part des prestations de la branche maladie que le régime finance lui-même (vue financière). Autres régimes : charges spécifiques (fiche 4.16, tableau 2) moins leurs charges de gestion (CANSSM pour les mines ; pour les autres régimes, charges de gestion hors CANSSM réparties au prorata de leurs charges spécifiques, faute de détail publié), multipliées par (1 − dotation d’équilibrage reçue du régime général ÷ charges spécifiques), la dotation étant supposée couvrir prestations et gestion au prorata. Régime général : prestations sociales nettes de la CNAM-Maladie, qui portent les prestations de droit commun de tous les régimes intégrés financièrement (fiche 4.3), plus la part des dotations d’équilibrage qui couvre des prestations des autres régimes. Frais de gestion exclus partout."
+        },
+        {
+          "objet": "cle_financement",
+          "valeurs": {"specifique": 0.02, "gestion": 0.001303, "dotation": 0.011, "cle": 0.008414},
+          "unite": "Md€",
+          "annee": 2024,
+          "statut": "calcule",
+          "source": "ccss_2026_10",
+          "reference": "CCSS, rapport de octobre 2026, colonne 2024 : fiche 4.3, tableau 2 « Charges et produits nets de la CNAM-Maladie », ligne « Prestations sociales nettes » (p. 173 du PDF) ; fiche 4.16, tableau 1, lignes « Charges de gestion courante », « Dont CANSSM » et « Transferts d’équilibrage » par régime, et tableau 2, colonne « Spécifique » (p. 211).",
+          "date_controle": "2026-12-06",
+          "methode": "Part des prestations de la branche maladie que le régime finance lui-même (vue financière). Autres régimes : charges spécifiques (fiche 4.16, tableau 2) moins leurs charges de gestion (CANSSM pour les mines ; pour les autres régimes, charges de gestion hors CANSSM réparties au prorata de leurs charges spécifiques, faute de détail publié), multipliées par (1 − dotation d’équilibrage reçue du régime général ÷ charges spécifiques), la dotation étant supposée couvrir prestations et gestion au prorata. Régime général : prestations sociales nettes de la CNAM-Maladie, qui portent les prestations de droit commun de tous les régimes intégrés financièrement (fiche 4.3), plus la part des dotations d’équilibrage qui couvre des prestations des autres régimes. Frais de gestion exclus partout."
+        },
+        {
+          "objet": "cle_financement",
+          "valeurs": {"specifique": 0.021, "gestion": 0.00139, "dotation": 0.015, "cle": 0.005603},
+          "unite": "Md€",
+          "annee": 2025,
+          "statut": "calcule",
+          "source": "ccss_2026_10",
+          "reference": "CCSS, rapport de octobre 2026, colonne 2025 : fiche 4.3, tableau 2 « Charges et produits nets de la CNAM-Maladie », ligne « Prestations sociales nettes » (p. 173 du PDF) ; fiche 4.16, tableau 1, lignes « Charges de gestion courante », « Dont CANSSM » et « Transferts d’équilibrage » par régime, et tableau 2, colonne « Spécifique » (p. 211).",
+          "date_controle": "2026-12-06",
+          "methode": "Part des prestations de la branche maladie que le régime finance lui-même (vue financière). Autres régimes : charges spécifiques (fiche 4.16, tableau 2) moins leurs charges de gestion (CANSSM pour les mines ; pour les autres régimes, charges de gestion hors CANSSM réparties au prorata de leurs charges spécifiques, faute de détail publié), multipliées par (1 − dotation d’équilibrage reçue du régime général ÷ charges spécifiques), la dotation étant supposée couvrir prestations et gestion au prorata. Régime général : prestations sociales nettes de la CNAM-Maladie, qui portent les prestations de droit commun de tous les régimes intégrés financièrement (fiche 4.3), plus la part des dotations d’équilibrage qui couvre des prestations des autres régimes. Frais de gestion exclus partout."
         }
       ],
       "parts": [
@@ -938,6 +1385,7 @@
       "noeuds": ["secu"],
       "noeud_detail": "amo",
       "champ": "Charges nettes de la branche maladie du régime, en millions d’euros convertis en Md€ : charges de droit commun (« PUMa »), déjà comprises dans les charges nettes de la CNAM, et prestations spécifiques du régime ; hors dotations d’équilibrage. Champ de la Commission des comptes de la sécurité sociale, distinct de la part « Sécurité sociale » de la CSBM.",
+      "note": "Lecture par caisse gestionnaire (charges « PUMa » et spécifiques servies par le régime). Dans le diagramme, le bloc du régime suit la lecture financière : les charges de droit commun des régimes intégrés financièrement sont financées par le régime général depuis la LFSS pour 2016 ; le régime ne garde que la part de ses prestations spécifiques qu’il finance lui-même, hors gestion (mesure « Clé de financement »).",
       "mesures": [
         {
           "objet": "charges_nettes_branche_maladie",
@@ -988,6 +1436,61 @@
           "source": "ccss_2026_10",
           "reference": "CCSS, rapport de octobre 2026, fiche 4.16, tableau 2 « Charges PUMa et spécifiques des régimes d’assurance maladie autres que le régime général », colonne 2025, p. 211 du PDF ; ligne « RATP », colonnes « PUMA », « Spécifique » et « Total ».",
           "date_controle": "2026-12-06"
+        },
+        {
+          "objet": "cle_financement",
+          "valeurs": {"specifique": 0.013, "gestion": 0.000927, "dotation": 0, "cle": 0.012073},
+          "unite": "Md€",
+          "annee": 2021,
+          "statut": "estime",
+          "source": "ccss_2023_09",
+          "reference": "CCSS, rapport de septembre 2023, colonne 2021 : fiche 4.3, tableau 2 « Charges et produits nets de la CNAM », ligne « Prestations sociales nettes » (p. 181 du PDF) ; fiche 4.16, tableau 1, lignes « Charges de gestion courante » et « Transferts d’équilibrage » par régime, et tableau 2, colonne « Spécifique » (p. 219) ; gestion de la CANSSM : rapport d’octobre 2024, fiche 4.16, tableau 1, ligne « Dont CANSSM », colonne 2022 (p. 204 du PDF), reportée.",
+          "date_controle": "2026-12-06",
+          "methode": "Part des prestations de la branche maladie que le régime finance lui-même (vue financière). Autres régimes : charges spécifiques (fiche 4.16, tableau 2) moins leurs charges de gestion (CANSSM pour les mines ; pour les autres régimes, charges de gestion hors CANSSM réparties au prorata de leurs charges spécifiques, faute de détail publié), multipliées par (1 − dotation d’équilibrage reçue du régime général ÷ charges spécifiques), la dotation étant supposée couvrir prestations et gestion au prorata. Régime général : prestations sociales nettes de la CNAM-Maladie, qui portent les prestations de droit commun de tous les régimes intégrés financièrement (fiche 4.3), plus la part des dotations d’équilibrage qui couvre des prestations des autres régimes. Frais de gestion exclus partout. En 2021, la gestion de la CANSSM n’est pas publiée : valeur de 2022 reportée (le rapport de septembre 2023 la décrit stable de 2020 à 2022), d’où une estimation."
+        },
+        {
+          "objet": "cle_financement",
+          "valeurs": {"specifique": 0.014, "gestion": 0.000909, "dotation": 0, "cle": 0.013091},
+          "unite": "Md€",
+          "annee": 2022,
+          "statut": "calcule",
+          "source": "ccss_2024_10",
+          "reference": "CCSS, rapport de octobre 2024, colonne 2022 : fiche 4.3, tableau 2 « Charges et produits nets de la CNAM-Maladie », ligne « Prestations sociales nettes » (p. 166 du PDF) ; fiche 4.16, tableau 1, lignes « Charges de gestion courante », « Dont CANSSM » et « Transferts d’équilibrage » par régime, et tableau 2, colonne « Spécifique » (p. 204).",
+          "date_controle": "2026-12-06",
+          "methode": "Part des prestations de la branche maladie que le régime finance lui-même (vue financière). Autres régimes : charges spécifiques (fiche 4.16, tableau 2) moins leurs charges de gestion (CANSSM pour les mines ; pour les autres régimes, charges de gestion hors CANSSM réparties au prorata de leurs charges spécifiques, faute de détail publié), multipliées par (1 − dotation d’équilibrage reçue du régime général ÷ charges spécifiques), la dotation étant supposée couvrir prestations et gestion au prorata. Régime général : prestations sociales nettes de la CNAM-Maladie, qui portent les prestations de droit commun de tous les régimes intégrés financièrement (fiche 4.3), plus la part des dotations d’équilibrage qui couvre des prestations des autres régimes. Frais de gestion exclus partout."
+        },
+        {
+          "objet": "cle_financement",
+          "valeurs": {"specifique": 0.014, "gestion": 0.000952, "dotation": 0, "cle": 0.013048},
+          "unite": "Md€",
+          "annee": 2023,
+          "statut": "calcule",
+          "source": "ccss_2025_10",
+          "reference": "CCSS, rapport de octobre 2025, colonne 2023 : fiche 4.3, tableau 2 « Charges et produits nets de la CNAM-Maladie », ligne « Prestations sociales nettes » (p. 160 du PDF) ; fiche 4.16, tableau 1, lignes « Charges de gestion courante », « Dont CANSSM » et « Transferts d’équilibrage » par régime, et tableau 2, colonne « Spécifique » (p. 198).",
+          "date_controle": "2026-12-06",
+          "methode": "Part des prestations de la branche maladie que le régime finance lui-même (vue financière). Autres régimes : charges spécifiques (fiche 4.16, tableau 2) moins leurs charges de gestion (CANSSM pour les mines ; pour les autres régimes, charges de gestion hors CANSSM réparties au prorata de leurs charges spécifiques, faute de détail publié), multipliées par (1 − dotation d’équilibrage reçue du régime général ÷ charges spécifiques), la dotation étant supposée couvrir prestations et gestion au prorata. Régime général : prestations sociales nettes de la CNAM-Maladie, qui portent les prestations de droit commun de tous les régimes intégrés financièrement (fiche 4.3), plus la part des dotations d’équilibrage qui couvre des prestations des autres régimes. Frais de gestion exclus partout."
+        },
+        {
+          "objet": "cle_financement",
+          "valeurs": {"specifique": 0.015, "gestion": 0.000977, "dotation": 0, "cle": 0.014023},
+          "unite": "Md€",
+          "annee": 2024,
+          "statut": "calcule",
+          "source": "ccss_2026_10",
+          "reference": "CCSS, rapport de octobre 2026, colonne 2024 : fiche 4.3, tableau 2 « Charges et produits nets de la CNAM-Maladie », ligne « Prestations sociales nettes » (p. 173 du PDF) ; fiche 4.16, tableau 1, lignes « Charges de gestion courante », « Dont CANSSM » et « Transferts d’équilibrage » par régime, et tableau 2, colonne « Spécifique » (p. 211).",
+          "date_controle": "2026-12-06",
+          "methode": "Part des prestations de la branche maladie que le régime finance lui-même (vue financière). Autres régimes : charges spécifiques (fiche 4.16, tableau 2) moins leurs charges de gestion (CANSSM pour les mines ; pour les autres régimes, charges de gestion hors CANSSM réparties au prorata de leurs charges spécifiques, faute de détail publié), multipliées par (1 − dotation d’équilibrage reçue du régime général ÷ charges spécifiques), la dotation étant supposée couvrir prestations et gestion au prorata. Régime général : prestations sociales nettes de la CNAM-Maladie, qui portent les prestations de droit commun de tous les régimes intégrés financièrement (fiche 4.3), plus la part des dotations d’équilibrage qui couvre des prestations des autres régimes. Frais de gestion exclus partout."
+        },
+        {
+          "objet": "cle_financement",
+          "valeurs": {"specifique": 0.014, "gestion": 0.000927, "dotation": 0, "cle": 0.013073},
+          "unite": "Md€",
+          "annee": 2025,
+          "statut": "calcule",
+          "source": "ccss_2026_10",
+          "reference": "CCSS, rapport de octobre 2026, colonne 2025 : fiche 4.3, tableau 2 « Charges et produits nets de la CNAM-Maladie », ligne « Prestations sociales nettes » (p. 173 du PDF) ; fiche 4.16, tableau 1, lignes « Charges de gestion courante », « Dont CANSSM » et « Transferts d’équilibrage » par régime, et tableau 2, colonne « Spécifique » (p. 211).",
+          "date_controle": "2026-12-06",
+          "methode": "Part des prestations de la branche maladie que le régime finance lui-même (vue financière). Autres régimes : charges spécifiques (fiche 4.16, tableau 2) moins leurs charges de gestion (CANSSM pour les mines ; pour les autres régimes, charges de gestion hors CANSSM réparties au prorata de leurs charges spécifiques, faute de détail publié), multipliées par (1 − dotation d’équilibrage reçue du régime général ÷ charges spécifiques), la dotation étant supposée couvrir prestations et gestion au prorata. Régime général : prestations sociales nettes de la CNAM-Maladie, qui portent les prestations de droit commun de tous les régimes intégrés financièrement (fiche 4.3), plus la part des dotations d’équilibrage qui couvre des prestations des autres régimes. Frais de gestion exclus partout."
         }
       ],
       "parts": [
@@ -1053,6 +1556,7 @@
       "noeuds": ["secu"],
       "noeud_detail": "amo",
       "champ": "Charges nettes de la branche maladie du régime, en millions d’euros convertis en Md€ : charges de droit commun (« PUMa »), déjà comprises dans les charges nettes de la CNAM, et prestations spécifiques du régime ; hors dotations d’équilibrage. Champ de la Commission des comptes de la sécurité sociale, distinct de la part « Sécurité sociale » de la CSBM.",
+      "note": "Lecture par caisse gestionnaire (charges « PUMa » et spécifiques servies par le régime). Dans le diagramme, le bloc du régime suit la lecture financière : les charges de droit commun des régimes intégrés financièrement sont financées par le régime général depuis la LFSS pour 2016 ; le régime ne garde que la part de ses prestations spécifiques qu’il finance lui-même, hors gestion (mesure « Clé de financement »).",
       "mesures": [
         {
           "objet": "charges_nettes_branche_maladie",
@@ -1103,6 +1607,61 @@
           "source": "ccss_2026_10",
           "reference": "CCSS, rapport de octobre 2026, fiche 4.16, tableau 2 « Charges PUMa et spécifiques des régimes d’assurance maladie autres que le régime général », colonne 2025, p. 211 du PDF ; ligne « CAVIMAC », colonnes « PUMA », « Spécifique » et « Total ».",
           "date_controle": "2026-12-06"
+        },
+        {
+          "objet": "cle_financement",
+          "valeurs": {"specifique": 0.001, "gestion": 0.000071, "dotation": 0.001, "cle": 0},
+          "unite": "Md€",
+          "annee": 2021,
+          "statut": "estime",
+          "source": "ccss_2023_09",
+          "reference": "CCSS, rapport de septembre 2023, colonne 2021 : fiche 4.3, tableau 2 « Charges et produits nets de la CNAM », ligne « Prestations sociales nettes » (p. 181 du PDF) ; fiche 4.16, tableau 1, lignes « Charges de gestion courante » et « Transferts d’équilibrage » par régime, et tableau 2, colonne « Spécifique » (p. 219) ; gestion de la CANSSM : rapport d’octobre 2024, fiche 4.16, tableau 1, ligne « Dont CANSSM », colonne 2022 (p. 204 du PDF), reportée.",
+          "date_controle": "2026-12-06",
+          "methode": "Part des prestations de la branche maladie que le régime finance lui-même (vue financière). Autres régimes : charges spécifiques (fiche 4.16, tableau 2) moins leurs charges de gestion (CANSSM pour les mines ; pour les autres régimes, charges de gestion hors CANSSM réparties au prorata de leurs charges spécifiques, faute de détail publié), multipliées par (1 − dotation d’équilibrage reçue du régime général ÷ charges spécifiques), la dotation étant supposée couvrir prestations et gestion au prorata. Régime général : prestations sociales nettes de la CNAM-Maladie, qui portent les prestations de droit commun de tous les régimes intégrés financièrement (fiche 4.3), plus la part des dotations d’équilibrage qui couvre des prestations des autres régimes. Frais de gestion exclus partout. En 2021, la gestion de la CANSSM n’est pas publiée : valeur de 2022 reportée (le rapport de septembre 2023 la décrit stable de 2020 à 2022), d’où une estimation."
+        },
+        {
+          "objet": "cle_financement",
+          "valeurs": {"specifique": 0.001, "gestion": 0.000065, "dotation": 0.001, "cle": 0},
+          "unite": "Md€",
+          "annee": 2022,
+          "statut": "calcule",
+          "source": "ccss_2024_10",
+          "reference": "CCSS, rapport de octobre 2024, colonne 2022 : fiche 4.3, tableau 2 « Charges et produits nets de la CNAM-Maladie », ligne « Prestations sociales nettes » (p. 166 du PDF) ; fiche 4.16, tableau 1, lignes « Charges de gestion courante », « Dont CANSSM » et « Transferts d’équilibrage » par régime, et tableau 2, colonne « Spécifique » (p. 204).",
+          "date_controle": "2026-12-06",
+          "methode": "Part des prestations de la branche maladie que le régime finance lui-même (vue financière). Autres régimes : charges spécifiques (fiche 4.16, tableau 2) moins leurs charges de gestion (CANSSM pour les mines ; pour les autres régimes, charges de gestion hors CANSSM réparties au prorata de leurs charges spécifiques, faute de détail publié), multipliées par (1 − dotation d’équilibrage reçue du régime général ÷ charges spécifiques), la dotation étant supposée couvrir prestations et gestion au prorata. Régime général : prestations sociales nettes de la CNAM-Maladie, qui portent les prestations de droit commun de tous les régimes intégrés financièrement (fiche 4.3), plus la part des dotations d’équilibrage qui couvre des prestations des autres régimes. Frais de gestion exclus partout."
+        },
+        {
+          "objet": "cle_financement",
+          "valeurs": {"specifique": 0.001, "gestion": 0.000068, "dotation": 0.001, "cle": 0},
+          "unite": "Md€",
+          "annee": 2023,
+          "statut": "calcule",
+          "source": "ccss_2025_10",
+          "reference": "CCSS, rapport de octobre 2025, colonne 2023 : fiche 4.3, tableau 2 « Charges et produits nets de la CNAM-Maladie », ligne « Prestations sociales nettes » (p. 160 du PDF) ; fiche 4.16, tableau 1, lignes « Charges de gestion courante », « Dont CANSSM » et « Transferts d’équilibrage » par régime, et tableau 2, colonne « Spécifique » (p. 198).",
+          "date_controle": "2026-12-06",
+          "methode": "Part des prestations de la branche maladie que le régime finance lui-même (vue financière). Autres régimes : charges spécifiques (fiche 4.16, tableau 2) moins leurs charges de gestion (CANSSM pour les mines ; pour les autres régimes, charges de gestion hors CANSSM réparties au prorata de leurs charges spécifiques, faute de détail publié), multipliées par (1 − dotation d’équilibrage reçue du régime général ÷ charges spécifiques), la dotation étant supposée couvrir prestations et gestion au prorata. Régime général : prestations sociales nettes de la CNAM-Maladie, qui portent les prestations de droit commun de tous les régimes intégrés financièrement (fiche 4.3), plus la part des dotations d’équilibrage qui couvre des prestations des autres régimes. Frais de gestion exclus partout."
+        },
+        {
+          "objet": "cle_financement",
+          "valeurs": {"specifique": 0.001, "gestion": 0.000065, "dotation": 0.001, "cle": 0},
+          "unite": "Md€",
+          "annee": 2024,
+          "statut": "calcule",
+          "source": "ccss_2026_10",
+          "reference": "CCSS, rapport de octobre 2026, colonne 2024 : fiche 4.3, tableau 2 « Charges et produits nets de la CNAM-Maladie », ligne « Prestations sociales nettes » (p. 173 du PDF) ; fiche 4.16, tableau 1, lignes « Charges de gestion courante », « Dont CANSSM » et « Transferts d’équilibrage » par régime, et tableau 2, colonne « Spécifique » (p. 211).",
+          "date_controle": "2026-12-06",
+          "methode": "Part des prestations de la branche maladie que le régime finance lui-même (vue financière). Autres régimes : charges spécifiques (fiche 4.16, tableau 2) moins leurs charges de gestion (CANSSM pour les mines ; pour les autres régimes, charges de gestion hors CANSSM réparties au prorata de leurs charges spécifiques, faute de détail publié), multipliées par (1 − dotation d’équilibrage reçue du régime général ÷ charges spécifiques), la dotation étant supposée couvrir prestations et gestion au prorata. Régime général : prestations sociales nettes de la CNAM-Maladie, qui portent les prestations de droit commun de tous les régimes intégrés financièrement (fiche 4.3), plus la part des dotations d’équilibrage qui couvre des prestations des autres régimes. Frais de gestion exclus partout."
+        },
+        {
+          "objet": "cle_financement",
+          "valeurs": {"specifique": 0.002, "gestion": 0.000132, "dotation": 0.002, "cle": 0},
+          "unite": "Md€",
+          "annee": 2025,
+          "statut": "calcule",
+          "source": "ccss_2026_10",
+          "reference": "CCSS, rapport de octobre 2026, colonne 2025 : fiche 4.3, tableau 2 « Charges et produits nets de la CNAM-Maladie », ligne « Prestations sociales nettes » (p. 173 du PDF) ; fiche 4.16, tableau 1, lignes « Charges de gestion courante », « Dont CANSSM » et « Transferts d’équilibrage » par régime, et tableau 2, colonne « Spécifique » (p. 211).",
+          "date_controle": "2026-12-06",
+          "methode": "Part des prestations de la branche maladie que le régime finance lui-même (vue financière). Autres régimes : charges spécifiques (fiche 4.16, tableau 2) moins leurs charges de gestion (CANSSM pour les mines ; pour les autres régimes, charges de gestion hors CANSSM réparties au prorata de leurs charges spécifiques, faute de détail publié), multipliées par (1 − dotation d’équilibrage reçue du régime général ÷ charges spécifiques), la dotation étant supposée couvrir prestations et gestion au prorata. Régime général : prestations sociales nettes de la CNAM-Maladie, qui portent les prestations de droit commun de tous les régimes intégrés financièrement (fiche 4.3), plus la part des dotations d’équilibrage qui couvre des prestations des autres régimes. Frais de gestion exclus partout."
         }
       ],
       "parts": [
@@ -1167,7 +1726,8 @@
       "type": "regime",
       "noeuds": ["secu"],
       "noeud_detail": "amo",
-      "champ": "Charges nettes de la branche maladie du régime, en millions d’euros convertis en Md€ : charges de droit commun (« PUMa »), déjà comprises dans les charges nettes de la CNAM, et prestations spécifiques du régime ; hors dotations d’équilibrage. Champ de la Commission des comptes de la sécurité sociale, distinct de la part « Sécurité sociale » de la CSBM. Prestations spécifiques seulement : les assurés sont rattachés à la CNAM pour le risque maladie de droit commun.",
+      "champ": "Charges nettes de la branche maladie du régime, en millions d’euros convertis en Md€ : charges de droit commun (« PUMa »), déjà comprises dans les charges nettes de la CNAM, et prestations spécifiques du régime ; hors dotations d’équilibrage. Champ de la Commission des comptes de la sécurité sociale, distinct de la part « Sécurité sociale » de la CSBM. Toutes les charges du régime sont classées « spécifiques » par la Commission des comptes : régime propre de l’assemblée, absent des régimes intégrés financièrement à la CNAM (rapport d’octobre 2026, fiche 5.3, tableau 1).",
+      "note": "Lecture par caisse gestionnaire (charges « PUMa » et spécifiques servies par le régime). Dans le diagramme, le bloc du régime suit la lecture financière : les charges de droit commun des régimes intégrés financièrement sont financées par le régime général depuis la LFSS pour 2016 ; le régime ne garde que la part de ses prestations spécifiques qu’il finance lui-même, hors gestion (mesure « Clé de financement »).",
       "mesures": [
         {
           "objet": "charges_nettes_branche_maladie",
@@ -1218,6 +1778,61 @@
           "source": "ccss_2026_10",
           "reference": "CCSS, rapport de octobre 2026, fiche 4.16, tableau 2 « Charges PUMa et spécifiques des régimes d’assurance maladie autres que le régime général », colonne 2025, p. 211 du PDF ; ligne « Assemblée nationale », colonnes « PUMA », « Spécifique » et « Total ».",
           "date_controle": "2026-12-06"
+        },
+        {
+          "objet": "cle_financement",
+          "valeurs": {"specifique": 0.028, "gestion": 0.001996, "dotation": 0, "cle": 0.026004},
+          "unite": "Md€",
+          "annee": 2021,
+          "statut": "estime",
+          "source": "ccss_2023_09",
+          "reference": "CCSS, rapport de septembre 2023, colonne 2021 : fiche 4.3, tableau 2 « Charges et produits nets de la CNAM », ligne « Prestations sociales nettes » (p. 181 du PDF) ; fiche 4.16, tableau 1, lignes « Charges de gestion courante » et « Transferts d’équilibrage » par régime, et tableau 2, colonne « Spécifique » (p. 219) ; gestion de la CANSSM : rapport d’octobre 2024, fiche 4.16, tableau 1, ligne « Dont CANSSM », colonne 2022 (p. 204 du PDF), reportée.",
+          "date_controle": "2026-12-06",
+          "methode": "Part des prestations de la branche maladie que le régime finance lui-même (vue financière). Autres régimes : charges spécifiques (fiche 4.16, tableau 2) moins leurs charges de gestion (CANSSM pour les mines ; pour les autres régimes, charges de gestion hors CANSSM réparties au prorata de leurs charges spécifiques, faute de détail publié), multipliées par (1 − dotation d’équilibrage reçue du régime général ÷ charges spécifiques), la dotation étant supposée couvrir prestations et gestion au prorata. Régime général : prestations sociales nettes de la CNAM-Maladie, qui portent les prestations de droit commun de tous les régimes intégrés financièrement (fiche 4.3), plus la part des dotations d’équilibrage qui couvre des prestations des autres régimes. Frais de gestion exclus partout. En 2021, la gestion de la CANSSM n’est pas publiée : valeur de 2022 reportée (le rapport de septembre 2023 la décrit stable de 2020 à 2022), d’où une estimation."
+        },
+        {
+          "objet": "cle_financement",
+          "valeurs": {"specifique": 0.029, "gestion": 0.001882, "dotation": 0, "cle": 0.027118},
+          "unite": "Md€",
+          "annee": 2022,
+          "statut": "calcule",
+          "source": "ccss_2024_10",
+          "reference": "CCSS, rapport de octobre 2024, colonne 2022 : fiche 4.3, tableau 2 « Charges et produits nets de la CNAM-Maladie », ligne « Prestations sociales nettes » (p. 166 du PDF) ; fiche 4.16, tableau 1, lignes « Charges de gestion courante », « Dont CANSSM » et « Transferts d’équilibrage » par régime, et tableau 2, colonne « Spécifique » (p. 204).",
+          "date_controle": "2026-12-06",
+          "methode": "Part des prestations de la branche maladie que le régime finance lui-même (vue financière). Autres régimes : charges spécifiques (fiche 4.16, tableau 2) moins leurs charges de gestion (CANSSM pour les mines ; pour les autres régimes, charges de gestion hors CANSSM réparties au prorata de leurs charges spécifiques, faute de détail publié), multipliées par (1 − dotation d’équilibrage reçue du régime général ÷ charges spécifiques), la dotation étant supposée couvrir prestations et gestion au prorata. Régime général : prestations sociales nettes de la CNAM-Maladie, qui portent les prestations de droit commun de tous les régimes intégrés financièrement (fiche 4.3), plus la part des dotations d’équilibrage qui couvre des prestations des autres régimes. Frais de gestion exclus partout."
+        },
+        {
+          "objet": "cle_financement",
+          "valeurs": {"specifique": 0.028, "gestion": 0.001904, "dotation": 0, "cle": 0.026096},
+          "unite": "Md€",
+          "annee": 2023,
+          "statut": "calcule",
+          "source": "ccss_2025_10",
+          "reference": "CCSS, rapport de octobre 2025, colonne 2023 : fiche 4.3, tableau 2 « Charges et produits nets de la CNAM-Maladie », ligne « Prestations sociales nettes » (p. 160 du PDF) ; fiche 4.16, tableau 1, lignes « Charges de gestion courante », « Dont CANSSM » et « Transferts d’équilibrage » par régime, et tableau 2, colonne « Spécifique » (p. 198).",
+          "date_controle": "2026-12-06",
+          "methode": "Part des prestations de la branche maladie que le régime finance lui-même (vue financière). Autres régimes : charges spécifiques (fiche 4.16, tableau 2) moins leurs charges de gestion (CANSSM pour les mines ; pour les autres régimes, charges de gestion hors CANSSM réparties au prorata de leurs charges spécifiques, faute de détail publié), multipliées par (1 − dotation d’équilibrage reçue du régime général ÷ charges spécifiques), la dotation étant supposée couvrir prestations et gestion au prorata. Régime général : prestations sociales nettes de la CNAM-Maladie, qui portent les prestations de droit commun de tous les régimes intégrés financièrement (fiche 4.3), plus la part des dotations d’équilibrage qui couvre des prestations des autres régimes. Frais de gestion exclus partout."
+        },
+        {
+          "objet": "cle_financement",
+          "valeurs": {"specifique": 0.028, "gestion": 0.001824, "dotation": 0, "cle": 0.026176},
+          "unite": "Md€",
+          "annee": 2024,
+          "statut": "calcule",
+          "source": "ccss_2026_10",
+          "reference": "CCSS, rapport de octobre 2026, colonne 2024 : fiche 4.3, tableau 2 « Charges et produits nets de la CNAM-Maladie », ligne « Prestations sociales nettes » (p. 173 du PDF) ; fiche 4.16, tableau 1, lignes « Charges de gestion courante », « Dont CANSSM » et « Transferts d’équilibrage » par régime, et tableau 2, colonne « Spécifique » (p. 211).",
+          "date_controle": "2026-12-06",
+          "methode": "Part des prestations de la branche maladie que le régime finance lui-même (vue financière). Autres régimes : charges spécifiques (fiche 4.16, tableau 2) moins leurs charges de gestion (CANSSM pour les mines ; pour les autres régimes, charges de gestion hors CANSSM réparties au prorata de leurs charges spécifiques, faute de détail publié), multipliées par (1 − dotation d’équilibrage reçue du régime général ÷ charges spécifiques), la dotation étant supposée couvrir prestations et gestion au prorata. Régime général : prestations sociales nettes de la CNAM-Maladie, qui portent les prestations de droit commun de tous les régimes intégrés financièrement (fiche 4.3), plus la part des dotations d’équilibrage qui couvre des prestations des autres régimes. Frais de gestion exclus partout."
+        },
+        {
+          "objet": "cle_financement",
+          "valeurs": {"specifique": 0.029, "gestion": 0.00192, "dotation": 0, "cle": 0.02708},
+          "unite": "Md€",
+          "annee": 2025,
+          "statut": "calcule",
+          "source": "ccss_2026_10",
+          "reference": "CCSS, rapport de octobre 2026, colonne 2025 : fiche 4.3, tableau 2 « Charges et produits nets de la CNAM-Maladie », ligne « Prestations sociales nettes » (p. 173 du PDF) ; fiche 4.16, tableau 1, lignes « Charges de gestion courante », « Dont CANSSM » et « Transferts d’équilibrage » par régime, et tableau 2, colonne « Spécifique » (p. 211).",
+          "date_controle": "2026-12-06",
+          "methode": "Part des prestations de la branche maladie que le régime finance lui-même (vue financière). Autres régimes : charges spécifiques (fiche 4.16, tableau 2) moins leurs charges de gestion (CANSSM pour les mines ; pour les autres régimes, charges de gestion hors CANSSM réparties au prorata de leurs charges spécifiques, faute de détail publié), multipliées par (1 − dotation d’équilibrage reçue du régime général ÷ charges spécifiques), la dotation étant supposée couvrir prestations et gestion au prorata. Régime général : prestations sociales nettes de la CNAM-Maladie, qui portent les prestations de droit commun de tous les régimes intégrés financièrement (fiche 4.3), plus la part des dotations d’équilibrage qui couvre des prestations des autres régimes. Frais de gestion exclus partout."
         }
       ],
       "parts": [
@@ -1282,7 +1897,8 @@
       "type": "regime",
       "noeuds": ["secu"],
       "noeud_detail": "amo",
-      "champ": "Charges nettes de la branche maladie du régime, en millions d’euros convertis en Md€ : charges de droit commun (« PUMa »), déjà comprises dans les charges nettes de la CNAM, et prestations spécifiques du régime ; hors dotations d’équilibrage. Champ de la Commission des comptes de la sécurité sociale, distinct de la part « Sécurité sociale » de la CSBM. Prestations spécifiques seulement : les assurés sont rattachés à la CNAM pour le risque maladie de droit commun.",
+      "champ": "Charges nettes de la branche maladie du régime, en millions d’euros convertis en Md€ : charges de droit commun (« PUMa »), déjà comprises dans les charges nettes de la CNAM, et prestations spécifiques du régime ; hors dotations d’équilibrage. Champ de la Commission des comptes de la sécurité sociale, distinct de la part « Sécurité sociale » de la CSBM. Toutes les charges du régime sont classées « spécifiques » par la Commission des comptes : régime propre de l’assemblée, absent des régimes intégrés financièrement à la CNAM (rapport d’octobre 2026, fiche 5.3, tableau 1).",
+      "note": "Lecture par caisse gestionnaire (charges « PUMa » et spécifiques servies par le régime). Dans le diagramme, le bloc du régime suit la lecture financière : les charges de droit commun des régimes intégrés financièrement sont financées par le régime général depuis la LFSS pour 2016 ; le régime ne garde que la part de ses prestations spécifiques qu’il finance lui-même, hors gestion (mesure « Clé de financement »).",
       "mesures": [
         {
           "objet": "charges_nettes_branche_maladie",
@@ -1333,6 +1949,61 @@
           "source": "ccss_2026_10",
           "reference": "CCSS, rapport de octobre 2026, fiche 4.16, tableau 2 « Charges PUMa et spécifiques des régimes d’assurance maladie autres que le régime général », colonne 2025, p. 211 du PDF ; ligne « Sénat », colonnes « PUMA », « Spécifique » et « Total ».",
           "date_controle": "2026-12-06"
+        },
+        {
+          "objet": "cle_financement",
+          "valeurs": {"specifique": 0.014, "gestion": 0.000998, "dotation": 0, "cle": 0.013002},
+          "unite": "Md€",
+          "annee": 2021,
+          "statut": "estime",
+          "source": "ccss_2023_09",
+          "reference": "CCSS, rapport de septembre 2023, colonne 2021 : fiche 4.3, tableau 2 « Charges et produits nets de la CNAM », ligne « Prestations sociales nettes » (p. 181 du PDF) ; fiche 4.16, tableau 1, lignes « Charges de gestion courante » et « Transferts d’équilibrage » par régime, et tableau 2, colonne « Spécifique » (p. 219) ; gestion de la CANSSM : rapport d’octobre 2024, fiche 4.16, tableau 1, ligne « Dont CANSSM », colonne 2022 (p. 204 du PDF), reportée.",
+          "date_controle": "2026-12-06",
+          "methode": "Part des prestations de la branche maladie que le régime finance lui-même (vue financière). Autres régimes : charges spécifiques (fiche 4.16, tableau 2) moins leurs charges de gestion (CANSSM pour les mines ; pour les autres régimes, charges de gestion hors CANSSM réparties au prorata de leurs charges spécifiques, faute de détail publié), multipliées par (1 − dotation d’équilibrage reçue du régime général ÷ charges spécifiques), la dotation étant supposée couvrir prestations et gestion au prorata. Régime général : prestations sociales nettes de la CNAM-Maladie, qui portent les prestations de droit commun de tous les régimes intégrés financièrement (fiche 4.3), plus la part des dotations d’équilibrage qui couvre des prestations des autres régimes. Frais de gestion exclus partout. En 2021, la gestion de la CANSSM n’est pas publiée : valeur de 2022 reportée (le rapport de septembre 2023 la décrit stable de 2020 à 2022), d’où une estimation."
+        },
+        {
+          "objet": "cle_financement",
+          "valeurs": {"specifique": 0.014, "gestion": 0.000909, "dotation": 0, "cle": 0.013091},
+          "unite": "Md€",
+          "annee": 2022,
+          "statut": "calcule",
+          "source": "ccss_2024_10",
+          "reference": "CCSS, rapport de octobre 2024, colonne 2022 : fiche 4.3, tableau 2 « Charges et produits nets de la CNAM-Maladie », ligne « Prestations sociales nettes » (p. 166 du PDF) ; fiche 4.16, tableau 1, lignes « Charges de gestion courante », « Dont CANSSM » et « Transferts d’équilibrage » par régime, et tableau 2, colonne « Spécifique » (p. 204).",
+          "date_controle": "2026-12-06",
+          "methode": "Part des prestations de la branche maladie que le régime finance lui-même (vue financière). Autres régimes : charges spécifiques (fiche 4.16, tableau 2) moins leurs charges de gestion (CANSSM pour les mines ; pour les autres régimes, charges de gestion hors CANSSM réparties au prorata de leurs charges spécifiques, faute de détail publié), multipliées par (1 − dotation d’équilibrage reçue du régime général ÷ charges spécifiques), la dotation étant supposée couvrir prestations et gestion au prorata. Régime général : prestations sociales nettes de la CNAM-Maladie, qui portent les prestations de droit commun de tous les régimes intégrés financièrement (fiche 4.3), plus la part des dotations d’équilibrage qui couvre des prestations des autres régimes. Frais de gestion exclus partout."
+        },
+        {
+          "objet": "cle_financement",
+          "valeurs": {"specifique": 0.014, "gestion": 0.000952, "dotation": 0, "cle": 0.013048},
+          "unite": "Md€",
+          "annee": 2023,
+          "statut": "calcule",
+          "source": "ccss_2025_10",
+          "reference": "CCSS, rapport de octobre 2025, colonne 2023 : fiche 4.3, tableau 2 « Charges et produits nets de la CNAM-Maladie », ligne « Prestations sociales nettes » (p. 160 du PDF) ; fiche 4.16, tableau 1, lignes « Charges de gestion courante », « Dont CANSSM » et « Transferts d’équilibrage » par régime, et tableau 2, colonne « Spécifique » (p. 198).",
+          "date_controle": "2026-12-06",
+          "methode": "Part des prestations de la branche maladie que le régime finance lui-même (vue financière). Autres régimes : charges spécifiques (fiche 4.16, tableau 2) moins leurs charges de gestion (CANSSM pour les mines ; pour les autres régimes, charges de gestion hors CANSSM réparties au prorata de leurs charges spécifiques, faute de détail publié), multipliées par (1 − dotation d’équilibrage reçue du régime général ÷ charges spécifiques), la dotation étant supposée couvrir prestations et gestion au prorata. Régime général : prestations sociales nettes de la CNAM-Maladie, qui portent les prestations de droit commun de tous les régimes intégrés financièrement (fiche 4.3), plus la part des dotations d’équilibrage qui couvre des prestations des autres régimes. Frais de gestion exclus partout."
+        },
+        {
+          "objet": "cle_financement",
+          "valeurs": {"specifique": 0.014, "gestion": 0.000912, "dotation": 0, "cle": 0.013088},
+          "unite": "Md€",
+          "annee": 2024,
+          "statut": "calcule",
+          "source": "ccss_2026_10",
+          "reference": "CCSS, rapport de octobre 2026, colonne 2024 : fiche 4.3, tableau 2 « Charges et produits nets de la CNAM-Maladie », ligne « Prestations sociales nettes » (p. 173 du PDF) ; fiche 4.16, tableau 1, lignes « Charges de gestion courante », « Dont CANSSM » et « Transferts d’équilibrage » par régime, et tableau 2, colonne « Spécifique » (p. 211).",
+          "date_controle": "2026-12-06",
+          "methode": "Part des prestations de la branche maladie que le régime finance lui-même (vue financière). Autres régimes : charges spécifiques (fiche 4.16, tableau 2) moins leurs charges de gestion (CANSSM pour les mines ; pour les autres régimes, charges de gestion hors CANSSM réparties au prorata de leurs charges spécifiques, faute de détail publié), multipliées par (1 − dotation d’équilibrage reçue du régime général ÷ charges spécifiques), la dotation étant supposée couvrir prestations et gestion au prorata. Régime général : prestations sociales nettes de la CNAM-Maladie, qui portent les prestations de droit commun de tous les régimes intégrés financièrement (fiche 4.3), plus la part des dotations d’équilibrage qui couvre des prestations des autres régimes. Frais de gestion exclus partout."
+        },
+        {
+          "objet": "cle_financement",
+          "valeurs": {"specifique": 0.016, "gestion": 0.001059, "dotation": 0, "cle": 0.014941},
+          "unite": "Md€",
+          "annee": 2025,
+          "statut": "calcule",
+          "source": "ccss_2026_10",
+          "reference": "CCSS, rapport de octobre 2026, colonne 2025 : fiche 4.3, tableau 2 « Charges et produits nets de la CNAM-Maladie », ligne « Prestations sociales nettes » (p. 173 du PDF) ; fiche 4.16, tableau 1, lignes « Charges de gestion courante », « Dont CANSSM » et « Transferts d’équilibrage » par régime, et tableau 2, colonne « Spécifique » (p. 211).",
+          "date_controle": "2026-12-06",
+          "methode": "Part des prestations de la branche maladie que le régime finance lui-même (vue financière). Autres régimes : charges spécifiques (fiche 4.16, tableau 2) moins leurs charges de gestion (CANSSM pour les mines ; pour les autres régimes, charges de gestion hors CANSSM réparties au prorata de leurs charges spécifiques, faute de détail publié), multipliées par (1 − dotation d’équilibrage reçue du régime général ÷ charges spécifiques), la dotation étant supposée couvrir prestations et gestion au prorata. Régime général : prestations sociales nettes de la CNAM-Maladie, qui portent les prestations de droit commun de tous les régimes intégrés financièrement (fiche 4.3), plus la part des dotations d’équilibrage qui couvre des prestations des autres régimes. Frais de gestion exclus partout."
         }
       ],
       "parts": [
