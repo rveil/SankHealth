@@ -30,6 +30,8 @@ import { fmt, fmtFourchette, pct, dateLongue, fmtEcart, pctEcart } from '../form
 import { gabarit } from '../donnees.js';
 import { LIBELLES_STATUT } from '../statut.js';
 import { construireCsv } from '../export-csv.js';
+import { feuillesClasseur, construireJson } from '../export-donnees.js';
+import { construireClasseur } from './export-classeur.js';
 import { legendeDeLaVue } from '../legende.js';
 import { lireEtat, ecrireEtat, etatParDefaut, CHAMPS_ADRESSE, estMembre, detaillable, estMode, modesPossibles, estIntermediaire } from '../etat.js';
 import {
@@ -37,13 +39,14 @@ import {
   cibleIntermediaires, etatIntermediairesDe, etatZoom, cheminDe, etatRemonter, etatNiveauSuperieur, etatOuverture, etatFermeture, blocDesFiltres, RETRAIT_FILTRE, zoomUtile,
 } from '../navigation.js';
 import { etatEtape } from '../parcours.js';
-import { libelleFiltres, filtresActifs } from '../vue.js';
+import { libelleFiltres, filtresActifs, grapheDeLaVue } from '../vue.js';
 import { PRORATA } from '../filtres.js';
 import { estPerimetre } from '../perspective.js';
 import { estOrganisme, idsOrganismes } from '../organismes.js';
 import { colonneDuPanneau } from '../arborescences.js';
 import { limitesComparaison } from '../comparaison.js';
 import { ligneSources } from '../sources-methodes.js';
+import { TITRE as TITRE_SITE, citer } from '../documentation/citation.js';
 
 const DETAIL_VIDE = { fin: false, off: false, dest: false };
 const MODES_COULEUR = [
@@ -86,7 +89,7 @@ export class App extends Component {
       Wc: 1400, Hc: 720, marge: 24,
       ...adresse,
       hoverNode: null,
-      voletAffichage: false, voletFiltres: false, menuPartager: false, ficheDepliee: false, ...ouverturesDeLEtat(props.donnees, adresse), legendeOuverte: false, presentation: false, exportEnCours: false, lienCopie: null,
+      voletAffichage: false, voletFiltres: false, menuPartager: false, ficheDepliee: false, ...ouverturesDeLEtat(props.donnees, adresse), legendeOuverte: false, presentation: false, exportEnCours: false, lienCopie: null, codeCopie: null, impression: null,
       z: 1, px: 0, py: 0, yOver: {},
     };
     this.importations = {};
@@ -104,7 +107,7 @@ export class App extends Component {
     if (e.parcours) {
       const p = this.props.donnees.parcours.parcours.find(x => x.id === e.parcours);
       const etape = etatEtape(M, p, Math.min(e.etape, p.etapes.length - 1), e);
-      return { ...etape, panneau: e.panneau || etape.panneau };
+      return { ...etape, panneau: e.panneau || etape.panneau, integre: e.integre };
     }
     return e;
   }
@@ -355,6 +358,8 @@ export class App extends Component {
     window.addEventListener('pointerup', this.onUp);
     window.addEventListener('pointercancel', this.onUp);
     window.addEventListener('keydown', this.onKey);
+    window.addEventListener('beforeprint', this.avantImpression);
+    window.addEventListener('afterprint', this.apresImpression);
     document.addEventListener('pointerdown', this.onDehors);
     document.addEventListener('fullscreenchange', this.onPleinEcran);
     // les libellés sont ajustés à la place disponible : nouvelle mesure une fois les polices chargées
@@ -368,6 +373,8 @@ export class App extends Component {
     window.removeEventListener('pointerup', this.onUp);
     window.removeEventListener('pointercancel', this.onUp);
     window.removeEventListener('keydown', this.onKey);
+    window.removeEventListener('beforeprint', this.avantImpression);
+    window.removeEventListener('afterprint', this.apresImpression);
     document.removeEventListener('pointerdown', this.onDehors);
     document.removeEventListener('fullscreenchange', this.onPleinEcran);
     if (this.conteneur) this.conteneur.removeEventListener('wheel', this.onWheel);
@@ -542,6 +549,8 @@ export class App extends Component {
   // Clic, toucher ou Entrée sur un bloc : le sélectionner, ou zoomer s'il l'est déjà.
   activer(id, { clavier = false, toucher = false } = {}) {
     const S = this.state;
+    // mode intégrable : le survol et l'infobulle seulement, ni fiche ni zoom
+    if (S.integre) { this.setState({ hoverNode: id }); return; }
     if (blocSelectionne(S) === id && zoomUtile(this.props.modele, S, this.graph, id)) { this.zoomerSur(id, { clavier }); return; }
     this.survolTactile = toucher;
     this.derniereSelection = { id, t: Date.now() };
@@ -564,6 +573,7 @@ export class App extends Component {
   // pointeur), sinon sur le bloc double-cliqué ; rien si le premier clic a
   // déjà zoomé.
   onDblClick = e => {
+    if (this.state.integre) return;
     if (this.dragged || Date.now() - (this.dernierZoom || 0) < 600) return;
     const r = this.derniereSelection, recent = r && Date.now() - r.t < 700 ? r.id : null;
     const g = e.target instanceof Element ? e.target.closest('[data-noeud]') : null;
@@ -648,25 +658,71 @@ export class App extends Component {
     const S = this.state, suffixe = [S.activeFin, S.perimetre === 'csbm' && S.activeGroup, S.profession, S.isoler && S.entite, S.isoler && S.detailler && 'detail'].filter(Boolean).join('-');
     return `sankhealth-${S.perimetre}-${S.year}${suffixe ? '-' + suffixe : ''}.${ext}`;
   }
+  // Filtres actifs de la vue, en clair (vide hors vue filtrée).
+  libelleFiltreVue() {
+    const S = this.state, M = this.props.modele, vue = this.vue;
+    return vue && vue.filtre ? 'vue filtrée : ' + libelleFiltres(M, filtresActifs(M, S), vue.entite ? vue.entite.label : '') + (S.isoler && S.detailler ? ' (détaillé)' : '') + (S.perimetre === 'csbm' ? ' ; aval au prorata' : '') : '';
+  }
+  // Périmètre, année, comparaison et filtres : sous-titre des images et en-tête de l'impression.
+  descriptionVue() {
+    const S = this.state, M = this.props.modele, vue = this.vue;
+    const f = vue && vue.filtre ? ' · vue filtrée (' + libelleFiltres(M, filtresActifs(M, S), vue.entite ? vue.entite.label : '') + (S.isoler && S.detailler ? ', détaillé' : '') + ', ' + fmt(this.graph.total) + ')' : '';
+    const ent = vue && vue.entite && !vue.filtres.entite ? ' · centré sur « ' + vue.entite.label + ' »' : '';
+    const comp = this.comparaison ? ` · comparé à ${this.comparaison.annee}` : '';
+    return `${M.PERIMETRES[S.perimetre].libelle} ${S.year}${M.YEARS[S.year] && M.YEARS[S.year].provisoire ? ' (données provisoires)' : ''}${comp}${f}${ent}`;
+  }
+  // Réglages de la vue pour l'onglet « Lisez-moi » du classeur.
+  reglagesLisibles() {
+    const S = this.state, M = this.props.modele;
+    const details = DETAILS.filter(([k]) => S.detail[k]).map(([, l]) => l.toLowerCase());
+    const mode = MODES_COULEUR.find(m => m.id === S.colorMode);
+    const lignes = [['Niveau de détail', details.length ? 'détaillé : ' + details.join(', ') : 'agrégé'], ['Couleurs', mode ? mode.desc : S.colorMode]];
+    if (S.entite) {
+      const n = this.graph && this.graph.nodes[S.entite];
+      lignes.push([S.isoler ? 'Zoom sur' : 'Bloc sélectionné', n ? n.label : S.entite]);
+    }
+    if (S.profession) { const pr = M.PROFESSIONS.find(x => x.id === S.profession); lignes.push(['Profession', pr ? pr.label : S.profession]); }
+    return lignes;
+  }
   exporterCsv = () => {
     const S = this.state, { modele, donnees } = this.props;
-    const vue = this.vue;
-    const filtre = vue && vue.filtre ? 'vue filtrée : ' + libelleFiltres(modele, filtresActifs(modele, S), vue.entite ? vue.entite.label : '') + (S.isoler && S.detailler ? ' (détaillé)' : '') + (S.perimetre === 'csbm' ? ' ; aval au prorata' : '') : '';
-    const csv = construireCsv({ graphe: this.graph, modele, donnees, annee: S.year, perimetre: S.perimetre, filtre, comparaison: this.comparaison });
+    const csv = construireCsv({ graphe: this.graph, modele, donnees, annee: S.year, perimetre: S.perimetre, filtre: this.libelleFiltreVue(), comparaison: this.comparaison });
     telecharger(csv, this.nomFichier('csv'), 'text/csv;charset=utf-8');
+  };
+  // Classeur Excel : la bibliothèque est chargée au clic (src/interface/export-classeur.js).
+  exporterClasseur = async () => {
+    if (this.state.exportEnCours) return;
+    this.setState({ exportEnCours: true, messageExport: 'Préparation du classeur…' });
+    try {
+      const S = this.state, M = this.props.modele, D = this.props.donnees;
+      const feuilles = feuillesClasseur({
+        graphe: this.graph, modele: M, donnees: D, annee: S.year, perimetre: S.perimetre, filtre: this.libelleFiltreVue(), comparaison: this.comparaison,
+        reglages: this.reglagesLisibles(), adresse: location.href, graphePourAnnee: a => grapheDeLaVue(M, S, a).graphe, date: new Date().toISOString().slice(0, 10),
+      });
+      const classeur = await construireClasseur(feuilles);
+      telecharger(classeur, this.nomFichier('xlsx'), classeur.type);
+      this.setState({ messageExport: null });
+    } catch (erreur) {
+      console.warn('Export du classeur impossible :', erreur);
+      this.setState({ messageExport: 'Classeur impossible : la bibliothèque n’a pas pu être chargée (connexion nécessaire). Le CSV et le JSON restent disponibles.' });
+    } finally {
+      this.setState({ exportEnCours: false });
+    }
+  };
+  // Jeu de données complet (JSON), indépendant de la vue : schéma dans docs/schema-export-json.md.
+  exporterJson = () => {
+    const D = this.props.donnees;
+    telecharger(construireJson(D, new Date().toISOString().slice(0, 10)), `sankhealth-donnees-${D.site.version}.json`, 'application/json;charset=utf-8');
   };
   exporterImage = async format => {
     const svg = this.conteneur && this.conteneur.querySelector('svg');
     if (!svg || this.state.exportEnCours) return;
     this.setState({ exportEnCours: true });
     try {
-      const S = this.state, M = this.props.modele, P = this.palette(), site = this.props.donnees.site, D = this.props.donnees;
-      const vue = this.vue, f = vue && vue.filtre ? ' · vue filtrée (' + libelleFiltres(M, filtresActifs(M, S), vue.entite ? vue.entite.label : '') + (S.isoler && S.detailler ? ', détaillé' : '') + ', ' + fmt(this.graph.total) + ')' : '';
-      const ent = vue && vue.entite && !vue.filtres.entite ? ' · centré sur « ' + vue.entite.label + ' »' : '';
-      const adresseVue = location.href;
-      const legende = `Les flux financiers de la santé en France · ${M.PERIMETRES[S.perimetre].libelle} ${S.year}${M.YEARS[S.year] && M.YEARS[S.year].provisoire ? ' (données provisoires)' : ''}${f}${ent} · ${ligneSources(D, 4).texte} (voir «\u00a0Sources et méthodes\u00a0»)\u00a0; découpage de travail estimé (nœuds hachurés) · ${adresseVue} · version ${site.version}`;
+      const S = this.state, P = this.palette(), site = this.props.donnees.site, D = this.props.donnees;
+      const legende = `${ligneSources(D, 4).texte} (voir «\u00a0Sources et méthodes\u00a0»)\u00a0; découpage de travail estimé (nœuds hachurés) · ${location.href} · version ${site.version}`;
       const signature = `${D.textes.pied_de_page.signature} · version ${site.version} · mise à jour le ${dateLongue(site.mise_a_jour)}`;
-      const image = await svgAutonome(svg, { legende, signature, fond: P.bg, encre: P.muted });
+      const image = await svgAutonome(svg, { titre: TITRE_SITE, sousTitre: this.descriptionVue(), legende, signature, fond: P.bg, encre: P.muted, encreTitre: P.ink });
       if (format === 'svg') telecharger(image.texte, this.nomFichier('svg'), 'image/svg+xml');
       else telecharger(await pngDepuisSvg(image, 2), this.nomFichier('png'), 'image/png');
     } catch (erreur) {
@@ -674,6 +730,37 @@ export class App extends Component {
     } finally {
       this.setState({ exportEnCours: false });
     }
+  };
+
+  // ---- Impression (version 0.40.0) ----
+  // « Enregistrer en PDF » passe par l'impression du navigateur. Pendant
+  // l'impression, la page prend la palette claire (la feuille de style
+  // d'impression masque les commandes) ; mode : « vue » (diagramme, bandeaux,
+  // légende, sources) ou « fiche » (fiche du bloc sélectionné).
+  imprimer = mode => {
+    this.imprimeParBouton = true;
+    this.setState({ impression: mode, menuPartager: false }, () => requestAnimationFrame(() => window.print()));
+  };
+  avantImpression = () => { if (!this.state.impression) this.setState({ impression: 'vue' }); };
+  apresImpression = () => { this.imprimeParBouton = false; if (this.state.impression) this.setState({ impression: null }); };
+
+  // ---- Intégration (version 0.40.0) ----
+  // Adresse de la vue en mode intégrable, et sans (site complet).
+  adresseVue(integre) {
+    const q = ecrireEtat({ ...this.state, integre, panneau: null, parcours: null, etape: 0, selection: null }, this.props.modele);
+    return location.origin + location.pathname + (q ? '?' + q : '');
+  }
+  codeIntegration() {
+    const S = this.state, M = this.props.modele;
+    const titre = `${TITRE_SITE} — ${M.PERIMETRES[S.perimetre].libelle} ${S.year}`.replace(/"/g, '&quot;');
+    return `<iframe src="${this.adresseVue(true)}" title="${titre}" width="100%" height="640" style="border:0" loading="lazy"></iframe>`;
+  }
+  copierCode = async () => {
+    let ok = false;
+    try { await navigator.clipboard.writeText(this.codeIntegration()); ok = true; } catch { ok = false; }
+    this.setState({ codeCopie: ok ? 'ok' : 'echec' });
+    clearTimeout(this.minuterieCode);
+    this.minuterieCode = setTimeout(() => this.setState({ codeCopie: null }), ok ? 2500 : 15000);
   };
 
   reinitialiser = () => this.setState({
@@ -684,7 +771,7 @@ export class App extends Component {
 
   // ---- Couleurs et opacités ----
   palette() {
-    return this.state.theme === 'editorial'
+    return this.state.theme === 'editorial' && !this.state.impression
       ? { ink: '#f3f1ea', muted: '#9aa7b3', halo: '#11161d', bg: '#10151c', accent: '#e0843b', surAccent: '#10151c' }
       : { ink: '#1c2530', muted: '#5c6773', halo: '#ffffff', bg: '#f4f2ec', accent: '#2f6f9f', surAccent: '#ffffff' };
   }
@@ -814,7 +901,7 @@ export class App extends Component {
     const idSel = idFiche(S);
     const filtreFiche = vue ? this.filtreDeLaFiche() : null;
     const idF = idSel || (filtreFiche ? filtreFiche.id : null);
-    const fiche = idF && (nEntite || estPerimetre(idF) || estOrganisme(idF) || filtreFiche) ? contenuFiche(this, idF) : null;
+    const fiche = !S.integre && idF && (nEntite || estPerimetre(idF) || estOrganisme(idF) || filtreFiche) ? contenuFiche(this, idF) : null;
     const filtres = vue ? filtresActifs(M, S) : null;
     const libFiltre = vue && vue.filtre ? libelleFiltres(M, filtres, nEntite ? nEntite.label : S.entite) : '';
     // montants obtenus au prorata (une partie seulement d'un flux d'origine)
@@ -832,7 +919,7 @@ export class App extends Component {
     const annonce = nSel ? `« ${nSel.label} » sélectionné${zoomSel ? ' ; Entrée à nouveau pour zoomer' : ''}.` : '';
     const montantAriane = fiche ? fiche.montant : nEntite ? fmt(nEntite.value) : '';
     const statutAriane = fiche ? fiche.statut : nEntite && nEntite.prov ? nEntite.prov.statut : 'estime';
-    const ficheRepliee = !!fiche && !S.ficheDepliee;
+    const ficheRepliee = !!fiche && !S.ficheDepliee && !S.impression;
     const site = D.site, pied = D.textes.pied_de_page;
 
     // Étiquettes des filtres actifs (volet replié ou non) : un clic les retire
@@ -853,9 +940,10 @@ export class App extends Component {
     // commande mise en évidence par l'étape de la démo (puis, à « Explorer », par sa suite)
     const etapeDemo = etapeDeLaDemo(this);
     const repere = etapeDemo ? (S.repereSuite && etapeDemo.puis ? etapeDemo.puis : etapeDemo.cible) || null : null;
-    const classes = 'hf-root' + (S.presentation ? ' presentation' : '') + (S.parcours ? ' avec-parcours' : '') + (fiche ? ' avec-fiche' : '') + (ficheRepliee ? ' fiche-repliee' : '');
+    const classes = 'hf-root' + (S.presentation ? ' presentation' : '') + (S.parcours && !S.integre ? ' avec-parcours' : '') + (fiche ? ' avec-fiche' : '') + (ficheRepliee ? ' fiche-repliee' : '') + (S.integre ? ' integre' : '') + (S.impression ? ' impression impression-' + S.impression : '');
+    const adresseComplete = S.integre ? this.adresseVue(false) : null;
 
-    return html`<div class=${classes} data-style=${S.theme} ref=${this.refRacine}>
+    return html`<div class=${classes} data-style=${S.impression ? 'sobre' : S.theme} ref=${this.refRacine}>
       <a class="hf-evitement" href="#hf-diagramme" onClick=${this.allerAuDiagramme}>Aller au diagramme</a>
       <header class="hf-entete">
         <div class="hf-titre">
@@ -891,6 +979,10 @@ export class App extends Component {
       </section>
 
       <main class="hf-principal">
+        <div class="hf-impression-entete" aria-hidden="true">
+          <h2>${TITRE_SITE}</h2>
+          <p>${this.descriptionVue()}${S.impression === 'fiche' ? ' · fiche d’un bloc' : ''}</p>
+        </div>
         <div class="hf-outils">
           <span class="hf-titre-presentation">${perim.libelle} ${S.year} · Les flux financiers de la santé en France</span>
           ${replier('voletAffichage', 'hf-affichage', 'Affichage', nAffichage, `${nAffichage} réglage${pluriel(nAffichage)} modifié${pluriel(nAffichage)}`)}
@@ -910,6 +1002,12 @@ export class App extends Component {
                 <button type="button" class="hf-outil" disabled=${S.exportEnCours} onClick=${() => this.exporterImage('svg')}>Exporter l’image en SVG</button>
                 <button type="button" class="hf-outil" disabled=${S.exportEnCours} onClick=${() => this.exporterImage('png')}>Exporter l’image en PNG</button>
                 <button type="button" class="hf-outil" onClick=${this.exporterCsv}>Exporter les données en CSV</button>
+                <button type="button" class="hf-outil" disabled=${S.exportEnCours} onClick=${this.exporterClasseur} title="Classeur à onglets : flux, nœuds, séries, sources, écarts, Lisez-moi">Exporter la vue en classeur Excel</button>
+                <button type="button" class="hf-outil" onClick=${this.exporterJson} title="Jeu de données complet, avec statut, source et date de contrôle de chaque chiffre">Exporter le jeu de données en JSON</button>
+                <button type="button" class="hf-outil" onClick=${() => this.imprimer('vue')} title="Diagramme, bandeaux, légende et sources ; « Enregistrer en PDF » dans la fenêtre d’impression">Imprimer la vue</button>
+                <button type="button" class="hf-outil" onClick=${this.copierCode} title="Code <iframe> du diagramme seul, dans la vue affichée">${S.codeCopie === 'ok' ? 'Code copié' : 'Copier le code d’intégration'}</button>
+                ${S.codeCopie === 'echec' ? html`<textarea class="hf-lien-copie" readonly rows="4" aria-label="Code d’intégration à copier" onFocus=${e => e.target.select()}>${this.codeIntegration()}</textarea>` : null}
+                ${S.messageExport ? html`<p class="hf-message-export" role="status">${S.messageExport}</p>` : null}
                 <button type="button" class="hf-outil" aria-keyshortcuts="P" title="Touche P ; Échap pour sortir" onClick=${() => this.basculerPresentation(true)}>Mode présentation</button>
               </div>
             </div>
@@ -976,7 +1074,7 @@ export class App extends Component {
         </div>` : null}
 
         <div class="hf-scene" onDblClick=${this.onDblClick}>
-          <div class="hf-diagramme" id="hf-diagramme" tabindex="-1" ref=${this.refConteneur} onPointerDownCapture=${this.onPointerCapture}>
+          <div class="hf-diagramme" id="hf-diagramme" tabindex="-1" ref=${this.refConteneur} onPointerDownCapture=${this.onPointerCapture} style=${{ '--rapport': `${this.taille().W} / ${this.taille().H}` }}>
             ${diagramme}
             ${infobulle ? html`<div class="hf-infobulle">
               <div class="nom">${infobulle.nom}</div>
@@ -1001,7 +1099,7 @@ export class App extends Component {
             ${legende.ecart ? html`<span class="element"><span class="hachures ecart"></span>${S.perimetre === 'ondam' ? 'écart non réparti' : 'écart de répartition'}</span>` : null}
             <span class="hf-sources">${this.ligneDesSources || (this.ligneDesSources = ligneSources(D).texte)}\u00a0; détail\u00a0: <a href="sources-et-methodes.html">Sources et méthodes</a>.</span>
           </div>
-          <div class="hf-legende-detail" id="hf-legende-detail" hidden=${!legendeOuverte}>
+          <div class="hf-legende-detail" id="hf-legende-detail" hidden=${!legendeOuverte && !S.impression}>
             ${legende.sections.map(sec => html`<div class="section" key=${sec.id}>
               <span class="section-titre">${sec.titre} :</span>
               <span class="elements">${sec.elements.map(e => html`<span class="element">${pastille(e.couleur)}${e.libelle}</span>`)}</span>
@@ -1010,6 +1108,16 @@ export class App extends Component {
           </div>
         </section>
       </main>
+
+      <div class="hf-impression-pied" aria-hidden="true">
+        <p>${ligneSources(D, 4).texte} (voir «\u00a0Sources et méthodes\u00a0»)\u00a0; découpage de travail estimé (nœuds hachurés).</p>
+        <p>${citer(site)} · adresse de la vue : ${location.href}</p>
+      </div>
+      ${S.integre ? html`<footer class="hf-integre-pied">
+        <span class="titre">${TITRE_SITE} · ${perim.libelle} ${S.year}</span>
+        <a href=${adresseComplete} target="_blank" rel="noopener">Voir le site complet</a>
+        <span class="citation">Citation : ${citer(site)}.</span>
+      </footer>` : null}
 
       <footer class="hf-pied">
         <span class="signature">${pied.signature}</span>
@@ -1023,12 +1131,12 @@ export class App extends Component {
         </span>
       </footer>
 
-      ${S.panneau === 'limites' ? html`<${Limites} textes=${D.textes} fermer=${this.fermer} />` : null}
-      ${S.panneau === 'aide' ? html`<${Aide} textes=${D.textes} fermer=${this.fermer} />` : null}
-      ${S.panneau === 'tableau' ? html`<${TableauFlux} app=${this} fermer=${this.fermer} />` : null}
-      ${S.panneau === 'explorer' ? html`<${Explorer} app=${this} fermer=${this.fermer} />` : null}
-      ${colonneDuPanneau(S.panneau) ? html`<${FenetreColonne} app=${this} fermer=${this.fermer} />` : null}
-      ${repere ? html`<${Repere} cible=${repere} />` : null}
+      ${!S.integre && S.panneau === 'limites' ? html`<${Limites} textes=${D.textes} fermer=${this.fermer} />` : null}
+      ${!S.integre && S.panneau === 'aide' ? html`<${Aide} textes=${D.textes} fermer=${this.fermer} />` : null}
+      ${!S.integre && S.panneau === 'tableau' ? html`<${TableauFlux} app=${this} fermer=${this.fermer} />` : null}
+      ${!S.integre && S.panneau === 'explorer' ? html`<${Explorer} app=${this} fermer=${this.fermer} />` : null}
+      ${!S.integre && colonneDuPanneau(S.panneau) ? html`<${FenetreColonne} app=${this} fermer=${this.fermer} />` : null}
+      ${repere && !S.integre ? html`<${Repere} cible=${repere} />` : null}
     </div>`;
   }
 }
