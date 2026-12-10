@@ -101,4 +101,12 @@ ecrire("depenses-pathologies-2021-2024.csv",
                and "1" in r["niveau_prioritaire"].split(",")),
               key=lambda r: (an(r), r["patho_niv1"], r["dep_niv_1"], r["dep_niv_2"])))
 
+# Tous les niveaux de la cartographie (80 codes), 2021 à 2024 : source de data/pathologies.json
+# (outils/importer-pathologies.mjs, lot 5). « montant_moy » (montant / ntop, arrondi) est écarté.
+ecrire("depenses-pathologies-tous-niveaux-2021-2024.csv",
+       ["annee", "patho_niv1", "patho_niv2", "patho_niv3", "top", "niveau_prioritaire", "tri",
+        "dep_niv_1", "dep_niv_2", "type_somme", "montant", "ntop", "n_recourant_au_poste"],
+       sorted((r for r in lire("depenses") if entre(r, 2021, 2024)),
+              key=lambda r: (an(r), r["top"], r["dep_niv_1"], r["dep_niv_2"])))
+
 # Risques professionnels : aucune licence déclarée au catalogue pour ces jeux ; aucun extrait n'est conservé dans le dépôt.

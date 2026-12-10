@@ -1,6 +1,6 @@
 # Dépenses par pathologie : note de faisabilité (lot 5, phase 1)
 
-Note de recherche, 10 décembre 2026. Objet : dire si une vue « dépenses par pathologie » peut être construite à partir de la cartographie des pathologies et des dépenses de l'Assurance Maladie, avec quel champ, quelle nomenclature, quelles règles d'attribution et quel rapprochement avec l'ONDAM, et en proposer une maquette. Aucune modification de `src/`, `data/`, `tests/` ni `outils/`. Seules des statistiques agrégées publiques ont été consultées (data.ameli.fr) ; aucune donnée individuelle, aucun accès au SNDS. Cette note complète `docs/recherche/data-ameli.md` (§ 3.5, § 3.10 et § 6), dont elle reprend l'inventaire sans le refaire.
+Note de recherche, 10 décembre 2026 (phase 1), complétée le même jour après les décisions de l'auteur (phase 2, données et calcul : § 13). Objet : dire si une vue « dépenses par pathologie » peut être construite à partir de la cartographie des pathologies et des dépenses de l'Assurance Maladie, avec quel champ, quelle nomenclature, quelles règles d'attribution et quel rapprochement avec l'ONDAM, et en proposer une maquette. Aucune modification de `src/`, `data/`, `tests/` ni `outils/`. Seules des statistiques agrégées publiques ont été consultées (data.ameli.fr) ; aucune donnée individuelle, aucun accès au SNDS. Cette note complète `docs/recherche/data-ameli.md` (§ 3.5, § 3.10 et § 6), dont elle reprend l'inventaire sans le refaire.
 
 Conventions. Montants en milliards d'euros courants (Md€), sauf mention. **Officiel** : valeur publiée par la Cnam, reprise telle quelle. **Calculé** : formule explicite à partir de valeurs officielles. **Supposé** : hypothèse à vérifier, signalée comme telle. « Cartographie » désigne le jeu `depenses` de data.ameli.fr ; « modèle » désigne les données du site (`data/agregats.json`).
 
@@ -175,7 +175,7 @@ Sources : cartographie, totaux soins de ville et hospitalisations 2024 (officiel
 
 ## 8. Faisabilité technique (phase 2, pour mémoire)
 
-Rien n'est fait dans cette phase ; esquisse pour chiffrer l'effort.
+Esquisse de la phase 1, conservée ; ce qui a été fait est au § 13.
 
 - **Extrait** : `sources/data-ameli/extraits/depenses-pathologies-tous-niveaux-AAAA-AAAA.csv`, lignes nationales des 80 codes, avec empreinte et LISEZMOI. 2021-2024 : 9 920 lignes ; 2015-2024 : 24 800 lignes (5,4 Mo, le fichier entier).
 - **Données** : `data/pathologies.json` (onzième fichier lu par `chargerDonnees`), produit par un outil `outils/importer-pathologies.mjs` : arborescence des groupes, montants par groupe et par poste regroupé, effectifs, rapprochement ONDAM calculé. Statut « officiel » pour les montants lus, « calculé » pour les regroupements et les écarts. Volume : environ 80 codes × 18 postes × 4 ans, soit 5 760 valeurs (2021-2024).
@@ -205,6 +205,8 @@ Variante écartée : un Sankey inversé (postes › pathologies) répond à « �
 
 ## 10. Choix à trancher par l'auteur
 
+Décisions de l'auteur, transmises par la session principale le 10 décembre 2026 : au § 13.
+
 1. **Emplacement** : quatrième périmètre de la page d'arrivée (recommandé) ; page séparée `pathologies.html` ; onglet dans le panneau latéral.
 2. **Prestations en espèces** (32,2 Md€, dont 15,4 hors ONDAM) : incluses, avec couleur propre et part hors ONDAM affichée (recommandé) ; exclues, vue limitée aux soins (rapprochement avec la CSBM) ; incluses mais masquables par une option.
 3. **Référence du rapprochement** : ONDAM réalisé (recommandé) ; part Sécurité sociale de la CSBM ; les deux.
@@ -221,7 +223,7 @@ Variante écartée : un Sankey inversé (postes › pathologies) répond à « �
 - **Frontière ville/hôpital** entre cartographie et ONDAM : non vérifiée ; d'où un rapprochement fiable seulement au total.
 - **Décalage d'années** : la vue s'arrête à 2024, le site va jusqu'à 2025.
 - **Versions** : à chaque version annuelle (juillet), toute la série change ; la mise à jour doit remplacer l'extrait entier, non ajouter une année (à inscrire dans `docs/mise-a-jour.md` en phase 2).
-- **Correction d'une note antérieure** : `docs/recherche/data-ameli.md` § 3.10 écrit que « chaque bénéficiaire est affecté à un seul groupe » ; c'est vrai des montants, non des patients (§ 5 ci-dessus). Correction à apporter lors de la phase 2.
+- **Correction d'une note antérieure** : `docs/recherche/data-ameli.md` § 3.10 écrivait que « chaque bénéficiaire est affecté à un seul groupe » ; c'est vrai des montants, non des patients (§ 5 ci-dessus). Corrigé le 10 décembre 2026 (phase 2).
 
 ## 12. Sources
 
@@ -231,3 +233,31 @@ Variante écartée : un Sankey inversé (postes › pathologies) répond à « �
 - Commission des comptes de la sécurité sociale, ONDAM réalisé 2024 et sous-objectifs, et indemnités journalières 2024 : valeurs et références de `data/agregats.json` (sources `ccss_2025_10` et `ccss_2025_06`).
 - DREES, comptes de la santé, édition 2026 : CSBM financée par la Sécurité sociale, `data/agregats.json` (source `drees_cns`).
 - `docs/recherche/data-ameli.md` (inventaire du catalogue, § 3.5, § 3.10, § 6, § 7).
+
+## 13. Phase 2 : données et calcul (10 décembre 2026)
+
+**Décisions de l'auteur** (transmises par la session principale) : quatrième périmètre, avec un bandeau de champ permanent ; prestations en espèces incluses, part hors ONDAM affichée ; rapprochement avec les deux repères, ONDAM réalisé et part Sécurité sociale de la CSBM ; années 2021 à 2024 ; niveau 1, zoom sur les niveaux 2 et 3, 18 postes regroupés ; licence ODbL : reprise avec attribution, sur le précédent des honoraires de data.ameli, clause ajoutée à celles à soumettre au juriste ; méthode d'affectation : l'auteur fournira le document, la règle reste « supposée » d'ici là. Calendrier : phase 2 limitée aux données, à l'import, au module de calcul et aux tests ; l'interface attend le signal de la session principale, après la fusion du lot 3.
+
+**Fait.**
+
+- **Extrait** `sources/data-ameli/extraits/depenses-pathologies-tous-niveaux-2021-2024.csv` : 9 920 lignes, les 80 codes, 2021 à 2024 ; produit par `sources/data-ameli/extraire.py` (nouveau bloc), qui régénère à l'identique l'extrait de niveau 1 existant ; empreinte dans `sources/data-ameli/LISEZMOI.md`.
+- **Données** `data/pathologies.json`, écrites par `outils/importer-pathologies.mjs --ecrire` : pour chacun des 79 groupes et pour le total, trois enregistrements `par_annee` (montants par poste de la Cnam, total publié, patients ; pas de patients pour les soins courants), tous officiels, source `ameli_cartographie`, contrôlés le 10 décembre 2026 ; montants en Md€ arrondis au millier d'euros ; règles écrites dans le fichier : 27 postes de la Cnam, 18 postes affichés avec leur rattachement à l'ONDAM (`so_ville`, `so_etab`, ou hors champ) et à la CSBM ; textes de champ, de lecture, de méthode et de rapprochement, sans montant.
+- **Registre** : source `ameli_cartographie` dans `data/sources.json`.
+- **Module** `src/pathologies.js`, sans dépendance au navigateur ni import : années publiées et année affichée (2025 demandée → 2024, signalée), arborescence, montants par poste (27 ou 18) et par grand poste, graphe groupes › grands postes › postes (avec dépliage d'un groupe), fiche d'un groupe (dépense affectée par patient calculée), rapprochement avec l'ONDAM (par sous-objectif, hors champ, écart d'arrondi des sous-objectifs) et la CSBM.
+- **Page « Sources et méthodes »** : descripteur des chiffres de `pathologies.json` dans `src/sources-methodes.js` (inerte tant que le fichier n'est pas chargé).
+- **Tests** `tests/pathologies.test.mjs` (20 tests) : empreinte et couverture de l'extrait, recalcul des données servies par l'import, reprise des montants et des effectifs, validité des enregistrements, additivité (groupes = total ; enfants = parent, poste par poste ; postes = total publié ; grands postes = lignes de total publiées), non-additivité des patients, regroupement des postes, années, conservation du graphe (déplié ou non), fiche du diabète (dépense par patient égale à la moyenne publiée), rapprochement 2021 à 2024, module pur.
+
+**Non fait, volontairement.** `data/pathologies.json` n'est pas ajouté à la liste des fichiers chargés par le site (`FICHIERS`, `src/donnees.js`) : le site ne le télécharge pas encore et n'affiche rien de nouveau. L'ajout, avec l'interface et la vérification à quatre tailles d'écran, viendra au signal de la session principale. Taille du fichier : 486 Ko (indentation comprise), à comparer aux 744 Ko de `organismes.json`.
+
+**Tableau 6 — Rapprochement par année (Md€, calculé par `rapprochementPathologies`)**
+
+| Année | Cartographie | Champ de l'ONDAM | ONDAM réalisé | Écart | Hors ONDAM | Soins (ville et hôpital) | CSBM, Sécurité sociale | Écart |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2021 | 186,9 | 173,4 | 240,1 | − 66,7 (− 27,8 %) | 13,6 | 159,6 | 173,5 | − 13,9 (− 8,0 %) |
+| 2022 | 193,8 | 179,5 | 247,1 | − 67,6 (− 27,3 %) | 14,2 | 164,7 | 181,2 | − 16,5 (− 9,1 %) |
+| 2023 | 202,2 | 187,6 | 247,9 | − 60,3 (− 24,3 %) | 14,7 | 172,0 | 190,7 | − 18,7 (− 9,8 %) |
+| 2024 | 212,6 | 197,2 | 256,4 | − 59,2 (− 23,1 %) | 15,4 | 180,4 | 196,6 | − 16,1 (− 8,2 %) |
+
+Sources : cartographie (`ameli_cartographie`) ; ONDAM réalisé et sous-objectifs, financement de la CSBM : `data/agregats.json` (sources de chaque année). L'écart avec l'ONDAM est plus large en 2021 et 2022 : l'ONDAM de ces années comprend les dépenses de crise sanitaire (18,3 Md€ en 2021 et 11,7 Md€ en 2022, notes de `data/agregats.json`), dont une partie seulement est individualisable (tests et vaccins, comptés dans la cartographie). À dire dans le texte du rapprochement de la vue.
+
+**Reste à faire (interface, au signal)** : chargement du fichier (`FICHIERS`), quatrième périmètre et bandeau de champ, rendu du graphe avec la mise en page existante, fiches, tableau des flux, rapprochement sous le diagramme, textes de `data/textes.json`, `docs/architecture.md` (§ 3.1 et § 3.4) et `docs/mise-a-jour.md` (remplacement de toute la série à chaque version annuelle), vérification à quatre tailles d'écran.
