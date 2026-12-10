@@ -125,3 +125,125 @@ test('chaque synonyme renvoie à une entité de l’index', () => {
   const ix = indexDesEntites(modele, donnees, Y);
   for (const s of donnees.recherche.synonymes) for (const id of s.entites) assert.ok(entreeDe(ix, modele, id), id);
 });
+
+// ---- Lot 4 : honoraires par professionnel libéral (data.ameli) ----
+
+import fs from 'node:fs';
+import { honorairesParProfessionnel } from '../src/perspective.js';
+import { SAUT, demarrer, ouvrir, debordement } from './navigateur.mjs';
+
+const P = donnees.perspective;
+const lireCsv = f => {
+  const [tete, ...lignes] = fs.readFileSync(new URL('../sources/data-ameli/extraits/' + f, import.meta.url), 'utf8').trim().split('\n').map(l => l.split(';'));
+  return lignes.map(l => Object.fromEntries(tete.map((c, i) => [c, l[i]])));
+};
+
+test('honoraires par professionnel : valeurs reprises sans écart des extraits data.ameli conservés', () => {
+  const hono = lireCsv('honoraires-france-2021-2025-toutes-professions.csv');
+  const eff = lireCsv('effectifs-exercices-liberaux-france-2020-2025.csv');
+  const cats = P.categories_liberaux;
+  assert.ok(Object.keys(cats).length >= 30);
+  for (const [annee, valeurs] of Object.entries(P.honoraires_liberaux.par_annee)) {
+    assert.deepEqual(Object.keys(valeurs).sort(), Object.keys(cats).sort(), annee);
+    for (const [k, v] of Object.entries(valeurs)) {
+      const src = cats[k].libelle_source;
+      const h = hono.find(r => r.annee === annee && r.profession_sante === src);
+      assert.ok(h, `${annee} ${src}`);
+      assert.ok(Math.abs(v - (Number(h.hono_sans_depassement_totaux) + Number(h.depassements_totaux)) / 1e9) < 1e-6, `${annee} ${k}`);
+      const n = eff.filter(r => r.annee === annee && r.profession_sante === src).reduce((s, r) => s + Number(r.effectif), 0);
+      assert.equal(P.effectifs_liberaux.par_annee[annee][k], n, `${annee} ${k} effectif`);
+    }
+  }
+  // pédicures-podologues exclus (rupture de série en 2025)
+  assert.ok(!Object.values(cats).some(c => /dicures/.test(c.libelle_source)));
+});
+
+test('honoraires par professionnel : honoraires ÷ effectif, catégories additionnées, statut calculé', () => {
+  for (const id of Object.keys(P.correspondances_honoraires)) {
+    for (const a of ANNEES) {
+      const h = honorairesParProfessionnel(donnees, id, a);
+      assert.ok(h && h.lignes.length === P.correspondances_honoraires[id].length, `${id} ${a}`);
+      for (const [i, l] of h.lignes.entries()) {
+        const cles = P.correspondances_honoraires[id][i].cles;
+        const somme = (s, k) => cles.reduce((x, c) => x + s.par_annee[a][c], 0);
+        assert.equal(l.effectif, somme(P.effectifs_liberaux, k => k));
+        assert.ok(Math.abs(l.valeur - somme(P.honoraires_liberaux) * 1e9 / l.effectif) < 1e-6);
+        assert.equal(l.prov.statut, 'calcule');
+      }
+    }
+  }
+  // cardiologie : cardiologues et médecins vasculaires réunis
+  const c = honorairesParProfessionnel(donnees, 'spec_cardiologie', 2025).lignes[0];
+  assert.equal(c.effectif, P.effectifs_liberaux.par_annee['2025'].cardiologues + P.effectifs_liberaux.par_annee['2025'].vasculaires);
+  // mention des plateaux techniques
+  assert.ok(honorairesParProfessionnel(donnees, 'spec_radiotherapie', 2025).lignes[0].technique);
+  assert.ok(honorairesParProfessionnel(donnees, 'imagerie', 2025).lignes[0].technique);
+  assert.deepEqual(honorairesParProfessionnel(donnees, 'dentistes', 2025).lignes.map(l => l.technique), [false, true]);
+  assert.ok(!honorairesParProfessionnel(donnees, 'spec_psychiatrie', 2025).lignes[0].technique);
+  // sans correspondance, ou année absente : rien
+  assert.equal(honorairesParProfessionnel(donnees, 'spec_orthopedie', 2025), null);
+  assert.equal(honorairesParProfessionnel(donnees, 'podologues', 2025), null);
+  assert.equal(honorairesParProfessionnel(donnees, 'ms', 1999), null);
+  assert.equal(honorairesParProfessionnel({ perspective: { population: P.population } }, 'ms', 2025), null);
+});
+
+test('honoraires par professionnel : tableau des spécialités dans la fiche des spécialistes seulement', () => {
+  const h = honorairesParProfessionnel(donnees, 'ms', 2025);
+  const attendues = Object.keys(P.categories_liberaux).filter(k => P.categories_liberaux[k].groupe === 'specialite');
+  assert.deepEqual(h.tableau.map(l => l.id).sort(), attendues.sort());
+  const libelles = h.tableau.map(l => l.libelle);
+  assert.deepEqual(libelles, [...libelles].sort((a, b) => a.localeCompare(b, 'fr')), 'ordre alphabétique');
+  assert.ok(h.tableau.filter(l => l.technique).map(l => l.id).includes('radiotherapeutes'));
+  assert.deepEqual(h.sources, ['ameli_honoraires', 'ameli_demographie_liberaux']);
+  assert.equal(honorairesParProfessionnel(donnees, 'mg', 2025).tableau, null);
+  // ratios() : présent dans les fiches d'entité, jamais pour un agrégat
+  const m = montantEntite(modele, { ...E, entite: 'ms' }, 'ms', Y);
+  const r = ratios(donnees, 'ms', m, Y);
+  assert.ok(r.honoraires && r.honoraires.tableau);
+  assert.match(r.parProfessionnel.note, /clinique/);
+  assert.equal(ratios(donnees, 'csbm', m, Y, { agregat: true }).honoraires, null);
+});
+
+test('honoraires par professionnel : fiche des spécialistes, à quatre largeurs', { skip: SAUT, timeout: 180000 }, async t => {
+  const env = await demarrer(t);
+  if (!env) return;
+  try {
+    for (const width of [1440, 1024, 768, 390]) {
+      const { page, contexte, journal } = await ouvrir(env, { viewport: { width, height: 900 } });
+      // fiche repliée en volet sur les écrans étroits : la déplier
+      const deplier = async () => {
+        await page.locator('#hf-fiche-titre').waitFor();
+        const d = page.locator('.hf-deplier[aria-expanded="false"]');
+        if (await d.isVisible()) await d.click();
+      };
+      await page.goto(env.adresse + '?entite=ms&annee=2025');
+      await deplier();
+      const tableau = page.locator('.hf-honoraires-table');
+      await tableau.waitFor();
+      assert.equal(await tableau.locator('tbody tr').count(), Object.values(P.categories_liberaux).filter(c => c.groupe === 'specialite').length, `${width}`);
+      assert.match(await page.locator('.hf-honoraires').textContent(), /pas un revenu/);
+      assert.match(await page.locator('[data-ratio="professionnel"]').textContent(), /clinique/);
+      assert.match(await page.locator('[data-ratio="honoraires"]').textContent(), /d’honoraires par praticien en 2025/);
+      // ni débordement de la page, ni libellé tronqué dans le tableau
+      assert.equal(await debordement(page), 0, `débordement à ${width} px`);
+      const tronques = await tableau.evaluate(t => [...t.querySelectorAll('th, td')].filter(c => c.scrollWidth > c.clientWidth + 1).map(c => c.textContent));
+      assert.deepEqual(tronques, [], `${width} px`);
+      if (width === 1440) {
+        await page.addScriptTag({ path: new URL('./outils/axe/axe.min.js', import.meta.url).pathname });
+        const violations = await page.evaluate(async () => (await window.axe.run(document.querySelector('.hf-perspective'), { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] }, resultTypes: ['violations'] }))
+          .violations.map(v => `${v.id} : ${v.nodes.slice(0, 3).map(n => n.target.join(' ')).join(' | ')}`));
+        assert.deepEqual(violations, [], 'accessibilité de la mise en perspective');
+      }
+      const boite = await tableau.evaluate(t => { const r = t.getBoundingClientRect(), p = t.closest('.hf-perspective').getBoundingClientRect(); return [r.right, p.right]; });
+      assert.ok(boite[0] <= boite[1] + 1, `tableau dans la fiche à ${width} px`);
+      // fiche d'une spécialité : une ligne, avec la mention du plateau technique
+      await page.goto(env.adresse + '?entite=spec_radiotherapie&annee=2025');
+      await deplier();
+      await page.locator('[data-ratio="honoraires"]').waitFor();
+      assert.match(await page.locator('[data-ratio="honoraires"]').textContent(), /radiothérapeutes libéraux.*équipement/s);
+      assert.equal(await debordement(page), 0, `débordement à ${width} px (spécialité)`);
+      assert.deepEqual(journal.erreurs, [], `${width} px`);
+      await contexte.close();
+    }
+  } finally { await env.fermer(); }
+});

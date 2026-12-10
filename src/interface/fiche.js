@@ -254,6 +254,7 @@ function sourcesContexte(donnees, ra) {
   if (ra.parHabitant) s.push(P.population.source);
   if (ra.partPib) s.push(P.pib.source);
   if (ra.parProfessionnel) s.push(P.effectifs.source);
+  if (ra.honoraires) s.push(...ra.honoraires.sources);
   return [...new Set(s)];
 }
 
@@ -284,18 +285,35 @@ function mettreEnForme(app, x) {
     lignes.push({
       id: 'professionnel', libelle: 'Par professionnel',
       texte: `≈ ${fmtEuros(p.valeur)} par professionnel en ${ra.annee} (${p.libelle} : ${p.effectif.toLocaleString('fr-FR')}${p.champ ? ', ' + p.champ : ''})`,
-      note: 'Dépense rapportée à un effectif, et non un revenu : elle couvre aussi les charges, les prélèvements et les achats.',
+      note: 'Dépense rapportée à un effectif, et non un revenu : elle couvre aussi les charges, les prélèvements et les achats.' + (p.note ? ' ' + p.note : ''),
       statut: p.prov.statut,
     });
   }
+  const ho = ra.honoraires;
+  if (ho) for (const [i, h] of ho.lignes.entries()) {
+    lignes.push({
+      id: 'honoraires' + (i ? '-' + (i + 1) : ''), libelle: 'Honoraires par professionnel libéral',
+      texte: `≈ ${fmtEuros(h.valeur)} d’honoraires par praticien en ${ra.annee} (${h.libelle} : ${fmt(h.honoraires)} pour ${h.effectif.toLocaleString('fr-FR')} praticiens)`,
+      note: [i === ho.lignes.length - 1 ? HONORAIRES_NOTE : '', h.technique ? HONORAIRES_TECHNIQUE : ''].filter(Boolean).join(' ') || null,
+      statut: h.prov.statut,
+    });
+  }
+  const tableau = ho && ho.tableau ? {
+    annee: ra.annee, statut: ho.tableau[0].prov.statut,
+    lignes: ho.tableau.map(h => ({ id: h.id, libelle: h.libelle, technique: h.technique, honoraires: fmt(h.honoraires), effectif: h.effectif.toLocaleString('fr-FR'), ratio: fmtEuros(h.valeur) })),
+  } : null;
   const manques = ra.manques.length ? `Non disponible pour ${ra.annee} : ${ra.manques.join(', ')} (source non intégrée ou non publiée).` : null;
   const fin = x.financeurs && x.financeurs.lignes.length ? {
     prorata: x.financeurs.prorata,
     lignes: x.financeurs.lignes.map(l => ({ label: l.label, valeur: fmt(l.valeur), part: pct(l.part, 1), largeur: Math.max(1, Math.round(100 * l.part)), couleur: app.nodeColor({ kind: 'financeur', id: l.id }) })),
   } : null;
   void modele; void S;
-  return { lignes, financeurs: fin, manques };
+  return { lignes, financeurs: fin, manques, tableau };
 }
+
+// Mentions fixes des honoraires par professionnel libéral (lot 4).
+const HONORAIRES_NOTE = 'Honoraires de l’Assurance Maladie, dépassements compris, perçus en cabinet et en clinique, divisés par l’effectif des libéraux exclusifs et mixtes ayant facturé (au 31 décembre). Ce sont des honoraires, pas un revenu : les charges du cabinet et les cotisations restent à déduire. Champ différent du montant de ce bloc.';
+const HONORAIRES_TECHNIQUE = 'Spécialité à plateau technique : les honoraires couvrent aussi d’importantes charges d’équipement.';
 
 // Sources de la fiche : celles du texte, puis, en vue CSBM, celles du profil
 // d'emploi de l'offreur ou de l'intermédiaire (ou des offreurs regroupés).
@@ -492,7 +510,7 @@ const pastille = statut => statut ? html`<span class=${'hf-statut ' + statut}>${
 
 // Rubrique « Mise en perspective » de la fiche.
 function Perspective({ p }) {
-  if (!p.lignes.length && !p.financeurs && !p.manques) return null;
+  if (!p.lignes.length && !p.financeurs && !p.manques && !p.tableau) return null;
   return html`<div class="hf-perspective">
     <div class="rubrique">Mise en perspective</div>
     <dl class="hf-perspective-liste">
@@ -506,6 +524,20 @@ function Perspective({ p }) {
       </div>`)}
     </dl>
     ${p.manques ? html`<p class="hf-perspective-note">${p.manques}</p>` : null}
+    ${p.tableau ? html`<section class="hf-honoraires" aria-labelledby="hf-honoraires-titre">
+      <div class="rubrique" id="hf-honoraires-titre">Honoraires par spécialité · ${p.tableau.annee} ${pastille(p.tableau.statut)}</div>
+      <table class="hf-reperes-table hf-honoraires-table">
+        <caption class="hf-invisible">Honoraires des médecins spécialistes libéraux par spécialité en ${p.tableau.annee}</caption>
+        <thead><tr><th scope="col">Spécialité</th><th scope="col">Honoraires</th><th scope="col">Libéraux</th><th scope="col">Par praticien</th></tr></thead>
+        <tbody>${p.tableau.lignes.map(l => html`<tr data-categorie=${l.id}>
+          <th scope="row">${l.libelle}${l.technique ? html`<span class="hf-etiquette-mode">plateau technique</span>` : null}</th>
+          <td class="hf-num">${l.honoraires}</td>
+          <td class="hf-num">${l.effectif}</td>
+          <td class="hf-num">${l.ratio}</td>
+        </tr>`)}</tbody>
+      </table>
+      <p class="hf-perspective-note">${HONORAIRES_NOTE} « Plateau technique » : les honoraires couvrent aussi d’importantes charges d’équipement. Les chirurgiens ne sont pas détaillés par spécialité dans la source.</p>
+    </section>` : null}
     ${p.financeurs ? html`<div class="hf-financeurs">
       <div class="rubrique">Financement${p.financeurs.prorata ? ' (au prorata)' : ''}</div>
       ${p.financeurs.prorata ? html`<p class="hf-perspective-note"><span class="hf-statut calcule">Calculé</span> ${PRORATA}</p>` : null}

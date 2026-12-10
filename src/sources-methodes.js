@@ -25,6 +25,8 @@ const LIBELLES_PERSPECTIVE = {
   population: 'Population au 1er janvier (mise en perspective)',
   pib: 'Produit intérieur brut à prix courants (mise en perspective)',
   effectifs: 'Effectifs de professionnels de santé (mise en perspective)',
+  honoraires_liberaux: 'Honoraires des professionnels libéraux par spécialité (mise en perspective)',
+  effectifs_liberaux: 'Effectifs de professionnels libéraux par spécialité (mise en perspective)',
 };
 
 // Libellé lisible d'un identifiant (« salaires_hospitaliers » → « salaires hospitaliers »).
@@ -197,7 +199,12 @@ function ratiosCalcules(donnees, libelles) {
   if (P.pib) liste.push(ratio('part_du_pib', 'Part du PIB (fiches des périmètres)', { annees: anneesDeSerie(P.pib), source: P.pib.source, reference: P.pib.reference },
     'Montant d\'un agrégat (CSBM, DCSi, ONDAM) divisé par le produit intérieur brut à prix courants de l\'année affichée. Calculé à l\'affichage ; réservé aux agrégats.'));
   if (P.effectifs) liste.push(ratio('par_professionnel', 'Montant par professionnel (fiches)', { annees: anneesDeSerie(P.effectifs), source: P.effectifs.source, reference: P.effectifs.reference },
-    `Montant d'une entité dans la vue affichée, divisé par l'effectif de professionnels de la profession correspondante au 1er janvier de l'année affichée${profs.length ? ' (' + profs.join(', ') + ')' : ''}. C'est une dépense rapportée à un effectif, et non un revenu : elle couvre aussi les charges, les prélèvements et les achats. Aucun ratio pour les professions dont l'effectif n'est pas publié au 1er janvier.`));
+    `Montant d'une entité dans la vue affichée, divisé par l'effectif de professionnels de la profession correspondante au 1er janvier de l'année affichée${profs.length ? ' (' + profs.join(', ') + ')' : ''}. C'est une dépense rapportée à un effectif, et non un revenu : elle couvre aussi les charges, les prélèvements et les achats. Aucun ratio pour les professions dont l'effectif n'est pas publié au 1er janvier. Pour les médecins spécialistes (et l'ensemble des médecins), le montant ne comprend pas les honoraires perçus en clinique, que les comptes de la santé rangent dans les soins hospitaliers privés : le ratio sous-estime l'activité des spécialistes qui opèrent, endorment ou accouchent en clinique.`));
+  if (P.honoraires_liberaux && P.effectifs_liberaux) {
+    const H = P.honoraires_liberaux, N = P.effectifs_liberaux;
+    liste.push(ratio('honoraires_par_professionnel', 'Honoraires par professionnel libéral (fiches)', { annees: anneesDeSerie(H), source: H.source, reference: `${H.reference} Effectifs : ${N.reference}` },
+      'Honoraires des professionnels libéraux d\'une spécialité ou d\'une profession (Assurance Maladie, dépassements compris, perçus en cabinet et en clinique), divisés par l\'effectif des libéraux exclusifs et mixtes de la même catégorie ayant perçu au moins un euro d\'honoraires, au 31 décembre de l\'année affichée (même source). Calculé à l\'affichage, dans la fiche de la spécialité ou de la profession correspondante, et en tableau dans celle des médecins spécialistes. Le champ diffère du montant du bloc (comptes de la santé). Ce sont des honoraires, pas un revenu : les charges du cabinet, des équipements (plateaux techniques) et les cotisations restent à déduire. Effectif en personnes, non en équivalents temps plein. Pédicures-podologues non repris (rupture de série en 2025).'));
+  }
   return liste;
 }
 
