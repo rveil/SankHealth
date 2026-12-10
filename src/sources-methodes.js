@@ -77,6 +77,14 @@ export const DESCRIPTEURS = {
     }
     return null;
   },
+  // Dépenses par pathologie (lot 5) : montants par poste, totaux et patients de chaque groupe de la cartographie.
+  pathologies: (p, donnees) => {
+    const P = donnees.pathologies || {};
+    const g = p[1] === 'total' ? P.total : p[1] === 'groupes' ? (P.groupes || [])[+p[2]] : null;
+    if (!g) return null;
+    const rubrique = { montants: 'Dépenses affectées par poste', total: 'Dépenses affectées', patients: 'Patients' }[p[1] === 'total' ? p[2] : p[3]];
+    return { libelle: `${rubrique || 'Cartographie'} : ${g.court || g.libelle}`, annee: null };
+  },
 };
 
 // Fichiers couverts par la page (dérivés des descripteurs).
