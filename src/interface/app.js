@@ -33,7 +33,7 @@ import { construireCsv } from '../export-csv.js';
 import { feuillesClasseur, construireJson } from '../export-donnees.js';
 import { construireClasseur } from './export-classeur.js';
 import { legendeDeLaVue } from '../legende.js';
-import { cran, empiler, precedent, etatDuCran } from '../pile-navigation.js';
+import { cran, empiler, precedent, etatDuCran, vueEnsemble } from '../pile-navigation.js';
 import { lireEtat, ecrireEtat, etatParDefaut, CHAMPS_ADRESSE, estMembre, detaillable, estMode, modesPossibles, estIntermediaire } from '../etat.js';
 import {
   VUE_ENSEMBLE, blocSelectionne, idFiche, etatSelection, etatModes, cibleModes, modesAffiches, intermediairesAffiches, etatIntermediaires,
@@ -1199,7 +1199,7 @@ export class App extends Component {
           </div>
           ${S.parcours || fiche ? html`<div class=${'hf-cote' + (S.parcours && fiche ? ' double' : '')}>
             ${S.parcours ? html`<${CarteParcours} app=${this} />` : null}
-            <${Fiche} fiche=${fiche} fermer=${this.fermerFiche} app=${this} retour=${precedent(this.pile) ? { libelle: this.libelleCran(precedent(this.pile)), action: this.retour } : null}
+            <${Fiche} fiche=${fiche} fermer=${this.fermerFiche} app=${this} retour=${precedent(this.pile) && !vueEnsemble(precedent(this.pile)) ? { libelle: this.libelleCran(precedent(this.pile)), action: this.retour } : null}
               filtre=${filtreFiche ? filtreFiche.cle : null} repliee=${ficheRepliee} deplier=${() => this.setState({ ficheDepliee: !S.ficheDepliee })} />
           </div>` : null}
         </div>

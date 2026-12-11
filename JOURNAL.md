@@ -2,6 +2,19 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.45.2 — 11 décembre 2026
+
+- **Navigation** : le bouton « ← Retour » de la fiche n’apparaît plus quand le cran précédent est la vue d’ensemble, où il doublait la croix (décision de l’auteur). Échap vaut un clic dans le vide (validé) ; questions proposées dans les fiches validées en l’état.
+
+## 0.45.1 — 11 décembre 2026
+
+Licences : compatibilité avec les conditions des sources et rédaction des mentions (vérification demandée par l’auteur).
+
+- **Périmètre précisé** (nouveau fichier `LICENCES.md`, page « À propos », README) : le dossier `sources/` (documents et extraits des organismes) et les chiffres publiés par les organismes ne sont pas couverts par les licences du site ; l’ODbL porte sur la base de données du site (sélection, structure, calculs, estimations), non sur ces contenus.
+- **Sources aux conditions restrictives** nommées (ATIH, comptes financiers de certains CHU, rapports de solvabilité de Malakoff Humanis, document de méthode de la cartographie) : la réutilisation, notamment commerciale, des chiffres qui en proviennent relève des conditions de leur source.
+- **Mention d’attribution exigée par l’ODbL** des données de data.ameli.fr ajoutée à « À propos », à l’onglet Lisez-moi du classeur et au JSON.
+- **À valider par l’auteur** : portée, face au régime des informations publiques, des clauses non commerciales ou de réserve des droits d’organismes publics (ATIH, CHU), traitées par prudence comme opposables.
+
 ## 0.45.0 — 11 décembre 2026
 
 Navigation, Explorer, démo et parcours guidés (lot 3, `docs/lots/lot-3-explorer.md`) ; cadrage du bandeau enrichi (lot 6, documentation). Totaux et montants inchangés.

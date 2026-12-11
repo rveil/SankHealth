@@ -21,4 +21,4 @@ export const LICENCES = {
   contenus: 'CC BY-SA 4.0',
   donnees: 'ODbL 1.0',
 };
-export const MENTION_LICENCES = `Code sous licence ${LICENCES.code} ; textes et visuels sous licence ${LICENCES.contenus} ; données sous licence ${LICENCES.donnees}. Réutilisation libre en citant l’auteur et la source, et en diffusant les œuvres et bases dérivées sous la même licence.`;
+export const MENTION_LICENCES = `Code sous licence ${LICENCES.code} ; textes et visuels sous licence ${LICENCES.contenus} ; données sous licence ${LICENCES.donnees}. Réutilisation libre en citant l’auteur et la source, et en diffusant les œuvres et bases dérivées sous la même licence. Les chiffres publiés par les organismes sources restent soumis à leurs propres conditions (onglet ou champ des sources ; fichier LICENCES.md du dépôt). Contient des informations de data.ameli.fr (Assurance Maladie), disponibles sous licence ODbL.`;

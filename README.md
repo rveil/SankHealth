@@ -46,7 +46,7 @@ Les tests dans un navigateur s'exécutent si Playwright est installé ; sinon il
 
 ## Licences
 
-© Raphaël Veil, 2026. Code sous licence EUPL 1.2 ([`LICENSE`](LICENSE)) ; textes, schémas et images sous licence CC BY-SA 4.0 ; données mises en forme et exportées sous licence ODbL 1.0 (dossier [`LICENSES`](LICENSES)). Détail et conditions des sources : page « À propos » du site.
+© Raphaël Veil, 2026. Code sous licence EUPL 1.2 ([`LICENSE`](LICENSE)) ; textes, schémas et images sous licence CC BY-SA 4.0 ; données mises en forme et exportées sous licence ODbL 1.0 (dossier [`LICENSES`](LICENSES)). Périmètre, exclusions (dossier `sources/`, chiffres des organismes) et mentions exigées : [`LICENCES.md`](LICENCES.md) et page « À propos » du site.
 
 ## Contact
 

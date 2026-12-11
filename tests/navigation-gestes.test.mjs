@@ -87,10 +87,8 @@ test('navigation : gestes de la pile (croix, Retour, bascule, clic dans le vide,
       await page.goForward();
       await page.goForward();
       await sans('isoler');
-      // retour à la vue d'ensemble : plus de fiche, donc plus de bouton
-      await retour.click();
-      await sans('entite');
-      assert.equal(await panneau.count(), 0);
+      // cran précédent = vue d'ensemble : pas de « Retour », doublon de la croix (décision de l'auteur, 0.45.2)
+      assert.equal(await retour.count(), 0);
     });
 
     await t.test('croix de la fiche : toujours la vue d’ensemble (sélection retirée, zoom annulé)', async () => {
@@ -122,9 +120,8 @@ test('navigation : gestes de la pile (croix, Retour, bascule, clic dans le vide,
       await noeud('agg_med').click();
       await page.waitForURL(/entite=agg_med/);
       assert.equal(p().get('isoler'), null);
-      assert.equal(await retour.getAttribute('aria-label'), 'Retour à la vue précédente (vue d’ensemble)', 'un seul cran, la vue d’ensemble');
-      await retour.click();
-      await sans('entite');
+      // un seul cran, la vue d'ensemble : pas de « Retour », doublon de la croix (0.45.2)
+      assert.equal(await retour.count(), 0, 'un seul cran, la vue d’ensemble');
     });
 
     await t.test('clic dans le vide : un cran du fil d’Ariane à chaque clic', async () => {

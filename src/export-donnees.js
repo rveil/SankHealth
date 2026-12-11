@@ -91,7 +91,7 @@ export function feuillesClasseur({ graphe, modele, donnees, annee, perimetre, fi
     ['Version du site', site.version],
     ['Mise à jour du site', dateLongue(site.mise_a_jour)],
     ['Citation recommandée', citer(site)],
-    ['Licence', `Données sous licence ${LICENCES.donnees} ; textes et présentation sous licence ${LICENCES.contenus} (voir « À propos »).`],
+    ['Licence', MENTION_LICENCES],
   ];
   return [
     { nom: 'Lisez-moi', lignes: [['Rubrique', 'Valeur'], ...lisezMoi] },
