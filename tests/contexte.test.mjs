@@ -11,7 +11,7 @@ import { chargerTout, lireJson, RACINE } from './aides.mjs';
 import { construire, EXTRAITS } from '../outils/importer-contexte.mjs';
 import {
   ligneContexte, emboitement, serieCsbm, squarifier, depensesPubliques, comparaisonInternationale,
-  resteAChargeDeciles, balanceSante, tuileDuPanneau, PANNEAUX_INFO,
+  resteAChargeDeciles, balanceSante, tuileDuPanneau, PANNEAUX_INFO, evolutionOndam,
 } from '../src/contexte.js';
 import { PANNEAUX, lireEtat, ecrireEtat, etatParDefaut } from '../src/etat.js';
 import { FICHIERS } from '../src/donnees.js';
@@ -60,7 +60,8 @@ test('comparaison internationale : la France de la fiche 29 égale la DCSi rappo
   // triées par valeur décroissante ; valeurs citées dans le texte de la fiche
   assert.ok(c.lignes.every((l, i) => i === 0 || c.lignes[i - 1].valeur >= l.valeur));
   for (const [id, v] of [['FR', 11.8], ['US', 17.6], ['DE', 12.7], ['UE', 10.5]]) proche(P['2025'][id], v, 0.05, id);
-  assert.equal(D.contexte.international.part_pib.statut, 'calcule');
+  assert.equal(D.contexte.international.part_pib.statut, 'estime');
+  assert.match(D.contexte.international.part_pib.methode, /± 0,02 point/);
 });
 
 test('ligne de contexte : part du PIB et montant par habitant des trois agrégats', () => {
@@ -101,10 +102,35 @@ test('emboîtement : chaque barre égale son agrégat ; partie commune identique
     const ij = barre('ondam').segments.find(s => s.id === 'ij');
     assert.equal(ij.valeur, D.agregats.annees[a].ij.valeur);
     assert.equal(ij.debut, Y.dcsi);
+    // partie commune mesurée par la CSBM (version 0.47.2) : bornée au financement f110 hors
+    // dépassement ; l'excédent des accords des maisons de santé et des CPTS est hors CSBM
+    assert.ok(e.commun + e.depasse <= fc.amo + 1e-9, `${a} : partie commune ${e.commun} + dépassement ${e.depasse} > Sécurité sociale ${fc.amo}`);
+    proche(e.commun, fc.amo - e.depasse, 1e-9, `${a} partie commune`);
+    assert.ok(e.accords > 0, `${a} : excédent des accords attendu`);
+    const hors = barre('ondam').segments.find(s => s.id === 'ondam_hors');
+    assert.equal(hors.dont.valeur, e.accords);
     if (e.depasse > 0) { avecDepassement++; assert.ok(barre('csbm').segments[1].dont); } else sansDepassement++;
     assert.ok(e.echelle >= Y.dcsi + ij.valeur - 1e-9);
   }
   assert.ok(avecDepassement && sansDepassement, 'les deux cas (déficit hospitalier, établissements hors CSBM) sont présents');
+});
+
+test('évolution de l’ONDAM : entre constats (calculé) et taux officiel à périmètre constant (version 0.47.2)', () => {
+  assert.equal(evolutionOndam(D, ANNEES[0]), null, 'pas d’année précédente');
+  for (const a of ANNEES.slice(1)) {
+    const e = evolutionOndam(D, a), A = D.agregats.annees;
+    proche(e.constats, A[a].ondam.valeur / A[String(+a - 1)].ondam.valeur - 1, 1e-12, a);
+    assert.equal(e.officiel, A[a].ondam_evolution.valeur);
+    assert.equal(e.statut, 'calcule');
+    assert.equal(e.statutOfficiel, 'officiel');
+    assert.match(e.texte, /^[+−]\d+,\d\u00a0% entre constats$/u);
+    assert.match(e.officielTexte, /à périmètre constant\) : [+−]?\d+,\d\u00a0%$/u);
+    assert.match(e.titre, /changements de périmètre/);
+  }
+  // 2025 : +3,5 % entre constats, +3,4 % publié par la Commission des comptes (octobre 2026, p. 79)
+  const e = evolutionOndam(D, '2025');
+  assert.equal(e.texte, '+3,5\u00a0% entre constats');
+  assert.equal(e.officielTexte, 'taux officiel (Commission des comptes, à périmètre constant) : +3,4\u00a0%');
 });
 
 test('graphique de la CSBM : financement publié et part du reste à charge', () => {
@@ -146,7 +172,11 @@ test('reste à charge par décile : valeurs publiées, une seule année, champ a
   assert.equal(X.primes_revenu.valeurs.D10, 1.3);
   assert.equal(X.rac_amo_euros.valeurs.D1, 502);
   assert.equal(X.rac_amc_euros.valeurs.ensemble, 146);
-  assert.equal(X.rac_amc_revenu.statut, 'calcule');
+  assert.equal(X.rac_amc_revenu.statut, 'estime');
+  for (const [k, v] of Object.entries(X.rac_amc_revenu.valeurs)) {
+    const [bas, haut] = X.rac_amc_revenu.fourchette[k];
+    proche(haut - v, 0.03, 1e-9, `${k} haut`); proche(v - bas, 0.03, 1e-9, `${k} bas`);
+  }
   assert.ok(X.rac_amc_revenu.methode.length > 20);
   // le reste à charge relevé décroît en part du revenu du premier au dernier décile
   assert.ok(X.rac_amc_revenu.valeurs.D1 > X.rac_amc_revenu.valeurs.D10);

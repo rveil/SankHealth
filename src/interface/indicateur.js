@@ -14,7 +14,7 @@ import { LIBELLES_STATUT, provenance } from '../statut.js';
 import { gabarit } from '../donnees.js';
 import {
   tuileDuPanneau, AGREGATS, ligneContexte, emboitement, serieCsbm, depensesPubliques, comparaisonInternationale,
-  resteAChargeDeciles, balanceSante, points,
+  resteAChargeDeciles, balanceSante, points, evolutionOndam,
 } from '../contexte.js';
 import { tuilePathologies, rapprochement, SOURCES as SOURCES_PATHOLOGIES } from '../pathologies-vue.js';
 import {
@@ -39,7 +39,11 @@ export function contenuIndicateur(app, tuile) {
     c.emboitement = emboitement(M, D, S.year);
     c.sources.push(A[tuile].source, ...(c.contexte ? c.contexte.sources : []), ...c.emboitement.sources);
     if (tuile === 'csbm') { c.graphique = serieCsbm(M, D); c.sources.push(...c.graphique.sources); }
-    if (tuile === 'ondam') { c.graphique = depensesPubliques(M, D, S.year); if (c.graphique) c.sources.push(...c.graphique.sources); }
+    if (tuile === 'ondam') {
+      c.graphique = depensesPubliques(M, D, S.year); if (c.graphique) c.sources.push(...c.graphique.sources);
+      // évolution entre constats, avec le taux officiel à périmètre constant (version 0.47.2)
+      c.evolution = evolutionOndam(D, S.year); if (c.evolution) c.sources.push(...c.evolution.sources);
+    }
     if (tuile === 'dcsi') { c.graphique = comparaisonInternationale(D); if (c.graphique) c.sources.push(...c.graphique.sources); }
   } else if (tuile === 'pathologies') {
     if (!M.PATHOLOGIES) return null;
@@ -110,6 +114,11 @@ export function FenetreIndicateur({ app, fermer }) {
             <div class="chiffre-libelle">Part du PIB · par habitant</div>
             <div class="chiffre hf-num">${c.contexte.texte}</div>
             <div class="chiffre-fourchette">${pastille(c.contexte.statut)}${c.contexte.provisoire ? ' données provisoires' : ''}</div>
+          </div>` : null}
+          ${c.evolution ? html`<div class="hf-evolution-ondam" title=${c.evolution.titre}>
+            <div class="chiffre-libelle">Évolution ${c.evolution.precedente}-${c.evolution.annee}</div>
+            <div class="chiffre hf-num">${c.evolution.texte}</div>
+            <div class="chiffre-fourchette">${pastille(c.evolution.statut)} ${c.evolution.officielTexte}</div>
           </div>` : null}
         </div>
       </div>

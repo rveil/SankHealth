@@ -680,7 +680,7 @@
       "rubrique": "non_disponible",
       "titre": "Établissements de santé : produits par catégorie après 2022",
       "date": "2026-12-07",
-      "constat": "La note de l’ATIH sur l’exercice 2023 ne publie plus les produits d’assurance maladie par catégorie d’établissement : seul leur total, {total_2023}, est repris. Les parts de 2022 (CHU, centres hospitaliers par taille, CLCC, autres ESPIC) sont donc appliquées de 2023 à 2025. Rapproché du financement par la Sécurité sociale des soins hospitaliers publics, le total de l’ATIH s’en écarte de {ecart_2021} en 2021, {ecart_2022} en 2022 et {ecart_2023} en 2023.",
+      "constat": "La note de l’ATIH sur l’exercice 2023 ne publie plus les produits d’assurance maladie par catégorie d’établissement : seul leur total, {total_2023}, est repris. Les parts de 2022 (CHU, centres hospitaliers par taille, CLCC, autres ESPIC) sont donc appliquées de 2023 à 2025. Rapproché du financement par la Sécurité sociale des soins hospitaliers publics, le total de l’ATIH s’en écarte de {ecart_2021} en 2021 et {ecart_2022} en 2022 ; en 2023, le total de l’ATIH n’étant publié qu’au dixième de milliard d’euros près, l’écart ({ecart_2023}) est nul à cette précision.",
       "montants": {
         "total_2023": {
           "libelle": "Produits versés par l’assurance maladie, établissements publics et privés à but non lucratif, 2023",
@@ -689,7 +689,7 @@
           "annee": 2023,
           "statut": "officiel",
           "source": "atih_cf_2023",
-          "reference": "Partie 7 de la note « Situation financière des établissements de santé en 2023 ».",
+          "reference": "Partie 7 de la note « Situation financière des établissements de santé en 2023 », p. 9 du PDF : « 86,0 milliards d’euros ».",
           "date_controle": "2026-12-07",
           "reprend": "organismes.ensembles[id=hopitaux_publics].total_source.3.valeurs.produits_assurance_maladie"
         },
@@ -719,7 +719,7 @@
         },
         "ecart_2023": {
           "libelle": "Écart ATIH − CSBM, 2023",
-          "valeur": -0.008968,
+          "valeur": 0,
           "unite": "Md€",
           "annee": 2023,
           "statut": "calcule",
@@ -727,7 +727,7 @@
           "reference": "Écart de champ de l’ensemble « hôpitaux publics » (data/organismes.json).",
           "date_controle": "2026-12-07",
           "reprend": "organismes.ensembles[id=hopitaux_publics].ecart_champ.2.valeurs.ecart",
-          "methode": "Produits de l’ATIH moins financement Sécurité sociale du poste p11000."
+          "methode": "Produits de l’ATIH moins financement Sécurité sociale du poste p11000. Total de 2023 publié à 0,1 Md€ près : écart arrondi au même pas."
         }
       },
       "hypotheses": [

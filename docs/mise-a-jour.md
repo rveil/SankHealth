@@ -11,7 +11,7 @@ L'édition paraît chaque année en automne ; elle révise les années précéde
 1. Télécharger le jeu « cns_financement » sur data.drees (export CSV), puis refaire l'extrait conservé dans `sources/drees/` : mêmes colonnes, années affichées par le site. Suivre `sources/drees/LISEZMOI.md` ; noter l'adresse, la date de mise à jour du jeu, la date de téléchargement et les empreintes SHA-256.
 2. Mettre à jour l'empreinte de l'extrait dans `tests/drees.test.mjs`.
 3. Mettre à jour l'édition : `edition_drees` dans `data/agregats.json`, la constante d'édition de `outils/importer-drees.mjs`, et l'entrée `drees_cns` de `data/sources.json` (`edition`, `date_consultation`).
-4. Lancer `node outils/importer-drees.mjs` : le script réécrit les financements des offreurs et les agrégats CSBM et DCSi.
+4. Lancer `node outils/importer-drees.mjs --ecrire` (sans option, le script compare seulement) : il réécrit les financements des offreurs et les agrégats CSBM et DCSi.
 5. Si la nomenclature des postes a changé, adapter les règles `drees` des offreurs de `data/consommation.json`.
 6. Relire le panneau « Limites » et la note méthodologique de `data/textes.json` : les mentions de révision entre éditions et d'année provisoire sont à actualiser. Les montants que ces textes citent sont à reprendre dans la nouvelle édition ; la documentation du site, elle, les lit dans les données.
 
@@ -38,7 +38,7 @@ Après chaque nouvelle édition des comptes de la santé : télécharger de nouv
 
 ## 3 quater. Structures d'exercice coordonné
 
-Après l'import des comptes de la santé et des modes de rémunération : relire chaque année les synthèses Open DAMIR des centres de santé (`sources/open-damir/`, scripts et LISEZMOI ; ajouter l'année aux constantes `ANNEES` de `outils/exercice-coordonne.mjs`), le poste p21400 du jeu « Partage volume/prix » (extrait de `sources/drees/`), les lignes « Structures territoriales » des fiches des généralistes et des spécialistes (`STRUCTURES`), les parts de la rémunération spécifique par type de centre (`RFS_2023`, rapport « Charges et produits ») et les repères hors champ (`reperes` de la famille `agg_exercice_coordonne` dans `data/consommation.json`). Lancer `node outils/importer-drees.mjs`, `node outils/importer-remunerations.mjs --ecrire`, puis de nouveau `node outils/importer-drees.mjs` ; `tests/exercice-coordonne.test.mjs` contrôle la conservation, les retraits non négatifs et les totaux publiés.
+Après l'import des comptes de la santé et des modes de rémunération : relire chaque année les synthèses Open DAMIR des centres de santé (`sources/open-damir/`, scripts et LISEZMOI ; ajouter l'année aux constantes `ANNEES` de `outils/exercice-coordonne.mjs`), le poste p21400 du jeu « Partage volume/prix » (extrait de `sources/drees/`), les lignes « Structures territoriales » des fiches des généralistes et des spécialistes (`STRUCTURES`), les parts de la rémunération spécifique par type de centre (`RFS_2023`, rapport « Charges et produits ») et les repères hors champ (`reperes` de la famille `agg_exercice_coordonne` dans `data/consommation.json`). Lancer `node outils/importer-drees.mjs --ecrire`, `node outils/importer-remunerations.mjs --ecrire`, puis de nouveau `node outils/importer-drees.mjs --ecrire` ; `tests/exercice-coordonne.test.mjs` contrôle la conservation, les retraits non négatifs et les totaux publiés.
 
 ## 3 sexies. Cartographie des pathologies (vue « Pathologies »)
 
