@@ -84,7 +84,7 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       await page.goForward();
       await panneau.waitFor();
       // la croix ferme la fiche et quitte la sélection
-      await page.getByRole('button', { name: 'Fermer la fiche et quitter la sélection' }).click();
+      await page.getByRole('button', { name: 'Fermer la fiche et revenir à la vue d’ensemble' }).click();
       await panneau.waitFor({ state: 'detached' });
       assert.equal(parametres().get('entite'), null);
       assert.equal(await page.locator('.hf-entite').count(), 0);
@@ -190,7 +190,8 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       assert.equal(parametres().get('entite'), 'ch');
       assert.equal(parametres().get('detailler'), '1');
       assert.equal(parametres().get('selection'), 'ch_70_150');
-      // Échap, pas à pas : la sélection dans le zoom, un niveau de zoom (la famille, par type, le bloc quitté sélectionné), cette sélection, le zoom, la sélection
+      // Échap (comme un clic dans le vide), pas à pas : la sélection dans le zoom, un niveau de zoom
+      // (la famille, par type, avec la fiche du niveau au-dessus), puis la vue d'ensemble
       await page.locator('body').click({ position: { x: 5, y: 5 } });
       await page.keyboard.press('Escape');
       await page.waitForFunction(() => !location.search.includes('selection'));
@@ -199,28 +200,26 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       await page.keyboard.press('Escape');
       await page.waitForSelector('[data-noeud="chu_chr"]');
       assert.equal(parametres().get('entite'), 'agg_es_pub');
-      assert.equal(parametres().get('selection'), 'ch');
+      assert.equal(parametres().get('isoler'), '1');
+      assert.equal(parametres().get('selection'), null, 'la fiche du niveau au-dessus, sans sélection');
+      assert.match(await panneau.locator('#hf-fiche-titre').textContent(), /^Hôpitaux publics$/);
       assert.deepEqual(await colonne1(), ['ch', 'chu_chr']);
       await page.keyboard.press('Escape');
-      await page.waitForFunction(() => !location.search.includes('selection'));
-      assert.equal(parametres().get('entite'), 'agg_es_pub');
-      await page.keyboard.press('Escape');
-      await page.waitForSelector('[data-noeud="agg_es_pub"]');
-      assert.equal(parametres().get('isoler'), null);
-      assert.equal(parametres().get('entite'), 'agg_es_pub', 'au sommet : la sélection du bloc');
-      await page.keyboard.press('Escape');
       await page.waitForFunction(() => !location.search.includes('entite'));
+      await panneau.waitFor({ state: 'detached' });
       // précédent et suivant parcourent les niveaux
       await page.goBack();
-      await page.waitForFunction(() => new URLSearchParams(location.search).get('entite') === 'agg_es_pub' && !location.search.includes('isoler'));
+      await page.waitForFunction(() => new URLSearchParams(location.search).get('entite') === 'agg_es_pub' && location.search.includes('isoler'));
       await page.goBack();
-      await page.waitForFunction(() => location.search.includes('isoler') && !location.search.includes('selection'));
+      await page.waitForFunction(() => new URLSearchParams(location.search).get('entite') === 'ch' && !location.search.includes('selection'));
       await page.goBack();
-      await page.waitForFunction(() => new URLSearchParams(location.search).get('selection') === 'ch');
+      await page.waitForFunction(() => new URLSearchParams(location.search).get('selection') === 'ch_70_150');
       await page.goForward();
-      await page.waitForFunction(() => location.search.includes('isoler') && !location.search.includes('selection'));
+      await page.waitForFunction(() => new URLSearchParams(location.search).get('entite') === 'ch' && !location.search.includes('selection'));
       await page.goForward();
-      await page.waitForFunction(() => !location.search.includes('isoler'));
+      await page.waitForFunction(() => new URLSearchParams(location.search).get('entite') === 'agg_es_pub' && location.search.includes('isoler'));
+      await page.goForward();
+      await page.waitForFunction(() => !location.search.includes('entite'));
       // ancien lien d'un membre : zoom sur ses flux ; Échap remonte à son offreur décomposé
       await page.goto(env.adresse + '?entite=chu_hcl');
       await page.waitForSelector('[data-noeud="chu_hcl"]');
@@ -228,7 +227,7 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       await page.keyboard.press('Escape');
       await page.waitForSelector('[data-noeud="chu_aphp"]');
       assert.equal(parametres().get('entite'), 'chu_chr');
-      assert.equal(parametres().get('selection'), 'chu_hcl');
+      assert.equal(parametres().get('selection'), null, 'la fiche de l’offreur, sans sélection');
       // catégorie de la vue détaillée (CLCC, version 0.31.2) : sélectionnée sans zoom
       await page.goto(env.adresse + '?entite=clcc');
       await page.waitForSelector('[data-noeud="clcc"]');
@@ -254,8 +253,8 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       assert.match(await panneau.locator('#hf-fiche-titre').textContent(), /Taxis/);
       assert.equal(await page.getByRole('dialog').count(), 0, 'Explorer est fermé');
       assert.equal(await page.evaluate(() => document.activeElement.id), 'hf-fiche-titre', 'le focus passe au panneau');
-      // la croix quitte la sélection et garde le zoom, dont la fiche s'affiche
-      await panneau.getByRole('button', { name: 'Fermer la fiche et quitter la sélection' }).click();
+      // Échap quitte la sélection et garde le zoom, dont la fiche s'affiche
+      await page.keyboard.press('Escape');
       await page.waitForFunction(() => !location.search.includes('selection'));
       assert.equal(parametres().get('entite'), 'transports');
       assert.deepEqual(await colonne1(), ['ambulances_vsl', 'taxis']);

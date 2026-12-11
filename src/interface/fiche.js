@@ -367,13 +367,16 @@ function ecartsDuNoeud(app, n) {
 }
 
 // filtre : clé du filtre dont le bloc est sélectionné (la croix le retire) ;
-// repliee, deplier : barre repliée de la tablette et du téléphone.
-export function Fiche({ fiche, fermer, app, filtre = null, repliee = false, deplier = null }) {
+// repliee, deplier : barre repliée de la tablette et du téléphone ; retour :
+// { libelle, action } du cran précédent de la pile de navigation, null s'il
+// n'y en a pas (version 0.44.0).
+export function Fiche({ fiche, fermer, app, filtre = null, repliee = false, deplier = null, retour = null }) {
   if (!fiche) return null;
   const zoom = !!(app && fiche.id && zoomUtile(app.props.modele, app.state, app.graph, fiche.id));
   const pastilleStatut = fiche.statut ? html`<span class=${'hf-statut ' + fiche.statut}>${LIBELLES_STATUT[fiche.statut]}</span>` : null;
   const pastilleControle = fiche.controle || !fiche.statut ? null : html`<span class="hf-statut controle" title="Valeur non encore confrontée à sa source">Non contrôlé</span>`;
-  const fermerLibelle = filtre ? 'Fermer la fiche et retirer le filtre' : 'Fermer la fiche et quitter la sélection';
+  const fermerLibelle = filtre ? 'Fermer la fiche et retirer le filtre' : 'Fermer la fiche et revenir à la vue d’ensemble';
+  const retourLibelle = retour ? `Retour à la vue précédente (${retour.libelle})` : '';
   // barre repliée : un appui sur l'en-tête (hors boutons et liens) la déplie
   const appuiTete = e => {
     if (repliee && deplier && matchMedia('(max-width: 1100px)').matches && !(e.target instanceof Element && e.target.closest('button, a'))) deplier();
@@ -400,7 +403,8 @@ export function Fiche({ fiche, fermer, app, filtre = null, repliee = false, depl
             ${fiche.fourchette ? html`<div class="chiffre-fourchette hf-num">${fiche.fourchette}</div>` : null}</div>
           <div><div class="chiffre-libelle">${fiche.partLibelle}</div><div class="chiffre hf-num">${fiche.part}</div></div>
         </div>
-        ${zoom || app ? html`<div class="hf-fiche-actions">
+        ${zoom || app || retour ? html`<div class="hf-fiche-actions">
+          ${retour ? html`<button type="button" class="hf-outil hf-retour" aria-label=${retourLibelle} title=${retourLibelle} onClick=${retour.action}><span aria-hidden="true">←</span> Retour</button>` : null}
           ${zoom ? html`<button type="button" class="hf-outil hf-zoomer" title="N’afficher que ses flux et sa décomposition (second clic ou double-clic sur le bloc)" onClick=${() => app.zoomerSur(fiche.id)}>Zoomer</button>` : null}
           ${app && app.imprimer ? html`<button type="button" class="hf-outil hf-imprimer-fiche" title="Montants, sources, écarts et mise en perspective ; « Enregistrer en PDF » dans la fenêtre d’impression" onClick=${() => app.imprimer('fiche')}>Imprimer la fiche</button>` : null}
         </div>` : null}
