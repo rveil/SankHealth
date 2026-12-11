@@ -40,6 +40,16 @@ Après chaque nouvelle édition des comptes de la santé : télécharger de nouv
 
 Après l'import des comptes de la santé et des modes de rémunération : relire chaque année les synthèses Open DAMIR des centres de santé (`sources/open-damir/`, scripts et LISEZMOI ; ajouter l'année aux constantes `ANNEES` de `outils/exercice-coordonne.mjs`), le poste p21400 du jeu « Partage volume/prix » (extrait de `sources/drees/`), les lignes « Structures territoriales » des fiches des généralistes et des spécialistes (`STRUCTURES`), les parts de la rémunération spécifique par type de centre (`RFS_2023`, rapport « Charges et produits ») et les repères hors champ (`reperes` de la famille `agg_exercice_coordonne` dans `data/consommation.json`). Lancer `node outils/importer-drees.mjs`, `node outils/importer-remunerations.mjs --ecrire`, puis de nouveau `node outils/importer-drees.mjs` ; `tests/exercice-coordonne.test.mjs` contrôle la conservation, les retraits non négatifs et les totaux publiés.
 
+## 3 sexies. Cartographie des pathologies (vue « Pathologies »)
+
+Chaque été (juillet), l'Assurance Maladie publie une nouvelle version de la cartographie des pathologies et des dépenses sur data.ameli.fr (jeu « depenses ») : elle ajoute une année et **recalcule toute la série**. Ne pas ajouter une année à l'extrait existant : le remplacer entier.
+
+1. Télécharger l'export complet du jeu « depenses » (adresse dans `sources/data-ameli/LISEZMOI.md`), noter la date et l'empreinte SHA-256.
+2. Refaire l'extrait `sources/data-ameli/extraits/depenses-pathologies-tous-niveaux-AAAA-AAAA.csv` avec `sources/data-ameli/extraire.py` (années à ajuster), puis son empreinte dans le LISEZMOI et dans `tests/pathologies.test.mjs`.
+3. Mettre à jour `EXTRAIT`, `ANNEES` et `DATE` dans `outils/importer-pathologies.mjs`, l'entrée `ameli_cartographie` de `data/sources.json` (édition, date de consultation) ; vérifier que les 80 codes et les 27 postes n'ont pas changé (l'import s'arrête sinon), puis lancer `node outils/importer-pathologies.mjs --ecrire`.
+4. Relire le document de méthode d'affectation s'il a été mis à jour (source `ameli_cartographie_methode`, `sources/ameli-cartographie/`) et, au besoin, les champs `affectation`, `soins_courants` et `precaution` des postes.
+5. Le rapprochement avec l'ONDAM et la CSBM se recalcule seul à partir de `data/agregats.json` ; relire la note `docs/recherche/pathologies.md` (§ 7) si l'écart change d'ordre de grandeur.
+
 ## 3 ter. Écarts et incohérences, sources de vérification
 
 À chaque nouvelle publication, relire `data/ecarts.json` (page « Écarts et incohérences ») : un écart expliqué par la nouvelle source sort du fichier (ou change de rubrique), une donnée enfin publiée sort de la rubrique « Données non disponibles en ligne ». Les montants repris d'un autre fichier (`reprend`) font échouer le test `ecarts` dès que leur valeur change : mettre à jour le montant et relire le constat. Une nouvelle source du registre déclare son organisme dans `organismes` (nom harmonisé et forme courte) ; la ligne « Sources » du diagramme se met à jour d'elle-même. Un contrôle ou un rapprochement fait avec une autre source que la source initiale s'inscrit dans le champ `verifications` de l'enregistrement (dans les scripts d'import pour `organismes.json` et les modes de rémunération) ; ne jamais y porter un contrôle qui n'a pas été fait.

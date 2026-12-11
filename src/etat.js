@@ -33,6 +33,12 @@
 // pour un financeur composé (Sécurité sociale, État et collectivités) : la
 // colonne des financeurs est alors détaillée (CSBM).
 //
+// Dépenses par pathologie (lot 5, version 0.46.0, src/pathologies.js) :
+// « perimetre=pathologies » ; ses blocs (groupes de pathologies, grands postes,
+// postes) n'existent que dans ce périmètre, et les blocs des autres périmètres
+// n'y existent pas : une entité d'un autre périmètre est ignorée. Ni détail,
+// ni filtres, ni modes, ni intermédiaires.
+//
 // Module sans dépendance au navigateur (testable par node --test).
 
 // Fenêtres de l'adresse. La fiche n'en est plus une (0.22.0) : elle suit la
@@ -48,7 +54,12 @@ export const DEMO = 'demo';
 const ANCIENS_PARCOURS = ['decideur', 'professionnel', 'grand_public'];
 export const COULEURS = ['neutre', 'amont', 'aval'];
 export const STYLES = ['sobre', 'editorial'];
-export const PERIMETRES = ['csbm', 'ondam', 'dcsi'];
+export const PERIMETRES = ['csbm', 'ondam', 'dcsi', 'pathologies'];
+
+// Bloc de la vue « Pathologies » (groupe, grand poste ou poste).
+export function estBlocPathologie(modele, id) {
+  return !!(id && modele.PATHOLOGIES && modele.PATHOLOGIES.estNoeud(id));
+}
 export const FILTRES_FINANCEUR = ['secu', 'amc', 'menages'];
 export const FILTRES_DESTINATION = ['salaires', 'revenus', 'charges', 'biens', 'prelevements'];
 const DETAILS = ['fin', 'off', 'dest'];
@@ -98,6 +109,8 @@ export function financeurCompose(modele, id) {
 // famille (src/niveaux.js) ; financeur composé, en CSBM seulement (la colonne
 // des financeurs n'est détaillée qu'en CSBM).
 export function detaillable(modele, id, perimetre) {
+  // vue « Pathologies » : un groupe qui a des sous-groupes
+  if (perimetre === 'pathologies' || estBlocPathologie(modele, id)) return perimetre === 'pathologies' && !!(modele.PATHOLOGIES && modele.PATHOLOGIES.aEnfants(id));
   if (perimetre === 'csbm' && financeurCompose(modele, id)) return true;
   return !!(id && modele.NIVEAUX && modele.NIVEAUX.detailDe(id, perimetre));
 }
@@ -126,6 +139,7 @@ export function identifiantsConnus(modele) {
     ...(modele.NIVEAUX ? Object.keys(modele.NIVEAUX.MEMBRES) : []),
     ...(modele.MODES ? Object.keys(modele.MODES.MODES) : []),
     ...(modele.FINANCEURS_NIV ? Object.keys(modele.FINANCEURS_NIV.NOEUDS) : []),
+    ...(modele.PATHOLOGIES ? modele.PATHOLOGIES.ids() : []),
   ]);
   Object.defineProperty(modele, '_ids', { value: ids, enumerable: false });
   return ids;
@@ -160,6 +174,8 @@ export function lireEtat(chaine, modele, parcours = [], organismes = []) {
   if (entite && (identifiantsConnus(modele).has(entite) || organismes.includes(entite))) e.entite = entite;
   const panneau = p.get('panneau') === 'parcours' ? 'explorer' : p.get('panneau');
   if (PANNEAUX.includes(panneau)) e.panneau = panneau;
+  // vue « Pathologies » : seuls ses blocs ; ailleurs, aucun des siens
+  if (e.entite && !e.entite.startsWith('perimetre.') && (e.perimetre === 'pathologies') !== estBlocPathologie(modele, e.entite)) e.entite = null;
   // un organisme n'est pas un nœud du diagramme : rien à isoler
   if (p.get('isoler') === '1' && e.entite && !organismes.includes(e.entite)) e.isoler = true;
   // un membre n'existe que dans la vue isolée, sauf une catégorie de la vue
@@ -192,7 +208,8 @@ export function lireEtat(chaine, modele, parcours = [], organismes = []) {
   if (e.isoler && e.entite && !e.modes && detaillable(modele, e.entite, e.perimetre)) e.detailler = true;
   // bloc sélectionné dans le zoom : identifiant connu, autre que le bloc zoomé
   const selection = p.get('selection');
-  if (selection && e.isoler && selection !== e.entite && !(FN && FN.transparent(selection)) && (identifiantsConnus(modele).has(selection) || organismes.includes(selection))) e.selection = selection;
+  if (selection && e.isoler && selection !== e.entite && !(FN && FN.transparent(selection)) && (identifiantsConnus(modele).has(selection) || organismes.includes(selection))
+    && (e.perimetre === 'pathologies') === estBlocPathologie(modele, selection)) e.selection = selection;
   // mode intégrable (version 0.41.0) : le seul diagramme, pour un <iframe>
   if (p.get('integre') === '1') e.integre = true;
   const comparer = p.get('comparer');

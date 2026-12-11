@@ -2,6 +2,17 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.46.0 — 11 décembre 2026
+
+Vue « Pathologies », quatrième périmètre (lot 5, `docs/recherche/pathologies.md`).
+
+- **Dépenses remboursées par pathologie** (cartographie des pathologies et des dépenses de l’Assurance Maladie, 2021 à 2024) : sixième tuile du bandeau du haut ; bandeau de champ permanent avec l’année affichée (2025 non publiée : la vue montre 2024) et le rapprochement avec l’ONDAM réalisé et avec la CSBM financée par la Sécurité sociale ; diagramme groupes › grands postes › postes, prestations en espèces comprises, flux colorés par grand poste ; zoom sur les sous-groupes (niveaux 2 et 3) et sur les postes.
+- **Fiches** : dépense affectée par patient (pas la dépense totale des patients), répartition, principaux postes, évolution ; rattachement à l’ONDAM et mode d’affectation des postes ; mise en garde sur les montants estimés de la psychiatrie et du SMR ; fiche du périmètre avec le rapprochement.
+- **Navigation, exports, tableau des flux, légende, comparaison d’années et Explorer** gèrent ce périmètre ; mention ODbL de data.ameli dans les exports.
+- **Diagramme, toutes vues** : un montant n’est plus jamais affiché sans son libellé (libellé seul s’il tient sur une ligne, montant au survol).
+- **Tests** : vue à quatre tailles d’écran, navigation, exports, couleurs, aucun montant orphelin.
+- **À valider par l’auteur** : rien de nouveau (couleurs par grand poste et formes abrégées validées le 11 décembre 2026).
+
 ## 0.45.2 — 11 décembre 2026
 
 - **Navigation** : le bouton « ← Retour » de la fiche n’apparaît plus quand le cran précédent est la vue d’ensemble, où il doublait la croix (décision de l’auteur). Échap vaut un clic dans le vide (validé) ; questions proposées dans les fiches validées en l’état.

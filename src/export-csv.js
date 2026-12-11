@@ -11,8 +11,10 @@ export const BOM = '﻿';
 export const SEPARATEUR = ';';
 export const ENTETES = ['Type', 'Identifiant', 'Libellé', 'Colonne', 'Origine', 'Destination', 'Montant', 'Unité', 'Année', 'Périmètre', 'Statut', 'Contrôlé le', 'Sources', 'Données'];
 const COLONNES = ['Financeurs', 'Offreurs de soins', 'Intermédiaires', 'Destinations'];
+// vue « Pathologies » : groupes, grands postes, postes
+export const COLONNES_PATHOLOGIES = ['Groupes de pathologies', 'Grands postes', 'Postes'];
 // colonne 0,5 : modes de rémunération (vue isolée d'un offreur)
-const colonne = c => (c === 0.5 ? 'Modes de rémunération' : COLONNES[c]);
+export const colonneDe = (c, perimetre) => (perimetre === 'pathologies' ? COLONNES_PATHOLOGIES[c] : c === 0.5 ? 'Modes de rémunération' : COLONNES[c]);
 
 // Montant en Md€ au million près, virgule décimale.
 export function nombreFr(v) {
@@ -27,7 +29,8 @@ function champ(v) {
 // Nœuds et flux affichés : en vue ONDAM ou DCSi, seules les deux premières
 // colonnes et les flux de financement sont dessinés.
 export function elementsAffiches(graphe, perimetre) {
-  const avecAval = perimetre === 'csbm';
+  // vue « Pathologies » (version 0.46.0) : tous les nœuds et flux sont dessinés
+  const avecAval = perimetre === 'csbm' || perimetre === 'pathologies';
   const noeuds = Object.values(graphe.nodes)
     .filter(n => avecAval || n.col < 2)
     .sort((a, b) => a.col - b.col || (a.y != null && b.y != null ? a.y - b.y : 0));
@@ -50,7 +53,7 @@ export function lignesCsv({ graphe, modele, donnees, annee, perimetre, filtre = 
   const enPlus = e => (c ? [e ? nombreFr(e.ref) : '', e ? nombreFr(e.ecart) : '', e && e.pct != null ? (100 * e.pct).toFixed(1).replace('.', ',') : ''] : []);
   const lignes = [c ? [...ENTETES, `Montant ${c.annee}`, `Écart ${c.annee}-${annee} (Md€, euros courants)`, `Écart ${c.annee}-${annee} (%)`] : ENTETES];
   for (const n of noeuds) {
-    lignes.push(['Nœud', n.id, n.label, colonne(n.col), '', '', nombreFr(n.value), 'Md€', annee, libPerimetre,
+    lignes.push(['Nœud', n.id, n.label, colonneDe(n.col, perimetre), '', '', nombreFr(n.value), 'Md€', annee, libPerimetre,
       statut(n.prov), controle(n.prov), sources(n).join(' ; '), donneesAnnee, ...enPlus(c && c.noeuds[n.id])]);
   }
   for (const l of flux) {

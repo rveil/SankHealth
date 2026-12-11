@@ -118,6 +118,8 @@ export function optionsDeLaVue(modele, e) {
 
 // Filtres actifs, compte tenu du périmètre.
 export function filtresActifs(modele, e) {
+  // vue « Pathologies » (version 0.46.0) : ni financeur, ni destination, ni profession ; le zoom seul
+  if (e.perimetre === 'pathologies') return { financeur: null, famille: null, offreurs: null, profession: null, entite: e.isoler && e.entite ? e.entite : null };
   const prof = e.profession ? modele.PROFESSIONS.find(p => p.id === e.profession) : null;
   return {
     financeur: e.perimetre === 'ondam' ? null : e.activeFin || null,
@@ -185,6 +187,7 @@ export function intermediairesPossibles(modele, e, annee = e.year) {
 // baseEntite : graphe où l'entité figure comme un nœud (base, sauf quand
 // l'entité détaillée cède la place à ses descendants) ; entite : son nœud.
 export function grapheDeLaVue(modele, e, annee = e.year) {
+  if (e.perimetre === 'pathologies') return grapheDesPathologies(modele, e, annee);
   const { opts, forces, detail } = optionsDeLaVue(modele, e);
   const base = modele.buildGraph(annee, opts);
   const f = filtresActifs(modele, e);
@@ -194,6 +197,21 @@ export function grapheDeLaVue(modele, e, annee = e.year) {
   const baseEntite = e.entite && !base.nodes[e.entite] && e.detailler
     ? modele.buildGraph(annee, optionsDeLaVue(modele, { ...e, detailler: false }).opts) : base;
   return { base, baseEntite, graphe, entite: noeudEntite(modele, base, baseEntite, e.entite), filtres: f, filtre: actif, forces, opts, detail };
+}
+
+// Vue « Pathologies » (lot 5, version 0.46.0, src/pathologies.js) : le graphe
+// de la cartographie ; un zoom n'affiche que les flux du bloc zoomé (sous-groupes
+// d'un groupe, groupes vers un grand poste ou un poste). L'entité, même absente
+// du dessin (groupe remplacé par ses sous-groupes), a son nœud (montant de
+// l'année affichée). Année non publiée (2025) : la dernière année publiée.
+function grapheDesPathologies(modele, e, annee) {
+  const P = modele.PATHOLOGIES;
+  const zoom = e.isoler && e.entite && P.estNoeud(e.entite) ? e.entite : null;
+  const graphe = modele.buildGraph(annee, { perimetre: 'pathologies', zoom });
+  const base = graphe; // graphe de la vue, zoom compris (pas de filtre dans cette vue)
+  const entite = e.entite && P.estNoeud(e.entite) ? (graphe.nodes[e.entite] || P.noeudDe(e.entite, annee)) : null;
+  const opts = { perimetre: 'pathologies', ...(zoom ? { zoom } : {}) };
+  return { base, baseEntite: base, graphe, entite, filtres: filtresActifs(modele, e), filtre: !!zoom, forces: [], opts, detail: { fin: false, off: false, dest: false }, annee: graphe.year };
 }
 
 // Libellé des filtres actifs (« Ménages · Salaires »).
