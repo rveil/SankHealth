@@ -36,7 +36,7 @@ test('organismes : fiches, index, recherche, clavier, accessibilité', { skip: S
       const texte = await section.textContent();
       assert.match(texte, /Par organisme · 2025/);
       assert.match(texte, /champ de la CSBM/);
-      assert.match(texte, /Sécurité sociale \(AMO\)/);
+      assert.match(texte, /Sécurité sociale \(hors État et collectivités\)/);
       assert.match(texte, /État et collectivités/);
       for (const nom of ['Régime général', 'MSA exploitants', 'Cnam / CPAM', 'CNSA', 'État (AME)', 'SNCF']) assert.match(texte, new RegExp(nom.replace(/[()/]/g, '\\$&')), nom);
       // l'écart de champ est donné sous le tableau, avec ses deux termes

@@ -155,6 +155,25 @@ test('aucun montant écrit à la main dans les textes de la documentation', () =
   }
 });
 
+// Même règle pour les textes lus dans data/textes.json (fiches, limites, note, aide,
+// bandeau) : un montant ou un pourcentage s'y lit dans les données (gabarits {…}) ou
+// s'énonce sans chiffre. « 100 % » (profil d'emploi complet, dispositif « 100 % santé ») est toléré.
+test('aucun montant ni pourcentage écrit à la main dans data/textes.json', () => {
+  const textes = [];
+  const parcourir = (o, chemin) => {
+    if (typeof o === 'string') textes.push([chemin, o]);
+    else if (Array.isArray(o)) o.forEach((x, i) => parcourir(x, `${chemin}[${i}]`));
+    else if (o && typeof o === 'object') for (const k of Object.keys(o)) if (k !== 'description') parcourir(o[k], chemin ? `${chemin}.${k}` : k);
+  };
+  parcourir(lireJson('data/textes.json'), '');
+  assert.ok(textes.length > 100);
+  for (const [chemin, t] of textes) {
+    const sans = t.replace(/100[\s\u00a0]*%/g, '');
+    assert.ok(!/\d[\d\s\u00a0,.]*[\s\u00a0]*(Md€|M€|k€|milliards?\s+d|millions?\s+d)/.test(sans), `${chemin} : montant écrit à la main`);
+    assert.ok(!/\d[\s\u00a0]*%/.test(sans), `${chemin} : pourcentage écrit à la main`);
+  }
+});
+
 test('versions : site.json, CITATION.cff, JOURNAL.md, composants tiers', () => {
   const site = lireJson('data/site.json');
   const cff = lireTexte('CITATION.cff');

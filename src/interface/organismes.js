@@ -43,7 +43,7 @@ const LIBELLES_CLES = {
   prestations_collectif: 'Prestations, contrats collectifs', cotisations_individuel: 'Cotisations, contrats individuels', cotisations_collectif: 'Cotisations, contrats collectifs',
   produits_assurance_maladie: 'Produits versés par l’assurance maladie', produits_totaux: 'Produits totaux, toutes activités', honoraires_sans_depassement: 'Honoraires sans dépassement', depassements: 'Dépassements d’honoraires', chiffre_affaires_france: 'Chiffre d’affaires France', chiffre_affaires_groupe: 'Chiffre d’affaires du groupe', recettes_chiffres_cles: 'Recettes (plaquette)', amo: 'Sécurité sociale', etat: 'État et collectivités', amc: 'Organismes complémentaires', menages: 'Ménages',
 };
-const LIBELLES_DETAIL = { amo: 'Sécurité sociale (AMO)', etat: 'État et collectivités' };
+const LIBELLES_DETAIL = { amo: 'Sécurité sociale (hors État et collectivités)', etat: 'État et collectivités' };
 const LIBELLES_ECART = {
   ecart_champ: null, ecart_champ_prestations_oc: 'Prestations des comptes des organismes complémentaires (DREES) contre la CSBM',
   ecart_champ_assurance_maladie: 'Honoraires des médecins libéraux (Assurance Maladie, data.ameli.fr) contre la CSBM',

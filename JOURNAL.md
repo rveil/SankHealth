@@ -2,6 +2,17 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.47.4 — 11 décembre 2026
+
+Corrections des textes (suites de la relecture du 11 décembre 2026).
+
+- **Quatre périmètres** dans le Lisez-moi, le Guide et la démo, la vue Pathologies définie ; contradiction du Lisez-moi levée (« ni les patients »).
+- **Guide** : mentions historiques « depuis la version 0.x » retirées.
+- **Limites** : nouveau point « Vue Pathologies et bandeau ».
+- **Aucun montant écrit à la main** dans `data/textes.json` (test étendu à ce fichier).
+- **Exactitude** : fiches des audioprothèses et du reste à charge corrigées ; date de lecture des conditions de réutilisation ; total de l’exercice coordonné « calculé » (répartition estimée) ; proportion non sourcée retirée ; sigle AMO retiré des fiches.
+- **À valider par l’auteur** : formulation du point « Vue Pathologies et bandeau » ; puces de filtre « AMO + État » et « AMC », encore à développer (lot de découpage de l’interface).
+
 ## 0.47.3 — 11 décembre 2026
 
 Corrections des parcours et d’Explorer (suites du contrôle du 11 décembre 2026).
