@@ -1,4 +1,4 @@
-// Petit graphique de la série d'un montant (sparkline), version 0.42.0 : série
+// Petit graphique de la série d'un montant (sparkline), version 0.43.0 : série
 // complète, année provisoire distinguée (point creux, dernier segment en
 // pointillés, mention sous le point), années aux extrémités et statut dans le
 // nom accessible. Utilisé dans les fiches, la lecture par organisme et

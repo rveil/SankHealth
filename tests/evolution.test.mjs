@@ -1,4 +1,4 @@
-// Lot 2 — évolution des montants (version 0.42.0) : taux de croissance annuel
+// Lot 2 — évolution des montants (version 0.43.0) : taux de croissance annuel
 // moyen, limites, évolution absente en aval, différentiel visuel de la
 // comparaison (couleurs accessibles), décomposition prix et volume égale à la
 // source de la DREES.

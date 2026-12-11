@@ -1,5 +1,5 @@
 // Rubriques « Croissance annuelle moyenne » et « Prix et volume » de la fiche
-// (version 0.42.0). La série et son graphique sont dans la ligne « Évolution »
+// (version 0.43.0). La série et son graphique sont dans la ligne « Évolution »
 // de la mise en perspective (src/interface/fiche.js, src/interface/courbe.js).
 //
 // Données : src/evolution.js (période, taux de croissance annuel moyen,

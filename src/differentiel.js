@@ -1,4 +1,4 @@
-// Différentiel visuel de la comparaison d'années (version 0.42.0) : sens et
+// Différentiel visuel de la comparaison d'années (version 0.43.0) : sens et
 // couleur de l'écart de chaque flux.
 //
 // Seuls les flux observés portent une couleur d'écart : financeurs, modes de

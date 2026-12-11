@@ -1,4 +1,4 @@
-// Décomposition prix et volume des postes de la DREES (version 0.42.0).
+// Décomposition prix et volume des postes de la DREES (version 0.43.0).
 //
 // Source : jeu « Les comptes de la santé - Partage volume/prix »
 // (comptes_de_la_sante_partage_volume_prix) de data.drees, édition 2026 des

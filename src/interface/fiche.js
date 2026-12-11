@@ -498,7 +498,7 @@ function ModesRemuneration({ m, app }) {
   </div>`;
 }
 
-// Petit graphique de la série : src/interface/courbe.js (version 0.42.0).
+// Petit graphique de la série : src/interface/courbe.js (version 0.43.0).
 export { Courbe };
 
 const pastille = statut => statut ? html`<span class=${'hf-statut ' + statut}>${LIBELLES_STATUT[statut]}</span>` : null;

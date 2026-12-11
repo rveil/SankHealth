@@ -1,4 +1,4 @@
-// Évolution des montants (version 0.42.0) : période de lecture, taux de
+// Évolution des montants (version 0.43.0) : période de lecture, taux de
 // croissance annuel moyen (TCAM) et limites affichées avec lui.
 //
 // Une évolution n'est lue que là où elle est observée : financeurs, modes de

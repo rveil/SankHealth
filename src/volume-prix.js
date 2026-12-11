@@ -1,4 +1,4 @@
-// Décomposition prix et volume (version 0.42.0), là où la DREES la publie.
+// Décomposition prix et volume (version 0.43.0), là où la DREES la publie.
 //
 // Source : jeu « Partage volume/prix » des comptes de la santé (DREES, édition
 // 2026), repris dans data/consommation.json (« volume_prix ») pour les seuls

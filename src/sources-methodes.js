@@ -54,7 +54,7 @@ export const DESCRIPTEURS = {
       const m = g && g.modes[+p[5]];
       return { libelle: `Mode de rémunération : ${o ? o.libelle : p[3]}, ${m ? m.libelle : p[5]}`, annee: null };
     }
-    // partage prix et volume (version 0.42.0) : volume_prix.postes.<i>.<série>
+    // partage prix et volume (version 0.43.0) : volume_prix.postes.<i>.<série>
     if (p[1] === 'volume_prix' && p[2] === 'postes') {
       const x = (donnees.consommation.volume_prix.postes || [])[+p[3]];
       const serie = { valeur: 'Valeur', croissance: 'Taux de croissance de la valeur, du volume et du prix', indices: 'Volumes chaînés et indice de prix' }[p[4]] || humaniser(p[4]);
