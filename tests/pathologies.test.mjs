@@ -6,7 +6,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
-import { lireJson, lireTexte } from './aides.mjs';
+import fs from 'node:fs';
+import path from 'node:path';
+import { lireJson, lireTexte, RACINE } from './aides.mjs';
 import { listerEnregistrements, datesConsultation } from '../src/donnees.js';
 import { STATUTS } from '../src/statut.js';
 import { assemblerSourcesMethodes } from '../src/sources-methodes.js';
@@ -264,4 +266,43 @@ test('le module de calcul ne dépend pas du navigateur', () => {
   const src = lireTexte('src/pathologies.js');
   assert.ok(!/\b(window|document|fetch|localStorage|navigator)\b/.test(src.replace(/\/\/.*$/gm, '')));
   assert.ok(!/^import /m.test(src), 'sans import');
+});
+
+// ---- Méthode d'affectation de l'Assurance Maladie (avril 2026, sources/ameli-cartographie/) ----
+
+test('postes : mode d’affectation et retrait des soins courants conformes à la méthode (annexe 1, étape 3)', () => {
+  for (const x of P.postes_cnam) {
+    assert.ok(['directe', 'proratisation'].includes(x.affectation), x.id);
+    const sejour = x.grand_poste === 'hopital' && x.id !== 'externes_public';
+    assert.equal(x.affectation === 'directe', sejour || x.id === 'ij_maternite', `${x.id} : affectation`);
+    const courant = (x.grand_poste === 'ville' && !['transports', 'sages_femmes'].includes(x.id)) || x.id === 'ij_maladie';
+    assert.equal(x.soins_courants, courant, `${x.id} : soins courants`);
+  }
+  assert.deepEqual(P.postes_cnam.filter(x => x.precaution).map(x => x.id).sort(), ['psy_prive', 'psy_public', 'ssr_prive', 'ssr_public']);
+});
+
+test('données conformes à la méthode : soins courants sur les seuls postes concernés ; IJ maternité affectées à la maternité', () => {
+  for (const a of ANNEES) {
+    const sc = montantsCnam(P, 'top_SoiCour', a);
+    for (const x of P.postes_cnam) if (!x.soins_courants) assert.equal(sc[x.id], 0, `${a} soins courants ${x.id}`);
+    assert.ok(P.postes_cnam.filter(x => x.soins_courants).every(x => sc[x.id] > 0), `${a} : soins courants positifs`);
+    const ijm = montantsCnam(P, CODE_TOTAL, a).ij_maternite;
+    assert.ok(ijm > 0 && proche(montantsCnam(P, 'MAT_CAT_INC', a).ij_maternite, ijm, 1e-9), `${a} : IJ maternité`);
+    for (const g of racines(P).filter(x => x.id !== 'MAT_CAT_INC')) assert.equal(montantsCnam(P, g.id, a).ij_maternite, 0, `${a} ${g.id}`);
+  }
+});
+
+test('textes lus par le lecteur : règle d’affectation confirmée, sans « Cnam »', () => {
+  const textes = [P.champ, P.lecture, P.methode_affectation, ...Object.values(P.rapprochement),
+    ...P.postes.map(x => x.libelle + x.court), ...P.postes_cnam.map(x => x.precaution || ''), ...P.groupes.map(g => g.libelle + (g.court || ''))];
+  for (const t of textes) assert.ok(!/\bCnam\b/.test(t), t.slice(0, 60));
+  assert.ok(!/suppos/i.test(P.methode_affectation));
+  assert.match(P.methode_affectation, /proratis/);
+  assert.ok(REGISTRE.ameli_cartographie_methode && /ameli_cartographie_methode/.test(REGISTRE.ameli_cartographie.note));
+});
+
+test('le document de méthode conservé est celui fourni par l’auteur (empreinte SHA-256)', () => {
+  const h = crypto.createHash('sha256').update(fs.readFileSync(path.join(RACINE, 'sources/ameli-cartographie/2026-methode-affectation-depenses-cartographie.pdf'))).digest('hex');
+  assert.equal(h, '9d9bd43c2c9d964a6c8939846743d32d06b7e4c204b1589c650c8f081b9e34ff');
+  assert.match(lireTexte('sources/ameli-cartographie/LISEZMOI.md'), new RegExp(h));
 });
