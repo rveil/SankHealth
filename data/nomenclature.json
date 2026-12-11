@@ -42,12 +42,12 @@
       "libelle": "CSBM",
       "nom_complet": "Consommation de soins et de biens médicaux",
       "note": "Soins hospitaliers + ville + médicaments + dispositifs + transports. Exclut prévention, soins de longue durée, gouvernance.",
-      "indicateur": "Soins & biens médicaux"
+      "indicateur": "Soins et biens médicaux"
     },
     {
       "id": "ondam",
       "libelle": "ONDAM",
-      "nom_complet": "Objectif national des dépenses d’assurance maladie",
+      "nom_complet": "Objectif national de dépenses d’assurance maladie",
       "note": "ONDAM réalisé ({montant} en {annee}, constat de la Commission des comptes de la sécurité sociale), par sous-objectif : soins de ville, établissements de santé, médico-social, FIR, autres prises en charge. Financé par les régimes obligatoires d’assurance maladie ; à l’intérieur d’un sous-objectif, les postes sont mesurés par la CSBM (indemnités journalières : montant publié ; accords des maisons de santé et des CPTS : montant dû au titre de l’exercice) et l’écart avec le sous-objectif est affiché à part, sans être réparti ; aval masqué.",
       "indicateur": "Réalisé (constat CCSS)"
     },

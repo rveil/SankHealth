@@ -209,3 +209,16 @@ Tests : `node --test` entièrement vert après chaque commit (voir le compte re
 
 > **Relecture des textes (11 décembre 2026).** Corrections de typographie dans le Guide, À propos, Retours, `data/textes.json` et `data/nomenclature.json` (espaces insécables, apostrophes, guillemets, « Assurance Maladie », majuscule de la note du périmètre Pathologies). Rapport : `docs/controles/2026-12-11-relecture.md`.
 > **À valider par l'auteur :** contradictions de fond entre le Lisez-moi, le Guide, la démo et la vue Pathologies (L1 à L3, P1, P2) ; ajout d'un point « Vue Pathologies et bandeau » dans Limites (Li1) ; nom du financeur « Sécurité sociale » (T7) ; nombres écrits à la main dans les limites et les fiches (Li4, Li5, T6) ; conditions de réutilisation (AP2, AP3).
+
+## Suite : corrections validées (branche `claude/corrections-textes`)
+
+Décisions de l'auteur du 11 décembre 2026 : recommandations (a) des cinq questions.
+
+| Décision | Appliqué | Reste |
+|---|---|---|
+| 1. Quatre périmètres | Lisez-moi (titre « Quatre périmètres, quatre totaux », définition de la vue Pathologies, colonnes sur demande, contradiction « ni les patients » levée) ; Guide (section « Périmètre », ancre `quatre-perimetres`). Le Lisez-moi tient dans deux pages imprimées : les ajouts sont compensés par des coupes. | Démo : « Trois périmètres coexistent » et « Les trois cases » (`data/parcours.json`) : à la session des parcours. |
+| 2. « Depuis la version 0.x » | Neuf mentions retirées du Guide ; état actuel décrit seul. | — |
+| 3. Point Limites | « Vue Pathologies et bandeau » ajouté (`data/textes.json`, `limites.points`, texte de l'annexe A). | — |
+| 4. Montants à la main | Les montants et pourcentages écrits à la main dans `data/textes.json` sont reformulés sans chiffre (fiches, limites) ; valeurs des grossistes renvoyées à la méthode du bloc. Test `tests/documentation.test.mjs` étendu à tout `data/textes.json` (« 100 % » toléré). | Pas de gabarit `{…}` : les valeurs citées (séries révisées de l'ONDAM, écarts de l'AP-HP) n'existent que dans des notes en texte libre ; les ajouter comme champs structurés relève de `data/agregats.json` et `data/organismes.json`. |
+| 5. « Sécurité sociale » | Sigle AMO retiré des fiches laboratoires et dispositifs médicaux ; `organismes.js` : « Sécurité sociale (hors État et collectivités) », libellé du financeur. | Puces du filtre « AMO + État » et « AMC » (`app.js`, `FILTRES_FINANCEUR`) et champ `court` de `data/consommation.json` : hors périmètre de cette branche. |
+| Inexactitudes | Audioprothèses (T1), reste à charge (T2 : « moins d'un douzième de la CSBM »), date de lecture des conditions de réutilisation (« en décembre 2026 ») ; « ≈ 60-68 % » des charges des hôpitaux retiré (non sourcé). | Statut du total de l'exercice coordonné : « estimé à partir des totaux de la DREES » dans `data/parcours.json` (question `exercice-coordonne`), à corriger par la session des parcours. Nomenclature : « Objectif national de dépenses d'assurance maladie » et « Soins et biens médicaux » ; aucun test n'en dépend. |
