@@ -15,7 +15,11 @@
 //   - l'arborescence (niveaux 1, 2 et 3) se déduit de « niveau_prioritaire » et
 //     des libellés ; le regroupement des 27 postes de la Cnam en 18 postes
 //     affichés et leur rattachement à l'ONDAM et à la CSBM sont des règles
-//     écrites ci-dessous, appliquées par src/pathologies.js.
+//     écrites ci-dessous, appliquées par src/pathologies.js ;
+//   - le mode d'affectation de chaque poste (directe ou proratisation), le
+//     retrait des soins courants et les mises en garde viennent du document de
+//     méthode d'affectation de l'Assurance Maladie (mise à jour d'avril 2026,
+//     sources/ameli-cartographie/, pages du PDF citées).
 //
 // Usage : node outils/importer-pathologies.mjs            (contrôles)
 //         node outils/importer-pathologies.mjs --ecrire   (écrit data/pathologies.json)
@@ -43,35 +47,40 @@ export const GRANDS_POSTES = [
 ];
 
 // Les 27 postes de la Cnam (dep_niv_2, lignes « Partiel »), dans l'ordre d'écriture des montants.
+// Méthode d'affectation (avril 2026) : « affectation » d'après l'annexe 1 (p. 14 et 15) ;
+// « soins_courants » : poste dont on retranche la consommation courante de soins (étape 3,
+// p. 8 : soins de ville hors transports et sages-femmes, IJ maladie et AT-MP) ;
+// « precaution » : montants estimés à partir des dotations (p. 4 à 6).
+const ESTIME_DOTATIONS = 'estimés à partir des dotations des établissements (coût moyen à la journée)';
 export const POSTES_CNAM = [
-  ['generalistes', 'ville', 'Soins de généralistes remboursés'],
-  ['specialistes', 'ville', 'Soins autres spécialistes remboursés'],
-  ['infirmiers', 'ville', 'Soins infirmiers remboursés'],
-  ['kinesitherapie', 'ville', 'Soins de kinésithérapie remboursés'],
-  ['sages_femmes', 'ville', 'Soins de sages-femmes remboursés'],
-  ['autres_paramedicaux', 'ville', 'Soins d\'autres paramédicaux remboursés'],
-  ['dentaires', 'ville', 'Soins dentaires remboursés'],
-  ['biologie', 'ville', 'Biologie remboursée'],
-  ['medicaments', 'ville', 'Médicaments remboursés'],
-  ['autres_produits', 'ville', 'Autres produits de santé remboursés'],
-  ['transports', 'ville', 'Transports remboursés'],
-  ['autres_ville', 'ville', 'Autres dépenses de soins de ville remboursés'],
-  ['mco_public', 'hopital', 'Hospitalisations séjour MCO secteur public remboursées'],
-  ['mco_prive', 'hopital', 'Hospitalisations séjour MCO secteur privé remboursées'],
-  ['sus_public', 'hopital', 'Hospitalisations liste en sus MCO secteur public remboursées'],
-  ['sus_prive', 'hopital', 'Hospitalisations liste en sus MCO secteur privé remboursées'],
-  ['externes_public', 'hopital', 'Actes et consultations externes MCO secteur public remboursés'],
-  ['ssr_public', 'hopital', 'Hospitalisations en SSR secteur public remboursées'],
-  ['ssr_prive', 'hopital', 'Hospitalisations en SSR secteur privé remboursées'],
-  ['psy_public', 'hopital', 'Hospitalisations en psychiatrie secteur public remboursées'],
-  ['psy_prive', 'hopital', 'Hospitalisations en psychiatrie secteur privé remboursées'],
-  ['had_public', 'hopital', 'Hospitalisations en HAD secteur public remboursées'],
-  ['had_prive', 'hopital', 'Hospitalisations en HAD secteur privé remboursées'],
-  ['ij_maladie', 'especes', 'Indemnités journalières maladie et AT/MP remboursées'],
-  ['ij_maternite', 'especes', 'Indemnités journalières maternité et autres prestations remboursées'],
-  ['invalidite', 'especes', 'Prestations d\'invalidité remboursées'],
-  ['rentes_atmp', 'especes', 'Rentes de victimes ATMP remboursées'],
-].map(([id, grand_poste, libelle]) => ({ id, grand_poste, libelle }));
+  ['generalistes', 'ville', 'Soins de généralistes remboursés', 'proratisation', true],
+  ['specialistes', 'ville', 'Soins autres spécialistes remboursés', 'proratisation', true],
+  ['infirmiers', 'ville', 'Soins infirmiers remboursés', 'proratisation', true],
+  ['kinesitherapie', 'ville', 'Soins de kinésithérapie remboursés', 'proratisation', true],
+  ['sages_femmes', 'ville', 'Soins de sages-femmes remboursés', 'proratisation', false],
+  ['autres_paramedicaux', 'ville', 'Soins d\'autres paramédicaux remboursés', 'proratisation', true],
+  ['dentaires', 'ville', 'Soins dentaires remboursés', 'proratisation', true],
+  ['biologie', 'ville', 'Biologie remboursée', 'proratisation', true],
+  ['medicaments', 'ville', 'Médicaments remboursés', 'proratisation', true],
+  ['autres_produits', 'ville', 'Autres produits de santé remboursés', 'proratisation', true],
+  ['transports', 'ville', 'Transports remboursés', 'proratisation', false],
+  ['autres_ville', 'ville', 'Autres dépenses de soins de ville remboursés', 'proratisation', true],
+  ['mco_public', 'hopital', 'Hospitalisations séjour MCO secteur public remboursées', 'directe', false],
+  ['mco_prive', 'hopital', 'Hospitalisations séjour MCO secteur privé remboursées', 'directe', false],
+  ['sus_public', 'hopital', 'Hospitalisations liste en sus MCO secteur public remboursées', 'directe', false],
+  ['sus_prive', 'hopital', 'Hospitalisations liste en sus MCO secteur privé remboursées', 'directe', false],
+  ['externes_public', 'hopital', 'Actes et consultations externes MCO secteur public remboursés', 'proratisation', false],
+  ['ssr_public', 'hopital', 'Hospitalisations en SSR secteur public remboursées', 'directe', false, `Montants ${ESTIME_DOTATIONS}, à interpréter avec précaution ; à partir de 2024, volet « dotation » estimé et volet activité.`],
+  ['ssr_prive', 'hopital', 'Hospitalisations en SSR secteur privé remboursées', 'directe', false, `À partir de 2024, volet « dotation » ${ESTIME_DOTATIONS} : montants à interpréter avec précaution.`],
+  ['psy_public', 'hopital', 'Hospitalisations en psychiatrie secteur public remboursées', 'directe', false, `Montants ${ESTIME_DOTATIONS}, à interpréter avec précaution ; comprend l’activité externe de la psychiatrie publique, estimée et répartie entre les maladies psychiatriques et les traitements psychotropes.`],
+  ['psy_prive', 'hopital', 'Hospitalisations en psychiatrie secteur privé remboursées', 'directe', false, `À partir de 2022, volet « séjour » ${ESTIME_DOTATIONS} : montants à interpréter avec précaution.`],
+  ['had_public', 'hopital', 'Hospitalisations en HAD secteur public remboursées', 'directe', false],
+  ['had_prive', 'hopital', 'Hospitalisations en HAD secteur privé remboursées', 'directe', false],
+  ['ij_maladie', 'especes', 'Indemnités journalières maladie et AT/MP remboursées', 'proratisation', true],
+  ['ij_maternite', 'especes', 'Indemnités journalières maternité et autres prestations remboursées', 'directe', false],
+  ['invalidite', 'especes', 'Prestations d\'invalidité remboursées', 'proratisation', false],
+  ['rentes_atmp', 'especes', 'Rentes de victimes ATMP remboursées', 'proratisation', false],
+].map(([id, grand_poste, libelle, affectation, soins_courants, precaution]) => ({ id, grand_poste, libelle, affectation, soins_courants, ...(precaution ? { precaution } : {}) }));
 
 // Les 18 postes affichés : regroupement des postes de la Cnam ; « ondam » :
 // sous-objectif de l'ONDAM dont relève le poste (null : hors champ de l'ONDAM) ;
@@ -204,10 +213,10 @@ export function construire(lignes) {
   const groupes = codes.filter(c => c !== CODE_TOTAL).map(decrire).sort((a, b) => a.ordre - b.ordre);
   const total = decrire(CODE_TOTAL);
   return {
-    description: 'Dépenses par pathologie (lot 5) : cartographie des pathologies et des dépenses de l’Assurance Maladie (Cnam, data.ameli.fr, jeu « depenses »), 2021 à 2024. Montants remboursés par l’ensemble des régimes et affectés à chaque groupe de pathologies, de traitements chroniques ou d’épisodes de soins, par poste de la Cnam ; effectifs de patients. Écrit par outils/importer-pathologies.mjs depuis l’extrait conservé ; lu par src/pathologies.js. Pas encore lu par le site (interface après la fusion du lot 3).',
+    description: 'Dépenses par pathologie (lot 5) : cartographie des pathologies et des dépenses de l’Assurance Maladie (data.ameli.fr, jeu « depenses »), 2021 à 2024. Montants remboursés par l’ensemble des régimes et affectés à chaque groupe de pathologies, de traitements chroniques ou d’épisodes de soins, par poste de la cartographie (mode d’affectation de chaque poste d’après la méthode d’avril 2026) ; effectifs de patients. Écrit par outils/importer-pathologies.mjs depuis l’extrait conservé ; lu par src/pathologies.js. Pas encore lu par le site (interface après la fusion du lot 3).',
     champ: 'Dépenses remboursées individualisables (rattachables à une personne), tous régimes, prestations en espèces comprises. Ni CSBM ni ONDAM : la vue ne se raccorde pas aux financeurs du diagramme principal ; son total est rapproché de l’ONDAM réalisé et de la part Sécurité sociale de la CSBM.',
     lecture: 'Les montants sont exclusifs : chaque euro est affecté à un seul groupe, et la somme des groupes, soins courants compris, égale le total. Les patients ne le sont pas : une personne compte dans chacun de ses groupes. La dépense par patient est la dépense affectée au groupe rapportée à ses patients, non la dépense totale de ces patients.',
-    methode_affectation: 'D’après la page « Méthode » de l’observatoire, l’ensemble des dépenses remboursées est réparti de manière exclusive entre les pathologies, traitements chroniques et épisodes de soins repérés, les séjours hospitaliers ponctuels, les traitements antalgiques ou anti-inflammatoires chroniques, les personnes sans pathologie repérée et la consommation courante de soins. Règle de répartition des dépenses non spécifiques d’un patient entre ses pathologies : supposée (modèles statistiques), document de méthode détaillée de la Cnam à lire.',
+    methode_affectation: 'Méthode d’affectation de l’Assurance Maladie (mise à jour d’avril 2026). La dépense de chaque poste est partagée, sans double compte, entre les pathologies, traitements et épisodes de soins repérés, les hospitalisations hors pathologies, les personnes sans pathologie repérée et les soins courants. Les séjours hospitaliers sont affectés directement : chacun est rattaché à une seule pathologie d’après ses diagnostics ; les indemnités journalières maternité vont à la maternité. Avant toute affectation, un forfait de consommation courante de soins, par poste, âge et sexe, est retranché des soins de ville (hors transports et sages-femmes) et des indemnités journalières maladie et AT-MP de chaque personne : leur somme forme les soins courants. Les autres postes (soins de ville, médicaments compris, consultations externes des hôpitaux publics, indemnités journalières maladie et AT-MP, invalidité, rentes AT-MP) sont proratisés : la dépense d’une personne qui a plusieurs pathologies est partagée entre elles au prorata des dépenses moyennes des personnes qui n’ont que l’une d’elles.',
     rapprochement: {
       ondam: 'Postes rattachés à l’ONDAM : soins de ville et indemnités journalières maladie et AT-MP au sous-objectif « soins de ville », hospitalisations au sous-objectif « établissements de santé » ; invalidité, rentes AT-MP et indemnités journalières maternité hors champ de l’ONDAM (rattachement supposé, à référencer). Seul l’écart total est solide : la frontière entre ville et établissements n’est pas la même dans les deux sources.',
       csbm: 'Soins de ville et hospitalisations de la cartographie, rapprochés du financement de la CSBM par la Sécurité sociale (comptes de la santé, financeur f110) ; prestations en espèces exclues, hors CSBM.',
