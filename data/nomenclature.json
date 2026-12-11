@@ -1,5 +1,5 @@
 {
-  "description": "Nomenclatures : catégories d'offreurs et de postes, familles de destinations, périmètres, professions du filtre. Les couleurs servent à l'affichage.",
+  "description": "Nomenclatures : catégories d’offreurs et de postes, familles de destinations, périmètres, professions du filtre. Les couleurs servent à l’affichage.",
   "categories": [
     {"id": "hop_pub", "libelle": "Hôpitaux publics", "couleur": "#15807c", "ordre": 0},
     {"id": "hop_priv", "libelle": "Hôpitaux privés", "couleur": "#2f9d96", "ordre": 1},
@@ -47,7 +47,7 @@
     {
       "id": "ondam",
       "libelle": "ONDAM",
-      "nom_complet": "Objectif national des dépenses d'assurance maladie",
+      "nom_complet": "Objectif national des dépenses d’assurance maladie",
       "note": "ONDAM réalisé ({montant} en {annee}, constat de la Commission des comptes de la sécurité sociale), par sous-objectif : soins de ville, établissements de santé, médico-social, FIR, autres prises en charge. Financé par les régimes obligatoires d’assurance maladie ; à l’intérieur d’un sous-objectif, les postes sont mesurés par la CSBM (indemnités journalières : montant publié ; accords des maisons de santé et des CPTS : montant dû au titre de l’exercice) et l’écart avec le sous-objectif est affiché à part, sans être réparti ; aval masqué.",
       "indicateur": "Réalisé (constat CCSS)"
     },
@@ -62,7 +62,7 @@
       "id": "pathologies",
       "libelle": "Pathologies",
       "nom_complet": "Dépenses remboursées par pathologie",
-      "note": "cartographie des pathologies et des dépenses de l’Assurance Maladie ({montant} en {annee}) : dépenses remboursées par tous les régimes et rattachables à une personne, prestations en espèces comprises. Ni CSBM ni ONDAM : la vue ne se raccorde pas aux financeurs.",
+      "note": "Cartographie des pathologies et des dépenses de l’Assurance Maladie ({montant} en {annee}) : dépenses remboursées par tous les régimes et rattachables à une personne, prestations en espèces comprises. Ni CSBM ni ONDAM : la vue ne se raccorde pas aux financeurs.",
       "indicateur": "Par pathologie"
     }
   ],
@@ -75,7 +75,7 @@
     {"id": "autres_ps", "libelle": "Autres auxiliaires médicaux libéraux", "offreurs": ["autres_ps"]},
     {"id": "exercice_coordonne", "libelle": "Exercice coordonné", "offreurs": ["msp", "cpts", "cds_infirmiers", "cds_dentaires", "cds_medicaux"]},
     {"id": "biologistes", "libelle": "Biologistes / laboratoires", "offreurs": ["labos"]},
-    {"id": "pharmaciens", "libelle": "Pharmaciens d'officine", "offreurs": ["pharmacies"]},
+    {"id": "pharmaciens", "libelle": "Pharmaciens d’officine", "offreurs": ["pharmacies"]},
     {"id": "opticiens", "libelle": "Opticiens", "offreurs": ["opticiens"]},
     {"id": "audio_dm", "libelle": "Audioprothésistes", "offreurs": ["audio"]},
     {"id": "distrib_dm", "libelle": "Distributeurs DM", "offreurs": ["distrib_dm"]},
