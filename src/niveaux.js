@@ -68,7 +68,7 @@ export function creerNiveaux(donnees, M) {
   const groupe = id => GROUPES[id] || null;
   const aMembres = id => !!(GROUPES[id] && GROUPES[id].membres.length);
   // Ancien identifiant (version 0.8.0) : { vers, libelle, note }, ou null.
-  const ancien = id => ANCIENS[id] || null;
+  const ancien = id => (Object.hasOwn(ANCIENS, id) ? ANCIENS[id] : null);
 
   // Montant de l'offreur parent pour l'année (Md€), par financeur détaillé.
   const financementParent = (id, annee) => (offreurs[id] && offreurs[id].financement.par_annee[annee]) || null;

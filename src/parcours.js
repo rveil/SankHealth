@@ -47,6 +47,11 @@ export function variablesParcours(modele, donnees, annee) {
     if (l && n) { v[nom] = fmt(l.value); v[nom + '_part'] = pct(l.value, n.value); }
   };
   for (const f of ['secu', 'amc', 'menages']) { flux(agr, f, 'agg_es_pub', 'hop_pub_' + f); flux(agr, f, 'agg_med', 'med_' + f); }
+  // taux de prise en charge par la Sécurité sociale, l'État et les collectivités, par offreur (question « prise-en-charge-offreurs »)
+  for (const [nom, id] of [['hop_pub', 'agg_es_pub'], ['cliniques', 'agg_es_priv'], ['med', 'agg_med'], ['pharma', 'agg_pharma'], ['paramed', 'agg_paramed'], ['optique', 'agg_biens']]) {
+    const l = agr.links.find(x => x.a === 'secu' && x.b === id), n = agr.nodes[id];
+    if (l && n) v['pec_' + nom] = pct(l.value, n.value);
+  }
   // ONDAM : sous-objectif des soins de ville (somme de ses postes et de l'écart qui lui est rattaché,
   // comme l'accolade du diagramme), écart « soins de ville hors CSBM », évolution depuis le début de la série
   const ond = modele.buildGraph(annee, { perimetre: 'ondam' });
@@ -57,8 +62,15 @@ export function variablesParcours(modele, donnees, annee) {
   // indemnités journalières : montant publié (agrégat de l'année), et non une
   // valeur recalculée par la vue ONDAM (version 0.36.0)
   const ij = Y.enr.ij;
-  if (ij && ij.valeur != null) { v.ij = fmt(ij.valeur); v.ij_part = pct(ij.valeur, Y.ondam); }
-  noeud(dcsi, 'sld', 'sld', Y.dcsi); noeud(dcsi, 'prevention', 'prevention', Y.dcsi);
+  if (ij && ij.valeur != null) {
+    v.ij = fmt(ij.valeur); v.ij_part = pct(ij.valeur, Y.ondam);
+    const ijDebut = modele.YEARS[debut].enr.ij;
+    if (ville.length && ijDebut && ijDebut.valeur) {
+      v.ij_so_ville_part = pct(ij.valeur, ville.reduce((s, n) => s + n.value, 0));
+      v.ij_evol = pctEcart(ij.valeur / ijDebut.valeur - 1);
+    }
+  }
+  noeud(dcsi, 'sld', 'sld', Y.dcsi); noeud(dcsi, 'prevention', 'prevention', Y.dcsi); noeud(dcsi, 'gestion', 'gouvernance', Y.dcsi);
   // niveau 2 de l'offre de soins : les CHU et CHR détaillés (vue isolée), dont l'AP-HP
   const chu = grapheDeLaVue(modele, { ...etatParDefaut(modele), year: annee, entite: 'chu_chr', isoler: true, detailler: true });
   if (chu.entite && chu.base.nodes.chu_aphp) {
@@ -69,7 +81,17 @@ export function variablesParcours(modele, donnees, annee) {
     v.csbm_hab = fmtEuros(Y.csbm * 1e9 / (ctx.population.valeur * 1e6));
     v.dcsi_hab = fmtEuros(Y.dcsi * 1e9 / (ctx.population.valeur * 1e6));
   }
-  if (ctx.pib) v.dcsi_pib = pct(Y.dcsi, ctx.pib.valeur);
+  if (ctx.pib) { v.dcsi_pib = pct(Y.dcsi, ctx.pib.valeur); v.csbm_pib = pct(Y.csbm, ctx.pib.valeur); v.ondam_pib = pct(Y.ondam, ctx.pib.valeur); }
+  // reste à charge par habitant, et part du reste à charge en début de série
+  const ctxDebut = contexte(donnees, debut);
+  if (ctx.population && ctxDebut.population && v.menages) {
+    v.rac_hab = fmtEuros(agr.nodes.menages.value * 1e9 / (ctx.population.valeur * 1e6));
+    const debutG = modele.buildGraph(debut, { perimetre: 'csbm' });
+    if (debutG.nodes.menages) {
+      v.rac_hab_debut = fmtEuros(debutG.nodes.menages.value * 1e9 / (ctxDebut.population.valeur * 1e6));
+      v.menages_part_debut = pct(debutG.nodes.menages.value, modele.YEARS[debut].csbm);
+    }
+  }
   for (const id of ['mg', 'mk']) {
     const e = effectif(donnees, id, annee), n = det.nodes[id];
     if (e && n) { v[id + '_effectif'] = e.valeur.toLocaleString('fr-FR').replace(/\s/g, ' '); v[id + '_par_pro'] = fmtEuros(n.value * 1e9 / e.valeur); }
@@ -78,15 +100,19 @@ export function variablesParcours(modele, donnees, annee) {
 }
 
 // Texte d'une étape ; null si une variable manque pour l'année (donnée absente).
+// Année de départ de la série : une comparaison avec elle-même n'a pas de sens ;
+// l'étape (ou la question) peut porter un « texte_si_debut » (« reponse_si_debut »
+// pour une réponse directe) qui le remplace pour cette année seule.
 export function texteEtape(etape, variables) {
-  const t = gabarit(etape.texte, variables);
+  const texte = etape.texte_si_debut && variables.annee === variables.annee_debut ? etape.texte_si_debut : etape.texte;
+  const t = gabarit(texte, variables);
   return /\{\w+\}/.test(t) ? null : t;
 }
 
 // Réponse directe d'une question (« reponse » : gabarit d'une phrase), tirée des
 // données ; null si une variable manque pour l'année.
 export function reponseQuestion(question, variables) {
-  return question.reponse ? texteEtape({ texte: question.reponse }, variables) : null;
+  return question.reponse ? texteEtape({ texte: question.reponse, texte_si_debut: question.reponse_si_debut }, variables) : null;
 }
 
 // État de l'outil pour une étape : vue par défaut (sauf style), puis l'état de
