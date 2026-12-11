@@ -709,3 +709,21 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
   .hf-root.impression-fiche .hf-panneau a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 7.5pt; overflow-wrap: anywhere; }
   .hf-root.impression-fiche .hf-panneau section, .hf-root.impression-fiche .hf-panneau .ecart { break-inside: avoid; }
 }
+
+/* ---- Évolution des montants (version 0.42.0) ---- */
+.hf-courbe-annee { font-family: 'Public Sans', sans-serif; fill: var(--muted); }
+.hf-periode { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 4px 0 6px; font-size: 13px; color: var(--ink); }
+.hf-periode label { display: inline-flex; align-items: center; gap: 6px; }
+.hf-tcam { margin: 4px 0; font-size: 13px; color: var(--ink); }
+.hf-tcam strong { font-size: 15px; }
+.hf-limites-evolution { margin: 4px 0 10px; padding-left: 18px; font-size: 12px; color: var(--muted); }
+.hf-limites-evolution li { margin: 2px 0; }
+.hf-prix-volume .hf-prix-volume-periode th, .hf-prix-volume .hf-prix-volume-periode td { border-top: 1px solid var(--line); font-weight: 700; }
+.hf-prix-volume .hf-prix-volume-periode + .hf-prix-volume-periode th, .hf-prix-volume .hf-prix-volume-periode + .hf-prix-volume-periode td { border-top: 0; }
+.hf-legende-ecart { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 5px 0 0; padding: 0; list-style: none; font-size: 12px; }
+.hf-legende-ecart li { display: inline-flex; align-items: center; gap: 6px; }
+.hf-trait-ecart { display: inline-block; width: 24px; height: 7px; border-radius: 2px; flex: none; }
+.hf-infobulle .hf-courbe { margin-top: 4px; }
+.hf-croissance, .hf-prix-volume { margin-top: 14px; }
+.hf-prix-volume-table tbody th { text-align: left; }
+.hf-trait-ecart { -webkit-print-color-adjust: exact; print-color-adjust: exact; }

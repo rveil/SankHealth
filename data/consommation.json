@@ -5634,5 +5634,714 @@
         "motif": "Biens médicaux vendus à l’unité, avec la marge du distributeur, au tarif de la liste des produits et prestations ou à prix libre : la notion de mode de rémunération ne s’y applique pas. Les fiches 23 à 25 des comptes de la santé les décomposent par panier (100 % Santé ou tarif libre : optique, tableaux 1 et 3, p. 154 et 155 du PDF de l’ouvrage ; audioprothèses, tableaux 1 et 3, p. 158 et 159), par catégorie de dispositifs et par lieu de dispensation (fiche 25, tableaux 1 et 2, p. 161 et 164), remises déduites : une ventilation qui relèverait de « Détailler », non de « Par mode »."
       }
     ]
+  },
+  "volume_prix": {
+    "description": "Partage volume/prix de la DREES (édition 2026) : taux de croissance annuels de la valeur, du volume et du prix, et indices chaînés, pour les postes qui correspondent à un nœud du diagramme. « correspondances » relie chaque poste à ses nœuds ; « champ » vaut « identique » quand le montant du nœud est celui du poste, sinon dit en quoi le nœud n’en est qu’une part.",
+    "correspondances": [
+      {
+        "poste": "p00000",
+        "noeuds": ["perimetre.csbm"],
+        "champ": "identique"
+      },
+      {
+        "poste": "p31000",
+        "noeuds": ["pharmacies", "agg_pharma"],
+        "champ": "identique"
+      },
+      {
+        "poste": "p12000",
+        "noeuds": ["cliniques", "agg_es_priv"],
+        "champ": "identique"
+      },
+      {
+        "poste": "p32100",
+        "noeuds": ["opticiens"],
+        "champ": "identique"
+      },
+      {
+        "poste": "p32200",
+        "noeuds": ["audio"],
+        "champ": "identique"
+      },
+      {
+        "poste": "p32300",
+        "noeuds": ["distrib_dm"],
+        "champ": "identique"
+      },
+      {
+        "poste": "p22300",
+        "noeuds": ["transports", "agg_transport"],
+        "champ": "identique"
+      },
+      {
+        "poste": "p11000",
+        "noeuds": ["agg_es_pub", "chu_chr", "ch", "agg_espic", "espic"],
+        "champ": "Le poste de la DREES réunit les soins des hôpitaux publics et ceux des ESPIC ; ce nœud n’en est qu’une part, dont le partage est estimé (voir « Poids des hôpitaux publics »)."
+      },
+      {
+        "poste": "p21411_p21110",
+        "noeuds": ["mg"],
+        "champ": "Le poste de la DREES réunit l’exercice libéral et les centres de santé ; depuis la version 0.31.0, la part des centres de santé et des structures d’exercice coordonné est retirée de ce nœud."
+      },
+      {
+        "poste": "p21431_p21210",
+        "noeuds": ["ide"],
+        "champ": "Le poste de la DREES réunit l’exercice libéral et les centres de santé ; depuis la version 0.31.0, la part des centres de santé et des structures d’exercice coordonné est retirée de ce nœud."
+      },
+      {
+        "poste": "p21432_p21220",
+        "noeuds": ["mk"],
+        "champ": "Le poste de la DREES réunit l’exercice libéral et les centres de santé ; depuis la version 0.31.0, la part des centres de santé et des structures d’exercice coordonné est retirée de ce nœud."
+      },
+      {
+        "poste": "p21413_p21130",
+        "noeuds": ["sage_femmes"],
+        "champ": "Le poste de la DREES réunit l’exercice libéral et les centres de santé ; depuis la version 0.31.0, la part des centres de santé et des structures d’exercice coordonné est retirée de ce nœud."
+      },
+      {
+        "poste": "p22100",
+        "noeuds": ["labos", "agg_biologie"],
+        "champ": "Le poste de la DREES comprend les analyses des centres de santé ; depuis la version 0.31.0, la part des centres de santé est retirée de ce nœud."
+      }
+    ],
+    "postes": [
+      {
+        "poste": "p00000",
+        "libelle": "Consommation de soins et de biens médicaux (CSBM)",
+        "valeur": {
+          "par_annee": {
+            "2021": {"valeur": 221.072498},
+            "2022": {"valeur": 229.854719},
+            "2023": {"valeur": 241.333672},
+            "2024": {"valeur": 249.697989},
+            "2025": {"valeur": 256.451579}
+          },
+          "unite": "Md€",
+          "annee": null,
+          "statut": "officiel",
+          "source": "drees_cns_volume_prix_2026",
+          "reference": "data.drees, jeu « Partage volume/prix » (comptes de la santé, édition 2026), poste p00000, type « valeur », années 2021 à 2025.",
+          "date_controle": "2026-12-10"
+        },
+        "croissance": {
+          "par_annee": {
+            "2021": {"valeur": 0.0845, "volume": 0.0901, "prix": -0.0051},
+            "2022": {"valeur": 0.0397, "volume": 0.0194, "prix": 0.0199},
+            "2023": {"valeur": 0.0499, "volume": 0.0301, "prix": 0.0192},
+            "2024": {"valeur": 0.0347, "volume": 0.0276, "prix": 0.0069},
+            "2025": {"valeur": 0.027, "volume": 0.0196, "prix": 0.0073}
+          },
+          "unite": "part",
+          "annee": null,
+          "statut": "officiel",
+          "source": "drees_cns_volume_prix_2026",
+          "reference": "data.drees, jeu « Partage volume/prix » (comptes de la santé, édition 2026), poste p00000, types « tc_val », « tc_vol » et « tc_prix » (en %), années 2021 à 2025.",
+          "date_controle": "2026-12-10"
+        },
+        "indices": {
+          "par_annee": {
+            "2021": {"volume": 214280782253, "prix": 103.17},
+            "2022": {"volume": 218440086354, "prix": 105.23},
+            "2023": {"volume": 225023728719, "prix": 107.25},
+            "2024": {"volume": 231227876069, "prix": 107.99},
+            "2025": {"volume": 235770512888, "prix": 108.77}
+          },
+          "unite": "indice",
+          "annee": null,
+          "statut": "officiel",
+          "source": "drees_cns_volume_prix_2026",
+          "reference": "data.drees, jeu « Partage volume/prix » (comptes de la santé, édition 2026), poste p00000, types « vol_ch » (volumes chaînés) et « i_prix » (indice de prix chaîné, base 100 en 2010), années 2021 à 2025.",
+          "date_controle": "2026-12-10"
+        }
+      },
+      {
+        "poste": "p31000",
+        "libelle": "Médicaments en ambulatoire",
+        "valeur": {
+          "par_annee": {
+            "2021": {"valeur": 30.883118},
+            "2022": {"valeur": 32.343541},
+            "2023": {"valeur": 33.167234},
+            "2024": {"valeur": 34.494146},
+            "2025": {"valeur": 34.946646}
+          },
+          "unite": "Md€",
+          "annee": null,
+          "statut": "officiel",
+          "source": "drees_cns_volume_prix_2026",
+          "reference": "data.drees, jeu « Partage volume/prix » (comptes de la santé, édition 2026), poste p31000, type « valeur », années 2021 à 2025.",
+          "date_controle": "2026-12-10"
+        },
+        "croissance": {
+          "par_annee": {
+            "2021": {"valeur": 0.035, "volume": 0.0561, "prix": -0.0199},
+            "2022": {"valeur": 0.0473, "volume": 0.0678, "prix": -0.0192},
+            "2023": {"valeur": 0.0255, "volume": 0.0415, "prix": -0.0153},
+            "2024": {"valeur": 0.04, "volume": 0.0649, "prix": -0.0233},
+            "2025": {"valeur": 0.0131, "volume": 0.0372, "prix": -0.0232}
+          },
+          "unite": "part",
+          "annee": null,
+          "statut": "officiel",
+          "source": "drees_cns_volume_prix_2026",
+          "reference": "data.drees, jeu « Partage volume/prix » (comptes de la santé, édition 2026), poste p31000, types « tc_val », « tc_vol » et « tc_prix » (en %), années 2021 à 2025.",
+          "date_controle": "2026-12-10"
+        },
+        "indices": {
+          "par_annee": {
+            "2021": {"volume": 45086050800, "prix": 68.5},
+            "2022": {"volume": 48142248976, "prix": 67.18},
+            "2023": {"volume": 50137802399, "prix": 66.15},
+            "2024": {"volume": 53389499905, "prix": 64.61},
+            "2025": {"volume": 55377262167, "prix": 63.11}
+          },
+          "unite": "indice",
+          "annee": null,
+          "statut": "officiel",
+          "source": "drees_cns_volume_prix_2026",
+          "reference": "data.drees, jeu « Partage volume/prix » (comptes de la santé, édition 2026), poste p31000, types « vol_ch » (volumes chaînés) et « i_prix » (indice de prix chaîné, base 100 en 2010), années 2021 à 2025.",
+          "date_controle": "2026-12-10"
+        }
+      },
+      {
+        "poste": "p12000",
+        "libelle": "Soins hospitaliers privés",
+        "valeur": {
+          "par_annee": {
+            "2021": {"valeur": 24.150842},
+            "2022": {"valeur": 24.977155},
+            "2023": {"valeur": 26.480021},
+            "2024": {"valeur": 27.184167},
+            "2025": {"valeur": 27.904083}
+          },
+          "unite": "Md€",
+          "annee": null,
+          "statut": "officiel",
+          "source": "drees_cns_volume_prix_2026",
+          "reference": "data.drees, jeu « Partage volume/prix » (comptes de la santé, édition 2026), poste p12000, type « valeur », années 2021 à 2025.",
+          "date_controle": "2026-12-10"
+        },
+        "croissance": {
+          "par_annee": {
+            "2021": {"valeur": 0.1228, "volume": 0.1228, "prix": 0},
+            "2022": {"valeur": 0.0342, "volume": 0.0308, "prix": 0.0033},
+            "2023": {"valeur": 0.0602, "volume": 0.0519, "prix": 0.0079},
+            "2024": {"valeur": 0.0266, "volume": -0.0008, "prix": 0.0274},
+            "2025": {"valeur": 0.0265, "volume": 0.0034, "prix": 0.023}
+          },
+          "unite": "part",
+          "annee": null,
+          "statut": "officiel",
+          "source": "drees_cns_volume_prix_2026",
+          "reference": "data.drees, jeu « Partage volume/prix » (comptes de la santé, édition 2026), poste p12000, types « tc_val », « tc_vol » et « tc_prix » (en %), années 2021 à 2025.",
+          "date_controle": "2026-12-10"
+        },
+        "indices": {
+          "par_annee": {
+            "2021": {"volume": 23458376200, "prix": 102.95},
+            "2022": {"volume": 24181604499, "prix": 103.29},
+            "2023": {"volume": 25436422979, "prix": 104.1},
+            "2024": {"volume": 25415776931, "prix": 106.96},
+            "2025": {"volume": 25501711214, "prix": 109.42}
+          },
+          "unite": "indice",
+          "annee": null,
+          "statut": "officiel",
+          "source": "drees_cns_volume_prix_2026",
+          "reference": "data.drees, jeu « Partage volume/prix » (comptes de la santé, édition 2026), poste p12000, types « vol_ch » (volumes chaînés) et « i_prix » (indice de prix chaîné, base 100 en 2010), années 2021 à 2025.",
+          "date_controle": "2026-12-10"
+        }
+      },
+      {
+        "poste": "p32100",
+        "libelle": "Optique médicale",
+        "valeur": {
+          "par_annee": {
+            "2021": {"valeur": 7.568237},
+            "2022": {"valeur": 7.589632},
+            "2023": {"valeur": 8.020744},
+            "2024": {"valeur": 8.255202},
+            "2025": {"valeur": 8.331149}
+          },
+          "unite": "Md€",
+          "annee": null,
+          "statut": "officiel",
+          "source": "drees_cns_volume_prix_2026",
+          "reference": "data.drees, jeu « Partage volume/prix » (comptes de la santé, édition 2026), poste p32100, type « valeur », années 2021 à 2025.",
+          "date_controle": "2026-12-10"
+        },
+        "croissance": {
+          "par_annee": {
+            "2021": {"valeur": 0.1708, "volume": 0.1658, "prix": 0.0043},
+            "2022": {"valeur": 0.0028, "volume": -0.005, "prix": 0.0079},
+            "2023": {"valeur": 0.0568, "volume": 0.0322, "prix": 0.0239},
+            "2024": {"valeur": 0.0292, "volume": 0.0148, "prix": 0.0143},
+            "2025": {"valeur": 0.0092, "volume": 0.0088, "prix": 0.0004}
+          },
+          "unite": "part",
+          "annee": null,
+          "statut": "officiel",
+          "source": "drees_cns_volume_prix_2026",
+          "reference": "data.drees, jeu « Partage volume/prix » (comptes de la santé, édition 2026), poste p32100, types « tc_val », « tc_vol » et « tc_prix » (en %), années 2021 à 2025.",
+          "date_controle": "2026-12-10"
+        },
+        "indices": {
+          "par_annee": {
+            "2021": {"volume": 7282416426, "prix": 103.92},
+            "2022": {"volume": 7245900070, "prix": 104.74},
+            "2023": {"volume": 7479015804, "prix": 107.24},
+            "2024": {"volume": 7589367708, "prix": 108.77},
+            "2025": {"volume": 7656018734, "prix": 108.82}
+          },
+          "unite": "indice",
+          "annee": null,
+          "statut": "officiel",
+          "source": "drees_cns_volume_prix_2026",
+          "reference": "data.drees, jeu « Partage volume/prix » (comptes de la santé, édition 2026), poste p32100, types « vol_ch » (volumes chaînés) et « i_prix » (indice de prix chaîné, base 100 en 2010), années 2021 à 2025.",
+          "date_controle": "2026-12-10"
+        }
+      },
+      {
+        "poste": "p32200",
+        "libelle": "Audioprothèses",
+        "valeur": {
+          "par_annee": {
+            "2021": {"valeur": 2.021264},
+            "2022": {"valeur": 1.975365},
+            "2023": {"valeur": 1.952687},
+            "2024": {"valeur": 1.949623},
+            "2025": {"valeur": 2.103334}
+          },
+          "unite": "Md€",
+          "annee": null,
+          "statut": "officiel",
+          "source": "drees_cns_volume_prix_2026",
+          "reference": "data.drees, jeu « Partage volume/prix » (comptes de la santé, édition 2026), poste p32200, type « valeur », années 2021 à 2025.",
+          "date_controle": "2026-12-10"
+        },
+        "croissance": {
+          "par_annee": {
+            "2021": {"valeur": 0.6874, "volume": 0.7372, "prix": -0.0287},
+            "2022": {"valeur": -0.0227, "volume": -0.0221, "prix": -0.0006},
+            "2023": {"valeur": -0.0115, "volume": -0.0245, "prix": 0.0133},
+            "2024": {"valeur": -0.0016, "volume": -0.0034, "prix": 0.0019},
+            "2025": {"valeur": 0.0788, "volume": 0.0783, "prix": 0.0005}
+          },
+          "unite": "part",
+          "annee": null,
+          "statut": "officiel",
+          "source": "drees_cns_volume_prix_2026",
+          "reference": "data.drees, jeu « Partage volume/prix » (comptes de la santé, édition 2026), poste p32200, types « tc_val », « tc_vol » et « tc_prix » (en %), années 2021 à 2025.",
+          "date_controle": "2026-12-10"
+        },
+        "indices": {
+          "par_annee": {
+            "2021": {"volume": 2102343586, "prix": 96.14},
+            "2022": {"volume": 2055844302, "prix": 96.09},
+            "2023": {"volume": 2005537171, "prix": 97.36},
+            "2024": {"volume": 1998622934, "prix": 97.55},
+            "2025": {"volume": 2155044635, "prix": 97.6}
+          },
+          "unite": "indice",
+          "annee": null,
+          "statut": "officiel",
+          "source": "drees_cns_volume_prix_2026",
+          "reference": "data.drees, jeu « Partage volume/prix » (comptes de la santé, édition 2026), poste p32200, types « vol_ch » (volumes chaînés) et « i_prix » (indice de prix chaîné, base 100 en 2010), années 2021 à 2025.",
+          "date_controle": "2026-12-10"
+        }
+      },
+      {
+        "poste": "p32300",
+        "libelle": "Dispositifs médicaux hors optique hors audioprothèses",
+        "valeur": {
+          "par_annee": {
+            "2021": {"valeur": 10.135136},
+            "2022": {"valeur": 10.391783},
+            "2023": {"valeur": 10.548472},
+            "2024": {"valeur": 11.139142},
+            "2025": {"valeur": 11.566638}
+          },
+          "unite": "Md€",
+          "annee": null,
+          "statut": "officiel",
+          "source": "drees_cns_volume_prix_2026",
+          "reference": "data.drees, jeu « Partage volume/prix » (comptes de la santé, édition 2026), poste p32300, type « valeur », années 2021 à 2025.",
+          "date_controle": "2026-12-10"
+        },
+        "croissance": {
+          "par_annee": {
+            "2021": {"valeur": 0.0391, "volume": 0.2652, "prix": -0.1787},
+            "2022": {"valeur": 0.0253, "volume": 0.0191, "prix": 0.0061},
+            "2023": {"valeur": 0.0151, "volume": -0.0117, "prix": 0.0271},
+            "2024": {"valeur": 0.056, "volume": 0.0441, "prix": 0.0114},
+            "2025": {"valeur": 0.0384, "volume": 0.0394, "prix": -0.001}
+          },
+          "unite": "part",
+          "annee": null,
+          "statut": "officiel",
+          "source": "drees_cns_volume_prix_2026",
+          "reference": "data.drees, jeu « Partage volume/prix » (comptes de la santé, édition 2026), poste p32300, types « tc_val », « tc_vol » et « tc_prix » (en %), années 2021 à 2025.",
+          "date_controle": "2026-12-10"
+        },
+        "indices": {
+          "par_annee": {
+            "2021": {"volume": 11540888475, "prix": 87.82},
+            "2022": {"volume": 11761815897, "prix": 88.35},
+            "2023": {"volume": 11623840176, "prix": 90.75},
+            "2024": {"volume": 12136140265, "prix": 91.78},
+            "2025": {"volume": 12614070513, "prix": 91.7}
+          },
+          "unite": "indice",
+          "annee": null,
+          "statut": "officiel",
+          "source": "drees_cns_volume_prix_2026",
+          "reference": "data.drees, jeu « Partage volume/prix » (comptes de la santé, édition 2026), poste p32300, types « vol_ch » (volumes chaînés) et « i_prix » (indice de prix chaîné, base 100 en 2010), années 2021 à 2025.",
+          "date_controle": "2026-12-10"
+        }
+      },
+      {
+        "poste": "p22300",
+        "libelle": "Transports sanitaires",
+        "valeur": {
+          "par_annee": {
+            "2021": {"valeur": 5.648726},
+            "2022": {"valeur": 6.078495},
+            "2023": {"valeur": 6.709886},
+            "2024": {"valeur": 6.871695},
+            "2025": {"valeur": 6.867447}
+          },
+          "unite": "Md€",
+          "annee": null,
+          "statut": "officiel",
+          "source": "drees_cns_volume_prix_2026",
+          "reference": "data.drees, jeu « Partage volume/prix » (comptes de la santé, édition 2026), poste p22300, type « valeur », années 2021 à 2025.",
+          "date_controle": "2026-12-10"
+        },
+        "croissance": {
+          "par_annee": {
+            "2021": {"valeur": 0.1773, "volume": 0.1602, "prix": 0.0147},
+            "2022": {"valeur": 0.0761, "volume": 0.0441, "prix": 0.0306},
+            "2023": {"valeur": 0.1039, "volume": 0.0651, "prix": 0.0364},
+            "2024": {"valeur": 0.0241, "volume": -0.0052, "prix": 0.0294},
+            "2025": {"valeur": -0.0006, "volume": -0.0078, "prix": 0.0072}
+          },
+          "unite": "part",
+          "annee": null,
+          "statut": "officiel",
+          "source": "drees_cns_volume_prix_2026",
+          "reference": "data.drees, jeu « Partage volume/prix » (comptes de la santé, édition 2026), poste p22300, types « tc_val », « tc_vol » et « tc_prix » (en %), années 2021 à 2025.",
+          "date_controle": "2026-12-10"
+        },
+        "indices": {
+          "par_annee": {
+            "2021": {"volume": 4736581282, "prix": 119.26},
+            "2022": {"volume": 4945654588, "prix": 122.91},
+            "2023": {"volume": 5267817930, "prix": 127.38},
+            "2024": {"volume": 5240606424, "prix": 131.12},
+            "2025": {"volume": 5199884237, "prix": 132.07}
+          },
+          "unite": "indice",
+          "annee": null,
+          "statut": "officiel",
+          "source": "drees_cns_volume_prix_2026",
+          "reference": "data.drees, jeu « Partage volume/prix » (comptes de la santé, édition 2026), poste p22300, types « vol_ch » (volumes chaînés) et « i_prix » (indice de prix chaîné, base 100 en 2010), années 2021 à 2025.",
+          "date_controle": "2026-12-10"
+        }
+      },
+      {
+        "poste": "p11000",
+        "libelle": "Soins hospitaliers publics",
+        "valeur": {
+          "par_annee": {
+            "2021": {"valeur": 81.733344},
+            "2022": {"valeur": 85.539413},
+            "2023": {"valeur": 90.993676},
+            "2024": {"valeur": 93.490406},
+            "2025": {"valeur": 96.196657}
+          },
+          "unite": "Md€",
+          "annee": null,
+          "statut": "officiel",
+          "source": "drees_cns_volume_prix_2026",
+          "reference": "data.drees, jeu « Partage volume/prix » (comptes de la santé, édition 2026), poste p11000, type « valeur », années 2021 à 2025.",
+          "date_controle": "2026-12-10"
+        },
+        "croissance": {
+          "par_annee": {
+            "2021": {"valeur": 0.0589, "volume": 0.0225, "prix": 0.0356},
+            "2022": {"valeur": 0.0466, "volume": -0.0131, "prix": 0.0605},
+            "2023": {"valeur": 0.0638, "volume": 0.0163, "prix": 0.0467},
+            "2024": {"valeur": 0.0274, "volume": 0.0234, "prix": 0.0039},
+            "2025": {"valeur": 0.0289, "volume": 0.0244, "prix": 0.0045}
+          },
+          "unite": "part",
+          "annee": null,
+          "statut": "officiel",
+          "source": "drees_cns_volume_prix_2026",
+          "reference": "data.drees, jeu « Partage volume/prix » (comptes de la santé, édition 2026), poste p11000, types « tc_val », « tc_vol » et « tc_prix » (en %), années 2021 à 2025.",
+          "date_controle": "2026-12-10"
+        },
+        "indices": {
+          "par_annee": {
+            "2021": {"volume": 64998073567, "prix": 125.75},
+            "2022": {"volume": 64143974863, "prix": 133.36},
+            "2023": {"volume": 65192116752, "prix": 139.58},
+            "2024": {"volume": 66720423101, "prix": 140.12},
+            "2025": {"volume": 68346528907, "prix": 140.75}
+          },
+          "unite": "indice",
+          "annee": null,
+          "statut": "officiel",
+          "source": "drees_cns_volume_prix_2026",
+          "reference": "data.drees, jeu « Partage volume/prix » (comptes de la santé, édition 2026), poste p11000, types « vol_ch » (volumes chaînés) et « i_prix » (indice de prix chaîné, base 100 en 2010), années 2021 à 2025.",
+          "date_controle": "2026-12-10"
+        }
+      },
+      {
+        "poste": "p21411_p21110",
+        "libelle": "Soins de médecins généralistes en centre de santé et libéral",
+        "valeur": {
+          "par_annee": {
+            "2021": {"valeur": 10.361137},
+            "2022": {"valeur": 10.778012},
+            "2023": {"valeur": 10.845502},
+            "2024": {"valeur": 11.391249},
+            "2025": {"valeur": 12.072005}
+          },
+          "unite": "Md€",
+          "annee": null,
+          "statut": "officiel",
+          "source": "drees_cns_volume_prix_2026",
+          "reference": "data.drees, jeu « Partage volume/prix » (comptes de la santé, édition 2026), poste p21411_p21110, type « valeur », années 2021 à 2025.",
+          "date_controle": "2026-12-10"
+        },
+        "croissance": {
+          "par_annee": {
+            "2021": {"valeur": 0.0202, "volume": 0.0369, "prix": -0.0161},
+            "2022": {"valeur": 0.0402, "volume": 0.0348, "prix": 0.0052},
+            "2023": {"valeur": 0.0063, "volume": -0.0073, "prix": 0.0136},
+            "2024": {"valeur": 0.0503, "volume": 0.0012, "prix": 0.0491},
+            "2025": {"valeur": 0.0598, "volume": -0.0553, "prix": 0.1218}
+          },
+          "unite": "part",
+          "annee": null,
+          "statut": "officiel",
+          "source": "drees_cns_volume_prix_2026",
+          "reference": "data.drees, jeu « Partage volume/prix » (comptes de la santé, édition 2026), poste p21411_p21110, types « tc_val », « tc_vol » et « tc_prix » (en %), années 2021 à 2025.",
+          "date_controle": "2026-12-10"
+        },
+        "indices": {
+          "par_annee": {
+            "2021": {"volume": 9231976763, "prix": 112.23},
+            "2022": {"volume": 9553620678, "prix": 112.82},
+            "2023": {"volume": 9484295718, "prix": 114.35},
+            "2024": {"volume": 9495248911, "prix": 119.97},
+            "2025": {"volume": 8970159529, "prix": 134.58}
+          },
+          "unite": "indice",
+          "annee": null,
+          "statut": "officiel",
+          "source": "drees_cns_volume_prix_2026",
+          "reference": "data.drees, jeu « Partage volume/prix » (comptes de la santé, édition 2026), poste p21411_p21110, types « vol_ch » (volumes chaînés) et « i_prix » (indice de prix chaîné, base 100 en 2010), années 2021 à 2025.",
+          "date_controle": "2026-12-10"
+        }
+      },
+      {
+        "poste": "p21431_p21210",
+        "libelle": "Soins infirmiers en centre de santé et libéral",
+        "valeur": {
+          "par_annee": {
+            "2021": {"valeur": 6.045822},
+            "2022": {"valeur": 6.084184},
+            "2023": {"valeur": 5.994243},
+            "2024": {"valeur": 5.944381},
+            "2025": {"valeur": 5.829507}
+          },
+          "unite": "Md€",
+          "annee": null,
+          "statut": "officiel",
+          "source": "drees_cns_volume_prix_2026",
+          "reference": "data.drees, jeu « Partage volume/prix » (comptes de la santé, édition 2026), poste p21431_p21210, type « valeur », années 2021 à 2025.",
+          "date_controle": "2026-12-10"
+        },
+        "croissance": {
+          "par_annee": {
+            "2021": {"valeur": 0.0262, "volume": 0.019, "prix": 0.0071},
+            "2022": {"valeur": 0.0063, "volume": -0.0007, "prix": 0.007},
+            "2023": {"valeur": -0.0148, "volume": -0.0165, "prix": 0.0017},
+            "2024": {"valeur": -0.0083, "volume": -0.028, "prix": 0.0202},
+            "2025": {"valeur": -0.0193, "volume": -0.02, "prix": 0.0007}
+          },
+          "unite": "part",
+          "annee": null,
+          "statut": "officiel",
+          "source": "drees_cns_volume_prix_2026",
+          "reference": "data.drees, jeu « Partage volume/prix » (comptes de la santé, édition 2026), poste p21431_p21210, types « tc_val », « tc_vol » et « tc_prix » (en %), années 2021 à 2025.",
+          "date_controle": "2026-12-10"
+        },
+        "indices": {
+          "par_annee": {
+            "2021": {"volume": 5546136189, "prix": 109.01},
+            "2022": {"volume": 5542325144, "prix": 109.78},
+            "2023": {"volume": 5450986868, "prix": 109.97},
+            "2024": {"volume": 5298556672, "prix": 112.19},
+            "2025": {"volume": 5192337734, "prix": 112.27}
+          },
+          "unite": "indice",
+          "annee": null,
+          "statut": "officiel",
+          "source": "drees_cns_volume_prix_2026",
+          "reference": "data.drees, jeu « Partage volume/prix » (comptes de la santé, édition 2026), poste p21431_p21210, types « vol_ch » (volumes chaînés) et « i_prix » (indice de prix chaîné, base 100 en 2010), années 2021 à 2025.",
+          "date_controle": "2026-12-10"
+        }
+      },
+      {
+        "poste": "p21432_p21220",
+        "libelle": "Soins des kinésithérapeutes en centre de santé et libéral",
+        "valeur": {
+          "par_annee": {
+            "2021": {"valeur": 5.23453},
+            "2022": {"valeur": 5.471922},
+            "2023": {"valeur": 5.90561},
+            "2024": {"valeur": 6.398593},
+            "2025": {"valeur": 6.69614}
+          },
+          "unite": "Md€",
+          "annee": null,
+          "statut": "officiel",
+          "source": "drees_cns_volume_prix_2026",
+          "reference": "data.drees, jeu « Partage volume/prix » (comptes de la santé, édition 2026), poste p21432_p21220, type « valeur », années 2021 à 2025.",
+          "date_controle": "2026-12-10"
+        },
+        "croissance": {
+          "par_annee": {
+            "2021": {"valeur": 0.1796, "volume": 0.212, "prix": -0.0268},
+            "2022": {"valeur": 0.0454, "volume": 0.0439, "prix": 0.0014},
+            "2023": {"valeur": 0.0793, "volume": 0.0797, "prix": -0.0004},
+            "2024": {"valeur": 0.0835, "volume": 0.0614, "prix": 0.0208},
+            "2025": {"valeur": 0.0465, "volume": 0.0422, "prix": 0.0042}
+          },
+          "unite": "part",
+          "annee": null,
+          "statut": "officiel",
+          "source": "drees_cns_volume_prix_2026",
+          "reference": "data.drees, jeu « Partage volume/prix » (comptes de la santé, édition 2026), poste p21432_p21220, types « tc_val », « tc_vol » et « tc_prix » (en %), années 2021 à 2025.",
+          "date_controle": "2026-12-10"
+        },
+        "indices": {
+          "par_annee": {
+            "2021": {"volume": 4910938581, "prix": 106.59},
+            "2022": {"volume": 5126598253, "prix": 106.74},
+            "2023": {"volume": 5534932758, "prix": 106.7},
+            "2024": {"volume": 5874544520, "prix": 108.92},
+            "2025": {"volume": 6122209302, "prix": 109.37}
+          },
+          "unite": "indice",
+          "annee": null,
+          "statut": "officiel",
+          "source": "drees_cns_volume_prix_2026",
+          "reference": "data.drees, jeu « Partage volume/prix » (comptes de la santé, édition 2026), poste p21432_p21220, types « vol_ch » (volumes chaînés) et « i_prix » (indice de prix chaîné, base 100 en 2010), années 2021 à 2025.",
+          "date_controle": "2026-12-10"
+        }
+      },
+      {
+        "poste": "p21413_p21130",
+        "libelle": "Soins de sages-femmes en centre de santé et libéral",
+        "valeur": {
+          "par_annee": {
+            "2021": {"valeur": 0.501424},
+            "2022": {"valeur": 0.537044},
+            "2023": {"valeur": 0.571866},
+            "2024": {"valeur": 0.652347},
+            "2025": {"valeur": 0.695846}
+          },
+          "unite": "Md€",
+          "annee": null,
+          "statut": "officiel",
+          "source": "drees_cns_volume_prix_2026",
+          "reference": "data.drees, jeu « Partage volume/prix » (comptes de la santé, édition 2026), poste p21413_p21130, type « valeur », années 2021 à 2025.",
+          "date_controle": "2026-12-10"
+        },
+        "croissance": {
+          "par_annee": {
+            "2021": {"valeur": 0.0413, "volume": 0.0467, "prix": -0.0051},
+            "2022": {"valeur": 0.071, "volume": 0.0673, "prix": 0.0035},
+            "2023": {"valeur": 0.0648, "volume": 0.058, "prix": 0.0065},
+            "2024": {"valeur": 0.1407, "volume": 0.0628, "prix": 0.0733},
+            "2025": {"valeur": 0.0667, "volume": 0.0432, "prix": 0.0226}
+          },
+          "unite": "part",
+          "annee": null,
+          "statut": "officiel",
+          "source": "drees_cns_volume_prix_2026",
+          "reference": "data.drees, jeu « Partage volume/prix » (comptes de la santé, édition 2026), poste p21413_p21130, types « tc_val », « tc_vol » et « tc_prix » (en %), années 2021 à 2025.",
+          "date_controle": "2026-12-10"
+        },
+        "indices": {
+          "par_annee": {
+            "2021": {"volume": 439244173, "prix": 114.16},
+            "2022": {"volume": 468796364, "prix": 114.56},
+            "2023": {"volume": 495978358, "prix": 115.3},
+            "2024": {"volume": 527138586, "prix": 123.75},
+            "2025": {"volume": 549886598, "prix": 126.54}
+          },
+          "unite": "indice",
+          "annee": null,
+          "statut": "officiel",
+          "source": "drees_cns_volume_prix_2026",
+          "reference": "data.drees, jeu « Partage volume/prix » (comptes de la santé, édition 2026), poste p21413_p21130, types « vol_ch » (volumes chaînés) et « i_prix » (indice de prix chaîné, base 100 en 2010), années 2021 à 2025.",
+          "date_controle": "2026-12-10"
+        }
+      },
+      {
+        "poste": "p22100",
+        "libelle": "Activités de laboratoire de biologie médicale",
+        "valeur": {
+          "par_annee": {
+            "2021": {"valeur": 4.90306},
+            "2022": {"valeur": 4.841354},
+            "2023": {"valeur": 5.018471},
+            "2024": {"valeur": 4.9593},
+            "2025": {"valeur": 4.896343}
+          },
+          "unite": "Md€",
+          "annee": null,
+          "statut": "officiel",
+          "source": "drees_cns_volume_prix_2026",
+          "reference": "data.drees, jeu « Partage volume/prix » (comptes de la santé, édition 2026), poste p22100, type « valeur », années 2021 à 2025.",
+          "date_controle": "2026-12-10"
+        },
+        "croissance": {
+          "par_annee": {
+            "2021": {"valeur": 0.0475, "volume": 0.1645, "prix": -0.1005},
+            "2022": {"valeur": -0.0126, "volume": 0.1128, "prix": -0.1127},
+            "2023": {"valeur": 0.0366, "volume": 0.1199, "prix": -0.0744},
+            "2024": {"valeur": -0.0118, "volume": 0.0758, "prix": -0.0814},
+            "2025": {"valeur": -0.0127, "volume": 0.089, "prix": -0.0934}
+          },
+          "unite": "part",
+          "annee": null,
+          "statut": "officiel",
+          "source": "drees_cns_volume_prix_2026",
+          "reference": "data.drees, jeu « Partage volume/prix » (comptes de la santé, édition 2026), poste p22100, types « tc_val », « tc_vol » et « tc_prix » (en %), années 2021 à 2025.",
+          "date_controle": "2026-12-10"
+        },
+        "indices": {
+          "par_annee": {
+            "2021": {"volume": 6671386013, "prix": 73.49},
+            "2022": {"volume": 7424148126, "prix": 65.21},
+            "2023": {"volume": 8314015097, "prix": 60.36},
+            "2024": {"volume": 8943919501, "prix": 55.45},
+            "2025": {"volume": 9740093165, "prix": 50.27}
+          },
+          "unite": "indice",
+          "annee": null,
+          "statut": "officiel",
+          "source": "drees_cns_volume_prix_2026",
+          "reference": "data.drees, jeu « Partage volume/prix » (comptes de la santé, édition 2026), poste p22100, types « vol_ch » (volumes chaînés) et « i_prix » (indice de prix chaîné, base 100 en 2010), années 2021 à 2025.",
+          "date_controle": "2026-12-10"
+        }
+      }
+    ]
   }
 }

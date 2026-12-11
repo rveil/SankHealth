@@ -7,6 +7,10 @@ import { fmt, fmtPrecis, fmtEcart, pctEcart } from '../format.js';
 import { LIBELLES_STATUT } from '../statut.js';
 import { elementsAffiches } from '../export-csv.js';
 import { dePerimetre } from './fiche.js';
+import { classeDuFlux } from '../differentiel.js';
+
+// Sens de l'écart d'un flux, en toutes lettres (doublon de la couleur du diagramme).
+const SENS = { hausse: 'Hausse', baisse: 'Baisse', stable: 'Stable', aval: 'Aval : écart mécanique' };
 
 export function TableauFlux({ app, fermer }) {
   const g = app.graph, S = app.state, M = app.props.modele;
@@ -32,13 +36,13 @@ export function TableauFlux({ app, fermer }) {
       <div class="hf-tableau-defile" tabindex="0" role="region" aria-labelledby="hf-tableau-titre">
         <table class="hf-tableau">
           <caption class="hf-invisible">Flux financiers, ${perim.libelle} ${S.year}, en milliards d'euros</caption>
-          <thead><tr><th scope="col">Origine</th><th scope="col">Destination</th><th scope="col" class="nombre">Montant</th>${c ? html`<th scope="col" class="nombre">${c.annee}</th><th scope="col" class="nombre">Écart</th>` : null}<th scope="col">Statut</th></tr></thead>
+          <thead><tr><th scope="col">Origine</th><th scope="col">Destination</th><th scope="col" class="nombre">Montant</th>${c ? html`<th scope="col" class="nombre">${c.annee}</th><th scope="col" class="nombre">Écart</th><th scope="col">Sens</th>` : null}<th scope="col">Statut</th></tr></thead>
           <tbody>
             ${lignes.map(l => html`<tr key=${l.a + '>' + l.b}>
               <td>${g.nodes[l.a].label}</td>
               <td>${g.nodes[l.b].label}</td>
               <td class="nombre hf-num">${montant(l.value)}</td>
-              ${c ? html`<td class="nombre hf-num">${c.liens[l.a + '>' + l.b] ? montant(c.liens[l.a + '>' + l.b].ref) : '—'}</td><td class="nombre hf-num">${ecart(l)}</td>` : null}
+              ${c ? html`<td class="nombre hf-num">${c.liens[l.a + '>' + l.b] ? montant(c.liens[l.a + '>' + l.b].ref) : '—'}</td><td class="nombre hf-num">${ecart(l)}</td><td data-sens=${classeDuFlux(c, g, l)}>${SENS[classeDuFlux(c, g, l)]}</td>` : null}
               <td>${LIBELLES_STATUT[l.prov ? l.prov.statut : 'estime']}</td>
             </tr>`)}
           </tbody>

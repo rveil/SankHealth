@@ -1,0 +1,2486 @@
+annee;poste_niv;poste;poste_lib;type;montant
+2021;0;p00000;Consommation de soins et de biens médicaux (CSBM);i_prix;103.17
+2021;0;p00000;Consommation de soins et de biens médicaux (CSBM);tc_prix;-0.51
+2021;0;p00000;Consommation de soins et de biens médicaux (CSBM);tc_val;8.45
+2021;0;p00000;Consommation de soins et de biens médicaux (CSBM);tc_vol;9.01
+2021;0;p00000;Consommation de soins et de biens médicaux (CSBM);valeur;221072498000.0
+2021;0;p00000;Consommation de soins et de biens médicaux (CSBM);vol_ch;214280782253.0
+2021;0;p00000;Consommation de soins et de biens médicaux (CSBM);vol_pap;222205641557.0
+2021;1;p10000;Soins hospitaliers;i_prix;120.23
+2021;1;p10000;Soins hospitaliers;tc_prix;2.72
+2021;1;p10000;Soins hospitaliers;tc_val;7.28
+2021;1;p10000;Soins hospitaliers;tc_vol;4.44
+2021;1;p10000;Soins hospitaliers;valeur;105884186000.0
+2021;1;p10000;Soins hospitaliers;vol_ch;88071481853.0
+2021;1;p10000;Soins hospitaliers;vol_pap;103075415932.0
+2021;2;p11000;Soins hospitaliers publics;i_prix;125.75
+2021;2;p11000;Soins hospitaliers publics;tc_prix;3.56
+2021;2;p11000;Soins hospitaliers publics;tc_val;5.89
+2021;2;p11000;Soins hospitaliers publics;tc_vol;2.25
+2021;2;p11000;Soins hospitaliers publics;valeur;81733344000.0
+2021;2;p11000;Soins hospitaliers publics;vol_ch;64998073567.0
+2021;2;p11000;Soins hospitaliers publics;vol_pap;78923987002.0
+2021;2;p12000;Soins hospitaliers privés;i_prix;102.95
+2021;2;p12000;Soins hospitaliers privés;tc_prix;0.0
+2021;2;p12000;Soins hospitaliers privés;tc_val;12.28
+2021;2;p12000;Soins hospitaliers privés;tc_vol;12.28
+2021;2;p12000;Soins hospitaliers privés;valeur;24150842000.0
+2021;2;p12000;Soins hospitaliers privés;vol_ch;23458376200.0
+2021;2;p12000;Soins hospitaliers privés;vol_pap;24151428930.0
+2021;3;p12100;Dispositifs médicaux en sus dans le secteur hospitalier privé;i_prix;78.35
+2021;3;p12100;Dispositifs médicaux en sus dans le secteur hospitalier privé;tc_prix;-0.94
+2021;3;p12100;Dispositifs médicaux en sus dans le secteur hospitalier privé;tc_val;12.0
+2021;3;p12100;Dispositifs médicaux en sus dans le secteur hospitalier privé;tc_vol;13.06
+2021;3;p12100;Dispositifs médicaux en sus dans le secteur hospitalier privé;valeur;861383000.0
+2021;3;p12100;Dispositifs médicaux en sus dans le secteur hospitalier privé;vol_ch;1099346728.0
+2021;3;p12100;Dispositifs médicaux en sus dans le secteur hospitalier privé;vol_pap;869526757.0
+2021;3;p12200;Séjours, séances et dotations dans le secteur hospitalier privé;i_prix;105.67
+2021;3;p12200;Séjours, séances et dotations dans le secteur hospitalier privé;tc_prix;0.36
+2021;3;p12200;Séjours, séances et dotations dans le secteur hospitalier privé;tc_val;5.85
+2021;3;p12200;Séjours, séances et dotations dans le secteur hospitalier privé;tc_vol;5.47
+2021;3;p12200;Séjours, séances et dotations dans le secteur hospitalier privé;valeur;16443657000.0
+2021;3;p12200;Séjours, séances et dotations dans le secteur hospitalier privé;vol_ch;15561418253.0
+2021;3;p12200;Séjours, séances et dotations dans le secteur hospitalier privé;vol_pap;16384209635.0
+2021;4;p12210;Séjours - HAD dans le secteur hospitalier privé;i_prix;156.17
+2021;4;p12210;Séjours - HAD dans le secteur hospitalier privé;tc_prix;10.16
+2021;4;p12210;Séjours - HAD dans le secteur hospitalier privé;tc_val;23.95
+2021;4;p12210;Séjours - HAD dans le secteur hospitalier privé;tc_vol;12.53
+2021;4;p12210;Séjours - HAD dans le secteur hospitalier privé;valeur;858873000.0
+2021;4;p12210;Séjours - HAD dans le secteur hospitalier privé;vol_ch;549974603.0
+2021;4;p12210;Séjours - HAD dans le secteur hospitalier privé;vol_pap;779687938.0
+2021;4;p12220;Séjours - MCO dans le secteur hospitalier privé;i_prix;107.39
+2021;4;p12220;Séjours - MCO dans le secteur hospitalier privé;tc_prix;-2.22
+2021;4;p12220;Séjours - MCO dans le secteur hospitalier privé;tc_val;2.05
+2021;4;p12220;Séjours - MCO dans le secteur hospitalier privé;tc_vol;4.36
+2021;4;p12220;Séjours - MCO dans le secteur hospitalier privé;valeur;10923874000.0
+2021;4;p12220;Séjours - MCO dans le secteur hospitalier privé;vol_ch;10172180236.0
+2021;4;p12220;Séjours - MCO dans le secteur hospitalier privé;vol_pap;11171536556.0
+2021;4;p12230;Séances - Dialyse dans le secteur hospitalier privé;i_prix;104.88
+2021;4;p12230;Séances - Dialyse dans le secteur hospitalier privé;tc_prix;-1.27
+2021;4;p12230;Séances - Dialyse dans le secteur hospitalier privé;tc_val;13.36
+2021;4;p12230;Séances - Dialyse dans le secteur hospitalier privé;tc_vol;14.82
+2021;4;p12230;Séances - Dialyse dans le secteur hospitalier privé;valeur;1400064000.0
+2021;4;p12230;Séances - Dialyse dans le secteur hospitalier privé;vol_ch;1334903596.0
+2021;4;p12230;Séances - Dialyse dans le secteur hospitalier privé;vol_pap;1418016696.0
+2021;4;p12240;Séjours - PSY dans le secteur hospitalier privé;i_prix;96.83
+2021;4;p12240;Séjours - PSY dans le secteur hospitalier privé;tc_prix;3.74
+2021;4;p12240;Séjours - PSY dans le secteur hospitalier privé;tc_val;15.54
+2021;4;p12240;Séjours - PSY dans le secteur hospitalier privé;tc_vol;11.37
+2021;4;p12240;Séjours - PSY dans le secteur hospitalier privé;valeur;953294000.0
+2021;4;p12240;Séjours - PSY dans le secteur hospitalier privé;vol_ch;984475310.0
+2021;4;p12240;Séjours - PSY dans le secteur hospitalier privé;vol_pap;918890984.0
+2021;4;p12250;Séjours - SMR dans le secteur hospitalier privé;i_prix;92.06
+2021;4;p12250;Séjours - SMR dans le secteur hospitalier privé;tc_prix;10.09
+2021;4;p12250;Séjours - SMR dans le secteur hospitalier privé;tc_val;11.1
+2021;4;p12250;Séjours - SMR dans le secteur hospitalier privé;tc_vol;0.92
+2021;4;p12250;Séjours - SMR dans le secteur hospitalier privé;valeur;2307552000.0
+2021;4;p12250;Séjours - SMR dans le secteur hospitalier privé;vol_ch;2506548213.0
+2021;4;p12250;Séjours - SMR dans le secteur hospitalier privé;vol_pap;2096077461.0
+2021;3;p12300;Médicaments en sus dans le secteur hospitalier privé;i_prix;51.41
+2021;3;p12300;Médicaments en sus dans le secteur hospitalier privé;tc_prix;-3.76
+2021;3;p12300;Médicaments en sus dans le secteur hospitalier privé;tc_val;20.8
+2021;3;p12300;Médicaments en sus dans le secteur hospitalier privé;tc_vol;25.52
+2021;3;p12300;Médicaments en sus dans le secteur hospitalier privé;valeur;668555000.0
+2021;3;p12300;Médicaments en sus dans le secteur hospitalier privé;vol_ch;1300457882.0
+2021;3;p12300;Médicaments en sus dans le secteur hospitalier privé;vol_pap;694669894.0
+2021;3;p12400;Honoraires dans le secteur hospitalier privé;i_prix;106.06
+2021;3;p12400;Honoraires dans le secteur hospitalier privé;tc_prix;-0.48
+2021;3;p12400;Honoraires dans le secteur hospitalier privé;tc_val;31.56
+2021;3;p12400;Honoraires dans le secteur hospitalier privé;tc_vol;32.2
+2021;3;p12400;Honoraires dans le secteur hospitalier privé;valeur;5958650000.0
+2021;3;p12400;Honoraires dans le secteur hospitalier privé;vol_ch;5618418326.0
+2021;3;p12400;Honoraires dans le secteur hospitalier privé;vol_pap;5987225686.0
+2021;4;p12410;Soins de médecins et sages-femmes dans le secteur hospitalier privé;i_prix;110.26
+2021;4;p12410;Soins de médecins et sages-femmes dans le secteur hospitalier privé;tc_prix;0.77
+2021;4;p12410;Soins de médecins et sages-femmes dans le secteur hospitalier privé;tc_val;27.65
+2021;4;p12410;Soins de médecins et sages-femmes dans le secteur hospitalier privé;tc_vol;26.68
+2021;4;p12410;Soins de médecins et sages-femmes dans le secteur hospitalier privé;valeur;5039123000.0
+2021;4;p12410;Soins de médecins et sages-femmes dans le secteur hospitalier privé;vol_ch;4570161320.0
+2021;4;p12410;Soins de médecins et sages-femmes dans le secteur hospitalier privé;vol_pap;5000812362.0
+2021;5;p12411;Soins de médecins généralistes dans le secteur hospitalier privé;i_prix;112.12
+2021;5;p12411;Soins de médecins généralistes dans le secteur hospitalier privé;tc_prix;0.06
+2021;5;p12411;Soins de médecins généralistes dans le secteur hospitalier privé;tc_val;51.0
+2021;5;p12411;Soins de médecins généralistes dans le secteur hospitalier privé;tc_vol;50.91
+2021;5;p12411;Soins de médecins généralistes dans le secteur hospitalier privé;valeur;366541000.0
+2021;5;p12411;Soins de médecins généralistes dans le secteur hospitalier privé;vol_ch;326914837.0
+2021;5;p12411;Soins de médecins généralistes dans le secteur hospitalier privé;vol_pap;366321684.0
+2021;5;p12412;Soins de médecins spécialistes dans le secteur hospitalier privé;i_prix;110.12
+2021;5;p12412;Soins de médecins spécialistes dans le secteur hospitalier privé;tc_prix;0.82
+2021;5;p12412;Soins de médecins spécialistes dans le secteur hospitalier privé;tc_val;25.84
+2021;5;p12412;Soins de médecins spécialistes dans le secteur hospitalier privé;tc_vol;24.81
+2021;5;p12412;Soins de médecins spécialistes dans le secteur hospitalier privé;valeur;4661648000.0
+2021;5;p12412;Soins de médecins spécialistes dans le secteur hospitalier privé;vol_ch;4233200473.0
+2021;5;p12412;Soins de médecins spécialistes dans le secteur hospitalier privé;vol_pap;4623577656.0
+2021;5;p12413;Soins de sages-femmes dans le secteur hospitalier privé;i_prix;114.16
+2021;5;p12413;Soins de sages-femmes dans le secteur hospitalier privé;tc_prix;0.19
+2021;5;p12413;Soins de sages-femmes dans le secteur hospitalier privé;tc_val;3865.96
+2021;5;p12413;Soins de sages-femmes dans le secteur hospitalier privé;tc_vol;3858.35
+2021;5;p12413;Soins de sages-femmes dans le secteur hospitalier privé;valeur;10934000.0
+2021;5;p12413;Soins de sages-femmes dans le secteur hospitalier privé;vol_ch;9578014.0
+2021;5;p12413;Soins de sages-femmes dans le secteur hospitalier privé;vol_pap;10913022.0
+2021;4;p12420;Soins dentaires dans le secteur hospitalier privé;i_prix;109.39
+2021;4;p12420;Soins dentaires dans le secteur hospitalier privé;tc_prix;2.37
+2021;4;p12420;Soins dentaires dans le secteur hospitalier privé;tc_val;14.54
+2021;4;p12420;Soins dentaires dans le secteur hospitalier privé;tc_vol;11.89
+2021;4;p12420;Soins dentaires dans le secteur hospitalier privé;valeur;118817000.0
+2021;4;p12420;Soins dentaires dans le secteur hospitalier privé;vol_ch;108622301.0
+2021;4;p12420;Soins dentaires dans le secteur hospitalier privé;vol_pap;116062967.0
+2021;4;p12430;Activités de laboratoire de biologie médicale dans le secteur hospitalier privé;i_prix;73.49
+2021;4;p12430;Activités de laboratoire de biologie médicale dans le secteur hospitalier privé;tc_prix;-9.84
+2021;4;p12430;Activités de laboratoire de biologie médicale dans le secteur hospitalier privé;tc_val;71.03
+2021;4;p12430;Activités de laboratoire de biologie médicale dans le secteur hospitalier privé;tc_vol;89.69
+2021;4;p12430;Activités de laboratoire de biologie médicale dans le secteur hospitalier privé;valeur;642057000.0
+2021;4;p12430;Activités de laboratoire de biologie médicale dans le secteur hospitalier privé;vol_ch;873624034.0
+2021;4;p12430;Activités de laboratoire de biologie médicale dans le secteur hospitalier privé;vol_pap;712121651.0
+2021;4;p12440;Soins des auxiliaires médicaux dans le secteur hospitalier privé;i_prix;106.88
+2021;4;p12440;Soins des auxiliaires médicaux dans le secteur hospitalier privé;tc_prix;0.27
+2021;4;p12440;Soins des auxiliaires médicaux dans le secteur hospitalier privé;tc_val;54.81
+2021;4;p12440;Soins des auxiliaires médicaux dans le secteur hospitalier privé;tc_vol;54.4
+2021;4;p12440;Soins des auxiliaires médicaux dans le secteur hospitalier privé;valeur;158653000.0
+2021;4;p12440;Soins des auxiliaires médicaux dans le secteur hospitalier privé;vol_ch;148445394.0
+2021;4;p12440;Soins des auxiliaires médicaux dans le secteur hospitalier privé;vol_pap;158228706.0
+2021;5;p12441;Soins infirmiers dans le secteur hospitalier privé;i_prix;109.01
+2021;5;p12441;Soins infirmiers dans le secteur hospitalier privé;tc_prix;1.78
+2021;5;p12441;Soins infirmiers dans le secteur hospitalier privé;tc_val;24.68
+2021;5;p12441;Soins infirmiers dans le secteur hospitalier privé;tc_vol;22.49
+2021;5;p12441;Soins infirmiers dans le secteur hospitalier privé;valeur;14696000.0
+2021;5;p12441;Soins infirmiers dans le secteur hospitalier privé;vol_ch;13481708.0
+2021;5;p12441;Soins infirmiers dans le secteur hospitalier privé;vol_pap;14438755.0
+2021;5;p12442;Soins des kinésithérapeutes dans le secteur hospitalier privé;i_prix;106.58
+2021;5;p12442;Soins des kinésithérapeutes dans le secteur hospitalier privé;tc_prix;0.12
+2021;5;p12442;Soins des kinésithérapeutes dans le secteur hospitalier privé;tc_val;56.66
+2021;5;p12442;Soins des kinésithérapeutes dans le secteur hospitalier privé;tc_vol;56.47
+2021;5;p12442;Soins des kinésithérapeutes dans le secteur hospitalier privé;valeur;140482000.0
+2021;5;p12442;Soins des kinésithérapeutes dans le secteur hospitalier privé;vol_ch;131804157.0
+2021;5;p12442;Soins des kinésithérapeutes dans le secteur hospitalier privé;vol_pap;140315136.0
+2021;5;p12443;Soins des orthophonistes dans le secteur hospitalier privé;i_prix;109.88
+2021;5;p12443;Soins des orthophonistes dans le secteur hospitalier privé;tc_prix;0.01
+2021;5;p12443;Soins des orthophonistes dans le secteur hospitalier privé;tc_val;295.08
+2021;5;p12443;Soins des orthophonistes dans le secteur hospitalier privé;tc_vol;295.05
+2021;5;p12443;Soins des orthophonistes dans le secteur hospitalier privé;valeur;2820000.0
+2021;5;p12443;Soins des orthophonistes dans le secteur hospitalier privé;vol_ch;2566418.0
+2021;5;p12443;Soins des orthophonistes dans le secteur hospitalier privé;vol_pap;2819815.0
+2021;5;p12444;Soins des orthoptistes dans le secteur hospitalier privé;i_prix;152.96
+2021;5;p12444;Soins des orthoptistes dans le secteur hospitalier privé;tc_prix;0.0
+2021;5;p12444;Soins des orthoptistes dans le secteur hospitalier privé;tc_val;126.46
+2021;5;p12444;Soins des orthoptistes dans le secteur hospitalier privé;tc_vol;126.46
+2021;5;p12444;Soins des orthoptistes dans le secteur hospitalier privé;valeur;557000.0
+2021;5;p12444;Soins des orthoptistes dans le secteur hospitalier privé;vol_ch;364156.0
+2021;5;p12444;Soins des orthoptistes dans le secteur hospitalier privé;vol_pap;557000.0
+2021;5;p12445;Soins des pédicures-podologues dans le secteur hospitalier privé;i_prix;102.99
+2021;5;p12445;Soins des pédicures-podologues dans le secteur hospitalier privé;tc_prix;0.0
+2021;5;p12445;Soins des pédicures-podologues dans le secteur hospitalier privé;tc_val;70.25
+2021;5;p12445;Soins des pédicures-podologues dans le secteur hospitalier privé;tc_vol;70.25
+2021;5;p12445;Soins des pédicures-podologues dans le secteur hospitalier privé;valeur;98000.0
+2021;5;p12445;Soins des pédicures-podologues dans le secteur hospitalier privé;vol_ch;95155.0
+2021;5;p12445;Soins des pédicures-podologues dans le secteur hospitalier privé;vol_pap;98000.0
+2021;3;p12500;Cures thermales;i_prix;118.07
+2021;3;p12500;Cures thermales;tc_prix;1.3
+2021;3;p12500;Cures thermales;tc_val;76.7
+2021;3;p12500;Cures thermales;tc_vol;74.44
+2021;3;p12500;Cures thermales;valeur;218597000.0
+2021;3;p12500;Cures thermales;vol_ch;185149205.0
+2021;3;p12500;Cures thermales;vol_pap;215796958.0
+2021;1;p20000;Soins ambulatoires;i_prix;104.96
+2021;1;p20000;Soins ambulatoires;tc_prix;-1.65
+2021;1;p20000;Soins ambulatoires;tc_val;11.55
+2021;1;p20000;Soins ambulatoires;tc_vol;13.42
+2021;1;p20000;Soins ambulatoires;valeur;64580557000.0
+2021;1;p20000;Soins ambulatoires;vol_ch;61526349184.0
+2021;1;p20000;Soins ambulatoires;vol_pap;65662216257.0
+2021;2;p21000;Soins courants en ville;i_prix;109.98
+2021;2;p21000;Soins courants en ville;tc_prix;-1.22
+2021;2;p21000;Soins courants en ville;tc_val;11.17
+2021;2;p21000;Soins courants en ville;tc_vol;12.53
+2021;2;p21000;Soins courants en ville;valeur;49386908000.0
+2021;2;p21000;Soins courants en ville;vol_ch;44906577881.0
+2021;2;p21000;Soins courants en ville;vol_pap;49994690579.0
+2021;3;p21400;Centres de santé;i_prix;110.02
+2021;3;p21400;Centres de santé;tc_prix;-0.25
+2021;3;p21400;Centres de santé;tc_val;25.14
+2021;3;p21400;Centres de santé;tc_vol;25.46
+2021;3;p21400;Centres de santé;valeur;2903944000.0
+2021;3;p21400;Centres de santé;vol_ch;2639466352.0
+2021;3;p21400;Centres de santé;vol_pap;2911354486.0
+2021;4;p21411_p21110;Soins de médecins généralistes en centre de santé et libéral;i_prix;112.23
+2021;4;p21411_p21110;Soins de médecins généralistes en centre de santé et libéral;tc_prix;-1.61
+2021;4;p21411_p21110;Soins de médecins généralistes en centre de santé et libéral;tc_val;2.02
+2021;4;p21411_p21110;Soins de médecins généralistes en centre de santé et libéral;tc_vol;3.69
+2021;4;p21411_p21110;Soins de médecins généralistes en centre de santé et libéral;valeur;10361137000.0
+2021;4;p21411_p21110;Soins de médecins généralistes en centre de santé et libéral;vol_ch;9231976763.0
+2021;4;p21411_p21110;Soins de médecins généralistes en centre de santé et libéral;vol_pap;10530645603.0
+2021;4;p21412_p21120;Soins de médecins spécialistes en centre de santé et libéral;i_prix;110.31
+2021;4;p21412_p21120;Soins de médecins spécialistes en centre de santé et libéral;tc_prix;-4.16
+2021;4;p21412_p21120;Soins de médecins spécialistes en centre de santé et libéral;tc_val;13.07
+2021;4;p21412_p21120;Soins de médecins spécialistes en centre de santé et libéral;tc_vol;17.98
+2021;4;p21412_p21120;Soins de médecins spécialistes en centre de santé et libéral;valeur;9525705000.0
+2021;4;p21412_p21120;Soins de médecins spécialistes en centre de santé et libéral;vol_ch;8635248271.0
+2021;4;p21412_p21120;Soins de médecins spécialistes en centre de santé et libéral;vol_pap;9939050320.0
+2021;4;p21413_p21130;Soins de sages-femmes en centre de santé et libéral;i_prix;114.16
+2021;4;p21413_p21130;Soins de sages-femmes en centre de santé et libéral;tc_prix;-0.51
+2021;4;p21413_p21130;Soins de sages-femmes en centre de santé et libéral;tc_val;4.13
+2021;4;p21413_p21130;Soins de sages-femmes en centre de santé et libéral;tc_vol;4.67
+2021;4;p21413_p21130;Soins de sages-femmes en centre de santé et libéral;valeur;501424000.0
+2021;4;p21413_p21130;Soins de sages-femmes en centre de santé et libéral;vol_ch;439244173.0
+2021;4;p21413_p21130;Soins de sages-femmes en centre de santé et libéral;vol_pap;503997184.0
+2021;4;p21421_p21310;Soins dentaires conservateurs remboursables en centre de santé et libéral;i_prix;109.39
+2021;4;p21421_p21310;Soins dentaires conservateurs remboursables en centre de santé et libéral;tc_prix;2.37
+2021;4;p21421_p21310;Soins dentaires conservateurs remboursables en centre de santé et libéral;tc_val;-58.9
+2021;4;p21421_p21310;Soins dentaires conservateurs remboursables en centre de santé et libéral;tc_vol;-59.85
+2021;4;p21421_p21310;Soins dentaires conservateurs remboursables en centre de santé et libéral;valeur;4147961000.0
+2021;4;p21421_p21310;Soins dentaires conservateurs remboursables en centre de santé et libéral;vol_ch;3792058966.0
+2021;4;p21421_p21310;Soins dentaires conservateurs remboursables en centre de santé et libéral;vol_pap;4051816327.0
+2021;4;p21422_p21320;Soins dentaires prothétiques remboursables en centre de santé et libéral;i_prix;
+2021;4;p21422_p21320;Soins dentaires prothétiques remboursables en centre de santé et libéral;tc_prix;2.37
+2021;4;p21422_p21320;Soins dentaires prothétiques remboursables en centre de santé et libéral;tc_val;
+2021;4;p21422_p21320;Soins dentaires prothétiques remboursables en centre de santé et libéral;tc_vol;
+2021;4;p21422_p21320;Soins dentaires prothétiques remboursables en centre de santé et libéral;valeur;6914884000.0
+2021;4;p21422_p21320;Soins dentaires prothétiques remboursables en centre de santé et libéral;vol_ch;
+2021;4;p21422_p21320;Soins dentaires prothétiques remboursables en centre de santé et libéral;vol_pap;6754605430.0
+2021;4;p21423_p21330;Soins dentaires non remboursables en centre de santé et libéral;i_prix;109.39
+2021;4;p21423_p21330;Soins dentaires non remboursables en centre de santé et libéral;tc_prix;2.37
+2021;4;p21423_p21330;Soins dentaires non remboursables en centre de santé et libéral;tc_val;-35.52
+2021;4;p21423_p21330;Soins dentaires non remboursables en centre de santé et libéral;tc_vol;-37.01
+2021;4;p21423_p21330;Soins dentaires non remboursables en centre de santé et libéral;valeur;1009613000.0
+2021;4;p21423_p21330;Soins dentaires non remboursables en centre de santé et libéral;vol_ch;922986506.0
+2021;4;p21423_p21330;Soins dentaires non remboursables en centre de santé et libéral;vol_pap;986211403.0
+2021;4;p21424_p21340;Orthodontie remboursable en centre de santé et libéral;i_prix;
+2021;4;p21424_p21340;Orthodontie remboursable en centre de santé et libéral;tc_prix;2.37
+2021;4;p21424_p21340;Orthodontie remboursable en centre de santé et libéral;tc_val;
+2021;4;p21424_p21340;Orthodontie remboursable en centre de santé et libéral;tc_vol;
+2021;4;p21424_p21340;Orthodontie remboursable en centre de santé et libéral;valeur;1886988000.0
+2021;4;p21424_p21340;Orthodontie remboursable en centre de santé et libéral;vol_ch;
+2021;4;p21424_p21340;Orthodontie remboursable en centre de santé et libéral;vol_pap;1843249922.0
+2021;4;p21425_p21350;Contrats et assimilés dentaires en centre de santé et libéral;i_prix;111.27
+2021;4;p21425_p21350;Contrats et assimilés dentaires en centre de santé et libéral;tc_prix;-38.03
+2021;4;p21425_p21350;Contrats et assimilés dentaires en centre de santé et libéral;tc_val;-34.32
+2021;4;p21425_p21350;Contrats et assimilés dentaires en centre de santé et libéral;tc_vol;5.99
+2021;4;p21425_p21350;Contrats et assimilés dentaires en centre de santé et libéral;valeur;426642000.0
+2021;4;p21425_p21350;Contrats et assimilés dentaires en centre de santé et libéral;vol_ch;383431542.0
+2021;4;p21425_p21350;Contrats et assimilés dentaires en centre de santé et libéral;vol_pap;688467365.0
+2021;4;p21431_p21210;Soins infirmiers en centre de santé et libéral;i_prix;109.01
+2021;4;p21431_p21210;Soins infirmiers en centre de santé et libéral;tc_prix;0.71
+2021;4;p21431_p21210;Soins infirmiers en centre de santé et libéral;tc_val;2.62
+2021;4;p21431_p21210;Soins infirmiers en centre de santé et libéral;tc_vol;1.9
+2021;4;p21431_p21210;Soins infirmiers en centre de santé et libéral;valeur;6045822000.0
+2021;4;p21431_p21210;Soins infirmiers en centre de santé et libéral;vol_ch;5546136189.0
+2021;4;p21431_p21210;Soins infirmiers en centre de santé et libéral;vol_pap;6003298067.0
+2021;4;p21432_p21220;Soins des kinésithérapeutes en centre de santé et libéral;i_prix;106.59
+2021;4;p21432_p21220;Soins des kinésithérapeutes en centre de santé et libéral;tc_prix;-2.68
+2021;4;p21432_p21220;Soins des kinésithérapeutes en centre de santé et libéral;tc_val;17.96
+2021;4;p21432_p21220;Soins des kinésithérapeutes en centre de santé et libéral;tc_vol;21.2
+2021;4;p21432_p21220;Soins des kinésithérapeutes en centre de santé et libéral;valeur;5234530000.0
+2021;4;p21432_p21220;Soins des kinésithérapeutes en centre de santé et libéral;vol_ch;4910938581.0
+2021;4;p21432_p21220;Soins des kinésithérapeutes en centre de santé et libéral;vol_pap;5378450482.0
+2021;4;p21433_p21230;Soins des orthophonistes en centre de santé et libéral;i_prix;109.89
+2021;4;p21433_p21230;Soins des orthophonistes en centre de santé et libéral;tc_prix;-0.78
+2021;4;p21433_p21230;Soins des orthophonistes en centre de santé et libéral;tc_val;18.78
+2021;4;p21433_p21230;Soins des orthophonistes en centre de santé et libéral;tc_vol;19.71
+2021;4;p21433_p21230;Soins des orthophonistes en centre de santé et libéral;valeur;1133914000.0
+2021;4;p21433_p21230;Soins des orthophonistes en centre de santé et libéral;vol_ch;1031900454.0
+2021;4;p21433_p21230;Soins des orthophonistes en centre de santé et libéral;vol_pap;1142797673.0
+2021;4;p21434_p21240;Soins des orthoptistes en centre de santé et libéral;i_prix;152.96
+2021;4;p21434_p21240;Soins des orthoptistes en centre de santé et libéral;tc_prix;-0.6
+2021;4;p21434_p21240;Soins des orthoptistes en centre de santé et libéral;tc_val;33.22
+2021;4;p21434_p21240;Soins des orthoptistes en centre de santé et libéral;tc_vol;34.02
+2021;4;p21434_p21240;Soins des orthoptistes en centre de santé et libéral;valeur;310598000.0
+2021;4;p21434_p21240;Soins des orthoptistes en centre de santé et libéral;vol_ch;203060791.0
+2021;4;p21434_p21240;Soins des orthoptistes en centre de santé et libéral;vol_pap;312467679.0
+2021;4;p21435_p21250;Soins des pédicures-podologues en centre de santé et libéral;i_prix;102.99
+2021;4;p21435_p21250;Soins des pédicures-podologues en centre de santé et libéral;tc_prix;0.0
+2021;4;p21435_p21250;Soins des pédicures-podologues en centre de santé et libéral;tc_val;6.86
+2021;4;p21435_p21250;Soins des pédicures-podologues en centre de santé et libéral;tc_vol;6.86
+2021;4;p21435_p21250;Soins des pédicures-podologues en centre de santé et libéral;valeur;284842000.0
+2021;4;p21435_p21250;Soins des pédicures-podologues en centre de santé et libéral;vol_ch;276571508.0
+2021;4;p21435_p21250;Soins des pédicures-podologues en centre de santé et libéral;vol_pap;284842000.0
+2021;4;p21436_p21260;Soins des autres auxiliaires médicaux en centre de santé et libéral;i_prix;109.01
+2021;4;p21436_p21260;Soins des autres auxiliaires médicaux en centre de santé et libéral;tc_prix;1.78
+2021;4;p21436_p21260;Soins des autres auxiliaires médicaux en centre de santé et libéral;tc_val;25.85
+2021;4;p21436_p21260;Soins des autres auxiliaires médicaux en centre de santé et libéral;tc_vol;23.64
+2021;4;p21436_p21260;Soins des autres auxiliaires médicaux en centre de santé et libéral;valeur;1602848000.0
+2021;4;p21436_p21260;Soins des autres auxiliaires médicaux en centre de santé et libéral;vol_ch;1470408826.0
+2021;4;p21436_p21260;Soins des autres auxiliaires médicaux en centre de santé et libéral;vol_pap;1574791124.0
+2021;4;p2143X_p212X0;Soins des auxiliaires médicaux hors infirmiers et kinésithérapeutes en centre de santé et libéral;i_prix;111.26
+2021;4;p2143X_p212X0;Soins des auxiliaires médicaux hors infirmiers et kinésithérapeutes en centre de santé et libéral;tc_prix;0.52
+2021;4;p2143X_p212X0;Soins des auxiliaires médicaux hors infirmiers et kinésithérapeutes en centre de santé et libéral;tc_val;22.15
+2021;4;p2143X_p212X0;Soins des auxiliaires médicaux hors infirmiers et kinésithérapeutes en centre de santé et libéral;tc_vol;21.52
+2021;4;p2143X_p212X0;Soins des auxiliaires médicaux hors infirmiers et kinésithérapeutes en centre de santé et libéral;valeur;3332202000.0
+2021;4;p2143X_p212X0;Soins des auxiliaires médicaux hors infirmiers et kinésithérapeutes en centre de santé et libéral;vol_ch;2995050412.0
+2021;4;p2143X_p212X0;Soins des auxiliaires médicaux hors infirmiers et kinésithérapeutes en centre de santé et libéral;vol_pap;3314898476.0
+2021;2;p22000;Activités techniques et auxiliaires;i_prix;90.66
+2021;2;p22000;Activités techniques et auxiliaires;tc_prix;-3.02
+2021;2;p22000;Activités techniques et auxiliaires;tc_val;12.81
+2021;2;p22000;Activités techniques et auxiliaires;tc_vol;16.33
+2021;2;p22000;Activités techniques et auxiliaires;valeur;15193649000.0
+2021;2;p22000;Activités techniques et auxiliaires;vol_ch;16759341697.0
+2021;2;p22000;Activités techniques et auxiliaires;vol_pap;15667525678.0
+2021;3;p22100;Activités de laboratoire de biologie médicale;i_prix;73.49
+2021;3;p22100;Activités de laboratoire de biologie médicale;tc_prix;-10.05
+2021;3;p22100;Activités de laboratoire de biologie médicale;tc_val;4.75
+2021;3;p22100;Activités de laboratoire de biologie médicale;tc_vol;16.45
+2021;3;p22100;Activités de laboratoire de biologie médicale;valeur;4903060000.0
+2021;3;p22100;Activités de laboratoire de biologie médicale;vol_ch;6671386013.0
+2021;3;p22100;Activités de laboratoire de biologie médicale;vol_pap;5450570353.0
+2021;3;p22200;Imagerie médicale;i_prix;84.39
+2021;3;p22200;Imagerie médicale;tc_prix;-0.18
+2021;3;p22200;Imagerie médicale;tc_val;16.34
+2021;3;p22200;Imagerie médicale;tc_vol;16.55
+2021;3;p22200;Imagerie médicale;valeur;4641863000.0
+2021;3;p22200;Imagerie médicale;vol_ch;5500521085.0
+2021;3;p22200;Imagerie médicale;vol_pap;4650233030.0
+2021;4;p22210;Forfaits des centres d'imagerie;i_prix;80.78
+2021;4;p22210;Forfaits des centres d'imagerie;tc_prix;-0.02
+2021;4;p22210;Forfaits des centres d'imagerie;tc_val;28.91
+2021;4;p22210;Forfaits des centres d'imagerie;tc_vol;28.94
+2021;4;p22210;Forfaits des centres d'imagerie;valeur;1543880000.0
+2021;4;p22210;Forfaits des centres d'imagerie;vol_ch;1911160696.0
+2021;4;p22210;Forfaits des centres d'imagerie;vol_pap;1544243670.0
+2021;4;p22220;Honoraires en centre d'imagerie;i_prix;85.83
+2021;4;p22220;Honoraires en centre d'imagerie;tc_prix;-0.26
+2021;4;p22220;Honoraires en centre d'imagerie;tc_val;10.95
+2021;4;p22220;Honoraires en centre d'imagerie;tc_vol;11.24
+2021;4;p22220;Honoraires en centre d'imagerie;valeur;3097983000.0
+2021;4;p22220;Honoraires en centre d'imagerie;vol_ch;3609622816.0
+2021;4;p22220;Honoraires en centre d'imagerie;vol_pap;3105989360.0
+2021;3;p22300;Transports sanitaires;i_prix;119.26
+2021;3;p22300;Transports sanitaires;tc_prix;1.47
+2021;3;p22300;Transports sanitaires;tc_val;17.73
+2021;3;p22300;Transports sanitaires;tc_vol;16.02
+2021;3;p22300;Transports sanitaires;valeur;5648726000.0
+2021;3;p22300;Transports sanitaires;vol_ch;4736581282.0
+2021;3;p22300;Transports sanitaires;vol_pap;5566722295.0
+2021;4;p22310;VSL, ambulances et autres transports;i_prix;127.38
+2021;4;p22310;VSL, ambulances et autres transports;tc_prix;8.13
+2021;4;p22310;VSL, ambulances et autres transports;tc_val;18.68
+2021;4;p22310;VSL, ambulances et autres transports;tc_vol;9.75
+2021;4;p22310;VSL, ambulances et autres transports;valeur;3227941000.0
+2021;4;p22310;VSL, ambulances et autres transports;vol_ch;2534021201.0
+2021;4;p22310;VSL, ambulances et autres transports;vol_pap;2985140330.0
+2021;4;p22320;Taxi;i_prix;108.86
+2021;4;p22320;Taxi;tc_prix;-6.23
+2021;4;p22320;Taxi;tc_val;16.49
+2021;4;p22320;Taxi;tc_vol;24.23
+2021;4;p22320;Taxi;valeur;2420785000.0
+2021;4;p22320;Taxi;vol_ch;2223701710.0
+2021;4;p22320;Taxi;vol_pap;2581581965.0
+2021;1;p30000;Biens médicaux;i_prix;75.66
+2021;1;p30000;Biens médicaux;tc_prix;-5.35
+2021;1;p30000;Biens médicaux;tc_val;7.1
+2021;1;p30000;Biens médicaux;tc_vol;13.15
+2021;1;p30000;Biens médicaux;valeur;50607755000.0
+2021;1;p30000;Biens médicaux;vol_ch;66889068794.0
+2021;1;p30000;Biens médicaux;vol_pap;53468009368.0
+2021;2;p31000;Médicaments en ambulatoire;i_prix;68.5
+2021;2;p31000;Médicaments en ambulatoire;tc_prix;-1.99
+2021;2;p31000;Médicaments en ambulatoire;tc_val;3.5
+2021;2;p31000;Médicaments en ambulatoire;tc_vol;5.61
+2021;2;p31000;Médicaments en ambulatoire;valeur;30883118000.0
+2021;2;p31000;Médicaments en ambulatoire;vol_ch;45086050800.0
+2021;2;p31000;Médicaments en ambulatoire;vol_pap;31510841769.0
+2021;3;p31100;Médicaments remboursables en ambulatoire;i_prix;65.25
+2021;3;p31100;Médicaments remboursables en ambulatoire;tc_prix;-2.27
+2021;3;p31100;Médicaments remboursables en ambulatoire;tc_val;3.65
+2021;3;p31100;Médicaments remboursables en ambulatoire;tc_vol;6.05
+2021;3;p31100;Médicaments remboursables en ambulatoire;valeur;28527938000.0
+2021;3;p31100;Médicaments remboursables en ambulatoire;vol_ch;43720627272.0
+2021;3;p31100;Médicaments remboursables en ambulatoire;vol_pap;29189687358.0
+2021;3;p31200;Médicaments non remboursables en ambulatoire;i_prix;112.99
+2021;3;p31200;Médicaments non remboursables en ambulatoire;tc_prix;1.47
+2021;3;p31200;Médicaments non remboursables en ambulatoire;tc_val;1.81
+2021;3;p31200;Médicaments non remboursables en ambulatoire;tc_vol;0.34
+2021;3;p31200;Médicaments non remboursables en ambulatoire;valeur;2355180000.0
+2021;3;p31200;Médicaments non remboursables en ambulatoire;vol_ch;2084441503.0
+2021;3;p31200;Médicaments non remboursables en ambulatoire;vol_pap;2321154411.0
+2021;2;p32000;Dispositifs médicaux;i_prix;94.44
+2021;2;p32000;Dispositifs médicaux;tc_prix;-10.17
+2021;2;p32000;Dispositifs médicaux;tc_val;13.26
+2021;2;p32000;Dispositifs médicaux;tc_vol;26.07
+2021;2;p32000;Dispositifs médicaux;valeur;19724637000.0
+2021;2;p32000;Dispositifs médicaux;vol_ch;20885381005.0
+2021;2;p32000;Dispositifs médicaux;vol_pap;21957167599.0
+2021;3;p32100;Optique médicale;i_prix;103.92
+2021;3;p32100;Optique médicale;tc_prix;0.43
+2021;3;p32100;Optique médicale;tc_val;17.08
+2021;3;p32100;Optique médicale;tc_vol;16.58
+2021;3;p32100;Optique médicale;valeur;7568237000.0
+2021;3;p32100;Optique médicale;vol_ch;7282416426.0
+2021;3;p32100;Optique médicale;vol_pap;7535727019.0
+2021;4;p32110;Lentilles;i_prix;95.22
+2021;4;p32110;Lentilles;tc_prix;-1.46
+2021;4;p32110;Lentilles;tc_val;29.83
+2021;4;p32110;Lentilles;tc_vol;31.76
+2021;4;p32110;Lentilles;valeur;781474000.0
+2021;4;p32110;Lentilles;vol_ch;820705653.0
+2021;4;p32110;Lentilles;vol_pap;793054594.0
+2021;4;p32120;Montures;i_prix;103.53
+2021;4;p32120;Montures;tc_prix;0.85
+2021;4;p32120;Montures;tc_val;15.45
+2021;4;p32120;Montures;tc_vol;14.47
+2021;4;p32120;Montures;valeur;1915708000.0
+2021;4;p32120;Montures;vol_ch;1850406607.0
+2021;4;p32120;Montures;vol_pap;1899536998.0
+2021;4;p32130;Verres;i_prix;105.44
+2021;4;p32130;Verres;tc_prix;0.58
+2021;4;p32130;Verres;tc_val;15.9
+2021;4;p32130;Verres;tc_vol;15.24
+2021;4;p32130;Verres;valeur;4871055000.0
+2021;4;p32130;Verres;vol_ch;4619589260.0
+2021;4;p32130;Verres;vol_pap;4843135428.0
+2021;3;p32200;Audioprothèses;i_prix;96.14
+2021;3;p32200;Audioprothèses;tc_prix;-2.87
+2021;3;p32200;Audioprothèses;tc_val;68.74
+2021;3;p32200;Audioprothèses;tc_vol;73.72
+2021;3;p32200;Audioprothèses;valeur;2021264000.0
+2021;3;p32200;Audioprothèses;vol_ch;2102343586.0
+2021;3;p32200;Audioprothèses;vol_pap;2080894729.0
+2021;3;p32300;Dispositifs médicaux hors optique hors audioprothèses;i_prix;87.82
+2021;3;p32300;Dispositifs médicaux hors optique hors audioprothèses;tc_prix;-17.87
+2021;3;p32300;Dispositifs médicaux hors optique hors audioprothèses;tc_val;3.91
+2021;3;p32300;Dispositifs médicaux hors optique hors audioprothèses;tc_vol;26.52
+2021;3;p32300;Dispositifs médicaux hors optique hors audioprothèses;valeur;10135136000.0
+2021;3;p32300;Dispositifs médicaux hors optique hors audioprothèses;vol_ch;11540888475.0
+2021;3;p32300;Dispositifs médicaux hors optique hors audioprothèses;vol_pap;12340545850.0
+2021;4;p32310;Prothèses, orthèses;i_prix;99.61
+2021;4;p32310;Prothèses, orthèses;tc_prix;-0.57
+2021;4;p32310;Prothèses, orthèses;tc_val;15.71
+2021;4;p32310;Prothèses, orthèses;tc_vol;16.38
+2021;4;p32310;Prothèses, orthèses;valeur;2024653000.0
+2021;4;p32310;Prothèses, orthèses;vol_ch;2032643545.0
+2021;4;p32310;Prothèses, orthèses;vol_pap;2036324079.0
+2021;4;p32320;VPH;i_prix;101.34
+2021;4;p32320;VPH;tc_prix;-0.06
+2021;4;p32320;VPH;tc_val;13.35
+2021;4;p32320;VPH;tc_vol;13.41
+2021;4;p32320;VPH;valeur;549789000.0
+2021;4;p32320;VPH;vol_ch;542495453.0
+2021;4;p32320;VPH;vol_pap;550098700.0
+2021;4;p32330;Autres DM durables;i_prix;99.17
+2021;4;p32330;Autres DM durables;tc_prix;-0.68
+2021;4;p32330;Autres DM durables;tc_val;5.45
+2021;4;p32330;Autres DM durables;tc_vol;6.17
+2021;4;p32330;Autres DM durables;valeur;4254951000.0
+2021;4;p32330;Autres DM durables;vol_ch;4290640490.0
+2021;4;p32330;Autres DM durables;vol_pap;4283926756.0
+2021;4;p32340;DM non-durables;i_prix;73.81
+2021;4;p32340;DM non-durables;tc_prix;-39.57
+2021;4;p32340;DM non-durables;tc_val;-5.13
+2021;4;p32340;DM non-durables;tc_vol;56.99
+2021;4;p32340;DM non-durables;valeur;3305743000.0
+2021;4;p32340;DM non-durables;vol_ch;4478611020.0
+2021;4;p32340;DM non-durables;vol_pap;5470196314.0
+2021;5;p32341;Masques;i_prix;
+2021;5;p32341;Masques;tc_prix;-82.0
+2021;5;p32341;Masques;tc_val;-39.57
+2021;5;p32341;Masques;tc_vol;235.73
+2021;5;p32341;Masques;valeur;475313000.0
+2021;5;p32341;Masques;vol_ch;
+2021;5;p32341;Masques;vol_pap;2640627778.0
+2021;5;p32342;Matériels médico-chirurgical non-durables;i_prix;
+2021;5;p32342;Matériels médico-chirurgical non-durables;tc_prix;-0.68
+2021;5;p32342;Matériels médico-chirurgical non-durables;tc_val;
+2021;5;p32342;Matériels médico-chirurgical non-durables;tc_vol;
+2021;5;p32342;Matériels médico-chirurgical non-durables;valeur;24053000.0
+2021;5;p32342;Matériels médico-chirurgical non-durables;vol_ch;
+2021;5;p32342;Matériels médico-chirurgical non-durables;vol_pap;24216798.0
+2021;5;p32343;Nutriments;i_prix;104.25
+2021;5;p32343;Nutriments;tc_prix;-0.3
+2021;5;p32343;Nutriments;tc_val;4.61
+2021;5;p32343;Nutriments;tc_vol;4.92
+2021;5;p32343;Nutriments;valeur;525069000.0
+2021;5;p32343;Nutriments;vol_ch;503682206.0
+2021;5;p32343;Nutriments;vol_pap;526641296.0
+2021;5;p32344;Produits pharmaceutiques non-durables;i_prix;104.1
+2021;5;p32344;Produits pharmaceutiques non-durables;tc_prix;0.11
+2021;5;p32344;Produits pharmaceutiques non-durables;tc_val;3.89
+2021;5;p32344;Produits pharmaceutiques non-durables;tc_vol;3.77
+2021;5;p32344;Produits pharmaceutiques non-durables;valeur;2281308000.0
+2021;5;p32344;Produits pharmaceutiques non-durables;vol_ch;2191417731.0
+2021;5;p32344;Produits pharmaceutiques non-durables;vol_pap;2278710443.0
+2022;0;p00000;Consommation de soins et de biens médicaux (CSBM);i_prix;105.23
+2022;0;p00000;Consommation de soins et de biens médicaux (CSBM);tc_prix;1.99
+2022;0;p00000;Consommation de soins et de biens médicaux (CSBM);tc_val;3.97
+2022;0;p00000;Consommation de soins et de biens médicaux (CSBM);tc_vol;1.94
+2022;0;p00000;Consommation de soins et de biens médicaux (CSBM);valeur;229854719000.0
+2022;0;p00000;Consommation de soins et de biens médicaux (CSBM);vol_ch;218440086354.0
+2022;0;p00000;Consommation de soins et de biens médicaux (CSBM);vol_pap;225363632920.0
+2022;1;p10000;Soins hospitaliers;i_prix;125.88
+2022;1;p10000;Soins hospitaliers;tc_prix;4.7
+2022;1;p10000;Soins hospitaliers;tc_val;4.37
+2022;1;p10000;Soins hospitaliers;tc_vol;-0.31
+2022;1;p10000;Soins hospitaliers;valeur;110516568000.0
+2022;1;p10000;Soins hospitaliers;vol_ch;87797471989.0
+2022;1;p10000;Soins hospitaliers;vol_pap;105554756873.0
+2022;2;p11000;Soins hospitaliers publics;i_prix;133.36
+2022;2;p11000;Soins hospitaliers publics;tc_prix;6.05
+2022;2;p11000;Soins hospitaliers publics;tc_val;4.66
+2022;2;p11000;Soins hospitaliers publics;tc_vol;-1.31
+2022;2;p11000;Soins hospitaliers publics;valeur;85539413000.0
+2022;2;p11000;Soins hospitaliers publics;vol_ch;64143974863.0
+2022;2;p11000;Soins hospitaliers publics;vol_pap;80659337660.0
+2022;2;p12000;Soins hospitaliers privés;i_prix;103.29
+2022;2;p12000;Soins hospitaliers privés;tc_prix;0.33
+2022;2;p12000;Soins hospitaliers privés;tc_val;3.42
+2022;2;p12000;Soins hospitaliers privés;tc_vol;3.08
+2022;2;p12000;Soins hospitaliers privés;valeur;24977155000.0
+2022;2;p12000;Soins hospitaliers privés;vol_ch;24181604499.0
+2022;2;p12000;Soins hospitaliers privés;vol_pap;24895419213.0
+2022;3;p12100;Dispositifs médicaux en sus dans le secteur hospitalier privé;i_prix;76.39
+2022;3;p12100;Dispositifs médicaux en sus dans le secteur hospitalier privé;tc_prix;-2.51
+2022;3;p12100;Dispositifs médicaux en sus dans le secteur hospitalier privé;tc_val;6.06
+2022;3;p12100;Dispositifs médicaux en sus dans le secteur hospitalier privé;tc_vol;8.78
+2022;3;p12100;Dispositifs médicaux en sus dans le secteur hospitalier privé;valeur;913565000.0
+2022;3;p12100;Dispositifs médicaux en sus dans le secteur hospitalier privé;vol_ch;1195903416.0
+2022;3;p12100;Dispositifs médicaux en sus dans le secteur hospitalier privé;vol_pap;937039103.0
+2022;3;p12200;Séjours, séances et dotations dans le secteur hospitalier privé;i_prix;106.37
+2022;3;p12200;Séjours, séances et dotations dans le secteur hospitalier privé;tc_prix;0.66
+2022;3;p12200;Séjours, séances et dotations dans le secteur hospitalier privé;tc_val;2.72
+2022;3;p12200;Séjours, séances et dotations dans le secteur hospitalier privé;tc_vol;2.04
+2022;3;p12200;Séjours, séances et dotations dans le secteur hospitalier privé;valeur;16890231000.0
+2022;3;p12200;Séjours, séances et dotations dans le secteur hospitalier privé;vol_ch;15879182841.0
+2022;3;p12200;Séjours, séances et dotations dans le secteur hospitalier privé;vol_pap;16779436927.0
+2022;4;p12210;Séjours - HAD dans le secteur hospitalier privé;i_prix;164.23
+2022;4;p12210;Séjours - HAD dans le secteur hospitalier privé;tc_prix;5.17
+2022;4;p12210;Séjours - HAD dans le secteur hospitalier privé;tc_val;6.88
+2022;4;p12210;Séjours - HAD dans le secteur hospitalier privé;tc_vol;1.63
+2022;4;p12210;Séjours - HAD dans le secteur hospitalier privé;valeur;917992000.0
+2022;4;p12210;Séjours - HAD dans le secteur hospitalier privé;vol_ch;558952733.0
+2022;4;p12210;Séjours - HAD dans le secteur hospitalier privé;vol_pap;872893780.0
+2022;4;p12220;Séjours - MCO dans le secteur hospitalier privé;i_prix;108.74
+2022;4;p12220;Séjours - MCO dans le secteur hospitalier privé;tc_prix;1.25
+2022;4;p12220;Séjours - MCO dans le secteur hospitalier privé;tc_val;-0.27
+2022;4;p12220;Séjours - MCO dans le secteur hospitalier privé;tc_vol;-1.5
+2022;4;p12220;Séjours - MCO dans le secteur hospitalier privé;valeur;10894403000.0
+2022;4;p12220;Séjours - MCO dans le secteur hospitalier privé;vol_ch;10019137109.0
+2022;4;p12220;Séjours - MCO dans le secteur hospitalier privé;vol_pap;10759521443.0
+2022;4;p12230;Séances - Dialyse dans le secteur hospitalier privé;i_prix;105.68
+2022;4;p12230;Séances - Dialyse dans le secteur hospitalier privé;tc_prix;0.76
+2022;4;p12230;Séances - Dialyse dans le secteur hospitalier privé;tc_val;3.66
+2022;4;p12230;Séances - Dialyse dans le secteur hospitalier privé;tc_vol;2.87
+2022;4;p12230;Séances - Dialyse dans le secteur hospitalier privé;valeur;1451251000.0
+2022;4;p12230;Séances - Dialyse dans le secteur hospitalier privé;vol_ch;1373206426.0
+2022;4;p12230;Séances - Dialyse dans le secteur hospitalier privé;vol_pap;1440236498.0
+2022;4;p12240;Séjours - PSY dans le secteur hospitalier privé;i_prix;95.8
+2022;4;p12240;Séjours - PSY dans le secteur hospitalier privé;tc_prix;-1.06
+2022;4;p12240;Séjours - PSY dans le secteur hospitalier privé;tc_val;3.86
+2022;4;p12240;Séjours - PSY dans le secteur hospitalier privé;tc_vol;4.98
+2022;4;p12240;Séjours - PSY dans le secteur hospitalier privé;valeur;990135000.0
+2022;4;p12240;Séjours - PSY dans le secteur hospitalier privé;vol_ch;1033517016.0
+2022;4;p12240;Séjours - PSY dans le secteur hospitalier privé;vol_pap;1000782407.0
+2022;4;p12250;Séjours - SMR dans le secteur hospitalier privé;i_prix;89.69
+2022;4;p12250;Séjours - SMR dans le secteur hospitalier privé;tc_prix;-2.57
+2022;4;p12250;Séjours - SMR dans le secteur hospitalier privé;tc_val;14.25
+2022;4;p12250;Séjours - SMR dans le secteur hospitalier privé;tc_vol;17.27
+2022;4;p12250;Séjours - SMR dans le secteur hospitalier privé;valeur;2636450000.0
+2022;4;p12250;Séjours - SMR dans le secteur hospitalier privé;vol_ch;2939360186.0
+2022;4;p12250;Séjours - SMR dans le secteur hospitalier privé;vol_pap;2706002798.0
+2022;3;p12300;Médicaments en sus dans le secteur hospitalier privé;i_prix;49.57
+2022;3;p12300;Médicaments en sus dans le secteur hospitalier privé;tc_prix;-3.57
+2022;3;p12300;Médicaments en sus dans le secteur hospitalier privé;tc_val;7.55
+2022;3;p12300;Médicaments en sus dans le secteur hospitalier privé;tc_vol;11.53
+2022;3;p12300;Médicaments en sus dans le secteur hospitalier privé;valeur;719005000.0
+2022;3;p12300;Médicaments en sus dans le secteur hospitalier privé;vol_ch;1450440987.0
+2022;3;p12300;Médicaments en sus dans le secteur hospitalier privé;vol_pap;745660115.0
+2022;3;p12400;Honoraires dans le secteur hospitalier privé;i_prix;106.34
+2022;3;p12400;Honoraires dans le secteur hospitalier privé;tc_prix;0.27
+2022;3;p12400;Honoraires dans le secteur hospitalier privé;tc_val;3.3
+2022;3;p12400;Honoraires dans le secteur hospitalier privé;tc_vol;3.02
+2022;3;p12400;Honoraires dans le secteur hospitalier privé;valeur;6155509000.0
+2022;3;p12400;Honoraires dans le secteur hospitalier privé;vol_ch;5788306010.0
+2022;3;p12400;Honoraires dans le secteur hospitalier privé;vol_pap;6138825485.0
+2022;4;p12410;Soins de médecins et sages-femmes dans le secteur hospitalier privé;i_prix;112.21
+2022;4;p12410;Soins de médecins et sages-femmes dans le secteur hospitalier privé;tc_prix;1.77
+2022;4;p12410;Soins de médecins et sages-femmes dans le secteur hospitalier privé;tc_val;4.53
+2022;4;p12410;Soins de médecins et sages-femmes dans le secteur hospitalier privé;tc_vol;2.72
+2022;4;p12410;Soins de médecins et sages-femmes dans le secteur hospitalier privé;valeur;5267539000.0
+2022;4;p12410;Soins de médecins et sages-femmes dans le secteur hospitalier privé;vol_ch;4694360421.0
+2022;4;p12410;Soins de médecins et sages-femmes dans le secteur hospitalier privé;vol_pap;5176066644.0
+2022;5;p12411;Soins de médecins généralistes dans le secteur hospitalier privé;i_prix;112.83
+2022;5;p12411;Soins de médecins généralistes dans le secteur hospitalier privé;tc_prix;0.63
+2022;5;p12411;Soins de médecins généralistes dans le secteur hospitalier privé;tc_val;3.91
+2022;5;p12411;Soins de médecins généralistes dans le secteur hospitalier privé;tc_vol;3.26
+2022;5;p12411;Soins de médecins généralistes dans le secteur hospitalier privé;valeur;380879000.0
+2022;5;p12411;Soins de médecins généralistes dans le secteur hospitalier privé;vol_ch;337579151.0
+2022;5;p12411;Soins de médecins généralistes dans le secteur hospitalier privé;vol_pap;378497963.0
+2022;5;p12412;Soins de médecins spécialistes dans le secteur hospitalier privé;i_prix;112.17
+2022;5;p12412;Soins de médecins spécialistes dans le secteur hospitalier privé;tc_prix;1.86
+2022;5;p12412;Soins de médecins spécialistes dans le secteur hospitalier privé;tc_val;4.62
+2022;5;p12412;Soins de médecins spécialistes dans le secteur hospitalier privé;tc_vol;2.71
+2022;5;p12412;Soins de médecins spécialistes dans le secteur hospitalier privé;valeur;4877110000.0
+2022;5;p12412;Soins de médecins spécialistes dans le secteur hospitalier privé;vol_ch;4347987012.0
+2022;5;p12412;Soins de médecins spécialistes dans le secteur hospitalier privé;vol_pap;4788052229.0
+2022;5;p12413;Soins de sages-femmes dans le secteur hospitalier privé;i_prix;114.56
+2022;5;p12413;Soins de sages-femmes dans le secteur hospitalier privé;tc_prix;0.35
+2022;5;p12413;Soins de sages-femmes dans le secteur hospitalier privé;tc_val;-12.66
+2022;5;p12413;Soins de sages-femmes dans le secteur hospitalier privé;tc_vol;-12.96
+2022;5;p12413;Soins de sages-femmes dans le secteur hospitalier privé;valeur;9550000.0
+2022;5;p12413;Soins de sages-femmes dans le secteur hospitalier privé;vol_ch;8336265.0
+2022;5;p12413;Soins de sages-femmes dans le secteur hospitalier privé;vol_pap;9516453.0
+2022;4;p12420;Soins dentaires dans le secteur hospitalier privé;i_prix;110.73
+2022;4;p12420;Soins dentaires dans le secteur hospitalier privé;tc_prix;1.23
+2022;4;p12420;Soins dentaires dans le secteur hospitalier privé;tc_val;2.8
+2022;4;p12420;Soins dentaires dans le secteur hospitalier privé;tc_vol;1.55
+2022;4;p12420;Soins dentaires dans le secteur hospitalier privé;valeur;122149000.0
+2022;4;p12420;Soins dentaires dans le secteur hospitalier privé;vol_ch;110308851.0
+2022;4;p12420;Soins dentaires dans le secteur hospitalier privé;vol_pap;120661840.0
+2022;4;p12430;Activités de laboratoire de biologie médicale dans le secteur hospitalier privé;i_prix;65.21
+2022;4;p12430;Activités de laboratoire de biologie médicale dans le secteur hospitalier privé;tc_prix;-11.27
+2022;4;p12430;Activités de laboratoire de biologie médicale dans le secteur hospitalier privé;tc_val;-6.08
+2022;4;p12430;Activités de laboratoire de biologie médicale dans le secteur hospitalier privé;tc_vol;5.85
+2022;4;p12430;Activités de laboratoire de biologie médicale dans le secteur hospitalier privé;valeur;603045000.0
+2022;4;p12430;Activités de laboratoire de biologie médicale dans le secteur hospitalier privé;vol_ch;924762536.0
+2022;4;p12430;Activités de laboratoire de biologie médicale dans le secteur hospitalier privé;vol_pap;679640482.0
+2022;4;p12440;Soins des auxiliaires médicaux dans le secteur hospitalier privé;i_prix;107.09
+2022;4;p12440;Soins des auxiliaires médicaux dans le secteur hospitalier privé;tc_prix;0.2
+2022;4;p12440;Soins des auxiliaires médicaux dans le secteur hospitalier privé;tc_val;2.6
+2022;4;p12440;Soins des auxiliaires médicaux dans le secteur hospitalier privé;tc_vol;2.4
+2022;4;p12440;Soins des auxiliaires médicaux dans le secteur hospitalier privé;valeur;162776000.0
+2022;4;p12440;Soins des auxiliaires médicaux dans le secteur hospitalier privé;vol_ch;152004197.0
+2022;4;p12440;Soins des auxiliaires médicaux dans le secteur hospitalier privé;vol_pap;162456518.0
+2022;5;p12441;Soins infirmiers dans le secteur hospitalier privé;i_prix;109.78
+2022;5;p12441;Soins infirmiers dans le secteur hospitalier privé;tc_prix;0.71
+2022;5;p12441;Soins infirmiers dans le secteur hospitalier privé;tc_val;-1.76
+2022;5;p12441;Soins infirmiers dans le secteur hospitalier privé;tc_vol;-2.44
+2022;5;p12441;Soins infirmiers dans le secteur hospitalier privé;valeur;14438000.0
+2022;5;p12441;Soins infirmiers dans le secteur hospitalier privé;vol_ch;13152202.0
+2022;5;p12441;Soins infirmiers dans le secteur hospitalier privé;vol_pap;14336816.0
+2022;5;p12442;Soins des kinésithérapeutes dans le secteur hospitalier privé;i_prix;106.74
+2022;5;p12442;Soins des kinésithérapeutes dans le secteur hospitalier privé;tc_prix;0.14
+2022;5;p12442;Soins des kinésithérapeutes dans le secteur hospitalier privé;tc_val;3.01
+2022;5;p12442;Soins des kinésithérapeutes dans le secteur hospitalier privé;tc_vol;2.86
+2022;5;p12442;Soins des kinésithérapeutes dans le secteur hospitalier privé;valeur;144704000.0
+2022;5;p12442;Soins des kinésithérapeutes dans le secteur hospitalier privé;vol_ch;135573076.0
+2022;5;p12442;Soins des kinésithérapeutes dans le secteur hospitalier privé;vol_pap;144499060.0
+2022;5;p12443;Soins des orthophonistes dans le secteur hospitalier privé;i_prix;110.38
+2022;5;p12443;Soins des orthophonistes dans le secteur hospitalier privé;tc_prix;0.45
+2022;5;p12443;Soins des orthophonistes dans le secteur hospitalier privé;tc_val;4.75
+2022;5;p12443;Soins des orthophonistes dans le secteur hospitalier privé;tc_vol;4.28
+2022;5;p12443;Soins des orthophonistes dans le secteur hospitalier privé;valeur;2954000.0
+2022;5;p12443;Soins des orthophonistes dans le secteur hospitalier privé;vol_ch;2676212.0
+2022;5;p12443;Soins des orthophonistes dans le secteur hospitalier privé;vol_pap;2940642.0
+2022;5;p12444;Soins des orthoptistes dans le secteur hospitalier privé;i_prix;152.96
+2022;5;p12444;Soins des orthoptistes dans le secteur hospitalier privé;tc_prix;0.0
+2022;5;p12444;Soins des orthoptistes dans le secteur hospitalier privé;tc_val;0.54
+2022;5;p12444;Soins des orthoptistes dans le secteur hospitalier privé;tc_vol;0.54
+2022;5;p12444;Soins des orthoptistes dans le secteur hospitalier privé;valeur;560000.0
+2022;5;p12444;Soins des orthoptistes dans le secteur hospitalier privé;vol_ch;366117.0
+2022;5;p12444;Soins des orthoptistes dans le secteur hospitalier privé;vol_pap;560000.0
+2022;5;p12445;Soins des pédicures-podologues dans le secteur hospitalier privé;i_prix;102.99
+2022;5;p12445;Soins des pédicures-podologues dans le secteur hospitalier privé;tc_prix;0.0
+2022;5;p12445;Soins des pédicures-podologues dans le secteur hospitalier privé;tc_val;22.45
+2022;5;p12445;Soins des pédicures-podologues dans le secteur hospitalier privé;tc_vol;22.45
+2022;5;p12445;Soins des pédicures-podologues dans le secteur hospitalier privé;valeur;120000.0
+2022;5;p12445;Soins des pédicures-podologues dans le secteur hospitalier privé;vol_ch;116516.0
+2022;5;p12445;Soins des pédicures-podologues dans le secteur hospitalier privé;vol_pap;120000.0
+2022;3;p12500;Cures thermales;i_prix;119.82
+2022;3;p12500;Cures thermales;tc_prix;1.49
+2022;3;p12500;Cures thermales;tc_val;36.71
+2022;3;p12500;Cures thermales;tc_vol;34.7
+2022;3;p12500;Cures thermales;valeur;298845000.0
+2022;3;p12500;Cures thermales;vol_ch;249402266.0
+2022;3;p12500;Cures thermales;vol_pap;294457582.0
+2022;1;p20000;Soins ambulatoires;i_prix;105.03
+2022;1;p20000;Soins ambulatoires;tc_prix;0.06
+2022;1;p20000;Soins ambulatoires;tc_val;3.8
+2022;1;p20000;Soins ambulatoires;tc_vol;3.74
+2022;1;p20000;Soins ambulatoires;valeur;67037830000.0
+2022;1;p20000;Soins ambulatoires;vol_ch;63827863325.0
+2022;1;p20000;Soins ambulatoires;vol_pap;66996319793.0
+2022;2;p21000;Soins courants en ville;i_prix;111.01
+2022;2;p21000;Soins courants en ville;tc_prix;0.94
+2022;2;p21000;Soins courants en ville;tc_val;3.81
+2022;2;p21000;Soins courants en ville;tc_vol;2.84
+2022;2;p21000;Soins courants en ville;valeur;51268351000.0
+2022;2;p21000;Soins courants en ville;vol_ch;46182536392.0
+2022;2;p21000;Soins courants en ville;vol_pap;50790168916.0
+2022;3;p21400;Centres de santé;i_prix;111.28
+2022;3;p21400;Centres de santé;tc_prix;1.14
+2022;3;p21400;Centres de santé;tc_val;12.19
+2022;3;p21400;Centres de santé;tc_vol;10.92
+2022;3;p21400;Centres de santé;valeur;3257864000.0
+2022;3;p21400;Centres de santé;vol_ch;2927732830.0
+2022;3;p21400;Centres de santé;vol_pap;3221095120.0
+2022;4;p21411_p21110;Soins de médecins généralistes en centre de santé et libéral;i_prix;112.82
+2022;4;p21411_p21110;Soins de médecins généralistes en centre de santé et libéral;tc_prix;0.52
+2022;4;p21411_p21110;Soins de médecins généralistes en centre de santé et libéral;tc_val;4.02
+2022;4;p21411_p21110;Soins de médecins généralistes en centre de santé et libéral;tc_vol;3.48
+2022;4;p21411_p21110;Soins de médecins généralistes en centre de santé et libéral;valeur;10778012000.0
+2022;4;p21411_p21110;Soins de médecins généralistes en centre de santé et libéral;vol_ch;9553620678.0
+2022;4;p21411_p21110;Soins de médecins généralistes en centre de santé et libéral;vol_pap;10722121084.0
+2022;4;p21412_p21120;Soins de médecins spécialistes en centre de santé et libéral;i_prix;112.25
+2022;4;p21412_p21120;Soins de médecins spécialistes en centre de santé et libéral;tc_prix;1.76
+2022;4;p21412_p21120;Soins de médecins spécialistes en centre de santé et libéral;tc_val;5.11
+2022;4;p21412_p21120;Soins de médecins spécialistes en centre de santé et libéral;tc_vol;3.29
+2022;4;p21412_p21120;Soins de médecins spécialistes en centre de santé et libéral;valeur;10012330000.0
+2022;4;p21412_p21120;Soins de médecins spécialistes en centre de santé et libéral;vol_ch;8919696350.0
+2022;4;p21412_p21120;Soins de médecins spécialistes en centre de santé et libéral;vol_pap;9839485033.0
+2022;4;p21413_p21130;Soins de sages-femmes en centre de santé et libéral;i_prix;114.56
+2022;4;p21413_p21130;Soins de sages-femmes en centre de santé et libéral;tc_prix;0.35
+2022;4;p21413_p21130;Soins de sages-femmes en centre de santé et libéral;tc_val;7.1
+2022;4;p21413_p21130;Soins de sages-femmes en centre de santé et libéral;tc_vol;6.73
+2022;4;p21413_p21130;Soins de sages-femmes en centre de santé et libéral;valeur;537044000.0
+2022;4;p21413_p21130;Soins de sages-femmes en centre de santé et libéral;vol_ch;468796364.0
+2022;4;p21413_p21130;Soins de sages-femmes en centre de santé et libéral;vol_pap;535159627.0
+2022;4;p21421_p21310;Soins dentaires conservateurs remboursables en centre de santé et libéral;i_prix;110.73
+2022;4;p21421_p21310;Soins dentaires conservateurs remboursables en centre de santé et libéral;tc_prix;1.23
+2022;4;p21421_p21310;Soins dentaires conservateurs remboursables en centre de santé et libéral;tc_val;4.98
+2022;4;p21421_p21310;Soins dentaires conservateurs remboursables en centre de santé et libéral;tc_vol;3.71
+2022;4;p21421_p21310;Soins dentaires conservateurs remboursables en centre de santé et libéral;valeur;4354680000.0
+2022;4;p21421_p21310;Soins dentaires conservateurs remboursables en centre de santé et libéral;vol_ch;3932572092.0
+2022;4;p21421_p21310;Soins dentaires conservateurs remboursables en centre de santé et libéral;vol_pap;4301661923.0
+2022;4;p21422_p21320;Soins dentaires prothétiques remboursables en centre de santé et libéral;i_prix;
+2022;4;p21422_p21320;Soins dentaires prothétiques remboursables en centre de santé et libéral;tc_prix;1.23
+2022;4;p21422_p21320;Soins dentaires prothétiques remboursables en centre de santé et libéral;tc_val;-0.12
+2022;4;p21422_p21320;Soins dentaires prothétiques remboursables en centre de santé et libéral;tc_vol;-1.33
+2022;4;p21422_p21320;Soins dentaires prothétiques remboursables en centre de santé et libéral;valeur;6906819000.0
+2022;4;p21422_p21320;Soins dentaires prothétiques remboursables en centre de santé et libéral;vol_ch;
+2022;4;p21422_p21320;Soins dentaires prothétiques remboursables en centre de santé et libéral;vol_pap;6822728720.0
+2022;4;p21423_p21330;Soins dentaires non remboursables en centre de santé et libéral;i_prix;110.73
+2022;4;p21423_p21330;Soins dentaires non remboursables en centre de santé et libéral;tc_prix;1.23
+2022;4;p21423_p21330;Soins dentaires non remboursables en centre de santé et libéral;tc_val;2.84
+2022;4;p21423_p21330;Soins dentaires non remboursables en centre de santé et libéral;tc_vol;1.59
+2022;4;p21423_p21330;Soins dentaires non remboursables en centre de santé et libéral;valeur;1038275000.0
+2022;4;p21423_p21330;Soins dentaires non remboursables en centre de santé et libéral;vol_ch;937632912.0
+2022;4;p21423_p21330;Soins dentaires non remboursables en centre de santé et libéral;vol_pap;1025634038.0
+2022;4;p21424_p21340;Orthodontie remboursable en centre de santé et libéral;i_prix;
+2022;4;p21424_p21340;Orthodontie remboursable en centre de santé et libéral;tc_prix;1.23
+2022;4;p21424_p21340;Orthodontie remboursable en centre de santé et libéral;tc_val;6.02
+2022;4;p21424_p21340;Orthodontie remboursable en centre de santé et libéral;tc_vol;4.73
+2022;4;p21424_p21340;Orthodontie remboursable en centre de santé et libéral;valeur;2000525000.0
+2022;4;p21424_p21340;Orthodontie remboursable en centre de santé et libéral;vol_ch;
+2022;4;p21424_p21340;Orthodontie remboursable en centre de santé et libéral;vol_pap;1976168678.0
+2022;4;p21425_p21350;Contrats et assimilés dentaires en centre de santé et libéral;i_prix;112.57
+2022;4;p21425_p21350;Contrats et assimilés dentaires en centre de santé et libéral;tc_prix;1.17
+2022;4;p21425_p21350;Contrats et assimilés dentaires en centre de santé et libéral;tc_val;19.64
+2022;4;p21425_p21350;Contrats et assimilés dentaires en centre de santé et libéral;tc_vol;18.25
+2022;4;p21425_p21350;Contrats et assimilés dentaires en centre de santé et libéral;valeur;510415000.0
+2022;4;p21425_p21350;Contrats et assimilés dentaires en centre de santé et libéral;vol_ch;453418906.0
+2022;4;p21425_p21350;Contrats et assimilés dentaires en centre de santé et libéral;vol_pap;504516524.0
+2022;4;p21431_p21210;Soins infirmiers en centre de santé et libéral;i_prix;109.78
+2022;4;p21431_p21210;Soins infirmiers en centre de santé et libéral;tc_prix;0.7
+2022;4;p21431_p21210;Soins infirmiers en centre de santé et libéral;tc_val;0.63
+2022;4;p21431_p21210;Soins infirmiers en centre de santé et libéral;tc_vol;-0.07
+2022;4;p21431_p21210;Soins infirmiers en centre de santé et libéral;valeur;6084184000.0
+2022;4;p21431_p21210;Soins infirmiers en centre de santé et libéral;vol_ch;5542325144.0
+2022;4;p21431_p21210;Soins infirmiers en centre de santé et libéral;vol_pap;6041667594.0
+2022;4;p21432_p21220;Soins des kinésithérapeutes en centre de santé et libéral;i_prix;106.74
+2022;4;p21432_p21220;Soins des kinésithérapeutes en centre de santé et libéral;tc_prix;0.14
+2022;4;p21432_p21220;Soins des kinésithérapeutes en centre de santé et libéral;tc_val;4.54
+2022;4;p21432_p21220;Soins des kinésithérapeutes en centre de santé et libéral;tc_vol;4.39
+2022;4;p21432_p21220;Soins des kinésithérapeutes en centre de santé et libéral;valeur;5471922000.0
+2022;4;p21432_p21220;Soins des kinésithérapeutes en centre de santé et libéral;vol_ch;5126598253.0
+2022;4;p21432_p21220;Soins des kinésithérapeutes en centre de santé et libéral;vol_pap;5464399913.0
+2022;4;p21433_p21230;Soins des orthophonistes en centre de santé et libéral;i_prix;110.38
+2022;4;p21433_p21230;Soins des orthophonistes en centre de santé et libéral;tc_prix;0.45
+2022;4;p21433_p21230;Soins des orthophonistes en centre de santé et libéral;tc_val;1.37
+2022;4;p21433_p21230;Soins des orthophonistes en centre de santé et libéral;tc_vol;0.91
+2022;4;p21433_p21230;Soins des orthophonistes en centre de santé et libéral;valeur;1149407000.0
+2022;4;p21433_p21230;Soins des orthophonistes en centre de santé et libéral;vol_ch;1041315622.0
+2022;4;p21433_p21230;Soins des orthophonistes en centre de santé et libéral;vol_pap;1144259950.0
+2022;4;p21434_p21240;Soins des orthoptistes en centre de santé et libéral;i_prix;152.96
+2022;4;p21434_p21240;Soins des orthoptistes en centre de santé et libéral;tc_prix;0.0
+2022;4;p21434_p21240;Soins des orthoptistes en centre de santé et libéral;tc_val;13.66
+2022;4;p21434_p21240;Soins des orthoptistes en centre de santé et libéral;tc_vol;13.66
+2022;4;p21434_p21240;Soins des orthoptistes en centre de santé et libéral;valeur;353039000.0
+2022;4;p21434_p21240;Soins des orthoptistes en centre de santé et libéral;vol_ch;230808306.0
+2022;4;p21434_p21240;Soins des orthoptistes en centre de santé et libéral;vol_pap;353040081.0
+2022;4;p21435_p21250;Soins des pédicures-podologues en centre de santé et libéral;i_prix;102.99
+2022;4;p21435_p21250;Soins des pédicures-podologues en centre de santé et libéral;tc_prix;0.0
+2022;4;p21435_p21250;Soins des pédicures-podologues en centre de santé et libéral;tc_val;7.48
+2022;4;p21435_p21250;Soins des pédicures-podologues en centre de santé et libéral;tc_vol;7.48
+2022;4;p21435_p21250;Soins des pédicures-podologues en centre de santé et libéral;valeur;306159000.0
+2022;4;p21435_p21250;Soins des pédicures-podologues en centre de santé et libéral;vol_ch;297269561.0
+2022;4;p21435_p21250;Soins des pédicures-podologues en centre de santé et libéral;vol_pap;306159000.0
+2022;4;p21436_p21260;Soins des autres auxiliaires médicaux en centre de santé et libéral;i_prix;109.78
+2022;4;p21436_p21260;Soins des autres auxiliaires médicaux en centre de santé et libéral;tc_prix;0.71
+2022;4;p21436_p21260;Soins des autres auxiliaires médicaux en centre de santé et libéral;tc_val;10.15
+2022;4;p21436_p21260;Soins des autres auxiliaires médicaux en centre de santé et libéral;tc_vol;9.38
+2022;4;p21436_p21260;Soins des autres auxiliaires médicaux en centre de santé et libéral;valeur;1765540000.0
+2022;4;p21436_p21260;Soins des autres auxiliaires médicaux en centre de santé et libéral;vol_ch;1608307127.0
+2022;4;p21436_p21260;Soins des autres auxiliaires médicaux en centre de santé et libéral;vol_pap;1753166749.0
+2022;4;p2143X_p212X0;Soins des auxiliaires médicaux hors infirmiers et kinésithérapeutes en centre de santé et libéral;i_prix;111.8
+2022;4;p2143X_p212X0;Soins des auxiliaires médicaux hors infirmiers et kinésithérapeutes en centre de santé et libéral;tc_prix;0.49
+2022;4;p2143X_p212X0;Soins des auxiliaires médicaux hors infirmiers et kinésithérapeutes en centre de santé et libéral;tc_val;7.26
+2022;4;p2143X_p212X0;Soins des auxiliaires médicaux hors infirmiers et kinésithérapeutes en centre de santé et libéral;tc_vol;6.73
+2022;4;p2143X_p212X0;Soins des auxiliaires médicaux hors infirmiers et kinésithérapeutes en centre de santé et libéral;valeur;3574145000.0
+2022;4;p2143X_p212X0;Soins des auxiliaires médicaux hors infirmiers et kinésithérapeutes en centre de santé et libéral;vol_ch;3196767036.0
+2022;4;p2143X_p212X0;Soins des auxiliaires médicaux hors infirmiers et kinésithérapeutes en centre de santé et libéral;vol_pap;3556625781.0
+2022;2;p22000;Activités techniques et auxiliaires;i_prix;88.22
+2022;2;p22000;Activités techniques et auxiliaires;tc_prix;-2.69
+2022;2;p22000;Activités techniques et auxiliaires;tc_val;3.79
+2022;2;p22000;Activités techniques et auxiliaires;tc_vol;6.66
+2022;2;p22000;Activités techniques et auxiliaires;valeur;15769479000.0
+2022;2;p22000;Activités techniques et auxiliaires;vol_ch;17876181037.0
+2022;2;p22000;Activités techniques et auxiliaires;vol_pap;16206150877.0
+2022;3;p22100;Activités de laboratoire de biologie médicale;i_prix;65.21
+2022;3;p22100;Activités de laboratoire de biologie médicale;tc_prix;-11.27
+2022;3;p22100;Activités de laboratoire de biologie médicale;tc_val;-1.26
+2022;3;p22100;Activités de laboratoire de biologie médicale;tc_vol;11.28
+2022;3;p22100;Activités de laboratoire de biologie médicale;valeur;4841354000.0
+2022;3;p22100;Activités de laboratoire de biologie médicale;vol_ch;7424148126.0
+2022;3;p22100;Activités de laboratoire de biologie médicale;vol_pap;5456294036.0
+2022;3;p22200;Imagerie médicale;i_prix;84.35
+2022;3;p22200;Imagerie médicale;tc_prix;-0.04
+2022;3;p22200;Imagerie médicale;tc_val;4.48
+2022;3;p22200;Imagerie médicale;tc_vol;4.52
+2022;3;p22200;Imagerie médicale;valeur;4849630000.0
+2022;3;p22200;Imagerie médicale;vol_ch;5749287005.0
+2022;3;p22200;Imagerie médicale;vol_pap;4851795350.0
+2022;4;p22210;Forfaits des centres d'imagerie;i_prix;80.78
+2022;4;p22210;Forfaits des centres d'imagerie;tc_prix;0.0
+2022;4;p22210;Forfaits des centres d'imagerie;tc_val;7.59
+2022;4;p22210;Forfaits des centres d'imagerie;tc_vol;7.59
+2022;4;p22210;Forfaits des centres d'imagerie;valeur;1661013000.0
+2022;4;p22210;Forfaits des centres d'imagerie;vol_ch;2056159002.0
+2022;4;p22210;Forfaits des centres d'imagerie;vol_pap;1661013000.0
+2022;4;p22220;Honoraires en centre d'imagerie;i_prix;85.77
+2022;4;p22220;Honoraires en centre d'imagerie;tc_prix;-0.07
+2022;4;p22220;Honoraires en centre d'imagerie;tc_val;2.93
+2022;4;p22220;Honoraires en centre d'imagerie;tc_vol;3.0
+2022;4;p22220;Honoraires en centre d'imagerie;valeur;3188617000.0
+2022;4;p22220;Honoraires en centre d'imagerie;vol_ch;3717748216.0
+2022;4;p22220;Honoraires en centre d'imagerie;vol_pap;3190782350.0
+2022;3;p22300;Transports sanitaires;i_prix;122.91
+2022;3;p22300;Transports sanitaires;tc_prix;3.06
+2022;3;p22300;Transports sanitaires;tc_val;7.61
+2022;3;p22300;Transports sanitaires;tc_vol;4.41
+2022;3;p22300;Transports sanitaires;valeur;6078495000.0
+2022;3;p22300;Transports sanitaires;vol_ch;4945654588.0
+2022;3;p22300;Transports sanitaires;vol_pap;5898061492.0
+2022;4;p22310;VSL, ambulances et autres transports;i_prix;130.99
+2022;4;p22310;VSL, ambulances et autres transports;tc_prix;2.83
+2022;4;p22310;VSL, ambulances et autres transports;tc_val;6.3
+2022;4;p22310;VSL, ambulances et autres transports;tc_vol;3.37
+2022;4;p22310;VSL, ambulances et autres transports;valeur;3431205000.0
+2022;4;p22310;VSL, ambulances et autres transports;vol_ch;2619520040.0
+2022;4;p22310;VSL, ambulances et autres transports;vol_pap;3336852957.0
+2022;4;p22320;Taxi;i_prix;112.52
+2022;4;p22320;Taxi;tc_prix;3.36
+2022;4;p22320;Taxi;tc_val;9.36
+2022;4;p22320;Taxi;tc_vol;5.8
+2022;4;p22320;Taxi;valeur;2647290000.0
+2022;4;p22320;Taxi;vol_ch;2352692948.0
+2022;4;p22320;Taxi;vol_pap;2561208535.0
+2022;1;p30000;Biens médicaux;i_prix;74.93
+2022;1;p30000;Biens médicaux;tc_prix;-0.97
+2022;1;p30000;Biens médicaux;tc_val;3.34
+2022;1;p30000;Biens médicaux;tc_vol;4.36
+2022;1;p30000;Biens médicaux;valeur;52300321000.0
+2022;1;p30000;Biens médicaux;vol_ch;69803189423.0
+2022;1;p30000;Biens médicaux;vol_pap;52812556255.0
+2022;2;p31000;Médicaments en ambulatoire;i_prix;67.18
+2022;2;p31000;Médicaments en ambulatoire;tc_prix;-1.92
+2022;2;p31000;Médicaments en ambulatoire;tc_val;4.73
+2022;2;p31000;Médicaments en ambulatoire;tc_vol;6.78
+2022;2;p31000;Médicaments en ambulatoire;valeur;32343541000.0
+2022;2;p31000;Médicaments en ambulatoire;vol_ch;48142248976.0
+2022;2;p31000;Médicaments en ambulatoire;vol_pap;32976557705.0
+2022;3;p31100;Médicaments remboursables en ambulatoire;i_prix;63.8
+2022;3;p31100;Médicaments remboursables en ambulatoire;tc_prix;-2.23
+2022;3;p31100;Médicaments remboursables en ambulatoire;tc_val;4.27
+2022;3;p31100;Médicaments remboursables en ambulatoire;tc_vol;6.65
+2022;3;p31100;Médicaments remboursables en ambulatoire;valeur;29745592000.0
+2022;3;p31100;Médicaments remboursables en ambulatoire;vol_ch;46626577716.0
+2022;3;p31100;Médicaments remboursables en ambulatoire;vol_pap;30424085866.0
+2022;3;p31200;Médicaments non remboursables en ambulatoire;i_prix;115.0
+2022;3;p31200;Médicaments non remboursables en ambulatoire;tc_prix;1.78
+2022;3;p31200;Médicaments non remboursables en ambulatoire;tc_val;10.31
+2022;3;p31200;Médicaments non remboursables en ambulatoire;tc_vol;8.38
+2022;3;p31200;Médicaments non remboursables en ambulatoire;valeur;2597949000.0
+2022;3;p31200;Médicaments non remboursables en ambulatoire;vol_ch;2259053762.0
+2022;3;p31200;Médicaments non remboursables en ambulatoire;vol_pap;2552471840.0
+2022;2;p32000;Dispositifs médicaux;i_prix;95.02
+2022;2;p32000;Dispositifs médicaux;tc_prix;0.61
+2022;2;p32000;Dispositifs médicaux;tc_val;1.18
+2022;2;p32000;Dispositifs médicaux;tc_vol;0.56
+2022;2;p32000;Dispositifs médicaux;valeur;19956780000.0
+2022;2;p32000;Dispositifs médicaux;vol_ch;21003295895.0
+2022;2;p32000;Dispositifs médicaux;vol_pap;19835998550.0
+2022;3;p32100;Optique médicale;i_prix;104.74
+2022;3;p32100;Optique médicale;tc_prix;0.79
+2022;3;p32100;Optique médicale;tc_val;0.28
+2022;3;p32100;Optique médicale;tc_vol;-0.5
+2022;3;p32100;Optique médicale;valeur;7589632000.0
+2022;3;p32100;Optique médicale;vol_ch;7245900070.0
+2022;3;p32100;Optique médicale;vol_pap;7530287449.0
+2022;4;p32110;Lentilles;i_prix;95.38
+2022;4;p32110;Lentilles;tc_prix;0.17
+2022;4;p32110;Lentilles;tc_val;3.35
+2022;4;p32110;Lentilles;tc_vol;3.18
+2022;4;p32110;Lentilles;valeur;807688000.0
+2022;4;p32110;Lentilles;vol_ch;846831672.0
+2022;4;p32110;Lentilles;vol_pap;806351134.0
+2022;4;p32120;Montures;i_prix;103.89
+2022;4;p32120;Montures;tc_prix;0.35
+2022;4;p32120;Montures;tc_val;-1.34
+2022;4;p32120;Montures;tc_vol;-1.69
+2022;4;p32120;Montures;valeur;1889950000.0
+2022;4;p32120;Montures;vol_ch;1819148790.0
+2022;4;p32120;Montures;vol_pap;1883347085.0
+2022;4;p32130;Verres;i_prix;106.56
+2022;4;p32130;Verres;tc_prix;1.06
+2022;4;p32130;Verres;tc_val;0.43
+2022;4;p32130;Verres;tc_vol;-0.63
+2022;4;p32130;Verres;valeur;4891994000.0
+2022;4;p32130;Verres;vol_ch;4590696270.0
+2022;4;p32130;Verres;vol_pap;4840589230.0
+2022;3;p32200;Audioprothèses;i_prix;96.09
+2022;3;p32200;Audioprothèses;tc_prix;-0.06
+2022;3;p32200;Audioprothèses;tc_val;-2.27
+2022;3;p32200;Audioprothèses;tc_vol;-2.21
+2022;3;p32200;Audioprothèses;valeur;1975365000.0
+2022;3;p32200;Audioprothèses;vol_ch;2055844302.0
+2022;3;p32200;Audioprothèses;vol_pap;1976558021.0
+2022;3;p32300;Dispositifs médicaux hors optique hors audioprothèses;i_prix;88.35
+2022;3;p32300;Dispositifs médicaux hors optique hors audioprothèses;tc_prix;0.61
+2022;3;p32300;Dispositifs médicaux hors optique hors audioprothèses;tc_val;2.53
+2022;3;p32300;Dispositifs médicaux hors optique hors audioprothèses;tc_vol;1.91
+2022;3;p32300;Dispositifs médicaux hors optique hors audioprothèses;valeur;10391783000.0
+2022;3;p32300;Dispositifs médicaux hors optique hors audioprothèses;vol_ch;11761815897.0
+2022;3;p32300;Dispositifs médicaux hors optique hors audioprothèses;vol_pap;10329153079.0
+2022;4;p32310;Prothèses, orthèses;i_prix;99.92
+2022;4;p32310;Prothèses, orthèses;tc_prix;0.32
+2022;4;p32310;Prothèses, orthèses;tc_val;3.16
+2022;4;p32310;Prothèses, orthèses;tc_vol;2.83
+2022;4;p32310;Prothèses, orthèses;valeur;2088580000.0
+2022;4;p32310;Prothèses, orthèses;vol_ch;2090179108.0
+2022;4;p32310;Prothèses, orthèses;vol_pap;2081962385.0
+2022;4;p32320;VPH;i_prix;101.28
+2022;4;p32320;VPH;tc_prix;-0.06
+2022;4;p32320;VPH;tc_val;3.61
+2022;4;p32320;VPH;tc_vol;3.68
+2022;4;p32320;VPH;valeur;569663000.0
+2022;4;p32320;VPH;vol_ch;562464417.0
+2022;4;p32320;VPH;vol_pap;570026436.0
+2022;4;p32330;Autres DM durables;i_prix;99.36
+2022;4;p32330;Autres DM durables;tc_prix;0.19
+2022;4;p32330;Autres DM durables;tc_val;2.54
+2022;4;p32330;Autres DM durables;tc_vol;2.35
+2022;4;p32330;Autres DM durables;valeur;4363074000.0
+2022;4;p32330;Autres DM durables;vol_ch;4391306970.0
+2022;4;p32330;Autres DM durables;vol_pap;4354780137.0
+2022;4;p32340;DM non-durables;i_prix;74.88
+2022;4;p32340;DM non-durables;tc_prix;1.45
+2022;4;p32340;DM non-durables;tc_val;1.96
+2022;4;p32340;DM non-durables;tc_vol;0.5
+2022;4;p32340;DM non-durables;valeur;3370466000.0
+2022;4;p32340;DM non-durables;vol_ch;4501156362.0
+2022;4;p32340;DM non-durables;vol_pap;3322384121.0
+2022;5;p32341;Masques;i_prix;
+2022;5;p32341;Masques;tc_prix;0.0
+2022;5;p32341;Masques;tc_val;-8.76
+2022;5;p32341;Masques;tc_vol;-8.76
+2022;5;p32341;Masques;valeur;433653000.0
+2022;5;p32341;Masques;vol_ch;
+2022;5;p32341;Masques;vol_pap;433653000.0
+2022;5;p32342;Matériels médico-chirurgical non-durables;i_prix;
+2022;5;p32342;Matériels médico-chirurgical non-durables;tc_prix;0.19
+2022;5;p32342;Matériels médico-chirurgical non-durables;tc_val;27.36
+2022;5;p32342;Matériels médico-chirurgical non-durables;tc_vol;27.12
+2022;5;p32342;Matériels médico-chirurgical non-durables;valeur;30634000.0
+2022;5;p32342;Matériels médico-chirurgical non-durables;vol_ch;
+2022;5;p32342;Matériels médico-chirurgical non-durables;vol_pap;30575767.0
+2022;5;p32343;Nutriments;i_prix;108.98
+2022;5;p32343;Nutriments;tc_prix;4.54
+2022;5;p32343;Nutriments;tc_val;5.44
+2022;5;p32343;Nutriments;tc_vol;0.86
+2022;5;p32343;Nutriments;valeur;553647000.0
+2022;5;p32343;Nutriments;vol_ch;508020374.0
+2022;5;p32343;Nutriments;vol_pap;529591371.0
+2022;5;p32344;Produits pharmaceutiques non-durables;i_prix;105.17
+2022;5;p32344;Produits pharmaceutiques non-durables;tc_prix;1.03
+2022;5;p32344;Produits pharmaceutiques non-durables;tc_val;3.12
+2022;5;p32344;Produits pharmaceutiques non-durables;tc_vol;2.07
+2022;5;p32344;Produits pharmaceutiques non-durables;valeur;2352532000.0
+2022;5;p32344;Produits pharmaceutiques non-durables;vol_ch;2236811688.0
+2022;5;p32344;Produits pharmaceutiques non-durables;vol_pap;2328563982.0
+2023;0;p00000;Consommation de soins et de biens médicaux (CSBM);i_prix;107.25
+2023;0;p00000;Consommation de soins et de biens médicaux (CSBM);tc_prix;1.92
+2023;0;p00000;Consommation de soins et de biens médicaux (CSBM);tc_val;4.99
+2023;0;p00000;Consommation de soins et de biens médicaux (CSBM);tc_vol;3.01
+2023;0;p00000;Consommation de soins et de biens médicaux (CSBM);valeur;241333672000.0
+2023;0;p00000;Consommation de soins et de biens médicaux (CSBM);vol_ch;225023728719.0
+2023;0;p00000;Consommation de soins et de biens médicaux (CSBM);vol_pap;236782390982.0
+2023;1;p10000;Soins hospitaliers;i_prix;130.62
+2023;1;p10000;Soins hospitaliers;tc_prix;3.77
+2023;1;p10000;Soins hospitaliers;tc_val;6.3
+2023;1;p10000;Soins hospitaliers;tc_vol;2.44
+2023;1;p10000;Soins hospitaliers;valeur;117473697000.0
+2023;1;p10000;Soins hospitaliers;vol_ch;89937545328.0
+2023;1;p10000;Soins hospitaliers;vol_pap;113210421882.0
+2023;2;p11000;Soins hospitaliers publics;i_prix;139.58
+2023;2;p11000;Soins hospitaliers publics;tc_prix;4.67
+2023;2;p11000;Soins hospitaliers publics;tc_val;6.38
+2023;2;p11000;Soins hospitaliers publics;tc_vol;1.63
+2023;2;p11000;Soins hospitaliers publics;valeur;90993676000.0
+2023;2;p11000;Soins hospitaliers publics;vol_ch;65192116752.0
+2023;2;p11000;Soins hospitaliers publics;vol_pap;86937166134.0
+2023;2;p12000;Soins hospitaliers privés;i_prix;104.1
+2023;2;p12000;Soins hospitaliers privés;tc_prix;0.79
+2023;2;p12000;Soins hospitaliers privés;tc_val;6.02
+2023;2;p12000;Soins hospitaliers privés;tc_vol;5.19
+2023;2;p12000;Soins hospitaliers privés;valeur;26480021000.0
+2023;2;p12000;Soins hospitaliers privés;vol_ch;25436422979.0
+2023;2;p12000;Soins hospitaliers privés;vol_pap;26273255747.0
+2023;3;p12100;Dispositifs médicaux en sus dans le secteur hospitalier privé;i_prix;75.15
+2023;3;p12100;Dispositifs médicaux en sus dans le secteur hospitalier privé;tc_prix;-1.62
+2023;3;p12100;Dispositifs médicaux en sus dans le secteur hospitalier privé;tc_val;6.13
+2023;3;p12100;Dispositifs médicaux en sus dans le secteur hospitalier privé;tc_vol;7.87
+2023;3;p12100;Dispositifs médicaux en sus dans le secteur hospitalier privé;valeur;969554000.0
+2023;3;p12100;Dispositifs médicaux en sus dans le secteur hospitalier privé;vol_ch;1290072619.0
+2023;3;p12100;Dispositifs médicaux en sus dans le secteur hospitalier privé;vol_pap;985501987.0
+2023;3;p12200;Séjours, séances et dotations dans le secteur hospitalier privé;i_prix;107.67
+2023;3;p12200;Séjours, séances et dotations dans le secteur hospitalier privé;tc_prix;1.23
+2023;3;p12200;Séjours, séances et dotations dans le secteur hospitalier privé;tc_val;5.45
+2023;3;p12200;Séjours, séances et dotations dans le secteur hospitalier privé;tc_vol;4.17
+2023;3;p12200;Séjours, séances et dotations dans le secteur hospitalier privé;valeur;17810170000.0
+2023;3;p12200;Séjours, séances et dotations dans le secteur hospitalier privé;vol_ch;16540790774.0
+2023;3;p12200;Séjours, séances et dotations dans le secteur hospitalier privé;vol_pap;17593964367.0
+2023;4;p12210;Séjours - HAD dans le secteur hospitalier privé;i_prix;178.92
+2023;4;p12210;Séjours - HAD dans le secteur hospitalier privé;tc_prix;8.94
+2023;4;p12210;Séjours - HAD dans le secteur hospitalier privé;tc_val;10.91
+2023;4;p12210;Séjours - HAD dans le secteur hospitalier privé;tc_vol;1.81
+2023;4;p12210;Séjours - HAD dans le secteur hospitalier privé;valeur;1018190000.0
+2023;4;p12210;Séjours - HAD dans le secteur hospitalier privé;vol_ch;569090999.0
+2023;4;p12210;Séjours - HAD dans le secteur hospitalier privé;vol_pap;934642508.0
+2023;4;p12220;Séjours - MCO dans le secteur hospitalier privé;i_prix;110.47
+2023;4;p12220;Séjours - MCO dans le secteur hospitalier privé;tc_prix;1.6
+2023;4;p12220;Séjours - MCO dans le secteur hospitalier privé;tc_val;6.01
+2023;4;p12220;Séjours - MCO dans le secteur hospitalier privé;tc_vol;4.34
+2023;4;p12220;Séjours - MCO dans le secteur hospitalier privé;valeur;11549139000.0
+2023;4;p12220;Séjours - MCO dans le secteur hospitalier privé;vol_ch;10454379064.0
+2023;4;p12220;Séjours - MCO dans le secteur hospitalier privé;vol_pap;11367667435.0
+2023;4;p12230;Séances - Dialyse dans le secteur hospitalier privé;i_prix;110.47
+2023;4;p12230;Séances - Dialyse dans le secteur hospitalier privé;tc_prix;4.53
+2023;4;p12230;Séances - Dialyse dans le secteur hospitalier privé;tc_val;3.72
+2023;4;p12230;Séances - Dialyse dans le secteur hospitalier privé;tc_vol;-0.78
+2023;4;p12230;Séances - Dialyse dans le secteur hospitalier privé;valeur;1505214000.0
+2023;4;p12230;Séances - Dialyse dans le secteur hospitalier privé;vol_ch;1362532543.0
+2023;4;p12230;Séances - Dialyse dans le secteur hospitalier privé;vol_pap;1439970480.0
+2023;4;p12240;Séjours - PSY dans le secteur hospitalier privé;i_prix;97.39
+2023;4;p12240;Séjours - PSY dans le secteur hospitalier privé;tc_prix;1.66
+2023;4;p12240;Séjours - PSY dans le secteur hospitalier privé;tc_val;3.93
+2023;4;p12240;Séjours - PSY dans le secteur hospitalier privé;tc_vol;2.24
+2023;4;p12240;Séjours - PSY dans le secteur hospitalier privé;valeur;1029096000.0
+2023;4;p12240;Séjours - PSY dans le secteur hospitalier privé;vol_ch;1056664258.0
+2023;4;p12240;Séjours - PSY dans le secteur hospitalier privé;vol_pap;1012310633.0
+2023;4;p12250;Séjours - SMR dans le secteur hospitalier privé;i_prix;85.56
+2023;4;p12250;Séjours - SMR dans le secteur hospitalier privé;tc_prix;-4.61
+2023;4;p12250;Séjours - SMR dans le secteur hospitalier privé;tc_val;2.73
+2023;4;p12250;Séjours - SMR dans le secteur hospitalier privé;tc_vol;7.7
+2023;4;p12250;Séjours - SMR dans le secteur hospitalier privé;valeur;2708531000.0
+2023;4;p12250;Séjours - SMR dans le secteur hospitalier privé;vol_ch;3165598007.0
+2023;4;p12250;Séjours - SMR dans le secteur hospitalier privé;vol_pap;2839373311.0
+2023;3;p12300;Médicaments en sus dans le secteur hospitalier privé;i_prix;46.63
+2023;3;p12300;Médicaments en sus dans le secteur hospitalier privé;tc_prix;-5.93
+2023;3;p12300;Médicaments en sus dans le secteur hospitalier privé;tc_val;9.3
+2023;3;p12300;Médicaments en sus dans le secteur hospitalier privé;tc_vol;16.19
+2023;3;p12300;Médicaments en sus dans le secteur hospitalier privé;valeur;785890000.0
+2023;3;p12300;Médicaments en sus dans le secteur hospitalier privé;vol_ch;1685230401.0
+2023;3;p12300;Médicaments en sus dans le secteur hospitalier privé;vol_pap;835393577.0
+2023;3;p12400;Honoraires dans le secteur hospitalier privé;i_prix;107.08
+2023;3;p12400;Honoraires dans le secteur hospitalier privé;tc_prix;0.7
+2023;3;p12400;Honoraires dans le secteur hospitalier privé;tc_val;6.7
+2023;3;p12400;Honoraires dans le secteur hospitalier privé;tc_vol;5.97
+2023;3;p12400;Honoraires dans le secteur hospitalier privé;valeur;6568217000.0
+2023;3;p12400;Honoraires dans le secteur hospitalier privé;vol_ch;6133726649.0
+2023;3;p12400;Honoraires dans le secteur hospitalier privé;vol_pap;6522842698.0
+2023;4;p12410;Soins de médecins et sages-femmes dans le secteur hospitalier privé;i_prix;114.05
+2023;4;p12410;Soins de médecins et sages-femmes dans le secteur hospitalier privé;tc_prix;1.64
+2023;4;p12410;Soins de médecins et sages-femmes dans le secteur hospitalier privé;tc_val;7.61
+2023;4;p12410;Soins de médecins et sages-femmes dans le secteur hospitalier privé;tc_vol;5.88
+2023;4;p12410;Soins de médecins et sages-femmes dans le secteur hospitalier privé;valeur;5668430000.0
+2023;4;p12410;Soins de médecins et sages-femmes dans le secteur hospitalier privé;vol_ch;4970163578.0
+2023;4;p12410;Soins de médecins et sages-femmes dans le secteur hospitalier privé;vol_pap;5577017556.0
+2023;5;p12411;Soins de médecins généralistes dans le secteur hospitalier privé;i_prix;114.34
+2023;5;p12411;Soins de médecins généralistes dans le secteur hospitalier privé;tc_prix;1.34
+2023;5;p12411;Soins de médecins généralistes dans le secteur hospitalier privé;tc_val;0.76
+2023;5;p12411;Soins de médecins généralistes dans le secteur hospitalier privé;tc_vol;-0.57
+2023;5;p12411;Soins de médecins généralistes dans le secteur hospitalier privé;valeur;383785000.0
+2023;5;p12411;Soins de médecins généralistes dans le secteur hospitalier privé;vol_ch;335664023.0
+2023;5;p12411;Soins de médecins généralistes dans le secteur hospitalier privé;vol_pap;378718226.0
+2023;5;p12412;Soins de médecins spécialistes dans le secteur hospitalier privé;i_prix;114.03
+2023;5;p12412;Soins de médecins spécialistes dans le secteur hospitalier privé;tc_prix;1.66
+2023;5;p12412;Soins de médecins spécialistes dans le secteur hospitalier privé;tc_val;8.17
+2023;5;p12412;Soins de médecins spécialistes dans le secteur hospitalier privé;tc_vol;6.4
+2023;5;p12412;Soins de médecins spécialistes dans le secteur hospitalier privé;valeur;5275614000.0
+2023;5;p12412;Soins de médecins spécialistes dans le secteur hospitalier privé;vol_ch;4626330794.0
+2023;5;p12412;Soins de médecins spécialistes dans le secteur hospitalier privé;vol_pap;5189326489.0
+2023;5;p12413;Soins de sages-femmes dans le secteur hospitalier privé;i_prix;115.3
+2023;5;p12413;Soins de sages-femmes dans le secteur hospitalier privé;tc_prix;0.65
+2023;5;p12413;Soins de sages-femmes dans le secteur hospitalier privé;tc_val;-5.43
+2023;5;p12413;Soins de sages-femmes dans le secteur hospitalier privé;tc_vol;-6.04
+2023;5;p12413;Soins de sages-femmes dans le secteur hospitalier privé;valeur;9031000.0
+2023;5;p12413;Soins de sages-femmes dans le secteur hospitalier privé;vol_ch;7832458.0
+2023;5;p12413;Soins de sages-femmes dans le secteur hospitalier privé;vol_pap;8972840.0
+2023;4;p12420;Soins dentaires dans le secteur hospitalier privé;i_prix;111.6
+2023;4;p12420;Soins dentaires dans le secteur hospitalier privé;tc_prix;0.78
+2023;4;p12420;Soins dentaires dans le secteur hospitalier privé;tc_val;15.57
+2023;4;p12420;Soins dentaires dans le secteur hospitalier privé;tc_vol;14.68
+2023;4;p12420;Soins dentaires dans le secteur hospitalier privé;valeur;141173000.0
+2023;4;p12420;Soins dentaires dans le secteur hospitalier privé;vol_ch;126499901.0
+2023;4;p12420;Soins dentaires dans le secteur hospitalier privé;vol_pap;140077938.0
+2023;4;p12430;Activités de laboratoire de biologie médicale dans le secteur hospitalier privé;i_prix;60.36
+2023;4;p12430;Activités de laboratoire de biologie médicale dans le secteur hospitalier privé;tc_prix;-7.44
+2023;4;p12430;Activités de laboratoire de biologie médicale dans le secteur hospitalier privé;tc_val;-2.6
+2023;4;p12430;Activités de laboratoire de biologie médicale dans le secteur hospitalier privé;tc_vol;5.23
+2023;4;p12430;Activités de laboratoire de biologie médicale dans le secteur hospitalier privé;valeur;587389000.0
+2023;4;p12430;Activités de laboratoire de biologie médicale dans le secteur hospitalier privé;vol_ch;973117313.0
+2023;4;p12430;Activités de laboratoire de biologie médicale dans le secteur hospitalier privé;vol_pap;634577534.0
+2023;4;p12440;Soins des auxiliaires médicaux dans le secteur hospitalier privé;i_prix;107.12
+2023;4;p12440;Soins des auxiliaires médicaux dans le secteur hospitalier privé;tc_prix;0.03
+2023;4;p12440;Soins des auxiliaires médicaux dans le secteur hospitalier privé;tc_val;5.19
+2023;4;p12440;Soins des auxiliaires médicaux dans le secteur hospitalier privé;tc_vol;5.16
+2023;4;p12440;Soins des auxiliaires médicaux dans le secteur hospitalier privé;valeur;171225000.0
+2023;4;p12440;Soins des auxiliaires médicaux dans le secteur hospitalier privé;vol_ch;159842412.0
+2023;4;p12440;Soins des auxiliaires médicaux dans le secteur hospitalier privé;vol_pap;171169671.0
+2023;5;p12441;Soins infirmiers dans le secteur hospitalier privé;i_prix;109.97
+2023;5;p12441;Soins infirmiers dans le secteur hospitalier privé;tc_prix;0.17
+2023;5;p12441;Soins infirmiers dans le secteur hospitalier privé;tc_val;18.28
+2023;5;p12441;Soins infirmiers dans le secteur hospitalier privé;tc_vol;18.07
+2023;5;p12441;Soins infirmiers dans le secteur hospitalier privé;valeur;17077000.0
+2023;5;p12441;Soins infirmiers dans le secteur hospitalier privé;vol_ch;15529288.0
+2023;5;p12441;Soins infirmiers dans le secteur hospitalier privé;vol_pap;17047478.0
+2023;5;p12442;Soins des kinésithérapeutes dans le secteur hospitalier privé;i_prix;106.7
+2023;5;p12442;Soins des kinésithérapeutes dans le secteur hospitalier privé;tc_prix;-0.04
+2023;5;p12442;Soins des kinésithérapeutes dans le secteur hospitalier privé;tc_val;3.86
+2023;5;p12442;Soins des kinésithérapeutes dans le secteur hospitalier privé;tc_vol;3.9
+2023;5;p12442;Soins des kinésithérapeutes dans le secteur hospitalier privé;valeur;150289000.0
+2023;5;p12442;Soins des kinésithérapeutes dans le secteur hospitalier privé;vol_ch;140856846.0
+2023;5;p12442;Soins des kinésithérapeutes dans le secteur hospitalier privé;vol_pap;150343635.0
+2023;5;p12443;Soins des orthophonistes dans le secteur hospitalier privé;i_prix;113.17
+2023;5;p12443;Soins des orthophonistes dans le secteur hospitalier privé;tc_prix;2.53
+2023;5;p12443;Soins des orthophonistes dans le secteur hospitalier privé;tc_val;9.58
+2023;5;p12443;Soins des orthophonistes dans le secteur hospitalier privé;tc_vol;6.88
+2023;5;p12443;Soins des orthophonistes dans le secteur hospitalier privé;valeur;3237000.0
+2023;5;p12443;Soins des orthophonistes dans le secteur hospitalier privé;vol_ch;2860316.0
+2023;5;p12443;Soins des orthophonistes dans le secteur hospitalier privé;vol_pap;3157214.0
+2023;5;p12444;Soins des orthoptistes dans le secteur hospitalier privé;i_prix;153.15
+2023;5;p12444;Soins des orthoptistes dans le secteur hospitalier privé;tc_prix;0.12
+2023;5;p12444;Soins des orthoptistes dans le secteur hospitalier privé;tc_val;-5.71
+2023;5;p12444;Soins des orthoptistes dans le secteur hospitalier privé;tc_vol;-5.83
+2023;5;p12444;Soins des orthoptistes dans le secteur hospitalier privé;valeur;528000.0
+2023;5;p12444;Soins des orthoptistes dans le secteur hospitalier privé;vol_ch;344768.0
+2023;5;p12444;Soins des orthoptistes dans le secteur hospitalier privé;vol_pap;527344.0
+2023;5;p12445;Soins des pédicures-podologues dans le secteur hospitalier privé;i_prix;102.99
+2023;5;p12445;Soins des pédicures-podologues dans le secteur hospitalier privé;tc_prix;0.0
+2023;5;p12445;Soins des pédicures-podologues dans le secteur hospitalier privé;tc_val;-21.67
+2023;5;p12445;Soins des pédicures-podologues dans le secteur hospitalier privé;tc_vol;-21.67
+2023;5;p12445;Soins des pédicures-podologues dans le secteur hospitalier privé;valeur;94000.0
+2023;5;p12445;Soins des pédicures-podologues dans le secteur hospitalier privé;vol_ch;91271.0
+2023;5;p12445;Soins des pédicures-podologues dans le secteur hospitalier privé;vol_pap;94000.0
+2023;3;p12500;Cures thermales;i_prix;123.62
+2023;3;p12500;Cures thermales;tc_prix;3.17
+2023;3;p12500;Cures thermales;tc_val;15.84
+2023;3;p12500;Cures thermales;tc_vol;12.28
+2023;3;p12500;Cures thermales;valeur;346190000.0
+2023;3;p12500;Cures thermales;vol_ch;280037170.0
+2023;3;p12500;Cures thermales;vol_pap;335553119.0
+2023;1;p20000;Soins ambulatoires;i_prix;105.5
+2023;1;p20000;Soins ambulatoires;tc_prix;0.45
+2023;1;p20000;Soins ambulatoires;tc_val;4.67
+2023;1;p20000;Soins ambulatoires;tc_vol;4.21
+2023;1;p20000;Soins ambulatoires;valeur;70170838000.0
+2023;1;p20000;Soins ambulatoires;vol_ch;66512078935.0
+2023;1;p20000;Soins ambulatoires;vol_pap;69857037480.0
+2023;2;p21000;Soins courants en ville;i_prix;112.03
+2023;2;p21000;Soins courants en ville;tc_prix;0.91
+2023;2;p21000;Soins courants en ville;tc_val;3.9
+2023;2;p21000;Soins courants en ville;tc_vol;2.97
+2023;2;p21000;Soins courants en ville;valeur;53270340000.0
+2023;2;p21000;Soins courants en ville;vol_ch;47552097237.0
+2023;2;p21000;Soins courants en ville;vol_pap;52788733630.0
+2023;3;p21400;Centres de santé;i_prix;112.3
+2023;3;p21400;Centres de santé;tc_prix;0.92
+2023;3;p21400;Centres de santé;tc_val;11.19
+2023;3;p21400;Centres de santé;tc_vol;10.18
+2023;3;p21400;Centres de santé;valeur;3622462000.0
+2023;3;p21400;Centres de santé;vol_ch;3225650555.0
+2023;3;p21400;Centres de santé;vol_pap;3589374930.0
+2023;4;p21411_p21110;Soins de médecins généralistes en centre de santé et libéral;i_prix;114.35
+2023;4;p21411_p21110;Soins de médecins généralistes en centre de santé et libéral;tc_prix;1.36
+2023;4;p21411_p21110;Soins de médecins généralistes en centre de santé et libéral;tc_val;0.63
+2023;4;p21411_p21110;Soins de médecins généralistes en centre de santé et libéral;tc_vol;-0.73
+2023;4;p21411_p21110;Soins de médecins généralistes en centre de santé et libéral;valeur;10845502000.0
+2023;4;p21411_p21110;Soins de médecins généralistes en centre de santé et libéral;vol_ch;9484295718.0
+2023;4;p21411_p21110;Soins de médecins généralistes en centre de santé et libéral;vol_pap;10699802358.0
+2023;4;p21412_p21120;Soins de médecins spécialistes en centre de santé et libéral;i_prix;114.07
+2023;4;p21412_p21120;Soins de médecins spécialistes en centre de santé et libéral;tc_prix;1.62
+2023;4;p21412_p21120;Soins de médecins spécialistes en centre de santé et libéral;tc_val;6.11
+2023;4;p21412_p21120;Soins de médecins spécialistes en centre de santé et libéral;tc_vol;4.41
+2023;4;p21412_p21120;Soins de médecins spécialistes en centre de santé et libéral;valeur;10623911000.0
+2023;4;p21412_p21120;Soins de médecins spécialistes en centre de santé et libéral;vol_ch;9313306439.0
+2023;4;p21412_p21120;Soins de médecins spécialistes en centre de santé et libéral;vol_pap;10454156038.0
+2023;4;p21413_p21130;Soins de sages-femmes en centre de santé et libéral;i_prix;115.3
+2023;4;p21413_p21130;Soins de sages-femmes en centre de santé et libéral;tc_prix;0.65
+2023;4;p21413_p21130;Soins de sages-femmes en centre de santé et libéral;tc_val;6.48
+2023;4;p21413_p21130;Soins de sages-femmes en centre de santé et libéral;tc_vol;5.8
+2023;4;p21413_p21130;Soins de sages-femmes en centre de santé et libéral;valeur;571866000.0
+2023;4;p21413_p21130;Soins de sages-femmes en centre de santé et libéral;vol_ch;495978358.0
+2023;4;p21413_p21130;Soins de sages-femmes en centre de santé et libéral;vol_pap;568183164.0
+2023;4;p21421_p21310;Soins dentaires conservateurs remboursables en centre de santé et libéral;i_prix;111.6
+2023;4;p21421_p21310;Soins dentaires conservateurs remboursables en centre de santé et libéral;tc_prix;0.78
+2023;4;p21421_p21310;Soins dentaires conservateurs remboursables en centre de santé et libéral;tc_val;6.71
+2023;4;p21421_p21310;Soins dentaires conservateurs remboursables en centre de santé et libéral;tc_vol;5.89
+2023;4;p21421_p21310;Soins dentaires conservateurs remboursables en centre de santé et libéral;valeur;4647042000.0
+2023;4;p21421_p21310;Soins dentaires conservateurs remboursables en centre de santé et libéral;vol_ch;4164042359.0
+2023;4;p21421_p21310;Soins dentaires conservateurs remboursables en centre de santé et libéral;vol_pap;4610995440.0
+2023;4;p21422_p21320;Soins dentaires prothétiques remboursables en centre de santé et libéral;i_prix;
+2023;4;p21422_p21320;Soins dentaires prothétiques remboursables en centre de santé et libéral;tc_prix;0.78
+2023;4;p21422_p21320;Soins dentaires prothétiques remboursables en centre de santé et libéral;tc_val;2.63
+2023;4;p21422_p21320;Soins dentaires prothétiques remboursables en centre de santé et libéral;tc_vol;1.83
+2023;4;p21422_p21320;Soins dentaires prothétiques remboursables en centre de santé et libéral;valeur;7088319000.0
+2023;4;p21422_p21320;Soins dentaires prothétiques remboursables en centre de santé et libéral;vol_ch;
+2023;4;p21422_p21320;Soins dentaires prothétiques remboursables en centre de santé et libéral;vol_pap;7033335740.0
+2023;4;p21423_p21330;Soins dentaires non remboursables en centre de santé et libéral;i_prix;111.6
+2023;4;p21423_p21330;Soins dentaires non remboursables en centre de santé et libéral;tc_prix;0.78
+2023;4;p21423_p21330;Soins dentaires non remboursables en centre de santé et libéral;tc_val;4.49
+2023;4;p21423_p21330;Soins dentaires non remboursables en centre de santé et libéral;tc_vol;3.68
+2023;4;p21423_p21330;Soins dentaires non remboursables en centre de santé et libéral;valeur;1084854000.0
+2023;4;p21423_p21330;Soins dentaires non remboursables en centre de santé et libéral;vol_ch;972097521.0
+2023;4;p21423_p21330;Soins dentaires non remboursables en centre de santé et libéral;vol_pap;1076438915.0
+2023;4;p21424_p21340;Orthodontie remboursable en centre de santé et libéral;i_prix;
+2023;4;p21424_p21340;Orthodontie remboursable en centre de santé et libéral;tc_prix;0.78
+2023;4;p21424_p21340;Orthodontie remboursable en centre de santé et libéral;tc_val;6.37
+2023;4;p21424_p21340;Orthodontie remboursable en centre de santé et libéral;tc_vol;5.55
+2023;4;p21424_p21340;Orthodontie remboursable en centre de santé et libéral;valeur;2128050000.0
+2023;4;p21424_p21340;Orthodontie remboursable en centre de santé et libéral;vol_ch;
+2023;4;p21424_p21340;Orthodontie remboursable en centre de santé et libéral;vol_pap;2111542965.0
+2023;4;p21425_p21350;Contrats et assimilés dentaires en centre de santé et libéral;i_prix;113.43
+2023;4;p21425_p21350;Contrats et assimilés dentaires en centre de santé et libéral;tc_prix;0.77
+2023;4;p21425_p21350;Contrats et assimilés dentaires en centre de santé et libéral;tc_val;1.02
+2023;4;p21425_p21350;Contrats et assimilés dentaires en centre de santé et libéral;tc_vol;0.25
+2023;4;p21425_p21350;Contrats et assimilés dentaires en centre de santé et libéral;valeur;515615000.0
+2023;4;p21425_p21350;Contrats et assimilés dentaires en centre de santé et libéral;vol_ch;454548222.0
+2023;4;p21425_p21350;Contrats et assimilés dentaires en centre de santé et libéral;vol_pap;511686274.0
+2023;4;p21431_p21210;Soins infirmiers en centre de santé et libéral;i_prix;109.97
+2023;4;p21431_p21210;Soins infirmiers en centre de santé et libéral;tc_prix;0.17
+2023;4;p21431_p21210;Soins infirmiers en centre de santé et libéral;tc_val;-1.48
+2023;4;p21431_p21210;Soins infirmiers en centre de santé et libéral;tc_vol;-1.65
+2023;4;p21431_p21210;Soins infirmiers en centre de santé et libéral;valeur;5994243000.0
+2023;4;p21431_p21210;Soins infirmiers en centre de santé et libéral;vol_ch;5450986868.0
+2023;4;p21431_p21210;Soins infirmiers en centre de santé et libéral;vol_pap;5983915816.0
+2023;4;p21432_p21220;Soins des kinésithérapeutes en centre de santé et libéral;i_prix;106.7
+2023;4;p21432_p21220;Soins des kinésithérapeutes en centre de santé et libéral;tc_prix;-0.04
+2023;4;p21432_p21220;Soins des kinésithérapeutes en centre de santé et libéral;tc_val;7.93
+2023;4;p21432_p21220;Soins des kinésithérapeutes en centre de santé et libéral;tc_vol;7.97
+2023;4;p21432_p21220;Soins des kinésithérapeutes en centre de santé et libéral;valeur;5905610000.0
+2023;4;p21432_p21220;Soins des kinésithérapeutes en centre de santé et libéral;vol_ch;5534932758.0
+2023;4;p21432_p21220;Soins des kinésithérapeutes en centre de santé et libéral;vol_pap;5907761606.0
+2023;4;p21433_p21230;Soins des orthophonistes en centre de santé et libéral;i_prix;113.17
+2023;4;p21433_p21230;Soins des orthophonistes en centre de santé et libéral;tc_prix;2.53
+2023;4;p21433_p21230;Soins des orthophonistes en centre de santé et libéral;tc_val;8.0
+2023;4;p21433_p21230;Soins des orthophonistes en centre de santé et libéral;tc_vol;5.34
+2023;4;p21433_p21230;Soins des orthophonistes en centre de santé et libéral;valeur;1241417000.0
+2023;4;p21433_p21230;Soins des orthophonistes en centre de santé et libéral;vol_ch;1096955536.0
+2023;4;p21433_p21230;Soins des orthophonistes en centre de santé et libéral;vol_pap;1210822488.0
+2023;4;p21434_p21240;Soins des orthoptistes en centre de santé et libéral;i_prix;153.15
+2023;4;p21434_p21240;Soins des orthoptistes en centre de santé et libéral;tc_prix;0.12
+2023;4;p21434_p21240;Soins des orthoptistes en centre de santé et libéral;tc_val;9.51
+2023;4;p21434_p21240;Soins des orthoptistes en centre de santé et libéral;tc_vol;9.37
+2023;4;p21434_p21240;Soins des orthoptistes en centre de santé et libéral;valeur;386613000.0
+2023;4;p21434_p21240;Soins des orthoptistes en centre de santé et libéral;vol_ch;252444376.0
+2023;4;p21434_p21240;Soins des orthoptistes en centre de santé et libéral;vol_pap;386133028.0
+2023;4;p21435_p21250;Soins des pédicures-podologues en centre de santé et libéral;i_prix;102.99
+2023;4;p21435_p21250;Soins des pédicures-podologues en centre de santé et libéral;tc_prix;0.0
+2023;4;p21435_p21250;Soins des pédicures-podologues en centre de santé et libéral;tc_val;0.06
+2023;4;p21435_p21250;Soins des pédicures-podologues en centre de santé et libéral;tc_vol;0.06
+2023;4;p21435_p21250;Soins des pédicures-podologues en centre de santé et libéral;valeur;306331000.0
+2023;4;p21435_p21250;Soins des pédicures-podologues en centre de santé et libéral;vol_ch;297436567.0
+2023;4;p21435_p21250;Soins des pédicures-podologues en centre de santé et libéral;vol_pap;306331000.0
+2023;4;p21436_p21260;Soins des autres auxiliaires médicaux en centre de santé et libéral;i_prix;109.97
+2023;4;p21436_p21260;Soins des autres auxiliaires médicaux en centre de santé et libéral;tc_prix;0.17
+2023;4;p21436_p21260;Soins des autres auxiliaires médicaux en centre de santé et libéral;tc_val;9.37
+2023;4;p21436_p21260;Soins des autres auxiliaires médicaux en centre de santé et libéral;tc_vol;9.18
+2023;4;p21436_p21260;Soins des autres auxiliaires médicaux en centre de santé et libéral;valeur;1930967000.0
+2023;4;p21436_p21260;Soins des autres auxiliaires médicaux en centre de santé et libéral;vol_ch;1755960861.0
+2023;4;p21436_p21260;Soins des autres auxiliaires médicaux en centre de santé et libéral;vol_pap;1927628801.0
+2023;4;p2143X_p212X0;Soins des auxiliaires médicaux hors infirmiers et kinésithérapeutes en centre de santé et libéral;i_prix;112.81
+2023;4;p2143X_p212X0;Soins des auxiliaires médicaux hors infirmiers et kinésithérapeutes en centre de santé et libéral;tc_prix;0.9
+2023;4;p2143X_p212X0;Soins des auxiliaires médicaux hors infirmiers et kinésithérapeutes en centre de santé et libéral;tc_val;8.15
+2023;4;p2143X_p212X0;Soins des auxiliaires médicaux hors infirmiers et kinésithérapeutes en centre de santé et libéral;tc_vol;7.18
+2023;4;p2143X_p212X0;Soins des auxiliaires médicaux hors infirmiers et kinésithérapeutes en centre de santé et libéral;valeur;3865328000.0
+2023;4;p2143X_p212X0;Soins des auxiliaires médicaux hors infirmiers et kinésithérapeutes en centre de santé et libéral;vol_ch;3426426124.0
+2023;4;p2143X_p212X0;Soins des auxiliaires médicaux hors infirmiers et kinésithérapeutes en centre de santé et libéral;vol_pap;3830915316.0
+2023;2;p22000;Activités techniques et auxiliaires;i_prix;87.35
+2023;2;p22000;Activités techniques et auxiliaires;tc_prix;-0.98
+2023;2;p22000;Activités techniques et auxiliaires;tc_val;7.17
+2023;2;p22000;Activités techniques et auxiliaires;tc_vol;8.24
+2023;2;p22000;Activités techniques et auxiliaires;valeur;16900498000.0
+2023;2;p22000;Activités techniques et auxiliaires;vol_ch;19348520622.0
+2023;2;p22000;Activités techniques et auxiliaires;vol_pap;17068303850.0
+2023;3;p22100;Activités de laboratoire de biologie médicale;i_prix;60.36
+2023;3;p22100;Activités de laboratoire de biologie médicale;tc_prix;-7.44
+2023;3;p22100;Activités de laboratoire de biologie médicale;tc_val;3.66
+2023;3;p22100;Activités de laboratoire de biologie médicale;tc_vol;11.99
+2023;3;p22100;Activités de laboratoire de biologie médicale;valeur;5018471000.0
+2023;3;p22100;Activités de laboratoire de biologie médicale;vol_ch;8314015097.0
+2023;3;p22100;Activités de laboratoire de biologie médicale;vol_pap;5421644283.0
+2023;3;p22200;Imagerie médicale;i_prix;84.35
+2023;3;p22200;Imagerie médicale;tc_prix;0.0
+2023;3;p22200;Imagerie médicale;tc_val;6.65
+2023;3;p22200;Imagerie médicale;tc_vol;6.65
+2023;3;p22200;Imagerie médicale;valeur;5172141000.0
+2023;3;p22200;Imagerie médicale;vol_ch;6131705669.0
+2023;3;p22200;Imagerie médicale;vol_pap;5172207221.0
+2023;4;p22210;Forfaits des centres d'imagerie;i_prix;80.78
+2023;4;p22210;Forfaits des centres d'imagerie;tc_prix;0.0
+2023;4;p22210;Forfaits des centres d'imagerie;tc_val;7.47
+2023;4;p22210;Forfaits des centres d'imagerie;tc_vol;7.47
+2023;4;p22210;Forfaits des centres d'imagerie;valeur;1785089000.0
+2023;4;p22210;Forfaits des centres d'imagerie;vol_ch;2209752011.0
+2023;4;p22210;Forfaits des centres d'imagerie;vol_pap;1785089000.0
+2023;4;p22220;Honoraires en centre d'imagerie;i_prix;85.77
+2023;4;p22220;Honoraires en centre d'imagerie;tc_prix;0.0
+2023;4;p22220;Honoraires en centre d'imagerie;tc_val;6.22
+2023;4;p22220;Honoraires en centre d'imagerie;tc_vol;6.23
+2023;4;p22220;Honoraires en centre d'imagerie;valeur;3387052000.0
+2023;4;p22220;Honoraires en centre d'imagerie;vol_ch;3949189484.0
+2023;4;p22220;Honoraires en centre d'imagerie;vol_pap;3387118221.0
+2023;3;p22300;Transports sanitaires;i_prix;127.38
+2023;3;p22300;Transports sanitaires;tc_prix;3.64
+2023;3;p22300;Transports sanitaires;tc_val;10.39
+2023;3;p22300;Transports sanitaires;tc_vol;6.51
+2023;3;p22300;Transports sanitaires;valeur;6709886000.0
+2023;3;p22300;Transports sanitaires;vol_ch;5267817930.0
+2023;3;p22300;Transports sanitaires;vol_pap;6474452346.0
+2023;4;p22310;VSL, ambulances et autres transports;i_prix;134.9
+2023;4;p22310;VSL, ambulances et autres transports;tc_prix;2.99
+2023;4;p22310;VSL, ambulances et autres transports;tc_val;9.39
+2023;4;p22310;VSL, ambulances et autres transports;tc_vol;6.21
+2023;4;p22310;VSL, ambulances et autres transports;valeur;3753433000.0
+2023;4;p22310;VSL, ambulances et autres transports;vol_ch;2782312317.0
+2023;4;p22310;VSL, ambulances et autres transports;vol_pap;3644440121.0
+2023;4;p22320;Taxi;i_prix;117.55
+2023;4;p22320;Taxi;tc_prix;4.47
+2023;4;p22320;Taxi;tc_val;11.68
+2023;4;p22320;Taxi;tc_vol;6.9
+2023;4;p22320;Taxi;valeur;2956453000.0
+2023;4;p22320;Taxi;vol_ch;2515081386.0
+2023;4;p22320;Taxi;vol_pap;2830012224.0
+2023;1;p30000;Biens médicaux;i_prix;74.89
+2023;1;p30000;Biens médicaux;tc_prix;-0.05
+2023;1;p30000;Biens médicaux;tc_val;2.66
+2023;1;p30000;Biens médicaux;tc_vol;2.7
+2023;1;p30000;Biens médicaux;valeur;53689137000.0
+2023;1;p30000;Biens médicaux;vol_ch;71691214796.0
+2023;1;p30000;Biens médicaux;vol_pap;53714931620.0
+2023;2;p31000;Médicaments en ambulatoire;i_prix;66.15
+2023;2;p31000;Médicaments en ambulatoire;tc_prix;-1.53
+2023;2;p31000;Médicaments en ambulatoire;tc_val;2.55
+2023;2;p31000;Médicaments en ambulatoire;tc_vol;4.15
+2023;2;p31000;Médicaments en ambulatoire;valeur;33167234000.0
+2023;2;p31000;Médicaments en ambulatoire;vol_ch;50137802399.0
+2023;2;p31000;Médicaments en ambulatoire;vol_pap;33684219205.0
+2023;3;p31100;Médicaments remboursables en ambulatoire;i_prix;62.46
+2023;3;p31100;Médicaments remboursables en ambulatoire;tc_prix;-2.09
+2023;3;p31100;Médicaments remboursables en ambulatoire;tc_val;2.59
+2023;3;p31100;Médicaments remboursables en ambulatoire;tc_vol;4.78
+2023;3;p31100;Médicaments remboursables en ambulatoire;valeur;30515249000.0
+2023;3;p31100;Médicaments remboursables en ambulatoire;vol_ch;48854136770.0
+2023;3;p31100;Médicaments remboursables en ambulatoire;vol_pap;31166671265.0
+2023;3;p31200;Médicaments non remboursables en ambulatoire;i_prix;121.14
+2023;3;p31200;Médicaments non remboursables en ambulatoire;tc_prix;5.34
+2023;3;p31200;Médicaments non remboursables en ambulatoire;tc_val;2.08
+2023;3;p31200;Médicaments non remboursables en ambulatoire;tc_vol;-3.09
+2023;3;p31200;Médicaments non remboursables en ambulatoire;valeur;2651985000.0
+2023;3;p31200;Médicaments non remboursables en ambulatoire;vol_ch;2189140797.0
+2023;3;p31200;Médicaments non remboursables en ambulatoire;vol_pap;2517547940.0
+2023;2;p32000;Dispositifs médicaux;i_prix;97.35
+2023;2;p32000;Dispositifs médicaux;tc_prix;2.45
+2023;2;p32000;Dispositifs médicaux;tc_val;2.83
+2023;2;p32000;Dispositifs médicaux;tc_vol;0.37
+2023;2;p32000;Dispositifs médicaux;valeur;20521903000.0
+2023;2;p32000;Dispositifs médicaux;vol_ch;21081105260.0
+2023;2;p32000;Dispositifs médicaux;vol_pap;20030712415.0
+2023;3;p32100;Optique médicale;i_prix;107.24
+2023;3;p32100;Optique médicale;tc_prix;2.39
+2023;3;p32100;Optique médicale;tc_val;5.68
+2023;3;p32100;Optique médicale;tc_vol;3.22
+2023;3;p32100;Optique médicale;valeur;8020744000.0
+2023;3;p32100;Optique médicale;vol_ch;7479015804.0
+2023;3;p32100;Optique médicale;vol_pap;7833806308.0
+2023;4;p32110;Lentilles;i_prix;98.08
+2023;4;p32110;Lentilles;tc_prix;2.83
+2023;4;p32110;Lentilles;tc_val;5.84
+2023;4;p32110;Lentilles;tc_vol;2.93
+2023;4;p32110;Lentilles;valeur;854867000.0
+2023;4;p32110;Lentilles;vol_ch;871635370.0
+2023;4;p32110;Lentilles;vol_pap;831345180.0
+2023;4;p32120;Montures;i_prix;105.2
+2023;4;p32120;Montures;tc_prix;1.26
+2023;4;p32120;Montures;tc_val;6.41
+2023;4;p32120;Montures;tc_vol;5.09
+2023;4;p32120;Montures;valeur;2011040000.0
+2023;4;p32120;Montures;vol_ch;1911655450.0
+2023;4;p32120;Montures;vol_pap;1986057017.0
+2023;4;p32130;Verres;i_prix;109.5
+2023;4;p32130;Verres;tc_prix;2.76
+2023;4;p32130;Verres;tc_val;5.37
+2023;4;p32130;Verres;tc_vol;2.54
+2023;4;p32130;Verres;valeur;5154837000.0
+2023;4;p32130;Verres;vol_ch;4707443967.0
+2023;4;p32130;Verres;vol_pap;5016404111.0
+2023;3;p32200;Audioprothèses;i_prix;97.36
+2023;3;p32200;Audioprothèses;tc_prix;1.33
+2023;3;p32200;Audioprothèses;tc_val;-1.15
+2023;3;p32200;Audioprothèses;tc_vol;-2.45
+2023;3;p32200;Audioprothèses;valeur;1952687000.0
+2023;3;p32200;Audioprothèses;vol_ch;2005537171.0
+2023;3;p32200;Audioprothèses;vol_pap;1927027222.0
+2023;3;p32300;Dispositifs médicaux hors optique hors audioprothèses;i_prix;90.75
+2023;3;p32300;Dispositifs médicaux hors optique hors audioprothèses;tc_prix;2.71
+2023;3;p32300;Dispositifs médicaux hors optique hors audioprothèses;tc_val;1.51
+2023;3;p32300;Dispositifs médicaux hors optique hors audioprothèses;tc_vol;-1.17
+2023;3;p32300;Dispositifs médicaux hors optique hors audioprothèses;valeur;10548472000.0
+2023;3;p32300;Dispositifs médicaux hors optique hors audioprothèses;vol_ch;11623840176.0
+2023;3;p32300;Dispositifs médicaux hors optique hors audioprothèses;vol_pap;10269878885.0
+2023;4;p32310;Prothèses, orthèses;i_prix;101.28
+2023;4;p32310;Prothèses, orthèses;tc_prix;1.35
+2023;4;p32310;Prothèses, orthèses;tc_val;6.11
+2023;4;p32310;Prothèses, orthèses;tc_vol;4.7
+2023;4;p32310;Prothèses, orthèses;valeur;2216285000.0
+2023;4;p32310;Prothèses, orthèses;vol_ch;2188334647.0
+2023;4;p32310;Prothèses, orthèses;vol_pap;2186660444.0
+2023;4;p32320;VPH;i_prix;101.98
+2023;4;p32320;VPH;tc_prix;0.69
+2023;4;p32320;VPH;tc_val;4.11
+2023;4;p32320;VPH;tc_vol;3.39
+2023;4;p32320;VPH;valeur;593080000.0
+2023;4;p32320;VPH;vol_ch;581553129.0
+2023;4;p32320;VPH;vol_pap;588996014.0
+2023;4;p32330;Autres DM durables;i_prix;100.44
+2023;4;p32330;Autres DM durables;tc_prix;1.09
+2023;4;p32330;Autres DM durables;tc_val;6.65
+2023;4;p32330;Autres DM durables;tc_vol;5.5
+2023;4;p32330;Autres DM durables;valeur;4653268000.0
+2023;4;p32330;Autres DM durables;vol_ch;4632831405.0
+2023;4;p32330;Autres DM durables;vol_pap;4603045605.0
+2023;4;p32340;DM non-durables;i_prix;79.92
+2023;4;p32340;DM non-durables;tc_prix;6.73
+2023;4;p32340;DM non-durables;tc_val;-8.44
+2023;4;p32340;DM non-durables;tc_vol;-14.22
+2023;4;p32340;DM non-durables;valeur;3085839000.0
+2023;4;p32340;DM non-durables;vol_ch;3861080024.0
+2023;4;p32340;DM non-durables;vol_pap;2891176822.0
+2023;5;p32341;Masques;i_prix;
+2023;5;p32341;Masques;tc_prix;0.0
+2023;5;p32341;Masques;tc_val;-81.7
+2023;5;p32341;Masques;tc_vol;-81.7
+2023;5;p32341;Masques;valeur;79340000.0
+2023;5;p32341;Masques;vol_ch;
+2023;5;p32341;Masques;vol_pap;79340000.0
+2023;5;p32342;Matériels médico-chirurgical non-durables;i_prix;
+2023;5;p32342;Matériels médico-chirurgical non-durables;tc_prix;1.09
+2023;5;p32342;Matériels médico-chirurgical non-durables;tc_val;15.83
+2023;5;p32342;Matériels médico-chirurgical non-durables;tc_vol;14.58
+2023;5;p32342;Matériels médico-chirurgical non-durables;valeur;35482000.0
+2023;5;p32342;Matériels médico-chirurgical non-durables;vol_ch;
+2023;5;p32342;Matériels médico-chirurgical non-durables;vol_pap;35099045.0
+2023;5;p32343;Nutriments;i_prix;122.41
+2023;5;p32343;Nutriments;tc_prix;12.33
+2023;5;p32343;Nutriments;tc_val;5.67
+2023;5;p32343;Nutriments;tc_vol;-5.92
+2023;5;p32343;Nutriments;valeur;585055000.0
+2023;5;p32343;Nutriments;vol_ch;477928647.0
+2023;5;p32343;Nutriments;vol_pap;520852656.0
+2023;5;p32344;Produits pharmaceutiques non-durables;i_prix;111.24
+2023;5;p32344;Produits pharmaceutiques non-durables;tc_prix;5.77
+2023;5;p32344;Produits pharmaceutiques non-durables;tc_val;1.42
+2023;5;p32344;Produits pharmaceutiques non-durables;tc_vol;-4.11
+2023;5;p32344;Produits pharmaceutiques non-durables;valeur;2385962000.0
+2023;5;p32344;Produits pharmaceutiques non-durables;vol_ch;2144918838.0
+2023;5;p32344;Produits pharmaceutiques non-durables;vol_pap;2255885120.0
+2024;0;p00000;Consommation de soins et de biens médicaux (CSBM);i_prix;107.99
+2024;0;p00000;Consommation de soins et de biens médicaux (CSBM);tc_prix;0.69
+2024;0;p00000;Consommation de soins et de biens médicaux (CSBM);tc_val;3.47
+2024;0;p00000;Consommation de soins et de biens médicaux (CSBM);tc_vol;2.76
+2024;0;p00000;Consommation de soins et de biens médicaux (CSBM);valeur;249697989000.0
+2024;0;p00000;Consommation de soins et de biens médicaux (CSBM);vol_ch;231227876069.0
+2024;0;p00000;Consommation de soins et de biens médicaux (CSBM);vol_pap;247987502109.0
+2024;1;p10000;Soins hospitaliers;i_prix;131.81
+2024;1;p10000;Soins hospitaliers;tc_prix;0.91
+2024;1;p10000;Soins hospitaliers;tc_val;2.72
+2024;1;p10000;Soins hospitaliers;tc_vol;1.8
+2024;1;p10000;Soins hospitaliers;valeur;120674573000.0
+2024;1;p10000;Soins hospitaliers;vol_ch;91554243509.0
+2024;1;p10000;Soins hospitaliers;vol_pap;119585379184.0
+2024;2;p11000;Soins hospitaliers publics;i_prix;140.12
+2024;2;p11000;Soins hospitaliers publics;tc_prix;0.39
+2024;2;p11000;Soins hospitaliers publics;tc_val;2.74
+2024;2;p11000;Soins hospitaliers publics;tc_vol;2.34
+2024;2;p11000;Soins hospitaliers publics;valeur;93490406000.0
+2024;2;p11000;Soins hospitaliers publics;vol_ch;66720423101.0
+2024;2;p11000;Soins hospitaliers publics;vol_pap;93126851292.0
+2024;2;p12000;Soins hospitaliers privés;i_prix;106.96
+2024;2;p12000;Soins hospitaliers privés;tc_prix;2.74
+2024;2;p12000;Soins hospitaliers privés;tc_val;2.66
+2024;2;p12000;Soins hospitaliers privés;tc_vol;-0.08
+2024;2;p12000;Soins hospitaliers privés;valeur;27184167000.0
+2024;2;p12000;Soins hospitaliers privés;vol_ch;25415776931.0
+2024;2;p12000;Soins hospitaliers privés;vol_pap;26458527892.0
+2024;3;p12100;Dispositifs médicaux en sus dans le secteur hospitalier privé;i_prix;74.71
+2024;3;p12100;Dispositifs médicaux en sus dans le secteur hospitalier privé;tc_prix;-0.6
+2024;3;p12100;Dispositifs médicaux en sus dans le secteur hospitalier privé;tc_val;0.74
+2024;3;p12100;Dispositifs médicaux en sus dans le secteur hospitalier privé;tc_vol;1.35
+2024;3;p12100;Dispositifs médicaux en sus dans le secteur hospitalier privé;valeur;976752000.0
+2024;3;p12100;Dispositifs médicaux en sus dans le secteur hospitalier privé;vol_ch;1307429927.0
+2024;3;p12100;Dispositifs médicaux en sus dans le secteur hospitalier privé;vol_pap;982598884.0
+2024;3;p12200;Séjours, séances et dotations dans le secteur hospitalier privé;i_prix;112.0
+2024;3;p12200;Séjours, séances et dotations dans le secteur hospitalier privé;tc_prix;4.02
+2024;3;p12200;Séjours, séances et dotations dans le secteur hospitalier privé;tc_val;2.05
+2024;3;p12200;Séjours, séances et dotations dans le secteur hospitalier privé;tc_vol;-1.89
+2024;3;p12200;Séjours, séances et dotations dans le secteur hospitalier privé;valeur;18174926000.0
+2024;3;p12200;Séjours, séances et dotations dans le secteur hospitalier privé;vol_ch;16227742134.0
+2024;3;p12200;Séjours, séances et dotations dans le secteur hospitalier privé;vol_pap;17473097270.0
+2024;4;p12210;Séjours - HAD dans le secteur hospitalier privé;i_prix;200.86
+2024;4;p12210;Séjours - HAD dans le secteur hospitalier privé;tc_prix;12.27
+2024;4;p12210;Séjours - HAD dans le secteur hospitalier privé;tc_val;11.0
+2024;4;p12210;Séjours - HAD dans le secteur hospitalier privé;tc_vol;-1.13
+2024;4;p12210;Séjours - HAD dans le secteur hospitalier privé;valeur;1130222000.0
+2024;4;p12210;Séjours - HAD dans le secteur hospitalier privé;vol_ch;562688145.0
+2024;4;p12210;Séjours - HAD dans le secteur hospitalier privé;vol_pap;1006734325.0
+2024;4;p12220;Séjours - MCO dans le secteur hospitalier privé;i_prix;111.97
+2024;4;p12220;Séjours - MCO dans le secteur hospitalier privé;tc_prix;1.36
+2024;4;p12220;Séjours - MCO dans le secteur hospitalier privé;tc_val;-1.9
+2024;4;p12220;Séjours - MCO dans le secteur hospitalier privé;tc_vol;-3.21
+2024;4;p12220;Séjours - MCO dans le secteur hospitalier privé;valeur;11330014000.0
+2024;4;p12220;Séjours - MCO dans le secteur hospitalier privé;vol_ch;10118648809.0
+2024;4;p12220;Séjours - MCO dans le secteur hospitalier privé;vol_pap;11178251799.0
+2024;4;p12230;Séances - Dialyse dans le secteur hospitalier privé;i_prix;111.97
+2024;4;p12230;Séances - Dialyse dans le secteur hospitalier privé;tc_prix;1.36
+2024;4;p12230;Séances - Dialyse dans le secteur hospitalier privé;tc_val;1.73
+2024;4;p12230;Séances - Dialyse dans le secteur hospitalier privé;tc_vol;0.36
+2024;4;p12230;Séances - Dialyse dans le secteur hospitalier privé;valeur;1531199000.0
+2024;4;p12230;Séances - Dialyse dans le secteur hospitalier privé;vol_ch;1367488596.0
+2024;4;p12230;Séances - Dialyse dans le secteur hospitalier privé;vol_pap;1510689040.0
+2024;4;p12240;Séjours - PSY dans le secteur hospitalier privé;i_prix;101.49
+2024;4;p12240;Séjours - PSY dans le secteur hospitalier privé;tc_prix;4.21
+2024;4;p12240;Séjours - PSY dans le secteur hospitalier privé;tc_val;4.15
+2024;4;p12240;Séjours - PSY dans le secteur hospitalier privé;tc_vol;-0.05
+2024;4;p12240;Séjours - PSY dans le secteur hospitalier privé;valeur;1071829000.0
+2024;4;p12240;Séjours - PSY dans le secteur hospitalier privé;vol_ch;1056124533.0
+2024;4;p12240;Séjours - PSY dans le secteur hospitalier privé;vol_pap;1028570356.0
+2024;4;p12250;Séjours - SMR dans le secteur hospitalier privé;i_prix;96.85
+2024;4;p12250;Séjours - SMR dans le secteur hospitalier privé;tc_prix;13.2
+2024;4;p12250;Séjours - SMR dans le secteur hospitalier privé;tc_val;14.88
+2024;4;p12250;Séjours - SMR dans le secteur hospitalier privé;tc_vol;1.49
+2024;4;p12250;Séjours - SMR dans le secteur hospitalier privé;valeur;3111662000.0
+2024;4;p12250;Séjours - SMR dans le secteur hospitalier privé;vol_ch;3212722919.0
+2024;4;p12250;Séjours - SMR dans le secteur hospitalier privé;vol_pap;2748851750.0
+2024;3;p12300;Médicaments en sus dans le secteur hospitalier privé;i_prix;44.66
+2024;3;p12300;Médicaments en sus dans le secteur hospitalier privé;tc_prix;-4.23
+2024;3;p12300;Médicaments en sus dans le secteur hospitalier privé;tc_val;12.8
+2024;3;p12300;Médicaments en sus dans le secteur hospitalier privé;tc_vol;17.79
+2024;3;p12300;Médicaments en sus dans le secteur hospitalier privé;valeur;886512000.0
+2024;3;p12300;Médicaments en sus dans le secteur hospitalier privé;vol_ch;1984997270.0
+2024;3;p12300;Médicaments en sus dans le secteur hospitalier privé;vol_pap;925683221.0
+2024;3;p12400;Honoraires dans le secteur hospitalier privé;i_prix;107.98
+2024;3;p12400;Honoraires dans le secteur hospitalier privé;tc_prix;0.84
+2024;3;p12400;Honoraires dans le secteur hospitalier privé;tc_val;3.14
+2024;3;p12400;Honoraires dans le secteur hospitalier privé;tc_vol;2.29
+2024;3;p12400;Honoraires dans le secteur hospitalier privé;valeur;6774688000.0
+2024;3;p12400;Honoraires dans le secteur hospitalier privé;vol_ch;6274097058.0
+2024;3;p12400;Honoraires dans le secteur hospitalier privé;vol_pap;6718530725.0
+2024;4;p12410;Soins de médecins et sages-femmes dans le secteur hospitalier privé;i_prix;116.06
+2024;4;p12410;Soins de médecins et sages-femmes dans le secteur hospitalier privé;tc_prix;1.77
+2024;4;p12410;Soins de médecins et sages-femmes dans le secteur hospitalier privé;tc_val;3.48
+2024;4;p12410;Soins de médecins et sages-femmes dans le secteur hospitalier privé;tc_vol;1.68
+2024;4;p12410;Soins de médecins et sages-femmes dans le secteur hospitalier privé;valeur;5865698000.0
+2024;4;p12410;Soins de médecins et sages-femmes dans le secteur hospitalier privé;vol_ch;5053876534.0
+2024;4;p12410;Soins de médecins et sages-femmes dans le secteur hospitalier privé;vol_pap;5763903927.0
+2024;5;p12411;Soins de médecins généralistes dans le secteur hospitalier privé;i_prix;119.97
+2024;5;p12411;Soins de médecins généralistes dans le secteur hospitalier privé;tc_prix;4.93
+2024;5;p12411;Soins de médecins généralistes dans le secteur hospitalier privé;tc_val;7.1
+2024;5;p12411;Soins de médecins généralistes dans le secteur hospitalier privé;tc_vol;2.07
+2024;5;p12411;Soins de médecins généralistes dans le secteur hospitalier privé;valeur;411039000.0
+2024;5;p12411;Soins de médecins généralistes dans le secteur hospitalier privé;vol_ch;342618700.0
+2024;5;p12411;Soins de médecins généralistes dans le secteur hospitalier privé;vol_pap;391736703.0
+2024;5;p12412;Soins de médecins spécialistes dans le secteur hospitalier privé;i_prix;115.77
+2024;5;p12412;Soins de médecins spécialistes dans le secteur hospitalier privé;tc_prix;1.53
+2024;5;p12412;Soins de médecins spécialistes dans le secteur hospitalier privé;tc_val;3.22
+2024;5;p12412;Soins de médecins spécialistes dans le secteur hospitalier privé;tc_vol;1.67
+2024;5;p12412;Soins de médecins spécialistes dans le secteur hospitalier privé;valeur;5445428000.0
+2024;5;p12412;Soins de médecins spécialistes dans le secteur hospitalier privé;vol_ch;4703458905.0
+2024;5;p12412;Soins de médecins spécialistes dans le secteur hospitalier privé;vol_pap;5363566670.0
+2024;5;p12413;Soins de sages-femmes dans le secteur hospitalier privé;i_prix;123.75
+2024;5;p12413;Soins de sages-femmes dans le secteur hospitalier privé;tc_prix;7.33
+2024;5;p12413;Soins de sages-femmes dans le secteur hospitalier privé;tc_val;2.21
+2024;5;p12413;Soins de sages-femmes dans le secteur hospitalier privé;tc_vol;-4.77
+2024;5;p12413;Soins de sages-femmes dans le secteur hospitalier privé;valeur;9231000.0
+2024;5;p12413;Soins de sages-femmes dans le secteur hospitalier privé;vol_ch;7459138.0
+2024;5;p12413;Soins de sages-femmes dans le secteur hospitalier privé;vol_pap;8600554.0
+2024;4;p12420;Soins dentaires dans le secteur hospitalier privé;i_prix;113.09
+2024;4;p12420;Soins dentaires dans le secteur hospitalier privé;tc_prix;1.33
+2024;4;p12420;Soins dentaires dans le secteur hospitalier privé;tc_val;2.98
+2024;4;p12420;Soins dentaires dans le secteur hospitalier privé;tc_vol;1.63
+2024;4;p12420;Soins dentaires dans le secteur hospitalier privé;valeur;145381000.0
+2024;4;p12420;Soins dentaires dans le secteur hospitalier privé;vol_ch;128557961.0
+2024;4;p12420;Soins dentaires dans le secteur hospitalier privé;vol_pap;143469780.0
+2024;4;p12430;Activités de laboratoire de biologie médicale dans le secteur hospitalier privé;i_prix;55.45
+2024;4;p12430;Activités de laboratoire de biologie médicale dans le secteur hospitalier privé;tc_prix;-8.14
+2024;4;p12430;Activités de laboratoire de biologie médicale dans le secteur hospitalier privé;tc_val;-1.28
+2024;4;p12430;Activités de laboratoire de biologie médicale dans le secteur hospitalier privé;tc_vol;7.46
+2024;4;p12430;Activités de laboratoire de biologie médicale dans le secteur hospitalier privé;valeur;579849000.0
+2024;4;p12430;Activités de laboratoire de biologie médicale dans le secteur hospitalier privé;vol_ch;1045736854.0
+2024;4;p12430;Activités de laboratoire de biologie médicale dans le secteur hospitalier privé;vol_pap;631223303.0
+2024;4;p12440;Soins des auxiliaires médicaux dans le secteur hospitalier privé;i_prix;109.4
+2024;4;p12440;Soins des auxiliaires médicaux dans le secteur hospitalier privé;tc_prix;2.13
+2024;4;p12440;Soins des auxiliaires médicaux dans le secteur hospitalier privé;tc_val;7.32
+2024;4;p12440;Soins des auxiliaires médicaux dans le secteur hospitalier privé;tc_vol;5.09
+2024;4;p12440;Soins des auxiliaires médicaux dans le secteur hospitalier privé;valeur;183760000.0
+2024;4;p12440;Soins des auxiliaires médicaux dans le secteur hospitalier privé;vol_ch;167972194.0
+2024;4;p12440;Soins des auxiliaires médicaux dans le secteur hospitalier privé;vol_pap;179933715.0
+2024;5;p12441;Soins infirmiers dans le secteur hospitalier privé;i_prix;112.19
+2024;5;p12441;Soins infirmiers dans le secteur hospitalier privé;tc_prix;2.02
+2024;5;p12441;Soins infirmiers dans le secteur hospitalier privé;tc_val;13.54
+2024;5;p12441;Soins infirmiers dans le secteur hospitalier privé;tc_vol;11.29
+2024;5;p12441;Soins infirmiers dans le secteur hospitalier privé;valeur;19389000.0
+2024;5;p12441;Soins infirmiers dans le secteur hospitalier privé;vol_ch;17282459.0
+2024;5;p12441;Soins infirmiers dans le secteur hospitalier privé;vol_pap;19004899.0
+2024;5;p12442;Soins des kinésithérapeutes dans le secteur hospitalier privé;i_prix;108.92
+2024;5;p12442;Soins des kinésithérapeutes dans le secteur hospitalier privé;tc_prix;2.08
+2024;5;p12442;Soins des kinésithérapeutes dans le secteur hospitalier privé;tc_val;6.78
+2024;5;p12442;Soins des kinésithérapeutes dans le secteur hospitalier privé;tc_vol;4.6
+2024;5;p12442;Soins des kinésithérapeutes dans le secteur hospitalier privé;valeur;160478000.0
+2024;5;p12442;Soins des kinésithérapeutes dans le secteur hospitalier privé;vol_ch;147334690.0
+2024;5;p12442;Soins des kinésithérapeutes dans le secteur hospitalier privé;vol_pap;157200617.0
+2024;5;p12443;Soins des orthophonistes dans le secteur hospitalier privé;i_prix;117.94
+2024;5;p12443;Soins des orthophonistes dans le secteur hospitalier privé;tc_prix;4.22
+2024;5;p12443;Soins des orthophonistes dans le secteur hospitalier privé;tc_val;7.69
+2024;5;p12443;Soins des orthophonistes dans le secteur hospitalier privé;tc_vol;3.33
+2024;5;p12443;Soins des orthophonistes dans le secteur hospitalier privé;valeur;3486000.0
+2024;5;p12443;Soins des orthophonistes dans le secteur hospitalier privé;vol_ch;2955664.0
+2024;5;p12443;Soins des orthophonistes dans le secteur hospitalier privé;vol_pap;3344905.0
+2024;5;p12444;Soins des orthoptistes dans le secteur hospitalier privé;i_prix;159.42
+2024;5;p12444;Soins des orthoptistes dans le secteur hospitalier privé;tc_prix;4.09
+2024;5;p12444;Soins des orthoptistes dans le secteur hospitalier privé;tc_val;-33.71
+2024;5;p12444;Soins des orthoptistes dans le secteur hospitalier privé;tc_vol;-36.32
+2024;5;p12444;Soins des orthoptistes dans le secteur hospitalier privé;valeur;350000.0
+2024;5;p12444;Soins des orthoptistes dans le secteur hospitalier privé;vol_ch;219551.0
+2024;5;p12444;Soins des orthoptistes dans le secteur hospitalier privé;vol_pap;336235.0
+2024;5;p12445;Soins des pédicures-podologues dans le secteur hospitalier privé;i_prix;124.75
+2024;5;p12445;Soins des pédicures-podologues dans le secteur hospitalier privé;tc_prix;21.13
+2024;5;p12445;Soins des pédicures-podologues dans le secteur hospitalier privé;tc_val;-39.36
+2024;5;p12445;Soins des pédicures-podologues dans le secteur hospitalier privé;tc_vol;-49.94
+2024;5;p12445;Soins des pédicures-podologues dans le secteur hospitalier privé;valeur;57000.0
+2024;5;p12445;Soins des pédicures-podologues dans le secteur hospitalier privé;vol_ch;45692.0
+2024;5;p12445;Soins des pédicures-podologues dans le secteur hospitalier privé;vol_pap;47059.0
+2024;3;p12500;Cures thermales;i_prix;127.99
+2024;3;p12500;Cures thermales;tc_prix;3.53
+2024;3;p12500;Cures thermales;tc_val;7.25
+2024;3;p12500;Cures thermales;tc_vol;3.59
+2024;3;p12500;Cures thermales;valeur;371289000.0
+2024;3;p12500;Cures thermales;vol_ch;290090158.0
+2024;3;p12500;Cures thermales;vol_pap;358617792.0
+2024;1;p20000;Soins ambulatoires;i_prix;107.26
+2024;1;p20000;Soins ambulatoires;tc_prix;1.67
+2024;1;p20000;Soins ambulatoires;tc_val;4.3
+2024;1;p20000;Soins ambulatoires;tc_vol;2.59
+2024;1;p20000;Soins ambulatoires;valeur;73185303000.0
+2024;1;p20000;Soins ambulatoires;vol_ch;68232028320.0
+2024;1;p20000;Soins ambulatoires;vol_pap;71985399981.0
+2024;2;p21000;Soins courants en ville;i_prix;114.86
+2024;2;p21000;Soins courants en ville;tc_prix;2.53
+2024;2;p21000;Soins courants en ville;tc_val;4.8
+2024;2;p21000;Soins courants en ville;tc_vol;2.21
+2024;2;p21000;Soins courants en ville;valeur;55826135000.0
+2024;2;p21000;Soins courants en ville;vol_ch;48604730103.0
+2024;2;p21000;Soins courants en ville;vol_pap;54449554250.0
+2024;3;p21400;Centres de santé;i_prix;114.58
+2024;3;p21400;Centres de santé;tc_prix;2.03
+2024;3;p21400;Centres de santé;tc_val;8.36
+2024;3;p21400;Centres de santé;tc_vol;6.21
+2024;3;p21400;Centres de santé;valeur;3925183000.0
+2024;3;p21400;Centres de santé;vol_ch;3425827974.0
+2024;3;p21400;Centres de santé;vol_pap;3847264743.0
+2024;4;p21411_p21110;Soins de médecins généralistes en centre de santé et libéral;i_prix;119.97
+2024;4;p21411_p21110;Soins de médecins généralistes en centre de santé et libéral;tc_prix;4.91
+2024;4;p21411_p21110;Soins de médecins généralistes en centre de santé et libéral;tc_val;5.03
+2024;4;p21411_p21110;Soins de médecins généralistes en centre de santé et libéral;tc_vol;0.12
+2024;4;p21411_p21110;Soins de médecins généralistes en centre de santé et libéral;valeur;11391249000.0
+2024;4;p21411_p21110;Soins de médecins généralistes en centre de santé et libéral;vol_ch;9495248911.0
+2024;4;p21411_p21110;Soins de médecins généralistes en centre de santé et libéral;vol_pap;10858027218.0
+2024;4;p21412_p21120;Soins de médecins spécialistes en centre de santé et libéral;i_prix;115.81
+2024;4;p21412_p21120;Soins de médecins spécialistes en centre de santé et libéral;tc_prix;1.53
+2024;4;p21412_p21120;Soins de médecins spécialistes en centre de santé et libéral;tc_val;5.94
+2024;4;p21412_p21120;Soins de médecins spécialistes en centre de santé et libéral;tc_vol;4.35
+2024;4;p21412_p21120;Soins de médecins spécialistes en centre de santé et libéral;valeur;11255193000.0
+2024;4;p21412_p21120;Soins de médecins spécialistes en centre de santé et libéral;vol_ch;9718478874.0
+2024;4;p21412_p21120;Soins de médecins spécialistes en centre de santé et libéral;vol_pap;11086100870.0
+2024;4;p21413_p21130;Soins de sages-femmes en centre de santé et libéral;i_prix;123.75
+2024;4;p21413_p21130;Soins de sages-femmes en centre de santé et libéral;tc_prix;7.33
+2024;4;p21413_p21130;Soins de sages-femmes en centre de santé et libéral;tc_val;14.07
+2024;4;p21413_p21130;Soins de sages-femmes en centre de santé et libéral;tc_vol;6.28
+2024;4;p21413_p21130;Soins de sages-femmes en centre de santé et libéral;valeur;652347000.0
+2024;4;p21413_p21130;Soins de sages-femmes en centre de santé et libéral;vol_ch;527138586.0
+2024;4;p21413_p21130;Soins de sages-femmes en centre de santé et libéral;vol_pap;607793928.0
+2024;4;p21421_p21310;Soins dentaires conservateurs remboursables en centre de santé et libéral;i_prix;113.09
+2024;4;p21421_p21310;Soins dentaires conservateurs remboursables en centre de santé et libéral;tc_prix;1.33
+2024;4;p21421_p21310;Soins dentaires conservateurs remboursables en centre de santé et libéral;tc_val;4.8
+2024;4;p21421_p21310;Soins dentaires conservateurs remboursables en centre de santé et libéral;tc_vol;3.42
+2024;4;p21421_p21310;Soins dentaires conservateurs remboursables en centre de santé et libéral;valeur;4870119000.0
+2024;4;p21421_p21310;Soins dentaires conservateurs remboursables en centre de santé et libéral;vol_ch;4306563904.0
+2024;4;p21421_p21310;Soins dentaires conservateurs remboursables en centre de santé et libéral;vol_pap;4806095042.0
+2024;4;p21422_p21320;Soins dentaires prothétiques remboursables en centre de santé et libéral;i_prix;
+2024;4;p21422_p21320;Soins dentaires prothétiques remboursables en centre de santé et libéral;tc_prix;1.33
+2024;4;p21422_p21320;Soins dentaires prothétiques remboursables en centre de santé et libéral;tc_val;0.78
+2024;4;p21422_p21320;Soins dentaires prothétiques remboursables en centre de santé et libéral;tc_vol;-0.55
+2024;4;p21422_p21320;Soins dentaires prothétiques remboursables en centre de santé et libéral;valeur;7143280000.0
+2024;4;p21422_p21320;Soins dentaires prothétiques remboursables en centre de santé et libéral;vol_ch;
+2024;4;p21422_p21320;Soins dentaires prothétiques remboursables en centre de santé et libéral;vol_pap;7049372426.0
+2024;4;p21423_p21330;Soins dentaires non remboursables en centre de santé et libéral;i_prix;113.09
+2024;4;p21423_p21330;Soins dentaires non remboursables en centre de santé et libéral;tc_prix;1.33
+2024;4;p21423_p21330;Soins dentaires non remboursables en centre de santé et libéral;tc_val;2.94
+2024;4;p21423_p21330;Soins dentaires non remboursables en centre de santé et libéral;tc_vol;1.58
+2024;4;p21423_p21330;Soins dentaires non remboursables en centre de santé et libéral;valeur;1116700000.0
+2024;4;p21423_p21330;Soins dentaires non remboursables en centre de santé et libéral;vol_ch;987478933.0
+2024;4;p21423_p21330;Soins dentaires non remboursables en centre de santé et libéral;vol_pap;1102019547.0
+2024;4;p21424_p21340;Orthodontie remboursable en centre de santé et libéral;i_prix;
+2024;4;p21424_p21340;Orthodontie remboursable en centre de santé et libéral;tc_prix;1.33
+2024;4;p21424_p21340;Orthodontie remboursable en centre de santé et libéral;tc_val;5.46
+2024;4;p21424_p21340;Orthodontie remboursable en centre de santé et libéral;tc_vol;4.08
+2024;4;p21424_p21340;Orthodontie remboursable en centre de santé et libéral;valeur;2244315000.0
+2024;4;p21424_p21340;Orthodontie remboursable en centre de santé et libéral;vol_ch;
+2024;4;p21424_p21340;Orthodontie remboursable en centre de santé et libéral;vol_pap;2214810602.0
+2024;4;p21425_p21350;Contrats et assimilés dentaires en centre de santé et libéral;i_prix;114.96
+2024;4;p21425_p21350;Contrats et assimilés dentaires en centre de santé et libéral;tc_prix;1.34
+2024;4;p21425_p21350;Contrats et assimilés dentaires en centre de santé et libéral;tc_val;13.82
+2024;4;p21425_p21350;Contrats et assimilés dentaires en centre de santé et libéral;tc_vol;12.31
+2024;4;p21425_p21350;Contrats et assimilés dentaires en centre de santé et libéral;valeur;586875000.0
+2024;4;p21425_p21350;Contrats et assimilés dentaires en centre de santé et libéral;vol_ch;510515435.0
+2024;4;p21425_p21350;Contrats et assimilés dentaires en centre de santé et libéral;vol_pap;579101189.0
+2024;4;p21431_p21210;Soins infirmiers en centre de santé et libéral;i_prix;112.19
+2024;4;p21431_p21210;Soins infirmiers en centre de santé et libéral;tc_prix;2.02
+2024;4;p21431_p21210;Soins infirmiers en centre de santé et libéral;tc_val;-0.83
+2024;4;p21431_p21210;Soins infirmiers en centre de santé et libéral;tc_vol;-2.8
+2024;4;p21431_p21210;Soins infirmiers en centre de santé et libéral;valeur;5944381000.0
+2024;4;p21431_p21210;Soins infirmiers en centre de santé et libéral;vol_ch;5298556672.0
+2024;4;p21431_p21210;Soins infirmiers en centre de santé et libéral;vol_pap;5826621309.0
+2024;4;p21432_p21220;Soins des kinésithérapeutes en centre de santé et libéral;i_prix;108.92
+2024;4;p21432_p21220;Soins des kinésithérapeutes en centre de santé et libéral;tc_prix;2.08
+2024;4;p21432_p21220;Soins des kinésithérapeutes en centre de santé et libéral;tc_val;8.35
+2024;4;p21432_p21220;Soins des kinésithérapeutes en centre de santé et libéral;tc_vol;6.14
+2024;4;p21432_p21220;Soins des kinésithérapeutes en centre de santé et libéral;valeur;6398593000.0
+2024;4;p21432_p21220;Soins des kinésithérapeutes en centre de santé et libéral;vol_ch;5874544520.0
+2024;4;p21432_p21220;Soins des kinésithérapeutes en centre de santé et libéral;vol_pap;6267965733.0
+2024;4;p21433_p21230;Soins des orthophonistes en centre de santé et libéral;i_prix;117.94
+2024;4;p21433_p21230;Soins des orthophonistes en centre de santé et libéral;tc_prix;4.22
+2024;4;p21433_p21230;Soins des orthophonistes en centre de santé et libéral;tc_val;8.1
+2024;4;p21433_p21230;Soins des orthophonistes en centre de santé et libéral;tc_vol;3.73
+2024;4;p21433_p21230;Soins des orthophonistes en centre de santé et libéral;valeur;1342000000.0
+2024;4;p21433_p21230;Soins des orthophonistes en centre de santé et libéral;vol_ch;1137837566.0
+2024;4;p21433_p21230;Soins des orthophonistes en centre de santé et libéral;vol_pap;1287682911.0
+2024;4;p21434_p21240;Soins des orthoptistes en centre de santé et libéral;i_prix;159.42
+2024;4;p21434_p21240;Soins des orthoptistes en centre de santé et libéral;tc_prix;4.09
+2024;4;p21434_p21240;Soins des orthoptistes en centre de santé et libéral;tc_val;11.34
+2024;4;p21434_p21240;Soins des orthoptistes en centre de santé et libéral;tc_vol;6.96
+2024;4;p21434_p21240;Soins des orthoptistes en centre de santé et libéral;valeur;430438000.0
+2024;4;p21434_p21240;Soins des orthoptistes en centre de santé et libéral;vol_ch;270006625.0
+2024;4;p21434_p21240;Soins des orthoptistes en centre de santé et libéral;vol_pap;413509197.0
+2024;4;p21435_p21250;Soins des pédicures-podologues en centre de santé et libéral;i_prix;124.75
+2024;4;p21435_p21250;Soins des pédicures-podologues en centre de santé et libéral;tc_prix;21.13
+2024;4;p21435_p21250;Soins des pédicures-podologues en centre de santé et libéral;tc_val;9.05
+2024;4;p21435_p21250;Soins des pédicures-podologues en centre de santé et libéral;tc_vol;-9.97
+2024;4;p21435_p21250;Soins des pédicures-podologues en centre de santé et libéral;valeur;334040000.0
+2024;4;p21435_p21250;Soins des pédicures-podologues en centre de santé et libéral;vol_ch;267772390.0
+2024;4;p21435_p21250;Soins des pédicures-podologues en centre de santé et libéral;vol_pap;275779756.0
+2024;4;p21436_p21260;Soins des autres auxiliaires médicaux en centre de santé et libéral;i_prix;112.19
+2024;4;p21436_p21260;Soins des autres auxiliaires médicaux en centre de santé et libéral;tc_prix;2.02
+2024;4;p21436_p21260;Soins des autres auxiliaires médicaux en centre de santé et libéral;tc_val;9.61
+2024;4;p21436_p21260;Soins des autres auxiliaires médicaux en centre de santé et libéral;tc_vol;7.44
+2024;4;p21436_p21260;Soins des autres auxiliaires médicaux en centre de santé et libéral;valeur;2116605000.0
+2024;4;p21436_p21260;Soins des autres auxiliaires médicaux en centre de santé et libéral;vol_ch;1886643974.0
+2024;4;p21436_p21260;Soins des autres auxiliaires médicaux en centre de santé et libéral;vol_pap;2074674520.0
+2024;4;p2143X_p212X0;Soins des auxiliaires médicaux hors infirmiers et kinésithérapeutes en centre de santé et libéral;i_prix;117.58
+2024;4;p2143X_p212X0;Soins des auxiliaires médicaux hors infirmiers et kinésithérapeutes en centre de santé et libéral;tc_prix;4.23
+2024;4;p2143X_p212X0;Soins des auxiliaires médicaux hors infirmiers et kinésithérapeutes en centre de santé et libéral;tc_val;9.26
+2024;4;p2143X_p212X0;Soins des auxiliaires médicaux hors infirmiers et kinésithérapeutes en centre de santé et libéral;tc_vol;4.82
+2024;4;p2143X_p212X0;Soins des auxiliaires médicaux hors infirmiers et kinésithérapeutes en centre de santé et libéral;valeur;4223083000.0
+2024;4;p2143X_p212X0;Soins des auxiliaires médicaux hors infirmiers et kinésithérapeutes en centre de santé et libéral;vol_ch;3591588351.0
+2024;4;p2143X_p212X0;Soins des auxiliaires médicaux hors infirmiers et kinésithérapeutes en centre de santé et libéral;vol_pap;4051646385.0
+2024;2;p22000;Activités techniques et auxiliaires;i_prix;86.47
+2024;2;p22000;Activités techniques et auxiliaires;tc_prix;-1.01
+2024;2;p22000;Activités techniques et auxiliaires;tc_val;2.71
+2024;2;p22000;Activités techniques et auxiliaires;tc_vol;3.76
+2024;2;p22000;Activités techniques et auxiliaires;valeur;17359168000.0
+2024;2;p22000;Activités techniques et auxiliaires;vol_ch;20075897926.0
+2024;2;p22000;Activités techniques et auxiliaires;vol_pap;17535845731.0
+2024;3;p22100;Activités de laboratoire de biologie médicale;i_prix;55.45
+2024;3;p22100;Activités de laboratoire de biologie médicale;tc_prix;-8.14
+2024;3;p22100;Activités de laboratoire de biologie médicale;tc_val;-1.18
+2024;3;p22100;Activités de laboratoire de biologie médicale;tc_vol;7.58
+2024;3;p22100;Activités de laboratoire de biologie médicale;valeur;4959300000.0
+2024;3;p22100;Activités de laboratoire de biologie médicale;vol_ch;8943919501.0
+2024;3;p22100;Activités de laboratoire de biologie médicale;vol_pap;5398691260.0
+2024;3;p22200;Imagerie médicale;i_prix;85.37
+2024;3;p22200;Imagerie médicale;tc_prix;1.21
+2024;3;p22200;Imagerie médicale;tc_val;6.88
+2024;3;p22200;Imagerie médicale;tc_vol;5.6
+2024;3;p22200;Imagerie médicale;valeur;5528173000.0
+2024;3;p22200;Imagerie médicale;vol_ch;6475256935.0
+2024;3;p22200;Imagerie médicale;vol_pap;5461929142.0
+2024;4;p22210;Forfaits des centres d'imagerie;i_prix;83.56
+2024;4;p22210;Forfaits des centres d'imagerie;tc_prix;3.44
+2024;4;p22210;Forfaits des centres d'imagerie;tc_val;11.19
+2024;4;p22210;Forfaits des centres d'imagerie;tc_vol;7.49
+2024;4;p22210;Forfaits des centres d'imagerie;valeur;1984880000.0
+2024;4;p22210;Forfaits des centres d'imagerie;vol_ch;2375259392.0
+2024;4;p22210;Forfaits des centres d'imagerie;vol_pap;1918789707.0
+2024;4;p22220;Honoraires en centre d'imagerie;i_prix;85.77
+2024;4;p22220;Honoraires en centre d'imagerie;tc_prix;0.0
+2024;4;p22220;Honoraires en centre d'imagerie;tc_val;4.61
+2024;4;p22220;Honoraires en centre d'imagerie;tc_vol;4.61
+2024;4;p22220;Honoraires en centre d'imagerie;valeur;3543293000.0
+2024;4;p22220;Honoraires en centre d'imagerie;vol_ch;4131182219.0
+2024;4;p22220;Honoraires en centre d'imagerie;vol_pap;3543139435.0
+2024;3;p22300;Transports sanitaires;i_prix;131.12
+2024;3;p22300;Transports sanitaires;tc_prix;2.94
+2024;3;p22300;Transports sanitaires;tc_val;2.41
+2024;3;p22300;Transports sanitaires;tc_vol;-0.52
+2024;3;p22300;Transports sanitaires;valeur;6871695000.0
+2024;3;p22300;Transports sanitaires;vol_ch;5240606424.0
+2024;3;p22300;Transports sanitaires;vol_pap;6675225329.0
+2024;4;p22310;VSL, ambulances et autres transports;i_prix;140.85
+2024;4;p22310;VSL, ambulances et autres transports;tc_prix;4.41
+2024;4;p22310;VSL, ambulances et autres transports;tc_val;0.18
+2024;4;p22310;VSL, ambulances et autres transports;tc_vol;-4.05
+2024;4;p22310;VSL, ambulances et autres transports;valeur;3760233000.0
+2024;4;p22310;VSL, ambulances et autres transports;vol_ch;2669739828.0
+2024;4;p22310;VSL, ambulances et autres transports;vol_pap;3601568923.0
+2024;4;p22320;Taxi;i_prix;118.99
+2024;4;p22320;Taxi;tc_prix;1.23
+2024;4;p22320;Taxi;tc_val;5.24
+2024;4;p22320;Taxi;tc_vol;3.96
+2024;4;p22320;Taxi;valeur;3111462000.0
+2024;4;p22320;Taxi;vol_ch;2614787388.0
+2024;4;p22320;Taxi;vol_pap;3073656407.0
+2024;1;p30000;Biens médicaux;i_prix;74.12
+2024;1;p30000;Biens médicaux;tc_prix;-1.03
+2024;1;p30000;Biens médicaux;tc_val;4.0
+2024;1;p30000;Biens médicaux;tc_vol;5.08
+2024;1;p30000;Biens médicaux;valeur;55838113000.0
+2024;1;p30000;Biens médicaux;vol_ch;75333365904.0
+2024;1;p30000;Biens médicaux;vol_pap;56416722944.0
+2024;2;p31000;Médicaments en ambulatoire;i_prix;64.61
+2024;2;p31000;Médicaments en ambulatoire;tc_prix;-2.33
+2024;2;p31000;Médicaments en ambulatoire;tc_val;4.0
+2024;2;p31000;Médicaments en ambulatoire;tc_vol;6.49
+2024;2;p31000;Médicaments en ambulatoire;valeur;34494146000.0
+2024;2;p31000;Médicaments en ambulatoire;vol_ch;53389499905.0
+2024;2;p31000;Médicaments en ambulatoire;vol_pap;35318301795.0
+2024;3;p31100;Médicaments remboursables en ambulatoire;i_prix;60.94
+2024;3;p31100;Médicaments remboursables en ambulatoire;tc_prix;-2.43
+2024;3;p31100;Médicaments remboursables en ambulatoire;tc_val;4.0
+2024;3;p31100;Médicaments remboursables en ambulatoire;tc_vol;6.59
+2024;3;p31100;Médicaments remboursables en ambulatoire;valeur;31734590000.0
+2024;3;p31100;Médicaments remboursables en ambulatoire;vol_ch;52071610811.0
+2024;3;p31100;Médicaments remboursables en ambulatoire;vol_pap;32524946192.0
+2024;3;p31200;Médicaments non remboursables en ambulatoire;i_prix;119.68
+2024;3;p31200;Médicaments non remboursables en ambulatoire;tc_prix;-1.21
+2024;3;p31200;Médicaments non remboursables en ambulatoire;tc_val;4.06
+2024;3;p31200;Médicaments non remboursables en ambulatoire;tc_vol;5.33
+2024;3;p31200;Médicaments non remboursables en ambulatoire;valeur;2759556000.0
+2024;3;p31200;Médicaments non remboursables en ambulatoire;vol_ch;2305838348.0
+2024;3;p31200;Médicaments non remboursables en ambulatoire;vol_pap;2793355603.0
+2024;2;p32000;Dispositifs médicaux;i_prix;98.48
+2024;2;p32000;Dispositifs médicaux;tc_prix;1.16
+2024;2;p32000;Dispositifs médicaux;tc_val;4.01
+2024;2;p32000;Dispositifs médicaux;tc_vol;2.81
+2024;2;p32000;Dispositifs médicaux;valeur;21343967000.0
+2024;2;p32000;Dispositifs médicaux;vol_ch;21673332978.0
+2024;2;p32000;Dispositifs médicaux;vol_pap;21098421149.0
+2024;3;p32100;Optique médicale;i_prix;108.77
+2024;3;p32100;Optique médicale;tc_prix;1.43
+2024;3;p32100;Optique médicale;tc_val;2.92
+2024;3;p32100;Optique médicale;tc_vol;1.48
+2024;3;p32100;Optique médicale;valeur;8255202000.0
+2024;3;p32100;Optique médicale;vol_ch;7589367708.0
+2024;3;p32100;Optique médicale;vol_pap;8139089033.0
+2024;4;p32110;Lentilles;i_prix;101.37
+2024;4;p32110;Lentilles;tc_prix;3.36
+2024;4;p32110;Lentilles;tc_val;2.65
+2024;4;p32110;Lentilles;tc_vol;-0.68
+2024;4;p32110;Lentilles;valeur;877558000.0
+2024;4;p32110;Lentilles;vol_ch;865684707.0
+2024;4;p32110;Lentilles;vol_pap;849030814.0
+2024;4;p32120;Montures;i_prix;106.39
+2024;4;p32120;Montures;tc_prix;1.13
+2024;4;p32120;Montures;tc_val;3.15
+2024;4;p32120;Montures;tc_vol;2.0
+2024;4;p32120;Montures;valeur;2074408000.0
+2024;4;p32120;Montures;vol_ch;1949843910.0
+2024;4;p32120;Montures;vol_pap;2051213829.0
+2024;4;p32130;Verres;i_prix;110.85
+2024;4;p32130;Verres;tc_prix;1.23
+2024;4;p32130;Verres;tc_val;2.88
+2024;4;p32130;Verres;tc_vol;1.63
+2024;4;p32130;Verres;valeur;5303236000.0
+2024;4;p32130;Verres;vol_ch;4784160278.0
+2024;4;p32130;Verres;vol_pap;5238844389.0
+2024;3;p32200;Audioprothèses;i_prix;97.55
+2024;3;p32200;Audioprothèses;tc_prix;0.19
+2024;3;p32200;Audioprothèses;tc_val;-0.16
+2024;3;p32200;Audioprothèses;tc_vol;-0.34
+2024;3;p32200;Audioprothèses;valeur;1949623000.0
+2024;3;p32200;Audioprothèses;vol_ch;1998622934.0
+2024;3;p32200;Audioprothèses;vol_pap;1945954967.0
+2024;3;p32300;Dispositifs médicaux hors optique hors audioprothèses;i_prix;91.78
+2024;3;p32300;Dispositifs médicaux hors optique hors audioprothèses;tc_prix;1.14
+2024;3;p32300;Dispositifs médicaux hors optique hors audioprothèses;tc_val;5.6
+2024;3;p32300;Dispositifs médicaux hors optique hors audioprothèses;tc_vol;4.41
+2024;3;p32300;Dispositifs médicaux hors optique hors audioprothèses;valeur;11139142000.0
+2024;3;p32300;Dispositifs médicaux hors optique hors audioprothèses;vol_ch;12136140265.0
+2024;3;p32300;Dispositifs médicaux hors optique hors audioprothèses;vol_pap;11013377149.0
+2024;4;p32310;Prothèses, orthèses;i_prix;101.53
+2024;4;p32310;Prothèses, orthèses;tc_prix;0.25
+2024;4;p32310;Prothèses, orthèses;tc_val;4.38
+2024;4;p32310;Prothèses, orthèses;tc_vol;4.12
+2024;4;p32310;Prothèses, orthèses;valeur;2313254000.0
+2024;4;p32310;Prothèses, orthèses;vol_ch;2278422589.0
+2024;4;p32310;Prothèses, orthèses;vol_pap;2307523584.0
+2024;4;p32320;VPH;i_prix;102.33
+2024;4;p32320;VPH;tc_prix;0.34
+2024;4;p32320;VPH;tc_val;3.55
+2024;4;p32320;VPH;tc_vol;3.2
+2024;4;p32320;VPH;valeur;614122000.0
+2024;4;p32320;VPH;vol_ch;600168063.0
+2024;4;p32320;VPH;vol_pap;612063897.0
+2024;4;p32330;Autres DM durables;i_prix;100.56
+2024;4;p32330;Autres DM durables;tc_prix;0.12
+2024;4;p32330;Autres DM durables;tc_val;8.2
+2024;4;p32330;Autres DM durables;tc_vol;8.07
+2024;4;p32330;Autres DM durables;valeur;5034837000.0
+2024;4;p32330;Autres DM durables;vol_ch;5006820237.0
+2024;4;p32330;Autres DM durables;vol_pap;5028906592.0
+2024;4;p32340;DM non-durables;i_prix;82.84
+2024;4;p32340;DM non-durables;tc_prix;3.66
+2024;4;p32340;DM non-durables;tc_val;2.95
+2024;4;p32340;DM non-durables;tc_vol;-0.68
+2024;4;p32340;DM non-durables;valeur;3176929000.0
+2024;4;p32340;DM non-durables;vol_ch;3834859439.0
+2024;4;p32340;DM non-durables;vol_pap;3064883075.0
+2024;5;p32341;Masques;i_prix;
+2024;5;p32341;Masques;tc_prix;0.0
+2024;5;p32341;Masques;tc_val;-44.47
+2024;5;p32341;Masques;tc_vol;-44.47
+2024;5;p32341;Masques;valeur;44058000.0
+2024;5;p32341;Masques;vol_ch;
+2024;5;p32341;Masques;vol_pap;44058000.0
+2024;5;p32342;Matériels médico-chirurgical non-durables;i_prix;
+2024;5;p32342;Matériels médico-chirurgical non-durables;tc_prix;0.12
+2024;5;p32342;Matériels médico-chirurgical non-durables;tc_val;105.53
+2024;5;p32342;Matériels médico-chirurgical non-durables;tc_vol;105.28
+2024;5;p32342;Matériels médico-chirurgical non-durables;valeur;72925000.0
+2024;5;p32342;Matériels médico-chirurgical non-durables;vol_ch;
+2024;5;p32342;Matériels médico-chirurgical non-durables;vol_pap;72839103.0
+2024;5;p32343;Nutriments;i_prix;123.06
+2024;5;p32343;Nutriments;tc_prix;0.53
+2024;5;p32343;Nutriments;tc_val;6.11
+2024;5;p32343;Nutriments;tc_vol;5.55
+2024;5;p32343;Nutriments;valeur;620812000.0
+2024;5;p32343;Nutriments;vol_ch;504469059.0
+2024;5;p32343;Nutriments;vol_pap;617544370.0
+2024;5;p32344;Produits pharmaceutiques non-durables;i_prix;116.43
+2024;5;p32344;Produits pharmaceutiques non-durables;tc_prix;4.66
+2024;5;p32344;Produits pharmaceutiques non-durables;tc_val;2.23
+2024;5;p32344;Produits pharmaceutiques non-durables;tc_vol;-2.33
+2024;5;p32344;Produits pharmaceutiques non-durables;valeur;2439134000.0
+2024;5;p32344;Produits pharmaceutiques non-durables;vol_ch;2095007419.0
+2024;5;p32344;Produits pharmaceutiques non-durables;vol_pap;2330441602.0
+2025;0;p00000;Consommation de soins et de biens médicaux (CSBM);i_prix;108.77
+2025;0;p00000;Consommation de soins et de biens médicaux (CSBM);tc_prix;0.73
+2025;0;p00000;Consommation de soins et de biens médicaux (CSBM);tc_val;2.7
+2025;0;p00000;Consommation de soins et de biens médicaux (CSBM);tc_vol;1.96
+2025;0;p00000;Consommation de soins et de biens médicaux (CSBM);valeur;256451579000.0
+2025;0;p00000;Consommation de soins et de biens médicaux (CSBM);vol_ch;235770512888.0
+2025;0;p00000;Consommation de soins et de biens médicaux (CSBM);vol_pap;254603484384.0
+2025;1;p10000;Soins hospitaliers;i_prix;132.94
+2025;1;p10000;Soins hospitaliers;tc_prix;0.86
+2025;1;p10000;Soins hospitaliers;tc_val;2.84
+2025;1;p10000;Soins hospitaliers;tc_vol;1.96
+2025;1;p10000;Soins hospitaliers;valeur;124100740000.0
+2025;1;p10000;Soins hospitaliers;vol_ch;93352677583.0
+2025;1;p10000;Soins hospitaliers;vol_pap;123045028543.0
+2025;2;p11000;Soins hospitaliers publics;i_prix;140.75
+2025;2;p11000;Soins hospitaliers publics;tc_prix;0.45
+2025;2;p11000;Soins hospitaliers publics;tc_val;2.89
+2025;2;p11000;Soins hospitaliers publics;tc_vol;2.44
+2025;2;p11000;Soins hospitaliers publics;valeur;96196657000.0
+2025;2;p11000;Soins hospitaliers publics;vol_ch;68346528907.0
+2025;2;p11000;Soins hospitaliers publics;vol_pap;95768948086.0
+2025;2;p12000;Soins hospitaliers privés;i_prix;109.42
+2025;2;p12000;Soins hospitaliers privés;tc_prix;2.3
+2025;2;p12000;Soins hospitaliers privés;tc_val;2.65
+2025;2;p12000;Soins hospitaliers privés;tc_vol;0.34
+2025;2;p12000;Soins hospitaliers privés;valeur;27904083000.0
+2025;2;p12000;Soins hospitaliers privés;vol_ch;25501711214.0
+2025;2;p12000;Soins hospitaliers privés;vol_pap;27276080457.0
+2025;3;p12100;Dispositifs médicaux en sus dans le secteur hospitalier privé;i_prix;73.9
+2025;3;p12100;Dispositifs médicaux en sus dans le secteur hospitalier privé;tc_prix;-1.08
+2025;3;p12100;Dispositifs médicaux en sus dans le secteur hospitalier privé;tc_val;4.48
+2025;3;p12100;Dispositifs médicaux en sus dans le secteur hospitalier privé;tc_vol;5.63
+2025;3;p12100;Dispositifs médicaux en sus dans le secteur hospitalier privé;valeur;1020548000.0
+2025;3;p12100;Dispositifs médicaux en sus dans le secteur hospitalier privé;vol_ch;1380980607.0
+2025;3;p12100;Dispositifs médicaux en sus dans le secteur hospitalier privé;vol_pap;1031700087.0
+2025;3;p12200;Séjours, séances et dotations dans le secteur hospitalier privé;i_prix;115.51
+2025;3;p12200;Séjours, séances et dotations dans le secteur hospitalier privé;tc_prix;3.13
+2025;3;p12200;Séjours, séances et dotations dans le secteur hospitalier privé;tc_val;1.89
+2025;3;p12200;Séjours, séances et dotations dans le secteur hospitalier privé;tc_vol;-1.2
+2025;3;p12200;Séjours, séances et dotations dans le secteur hospitalier privé;valeur;18518578000.0
+2025;3;p12200;Séjours, séances et dotations dans le secteur hospitalier privé;vol_ch;16032573127.0
+2025;3;p12200;Séjours, séances et dotations dans le secteur hospitalier privé;vol_pap;17956338459.0
+2025;4;p12210;Séjours - HAD dans le secteur hospitalier privé;i_prix;218.27
+2025;4;p12210;Séjours - HAD dans le secteur hospitalier privé;tc_prix;8.67
+2025;4;p12210;Séjours - HAD dans le secteur hospitalier privé;tc_val;0.11
+2025;4;p12210;Séjours - HAD dans le secteur hospitalier privé;tc_vol;-7.88
+2025;4;p12210;Séjours - HAD dans le secteur hospitalier privé;valeur;1131427000.0
+2025;4;p12210;Séjours - HAD dans le secteur hospitalier privé;vol_ch;518366252.0
+2025;4;p12210;Séjours - HAD dans le secteur hospitalier privé;vol_pap;1041196526.0
+2025;4;p12220;Séjours - MCO dans le secteur hospitalier privé;i_prix;114.54
+2025;4;p12220;Séjours - MCO dans le secteur hospitalier privé;tc_prix;2.29
+2025;4;p12220;Séjours - MCO dans le secteur hospitalier privé;tc_val;1.64
+2025;4;p12220;Séjours - MCO dans le secteur hospitalier privé;tc_vol;-0.63
+2025;4;p12220;Séjours - MCO dans le secteur hospitalier privé;valeur;11516074000.0
+2025;4;p12220;Séjours - MCO dans le secteur hospitalier privé;vol_ch;10054525656.0
+2025;4;p12220;Séjours - MCO dans le secteur hospitalier privé;vol_pap;11258214273.0
+2025;4;p12230;Séances - Dialyse dans le secteur hospitalier privé;i_prix;114.54
+2025;4;p12230;Séances - Dialyse dans le secteur hospitalier privé;tc_prix;2.29
+2025;4;p12230;Séances - Dialyse dans le secteur hospitalier privé;tc_val;0.91
+2025;4;p12230;Séances - Dialyse dans le secteur hospitalier privé;tc_vol;-1.35
+2025;4;p12230;Séances - Dialyse dans le secteur hospitalier privé;valeur;1545161000.0
+2025;4;p12230;Séances - Dialyse dans le secteur hospitalier privé;vol_ch;1349058795.0
+2025;4;p12230;Séances - Dialyse dans le secteur hospitalier privé;vol_pap;1510562855.0
+2025;4;p12240;Séjours - PSY dans le secteur hospitalier privé;i_prix;105.26
+2025;4;p12240;Séjours - PSY dans le secteur hospitalier privé;tc_prix;3.72
+2025;4;p12240;Séjours - PSY dans le secteur hospitalier privé;tc_val;1.87
+2025;4;p12240;Séjours - PSY dans le secteur hospitalier privé;tc_vol;-1.78
+2025;4;p12240;Séjours - PSY dans le secteur hospitalier privé;valeur;1091898000.0
+2025;4;p12240;Séjours - PSY dans le secteur hospitalier privé;vol_ch;1037325516.0
+2025;4;p12240;Séjours - PSY dans le secteur hospitalier privé;vol_pap;1052750444.0
+2025;4;p12250;Séjours - SMR dans le secteur hospitalier privé;i_prix;101.25
+2025;4;p12250;Séjours - SMR dans le secteur hospitalier privé;tc_prix;4.54
+2025;4;p12250;Séjours - SMR dans le secteur hospitalier privé;tc_val;3.93
+2025;4;p12250;Séjours - SMR dans le secteur hospitalier privé;tc_vol;-0.58
+2025;4;p12250;Séjours - SMR dans le secteur hospitalier privé;valeur;3234018000.0
+2025;4;p12250;Séjours - SMR dans le secteur hospitalier privé;vol_ch;3194089126.0
+2025;4;p12250;Séjours - SMR dans le secteur hospitalier privé;vol_pap;3093614360.0
+2025;3;p12300;Médicaments en sus dans le secteur hospitalier privé;i_prix;41.46
+2025;3;p12300;Médicaments en sus dans le secteur hospitalier privé;tc_prix;-7.17
+2025;3;p12300;Médicaments en sus dans le secteur hospitalier privé;tc_val;1.89
+2025;3;p12300;Médicaments en sus dans le secteur hospitalier privé;tc_vol;9.75
+2025;3;p12300;Médicaments en sus dans le secteur hospitalier privé;valeur;903251000.0
+2025;3;p12300;Médicaments en sus dans le secteur hospitalier privé;vol_ch;2178618439.0
+2025;3;p12300;Médicaments en sus dans le secteur hospitalier privé;vol_pap;972984406.0
+2025;3;p12400;Honoraires dans le secteur hospitalier privé;i_prix;110.21
+2025;3;p12400;Honoraires dans le secteur hospitalier privé;tc_prix;2.06
+2025;3;p12400;Honoraires dans le secteur hospitalier privé;tc_val;4.66
+2025;3;p12400;Honoraires dans le secteur hospitalier privé;tc_vol;2.54
+2025;3;p12400;Honoraires dans le secteur hospitalier privé;valeur;7090253000.0
+2025;3;p12400;Honoraires dans le secteur hospitalier privé;vol_ch;6433555697.0
+2025;3;p12400;Honoraires dans le secteur hospitalier privé;vol_pap;6946869355.0
+2025;4;p12410;Soins de médecins et sages-femmes dans le secteur hospitalier privé;i_prix;119.91
+2025;4;p12410;Soins de médecins et sages-femmes dans le secteur hospitalier privé;tc_prix;3.31
+2025;4;p12410;Soins de médecins et sages-femmes dans le secteur hospitalier privé;tc_val;5.32
+2025;4;p12410;Soins de médecins et sages-femmes dans le secteur hospitalier privé;tc_vol;1.94
+2025;4;p12410;Soins de médecins et sages-femmes dans le secteur hospitalier privé;valeur;6177679000.0
+2025;4;p12410;Soins de médecins et sages-femmes dans le secteur hospitalier privé;vol_ch;5152007824.0
+2025;4;p12410;Soins de médecins et sages-femmes dans le secteur hospitalier privé;vol_pap;5979592454.0
+2025;5;p12411;Soins de médecins généralistes dans le secteur hospitalier privé;i_prix;134.58
+2025;5;p12411;Soins de médecins généralistes dans le secteur hospitalier privé;tc_prix;12.18
+2025;5;p12411;Soins de médecins généralistes dans le secteur hospitalier privé;tc_val;11.16
+2025;5;p12411;Soins de médecins généralistes dans le secteur hospitalier privé;tc_vol;-0.91
+2025;5;p12411;Soins de médecins généralistes dans le secteur hospitalier privé;valeur;456921000.0
+2025;5;p12411;Soins de médecins généralistes dans le secteur hospitalier privé;vol_ch;339512914.0
+2025;5;p12411;Soins de médecins généralistes dans le secteur hospitalier privé;vol_pap;407312995.0
+2025;5;p12412;Soins de médecins spécialistes dans le secteur hospitalier privé;i_prix;118.86
+2025;5;p12412;Soins de médecins spécialistes dans le secteur hospitalier privé;tc_prix;2.67
+2025;5;p12412;Soins de médecins spécialistes dans le secteur hospitalier privé;tc_val;4.91
+2025;5;p12412;Soins de médecins spécialistes dans le secteur hospitalier privé;tc_vol;2.19
+2025;5;p12412;Soins de médecins spécialistes dans le secteur hospitalier privé;valeur;5712942000.0
+2025;5;p12412;Soins de médecins spécialistes dans le secteur hospitalier privé;vol_ch;4806424040.0
+2025;5;p12412;Soins de médecins spécialistes dans le secteur hospitalier privé;vol_pap;5564635851.0
+2025;5;p12413;Soins de sages-femmes dans le secteur hospitalier privé;i_prix;126.55
+2025;5;p12413;Soins de sages-femmes dans le secteur hospitalier privé;tc_prix;2.26
+2025;5;p12413;Soins de sages-femmes dans le secteur hospitalier privé;tc_val;-15.33
+2025;5;p12413;Soins de sages-femmes dans le secteur hospitalier privé;tc_vol;-17.2
+2025;5;p12413;Soins de sages-femmes dans le secteur hospitalier privé;valeur;7816000.0
+2025;5;p12413;Soins de sages-femmes dans le secteur hospitalier privé;vol_ch;6176441.0
+2025;5;p12413;Soins de sages-femmes dans le secteur hospitalier privé;vol_pap;7643608.0
+2025;4;p12420;Soins dentaires dans le secteur hospitalier privé;i_prix;116.15
+2025;4;p12420;Soins dentaires dans le secteur hospitalier privé;tc_prix;2.71
+2025;4;p12420;Soins dentaires dans le secteur hospitalier privé;tc_val;3.98
+2025;4;p12420;Soins dentaires dans le secteur hospitalier privé;tc_vol;1.23
+2025;4;p12420;Soins dentaires dans le secteur hospitalier privé;valeur;151161000.0
+2025;4;p12420;Soins dentaires dans le secteur hospitalier privé;vol_ch;130139537.0
+2025;4;p12420;Soins dentaires dans le secteur hospitalier privé;vol_pap;147169541.0
+2025;4;p12430;Activités de laboratoire de biologie médicale dans le secteur hospitalier privé;i_prix;50.27
+2025;4;p12430;Activités de laboratoire de biologie médicale dans le secteur hospitalier privé;tc_prix;-9.34
+2025;4;p12430;Activités de laboratoire de biologie médicale dans le secteur hospitalier privé;tc_val;-0.57
+2025;4;p12430;Activités de laboratoire de biologie médicale dans le secteur hospitalier privé;tc_vol;9.68
+2025;4;p12430;Activités de laboratoire de biologie médicale dans le secteur hospitalier privé;valeur;576570000.0
+2025;4;p12430;Activités de laboratoire de biologie médicale dans le secteur hospitalier privé;vol_ch;1146946919.0
+2025;4;p12430;Activités de laboratoire de biologie médicale dans le secteur hospitalier privé;vol_pap;635968811.0
+2025;4;p12440;Soins des auxiliaires médicaux dans le secteur hospitalier privé;i_prix;109.82
+2025;4;p12440;Soins des auxiliaires médicaux dans le secteur hospitalier privé;tc_prix;0.38
+2025;4;p12440;Soins des auxiliaires médicaux dans le secteur hospitalier privé;tc_val;0.59
+2025;4;p12440;Soins des auxiliaires médicaux dans le secteur hospitalier privé;tc_vol;0.21
+2025;4;p12440;Soins des auxiliaires médicaux dans le secteur hospitalier privé;valeur;184843000.0
+2025;4;p12440;Soins des auxiliaires médicaux dans le secteur hospitalier privé;vol_ch;168318220.0
+2025;4;p12440;Soins des auxiliaires médicaux dans le secteur hospitalier privé;vol_pap;184138549.0
+2025;5;p12441;Soins infirmiers dans le secteur hospitalier privé;i_prix;112.27
+2025;5;p12441;Soins infirmiers dans le secteur hospitalier privé;tc_prix;0.07
+2025;5;p12441;Soins infirmiers dans le secteur hospitalier privé;tc_val;-13.71
+2025;5;p12441;Soins infirmiers dans le secteur hospitalier privé;tc_vol;-13.77
+2025;5;p12441;Soins infirmiers dans le secteur hospitalier privé;valeur;16731000.0
+2025;5;p12441;Soins infirmiers dans le secteur hospitalier privé;vol_ch;14902262.0
+2025;5;p12441;Soins infirmiers dans le secteur hospitalier privé;vol_pap;16718683.0
+2025;5;p12442;Soins des kinésithérapeutes dans le secteur hospitalier privé;i_prix;109.37
+2025;5;p12442;Soins des kinésithérapeutes dans le secteur hospitalier privé;tc_prix;0.42
+2025;5;p12442;Soins des kinésithérapeutes dans le secteur hospitalier privé;tc_val;2.47
+2025;5;p12442;Soins des kinésithérapeutes dans le secteur hospitalier privé;tc_vol;2.04
+2025;5;p12442;Soins des kinésithérapeutes dans le secteur hospitalier privé;valeur;164435000.0
+2025;5;p12442;Soins des kinésithérapeutes dans le secteur hospitalier privé;vol_ch;150341094.0
+2025;5;p12442;Soins des kinésithérapeutes dans le secteur hospitalier privé;vol_pap;163752597.0
+2025;5;p12443;Soins des orthophonistes dans le secteur hospitalier privé;i_prix;118.24
+2025;5;p12443;Soins des orthophonistes dans le secteur hospitalier privé;tc_prix;0.25
+2025;5;p12443;Soins des orthophonistes dans le secteur hospitalier privé;tc_val;3.3
+2025;5;p12443;Soins des orthophonistes dans le secteur hospitalier privé;tc_vol;3.04
+2025;5;p12443;Soins des orthophonistes dans le secteur hospitalier privé;valeur;3601000.0
+2025;5;p12443;Soins des orthophonistes dans le secteur hospitalier privé;vol_ch;3045535.0
+2025;5;p12443;Soins des orthophonistes dans le secteur hospitalier privé;vol_pap;3591996.0
+2025;5;p12444;Soins des orthoptistes dans le secteur hospitalier privé;i_prix;159.42
+2025;5;p12444;Soins des orthoptistes dans le secteur hospitalier privé;tc_prix;0.0
+2025;5;p12444;Soins des orthoptistes dans le secteur hospitalier privé;tc_val;-83.43
+2025;5;p12444;Soins des orthoptistes dans le secteur hospitalier privé;tc_vol;-83.43
+2025;5;p12444;Soins des orthoptistes dans le secteur hospitalier privé;valeur;58000.0
+2025;5;p12444;Soins des orthoptistes dans le secteur hospitalier privé;vol_ch;36383.0
+2025;5;p12444;Soins des orthoptistes dans le secteur hospitalier privé;vol_pap;58000.0
+2025;5;p12445;Soins des pédicures-podologues dans le secteur hospitalier privé;i_prix;130.0
+2025;5;p12445;Soins des pédicures-podologues dans le secteur hospitalier privé;tc_prix;4.21
+2025;5;p12445;Soins des pédicures-podologues dans le secteur hospitalier privé;tc_val;-68.42
+2025;5;p12445;Soins des pédicures-podologues dans le secteur hospitalier privé;tc_vol;-69.7
+2025;5;p12445;Soins des pédicures-podologues dans le secteur hospitalier privé;valeur;18000.0
+2025;5;p12445;Soins des pédicures-podologues dans le secteur hospitalier privé;vol_ch;13846.0
+2025;5;p12445;Soins des pédicures-podologues dans le secteur hospitalier privé;vol_pap;17273.0
+2025;3;p12500;Cures thermales;i_prix;129.13
+2025;3;p12500;Cures thermales;tc_prix;0.89
+2025;3;p12500;Cures thermales;tc_val;0.04
+2025;3;p12500;Cures thermales;tc_vol;-0.84
+2025;3;p12500;Cures thermales;valeur;371453000.0
+2025;3;p12500;Cures thermales;vol_ch;287667446.0
+2025;3;p12500;Cures thermales;vol_pap;368188150.0
+2025;1;p20000;Soins ambulatoires;i_prix;109.63
+2025;1;p20000;Soins ambulatoires;tc_prix;2.21
+2025;1;p20000;Soins ambulatoires;tc_val;3.03
+2025;1;p20000;Soins ambulatoires;tc_vol;0.8
+2025;1;p20000;Soins ambulatoires;valeur;75403072000.0
+2025;1;p20000;Soins ambulatoires;vol_ch;68779321658.0
+2025;1;p20000;Soins ambulatoires;vol_pap;73772326862.0
+2025;2;p21000;Soins courants en ville;i_prix;119.21
+2025;2;p21000;Soins courants en ville;tc_prix;3.79
+2025;2;p21000;Soins courants en ville;tc_val;3.68
+2025;2;p21000;Soins courants en ville;tc_vol;-0.11
+2025;2;p21000;Soins courants en ville;valeur;57878156000.0
+2025;2;p21000;Soins courants en ville;vol_ch;48549567999.0
+2025;2;p21000;Soins courants en ville;vol_pap;55762777235.0
+2025;3;p21400;Centres de santé;i_prix;119.04
+2025;3;p21400;Centres de santé;tc_prix;3.89
+2025;3;p21400;Centres de santé;tc_val;3.44
+2025;3;p21400;Centres de santé;tc_vol;-0.43
+2025;3;p21400;Centres de santé;valeur;4060377000.0
+2025;3;p21400;Centres de santé;vol_ch;3411022933.0
+2025;3;p21400;Centres de santé;vol_pap;3908219950.0
+2025;4;p21411_p21110;Soins de médecins généralistes en centre de santé et libéral;i_prix;134.58
+2025;4;p21411_p21110;Soins de médecins généralistes en centre de santé et libéral;tc_prix;12.18
+2025;4;p21411_p21110;Soins de médecins généralistes en centre de santé et libéral;tc_val;5.98
+2025;4;p21411_p21110;Soins de médecins généralistes en centre de santé et libéral;tc_vol;-5.53
+2025;4;p21411_p21110;Soins de médecins généralistes en centre de santé et libéral;valeur;12072005000.0
+2025;4;p21411_p21110;Soins de médecins généralistes en centre de santé et libéral;vol_ch;8970159529.0
+2025;4;p21411_p21110;Soins de médecins généralistes en centre de santé et libéral;vol_pap;10761310391.0
+2025;4;p21412_p21120;Soins de médecins spécialistes en centre de santé et libéral;i_prix;118.9
+2025;4;p21412_p21120;Soins de médecins spécialistes en centre de santé et libéral;tc_prix;2.66
+2025;4;p21412_p21120;Soins de médecins spécialistes en centre de santé et libéral;tc_val;4.7
+2025;4;p21412_p21120;Soins de médecins spécialistes en centre de santé et libéral;tc_vol;1.98
+2025;4;p21412_p21120;Soins de médecins spécialistes en centre de santé et libéral;valeur;11784037000.0
+2025;4;p21412_p21120;Soins de médecins spécialistes en centre de santé et libéral;vol_ch;9910996987.0
+2025;4;p21412_p21120;Soins de médecins spécialistes en centre de santé et libéral;vol_pap;11478152637.0
+2025;4;p21413_p21130;Soins de sages-femmes en centre de santé et libéral;i_prix;126.54
+2025;4;p21413_p21130;Soins de sages-femmes en centre de santé et libéral;tc_prix;2.26
+2025;4;p21413_p21130;Soins de sages-femmes en centre de santé et libéral;tc_val;6.67
+2025;4;p21413_p21130;Soins de sages-femmes en centre de santé et libéral;tc_vol;4.32
+2025;4;p21413_p21130;Soins de sages-femmes en centre de santé et libéral;valeur;695846000.0
+2025;4;p21413_p21130;Soins de sages-femmes en centre de santé et libéral;vol_ch;549886598.0
+2025;4;p21413_p21130;Soins de sages-femmes en centre de santé et libéral;vol_pap;680498226.0
+2025;4;p21421_p21310;Soins dentaires conservateurs remboursables en centre de santé et libéral;i_prix;116.15
+2025;4;p21421_p21310;Soins dentaires conservateurs remboursables en centre de santé et libéral;tc_prix;2.71
+2025;4;p21421_p21310;Soins dentaires conservateurs remboursables en centre de santé et libéral;tc_val;5.99
+2025;4;p21421_p21310;Soins dentaires conservateurs remboursables en centre de santé et libéral;tc_vol;3.19
+2025;4;p21421_p21310;Soins dentaires conservateurs remboursables en centre de santé et libéral;valeur;5161989000.0
+2025;4;p21421_p21310;Soins dentaires conservateurs remboursables en centre de santé et libéral;vol_ch;4444128168.0
+2025;4;p21421_p21310;Soins dentaires conservateurs remboursables en centre de santé et libéral;vol_pap;5025684865.0
+2025;4;p21422_p21320;Soins dentaires prothétiques remboursables en centre de santé et libéral;i_prix;
+2025;4;p21422_p21320;Soins dentaires prothétiques remboursables en centre de santé et libéral;tc_prix;2.71
+2025;4;p21422_p21320;Soins dentaires prothétiques remboursables en centre de santé et libéral;tc_val;1.11
+2025;4;p21422_p21320;Soins dentaires prothétiques remboursables en centre de santé et libéral;tc_vol;-1.56
+2025;4;p21422_p21320;Soins dentaires prothétiques remboursables en centre de santé et libéral;valeur;7222862000.0
+2025;4;p21422_p21320;Soins dentaires prothétiques remboursables en centre de santé et libéral;vol_ch;
+2025;4;p21422_p21320;Soins dentaires prothétiques remboursables en centre de santé et libéral;vol_pap;7032139788.0
+2025;4;p21423_p21330;Soins dentaires non remboursables en centre de santé et libéral;i_prix;116.15
+2025;4;p21423_p21330;Soins dentaires non remboursables en centre de santé et libéral;tc_prix;2.71
+2025;4;p21423_p21330;Soins dentaires non remboursables en centre de santé et libéral;tc_val;2.72
+2025;4;p21423_p21330;Soins dentaires non remboursables en centre de santé et libéral;tc_vol;0.01
+2025;4;p21423_p21330;Soins dentaires non remboursables en centre de santé et libéral;valeur;1147092000.0
+2025;4;p21423_p21330;Soins dentaires non remboursables en centre de santé et libéral;vol_ch;987569688.0
+2025;4;p21423_p21330;Soins dentaires non remboursables en centre de santé et libéral;vol_pap;1116802632.0
+2025;4;p21424_p21340;Orthodontie remboursable en centre de santé et libéral;i_prix;
+2025;4;p21424_p21340;Orthodontie remboursable en centre de santé et libéral;tc_prix;2.71
+2025;4;p21424_p21340;Orthodontie remboursable en centre de santé et libéral;tc_val;1.9
+2025;4;p21424_p21340;Orthodontie remboursable en centre de santé et libéral;tc_vol;-0.79
+2025;4;p21424_p21340;Orthodontie remboursable en centre de santé et libéral;valeur;2287035000.0
+2025;4;p21424_p21340;Orthodontie remboursable en centre de santé et libéral;vol_ch;
+2025;4;p21424_p21340;Orthodontie remboursable en centre de santé et libéral;vol_pap;2226645036.0
+2025;4;p21425_p21350;Contrats et assimilés dentaires en centre de santé et libéral;i_prix;118.06
+2025;4;p21425_p21350;Contrats et assimilés dentaires en centre de santé et libéral;tc_prix;2.7
+2025;4;p21425_p21350;Contrats et assimilés dentaires en centre de santé et libéral;tc_val;-6.96
+2025;4;p21425_p21350;Contrats et assimilés dentaires en centre de santé et libéral;tc_vol;-9.4
+2025;4;p21425_p21350;Contrats et assimilés dentaires en centre de santé et libéral;valeur;546025000.0
+2025;4;p21425_p21350;Contrats et assimilés dentaires en centre de santé et libéral;vol_ch;462513403.0
+2025;4;p21425_p21350;Contrats et assimilés dentaires en centre de santé et libéral;vol_pap;531693138.0
+2025;4;p21431_p21210;Soins infirmiers en centre de santé et libéral;i_prix;112.27
+2025;4;p21431_p21210;Soins infirmiers en centre de santé et libéral;tc_prix;0.07
+2025;4;p21431_p21210;Soins infirmiers en centre de santé et libéral;tc_val;-1.93
+2025;4;p21431_p21210;Soins infirmiers en centre de santé et libéral;tc_vol;-2.0
+2025;4;p21431_p21210;Soins infirmiers en centre de santé et libéral;valeur;5829507000.0
+2025;4;p21431_p21210;Soins infirmiers en centre de santé et libéral;vol_ch;5192337734.0
+2025;4;p21431_p21210;Soins infirmiers en centre de santé et libéral;vol_pap;5825215371.0
+2025;4;p21432_p21220;Soins des kinésithérapeutes en centre de santé et libéral;i_prix;109.37
+2025;4;p21432_p21220;Soins des kinésithérapeutes en centre de santé et libéral;tc_prix;0.42
+2025;4;p21432_p21220;Soins des kinésithérapeutes en centre de santé et libéral;tc_val;4.65
+2025;4;p21432_p21220;Soins des kinésithérapeutes en centre de santé et libéral;tc_vol;4.22
+2025;4;p21432_p21220;Soins des kinésithérapeutes en centre de santé et libéral;valeur;6696140000.0
+2025;4;p21432_p21220;Soins des kinésithérapeutes en centre de santé et libéral;vol_ch;6122209302.0
+2025;4;p21432_p21220;Soins des kinésithérapeutes en centre de santé et libéral;vol_pap;6668351129.0
+2025;4;p21433_p21230;Soins des orthophonistes en centre de santé et libéral;i_prix;118.24
+2025;4;p21433_p21230;Soins des orthophonistes en centre de santé et libéral;tc_prix;0.25
+2025;4;p21433_p21230;Soins des orthophonistes en centre de santé et libéral;tc_val;1.06
+2025;4;p21433_p21230;Soins des orthophonistes en centre de santé et libéral;tc_vol;0.81
+2025;4;p21433_p21230;Soins des orthophonistes en centre de santé et libéral;valeur;1356205000.0
+2025;4;p21433_p21230;Soins des orthophonistes en centre de santé et libéral;vol_ch;1147006225.0
+2025;4;p21433_p21230;Soins des orthophonistes en centre de santé et libéral;vol_pap;1352813793.0
+2025;4;p21434_p21240;Soins des orthoptistes en centre de santé et libéral;i_prix;159.42
+2025;4;p21434_p21240;Soins des orthoptistes en centre de santé et libéral;tc_prix;0.0
+2025;4;p21434_p21240;Soins des orthoptistes en centre de santé et libéral;tc_val;5.03
+2025;4;p21434_p21240;Soins des orthoptistes en centre de santé et libéral;tc_vol;5.03
+2025;4;p21434_p21240;Soins des orthoptistes en centre de santé et libéral;valeur;452079000.0
+2025;4;p21434_p21240;Soins des orthoptistes en centre de santé et libéral;vol_ch;283581665.0
+2025;4;p21434_p21240;Soins des orthoptistes en centre de santé et libéral;vol_pap;452079000.0
+2025;4;p21435_p21250;Soins des pédicures-podologues en centre de santé et libéral;i_prix;130.0
+2025;4;p21435_p21250;Soins des pédicures-podologues en centre de santé et libéral;tc_prix;4.21
+2025;4;p21435_p21250;Soins des pédicures-podologues en centre de santé et libéral;tc_val;5.73
+2025;4;p21435_p21250;Soins des pédicures-podologues en centre de santé et libéral;tc_vol;1.46
+2025;4;p21435_p21250;Soins des pédicures-podologues en centre de santé et libéral;valeur;353196000.0
+2025;4;p21435_p21250;Soins des pédicures-podologues en centre de santé et libéral;vol_ch;271690237.0
+2025;4;p21435_p21250;Soins des pédicures-podologues en centre de santé et libéral;vol_pap;338927426.0
+2025;4;p21436_p21260;Soins des autres auxiliaires médicaux en centre de santé et libéral;i_prix;112.27
+2025;4;p21436_p21260;Soins des autres auxiliaires médicaux en centre de santé et libéral;tc_prix;0.07
+2025;4;p21436_p21260;Soins des autres auxiliaires médicaux en centre de santé et libéral;tc_val;7.44
+2025;4;p21436_p21260;Soins des autres auxiliaires médicaux en centre de santé et libéral;tc_vol;7.36
+2025;4;p21436_p21260;Soins des autres auxiliaires médicaux en centre de santé et libéral;valeur;2274138000.0
+2025;4;p21436_p21260;Soins des autres auxiliaires médicaux en centre de santé et libéral;vol_ch;2025569314.0
+2025;4;p21436_p21260;Soins des autres auxiliaires médicaux en centre de santé et libéral;vol_pap;2272463801.0
+2025;4;p2143X_p212X0;Soins des auxiliaires médicaux hors infirmiers et kinésithérapeutes en centre de santé et libéral;i_prix;118.1
+2025;4;p2143X_p212X0;Soins des auxiliaires médicaux hors infirmiers et kinésithérapeutes en centre de santé et libéral;tc_prix;0.44
+2025;4;p2143X_p212X0;Soins des auxiliaires médicaux hors infirmiers et kinésithérapeutes en centre de santé et libéral;tc_val;5.03
+2025;4;p2143X_p212X0;Soins des auxiliaires médicaux hors infirmiers et kinésithérapeutes en centre de santé et libéral;tc_vol;4.57
+2025;4;p2143X_p212X0;Soins des auxiliaires médicaux hors infirmiers et kinésithérapeutes en centre de santé et libéral;valeur;4435618000.0
+2025;4;p2143X_p212X0;Soins des auxiliaires médicaux hors infirmiers et kinésithérapeutes en centre de santé et libéral;vol_ch;3755899243.0
+2025;4;p2143X_p212X0;Soins des auxiliaires médicaux hors infirmiers et kinésithérapeutes en centre de santé et libéral;vol_pap;4416284020.0
+2025;2;p22000;Activités techniques et auxiliaires;i_prix;84.14
+2025;2;p22000;Activités techniques et auxiliaires;tc_prix;-2.69
+2025;2;p22000;Activités techniques et auxiliaires;tc_val;0.95
+2025;2;p22000;Activités techniques et auxiliaires;tc_vol;3.75
+2025;2;p22000;Activités techniques et auxiliaires;valeur;17524916000.0
+2025;2;p22000;Activités techniques et auxiliaires;vol_ch;20828065032.0
+2025;2;p22000;Activités techniques et auxiliaires;vol_pap;18009549627.0
+2025;3;p22100;Activités de laboratoire de biologie médicale;i_prix;50.27
+2025;3;p22100;Activités de laboratoire de biologie médicale;tc_prix;-9.34
+2025;3;p22100;Activités de laboratoire de biologie médicale;tc_val;-1.27
+2025;3;p22100;Activités de laboratoire de biologie médicale;tc_vol;8.9
+2025;3;p22100;Activités de laboratoire de biologie médicale;valeur;4896343000.0
+2025;3;p22100;Activités de laboratoire de biologie médicale;vol_ch;9740093165.0
+2025;3;p22100;Activités de laboratoire de biologie médicale;vol_pap;5400769096.0
+2025;3;p22200;Imagerie médicale;i_prix;84.94
+2025;3;p22200;Imagerie médicale;tc_prix;-0.51
+2025;3;p22200;Imagerie médicale;tc_val;4.21
+2025;3;p22200;Imagerie médicale;tc_vol;4.74
+2025;3;p22200;Imagerie médicale;valeur;5761126000.0
+2025;3;p22200;Imagerie médicale;vol_ch;6782504715.0
+2025;3;p22200;Imagerie médicale;vol_pap;5790482109.0
+2025;4;p22210;Forfaits des centres d'imagerie;i_prix;82.73
+2025;4;p22210;Forfaits des centres d'imagerie;tc_prix;-1.0
+2025;4;p22210;Forfaits des centres d'imagerie;tc_val;4.06
+2025;4;p22210;Forfaits des centres d'imagerie;tc_vol;5.11
+2025;4;p22210;Forfaits des centres d'imagerie;valeur;2065553000.0
+2025;4;p22210;Forfaits des centres d'imagerie;vol_ch;2496704983.0
+2025;4;p22210;Forfaits des centres d'imagerie;vol_pap;2086365726.0
+2025;4;p22220;Honoraires en centre d'imagerie;i_prix;85.57
+2025;4;p22220;Honoraires en centre d'imagerie;tc_prix;-0.23
+2025;4;p22220;Honoraires en centre d'imagerie;tc_val;4.3
+2025;4;p22220;Honoraires en centre d'imagerie;tc_vol;4.54
+2025;4;p22220;Honoraires en centre d'imagerie;valeur;3695573000.0
+2025;4;p22220;Honoraires en centre d'imagerie;vol_ch;4318688784.0
+2025;4;p22220;Honoraires en centre d'imagerie;vol_pap;3704116383.0
+2025;3;p22300;Transports sanitaires;i_prix;132.07
+2025;3;p22300;Transports sanitaires;tc_prix;0.72
+2025;3;p22300;Transports sanitaires;tc_val;-0.06
+2025;3;p22300;Transports sanitaires;tc_vol;-0.78
+2025;3;p22300;Transports sanitaires;valeur;6867447000.0
+2025;3;p22300;Transports sanitaires;vol_ch;5199884237.0
+2025;3;p22300;Transports sanitaires;vol_pap;6818298422.0
+2025;4;p22310;VSL, ambulances et autres transports;i_prix;142.48
+2025;4;p22310;VSL, ambulances et autres transports;tc_prix;1.16
+2025;4;p22310;VSL, ambulances et autres transports;tc_val;-0.29
+2025;4;p22310;VSL, ambulances et autres transports;tc_vol;-1.43
+2025;4;p22310;VSL, ambulances et autres transports;valeur;3749314000.0
+2025;4;p22310;VSL, ambulances et autres transports;vol_ch;2631478351.0
+2025;4;p22310;VSL, ambulances et autres transports;vol_pap;3706343079.0
+2025;4;p22320;Taxi;i_prix;119.23
+2025;4;p22320;Taxi;tc_prix;0.2
+2025;4;p22320;Taxi;tc_val;0.21
+2025;4;p22320;Taxi;tc_vol;0.02
+2025;4;p22320;Taxi;valeur;3118133000.0
+2025;4;p22320;Taxi;vol_ch;2615201980.0
+2025;4;p22320;Taxi;vol_pap;3111955343.0
+2025;1;p30000;Biens médicaux;i_prix;73.05
+2025;1;p30000;Biens médicaux;tc_prix;-1.45
+2025;1;p30000;Biens médicaux;tc_val;1.99
+2025;1;p30000;Biens médicaux;tc_vol;3.49
+2025;1;p30000;Biens médicaux;valeur;56947767000.0
+2025;1;p30000;Biens médicaux;vol_ch;77961509884.0
+2025;1;p30000;Biens médicaux;vol_pap;57786128979.0
+2025;2;p31000;Médicaments en ambulatoire;i_prix;63.11
+2025;2;p31000;Médicaments en ambulatoire;tc_prix;-2.32
+2025;2;p31000;Médicaments en ambulatoire;tc_val;1.31
+2025;2;p31000;Médicaments en ambulatoire;tc_vol;3.72
+2025;2;p31000;Médicaments en ambulatoire;valeur;34946646000.0
+2025;2;p31000;Médicaments en ambulatoire;vol_ch;55377262167.0
+2025;2;p31000;Médicaments en ambulatoire;vol_pap;35778409045.0
+2025;3;p31100;Médicaments remboursables en ambulatoire;i_prix;59.26
+2025;3;p31100;Médicaments remboursables en ambulatoire;tc_prix;-2.77
+2025;3;p31100;Médicaments remboursables en ambulatoire;tc_val;1.3
+2025;3;p31100;Médicaments remboursables en ambulatoire;tc_vol;4.18
+2025;3;p31100;Médicaments remboursables en ambulatoire;valeur;32146725000.0
+2025;3;p31100;Médicaments remboursables en ambulatoire;vol_ch;54249024871.0
+2025;3;p31100;Médicaments remboursables en ambulatoire;vol_pap;33061596048.0
+2025;3;p31200;Médicaments non remboursables en ambulatoire;i_prix;123.34
+2025;3;p31200;Médicaments non remboursables en ambulatoire;tc_prix;3.06
+2025;3;p31200;Médicaments non remboursables en ambulatoire;tc_val;1.46
+2025;3;p31200;Médicaments non remboursables en ambulatoire;tc_vol;-1.55
+2025;3;p31200;Médicaments non remboursables en ambulatoire;valeur;2799921000.0
+2025;3;p31200;Médicaments non remboursables en ambulatoire;vol_ch;2270123017.0
+2025;3;p31200;Médicaments non remboursables en ambulatoire;vol_pap;2716812997.0
+2025;2;p32000;Dispositifs médicaux;i_prix;98.45
+2025;2;p32000;Dispositifs médicaux;tc_prix;-0.03
+2025;2;p32000;Dispositifs médicaux;tc_val;3.08
+2025;2;p32000;Dispositifs médicaux;tc_vol;3.11
+2025;2;p32000;Dispositifs médicaux;valeur;22001121000.0
+2025;2;p32000;Dispositifs médicaux;vol_ch;22347328508.0
+2025;2;p32000;Dispositifs médicaux;vol_pap;22007719934.0
+2025;3;p32100;Optique médicale;i_prix;108.82
+2025;3;p32100;Optique médicale;tc_prix;0.04
+2025;3;p32100;Optique médicale;tc_val;0.92
+2025;3;p32100;Optique médicale;tc_vol;0.88
+2025;3;p32100;Optique médicale;valeur;8331149000.0
+2025;3;p32100;Optique médicale;vol_ch;7656018734.0
+2025;3;p32100;Optique médicale;vol_pap;8327700487.0
+2025;4;p32110;Lentilles;i_prix;102.21
+2025;4;p32110;Lentilles;tc_prix;0.83
+2025;4;p32110;Lentilles;tc_val;0.83
+2025;4;p32110;Lentilles;tc_vol;0.0
+2025;4;p32110;Lentilles;valeur;884800000.0
+2025;4;p32110;Lentilles;vol_ch;865643769.0
+2025;4;p32110;Lentilles;vol_pap;877516501.0
+2025;4;p32120;Montures;i_prix;107.76
+2025;4;p32120;Montures;tc_prix;1.29
+2025;4;p32120;Montures;tc_val;0.44
+2025;4;p32120;Montures;tc_vol;-0.84
+2025;4;p32120;Montures;valeur;2083511000.0
+2025;4;p32120;Montures;vol_ch;1933510335.0
+2025;4;p32120;Montures;vol_pap;2057030969.0
+2025;4;p32130;Verres;i_prix;110.23
+2025;4;p32130;Verres;tc_prix;-0.56
+2025;4;p32130;Verres;tc_val;1.12
+2025;4;p32130;Verres;tc_vol;1.7
+2025;4;p32130;Verres;valeur;5362838000.0
+2025;4;p32130;Verres;vol_ch;4865276302.0
+2025;4;p32130;Verres;vol_pap;5393153017.0
+2025;3;p32200;Audioprothèses;i_prix;97.6
+2025;3;p32200;Audioprothèses;tc_prix;0.05
+2025;3;p32200;Audioprothèses;tc_val;7.88
+2025;3;p32200;Audioprothèses;tc_vol;7.83
+2025;3;p32200;Audioprothèses;valeur;2103334000.0
+2025;3;p32200;Audioprothèses;vol_ch;2155044635.0
+2025;3;p32200;Audioprothèses;vol_pap;2102209734.0
+2025;3;p32300;Dispositifs médicaux hors optique hors audioprothèses;i_prix;91.7
+2025;3;p32300;Dispositifs médicaux hors optique hors audioprothèses;tc_prix;-0.1
+2025;3;p32300;Dispositifs médicaux hors optique hors audioprothèses;tc_val;3.84
+2025;3;p32300;Dispositifs médicaux hors optique hors audioprothèses;tc_vol;3.94
+2025;3;p32300;Dispositifs médicaux hors optique hors audioprothèses;valeur;11566638000.0
+2025;3;p32300;Dispositifs médicaux hors optique hors audioprothèses;vol_ch;12614070513.0
+2025;3;p32300;Dispositifs médicaux hors optique hors audioprothèses;vol_pap;11577809713.0
+2025;4;p32310;Prothèses, orthèses;i_prix;101.47
+2025;4;p32310;Prothèses, orthèses;tc_prix;-0.05
+2025;4;p32310;Prothèses, orthèses;tc_val;4.02
+2025;4;p32310;Prothèses, orthèses;tc_vol;4.08
+2025;4;p32310;Prothèses, orthèses;valeur;2406327000.0
+2025;4;p32310;Prothèses, orthèses;vol_ch;2371368796.0
+2025;4;p32310;Prothèses, orthèses;vol_pap;2407621122.0
+2025;4;p32320;VPH;i_prix;102.25
+2025;4;p32320;VPH;tc_prix;-0.07
+2025;4;p32320;VPH;tc_val;1.77
+2025;4;p32320;VPH;tc_vol;1.85
+2025;4;p32320;VPH;valeur;625016000.0
+2025;4;p32320;VPH;vol_ch;611242633.0
+2025;4;p32320;VPH;vol_pap;625454054.0
+2025;4;p32330;Autres DM durables;i_prix;100.57
+2025;4;p32330;Autres DM durables;tc_prix;0.01
+2025;4;p32330;Autres DM durables;tc_val;3.28
+2025;4;p32330;Autres DM durables;tc_vol;3.27
+2025;4;p32330;Autres DM durables;valeur;5200033000.0
+2025;4;p32330;Autres DM durables;vol_ch;5170556794.0
+2025;4;p32330;Autres DM durables;vol_pap;5199489780.0
+2025;4;p32340;DM non-durables;i_prix;82.6
+2025;4;p32340;DM non-durables;tc_prix;-0.3
+2025;4;p32340;DM non-durables;tc_val;4.98
+2025;4;p32340;DM non-durables;tc_vol;5.3
+2025;4;p32340;DM non-durables;valeur;3335262000.0
+2025;4;p32340;DM non-durables;vol_ch;4038032776.0
+2025;4;p32340;DM non-durables;vol_pap;3345244756.0
+2025;5;p32341;Masques;i_prix;
+2025;5;p32341;Masques;tc_prix;0.0
+2025;5;p32341;Masques;tc_val;9.87
+2025;5;p32341;Masques;tc_vol;9.87
+2025;5;p32341;Masques;valeur;48407000.0
+2025;5;p32341;Masques;vol_ch;
+2025;5;p32341;Masques;vol_pap;48407000.0
+2025;5;p32342;Matériels médico-chirurgical non-durables;i_prix;
+2025;5;p32342;Matériels médico-chirurgical non-durables;tc_prix;0.01
+2025;5;p32342;Matériels médico-chirurgical non-durables;tc_val;79.79
+2025;5;p32342;Matériels médico-chirurgical non-durables;tc_vol;79.77
+2025;5;p32342;Matériels médico-chirurgical non-durables;valeur;131109000.0
+2025;5;p32342;Matériels médico-chirurgical non-durables;vol_ch;
+2025;5;p32342;Matériels médico-chirurgical non-durables;vol_pap;131095304.0
+2025;5;p32343;Nutriments;i_prix;122.03
+2025;5;p32343;Nutriments;tc_prix;-0.84
+2025;5;p32343;Nutriments;tc_val;2.87
+2025;5;p32343;Nutriments;tc_vol;3.75
+2025;5;p32343;Nutriments;valeur;638642000.0
+2025;5;p32343;Nutriments;vol_ch;523362633.0
+2025;5;p32343;Nutriments;vol_pap;644062896.0
+2025;5;p32344;Produits pharmaceutiques non-durables;i_prix;116.21
+2025;5;p32344;Produits pharmaceutiques non-durables;tc_prix;-0.18
+2025;5;p32344;Produits pharmaceutiques non-durables;tc_val;3.2
+2025;5;p32344;Produits pharmaceutiques non-durables;tc_vol;3.38
+2025;5;p32344;Produits pharmaceutiques non-durables;valeur;2517104000.0
+2025;5;p32344;Produits pharmaceutiques non-durables;vol_ch;2165906989.0
+2025;5;p32344;Produits pharmaceutiques non-durables;vol_pap;2521679556.0

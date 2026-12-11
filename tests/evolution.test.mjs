@@ -1,0 +1,489 @@
+// Lot 2 — évolution des montants (version 0.42.0) : taux de croissance annuel
+// moyen, limites, évolution absente en aval, différentiel visuel de la
+// comparaison (couleurs accessibles), décomposition prix et volume égale à la
+// source de la DREES.
+
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import crypto from 'node:crypto';
+import path from 'node:path';
+import { chargerTout, lireTexte, RACINE } from './aides.mjs';
+import { SAUT, demarrer, ouvrir, dessinAJour } from './navigateur.mjs';
+import { etatParDefaut, lireEtat, ecrireEtat } from '../src/etat.js';
+import { grapheDeLaVue } from '../src/vue.js';
+import { comparer } from '../src/comparaison.js';
+import { evolution, evolutionMontree, montantEntite } from '../src/perspective.js';
+import {
+  ANNEE_DEBUT_DEFAUT, periodeParDefaut, periodeValide, ajusterPeriode, croissance, limitesEvolution, evolutionDeLaFiche, statutDeLaSerie,
+} from '../src/evolution.js';
+import { posteDuNoeud, decomposition } from '../src/volume-prix.js';
+import {
+  SEUIL_STABLE, COULEURS, OPACITE, classeEcart, classeDuFlux, fluxObserve, couleurVue, compterClasses, legendeTexte,
+} from '../src/differentiel.js';
+import { contraste } from '../src/interface/contraste.js';
+import { pctEcart } from '../src/format.js';
+import { construire, lireExtrait, EXTRAIT, CORRESPONDANCES, ANNEES } from '../outils/importer-volume-prix.mjs';
+
+const { donnees, modele } = await chargerTout();
+const E = etatParDefaut(modele);
+const ANNEES_SITE = Object.keys(modele.YEARS).map(Number).sort();
+const DERNIERE = ANNEES_SITE.at(-1);
+
+// ---- taux de croissance annuel moyen ----
+
+test('période par défaut : 2023 à la dernière année', () => {
+  assert.equal(ANNEE_DEBUT_DEFAUT, 2023);
+  assert.deepEqual(periodeParDefaut(ANNEES_SITE), { de: 2023, a: DERNIERE });
+  // sans 2023 dans la série : la première année
+  assert.deepEqual(periodeParDefaut([2024, 2025]), { de: 2024, a: 2025 });
+  assert.deepEqual(periodeParDefaut([2021, 2022, 2025]), { de: 2021, a: 2025 });
+  // 2023 est la dernière année : elle ne peut pas ouvrir la période
+  assert.deepEqual(periodeParDefaut([2021, 2022, 2023]), { de: 2021, a: 2023 });
+  assert.equal(periodeParDefaut([2025]), null);
+});
+
+test('période demandée : années de la série, début avant fin, sinon défaut', () => {
+  assert.deepEqual(periodeValide(ANNEES_SITE, { de: 2022, a: 2024 }), { de: 2022, a: 2024 });
+  assert.deepEqual(periodeValide(ANNEES_SITE, { de: 2024, a: 2022 }), periodeParDefaut(ANNEES_SITE));
+  assert.deepEqual(periodeValide(ANNEES_SITE, { de: 2024, a: 2024 }), periodeParDefaut(ANNEES_SITE));
+  assert.deepEqual(periodeValide(ANNEES_SITE, { de: 1999, a: 2024 }), periodeParDefaut(ANNEES_SITE));
+  assert.deepEqual(periodeValide(ANNEES_SITE, null), periodeParDefaut(ANNEES_SITE));
+});
+
+test('réglage d’une borne : l’autre se déplace d’une année si la période devient vide', () => {
+  const p = { de: 2023, a: 2025 };
+  assert.deepEqual(ajusterPeriode(ANNEES_SITE, p, 'de', 2022), { de: 2022, a: 2025 });
+  assert.deepEqual(ajusterPeriode(ANNEES_SITE, p, 'de', DERNIERE), { de: ANNEES_SITE.at(-2), a: DERNIERE }, 'la dernière année ne peut pas ouvrir la période');
+  assert.deepEqual(ajusterPeriode(ANNEES_SITE, p, 'a', ANNEES_SITE[0]), { de: ANNEES_SITE[0], a: ANNEES_SITE[1] });
+  assert.deepEqual(ajusterPeriode(ANNEES_SITE, p, 'a', 2022), { de: 2021, a: 2022 });
+  assert.deepEqual(ajusterPeriode(ANNEES_SITE, { de: 2021, a: 2023 }, 'de', 2023), { de: 2023, a: 2024 });
+});
+
+test('taux de croissance annuel moyen recalculé à partir des montants de la série', () => {
+  for (const id of ['secu', 'amc', 'menages', 'pharmacies', 'cliniques', 'perimetre.csbm', 'perimetre.ondam']) {
+    const ev = evolution(modele, E, id);
+    for (const [de, a] of [[2023, DERNIERE], [2021, DERNIERE], [2022, 2024], [2021, 2022]]) {
+      const c = croissance(ev.serie, { de, a });
+      const v0 = ev.serie.find(p => p.annee === de).valeur, v1 = ev.serie.find(p => p.annee === a).valeur;
+      assert.ok(Math.abs(c.tcam - (Math.pow(v1 / v0, 1 / (a - de)) - 1)) < 1e-12, `${id} ${de}-${a}`);
+      assert.ok(Math.abs((1 + c.tcam) ** (a - de) * v0 - v1) < 1e-9, `${id} ${de}-${a} : recomposé`);
+      assert.ok(Math.abs(c.pct - (v1 / v0 - 1)) < 1e-12);
+      assert.ok(Math.abs(c.md - (v1 - v0)) < 1e-12);
+      assert.notEqual(c.prov.statut, 'officiel', 'un taux est calculé');
+    }
+  }
+  // un an : le taux annuel moyen est la variation
+  const s = evolution(modele, E, 'pharmacies').serie;
+  const un = croissance(s, { de: 2022, a: 2023 });
+  assert.ok(Math.abs(un.tcam - un.pct) < 1e-12);
+  // pas de taux sur un montant nul, ni hors série
+  assert.equal(croissance([{ annee: 2023, valeur: 0, prov: { statut: 'calcule', controle: null } }, { annee: 2025, valeur: 3, prov: { statut: 'calcule', controle: null } }], { de: 2023, a: 2025 }).tcam, null);
+  assert.equal(croissance(s, { de: 2020, a: 2025 }), null);
+  assert.equal(croissance(s, null), null);
+});
+
+test('limites du taux : euros courants, édition, année provisoire, crise de 2021-2022 ; aucun chiffre écrit', () => {
+  const ev = evolution(modele, E, 'secu').serie;
+  const defaut = limitesEvolution(donnees, croissance(ev, { de: 2023, a: DERNIERE }));
+  const texte = defaut.join(' ');
+  assert.match(texte, /uros courants/i);
+  assert.match(texte, new RegExp('édition ' + donnees.agregats.edition_drees));
+  assert.match(texte, /révise/);
+  if (modele.YEARS[DERNIERE].provisoire) assert.match(texte, new RegExp(DERNIERE + ' est une année provisoire'));
+  assert.doesNotMatch(texte, /crise/, 'depuis 2023 : pas de crise');
+  assert.match(limitesEvolution(donnees, croissance(ev, { de: 2021, a: DERNIERE })).join(' '), /2021 et 2022, marquées par la crise sanitaire/);
+  assert.match(limitesEvolution(donnees, croissance(ev, { de: 2022, a: DERNIERE })).join(' '), /l’année 2022, marquée par la crise/);
+  // aucun pourcentage ni montant dans les limites
+  for (const [de, a] of [[2021, DERNIERE], [2023, DERNIERE]]) assert.doesNotMatch(limitesEvolution(donnees, croissance(ev, { de, a })).join(' '), /\d+(,\d+)?\s*(%|Md€|M€)/);
+});
+
+test('la période se lit et s’écrit dans l’adresse', () => {
+  const e = { ...E, entite: 'pharmacies', periode: { de: 2022, a: 2024 } };
+  const q = ecrireEtat(e, modele);
+  assert.match(q, /periode=2022-2024/);
+  assert.deepEqual(lireEtat('?' + q, modele).periode, { de: 2022, a: 2024 });
+  assert.equal(lireEtat('', modele).periode, null);
+  for (const mauvais of ['2024-2022', '2022-2022', '1999-2024', '2022', 'abc', '2022-2030']) assert.equal(lireEtat('?periode=' + mauvais, modele).periode, null, mauvais);
+  assert.doesNotMatch(ecrireEtat(E, modele), /periode/);
+});
+
+test('fiche : croissance sur la période choisie, prix et volume de la même période', () => {
+  const b = evolutionDeLaFiche(modele, donnees, { ...E, periode: { de: 2022, a: 2024 } }, 'pharmacies', 34);
+  assert.deepEqual(b.periode, { de: 2022, a: 2024 });
+  assert.equal(b.croissance.de, 2022);
+  assert.deepEqual(b.prixVolume.periode && [b.prixVolume.periode.de, b.prixVolume.periode.a], [2022, 2024]);
+  assert.equal(statutDeLaSerie(b.serie), b.statut);
+  const defaut = evolutionDeLaFiche(modele, donnees, E, 'pharmacies', 34);
+  assert.deepEqual(defaut.periode, periodeParDefaut(ANNEES_SITE));
+});
+
+// ---- aval : aucune évolution ----
+
+test('évolution : jamais pour l’aval (destinations, intermédiaires) ni pour un nœud d’écart', () => {
+  const vues = [E, { ...E, perimetre: 'ondam' }, { ...E, perimetre: 'dcsi' }, { ...E, detail: { fin: true, off: true, dest: true } }, { ...E, entite: 'pharmacies', isoler: true, intermediaires: true }];
+  let aval = 0;
+  for (const e of vues) {
+    const g = grapheDeLaVue(modele, e).graphe;
+    for (const n of Object.values(g.nodes)) {
+      const attendu = n.kind === 'financeur' || n.kind === 'acteur' || n.kind === 'mode';
+      assert.equal(evolutionMontree(n), attendu, `${e.perimetre} ${n.id} (${n.kind})`);
+      if (['dest', 'interm', 'ecart'].includes(n.kind)) aval++;
+    }
+  }
+  assert.ok(aval > 10, 'des nœuds d’aval ont été contrôlés');
+});
+
+// ---- différentiel visuel ----
+
+test('classes d’écart : hausse, baisse, stable selon le seuil ; flux sans référence en hausse', () => {
+  const g = grapheDeLaVue(modele, E).graphe;
+  const fin = g.links.find(l => l.kind === 'fin');
+  const e = (ecart, pct) => ({ ref: 1, ecart, pct });
+  assert.equal(classeEcart(g, fin, e(0.5, 0.5)), 'hausse');
+  assert.equal(classeEcart(g, fin, e(-0.5, -0.5)), 'baisse');
+  assert.equal(classeEcart(g, fin, e(0.001, SEUIL_STABLE / 2)), 'stable');
+  assert.equal(classeEcart(g, fin, e(-0.001, -SEUIL_STABLE / 2)), 'stable');
+  assert.equal(classeEcart(g, fin, e(0.2, SEUIL_STABLE)), 'hausse', 'le seuil lui-même n’est pas stable');
+  assert.equal(classeEcart(g, fin, { ref: 0, ecart: 3, pct: null }), 'hausse');
+  assert.equal(classeEcart(g, fin, { ref: 3, ecart: -3, pct: null }), 'baisse');
+  assert.equal(classeEcart(g, fin, null), 'aval');
+});
+
+test('différentiel : seuls les flux observés sont colorés ; l’aval et les écarts sont grisés', () => {
+  let observes = 0, grises = 0;
+  for (const e0 of [E, { ...E, perimetre: 'ondam' }, { ...E, perimetre: 'dcsi' }, { ...E, detail: { fin: true, off: true, dest: true } }, { ...E, entite: 'pharmacies', isoler: true, intermediaires: true }]) {
+    const e = { ...e0, year: DERNIERE };
+    const g = grapheDeLaVue(modele, e).graphe;
+    const c = comparer(modele, g, e, 2023);
+    for (const l of g.links) {
+      const classe = classeDuFlux(c, g, l), ka = g.nodes[l.a].kind, kb = g.nodes[l.b].kind;
+      if (['interm', 'dest', 'ecart'].includes(ka) || ['interm', 'dest', 'ecart'].includes(kb)) { assert.equal(classe, 'aval', `${l.a}>${l.b}`); grises++; }
+      else { assert.notEqual(classe, 'aval', `${l.a}>${l.b}`); assert.ok(fluxObserve(g, l)); observes++; }
+    }
+    const n = compterClasses(c, g);
+    assert.equal(n.hausse + n.baisse + n.stable + n.aval, g.links.length);
+  }
+  assert.ok(observes > 20 && grises > 20);
+});
+
+test('différentiel : le sens des couleurs suit l’écart de chaque flux observé', () => {
+  const e = { ...E, year: DERNIERE };
+  const g = grapheDeLaVue(modele, e).graphe, c = comparer(modele, g, e, 2021);
+  for (const l of g.links.filter(x => fluxObserve(g, x))) {
+    const x = c.liens[l.a + '>' + l.b], classe = classeDuFlux(c, g, l);
+    if (x.pct != null && x.pct >= SEUIL_STABLE) assert.equal(classe, 'hausse');
+    if (x.pct != null && x.pct <= -SEUIL_STABLE) assert.equal(classe, 'baisse');
+  }
+});
+
+test('couleurs d’écart : contraste d’au moins 3:1 sur le fond de chaque habillage, teintes et luminances distinctes', () => {
+  const FONDS = { clair: '#f4f2ec', sombre: '#10151c' };
+  for (const [theme, fond] of Object.entries(FONDS)) {
+    for (const classe of ['hausse', 'baisse', 'stable']) {
+      // couleur vue à l'écran (trait à 72 % d'opacité sur le fond), non texte : 3:1 (WCAG 1.4.11)
+      assert.ok(contraste(couleurVue(classe, theme, fond), fond) >= 3, `${theme} ${classe} : ${contraste(couleurVue(classe, theme, fond), fond).toFixed(2)}`);
+    }
+    // hausse et baisse se distinguent aussi par leur luminance (daltonisme)
+    assert.ok(contraste(COULEURS[theme].hausse, COULEURS[theme].baisse) >= 1.4, theme + ' : hausse contre baisse');
+    assert.ok(contraste(COULEURS[theme].stable, COULEURS[theme].baisse) >= 1.2 || contraste(COULEURS[theme].stable, COULEURS[theme].hausse) >= 1.2);
+    // l'aval est grisé : plus clair que tout flux coloré
+    assert.ok(OPACITE.aval < OPACITE.hausse && OPACITE.aval < OPACITE.stable);
+  }
+  assert.match(legendeTexte('clair'), /hausse.*baisse.*aval grisé/);
+});
+
+// ---- décomposition prix et volume ----
+
+test('prix et volume : l’extrait est celui qui a été téléchargé (empreinte SHA-256)', () => {
+  const h = crypto.createHash('sha256').update(lireTexte(EXTRAIT)).digest('hex');
+  assert.equal(h, '02b39564ccd843553f4a831ef1a3224b3d44c6ee47c95cb32e15519c89ef4149');
+});
+
+test('prix et volume : les données servies sont celles que l’importeur tire de l’extrait', () => {
+  assert.deepEqual(donnees.consommation.volume_prix, JSON.parse(JSON.stringify(construire())));
+});
+
+test('prix et volume : décomposition égale à la source, poste par poste et année par année', () => {
+  const table = lireExtrait();
+  const V = donnees.consommation.volume_prix;
+  assert.equal(V.postes.length, new Set(CORRESPONDANCES.map(c => c.poste)).size);
+  for (const p of V.postes) {
+    const s = table[p.poste];
+    assert.equal(p.libelle, s.libelle, p.poste);
+    for (const a of ANNEES) {
+      assert.ok(Math.abs(p.valeur.par_annee[a].valeur - s.valeur[a] / 1e9) < 5e-7, `${p.poste} ${a} valeur`);
+      for (const [cle, type] of [['valeur', 'tc_val'], ['volume', 'tc_vol'], ['prix', 'tc_prix']]) {
+        assert.ok(Math.abs(p.croissance.par_annee[a][cle] * 100 - s[type][a]) < 1e-9, `${p.poste} ${a} ${type}`);
+      }
+      assert.equal(p.indices.par_annee[a].volume, s.vol_ch[a], `${p.poste} ${a} vol_ch`);
+      assert.equal(p.indices.par_annee[a].prix, s.i_prix[a], `${p.poste} ${a} i_prix`);
+    }
+    for (const e of [p.valeur, p.croissance, p.indices]) {
+      assert.equal(e.statut, 'officiel');
+      assert.equal(e.source, 'drees_cns_volume_prix_2026');
+      assert.ok(e.date_controle && e.reference.includes(p.poste));
+    }
+  }
+});
+
+test('prix et volume : la fiche reprend les taux de la source et en calcule ceux de la période', () => {
+  const table = lireExtrait();
+  const d = decomposition(donnees, 'pharmacies', { de: 2023, a: 2025 }, { provisoires: [2025] });
+  const s = table.p31000;
+  for (const r of d.parAnnee) {
+    assert.ok(Math.abs(r.valeur * 100 - s.tc_val[r.annee]) < 1e-9);
+    assert.ok(Math.abs(r.volume * 100 - s.tc_vol[r.annee]) < 1e-9);
+    assert.ok(Math.abs(r.prix * 100 - s.tc_prix[r.annee]) < 1e-9);
+  }
+  assert.equal(d.parAnnee.find(r => r.annee === 2025).provisoire, true);
+  const p = d.periode;
+  assert.ok(Math.abs(p.volume - (s.vol_ch[2025] / s.vol_ch[2023] - 1)) < 1e-12);
+  assert.ok(Math.abs(p.prix - (s.i_prix[2025] / s.i_prix[2023] - 1)) < 1e-12);
+  assert.ok(Math.abs(p.valeur - (s.valeur[2025] / s.valeur[2023] - 1)) < 1e-6);
+  assert.ok(Math.abs(p.volumeParAn - (Math.pow(1 + p.volume, 1 / 2) - 1)) < 1e-12);
+  assert.equal(p.prov.statut, 'calcule');
+  assert.equal(d.prov.statut, 'officiel');
+  // valeur ≈ volume × prix, aux arrondis de la source près
+  for (const id of CORRESPONDANCES.flatMap(c => c.noeuds)) {
+    const q = decomposition(donnees, id, { de: 2021, a: 2025 }).periode;
+    assert.ok(Math.abs((1 + q.volume) * (1 + q.prix) - (1 + q.valeur)) < 0.01, `${id} : écart de la période ${((1 + q.volume) * (1 + q.prix) - (1 + q.valeur)).toFixed(4)}`);
+  }
+});
+
+test('prix et volume : le montant d’un nœud au champ identique est celui du poste, chaque année', () => {
+  const V = donnees.consommation.volume_prix;
+  let identiques = 0;
+  for (const c of V.correspondances) {
+    const poste = V.postes.find(p => p.poste === c.poste);
+    for (const id of c.noeuds) {
+      for (const a of ANNEES) {
+        const y = modele.YEARS[a];
+        // montant lu comme la fiche le lit : le nœud dans sa vue isolée (src/perspective.js)
+        const n = montantEntite(modele, E, id, a);
+        // « espic » est remplacé par ses membres dans certaines vues : sa décomposition ne s'affiche pas alors
+        if (!n && c.champ !== 'identique') continue;
+        const montant = n.valeur;
+        const publie = poste.valeur.par_annee[a].valeur;
+        if (c.champ === 'identique') { assert.ok(Math.abs(montant - publie) < 2e-6, `${id} ${a} : ${montant} contre ${publie}`); identiques++; }
+        else assert.ok(montant <= publie + 2e-6, `${id} ${a} : le nœud ne dépasse pas le poste`);
+      }
+    }
+    if (c.champ !== 'identique') assert.match(c.champ, /poste de la DREES/);
+  }
+  assert.ok(identiques > 40);
+});
+
+test('prix et volume : rien n’est estimé là où la DREES ne le publie pas', () => {
+  const V = donnees.consommation.volume_prix;
+  const publies = new Set(V.correspondances.flatMap(c => c.noeuds));
+  // nœuds sans poste publié : composites (médecins spécialistes, autres auxiliaires, dentistes), exercice coordonné, regroupements, aval, financeurs
+  for (const id of ['ms', 'autres_ps', 'dentistes', 'msp', 'cpts', 'cds_infirmiers', 'agg_med', 'agg_paramed', 'agg_biens', 'agg_exercice_coordonne', 'secu', 'amc', 'agg_salaires', 'grossistes', 'perimetre.ondam', 'perimetre.dcsi']) {
+    assert.equal(publies.has(id), false, id);
+    assert.equal(posteDuNoeud(donnees, id), null, id);
+    assert.equal(decomposition(donnees, id, { de: 2023, a: 2025 }), null, id);
+  }
+  // un nœud d'aval ne figure dans aucune correspondance
+  const g = grapheDeLaVue(modele, { ...E, intermediaires: true, isoler: true, entite: 'pharmacies' }).graphe;
+  for (const n of Object.values(g.nodes)) if (['dest', 'interm', 'ecart'].includes(n.kind)) assert.equal(posteDuNoeud(donnees, n.id), null, n.id);
+  // les médicaments au minimum
+  assert.equal(posteDuNoeud(donnees, 'pharmacies').poste.poste, 'p31000');
+  assert.equal(posteDuNoeud(donnees, 'agg_pharma').poste.poste, 'p31000');
+  // chaque poste retenu est un poste de la nomenclature du jeu DREES (extrait)
+  for (const p of V.postes) assert.ok(lireExtrait()[p.poste], p.poste);
+});
+
+test('prix et volume : un nœud dont le champ diffère le dit, avec les deux montants', () => {
+  const mg = decomposition(donnees, 'mg', { de: 2023, a: DERNIERE }, { annee: DERNIERE, valeurNoeud: 11.3138 });
+  assert.match(mg.champ, /centres de santé/);
+  assert.equal(mg.montants.annee, DERNIERE);
+  assert.ok(mg.montants.poste > mg.montants.noeud);
+  assert.equal(decomposition(donnees, 'pharmacies', { de: 2023, a: DERNIERE }, { annee: DERNIERE, valeurNoeud: 34 }).champ, null);
+  assert.match(decomposition(donnees, 'chu_chr', { de: 2023, a: DERNIERE }).champ, /hôpitaux publics et ceux des ESPIC/);
+});
+
+test('registre : la source du partage volume/prix est consultée à la date de contrôle des valeurs', () => {
+  const s = donnees.sources.sources.drees_cns_volume_prix_2026;
+  const v = donnees.consommation.volume_prix.postes[0].croissance;
+  assert.ok(s.consultations.includes(v.date_controle));
+  assert.equal(s.date_consultation, s.consultations.at(-1));
+});
+
+// ---- dans le navigateur ----
+
+async function fiche(page, env, requete) {
+  await page.goto(env.adresse + requete);
+  await page.locator('#hf-fiche-titre').waitFor();
+  await dessinAJour(page);
+}
+
+test('fiche dans le navigateur : sparkline, taux annuel moyen à 2023 par défaut, période réglable et partagée', { skip: SAUT, timeout: 120000 }, async t => {
+  const env = await demarrer(t);
+  if (!env) return;
+  try {
+    const { page, journal } = await ouvrir(env, { viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
+    await fiche(page, env, '?entite=pharmacies');
+    const serie = evolution(modele, E, 'pharmacies').serie;
+    // sparkline : série complète, dernière année provisoire distinguée, statut dans le nom accessible
+    const courbe = page.locator('.hf-perspective .hf-courbe');
+    assert.equal(await courbe.locator('circle').count(), serie.length);
+    assert.equal(await courbe.locator('.hf-courbe-provisoire').count(), 1);
+    assert.match(await courbe.getAttribute('aria-label'), /\(provisoire\).*statut : (officiel|calculé|estimation)/);
+    assert.match(await page.locator('.hf-perspective').textContent(), /Évolution 2021-2025/);
+    // taux annuel moyen par défaut : 2023 à la dernière année
+    const periode = page.locator('.hf-croissance');
+    assert.equal(await periode.locator('select[data-borne="de"]').inputValue(), '2023');
+    assert.equal(await periode.locator('select[data-borne="a"]').inputValue(), String(DERNIERE));
+    const attendu = croissance(serie, { de: 2023, a: DERNIERE });
+    const tcam = s => (s.tcam > 0 ? '+' : s.tcam < 0 ? '−' : '') + Math.abs(100 * s.tcam).toFixed(1).replace('.', ',') + ' %';
+    assert.equal((await periode.locator('[data-tcam]').textContent()).replace(/\s*par an$/, ''), tcam(attendu));
+    assert.match(await periode.textContent(), /Euros courants.*édition 2026.*provisoire/s);
+    assert.match(await periode.textContent(), /Calculé/i);
+    // période réglée : le taux est recalculé, l'adresse la porte
+    await periode.locator('select[data-borne="de"]').selectOption('2021');
+    const long = croissance(serie, { de: 2021, a: DERNIERE });
+    assert.equal((await periode.locator('[data-tcam]').textContent()).replace(/\s*par an$/, ''), tcam(long));
+    assert.equal(new URL(page.url()).searchParams.get('periode'), `2021-${DERNIERE}`);
+    assert.match(await periode.textContent(), /crise sanitaire/);
+    // la décomposition suit la période
+    assert.match(await page.locator('.hf-prix-volume [data-periode] th').textContent(), new RegExp(`2021-${DERNIERE}`));
+    // borne de fin ramenée au-dessus du début
+    await periode.locator('select[data-borne="de"]').selectOption('2024');
+    assert.equal(await periode.locator('select[data-borne="a"]').inputValue(), String(DERNIERE));
+    // lien partagé : la période est restaurée
+    await page.goto(env.adresse + '?entite=pharmacies&periode=2022-2024');
+    await page.locator('.hf-croissance').waitFor();
+    assert.equal(await page.locator('.hf-croissance select[data-borne="de"]').inputValue(), '2022');
+    assert.equal(await page.locator('.hf-croissance select[data-borne="a"]').inputValue(), '2024');
+    assert.deepEqual(journal.erreurs, []);
+  } finally { await env.fermer(); }
+});
+
+test('fiche dans le navigateur : décomposition prix et volume égale à la source, absente où elle n’est pas publiée', { skip: SAUT, timeout: 120000 }, async t => {
+  const env = await demarrer(t);
+  if (!env) return;
+  try {
+    const { page, journal } = await ouvrir(env, { viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
+    await fiche(page, env, '?entite=pharmacies');
+    const table = lireExtrait().p31000;
+    const bloc = page.locator('.hf-prix-volume');
+    assert.match(await bloc.textContent(), /Médicaments en ambulatoire/);
+
+    for (const a of ANNEES) {
+      const cellules = await bloc.locator(`tr[data-annee="${a}"] td`).allTextContents();
+      assert.deepEqual(cellules, [table.tc_val[a], table.tc_vol[a], table.tc_prix[a]].map(v => pctEcart(Math.round(v * 100) / 1e4 + Math.sign(v) * 1e-9)), `année ${a}`);
+    }
+    assert.match(await bloc.textContent(), /Partage volume\/prix/);
+    assert.ok(await bloc.locator('a[href*="comptes_de_la_sante_partage_volume_prix"]').count());
+    // champ différent : mention des deux montants
+    await fiche(page, env, '?entite=mg');
+    assert.match(await page.locator('.hf-prix-volume .hf-ecart-champ').textContent(), /Champ du poste.*centres de santé.*pour le poste.*pour ce nœud/s);
+    // pas de poste publié : croissance sans décomposition
+    for (const id of ['ms', 'secu', 'agg_paramed']) {
+      await fiche(page, env, '?entite=' + id);
+      assert.equal(await page.locator('.hf-croissance').count(), 1, id);
+      assert.equal(await page.locator('.hf-prix-volume').count(), 0, id);
+    }
+    assert.deepEqual(journal.erreurs, []);
+  } finally { await env.fermer(); }
+});
+
+test('aval dans le navigateur : ni évolution, ni croissance, ni prix-volume, ni sparkline au survol', { skip: SAUT, timeout: 120000 }, async t => {
+  const env = await demarrer(t);
+  if (!env) return;
+  try {
+    const { page, journal } = await ouvrir(env, { viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
+    for (const requete of ['?entite=agg_salaires', '?entite=agg_charges', '?entite=pharmacies&isoler=1&intermediaires=1&selection=grossistes']) {
+      await fiche(page, env, requete);
+      const texte = await page.locator('.hf-panneau').textContent();
+      assert.equal(await page.locator('.hf-croissance, .hf-prix-volume, .hf-perspective .hf-courbe').count(), 0, requete);
+      assert.doesNotMatch(texte, /Évolution 20|Croissance annuelle|Prix et volume/, requete);
+    }
+    // survol : sparkline pour un financeur et un offreur, jamais pour une destination
+    await page.goto(env.adresse); await page.waitForSelector('[data-noeud]'); await dessinAJour(page);
+    for (const [id, avec] of [['secu', true], ['agg_pharma', true], ['agg_salaires', false]]) {
+      await page.locator(`[data-noeud="${id}"]`).hover();
+      await page.locator('.hf-infobulle').waitFor();
+      assert.equal(await page.locator('.hf-infobulle .hf-courbe').count(), avec ? 1 : 0, id);
+      if (avec) assert.match(await page.locator('.hf-infobulle [data-evolution-survol]').textContent(), /Évolution 2021-2025, euros courants · (Officiel|Calculé|Estimation)/);
+      await page.mouse.move(2, 2);
+    }
+    assert.deepEqual(journal.erreurs, []);
+  } finally { await env.fermer(); }
+});
+
+test('comparaison dans le navigateur : flux colorés selon l’écart, aval grisé, légende et mention', { skip: SAUT, timeout: 120000 }, async t => {
+  const env = await demarrer(t);
+  if (!env) return;
+  try {
+    for (const style of ['sobre', 'editorial']) {
+      const { page, journal } = await ouvrir(env, { viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
+      await page.goto(env.adresse + `?annee=${DERNIERE}&comparer=2021&style=${style}`);
+      await page.waitForSelector('.hf-comparaison'); await dessinAJour(page);
+      const theme = style === 'editorial' ? 'sombre' : 'clair';
+      // légende : quatre classes, la mention de l'aval
+      const legende = page.locator('.hf-comparaison .hf-legende-ecart li');
+      assert.deepEqual(await legende.evaluateAll(l => l.map(x => x.dataset.classe)), ['hausse', 'baisse', 'stable', 'aval']);
+      assert.match(await page.locator('.hf-comparaison').textContent(), /Aval grisé : écart mécanique/);
+      // couleurs des flux dessinés : celles de la classe de chaque flux
+      const e = { ...E, year: DERNIERE };
+      const g = grapheDeLaVue(modele, e).graphe, c = comparer(modele, g, e, 2021);
+      const attendus = new Set(g.links.map(l => COULEURS[theme][classeDuFlux(c, g, l)].toLowerCase()));
+      const traits = await page.$$eval('.hf-diagramme svg > g > g[aria-hidden] > path', ps => ps.map(p => ({ c: getComputedStyle(p).stroke, o: +p.getAttribute('stroke-opacity') })));
+      const hex = rvb => '#' + rvb.match(/\d+/g).slice(0, 3).map(v => (+v).toString(16).padStart(2, '0')).join('');
+      const vus = new Set(traits.map(x => hex(x.c)));
+      for (const v of vus) assert.ok(attendus.has(v), `couleur inattendue ${v}`);
+      assert.ok(vus.has(COULEURS[theme].hausse) && vus.has(COULEURS[theme].aval), 'hausse et aval présents');
+      assert.ok(traits.some(x => x.o === OPACITE.aval), 'aval estompé');
+      // tableau des flux : le sens de l'écart en toutes lettres, pas seulement en couleur
+      await page.getByRole('button', { name: 'Tableau des flux' }).click();
+      await page.getByRole('dialog').waitFor();
+      const sens = await page.locator('.hf-tableau td[data-sens]').evaluateAll(l => [...new Set(l.map(x => x.dataset.sens))]);
+      assert.ok(sens.includes('hausse') && sens.includes('aval'), sens.join());
+      assert.equal(await page.locator('.hf-tableau td[data-sens="aval"]').first().textContent(), 'Aval : écart mécanique');
+      await page.keyboard.press('Escape');
+      // sans comparaison : plus de légende
+      await page.goto(env.adresse + `?annee=${DERNIERE}&style=${style}`);
+      await page.waitForSelector('[data-noeud]');
+      assert.equal(await page.locator('.hf-legende-ecart').count(), 0);
+      assert.deepEqual(journal.erreurs, []);
+      await page.context().close();
+    }
+  } finally { await env.fermer(); }
+});
+
+// ---- accessibilité (axe-core, WCAG 2.1 AA) ----
+
+const AXE = path.join(RACINE, 'tests/outils/axe/axe.min.js');
+async function axe(page) {
+  await page.addScriptTag({ path: AXE });
+  return page.evaluate(async () => {
+    const res = await window.axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] }, resultTypes: ['violations'] });
+    return res.violations.map(v => `${v.id} (${v.impact}) : ${v.help} — ${v.nodes.slice(0, 4).map(n => n.target.join(' ')).join(' | ')}`);
+  });
+}
+
+test('accessibilité : comparaison colorée, fiche avec taux et décomposition, infobulle, dans les deux styles', { skip: SAUT, timeout: 180000 }, async t => {
+  const env = await demarrer(t);
+  if (!env) return;
+  try {
+    for (const style of ['sobre', 'editorial']) {
+      const { page } = await ouvrir(env, { viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
+      await page.goto(env.adresse + `?annee=${DERNIERE}&comparer=2021&style=${style}`);
+      await page.waitForSelector('.hf-comparaison'); await dessinAJour(page);
+      await page.mouse.move(2, 2); await page.waitForTimeout(300);
+      assert.deepEqual(await axe(page), [], `${style} : comparaison`);
+      // survol : infobulle avec sa courbe
+      await page.locator('[data-noeud="agg_pharma"]').hover();
+      await page.locator('.hf-infobulle .hf-courbe').waitFor();
+      await page.waitForTimeout(300);
+      assert.deepEqual(await axe(page), [], `${style} : infobulle`);
+      await page.mouse.move(2, 2);
+      // fiche : taux, limites et tableau prix-volume
+      await page.goto(env.adresse + `?entite=pharmacies&periode=2022-${DERNIERE}&style=${style}`);
+      await page.locator('.hf-prix-volume').waitFor(); await dessinAJour(page);
+      await page.waitForTimeout(300);
+      assert.deepEqual(await axe(page), [], `${style} : fiche`);
+      await page.context().close();
+    }
+  } finally { await env.fermer(); }
+});

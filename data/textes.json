@@ -281,7 +281,11 @@
       },
       {
         "titre": "Comparaison d’années",
-        "texte": "Les écarts sont en euros courants, sans correction de l'inflation, entre deux années de l'édition 2026 des comptes de la santé ; la dernière année est provisoire. L'emploi des ressources reposant sur des profils d'une seule année, les écarts en aval ne reflètent que ceux des montants des offreurs."
+        "texte": "Les écarts sont en euros courants, sans correction de l'inflation, entre deux années de l'édition 2026 des comptes de la santé ; la dernière année est provisoire. L'emploi des ressources reposant sur des profils d'une seule année, les écarts en aval ne reflètent que ceux des montants des offreurs : les flux de l'aval sont grisés, seuls ceux des financeurs, des modes de rémunération et des offreurs sont colorés selon le sens de leur écart."
+      },
+      {
+        "titre": "Évolution des montants",
+        "texte": "Les séries (infobulle de survol, fiche) et le taux de croissance annuel moyen ne portent que sur les financeurs, les modes de rémunération, les offreurs et les agrégats : en aval, le profil d'emploi d'une seule année est appliqué à toutes, toute évolution y serait mécanique. Euros courants, sans correction de l'inflation ; la période par défaut part de 2023, pour laisser de côté la crise de 2021 et 2022 ; la dernière année est provisoire et chaque édition des comptes de la santé révise les années antérieures. Le partage prix et volume est celui de la DREES, publié pour une partie seulement des postes : il vaut pour le poste de la DREES, qu'un nœud peut ne couvrir qu'en partie ; ailleurs, rien n'est estimé."
       }
     ]
   }

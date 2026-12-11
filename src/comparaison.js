@@ -38,5 +38,5 @@ export function comparer(modele, g, e, ref) {
 export function limitesComparaison(modele, donnees, c, annee) {
   const prov = c.provisoire.length ? ` Données ${c.provisoire.join(' et ')} provisoires.` : '';
   const ap = [...new Set(donnees.emploi.profils.map(p => p.annee))].join(', ');
-  return `Écarts en euros courants (sans correction de l’inflation) entre ${c.annee} et ${annee}, série de l’édition ${donnees.agregats.edition_drees} des comptes de la santé (DREES).${prov} L’emploi des ressources (aval) repose sur les profils d’emploi ${ap}, appliqués à toutes les années : ses écarts ne reflètent que ceux des montants des offreurs.`;
+  return `Écarts en euros courants (sans correction de l’inflation) entre ${c.annee} et ${annee}, série de l’édition ${donnees.agregats.edition_drees} des comptes de la santé (DREES).${prov} L’emploi des ressources (aval) repose sur les profils d’emploi ${ap}, appliqués à toutes les années : ses écarts ne reflètent que ceux des montants des offreurs, et ses flux sont grisés, non lus comme une évolution.`;
 }

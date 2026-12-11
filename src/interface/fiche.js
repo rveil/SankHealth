@@ -22,6 +22,9 @@ import { estOrganisme, decomposerEntite, idEntiteOrganisme } from '../organismes
 import { ParOrganisme, BlocOrganisme, contenuFicheOrganisme } from './organismes.js';
 import { verificationsDuBloc, regrouperVerifications } from '../sources-methodes.js';
 import { ecartsDuBloc } from '../ecarts.js';
+import { Courbe } from './courbe.js';
+import { Croissance, PrixVolume } from './evolution.js';
+import { evolutionDeLaFiche, statutDeLaSerie } from '../evolution.js';
 import { reperesDuNoeud, sourcesDesReperes } from '../exercice-coordonne.js';
 
 // « de la CSBM », « de l'ONDAM », « de la DCSi »
@@ -210,9 +213,11 @@ function perspectiveDuNoeud(app, id, base) {
   const r = rang(base, id);
   const fin = parFinanceur(modele, base, id);
   const ev = evolutionMontree(nb) ? evolution(modele, S, id) : null;
+  // croissance annuelle moyenne et prix-volume : seulement là où l'évolution est observée
+  const bloc = ev ? evolutionDeLaFiche(modele, donnees, S, id, nb.value) : null;
   const montant = { valeur: nb.value, prov: nb.prov };
   const ra = ratios(donnees, id, montant, S.year);
-  return mettreEnForme(app, { idEntite: id, rang: r, financeurs: fin, evolution: ev, ratios: ra, sourcesContexte: sourcesContexte(donnees, ra) });
+  return mettreEnForme(app, { idEntite: id, rang: r, financeurs: fin, evolution: ev, bloc, ratios: ra, sourcesContexte: sourcesContexte(donnees, ra) });
 }
 
 // Fiche d'un périmètre (CSBM, DCSi, ONDAM) : agrégat publié et contexte.
@@ -223,6 +228,7 @@ function ficheDuPerimetre(app, p) {
   const Y = modele.YEARS[S.year];
   const m = montantEntite(modele, S, PREFIXE_PERIMETRE + p, S.year);
   const ev = evolution(modele, S, PREFIXE_PERIMETRE + p);
+  const bloc = evolutionDeLaFiche(modele, donnees, S, PREFIXE_PERIMETRE + p, m.valeur);
   const ra = ratios(donnees, p, m, S.year, { agregat: true });
   const fin = financementAgregat(modele, p, S.year);
   const textes = donnees.textes;
@@ -235,7 +241,7 @@ function ficheDuPerimetre(app, p) {
     fourchette: null,
     part: ra.partPib ? pct(ra.partPib.valeur, 1) : '—', partLibelle: 'Part du PIB',
     ecarts: null, flux: lignesFin, fluxTitre: lignesFin.length ? 'Financement (publié)' : '', couleur: 'var(--accent)',
-    perspective: mettreEnForme(app, { rang: null, financeurs: null, evolution: ev, ratios: ra, sourcesContexte: sourcesContexte(donnees, ra) }),
+    perspective: mettreEnForme(app, { rang: null, financeurs: null, evolution: ev, bloc, ratios: ra, sourcesContexte: sourcesContexte(donnees, ra) }),
     sources: [p === 'ondam' ? Y.enr.ondam.source : 'drees_cns', ...sourcesContexte(donnees, ra)]
       .map(s => ({ id: s, ...(donnees.sources.sources[s] || {}) })).filter(s => s.libelle),
     verifications: regrouperVerifications(donnees, [Y.enr[p]].filter(Boolean)),
@@ -268,7 +274,7 @@ function mettreEnForme(app, x) {
     lignes.push({
       id: 'evolution', libelle: `Évolution ${v.de}-${v.a}`,
       texte: `${fmtEcart(v.md)}${v.pct != null ? ' (' + pctEcart(v.pct) + ')' : ''}, en euros courants${v.provisoire ? ` ; ${v.a} provisoire` : ''}`,
-      statut: v.prov.statut, serie: ev.serie,
+      statut: v.prov.statut, serie: ev.serie, statutSerie: statutDeLaSerie(ev.serie),
     });
   }
   const c = app.comparaison, ref = S.comparer;
@@ -294,7 +300,7 @@ function mettreEnForme(app, x) {
     lignes: x.financeurs.lignes.map(l => ({ label: l.label, valeur: fmt(l.valeur), part: pct(l.part, 1), largeur: Math.max(1, Math.round(100 * l.part)), couleur: app.nodeColor({ kind: 'financeur', id: l.id }) })),
   } : null;
   void modele; void S;
-  return { lignes, financeurs: fin, manques };
+  return { lignes, financeurs: fin, manques, bloc: x.bloc || null };
 }
 
 // Sources de la fiche : celles du texte, puis, en vue CSBM, celles du profil
@@ -394,6 +400,7 @@ export function Fiche({ fiche, fermer, app, filtre = null, repliee = false, depl
         ${fiche.reperes ? html`<${Reperes} r=${fiche.reperes} sources=${app ? app.props.donnees.sources : {}} annee=${app ? app.state.year : null} />` : null}
         ${fiche.modes ? html`<${ModesRemuneration} m=${fiche.modes} app=${app} />` : null}
         ${fiche.perspective ? html`<${Perspective} p=${fiche.perspective} />` : null}
+        ${fiche.perspective && fiche.perspective.bloc && app ? html`<${Croissance} e=${fiche.perspective.bloc} app=${app} /><${PrixVolume} e=${fiche.perspective.bloc} app=${app} />` : null}
         ${fiche.organismes && app ? html`<${ParOrganisme} dec=${fiche.organismes} app=${app} />` : null}
         ${fiche.organisme && app ? html`<${BlocOrganisme} o=${fiche.organisme} app=${app} />` : null}
         ${fiche.fluxTitre ? html`<div class="rubrique">${fiche.fluxTitre}</div>` : null}
@@ -473,20 +480,8 @@ function ModesRemuneration({ m, app }) {
   </div>`;
 }
 
-// Petit graphique de la série (SVG), année provisoire en point creux.
-export function Courbe({ serie }) {
-  const W = 168, H = 40, m = 4;
-  const vals = serie.map(p => p.valeur);
-  const min = Math.min(...vals), max = Math.max(...vals), e = max - min || 1;
-  const x = i => m + (W - 2 * m) * (serie.length > 1 ? i / (serie.length - 1) : 0.5);
-  const y = v => H - m - (H - 2 * m) * (v - min) / e;
-  const pts = serie.map((p, i) => `${x(i).toFixed(1)},${y(p.valeur).toFixed(1)}`).join(' ');
-  const desc = serie.map(p => `${p.annee} : ${fmt(p.valeur)}${p.provisoire ? ' (provisoire)' : ''}`).join(', ');
-  return html`<svg class="hf-courbe" width=${W} height=${H} viewBox=${`0 0 ${W} ${H}`} role="img" aria-label=${'Série, euros courants : ' + desc}>
-    <polyline points=${pts} fill="none" stroke="currentColor" stroke-width="1.6" />
-    ${serie.map((p, i) => html`<circle cx=${x(i)} cy=${y(p.valeur)} r="2.6" fill=${p.provisoire ? 'var(--panel)' : 'currentColor'} stroke="currentColor" stroke-width="1.2"><title>${p.annee} : ${fmt(p.valeur)}${p.provisoire ? ' (provisoire)' : ''}</title></circle>`)}
-  </svg>`;
-}
+// Petit graphique de la série : src/interface/courbe.js (version 0.42.0).
+export { Courbe };
 
 const pastille = statut => statut ? html`<span class=${'hf-statut ' + statut}>${LIBELLES_STATUT[statut]}</span>` : null;
 
@@ -499,7 +494,7 @@ function Perspective({ p }) {
       ${p.lignes.map(l => html`<div class="hf-perspective-ligne" data-ratio=${l.id}>
         <dt>${l.libelle}</dt>
         <dd>
-          ${l.serie ? html`<${Courbe} serie=${l.serie} />` : null}
+          ${l.serie ? html`<${Courbe} serie=${l.serie} statut=${l.statutSerie} />` : null}
           <span class="hf-num">${l.texte}</span> ${pastille(l.statut)}
           ${l.note ? html`<div class="hf-perspective-note">${l.note}</div>` : null}
         </dd>
