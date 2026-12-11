@@ -66,6 +66,23 @@ export const FILTRES_FINANCEUR = ['secu', 'amc', 'menages'];
 export const FILTRES_DESTINATION = ['salaires', 'revenus', 'charges', 'biens', 'prelevements'];
 const DETAILS = ['fin', 'off', 'dest'];
 
+// Année dont les montants sont affichés : l'année choisie, sauf dans la vue
+// « Pathologies » quand la cartographie ne la publie pas (dernière année
+// publiée qui la précède, src/pathologies.js).
+export function anneeDesDonnees(modele, perimetre, annee) {
+  return perimetre === 'pathologies' && modele.PATHOLOGIES ? modele.PATHOLOGIES.annee(annee) : annee;
+}
+
+// Peut-on comparer l'année affichée à cette année de référence ? Une année
+// publiée du périmètre, distincte de celle dont les montants sont affichés
+// (en Pathologies, 2025 s'affiche avec les montants de 2024 : comparer 2024 à
+// 2025 reviendrait à comparer la vue à elle-même).
+export function comparaisonPossible(modele, perimetre, annee, reference) {
+  if (reference == null || !modele.YEARS[reference]) return false;
+  if (perimetre === 'pathologies' && modele.PATHOLOGIES && !modele.PATHOLOGIES.annees().includes(+reference)) return false;
+  return +reference !== anneeDesDonnees(modele, perimetre, +annee);
+}
+
 // Vue par défaut.
 export function etatParDefaut(modele) {
   return {
@@ -215,7 +232,7 @@ export function lireEtat(chaine, modele, parcours = [], organismes = []) {
   // mode intégrable (version 0.41.0) : le seul diagramme, pour un <iframe>
   if (p.get('integre') === '1') e.integre = true;
   const comparer = p.get('comparer');
-  if (comparer && annees.includes(comparer) && +comparer !== e.year) e.comparer = +comparer;
+  if (comparer && annees.includes(comparer) && comparaisonPossible(modele, e.perimetre, e.year, +comparer)) e.comparer = +comparer;
   // période de lecture de l'évolution (fiche : taux de croissance annuel moyen), « 2022-2025 »
   const periode = /^(\d{4})-(\d{4})$/.exec(p.get('periode') || '');
   if (periode && annees.includes(periode[1]) && annees.includes(periode[2]) && +periode[1] < +periode[2]) e.periode = { de: +periode[1], a: +periode[2] };

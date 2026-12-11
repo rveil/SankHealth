@@ -135,11 +135,15 @@ export function serieCsbm(modele, donnees) {
 // Mise en page « squarified » (Bruls, Huizing, van Wijk) dans un rectangle
 // largeur × hauteur ; surfaces proportionnelles aux valeurs.
 export function squarifier(elements, largeur, hauteur) {
-  const total = elements.reduce((s, e) => s + e.valeur, 0);
-  if (!total) return [];
+  // une valeur nulle ou négative n'a pas de surface : la mise en page (division
+  // par la surface d'une rangée) donnerait NaN ; sa tuile est ramenée à un point
+  const surfaceNulle = elements.filter(e => !(e.valeur > 0)).map(e => ({ ...e, x: largeur, y: hauteur, w: 0, h: 0 }));
+  const positifs = elements.filter(e => e.valeur > 0);
+  const total = positifs.reduce((s, e) => s + e.valeur, 0);
+  if (!total) return surfaceNulle;
   const k = largeur * hauteur / total;
   const sortie = [];
-  let reste = elements.slice().sort((a, b) => b.valeur - a.valeur);
+  let reste = positifs.sort((a, b) => b.valeur - a.valeur);
   let x = 0, y = 0, w = largeur, h = hauteur;
   const pire = (rangee, cote) => {
     const s = rangee.reduce((t, e) => t + e.valeur * k, 0);
@@ -162,7 +166,7 @@ export function squarifier(elements, largeur, hauteur) {
       y += ch; h -= ch;
     }
   }
-  return sortie;
+  return sortie.concat(surfaceNulle);
 }
 
 export function depensesPubliques(modele, donnees, annee) {

@@ -2,6 +2,17 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.47.1 — 11 décembre 2026
+
+Vérification d’ensemble de la version 0.47.0 par six sessions de contrôle (rapports dans `docs/controles/2026-12-11-*.md`).
+
+- **Chiffres** : aucune valeur fausse ; agrégats, pathologies, contexte, PIB et population conformes ; tous les bouclages de 2021 à 2025 tiennent ; les scripts d’import reproduisent les données à l’identique.
+- **Sources** : 213 empreintes conformes ; deux éditions plus récentes repérées (comptes détaillés des organismes complémentaires avec 2025, Insee Ésane 2024).
+- **Affichage et accessibilité** : 340 états, aucune violation axe-core, aucune erreur de console, aucun défilement horizontal ; 16 constats, surtout tailles de texte et de cibles au téléphone.
+- **Parcours et Explorer** : réponses égales au recalcul pour 2021 à 2025, 145 liens partagés rouverts à l’identique ; cinq défauts de rédaction ou d’affichage relevés.
+- **Corrections appliquées** : comparaison d’années refusée en vue Pathologies quand elle égale l’année affichée ; treemap sans tuile vide en cas de fonction nulle ; dépendance circulaire du code retirée (avec tests) ; typographie (espaces insécables, apostrophes, guillemets) et majuscule de la note du périmètre Pathologies.
+- **À valider par l’auteur** : décisions proposées par les six rapports (questions posées le 11 décembre 2026).
+
 ## 0.47.0 — 11 décembre 2026
 
 Bandeau enrichi (lot 6, `docs/lots/lot-6-bandeau.md`).
