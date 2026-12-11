@@ -14,7 +14,7 @@ import { html } from './html.js';
 import { fmt, fmtPrecis, fmtEcart, pct, pctEcart } from '../format.js';
 import { LIBELLES_STATUT } from '../statut.js';
 import { LIBELLES_TYPE, PREFIXE_ORGANISME, ficheOrganisme } from '../organismes.js';
-import { Courbe } from './fiche.js';
+import { Courbe } from './courbe.js';
 import { regrouperVerifications } from '../sources-methodes.js';
 import { listerEnregistrements } from '../donnees.js';
 

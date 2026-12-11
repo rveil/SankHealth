@@ -44,3 +44,22 @@ test('treemap : une valeur nulle ou négative donne une tuile sans surface, jama
   assert.equal(surface('d'), 0);
   assert.deepEqual(squarifier([{ id: 'z', valeur: 0 }], 100, 50).map(x => [x.w, x.h]), [[0, 0]]);
 });
+
+test('modules de src/ : aucune dépendance circulaire', async () => {
+  const fs = await import('node:fs'), path = await import('node:path');
+  const { RACINE } = await import('./aides.mjs');
+  const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
+  const fichiers = walk(path.join(RACINE, 'src')).filter(f => f.endsWith('.js'));
+  const importe = f => [...fs.readFileSync(f, 'utf8').matchAll(/(?:from|import\()\s*['"](\.[^'"]+)['"]/g)].map(m => path.resolve(path.dirname(f), m[1]));
+  const etat = new Map(), cycles = [];
+  const visiter = (f, pile) => {
+    etat.set(f, 1); pile.push(f);
+    for (const g of importe(f)) {
+      if (etat.get(g) === 1) cycles.push(pile.slice(pile.indexOf(g)).concat(g).map(x => path.relative(RACINE, x)).join(' → '));
+      else if (!etat.has(g)) visiter(g, pile);
+    }
+    pile.pop(); etat.set(f, 2);
+  };
+  for (const f of fichiers) if (!etat.has(f)) visiter(f, []);
+  assert.deepEqual(cycles, []);
+});
