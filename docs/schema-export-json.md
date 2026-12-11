@@ -1,0 +1,51 @@
+# Export JSON : schéma du jeu de données
+
+Le menu « Partager » propose « Exporter le jeu de données en JSON » : un seul fichier, `sankhealth-donnees-<version>.json`, qui reprend les données du site avec, pour chaque chiffre, son statut, sa source et sa date de contrôle. Il est indépendant de la vue affichée et se génère dans le navigateur, sans serveur (`src/export-donnees.js`, `jeuDeDonnees`). Ce document décrit la version 1 du schéma ; toute modification incompatible incrémente `schema.version`.
+
+## Structure du fichier
+
+| Clé | Contenu |
+|---|---|
+| `schema` | `nom` (« sankhealth-donnees »), `version` (entier, version 1 du schéma) et `documentation` (ce document). |
+| `site` | `titre`, `version` et `mise_a_jour` du site (AAAA-MM-JJ), `adresse` du site, `citation` recommandée. |
+| `exporte_le` | Date de l'export (AAAA-MM-JJ) ; `null` si elle n'est pas fournie. |
+| `fichiers` | Liste ordonnée des fichiers de données repris sous `donnees`. |
+| `donnees` | Un objet par fichier de données du dépôt (`data/<nom>.json`), tel que le site le lit, sans transformation. |
+
+## Fichiers repris sous `donnees`
+
+| Fichier | Contenu |
+|---|---|
+| `sources` | Registre des sources : libellé, organisme, titre, édition, adresse, dates de consultation. Chaque chiffre y renvoie par un identifiant. |
+| `agregats` | Agrégats publiés par année : CSBM, DCSi et leur financement par financeur, ONDAM réalisé et sous-objectifs. |
+| `consommation` | Bloc consommation (financeur → poste → offreur) : financeurs, offreurs, financement par année et par financeur, postes hors CSBM, sous-objectifs de l'ONDAM. |
+| `emploi` | Bloc emploi des ressources : destinations, profils d'emploi des offreurs, intermédiaires, clés de répartition. |
+| `organismes` | Lecture par organisme : régimes, caisses, familles d'organismes complémentaires, catégories d'établissements, dans leur champ d'origine. |
+| `nomenclature` | Catégories d'offreurs, familles de destinations, nœuds d'écart, périmètres, professions. Pas de chiffre. |
+| `perspective` | Données de mise en perspective : population, PIB, effectifs de professionnels. |
+| `ecarts` | Écarts et incohérences connus : constat, hypothèses, vérification nécessaire, sources. |
+
+Ne sont pas repris : les textes de l'interface (`textes`), les parcours guidés (`parcours`) et les synonymes de la recherche (`recherche`), qui ne portent aucun chiffre.
+
+## L'enregistrement chiffré
+
+Tout chiffre est porté par un enregistrement : un objet qui contient un champ `statut`. La forme détaillée est celle de `docs/architecture.md`, § 3.2 ; en résumé :
+
+| Champ | Contenu |
+|---|---|
+| `valeur`, `valeurs` ou `par_annee` | Un nombre ; une série `{ clé: nombre }` ; ou une série par année `{ "AAAA": { clé: nombre } }`. |
+| `unite` | `Md€` ou `part` (fraction de 1 : 0,948 = 94,8 %). |
+| `annee` | Année à laquelle se rapporte la valeur ; `null` pour une série `par_annee`. |
+| `statut` | `officiel` (repris d'une publication), `calcule` (dérivé de chiffres officiels par une règle décrite dans `methode`) ou `estime` (hypothèse de l'auteur). |
+| `source` | Identifiant dans `sources` ; `prototype` désigne les valeurs reprises du prototype d'origine sans source documentée. |
+| `reference` | Localisation précise dans la source (tableau, fiche, page du PDF). Chaîne vide tant qu'elle n'est pas établie. |
+| `date_controle` | Date (AAAA-MM-JJ) à laquelle la valeur a été confrontée à sa source ; `null` tant que ce n'est pas fait. |
+| `methode`, `note` | Comment la valeur a été obtenue ; réserve éventuelle. |
+| `fourchette` | Bornes d'une estimation : `[bas, haut]` pour une `valeur`, `{ clé: [bas, haut] }` pour une série. |
+| `verifications` | Sources qui servent à vérifier la valeur sans y entrer. |
+
+Pour utiliser le fichier : parcourir `donnees` et retenir tout objet qui contient `statut` ; la clé `source` renvoie à `donnees.sources.sources`. Les montants sont en milliards d'euros courants (`Md€`) sauf indication de `unite`.
+
+## Autres exports du site
+
+Le CSV et le classeur Excel portent la vue affichée (nœuds et flux, avec statut, date de contrôle et sources) ; le classeur ajoute les séries par année, le registre des sources, les écarts et un onglet « Lisez-moi » (périmètre, année, réglages, date, version, citation). Le JSON est le seul export du jeu de données entier.

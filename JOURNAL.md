@@ -2,6 +2,40 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.42.0 — 11 décembre 2026
+
+Honoraires par professionnel libéral (lot 4 de la feuille de route ; note de faisabilité `docs/recherche/specialites.md`).
+
+- **Fiches** des spécialités et des professions libérales (21 fiches) : honoraires versés par l’Assurance Maladie (data.ameli, dépassements compris, perçus en cabinet et en clinique) divisés par l’effectif des libéraux exclusifs et mixtes de la même source, au 31 décembre, de 2021 à 2025, statut « calculé ». Les infirmiers ont désormais un ratio ; les chirurgiens-dentistes en ont deux (omnipraticiens, orthodontie).
+- **Fiche « Médecins spécialistes »** : tableau de 23 spécialités (honoraires, effectif libéral, honoraires par praticien), dans l’ordre alphabétique.
+- **Mentions** : « honoraires, pas un revenu ; champ différent du montant du bloc » ; « plateau technique » pour la radiothérapie, la radiologie, la médecine nucléaire, l’anatomopathologie et l’orthodontie. Pédicures-podologues exclus (rupture de série en 2025, non expliquée).
+- **Ratio par professionnel existant** des spécialistes et de l’ensemble des médecins : conservé, avec une note sur les honoraires perçus en clinique, qu’il ne comprend pas (comptés avec les cliniques dans la CSBM) ; même précision dans « Sources et méthodes ».
+- **Sources** : nouvelle source `ameli_demographie_liberaux` ; consultation du 8 décembre 2026 ajoutée à `ameli_honoraires`.
+- **Tests** : valeurs égales aux extraits de data.ameli, calcul, regroupements, mentions, tableau réservé aux spécialistes, fiches à quatre tailles d’écran.
+- **À valider par l’auteur** : mention « plateau technique » étendue à la médecine nucléaire et à l’anatomopathologie ; note « clinique » aussi sous le ratio de l’ensemble des médecins ; aucune ligne pour la chirurgie orthopédique (la source ne donne que l’ensemble des chirurgiens).
+
+## 0.41.1 — 11 décembre 2026
+
+Dépenses par pathologie, lot 5, phase 2 : données et calcul seulement (site inchangé : le fichier n’est pas encore chargé).
+
+- **Données** : extrait complet de 2021 à 2024 de la cartographie des pathologies et des dépenses de l’Assurance Maladie (data.ameli.fr, jeu « depenses », version du 6 juillet 2026, licence ODbL), importé dans `data/pathologies.json` : 79 groupes et le total, 27 postes de l’Assurance Maladie regroupés en 18 postes, effectifs de patients ; source `ameli_cartographie`.
+- **Calcul** : module `src/pathologies.js` (graphe groupes › grands postes › postes, fiche d’un groupe avec dépense affectée par patient, rapprochement avec l’ONDAM réalisé et avec la part Sécurité sociale de la CSBM) ; 20 tests (additivité des montants à tous les niveaux, non-additivité des patients, rapprochement de 2021 à 2024).
+- **Correction** : `docs/recherche/data-ameli.md` § 3.10, les montants sont exclusifs entre les groupes, les patients non.
+- **À valider par l’auteur** : document de méthode d’affectation des dépenses de l’Assurance Maladie à fournir (règle de répartition des dépenses non spécifiques marquée « supposée ») ; clause de partage de la licence ODbL à soumettre au juriste ; rattachement de l’invalidité, des rentes AT-MP et des indemnités journalières maternité au hors-champ de l’ONDAM.
+
+## 0.41.0 — 11 décembre 2026
+
+Exports (lot 1 de la feuille de route, `docs/lots/lot-1-exports.md`).
+
+- **Classeur Excel de la vue** : six onglets (Lisez-moi, Flux, Nœuds, Séries 2021 à la dernière année avec statut, Sources, Écarts), totaux égaux au diagramme.
+- **Jeu de données complet en JSON**, avec ses métadonnées (statut, source, date de contrôle) ; schéma documenté dans `docs/schema-export-json.md`.
+- **Impression** de la vue (une page A4 paysage) et de la fiche d’un nœud (portrait) ; « Enregistrer en PDF » passe par l’impression du navigateur.
+- **Mode intégrable** (`?integre=1`) : le seul diagramme, avec le lien vers le site et la citation ; code `<iframe>` dans « Partager ». Survol seul, sans fiche ni zoom.
+- **Images PNG et SVG** recadrées sur le dessin : marge régulière, titre (vue, périmètre, année, filtres, comparaison), pied renvoyé à la ligne dans la largeur.
+- **Bibliothèque embarquée** : SheetJS 0.18.5 dans `vendor/xlsx/`, chargée au clic seulement ; le site n’appelle toujours aucun service extérieur. Sa faille connue (CVE-2023-30533) touche la lecture de fichiers, que le site ne fait pas. Le test des domaines tiers admet, pour ce seul fichier, une liste figée d’identifiants d’espaces de noms XML jamais chargés (autorisation de l’auteur du 10 décembre 2026).
+- **Tests** : onglets et totaux pour chaque périmètre et année, relecture du fichier produit, JSON complet, impression, mode intégrable et menu « Partager » à quatre tailles, images cadrées sur neuf cas, empreinte de la bibliothèque.
+- **À valider par l’auteur** : contenu des onglets du classeur (colonnes de « Séries », onglet « Écarts » en texte brut).
+
 ## 0.40.0 — 10 décembre 2026
 
 Régimes d’assurance maladie en vue financière, à la demande de l’auteur (`docs/recherche/regimes-puma.md`). Total de la Sécurité sociale inchangé chaque année.
