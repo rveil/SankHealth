@@ -294,7 +294,11 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
       await page.mouse.move(boite.x + 130, boite.y + 90, { steps: 5 });
       await page.mouse.up();
       const { px, py } = await transformation();
-      assert.ok(Math.abs(px - 100) < 1 && Math.abs(py - 50) < 1, `translation ${px}, ${py}`);
+      // translation en unités du dessin : le déplacement à l'écran (100 × 50 px)
+      // divisé par l'échelle d'affichage du SVG (1 depuis l'origine à 1440 × 900 ;
+      // un peu plus depuis la ligne « part du PIB · par habitant » du bandeau, 0.47.0)
+      const k = await page.evaluate(() => { const s = document.querySelector('.hf-diagramme svg'); return s.viewBox.baseVal.width / s.getBoundingClientRect().width; });
+      assert.ok(Math.abs(px - 100 * k) < 1 && Math.abs(py - 50 * k) < 1, `translation ${px}, ${py} (échelle ${k})`);
       await page.getByRole('button', { name: /Réinitialiser/ }).click();
     });
 

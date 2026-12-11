@@ -29,6 +29,20 @@ const LIBELLES_PERSPECTIVE = {
   effectifs_liberaux: 'Effectifs de professionnels libéraux par spécialité (mise en perspective)',
 };
 
+// Enregistrements de data/contexte.json (fenêtres « i » du bandeau).
+const LIBELLES_CONTEXTE = {
+  'cofog.depenses': 'Dépenses des administrations publiques par fonction (COFOG)',
+  'international.part_pib': 'Dépense courante de santé en % du PIB, par pays',
+  'deciles.rac_amo_euros': 'Reste à charge après assurance maladie obligatoire, par décile de niveau de vie',
+  'deciles.rac_amc_euros': 'Reste à charge après complémentaire, par décile de niveau de vie',
+  'deciles.primes_revenu': 'Primes des complémentaires en % du revenu, par décile de niveau de vie',
+  'deciles.rac_amc_revenu': 'Reste à charge après complémentaire en % du revenu, par décile de niveau de vie',
+  'deciles.effort_total': 'Effort total pour la santé en % du revenu, par dixième de taux d’effort',
+  'balance.echanges': 'Échanges extérieurs de produits de santé',
+  'balance.total': 'Échanges extérieurs de biens, total',
+  'balance.reperes': 'Échanges extérieurs de produits de santé : repères de 2000 et 2010',
+};
+
 // Libellé lisible d'un identifiant (« salaires_hospitaliers » → « salaires hospitaliers »).
 const humaniser = id => id.replace(/_/g, ' ').replace(/\bmedicaux\b/g, 'médicaux');
 
@@ -93,6 +107,8 @@ export const DESCRIPTEURS = {
     const rubrique = { montants: 'Dépenses affectées par poste', total: 'Dépenses affectées', patients: 'Patients' }[p[1] === 'total' ? p[2] : p[3]];
     return { libelle: `${rubrique || 'Cartographie'} : ${g.court || g.libelle}`, annee: null };
   },
+  // Graphiques de contexte des fenêtres « i » du bandeau (lot 6, version 0.47.0).
+  contexte: p => ({ libelle: LIBELLES_CONTEXTE[`${p[1]}.${p[2]}`] || `Contexte : ${humaniser(p[1])}, ${humaniser(p[2] || '')}`, annee: null }),
 };
 
 // Fichiers couverts par la page (dérivés des descripteurs).
@@ -114,9 +130,10 @@ export function verificationsDe(enr) {
 }
 
 // Enregistrements des fichiers du diagramme : [{ chemin, enr }]. La vue
-// « Pathologies » (version 0.46.0), à part, a sa propre ligne de sources.
+// « Pathologies » (version 0.46.0), à part, a sa propre ligne de sources ; les
+// données de contexte des fenêtres « i » (version 0.47.0) ne sont pas dans le diagramme.
 function enregistrementsDuDiagramme(donnees) {
-  return FICHIERS_CHIFFRES.filter(f => donnees[f] && f !== 'pathologies').flatMap(f => listerEnregistrements(donnees[f], f));
+  return FICHIERS_CHIFFRES.filter(f => donnees[f] && f !== 'pathologies' && f !== 'contexte').flatMap(f => listerEnregistrements(donnees[f], f));
 }
 
 // Nom court d'un organisme du registre (« organismes »), sinon son nom.

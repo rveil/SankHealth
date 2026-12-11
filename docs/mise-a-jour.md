@@ -50,6 +50,17 @@ Chaque été (juillet), l'Assurance Maladie publie une nouvelle version de la ca
 4. Relire le document de méthode d'affectation s'il a été mis à jour (source `ameli_cartographie_methode`, `sources/ameli-cartographie/`) et, au besoin, les champs `affectation`, `soins_courants` et `precaution` des postes.
 5. Le rapprochement avec l'ONDAM et la CSBM se recalcule seul à partir de `data/agregats.json` ; relire la note `docs/recherche/pathologies.md` (§ 7) si l'écart change d'ordre de grandeur.
 
+## 3 septies. Graphiques de contexte des fenêtres « i » (bandeau)
+
+`data/contexte.json` est écrit par `outils/importer-contexte.mjs` à partir de quatre extraits de `sources/` ; chacun a son calendrier. À chaque mise à jour : refaire l'extrait, mettre à jour son empreinte dans son LISEZMOI et dans `tests/contexte.test.mjs`, l'entrée du registre (`data/sources.json` : édition, date de consultation) et `DATE_CONTROLE` dans le script, puis lancer `node outils/importer-contexte.mjs --ecrire` et `node --test`.
+
+1. **Insee, dépenses des administrations publiques par fonction** (tableau 3.301, `insee_cofog_2026`) : publication annuelle (comptes nationaux, fin d'année). Refaire `sources/insee/cofog-t3301-niveau1-1995-2025.csv` (total et fonctions GF01 à GF10) ; ajouter l'année nouvelle à `ANNEES_SITE` du script quand le site l'affiche.
+2. **DREES, comparaisons internationales** (panorama « Les dépenses de santé », fiche des comparaisons internationales, `drees_cns2026_panorama`) : chaque automne. Prendre de préférence le tableur de la fiche ; à défaut, relever le graphique dans le PDF (`sources/drees-etat/extraire-fiche29-graphique3.py`, à adapter : page, couleurs, échelle) et contrôler sur les valeurs citées dans le texte. La France doit égaler la DCSi rapportée au PIB par le site (test).
+3. **DREES, reste à charge par décile** (panorama « La complémentaire santé », `drees_complementaire_2026`) : édition irrégulière, une seule année de microsimulation. Remplacer toutes les valeurs (les éditions ne se raccordent pas) ; les fichiers XLSX des fiches, s'ils sont disponibles, remplacent la lecture du graphique.
+4. **Douanes** (`dgddi_historique_a129`) : séries annuelles A129 de lekiosque.finances.gouv.fr (« Les données A129 », données agrégées), mises à jour chaque mois ; reprendre l'archive après la publication des résultats annuels (février). Les repères de 2000 et 2010 (`dgddi_comex_2025`) ne changent pas.
+
+Le schéma d'emboîtement, la ligne « part du PIB · par habitant » et le graphique de la CSBM se recalculent seuls à partir de `data/agregats.json`, `data/consommation.json` et `data/perspective.json`.
+
 ## 3 ter. Écarts et incohérences, sources de vérification
 
 À chaque nouvelle publication, relire `data/ecarts.json` (page « Écarts et incohérences ») : un écart expliqué par la nouvelle source sort du fichier (ou change de rubrique), une donnée enfin publiée sort de la rubrique « Données non disponibles en ligne ». Les montants repris d'un autre fichier (`reprend`) font échouer le test `ecarts` dès que leur valeur change : mettre à jour le montant et relire le constat. Une nouvelle source du registre déclare son organisme dans `organismes` (nom harmonisé et forme courte) ; la ligne « Sources » du diagramme se met à jour d'elle-même. Un contrôle ou un rapprochement fait avec une autre source que la source initiale s'inscrit dans le champ `verifications` de l'enregistrement (dans les scripts d'import pour `organismes.json` et les modes de rémunération) ; ne jamais y porter un contrôle qui n'a pas été fait.

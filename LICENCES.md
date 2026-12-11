@@ -24,3 +24,4 @@
 
 - Données issues de data.ameli.fr (Assurance Maladie : cartographie des pathologies et des dépenses, honoraires et effectifs des professionnels libéraux), sous licence ODbL : « Contient des informations de data.ameli.fr (Assurance Maladie), disponibles sous licence ODbL. »
 - Données sous Licence Ouverte (DREES, Insee, douanes, etc.) : source et date de dernière mise à jour, données dans le registre `data/sources.json` et la page « Sources et méthodes ».
+- Comparaison internationale de la dépense courante de santé (fenêtre « i » de la DCSi, version 0.47.0) : valeurs de la DREES (fiche des comparaisons internationales du panorama « Les dépenses de santé »), qui reprend pour les autres pays les données de l’OCDE, d’Eurostat et de l’OMS (système international des comptes de la santé), réutilisables sous CC BY 4.0 avec mention de la source ; la fenêtre cite la DREES et ces trois organismes.

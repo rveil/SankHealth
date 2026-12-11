@@ -1,0 +1,548 @@
+{
+  "description": "Données de contexte des fenêtres « i » du bandeau (lot 6) : dépenses publiques par fonction (Insee, COFOG), dépense courante de santé en % du PIB par pays (DREES, fiche 29), reste à charge et primes par décile de niveau de vie (DREES, Ines-Omar 2023), échanges extérieurs de produits de santé (douanes). Produit par outils/importer-contexte.mjs à partir des extraits de sources/ ; chaque série est un enregistrement chiffré. Les graphiques de la CSBM et le schéma d’emboîtement lisent data/agregats.json et le modèle.",
+  "cofog": {
+    "fonctions": [
+      {
+        "id": "GF01",
+        "libelle": "Services généraux des administrations publiques",
+        "court": "Services généraux"
+      },
+      {"id": "GF02", "libelle": "Défense", "court": "Défense"},
+      {"id": "GF03", "libelle": "Ordre et sécurité publics", "court": "Ordre et sécurité"},
+      {"id": "GF04", "libelle": "Affaires économiques", "court": "Économie"},
+      {"id": "GF05", "libelle": "Protection de l'environnement", "court": "Environnement"},
+      {
+        "id": "GF06",
+        "libelle": "Logements et équipements collectifs",
+        "court": "Logement, équipements collectifs"
+      },
+      {"id": "GF07", "libelle": "Santé", "court": "Santé"},
+      {"id": "GF08", "libelle": "Loisirs, culture et culte", "court": "Loisirs, culture et culte"},
+      {"id": "GF09", "libelle": "Enseignement", "court": "Enseignement"},
+      {"id": "GF10", "libelle": "Protection sociale", "court": "Protection sociale"}
+    ],
+    "depenses": {
+      "par_annee": {
+        "2021": {
+          "total": 1491.381,
+          "GF01": 152.71,
+          "GF02": 43.309,
+          "GF03": 42.776,
+          "GF04": 177.419,
+          "GF05": 24.57,
+          "GF06": 30.017,
+          "GF07": 234.725,
+          "GF08": 36.149,
+          "GF09": 127.072,
+          "GF10": 622.635
+        },
+        "2022": {
+          "total": 1550.332,
+          "GF01": 173.222,
+          "GF02": 47.675,
+          "GF03": 45.475,
+          "GF04": 179.789,
+          "GF05": 27.163,
+          "GF06": 31.724,
+          "GF07": 240.773,
+          "GF08": 38.465,
+          "GF09": 134.017,
+          "GF10": 632.03
+        },
+        "2023": {
+          "total": 1608.137,
+          "GF01": 174.86,
+          "GF02": 51.3,
+          "GF03": 48.719,
+          "GF04": 177.469,
+          "GF05": 28.956,
+          "GF06": 35.712,
+          "GF07": 248.898,
+          "GF08": 41.482,
+          "GF09": 141.235,
+          "GF10": 659.508
+        },
+        "2024": {
+          "total": 1672.59,
+          "GF01": 181.377,
+          "GF02": 54.143,
+          "GF03": 52.431,
+          "GF04": 167.728,
+          "GF05": 30.461,
+          "GF06": 40.251,
+          "GF07": 258.027,
+          "GF08": 43.894,
+          "GF09": 148.802,
+          "GF10": 695.476
+        },
+        "2025": {
+          "total": 1714.112,
+          "GF01": 187.978,
+          "GF02": 56.659,
+          "GF03": 53.124,
+          "GF04": 168.806,
+          "GF05": 29.409,
+          "GF06": 42.368,
+          "GF07": 267.609,
+          "GF08": 43.577,
+          "GF09": 149.583,
+          "GF10": 714.999
+        }
+      },
+      "unite": "Md€",
+      "annee": null,
+      "statut": "officiel",
+      "source": "insee_cofog_2026",
+      "reference": "Tableau 3.301 « Dépenses des administrations publiques (S13) ventilées par fonction » (fichier T_3301_fr.xlsx, feuille T_3301), opération OTE « Total des dépenses des administrations publiques », total (_Z) et fonctions GF01 à GF10.",
+      "date_controle": "2026-12-11",
+      "provisoires": ["2025"],
+      "note": "Dépenses consolidées (hors dépenses à l’intérieur du sous-secteur), en euros courants ; 2024 semi-définitif, 2025 provisoire. Les indemnités journalières et l’invalidité sont en protection sociale (10.1), la perte d’autonomie des personnes âgées en 10.2 (fiche méthodologique COFOG de l’Insee, février 2025)."
+    }
+  },
+  "international": {
+    "pays": [
+      {"id": "DE", "libelle": "Allemagne", "zone": "Nord-Ouest"},
+      {"id": "AT", "libelle": "Autriche", "zone": "Nord-Ouest"},
+      {"id": "FR", "libelle": "France", "zone": "Nord-Ouest"},
+      {"id": "BE", "libelle": "Belgique", "zone": "Nord-Ouest"},
+      {"id": "SE", "libelle": "Suède", "zone": "Nord-Ouest"},
+      {"id": "FI", "libelle": "Finlande", "zone": "Nord-Ouest"},
+      {"id": "NL", "libelle": "Pays-Bas", "zone": "Nord-Ouest"},
+      {"id": "DK", "libelle": "Danemark", "zone": "Nord-Ouest"},
+      {"id": "IE", "libelle": "Irlande", "zone": "Nord-Ouest"},
+      {"id": "LU", "libelle": "Luxembourg", "zone": "Nord-Ouest"},
+      {"id": "PT", "libelle": "Portugal", "zone": "Sud"},
+      {"id": "ES", "libelle": "Espagne", "zone": "Sud"},
+      {"id": "IT", "libelle": "Italie", "zone": "Sud"},
+      {"id": "GR", "libelle": "Grèce", "zone": "Sud"},
+      {"id": "CY", "libelle": "Chypre", "zone": "Sud"},
+      {"id": "SI", "libelle": "Slovénie", "zone": "Est"},
+      {"id": "CZ", "libelle": "Tchéquie", "zone": "Est"},
+      {"id": "PL", "libelle": "Pologne", "zone": "Est"},
+      {"id": "LV", "libelle": "Lettonie", "zone": "Est"},
+      {"id": "SK", "libelle": "Slovaquie", "zone": "Est"},
+      {"id": "EE", "libelle": "Estonie", "zone": "Est"},
+      {"id": "LT", "libelle": "Lituanie", "zone": "Est"},
+      {"id": "HU", "libelle": "Hongrie", "zone": "Est"},
+      {"id": "BG", "libelle": "Bulgarie", "zone": "Est"},
+      {"id": "HR", "libelle": "Croatie", "zone": "Est"},
+      {"id": "RO", "libelle": "Roumanie", "zone": "Est"},
+      {"id": "US", "libelle": "États-Unis", "zone": "Hors UE"},
+      {"id": "CH", "libelle": "Suisse", "zone": "Hors UE"},
+      {"id": "CA", "libelle": "Canada", "zone": "Hors UE"},
+      {"id": "UK", "libelle": "Royaume-Uni", "zone": "Hors UE"},
+      {"id": "JP", "libelle": "Japon", "zone": "Hors UE"},
+      {"id": "NO", "libelle": "Norvège", "zone": "Hors UE"},
+      {"id": "IS", "libelle": "Islande", "zone": "Hors UE"},
+      {"id": "UE", "libelle": "Union européenne", "zone": "Ensemble"}
+    ],
+    "part_pib": {
+      "par_annee": {
+        "2024": {
+          "DE": 12.2,
+          "AT": 11.69,
+          "FR": 11.64,
+          "BE": 11.07,
+          "SE": 11.16,
+          "FI": 10.68,
+          "NL": 10.11,
+          "DK": 9.58,
+          "IE": 6.46,
+          "LU": 5.74,
+          "PT": 10.2,
+          "ES": 9,
+          "IT": 8.45,
+          "GR": 8.38,
+          "CY": 8,
+          "SI": 9.29,
+          "CZ": 8.64,
+          "PL": 7.83,
+          "LV": 8.07,
+          "SK": 7.97,
+          "EE": 7.95,
+          "LT": 7.61,
+          "HU": 6.46,
+          "BG": 8.52,
+          "HR": 7.54,
+          "RO": 6.15,
+          "US": 17.19,
+          "CH": 11.38,
+          "CA": 11.52,
+          "UK": 11.09,
+          "JP": 10.3,
+          "NO": 9.24,
+          "IS": 9.17,
+          "UE": 10.2
+        },
+        "2025": {
+          "DE": 12.72,
+          "AT": 11.93,
+          "FR": 11.81,
+          "BE": 11.18,
+          "SE": 10.9,
+          "FI": 10.58,
+          "NL": 10.18,
+          "DK": 9.58,
+          "IE": 6.43,
+          "LU": 5.9,
+          "PT": 10.39,
+          "ES": 8.86,
+          "IT": 8.42,
+          "GR": 8.23,
+          "SI": 9.67,
+          "CZ": 8.93,
+          "PL": 8.88,
+          "LV": 8.52,
+          "SK": 8.09,
+          "EE": 8.06,
+          "LT": 7.63,
+          "HU": 6.53,
+          "US": 17.59,
+          "CH": 11.59,
+          "CA": 11.47,
+          "UK": 11.38,
+          "JP": 10.08,
+          "NO": 9.34,
+          "IS": 9.17,
+          "UE": 10.49
+        }
+      },
+      "unite": "% du PIB",
+      "annee": null,
+      "statut": "calcule",
+      "source": "drees_cns2026_panorama",
+      "reference": "Fiche 29 « Comparaisons internationales de la dépense courante de santé en 2024 et 2025 », graphique 3 « DCSi en 2024 et 2025 », p. 187 de l’ouvrage (p. 189 du PDF).",
+      "date_controle": "2026-12-11",
+      "provisoires": ["2025"],
+      "methode": "Le graphique ne porte pas d’étiquettes : hauteur des barres (2025) et position des losanges (2024) lues dans la géométrie du PDF, rapportées au quadrillage (script sources/drees-etat/extraire-fiche29-graphique3.py), à environ 0,02 point près. Contrôles : valeurs citées dans le texte de la fiche retrouvées (France 11,8 % en 2025, États-Unis 17,6 %, Allemagne 12,7 %, UE 10,5 %) ; France 2024 égale à la DCSi rapportée au PIB par le site.",
+      "note": "DREES (comptes de la santé) pour la France ; OCDE, Eurostat et OMS (système international des comptes de la santé, SHA) pour les autres pays. 2025 : estimations provisoires, projetées par l’OCDE pour les pays qui n’en ont pas transmis. Moyenne de l’UE calculée sur les pays disponibles (Malte absente). Bulgarie, Chypre, Croatie et Roumanie : pas de donnée 2025."
+    }
+  },
+  "deciles": {
+    "categories": ["D1", "D2", "D3", "D4", "D5", "D6", "D7", "D8", "D9", "D10", "ensemble"],
+    "rac_amo_euros": {
+      "valeurs": {
+        "ensemble": 612,
+        "D1": 502,
+        "D2": 506,
+        "D3": 554,
+        "D4": 540,
+        "D5": 605,
+        "D6": 648,
+        "D7": 646,
+        "D8": 654,
+        "D9": 669,
+        "D10": 799
+      },
+      "unite": "€ par personne",
+      "statut": "officiel",
+      "annee": 2023,
+      "source": "drees_complementaire_2026",
+      "date_controle": "2026-12-11",
+      "reference": "Fiche 14, graphique 1 « Reste à charge après remboursement par l’assurance maladie obligatoire et complémentaire, selon le niveau de vie », série « RAC AMO », p. 104 (valeurs étiquetées).",
+      "note": "Ines-Omar 2023 : France métropolitaine, ménages ordinaires ; dépense de santé individualisable et présentée au remboursement de l’assurance maladie obligatoire."
+    },
+    "rac_amc_euros": {
+      "valeurs": {
+        "ensemble": 146,
+        "D1": 80,
+        "D2": 105,
+        "D3": 120,
+        "D4": 122,
+        "D5": 131,
+        "D6": 153,
+        "D7": 155,
+        "D8": 167,
+        "D9": 183,
+        "D10": 248
+      },
+      "unite": "€ par personne",
+      "statut": "officiel",
+      "annee": 2023,
+      "source": "drees_complementaire_2026",
+      "date_controle": "2026-12-11",
+      "reference": "Fiche 14, graphique 1, série « RAC AMC », p. 104 (valeurs étiquetées).",
+      "note": "Ines-Omar 2023 : France métropolitaine, ménages ordinaires ; dépense de santé individualisable et présentée au remboursement de l’assurance maladie obligatoire."
+    },
+    "primes_revenu": {
+      "valeurs": {
+        "ensemble": 2.6,
+        "D1": 3.4,
+        "D2": 3.8,
+        "D3": 4.1,
+        "D4": 3.7,
+        "D5": 3.4,
+        "D6": 3.1,
+        "D7": 2.8,
+        "D8": 2.6,
+        "D9": 2.2,
+        "D10": 1.3
+      },
+      "unite": "% du revenu",
+      "statut": "officiel",
+      "annee": 2023,
+      "source": "drees_complementaire_2026",
+      "date_controle": "2026-12-11",
+      "reference": "Fiche 15, graphique 1 « Dépenses affectées au financement du système de santé et au paiement des soins », série « Primes », p. 112 (valeurs étiquetées).",
+      "note": "Ines-Omar 2023 : France métropolitaine, ménages ordinaires ; dépense de santé individualisable et présentée au remboursement de l’assurance maladie obligatoire. Primes : cotisations des complémentaires, taxe de solidarité additionnelle et contributions à la C2S participative comprises. Revenu : revenu disponible augmenté des primes des contrats d’entreprise et des prélèvements directs qui financent l’assurance maladie obligatoire."
+    },
+    "rac_amc_revenu": {
+      "valeurs": {
+        "ensemble": 0.65,
+        "D1": 1.09,
+        "D2": 0.92,
+        "D3": 0.85,
+        "D4": 0.73,
+        "D5": 0.72,
+        "D6": 0.74,
+        "D7": 0.67,
+        "D8": 0.62,
+        "D9": 0.58,
+        "D10": 0.46
+      },
+      "unite": "% du revenu",
+      "statut": "calcule",
+      "annee": 2023,
+      "source": "drees_complementaire_2026",
+      "date_controle": "2026-12-11",
+      "reference": "Fiche 15, graphique 1, série « RAC AMC », p. 112 (non étiquetée).",
+      "methode": "Hauteur des segments lue dans la géométrie du PDF, échelle étalonnée sur les segments étiquetés du financement de l’assurance maladie obligatoire (script sources/drees-complementaire/extraire-fiche15-graphique1.py) ; chaque segment étiqueté est retrouvé à 0,03 point près.",
+      "note": "Ines-Omar 2023 : France métropolitaine, ménages ordinaires ; dépense de santé individualisable et présentée au remboursement de l’assurance maladie obligatoire."
+    },
+    "effort_total": {
+      "valeurs": {
+        "ensemble": 14.4,
+        "D1": 6.4,
+        "D2": 9,
+        "D3": 10.5,
+        "D4": 11.9,
+        "D5": 13.2,
+        "D6": 14.4,
+        "D7": 15.6,
+        "D8": 16.8,
+        "D9": 18.4,
+        "D10": 21.1,
+        "top5": 22.6,
+        "top1": 29.2
+      },
+      "unite": "% du revenu",
+      "statut": "officiel",
+      "annee": 2023,
+      "source": "drees_complementaire_2026",
+      "date_controle": "2026-12-11",
+      "reference": "Fiche 15, graphique 4 « Distribution des taux d’effort des ménages pour l’ensemble des dépenses de santé », totaux, p. 116 (valeurs étiquetées).",
+      "note": "Ines-Omar 2023 : France métropolitaine, ménages ordinaires ; dépense de santé individualisable et présentée au remboursement de l’assurance maladie obligatoire. Ménages classés par dixième de taux d’effort (et non de niveau de vie, malgré le libellé de l’axe : voir la lecture du graphique) ; effort : financement de l’assurance maladie obligatoire, primes et reste à charge après complémentaire."
+    }
+  },
+  "balance": {
+    "postes": [
+      {
+        "id": "C21Z",
+        "libelle": "Produits pharmaceutiques",
+        "court": "Pharmacie",
+        "nomenclature": "CPF 21, principes actifs et préparations"
+      },
+      {
+        "id": "C26F",
+        "libelle": "Équipements électromédicaux de diagnostic et de traitement",
+        "court": "Équipements électromédicaux",
+        "nomenclature": "CPF 26.60"
+      },
+      {
+        "id": "C32B",
+        "libelle": "Instruments à usage médical, optique et dentaire",
+        "court": "Instruments médicaux et optique",
+        "nomenclature": "CPF 32.50"
+      }
+    ],
+    "echanges": {
+      "par_annee": {
+        "2011": {
+          "C21Z_exportations": 25.569752,
+          "C21Z_importations": 23.690925,
+          "C26F_exportations": 2.136048,
+          "C26F_importations": 2.272661,
+          "C32B_exportations": 4.91751,
+          "C32B_importations": 6.719358
+        },
+        "2012": {
+          "C21Z_exportations": 28.893104,
+          "C21Z_importations": 25.929105,
+          "C26F_exportations": 2.359165,
+          "C26F_importations": 2.361025,
+          "C32B_exportations": 4.941936,
+          "C32B_importations": 6.861592
+        },
+        "2013": {
+          "C21Z_exportations": 29.5538,
+          "C21Z_importations": 24.950655,
+          "C26F_exportations": 2.105886,
+          "C26F_importations": 2.261784,
+          "C32B_exportations": 5.074106,
+          "C32B_importations": 7.088364
+        },
+        "2014": {
+          "C21Z_exportations": 28.277292,
+          "C21Z_importations": 26.486362,
+          "C26F_exportations": 2.032538,
+          "C26F_importations": 2.209837,
+          "C32B_exportations": 4.915005,
+          "C32B_importations": 7.243072
+        },
+        "2015": {
+          "C21Z_exportations": 29.182554,
+          "C21Z_importations": 25.731256,
+          "C26F_exportations": 2.161527,
+          "C26F_importations": 2.245298,
+          "C32B_exportations": 4.859086,
+          "C32B_importations": 7.789389
+        },
+        "2016": {
+          "C21Z_exportations": 29.282107,
+          "C21Z_importations": 25.375571,
+          "C26F_exportations": 2.131094,
+          "C26F_importations": 2.368728,
+          "C32B_exportations": 5.008991,
+          "C32B_importations": 8.271506
+        },
+        "2017": {
+          "C21Z_exportations": 29.649654,
+          "C21Z_importations": 26.30374,
+          "C26F_exportations": 2.062173,
+          "C26F_importations": 2.242715,
+          "C32B_exportations": 5.05368,
+          "C32B_importations": 8.418085
+        },
+        "2018": {
+          "C21Z_exportations": 30.46063,
+          "C21Z_importations": 26.034372,
+          "C26F_exportations": 1.991521,
+          "C26F_importations": 2.306595,
+          "C32B_exportations": 5.365277,
+          "C32B_importations": 8.582743
+        },
+        "2019": {
+          "C21Z_exportations": 33.657252,
+          "C21Z_importations": 27.465395,
+          "C26F_exportations": 2.065132,
+          "C26F_importations": 2.546721,
+          "C32B_exportations": 5.90779,
+          "C32B_importations": 9.148458
+        },
+        "2020": {
+          "C21Z_exportations": 35.244315,
+          "C21Z_importations": 30.261224,
+          "C26F_exportations": 1.934161,
+          "C26F_importations": 2.469837,
+          "C32B_exportations": 5.603543,
+          "C32B_importations": 8.86735
+        },
+        "2021": {
+          "C21Z_exportations": 35.279328,
+          "C21Z_importations": 32.702815,
+          "C26F_exportations": 1.891367,
+          "C26F_importations": 2.759644,
+          "C32B_exportations": 5.735726,
+          "C32B_importations": 9.785994
+        },
+        "2022": {
+          "C21Z_exportations": 38.240925,
+          "C21Z_importations": 35.22094,
+          "C26F_exportations": 2.055766,
+          "C26F_importations": 3.111095,
+          "C32B_exportations": 6.424844,
+          "C32B_importations": 10.489503
+        },
+        "2023": {
+          "C21Z_exportations": 37.207391,
+          "C21Z_importations": 36.772201,
+          "C26F_exportations": 2.087246,
+          "C26F_importations": 3.09793,
+          "C32B_exportations": 6.839602,
+          "C32B_importations": 10.482038
+        },
+        "2024": {
+          "C21Z_exportations": 37.684028,
+          "C21Z_importations": 33.57547,
+          "C26F_exportations": 1.861541,
+          "C26F_importations": 3.131537,
+          "C32B_exportations": 7.06486,
+          "C32B_importations": 10.773409
+        },
+        "2025": {
+          "C21Z_exportations": 40.980719,
+          "C21Z_importations": 38.36473,
+          "C26F_exportations": 2.129217,
+          "C26F_importations": 3.387576,
+          "C32B_exportations": 7.100341,
+          "C32B_importations": 11.139433
+        }
+      },
+      "unite": "Md€",
+      "annee": null,
+      "statut": "officiel",
+      "source": "dgddi_historique_a129",
+      "reference": "Archive Historique_produit.zip (« Les données A129 », séries longues annuelles), fichiers HISTO_PRODUIT_EXPORT.XLS et HISTO_PRODUIT_IMPORT.XLS, lignes C21Z, C26F et C32B, années 2011 à 2025.",
+      "date_controle": "2026-12-11",
+      "note": "Importations CAF, exportations FAB, hors matériel militaire et données sous le seuil. Données brutes estimées (déclarations tardives estimées), comme les tableaux de synthèse. Valeurs publiées en euros, converties en Md€."
+    },
+    "total": {
+      "par_annee": {
+        "2011": {"exportations": 421.021472, "importations": 513.209055},
+        "2012": {"exportations": 434.649961, "importations": 519.411139},
+        "2013": {"exportations": 428.335034, "importations": 507.578349},
+        "2014": {"exportations": 428.500503, "importations": 502.393221},
+        "2015": {"exportations": 446.807983, "importations": 507.624046},
+        "2016": {"exportations": 443.190278, "importations": 505.354798},
+        "2017": {"exportations": 464.175172, "importations": 540.155034},
+        "2018": {"exportations": 482.29986, "importations": 564.09958},
+        "2019": {"exportations": 498.04391, "importations": 576.134264},
+        "2020": {"exportations": 420.775436, "importations": 500.408371},
+        "2021": {"exportations": 490.932059, "importations": 598.079914},
+        "2022": {"exportations": 589.803858, "importations": 776.315018},
+        "2023": {"exportations": 601.101999, "importations": 721.635961},
+        "2024": {"exportations": 591.287929, "importations": 687.732322},
+        "2025": {"exportations": 602.652222, "importations": 690.404531}
+      },
+      "unite": "Md€",
+      "annee": null,
+      "statut": "calcule",
+      "source": "dgddi_historique_a129",
+      "reference": "Mêmes fichiers, somme des 75 postes A129, années 2011 à 2025.",
+      "date_controle": "2026-12-11",
+      "methode": "Somme des exportations et des importations des 75 postes A129 du fichier. Même champ que la ligne « Total CAF/FAB hors matériel militaire et sous le seuil » de l’analyse annuelle ; pour 2025, − 87,8 Md€ contre − 90,6 Md€ publiés en février 2026 (millésime antérieur, révisions).",
+      "note": "Importations CAF, exportations FAB, hors matériel militaire et données sous le seuil."
+    },
+    "reperes": {
+      "par_annee": {
+        "2000": {
+          "C21Z_exportations": 13.1,
+          "C21Z_importations": 10.7,
+          "C26F_exportations": 0.9,
+          "C26F_importations": 1.1,
+          "C32B_exportations": 2.5,
+          "C32B_importations": 2.8,
+          "total_exportations": 324.3,
+          "total_importations": 337.9
+        },
+        "2010": {
+          "C21Z_exportations": 27.3,
+          "C21Z_importations": 23.2,
+          "C26F_exportations": 2.5,
+          "C26F_importations": 2.5,
+          "C32B_exportations": 4.9,
+          "C32B_importations": 6.4,
+          "total_exportations": 390,
+          "total_importations": 459.2
+        }
+      },
+      "unite": "Md€",
+      "annee": null,
+      "statut": "officiel",
+      "source": "dgddi_comex_2025",
+      "reference": "Tableaux et graphiques de synthèse, exportations et importations par produit, colonnes 2000 et 2010, lignes C21Z, C26F, C32B et « Total FAB / CAF hors matériel militaire et sous le seuil », p. 24 à 27.",
+      "date_controle": "2026-12-11",
+      "note": "Importations CAF, exportations FAB, hors matériel militaire et données sous le seuil. Valeurs publiées à une décimale."
+    }
+  }
+}

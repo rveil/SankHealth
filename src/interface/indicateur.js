@@ -1,0 +1,136 @@
+// Fenêtre « i » d'une tuile du bandeau (lot 6, version 0.47.0) : nature,
+// montant et contexte de l'année, définition, usages, champ (ce que
+// l'indicateur comprend et ne comprend pas), schéma commun des trois agrégats,
+// graphique de contexte et sources. Même mécanisme que « Limites » (Fenetre :
+// focus piégé, Échap, retour au bouton « i »).
+//
+// Textes : data/textes.json, clé « bandeau » (aucun chiffre écrit à la main ;
+// gabarits remplis ici). Chiffres : src/contexte.js et src/pathologies-vue.js.
+
+import { html } from './html.js';
+import { Fenetre } from './fenetre.js';
+import { fmt, fmtFourchette } from '../format.js';
+import { LIBELLES_STATUT, provenance } from '../statut.js';
+import { gabarit } from '../donnees.js';
+import {
+  tuileDuPanneau, AGREGATS, ligneContexte, emboitement, serieCsbm, depensesPubliques, comparaisonInternationale,
+  resteAChargeDeciles, balanceSante, points,
+} from '../contexte.js';
+import { tuilePathologies, rapprochement, SOURCES as SOURCES_PATHOLOGIES } from '../pathologies-vue.js';
+import {
+  SchemaEmboitement, GraphiqueCsbm, TreemapDepenses, BarresPays, GraphiquesDeciles, GraphiqueBalance, GraphiqueRapprochement,
+} from './graphiques-contexte.js';
+
+const pastille = statut => statut ? html`<span class=${'hf-statut ' + statut}>${LIBELLES_STATUT[statut]}</span>` : null;
+
+// Montant, statut et sources de la tuile pour l'année affichée.
+export function contenuIndicateur(app, tuile) {
+  const { modele: M, donnees: D } = app.props, S = app.state;
+  const T = D.textes.bandeau, t = T.tuiles[tuile];
+  if (!t) return null;
+  const Y = M.YEARS[S.year], A = D.agregats.annees[S.year];
+  const c = { tuile, textes: t, schema: T.schema, annee: S.year, provisoire: !!Y.provisoire, sources: [] };
+  if (AGREGATS.includes(tuile)) {
+    const perim = M.PERIMETRES[tuile];
+    c.titre = `${perim.libelle} — ${perim.nom_complet}`;
+    c.montant = fmt(Y[tuile]);
+    c.statut = provenance(A[tuile]).statut;
+    c.contexte = ligneContexte(M, D, tuile, S.year);
+    c.emboitement = emboitement(M, D, S.year);
+    c.sources.push(A[tuile].source, ...(c.contexte ? c.contexte.sources : []), ...c.emboitement.sources);
+    if (tuile === 'csbm') { c.graphique = serieCsbm(M, D); c.sources.push(...c.graphique.sources); }
+    if (tuile === 'ondam') { c.graphique = depensesPubliques(M, D, S.year); if (c.graphique) c.sources.push(...c.graphique.sources); }
+    if (tuile === 'dcsi') { c.graphique = comparaisonInternationale(D); if (c.graphique) c.sources.push(...c.graphique.sources); }
+  } else if (tuile === 'pathologies') {
+    if (!M.PATHOLOGIES) return null;
+    const p = tuilePathologies(M, S.year), perim = M.PERIMETRES.pathologies;
+    c.titre = `${perim.libelle} — ${perim.nom_complet}`;
+    c.montant = fmt(p.valeur);
+    c.annee = p.annee;
+    c.decalee = p.decalee;
+    c.provisoire = false;
+    c.statut = 'officiel';
+    const rap = rapprochement(M, D, S.year);
+    c.graphique = rap ? { r: rap.r, annee: rap.annee } : null;
+    c.sources.push(...SOURCES_PATHOLOGIES, A.ondam.source, 'drees_cns');
+  } else if (tuile === 'reste_a_charge') {
+    c.titre = t.titre;
+    c.montant = points(100 * Y.fin.menages);
+    c.complement = `${fmt(Y.csbm * Y.fin.menages)} payés par les ménages`;
+    c.statut = provenance(A.financement_csbm).statut;
+    c.graphique = resteAChargeDeciles(D);
+    c.sources.push(A.financement_csbm.source, ...(c.graphique ? c.graphique.sources : []));
+  } else if (tuile === 'importations') {
+    const imp = app.importationsDe(S.year);
+    c.titre = t.titre;
+    c.montant = '≈ ' + fmt(imp.valeur);
+    c.complement = imp.fourchette ? `Fourchette : ${fmtFourchette(imp.fourchette)}` : '';
+    c.statut = 'estime';
+    c.graphique = balanceSante(D);
+    const pi = D.emploi.parts_importees || {};
+    c.sources.push(pi.source, ...(pi.composantes || []).map(x => x.source), ...(c.graphique ? c.graphique.sources : []));
+  }
+  c.sources = [...new Set(c.sources.filter(Boolean))].map(id => ({ id, ...(D.sources.sources[id] || {}) })).filter(s => s.libelle);
+  return c;
+}
+
+export function FenetreIndicateur({ app, fermer }) {
+  const S = app.state;
+  const tuile = tuileDuPanneau(S.panneau);
+  const c = tuile ? contenuIndicateur(app, tuile) : null;
+  if (!c) return null;
+  const t = c.textes, titreId = 'hf-indicateur-titre';
+  const g = c.graphique, gt = t.graphique;
+  let graphique = null;
+  if (g && tuile === 'csbm') {
+    const rac = g.lignes.find(l => String(l.annee) === String(S.year));
+    graphique = html`<${GraphiqueCsbm} s=${g} annee=${S.year} textes=${{ ...gt, mise_en_garde: gabarit(gt.mise_en_garde, { rac_part: rac ? points(100 * rac.racPart) : '', annee: S.year }) }} />`;
+  } else if (g && tuile === 'ondam') graphique = html`<${TreemapDepenses} d=${g} textes=${gt} />`;
+  else if (g && tuile === 'dcsi') graphique = html`<${BarresPays} c=${g} textes=${gt} />`;
+  else if (g && tuile === 'reste_a_charge') graphique = html`<${GraphiquesDeciles} r=${g} textes=${gt} />`;
+  else if (g && tuile === 'importations') graphique = html`<${GraphiqueBalance} b=${g} annee=${S.year} textes=${gt} />`;
+  else if (g && tuile === 'pathologies') graphique = html`<${GraphiqueRapprochement} r=${g.r} annee=${g.annee} textes=${gt} />`;
+
+  return html`<${Fenetre} titreId=${titreId} classe="large hf-indicateur-fenetre" fermer=${fermer}>
+      <div class="tete">
+        <div class="tete-ligne">
+          <div>
+            <div class="nature"><span class="type">${t.nature}</span></div>
+            <h2 id=${titreId}>${c.titre}</h2>
+          </div>
+          <button type="button" class="hf-fermer" data-focus-initial onClick=${fermer} aria-label=${`Fermer la fenêtre « ${c.titre} »`}>×</button>
+        </div>
+        <div class="chiffres">
+          <div>
+            <div class="chiffre-libelle">${c.annee}${c.provisoire ? ' (provisoire)' : ''}${c.decalee ? ' (dernière année publiée)' : ''}</div>
+            <div class="chiffre montant hf-num">${c.montant}</div>
+            <div class="chiffre-fourchette">${pastille(c.statut)} ${c.complement || ''}</div>
+          </div>
+          ${c.contexte ? html`<div>
+            <div class="chiffre-libelle">Part du PIB · par habitant</div>
+            <div class="chiffre hf-num">${c.contexte.texte}</div>
+            <div class="chiffre-fourchette">${pastille(c.contexte.statut)}${c.contexte.provisoire ? ' données provisoires' : ''}</div>
+          </div>` : null}
+        </div>
+      </div>
+      <div class="corps">
+        <div class="rubrique">Définition</div>
+        <p class="texte">${t.definition}</p>
+        <div class="rubrique">À quoi sert-il</div>
+        <p class="texte">${t.usages}</p>
+        <div class="hf-champ">
+          <div><div class="rubrique">Comprend</div><ul>${t.comprend.map(x => html`<li key=${x}>${x}</li>`)}</ul></div>
+          <div><div class="rubrique">Ne comprend pas</div><ul>${t.ne_comprend_pas.map(x => html`<li key=${x}>${x}</li>`)}</ul></div>
+        </div>
+        ${c.emboitement ? html`<${SchemaEmboitement} e=${c.emboitement} textes=${c.schema} />` : null}
+        ${graphique}
+        ${t.licence ? html`<p class="hf-graphique-note hf-licence">${t.licence}</p>` : null}
+        <div class="rubrique">Sources</div>
+        <div class="sources">
+          ${c.sources.map(s => (s.url
+            ? html`<a key=${s.id} href=${s.url} target="_blank" rel="noopener">↗ ${s.libelle}<span class="hf-invisible"> (nouvel onglet)</span></a>`
+            : html`<span key=${s.id}>${s.libelle}</span>`))}
+        </div>
+      </div>
+  <//>`;
+}
