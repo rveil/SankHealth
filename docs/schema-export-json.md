@@ -7,7 +7,7 @@ Le menu « Partager » propose « Exporter le jeu de données en JSON » : un se
 | Clé | Contenu |
 |---|---|
 | `schema` | `nom` (« sankhealth-donnees »), `version` (entier, version 1 du schéma) et `documentation` (ce document). |
-| `site` | `titre`, `version` et `mise_a_jour` du site (AAAA-MM-JJ), `adresse` du site, `citation` recommandée. |
+| `site` | `titre`, `version` et `mise_a_jour` du site (AAAA-MM-JJ), `adresse` du site, `citation` recommandée, `licence` des données (ODbL 1.0), `licences` (code, contenus, données) et `mention` de réutilisation. |
 | `exporte_le` | Date de l'export (AAAA-MM-JJ) ; `null` si elle n'est pas fournie. |
 | `fichiers` | Liste ordonnée des fichiers de données repris sous `donnees`. |
 | `donnees` | Un objet par fichier de données du dépôt (`data/<nom>.json`), tel que le site le lit, sans transformation. |
