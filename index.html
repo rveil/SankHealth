@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Les flux financiers de la santé en France</title>
-  <meta name="description" content="Diagramme de Sankey interactif : qui finance la dépense de santé en France, quels offreurs de soins la reçoivent et ce qu'ils en font (salaires, revenus, charges, biens importés, prélèvements). CSBM, ONDAM et DCSi, 2021 à 2023. Prototype personnel, chiffres en cours de fiabilisation.">
+  <meta name="description" content="Diagramme de Sankey interactif : qui finance la dépense de santé en France, quels offreurs de soins la reçoivent et ce qu'ils en font (salaires, revenus, charges, biens importés, prélèvements). CSBM, ONDAM et DCSi, sur les années publiées par la DREES. Prototype personnel, chiffres en cours de fiabilisation.">
   <meta name="author" content="Raphaël Veil">
   <meta name="color-scheme" content="light">
   <link rel="icon" href="assets/icone.svg" type="image/svg+xml">
@@ -29,6 +29,68 @@
       }
     }
   </script>
+  <!-- Préchargement des modules du graphe statique d'imports de src/main.js (liste vérifiée par tests/corrections-code.test.mjs) -->
+  <link rel="modulepreload" href="src/arborescences.js">
+  <link rel="modulepreload" href="src/cadrage-image.js">
+  <link rel="modulepreload" href="src/comparaison.js">
+  <link rel="modulepreload" href="src/contexte.js">
+  <link rel="modulepreload" href="src/differentiel.js">
+  <link rel="modulepreload" href="src/documentation/citation.js">
+  <link rel="modulepreload" href="src/donnees.js">
+  <link rel="modulepreload" href="src/ecarts.js">
+  <link rel="modulepreload" href="src/etat.js">
+  <link rel="modulepreload" href="src/evolution.js">
+  <link rel="modulepreload" href="src/exercice-coordonne.js">
+  <link rel="modulepreload" href="src/export-csv.js">
+  <link rel="modulepreload" href="src/export-donnees.js">
+  <link rel="modulepreload" href="src/fiches.js">
+  <link rel="modulepreload" href="src/filtre-montant.js">
+  <link rel="modulepreload" href="src/filtres.js">
+  <link rel="modulepreload" href="src/financeurs.js">
+  <link rel="modulepreload" href="src/format.js">
+  <link rel="modulepreload" href="src/index-entites.js">
+  <link rel="modulepreload" href="src/interface/aide.js">
+  <link rel="modulepreload" href="src/interface/app.js">
+  <link rel="modulepreload" href="src/interface/arborescence.js">
+  <link rel="modulepreload" href="src/interface/contraste.js">
+  <link rel="modulepreload" href="src/interface/couleurs.js">
+  <link rel="modulepreload" href="src/interface/courbe.js">
+  <link rel="modulepreload" href="src/interface/diagramme.js">
+  <link rel="modulepreload" href="src/interface/evolution.js">
+  <link rel="modulepreload" href="src/interface/explorer.js">
+  <link rel="modulepreload" href="src/interface/export-classeur.js">
+  <link rel="modulepreload" href="src/interface/export-image.js">
+  <link rel="modulepreload" href="src/interface/fenetre.js">
+  <link rel="modulepreload" href="src/interface/fiche.js">
+  <link rel="modulepreload" href="src/interface/graphiques-contexte.js">
+  <link rel="modulepreload" href="src/interface/html.js">
+  <link rel="modulepreload" href="src/interface/indicateur.js">
+  <link rel="modulepreload" href="src/interface/limites.js">
+  <link rel="modulepreload" href="src/interface/organismes.js">
+  <link rel="modulepreload" href="src/interface/panneau.js">
+  <link rel="modulepreload" href="src/interface/parcours.js">
+  <link rel="modulepreload" href="src/interface/reperes.js">
+  <link rel="modulepreload" href="src/interface/tableau.js">
+  <link rel="modulepreload" href="src/legende.js">
+  <link rel="modulepreload" href="src/mise-en-page.js">
+  <link rel="modulepreload" href="src/modele.js">
+  <link rel="modulepreload" href="src/navigation.js">
+  <link rel="modulepreload" href="src/niveaux.js">
+  <link rel="modulepreload" href="src/organismes.js">
+  <link rel="modulepreload" href="src/parcours.js">
+  <link rel="modulepreload" href="src/pathologies-vue.js">
+  <link rel="modulepreload" href="src/pathologies.js">
+  <link rel="modulepreload" href="src/perspective.js">
+  <link rel="modulepreload" href="src/pile-navigation.js">
+  <link rel="modulepreload" href="src/questions-noeud.js">
+  <link rel="modulepreload" href="src/questions.js">
+  <link rel="modulepreload" href="src/remunerations.js">
+  <link rel="modulepreload" href="src/sources-methodes.js">
+  <link rel="modulepreload" href="src/statut.js">
+  <link rel="modulepreload" href="src/volume-prix.js">
+  <link rel="modulepreload" href="src/vue.js">
+  <link rel="modulepreload" href="vendor/htm/htm.module.js">
+  <link rel="modulepreload" href="vendor/preact/preact.module.js">
   <script type="module" src="src/main.js"></script>
 </head>
 <body>

@@ -6,7 +6,7 @@ abstract: "Diagramme de Sankey interactif des flux financiers de la santé en Fr
 authors:
   - family-names: "Veil"
     given-names: "Raphaël"
-version: "0.47.1"
+version: "0.47.2"
 date-released: "2026-12-11"
 url: "https://rveil.github.io/SankHealth/"
 license: EUPL-1.2
