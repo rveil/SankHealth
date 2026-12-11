@@ -72,7 +72,7 @@ try {
     await page.mouse.move(2, 2);
   });
   // démo : la fiche se range sous la carte de lecture
-  await capture('5-demo-fiche-sous-la-carte', '?demo=8', { viewport: { width: 1280, height: 720 }, deviceScaleFactor: 2 }, page => page.locator('.hf-panneau').waitFor());
+  await capture('5-demo-fiche-sous-la-carte', '?demo=3', { viewport: { width: 1280, height: 720 }, deviceScaleFactor: 2 }, page => page.locator('.hf-panneau').waitFor());
   // téléphone : zoom, fiche repliée au bas de l'écran, puis dépliée
   await capture('6a-telephone-fiche-repliee', '?entite=agg_es_pub&isoler=1&detailler=1', telephone, page => page.locator('.hf-panneau.repliee').waitFor());
   await capture('6b-telephone-fiche-depliee', '?entite=agg_es_pub&isoler=1&detailler=1', telephone, async page => {
@@ -80,7 +80,7 @@ try {
     await page.locator('.hf-panneau .corps').waitFor();
     await page.locator('.hf-entite').evaluate(e => e.scrollIntoView({ block: 'start' }));
   });
-  await capture('7-telephone-demo', '?demo=8', telephone, page => page.locator('.hf-panneau').waitFor());
+  await capture('7-telephone-demo', '?demo=3', telephone, page => page.locator('.hf-panneau').waitFor());
   // en-têtes des colonnes optionnelles : actifs dans le zoom sur les pharmacies, puis les intermédiaires affichés
   await capture('8-entetes-actifs-pharmacies', '?entite=agg_pharma&isoler=1', ordi, page => page.locator('[data-entete="intermediaires"]').hover());
   await capture('9-intermediaires-pharmacies', '?entite=agg_pharma&isoler=1&intermediaires=1', ordi, page => page.mouse.move(2, 2));

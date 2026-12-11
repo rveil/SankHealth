@@ -38,7 +38,9 @@ export function rendreDiagramme(app) {
   const { modele } = app.props;
   const S = app.state, P = app.palette();
   const isOndam = S.perimetre === 'ondam';
-  const ondamMode = S.perimetre !== 'csbm';
+  // vue « Pathologies » (version 0.46.0) : trois colonnes, groupes › grands postes › postes, tous les flux dessinés
+  const pathos = S.perimetre === 'pathologies';
+  const ondamMode = S.perimetre !== 'csbm' && !pathos;
   const { W, H } = app.taille();
   // graphe de la vue : niveau de détail effectif, filtres (lot 3)
   const vue = grapheDeLaVue(modele, S);
@@ -54,8 +56,8 @@ export function rendreDiagramme(app) {
   // postes) ; en ONDAM, les postes au tiers, pour laisser la place aux
   // sous-objectifs. La marge droite ne dépend plus du détail des destinations.
   const positions = S.perimetre === 'csbm' ? { 0: 0, 0.5: 0.25, 1: 0.5, 2: 0.75, 3: 1 }
-    : isOndam ? { 0: 0, 1: 1 / 3 } : { 0: 0, 0.5: 0.5, 1: 1 };
-  const dims = { w: W, h: H, padL, padR: 322, padY: 26, nodeW: 13, gap: 5, groupGap: isOndam ? 44 : 16, positions, intermediairesHorsFlux: true };
+    : isOndam ? { 0: 0, 1: 1 / 3 } : pathos ? { 0: 0, 1: 0.5, 2: 1 } : { 0: 0, 0.5: 0.5, 1: 1 };
+  const dims = { w: W, h: H, padL, padR: pathos ? 300 : 322, padY: 26, nodeW: 13, gap: pathos ? 4 : 5, groupGap: isOndam ? 44 : 16, positions, intermediairesHorsFlux: !pathos };
   const g = computeGraph(vue.graphe, dims, S.yOver, modele.GROUPS);
   app.vue = vue;
   app.graph = g;
@@ -66,7 +68,7 @@ export function rendreDiagramme(app) {
   const { z, px, py } = S;
   // nœud mis en avant : survolé, sinon l'entité choisie
   const hov = app.enAvant();
-  const deLaVue = dePerimetre(modele.PERIMETRES[S.perimetre].libelle);
+  const deLaVue = pathos ? 'du total de la cartographie' : dePerimetre(modele.PERIMETRES[S.perimetre].libelle);
   // texte coloré sur le fond du diagramme : couleur ajustée au contraste AA
   const lisible = c => assurerContraste(c, P.bg, 4.5);
 
@@ -87,6 +89,7 @@ export function rendreDiagramme(app) {
   })();
   const accoladesAval = !ondamMode && g.groups.some(gr => gr.count >= 2);
   const limiteDroite = n => {
+    if (pathos) return n.col < 2 ? g.colX(n.col + 1) - 4 : Infinity;
     if (isOndam) return n.col === 0 ? g.colX(1) - 4 : xAccoladesOndam - 4;
     if (ondamMode) return n.col === 0 ? g.colX(1) - 4 : Infinity;
     if (n.col < 3) return g.colX(g.suivante ? g.suivante(n.col) : n.col + 1) - 4;
@@ -114,14 +117,19 @@ export function rendreDiagramme(app) {
   // Libellés serrés (petits nœuds d'une colonne détaillée) : un libellé qui
   // en chevaucherait un autre, d'un nœud plus important, n'est pas dessiné ;
   // il reste au survol, dans l'infobulle, la fiche et le tableau des flux.
+  // Depuis la version 0.46.0, un nœud dont le libellé et le montant ne
+  // tiennent pas garde son libellé seul s'il tient sur une ligne ; un montant
+  // n'est jamais dessiné sans son libellé.
   const masque = {};
   const sansLibelle = n => isOndam && n.so && (modele.SO.find(so => so.id === n.so) || { postes: [] }).postes.length === 1;
   Object.values(parColonne).forEach(arr => {
     const places = [];
     arr.filter(n => !sansLibelle(n)).sort((a, b) => (b.kind === 'ecart') - (a.kind === 'ecart') || b.value - a.value).forEach(n => {
-      const cy = n.y + n.h / 2, haut = deuxLignes[n.id] ? cy - 10.5 : cy - 6.5, bas = deuxLignes[n.id] ? cy + 13.5 : cy + 5.5;
-      if (places.some(p => haut < p.bas - 0.5 && p.haut < bas - 0.5)) masque[n.id] = true;
-      else places.push({ haut, bas });
+      const cy = n.y + n.h / 2;
+      const libre = (haut, bas) => !places.some(p => haut < p.bas - 0.5 && p.haut < bas - 0.5);
+      if (deuxLignes[n.id] && libre(cy - 10.5, cy + 13.5)) places.push({ haut: cy - 10.5, bas: cy + 13.5 });
+      else if (libre(cy - 6.5, cy + 5.5)) { deuxLignes[n.id] = false; places.push({ haut: cy - 6.5, bas: cy + 5.5 }); }
+      else masque[n.id] = true;
     });
   });
   const noeuds = [], libelles = [];
@@ -148,7 +156,9 @@ export function rendreDiagramme(app) {
       <rect x=${n.x} y=${n.y} width=${n.w} height=${n.h} rx="2" fill=${fill} stroke=${entite ? P.ink : P.halo} stroke-width=${entite ? 2 : 0.7} />
       ${estime ? html`<rect x=${n.x} y=${n.y} width=${n.w} height=${n.h} rx="2" fill="url(#hf-hatch)" opacity="0.5" pointer-events="none" />` : null}
     </g>`);
-    const lc = { 'font-family': POLICE, 'paint-order': 'stroke', stroke: P.halo, 'stroke-width': 3, 'stroke-linejoin': 'round', 'pointer-events': 'none', style: 'transition: opacity .2s', opacity: dimv };
+    // un libellé se clique comme son bloc (sélection, puis zoom) : il ne compte pas comme un clic dans le vide du diagramme (version 0.45.0)
+    const lc = { 'font-family': POLICE, 'paint-order': 'stroke', stroke: P.halo, 'stroke-width': 3, 'stroke-linejoin': 'round', style: 'cursor: pointer; transition: opacity .2s', opacity: dimv,
+      onPointerDown: app.onNodeDown(n.id), onClick: app.onNodeClick(n.id) };
     const cy = n.y + n.h / 2, big = deuxLignes[n.id];
     const taille = n.col === 0 && !ecart ? 12.5 : 11.5, poids = n.col === 0 && !ecart ? 700 : 600;
     const txt0 = n.kind === 'dest' ? tronquer(n.label, 30) : n.label;
@@ -165,7 +175,7 @@ export function rendreDiagramme(app) {
     const soSeul = sansLibelle(n) || (masque[n.id] && hov !== n.id);
     obstacles.push({ x0: n.x, x1: n.x + n.w, y0: n.y, y1: n.y + n.h });
     if (!soSeul) obstacles.push(boiteTexte(xTexte, big ? cy - 1 : cy + 3, typeof txt === 'string' ? txt + (ecart ? ' · ' + fmt(n.value) : '') : String(txt), taille, poids));
-    if (!soSeul) libelles.push(html`<text key=${'l' + n.id} data-col=${n.col} x=${xTexte} y=${big ? cy - 1 : cy + 3} text-anchor="start"
+    if (!soSeul) libelles.push(html`<text key=${'l' + n.id} data-col=${n.col} data-libelle-de=${n.id} x=${xTexte} y=${big ? cy - 1 : cy + 3} text-anchor="start"
       font-size=${taille} font-weight=${poids}
       font-style=${ecart ? 'italic' : null} fill=${ecart ? P.muted : P.ink} ...${lc}>${txt}${valeurEcart}</text>`);
     // montant du nœud : toujours si sa colonne est agrégée, au survol seulement
@@ -173,9 +183,9 @@ export function rendreDiagramme(app) {
     // les financeurs (composantes d'un financeur zoomé, version 0.26.0)
     const colDetailed = (n.kind === 'financeur' && det.fin && !vue.filtres.entite) || (n.kind === 'acteur' && det.off && !vue.filtres.entite) || (n.kind === 'dest' && det.dest);
     const showVal = isOndam || ecart ? false : (!colDetailed || hov === n.id);
-    if (showVal && (big || hov === n.id)) {
+    if (showVal && !soSeul && (big || hov === n.id)) {
       obstacles.push(boiteTexte(n.x + n.w + 6, cy + 11, fmt(n.value) + ecartNoeud(n), 10.5, 600));
-      libelles.push(html`<text key=${'v' + n.id} data-col=${n.col} x=${n.x + n.w + 6} y=${cy + 11} text-anchor="start" font-size="10.5" font-weight="600" fill=${P.muted} ...${lc}>${fmt(n.value) + ecartNoeud(n)}</text>`);
+      libelles.push(html`<text key=${'v' + n.id} data-col=${n.col} data-montant-de=${n.id} x=${n.x + n.w + 6} y=${cy + 11} text-anchor="start" font-size="10.5" font-weight="600" fill=${P.muted} ...${lc}>${fmt(n.value) + ecartNoeud(n)}</text>`);
     }
   });
 
@@ -208,16 +218,18 @@ export function rendreDiagramme(app) {
 
   // ----- titres de colonnes -----
   const col1Cap = S.perimetre === 'csbm' ? 'OFFREURS DE SOINS' : 'POSTES DE DÉPENSES';
-  const capT = ondamMode ? ['FINANCEURS', col1Cap, '', ''] : ['FINANCEURS', col1Cap, null, 'DESTINATIONS'];
-  const capCols = ondamMode ? [0, 1] : [0, 1, 3];
+  const capT = pathos ? ['GROUPES DE PATHOLOGIES', 'GRANDS POSTES', 'POSTES', ''] : ondamMode ? ['FINANCEURS', col1Cap, '', ''] : ['FINANCEURS', col1Cap, null, 'DESTINATIONS'];
+  const capCols = pathos ? [0, 1, 2] : ondamMode ? [0, 1] : [0, 1, 3];
   const cap = (key, x, anchor, texte) => html`<text key=${key} x=${x} y="13" text-anchor=${anchor} font-size="10.5" font-weight="700" letter-spacing="0.1em" fill=${P.muted} font-family=${POLICE}>${texte}</text>`;
   // largeur d'un titre (lettres espacées de 0,1 em)
   const largeurTitre = t => largeurTexte(t, 10.5, 700) + t.length * 1.05;
   const INFO = 20; // place du bouton « i » à droite d'un titre
   // chaque titre part du bord gauche de sa colonne de nœuds ; s'il manque de
   // place avant le titre suivant (petits écrans), sa forme courte
-  const xSuivant = c => c === 0 ? g.colX(isOndam ? 1 : 0.5) : c === 1 ? (isOndam ? g.colX(1) + 170 : ondamMode ? Infinity : g.colX(2)) : Infinity;
-  const FORMES_TITRE = { 1: S.perimetre === 'csbm' ? ['OFFREURS DE SOINS', 'OFFREURS'] : ['POSTES DE DÉPENSES', 'POSTES'] };
+  const xSuivant = c => pathos ? (c < 2 ? g.colX(c + 1) : Infinity)
+    : c === 0 ? g.colX(isOndam ? 1 : 0.5) : c === 1 ? (isOndam ? g.colX(1) + 170 : ondamMode ? Infinity : g.colX(2)) : Infinity;
+  const FORMES_TITRE = pathos ? { 0: ['GROUPES DE PATHOLOGIES', 'PATHOLOGIES'], 1: ['GRANDS POSTES', 'GRANDS P.'] }
+    : { 1: S.perimetre === 'csbm' ? ['OFFREURS DE SOINS', 'OFFREURS'] : ['POSTES DE DÉPENSES', 'POSTES'] };
   const texteTitre = c => (FORMES_TITRE[c] || [capT[c]]).find((f, i, l) => i === l.length - 1 || g.colX(c) + largeurTitre(f) + INFO + 8 <= xSuivant(c));
   const titresAffiches = Object.fromEntries(capCols.map(c => [c, capT[c] ? texteTitre(c) : capT[c]]));
   const titres = capCols.map(c => cap('cap' + c, g.colX(c), 'start', titresAffiches[c]));
@@ -252,7 +264,7 @@ export function rendreDiagramme(app) {
     intermediaires: 'Comment afficher les intermédiaires',
   };
   const COLONNE_DU_TITRE = { 0: 'financeurs', 1: 'offreurs', 3: 'destinations' };
-  capCols.forEach(c => { if (capT[c]) info(COLONNE_DU_TITRE[c], g.colX(c) + largeurTitre(titresAffiches[c]) + 2, LIBELLES_INFO[COLONNE_DU_TITRE[c]]); });
+  if (!pathos) capCols.forEach(c => { if (capT[c]) info(COLONNE_DU_TITRE[c], g.colX(c) + largeurTitre(titresAffiches[c]) + 2, LIBELLES_INFO[COLONNE_DU_TITRE[c]]); });
   // Colonnes optionnelles (version 0.22.0) : leur titre est un bouton, grisé
   // quand la vue ne s'y prête pas, enfoncé quand la colonne est affichée.
   const entetes = [];
@@ -272,7 +284,7 @@ export function rendreDiagramme(app) {
     return x - 6 + w;
   };
   // « Modes de rémunération », entre les financeurs et les offreurs (hors ONDAM)
-  const optionnelles = app.colonnesOptionnelles ? app.colonnesOptionnelles() : null;
+  const optionnelles = app.colonnesOptionnelles && !pathos ? app.colonnesOptionnelles() : null;
   if (!isOndam && optionnelles) {
     const o = optionnelles.modes;
     const x = g.colX(0.5), place = g.colX(1) - x - 8;
@@ -317,7 +329,7 @@ export function rendreDiagramme(app) {
   }
 
   return html`<svg width="100%" height="100%" viewBox=${`0 0 ${dims.w} ${dims.h}`} role="group"
-      aria-label=${`Diagramme des flux financiers, ${modele.PERIMETRES[S.perimetre].libelle} ${S.year}${g.filtre ? ', vue filtrée' : ''}`} aria-describedby="hf-diagramme-aide"
+      aria-label=${pathos ? `Diagramme des dépenses remboursées par pathologie, ${g.year}${g.filtre ? ', vue zoomée' : ''}` : `Diagramme des flux financiers, ${modele.PERIMETRES[S.perimetre].libelle} ${S.year}${g.filtre ? ', vue filtrée' : ''}`} aria-describedby="hf-diagramme-aide"
       style=${{ display: 'block', cursor: app.action && app.action.t === 'pan' ? 'grabbing' : 'grab' }}>
     <defs>
       <pattern id="hf-hatch" width="5" height="5" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">

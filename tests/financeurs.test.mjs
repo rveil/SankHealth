@@ -15,7 +15,7 @@ import { chargerTout, ANNEES, RACINE, lireTexte } from './aides.mjs';
 import { creerModele } from '../src/modele.js';
 import { etatParDefaut, lireEtat, ecrireEtat, detaillable, estSousFinanceur } from '../src/etat.js';
 import { grapheDeLaVue } from '../src/vue.js';
-import { etatZoom, etatOuverture, etatNiveauSuperieur, etatRemonter, cheminDe, aDesComposantes, zoomUtile, etatSelection } from '../src/navigation.js';
+import { etatZoom, etatOuverture, etatClicVide, etatRemonter, cheminDe, aDesComposantes, zoomUtile, etatSelection } from '../src/navigation.js';
 import { contenuColonne } from '../src/arborescences.js';
 import { indexDesEntites, rechercher } from '../src/index-entites.js';
 import { lignesCsv } from '../src/export-csv.js';
@@ -229,10 +229,10 @@ test('navigation : zoom sur chaque niveau, sélection, fil d’Ariane, Échap, o
   assert.deepEqual(cheminDe(modele, 'amc_ip').map(c => c.id), ['amc', 'amc_ip']);
   assert.deepEqual(cheminDe(modele, 'etat_ame').map(c => c.libelle), ['Sécurité sociale, État et collectivités', 'État et collectivités locales', 'Aide médicale de l’État (dont soins urgents)']);
   const z = { ...DEF, ...etatZoom(modele, DEF, 'amo_msa_exploitants') };
-  assert.deepEqual(etatNiveauSuperieur(modele, z), { entite: 'amo_msa', isoler: true, modes: false, detailler: true, selection: 'amo_msa_exploitants' });
+  assert.deepEqual(etatClicVide(modele, z), { entite: 'amo_msa', isoler: true, modes: false, detailler: true, intermediaires: false, selection: null });
   assert.deepEqual(etatRemonter(modele, z, 'secu'), { entite: 'secu', isoler: true, modes: false, detailler: true, selection: 'amo_msa' });
-  assert.deepEqual(etatNiveauSuperieur(modele, { ...DEF, ...etatZoom(modele, DEF, 'amo_msa') }), { entite: 'secu', isoler: true, modes: false, detailler: true, selection: 'amo_msa' });
-  assert.deepEqual(etatNiveauSuperieur(modele, { ...DEF, ...etatZoom(modele, DEF, 'amc') }).isoler, false);
+  assert.deepEqual(etatClicVide(modele, { ...DEF, ...etatZoom(modele, DEF, 'amo_msa') }), { entite: 'secu', isoler: true, modes: false, detailler: true, intermediaires: false, selection: null });
+  assert.deepEqual(etatClicVide(modele, { ...DEF, ...etatZoom(modele, DEF, 'amc') }).isoler, false);
   // ouverture (« Explorer », liens) : sélection dans le zoom du parent, en CSBM
   assert.deepEqual(etatOuverture(modele, 'amo_rs_sncf'), { entite: 'amo_rs', isoler: true, detailler: true, modes: false, intermediaires: false, selection: 'amo_rs_sncf', panneau: null, perimetre: 'csbm' });
   // filtre financeur : il couvre les composantes
@@ -426,7 +426,7 @@ test('navigateur : zoom par clics, fiche d’une composante, fenêtre « i », a
       await dessinAJour(page);
       assert.deepEqual(await chevauchementsLibelles(page), []);
       await page.keyboard.press('Escape');
-      await page.waitForURL(/entite=secu&isoler=1&detailler=1&selection=amo_msa/);
+      await page.waitForURL(u => /entite=secu&isoler=1&detailler=1$/.test(u.search));
     });
     await t.test('survol suspendu après un zoom, tant que la souris reste sur le bloc où elle a atterri (0.29.0)', async () => {
       await page.goto(env.adresse);

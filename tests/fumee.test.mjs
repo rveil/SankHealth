@@ -63,7 +63,8 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
       assert.equal(await page.title(), 'Les flux financiers de la santé en France');
       assert.equal(await page.locator('html').getAttribute('lang'), 'fr');
       assert.ok(await liens.count() > 20);
-      assert.equal(await page.locator('.hf-indicateur').count(), 5);
+      // trois périmètres et la vue « Pathologies » (version 0.46.0), deux indicateurs
+      assert.equal(await page.locator('.hf-indicateur').count(), 6);
       assert.match(await indicateur('CSBM').textContent(), md(AG[DEF].csbm.valeur));
       assert.match(await indicateur('Importations').textContent(), md(modele.importations(+DEF)));
       assert.match(await page.locator('.hf-indicateurs').textContent(), /Réalisé/, 'ONDAM réalisé annoncé dans le bandeau');
@@ -229,7 +230,7 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
       await puce('ONDAM').click();
       await noeud('agg_es_pub').click();
       assert.match(await panneau.textContent(), new RegExp('Montant · ONDAM ' + DEF + '.*Part de l\'ONDAM', 's'));
-      await page.getByRole('button', { name: 'Fermer la fiche et quitter la sélection' }).click();
+      await page.getByRole('button', { name: 'Fermer la fiche et revenir à la vue d’ensemble' }).click();
       await panneau.waitFor({ state: 'detached' });
       assert.equal(selection(), null, 'la croix quitte la sélection');
       await puce('CSBM').click();

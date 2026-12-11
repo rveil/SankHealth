@@ -26,6 +26,8 @@ import { Courbe } from './courbe.js';
 import { Croissance, PrixVolume } from './evolution.js';
 import { evolutionDeLaFiche, statutDeLaSerie } from '../evolution.js';
 import { reperesDuNoeud, sourcesDesReperes } from '../exercice-coordonne.js';
+import { questionsDuNoeud } from '../questions-noeud.js';
+import { contenuFichePathologie, fichePerimetrePathologies, PERIMETRE as PATHOLOGIES } from '../pathologies-vue.js';
 
 // « de la CSBM », « de l'ONDAM », « de la DCSi »
 export function dePerimetre(libelle) {
@@ -36,6 +38,8 @@ export function dePerimetre(libelle) {
 export function contenuFiche(app, id) {
   const { modele, donnees } = app.props;
   if (estPerimetre(id)) return ficheDuPerimetre(app, id.slice(PREFIXE_PERIMETRE.length));
+  // vue « Pathologies » (version 0.46.0) : fiche d'un groupe, d'un grand poste ou d'un poste
+  if (modele.PATHOLOGIES && modele.PATHOLOGIES.estNoeud(id)) return fichePathologie(app, id);
   if (estOrganisme(id)) return contenuFicheOrganisme(app, id);
   // graphe où l'entité figure comme un nœud (avant son détail, s'il est affiché)
   let base = app.vue ? (app.vue.base.nodes[id] ? app.vue.base : app.vue.baseEntite || app.vue.base) : app.graph;
@@ -117,6 +121,8 @@ export function contenuFiche(app, id) {
     // sources de vérification (version 0.28.0) et écarts signalés sur la page « Écarts et incohérences »
     verifications: verificationsDuBloc(donnees, id, S.year),
     ecartsSignales: ecartsDuBloc(donnees, id),
+    // questions proposées d'après la nature du bloc et ses voisins (version 0.45.0)
+    questions: niveau2 || finInfo || modeInfo ? [] : questionsDuNoeud(modele, donnees, g, S, id),
   };
 }
 
@@ -225,6 +231,7 @@ function ficheDuPerimetre(app, p) {
   const { modele, donnees } = app.props, S = app.state;
   const perim = modele.PERIMETRES[p];
   if (!perim) return null;
+  if (p === PATHOLOGIES) return modele.PATHOLOGIES ? fichePerimetrePathologies(modele, donnees, S.year) : null;
   const Y = modele.YEARS[S.year];
   const m = montantEntite(modele, S, PREFIXE_PERIMETRE + p, S.year);
   const ev = evolution(modele, S, PREFIXE_PERIMETRE + p);
@@ -250,6 +257,17 @@ function ficheDuPerimetre(app, p) {
   };
   void textes;
 }
+// Fiche d'un bloc de la vue « Pathologies » : contenu calculé par
+// src/pathologies-vue.js, couleurs des lignes prises aux nœuds.
+function fichePathologie(app, id) {
+  const { modele, donnees } = app.props, S = app.state, V = modele.PATHOLOGIES;
+  const n = (app.graph && app.graph.nodes[id]) || V.noeudDe(id, S.year);
+  const f = contenuFichePathologie(modele, donnees, id, S.year, app.nodeColor(n));
+  if (!f) return null;
+  const couleurDe = x => (x ? app.nodeColor((app.graph && app.graph.nodes[x]) || V.noeudDe(x, S.year)) : '#999');
+  return { ...f, flux: f.flux.map(l => ({ ...l, couleur: couleurDe(l.id) })) };
+}
+
 function gabaritPerimetre(perim, Y, annee) {
   return perim.nom_complet + '. ' + perim.note.replace('{montant}', fmt(Y[perim.id])).replace('{annee}', annee);
 }
@@ -367,13 +385,16 @@ function ecartsDuNoeud(app, n) {
 }
 
 // filtre : clé du filtre dont le bloc est sélectionné (la croix le retire) ;
-// repliee, deplier : barre repliée de la tablette et du téléphone.
-export function Fiche({ fiche, fermer, app, filtre = null, repliee = false, deplier = null }) {
+// repliee, deplier : barre repliée de la tablette et du téléphone ; retour :
+// { libelle, action } du cran précédent de la pile de navigation, null s'il
+// n'y en a pas (version 0.45.0).
+export function Fiche({ fiche, fermer, app, filtre = null, repliee = false, deplier = null, retour = null }) {
   if (!fiche) return null;
   const zoom = !!(app && fiche.id && zoomUtile(app.props.modele, app.state, app.graph, fiche.id));
   const pastilleStatut = fiche.statut ? html`<span class=${'hf-statut ' + fiche.statut}>${LIBELLES_STATUT[fiche.statut]}</span>` : null;
   const pastilleControle = fiche.controle || !fiche.statut ? null : html`<span class="hf-statut controle" title="Valeur non encore confrontée à sa source">Non contrôlé</span>`;
-  const fermerLibelle = filtre ? 'Fermer la fiche et retirer le filtre' : 'Fermer la fiche et quitter la sélection';
+  const fermerLibelle = filtre ? 'Fermer la fiche et retirer le filtre' : 'Fermer la fiche et revenir à la vue d’ensemble';
+  const retourLibelle = retour ? `Retour à la vue précédente (${retour.libelle})` : '';
   // barre repliée : un appui sur l'en-tête (hors boutons et liens) la déplie
   const appuiTete = e => {
     if (repliee && deplier && matchMedia('(max-width: 1100px)').matches && !(e.target instanceof Element && e.target.closest('button, a'))) deplier();
@@ -400,14 +421,23 @@ export function Fiche({ fiche, fermer, app, filtre = null, repliee = false, depl
             ${fiche.fourchette ? html`<div class="chiffre-fourchette hf-num">${fiche.fourchette}</div>` : null}</div>
           <div><div class="chiffre-libelle">${fiche.partLibelle}</div><div class="chiffre hf-num">${fiche.part}</div></div>
         </div>
-        ${zoom || app ? html`<div class="hf-fiche-actions">
+        ${zoom || app || retour ? html`<div class="hf-fiche-actions">
+          ${retour ? html`<button type="button" class="hf-outil hf-retour" aria-label=${retourLibelle} title=${retourLibelle} onClick=${retour.action}><span aria-hidden="true">←</span> Retour</button>` : null}
           ${zoom ? html`<button type="button" class="hf-outil hf-zoomer" title="N’afficher que ses flux et sa décomposition (second clic ou double-clic sur le bloc)" onClick=${() => app.zoomerSur(fiche.id)}>Zoomer</button>` : null}
           ${app && app.imprimer ? html`<button type="button" class="hf-outil hf-imprimer-fiche" title="Montants, sources, écarts et mise en perspective ; « Enregistrer en PDF » dans la fenêtre d’impression" onClick=${() => app.imprimer('fiche')}>Imprimer la fiche</button>` : null}
         </div>` : null}
       </div>
       <div class="corps" id="hf-fiche-corps">
         <p class="texte">${fiche.role}</p>
+        ${fiche.questions && fiche.questions.length && app ? html`<div class="hf-questions-noeud">
+          <div class="rubrique" id="hf-questions-noeud">Questions</div>
+          <ul aria-labelledby="hf-questions-noeud">${fiche.questions.map(q => html`<li key=${q.id}>${q.href
+            ? html`<a href=${q.href}>${q.texte}</a>`
+            : html`<button type="button" class="hf-question-noeud" data-question-noeud=${q.id} onClick=${() => app.ouvrirQuestion(q.etat)}>${q.texte}</button>`}</li>`)}</ul>
+        </div>` : null}
         ${fiche.methode ? html`<p class="texte methode"><strong>${fiche.methodeEntete || 'Montant :'}</strong> ${fiche.methode}</p>` : null}
+        ${fiche.precautions && fiche.precautions.length ? html`<div class="ecart hf-precaution" data-precaution=""><strong>Montants estimés.</strong>
+          ${fiche.precautions.length > 1 ? html`<ul>${fiche.precautions.map(t => html`<li>${t}</li>`)}</ul>` : ' ' + fiche.precautions[0]}</div>` : null}
         ${fiche.lienOrganisme && app ? html`<p class="texte">Données dans le champ de la source : <button type="button" class="hf-lien-organisme"
           onClick=${() => app.ouvrirEntite(fiche.lienOrganisme.id, { perimetre: 'csbm' })}>« ${fiche.lienOrganisme.libelle} »</button>.</p>` : null}
         ${fiche.liensOrganismes && app ? html`<p class="texte">Données dans le champ de la source : ${fiche.liensOrganismes.map((o, i) => html`${i ? ', ' : ''}<button type="button" class="hf-lien-organisme"

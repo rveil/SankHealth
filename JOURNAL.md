@@ -2,6 +2,51 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.46.0 — 11 décembre 2026
+
+Vue « Pathologies », quatrième périmètre (lot 5, `docs/recherche/pathologies.md`).
+
+- **Dépenses remboursées par pathologie** (cartographie des pathologies et des dépenses de l’Assurance Maladie, 2021 à 2024) : sixième tuile du bandeau du haut ; bandeau de champ permanent avec l’année affichée (2025 non publiée : la vue montre 2024) et le rapprochement avec l’ONDAM réalisé et avec la CSBM financée par la Sécurité sociale ; diagramme groupes › grands postes › postes, prestations en espèces comprises, flux colorés par grand poste ; zoom sur les sous-groupes (niveaux 2 et 3) et sur les postes.
+- **Fiches** : dépense affectée par patient (pas la dépense totale des patients), répartition, principaux postes, évolution ; rattachement à l’ONDAM et mode d’affectation des postes ; mise en garde sur les montants estimés de la psychiatrie et du SMR ; fiche du périmètre avec le rapprochement.
+- **Navigation, exports, tableau des flux, légende, comparaison d’années et Explorer** gèrent ce périmètre ; mention ODbL de data.ameli dans les exports.
+- **Diagramme, toutes vues** : un montant n’est plus jamais affiché sans son libellé (libellé seul s’il tient sur une ligne, montant au survol).
+- **Tests** : vue à quatre tailles d’écran, navigation, exports, couleurs, aucun montant orphelin.
+- **À valider par l’auteur** : rien de nouveau (couleurs par grand poste et formes abrégées validées le 11 décembre 2026).
+
+## 0.45.2 — 11 décembre 2026
+
+- **Navigation** : le bouton « ← Retour » de la fiche n’apparaît plus quand le cran précédent est la vue d’ensemble, où il doublait la croix (décision de l’auteur). Échap vaut un clic dans le vide (validé) ; questions proposées dans les fiches validées en l’état.
+
+## 0.45.1 — 11 décembre 2026
+
+Licences : compatibilité avec les conditions des sources et rédaction des mentions (vérification demandée par l’auteur).
+
+- **Périmètre précisé** (nouveau fichier `LICENCES.md`, page « À propos », README) : le dossier `sources/` (documents et extraits des organismes) et les chiffres publiés par les organismes ne sont pas couverts par les licences du site ; l’ODbL porte sur la base de données du site (sélection, structure, calculs, estimations), non sur ces contenus.
+- **Sources aux conditions restrictives** nommées (ATIH, comptes financiers de certains CHU, rapports de solvabilité de Malakoff Humanis, document de méthode de la cartographie) : la réutilisation, notamment commerciale, des chiffres qui en proviennent relève des conditions de leur source.
+- **Mention d’attribution exigée par l’ODbL** des données de data.ameli.fr ajoutée à « À propos », à l’onglet Lisez-moi du classeur et au JSON.
+- **À valider par l’auteur** : portée, face au régime des informations publiques, des clauses non commerciales ou de réserve des droits d’organismes publics (ATIH, CHU), traitées par prudence comme opposables.
+
+## 0.45.0 — 11 décembre 2026
+
+Navigation, Explorer, démo et parcours guidés (lot 3, `docs/lots/lot-3-explorer.md`) ; cadrage du bandeau enrichi (lot 6, documentation). Totaux et montants inchangés.
+
+- **Navigation** : le fil d’Ariane est une pile, chaque zoom et chaque sélection y ajoutent un cran. La croix de la fiche revient toujours à la vue d’ensemble ; le bouton « ← Retour » de la fiche revient au cran précédent (zoom et fiche compris ; année, périmètre et filtres inchangés). Un clic sur un autre bloc bascule la sélection ; un clic dans le vide du diagramme, comme Échap, remonte d’un cran. Un libellé de bloc se clique comme son bloc.
+- **Explorer** : filtre par montant (flux d’au moins X Md€ de l’année et du périmètre affichés) ; quinze questions avec formulations et réponse directe tirée des données, retrouvées par une phrase tapée dans la recherche ; deux à quatre questions proposées par la fiche de chaque bloc, d’après sa nature et ses voisins.
+- **Démo et parcours** : démo ramenée à six étapes (l’ONDAM et ses écarts en quatrième, renvois vers « Écarts et incohérences », « Sources et méthodes » et le Guide) ; explications d’interface passées dans le Guide ; nouveau type « parcours » avec « Pilotage de l’ONDAM » et « Les médecins libéraux en négociation », proposés dans Explorer. Captures de la démo régénérées.
+- **Données** : `parcours.json` (formulations, réponses, liens, parcours), `recherche.json` (`noms_questions`) ; treize gabarits ajoutés ; les nœuds d’écart de l’ONDAM sont conservés par l’adresse.
+- **Bandeau enrichi (lot 6, phase 1)** : note `docs/recherche/bandeau.md`, maquette et brief de la phase 2 ; choix de l’auteur inscrits ; raison du report de la comparaison internationale corrigée dans `docs/arbitrages.md` (la DCSi est l’agrégat international du SHA).
+- **Tests** : règles de la pile, chaque geste dans le navigateur (souris, clavier, doigt), seuil exact, montant de chaque question égal au graphe, deux à quatre questions par bloc, parcours, accessibilité des nouveaux écrans.
+- **À valider par l’auteur** : au sommet d’un zoom, le clic dans le vide et Échap reviennent à la vue d’ensemble ; « ← Retour » affiché même quand le cran précédent est la vue d’ensemble (doublon de la croix) ; filtre « au moins X » ; textes des quinze questions, de leurs formulations et des deux parcours (surtout les phrases sur les médecins généralistes et sur le « reste » des soins de ville).
+
+## 0.44.0 — 11 décembre 2026
+
+Licences du site (décision de l’auteur du 11 décembre 2026).
+
+- **Trois licences libres, à partage dans les mêmes conditions** : code sous EUPL 1.2 (fichier `LICENSE`) ; textes, schémas, diagrammes et images exportées sous CC BY-SA 4.0 ; données mises en forme et exportées sous ODbL 1.0, déjà imposée par la cartographie des pathologies (dossier `LICENSES`). Réutilisation libre, y compris commerciale, en citant l’auteur et en diffusant les œuvres et bases dérivées sous la même licence. Les chiffres des organismes sources restent soumis à leurs propres conditions.
+- **À propos** : rubrique « Conditions de réutilisation du site » rédigée (elle indiquait « à préciser ») ; README et `CITATION.cff` (champ `license`) mis à jour.
+- **Exports** : « © » et licence dans la signature des images ; ligne « Licence » dans l’onglet Lisez-moi du classeur ; champs `licence`, `licences` et `mention` dans le JSON.
+- **À valider par l’auteur** : avis d’un juriste sur la titularité des droits (création personnelle, sujet proche des fonctions de l’auteur), sur la compatibilité de ces licences avec les conditions des sources, et sur la rédaction des mentions.
+
 ## 0.43.0 — 11 décembre 2026
 
 Évolution des montants (lot 2 de la feuille de route, `docs/lots/lot-2-evolution.md`) ; méthode d’affectation de la cartographie des pathologies (lot 5). Totaux et montants inchangés.

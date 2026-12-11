@@ -353,8 +353,9 @@ test('navigateur : commande, colonne des modes, fiche, téléphone, accessibilit
       await page.mouse.move(2, 2);
       await page.waitForTimeout(400);
       assert.deepEqual(await axe(page), []);
-      await page.locator('.hf-panneau .hf-fermer').click();
-      assert.doesNotMatch(page.url(), /selection=/, 'la croix quitte la sélection intérieure');
+      await page.keyboard.press('Escape');
+      await page.waitForFunction(() => !location.search.includes('selection='));
+      assert.doesNotMatch(page.url(), /selection=/, 'Échap quitte la sélection intérieure, le zoom est gardé');
       await page.waitForSelector('[data-noeud^="mode.mg."]');
     });
     await t.test('accessibilité de la vue par mode (WCAG 2.1 AA), dans les deux styles', async () => {

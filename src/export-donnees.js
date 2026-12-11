@@ -5,13 +5,11 @@
 
 import { LIBELLES_STATUT } from './statut.js';
 import { sourcesDuNoeud } from './fiches.js';
-import { elementsAffiches } from './export-csv.js';
+import { elementsAffiches, colonneDe } from './export-csv.js';
 import { assemblerEcarts } from './ecarts.js';
 import { dateLongue } from './format.js';
-import { citer, TITRE, ADRESSE } from './documentation/citation.js';
+import { citer, TITRE, ADRESSE, LICENCES, MENTION_LICENCES } from './documentation/citation.js';
 
-const COLONNES = ['Financeurs', 'Offreurs de soins', 'Intermédiaires', 'Destinations'];
-const colonne = c => (c === 0.5 ? 'Modes de rémunération' : COLONNES[c]);
 const statutDe = p => LIBELLES_STATUT[p ? p.statut : 'estime'];
 const controleDe = p => (p && p.controle) || '';
 const arrondi = v => Math.round(v * 1e6) / 1e6; // au euro près en Md€ : pas de bruit de virgule flottante
@@ -21,7 +19,7 @@ export const NOMS_FEUILLES = ['Lisez-moi', 'Flux', 'Nœuds', 'Séries', 'Sources
 // Fichiers de données du jeu JSON complet : tout ce qui porte des chiffres ou
 // leurs métadonnées. Les textes de l'interface, les parcours guidés et les
 // synonymes de la recherche n'en font pas partie.
-export const FICHIERS_JSON = ['sources', 'agregats', 'consommation', 'emploi', 'organismes', 'nomenclature', 'perspective', 'ecarts'];
+export const FICHIERS_JSON = ['sources', 'agregats', 'consommation', 'emploi', 'organismes', 'nomenclature', 'perspective', 'ecarts', 'pathologies'];
 export const VERSION_SCHEMA_JSON = 1;
 
 // Feuilles du classeur : [{ nom, lignes }] ; la première ligne est l'en-tête
@@ -41,7 +39,7 @@ export function feuillesClasseur({ graphe, modele, donnees, annee, perimetre, fi
 
   const lignesNoeuds = [['Identifiant', 'Libellé', 'Colonne', 'Montant (Md€)', 'Année', 'Périmètre', 'Statut', 'Contrôlé le', 'Sources', ...enteteCmp]];
   for (const n of noeuds) {
-    lignesNoeuds.push([n.id, n.label, colonne(n.col), arrondi(n.value), annee, libPerimetre, statutDe(n.prov), controleDe(n.prov), sources(n).join(' ; '), ...valeursCmp(c && c.noeuds[n.id])]);
+    lignesNoeuds.push([n.id, n.label, colonneDe(n.col, perimetre), arrondi(n.value), annee, libPerimetre, statutDe(n.prov), controleDe(n.prov), sources(n).join(' ; '), ...valeursCmp(c && c.noeuds[n.id])]);
   }
   const lignesFlux = [['Origine', 'Destination', 'Identifiant origine', 'Identifiant destination', 'Montant (Md€)', 'Année', 'Périmètre', 'Statut', 'Contrôlé le', 'Sources', ...enteteCmp]];
   for (const l of flux) {
@@ -51,13 +49,14 @@ export function feuillesClasseur({ graphe, modele, donnees, annee, perimetre, fi
   }
 
   // séries : nœuds de la vue affichée, une colonne de montant et de statut par année
-  const annees = Object.keys(modele.YEARS).map(Number).sort((x, y) => x - y);
+  // vue « Pathologies » : années publiées de la cartographie seulement
+  const annees = (perimetre === 'pathologies' && modele.PATHOLOGIES ? modele.PATHOLOGIES.annees() : Object.keys(modele.YEARS).map(Number)).sort((x, y) => x - y);
   const graphes = Object.fromEntries(annees.map(a => [a, a === annee ? graphe : (graphePourAnnee ? graphePourAnnee(a) : null)]));
   const libAnnee = a => `${a}${provisoire(a) ? ' (provisoire)' : ''}`;
   const lignesSeries = [['Identifiant', 'Libellé', 'Colonne', ...annees.map(a => `Montant ${libAnnee(a)} (Md€)`), ...annees.map(a => `Statut ${a}`), 'Sources']];
   for (const n of noeuds) {
     const par = annees.map(a => (graphes[a] && graphes[a].nodes[n.id]) || null);
-    lignesSeries.push([n.id, n.label, colonne(n.col), ...par.map(x => (x ? arrondi(x.value) : null)), ...par.map(x => (x ? statutDe(x.prov) : '')), sources(n).join(' ; ')]);
+    lignesSeries.push([n.id, n.label, colonneDe(n.col, perimetre), ...par.map(x => (x ? arrondi(x.value) : null)), ...par.map(x => (x ? statutDe(x.prov) : '')), sources(n).join(' ; ')]);
   }
 
   const registre = (donnees.sources && donnees.sources.sources) || {};
@@ -92,6 +91,7 @@ export function feuillesClasseur({ graphe, modele, donnees, annee, perimetre, fi
     ['Version du site', site.version],
     ['Mise à jour du site', dateLongue(site.mise_a_jour)],
     ['Citation recommandée', citer(site)],
+    ['Licence', MENTION_LICENCES],
   ];
   return [
     { nom: 'Lisez-moi', lignes: [['Rubrique', 'Valeur'], ...lisezMoi] },
@@ -110,7 +110,7 @@ export function jeuDeDonnees(donnees, date) {
   const site = donnees.site;
   return {
     schema: { nom: 'sankhealth-donnees', version: VERSION_SCHEMA_JSON, documentation: 'docs/schema-export-json.md' },
-    site: { titre: TITRE, version: site.version, mise_a_jour: site.mise_a_jour, adresse: ADRESSE, citation: citer(site) },
+    site: { titre: TITRE, version: site.version, mise_a_jour: site.mise_a_jour, adresse: ADRESSE, citation: citer(site), licence: LICENCES.donnees, licences: { ...LICENCES }, mention: MENTION_LICENCES },
     exporte_le: date || null,
     fichiers: FICHIERS_JSON,
     donnees: Object.fromEntries(FICHIERS_JSON.map(nom => [nom, donnees[nom]])),

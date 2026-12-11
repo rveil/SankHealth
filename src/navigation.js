@@ -18,9 +18,13 @@
 //     quand les flux du bloc zoomé ou sélectionné passent par eux. Pour le bloc
 //     zoomé, la colonne s'ajoute ou se retire sur place ; pour un bloc
 //     sélectionné, l'en-tête zoome sur lui avec la colonne ;
-//   - remonter : fil d'Ariane (« Vue d'ensemble › … ») et Échap ; le niveau
-//     quitté reste visible et sélectionné parmi ses voisins ; la croix de la
-//     fiche ferme la fiche et quitte la sélection.
+//   - remonter : fil d'Ariane (« Vue d'ensemble › … ») ; le niveau quitté reste
+//     visible et sélectionné parmi ses voisins ;
+//   - sortir (version 0.45.0) : le fil d'Ariane est une pile, et chaque zoom
+//     et chaque sélection y ajoutent un cran (src/pile-navigation.js).
+//     Croix de la fiche : toujours la vue d'ensemble. « Retour » dans la
+//     fiche : le cran précédent. Clic dans le vide du diagramme et Échap
+//     (même règle) : remonter d'un cran, sans sauter de cran (etatClicVide).
 //
 // Chaque fonction renvoie les champs de l'état à changer. Module sans
 // dépendance au navigateur (testé par node --test).
@@ -39,7 +43,7 @@ export const aDesComposantes = (modele, id, perimetre) => !!id && !estMembre(mod
 // Les modes de rémunération sont-ils proposés pour ce bloc ? Offreur (ou
 // famille d'un seul offreur) qui a des modes, hors ONDAM ; pas un membre de
 // niveau 2.
-export const modesProposes = (modele, id, perimetre) => !!id && !estMembre(modele, id) && !estMode(modele, id) && modesPossibles(modele, id, perimetre);
+export const modesProposes = (modele, id, perimetre) => !!id && perimetre !== 'pathologies' && !estMembre(modele, id) && !estMode(modele, id) && modesPossibles(modele, id, perimetre);
 
 // Modes affichés ou retour : zoom sur le bloc avec la colonne de ses modes ;
 // à nouveau, retour à ses composantes. Pour un mode zoomé, retour à son
@@ -110,6 +114,8 @@ export const idFiche = etat => (etat.isoler && etat.selection ? etat.selection :
 // Blocs que les filtres sélectionnent : financeur, famille de destinations,
 // profession (son offreur, ou la famille qui réunit ses offreurs).
 export function blocsDesFiltres(modele, etat) {
+  // vue « Pathologies » : pas de filtre
+  if (etat.perimetre === 'pathologies') return { fin: null, dest: null, prof: null };
   const fin = etat.perimetre !== 'ondam' && etat.activeFin ? etat.activeFin : null;
   const d = etat.perimetre === 'csbm' && etat.activeGroup ? modele.AGG_DEST.find(x => x.group === etat.activeGroup) : null;
   const p = etat.perimetre !== 'ondam' && etat.profession ? modele.PROFESSIONS.find(x => x.id === etat.profession) : null;
@@ -145,11 +151,11 @@ export function etatSelection(etat, id) {
   return { entite: id || null, isoler: false, detailler: false, modes: false, intermediaires: false, selection: null };
 }
 
-// Croix de la fiche : fermer la fiche, c'est quitter la sélection. Dans un
-// zoom, la sélection intérieure, sinon le zoom (vue d'ensemble) ; hors zoom,
-// le bloc ; pour le bloc d'un filtre, le filtre. null si rien n'est choisi.
+// Croix de la fiche : toujours un retour à la vue d'ensemble (sélection
+// retirée, zoom annulé ; année, périmètre et filtres sont gardés). Pour le bloc
+// d'un filtre (aucun bloc choisi), le filtre est retiré. null si rien n'est
+// choisi.
 export function etatFermeture(etat, filtre = null) {
-  if (etat.isoler && etat.entite && etat.selection) return { selection: null };
   if (etat.entite) return { ...VUE_ENSEMBLE };
   if (filtre) return { ...RETRAIT_FILTRE[filtre.cle] };
   return null;
@@ -170,6 +176,8 @@ export function etatZoom(modele, etat, id) {
 // composé › financeur détaillé ; famille de destinations › destination.
 export function cheminDe(modele, id) {
   if (!id) return [];
+  // vue « Pathologies » (version 0.46.0) : groupe › sous-groupe ; grand poste › poste
+  if (modele.PATHOLOGIES && modele.PATHOLOGIES.estNoeud(id)) return modele.PATHOLOGIES.chemin(id);
   if (modele.MODES) return modele.MODES.chemin(id);
   if (modele.NIVEAUX) return modele.NIVEAUX.chemin(id);
   return [{ id, libelle: id }];
@@ -187,13 +195,28 @@ export function etatRemonter(modele, etat, id) {
   return { entite: id, isoler: true, modes, detailler, selection: modes || detailler ? enfant : null };
 }
 
-// Échap dans un zoom : remonter d'un niveau ; au sommet, quitter le zoom en
-// gardant le bloc sélectionné. null hors zoom.
-export function etatNiveauSuperieur(modele, etat) {
-  if (!etat.isoler || !etat.entite) return null;
-  const ch = cheminDe(modele, etat.entite);
-  if (ch.length > 1) return etatRemonter(modele, etat, ch[ch.length - 2].id);
-  return { entite: etat.entite, isoler: false, detailler: false, modes: false, intermediaires: false, selection: null };
+// Clic dans le vide du diagramme et Échap (version 0.45.0) : remonter le fil
+// d'Ariane d'un cran.
+//   - bloc sélectionné dans un zoom : il est désélectionné, le zoom est gardé
+//     (on retombe sur la fiche du bloc zoomé) ;
+//   - sinon, fiche du bloc zoomé lui-même : dézoom d'un niveau de sa
+//     hiérarchie, avec la fiche du niveau au-dessus ; au sommet, la vue
+//     d'ensemble ;
+//   - bloc sélectionné hors zoom : la fiche se ferme (vue d'ensemble).
+// null si rien n'est sélectionné ni zoomé (aucun changement).
+export function etatClicVide(modele, etat) {
+  if (etat.isoler && etat.entite) {
+    if (etat.selection) return { selection: null };
+    const ch = cheminDe(modele, etat.entite);
+    if (ch.length > 1) {
+      const parent = ch[ch.length - 2].id;
+      const modes = estMode(modele, etat.entite) && modesProposes(modele, parent, etat.perimetre);
+      return { entite: parent, isoler: true, modes, detailler: !modes && aDesComposantes(modele, parent, etat.perimetre), intermediaires: etat.intermediaires, selection: null };
+    }
+    return { ...VUE_ENSEMBLE };
+  }
+  if (etat.entite) return { ...VUE_ENSEMBLE };
+  return null;
 }
 
 // Ouvrir une entité (« Explorer », liens des fiches) : elle est sélectionnée

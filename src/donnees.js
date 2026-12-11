@@ -1,9 +1,10 @@
-// Chargement des données (data/*.json).
+// Chargement des données (data/*.json). « pathologies » : vue « Dépenses par
+// pathologie » (lot 5, version 0.46.0).
 //
 // Le chargement est séparé de la lecture des fichiers : dans le navigateur, les
 // fichiers sont lus par HTTP (lireParHttp) ; dans les tests, sur le disque.
 
-export const FICHIERS = ['sources', 'agregats', 'consommation', 'emploi', 'nomenclature', 'textes', 'site', 'recherche', 'perspective', 'parcours', 'organismes', 'ecarts'];
+export const FICHIERS = ['sources', 'agregats', 'consommation', 'emploi', 'nomenclature', 'textes', 'site', 'recherche', 'perspective', 'parcours', 'organismes', 'ecarts', 'pathologies'];
 
 // lire(nomDeFichier) renvoie le contenu JSON analysé (ou une promesse).
 export async function chargerDonnees(lire) {

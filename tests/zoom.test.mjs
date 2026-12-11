@@ -9,7 +9,7 @@ import assert from 'node:assert/strict';
 import { chargerTout } from './aides.mjs';
 import { lireEtat, ecrireEtat, etatParDefaut, detaillable } from '../src/etat.js';
 import {
-  aDesComposantes, modesProposes, etatModes, etatSelection, etatZoom, etatRemonter, etatNiveauSuperieur, etatOuverture,
+  aDesComposantes, modesProposes, etatModes, etatSelection, etatZoom, etatRemonter, etatClicVide, etatOuverture,
   zoomUtile, blocSelectionne, idFiche, cheminDe, VUE_ENSEMBLE, cibleModes, modesAffiches, intermediairesAffiches, etatIntermediaires,
   blocsDesFiltres, blocDesFiltres, etatFermeture, cibleIntermediaires, etatIntermediairesDe,
 } from '../src/navigation.js';
@@ -116,7 +116,7 @@ test('filtres : le bloc filtré est sélectionné ; la croix de la fiche quitte 
   assert.equal(blocDesFiltres(M, D), null);
   // croix de la fiche
   assert.deepEqual(etatFermeture(avec({ entite: 'mg' })), VUE_ENSEMBLE);
-  assert.deepEqual(etatFermeture(avec({ entite: 'chu_chr', isoler: true, detailler: true, selection: 'chu_aphp' })), { selection: null }, 'dans un zoom : la sélection intérieure');
+  assert.deepEqual(etatFermeture(avec({ entite: 'chu_chr', isoler: true, detailler: true, selection: 'chu_aphp' })), VUE_ENSEMBLE, 'dans un zoom : la croix ne garde ni zoom ni sélection');
   assert.deepEqual(etatFermeture(avec({ entite: 'chu_chr', isoler: true, detailler: true })), VUE_ENSEMBLE, 'zoom sans sélection : retour à la vue d’ensemble');
   assert.deepEqual(etatFermeture(deux, { cle: 'fin', id: 'amc' }), { activeFin: null }, 'bloc d’un filtre : le filtre est retiré');
   assert.equal(etatFermeture(D), null);
@@ -143,24 +143,38 @@ test('sélection, zoom, sélection dans le zoom, zoom sur un niveau plus fin', (
   assert.deepEqual(etatZoom(M, e, 'mode.chu_chr.migac'), { entite: 'mode.chu_chr.migac', isoler: true, selection: null, detailler: false, modes: true, intermediaires: false });
 });
 
-test('remonter : fil d’Ariane et Échap ; le niveau quitté reste sélectionné', () => {
+test('remonter : fil d’Ariane (niveau quitté sélectionné) ; clic dans le vide et Échap (un cran, fiche du niveau au-dessus)', () => {
   const membre = avec({ entite: 'ch_70_150', isoler: true });
   assert.deepEqual(cheminDe(M, 'ch_70_150').map(c => c.id), ['agg_es_pub', 'ch', 'ch_70_150']);
-  assert.deepEqual(etatNiveauSuperieur(M, membre), { entite: 'ch', isoler: true, detailler: true, modes: false, selection: 'ch_70_150' });
   assert.deepEqual(etatRemonter(M, membre, 'agg_es_pub'), { entite: 'agg_es_pub', isoler: true, detailler: true, modes: false, selection: 'ch' });
-  // au sommet : la sélection du bloc, hors zoom
-  assert.deepEqual(etatNiveauSuperieur(M, avec({ entite: 'agg_es_pub', isoler: true, detailler: true })), { entite: 'agg_es_pub', isoler: false, detailler: false, modes: false, intermediaires: false, selection: null });
-  assert.equal(etatNiveauSuperieur(M, avec({ entite: 'agg_es_pub' })), null, 'hors zoom : rien à remonter');
+  // clic dans le vide, bloc sélectionné dans le zoom : il est désélectionné, le zoom est gardé
+  assert.deepEqual(etatClicVide(M, avec({ entite: 'ch', isoler: true, detailler: true, selection: 'ch_70_150' })), { selection: null });
+  // fiche du bloc zoomé : dézoom d'un niveau, avec la fiche du niveau au-dessus (rien n'est sélectionné)
+  assert.deepEqual(etatClicVide(M, membre), { entite: 'ch', isoler: true, detailler: true, modes: false, intermediaires: false, selection: null });
+  // au sommet : la vue d'ensemble
+  assert.deepEqual(etatClicVide(M, avec({ entite: 'agg_es_pub', isoler: true, detailler: true })), VUE_ENSEMBLE);
+  // hors zoom : la fiche se ferme ; rien de sélectionné, rien à remonter
+  assert.deepEqual(etatClicVide(M, avec({ entite: 'agg_es_pub' })), VUE_ENSEMBLE);
+  assert.equal(etatClicVide(M, avec({})), null, 'rien de sélectionné : aucun changement');
   // un mode remonte à son offreur, par mode
-  assert.deepEqual(etatNiveauSuperieur(M, avec({ entite: 'mode.mg.fmt', isoler: true, modes: true })), { entite: 'mg', isoler: true, detailler: false, modes: true, selection: 'mode.mg.fmt' });
+  assert.deepEqual(etatClicVide(M, avec({ entite: 'mode.mg.fmt', isoler: true, modes: true })), { entite: 'mg', isoler: true, detailler: false, modes: true, intermediaires: false, selection: null });
   // un financeur détaillé remonte au financeur composé, décomposé
-  assert.deepEqual(etatNiveauSuperieur(M, avec({ entite: 'amo', isoler: true })), { entite: 'secu', isoler: true, detailler: true, modes: false, selection: 'amo' });
+  assert.deepEqual(etatClicVide(M, avec({ entite: 'amo', isoler: true })), { entite: 'secu', isoler: true, detailler: true, modes: false, intermediaires: false, selection: null });
   // une destination remonte à sa famille, en flux seuls : la destination n'y est pas un bloc
   const dest = M.DESTINATIONS.find(d => cheminDe(M, d.id).length > 1);
-  const r = etatNiveauSuperieur(M, avec({ entite: dest.id, isoler: true }));
+  const r = etatClicVide(M, avec({ entite: dest.id, isoler: true }));
   assert.equal(r.selection, null);
   assert.equal(r.detailler, false);
   assert.deepEqual(VUE_ENSEMBLE, { entite: null, isoler: false, detailler: false, modes: false, intermediaires: false, selection: null });
+});
+
+test('croix de la fiche : toujours la vue d’ensemble ; le filtre n’est retiré que sans bloc choisi', () => {
+  for (const e of [avec({ entite: 'agg_es_pub' }), avec({ entite: 'agg_es_pub', isoler: true, detailler: true }), avec({ entite: 'ch', isoler: true, detailler: true, selection: 'ch_70_150' })]) {
+    assert.deepEqual(etatFermeture(e), VUE_ENSEMBLE);
+    assert.deepEqual(etatFermeture(e, { cle: 'fin', id: 'secu' }), VUE_ENSEMBLE, 'un bloc est choisi : le filtre reste');
+  }
+  assert.equal(etatFermeture(avec({})), null);
+  assert.deepEqual(etatFermeture(avec({}), { cle: 'fin', id: 'secu' }), { activeFin: null });
 });
 
 test('ouvrir une entité (« Explorer », liens des fiches) : elle est sélectionnée, la fenêtre se ferme', () => {
