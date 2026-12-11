@@ -8,31 +8,37 @@
 // écart est mécanique et ne doit pas être lu comme une évolution (version
 // 0.36.0). Module sans dépendance au navigateur.
 
-// Écart relatif (en valeur absolue) sous lequel un flux est dit stable : 1 %.
-// Seuil de lecture, non une donnée : à valider par l'auteur.
-export const SEUIL_STABLE = 0.01;
+// Lecture : la couleur d'un flux dit s'il croît plus vite ou moins vite que le
+// total de la vue entre les deux années (décision de l'auteur du 11 décembre
+// 2026), non le signe de son écart : en euros courants presque tout monte, et
+// le signe ne distinguerait presque rien. Le montant de l'écart et son
+// pourcentage restent affichés (bandeau, fiche, tableau des flux).
+//
+// Écart de croissance, en points, sous lequel un flux croît « comme
+// l'ensemble » : 1 point (0,01).
+export const SEUIL_COMME_ENSEMBLE = 0.01;
 
-export const CLASSES = ['hausse', 'baisse', 'stable', 'aval'];
+export const CLASSES = ['plus', 'moins', 'comme', 'aval'];
 
 export const LIBELLES_CLASSE = {
-  hausse: 'En hausse',
-  baisse: 'En baisse',
-  stable: 'Stable',
+  plus: 'Plus vite que l’ensemble',
+  moins: 'Moins vite que l’ensemble',
+  comme: 'Comme l’ensemble',
   aval: 'Aval ou écart de répartition : non comparé',
 };
 
 // Couleurs des flux (trait de 72 % d'opacité sur le fond du diagramme : le
 // contraste de 3:1 des éléments graphiques, WCAG 1.4.11, est vérifié dans
 // tests/differentiel.test.mjs, avec le fond de chaque habillage). Teinte chaude
-// pour la hausse, bleue pour la baisse : distinguables aussi en cas de
+// pour une croissance plus rapide, bleue pour une croissance plus lente : distinguables aussi en cas de
 // daltonisme ; la luminance diffère, et la légende nomme chaque classe.
 export const COULEURS = {
-  clair: { hausse: '#852d00', baisse: '#2468ab', stable: '#555d65', aval: '#9aa3ab' },
-  sombre: { hausse: '#ff9a4d', baisse: '#4a9ae6', stable: '#a3afba', aval: '#6b7783' },
+  clair: { plus: '#852d00', moins: '#2468ab', comme: '#555d65', aval: '#9aa3ab' },
+  sombre: { plus: '#ff9a4d', moins: '#4a9ae6', comme: '#a3afba', aval: '#6b7783' },
 };
 // Opacité du trait : celle des flux du diagramme (72 %), plus faible pour le
 // grisé.
-export const OPACITE = { hausse: 0.72, baisse: 0.72, stable: 0.72, aval: 0.3 };
+export const OPACITE = { plus: 0.72, moins: 0.72, comme: 0.72, aval: 0.3 };
 
 // Flux observé : ses deux extrémités sont des financeurs, des modes de
 // rémunération ou des offreurs (postes), pas un intermédiaire, une
@@ -44,16 +50,21 @@ export function fluxObserve(graphe, lien) {
 }
 
 // Classe d'un flux : e est son écart ({ ref, ecart, pct }) tel que le calcule
-// src/comparaison.js. Un flux absent de l'année de référence est en hausse.
-export function classeEcart(graphe, lien, e) {
+// src/comparaison.js ; tauxTotal, la croissance du total de la vue entre les
+// deux années (null si le total de référence est nul). Écart de croissance =
+// croissance du flux − croissance du total. Un flux absent de l'année de
+// référence croît plus vite que l'ensemble s'il apparaît.
+export function classeEcart(graphe, lien, e, tauxTotal) {
   if (!e || !fluxObserve(graphe, lien)) return 'aval';
-  if (e.pct == null) return e.ecart > 1e-9 ? 'hausse' : e.ecart < -1e-9 ? 'baisse' : 'stable';
-  if (Math.abs(e.pct) < SEUIL_STABLE) return 'stable';
-  return e.pct > 0 ? 'hausse' : 'baisse';
+  if (e.pct == null) return e.ecart > 1e-9 ? 'plus' : 'comme';
+  if (tauxTotal == null) return 'comme';
+  const d = e.pct - tauxTotal;
+  if (Math.abs(d) < SEUIL_COMME_ENSEMBLE) return 'comme';
+  return d > 0 ? 'plus' : 'moins';
 }
 
 export const classeDuFlux = (comparaison, graphe, lien) =>
-  classeEcart(graphe, lien, comparaison && comparaison.liens[lien.a + '>' + lien.b]);
+  classeEcart(graphe, lien, comparaison && comparaison.liens[lien.a + '>' + lien.b], comparaison && comparaison.total.pct);
 
 export const habillage = theme => (theme === 'sombre' ? 'sombre' : 'clair');
 export const couleurClasse = (classe, theme) => COULEURS[habillage(theme)][classe];
@@ -68,7 +79,7 @@ export const couleurVue = (classe, theme, fond) => vue(couleurClasse(classe, the
 
 // Comptes par classe, pour la légende et le texte alternatif.
 export function compterClasses(comparaison, graphe) {
-  const n = { hausse: 0, baisse: 0, stable: 0, aval: 0 };
+  const n = { plus: 0, moins: 0, comme: 0, aval: 0 };
   if (!comparaison) return n;
   for (const l of graphe.links) n[classeDuFlux(comparaison, graphe, l)]++;
   return n;
@@ -78,5 +89,5 @@ export function compterClasses(comparaison, graphe) {
 // teinte dépend de l'habillage).
 export function legendeTexte(theme) {
   const t = habillage(theme) === 'sombre' ? 'orange clair' : 'brun-orangé';
-  return `flux en hausse ${t}, en baisse bleus, stables gris foncé, aval grisé`;
+  return `flux croissant plus vite que l’ensemble ${t}, moins vite bleus, comme l’ensemble gris foncé, aval grisé`;
 }

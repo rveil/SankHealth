@@ -47,7 +47,7 @@ import { Courbe } from './courbe.js';
 import { estOrganisme, idsOrganismes } from '../organismes.js';
 import { colonneDuPanneau } from '../arborescences.js';
 import { limitesComparaison } from '../comparaison.js';
-import { classeDuFlux, couleurClasse, OPACITE as OPACITE_ECART, SEUIL_STABLE, legendeTexte } from '../differentiel.js';
+import { classeDuFlux, couleurClasse, OPACITE as OPACITE_ECART, SEUIL_COMME_ENSEMBLE, legendeTexte } from '../differentiel.js';
 import { ligneSources } from '../sources-methodes.js';
 import { TITRE as TITRE_SITE, citer } from '../documentation/citation.js';
 
@@ -59,9 +59,9 @@ const MODES_COULEUR = [
 ];
 // Légende des couleurs d'écart (comparaison d'années). Le seuil de stabilité est lu dans src/differentiel.js.
 const LIBELLES_ECART = {
-  hausse: 'Flux en hausse',
-  baisse: 'Flux en baisse',
-  stable: `Stable (écart inférieur à ${pct(SEUIL_STABLE, 1)})`,
+  plus: 'Croît plus vite que l’ensemble',
+  moins: 'Croît moins vite que l’ensemble',
+  comme: `Comme l’ensemble (à moins de ${(100 * SEUIL_COMME_ENSEMBLE).toFixed(0)} point près)`,
   aval: 'Aval grisé : écart mécanique',
 };
 const HABILLAGES = [['sobre', 'Sobre'], ['editorial', 'Éditorial']];
@@ -687,7 +687,7 @@ export class App extends Component {
     const S = this.state, M = this.props.modele;
     const details = DETAILS.filter(([k]) => S.detail[k]).map(([, l]) => l.toLowerCase());
     const mode = MODES_COULEUR.find(m => m.id === S.colorMode);
-    const lignes = [['Niveau de détail', details.length ? 'détaillé : ' + details.join(', ') : 'agrégé'], ['Couleurs', this.comparaison ? `sens de l’écart avec ${this.comparaison.annee} (${legendeTexte(this.habillageEcart())})` : mode ? mode.desc : S.colorMode]];
+    const lignes = [['Niveau de détail', details.length ? 'détaillé : ' + details.join(', ') : 'agrégé'], ['Couleurs', this.comparaison ? `croissance comparée à celle du total depuis ${this.comparaison.annee} (${legendeTexte(this.habillageEcart())})` : mode ? mode.desc : S.colorMode]];
     if (S.entite) {
       const n = this.graph && this.graph.nodes[S.entite];
       lignes.push([S.isoler ? 'Zoom sur' : 'Bloc sélectionné', n ? n.label : S.entite]);
@@ -1094,7 +1094,7 @@ export class App extends Component {
           <strong>Comparaison ${this.comparaison.annee} → ${S.year}</strong> : ${fmt(this.graph.total)} contre ${fmt(this.comparaison.total.ref)}${this.comparaison.total.pct != null ? html` (<span class="hf-num">${fmtEcart(this.comparaison.total.ecart)}, ${pctEcart(this.comparaison.total.pct)}</span>)` : null} ; écart de chaque nœud entre parenthèses, dans le tableau des flux, la fiche et l’export CSV.
           <span class="hf-statut calcule">Calculé</span> ${limitesComparaison(M, D, this.comparaison, S.year)}
           <ul class="hf-legende-ecart" aria-label=${`Couleur des flux : écart avec ${this.comparaison.annee}`}>
-            ${['hausse', 'baisse', 'stable', 'aval'].map(c => html`<li data-classe=${c}><span class="hf-trait-ecart" aria-hidden="true" style=${{ background: couleurClasse(c, this.habillageEcart()), opacity: OPACITE_ECART[c] }}></span>${LIBELLES_ECART[c]}</li>`)}
+            ${['plus', 'moins', 'comme', 'aval'].map(c => html`<li data-classe=${c}><span class="hf-trait-ecart" aria-hidden="true" style=${{ background: couleurClasse(c, this.habillageEcart()), opacity: OPACITE_ECART[c] }}></span>${LIBELLES_ECART[c]}</li>`)}
           </ul>
         </div>` : null}
         ${nEntite ? html`<div class=${'hf-bandeau hf-entite' + (isole ? ' isole' : '')}>
@@ -1135,7 +1135,7 @@ export class App extends Component {
           <div class="hf-legende-tete">
             <button type="button" class="hf-legende-bouton" aria-expanded=${legendeOuverte ? 'true' : 'false'} aria-controls="hf-legende-detail"
               onClick=${() => this.setState({ legendeOuverte: !legendeOuverte })}><span aria-hidden="true">${legendeOuverte ? '▾' : '▸'}</span> Légende et sources</button>
-            <span class="titre">${this.comparaison ? `Couleur des flux = sens de l’écart avec ${this.comparaison.annee} (hausse, baisse, stable ; aval grisé)` : mode ? mode.desc : 'Couleur des nœuds'}.</span>
+            <span class="titre">${this.comparaison ? `Couleur des flux = croissance du flux comparée à celle du total depuis ${this.comparaison.annee} (plus vite, moins vite, comme l’ensemble ; aval grisé)` : mode ? mode.desc : 'Couleur des nœuds'}.</span>
             ${legende.estimation ? html`<span class="element"><span class="hachures"></span>estimation</span>` : null}
             ${legende.ecart ? html`<span class="element"><span class="hachures ecart"></span>${S.perimetre === 'ondam' ? 'écart non réparti' : 'écart de répartition'}</span>` : null}
             <span class="hf-sources">${this.ligneDesSources || (this.ligneDesSources = ligneSources(D).texte)}\u00a0; détail\u00a0: <a href="sources-et-methodes.html">Sources et méthodes</a>.</span>

@@ -281,7 +281,7 @@
       },
       {
         "titre": "Comparaison d’années",
-        "texte": "Les écarts sont en euros courants, sans correction de l'inflation, entre deux années de l'édition 2026 des comptes de la santé ; la dernière année est provisoire. L'emploi des ressources reposant sur des profils d'une seule année, les écarts en aval ne reflètent que ceux des montants des offreurs : les flux de l'aval sont grisés, seuls ceux des financeurs, des modes de rémunération et des offreurs sont colorés selon le sens de leur écart."
+        "texte": "Les écarts sont en euros courants, sans correction de l'inflation, entre deux années de l'édition 2026 des comptes de la santé ; la dernière année est provisoire. L'emploi des ressources reposant sur des profils d'une seule année, les écarts en aval ne reflètent que ceux des montants des offreurs : les flux de l'aval sont grisés, seuls ceux des financeurs, des modes de rémunération et des offreurs sont colorés, selon qu'ils croissent plus vite, moins vite ou comme le total de la vue entre les deux années."
       },
       {
         "titre": "Évolution des montants",

@@ -9,8 +9,8 @@ import { elementsAffiches } from '../export-csv.js';
 import { dePerimetre } from './fiche.js';
 import { classeDuFlux } from '../differentiel.js';
 
-// Sens de l'écart d'un flux, en toutes lettres (doublon de la couleur du diagramme).
-const SENS = { hausse: 'Hausse', baisse: 'Baisse', stable: 'Stable', aval: 'Aval : écart mécanique' };
+// Croissance d'un flux par rapport à celle du total, en toutes lettres (doublon de la couleur du diagramme).
+const SENS = { plus: 'Plus vite', moins: 'Moins vite', comme: 'Comme l’ensemble', aval: 'Aval : écart mécanique' };
 
 export function TableauFlux({ app, fermer }) {
   const g = app.graph, S = app.state, M = app.props.modele;
