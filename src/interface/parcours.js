@@ -1,5 +1,5 @@
 // Lectures guidées : la démo (plusieurs étapes), les parcours ciblés
-// (plusieurs étapes, proposés dans « Explorer », version 0.44.0) et les
+// (plusieurs étapes, proposés dans « Explorer », version 0.45.0) et les
 // questions d'« Explorer » (une étape). La carte de lecture n'est pas modale :
 // le diagramme reste visible et manipulable.
 

@@ -1,5 +1,5 @@
 // Captures d'écran de la démo en six étapes, des parcours ciblés et des
-// nouveautés d'« Explorer » (version 0.44.0) : une capture par étape de la démo,
+// nouveautés d'« Explorer » (version 0.45.0) : une capture par étape de la démo,
 // la mise en évidence des commandes (deux styles, mouvement réduit, téléphone),
 // deux parcours, « Explorer » (parcours, question trouvée par une phrase, flux
 // d'au moins 10 Md€) et les questions proposées par une fiche.

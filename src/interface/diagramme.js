@@ -148,7 +148,7 @@ export function rendreDiagramme(app) {
       <rect x=${n.x} y=${n.y} width=${n.w} height=${n.h} rx="2" fill=${fill} stroke=${entite ? P.ink : P.halo} stroke-width=${entite ? 2 : 0.7} />
       ${estime ? html`<rect x=${n.x} y=${n.y} width=${n.w} height=${n.h} rx="2" fill="url(#hf-hatch)" opacity="0.5" pointer-events="none" />` : null}
     </g>`);
-    // un libellé se clique comme son bloc (sélection, puis zoom) : il ne compte pas comme un clic dans le vide du diagramme (version 0.44.0)
+    // un libellé se clique comme son bloc (sélection, puis zoom) : il ne compte pas comme un clic dans le vide du diagramme (version 0.45.0)
     const lc = { 'font-family': POLICE, 'paint-order': 'stroke', stroke: P.halo, 'stroke-width': 3, 'stroke-linejoin': 'round', style: 'cursor: pointer; transition: opacity .2s', opacity: dimv,
       onPointerDown: app.onNodeDown(n.id), onClick: app.onNodeClick(n.id) };
     const cy = n.y + n.h / 2, big = deuxLignes[n.id];

@@ -1,4 +1,4 @@
-// Pile de navigation (version 0.44.0) : le fil d'Ariane est une pile, et chaque
+// Pile de navigation (version 0.45.0) : le fil d'Ariane est une pile, et chaque
 // zoom et chaque sélection y ajoutent un cran.
 //
 // Un cran est la partie « navigation » de l'état : bloc zoomé ou sélectionné,

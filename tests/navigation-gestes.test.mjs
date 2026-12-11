@@ -1,4 +1,4 @@
-// Navigation (version 0.44.0), dans un vrai navigateur : le fil d'Ariane est une
+// Navigation (version 0.45.0), dans un vrai navigateur : le fil d'Ariane est une
 // pile. Croix de la fiche (vue d'ensemble), « Retour » (cran précédent), clic
 // sur un autre nœud (bascule), clic dans le vide (un cran), Échap (même règle),
 // adresse et historique, téléphone.

@@ -1,4 +1,4 @@
-// Filtre par montant d'« Explorer » (version 0.44.0) : les flux d'au moins X Md€
+// Filtre par montant d'« Explorer » (version 0.45.0) : les flux d'au moins X Md€
 // dans le diagramme de l'année et du périmètre affichés.
 //
 // Le graphe est celui de la vue par défaut du périmètre (blocs regroupés),

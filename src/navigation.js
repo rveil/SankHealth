@@ -20,7 +20,7 @@
 //     sélectionné, l'en-tête zoome sur lui avec la colonne ;
 //   - remonter : fil d'Ariane (« Vue d'ensemble › … ») ; le niveau quitté reste
 //     visible et sélectionné parmi ses voisins ;
-//   - sortir (version 0.44.0) : le fil d'Ariane est une pile, et chaque zoom
+//   - sortir (version 0.45.0) : le fil d'Ariane est une pile, et chaque zoom
 //     et chaque sélection y ajoutent un cran (src/pile-navigation.js).
 //     Croix de la fiche : toujours la vue d'ensemble. « Retour » dans la
 //     fiche : le cran précédent. Clic dans le vide du diagramme et Échap
@@ -191,7 +191,7 @@ export function etatRemonter(modele, etat, id) {
   return { entite: id, isoler: true, modes, detailler, selection: modes || detailler ? enfant : null };
 }
 
-// Clic dans le vide du diagramme et Échap (version 0.44.0) : remonter le fil
+// Clic dans le vide du diagramme et Échap (version 0.45.0) : remonter le fil
 // d'Ariane d'un cran.
 //   - bloc sélectionné dans un zoom : il est désélectionné, le zoom est gardé
 //     (on retombe sur la fiche du bloc zoomé) ;

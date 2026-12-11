@@ -1,4 +1,4 @@
-// Pile de navigation (version 0.44.0) : le fil d'Ariane est une pile, chaque
+// Pile de navigation (version 0.45.0) : le fil d'Ariane est une pile, chaque
 // zoom et chaque sélection y ajoutent un cran ; « Retour » revient au cran
 // précédent. Règles pures (src/pile-navigation.js) et règle du clic dans le
 // vide (src/navigation.js), rejouées sur des parcours complets.
