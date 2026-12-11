@@ -31,3 +31,16 @@ test('comparaisonPossible : règle partagée par l’adresse et les puces d’an
   assert.equal(comparaisonPossible(modele, 'csbm', 2025, 1999), false);
   assert.equal(comparaisonPossible(modele, 'csbm', 2025, null), false);
 });
+
+test('treemap : une valeur nulle ou négative donne une tuile sans surface, jamais NaN', async () => {
+  const { squarifier } = await import('../src/contexte.js');
+  const el = [{ id: 'a', valeur: 5 }, { id: 'b', valeur: 3 }, { id: 'c', valeur: 0 }, { id: 'd', valeur: -1 }];
+  const t = squarifier(el, 100, 50);
+  assert.equal(t.length, el.length);
+  for (const x of t) for (const k of ['x', 'y', 'w', 'h']) assert.ok(Number.isFinite(x[k]), `${x.id}.${k} = ${x[k]}`);
+  const surface = id => { const x = t.find(y => y.id === id); return x.w * x.h; };
+  assert.ok(Math.abs(surface('a') + surface('b') - 100 * 50) < 1e-6, 'les valeurs positives remplissent le cadre');
+  assert.equal(surface('c'), 0);
+  assert.equal(surface('d'), 0);
+  assert.deepEqual(squarifier([{ id: 'z', valeur: 0 }], 100, 50).map(x => [x.w, x.h]), [[0, 0]]);
+});
