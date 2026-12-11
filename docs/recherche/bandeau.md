@@ -367,3 +367,13 @@ Adresses relevées :
 - Code d’Ines-Omar 2023 (git.drees.fr, licence EUPL 1.2) : programmes R qui s’exécutent sur l’appariement SRCV-SNDS, non accessible ; il documente les définitions, il ne permet pas de recalculer les valeurs.
 - Classement COFOG des forfaits de soins des Ehpad (07 ou 10.2) : aucun texte trouvé.
 - Licence des fichiers de lekiosque : le jeu de data.gouv.fr est sous Licence Ouverte 2.0, mais aucune mention propre n’a été relevée sur la page de téléchargement de lekiosque.
+
+## 10. Mise en œuvre (phase 2, version 0.47.0)
+
+Faite selon `docs/lots/lot-6-bandeau.md` et les choix du § 7. Écarts et précisions par rapport à cette note :
+
+- **Ligne de contexte.** Elle est sur une ligne au-delà de 1 400 px, sur deux lignes courtes (« … % du PIB », puis « … €/hab. ») de 561 à 1 399 px. Sur téléphone, elle remplace le sous-titre de l’agrégat (« Soins & biens médicaux »…), que la fenêtre « i » reprend. Ainsi le bandeau garde sa hauteur sur téléphone ; sinon, la barre repliée de la fiche recouvre le bloc touché. À 1 440 px, il gagne une ligne (82 → 97 px).
+- **Données de la DREES.** Le tableur de la fiche 29 et les fichiers XLSX des fiches 14 et 15 n’ont pas été obtenus. Les valeurs sont lues dans les PDF fournis par l’auteur : par les étiquettes, ou par la géométrie des graphiques quand elles manquent. Elles portent le statut « calculé », sauf les valeurs étiquetées, « officielles ». Les scripts de lecture sont versés à côté des extraits.
+- **Douanes.** Séries A129 « brutes estimées » de lekiosque, 2011 à 2025 (choix 5 bis). La somme des postes a le champ du total CAF/FAB hors matériel militaire et sous le seuil ; son écart au total publié en février 2026 tient au millésime (§ 5.5 corrigé dans `sources/douanes/LISEZMOI.md`).
+- **Schéma d’emboîtement.** La partie commune est la part de l’ONDAM versée aux postes de la vue ONDAM mesurés par la CSBM, qui sont plafonnés au sous-objectif. Le dépassement de la CSBM sur le sous-objectif des établissements (« déficit hospitalier et autres écarts ») est compté dans « Sécurité sociale et État, hors ONDAM », avec un « dont ». Chaque barre égale son agrégat publié, chaque année (test).
+- **Graphiques.** Dessinés à la largeur mesurée de la fenêtre ; légende en texte et tableau des données sous chacun. Le reste à charge par décile ne suit pas le choix de l’année (données 2023).

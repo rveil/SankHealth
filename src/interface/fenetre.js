@@ -26,7 +26,8 @@ export class Fenetre extends Component {
     // le déclencheur peut avoir été remplacé (nœud redessiné) : on le retrouve par son identifiant
     const cible = d && d.isConnected ? d
       : d && d.dataset && d.dataset.noeud ? document.querySelector(`[data-noeud="${CSS.escape(d.dataset.noeud)}"]`)
-        : d && d.dataset && d.dataset.info ? document.querySelector(`[data-info="${CSS.escape(d.dataset.info)}"]`) : null;
+        : d && d.dataset && d.dataset.info ? document.querySelector(`[data-info="${CSS.escape(d.dataset.info)}"]`)
+          : d && d.dataset && d.dataset.tuile ? document.querySelector(`[data-tuile="${CSS.escape(d.dataset.tuile)}"]`) : null;
     // le panneau de la fiche, ouvert à la place (« Explorer » → entité), garde le focus qu'il a pris
     if (cible && typeof cible.focus === 'function') setTimeout(() => { const x = document.activeElement; if (!x || x === document.body || !x.isConnected) cible.focus(); }, 0);
   }

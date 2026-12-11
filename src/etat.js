@@ -45,7 +45,9 @@
 // sélection ; « panneau=fiche » des liens antérieurs est ignoré. Les fenêtres
 // des titres de colonnes (bouton « i », 0.24.0) : src/arborescences.js.
 export const PANNEAUX_COLONNES = ['colonne-financeurs', 'colonne-modes', 'colonne-offreurs', 'colonne-intermediaires', 'colonne-destinations'];
-export const PANNEAUX = ['tableau', 'limites', 'explorer', 'aide', ...PANNEAUX_COLONNES];
+// Fenêtres « i » des tuiles du bandeau (lot 6, version 0.47.0) : src/contexte.js.
+export const PANNEAUX_INFO = ['info-csbm', 'info-ondam', 'info-dcsi', 'info-pathologies', 'info-reste_a_charge', 'info-importations'];
+export const PANNEAUX = ['tableau', 'limites', 'explorer', 'aide', ...PANNEAUX_COLONNES, ...PANNEAUX_INFO];
 // Lectures guidées : la démo (« parcours=demo », ou le raccourci « ?demo ») et
 // les questions d'« Explorer ». Les parcours par profil de lecteur ont été
 // remplacés : leurs anciens liens ouvrent la démo, et « panneau=parcours »

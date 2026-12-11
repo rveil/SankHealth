@@ -1184,6 +1184,51 @@
       "date_consultation": "2026-12-08",
       "consultations": ["2026-12-07", "2026-12-08"],
       "note": "Sommes versées aux CPTS : 105,8 M€ en 2022 et 121 M€ en 2023 (p. 6 et 27 du PDF, chiffre de la Cnam). Extrait dans sources/senat/ (voir LISEZMOI)."
+    },
+    "insee_cofog_2026": {
+      "libelle": "INSEE — Dépenses des administrations publiques ventilées par fonction (COFOG), tableau 3.301",
+      "organisme": "Institut national de la statistique et des études économiques (Insee)",
+      "titre": "Dépenses des administrations publiques ventilées par fonction en 2025 — tableau 3.301 « Dépenses des administrations publiques (S13) ventilées par fonction »",
+      "edition": "Comptes nationaux annuels base 2020, Insee Résultats du 3 décembre 2026 : 2025 provisoire, 2024 semi-définitif",
+      "url": "https://www.insee.fr/fr/statistiques/8988847",
+      "date_consultation": "2026-12-11",
+      "note": "Fichier T_3301_fr.xlsx, feuille T_3301, opération OTE (total des dépenses), fonctions de niveau 1 ; dépenses consolidées. Extrait dans sources/insee/ (voir LISEZMOI). Licence Ouverte 2.0."
+    },
+    "drees_cns2026_panorama": {
+      "libelle": "DREES — Les dépenses de santé en 2025, édition 2026 (panorama) : annexe 1 et fiche 29",
+      "organisme": "Direction de la recherche, des études, de l’évaluation et des statistiques (DREES)",
+      "titre": "Les dépenses de santé en 2025 — Résultats des comptes de la santé — édition 2026 : annexe 1 « Comparaison des différents agrégats macroéconomiques de dépenses de santé » (p. 210 à 216) ; fiche 29 « Comparaisons internationales de la dépense courante de santé en 2024 et 2025 » (p. 184 à 188)",
+      "edition": "Édition 2026 (PDF du 30 septembre 2026, 265 pages)",
+      "url": "https://drees.solidarites-sante.gouv.fr/publications-communique-de-presse-infographie-documents-de-reference/261001-les-d%C3%A9penses-de-sant%C3%A9-en-2025-edition-2026-panorama-de-la-drees",
+      "date_consultation": "2026-12-11",
+      "note": "PDF fourni par l’auteur (le site de la DREES refuse le téléchargement automatique). Fiche 29 : données de la DREES pour la France ; OCDE, Eurostat et OMS (système international des comptes de la santé, SHA) pour les autres pays. Extraits et lecture du graphique 3 dans sources/drees-etat/ (voir LISEZMOI). Licence Ouverte 2.0."
+    },
+    "drees_complementaire_2026": {
+      "libelle": "DREES — La complémentaire santé, édition 2026 (panorama) : fiches 14 et 15 (Ines-Omar 2023)",
+      "organisme": "Direction de la recherche, des études, de l’évaluation et des statistiques (DREES)",
+      "titre": "La complémentaire santé — Acteurs, bénéficiaires, garanties — édition 2026 : fiche 14 « Le reste à charge des personnes après remboursement par l’assurance maladie complémentaire » ; fiche 15 « Le poids de la santé dans le revenu des ménages »",
+      "edition": "Édition 2026 (5 novembre 2026), modèle de microsimulation Ines-Omar 2023",
+      "url": "https://drees.solidarites-sante.gouv.fr/publications-communique-de-presse/panoramas-de-la-drees/261105_complementaire-sante",
+      "date_consultation": "2026-12-11",
+      "note": "PDF des fiches 14 à 16 fourni par l’auteur. Champ : France métropolitaine, ménages ordinaires, dépense de santé individualisable et présentée au remboursement de l’assurance maladie obligatoire. Valeurs relevées dans sources/drees-complementaire/ (voir LISEZMOI). Licence Ouverte 2.0."
+    },
+    "dgddi_historique_a129": {
+      "libelle": "Douanes (DGDDI) — Le chiffre du commerce extérieur : séries longues annuelles par produit (A129)",
+      "organisme": "Direction générale des douanes et droits indirects (Douanes)",
+      "titre": "Le chiffre du commerce extérieur — téléchargement des données agrégées : « Les données A129 » (séries longues annuelles brutes estimées depuis 2011)",
+      "edition": "Résultats d’octobre 2026 (archive Historique_produit.zip)",
+      "url": "https://lekiosque.finances.gouv.fr/site_fr/telechargement/telechargement_conjoncture.asp",
+      "date_consultation": "2026-12-11",
+      "note": "Importations CAF, exportations FAB, hors matériel militaire et données sous le seuil, estimations des déclarations tardives comprises. Extrait 2011-2025 dans sources/douanes/ (voir LISEZMOI)."
+    },
+    "dgddi_comex_2025": {
+      "libelle": "Douanes (DGDDI) — Le chiffre du commerce extérieur, analyse annuelle 2025",
+      "organisme": "Direction générale des douanes et droits indirects (Douanes)",
+      "titre": "Le chiffre du commerce extérieur — Analyse annuelle 2025 (tableaux et graphiques de synthèse, p. 24 à 27)",
+      "edition": "Publication du 6 février 2026",
+      "url": "https://www.douane.gouv.fr/sites/default/files/2026-02/09/chiffre-comex-Analyse-Annuelle-2025.pdf",
+      "date_consultation": "2026-12-11",
+      "note": "Sert aux points de 2000 et 2010, absents des séries longues annuelles. Extrait dans sources/douanes/ (voir LISEZMOI)."
     }
   }
 }

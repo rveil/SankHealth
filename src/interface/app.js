@@ -18,6 +18,8 @@ import { html } from './html.js';
 import { rendreDiagramme } from './diagramme.js';
 import { contenuFiche, Fiche, dePerimetre } from './fiche.js';
 import { Limites } from './limites.js';
+import { FenetreIndicateur } from './indicateur.js';
+import { ligneContexte, tuileDuPanneau } from '../contexte.js';
 import { TableauFlux } from './tableau.js';
 import { Explorer } from './explorer.js';
 import { CarteParcours, Repere, lancerDemo, avancer, lectureCourante, etapeDeLaDemo, fenetreFlottante, ouverturesDeLEtat } from './parcours.js';
@@ -970,7 +972,9 @@ export class App extends Component {
     // Périmètres : les trois agrégats, avec leur montant, sont le sélecteur ;
     // depuis la version 0.46.0, une quatrième tuile ouvre la vue « Pathologies »
     // (total de la cartographie de l'année affichée)
-    const choixPerimetre = ['csbm', 'ondam', 'dcsi'].map(k => ({ id: k, libelle: M.PERIMETRES[k].libelle, value: fmt(Y[k]), sub: M.PERIMETRES[k].indicateur }));
+    // Sous les trois agrégats : part du PIB et montant par habitant (lot 6,
+    // version 0.47.0) ; chaque tuile a son bouton « i » (fenêtre explicative).
+    const choixPerimetre = ['csbm', 'ondam', 'dcsi'].map(k => ({ id: k, libelle: M.PERIMETRES[k].libelle, value: fmt(Y[k]), sub: M.PERIMETRES[k].indicateur, ctx: ligneContexte(M, D, k, S.year) }));
     if (M.PATHOLOGIES) {
       const t = tuilePathologies(M, S.year);
       choixPerimetre.push({ id: 'pathologies', libelle: M.PERIMETRES.pathologies.libelle, value: fmt(t.valeur), sub: t.sous });
@@ -978,9 +982,14 @@ export class App extends Component {
     // Indicateurs
     const imports = this.importationsDe(S.year);
     const kpis = [
-      { label: 'Reste à charge', value: (Y.fin.menages * 100).toFixed(1).replace('.', ',') + ESPACE + '%', sub: fmt(Y.csbm * Y.fin.menages) + ' · ménages' },
-      { label: 'Importations', value: '≈ ' + fmt(imports.valeur), sub: imports.fourchette ? 'Estimation : ' + fmtFourchette(imports.fourchette) : 'Sorties du territoire (estim.)' },
+      { id: 'reste_a_charge', label: 'Reste à charge', value: (Y.fin.menages * 100).toFixed(1).replace('.', ',') + ESPACE + '%', sub: fmt(Y.csbm * Y.fin.menages) + ' · ménages' },
+      { id: 'importations', label: 'Importations', value: '≈ ' + fmt(imports.valeur), sub: imports.fourchette ? 'Estimation : ' + fmtFourchette(imports.fourchette) : 'Sorties du territoire (estim.)' },
     ];
+
+    // Bouton « i » d'une tuile : fenêtre explicative (src/interface/indicateur.js)
+    const boutonInfo = (id, libelle) => S.integre ? null : html`<button type="button" class="hf-tuile-info" data-tuile=${id}
+      aria-haspopup="dialog" aria-label=${`À propos : ${libelle}`} title=${`À propos : ${libelle} (définition, usages, champ, contexte)`}
+      onClick=${() => this.setState({ panneau: 'info-' + id })}>i</button>`;
 
     // Bandeau de périmètre (hors CSBM) ; vue « Pathologies » : champ, année affichée et rapprochement, toujours visibles
     const bandeau = pathos ? bandeauPathologies(M, D, S.year)
@@ -1078,16 +1087,17 @@ export class App extends Component {
 
       <section class="hf-indicateurs" aria-label="Périmètre, indicateurs clés et année">
         <div class="hf-perimetres" role="group" aria-label="Périmètre">
-          ${choixPerimetre.map(k => html`<div class=${'hf-indicateur choix' + (S.perimetre === k.id ? ' actif' : '')} key=${k.id}>
-            <div class="libelle"><button type="button" class="hf-puce hf-choix" aria-pressed=${S.perimetre === k.id ? 'true' : 'false'} aria-describedby=${'hf-ind-' + k.id} onClick=${() => this.choisirPerimetre(k.id)}>${k.libelle}</button></div>
+          ${choixPerimetre.map(k => html`<div class=${'hf-indicateur choix' + (S.perimetre === k.id ? ' actif' : '') + (k.ctx ? ' avec-contexte' : '')} key=${k.id}>
+            <div class="libelle"><button type="button" class="hf-puce hf-choix" aria-pressed=${S.perimetre === k.id ? 'true' : 'false'} aria-describedby=${'hf-ind-' + k.id} onClick=${() => this.choisirPerimetre(k.id)}>${k.libelle}</button>${boutonInfo(k.id, k.libelle)}</div>
             <div id=${'hf-ind-' + k.id}>
               <div class="valeur hf-num">${k.value}</div>
               <div class="detail">${k.sub}</div>
+              ${k.ctx ? html`<div class="detail hf-contexte hf-num" title=${k.ctx.titre}><span>${k.ctx.pib}</span><span>${k.ctx.habitant}</span><span class="hf-invisible"> (calculé${k.ctx.provisoire ? ', données provisoires' : ''})</span></div>` : null}
             </div>
           </div>`)}
         </div>
-        ${kpis.map(k => html`<div class="hf-indicateur">
-          <div class="libelle">${k.label}</div>
+        ${kpis.map(k => html`<div class="hf-indicateur" key=${k.id}>
+          <div class="libelle"><span>${k.label}</span>${boutonInfo(k.id, k.label)}</div>
           <div class="valeur hf-num">${k.value}</div>
           <div class="detail">${k.sub}</div>
         </div>`)}
@@ -1259,6 +1269,7 @@ export class App extends Component {
       </footer>
 
       ${!S.integre && S.panneau === 'limites' ? html`<${Limites} textes=${D.textes} fermer=${this.fermer} />` : null}
+      ${!S.integre && tuileDuPanneau(S.panneau) ? html`<${FenetreIndicateur} app=${this} fermer=${this.fermer} />` : null}
       ${!S.integre && S.panneau === 'aide' ? html`<${Aide} textes=${D.textes} fermer=${this.fermer} />` : null}
       ${!S.integre && S.panneau === 'tableau' ? html`<${TableauFlux} app=${this} fermer=${this.fermer} />` : null}
       ${!S.integre && S.panneau === 'explorer' ? html`<${Explorer} app=${this} fermer=${this.fermer} />` : null}

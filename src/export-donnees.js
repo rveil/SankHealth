@@ -19,7 +19,7 @@ export const NOMS_FEUILLES = ['Lisez-moi', 'Flux', 'Nœuds', 'Séries', 'Sources
 // Fichiers de données du jeu JSON complet : tout ce qui porte des chiffres ou
 // leurs métadonnées. Les textes de l'interface, les parcours guidés et les
 // synonymes de la recherche n'en font pas partie.
-export const FICHIERS_JSON = ['sources', 'agregats', 'consommation', 'emploi', 'organismes', 'nomenclature', 'perspective', 'ecarts', 'pathologies'];
+export const FICHIERS_JSON = ['sources', 'agregats', 'consommation', 'emploi', 'organismes', 'nomenclature', 'perspective', 'ecarts', 'pathologies', 'contexte'];
 export const VERSION_SCHEMA_JSON = 1;
 
 // Feuilles du classeur : [{ nom, lignes }] ; la première ligne est l'en-tête
