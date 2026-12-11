@@ -254,3 +254,16 @@ export function zoomUtile(modele, etat, graphe, id) {
   }
   return graphe.links.some(l => !(amont.has(l.b) || aval.has(l.a)));
 }
+
+// Chemin affiché par le fil d'Ariane (version 0.48.0) : celui de cheminDe, avec
+// les libellés du diagramme affiché. Un bloc d'écart de l'ONDAM n'a pas de
+// libellé dans la hiérarchie (son identifiant s'affichait), et en ONDAM un bloc
+// porte son nom de la vue (« Régimes obligatoires d'assurance maladie »,
+// « Établissements publics et ESPIC »), comme sa fiche.
+export function cheminAffiche(modele, id, graphe, perimetre) {
+  const nodes = graphe && graphe.nodes;
+  return cheminDe(modele, id).map(c => {
+    const n = nodes && nodes[c.id];
+    return n && n.label && (perimetre === 'ondam' || n.kind === 'ecart' || c.libelle === c.id) ? { ...c, libelle: n.label } : c;
+  });
+}

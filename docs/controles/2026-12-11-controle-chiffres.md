@@ -58,3 +58,8 @@ Au total, plus de 120 enregistrements relus un à un contre leur source, et l'in
 2. Schéma d'emboîtement (anomalie 2) : partie commune calculée sans les accords des maisons de santé et des CPTS (recommandé) ; ou garder le calcul et renommer le segment ; ou laisser en l'état.
 3. Évolution de l'ONDAM (anomalie 3) : mention de la différence de périmètre et taux officiel affiché à côté (recommandé) ; mention seule ; laisser en l'état.
 4. Valeurs lues sur graphique (anomalie 7) : statut « estimé » avec fourchette (recommandé) ; « calculé » avec mention « lu sur le graphique » ; laisser en l'état jusqu'aux tableurs.
+
+## Erratum et suites (version 0.47.2)
+
+- **Anomalie 4 retirée.** La marque « (p) » de la ligne 2023 du tableau POP1 de l'Insee porte sur le solde migratoire, non sur la population : la note du tableau dit « p : population au 1er janvier 2024, 2025, 2026, soldes migratoires 2023, 2024, 2025 […] : résultats provisoires » **[source]**. La population au 1er janvier 2023 est définitive ; `perspective.json` était juste. La lecture est désormais écrite dans la note de l'enregistrement, le registre et `sources/insee/LISEZMOI.md`.
+- **Suites données aux anomalies 1, 2, 3, 6, 7 et 9** : extraits CCSS et Insee versés avec `tests/transcription-agregats.test.mjs` ; partie commune du schéma bornée à la CSBM financée par la Sécurité sociale dans les sous-objectifs ; taux officiel de l'ONDAM (`ondam_evolution`) affiché à côté de l'évolution entre constats dans la fenêtre « i » ; écart ATIH 2023 arrondi au dixième de milliard ; valeurs lues sur graphique au statut « estimé » ; option `--ecrire` de `outils/importer-drees.mjs`.

@@ -8147,11 +8147,12 @@
           "methode": "Produits assurance maladie des établissements publics et privés à but non lucratif répondants (ATIH) moins financement par la Sécurité sociale du poste « Soins hospitaliers publics » (DREES, f110). L’ATIH compte les produits du titre 1, y compris dotations (MIGAC, aide à la contractualisation) et forfaits, sur les établissements répondants ; la DREES compte la consommation de soins de la CSBM du secteur public, ESPIC compris pour la majorité. L’écart n’est pas rapproché ligne à ligne."
         },
         {
-          "valeurs": {"total_source": 86, "montant_noeud": 86.008968, "ecart": -0.008968},
+          "valeurs": {"total_source": 86, "montant_noeud": 86.008968, "ecart": 0},
           "unite": "Md€",
           "annee": 2023,
           "statut": "calcule",
           "source": "atih_cf_2023",
+          "note": "Total de l’ATIH publié à 0,1 Md€ près (« 86,0 milliards d’euros ») : l’écart est arrondi au même pas, soit à ± 0,05 Md€ ; il est nul à cette précision.",
           "reference": "ATIH, note « Situation financière des établissements de santé en 2023 », p. 9 du PDF. Nœud : data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste p11000 « Soins hospitaliers publics », financeurs f110 ; années 2023. Extrait conservé dans sources/drees/cns_financement-2021-2025.csv.",
           "date_controle": "2026-12-07",
           "methode": "Produits assurance maladie des établissements publics et privés à but non lucratif répondants (ATIH) moins financement par la Sécurité sociale du poste « Soins hospitaliers publics » (DREES, f110). L’ATIH compte les produits du titre 1, y compris dotations (MIGAC, aide à la contractualisation) et forfaits, sur les établissements répondants ; la DREES compte la consommation de soins de la CSBM du secteur public, ESPIC compris pour la majorité. L’écart n’est pas rapproché ligne à ligne."

@@ -15,14 +15,19 @@ function millions(a) {
   return r === 0 && a > 0 ? '< 1' : String(r);
 }
 
-// Nombre de milliards : entier au-delà de 10, une décimale en deçà.
-const milliards = a => (a >= 10 ? Math.round(a) : a.toFixed(1)).toString().replace('.', ',');
+// Nombre de milliards : entier au-delà de 10, une décimale en deçà. Une valeur
+// qui s'arrondit à 10,0 s'écrit « 10 » (9,96 → « 10 », non « 10,0 »).
+const milliards = a => {
+  const dixieme = Math.round(a * 10) / 10;
+  return (dixieme >= 10 ? Math.round(a) : dixieme.toFixed(1)).toString().replace('.', ',');
+};
 
 // Montant : en milliards d'euros (entier au-delà de 10, une décimale en
 // deçà), en millions sous 1 Md€.
 export function fmt(v) {
   const a = Math.abs(v), signe = v < 0 ? '-' : '';
-  if (a < SEUIL_MILLIONS) return signe + millions(a) + ESPACE + 'M€';
+  // « < 1 M€ » ne porte pas de signe (comme fmtEcart) : « -< 1 M€ » n'existe pas
+  if (a < SEUIL_MILLIONS) { const m = millions(a); return (m === '< 1' ? '' : signe) + m + ESPACE + 'M€'; }
   return signe + milliards(a) + ESPACE + 'Md€';
 }
 
@@ -46,8 +51,10 @@ export function pctFourchette([bas, haut]) {
   return `${Math.round(100 * bas)} à ${Math.round(100 * haut)}` + ESPACE + '%';
 }
 
-// Part en pourcentage, une décimale.
+// Part en pourcentage, une décimale ; « — » quand le total est nul (la part
+// n'a pas de sens : jamais « NaN % »).
 export function pct(v, total) {
+  if (!total || !Number.isFinite(v / total)) return '—';
   return (100 * v / total).toFixed(1).replace('.', ',') + ESPACE + '%';
 }
 
@@ -76,7 +83,11 @@ export function fmtEcart(v) {
   if (a < SEUIL_MILLIONS) { const m = millions(a); return (m === '< 1' ? '' : s) + m + ESPACE + 'M€'; }
   return s + milliards(a) + ESPACE + 'Md€';
 }
+// Variation en pourcentage, signée ; « — » si elle n'est pas définie ; sans
+// signe quand elle s'arrondit à 0,0 (jamais « +0,0 % » ni « −0,0 % »).
 export function pctEcart(r) {
-  const s = r > 0 ? '+' : r < 0 ? '−' : '';
-  return s + Math.abs(100 * r).toFixed(1).replace('.', ',') + ESPACE + '%';
+  if (!Number.isFinite(r)) return '—';
+  const t = Math.abs(100 * r).toFixed(1).replace('.', ',');
+  const s = t === '0,0' ? '' : r > 0 ? '+' : '−';
+  return s + t + ESPACE + '%';
 }

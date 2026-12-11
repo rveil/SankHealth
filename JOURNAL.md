@@ -2,6 +2,50 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.47.5 — 11 décembre 2026
+
+Corrections de données après le contrôle indépendant des chiffres (`docs/controles/2026-12-11-controle-chiffres.md`).
+
+- **Traçabilité** : extraits des rapports de la CCSS (ONDAM et sous-objectifs 2021 à 2025, indemnités journalières 2021 à 2024) et de l’Insee (PIB, population) versés dans `sources/`, avec test de transcription.
+- **ONDAM** : taux d’évolution officiel de la Commission des comptes (à périmètre constant) affiché dans la fenêtre « i » à côté de l’évolution entre constats.
+- **Schéma d’emboîtement** : la partie commune de la CSBM et de l’ONDAM ne compte plus les accords des maisons de santé et des CPTS hors CSBM.
+- **Statuts** : valeurs lues sur des graphiques de la DREES (comparaison internationale, reste à charge en part du revenu) passées au statut « estimé », précision de lecture indiquée.
+- **Registre** : édition des comptes nationaux, adresse du rapport « Charges et produits », empreintes des douanes, CHU de `LICENCES.md`, écart ATIH 2023 arrondi à la précision de sa source ; la population 2023 est bien définitive (lecture du tableau de l’Insee précisée).
+- **Outils** : `importer-drees.mjs` n’écrit qu’avec `--ecrire`.
+- **À valider par l’auteur** : adresse du rapport « Charges et produits » (non ouvrable par automate) ; précision de lecture décrite dans la méthode pour la comparaison internationale.
+
+## 0.47.4 — 11 décembre 2026
+
+Corrections des textes (suites de la relecture du 11 décembre 2026).
+
+- **Quatre périmètres** dans le Lisez-moi, le Guide et la démo, la vue Pathologies définie ; contradiction du Lisez-moi levée (« ni les patients »).
+- **Guide** : mentions historiques « depuis la version 0.x » retirées.
+- **Limites** : nouveau point « Vue Pathologies et bandeau ».
+- **Aucun montant écrit à la main** dans `data/textes.json` (test étendu à ce fichier).
+- **Exactitude** : fiches des audioprothèses et du reste à charge corrigées ; date de lecture des conditions de réutilisation ; total de l’exercice coordonné « calculé » (répartition estimée) ; proportion non sourcée retirée ; sigle AMO retiré des fiches.
+- **À valider par l’auteur** : formulation du point « Vue Pathologies et bandeau » ; puces de filtre « AMO + État » et « AMC », encore à développer (lot de découpage de l’interface).
+
+## 0.47.3 — 11 décembre 2026
+
+Corrections des parcours et d’Explorer (suites du contrôle du 11 décembre 2026).
+
+- **Année de départ** : en 2021, la démo, le parcours ONDAM et la question sur l’évolution affichent un texte de repli au lieu d’une évolution « entre 2021 et 2021 ».
+- **Textes** : démo (totaux de la CSBM, « quatre cases » avec la vue Pathologies), parcours ONDAM (« Les écarts avec la CSBM »), réponse « au-delà des soins » complétée de la gouvernance (la DCSi se reconstitue chaque année).
+- **Fil d’Ariane** : libellés lisibles, y compris pour les écarts de la vue ONDAM.
+- **Recherche par phrase** plus tolérante (singulier et pluriel, nombres ignorés, deux tiers des mots suffisent).
+- **Quatre questions nouvelles** : taux de prise en charge par offreur, reste à charge par habitant, poids dans le PIB, indemnités journalières (hors dépenses de crise).
+- **À valider par l’auteur** : textes de repli de l’année de départ ; phrase de la démo sur le quatrième périmètre.
+
+## 0.47.2 — 11 décembre 2026
+
+Corrections du code (suites de la revue du 11 décembre 2026).
+
+- **Formats** : plus de « NaN % » (une part indéfinie s’affiche « — »), ni « -< 1 M€ », ni « 10,0 Md€ » pour 9,96 Md€ (affiché « 10 Md€ »), ni « +0,0 % ».
+- **Page d’accueil** : description sans année ; préchargement des modules (liste vérifiée par un test).
+- **Code** : cinq exports inutiles retirés ; reprise des anciens identifiants d’adresse fiabilisée.
+- **Tests** : invariants (aucune vue sans valeur numérique, adresse idempotente) et exports jusque-là sans test.
+- **À valider par l’auteur** : « — » affiché à la place d’une part indéfinie.
+
 ## 0.47.1 — 11 décembre 2026
 
 Vérification d’ensemble de la version 0.47.0 par six sessions de contrôle (rapports dans `docs/controles/2026-12-11-*.md`).

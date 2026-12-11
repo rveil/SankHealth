@@ -14,7 +14,8 @@
 // Les tests (tests/drees.test.mjs) refont ce calcul et vérifient que les
 // fichiers servis lui sont identiques. Pour mettre à jour les données après
 // une nouvelle édition : remplacer l'extrait, ajuster EDITION et les années,
-// puis lancer `node outils/importer-drees.mjs`.
+// puis lancer `node outils/importer-drees.mjs --ecrire` (sans option : comparaison
+// seule, rien n'est écrit).
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -495,7 +496,8 @@ export function appliquer(table, agregats, consommation) {
   }
 }
 
-// Ligne de commande : met à jour data/agregats.json et data/consommation.json.
+// Ligne de commande : compare data/agregats.json et data/consommation.json à la
+// lecture de l'extrait ; les réécrit avec --ecrire.
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
   const lire = f => JSON.parse(fs.readFileSync(path.join(RACINE, f), 'utf8'));
   const agregats = lire('data/agregats.json'), consommation = lire('data/consommation.json');
@@ -505,7 +507,13 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
     const { csbm, dcsi, ondam, financement_csbm, financement_dcsi, ...reste } = y;
     agregats.annees[a] = { csbm, dcsi, ondam, financement_csbm, financement_dcsi, ...reste };
   }
-  fs.writeFileSync(path.join(RACINE, 'data/agregats.json'), versTexte(agregats));
-  fs.writeFileSync(path.join(RACINE, 'data/consommation.json'), versTexte(consommation));
-  console.log('data/agregats.json et data/consommation.json mis à jour depuis ' + EXTRAIT);
+  const nouveaux = { 'data/agregats.json': versTexte(agregats), 'data/consommation.json': versTexte(consommation) };
+  const changes = Object.keys(nouveaux).filter(f => fs.readFileSync(path.join(RACINE, f), 'utf8') !== nouveaux[f]);
+  if (process.argv.includes('--ecrire')) {
+    for (const f of changes) fs.writeFileSync(path.join(RACINE, f), nouveaux[f]);
+    console.log(changes.length ? `${changes.join(' et ')} mis à jour depuis ${EXTRAIT}` : `Rien à écrire : données identiques à la lecture de ${EXTRAIT}`);
+  } else {
+    // sans --ecrire, rien n'est écrit (même convention que les autres scripts d'import)
+    console.log(changes.length ? `À mettre à jour : ${changes.join(', ')} (relancer avec --ecrire)` : `Données identiques à la lecture de ${EXTRAIT}`);
+  }
 }

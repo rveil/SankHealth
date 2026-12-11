@@ -14,7 +14,7 @@
 - **`vendor/`** et **`tests/outils/`** : composants tiers, chacun sous sa propre licence (dossier du composant).
 - **Les chiffres publiés par les organismes sources**, repris dans `data/`. L’ODbL porte sur la base de données du site (sélection, structure, calculs, estimations), non sur ces contenus. La plupart des sources autorisent la réutilisation libre avec citation de la source et de la date (Licence Ouverte d’Etalab, ODbL, régime des informations publiques du code des relations entre le public et l’administration, art. L321-1 et suivants). Quelques-unes affichent des conditions plus restrictives :
   - ATIH (usage non commercial, sans modification) ;
-  - comptes financiers de CHU dont les mentions légales réservent les droits de reproduction ou n’autorisent que la réutilisation non commerciale (Bordeaux, Montpellier, et pour mémoire Nancy, Rouen et Tours) ;
+  - comptes financiers de CHU dont les mentions légales réservent les droits de reproduction ou n’autorisent que la réutilisation non commerciale (Bordeaux, Montpellier) ; les CHU de Nancy, Rouen et Tours, consultés sans qu’aucun de leurs chiffres soit repris, ne figurent pas au registre des sources (`sources/chu/LISEZMOI.md`) ;
   - rapports SFCR de Malakoff Humanis (reproduction interdite sans autorisation) ;
   - document de méthode de la cartographie des pathologies (aucune mention).
 

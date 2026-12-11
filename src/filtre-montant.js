@@ -40,6 +40,3 @@ export function fluxAuDessus(modele, annee, perimetre, seuil) {
     }));
 }
 
-// Nombre total de flux de la vue (pour dire « N flux sur M »).
-export const nombreDeFlux = (modele, annee, perimetre) => modele.buildGraph(annee, { perimetre }).links.length;
-

@@ -1333,8 +1333,10 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
     })],
     ecart_champ: [...[2021, 2022].map(a => ({ a, total: mAtih(a)(ATIH[a].total), source: ATIH[a].source, page: ATIH[a].page, note: `note d’analyse des comptes financiers ${a}` })),
       { a: 2023, total: ATIH_2023.total, source: ATIH_2023.source, page: ATIH_2023.page, note: 'note « Situation financière des établissements de santé en 2023 »' }].map(({ a, total, source, page, note }) => enr({
-      valeurs: { total_source: total, montant_noeud: r6(csbm(a, 'p11000', 'f110')), ecart: r6(total - csbm(a, 'p11000', 'f110')) },
+      // 2023 : total publié à 0,1 Md€ près ; l'écart est arrondi au même pas (version 0.47.2)
+      valeurs: { total_source: total, montant_noeud: r6(csbm(a, 'p11000', 'f110')), ecart: a === ATIH_2023.annee ? (Math.round((total - csbm(a, 'p11000', 'f110')) * 10) / 10 || 0) : r6(total - csbm(a, 'p11000', 'f110')) },
       unite: 'Md€', annee: a, statut: 'calcule', source,
+      ...(a === ATIH_2023.annee ? { note: 'Total de l’ATIH publié à 0,1 Md€ près (« 86,0 milliards d’euros ») : l’écart est arrondi au même pas, soit à ± 0,05 Md€ ; il est nul à cette précision.' } : {}),
       reference: `ATIH, ${note}, p. ${page} du PDF. Nœud : ${REF_DREES('p11000 « Soins hospitaliers publics »', 'f110', String(a))}`,
       date_controle: a === ATIH_2023.annee ? DATE_FICHES : DATE,
       methode: 'Produits assurance maladie des établissements publics et privés à but non lucratif répondants (ATIH) moins financement par la Sécurité sociale du poste « Soins hospitaliers publics » (DREES, f110). L’ATIH compte les produits du titre 1, y compris dotations (MIGAC, aide à la contractualisation) et forfaits, sur les établissements répondants ; la DREES compte la consommation de soins de la CSBM du secteur public, ESPIC compris pour la majorité. L’écart n’est pas rapproché ligne à ligne.',

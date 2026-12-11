@@ -89,10 +89,10 @@ function international() {
   return {
     pays,
     part_pib: {
-      par_annee, unite: '% du PIB', annee: null, statut: 'calcule', source: 'drees_cns2026_panorama',
+      par_annee, unite: '% du PIB', annee: null, statut: 'estime', source: 'drees_cns2026_panorama',
       reference: 'Fiche 29 « Comparaisons internationales de la dépense courante de santé en 2024 et 2025 », graphique 3 « DCSi en 2024 et 2025 », p. 187 de l’ouvrage (p. 189 du PDF).',
       date_controle: DATE_CONTROLE, provisoires: ['2025'],
-      methode: 'Le graphique ne porte pas d’étiquettes : hauteur des barres (2025) et position des losanges (2024) lues dans la géométrie du PDF, rapportées au quadrillage (script sources/drees-etat/extraire-fiche29-graphique3.py), à environ 0,02 point près. Contrôles : valeurs citées dans le texte de la fiche retrouvées (France 11,8 % en 2025, États-Unis 17,6 %, Allemagne 12,7 %, UE 10,5 %) ; France 2024 égale à la DCSi rapportée au PIB par le site.',
+      methode: 'Le graphique ne porte pas d’étiquettes : hauteur des barres (2025) et position des losanges (2024) lues dans la géométrie du PDF, rapportées au quadrillage (script sources/drees-etat/extraire-fiche29-graphique3.py), à environ 0,02 point près : chaque valeur est une estimation, à ± 0,02 point (fourchette non portée par les données, la série étant par année et par pays). Contrôles : valeurs citées dans le texte de la fiche retrouvées (France 11,8 % en 2025, États-Unis 17,6 %, Allemagne 12,7 %, UE 10,5 %) ; France 2024 égale à la DCSi rapportée au PIB par le site.',
       note: 'DREES (comptes de la santé) pour la France ; OCDE, Eurostat et OMS (système international des comptes de la santé, SHA) pour les autres pays. 2025 : estimations provisoires, projetées par l’OCDE pour les pays qui n’en ont pas transmis. Moyenne de l’UE calculée sur les pays disponibles (Malte absente). Bulgarie, Chypre, Croatie et Roumanie : pas de donnée 2025.',
     },
   };
@@ -102,6 +102,8 @@ function deciles() {
   const [, ...lignes] = lireCsv(EXTRAITS.deciles);
   const serie = (fiche, graphique, indicateur) => Object.fromEntries(lignes
     .filter(l => l[0] === fiche && l[1] === graphique && l[3] === indicateur).map(l => [cleDecile(l[2]), nombre(l[4])]));
+  // bornes d'une valeur lue sur un graphique : ± precision, arrondies au centième
+  const fourchette = (v, precision) => Object.fromEntries(Object.entries(v).map(([k, x]) => [k, [Math.round((x - precision) * 100) / 100, Math.round((x + precision) * 100) / 100]]));
   const base = { annee: 2023, source: 'drees_complementaire_2026', date_controle: DATE_CONTROLE };
   const champ = 'Ines-Omar 2023 : France métropolitaine, ménages ordinaires ; dépense de santé individualisable et présentée au remboursement de l’assurance maladie obligatoire.';
   return {
@@ -113,9 +115,10 @@ function deciles() {
     primes_revenu: { valeurs: serie('fiche 15', 'graphique 1', 'Primes'), unite: '% du revenu', statut: 'officiel', ...base,
       reference: 'Fiche 15, graphique 1 « Dépenses affectées au financement du système de santé et au paiement des soins », série « Primes », p. 112 (valeurs étiquetées).',
       note: champ + ' Primes : cotisations des complémentaires, taxe de solidarité additionnelle et contributions à la C2S participative comprises. Revenu : revenu disponible augmenté des primes des contrats d’entreprise et des prélèvements directs qui financent l’assurance maladie obligatoire.' },
-    rac_amc_revenu: { valeurs: serie('fiche 15', 'graphique 1', 'RAC AMC'), unite: '% du revenu', statut: 'calcule', ...base,
+    rac_amc_revenu: { valeurs: serie('fiche 15', 'graphique 1', 'RAC AMC'), unite: '% du revenu', statut: 'estime', ...base,
       reference: 'Fiche 15, graphique 1, série « RAC AMC », p. 112 (non étiquetée).',
-      methode: 'Hauteur des segments lue dans la géométrie du PDF, échelle étalonnée sur les segments étiquetés du financement de l’assurance maladie obligatoire (script sources/drees-complementaire/extraire-fiche15-graphique1.py) ; chaque segment étiqueté est retrouvé à 0,03 point près.', note: champ },
+      methode: 'Hauteur des segments lue dans la géométrie du PDF, échelle étalonnée sur les segments étiquetés du financement de l’assurance maladie obligatoire (script sources/drees-complementaire/extraire-fiche15-graphique1.py) ; chaque segment étiqueté est retrouvé à 0,03 point près ; fourchette de ± 0,03 point.', note: champ,
+      fourchette: fourchette(serie('fiche 15', 'graphique 1', 'RAC AMC'), 0.03) },
     effort_total: { valeurs: serie('fiche 15', 'graphique 4', 'Total'), unite: '% du revenu', statut: 'officiel', ...base,
       reference: 'Fiche 15, graphique 4 « Distribution des taux d’effort des ménages pour l’ensemble des dépenses de santé », totaux, p. 116 (valeurs étiquetées).',
       note: champ + ' Ménages classés par dixième de taux d’effort (et non de niveau de vie, malgré le libellé de l’axe : voir la lecture du graphique) ; effort : financement de l’assurance maladie obligatoire, primes et reste à charge après complémentaire.' },

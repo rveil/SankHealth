@@ -39,7 +39,7 @@ import { cran, empiler, precedent, etatDuCran, vueEnsemble } from '../pile-navig
 import { lireEtat, ecrireEtat, etatParDefaut, CHAMPS_ADRESSE, estMembre, detaillable, estMode, modesPossibles, estIntermediaire, comparaisonPossible } from '../etat.js';
 import {
   VUE_ENSEMBLE, blocSelectionne, idFiche, etatSelection, etatModes, cibleModes, modesAffiches, intermediairesAffiches, etatIntermediaires,
-  cibleIntermediaires, etatIntermediairesDe, etatZoom, cheminDe, etatRemonter, etatClicVide, etatOuverture, etatFermeture, blocDesFiltres, RETRAIT_FILTRE, zoomUtile,
+  cibleIntermediaires, etatIntermediairesDe, etatZoom, cheminDe, cheminAffiche, etatRemonter, etatClicVide, etatOuverture, etatFermeture, blocDesFiltres, RETRAIT_FILTRE, zoomUtile,
 } from '../navigation.js';
 import { etatEtape } from '../parcours.js';
 import { libelleFiltres, filtresActifs, grapheDeLaVue } from '../vue.js';
@@ -1057,7 +1057,7 @@ export class App extends Component {
     const isole = !!(nEntite && filtres && filtres.entite);
     // fil d'Ariane : chemin du bloc choisi (du bloc zoomé, puis la sélection
     // intérieure), suivi du seul montant et du statut de la fiche
-    const chemin = nEntite ? cheminDe(M, S.entite) : [];
+    const chemin = nEntite ? cheminAffiche(M, S.entite, g, S.perimetre) : [];
     const interieure = isole && S.selection && fiche ? { id: S.selection, libelle: fiche.titre } : null;
     const selId = blocSelectionne(S);
     const nSel = selId && g ? g.nodes[selId] || null : null;
