@@ -8,7 +8,7 @@ import { sourcesDuNoeud } from './fiches.js';
 import { elementsAffiches } from './export-csv.js';
 import { assemblerEcarts } from './ecarts.js';
 import { dateLongue } from './format.js';
-import { citer, TITRE, ADRESSE } from './documentation/citation.js';
+import { citer, TITRE, ADRESSE, LICENCES, MENTION_LICENCES } from './documentation/citation.js';
 
 const COLONNES = ['Financeurs', 'Offreurs de soins', 'Intermédiaires', 'Destinations'];
 const colonne = c => (c === 0.5 ? 'Modes de rémunération' : COLONNES[c]);
@@ -92,6 +92,7 @@ export function feuillesClasseur({ graphe, modele, donnees, annee, perimetre, fi
     ['Version du site', site.version],
     ['Mise à jour du site', dateLongue(site.mise_a_jour)],
     ['Citation recommandée', citer(site)],
+    ['Licence', `Données sous licence ${LICENCES.donnees} ; textes et présentation sous licence ${LICENCES.contenus} (voir « À propos »).`],
   ];
   return [
     { nom: 'Lisez-moi', lignes: [['Rubrique', 'Valeur'], ...lisezMoi] },
@@ -110,7 +111,7 @@ export function jeuDeDonnees(donnees, date) {
   const site = donnees.site;
   return {
     schema: { nom: 'sankhealth-donnees', version: VERSION_SCHEMA_JSON, documentation: 'docs/schema-export-json.md' },
-    site: { titre: TITRE, version: site.version, mise_a_jour: site.mise_a_jour, adresse: ADRESSE, citation: citer(site) },
+    site: { titre: TITRE, version: site.version, mise_a_jour: site.mise_a_jour, adresse: ADRESSE, citation: citer(site), licence: LICENCES.donnees, licences: { ...LICENCES }, mention: MENTION_LICENCES },
     exporte_le: date || null,
     fichiers: FICHIERS_JSON,
     donnees: Object.fromEntries(FICHIERS_JSON.map(nom => [nom, donnees[nom]])),

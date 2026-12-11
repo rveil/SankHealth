@@ -2,6 +2,15 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.44.0 — 11 décembre 2026
+
+Licences du site (décision de l’auteur du 11 décembre 2026).
+
+- **Trois licences libres, à partage dans les mêmes conditions** : code sous EUPL 1.2 (fichier `LICENSE`) ; textes, schémas, diagrammes et images exportées sous CC BY-SA 4.0 ; données mises en forme et exportées sous ODbL 1.0, déjà imposée par la cartographie des pathologies (dossier `LICENSES`). Réutilisation libre, y compris commerciale, en citant l’auteur et en diffusant les œuvres et bases dérivées sous la même licence. Les chiffres des organismes sources restent soumis à leurs propres conditions.
+- **À propos** : rubrique « Conditions de réutilisation du site » rédigée (elle indiquait « à préciser ») ; README et `CITATION.cff` (champ `license`) mis à jour.
+- **Exports** : « © » et licence dans la signature des images ; ligne « Licence » dans l’onglet Lisez-moi du classeur ; champs `licence`, `licences` et `mention` dans le JSON.
+- **À valider par l’auteur** : avis d’un juriste sur la titularité des droits (création personnelle, sujet proche des fonctions de l’auteur), sur la compatibilité de ces licences avec les conditions des sources, et sur la rédaction des mentions.
+
 ## 0.43.0 — 11 décembre 2026
 
 Évolution des montants (lot 2 de la feuille de route, `docs/lots/lot-2-evolution.md`) ; méthode d’affectation de la cartographie des pathologies (lot 5). Totaux et montants inchangés.
