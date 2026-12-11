@@ -148,7 +148,9 @@ export function rendreDiagramme(app) {
       <rect x=${n.x} y=${n.y} width=${n.w} height=${n.h} rx="2" fill=${fill} stroke=${entite ? P.ink : P.halo} stroke-width=${entite ? 2 : 0.7} />
       ${estime ? html`<rect x=${n.x} y=${n.y} width=${n.w} height=${n.h} rx="2" fill="url(#hf-hatch)" opacity="0.5" pointer-events="none" />` : null}
     </g>`);
-    const lc = { 'font-family': POLICE, 'paint-order': 'stroke', stroke: P.halo, 'stroke-width': 3, 'stroke-linejoin': 'round', 'pointer-events': 'none', style: 'transition: opacity .2s', opacity: dimv };
+    // un libellé se clique comme son bloc (sélection, puis zoom) : il ne compte pas comme un clic dans le vide du diagramme (version 0.44.0)
+    const lc = { 'font-family': POLICE, 'paint-order': 'stroke', stroke: P.halo, 'stroke-width': 3, 'stroke-linejoin': 'round', style: 'cursor: pointer; transition: opacity .2s', opacity: dimv,
+      onPointerDown: app.onNodeDown(n.id), onClick: app.onNodeClick(n.id) };
     const cy = n.y + n.h / 2, big = deuxLignes[n.id];
     const taille = n.col === 0 && !ecart ? 12.5 : 11.5, poids = n.col === 0 && !ecart ? 700 : 600;
     const txt0 = n.kind === 'dest' ? tronquer(n.label, 30) : n.label;

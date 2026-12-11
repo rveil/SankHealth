@@ -84,12 +84,16 @@ test('téléphone et tablette', { skip: SAUT, timeout: 240000 }, async t => {
         assert.ok(Math.abs(f.y + f.height - hauteur) < 1 && f.height <= 100, `barre repliée en bas (${f.y}, ${f.height})`);
         assert.match(await fiche.textContent(), /Hôpitaux publics.*Md€.*Estimation/s, 'titre, montant et statut dans la barre');
         assert.equal(await fiche.locator('.corps').isVisible(), false, 'corps de la fiche masqué');
-        // toucher le fond : fin du survol, la sélection reste
+        // toucher le fond : fin du survol, et un cran remonté (la fiche se ferme, la sélection est quittée)
         const d = await page.locator('.hf-diagramme').boundingBox();
         await page.touchscreen.tap(d.x + 4, Math.min(d.y + d.height, f.y) - 4);
         await bulle.waitFor({ state: 'detached' });
+        await fiche.waitFor({ state: 'detached' });
+        assert.equal(new URL(page.url()).searchParams.get('entite'), null);
+        // premier toucher : la sélection ; second toucher : zoom
+        await toucher();
+        await bulle.waitFor();
         assert.equal(new URL(page.url()).searchParams.get('entite'), 'agg_es_pub');
-        // second toucher : zoom
         await toucher();
         await page.waitForSelector('[data-noeud="chu_chr"]');
         assert.equal(new URL(page.url()).searchParams.get('isoler'), '1');
@@ -108,8 +112,8 @@ test('téléphone et tablette', { skip: SAUT, timeout: 240000 }, async t => {
         assert.equal(await debordement(page), 0, 'aucun débordement, panneau ouvert');
         await page.getByRole('button', { name: 'Replier la fiche' }).tap();
         await fiche.locator('.corps').waitFor({ state: 'hidden' });
-        // la croix ferme la fiche et quitte le zoom (aucune sélection dedans)
-        await page.getByRole('button', { name: 'Fermer la fiche et quitter la sélection' }).tap();
+        // la croix ferme la fiche et revient à la vue d'ensemble
+        await page.getByRole('button', { name: 'Fermer la fiche et revenir à la vue d’ensemble' }).tap();
         await fiche.waitFor({ state: 'detached' });
         assert.equal(new URL(page.url()).searchParams.get('entite'), null, 'retour à la vue d’ensemble');
 
@@ -222,9 +226,7 @@ test('clavier, tableau des flux, exports, présentation, légende', { skip: SAUT
       assert.equal(await page.locator('[data-noeud="secu"]').count(), 0);
       // depuis la version 0.29.0, la Sécurité sociale n'est plus un niveau : groupes de régimes et État
       assert.ok(await page.locator('[data-noeud="amo_rg"]').count() && await page.locator('[data-noeud="etat"]').count(), 'composantes du financeur');
-      // Échap : un niveau plus haut (la sélection), puis la vue d'ensemble
-      await page.keyboard.press('Escape');
-      await page.waitForFunction(() => !new URLSearchParams(location.search).get('isoler'));
+      // Échap : au sommet du zoom, la vue d'ensemble (un cran, comme un clic dans le vide)
       await page.keyboard.press('Escape');
       await page.waitForFunction(() => !location.search.includes('entite'));
     });

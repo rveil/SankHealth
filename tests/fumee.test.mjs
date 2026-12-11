@@ -229,7 +229,7 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
       await puce('ONDAM').click();
       await noeud('agg_es_pub').click();
       assert.match(await panneau.textContent(), new RegExp('Montant · ONDAM ' + DEF + '.*Part de l\'ONDAM', 's'));
-      await page.getByRole('button', { name: 'Fermer la fiche et quitter la sélection' }).click();
+      await page.getByRole('button', { name: 'Fermer la fiche et revenir à la vue d’ensemble' }).click();
       await panneau.waitFor({ state: 'detached' });
       assert.equal(selection(), null, 'la croix quitte la sélection');
       await puce('CSBM').click();

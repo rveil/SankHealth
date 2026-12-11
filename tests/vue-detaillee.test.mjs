@@ -11,7 +11,7 @@ import { chargerTout, ANNEES } from './aides.mjs';
 import { creerModele } from '../src/modele.js';
 import { etatParDefaut, lireEtat, ecrireEtat } from '../src/etat.js';
 import { grapheDeLaVue, optionsDeLaVue, noeudsDeLEntite } from '../src/vue.js';
-import { etatZoom, etatNiveauSuperieur } from '../src/navigation.js';
+import { etatZoom, etatClicVide } from '../src/navigation.js';
 import { lignesCsv } from '../src/export-csv.js';
 import { legendeDeLaVue } from '../src/legende.js';
 import { texteDuNoeud } from '../src/fiches.js';
@@ -119,9 +119,9 @@ test('filtres, adresse, zoom et Échap depuis la vue détaillée', () => {
     const g = grapheDeLaVue(modele, e).graphe;
     for (const x of enfants) assert.ok(g.nodes[x], `${id} → ${x}`);
     assert.ok(!g.nodes[id], `${id} décomposé`);
-    // Échap : retour au financeur du diagramme, le bloc sélectionné
-    const haut = etatNiveauSuperieur(modele, e);
-    assert.ok(haut && (haut.selection === id || haut.entite === id), `${id} : Échap`);
+    // Échap ou clic dans le vide : un niveau plus haut, sans sélection (financeur du diagramme, ou vue d'ensemble)
+    const haut = etatClicVide(modele, e);
+    assert.ok(haut && haut.selection === null && haut.entite !== id, `${id} : Échap`);
   }
   const ez = { ...DEF, detail: { fin: false, off: true, dest: false }, ...etatZoom(modele, DEF, 'clcc') };
   assert.ok(grapheDeLaVue(modele, ez).graphe.nodes.clcc);

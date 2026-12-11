@@ -18,9 +18,13 @@
 //     quand les flux du bloc zoomé ou sélectionné passent par eux. Pour le bloc
 //     zoomé, la colonne s'ajoute ou se retire sur place ; pour un bloc
 //     sélectionné, l'en-tête zoome sur lui avec la colonne ;
-//   - remonter : fil d'Ariane (« Vue d'ensemble › … ») et Échap ; le niveau
-//     quitté reste visible et sélectionné parmi ses voisins ; la croix de la
-//     fiche ferme la fiche et quitte la sélection.
+//   - remonter : fil d'Ariane (« Vue d'ensemble › … ») ; le niveau quitté reste
+//     visible et sélectionné parmi ses voisins ;
+//   - sortir (version 0.44.0) : le fil d'Ariane est une pile, et chaque zoom
+//     et chaque sélection y ajoutent un cran (src/pile-navigation.js).
+//     Croix de la fiche : toujours la vue d'ensemble. « Retour » dans la
+//     fiche : le cran précédent. Clic dans le vide du diagramme et Échap
+//     (même règle) : remonter d'un cran, sans sauter de cran (etatClicVide).
 //
 // Chaque fonction renvoie les champs de l'état à changer. Module sans
 // dépendance au navigateur (testé par node --test).
@@ -145,11 +149,11 @@ export function etatSelection(etat, id) {
   return { entite: id || null, isoler: false, detailler: false, modes: false, intermediaires: false, selection: null };
 }
 
-// Croix de la fiche : fermer la fiche, c'est quitter la sélection. Dans un
-// zoom, la sélection intérieure, sinon le zoom (vue d'ensemble) ; hors zoom,
-// le bloc ; pour le bloc d'un filtre, le filtre. null si rien n'est choisi.
+// Croix de la fiche : toujours un retour à la vue d'ensemble (sélection
+// retirée, zoom annulé ; année, périmètre et filtres sont gardés). Pour le bloc
+// d'un filtre (aucun bloc choisi), le filtre est retiré. null si rien n'est
+// choisi.
 export function etatFermeture(etat, filtre = null) {
-  if (etat.isoler && etat.entite && etat.selection) return { selection: null };
   if (etat.entite) return { ...VUE_ENSEMBLE };
   if (filtre) return { ...RETRAIT_FILTRE[filtre.cle] };
   return null;
@@ -187,13 +191,28 @@ export function etatRemonter(modele, etat, id) {
   return { entite: id, isoler: true, modes, detailler, selection: modes || detailler ? enfant : null };
 }
 
-// Échap dans un zoom : remonter d'un niveau ; au sommet, quitter le zoom en
-// gardant le bloc sélectionné. null hors zoom.
-export function etatNiveauSuperieur(modele, etat) {
-  if (!etat.isoler || !etat.entite) return null;
-  const ch = cheminDe(modele, etat.entite);
-  if (ch.length > 1) return etatRemonter(modele, etat, ch[ch.length - 2].id);
-  return { entite: etat.entite, isoler: false, detailler: false, modes: false, intermediaires: false, selection: null };
+// Clic dans le vide du diagramme et Échap (version 0.44.0) : remonter le fil
+// d'Ariane d'un cran.
+//   - bloc sélectionné dans un zoom : il est désélectionné, le zoom est gardé
+//     (on retombe sur la fiche du bloc zoomé) ;
+//   - sinon, fiche du bloc zoomé lui-même : dézoom d'un niveau de sa
+//     hiérarchie, avec la fiche du niveau au-dessus ; au sommet, la vue
+//     d'ensemble ;
+//   - bloc sélectionné hors zoom : la fiche se ferme (vue d'ensemble).
+// null si rien n'est sélectionné ni zoomé (aucun changement).
+export function etatClicVide(modele, etat) {
+  if (etat.isoler && etat.entite) {
+    if (etat.selection) return { selection: null };
+    const ch = cheminDe(modele, etat.entite);
+    if (ch.length > 1) {
+      const parent = ch[ch.length - 2].id;
+      const modes = estMode(modele, etat.entite) && modesProposes(modele, parent, etat.perimetre);
+      return { entite: parent, isoler: true, modes, detailler: !modes && aDesComposantes(modele, parent, etat.perimetre), intermediaires: etat.intermediaires, selection: null };
+    }
+    return { ...VUE_ENSEMBLE };
+  }
+  if (etat.entite) return { ...VUE_ENSEMBLE };
+  return null;
 }
 
 // Ouvrir une entité (« Explorer », liens des fiches) : elle est sélectionnée

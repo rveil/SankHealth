@@ -26,6 +26,7 @@ import { Courbe } from './courbe.js';
 import { Croissance, PrixVolume } from './evolution.js';
 import { evolutionDeLaFiche, statutDeLaSerie } from '../evolution.js';
 import { reperesDuNoeud, sourcesDesReperes } from '../exercice-coordonne.js';
+import { questionsDuNoeud } from '../questions-noeud.js';
 
 // « de la CSBM », « de l'ONDAM », « de la DCSi »
 export function dePerimetre(libelle) {
@@ -117,6 +118,8 @@ export function contenuFiche(app, id) {
     // sources de vérification (version 0.28.0) et écarts signalés sur la page « Écarts et incohérences »
     verifications: verificationsDuBloc(donnees, id, S.year),
     ecartsSignales: ecartsDuBloc(donnees, id),
+    // questions proposées d'après la nature du bloc et ses voisins (version 0.44.0)
+    questions: niveau2 || finInfo || modeInfo ? [] : questionsDuNoeud(modele, donnees, g, S, id),
   };
 }
 
@@ -367,13 +370,16 @@ function ecartsDuNoeud(app, n) {
 }
 
 // filtre : clé du filtre dont le bloc est sélectionné (la croix le retire) ;
-// repliee, deplier : barre repliée de la tablette et du téléphone.
-export function Fiche({ fiche, fermer, app, filtre = null, repliee = false, deplier = null }) {
+// repliee, deplier : barre repliée de la tablette et du téléphone ; retour :
+// { libelle, action } du cran précédent de la pile de navigation, null s'il
+// n'y en a pas (version 0.44.0).
+export function Fiche({ fiche, fermer, app, filtre = null, repliee = false, deplier = null, retour = null }) {
   if (!fiche) return null;
   const zoom = !!(app && fiche.id && zoomUtile(app.props.modele, app.state, app.graph, fiche.id));
   const pastilleStatut = fiche.statut ? html`<span class=${'hf-statut ' + fiche.statut}>${LIBELLES_STATUT[fiche.statut]}</span>` : null;
   const pastilleControle = fiche.controle || !fiche.statut ? null : html`<span class="hf-statut controle" title="Valeur non encore confrontée à sa source">Non contrôlé</span>`;
-  const fermerLibelle = filtre ? 'Fermer la fiche et retirer le filtre' : 'Fermer la fiche et quitter la sélection';
+  const fermerLibelle = filtre ? 'Fermer la fiche et retirer le filtre' : 'Fermer la fiche et revenir à la vue d’ensemble';
+  const retourLibelle = retour ? `Retour à la vue précédente (${retour.libelle})` : '';
   // barre repliée : un appui sur l'en-tête (hors boutons et liens) la déplie
   const appuiTete = e => {
     if (repliee && deplier && matchMedia('(max-width: 1100px)').matches && !(e.target instanceof Element && e.target.closest('button, a'))) deplier();
@@ -400,13 +406,20 @@ export function Fiche({ fiche, fermer, app, filtre = null, repliee = false, depl
             ${fiche.fourchette ? html`<div class="chiffre-fourchette hf-num">${fiche.fourchette}</div>` : null}</div>
           <div><div class="chiffre-libelle">${fiche.partLibelle}</div><div class="chiffre hf-num">${fiche.part}</div></div>
         </div>
-        ${zoom || app ? html`<div class="hf-fiche-actions">
+        ${zoom || app || retour ? html`<div class="hf-fiche-actions">
+          ${retour ? html`<button type="button" class="hf-outil hf-retour" aria-label=${retourLibelle} title=${retourLibelle} onClick=${retour.action}><span aria-hidden="true">←</span> Retour</button>` : null}
           ${zoom ? html`<button type="button" class="hf-outil hf-zoomer" title="N’afficher que ses flux et sa décomposition (second clic ou double-clic sur le bloc)" onClick=${() => app.zoomerSur(fiche.id)}>Zoomer</button>` : null}
           ${app && app.imprimer ? html`<button type="button" class="hf-outil hf-imprimer-fiche" title="Montants, sources, écarts et mise en perspective ; « Enregistrer en PDF » dans la fenêtre d’impression" onClick=${() => app.imprimer('fiche')}>Imprimer la fiche</button>` : null}
         </div>` : null}
       </div>
       <div class="corps" id="hf-fiche-corps">
         <p class="texte">${fiche.role}</p>
+        ${fiche.questions && fiche.questions.length && app ? html`<div class="hf-questions-noeud">
+          <div class="rubrique" id="hf-questions-noeud">Questions</div>
+          <ul aria-labelledby="hf-questions-noeud">${fiche.questions.map(q => html`<li key=${q.id}>${q.href
+            ? html`<a href=${q.href}>${q.texte}</a>`
+            : html`<button type="button" class="hf-question-noeud" data-question-noeud=${q.id} onClick=${() => app.ouvrirQuestion(q.etat)}>${q.texte}</button>`}</li>`)}</ul>
+        </div>` : null}
         ${fiche.methode ? html`<p class="texte methode"><strong>${fiche.methodeEntete || 'Montant :'}</strong> ${fiche.methode}</p>` : null}
         ${fiche.lienOrganisme && app ? html`<p class="texte">Données dans le champ de la source : <button type="button" class="hf-lien-organisme"
           onClick=${() => app.ouvrirEntite(fiche.lienOrganisme.id, { perimetre: 'csbm' })}>« ${fiche.lienOrganisme.libelle} »</button>.</p>` : null}

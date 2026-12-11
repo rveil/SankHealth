@@ -1,8 +1,8 @@
-// Démo enrichie, dans un vrai navigateur (Playwright + Chromium, si disponibles) :
-// commande mise en évidence à chaque étape (halo, flèche, volets ouverts),
-// mouvement réduit, zoom sur « Explorer », fenêtres flottantes qui laissent la
-// carte de lecture accessible, accessibilité (axe-core) de chaque étape dans
-// les deux styles.
+// Démo en six étapes et parcours ciblés, dans un vrai navigateur (Playwright +
+// Chromium, si disponibles) : commande mise en évidence à chaque étape (halo,
+// flèche, volets ouverts), mouvement réduit, fiche rangée sous la carte de
+// lecture, renvois vers les pages du site, parcours proposés dans « Explorer »,
+// accessibilité (axe-core) de chaque étape dans les deux styles.
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -96,10 +96,6 @@ test('démo : chaque étape désigne sa commande (halo, volets, texte), à l’o
       await page.getByRole('button', { name: 'Quitter la démo' }).click();
       assert.equal(await page.locator('.hf-repere').count(), 0, 'le halo disparaît avec la démo');
       assert.equal(await page.locator('#hf-affichage').isHidden(), true, 'le volet ouvert par la démo est refermé');
-      await page.goto(env.adresse + '?demo=7');
-      await page.getByRole('dialog').waitFor();
-      await page.getByRole('button', { name: 'Quitter la démo' }).click();
-      assert.equal(await page.getByRole('dialog').count(), 0, 'la fenêtre ouverte par la démo est fermée');
       await contexte.close();
     });
 
@@ -118,108 +114,110 @@ test('démo : chaque étape désigne sa commande (halo, volets, texte), à l’o
   }
 });
 
-test('démo : zoom sur « Explorer », fenêtre qui laisse la carte accessible, fiche, zoom sur un bloc', { skip: SAUT, timeout: 120000 }, async t => {
+test('démo : fiche sous la carte, renvois vers les pages du site, flèches du clavier ; parcours proposés dans « Explorer »', { skip: SAUT, timeout: 180000 }, async t => {
   const env = await demarrer(t);
   if (!env) return;
   try {
     const { page, journal } = await ouvrir(env, { volet: 'replie', viewport: { width: 1280, height: 720 } });
-    // relève les textes successifs du champ de recherche (toutes les 15 ms)
-    await page.addInitScript(() => {
-      window.__vus = new Set();
-      setInterval(() => { const c = document.querySelector('#hf-recherche-champ'); if (c) window.__vus.add(c.value); }, 15);
-    });
-    const etapeExplorer = DEMO.findIndex(e => e.saisie) + 1;
-    const valeur = () => page.locator('#hf-recherche-champ').inputValue();
     const carte = page.locator('.hf-carte-parcours');
+    const p = () => new URL(page.url()).searchParams;
+    const etapeFiche = DEMO.findIndex(e => e.cible === 'noeud:agg_es_pub') + 1;
 
-    await t.test('« Explorer » : recherche saisie lettre à lettre, puis rubrique « Questions »', async () => {
-      await page.goto(`${env.adresse}?demo=${etapeExplorer}`);
-      const fenetre = page.getByRole('dialog', { name: 'Explorer' });
-      await fenetre.waitFor();
-      assert.equal(await page.locator('.hf-voile').count(), 0, 'pas de voile : la fenêtre ne bloque rien');
-      assert.equal(await fenetre.getAttribute('aria-modal'), null, 'fenêtre non modale');
-      assert.equal(await page.getByRole('button', { name: 'Suivant →' }).isVisible(), true);
-      await halo(page, 'explorer-recherche');
-      // saisie progressive : un échantillonneur, installé avant le chargement, a relevé les textes successifs du champ
-      const saisie = DEMO[etapeExplorer - 1].saisie;
-      await page.waitForFunction(s => document.querySelector('#hf-recherche-champ').value === s, saisie, { timeout: 10000 });
-      const vus = await page.evaluate(() => [...window.__vus]);
-      assert.ok(vus.some(v => v.length > 0 && v.length < saisie.length), `saisie progressive (${vus.join(' | ')})`);
-      assert.match(await page.locator('.hf-explorer-liste').first().textContent(), /Masseurs-kinésithérapeutes/);
-      // puis la recherche est effacée et la rubrique « Questions » est mise en évidence
-      await page.waitForFunction(() => document.querySelector('#hf-recherche-champ').value === '' && document.querySelector('#hf-ex-questions'), null, { timeout: 10000 });
-      const r = await halo(page, 'explorer-questions');
-      assert.ok(r.atteignable);
-      assert.equal(await page.locator('.hf-explorer-liste .question').count() > 0, true);
-    });
-
-    await t.test('la carte reste utilisable avec « Explorer » ouvert : flèches du clavier, puis « Suivant »', async () => {
-      await page.goto(`${env.adresse}?demo=${etapeExplorer}`);
-      await page.getByRole('dialog', { name: 'Explorer' }).waitFor();
-      const suivant = page.getByRole('button', { name: 'Suivant →' });
-      const r = await suivant.boundingBox();
-      assert.equal(await page.evaluate(([x, y]) => document.elementFromPoint(x, y).closest('button') !== null && document.elementFromPoint(x, y).closest('.hf-carte-parcours') !== null, [r.x + r.width / 2, r.y + r.height / 2]), true, '« Suivant » n’est recouvert par rien');
-      await page.locator('body').click({ position: { x: 5, y: 5 } });
-      await page.keyboard.press('ArrowLeft');
-      await page.waitForFunction(n => new URLSearchParams(location.search).get('etape') === String(n), etapeExplorer - 1);
-      assert.equal(await page.getByRole('dialog').count(), 0, 'Explorer se ferme avec son étape');
-      await page.keyboard.press('ArrowRight');
-      await page.getByRole('dialog', { name: 'Explorer' }).waitFor();
-      await suivant.click();
-      // étape suivante : la fiche, dans le panneau latéral, sous la carte
+    await t.test('la fiche se range sous la carte ; flèches du clavier et « Suivant » restent accessibles', async () => {
+      await page.goto(`${env.adresse}?demo=${etapeFiche}`);
       const fiche = page.getByRole('region', { name: 'Hôpitaux publics' });
       await fiche.waitFor();
       assert.equal(await page.locator('.hf-voile').count(), 0);
       assert.equal(await page.getByRole('dialog').count(), 0, 'la fiche n’est pas une fenêtre modale');
-      await halo(page, 'fiche-zoomer');
+      await halo(page, 'noeud:agg_es_pub');
+      const suivant = page.getByRole('button', { name: 'Suivant →' });
       assert.equal(await suivant.isVisible(), true);
       const [a, b] = [await carte.boundingBox(), await fiche.boundingBox()];
       assert.ok(a.y + a.height <= b.y + 1, `la fiche est sous la carte (${JSON.stringify([a, b])})`);
+      await page.locator('body').click({ position: { x: 5, y: 5 } });
+      await page.keyboard.press('ArrowRight');
+      await page.waitForFunction(n => new URLSearchParams(location.search).get('etape') === String(n + 1), etapeFiche);
+      assert.equal(p().get('perimetre'), 'ondam', 'étape suivante : l’ONDAM');
+      await page.keyboard.press('ArrowLeft');
+      await page.waitForFunction(n => new URLSearchParams(location.search).get('etape') === String(n), etapeFiche);
       // Échap ferme la fiche et désélectionne le bloc ; la démo reste ouverte
       await page.keyboard.press('Escape');
       await fiche.waitFor({ state: 'detached' });
-      assert.equal(new URL(page.url()).searchParams.get('entite'), null);
+      assert.equal(p().get('entite'), null);
       assert.equal(await carte.count(), 1);
     });
 
+    await t.test('« Qui paie » : zoom sur la Sécurité sociale, décomposée ; la pile de navigation est vide dans une lecture guidée', async () => {
+      await page.goto(`${env.adresse}?demo=2`);
+      await page.locator('[data-noeud="amo_rg"]').waitFor();
+      assert.equal(p().get('entite'), 'secu');
+      assert.equal(p().get('couleurs'), 'amont');
+      assert.equal(await page.getByRole('button', { name: /^Retour à la vue précédente/ }).count(), 0);
+    });
+
+    await t.test('« L’ONDAM et ses écarts » : renvoi vers la page « Écarts et incohérences »', async () => {
+      const i = DEMO.findIndex(e => e.cible === 'perimetre-ondam') + 1;
+      await page.goto(`${env.adresse}?demo=${i}`);
+      const lien = carte.getByRole('link', { name: 'Écarts et incohérences' });
+      await lien.waitFor();
+      assert.equal(await lien.getAttribute('href'), 'ecarts.html');
+      assert.match(await carte.textContent(), /ONDAM réalisé/);
+      // dernière étape : trois renvois, « Terminer » ferme la carte
+      await page.goto(`${env.adresse}?demo=${DEMO.length}`);
+      await carte.locator('.hf-liens-etape').waitFor();
+      assert.deepEqual(await carte.locator('.hf-liens-etape a').evaluateAll(a => a.map(x => x.getAttribute('href'))), ['ecarts.html', 'sources-et-methodes.html', 'guide.html']);
+      await carte.getByRole('button', { name: 'Terminer' }).click();
+      assert.equal(await carte.count(), 0);
+    });
+
     await t.test('téléphone : la carte et la fiche ne se recouvrent pas', async () => {
-      const { page: p, contexte } = await ouvrir(env, { volet: 'replie', viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
-      const i = DEMO.findIndex(e => e.cible === 'fiche-zoomer') + 1;
-      await p.goto(`${env.adresse}?demo=${i}`);
-      const fiche = p.locator('.hf-panneau');
+      const { page: tel, contexte } = await ouvrir(env, { volet: 'replie', viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+      await tel.goto(`${env.adresse}?demo=${etapeFiche}`);
+      const fiche = tel.locator('.hf-panneau');
       await fiche.waitFor();
-      await halo(p, 'fiche-zoomer');
-      const [a, b] = [await p.locator('.hf-carte-parcours').boundingBox(), await fiche.boundingBox()];
+      await halo(tel, 'noeud:agg_es_pub');
+      const [a, b] = [await tel.locator('.hf-carte-parcours').boundingBox(), await fiche.boundingBox()];
       assert.ok(b.y + b.height <= a.y + 1, `fiche au-dessus de la carte (${JSON.stringify([a, b])})`);
       await contexte.close();
     });
 
-    await t.test('zoom décomposé avec ses intermédiaires (en-tête du diagramme), puis zoom sur un type : fil d’Ariane et niveau 2', async () => {
-      const i = DEMO.findIndex(e => e.cible === 'entete-intermediaires') + 1;
-      await page.goto(`${env.adresse}?demo=${i}`);
-      await page.locator('[data-noeud="chu_chr"]').waitFor();
-      await page.locator('[data-noeud="centrales"]').waitFor();
-      assert.equal(await page.locator('[data-entete="intermediaires"]').getAttribute('aria-pressed'), 'true', 'intermédiaires affichés');
-      assert.equal(await page.locator('[data-entete="modes"]').getAttribute('aria-disabled'), 'true', 'une famille de plusieurs offreurs n’a pas de modes');
-      await halo(page, 'entete-intermediaires');
+    await t.test('« Explorer » propose deux parcours ; chacun se parcourt étape par étape, sans halo, et se quitte sans changer la vue', async () => {
+      await page.goto(env.adresse);
+      await page.waitForSelector('[data-noeud]');
+      await page.keyboard.press('/');
+      assert.match(await page.locator('#hf-ex-parcours').textContent(), /Parcours guidés/);
+      assert.deepEqual(await page.locator('[data-parcours]').evaluateAll(b => b.map(x => x.dataset.parcours)), ['parcours-ondam', 'parcours-negociation-medecins']);
+      await page.locator('[data-parcours="parcours-ondam"]').click();
+      await carte.waitFor();
+      assert.match(await carte.textContent(), /Parcours · Pilotage de l’ONDAM · étape 1 sur 4/);
+      assert.equal(p().get('parcours'), 'parcours-ondam');
+      assert.equal(p().get('perimetre'), 'ondam');
+      assert.equal(await page.locator('.hf-repere').count(), 0, 'un parcours n’a pas de halo');
+      assert.equal(await page.getByRole('dialog').count(), 0, 'Explorer se ferme');
       await carte.getByRole('button', { name: 'Suivant →' }).click();
-      await page.locator('[data-noeud="chu_aphp"]').waitFor();
-      await halo(page, 'ariane');
-      assert.deepEqual(await page.locator('.hf-ariane li').allTextContents(), ['Vue d’ensemble', 'Hôpitaux publics', 'CHU et CHR'], 'fil d’Ariane à trois niveaux');
-      await page.locator('.hf-ariane').getByRole('button', { name: 'Hôpitaux publics' }).click();
-      await page.waitForFunction(() => new URLSearchParams(location.search).get('entite') === 'agg_es_pub');
-      assert.equal(new URL(page.url()).searchParams.get('selection'), 'chu_chr', 'le niveau quitté reste sélectionné');
-    });
-
-    await t.test('mouvement réduit : la recherche d’exemple est saisie d’un coup, sans suite', async () => {
-      const { page: p, contexte } = await ouvrir(env, { volet: 'replie', viewport: { width: 1280, height: 720 }, reducedMotion: 'reduce' });
-      await p.goto(`${env.adresse}?demo=${etapeExplorer}`);
-      await p.getByRole('dialog', { name: 'Explorer' }).waitFor();
-      await p.waitForFunction(s => document.querySelector('#hf-recherche-champ').value === s, DEMO[etapeExplorer - 1].saisie, { timeout: 3000 });
-      await halo(p, 'explorer-recherche');
-      await p.waitForTimeout(4500);
-      assert.equal(await p.locator('#hf-recherche-champ').inputValue(), DEMO[etapeExplorer - 1].saisie, 'rien ne change tout seul');
-      await contexte.close();
+      await page.waitForFunction(() => new URLSearchParams(location.search).get('entite') === 'ij');
+      await carte.getByRole('link', { name: 'Écarts et incohérences' }).waitFor();
+      await carte.getByRole('button', { name: 'Suivant →' }).click();
+      await page.waitForFunction(() => new URLSearchParams(location.search).get('entite') === 'ecart_ondam_so_ville_reste', null, { timeout: 5000 });
+      assert.match(await page.locator('.hf-panneau #hf-fiche-titre').textContent(), /Soins de ville hors CSBM/);
+      await page.keyboard.press('ArrowRight');
+      await page.waitForFunction(() => new URLSearchParams(location.search).has('comparer'));
+      assert.match(await carte.textContent(), /étape 4 sur 4.*Évolution.*soit [+−-]/s);
+      assert.equal(await carte.getByRole('button', { name: 'Terminer' }).count(), 1);
+      // quitter : la carte se ferme, la vue reste
+      await carte.getByRole('button', { name: 'Quitter le parcours' }).click();
+      assert.equal(await carte.count(), 0);
+      assert.equal(p().get('parcours'), null);
+      assert.equal(p().get('perimetre'), 'ondam', 'la vue est gardée');
+      // négociation : le zoom sur les généralistes par mode de rémunération
+      await page.goto(`${env.adresse}?parcours=parcours-negociation-medecins&etape=3`);
+      await page.locator('[data-noeud^="mode.mg."]').first().waitFor();
+      assert.match(await carte.textContent(), /Les généralistes, par mode de rémunération/);
+      // recherche : une phrase retrouve le parcours
+      await page.keyboard.press('/');
+      await page.getByRole('searchbox').fill('négociation conventionnelle des médecins');
+      await page.locator('[data-question-trouvee="parcours-negociation-medecins"]').waitFor();
+      assert.match(await page.locator('[data-question-trouvee="parcours-negociation-medecins"]').textContent(), /Parcours en 4 étapes/);
     });
 
     await t.test('aucune requête hors origine, aucune erreur en console', () => {
@@ -243,7 +241,6 @@ test('démo : accessibilité (axe-core, WCAG 2.1 AA) de chaque étape, dans les 
           await page.goto(`${env.adresse}?demo=${i + 1}&style=${style}`);
           await page.locator('.hf-carte-parcours').waitFor();
           await halo(page, DEMO[i].cible);
-          if (DEMO[i].saisie) await page.waitForFunction(s => document.querySelector('#hf-recherche-champ').value === s, DEMO[i].saisie);
           await dessinAJour(page);
           await page.mouse.move(2, 2);
           for (const f of await axe(page)) fautes.push(`étape ${i + 1} : ${f}`);
@@ -252,10 +249,24 @@ test('démo : accessibilité (axe-core, WCAG 2.1 AA) de chaque étape, dans les 
         await contexte.close();
       });
     }
+    await t.test('parcours ciblés : chaque étape, dans les deux styles', async () => {
+      const { page, contexte } = await ouvrir(env, { volet: 'replie', viewport: { width: 1280, height: 720 }, reducedMotion: 'reduce' });
+      const lectures = JSON.parse(fs.readFileSync(new URL('../data/parcours.json', import.meta.url), 'utf8')).parcours.filter(x => x.type === 'parcours');
+      const fautes = [];
+      for (const l of lectures) for (const style of ['sobre', 'editorial']) for (let i = 0; i < l.etapes.length; i++) {
+        await page.goto(`${env.adresse}?parcours=${l.id}&etape=${i + 1}&style=${style}`);
+        await page.locator('.hf-carte-parcours').waitFor();
+        await dessinAJour(page);
+        await page.mouse.move(2, 2);
+        for (const f of await axe(page)) fautes.push(`${l.id} étape ${i + 1} (${style}) : ${f}`);
+      }
+      assert.deepEqual(fautes, []);
+      await contexte.close();
+    });
     await t.test('téléphone, et mouvement normal (halo animé)', async () => {
       const { page, contexte } = await ouvrir(env, { volet: 'replie', viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
       const fautes = [];
-      for (const i of [1, 4, 6, 7, 11]) {
+      for (const i of [1, 2, 4, 6]) {
         await page.goto(`${env.adresse}?demo=${i}`);
         await page.locator('.hf-carte-parcours').waitFor();
         await halo(page, DEMO[i - 1].cible);
