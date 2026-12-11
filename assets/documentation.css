@@ -94,11 +94,12 @@ summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
   h2 { font-size: 1.3rem; }
   .doc-nav a { padding: 12px 10px; }
   table { font-size: .88rem; }
-  /* téléphone : bandeau compact, onglets sur une ligne qui défile horizontalement */
+  /* téléphone : bandeau compact, onglets sur plusieurs lignes (aucun onglet caché) */
   .doc-entete-interieur { padding-top: 8px; }
   .doc-marque .surtitre { display: none; }
-  .doc-nav ul { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-top: 2px; }
-  .doc-nav ul::-webkit-scrollbar { display: none; }
+  .doc-entete { position: static; }
+  .doc-nav ul { flex-wrap: wrap; margin-top: 2px; }
+  .doc-nav a { padding: 10px 8px; }
   .doc-nav li { flex: none; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }

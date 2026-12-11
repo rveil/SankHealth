@@ -2,6 +2,18 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.48.0 — 11 décembre 2026
+
+Lisibilité au téléphone et accessibilité (suites du contrôle d’affichage du 11 décembre 2026, `docs/controles/2026-12-11-corrections-affichage.md`).
+
+- **Diagramme au téléphone** : dessin à largeur utile minimale d’environ 700 px, déplacé au doigt (le geste existant ; clic dans le vide, pincement et zoom inchangés), avec l’indication « Faites glisser… » tant que la vue n’a pas bougé ; l’image exportée reste complète.
+- **Plancher de police** : 10 px dans le dessin, 11 px dans les pages ; impression de la vue lisible (environ 8 pt au lieu de 4,5).
+- **Cibles** : 24 px au moins, 44 px au toucher (boutons « i », puces, en-têtes de colonnes).
+- **Clavier** : Échap dans « Partager » rend le focus au bouton ; Échap quitte la démo et rend le focus à « Démo ».
+- **Documentation à 390 px** : onglets sur plusieurs lignes, en-tête non collant.
+- **Tests** : lisibilité (aucun texte de moins de 9 px sur 25 vues, 5 tailles, 2 habillages), gestes ajustés.
+- **À valider par l’auteur** : à 390 px, les destinations ne se voient qu’en faisant glisser le diagramme ; tuiles du bandeau un peu plus hautes au toucher.
+
 ## 0.47.5 — 11 décembre 2026
 
 Corrections de données après le contrôle indépendant des chiffres (`docs/controles/2026-12-11-controle-chiffres.md`).
