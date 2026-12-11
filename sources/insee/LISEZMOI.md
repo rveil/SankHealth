@@ -30,3 +30,11 @@ Contrôle du 8 décembre 2026 : les 130 valeurs d'entrée recopiées dans `outil
 ## Conditions de réutilisation
 
 Mentions légales du site de l'Insee (https://www.insee.fr/fr/information/2008466, consultées le 8 décembre 2026), rubrique « Propriété intellectuelle et liens » : « Sauf mention contraire, les informations publiques diffusées sur ce site (données, bases de données, publications, fichiers téléchargeables) sont mises à disposition sous la Licence Ouverte / Open Licence version 2.0 (Etalab). Cette licence autorise la réutilisation libre, y compris à des fins commerciales, sous réserve de mentionner la source sous la forme « Source : Insee », de mentionner la date de dernière mise à jour des données lorsque celle-ci est connue et de ne pas altérer le sens des informations ou induire en erreur quant à leur interprétation. »
+
+## `cofog-t3301-niveau1-1995-2025.csv` (bandeau enrichi, lot 6)
+
+- publication : « Dépenses des administrations publiques ventilées par fonction en 2025 », comptes nationaux annuels (base 2020), Insee Résultats, 3 décembre 2026 ; page : https://www.insee.fr/fr/statistiques/8988847 ; fichier : https://www.insee.fr/fr/statistiques/fichier/8988847/T_3301_fr.xlsx (créé le 30 novembre 2026), téléchargé le 11 décembre 2026 ;
+- empreinte SHA-256 du fichier téléchargé : `85d7904d60819cc582ec7bae8c78c84a7a2047ab640401e799b40734077a6fcd` ;
+- contenu de l'extrait : feuille `T_3301` (tableau 3.301 « Dépenses des administrations publiques (S13) ventilées par fonction », consolidé, hors dépenses à l'intérieur du sous-secteur), opération « OTE — Total des dépenses des administrations publiques », total (`_Z`) et dix fonctions de niveau 1 (`GF01` à `GF10`), 1995 à 2025, en milliards d'euros, valeurs telles que lues dans les cellules ; séparateur « ; » ; 2025 provisoire, 2024 semi-définitif ;
+- empreinte SHA-256 de l'extrait : `cf995337540ddd3efeff16b9d9b79dbfa80c75c942f78aedf5231917961ff78e` ;
+- usage : `outils/importer-contexte.mjs` → `data/contexte.json` (`cofog`) ; Licence Ouverte 2.0, « Source : Insee ».

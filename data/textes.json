@@ -288,5 +288,152 @@
         "texte": "Les séries (infobulle de survol, fiche) et le taux de croissance annuel moyen ne portent que sur les financeurs, les modes de rémunération, les offreurs et les agrégats : en aval, le profil d'emploi d'une seule année est appliqué à toutes, toute évolution y serait mécanique. Euros courants, sans correction de l'inflation ; la période par défaut part de 2023, pour laisser de côté la crise de 2021 et 2022 ; la dernière année est provisoire et chaque édition des comptes de la santé révise les années antérieures. Le partage prix et volume est celui de la DREES, publié pour une partie seulement des postes : il vaut pour le poste de la DREES, qu'un nœud peut ne couvrir qu'en partie ; ailleurs, rien n'est estimé."
       }
     ]
+  },
+  "bandeau": {
+    "description": "Textes des fenêtres « i » des tuiles du bandeau (lot 6, version 0.47.0) : nature, définition, usages, champ, schéma commun et graphiques. Aucun chiffre écrit à la main : les gabarits {…} sont remplis par src/interface/indicateur.js à partir des données.",
+    "schema": {
+      "titre": "CSBM, ONDAM et DCSi : ce qu’ils ont en commun, en {annee}",
+      "lecture": "Trois barres à la même échelle, alignées sur leur partie commune : la part de la CSBM que l’ONDAM finance. Chaque barre égale son agrégat publié ; aucun écart n’est réparti.",
+      "mise_en_garde": "Hachures : part de l’ONDAM hors CSBM (médico-social ; soins de ville et établissements hors CSBM, fonds d’intervention régional, autres prises en charge), placée sous les soins de longue durée, la prévention et la gouvernance de la DCSi sans rapprochement ligne à ligne. Les indemnités journalières sont dans l’ONDAM, ni dans la CSBM, ni dans la DCSi.",
+      "source": "Calculé à partir des comptes de la santé (DREES), du constat de l’ONDAM (Commission des comptes de la sécurité sociale) et de la vue ONDAM du site."
+    },
+    "tuiles": {
+      "csbm": {
+        "nature": "Agrégat · comptes de la santé (DREES)",
+        "definition": "Valeur des soins et des biens médicaux consommés en France au cours de l’année pour traiter une perturbation de l’état de santé, quel que soit celui qui les paie : Sécurité sociale, État, organismes complémentaires ou ménages.",
+        "usages": "Suivre la dépense de soins et sa croissance, en valeur et en volume ; analyser qui la finance (part de la Sécurité sociale, des complémentaires, reste à charge des ménages) ; comparer les grands postes de soins entre eux (hôpital, ville, médicaments, autres biens médicaux).",
+        "comprend": [
+          "les soins hospitaliers, publics et privés",
+          "les soins de ville : médecins, sages-femmes, auxiliaires médicaux, dentistes, laboratoires, cures thermales",
+          "les transports de malades",
+          "les médicaments et les autres biens médicaux (optique, prothèses, dispositifs)",
+          "les dépenses non remboursables par la Sécurité sociale"
+        ],
+        "ne_comprend_pas": [
+          "les soins de longue durée aux personnes âgées et handicapées",
+          "la prévention institutionnelle",
+          "la gouvernance du système de santé",
+          "les indemnités journalières, les rentes et les pensions",
+          "l’investissement"
+        ],
+        "graphique": {
+          "titre": "Qui finance la CSBM",
+          "lecture": "Financement de la CSBM par financeur, en milliards d’euros courants ; en vert, à droite de chaque barre, la part du reste à charge des ménages.",
+          "mise_en_garde": "La CSBM n’est pas la consommation des ménages : la plus grande part est payée par la Sécurité sociale ; seul le reste à charge, {rac_part} en {annee}, est payé directement par les ménages."
+        }
+      },
+      "ondam": {
+        "nature": "Objectif voté en loi de financement · montant réalisé (Commission des comptes de la sécurité sociale)",
+        "definition": "Objectif de dépenses des régimes obligatoires de base que le Parlement vote chaque année dans la loi de financement de la sécurité sociale ; le site affiche le montant réalisé, constaté par la Commission des comptes de la sécurité sociale, et non l’objectif voté.",
+        "usages": "Piloter et réguler la dépense d’assurance maladie (sous-objectifs, mises en réserve, comité d’alerte) ; comparer le réalisé à l’objectif voté ; suivre la dépense du point de vue de la Sécurité sociale (branches maladie, autonomie et accidents du travail).",
+        "comprend": [
+          "les remboursements de soins de ville",
+          "les indemnités journalières maladie et accidents du travail",
+          "le financement des établissements de santé",
+          "les établissements et services médico-sociaux",
+          "le fonds d’intervention régional",
+          "les autres prises en charge"
+        ],
+        "ne_comprend_pas": [
+          "ce que paient les organismes complémentaires et les ménages",
+          "les dépenses de l’État et des collectivités",
+          "les dépenses non remboursables",
+          "les rentes et pensions d’invalidité",
+          "les indemnités journalières maternité et paternité",
+          "la prévention institutionnelle et la gouvernance"
+        ],
+        "graphique": {
+          "titre": "Les dépenses publiques par fonction, en {annee}",
+          "lecture": "Dépenses de l’ensemble des administrations publiques (État, collectivités, sécurité sociale), consolidées, par fonction de la classification internationale ; surfaces proportionnelles aux montants. La santé est en bleu.",
+          "mise_en_garde": "Montants de champs différents : l’ONDAM ({ondam}) chevauche la santé et la protection sociale de cette classification. Les indemnités journalières et l’invalidité y sont en protection sociale ; l’État et les collectivités sont dans la santé, pas dans l’ONDAM ; les hôpitaux publics y sont comptés à leur coût, et non par les financements versés."
+        }
+      },
+      "dcsi": {
+        "nature": "Agrégat · comptes de la santé (DREES), norme internationale",
+        "definition": "Dépense courante de santé au sens du système international des comptes de la santé (Eurostat, OCDE, OMS) : la CSBM, plus les soins de longue durée, la prévention institutionnelle et la gouvernance du système de santé.",
+        "usages": "Mesurer l’effort national de santé au sens le plus large ; seul agrégat des comptes français comparable d’un pays à l’autre ; suivre la part de la santé dans le PIB.",
+        "comprend": [
+          "la CSBM",
+          "les soins de longue durée aux personnes âgées et handicapées, en établissement et à domicile",
+          "la prévention institutionnelle",
+          "la gouvernance (gestion de l’assurance maladie, administration)"
+        ],
+        "ne_comprend_pas": [
+          "les indemnités journalières, les rentes et les pensions",
+          "les allocations aux personnes handicapées",
+          "l’investissement"
+        ],
+        "graphique": {
+          "titre": "La dépense courante de santé en part du PIB, en {annee}",
+          "lecture": "Barres : {annee} ; trait vertical : {precedente}. La France et la moyenne de l’Union européenne sont mises en évidence.",
+          "mise_en_garde": "Comparaison établie par la DREES (fiche des comparaisons internationales), à partir des données de l’OCDE, d’Eurostat et de l’OMS pour les autres pays ; {annee} est provisoire, et projetée par l’OCDE pour les pays qui n’ont pas transmis d’estimation. Valeurs lues sur le graphique publié, au centième de point près. Les chiffres des organismes internationaux peuvent différer de quelques dixièmes de point (millésime, révisions)."
+        }
+      },
+      "pathologies": {
+        "nature": "Dépenses remboursées par pathologie · cartographie de l’Assurance Maladie",
+        "licence": "Contient des informations de data.ameli.fr (Assurance Maladie), disponibles sous licence ODbL.",
+        "definition": "Dépenses remboursées par tous les régimes d’assurance maladie et rattachables à une personne, affectées à des groupes de pathologies, de traitements chroniques ou d’épisodes de soins, selon la méthode de la cartographie des pathologies et des dépenses de l’Assurance Maladie.",
+        "usages": "Savoir ce que coûtent les grandes pathologies, et en quoi (soins de ville, hôpital, prestations en espèces) ; suivre leur poids et le nombre de patients pris en charge ; éclairer les priorités de prévention et d’organisation des soins.",
+        "comprend": [
+          "les dépenses remboursées rattachables à une personne : soins de ville, séjours hospitaliers, prestations en espèces (indemnités journalières, invalidité, rentes d’accident du travail)",
+          "les séjours de psychiatrie et de soins médicaux et de réadaptation financés par dotation, valorisés par l’Assurance Maladie à partir de ces dotations"
+        ],
+        "ne_comprend_pas": [
+          "ce que paient les organismes complémentaires et les ménages",
+          "les dépenses sans lien à un patient : autres dotations hospitalières, forfaits versés aux professionnels et aux structures, prise en charge des cotisations",
+          "le médico-social et le fonds d’intervention régional",
+          "la dernière année des comptes de la santé, tant que la cartographie n’est pas publiée"
+        ],
+        "graphique": {
+          "titre": "Rapprochement avec l’ONDAM et la CSBM, en {annee}",
+          "lecture": "Total de la cartographie dans le champ de l’ONDAM face à l’ONDAM réalisé ; soins de la cartographie face à la part de la CSBM financée par la Sécurité sociale.",
+          "mise_en_garde": "Champs différents : la cartographie ne compte que les dépenses individualisables ; l’écart est affiché, jamais absorbé."
+        }
+      },
+      "reste_a_charge": {
+        "titre": "Reste à charge des ménages",
+        "nature": "Part de la CSBM · comptes de la santé (DREES)",
+        "definition": "Part de la CSBM que les ménages paient directement, une fois déduits les remboursements de la Sécurité sociale, de l’État et des organismes complémentaires.",
+        "usages": "Mesurer l’accessibilité financière des soins ; suivre l’effet des réformes de prise en charge ; comparer le partage du financement entre la Sécurité sociale, les complémentaires et les ménages.",
+        "comprend": [
+          "les tickets modérateurs, forfaits et franchises non couverts",
+          "les dépassements non couverts",
+          "les dépenses non remboursables comprises dans la CSBM"
+        ],
+        "ne_comprend_pas": [
+          "les cotisations et primes des complémentaires",
+          "les prélèvements qui financent la Sécurité sociale",
+          "les soins de longue durée et l’hébergement en établissement (hors CSBM)"
+        ],
+        "graphique": {
+          "titre": "Primes et reste à charge selon le niveau de vie, en {annee}",
+          "lecture": "Pour chaque dixième de niveau de vie : primes des complémentaires et reste à charge après complémentaire, en part du revenu.",
+          "titre_euros": "Reste à charge par personne, avant et après complémentaire, en {annee}",
+          "titre_dispersion": "Effort total pour la santé des ménages les plus exposés, en {annee}",
+          "lecture_dispersion": "Ménages classés par dixième de taux d’effort (financement de l’assurance maladie obligatoire, primes et reste à charge après complémentaire, en part du revenu), et non de niveau de vie.",
+          "mise_en_garde": "Données d’une seule année, qui ne suivent pas le choix de l’année du bandeau. Elles viennent d’une microsimulation (Ines-Omar, DREES) au champ plus étroit que la CSBM : ménages ordinaires de métropole, dépenses présentées au remboursement. Elles ne se raccordent pas au reste à charge de la tuile."
+        }
+      },
+      "importations": {
+        "titre": "Importations de biens médicaux",
+        "nature": "Estimation du site · calculée",
+        "definition": "Estimation de la valeur des biens médicaux consommés en France (médicaments, dispositifs, consommables) fabriqués à l’étranger.",
+        "usages": "Donner un ordre de grandeur de la part de la dépense de santé qui rémunère une production étrangère ; éclairer les questions de souveraineté et d’approvisionnement.",
+        "comprend": [
+          "la part importée des médicaments, des dispositifs médicaux et des consommables de la CSBM, calculée par type de bien avec sa fourchette"
+        ],
+        "ne_comprend_pas": [
+          "les services",
+          "les importations indirectes (principes actifs et composants incorporés dans une production française)",
+          "les marges de distribution, comptées chez les distributeurs",
+          "le montant des importations en douane, qui couvre tous les usages, réexportations comprises"
+        ],
+        "graphique": {
+          "titre": "La santé dans la balance commerciale, de {debut} à {fin}",
+          "lecture": "Solde des échanges (exportations moins importations) de produits pharmaceutiques et de dispositifs médicaux, en milliards d’euros ; à droite, le solde de l’ensemble des biens.",
+          "mise_en_garde": "Le solde commercial des produits de santé et l’estimation des importations du site ne mesurent pas la même chose : le premier compare des échanges, toutes destinations confondues ; la seconde, la part importée de la consommation française. Un excédent pharmaceutique ne veut pas dire que les médicaments consommés sont produits en France."
+        }
+      }
+    }
   }
 }

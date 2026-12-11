@@ -1,0 +1,327 @@
+=== Page 3 du PDF
+14     Le reste à charge des personnes après remboursement par l’assurance maladie complémentaire
+
+
+
+     Dès lors, avec 97 % de la population couverte                           Des RAC AMO et AMC croissants
+     par une complémentaire santé (Desjonquères,
+                                                                             avec le niveau de vie
+     Fauchon, 2026), le RAC AMC moyen s’élève                                Alors que les dépenses de santé semblent peu
+     à 150 euros par personne et provient essen-                             varier en fonction du niveau de vie, le RAC
+     tiellement de la liberté tarifaire (120 euros), et                      AMO croît avec celui-ci. Si le montant moyen
+     dans une moindre mesure des participations                              de RAC AMO opposable est relativement
+     forfaitaires et franchises (20 euros). Le solde,                        stable, celui lié à la liberté tarifaire, de son côté,
+     correspondant au TM et au FJH des personnes                             augmente fortement. Une personne du dernier
+     non couvertes ou avec un contrat proposant                              dixième de niveau de vie est ainsi confrontée,
+     des garanties de remboursement faibles, est                             en moyenne, en 2023, à 490 euros de RAC
+     marginal (10 euros).                                                    AMO dû à la liberté tarifaire (graphique 1), soit
+
+
+     Graphique 1 Reste à charge après remboursement par l’assurance maladie obligatoire
+     et complémentaire, selon le niveau de vie
+                                                               RAC AMO           RAC AMC
+             En euros
+     1 000
+
+                                                                                                                                        799
+      750                                                                                                                   669
+                                                                                       648          646         654
+              612                                                          605
+                                                   554         540
+                            502        506
+      500
+
+                                                                                                                                              248
+      250                                                                                                             167         183
+                    146                                              122         131         153          155
+                                  80         105         120
+
+        0
+             Ensemble         D1         D2          D3          D4         D5          D6             D7          D8       D9       D10
+                                                                                                                Dixièmes de niveau de vie
+
+                             Tickets modérateurs et                                                         Franchises
+                          forfaits journaliers hospitaliers                                        et participations forfaitaires
+      400                                                                    400
+
+      300                                                                    300
+
+      200                                                                    200
+
+      100                                                                    100
+
+        0                                                                         0
+              D1 D2 D3 D4 D5 D6 D7 D8 D9 D10                                            D1 D2 D3 D4 D5 D6 D7 D8 D9 D10
+       Ensemble                                                                  Ensemble
+
+                     Liberté tarifaire des équipements                                                  Liberté tarifaire
+                    optiques, audiologiques et dentaires                                              pour les autres postes
+      400                                                                    400
+
+      300                                                                    300
+
+      200                                                                    200
+
+      100                                                                    100
+
+        0                                                                         0
+              D1 D2 D3 D4 D5 D6 D7 D8 D9 D10                                            D1 D2 D3 D4 D5 D6 D7 D8 D9 D10
+       Ensemble                                                                  Ensemble
+
+     AMO : assurance maladie obligatoire ; RAC AMO : reste à charge après remboursement par l’assurance maladie
+     obligatoire ; RAC AMC : reste à charge après remboursement par l’assurance maladie complémentaire (privée et
+     complémentaire santé solidaire).
+     Lecture > En 2023, une personne du premier dixième de niveau de vie (D1) a en moyenne un RAC AMO de 502 euros.
+     Champ > France métropolitaine ; dépense de santé individualisable et présentée au remboursement de l’AMO.
+     Source > Drees, modèle de microsimulation Ines-Omar 2023.
+
+
+
+
+     104                                     La complémentaire santé > Édition 2026 > Drees
+=== Page 8 du PDF
+        Le reste à charge des personnes après remboursement par l’assurance maladie complémentaire                     14
+
+
+
+ Graphique 6 Décomposition par poste de soins du reste à charge après
+remboursement par l’assurance maladie complémentaire, selon le niveau de vie
+           Optique           Prothèses auditives               Prothèses dentaires               Orthodontie
+           Médecins          Hôpital public et privé           Autres (médicaments, etc.)
+      En euros
+300
+
+                                                                                                           248
+250
+
+
+200                                                                                             183
+                                                                                       167
+                                                                    153       155
+         146
+150                                                      131
+                                      120       122
+                           105
+100               80
+
+
+ 50
+
+
+  0
+       Ensemble   D1       D2         D3        D4       D5         D6        D7       D8       D9       D10
+                                                                                     Dixièmes de niveau de vie
+AMO : assurance maladie obligatoire ; RAC AMC : reste à charge après remboursement par l’assurance maladie
+complémentaire (privée et complémentaire santé solidaire).
+Lecture > En 2023, un individu du premier dixième de niveau de vie (D1) supporte un RAC AMC de 80 euros
+en moyenne, dont 3 euros en prothèses auditives.
+Champ > France métropolitaine ; dépense de santé individualisable et présentée au remboursement de l’AMO.
+Source > Drees, modèle de microsimulation Ines-Omar 2023.
+
+
+
+
+Graphique 7 Distribution du reste à charge après remboursement par l’assurance
+maladie complémentaire, selon le dispositif d’affection de longue durée
+                                            En ALD             Pas en ALD
+       En euros
+ 900
+
+ 800
+
+ 700
+
+ 600
+
+ 500
+
+ 400
+
+ 300
+
+ 200
+
+ 100
+
+   0
+           Ensemble              C1              C2                C3               C4                C5
+                                                                             Cinquième de reste à charge
+
+AMO : assurance maladie obligatoire ; ALD : affection de longue durée ; RAC AMC : reste à charge après
+remboursement par l’assurance maladie complémentaire (privée et complémentaire santé solidaire).
+Lecture > En 2023, les 20 % des individus en ALD avec les RAC AMC les plus élevés (C5) paient 866 euros de RAC AMC
+en moyenne.
+Champ > France métropolitaine ; dépense de santé individualisable et présentée au remboursement de l’AMO.
+Source > Drees, modèle de microsimulation Ines-Omar 2023.
+
+
+
+
+                              La complémentaire santé > Édition 2026 > Drees                                     109
+=== Page 11 du PDF
+15     Le poids de la santé dans le revenu des ménages
+
+
+
+     Graphique 1 Dépenses affectées au financement du système de santé et au paiement
+     des soins
+                            Financement de l’AMO, hors TSA            Primes               RAC AMC
+           En % du revenu
+      20
+
+
+
+                                                                                               15,0     15,2
+      15      14,4                                             14,1       14,3      14,5                           14,4
+                                              14,0     13,9
+                       13,5       13,3
+                                                                                                         2,2       1,3
+                                                                                               2,6
+              2,6                                                         3,1       2,8
+                                                       3,7      3,4
+                                               4,1
+                        3,4        3,8
+      10
+
+
+
+
+                                                                                               11,8     12,4       12,6
+              11,1                                                        10,5      11,0
+       5                                               9,5     10,0
+                        9,0        8,5         9,1
+
+
+
+
+       0
+           Ensemble     D1         D2          D3      D4       D5        D6         D7        D8        D9       D10
+                                                                                              Dixièmes de niveau de vie
+
+     AMO : assurance maladie obligatoire ; TSA : taxe de solidarité additionnelle ; C2S-p : complémentaire santé solidaire
+     participative ; RAC AMC : reste à charge après remboursement par l’assurance maladie complémentaire.
+     Notes > Les primes désignent les cotisations des complémentaires santé et incluent ici la TSA et les contributions
+     à la C2S-p. Le revenu considéré pour calculer le taux d’effort correspond au revenu disponible augmenté des primes
+     prélevées sur les salaires des ouvrants-droit d’un contrat d’entreprise, et des prélèvements directs permettant
+     de financer l’AMO.
+     Lecture > En 2023, un ménage du premier dixième de niveau de vie (D1) contribue au financement de l’AMO (hors
+     TSA) à hauteur de 9 % de son revenu.
+     Champ > France métropolitaine ; dépense de santé individualisable et présentée au remboursement de l’AMO.
+     Source > Drees, modèle de microsimulation Ines-Omar 2023.				
+
+
+
+
+       Encadré 1 Le financement de l’assurance maladie obligatoire
+       et de la complémentaire santé solidaire
+
+       Le modèle Ines-Omar permet d’étudier les remboursements de l’assurance maladie obligatoire (AMO)
+       et la répartition de son financement entre les ménages. Les ménages financent l’AMO via des prélève-
+       ments directs et indirects. La répartition de ceux-ci entre les ménages est simulée par le modèle Ines,
+       l’une des sources du modèle Ines-Omar. En 2023, les trois principales sources de financement de la
+       branche maladie sont les cotisations sociales brutes (principalement les cotisations maladie à la charge
+       des employeurs, auxquelles s’ajoutent celles des travailleurs indépendants), à hauteur de 84 milliards
+       d’euros, la contribution sociale généralisée (CSG) brute, à hauteur de 54 milliards d’euros, et la taxe
+       sur la valeur ajoutée (TVA) nette, pour un montant de 48 milliards d’euros, sur des recettes totales
+       de 231 milliards d’euros (Commission des comptes de la Sécurité sociale, 2024). Les contributions au
+       financement de l’AMO techniquement acquittées par les entreprises (en particulier les cotisations
+       sociales) sont considérées ici comme pesant sur les ménages, dans la mesure où elles peuvent être
+       vues comme un revenu immédiatement prélevé. Enfin, les dépenses non individualisables ne sont pas
+       prises en compte dans Ines-Omar : leur financement n’est donc pas ici distribué entre les ménages.
+       La complémentaire santé solidaire (C2S) est financée par les contributions des bénéficiaires de la
+       C2S participative (C2S-p) et par la taxe de solidarité additionnelle (TSA), qui s’applique aux primes
+       de complémentaires santé (voir annexe 1 bis). La part de TSA qui excède les besoins de financement
+       de la C2S est affectée au financement de l’AMO. La convention adoptée dans cette fiche consiste
+       à intégrer l’intégralité de la TSA aux primes des contrats privés et à assimiler les participations finan-
+       cières des bénéficiaires de la C2S-p à des primes.
+
+
+
+
+     112                                 La complémentaire santé > Édition 2026 > Drees
+=== Page 15 du PDF
+15     Le poids de la santé dans le revenu des ménages
+
+
+
+     Graphique 4 Distribution des taux d’effort des ménages pour l’ensemble
+     des dépenses de santé
+                            Financement de l’AMO, hors TSA                          Primes            RAC AMC
+           En % du revenu                                                                                                          29,2
+      30
+
+                                                                                                                                    4,9
+     25
+                                                                                                                           22,6
+                                                                                                                  21,1
+                                                                                                                                    6,7
+     20                                                                                                 18,4                3,3
+                                                                                               16,8                2,7
+                                                                                     15,6               2,4
+             14,4                                                            14,4
+      15                                                          13,2                         2,5
+                                                      11,9                           2,7
+             2,6                                                             2,7
+                                               10,5               2,9
+      10                       9,0
+                                                      3,2                                                                  17,9    17,6
+                                               3,2                                                                17,4
+                      6,4      2,7                                                             13,7     15,5
+             11,1                                                            11,2    12,3
+      5               1,5                                         9,7
+                                               6,6    7,9
+                      4,5      5,7
+      0
+           Ensemble   D1       D2              D3     D4          D5         D6      D7        D8       D9         D10 Top 5 % Top 1 %
+                                                                                                               Dixièmes de niveau de vie
+
+     AMO : assurance maladie obligatoire ; TSA : taxe de solidarité additionnelle ; C2S-p : complémentaire santé solidaire
+     participative ; RAC AMC : reste à charge après remboursement par l’assurance maladie complémentaire.
+     Notes > Les primes désignent les cotisations des complémentaires santé et incluent la TSA et les contributions à la C2S-p.
+     Le revenu considéré pour calculer le taux d’effort correspond au revenu disponible augmenté des primes prélevées sur
+     les salaires des ouvrants-droit d’un contrat d’entreprise, et des prélèvements directs permettant de financer l’AMO.
+     Lecture > En 2023, les 10 % de ménages qui consacrent la part la plus importante de leur revenu (D10) à l’ensemble
+     des dépenses de santé (financement de l’AMO, primes, RAC AMC) s’acquittent de primes s’élevant à la hauteur de 3 %
+     de leur revenu.
+     Champ > France métropolitaine ; dépense de santé individualisable et présentée au remboursement de l’AMO.
+     Source > Drees, modèle de microsimulation Ines-Omar 2023.
+
+
+
+
+     Graphique 5 Caractéristiques des ménages en fonction de leur taux d’effort
+     pour l’ensemble des dépenses de santé
+                                                                                                                                     En %
+      Dixième / centième                        Dixième de niveau de vie                              Au moins une personne
+      niveau de vie
+        des taux d’effort                       D1                          D10              de 65 ans ou plus           avec une ALD
+      Ensemble                       10                            10                                 34                        38
+      D1                               18                              17                                     66                   47
+      D2                              14                           9                                         65                     49
+      D3                          9                              6                                          61                      50
+      D4                         8                               5                                       45                       45
+      D5                         7                               5                                   32                         38
+      D6                         6                               6                                19                          33
+      D7                         7                                7                             15                           30
+      D8                         7                                 10                         12                             30
+      D9                         7                                    16                     9                               29
+      D10                                 18                          17                       13                           28
+      Top 5 %                                  28                    13                          17                          30
+      Top 1 %                                          69    1                                        36                        39
+
+     AMO : assurance maladie obligatoire ; TSA : taxe de solidarité additionnelle ; C2S-p : complémentaire santé solidaire
+     participative ; RAC AMC : reste à charge après remboursement par l’assurance maladie complémentaire.
+     Notes > Les primes désignent les cotisations des complémentaires santé et incluent la TSA et les contributions à la C2S-p.
+     Le revenu considéré pour calculer le taux d’effort correspond au revenu disponible augmenté des primes prélevées sur
+     les salaires des ouvrants-droit d’un contrat d’entreprise, et des prélèvements directs permettant de financer l’AMO.
+     Lecture > En 2023, les ménages dont le membre le plus âgé a 65 ans ou plus constituent 13 % des 10 % de ménages avec
+     les taux d’effort pour l’ensemble des dépenses de santé (financement de l’AMO hors TSA, primes de complémentaire
+     santé, RAC AMC) les plus élevés (D10).
+     Champ > France métropolitaine ; dépense de santé individualisable et présentée au remboursement de l’AMO.
+     Source > Drees, modèle de microsimulation Ines-Omar 2023.
+
+
+
+
+     116                                   La complémentaire santé > Édition 2026 > Drees
+

@@ -446,7 +446,9 @@ test('page d’arrivée : un seul écran, volet replié, étiquettes, menu, lég
         assert.ok(m.pied <= m.hauteur + 0.5, `pied dans la fenêtre (${m.pied} ; ${m.hauteur})`);
         assert.ok(m.diagramme >= 400, `hauteur du diagramme ${m.diagramme}`);
         assert.equal(await debordement(page), 0);
-        assert.ok(m.commandes <= 22, `${m.commandes} commandes visibles à l’arrivée`);
+        // 22 commandes jusqu'à la version 0.46.0, plus les six boutons « i » des tuiles du bandeau
+        // (fenêtres explicatives, décision de l'auteur du 11 décembre 2026, version 0.47.0)
+        assert.ok(m.commandes <= 28, `${m.commandes} commandes visibles à l’arrivée`);
         await contexte.close();
       });
     }

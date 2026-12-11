@@ -1,0 +1,560 @@
+=== Page 212 du PDF
+             Annexe
+              Annexe 1 1
+                       > Comparaison des différents agrégats macroéconomiques de dépenses de santé
+Annexe 1 •   Comparaison des différents agrégats
+             macroéconomiques de dépenses de santé
+
+         Plusieurs institutions publiques produisent annuellement une évaluation macroéconomique des dépenses de
+         santé. Il existe ainsi aujourd’hui cinq nomenclatures principales de dépenses, dont deux produites par la
+         Drees, et une dizaine d’agrégats macroéconomiques. Cette annexe présente de manière synthétique ces
+         agrégats, et analyse leurs principales différences (tableau 1). Elle ne vise pas à présenter de manière ex-
+         haustive l’ensemble des différences à une maille très fine1, mais plutôt à donner à voir de manière synthé-
+         tique les grandes catégories de dépenses incluses ou non dans les différents agrégats. L’ensemble des
+         documents méthodologiques publiés sur les différentes nomenclatures est listé à la fin de cette annexe, dans
+         l’encadré « Pour en savoir plus ».
+
+         Les dépenses de santé : cinq nomenclatures, une dizaine d’agrégats comptables
+         En France et en Europe, il existe aujourd’hui cinq grands cadres conceptuels, ou nomenclatures, pour comp-
+         tabiliser les dépenses de santé2 au niveau macroéconomique. Chacune des nomenclatures adopte un point
+         de vue spécifique sur les dépenses de santé.
+
+         •       Les Comptes Nationaux de Santé (CNS), présentés dans ce panorama, sont produits par la Drees et
+                 s’inscrivent dans un cadre européen (System of Health Accounts, SHA, Eurostat-OCDE-OMS). Les
+                 CNS sont également un compte satellite de la Comptabilité Nationale, dont ils reprennent les catégories
+                 comptables. Les CNS produisent deux agrégats principaux : la consommation de soins et biens mé-
+                 dicaux (CSBM) et la dépense courante de santé au sens international (DCSi) comprenant la CSBM,
+                 les dépenses de gestion du système de santé, de prévention et de soins de longue durée. SHA définit
+                 précisément la DCSi, dont la CSBM est une composante mais cette dernière est une construction fran-
+                 çaise (dont la définition n’est pas encadrée par le SHA).
+
+                 Les CNS abordent les dépenses de santé d’un point de vue économique. Ils comptabilisent l’ensemble
+                 des biens et services de santé consommés pendant l’année, quel que soit leur mode de financement.
+
+         •       L’Objectif national de dépenses d’Assurance maladie ou Ondam, dont le périmètre est défini dans
+                 les annexes des Lois de Financement de la Sécurité Sociale (LFSS)3 est à la fois un agrégat comptable
+                 et un outil de pilotage des dépenses de sécurité sociale. Chaque année, son montant fait l’objet d’un
+                 vote au Parlement dans le cadre de la LFSS. D’un point de vue comptable, il rassemble les dépenses
+                 de la Sécurité sociale au titre de trois branches : la maladie, l’autonomie et les accidents du travail4.
+                 L’Ondam est décliné en quatre sous-agrégats (ainsi qu’un poste solde, « Autres »), appelés sous-ob-
+                 jectifs : dépenses de ville, établissements de santé, investissement et action régionale, financement par
+                 la branche autonomie des établissements pour personnes âgées ou handicapées.
+
+                 L’Ondam aborde les dépenses de santé du point de vue de la Sécurité sociale. Dans ce cadre, les
+                 dépenses de santé correspondent à toutes les sommes versées par la Sécurité sociale au titre de la
+                 santé, soit directement aux particuliers (remboursements, revenus de remplacement en cas de mala-
+                 die), soit aux acteurs du secteur de la santé (financement des hôpitaux, des Ehpad, versements directs
+                 aux professionnels de santé etc.).
+
+
+
+
+         1 À l’instar de la comparaison fine entre l’Ondam et la dépense courante de santé au sens international, réalisé par
+         la Drees pour l’édition 2023 des comptes de la santé. Voir Arnaud, F. et Lefebvre, G. (dir.), Les dépenses de santé
+         en 2022, Résultats des comptes de la santé, édition 2023, fiche 26.
+         2 La notion même de dépense de santé varie d’une nomenclature à l’autre. On considère ici les dépenses de santé
+         au sens large, soit l’ensemble des dépenses destinées à la santé humaine, en direction des personnes malades, en
+         perte d’autonomie, en situation de handicap ou d’invalidité.
+         3 Ces annexes et notamment l’annexe 5 consacrée à l’Ondam sont préparées par la Direction de la Sécurité sociale
+         (DSS). PLFSS2026-Annexe5-2025-10-14_avec couverture.pdf
+         4 Les dépenses des branches ne sont pas intégralement reprises dans l’Ondam. Ainsi, seule une partie des dé-
+         penses de la branche AT-MP figure-t-elle dans l’Ondam (dépenses liées aux soins et aux indemnités journalières)
+         alors que d’autres en sont exclues (prestations de long terme comme les rentes d’incapacité).
+
+
+
+         210                Les dépenses de santé en 2025 > Édition 2026 > Drees
+=== Page 213 du PDF
+        Annexe 1 > Comparaison des différents agrégats macroéconomiques de dépenses de santé
+
+
+
+•      La classification des fonctions des administrations publiques (COFOG), produite par l’Insee dans
+       un cadre comptable européen (Eurostat). La nomenclature COFOG décompose l’ensemble des dé-
+       penses publiques en dix agrégats, appelées fonctions (Défense, Enseignement, etc), et soixante-neuf
+       sous-agrégats. Les dépenses relatives à la santé au sens large sont comptabilisées dans deux postes
+       de la COFOG : dans la fonction santé (fonction 7) d’une part, dans la fonction protection sociale, sous-
+       fonction maladie et invalidité (sous-fonction 10.1) d’autre part. Il n’existe pas d’agrégat intégrant ces
+       différentes composantes des dépenses de santé au sens large dans la COFOG.
+       La COFOG considère uniquement les dépenses publiques de santé (pas celles des organismes com-
+       plémentaires ou celles qui restent à la charge des ménages) ; dans ce cadre, les dépenses de santé
+       correspondent aux sommes versées par les administrations publiques, au titre de la santé.
+
+
+
+Tableau 1 Synthèse des différences entre agrégats macroéconomiques de santé
+
+                           Point de vue                           Niveau
+    Nomen-    Produc-                                                           Principales dépenses de santé
+                         sur les dépenses         Agrégat         en 2024
+    clature     teur                                                              au sens large* hors champ
+                              de santé                            (Mds €)
+                                                                                  Indemnités journalières, Rentes
+                                                                                et pensions, Allocations personnes
+                                               Consommation
+                                                                              handicapées, Gouvernance, Soins aux
+                             Dépenses           de soins et de     250
+                                                                             personnes âgées, Soins aux personnes
+                         de consommation       biens médicaux
+                                                                             handicapées, Prévention institutionnelle,
+     CNS       Drees      finale en biens                                                 Investissement
+                             et services
+                              de santé          Dépense cou-
+                                                                                 Indemnités journalières, Rentes
+                                                rante de santé
+                                                                   342         et pensions, Allocations personnes
+                                               au sens interna-
+                                                                                   handicapées, Investissement
+                                                    tional
+
+                              Dépenses                                      Indemnités journalières, Rentes et pensions,
+                         des organismes de       Sous-risque
+                                                                   278         Soins aux personnes handicapées,
+                          protection sociale      maladie
+     CPS       Drees                                                             Gouvernance, Investissement
+                          (publics et privés
+                           collectifs) liées
+                              à la santé        Risque santé       339            Gouvernance, Investissement
+
+                                                                             Rentes et pensions, Soin aux personnes
+                             Dépenses           Ondam hors                        âgées, Soins aux personnes
+                                                                   225
+                           de l'Assurance       Ondam MS**                   handicapées, Gouvernance, Prévention
+                          Maladie et de la                                               institutionnelle
+    Ondam      DSS
+                          Caisse Nationale
+                           de Solidarité et                                     Rentes et pensions, Gouvernance,
+                            d'Autonomie            Ondam           256
+                                                                                    Prévention institutionnelle
+
+                                                                                 Indemnités journalières, Rentes
+                                                 Dépenses
+                                                                              et pensions, Gouvernance, Soins aux
+                              Dépenses           sociales de       263
+                                                                             personnes âgées, Soins aux personnes
+                           de santé prises         santé
+              Eurostat                                                             handicapées, Investissement
+    SOCX                    en charge par
+              et OCDE                          Dépenses so-
+                          des organismes
+                          publics ou privés    ciales de santé                 Gouvernance, Soins aux personnes
+                                                                   317
+                                                 et d'incapa-                       âgées, Investissement
+                                                    cité***
+                                                                                     Indemnités Journalières,
+                              Dépenses                                             Soins aux personnes âgées,
+                         des administrations        Santé          261
+                                                                               Soins aux personnes handicapées,
+    COFOG      Insee      publiques dans                                       Allocations personnes handicapées
+                             le domaine
+                             de la santé       Santé, maladie
+                                                                   345             Soins aux personnes âgées
+                                               et invalidité***
+
+*On considère comme relevant de la santé au sens large les dépenses suivantes : dépenses de soins et biens médicaux,
+dépenses de handicap/autonomie/soins de longue durée (soins aux personnes âgées et handicapées, allocations aux
+personnes handicapées, etc.), les versements de revenus de remplacement pour maladies et accidents du travail (rentes,
+pensions et indemnités journalières), les dépenses de gouvernance (gestion du système de santé), les dépenses de
+prévention institutionnelle et les investissements.
+**Objectif national de dépense de l’Assurance maladie hors Médico-Social. L’Ondam Médico-Social correspond à la somme
+des sous-objectifs « établissements et services pour personnes âgées » et « établissements et services pour personnes
+handicapées ».
+***Agrégat non natif dans la nomenclature, regroupement Drees.
+Source > Drees.
+
+
+
+
+                                    Les dépenses de santé en 2025 > Édition 2026 > Drees                            211
+=== Page 214 du PDF
+    Annexe 1 > Comparaison des différents agrégats macroéconomiques de dépenses de santé
+
+
+
+•      Les Comptes de la Protection Sociale (CPS), produits par la Drees dans un cadre européen (Euro-
+       pean System of Integrated Social Protection Statistics, ESSPROS, Eurostat). Les CPS sont un compte
+       satellite de la Comptabilité Nationale, comme les CNS. Les dépenses de prestations sociales y sont
+       distinguées par grands risques (vieillesse, famille, santé, etc.). Deux grands agrégats sont produits sur
+       le champ santé : les prestations du sous risque maladie et les prestations du risque santé (qui ras-
+       semble les sous-risques maladie, invalidité et accidents du travail-maladies professionnelles).
+
+       Les CPS abordent les dépenses de santé du point de vue des bénéficiaires de la protection sociale.
+       Dans ce cadre, les dépenses de santé correspondent aux prestations reçues par les bénéficiaires au
+       titre de la protection sociale en santé.
+
+•      Les données SOCX sur les dépenses sociales, produite par l’OCDE (Social Expenditures Database).
+       Sur le champ de la santé, ces données sont produites principalement à partir des données ESSPROS
+       et SHA. Les dépenses sociales sont distinguées par domaines de protection sociale, qui correspondent
+       aux grands risques couverts, comme dans la nomenclature CPS. Les dépenses de santé se retrouvent
+       au sein de deux agrégats : santé, prestations liées à l’incapacité. Il n’existe pas d’agrégat intégrant les
+       composantes santé et incapacité dans SOCX.
+
+       Comme dans les CPS, les dépenses de santé sont abordées dans la nomenclature SOCX du point de
+       vue des bénéficiaires (versements reçus par les bénéficiaires).
+
+
+Selon l’agrégat considéré (graphique 1), les dépenses de santé varient de 230 milliards (Ondam hors
+dépenses d’autonomie) à un peu moins de 350 milliards d’euros (DCSi des CNS ; total santé, maladie et
+invalidité en COFOG). Les agrégats de santé les plus larges de chaque nomenclature se situent entre
+300 et 350 milliards d’euros, sauf pour l’Ondam qui est nettement en dessous à 256 milliards en 2024.
+
+Graphique 1 Montant des agrégats de santé en 2024
+
+                                                         Autres sous-objectifs        Médico-social EPA et EPH
+                                         Ondam
+                                         Ondam
+
+                                                                                          Maladie et invalidité
+                                                                Fonction santé        (fonction protection sociale)
+    Dépenses publiques
+               Dépensesenpubliques
+                            santé, maladie  et
+                                     en santé,
+             invalidité*,
+               maladie etCOFOG
+                          invalidité*, COFOG
+                                                                                                 Sous-risques
+                                                            Sous-risque maladie               invalidité et AT-MP
+                           Risque Santé,
+                           Risque Santé, CPS
+                                         CPS
+
+                                                                 Domaine santé            Domaine incapacité
+      Dépenses Dépenses
+               sociales desociales  de santé et
+                           santé et incapacité*,
+                      incapacité*,SOCXSOCX
+                                                         Consommation de soins et Soins de longue durée,
+                                                          biens médicaux (CSBM) prévention et gouvernance
+          Dépense courante    de santéde
+                    Dépense courante   ausanté
+                                            sens
+             auinternational (DCSi),
+                 sens international   CNS CNS
+                                    (DCSi),
+                                                   0      50     100     150    200     250     300 350 400
+                                                                                               En milliards d’euros
+EPA : Établissements et services pour personnes âgées ; EPH : Établissements et services pour personnes handicapées ;
+AT-MP : Accidents du travail et maladies professionnelles.
+* Agrégat non natif dans la nomenclature, regroupement Drees.
+Note > Le montant 2024 des dépenses sociales de santé au sens de SOCX est estimé à partir du montant 2022 (dernière
+année disponible) et du taux de croissance en valeur du risque santé des CPS entre 2022 et 2024.
+Lecture > En 2024, la dépense courante de santé au sens International (DCSi), agrégat des Comptes Nationaux de la Santé
+(CNS), s’élève à 342 milliards d’euros, dont 250 milliards de consommation de soins et biens médicaux (CSBM).
+Champ > France entière.
+Sources > Comptes Nationaux de Santé (CNS), PLFSS 2026 annexe 5 « Ondam et dépenses de santé », base de données
+COFOG de l’Insee, base de données SOCX de l’OCDE, Panorama des Comptes de la Protection Sociale de la Drees.
+
+
+
+
+212                Les dépenses de santé en 2025 > Édition 2026 > Drees
+=== Page 215 du PDF
+       Annexe 1 > Comparaison des différents agrégats macroéconomiques de dépenses de santé
+
+
+
+Différences entre agrégats des dépenses de santé
+Les différences de montants entre agrégats peuvent provenir théoriquement de différents facteurs : diffé-
+rences sur le type de biens et services pris en compte, différences sur le type d’opérations (consommation,
+frais de gestion du système, etc.), différences sur le champ des financeurs, différences de source, et
+différences de cadre comptable. Cette deuxième partie synthétise les écarts sur quatre dimensions : fi-
+nanceurs, type de dépense (croisant type de biens et services et types d’opérations), sources et cadre
+comptable.
+
+Les écarts entre agrégats s’expliquent essentiellement par des différences sur le champ des financeurs et
+des types de dépenses.
+
+Les graphiques 2 à 7 présentent une décomposition schématique de chaque agrégat en une vingtaine de
+composantes, croisant type de financeur et type de dépenses.
+
+Différences sur le champ des financeurs de la dépense de santé
+
+Les dépenses de santé peuvent être prises en charge par différents types d’organismes (privés ou publics)
+ou être payées directement par les ménages ; on parle alors de reste à charge. Les catégories de financeurs
+prises en compte varient pour les différents agrégats (voir tableau 2).
+
+La nomenclature la plus restrictive est celle de l’Ondam qui comptabilise uniquement les dépenses prises en
+charge par la branche Maladie et la branche Autonomie de la Sécurité sociale.
+
+La nomenclature COFOG porte sur le champ plus large des administrations publiques : dépenses de la Sé-
+curité sociale obligatoire, de l’État (dont le financement de la Complémentaire santé solidaire), ainsi que par
+certaines caisses ou établissements publics spécifiques.
+
+
+Tableau 2 Financeurs de la dépense de santé inclus dans les cinq nomenclatures
+
+            Catégories de financeurs                   CNS       SOCX          CPS        COFOG        Ondam
+
+                     Sécurité sociale obligatoire       X          X            X            X            X
+ Administrations
+                     Autres (État, collectivités lo-
+   publiques
+                    cales, C2S, CAMIEG, Caisse          X          X            X            X
+                     Alsace-Moselle, Parlement)
+                             Entreprises                X          X            X
+     Autres        Organismes complémentaires -
+                                                        X                       X
+   organismes            contrats collectifs
+                                                                   X
+                   Organismes complémentaires -
+                                                        X
+                        contrats individuels
+             Ménages (reste à charge)                   X
+
+CAMIEG : Caisse d’Assurance maladie des industries électriques et gazières ; C2S : Complémentaire santé solidaire.
+Note > La nomenclature SOCX ne distingue pas les organismes complémentaires en fonction du type de contrat. Elle
+distingue en revanche les organismes obligatoires et les organismes facultatifs.
+Source > Drees.
+
+Les agrégats CPS et SOCX portent sur un champ plus large que les seules administrations publiques : ils
+incluent des organismes privés de protection sociale. La nomenclature SOCX inclut dans sa base de données
+l’ensemble des dépenses des organismes complémentaires, qu’elles soient relatives à des contrats collectifs
+ou individuels1. Les CPS sont plus restrictifs : seuls les régimes privés collectifs (contrats employeurs des
+entreprises, contrats collectifs des organismes complémentaires) sont considérés comme appartenant au
+champ de la protection sociale. Les dépenses de santé des régimes privés individuels – essentiellement des
+remboursements de soins par les complémentaires santé au titre de contrats individuels – sont donc exclues
+du champ des CPS et incluses dans SOCX2.
+
+
+
+
+1 Au sein des dépenses des organismes privées, la nomenclature SOCX distingue les dépenses liées aux assu-
+rances obligatoires et celles des assurances facultatives.
+2 L’exclusion des contrats individuels a été mise en œuvre à partir du millésime 2023 des CPS par cohérence avec
+le cadre central de la comptabilité nationale (base 2020).
+
+
+                                      Les dépenses de santé en 2025 > Édition 2026 > Drees                    213
+=== Page 216 du PDF
+    Annexe 1 > Comparaison des différents agrégats macroéconomiques de dépenses de santé
+
+
+
+La nomenclature la plus extensive sur les financeurs est celle des Comptes Nationaux de la Santé,
+puisqu’elle inclut l’ensemble des financeurs. C’est la seule, parmi les cinq étudiées ici, qui comptabilise les
+dépenses prises en charge directement par les ménages (reste à charge).
+
+Les dépenses dites « non remboursables », c’est-à-dire non remboursables par la Sécurité sociale1, sont
+prises en compte dans les CNS, dans la CSBM et la DCSi, ainsi que dans les CPS et SOCX (rembourse-
+ments des organismes privés). Comme ces dépenses ne sont par définition pas prises en charge par une
+administration publique, elles ne sont donc pas prises en compte dans l’Ondam, ou les dépenses en nomen-
+clature COFOG.
+
+Différences sur les catégories de dépense incluses dans les agrégats
+
+Par catégorie de dépense, on entend ici deux dimensions : le type d’opération économique (production de
+biens et services, frais de gestion, versement d’un revenu en espèce, investissement) et le type des biens et
+services considérés comme relevant de la santé. Le tableau 3 propose une décomposition des catégories
+de dépenses, qui croise ces deux dimensions.
+
+•     Différences d’opération :
+
+La totalité des agrégats de dépenses de santé prennent en compte la production des biens et services de
+santé (selon des champs variables, voir infra « Différences de champ des biens et services de santé »).
+
+Les dépenses de gestion du système de santé sont comptabilisées uniquement dans la DCSi des CNS et
+les agrégats COFOG. Les dotations aux établissements de santé publique et aux agences régionales de
+santé (ARS) sont comptabilisées dans les CNS, la COFOG et l’Ondam.
+
+Les revenus de remplacement en cas de maladie ou d’incapacité ne sont pas inclus dans les Comptes Na-
+tionaux de la Santé (CNS), car ils ne relèvent ni d’une production ni d’une consommation de biens et services
+de santé. Ils sont pris en compte dans les autres nomenclatures, de façon plus ou moins extensive. Hors
+CNS, les indemnités journalières Maladie et AT-MP sont incluses dans tous les agrégats, sauf les dépenses
+de santé au sens strict en SOCX et en COFOG. Les pensions et rentes d’invalidité sont comptabilisées dans
+les CPS (Risque Santé), SOCX (incapacité) et COFOG (fonction politique sociale, sous-fonction maladie et
+invalidité).
+
+Aucune des cinq nomenclatures n’inclut les indemnités journalières versées en cas de maternité. Ces der-
+nières sont comptabilisées dans les CPS, la COFOG et SOCX, mais en dehors de la santé au sens large,
+dans les dépenses du risque famille.
+
+Certaines prestations en espèces en direction des personnes handicapées sont incluses dans trois agrégats :
+le risque santé des CPS (AAH, AEEH ; PCH pour les personnes de moins de 60 ans), l’agrégat santé, ma-
+ladie et invalidité de la COFOG (AAH) et l’agrégat santé et incapacité de SOCX (AAH et AEEH). Elles sont
+exclues des autres nomenclatures.
+
+La prévention institutionnelle (prévention primaire et secondaire) est comptabilisée dans les agrégats SOCX,
+CPS et COFOG, ainsi que dans la DCSi des CNS (mais pas dans la CSBM). Les dotations aux établisse-
+ments de santé sont prises en compte par l’Ondam, la COFOG et les CNS. Les investissements sont pris en
+compte par la COFOG (investissements des administrations, dont R&D, aides à l’investissement à des unités
+hors APU) et l’Ondam, mais pas par les autres nomenclatures2.
+
+•     Différences de champ des biens et services de santé :
+
+La liste des dépenses incluses dans l’Ondam peut évoluer d’une année à l’autre, tandis que celles des autres
+agrégats sont stables – mis à part les révisions et reclassements liés à l’amélioration des sources de données
+et à des changements méthodologiques.
+
+Les soins et biens médicaux correspondant strictement au champ de la CSBM dans la nomenclature des
+CNS sont inclus dans l’ensemble des agrégats. On note néanmoins deux exceptions dans la nomenclature
+
+1 Les dépenses non remboursables comprennent les dépassements d’honoraires, les produits de santé (médica-
+ments et dispositifs médicaux) achetés sans ordonnance, des consultations de psychologue, etc.
+2 Dans les CNS, les CPS et SOCX, les dépenses hospitalières incluent néanmoins la consommation de capital fixe
+annuelle qui varie selon les montants d’investissements passés.
+
+
+
+214              Les dépenses de santé en 2025 > Édition 2026 > Drees
+=== Page 217 du PDF
+        Annexe 1 > Comparaison des différents agrégats macroéconomiques de dépenses de santé
+
+
+
+COFOG. Les dépenses de soins et biens médicaux au titre de l’Aide Médicale d’État, financées par l’État, ne
+sont pas classées en santé1. Par ailleurs la partie des soins et biens médicaux prise en charge par la C2S
+(hors hôpital public) est comptabilisée dans la fonction protection sociale en COFOG, et n’apparaît donc que
+dans l’agrégat « Santé, maladie et invalidité » mais pas dans l’agrégat « Santé ».
+
+
+
+Tableau 3 Catégories de dépenses incluses dans les différents agrégats de santé
+
+                                          CNS             SOCX                  CPS                  COFOG             Ondam
+
+   Catégories de dépenses                                    Santé et Sous-                               Santé,
+                                                                              Risque                                 Hors
+                                    CSBM DCSi       Santé    incapa- risque                   Santé      maladie,         Total
+                                                                              santé                                   MS
+                                                               cité   maladie                           invalidité
+                Soins et biens
+                                      X         X     X          X          X         X          X           X         X      X
+                  médicaux
+Santé/Santé    Prévention instit.               X     X          X          X         X          X           X
+ publique
+                Investissement                                                                   X           X         X      X
+
+                     Maladie                                     X          X         X                      X         X      X
+           Indem-
+            nités
+                     AT-MP                                       X          X         X                      X         X      X
+ Revenus journa-
+de rempla- lières
+                    Maternité
+ cement
+            Pensions, rentes
+             pour incapacité                                     X                    X                      X
+               permanente
+
+                    USLD              X         X     X          X          X         X          X           X         X      X
+
+                     Personnes
+                                                X
+              Soins à âgées
+               domi- Personnes
+                cile  handica-                  X                X                    X
+                       pées
+  Soins              Personnes
+de longue                                       X                           X         X                                       X
+                       âgées
+  durée/      ESMS Personnes
+ Dépen-               handica-                  X                X                    X                      X                X
+ dance/                pées
+Autonomie
+                Aide au travail                                                       X                      X         X      X
+
+              Presta      AAH                                    X                    X                      X
+              handi-
+               cap       AEEH                                    X                    X
+
+                    Autres                      X                           X         X                      X         X      X
+
+          Gouvernance                           X                                                X           X
+
+AAH : Allocation aux adultes handicapés ; AT-MP : Accidents du travail et maladies professionnelles ; ESMS : Établissement
+ou service social ou médico-social ; MS : Médico-social, c’est-à-dire la somme des sous-objectifs « établissements et services
+pour personnes âgées » et « établissements et services pour personnes handicapées » ; USLD : Unités de soins de longue
+durée.
+Note > Dans les nomenclatures de SOCX, COFOG et CPS, certaines dépenses de santé au sens large ne figurent pas dans
+les agrégats de santé car elles sont comptabilisées dans les dépenses « vieillesse » ou « famille ». Dans les CPS, les aides
+à domicile aux personnes âgées sont comptabilisées dans le risque vieillesse, les IJ maternité sont comptabilisés dans le
+risque famille. En SOCX, les dotations aux ESMS PA et l’aide à domicile aux personnes âgées sont classées en vieillesse,
+et les IJ maternité en famille. Dans la COFOG, l’APA et les dotations aux ESMS personnes âgées sont classées en vieillesse
+(10.2), les IJ maternité et les prestations pour enfants handicapés en famille (10.4), et l’Aide Médicale d’État en autres (10.7).
+Dans les CPS et l'Ondam, les unités de soins de longue durée de l'hôpital public sont classées en soins et biens médicaux.
+Source > Drees.
+
+
+Les soins de longue durée (appelés soins de longue durée, de dépendance ou d’autonomie en fonction des
+nomenclatures) sont diversement pris en compte d’une nomenclature à une autre. Les ESMS à destination
+des personnes âgés (Ehpad notamment) sont parfois comptabilisés en santé au sens le plus strict, comme
+dans les CPS, parfois en santé au sens le plus large (CNS, Ondam) et parfois sont classés en dehors de la
+
+1 En COFOG, l’AME est classée dans les « dépenses d’exclusion sociale non classées ailleurs ».
+
+
+
+                                          Les dépenses de santé en 2025 > Édition 2026 > Drees                               215
+=== Page 218 du PDF
+  Annexe 1 > Comparaison des différents agrégats macroéconomiques de dépenses de santé
+
+
+
+santé (en protection sociale « vieillesse » en SOCX et en COFOG). Les dépenses des ESMS à destination
+des personnes handicapées sont incluses dans la totalité des agrégats de santé au sens large. Les CPS et
+les CNS incluent les services à domicile à destination des personnes handicapés ou en perte d’autonomie
+(estimées par les dépenses d’APA et certaines dépenses de PCH). Les unités de soins de longue durée des
+hôpitaux publics et privés à but non lucratif sont prises en compte dans l’ensemble des agrégats.
+
+Différences notables sur le cadre comptable
+
+Les agrégats sont mesurés en droits constatés, c’est-à-dire qu’on enregistre une opération économique au
+moment où naît le droit ou l’obligation. Par exemple une dépense de santé relative à une consommation de
+soin sera comptabilisée l’année où le soin a été réalisé, même si le paiement ou le remboursement de ce
+soin a été réalisé l’année suivante. Les différentes nomenclatures s’inscrivent dans le cadre général des
+règles de la comptabilité nationale, à l’exception de l’Ondam qui est mesuré en comptabilité générale en
+suivant les règles du Conseil de normalisation des comptes publiques.
+
+Les principales différences comptables sont les suivantes. Les CNS effectuent un retraitement spécifique
+afin de s’approcher au mieux du concept théorique de droits constatés : les dépenses d’un exercice reliées
+à l’exercice précédent dans les comptabilités publiques sont rattachées à cet exercice dans les comptes,
+tandis que les dotations et reprises de provision ne sont pas reprises. Les autres agrégats (Ondam, COFOG,
+CPS) conservent les principes de droit constaté retenus dans les comptabilités sources.
+
+Les CPS et SOCX ont une approche territoriale : ils comptabilisent les dépenses réalisées sur le territoire
+national. Aucun retraitement n’est réalisé pour tenir compte des étrangers en France. Certaines prestations
+correspondant à des soins de Français à l’étranger sont prises en compte. Dans l’Ondam et dans la COFOG,
+sont comptées les dépenses de santé réalisées par les unités résidantes, que ces dépenses aient eu lieu en
+France ou à l’étranger. En théorie ce cadre devrait également s’appliquer au CNS, conformément aux règles
+de SHA. Néanmoins en pratique, les CNS sont produits selon l’approche territoriale, comme les CPS et
+SOCX.
+
+Dans les CNS, les CPS, SOCX et la COFOG, les soins de santé à l’hôpital public sont estimés par les coûts,
+conformément au cadre de la comptabilité nationale1. Les soins financés par déficit hospitalier sont inclus
+dans ces nomenclatures. Dans l’Ondam les dépenses de soins hospitaliers publics correspondent aux ver-
+sements de l’Assurance Maladie.
+
+Dans l’ensemble des nomenclatures, les dépenses sont comptabilisées avant prélèvements obligatoires. Les
+CPS et SOCX développent en complément une approche nette de prélèvements.
+
+Les remises conventionnelles, sur les médicaments et les dispositifs médicaux, sont enregistrées en
+moindres dépenses de santé dans les CNS, SOCX et l’Ondam. Dans la COFOG et les CPS ces remises
+conventionnelles sont enregistrées comme une source de financement (c’est-à-dire des recettes des admi-
+nistrations publiques) et ne sont pas enregistrées en dépense. Les dépenses de biens médicaux dans ces
+deux nomenclatures correspondent aux sommes remboursées par l’assurance maladie aux patients, et sont
+brutes de remises conventionnelles.
+
+Différences sur les sources
+
+La COFOG est produite par l’Insee à partir des comptabilités publiques des unités classées dans le secteur
+des administrations publiques, harmonisées par la DGFiP.
+
+Les CNS (voir annexe sources et méthodes du panorama) mobilisent les mêmes sources que la COFOG et
+que les CPS sur le champ des administrations publiques. Les CNS mobilisent de plus les données du sys-
+tème national des données de santé afin de détailler les dépenses de santé prises en charge par les admi-
+nistrations publiques et de calculer le reste à charge après assurance maladie pour les produits de santé
+remboursables. Les CNS mobilisent d’autres sources pour estimer les dépenses de santé non rembour-
+sables, financées par les organismes complémentaires et les ménages. Les dépenses prises en charge par
+les organismes complémentaires sont calculées à partir des états statistiques et comptables de l’ACPR.
+
+
+
+
+1 Pour le calcul du PIB, les services non-marchands, fournis gratuitement ou à des prix qui ne sont pas économique-
+ment significatifs, et dont font partie le secteur hospitalier public, sont estimés à partir des coûts de production.
+
+
+
+216                Les dépenses de santé en 2025 > Édition 2026 > Drees
+

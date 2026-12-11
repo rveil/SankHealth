@@ -181,9 +181,9 @@ Règles de lecture à afficher :
 |---|---|---|---|---|
 | CSBM | Barres empilées : Sécurité sociale, État, complémentaires, ménages ; part du reste à charge | DREES, `cns_financement`, édition 2026 (extrait déjà au dépôt) | 2021 à 2025 au dépôt ; 2010 à 2025 dans le même jeu | Licence Ouverte 2.0 |
 | ONDAM | Treemap des dépenses publiques par fonction (niveau 1), santé mise en évidence, ONDAM cité à côté | Insee, comptes nationaux base 2020, tableau 3.301, édition du 3 décembre 2026 | 1995 à 2025 (2025 provisoire, 2024 semi-définitif) | Licence Ouverte 2.0 |
-| DCSi | Barres horizontales, % du PIB : France, UE, 4 à 6 pays | DREES, édition 2026, fiche 29, graphique 3, et son tableur « Partie 4 Comparaisons internationales » | 2024 et 2025 (provisoire) | Licence Ouverte 2.0 (DREES) ; données d’origine OCDE et Eurostat sous CC BY 4.0 |
-| Reste à charge | Barres par décile : primes et reste à charge après AMC, en % du revenu ; dispersion | DREES, *La complémentaire santé*, édition 2026, fiche 15, graphiques 1 et 4 (fichier XLSX de la fiche) ; fiche 14, graphiques 1 et 6 (euros) | 2023 seulement | Licence Ouverte 2.0 |
-| Importations | Soldes par catégorie ; part dans le solde total | DGDDI, *Le chiffre du commerce extérieur, analyse annuelle 2025* (6 février 2026), tableaux p. 24 à 27 ; données détaillées en open data (CPF) | 2000, 2010, 2023 à 2025 publiés ; série annuelle à constituer | Licence Ouverte (à confirmer) |
+| DCSi | Barres horizontales, % du PIB : France, UE, 4 à 6 pays | DREES, édition 2026, fiche 29, graphique 3, lu dans le PDF (extrait au dépôt) ; le tableur « Partie 4 » s’il est obtenu | 2024 et 2025 (provisoire) | Licence Ouverte 2.0 (DREES) ; données d’origine OCDE et Eurostat sous CC BY 4.0 |
+| Reste à charge | Barres par décile : primes et reste à charge après AMC, en % du revenu ; dispersion | DREES, *La complémentaire santé*, édition 2026, fiche 15, graphiques 1 et 4 ; fiche 14, graphique 1 (euros) ; valeurs relevées dans le PDF (extrait au dépôt) | 2023 seulement | Licence Ouverte 2.0 |
+| Importations | Soldes par catégorie ; solde total à côté | DGDDI : séries annuelles A129 brutes estimées (lekiosque, extrait au dépôt) ; *analyse annuelle 2025* (6 février 2026), tableaux p. 24 à 27, pour 2000 et 2010 | 2011 à 2025, plus 2000 et 2010 | Licence Ouverte (à confirmer pour lekiosque) |
 
 ### 5.1 CSBM
 
@@ -219,24 +219,24 @@ Les données sont déjà dans `data/agregats.json` (`financement_csbm`, 2021 à 
 
 - **Source recommandée** : la fiche 29 de la DREES et son tableur. La France y figure avec la même série que le site, l’édition 2026, ce qui donne 11,8 % du PIB en 2025, exactement la ligne de contexte de la tuile. Les autres pays viennent du SHA (OCDE, Eurostat, OMS). Pour la dernière année, l’OCDE estime elle-même l’évolution des pays qui n’ont pas transmis d’estimation : Belgique, Grèce, Espagne, Finlande, Japon, États-Unis, Norvège, Slovénie, Slovaquie, Lettonie (p. 184) **[source]**.
 - **Ce que la fiche ne donne pas** : la moyenne de l’OCDE. Sa moyenne de l’UE est « calculée sur la base des pays pour lesquels les données sont disponibles », Malte absente **[source]**. Ajouter la moyenne de l’OCDE impose de prendre *OECD Health Statistics*, autre millésime, avec une moyenne vraisemblablement non pondérée **[hypothèse]**.
-- **Incohérence interne relevée dans la fiche 29** : l’UE est à 10,4 % en 2025 p. 184, à 10,5 % p. 186. À signaler à la DREES si le graphique reprend l’UE.
+- **Incohérence interne relevée dans la fiche 29** : l’UE est à 10,4 % en 2025 p. 184, à 10,5 % p. 186. Le graphique 3 donne 10,2 en 2024 et 10,5 en 2025, soit la version de la p. 186. À signaler à la DREES si le graphique reprend l’UE.
+- **Valeurs obtenues** (11 décembre 2026, PDF complet de l’édition 2026 fourni par l’auteur) : le graphique 3 de la fiche 29 (p. 187) ne porte pas d’étiquettes. Les valeurs ont été lues dans la géométrie du PDF, à 0,02 point près : `sources/drees-etat/cns-2026-fiche29-graphique3.csv`, avec son script et son LISEZMOI. On obtient 34 pays ou ensembles, 2024 et 2025, dont 4 sans 2025. Exemples pour 2025 : France 11,81, Allemagne 12,72, États-Unis 17,59, Royaume-Uni 11,38, Italie 8,42, Espagne 8,86, UE 10,49 **[calcul, lecture d’un graphique publié]**. Contrôles : les valeurs citées dans le texte de la fiche sont toutes retrouvées ; la France 2024 (11,64) égale la DCSi rapportée au PIB par le site (11,65 %). Statut proposé : « calculé ». Le tableur de la fiche reste préférable : l’archive de l’édition 2026 n’est pas encore publiée sur data.drees.
 - **Licences** :
   - OCDE : contenus publiés depuis le 1er juillet 2024 sous CC BY 4.0 par défaut, avec attribution, mention de l’adaptation éventuelle et sans logo **[source, extrait de recherche : oecd.org est bloqué depuis cette session]** ;
   - Eurostat : CC BY 4.0, source à mentionner (avis de droit d’auteur, décision 2011/833/UE) **[source, extrait]** ;
   - les deux permettent d’embarquer un extrait dans un site statique. La page des conditions de l’OCDE reste à relire avant la publication.
-- **Réseau** : oecd.org et ec.europa.eu sont refusés par le réseau de cette session. La phase 2 n’en a pas besoin si l’on retient le tableur de la DREES ; il reste à le télécharger à la main, car le site de la DREES bloque le téléchargement automatique des fichiers XLSX.
+- **Réseau** : oecd.org et ec.europa.eu sont refusés par le réseau de cette session. La phase 2 n’en a pas besoin : la source retenue est la DREES.
 
 ### 5.4 Reste à charge selon le niveau de vie
 
-- **Fiche 15, graphique 1** : effort en % du revenu élargi par décile de niveau de vie, en trois parts (financement de l’AMO, primes d’AMC, reste à charge après AMC), Ines-Omar 2023 **[source]**. Valeurs de contrôle lues sur le PDF :
+- **Fiche 15, graphique 1** (p. 112) : effort en % du revenu élargi par décile de niveau de vie, en trois parts (financement de l’AMO, primes d’AMC, reste à charge après AMC), Ines-Omar 2023 **[source]**. Le reste à charge après AMC n’est pas étiqueté : il est lu dans la géométrie du PDF, avec une échelle étalonnée sur les segments étiquetés, retrouvés à 0,03 point près **[calcul]**. Valeurs dans `sources/drees-complementaire/cs26-fiches-14-15-valeurs.csv` (PDF des fiches 14 à 16 fourni par l’auteur le 11 décembre 2026) :
 
-  | Décile | Primes + reste à charge |
-  |---|---|
-  | 1er décile | 4,5 % environ |
-  | 10e décile | 1,8 % environ |
-
-  Le reste à charge seul n’est pas étiqueté : environ 1,1 % au 1er décile et 0,5 % au 10e **[calcul]**.
-- **Avant AMC** : le reste à charge après AMO n’est publié qu’en euros par personne et par décile (fiche 14, graphique 1). Le reste à charge après AMC l’est aussi en euros (graphique 6) **[source]**. Le rapporter au revenu de chaque décile serait un calcul du site, avec des revenus pris dans un autre tableau (choix 4).
+  | Décile | Primes | Reste à charge après AMC | Primes + reste à charge |
+  |---|---|---|---|
+  | 1er décile | 3,4 % | 1,09 % | 4,5 % |
+  | 10e décile | 1,3 % | 0,46 % | 1,8 % |
+  | Ensemble | 2,6 % | 0,65 % | 3,3 % |
+- **Avant AMC** : le reste à charge après AMO n’est publié qu’en euros par personne et par décile (fiche 14, graphique 1, p. 104 : 502 € au 1er décile, 799 € au 10e, 612 € pour l’ensemble), de même que le reste à charge après AMC (80 €, 248 € et 146 €) **[source, étiquettes]**. Le rapporter au revenu de chaque décile serait un calcul du site, avec des revenus pris dans un autre tableau : non retenu (choix 4).
 - **Dispersion** :
   - fiche 15, graphique 4 : effort total par dixième de taux d’effort, et non de niveau de vie, malgré le libellé de l’axe ; il va de 6,4 % (1er dixième) à 29,2 % (1 % le plus exposé) **[source]** ;
   - fiche 14, graphique 7 : reste à charge après AMC de 40 € en moyenne pour 80 % de la population, contre 910 € pour les 10 % les plus exposés **[source]**.
@@ -264,10 +264,26 @@ Les données sont déjà dans `data/agregats.json` (`financement_csbm`, 2021 à 
   | Solde total des biens (CAF/FAB) | | | | − 98,8 | − 88,9 |
 
   La pharmacie n’est déficitaire sur aucune des années lues. Le Leem (*Bilan économique*, édition 2025, p. 35) confirme la chute de l’excédent en 2023 et son rebond en 2024 **[source]**. Exportations et importations de la pharmacie atteignent 41,0 et 38,4 Md€ en 2025 **[source]**.
-- **Part de la santé dans le solde** : les produits de santé pèsent environ − 2,8 Md€ en 2025, à rapporter aux − 88,9 Md€ du solde total CAF/FAB **[calcul]**. On compare au solde CAF/FAB, et non au solde FAB/FAB (− 69,2 Md€) : la correction CAF→FAB n’existe qu’au niveau global (p. 33) **[source]**.
-- **Série longue** : les tableaux de synthèse ne donnent que 2000, 2010 et les trois dernières années. Pour une série annuelle, deux voies :
-  - les fichiers open data des douanes, en CPF depuis 2015, avec des ruptures de série signalées par la douane **[source, par recherche]** ;
-  - le module de séries de lekiosque.finances.gouv.fr, hôte refusé par le réseau de cette session.
+- **Santé et solde total** : les produits de santé pèsent environ − 2,7 Md€ en 2025, face à un solde total CAF/FAB de − 88,9 Md€ **[calcul]**. Le solde de référence est le CAF/FAB, et non le FAB/FAB (− 69,2 Md€), car la correction CAF→FAB n’existe qu’au niveau global (p. 33) **[source]**. Le graphique place les deux soldes côte à côte, sans pourcentage (voir la série ci-dessous).
+- **Série longue** (11 décembre 2026, après ouverture de lekiosque.finances.gouv.fr) : les tableaux de synthèse ne donnent que 2000, 2010 et les trois dernières années. Deux sources annuelles existent :
+  - les bases complètes en open data (data.gouv.fr, douane.gouv.fr), détail NC8 × pays × CPF6, un fichier par an depuis 2004. Leur LISEZ-MOI précise qu’elles sont « brutes de collecte, sans intégration de correction de la non-réponse » et touchées par des ruptures de série depuis janvier 2022, surtout pour les échanges avec l’UE **[source]** ;
+  - les séries longues annuelles par A129 de lekiosque, 2011 à 2025, « brutes estimées », c’est-à-dire avec les estimations des déclarations tardives : la base des tableaux de synthèse **[source]**. Les valeurs de 2025 égalent celles de l’analyse annuelle.
+
+  La seconde est retenue (décision de l’auteur du 11 décembre 2026, choix 5) : `sources/douanes/historique-produit-sante-2011-2025.csv`, avec son LISEZMOI. Soldes par catégorie, en Md€ **[calcul, exportations moins importations]** :
+
+  | Année | Pharmacie (C21Z) | Équipements électromédicaux (C26F) | Instruments médicaux, optique (C32B) | Ensemble santé | Solde de toutes les A129 |
+  |---|---|---|---|---|---|
+  | 2011 | + 1,9 | − 0,1 | − 1,8 | − 0,1 | − 92,2 |
+  | 2015 | + 3,5 | − 0,1 | − 2,9 | + 0,4 | − 60,8 |
+  | 2019 | + 6,2 | − 0,5 | − 3,2 | + 2,5 | − 78,1 |
+  | 2021 | + 2,6 | − 0,9 | − 4,1 | − 2,3 | − 107,1 |
+  | 2022 | + 3,0 | − 1,1 | − 4,1 | − 2,1 | − 186,5 |
+  | 2023 | + 0,4 | − 1,0 | − 3,6 | − 4,2 | − 120,5 |
+  | 2024 | + 4,1 | − 1,3 | − 3,7 | − 0,9 | − 96,4 |
+  | 2025 | + 2,6 | − 1,3 | − 4,0 | − 2,7 | − 87,8 |
+
+  La pharmacie est excédentaire chaque année de 2011 à 2025 ; les deux postes de dispositifs sont déficitaires chaque année. L’ensemble santé oscille autour de l’équilibre : de + 2,5 à − 4,2 Md€. Rapporté à un solde total très variable (crise énergétique de 2022), sa « part » n’a pas de sens : le graphique montre les deux soldes côte à côte, pas un pourcentage. Le solde de toutes les A129 s’écarte du solde CAF/FAB publié (− 88,9 Md€ en 2025) de 1,1 à 2,4 Md€, à cause du champ du fichier (hors matériel militaire et hors données sous le seuil).
+  Les principes actifs (CPF 21.10) ne sont pas isolés en A129 : seules les bases complètes, brutes de collecte, les distinguent.
 - **Rapprochement avec l’estimation du site** (26,9 Md€ en 2025, fourchette de 19 à 39) **[calcul]**. Trois concepts différents :
   1. importations en douane : valeur CAF, tous usages (vétérinaire, intrants industriels, produits réexportés) ;
   2. importations du TES de l’Insee : ressources du produit, à l’origine de la part de 53 % retenue par le site ;
@@ -318,6 +334,8 @@ Décisions de l’auteur du 11 décembre 2026, transmises par la session princip
    Dans les trois cas, la dispersion (fiche 15, graphique 4) vient en second graphique.
 5. **Série de la balance commerciale**
    - (a) **retenu** : série annuelle depuis 2015, tirée des données détaillées des douanes (CPF), avec les points de 2000 et 2010 de l’analyse annuelle ;
+
+     **Remplacée le 11 décembre 2026 (décision de l’auteur, « Q5 bis »)** par la série A129 « brute estimée » de lekiosque, de 2011 à 2025, avec les points de 2000 et 2010. C’est la même base que les tableaux de synthèse ; les données détaillées sont, elles, brutes de collecte et présentent des ruptures de série depuis 2022 (§ 5.5). Les principes actifs ne sont plus isolés. Le solde santé est montré à côté du solde total des biens, sans pourcentage, avec le détail entre pharmacie et dispositifs médicaux ;
    - (b) les seules années publiées dans l’analyse annuelle (2000, 2010, 2023 à 2025) ;
    - (c) série depuis 2000 tirée de lekiosque, ce qui demande d’ouvrir ce domaine dans l’environnement.
 6. **Série du graphique de la CSBM**
@@ -329,11 +347,11 @@ Décisions de l’auteur du 11 décembre 2026, transmises par la session princip
 | Identifiant proposé | Document |
 |---|---|
 | `drees_cns2026_annexe1` | *Les dépenses de santé en 2025*, édition 2026, annexe 1, « Comparaison des différents agrégats macroéconomiques de dépenses de santé », p. 210 à 216 |
-| `drees_cns2026_fiche29` | Même édition, fiche 29, « Comparaisons internationales de la dépense courante de santé en 2024 et 2025 », p. 184 à 188, et tableur « Partie 4 » |
+| `drees_cns2026_fiche29` | Même édition, fiche 29, « Comparaisons internationales de la dépense courante de santé en 2024 et 2025 », p. 184 à 188, graphique 3 (p. 187) |
 | `insee_cofog_3301_2026` | Insee, « Dépenses des administrations publiques ventilées par fonction en 2025 », Insee Résultats, 3 décembre 2026, tableau 3.301 |
-| `drees_complementaire_2026` | DREES, *La complémentaire santé*, panorama, édition 2026 (5 novembre 2026), fiches 14 et 15 et leurs fichiers XLSX |
+| `drees_complementaire_2026` | DREES, *La complémentaire santé*, panorama, édition 2026 (5 novembre 2026), fiche 14, graphique 1 (p. 104), fiche 15, graphiques 1 et 4 (p. 112 et 116) |
 | `dgddi_comex_2025` | DGDDI, *Le chiffre du commerce extérieur, analyse annuelle 2025*, 6 février 2026, tableaux p. 24 à 27, méthode p. 33 |
-| `dgddi_opendata` | Douane, statistiques nationales du commerce extérieur, données détaillées (data.gouv.fr), si le choix 5 (a) est retenu |
+| `dgddi_historique_a129` | DGDDI, *Le chiffre du commerce extérieur*, séries longues annuelles brutes estimées par A129, 2011 à 2025, résultats d’octobre 2026 (`Historique_produit.zip`) |
 
 Adresses relevées :
 
@@ -345,6 +363,17 @@ Adresses relevées :
 ## 9. Ce qui n’a pas été vérifié
 
 - Page des conditions de l’OCDE et dates de l’édition 2026 d’*OECD Health Statistics* : hôte refusé.
-- Valeurs du tableur de la fiche 29, des fichiers XLSX des fiches 14 et 15 du panorama de la complémentaire santé et des séries de lekiosque : non téléchargés. Les valeurs de contrôle de cette note sont lues dans les PDF.
+- Tableur de la fiche 29 et fichiers XLSX des fiches 14 et 15 : non obtenus. Les valeurs sont lues dans les PDF fournis par l’auteur, par leurs étiquettes ou par la géométrie des graphiques (`sources/drees-etat/`, `sources/drees-complementaire/`).
+- Code d’Ines-Omar 2023 (git.drees.fr, licence EUPL 1.2) : programmes R qui s’exécutent sur l’appariement SRCV-SNDS, non accessible ; il documente les définitions, il ne permet pas de recalculer les valeurs.
 - Classement COFOG des forfaits de soins des Ehpad (07 ou 10.2) : aucun texte trouvé.
-- Licence des données ouvertes des douanes.
+- Licence des fichiers de lekiosque : le jeu de data.gouv.fr est sous Licence Ouverte 2.0, mais aucune mention propre n’a été relevée sur la page de téléchargement de lekiosque.
+
+## 10. Mise en œuvre (phase 2, version 0.47.0)
+
+Faite selon `docs/lots/lot-6-bandeau.md` et les choix du § 7. Écarts et précisions par rapport à cette note :
+
+- **Ligne de contexte.** Elle est sur une ligne au-delà de 1 400 px, sur deux lignes courtes (« … % du PIB », puis « … €/hab. ») de 561 à 1 399 px. Sur téléphone, elle remplace le sous-titre de l’agrégat (« Soins & biens médicaux »…), que la fenêtre « i » reprend. Ainsi le bandeau garde sa hauteur sur téléphone ; sinon, la barre repliée de la fiche recouvre le bloc touché. À 1 440 px, il gagne une ligne (82 → 97 px).
+- **Données de la DREES.** Le tableur de la fiche 29 et les fichiers XLSX des fiches 14 et 15 n’ont pas été obtenus. Les valeurs sont lues dans les PDF fournis par l’auteur : par les étiquettes, ou par la géométrie des graphiques quand elles manquent. Elles portent le statut « calculé », sauf les valeurs étiquetées, « officielles ». Les scripts de lecture sont versés à côté des extraits.
+- **Douanes.** Séries A129 « brutes estimées » de lekiosque, 2011 à 2025 (choix 5 bis). La somme des postes a le champ du total CAF/FAB hors matériel militaire et sous le seuil ; son écart au total publié en février 2026 tient au millésime (§ 5.5 corrigé dans `sources/douanes/LISEZMOI.md`).
+- **Schéma d’emboîtement.** La partie commune est la part de l’ONDAM versée aux postes de la vue ONDAM mesurés par la CSBM, qui sont plafonnés au sous-objectif. Le dépassement de la CSBM sur le sous-objectif des établissements (« déficit hospitalier et autres écarts ») est compté dans « Sécurité sociale et État, hors ONDAM », avec un « dont ». Chaque barre égale son agrégat publié, chaque année (test).
+- **Graphiques.** Dessinés à la largeur mesurée de la fenêtre ; légende en texte et tableau des données sous chacun. Le reste à charge par décile ne suit pas le choix de l’année (données 2023).
