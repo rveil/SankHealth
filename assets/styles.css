@@ -550,6 +550,10 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 }
 .hf-tuile-info:hover { background: var(--accentSoft); border-color: var(--accent); }
 .hf-tuile-info:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+/* la ligne de contexte allonge les tuiles : marges intérieures resserrées, pour que la page
+   d'arrivée tienne toujours sans défilement sur un écran d'ordinateur portable */
+.hf-indicateurs .hf-indicateur { padding-top: 4px; padding-bottom: 3px; }
+.hf-indicateur .libelle { min-height: 23px; }
 /* part du PIB et montant par habitant : deux lignes courtes, qui tiennent jusqu'au téléphone */
 .hf-indicateur .hf-contexte { color: var(--ink); }
 .hf-indicateur .hf-contexte > span:not(.hf-invisible) { display: block; white-space: nowrap; }
