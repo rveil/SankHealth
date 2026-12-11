@@ -209,12 +209,12 @@
       },
       "unite": "% du PIB",
       "annee": null,
-      "statut": "calcule",
+      "statut": "estime",
       "source": "drees_cns2026_panorama",
       "reference": "Fiche 29 « Comparaisons internationales de la dépense courante de santé en 2024 et 2025 », graphique 3 « DCSi en 2024 et 2025 », p. 187 de l’ouvrage (p. 189 du PDF).",
       "date_controle": "2026-12-11",
       "provisoires": ["2025"],
-      "methode": "Le graphique ne porte pas d’étiquettes : hauteur des barres (2025) et position des losanges (2024) lues dans la géométrie du PDF, rapportées au quadrillage (script sources/drees-etat/extraire-fiche29-graphique3.py), à environ 0,02 point près. Contrôles : valeurs citées dans le texte de la fiche retrouvées (France 11,8 % en 2025, États-Unis 17,6 %, Allemagne 12,7 %, UE 10,5 %) ; France 2024 égale à la DCSi rapportée au PIB par le site.",
+      "methode": "Le graphique ne porte pas d’étiquettes : hauteur des barres (2025) et position des losanges (2024) lues dans la géométrie du PDF, rapportées au quadrillage (script sources/drees-etat/extraire-fiche29-graphique3.py), à environ 0,02 point près : chaque valeur est une estimation, à ± 0,02 point (fourchette non portée par les données, la série étant par année et par pays). Contrôles : valeurs citées dans le texte de la fiche retrouvées (France 11,8 % en 2025, États-Unis 17,6 %, Allemagne 12,7 %, UE 10,5 %) ; France 2024 égale à la DCSi rapportée au PIB par le site.",
       "note": "DREES (comptes de la santé) pour la France ; OCDE, Eurostat et OMS (système international des comptes de la santé, SHA) pour les autres pays. 2025 : estimations provisoires, projetées par l’OCDE pour les pays qui n’en ont pas transmis. Moyenne de l’UE calculée sur les pays disponibles (Malte absente). Bulgarie, Chypre, Croatie et Roumanie : pas de donnée 2025."
     }
   },
@@ -301,13 +301,26 @@
         "D10": 0.46
       },
       "unite": "% du revenu",
-      "statut": "calcule",
+      "statut": "estime",
       "annee": 2023,
       "source": "drees_complementaire_2026",
       "date_controle": "2026-12-11",
       "reference": "Fiche 15, graphique 1, série « RAC AMC », p. 112 (non étiquetée).",
-      "methode": "Hauteur des segments lue dans la géométrie du PDF, échelle étalonnée sur les segments étiquetés du financement de l’assurance maladie obligatoire (script sources/drees-complementaire/extraire-fiche15-graphique1.py) ; chaque segment étiqueté est retrouvé à 0,03 point près.",
-      "note": "Ines-Omar 2023 : France métropolitaine, ménages ordinaires ; dépense de santé individualisable et présentée au remboursement de l’assurance maladie obligatoire."
+      "methode": "Hauteur des segments lue dans la géométrie du PDF, échelle étalonnée sur les segments étiquetés du financement de l’assurance maladie obligatoire (script sources/drees-complementaire/extraire-fiche15-graphique1.py) ; chaque segment étiqueté est retrouvé à 0,03 point près ; fourchette de ± 0,03 point.",
+      "note": "Ines-Omar 2023 : France métropolitaine, ménages ordinaires ; dépense de santé individualisable et présentée au remboursement de l’assurance maladie obligatoire.",
+      "fourchette": {
+        "ensemble": [0.62, 0.68],
+        "D1": [1.06, 1.12],
+        "D2": [0.89, 0.95],
+        "D3": [0.82, 0.88],
+        "D4": [0.7, 0.76],
+        "D5": [0.69, 0.75],
+        "D6": [0.71, 0.77],
+        "D7": [0.64, 0.7],
+        "D8": [0.59, 0.65],
+        "D9": [0.55, 0.61],
+        "D10": [0.43, 0.49]
+      }
     },
     "effort_total": {
       "valeurs": {

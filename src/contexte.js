@@ -46,6 +46,27 @@ export function ligneContexte(modele, donnees, agregat, annee) {
   };
 }
 
+// ---- Évolution de l'ONDAM : entre constats, et taux officiel ----------------------
+
+// Taux d'évolution de l'ONDAM pour l'année (version 0.47.2) : rapport des deux constats
+// affichés (calculé) et taux officiel de la Commission des comptes, calculé sur la base
+// de l'année, c'est-à-dire à périmètre constant (agregats.json, ondam_evolution). Les
+// deux diffèrent des changements de périmètre de l'objectif. null sans année précédente.
+const pourcent = v => signe(Math.round(v * 1000) / 10) + Math.abs(100 * v).toFixed(1).replace('.', ',') + ESPACE + '%';
+export function evolutionOndam(donnees, annee) {
+  const A = donnees.agregats.annees, y = A[annee], prec = A[String(+annee - 1)];
+  if (!y || !prec || !y.ondam_evolution) return null;
+  const constats = y.ondam.valeur / prec.ondam.valeur - 1, officiel = y.ondam_evolution.valeur;
+  return {
+    annee: +annee, precedente: +annee - 1, constats, officiel,
+    texte: `${pourcent(constats)} entre constats`,
+    officielTexte: `taux officiel (Commission des comptes, à périmètre constant) : ${pourcent(officiel)}`,
+    titre: `Évolution entre les constats ${+annee - 1} et ${annee} de l’ONDAM réalisé (calculé), qui ne neutralise pas les changements de périmètre de l’objectif ; taux officiel de la Commission des comptes de la sécurité sociale, calculé sur la base de l’année (périmètre constant) : ${pourcent(officiel)}`,
+    statut: 'calcule', statutOfficiel: provenance(y.ondam_evolution).statut,
+    sources: [y.ondam_evolution.source],
+  };
+}
+
 // ---- Schéma d'emboîtement : CSBM, ONDAM et DCSi ----------------------------------
 
 const somme = o => Object.values(o || {}).reduce((s, v) => s + v, 0);
@@ -67,14 +88,20 @@ export function emboitement(modele, donnees, annee) {
   const g = modele.buildGraph(+annee, { perimetre: 'ondam' });
   const assiette = Object.fromEntries(C.ondam.postes.map(p => [p.id, p.assiette]));
   const noeuds = Object.values(g.nodes);
-  // part de l'ONDAM versée aux postes mesurés par la CSBM (plafonnés au sous-objectif)
-  const commun = noeuds.filter(n => n.col === 1 && assiette[n.id] === 'regroupement').reduce((s, n) => s + n.value, 0);
   // CSBM financée par la Sécurité sociale au-delà du sous-objectif (déficit hospitalier et autres écarts)
   const depasse = noeuds.filter(n => n.col === 0 && n.kind === 'ecart').reduce((s, n) => s + n.value, 0);
+  const fc = A.financement_csbm.valeurs;
+  // part de l'ONDAM versée aux postes mesurés par la CSBM (plafonnés au sous-objectif).
+  // Depuis la version 0.47.2, bornée à la CSBM financée par la Sécurité sociale dans le
+  // sous-objectif (financement f110 moins le dépassement) : dans la vue ONDAM, le poste
+  // des structures d'exercice coordonné prend les montants dus des accords des maisons
+  // de santé et des CPTS, en partie hors CSBM ; cet excédent passe à la part hors CSBM.
+  const postes = noeuds.filter(n => n.col === 1 && assiette[n.id] === 'regroupement').reduce((s, n) => s + n.value, 0);
+  const commun = Math.min(postes, fc.amo - depasse);
+  const accords = postes - commun;
   const ij = g.nodes.ij ? g.nodes.ij.value : 0;
   const mediso = g.nodes.mediso ? g.nodes.mediso.value : 0;
   const ondamHors = Y.ondam - commun - ij - mediso;
-  const fc = A.financement_csbm.valeurs;
   const secuEtat = fc.amo + (fc.etat || 0);
   const horsCsbm = Object.fromEntries(C.postes_hors_csbm.filter(p => p.financement && (p.perimetres || []).includes('dcsi'))
     .map(p => [p.id, { libelle: p.libelle, valeur: somme(p.financement.par_annee[annee]), prov: provenance(p.financement) }]));
@@ -93,7 +120,7 @@ export function emboitement(modele, donnees, annee) {
   const ondam = [
     seg('commun', 'Postes mesurés par la CSBM', commun, 0, 'commun', pCalc),
     seg('mediso', 'Médico-social', mediso, Y.csbm, 'ondam-hors', pOndam),
-    seg('ondam_hors', 'Ville et établissements hors CSBM, FIR, autres', ondamHors, Y.csbm + mediso, 'ondam-hors', pCalc),
+    seg('ondam_hors', 'Ville et établissements hors CSBM, FIR, autres', ondamHors, Y.csbm + mediso, 'ondam-hors', pCalc, { dont: accords > 1e-9 ? { libelle: 'dont accords des maisons de santé et des CPTS hors CSBM', valeur: accords } : null }),
     seg('ij', 'Indemnités journalières', ij, Y.dcsi, 'ij', provenance(A.ij)),
   ];
   const barres = [
@@ -103,7 +130,7 @@ export function emboitement(modele, donnees, annee) {
   ];
   const fin = Math.max(...barres.flatMap(b => b.segments.map(s => s.debut + s.valeur)));
   return {
-    annee: +annee, barres, echelle: fin, commun, depasse, provisoire: !!Y.provisoire,
+    annee: +annee, barres, echelle: fin, commun, depasse, accords, provisoire: !!Y.provisoire,
     repere: { csbm: Y.csbm, dcsi: Y.dcsi },
     sources: ['drees_cns', A.ondam.source, A.ondam_sous_objectifs.source, A.ij.source].filter((s, i, t) => s && t.indexOf(s) === i),
   };

@@ -2,6 +2,18 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.47.5 — 11 décembre 2026
+
+Corrections de données après le contrôle indépendant des chiffres (`docs/controles/2026-12-11-controle-chiffres.md`).
+
+- **Traçabilité** : extraits des rapports de la CCSS (ONDAM et sous-objectifs 2021 à 2025, indemnités journalières 2021 à 2024) et de l’Insee (PIB, population) versés dans `sources/`, avec test de transcription.
+- **ONDAM** : taux d’évolution officiel de la Commission des comptes (à périmètre constant) affiché dans la fenêtre « i » à côté de l’évolution entre constats.
+- **Schéma d’emboîtement** : la partie commune de la CSBM et de l’ONDAM ne compte plus les accords des maisons de santé et des CPTS hors CSBM.
+- **Statuts** : valeurs lues sur des graphiques de la DREES (comparaison internationale, reste à charge en part du revenu) passées au statut « estimé », précision de lecture indiquée.
+- **Registre** : édition des comptes nationaux, adresse du rapport « Charges et produits », empreintes des douanes, CHU de `LICENCES.md`, écart ATIH 2023 arrondi à la précision de sa source ; la population 2023 est bien définitive (lecture du tableau de l’Insee précisée).
+- **Outils** : `importer-drees.mjs` n’écrit qu’avec `--ecrire`.
+- **À valider par l’auteur** : adresse du rapport « Charges et produits » (non ouvrable par automate) ; précision de lecture décrite dans la méthode pour la comparaison internationale.
+
 ## 0.47.4 — 11 décembre 2026
 
 Corrections des textes (suites de la relecture du 11 décembre 2026).

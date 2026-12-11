@@ -28,8 +28,8 @@
         "annee": 2021,
         "statut": "officiel",
         "source": "ccss_2022_09",
-        "date_controle": "2026-12-06",
-        "reference": "Tableau 1 « Réalisations dans le champ de l’ONDAM en 2021 », ligne « ONDAM TOTAL », colonne « Constat 2021 », p. 72 du PDF.",
+        "date_controle": "2026-12-11",
+        "reference": "Tableau 1 « Réalisations dans le champ de l’ONDAM en 2021 », ligne « ONDAM TOTAL », colonne « Constat 2021 », p. 72 du PDF. Extrait conservé dans sources/ccss/ccss-2022-09-ondam-extrait.txt.",
         "note": "ONDAM réalisé (constat de la Commission des comptes de la sécurité sociale), non l’objectif voté. Constat publié à l’automne 2022, seul disponible par sous-objectif ; la série révisée ultérieurement donne 239,8 Md€ (rapport de mai 2026, graphique 4, p. 18 du PDF, source DSS/SDEPF/6B). Comprend 18,3 Md€ de dépenses liées à la crise sanitaire (rapport de septembre 2022, p. 18 du PDF).",
         "verifications": [
           {
@@ -62,14 +62,24 @@
         "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste d00000, financeurs f110, f120, f200, f300, f400, année 2021.",
         "date_controle": "2026-12-06"
       },
+      "ondam_evolution": {
+        "valeur": 0.087,
+        "unite": "part",
+        "annee": 2021,
+        "statut": "officiel",
+        "source": "ccss_2022_09",
+        "reference": "Tableau 1 « Réalisations dans le champ de l’ONDAM en 2021 », ligne « ONDAM TOTAL », colonne « Taux d’évolution », p. 72 du PDF. Extrait conservé dans sources/ccss/ccss-2022-09-ondam-extrait.txt.",
+        "date_controle": "2026-12-11",
+        "note": "Taux d’évolution officiel de l’ONDAM réalisé, calculé par la Commission des comptes sur la base de l’année, c’est-à-dire à périmètre constant (changements de périmètre de l’objectif neutralisés). Il diffère de l’évolution entre deux constats affichés, qui ne neutralise pas ces changements."
+      },
       "ondam_sous_objectifs": {
         "valeurs": {"so_ville": 105.2, "so_etab": 96.8, "so_ms": 26.8, "so_fir": 4.3, "so_autres": 7},
         "unite": "Md€",
         "annee": 2021,
         "statut": "officiel",
         "source": "ccss_2022_09",
-        "date_controle": "2026-12-06",
-        "reference": "Tableau 1 « Réalisations dans le champ de l’ONDAM en 2021 », lignes « Soins de ville », « Établissements de santé », « Établissements et services médico-sociaux », « Dépenses relatives au Fonds d’intervention régional et soutien national à l’investissement », « Autres prises en charge », colonne « Constat 2021 », p. 72 du PDF. La ligne « Établissements et services médico-sociaux » regroupe les deux sous-objectifs personnes âgées et personnes handicapées."
+        "date_controle": "2026-12-11",
+        "reference": "Tableau 1 « Réalisations dans le champ de l’ONDAM en 2021 », lignes « Soins de ville », « Établissements de santé », « Établissements et services médico-sociaux », « Dépenses relatives au Fonds d’intervention régional et soutien national à l’investissement », « Autres prises en charge », colonne « Constat 2021 », p. 72 du PDF. La ligne « Établissements et services médico-sociaux » regroupe les deux sous-objectifs personnes âgées et personnes handicapées. Extrait conservé dans sources/ccss/ccss-2022-09-ondam-extrait.txt."
       },
       "ij": {
         "valeur": 13.845,
@@ -77,8 +87,8 @@
         "annee": 2021,
         "statut": "estime",
         "source": "ccss_2022_07",
-        "reference": "Tableau 1 « Évolution des prestations de soins de ville », ligne « Indemnités journalières », colonne 2021, p. 81 du PDF.",
-        "date_controle": "2026-12-06",
+        "reference": "Tableau 1 « Évolution des prestations de soins de ville », ligne « Indemnités journalières », colonne 2021, p. 81 du PDF. Extrait conservé dans sources/ccss/ccss-2022-07-ij-extrait.txt.",
+        "date_controle": "2026-12-11",
         "methode": "Aucun détail des soins de ville sur le champ de l'ONDAM n'a été trouvé pour 2021. Valeur du régime général (y compris anciens affiliés RSI), France métropolitaine, en M€ convertis en Md€ : champ plus étroit que l'ONDAM, donc borne basse. Sert seulement d'assiette pour répartir le sous-objectif « soins de ville » entre ses postes."
       }
     },
@@ -107,8 +117,8 @@
         "annee": 2022,
         "statut": "officiel",
         "source": "ccss_2023_09",
-        "date_controle": "2026-12-06",
-        "reference": "Tableau 1 « Réalisations dans le champ de l’ONDAM en 2022 », ligne « ONDAM TOTAL », colonne « Constat 2022 », p. 77 du PDF.",
+        "date_controle": "2026-12-11",
+        "reference": "Tableau 1 « Réalisations dans le champ de l’ONDAM en 2022 », ligne « ONDAM TOTAL », colonne « Constat 2022 », p. 77 du PDF. Extrait conservé dans sources/ccss/ccss-2023-09-ondam-extrait.txt.",
         "note": "ONDAM réalisé (constat de la Commission des comptes de la sécurité sociale), non l’objectif voté. Constat publié à l’automne 2023, seul disponible par sous-objectif ; la série révisée ultérieurement donne 246,9 Md€ (rapport de mai 2026, graphique 4, p. 18 du PDF, source DSS/SDEPF/6B). Comprend 11,7 Md€ de dépenses liées à la crise sanitaire (rapport de mai 2023, p. 14 du PDF).",
         "verifications": [
           {
@@ -141,14 +151,24 @@
         "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste d00000, financeurs f110, f120, f200, f300, f400, année 2022.",
         "date_controle": "2026-12-06"
       },
+      "ondam_evolution": {
+        "valeur": 0.028,
+        "unite": "part",
+        "annee": 2022,
+        "statut": "officiel",
+        "source": "ccss_2023_09",
+        "reference": "Tableau 1 « Réalisations dans le champ de l’ONDAM en 2022 », ligne « ONDAM TOTAL », colonne « Taux d’évolution », p. 77 du PDF. Extrait conservé dans sources/ccss/ccss-2023-09-ondam-extrait.txt.",
+        "date_controle": "2026-12-11",
+        "note": "Taux d’évolution officiel de l’ONDAM réalisé, calculé par la Commission des comptes sur la base de l’année, c’est-à-dire à périmètre constant (changements de périmètre de l’objectif neutralisés). Il diffère de l’évolution entre deux constats affichés, qui ne neutralise pas ces changements."
+      },
       "ondam_sous_objectifs": {
         "valeurs": {"so_ville": 107.4, "so_etab": 98.4, "so_ms": 28.2, "so_fir": 6.4, "so_autres": 6.7},
         "unite": "Md€",
         "annee": 2022,
         "statut": "officiel",
         "source": "ccss_2023_09",
-        "date_controle": "2026-12-06",
-        "reference": "Tableau 1 « Réalisations dans le champ de l’ONDAM en 2022 », lignes « Soins de ville », « Établissements de santé », « Établissements et services médico-sociaux », « Dépenses relatives au Fonds d’intervention régional et soutien national à l’investissement », « Autres prises en charge », colonne « Constat 2022 », p. 77 du PDF. La ligne « Établissements et services médico-sociaux » regroupe les deux sous-objectifs personnes âgées et personnes handicapées."
+        "date_controle": "2026-12-11",
+        "reference": "Tableau 1 « Réalisations dans le champ de l’ONDAM en 2022 », lignes « Soins de ville », « Établissements de santé », « Établissements et services médico-sociaux », « Dépenses relatives au Fonds d’intervention régional et soutien national à l’investissement », « Autres prises en charge », colonne « Constat 2022 », p. 77 du PDF. La ligne « Établissements et services médico-sociaux » regroupe les deux sous-objectifs personnes âgées et personnes handicapées. Extrait conservé dans sources/ccss/ccss-2023-09-ondam-extrait.txt."
       },
       "ij": {
         "valeur": 14.969,
@@ -156,8 +176,8 @@
         "annee": 2022,
         "statut": "officiel",
         "source": "ccss_2023_05",
-        "reference": "Tableau 3 « Détail sur les soins de ville en 2022 », ligne « IJ », colonne « Constat 2022 (hors crise) », p. 73 du PDF (M€).",
-        "date_controle": "2026-12-06",
+        "reference": "Tableau 3 « Détail sur les soins de ville en 2022 », ligne « IJ », colonne « Constat 2022 (hors crise) », p. 73 du PDF (M€). Extrait conservé dans sources/ccss/ccss-2023-05-ij-extrait.txt.",
+        "date_controle": "2026-12-11",
         "note": "Indemnités journalières comprises dans le sous-objectif « soins de ville », hors dépenses de crise, tous régimes ; constat le plus récent publié avec ce détail. Sert seulement d’assiette pour répartir ce sous-objectif entre ses postes."
       }
     },
@@ -186,8 +206,8 @@
         "annee": 2023,
         "statut": "officiel",
         "source": "ccss_2024_10",
-        "date_controle": "2026-12-06",
-        "reference": "Tableau 1 « Réalisations dans le champ de l’ONDAM en 2023 », ligne « ONDAM TOTAL », colonne « Constat 2023, septembre 2024 », p. 63 du PDF.",
+        "date_controle": "2026-12-11",
+        "reference": "Tableau 1 « Réalisations dans le champ de l’ONDAM en 2023 », ligne « ONDAM TOTAL », colonne « Constat 2023, septembre 2024 », p. 63 du PDF. Extrait conservé dans sources/ccss/ccss-2024-10-ondam-extrait.txt.",
         "note": "ONDAM réalisé (constat de la Commission des comptes de la sécurité sociale), non l’objectif voté. Constat actualisé en septembre 2024, publié à l’automne 2024, seul disponible par sous-objectif ; la série révisée ultérieurement donne 248,4 Md€ (rapport de mai 2026, graphique 4, p. 18 du PDF, source DSS/SDEPF/6B).",
         "verifications": [
           {
@@ -214,14 +234,24 @@
         "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste d00000, financeurs f110, f120, f200, f300, f400, année 2023.",
         "date_controle": "2026-12-06"
       },
+      "ondam_evolution": {
+        "valeur": 0.003,
+        "unite": "part",
+        "annee": 2023,
+        "statut": "officiel",
+        "source": "ccss_2024_10",
+        "reference": "Tableau 1 « Réalisations dans le champ de l’ONDAM en 2023 », ligne « ONDAM TOTAL », colonne « Taux d’évolution », p. 63 du PDF. Extrait conservé dans sources/ccss/ccss-2024-10-ondam-extrait.txt.",
+        "date_controle": "2026-12-11",
+        "note": "Taux d’évolution officiel de l’ONDAM réalisé, calculé par la Commission des comptes sur la base de l’année, c’est-à-dire à périmètre constant (changements de périmètre de l’objectif neutralisés). Il diffère de l’évolution entre deux constats affichés, qui ne neutralise pas ces changements."
+      },
       "ondam_sous_objectifs": {
         "valeurs": {"so_ville": 105.2, "so_etab": 103, "so_ms": 29.9, "so_fir": 6.4, "so_autres": 3.4},
         "unite": "Md€",
         "annee": 2023,
         "statut": "officiel",
         "source": "ccss_2024_10",
-        "date_controle": "2026-12-06",
-        "reference": "Tableau 1 « Réalisations dans le champ de l’ONDAM en 2023 », lignes « Soins de ville », « Établissements de santé », « Établissements et services médico-sociaux », « Dépenses relatives au Fonds d’intervention régional et soutien national à l’investissement », « Autres prises en charge », colonne « Constat 2023, septembre 2024 », p. 63 du PDF. La ligne « Établissements et services médico-sociaux » regroupe les deux sous-objectifs personnes âgées et personnes handicapées."
+        "date_controle": "2026-12-11",
+        "reference": "Tableau 1 « Réalisations dans le champ de l’ONDAM en 2023 », lignes « Soins de ville », « Établissements de santé », « Établissements et services médico-sociaux », « Dépenses relatives au Fonds d’intervention régional et soutien national à l’investissement », « Autres prises en charge », colonne « Constat 2023, septembre 2024 », p. 63 du PDF. La ligne « Établissements et services médico-sociaux » regroupe les deux sous-objectifs personnes âgées et personnes handicapées. Extrait conservé dans sources/ccss/ccss-2024-10-ondam-extrait.txt."
       },
       "ij": {
         "valeur": 15.811,
@@ -229,8 +259,8 @@
         "annee": 2023,
         "statut": "officiel",
         "source": "ccss_2024_05",
-        "reference": "Tableau 3 « Détail sur les soins de ville en 2023 », ligne « IJ », colonne « Constat 2023 (hors crise) », p. 79 du PDF (M€ ; tableau en image, lu à l’écran).",
-        "date_controle": "2026-12-06",
+        "reference": "Tableau 3 « Détail sur les soins de ville en 2023 », ligne « IJ », colonne « Constat 2023 (hors crise) », p. 79 du PDF (M€ ; tableau en image, lu à l’écran). Extrait conservé dans sources/ccss/ccss-2024-05-p79.png (image de la page) et sa transcription sources/ccss/ccss-2024-05-p79-transcription.csv.",
+        "date_controle": "2026-12-11",
         "note": "Indemnités journalières comprises dans le sous-objectif « soins de ville », hors dépenses de crise, tous régimes ; constat le plus récent publié avec ce détail. Sert seulement d’assiette pour répartir ce sous-objectif entre ses postes."
       }
     },
@@ -259,8 +289,8 @@
         "annee": 2024,
         "statut": "officiel",
         "source": "ccss_2025_10",
-        "date_controle": "2026-12-06",
-        "reference": "Tableau 1 « Réalisation dans le champ de l’ONDAM en 2024 », ligne « ONDAM TOTAL », colonne « Constat 2024 octobre 2025 », p. 73 du PDF.",
+        "date_controle": "2026-12-11",
+        "reference": "Tableau 1 « Réalisation dans le champ de l’ONDAM en 2024 », ligne « ONDAM TOTAL », colonne « Constat 2024 octobre 2025 », p. 73 du PDF. Extrait conservé dans sources/ccss/ccss-2025-10-ondam-extrait.txt.",
         "note": "ONDAM réalisé (constat de la Commission des comptes de la sécurité sociale), non l’objectif voté. Constat actualisé en septembre 2025. Les sous-objectifs publiés, arrondis à 0,1 Md€, totalisent 256,3 Md€ : l’écart d’arrondi de 0,1 Md€ est affiché dans la vue ONDAM."
       },
       "financement_csbm": {
@@ -281,14 +311,24 @@
         "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste d00000, financeurs f110, f120, f200, f300, f400, année 2024.",
         "date_controle": "2026-12-06"
       },
+      "ondam_evolution": {
+        "valeur": 0.033,
+        "unite": "part",
+        "annee": 2024,
+        "statut": "officiel",
+        "source": "ccss_2025_10",
+        "reference": "Tableau 1 « Réalisation dans le champ de l’ONDAM en 2024 », ligne « ONDAM TOTAL », colonne « Taux d’évolution », p. 73 du PDF. Extrait conservé dans sources/ccss/ccss-2025-10-ondam-extrait.txt.",
+        "date_controle": "2026-12-11",
+        "note": "Taux d’évolution officiel de l’ONDAM réalisé, calculé par la Commission des comptes sur la base de l’année, c’est-à-dire à périmètre constant (changements de périmètre de l’objectif neutralisés). Il diffère de l’évolution entre deux constats affichés, qui ne neutralise pas ces changements."
+      },
       "ondam_sous_objectifs": {
         "valeurs": {"so_ville": 109.9, "so_etab": 105.4, "so_ms": 31.2, "so_fir": 6.6, "so_autres": 3.2},
         "unite": "Md€",
         "annee": 2024,
         "statut": "officiel",
         "source": "ccss_2025_10",
-        "date_controle": "2026-12-06",
-        "reference": "Tableau 1 « Réalisation dans le champ de l’ONDAM en 2024 », lignes « Soins de ville », « Établissements de santé », « Établissements et services médico-sociaux », « Dépenses relatives au Fonds d’intervention régional et soutien national à l’investissement », « Autres prises en charge », colonne « Constat 2024 octobre 2025 », p. 73 du PDF. La ligne « Établissements et services médico-sociaux » regroupe les deux sous-objectifs personnes âgées et personnes handicapées."
+        "date_controle": "2026-12-11",
+        "reference": "Tableau 1 « Réalisation dans le champ de l’ONDAM en 2024 », lignes « Soins de ville », « Établissements de santé », « Établissements et services médico-sociaux », « Dépenses relatives au Fonds d’intervention régional et soutien national à l’investissement », « Autres prises en charge », colonne « Constat 2024 octobre 2025 », p. 73 du PDF. La ligne « Établissements et services médico-sociaux » regroupe les deux sous-objectifs personnes âgées et personnes handicapées. Extrait conservé dans sources/ccss/ccss-2025-10-ondam-extrait.txt."
       },
       "ij": {
         "valeur": 17.083,
@@ -296,8 +336,8 @@
         "annee": 2024,
         "statut": "officiel",
         "source": "ccss_2025_06",
-        "reference": "Tableau 4 « Détail sur les dépenses de soins de ville en 2024 », ligne « Indemnités journalières », colonne constat 2024 hors crise (mars 2025), p. 76 du PDF (M€).",
-        "date_controle": "2026-12-06",
+        "reference": "Tableau 4 « Détail sur les dépenses de soins de ville en 2024 », ligne « Indemnités journalières », colonne constat 2024 hors crise (mars 2025), p. 76 du PDF (M€). Extrait conservé dans sources/ccss/ccss-2025-06-ij-extrait.txt.",
+        "date_controle": "2026-12-11",
         "note": "Indemnités journalières comprises dans le sous-objectif « soins de ville », hors dépenses de crise, tous régimes ; constat le plus récent publié avec ce détail. Sert seulement d’assiette pour répartir ce sous-objectif entre ses postes."
       }
     },
@@ -326,8 +366,8 @@
         "annee": 2025,
         "statut": "officiel",
         "source": "ccss_2026_10",
-        "date_controle": "2026-12-06",
-        "reference": "Tableau 3 « Réalisation dans le champ de l’ONDAM en 2025 », ligne « ONDAM TOTAL », colonne « Constat 2025 en septembre 2026 », p. 79 du PDF.",
+        "date_controle": "2026-12-11",
+        "reference": "Tableau 3 « Réalisation dans le champ de l’ONDAM en 2025 », ligne « ONDAM TOTAL », colonne « Constat 2025 en septembre 2026 », p. 79 du PDF. Extrait conservé dans sources/ccss/ccss-2026-10-ondam-extrait.txt.",
         "note": "ONDAM réalisé (constat de la Commission des comptes de la sécurité sociale), non l’objectif voté. Provisoire : « ONDAM 2025 estimé à date », constat actualisé en septembre 2026, avant approbation des comptes 2025."
       },
       "financement_csbm": {
@@ -354,6 +394,16 @@
         "reference": "data.drees, jeu « cns_financement » (comptes de la santé, édition 2026), poste d00000, financeurs f110, f120, f200, f300, f400, année 2025.",
         "date_controle": "2026-12-06"
       },
+      "ondam_evolution": {
+        "valeur": 0.034,
+        "unite": "part",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "ccss_2026_10",
+        "reference": "Tableau 4 « Comparaison des progressions des sous-objectifs depuis la LFSS 2025 », ligne « ONDAM TOTAL », colonne « Taux d’évolution (p/r constat 2024 de mars 2026 à périmètre 2025) », p. 79 du PDF. Extrait conservé dans sources/ccss/ccss-2026-10-ondam-extrait.txt.",
+        "date_controle": "2026-12-11",
+        "note": "Taux d’évolution officiel de l’ONDAM réalisé, calculé par la Commission des comptes sur la base de l’année, c’est-à-dire à périmètre constant (changements de périmètre de l’objectif neutralisés). Il diffère de l’évolution entre deux constats affichés, qui ne neutralise pas ces changements."
+      },
       "donnees_provisoires": true,
       "ondam_sous_objectifs": {
         "valeurs": {"so_ville": 113.7, "so_etab": 109.4, "so_ms": 32.9, "so_fir": 6.1, "so_autres": 3.3},
@@ -361,8 +411,8 @@
         "annee": 2025,
         "statut": "officiel",
         "source": "ccss_2026_10",
-        "date_controle": "2026-12-06",
-        "reference": "Tableau 3 « Réalisation dans le champ de l’ONDAM en 2025 », lignes « Soins de ville », « Établissements de santé », « Établissements et services médico-sociaux », « Dépenses relatives au Fonds d’intervention régional et soutien national à l’investissement », « Autres prises en charge », colonne « Constat 2025 en septembre 2026 », p. 79 du PDF. La ligne « Établissements et services médico-sociaux » regroupe les deux sous-objectifs personnes âgées et personnes handicapées."
+        "date_controle": "2026-12-11",
+        "reference": "Tableau 3 « Réalisation dans le champ de l’ONDAM en 2025 », lignes « Soins de ville », « Établissements de santé », « Établissements et services médico-sociaux », « Dépenses relatives au Fonds d’intervention régional et soutien national à l’investissement », « Autres prises en charge », colonne « Constat 2025 en septembre 2026 », p. 79 du PDF. La ligne « Établissements et services médico-sociaux » regroupe les deux sous-objectifs personnes âgées et personnes handicapées. Extrait conservé dans sources/ccss/ccss-2026-10-ondam-extrait.txt."
       },
       "ij": {
         "valeur": 17.913,
@@ -370,8 +420,8 @@
         "annee": 2025,
         "statut": "officiel",
         "source": "ccss_2026_05",
-        "reference": "Tableau 3 « Détail sur les dépenses de soins de ville en 2025 », ligne « Indemnités journalières », colonne « Constat comptable 2025 (mars 2026) », p. 83 du PDF (M€).",
-        "date_controle": "2026-12-06",
+        "reference": "Tableau 3 « Détail sur les dépenses de soins de ville en 2025 », ligne « Indemnités journalières », colonne « Constat comptable 2025 (mars 2026) », p. 83 du PDF (M€). Extrait conservé dans sources/ccss/ccss-2026-05-remunerations-forfaitaires-extrait.txt.",
+        "date_controle": "2026-12-11",
         "note": "Indemnités journalières comprises dans le sous-objectif « soins de ville », hors dépenses de crise, tous régimes ; constat le plus récent publié avec ce détail. Sert seulement d’assiette pour répartir ce sous-objectif entre ses postes. Le rapport d’octobre 2026 (p. 79 du PDF) signale une révision de −38 M€ des indemnités journalières 2025, sans redonner le détail des soins de ville.",
         "verifications": [
           {

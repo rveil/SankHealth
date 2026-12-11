@@ -8,6 +8,10 @@
 - Contrôles : importations C21Z 2025 de 38,36 Md€, exportations 40,99 Md€ ; C26F et C32B conformes à l’analyse annuelle 2025 (p. 24 à 27). La somme des 75 postes A129 a le champ de la ligne « Total CAF/FAB hors matériel militaire et sous le seuil » de l’analyse annuelle : − 87,75 Md€ en 2025 dans le fichier (exportations 602,65, importations 690,41), contre − 90,6 publiés en février 2026 (602,3 et 692,9). L’écart tient au millésime (résultats d’octobre 2026 contre février 2026, révisions des importations), non au champ. Le graphique rapporte donc les soldes par produit au solde de ce même fichier.
 - Réutilisation : le jeu « Statistiques nationales du commerce extérieur » de data.gouv.fr est sous Licence Ouverte 2.0 ; pas de mention de licence propre relevée sur la page de téléchargement de lekiosque (à confirmer, page « Information légale »).
 
+- Empreinte SHA-256 du CSV versé : `1afa86af086ebddabbdd3583fb26bbfc33bbbb652d6af30baf2d6e5f46caf8db` (contrôlée par `tests/contexte.test.mjs`).
+
 ## `analyse-annuelle-2025-reperes.csv`
 
 Points de 2000 et 2010, absents des séries de lekiosque (qui commencent en 2011) : exportations, importations et soldes des postes C21Z, C26F et C32B et du total CAF/FAB hors matériel militaire et sous le seuil, en milliards d’euros, lus dans les tableaux de synthèse de *Le chiffre du commerce extérieur, analyse annuelle 2025* (DGDDI, DSECE, 6 février 2026, p. 24 à 27 ; https://www.douane.gouv.fr/sites/default/files/2026-02/09/chiffre-comex-Analyse-Annuelle-2025.pdf). Valeurs recopiées telles que publiées (une décimale). Les libellés courts sont ceux des tableaux.
+
+Empreintes SHA-256 des CSV versés (11 décembre 2026, contrôlées par `tests/contexte.test.mjs`) : `historique-produit-sante-2011-2025.csv` `1afa86af086ebddabbdd3583fb26bbfc33bbbb652d6af30baf2d6e5f46caf8db` ; `analyse-annuelle-2025-reperes.csv` `a2145b5fce9d0650f5228c8f7b7856a570e354541627c909da889e552d3bf42e`.
