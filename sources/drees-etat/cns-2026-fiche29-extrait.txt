@@ -1,0 +1,847 @@
+=== Page 186 du PDF
+                              Comparaisons internationales de la
+  29
+  29    Comparaisons internationales de la dépense courante de santé en 2024 et 2025
+                 Fiche 29 •
+
+
+
+
+                              dépense courante de santé en 2024 et
+                              2025
+
+En 2025, la DCSi augmente de 3,6 % en valeur en moyenne dans l’UE ; la hausse est
+un peu moins marquée en France (+3,3 %). Relativement au PIB, la DCSi augmente
+dans la majorité des pays de l’OCDE (+0,3 point dans l’UE).
+En tête des pays de l’OCDE, les États-Unis consacrent l’équivalent de 17,6 % de leur
+PIB à la DCSi en 2025, contre 11,8 % en France. En tenant compte des différences
+de prix existant entre pays pour la santé, la dépense par tête s’élève à
+6 220 € PPA santé aux États-Unis, loin devant l’Allemagne (5 670 €), la Suisse
+(5 320 €) et la France (5 140 €), chaque euro PPA correspondant à un « euro
+français ». Dans l’Union européenne, les administrations publiques financent 74,3 %
+de cette dépense ; cette part est un peu plus élevée en France (77,4 %).
+Les soins courants, incluant l’hôpital et les soins de ville, représentent la moitié de
+la dépense de santé en moyenne dans l’UE ainsi qu’en France. Les biens médicaux
+(notamment les médicaments) constituent une part importante de la DCSi dans les
+pays les moins riches.
+
+Le System of Health Accounts (SHA) prévoit un              des professionnels de santé sont indexés sur le sa-
+cadre harmonisé de présentation des statistiques           laire moyen polonais, ce qui a conduit à des revalo-
+sur les dépenses de santé, de façon à assurer la           risations conséquentes en juillet 2024 et juil-
+comparabilité entre pays. Son agrégat central est          let 20252, et pourrait contribuer à expliquer la
+la dépense courante de santé au sens international         hausse spectaculaire de la DCSi observée en 2025.
+(DCSi). SHA est piloté par l’Organisation de coo-          Dans le reste de l’Europe, la DCSi augmente, mais
+pération et de développement économiques                   moins : de +0,7 % en Finlande à +7,8 % au Portugal
+(OCDE), Eurostat et l’Organisation mondiale de la          et +7,7 % en Allemagne. Avec +3,3 % en 2025, la
+santé (OMS) [annexe 1].                                    France a l’un des taux de croissances de la DCSi les
+                                                           plus modérés d’Europe après l’Italie (+2,1 %). En
+En Europe, la DCSi progresse à un rythme                   2025, dans les pays étudiés en dehors de l’UE, la
+plus soutenu en 2025 qu’en moyenne                         DCSi croit en valeur de 2,6 % au Japon à 8,4 % en
+entre 2010 et 2019                                         Islande.
+                                                           La progression de la DCSi en 2025 est supérieure à
+Cette fiche s’appuie sur des estimations provisoires       sa progression moyenne annuelle entre 2010
+et des projections de la DCSi pour l’année 2025. De        et 2019 en moyenne dans l’UE (+3,0 % par an) ainsi
+nombreux pays de l’OCDE ont fourni des estima-             que dans la plupart des pays étudiés situés en Eu-
+tions d’évolution de la DCSi en 2025 ; pour la             rope, mais pas dans les pays scandinaves ni Japon.
+France, les chiffres de cette fiche sont ceux de la
+fiche 1 de ce panorama. Pour les pays qui n’ont pas        Après avoir stagné entre 2010 et 2019, la part des
+fourni d’estimations provisoires1, l’OCDE estime           dépenses dans le PIB augmente en 2025 en
+économétriquement l’évolution 2025.                        Europe
+                                                           Relativement au produit intérieur brut (PIB), la DCSi
+En 2025, les dépenses de santé augmentent                  augmente de 0,3 point dans l’UE en 2025, de 10,1 %
+dans tous les pays de l’UE                                 à 10,4 %. Entre 2010 et 2019, la part de la DCSi dans
+En 2025, en valeur – c’est-à-dire mesurée en euros         le PIB était restée globalement inchangée dans l’UE,
+courants – la DCSi a augmenté en moyenne de                avant d’augmenter fortement durant la crise sanitaire.
+5,9 % dans les pays de l’Union Européenne (UE)
+[graphique 1]. Elle augmente dans tous les pays de         En 2025, la DCSi augmente ou reste stable, en part
+la zone, plus ou moins fortement selon les régions.        de PIB, dans la majorité des pays de l’UE, à
+La croissance est particulièrement marquée dans            quelques exceptions près : -0,2 point de pourcen-
+certains pays de l’est de l’Europe : jusqu’à +21,0 %       tage (pp) en Suède et en Grèce, -0,1 pp en Finlande
+en Pologne. Afin de remédier à une pénurie de pro-         et en Espagne. La France a une position médiane
+fessionnels de santé, la Pologne a mis en place des        par rapport aux autres pays européens : sa DCSi
+revalorisations salariales depuis quelques années ;        progresse de +0,2 pp, ce qui est très proche des
+en particulier, depuis 2022, les salaires minimums         évolutions observées en Autriche, au Luxembourg,
+
+
+1 La Belgique, la Grèce, l’Espagne, la Finlande, le Ja-    2 Le salaire moyen est passé de 6 346 zlotys en 2022 à
+pon, les États-Unis d’Amérique, la Norvège, la Slovénie,   7 155 zlotys en 2023 et 8 182 zlotys en 2024, soit des
+la Slovaquie et la Lettonie.                               hausses de 13 % et 14 % respectivement (source : of-
+                                                           fice central des statistiques de Pologne)
+
+
+
+184                  Les dépenses de santé en 2025 > Édition 2026 > Drees
+=== Page 187 du PDF
+                       Comparaisons internationales de la dépense courante de santé en 2024 et 2025                               29
+
+
+
+en Belgique et au Portugal. À titre de comparaison,             Quelques pays s’écartent de cette tendance géné-
+la DCSi augmente de 0,5 point de PIB en Allemagne               rale : en Suède notamment, la part de la DCSi dans
+(graphique 2).                                                  le PIB a augmenté de 0,3 pp par an en moyenne sur
+En France comme dans l’UE, la part de la DCSi                   la période.
+dans le PIB était restée stable entre 2010 et 2019.
+
+
+Graphique 1 Évolution de la DCSi en valeur
+                                                 2025      Entre 2010 et 2019
+       En %
+20
+
+15
+
+10
+
+ 5
+
+ 0
+
+ -5
+
+
+
+
+                   Suisse
+               Pays-Bas
+                 Autriche
+                Belgique
+
+
+
+
+                  Chypre
+                 Pologne
+
+
+
+
+              Roumanie
+
+                  Islande
+
+
+
+
+                    Japon
+               Tchéquie
+              Danemark
+
+
+
+
+                      Italie
+
+
+
+
+                 Bulgarie
+
+                  Croatie
+
+           Royaume-Uni
+                   Irlande
+
+
+
+
+                  France
+
+
+
+
+                Espagne
+
+
+
+
+                 Hongrie
+
+               Slovaquie
+            Luxembourg
+
+
+
+
+                 Canada
+
+                Norvège
+
+       Union européenne
+                    Suède
+
+
+
+
+                    Grèce
+
+
+
+
+                 Lituanie
+
+
+
+
+              États-Unis
+              Allemagne
+
+
+
+
+                 Portugal
+
+
+
+
+                 Lettonie
+                Finlande
+
+
+
+
+                  Estonie
+                Slovénie
+
+
+
+
+                Nord-Ouest                     Sud                          Est                          hors-UE              .
+
+1. Données manquantes en 2025.
+2. Moyenne calculée sur la base des pays pour lesquels les données sont disponibles.
+Note > Les évolutions présentées sont celles de la DCSi mesurée en euros courants. Malte n’est pas représenté car les
+données ne sont pas disponibles.
+Lecture > En France, la DCSi en valeur augmente de 3,3 % en 2025, contre +2,2 % par an en moyenne entre 2010 et 2019.
+Sources > Drees, comptes de la santé pour la France ; OCDE, Eurostat et OMS, Système international des comptes de la
+santé (SHA) pour les autres pays.
+
+
+
+Graphique 2 Variation de la DCSi en part du PIB
+                                                 2025      Entre 2010 et 2019
+        En points de pourcentage
+ 1,0
+ 0,8
+ 0,6
+ 0,4
+ 0,2
+ 0,0
+-0,2
+-0,4
+-0,6
+                      Japon
+                 Pays-Bas
+                   Autriche
+
+
+
+                  Belgique
+
+
+
+
+                   Pologne
+
+
+
+
+               Roumanie¹
+
+             Royaume-Uni
+                     Suisse
+
+                    Islande
+              Luxembourg
+
+
+
+
+                     Irlande
+
+
+
+
+                        Italie
+                  Espagne
+
+
+
+
+                 Tchéquie
+
+
+
+
+                   Canada
+                    France
+
+
+
+
+                Danemark
+
+
+
+
+                   Chypre¹
+
+
+
+
+                   Hongrie
+
+                  Bulgarie¹
+                   Croatie¹
+                 Slovaquie
+
+
+
+                   Lituanie
+
+
+
+
+                  Norvège
+                    Estonie
+
+
+
+
+                États-Unis
+                      Suède
+                   Portugal
+                Allemagne
+
+
+
+
+                  Finlande
+
+
+
+
+                      Grèce
+
+
+
+                   Lettonie
+
+
+
+
+        Union européenne²
+                  Slovénie
+
+
+
+
+                 Nord-Ouest                    Sud                         Est                          hors-UE           .
+1. Données manquantes en 2025.
+2. Moyenne calculée sur la base des pays pour lesquels les données sont disponibles.
+Note > La variation présentée entre 2010 et 2019 est la variation moyenne annuelle sur la période. Malte n’est pas représenté
+car les données ne sont pas disponibles.
+Lecture > En France, la DCSi a progressé de 0,2 point de PIB en 2025.
+Sources > Drees, comptes de la santé pour la France ; OCDE, Eurostat et OMS, Système international des comptes de la
+santé (SHA) pour les autres pays.
+
+
+
+
+                                      Les dépenses de santé en 2025 > Édition 2026 > Drees                              185
+=== Page 188 du PDF
+29     Comparaisons internationales de la dépense courante de santé en 2024 et 2025
+
+
+
+
+     Les États-Unis dépensent pour la santé                   gnant. D’un pays à l’autre, les prix des biens et ser-
+     environ 22 % de plus par habitant que                    vices de santé varient significativement, plus que les
+     la France                                                prix des biens et services dans leur ensemble. En
+                                                              pratique, on utilise les estimations de PPA santé
+     En moyenne, les pays d’Europe du Nord-Ouest              pour rapporter les dépenses moyennes de santé par
+     consacrent à la santé une part de PIB                    individu à des dépenses « en euros en France », ce
+     supérieure à celle du reste de l’UE, mais                qui signifie que tout euro en PPA santé correspond
+     largement inférieure à celle des États-Unis              à un euro en France.
+     Avec une DCSi représentant 17,6 % de leur PIB en
+     2025, les États-Unis sont largement en tête des          En moyenne, en 2025, les pays de l’UE consacrent
+     pays de l’OCDE (graphique 3). L’Allemagne, pre-          3 830 euros PPA santé par habitant aux dépenses
+     mier pays de l’UE, dépense 12,7 % de son PIB pour        de santé. Les dépenses par habitant sont particuliè-
+     la santé, juste devant l’Autriche (11,9 %) et la         rement élevées en Europe de l’Ouest et dans les
+     France (11,8 %). En 2025, les États membres de           pays étudiés en dehors de l’Union européenne : cela
+     l’UE consacrent en moyenne 10,5 % de leur PIB aux        s’explique en grande partie par les dépenses consa-
+     dépenses de santé.                                       crées aux soins de longue durée (graphique 7) qui
+     Les pays du nord et de l’ouest de l’Europe dépen-        sont plus élevées dans ces pays qu’en Europe du
+     sent davantage en part du PIB : à l’exception de l’Ir-   Sud ou de l’Est.
+     lande (6,4 %) et du Luxembourg (5,9 %), ces pays         La neutralisation de l’effet prix ne bouleverse pas
+     consacrent plus de 9,5 % de leur PIB pour la DCSi,       toutes les hiérarchies observées en comparant les
+     tandis que seuls le Portugal (10,4 %) et la Slovénie     pourcentages de PIB. L’Allemagne, où les prix des
+     (9,9 %) dépassent ce seuil au sud et à l’est. En re-     biens et services de santé sont un peu plus élevés
+     vanche, l’écart entre les pays de l’est et du sud de     que ceux de la France (annexe 4), est aussi le pays
+     l’Europe continue de se résorber : une majorité de       de l’UE où la DCSi par habitant est la plus élevée,
+     pays consacrent entre 8 % et 9 % de leur PIB aux         avec 5 670 euros PPA santé par habitant en 2025.
+     dépenses de santé dans ces deux groupes de pays.         La France arrive en deuxième position, avec
+     Les pays étudiés situés en dehors de l’UE ont une        5 120 euros PPA santé par habitant.
+     dépense de santé similaire aux pays d’Europe de          De même, parmi les pays de l’OCDE, c’est toujours
+     l’ouest et du nord – entre 9 % et 12 % du PIB – à        aux États-Unis que la DCSi par tête est la plus
+     l’exception notable des États-Unis pour qui cette dé-    élevée : en 2025, elle atteint 6 220 euros PPA santé
+     pense est 1,5 fois plus élevée : 17,6 % du PIB.          par habitant (graphique 4), soit 22 % de plus qu’en
+                                                              France.
+     En tenant compte des différences de pouvoir
+     d’achat, l’Allemagne présente les dépenses par           La Suisse, où les biens et services de santé sont les
+     tête les plus élevées de l’UE                            plus onéreux dans l’OCDE, se retrouve en 3e posi-
+     Pour comparer les dépenses moyennes de santé             tion parmi les pays étudiés, avec une dépense par
+     par personne, on peut rapporter la DCSi au nombre        tête de 5 320 euros PPA santé.
+     d’habitants. Pour prendre en compte les différences      À l’inverse, la Tchéquie présente des prix de santé
+     de coûts des services de santé entre pays on utilise     parmi les plus faibles d’Europe et se classe au
+     les parités de pouvoir d’achat (PPA) en santé (glos-     6e rang des pays étudiés, avec 4 660 euros PPA
+     saire), fondées sur une comparaison des prix prati-      santé en 2025 – une moyenne proche de celles des
+     qués dans chaque pays pour un panier de produits         Pays-Bas (4 640 euros), bien au-dessus de celles
+     et services de santé standards, comprenant les           des autres pays d’Europe de l’Est (moins de
+     équipements, les médicaments et le personnel soi-        3 300 euros).
+
+
+
+
+     186              Les dépenses de santé en 2025 > Édition 2026 > Drees
+=== Page 189 du PDF
+                       Comparaisons internationales de la dépense courante de santé en 2024 et 2025                              29
+
+
+
+Graphique 3 DCSi en 2024 et 2025
+                                                         2025     2024
+     En % du PIB
+18
+
+15
+
+12
+
+ 9
+
+ 6
+
+ 3
+
+ 0
+              Pays-Bas
+                Autriche
+
+               Belgique
+
+
+
+
+                  Suisse
+
+          Royaume-Uni
+                   Japon
+             Danemark
+
+
+
+
+                     Italie
+
+
+
+
+              Tchéquie
+
+
+
+
+            Roumanie¹
+
+
+
+
+                 Islande
+                  Irlande
+
+
+
+
+                Chypre¹
+
+
+
+                Pologne
+
+
+
+
+                Hongrie
+               Bulgarie¹
+                Croatie¹
+           Luxembourg
+
+               Espagne
+
+
+
+
+              Slovaquie
+
+
+
+
+                Canada
+
+
+
+               Norvège
+                Lituanie
+                 France
+
+
+
+
+             États-Unis
+                   Suède
+
+
+
+
+                Portugal
+             Allemagne
+
+
+
+
+               Finlande
+
+
+
+
+                   Grèce
+
+
+
+
+                Lettonie
+
+                 Estonie
+
+
+
+
+     Union européenne²
+               Slovénie
+
+
+
+
+                Nord-Ouest                    Sud                         Est                          hors-UE           .
+
+1. Données manquantes en 2025.
+2. Moyenne calculée sur la base des pays pour lesquels les données sont disponibles.
+Note > Malte n’est pas représenté car les données ne sont pas disponibles.
+Lecture > En France, la DCSi représente 11,7 % du PIB en 2024 et 11,8 % du PIB en 2025.
+Sources > Drees, comptes de la santé pour la France ; OCDE, Eurostat et OMS, Système international des comptes de la
+santé (SHA) pour les autres pays.
+
+
+
+Graphique 4 DCSi par habitant en parité de pouvoir d’achat en 2024 et 2025
+                                                         2025     2024
+         En euros en parité de pouvoir d’achat santé (PPA santé) par habitant, France = 1
+6 000
+5 000
+4 000
+3 000
+2 000
+1 000
+     0
+                     Autriche
+
+
+
+
+                        Japon
+                   Tchéquie
+                   Pays-Bas
+
+
+
+
+                  Roumanie
+                    Belgique
+
+
+
+
+                          Italie
+
+                      Chypre
+
+
+
+
+               Royaume-Uni
+                      Islande
+                       Irlande
+
+
+
+
+                     Pologne
+                  Danemark
+                Luxembourg
+
+
+
+
+                    Espagne
+
+
+
+
+                     Bulgarie
+                      Croatie
+
+                       Suisse
+
+
+
+                     Canada
+                     Hongrie
+
+                     Lituanie
+                      France
+
+
+
+
+                   Slovaquie
+                    Finlande
+
+
+
+
+                    Norvège
+                        Suède
+
+                     Portugal
+
+
+
+                        Grèce
+
+
+
+
+                     Lettonie
+
+                      Estonie
+
+
+
+
+                  États-Unis
+                  Allemagne
+
+
+
+
+                    Slovénie
+
+
+
+
+          Union européenne²
+
+
+
+
+                   Nord-Ouest                    Sud                         Est                         hors-UE             .
+
+
+1. Données manquantes en 2025.
+2. Moyenne calculée sur la base des pays pour lesquels les données sont disponibles.
+Note > Malte n’est pas représenté car les données ne sont pas disponibles. Les PPA santé sont calculés à l'aide de
+coefficients diffusés par Eurostat [prc_ppp_ind1] sauf pour le Canada, le Japon, le Royaume-Uni et les États-Unis. Pour ces
+pays, on utilise les coefficients diffusés par l'OCDE pour l'année 2024 (2025 n'étant pas encore disponible). Elles permettent
+de prendre en compte les différences de prix spécifiques au secteur de la santé et donc de raisonner à volumes de soins
+comparables. Sur ce graphique, les PPA utilisent l’euro comme monnaie nationale et la France comme pays de référence
+(base 1), chaque euro présenté correspond donc à un « euro français ».
+Lecture > En France, la DCSi représente 4 970 euros PPA santé par habitant en 2024 et 5 120 euros en 2025.
+Sources > Drees, comptes de la santé pour la France ; OCDE, Eurostat et OMS, Système international des comptes de la
+santé (SHA) pour les autres pays.
+
+
+
+
+                                      Les dépenses de santé en 2025 > Édition 2026 > Drees                               187
+=== Page 190 du PDF
+29     Comparaisons internationales de la dépense courante de santé en 2024 et 2025
+
+
+
+     Graphique 5 Part de la DCSi financée par des administrations publiques en 2024
+
+                        Etat                                                   assurance maladie
+                        assurance privée obligatoire                           assurance privée facultative
+                        ménages                                                inconnu
+                        part totale des administrations publiques
+            En % de la DCSi      77,4                                                                                      74,3
+     100
+       90
+       80
+       70
+       60
+       50
+       40
+       30
+       20
+       10
+        0
+                 Autriche
+
+
+
+
+               Tchéquie
+               Pays-Bas
+
+
+
+
+              Roumanie
+                  Chypre
+
+                     Italie
+
+
+
+
+                 Pologne
+
+
+
+
+                                                                                                                    Islande
+                  Croatie
+
+
+
+
+                                                                                                              Royaume-Uni
+
+
+
+                                                                                                                     Suisse
+            Luxembourg
+
+
+
+
+                  Irlande
+
+
+
+                Belgique
+
+
+
+                Espagne
+
+
+
+
+                 Bulgarie
+
+
+
+
+                                                                                                                    Canada
+
+
+
+                                                                                                          Union européenne
+              Danemark
+
+
+
+
+                  France
+
+
+
+
+                 Hongrie
+                 Lituanie
+              Slovaquie
+                Finlande
+
+
+
+
+                  Estonie
+                 Portugal
+
+
+
+
+                                                                                                                 États-Unis
+                   Suède
+
+
+
+
+              Allemagne
+
+
+
+
+                   Grèce
+
+                Slovénie
+
+
+
+
+                 Lettonie
+                       Nord-Ouest                     Sud                           Est                       hors-UE        .
+
+     Note > Malte, la Norvège et le Japon ne sont pas représentés car les données ne sont pas disponibles.
+     Lecture > En France, les administrations publiques financent 77,4 % de la DCSi : l’Assurance maladie 70,5 % et l’État 6,9 %.
+     Les assurances privées obligatoires et facultatives financent respectivement 6,5 % et 6,3 % de la DCSi, et les ménages 9,8 %
+     (reste à charge).
+     Sources > Drees, comptes de la santé pour la France ; OCDE, Eurostat et OMS, Système international des comptes de la
+     santé (SHA) pour les autres pays.
+
+
+
+     Trois quarts de la DCSi sont financés par                       matiquement, trois types de systèmes de santé peu-
+     des administrations publiques dans l’UE                         vent être distingués, même si certains pays présen-
+                                                                     tent des caractéristiques hybrides.
+     En France, les adminisitrations publiques
+     financent une part de la DCSi légèrement plus                   Dans la plupart des pays de l’est ainsi qu’en
+     élevée qu’en moyenne dans l’UE                                  France, en Allemagne et au Luxembourg, la DCSi
+     En 2024, les administrations publiques financent en             est très majoritairement financée par l’assu-
+     moyenne 74,3 % de la DCSi dans l’UE                             rance maladie.
+     (graphique 5). En France, cette part s’élève à                  Ces systèmes dits « bismarckiens1 » se caractéri-
+     77,4 %, ce qui est proche de l’Allemagne (77 ,7 %)              sent par l’existence d’une assurance maladie pu-
+     et légèrement supérieur à la moyenne européenne.                blique qui couvre largement la population ; les pres-
+     En Suède, au Luxembourg, en Tchéquie et en Slo-                 tations maladie sont versées en contrepartie de
+     vénie, les administrations publiques financent plus             cotisations (au moins dans la conception initiale du
+     de 85 % de la DCSi.                                             dispositif), en général assises sur les revenus d’ac-
+     Dans presque tous les pays étudiés, les administra-             tivité, et l’affiliation est obligatoire. Les dépenses de
+     tions publiques financent plus de 60 % de la DCSi               santé sont dès lors remboursées dans la limite d’un
+     (sauf aux Pays-Bas, en Suisse et aux États-Unis)                montant de base défini par les pouvoirs publics.
+     tandis que l’assurance privée volontaire représente             Concernant l’offre de soins, la médecine y est sou-
+     moins de 10 % de la DCSi (à l’exception du Canada               vent libérale et les médecins sont principalement ré-
+     et l’Irlande). Le système de financement de ces                 munérés à l’acte, même si ce mode d’exercice co-
+     pays peut toutefois varier significativement. Sché-             habite avec des hôpitaux publics où les
+                                                                     professionnels de santé sont salariés.
+
+
+     1 Du nom du chancelier allemand Otto von Bismarck               les revenus du travail et dont les droits sont acquis sur
+     qui, en réponse aux mouvements socialistes et ouvriers,         la base de l’activité professionnelle.
+     a proposé une assurance maladie obligatoire assise sur
+
+
+
+     188                Les dépenses de santé en 2025 > Édition 2026 > Drees
+

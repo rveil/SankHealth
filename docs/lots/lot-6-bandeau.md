@@ -9,7 +9,7 @@ Choix tranchés le 11 décembre 2026 (note, § 7 ; `docs/arbitrages.md`) :
 2. Report de la comparaison internationale levé pour ce seul graphique ; raison corrigée dans `docs/arbitrages.md`.
 3. Treemap de l’ONDAM : dépenses publiques par fonction (Insee, COFOG niveau 1, tableau 3.301), santé entière, ONDAM cité à côté avec la mention de champ.
 4. Reste à charge par décile : primes et reste à charge après AMC en % du revenu (fiche 15, graphique 1), reste à charge avant et après AMC en euros par personne (fiche 14, graphiques 1 et 6), sans calcul du site ; dispersion (fiche 15, graphique 4) en second graphique.
-5. Balance commerciale : série annuelle depuis 2015, tirée des données détaillées des douanes (CPF), avec les points de 2000 et 2010 de l’analyse annuelle.
+5. Balance commerciale : série annuelle depuis 2015, tirée des données détaillées des douanes (CPF), avec les points de 2000 et 2010 de l’analyse annuelle. Remplacement proposé le 11 décembre 2026, à valider : série A129 « brute estimée » de lekiosque, 2011 à 2025 (même base que les tableaux de synthèse ; les données détaillées sont brutes de collecte, avec des ruptures depuis 2022).
 6. Graphique de la CSBM : 2021 à 2025.
 
 Calendrier : après la fusion de l’interface des pathologies (lot 5), qui ajoute le 4e périmètre et donc la 6e tuile. Branche `claude/lot-bandeau`, repartie de `main` à ce moment.
@@ -44,24 +44,19 @@ Calendrier : après la fusion de l’interface des pathologies (lot 5), qui ajou
    | ONDAM | Treemap de la COFOG, niveau 1, santé entière, ONDAM cité à côté ; mention de champ obligatoire |
    | DCSi | Barres horizontales en % du PIB, France, UE et quatre à six pays, années 2024 et 2025 (provisoire) distinguées |
    | Reste à charge | Barres par décile, en % du revenu et en euros, puis la dispersion ; données 2023, indépendantes du sélecteur d’année, mention de champ |
-   | Importations | Soldes annuels par catégorie depuis 2015, plus 2000 et 2010, et part dans le solde total CAF/FAB ; aucun rapprochement en montant avec l’estimation du site |
+   | Importations | Soldes annuels par catégorie (pharmacie, équipements électromédicaux, instruments médicaux et optique), plus 2000 et 2010, et solde total à côté, sans pourcentage ; aucun rapprochement en montant avec l’estimation du site |
    | Pathologies | Rapprochement avec l’ONDAM et la part Sécurité sociale de la CSBM (`src/pathologies.js`) |
 
 6. **Données nouvelles** : `data/contexte.json`, où chaque série est un enregistrement chiffré (valeurs, unité, années, statut, source, référence au tableau et à la page, date de contrôle, licence).
    - Extraits bruts dans `sources/<organisme>/` avec un LISEZMOI et leur empreinte : Insee 3.301 ; tableur de la fiche 29 de la DREES ; XLSX des fiches 14 et 15 du panorama de la complémentaire santé ; douanes.
    - Script d’import `outils/importer-contexte.mjs`.
    - Sources au registre (note, § 8).
-   - Fichiers à fournir à la main : le réseau de la session refuse le téléchargement automatique depuis la DREES et data.gouv.fr.
-
-     | Fichier | Page |
-     |---|---|
-     | Tableur « Partie 4 Comparaisons internationales » (fiche 29, graphique 3) | Panorama *Les dépenses de santé en 2025*, édition 2026 : `https://drees.solidarites-sante.gouv.fr/publications-communique-de-presse-infographie-documents-de-reference/261001-les-d%C3%A9penses-de-sant%C3%A9-en-2025-edition-2026-panorama-de-la-drees` |
-     | PDF de l’annexe 1 et de la fiche 29 (référence des pages citées) | Même page |
-     | XLSX de la fiche 14 et XLSX de la fiche 15 | Panorama *La complémentaire santé*, édition 2026 : `https://drees.solidarites-sante.gouv.fr/publications-communique-de-presse/panoramas-de-la-drees/261105_complementaire-sante` |
-     | PDF des fiches 14 à 16 | Même page |
-     | Fichiers annuels des exportations et des importations, détail CPF, 2015 à 2025 | Douane, open data : `https://www.douane.gouv.fr/la-douane/opendata` ou data.gouv.fr, jeu « Statistiques nationales du commerce extérieur » |
-
-     Le tableau 3.301 de l’Insee (`T_3301_fr.xlsx`, page `https://www.insee.fr/fr/statistiques/8988847`) et l’analyse annuelle 2025 des douanes ont pu être lus depuis la session : pas besoin de les fournir.
+   - Données déjà relevées le 11 décembre 2026, avec leur LISEZMOI, empreinte et script :
+     - `sources/drees-etat/cns-2026-fiche29-graphique3.csv` (fiche 29, graphique 3, lu dans la géométrie du PDF) et les extraits de l’annexe 1 et de la fiche 29 ;
+     - `sources/drees-complementaire/cs26-fiches-14-15-valeurs.csv` (fiche 14, graphique 1 ; fiche 15, graphiques 1 et 4) ;
+     - `sources/douanes/historique-produit-sante-2011-2025.csv` (séries annuelles A129 brutes estimées, lekiosque) ;
+     - Insee, tableau 3.301 : à extraire (`https://www.insee.fr/fr/statistiques/8988847`, fichier `T_3301_fr.xlsx`, accessible depuis la session).
+   - Le tableur de la fiche 29 et les XLSX des fiches 14 et 15, s’ils sont obtenus, remplacent les relevés des PDF ; les tests de transcription comparent alors les deux.
 7. **6e tuile** (pathologies) : bouton de périmètre, montant total de la cartographie, bouton « i ». Pour une année hors de la cartographie (2025), la tuile est désactivée, avec la mention « non publié ».
 8. **Documentation** :
    - Lisez-moi : une phrase sur le bouton « i » ;
