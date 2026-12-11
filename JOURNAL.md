@@ -2,6 +2,20 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.43.0 — 11 décembre 2026
+
+Évolution des montants (lot 2 de la feuille de route, `docs/lots/lot-2-evolution.md`) ; méthode d’affectation de la cartographie des pathologies (lot 5). Totaux et montants inchangés.
+
+- **Courbes** : série complète des financeurs, modes de rémunération, offreurs et agrégats dans la fiche et l’infobulle de survol ; dernière année provisoire distinguée (point creux, pointillés), statut visible. Jamais en aval (intermédiaires, destinations), où le profil d’emploi d’une seule année rend toute évolution mécanique.
+- **Croissance annuelle moyenne** : rubrique de la fiche, période réglable (de 2023 à la dernière année par défaut, portée par l’adresse), avec ses limites (euros courants, année provisoire, révision des éditions, crise de 2021-2022).
+- **Comparaison d’années** : flux colorés selon que leur croissance est plus rapide, plus lente ou comparable (à moins d’un point près) à celle du total de la vue ; aval et écarts de répartition grisés avec mention ; légende dans le bandeau, colonne « Sens » dans le tableau des flux ; palette brun-orangé et bleu, contraste vérifié.
+- **Prix et volume** : partage de la DREES (jeu « Partage volume/prix », édition 2026) dans la fiche de 13 postes, médicaments compris ; taux annuels repris tels que publiés, taux de période calculés ; pour un poste plus large que le nœud, mention « taux du poste, non du nœud » ; rien d’estimé ailleurs.
+- **Images exportées** : la version ne figure plus qu’une fois, dans la signature.
+- **Pathologies (données, pas encore affichées)** : règle d’affectation confirmée par le document de méthode de l’Assurance Maladie (avril 2026, fourni par l’auteur, conservé dans `sources/ameli-cartographie/`) : affectation directe des séjours et des indemnités journalières maternité, forfait de soins courants, proratisation des autres postes. Mode d’affectation par poste et mises en garde (psychiatrie et SMR valorisés à partir des dotations) ajoutés à `data/pathologies.json`.
+- **Données** : clé `volume_prix` de `consommation.json`, extrait `sources/drees/cns_partage_volume_prix-2021-2025.csv`, `outils/importer-volume-prix.mjs` ; source `ameli_cartographie_methode`.
+- **Tests** : aval sans évolution, taux recalculé, classe de couleur selon l’écart de croissance, contrastes et axe-core, décomposition égale à la source ; mode d’affectation par poste et empreinte du document de méthode.
+- **À valider par l’auteur** : année de départ par défaut (2023) et années de crise (2021-2022) retenues pour la croissance annuelle moyenne.
+
 ## 0.42.0 — 11 décembre 2026
 
 Honoraires par professionnel libéral (lot 4 de la feuille de route ; note de faisabilité `docs/recherche/specialites.md`).

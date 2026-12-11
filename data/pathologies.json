@@ -1,8 +1,8 @@
 {
-  "description": "Dépenses par pathologie (lot 5) : cartographie des pathologies et des dépenses de l’Assurance Maladie (Cnam, data.ameli.fr, jeu « depenses »), 2021 à 2024. Montants remboursés par l’ensemble des régimes et affectés à chaque groupe de pathologies, de traitements chroniques ou d’épisodes de soins, par poste de la Cnam ; effectifs de patients. Écrit par outils/importer-pathologies.mjs depuis l’extrait conservé ; lu par src/pathologies.js. Pas encore lu par le site (interface après la fusion du lot 3).",
+  "description": "Dépenses par pathologie (lot 5) : cartographie des pathologies et des dépenses de l’Assurance Maladie (data.ameli.fr, jeu « depenses »), 2021 à 2024. Montants remboursés par l’ensemble des régimes et affectés à chaque groupe de pathologies, de traitements chroniques ou d’épisodes de soins, par poste de la cartographie (mode d’affectation de chaque poste d’après la méthode d’avril 2026) ; effectifs de patients. Écrit par outils/importer-pathologies.mjs depuis l’extrait conservé ; lu par src/pathologies.js. Pas encore lu par le site (interface après la fusion du lot 3).",
   "champ": "Dépenses remboursées individualisables (rattachables à une personne), tous régimes, prestations en espèces comprises. Ni CSBM ni ONDAM : la vue ne se raccorde pas aux financeurs du diagramme principal ; son total est rapproché de l’ONDAM réalisé et de la part Sécurité sociale de la CSBM.",
   "lecture": "Les montants sont exclusifs : chaque euro est affecté à un seul groupe, et la somme des groupes, soins courants compris, égale le total. Les patients ne le sont pas : une personne compte dans chacun de ses groupes. La dépense par patient est la dépense affectée au groupe rapportée à ses patients, non la dépense totale de ces patients.",
-  "methode_affectation": "D’après la page « Méthode » de l’observatoire, l’ensemble des dépenses remboursées est réparti de manière exclusive entre les pathologies, traitements chroniques et épisodes de soins repérés, les séjours hospitaliers ponctuels, les traitements antalgiques ou anti-inflammatoires chroniques, les personnes sans pathologie repérée et la consommation courante de soins. Règle de répartition des dépenses non spécifiques d’un patient entre ses pathologies : supposée (modèles statistiques), document de méthode détaillée de la Cnam à lire.",
+  "methode_affectation": "Méthode d’affectation de l’Assurance Maladie (mise à jour d’avril 2026). La dépense de chaque poste est partagée, sans double compte, entre les pathologies, traitements et épisodes de soins repérés, les hospitalisations hors pathologies, les personnes sans pathologie repérée et les soins courants. Les séjours hospitaliers sont affectés directement : chacun est rattaché à une seule pathologie d’après ses diagnostics ; les indemnités journalières maternité vont à la maternité. Avant toute affectation, un forfait de consommation courante de soins, par poste, âge et sexe, est retranché des soins de ville (hors transports et sages-femmes) et des indemnités journalières maladie et AT-MP de chaque personne : leur somme forme les soins courants. Les autres postes (soins de ville, médicaments compris, consultations externes des hôpitaux publics, indemnités journalières maladie et AT-MP, invalidité, rentes AT-MP) sont proratisés : la dépense d’une personne qui a plusieurs pathologies est partagée entre elles au prorata des dépenses moyennes des personnes qui n’ont que l’une d’elles.",
   "rapprochement": {
     "ondam": "Postes rattachés à l’ONDAM : soins de ville et indemnités journalières maladie et AT-MP au sous-objectif « soins de ville », hospitalisations au sous-objectif « établissements de santé » ; invalidité, rentes AT-MP et indemnités journalières maternité hors champ de l’ONDAM (rattachement supposé, à référencer). Seul l’écart total est solide : la frontière entre ville et établissements n’est pas la même dans les deux sources.",
     "csbm": "Soins de ville et hospitalisations de la cartographie, rapprochés du financement de la CSBM par la Sécurité sociale (comptes de la santé, financeur f110) ; prestations en espèces exclues, hors CSBM."
@@ -13,85 +13,199 @@
     {"id": "especes", "libelle": "Prestations en espèces", "cnam": "Prestations en espèces"}
   ],
   "postes_cnam": [
-    {"id": "generalistes", "grand_poste": "ville", "libelle": "Soins de généralistes remboursés"},
-    {"id": "specialistes", "grand_poste": "ville", "libelle": "Soins autres spécialistes remboursés"},
-    {"id": "infirmiers", "grand_poste": "ville", "libelle": "Soins infirmiers remboursés"},
-    {"id": "kinesitherapie", "grand_poste": "ville", "libelle": "Soins de kinésithérapie remboursés"},
-    {"id": "sages_femmes", "grand_poste": "ville", "libelle": "Soins de sages-femmes remboursés"},
-    {"id": "autres_paramedicaux", "grand_poste": "ville", "libelle": "Soins d'autres paramédicaux remboursés"},
-    {"id": "dentaires", "grand_poste": "ville", "libelle": "Soins dentaires remboursés"},
-    {"id": "biologie", "grand_poste": "ville", "libelle": "Biologie remboursée"},
-    {"id": "medicaments", "grand_poste": "ville", "libelle": "Médicaments remboursés"},
-    {"id": "autres_produits", "grand_poste": "ville", "libelle": "Autres produits de santé remboursés"},
-    {"id": "transports", "grand_poste": "ville", "libelle": "Transports remboursés"},
-    {"id": "autres_ville", "grand_poste": "ville", "libelle": "Autres dépenses de soins de ville remboursés"},
+    {
+      "id": "generalistes",
+      "grand_poste": "ville",
+      "libelle": "Soins de généralistes remboursés",
+      "affectation": "proratisation",
+      "soins_courants": true
+    },
+    {
+      "id": "specialistes",
+      "grand_poste": "ville",
+      "libelle": "Soins autres spécialistes remboursés",
+      "affectation": "proratisation",
+      "soins_courants": true
+    },
+    {
+      "id": "infirmiers",
+      "grand_poste": "ville",
+      "libelle": "Soins infirmiers remboursés",
+      "affectation": "proratisation",
+      "soins_courants": true
+    },
+    {
+      "id": "kinesitherapie",
+      "grand_poste": "ville",
+      "libelle": "Soins de kinésithérapie remboursés",
+      "affectation": "proratisation",
+      "soins_courants": true
+    },
+    {
+      "id": "sages_femmes",
+      "grand_poste": "ville",
+      "libelle": "Soins de sages-femmes remboursés",
+      "affectation": "proratisation",
+      "soins_courants": false
+    },
+    {
+      "id": "autres_paramedicaux",
+      "grand_poste": "ville",
+      "libelle": "Soins d'autres paramédicaux remboursés",
+      "affectation": "proratisation",
+      "soins_courants": true
+    },
+    {
+      "id": "dentaires",
+      "grand_poste": "ville",
+      "libelle": "Soins dentaires remboursés",
+      "affectation": "proratisation",
+      "soins_courants": true
+    },
+    {
+      "id": "biologie",
+      "grand_poste": "ville",
+      "libelle": "Biologie remboursée",
+      "affectation": "proratisation",
+      "soins_courants": true
+    },
+    {
+      "id": "medicaments",
+      "grand_poste": "ville",
+      "libelle": "Médicaments remboursés",
+      "affectation": "proratisation",
+      "soins_courants": true
+    },
+    {
+      "id": "autres_produits",
+      "grand_poste": "ville",
+      "libelle": "Autres produits de santé remboursés",
+      "affectation": "proratisation",
+      "soins_courants": true
+    },
+    {
+      "id": "transports",
+      "grand_poste": "ville",
+      "libelle": "Transports remboursés",
+      "affectation": "proratisation",
+      "soins_courants": false
+    },
+    {
+      "id": "autres_ville",
+      "grand_poste": "ville",
+      "libelle": "Autres dépenses de soins de ville remboursés",
+      "affectation": "proratisation",
+      "soins_courants": true
+    },
     {
       "id": "mco_public",
       "grand_poste": "hopital",
-      "libelle": "Hospitalisations séjour MCO secteur public remboursées"
+      "libelle": "Hospitalisations séjour MCO secteur public remboursées",
+      "affectation": "directe",
+      "soins_courants": false
     },
     {
       "id": "mco_prive",
       "grand_poste": "hopital",
-      "libelle": "Hospitalisations séjour MCO secteur privé remboursées"
+      "libelle": "Hospitalisations séjour MCO secteur privé remboursées",
+      "affectation": "directe",
+      "soins_courants": false
     },
     {
       "id": "sus_public",
       "grand_poste": "hopital",
-      "libelle": "Hospitalisations liste en sus MCO secteur public remboursées"
+      "libelle": "Hospitalisations liste en sus MCO secteur public remboursées",
+      "affectation": "directe",
+      "soins_courants": false
     },
     {
       "id": "sus_prive",
       "grand_poste": "hopital",
-      "libelle": "Hospitalisations liste en sus MCO secteur privé remboursées"
+      "libelle": "Hospitalisations liste en sus MCO secteur privé remboursées",
+      "affectation": "directe",
+      "soins_courants": false
     },
     {
       "id": "externes_public",
       "grand_poste": "hopital",
-      "libelle": "Actes et consultations externes MCO secteur public remboursés"
+      "libelle": "Actes et consultations externes MCO secteur public remboursés",
+      "affectation": "proratisation",
+      "soins_courants": false
     },
     {
       "id": "ssr_public",
       "grand_poste": "hopital",
-      "libelle": "Hospitalisations en SSR secteur public remboursées"
+      "libelle": "Hospitalisations en SSR secteur public remboursées",
+      "affectation": "directe",
+      "soins_courants": false,
+      "precaution": "Montants estimés à partir des dotations des établissements (coût moyen à la journée), à interpréter avec précaution ; à partir de 2024, volet « dotation » estimé et volet activité."
     },
     {
       "id": "ssr_prive",
       "grand_poste": "hopital",
-      "libelle": "Hospitalisations en SSR secteur privé remboursées"
+      "libelle": "Hospitalisations en SSR secteur privé remboursées",
+      "affectation": "directe",
+      "soins_courants": false,
+      "precaution": "À partir de 2024, volet « dotation » estimés à partir des dotations des établissements (coût moyen à la journée) : montants à interpréter avec précaution."
     },
     {
       "id": "psy_public",
       "grand_poste": "hopital",
-      "libelle": "Hospitalisations en psychiatrie secteur public remboursées"
+      "libelle": "Hospitalisations en psychiatrie secteur public remboursées",
+      "affectation": "directe",
+      "soins_courants": false,
+      "precaution": "Montants estimés à partir des dotations des établissements (coût moyen à la journée), à interpréter avec précaution ; comprend l’activité externe de la psychiatrie publique, estimée et répartie entre les maladies psychiatriques et les traitements psychotropes."
     },
     {
       "id": "psy_prive",
       "grand_poste": "hopital",
-      "libelle": "Hospitalisations en psychiatrie secteur privé remboursées"
+      "libelle": "Hospitalisations en psychiatrie secteur privé remboursées",
+      "affectation": "directe",
+      "soins_courants": false,
+      "precaution": "À partir de 2022, volet « séjour » estimés à partir des dotations des établissements (coût moyen à la journée) : montants à interpréter avec précaution."
     },
     {
       "id": "had_public",
       "grand_poste": "hopital",
-      "libelle": "Hospitalisations en HAD secteur public remboursées"
+      "libelle": "Hospitalisations en HAD secteur public remboursées",
+      "affectation": "directe",
+      "soins_courants": false
     },
     {
       "id": "had_prive",
       "grand_poste": "hopital",
-      "libelle": "Hospitalisations en HAD secteur privé remboursées"
+      "libelle": "Hospitalisations en HAD secteur privé remboursées",
+      "affectation": "directe",
+      "soins_courants": false
     },
     {
       "id": "ij_maladie",
       "grand_poste": "especes",
-      "libelle": "Indemnités journalières maladie et AT/MP remboursées"
+      "libelle": "Indemnités journalières maladie et AT/MP remboursées",
+      "affectation": "proratisation",
+      "soins_courants": true
     },
     {
       "id": "ij_maternite",
       "grand_poste": "especes",
-      "libelle": "Indemnités journalières maternité et autres prestations remboursées"
+      "libelle": "Indemnités journalières maternité et autres prestations remboursées",
+      "affectation": "directe",
+      "soins_courants": false
     },
-    {"id": "invalidite", "grand_poste": "especes", "libelle": "Prestations d'invalidité remboursées"},
-    {"id": "rentes_atmp", "grand_poste": "especes", "libelle": "Rentes de victimes ATMP remboursées"}
+    {
+      "id": "invalidite",
+      "grand_poste": "especes",
+      "libelle": "Prestations d'invalidité remboursées",
+      "affectation": "proratisation",
+      "soins_courants": false
+    },
+    {
+      "id": "rentes_atmp",
+      "grand_poste": "especes",
+      "libelle": "Rentes de victimes ATMP remboursées",
+      "affectation": "proratisation",
+      "soins_courants": false
+    }
   ],
   "postes": [
     {

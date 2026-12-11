@@ -212,6 +212,8 @@ test('images : cadrées sur le dessin, marges régulières, pied dans l’image 
         const texte = fs.readFileSync(await svg.path(), 'utf8');
         const m = await lireSvg(page, texte);
         assert.deepEqual(m.hors, [], nom + ' : tout tient dans l’image');
+        // la version n'apparaît que dans la signature, non dans la ligne de sources
+        assert.equal((texte.match(/version \d+\.\d+\.\d+/g) || []).length, 1, nom + ' : version une seule fois');
         // marges régulières : 24 px autour (au pixel près pour le dessin ; le pied est aligné à gauche)
         assert.ok(Math.abs(m.marges.gauche - 24) <= 3, `${nom} : marge gauche ${m.marges.gauche}`);
         assert.ok(Math.abs(m.marges.haut - 24) <= 6, `${nom} : marge haute ${m.marges.haut}`);

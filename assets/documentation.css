@@ -147,3 +147,6 @@ summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
 .bouton.secondaire { background: var(--panel); color: var(--accent-fort); border: 1px solid var(--accent-fort); }
 #repli pre { white-space: pre-wrap; word-break: break-word; background: var(--panel); border: 1px solid var(--line); padding: 8px 10px; border-radius: 6px; font-size: .9rem; }
 @media print { .formulaire { display: none; } }
+
+/* Noms de fichiers et identifiants longs : coupure autorisée (0.43.0) */
+code { overflow-wrap: anywhere; }

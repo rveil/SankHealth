@@ -54,6 +54,12 @@ export const DESCRIPTEURS = {
       const m = g && g.modes[+p[5]];
       return { libelle: `Mode de rémunération : ${o ? o.libelle : p[3]}, ${m ? m.libelle : p[5]}`, annee: null };
     }
+    // partage prix et volume (version 0.43.0) : volume_prix.postes.<i>.<série>
+    if (p[1] === 'volume_prix' && p[2] === 'postes') {
+      const x = (donnees.consommation.volume_prix.postes || [])[+p[3]];
+      const serie = { valeur: 'Valeur', croissance: 'Taux de croissance de la valeur, du volume et du prix', indices: 'Volumes chaînés et indice de prix' }[p[4]] || humaniser(p[4]);
+      return { libelle: `Prix et volume — ${serie} : ${x ? x.libelle : p[3]}`, annee: null };
+    }
     if (p[1] !== 'offreurs' && p[1] !== 'postes_hors_csbm') return null;
     const nom = libelleDe(donnees.consommation[p[1]], p[2]);
     return { libelle: p[3] === 'drees' ? `Poids de répartition du poste de la DREES : ${nom}` : `Financement : ${nom}`, annee: null };

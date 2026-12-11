@@ -368,7 +368,7 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       assert.match(b, /euros courants/);
       assert.ok(await page.locator('.hf-diagramme svg text', { hasText: /Md€ \([+−]\d/ }).count() > 0, 'écarts sur le diagramme');
       await page.getByRole('button', { name: 'Tableau des flux' }).click();
-      assert.deepEqual(await page.locator('.hf-fenetre thead th').allTextContents(), ['Origine', 'Destination', 'Montant', '2021', 'Écart', 'Statut']);
+      assert.deepEqual(await page.locator('.hf-fenetre thead th').allTextContents(), ['Origine', 'Destination', 'Montant', '2021', 'Écart', 'Sens', 'Statut']);
       await page.keyboard.press('Escape');
       await page.getByLabel('Comparer à').selectOption('');
       assert.equal(await page.locator('.hf-comparaison').count(), 0);
