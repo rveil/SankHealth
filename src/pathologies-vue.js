@@ -8,13 +8,12 @@
 
 import { fmt, fmtEcart, pctEcart, pct, fmtEuros } from './format.js';
 import {
-  PERIMETRE, anneePathologies, montantGroupe, montantsParPoste, montantsParGrandPoste, patientsGroupe, fichePathologie,
+  PERIMETRE, anneePathologies, montantGroupe, montantsParPoste, montantsParGrandPoste, fichePathologie,
   rapprochementPathologies, niveau, enfants,
 } from './pathologies.js';
 
 export { PERIMETRE };
 export const PART_DE = 'du total de la cartographie';
-export const COLONNES = ['Groupes de pathologies', 'Grands postes', 'Postes'];
 export const SOURCES = ['ameli_cartographie', 'ameli_cartographie_methode'];
 
 // Année affichée pour une année demandée (2025 → 2024, dernière publiée).
@@ -164,9 +163,6 @@ export function fichePerimetrePathologies(modele, donnees, annee) {
     verifications: [], ecartsSignales: [], questions: [], perimetre: PERIMETRE,
   };
 }
-
-// Patients d'un bloc (null hors groupe) : pour l'infobulle.
-export const patientsDe = (modele, id, annee) => (modele.PATHOLOGIES.estGroupe(id) ? patientsGroupe(modele.PATHOLOGIES.donnees, id, anneeAffichee(modele, annee).annee) : null);
 
 // Ligne « Sources » de la vue (légende, images exportées, impression) : la
 // cartographie et sa méthode, puis les sources du rapprochement, d'après le registre.
