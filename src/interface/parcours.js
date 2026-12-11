@@ -60,15 +60,29 @@ export function avancer(app, pas) {
   return true;
 }
 
+// Quitter la lecture en cours (bouton « × », « Terminer », Échap). Quitter la
+// démo referme ce qu'elle a ouvert (fenêtre, menu) et rend les volets comme ils
+// étaient ; une question ou un parcours laisse la vue affichée. Le focus
+// revient au bouton qui a lancé la démo (version 0.48.0).
+export function quitterLecture(app) {
+  const p = lectureCourante(app);
+  const demo = !!p && p.type === 'demo';
+  app.setState({ parcours: null, etape: 0, ...(!demo ? {} : { panneau: null, menuPartager: false, ...(app.voletsAvantDemo || { voletAffichage: false, voletFiltres: false }) }) },
+    () => {
+      const ou = demo ? '.hf-demo-bouton' : null;
+      const bouton = ou && document.querySelector(ou);
+      const actif = document.activeElement;
+      if (bouton && (!actif || actif === document.body || actif.closest('.hf-carte-parcours') || !actif.isConnected)) bouton.focus();
+    });
+}
+
 export function CarteParcours({ app }) {
   const S = app.state, p = lectureCourante(app);
   if (!p) return null;
   const question = p.type === 'question', demo = p.type === 'demo';
   const i = Math.min(S.etape || 0, p.etapes.length - 1), etape = p.etapes[i], v = variables(app);
   const texte = texteEtape(etape, v);
-  // quitter la démo referme ce qu'elle a ouvert (fenêtre, menu) et rend les volets comme ils étaient ;
-  // une question ou un parcours laisse la vue affichée
-  const quitter = () => app.setState({ parcours: null, etape: 0, ...(!demo ? {} : { panneau: null, menuPartager: false, ...(app.voletsAvantDemo || { voletAffichage: false, voletFiltres: false }) }) });
+  const quitter = () => quitterLecture(app);
   const etiquette = question ? 'Question' : `${demo ? p.titre : 'Parcours · ' + p.titre} · étape ${i + 1} sur ${p.etapes.length}`;
   return html`<section class="hf-carte-parcours" aria-labelledby="hf-carte-parcours-titre" aria-live="polite">
     <div class="hf-carte-tete">

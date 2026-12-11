@@ -286,7 +286,8 @@ test('navigateur : page des écarts, ancres, renvois des fiches, axe-core (ordin
         for (const a of ancres) assert.equal(await page.locator(`[id="${a}"]`).count(), 1, a);
         // l'ancre de l'adresse est atteinte après le remplissage
         const haut = await page.locator('#aci-msp-cpts').evaluate(e => e.getBoundingClientRect().top);
-        assert.ok(haut < 200, `ancre visible (${haut})`);
+        // sur téléphone, l'en-tête de la documentation est sur plusieurs lignes (onglets visibles, version 0.48.0) : l'ancre est dans la moitié haute de l'écran
+        assert.ok(haut < 330, `ancre visible (${haut})`);
         // aucun montant non rempli
         assert.ok(!(await page.locator('#ecarts-texte').textContent()).includes('{'));
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), 0, 'débordement horizontal');
