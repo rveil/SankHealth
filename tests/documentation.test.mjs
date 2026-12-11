@@ -203,14 +203,15 @@ test('guide : la démo et les questions de data/parcours.json sont décrites, av
   const g = lireTexte('guide.html');
   const section = (g.match(/<section class="fonctionnalite" id="demo".*?<\/section>/s) || [''])[0];
   const h = sansBalises(section).replace(/\s+/g, ' ');
-  for (const terme of ['Démo', 'Questions', 'Explorer', 'Suivant', 'Autres questions', '?demo', 'halo', 'À essayer']) assert.ok(h.includes(terme), `« ${terme} » absent de la section du guide`);
+  for (const terme of ['Démo', 'Questions', 'Explorer', 'Suivant', 'Autres questions', '?demo', 'halo', 'À essayer', 'Parcours guidés']) assert.ok(h.includes(terme), `« ${terme} » absent de la section du guide`);
   const lectures = lireJson('data/parcours.json').parcours;
   const ids = lectures.map(p => p.id);
   const essais = [...section.matchAll(/<a class="essayer" href="index\.html\?parcours=([a-z_-]+)&amp;etape=1"/g)].map(m => m[1]);
   assert.ok(essais.includes('demo'), 'lien « Essayer » de la démo');
   assert.ok(essais.some(id => lectures.find(p => p.id === id && p.type === 'question')), 'lien « Essayer » d’une question');
+  for (const p of lectures.filter(x => x.type === 'parcours')) assert.ok(essais.includes(p.id), `lien « Essayer » du parcours ${p.id}`);
   for (const id of essais) assert.ok(ids.includes(id), `lecture inconnue : ${id}`);
-  assert.ok(g.includes('<a href="#demo">Démo et questions</a>'), 'entrée du sommaire');
+  assert.ok(g.includes('<a href="#demo">Démo, parcours et questions</a>'), 'entrée du sommaire');
 });
 
 test('l’application renvoie aux pages de documentation et porte la signature', () => {

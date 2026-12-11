@@ -1,83 +1,40 @@
 {
-  "description": "Lectures guidées : une démo unique (type « demo », douze étapes au plus) et des questions (type « question », une étape chacune), proposées dans « Explorer ». Une question porte ses « formulations » (termes et phrases courantes qui y mènent), une « reponse » directe (gabarits) et un contrôle « verifie » (nœud et variable dont le test compare le montant au graphe de sa vue). Chaque étape est un état de l’outil (donc un lien) et un court texte de lecture. Les montants cités sont injectés depuis les données par des gabarits ({variable}, voir src/parcours.js) : aucun chiffre n’est écrit ici. Une étape de la démo peut désigner la commande qui produit sa vue (« cible », identifiant de src/interface/reperes.js, mis en évidence par un halo animé) et la nommer dans un texte (« commande »), lu par les lecteurs d’écran ; « saisie » et « puis » décrivent la recherche d’exemple de l’étape « Explorer » (texte saisi lettre à lettre, puis commande mise en évidence ensuite). Ton factuel : ordres de grandeur et définitions, sans appréciation. Les anciens parcours par profil de lecteur (decideur, professionnel, grand_public) ont été remplacés : leurs liens ouvrent la démo (src/etat.js).",
+  "description": "Lectures guidées : une démo unique (type « demo », six étapes), des parcours ciblés (type « parcours », plusieurs étapes, proposés dans « Explorer ») et des questions (type « question », une étape chacune). Chaque étape est un état de l’outil (donc un lien) et un court texte de lecture. Les montants cités sont injectés depuis les données par des gabarits ({variable}, voir src/parcours.js) : aucun chiffre n’est écrit ici. Une étape de la démo peut désigner la commande qui produit sa vue (« cible », identifiant de src/interface/reperes.js, mis en évidence par un halo animé) et la nommer dans un texte (« commande »), lu par les lecteurs d’écran ; « saisie » et « puis » décrivent une recherche d’exemple dans la fenêtre « Explorer » (texte saisi lettre à lettre, puis commande mise en évidence ensuite), non utilisés à ce jour. « liens » ajoute à une étape des renvois vers des pages du site. Une lecture porte aussi ses « formulations » (termes et phrases courantes qui y mènent) ; une question, une « reponse » directe (gabarits) et un contrôle « verifie » (bloc et variable dont le test compare le montant au graphe de sa vue). Ton factuel : ordres de grandeur et définitions, sans appréciation. Les explications de l’interface sont dans le Guide (guide.html). Les anciens parcours par profil de lecteur (decideur, professionnel, grand_public) ont été remplacés : leurs liens ouvrent la démo (src/etat.js).",
   "parcours": [
     {
       "id": "demo",
       "type": "demo",
       "titre": "Démo",
-      "resume": "L’outil en douze vues : qui paie, qui est payé, où va l’argent, les filtres, les périmètres, « Explorer », la fiche, le zoom sur un bloc et dans son arborescence, la comparaison et le partage.",
+      "resume": "L’outil en six vues : qui paie, qui est payé, l’ONDAM et ses écarts, la comparaison d’années, le partage et la page « Écarts et incohérences ». Les gestes et les commandes sont décrits dans le Guide.",
       "etapes": [
         {
           "titre": "Vue d’ensemble",
           "etat": {},
           "cible": "annees",
           "commande": "Les puces « Année » changent l’année affichée : les montants de cette démo suivent.",
-          "texte": "La consommation de soins et de biens médicaux (CSBM) atteint {csbm} en {annee}{provisoire}, soit environ {csbm_hab} par habitant. Le diagramme se lit de gauche à droite : qui paie, qui est payé, puis ce que deviennent ces sommes. L’épaisseur d’un flux est proportionnelle à son montant."
+          "texte": "La consommation de soins et de biens médicaux (CSBM) atteint {csbm} en {annee}{provisoire}, soit environ {csbm_hab} par habitant. Le diagramme se lit de gauche à droite : qui paie, qui est payé, puis ce que deviennent ces sommes. L’épaisseur d’un flux est proportionnelle à son montant ; les nœuds hachurés sont des estimations."
         },
         {
           "titre": "Qui paie",
-          "etat": {"colorMode": "amont"},
+          "etat": {"colorMode": "amont", "entite": "secu", "isoler": true, "detailler": true},
           "cible": "couleur-amont",
           "commande": "Dans « Affichage », rubrique « Couleurs » : la puce « Amont » colore chaque flux selon son financeur.",
-          "texte": "La Sécurité sociale, l’État et les collectivités financent {secu} de la CSBM ({secu_part}), les organismes complémentaires {amc} ({amc_part}) et les ménages {menages} ({menages_part}) : ce dernier montant est le reste à charge. Les flux prennent ici la couleur de leur financeur. Zoomer sur un financeur le décompose, niveau par niveau : la Sécurité sociale en régimes (branche AT-MP du régime général comprise), l’État et les collectivités en AME et autres dépenses, les organismes complémentaires en familles d’organismes."
+          "texte": "La Sécurité sociale, l’État et les collectivités financent {secu} de la CSBM ({secu_part}), les organismes complémentaires {amc} ({amc_part}) et les ménages {menages} ({menages_part}) : ce dernier montant est le reste à charge. Le zoom sur la Sécurité sociale la décompose, niveau par niveau : régimes d’assurance maladie (branche AT-MP du régime général comprise), aide médicale de l’État et autres financements publics."
         },
         {
           "titre": "Qui est payé",
           "etat": {"entite": "agg_es_pub"},
           "cible": "noeud:agg_es_pub",
-          "commande": "Un clic sur un bloc du diagramme, ici « Hôpitaux publics », le sélectionne : ses flux sont mis en avant et sa fiche s’affiche à côté du diagramme ; le survol montre ses montants.",
-          "texte": "Les hôpitaux publics reçoivent {hop_pub}, soit {hop_pub_part} de la CSBM, et les établissements privés non lucratifs (ESPIC) {espic} ; les médecins de ville {med} et les pharmacies {pharma}. Un bloc sélectionné est mis en avant avec ses flux ; la croix de sa fiche, ou Échap, le désélectionne."
+          "commande": "Un clic sur un bloc du diagramme, ici « Hôpitaux publics », le sélectionne : ses flux sont mis en avant et sa fiche s’affiche à côté du diagramme.",
+          "texte": "Les hôpitaux publics reçoivent {hop_pub}, soit {hop_pub_part} de la CSBM ; les médecins de ville {med} et les pharmacies {pharma}. En aval, ces montants deviennent des salaires ({salaires}), des revenus libéraux ({revenus}) et des achats de biens ({biens}) : cette colonne est estimée à partir des comptes des offreurs."
         },
         {
-          "titre": "Où va l’argent",
-          "etat": {"colorMode": "aval"},
-          "cible": "couleur-aval",
-          "commande": "Dans « Affichage », rubrique « Couleurs » : la puce « Aval » colore chaque flux selon sa destination.",
-          "texte": "Reçus par les offreurs de soins, ces montants deviennent des salaires ({salaires}), des revenus des professionnels libéraux ({revenus}), des achats de biens ({biens}), des charges externes et des prélèvements obligatoires. Cette colonne est estimée à partir des comptes des offreurs : ses nœuds sont hachurés."
-        },
-        {
-          "titre": "Filtrer",
-          "etat": {"activeFin": "menages"},
-          "cible": "filtre-menages",
-          "commande": "Dans « Filtres », rubrique « Financeur » : la puce « Ménages » ne garde que le reste à charge.",
-          "texte": "Un filtre ne garde qu’une partie des flux : ici, ce que les ménages paient directement, soit {menages}, et il sélectionne le bloc filtré, dont la fiche s’affiche. Les filtres par financeur, par destination et par profession sont dans « Filtres » ; le niveau de détail, les couleurs et la comparaison d’années dans « Affichage ». Chaque filtre actif se retire d’un clic sur son étiquette."
-        },
-        {
-          "titre": "Changer de périmètre",
+          "titre": "L’ONDAM et ses écarts",
           "etat": {"perimetre": "ondam"},
           "cible": "perimetre-ondam",
           "commande": "Les trois cases « CSBM », « ONDAM » et « DCSi » choisissent le périmètre ; ici, « ONDAM ».",
-          "texte": "Trois périmètres coexistent. La CSBM ({csbm}) mesure la consommation de soins. L’ONDAM réalisé ({ondam}), affiché ici, suit les dépenses des régimes obligatoires d’assurance maladie et comprend les indemnités journalières ({ij}). La dépense courante de santé au sens international ({dcsi}, soit {dcsi_pib} du PIB) ajoute les soins de longue durée et la prévention."
-        },
-        {
-          "titre": "Explorer",
-          "etat": {"panneau": "explorer"},
-          "cible": "explorer-recherche",
-          "saisie": "kiné",
-          "puis": "explorer-questions",
-          "commande": "Saisir un terme dans le champ de recherche (touche /), puis choisir une question dans la rubrique « Questions » ; une entité choisie est sélectionnée, sa fiche affichée à côté du diagramme.",
-          "texte": "« Explorer » recherche un financeur, une profession, un poste, une destination ou un organisme : « kiné » mène aux masseurs-kinésithérapeutes ({mk} de dépense de soins). Sans recherche, la rubrique « Questions » propose des lectures toutes prêtes, par exemple le reste à charge des ménages ({menages})."
-        },
-        {
-          "titre": "La fiche d’un nœud",
-          "etat": {"entite": "agg_es_pub"},
-          "cible": "fiche-zoomer",
-          "commande": "En tête de la fiche : « Zoomer » ; un second clic ou un double-clic sur le bloc fait de même. La croix ferme la fiche et désélectionne le bloc.",
-          "texte": "La fiche d’un bloc donne son montant ({hop_pub} pour les hôpitaux publics), sa part du périmètre, ses financeurs et ses flux sortants, son statut (officiel, calculé ou estimé) et ses sources. Elle accompagne la sélection : à côté du diagramme, qui reste visible et manipulable, ou en barre repliée au bas de l’écran d’un téléphone."
-        },
-        {
-          "titre": "Zoomer sur un bloc",
-          "etat": {"entite": "agg_es_pub", "isoler": true, "detailler": true, "intermediaires": true},
-          "cible": "entete-intermediaires",
-          "commande": "En haut du diagramme, l’en-tête « Intermédiaires » montre les achats de biens médicaux des établissements ; « Modes de rémunération » insère de même les modes d’un offreur qui en a. Ils sont actifs dès qu’un bloc concerné est sélectionné, zoomé ou non ; grisés sinon. Le « ? » à droite de leur titre dit quels blocs les rendent actifs.",
-          "texte": "Zoomer sur un bloc ne garde que ses flux, avec ses financeurs et ses destinations, et le décompose d’office : les hôpitaux publics ({hop_pub}) se partagent entre les CHU et CHR et les centres hospitaliers ; les établissements achètent {centrales} de biens médicaux. Le bandeau rappelle le montant et son statut ; les autres réglages (année, filtres, couleurs) continuent de s’appliquer."
-        },
-        {
-          "titre": "Zoomer encore, puis remonter",
-          "etat": {"entite": "chu_chr", "isoler": true, "detailler": true},
-          "cible": "ariane",
-          "commande": "Le fil d’Ariane du bandeau : « Hôpitaux publics » remonte d’un niveau, « Vue d’ensemble » revient au diagramme complet ; Échap remonte aussi d’un niveau.",
-          "texte": "Sélectionner puis zoomer sur « CHU et CHR » descend d’un niveau dans l’offre de soins : ici les CHU et CHR ({chu_chr}), avec l’AP-HP ({aphp}) et les autres CHU isolés d’après leurs propres publications ; ces parts sont estimées. En remontant, le niveau quitté reste sélectionné parmi ses voisins."
+          "liens": [{"texte": "Écarts et incohérences", "href": "ecarts.html"}],
+          "texte": "Trois périmètres coexistent. La CSBM ({csbm}) mesure la consommation de soins ; l’ONDAM réalisé ({ondam}), affiché ici, suit les dépenses des régimes obligatoires d’assurance maladie : il comprend les indemnités journalières ({ij}) et des postes hors CSBM. Ces écarts sont affichés sous leur nom, jamais absorbés ; leur explication figure dans « Écarts et incohérences »."
         },
         {
           "titre": "Comparer deux années",
@@ -87,11 +44,72 @@
           "texte": "Entre {annee_debut} et {annee}, la CSBM passe de {csbm_debut} à {csbm}, soit {evol_csbm_pct} en euros courants, sans correction de l’inflation. L’écart de chaque poste est affiché entre parenthèses ; le tableau des flux et l’export CSV le reprennent."
         },
         {
-          "titre": "À vous",
+          "titre": "Partager et vérifier",
           "etat": {},
           "cible": "partager",
-          "commande": "Le bouton « Partager », dans la barre d’outils : copier le lien, exporter l’image (SVG ou PNG) ou les données (CSV), lancer le mode présentation.",
-          "texte": "Retour à la vue d’ensemble : {csbm} en {annee}. Chaque vue a son lien, que « Partager » copie. Les montants estimés sont signalés ; « Limites », en bas de page, dit ce que l’outil ne mesure pas."
+          "commande": "Le bouton « Partager », dans la barre d’outils : copier le lien, exporter l’image (SVG ou PNG) ou les données, lancer le mode présentation.",
+          "liens": [{"texte": "Écarts et incohérences", "href": "ecarts.html"}, {"texte": "Sources et méthodes", "href": "sources-et-methodes.html"}, {"texte": "Guide d’utilisation", "href": "guide.html"}],
+          "texte": "Retour à la vue d’ensemble : {csbm} en {annee}. Chaque vue a son lien, que « Partager » copie ; les montants estimés sont signalés, et « Limites », en bas de page, dit ce que l’outil ne mesure pas. Pour vérifier un chiffre, la fiche d’un bloc donne sa source et son statut ; la page « Écarts et incohérences » recense ce qui ne se rapproche pas, et « Sources et méthodes » la façon dont chaque montant est établi. Le Guide décrit chaque commande."
+        }
+      ]
+    },
+    {
+      "id": "parcours-ondam",
+      "type": "parcours",
+      "titre": "Pilotage de l’ONDAM",
+      "resume": "L’ONDAM réalisé par sous-objectif, ses écarts avec la CSBM et son évolution. Pour les équipes qui suivent les dépenses des régimes.",
+      "formulations": ["pilotage de l’ONDAM", "suivre l’ONDAM réalisé", "sous-objectifs de l’ONDAM", "écarts entre l’ONDAM et la CSBM"],
+      "etapes": [
+        {
+          "titre": "L’ONDAM réalisé",
+          "etat": {"perimetre": "ondam"},
+          "texte": "L’ONDAM réalisé atteint {ondam} en {annee}{provisoire}. Il se lit par sous-objectif : soins de ville, établissements de santé, établissements et services médico-sociaux, fonds d’intervention régional et autres prises en charge. Ce sont les montants constatés par la Commission des comptes de la sécurité sociale, et non l’objectif voté."
+        },
+        {
+          "titre": "Ce qui n’est pas dans la CSBM",
+          "etat": {"perimetre": "ondam", "entite": "ij"},
+          "liens": [{"texte": "Écarts et incohérences", "href": "ecarts.html"}],
+          "texte": "Les indemnités journalières ({ij}, soit {ij_part} de l’ONDAM) sont des revenus de remplacement : elles comptent dans l’ONDAM, pas dans la consommation de soins. D’autres écarts entre les deux périmètres sont affichés à part, sous leur nom : soins de ville hors CSBM, déficit hospitalier et autres écarts. Leur explication figure dans « Écarts et incohérences »."
+        },
+        {
+          "titre": "Les soins de ville",
+          "etat": {"perimetre": "ondam", "entite": "ecart_ondam_so_ville_reste"},
+          "texte": "Le sous-objectif des soins de ville représente {so_ville} ({so_ville_part} de l’ONDAM). Les postes mesurés par la CSBM y prennent leur assiette ; le reste ({ecart_ville}), qui n’a pas pu être rapproché de ces postes, est affiché comme tel plutôt que réparti."
+        },
+        {
+          "titre": "Évolution",
+          "etat": {"perimetre": "ondam", "comparer": "debut"},
+          "texte": "Entre {annee_debut} et {annee}, l’ONDAM réalisé passe de {ondam_debut} à {ondam}, soit {evol_ondam_pct} en euros courants. L’écart de chaque poste est affiché entre parenthèses."
+        }
+      ]
+    },
+    {
+      "id": "parcours-negociation-medecins",
+      "type": "parcours",
+      "titre": "Les médecins libéraux en négociation",
+      "resume": "La dépense de soins de médecins, ses financeurs, les modes de rémunération des généralistes et ce que devient la dépense. Pour préparer une réunion avec une vue commune.",
+      "formulations": ["négociation conventionnelle des médecins", "médecins libéraux en négociation", "rémunération des médecins libéraux", "modes de rémunération des généralistes"],
+      "etapes": [
+        {
+          "titre": "Les médecins libéraux",
+          "etat": {"entite": "agg_med"},
+          "texte": "La dépense de soins de médecins en ville atteint {med}, soit {med_part} de la CSBM. La fiche donne ses financeurs : Sécurité sociale, organismes complémentaires et ménages."
+        },
+        {
+          "titre": "Qui paie les médecins",
+          "etat": {"entite": "agg_med", "colorMode": "amont"},
+          "texte": "Colorés par financeur, les flux vers les médecins montrent la part de la Sécurité sociale, de l’État et des collectivités ({med_secu}, soit {med_secu_part}), celle des organismes complémentaires ({med_amc}) et celle que les ménages paient directement ({med_menages})."
+        },
+        {
+          "titre": "Les généralistes, par mode de rémunération",
+          "etat": {"entite": "mg", "isoler": true, "modes": true},
+          "texte": "La dépense de soins de médecins généralistes ({mg}) se décompose par mode de rémunération : honoraires (consultations, visites, actes), forfaits dont le forfait médecin traitant, rémunérations sur objectifs et autres contrats, prise en charge des cotisations. Rapportée aux {mg_effectif} généralistes ayant une activité libérale, elle représente environ {mg_par_pro} par professionnel."
+        },
+        {
+          "titre": "Une dépense, pas un revenu",
+          "etat": {"entite": "mg", "isoler": true, "detailler": true},
+          "liens": [{"texte": "Sources et méthodes", "href": "sources-et-methodes.html"}],
+          "texte": "Les flux sortants montrent ce que devient cette dépense ({mg}) : charges du cabinet, cotisations, impôts et revenu. Cette colonne est estimée à partir des comptes des professions libérales ; elle n’est pas un revenu net."
         }
       ]
     },

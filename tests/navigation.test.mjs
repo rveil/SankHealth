@@ -505,7 +505,7 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       await page.goto(env.adresse + '?demo=3');
       await page.locator('.hf-carte-parcours').waitFor();
       await page.goto(env.adresse + '?demo=5');
-      await page.waitForFunction(() => new URLSearchParams(location.search).get('financeur') === 'menages');
+      await page.waitForFunction(() => new URLSearchParams(location.search).has('comparer'));
       await page.goBack();
       await page.waitForFunction(() => new URLSearchParams(location.search).get('etape') === '3');
       assert.equal(parametres().get('entite'), 'agg_es_pub');

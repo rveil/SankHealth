@@ -1,6 +1,7 @@
-// Lectures guidées : la démo (plusieurs étapes) et les questions d'« Explorer »
-// (une étape). La carte de lecture n'est pas modale : le diagramme reste
-// visible et manipulable.
+// Lectures guidées : la démo (plusieurs étapes), les parcours ciblés
+// (plusieurs étapes, proposés dans « Explorer », version 0.44.0) et les
+// questions d'« Explorer » (une étape). La carte de lecture n'est pas modale :
+// le diagramme reste visible et manipulable.
 
 import { Component } from 'preact';
 import { html } from './html.js';
@@ -18,6 +19,7 @@ export function variables(app) {
 
 export const lectures = app => (app.props.donnees.parcours ? app.props.donnees.parcours.parcours : []);
 export const questions = app => lectures(app).filter(p => p.type === 'question');
+export const parcoursGuides = app => lectures(app).filter(p => p.type === 'parcours');
 export const lectureCourante = app => lectures(app).find(p => p.id === app.state.parcours) || null;
 
 // Étape en cours de la démo (null pour une question ou hors lecture).
@@ -61,18 +63,21 @@ export function avancer(app, pas) {
 export function CarteParcours({ app }) {
   const S = app.state, p = lectureCourante(app);
   if (!p) return null;
-  const question = p.type === 'question';
+  const question = p.type === 'question', demo = p.type === 'demo';
   const i = Math.min(S.etape || 0, p.etapes.length - 1), etape = p.etapes[i], v = variables(app);
   const texte = texteEtape(etape, v);
-  // quitter la démo referme ce qu'elle a ouvert (fenêtre, menu) et rend les volets comme ils étaient
-  const quitter = () => app.setState({ parcours: null, etape: 0, ...(question ? {} : { panneau: null, menuPartager: false, ...(app.voletsAvantDemo || { voletAffichage: false, voletFiltres: false }) }) });
+  // quitter la démo referme ce qu'elle a ouvert (fenêtre, menu) et rend les volets comme ils étaient ;
+  // une question ou un parcours laisse la vue affichée
+  const quitter = () => app.setState({ parcours: null, etape: 0, ...(!demo ? {} : { panneau: null, menuPartager: false, ...(app.voletsAvantDemo || { voletAffichage: false, voletFiltres: false }) }) });
+  const etiquette = question ? 'Question' : `${demo ? p.titre : 'Parcours · ' + p.titre} · étape ${i + 1} sur ${p.etapes.length}`;
   return html`<section class="hf-carte-parcours" aria-labelledby="hf-carte-parcours-titre" aria-live="polite">
     <div class="hf-carte-tete">
-      <span class="type">${question ? 'Question' : `${p.titre} · étape ${i + 1} sur ${p.etapes.length}`}</span>
-      <button type="button" class="hf-fermer petit" onClick=${quitter} aria-label=${question ? 'Fermer la question' : 'Quitter la démo'}>×</button>
+      <span class="type">${etiquette}</span>
+      <button type="button" class="hf-fermer petit" onClick=${quitter} aria-label=${question ? 'Fermer la question' : demo ? 'Quitter la démo' : 'Quitter le parcours'}>×</button>
     </div>
     <h2 id="hf-carte-parcours-titre">${question ? p.titre : gabarit(etape.titre, v)}</h2>
     <p>${texte || 'Les données nécessaires à cette lecture ne sont pas disponibles pour l’année affichée.'}</p>
+    ${etape.liens ? html`<p class="hf-liens-etape">${etape.liens.map((l, k) => html`${k ? ' · ' : ''}<a href=${l.href}>${l.texte}</a>`)}</p>` : null}
     ${etape.commande ? html`<p class="hf-commande"><strong>À essayer :</strong> ${gabarit(etape.commande, v)}</p>` : null}
     ${question
       ? html`<div class="hf-carte-actions">

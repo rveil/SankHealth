@@ -46,7 +46,14 @@ export function variablesParcours(modele, donnees, annee) {
     const l = g.links.find(x => x.a === a && x.b === b), n = g.nodes[b];
     if (l && n) { v[nom] = fmt(l.value); v[nom + '_part'] = pct(l.value, n.value); }
   };
-  for (const f of ['secu', 'amc', 'menages']) flux(agr, f, 'agg_es_pub', 'hop_pub_' + f);
+  for (const f of ['secu', 'amc', 'menages']) { flux(agr, f, 'agg_es_pub', 'hop_pub_' + f); flux(agr, f, 'agg_med', 'med_' + f); }
+  // ONDAM : sous-objectif des soins de ville (somme de ses postes et de l'écart qui lui est rattaché,
+  // comme l'accolade du diagramme), écart « soins de ville hors CSBM », évolution depuis le début de la série
+  const ond = modele.buildGraph(annee, { perimetre: 'ondam' });
+  const ville = Object.values(ond.nodes).filter(n => n.so === 'so_ville');
+  if (ville.length) { const t = ville.reduce((s, n) => s + n.value, 0); v.so_ville = fmt(t); v.so_ville_part = pct(t, Y.ondam); }
+  if (ond.nodes.ecart_ondam_so_ville_reste) v.ecart_ville = fmt(ond.nodes.ecart_ondam_so_ville_reste.value);
+  v.ondam_debut = fmt(modele.YEARS[debut].ondam); v.evol_ondam_pct = pctEcart(Y.ondam / modele.YEARS[debut].ondam - 1);
   // indemnités journalières : montant publié (agrégat de l'année), et non une
   // valeur recalculée par la vue ONDAM (version 0.36.0)
   const ij = Y.enr.ij;
