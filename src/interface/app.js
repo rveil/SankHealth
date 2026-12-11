@@ -33,10 +33,11 @@ import { construireCsv } from '../export-csv.js';
 import { feuillesClasseur, construireJson } from '../export-donnees.js';
 import { construireClasseur } from './export-classeur.js';
 import { legendeDeLaVue } from '../legende.js';
+import { cran, empiler, precedent, etatDuCran } from '../pile-navigation.js';
 import { lireEtat, ecrireEtat, etatParDefaut, CHAMPS_ADRESSE, estMembre, detaillable, estMode, modesPossibles, estIntermediaire } from '../etat.js';
 import {
   VUE_ENSEMBLE, blocSelectionne, idFiche, etatSelection, etatModes, cibleModes, modesAffiches, intermediairesAffiches, etatIntermediaires,
-  cibleIntermediaires, etatIntermediairesDe, etatZoom, cheminDe, etatRemonter, etatNiveauSuperieur, etatOuverture, etatFermeture, blocDesFiltres, RETRAIT_FILTRE, zoomUtile,
+  cibleIntermediaires, etatIntermediairesDe, etatZoom, cheminDe, etatRemonter, etatClicVide, etatOuverture, etatFermeture, blocDesFiltres, RETRAIT_FILTRE, zoomUtile,
 } from '../navigation.js';
 import { etatEtape } from '../parcours.js';
 import { libelleFiltres, filtresActifs, grapheDeLaVue } from '../vue.js';
@@ -104,6 +105,16 @@ export class App extends Component {
     };
     this.importations = {};
     this.pointeurs = new Map();
+    // pile de navigation (src/pile-navigation.js), en mémoire seulement
+    this.pile = [];
+  }
+  // Avant chaque rendu : la pile suit les changements de cran, d'où qu'ils
+  // viennent (clic, clavier, « Explorer », historique du navigateur). Un autre
+  // périmètre, une lecture guidée ou le mode intégrable la vident.
+  componentWillUpdate(props, suivant) {
+    const S = this.state;
+    if (suivant.perimetre !== S.perimetre || suivant.parcours !== S.parcours || suivant.etape !== S.etape || suivant.integre !== S.integre) { this.pile = []; return; }
+    this.pile = empiler(this.pile, cran(S), cran(suivant));
   }
 
   // ---- État dans l'adresse ----
@@ -184,6 +195,9 @@ export class App extends Component {
     if (etat.profession) this.dernierFiltre = 'prof';
     this.setState({ activeFin: null, activeGroup: null, profession: '', ...etat, ...(etat.entite ? { ficheDepliee: true } : {}), hoverNode: null, yOver: {}, z: 1, px: 0, py: 0 });
   };
+  // Question proposée par une fiche (version 0.45.0) : la vue qui y répond, fiche
+  // ouverte ; les filtres sont retirés, comme pour une entrée d'« Explorer ».
+  ouvrirQuestion = etat => this.ouvrirEtat({ panneau: null, ...etat });
   // Bouton « i » d'un titre de colonne (version 0.24.0) : sa fenêtre.
   ouvrirColonne = colonne => this.setState({ panneau: 'colonne-' + colonne, hoverNode: null });
   // Bloc choisi dans la fenêtre d'un titre de colonne : zoomé (ou sélectionné
@@ -214,9 +228,8 @@ export class App extends Component {
     const S = this.state;
     return idFiche(S) ? null : blocDesFiltres(this.props.modele, S, this.dernierFiltre);
   }
-  // Croix de la fiche : fermer la fiche, c'est quitter la sélection (dans un
-  // zoom : la sélection intérieure, sinon le zoom ; pour le bloc d'un filtre,
-  // le filtre).
+  // Croix de la fiche : toujours la vue d'ensemble (sélection retirée, zoom
+  // annulé) ; pour le bloc d'un filtre, le filtre est retiré.
   fermerFiche = () => {
     const S = this.state, e = etatFermeture(S, this.filtreDeLaFiche());
     if (!e) return;
@@ -239,14 +252,38 @@ export class App extends Component {
     this.transitionZoom(null, false);
     this.setState({ ...etatRemonter(this.props.modele, this.state, id), hoverNode: null, yOver: {}, z: 1, px: 0, py: 0 });
   };
-  // Échap dans un zoom : un niveau plus haut ; au sommet, la sélection du bloc.
-  niveauSuperieur = () => {
-    const e = etatNiveauSuperieur(this.props.modele, this.state);
-    if (!e) return false;
-    this.transitionZoom(null, false);
-    this.setState({ ...e, hoverNode: null, yOver: {}, z: 1, px: 0, py: 0 });
+  // Clic dans le vide du diagramme et Échap : remonter le fil d'Ariane d'un
+  // cran (src/navigation.js, etatClicVide). Faux si rien n'est à remonter.
+  remonterUnCran = () => {
+    const S = this.state, e = etatClicVide(this.props.modele, S);
+    if (!e || S.integre) return false;
+    this.appliquerCran(e);
     return true;
   };
+  // « Retour » de la fiche : le cran précédent de la pile, zoom et sélection
+  // compris ; année, périmètre et filtres ne changent pas.
+  retour = () => {
+    const c = precedent(this.pile);
+    if (!c) return;
+    this.focusPanneau = true; // le bouton peut disparaître : le focus passe au titre de la fiche
+    this.appliquerCran(etatDuCran(c));
+  };
+  // Applique un changement de cran : transition de zoom si le niveau change,
+  // simple changement de sélection sinon.
+  appliquerCran(e) {
+    const S = this.state;
+    const memeNiveau = ['entite', 'isoler', 'detailler', 'modes', 'intermediaires'].every(k => e[k] === undefined || e[k] === S[k]);
+    if (memeNiveau) this.setState({ ...e, hoverNode: null });
+    else this.allerVers(e, null);
+  }
+  // Libellé du cran précédent (bouton « Retour » de la fiche).
+  libelleCran(c) {
+    if (!c || !c.entite) return 'vue d’ensemble';
+    const id = c.isoler && c.selection ? c.selection : c.entite;
+    const ch = cheminDe(this.props.modele, id);
+    const l = ch.length ? ch[ch.length - 1].libelle : null;
+    return l && l !== id ? l : 'vue précédente';
+  }
   // « Vue d'ensemble » : ni zoom ni sélection.
   vueEnsemble = () => {
     if (this.state.isoler) this.transitionZoom(null, false);
@@ -495,11 +532,19 @@ export class App extends Component {
   // Menu « Partager » : un appui en dehors le referme.
   onDehors = e => {
     this.noterPointeur(e);
-    if (this.state.menuPartager && !(e.target instanceof Element && e.target.closest('.hf-menu'))) this.setState({ menuPartager: false });
+    this.appuiFermeMenu = false;
+    if (this.state.menuPartager && !(e.target instanceof Element && e.target.closest('.hf-menu'))) { this.appuiFermeMenu = true; this.setState({ menuPartager: false }); }
   };
-  onBgClick = () => {
+  // Clic dans le vide du cadre du diagramme : remonte d'un cran le fil
+  // d'Ariane. Ne comptent pas : un glisser (déplacement de la vue, pincement),
+  // le second clic d'un double-clic (le panneau a pu déplacer le dessin sous le
+  // pointeur) ; un clic sur un libellé, un bouton, un flux, un bloc ou le
+  // panneau n'atteint pas le fond du dessin.
+  onBgClick = e => {
     if (this.dragged) { this.dragged = false; return; }
     this.setState({ hoverNode: null });
+    if ((e && e.detail > 1) || this.appuiFermeMenu) return; // second clic d'un double-clic ; clic qui referme le menu « Partager »
+    this.remonterUnCran();
   };
 
   // ---- Survol après un changement de niveau de zoom (version 0.29.0) ----
@@ -606,15 +651,12 @@ export class App extends Component {
     // fenêtre modale ouverte : les raccourcis sont suspendus ; le panneau de la
     // fiche et la fenêtre flottante de la démo ne les gênent pas
     const fenetre = !!S.panneau && !fenetreFlottante(this);
-    // Échap, par ordre : fenêtre, menu « Partager », la sélection dans le
-    // zoom, un niveau de zoom, la sélection, la présentation
+    // Échap, par ordre : fenêtre, menu « Partager », un cran du fil d'Ariane
+    // (comme un clic dans le vide), la présentation
     if (e.key === 'Escape') {
       if (S.panneau) this.fermer();
       else if (S.menuPartager) this.setState({ menuPartager: false });
-      else if (S.isoler && S.entite && S.selection) this.deselectionner();
-      else if (S.isoler && S.entite) this.niveauSuperieur();
-      else if (S.entite) this.deselectionner();
-      else if (S.presentation) this.basculerPresentation(false);
+      else if (!this.remonterUnCran() && S.presentation) this.basculerPresentation(false);
       return;
     }
     const libre = !fenetre && !e.ctrlKey && !e.metaKey && !e.altKey && !SAISIE.test((e.target && e.target.tagName) || '');
@@ -1124,7 +1166,7 @@ export class App extends Component {
           </div>
           ${S.parcours || fiche ? html`<div class=${'hf-cote' + (S.parcours && fiche ? ' double' : '')}>
             ${S.parcours ? html`<${CarteParcours} app=${this} />` : null}
-            <${Fiche} fiche=${fiche} fermer=${this.fermerFiche} app=${this}
+            <${Fiche} fiche=${fiche} fermer=${this.fermerFiche} app=${this} retour=${precedent(this.pile) ? { libelle: this.libelleCran(precedent(this.pile)), action: this.retour } : null}
               filtre=${filtreFiche ? filtreFiche.cle : null} repliee=${ficheRepliee} deplier=${() => this.setState({ ficheDepliee: !S.ficheDepliee })} />
           </div>` : null}
         </div>

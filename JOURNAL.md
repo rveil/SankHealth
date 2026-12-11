@@ -2,6 +2,18 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.45.0 — 11 décembre 2026
+
+Navigation, Explorer, démo et parcours guidés (lot 3, `docs/lots/lot-3-explorer.md`) ; cadrage du bandeau enrichi (lot 6, documentation). Totaux et montants inchangés.
+
+- **Navigation** : le fil d’Ariane est une pile, chaque zoom et chaque sélection y ajoutent un cran. La croix de la fiche revient toujours à la vue d’ensemble ; le bouton « ← Retour » de la fiche revient au cran précédent (zoom et fiche compris ; année, périmètre et filtres inchangés). Un clic sur un autre bloc bascule la sélection ; un clic dans le vide du diagramme, comme Échap, remonte d’un cran. Un libellé de bloc se clique comme son bloc.
+- **Explorer** : filtre par montant (flux d’au moins X Md€ de l’année et du périmètre affichés) ; quinze questions avec formulations et réponse directe tirée des données, retrouvées par une phrase tapée dans la recherche ; deux à quatre questions proposées par la fiche de chaque bloc, d’après sa nature et ses voisins.
+- **Démo et parcours** : démo ramenée à six étapes (l’ONDAM et ses écarts en quatrième, renvois vers « Écarts et incohérences », « Sources et méthodes » et le Guide) ; explications d’interface passées dans le Guide ; nouveau type « parcours » avec « Pilotage de l’ONDAM » et « Les médecins libéraux en négociation », proposés dans Explorer. Captures de la démo régénérées.
+- **Données** : `parcours.json` (formulations, réponses, liens, parcours), `recherche.json` (`noms_questions`) ; treize gabarits ajoutés ; les nœuds d’écart de l’ONDAM sont conservés par l’adresse.
+- **Bandeau enrichi (lot 6, phase 1)** : note `docs/recherche/bandeau.md`, maquette et brief de la phase 2 ; choix de l’auteur inscrits ; raison du report de la comparaison internationale corrigée dans `docs/arbitrages.md` (la DCSi est l’agrégat international du SHA).
+- **Tests** : règles de la pile, chaque geste dans le navigateur (souris, clavier, doigt), seuil exact, montant de chaque question égal au graphe, deux à quatre questions par bloc, parcours, accessibilité des nouveaux écrans.
+- **À valider par l’auteur** : au sommet d’un zoom, le clic dans le vide et Échap reviennent à la vue d’ensemble ; « ← Retour » affiché même quand le cran précédent est la vue d’ensemble (doublon de la croix) ; filtre « au moins X » ; textes des quinze questions, de leurs formulations et des deux parcours (surtout les phrases sur les médecins généralistes et sur le « reste » des soins de ville).
+
 ## 0.44.0 — 11 décembre 2026
 
 Licences du site (décision de l’auteur du 11 décembre 2026).

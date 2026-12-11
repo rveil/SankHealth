@@ -212,6 +212,7 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
   .hf-root.avec-parcours .hf-fenetre.hf-panneau { left: 8px; right: 8px; top: 8px; max-height: calc(55vh - 16px); }
 }
 .hf-outil.hf-zoomer { border-color: var(--accent); color: var(--accent); font-weight: 700; }
+.hf-outil.hf-retour { font-weight: 600; }
 /* Transition de zoom : calque décoratif, copie du dessin précédent */
 .hf-transition { position: absolute; z-index: 5; pointer-events: none; overflow: hidden; }
 .hf-transition svg { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -736,3 +737,26 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
 .hf-croissance, .hf-prix-volume { margin-top: 14px; }
 .hf-prix-volume-table tbody th { text-align: left; }
 .hf-trait-ecart { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+/* Questions proposées par la fiche d'un bloc (version 0.45.0) */
+.hf-questions-noeud { margin: 12px 0 4px; }
+.hf-questions-noeud ul { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.hf-questions-noeud .hf-question-noeud, .hf-questions-noeud a {
+  display: block; width: 100%; box-sizing: border-box; text-align: left; font: inherit; font-size: 13px; line-height: 1.4;
+  padding: 7px 10px; min-height: 36px; color: var(--accent); background: transparent; border: 1px solid var(--accent); border-radius: 6px; cursor: pointer; text-decoration: none;
+}
+.hf-questions-noeud .hf-question-noeud:hover, .hf-questions-noeud a:hover { background: var(--accentSoft); }
+
+/* Explorer : filtre par montant et réponse directe des questions (version 0.45.0) */
+.hf-seuil { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-top: 8px; }
+.hf-seuil label { font-size: 12.5px; font-weight: 600; }
+.hf-seuil input { width: 6em; font: inherit; font-size: 14px; padding: 5px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); }
+.hf-seuil input[aria-invalid="true"] { border-color: var(--accent); outline: 1px solid var(--accent); }
+.hf-explorer-ligne.question .reponse { display: block; font-size: 13px; line-height: 1.45; color: var(--ink); font-weight: 400; margin: 2px 0; }
+.hf-explorer-ligne.flux { display: grid; grid-template-columns: 1fr auto 8.5em; gap: 4px 12px; align-items: baseline; padding: 6px 12px; border-bottom: 1px solid var(--line); font-size: 13.5px; }
+.hf-explorer-ligne.flux .nom button { display: inline; width: auto; padding: 2px 4px; border: 0; background: transparent; color: var(--accent); font: inherit; text-align: left; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.hf-explorer-ligne.flux .nom button:hover { background: var(--bg2); }
+@media (max-width: 560px) { .hf-explorer-ligne.flux { grid-template-columns: 1fr auto; } .hf-explorer-ligne.flux .part { grid-column: 1 / -1; text-align: left; } }
+
+.hf-liens-etape { margin: 6px 0 0; font-size: 13px; }
+.hf-liens-etape a { color: var(--accent); }

@@ -1,5 +1,5 @@
 {
-  "description": "Synonymes et termes courants de la recherche (« Explorer ») : chaque entrée relie des termes à une ou plusieurs entités (identifiants de nœuds, « perimetre.<id> » pour un périmètre, « profession.<id> » pour une profession). Pas de chiffre.",
+  "description": "Synonymes et termes courants de la recherche (« Explorer ») : chaque entrée relie des termes à une ou plusieurs entités (identifiants de nœuds, « perimetre.<id> » pour un périmètre, « profession.<id> » pour une profession). Pas de chiffre. « noms_questions » donne, pour un bloc, son complément du nom (« de ») et son sujet ou objet (« le »), pour accorder les questions proposées par sa fiche (src/questions-noeud.js) ; la clé « id@perimetre » vaut pour un seul périmètre ; un bloc sans entrée est cité entre guillemets.",
   "synonymes": [
     {"termes": ["kiné", "kinés", "kinésithérapeute", "kinésithérapie", "MK", "rééducation"], "entites": ["mk", "profession.kines"]},
     {"termes": ["mutuelle", "mutuelles", "complémentaire", "complémentaires santé", "AMC", "OC", "assureurs", "institutions de prévoyance"], "entites": ["amc"]},
@@ -124,5 +124,43 @@
     {"termes": ["honoraires de dispensation", "dispensation", "honoraire pharmacien"], "entites": ["mode.pharmacies.dispensation"]},
     {"termes": ["garde ambulancière", "TUPH", "transports urgents"], "entites": ["mode.transports.garde"]},
     {"termes": ["modes de rémunération", "mode de rémunération", "paiement à l’acte", "contrats et assimilés"], "entites": ["mode.mg.honoraires"]}
-  ]
+  ],
+  "noms_questions": {
+    "secu": {"de": "de la Sécurité sociale, de l’État et des collectivités", "le": "la Sécurité sociale, l’État et les collectivités"},
+    "secu@ondam": {"de": "des régimes obligatoires d’assurance maladie", "le": "les régimes obligatoires d’assurance maladie"},
+    "amc": {"de": "des organismes complémentaires", "le": "les organismes complémentaires"},
+    "menages": {"de": "des ménages", "le": "les ménages"},
+    "entreprises": {"de": "des entreprises (médecine du travail)", "le": "les entreprises (médecine du travail)"},
+    "centrales": {"de": "des achats de biens médicaux des établissements", "le": "les achats de biens médicaux des établissements"},
+    "grossistes": {"de": "des grossistes-répartiteurs", "le": "les grossistes-répartiteurs"},
+    "agg_es_pub": {"de": "des hôpitaux publics", "le": "les hôpitaux publics"},
+    "agg_es_pub@ondam": {"de": "des établissements publics et ESPIC", "le": "les établissements publics et ESPIC"},
+    "agg_espic": {"de": "des établissements privés non lucratifs (ESPIC)", "le": "les établissements privés non lucratifs (ESPIC)"},
+    "agg_es_priv": {"de": "des cliniques privées", "le": "les cliniques privées"},
+    "agg_es_priv@ondam": {"de": "des établissements privés", "le": "les établissements privés"},
+    "agg_med": {"de": "des médecins libéraux", "le": "les médecins libéraux"},
+    "agg_paramed": {"de": "des autres professionnels de santé de ville", "le": "les autres professionnels de santé de ville"},
+    "agg_paramed@ondam": {"de": "des autres professionnels de santé libéraux", "le": "les autres professionnels de santé libéraux"},
+    "agg_exercice_coordonne": {"de": "des structures d’exercice coordonné", "le": "les structures d’exercice coordonné"},
+    "agg_biologie": {"de": "des laboratoires de biologie", "le": "les laboratoires de biologie"},
+    "agg_transport": {"de": "des transports sanitaires", "le": "les transports sanitaires"},
+    "agg_pharma": {"de": "des pharmacies", "le": "les pharmacies"},
+    "agg_pharma@ondam": {"de": "des médicaments d’officine", "le": "les médicaments d’officine"},
+    "agg_biens": {"de": "de l’optique et des dispositifs médicaux", "le": "l’optique et les dispositifs médicaux"},
+    "sld": {"de": "des soins de longue durée", "le": "les soins de longue durée"},
+    "prevention": {"de": "de la prévention institutionnelle", "le": "la prévention institutionnelle"},
+    "gestion": {"de": "de la gouvernance du système de santé", "le": "la gouvernance du système de santé"},
+    "agg_salaires": {"de": "des salaires", "le": "les salaires"},
+    "agg_revenus": {"de": "des revenus libéraux", "le": "les revenus libéraux"},
+    "agg_charges": {"de": "des charges externes", "le": "les charges externes"},
+    "agg_biens_dest": {"de": "des biens et des importations", "le": "les biens et les importations"},
+    "agg_prelev": {"de": "des prélèvements obligatoires", "le": "les prélèvements obligatoires"},
+    "agg_autres": {"de": "des amortissements et du résultat", "le": "les amortissements et le résultat"},
+    "ij": {"de": "des indemnités journalières", "le": "les indemnités journalières"},
+    "ecart_ondam_so_ville_reste": {"de": "des soins de ville hors CSBM", "le": "les soins de ville hors CSBM"},
+    "ecart_ondam_so_etab_depasse": {"de": "du déficit hospitalier et des autres écarts", "le": "le déficit hospitalier et les autres écarts"},
+    "mediso": {"de": "du secteur médico-social", "le": "le secteur médico-social"},
+    "fir": {"de": "du fonds d’intervention régional et du soutien à l’investissement", "le": "le fonds d’intervention régional et le soutien à l’investissement"},
+    "autres_ondam": {"de": "des autres prises en charge", "le": "les autres prises en charge"}
+  }
 }

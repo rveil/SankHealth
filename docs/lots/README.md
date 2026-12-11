@@ -10,6 +10,7 @@ Feuille de route issue des propositions de l'auteur (8 décembre 2026), après i
 | 4. Par spécialité | `lot-4-specialites.md` | `claude/lot-specialites` | Opus, high | En parallèle (note d'abord) |
 | 5. Pathologies | `lot-5-pathologies.md` | `claude/lot-pathologies` | Opus, high | En parallèle (note d'abord) |
 | D. Prise en main et usages | `lot-d-prise-en-main.md` | `claude/prise-en-main` | Opus, medium | En parallèle (note seulement) |
+| 6. Bandeau enrichi (décidé le 11 décembre) | `lot-6-bandeau.md` | `claude/lot-bandeau` | Opus, high | Note d’abord ; interface après le lot 5 |
 
 Les lots 1 à 3 touchent les mêmes fichiers d'interface (`src/interface/`) : ils sont enchaînés, pas parallèles.
 

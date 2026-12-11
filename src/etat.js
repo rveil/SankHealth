@@ -121,6 +121,8 @@ export function identifiantsConnus(modele) {
     ...modele.DESTINATIONS.map(d => d.id), ...modele.AGG_DEST.map(d => d.id),
     ...modele.SO.flatMap(s => s.postes),
     ...PERIMETRES.map(p => 'perimetre.' + p),
+    // nœuds d'écart de la vue ONDAM (ancrage dans l'adresse des étapes des parcours, version 0.45.0)
+    modele.ID_ECART_ONDAM, ...modele.SO.flatMap(so => ['reste', 'depasse'].map(sens => `ecart_ondam_${so.id}_${sens}`)),
     ...(modele.NIVEAUX ? Object.keys(modele.NIVEAUX.MEMBRES) : []),
     ...(modele.MODES ? Object.keys(modele.MODES.MODES) : []),
     ...(modele.FINANCEURS_NIV ? Object.keys(modele.FINANCEURS_NIV.NOEUDS) : []),
