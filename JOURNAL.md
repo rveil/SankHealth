@@ -2,6 +2,17 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.47.3 — 11 décembre 2026
+
+Corrections des parcours et d’Explorer (suites du contrôle du 11 décembre 2026).
+
+- **Année de départ** : en 2021, la démo, le parcours ONDAM et la question sur l’évolution affichent un texte de repli au lieu d’une évolution « entre 2021 et 2021 ».
+- **Textes** : démo (totaux de la CSBM, « quatre cases » avec la vue Pathologies), parcours ONDAM (« Les écarts avec la CSBM »), réponse « au-delà des soins » complétée de la gouvernance (la DCSi se reconstitue chaque année).
+- **Fil d’Ariane** : libellés lisibles, y compris pour les écarts de la vue ONDAM.
+- **Recherche par phrase** plus tolérante (singulier et pluriel, nombres ignorés, deux tiers des mots suffisent).
+- **Quatre questions nouvelles** : taux de prise en charge par offreur, reste à charge par habitant, poids dans le PIB, indemnités journalières (hors dépenses de crise).
+- **À valider par l’auteur** : textes de repli de l’année de départ ; phrase de la démo sur le quatrième périmètre.
+
 ## 0.47.2 — 11 décembre 2026
 
 Corrections du code (suites de la revue du 11 décembre 2026).
