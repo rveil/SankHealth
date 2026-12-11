@@ -2,6 +2,10 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.45.2 — 11 décembre 2026
+
+- **Navigation** : le bouton « ← Retour » de la fiche n’apparaît plus quand le cran précédent est la vue d’ensemble, où il doublait la croix (décision de l’auteur). Échap vaut un clic dans le vide (validé) ; questions proposées dans les fiches validées en l’état.
+
 ## 0.45.1 — 11 décembre 2026
 
 Licences : compatibilité avec les conditions des sources et rédaction des mentions (vérification demandée par l’auteur).
