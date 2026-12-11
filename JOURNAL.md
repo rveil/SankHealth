@@ -2,6 +2,17 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.47.0 — 11 décembre 2026
+
+Bandeau enrichi (lot 6, `docs/lots/lot-6-bandeau.md`).
+
+- **Ratios** : sous la CSBM, l’ONDAM et la DCSi, part du PIB et montant par habitant (statut « calculé »).
+- **Fenêtres « i »** sur les six tuiles : définition, usages, champ (ce qui est compris ou non), graphique de contexte et sources ; schéma de l’emboîtement de la CSBM, de l’ONDAM et de la DCSi (chaque barre égale son agrégat publié, aucun écart réparti).
+- **Graphiques de contexte** : financement de la CSBM ; dépenses publiques par fonction (Insee), l’ONDAM cité à côté avec la mention de champ ; dépense courante de santé en part du PIB, France, Union européenne et six pays (DREES, d’après l’OCDE, Eurostat et l’OMS) ; primes et reste à charge selon le niveau de vie (DREES, Ines-Omar 2023) ; solde des échanges de produits de santé (pharmacie, dispositifs) à côté du solde total, 2000, 2010 et 2011 à 2025 (douanes) ; rapprochement de la cartographie des pathologies. Chaque graphique a sa description et son tableau de données.
+- **Données** : `data/contexte.json` et extraits dans `sources/` ; raison du report de la comparaison internationale corrigée dans `docs/arbitrages.md`.
+- **Tests** : bouclage du schéma, transcription des extraits, textes sans chiffre, fenêtres à quatre tailles, clavier, Échap et retour du focus, axe-core dans les deux habillages.
+- **À valider par l’auteur** : au téléphone, la ligne de ratios remplace le sous-titre des agrégats (repris dans la fenêtre) ; plafond de commandes visibles à l’arrivée relevé de 22 à 28 (les six « i ») ; valeurs de la DREES lues sur les graphiques des PDF (fiche 29, reste à charge en part du revenu), statut « calculé », à remplacer par les tableurs dès leur publication.
+
 ## 0.46.0 — 11 décembre 2026
 
 Vue « Pathologies », quatrième périmètre (lot 5, `docs/recherche/pathologies.md`).
