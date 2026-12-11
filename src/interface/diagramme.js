@@ -14,6 +14,7 @@ import { grapheDeLaVue } from '../vue.js';
 import { comparer } from '../comparaison.js';
 
 const POLICE = "'Public Sans',sans-serif";
+const PLANCHER_TEXTE = 10; // px à l'écran
 
 // Mesure d'un texte (canevas hors écran) et ajustement d'un libellé à la place
 // disponible jusqu'à la colonne suivante : forme courte s'il en existe une,
@@ -41,7 +42,14 @@ export function rendreDiagramme(app) {
   // vue « Pathologies » (version 0.46.0) : trois colonnes, groupes › grands postes › postes, tous les flux dessinés
   const pathos = S.perimetre === 'pathologies';
   const ondamMode = S.perimetre !== 'csbm' && !pathos;
-  const { W, H } = app.taille();
+  const { W, H, Vw, Vh, e } = app.taille();
+  // Plancher de lisibilité (version 0.48.0) : aucun texte du dessin ne passe
+  // sous 10 px à l'écran. F agrandit tailles et interlignes quand le dessin
+  // est réduit (e < 0,95) ; il vaut 1 sur grand écran. Au toucher, la zone
+  // des titres de colonnes est assez haute pour des cibles de 44 px.
+  const F = Math.max(1, PLANCHER_TEXTE / (10.5 * e));
+  const tactile = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
+  const padY = Math.round(tactile ? Math.max(26 * F, 46 / e) : 26 * F);
   // graphe de la vue : niveau de détail effectif, filtres (lot 3)
   const vue = grapheDeLaVue(modele, S);
   const det = vue.detail;
@@ -49,7 +57,7 @@ export function rendreDiagramme(app) {
   // en unités du dessin quand celui-ci est réduit, pour aligner le diagramme
   // sur les bandes au-dessus ; marge droite : la place des libellés de la
   // dernière colonne, et des accolades quand les destinations sont détaillées
-  const padL = Math.min(60, (S.marge || 24) * (S.Wc > 0 ? W / S.Wc : 1));
+  const padL = Math.min(60, (S.marge || 24) / e);
   // Colonnes à place fixe (version 0.23.0), affichées ou non : en CSBM, cinq
   // colonnes équidistantes (financeurs, modes de rémunération, offreurs,
   // intermédiaires, destinations) ; en DCSi, trois (financeurs, modes,
@@ -57,7 +65,7 @@ export function rendreDiagramme(app) {
   // sous-objectifs. La marge droite ne dépend plus du détail des destinations.
   const positions = S.perimetre === 'csbm' ? { 0: 0, 0.5: 0.25, 1: 0.5, 2: 0.75, 3: 1 }
     : isOndam ? { 0: 0, 1: 1 / 3 } : pathos ? { 0: 0, 1: 0.5, 2: 1 } : { 0: 0, 0.5: 0.5, 1: 1 };
-  const dims = { w: W, h: H, padL, padR: pathos ? 300 : 322, padY: 26, nodeW: 13, gap: pathos ? 4 : 5, groupGap: isOndam ? 44 : 16, positions, intermediairesHorsFlux: !pathos };
+  const dims = { w: W, h: H, padL, padR: pathos ? 300 : 322, padY, nodeW: 13, gap: pathos ? 4 : 5, groupGap: isOndam ? 44 : 16, positions, intermediairesHorsFlux: !pathos };
   const g = computeGraph(vue.graphe, dims, S.yOver, modele.GROUPS);
   app.vue = vue;
   app.graph = g;
@@ -110,8 +118,8 @@ export function rendreDiagramme(app) {
     let hautSuivant = Infinity;
     for (let i = arr.length - 1; i >= 0; i--) {
       const n = arr[i], cy = n.y + n.h / 2;
-      deuxLignes[n.id] = n.h > (n.col === 0.5 ? 24 : 9) && n.kind !== 'ecart' && cy + 13 <= hautSuivant + 1;
-      hautSuivant = (deuxLignes[n.id] ? cy - 1 : cy + 3) - 10;
+      deuxLignes[n.id] = n.h > (n.col === 0.5 ? 24 : 9) * F && n.kind !== 'ecart' && cy + 13 * F <= hautSuivant + 1;
+      hautSuivant = (deuxLignes[n.id] ? cy - F : cy + 3 * F) - 10 * F;
     }
   });
   // Libellés serrés (petits nœuds d'une colonne détaillée) : un libellé qui
@@ -127,8 +135,8 @@ export function rendreDiagramme(app) {
     arr.filter(n => !sansLibelle(n)).sort((a, b) => (b.kind === 'ecart') - (a.kind === 'ecart') || b.value - a.value).forEach(n => {
       const cy = n.y + n.h / 2;
       const libre = (haut, bas) => !places.some(p => haut < p.bas - 0.5 && p.haut < bas - 0.5);
-      if (deuxLignes[n.id] && libre(cy - 10.5, cy + 13.5)) places.push({ haut: cy - 10.5, bas: cy + 13.5 });
-      else if (libre(cy - 6.5, cy + 5.5)) { deuxLignes[n.id] = false; places.push({ haut: cy - 6.5, bas: cy + 5.5 }); }
+      if (deuxLignes[n.id] && libre(cy - 10.5 * F, cy + 13.5 * F)) places.push({ haut: cy - 10.5 * F, bas: cy + 13.5 * F });
+      else if (libre(cy - 6.5 * F, cy + 5.5 * F)) { deuxLignes[n.id] = false; places.push({ haut: cy - 6.5 * F, bas: cy + 5.5 * F }); }
       else masque[n.id] = true;
     });
   });
@@ -160,22 +168,22 @@ export function rendreDiagramme(app) {
     const lc = { 'font-family': POLICE, 'paint-order': 'stroke', stroke: P.halo, 'stroke-width': 3, 'stroke-linejoin': 'round', style: 'cursor: pointer; transition: opacity .2s', opacity: dimv,
       onPointerDown: app.onNodeDown(n.id), onClick: app.onNodeClick(n.id) };
     const cy = n.y + n.h / 2, big = deuxLignes[n.id];
-    const taille = n.col === 0 && !ecart ? 12.5 : 11.5, poids = n.col === 0 && !ecart ? 700 : 600;
+    const taille = (n.col === 0 && !ecart ? 12.5 : 11.5) * F, poids = n.col === 0 && !ecart ? 700 : 600;
     const txt0 = n.kind === 'dest' ? tronquer(n.label, 30) : n.label;
     const xTexte = n.x + n.w + 6;
     // nœud d'écart (version 0.38.0) : libellé ajusté lui aussi, place du montant déduite
     const txt = ecart
-      ? ajusterLibelle(txt0, taille, poids, limiteDroite(n) - xTexte - largeurTexte(' · ' + fmt(n.value), 10.5, poids), n.court)
+      ? ajusterLibelle(txt0, taille, poids, limiteDroite(n) - xTexte - largeurTexte(' · ' + fmt(n.value), 10.5 * F, poids), n.court)
       : ajusterLibelle(txt0, taille, poids, limiteDroite(n) - xTexte, financeursCourts[n.id] || n.court);
     // nœud d'écart : libellé et montant sur une seule ligne, pour rester dans
     // l'emprise du nœud (souvent placé en bas de colonne)
-    const valeurEcart = ecart ? html`<tspan font-style="normal" font-size="10.5">${' · ' + fmt(n.value)}</tspan>` : null;
+    const valeurEcart = ecart ? html`<tspan font-style="normal" font-size=${10.5 * F}>${' · ' + fmt(n.value)}</tspan>` : null;
     // vue ONDAM : un poste seul dans son sous-objectif n'est pas libellé, le
     // libellé du sous-objectif (accolade) suffit et ne doit pas le chevaucher
     const soSeul = sansLibelle(n) || (masque[n.id] && hov !== n.id);
     obstacles.push({ x0: n.x, x1: n.x + n.w, y0: n.y, y1: n.y + n.h });
-    if (!soSeul) obstacles.push(boiteTexte(xTexte, big ? cy - 1 : cy + 3, typeof txt === 'string' ? txt + (ecart ? ' · ' + fmt(n.value) : '') : String(txt), taille, poids));
-    if (!soSeul) libelles.push(html`<text key=${'l' + n.id} data-col=${n.col} data-libelle-de=${n.id} x=${xTexte} y=${big ? cy - 1 : cy + 3} text-anchor="start"
+    if (!soSeul) obstacles.push(boiteTexte(xTexte, big ? cy - F : cy + 3 * F, typeof txt === 'string' ? txt + (ecart ? ' · ' + fmt(n.value) : '') : String(txt), taille, poids));
+    if (!soSeul) libelles.push(html`<text key=${'l' + n.id} data-col=${n.col} data-libelle-de=${n.id} x=${xTexte} y=${big ? cy - F : cy + 3 * F} text-anchor="start"
       font-size=${taille} font-weight=${poids}
       font-style=${ecart ? 'italic' : null} fill=${ecart ? P.muted : P.ink} ...${lc}>${txt}${valeurEcart}</text>`);
     // montant du nœud : toujours si sa colonne est agrégée, au survol seulement
@@ -184,8 +192,8 @@ export function rendreDiagramme(app) {
     const colDetailed = (n.kind === 'financeur' && det.fin && !vue.filtres.entite) || (n.kind === 'acteur' && det.off && !vue.filtres.entite) || (n.kind === 'dest' && det.dest);
     const showVal = isOndam || ecart ? false : (!colDetailed || hov === n.id);
     if (showVal && !soSeul && (big || hov === n.id)) {
-      obstacles.push(boiteTexte(n.x + n.w + 6, cy + 11, fmt(n.value) + ecartNoeud(n), 10.5, 600));
-      libelles.push(html`<text key=${'v' + n.id} data-col=${n.col} data-montant-de=${n.id} x=${n.x + n.w + 6} y=${cy + 11} text-anchor="start" font-size="10.5" font-weight="600" fill=${P.muted} ...${lc}>${fmt(n.value) + ecartNoeud(n)}</text>`);
+      obstacles.push(boiteTexte(n.x + n.w + 6, cy + 11 * F, fmt(n.value) + ecartNoeud(n), 10.5 * F, 600));
+      libelles.push(html`<text key=${'v' + n.id} data-col=${n.col} data-montant-de=${n.id} x=${n.x + n.w + 6} y=${cy + 11 * F} text-anchor="start" font-size=${10.5 * F} font-weight="600" fill=${P.muted} ...${lc}>${fmt(n.value) + ecartNoeud(n)}</text>`);
     }
   });
 
@@ -202,8 +210,8 @@ export function rendreDiagramme(app) {
       const col = app.nodeColor(arr[0]);
       const ym = (y0 + y1) / 2;
       accolades.push(html`<path key=${'ob' + so.id} d=${bracePath(xB, y0 + 1, y1 - 1, 11)} fill="none" stroke=${col} stroke-width="1.8" opacity="0.85" />`);
-      accolades.push(html`<text key=${'obt' + so.id} x=${xB + 20} y=${ym - 2} text-anchor="start" font-size="14" font-weight="700" fill=${lisible(col)} font-family=${POLICE}>${so.libelle}</text>`);
-      accolades.push(html`<text key=${'obv' + so.id} x=${xB + 20} y=${ym + 14} text-anchor="start" font-size="12" font-weight="600" fill=${P.muted} font-family=${POLICE}>${'≈ ' + fmt(total)}</text>`);
+      accolades.push(html`<text key=${'obt' + so.id} x=${xB + 20} y=${ym - 2 * F} text-anchor="start" font-size=${14 * F} font-weight="700" fill=${lisible(col)} font-family=${POLICE}>${so.libelle}</text>`);
+      accolades.push(html`<text key=${'obv' + so.id} x=${xB + 20} y=${ym + 14 * F} text-anchor="start" font-size=${12 * F} font-weight="600" fill=${P.muted} font-family=${POLICE}>${'≈ ' + fmt(total)}</text>`);
     });
   } else {
     const xB = dims.w - 148;
@@ -211,8 +219,8 @@ export function rendreDiagramme(app) {
       if (gr.count < 2) return;
       const ym = (gr.y0 + gr.y1) / 2;
       accolades.push(html`<path key=${'br' + gr.group} d=${bracePath(xB, gr.y0 + 1, gr.y1 - 1, 9)} fill="none" stroke=${gr.color} stroke-width="1.6" opacity="0.8" />`);
-      accolades.push(html`<text key=${'brt' + gr.group} x=${xB + 16} y=${ym - 3} text-anchor="start" font-size="12.5" font-weight="700" fill=${lisible(gr.color)} font-family=${POLICE}>${gr.label}</text>`);
-      accolades.push(html`<text key=${'brv' + gr.group} x=${xB + 16} y=${ym + 11} text-anchor="start" font-size="10.5" font-weight="600" fill=${P.muted} font-family=${POLICE}>${fmt(gr.total)}</text>`);
+      accolades.push(html`<text key=${'brt' + gr.group} x=${xB + 16} y=${ym - 3 * F} text-anchor="start" font-size=${12.5 * F} font-weight="700" fill=${lisible(gr.color)} font-family=${POLICE}>${gr.label}</text>`);
+      accolades.push(html`<text key=${'brv' + gr.group} x=${xB + 16} y=${ym + 11 * F} text-anchor="start" font-size=${10.5 * F} font-weight="600" fill=${P.muted} font-family=${POLICE}>${fmt(gr.total)}</text>`);
     });
   }
 
@@ -220,10 +228,10 @@ export function rendreDiagramme(app) {
   const col1Cap = S.perimetre === 'csbm' ? 'OFFREURS DE SOINS' : 'POSTES DE DÉPENSES';
   const capT = pathos ? ['GROUPES DE PATHOLOGIES', 'GRANDS POSTES', 'POSTES', ''] : ondamMode ? ['FINANCEURS', col1Cap, '', ''] : ['FINANCEURS', col1Cap, null, 'DESTINATIONS'];
   const capCols = pathos ? [0, 1, 2] : ondamMode ? [0, 1] : [0, 1, 3];
-  const cap = (key, x, anchor, texte) => html`<text key=${key} x=${x} y="13" text-anchor=${anchor} font-size="10.5" font-weight="700" letter-spacing="0.1em" fill=${P.muted} font-family=${POLICE}>${texte}</text>`;
+  const cap = (key, x, anchor, texte) => html`<text key=${key} x=${x} y=${13 * F} text-anchor=${anchor} font-size=${10.5 * F} font-weight="700" letter-spacing="0.1em" fill=${P.muted} font-family=${POLICE}>${texte}</text>`;
   // largeur d'un titre (lettres espacées de 0,1 em)
-  const largeurTitre = t => largeurTexte(t, 10.5, 700) + t.length * 1.05;
-  const INFO = 20; // place du bouton « i » à droite d'un titre
+  const largeurTitre = t => largeurTexte(t, 10.5 * F, 700) + t.length * 1.05 * F;
+  const INFO = 20 * F; // place du bouton « i » à droite d'un titre
   // chaque titre part du bord gauche de sa colonne de nœuds ; s'il manque de
   // place avant le titre suivant (petits écrans), sa forme courte
   const xSuivant = c => pathos ? (c < 2 ? g.colX(c + 1) : Infinity)
@@ -249,11 +257,11 @@ export function rendreDiagramme(app) {
     infos.push({ x, el: html`<g key=${'info' + colonne} class="hf-info-col" data-info=${colonne} role="button" tabindex="0" aria-label=${libelle}
         onClick=${ouvrir} onKeyDown=${clavier} style=${{ cursor: 'pointer' }}>
       <title>${libelle}</title>
-      <rect x=${x} y="0" width="18" height="19" fill="transparent" />
-      <circle cx=${x + 9} cy="9.5" r="6.5" fill=${P.bg} stroke=${P.accent} stroke-width="1.2" />
+      <rect x=${x + 9 - Math.max(9, (tactile ? 22 : 12) / e)} y="0" width=${2 * Math.max(9, (tactile ? 22 : 12) / e)} height=${padY - 2} fill="transparent" />
+      <circle cx=${x + 9} cy=${9.5 * F} r=${6.5 * F} fill=${P.bg} stroke=${P.accent} stroke-width="1.2" />
       ${signe === 'i'
-        ? html`<text x=${x + 9} y="13" text-anchor="middle" font-size="10" font-weight="700" font-style="italic" font-family="Georgia, 'Times New Roman', serif" fill=${P.accent}>i</text>`
-        : html`<text x=${x + 9} y="13" text-anchor="middle" font-size="10" font-weight="700" fill=${P.accent}>${signe}</text>`}
+        ? html`<text x=${x + 9} y=${13 * F} text-anchor="middle" font-size=${10.5 * F} font-weight="700" font-style="italic" font-family="Georgia, 'Times New Roman', serif" fill=${P.accent}>i</text>`
+        : html`<text x=${x + 9} y=${13 * F} text-anchor="middle" font-size=${10.5 * F} font-weight="700" fill=${P.accent}>${signe}</text>`}
     </g>` });
   };
   const LIBELLES_INFO = {
@@ -276,9 +284,10 @@ export function rendreDiagramme(app) {
         aria-disabled=${grise ? 'true' : 'false'} aria-pressed=${enfonce ? 'true' : 'false'} aria-label=${libelle}
         onClick=${grise ? null : activer} onKeyDown=${clavier} style=${{ cursor: grise ? 'default' : 'pointer' }}>
       <title>${titre}</title>
-      <rect data-entete-fond="" x=${x - 6} y="1" width=${w} height="17" rx="8.5" fill=${enfonce ? P.accent : grise ? 'none' : P.bg}
+      <rect x=${x - 6} y="0" width=${w} height=${padY - 2} fill="transparent" />
+      <rect data-entete-fond="" x=${x - 6} y="1" width=${w} height=${17 * F} rx=${8.5 * F} fill=${enfonce ? P.accent : grise ? 'none' : P.bg}
         stroke=${grise ? 'none' : P.accent} stroke-width="1.2" />
-      <text x=${x} y="13" font-size="10.5" font-weight="700" letter-spacing="0.1em" font-family=${POLICE}
+      <text x=${x} y=${13 * F} font-size=${10.5 * F} font-weight="700" letter-spacing="0.1em" font-family=${POLICE}
         fill=${enfonce ? P.surAccent : grise ? P.muted : P.accent} opacity=${grise ? 0.5 : 1}>${texte}</text>
     </g>` });
     return x - 6 + w;
@@ -320,15 +329,15 @@ export function rendreDiagramme(app) {
     aMontrer.slice().sort((p, q) => q.value - p.value).forEach(l => {
       if (l.width < 2 && !hov) return; // évite de surcharger une vue filtrée
       const mx = (l.sx + l.tx) / 2, my = (l.sy + l.ty) / 2;
-      const b = boiteTexte(mx, my + 3, fmt(l.value), 10.5, 700, 'middle');
+      const b = boiteTexte(mx, my + 3 * F, fmt(l.value), 10.5 * F, 700, 'middle');
       if (obstacles.some(o => coupe(o, b))) return;
       obstacles.push(b);
-      montants.push(html`<text key=${'c' + l.a + l.b} data-montant="" x=${mx} y=${my + 3} text-anchor="middle" font-size="10.5" font-weight="700" fill=${P.ink}
+      montants.push(html`<text key=${'c' + l.a + l.b} data-montant="" x=${mx} y=${my + 3 * F} text-anchor="middle" font-size=${10.5 * F} font-weight="700" fill=${P.ink}
         paint-order="stroke" stroke=${P.halo} stroke-width="3" stroke-linejoin="round" pointer-events="none">${fmt(l.value)}</text>`);
     });
   }
 
-  return html`<svg width="100%" height="100%" viewBox=${`0 0 ${dims.w} ${dims.h}`} role="group"
+  return html`<svg width="100%" height="100%" viewBox=${`0 0 ${Vw} ${Vh}`} role="group"
       aria-label=${pathos ? `Diagramme des dépenses remboursées par pathologie, ${g.year}${g.filtre ? ', vue zoomée' : ''}` : `Diagramme des flux financiers, ${modele.PERIMETRES[S.perimetre].libelle} ${S.year}${g.filtre ? ', vue filtrée' : ''}`} aria-describedby="hf-diagramme-aide"
       style=${{ display: 'block', cursor: app.action && app.action.t === 'pan' ? 'grabbing' : 'grab' }}>
     <defs>
@@ -336,7 +345,7 @@ export function rendreDiagramme(app) {
         <line x1="0" y1="0" x2="0" y2="5" stroke=${P.halo} stroke-width="1.4" />
       </pattern>
     </defs>
-    <rect x="0" y="0" width=${dims.w} height=${dims.h} fill=${P.bg} onPointerDown=${app.onBgDown} onClick=${app.onBgClick} />
+    <rect x="0" y="0" width=${Math.max(Vw, dims.w)} height=${Math.max(Vh, dims.h)} fill=${P.bg} onPointerDown=${app.onBgDown} onClick=${app.onBgClick} />
     <g transform=${`translate(${px},${py}) scale(${z})`}>
       <g opacity="0.96" aria-hidden="true">${liens}</g>
       <g>${noeuds}</g>

@@ -255,8 +255,11 @@ test('navigation : gestes au doigt (téléphone)', { skip: SAUT, timeout: 120000
     const { page, contexte, journal } = await ouvrir(env, { ...playwright.devices['iPhone 13'], volet: 'replie' });
     const p = () => new URL(page.url()).searchParams;
     const fiche = page.locator('.hf-panneau');
-    const toucher = async id => { const r = await page.locator(`[data-noeud="${id}"] rect`).first().boundingBox(); await page.touchscreen.tap(r.x + r.width / 2, r.y + Math.min(r.height / 2, 20)); };
+    // le dessin garde une largeur utile de 700 px (version 0.48.0) : on le fait défiler jusqu'en haut de l'écran, comme le lecteur, avant de toucher
+    const voirDiagramme = () => page.evaluate(() => document.querySelector('.hf-diagramme').scrollIntoView({ block: 'start' }));
+    const toucher = async id => { await voirDiagramme(); const r = await page.locator(`[data-noeud="${id}"] rect`).first().boundingBox(); await page.touchscreen.tap(r.x + r.width / 2, r.y + Math.min(r.height / 2, 20)); };
     const toucherVide = async () => {
+      await voirDiagramme();
       const pt = await page.evaluate(() => {
         const svg = document.querySelector('.hf-diagramme svg'), fond = svg.querySelector('rect'), r = svg.getBoundingClientRect();
         const bas = Math.min(r.bottom, document.querySelector('.hf-panneau') ? document.querySelector('.hf-panneau').getBoundingClientRect().top : r.bottom) - 4;

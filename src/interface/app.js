@@ -22,7 +22,7 @@ import { FenetreIndicateur } from './indicateur.js';
 import { ligneContexte, tuileDuPanneau } from '../contexte.js';
 import { TableauFlux } from './tableau.js';
 import { Explorer } from './explorer.js';
-import { CarteParcours, Repere, lancerDemo, avancer, lectureCourante, etapeDeLaDemo, fenetreFlottante, ouverturesDeLEtat } from './parcours.js';
+import { CarteParcours, Repere, lancerDemo, quitterLecture, avancer, lectureCourante, etapeDeLaDemo, fenetreFlottante, ouverturesDeLEtat } from './parcours.js';
 import { Aide } from './aide.js';
 import { FenetreColonne } from './arborescence.js';
 import { NEUTRE } from './couleurs.js';
@@ -83,6 +83,7 @@ const FILTRES_DESTINATION = [['', 'Tous'], ['salaires', 'Salaires'], ['revenus',
 const ESPACE = ' ';
 // Mode présentation : les textes du diagramme sont agrandis de ce facteur.
 const AGRANDISSEMENT = 1.35;
+const ECHELLE_MIN = 700 / 900; // largeur utile minimale du dessin : 700 px (900 unités)
 const ZOOM_MIN = 0.4, ZOOM_MAX = 4;
 const borner = z => Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, z));
 const SAISIE = /^(INPUT|SELECT|TEXTAREA)$/;
@@ -466,11 +467,20 @@ export class App extends Component {
   // proportions de l'écran. En mode présentation, la surface logique est
   // réduite pour agrandir les textes.
   taille() {
+    // impression de la vue : dessin à la taille de la zone imprimable (A4 paysage,
+    // 273 × 100 mm), pour des textes de 7 pt au moins quelle que soit la taille de l'écran
+    if (this.state.impression === 'vue') return { W: 1030, H: 380, Vw: 1030, Vh: 380, e: 1 };
     const f = this.state.presentation ? AGRANDISSEMENT : 1;
     const lw = this.state.Wc / f, lh = this.state.Hc / f;
-    if (!(lw > 0 && lh > 0)) return { W: 900, H: 520 };
-    const s = Math.min(1, lw / 900, lh / 520);
-    return { W: Math.max(900, Math.round(lw / s)), H: Math.max(520, Math.round(lh / s)) };
+    if (!(lw > 0 && lh > 0)) return { W: 900, H: 520, Vw: 900, Vh: 520, e: 1 };
+    // e : pixels de l'écran par unité du dessin. Plancher ECHELLE_MIN (version
+    // 0.48.0) : sur un petit écran le dessin garde une largeur utile d'environ
+    // 700 px, et la vue (viewBox, Vw × Vh) n'en montre qu'une partie, que le
+    // doigt (ou la souris) déplace comme le reste du diagramme.
+    const e0 = f * Math.min(1, lw / 900, lh / 520), e = Math.max(e0, ECHELLE_MIN);
+    const Vw = Math.round(this.state.Wc / e), Vh = Math.round(this.state.Hc / e);
+    // dessin réduit au plancher : mise en page un peu plus large (1 000 unités), pour que les textes agrandis gardent la place de leurs libellés
+    return { W: Math.max(e0 < ECHELLE_MIN ? 1000 : 900, Vw), H: Math.max(520, Vh), Vw, Vh, e };
   }
 
   // Point de l'écran → coordonnées du viewBox, et facteur écran / viewBox.
@@ -485,7 +495,7 @@ export class App extends Component {
   // ---- Interactions : zoom ----
   zoomer(facteur, cx, cy) {
     const z0 = this.state.z, z = borner(z0 * facteur), k = z / z0;
-    if (cx == null) { const { W, H } = this.taille(); cx = W / 2; cy = H / 2; }
+    if (cx == null) { const { Vw, Vh } = this.taille(); cx = Vw / 2; cy = Vh / 2; }
     this.setState({ z, px: cx - (cx - this.state.px) * k, py: cy - (cy - this.state.py) * k });
   }
   onWheel = e => {
@@ -676,8 +686,10 @@ export class App extends Component {
     // (comme un clic dans le vide), la présentation
     if (e.key === 'Escape') {
       if (S.panneau) this.fermer();
-      else if (S.menuPartager) this.setState({ menuPartager: false });
-      else if (!this.remonterUnCran() && S.presentation) this.basculerPresentation(false);
+      else if (S.menuPartager) this.fermerMenuPartager();
+      else if (this.remonterUnCran()) return;
+      else if (S.parcours && !S.integre) quitterLecture(this);
+      else if (S.presentation) this.basculerPresentation(false);
       return;
     }
     const libre = !fenetre && !e.ctrlKey && !e.metaKey && !e.altKey && !SAISIE.test((e.target && e.target.tagName) || '');
@@ -697,6 +709,12 @@ export class App extends Component {
       this.basculerPresentation();
     }
   };
+  // Échap dans « Partager » : le menu se ferme et le focus revient à son bouton
+  // (version 0.48.0) ; il n'y revient que s'il était dans le menu ou perdu.
+  fermerMenuPartager = () => this.setState({ menuPartager: false }, () => {
+    const a = document.activeElement, bouton = this.racine && this.racine.querySelector('.hf-menu-bouton');
+    if (bouton && (!a || a === document.body || !a.isConnected || a.closest('.hf-menu-liste'))) bouton.focus();
+  });
   // Fermer une fenêtre (tableau, limites, aide, « Explorer ») garde la vue.
   fermer = () => this.setState({ panneau: null });
 
@@ -1211,6 +1229,7 @@ export class App extends Component {
         <div class="hf-scene" onDblClick=${this.onDblClick}>
           <div class="hf-diagramme" id="hf-diagramme" tabindex="-1" ref=${this.refConteneur} onPointerDownCapture=${this.onPointerCapture} style=${{ '--rapport': `${this.taille().W} / ${this.taille().H}` }}>
             ${diagramme}
+            ${(() => { const t = this.taille(); return t.Vw < t.W - 1 && S.px === 0 && S.py === 0 && S.z === 1 && !S.integre && !S.impression ? html`<p class="hf-indice-glisser" aria-hidden="true">Faites glisser pour voir la suite du diagramme →</p>` : null; })()}
             ${infobulle ? html`<div class="hf-infobulle">
               <div class="nom">${infobulle.nom}</div>
               <div class="hf-num"><span class="montant">${infobulle.montant}</span> <span class="part">${infobulle.part}</span></div>
