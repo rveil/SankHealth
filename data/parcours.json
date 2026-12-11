@@ -34,7 +34,7 @@
           "cible": "perimetre-ondam",
           "commande": "Les quatre cases « CSBM », « ONDAM », « DCSi » et « Pathologies » choisissent le périmètre ; ici, « ONDAM ».",
           "liens": [{"texte": "Écarts et incohérences", "href": "ecarts.html"}],
-          "texte": "Trois périmètres de dépense coexistent. La CSBM ({csbm}) mesure la consommation de soins ; l’ONDAM réalisé ({ondam}), affiché ici, suit les dépenses des régimes obligatoires d’assurance maladie : il comprend les indemnités journalières ({ij}) et des postes hors CSBM. Ces écarts sont affichés sous leur nom, jamais absorbés ; leur explication figure dans « Écarts et incohérences ». Un quatrième, « Pathologies », classe les dépenses remboursées par pathologie : il ne se raccorde ni à la CSBM ni à l’ONDAM."
+          "texte": "Quatre périmètres de dépense coexistent. La CSBM ({csbm}) mesure la consommation de soins ; l’ONDAM réalisé ({ondam}), affiché ici, suit les dépenses des régimes obligatoires d’assurance maladie : il comprend les indemnités journalières ({ij}) et des postes hors CSBM. Ces écarts sont affichés sous leur nom, jamais absorbés ; leur explication figure dans « Écarts et incohérences ». Un quatrième, « Pathologies », classe les dépenses remboursées par pathologie : il ne se raccorde ni à la CSBM ni à l’ONDAM."
         },
         {
           "titre": "Comparer deux années",
