@@ -117,14 +117,19 @@ export function rendreDiagramme(app) {
   // Libellés serrés (petits nœuds d'une colonne détaillée) : un libellé qui
   // en chevaucherait un autre, d'un nœud plus important, n'est pas dessiné ;
   // il reste au survol, dans l'infobulle, la fiche et le tableau des flux.
+  // Depuis la version 0.46.0, un nœud dont le libellé et le montant ne
+  // tiennent pas garde son libellé seul s'il tient sur une ligne ; un montant
+  // n'est jamais dessiné sans son libellé.
   const masque = {};
   const sansLibelle = n => isOndam && n.so && (modele.SO.find(so => so.id === n.so) || { postes: [] }).postes.length === 1;
   Object.values(parColonne).forEach(arr => {
     const places = [];
     arr.filter(n => !sansLibelle(n)).sort((a, b) => (b.kind === 'ecart') - (a.kind === 'ecart') || b.value - a.value).forEach(n => {
-      const cy = n.y + n.h / 2, haut = deuxLignes[n.id] ? cy - 10.5 : cy - 6.5, bas = deuxLignes[n.id] ? cy + 13.5 : cy + 5.5;
-      if (places.some(p => haut < p.bas - 0.5 && p.haut < bas - 0.5)) masque[n.id] = true;
-      else places.push({ haut, bas });
+      const cy = n.y + n.h / 2;
+      const libre = (haut, bas) => !places.some(p => haut < p.bas - 0.5 && p.haut < bas - 0.5);
+      if (deuxLignes[n.id] && libre(cy - 10.5, cy + 13.5)) places.push({ haut: cy - 10.5, bas: cy + 13.5 });
+      else if (libre(cy - 6.5, cy + 5.5)) { deuxLignes[n.id] = false; places.push({ haut: cy - 6.5, bas: cy + 5.5 }); }
+      else masque[n.id] = true;
     });
   });
   const noeuds = [], libelles = [];
@@ -170,7 +175,7 @@ export function rendreDiagramme(app) {
     const soSeul = sansLibelle(n) || (masque[n.id] && hov !== n.id);
     obstacles.push({ x0: n.x, x1: n.x + n.w, y0: n.y, y1: n.y + n.h });
     if (!soSeul) obstacles.push(boiteTexte(xTexte, big ? cy - 1 : cy + 3, typeof txt === 'string' ? txt + (ecart ? ' · ' + fmt(n.value) : '') : String(txt), taille, poids));
-    if (!soSeul) libelles.push(html`<text key=${'l' + n.id} data-col=${n.col} x=${xTexte} y=${big ? cy - 1 : cy + 3} text-anchor="start"
+    if (!soSeul) libelles.push(html`<text key=${'l' + n.id} data-col=${n.col} data-libelle-de=${n.id} x=${xTexte} y=${big ? cy - 1 : cy + 3} text-anchor="start"
       font-size=${taille} font-weight=${poids}
       font-style=${ecart ? 'italic' : null} fill=${ecart ? P.muted : P.ink} ...${lc}>${txt}${valeurEcart}</text>`);
     // montant du nœud : toujours si sa colonne est agrégée, au survol seulement
@@ -178,9 +183,9 @@ export function rendreDiagramme(app) {
     // les financeurs (composantes d'un financeur zoomé, version 0.26.0)
     const colDetailed = (n.kind === 'financeur' && det.fin && !vue.filtres.entite) || (n.kind === 'acteur' && det.off && !vue.filtres.entite) || (n.kind === 'dest' && det.dest);
     const showVal = isOndam || ecart ? false : (!colDetailed || hov === n.id);
-    if (showVal && (big || hov === n.id)) {
+    if (showVal && !soSeul && (big || hov === n.id)) {
       obstacles.push(boiteTexte(n.x + n.w + 6, cy + 11, fmt(n.value) + ecartNoeud(n), 10.5, 600));
-      libelles.push(html`<text key=${'v' + n.id} data-col=${n.col} x=${n.x + n.w + 6} y=${cy + 11} text-anchor="start" font-size="10.5" font-weight="600" fill=${P.muted} ...${lc}>${fmt(n.value) + ecartNoeud(n)}</text>`);
+      libelles.push(html`<text key=${'v' + n.id} data-col=${n.col} data-montant-de=${n.id} x=${n.x + n.w + 6} y=${cy + 11} text-anchor="start" font-size="10.5" font-weight="600" fill=${P.muted} ...${lc}>${fmt(n.value) + ecartNoeud(n)}</text>`);
     }
   });
 

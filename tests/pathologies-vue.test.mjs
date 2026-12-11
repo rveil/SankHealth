@@ -257,3 +257,43 @@ test('navigateur : vue « Pathologies » à quatre largeurs, gestes, fiche, expo
     await env.fermer();
   }
 });
+
+test('navigateur : aucun montant sans son libellé ; flux colorés par grand poste par défaut', { skip: SAUT, timeout: 300000 }, async t => {
+  const env = await demarrer(t);
+  if (!env) return;
+  try {
+    for (const [w, h] of [[1440, 900], [1024, 768], [768, 1024], [390, 844]]) {
+      const { page, journal, contexte } = await ouvrir(env, { viewport: { width: w, height: h }, volet: 'replie', reducedMotion: 'reduce' });
+      for (const q of ['?perimetre=pathologies', '?perimetre=pathologies&annee=2021', '?perimetre=pathologies&entite=MCV_CAT_CAT&isoler=1&detailler=1', '?annee=2024']) {
+        await page.goto(env.adresse + q);
+        await page.waitForSelector('[data-noeud]');
+        await dessinAJour(page);
+        const m = await page.evaluate(() => {
+          const libelles = new Set([...document.querySelectorAll('[data-libelle-de]')].map(x => x.getAttribute('data-libelle-de')));
+          return {
+            orphelins: [...document.querySelectorAll('[data-montant-de]')].map(x => x.getAttribute('data-montant-de')).filter(id => !libelles.has(id)),
+            neuro: libelles.has('NEU_CAT_CAT'),
+            couleurs: [...new Set([...document.querySelectorAll('.hf-diagramme svg path[stroke-width]')].map(p => p.getAttribute('stroke')))],
+          };
+        });
+        assert.deepEqual(m.orphelins, [], `${w} px ${q} : montant sans libellé`);
+        if (q === '?perimetre=pathologies') {
+          assert.ok(m.neuro, `${w} px : libellé des maladies neurologiques`);
+          for (const c of ['#257de0', '#f47230', '#00b894']) assert.ok(m.couleurs.includes(c), `${w} px : flux de couleur ${c}`);
+        }
+      }
+      assert.deepEqual(journal.erreurs, []);
+      await contexte.close();
+    }
+    await t.test('légende et réglage « Couleurs »', async () => {
+      const { page, contexte } = await ouvrir(env, { viewport: { width: 1440, height: 900 }, volet: 'ouvert', reducedMotion: 'reduce' });
+      await page.goto(env.adresse + '?perimetre=pathologies');
+      await page.waitForSelector('[data-noeud]');
+      assert.match(await page.locator('.hf-legende .titre').textContent(), /grand poste/);
+      assert.equal(await page.locator('#hf-affichage').getByRole('button', { name: 'Grand poste' }).getAttribute('aria-pressed'), 'true');
+      await contexte.close();
+    });
+  } finally {
+    await env.fermer();
+  }
+});

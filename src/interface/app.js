@@ -66,6 +66,14 @@ const LIBELLES_ECART = {
   comme: `Comme l’ensemble (à moins de ${(100 * SEUIL_COMME_ENSEMBLE).toFixed(0)} point près)`,
   aval: 'Aval grisé : écart mécanique',
 };
+// Vue « Pathologies » (version 0.46.0, décision de l'auteur) : par défaut, la
+// couleur d'un flux est celle de son grand poste (soins de ville,
+// hospitalisations, prestations en espèces) ; « Amont » et « Aval » restent proposés.
+const MODES_COULEUR_PATHOLOGIES = [
+  { id: 'neutre', label: 'Grand poste', desc: 'La couleur du flux = celle de son grand poste (soins de ville, hospitalisations, prestations en espèces)' },
+  ...MODES_COULEUR.slice(1),
+];
+const modesCouleur = perimetre => (perimetre === 'pathologies' ? MODES_COULEUR_PATHOLOGIES : MODES_COULEUR);
 const HABILLAGES = [['sobre', 'Sobre'], ['editorial', 'Éditorial']];
 const DETAILS = [['fin', 'Financeurs'], ['off', 'Offreurs de soins'], ['dest', 'Destinations']];
 const FILTRES_FINANCEUR = [['', 'Tous'], ['secu', 'AMO + État'], ['amc', 'AMC'], ['menages', 'Ménages']];
@@ -748,7 +756,7 @@ export class App extends Component {
   reglagesLisibles() {
     const S = this.state, M = this.props.modele;
     const details = DETAILS.filter(([k]) => S.detail[k]).map(([, l]) => l.toLowerCase());
-    const mode = MODES_COULEUR.find(m => m.id === S.colorMode);
+    const mode = modesCouleur(S.perimetre).find(m => m.id === S.colorMode);
     const lignes = [['Niveau de détail', details.length ? 'détaillé : ' + details.join(', ') : 'agrégé'], ['Couleurs', this.comparaison ? `croissance comparée à celle du total depuis ${this.comparaison.annee} (${legendeTexte(this.habillageEcart())})` : mode ? mode.desc : S.colorMode]];
     if (S.entite) {
       const n = this.graph && this.graph.nodes[S.entite];
@@ -886,9 +894,12 @@ export class App extends Component {
     const classe = this.classeEcart(l);
     if (classe) return couleurClasse(classe, this.habillageEcart());
     // nœud mis en avant : tous ses flux prennent sa couleur
-    if (h && this.relie(l, h)) return this.nodeColor(this.graph.nodes[h]);
+    // (vue « Pathologies », couleur par grand poste : le flux garde la sienne, l'opacité suffit)
+    if (h && this.relie(l, h) && !(S.perimetre === 'pathologies' && S.colorMode === 'neutre')) return this.nodeColor(this.graph.nodes[h]);
     if (S.colorMode === 'amont') return this.nodeColor(this.graph.nodes[l.a]);
     if (S.colorMode === 'aval') return this.nodeColor(this.graph.nodes[l.b]);
+    // vue « Pathologies » : couleur du grand poste du flux (réglage par défaut)
+    if (S.perimetre === 'pathologies' && l.grand_poste && this.graph && this.graph.nodes['gp.' + l.grand_poste]) return this.nodeColor(this.graph.nodes['gp.' + l.grand_poste]);
     // vue filtrée : flux colorés par nœud aval, pour ressortir
     if (this.graph && this.graph.filtre) return this.nodeColor(this.graph.nodes[l.b]);
     return NEUTRE;
@@ -944,7 +955,7 @@ export class App extends Component {
     // Réglages
     const annees = Object.keys(M.YEARS).map(y => html`<${Puce} label=${y} actif=${String(S.year) === y} onClick=${set({ year: +y, yOver: {}, comparer: S.comparer === +y ? null : S.comparer })} />`);
     const habillages = HABILLAGES.map(([k, l]) => html`<${Puce} label=${l} actif=${S.theme === k} onClick=${set({ theme: k })} />`);
-    const couleurs = MODES_COULEUR.map(m => html`<${Puce} label=${m.label} actif=${S.colorMode === m.id} accent="var(--accent)" onClick=${set({ colorMode: m.id })} />`);
+    const couleurs = modesCouleur(S.perimetre).map(m => html`<${Puce} label=${m.label} actif=${S.colorMode === m.id} accent="var(--accent)" onClick=${set({ colorMode: m.id })} />`);
     const detailActif = S.perimetre === 'csbm';
     const details = DETAILS.map(([k, l]) => html`<${Puce} label=${l} actif=${detailActif && S.detail[k]} accent="var(--accent)" desactive=${!detailActif}
       onClick=${() => this.setState({ detail: { ...S.detail, [k]: !S.detail[k] }, yOver: {}, hoverNode: null })} />`);
@@ -997,7 +1008,7 @@ export class App extends Component {
     // Légende de la vue affichée : repliée par défaut (les nœuds sont libellés
     // sur le diagramme), le symbole des estimations restant toujours visible
     const pastille = c => html`<span class="pastille" style=${{ background: c }}></span>`;
-    const mode = MODES_COULEUR.find(m => m.id === S.colorMode);
+    const mode = modesCouleur(S.perimetre).find(m => m.id === S.colorMode);
     const legende = g ? legendeDeLaVue(g, M, S.perimetre) : { sections: [], estimation: false, ecart: false };
     const legendeOuverte = !!S.legendeOuverte;
 

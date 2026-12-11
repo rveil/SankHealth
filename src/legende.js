@@ -11,7 +11,7 @@ export function legendeDeLaVue(graphe, modele, perimetre) {
     const groupes = noeuds.find(n => n.kind === 'pathologie');
     const sections = [
       { id: 'groupes', titre: 'Groupes de pathologies', elements: groupes ? [{ libelle: 'Groupes, traitements et épisodes de soins', couleur: groupes.color }] : [] },
-      { id: 'grands-postes', titre: 'Grands postes', elements: noeuds.filter(n => n.kind === 'grand_poste').map(n => ({ libelle: n.label, couleur: n.color })) },
+      { id: 'grands-postes', titre: 'Grands postes (et couleur de leurs flux)', elements: noeuds.filter(n => n.kind === 'grand_poste').map(n => ({ libelle: n.label, couleur: n.color })) },
     ];
     return { sections: sections.filter(s => s.elements.length), estimation: false, ecart: false };
   }
