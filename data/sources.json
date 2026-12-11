@@ -1086,8 +1086,9 @@
       "titre": "Les comptes de la santé — partage volume/prix (jeu de données « comptes_de_la_sante_partage_volume_prix »)",
       "edition": "Édition 2026, jeu modifié le 1er octobre 2026",
       "url": "https://data.drees.solidarites-sante.gouv.fr/explore/dataset/comptes_de_la_sante_partage_volume_prix/information/",
-      "date_consultation": "2026-12-08",
-      "note": "Poste p21400 « Centres de santé » (un « dont » des soins courants en ville, sans financeur ; absent du jeu « cns_financement »). Relevé par l’inventaire des sources de l’exercice coordonné (7 décembre 2026) ; fichier complet téléchargé de nouveau le 8 décembre 2026, même empreinte ; extrait dans sources/drees/cns_partage_volume_prix-centres-sante-2021-2025.csv (voir LISEZMOI). Licence Ouverte v2.0 (Etalab)."
+      "date_consultation": "2026-12-10",
+      "consultations": ["2026-12-08", "2026-12-10"],
+      "note": "Poste p21400 « Centres de santé » (un « dont » des soins courants en ville, sans financeur ; absent du jeu « cns_financement »). Relevé par l’inventaire des sources de l’exercice coordonné (7 décembre 2026) ; fichier complet téléchargé de nouveau le 8 décembre, puis le 10 décembre 2026 (évolution des montants, version 0.43.0), même empreinte ; extraits dans sources/drees/ : centres de santé (cns_partage_volume_prix-centres-sante-2021-2025.csv) et tous postes, 2021 à 2025 (cns_partage_volume_prix-2021-2025.csv), voir LISEZMOI. Décomposition prix et volume des fiches : taux de croissance de la valeur, du volume et du prix, indices chaînés. Licence Ouverte v2.0 (Etalab)."
     },
     "ccomptes_2024_premier_recours": {
       "libelle": "Cour des comptes — L’organisation territoriale des soins de premier recours (mai 2024)",

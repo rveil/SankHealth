@@ -58,7 +58,7 @@ export function etatParDefaut(modele) {
   return {
     year: modele.DEFAULT_YEAR, perimetre: 'csbm', detail: { fin: false, off: false, dest: false },
     colorMode: 'neutre', theme: 'sobre', activeFin: null, activeGroup: null, profession: '',
-    entite: null, panneau: null, isoler: false, detailler: false, modes: false, intermediaires: false, selection: null, comparer: null, parcours: null, etape: 0, integre: false,
+    entite: null, panneau: null, isoler: false, detailler: false, modes: false, intermediaires: false, selection: null, comparer: null, periode: null, parcours: null, etape: 0, integre: false,
   };
 }
 
@@ -195,6 +195,9 @@ export function lireEtat(chaine, modele, parcours = [], organismes = []) {
   if (p.get('integre') === '1') e.integre = true;
   const comparer = p.get('comparer');
   if (comparer && annees.includes(comparer) && +comparer !== e.year) e.comparer = +comparer;
+  // période de lecture de l'évolution (fiche : taux de croissance annuel moyen), « 2022-2025 »
+  const periode = /^(\d{4})-(\d{4})$/.exec(p.get('periode') || '');
+  if (periode && annees.includes(periode[1]) && annees.includes(periode[2]) && +periode[1] < +periode[2]) e.periode = { de: +periode[1], a: +periode[2] };
   const parc = p.get('parcours');
   if ((p.has('demo') || ANCIENS_PARCOURS.includes(parc)) && parcours.includes(DEMO)) {
     e.parcours = DEMO;
@@ -229,6 +232,7 @@ export function ecrireEtat(e, modele) {
   if (e.selection && e.isoler && e.entite && e.selection !== e.entite) p.set('selection', e.selection);
   if (PANNEAUX.includes(e.panneau)) p.set('panneau', e.panneau);
   if (e.comparer != null && e.comparer !== e.year) p.set('comparer', String(e.comparer));
+  if (e.periode) p.set('periode', `${e.periode.de}-${e.periode.a}`);
   if (e.integre) p.set('integre', '1');
   if (e.parcours) { p.set('parcours', e.parcours); p.set('etape', String((e.etape || 0) + 1)); }
   return p.toString();
@@ -237,5 +241,5 @@ export function ecrireEtat(e, modele) {
 // Champs de l'état portés par l'adresse.
 export const CHAMPS_ADRESSE = Object.keys({
   year: 0, perimetre: 0, detail: 0, colorMode: 0, theme: 0, activeFin: 0, activeGroup: 0, profession: 0,
-  entite: 0, panneau: 0, isoler: 0, detailler: 0, modes: 0, intermediaires: 0, selection: 0, comparer: 0, parcours: 0, etape: 0, integre: 0,
+  entite: 0, panneau: 0, isoler: 0, detailler: 0, modes: 0, intermediaires: 0, selection: 0, comparer: 0, periode: 0, parcours: 0, etape: 0, integre: 0,
 });
