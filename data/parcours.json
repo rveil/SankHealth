@@ -1,5 +1,5 @@
 {
-  "description": "Lectures guidées : une démo unique (type « demo », six étapes), des parcours ciblés (type « parcours », plusieurs étapes, proposés dans « Explorer ») et des questions (type « question », une étape chacune). Chaque étape est un état de l’outil (donc un lien) et un court texte de lecture. Les montants cités sont injectés depuis les données par des gabarits ({variable}, voir src/parcours.js) : aucun chiffre n’est écrit ici. Une étape de la démo peut désigner la commande qui produit sa vue (« cible », identifiant de src/interface/reperes.js, mis en évidence par un halo animé) et la nommer dans un texte (« commande »), lu par les lecteurs d’écran ; « saisie » et « puis » décrivent une recherche d’exemple dans la fenêtre « Explorer » (texte saisi lettre à lettre, puis commande mise en évidence ensuite), non utilisés à ce jour. « liens » ajoute à une étape des renvois vers des pages du site. Une lecture porte aussi ses « formulations » (termes et phrases courantes qui y mènent) ; une question, une « reponse » directe (gabarits) et un contrôle « verifie » (bloc et variable dont le test compare le montant au graphe de sa vue). Ton factuel : ordres de grandeur et définitions, sans appréciation. Les explications de l’interface sont dans le Guide (guide.html). Les anciens parcours par profil de lecteur (decideur, professionnel, grand_public) ont été remplacés : leurs liens ouvrent la démo (src/etat.js).",
+  "description": "Lectures guidées : une démo unique (type « demo », six étapes), des parcours ciblés (type « parcours », plusieurs étapes, proposés dans « Explorer ») et des questions (type « question », une étape chacune). Chaque étape est un état de l’outil (donc un lien) et un court texte de lecture. Les montants cités sont injectés depuis les données par des gabarits ({variable}, voir src/parcours.js) : aucun chiffre n’est écrit ici. Une étape de la démo peut désigner la commande qui produit sa vue (« cible », identifiant de src/interface/reperes.js, mis en évidence par un halo animé) et la nommer dans un texte (« commande »), lu par les lecteurs d’écran ; « saisie » et « puis » décrivent une recherche d’exemple dans la fenêtre « Explorer » (texte saisi lettre à lettre, puis commande mise en évidence ensuite), non utilisés à ce jour. « liens » ajoute à une étape des renvois vers des pages du site. Une lecture porte aussi ses « formulations » (termes et phrases courantes qui y mènent) ; une question, une « reponse » directe (gabarits) et un contrôle « verifie » (bloc et variable dont le test compare le montant au graphe de sa vue). Ton factuel : ordres de grandeur et définitions, sans appréciation. Les explications de l’interface sont dans le Guide (guide.html). Les anciens parcours par profil de lecteur (decideur, professionnel, grand_public) ont été remplacés : leurs liens ouvrent la démo (src/etat.js).",
   "parcours": [
     {
       "id": "demo",
@@ -26,22 +26,23 @@
           "etat": {"entite": "agg_es_pub"},
           "cible": "noeud:agg_es_pub",
           "commande": "Un clic sur un bloc du diagramme, ici « Hôpitaux publics », le sélectionne : ses flux sont mis en avant et sa fiche s’affiche à côté du diagramme.",
-          "texte": "Les hôpitaux publics reçoivent {hop_pub}, soit {hop_pub_part} de la CSBM ; les médecins de ville {med} et les pharmacies {pharma}. En aval, ces montants deviennent des salaires ({salaires}), des revenus libéraux ({revenus}) et des achats de biens ({biens}) : cette colonne est estimée à partir des comptes des offreurs."
+          "texte": "Les hôpitaux publics reçoivent {hop_pub}, soit {hop_pub_part} de la CSBM ; les médecins de ville {med} et les pharmacies {pharma}. Sur l’ensemble de la CSBM, les offreurs affectent ensuite {salaires} aux salaires, {revenus} aux revenus libéraux et {biens} aux achats de biens et aux importations : cette colonne est estimée à partir des comptes des offreurs."
         },
         {
           "titre": "L’ONDAM et ses écarts",
           "etat": {"perimetre": "ondam"},
           "cible": "perimetre-ondam",
-          "commande": "Les trois cases « CSBM », « ONDAM » et « DCSi » choisissent le périmètre ; ici, « ONDAM ».",
+          "commande": "Les quatre cases « CSBM », « ONDAM », « DCSi » et « Pathologies » choisissent le périmètre ; ici, « ONDAM ».",
           "liens": [{"texte": "Écarts et incohérences", "href": "ecarts.html"}],
-          "texte": "Trois périmètres coexistent. La CSBM ({csbm}) mesure la consommation de soins ; l’ONDAM réalisé ({ondam}), affiché ici, suit les dépenses des régimes obligatoires d’assurance maladie : il comprend les indemnités journalières ({ij}) et des postes hors CSBM. Ces écarts sont affichés sous leur nom, jamais absorbés ; leur explication figure dans « Écarts et incohérences »."
+          "texte": "Trois périmètres de dépense coexistent. La CSBM ({csbm}) mesure la consommation de soins ; l’ONDAM réalisé ({ondam}), affiché ici, suit les dépenses des régimes obligatoires d’assurance maladie : il comprend les indemnités journalières ({ij}) et des postes hors CSBM. Ces écarts sont affichés sous leur nom, jamais absorbés ; leur explication figure dans « Écarts et incohérences ». Un quatrième, « Pathologies », classe les dépenses remboursées par pathologie : il ne se raccorde ni à la CSBM ni à l’ONDAM."
         },
         {
           "titre": "Comparer deux années",
           "etat": {"comparer": "debut"},
           "cible": "comparer",
           "commande": "Dans « Affichage » : la liste « Comparer à » choisit l’année de référence.",
-          "texte": "Entre {annee_debut} et {annee}, la CSBM passe de {csbm_debut} à {csbm}, soit {evol_csbm_pct} en euros courants, sans correction de l’inflation. L’écart de chaque poste est affiché entre parenthèses ; le tableau des flux et l’export CSV le reprennent."
+          "texte": "Entre {annee_debut} et {annee}, la CSBM passe de {csbm_debut} à {csbm}, soit {evol_csbm_pct} en euros courants, sans correction de l’inflation. L’écart de chaque poste est affiché entre parenthèses ; le tableau des flux et l’export CSV le reprennent.",
+          "texte_si_debut": "{annee} est l’année de départ de la série : la CSBM atteint {csbm}, soit environ {csbm_hab} par habitant. Choisissez une autre année pour voir son évolution et l’écart de chaque poste."
         },
         {
           "titre": "Partager et vérifier",
@@ -66,10 +67,10 @@
           "texte": "L’ONDAM réalisé atteint {ondam} en {annee}{provisoire}. Il se lit par sous-objectif : soins de ville, établissements de santé, établissements et services médico-sociaux, fonds d’intervention régional et autres prises en charge. Ce sont les montants constatés par la Commission des comptes de la sécurité sociale, et non l’objectif voté."
         },
         {
-          "titre": "Ce qui n’est pas dans la CSBM",
+          "titre": "Les écarts avec la CSBM",
           "etat": {"perimetre": "ondam", "entite": "ij"},
           "liens": [{"texte": "Écarts et incohérences", "href": "ecarts.html"}],
-          "texte": "Les indemnités journalières ({ij}, soit {ij_part} de l’ONDAM) sont des revenus de remplacement : elles comptent dans l’ONDAM, pas dans la consommation de soins. D’autres écarts entre les deux périmètres sont affichés à part, sous leur nom : soins de ville hors CSBM, déficit hospitalier et autres écarts. Leur explication figure dans « Écarts et incohérences »."
+          "texte": "Les indemnités journalières ({ij}, soit {ij_part} de l’ONDAM) sont des revenus de remplacement : elles comptent dans l’ONDAM, pas dans la consommation de soins. Le diagramme affiche à part, sous leur nom, les autres écarts entre les deux périmètres : les soins de ville hors CSBM et l’écart hospitalier, dont le sens et le nom changent selon l’année. Leur explication figure dans « Écarts et incohérences »."
         },
         {
           "titre": "Les soins de ville",
@@ -79,7 +80,8 @@
         {
           "titre": "Évolution",
           "etat": {"perimetre": "ondam", "comparer": "debut"},
-          "texte": "Entre {annee_debut} et {annee}, l’ONDAM réalisé passe de {ondam_debut} à {ondam}, soit {evol_ondam_pct} en euros courants. L’écart de chaque poste est affiché entre parenthèses."
+          "texte": "Entre {annee_debut} et {annee}, l’ONDAM réalisé passe de {ondam_debut} à {ondam}, soit {evol_ondam_pct} en euros courants. L’écart de chaque poste est affiché entre parenthèses.",
+          "texte_si_debut": "{annee} est l’année de départ de la série : l’ONDAM réalisé atteint {ondam}. Choisissez une autre année pour voir son évolution."
         }
       ]
     },
@@ -182,7 +184,7 @@
       "type": "question",
       "titre": "Que représentent les cliniques privées ?",
       "resume": "Le secteur hospitalier privé et l’origine de ses ressources.",
-      "formulations": ["d’où vient l’argent des cliniques ?", "combien coûtent les cliniques privées ?", "hospitalisation privée", "part du privé lucratif dans la CSBM"],
+      "formulations": ["d’où vient l’argent des cliniques ?", "combien coûtent les cliniques privées ?", "hospitalisation privée", "part du privé lucratif dans la CSBM", "qui paie les cliniques ?", "qui finance les cliniques privées"],
       "reponse": "Les établissements du secteur privé (cliniques) reçoivent {hop_priv}, soit {hop_priv_part} de la CSBM.",
       "verifie": {"noeud": "agg_es_priv", "montant": "hop_priv"},
       "etapes": [
@@ -214,7 +216,7 @@
       "type": "question",
       "titre": "Que représentent les médecins généralistes ?",
       "resume": "La dépense de soins, par professionnel, et ce qu’elle devient.",
-      "formulations": ["combien coûtent les médecins généralistes ?", "combien gagnent les généralistes ?", "revenu des médecins généralistes", "dépense de soins par généraliste"],
+      "formulations": ["combien coûtent les médecins généralistes ?", "combien gagnent les généralistes ?", "revenu des médecins généralistes", "dépense de soins par généraliste", "honoraires des généralistes"],
       "reponse": "La dépense de soins de médecins généralistes atteint {mg}, soit environ {mg_par_pro} par généraliste libéral : c’est une dépense, et non un revenu.",
       "verifie": {"noeud": "mg", "montant": "mg"},
       "etapes": [
@@ -262,7 +264,7 @@
       "type": "question",
       "titre": "Que finance la Sécurité sociale ?",
       "resume": "Les offreurs de soins qui reçoivent le plus de la Sécurité sociale.",
-      "formulations": ["où va l’argent de la Sécu ?", "que rembourse l’assurance maladie ?", "dépenses de la Sécurité sociale en santé", "part de l’État et de la Sécu dans la CSBM"],
+      "formulations": ["où va l’argent de la Sécu ?", "que rembourse l’assurance maladie ?", "dépenses de la Sécurité sociale en santé", "part de l’État et de la Sécu dans la CSBM", "que paie la Cnam ?"],
       "reponse": "La Sécurité sociale, l’État et les collectivités financent {secu} de la CSBM, soit {secu_part} ; la Sécurité sociale seule se décompose en régimes dans le zoom.",
       "verifie": {"noeud": "secu", "montant": "secu"},
       "etapes": [
@@ -278,7 +280,7 @@
       "type": "question",
       "titre": "Que financent les organismes complémentaires ?",
       "resume": "Mutuelles, assureurs et institutions de prévoyance.",
-      "formulations": ["part des complémentaires dans la CSBM ?", "que financent les mutuelles ?", "combien financent les complémentaires santé ?", "poids des mutuelles dans les dépenses de santé"],
+      "formulations": ["part des complémentaires dans la CSBM ?", "que financent les mutuelles ?", "combien financent les complémentaires santé ?", "poids des mutuelles dans les dépenses de santé", "les mutuelles remboursent combien ?"],
       "reponse": "Les organismes complémentaires financent {amc}, soit {amc_part} de la CSBM.",
       "verifie": {"noeud": "amc", "montant": "amc"},
       "etapes": [
@@ -328,12 +330,14 @@
       "resume": "La CSBM comparée à la première année disponible.",
       "formulations": ["comment les dépenses de santé ont-elles évolué ?", "évolution de la CSBM depuis le début de la série", "les dépenses de santé augmentent-elles ?", "croissance des dépenses de santé"],
       "reponse": "Entre {annee_debut} et {annee}, la CSBM passe de {csbm_debut} à {csbm}, soit {evol_csbm_pct} en euros courants, sans correction de l’inflation.",
+      "reponse_si_debut": "{annee} est l’année de départ de la série : la CSBM atteint {csbm}. Choisissez une autre année pour voir son évolution.",
       "verifie": {"noeud": "perimetre.csbm", "montant": "csbm"},
       "etapes": [
         {
           "titre": "Évolution depuis {annee_debut}",
           "etat": {"comparer": "debut"},
-          "texte": "Entre {annee_debut} et {annee}, la CSBM passe de {csbm_debut} à {csbm}, soit {evol_csbm_pct} en euros courants, sans correction de l’inflation. L’écart de chaque poste est affiché entre parenthèses ; le tableau des flux et l’export CSV le reprennent."
+          "texte": "Entre {annee_debut} et {annee}, la CSBM passe de {csbm_debut} à {csbm}, soit {evol_csbm_pct} en euros courants, sans correction de l’inflation. L’écart de chaque poste est affiché entre parenthèses ; le tableau des flux et l’export CSV le reprennent.",
+          "texte_si_debut": "{annee} est l’année de départ de la série : la CSBM atteint {csbm}. Choisissez une autre année avec la liste « Comparer à », dans « Affichage », pour voir son évolution."
         }
       ]
     },
@@ -343,13 +347,81 @@
       "titre": "Que compte-t-on au-delà des soins ?",
       "resume": "La dépense courante de santé au sens international.",
       "formulations": ["que compte la dépense courante de santé ?", "différence entre CSBM et DCSi", "soins de longue durée et prévention", "dépense de santé au sens international"],
-      "reponse": "La dépense courante de santé au sens international atteint {dcsi}, soit environ {dcsi_hab} par habitant : elle ajoute à la CSBM les soins de longue durée ({sld}) et la prévention ({prevention}).",
+      "reponse": "La dépense courante de santé au sens international atteint {dcsi}, soit environ {dcsi_hab} par habitant : elle ajoute à la CSBM les soins de longue durée ({sld}), la prévention ({prevention}) et la gouvernance du système de santé ({gouvernance}).",
       "verifie": {"perimetre": "dcsi", "noeud": "perimetre.dcsi", "montant": "dcsi"},
       "etapes": [
         {
           "titre": "Au-delà des soins",
           "etat": {"perimetre": "dcsi"},
-          "texte": "La dépense courante de santé au sens international ({dcsi}, soit environ {dcsi_hab} par habitant) ajoute à la CSBM les soins de longue durée ({sld}), la prévention ({prevention}) et la gouvernance du système de santé."
+          "texte": "La dépense courante de santé au sens international ({dcsi}, soit environ {dcsi_hab} par habitant) ajoute à la CSBM les soins de longue durée ({sld}), la prévention ({prevention}) et la gouvernance du système de santé ({gouvernance})."
+        }
+      ]
+    },
+    {
+      "id": "prise-en-charge-offreurs",
+      "type": "question",
+      "titre": "Quel est le taux de prise en charge par la Sécurité sociale selon l’offreur ?",
+      "resume": "La part que financent la Sécurité sociale, l’État et les collectivités, pour six grands offreurs.",
+      "formulations": ["taux de prise en charge par offreur", "part prise en charge par l’assurance maladie", "qui est le mieux remboursé ?", "taux de remboursement selon les soins"],
+      "reponse": "La Sécurité sociale, l’État et les collectivités financent {pec_hop_pub} des hôpitaux publics ({hop_pub}), {pec_cliniques} des cliniques privées, {pec_med} des médecins libéraux, {pec_pharma} des pharmacies, {pec_paramed} des autres professionnels de ville et {pec_optique} de l’optique et des dispositifs médicaux.",
+      "verifie": {"noeud": "agg_es_pub", "montant": "hop_pub"},
+      "etapes": [
+        {
+          "titre": "Un taux par offreur",
+          "etat": {"colorMode": "amont"},
+          "texte": "Colorés par financeur, les flux montrent, pour chaque offreur, la part de la Sécurité sociale, de l’État et des collectivités : {pec_hop_pub} pour les hôpitaux publics ({hop_pub}), {pec_cliniques} pour les cliniques privées, {pec_med} pour les médecins libéraux, {pec_pharma} pour les pharmacies, {pec_paramed} pour les autres professionnels de ville et {pec_optique} pour l’optique et les dispositifs médicaux. Ce n’est pas le taux de remboursement de l’assurance maladie obligatoire seule ; le partage entre hôpitaux publics et ESPIC est estimé."
+        }
+      ]
+    },
+    {
+      "id": "reste-a-charge-habitant",
+      "type": "question",
+      "titre": "Le reste à charge augmente-t-il ?",
+      "resume": "Le reste à charge par habitant et sa part de la CSBM, comparés à la première année disponible.",
+      "formulations": ["évolution du reste à charge", "reste à charge par habitant", "les ménages paient-ils plus qu’avant ?", "reste à charge depuis le début de la série"],
+      "reponse": "Le reste à charge atteint {rac_hab} par habitant en {annee}{provisoire} ({menages}, soit {menages_part} de la CSBM), contre {rac_hab_debut} en {annee_debut} ({menages_part_debut} de la CSBM), en euros courants.",
+      "reponse_si_debut": "Le reste à charge atteint {rac_hab} par habitant en {annee}{provisoire} ({menages}, soit {menages_part} de la CSBM), en euros courants ; {annee} est l’année de départ de la série : choisissez une autre année pour voir l’évolution.",
+      "verifie": {"noeud": "menages", "montant": "menages"},
+      "etapes": [
+        {
+          "titre": "Le reste à charge depuis {annee_debut}",
+          "etat": {"activeFin": "menages", "comparer": "debut"},
+          "texte": "Le reste à charge atteint {rac_hab} par habitant en {annee}{provisoire} ({menages}, soit {menages_part} de la CSBM), contre {rac_hab_debut} en {annee_debut} ({menages_part_debut} de la CSBM), en euros courants. Le montant par habitant est une moyenne, calculée avec la population en début d’année ; le filtre ne garde que les flux financés par les ménages.",
+          "texte_si_debut": "Le reste à charge atteint {rac_hab} par habitant en {annee}{provisoire} ({menages}, soit {menages_part} de la CSBM), en euros courants. {annee} est l’année de départ de la série : choisissez une autre année pour voir l’évolution."
+        }
+      ]
+    },
+    {
+      "id": "poids-pib",
+      "type": "question",
+      "titre": "Que pèsent les dépenses de santé dans le PIB ?",
+      "resume": "La CSBM, l’ONDAM réalisé et la dépense courante de santé rapportés au PIB.",
+      "formulations": ["dépenses de santé en part du PIB", "la santé dans le PIB", "poids de la santé dans l’économie", "CSBM en pourcentage du PIB"],
+      "reponse": "En {annee}{provisoire}, la CSBM ({csbm}) représente {csbm_pib} du PIB, l’ONDAM réalisé {ondam_pib} et la dépense courante de santé au sens international {dcsi_pib}.",
+      "verifie": {"noeud": "perimetre.csbm", "montant": "csbm"},
+      "etapes": [
+        {
+          "titre": "La santé dans le PIB",
+          "etat": {"entite": "perimetre.csbm"},
+          "texte": "En {annee}{provisoire}, la CSBM ({csbm}) représente {csbm_pib} du PIB, l’ONDAM réalisé ({ondam}) {ondam_pib} et la dépense courante de santé au sens international ({dcsi}) {dcsi_pib}. Ces rapports sont calculés avec le PIB de l’Insee (comptes nationaux) ; ils figurent aussi dans les tuiles de périmètre, en haut de page."
+        }
+      ]
+    },
+    {
+      "id": "ij-soins-de-ville",
+      "type": "question",
+      "titre": "Que pèsent les indemnités journalières, et comment évoluent-elles ?",
+      "resume": "Le poids des IJ dans les soins de ville et dans l’ONDAM, et leur évolution depuis le début de la série.",
+      "formulations": ["poids des IJ dans les soins de ville", "évolution des indemnités journalières", "les arrêts de travail augmentent-ils ?", "croissance des IJ"],
+      "reponse": "Les indemnités journalières représentent {ij} en {annee}{provisoire}, soit {ij_so_ville_part} du sous-objectif des soins de ville et {ij_part} de l’ONDAM ; elles évoluent de {ij_evol} depuis {annee_debut}, contre {evol_ondam_pct} pour l’ONDAM, en euros courants et hors dépenses de crise.",
+      "reponse_si_debut": "Les indemnités journalières représentent {ij} en {annee}{provisoire}, soit {ij_so_ville_part} du sous-objectif des soins de ville et {ij_part} de l’ONDAM, hors dépenses de crise ; {annee} est l’année de départ de la série : choisissez une autre année pour voir leur évolution.",
+      "verifie": {"perimetre": "ondam", "noeud": "ij", "montant": "ij"},
+      "etapes": [
+        {
+          "titre": "Les IJ depuis {annee_debut}",
+          "etat": {"perimetre": "ondam", "entite": "ij", "comparer": "debut"},
+          "texte": "Les indemnités journalières représentent {ij} en {annee}{provisoire}, soit {ij_so_ville_part} du sous-objectif des soins de ville et {ij_part} de l’ONDAM ; elles évoluent de {ij_evol} depuis {annee_debut}, contre {evol_ondam_pct} pour l’ONDAM, en euros courants. Ce sont les indemnités du sous-objectif des soins de ville, tous régimes, hors dépenses de crise : une évolution n’est pas une cause.",
+          "texte_si_debut": "Les indemnités journalières représentent {ij} en {annee}{provisoire}, soit {ij_so_ville_part} du sous-objectif des soins de ville et {ij_part} de l’ONDAM. {annee} est l’année de départ de la série : choisissez une autre année pour voir leur évolution."
         }
       ]
     }
