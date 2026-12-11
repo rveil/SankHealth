@@ -2,6 +2,16 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.47.2 — 11 décembre 2026
+
+Corrections du code (suites de la revue du 11 décembre 2026).
+
+- **Formats** : plus de « NaN % » (une part indéfinie s’affiche « — »), ni « -< 1 M€ », ni « 10,0 Md€ » pour 9,96 Md€ (affiché « 10 Md€ »), ni « +0,0 % ».
+- **Page d’accueil** : description sans année ; préchargement des modules (liste vérifiée par un test).
+- **Code** : cinq exports inutiles retirés ; reprise des anciens identifiants d’adresse fiabilisée.
+- **Tests** : invariants (aucune vue sans valeur numérique, adresse idempotente) et exports jusque-là sans test.
+- **À valider par l’auteur** : « — » affiché à la place d’une part indéfinie.
+
 ## 0.47.1 — 11 décembre 2026
 
 Vérification d’ensemble de la version 0.47.0 par six sessions de contrôle (rapports dans `docs/controles/2026-12-11-*.md`).

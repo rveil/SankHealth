@@ -18,15 +18,6 @@
 // l'ensemble » : 1 point (0,01).
 export const SEUIL_COMME_ENSEMBLE = 0.01;
 
-export const CLASSES = ['plus', 'moins', 'comme', 'aval'];
-
-export const LIBELLES_CLASSE = {
-  plus: 'Plus vite que l’ensemble',
-  moins: 'Moins vite que l’ensemble',
-  comme: 'Comme l’ensemble',
-  aval: 'Aval ou écart de répartition : non comparé',
-};
-
 // Couleurs des flux (trait de 72 % d'opacité sur le fond du diagramme : le
 // contraste de 3:1 des éléments graphiques, WCAG 1.4.11, est vérifié dans
 // tests/differentiel.test.mjs, avec le fond de chaque habillage). Teinte chaude
