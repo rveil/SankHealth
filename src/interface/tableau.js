@@ -16,6 +16,10 @@ export function TableauFlux({ app, fermer }) {
   const g = app.graph, S = app.state, M = app.props.modele;
   if (!g) return null;
   const perim = M.PERIMETRES[S.perimetre];
+  // vue « Pathologies » (version 0.46.0) : année des données affichées, part du total de la cartographie
+  const pathos = S.perimetre === 'pathologies';
+  const annee = pathos ? g.year : S.year;
+  const titreVue = pathos ? `${perim.nom_complet} ${annee}` : `${perim.libelle} ${S.year}${M.YEARS[S.year] && M.YEARS[S.year].provisoire ? ' (données provisoires)' : ''}`;
   const { flux } = elementsAffiches(g, S.perimetre);
   const lignes = flux.slice().sort((p, q) => g.nodes[p.a].col - g.nodes[q.a].col || q.value - p.value);
   const montant = v => (Math.abs(v) < 0.1 ? fmtPrecis(v) : fmt(v));
@@ -26,16 +30,16 @@ export function TableauFlux({ app, fermer }) {
       <div class="tete-ligne">
         <div>
           <div class="nature"><span class="type">Alternative textuelle du diagramme</span></div>
-          <h2 id="hf-tableau-titre">Flux · ${perim.libelle} ${S.year}${M.YEARS[S.year] && M.YEARS[S.year].provisoire ? ' (données provisoires)' : ''}</h2>
+          <h2 id="hf-tableau-titre">Flux · ${titreVue}</h2>
         </div>
         <button type="button" class="hf-fermer" data-focus-initial onClick=${fermer} aria-label="Fermer le tableau">×</button>
       </div>
     </div>
     <div class="corps">
-      <p class="texte">${lignes.length} flux de la vue affichée, du financement vers les destinations, par montant décroissant au sein de chaque colonne. Total ${g.filtre ? 'de la vue filtrée' : dePerimetre(perim.libelle)} : ${fmt(g.total)}.${c ? ` Comparaison avec ${c.annee} : écarts en euros courants.` : ''}</p>
+      <p class="texte">${lignes.length} flux de la vue affichée, ${pathos ? 'des groupes de pathologies vers les postes' : 'du financement vers les destinations'}, par montant décroissant au sein de chaque colonne. Total ${g.filtre ? (pathos ? 'de la vue zoomée' : 'de la vue filtrée') : pathos ? 'de la cartographie' : dePerimetre(perim.libelle)} : ${fmt(g.total)}.${c ? ` Comparaison avec ${c.annee} : écarts en euros courants.` : ''}</p>
       <div class="hf-tableau-defile" tabindex="0" role="region" aria-labelledby="hf-tableau-titre">
         <table class="hf-tableau">
-          <caption class="hf-invisible">Flux financiers, ${perim.libelle} ${S.year}, en milliards d'euros</caption>
+          <caption class="hf-invisible">${pathos ? 'Dépenses par pathologie' : 'Flux financiers'}, ${pathos ? annee : perim.libelle + ' ' + S.year}, en milliards d'euros</caption>
           <thead><tr><th scope="col">Origine</th><th scope="col">Destination</th><th scope="col" class="nombre">Montant</th>${c ? html`<th scope="col" class="nombre">${c.annee}</th><th scope="col" class="nombre">Écart</th><th scope="col">Sens</th>` : null}<th scope="col">Statut</th></tr></thead>
           <tbody>
             ${lignes.map(l => html`<tr key=${l.a + '>' + l.b}>

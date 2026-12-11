@@ -8,9 +8,19 @@
     "csbm": "Soins de ville et hospitalisations de la cartographie, rapprochés du financement de la CSBM par la Sécurité sociale (comptes de la santé, financeur f110) ; prestations en espèces exclues, hors CSBM."
   },
   "grands_postes": [
-    {"id": "ville", "libelle": "Soins de ville", "cnam": "Soins de ville"},
-    {"id": "hopital", "libelle": "Hospitalisations", "cnam": "Hospitalisations (tous secteurs)"},
-    {"id": "especes", "libelle": "Prestations en espèces", "cnam": "Prestations en espèces"}
+    {"id": "ville", "libelle": "Soins de ville", "cnam": "Soins de ville", "couleur": "#257de0"},
+    {
+      "id": "hopital",
+      "libelle": "Hospitalisations",
+      "cnam": "Hospitalisations (tous secteurs)",
+      "couleur": "#f47230"
+    },
+    {
+      "id": "especes",
+      "libelle": "Prestations en espèces",
+      "cnam": "Prestations en espèces",
+      "couleur": "#00b894"
+    }
   ],
   "postes_cnam": [
     {
@@ -857,6 +867,7 @@
       "id": "HHP_CAT_INC",
       "libelle": "Hospitalisations hors pathologies repérées (avec ou sans pathologies, traitements ou maternité)",
       "court": "Hospitalisations ponctuelles hors pathologies",
+      "abrege": "Hospitalisations ponctuelles",
       "parent": null,
       "ordre": 3,
       "montants": {
@@ -1018,6 +1029,7 @@
       "id": "IRT_CAT_CAT",
       "libelle": "Insuffisance rénale chronique terminale",
       "court": "Insuffisance rénale chronique terminale",
+      "abrege": "Insuffisance rénale terminale",
       "parent": null,
       "ordre": 4,
       "montants": {
@@ -1340,6 +1352,7 @@
       "id": "MFP_CAT_EXC",
       "libelle": "Maladies du foie ou du pancréas (hors mucoviscidose)",
       "court": "Maladies du foie ou du pancréas",
+      "abrege": "Foie ou pancréas",
       "parent": null,
       "ordre": 6,
       "montants": {
@@ -1501,6 +1514,7 @@
       "id": "IRV_CAT_CAT",
       "libelle": "Maladies inflammatoires ou rares ou infection VIH",
       "court": "Maladies inflammatoires, rares, VIH",
+      "abrege": "Inflammatoires, rares, VIH",
       "parent": null,
       "ordre": 7,
       "montants": {
@@ -1984,6 +1998,7 @@
       "id": "RES_CAT_EXC",
       "libelle": "Maladies respiratoires chroniques (hors mucoviscidose)",
       "court": "Maladies respiratoires chroniques",
+      "abrege": "Maladies respiratoires",
       "parent": null,
       "ordre": 10,
       "montants": {
@@ -2306,6 +2321,7 @@
       "id": "TAA_CAT_EXC",
       "libelle": "Traitements antalgiques ou anti-inflammatoires (hors pathologies, traitements, maternité ou hospitalisations)",
       "court": "Traitements antalgiques ou anti-inflammatoires",
+      "abrege": "Antalgiques (traitements)",
       "parent": null,
       "ordre": 12,
       "montants": {
@@ -2467,6 +2483,7 @@
       "id": "TFC_CAT_EXC",
       "libelle": "Traitements du risque vasculaire (hors pathologies)",
       "court": "Traitements du risque vasculaire (hors pathologies)",
+      "abrege": "Risque vasculaire (traitements)",
       "parent": null,
       "ordre": 13,
       "montants": {
@@ -2628,6 +2645,7 @@
       "id": "TPS_CAT_EXC",
       "libelle": "Traitements psychotropes (hors pathologies)",
       "court": "Traitements psychotropes (hors pathologies)",
+      "abrege": "Traitements psychotropes",
       "parent": null,
       "ordre": 14,
       "montants": {
@@ -2789,6 +2807,7 @@
       "id": "INF_COV_HOS",
       "libelle": "Hospitalisation pour Covid-19",
       "court": "Hospitalisation pour Covid-19",
+      "abrege": "Covid-19 (hospitalisation)",
       "parent": null,
       "ordre": 15,
       "montants": {
@@ -2950,6 +2969,7 @@
       "id": "ALD_CAT_CAT",
       "libelle": "Affections de longue durée (dont 31 et 32) pour d'autres causes",
       "court": "Autres affections de longue durée",
+      "abrege": "Autres ALD",
       "parent": null,
       "ordre": 16,
       "montants": {
@@ -3111,6 +3131,7 @@
       "id": "POP_TOT_ABS",
       "libelle": "Pas de pathologie repérée, traitement, maternité, hospitalisation ou traitement antalgique ou anti-inflammatoire",
       "court": "Aucune pathologie, traitement ni épisode repéré",
+      "abrege": "Sans pathologie repérée",
       "parent": null,
       "ordre": 17,
       "montants": {
@@ -5511,6 +5532,7 @@
     {
       "id": "MCV_TRC_IND",
       "libelle": "Troubles du rythme ou de la conduction cardiaque",
+      "abrege": "Rythme ou conduction cardiaque",
       "parent": "MCV_CAT_CAT",
       "ordre": 32,
       "montants": {
@@ -7911,6 +7933,7 @@
     {
       "id": "PSY_ENF_IND",
       "libelle": "Troubles psychiatriques débutant dans l'enfance",
+      "abrege": "Troubles débutant dans l’enfance",
       "parent": "PSY_CAT_CAT",
       "ordre": 47,
       "montants": {
@@ -8391,6 +8414,7 @@
     {
       "id": "TFC_HTA_EXC",
       "libelle": "Traitements antihypertenseurs (hors pathologies)",
+      "abrege": "Antihypertenseurs",
       "parent": "TFC_CAT_EXC",
       "ordre": 50,
       "montants": {
@@ -8551,6 +8575,7 @@
     {
       "id": "TFC_LIP_EXC",
       "libelle": "Traitements hypolipémiants (hors pathologies)",
+      "abrege": "Hypolipémiants",
       "parent": "TFC_CAT_EXC",
       "ordre": 51,
       "montants": {
@@ -8711,6 +8736,7 @@
     {
       "id": "TPS_ADR_EXC",
       "libelle": "Traitements antidépresseurs ou thymorégulateurs (hors pathologies)",
+      "abrege": "Antidépresseurs ou thymorégulateurs",
       "parent": "TPS_CAT_EXC",
       "ordre": 52,
       "montants": {
@@ -8871,6 +8897,7 @@
     {
       "id": "TPS_ANX_EXC",
       "libelle": "Traitements anxiolytiques (hors pathologies)",
+      "abrege": "Anxiolytiques",
       "parent": "TPS_CAT_EXC",
       "ordre": 53,
       "montants": {
@@ -9031,6 +9058,7 @@
     {
       "id": "TPS_HYP_EXC",
       "libelle": "Traitements hypnotiques (hors pathologies)",
+      "abrege": "Hypnotiques",
       "parent": "TPS_CAT_EXC",
       "ordre": 54,
       "montants": {
@@ -9191,6 +9219,7 @@
     {
       "id": "TPS_NLE_EXC",
       "libelle": "Traitements neuroleptiques (hors pathologies)",
+      "abrege": "Neuroleptiques",
       "parent": "TPS_CAT_EXC",
       "ordre": 55,
       "montants": {
@@ -9831,6 +9860,7 @@
     {
       "id": "CAN_BPU_SUR",
       "libelle": "Cancer bronchopulmonaire sous surveillance",
+      "abrege": "Bronchopulmonaire, surveillance",
       "parent": "CAN_BPU_CAT",
       "ordre": 59,
       "montants": {
@@ -10151,6 +10181,7 @@
     {
       "id": "CAN_PRO_SUR",
       "libelle": "Cancer de la prostate sous surveillance",
+      "abrege": "Prostate, surveillance",
       "parent": "CAN_PRO_CAT",
       "ordre": 61,
       "montants": {
@@ -10471,6 +10502,7 @@
     {
       "id": "CAN_SEI_SUR",
       "libelle": "Cancer du sein de la femme sous surveillance",
+      "abrege": "Cancer du sein, surveillance",
       "parent": "CAN_SEI_CAT",
       "ordre": 63,
       "montants": {
@@ -11911,6 +11943,7 @@
     {
       "id": "IFL_MIC_IND",
       "libelle": "Maladies inflammatoires chroniques intestinales",
+      "abrege": "Inflammatoires intestinales",
       "parent": "IFL_CAT_CAT",
       "ordre": 72,
       "montants": {
@@ -12071,6 +12104,7 @@
     {
       "id": "IFL_PRM_IND",
       "libelle": "Polyarthrite rhumatoïde ou maladies apparentées",
+      "abrege": "Polyarthrite et apparentées",
       "parent": "IFL_CAT_CAT",
       "ordre": 73,
       "montants": {
@@ -12231,6 +12265,7 @@
     {
       "id": "IFL_SPA_IND",
       "libelle": "Spondylarthrite ankylosante ou maladies apparentées",
+      "abrege": "Spondylarthrite et apparentées",
       "parent": "IFL_CAT_CAT",
       "ordre": 74,
       "montants": {
@@ -12391,6 +12426,7 @@
     {
       "id": "IFL_AUT_IND",
       "libelle": "Autres maladies inflammatoires chroniques",
+      "abrege": "Autres inflammatoires chroniques",
       "parent": "IFL_CAT_CAT",
       "ordre": 75,
       "montants": {
@@ -12551,6 +12587,7 @@
     {
       "id": "RAR_HTH_CAT",
       "libelle": "Hémophilie ou troubles de l'hémostase graves",
+      "abrege": "Hémophilie, hémostase grave",
       "parent": "RAR_CAT_CAT",
       "ordre": 76,
       "montants": {
@@ -12711,6 +12748,7 @@
     {
       "id": "RAR_MMH_IND",
       "libelle": "Maladies métaboliques héréditaires ou amylose",
+      "abrege": "Métaboliques héréditaires, amylose",
       "parent": "RAR_CAT_CAT",
       "ordre": 77,
       "montants": {
@@ -13032,6 +13070,7 @@
       "id": "top_SoiCour",
       "libelle": "Soins courants",
       "court": "Soins courants (toute la population)",
+      "abrege": "Soins courants",
       "parent": null,
       "ordre": 1000,
       "montants": {

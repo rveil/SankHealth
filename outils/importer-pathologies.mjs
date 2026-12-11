@@ -40,10 +40,12 @@ export const CODE_SOINS_COURANTS = 'top_SoiCour';
 const LIGNE_TOTAL = 'Total des dépenses remboursées';
 
 // Grands postes de la Cnam (dep_niv_1).
+// Couleurs des grands postes dans la vue : trois teintes contrôlées ensemble
+// (bande de luminance, saturation, séparation pour les daltonismes).
 export const GRANDS_POSTES = [
-  { id: 'ville', libelle: 'Soins de ville', cnam: 'Soins de ville' },
-  { id: 'hopital', libelle: 'Hospitalisations', cnam: 'Hospitalisations (tous secteurs)' },
-  { id: 'especes', libelle: 'Prestations en espèces', cnam: 'Prestations en espèces' },
+  { id: 'ville', libelle: 'Soins de ville', cnam: 'Soins de ville', couleur: '#257de0' },
+  { id: 'hopital', libelle: 'Hospitalisations', cnam: 'Hospitalisations (tous secteurs)', couleur: '#f47230' },
+  { id: 'especes', libelle: 'Prestations en espèces', cnam: 'Prestations en espèces', couleur: '#00b894' },
 ];
 
 // Les 27 postes de la Cnam (dep_niv_2, lignes « Partiel »), dans l'ordre d'écriture des montants.
@@ -131,6 +133,41 @@ export const COURTS = {
   INF_COV_HOS: 'Hospitalisation pour Covid-19',
 };
 
+// Formes abrégées des libellés courts les plus longs, pour le diagramme sur
+// petit écran (le libellé court reste dans le nom accessible et la fiche).
+export const ABREGES = {
+  HHP_CAT_INC: 'Hospitalisations ponctuelles',
+  POP_TOT_ABS: 'Sans pathologie repérée',
+  IRV_CAT_CAT: 'Inflammatoires, rares, VIH',
+  TPS_CAT_EXC: 'Traitements psychotropes',
+  TFC_CAT_EXC: 'Risque vasculaire (traitements)',
+  [CODE_SOINS_COURANTS]: 'Soins courants',
+  IRT_CAT_CAT: 'Insuffisance rénale terminale',
+  RES_CAT_EXC: 'Maladies respiratoires',
+  ALD_CAT_CAT: 'Autres ALD',
+  MFP_CAT_EXC: 'Foie ou pancréas',
+  TAA_CAT_EXC: 'Antalgiques (traitements)',
+  INF_COV_HOS: 'Covid-19 (hospitalisation)',
+  // niveaux 2 et 3 (zooms)
+  MCV_TRC_IND: 'Rythme ou conduction cardiaque',
+  PSY_ENF_IND: 'Troubles débutant dans l’enfance',
+  TFC_HTA_EXC: 'Antihypertenseurs',
+  TFC_LIP_EXC: 'Hypolipémiants',
+  TPS_ADR_EXC: 'Antidépresseurs ou thymorégulateurs',
+  TPS_ANX_EXC: 'Anxiolytiques',
+  TPS_HYP_EXC: 'Hypnotiques',
+  TPS_NLE_EXC: 'Neuroleptiques',
+  CAN_BPU_SUR: 'Bronchopulmonaire, surveillance',
+  CAN_SEI_SUR: 'Cancer du sein, surveillance',
+  CAN_PRO_SUR: 'Prostate, surveillance',
+  IFL_MIC_IND: 'Inflammatoires intestinales',
+  IFL_SPA_IND: 'Spondylarthrite et apparentées',
+  IFL_PRM_IND: 'Polyarthrite et apparentées',
+  IFL_AUT_IND: 'Autres inflammatoires chroniques',
+  RAR_MMH_IND: 'Métaboliques héréditaires, amylose',
+  RAR_HTH_CAT: 'Hémophilie, hémostase grave',
+};
+
 // ---------------------------------------------------------------------------
 // Lecture de l'extrait (séparateur « ; », sans guillemets : vérifié).
 
@@ -200,6 +237,7 @@ export function construire(lignes) {
       id: code,
       libelle: libelleDe(code),
       ...(COURTS[code] ? { court: COURTS[code] } : {}),
+      ...(ABREGES[code] ? { abrege: ABREGES[code] } : {}),
       parent: parentDe(code),
       ordre: ref(code).tri === '' ? (code === CODE_SOINS_COURANTS ? 1000 : 0) : Number(ref(code).tri),
       montants: enregistrement(montants, 'Md€', `${reference(code)}, lignes « Partiel » (27 postes) ; euros convertis en Md€, arrondis au millier d’euros.`),

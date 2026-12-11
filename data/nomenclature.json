@@ -57,6 +57,13 @@
       "nom_complet": "Dépense courante de santé au sens international",
       "note": "Périmètre le plus large ({montant} en {annee}) : CSBM + soins de longue durée + prévention + gouvernance ; hors indemnités journalières.",
       "indicateur": "Dépense courante (large)"
+    },
+    {
+      "id": "pathologies",
+      "libelle": "Pathologies",
+      "nom_complet": "Dépenses remboursées par pathologie",
+      "note": "cartographie des pathologies et des dépenses de l’Assurance Maladie ({montant} en {annee}) : dépenses remboursées par tous les régimes et rattachables à une personne, prestations en espèces comprises. Ni CSBM ni ONDAM : la vue ne se raccorde pas aux financeurs.",
+      "indicateur": "Par pathologie"
     }
   ],
   "professions": [

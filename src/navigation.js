@@ -43,7 +43,7 @@ export const aDesComposantes = (modele, id, perimetre) => !!id && !estMembre(mod
 // Les modes de rémunération sont-ils proposés pour ce bloc ? Offreur (ou
 // famille d'un seul offreur) qui a des modes, hors ONDAM ; pas un membre de
 // niveau 2.
-export const modesProposes = (modele, id, perimetre) => !!id && !estMembre(modele, id) && !estMode(modele, id) && modesPossibles(modele, id, perimetre);
+export const modesProposes = (modele, id, perimetre) => !!id && perimetre !== 'pathologies' && !estMembre(modele, id) && !estMode(modele, id) && modesPossibles(modele, id, perimetre);
 
 // Modes affichés ou retour : zoom sur le bloc avec la colonne de ses modes ;
 // à nouveau, retour à ses composantes. Pour un mode zoomé, retour à son
@@ -114,6 +114,8 @@ export const idFiche = etat => (etat.isoler && etat.selection ? etat.selection :
 // Blocs que les filtres sélectionnent : financeur, famille de destinations,
 // profession (son offreur, ou la famille qui réunit ses offreurs).
 export function blocsDesFiltres(modele, etat) {
+  // vue « Pathologies » : pas de filtre
+  if (etat.perimetre === 'pathologies') return { fin: null, dest: null, prof: null };
   const fin = etat.perimetre !== 'ondam' && etat.activeFin ? etat.activeFin : null;
   const d = etat.perimetre === 'csbm' && etat.activeGroup ? modele.AGG_DEST.find(x => x.group === etat.activeGroup) : null;
   const p = etat.perimetre !== 'ondam' && etat.profession ? modele.PROFESSIONS.find(x => x.id === etat.profession) : null;
@@ -174,6 +176,8 @@ export function etatZoom(modele, etat, id) {
 // composé › financeur détaillé ; famille de destinations › destination.
 export function cheminDe(modele, id) {
   if (!id) return [];
+  // vue « Pathologies » (version 0.46.0) : groupe › sous-groupe ; grand poste › poste
+  if (modele.PATHOLOGIES && modele.PATHOLOGIES.estNoeud(id)) return modele.PATHOLOGIES.chemin(id);
   if (modele.MODES) return modele.MODES.chemin(id);
   if (modele.NIVEAUX) return modele.NIVEAUX.chemin(id);
   return [{ id, libelle: id }];

@@ -15,6 +15,7 @@ import { idEntiteOrganisme, mesuresAnnee } from './organismes.js';
 
 export const TYPES = [
   { id: 'perimetres', libelle: 'Périmètres' },
+  { id: 'pathologies', libelle: 'Pathologies (dépenses remboursées par pathologie)' },
   { id: 'financeurs', libelle: 'Financeurs' },
   { id: 'offreurs', libelle: 'Offreurs de soins et postes de dépenses' },
   { id: 'modes', libelle: 'Modes de rémunération (forfaits, contrats, exercice coordonné…)' },
@@ -61,6 +62,27 @@ export function indexDesEntites(modele, donnees, annee) {
     const P = modele.PERIMETRES[p];
     ajouter('perimetres', PREFIXE_PERIMETRE + p, `${P.libelle} — ${P.nom_complet}`, Y[p], p, {});
     entrees[entrees.length - 1].part = null;
+  }
+
+  // Pathologies (lot 5, version 0.46.0) : le périmètre, puis les groupes de
+  // niveaux 1 et 2 ; montant de l'année affichée de la cartographie (2025 → 2024)
+  const PA = modele.PATHOLOGIES;
+  if (PA) {
+    const gp = PA.graphe(annee), tot = gp.totalPerimetre;
+    const P = modele.PERIMETRES.pathologies;
+    const etat = entite => ({ year: annee, perimetre: 'pathologies', entite, panneau: null, isoler: false, detailler: false, modes: false, intermediaires: false, selection: null });
+    const partLibelle = 'du total de la cartographie';
+    entrees.push({ type: 'perimetres', id: PREFIXE_PERIMETRE + 'pathologies', libelle: `${P.libelle} — ${P.nom_complet}`, montant: tot, part: null, perimetre: 'pathologies', niveau: 0,
+      etat: { ...etat(PREFIXE_PERIMETRE + 'pathologies') }, termes: [`${P.libelle} ${P.nom_complet}`, ...(synonymes[PREFIXE_PERIMETRE + 'pathologies'] || [])].map(normaliser), partLibelle });
+    const G = PA.donnees.groupes, valeur = g => PA.noeudDe(g.id, annee).value;
+    const racines = G.filter(x => x.parent === null).sort((x, y) => !x.patients - !y.patients || valeur(y) - valeur(x));
+    for (const g of racines.flatMap(r => [r, ...G.filter(x => x.parent === r.id).sort((x, y) => valeur(y) - valeur(x))])) {
+      const n = PA.noeudDe(g.id, annee);
+      const niveau = g.parent === null ? 0 : 1;
+      // un sous-groupe s'ouvre sélectionné dans le zoom de son groupe
+      entrees.push({ type: 'pathologies', id: g.id, libelle: g.court || g.libelle, montant: n.value, part: n.value / tot, perimetre: 'pathologies', niveau,
+        etat: niveau ? { ...etat(g.parent), isoler: true, detailler: true, selection: g.id } : etat(g.id), termes: [g.libelle, g.court || '', ...(synonymes[g.id] || [])].filter(Boolean).map(normaliser), partLibelle });
+    }
   }
 
   // Graphe CSBM entièrement détaillé, et agrégé

@@ -98,6 +98,13 @@ export function honorairesParProfessionnel(donnees, id, annee) {
 // Montant d'une entité pour une année, dans la vue (réglages e).
 // Renvoie { valeur, prov } ou null si l'entité est absente de la vue cette année.
 export function montantEntite(modele, e, id, annee) {
+  // vue « Pathologies » (version 0.46.0) : montant de l'année si elle est publiée
+  const PA = modele.PATHOLOGIES;
+  if (PA && (PA.estNoeud(id) || id === PREFIXE_PERIMETRE + 'pathologies')) {
+    if (!PA.annees().includes(+annee)) return null;
+    if (PA.estNoeud(id)) { const n = PA.noeudDe(id, +annee); return { valeur: n.value, prov: n.prov }; }
+    const t = PA.graphe(+annee); return { valeur: t.totalPerimetre, prov: { statut: 'officiel', controle: PA.donnees.total.total.date_controle } };
+  }
   if (estPerimetre(id)) {
     const p = id.slice(PREFIXE_PERIMETRE.length), Y = modele.YEARS[annee];
     if (!Y) return null;

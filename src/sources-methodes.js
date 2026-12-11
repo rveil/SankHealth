@@ -113,9 +113,10 @@ export function verificationsDe(enr) {
     .map(v => ({ source: v.source, controle: v.controle || null }));
 }
 
-// Enregistrements des fichiers du diagramme : [{ chemin, enr }].
+// Enregistrements des fichiers du diagramme : [{ chemin, enr }]. La vue
+// « Pathologies » (version 0.46.0), à part, a sa propre ligne de sources.
 function enregistrementsDuDiagramme(donnees) {
-  return FICHIERS_CHIFFRES.filter(f => donnees[f]).flatMap(f => listerEnregistrements(donnees[f], f));
+  return FICHIERS_CHIFFRES.filter(f => donnees[f] && f !== 'pathologies').flatMap(f => listerEnregistrements(donnees[f], f));
 }
 
 // Nom court d'un organisme du registre (« organismes »), sinon son nom.
