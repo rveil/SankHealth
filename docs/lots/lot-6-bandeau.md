@@ -9,7 +9,7 @@ Choix tranchés le 11 décembre 2026 (note, § 7 ; `docs/arbitrages.md`) :
 2. Report de la comparaison internationale levé pour ce seul graphique ; raison corrigée dans `docs/arbitrages.md`.
 3. Treemap de l’ONDAM : dépenses publiques par fonction (Insee, COFOG niveau 1, tableau 3.301), santé entière, ONDAM cité à côté avec la mention de champ.
 4. Reste à charge par décile : primes et reste à charge après AMC en % du revenu (fiche 15, graphique 1), reste à charge avant et après AMC en euros par personne (fiche 14, graphiques 1 et 6), sans calcul du site ; dispersion (fiche 15, graphique 4) en second graphique.
-5. Balance commerciale : série annuelle depuis 2015, tirée des données détaillées des douanes (CPF), avec les points de 2000 et 2010 de l’analyse annuelle. Remplacement proposé le 11 décembre 2026, à valider : série A129 « brute estimée » de lekiosque, 2011 à 2025 (même base que les tableaux de synthèse ; les données détaillées sont brutes de collecte, avec des ruptures depuis 2022).
+5. Balance commerciale : séries A129 « brutes estimées » de lekiosque, 2011 à 2025, plus 2000 et 2010 de l’analyse annuelle 2025. C’est la même base que les tableaux de synthèse (décision de l’auteur du 11 décembre 2026, qui remplace les données détaillées en open data : celles-ci sont brutes de collecte, avec des ruptures de série depuis 2022). Le solde santé est montré à côté du solde total des biens, sans pourcentage, avec le détail entre pharmacie et dispositifs médicaux (électromédical ; instruments médicaux et optique).
 6. Graphique de la CSBM : 2021 à 2025.
 
 Calendrier : après la fusion de l’interface des pathologies (lot 5), qui ajoute le 4e périmètre et donc la 6e tuile. Branche `claude/lot-bandeau`, repartie de `main` à ce moment.
@@ -44,8 +44,8 @@ Calendrier : après la fusion de l’interface des pathologies (lot 5), qui ajou
    | ONDAM | Treemap de la COFOG, niveau 1, santé entière, ONDAM cité à côté ; mention de champ obligatoire |
    | DCSi | Barres horizontales en % du PIB, France, UE et quatre à six pays, années 2024 et 2025 (provisoire) distinguées |
    | Reste à charge | Barres par décile, en % du revenu et en euros, puis la dispersion ; données 2023, indépendantes du sélecteur d’année, mention de champ |
-   | Importations | Soldes annuels par catégorie (pharmacie, équipements électromédicaux, instruments médicaux et optique), plus 2000 et 2010, et solde total à côté, sans pourcentage ; aucun rapprochement en montant avec l’estimation du site |
-   | Pathologies | Rapprochement avec l’ONDAM et la part Sécurité sociale de la CSBM (`src/pathologies.js`) |
+   | Importations | Solde santé annuel, détaillé entre pharmacie et dispositifs médicaux (électromédical ; instruments médicaux et optique), 2011 à 2025 plus 2000 et 2010, et solde total des biens à côté, sans pourcentage ; aucun rapprochement en montant avec l’estimation du site |
+   | Pathologies | Rapprochement avec l’ONDAM et la part Sécurité sociale de la CSBM (`src/pathologies.js`) ; mention ODbL de data.ameli dans la fenêtre, selon `LICENCES.md` (version 0.45.2) |
 
 6. **Données nouvelles** : `data/contexte.json`, où chaque série est un enregistrement chiffré (valeurs, unité, années, statut, source, référence au tableau et à la page, date de contrôle, licence).
    - Extraits bruts dans `sources/<organisme>/` avec un LISEZMOI et leur empreinte : Insee 3.301 ; tableur de la fiche 29 de la DREES ; XLSX des fiches 14 et 15 du panorama de la complémentaire santé ; douanes.

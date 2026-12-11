@@ -269,7 +269,7 @@ Les données sont déjà dans `data/agregats.json` (`financement_csbm`, 2021 à 
   - les bases complètes en open data (data.gouv.fr, douane.gouv.fr), détail NC8 × pays × CPF6, un fichier par an depuis 2004. Leur LISEZ-MOI précise qu’elles sont « brutes de collecte, sans intégration de correction de la non-réponse » et touchées par des ruptures de série depuis janvier 2022, surtout pour les échanges avec l’UE **[source]** ;
   - les séries longues annuelles par A129 de lekiosque, 2011 à 2025, « brutes estimées », c’est-à-dire avec les estimations des déclarations tardives : la base des tableaux de synthèse **[source]**. Les valeurs de 2025 égalent celles de l’analyse annuelle.
 
-  La seconde est retenue dans `sources/douanes/historique-produit-sante-2011-2025.csv`, avec son LISEZMOI ; voir le choix 5. Soldes par catégorie, en Md€ **[calcul, exportations moins importations]** :
+  La seconde est retenue (décision de l’auteur du 11 décembre 2026, choix 5) : `sources/douanes/historique-produit-sante-2011-2025.csv`, avec son LISEZMOI. Soldes par catégorie, en Md€ **[calcul, exportations moins importations]** :
 
   | Année | Pharmacie (C21Z) | Équipements électromédicaux (C26F) | Instruments médicaux, optique (C32B) | Ensemble santé | Solde de toutes les A129 |
   |---|---|---|---|---|---|
@@ -335,7 +335,7 @@ Décisions de l’auteur du 11 décembre 2026, transmises par la session princip
 5. **Série de la balance commerciale**
    - (a) **retenu** : série annuelle depuis 2015, tirée des données détaillées des douanes (CPF), avec les points de 2000 et 2010 de l’analyse annuelle ;
 
-     **Proposition de remplacement, du 11 décembre 2026, à valider** : la série A129 « brute estimée » de lekiosque, de 2011 à 2025, avec les points de 2000 et 2010. C’est la même base que les tableaux de synthèse ; les données détaillées sont, elles, brutes de collecte et présentent des ruptures de série depuis 2022 (§ 5.5). Les principes actifs ne sont plus isolés ;
+     **Remplacée le 11 décembre 2026 (décision de l’auteur, « Q5 bis »)** par la série A129 « brute estimée » de lekiosque, de 2011 à 2025, avec les points de 2000 et 2010. C’est la même base que les tableaux de synthèse ; les données détaillées sont, elles, brutes de collecte et présentent des ruptures de série depuis 2022 (§ 5.5). Les principes actifs ne sont plus isolés. Le solde santé est montré à côté du solde total des biens, sans pourcentage, avec le détail entre pharmacie et dispositifs médicaux ;
    - (b) les seules années publiées dans l’analyse annuelle (2000, 2010, 2023 à 2025) ;
    - (c) série depuis 2000 tirée de lekiosque, ce qui demande d’ouvrir ce domaine dans l’environnement.
 6. **Série du graphique de la CSBM**
