@@ -10,12 +10,15 @@ import { fmt, pct } from '../format.js';
 import { indexDesEntites, rechercher, TYPES, SOUS_TYPES_ORGANISMES } from '../index-entites.js';
 import { md } from './organismes.js';
 import { dePerimetre } from './fiche.js';
-import { questions, allerEtape, etapeDeLaDemo, fenetreFlottante } from './parcours.js';
+import { questions, allerEtape, etapeDeLaDemo, fenetreFlottante, variables } from './parcours.js';
+import { reponseQuestion } from '../parcours.js';
+import { rechercherQuestions } from '../questions.js';
+import { lireSeuil, fluxAuDessus } from '../filtre-montant.js';
 
 export class Explorer extends Component {
   constructor(props) {
     super(props);
-    this.state = { requete: '' };
+    this.state = { requete: '', seuil: '' };
   }
 
   componentDidMount() { this.saisieDemo(); }
@@ -64,7 +67,9 @@ export class Explorer extends Component {
       if (premier) premier.focus();
     } else if (ev.key === 'Enter') {
       const r = rechercher(this.index(), this.state.requete, 1);
-      if (r.length) { ev.preventDefault(); this.ouvrir(r[0]); }
+      if (r.length) { ev.preventDefault(); this.ouvrir(r[0]); return; }
+      const qs = rechercherQuestions(questions(this.props.app), this.state.requete, 1);
+      if (qs.length) { ev.preventDefault(); allerEtape(this.props.app, qs[0].question, 0); }
     }
   };
   onCleListe = ev => {
@@ -92,8 +97,31 @@ export class Explorer extends Component {
     </li>`;
   }
 
+  // Flux d'au moins le seuil saisi (milliards d'euros), pour l'année et le
+  // périmètre affichés : chaque extrémité sélectionne son bloc.
+  fluxSection(seuil) {
+    const { app } = this.props, S = app.state, M = app.props.modele;
+    const flux = fluxAuDessus(M, S.year, S.perimetre, seuil), MAX = 40;
+    const lib = M.PERIMETRES[S.perimetre].libelle;
+    return html`<section key="flux" class="hf-explorer-section" aria-labelledby="hf-ex-flux">
+      <h3 id="hf-ex-flux">Flux d’au moins ${fmt(seuil)}</h3>
+      <p class="hf-perspective-note" role="status">${flux.length
+        ? `${flux.length} flux ${flux.length > 1 ? 'atteignent' : 'atteint'} ce montant en ${S.year}, périmètre ${lib}${flux.length > MAX ? ` ; les ${MAX} plus gros sont listés` : ''}. Choisissez un bloc pour le sélectionner : ses flux, celui-ci compris, sont mis en avant.`
+        : `Aucun flux n’atteint ce montant en ${S.year}, périmètre ${lib}.`}</p>
+      <ul class="hf-explorer-liste hf-explorer-flux">${flux.slice(0, MAX).map(f => html`<li key=${f.a + '>' + f.b} class="hf-explorer-ligne flux" data-flux=${f.a + '>' + f.b}>
+        <span class="nom"><button type="button" data-flux-bloc=${f.a} onClick=${() => app.ouvrirEtat(f.etatA)}>${f.libelleA}</button>
+          <span aria-hidden="true"> → </span><span class="hf-invisible"> vers </span>
+          <button type="button" data-flux-bloc=${f.b} onClick=${() => app.ouvrirEtat(f.etatB)}>${f.libelleB}</button></span>
+        <span class="hf-num montant">${fmt(f.valeur)}</span>
+        <span class="hf-num part">${f.part != null ? `${pct(f.part, 1)} ${dePerimetre(lib)}` : ''}</span>
+      </li>`)}</ul>
+    </section>`;
+  }
+
   render({ app, fermer }) {
     const index = this.index(), q = this.state.requete;
+    const seuil = lireSeuil(this.state.seuil);
+    const trouvees = q ? rechercherQuestions(questions(app), q, 3) : [];
     const S = app.state, M = app.props.modele;
     const resultats = q ? rechercher(index, q, 20) : null;
     const provisoire = M.YEARS[S.year] && M.YEARS[S.year].provisoire;
@@ -112,17 +140,35 @@ export class Explorer extends Component {
             placeholder="kiné, mutuelles, CPAM, MSA, IJ, hôpital…" value=${q}
             aria-describedby="hf-recherche-etat" ref=${el => { this.champ = el; }}
             onInput=${ev => { clearTimeout(this.minuterie); this.setState({ requete: ev.target.value }); }} onKeyDown=${this.onCle} />
-          <div id="hf-recherche-etat" class="hf-invisible" aria-live="polite">${resultats ? `${resultats.length} résultat${resultats.length > 1 ? 's' : ''}` : ''}</div>
+          <div id="hf-recherche-etat" class="hf-invisible" aria-live="polite">${resultats ? `${resultats.length + trouvees.length} résultat${resultats.length + trouvees.length > 1 ? 's' : ''}` : ''}</div>
+        </div>
+        <div class="hf-seuil">
+          <label for="hf-seuil-champ">Flux d’au moins (Md€)</label>
+          <input id="hf-seuil-champ" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="10" value=${this.state.seuil}
+            aria-describedby="hf-seuil-aide" aria-invalid=${this.state.seuil && seuil == null ? 'true' : 'false'}
+            onInput=${ev => { clearTimeout(this.minuterie); this.setState({ seuil: ev.target.value }); }} />
+          <span id="hf-seuil-aide" class="hf-perspective-note">${this.state.seuil && seuil == null ? 'Saisissez un nombre, par exemple 10 ou 2,5.' : `Année ${S.year}, périmètre ${M.PERIMETRES[S.perimetre].libelle}.`}</span>
         </div>
       </div>
       <div class="corps" ref=${el => { this.liste = el; }} onKeyDown=${this.onCleListe}>
         ${resultats
-          ? (resultats.length
-            ? html`<ul class="hf-explorer-liste" aria-label="Résultats">${resultats.map(e => this.ligne(e, { type: true }))}</ul>`
-            : html`<p class="texte">Aucune entité ne correspond à « ${q} ». Essayez un autre terme ou parcourez l’index ci-dessous en effaçant la recherche.</p>`)
+          ? [resultats.length
+              ? html`<ul class="hf-explorer-liste" aria-label="Résultats">${resultats.map(e => this.ligne(e, { type: true }))}</ul>`
+              : trouvees.length ? null : html`<p class="texte">Aucune entité ne correspond à « ${q} ». Essayez un autre terme ou parcourez l’index ci-dessous en effaçant la recherche.</p>`,
+            trouvees.length ? html`<section key="trouvees" class="hf-explorer-section" aria-labelledby="hf-ex-questions-trouvees">
+              <h3 id="hf-ex-questions-trouvees">${trouvees.length > 1 ? 'Questions qui correspondent' : 'Question qui correspond'}</h3>
+              <ul class="hf-explorer-liste">${trouvees.map(({ question: p }) => {
+                const reponse = reponseQuestion(p, variables(app));
+                return html`<li key=${p.id} class="hf-explorer-ligne question" data-question-trouvee=${p.id}>
+                  <button type="button" data-question=${p.id} onClick=${() => allerEtape(app, p, 0)}><span class="nom">${p.titre}</span>
+                    ${reponse ? html`<span class="reponse">${reponse}</span>` : null}<span class="type">Voir la vue qui répond</span></button>
+                </li>`;
+              })}</ul>
+            </section>` : null]
+          : seuil != null ? [this.fluxSection(seuil)]
           : [html`<section key="questions" class="hf-explorer-section" aria-labelledby="hf-ex-questions">
               <h3 id="hf-ex-questions">Questions</h3>
-              <p class="hf-perspective-note">Chaque question ouvre la vue qui y répond, avec une courte lecture.</p>
+              <p class="hf-perspective-note">Chaque question ouvre la vue qui y répond, avec une courte lecture. Une phrase tapée dans la recherche (« qui finance les hôpitaux publics ? ») retrouve la question et sa réponse.</p>
               <ul class="hf-explorer-liste">${questions(app).map(p => html`<li key=${p.id} class="hf-explorer-ligne question">
                 <button type="button" data-question=${p.id} onClick=${() => allerEtape(app, p, 0)}><span class="nom">${p.titre}</span><span class="type">${p.resume}</span></button>
               </li>`)}</ul>

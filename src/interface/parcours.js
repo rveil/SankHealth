@@ -10,7 +10,7 @@ import { variablesParcours, texteEtape, etatEtape } from '../parcours.js';
 import { DEMO } from '../etat.js';
 
 // Variables des gabarits, mises en cache par année.
-function variables(app) {
+export function variables(app) {
   const { modele, donnees } = app.props, annee = app.state.year;
   if (!app.cacheParcours || app.cacheParcours.annee !== annee) app.cacheParcours = { annee, v: variablesParcours(modele, donnees, annee) };
   return app.cacheParcours.v;

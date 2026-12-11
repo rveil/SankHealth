@@ -40,6 +40,13 @@ export function variablesParcours(modele, donnees, annee) {
   noeud(agr, 'agg_salaires', 'salaires'); noeud(agr, 'agg_revenus', 'revenus'); noeud(agr, 'agg_biens_dest', 'biens');
   noeud(agr, 'centrales', 'centrales'); noeud(agr, 'grossistes', 'grossistes');
   noeud(det, 'mg', 'mg'); noeud(det, 'mk', 'mk');
+  noeud(agr, 'agg_exercice_coordonne', 'exco');
+  // financement d'un bloc par financeur (version 0.44.0) : {hop_pub_secu}, {hop_pub_secu_part} (part du bloc)
+  const flux = (g, a, b, nom) => {
+    const l = g.links.find(x => x.a === a && x.b === b), n = g.nodes[b];
+    if (l && n) { v[nom] = fmt(l.value); v[nom + '_part'] = pct(l.value, n.value); }
+  };
+  for (const f of ['secu', 'amc', 'menages']) flux(agr, f, 'agg_es_pub', 'hop_pub_' + f);
   // indemnités journalières : montant publié (agrégat de l'année), et non une
   // valeur recalculée par la vue ONDAM (version 0.36.0)
   const ij = Y.enr.ij;
@@ -67,6 +74,12 @@ export function variablesParcours(modele, donnees, annee) {
 export function texteEtape(etape, variables) {
   const t = gabarit(etape.texte, variables);
   return /\{\w+\}/.test(t) ? null : t;
+}
+
+// Réponse directe d'une question (« reponse » : gabarit d'une phrase), tirée des
+// données ; null si une variable manque pour l'année.
+export function reponseQuestion(question, variables) {
+  return question.reponse ? texteEtape({ texte: question.reponse }, variables) : null;
 }
 
 // État de l'outil pour une étape : vue par défaut (sauf style), puis l'état de

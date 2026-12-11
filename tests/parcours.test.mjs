@@ -37,7 +37,7 @@ test('une démo de dix à douze étapes, et des questions d’une étape', () =>
 });
 
 test('aucun chiffre en dur dans les textes des parcours', () => {
-  for (const p of P) for (const e of [p.titre, p.resume, ...p.etapes.flatMap(x => [x.titre, x.texte, x.commande || '', x.saisie || ''])]) {
+  for (const p of P) for (const e of [p.titre, p.resume, ...(p.formulations || []), p.reponse || '', ...p.etapes.flatMap(x => [x.titre, x.texte, x.commande || '', x.saisie || ''])]) {
     assert.doesNotMatch(e.replace(/\{\w+\}/g, ''), /\d/, `${p.id} : « ${e.slice(0, 60)}… »`);
   }
 });

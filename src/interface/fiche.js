@@ -26,6 +26,7 @@ import { Courbe } from './courbe.js';
 import { Croissance, PrixVolume } from './evolution.js';
 import { evolutionDeLaFiche, statutDeLaSerie } from '../evolution.js';
 import { reperesDuNoeud, sourcesDesReperes } from '../exercice-coordonne.js';
+import { questionsDuNoeud } from '../questions-noeud.js';
 
 // « de la CSBM », « de l'ONDAM », « de la DCSi »
 export function dePerimetre(libelle) {
@@ -117,6 +118,8 @@ export function contenuFiche(app, id) {
     // sources de vérification (version 0.28.0) et écarts signalés sur la page « Écarts et incohérences »
     verifications: verificationsDuBloc(donnees, id, S.year),
     ecartsSignales: ecartsDuBloc(donnees, id),
+    // questions proposées d'après la nature du bloc et ses voisins (version 0.44.0)
+    questions: niveau2 || finInfo || modeInfo ? [] : questionsDuNoeud(modele, donnees, g, S, id),
   };
 }
 
@@ -411,6 +414,12 @@ export function Fiche({ fiche, fermer, app, filtre = null, repliee = false, depl
       </div>
       <div class="corps" id="hf-fiche-corps">
         <p class="texte">${fiche.role}</p>
+        ${fiche.questions && fiche.questions.length && app ? html`<div class="hf-questions-noeud">
+          <div class="rubrique" id="hf-questions-noeud">Questions</div>
+          <ul aria-labelledby="hf-questions-noeud">${fiche.questions.map(q => html`<li key=${q.id}>${q.href
+            ? html`<a href=${q.href}>${q.texte}</a>`
+            : html`<button type="button" class="hf-question-noeud" data-question-noeud=${q.id} onClick=${() => app.ouvrirQuestion(q.etat)}>${q.texte}</button>`}</li>`)}</ul>
+        </div>` : null}
         ${fiche.methode ? html`<p class="texte methode"><strong>${fiche.methodeEntete || 'Montant :'}</strong> ${fiche.methode}</p>` : null}
         ${fiche.lienOrganisme && app ? html`<p class="texte">Données dans le champ de la source : <button type="button" class="hf-lien-organisme"
           onClick=${() => app.ouvrirEntite(fiche.lienOrganisme.id, { perimetre: 'csbm' })}>« ${fiche.lienOrganisme.libelle} »</button>.</p>` : null}

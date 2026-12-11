@@ -36,6 +36,9 @@ src/
   financeurs.js         niveaux de la colonne des financeurs (régimes, AME, familles de complémentaires), à CSBM constante
   niveaux.js            trois niveaux de détail des offreurs (famille, type, membre) : membres de niveau 2, « Autres », fil d'Ariane
   navigation.js         navigation par zoom : sélection, zoom et sa décomposition, remontée (fil d'Ariane, Échap)
+  filtre-montant.js     filtre par montant d'« Explorer » (version 0.44.0) : flux d'au moins X Md€ du graphe de l'année et du périmètre affichés
+  questions.js          recherche des questions du catalogue par formulations et synonymes (mots-outils ignorés)
+  questions-noeud.js    questions proposées par la fiche d'un bloc (2 à 4), générées d'après sa nature et ses voisins ; accords : « noms_questions » de data/recherche.json
   pile-navigation.js    pile de navigation (version 0.44.0) : un cran par zoom et par sélection ; « Retour » de la fiche (en mémoire, rien n'est stocké dans le navigateur)
   mise-en-page.js       position des nœuds et tracé des flux
   format.js             mise en forme des nombres (M€ sous 1 Md€) et des dates
@@ -86,7 +89,7 @@ docs/                   cadrage, architecture, captures avant/après
 | `nomenclature.json` | Catégories d'offreurs, familles de destinations, nœuds d'écart, périmètres, professions. Pas de chiffre. |
 | `textes.json` | Textes des fiches, note méthodologique, aide, pied de page, panneau « Limites ». |
 | `perspective.json` | Données de mise en perspective (lot 3) : population au 1er janvier, PIB à prix courants, effectifs de professionnels ; correspondances entre offreurs et effectifs ; honoraires et effectifs des libéraux par spécialité et par profession (Assurance Maladie, lot 4 de décembre 2026 : `honoraires_liberaux`, `effectifs_liberaux`, `categories_liberaux`, `correspondances_honoraires`, `tableaux_honoraires`). |
-| `recherche.json` | Synonymes de la recherche (« kiné », « mutuelles », « IJ »…) reliés aux entités. Pas de chiffre. |
+| `recherche.json` | Synonymes de la recherche (« kiné », « mutuelles », « IJ »…) reliés aux entités ; `noms_questions` (version 0.44.0) : complément du nom et objet de chaque bloc, pour accorder les questions de sa fiche. Pas de chiffre. |
 | `parcours.json` | Lectures guidées : la démo (dix à douze étapes) et les questions d'« Explorer » (une étape) ; chaque étape est un état de l'outil et un texte à gabarits ; une étape de la démo désigne aussi la commande qu'elle met en évidence. Pas de chiffre. |
 | `ecarts.json` | **Écarts et incohérences** (version 0.28.0) : écarts inexpliqués, écarts à vérifier, données non disponibles en ligne ; page `ecarts.html` (§ 3.5). Ses montants sont des enregistrements, hors des chiffres du diagramme. |
 | `site.json` | Version et date de mise à jour du site. |

@@ -195,6 +195,9 @@ export class App extends Component {
     if (etat.profession) this.dernierFiltre = 'prof';
     this.setState({ activeFin: null, activeGroup: null, profession: '', ...etat, ...(etat.entite ? { ficheDepliee: true } : {}), hoverNode: null, yOver: {}, z: 1, px: 0, py: 0 });
   };
+  // Question proposée par une fiche (version 0.44.0) : la vue qui y répond, fiche
+  // ouverte ; les filtres sont retirés, comme pour une entrée d'« Explorer ».
+  ouvrirQuestion = etat => this.ouvrirEtat({ panneau: null, ...etat });
   // Bouton « i » d'un titre de colonne (version 0.24.0) : sa fenêtre.
   ouvrirColonne = colonne => this.setState({ panneau: 'colonne-' + colonne, hoverNode: null });
   // Bloc choisi dans la fenêtre d'un titre de colonne : zoomé (ou sélectionné
