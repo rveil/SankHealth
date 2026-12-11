@@ -1,5 +1,5 @@
 {
-  "description": "Données de mise en perspective (lot 3) : population, PIB, effectifs de professionnels de santé. Chaque série est un enregistrement chiffré (source, référence, statut, date de contrôle). Une année absente n'est pas affichée ; un ratio (par habitant, par professionnel, part du PIB) est calculé à l'affichage, avec le statut le moins bon de ses composantes.",
+  "description": "Données de mise en perspective (lot 3) : population, PIB, effectifs de professionnels de santé ; honoraires et effectifs des professionnels libéraux par spécialité et par profession (Assurance Maladie, lot 4 de décembre 2026), rapportés l'un à l'autre dans les fiches. Chaque série est un enregistrement chiffré (source, référence, statut, date de contrôle). Une année absente n'est pas affichée ; un ratio (par habitant, par professionnel, part du PIB) est calculé à l'affichage, avec le statut le moins bon de ses composantes.",
   "population": {
     "par_annee": {
       "2021": {"france": 67.697091},
@@ -140,12 +140,14 @@
     "ms": {
       "cles": ["specialistes_liberal", "specialistes_mixte"],
       "libelle": "médecins spécialistes ayant une activité libérale",
-      "champ": "exercice libéral exclusif ou mixte"
+      "champ": "exercice libéral exclusif ou mixte",
+      "note": "Le montant des médecins spécialistes ne comprend pas les honoraires perçus en clinique, que les comptes de la santé rangent dans les soins hospitaliers privés (offreur « Cliniques privées ») : ce ratio sous-estime l'activité des spécialistes qui opèrent, endorment ou accouchent en clinique. Les honoraires par spécialiste libéral (Assurance Maladie), affichés dessous, les comprennent."
     },
     "agg_med": {
       "cles": ["generalistes_liberal", "generalistes_mixte", "specialistes_liberal", "specialistes_mixte"],
       "libelle": "médecins ayant une activité libérale",
-      "champ": "exercice libéral exclusif ou mixte"
+      "champ": "exercice libéral exclusif ou mixte",
+      "note": "Le montant des médecins ne comprend pas les honoraires perçus en clinique, que les comptes de la santé rangent dans les soins hospitaliers privés (offreur « Cliniques privées ») : ce ratio sous-estime l'activité des médecins qui opèrent, endorment ou accouchent en clinique. Les honoraires par médecin libéral (Assurance Maladie), affichés dessous, les comprennent."
     },
     "mk": {
       "cles": ["kines_liberal", "kines_mixte"],
@@ -162,5 +164,791 @@
       "libelle": "chirurgiens-dentistes ayant une activité libérale",
       "champ": "exercice libéral exclusif ou mixte"
     }
+  },
+  "honoraires_liberaux": {
+    "par_annee": {
+      "2021": {
+        "medecins": 27.470281,
+        "generalistes": 9.844786,
+        "generalistes_hors_mep": 9.046632,
+        "generalistes_mep": 0.798154,
+        "specialistes": 17.625495,
+        "allergologues": 0.030713,
+        "anesthesistes": 1.499083,
+        "cardiologues": 1.442519,
+        "chirurgiens": 2.513073,
+        "dermatologues": 0.463184,
+        "endocrinologues": 0.113698,
+        "gynecologues": 1.122693,
+        "gastro_enterologues": 0.537974,
+        "nucleaires": 0.283536,
+        "pathologistes": 0.447383,
+        "vasculaires": 0.118929,
+        "nephrologues": 0.132097,
+        "neurologues": 0.208398,
+        "ophtalmologues": 2.092981,
+        "orl": 0.512032,
+        "pediatres": 0.425884,
+        "pneumologues": 0.277458,
+        "psychiatres": 0.830707,
+        "radiologues": 2.929767,
+        "radiotherapeutes": 0.959893,
+        "rhumatologues": 0.262488,
+        "stomatologues": 0.252835,
+        "autres_medecins": 0.168172,
+        "dentistes_omnipraticiens": 9.994504,
+        "dentistes_odf": 1.32182,
+        "infirmiers": 9.745492,
+        "kinesitherapeutes": 5.983481,
+        "sages_femmes": 0.482939,
+        "orthophonistes": 1.089806,
+        "orthoptistes": 0.174336
+      },
+      "2022": {
+        "medecins": 27.765217,
+        "generalistes": 9.638752,
+        "generalistes_hors_mep": 8.913261,
+        "generalistes_mep": 0.725491,
+        "specialistes": 18.126465,
+        "allergologues": 0.035312,
+        "anesthesistes": 1.559329,
+        "cardiologues": 1.470451,
+        "chirurgiens": 2.666506,
+        "dermatologues": 0.461905,
+        "endocrinologues": 0.118231,
+        "gynecologues": 1.105067,
+        "gastro_enterologues": 0.537573,
+        "nucleaires": 0.288328,
+        "pathologistes": 0.454351,
+        "vasculaires": 0.16135,
+        "nephrologues": 0.131425,
+        "neurologues": 0.213338,
+        "ophtalmologues": 2.159453,
+        "orl": 0.52404,
+        "pediatres": 0.446221,
+        "pneumologues": 0.28054,
+        "psychiatres": 0.855983,
+        "radiologues": 2.968047,
+        "radiotherapeutes": 1.009266,
+        "rhumatologues": 0.260116,
+        "stomatologues": 0.251234,
+        "autres_medecins": 0.1684,
+        "dentistes_omnipraticiens": 10.074372,
+        "dentistes_odf": 1.353923,
+        "infirmiers": 9.862651,
+        "kinesitherapeutes": 6.128186,
+        "sages_femmes": 0.512842,
+        "orthophonistes": 1.10191,
+        "orthoptistes": 0.180653
+      },
+      "2023": {
+        "medecins": 28.964602,
+        "generalistes": 9.566233,
+        "generalistes_hors_mep": 8.900651,
+        "generalistes_mep": 0.665582,
+        "specialistes": 19.398369,
+        "allergologues": 0.04341,
+        "anesthesistes": 1.69222,
+        "cardiologues": 1.568295,
+        "chirurgiens": 2.912836,
+        "dermatologues": 0.485273,
+        "endocrinologues": 0.125946,
+        "gynecologues": 1.128354,
+        "gastro_enterologues": 0.568381,
+        "nucleaires": 0.325465,
+        "pathologistes": 0.465097,
+        "vasculaires": 0.213591,
+        "nephrologues": 0.138759,
+        "neurologues": 0.229966,
+        "ophtalmologues": 2.320872,
+        "orl": 0.553747,
+        "pediatres": 0.453232,
+        "pneumologues": 0.296165,
+        "psychiatres": 0.907382,
+        "radiologues": 3.138113,
+        "radiotherapeutes": 1.11134,
+        "rhumatologues": 0.26503,
+        "stomatologues": 0.270763,
+        "autres_medecins": 0.184134,
+        "dentistes_omnipraticiens": 10.440583,
+        "dentistes_odf": 1.397599,
+        "infirmiers": 9.808985,
+        "kinesitherapeutes": 6.574742,
+        "sages_femmes": 0.544554,
+        "orthophonistes": 1.203107,
+        "orthoptistes": 0.195995
+      },
+      "2024": {
+        "medecins": 30.515252,
+        "generalistes": 10.059112,
+        "generalistes_hors_mep": 9.403515,
+        "generalistes_mep": 0.655596,
+        "specialistes": 20.456141,
+        "allergologues": 0.050259,
+        "anesthesistes": 1.779642,
+        "cardiologues": 1.646454,
+        "chirurgiens": 3.080171,
+        "dermatologues": 0.505056,
+        "endocrinologues": 0.130853,
+        "gynecologues": 1.154864,
+        "gastro_enterologues": 0.58304,
+        "nucleaires": 0.343682,
+        "pathologistes": 0.490182,
+        "vasculaires": 0.253766,
+        "nephrologues": 0.146133,
+        "neurologues": 0.245376,
+        "ophtalmologues": 2.467365,
+        "orl": 0.574541,
+        "pediatres": 0.478195,
+        "pneumologues": 0.31505,
+        "psychiatres": 0.949787,
+        "radiologues": 3.298774,
+        "radiotherapeutes": 1.213057,
+        "rhumatologues": 0.267415,
+        "stomatologues": 0.278724,
+        "autres_medecins": 0.203755,
+        "dentistes_omnipraticiens": 10.718175,
+        "dentistes_odf": 1.437846,
+        "infirmiers": 10.317859,
+        "kinesitherapeutes": 6.989441,
+        "sages_femmes": 0.613352,
+        "orthophonistes": 1.284787,
+        "orthoptistes": 0.223718
+      },
+      "2025": {
+        "medecins": 32.070296,
+        "generalistes": 10.557848,
+        "generalistes_hors_mep": 9.926088,
+        "generalistes_mep": 0.63176,
+        "specialistes": 21.512448,
+        "allergologues": 0.056322,
+        "anesthesistes": 1.904578,
+        "cardiologues": 1.725504,
+        "chirurgiens": 3.290378,
+        "dermatologues": 0.536822,
+        "endocrinologues": 0.141102,
+        "gynecologues": 1.177512,
+        "gastro_enterologues": 0.602007,
+        "nucleaires": 0.366555,
+        "pathologistes": 0.517273,
+        "vasculaires": 0.28778,
+        "nephrologues": 0.154908,
+        "neurologues": 0.265253,
+        "ophtalmologues": 2.586231,
+        "orl": 0.590347,
+        "pediatres": 0.497464,
+        "pneumologues": 0.330964,
+        "psychiatres": 1.006698,
+        "radiologues": 3.433383,
+        "radiotherapeutes": 1.259315,
+        "rhumatologues": 0.271407,
+        "stomatologues": 0.286846,
+        "autres_medecins": 0.223799,
+        "dentistes_omnipraticiens": 11.06848,
+        "dentistes_odf": 1.460958,
+        "infirmiers": 10.516103,
+        "kinesitherapeutes": 7.322934,
+        "sages_femmes": 0.666286,
+        "orthophonistes": 1.325448,
+        "orthoptistes": 0.237761
+      }
+    },
+    "unite": "Md€",
+    "annee": null,
+    "statut": "officiel",
+    "source": "ameli_honoraires",
+    "reference": "Cnam, data.ameli.fr, jeu « honoraires », lignes France entière (région 99, département 999), années 2021 à 2025 : honoraires sans dépassement (hono_sans_depassement_totaux) + dépassements (depassements_totaux), en euros, convertis en Md€ ; une clé par catégorie de professionnels (profession_sante, libellé source dans categories_liberaux). Extrait conservé dans sources/data-ameli/extraits/honoraires-france-2021-2025-toutes-professions.csv.",
+    "date_controle": "2026-12-08",
+    "champ": "honoraires des professionnels libéraux, perçus en cabinet et en clinique, tous régimes, dépassements compris",
+    "note": "Pédicures-podologues non repris : rupture de série en 2025 dans le jeu (honoraires et dépassements multipliés, cause non établie). Les honoraires couvrent les charges du cabinet, des équipements et les cotisations : ce ne sont pas des revenus. Voir docs/recherche/specialites.md."
+  },
+  "effectifs_liberaux": {
+    "par_annee": {
+      "2021": {
+        "medecins": 112177,
+        "generalistes": 57156,
+        "generalistes_hors_mep": 52291,
+        "generalistes_mep": 4865,
+        "specialistes": 55021,
+        "allergologues": 206,
+        "anesthesistes": 3765,
+        "cardiologues": 4874,
+        "chirurgiens": 7496,
+        "dermatologues": 2592,
+        "endocrinologues": 846,
+        "gynecologues": 4539,
+        "gastro_enterologues": 2044,
+        "nucleaires": 407,
+        "pathologistes": 632,
+        "vasculaires": 497,
+        "nephrologues": 501,
+        "neurologues": 983,
+        "ophtalmologues": 4383,
+        "orl": 2031,
+        "pediatres": 2677,
+        "pneumologues": 1190,
+        "psychiatres": 6172,
+        "radiologues": 5416,
+        "radiotherapeutes": 464,
+        "rhumatologues": 1521,
+        "stomatologues": 735,
+        "autres_medecins": 1050,
+        "dentistes_omnipraticiens": 35344,
+        "dentistes_odf": 2114,
+        "infirmiers": 99099,
+        "kinesitherapeutes": 73457,
+        "sages_femmes": 7223,
+        "orthophonistes": 20413,
+        "orthoptistes": 2814
+      },
+      "2022": {
+        "medecins": 111984,
+        "generalistes": 56606,
+        "generalistes_hors_mep": 52169,
+        "generalistes_mep": 4437,
+        "specialistes": 55378,
+        "allergologues": 231,
+        "anesthesistes": 3815,
+        "cardiologues": 4943,
+        "chirurgiens": 7663,
+        "dermatologues": 2545,
+        "endocrinologues": 850,
+        "gynecologues": 4454,
+        "gastro_enterologues": 2039,
+        "nucleaires": 441,
+        "pathologistes": 635,
+        "vasculaires": 662,
+        "nephrologues": 522,
+        "neurologues": 1013,
+        "ophtalmologues": 4322,
+        "orl": 2006,
+        "pediatres": 2676,
+        "pneumologues": 1196,
+        "psychiatres": 6170,
+        "radiologues": 5454,
+        "radiotherapeutes": 487,
+        "rhumatologues": 1477,
+        "stomatologues": 715,
+        "autres_medecins": 1062,
+        "dentistes_omnipraticiens": 35712,
+        "dentistes_odf": 2105,
+        "infirmiers": 99506,
+        "kinesitherapeutes": 75610,
+        "sages_femmes": 7692,
+        "orthophonistes": 20682,
+        "orthoptistes": 2915
+      },
+      "2023": {
+        "medecins": 111890,
+        "generalistes": 55979,
+        "generalistes_hors_mep": 51930,
+        "generalistes_mep": 4049,
+        "specialistes": 55911,
+        "allergologues": 263,
+        "anesthesistes": 3862,
+        "cardiologues": 4991,
+        "chirurgiens": 7835,
+        "dermatologues": 2466,
+        "endocrinologues": 848,
+        "gynecologues": 4378,
+        "gastro_enterologues": 2022,
+        "nucleaires": 468,
+        "pathologistes": 632,
+        "vasculaires": 829,
+        "nephrologues": 535,
+        "neurologues": 1039,
+        "ophtalmologues": 4307,
+        "orl": 1975,
+        "pediatres": 2711,
+        "pneumologues": 1196,
+        "psychiatres": 6264,
+        "radiologues": 5518,
+        "radiotherapeutes": 505,
+        "rhumatologues": 1454,
+        "stomatologues": 705,
+        "autres_medecins": 1108,
+        "dentistes_omnipraticiens": 36187,
+        "dentistes_odf": 2094,
+        "infirmiers": 99472,
+        "kinesitherapeutes": 78769,
+        "sages_femmes": 7975,
+        "orthophonistes": 21191,
+        "orthoptistes": 3061
+      },
+      "2024": {
+        "medecins": 112159,
+        "generalistes": 55546,
+        "generalistes_hors_mep": 51775,
+        "generalistes_mep": 3771,
+        "specialistes": 56613,
+        "allergologues": 277,
+        "anesthesistes": 3946,
+        "cardiologues": 5018,
+        "chirurgiens": 8003,
+        "dermatologues": 2434,
+        "endocrinologues": 853,
+        "gynecologues": 4358,
+        "gastro_enterologues": 2020,
+        "nucleaires": 483,
+        "pathologistes": 665,
+        "vasculaires": 941,
+        "nephrologues": 551,
+        "neurologues": 1072,
+        "ophtalmologues": 4287,
+        "orl": 1956,
+        "pediatres": 2718,
+        "pneumologues": 1223,
+        "psychiatres": 6308,
+        "radiologues": 5677,
+        "radiotherapeutes": 526,
+        "rhumatologues": 1432,
+        "stomatologues": 696,
+        "autres_medecins": 1169,
+        "dentistes_omnipraticiens": 37043,
+        "dentistes_odf": 2083,
+        "infirmiers": 99023,
+        "kinesitherapeutes": 82101,
+        "sages_femmes": 8190,
+        "orthophonistes": 21763,
+        "orthoptistes": 3245
+      },
+      "2025": {
+        "medecins": 113351,
+        "generalistes": 56005,
+        "generalistes_hors_mep": 52452,
+        "generalistes_mep": 3553,
+        "specialistes": 57346,
+        "allergologues": 284,
+        "anesthesistes": 4004,
+        "cardiologues": 5089,
+        "chirurgiens": 8134,
+        "dermatologues": 2434,
+        "endocrinologues": 861,
+        "gynecologues": 4352,
+        "gastro_enterologues": 2020,
+        "nucleaires": 507,
+        "pathologistes": 665,
+        "vasculaires": 1036,
+        "nephrologues": 567,
+        "neurologues": 1111,
+        "ophtalmologues": 4323,
+        "orl": 1948,
+        "pediatres": 2768,
+        "pneumologues": 1251,
+        "psychiatres": 6349,
+        "radiologues": 5755,
+        "radiotherapeutes": 557,
+        "rhumatologues": 1420,
+        "stomatologues": 686,
+        "autres_medecins": 1225,
+        "dentistes_omnipraticiens": 38065,
+        "dentistes_odf": 2084,
+        "infirmiers": 99435,
+        "kinesitherapeutes": 84528,
+        "sages_femmes": 8490,
+        "orthophonistes": 22395,
+        "orthoptistes": 3453
+      }
+    },
+    "unite": "personnes",
+    "annee": null,
+    "statut": "officiel",
+    "source": "ameli_demographie_liberaux",
+    "reference": "Cnam, data.ameli.fr, jeu « demographie-exercices-liberaux », France entière, années 2021 à 2025 : effectif libéral exclusif (type_exercice_liberal 1) + libéral mixte (2), par catégorie de professionnels (profession_sante, libellé source dans categories_liberaux). Extrait conservé dans sources/data-ameli/extraits/effectifs-exercices-liberaux-france-2020-2025.csv.",
+    "date_controle": "2026-12-08",
+    "champ": "libéraux exclusifs et mixtes ayant perçu au moins un euro d'honoraires, au 31 décembre",
+    "note": "Champ de la Cnam : actifs au 31 décembre, au moins un euro d'honoraires dans l'année, remplaçants non comptés, praticiens comptés à leur cabinet principal ; pour l'exercice mixte, seule la partie libérale est retenue. Effectif en personnes, non en équivalents temps plein. Effectifs inférieurs à ceux du répertoire RPPS de la DREES (docs/recherche/data-ameli.md, tableau 13)."
+  },
+  "categories_liberaux": {
+    "medecins": {
+      "libelle": "médecins",
+      "groupe": "ensemble",
+      "technique": false,
+      "libelle_source": "Ensemble des médecins"
+    },
+    "generalistes": {
+      "libelle": "médecins généralistes",
+      "groupe": "ensemble",
+      "technique": false,
+      "libelle_source": "Ensemble des médecins généralistes"
+    },
+    "generalistes_hors_mep": {
+      "libelle": "généralistes hors MEP",
+      "groupe": "generaliste",
+      "technique": false,
+      "libelle_source": "Médecins généralistes (hors médecins à expertise particulière - MEP)"
+    },
+    "generalistes_mep": {
+      "libelle": "généralistes à expertise particulière (MEP)",
+      "groupe": "generaliste",
+      "technique": false,
+      "libelle_source": "Médecins généralistes à expertise particulière (MEP)"
+    },
+    "specialistes": {
+      "libelle": "médecins spécialistes",
+      "groupe": "ensemble",
+      "technique": false,
+      "libelle_source": "Ensemble des médecins spécialistes (hors généralistes)"
+    },
+    "allergologues": {
+      "libelle": "Allergologues",
+      "groupe": "specialite",
+      "technique": false,
+      "libelle_source": "Allergologues"
+    },
+    "anesthesistes": {
+      "libelle": "Anesthésistes-réanimateurs",
+      "groupe": "specialite",
+      "technique": false,
+      "libelle_source": "Anesthésistes-réanimateurs"
+    },
+    "cardiologues": {
+      "libelle": "Cardiologues",
+      "groupe": "specialite",
+      "technique": false,
+      "libelle_source": "Cardiologues"
+    },
+    "chirurgiens": {
+      "libelle": "Chirurgiens (toutes spécialités)",
+      "groupe": "specialite",
+      "technique": false,
+      "libelle_source": "Chirurgiens"
+    },
+    "dermatologues": {
+      "libelle": "Dermatologues",
+      "groupe": "specialite",
+      "technique": false,
+      "libelle_source": "Dermatologues"
+    },
+    "endocrinologues": {
+      "libelle": "Endocrinologues",
+      "groupe": "specialite",
+      "technique": false,
+      "libelle_source": "Endocrinologues"
+    },
+    "gynecologues": {
+      "libelle": "Gynécologues médicaux et obstétriciens",
+      "groupe": "specialite",
+      "technique": false,
+      "libelle_source": "Gynécologues médicaux et obstétriciens"
+    },
+    "gastro_enterologues": {
+      "libelle": "Hépato-gastro-entérologues",
+      "groupe": "specialite",
+      "technique": false,
+      "libelle_source": "Hépato-gastro-entérologues"
+    },
+    "nucleaires": {
+      "libelle": "Médecins nucléaires",
+      "groupe": "specialite",
+      "technique": true,
+      "libelle_source": "Médecins nucléaires"
+    },
+    "pathologistes": {
+      "libelle": "Médecins pathologistes",
+      "groupe": "specialite",
+      "technique": true,
+      "libelle_source": "Médecins pathologistes"
+    },
+    "vasculaires": {
+      "libelle": "Médecins vasculaires",
+      "groupe": "specialite",
+      "technique": false,
+      "libelle_source": "Médecins vasculaires"
+    },
+    "nephrologues": {
+      "libelle": "Néphrologues",
+      "groupe": "specialite",
+      "technique": false,
+      "libelle_source": "Néphrologues"
+    },
+    "neurologues": {
+      "libelle": "Neurologues",
+      "groupe": "specialite",
+      "technique": false,
+      "libelle_source": "Neurologues"
+    },
+    "ophtalmologues": {
+      "libelle": "Ophtalmologues",
+      "groupe": "specialite",
+      "technique": false,
+      "libelle_source": "Ophtalmologues"
+    },
+    "orl": {
+      "libelle": "Oto-rhino-laryngologistes",
+      "groupe": "specialite",
+      "technique": false,
+      "libelle_source": "Oto-rhino-laryngologistes"
+    },
+    "pediatres": {
+      "libelle": "Pédiatres",
+      "groupe": "specialite",
+      "technique": false,
+      "libelle_source": "Pédiatres"
+    },
+    "pneumologues": {
+      "libelle": "Pneumologues",
+      "groupe": "specialite",
+      "technique": false,
+      "libelle_source": "Pneumologues"
+    },
+    "psychiatres": {
+      "libelle": "Psychiatres",
+      "groupe": "specialite",
+      "technique": false,
+      "libelle_source": "Psychiatres"
+    },
+    "radiologues": {
+      "libelle": "Radiologues",
+      "groupe": "specialite",
+      "technique": true,
+      "libelle_source": "Radiologues"
+    },
+    "radiotherapeutes": {
+      "libelle": "Radiothérapeutes",
+      "groupe": "specialite",
+      "technique": true,
+      "libelle_source": "Radiothérapeutes"
+    },
+    "rhumatologues": {
+      "libelle": "Rhumatologues",
+      "groupe": "specialite",
+      "technique": false,
+      "libelle_source": "Rhumatologues"
+    },
+    "stomatologues": {
+      "libelle": "Stomatologues",
+      "groupe": "specialite",
+      "technique": false,
+      "libelle_source": "Stomatologues"
+    },
+    "autres_medecins": {
+      "libelle": "Autres spécialités médicales",
+      "groupe": "specialite",
+      "technique": false,
+      "libelle_source": "Autres médecins"
+    },
+    "dentistes_omnipraticiens": {
+      "libelle": "chirurgiens-dentistes hors orthopédie dento-faciale",
+      "groupe": "profession",
+      "technique": false,
+      "libelle_source": "Chirurgiens-dentistes (hors spécialistes d'orthopédie dento-faciale - ODF)"
+    },
+    "dentistes_odf": {
+      "libelle": "chirurgiens-dentistes spécialistes d’orthopédie dento-faciale (ODF)",
+      "groupe": "profession",
+      "technique": true,
+      "libelle_source": "Chirurgiens-dentistes spécialistes d'orthopédie dento-faciale (ODF)"
+    },
+    "infirmiers": {
+      "libelle": "infirmiers",
+      "groupe": "profession",
+      "technique": false,
+      "libelle_source": "Infirmiers"
+    },
+    "kinesitherapeutes": {
+      "libelle": "masseurs-kinésithérapeutes",
+      "groupe": "profession",
+      "technique": false,
+      "libelle_source": "Masseurs-kinésithérapeutes"
+    },
+    "sages_femmes": {
+      "libelle": "sages-femmes",
+      "groupe": "profession",
+      "technique": false,
+      "libelle_source": "Sages-femmes"
+    },
+    "orthophonistes": {
+      "libelle": "orthophonistes",
+      "groupe": "profession",
+      "technique": false,
+      "libelle_source": "Orthophonistes"
+    },
+    "orthoptistes": {
+      "libelle": "orthoptistes",
+      "groupe": "profession",
+      "technique": false,
+      "libelle_source": "Orthoptistes"
+    }
+  },
+  "correspondances_honoraires": {
+    "agg_med": [
+      {
+        "cles": [
+          "medecins"
+        ],
+        "libelle": "médecins libéraux"
+      }
+    ],
+    "mg": [
+      {
+        "cles": [
+          "generalistes"
+        ],
+        "libelle": "médecins généralistes libéraux"
+      }
+    ],
+    "mg_hors_mep": [
+      {
+        "cles": [
+          "generalistes_hors_mep"
+        ],
+        "libelle": "généralistes libéraux hors MEP"
+      }
+    ],
+    "mg_mep": [
+      {
+        "cles": [
+          "generalistes_mep"
+        ],
+        "libelle": "généralistes libéraux à expertise particulière"
+      }
+    ],
+    "ms": [
+      {
+        "cles": [
+          "specialistes"
+        ],
+        "libelle": "médecins spécialistes libéraux"
+      }
+    ],
+    "spec_ophtalmologie": [
+      {
+        "cles": [
+          "ophtalmologues"
+        ],
+        "libelle": "ophtalmologues libéraux"
+      }
+    ],
+    "spec_cardiologie": [
+      {
+        "cles": [
+          "cardiologues",
+          "vasculaires"
+        ],
+        "libelle": "cardiologues et médecins vasculaires libéraux"
+      }
+    ],
+    "spec_radiotherapie": [
+      {
+        "cles": [
+          "radiotherapeutes"
+        ],
+        "libelle": "radiothérapeutes libéraux"
+      }
+    ],
+    "spec_gynecologie": [
+      {
+        "cles": [
+          "gynecologues"
+        ],
+        "libelle": "gynécologues médicaux et obstétriciens libéraux"
+      }
+    ],
+    "spec_psychiatrie": [
+      {
+        "cles": [
+          "psychiatres"
+        ],
+        "libelle": "psychiatres libéraux"
+      }
+    ],
+    "spec_orl": [
+      {
+        "cles": [
+          "orl"
+        ],
+        "libelle": "ORL libéraux"
+      }
+    ],
+    "spec_pediatrie": [
+      {
+        "cles": [
+          "pediatres"
+        ],
+        "libelle": "pédiatres libéraux"
+      }
+    ],
+    "spec_dermatologie": [
+      {
+        "cles": [
+          "dermatologues"
+        ],
+        "libelle": "dermatologues libéraux"
+      }
+    ],
+    "spec_anesthesie": [
+      {
+        "cles": [
+          "anesthesistes"
+        ],
+        "libelle": "anesthésistes-réanimateurs libéraux"
+      }
+    ],
+    "imagerie": [
+      {
+        "cles": [
+          "radiologues"
+        ],
+        "libelle": "radiologues libéraux"
+      }
+    ],
+    "ide": [
+      {
+        "cles": [
+          "infirmiers"
+        ],
+        "libelle": "infirmiers libéraux"
+      }
+    ],
+    "mk": [
+      {
+        "cles": [
+          "kinesitherapeutes"
+        ],
+        "libelle": "masseurs-kinésithérapeutes libéraux"
+      }
+    ],
+    "sage_femmes": [
+      {
+        "cles": [
+          "sages_femmes"
+        ],
+        "libelle": "sages-femmes libérales"
+      }
+    ],
+    "dentistes": [
+      {
+        "cles": [
+          "dentistes_omnipraticiens"
+        ],
+        "libelle": "chirurgiens-dentistes libéraux hors orthopédie dento-faciale"
+      },
+      {
+        "cles": [
+          "dentistes_odf"
+        ],
+        "libelle": "chirurgiens-dentistes libéraux spécialistes d’orthopédie dento-faciale"
+      }
+    ],
+    "orthophonistes": [
+      {
+        "cles": [
+          "orthophonistes"
+        ],
+        "libelle": "orthophonistes libéraux"
+      }
+    ],
+    "orthoptistes": [
+      {
+        "cles": [
+          "orthoptistes"
+        ],
+        "libelle": "orthoptistes libéraux"
+      }
+    ]
+  },
+  "tableaux_honoraires": {
+    "ms": "specialite"
   }
 }

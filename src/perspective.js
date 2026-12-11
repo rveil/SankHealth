@@ -1,6 +1,7 @@
 // Mise en perspective d'une entité (fiche) : montant et rang, part du
 // périmètre, décomposition par financeur, évolution sur la série, euros par
-// habitant, par professionnel, part du PIB pour les agrégats.
+// habitant, par professionnel, part du PIB pour les agrégats ; honoraires
+// par professionnel libéral, par spécialité et par profession (lot 4).
 //
 // Données de contexte : data/perspective.json (population, PIB, effectifs de
 // professionnels), au schéma des enregistrements. Un ratio est « calculé » ;
@@ -54,7 +55,44 @@ export function effectif(donnees, id, annee) {
     if (v == null) return null;
     total += v;
   }
-  return { valeur: total, libelle: c.libelle, champ: c.champ || P.effectifs.champ || '', prov: provenance(P.effectifs), source: P.effectifs.source };
+  return { valeur: total, libelle: c.libelle, champ: c.champ || P.effectifs.champ || '', note: c.note || null, prov: provenance(P.effectifs), source: P.effectifs.source };
+}
+
+// Honoraires par professionnel libéral (lot 4) : honoraires de l'Assurance
+// Maladie (data.ameli) divisés par l'effectif libéral exclusif et mixte de la
+// même source, au 31 décembre. Même champ au numérateur et au dénominateur,
+// différent de celui du montant du nœud (honoraires perçus aussi en clinique,
+// libéraux seuls). Statut calculé. Une catégorie absente une année n'est pas
+// affichée.
+function honorairesDe(P, cles, annee) {
+  let honoraires = 0, effectif = 0;
+  for (const k of cles) {
+    const h = lire(P.honoraires_liberaux, annee, k), n = lire(P.effectifs_liberaux, annee, k);
+    if (h == null || n == null) return null;
+    honoraires += h; effectif += n;
+  }
+  if (!(effectif > 0)) return null;
+  const technique = cles.some(k => P.categories_liberaux && P.categories_liberaux[k] && P.categories_liberaux[k].technique);
+  return { honoraires, effectif, valeur: honoraires * 1e9 / effectif, technique, prov: provRatio(provenance(P.honoraires_liberaux), provenance(P.effectifs_liberaux)) };
+}
+const sourcesHonoraires = P => [P.honoraires_liberaux.source, P.effectifs_liberaux.source];
+
+// Lignes d'honoraires par professionnel d'une entité, et tableau de toutes les
+// catégories d'un groupe (fiche des médecins spécialistes). null sans donnée.
+export function honorairesParProfessionnel(donnees, id, annee) {
+  const P = donnees.perspective;
+  if (!P || !P.honoraires_liberaux || !P.effectifs_liberaux || !P.correspondances_honoraires) return null;
+  const lignes = (P.correspondances_honoraires[id] || [])
+    .map(c => { const h = honorairesDe(P, c.cles, annee); return h && { ...h, libelle: c.libelle }; })
+    .filter(Boolean);
+  const groupe = P.tableaux_honoraires && P.tableaux_honoraires[id];
+  const cats = P.categories_liberaux || {};
+  const tableau = groupe ? Object.keys(cats).filter(k => cats[k].groupe === groupe)
+    .map(k => { const h = honorairesDe(P, [k], annee); return h && { ...h, id: k, libelle: cats[k].libelle }; })
+    .filter(Boolean)
+    .sort((a, b) => a.libelle.localeCompare(b.libelle, 'fr')) : null;
+  if (!lignes.length && !(tableau && tableau.length)) return null;
+  return { annee, lignes, tableau: tableau && tableau.length ? tableau : null, champ: P.effectifs_liberaux.champ || '', sources: sourcesHonoraires(P) };
 }
 
 // Montant d'une entité pour une année, dans la vue (réglages e).
@@ -157,8 +195,9 @@ export function ratios(donnees, id, montant, annee, { agregat = false } = {}) {
   if (ctx.population) r.parHabitant = { valeur: montant.valeur * 1e9 / (ctx.population.valeur * 1e6), prov: provRatio(montant.prov, ctx.population.prov), provisoire: ctx.population.provisoire };
   else r.parHabitant = null;
   const eff = agregat ? null : effectif(donnees, id, annee);
-  if (eff && eff.valeur > 0) r.parProfessionnel = { valeur: montant.valeur * 1e9 / eff.valeur, effectif: eff.valeur, libelle: eff.libelle, champ: eff.champ, prov: provRatio(montant.prov, eff.prov) };
+  if (eff && eff.valeur > 0) r.parProfessionnel = { valeur: montant.valeur * 1e9 / eff.valeur, effectif: eff.valeur, libelle: eff.libelle, champ: eff.champ, note: eff.note, prov: provRatio(montant.prov, eff.prov) };
   else r.parProfessionnel = null;
+  r.honoraires = agregat ? null : honorairesParProfessionnel(donnees, id, annee);
   if (agregat && ctx.pib) r.partPib = { valeur: montant.valeur / ctx.pib.valeur, pib: ctx.pib.valeur, prov: provRatio(montant.prov, ctx.pib.prov), provisoire: ctx.pib.provisoire };
   else r.partPib = null;
   r.manques = [];

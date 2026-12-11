@@ -1,6 +1,6 @@
 # Données de data.ameli.fr (Assurance Maladie) : inventaire, extraits et rapprochements
 
-Inventaire du catalogue de `data.ameli.fr` (Caisse nationale de l'Assurance Maladie), extraits France entière des jeux utiles à la recherche sur les flux de l'assurance maladie, et scripts de rapprochement avec le modèle. Ces fichiers servent à `docs/recherche/data-ameli.md` ; aucun outil ni test du site ne les lit. Le jeu `honoraires`, déjà utilisé par le site, reste décrit dans `sources/assurance-maladie-honoraires/LISEZMOI.md` ; l'extrait étendu à toutes les professions est ici, sans toucher à l'extrait existant.
+Inventaire du catalogue de `data.ameli.fr` (Caisse nationale de l'Assurance Maladie), extraits France entière des jeux utiles à la recherche sur les flux de l'assurance maladie, et scripts de rapprochement avec le modèle. Ces fichiers servent à `docs/recherche/data-ameli.md` ; un seul est lu par un outil et un test du site : `extraits/depenses-pathologies-tous-niveaux-2021-2024.csv`, source de `data/pathologies.json` (lot 5, voir `docs/recherche/pathologies.md`). Le jeu `honoraires`, déjà utilisé par le site, reste décrit dans `sources/assurance-maladie-honoraires/LISEZMOI.md` ; l'extrait étendu à toutes les professions est ici, sans toucher à l'extrait existant.
 
 ## Consultation
 
@@ -26,6 +26,7 @@ Valeurs reprises sans modification ; seules des lignes (France entière, années
 | `medecins-optam-annuelle` | `optam-france-2021-2025.csv` | 140 | `d9008d1c9dae333feb684a09fadf905a696f7eae6be94dd1b165d56e73df1f97` | `77cc44ccf8c1f1b2d490edd71f5d2811e22b1f5a7ac28d37bd75049ba5bf9501` | France entière ; 2021 à 2025 |
 | `couverture-sas` | `couverture-sas-france-2021-2025.csv` | 5 | `73483ff536421c5ad9482162a003da6b2058478dc97aefcd292289ab4e991e91` | `2d8aae75a7cb422aa284bb23666e268b26508ddfa3b265d0269872cf8ceb5c8a` | France entière ; 2021 à 2025 |
 | `depenses` | `depenses-pathologies-2021-2024.csv` | 2356 | `889770136a27442b0ca13e77d29e5e8b4ff96f8872fbea0a0a18103332a396b4` | `10024a3d157922153146b0cdf07b48c65d02d17cd5babd7c690696086fcb604a` | national ; 2021 à 2024 ; groupes de pathologies de premier niveau (`niveau_prioritaire` contenant 1) avec leurs postes de dépenses |
+| `depenses` | `depenses-pathologies-tous-niveaux-2021-2024.csv` | 9920 | `889770136a27442b0ca13e77d29e5e8b4ff96f8872fbea0a0a18103332a396b4` | `681354f5911ae492b27b5ae38f907b358a5c60a306827ed9c559a702337569c6` | national ; 2021 à 2024 ; les 80 codes de la cartographie (niveaux 1, 2 et 3, total et soins courants) avec leurs postes ; colonnes `niveau_prioritaire` et `tri` conservées, `montant_moy` écartée ; export téléchargé de nouveau le 10 décembre 2026 (même empreinte) ; source de `data/pathologies.json` (`outils/importer-pathologies.mjs`, lot 5) |
 
 Extraits non conservés : 41 jeux (dont six jugés utiles : `contrats-aide-assistantsmed-infra-annuelle`, `demographie-effectifs-et-les-densites`, `file-active-medgen-annuelle`, `medgen-zones-sous-dotees-annuelle`, `patientele-medecintraitant-generalistes-annuelle`, `risques-professionnels-depenses-par-poste-maj`), faute de besoin ou, pour `risques-professionnels-depenses-par-poste-maj`, faute de licence déclarée. Les valeurs de ce dernier jeu citées dans la note sont lues dans l'export du 8 décembre 2026 (empreinte dans `catalogue.tsv`).
 
@@ -56,4 +57,9 @@ Les scripts utilisent `curl` pour les transferts (le client HTTP de Python n'a p
 
 ## Usage
 
-Aucun outil ni test du site ne lit ces fichiers. Pour intégrer un chiffre au modèle, voir les propositions du § 5 de `docs/recherche/data-ameli.md` : elles supposent l'accord de l'auteur et la vérification de la licence.
+Trois extraits servent au site :
+
+- `depenses-pathologies-tous-niveaux-2021-2024.csv`, lu par `outils/importer-pathologies.mjs` (qui écrit `data/pathologies.json`) et par `tests/pathologies.test.mjs` (empreinte, recalcul) ;
+- `honoraires-france-2021-2025-toutes-professions.csv` et `effectifs-exercices-liberaux-france-2020-2025.csv`, repris dans `data/perspective.json` depuis le lot 4 (`honoraires_liberaux`, `effectifs_liberaux` : honoraires par professionnel libéral des fiches, pédicures-podologues exclus) ; `tests/perspective.test.mjs` vérifie que les valeurs du site sont celles des extraits.
+
+Licence ODbL : reprise avec attribution (Cnam, data.ameli.fr) ; clause de partage dans les mêmes conditions à soumettre au juriste avec les autres clauses de réutilisation. Les autres fichiers ne sont lus par aucun outil ni test. Pour intégrer un chiffre au modèle, voir les propositions du § 5 de `docs/recherche/data-ameli.md` : elles supposent l'accord de l'auteur et la vérification de la licence.
