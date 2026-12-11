@@ -68,6 +68,7 @@ Inventaire : 16 points en quatre séries (données et méthodes ; sources et lib
 | 11 déc. 2026 | Honoraires par professionnel libéral (lot 4) | 0.42.0 | Mention « plateau technique » étendue à la médecine nucléaire et à l’anatomopathologie ; note « clinique » aussi sous le ratio de l’ensemble des médecins ; aucune ligne pour la chirurgie orthopédique | Validé tel quel. |
 | 11 déc. 2026 | Comparaison d’années (lot 2) | — | Couleur selon la croissance comparée à celle du total de la vue (plus vite, moins vite, comme l’ensemble à un point près) ; palette brun-orangé et bleu ; décomposition prix et volume aussi pour les postes plus larges, avec mention | Fait en 0.43.0. |
 | 11 déc. 2026 | Pathologies (lot 5) | 0.41.1 | 4e périmètre avec bandeau de champ ; prestations en espèces incluses, rapprochement avec l’ONDAM et la CSBM ; 2021 à 2024, détail moyen ; ODbL reprise avec attribution (juriste) ; document de méthode conservé (juriste) ; mise en garde psychiatrie et SMR dans la fiche du poste | Données en 0.41.1 et 0.43.0 ; interface après le lot 3. |
+| 11 déc. 2026 | Licences du site | 0.43.0 | Code EUPL 1.2 ; textes, visuels et images CC BY-SA 4.0 ; données ODbL 1.0 ; publication immédiate, avis du juriste ensuite (titularité, compatibilité, mentions) ; preuve d’antériorité : historique Git, enveloppe e-Soleau à envisager | Fait en 0.44.0. |
 
 ## À faire (session principale)
 

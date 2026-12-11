@@ -44,6 +44,10 @@ Les tests dans un navigateur s'exécutent si Playwright est installé ; sinon il
 - [`docs/02-feuille-de-route.md`](docs/02-feuille-de-route.md) : objectifs et plan de travail ;
 - [`JOURNAL.md`](JOURNAL.md) : journal des versions ; [`CITATION.cff`](CITATION.cff) : manière de citer.
 
+## Licences
+
+© Raphaël Veil, 2026. Code sous licence EUPL 1.2 ([`LICENSE`](LICENSE)) ; textes, schémas et images sous licence CC BY-SA 4.0 ; données mises en forme et exportées sous licence ODbL 1.0 (dossier [`LICENSES`](LICENSES)). Détail et conditions des sources : page « À propos » du site.
+
 ## Contact
 
 Ouvrir une « issue » sur ce dépôt.

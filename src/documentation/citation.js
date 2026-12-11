@@ -12,3 +12,13 @@ export const ADRESSE = 'https://rveil.github.io/SankHealth/';
 export function citer(site) {
   return `${AUTEUR}, « ${TITRE} », version ${site.version}, mise à jour le ${dateLongue(site.mise_a_jour)}, ${ADRESSE}`;
 }
+
+// Licences (version 0.44.0, décision de l'auteur du 11 décembre 2026) : code
+// sous EUPL 1.2, textes et visuels sous CC BY-SA 4.0, données sous ODbL 1.0.
+// Textes complets : LICENSE et dossier LICENSES/ du dépôt.
+export const LICENCES = {
+  code: 'EUPL 1.2',
+  contenus: 'CC BY-SA 4.0',
+  donnees: 'ODbL 1.0',
+};
+export const MENTION_LICENCES = `Code sous licence ${LICENCES.code} ; textes et visuels sous licence ${LICENCES.contenus} ; données sous licence ${LICENCES.donnees}. Réutilisation libre en citant l’auteur et la source, et en diffusant les œuvres et bases dérivées sous la même licence.`;
