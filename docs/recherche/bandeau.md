@@ -295,31 +295,33 @@ Les données sont déjà dans `data/agregats.json` (`financement_csbm`, 2021 à 
 - **Treemap** : la santé de la COFOG compte les hôpitaux à leur coût de production et l’ONDAM par les financements versés. Le même ordre de grandeur des deux montants est en partie une coïncidence.
 - **Millésimes** : le site affiche l’édition 2026 des comptes de la santé. Les graphiques importés (Insee, douanes, DREES, panorama de la complémentaire santé) ont leur propre date, à afficher sous chacun.
 
-## 7. Choix à faire trancher par l’auteur
+## 7. Choix tranchés par l’auteur
+
+Décisions de l’auteur du 11 décembre 2026, transmises par la session principale : option (a) pour les six choix. Pour le choix 2, la raison du report est corrigée dans `docs/arbitrages.md` (« Points reportés »). Les options écartées sont gardées ci-dessous pour mémoire.
 
 1. **Comparaison internationale de la DCSi**
-   - (a) **recommandé** : tableur de la fiche 29 de la DREES, France et pays du même millésime, moyenne de l’UE, sans moyenne de l’OCDE ;
+   - (a) **retenu** : tableur de la fiche 29 de la DREES, France et pays du même millésime, moyenne de l’UE, sans moyenne de l’OCDE ;
    - (b) même source, plus la moyenne de l’OCDE prise dans *OECD Health Statistics*, avec une note de millésime ;
    - (c) *OECD Health Statistics* pour tous les pays, France comprise, ce qui donne un chiffre de la France différent de la tuile.
 2. **Arbitrage du 8 décembre**
-   - (a) **recommandé** : corriger la raison écrite dans `docs/arbitrages.md` (la DCSi est l’agrégat du SHA) et lever le report pour ce seul usage, un graphique dans la fenêtre de la DCSi, sans vue ni comparaison dans le diagramme ;
+   - (a) **retenu** : corriger la raison écrite dans `docs/arbitrages.md` (la DCSi est l’agrégat du SHA) et lever le report pour ce seul usage, un graphique dans la fenêtre de la DCSi, sans vue ni comparaison dans le diagramme ;
    - (b) garder la raison et ajouter une exception datée du 11 décembre.
 3. **Treemap de l’ONDAM**
-   - (a) **recommandé** : dépenses publiques par fonction (Insee, COFOG, niveau 1), santé entière, ONDAM cité à côté avec la mention de champ ;
+   - (a) **retenu** : dépenses publiques par fonction (Insee, COFOG, niveau 1), santé entière, ONDAM cité à côté avec la mention de champ ;
    - (b) dépenses des régimes obligatoires de base par branche, ONDAM à cheval sur trois branches ;
    - (c) les deux, en deux onglets.
 4. **Reste à charge par décile**
-   - (a) **recommandé** : primes et reste à charge après AMC en % du revenu (fiche 15, graphique 1), plus le reste à charge avant et après AMC en euros par personne (fiche 14), sans calcul du site ;
+   - (a) **retenu** : primes et reste à charge après AMC en % du revenu (fiche 15, graphique 1), plus le reste à charge avant et après AMC en euros par personne (fiche 14), sans calcul du site ;
    - (b) même chose, plus le reste à charge avant AMC rapporté au revenu par le site (statut « calculé ») ;
    - (c) le seul graphique en % du revenu.
 
    Dans les trois cas, la dispersion (fiche 15, graphique 4) vient en second graphique.
 5. **Série de la balance commerciale**
-   - (a) **recommandé** : série annuelle depuis 2015, tirée des données détaillées des douanes (CPF), avec les points de 2000 et 2010 de l’analyse annuelle ;
+   - (a) **retenu** : série annuelle depuis 2015, tirée des données détaillées des douanes (CPF), avec les points de 2000 et 2010 de l’analyse annuelle ;
    - (b) les seules années publiées dans l’analyse annuelle (2000, 2010, 2023 à 2025) ;
    - (c) série depuis 2000 tirée de lekiosque, ce qui demande d’ouvrir ce domaine dans l’environnement.
 6. **Série du graphique de la CSBM**
-   - (a) **recommandé** : 2021 à 2025, les années du site ;
+   - (a) **retenu** : 2021 à 2025, les années du site ;
    - (b) 2010 à 2025, par un nouvel extrait du même jeu de la DREES.
 
 ## 8. Sources à ajouter au registre (`data/sources.json`)
