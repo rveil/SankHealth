@@ -159,7 +159,7 @@ test('intégrité des références entre fichiers', () => {
   for (const [nom, liste] of Object.entries({ offreurs: C.offreurs, intermediaires: E.intermediaires, destinations: E.destinations, postes_hors_csbm: C.postes_hors_csbm })) {
     assert.equal(ids(liste).size, liste.length, `doublon dans ${nom}`);
   }
-  assert.deepEqual([...perimetres].sort(), ['csbm', 'dcsi', 'ondam']);
+  assert.deepEqual([...perimetres].sort(), ['csbm', 'dcsi', 'ondam', 'pathologies']);
 
   for (const o of C.offreurs) {
     assert.ok(categories.has(o.categorie), `${o.id}.categorie`);

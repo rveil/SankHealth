@@ -46,6 +46,10 @@ function texteBrut(modele, textes, n) {
 
 // Libellés des sources d'un nœud, dans l'ordre de la fiche.
 export function sourcesDuNoeud(modele, donnees, n) {
+  // vue « Pathologies » (version 0.46.0) : la cartographie et sa méthode d'affectation
+  if (n && ['pathologie', 'grand_poste', 'poste'].includes(n.kind)) {
+    return ['ameli_cartographie', 'ameli_cartographie_methode'].map(s => donnees.sources.sources[s]).filter(s => s && s.libelle).map(s => s.libelle);
+  }
   return texteDuNoeud(modele, donnees.textes, n, donnees.organismes).sources
     .map(s => donnees.sources.sources[s])
     .filter(s => s && s.libelle)

@@ -28,7 +28,8 @@ export function lireSeuil(texte) {
 export function fluxAuDessus(modele, annee, perimetre, seuil) {
   const Y = modele.YEARS[annee];
   const g = modele.buildGraph(annee, { perimetre });
-  const total = Y[perimetre];
+  // vue « Pathologies » (version 0.46.0) : part du total de la cartographie
+  const total = perimetre === 'pathologies' ? g.totalPerimetre : Y[perimetre];
   const base = { year: annee, perimetre, panneau: null, isoler: false, detailler: false, modes: false, intermediaires: false, selection: null };
   return g.links
     .filter(l => l.value >= seuil && g.nodes[l.a] && g.nodes[l.b])

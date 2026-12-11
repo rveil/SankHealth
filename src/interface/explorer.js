@@ -87,7 +87,7 @@ export class Explorer extends Component {
     const { app } = this.props, M = app.props.modele;
     const libType = type ? (TYPES.find(t => t.id === e.type) || {}).libelle : null;
     const organisme = e.type === 'organismes';
-    const part = organisme ? e.champCourt : e.part != null ? `${pct(e.part, 1)} ${dePerimetre(M.PERIMETRES[e.perimetre].libelle)}` : M.PERIMETRES[e.perimetre].libelle;
+    const part = organisme ? e.champCourt : e.part != null ? `${pct(e.part, 1)} ${e.partLibelle || dePerimetre(M.PERIMETRES[e.perimetre].libelle)}` : M.PERIMETRES[e.perimetre].libelle;
     return html`<li key=${e.type + e.id} class=${'hf-explorer-ligne' + (e.niveau ? ' sous' : '') + (e.niveau === 2 ? ' sous2' : '') + (e.niveau > 2 ? ' sous3' : '')}>
       <button type="button" data-entite=${e.id} onClick=${() => this.ouvrir(e)}>
         <span class="nom">${e.libelle}${libType ? html`<span class="type"> · ${libType}</span>` : null}</span>
@@ -113,7 +113,7 @@ export class Explorer extends Component {
           <span aria-hidden="true"> → </span><span class="hf-invisible"> vers </span>
           <button type="button" data-flux-bloc=${f.b} onClick=${() => app.ouvrirEtat(f.etatB)}>${f.libelleB}</button></span>
         <span class="hf-num montant">${fmt(f.valeur)}</span>
-        <span class="hf-num part">${f.part != null ? `${pct(f.part, 1)} ${dePerimetre(lib)}` : ''}</span>
+        <span class="hf-num part">${f.part != null ? `${pct(f.part, 1)} ${S.perimetre === 'pathologies' ? 'du total de la cartographie' : dePerimetre(lib)}` : ''}</span>
       </li>`)}</ul>
     </section>`;
   }

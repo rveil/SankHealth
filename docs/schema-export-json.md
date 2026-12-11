@@ -24,6 +24,7 @@ Le menu « Partager » propose « Exporter le jeu de données en JSON » : un se
 | `nomenclature` | Catégories d'offreurs, familles de destinations, nœuds d'écart, périmètres, professions. Pas de chiffre. |
 | `perspective` | Données de mise en perspective : population, PIB, effectifs de professionnels. |
 | `ecarts` | Écarts et incohérences connus : constat, hypothèses, vérification nécessaire, sources. |
+| `pathologies` | Dépenses par pathologie (depuis la version 0.46.0) : cartographie des pathologies et des dépenses de l'Assurance Maladie, 2021 à 2024 ; montants par groupe et par poste de la cartographie, totaux publiés, patients, règles de regroupement des postes et de rattachement à l'ONDAM et à la CSBM. Données sous licence ODbL de la source (data.ameli.fr). |
 
 Ne sont pas repris : les textes de l'interface (`textes`), les parcours guidés (`parcours`) et les synonymes de la recherche (`recherche`), qui ne portent aucun chiffre.
 

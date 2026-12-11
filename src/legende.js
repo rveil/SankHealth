@@ -6,6 +6,15 @@ import { elementsAffiches } from './export-csv.js';
 
 export function legendeDeLaVue(graphe, modele, perimetre) {
   const { noeuds } = elementsAffiches(graphe, perimetre);
+  // vue « Pathologies » (version 0.46.0) : groupes (couleur neutre), grands postes (couleurs propres)
+  if (perimetre === 'pathologies') {
+    const groupes = noeuds.find(n => n.kind === 'pathologie');
+    const sections = [
+      { id: 'groupes', titre: 'Groupes de pathologies', elements: groupes ? [{ libelle: 'Groupes, traitements et épisodes de soins', couleur: groupes.color }] : [] },
+      { id: 'grands-postes', titre: 'Grands postes (et couleur de leurs flux)', elements: noeuds.filter(n => n.kind === 'grand_poste').map(n => ({ libelle: n.label, couleur: n.color })) },
+    ];
+    return { sections: sections.filter(s => s.elements.length), estimation: false, ecart: false };
+  }
   const sections = [
     { id: 'financeurs', titre: 'Financeurs', elements: [] },
     { id: 'modes', titre: 'Modes de rémunération', elements: [] },

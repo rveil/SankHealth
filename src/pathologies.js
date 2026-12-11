@@ -177,3 +177,127 @@ export function rapprochementPathologies(p, agregats, annee) {
     },
   };
 }
+
+// ---------------------------------------------------------------------------
+// Vue « Pathologies » du site (quatrième périmètre, version 0.46.0).
+//
+// creerPathologies(p) renvoie les outils dont le modèle, l'état et la
+// navigation ont besoin : identifiants des nœuds (groupes : code de la
+// cartographie ; grands postes : « gp.<id> » ; postes : « poste.<id> »),
+// libellés, chemin (fil d'Ariane), composantes, et le graphe de la vue au
+// format du modèle ({ nodes, links, year, total, totalPerimetre, filtre }).
+//
+// Zoom (« entite » et « isoler ») :
+//   - sur un groupe qui a des sous-groupes : ses sous-groupes seuls ;
+//   - sur un groupe sans sous-groupe : ce groupe seul ;
+//   - sur un grand poste : les flux des groupes vers ce grand poste, et ses postes ;
+//   - sur un poste : les flux des groupes vers ce poste.
+// Les montants restent rapportés au total de la cartographie (totalPerimetre).
+
+export const PERIMETRE = 'pathologies';
+// Couleur neutre des groupes de pathologies (celle des flux neutres du site).
+export const COULEUR_GROUPE = '#9aa3ab';
+
+// Nuance d'une couleur (#rrggbb) : vers le blanc (amt > 0) ou le noir (amt < 0).
+function nuance(hex, amt) {
+  const v = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)).map(c => (amt >= 0 ? c + (255 - c) * amt : c * (1 + amt)));
+  return '#' + v.map(c => ('0' + Math.round(Math.max(0, Math.min(255, c))).toString(16)).slice(-2)).join('');
+}
+export const PREFIXE_GRAND_POSTE = 'gp.';
+export const PREFIXE_POSTE = 'poste.';
+
+export function creerPathologies(p) {
+  const total = p.total.id;
+  const groupes = Object.fromEntries(p.groupes.map(g => [g.id, g]));
+  const grands = Object.fromEntries(p.grands_postes.map(g => [PREFIXE_GRAND_POSTE + g.id, g]));
+  const postes = Object.fromEntries(p.postes.map(x => [PREFIXE_POSTE + x.id, x]));
+  const estGroupe = id => !!(id && groupes[id]);
+  const estGrandPoste = id => !!(id && grands[id]);
+  const estPoste = id => !!(id && postes[id]);
+  const estNoeud = id => estGroupe(id) || estGrandPoste(id) || estPoste(id);
+  const libelleDe = id => (estGroupe(id) ? groupes[id].libelle : estGrandPoste(id) ? grands[id].libelle : estPoste(id) ? postes[id].libelle : id);
+  const courtDe = id => (estGroupe(id) ? groupes[id].court || groupes[id].libelle : estGrandPoste(id) ? grands[id].libelle : estPoste(id) ? postes[id].court : id);
+  const abregeDe = id => (estGroupe(id) && groupes[id].abrege) || courtDe(id);
+  const aEnfants = id => estGroupe(id) && enfants(p, id).length > 0;
+  const grandPosteDe = id => (estPoste(id) ? PREFIXE_GRAND_POSTE + postes[id].grand_poste : null);
+  // Chemin du bloc (sans « Vue d'ensemble ») : groupe › sous-groupe ; grand poste › poste.
+  function chemin(id) {
+    if (estGroupe(id)) return lignee(p, id).map(x => ({ id: x, libelle: libelleDe(x) }));
+    if (estGrandPoste(id)) return [{ id, libelle: libelleDe(id) }];
+    if (estPoste(id)) return [{ id: grandPosteDe(id), libelle: libelleDe(grandPosteDe(id)) }, { id, libelle: libelleDe(id) }];
+    return [];
+  }
+  const ids = () => [...Object.keys(groupes), ...Object.keys(grands), ...Object.keys(postes)];
+  const annee = a => anneePathologies(p, a).annee;
+  const prov = { statut: 'officiel', controle: p.total.total.date_controle };
+  // couleur d'un poste : nuance de celle de son grand poste, du plus foncé au plus clair
+  const couleurPoste = x => {
+    const freres = p.postes.filter(y => y.grand_poste === x.grand_poste), i = freres.indexOf(x);
+    const base = p.grands_postes.find(g => g.id === x.grand_poste).couleur;
+    return freres.length > 1 ? nuance(base, -0.18 + 0.5 * i / (freres.length - 1)) : base;
+  };
+
+  // Graphe de la vue. zoom : bloc zoomé (null : vue d'ensemble).
+  function graphe(anneeDemandee, { zoom = null } = {}) {
+    const a = annee(anneeDemandee);
+    const totalCarto = montantGroupe(p, total, a);
+    const nodes = {}, links = [];
+    const noeud = (id, col, kind, value, order, extra = {}) => {
+      // libellé affiché : forme courte des groupes de niveau 1 (« Cancers », « Maternité ») ; nom complet dans « libelle »
+      nodes[id] = { id, label: courtDe(id), libelle: libelleDe(id), court: abregeDe(id), kind, col, value, order, blockOrder: 0, prov, ...extra };
+    };
+    // groupes de la première colonne
+    let lignes;
+    if (estGroupe(zoom)) lignes = (aEnfants(zoom) ? enfants(p, zoom) : [groupes[zoom]]).map(g => g.id);
+    else lignes = groupesAffiches(p).map(g => g.id);
+    // postes retenus (zoom sur un grand poste ou un poste)
+    const garder = x => (estGrandPoste(zoom) ? PREFIXE_GRAND_POSTE + x.grand_poste === zoom : estPoste(zoom) ? PREFIXE_POSTE + x.id === zoom : true);
+    const retenus = p.postes.filter(garder);
+    const parPoste = Object.fromEntries(lignes.map(id => [id, montantsParPoste(p, id, a)]));
+    const valeurGroupe = id => retenus.reduce((t, x) => t + parPoste[id][x.id], 0);
+    // ordre : montant décroissant, soins courants (sans effectif) en dernier
+    const enFin = id => (groupes[id].patients ? 0 : 1);
+    lignes.filter(id => valeurGroupe(id) > ARRONDI)
+      .sort((x, y) => enFin(x) - enFin(y) || valeurGroupe(y) - valeurGroupe(x))
+      .forEach((id, i) => {
+        noeud(id, 0, 'pathologie', valeurGroupe(id), i, { color: COULEUR_GROUPE });
+        for (const gp of p.grands_postes) {
+          const v = retenus.filter(x => x.grand_poste === gp.id).reduce((t, x) => t + parPoste[id][x.id], 0);
+          if (v > ARRONDI) links.push({ a: id, b: PREFIXE_GRAND_POSTE + gp.id, value: v, financeur: null, group: null, kind: 'pathologie', grand_poste: gp.id, prov });
+        }
+      });
+    const presents = Object.keys(nodes);
+    p.grands_postes.forEach((gp, i) => {
+      const id = PREFIXE_GRAND_POSTE + gp.id;
+      const v = links.filter(l => l.b === id).reduce((t, l) => t + l.value, 0);
+      if (v > ARRONDI) noeud(id, 1, 'grand_poste', v, i, { grand_poste: gp.id, color: gp.couleur });
+    });
+    retenus.forEach((x, i) => {
+      const id = PREFIXE_POSTE + x.id;
+      const v = presents.reduce((t, g) => t + parPoste[g][x.id], 0);
+      if (v <= ARRONDI) return;
+      noeud(id, 2, 'poste', v, i, { grand_poste: x.grand_poste, color: couleurPoste(x) });
+      links.push({ a: PREFIXE_GRAND_POSTE + x.grand_poste, b: id, value: v, financeur: null, group: null, kind: 'pathologie', grand_poste: x.grand_poste, prov });
+    });
+    const totalVue = presents.reduce((t, id) => t + nodes[id].value, 0);
+    return { nodes, links, year: a, total: zoom ? totalVue : totalCarto, totalPerimetre: totalCarto, filtre: !!zoom, pathologies: true };
+  }
+
+  // Nœud d'un bloc pour la fiche et le fil d'Ariane, même s'il n'est pas dessiné
+  // (groupe zoomé remplacé par ses sous-groupes) : montant de l'année affichée.
+  function noeudDe(id, anneeDemandee) {
+    if (!estNoeud(id)) return null;
+    const a = annee(anneeDemandee);
+    const value = estGroupe(id) ? montantGroupe(p, id, a)
+      : estGrandPoste(id) ? montantsParGrandPoste(p, total, a)[grands[id].id]
+        : montantsParPoste(p, total, a)[postes[id].id];
+    const col = estGroupe(id) ? 0 : estGrandPoste(id) ? 1 : 2;
+    const couleur = estGroupe(id) ? COULEUR_GROUPE : estGrandPoste(id) ? grands[id].couleur : couleurPoste(postes[id]);
+    return { id, label: libelleDe(id), court: courtDe(id), kind: ['pathologie', 'grand_poste', 'poste'][col], col, value, prov, color: couleur, ...(estGroupe(id) ? {} : { grand_poste: estGrandPoste(id) ? grands[id].id : postes[id].grand_poste }) };
+  }
+
+  return {
+    donnees: p, estNoeud, estGroupe, estGrandPoste, estPoste, libelleDe, courtDe, chemin, aEnfants, grandPosteDe, ids, annee,
+    annees: () => anneesPathologies(p), graphe, noeudDe, poste: id => postes[id] || null, grandPoste: id => grands[id] || null, groupe: id => groupes[id] || null,
+  };
+}

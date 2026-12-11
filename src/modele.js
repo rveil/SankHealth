@@ -31,6 +31,7 @@ import { combiner, provenance, HYPOTHESE } from './statut.js';
 import { creerNiveaux } from './niveaux.js';
 import { creerModes } from './remunerations.js';
 import { creerNiveauxFinanceurs } from './financeurs.js';
+import { creerPathologies, PERIMETRE as PERIMETRE_PATHOLOGIES } from './pathologies.js';
 
 export const ID_NON_REPARTI = 'ecart_non_reparti';
 export const ID_EXCEDENT = 'ecart_excedent';
@@ -685,6 +686,11 @@ export function creerModele(donnees) {
   function buildGraph(year, opts = {}) {
     const perimetre = opts.perimetre || 'csbm';
     if (perimetre === 'ondam') return attribuerProvenance(buildOndam(year, opts));
+    // dépenses par pathologie (lot 5, version 0.46.0) : graphe propre, hors des financeurs
+    if (perimetre === PERIMETRE_PATHOLOGIES) {
+      if (!PATHOLOGIES) throw new Error('Données des pathologies absentes');
+      return PATHOLOGIES.graphe(year, { zoom: opts.zoom || null });
+    }
     const base = buildDetailed(year, perimetre, opts);
     if (opts.intermediaires === false) contournerIntermediaires(base);
     if (!opts.detailOff && !opts.detailMembres) collapseActors(base);
@@ -771,8 +777,11 @@ export function creerModele(donnees) {
   // cible d'un flux de financement → offreur (membre de niveau 2, mode)
   FINANCEURS_NIV.lier(id => (NIVEAUX.estMembre(id) ? NIVEAUX.membre(id).parent : MODES.estMode(id) ? MODES.mode(id).parent : null));
 
+  // Dépenses par pathologie (lot 5) : vue à part, si les données sont chargées.
+  const PATHOLOGIES = donnees.pathologies ? creerPathologies(donnees.pathologies) : null;
+
   return {
-    YEARS, DEFAULT_YEAR, NIVEAUX, MODES, FINANCEURS_NIV, FINANCEURS, FIN_IDS, FIN_DETAIL, SECU_SET, CATS, GROUPS, DESTINATIONS, ACTEURS, PERIMETRES, PROFESSIONS,
+    YEARS, DEFAULT_YEAR, PATHOLOGIES, NIVEAUX, MODES, FINANCEURS_NIV, FINANCEURS, FIN_IDS, FIN_DETAIL, SECU_SET, CATS, GROUPS, DESTINATIONS, ACTEURS, PERIMETRES, PROFESSIONS,
     AGG_ACTEURS, AGG_DEST, AGG_ACTEUR_MAP, SO, ID_NON_REPARTI, ID_EXCEDENT, ID_ECART_ONDAM, estEcartOndam,
     IMPORTS, IMPORTS_F, PROFILS, ONDAM_FINANCEUR, TOTAL_REGROUPEMENT,
     buildGraph, buildBase, buildOndam, importations, importationsFourchette, ecartsProfils, sourcesEmploi,

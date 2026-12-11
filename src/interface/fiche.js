@@ -27,6 +27,7 @@ import { Croissance, PrixVolume } from './evolution.js';
 import { evolutionDeLaFiche, statutDeLaSerie } from '../evolution.js';
 import { reperesDuNoeud, sourcesDesReperes } from '../exercice-coordonne.js';
 import { questionsDuNoeud } from '../questions-noeud.js';
+import { contenuFichePathologie, fichePerimetrePathologies, PERIMETRE as PATHOLOGIES } from '../pathologies-vue.js';
 
 // « de la CSBM », « de l'ONDAM », « de la DCSi »
 export function dePerimetre(libelle) {
@@ -37,6 +38,8 @@ export function dePerimetre(libelle) {
 export function contenuFiche(app, id) {
   const { modele, donnees } = app.props;
   if (estPerimetre(id)) return ficheDuPerimetre(app, id.slice(PREFIXE_PERIMETRE.length));
+  // vue « Pathologies » (version 0.46.0) : fiche d'un groupe, d'un grand poste ou d'un poste
+  if (modele.PATHOLOGIES && modele.PATHOLOGIES.estNoeud(id)) return fichePathologie(app, id);
   if (estOrganisme(id)) return contenuFicheOrganisme(app, id);
   // graphe où l'entité figure comme un nœud (avant son détail, s'il est affiché)
   let base = app.vue ? (app.vue.base.nodes[id] ? app.vue.base : app.vue.baseEntite || app.vue.base) : app.graph;
@@ -228,6 +231,7 @@ function ficheDuPerimetre(app, p) {
   const { modele, donnees } = app.props, S = app.state;
   const perim = modele.PERIMETRES[p];
   if (!perim) return null;
+  if (p === PATHOLOGIES) return modele.PATHOLOGIES ? fichePerimetrePathologies(modele, donnees, S.year) : null;
   const Y = modele.YEARS[S.year];
   const m = montantEntite(modele, S, PREFIXE_PERIMETRE + p, S.year);
   const ev = evolution(modele, S, PREFIXE_PERIMETRE + p);
@@ -253,6 +257,17 @@ function ficheDuPerimetre(app, p) {
   };
   void textes;
 }
+// Fiche d'un bloc de la vue « Pathologies » : contenu calculé par
+// src/pathologies-vue.js, couleurs des lignes prises aux nœuds.
+function fichePathologie(app, id) {
+  const { modele, donnees } = app.props, S = app.state, V = modele.PATHOLOGIES;
+  const n = (app.graph && app.graph.nodes[id]) || V.noeudDe(id, S.year);
+  const f = contenuFichePathologie(modele, donnees, id, S.year, app.nodeColor(n));
+  if (!f) return null;
+  const couleurDe = x => (x ? app.nodeColor((app.graph && app.graph.nodes[x]) || V.noeudDe(x, S.year)) : '#999');
+  return { ...f, flux: f.flux.map(l => ({ ...l, couleur: couleurDe(l.id) })) };
+}
+
 function gabaritPerimetre(perim, Y, annee) {
   return perim.nom_complet + '. ' + perim.note.replace('{montant}', fmt(Y[perim.id])).replace('{annee}', annee);
 }
@@ -421,6 +436,8 @@ export function Fiche({ fiche, fermer, app, filtre = null, repliee = false, depl
             : html`<button type="button" class="hf-question-noeud" data-question-noeud=${q.id} onClick=${() => app.ouvrirQuestion(q.etat)}>${q.texte}</button>`}</li>`)}</ul>
         </div>` : null}
         ${fiche.methode ? html`<p class="texte methode"><strong>${fiche.methodeEntete || 'Montant :'}</strong> ${fiche.methode}</p>` : null}
+        ${fiche.precautions && fiche.precautions.length ? html`<div class="ecart hf-precaution" data-precaution=""><strong>Montants estimés.</strong>
+          ${fiche.precautions.length > 1 ? html`<ul>${fiche.precautions.map(t => html`<li>${t}</li>`)}</ul>` : ' ' + fiche.precautions[0]}</div>` : null}
         ${fiche.lienOrganisme && app ? html`<p class="texte">Données dans le champ de la source : <button type="button" class="hf-lien-organisme"
           onClick=${() => app.ouvrirEntite(fiche.lienOrganisme.id, { perimetre: 'csbm' })}>« ${fiche.lienOrganisme.libelle} »</button>.</p>` : null}
         ${fiche.liensOrganismes && app ? html`<p class="texte">Données dans le champ de la source : ${fiche.liensOrganismes.map((o, i) => html`${i ? ', ' : ''}<button type="button" class="hf-lien-organisme"
