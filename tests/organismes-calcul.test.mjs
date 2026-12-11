@@ -27,7 +27,7 @@ test('montant du nœud : financeur détaillé, financeur regroupé, offreur', ()
   assert.equal(montantNoeud(donnees, 'inconnu', 2025), null);
 });
 
-test('Sécurité sociale (AMO) : parts, montants rapportés, écart de champ affiché', () => {
+test('Sécurité sociale (hors État et collectivités) : parts, montants rapportés, écart de champ affiché', () => {
   for (const annee of ANNEES) {
     const g = decomposerNoeud(donnees, 'secu', annee).groupes.find(x => x.detail === 'amo');
     assert.ok(g, `${annee} : groupe AMO`);
