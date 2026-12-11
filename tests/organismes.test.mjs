@@ -161,7 +161,10 @@ test('cohérence avec les agrégats : nœuds de la Sécurité sociale et des org
   for (const e of ensemble('hopitaux_publics').ecart_champ) {
     const somme = ['chu_chr', 'ch', 'espic'].reduce((t, id) => t + C.offreurs.find(o => o.id === id).financement.par_annee[e.annee].amo, 0);
     assert.ok(proche(e.valeurs.montant_noeud, somme, 1e-4), `${e.annee} : nœud hospitalier public ${e.valeurs.montant_noeud} / ${somme}`);
-    assert.ok(proche(e.valeurs.ecart, e.valeurs.total_source - e.valeurs.montant_noeud, 2e-6));
+    // 2023 : total de l'ATIH publié à 0,1 Md€ près, écart arrondi au même pas (version 0.47.2)
+    const attendu = e.annee === 2023 ? (Math.round((e.valeurs.total_source - e.valeurs.montant_noeud) * 10) / 10 || 0) : e.valeurs.total_source - e.valeurs.montant_noeud;
+    assert.ok(proche(e.valeurs.ecart, attendu, 2e-6), `${e.annee} : écart ${e.valeurs.ecart} / ${attendu}`);
+    if (e.annee === 2023) assert.match(e.note, /arrondi au même pas/);
   }
 });
 

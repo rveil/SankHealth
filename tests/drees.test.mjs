@@ -25,8 +25,8 @@ test('l’extrait couvre les années affichées', () => {
 test('les données servies sont celles que l’import recalcule depuis l’extrait', () => {
   const A = structuredClone(agregats), C = structuredClone(consommation);
   appliquer(table, A, C);
-  assert.deepEqual(C, consommation, 'consommation.json : relancer node outils/importer-drees.mjs');
-  assert.deepEqual(A, agregats, 'agregats.json : relancer node outils/importer-drees.mjs');
+  assert.deepEqual(C, consommation, 'consommation.json : relancer node outils/importer-drees.mjs --ecrire');
+  assert.deepEqual(A, agregats, 'agregats.json : relancer node outils/importer-drees.mjs --ecrire');
 });
 
 test('la nomenclature de la DREES est additive : postes feuilles = CSBM, CSBM + hors CSBM = DCSi', () => {

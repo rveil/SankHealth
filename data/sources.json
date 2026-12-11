@@ -61,7 +61,8 @@
       "titre": "Les comptes de la sécurité sociale — rapport de septembre 2022",
       "edition": "septembre 2022",
       "url": "https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/CCSS/2022/2022-09-CCSS.pdf",
-      "date_consultation": "2026-12-06",
+      "date_consultation": "2026-12-11",
+      "consultations": ["2026-12-06", "2026-12-11"],
       "note": "ONDAM 2021 réalisé et sous-objectifs : fiche 2.2, tableau 1, p. 72 du PDF."
     },
     "ccss_2023_09": {
@@ -70,7 +71,8 @@
       "titre": "Les comptes de la sécurité sociale — rapport de septembre 2023",
       "edition": "septembre 2023",
       "url": "https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/CCSS/2023/CCSS-Sept2023.pdf",
-      "date_consultation": "2026-12-06",
+      "date_consultation": "2026-12-11",
+      "consultations": ["2026-12-06", "2026-12-11"],
       "note": "ONDAM 2022 réalisé et sous-objectifs : fiche 2.2, tableau 1, p. 77 du PDF."
     },
     "ccss_2024_10": {
@@ -79,7 +81,8 @@
       "titre": "Les comptes de la sécurité sociale — rapport d’octobre 2024",
       "edition": "octobre 2024",
       "url": "https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/CCSS/2024/CCSS-octobre%202024.pdf",
-      "date_consultation": "2026-12-06",
+      "date_consultation": "2026-12-11",
+      "consultations": ["2026-12-06", "2026-12-11"],
       "note": "ONDAM 2023 réalisé et sous-objectifs : fiche 2.2, tableau 1, p. 63 du PDF."
     },
     "ccss_2025_10": {
@@ -88,7 +91,8 @@
       "titre": "Les comptes de la sécurité sociale — rapport d’octobre 2025",
       "edition": "octobre 2025",
       "url": "https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/CCSS/2025/CCSS_octobre%202025_VDEF.pdf",
-      "date_consultation": "2026-12-06",
+      "date_consultation": "2026-12-11",
+      "consultations": ["2026-12-06", "2026-12-11"],
       "note": "ONDAM 2024 réalisé et sous-objectifs : fiche 2.2, tableau 1, p. 73 du PDF."
     },
     "ccss_2026_10": {
@@ -97,7 +101,8 @@
       "titre": "Les comptes de la sécurité sociale — rapport d’octobre 2026",
       "edition": "octobre 2026",
       "url": "https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/CCSS/2026/CCSS-octobre-2026_assemble_VDEF.pdf",
-      "date_consultation": "2026-12-06",
+      "date_consultation": "2026-12-11",
+      "consultations": ["2026-12-06", "2026-12-11"],
       "note": "ONDAM 2025 (provisoire) et sous-objectifs : fiche 2.2, tableau 3, p. 79 du PDF."
     },
     "ccss_2022_07": {
@@ -106,7 +111,8 @@
       "titre": "Les comptes de la sécurité sociale — rapport de juillet 2022",
       "edition": "juillet 2022",
       "url": "https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/CCSS/2022/CCSS-Rapport-juillet-2022.pdf",
-      "date_consultation": "2026-12-06",
+      "date_consultation": "2026-12-11",
+      "consultations": ["2026-12-06", "2026-12-11"],
       "note": "Prestations de soins de ville 2021 du régime général (indemnités journalières) : tableau 1, p. 81 du PDF."
     },
     "ccss_2023_05": {
@@ -115,7 +121,8 @@
       "titre": "Les comptes de la sécurité sociale — rapport de mai 2023",
       "edition": "mai 2023",
       "url": "https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/DSS/2023/CCSS-Mai2023.pdf",
-      "date_consultation": "2026-12-06",
+      "date_consultation": "2026-12-11",
+      "consultations": ["2026-12-06", "2026-12-11"],
       "note": "Détail des soins de ville 2022 sur le champ de l’ONDAM (indemnités journalières) : tableau 3, p. 73 du PDF."
     },
     "ccss_2024_05": {
@@ -124,7 +131,8 @@
       "titre": "Les comptes de la sécurité sociale — rapport de mai 2024",
       "edition": "mai 2024",
       "url": "https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/CCSS/2024/CCSS-mai%202024.pdf",
-      "date_consultation": "2026-12-06",
+      "date_consultation": "2026-12-11",
+      "consultations": ["2026-12-06", "2026-12-11"],
       "note": "Détail des soins de ville 2023 sur le champ de l’ONDAM (indemnités journalières) : tableau 3, p. 79 du PDF."
     },
     "ccss_2025_06": {
@@ -133,7 +141,8 @@
       "titre": "Les comptes de la sécurité sociale — rapport de juin 2025",
       "edition": "juin 2025",
       "url": "https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/CCSS/2025/Rapport%20CCSS%20juin_BAT_%20avec%20couverture.pdf",
-      "date_consultation": "2026-12-06",
+      "date_consultation": "2026-12-11",
+      "consultations": ["2026-12-06", "2026-12-11"],
       "note": "Détail des soins de ville 2024 sur le champ de l’ONDAM (indemnités journalières) : tableau 4, p. 76 du PDF."
     },
     "placss_2025_repss_maladie": {
@@ -151,7 +160,8 @@
       "titre": "Les comptes de la sécurité sociale — rapport de mai 2026",
       "edition": "mai 2026",
       "url": "https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/CCSS/2026/CCSS%20mai%202026_assembl%c3%a9_V2.pdf",
-      "date_consultation": "2026-12-06",
+      "date_consultation": "2026-12-11",
+      "consultations": ["2026-12-06", "2026-12-11"],
       "note": "Détail des soins de ville 2025 sur le champ de l’ONDAM (indemnités journalières) : tableau 3, p. 83 du PDF. Graphique 4, p. 18 du PDF : série révisée de l’ONDAM total 2017-2025 (citée dans les notes de l’ONDAM 2021 à 2023)."
     },
     "cnam": {
@@ -553,17 +563,19 @@
       "titre": "Bilan démographique 2025 — Chiffres détaillés, tableau POP1 « Population au 1er janvier et composantes de l’évolution démographique »",
       "edition": "Paru le 13 janvier 2026 (tableau POP1 republié le 26 février 2026, sans effet sur la série France) ; populations 2024 à 2026 provisoires",
       "url": "https://www.insee.fr/fr/statistiques/8721185?sommaire=8721209",
-      "date_consultation": "2026-12-06",
-      "note": "Fichier 1_Pop_annu_compo_evol.xlsx, onglet FR. Champ : France y compris Mayotte."
+      "date_consultation": "2026-12-11",
+      "consultations": ["2026-12-06", "2026-12-11"],
+      "note": "Fichier 1_Pop_annu_compo_evol.xlsx, onglet FR. Champ : France y compris Mayotte. Populations au 1er janvier 2021 à 2023 définitives : la marque « (p) » de la ligne 2023 du tableau porte sur le solde migratoire. Extrait conservé dans sources/insee/ (voir LISEZMOI)."
     },
     "insee_comptes_nation_2025": {
       "libelle": "INSEE — Comptes nationaux annuels (base 2020), PIB à prix courants (tableau 1.101)",
       "organisme": "Institut national de la statistique et des études économiques (Insee)",
       "titre": "Les comptes de la Nation en 2025 — tableau 1.101 « Le produit intérieur brut et ses composantes à prix courants »",
-      "edition": "Campagne de mai 2026 : 2025 provisoire, 2024 semi-définitif, 2021 à 2023 définitifs",
+      "edition": "Comptes nationaux annuels 2025, campagne de mai 2026 (fichier T_1101_1103 créé le 21 mai 2026, relu le 11 décembre 2026 : PIB 2021 à 2025 inchangés) : 2025 provisoire, 2024 semi-définitif, 2021 à 2023 définitifs",
       "url": "https://www.insee.fr/fr/statistiques/8988797?sommaire=8988934",
-      "date_consultation": "2026-12-06",
-      "note": "Fichier T_1101_1103_fr.xlsx, onglet « T_1101 en niveau », ligne B1GQ."
+      "date_consultation": "2026-12-11",
+      "consultations": ["2026-12-06", "2026-12-11"],
+      "note": "Fichier T_1101_1103_fr.xlsx, onglet « T_1101 en niveau », ligne B1GQ. Extrait conservé dans sources/insee/ (voir LISEZMOI)."
     },
     "drees_demographie_ps": {
       "libelle": "DREES — La démographie des professionnels de santé depuis 2012 (RPPS)",
@@ -1152,9 +1164,9 @@
       "organisme": "Caisse nationale de l’Assurance Maladie (Cnam)",
       "titre": "Améliorer la qualité du système de santé et maîtriser les dépenses : propositions de l’Assurance Maladie pour 2025 (rapport charges et produits)",
       "edition": "Juillet 2024 (425 pages)",
-      "url": null,
+      "url": "https://www.assurance-maladie.ameli.fr/sites/default/files/2024-07_rapport-propositions-pour-2025_assurance-maladie.pdf",
       "date_consultation": "2026-12-08",
-      "note": "PDF fourni par l’auteur (le site assurance-maladie.ameli.fr opposait une vérification anti-robot aux requêtes automatiques) ; publié par la Cnam, rubrique des rapports « Charges et produits ». Rémunération spécifique des centres de santé au titre de 2021, 2022 et 2023 (p. 212 du PDF) et par type de centre en 2023 (tableau 22, p. 212) ; ACI des maisons de santé au titre de 2023 (tableau 25, p. 216). Extrait dans sources/assurance-maladie-rapports/ (voir LISEZMOI)."
+      "note": "PDF fourni par l’auteur (le site assurance-maladie.ameli.fr opposait une vérification anti-robot aux requêtes automatiques) ; publié par la Cnam, rubrique des rapports « Charges et produits ». Rémunération spécifique des centres de santé au titre de 2021, 2022 et 2023 (p. 212 du PDF) et par type de centre en 2023 (tableau 22, p. 212) ; ACI des maisons de santé au titre de 2023 (tableau 25, p. 216). Extrait dans sources/assurance-maladie-rapports/ (voir LISEZMOI). Adresse du fichier publié par la Cnam (nom du fichier diffusé « 2024-07_rapport-propositions-pour-2025_assurance-maladie.pdf ») ; le site oppose toujours une vérification anti-robot (403 le 11 décembre 2026) : l’adresse n’a pas pu être ouverte par automate, à confirmer dans un navigateur. Le libellé « pour 2025 » est celui du rapport : propositions pour l’année 2025, publiées en juillet 2024."
     },
     "cnam_aci_msp_2024": {
       "libelle": "Assurance Maladie — Négociations ACI MSP, séance d’ouverture (6 décembre 2024)",
