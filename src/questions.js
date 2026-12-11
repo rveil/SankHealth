@@ -1,4 +1,4 @@
-// Catalogue de questions d'« Explorer » (version 0.44.0) : recherche par
+// Catalogue de questions d'« Explorer » (version 0.45.0) : recherche par
 // formulations et synonymes (data/parcours.json, « formulations »).
 //
 // Une phrase tapée comme on la dirait (« qui finance les hôpitaux publics ? »)

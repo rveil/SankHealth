@@ -78,9 +78,9 @@ Dossier `remunerations/`, produites par `node outils/captures-remunerations.mjs`
 | `autres-ps-fiche-lacune` | Fiche des autres auxiliaires médicaux : lacune documentée (fiche 17, tableaux 1 et 3). |
 | `mg-par-mode-telephone` | Vue par mode au téléphone. |
 
-# Captures — démo en six étapes, parcours et Explorer (version 0.44.0)
+# Captures — démo en six étapes, parcours et Explorer (version 0.45.0)
 
-Dossier `demo/`, produit par `node outils/captures-demo.mjs` (refait en version 0.44.0 : la démo n'a plus que six étapes, et les captures des anciennes étapes ont été retirées). Ordinateur 1280 × 720 ; téléphone 390 × 844.
+Dossier `demo/`, produit par `node outils/captures-demo.mjs` (refait en version 0.45.0 : la démo n'a plus que six étapes, et les captures des anciennes étapes ont été retirées). Ordinateur 1280 × 720 ; téléphone 390 × 844.
 
 | Capture | Ce qu'elle montre |
 |---|---|
@@ -104,9 +104,9 @@ Dossier `zoom/`, produit par `node outils/captures-zoom.mjs` (échelle 2, mouvem
 | `2-zoom-famille` | Zoom sur la famille, décomposée par type (`?entite=agg_es_pub&isoler=1&detailler=1`). |
 | `3-zoom-type-organismes` | Zoom sur « CHU et CHR » et ses organismes, l'AP-HP sélectionnée dans le zoom (`?entite=chu_chr&isoler=1&detailler=1&selection=chu_aphp`). |
 | `4a-explorer-recherche`, `4b-explorer-puis-panneau` | « Explorer » (recherche « taxis »), puis l'entité choisie : sélectionnée dans le zoom de son offreur, fiche dans le panneau. |
-| `5-demo-fiche-sous-la-carte` | Démo, étape « Qui est payé » : la fiche se range sous la carte de lecture (`?demo=3` ; refait en version 0.44.0). |
+| `5-demo-fiche-sous-la-carte` | Démo, étape « Qui est payé » : la fiche se range sous la carte de lecture (`?demo=3` ; refait en version 0.45.0). |
 | `6a-telephone-fiche-repliee`, `6b-telephone-fiche-depliee` | Téléphone : zoom, fiche repliée en barre au bas de l'écran (titre, montant, statut), puis dépliée en panneau bas. |
-| `7-telephone-demo` | Téléphone : démo, fiche en haut et carte en bas, sans recouvrement (refait en version 0.44.0). |
+| `7-telephone-demo` | Téléphone : démo, fiche en haut et carte en bas, sans recouvrement (refait en version 0.45.0). |
 | `8-entetes-actifs-pharmacies` | Zoom sur les pharmacies : en-têtes « Modes de rémunération » et « Intermédiaires » actifs, infobulle de ce dernier (`?entite=agg_pharma&isoler=1`). |
 | `9-intermediaires-pharmacies`, `10-intermediaires-hopitaux` | Intermédiaires affichés : grossistes-répartiteurs des pharmacies, achats de biens médicaux des hôpitaux publics (`intermediaires=1`). |
 | `11-filtre-fiche` | Filtre « Organismes complémentaires » : le bloc filtré est sélectionné, sa fiche s'affiche (`?financeur=amc`). |

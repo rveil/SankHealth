@@ -1,6 +1,6 @@
 # Lot 3 — Navigation, Explorer, démo et parcours
 
-Objectif : trouver plus vite un montant ou une réponse, sans serveur ni modèle de langage ; rendre la navigation prévisible ; guider un public interne. Version 0.44.0.
+Objectif : trouver plus vite un montant ou une réponse, sans serveur ni modèle de langage ; rendre la navigation prévisible ; guider un public interne. Version 0.45.0.
 
 Existant avant le lot : « Explorer » (`src/interface/explorer.js`, `data/recherche.json`, `src/index-entites.js`), démo (`data/parcours.json`).
 

@@ -41,7 +41,7 @@ export function variablesParcours(modele, donnees, annee) {
   noeud(agr, 'centrales', 'centrales'); noeud(agr, 'grossistes', 'grossistes');
   noeud(det, 'mg', 'mg'); noeud(det, 'mk', 'mk');
   noeud(agr, 'agg_exercice_coordonne', 'exco');
-  // financement d'un bloc par financeur (version 0.44.0) : {hop_pub_secu}, {hop_pub_secu_part} (part du bloc)
+  // financement d'un bloc par financeur (version 0.45.0) : {hop_pub_secu}, {hop_pub_secu_part} (part du bloc)
   const flux = (g, a, b, nom) => {
     const l = g.links.find(x => x.a === a && x.b === b), n = g.nodes[b];
     if (l && n) { v[nom] = fmt(l.value); v[nom + '_part'] = pct(l.value, n.value); }

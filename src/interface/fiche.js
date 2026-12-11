@@ -118,7 +118,7 @@ export function contenuFiche(app, id) {
     // sources de vérification (version 0.28.0) et écarts signalés sur la page « Écarts et incohérences »
     verifications: verificationsDuBloc(donnees, id, S.year),
     ecartsSignales: ecartsDuBloc(donnees, id),
-    // questions proposées d'après la nature du bloc et ses voisins (version 0.44.0)
+    // questions proposées d'après la nature du bloc et ses voisins (version 0.45.0)
     questions: niveau2 || finInfo || modeInfo ? [] : questionsDuNoeud(modele, donnees, g, S, id),
   };
 }
@@ -372,7 +372,7 @@ function ecartsDuNoeud(app, n) {
 // filtre : clé du filtre dont le bloc est sélectionné (la croix le retire) ;
 // repliee, deplier : barre repliée de la tablette et du téléphone ; retour :
 // { libelle, action } du cran précédent de la pile de navigation, null s'il
-// n'y en a pas (version 0.44.0).
+// n'y en a pas (version 0.45.0).
 export function Fiche({ fiche, fermer, app, filtre = null, repliee = false, deplier = null, retour = null }) {
   if (!fiche) return null;
   const zoom = !!(app && fiche.id && zoomUtile(app.props.modele, app.state, app.graph, fiche.id));

@@ -1,4 +1,4 @@
-// Lot 3 — Explorer (version 0.44.0) : filtre par montant, catalogue de questions
+// Lot 3 — Explorer (version 0.45.0) : filtre par montant, catalogue de questions
 // enrichi (formulations, réponse directe), questions proposées par la fiche d'un
 // bloc. Fonctions pures (node --test), puis gestes dans un navigateur.
 

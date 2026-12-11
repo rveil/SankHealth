@@ -1,4 +1,4 @@
-// Questions proposées par la fiche d'un bloc (version 0.44.0) : de deux à quatre
+// Questions proposées par la fiche d'un bloc (version 0.45.0) : de deux à quatre
 // questions pertinentes, générées à partir de la nature du bloc et de ses
 // voisins dans le graphe de la vue (« D'où vient l'argent des cliniques
 // privées ? », « Que deviennent les recettes des laboratoires de biologie ? »).
