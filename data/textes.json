@@ -177,7 +177,7 @@
         "sources": ["douanes", "leem", "snitem"]
       },
       "prelevements": {
-        "texte": "Cotisations sociales patronales, cotisations personnelles des libéraux, impôts et taxes nets de subventions, impôts sur les bénéfices. Pour les hôpitaux publics et les ESPIC, les impôts et taxes (taxe sur les salaires comprise) ne sont publiés qu’avec les autres charges : ils sont comptés dans « Amortissements, résultat », et seules les cotisations patronales figurent ici. Flux qui retourne en partie au financement du système.",
+        "texte": "Cotisations patronales sur les salaires versés, cotisations et contributions sociales personnelles des professionnels libéraux, impôts et taxes nets de subventions (taxe sur les salaires, cotisation foncière des entreprises…) ; pour les cliniques, les impôts sur les bénéfices sont rangés avec les impôts et taxes. Les salaires sont comptés bruts : les cotisations salariales et la CSG des salariés sont comprises dans les salaires, et non ici. Pour les hôpitaux publics et les ESPIC, les impôts et taxes (taxe sur les salaires comprise) ne sont publiés qu’avec les autres charges : ils sont comptés dans « Amortissements, résultat », et seules les cotisations patronales figurent ici. Flux qui retourne en partie au financement du système.",
         "sources": ["insee_esane_2023", "drees_es2025_cliniques", "drees_es2026_conso"]
       },
       "autres": {

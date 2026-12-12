@@ -69,7 +69,7 @@ try {
       await page.keyboard.press('Escape');
     }
     await siPossible('fiche prélèvements', async () => {
-      await noeud('prelevements').click({ timeout: 2000 }); await capture('fiche-prelevements');
+      await noeud('cot_employeurs').click({ timeout: 2000 }); await capture('fiche-prelevements');
       await page.keyboard.press('Escape');
     });
     await siPossible('fiche achats hospitaliers', async () => {

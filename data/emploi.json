@@ -29,7 +29,9 @@
     {"id": "bien_medicaments", "libelle": "Produits de santé finis (médicaments)", "famille": "biens"},
     {"id": "bien_dm", "libelle": "Dispositifs médicaux finis", "famille": "biens"},
     {"id": "bien_consommables", "libelle": "Consommables médicaux", "famille": "biens"},
-    {"id": "prelevements", "libelle": "Prélèvements obligatoires", "famille": "prelevements"},
+    {"id": "cot_employeurs", "libelle": "Cotisations patronales", "famille": "prelevements"},
+    {"id": "cot_liberaux", "libelle": "Cotisations des libéraux", "famille": "prelevements"},
+    {"id": "impots_production", "libelle": "Impôts et taxes", "famille": "prelevements"},
     {"id": "amortissements", "libelle": "Amortissements et provisions", "famille": "autres"},
     {"id": "autres", "libelle": "Résultat et autres charges", "famille": "autres"}
   ],
@@ -82,6 +84,13 @@
       }
     ]
   },
+  "anciennes_destinations": [
+    {
+      "id": "prelevements",
+      "vers": "agg_prelev",
+      "note": "Destination unique des prélèvements obligatoires jusqu’à la version 0.50 ; partagée depuis entre cotisations patronales, cotisations des libéraux et impôts et taxes."
+    }
+  ],
   "intermediaires": [
     {
       "id": "centrales",
@@ -147,7 +156,7 @@
           "fourchette": [0.320285, 0.348546]
         },
         {
-          "valeurs": {"prelevements": 0.17915},
+          "valeurs": {"cot_employeurs": 0.17915},
           "unite": "part",
           "annee": 2023,
           "statut": "estime",
@@ -155,7 +164,7 @@
           "reference": "Fiche 24, tableau 2 (structure des coûts du secteur public hospitalier en 2024 et évolutions 2023-2024), p. 3 du PDF",
           "date_controle": "2026-12-08",
           "methode": "Cotisations patronales = rémunérations (61,8 % des coûts) × 29,0 %. Hypothèse fondée sur les taux employeurs de la fonction publique hospitalière (CNRACL et régime général) appliqués à une masse salariale comprenant primes et praticiens contractuels ; taux non contrôlés sur leur source pendant cette session.",
-          "fourchette": {"prelevements": [0.160618, 0.197684]}
+          "fourchette": {"cot_employeurs": [0.160618, 0.197684]}
         },
         {
           "valeurs": {
@@ -212,7 +221,8 @@
           "valeurs": {
             "centrales": 0.150562,
             "sal_prive": 0.215629,
-            "prelevements": 0.122568,
+            "cot_employeurs": 0.083225,
+            "impots_production": 0.039343,
             "amortissements": 0.029507,
             "chg_financiers": 0.006053,
             "autres": 0.021185
@@ -224,7 +234,7 @@
           "reference": "Fiche 24, tableau 1 (compte de résultat des cliniques privées, 2023, en % des recettes), p. 3 du PDF",
           "date_controle": "2026-12-08",
           "methode": "Part des rémunérations des cliniques (75,7 %) × structure de leurs emplois en % des recettes : achats consommés 19.9 ; salaires bruts 28.1 et participation 0.4 ; cotisations sociales 11, impôts et taxes 4.3 et impôts sur les bénéfices 0.9 ; dotations aux amortissements 3.9 ; charges financières 0.8 ; charges exceptionnelles 1 et résultat net 1.8.",
-          "note": "Données 2023 provisoires (échantillon de 690 cliniques). Les recettes comprennent les subventions d'exploitation (4,0 % en 2023)."
+          "note": "Données 2023 provisoires (échantillon de 690 cliniques). Les recettes comprennent les subventions d'exploitation (4,0 % en 2023). Les impôts sur les bénéfices, publiés à part, sont rangés avec les impôts et taxes, faute de destination propre."
         },
         {
           "valeurs": {"chg_loyers": 0.060762, "chg_autres": 0.145787},
@@ -256,7 +266,7 @@
       "description": "Insee, Ésane 2023, sous-classe 8621Z.",
       "composantes": [
         {
-          "valeurs": {"prelevements": 0.036284, "amortissements": 0.038346},
+          "valeurs": {"impots_production": 0.036284, "amortissements": 0.038346},
           "unite": "part",
           "annee": 2023,
           "statut": "calcule",
@@ -276,7 +286,7 @@
           "methode": "Consommations intermédiaires = (chiffre d'affaires − valeur ajoutée) / chiffre d'affaires = 20,2 % (calculé). Leur partage entre achats, locations et autres charges externes reprend la structure du groupe Ésane 862 (achats 22,8 %, locations 19,0 %, autres 58,2 %), faute de détail par sous-classe."
         },
         {
-          "valeurs": {"sal_prive": 0.05966, "prelevements": 0.023325},
+          "valeurs": {"sal_prive": 0.05966, "cot_employeurs": 0.023325},
           "unite": "part",
           "annee": 2023,
           "statut": "estime",
@@ -284,10 +294,10 @@
           "reference": "Ésane 2023, principales caractéristiques au niveau sous-classe, ligne 1461 (8621Z — Activité des médecins généralistes) ; Ésane 2023, compte de résultat au niveau groupe, colonne 861",
           "date_controle": "2026-12-08",
           "methode": "Coût des salariés = effectifs salariés en ETP (34 569) × coût moyen par ETP (43,0 k€, coût moyen par ETP des ambulances, Ésane 8690A, fourchette ± 20 %), partagé entre salaires et cotisations patronales selon le ratio du groupe Ésane 861 (charges patronales = 28,1 % des frais de personnel).",
-          "fourchette": {"sal_prive": [0.047728, 0.071592], "prelevements": [0.01866, 0.02799]}
+          "fourchette": {"sal_prive": [0.047728, 0.071592], "cot_employeurs": [0.01866, 0.02799]}
         },
         {
-          "valeurs": {"rev_mg": 0.448176, "prelevements": 0.192076},
+          "valeurs": {"rev_mg": 0.448176, "cot_liberaux": 0.192076},
           "unite": "part",
           "annee": 2023,
           "statut": "estime",
@@ -295,7 +305,7 @@
           "reference": "Ésane 2023, principales caractéristiques au niveau sous-classe, ligne 1461 (8621Z — Activité des médecins généralistes)",
           "date_controle": "2026-12-08",
           "methode": "Revenu du praticien avant cotisations personnelles = frais de personnel − coût des salariés + résultat courant avant impôts = 64,0 % du chiffre d'affaires (Ésane comptabilise les cotisations personnelles de l'exploitant dans les frais de personnel, et la rémunération des gérants de sociétés d'exercice dans les salaires). Cotisations personnelles supposées égales à 30,0 % de ce revenu (fourchette 25,0 % à 35,0 %) ; le reste est le revenu, avant impôt sur le revenu.",
-          "fourchette": {"rev_mg": [0.405376, 0.492637], "prelevements": [0.155914, 0.229897]}
+          "fourchette": {"rev_mg": [0.405376, 0.492637], "cot_liberaux": [0.155914, 0.229897]}
         }
       ],
       "annee": 2023
@@ -307,7 +317,7 @@
       "description": "Insee, Ésane 2023, sous-classes 8622A à 8622C.",
       "composantes": [
         {
-          "valeurs": {"prelevements": 0.037166, "amortissements": 0.02593},
+          "valeurs": {"impots_production": 0.037166, "amortissements": 0.02593},
           "unite": "part",
           "annee": 2023,
           "statut": "calcule",
@@ -327,7 +337,7 @@
           "methode": "Consommations intermédiaires = (chiffre d'affaires − valeur ajoutée) / chiffre d'affaires = 24,6 % (calculé). Leur partage entre achats, locations et autres charges externes reprend la structure du groupe Ésane 862 (achats 22,8 %, locations 19,0 %, autres 58,2 %), faute de détail par sous-classe."
         },
         {
-          "valeurs": {"sal_prive": 0.048678, "prelevements": 0.019031},
+          "valeurs": {"sal_prive": 0.048678, "cot_employeurs": 0.019031},
           "unite": "part",
           "annee": 2023,
           "statut": "estime",
@@ -335,10 +345,10 @@
           "reference": "Ésane 2023, principales caractéristiques au niveau sous-classe, ligne 1462 (8622 — Activité des médecins spécialistes (8622A à C)) ; Ésane 2023, compte de résultat au niveau groupe, colonne 861",
           "date_controle": "2026-12-08",
           "methode": "Coût des salariés = effectifs salariés en ETP (27 650) × coût moyen par ETP (43,0 k€, coût moyen par ETP des ambulances, Ésane 8690A, fourchette ± 20 %), partagé entre salaires et cotisations patronales selon le ratio du groupe Ésane 861 (charges patronales = 28,1 % des frais de personnel).",
-          "fourchette": {"sal_prive": [0.038943, 0.058414], "prelevements": [0.015225, 0.022837]}
+          "fourchette": {"sal_prive": [0.038943, 0.058414], "cot_employeurs": [0.015225, 0.022837]}
         },
         {
-          "valeurs": {"rev_ms": 0.436512, "prelevements": 0.187076},
+          "valeurs": {"rev_ms": 0.436512, "cot_liberaux": 0.187076},
           "unite": "part",
           "annee": 2023,
           "statut": "estime",
@@ -346,7 +356,7 @@
           "reference": "Ésane 2023, principales caractéristiques au niveau sous-classe, ligne 1462 (8622 — Activité des médecins spécialistes (8622A à C))",
           "date_controle": "2026-12-08",
           "methode": "Revenu du praticien avant cotisations personnelles = frais de personnel − coût des salariés + résultat courant avant impôts = 62,4 % du chiffre d'affaires (Ésane comptabilise les cotisations personnelles de l'exploitant dans les frais de personnel, et la rémunération des gérants de sociétés d'exercice dans les salaires). Cotisations personnelles supposées égales à 30,0 % de ce revenu (fourchette 25,0 % à 35,0 %) ; le reste est le revenu, avant impôt sur le revenu.",
-          "fourchette": {"rev_ms": [0.39653, 0.477847], "prelevements": [0.152511, 0.222995]}
+          "fourchette": {"rev_ms": [0.39653, 0.477847], "cot_liberaux": [0.152511, 0.222995]}
         }
       ],
       "annee": 2023
@@ -358,7 +368,7 @@
       "description": "Insee, Ésane 2023, sous-classe 8690D (infirmiers et sages-femmes).",
       "composantes": [
         {
-          "valeurs": {"prelevements": 0.050597, "amortissements": 0.041474},
+          "valeurs": {"impots_production": 0.050597, "amortissements": 0.041474},
           "unite": "part",
           "annee": 2023,
           "statut": "calcule",
@@ -378,7 +388,7 @@
           "methode": "Consommations intermédiaires = (chiffre d'affaires − valeur ajoutée) / chiffre d'affaires = 20,8 % (calculé). Leur partage entre achats, locations et autres charges externes reprend la structure du groupe Ésane 869 (achats 11,5 %, locations 18,6 %, autres 69,9 %), faute de détail par sous-classe."
         },
         {
-          "valeurs": {"sal_prive": 0.006575, "prelevements": 0.002571},
+          "valeurs": {"sal_prive": 0.006575, "cot_employeurs": 0.002571},
           "unite": "part",
           "annee": 2023,
           "statut": "estime",
@@ -386,10 +396,10 @@
           "reference": "Ésane 2023, principales caractéristiques au niveau sous-classe, ligne 1473 (8690D — Activités des infirmiers et des sages-femmes) ; Ésane 2023, compte de résultat au niveau groupe, colonne 861",
           "date_controle": "2026-12-08",
           "methode": "Coût des salariés = effectifs salariés en ETP (2 310) × coût moyen par ETP (43,0 k€, coût moyen par ETP des ambulances, Ésane 8690A, fourchette ± 20 %), partagé entre salaires et cotisations patronales selon le ratio du groupe Ésane 861 (charges patronales = 28,1 % des frais de personnel).",
-          "fourchette": {"sal_prive": [0.00526, 0.00789], "prelevements": [0.002056, 0.003085]}
+          "fourchette": {"sal_prive": [0.00526, 0.00789], "cot_employeurs": [0.002056, 0.003085]}
         },
         {
-          "valeurs": {"rev_ide": 0.483884, "prelevements": 0.207379},
+          "valeurs": {"rev_ide": 0.483884, "cot_liberaux": 0.207379},
           "unite": "part",
           "annee": 2023,
           "statut": "estime",
@@ -397,7 +407,7 @@
           "reference": "Ésane 2023, principales caractéristiques au niveau sous-classe, ligne 1473 (8690D — Activités des infirmiers et des sages-femmes)",
           "date_controle": "2026-12-08",
           "methode": "Revenu du praticien avant cotisations personnelles = frais de personnel − coût des salariés + résultat courant avant impôts = 69,1 % du chiffre d'affaires (Ésane comptabilise les cotisations personnelles de l'exploitant dans les frais de personnel, et la rémunération des gérants de sociétés d'exercice dans les salaires). Cotisations personnelles supposées égales à 30,0 % de ce revenu (fourchette 25,0 % à 35,0 %) ; le reste est le revenu, avant impôt sur le revenu.",
-          "fourchette": {"rev_ide": [0.448132, 0.519819], "prelevements": [0.172359, 0.242582]}
+          "fourchette": {"rev_ide": [0.448132, 0.519819], "cot_liberaux": [0.172359, 0.242582]}
         }
       ],
       "annee": 2023
@@ -409,7 +419,7 @@
       "description": "Insee, Ésane 2023, sous-classe 8690D (infirmiers et sages-femmes) : pas de détail propre aux sages-femmes.",
       "composantes": [
         {
-          "valeurs": {"prelevements": 0.050597, "amortissements": 0.041474},
+          "valeurs": {"impots_production": 0.050597, "amortissements": 0.041474},
           "unite": "part",
           "annee": 2023,
           "statut": "calcule",
@@ -429,7 +439,7 @@
           "methode": "Consommations intermédiaires = (chiffre d'affaires − valeur ajoutée) / chiffre d'affaires = 20,8 % (calculé). Leur partage entre achats, locations et autres charges externes reprend la structure du groupe Ésane 869 (achats 11,5 %, locations 18,6 %, autres 69,9 %), faute de détail par sous-classe."
         },
         {
-          "valeurs": {"sal_prive": 0.006575, "prelevements": 0.002571},
+          "valeurs": {"sal_prive": 0.006575, "cot_employeurs": 0.002571},
           "unite": "part",
           "annee": 2023,
           "statut": "estime",
@@ -437,10 +447,10 @@
           "reference": "Ésane 2023, principales caractéristiques au niveau sous-classe, ligne 1473 (8690D — Activités des infirmiers et des sages-femmes) ; Ésane 2023, compte de résultat au niveau groupe, colonne 861",
           "date_controle": "2026-12-08",
           "methode": "Coût des salariés = effectifs salariés en ETP (2 310) × coût moyen par ETP (43,0 k€, coût moyen par ETP des ambulances, Ésane 8690A, fourchette ± 20 %), partagé entre salaires et cotisations patronales selon le ratio du groupe Ésane 861 (charges patronales = 28,1 % des frais de personnel).",
-          "fourchette": {"sal_prive": [0.00526, 0.00789], "prelevements": [0.002056, 0.003085]}
+          "fourchette": {"sal_prive": [0.00526, 0.00789], "cot_employeurs": [0.002056, 0.003085]}
         },
         {
-          "valeurs": {"rev_autres_ps": 0.483884, "prelevements": 0.207379},
+          "valeurs": {"rev_autres_ps": 0.483884, "cot_liberaux": 0.207379},
           "unite": "part",
           "annee": 2023,
           "statut": "estime",
@@ -448,7 +458,7 @@
           "reference": "Ésane 2023, principales caractéristiques au niveau sous-classe, ligne 1473 (8690D — Activités des infirmiers et des sages-femmes)",
           "date_controle": "2026-12-08",
           "methode": "Revenu du praticien avant cotisations personnelles = frais de personnel − coût des salariés + résultat courant avant impôts = 69,1 % du chiffre d'affaires (Ésane comptabilise les cotisations personnelles de l'exploitant dans les frais de personnel, et la rémunération des gérants de sociétés d'exercice dans les salaires). Cotisations personnelles supposées égales à 30,0 % de ce revenu (fourchette 25,0 % à 35,0 %) ; le reste est le revenu, avant impôt sur le revenu.",
-          "fourchette": {"rev_autres_ps": [0.448132, 0.519819], "prelevements": [0.172359, 0.242582]}
+          "fourchette": {"rev_autres_ps": [0.448132, 0.519819], "cot_liberaux": [0.172359, 0.242582]}
         }
       ],
       "annee": 2023
@@ -460,7 +470,7 @@
       "description": "Insee, Ésane 2023, sous-classe 8690E (rééducation, appareillage, pédicurie-podologie).",
       "composantes": [
         {
-          "valeurs": {"prelevements": 0.047542, "amortissements": 0.076464},
+          "valeurs": {"impots_production": 0.047542, "amortissements": 0.076464},
           "unite": "part",
           "annee": 2023,
           "statut": "calcule",
@@ -480,7 +490,7 @@
           "methode": "Consommations intermédiaires = (chiffre d'affaires − valeur ajoutée) / chiffre d'affaires = 25,8 % (calculé). Leur partage entre achats, locations et autres charges externes reprend la structure du groupe Ésane 869 (achats 11,5 %, locations 18,6 %, autres 69,9 %), faute de détail par sous-classe."
         },
         {
-          "valeurs": {"sal_prive": 0.007066, "prelevements": 0.002762},
+          "valeurs": {"sal_prive": 0.007066, "cot_employeurs": 0.002762},
           "unite": "part",
           "annee": 2023,
           "statut": "estime",
@@ -488,10 +498,10 @@
           "reference": "Ésane 2023, principales caractéristiques au niveau sous-classe, ligne 1474 (8690E — Activités des professionnels de la rééducation, de l'appareillage et des pédicures-podologues) ; Ésane 2023, compte de résultat au niveau groupe, colonne 861",
           "date_controle": "2026-12-08",
           "methode": "Coût des salariés = effectifs salariés en ETP (2 415) × coût moyen par ETP (43,0 k€, coût moyen par ETP des ambulances, Ésane 8690A, fourchette ± 20 %), partagé entre salaires et cotisations patronales selon le ratio du groupe Ésane 861 (charges patronales = 28,1 % des frais de personnel).",
-          "fourchette": {"sal_prive": [0.005653, 0.008479], "prelevements": [0.00221, 0.003315]}
+          "fourchette": {"sal_prive": [0.005653, 0.008479], "cot_employeurs": [0.00221, 0.003315]}
         },
         {
-          "valeurs": {"rev_mk": 0.425938, "prelevements": 0.182545},
+          "valeurs": {"rev_mk": 0.425938, "cot_liberaux": 0.182545},
           "unite": "part",
           "annee": 2023,
           "statut": "estime",
@@ -499,7 +509,7 @@
           "reference": "Ésane 2023, principales caractéristiques au niveau sous-classe, ligne 1474 (8690E — Activités des professionnels de la rééducation, de l'appareillage et des pédicures-podologues)",
           "date_controle": "2026-12-08",
           "methode": "Revenu du praticien avant cotisations personnelles = frais de personnel − coût des salariés + résultat courant avant impôts = 60,8 % du chiffre d'affaires (Ésane comptabilise les cotisations personnelles de l'exploitant dans les frais de personnel, et la rémunération des gérants de sociétés d'exercice dans les salaires). Cotisations personnelles supposées égales à 30,0 % de ce revenu (fourchette 25,0 % à 35,0 %) ; le reste est le revenu, avant impôt sur le revenu.",
-          "fourchette": {"rev_mk": [0.394236, 0.457836], "prelevements": [0.151629, 0.213657]}
+          "fourchette": {"rev_mk": [0.394236, 0.457836], "cot_liberaux": [0.151629, 0.213657]}
         }
       ],
       "annee": 2023
@@ -511,7 +521,7 @@
       "description": "Insee, Ésane 2023, sous-classe 8690E (rééducation, appareillage, pédicurie-podologie).",
       "composantes": [
         {
-          "valeurs": {"prelevements": 0.047542, "amortissements": 0.076464},
+          "valeurs": {"impots_production": 0.047542, "amortissements": 0.076464},
           "unite": "part",
           "annee": 2023,
           "statut": "calcule",
@@ -531,7 +541,7 @@
           "methode": "Consommations intermédiaires = (chiffre d'affaires − valeur ajoutée) / chiffre d'affaires = 25,8 % (calculé). Leur partage entre achats, locations et autres charges externes reprend la structure du groupe Ésane 869 (achats 11,5 %, locations 18,6 %, autres 69,9 %), faute de détail par sous-classe."
         },
         {
-          "valeurs": {"sal_prive": 0.007066, "prelevements": 0.002762},
+          "valeurs": {"sal_prive": 0.007066, "cot_employeurs": 0.002762},
           "unite": "part",
           "annee": 2023,
           "statut": "estime",
@@ -539,10 +549,10 @@
           "reference": "Ésane 2023, principales caractéristiques au niveau sous-classe, ligne 1474 (8690E — Activités des professionnels de la rééducation, de l'appareillage et des pédicures-podologues) ; Ésane 2023, compte de résultat au niveau groupe, colonne 861",
           "date_controle": "2026-12-08",
           "methode": "Coût des salariés = effectifs salariés en ETP (2 415) × coût moyen par ETP (43,0 k€, coût moyen par ETP des ambulances, Ésane 8690A, fourchette ± 20 %), partagé entre salaires et cotisations patronales selon le ratio du groupe Ésane 861 (charges patronales = 28,1 % des frais de personnel).",
-          "fourchette": {"sal_prive": [0.005653, 0.008479], "prelevements": [0.00221, 0.003315]}
+          "fourchette": {"sal_prive": [0.005653, 0.008479], "cot_employeurs": [0.00221, 0.003315]}
         },
         {
-          "valeurs": {"rev_autres_ps": 0.425938, "prelevements": 0.182545},
+          "valeurs": {"rev_autres_ps": 0.425938, "cot_liberaux": 0.182545},
           "unite": "part",
           "annee": 2023,
           "statut": "estime",
@@ -550,7 +560,7 @@
           "reference": "Ésane 2023, principales caractéristiques au niveau sous-classe, ligne 1474 (8690E — Activités des professionnels de la rééducation, de l'appareillage et des pédicures-podologues)",
           "date_controle": "2026-12-08",
           "methode": "Revenu du praticien avant cotisations personnelles = frais de personnel − coût des salariés + résultat courant avant impôts = 60,8 % du chiffre d'affaires (Ésane comptabilise les cotisations personnelles de l'exploitant dans les frais de personnel, et la rémunération des gérants de sociétés d'exercice dans les salaires). Cotisations personnelles supposées égales à 30,0 % de ce revenu (fourchette 25,0 % à 35,0 %) ; le reste est le revenu, avant impôt sur le revenu.",
-          "fourchette": {"rev_autres_ps": [0.394236, 0.457836], "prelevements": [0.151629, 0.213657]}
+          "fourchette": {"rev_autres_ps": [0.394236, 0.457836], "cot_liberaux": [0.151629, 0.213657]}
         }
       ],
       "annee": 2023
@@ -562,7 +572,7 @@
       "description": "Insee, Ésane 2023, sous-classe 8623Z.",
       "composantes": [
         {
-          "valeurs": {"prelevements": 0.031798, "amortissements": 0.024586},
+          "valeurs": {"impots_production": 0.031798, "amortissements": 0.024586},
           "unite": "part",
           "annee": 2023,
           "statut": "calcule",
@@ -582,7 +592,7 @@
           "methode": "Consommations intermédiaires = (chiffre d'affaires − valeur ajoutée) / chiffre d'affaires = 36,2 % (calculé). Leur partage entre achats, locations et autres charges externes reprend la structure du groupe Ésane 862 (achats 22,8 %, locations 19,0 %, autres 58,2 %), faute de détail par sous-classe."
         },
         {
-          "valeurs": {"sal_prive": 0.075601, "prelevements": 0.029557},
+          "valeurs": {"sal_prive": 0.075601, "cot_employeurs": 0.029557},
           "unite": "part",
           "annee": 2023,
           "statut": "estime",
@@ -590,10 +600,10 @@
           "reference": "Ésane 2023, principales caractéristiques au niveau sous-classe, ligne 1467 (8623Z — Pratique dentaire) ; Ésane 2023, compte de résultat au niveau groupe, colonne 861",
           "date_controle": "2026-12-08",
           "methode": "Coût des salariés = effectifs salariés en ETP (38 755) × coût moyen par ETP (43,0 k€, coût moyen par ETP des ambulances, Ésane 8690A, fourchette ± 20 %), partagé entre salaires et cotisations patronales selon le ratio du groupe Ésane 861 (charges patronales = 28,1 % des frais de personnel).",
-          "fourchette": {"sal_prive": [0.060481, 0.090722], "prelevements": [0.023646, 0.035468]}
+          "fourchette": {"sal_prive": [0.060481, 0.090722], "cot_employeurs": [0.023646, 0.035468]}
         },
         {
-          "valeurs": {"rev_dentistes": 0.333615, "prelevements": 0.142978},
+          "valeurs": {"rev_dentistes": 0.333615, "cot_liberaux": 0.142978},
           "unite": "part",
           "annee": 2023,
           "statut": "estime",
@@ -601,7 +611,7 @@
           "reference": "Ésane 2023, principales caractéristiques au niveau sous-classe, ligne 1467 (8623Z — Pratique dentaire)",
           "date_controle": "2026-12-08",
           "methode": "Revenu du praticien avant cotisations personnelles = frais de personnel − coût des salariés + résultat courant avant impôts = 47,7 % du chiffre d'affaires (Ésane comptabilise les cotisations personnelles de l'exploitant dans les frais de personnel, et la rémunération des gérants de sociétés d'exercice dans les salaires). Cotisations personnelles supposées égales à 30,0 % de ce revenu (fourchette 25,0 % à 35,0 %) ; le reste est le revenu, avant impôt sur le revenu.",
-          "fourchette": {"rev_dentistes": [0.296114, 0.373218], "prelevements": [0.11389, 0.174168]}
+          "fourchette": {"rev_dentistes": [0.296114, 0.373218], "cot_liberaux": [0.11389, 0.174168]}
         }
       ],
       "annee": 2023
@@ -632,7 +642,7 @@
       "description": "Indemnisations des professionnels d’après l’enquête de l’IGAS (2026) ; le reste n’est pas ventilé.",
       "composantes": [
         {
-          "valeurs": {"rev_mg": 0.101556, "rev_autres_ps": 0.080444, "prelevements": 0.078},
+          "valeurs": {"rev_mg": 0.101556, "rev_autres_ps": 0.080444, "cot_liberaux": 0.078},
           "unite": "part",
           "annee": 2023,
           "statut": "estime",
@@ -643,7 +653,7 @@
           "fourchette": {
             "rev_mg": [0.094302, 0.10881],
             "rev_autres_ps": [0.074698, 0.08619],
-            "prelevements": [0.065, 0.091]
+            "cot_liberaux": [0.065, 0.091]
           }
         },
         {
@@ -666,7 +676,7 @@
       "description": "IGAS (charges de personnel des centres de santé) et Insee, Ésane 2023, sous-classe 8690D.",
       "composantes": [
         {
-          "valeurs": {"sal_prive": 0.567234, "prelevements": 0.221766},
+          "valeurs": {"sal_prive": 0.567234, "cot_employeurs": 0.221766},
           "unite": "part",
           "annee": 2023,
           "statut": "estime",
@@ -674,11 +684,11 @@
           "reference": "Annexes du rapport, p. 124 du PDF (part des charges de personnel dans les charges d’exploitation, centres pluriprofessionnels de l’échantillon e-CDS : médiane, premier décile, troisième quartile) ; extrait sources/igas/cds-pluriprofessionnels-2025-annexes-extrait.txt ; Ésane 2023, compte de résultat au niveau groupe, colonne 861",
           "date_controle": "2026-12-08",
           "methode": "Les praticiens des centres de santé sont salariés : la rémunération des centres va d’abord aux salaires. Charges de personnel = 78,9 % des recettes (médiane de la part des charges de personnel dans les charges d’exploitation des centres pluriprofessionnels, IGAS ; fourchette du premier décile, 57,7 %, au troisième quartile, 85,2 %), en supposant les recettes égales aux charges ; partage entre salaires et cotisations patronales selon le ratio du groupe Ésane 861, activités hospitalières (charges patronales = 28,1 % des frais de personnel). Hypothèse : le ratio des centres pluriprofessionnels vaut pour les centres infirmiers.",
-          "fourchette": {"sal_prive": [0.414822, 0.612527], "prelevements": [0.162178, 0.239473]}
+          "fourchette": {"sal_prive": [0.414822, 0.612527], "cot_employeurs": [0.162178, 0.239473]}
         },
         {
           "valeurs": {
-            "prelevements": 0.035635,
+            "impots_production": 0.035635,
             "amortissements": 0.02921,
             "bien_consommables": 0.016779,
             "chg_loyers": 0.027195,
@@ -692,7 +702,7 @@
           "date_controle": "2026-12-08",
           "methode": "Autres charges (21,1 % des recettes) réparties comme les charges hors personnel et hors revenu du praticien du secteur libéral correspondant (Ésane 8690D) : impôts et taxes, amortissements, achats, locations et autres charges externes. Hypothèse : même structure en centre qu’en cabinet.",
           "fourchette": {
-            "prelevements": [0.024995, 0.07144],
+            "impots_production": [0.024995, 0.07144],
             "amortissements": [0.020488, 0.058558],
             "bien_consommables": [0.011769, 0.033638],
             "chg_loyers": [0.019075, 0.054519],
@@ -709,7 +719,7 @@
       "description": "IGAS (charges de personnel des centres de santé) et Insee, Ésane 2023, sous-classe 8623Z.",
       "composantes": [
         {
-          "valeurs": {"sal_prive": 0.567234, "prelevements": 0.221766},
+          "valeurs": {"sal_prive": 0.567234, "cot_employeurs": 0.221766},
           "unite": "part",
           "annee": 2023,
           "statut": "estime",
@@ -717,11 +727,11 @@
           "reference": "Annexes du rapport, p. 124 du PDF (part des charges de personnel dans les charges d’exploitation, centres pluriprofessionnels de l’échantillon e-CDS : médiane, premier décile, troisième quartile) ; extrait sources/igas/cds-pluriprofessionnels-2025-annexes-extrait.txt ; Ésane 2023, compte de résultat au niveau groupe, colonne 861",
           "date_controle": "2026-12-08",
           "methode": "Les praticiens des centres de santé sont salariés : la rémunération des centres va d’abord aux salaires. Charges de personnel = 78,9 % des recettes (médiane de la part des charges de personnel dans les charges d’exploitation des centres pluriprofessionnels, IGAS ; fourchette du premier décile, 57,7 %, au troisième quartile, 85,2 %), en supposant les recettes égales aux charges ; partage entre salaires et cotisations patronales selon le ratio du groupe Ésane 861, activités hospitalières (charges patronales = 28,1 % des frais de personnel). Hypothèse : le ratio des centres pluriprofessionnels vaut pour les centres dentaires.",
-          "fourchette": {"sal_prive": [0.414822, 0.612527], "prelevements": [0.162178, 0.239473]}
+          "fourchette": {"sal_prive": [0.414822, 0.612527], "cot_employeurs": [0.162178, 0.239473]}
         },
         {
           "valeurs": {
-            "prelevements": 0.016042,
+            "impots_production": 0.016042,
             "amortissements": 0.012403,
             "bien_dm": 0.041708,
             "chg_loyers": 0.034679,
@@ -735,7 +745,7 @@
           "date_controle": "2026-12-08",
           "methode": "Autres charges (21,1 % des recettes) réparties comme les charges hors personnel et hors revenu du praticien du secteur libéral correspondant (Ésane 8623Z) : impôts et taxes, amortissements, achats, locations et autres charges externes. Hypothèse : même structure en centre qu’en cabinet.",
           "fourchette": {
-            "prelevements": [0.011252, 0.032159],
+            "impots_production": [0.011252, 0.032159],
             "amortissements": [0.0087, 0.024865],
             "bien_dm": [0.029255, 0.083613],
             "chg_loyers": [0.024325, 0.069523],
@@ -752,7 +762,7 @@
       "description": "IGAS (charges de personnel des centres de santé pluriprofessionnels) et Insee, Ésane 2023, sous-classe 8621Z.",
       "composantes": [
         {
-          "valeurs": {"sal_prive": 0.567236, "prelevements": 0.221766},
+          "valeurs": {"sal_prive": 0.567236, "cot_employeurs": 0.221766},
           "unite": "part",
           "annee": 2023,
           "statut": "estime",
@@ -760,11 +770,11 @@
           "reference": "Annexes du rapport, p. 124 du PDF (part des charges de personnel dans les charges d’exploitation, centres pluriprofessionnels de l’échantillon e-CDS : médiane, premier décile, troisième quartile) ; extrait sources/igas/cds-pluriprofessionnels-2025-annexes-extrait.txt ; Ésane 2023, compte de résultat au niveau groupe, colonne 861",
           "date_controle": "2026-12-08",
           "methode": "Les praticiens des centres de santé sont salariés : la rémunération des centres va d’abord aux salaires. Charges de personnel = 78,9 % des recettes (médiane de la part des charges de personnel dans les charges d’exploitation des centres pluriprofessionnels, IGAS ; fourchette du premier décile, 57,7 %, au troisième quartile, 85,2 %), en supposant les recettes égales aux charges ; partage entre salaires et cotisations patronales selon le ratio du groupe Ésane 861, activités hospitalières (charges patronales = 28,1 % des frais de personnel). Hypothèse : le ratio des centres pluriprofessionnels vaut pour les centres médicaux et polyvalents.",
-          "fourchette": {"sal_prive": [0.414822, 0.612527], "prelevements": [0.162178, 0.239473]}
+          "fourchette": {"sal_prive": [0.414822, 0.612527], "cot_employeurs": [0.162178, 0.239473]}
         },
         {
           "valeurs": {
-            "prelevements": 0.027662,
+            "impots_production": 0.027662,
             "amortissements": 0.029234,
             "bien_consommables": 0.035207,
             "chg_loyers": 0.029274,
@@ -778,7 +788,7 @@
           "date_controle": "2026-12-08",
           "methode": "Autres charges (21,1 % des recettes) réparties comme les charges hors personnel et hors revenu du praticien du secteur libéral correspondant (Ésane 8621Z) : impôts et taxes, amortissements, achats, locations et autres charges externes. Hypothèse : même structure en centre qu’en cabinet.",
           "fourchette": {
-            "prelevements": [0.019403, 0.055456],
+            "impots_production": [0.019403, 0.055456],
             "amortissements": [0.020506, 0.058607],
             "bien_consommables": [0.024695, 0.070582],
             "chg_loyers": [0.020534, 0.058688],
@@ -795,7 +805,7 @@
       "description": "Insee, Ésane 2023, sous-classe 8690B.",
       "composantes": [
         {
-          "valeurs": {"prelevements": 0.033014, "amortissements": 0.179051},
+          "valeurs": {"impots_production": 0.033014, "amortissements": 0.179051},
           "unite": "part",
           "annee": 2023,
           "statut": "calcule",
@@ -815,7 +825,7 @@
           "methode": "Consommations intermédiaires = (chiffre d'affaires − valeur ajoutée) / chiffre d'affaires = 42,7 % (calculé). Leur partage entre achats, locations et autres charges externes reprend la structure du groupe Ésane 869 (achats 11,5 %, locations 18,6 %, autres 69,9 %), faute de détail par sous-classe."
         },
         {
-          "valeurs": {"sal_prive": 0.259212, "prelevements": 0.101341},
+          "valeurs": {"sal_prive": 0.259212, "cot_employeurs": 0.101341},
           "unite": "part",
           "annee": 2023,
           "statut": "calcule",
@@ -834,7 +844,7 @@
       "description": "Insee, Ésane 2023, sous-classe 8690A (ambulances).",
       "composantes": [
         {
-          "valeurs": {"prelevements": 0.013837, "amortissements": 0.013308, "rev_transporteurs": 0.073854},
+          "valeurs": {"impots_production": 0.013837, "amortissements": 0.013308, "rev_transporteurs": 0.073854},
           "unite": "part",
           "annee": 2023,
           "statut": "calcule",
@@ -854,7 +864,7 @@
           "methode": "Consommations intermédiaires = (chiffre d'affaires − valeur ajoutée) / chiffre d'affaires = 31,7 % (calculé). Leur partage entre achats, locations et autres charges externes reprend la structure du groupe Ésane 869 (achats 11,5 %, locations 18,6 %, autres 69,9 %), faute de détail par sous-classe."
         },
         {
-          "valeurs": {"sal_prive": 0.418661, "prelevements": 0.163679},
+          "valeurs": {"sal_prive": 0.418661, "cot_employeurs": 0.163679},
           "unite": "part",
           "annee": 2023,
           "statut": "calcule",
@@ -873,7 +883,7 @@
       "description": "Insee, Ésane 2023, sous-classe 4773Z.",
       "composantes": [
         {
-          "valeurs": {"prelevements": 0.00449, "amortissements": 0.008023},
+          "valeurs": {"impots_production": 0.00449, "amortissements": 0.008023},
           "unite": "part",
           "annee": 2023,
           "statut": "calcule",
@@ -893,7 +903,7 @@
           "methode": "Consommations intermédiaires = (chiffre d'affaires − valeur ajoutée) / chiffre d'affaires = 77,1 % (calculé). Leur partage entre achats, locations et autres charges externes reprend la structure du groupe Ésane 477 (achats 76,9 %, locations 6,2 %, autres 17,0 %), faute de détail par sous-classe."
         },
         {
-          "valeurs": {"sal_prive": 0.089346, "prelevements": 0.034931},
+          "valeurs": {"sal_prive": 0.089346, "cot_employeurs": 0.034931},
           "unite": "part",
           "annee": 2023,
           "statut": "estime",
@@ -901,10 +911,10 @@
           "reference": "Ésane 2023, principales caractéristiques au niveau sous-classe, ligne 1010 (4773Z — Commerce de détail de produits pharmaceutiques en magasin spécialisé) ; Ésane 2023, compte de résultat au niveau groupe, colonne 861",
           "date_controle": "2026-12-08",
           "methode": "Coût des salariés = effectifs salariés en ETP (110 706) × coût moyen par ETP (53,0 k€, coût moyen par ETP des activités hospitalières, Ésane 8610Z, fourchette ± 20 %), partagé entre salaires et cotisations patronales selon le ratio du groupe Ésane 861 (charges patronales = 28,1 % des frais de personnel).",
-          "fourchette": {"sal_prive": [0.071477, 0.107216], "prelevements": [0.027945, 0.041917]}
+          "fourchette": {"sal_prive": [0.071477, 0.107216], "cot_employeurs": [0.027945, 0.041917]}
         },
         {
-          "valeurs": {"rev_pharma": 0.064204, "prelevements": 0.027516},
+          "valeurs": {"rev_pharma": 0.064204, "cot_liberaux": 0.027516},
           "unite": "part",
           "annee": 2023,
           "statut": "estime",
@@ -912,7 +922,7 @@
           "reference": "Ésane 2023, principales caractéristiques au niveau sous-classe, ligne 1010 (4773Z — Commerce de détail de produits pharmaceutiques en magasin spécialisé)",
           "date_controle": "2026-12-08",
           "methode": "Revenu du praticien avant cotisations personnelles = frais de personnel − coût des salariés + résultat courant avant impôts = 9,2 % du chiffre d'affaires (Ésane comptabilise les cotisations personnelles de l'exploitant dans les frais de personnel, et la rémunération des gérants de sociétés d'exercice dans les salaires). Cotisations personnelles supposées égales à 30,0 % de ce revenu (fourchette 25,0 % à 35,0 %) ; le reste est le revenu, avant impôt sur le revenu.",
-          "fourchette": {"rev_pharma": [0.043462, 0.087431], "prelevements": [0.016716, 0.040801]}
+          "fourchette": {"rev_pharma": [0.043462, 0.087431], "cot_liberaux": [0.016716, 0.040801]}
         }
       ],
       "annee": 2023
@@ -924,7 +934,7 @@
       "description": "Insee, Ésane 2023, sous-classe 4778A.",
       "composantes": [
         {
-          "valeurs": {"prelevements": 0.00605, "amortissements": 0.018551, "rev_opticiens": 0.086801},
+          "valeurs": {"impots_production": 0.00605, "amortissements": 0.018551, "rev_opticiens": 0.086801},
           "unite": "part",
           "annee": 2023,
           "statut": "calcule",
@@ -944,7 +954,7 @@
           "methode": "Consommations intermédiaires = (chiffre d'affaires − valeur ajoutée) / chiffre d'affaires = 59,6 % (calculé). Leur partage entre achats, locations et autres charges externes reprend la structure du groupe Ésane 477 (achats 76,9 %, locations 6,2 %, autres 17,0 %), faute de détail par sous-classe."
         },
         {
-          "valeurs": {"sal_prive": 0.22344, "prelevements": 0.068836},
+          "valeurs": {"sal_prive": 0.22344, "cot_employeurs": 0.068836},
           "unite": "part",
           "annee": 2023,
           "statut": "calcule",
@@ -963,7 +973,7 @@
       "description": "Insee, Ésane 2023, sous-classe 4774Z (commerce de détail d'articles médicaux et orthopédiques), qui comprend les audioprothésistes.",
       "composantes": [
         {
-          "valeurs": {"prelevements": 0.007754, "amortissements": 0.021094, "rev_distrib_dm": 0.079352},
+          "valeurs": {"impots_production": 0.007754, "amortissements": 0.021094, "rev_distrib_dm": 0.079352},
           "unite": "part",
           "annee": 2023,
           "statut": "calcule",
@@ -983,7 +993,7 @@
           "methode": "Consommations intermédiaires = (chiffre d'affaires − valeur ajoutée) / chiffre d'affaires = 62,7 % (calculé). Leur partage entre achats, locations et autres charges externes reprend la structure du groupe Ésane 477 (achats 76,9 %, locations 6,2 %, autres 17,0 %), faute de détail par sous-classe."
         },
         {
-          "valeurs": {"sal_prive": 0.20277, "prelevements": 0.062468},
+          "valeurs": {"sal_prive": 0.20277, "cot_employeurs": 0.062468},
           "unite": "part",
           "annee": 2023,
           "statut": "calcule",
@@ -1002,7 +1012,7 @@
       "description": "Insee, Ésane 2023, sous-classe 4774Z (commerce de détail d'articles médicaux et orthopédiques).",
       "composantes": [
         {
-          "valeurs": {"prelevements": 0.007754, "amortissements": 0.021094, "rev_distrib_dm": 0.079352},
+          "valeurs": {"impots_production": 0.007754, "amortissements": 0.021094, "rev_distrib_dm": 0.079352},
           "unite": "part",
           "annee": 2023,
           "statut": "calcule",
@@ -1022,7 +1032,7 @@
           "methode": "Consommations intermédiaires = (chiffre d'affaires − valeur ajoutée) / chiffre d'affaires = 62,7 % (calculé). Leur partage entre achats, locations et autres charges externes reprend la structure du groupe Ésane 477 (achats 76,9 %, locations 6,2 %, autres 17,0 %), faute de détail par sous-classe."
         },
         {
-          "valeurs": {"sal_prive": 0.20277, "prelevements": 0.062468},
+          "valeurs": {"sal_prive": 0.20277, "cot_employeurs": 0.062468},
           "unite": "part",
           "annee": 2023,
           "statut": "calcule",
@@ -1072,14 +1082,20 @@
           "fourchette": {"bien_medicaments": [0.93, 0.95]}
         },
         {
-          "valeurs": {"chg_autres": 0.029614, "prelevements": 0.01015, "sal_prive": 0.010924, "autres": 0.014121},
+          "valeurs": {
+            "chg_autres": 0.029614,
+            "impots_production": 0.005314,
+            "cot_employeurs": 0.004836,
+            "sal_prive": 0.010924,
+            "autres": 0.014121
+          },
           "unite": "part",
           "annee": 2023,
           "statut": "estime",
           "source": "insee_esane_2023",
           "reference": "Ésane 2023, compte de résultat au niveau groupe, colonne 464",
           "date_controle": "2026-12-08",
-          "methode": "Emploi de la marge brute selon la structure du groupe Ésane 464 (commerce de gros de biens domestiques) : autres consommations 45,7 %, impôts et cotisations patronales 15,7 %, salaires 16,9 %, excédent brut d'exploitation 21,8 % (marge brute du groupe : 74 543 M€)."
+          "methode": "Emploi de la marge brute selon la structure du groupe Ésane 464 (commerce de gros de biens domestiques) : autres consommations 45,7 %, impôts et taxes nets de subventions 8,2 %, cotisations patronales 7,5 %, salaires 16,9 %, excédent brut d'exploitation 21,8 % (marge brute du groupe : 74 543 M€)."
         }
       ],
       "annee": 2023

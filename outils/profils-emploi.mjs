@@ -176,9 +176,19 @@ function structureCI(g) {
 // Arrondit toutes les parts d'un profil au millionième, en reportant l'écart
 // d'arrondi (au plus quelques millionièmes) sur la plus grande part, pour que
 // le total soit exactement 100 %.
+// Les prélèvements obligatoires d'une composante (cotisations patronales,
+// cotisations des libéraux, impôts et taxes) sont arrondis d'un bloc, puis
+// partagés entre leurs destinations : leur total reste celui de l'ancienne
+// destination unique.
+const PRELEVEMENTS = ['cot_employeurs', 'cot_liberaux', 'impots_production'];
 function arrondirProfil(composantes) {
   const cles = [];
-  for (const c of composantes) if (c.valeurs) for (const k in c.valeurs) { c.valeurs[k] = Math.round(c.valeurs[k] * 1e6); cles.push([c, k]); }
+  for (const c of composantes) if (c.valeurs) {
+    const po = PRELEVEMENTS.filter(k => k in c.valeurs);
+    const total = Math.round(po.reduce((a, k) => a + c.valeurs[k], 0) * 1e6);
+    for (const k in c.valeurs) { c.valeurs[k] = Math.round(c.valeurs[k] * 1e6); cles.push([c, k]); }
+    if (po.length > 1) { const kmax = po.reduce((m, k) => (c.valeurs[k] > c.valeurs[m] ? k : m)); c.valeurs[kmax] += total - po.reduce((a, k) => a + c.valeurs[k], 0); }
+  }
   const somme = composantes.reduce((s, c) => s + (c.valeurs ? Object.values(c.valeurs).reduce((a, b) => a + b, 0) : Math.round(c.valeur * 1e6)), 0);
   const ecart = 1e6 - somme;
   if (Math.abs(ecart) > 20) throw new Error(`écart d'arrondi trop grand : ${ecart}`);
@@ -217,16 +227,16 @@ function profilLiberal({ code, groupeCI, revenu, achat, cout = H.cout_salarie_ca
   const s0 = sal(c0), sBas = sal(cBas), sHaut = sal(cHaut);
   const avant = s => fp - s + rcai; // revenu du praticien avant cotisations personnelles
   return [
-    enr({ prelevements: taxes, amortissements: amort }, officielOuCalcule('calcule', 'insee_esane_2023', REF.esane(code),
+    enr({ impots_production: taxes, amortissements: amort }, officielOuCalcule('calcule', 'insee_esane_2023', REF.esane(code),
       `Impôts et taxes nets de subventions = (valeur ajoutée − frais de personnel − EBE) / chiffre d'affaires ; amortissements, provisions et résultat financier = (EBE − résultat courant avant impôts) / chiffre d'affaires.`)),
     enr({ [achat]: ci * st.achats, chg_loyers: ci * st.loyers, chg_autres: ci * st.autres }, estime('insee_esane_2023', `${REF.esane(code)} ; ${REF.groupe(groupeCI)}`,
       `Consommations intermédiaires = (chiffre d'affaires − valeur ajoutée) / chiffre d'affaires = ${pct(ci)} (calculé). Leur partage entre achats, locations et autres charges externes reprend la structure du groupe Ésane ${groupeCI} (achats ${pct(st.achats)}, locations ${pct(st.loyers)}, autres ${pct(st.autres)}), faute de détail par sous-classe.`)),
-    enr({ sal_prive: s0 * (1 - r), prelevements: s0 * r }, estime('insee_esane_2023', `${REF.esane(code)} ; ${REF.groupe('861')}`,
+    enr({ sal_prive: s0 * (1 - r), cot_employeurs: s0 * r }, estime('insee_esane_2023', `${REF.esane(code)} ; ${REF.groupe('861')}`,
       `Coût des salariés = effectifs salariés en ETP (${Math.round(S.ETP).toLocaleString('fr-FR')}) × coût moyen par ETP (${(c0 * 1000).toFixed(1).replace('.', ',')} k€, ${libCout}, fourchette ± 20 %), partagé entre salaires et cotisations patronales selon le ratio du groupe Ésane 861 (charges patronales = ${pct(r)} des frais de personnel).`,
-      { fourchette: { sal_prive: [sBas * (1 - r), sHaut * (1 - r)], prelevements: [sBas * r, sHaut * r] } })),
-    enr({ [revenu]: (1 - t0) * avant(s0), prelevements: t0 * avant(s0) }, estime('insee_esane_2023', REF.esane(code),
+      { fourchette: { sal_prive: [sBas * (1 - r), sHaut * (1 - r)], cot_employeurs: [sBas * r, sHaut * r] } })),
+    enr({ [revenu]: (1 - t0) * avant(s0), cot_liberaux: t0 * avant(s0) }, estime('insee_esane_2023', REF.esane(code),
       `Revenu du praticien avant cotisations personnelles = frais de personnel − coût des salariés + résultat courant avant impôts = ${pct(avant(s0))} du chiffre d'affaires (Ésane comptabilise les cotisations personnelles de l'exploitant dans les frais de personnel, et la rémunération des gérants de sociétés d'exercice dans les salaires). Cotisations personnelles supposées égales à ${pct(t0)} de ce revenu (fourchette ${pct(tBas)} à ${pct(tHaut)}) ; le reste est le revenu, avant impôt sur le revenu.`,
-      { fourchette: { [revenu]: [(1 - tHaut) * avant(sHaut), (1 - tBas) * avant(sBas)], prelevements: [tBas * avant(sHaut), tHaut * avant(sBas)] } })),
+      { fourchette: { [revenu]: [(1 - tHaut) * avant(sHaut), (1 - tBas) * avant(sBas)], cot_liberaux: [tBas * avant(sHaut), tHaut * avant(sBas)] } })),
   ];
 }
 
@@ -243,7 +253,7 @@ function profilSociete({ code, groupeCI, groupeFP, revenu, achat, libRevenu }) {
   const amort = deficit ? S.EBE / CA : (S.EBE - S.RCAI) / CA;
   const res = deficit ? 0 : S.RCAI / CA;
   const calc = {
-    prelevements: taxes, amortissements: amort, ...(res ? { [revenu]: res } : {}),
+    impots_production: taxes, amortissements: amort, ...(res ? { [revenu]: res } : {}),
   };
   return [
     enr(calc, officielOuCalcule('calcule', 'insee_esane_2023', REF.esane(code),
@@ -253,7 +263,7 @@ function profilSociete({ code, groupeCI, groupeFP, revenu, achat, libRevenu }) {
         : `amortissements, provisions et résultat financier = (EBE − résultat courant avant impôts) / chiffre d'affaires ; ${libRevenu} = résultat courant avant impôts / chiffre d'affaires.`))),
     enr({ [achat]: ci * st.achats, chg_loyers: ci * st.loyers, chg_autres: ci * st.autres }, estime('insee_esane_2023', `${REF.esane(code)} ; ${REF.groupe(groupeCI)}`,
       `Consommations intermédiaires = (chiffre d'affaires − valeur ajoutée) / chiffre d'affaires = ${pct(ci)} (calculé). Leur partage entre achats, locations et autres charges externes reprend la structure du groupe Ésane ${groupeCI} (achats ${pct(st.achats)}, locations ${pct(st.loyers)}, autres ${pct(st.autres)}), faute de détail par sous-classe.`)),
-    enr({ sal_prive: fp * (1 - r), prelevements: fp * r }, officielOuCalcule('calcule', 'insee_esane_2023', `${REF.esane(code)} ; ${REF.groupe(groupeFP)}`,
+    enr({ sal_prive: fp * (1 - r), cot_employeurs: fp * r }, officielOuCalcule('calcule', 'insee_esane_2023', `${REF.esane(code)} ; ${REF.groupe(groupeFP)}`,
       `Frais de personnel / chiffre d'affaires = ${pct(fp)}, partagés entre salaires et cotisations patronales selon le ratio du groupe Ésane ${groupeFP} (charges patronales = ${pct(r)} des frais de personnel).`)),
   ];
 }
@@ -321,9 +331,9 @@ function profilPublic() {
     { bloc: 'salaires_hospitaliers_non_medicaux', valeur: p.remu_non_medical * (1 - c0), unite: 'part', annee: ANNEE,
       ...estime('drees_es2026_conso', refCns, `Rémunérations du personnel non médical = ${pct(p.remu_non_medical)} des coûts (calculé : ${methodeCns}). Salaires bruts = rémunérations × (1 − part des cotisations patronales, supposée égale à ${pct(c0)}, fourchette ${pct(cBas)} à ${pct(cHaut)}).`,
         { fourchette: [p.remu_non_medical * (1 - cHaut), p.remu_non_medical * (1 - cBas)] }) },
-    enr({ prelevements: remu * c0 }, estime('drees_es2026_conso', refCns,
+    enr({ cot_employeurs: remu * c0 }, estime('drees_es2026_conso', refCns,
       `Cotisations patronales = rémunérations (${pct(remu)} des coûts) × ${pct(c0)}. Hypothèse fondée sur les taux employeurs de la fonction publique hospitalière (CNRACL et régime général) appliqués à une masse salariale comprenant primes et praticiens contractuels ; taux non contrôlés sur leur source pendant cette session.`,
-      { fourchette: { prelevements: [remu * cBas, remu * cHaut] } })),
+      { fourchette: { cot_employeurs: [remu * cBas, remu * cHaut] } })),
     enr({ centrales: p.biens_medicaux, chg_autres: p.services_sante, chg_energie: p.energie, amortissements: p.ccf, autres: p.impots_autres },
       officielOuCalcule('calcule', 'drees_es2026_conso', refCns,
         `${methodeCns} Achats de biens médicaux → achats de biens médicaux des établissements ; services de santé (sous-traitance médicale, personnels extérieurs) → autres charges externes ; énergie, chauffage, eau → énergie ; consommation de capital fixe → amortissements ; impôts nets de subventions et autres charges → autres.`)),
@@ -349,11 +359,11 @@ function profilCliniques() {
     { profil: 'ms', valeur: hon, unite: 'part', annee: ANNEE,
       ...officielOuCalcule('calcule', 'drees_es2026_conso', 'Fiche 24, tableau 3 (secteur privé à but lucratif, 2023), p. 4 du PDF',
         `Honoraires des praticiens libéraux exerçant en clinique = ${CNS_PRIVE_2023.honoraires.toLocaleString('fr-FR')} M€ sur ${CNS_PRIVE_2023.total.toLocaleString('fr-FR')} M€ de consommation de soins du secteur privé à but lucratif (${pct(hon)}). Ils sont répartis selon le profil des médecins spécialistes libéraux.`) },
-    enr({ centrales: k * C.achats_consommes, sal_prive: k * (C.salaires_bruts + C.participation), prelevements: k * (C.cotisations_sociales + C.impots_taxes + C.impots_benefices),
+    enr({ centrales: k * C.achats_consommes, sal_prive: k * (C.salaires_bruts + C.participation), cot_employeurs: k * C.cotisations_sociales, impots_production: k * (C.impots_taxes + C.impots_benefices),
       amortissements: k * C.dotations_amortissements, chg_financiers: k * C.charges_financieres, autres: k * (C.charges_exceptionnelles + C.resultat_net) },
       officielOuCalcule('calcule', 'drees_es2025_cliniques', 'Fiche 24, tableau 1 (compte de résultat des cliniques privées, 2023, en % des recettes), p. 3 du PDF',
         `Part des rémunérations des cliniques (${pct(1 - hon)}) × structure de leurs emplois en % des recettes : achats consommés ${C.achats_consommes} ; salaires bruts ${C.salaires_bruts} et participation ${C.participation} ; cotisations sociales ${C.cotisations_sociales}, impôts et taxes ${C.impots_taxes} et impôts sur les bénéfices ${C.impots_benefices} ; dotations aux amortissements ${C.dotations_amortissements} ; charges financières ${C.charges_financieres} ; charges exceptionnelles ${C.charges_exceptionnelles} et résultat net ${C.resultat_net}.`,
-        { note: 'Données 2023 provisoires (échantillon de 690 cliniques). Les recettes comprennent les subventions d\'exploitation (4,0 % en 2023).' })),
+        { note: 'Données 2023 provisoires (échantillon de 690 cliniques). Les recettes comprennent les subventions d\'exploitation (4,0 % en 2023). Les impôts sur les bénéfices, publiés à part, sont rangés avec les impôts et taxes, faute de destination propre.' })),
     enr({ chg_loyers: k * C.autres_achats_charges_externes * loyers, chg_autres: k * C.autres_achats_charges_externes * (1 - loyers) },
       estime('drees_es2025_cliniques', `Fiche 24, tableau 1, colonne 2023, p. 3 du PDF ; ${REF.groupe('861')}`,
         `Autres achats et charges externes = ${C.autres_achats_charges_externes} % des recettes (officiel). Part des locations et du crédit-bail reprise du groupe Ésane 861 (${pct(loyers)}).`)),
@@ -386,14 +396,14 @@ function profilCentre({ code, groupeCI, achat, libelle }) {
   const r = rho('861');
   const st = structureCI(groupeCI);
   // reste des charges : structure des charges hors personnel et hors revenu du secteur libéral
-  const hors = { prelevements: (S.VA - S.FP - S.EBE) / CA, amortissements: (S.EBE - S.RCAI) / CA,
+  const hors = { impots_production: (S.VA - S.FP - S.EBE) / CA, amortissements: (S.EBE - S.RCAI) / CA,
     [achat]: (CA - S.VA) / CA * st.achats, chg_loyers: (CA - S.VA) / CA * st.loyers, chg_autres: (CA - S.VA) / CA * st.autres };
   const th = Object.values(hors).reduce((a, b) => a + b, 0);
   const parts = k => Object.fromEntries(Object.entries(hors).map(([d, v]) => [d, k * v / th]));
   return [
-    enr({ sal_prive: p0 * (1 - r), prelevements: p0 * r }, estime('igas_cds_2025', `${REF_IGAS_CDS} ; ${REF.groupe('861')}`,
+    enr({ sal_prive: p0 * (1 - r), cot_employeurs: p0 * r }, estime('igas_cds_2025', `${REF_IGAS_CDS} ; ${REF.groupe('861')}`,
       `Les praticiens des centres de santé sont salariés : la rémunération des centres va d’abord aux salaires. Charges de personnel = ${pct(p0)} des recettes (médiane de la part des charges de personnel dans les charges d’exploitation des centres pluriprofessionnels, IGAS ; fourchette du premier décile, ${pct(pBas)}, au troisième quartile, ${pct(pHaut)}), en supposant les recettes égales aux charges ; partage entre salaires et cotisations patronales selon le ratio du groupe Ésane 861, activités hospitalières (charges patronales = ${pct(r)} des frais de personnel). Hypothèse : le ratio des centres pluriprofessionnels vaut pour les ${libelle}.`,
-      { fourchette: { sal_prive: [pBas * (1 - r), pHaut * (1 - r)], prelevements: [pBas * r, pHaut * r] } })),
+      { fourchette: { sal_prive: [pBas * (1 - r), pHaut * (1 - r)], cot_employeurs: [pBas * r, pHaut * r] } })),
     enr(parts(1 - p0), estime('insee_esane_2023', `${REF.esane(code)} ; ${REF.groupe(groupeCI)}`,
       `Autres charges (${pct(1 - p0)} des recettes) réparties comme les charges hors personnel et hors revenu du praticien du secteur libéral correspondant (Ésane ${code}) : impôts et taxes, amortissements, achats, locations et autres charges externes. Hypothèse : même structure en centre qu’en cabinet.`,
       { fourchette: Object.fromEntries(Object.keys(hors).map(d => [d, [parts(1 - pHaut)[d], parts(1 - pBas)[d]]])) })),
@@ -431,9 +441,9 @@ function profilCpts() {
   const fmt = x => x.toLocaleString('fr-FR', { maximumFractionDigits: 1 });
   const refIgas = 'Rapport IGAS n° 2026-037R : note 72, p. 50 du PDF (« Les indemnisations et rémunérations représentent 26 % des dépenses des CPTS selon les réponses à l’enquête IGAS ») ; professions des présidents de CPTS, p. 40 du PDF ; dépenses de fonctionnement, immobilier et trésorerie, p. 34 à 36 du PDF';
   return [
-    enr({ ...r0, prelevements: I.indemnisations * t0 }, estime('igas_cpts_2026', refIgas,
+    enr({ ...r0, cot_liberaux: I.indemnisations * t0 }, estime('igas_cpts_2026', refIgas,
       `Indemnisations et rémunérations des professionnels de santé (temps consacré aux missions, animation, gouvernance) = ${pct(I.indemnisations)} des dépenses des CPTS (enquête de l’IGAS, juillet 2026). Partage entre professions selon la profession des présidents de CPTS, faute de mieux : médecins généralistes ${fmt(I.presidents.rev_mg)} % ; autres professions ${fmt(100 - I.presidents.rev_mg)} % (infirmiers ${fmt(I.presidents.rev_ide)} %, pharmaciens ${fmt(I.presidents.rev_pharma)} %, masseurs-kinésithérapeutes ${fmt(I.presidents.rev_mk)} %, autres ${fmt(autresPresidents)} %), regroupées dans les revenus des autres professionnels de santé libéraux. Cotisations personnelles supposées égales à ${pct(t0)} de ces sommes (fourchette ${pct(tBas)} à ${pct(tHaut)}), comme pour les autres professionnels libéraux.`,
-      { fourchette: { ...Object.fromEntries(Object.keys(r0).map(k => [k, [rBas[k], rHaut[k]]])), prelevements: [I.indemnisations * tBas, I.indemnisations * tHaut] } })),
+      { fourchette: { ...Object.fromEntries(Object.keys(r0).map(k => [k, [rBas[k], rHaut[k]]])), cot_liberaux: [I.indemnisations * tBas, I.indemnisations * tHaut] } })),
     enr({ autres: 1 - I.indemnisations }, estime('igas_cpts_2026', refIgas,
       `Reste des financements (${pct(1 - I.indemnisations)}), non ventilé par les sources : salaires et charges des équipes salariées (deux à trois salariés dans six CPTS sur dix en 2026 ; salaire moyen d’un coordonnateur, 45 560 euros bruts annuels, enquête de la FCPTS citée par l’IGAS), fonctionnement (dont immobilier, 6,4 % des dépenses de fonctionnement), actions des missions, et trésorerie accumulée (223 K€ de disponibilités en moyenne en 2025 : les dépenses restent inférieures aux financements). L’IGAS note que les comptes des CPTS ne détaillent pas leurs dépenses. Montré tel quel, vers « Autres ».`)),
   ];
@@ -457,14 +467,14 @@ function profilGrossistes() {
   const G = GROUPES['464'];
   const [m0, mBas, mHaut] = H.marge_grossistes;
   const marge = G.CA - G.b - G.c;
-  const usages = { chg_autres: G.e + G.f + G.g - G.h + G.i, prelevements: G.j - G.k + G.n, sal_prive: G.m, autres: G.EBE };
+  const usages = { chg_autres: G.e + G.f + G.g - G.h + G.i, impots_production: G.j - G.k, cot_employeurs: G.n, sal_prive: G.m, autres: G.EBE };
   const tu = Object.values(usages).reduce((a, b) => a + b, 0);
   return [
     enr({ bien_medicaments: 1 - m0 }, estime('igas_igf_2026_distribution', 'Tableau 2 « Barème de calcul des marges des officines et des grossistes-répartiteurs », colonne « Grossistes-répartiteurs », p. 13 du PDF ; texte de la p. 12 (plafond, plancher, forfait froid)',
       `Achats de médicaments auprès des laboratoires = 1 − marge brute. Le barème réglementé (arrêté du 4 août 1987 modifié) fixe la marge des grossistes-répartiteurs à ${(100 * BAREME_REPARTITEURS.taux).toFixed(2).replace('.', ',')} % du prix fabricant hors taxe, avec un plancher de 0,30 € et un plafond de 32,50 € par boîte : vendu au prix fabricant majoré de la marge, un médicament laisse au répartiteur ${pct(m0)} de son prix de vente (calculé : 6,93 / 106,93). Hypothèse : ce taux s'applique à tout le chiffre d'affaires en 2023 (barème décrit en janvier 2026, en vigueur depuis 2020 selon des sources secondaires non relues). Fourchette ${pct(mBas)} à ${pct(mHaut)} : en deçà, le plafond des médicaments chers et l'abandon de la marge sur les génériques au profit des officines (compensé par des prestations payées par les fabricants) ; au-delà, le forfait de 0,63 € des produits conservés au froid et les marges libres des produits non remboursables. Les données Ésane de la sous-classe 4646Z ne sont pas utilisables : elles regroupent répartiteurs, dépositaires et filiales de distribution des laboratoires.`,
       { fourchette: { bien_medicaments: [1 - mHaut, 1 - mBas] } })),
     enr(Object.fromEntries(Object.entries(usages).map(([k, v]) => [k, m0 * v / tu])), estime('insee_esane_2023', REF.groupe('464'),
-      `Emploi de la marge brute selon la structure du groupe Ésane 464 (commerce de gros de biens domestiques) : autres consommations ${pct(usages.chg_autres / tu)}, impôts et cotisations patronales ${pct(usages.prelevements / tu)}, salaires ${pct(usages.sal_prive / tu)}, excédent brut d'exploitation ${pct(usages.autres / tu)} (marge brute du groupe : ${Math.round(marge).toLocaleString('fr-FR')} M€).`)),
+      `Emploi de la marge brute selon la structure du groupe Ésane 464 (commerce de gros de biens domestiques) : autres consommations ${pct(usages.chg_autres / tu)}, impôts et taxes nets de subventions ${pct(usages.impots_production / tu)}, cotisations patronales ${pct(usages.cot_employeurs / tu)}, salaires ${pct(usages.sal_prive / tu)}, excédent brut d'exploitation ${pct(usages.autres / tu)} (marge brute du groupe : ${Math.round(marge).toLocaleString('fr-FR')} M€).`)),
   ];
 }
 
