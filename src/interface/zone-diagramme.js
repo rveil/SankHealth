@@ -1,0 +1,184 @@
+// Zone du diagramme : bandeaux au-dessus du dessin (périmètre, vue filtrée,
+// comparaison d'années, fil d'Ariane), scène (dessin, indice de glissement,
+// infobulle de survol, carte de lecture et fiche), annonces aux lecteurs
+// d'écran, légende et sources.
+
+import { html } from './html.js';
+import { Fiche } from './fiche.js';
+import { CarteParcours } from './parcours.js';
+import { Courbe } from './courbe.js';
+import { modesCouleur } from './volets.js';
+import { retourDeLaFiche } from './pile.js';
+import { fmt, pct, fmtEcart, pctEcart } from '../format.js';
+import { gabarit } from '../donnees.js';
+import { LIBELLES_STATUT } from '../statut.js';
+import { legendeDeLaVue } from '../legende.js';
+import { blocSelectionne, cheminAffiche, zoomUtile } from '../navigation.js';
+import { libelleFiltres } from '../vue.js';
+import { PRORATA } from '../filtres.js';
+import { evolutionMontree } from '../perspective.js';
+import { limitesComparaison } from '../comparaison.js';
+import { couleurClasse, OPACITE as OPACITE_ECART, SEUIL_COMME_ENSEMBLE } from '../differentiel.js';
+import { ligneSources } from '../sources-methodes.js';
+import { ligneSourcesPathologies } from '../pathologies-vue.js';
+
+// Légende des couleurs d'écart (comparaison d'années). Le seuil de stabilité est lu dans src/differentiel.js.
+const LIBELLES_ECART = {
+  plus: 'Croît plus vite que l’ensemble',
+  moins: 'Croît moins vite que l’ensemble',
+  comme: `Comme l’ensemble (à moins de ${(100 * SEUIL_COMME_ENSEMBLE).toFixed(0)} point près)`,
+  aval: 'Aval grisé : écart mécanique',
+};
+
+// Bandeau de périmètre (hors CSBM) ; vue « Pathologies » : champ, année affichée et rapprochement.
+export function BandeauPerimetre({ bandeau, pathos }) {
+  if (!bandeau) return null;
+  return html`<div class=${'hf-bandeau' + (pathos ? ' hf-champ' : '')} data-bandeau=${pathos ? 'pathologies' : null}><strong>${bandeau.titre}</strong> · ${bandeau.note}
+    ${bandeau.decalage ? html` <strong class="hf-decalage" role="status">${bandeau.decalage}</strong>` : null}
+    ${bandeau.rapprochement ? html`<span class="hf-rapprochement"> ${bandeau.rapprochement} <span class="hf-statut calcule">Calculé</span></span>` : null}</div>`;
+}
+
+// Bandeau de la vue filtrée (hors zoom : le fil d'Ariane en tient lieu).
+// filtres : filtres actifs de la vue, ou null ; dePerim : « de la CSBM »…
+export function BandeauFiltre({ app, filtres, dePerim }) {
+  const S = app.state, M = app.props.modele, vue = app.vue, g = app.graph;
+  const nEntite = S.entite && vue ? vue.entite : null;
+  // zoom : le fil d'Ariane tient lieu de bandeau de filtre
+  const isole = !!(nEntite && filtres && filtres.entite);
+  if (!(vue && vue.filtre && !isole)) return null;
+  const libFiltre = libelleFiltres(M, filtres, nEntite ? nEntite.label : S.entite);
+  // montants obtenus au prorata (une partie seulement d'un flux d'origine)
+  const aval = vue.graphe.links.some(l => l.part < 1 - 1e-9);
+  return html`<div class="hf-bandeau hf-filtre" role="status">
+    <strong>Vue filtrée</strong> (${libFiltre}) : <span class="hf-num">${fmt(g ? g.total : 0)}</span>, soit ${pct(g ? g.total : 0, g ? g.totalPerimetre : 1)} ${dePerim} ${app.anneeVue()}${aval ? html` <span class="hf-statut calcule" title=${PRORATA}>Calculé</span>` : null}.
+  </div>`;
+}
+
+// Bandeau de la comparaison d'années : écart total, limites, légende des couleurs.
+export function BandeauComparaison({ app }) {
+  if (!app.comparaison) return null;
+  const S = app.state, M = app.props.modele, D = app.props.donnees;
+  const pathos = S.perimetre === 'pathologies';
+  return html`<div class="hf-bandeau hf-comparaison" role="status">
+    <strong>Comparaison ${app.comparaison.annee} → ${app.anneeVue()}</strong> : ${fmt(app.graph.total)} contre ${fmt(app.comparaison.total.ref)}${app.comparaison.total.pct != null ? html` (<span class="hf-num">${fmtEcart(app.comparaison.total.ecart)}, ${pctEcart(app.comparaison.total.pct)}</span>)` : null} ; écart de chaque nœud entre parenthèses, dans le tableau des flux, la fiche et l’export CSV.
+    <span class="hf-statut calcule">Calculé</span> ${pathos ? `Écarts en euros courants (sans correction de l’inflation) entre ${app.comparaison.annee} et ${app.anneeVue()}, série d’une même version de la cartographie des pathologies.` : limitesComparaison(M, D, app.comparaison, S.year)}
+    <ul class="hf-legende-ecart" aria-label=${`Couleur des flux : écart avec ${app.comparaison.annee}`}>
+      ${['plus', 'moins', 'comme', 'aval'].map(c => html`<li data-classe=${c}><span class="hf-trait-ecart" aria-hidden="true" style=${{ background: couleurClasse(c, app.habillageEcart()), opacity: OPACITE_ECART[c] }}></span>${LIBELLES_ECART[c]}</li>`)}
+    </ul>
+  </div>`;
+}
+
+// Fil d'Ariane : chemin du bloc choisi (du bloc zoomé, puis la sélection
+// intérieure), suivi du seul montant et du statut de la fiche.
+export function FilAriane({ app, filtres, fiche }) {
+  const S = app.state, M = app.props.modele, vue = app.vue, g = app.graph;
+  const nEntite = S.entite && vue ? vue.entite : null;
+  if (!nEntite) return null;
+  const isole = !!(filtres && filtres.entite);
+  const chemin = cheminAffiche(M, S.entite, g, S.perimetre);
+  const interieure = isole && S.selection && fiche ? { id: S.selection, libelle: fiche.titre } : null;
+  const montantAriane = fiche ? fiche.montant : fmt(nEntite.value);
+  const statutAriane = fiche ? fiche.statut : nEntite.prov ? nEntite.prov.statut : 'estime';
+  return html`<div class=${'hf-bandeau hf-entite' + (isole ? ' isole' : '')}>
+    <nav class="hf-ariane" aria-label=${isole ? 'Niveaux de zoom' : 'Bloc sélectionné'}>
+      <ol>
+        <li><button type="button" class="hf-lien" title="Revenir au diagramme complet, sans sélection" onClick=${app.vueEnsemble}>Vue d’ensemble</button></li>
+        ${chemin.map((c, i) => i < chemin.length - 1
+          ? html`<li key=${c.id}><button type="button" class="hf-lien" title=${(isole ? 'Remonter à « ' : 'Sélectionner « ') + c.libelle + ' »'} onClick=${() => (isole ? app.remonter(c.id) : app.selectionner(c.id))}>${c.libelle}</button></li>`
+          : interieure
+            ? html`<li key=${c.id}><button type="button" class="hf-lien" title=${'Revenir au zoom sur « ' + c.libelle + ' », sans sélection'} onClick=${app.deselectionner}>${c.libelle}</button></li>`
+            : html`<li key=${c.id} aria-current="location">${c.libelle}</li>`)}
+        ${interieure ? html`<li key=${'sel-' + interieure.id} aria-current="location">${interieure.libelle}</li>` : null}
+      </ol>
+    </nav>
+    <span class="hf-ariane-montant" role="status"> : <span class="hf-num">${montantAriane}</span> <span class=${'hf-statut ' + statutAriane}>${LIBELLES_STATUT[statutAriane]}</span></span>
+  </div>`;
+}
+
+// Scène : le dessin, l'indice de glissement, l'infobulle de survol, la carte
+// de lecture et la fiche ; puis l'aide et l'annonce aux lecteurs d'écran.
+export function Scene({ app, diagramme, fiche, filtreFiche, ficheRepliee, dePerim }) {
+  const S = app.state, M = app.props.modele, D = app.props.donnees, g = app.graph;
+  // Infobulle de survol
+  let infobulle = null;
+  if (S.hoverNode && g && g.nodes[S.hoverNode]) {
+    const n = g.nodes[S.hoverNode];
+    const selectionne = blocSelectionne(S) === n.id, zoom = zoomUtile(M, S, g, n.id);
+    const geste = selectionne
+      ? (zoom ? (app.survolTactile ? 'touchez à nouveau pour zoomer' : 'cliquez à nouveau pour zoomer') : 'sélectionné')
+      : (app.survolTactile ? 'touchez pour sélectionner' : 'cliquez pour sélectionner' + (zoom ? ', double-cliquez pour zoomer' : ''));
+    // série du montant au survol (financeurs, modes et offreurs seulement : jamais l'aval)
+    const ev = evolutionMontree(n) ? app.evolutionSurvol(n.id) : null;
+    infobulle = {
+      nom: n.label, montant: fmt(n.value), part: '· ' + pct(n.value, g.totalPerimetre) + ' ' + dePerim + ' · ' + geste,
+      serie: ev && ev.serie.length > 1 ? ev : null,
+    };
+  }
+  const selId = blocSelectionne(S);
+  const nSel = selId && g ? g.nodes[selId] || null : null;
+  const zoomSel = !!selId && zoomUtile(M, S, g, selId);
+  // annonce aux lecteurs d'écran : le focus reste sur le bloc sélectionné
+  const annonce = nSel ? `« ${nSel.label} » sélectionné${zoomSel ? ' ; Entrée à nouveau pour zoomer' : ''}.` : '';
+  return html`<div class="hf-scene" onDblClick=${app.onDblClick}>
+    <div class="hf-diagramme" id="hf-diagramme" tabindex="-1" ref=${app.refConteneur} onPointerDownCapture=${app.onPointerCapture} style=${{ '--rapport': `${app.taille().W} / ${app.taille().H}` }}>
+      ${diagramme}
+      ${(() => { const t = app.taille(); return t.Vw < t.W - 1 && S.px === 0 && S.py === 0 && S.z === 1 && !S.integre && !S.impression ? html`<p class="hf-indice-glisser" aria-hidden="true">Faites glisser pour voir la suite du diagramme →</p>` : null; })()}
+      ${infobulle ? html`<div class="hf-infobulle">
+        <div class="nom">${infobulle.nom}</div>
+        <div class="hf-num"><span class="montant">${infobulle.montant}</span> <span class="part">${infobulle.part}</span></div>
+        ${infobulle.serie ? html`<${Courbe} serie=${infobulle.serie.serie} statut=${infobulle.serie.statut} />
+          <div class="part" data-evolution-survol="">Évolution ${infobulle.serie.serie[0].annee}-${infobulle.serie.serie.at(-1).annee}, euros courants · ${LIBELLES_STATUT[infobulle.serie.statut]}</div>` : null}
+      </div>` : null}
+    </div>
+    ${S.parcours || fiche ? html`<div class=${'hf-cote' + (S.parcours && fiche ? ' double' : '')}>
+      ${S.parcours ? html`<${CarteParcours} app=${app} />` : null}
+      <${Fiche} fiche=${fiche} fermer=${app.fermerFiche} app=${app} retour=${retourDeLaFiche(app)}
+        filtre=${filtreFiche ? filtreFiche.cle : null} repliee=${ficheRepliee} deplier=${() => app.setState({ ficheDepliee: !S.ficheDepliee })} />
+    </div>` : null}
+  </div>
+  <p class="hf-aide hf-invisible" id="hf-diagramme-aide">${D.textes.aide_diagramme}</p>
+  <p class="hf-invisible" role="status">${annonce}</p>`;
+}
+
+// Note méthodologique de l'année et de l'édition affichées.
+function noteMethodologique(app) {
+  const D = app.props.donnees, Y = app.props.modele.YEARS[app.state.year];
+  if (app.state.perimetre === 'pathologies' && D.pathologies) return `${D.pathologies.champ} ${D.pathologies.lecture} ${D.pathologies.methode_affectation}`;
+  const anneesProfils = [...new Set(D.emploi.profils.map(p => p.annee))].sort();
+  const ap = anneesProfils.join(', ');
+  const profils = anneesProfils.length === 1 && String(anneesProfils[0]) === String(app.state.year)
+    ? `profils d'emploi établis sur les comptes ${ap}`
+    : `profils d'emploi établis sur les comptes ${ap}, appliqués à ${app.state.year}`;
+  return gabarit(D.textes.note_methodologique, {
+    annee: app.state.year, edition: D.agregats.edition_drees, provisoire: Y && Y.provisoire ? ' (provisoires)' : '', profils,
+  });
+}
+
+// Légende de la vue affichée et sources.
+export function Legende({ app }) {
+  const S = app.state, M = app.props.modele, D = app.props.donnees, g = app.graph;
+  const pathos = S.perimetre === 'pathologies';
+  // Légende de la vue affichée : repliée par défaut (les nœuds sont libellés
+  // sur le diagramme), le symbole des estimations restant toujours visible
+  const pastille = c => html`<span class="pastille" style=${{ background: c }}></span>`;
+  const mode = modesCouleur(S.perimetre).find(m => m.id === S.colorMode);
+  const legende = g ? legendeDeLaVue(g, M, S.perimetre) : { sections: [], estimation: false, ecart: false };
+  const legendeOuverte = !!S.legendeOuverte;
+  return html`<section class=${'hf-legende' + (legendeOuverte ? ' ouverte' : '')} aria-label="Légende et sources">
+    <div class="hf-legende-tete">
+      <button type="button" class="hf-legende-bouton" aria-expanded=${legendeOuverte ? 'true' : 'false'} aria-controls="hf-legende-detail"
+        onClick=${() => app.setState({ legendeOuverte: !legendeOuverte })}><span aria-hidden="true">${legendeOuverte ? '▾' : '▸'}</span> Légende et sources</button>
+      <span class="titre">${app.comparaison ? `Couleur des flux = croissance du flux comparée à celle du total depuis ${app.comparaison.annee} (plus vite, moins vite, comme l’ensemble ; aval grisé)` : mode ? mode.desc : 'Couleur des nœuds'}.</span>
+      ${legende.estimation ? html`<span class="element"><span class="hachures"></span>estimation</span>` : null}
+      ${legende.ecart ? html`<span class="element"><span class="hachures ecart"></span>${S.perimetre === 'ondam' ? 'écart non réparti' : 'écart de répartition'}</span>` : null}
+      <span class="hf-sources">${pathos ? ligneSourcesPathologies(D, app.anneeVue()) : app.ligneDesSources || (app.ligneDesSources = ligneSources(D).texte)}\u00a0; détail\u00a0: <a href="sources-et-methodes.html">Sources et méthodes</a>.</span>
+    </div>
+    <div class="hf-legende-detail" id="hf-legende-detail" hidden=${!legendeOuverte && !S.impression}>
+      ${legende.sections.map(sec => html`<div class="section" key=${sec.id}>
+        <span class="section-titre">${sec.titre} :</span>
+        <span class="elements">${sec.elements.map(e => html`<span class="element">${pastille(e.couleur)}${e.libelle}</span>`)}</span>
+      </div>`)}
+      <p class="methodo">${noteMethodologique(app)}</p>
+    </div>
+  </section>`;
+}

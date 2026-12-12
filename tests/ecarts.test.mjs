@@ -51,7 +51,7 @@ test('ligne « Sources » du diagramme : produite à partir du registre, princip
   assert.match(texte, new RegExp(` et ${autres} autres organismes$`));
   for (const o of ['ATIH', 'Insee', 'Assurance Maladie']) assert.ok(texte.includes(o), o);
   // aucune liste de sources écrite à la main dans l'application
-  const app = lireTexte('src/interface/app.js');
+  const app = ['app', 'zone-diagramme', 'partager'].map(f => lireTexte(`src/interface/${f}.js`)).join('\n');
   assert.ok(!/Sources : DREES|Agrégats : DREES|ONDAM réalisé : (CCSS|Commission)/.test(app));
   assert.match(app, /ligneSources\(D\)\.texte/);
   assert.match(app, /ligneSources\(D, 4\)\.texte\} \(voir «\\u00a0Sources et méthodes\\u00a0»\)/, 'légende des images exportées');
