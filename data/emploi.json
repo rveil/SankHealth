@@ -188,7 +188,7 @@
           "statut": "estime",
           "source": "igas_igf_2025_hopitaux",
           "reference": "Annexe I, tableau 9 « Détail des charges des établissements publics de santé sur la période 2019-2023 », colonne 2023, comptes 631, 633 et 63 et total des charges, p. 121 du PDF ; extrait sources/igas/igas-igf-2025-hopitaux-extrait.txt ; DREES, Fiche 24, tableau 2 (structure des coûts du secteur public hospitalier en 2024 et évolutions 2023-2024), p. 3 du PDF",
-          "date_controle": "2026-12-08",
+          "date_controle": "2026-12-12",
           "methode": "Poste « impôts nets de subventions et autres charges » des comptes de la santé = 6,3 % des coûts (calculé : Part 2023 = part 2024 / (1 + évolution 2023-2024), puis normalisation à 100 % des huit postes du tableau.). Sa part d'impôts et taxes est estimée par le poids des impôts et taxes dans les charges des établissements publics de santé en 2023 : taxe sur les salaires et autres versements à l'administration des impôts (compte 631, 3 729 M€) et autres impôts et taxes (compte 63 hors versements sur rémunération, 48 M€), sur 96 425 M€ de charges, soit 3,9 % ; le reste du poste (2,4 %) demeure en « autres ». Fourchette : du seul compte 631 (3,9 %) à l'ajout des versements sur rémunération aux autres organismes (compte 633, 1 706 M€ : formation continue, mobilité…), soit 5,7 %. Hypothèses : le ratio des hôpitaux publics vaut pour les ESPIC du même secteur des comptes de la santé, et pour les coûts des comptes de la santé comme pour les charges comptables ; le poste des comptes de la santé est net des subventions d'exploitation, ce qui peut rendre la part d'impôts surestimée.",
           "fourchette": {"impots_production": [0.038673, 0.056863], "autres": [0.005977, 0.024167]}
         },
@@ -1067,7 +1067,7 @@
           "statut": "estime",
           "source": "igas_igf_2025_hopitaux",
           "reference": "Annexe I, tableau 9 « Détail des charges des établissements publics de santé sur la période 2019-2023 », colonne 2023, comptes 6021, 6022, 6066 et 6071, p. 121 et 122 du PDF ; partage des dispositifs médicaux : IGAS-IGF, « Revue de dépenses : les dispositifs médicaux » (mars 2024), graphique 3, p. 15 du PDF",
-          "date_controle": "2026-12-08",
+          "date_controle": "2026-12-12",
           "methode": "Partage des achats de biens médicaux des établissements selon les comptes 2023 des hôpitaux publics (M€) : médicaments = produits pharmaceutiques et produits à usage médical (6021, 9 534) et marchandises à caractère médical et pharmaceutique (6071, 61) ; dispositifs médicaux = fournitures, produits finis et petit matériel médical (6022, 4 579) hors consommables ; consommables = fournitures médicales non stockées (6066, 1 112) et, dans le compte 6022, les dispositifs non stériles à usage unique (725) et les fournitures de laboratoire et de diagnostic in vitro (980), montants 2022 de la revue de dépenses. Résultat (calculé) : médicaments 62,8 %, dispositifs médicaux 18,8 %, consommables 18,4 %. Hypothèses : la structure des hôpitaux publics vaut pour l'ensemble des établissements (les cliniques, dont les achats sont environ quatre fois moindres, achètent proportionnellement plus de dispositifs) ; le compte 6021 comprend aussi produits sanguins, solutés et gaz médicaux, et les médicaments rétrocédés aux patients ; les montants 2022 des dispositifs sont rapportés au compte 6022 de 2023.",
           "fourchette": {"bien_medicaments": [0.55, 0.7], "bien_dm": [0.14, 0.28], "bien_consommables": [0.12, 0.25]}
         }

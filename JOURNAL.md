@@ -2,6 +2,12 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.52.1 — 12 décembre 2026
+
+- **Montants des destinations au zoom** : zoomée, une famille de destinations affiche le montant de chacune de ses destinations à côté de son libellé, quand la place le permet, sans empiéter sur l’accolade de la famille. Test navigateur sur quatre largeurs d’écran.
+- **Source** : comptes des hôpitaux publics (IGAS-IGF, 2025) relus le 12 décembre 2026 ; aucune valeur ne change.
+- **À valider par l’auteur** : rien de particulier.
+
 ## 0.52.0 — 12 décembre 2026
 
 Taxe sur les salaires des hôpitaux et zoom sur les destinations (demandes de l’auteur).

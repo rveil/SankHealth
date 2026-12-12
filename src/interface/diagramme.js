@@ -208,10 +208,13 @@ export function rendreDiagramme(app) {
       font-style=${ecart ? 'italic' : null} fill=${ecart ? P.muted : P.ink} ...${lc}>${txt}${valeurEcart}</text>`);
     // montant du nœud : toujours si sa colonne est agrégée, au survol seulement
     // si elle est détaillée ; dans la vue isolée, toujours pour les offreurs et
-    // les financeurs (composantes d'un financeur zoomé, version 0.26.0)
-    const colDetailed = (n.kind === 'financeur' && det.fin && !vue.filtres.entite) || (n.kind === 'acteur' && det.off && !vue.filtres.entite) || (n.kind === 'dest' && det.dest);
+    // les financeurs (composantes d'un financeur zoomé, version 0.26.0), et
+    // pour les destinations (famille de destinations zoomée)
+    const colDetailed = (n.kind === 'financeur' && det.fin && !vue.filtres.entite) || (n.kind === 'acteur' && det.off && !vue.filtres.entite) || (n.kind === 'dest' && det.dest && !vue.filtres.entite);
     const showVal = isOndam || ecart ? false : (!colDetailed || hov === n.id);
-    if (showVal && !soSeul && (big || hov === n.id)) {
+    // dernière colonne : le montant ne déborde pas sur l'accolade de sa famille
+    const tientAvantAccolade = n.col !== 3 || xTexte + largeurTexte(fmt(n.value) + ecartNoeud(n), 10.5 * F, 600) <= limiteDroite(n);
+    if (showVal && !soSeul && (big || hov === n.id) && (tientAvantAccolade || hov === n.id)) {
       obstacles.push(boiteTexte(n.x + n.w + 6, cy + 11 * F, fmt(n.value) + ecartNoeud(n), 10.5 * F, 600));
       libelles.push(html`<text key=${'v' + n.id} data-col=${n.col} data-montant-de=${n.id} x=${n.x + n.w + 6} y=${cy + 11 * F} text-anchor="start" font-size=${10.5 * F} font-weight="600" fill=${P.muted} ...${lc}>${fmt(n.value) + ecartNoeud(n)}</text>`);
     }
