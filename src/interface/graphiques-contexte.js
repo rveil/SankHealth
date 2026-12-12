@@ -457,7 +457,7 @@ export function GraphiqueBalance({ b, textes, annee, message, id = 'hf-g-balance
 
 // ---- Pathologies : treemap des groupes, par grand poste ----------------------------
 
-// Couleurs des groupes (version 0.49.1) : une teinte par groupe identifié, qui suit
+// Couleurs des groupes (version 0.50.1) : une teinte par groupe identifié, qui suit
 // le groupe d'un graphique à l'autre ; dix teintes (variables --g-cat-*, choisies
 // au validateur de palette, libellés directs en relais). Traitements chroniques et
 // épisodes de soins reprennent, hachurée, la teinte de la pathologie apparentée.
