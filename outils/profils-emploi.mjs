@@ -29,7 +29,7 @@ const CONTROLES = {
   drees_es2026_effectifs: '2026-12-08',
   drees_es2025_cliniques: '2026-12-08',
   igas_igf_2026_distribution: '2026-12-08',
-  igas_igf_2025_hopitaux: '2026-12-08',
+  igas_igf_2025_hopitaux: '2026-12-12',
   igas_cds_2025: '2026-12-08',
   igas_cpts_2026: '2026-12-08',
 };

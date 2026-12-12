@@ -12,6 +12,7 @@ import { grapheDeLaVue } from '../src/vue.js';
 import { comparer } from '../src/comparaison.js';
 import { lignesCsv } from '../src/export-csv.js';
 import { cheminDe } from '../src/navigation.js';
+import { SAUT, demarrer, ouvrir, dessinAJour } from './navigateur.mjs';
 
 const { donnees, modele: M } = await chargerTout();
 const TOL = 1e-9;
@@ -85,4 +86,40 @@ test('comparaison d’années et export : les destinations du zoom y figurent', 
   const ids = lignes.filter(l => l[0] === 'Nœud').map(l => l[1]);
   for (const id of ['cot_employeurs', 'cot_liberaux', 'impots_production']) assert.ok(ids.includes(id), `export : ${id}`);
   assert.ok(!ids.includes('agg_prelev'));
+});
+
+// Montants des destinations au zoom d'une famille : affichés sous leur libellé
+// quand la place le permet, sans déborder sur l'accolade de la famille.
+test('navigateur : au zoom d’une famille, montant des destinations sous leur libellé, avant l’accolade', { skip: SAUT, timeout: 300000 }, async t => {
+  const env = await demarrer(t);
+  if (!env) return;
+  try {
+    for (const [w, h] of [[1440, 900], [1024, 768], [768, 1024], [390, 844]]) {
+      const { page, journal, contexte } = await ouvrir(env, { viewport: { width: w, height: h }, volet: 'replie', reducedMotion: 'reduce' });
+      for (const agg of ['agg_prelev', 'agg_salaires', 'agg_autres']) {
+        await page.goto(env.adresse + `?entite=${agg}&isoler=1`);
+        await page.waitForSelector('[data-noeud]');
+        await dessinAJour(page);
+        const m = await page.evaluate(() => {
+          const libelles = new Set([...document.querySelectorAll('[data-libelle-de]')].map(x => x.getAttribute('data-libelle-de')));
+          // accolade de la famille : tracé sans remplissage, d'épaisseur 1,6
+          const accolades = [...document.querySelectorAll('.hf-diagramme svg path[fill="none"][stroke-width="1.6"]')];
+          const xAcc = Math.min(...accolades.map(x => x.getBBox().x), Infinity);
+          const montants = [...document.querySelectorAll('[data-montant-de][data-col="3"]')];
+          return {
+            orphelins: [...document.querySelectorAll('[data-montant-de]')].map(x => x.getAttribute('data-montant-de')).filter(id => !libelles.has(id)),
+            montants: montants.map(x => x.getAttribute('data-montant-de')),
+            debord: montants.filter(x => { const b = x.getBBox(); return b.x + b.width > xAcc; }).map(x => x.getAttribute('data-montant-de')),
+          };
+        });
+        assert.deepEqual(m.orphelins, [], `${w} px ${agg} : montant sans libellé`);
+        assert.deepEqual(m.debord, [], `${w} px ${agg} : montant sur l’accolade`);
+        if (w === 1440 && agg === 'agg_prelev') assert.deepEqual(m.montants.sort(), ['cot_employeurs', 'cot_liberaux', 'impots_production'], '1440 px : les trois montants');
+      }
+      assert.deepEqual(journal.erreurs, []);
+      await contexte.close();
+    }
+  } finally {
+    await env.fermer();
+  }
 });
