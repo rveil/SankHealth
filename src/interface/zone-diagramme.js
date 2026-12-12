@@ -17,7 +17,7 @@ import { blocSelectionne, cheminAffiche, zoomUtile } from '../navigation.js';
 import { libelleFiltres } from '../vue.js';
 import { PRORATA } from '../filtres.js';
 import { evolutionMontree } from '../perspective.js';
-import { limitesComparaison } from '../comparaison.js';
+import { limitesComparaison, ondamConstantCompare } from '../comparaison.js';
 import { couleurClasse, OPACITE as OPACITE_ECART, SEUIL_COMME_ENSEMBLE } from '../differentiel.js';
 import { ligneSources } from '../sources-methodes.js';
 import { ligneSourcesPathologies } from '../pathologies-vue.js';
@@ -59,8 +59,10 @@ export function BandeauComparaison({ app }) {
   if (!app.comparaison) return null;
   const S = app.state, M = app.props.modele, D = app.props.donnees;
   const pathos = S.perimetre === 'pathologies';
+  // vue ONDAM entière : écart entre constats et évolution à périmètre constant (taux officiels)
+  const k = ondamConstantCompare(D, app.comparaison, S.year, { perimetre: S.perimetre, filtre: !!(app.vue && app.vue.filtre) });
   return html`<div class="hf-bandeau hf-comparaison" role="status">
-    <strong>Comparaison ${app.comparaison.annee} → ${app.anneeVue()}</strong> : ${fmt(app.graph.total)} contre ${fmt(app.comparaison.total.ref)}${app.comparaison.total.pct != null ? html` (<span class="hf-num">${fmtEcart(app.comparaison.total.ecart)}, ${pctEcart(app.comparaison.total.pct)}</span>)` : null} ; écart de chaque nœud entre parenthèses, dans le tableau des flux, la fiche et l’export CSV.
+    <strong>Comparaison ${app.comparaison.annee} → ${app.anneeVue()}</strong> : ${fmt(app.graph.total)} contre ${fmt(app.comparaison.total.ref)}${app.comparaison.total.pct != null ? html` (<span class="hf-num">${fmtEcart(app.comparaison.total.ecart)}, ${pctEcart(app.comparaison.total.pct)}</span>)` : null}${k ? html` entre constats\u00a0; <span data-ondam-constant="">à périmètre constant (taux officiels de la Commission des comptes)\u00a0: <span class="hf-num">${pctEcart(k.pct)}</span> <span class=${'hf-statut ' + k.prov.statut}>${LIBELLES_STATUT[k.prov.statut]}</span></span>` : null} ; écart de chaque nœud entre parenthèses, dans le tableau des flux, la fiche et l’export CSV.
     <span class="hf-statut calcule">Calculé</span> ${pathos ? `Écarts en euros courants (sans correction de l’inflation) entre ${app.comparaison.annee} et ${app.anneeVue()}, série d’une même version de la cartographie des pathologies.` : limitesComparaison(M, D, app.comparaison, S.year)}
     <ul class="hf-legende-ecart" aria-label=${`Couleur des flux : écart avec ${app.comparaison.annee}`}>
       ${['plus', 'moins', 'comme', 'aval'].map(c => html`<li data-classe=${c}><span class="hf-trait-ecart" aria-hidden="true" style=${{ background: couleurClasse(c, app.habillageEcart()), opacity: OPACITE_ECART[c] }}></span>${LIBELLES_ECART[c]}</li>`)}
