@@ -29,7 +29,10 @@ test('composantes d’office au zoom ; modes par l’en-tête du diagramme seule
   assert.equal(aDesComposantes(M, 'chu_aphp', 'csbm'), false, 'membre de niveau 2');
   assert.equal(aDesComposantes(M, 'mode.mg.fmt', 'csbm'), false, 'mode');
   assert.equal(aDesComposantes(M, 'menages', 'csbm'), false, 'financeur simple');
-  assert.equal(aDesComposantes(M, 'agg_salaires', 'csbm'), false, 'destination');
+  // famille de destinations : ses destinations au zoom, en CSBM seulement ; une destination n'a pas de composantes
+  assert.equal(aDesComposantes(M, 'agg_salaires', 'csbm'), true, 'famille de destinations');
+  assert.equal(aDesComposantes(M, 'agg_salaires', 'ondam'), false, 'pas de destinations hors CSBM');
+  assert.equal(aDesComposantes(M, 'sal_ide', 'csbm'), false, 'destination');
   // financeur composé : composantes en CSBM seulement (la colonne des financeurs n'est détaillée qu'en CSBM)
   assert.equal(aDesComposantes(M, 'secu', 'csbm'), true);
   assert.equal(detaillable(M, 'secu', 'dcsi'), false);
@@ -160,11 +163,15 @@ test('remonter : fil d’Ariane (niveau quitté sélectionné) ; clic dans le vi
   assert.deepEqual(etatClicVide(M, avec({ entite: 'mode.mg.fmt', isoler: true, modes: true })), { entite: 'mg', isoler: true, detailler: false, modes: true, intermediaires: false, selection: null });
   // un financeur détaillé remonte au financeur composé, décomposé
   assert.deepEqual(etatClicVide(M, avec({ entite: 'amo', isoler: true })), { entite: 'secu', isoler: true, detailler: true, modes: false, intermediaires: false, selection: null });
-  // une destination remonte à sa famille, en flux seuls : la destination n'y est pas un bloc
+  // une destination remonte à sa famille, décomposée en ses destinations
   const dest = M.DESTINATIONS.find(d => cheminDe(M, d.id).length > 1);
   const r = etatClicVide(M, avec({ entite: dest.id, isoler: true }));
+  assert.equal(r.entite, M.AGG_DEST.find(a => a.group === dest.group).id);
   assert.equal(r.selection, null);
-  assert.equal(r.detailler, false);
+  assert.equal(r.detailler, true);
+  // fil d'Ariane : la famille zoomée, la destination quittée sélectionnée
+  assert.deepEqual(cheminDe(M, 'cot_liberaux').map(c => c.id), ['agg_prelev', 'cot_liberaux']);
+  assert.deepEqual(etatRemonter(M, avec({ entite: 'cot_liberaux', isoler: true }), 'agg_prelev'), { entite: 'agg_prelev', isoler: true, detailler: true, modes: false, selection: 'cot_liberaux' });
   assert.deepEqual(VUE_ENSEMBLE, { entite: null, isoler: false, detailler: false, modes: false, intermediaires: false, selection: null });
 });
 

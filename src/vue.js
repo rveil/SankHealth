@@ -16,6 +16,9 @@
 //     membres de son offreur ;
 //   - l'entité isolée absente du graphe (famille en vue détaillée, offreur
 //     remplacé par ses membres) est représentée par ses descendants ;
+//   - zoom sur une famille de destinations, décomposée (« detailler », CSBM) :
+//     la colonne des destinations est détaillée, la famille cède la place à
+//     ses destinations ;
 //   - zoom sur un financeur composé, décomposé (« detailler », CSBM) : la
 //     colonne des financeurs est détaillée, le financeur cède la place à ses
 //     composantes (Sécurité sociale, État et collectivités) ;
@@ -56,6 +59,8 @@ export function optionsDeLaVue(modele, e) {
     if (ent && modele.FIN_DETAIL.some(f => f.id === ent) && !det.fin) { det.fin = true; forces.push('fin'); }
     if (e.profession && !det.off) { det.off = true; forces.push('off'); }
     if (ent && e.isoler && e.detailler && modele.FINANCEURS.some(f => f.id === ent && f.composantes.length > 1)) det.fin = true;
+    // zoom sur une famille de destinations, décomposée : ses destinations
+    if (ent && e.isoler && e.detailler && N && (N.detailDe(ent, 'csbm') || {}).destinations) det.dest = true;
   } else if (e.perimetre === 'dcsi') {
     // en DCSi, un offreur détaillé n'est visible qu'en vue détaillée
     if (e.entite && modele.AGG_ACTEUR_MAP[e.entite]) { det.off = true; forces.push('off'); }
