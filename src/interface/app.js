@@ -262,8 +262,12 @@ export class App extends Component {
   componentDidMount() {
     window.addEventListener('popstate', this.onAdresse);
     completerLAdresse(this);
+    // mesure de la zone du diagramme : seule compte l'entrée de l'élément
+    // affiché (un élément retiré est notifié à 0 × 0)
     this.observateur = new ResizeObserver(es => {
-      const r = es[0].contentRect;
+      const entree = es.find(x => x.target === this.conteneur);
+      if (!entree) return;
+      const r = entree.contentRect;
       this.setState({ Wc: Math.round(r.width), Hc: Math.round(r.height), marge: matchMedia('(max-width: 1100px)').matches ? 16 : 24 });
     });
     if (this.conteneur) this.observateur.observe(this.conteneur);
@@ -281,6 +285,7 @@ export class App extends Component {
 
   componentWillUnmount() {
     this.observateur.disconnect();
+    this.observateur = null;
     window.removeEventListener('popstate', this.onAdresse);
     window.removeEventListener('pointermove', this.onMove);
     window.removeEventListener('pointerup', this.onUp);
@@ -295,7 +300,10 @@ export class App extends Component {
 
   refConteneur = el => {
     if (el === this.conteneur) return;
-    if (this.conteneur) this.conteneur.removeEventListener('wheel', this.onWheel);
+    if (this.conteneur) {
+      this.conteneur.removeEventListener('wheel', this.onWheel);
+      if (this.observateur) this.observateur.unobserve(this.conteneur);
+    }
     this.conteneur = el;
     if (el) {
       if (this.observateur) this.observateur.observe(el);
