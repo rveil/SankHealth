@@ -1328,7 +1328,7 @@
     {"id": "agg_biologie", "libelle": "Laboratoires de biologie", "categorie": "labo", "ordre": 6},
     {"id": "agg_transport", "libelle": "Transports sanitaires", "categorie": "transport", "ordre": 7},
     {"id": "agg_pharma", "libelle": "Pharmacies / médicaments", "categorie": "medicament", "ordre": 8},
-    {"id": "agg_biens", "libelle": "Optique & dispositifs médicaux", "categorie": "dm", "ordre": 9}
+    {"id": "agg_biens", "libelle": "Optique et dispositifs médicaux", "categorie": "dm", "ordre": 9}
   ],
   "offreurs": [
     {
@@ -2584,7 +2584,7 @@
       },
       {
         "id": "agg_biens",
-        "libelle": "Optique & dispositifs médicaux",
+        "libelle": "Optique et dispositifs médicaux",
         "categorie": "dm",
         "assiette": "regroupement"
       },

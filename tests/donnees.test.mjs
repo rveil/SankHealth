@@ -3,7 +3,7 @@
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { chargerTout } from './aides.mjs';
+import { chargerTout, lireJson } from './aides.mjs';
 import { FICHIERS, listerEnregistrements, datesConsultation } from '../src/donnees.js';
 import { STATUTS } from '../src/statut.js';
 
@@ -229,4 +229,14 @@ test('textes : fiche audioprothésistes, limites validées ; signature du pied d
 test('site : version et date de mise à jour', () => {
   assert.match(site.version, /^\d+\.\d+\.\d+$/);
   assert.match(site.mise_a_jour, DATE);
+});
+
+test('libellés : « et » plutôt que l’esperluette (version 0.50.0, relecture N3)', () => {
+  const fautes = [];
+  const parcourir = (o, chemin) => {
+    if (typeof o === 'string') { if (/ & /.test(o)) fautes.push(`${chemin} : « ${o} »`); return; }
+    if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) parcourir(v, `${chemin}.${k}`);
+  };
+  for (const f of ['consommation', 'nomenclature']) parcourir(lireJson(`data/${f}.json`), f);
+  assert.deepEqual(fautes, []);
 });
