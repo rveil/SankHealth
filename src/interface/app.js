@@ -24,6 +24,7 @@ import { TableauFlux } from './tableau.js';
 import { Explorer } from './explorer.js';
 import { CarteParcours, Repere, lancerDemo, quitterLecture, avancer, lectureCourante, etapeDeLaDemo, fenetreFlottante, ouverturesDeLEtat } from './parcours.js';
 import { Aide } from './aide.js';
+import { etatDeLAdresse, restaurerLAdresse, completerLAdresse, suivreLAdresse, adresseVue } from './adresse.js';
 import { FenetreColonne } from './arborescence.js';
 import { NEUTRE } from './couleurs.js';
 import { encreSur } from './contraste.js';
@@ -36,18 +37,17 @@ import { feuillesClasseur, construireJson } from '../export-donnees.js';
 import { construireClasseur } from './export-classeur.js';
 import { legendeDeLaVue } from '../legende.js';
 import { cran, empiler, precedent, etatDuCran, vueEnsemble } from '../pile-navigation.js';
-import { lireEtat, ecrireEtat, etatParDefaut, CHAMPS_ADRESSE, estMembre, detaillable, estMode, modesPossibles, estIntermediaire, comparaisonPossible } from '../etat.js';
+import { ecrireEtat, estMembre, detaillable, estMode, modesPossibles, estIntermediaire, comparaisonPossible } from '../etat.js';
 import {
   VUE_ENSEMBLE, blocSelectionne, idFiche, etatSelection, etatModes, cibleModes, modesAffiches, intermediairesAffiches, etatIntermediaires,
   cibleIntermediaires, etatIntermediairesDe, etatZoom, cheminDe, cheminAffiche, etatRemonter, etatClicVide, etatOuverture, etatFermeture, blocDesFiltres, RETRAIT_FILTRE, zoomUtile,
 } from '../navigation.js';
-import { etatEtape } from '../parcours.js';
 import { libelleFiltres, filtresActifs, grapheDeLaVue } from '../vue.js';
 import { PRORATA } from '../filtres.js';
 import { estPerimetre, evolution, evolutionMontree } from '../perspective.js';
 import { statutDeLaSerie } from '../evolution.js';
 import { Courbe } from './courbe.js';
-import { estOrganisme, idsOrganismes } from '../organismes.js';
+import { estOrganisme } from '../organismes.js';
 import { colonneDuPanneau } from '../arborescences.js';
 import { limitesComparaison } from '../comparaison.js';
 import { classeDuFlux, couleurClasse, OPACITE as OPACITE_ECART, SEUIL_COMME_ENSEMBLE, legendeTexte } from '../differentiel.js';
@@ -107,7 +107,7 @@ export class App extends Component {
   constructor(props) {
     super(props);
     // État initial : celui de l'adresse (lot 3), vue par défaut sinon.
-    const adresse = this.etatDeLAdresse();
+    const adresse = etatDeLAdresse(this);
     this.state = {
       Wc: 1400, Hc: 720, marge: 24,
       ...adresse,
@@ -129,41 +129,14 @@ export class App extends Component {
     this.pile = empiler(this.pile, cran(S), cran(suivant));
   }
 
-  // ---- État dans l'adresse ----
-  idsParcours() { const P = this.props.donnees.parcours; return P ? P.parcours.map(p => p.id) : []; }
-  etatDeLAdresse() {
-    const M = this.props.modele;
-    if (typeof location === 'undefined') return etatParDefaut(M);
-    const e = lireEtat(location.search, M, this.idsParcours(), idsOrganismes(this.props.donnees));
-    // parcours : l'état de l'étape affichée est toujours appliqué, y compris
-    // à l'ouverture d'un lien qui ne porte que « parcours » (et « etape »)
-    if (e.parcours) {
-      const p = this.props.donnees.parcours.parcours.find(x => x.id === e.parcours);
-      const etape = etatEtape(M, p, Math.min(e.etape, p.etapes.length - 1), e);
-      return { ...etape, panneau: e.panneau || etape.panneau, integre: e.integre };
-    }
-    return e;
-  }
-  onAdresse = () => {
-    this.restauration = true;
-    const e = this.etatDeLAdresse();
-    this.setState({ ...e, ...ouverturesDeLEtat(this.props.donnees, e), repereSuite: false, hoverNode: null, yOver: {}, z: 1, px: 0, py: 0 }, () => { this.restauration = false; });
-  };
+  // ---- État dans l'adresse (src/interface/adresse.js) ----
+  onAdresse = () => restaurerLAdresse(this);
   componentDidUpdate(prevProps, prevState) {
     this.apresRendu();
     // changement de niveau de zoom : survol suspendu sur le bloc où le pointeur a atterri
     const niveau = s => (s.isoler && s.entite ? s.entite : null);
     if (niveau(prevState) !== niveau(this.state)) this.suspendreSurvol();
-    if (this.restauration || typeof history === 'undefined') return;
-    const changes = CHAMPS_ADRESSE.filter(k => prevState[k] !== this.state[k]);
-    if (!changes.length) return;
-    const q = ecrireEtat(this.state, this.props.modele);
-    if (q === location.search.replace(/^\?/, '')) return;
-    // ouvrir ou fermer un panneau, ou régler la période d'une évolution, ne
-    // crée pas d'entrée d'historique : précédent et suivant parcourent les
-    // vues (sélection, niveaux de zoom)
-    if (changes.length === 1 && (changes[0] === 'panneau' || changes[0] === 'periode')) history.replaceState(null, '', q ? '?' + q : location.pathname);
-    else history.pushState(null, '', q ? '?' + q : location.pathname);
+    suivreLAdresse(this, prevState);
   }
   // Après un zoom : nouveau dessin en fondu ; au clavier, le focus passe au
   // bloc zoomé, sinon au premier bloc de sa colonne (le bloc décomposé a cédé
@@ -414,11 +387,7 @@ export class App extends Component {
 
   componentDidMount() {
     window.addEventListener('popstate', this.onAdresse);
-    // adresse complétée (état d'une étape de parcours), sans nouvelle entrée d'historique
-    if (typeof history !== 'undefined') {
-      const q = ecrireEtat(this.state, this.props.modele);
-      if (q !== location.search.replace(/^\?/, '')) history.replaceState(null, '', q ? '?' + q : location.pathname);
-    }
+    completerLAdresse(this);
     this.observateur = new ResizeObserver(es => {
       const r = es[0].contentRect;
       this.setState({ Wc: Math.round(r.width), Hc: Math.round(r.height), marge: matchMedia('(max-width: 1100px)').matches ? 16 : 24 });
@@ -848,15 +817,10 @@ export class App extends Component {
   apresImpression = () => { this.imprimeParBouton = false; if (this.state.impression) this.setState({ impression: null }); };
 
   // ---- Intégration (version 0.41.0) ----
-  // Adresse de la vue en mode intégrable, et sans (site complet).
-  adresseVue(integre) {
-    const q = ecrireEtat({ ...this.state, integre, panneau: null, parcours: null, etape: 0, selection: null }, this.props.modele);
-    return location.origin + location.pathname + (q ? '?' + q : '');
-  }
   codeIntegration() {
     const S = this.state, M = this.props.modele;
     const titre = `${TITRE_SITE} — ${M.PERIMETRES[S.perimetre].libelle} ${this.anneeVue()}`.replace(/"/g, '&quot;');
-    return `<iframe src="${this.adresseVue(true)}" title="${titre}" width="100%" height="640" style="border:0" loading="lazy"></iframe>`;
+    return `<iframe src="${adresseVue(this, true)}" title="${titre}" width="100%" height="640" style="border:0" loading="lazy"></iframe>`;
   }
   copierCode = async () => {
     let ok = false;
@@ -1088,7 +1052,7 @@ export class App extends Component {
     const etapeDemo = etapeDeLaDemo(this);
     const repere = etapeDemo ? (S.repereSuite && etapeDemo.puis ? etapeDemo.puis : etapeDemo.cible) || null : null;
     const classes = 'hf-root' + (S.presentation ? ' presentation' : '') + (S.parcours && !S.integre ? ' avec-parcours' : '') + (fiche ? ' avec-fiche' : '') + (ficheRepliee ? ' fiche-repliee' : '') + (S.integre ? ' integre' : '') + (S.impression ? ' impression impression-' + S.impression : '');
-    const adresseComplete = S.integre ? this.adresseVue(false) : null;
+    const adresseComplete = S.integre ? adresseVue(this, false) : null;
 
     return html`<div class=${classes} data-style=${S.impression ? 'sobre' : S.theme} ref=${this.refRacine}>
       <a class="hf-evitement" href="#hf-diagramme" onClick=${this.allerAuDiagramme}>Aller au diagramme</a>
