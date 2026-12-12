@@ -677,6 +677,17 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 .hf-svg .g-point-creux { fill: var(--panel); stroke: var(--ink); stroke-width: 1.5; }
 .hf-svg .g-bulle { stroke: var(--panel); stroke-width: 1.5; fill-opacity: .9; }
 .hf-svg .g-iso { stroke: var(--g-accent); stroke-width: 1.5; stroke-dasharray: 5 4; }
+/* teintes des groupes de la cartographie (fenêtre Pathologies, version 0.50.1) : dix teintes
+   validées au validateur de palette ; libellés directs et tableau des données en relais */
+.hf-root { --g-cat-violet: #6a4ce2; --g-cat-rouge: #ec4647; --g-cat-bleu: #257de0; --g-cat-orange: #f47230; --g-cat-turquoise: #00b894;
+  --g-cat-jaune: #f2a600; --g-cat-vert: #008a17; --g-cat-rose: #ee7fac; --g-cat-marine: #1f3a93; --g-cat-brun: #5d4037; }
+.hf-root[data-style="editorial"] { --g-cat-violet: #9887ef; --g-cat-rouge: #eb6263; --g-cat-bleu: #338ced; --g-cat-orange: #e76624; --g-cat-turquoise: #00a888;
+  --g-cat-jaune: #d28e05; --g-cat-vert: #0aac23; --g-cat-rose: #e24d8b; --g-cat-marine: #6f86e0; --g-cat-brun: #a6826f; }
+.hf-svg .g-motif-trait { stroke: var(--panel); stroke-width: 2; stroke-opacity: .7; }
+.hf-svg .g-contour-fort { fill: none; stroke: var(--ink); stroke-width: 2.5; }
+.hf-svg .g-bulle-forte { stroke: var(--ink); stroke-width: 2.5; }
+.pastille.g-motif { background: repeating-linear-gradient(45deg, var(--g-neutre-1) 0 3px, var(--panel) 3px 5px); }
+.pastille.g-contour-legende { background: transparent; box-shadow: inset 0 0 0 2px var(--ink); }
 .hf-graphique-titre sup { font-size: .7em; line-height: 0; }
 .hf-encadre { margin: 10px 0 4px; padding: 10px 12px; border-left: 3px solid var(--g-accent); background: var(--accentSoft); font-size: 13px; line-height: 1.5; color: var(--ink); }
 .hf-encadre p { margin: 0 0 6px; }

@@ -2,6 +2,11 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.50.1 — 12 décembre 2026
+
+- **Fenêtre Pathologies** : une couleur par groupe identifié (dix teintes vérifiées pour le daltonisme, dégradé hospitalisations, soins de ville, prestations en espèces dans chaque tuile ; hachures pour les traitements chroniques et épisodes de soins, dans la teinte d’une pathologie apparentée) ; gris pour les groupes indéterminés (hospitalisations ponctuelles, sans pathologie repérée, soins courants, autres ALD, petits groupes regroupés) ; pathologies du message signalées par un contour épais et un libellé gras ; mêmes couleurs dans le graphique en bulles. Hospitalisation pour la Covid classée parmi les épisodes de soins (validé).
+- **Libellé** : « Optique et dispositifs médicaux » (validé) ; test contre l’esperluette dans les libellés.
+
 ## 0.50.0 — 12 décembre 2026
 
 Découpage de l’interface et corrections reportées.
