@@ -2,6 +2,10 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.51.1 — 12 décembre 2026
+
+- **Arbitrages** (documentation seulement ; site inchangé) : validation par l’auteur des libellés des prélèvements obligatoires, du rangement des impôts sur les bénéfices des cliniques et, en bloc, des réglages d’interface laissés « à valider » de la 0.38.0 à la 0.50.0 (`docs/arbitrages.md`).
+
 ## 0.51.0 — 12 décembre 2026
 
 Prélèvements obligatoires détaillés (demande de l’auteur).
