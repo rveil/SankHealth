@@ -2,6 +2,17 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.50.0 — 12 décembre 2026
+
+Découpage de l’interface et corrections reportées.
+
+- **Code** : `src/interface/app.js` découpé en modules (en-tête et bandeau, volets, barre d’outils, « Partager », zone du diagramme, pied, adresse et historique, pile de navigation, transitions), sans changement visible (rendu comparé sur 144 états) ; mesure de la zone du diagramme fiabilisée.
+- **ONDAM** : taux officiel de la Commission des comptes, à périmètre constant, dans la fiche du périmètre et dans le bandeau de comparaison, à côté de l’évolution entre constats.
+- **Libellés sans sigle** : puces « Sécurité sociale, État et collectivités », « Organismes complémentaires », « Ménages » ; « Biens et importations » ; formes courtes « Sécurité sociale et État » et « Complémentaires » ; en vue ONDAM, « Régimes obligatoires ».
+- **Téléphone et clavier** : blocs du diagramme et liens du fil d’Ariane cliquables sur 24 px (44 px au toucher) ; contour de focus double sur les blocs.
+- **Tests** : sept tests nouveaux.
+- **À valider par l’auteur** : libellés retenus ; hauteur minimale de la scène abaissée de 380 à 345 px ; bandeau du fil d’Ariane plus haut au toucher ; « Optique & dispositifs médicaux » à écrire « Optique et dispositifs médicaux ».
+
 ## 0.49.0 — 12 décembre 2026
 
 Fenêtres « i » du bandeau : reprise graphique (décisions de l’auteur du 12 décembre 2026 ; captures dans `docs/captures/dataviz-bandeau/`).
