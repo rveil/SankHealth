@@ -27,15 +27,16 @@ import { Aide } from './aide.js';
 import { Entete, Bandeau } from './entete.js';
 import { descriptionVue } from './partager.js';
 import { BarreOutils } from './outils.js';
+import { Pied } from './pied.js';
 import { VoletAffichage, VoletFiltres } from './volets.js';
 import { BandeauPerimetre, BandeauFiltre, BandeauComparaison, FilAriane, Scene, Legende } from './zone-diagramme.js';
 import { suivreLaPile, appliquerCran, retour as retourPile } from './pile.js';
-import { etatDeLAdresse, restaurerLAdresse, completerLAdresse, suivreLAdresse, adresseVue } from './adresse.js';
+import { etatDeLAdresse, restaurerLAdresse, completerLAdresse, suivreLAdresse } from './adresse.js';
 import { FenetreColonne } from './arborescence.js';
 import { NEUTRE } from './couleurs.js';
-import { fmt, dateLongue } from '../format.js';
+import { fmt } from '../format.js';
 import { gabarit } from '../donnees.js';
-import { ecrireEtat, estMembre, detaillable, estMode, modesPossibles, estIntermediaire } from '../etat.js';
+import { estMembre, detaillable, estMode, modesPossibles, estIntermediaire } from '../etat.js';
 import {
   VUE_ENSEMBLE, blocSelectionne, idFiche, etatSelection, etatModes, cibleModes, modesAffiches, intermediairesAffiches, etatIntermediaires,
   cibleIntermediaires, etatIntermediairesDe, etatZoom, cheminDe, etatRemonter, etatClicVide, etatOuverture, etatFermeture, blocDesFiltres, zoomUtile,
@@ -46,9 +47,8 @@ import { statutDeLaSerie } from '../evolution.js';
 import { estOrganisme } from '../organismes.js';
 import { colonneDuPanneau } from '../arborescences.js';
 import { classeDuFlux, couleurClasse, OPACITE as OPACITE_ECART } from '../differentiel.js';
-import { ligneSources } from '../sources-methodes.js';
-import { TITRE as TITRE_SITE, citer } from '../documentation/citation.js';
-import { bandeauPathologies, anneeAffichee, ligneSourcesPathologies, PART_DE as PART_PATHOLOGIES } from '../pathologies-vue.js';
+import { TITRE as TITRE_SITE } from '../documentation/citation.js';
+import { bandeauPathologies, anneeAffichee, PART_DE as PART_PATHOLOGIES } from '../pathologies-vue.js';
 
 const DETAIL_VIDE = { fin: false, off: false, dest: false };
 // Mode présentation : les textes du diagramme sont agrandis de ce facteur.
@@ -767,13 +767,11 @@ export class App extends Component {
     const fiche = !S.integre && idF && (nEntite || estPerimetre(idF) || estOrganisme(idF) || filtreFiche) ? contenuFiche(this, idF) : null;
     const filtres = vue ? filtresActifs(M, S) : null;
     const ficheRepliee = !!fiche && !S.ficheDepliee && !S.impression;
-    const site = D.site, pied = D.textes.pied_de_page;
 
     // commande mise en évidence par l'étape de la démo (puis, à « Explorer », par sa suite)
     const etapeDemo = etapeDeLaDemo(this);
     const repere = etapeDemo ? (S.repereSuite && etapeDemo.puis ? etapeDemo.puis : etapeDemo.cible) || null : null;
     const classes = 'hf-root' + (S.presentation ? ' presentation' : '') + (S.parcours && !S.integre ? ' avec-parcours' : '') + (fiche ? ' avec-fiche' : '') + (ficheRepliee ? ' fiche-repliee' : '') + (S.integre ? ' integre' : '') + (S.impression ? ' impression impression-' + S.impression : '');
-    const adresseComplete = S.integre ? adresseVue(this, false) : null;
 
     return html`<div class=${classes} data-style=${S.impression ? 'sobre' : S.theme} ref=${this.refRacine}>
       <a class="hf-evitement" href="#hf-diagramme" onClick=${this.allerAuDiagramme}>Aller au diagramme</a>
@@ -802,27 +800,7 @@ export class App extends Component {
         <${Legende} app=${this} />
       </main>
 
-      <div class="hf-impression-pied" aria-hidden="true">
-        <p>${S.perimetre === 'pathologies' ? ligneSourcesPathologies(D, this.anneeVue()) + ' (voir «\u00a0Sources et méthodes\u00a0»).' : `${ligneSources(D, 4).texte} (voir «\u00a0Sources et méthodes\u00a0»)\u00a0; découpage de travail estimé (nœuds hachurés).`}</p>
-        <p>${citer(site)} · adresse de la vue : ${location.href}</p>
-      </div>
-      ${S.integre ? html`<footer class="hf-integre-pied">
-        <span class="titre">${TITRE_SITE} · ${perim.libelle} ${S.year}</span>
-        <a href=${adresseComplete} target="_blank" rel="noopener">Voir le site complet</a>
-        <span class="citation">Citation : ${citer(site)}.</span>
-      </footer>` : null}
-
-      <footer class="hf-pied">
-        <span class="signature">${pied.signature}</span>
-        <nav class="hf-doc" aria-label="Documentation">
-          <a href="lisez-moi.html">Lisez-moi</a><a href="guide.html">Guide</a><a href="sources-et-methodes.html">Sources et méthodes</a><a href="limites.html">Limites</a><a href="ecarts.html">Écarts et incohérences</a><a href="versions.html">Versions</a><a href=${'retours.html' + (ecrireEtat(S, M) ? '?depuis=' + encodeURIComponent(ecrireEtat(S, M)) : '')}>Retours</a><a href="a-propos.html">À propos</a>
-        </nav>
-        <span class="infos">
-          <span>Version ${site.version}</span>
-          <span>Mise à jour : ${dateLongue(site.mise_a_jour)}</span>
-          <button type="button" class="hf-lien prototype" title="Limites de cette version" onClick=${set({ panneau: 'limites' })}>${pied.prototype}</button>
-        </span>
-      </footer>
+      <${Pied} app=${this} />
 
       ${!S.integre && S.panneau === 'limites' ? html`<${Limites} textes=${D.textes} fermer=${this.fermer} />` : null}
       ${!S.integre && tuileDuPanneau(S.panneau) ? html`<${FenetreIndicateur} app=${this} fermer=${this.fermer} />` : null}
