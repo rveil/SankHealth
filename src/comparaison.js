@@ -8,6 +8,7 @@
 
 import { grapheDeLaVue } from './vue.js';
 import { combiner } from './statut.js';
+import { ondamPerimetreConstant } from './evolution.js';
 
 const ecart = (v, ref, prov) => ({
   ref, ecart: v - ref, pct: ref > 1e-9 ? v / ref - 1 : null,
@@ -39,4 +40,14 @@ export function limitesComparaison(modele, donnees, c, annee) {
   const prov = c.provisoire.length ? ` Données ${c.provisoire.join(' et ')} provisoires.` : '';
   const ap = [...new Set(donnees.emploi.profils.map(p => p.annee))].join(', ');
   return `Écarts en euros courants (sans correction de l’inflation) entre ${c.annee} et ${annee}, série de l’édition ${donnees.agregats.edition_drees} des comptes de la santé (DREES).${prov} L’emploi des ressources (aval) repose sur les profils d’emploi ${ap}, appliqués à toutes les années : ses écarts ne reflètent que ceux des montants des offreurs, et ses flux sont grisés, non lus comme une évolution.`;
+}
+
+// Vue ONDAM non filtrée : évolution du total entre l'année de référence et
+// l'année affichée à périmètre constant, par les taux officiels de la
+// Commission des comptes (src/evolution.js, ondamPerimetreConstant), à côté
+// de l'écart entre constats. null ailleurs (autre périmètre, vue filtrée ou
+// zoomée : le total n'est plus celui de l'objectif).
+export function ondamConstantCompare(donnees, c, annee, { perimetre, filtre }) {
+  if (!c || perimetre !== 'ondam' || filtre) return null;
+  return ondamPerimetreConstant(donnees, c.annee, annee);
 }

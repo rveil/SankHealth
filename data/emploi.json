@@ -37,7 +37,7 @@
     {"id": "agg_salaires", "libelle": "Salaires", "famille": "salaires", "ordre": 0},
     {"id": "agg_revenus", "libelle": "Revenus libéraux", "famille": "revenus", "ordre": 1},
     {"id": "agg_charges", "libelle": "Charges externes", "famille": "charges", "ordre": 2},
-    {"id": "agg_biens_dest", "libelle": "Biens & imports", "famille": "biens", "ordre": 3},
+    {"id": "agg_biens_dest", "libelle": "Biens et importations", "famille": "biens", "ordre": 3},
     {"id": "agg_prelev", "libelle": "Prélèvements obligatoires", "famille": "prelevements", "ordre": 4},
     {"id": "agg_autres", "libelle": "Amortissements, résultat", "famille": "autres", "ordre": 5}
   ],

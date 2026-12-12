@@ -234,14 +234,14 @@ test('guide : la démo et les questions de data/parcours.json sont décrites, av
 });
 
 test('l’application renvoie aux pages de documentation et porte la signature', () => {
-  const app = lireTexte('src/interface/app.js');
-  for (const p of PAGES) assert.ok(app.includes(`href="${p}"`) || (p === 'retours.html' && app.includes("href=${'retours.html'")), `app.js → ${p}`);
+  const app = lireTexte('src/interface/pied.js');
+  for (const p of PAGES) assert.ok(app.includes(`href="${p}"`) || (p === 'retours.html' && app.includes("href=${'retours.html'")), `pied.js → ${p}`);
   assert.ok(lireTexte('src/interface/limites.js').includes('href="sources-et-methodes.html"'));
   const T = lireJson('data/textes.json').pied_de_page;
   assert.equal(T.signature, SIGNATURE);
   assert.equal(T.mention, undefined);
-  assert.match(lireTexte('src/interface/app.js'), /pied\.signature/);
-  assert.match(lireTexte('src/interface/app.js'), /signature, fond: P\.bg/, 'signature dans les exports d’image');
+  assert.match(lireTexte('src/interface/pied.js'), /pied\.signature/);
+  assert.match(lireTexte('src/interface/partager.js'), /signature, fond: P\.bg/, 'signature dans les exports d’image');
 });
 
 test('libellés des rapports : élision correcte', () => {

@@ -9,8 +9,8 @@
 //
 // Module sans dépendance au navigateur.
 
-import { combiner } from './statut.js';
-import { evolution } from './perspective.js';
+import { combiner, provenance } from './statut.js';
+import { evolution, PREFIXE_PERIMETRE } from './perspective.js';
 import { decomposition } from './volume-prix.js';
 
 // Année de début par défaut de la période : elle laisse de côté la crise de
@@ -102,6 +102,35 @@ export function ajusterPeriode(annees, periode, champ, valeur) {
   return { de: p.de < valeur ? p.de : annees[i - 1], a: valeur };
 }
 
+// ONDAM à périmètre constant : évolution de l'année depuis à l'année vers,
+// par les taux officiels annuels de la Commission des comptes de la sécurité
+// sociale (agregats.json, ondam_evolution), calculés chacun sur la base de
+// l'année, c'est-à-dire changements de périmètre de l'objectif neutralisés.
+// Plusieurs années : taux composés (statut « calculé ») ; une seule année,
+// dans le sens du temps : le taux publié. Fonctionne dans les deux sens (une
+// comparaison peut porter sur une année postérieure). null si un taux manque.
+export function ondamPerimetreConstant(donnees, depuis, vers) {
+  const de = Math.min(depuis, vers), a = Math.max(depuis, vers);
+  if (!(a > de)) return null;
+  const A = donnees.agregats.annees, parAnnee = [];
+  let produit = 1;
+  for (let y = de + 1; y <= a; y++) {
+    const r = A[String(y)] && A[String(y)].ondam_evolution;
+    if (!r || !Number.isFinite(r.valeur)) return null;
+    produit *= 1 + r.valeur;
+    parAnnee.push({ annee: y, taux: r.valeur, prov: provenance(r), source: r.source });
+  }
+  const ans = a - de, avant = depuis < vers;
+  const publie = ans === 1 && avant;
+  return {
+    depuis, vers, ans, parAnnee,
+    pct: avant ? produit - 1 : 1 / produit - 1,
+    tcam: avant ? Math.pow(produit, 1 / ans) - 1 : null,
+    prov: publie ? parAnnee[0].prov : provCalcule(...parAnnee.map(p => p.prov)),
+    sources: [...new Set(parAnnee.map(p => p.source))],
+  };
+}
+
 // Statut de la série entière : le moins bon de ses points.
 export const statutDeLaSerie = serie => combiner(...serie.map(p => p.prov)).statut;
 
@@ -119,6 +148,8 @@ export function evolutionDeLaFiche(modele, donnees, etat, id, valeurNoeud) {
   const provisoires = ev.serie.filter(p => p.provisoire).map(p => p.annee);
   return {
     id, serie: ev.serie, statut: statutDeLaSerie(ev.serie), annees, periode, croissance: c,
+    // périmètre ONDAM : la croissance entre constats, et à périmètre constant (taux officiels)
+    ondamConstant: id === PREFIXE_PERIMETRE + 'ondam' && c ? ondamPerimetreConstant(donnees, c.de, c.a) : null,
     limites: limitesEvolution(donnees, c),
     prixVolume: decomposition(donnees, id, periode, { provisoires, annee: etat.year, valeurNoeud }),
     anneeVue: etat.year,

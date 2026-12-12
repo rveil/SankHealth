@@ -1,0 +1,144 @@
+// Menu « Partager » : lien de la vue, exports (image SVG et PNG, CSV,
+// classeur Excel, jeu de données JSON), impression, code d'intégration et
+// mode présentation ; description de la vue (sous-titre des images, en-tête
+// de l'impression).
+
+import { html } from './html.js';
+import { svgAutonome, pngDepuisSvg, telecharger } from './export-image.js';
+import { construireClasseur } from './export-classeur.js';
+import { adresseVue } from './adresse.js';
+import { DETAILS, modesCouleur } from './volets.js';
+import { fmt, dateLongue } from '../format.js';
+import { construireCsv } from '../export-csv.js';
+import { feuillesClasseur, construireJson } from '../export-donnees.js';
+import { libelleFiltres, filtresActifs, grapheDeLaVue } from '../vue.js';
+import { legendeTexte } from '../differentiel.js';
+import { ligneSources } from '../sources-methodes.js';
+import { TITRE as TITRE_SITE } from '../documentation/citation.js';
+import { ligneSourcesPathologies } from '../pathologies-vue.js';
+
+export async function copierLien(app) {
+  let ok = false;
+  try { await navigator.clipboard.writeText(location.href); ok = true; } catch { ok = false; }
+  app.setState({ lienCopie: ok ? 'ok' : 'echec' });
+  clearTimeout(app.minuterieLien);
+  app.minuterieLien = setTimeout(() => app.setState({ lienCopie: null }), ok ? 2500 : 15000);
+}
+
+function nomFichier(app, ext) {
+  const S = app.state, suffixe = [S.activeFin, S.perimetre === 'csbm' && S.activeGroup, S.profession, S.isoler && S.entite, S.isoler && S.detailler && 'detail'].filter(Boolean).join('-');
+  return `sankhealth-${S.perimetre}-${app.anneeVue()}${suffixe ? '-' + suffixe : ''}.${ext}`;
+}
+// Filtres actifs de la vue, en clair (vide hors vue filtrée).
+function libelleFiltreVue(app) {
+  const S = app.state, M = app.props.modele, vue = app.vue;
+  if (S.perimetre === 'pathologies') return vue && vue.filtre && vue.entite ? 'zoom sur « ' + vue.entite.label + ' »' : '';
+  return vue && vue.filtre ? 'vue filtrée : ' + libelleFiltres(M, filtresActifs(M, S), vue.entite ? vue.entite.label : '') + (S.isoler && S.detailler ? ' (détaillé)' : '') + (S.perimetre === 'csbm' ? ' ; aval au prorata' : '') : '';
+}
+// Périmètre, année, comparaison et filtres : sous-titre des images et en-tête de l'impression.
+export function descriptionVue(app) {
+  const S = app.state, M = app.props.modele, vue = app.vue;
+  const f = vue && vue.filtre ? ' · vue filtrée (' + libelleFiltres(M, filtresActifs(M, S), vue.entite ? vue.entite.label : '') + (S.isoler && S.detailler ? ', détaillé' : '') + ', ' + fmt(app.graph.total) + ')' : '';
+  const ent = vue && vue.entite && !vue.filtres.entite ? ' · centré sur « ' + vue.entite.label + ' »' : '';
+  const comp = app.comparaison ? ` · comparé à ${app.comparaison.annee} (${legendeTexte(app.habillageEcart())})` : '';
+  if (S.perimetre === 'pathologies') return `${M.PERIMETRES.pathologies.nom_complet} ${app.anneeVue()}${comp}${f}${ent}`;
+  return `${M.PERIMETRES[S.perimetre].libelle} ${S.year}${M.YEARS[S.year] && M.YEARS[S.year].provisoire ? ' (données provisoires)' : ''}${comp}${f}${ent}`;
+}
+// Réglages de la vue pour l'onglet « Lisez-moi » du classeur.
+function reglagesLisibles(app) {
+  const S = app.state, M = app.props.modele;
+  const details = DETAILS.filter(([k]) => S.detail[k]).map(([, l]) => l.toLowerCase());
+  const mode = modesCouleur(S.perimetre).find(m => m.id === S.colorMode);
+  const lignes = [['Niveau de détail', details.length ? 'détaillé : ' + details.join(', ') : 'agrégé'], ['Couleurs', app.comparaison ? `croissance comparée à celle du total depuis ${app.comparaison.annee} (${legendeTexte(app.habillageEcart())})` : mode ? mode.desc : S.colorMode]];
+  if (S.entite) {
+    const n = app.graph && app.graph.nodes[S.entite];
+    lignes.push([S.isoler ? 'Zoom sur' : 'Bloc sélectionné', n ? n.label : S.entite]);
+  }
+  if (S.profession) { const pr = M.PROFESSIONS.find(x => x.id === S.profession); lignes.push(['Profession', pr ? pr.label : S.profession]); }
+  return lignes;
+}
+export function exporterCsv(app) {
+  const S = app.state, { modele, donnees } = app.props;
+  const csv = construireCsv({ graphe: app.graph, modele, donnees, annee: app.anneeVue(), perimetre: S.perimetre, filtre: libelleFiltreVue(app), comparaison: app.comparaison });
+  telecharger(csv, nomFichier(app, 'csv'), 'text/csv;charset=utf-8');
+}
+// Classeur Excel : la bibliothèque est chargée au clic (src/interface/export-classeur.js).
+export async function exporterClasseur(app) {
+  if (app.state.exportEnCours) return;
+  app.setState({ exportEnCours: true, messageExport: 'Préparation du classeur…' });
+  try {
+    const S = app.state, M = app.props.modele, D = app.props.donnees;
+    const feuilles = feuillesClasseur({
+      graphe: app.graph, modele: M, donnees: D, annee: app.anneeVue(), perimetre: S.perimetre, filtre: libelleFiltreVue(app), comparaison: app.comparaison,
+      reglages: reglagesLisibles(app), adresse: location.href, graphePourAnnee: a => grapheDeLaVue(M, S, a).graphe, date: new Date().toISOString().slice(0, 10),
+    });
+    const classeur = await construireClasseur(feuilles);
+    telecharger(classeur, nomFichier(app, 'xlsx'), classeur.type);
+    app.setState({ messageExport: null });
+  } catch (erreur) {
+    console.warn('Export du classeur impossible :', erreur);
+    app.setState({ messageExport: 'Classeur impossible : la bibliothèque n’a pas pu être chargée (connexion nécessaire). Le CSV et le JSON restent disponibles.' });
+  } finally {
+    app.setState({ exportEnCours: false });
+  }
+}
+// Jeu de données complet (JSON), indépendant de la vue : schéma dans docs/schema-export-json.md.
+export function exporterJson(app) {
+  const D = app.props.donnees;
+  telecharger(construireJson(D, new Date().toISOString().slice(0, 10)), `sankhealth-donnees-${D.site.version}.json`, 'application/json;charset=utf-8');
+}
+export async function exporterImage(app, format) {
+  const svg = app.conteneur && app.conteneur.querySelector('svg');
+  if (!svg || app.state.exportEnCours) return;
+  app.setState({ exportEnCours: true });
+  try {
+    const S = app.state, P = app.palette(), site = app.props.donnees.site, D = app.props.donnees;
+    const legende = S.perimetre === 'pathologies'
+      ? `${ligneSourcesPathologies(D, app.anneeVue())} · ${location.href}`
+      : `${ligneSources(D, 4).texte} (voir «\u00a0Sources et méthodes\u00a0»)\u00a0; découpage de travail estimé (nœuds hachurés) · ${location.href}`;
+    const signature = `© ${D.textes.pied_de_page.signature} · version ${site.version} · mise à jour le ${dateLongue(site.mise_a_jour)} · licence CC BY-SA 4.0`;
+    const image = await svgAutonome(svg, { titre: TITRE_SITE, sousTitre: descriptionVue(app), legende, signature, fond: P.bg, encre: P.muted, encreTitre: P.ink });
+    if (format === 'svg') telecharger(image.texte, nomFichier(app, 'svg'), 'image/svg+xml');
+    else telecharger(await pngDepuisSvg(image, 2), nomFichier(app, 'png'), 'image/png');
+  } catch (erreur) {
+    console.warn('Export impossible :', erreur);
+  } finally {
+    app.setState({ exportEnCours: false });
+  }
+}
+
+// ---- Intégration (version 0.41.0) ----
+function codeIntegration(app) {
+  const S = app.state, M = app.props.modele;
+  const titre = `${TITRE_SITE} — ${M.PERIMETRES[S.perimetre].libelle} ${app.anneeVue()}`.replace(/"/g, '&quot;');
+  return `<iframe src="${adresseVue(app, true)}" title="${titre}" width="100%" height="640" style="border:0" loading="lazy"></iframe>`;
+}
+export async function copierCode(app) {
+  let ok = false;
+  try { await navigator.clipboard.writeText(codeIntegration(app)); ok = true; } catch { ok = false; }
+  app.setState({ codeCopie: ok ? 'ok' : 'echec' });
+  clearTimeout(app.minuterieCode);
+  app.minuterieCode = setTimeout(() => app.setState({ codeCopie: null }), ok ? 2500 : 15000);
+}
+
+export function MenuPartager({ app }) {
+  const S = app.state;
+  return html`<div class="hf-menu">
+    <button type="button" class="hf-outil hf-menu-bouton" aria-expanded=${S.menuPartager ? 'true' : 'false'} aria-controls="hf-menu-partager"
+      onClick=${() => app.setState({ menuPartager: !S.menuPartager })}>Partager <span aria-hidden="true">▾</span></button>
+    <div class="hf-menu-liste" id="hf-menu-partager" role="group" aria-label="Partager, exporter, présenter" hidden=${!S.menuPartager}>
+      <button type="button" class="hf-outil" onClick=${() => copierLien(app)} title="Copier l’adresse de la vue affichée">${S.lienCopie === 'ok' ? 'Lien copié' : 'Copier le lien'}</button>
+      ${S.lienCopie === 'echec' ? html`<input class="hf-lien-copie" readonly value=${location.href} aria-label="Adresse de la vue à copier" onFocus=${e => e.target.select()} />` : null}
+      <button type="button" class="hf-outil" disabled=${S.exportEnCours} onClick=${() => exporterImage(app, 'svg')}>Exporter l’image en SVG</button>
+      <button type="button" class="hf-outil" disabled=${S.exportEnCours} onClick=${() => exporterImage(app, 'png')}>Exporter l’image en PNG</button>
+      <button type="button" class="hf-outil" onClick=${() => exporterCsv(app)}>Exporter les données en CSV</button>
+      <button type="button" class="hf-outil" disabled=${S.exportEnCours} onClick=${() => exporterClasseur(app)} title="Classeur à onglets : flux, nœuds, séries, sources, écarts, Lisez-moi">Exporter la vue en classeur Excel</button>
+      <button type="button" class="hf-outil" onClick=${() => exporterJson(app)} title="Jeu de données complet, avec statut, source et date de contrôle de chaque chiffre">Exporter le jeu de données en JSON</button>
+      <button type="button" class="hf-outil" onClick=${() => app.imprimer('vue')} title="Diagramme, bandeaux, légende et sources ; « Enregistrer en PDF » dans la fenêtre d’impression">Imprimer la vue</button>
+      <button type="button" class="hf-outil" onClick=${() => copierCode(app)} title="Code <iframe> du diagramme seul, dans la vue affichée">${S.codeCopie === 'ok' ? 'Code copié' : 'Copier le code d’intégration'}</button>
+      ${S.codeCopie === 'echec' ? html`<textarea class="hf-lien-copie" readonly rows="4" aria-label="Code d’intégration à copier" onFocus=${e => e.target.select()}>${codeIntegration(app)}</textarea>` : null}
+      ${S.messageExport ? html`<p class="hf-message-export" role="status">${S.messageExport}</p>` : null}
+      <button type="button" class="hf-outil" aria-keyshortcuts="P" title="Touche P ; Échap pour sortir" onClick=${() => app.basculerPresentation(true)}>Mode présentation</button>
+    </div>
+  </div>`;
+}
