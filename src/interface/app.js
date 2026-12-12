@@ -1,5 +1,9 @@
-// Application : en-tête, périmètres et indicateurs, barre d'outils, volet
-// « Affichage » et « Filtres », bandeaux, diagramme, légende, fenêtres.
+// Application : état, interactions (pointeurs, molette, clavier), navigation
+// par zoom, couleurs, et assemblage des parties de la page : en-tête et
+// bandeau (entete.js), barre d'outils et « Partager » (outils.js,
+// partager.js), volets (volets.js), zone du diagramme (zone-diagramme.js),
+// pied (pied.js), fenêtres. L'adresse et l'historique (adresse.js), la pile
+// de navigation (pile.js) et les transitions (transitions.js) ont leur module.
 //
 // Trois niveaux de commandes : toujours visibles (périmètre, année, Explorer,
 // Démo), volet replié (détail, couleurs, filtres, comparaison, style), menu
