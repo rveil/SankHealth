@@ -21,6 +21,185 @@
       {"id": "GF09", "libelle": "Enseignement", "court": "Enseignement"},
       {"id": "GF10", "libelle": "Protection sociale", "court": "Protection sociale"}
     ],
+    "sous_fonctions": [
+      {
+        "id": "GF0701",
+        "parent": "GF07",
+        "code": "07.1",
+        "libelle": "Produits, appareils et matériels médicaux",
+        "court": "Produits et appareils médicaux",
+        "abrege": "Produits médicaux"
+      },
+      {
+        "id": "GF0702",
+        "parent": "GF07",
+        "code": "07.2",
+        "libelle": "Services ambulatoires",
+        "court": "Soins ambulatoires",
+        "abrege": "Ambulatoire"
+      },
+      {
+        "id": "GF0703",
+        "parent": "GF07",
+        "code": "07.3",
+        "libelle": "Services hospitaliers",
+        "court": "Services hospitaliers",
+        "abrege": "Hôpital"
+      },
+      {
+        "id": "GF0704",
+        "parent": "GF07",
+        "code": "07.4",
+        "libelle": "Services de santé publique",
+        "court": "Santé publique"
+      },
+      {
+        "id": "GF0705",
+        "parent": "GF07",
+        "code": "07.5",
+        "libelle": "R-D dans le domaine de la santé",
+        "court": "Recherche en santé"
+      },
+      {"id": "GF0706", "parent": "GF07", "code": "07.6", "libelle": "Santé n.c.a.", "court": "Santé, autres"},
+      {
+        "id": "GF1001",
+        "parent": "GF10",
+        "code": "10.1",
+        "libelle": "Maladie et invalidité",
+        "court": "Maladie et invalidité",
+        "abrege": "Maladie, invalidité"
+      },
+      {"id": "GF1002", "parent": "GF10", "code": "10.2", "libelle": "Vieillesse", "court": "Vieillesse"},
+      {"id": "GF1003", "parent": "GF10", "code": "10.3", "libelle": "Survivants", "court": "Survivants"},
+      {
+        "id": "GF1004",
+        "parent": "GF10",
+        "code": "10.4",
+        "libelle": "Famille et enfants",
+        "court": "Famille et enfants",
+        "abrege": "Famille"
+      },
+      {"id": "GF1005", "parent": "GF10", "code": "10.5", "libelle": "Chômage", "court": "Chômage"},
+      {"id": "GF1006", "parent": "GF10", "code": "10.6", "libelle": "Logement", "court": "Logement"},
+      {
+        "id": "GF1007",
+        "parent": "GF10",
+        "code": "10.7",
+        "libelle": "Exclusion sociale n.c.a.",
+        "court": "Exclusion sociale"
+      },
+      {
+        "id": "GF1008",
+        "parent": "GF10",
+        "code": "10.8",
+        "libelle": "R-D dans le domaine de la protection sociale",
+        "court": "Recherche en protection sociale"
+      },
+      {
+        "id": "GF1009",
+        "parent": "GF10",
+        "code": "10.9",
+        "libelle": "Protection sociale n.c.a.",
+        "court": "Protection sociale, autres"
+      }
+    ],
+    "depenses_niveau2": {
+      "par_annee": {
+        "2021": {
+          "GF0701": 37.213,
+          "GF0702": 82.567,
+          "GF0703": 90.964,
+          "GF0704": 16.586,
+          "GF0705": 5.785,
+          "GF0706": 1.609,
+          "GF1001": 72.586,
+          "GF1002": 336.591,
+          "GF1003": 35.904,
+          "GF1004": 57.859,
+          "GF1005": 58.373,
+          "GF1006": 20.506,
+          "GF1007": 36.742,
+          "GF1008": 0,
+          "GF1009": 4.075
+        },
+        "2022": {
+          "GF0701": 39.413,
+          "GF0702": 83.774,
+          "GF0703": 96.149,
+          "GF0704": 13.97,
+          "GF0705": 6.046,
+          "GF0706": 1.421,
+          "GF1001": 78.447,
+          "GF1002": 350.659,
+          "GF1003": 36.932,
+          "GF1004": 61.134,
+          "GF1005": 44.181,
+          "GF1006": 20.438,
+          "GF1007": 36.056,
+          "GF1008": 0,
+          "GF1009": 4.185
+        },
+        "2023": {
+          "GF0701": 41.114,
+          "GF0702": 87.708,
+          "GF0703": 103.675,
+          "GF0704": 8.62,
+          "GF0705": 6.295,
+          "GF0706": 1.486,
+          "GF1001": 79.512,
+          "GF1002": 369.541,
+          "GF1003": 38.599,
+          "GF1004": 64.032,
+          "GF1005": 45.848,
+          "GF1006": 20.511,
+          "GF1007": 37.308,
+          "GF1008": 0,
+          "GF1009": 4.156
+        },
+        "2024": {
+          "GF0701": 43.522,
+          "GF0702": 90.916,
+          "GF0703": 106.938,
+          "GF0704": 8.225,
+          "GF0705": 6.667,
+          "GF0706": 1.76,
+          "GF1001": 84.715,
+          "GF1002": 393.306,
+          "GF1003": 40.618,
+          "GF1004": 67.027,
+          "GF1005": 48.474,
+          "GF1006": 20.851,
+          "GF1007": 36.713,
+          "GF1008": 0,
+          "GF1009": 3.773
+        },
+        "2025": {
+          "GF0701": 45.45,
+          "GF0702": 94.286,
+          "GF0703": 111.837,
+          "GF0704": 7.905,
+          "GF0705": 6.782,
+          "GF0706": 1.348,
+          "GF1001": 90.731,
+          "GF1002": 405.893,
+          "GF1003": 41.49,
+          "GF1004": 67.543,
+          "GF1005": 48.091,
+          "GF1006": 21.444,
+          "GF1007": 36.029,
+          "GF1008": 0,
+          "GF1009": 3.781
+        }
+      },
+      "unite": "Md€",
+      "annee": null,
+      "statut": "officiel",
+      "source": "insee_cofog_2026",
+      "reference": "Tableau 3.301 (fichier T_3301_fr.xlsx, feuille T_3301), opération OTE, fonctions de niveau 2 de la santé (GF0701 à GF0706) et de la protection sociale (GF1001 à GF1009).",
+      "date_controle": "2026-12-12",
+      "provisoires": ["2025"],
+      "note": "Même tableau et même champ que le niveau 1 ; la somme des sous-fonctions égale la fonction, à l’arrondi de publication près. La santé (07) et la protection sociale (10) sont deux fonctions distinctes : les indemnités journalières maladie et l’invalidité sont en 10.1 « Maladie et invalidité », hors santé."
+    },
     "depenses": {
       "par_annee": {
         "2021": {
