@@ -4,14 +4,14 @@
     {
       "id": "secu",
       "libelle": "Sécurité sociale, État et collectivités",
-      "court": "AMO + État",
+      "court": "Sécurité sociale et État",
       "couleur": "#235e84",
       "composantes": ["amo", "etat"]
     },
     {
       "id": "amc",
       "libelle": "Organismes complémentaires",
-      "court": "AMC",
+      "court": "Complémentaires",
       "couleur": "#d2a24c",
       "composantes": ["amc"]
     },

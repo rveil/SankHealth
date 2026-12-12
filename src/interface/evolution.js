@@ -15,6 +15,15 @@ const pastille = statut => statut ? html`<span class=${'hf-statut ' + statut}>${
 // Arrondi à la décimale affichée, moitié en s'éloignant de zéro (2,55 → 2,6) : la division par 100 des taux de la source laisserait des 2,5499…
 const taux = v => html`<span class="hf-num" title=${(100 * v).toFixed(2).replace('.', ',') + ' %'}>${pctEcart(v + Math.sign(v) * 1e-9)}</span>`;
 
+// ONDAM à périmètre constant (taux officiels de la Commission des comptes), à
+// côté de l'évolution entre constats : la différence tient aux changements de
+// périmètre de l'objectif.
+function OndamConstant({ k }) {
+  const annuels = k.parAnnee.map(p => `${p.annee}\u00a0: ${pctEcart(p.taux)}`).join('\u00a0; ');
+  return html`<p class="hf-tcam hf-ondam-constant" data-ondam-constant=""><strong class="hf-num">${pctEcart(k.tcam)} par an</strong> à périmètre constant ${pastille(k.prov.statut)}<br />
+    <span class="hf-perspective-note">Taux officiels de la Commission des comptes de la sécurité sociale, qui neutralisent les changements de périmètre de l’objectif${k.ans > 1 ? html`\u00a0: <span class="hf-num">${annuels}</span>` : ''}. L’évolution entre constats ne les neutralise pas.</span></p>`;
+}
+
 // Croissance annuelle moyenne sur la période choisie, avec ses limites.
 export function Croissance({ e, app }) {
   const { annees, periode, croissance: c } = e;
@@ -31,9 +40,10 @@ export function Croissance({ e, app }) {
       </select></label>
     </div>
     ${c.tcam != null
-      ? html`<p class="hf-tcam"><strong class="hf-num" data-tcam="">${pctEcart(c.tcam)} par an</strong> de ${c.de} à ${c.a} (${c.ans} an${c.ans > 1 ? 's' : ''}) ${pastille(c.prov.statut)}<br />
+      ? html`<p class="hf-tcam"><strong class="hf-num" data-tcam="">${pctEcart(c.tcam)} par an</strong> de ${c.de} à ${c.a} (${c.ans} an${c.ans > 1 ? 's' : ''})${e.ondamConstant ? ', entre constats' : ''} ${pastille(c.prov.statut)}<br />
           <span class="hf-perspective-note">Variation sur la période : <span class="hf-num">${fmtEcart(c.md)}</span> (<span class="hf-num">${pctEcart(c.pct)}</span>), de ${fmt(c.depart)} à ${fmt(c.arrivee)}${c.provisoire ? `, ${c.a} provisoire` : ''}.</span></p>`
       : html`<p class="hf-perspective-note">Taux non calculable : un montant de la période est nul.</p>`}
+    ${e.ondamConstant ? html`<${OndamConstant} k=${e.ondamConstant} />` : null}
     <ul class="hf-limites-evolution">${e.limites.map(l => html`<li>${l}</li>`)}</ul>
   </div>`;
 }
