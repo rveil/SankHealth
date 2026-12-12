@@ -25,3 +25,7 @@ Empreintes SHA-256 :
 57a83f066407c16509f5d359d1e0e9d9395fc86014d38129537cda4d66ac0eb2  modele-origine.js
 8463cb58bc3cd9f63582db07700f8e909995b95d57af103e7e566e404f0f3ab5  mise-en-page-origine.js
 ```
+
+## Partage des prélèvements obligatoires
+
+`prelevements-0.50.json` fige, sur la version 0.50.1, la destination unique « Prélèvements obligatoires » avant son partage en trois destinations (cotisations patronales, cotisations des libéraux, impôts et taxes) : part de chaque profil d'emploi, montant du regroupement et flux de chaque offreur ou intermédiaire, par année (CSBM, Md€). `tests/prelevements.test.mjs` vérifie que le partage ne change aucun de ces totaux.

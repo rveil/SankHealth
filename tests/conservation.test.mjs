@@ -131,8 +131,8 @@ test('mécanisme des écarts : un profil incomplet ou excédentaire est rendu vi
   const copie = JSON.parse(JSON.stringify(donnees));
   const mg = copie.emploi.profils.find(p => p.id === 'mg');
   const dent = copie.emploi.profils.find(p => p.id === 'dentistes');
-  mg.composantes[0].valeurs.prelevements -= 0.05; // 95 %
-  dent.composantes[0].valeurs.prelevements += 0.03; // 103 %
+  mg.composantes[0].valeurs.impots_production -= 0.05; // 95 %
+  dent.composantes[0].valeurs.impots_production += 0.03; // 103 %
   const m = creerModele(copie);
   const ecarts = Object.fromEntries(m.ecartsProfils(2023).map(e => [e.id, e]));
   assert.deepEqual(Object.keys(ecarts).sort(), ['dentistes', 'mg']);
