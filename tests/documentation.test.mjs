@@ -241,7 +241,7 @@ test('l’application renvoie aux pages de documentation et porte la signature',
   assert.equal(T.signature, SIGNATURE);
   assert.equal(T.mention, undefined);
   assert.match(lireTexte('src/interface/app.js'), /pied\.signature/);
-  assert.match(lireTexte('src/interface/app.js'), /signature, fond: P\.bg/, 'signature dans les exports d’image');
+  assert.match(lireTexte('src/interface/partager.js'), /signature, fond: P\.bg/, 'signature dans les exports d’image');
 });
 
 test('libellés des rapports : élision correcte', () => {
