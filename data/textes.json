@@ -294,10 +294,10 @@
     ]
   },
   "bandeau": {
-    "description": "Textes des fenêtres « i » des tuiles du bandeau (lot 6, version 0.47.0) : nature, définition, usages, champ, schéma commun et graphiques. Aucun chiffre écrit à la main : les gabarits {…} sont remplis par src/interface/indicateur.js à partir des données.",
+    "description": "Textes des fenêtres « i » des tuiles du bandeau (lot 6, version 0.47.0 ; titres-messages depuis la version 0.49.0) : nature, définition, usages, champ, schéma commun et graphiques. Aucun chiffre écrit à la main : les gabarits {…} sont remplis par src/interface/indicateur.js et src/interface/graphiques-contexte.js à partir des données (src/contexte.js).",
     "schema": {
-      "titre": "CSBM, ONDAM et DCSi : ce qu’ils ont en commun, en {annee}",
-      "lecture": "Trois barres à la même échelle, alignées sur leur partie commune : la part de la CSBM que l’ONDAM finance. Chaque barre égale son agrégat publié ; aucun écart n’est réparti.",
+      "titre": "{commun} en commun entre la CSBM et l’ONDAM en {annee} : {part_csbm} de la CSBM, {part_ondam} de l’ONDAM",
+      "lecture": "Trois barres à la même échelle, en milliards d’euros, alignées sur leur partie commune (en bleu) : la CSBM financée par l’ONDAM. Chaque barre égale son agrégat publié ; aucun écart n’est réparti.",
       "mise_en_garde": "Hachures : part de l’ONDAM hors CSBM (médico-social ; soins de ville et établissements hors CSBM, fonds d’intervention régional, autres prises en charge), placée sous les soins de longue durée, la prévention et la gouvernance de la DCSi sans rapprochement ligne à ligne. Les indemnités journalières sont dans l’ONDAM, ni dans la CSBM, ni dans la DCSi.",
       "source": "Calculé à partir des comptes de la santé (DREES), du constat de l’ONDAM (Commission des comptes de la sécurité sociale) et de la vue ONDAM du site."
     },
@@ -321,8 +321,8 @@
           "l’investissement"
         ],
         "graphique": {
-          "titre": "Qui finance la CSBM",
-          "lecture": "Financement de la CSBM par financeur, en milliards d’euros courants ; en vert, à droite de chaque barre, la part du reste à charge des ménages.",
+          "titre": "La Sécurité sociale paie {proportion} de la CSBM en {annee}",
+          "lecture": "Part de chaque financeur dans la CSBM, année par année ; à droite, la CSBM en milliards d’euros courants.",
           "mise_en_garde": "La CSBM n’est pas la consommation des ménages : la plus grande part est payée par la Sécurité sociale ; seul le reste à charge, {rac_part} en {annee}, est payé directement par les ménages."
         }
       },
@@ -347,9 +347,11 @@
           "la prévention institutionnelle et la gouvernance"
         ],
         "graphique": {
-          "titre": "Les dépenses publiques par fonction, en {annee}",
-          "lecture": "Dépenses de l’ensemble des administrations publiques (État, collectivités, sécurité sociale), consolidées, par fonction de la classification internationale ; surfaces proportionnelles aux montants. La santé est en bleu.",
-          "mise_en_garde": "Montants de champs différents : l’ONDAM ({ondam}) chevauche la santé et la protection sociale de cette classification. Les indemnités journalières et l’invalidité y sont en protection sociale ; l’État et les collectivités sont dans la santé, pas dans l’ONDAM ; les hôpitaux publics y sont comptés à leur coût, et non par les financements versés."
+          "titre": "La santé, {rang} fonction de la dépense publique : {montant} en {annee}, {part} du total",
+          "lecture": "Dépenses de l’ensemble des administrations publiques (État, collectivités, sécurité sociale), consolidées, par fonction de la classification internationale (COFOG) ; surfaces proportionnelles aux montants.",
+          "encadre_titre": "Santé ou protection sociale ?",
+          "encadre": "Dans cette classification, la santé ({code_sante}) et la protection sociale ({code_protection}) sont deux fonctions distinctes : la santé n’est pas comprise dans la protection sociale. Les indemnités journalières maladie et les pensions d’invalidité ne sont pas dans la santé, mais en protection sociale, sous « {maladie} » ({code_maladie}) : {montant_maladie} en {annee}.",
+          "mise_en_garde": "L’ONDAM ({ondam}) n’a pas le champ de la fonction santé : il en couvre l’essentiel (soins remboursés, hôpitaux), mais aussi les indemnités journalières, classées en {code_maladie}, et le médico-social, en partie hors santé ; il ne couvre ni l’État, ni les collectivités, ni la part des ménages. Les hôpitaux publics sont comptés ici à leur coût, et non par les financements versés."
         }
       },
       "dcsi": {
@@ -368,8 +370,8 @@
           "l’investissement"
         ],
         "graphique": {
-          "titre": "La dépense courante de santé en part du PIB, en {annee}",
-          "lecture": "Barres : {annee} ; trait vertical : {precedente}. La France et la moyenne de l’Union européenne sont mises en évidence.",
+          "titre": "Avec {valeur} du PIB en {annee}, la France est au {rang} rang des {n} pays présentés ; moyenne de l’Union européenne : {ue}",
+          "lecture": "Dépense courante de santé en % du PIB ; barres : {annee}, provisoire ; cercles : {precedente}.",
           "mise_en_garde": "Comparaison établie par la DREES (fiche des comparaisons internationales), à partir des données de l’OCDE, d’Eurostat et de l’OMS pour les autres pays ; {annee} est provisoire, et projetée par l’OCDE pour les pays qui n’ont pas transmis d’estimation. Valeurs lues sur le graphique publié, au centième de point près. Les chiffres des organismes internationaux peuvent différer de quelques dixièmes de point (millésime, révisions)."
         }
       },
@@ -389,9 +391,21 @@
           "la dernière année des comptes de la santé, tant que la cartographie n’est pas publiée"
         ],
         "graphique": {
-          "titre": "Rapprochement avec l’ONDAM et la CSBM, en {annee}",
-          "lecture": "Total de la cartographie dans le champ de l’ONDAM face à l’ONDAM réalisé ; soins de la cartographie face à la part de la CSBM financée par la Sécurité sociale.",
-          "mise_en_garde": "Champs différents : la cartographie ne compte que les dépenses individualisables ; l’écart est affiché, jamais absorbé."
+          "titre": "{groupes} : {part} de la dépense remboursée en {annee}",
+          "lecture": "Chaque tuile est un groupe de la cartographie, de surface proportionnelle à sa dépense ; ses bandes, du plus foncé au plus clair : hospitalisations, soins de ville, prestations en espèces. En bleu, les trois pathologies les plus coûteuses ; en gris, les autres groupes, dont les traitements chroniques, les épisodes de soins et ce qui n’est pas une pathologie (hospitalisations ponctuelles, personnes sans pathologie repérée, soins courants).",
+          "mise_en_garde": "Montants exclusifs : chaque euro est affecté à un seul groupe, et les groupes, soins courants compris, totalisent la cartographie. Les petits groupes sont regroupés quand leur libellé ne tient pas : voir les données."
+        },
+        "bulles": {
+          "titre": "{groupe} : {facteur} fois la dépense moyenne par personne ({par_patient} par patient, contre {moyenne}), en {annee}",
+          "lecture": "Chaque bulle est un groupe : patients en abscisse, dépense affectée par patient en ordonnée (échelles logarithmiques), surface proportionnelle à la dépense. En bleu, la pathologie la plus coûteuse par patient. Ligne en pointillé : dépense moyenne par personne, c’est-à-dire la dépense totale de la cartographie, soins courants compris, rapportée à ses {personnes} de personnes. Cette moyenne compte chaque personne une fois ; une moyenne des groupes compterait plusieurs fois celles qui ont plusieurs pathologies.",
+          "titre_repli": "Patients et dépense par patient des groupes de la cartographie",
+          "lecture_repli": "Chaque bulle est un groupe : patients en abscisse, dépense affectée par patient en ordonnée (échelles logarithmiques), surface proportionnelle à la dépense.",
+          "mise_en_garde": "Les patients ne sont pas additifs : une personne compte dans chacun de ses groupes. La dépense par patient est la dépense affectée au groupe rapportée à ses patients, et non la dépense totale de ces patients. Soins courants exclus (sans effectif)."
+        },
+        "rapprochement": {
+          "titre": "La cartographie retrouve {part} de l’ONDAM réalisé en {annee}",
+          "lecture": "Cartographie dans le champ de l’ONDAM face à l’ONDAM réalisé ; soins de la cartographie face à la part de la CSBM financée par la Sécurité sociale. Entre parenthèses, l’écart de la cartographie.",
+          "mise_en_garde": "Champs différents : la cartographie ne compte que les dépenses rattachables à un patient ; l’écart est affiché, jamais absorbé."
         }
       },
       "reste_a_charge": {
@@ -410,10 +424,11 @@
           "les soins de longue durée et l’hébergement en établissement (hors CSBM)"
         ],
         "graphique": {
-          "titre": "Primes et reste à charge selon le niveau de vie, en {annee}",
-          "lecture": "Pour chaque dixième de niveau de vie : primes des complémentaires et reste à charge après complémentaire, en part du revenu.",
-          "titre_euros": "Reste à charge par personne, avant et après complémentaire, en {annee}",
-          "titre_dispersion": "Effort total pour la santé des ménages les plus exposés, en {annee}",
+          "titre": "Primes et reste à charge pèsent {max} du revenu au {rang_max} dixième de niveau de vie, {dernier} au dernier, en {annee}",
+          "lecture": "Pour chaque dixième de niveau de vie : reste à charge après complémentaire (en vert) et primes des complémentaires (en gris), en % du revenu.",
+          "titre_euros": "La complémentaire ramène le reste à charge moyen de {avant} à {apres} par personne, en {annee}",
+          "lecture_euros": "Reste à charge par personne et par an, avant complémentaire (après assurance maladie obligatoire) et après complémentaire, par dixième de niveau de vie.",
+          "titre_dispersion": "Les {groupe} des ménages les plus exposés consacrent {valeur} de leur revenu à la santé, {facteur} la moyenne, en {annee}",
           "lecture_dispersion": "Ménages classés par dixième de taux d’effort (financement de l’assurance maladie obligatoire, primes et reste à charge après complémentaire, en part du revenu), et non de niveau de vie.",
           "mise_en_garde": "Données d’une seule année, qui ne suivent pas le choix de l’année du bandeau. Elles viennent d’une microsimulation (Ines-Omar, DREES) au champ plus étroit que la CSBM : ménages ordinaires de métropole, dépenses présentées au remboursement. Elles ne se raccordent pas au reste à charge de la tuile."
         }
@@ -433,8 +448,11 @@
           "le montant des importations en douane, qui couvre tous les usages, réexportations comprises"
         ],
         "graphique": {
-          "titre": "La santé dans la balance commerciale, de {debut} à {fin}",
-          "lecture": "Solde des échanges (exportations moins importations) de produits pharmaceutiques et de dispositifs médicaux, en milliards d’euros ; à droite, le solde de l’ensemble des biens.",
+          "titre": "Depuis {debut}, l’excédent de la pharmacie ({pharmacie} en {fin}) ne couvre plus le déficit des dispositifs médicaux ({dispositifs})",
+          "titre_repli": "Solde des échanges de produits de santé : {sante} en {fin}",
+          "lecture": "Solde des échanges (exportations moins importations) par produit, en milliards d’euros, de {debut} à {fin} ; la ligne relie le solde de l’ensemble des produits de santé.",
+          "titre_total": "À une autre échelle : l’ensemble des biens, {total} en {fin}",
+          "lecture_total": "Solde de l’ensemble des biens, mêmes années ; importations CAF, exportations FAB, hors matériel militaire et données sous le seuil.",
           "mise_en_garde": "Le solde commercial des produits de santé et l’estimation des importations du site ne mesurent pas la même chose : le premier compare des échanges, toutes destinations confondues ; la seconde, la part importée de la consommation française. Un excédent pharmaceutique ne veut pas dire que les médicaments consommés sont produits en France."
         }
       }

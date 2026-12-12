@@ -1203,8 +1203,9 @@
       "titre": "Dépenses des administrations publiques ventilées par fonction en 2025 — tableau 3.301 « Dépenses des administrations publiques (S13) ventilées par fonction »",
       "edition": "Comptes nationaux annuels base 2020, Insee Résultats du 3 décembre 2026 : 2025 provisoire, 2024 semi-définitif",
       "url": "https://www.insee.fr/fr/statistiques/8988847",
-      "date_consultation": "2026-12-11",
-      "note": "Fichier T_3301_fr.xlsx, feuille T_3301, opération OTE (total des dépenses), fonctions de niveau 1 ; dépenses consolidées. Extrait dans sources/insee/ (voir LISEZMOI). Licence Ouverte 2.0."
+      "date_consultation": "2026-12-12",
+      "consultations": ["2026-12-11", "2026-12-12"],
+      "note": "Fichier T_3301_fr.xlsx, feuille T_3301, opération OTE (total des dépenses), fonctions de niveau 1, et de niveau 2 pour la santé et la protection sociale ; dépenses consolidées. Extrait dans sources/insee/ (voir LISEZMOI). Licence Ouverte 2.0."
     },
     "drees_cns2026_panorama": {
       "libelle": "DREES — Les dépenses de santé en 2025, édition 2026 (panorama) : annexe 1 et fiche 29",
