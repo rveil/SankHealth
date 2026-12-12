@@ -177,11 +177,11 @@
         "sources": ["douanes", "leem", "snitem"]
       },
       "prelevements": {
-        "texte": "Cotisations patronales sur les salaires versés, cotisations et contributions sociales personnelles des professionnels libéraux, impôts et taxes nets de subventions (taxe sur les salaires, cotisation foncière des entreprises…) ; pour les cliniques, les impôts sur les bénéfices sont rangés avec les impôts et taxes. Les salaires sont comptés bruts : les cotisations salariales et la CSG des salariés sont comprises dans les salaires, et non ici. Pour les hôpitaux publics et les ESPIC, les impôts et taxes (taxe sur les salaires comprise) ne sont publiés qu’avec les autres charges : ils sont comptés dans « Amortissements, résultat », et seules les cotisations patronales figurent ici. Flux qui retourne en partie au financement du système.",
+        "texte": "Cotisations patronales sur les salaires versés, cotisations et contributions sociales personnelles des professionnels libéraux, impôts et taxes nets de subventions (taxe sur les salaires, cotisation foncière des entreprises…) ; pour les cliniques, les impôts sur les bénéfices sont rangés avec les impôts et taxes. Les salaires sont comptés bruts : les cotisations salariales et la CSG des salariés sont comprises dans les salaires, et non ici. Pour les hôpitaux publics et les ESPIC, les comptes de la santé ne publient les impôts et taxes (taxe sur les salaires surtout) qu’avec les autres charges : leur part est estimée d’après les comptes des hôpitaux publics. Flux qui retourne en partie au financement du système.",
         "sources": ["insee_esane_2023", "drees_es2025_cliniques", "drees_es2026_conso"]
       },
       "autres": {
-        "texte": "Amortissements et provisions (consommation de capital fixe pour le secteur public), frais financiers des libéraux, résultat des cliniques et des grossistes, autres charges et reliquats non détaillés par les sources, dont les impôts et taxes des hôpitaux publics et des ESPIC, publiés avec leurs autres charges.",
+        "texte": "Amortissements et provisions (consommation de capital fixe pour le secteur public), frais financiers des libéraux, résultat des cliniques et des grossistes, autres charges et reliquats non détaillés par les sources, dont les autres charges des hôpitaux publics et des ESPIC (hors impôts et taxes, comptés en prélèvements obligatoires).",
         "sources": ["drees_es2026_conso", "drees_es2025_cliniques", "insee_esane_2023"]
       }
     },

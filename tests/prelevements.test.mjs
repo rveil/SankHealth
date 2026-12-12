@@ -3,6 +3,11 @@
 // des libéraux et impôts et taxes, sans nouvelle donnée ni nouveau taux. Le
 // total reste identique, profil par profil et année par année : la référence
 // est figée dans tests/reference/prelevements-0.50.json.
+//
+// Seul ajout ensuite : la part d'impôts et taxes du secteur public hospitalier
+// (profil « etab_public »), estimée d'après la taxe sur les salaires des
+// hôpitaux publics (IGAS-IGF 2025) et prise sur « Résultat et autres
+// charges » : le poste des comptes de la santé est partagé, son total inchangé.
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -15,6 +20,13 @@ const E = donnees.emploi;
 const REF = lireJson('tests/reference/prelevements-0.50.json');
 const PO = ['cot_employeurs', 'cot_liberaux', 'impots_production'];
 const TOL = 1e-6;
+// part du poste « impôts nets de subventions et autres charges » (comptes de
+// la santé) dans le profil « etab_public », toute en « autres » jusqu'à la 0.51.0
+const POSTE_IMPOTS_AUTRES = 0.06284;
+const PUBLIC = E.profils.find(p => p.id === 'etab_public');
+const TRANSFERT = PUBLIC.composantes.find(c => c.source === 'igas_igf_2025_hopitaux');
+// part transférée vers les prélèvements, par profil
+const transfert = p => (p === PUBLIC ? TRANSFERT.valeurs.impots_production : 0);
 
 test('la famille « prelevements » compte trois destinations, et la destination unique a disparu', () => {
   const membres = E.destinations.filter(d => d.famille === 'prelevements').map(d => d.id);
@@ -30,8 +42,22 @@ test('part des prélèvements de chaque profil d’emploi inchangée', () => {
   assert.deepEqual(E.profils.map(p => p.id).sort(), Object.keys(REF.profils).sort());
   for (const p of E.profils) {
     const total = p.composantes.reduce((s, c) => s + PO.reduce((t, k) => t + ((c.valeurs || {})[k] || 0), 0), 0);
-    assert.ok(Math.abs(total - REF.profils[p.id]) < 1e-9, `${p.id} : ${total} au lieu de ${REF.profils[p.id]}`);
+    assert.ok(Math.abs(total - transfert(p) - REF.profils[p.id]) < 1e-9, `${p.id} : ${total} au lieu de ${REF.profils[p.id]}`);
   }
+});
+
+test('secteur public hospitalier : la part d’impôts et taxes est prise sur le poste des comptes de la santé, sans en changer le total', () => {
+  assert.ok(TRANSFERT, 'composante IGAS-IGF absente');
+  assert.equal(TRANSFERT.statut, 'estime');
+  assert.deepEqual(Object.keys(TRANSFERT.valeurs).sort(), ['autres', 'impots_production']);
+  assert.ok(Math.abs(TRANSFERT.valeurs.impots_production + TRANSFERT.valeurs.autres - POSTE_IMPOTS_AUTRES) < 1e-9);
+  assert.ok(TRANSFERT.valeurs.impots_production > 0 && TRANSFERT.valeurs.autres >= 0);
+  // aucune autre composante du profil ne porte « autres » ni « impots_production »
+  const ailleurs = PUBLIC.composantes.filter(c => c !== TRANSFERT && c.valeurs && ('autres' in c.valeurs || 'impots_production' in c.valeurs));
+  assert.equal(ailleurs.length, 0);
+  // bornes croisées : ce qui va à l'un manque à l'autre
+  const [ib, ih] = TRANSFERT.fourchette.impots_production, [ab, ah] = TRANSFERT.fourchette.autres;
+  assert.ok(Math.abs(ib + ah - POSTE_IMPOTS_AUTRES) < 2e-6 && Math.abs(ih + ab - POSTE_IMPOTS_AUTRES) < 2e-6);
 });
 
 test('chaque composante borne ses nouvelles clés comme l’ancienne', () => {
@@ -44,19 +70,25 @@ test('chaque composante borne ses nouvelles clés comme l’ancienne', () => {
   }
 });
 
-test('montants des prélèvements inchangés, année par année, pour le regroupement et chaque offreur', () => {
+test('montants des prélèvements inchangés, année par année, hors impôts et taxes du secteur public hospitalier', () => {
   assert.deepEqual(ANNEES.map(String), Object.keys(REF.annees));
   for (const y of ANNEES) {
     const r = REF.annees[y];
     const ga = modele.buildGraph(y, { perimetre: 'csbm', detailFin: false, detailOff: false, detailDest: false });
-    assert.ok(Math.abs(ga.nodes.agg_prelev.value - r.agg_prelev) < TOL, `${y} : regroupement`);
     const g = modele.buildGraph(y, { perimetre: 'csbm', detailFin: false, detailOff: true, detailDest: true, intermediaires: true });
+    // flux d'impôts et taxes des offreurs du secteur public hospitalier : seul ajout
+    let ajout = 0;
     const par = {};
-    for (const l of g.links) if (PO.includes(l.b)) par[l.a] = (par[l.a] || 0) + l.value;
+    for (const l of g.links) if (PO.includes(l.b)) {
+      if (l.b === 'impots_production' && PUBLIC.applique_a.includes(l.a)) { ajout += l.value; continue; }
+      par[l.a] = (par[l.a] || 0) + l.value;
+    }
+    assert.ok(ajout > 0, `${y} : impôts et taxes du secteur public`);
+    assert.ok(Math.abs(ga.nodes.agg_prelev.value - ajout - r.agg_prelev) < TOL, `${y} : regroupement`);
     assert.deepEqual(Object.keys(par).sort(), Object.keys(r.par_bloc).sort(), `${y} : blocs`);
     for (const [id, v] of Object.entries(r.par_bloc)) assert.ok(Math.abs(par[id] - v) < TOL, `${y} ${id} : ${par[id]} au lieu de ${v}`);
     const somme = PO.reduce((s, k) => s + (g.nodes[k] ? g.nodes[k].value : 0), 0);
-    assert.ok(Math.abs(somme - r.agg_prelev) < TOL, `${y} : somme des trois destinations`);
+    assert.ok(Math.abs(somme - ajout - r.agg_prelev) < TOL, `${y} : somme des trois destinations`);
   }
 });
 

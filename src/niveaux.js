@@ -267,6 +267,8 @@ export function creerNiveaux(donnees, M) {
   // Détail d'un nœud de la colonne des offreurs (« Détailler ») :
   // { ids (types d'une famille) | parentMembres (offreur dont les membres
   // remplacent le nœud), libelle }, ou null. Pas de niveau 2 en ONDAM.
+  // Colonne des destinations (CSBM) : { destinations, libelle } pour une
+  // famille de plusieurs destinations, décomposée au zoom.
   // Colonne des financeurs (version 0.26.0, CSBM seulement) : { financeur,
   // libelle } pour un financeur qui a des composantes dans les données.
   function detailDe(id, perimetre = 'csbm') {
@@ -280,6 +282,11 @@ export function creerNiveaux(donnees, M) {
       return null;
     }
     if (estOffreur(id) && aMembres(id)) return { parentMembres: id, libelle: GROUPES[id].libelle };
+    // famille de destinations (CSBM, seul périmètre qui en a) : ses destinations
+    if (M.AGG_DEST.some(d => d.id === id)) {
+      const ds = destinationsDe(id);
+      return perimetre === 'csbm' && ds.length > 1 ? { destinations: ds, libelle: 'par destination' } : null;
+    }
     return null;
   }
 
