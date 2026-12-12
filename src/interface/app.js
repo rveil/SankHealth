@@ -24,11 +24,11 @@ import { TableauFlux } from './tableau.js';
 import { Explorer } from './explorer.js';
 import { CarteParcours, Repere, lancerDemo, quitterLecture, avancer, lectureCourante, etapeDeLaDemo, fenetreFlottante, ouverturesDeLEtat } from './parcours.js';
 import { Aide } from './aide.js';
+import { Puce, VoletAffichage, VoletFiltres, modesCouleur, DETAILS, FILTRES_FINANCEUR, FILTRES_DESTINATION } from './volets.js';
 import { suivreLaPile, appliquerCran, retourDeLaFiche, retour as retourPile } from './pile.js';
 import { etatDeLAdresse, restaurerLAdresse, completerLAdresse, suivreLAdresse, adresseVue } from './adresse.js';
 import { FenetreColonne } from './arborescence.js';
 import { NEUTRE } from './couleurs.js';
-import { encreSur } from './contraste.js';
 import { svgAutonome, pngDepuisSvg, telecharger } from './export-image.js';
 import { fmt, fmtFourchette, pct, dateLongue, fmtEcart, pctEcart } from '../format.js';
 import { gabarit } from '../donnees.js';
@@ -56,11 +56,6 @@ import { TITRE as TITRE_SITE, citer } from '../documentation/citation.js';
 import { tuilePathologies, bandeauPathologies, anneeAffichee, ligneSourcesPathologies, PART_DE as PART_PATHOLOGIES } from '../pathologies-vue.js';
 
 const DETAIL_VIDE = { fin: false, off: false, dest: false };
-const MODES_COULEUR = [
-  { id: 'neutre', label: 'Neutre', desc: 'Flux de couleur neutre' },
-  { id: 'amont', label: 'Amont', desc: "La couleur du flux = celle du nœud d'origine" },
-  { id: 'aval', label: 'Aval', desc: 'La couleur du flux = celle du nœud de destination' },
-];
 // Légende des couleurs d'écart (comparaison d'années). Le seuil de stabilité est lu dans src/differentiel.js.
 const LIBELLES_ECART = {
   plus: 'Croît plus vite que l’ensemble',
@@ -68,18 +63,6 @@ const LIBELLES_ECART = {
   comme: `Comme l’ensemble (à moins de ${(100 * SEUIL_COMME_ENSEMBLE).toFixed(0)} point près)`,
   aval: 'Aval grisé : écart mécanique',
 };
-// Vue « Pathologies » (version 0.46.0, décision de l'auteur) : par défaut, la
-// couleur d'un flux est celle de son grand poste (soins de ville,
-// hospitalisations, prestations en espèces) ; « Amont » et « Aval » restent proposés.
-const MODES_COULEUR_PATHOLOGIES = [
-  { id: 'neutre', label: 'Grand poste', desc: 'La couleur du flux = celle de son grand poste (soins de ville, hospitalisations, prestations en espèces)' },
-  ...MODES_COULEUR.slice(1),
-];
-const modesCouleur = perimetre => (perimetre === 'pathologies' ? MODES_COULEUR_PATHOLOGIES : MODES_COULEUR);
-const HABILLAGES = [['sobre', 'Sobre'], ['editorial', 'Éditorial']];
-const DETAILS = [['fin', 'Financeurs'], ['off', 'Offreurs de soins'], ['dest', 'Destinations']];
-const FILTRES_FINANCEUR = [['', 'Tous'], ['secu', 'AMO + État'], ['amc', 'AMC'], ['menages', 'Ménages']];
-const FILTRES_DESTINATION = [['', 'Tous'], ['salaires', 'Salaires'], ['revenus', 'Revenus libéraux'], ['charges', 'Charges externes'], ['biens', 'Biens & imports'], ['prelevements', 'Prélèvements']];
 const ESPACE = ' ';
 // Mode présentation : les textes du diagramme sont agrandis de ce facteur.
 const AGRANDISSEMENT = 1.35;
@@ -88,20 +71,6 @@ const ZOOM_MIN = 0.4, ZOOM_MAX = 4;
 const borner = z => Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, z));
 const SAISIE = /^(INPUT|SELECT|TEXTAREA)$/;
 const mouvementReduit = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-function Puce({ label, actif, accent, desactive, onClick }) {
-  // encre calculée pour les accents en couleur fixe ; sinon celle de l'habillage
-  const encre = accent && accent[0] === '#' ? `; --puce-encre: ${encreSur(accent)}` : '';
-  return html`<button type="button" class="hf-puce" aria-pressed=${actif ? 'true' : 'false'} disabled=${!!desactive}
-    style=${actif && accent ? `--puce-accent: ${accent}${encre}` : ''} onClick=${onClick}>${label}</button>`;
-}
-
-// Groupe de réglages : titre et puces, annoncés ensemble.
-function Groupe({ id, titre, classe, children }) {
-  return html`<div class="hf-groupe" role="group" aria-labelledby=${id}>
-    <span class="hf-groupe-titre" id=${id}>${titre}</span><div class=${'hf-puces' + (classe ? ' ' + classe : '')}>${children}</div>
-  </div>`;
-}
 
 export class App extends Component {
   constructor(props) {
@@ -910,18 +879,7 @@ export class App extends Component {
 
     // Réglages
     const annees = Object.keys(M.YEARS).map(y => html`<${Puce} label=${y} actif=${String(S.year) === y} onClick=${set({ year: +y, yOver: {}, comparer: comparaisonPossible(M, S.perimetre, +y, S.comparer) ? S.comparer : null })} />`);
-    const habillages = HABILLAGES.map(([k, l]) => html`<${Puce} label=${l} actif=${S.theme === k} onClick=${set({ theme: k })} />`);
-    const couleurs = modesCouleur(S.perimetre).map(m => html`<${Puce} label=${m.label} actif=${S.colorMode === m.id} accent="var(--accent)" onClick=${set({ colorMode: m.id })} />`);
-    const detailActif = S.perimetre === 'csbm';
-    const details = DETAILS.map(([k, l]) => html`<${Puce} label=${l} actif=${detailActif && S.detail[k]} accent="var(--accent)" desactive=${!detailActif}
-      onClick=${() => this.setState({ detail: { ...S.detail, [k]: !S.detail[k] }, yOver: {}, hoverNode: null })} />`);
     const pathos = S.perimetre === 'pathologies';
-    const finInactif = S.perimetre === 'ondam' || pathos;
-    const financeurs = FILTRES_FINANCEUR.map(([k, l]) => html`<${Puce} label=${l} actif=${!finInactif && S.activeFin === (k || null)}
-      accent=${k ? (M.FINANCEURS.find(f => f.id === k) || {}).color : null} desactive=${finInactif} onClick=${() => this.filtrer('fin', { activeFin: k || null })} />`);
-    const destInactif = S.perimetre !== 'csbm';
-    const destinations = FILTRES_DESTINATION.map(([k, l]) => html`<${Puce} label=${l} actif=${!destInactif && S.activeGroup === (k || null)}
-      accent=${k ? M.GROUPS[k].color : null} desactive=${destInactif} onClick=${() => this.filtrer('dest', { activeGroup: k || null })} />`);
 
     // Périmètres : les trois agrégats, avec leur montant, sont le sélecteur ;
     // depuis la version 0.46.0, une quatrième tuile ouvre la vue « Pathologies »
@@ -1013,7 +971,7 @@ export class App extends Component {
     if (S.comparer != null) etiquettes.push({ cle: 'comp', lib: 'Comparé à ' + S.comparer, retirer: { comparer: null } });
     // réglages de chaque volet qui diffèrent de la vue par défaut
     const nFiltres = etiquettes.filter(e => e.cle !== 'comp').length;
-    const nAffichage = (S.comparer != null ? 1 : 0) + (S.colorMode !== 'neutre' ? 1 : 0) + (detailActif ? DETAILS.filter(([k]) => S.detail[k]).length : 0);
+    const nAffichage = (S.comparer != null ? 1 : 0) + (S.colorMode !== 'neutre' ? 1 : 0) + (S.perimetre === 'csbm' ? DETAILS.filter(([k]) => S.detail[k]).length : 0);
     const pluriel = n => (n > 1 ? 's' : '');
     // bouton d'un volet : libellé, nombre de réglages modifiés
     const replier = (cle, id, libelle, n, compte) => html`<button type="button" class="hf-outil hf-replier" aria-expanded=${S[cle] ? 'true' : 'false'} aria-controls=${id}
@@ -1105,33 +1063,8 @@ export class App extends Component {
           </div>
         </div>
 
-        <section class="hf-reglages" id="hf-affichage" aria-label="Affichage" hidden=${!S.voletAffichage}>
-          <div class="hf-barre">
-            <${Groupe} id="hf-g-details" titre="Détails">${details}<//>
-            <${Groupe} id="hf-g-couleurs" titre="Couleurs" classe="retour">${couleurs}<//>
-            <div class="hf-groupe">
-              <label class="hf-groupe-titre" for="hf-comparer">Comparer à</label>
-              <select class="hf-select" id="hf-comparer" value=${S.comparer == null ? '' : String(S.comparer)} onChange=${e => this.setState({ comparer: e.target.value ? +e.target.value : null })}>
-                <option value="">aucune année</option>
-                ${(pathos ? M.PATHOLOGIES.annees().map(String) : Object.keys(M.YEARS)).filter(y => +y !== +this.anneeVue()).map(y => html`<option value=${y}>${y}</option>`)}
-              </select>
-            </div>
-            <${Groupe} id="hf-g-style" titre="Style">${habillages}<//>
-          </div>
-        </section>
-        <section class="hf-reglages" id="hf-filtres" aria-label="Filtres" hidden=${!S.voletFiltres}>
-          <div class="hf-barre filtres">
-            <${Groupe} id="hf-g-financeur" titre="Financeur" classe="retour">${financeurs}<//>
-            <${Groupe} id="hf-g-destination" titre="Destination" classe="retour">${destinations}<//>
-            <div class="hf-groupe">
-              <label class="hf-groupe-titre" for="hf-profession">Profession</label>
-              <select class="hf-select" id="hf-profession" value=${S.profession} disabled=${pathos} onChange=${e => this.filtrer('prof', { profession: e.target.value })}>
-                <option value="">Toutes les professions</option>
-                ${M.PROFESSIONS.map(p => html`<option value=${p.id}>${p.label}</option>`)}
-              </select>
-            </div>
-          </div>
-        </section>
+        <${VoletAffichage} app=${this} />
+        <${VoletFiltres} app=${this} />
 
         ${bandeau ? html`<div class=${'hf-bandeau' + (pathos ? ' hf-champ' : '')} data-bandeau=${pathos ? 'pathologies' : null}><strong>${bandeau.titre}</strong> · ${bandeau.note}
           ${bandeau.decalage ? html` <strong class="hf-decalage" role="status">${bandeau.decalage}</strong>` : null}
