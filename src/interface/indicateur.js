@@ -14,11 +14,13 @@ import { LIBELLES_STATUT, provenance } from '../statut.js';
 import { gabarit } from '../donnees.js';
 import {
   tuileDuPanneau, AGREGATS, ligneContexte, emboitement, serieCsbm, depensesPubliques, comparaisonInternationale,
-  resteAChargeDeciles, balanceSante, points, evolutionOndam,
+  resteAChargeDeciles, balanceSante, points, evolutionOndam, messageCsbm, messageEmboitement, messageCofog,
+  messageInternational, messagesDeciles, messageBalance, groupesPathologies, bullesPathologies,
 } from '../contexte.js';
 import { tuilePathologies, rapprochement, SOURCES as SOURCES_PATHOLOGIES } from '../pathologies-vue.js';
 import {
   SchemaEmboitement, GraphiqueCsbm, TreemapDepenses, BarresPays, GraphiquesDeciles, GraphiqueBalance, GraphiqueRapprochement,
+  TreemapPathologies, BullesPathologies,
 } from './graphiques-contexte.js';
 
 const pastille = statut => statut ? html`<span class=${'hf-statut ' + statut}>${LIBELLES_STATUT[statut]}</span>` : null;
@@ -54,8 +56,8 @@ export function contenuIndicateur(app, tuile) {
     c.decalee = p.decalee;
     c.provisoire = false;
     c.statut = 'officiel';
-    const rap = rapprochement(M, D, S.year);
-    c.graphique = rap ? { r: rap.r, annee: rap.annee } : null;
+    const rap = rapprochement(M, D, S.year), P = M.PATHOLOGIES.donnees;
+    c.graphique = { r: rap ? rap.r : null, annee: p.annee, groupes: groupesPathologies(P, p.annee), bulles: bullesPathologies(P, p.annee), grandsPostes: P.grands_postes };
     c.sources.push(...SOURCES_PATHOLOGIES, A.ondam.source, 'drees_cns');
   } else if (tuile === 'reste_a_charge') {
     c.titre = t.titre;
@@ -85,15 +87,20 @@ export function FenetreIndicateur({ app, fermer }) {
   if (!c) return null;
   const t = c.textes, titreId = 'hf-indicateur-titre';
   const g = c.graphique, gt = t.graphique;
+  // graphique propre à la tuile, avec son titre-message (calculé), puis le schéma commun des agrégats
   let graphique = null;
   if (g && tuile === 'csbm') {
     const rac = g.lignes.find(l => String(l.annee) === String(S.year));
-    graphique = html`<${GraphiqueCsbm} s=${g} annee=${S.year} textes=${{ ...gt, mise_en_garde: gabarit(gt.mise_en_garde, { rac_part: rac ? points(100 * rac.racPart) : '', annee: S.year }) }} />`;
-  } else if (g && tuile === 'ondam') graphique = html`<${TreemapDepenses} d=${g} textes=${gt} />`;
-  else if (g && tuile === 'dcsi') graphique = html`<${BarresPays} c=${g} textes=${gt} />`;
-  else if (g && tuile === 'reste_a_charge') graphique = html`<${GraphiquesDeciles} r=${g} textes=${gt} />`;
-  else if (g && tuile === 'importations') graphique = html`<${GraphiqueBalance} b=${g} annee=${S.year} textes=${gt} />`;
-  else if (g && tuile === 'pathologies') graphique = html`<${GraphiqueRapprochement} r=${g.r} annee=${g.annee} textes=${gt} />`;
+    graphique = html`<${GraphiqueCsbm} s=${g} annee=${S.year} message=${messageCsbm(g, S.year)} textes=${{ ...gt, mise_en_garde: gabarit(gt.mise_en_garde, { rac_part: rac ? points(100 * rac.racPart) : '', annee: S.year }) }} />`;
+  } else if (g && tuile === 'ondam') graphique = html`<${TreemapDepenses} d=${g} textes=${gt} message=${messageCofog(g)} />`;
+  else if (g && tuile === 'dcsi') graphique = html`<${BarresPays} c=${g} textes=${gt} message=${messageInternational(g)} />`;
+  else if (g && tuile === 'reste_a_charge') graphique = html`<${GraphiquesDeciles} r=${g} textes=${gt} messages=${messagesDeciles(g)} />`;
+  else if (g && tuile === 'importations') graphique = html`<${GraphiqueBalance} b=${g} annee=${S.year} textes=${gt} message=${messageBalance(g)} />`;
+  else if (g && tuile === 'pathologies') {
+    graphique = html`<${TreemapPathologies} g=${g.groupes} grandsPostes=${g.grandsPostes} textes=${gt} />
+      <${BullesPathologies} b=${g.bulles} textes=${t.bulles} />
+      ${g.r ? html`<${GraphiqueRapprochement} r=${g.r} annee=${g.annee} textes=${t.rapprochement} />` : null}`;
+  }
 
   return html`<${Fenetre} titreId=${titreId} classe="large hf-indicateur-fenetre" fermer=${fermer}>
       <div class="tete">
@@ -131,8 +138,8 @@ export function FenetreIndicateur({ app, fermer }) {
           <div><div class="rubrique">Comprend</div><ul>${t.comprend.map(x => html`<li key=${x}>${x}</li>`)}</ul></div>
           <div><div class="rubrique">Ne comprend pas</div><ul>${t.ne_comprend_pas.map(x => html`<li key=${x}>${x}</li>`)}</ul></div>
         </div>
-        ${c.emboitement ? html`<${SchemaEmboitement} e=${c.emboitement} textes=${c.schema} />` : null}
         ${graphique}
+        ${c.emboitement ? html`<${SchemaEmboitement} e=${c.emboitement} textes=${c.schema} message=${messageEmboitement(c.emboitement)} />` : null}
         ${t.licence ? html`<p class="hf-graphique-note hf-licence">${t.licence}</p>` : null}
         <div class="rubrique">Sources</div>
         <div class="sources">

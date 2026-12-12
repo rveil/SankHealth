@@ -10,6 +10,7 @@ import { ratios } from './perspective.js';
 import { provenance, combiner } from './statut.js';
 import { fmt, fmtEuros } from './format.js';
 import { PANNEAUX_INFO } from './etat.js';
+import { racines, montantGroupe, montantsParGrandPoste, patientsGroupe } from './pathologies.js';
 
 const ESPACE = '\u00a0';
 export const PREFIXE_INFO = 'info-';
@@ -170,7 +171,8 @@ export function squarifier(elements, largeur, hauteur) {
   if (!total) return surfaceNulle;
   const k = largeur * hauteur / total;
   const sortie = [];
-  let reste = positifs.sort((a, b) => b.valeur - a.valeur);
+  // un élément marqué « dernier » (tuile « Autres ») est posé en fin de lecture, en bas à droite
+  let reste = positifs.sort((a, b) => (a.dernier ? 1 : 0) - (b.dernier ? 1 : 0) || b.valeur - a.valeur);
   let x = 0, y = 0, w = largeur, h = hauteur;
   const pire = (rangee, cote) => {
     const s = rangee.reduce((t, e) => t + e.valeur * k, 0);
@@ -206,7 +208,11 @@ export function depensesPubliques(modele, donnees, annee) {
   return {
     annee: +a, decalee: a !== String(annee), total: v.total, provisoire: (enr.provisoires || []).includes(a),
     fonctions: X.fonctions.map(f => ({ ...f, valeur: v[f.id], part: v[f.id] / v.total })),
-    sante: v.GF07, ondam: Y ? Y.ondam : null, prov: provenance(enr),
+    // niveau 2 de la santé et de la protection sociale (version 0.49.0), s'il est publié pour l'année
+    sousFonctions: X.depenses_niveau2 && X.depenses_niveau2.par_annee[a]
+      ? X.sous_fonctions.map(f => ({ ...f, valeur: X.depenses_niveau2.par_annee[a][f.id], part: X.depenses_niveau2.par_annee[a][f.id] / v.total }))
+      : [],
+    sante: v.GF07, ondam: Y ? Y.ondam : null, prov: X.depenses_niveau2 ? combiner(provenance(enr), provenance(X.depenses_niveau2)) : provenance(enr),
     sources: [enr.source, Y ? donnees.agregats.annees[a].ondam.source : null].filter(Boolean),
   };
 }
@@ -276,3 +282,236 @@ export function balanceSante(donnees) {
 
 // Montant d'un segment, pour les étiquettes du schéma.
 export const montant = v => fmt(v);
+
+// ---- Langage commun des graphiques (version 0.49.0) --------------------------
+// Chaque graphique des fenêtres « i » porte un titre qui énonce son message
+// clé, calculé ici à partir des données (gabarits de data/textes.json, sans
+// chiffre écrit à la main), et une mise en page « lisible » : pas de tuile ni
+// de segment sans libellé ; ce qui ne tient pas est regroupé ou annoté.
+
+// Proportion en « euros sur 10 » : 0,786 → « près de 8 euros sur 10 ».
+export function surDix(part) {
+  const n = Math.round(10 * part), d = 10 * part - n;
+  return (Math.abs(d) < 0.05 ? '' : d < 0 ? 'près de ' : 'plus de ') + `${n} euros sur 10`;
+}
+// Rang ordinal (« 1er », « 2e ») ; l'interface met la marque en exposant.
+export const rang = n => (n === 1 ? '1er' : `${n}e`);
+// Rapport arrondi, en toutes lettres pour « deux » et « trois » : 2,03 → « deux fois ».
+export function fois(r) {
+  const a = Math.round(r * 10) / 10;
+  if (Math.abs(a - Math.round(a)) < 0.05) return ({ 2: 'deux', 3: 'trois', 4: 'quatre' }[Math.round(a)] || String(Math.round(a))) + ' fois';
+  return a.toFixed(1).replace('.', ',') + ' fois';
+}
+// Première lettre en minuscule, sauf sigle (« VIH », « ALD »).
+export const minuscule = t => (/^[A-Z]{2}/.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1));
+export const majuscule = t => t.charAt(0).toUpperCase() + t.slice(1);
+// Remplit un gabarit « {cle} » ; une clé absente laisse le gabarit tel quel (repéré par les tests).
+export const remplir = (g, v) => g.replace(/\{(\w+)\}/g, (m, k) => (v[k] != null ? String(v[k]) : m));
+
+// Largeur estimée d'un texte (Public Sans), en pixels : sert à décider si un
+// libellé tient dans sa tuile ou son segment.
+export const largeurTexte = (t, taille = 11.5, gras = false) => String(t).length * taille * (gras ? 0.62 : 0.56);
+
+// Coupe un nom en une ou deux lignes de largeur au plus `largeur` ; null si
+// un mot est trop long ou s'il faut plus de deux lignes.
+export function couper(nom, largeur, taille = 11.5, gras = true, max = 2) {
+  const lignes = [];
+  for (const mot of String(nom).split(' ')) {
+    const l = lignes.length ? `${lignes[lignes.length - 1]} ${mot}` : null;
+    if (l && largeurTexte(l, taille, gras) <= largeur) lignes[lignes.length - 1] = l;
+    else if (largeurTexte(mot, taille, gras) <= largeur) lignes.push(mot);
+    else return null;
+  }
+  return lignes.length <= max ? lignes : null;
+}
+
+// Étiquette d'une tuile : le nom (sur une ou deux lignes) puis le montant ;
+// sinon nom et montant sur une ligne ; sinon rien (la tuile sera regroupée).
+// `noms` : du plus long au plus court. La dernière ligne d'une étiquette de
+// plusieurs lignes est le montant.
+export const PAS_LIGNE = 14;
+export function etiquetteTuile(t, noms, montant) {
+  const PAD = 10;
+  for (const nom of noms) {
+    const lignes = couper(nom, t.w - PAD);
+    if (lignes && t.h >= 8 + PAS_LIGNE * (lignes.length + 1) && largeurTexte(montant, 11) + PAD <= t.w) return [...lignes, montant];
+  }
+  for (const nom of noms) {
+    if (t.h >= 19 && largeurTexte(`${nom} ${montant}`, 11.5, true) + PAD <= t.w) return [`${nom} ${montant}`];
+  }
+  return null;
+}
+
+// Treemap lisible, à un ou deux niveaux, dans un rectangle L × H.
+// `elements` : [{ id, valeur, noms: [long, court], enfants?: [...] }] ; un
+// élément à enfants est dessiné avec un bandeau de titre et ses enfants dedans.
+// Les éléments dont le libellé ne tient pas sont regroupés, du plus petit au
+// plus grand, dans une tuile « autres » (libellé fourni), jusqu'à ce que toutes
+// les tuiles soient étiquetées. Renvoie la liste à plat des tuiles dessinées :
+// { id, niveau, parent, x, y, w, h, valeur, etiquette, membres? }.
+export function treemapLisible(elements, L, H, { montant, autres, entete = 20, marge = 3, parent = null, niveau = 1 }) {
+  let garde = elements.filter(e => e.valeur > 0), regroupes = [];
+  const tuileAutres = () => {
+    if (!regroupes.length) return [];
+    if (regroupes.length === 1) return [regroupes[0]];
+    const v = regroupes.reduce((s, e) => s + e.valeur, 0);
+    return [{ id: (parent || 'racine') + '-autres', valeur: v, noms: autres(regroupes, parent), membres: regroupes, autres: true, dernier: true }];
+  };
+  const poser = () => squarifier([...garde, ...tuileAutres()].map(e => ({ ...e })), L, H);
+  const muettesDe = poses => poses.filter(t => !(t.enfants && t.enfants.length) && !etiquetteTuile(t, t.noms, montant(t.valeur)));
+  for (let essai = 0; essai <= elements.length; essai++) {
+    let poses = poser();
+    const muettes = muettesDe(poses);
+    if (!muettes.length || garde.filter(e => !(e.enfants && e.enfants.length)).length === 0) {
+      // second passage : un élément regroupé qui tiendrait de nouveau seul en ressort,
+      // du plus grand au plus petit (la mise en page dépend de l'ordre des retraits)
+      if (!muettes.length) {
+        for (const e of regroupes.slice().sort((a, b) => b.valeur - a.valeur)) {
+          const avant = [garde, regroupes];
+          garde = [...garde, e]; regroupes = regroupes.filter(x => x !== e);
+          const essaiPoses = poser();
+          if (muettesDe(essaiPoses).length) [garde, regroupes] = avant;
+          else poses = essaiPoses;
+        }
+      }
+      return poses.flatMap(t => {
+        const base = { id: t.id, niveau, parent, x: t.x, y: t.y, w: t.w, h: t.h, valeur: t.valeur, source: t, membres: t.membres || null };
+        if (!(t.enfants && t.enfants.length)) return [{ ...base, etiquette: etiquetteTuile(t, t.noms, montant(t.valeur)) }];
+        // élément à enfants : bandeau de titre, puis les enfants dans le reste
+        const titre = [`${t.noms[0]} · ${montant(t.valeur)}`, `${t.noms[t.noms.length - 1]} · ${montant(t.valeur)}`, t.noms[t.noms.length - 1]]
+          .find(x => largeurTexte(x, 11.5, true) + 10 <= t.w) || null;
+        const dedans = treemapLisible(t.enfants, Math.max(t.w - 2 * marge, 1), Math.max(t.h - entete - marge, 1), { montant, autres, entete, marge, parent: t.id, niveau: niveau + 1 })
+          .map(e => ({ ...e, x: e.x + t.x + marge, y: e.y + t.y + entete }));
+        return [{ ...base, groupe: true, etiquette: titre ? [titre] : null }, ...dedans];
+      });
+    }
+    // la plus petite tuile muette rejoint « autres » ; si seule « autres » est
+    // muette, le plus petit élément restant la rejoint
+    const feuilles = garde.filter(e => !(e.enfants && e.enfants.length)).sort((a, b) => a.valeur - b.valeur);
+    const muetteGardee = feuilles.find(e => muettes.some(m => m.id === e.id));
+    const sortant = muetteGardee || feuilles[0];
+    regroupes = [...regroupes, sortant];
+    garde = garde.filter(e => e !== sortant);
+  }
+  return [];
+}
+
+// Découpe d'une tuile en bandes proportionnelles (le long de son grand côté).
+export function trancher(t, parts) {
+  const total = parts.reduce((s, p) => s + Math.max(p.valeur, 0), 0) || 1;
+  let pos = 0;
+  return parts.map(p => {
+    const f = Math.max(p.valeur, 0) / total;
+    const b = t.w >= t.h ? { x: t.x + pos * t.w, y: t.y, w: f * t.w, h: t.h } : { x: t.x, y: t.y + pos * t.h, w: t.w, h: f * t.h };
+    pos += f;
+    return { ...p, ...b };
+  });
+}
+
+// ---- Messages des graphiques ---------------------------------------------------
+
+// CSBM : part de la Sécurité sociale dans le financement de l'année.
+export function messageCsbm(serie, annee) {
+  const l = serie.lignes.find(x => String(x.annee) === String(annee)) || serie.lignes[serie.lignes.length - 1];
+  const part = l.valeurs.amo / l.total;
+  return { annee: l.annee, part, proportion: surDix(part), part_texte: points(100 * part) };
+}
+
+// Emboîtement : partie commune de la CSBM et de l'ONDAM.
+export function messageEmboitement(e) {
+  const b = id => e.barres.find(x => x.id === id);
+  return { commun: fmt(e.commun), annee: e.annee, part_csbm: points(100 * e.commun / b('csbm').total, 0), part_ondam: points(100 * e.commun / b('ondam').total, 0) };
+}
+
+// Dépenses publiques : rang et part de la santé parmi les fonctions.
+export function messageCofog(d) {
+  const tri = d.fonctions.slice().sort((a, b) => b.valeur - a.valeur);
+  const sante = d.fonctions.find(f => f.id === 'GF07'), maladie = d.sousFonctions.find(f => f.id === 'GF1001');
+  return {
+    rang: rang(tri.indexOf(sante) + 1), montant: fmt(sante.valeur), part: points(100 * sante.part, 0), annee: d.annee,
+    code_sante: sante.id.slice(2), code_protection: 'GF10'.slice(2),
+    maladie: maladie ? maladie.libelle : '', code_maladie: maladie ? maladie.code : '', montant_maladie: maladie ? fmt(maladie.valeur) : '',
+  };
+}
+
+// DCSi : rang de la France parmi les pays présentés (moyenne de l'UE à part).
+export function messageInternational(c) {
+  const pays = c.lignes.filter(l => l.id !== 'UE'), fr = c.lignes.find(l => l.id === 'FR'), ue = c.lignes.find(l => l.id === 'UE');
+  return { valeur: points(fr.valeur), annee: c.annee, rang: rang(pays.indexOf(fr) + 1), n: pays.length, ue: ue ? points(ue.valeur) : '', au_dessus: ue ? fr.valeur > ue.valeur : null };
+}
+
+// Reste à charge par décile : effort maximal et dernier dixième ; avant et après
+// complémentaire ; ménages les plus exposés.
+export function messagesDeciles(r) {
+  const deciles = r.revenu.filter(l => l.id !== 'ensemble');
+  const max = deciles.reduce((m, l) => (l.primes + l.rac > m.primes + m.rac ? l : m));
+  const dernier = deciles[deciles.length - 1];
+  const ens = r.euros.find(l => l.id === 'ensemble');
+  const disp = Object.fromEntries(r.dispersion.map(l => [l.id, l]));
+  const exposes = disp.top1 || disp.top5;
+  return {
+    revenu: { max: points(max.primes + max.rac), rang_max: rang(deciles.indexOf(max) + 1), dernier: points(dernier.primes + dernier.rac), max_id: max.id, dernier_id: dernier.id },
+    euros: { avant: fmtEuros(ens.avantAmc), apres: fmtEuros(ens.apresAmc) },
+    dispersion: exposes && disp.ensemble ? { groupe: exposes.id === 'top1' ? '1 %' : '5 %', valeur: points(exposes.valeur), facteur: fois(exposes.valeur / disp.ensemble.valeur), moyenne: points(disp.ensemble.valeur), id: exposes.id } : null,
+  };
+}
+
+// Balance commerciale : année depuis laquelle le solde santé est négatif, alors
+// que la pharmacie reste excédentaire ; null si ce n'est pas le cas en fin de série.
+export function messageBalance(b) {
+  const serie = b.lignes.filter(l => !l.repere), fin = serie[serie.length - 1];
+  const dispositifs = l => Object.entries(l.postes).filter(([id]) => id !== 'C21Z').reduce((s, [, v]) => s + v, 0);
+  let i = serie.length - 1;
+  while (i > 0 && serie[i - 1].sante < 0) i--;
+  const deficit = fin.sante < 0 && fin.postes.C21Z > 0;
+  return {
+    fin: fin.annee, sante: solde(fin.sante), total: solde(fin.total), pharmacie: solde(fin.postes.C21Z), dispositifs: solde(dispositifs(fin)),
+    debut: deficit ? serie[i].annee : null,
+  };
+}
+
+// ---- Pathologies : treemap et bulles (version 0.49.0) ----------------------------
+
+// Groupes de niveau 1 de l'année, avec leur nature et leur dépense par grand
+// poste ; les trois plus gros groupes parmi les pathologies (hors traitements,
+// épisodes de soins et groupes qui ne sont pas des pathologies) et leur part du
+// total (message du treemap).
+export function groupesPathologies(p, annee) {
+  const total = montantGroupe(p, p.total.id, annee);
+  const groupes = racines(p).map(g => ({
+    id: g.id, libelle: g.court || g.libelle, abrege: g.abrege || g.court || g.libelle, nature: g.nature || null,
+    valeur: montantGroupe(p, g.id, annee), grandsPostes: montantsParGrandPoste(p, g.id, annee), patients: patientsGroupe(p, g.id, annee),
+  })).sort((a, b) => b.valeur - a.valeur);
+  const tete = groupes.filter(g => g.nature === 'pathologie').slice(0, 3);
+  const partTete = tete.reduce((s, g) => s + g.valeur, 0) / total;
+  return {
+    annee, total, groupes, tete: tete.map(g => g.id), partTete,
+    message: { groupes: tete.map((g, i) => (i ? minuscule(g.abrege) : g.abrege)).join(', ').replace(/, ([^,]*)$/, ' et $1'), part: points(100 * partTete, 0), annee },
+  };
+}
+
+// Bulles : patients (abscisse), dépense affectée par patient (ordonnée), dépense
+// totale (surface). Les soins courants, sans effectif, sont exclus. Message : la
+// pathologie la plus coûteuse par patient, rapportée à la dépense moyenne par
+// personne de la cartographie (dépense totale, soins courants compris, rapportée à
+// l'effectif total de la cartographie). Cette moyenne est pondérée et sans double
+// compte ; une moyenne des groupes compterait plusieurs fois les personnes qui ont
+// plusieurs pathologies (les patients ne sont pas additifs).
+export function bullesPathologies(p, annee) {
+  const g = groupesPathologies(p, annee);
+  const pts = g.groupes.filter(x => x.patients).map(x => ({ ...x, parPatient: x.valeur * 1e9 / x.patients }));
+  const personnes = patientsGroupe(p, p.total.id, annee);
+  const moyenne = personnes ? g.total * 1e9 / personnes : null;
+  const patho = pts.filter(x => x.nature === 'pathologie');
+  const max = patho.length ? patho.reduce((m, x) => (x.parPatient > m.parPatient ? x : m)) : null;
+  const millions = n => `${(n / 1e6).toFixed(1).replace('.', ',')}${ESPACE}million${n >= 2e6 ? 's' : ''}`;
+  // montant en euros, séparateur de milliers insécable (le titre ne coupe pas « 3 140 € »)
+  const eurosInsecables = v => fmtEuros(v).replace(/ /g, ESPACE);
+  return {
+    annee, points: pts, max, moyenne, personnes,
+    message: max && moyenne ? {
+      groupe: max.abrege, facteur: Math.round(max.parPatient / moyenne), par_patient: eurosInsecables(max.parPatient), moyenne: eurosInsecables(moyenne),
+      personnes: millions(personnes), annee,
+    } : null,
+  };
+}

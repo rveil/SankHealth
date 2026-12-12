@@ -220,12 +220,17 @@ test('textes des fenêtres : complets, sans chiffre écrit à la main, gabarits 
   const { description, ...textes } = T;
   void description;
   assert.ok(!/\d/.test(JSON.stringify(textes)), 'chiffre écrit à la main dans textes.bandeau');
-  const GABARITS = new Set(['annee', 'rac_part', 'ondam', 'precedente', 'debut', 'fin']);
+  // gabarits remplis par l'interface et par les messages des graphiques (src/contexte.js, version 0.49.0)
+  const GABARITS = new Set(['annee', 'rac_part', 'ondam', 'precedente', 'debut', 'fin',
+    'proportion', 'rang', 'montant', 'part', 'code_sante', 'code_protection', 'maladie', 'code_maladie', 'montant_maladie',
+    'valeur', 'n', 'ue', 'max', 'rang_max', 'dernier', 'avant', 'apres', 'groupe', 'facteur', 'moyenne', 'pharmacie', 'dispositifs',
+    'sante', 'total', 'groupes', 'par_patient', 'personnes', 'commun', 'part_csbm', 'part_ondam']);
   for (const [k, t] of Object.entries(T.tuiles)) {
     for (const champ of ['nature', 'definition', 'usages']) assert.ok(typeof t[champ] === 'string' && t[champ].length > 20, `${k}.${champ}`);
     assert.ok(t.comprend.length && t.ne_comprend_pas.length, `${k} : champ`);
     assert.ok(t.graphique && t.graphique.titre && t.graphique.mise_en_garde, `${k} : graphique`);
     for (const [, nom] of JSON.stringify(t).matchAll(/\{(\w+)\}/g)) assert.ok(GABARITS.has(nom), `${k} : gabarit {${nom}}`);
+    for (const champ of ['bulles', 'rapprochement']) if (t[champ]) assert.ok(t[champ].titre && t[champ].mise_en_garde, `${k}.${champ}`);
   }
   assert.deepEqual(Object.keys(T.tuiles), PANNEAUX_INFO.map(tuileDuPanneau));
   // CSBM : la mise en garde demandée par l'auteur ; pathologies : mention ODbL de data.ameli
