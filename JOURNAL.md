@@ -2,6 +2,15 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.52.0 — 12 décembre 2026
+
+Taxe sur les salaires des hôpitaux et zoom sur les destinations (demandes de l’auteur).
+
+- **Impôts et taxes du secteur public hospitalier** (hôpitaux publics et ESPIC), que les comptes de la santé publient avec d’autres charges : désormais estimés d’après les comptes 2023 des hôpitaux publics (taxe sur les salaires et autres impôts, environ 4 % des charges ; IGAS-IGF, 2025, annexe I, tableau 9). Environ 3,8 Md€ en 2025 passent de « Amortissements, résultat » aux prélèvements obligatoires, sans changer le total de l’emploi ; fourchette jusqu’à 5,7 % des charges en comptant les autres versements sur rémunération.
+- **Zoom sur une famille de destinations** (Salaires, Revenus libéraux, Charges externes, Biens et importations, Prélèvements obligatoires, Amortissements et résultat) : il la décompose en ses destinations, comme pour une famille d’offreurs ; fil d’Ariane, clic dans le vide, adresse, comparaison d’années et exports suivent.
+- **Tests** : conservation du poste hospitalier, somme des destinations égale à la famille pour chaque année.
+- **À valider par l’auteur** : autres versements sur rémunération (formation continue, mobilité ; 1,7 Md€) laissés dans la seule borne haute ; ratio des hôpitaux publics appliqué aux ESPIC.
+
 ## 0.51.1 — 12 décembre 2026
 
 - **Arbitrages** (documentation seulement ; site inchangé) : validation par l’auteur des libellés des prélèvements obligatoires, du rangement des impôts sur les bénéfices des cliniques et, en bloc, des réglages d’interface laissés « à valider » de la 0.38.0 à la 0.50.0 (`docs/arbitrages.md`).
