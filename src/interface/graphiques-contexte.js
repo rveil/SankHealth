@@ -113,14 +113,14 @@ function barreEtiquetee({ segs, y, h, L, x0 = 0, gras = false }) {
 
 // Étiquette d'une tuile de treemap : nom sur une ou deux lignes, puis montant
 // (src/contexte.js, etiquetteTuile) ; `pastille` : fond clair derrière le texte.
-function texteTuile(t, { fort = false, pastille: fond = false } = {}) {
+function texteTuile(t, { fort = false, pastille: fond = false, gras = true } = {}) {
   const e = t.etiquette;
   if (!e) return null;
   const lignes = e.map((l, i) => ({ l, montant: e.length > 1 && i === e.length - 1 }));
   const larg = Math.max(...lignes.map(x => largeurTexte(x.l, x.montant ? 11 : 11.5, !x.montant))) + 8;
   const sur = fort && !fond ? ' g-sur-fort' : '';
   return html`${fond ? html`<rect x=${(t.x + 3).toFixed(1)} y=${(t.y + 3).toFixed(1)} width=${Math.min(larg, t.w - 6).toFixed(1)} height=${lignes.length * PAS_LIGNE + 4} rx="3" class="g-fond-etiquette" />` : null}
-    ${lignes.map((x, i) => html`<text key=${i} x=${(t.x + 6).toFixed(1)} y=${(t.y + 16 + i * PAS_LIGNE).toFixed(1)} class=${(x.montant ? 'g-montant' : 'g-etiquette') + sur}>${x.l}</text>`)}`;
+    ${lignes.map((x, i) => html`<text key=${i} x=${(t.x + 6).toFixed(1)} y=${(t.y + 16 + i * PAS_LIGNE).toFixed(1)} class=${(x.montant ? 'g-montant' : 'g-etiquette' + (gras ? '' : ' g-normal')) + sur}>${x.l}</text>`)}`;
 }
 
 // ---- Financement de la CSBM -----------------------------------------------------
@@ -457,7 +457,36 @@ export function GraphiqueBalance({ b, textes, annee, message, id = 'hf-g-balance
 
 // ---- Pathologies : treemap des groupes, par grand poste ----------------------------
 
+// Couleurs des groupes (version 0.49.1) : une teinte par groupe identifié, qui suit
+// le groupe d'un graphique à l'autre ; dix teintes (variables --g-cat-*, choisies
+// au validateur de palette, libellés directs en relais). Traitements chroniques et
+// épisodes de soins reprennent, hachurée, la teinte de la pathologie apparentée.
+// Groupe absent de la table (hospitalisations ponctuelles, sans pathologie
+// repérée, soins courants, autres affections de longue durée) : gris.
+export const COULEURS_GROUPES = {
+  CAN_CAT_CAT: { teinte: 'violet' }, MCV_CAT_CAT: { teinte: 'rouge' }, PSY_CAT_CAT: { teinte: 'bleu' }, DIA_CAT_CAT: { teinte: 'orange' },
+  NEU_CAT_CAT: { teinte: 'turquoise' }, IRV_CAT_CAT: { teinte: 'jaune' }, RES_CAT_EXC: { teinte: 'vert' }, MAT_CAT_INC: { teinte: 'rose' },
+  IRT_CAT_CAT: { teinte: 'marine' }, MFP_CAT_EXC: { teinte: 'brun' },
+  TFC_CAT_EXC: { teinte: 'rouge', motif: true }, TPS_CAT_EXC: { teinte: 'bleu', motif: true },
+  TAA_CAT_EXC: { teinte: 'jaune', motif: true }, INF_COV_HOS: { teinte: 'vert', motif: true },
+};
 const TEINTES = ['1', '2', '3'];
+const PARTS_TEINTE = { 1: 100, 2: 60, 3: 32 };
+// Remplissage d'une bande : teinte du groupe, éclaircie vers le fond (2 : ville,
+// 3 : prestations en espèces), hachurée s'il y a lieu ; gris sinon.
+function remplissage(idGroupe, niveau, motifs, idFig) {
+  const c = COULEURS_GROUPES[idGroupe];
+  if (!c) return { classe: `g-neutre-${niveau}`, style: null };
+  const base = `var(--g-cat-${c.teinte})`;
+  const fill = niveau === 1 ? base : `color-mix(in oklab, ${base} ${PARTS_TEINTE[niveau]}%, var(--panel))`;
+  if (!c.motif) return { classe: '', style: { fill } };
+  const idMotif = `${idFig}-m-${c.teinte}-${niveau}`;
+  motifs.set(idMotif, fill);
+  return { classe: '', style: { fill: `url(#${idMotif})` } };
+}
+const defsMotifs = motifs => html`<defs>${[...motifs].map(([idm, fill]) => html`<pattern key=${idm} id=${idm} width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+  <rect width="6" height="6" style=${{ fill }} /><line x1="0" y1="0" x2="0" y2="6" class="g-motif-trait" /></pattern>`)}</defs>`;
+
 export function TreemapPathologies({ g, grandsPostes, textes, id = 'hf-g-patho-carte' }) {
   // ordre des bandes : hospitalisations, soins de ville, prestations en espèces (du plus foncé au plus clair)
   const ordre = ['hopital', 'ville', 'especes'].filter(x => grandsPostes.some(gp => gp.id === x));
@@ -466,34 +495,42 @@ export function TreemapPathologies({ g, grandsPostes, textes, id = 'hf-g-patho-c
   const options = { montant: v => fmt(v), autres: membres => [`${membres.length} autres groupes`, `${membres.length} autres`, 'Autres'] };
   // téléphone : barres horizontales, une par groupe (le treemap y regrouperait trop de groupes)
   const barres = L => {
-    const max = g.groupes[0].valeur, PAS = 36;
-    return svgDe(id, L, g.groupes.length * PAS + 2, textes.lecture, g.groupes.map((x, i) => {
-      const y = i * PAS, tete = g.tete.includes(x.id), w = x.valeur / max * (L - 2);
-      const bandes = trancher({ x: 0, y: y + 17, w, h: 13 }, ordre.map((o, j) => ({ id: o, valeur: x.grandsPostes[o], classe: `${tete ? 'g-accent' : 'g-neutre'}-${TEINTES[j]}` })));
+    const max = g.groupes[0].valeur, PAS = 36, motifs = new Map();
+    const lignes = g.groupes.map((x, i) => {
+      const y = i * PAS, tete = g.tete.includes(x.id), w = x.valeur / max * (L - 4);
+      const bandes = trancher({ x: 1, y: y + 17, w, h: 13 }, ordre.map((o, j) => ({ id: o, valeur: x.grandsPostes[o], ...remplissage(x.id, j + 1, motifs, id) })));
       return html`<g key=${x.id}>
         <text x="0" y=${y + 12} class=${'g-libelle' + (tete ? ' g-gras' : '')}>${x.abrege} · ${fmt(x.valeur)}</text>
-        ${bandes.map(b => html`<rect key=${b.id} x=${b.x.toFixed(1)} y=${b.y} width=${Math.max(b.w - 1, 0.3).toFixed(1)} height=${b.h} class=${b.classe}><title>${x.libelle} — ${libGp[b.id]} : ${fmt(b.valeur)}</title></rect>`)}
+        ${bandes.map(b => html`<rect key=${b.id} x=${b.x.toFixed(1)} y=${b.y} width=${Math.max(b.w - 1, 0.3).toFixed(1)} height=${b.h} class=${b.classe} style=${b.style}><title>${x.libelle} — ${libGp[b.id]} : ${fmt(b.valeur)}</title></rect>`)}
+        ${tete ? html`<rect x="0" y=${y + 16} width=${(w + 1).toFixed(1)} height="15" class="g-contour-fort" />` : null}
       </g>`;
-    }));
+    });
+    return svgDe(id, L, g.groupes.length * PAS + 2, textes.lecture, html`${defsMotifs(motifs)}${lignes}`);
   };
   const dessin = L => {
     if (L < ETROIT) return barres(L);
     const H = Math.round(Math.min(560, Math.max(320, L * 0.66)));
-    const tuiles = treemapLisible(elements, L, H, options);
-    return svgDe(id, L, H, textes.lecture, tuiles.map(t => {
+    const tuiles = treemapLisible(elements, L, H, options), motifs = new Map();
+    const contenu = tuiles.map(t => {
       const membres = t.membres || [t.source];
       const gp = Object.fromEntries(ordre.map(o => [o, membres.reduce((s, m) => s + m.grandsPostes[o], 0)]));
       const tete = !t.membres && g.tete.includes(t.id);
       const r = { x: t.x + 1, y: t.y + 1, w: Math.max(t.w - 2, 0.5), h: Math.max(t.h - 2, 0.5) };
-      const bandes = trancher(r, ordre.map((o, i) => ({ id: o, valeur: gp[o], classe: `${tete ? 'g-accent' : 'g-neutre'}-${TEINTES[i]}` })));
+      const bandes = trancher(r, ordre.map((o, i) => ({ id: o, valeur: gp[o], ...remplissage(t.membres ? null : t.id, i + 1, motifs, id) })));
       const nom = t.membres ? t.membres.map(m => `${m.libelle} ${fmt(m.valeur)}`).join(' ; ') : t.source.libelle;
       return html`<g key=${t.id}>
-        ${bandes.map(b => html`<rect key=${b.id} x=${b.x.toFixed(1)} y=${b.y.toFixed(1)} width=${Math.max(b.w - (r.w >= r.h ? 1 : 0), 0.3).toFixed(1)} height=${Math.max(b.h - (r.w >= r.h ? 0 : 1), 0.3).toFixed(1)} class=${b.classe}><title>${nom} — ${libGp[b.id]} : ${fmt(b.valeur)}</title></rect>`)}
-        ${texteTuile(t, { pastille: true })}
+        ${bandes.map(b => html`<rect key=${b.id} x=${b.x.toFixed(1)} y=${b.y.toFixed(1)} width=${Math.max(b.w - (r.w >= r.h ? 1 : 0), 0.3).toFixed(1)} height=${Math.max(b.h - (r.w >= r.h ? 0 : 1), 0.3).toFixed(1)} class=${b.classe} style=${b.style}><title>${nom} — ${libGp[b.id]} : ${fmt(b.valeur)}</title></rect>`)}
+        ${tete ? html`<rect x=${(r.x + 1.25).toFixed(1)} y=${(r.y + 1.25).toFixed(1)} width=${Math.max(r.w - 3.5, 0.5).toFixed(1)} height=${Math.max(r.h - 2.5, 0.5).toFixed(1)} class="g-contour-fort" />` : null}
+        ${texteTuile(t, { pastille: true, gras: tete })}
       </g>`;
-    }));
+    });
+    return svgDe(id, L, H, textes.lecture, html`${defsMotifs(motifs)}${contenu}`);
   };
-  const legende = ordre.map((o, i) => ({ classe: `g-accent-${TEINTES[i]}`, libelle: libGp[o] }));
+  const legende = [
+    ...ordre.map((o, i) => ({ classe: `g-neutre-${TEINTES[i]}`, libelle: libGp[o] })),
+    { classe: 'g-motif', libelle: 'Hachures : traitement ou épisode, teinte de la pathologie apparentée' },
+    { classe: 'g-contour-legende', libelle: 'Contour épais : les trois pathologies du titre' },
+  ];
   return html`<${Figure} id=${id} titre=${remplir(textes.titre, g.message)} statut="officiel" lecture=${textes.lecture} dessin=${dessin}
     legende=${legende} note=${textes.mise_en_garde}
     tableau=${{ entetes: ['Groupe', 'Dépense', 'Part', ...ordre.map(o => libGp[o])], lignes: g.groupes.map(x => [x.libelle, fmt(x.valeur), points(100 * x.valeur / g.total), ...ordre.map(o => fmt(x.grandsPostes[o]))]) }} />`;
@@ -515,7 +552,8 @@ export function BullesPathologies({ b, textes, id = 'hf-g-patho-bulles' }) {
     const ymin = Math.min(...P.map(p => p.parPatient)) / 1.6, ymax = Math.max(...P.map(p => p.parPatient)) * 1.6;
     const x = v => G + (lnAxe(v) - lnAxe(xmin)) / (lnAxe(xmax) - lnAxe(xmin)) * (L - G - D);
     const y = v => B - (lnAxe(v) - lnAxe(ymin)) / (lnAxe(ymax) - lnAxe(ymin)) * (B - 8);
-    const rMax = L < ETROIT ? 18 : 26, vMax = Math.max(...P.map(p => p.valeur));
+    const rMax = L < ETROIT ? 18 : 26, vMax = Math.max(...P.map(p => p.valeur)), motifs = new Map();
+    const remplis = Object.fromEntries(P.map(p => [p.id, remplissage(p.id, 1, motifs, id)]));
     const rayon = v => Math.max(Math.sqrt(v / vMax) * rMax, 2.5);
     // ligne de la dépense moyenne par personne (dépense de la cartographie / effectif total)
     const moy = b.moyenne && b.moyenne > ymin && b.moyenne < ymax ? { y: y(b.moyenne), texte: `moyenne par personne\u00a0: ${fmtEurosEntier(b.moyenne)}` } : null;
@@ -555,7 +593,8 @@ export function BullesPathologies({ b, textes, id = 'hf-g-patho-bulles' }) {
       <text x=${L - D} y=${H - 2} class="g-petit" text-anchor="end">patients (échelle logarithmique) →</text>
       <text x=${G + 4} y="12" class="g-petit">↑ dépense par patient</text>
       ${moy ? html`<line x1=${G} x2=${L - D} y1=${moy.y.toFixed(1)} y2=${moy.y.toFixed(1)} class="g-iso" /><text x=${L - D} y=${(moy.y - 4).toFixed(1)} class="g-petit g-encre g-halo" text-anchor="end">${moy.texte}</text>` : null}
-      ${P.slice().sort((p, q) => q.valeur - p.valeur).map(p => html`<circle key=${p.id} cx=${x(p.patients).toFixed(1)} cy=${y(p.parPatient).toFixed(1)} r=${rayon(p.valeur).toFixed(1)} class=${mis(p.id) ? 'g-bulle g-accent' : 'g-bulle g-neutre-2'}><title>${p.libelle} : ${fmt(p.valeur)} ; ${p.patients.toLocaleString('fr-FR')} patients ; ${Math.round(p.parPatient).toLocaleString('fr-FR')} € par patient</title></circle>`)}
+      ${defsMotifs(motifs)}
+      ${P.slice().sort((p, q) => q.valeur - p.valeur).map(p => { const f = remplis[p.id]; return html`<circle key=${p.id} cx=${x(p.patients).toFixed(1)} cy=${y(p.parPatient).toFixed(1)} r=${rayon(p.valeur).toFixed(1)} class=${'g-bulle ' + (COULEURS_GROUPES[p.id] ? '' : 'g-neutre-2') + (mis(p.id) ? ' g-bulle-forte' : '')} style=${f.style}><title>${p.libelle} : ${fmt(p.valeur)} ; ${p.patients.toLocaleString('fr-FR')} patients ; ${Math.round(p.parPatient).toLocaleString('fr-FR')} € par patient</title></circle>`; })}
       ${libelles.filter(l => l.rappel && !l.sansTexte).map(l => { const q = l.rappel, d = Math.hypot(q.x - q.cx, q.y - q.cy) || 1; return html`<line key=${'r' + l.id} x1=${(q.cx + (q.x - q.cx) / d * q.r).toFixed(1)} y1=${(q.cy + (q.y - q.cy) / d * q.r).toFixed(1)} x2=${q.x.toFixed(1)} y2=${q.y.toFixed(1)} class="g-renvoi" />`; })}
       ${libelles.filter(l => !l.sansTexte).map(l => html`<text key=${'l' + l.id} x=${l.x.toFixed(1)} y=${l.y.toFixed(1)} text-anchor=${l.a} class=${'g-halo ' + (l.fort ? 'g-etiquette' : 'g-petit g-encre')}>${l.texte}</text>`)}`);
   };
