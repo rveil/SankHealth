@@ -3,6 +3,8 @@
 // Quatre extraits conservés dans sources/ (voir le LISEZMOI de chaque dossier) :
 // - Insee, tableau 3.301 « Dépenses des administrations publiques ventilées par
 //   fonction » (COFOG, niveau 1) : sources/insee/cofog-t3301-niveau1-1995-2025.csv ;
+//   niveau 2 de la santé (07) et de la protection sociale (10), même tableau :
+//   sources/insee/cofog-t3301-niveau2-1995-2025.csv ;
 // - DREES, « Les dépenses de santé en 2025 », édition 2026, fiche 29,
 //   graphique 3 (DCSi en % du PIB, 2024 et 2025, lu dans la géométrie du PDF) :
 //   sources/drees-etat/cns-2026-fiche29-graphique3.csv ;
@@ -27,6 +29,7 @@ export const DATE_CONTROLE = '2026-12-11';
 export const ANNEES_SITE = ['2021', '2022', '2023', '2024', '2025'];
 export const EXTRAITS = {
   cofog: 'sources/insee/cofog-t3301-niveau1-1995-2025.csv',
+  cofog2: 'sources/insee/cofog-t3301-niveau2-1995-2025.csv',
   international: 'sources/drees-etat/cns-2026-fiche29-graphique3.csv',
   deciles: 'sources/drees-complementaire/cs26-fiches-14-15-valeurs.csv',
   douanes: 'sources/douanes/historique-produit-sante-2011-2025.csv',
@@ -42,6 +45,16 @@ const COURTS_COFOG = {
   GF01: 'Services généraux', GF02: 'Défense', GF03: 'Ordre et sécurité', GF04: 'Économie', GF05: 'Environnement',
   GF06: 'Logement, équipements collectifs', GF07: 'Santé', GF08: 'Loisirs, culture et culte', GF09: 'Enseignement', GF10: 'Protection sociale',
 };
+// Niveau 2 retenu (fenêtre de l'ONDAM) : santé et protection sociale, avec un
+// libellé court d'affichage ; libellé complet et code (« 10.1 ») : extrait.
+const COURTS_COFOG_2 = {
+  GF0701: 'Produits et appareils médicaux', GF0702: 'Soins ambulatoires', GF0703: 'Services hospitaliers', GF0704: 'Santé publique',
+  GF0705: 'Recherche en santé', GF0706: 'Santé, autres',
+  GF1001: 'Maladie et invalidité', GF1002: 'Vieillesse', GF1003: 'Survivants', GF1004: 'Famille et enfants', GF1005: 'Chômage',
+  GF1006: 'Logement', GF1007: 'Exclusion sociale', GF1008: 'Recherche en protection sociale', GF1009: 'Protection sociale, autres',
+};
+// Libellés plus courts encore, pour les petites tuiles.
+const ABREGES_COFOG_2 = { GF0701: 'Produits médicaux', GF0702: 'Ambulatoire', GF0703: 'Hôpital', GF1001: 'Maladie, invalidité', GF1004: 'Famille' };
 // Codes des pays de la fiche 29 (libellés de la fiche).
 const CODES_PAYS = {
   'Allemagne': 'DE', 'Autriche': 'AT', 'France': 'FR', 'Belgique': 'BE', 'Suède': 'SE', 'Finlande': 'FI', 'Pays-Bas': 'NL', 'Danemark': 'DK',
@@ -67,8 +80,22 @@ function cofog() {
     par_annee[a] = Object.fromEntries(lignes.map(l => [l[0] === '_Z' ? 'total' : l[0], Number(l[j])]));
   }
   const libelles = Object.fromEntries(lignes.filter(l => l[0] !== '_Z').map(l => [l[0], l[1].replace(/^\d+ - /, '')]));
+  // niveau 2 : sous-fonctions de la santé et de la protection sociale
+  const [entete2, ...lignes2] = lireCsv(EXTRAITS.cofog2);
+  const ans2 = entete2.slice(2), retenues = lignes2.filter(l => l[0] in COURTS_COFOG_2);
+  const par_annee2 = Object.fromEntries(ANNEES_SITE.map(a => [a, Object.fromEntries(retenues.map(l => [l[0], Number(l[ans2.indexOf(a) + 2])]))]));
   return {
     fonctions: Object.keys(COURTS_COFOG).map(id => ({ id, libelle: libelles[id], court: COURTS_COFOG[id] })),
+    sous_fonctions: retenues.map(l => {
+      const [, code, libelle] = l[1].match(/^(\d+\.\d+) - (.*)$/);
+      return { id: l[0], parent: l[0].slice(0, 4), code, libelle, court: COURTS_COFOG_2[l[0]], ...(ABREGES_COFOG_2[l[0]] ? { abrege: ABREGES_COFOG_2[l[0]] } : {}) };
+    }),
+    depenses_niveau2: {
+      par_annee: par_annee2, unite: 'Md€', annee: null, statut: 'officiel', source: 'insee_cofog_2026',
+      reference: 'Tableau 3.301 (fichier T_3301_fr.xlsx, feuille T_3301), opération OTE, fonctions de niveau 2 de la santé (GF0701 à GF0706) et de la protection sociale (GF1001 à GF1009).',
+      date_controle: '2026-12-12', provisoires: ['2025'],
+      note: 'Même tableau et même champ que le niveau 1 ; la somme des sous-fonctions égale la fonction, à l’arrondi de publication près. La santé (07) et la protection sociale (10) sont deux fonctions distinctes : les indemnités journalières maladie et l’invalidité sont en 10.1 « Maladie et invalidité », hors santé.',
+    },
     depenses: {
       par_annee, unite: 'Md€', annee: null, statut: 'officiel', source: 'insee_cofog_2026',
       reference: 'Tableau 3.301 « Dépenses des administrations publiques (S13) ventilées par fonction » (fichier T_3301_fr.xlsx, feuille T_3301), opération OTE « Total des dépenses des administrations publiques », total (_Z) et fonctions GF01 à GF10.',

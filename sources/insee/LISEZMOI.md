@@ -57,3 +57,10 @@ Mentions légales du site de l'Insee (https://www.insee.fr/fr/information/200846
 - contenu de l'extrait : feuille `T_3301` (tableau 3.301 « Dépenses des administrations publiques (S13) ventilées par fonction », consolidé, hors dépenses à l'intérieur du sous-secteur), opération « OTE — Total des dépenses des administrations publiques », total (`_Z`) et dix fonctions de niveau 1 (`GF01` à `GF10`), 1995 à 2025, en milliards d'euros, valeurs telles que lues dans les cellules ; séparateur « ; » ; 2025 provisoire, 2024 semi-définitif ;
 - empreinte SHA-256 de l'extrait : `cf995337540ddd3efeff16b9d9b79dbfa80c75c942f78aedf5231917961ff78e` ;
 - usage : `outils/importer-contexte.mjs` → `data/contexte.json` (`cofog`) ; Licence Ouverte 2.0, « Source : Insee ».
+
+## `cofog-t3301-niveau2-1995-2025.csv` (fenêtres du bandeau, reprise graphique)
+
+- même publication et même fichier que l'extrait de niveau 1 ci-dessus (`T_3301_fr.xlsx`, empreinte SHA-256 `85d7904d60819cc582ec7bae8c78c84a7a2047ab640401e799b40734077a6fcd`, retrouvée à l'identique au nouveau téléchargement du 12 décembre 2026) ;
+- contenu de l'extrait : feuille `T_3301`, opération « OTE — Total des dépenses des administrations publiques », les 69 fonctions de niveau 2 (`GF0101` à `GF1009`), 1995 à 2025, en milliards d'euros, valeurs telles que lues dans les cellules ; séparateur « ; » ;
+- empreinte SHA-256 de l'extrait : `f6aafd5073b553612fe31b7faa4ef318cef3e7afed39e3f8f49f45930dd3f652` ;
+- usage : `outils/importer-contexte.mjs` → `data/contexte.json` (`cofog.sous_fonctions`, `cofog.depenses_niveau2`), sous-fonctions de la santé (07.1 à 07.6) et de la protection sociale (10.1 à 10.9), pour le treemap de la fenêtre de l'ONDAM. La santé (07) et la protection sociale (10) sont deux fonctions distinctes : les indemnités journalières maladie et l'invalidité sont en 10.1 « Maladie et invalidité » ; Licence Ouverte 2.0, « Source : Insee ».

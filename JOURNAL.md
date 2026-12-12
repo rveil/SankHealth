@@ -2,6 +2,21 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.49.0 — 12 décembre 2026
+
+Fenêtres « i » du bandeau : reprise graphique (décisions de l’auteur du 12 décembre 2026 ; captures dans `docs/captures/dataviz-bandeau/`).
+
+- **Un message par graphique** : chaque graphique porte un titre qui énonce son message clé, calculé à partir des données ; étiquettes directes, élément du message en couleur et reste en gris, aucune case muette (petites valeurs regroupées, barres au téléphone).
+- **CSBM** : part de chaque financeur par année, l’année choisie mise en avant.
+- **ONDAM** : dépenses publiques par fonction à deux niveaux (Insee, COFOG), la santé mise en valeur ; encadré « Santé ou protection sociale ? » (dans cette classification, la santé et la protection sociale sont distinctes ; les indemnités journalières maladie relèvent de la protection sociale) et champ de l’ONDAM.
+- **Schéma d’emboîtement** : partie commune de la CSBM et de l’ONDAM mise en valeur, légende allégée.
+- **DCSi** : rang de la France parmi les pays présentés et moyenne de l’Union européenne.
+- **Pathologies** : treemap des groupes découpés par grand poste, les trois pathologies les plus coûteuses mises en avant (groupes non pathologiques en gris, nature de chaque groupe ajoutée aux données) ; graphique en bulles (patients, dépense par patient) avec la pathologie la plus coûteuse par patient rapportée à la dépense moyenne par personne ; rapprochement avec l’ONDAM et la CSBM.
+- **Reste à charge** : effort selon le niveau de vie, effet de la complémentaire, ménages les plus exposés.
+- **Importations** : le déficit des dispositifs médicaux mis en valeur face à l’excédent de la pharmacie, à côté du solde total.
+- **Tests** : messages calculés, aucune tuile sans libellé, quatre tailles, axe-core dans les deux habillages.
+- **À valider par l’auteur** : classement de l’hospitalisation pour Covid-19 parmi les épisodes de soins.
+
 ## 0.48.0 — 11 décembre 2026
 
 Lisibilité au téléphone et accessibilité (suites du contrôle d’affichage du 11 décembre 2026, `docs/controles/2026-12-11-corrections-affichage.md`).

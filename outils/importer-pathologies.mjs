@@ -133,6 +133,22 @@ export const COURTS = {
   INF_COV_HOS: 'Hospitalisation pour Covid-19',
 };
 
+// Nature de chaque groupe de niveau 1 (version 0.49.0), d'après la typologie de
+// la cartographie : pathologies, traitements chroniques (hors pathologie),
+// épisodes de soins, et groupes qui ne sont pas des pathologies (hospitalisations
+// ponctuelles, personnes sans pathologie repérée, soins courants). Les
+// sous-groupes prennent la nature de leur groupe de niveau 1.
+export const NATURES = {
+  pathologie: 'Pathologie', traitement: 'Traitement chronique', episode: 'Épisode de soins', hors_pathologie: 'Hors pathologie',
+};
+export const NATURE_GROUPE = {
+  CAN_CAT_CAT: 'pathologie', DIA_CAT_CAT: 'pathologie', IRT_CAT_CAT: 'pathologie', MCV_CAT_CAT: 'pathologie', MFP_CAT_EXC: 'pathologie',
+  IRV_CAT_CAT: 'pathologie', NEU_CAT_CAT: 'pathologie', PSY_CAT_CAT: 'pathologie', RES_CAT_EXC: 'pathologie', ALD_CAT_CAT: 'pathologie',
+  TAA_CAT_EXC: 'traitement', TFC_CAT_EXC: 'traitement', TPS_CAT_EXC: 'traitement',
+  MAT_CAT_INC: 'episode', INF_COV_HOS: 'episode',
+  HHP_CAT_INC: 'hors_pathologie', POP_TOT_ABS: 'hors_pathologie', top_SoiCour: 'hors_pathologie',
+};
+
 // Formes abrégées des libellés courts les plus longs, pour le diagramme sur
 // petit écran (le libellé court reste dans le nom accessible et la fiche).
 export const ABREGES = {
@@ -249,6 +265,13 @@ export function construire(lignes) {
   };
 
   const groupes = codes.filter(c => c !== CODE_TOTAL).map(decrire).sort((a, b) => a.ordre - b.ordre);
+  // nature : celle du groupe de niveau 1 (une nature manquante est une erreur)
+  const racine = g => (g.parent ? racine(groupes.find(x => x.id === g.parent)) : g);
+  for (const g of groupes) {
+    const nature = NATURE_GROUPE[racine(g).id];
+    if (!nature) throw new Error(`Nature inconnue pour le groupe ${racine(g).id}`);
+    g.nature = nature;
+  }
   const total = decrire(CODE_TOTAL);
   return {
     description: 'Dépenses par pathologie (lot 5) : cartographie des pathologies et des dépenses de l’Assurance Maladie (data.ameli.fr, jeu « depenses »), 2021 à 2024. Montants remboursés par l’ensemble des régimes et affectés à chaque groupe de pathologies, de traitements chroniques ou d’épisodes de soins, par poste de la cartographie (mode d’affectation de chaque poste d’après la méthode d’avril 2026) ; effectifs de patients. Écrit par outils/importer-pathologies.mjs depuis l’extrait conservé ; lu par src/pathologies.js. Pas encore lu par le site (interface après la fusion du lot 3).',
@@ -259,6 +282,7 @@ export function construire(lignes) {
       ondam: 'Postes rattachés à l’ONDAM : soins de ville et indemnités journalières maladie et AT-MP au sous-objectif « soins de ville », hospitalisations au sous-objectif « établissements de santé » ; invalidité, rentes AT-MP et indemnités journalières maternité hors champ de l’ONDAM (rattachement supposé, à référencer). Seul l’écart total est solide : la frontière entre ville et établissements n’est pas la même dans les deux sources.',
       csbm: 'Soins de ville et hospitalisations de la cartographie, rapprochés du financement de la CSBM par la Sécurité sociale (comptes de la santé, financeur f110) ; prestations en espèces exclues, hors CSBM.',
     },
+    natures: NATURES,
     grands_postes: GRANDS_POSTES,
     postes_cnam: POSTES_CNAM,
     postes: POSTES,
