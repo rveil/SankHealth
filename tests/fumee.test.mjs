@@ -107,7 +107,7 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
       await puce('ONDAM').click();
       assert.match(await page.locator('.hf-bandeau').textContent(), /ONDAM/);
       assert.match(await page.locator('.hf-diagramme').textContent(), /SOUS-OBJECTIFS ONDAM/);
-      assert.ok(await puce('AMC').isDisabled(), 'filtre financeur inactif en ONDAM');
+      assert.ok(await puce('Organismes complémentaires').isDisabled(), 'filtre financeur inactif en ONDAM');
       assert.ok(await puce('Salaires').isDisabled(), 'filtre destination inactif hors CSBM');
       assert.ok(await puce('Destinations').isDisabled(), 'détails inactifs hors CSBM');
       assert.match(await page.locator('.hf-diagramme').textContent(), /Régimes obligatoires d’assurance maladie/, 'financeur de la vue ONDAM');
@@ -120,7 +120,7 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
       assert.equal(await noeud('entreprises').count(), 1, 'financeur Entreprises en DCSi');
       assert.equal(await noeud('ij').count(), 0, 'indemnités journalières hors DCSi');
       assert.match(await page.locator('.hf-bandeau').textContent(), new RegExp(md(AG[DEF].dcsi.valeur).source + ' en ' + DEF));
-      assert.ok(!(await puce('AMC').isDisabled()), 'filtre financeur actif en DCSi');
+      assert.ok(!(await puce('Organismes complémentaires').isDisabled()), 'filtre financeur actif en DCSi');
       assert.ok(await puce('Salaires').isDisabled(), 'filtre destination inactif en DCSi');
       await puce('2021').click();
       assert.match(await page.locator('.hf-bandeau').textContent(), new RegExp(md(AG['2021'].dcsi.valeur).source + ' en 2021'), 'montant du bandeau DCSi selon l’année');
@@ -162,7 +162,7 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
       const avant = await liens.count();
       const bandeau = page.locator('.hf-filtre');
       assert.equal(await bandeau.count(), 0);
-      await puce('AMC').click();
+      await puce('Organismes complémentaires').click();
       assert.ok(await liens.count() < avant, 'flux des autres financeurs retirés');
       assert.match(await bandeau.textContent(), /Vue filtrée.*Organismes complémentaires.*Md€.*% de la CSBM.*Calculé/s);
       assert.match(await bandeau.locator('.hf-statut').getAttribute('title'), /prorata/, 'prorata expliqué au survol de « Calculé »');
@@ -193,7 +193,7 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
 
     await t.test('réinitialiser (sauf année et style)', async () => {
       await puce('2022').click(); await puce('Éditorial').click(); await puce('Amont').click();
-      await puce('Offreurs de soins').click(); await puce('AMC').click(); await puce('DCSi').click();
+      await puce('Offreurs de soins').click(); await puce('Organismes complémentaires').click(); await puce('DCSi').click();
       await page.getByRole('button', { name: /Réinitialiser/ }).click();
       assert.ok(await enfonce('CSBM') && await enfonce('Neutre') && !(await enfonce('Offreurs de soins')));
       assert.ok(await enfonce('2022') && await enfonce('Éditorial'));

@@ -157,7 +157,7 @@ test('accessibilité : axe-core (WCAG 2.1 AA) et contrastes du diagramme', { ski
       });
       await t.test(`style ${style} : puces actives colorées`, async () => {
         const fautes = [];
-        for (const nom of ['AMO + État', 'AMC', 'Ménages', 'Salaires', 'Revenus libéraux', 'Charges externes', 'Biens & imports', 'Prélèvements', 'Amont', 'Financeurs']) {
+        for (const nom of ['Sécurité sociale, État et collectivités', 'Organismes complémentaires', 'Ménages', 'Salaires', 'Revenus libéraux', 'Charges externes', 'Biens et importations', 'Prélèvements', 'Amont', 'Financeurs']) {
           await puce(nom).click();
           const [c, f] = await puce(nom).evaluate(e => [getComputedStyle(e).color, getComputedStyle(e).backgroundColor]);
           const hex = x => '#' + x.match(/\d+/g).slice(0, 3).map(v => (+v).toString(16).padStart(2, '0')).join('');

@@ -1,0 +1,78 @@
+// En-tête (titre, « Explorer », « Démo ») et bandeau des indicateurs :
+// périmètres avec leur montant (le sélecteur), indicateurs clés, années.
+
+import { html } from './html.js';
+import { lancerDemo } from './parcours.js';
+import { Puce } from './volets.js';
+import { ligneContexte } from '../contexte.js';
+import { fmt, fmtFourchette } from '../format.js';
+import { comparaisonPossible } from '../etat.js';
+import { tuilePathologies } from '../pathologies-vue.js';
+
+const ESPACE = '\u00a0';
+
+export function Entete({ app }) {
+  return html`<header class="hf-entete">
+    <div class="hf-titre">
+      <h1>Les flux financiers de la santé en France</h1>
+      <p class="chapo">Qui paie, qui est payé, où va l’argent. Survolez un nœud pour ses montants ; cliquez pour sa fiche, à nouveau pour zoomer. <a href="lisez-moi.html">Comment lire ce diagramme</a>.</p>
+    </div>
+    <div class="hf-entrees">
+      <button type="button" class="hf-outil hf-explorer-bouton" aria-keyshortcuts="/" title="Explorer et rechercher (touche /)" onClick=${() => app.setState({ panneau: 'explorer' })}>Explorer</button>
+      <button type="button" class="hf-outil hf-demo-bouton" title="L’outil en quelques vues commentées" onClick=${() => lancerDemo(app)}>Démo</button>
+    </div>
+  </header>`;
+}
+
+// bandeau : bandeau de périmètre de la vue (pour l'année de la vue « Pathologies »).
+export function Bandeau({ app, bandeau }) {
+  const S = app.state, M = app.props.modele, D = app.props.donnees;
+  const Y = M.YEARS[S.year];
+  const pathos = S.perimetre === 'pathologies';
+  const annees = Object.keys(M.YEARS).map(y => html`<${Puce} label=${y} actif=${String(S.year) === y} onClick=${() => app.setState({ year: +y, yOver: {}, comparer: comparaisonPossible(M, S.perimetre, +y, S.comparer) ? S.comparer : null })} />`);
+
+  // Périmètres : les trois agrégats, avec leur montant, sont le sélecteur ;
+  // depuis la version 0.46.0, une quatrième tuile ouvre la vue « Pathologies »
+  // (total de la cartographie de l'année affichée)
+  // Sous les trois agrégats : part du PIB et montant par habitant (lot 6,
+  // version 0.47.0) ; chaque tuile a son bouton « i » (fenêtre explicative).
+  const choixPerimetre = ['csbm', 'ondam', 'dcsi'].map(k => ({ id: k, libelle: M.PERIMETRES[k].libelle, value: fmt(Y[k]), sub: M.PERIMETRES[k].indicateur, ctx: ligneContexte(M, D, k, S.year) }));
+  if (M.PATHOLOGIES) {
+    const t = tuilePathologies(M, S.year);
+    choixPerimetre.push({ id: 'pathologies', libelle: M.PERIMETRES.pathologies.libelle, value: fmt(t.valeur), sub: t.sous });
+  }
+  // Indicateurs
+  const imports = app.importationsDe(S.year);
+  const kpis = [
+    { id: 'reste_a_charge', label: 'Reste à charge', value: (Y.fin.menages * 100).toFixed(1).replace('.', ',') + ESPACE + '%', sub: fmt(Y.csbm * Y.fin.menages) + ' · ménages' },
+    { id: 'importations', label: 'Importations', value: '≈ ' + fmt(imports.valeur), sub: imports.fourchette ? 'Estimation : ' + fmtFourchette(imports.fourchette) : 'Sorties du territoire (estim.)' },
+  ];
+
+  // Bouton « i » d'une tuile : fenêtre explicative (src/interface/indicateur.js)
+  const boutonInfo = (id, libelle) => S.integre ? null : html`<button type="button" class="hf-tuile-info" data-tuile=${id}
+    aria-haspopup="dialog" aria-label=${`À propos : ${libelle}`} title=${`À propos : ${libelle} (définition, usages, champ, contexte)`}
+    onClick=${() => app.setState({ panneau: 'info-' + id })}>i</button>`;
+
+  return html`<section class="hf-indicateurs" aria-label="Périmètre, indicateurs clés et année">
+    <div class="hf-perimetres" role="group" aria-label="Périmètre">
+      ${choixPerimetre.map(k => html`<div class=${'hf-indicateur choix' + (S.perimetre === k.id ? ' actif' : '') + (k.ctx ? ' avec-contexte' : '')} key=${k.id}>
+        <div class="libelle"><button type="button" class="hf-puce hf-choix" aria-pressed=${S.perimetre === k.id ? 'true' : 'false'} aria-describedby=${'hf-ind-' + k.id} onClick=${() => app.choisirPerimetre(k.id)}>${k.libelle}</button>${boutonInfo(k.id, k.libelle)}</div>
+        <div id=${'hf-ind-' + k.id}>
+          <div class="valeur hf-num">${k.value}</div>
+          <div class="detail">${k.sub}</div>
+          ${k.ctx ? html`<div class="detail hf-contexte hf-num" title=${k.ctx.titre}><span>${k.ctx.pib}</span><span>${k.ctx.habitant}</span><span class="hf-invisible"> (calculé${k.ctx.provisoire ? ', données provisoires' : ''})</span></div>` : null}
+        </div>
+      </div>`)}
+    </div>
+    ${kpis.map(k => html`<div class="hf-indicateur" key=${k.id}>
+      <div class="libelle"><span>${k.label}</span>${boutonInfo(k.id, k.label)}</div>
+      <div class="valeur hf-num">${k.value}</div>
+      <div class="detail">${k.sub}</div>
+    </div>`)}
+    <div class="hf-annees" role="group" aria-labelledby="hf-titre-annee">
+      <div class="libelle" id="hf-titre-annee">Année</div>
+      <div class="hf-puces">${annees}</div>
+      <div class="reglage-note">${pathos && bandeau.decalee ? `Pathologies : ${bandeau.annee}` : Y.provisoire ? `Données ${S.year} provisoires` : ESPACE}</div>
+    </div>
+  </section>`;
+}
