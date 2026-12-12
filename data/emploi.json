@@ -171,8 +171,7 @@
             "centrales": 0.125658,
             "chg_autres": 0.028952,
             "chg_energie": 0.024621,
-            "amortissements": 0.056373,
-            "autres": 0.06284
+            "amortissements": 0.056373
           },
           "unite": "part",
           "annee": 2023,
@@ -180,7 +179,18 @@
           "source": "drees_es2026_conso",
           "reference": "Fiche 24, tableau 2 (structure des coûts du secteur public hospitalier en 2024 et évolutions 2023-2024), p. 3 du PDF",
           "date_controle": "2026-12-08",
-          "methode": "Part 2023 = part 2024 / (1 + évolution 2023-2024), puis normalisation à 100 % des huit postes du tableau. Achats de biens médicaux → achats de biens médicaux des établissements ; services de santé (sous-traitance médicale, personnels extérieurs) → autres charges externes ; énergie, chauffage, eau → énergie ; consommation de capital fixe → amortissements ; impôts nets de subventions et autres charges → autres."
+          "methode": "Part 2023 = part 2024 / (1 + évolution 2023-2024), puis normalisation à 100 % des huit postes du tableau. Achats de biens médicaux → achats de biens médicaux des établissements ; services de santé (sous-traitance médicale, personnels extérieurs) → autres charges externes ; énergie, chauffage, eau → énergie ; consommation de capital fixe → amortissements. Le poste « impôts nets de subventions et autres charges » fait l'objet de la composante suivante."
+        },
+        {
+          "valeurs": {"impots_production": 0.03917, "autres": 0.02367},
+          "unite": "part",
+          "annee": 2023,
+          "statut": "estime",
+          "source": "igas_igf_2025_hopitaux",
+          "reference": "Annexe I, tableau 9 « Détail des charges des établissements publics de santé sur la période 2019-2023 », colonne 2023, comptes 631, 633 et 63 et total des charges, p. 121 du PDF ; extrait sources/igas/igas-igf-2025-hopitaux-extrait.txt ; DREES, Fiche 24, tableau 2 (structure des coûts du secteur public hospitalier en 2024 et évolutions 2023-2024), p. 3 du PDF",
+          "date_controle": "2026-12-08",
+          "methode": "Poste « impôts nets de subventions et autres charges » des comptes de la santé = 6,3 % des coûts (calculé : Part 2023 = part 2024 / (1 + évolution 2023-2024), puis normalisation à 100 % des huit postes du tableau.). Sa part d'impôts et taxes est estimée par le poids des impôts et taxes dans les charges des établissements publics de santé en 2023 : taxe sur les salaires et autres versements à l'administration des impôts (compte 631, 3 729 M€) et autres impôts et taxes (compte 63 hors versements sur rémunération, 48 M€), sur 96 425 M€ de charges, soit 3,9 % ; le reste du poste (2,4 %) demeure en « autres ». Fourchette : du seul compte 631 (3,9 %) à l'ajout des versements sur rémunération aux autres organismes (compte 633, 1 706 M€ : formation continue, mobilité…), soit 5,7 %. Hypothèses : le ratio des hôpitaux publics vaut pour les ESPIC du même secteur des comptes de la santé, et pour les coûts des comptes de la santé comme pour les charges comptables ; le poste des comptes de la santé est net des subventions d'exploitation, ce qui peut rendre la part d'impôts surestimée.",
+          "fourchette": {"impots_production": [0.038673, 0.056863], "autres": [0.005977, 0.024167]}
         },
         {
           "valeurs": {

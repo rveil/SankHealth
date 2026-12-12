@@ -334,9 +334,10 @@ function profilPublic() {
     enr({ cot_employeurs: remu * c0 }, estime('drees_es2026_conso', refCns,
       `Cotisations patronales = rémunérations (${pct(remu)} des coûts) × ${pct(c0)}. Hypothèse fondée sur les taux employeurs de la fonction publique hospitalière (CNRACL et régime général) appliqués à une masse salariale comprenant primes et praticiens contractuels ; taux non contrôlés sur leur source pendant cette session.`,
       { fourchette: { cot_employeurs: [remu * cBas, remu * cHaut] } })),
-    enr({ centrales: p.biens_medicaux, chg_autres: p.services_sante, chg_energie: p.energie, amortissements: p.ccf, autres: p.impots_autres },
+    enr({ centrales: p.biens_medicaux, chg_autres: p.services_sante, chg_energie: p.energie, amortissements: p.ccf },
       officielOuCalcule('calcule', 'drees_es2026_conso', refCns,
-        `${methodeCns} Achats de biens médicaux → achats de biens médicaux des établissements ; services de santé (sous-traitance médicale, personnels extérieurs) → autres charges externes ; énergie, chauffage, eau → énergie ; consommation de capital fixe → amortissements ; impôts nets de subventions et autres charges → autres.`)),
+        `${methodeCns} Achats de biens médicaux → achats de biens médicaux des établissements ; services de santé (sous-traitance médicale, personnels extérieurs) → autres charges externes ; énergie, chauffage, eau → énergie ; consommation de capital fixe → amortissements. Le poste « impôts nets de subventions et autres charges » fait l'objet de la composante suivante.`)),
+    ...impotsPublics(p.impots_autres, refCns, methodeCns),
     enr(Object.fromEntries(Object.entries(cle).map(([k, v]) => [k, autres * v / tc])),
       estime('drees_es2026_conso', refCns,
         `Autres achats de biens et de services = ${pct(autres)} des coûts (calculé). Leur partage entre loyers, maintenance, services et restauration reprend, faute de source, les proportions du prototype d'origine (2 / 3 / 2,5 / 2).`)),
@@ -376,6 +377,27 @@ function profilCliniques() {
 // annexe I, tableau 9, p. 121 et 122 du PDF : charges des établissements publics
 // de santé en 2023 (M€, Diamant, cube DGFiP).
 const ACHATS_EPS_2023 = { c6021: 9534, c6071: 61, c6022: 4579, c6066: 1112 };
+// Même tableau : impôts, taxes et versements assimilés sur rémunération versés
+// à l'administration des impôts (631 : taxe sur les salaires) et aux autres
+// organismes (633, sauf 6339), autres impôts et taxes (63, sauf 631, 6319, 633
+// et 6339), total des charges, en 2023 (M€).
+const TAXES_EPS_2023 = { c631: 3729, c633: 1706, c63_autres: 48, total: 96425 };
+const REF_TAXES_EPS = 'Annexe I, tableau 9 « Détail des charges des établissements publics de santé sur la période 2019-2023 », colonne 2023, comptes 631, 633 et 63 et total des charges, p. 121 du PDF ; extrait sources/igas/igas-igf-2025-hopitaux-extrait.txt';
+
+// Poste « impôts nets de subventions et autres charges » des comptes de la
+// santé (secteur public hospitalier), partagé entre impôts et taxes (taxe sur
+// les salaires surtout) et autres charges, selon le poids des impôts et taxes
+// dans les charges des hôpitaux publics (IGAS-IGF, Diamant).
+function impotsPublics(poste, refCns, methodeCns) {
+  const T = TAXES_EPS_2023, m = n => n.toLocaleString('fr-FR');
+  const part = x => Math.min(poste, x / T.total);
+  const t0 = part(T.c631 + T.c63_autres), tBas = part(T.c631), tHaut = part(T.c631 + T.c63_autres + T.c633);
+  // arrondi au millionième fait ici, pour que le poste garde son arrondi d'avant le partage
+  const r6 = x => Math.round(x * 1e6) / 1e6;
+  return [enr({ impots_production: r6(t0), autres: r6(poste) - r6(t0) }, estime('igas_igf_2025_hopitaux', `${REF_TAXES_EPS} ; DREES, ${refCns}`,
+    `Poste « impôts nets de subventions et autres charges » des comptes de la santé = ${pct(poste)} des coûts (calculé : ${methodeCns}). Sa part d'impôts et taxes est estimée par le poids des impôts et taxes dans les charges des établissements publics de santé en 2023 : taxe sur les salaires et autres versements à l'administration des impôts (compte 631, ${m(T.c631)} M€) et autres impôts et taxes (compte 63 hors versements sur rémunération, ${m(T.c63_autres)} M€), sur ${m(T.total)} M€ de charges, soit ${pct(t0)} ; le reste du poste (${pct(poste - t0)}) demeure en « autres ». Fourchette : du seul compte 631 (${pct(tBas)}) à l'ajout des versements sur rémunération aux autres organismes (compte 633, ${m(T.c633)} M€ : formation continue, mobilité…), soit ${pct(tHaut)}. Hypothèses : le ratio des hôpitaux publics vaut pour les ESPIC du même secteur des comptes de la santé, et pour les coûts des comptes de la santé comme pour les charges comptables ; le poste des comptes de la santé est net des subventions d'exploitation, ce qui peut rendre la part d'impôts surestimée.`,
+    { fourchette: { impots_production: [tBas, tHaut], autres: [poste - tHaut, poste - tBas] } }))];
+}
 // IGAS-IGF, « Revue de dépenses : les dispositifs médicaux » (mars 2024),
 // graphique 3, p. 15 du PDF : dispositifs médicaux « intra-GHS » des
 // établissements publics en 2022 (M€, base Diamant), par catégorie.
