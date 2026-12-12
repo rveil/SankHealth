@@ -294,7 +294,7 @@
     ]
   },
   "bandeau": {
-    "description": "Textes des fenêtres « i » des tuiles du bandeau (lot 6, version 0.47.0 ; titres-messages depuis la version 0.48.1) : nature, définition, usages, champ, schéma commun et graphiques. Aucun chiffre écrit à la main : les gabarits {…} sont remplis par src/interface/indicateur.js et src/interface/graphiques-contexte.js à partir des données (src/contexte.js).",
+    "description": "Textes des fenêtres « i » des tuiles du bandeau (lot 6, version 0.47.0 ; titres-messages depuis la version 0.49.0) : nature, définition, usages, champ, schéma commun et graphiques. Aucun chiffre écrit à la main : les gabarits {…} sont remplis par src/interface/indicateur.js et src/interface/graphiques-contexte.js à partir des données (src/contexte.js).",
     "schema": {
       "titre": "{commun} en commun entre la CSBM et l’ONDAM en {annee} : {part_csbm} de la CSBM, {part_ondam} de l’ONDAM",
       "lecture": "Trois barres à la même échelle, en milliards d’euros, alignées sur leur partie commune (en bleu) : la CSBM financée par l’ONDAM. Chaque barre égale son agrégat publié ; aucun écart n’est réparti.",
@@ -392,12 +392,12 @@
         ],
         "graphique": {
           "titre": "{groupes} : {part} de la dépense remboursée en {annee}",
-          "lecture": "Chaque tuile est un groupe de la cartographie, de surface proportionnelle à sa dépense ; ses bandes, du plus foncé au plus clair : hospitalisations, soins de ville, prestations en espèces. Les trois plus gros groupes sont en bleu.",
+          "lecture": "Chaque tuile est un groupe de la cartographie, de surface proportionnelle à sa dépense ; ses bandes, du plus foncé au plus clair : hospitalisations, soins de ville, prestations en espèces. En bleu, les trois pathologies les plus coûteuses ; en gris, les autres groupes, dont les traitements chroniques, les épisodes de soins et ce qui n’est pas une pathologie (hospitalisations ponctuelles, personnes sans pathologie repérée, soins courants).",
           "mise_en_garde": "Montants exclusifs : chaque euro est affecté à un seul groupe, et les groupes, soins courants compris, totalisent la cartographie. Les petits groupes sont regroupés quand leur libellé ne tient pas : voir les données."
         },
         "bulles": {
-          "titre": "{facteur} fois moins de patients, même dépense : {rare} et {frequente}",
-          "lecture": "Chaque bulle est un groupe : patients en abscisse, dépense affectée par patient en ordonnée (échelles logarithmiques), surface proportionnelle à la dépense. Sur la ligne en pointillé, même dépense totale ({montant}) : {patients_rare} patients pour {rare}, {patients_frequente} pour {frequente}.",
+          "titre": "{groupe} : {facteur} fois la dépense moyenne par personne ({par_patient} par patient, contre {moyenne}), en {annee}",
+          "lecture": "Chaque bulle est un groupe : patients en abscisse, dépense affectée par patient en ordonnée (échelles logarithmiques), surface proportionnelle à la dépense. En bleu, la pathologie la plus coûteuse par patient. Ligne en pointillé : dépense moyenne par personne, c’est-à-dire la dépense totale de la cartographie, soins courants compris, rapportée à ses {personnes} de personnes. Cette moyenne compte chaque personne une fois ; une moyenne des groupes compterait plusieurs fois celles qui ont plusieurs pathologies.",
           "titre_repli": "Patients et dépense par patient des groupes de la cartographie",
           "lecture_repli": "Chaque bulle est un groupe : patients en abscisse, dépense affectée par patient en ordonnée (échelles logarithmiques), surface proportionnelle à la dépense.",
           "mise_en_garde": "Les patients ne sont pas additifs : une personne compte dans chacun de ses groupes. La dépense par patient est la dépense affectée au groupe rapportée à ses patients, et non la dépense totale de ces patients. Soins courants exclus (sans effectif)."

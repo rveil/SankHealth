@@ -1,5 +1,5 @@
 // Graphiques des fenêtres « i » du bandeau (lot 6, version 0.47.0 ; langage
-// commun depuis la version 0.48.1) : financement de la CSBM ; schéma
+// commun depuis la version 0.49.0) : financement de la CSBM ; schéma
 // d'emboîtement de la CSBM, de l'ONDAM et de la DCSi ; dépenses publiques par
 // fonction (treemap à deux niveaux) ; DCSi par pays ; primes et reste à charge
 // par décile ; solde des échanges de produits de santé ; pathologies (treemap,
@@ -366,7 +366,7 @@ export function GraphiquesDeciles({ r, textes, messages, id = 'hf-g-deciles' }) 
 
 // ---- Échanges extérieurs de produits de santé --------------------------------------
 
-const CLASSES_POSTES = { C21Z: 'g-accent-2', C26F: 'g-neutre-2', C32B: 'g-neutre-1' };
+const CLASSES_POSTES = { C21Z: 'g-neutre-2', C26F: 'g-accent-2', C32B: 'g-accent' };
 const COURTS_POSTES = { C21Z: 'Pharmacie', C26F: 'Électromédical', C32B: 'Instruments, optique' };
 // Position des barres : les repères (2000, 2010) sont séparés de la série par un vide.
 const positions = (lignes, L, G, D = 4) => {
@@ -503,11 +503,12 @@ export function TreemapPathologies({ g, grandsPostes, textes, id = 'hf-g-patho-c
 
 const lnAxe = v => Math.log10(v);
 const formatPatients = v => (v >= 1e6 ? `${v / 1e6} M` : `${v / 1e3} k`);
+const fmtEurosEntier = v => `${Math.round(v / 10) * 10}`.replace(/\B(?=(\d{3})+(?!\d))/g, ESPACE) + ESPACE + '€';
 const formatEuros = v => (v >= 1000 ? `${(v / 1000).toString().replace('.', ',')} k€` : `${v} €`);
 const graduations = (min, max) => [1, 3].flatMap(m => [1e2, 1e3, 1e4, 1e5, 1e6, 1e7, 1e8].map(p => m * p)).filter(v => v >= min && v <= max).sort((a, b) => a - b);
 export function BullesPathologies({ b, textes, id = 'hf-g-patho-bulles' }) {
-  const P = b.points, paire = b.paire;
-  const mis = id_ => paire && (id_ === paire.rare.id || id_ === paire.frequente.id);
+  const P = b.points;
+  const mis = id_ => !!(b.max && id_ === b.max.id);
   const dessin = L => {
     const G = 46, D = 10, H = Math.round(L < ETROIT ? L * 1.05 : 380), B = H - 30;
     const xmin = Math.min(...P.map(p => p.patients)) / 1.6, xmax = Math.max(...P.map(p => p.patients)) * 1.6;
@@ -516,16 +517,11 @@ export function BullesPathologies({ b, textes, id = 'hf-g-patho-bulles' }) {
     const y = v => B - (lnAxe(v) - lnAxe(ymin)) / (lnAxe(ymax) - lnAxe(ymin)) * (B - 8);
     const rMax = L < ETROIT ? 18 : 26, vMax = Math.max(...P.map(p => p.valeur));
     const rayon = v => Math.max(Math.sqrt(v / vMax) * rMax, 2.5);
-    // ligne d'égale dépense passant par la paire du message (patients × dépense par patient = constante)
-    let iso = null;
-    if (paire) {
-      const m = (paire.rare.valeur + paire.frequente.valeur) / 2 * 1e9;
-      const x0 = Math.max(xmin, m / ymax), x1 = Math.min(xmax, m / ymin);
-      iso = { x0: x(x0), y0: y(m / x0), x1: x(x1), y1: y(m / x1), m };
-    }
+    // ligne de la dépense moyenne par personne (dépense de la cartographie / effectif total)
+    const moy = b.moyenne && b.moyenne > ymin && b.moyenne < ymax ? { y: y(b.moyenne), texte: `moyenne par personne\u00a0: ${fmtEurosEntier(b.moyenne)}` } : null;
     // libellés : ceux du message d'abord, puis du plus gros au plus petit, sans chevauchement
     const boites = P.map(p => ({ x0: x(p.patients) - rayon(p.valeur), x1: x(p.patients) + rayon(p.valeur), y0: y(p.parPatient) - rayon(p.valeur), y1: y(p.parPatient) + rayon(p.valeur) }));
-    const libelles = [];
+    const libelles = moy ? [{ id: 'moyenne', boite: { x0: L - D - largeurTexte(moy.texte, 11) - 2, x1: L - D, y0: moy.y - 14, y1: moy.y - 1 }, sansTexte: true }] : [];
     const recouvre = (a, c) => a.x0 < c.x1 && c.x0 < a.x1 && a.y0 < c.y1 && c.y0 < a.y1;
     const ordre = P.slice().sort((p, q) => (mis(q.id) - mis(p.id)) || q.valeur - p.valeur);
     for (const p of ordre) {
@@ -558,15 +554,18 @@ export function BullesPathologies({ b, textes, id = 'hf-g-patho-bulles' }) {
       ${gy.map(v => html`<g key=${'y' + v}><line x1=${G} x2=${L - D} y1=${y(v)} y2=${y(v)} class="g-grille" /><text x=${G - 4} y=${y(v) + 3} class="g-petit" text-anchor="end">${formatEuros(v)}</text></g>`)}
       <text x=${L - D} y=${H - 2} class="g-petit" text-anchor="end">patients (échelle logarithmique) →</text>
       <text x=${G + 4} y="12" class="g-petit">↑ dépense par patient</text>
-      ${iso ? html`<line x1=${iso.x0} y1=${iso.y0} x2=${iso.x1} y2=${iso.y1} class="g-iso"><title>Même dépense totale : ${fmt(iso.m / 1e9)}</title></line>` : null}
+      ${moy ? html`<line x1=${G} x2=${L - D} y1=${moy.y.toFixed(1)} y2=${moy.y.toFixed(1)} class="g-iso" /><text x=${L - D} y=${(moy.y - 4).toFixed(1)} class="g-petit g-encre g-halo" text-anchor="end">${moy.texte}</text>` : null}
       ${P.slice().sort((p, q) => q.valeur - p.valeur).map(p => html`<circle key=${p.id} cx=${x(p.patients).toFixed(1)} cy=${y(p.parPatient).toFixed(1)} r=${rayon(p.valeur).toFixed(1)} class=${mis(p.id) ? 'g-bulle g-accent' : 'g-bulle g-neutre-2'}><title>${p.libelle} : ${fmt(p.valeur)} ; ${p.patients.toLocaleString('fr-FR')} patients ; ${Math.round(p.parPatient).toLocaleString('fr-FR')} € par patient</title></circle>`)}
-      ${libelles.filter(l => l.rappel).map(l => { const q = l.rappel, d = Math.hypot(q.x - q.cx, q.y - q.cy) || 1; return html`<line key=${'r' + l.id} x1=${(q.cx + (q.x - q.cx) / d * q.r).toFixed(1)} y1=${(q.cy + (q.y - q.cy) / d * q.r).toFixed(1)} x2=${q.x.toFixed(1)} y2=${q.y.toFixed(1)} class="g-renvoi" />`; })}
-      ${libelles.map(l => html`<text key=${'l' + l.id} x=${l.x.toFixed(1)} y=${l.y.toFixed(1)} text-anchor=${l.a} class=${'g-halo ' + (l.fort ? 'g-etiquette' : 'g-petit g-encre')}>${l.texte}</text>`)}`);
+      ${libelles.filter(l => l.rappel && !l.sansTexte).map(l => { const q = l.rappel, d = Math.hypot(q.x - q.cx, q.y - q.cy) || 1; return html`<line key=${'r' + l.id} x1=${(q.cx + (q.x - q.cx) / d * q.r).toFixed(1)} y1=${(q.cy + (q.y - q.cy) / d * q.r).toFixed(1)} x2=${q.x.toFixed(1)} y2=${q.y.toFixed(1)} class="g-renvoi" />`; })}
+      ${libelles.filter(l => !l.sansTexte).map(l => html`<text key=${'l' + l.id} x=${l.x.toFixed(1)} y=${l.y.toFixed(1)} text-anchor=${l.a} class=${'g-halo ' + (l.fort ? 'g-etiquette' : 'g-petit g-encre')}>${l.texte}</text>`)}`);
   };
   const m = b.message;
   return html`<${Figure} id=${id} titre=${m ? remplir(textes.titre, m) : textes.titre_repli} statut="calcule" lecture=${m ? remplir(textes.lecture, m) : textes.lecture_repli} dessin=${dessin}
     note=${textes.mise_en_garde}
-    tableau=${{ entetes: ['Groupe', 'Patients', 'Dépense par patient', 'Dépense'], lignes: P.slice().sort((p, q) => q.valeur - p.valeur).map(p => [p.libelle, p.patients.toLocaleString('fr-FR'), `${Math.round(p.parPatient).toLocaleString('fr-FR')}${ESPACE}€`, fmt(p.valeur)]) }} />`;
+    tableau=${{ entetes: ['Groupe', 'Patients', 'Dépense par patient', 'Dépense'], lignes: [
+      ...P.slice().sort((p, q) => q.valeur - p.valeur).map(p => [p.libelle, p.patients.toLocaleString('fr-FR'), `${Math.round(p.parPatient).toLocaleString('fr-FR')}${ESPACE}€`, fmt(p.valeur)]),
+      ...(b.moyenne ? [['Ensemble de la cartographie (dépense moyenne par personne)', b.personnes.toLocaleString('fr-FR'), `${Math.round(b.moyenne).toLocaleString('fr-FR')}${ESPACE}€`, fmt(b.moyenne * b.personnes / 1e9)]] : []),
+    ] }} />`;
 }
 
 // ---- Pathologies : rapprochement avec l'ONDAM et la CSBM ---------------------------

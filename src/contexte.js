@@ -171,7 +171,8 @@ export function squarifier(elements, largeur, hauteur) {
   if (!total) return surfaceNulle;
   const k = largeur * hauteur / total;
   const sortie = [];
-  let reste = positifs.sort((a, b) => b.valeur - a.valeur);
+  // un élément marqué « dernier » (tuile « Autres ») est posé en fin de lecture, en bas à droite
+  let reste = positifs.sort((a, b) => (a.dernier ? 1 : 0) - (b.dernier ? 1 : 0) || b.valeur - a.valeur);
   let x = 0, y = 0, w = largeur, h = hauteur;
   const pire = (rangee, cote) => {
     const s = rangee.reduce((t, e) => t + e.valeur * k, 0);
@@ -207,7 +208,7 @@ export function depensesPubliques(modele, donnees, annee) {
   return {
     annee: +a, decalee: a !== String(annee), total: v.total, provisoire: (enr.provisoires || []).includes(a),
     fonctions: X.fonctions.map(f => ({ ...f, valeur: v[f.id], part: v[f.id] / v.total })),
-    // niveau 2 de la santé et de la protection sociale (version 0.48.1), s'il est publié pour l'année
+    // niveau 2 de la santé et de la protection sociale (version 0.49.0), s'il est publié pour l'année
     sousFonctions: X.depenses_niveau2 && X.depenses_niveau2.par_annee[a]
       ? X.sous_fonctions.map(f => ({ ...f, valeur: X.depenses_niveau2.par_annee[a][f.id], part: X.depenses_niveau2.par_annee[a][f.id] / v.total }))
       : [],
@@ -282,7 +283,7 @@ export function balanceSante(donnees) {
 // Montant d'un segment, pour les étiquettes du schéma.
 export const montant = v => fmt(v);
 
-// ---- Langage commun des graphiques (version 0.48.1) --------------------------
+// ---- Langage commun des graphiques (version 0.49.0) --------------------------
 // Chaque graphique des fenêtres « i » porte un titre qui énonce son message
 // clé, calculé ici à partir des données (gabarits de data/textes.json, sans
 // chiffre écrit à la main), et une mise en page « lisible » : pas de tuile ni
@@ -354,7 +355,7 @@ export function treemapLisible(elements, L, H, { montant, autres, entete = 20, m
     if (!regroupes.length) return [];
     if (regroupes.length === 1) return [regroupes[0]];
     const v = regroupes.reduce((s, e) => s + e.valeur, 0);
-    return [{ id: (parent || 'racine') + '-autres', valeur: v, noms: autres(regroupes, parent), membres: regroupes, autres: true }];
+    return [{ id: (parent || 'racine') + '-autres', valeur: v, noms: autres(regroupes, parent), membres: regroupes, autres: true, dernier: true }];
   };
   const poser = () => squarifier([...garde, ...tuileAutres()].map(e => ({ ...e })), L, H);
   const muettesDe = poses => poses.filter(t => !(t.enfants && t.enfants.length) && !etiquetteTuile(t, t.noms, montant(t.valeur)));
@@ -469,44 +470,48 @@ export function messageBalance(b) {
   };
 }
 
-// ---- Pathologies : treemap et bulles (version 0.48.1) ----------------------------
+// ---- Pathologies : treemap et bulles (version 0.49.0) ----------------------------
 
-// Groupes de niveau 1 de l'année, avec leur dépense par grand poste ; les trois
-// plus gros groupes et leur part du total (message du treemap).
+// Groupes de niveau 1 de l'année, avec leur nature et leur dépense par grand
+// poste ; les trois plus gros groupes parmi les pathologies (hors traitements,
+// épisodes de soins et groupes qui ne sont pas des pathologies) et leur part du
+// total (message du treemap).
 export function groupesPathologies(p, annee) {
   const total = montantGroupe(p, p.total.id, annee);
   const groupes = racines(p).map(g => ({
-    id: g.id, libelle: g.court || g.libelle, abrege: g.abrege || g.court || g.libelle,
+    id: g.id, libelle: g.court || g.libelle, abrege: g.abrege || g.court || g.libelle, nature: g.nature || null,
     valeur: montantGroupe(p, g.id, annee), grandsPostes: montantsParGrandPoste(p, g.id, annee), patients: patientsGroupe(p, g.id, annee),
   })).sort((a, b) => b.valeur - a.valeur);
-  const tete = groupes.slice(0, 3);
+  const tete = groupes.filter(g => g.nature === 'pathologie').slice(0, 3);
+  const partTete = tete.reduce((s, g) => s + g.valeur, 0) / total;
   return {
-    annee, total, groupes, tete: tete.map(g => g.id),
-    partTete: tete.reduce((s, g) => s + g.valeur, 0) / total,
-    message: { groupes: tete.map((g, i) => (i ? minuscule(g.abrege) : g.abrege)).join(', ').replace(/, ([^,]*)$/, ' et $1'), part: points(100 * tete.reduce((s, g) => s + g.valeur, 0) / total, 0), annee },
+    annee, total, groupes, tete: tete.map(g => g.id), partTete,
+    message: { groupes: tete.map((g, i) => (i ? minuscule(g.abrege) : g.abrege)).join(', ').replace(/, ([^,]*)$/, ' et $1'), part: points(100 * partTete, 0), annee },
   };
 }
 
 // Bulles : patients (abscisse), dépense affectée par patient (ordonnée), dépense
-// totale (surface). Les soins courants, sans effectif, sont exclus. Message :
-// la paire de groupes de dépense voisine (à 10 % près) dont les effectifs sont
-// les plus éloignés.
-export function bullesPathologies(p, annee, tolerance = 0.1) {
+// totale (surface). Les soins courants, sans effectif, sont exclus. Message : la
+// pathologie la plus coûteuse par patient, rapportée à la dépense moyenne par
+// personne de la cartographie (dépense totale, soins courants compris, rapportée à
+// l'effectif total de la cartographie). Cette moyenne est pondérée et sans double
+// compte ; une moyenne des groupes compterait plusieurs fois les personnes qui ont
+// plusieurs pathologies (les patients ne sont pas additifs).
+export function bullesPathologies(p, annee) {
   const g = groupesPathologies(p, annee);
-  const points_ = g.groupes.filter(x => x.patients).map(x => ({ ...x, parPatient: x.valeur * 1e9 / x.patients }));
-  let paire = null;
-  for (const a of points_) for (const b of points_) {
-    if (a.patients >= b.patients || Math.abs(a.valeur / b.valeur - 1) > tolerance) continue;
-    const f = b.patients / a.patients;
-    if (!paire || f > paire.facteur) paire = { rare: a, frequente: b, facteur: f };
-  }
-  const millions = n => (n >= 1e6 ? `${(n / 1e6).toFixed(1).replace('.', ',')}${ESPACE}million${n >= 2e6 ? 's' : ''}` : `${Math.round(n / 1000).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ESPACE)}${ESPACE}000`);
+  const pts = g.groupes.filter(x => x.patients).map(x => ({ ...x, parPatient: x.valeur * 1e9 / x.patients }));
+  const personnes = patientsGroupe(p, p.total.id, annee);
+  const moyenne = personnes ? g.total * 1e9 / personnes : null;
+  const patho = pts.filter(x => x.nature === 'pathologie');
+  const max = patho.length ? patho.reduce((m, x) => (x.parPatient > m.parPatient ? x : m)) : null;
+  const millions = n => `${(n / 1e6).toFixed(1).replace('.', ',')}${ESPACE}million${n >= 2e6 ? 's' : ''}`;
+  // montant en euros, séparateur de milliers insécable (le titre ne coupe pas « 3 140 € »)
+  const eurosInsecables = v => fmtEuros(v).replace(/ /g, ESPACE);
   return {
-    annee, points: points_, paire,
-    message: paire ? {
-      facteur: Math.round(paire.facteur), rare: minuscule(paire.rare.abrege), frequente: minuscule(paire.frequente.abrege), annee,
-      rare_maj: majuscule(paire.rare.abrege), patients_rare: millions(paire.rare.patients), patients_frequente: millions(paire.frequente.patients),
-      montant: fmt((paire.rare.valeur + paire.frequente.valeur) / 2),
+    annee, points: pts, max, moyenne, personnes,
+    message: max && moyenne ? {
+      groupe: max.abrege, facteur: Math.round(max.parPatient / moyenne), par_patient: eurosInsecables(max.parPatient), moyenne: eurosInsecables(moyenne),
+      personnes: millions(personnes), annee,
     } : null,
   };
 }

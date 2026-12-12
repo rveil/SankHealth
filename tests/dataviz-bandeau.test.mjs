@@ -1,4 +1,4 @@
-// Langage commun des graphiques des fenêtres « i » (version 0.48.1) : titres
+// Langage commun des graphiques des fenêtres « i » (version 0.49.0) : titres
 // qui énoncent un message calculé, treemaps sans tuile muette (regroupement
 // « Autres »), niveau 2 de la COFOG, treemap et bulles des pathologies.
 // Tests sans navigateur.
@@ -124,23 +124,38 @@ test('messages : calculés à partir des données, cohérents avec les séries',
   }
 });
 
-test('pathologies : trois plus gros groupes ; bulles et paire « même dépense, effectifs éloignés »', () => {
+test('pathologies : nature des groupes ; trois plus grosses pathologies ; bulles et dépense moyenne par personne', () => {
+  // chaque groupe a une nature, celle de son groupe de niveau 1 ; les groupes qui ne sont pas des pathologies sont repérés
+  const NATURES = Object.keys(P.natures);
+  for (const g of P.groupes) assert.ok(NATURES.includes(g.nature), `${g.id} : nature`);
+  for (const id of ['HHP_CAT_INC', 'POP_TOT_ABS', 'top_SoiCour']) assert.equal(P.groupes.find(g => g.id === id).nature, 'hors_pathologie', id);
+  for (const g of P.groupes.filter(x => x.parent)) assert.equal(g.nature, P.groupes.find(x => x.id === g.parent).nature, g.id);
   for (const a of [2021, 2022, 2023, 2024]) {
     const g = groupesPathologies(P, a);
     proche(g.groupes.reduce((s, x) => s + x.valeur, 0), montantGroupe(P, P.total.id, a), 1e-4, `total ${a}`);
-    assert.equal(g.tete.length, 3);
-    assert.ok(g.groupes.slice(3).every(x => x.valeur <= g.groupes[2].valeur));
+    // les trois plus grosses pathologies, à l'exclusion des autres natures
+    const patho = g.groupes.filter(x => x.nature === 'pathologie');
+    assert.deepEqual(g.tete, patho.slice(0, 3).map(x => x.id));
+    proche(g.partTete, patho.slice(0, 3).reduce((s, x) => s + x.valeur, 0) / g.total, 1e-12, `part ${a}`);
     const b = bullesPathologies(P, a);
     assert.ok(b.points.every(p => p.patients > 0), 'soins courants (sans effectif) exclus');
     for (const p of b.points) proche(p.parPatient, p.valeur * 1e9 / p.patients, 1e-6, p.id);
-    if (b.paire) {
-      assert.ok(Math.abs(b.paire.rare.valeur / b.paire.frequente.valeur - 1) <= 0.1, 'dépenses voisines');
-      assert.ok(b.paire.frequente.patients > b.paire.rare.patients);
-      // aucune autre paire de dépenses voisines n'a des effectifs plus éloignés
-      for (const x of b.points) for (const y of b.points) {
-        if (x.patients < y.patients && Math.abs(x.valeur / y.valeur - 1) <= 0.1) assert.ok(y.patients / x.patients <= b.paire.facteur + 1e-9);
-      }
-      assert.doesNotMatch(Object.values(b.message).join(' '), /\{/);
-    }
+    // pathologie la plus coûteuse par patient ; moyenne : dépense totale / effectif total de la cartographie
+    assert.equal(b.max.nature, 'pathologie');
+    for (const p of b.points.filter(x => x.nature === 'pathologie')) assert.ok(p.parPatient <= b.max.parPatient);
+    proche(b.moyenne, montantGroupe(P, P.total.id, a) * 1e9 / P.total.patients.par_annee[a].patients, 1e-6, `moyenne ${a}`);
+    assert.equal(b.message.facteur, Math.round(b.max.parPatient / b.moyenne));
+    assert.doesNotMatch(Object.values(b.message).join(' '), /\{/);
   }
+});
+
+test('treemap : la tuile « Autres » est posée en dernier (en bas à droite)', () => {
+  const g = groupesPathologies(P, 2024);
+  const el = g.groupes.map(x => ({ id: x.id, valeur: x.valeur, noms: [x.libelle, x.abrege] }));
+  const t = treemapLisible(el, 830, 548, { montant: fmt, autres: m => [`${m.length} autres groupes`, 'Autres'] });
+  const autres = t.find(x => x.membres);
+  assert.ok(autres, 'des groupes sont regroupés à cette taille');
+  assert.equal(t[t.length - 1].id, autres.id);
+  proche(autres.x + autres.w, 830, 1e-6, 'bord droit');
+  proche(autres.y + autres.h, 548, 1e-6, 'bord bas');
 });

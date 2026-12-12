@@ -220,11 +220,11 @@ test('textes des fenêtres : complets, sans chiffre écrit à la main, gabarits 
   const { description, ...textes } = T;
   void description;
   assert.ok(!/\d/.test(JSON.stringify(textes)), 'chiffre écrit à la main dans textes.bandeau');
-  // gabarits remplis par l'interface et par les messages des graphiques (src/contexte.js, version 0.48.1)
+  // gabarits remplis par l'interface et par les messages des graphiques (src/contexte.js, version 0.49.0)
   const GABARITS = new Set(['annee', 'rac_part', 'ondam', 'precedente', 'debut', 'fin',
     'proportion', 'rang', 'montant', 'part', 'code_sante', 'code_protection', 'maladie', 'code_maladie', 'montant_maladie',
     'valeur', 'n', 'ue', 'max', 'rang_max', 'dernier', 'avant', 'apres', 'groupe', 'facteur', 'moyenne', 'pharmacie', 'dispositifs',
-    'sante', 'total', 'groupes', 'rare', 'frequente', 'patients_rare', 'patients_frequente', 'commun', 'part_csbm', 'part_ondam']);
+    'sante', 'total', 'groupes', 'par_patient', 'personnes', 'commun', 'part_csbm', 'part_ondam']);
   for (const [k, t] of Object.entries(T.tuiles)) {
     for (const champ of ['nature', 'definition', 'usages']) assert.ok(typeof t[champ] === 'string' && t[champ].length > 20, `${k}.${champ}`);
     assert.ok(t.comprend.length && t.ne_comprend_pas.length, `${k} : champ`);
