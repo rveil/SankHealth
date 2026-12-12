@@ -124,6 +124,23 @@ export function rendreDiagramme(app) {
       hautSuivant = (deuxLignes[n.id] ? cy - F : cy + 3 * F) - 10 * F;
     }
   });
+  // Zone sensible des blocs (12 décembre 2026, constat 14 du contrôle de
+  // l'affichage du 11 décembre) : un bloc fait 13 unités de large, soit 10 à
+  // 13 px à l'écran. Un tracé transparent posé sur le bloc (un tracé et non un
+  // rectangle : le bloc reste le seul rectangle du nœud) porte sa cible à 24 px
+  // (44 px au toucher) : en largeur, de part et d'autre du bloc, sauf dans la
+  // première colonne, alignée sur la marge de la page, où elle ne s'étend que
+  // vers la droite, côté du libellé ; en hauteur, sans dépasser la moitié de
+  // l'espace qui le sépare de ses voisins de colonne, ni sortir du dessin.
+  const cible = (tactile ? 44 : 24) / (e * (S.z || 1));
+  const zones = {};
+  Object.values(parColonne).forEach(arr => arr.forEach((n, i) => {
+    const avant = i > 0 ? (n.y - (arr[i - 1].y + arr[i - 1].h)) / 2 : Infinity, apres = i < arr.length - 1 ? (arr[i + 1].y - (n.y + n.h)) / 2 : Infinity;
+    const dy = Math.max(0, (cible - n.h) / 2);
+    const haut = Math.max(0, Math.min(dy, avant, n.y)), bas = Math.max(0, Math.min(dy, apres, dims.h - (n.y + n.h)));
+    const ext = Math.max(0, cible - n.w), gauche = n.col === 0 ? 0 : ext / 2;
+    zones[n.id] = { x: n.x - gauche, y: n.y - haut, w: n.w + ext, h: n.h + haut + bas };
+  }));
   // Libellés serrés (petits nœuds d'une colonne détaillée) : un libellé qui
   // en chevaucherait un autre, d'un nœud plus important, n'est pas dessiné ;
   // il reste au survol, dans l'infobulle, la fiche et le tableau des flux.
@@ -165,6 +182,7 @@ export function rendreDiagramme(app) {
         onPointerDown=${app.onNodeDown(n.id)} onClick=${app.onNodeClick(n.id)}>
       <rect x=${n.x} y=${n.y} width=${n.w} height=${n.h} rx="2" fill=${fill} stroke=${entite ? P.ink : P.halo} stroke-width=${entite ? 2 : 0.7} />
       ${estime ? html`<rect x=${n.x} y=${n.y} width=${n.w} height=${n.h} rx="2" fill="url(#hf-hatch)" opacity="0.5" pointer-events="none" />` : null}
+      ${zones[n.id] ? html`<path class="hf-zone-noeud" d=${`M${zones[n.id].x},${zones[n.id].y}h${zones[n.id].w}v${zones[n.id].h}h${-zones[n.id].w}z`} fill="transparent" />` : null}
     </g>`);
     // un libellé se clique comme son bloc (sélection, puis zoom) : il ne compte pas comme un clic dans le vide du diagramme (version 0.45.0)
     const lc = { 'font-family': POLICE, 'paint-order': 'stroke', stroke: P.halo, 'stroke-width': 3, 'stroke-linejoin': 'round', style: 'cursor: pointer; transition: opacity .2s', opacity: dimv,

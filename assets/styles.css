@@ -331,7 +331,9 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 .hf-ariane li { display: inline; }
 .hf-ariane li + li::before { content: "›"; content: "›" / ""; margin: 0 5px; color: var(--muted); }
 .hf-ariane li[aria-current] { font-weight: 700; }
-.hf-ariane .hf-lien { font-size: inherit; }
+.hf-ariane .hf-lien { font-size: inherit; position: relative; }
+/* cible des liens du fil d'Ariane : 24 px de haut, 44 px au toucher (le bandeau s'agrandit d'autant), sans changer la hauteur des lignes */
+.hf-ariane .hf-lien::after { content: ''; position: absolute; inset: -5px -3px; }
 .hf-lien-copie { font: inherit; font-size: 12px; min-width: 0; width: 18em; max-width: 100%; padding: 3px 6px; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); color: var(--ink); }
 
 /* ---- Diagramme ---- */
@@ -475,7 +477,8 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 /* ---- Focus visible ---- */
 .hf-root :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .hf-noeud:focus { outline: none; }
-.hf-noeud:focus-visible > rect:first-child { stroke: var(--focus); stroke-width: 3px; }
+/* contour double des blocs (constat 15 du contrôle de l'affichage) : trait de l'encre, liseré de la couleur du fond juste autour, visible sur un bloc sombre comme sur un bloc clair */
+.hf-noeud:focus-visible > rect:first-child { stroke: var(--focus); stroke-width: 3px; outline: 2px solid var(--bg); outline-offset: 1.5px; }
 .hf-fenetre:focus { outline: none; }
 
 /* ---- Zone principale : barre d'outils, diagramme, aide, légende ---- */
@@ -559,6 +562,8 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
   .hf-annees .hf-puce { min-width: 44px; }
   .hf-zoom .hf-outil { min-width: 44px; min-height: 44px; }
   .hf-fermer.petit { width: 44px; height: 44px; }
+  .hf-bandeau.hf-entite { padding-top: 15px; padding-bottom: 15px; overflow: clip; }
+  .hf-ariane .hf-lien::after { inset: -15px -4px; }
 }
 /* indice de glissement (téléphone) : le dessin garde une largeur utile de 700 px */
 .hf-indice-glisser { position: absolute; left: 8px; right: 8px; bottom: 6px; margin: 0; padding: 4px 10px; border-radius: 6px; background: var(--panel); border: 1px solid var(--line); color: var(--ink); font-size: 12px; text-align: center; pointer-events: none; }

@@ -171,3 +171,63 @@ test('puces des filtres, étiquette du filtre et libellé court du financeur de 
     assert.deepEqual(journal.erreurs, []);
   } finally { await env.fermer(); }
 });
+
+// Petits blocs et fil d'Ariane (constats 14 et 15 du contrôle de l'affichage
+// du 11 décembre 2026) : zone sensible des blocs de 24 px (44 px au toucher)
+// sans empiéter sur les voisins, liens du fil d'Ariane de même hauteur
+// cliquable, contour de focus double.
+test('cibles : blocs du diagramme et liens du fil d’Ariane, 24 px (44 px au toucher) ; contour de focus double', { skip: SAUT, timeout: 180000 }, async t => {
+  const env = await demarrer(t);
+  if (!env) return;
+  try {
+    for (const [nom, options, cible] of [['1440', { viewport: { width: 1440, height: 900 } }, 24], ['390', { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }, 44]]) {
+      const { page, journal } = await ouvrir(env, { volet: 'replie', ...options });
+      for (const q of ['', '?entite=mg&isoler=1&selection=mg', '?detail=fin,off,dest']) {
+        await page.goto(env.adresse + q);
+        await page.waitForSelector('.hf-zone-noeud');
+        const r = await page.evaluate(() => {
+          const svg = document.querySelector('.hf-diagramme svg');
+          const blocs = [...svg.querySelectorAll('[data-noeud]')].map(g => {
+            const b = g.querySelector('rect').getBoundingClientRect(), z = g.querySelector('.hf-zone-noeud').getBoundingClientRect();
+            return { id: g.dataset.noeud, col: g.dataset.col, b, z: { top: z.top, bottom: z.bottom, width: z.width, left: z.left, right: z.right } };
+          });
+          // la zone contient le bloc ; deux zones d'une même colonne ne se chevauchent pas
+          const fautes = [];
+          for (const x of blocs) {
+            if (x.z.left > x.b.left + 0.01 || x.z.right < x.b.right - 0.01 || x.z.top > x.b.top + 0.01 || x.z.bottom < x.b.bottom - 0.01) fautes.push(`${x.id} : zone plus petite que le bloc`);
+            for (const y of blocs) if (x !== y && x.col === y.col && x.z.top < y.z.bottom - 0.5 && y.z.top < x.z.bottom - 0.5) fautes.push(`${x.id} et ${y.id} : zones superposées`);
+          }
+          return { largeurMin: Math.min(...blocs.map(x => x.z.width)), fautes, transparent: [...svg.querySelectorAll('.hf-zone-noeud')].every(z => z.getAttribute('fill') === 'transparent') };
+        });
+        assert.ok(r.largeurMin >= cible - 0.5, `${nom}${q} : zone de ${r.largeurMin} px`);
+        assert.deepEqual(r.fautes, [], `${nom}${q}`);
+        assert.ok(r.transparent);
+      }
+      // fil d'Ariane : hauteur cliquable des liens, mesurée par le point le plus haut qui les atteint
+      await page.goto(env.adresse + '?entite=mg&isoler=1&selection=mg');
+      await page.waitForSelector('.hf-ariane button');
+      const liens = await page.evaluate(c => [...document.querySelectorAll('.hf-ariane button')].map(b => {
+        const r = b.getBoundingClientRect(), x = r.left + r.width / 2, m = (r.top + r.bottom) / 2;
+        return { texte: b.textContent, haut: document.elementFromPoint(x, m - c / 2 + 1) === b, bas: document.elementFromPoint(x, m + c / 2 - 1) === b };
+      }), cible);
+      for (const l of liens) assert.ok(l.haut && l.bas, `${nom} : « ${l.texte} » cliquable sur ${cible} px de haut`);
+      assert.deepEqual(journal.erreurs, []);
+      await page.close();
+    }
+    // contour de focus des blocs : trait de l'encre et liseré du fond, dans les deux habillages
+    const { page } = await ouvrir(env, { volet: 'replie', viewport: { width: 1440, height: 900 } });
+    for (const style of ['sobre', 'editorial']) {
+      await page.goto(env.adresse + '?style=' + style);
+      await page.waitForSelector('[data-noeud="secu"]');
+      await page.locator('.hf-reinitialiser').focus();
+      for (let i = 0; i < 40 && !(await page.evaluate(() => document.activeElement.dataset.noeud === 'secu')); i++) await page.keyboard.press('Tab');
+      const c = await page.evaluate(() => {
+        const r = document.activeElement.querySelector('rect'), s = getComputedStyle(r), fond = getComputedStyle(document.querySelector('.hf-root')).getPropertyValue('--bg').trim();
+        return { trait: s.strokeWidth, contour: s.outlineStyle, largeur: s.outlineWidth, couleur: s.outlineColor, fond };
+      });
+      assert.equal(c.trait, '3px', style);
+      assert.equal(c.contour, 'solid', style);
+      assert.equal(c.largeur, '2px', style);
+    }
+  } finally { await env.fermer(); }
+});
