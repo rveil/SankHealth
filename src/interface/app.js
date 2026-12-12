@@ -28,6 +28,7 @@ import { Entete, Bandeau } from './entete.js';
 import { descriptionVue } from './partager.js';
 import { BarreOutils } from './outils.js';
 import { Pied } from './pied.js';
+import { transitionZoom, transitionFondu } from './transitions.js';
 import { VoletAffichage, VoletFiltres } from './volets.js';
 import { BandeauPerimetre, BandeauFiltre, BandeauComparaison, FilAriane, Scene, Legende } from './zone-diagramme.js';
 import { suivreLaPile, appliquerCran, retour as retourPile } from './pile.js';
@@ -57,7 +58,6 @@ const ECHELLE_MIN = 700 / 900; // largeur utile minimale du dessin : 700 px (900
 const ZOOM_MIN = 0.4, ZOOM_MAX = 4;
 const borner = z => Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, z));
 const SAISIE = /^(INPUT|SELECT|TEXTAREA)$/;
-const mouvementReduit = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export class App extends Component {
   constructor(props) {
@@ -165,7 +165,7 @@ export class App extends Component {
     const S = this.state, e = etatFermeture(S, this.filtreDeLaFiche());
     if (!e) return;
     const sortie = S.isoler && e.isoler === false;
-    if (sortie) this.transitionZoom(null, false);
+    if (sortie) transitionZoom(this, null, false);
     this.setState({ ...e, hoverNode: null, ...(sortie ? { yOver: {}, z: 1, px: 0, py: 0 } : {}) });
   };
   // Zoomer sur un bloc : ses flux seuls et sa décomposition par défaut.
@@ -173,14 +173,14 @@ export class App extends Component {
     const S = this.state, M = this.props.modele;
     if (!zoomUtile(M, S, this.graph, id)) return;
     const n = this.graph && this.graph.nodes[id];
-    this.transitionZoom(id, true);
+    transitionZoom(this, id, true);
     if (clavier) this.focusApresZoom = { col: n ? n.col : 1 };
     this.dernierZoom = Date.now();
     this.setState({ ...etatZoom(M, S, id), hoverNode: null, yOver: {}, z: 1, px: 0, py: 0 });
   };
   // Fil d'Ariane : remonter au niveau id ; le niveau quitté reste sélectionné.
   remonter = id => {
-    this.transitionZoom(null, false);
+    transitionZoom(this, null, false);
     this.setState({ ...etatRemonter(this.props.modele, this.state, id), hoverNode: null, yOver: {}, z: 1, px: 0, py: 0 });
   };
   // Clic dans le vide du diagramme et Échap : remonter le fil d'Ariane d'un
@@ -195,7 +195,7 @@ export class App extends Component {
   retour = () => retourPile(this);
   // « Vue d'ensemble » : ni zoom ni sélection.
   vueEnsemble = () => {
-    if (this.state.isoler) this.transitionZoom(null, false);
+    if (this.state.isoler) transitionZoom(this, null, false);
     this.setState({ ...VUE_ENSEMBLE, hoverNode: null, yOver: {}, z: 1, px: 0, py: 0 });
   };
   // En-têtes des colonnes optionnelles (version 0.23.0, même logique pour les
@@ -215,9 +215,9 @@ export class App extends Component {
     const isoler = e.isoler != null ? e.isoler : S.isoler, entite = e.entite !== undefined ? e.entite : S.entite;
     const apres = isoler && entite ? entite : null;
     const change = avant !== apres;
-    if (!change) this.transitionFondu();
-    else if (apres && !(avant && cheminDe(M, avant).some(c => c.id === apres))) this.transitionZoom(id || apres, true);
-    else this.transitionZoom(null, false);
+    if (!change) transitionFondu(this);
+    else if (apres && !(avant && cheminDe(M, avant).some(c => c.id === apres))) transitionZoom(this, id || apres, true);
+    else transitionZoom(this, null, false);
     this.setState({ ...e, hoverNode: null, yOver: {}, ...(change ? { z: 1, px: 0, py: 0 } : {}) });
   }
   // État des en-têtes des colonnes optionnelles du diagramme : grisé (la vue
@@ -245,7 +245,7 @@ export class App extends Component {
     // vue « Pathologies » (version 0.46.0) : ses blocs n'existent pas ailleurs, ni ceux des autres périmètres chez elle
     if ((p === 'pathologies') !== (S.perimetre === 'pathologies')) {
       if (p === S.perimetre) return;
-      if (S.isoler) this.transitionZoom(null, false);
+      if (S.isoler) transitionZoom(this, null, false);
       this.setState({ perimetre: p, ...VUE_ENSEMBLE, comparer: null, hoverNode: null, yOver: {}, z: 1, px: 0, py: 0 });
       return;
     }
@@ -254,57 +254,6 @@ export class App extends Component {
     const selection = p === 'ondam' && (estMembre(M, S.selection) || estMode(M, S.selection)) ? null : S.selection;
     this.setState({ perimetre: p, entite, selection, detailler: S.detailler && detaillable(M, entite, p), modes: S.modes && modesPossibles(M, entite, p), intermediaires: S.intermediaires && p === 'csbm' });
   };
-
-  // Calque décoratif de transition : copie du dessin affiché, sans ses rôles
-  // ni ses attributs d'accessibilité, qui ne capte aucun clic ; null si le
-  // mouvement est réduit ou le dessin absent.
-  calqueDeTransition({ textes }) {
-    if (typeof document === 'undefined' || !this.conteneur || mouvementReduit()) return null;
-    const zone = this.conteneur, scene = zone.parentElement, svg = zone.querySelector('svg');
-    if (!svg || !scene || typeof svg.animate !== 'function') return null;
-    const rz = zone.getBoundingClientRect(), rs = scene.getBoundingClientRect();
-    const copie = svg.cloneNode(true);
-    if (!textes) copie.querySelectorAll('text').forEach(t => t.remove());
-    copie.querySelectorAll('[data-noeud], [data-entete], [tabindex], [role], [aria-label]').forEach(el => ['data-noeud', 'data-entete', 'tabindex', 'role', 'aria-label', 'aria-describedby', 'aria-disabled', 'aria-pressed'].forEach(a => el.removeAttribute(a)));
-    copie.querySelectorAll('title').forEach(t => t.remove());
-    const calque = document.createElement('div');
-    calque.className = 'hf-transition';
-    calque.setAttribute('aria-hidden', 'true');
-    calque.inert = true;
-    Object.assign(calque.style, { left: rz.left - rs.left + 'px', top: rz.top - rs.top + 'px', width: rz.width + 'px', height: rz.height + 'px' });
-    calque.appendChild(copie);
-    scene.appendChild(calque);
-    const fin = () => calque.remove();
-    setTimeout(fin, 700);
-    return { zone, copie, rz, fin };
-  }
-  // Transition de zoom (environ 300 ms), quand le niveau de zoom change : le
-  // dessin précédent, sans ses textes, s'agrandit depuis le bloc (zoom avant)
-  // ou se réduit (zoom arrière) en s'effaçant ; le nouveau dessin apparaît en
-  // fondu (opacité seule : les positions mesurées restent justes). Supprimée
-  // si le mouvement est réduit.
-  transitionZoom(id, avant) {
-    const c = this.calqueDeTransition({ textes: false });
-    if (!c) return;
-    const bloc = id && c.zone.querySelector(`[data-noeud="${CSS.escape(id)}"] rect`);
-    const rb = bloc ? bloc.getBoundingClientRect() : null;
-    const ox = rb ? rb.left + rb.width / 2 - c.rz.left : c.rz.width / 2, oy = rb ? rb.top + rb.height / 2 - c.rz.top : c.rz.height / 2;
-    c.copie.style.transformOrigin = `${ox}px ${oy}px`;
-    const a = c.copie.animate([{ transform: 'scale(1)', opacity: 1 }, { transform: avant ? 'scale(2.4)' : 'scale(0.55)', opacity: 0 }], { duration: 300, easing: 'ease-in' });
-    a.onfinish = c.fin; a.oncancel = c.fin;
-    this.apparition = true;
-  }
-  // Fondu enchaîné (environ 250 ms), quand la vue change sans changer de
-  // niveau de zoom (colonne des modes ou des intermédiaires ajoutée ou
-  // retirée) : le dessin précédent, textes compris, s'efface sur place
-  // pendant que le nouveau apparaît.
-  transitionFondu() {
-    const c = this.calqueDeTransition({ textes: true });
-    if (!c) return;
-    const a = c.copie.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 250, easing: 'ease-in-out' });
-    a.onfinish = c.fin; a.oncancel = c.fin;
-    this.apparition = true;
-  }
 
   componentDidMount() {
     window.addEventListener('popstate', this.onAdresse);
@@ -742,7 +691,6 @@ export class App extends Component {
   // ---- Rendu ----
   render() {
     const S = this.state, M = this.props.modele, D = this.props.donnees;
-    const set = changes => () => this.setState(changes);
     const diagramme = rendreDiagramme(this);
     const Y = M.YEARS[S.year];
     const perim = M.PERIMETRES[S.perimetre];
