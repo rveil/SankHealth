@@ -204,6 +204,8 @@ export function creerModele(donnees) {
   const GROUP_TO_AGG = Object.fromEntries(AGG_DEST.map(d => [d.group, d.id]));
   const AGG_DEST_MAP = {};
   DESTINATIONS.forEach(d => { AGG_DEST_MAP[d.id] = GROUP_TO_AGG[d.group]; });
+  // destinations retirées (anciens liens) : identifiant → nœud qui les reprend
+  const ANCIENNES_DEST = Object.fromEntries((E.anciennes_destinations || []).map(d => [d.id, d.vers]));
 
   // ---- ONDAM -----------------------------------------------------------------
   const SO = C.ondam.sous_objectifs;
@@ -782,7 +784,7 @@ export function creerModele(donnees) {
 
   return {
     YEARS, DEFAULT_YEAR, PATHOLOGIES, NIVEAUX, MODES, FINANCEURS_NIV, FINANCEURS, FIN_IDS, FIN_DETAIL, SECU_SET, CATS, GROUPS, DESTINATIONS, ACTEURS, PERIMETRES, PROFESSIONS,
-    AGG_ACTEURS, AGG_DEST, AGG_ACTEUR_MAP, SO, ID_NON_REPARTI, ID_EXCEDENT, ID_ECART_ONDAM, estEcartOndam,
+    AGG_ACTEURS, AGG_DEST, AGG_ACTEUR_MAP, ANCIENNES_DEST, SO, ID_NON_REPARTI, ID_EXCEDENT, ID_ECART_ONDAM, estEcartOndam,
     IMPORTS, IMPORTS_F, PROFILS, ONDAM_FINANCEUR, TOTAL_REGROUPEMENT,
     buildGraph, buildBase, buildOndam, importations, importationsFourchette, ecartsProfils, sourcesEmploi,
   };

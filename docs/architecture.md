@@ -146,14 +146,16 @@ Un **profil d'emploi** répartit les recettes d'un offreur ou d'un intermédiair
   "id": "mg", "libelle": "Médecins généralistes", "applique_a": ["mg"], "annee": 2023,
   "description": "Insee, Ésane 2023, sous-classe 8621Z.",
   "composantes": [
-    { "valeurs": { "prelevements": 0.036, "amortissements": 0.038 }, "unite": "part", "annee": 2023,
+    { "valeurs": { "impots_production": 0.036, "amortissements": 0.038 }, "unite": "part", "annee": 2023,
       "statut": "calcule", "source": "insee_esane_2023", "reference": "…", "date_controle": "2026-12-06", "methode": "…" },
-    { "valeurs": { "rev_mg": 0.448, "prelevements": 0.192 }, "unite": "part", "annee": 2023,
+    { "valeurs": { "rev_mg": 0.448, "cot_liberaux": 0.192 }, "unite": "part", "annee": 2023,
       "statut": "estime", "source": "insee_esane_2023", "reference": "…", "date_controle": null, "methode": "…",
-      "fourchette": { "rev_mg": [0.405, 0.493], "prelevements": [0.156, 0.230] } }
+      "fourchette": { "rev_mg": [0.405, 0.493], "cot_liberaux": [0.156, 0.230] } }
   ]
 }
 ```
+
+**Prélèvements obligatoires.** La famille `prelevements` (regroupement `agg_prelev`) compte trois destinations : `cot_employeurs` (cotisations patronales sur les salaires versés), `cot_liberaux` (cotisations et contributions sociales personnelles des libéraux) et `impots_production` (impôts et taxes nets de subventions, d'après Ésane ; pour les cliniques, les impôts sur les bénéfices y sont rangés, faute de destination propre). Les salaires restent bruts : cotisations salariales et CSG y sont comprises. Le script arrondit d'un bloc les prélèvements d'une composante avant de les partager, de sorte que leur total est celui de l'ancienne destination unique (test `prelevements`).
 
 Une même destination peut apparaître dans plusieurs composantes : ses parts s'additionnent, ses bornes aussi. L'ordre des clés fixe l'ordre des flux. Chaque profil totalise 100 % (test de conservation) ; si un profil s'en écartait, l'écart serait affiché (§ 4.3), jamais absorbé.
 
@@ -197,6 +199,7 @@ Les profils et les blocs sont produits par `outils/profils-emploi.mjs`, qui cont
 **`emploi.json`** :
 
 - `destinations` : `{ id, libelle, famille }` ; `regroupements_destinations` : `{ id, libelle, famille, ordre }` ;
+- `anciennes_destinations` : `{ id, vers, note }`, destinations retirées dont les anciens liens (`entite=`) ouvrent le nœud `vers` (`prelevements` → `agg_prelev`) ;
 - `parts_importees` : série, par destination ou regroupement, de la part supposée importée, avec sa fourchette ;
 - `intermediaires` : `{ id, libelle, categorie, couleur }` ;
 - `blocs` : clés de répartition communes, en séries totalisant 100 % (répartition des salaires hospitaliers médicaux et non médicaux par métier) ;

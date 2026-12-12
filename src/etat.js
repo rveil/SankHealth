@@ -138,6 +138,8 @@ export function detaillable(modele, id, perimetre) {
 // offreur qui l'absorbe ; null si l'identifiant n'a jamais existé.
 export function resoudreAncien(modele, id) {
   const N = modele.NIVEAUX;
+  // destination retirée (« prelevements », partagée en trois destinations)
+  if (modele.ANCIENNES_DEST && Object.hasOwn(modele.ANCIENNES_DEST, id)) return modele.ANCIENNES_DEST[id];
   const a = N && N.ancien(id);
   if (!a) return null;
   const m = Object.values(N.MEMBRES).find(x => x.organisme === id);
