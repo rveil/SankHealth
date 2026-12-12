@@ -19,25 +19,26 @@ import { rendreDiagramme } from './diagramme.js';
 import { contenuFiche, Fiche, dePerimetre } from './fiche.js';
 import { Limites } from './limites.js';
 import { FenetreIndicateur } from './indicateur.js';
-import { ligneContexte, tuileDuPanneau } from '../contexte.js';
+import { tuileDuPanneau } from '../contexte.js';
 import { TableauFlux } from './tableau.js';
 import { Explorer } from './explorer.js';
-import { CarteParcours, Repere, lancerDemo, quitterLecture, avancer, lectureCourante, etapeDeLaDemo, fenetreFlottante, ouverturesDeLEtat } from './parcours.js';
+import { CarteParcours, Repere, quitterLecture, avancer, lectureCourante, etapeDeLaDemo, fenetreFlottante, ouverturesDeLEtat } from './parcours.js';
 import { Aide } from './aide.js';
-import { Puce, VoletAffichage, VoletFiltres, modesCouleur, DETAILS, FILTRES_FINANCEUR, FILTRES_DESTINATION } from './volets.js';
+import { Entete, Bandeau } from './entete.js';
+import { VoletAffichage, VoletFiltres, modesCouleur, DETAILS, FILTRES_FINANCEUR, FILTRES_DESTINATION } from './volets.js';
 import { suivreLaPile, appliquerCran, retourDeLaFiche, retour as retourPile } from './pile.js';
 import { etatDeLAdresse, restaurerLAdresse, completerLAdresse, suivreLAdresse, adresseVue } from './adresse.js';
 import { FenetreColonne } from './arborescence.js';
 import { NEUTRE } from './couleurs.js';
 import { svgAutonome, pngDepuisSvg, telecharger } from './export-image.js';
-import { fmt, fmtFourchette, pct, dateLongue, fmtEcart, pctEcart } from '../format.js';
+import { fmt, pct, dateLongue, fmtEcart, pctEcart } from '../format.js';
 import { gabarit } from '../donnees.js';
 import { LIBELLES_STATUT } from '../statut.js';
 import { construireCsv } from '../export-csv.js';
 import { feuillesClasseur, construireJson } from '../export-donnees.js';
 import { construireClasseur } from './export-classeur.js';
 import { legendeDeLaVue } from '../legende.js';
-import { ecrireEtat, estMembre, detaillable, estMode, modesPossibles, estIntermediaire, comparaisonPossible } from '../etat.js';
+import { ecrireEtat, estMembre, detaillable, estMode, modesPossibles, estIntermediaire } from '../etat.js';
 import {
   VUE_ENSEMBLE, blocSelectionne, idFiche, etatSelection, etatModes, cibleModes, modesAffiches, intermediairesAffiches, etatIntermediaires,
   cibleIntermediaires, etatIntermediairesDe, etatZoom, cheminDe, cheminAffiche, etatRemonter, etatClicVide, etatOuverture, etatFermeture, blocDesFiltres, RETRAIT_FILTRE, zoomUtile,
@@ -53,7 +54,7 @@ import { limitesComparaison } from '../comparaison.js';
 import { classeDuFlux, couleurClasse, OPACITE as OPACITE_ECART, SEUIL_COMME_ENSEMBLE, legendeTexte } from '../differentiel.js';
 import { ligneSources } from '../sources-methodes.js';
 import { TITRE as TITRE_SITE, citer } from '../documentation/citation.js';
-import { tuilePathologies, bandeauPathologies, anneeAffichee, ligneSourcesPathologies, PART_DE as PART_PATHOLOGIES } from '../pathologies-vue.js';
+import { bandeauPathologies, anneeAffichee, ligneSourcesPathologies, PART_DE as PART_PATHOLOGIES } from '../pathologies-vue.js';
 
 const DETAIL_VIDE = { fin: false, off: false, dest: false };
 // Légende des couleurs d'écart (comparaison d'années). Le seuil de stabilité est lu dans src/differentiel.js.
@@ -63,7 +64,6 @@ const LIBELLES_ECART = {
   comme: `Comme l’ensemble (à moins de ${(100 * SEUIL_COMME_ENSEMBLE).toFixed(0)} point près)`,
   aval: 'Aval grisé : écart mécanique',
 };
-const ESPACE = ' ';
 // Mode présentation : les textes du diagramme sont agrandis de ce facteur.
 const AGRANDISSEMENT = 1.35;
 const ECHELLE_MIN = 700 / 900; // largeur utile minimale du dessin : 700 px (900 unités)
@@ -877,31 +877,7 @@ export class App extends Component {
     const Y = M.YEARS[S.year];
     const perim = M.PERIMETRES[S.perimetre];
 
-    // Réglages
-    const annees = Object.keys(M.YEARS).map(y => html`<${Puce} label=${y} actif=${String(S.year) === y} onClick=${set({ year: +y, yOver: {}, comparer: comparaisonPossible(M, S.perimetre, +y, S.comparer) ? S.comparer : null })} />`);
     const pathos = S.perimetre === 'pathologies';
-
-    // Périmètres : les trois agrégats, avec leur montant, sont le sélecteur ;
-    // depuis la version 0.46.0, une quatrième tuile ouvre la vue « Pathologies »
-    // (total de la cartographie de l'année affichée)
-    // Sous les trois agrégats : part du PIB et montant par habitant (lot 6,
-    // version 0.47.0) ; chaque tuile a son bouton « i » (fenêtre explicative).
-    const choixPerimetre = ['csbm', 'ondam', 'dcsi'].map(k => ({ id: k, libelle: M.PERIMETRES[k].libelle, value: fmt(Y[k]), sub: M.PERIMETRES[k].indicateur, ctx: ligneContexte(M, D, k, S.year) }));
-    if (M.PATHOLOGIES) {
-      const t = tuilePathologies(M, S.year);
-      choixPerimetre.push({ id: 'pathologies', libelle: M.PERIMETRES.pathologies.libelle, value: fmt(t.valeur), sub: t.sous });
-    }
-    // Indicateurs
-    const imports = this.importationsDe(S.year);
-    const kpis = [
-      { id: 'reste_a_charge', label: 'Reste à charge', value: (Y.fin.menages * 100).toFixed(1).replace('.', ',') + ESPACE + '%', sub: fmt(Y.csbm * Y.fin.menages) + ' · ménages' },
-      { id: 'importations', label: 'Importations', value: '≈ ' + fmt(imports.valeur), sub: imports.fourchette ? 'Estimation : ' + fmtFourchette(imports.fourchette) : 'Sorties du territoire (estim.)' },
-    ];
-
-    // Bouton « i » d'une tuile : fenêtre explicative (src/interface/indicateur.js)
-    const boutonInfo = (id, libelle) => S.integre ? null : html`<button type="button" class="hf-tuile-info" data-tuile=${id}
-      aria-haspopup="dialog" aria-label=${`À propos : ${libelle}`} title=${`À propos : ${libelle} (définition, usages, champ, contexte)`}
-      onClick=${() => this.setState({ panneau: 'info-' + id })}>i</button>`;
 
     // Bandeau de périmètre (hors CSBM) ; vue « Pathologies » : champ, année affichée et rapprochement, toujours visibles
     const bandeau = pathos ? bandeauPathologies(M, D, S.year)
@@ -986,39 +962,9 @@ export class App extends Component {
 
     return html`<div class=${classes} data-style=${S.impression ? 'sobre' : S.theme} ref=${this.refRacine}>
       <a class="hf-evitement" href="#hf-diagramme" onClick=${this.allerAuDiagramme}>Aller au diagramme</a>
-      <header class="hf-entete">
-        <div class="hf-titre">
-          <h1>Les flux financiers de la santé en France</h1>
-          <p class="chapo">Qui paie, qui est payé, où va l’argent. Survolez un nœud pour ses montants ; cliquez pour sa fiche, à nouveau pour zoomer. <a href="lisez-moi.html">Comment lire ce diagramme</a>.</p>
-        </div>
-        <div class="hf-entrees">
-          <button type="button" class="hf-outil hf-explorer-bouton" aria-keyshortcuts="/" title="Explorer et rechercher (touche /)" onClick=${set({ panneau: 'explorer' })}>Explorer</button>
-          <button type="button" class="hf-outil hf-demo-bouton" title="L’outil en quelques vues commentées" onClick=${() => lancerDemo(this)}>Démo</button>
-        </div>
-      </header>
+      <${Entete} app=${this} />
 
-      <section class="hf-indicateurs" aria-label="Périmètre, indicateurs clés et année">
-        <div class="hf-perimetres" role="group" aria-label="Périmètre">
-          ${choixPerimetre.map(k => html`<div class=${'hf-indicateur choix' + (S.perimetre === k.id ? ' actif' : '') + (k.ctx ? ' avec-contexte' : '')} key=${k.id}>
-            <div class="libelle"><button type="button" class="hf-puce hf-choix" aria-pressed=${S.perimetre === k.id ? 'true' : 'false'} aria-describedby=${'hf-ind-' + k.id} onClick=${() => this.choisirPerimetre(k.id)}>${k.libelle}</button>${boutonInfo(k.id, k.libelle)}</div>
-            <div id=${'hf-ind-' + k.id}>
-              <div class="valeur hf-num">${k.value}</div>
-              <div class="detail">${k.sub}</div>
-              ${k.ctx ? html`<div class="detail hf-contexte hf-num" title=${k.ctx.titre}><span>${k.ctx.pib}</span><span>${k.ctx.habitant}</span><span class="hf-invisible"> (calculé${k.ctx.provisoire ? ', données provisoires' : ''})</span></div>` : null}
-            </div>
-          </div>`)}
-        </div>
-        ${kpis.map(k => html`<div class="hf-indicateur" key=${k.id}>
-          <div class="libelle"><span>${k.label}</span>${boutonInfo(k.id, k.label)}</div>
-          <div class="valeur hf-num">${k.value}</div>
-          <div class="detail">${k.sub}</div>
-        </div>`)}
-        <div class="hf-annees" role="group" aria-labelledby="hf-titre-annee">
-          <div class="libelle" id="hf-titre-annee">Année</div>
-          <div class="hf-puces">${annees}</div>
-          <div class="reglage-note">${pathos && bandeau.decalee ? `Pathologies : ${bandeau.annee}` : Y.provisoire ? `Données ${S.year} provisoires` : ESPACE}</div>
-        </div>
-      </section>
+      <${Bandeau} app=${this} bandeau=${bandeau} />
 
       <main class="hf-principal">
         <div class="hf-impression-entete" aria-hidden="true">
