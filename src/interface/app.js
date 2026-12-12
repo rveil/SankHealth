@@ -24,6 +24,7 @@ import { TableauFlux } from './tableau.js';
 import { Explorer } from './explorer.js';
 import { CarteParcours, Repere, lancerDemo, quitterLecture, avancer, lectureCourante, etapeDeLaDemo, fenetreFlottante, ouverturesDeLEtat } from './parcours.js';
 import { Aide } from './aide.js';
+import { suivreLaPile, appliquerCran, retourDeLaFiche, retour as retourPile } from './pile.js';
 import { etatDeLAdresse, restaurerLAdresse, completerLAdresse, suivreLAdresse, adresseVue } from './adresse.js';
 import { FenetreColonne } from './arborescence.js';
 import { NEUTRE } from './couleurs.js';
@@ -36,7 +37,6 @@ import { construireCsv } from '../export-csv.js';
 import { feuillesClasseur, construireJson } from '../export-donnees.js';
 import { construireClasseur } from './export-classeur.js';
 import { legendeDeLaVue } from '../legende.js';
-import { cran, empiler, precedent, etatDuCran, vueEnsemble } from '../pile-navigation.js';
 import { ecrireEtat, estMembre, detaillable, estMode, modesPossibles, estIntermediaire, comparaisonPossible } from '../etat.js';
 import {
   VUE_ENSEMBLE, blocSelectionne, idFiche, etatSelection, etatModes, cibleModes, modesAffiches, intermediairesAffiches, etatIntermediaires,
@@ -117,17 +117,11 @@ export class App extends Component {
     };
     this.importations = {};
     this.pointeurs = new Map();
-    // pile de navigation (src/pile-navigation.js), en mémoire seulement
+    // pile de navigation (src/interface/pile.js), en mémoire seulement
     this.pile = [];
   }
-  // Avant chaque rendu : la pile suit les changements de cran, d'où qu'ils
-  // viennent (clic, clavier, « Explorer », historique du navigateur). Un autre
-  // périmètre, une lecture guidée ou le mode intégrable la vident.
-  componentWillUpdate(props, suivant) {
-    const S = this.state;
-    if (suivant.perimetre !== S.perimetre || suivant.parcours !== S.parcours || suivant.etape !== S.etape || suivant.integre !== S.integre) { this.pile = []; return; }
-    this.pile = empiler(this.pile, cran(S), cran(suivant));
-  }
+  // Avant chaque rendu : la pile suit les changements de cran (src/interface/pile.js).
+  componentWillUpdate(props, suivant) { suivreLaPile(this, suivant); }
 
   // ---- État dans l'adresse (src/interface/adresse.js) ----
   onAdresse = () => restaurerLAdresse(this);
@@ -245,33 +239,11 @@ export class App extends Component {
   remonterUnCran = () => {
     const S = this.state, e = etatClicVide(this.props.modele, S);
     if (!e || S.integre) return false;
-    this.appliquerCran(e);
+    appliquerCran(this, e);
     return true;
   };
-  // « Retour » de la fiche : le cran précédent de la pile, zoom et sélection
-  // compris ; année, périmètre et filtres ne changent pas.
-  retour = () => {
-    const c = precedent(this.pile);
-    if (!c) return;
-    this.focusPanneau = true; // le bouton peut disparaître : le focus passe au titre de la fiche
-    this.appliquerCran(etatDuCran(c));
-  };
-  // Applique un changement de cran : transition de zoom si le niveau change,
-  // simple changement de sélection sinon.
-  appliquerCran(e) {
-    const S = this.state;
-    const memeNiveau = ['entite', 'isoler', 'detailler', 'modes', 'intermediaires'].every(k => e[k] === undefined || e[k] === S[k]);
-    if (memeNiveau) this.setState({ ...e, hoverNode: null });
-    else this.allerVers(e, null);
-  }
-  // Libellé du cran précédent (bouton « Retour » de la fiche).
-  libelleCran(c) {
-    if (!c || !c.entite) return 'vue d’ensemble';
-    const id = c.isoler && c.selection ? c.selection : c.entite;
-    const ch = cheminDe(this.props.modele, id);
-    const l = ch.length ? ch[ch.length - 1].libelle : null;
-    return l && l !== id ? l : 'vue précédente';
-  }
+  // « Retour » de la fiche : le cran précédent de la pile (src/interface/pile.js).
+  retour = () => retourPile(this);
   // « Vue d'ensemble » : ni zoom ni sélection.
   vueEnsemble = () => {
     if (this.state.isoler) this.transitionZoom(null, false);
@@ -1203,7 +1175,7 @@ export class App extends Component {
           </div>
           ${S.parcours || fiche ? html`<div class=${'hf-cote' + (S.parcours && fiche ? ' double' : '')}>
             ${S.parcours ? html`<${CarteParcours} app=${this} />` : null}
-            <${Fiche} fiche=${fiche} fermer=${this.fermerFiche} app=${this} retour=${precedent(this.pile) && !vueEnsemble(precedent(this.pile)) ? { libelle: this.libelleCran(precedent(this.pile)), action: this.retour } : null}
+            <${Fiche} fiche=${fiche} fermer=${this.fermerFiche} app=${this} retour=${retourDeLaFiche(this)}
               filtre=${filtreFiche ? filtreFiche.cle : null} repliee=${ficheRepliee} deplier=${() => this.setState({ ficheDepliee: !S.ficheDepliee })} />
           </div>` : null}
         </div>
