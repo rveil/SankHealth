@@ -21,8 +21,10 @@ const MODES_COULEUR_PATHOLOGIES = [
 export const modesCouleur = perimetre => (perimetre === 'pathologies' ? MODES_COULEUR_PATHOLOGIES : MODES_COULEUR);
 const HABILLAGES = [['sobre', 'Sobre'], ['editorial', 'Éditorial']];
 export const DETAILS = [['fin', 'Financeurs'], ['off', 'Offreurs de soins'], ['dest', 'Destinations']];
-export const FILTRES_FINANCEUR = [['', 'Tous'], ['secu', 'AMO + État'], ['amc', 'AMC'], ['menages', 'Ménages']];
-export const FILTRES_DESTINATION = [['', 'Tous'], ['salaires', 'Salaires'], ['revenus', 'Revenus libéraux'], ['charges', 'Charges externes'], ['biens', 'Biens & imports'], ['prelevements', 'Prélèvements']];
+// Libellés en toutes lettres (aucun sigle) : le financeur « secu » réunit la
+// Sécurité sociale, l'État et les collectivités (data/consommation.json).
+export const FILTRES_FINANCEUR = [['', 'Tous'], ['secu', 'Sécurité sociale, État et collectivités'], ['amc', 'Organismes complémentaires'], ['menages', 'Ménages']];
+export const FILTRES_DESTINATION = [['', 'Tous'], ['salaires', 'Salaires'], ['revenus', 'Revenus libéraux'], ['charges', 'Charges externes'], ['biens', 'Biens et importations'], ['prelevements', 'Prélèvements']];
 
 export function Puce({ label, actif, accent, desactive, onClick }) {
   // encre calculée pour les accents en couleur fixe ; sinon celle de l'habillage

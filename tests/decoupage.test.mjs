@@ -140,3 +140,34 @@ test('ResizeObserver : l’ancien élément n’est plus observé, une entrée p
     assert.deepEqual(journal.erreurs, []);
   } finally { await env.fermer(); }
 });
+
+// Libellés sans sigle (règle des textes) : puces des filtres, libellés courts
+// des financeurs, famille de destination « Biens et importations ».
+const SIGLE = /\b[A-ZÉ]{2,}\b|&/u;
+
+test('libellés courts des financeurs et familles de destination : sans sigle ni « & »', () => {
+  for (const f of [...modele.FINANCEURS, ...modele.FIN_DETAIL]) assert.doesNotMatch(f.short, SIGLE, `${f.id} : « ${f.short} »`);
+  for (const [id, g] of Object.entries(modele.GROUPS)) assert.doesNotMatch(g.label || g.libelle || '', SIGLE, `famille ${id}`);
+  assert.equal(modele.FINANCEURS.find(f => f.id === 'secu').label, 'Sécurité sociale, État et collectivités');
+  assert.equal(modele.FINANCEURS.find(f => f.id === 'amc').label, 'Organismes complémentaires');
+  assert.equal(modele.FIN_DETAIL.find(f => f.id === 'amo').short, 'Sécurité sociale', 'l’assurance maladie obligatoire seule');
+});
+
+test('puces des filtres, étiquette du filtre et libellé court du financeur de l’ONDAM : sans sigle', { skip: SAUT, timeout: 120000 }, async t => {
+  const env = await demarrer(t);
+  if (!env) return;
+  try {
+    const { page, journal } = await ouvrir(env, { viewport: { width: 1440, height: 900 } });
+    const puces = await page.locator('#hf-filtres .hf-puce').allInnerTexts();
+    assert.deepEqual(puces, ['Tous', 'Sécurité sociale, État et collectivités', 'Organismes complémentaires', 'Ménages', 'Tous', 'Salaires', 'Revenus libéraux', 'Charges externes', 'Biens et importations', 'Prélèvements']);
+    await page.getByRole('button', { name: 'Organismes complémentaires', exact: true }).click();
+    assert.match(await page.locator('.hf-etiquette').innerText(), /^Retirer : Financeur : Organismes complémentaires ×$|Financeur : Organismes complémentaires/);
+    // vue ONDAM, fiche ouverte (colonne étroite) : le libellé court est celui des régimes obligatoires
+    await page.goto(env.adresse + '?perimetre=ondam&entite=perimetre.ondam');
+    await page.waitForSelector('[data-libelle-de="secu"]');
+    const libelle = await page.locator('[data-libelle-de="secu"]').textContent();
+    assert.match(libelle, /^Régimes obligatoires/, libelle);
+    for (const texte of await page.locator('.hf-diagramme svg text').allTextContents()) assert.doesNotMatch(texte, /\bAM[OC]\b/, texte);
+    assert.deepEqual(journal.erreurs, []);
+  } finally { await env.fermer(); }
+});

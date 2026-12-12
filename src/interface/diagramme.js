@@ -104,6 +104,8 @@ export function rendreDiagramme(app) {
     return accoladesAval ? dims.w - 148 - 4 : Infinity;
   };
   const financeursCourts = Object.fromEntries([...modele.FINANCEURS, ...modele.FIN_DETAIL].map(f => [f.id, f.short]));
+  // vue ONDAM : le financeur est celui de l'objectif (régimes obligatoires), pas le financeur combiné de la CSBM
+  if (isOndam && modele.ONDAM_FINANCEUR && modele.ONDAM_FINANCEUR.court) financeursCourts.secu = modele.ONDAM_FINANCEUR.court;
 
   // ----- nœuds et libellés -----
   // Un nœud assez haut porte son montant sous son libellé, si la place va

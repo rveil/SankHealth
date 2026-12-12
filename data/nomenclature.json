@@ -22,7 +22,7 @@
     {"id": "salaires", "libelle": "Salaires", "couleur": "#2b6e9e", "ordre": 0},
     {"id": "revenus", "libelle": "Revenus libéraux", "couleur": "#3a9b5c", "ordre": 1},
     {"id": "charges", "libelle": "Charges externes", "couleur": "#c44a3f", "ordre": 2},
-    {"id": "biens", "libelle": "Biens & imports", "couleur": "#d98a3c", "ordre": 3},
+    {"id": "biens", "libelle": "Biens et importations", "couleur": "#d98a3c", "ordre": 3},
     {"id": "prelevements", "libelle": "Prélèvements", "couleur": "#6b7480", "ordre": 4},
     {"id": "autres", "libelle": "Autres", "couleur": "#b8bdc4", "ordre": 5},
     {"id": "ecart", "libelle": "Écarts de répartition", "couleur": "#8d8f93", "ordre": 6}
