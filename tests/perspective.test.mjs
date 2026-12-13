@@ -80,7 +80,7 @@ test('ratios : rien n’est affiché sans donnée de contexte ; un ratio est cal
 test('index : toutes les catégories, montants et parts cohérents, état menant à la vue d’entité', () => {
   const ix = indexDesEntites(modele, donnees, Y);
   for (const t of TYPES) assert.ok(ix.some(e => e.type === t.id), t.id);
-  const fin = ix.filter(e => e.type === 'financeurs' && e.niveau === 0);
+  const fin = ix.filter(e => e.type === 'financeurs' && e.niveau === 0 && e.perimetre === 'csbm');
   assert.ok(Math.abs(fin.reduce((s, e) => s + e.montant, 0) - modele.YEARS[Y].csbm) < 1e-3, 'financeurs = CSBM');
   for (const e of ix) {
     // les organismes (lot 5) ont leur propre test : montant dans leur champ, parfois non publié, pas de nœud
@@ -124,6 +124,30 @@ test('recherche : synonymes courants, accents et casse ignorés', () => {
 test('chaque synonyme renvoie à une entité de l’index', () => {
   const ix = indexDesEntites(modele, donnees, Y);
   for (const s of donnees.recherche.synonymes) for (const id of s.entites) assert.ok(entreeDe(ix, modele, id), id);
+});
+
+// Garde (version 0.54.1) : un nœud ajouté au diagramme doit être trouvable
+// par la recherche, chaque année, dans chaque périmètre, vue agrégée ou
+// détaillée, et chaque secteur conventionnel des médecins libéraux. Seul un
+// financeur « transparent » (Sécurité sociale hors État) est représenté par
+// ses composantes.
+test('recherche : chaque nœud des vues, et chaque secteur conventionnel, a une entrée dans l’index', () => {
+  const transparent = id => modele.FINANCEURS_NIV && modele.FINANCEURS_NIV.transparent(id);
+  for (const annee of ANNEES) {
+    const ix = indexDesEntites(modele, donnees, annee);
+    for (const perimetre of ['csbm', 'dcsi', 'ondam']) for (const d of [{}, { detailFin: true, detailOff: true, detailDest: true }]) {
+      const g = modele.buildGraph(annee, { perimetre, ...d });
+      for (const n of Object.values(g.nodes)) if (!transparent(n.id)) assert.ok(entreeDe(ix, modele, n.id), `${annee} ${perimetre} : « ${n.label} » (${n.id}) introuvable`);
+    }
+    const S = modele.SECTEURS;
+    for (const f of S.FAMILLES) for (const s of S.IDS) assert.ok(ix.some(e => e.id === S.idBande(f, s)), `${annee} : ${f}@${s}`);
+  }
+  // termes demandés par l'auteur (ajouts des versions 0.51.0 à 0.54.0)
+  const ix = indexDesEntites(modele, donnees, Y);
+  const ids = q => rechercher(ix, q).map(e => e.id);
+  for (const [q, id] of [['secteur 2', 'agg_med@s2o'], ['Optam', 'agg_med@s2o'], ['secteur 1', 'agg_med@s1'], ['dépassements', 'agg_med@s2n'], ['taxe sur les salaires', 'impots_production'], ['cotisations patronales', 'cot_employeurs'], ['cotisations des libéraux', 'cot_liberaux'], ['MEP', 'mg_mep'], ['médico-social', 'mediso'], ['médecine du travail', 'entreprises']]) {
+    assert.ok(ids(q).includes(id), `« ${q} » → ${id}`);
+  }
 });
 
 // ---- Lot 4 : honoraires par professionnel libéral (data.ameli) ----
