@@ -687,7 +687,7 @@
       "rubrique": "non_disponible",
       "titre": "Médecins spécialistes : financement de chaque spécialité par financeur",
       "date": "2026-12-13",
-      "constat": "Les comptes de la santé publient le financement de l’ensemble des soins de spécialistes par financeur, pas celui de chaque spécialité. Jusqu’à la version 0.56.0, le site appliquait à chaque spécialité la répartition de l’ensemble ; pour la gynécologie et la chirurgie orthopédique, les dépassements d’honoraires dépassaient alors ce que paient complémentaires et ménages, et le site les plafonnait. Depuis la version 0.57.0, chaque spécialité reçoit sa propre répartition, tirée de ses dépassements ; depuis la version 0.60.0, la part de la Sécurité sociale dans son montant hors dépassements suit son taux de remboursement mesuré dans Open DAMIR (en 2025, {oph} de la base en ophtalmologie, {cardio} en cardiologie), et les dépassements sont partagés selon la part payée par les complémentaires en ville ({oc}). La part des complémentaires et des ménages atteint en 2025 {gyneco} en gynécologie, contre {radio} en radiothérapie et {ensemble} pour l’ensemble des spécialistes. La somme des spécialités retrouve l’ensemble, financeur par financeur. L’estimation de la DREES pour le HCAAM (2022) porte sur la ville et les cliniques réunies : elle n’est pas comparable à la part de la ville seule.",
+      "constat": "Les comptes de la santé publient le financement de l’ensemble des soins de spécialistes par financeur, pas celui de chaque spécialité. Jusqu’à la version 0.56.0, le site appliquait à chaque spécialité la répartition de l’ensemble ; pour la gynécologie et la chirurgie orthopédique, les dépassements d’honoraires dépassaient alors ce que paient complémentaires et ménages, et le site les plafonnait. Depuis la version 0.57.0, chaque spécialité reçoit sa propre répartition, tirée de ses dépassements ; depuis les versions 0.60.0 et 0.61.0, ses forfaits et contrats (forfait patientèle médecin traitant, ROSP, permanence des soins…) sont versés par la Sécurité sociale et, sur ses actes, la part de la Sécurité sociale suit leur taux de remboursement mesuré dans Open DAMIR (en 2025, {oph} de la base en ophtalmologie, {cardio} en cardiologie), et les dépassements sont partagés selon la part payée par les complémentaires en ville ({oc}). La part des complémentaires et des ménages atteint en 2025 {gyneco} en gynécologie, contre {radio} en radiothérapie et {ensemble} pour l’ensemble des spécialistes. La somme des spécialités retrouve l’ensemble, financeur par financeur. L’estimation de la DREES pour le HCAAM (2022) porte sur la ville et les cliniques réunies : elle n’est pas comparable à la part de la ville seule.",
       "montants": {
         "oc": {
           "libelle": "Part des dépassements des spécialistes payée par les complémentaires, ville, 2025",
@@ -701,28 +701,28 @@
           "methode": "(Complémentaires 2 349 M€ − ticket modérateur 1,3 Md€) ÷ dépassements 2,1 Md€, soins de spécialistes en ville, les complémentaires payant d’abord le ticket modérateur (méthode de la DREES et du HCAAM)."
         },
         "oph": {
-          "libelle": "Taux de remboursement de la Sécurité sociale, ophtalmologie, cabinets libéraux, 2025",
-          "valeur": 0.752762,
+          "libelle": "Taux de remboursement des actes par la Sécurité sociale, ophtalmologie, cabinets libéraux, 2025",
+          "valeur": 0.752268,
           "unite": "part",
           "annee": 2025,
           "statut": "calcule",
           "source": "open_damir",
           "reference": "Open DAMIR, fichiers mensuels de 2025, cabinets libéraux ; agrégats conservés dans sources/open-damir/specialites-2025.tsv (data/secteurs.json, remboursement).",
           "date_controle": "2026-12-13",
-          "methode": "Remboursements de la Sécurité sociale ÷ base de remboursement.",
-          "reprend": "secteurs.noeuds.spec_ophtalmologie.remboursement.4.valeurs.taux_securite_sociale"
+          "methode": "Remboursements de la Sécurité sociale ÷ base de remboursement, natures de prestation forfaitaires exclues.",
+          "reprend": "secteurs.noeuds.spec_ophtalmologie.remboursement.4.valeurs.taux_actes"
         },
         "cardio": {
-          "libelle": "Taux de remboursement de la Sécurité sociale, cardiologie, cabinets libéraux, 2025",
-          "valeur": 0.916019,
+          "libelle": "Taux de remboursement des actes par la Sécurité sociale, cardiologie, cabinets libéraux, 2025",
+          "valeur": 0.915395,
           "unite": "part",
           "annee": 2025,
           "statut": "calcule",
           "source": "open_damir",
           "reference": "Open DAMIR, fichiers mensuels de 2025, cabinets libéraux ; agrégats conservés dans sources/open-damir/specialites-2025.tsv (data/secteurs.json, remboursement).",
           "date_controle": "2026-12-13",
-          "methode": "Remboursements de la Sécurité sociale ÷ base de remboursement.",
-          "reprend": "secteurs.noeuds.spec_cardiologie.remboursement.4.valeurs.taux_securite_sociale"
+          "methode": "Remboursements de la Sécurité sociale ÷ base de remboursement, natures de prestation forfaitaires exclues.",
+          "reprend": "secteurs.noeuds.spec_cardiologie.remboursement.4.valeurs.taux_actes"
         },
         "ratio_cardio": {
           "libelle": "Dépense de cardiologie des cabinets libéraux : Open DAMIR rapporté à la DREES, 2025",
@@ -737,7 +737,7 @@
         },
         "gyneco": {
           "libelle": "Part des complémentaires et des ménages, gynécologie, 2025",
-          "valeur": 0.41348,
+          "valeur": 0.41335,
           "unite": "part",
           "annee": 2025,
           "statut": "estime",

@@ -122,3 +122,36 @@ Empreintes SHA-256 (13 décembre 2026) :
 - `specialites-2023.tsv` : `71c2369ccfdde64691b50464fa97f46800d811621df101bdb86c3bed764e37dd` ;
 - `specialites-2024.tsv` : `400953836ab7df4a9b6ad3d535f0a769c2cb6450b2343218271c58affc06d2a4` ;
 - `specialites-2025.tsv` : `9692edaf7e0e98869d1a148b123f0c4e078d6933fee41cd3579f16f1c2152f8e`.
+
+### Forfaits et contrats des médecins (version 0.61.0)
+
+Décision de l'auteur du 13 décembre 2026 : le taux de remboursement porte sur les actes seuls ; les forfaits et contrats de chaque spécialité, versés entièrement par la Sécurité sociale, sont comptés à part. Ils sont isolés par la nature de prestation, dans l'agrégat B d'`agreger-specialites.awk` (lignes des médecins par année de soins, groupe d'établissement, spécialité, statut et nature), consolidé par `consolider-natures-medecins.py DOSSIER ANNEE` en `natures-medecins-ANNEE.tsv` (cabinets et centres de santé seulement ; mêmes montants que `specialites-ANNEE.tsv`).
+
+- Natures retenues comme forfaits (liste `NATURES_FORFAITS` d'`outils/importer-secteurs.mjs`, libellés du lexique) : ROSP (1145, 1146, 1180, 1181), forfait patientèle médecin traitant (1173), forfait structure (1178, 1179), rémunération forfaitaire de suivi (1148), praticiens territoriaux (1150), certificat de décès (1169), aide maternité, paternité, adoption (1177), fonds pour l'innovation (1195), aides à l'installation et contrats démographiques (1640, 1646, 1647), forfaits IVG (1981, 3329), régulation et permanence des soins (1991 à 1999), primes de responsabilité civile et d'accréditation des spécialistes (4396, 4397). Les majorations et forfaits soumis au ticket modérateur (forfait pédiatrique, forfait de sécurité dermatologique, forfait de surveillance médicale…) restent avec les actes, comme les natures sans libellé dans le lexique de 2021 (par exemple 1088, 1048, 1066, versées à 100 % ; en 2021, 1928, 1929 et 1962, vraisemblablement liées à la covid-19).
+- Forfaits versés dans l'année de traitement, quelle que soit l'année de soins (la ROSP et le forfait structure sont payés l'année suivante, année de soins « avant ») ; actes : soins de l'année, natures hors forfaits.
+- Taux des actes = remboursement de la Sécurité sociale ÷ base, natures forfaitaires exclues ; part des forfaits = forfaits ÷ (dépense des actes + forfaits).
+
+| Membre | Taux des actes 2021 / 2024 / 2025 | Part des forfaits 2021 / 2024 / 2025 |
+|---|---|---|
+| Ophtalmologie | 0,764 / 0,757 / 0,752 | 0,4 / 0,4 / 0,3 % |
+| Cardiologie | 0,918 / 0,918 / 0,915 | 2,5 / 2,1 / 2,1 % |
+| Gynécologie | 0,816 / 0,808 / 0,805 | 2,7 / 2,8 / 2,9 % |
+| Psychiatrie | 0,860 / 0,860 / 0,865 | 1,2 / 1,5 / 1,5 % |
+| ORL | 0,807 / 0,800 / 0,801 | 1,1 / 0,9 / 0,9 % |
+| Pédiatrie | 0,846 / 0,843 / 0,868 | 3,9 / 4,5 / 4,4 % |
+| Dermatologie | 0,763 / 0,764 / 0,763 | 1,5 / 1,3 / 1,2 % |
+| Anesthésie | 0,843 / 0,826 / 0,830 | 3,7 / 4,5 / 4,7 % |
+| Imagerie | 0,849 / 0,850 / 0,849 | 0,3 / 0,4 / 0,4 % |
+| Autres spécialités | 0,881 / 0,879 / 0,880 | 2,7 / 2,4 / 2,2 % |
+| Généralistes | 0,845 / 0,820 / 0,812 | 16,8 / 17,6 / 17,0 % |
+
+Forfaits des généralistes en cabinet : 1,55 Md€ (2021) à 1,72 Md€ (2025).
+
+Empreintes SHA-256 (13 décembre 2026) :
+
+- `consolider-natures-medecins.py` : `db9aa32c4294a2518845ceaf0ed599ad081e06100d9c946d3113e67d47e4e2ac` ;
+- `natures-medecins-2021.tsv` : `fe2501a467951a51067686c30fceafbbd1e88c898250f58b6be98ce1deb6e842` ;
+- `natures-medecins-2022.tsv` : `7fcccec3517d7b243b9abb46e6276f1545e692e919ed7f4e845845949af5b2a1` ;
+- `natures-medecins-2023.tsv` : `c999dbcda9a21ce2230162c403371363402e3261a291230771da1c30bbdf8689` ;
+- `natures-medecins-2024.tsv` : `5fb6a4192e8766c8438a3c6f6bdae72d604ad82599048d865db6a57a11453a48` ;
+- `natures-medecins-2025.tsv` : `ad5327dfe736de13792f6a997fc03ad7647271fdc4d4dbb0221d2b03d7bfcfce`.
