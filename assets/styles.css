@@ -277,6 +277,8 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 .hf-ensemble-note { font-size: 12px; color: var(--muted); margin: 6px 0 3px; }
 .hf-courbe { display: block; color: var(--accent); margin-bottom: 2px; }
 .hf-courbe-bloc { display: block; }
+/* fenêtres « i » de la CSBM, de l'ONDAM et de la DCSi : courbe du total et repère d'inflation (version 0.66.0) */
+.hf-evolution-agregat { margin: 6px 0 14px; }
 /* repère d'inflation (version 0.64.0) : légende courte sous la courbe */
 .hf-courbe-legende { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; font-size: 11px; color: var(--muted); margin: 0 0 4px; }
 .hf-courbe-legende .trait { display: inline-block; width: 16px; height: 0; vertical-align: middle; }
