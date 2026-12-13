@@ -340,7 +340,8 @@ test('fiche dans le navigateur : sparkline, taux annuel moyen à 2023 par défau
     const serie = evolution(modele, E, 'pharmacies').serie;
     // sparkline : série complète, dernière année provisoire distinguée, statut dans le nom accessible
     const courbe = page.locator('.hf-perspective .hf-courbe');
-    assert.equal(await courbe.locator('circle').count(), serie.length);
+    // points de la série (les points du repère d'inflation, version 0.64.0, sont dans leur groupe)
+    assert.equal(await courbe.locator(':scope > circle').count(), serie.length);
     assert.equal(await courbe.locator('.hf-courbe-provisoire').count(), 1);
     assert.match(await courbe.getAttribute('aria-label'), /\(provisoire\).*statut : (officiel|calculé|estimation)/);
     assert.match(await page.locator('.hf-perspective').textContent(), /Évolution 2021-2025/);
@@ -436,7 +437,7 @@ test('comparaison dans le navigateur : flux colorés selon l’écart, aval gris
       await page.waitForSelector('.hf-comparaison'); await dessinAJour(page);
       const theme = style === 'editorial' ? 'sombre' : 'clair';
       // légende : quatre classes, la mention de l'aval
-      const legende = page.locator('.hf-comparaison .hf-legende-ecart li');
+      const legende = page.locator('.hf-comparaison .hf-legende-ecart li[data-classe]');
       assert.deepEqual(await legende.evaluateAll(l => l.map(x => x.dataset.classe)), ['plus', 'moins', 'comme', 'aval']);
       assert.match(await page.locator('.hf-comparaison').textContent(), /Aval grisé : écart mécanique/);
       // couleurs des flux dessinés : celles de la classe de chaque flux

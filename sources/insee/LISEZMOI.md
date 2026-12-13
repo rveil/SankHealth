@@ -64,3 +64,15 @@ Mentions légales du site de l'Insee (https://www.insee.fr/fr/information/200846
 - contenu de l'extrait : feuille `T_3301`, opération « OTE — Total des dépenses des administrations publiques », les 69 fonctions de niveau 2 (`GF0101` à `GF1009`), 1995 à 2025, en milliards d'euros, valeurs telles que lues dans les cellules ; séparateur « ; » ;
 - empreinte SHA-256 de l'extrait : `f6aafd5073b553612fe31b7faa4ef318cef3e7afed39e3f8f49f45930dd3f652` ;
 - usage : `outils/importer-contexte.mjs` → `data/contexte.json` (`cofog.sous_fonctions`, `cofog.depenses_niveau2`), sous-fonctions de la santé (07.1 à 07.6) et de la protection sociale (10.1 à 10.9), pour le treemap de la fenêtre de l'ONDAM. La santé (07) et la protection sociale (10) sont deux fonctions distinctes : les indemnités journalières maladie et l'invalidité sont en 10.1 « Maladie et invalidité » ; Licence Ouverte 2.0, « Source : Insee ».
+
+## `ipc-moyennes-annuelles-2021-2025.csv` (version 0.64.0)
+
+- publications : Informations rapides « Prix à la consommation — résultats annuels » de l'Insee, éditions 2022 (n° 9, parue le 13 janvier 2023, https://www.insee.fr/fr/statistiques/6688595), 2023 (n° 7, parue le 12 janvier 2024, https://www.insee.fr/fr/statistiques/7750173) et 2025 (n° 8, parue le 15 janvier 2026, https://www.insee.fr/fr/statistiques/8726461) ;
+- fichiers « Données complémentaires », téléchargés le 13 décembre 2026 par requête HTTPS directe sous `https://www.insee.fr/fr/statistiques/fichier/<page>/` :
+  - `Donnees complementaires 2022.xls` (SHA-256 `e10743476809fb5304b2a6826e8ce4a47717c96b57c80af9592d7dc230f8760d`) ;
+  - `Donnees complementaires 2023.xls` (SHA-256 `a147b193794c6dbf00e1e9c4da518de6a3df59d46234d118d8444097b05a5304`) ;
+  - `Donnees complementaires 2025_maj_21012026.xls` (SHA-256 `5e7800edc0f4e7ceb7b5a69faf0911f613af7ca9ba93d48ac3e86474b3e65969`) ;
+- contenu de l'extrait : pour chaque fichier, ligne 6 de l'onglet « Moyennes annuelles » (poste 0 « ENSEMBLE » : indices des prix à la consommation de l'ensemble des ménages, base 100 en 2015, moyennes annuelles ; champ France hors Mayotte), une ligne par année publiée dans le fichier, sans modification ; séparateur « ; » ;
+- empreinte SHA-256 de l'extrait : `aa24423d30ae15f8dec2a82d1485c37deeb26886bca3280c15aca046d026b95b` ;
+- contrôle : les années communes à deux éditions (2022, 2023) ont la même valeur ; la série en base 2015 est arrêtée depuis le passage à la base 2025 (janvier 2026), les moyennes 2021 à 2025 sont complètes ;
+- usage : `data/perspective.json` (`ipc`), source `insee_ipc` ; repère « si la dépense avait suivi l'inflation » (`src/inflation.js`) ; transcription contrôlée par `tests/inflation.test.mjs`.

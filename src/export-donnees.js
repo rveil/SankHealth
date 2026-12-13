@@ -8,6 +8,7 @@ import { sourcesDuNoeud } from './fiches.js';
 import { elementsAffiches, colonneDe } from './export-csv.js';
 import { assemblerEcarts } from './ecarts.js';
 import { dateLongue } from './format.js';
+import { indicesPrix, provenanceIpc } from './inflation.js';
 import { citer, TITRE, ADRESSE, LICENCES, MENTION_LICENCES } from './documentation/citation.js';
 
 const statutDe = p => LIBELLES_STATUT[p ? p.statut : 'estime'];
@@ -15,6 +16,9 @@ const controleDe = p => (p && p.controle) || '';
 const arrondi = v => Math.round(v * 1e6) / 1e6; // au euro près en Md€ : pas de bruit de virgule flottante
 
 export const NOMS_FEUILLES = ['Lisez-moi', 'Flux', 'Nœuds', 'Séries', 'Sources', 'Écarts'];
+// Ligne de l'indice des prix dans l'onglet « Séries » (version 0.64.0).
+export const IPC_ID = 'ipc';
+export const IPC_LIBELLE = 'Indice des prix (IPC) — Insee, ensemble des ménages, moyenne annuelle, base 100 en 2015 (repère, pas un montant)';
 
 // Fichiers de données du jeu JSON complet : tout ce qui porte des chiffres ou
 // leurs métadonnées. Les textes de l'interface, les parcours guidés et les
@@ -58,6 +62,10 @@ export function feuillesClasseur({ graphe, modele, donnees, annee, perimetre, fi
     const par = annees.map(a => (graphes[a] && graphes[a].nodes[n.id]) || null);
     lignesSeries.push([n.id, n.label, colonneDe(n.col, perimetre), ...par.map(x => (x ? arrondi(x.value) : null)), ...par.map(x => (x ? statutDe(x.prov) : '')), sources(n).join(' ; ')]);
   }
+  // repère d'inflation (version 0.64.0) : indice des prix à la consommation, une valeur par année,
+  // en dernière ligne (même colonnes d'années) ; ce n'est pas un montant de la vue
+  const ipc = indicesPrix(donnees), pIpc = provenanceIpc(donnees);
+  if (ipc) lignesSeries.push([IPC_ID, IPC_LIBELLE, 'Repère', ...annees.map(a => ipc[a] ?? null), ...annees.map(a => (ipc[a] != null ? statutDe(pIpc.prov) : '')), pIpc.source]);
 
   const registre = (donnees.sources && donnees.sources.sources) || {};
   const lignesSources = [['Identifiant', 'Libellé', 'Organisme', 'Titre', 'Édition', 'Adresse', 'Consultée le', 'Note']];
@@ -85,7 +93,8 @@ export function feuillesClasseur({ graphe, modele, donnees, annee, perimetre, fi
     ...reglages.map(([k, v]) => [k, v]),
     ['Unité', 'Md€, euros courants ; une ligne par nœud (onglet « Nœuds ») et par flux (onglet « Flux »)'],
     ['Statuts', 'Officiel : repris d’une publication ; Calculé : dérivé de chiffres officiels par une règle explicite ; Estimation : hypothèse de l’auteur. Les nœuds hachurés du diagramme sont des estimations.'],
-    ['Onglets', 'Flux, Nœuds, Séries (montant et statut par année, nœuds de la vue), Sources (registre), Écarts (écarts et incohérences connus).'],
+    ['Onglets', 'Flux, Nœuds, Séries (montant et statut par année, nœuds de la vue ; en dernière ligne, l’indice des prix à la consommation, repère d’inflation), Sources (registre), Écarts (écarts et incohérences connus).'],
+    ['Indice des prix (IPC)', 'Dernière ligne de l’onglet « Séries » : indice des prix à la consommation de l’Insee, ensemble des ménages, moyennes annuelles, base 100 en 2015. Repère seulement : les montants restent en euros courants ; « si la dépense avait suivi l’inflation » = montant de la première année × IPC de l’année ÷ IPC de la première année.'],
     ['Adresse de la vue', adresse],
     ['Date de l’export', date ? dateLongue(date) : ''],
     ['Version du site', site.version],
