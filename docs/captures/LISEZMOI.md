@@ -89,7 +89,7 @@ Dossier `demo/`, produit par `node outils/captures-demo.mjs` (refait en version 
 | `halo-mouvement-reduit` | Mouvement réduit : halo fixe, sans animation. |
 | `parcours-choix` | Fenêtre « Parcours » : la démo générale mise en avant, puis les six parcours thématiques. |
 | `parcours-ondam-etape-3`, `parcours-medecins-secteurs`, `parcours-hopital-modes`, `parcours-pathologies-etape-2`, `parcours-destinations-prelevements`, `parcours-fonctionnalites-evolution` | Une étape de chaque parcours : soins de ville de l'ONDAM, médecins par secteur conventionnel, CHU et CHR par mode de financement, pathologies les plus coûteuses, prélèvements obligatoires détaillés, croissance annuelle moyenne dans la fiche (halo). |
-| `explorer-questions`, `explorer-arborescences` | « Explorer » : onglet « Questions » (questions par thème), onglet « Arborescences » (arbres des colonnes, comme les fenêtres « i », puis périmètres, pathologies, professions, organismes). |
+| `explorer-questions`, `explorer-arborescences` | « Explorer » : onglet « Questions » (questions par thème), onglet « Arborescences » (rangée de puces, un arbre à la fois : Financeurs à l’ouverture). |
 | `explorer-question-trouvee` | Onglet « Rechercher » : une phrase tapée (« qui finance les hôpitaux publics ? ») retrouve la question, avec sa réponse tirée des données. |
 | `explorer-flux-montant` | Filtre par montant : flux d'au moins 10 Md€ de l'année et du périmètre affichés ; chaque extrémité sélectionne son bloc. |
 | `fiche-questions`, `fiche-retour` | Fiche des hôpitaux du secteur privé : questions proposées d'après le bloc ; puis, après un zoom, bouton « ← Retour » (cran précédent de la pile de navigation). |

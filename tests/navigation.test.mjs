@@ -334,10 +334,23 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       assert.equal(await onglet('Arborescences').getAttribute('aria-selected'), 'true');
       assert.equal(await page.evaluate(() => document.activeElement.id), 'hf-onglet-arborescences', 'le focus suit l’onglet');
       assert.equal(await page.getByRole('tabpanel').getAttribute('aria-labelledby'), 'hf-onglet-arborescences');
-      // mêmes arbres que les fenêtres « i » des colonnes, puis périmètres, pathologies, professions, organismes
-      for (const titre of ['Périmètres', 'Financeurs', 'Modes de rémunération', 'Offreurs de soins', 'Intermédiaires', 'Destinations', 'Professions']) {
-        assert.ok(await page.getByRole('heading', { name: titre, exact: true, level: 3 }).isVisible(), titre);
+      // une rangée de neuf puces (boutons à bascule) et un seul arbre à la fois (version 0.59.0) ; Financeurs par défaut
+      const puces = page.getByRole('group', { name: 'Arbre affiché' }).getByRole('button');
+      assert.deepEqual(await puces.allTextContents(), ['Périmètres', 'Financeurs', 'Modes', 'Offreurs', 'Intermédiaires', 'Destinations', 'Pathologies', 'Professions', 'Organismes']);
+      const puce = nom => page.getByRole('group', { name: 'Arbre affiché' }).getByRole('button', { name: nom, exact: true });
+      assert.equal(await puce('Financeurs').getAttribute('aria-pressed'), 'true');
+      assert.equal(await page.getByRole('heading', { level: 3 }).count(), 1, 'un seul arbre');
+      for (const [nom, titre] of [['Périmètres', 'Périmètres'], ['Modes', 'Modes de rémunération'], ['Offreurs', 'Offreurs de soins'], ['Intermédiaires', 'Intermédiaires'], ['Destinations', 'Destinations'], ['Professions', 'Professions'], ['Financeurs', 'Financeurs']]) {
+        await puce(nom).click();
+        assert.equal(await puce(nom).getAttribute('aria-pressed'), 'true', nom);
+        assert.equal(await page.getByRole('heading', { level: 3 }).textContent(), titre);
       }
+      // le choix tient d'un onglet à l'autre tant qu'« Explorer » est ouvert
+      await puce('Destinations').click();
+      await onglet('Questions').click();
+      await onglet('Arborescences').click();
+      assert.equal(await puce('Destinations').getAttribute('aria-pressed'), 'true');
+      await onglet('Arborescences').focus();
       await page.keyboard.press('End');
       assert.equal(await onglet('Questions').getAttribute('aria-selected'), 'true');
       await page.keyboard.press('ArrowRight');
