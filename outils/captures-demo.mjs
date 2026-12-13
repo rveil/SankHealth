@@ -87,7 +87,7 @@ try {
   await ordi.locator('[data-question-trouvee]').first().waitFor();
   await capturer(ordi, 'explorer-question-trouvee');
   await ordi.getByRole('searchbox').fill('');
-  await ordi.getByLabel('Flux d’au moins (Md€)').fill('10');
+  await ordi.getByLabel('Lister les flux d’au moins (Md€)').fill('10');
   await ordi.locator('.hf-explorer-flux').waitFor();
   await capturer(ordi, 'explorer-flux-montant');
   // fiche : questions proposées d'après le bloc, et « ← Retour » après un zoom

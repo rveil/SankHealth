@@ -20,6 +20,9 @@ import { reponseQuestion } from '../parcours.js';
 import { rechercherQuestions } from '../questions.js';
 import { lireSeuil, fluxAuDessus } from '../filtre-montant.js';
 
+// Aide au survol du champ « Lister les flux d'au moins … Md€ » (version 0.58.0).
+const AIDE_SEUIL = 'Liste les flux qui atteignent ce montant : le diagramme et les montants des nœuds ne changent pas.';
+
 // Onglets d'« Explorer » (version 0.56.0).
 export const ONGLETS = [
   { id: 'rechercher', libelle: 'Rechercher' },
@@ -294,11 +297,12 @@ export class Explorer extends Component {
           <div id="hf-recherche-etat" class="hf-invisible" aria-live="polite">${nb != null ? `${nb} résultat${nb > 1 ? 's' : ''}` : ''}</div>
         </div>
         <div class="hf-seuil">
-          <label for="hf-seuil-champ">Flux d’au moins (Md€)</label>
+          <label for="hf-seuil-champ" title=${AIDE_SEUIL}>Lister les flux d’au moins</label>
           <input id="hf-seuil-champ" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="10" value=${this.state.seuil}
-            aria-describedby="hf-seuil-aide" aria-invalid=${this.state.seuil && seuil == null ? 'true' : 'false'}
+            aria-label="Lister les flux d’au moins (Md€)" title=${AIDE_SEUIL} aria-describedby="hf-seuil-aide" aria-invalid=${this.state.seuil && seuil == null ? 'true' : 'false'}
             onInput=${ev => { clearTimeout(this.minuterie); this.setState({ seuil: ev.target.value }); }} />
-          <span id="hf-seuil-aide" class="hf-perspective-note">${this.state.seuil && seuil == null ? 'Saisissez un nombre, par exemple 10 ou 2,5.' : `Année ${S.year}, périmètre ${M.PERIMETRES[S.perimetre].libelle}.`}</span>
+          <span id="hf-seuil-unite" class="hf-seuil-unite" title=${AIDE_SEUIL}>Md€</span>
+          <span id="hf-seuil-aide" class="hf-perspective-note">${this.state.seuil && seuil == null ? 'Saisissez un nombre, par exemple 10 ou 2,5.' : `Année ${S.year}, périmètre ${M.PERIMETRES[S.perimetre].libelle} ; le diagramme et les montants des nœuds ne changent pas.`}</span>
         </div>` : null}
       </div>
       <div class="corps" id="hf-explorer-panneau" role="tabpanel" aria-labelledby=${'hf-onglet-' + onglet} tabindex="-1"
