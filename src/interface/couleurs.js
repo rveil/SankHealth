@@ -29,19 +29,23 @@ export function tableDesCouleurs(graphe, modele) {
     else if (n.kind === 'mode') (familles['m_' + n.cat] = familles['m_' + n.cat] || []).push(n);
     else if (n.kind === 'ecart') table[n.id] = modele.GROUPS.ecart.color;
   });
-  // bandes d'un secteur conventionnel (version 0.53.0) : leur bloc prend sa
-  // place dans le dégradé ; secteur 1 dans la couleur du bloc, secteur 2 Optam
-  // et secteur 2 hors Optam en nuances plus claires
+  // secteurs conventionnels (version 0.54.0) : les secteurs d'un même bloc
+  // affichés ensemble prennent la place de leur bloc dans le dégradé, secteur
+  // 1 dans la couleur du bloc, secteur 2 Optam et secteur 2 hors Optam en
+  // nuances plus claires ; les blocs d'un même secteur (zoom sur un secteur)
+  // suivent le dégradé ordinaire
+  const freres = {};
+  Object.values(graphe.nodes).forEach(n => { if (n.secteurDe) freres[n.secteurDe] = (freres[n.secteurDe] || 0) + 1; });
   const bandes = {};
   Object.keys(familles).forEach(cle => {
     const vus = new Set();
     familles[cle] = familles[cle].filter(n => {
-      if (!n.secteurDe) return true;
+      if (!n.secteurDe || freres[n.secteurDe] < 2) return true;
       (bandes[n.secteurDe] = bandes[n.secteurDe] || []).push(n);
       if (vus.has(n.secteurDe)) return false;
       vus.add(n.secteurDe);
       return true;
-    }).map(n => (n.secteurDe ? { id: n.secteurDe, order: n.order, color: null, bloc: true } : n));
+    }).map(n => (n.secteurDe && freres[n.secteurDe] > 1 ? { id: n.secteurDe, order: n.order, color: null, bloc: true } : n));
   });
   Object.keys(familles).forEach(cle => {
     const liste = familles[cle].sort((a, b) => a.order - b.order);

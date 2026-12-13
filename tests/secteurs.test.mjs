@@ -12,7 +12,7 @@ import { lireEtat, ecrireEtat, secteursPossibles } from '../src/etat.js';
 import { grapheDeLaVue } from '../src/vue.js';
 import { comparer } from '../src/comparaison.js';
 import { lignesCsv } from '../src/export-csv.js';
-import { etatZoom, etatSecteurs, etatRemonter, etatClicVide, etatModes, cheminDe, VUE_ENSEMBLE } from '../src/navigation.js';
+import { etatZoom, etatSecteurs, etatRemonter, etatClicVide, etatModes, cheminDe, zoomUtile, VUE_ENSEMBLE } from '../src/navigation.js';
 import {
   construire, calculer, page, ligneTrouvee, TABLEAU2, TABLEAU5, TABLEAU1_SPE, TABLEAU1_MG, TABLEAU4_MG, TEXTES, F11, F12, SECTEURS, HONORAIRES, EFFECTIFS,
 } from '../outils/importer-secteurs.mjs';
@@ -84,29 +84,60 @@ test('spécialistes : parts de 2021 et de 2025 de la DREES retrouvées ; dépass
   assert.ok(d > 2050 && d < 2150, `dépassements recalculés : ${d} M€`);
 });
 
-test('modèle : au zoom, chaque bloc de médecins cède la place à trois bandes dont la somme égale le bloc, flux par flux, chaque année', () => {
-  for (const y of ANNEES) for (const p of ['csbm', 'dcsi']) for (const ent of ['agg_med', 'mg', 'ms', 'spec_ophtalmologie', 'imagerie', 'mg_mep']) {
-    const e = lireEtat(`?annee=${y}&perimetre=${p}&entite=${ent}&isoler=1&secteurs=1`, M);
-    assert.equal(e.secteurs, true, `${y} ${p} ${ent}`);
-    const v = grapheDeLaVue(M, e), v0 = grapheDeLaVue(M, { ...e, secteurs: false });
-    const bandes = Object.values(v.graphe.nodes).filter(n => n.secteurDe);
-    assert.ok(bandes.length >= 3, `${y} ${p} ${ent} : bandes`);
-    assert.ok(Object.values(v.graphe.nodes).filter(n => n.col === 1).every(n => n.secteurDe), `${y} ${p} ${ent} : tout bloc de médecins est subdivisé`);
-    // somme des bandes = bloc ; flux entrants de chaque financeur = ceux du bloc
-    for (const b of new Set(bandes.map(n => n.secteurDe))) {
-      const bs = bandes.filter(n => n.secteurDe === b), n0 = v0.graphe.nodes[b];
-      assert.ok(n0, `${y} ${ent} : bloc ${b} sans les secteurs`);
-      assert.ok(Math.abs(somme(Object.fromEntries(bs.map(n => [n.id, n.value]))) - n0.value) < 1e-9, `${y} ${p} ${b}`);
-      const entrees = (g, ids) => { const r = {}; for (const l of g.links) if (ids.includes(l.b)) r[l.a] = (r[l.a] || 0) + l.value; return r; };
-      const e1 = entrees(v.graphe, bs.map(n => n.id)), e0 = entrees(v0.graphe, [b]);
-      for (const k of new Set([...Object.keys(e1), ...Object.keys(e0)])) assert.ok(Math.abs((e1[k] || 0) - (e0[k] || 0)) < 1e-9, `${y} ${p} ${b} ← ${k}`);
-      for (const n of bs) assert.equal(n.prov.statut, 'estime', `${n.id} : statut`);
+// Somme des flux entrants d'un ensemble de nœuds, par nœud source.
+const entrees = (g, ids) => { const r = {}; for (const l of g.links) if (ids.includes(l.b)) r[l.a] = (r[l.a] || 0) + l.value; return r; };
+const memesEntrees = (a, b, msg) => { for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) assert.ok(Math.abs((a[k] || 0) - (b[k] || 0)) < 1e-9, `${msg} ← ${k} : ${a[k]} au lieu de ${b[k]}`); };
+const vue = q => { const e = lireEtat('?' + q, M); return { e, v: grapheDeLaVue(M, e) }; };
+const col1 = v => Object.values(v.graphe.nodes).filter(n => n.col === 1);
+const MEMBRES = { ms: M.NIVEAUX.membresAnnee('ms', 2025).membres.map(m => m.id).concat('autres.ms'), mg: ['mg_hors_mep', 'mg_mep'] };
+
+test('chemin par spécialité : le zoom sur un membre montre ses trois secteurs, dont la somme égale le membre, financeur par financeur', () => {
+  for (const y of ANNEES) for (const p of ['csbm', 'dcsi']) for (const id of [...MEMBRES.ms, ...MEMBRES.mg]) {
+    const { e, v } = vue(`annee=${y}&perimetre=${p}&entite=${id}&isoler=1`);
+    assert.equal(e.secteurs, false, `${id} : pas de case`);
+    const ns = col1(v);
+    assert.deepEqual(ns.map(n => n.id).sort(), SECTEURS.map(s => `${id}@${s}`).sort(), `${y} ${p} ${id}`);
+    const { v: v0 } = vue(`annee=${y}&perimetre=${p}&entite=${M.NIVEAUX.membre(id).parent}&isoler=1`);
+    const n0 = v0.graphe.nodes[id];
+    assert.ok(Math.abs(ns.reduce((x, n) => x + n.value, 0) - n0.value) < 1e-9, `${y} ${p} ${id} : somme`);
+    memesEntrees(entrees(v.graphe, ns.map(n => n.id)), entrees(v0.graphe, [id]), `${y} ${p} ${id}`);
+    assert.ok(ns.every(n => n.prov.statut === 'estime'), `${id} : statut`);
+    assert.ok(v.graphe.links.every(l => l.value > 0), `${y} ${p} ${id} : flux positifs`);
+  }
+});
+
+test('chemin par secteur : médecins libéraux › secteur › type › membre ; à chaque niveau, la somme égale le niveau au-dessus, financeur par financeur', () => {
+  for (const y of ANNEES) for (const p of ['csbm', 'dcsi']) {
+    const base = `annee=${y}&perimetre=${p}`;
+    // case cochée au zoom des médecins libéraux : trois secteurs à la place des généralistes et des spécialistes
+    const { e: e0, v: v0 } = vue(`${base}&entite=agg_med&isoler=1&secteurs=1`);
+    assert.equal(e0.secteurs, true);
+    assert.deepEqual(col1(v0).map(n => n.id).sort(), SECTEURS.map(s => `agg_med@${s}`).sort(), `${y} ${p} : secteurs des médecins libéraux`);
+    const { v: vSans } = vue(`${base}&entite=agg_med&isoler=1`);
+    memesEntrees(entrees(v0.graphe, col1(v0).map(n => n.id)), entrees(vSans.graphe, col1(vSans).map(n => n.id)), `${y} ${p} agg_med`);
+    for (const s of SECTEURS) {
+      // zoom sur un secteur : généralistes et spécialistes de ce secteur
+      const { e: e1, v: v1 } = vue(`${base}&entite=agg_med@${s}&isoler=1`);
+      assert.equal(e1.secteurs, true);
+      assert.deepEqual(col1(v1).map(n => n.id).sort(), [`mg@${s}`, `ms@${s}`], `${y} ${p} ${s}`);
+      memesEntrees(entrees(v1.graphe, col1(v1).map(n => n.id)), entrees(v0.graphe, [`agg_med@${s}`]), `${y} ${p} agg_med@${s}`);
+      for (const t of ['mg', 'ms']) {
+        // zoom sur un type dans un secteur : ses membres dans ce secteur
+        const { v: v2 } = vue(`${base}&entite=${t}@${s}&isoler=1`);
+        assert.deepEqual(col1(v2).map(n => n.id).sort(), MEMBRES[t].map(m => `${m}@${s}`).sort(), `${y} ${p} ${t}@${s}`);
+        memesEntrees(entrees(v2.graphe, col1(v2).map(n => n.id)), entrees(v1.graphe, [`${t}@${s}`]), `${y} ${p} ${t}@${s}`);
+        // même membre dans un secteur par les deux chemins : mêmes flux entrants
+        const m = MEMBRES[t][0];
+        const { v: vA } = vue(`${base}&entite=${m}&isoler=1`);
+        memesEntrees(entrees(v2.graphe, [`${m}@${s}`]), entrees(vA.graphe, [`${m}@${s}`]), `${y} ${p} ${m}@${s} : deux chemins`);
+      }
     }
-    // aucun flux négatif ; totaux de la vue inchangés
-    assert.ok(v.graphe.links.every(l => l.value > 0), `${y} ${p} ${ent} : flux positifs`);
-    assert.ok(Math.abs(v.graphe.total - v0.graphe.total) < 1e-9, `${y} ${p} ${ent} : total`);
-    const dest = g => Object.values(g.nodes).filter(n => n.col === 3).reduce((s, n) => s + n.value, 0);
-    assert.ok(Math.abs(dest(v.graphe) - dest(v0.graphe)) < 1e-9, `${y} ${p} ${ent} : destinations`);
+    // case cochée au zoom d'un type : ses trois secteurs, égaux aux secteurs du chemin par secteur
+    for (const t of ['mg', 'ms']) {
+      const { v: vt } = vue(`${base}&entite=${t}&isoler=1&secteurs=1`);
+      assert.deepEqual(col1(vt).map(n => n.id).sort(), SECTEURS.map(s => `${t}@${s}`).sort(), `${y} ${p} ${t} : case cochée`);
+      for (const s of SECTEURS) memesEntrees(entrees(vt.graphe, [`${t}@${s}`]), entrees(vue(`${base}&entite=agg_med@${s}&isoler=1`).v.graphe, [`${t}@${s}`]), `${y} ${p} ${t}@${s}`);
+    }
   }
 });
 
@@ -134,64 +165,103 @@ test('financeurs par secteur : somme égale au financement du bloc, aucun négat
   assert.deepEqual([...v.plafonnes].sort(), ['spec_gynecologie', 'spec_orthopedie']);
 });
 
-test('état : la case n’est proposée que dans le zoom des médecins, en CSBM et DCSi ; exclusive des modes', () => {
-  for (const id of ['agg_med', 'mg', 'ms', 'mg_hors_mep', 'spec_psychiatrie', 'imagerie', 'autres.ms']) {
+test('état : la case n’est proposée qu’aux médecins libéraux, aux généralistes, aux spécialistes et dans le chemin par secteur ; exclusive des modes', () => {
+  for (const id of ['agg_med', 'mg', 'ms', 'agg_med@s1', 'ms@s2o', 'spec_orl@s2n']) {
     assert.equal(secteursPossibles(M, id, 'csbm'), true, id);
     assert.equal(secteursPossibles(M, id, 'dcsi'), true, id);
     assert.equal(secteursPossibles(M, id, 'ondam'), false, id);
   }
-  for (const id of ['chu_chr', 'agg_paramed', 'mk', 'secu', 'salaires']) assert.equal(secteursPossibles(M, id, 'csbm'), false, id);
+  for (const id of ['chu_chr', 'agg_paramed', 'mk', 'spec_psychiatrie', 'mg_mep', 'imagerie']) assert.equal(secteursPossibles(M, id, 'csbm'), false, id);
   assert.equal(lireEtat('?entite=ms&secteurs=1', M).secteurs, false, 'hors zoom');
   assert.equal(lireEtat('?entite=chu_chr&isoler=1&secteurs=1', M).secteurs, false, 'autre bloc');
+  assert.equal(lireEtat('?entite=spec_orl&isoler=1&secteurs=1', M).secteurs, false, 'membre : ses secteurs d’office, sans case');
   assert.equal(lireEtat('?entite=ms&isoler=1&secteurs=1&perimetre=ondam', M).secteurs, false, 'ONDAM');
   const m = lireEtat('?entite=ms&isoler=1&secteurs=1&modes=1', M);
   assert.equal(m.modes, true); assert.equal(m.secteurs, false, 'les modes l’emportent');
   // aller-retour de l'adresse
-  for (const q of ['entite=agg_med&isoler=1&detailler=1&secteurs=1', 'entite=ms&isoler=1&detailler=1&secteurs=1&selection=spec_orl%40s2o', 'annee=2023&entite=spec_orl&isoler=1&secteurs=1']) {
+  for (const q of ['entite=agg_med&isoler=1&detailler=1&secteurs=1', 'entite=agg_med%40s2o&isoler=1&selection=ms%40s2o', 'entite=ms%40s1&isoler=1&selection=spec_orl%40s1', 'annee=2023&entite=spec_orl&isoler=1&selection=spec_orl%40s2n', 'entite=ms&isoler=1&detailler=1&secteurs=1&selection=ms%40s1']) {
     const e = lireEtat('?' + q, M);
     assert.equal(ecrireEtat(e, M), q, q);
     assert.deepEqual(lireEtat('?' + ecrireEtat(e, M), M), e);
   }
-  // une bande en entité ouvre le zoom de son bloc, par secteur, la bande sélectionnée
+  // une bande sans « isoler » est sélectionnée dans le zoom de son parent, chemin par secteur
   const b = lireEtat('?entite=spec_orl@s2n', M);
-  assert.deepEqual([b.entite, b.isoler, b.secteurs, b.selection], ['spec_orl', true, true, 'spec_orl@s2n']);
-  // décochée, une bande n'existe pas
+  assert.deepEqual([b.entite, b.isoler, b.secteurs, b.selection], ['ms@s2n', true, true, 'spec_orl@s2n']);
+  const f = lireEtat('?entite=agg_med@s1', M);
+  assert.deepEqual([f.entite, f.secteurs, f.selection], ['agg_med', true, 'agg_med@s1']);
+  // adresses de la version 0.53.0 : la vue équivalente
+  const a = lireEtat('?entite=ms&isoler=1&detailler=1&secteurs=1&selection=spec_orl%40s2o', M);
+  assert.deepEqual([a.entite, a.secteurs, a.selection], ['ms@s2o', true, 'spec_orl@s2o']);
+  const c = lireEtat('?entite=agg_med&isoler=1&secteurs=1&selection=ms%40s1', M);
+  assert.deepEqual([c.entite, c.selection], ['agg_med@s1', 'ms@s1']);
+  // décochée, une bande d'un autre bloc n'est pas sélectionnable
   assert.equal(lireEtat('?entite=ms&isoler=1&selection=spec_orl%40s2n', M).selection, null);
 });
 
-test('navigation : case, zoom, remontée, clic dans le vide, modes, vue d’ensemble', () => {
-  let e = lireEtat('?entite=ms&isoler=1', M);
-  e = { ...e, ...etatSecteurs(M, e) };
+test('navigation : case, zoom, remontée, clic dans le vide, décocher au milieu du chemin par secteur', () => {
+  const app = q => lireEtat('?' + q, M);
+  const va = (e, x) => ({ ...e, ...x });
+  // cocher au zoom des médecins libéraux
+  let e = va(app('entite=agg_med&isoler=1'), etatSecteurs(M, app('entite=agg_med&isoler=1')));
   assert.equal(e.secteurs, true);
-  // zoom sur une bande : son bloc, par secteur, la bande sélectionnée
-  const z = { ...e, ...etatZoom(M, e, 'spec_orl@s1') };
-  assert.deepEqual([z.entite, z.secteurs, z.selection], ['spec_orl', true, 'spec_orl@s1']);
-  assert.deepEqual(cheminDe(M, 'spec_orl@s1').map(c => c.libelle).slice(-2), ['Oto-rhino-laryngologie', 'Secteur 1']);
-  // remonter et clic dans le vide : la case reste cochée
-  assert.equal(etatRemonter(M, z, 'agg_med').secteurs, true);
-  assert.equal(etatClicVide(M, { ...z, selection: null }).secteurs, true);
-  // décocher : la bande sélectionnée cède la place à son bloc
-  const d = etatSecteurs(M, z);
-  assert.equal(d.secteurs, false); assert.equal(d.selection, null);
-  assert.equal(etatSecteurs(M, { ...e, selection: 'spec_orl@s2o' }).selection, 'spec_orl');
-  // zoom sur un autre bloc, modes, vue d'ensemble : décochée
+  // zoom sur un secteur, puis sur un type ; un membre dans un secteur est sélectionné, pas zoomé
+  e = va(e, etatZoom(M, e, 'agg_med@s2o'));
+  assert.deepEqual([e.entite, e.secteurs, e.selection], ['agg_med@s2o', true, null]);
+  e = va(e, etatZoom(M, e, 'ms@s2o'));
+  assert.equal(e.entite, 'ms@s2o');
+  const f = va(e, etatZoom(M, e, 'spec_orl@s2o'));
+  assert.deepEqual([f.entite, f.selection], ['ms@s2o', 'spec_orl@s2o'], 'niveau final : sélectionné');
+  assert.deepEqual(cheminDe(M, 'spec_orl@s2o').map(c => c.libelle), ['Médecins libéraux', 'Secteur 2 Optam', 'Médecins spécialistes (dont imagerie)', 'Oto-rhino-laryngologie']);
+  // remonter : le niveau quitté reste sélectionné
+  const r = etatRemonter(M, e, 'agg_med');
+  assert.deepEqual([r.entite, r.secteurs, r.selection], ['agg_med', true, 'agg_med@s2o']);
+  assert.deepEqual([etatRemonter(M, e, 'agg_med@s2o').selection, etatRemonter(M, e, 'agg_med@s2o').secteurs], ['ms@s2o', true]);
+  // clic dans le vide : un cran, toujours par secteur
+  const c = etatClicVide(M, { ...e, selection: null });
+  assert.deepEqual([c.entite, c.secteurs], ['agg_med@s2o', true]);
+  assert.equal(etatClicVide(M, { ...e, entite: 'agg_med@s2o', selection: null }).secteurs, true);
+  // décocher au milieu du chemin : la vue équivalente du chemin par spécialité
+  const d = etatSecteurs(M, { ...e, selection: 'spec_orl@s2o' });
+  assert.deepEqual([d.entite, d.secteurs, d.selection], ['ms', false, 'spec_orl']);
+  const d2 = etatSecteurs(M, { ...e, entite: 'agg_med@s2o', selection: null });
+  assert.deepEqual([d2.entite, d2.secteurs, d2.selection], ['agg_med', false, null]);
+  const d3 = etatSecteurs(M, { ...e, entite: 'spec_orl@s2o', selection: null });
+  assert.deepEqual([d3.entite, d3.secteurs, d3.selection], ['spec_orl', false, 'spec_orl@s2o'], 'membre dans un secteur : ses trois secteurs');
+  // chemin par spécialité : remonter depuis un membre, sans secteur
+  const s = app('entite=spec_orl&isoler=1');
+  assert.deepEqual([etatRemonter(M, s, 'ms').secteurs, etatRemonter(M, s, 'ms').selection], [undefined, 'spec_orl']);
+  // zoom utile : pas sur un membre dans un secteur
+  const g = grapheDeLaVue(M, e).graphe;
+  assert.equal(zoomUtile(M, e, g, 'spec_orl@s2o'), false);
+  assert.equal(zoomUtile(M, app('entite=agg_med@s1&isoler=1'), grapheDeLaVue(M, app('entite=agg_med@s1&isoler=1')).graphe, 'ms@s1'), true);
+  // modes, autre bloc, vue d'ensemble : décochée
   assert.equal(etatZoom(M, e, 'chu_chr').secteurs, false);
-  assert.equal(etatModes(M, e, 'ms').secteurs, false);
+  assert.equal(etatModes(M, app('entite=ms&isoler=1&secteurs=1'), 'ms').secteurs, false);
   assert.equal(VUE_ENSEMBLE.secteurs, false);
 });
 
-test('comparaison d’années et export : les bandes y figurent, sous le nom de leur bloc', () => {
-  const e = lireEtat('?annee=2025&entite=mg&isoler=1&secteurs=1&comparer=2021', M);
+test('fiche : un nœud de chaque chemin a son bloc dans le graphe de la vue (fiche, fil d’Ariane)', () => {
+  for (const q of ['entite=agg_med%40s2o&isoler=1', 'entite=ms%40s1&isoler=1', 'entite=agg_med&isoler=1&secteurs=1', 'entite=spec_orl&isoler=1']) {
+    const e = lireEtat('?' + q, M), v = grapheDeLaVue(M, e);
+    assert.ok(v.entite, q);
+    assert.ok(v.base.nodes[e.entite] || v.baseEntite.nodes[e.entite], `${q} : bloc de l’entité dans un graphe`);
+  }
+  const v = grapheDeLaVue(M, lireEtat('?entite=agg_med%40s2o&isoler=1', M));
+  assert.equal(v.entite.label, 'Médecins libéraux — Secteur 2 Optam');
+});
+
+test('comparaison d’années et export : les nœuds des secteurs y figurent, sous leur nom complet', () => {
+  const e = lireEtat('?annee=2025&entite=mg%40s2o&isoler=1&comparer=2021', M);
   assert.equal(e.comparer, 2021);
   const g = grapheDeLaVue(M, e).graphe;
   const c = comparer(M, g, e, e.comparer);
-  for (const id of ['mg_hors_mep@s1', 'mg_hors_mep@s2o', 'mg_mep@s2n']) assert.ok(c.noeuds[id] && c.noeuds[id].ref > 0, `comparaison : ${id}`);
+  for (const id of ['mg_hors_mep@s2o', 'mg_mep@s2o']) assert.ok(c.noeuds[id] && c.noeuds[id].ref > 0, `comparaison : ${id}`);
   const lignes = lignesCsv({ graphe: g, modele: M, donnees, annee: 2025, perimetre: 'csbm', comparaison: c });
   const noeuds = lignes.filter(l => l[0] === 'Nœud');
   const l = noeuds.find(x => x[1] === 'mg_mep@s2o');
-  assert.ok(l, 'export : bande');
-  assert.ok(l.includes('Médecins généralistes à expertise particulière (MEP, exclus ou non) — Secteur 2 Optam'.replace('exclus', 'exclusifs')), 'libellé : bloc et secteur');
-  assert.ok(!noeuds.some(x => x[1] === 'mg_mep'), 'le bloc subdivisé n’est plus un nœud');
+  assert.ok(l, 'export : nœud d’un secteur');
+  assert.ok(l.includes('Médecins généralistes à expertise particulière (MEP, exclusifs ou non) — Secteur 2 Optam'), 'libellé : bloc et secteur');
+  assert.ok(!noeuds.some(x => x[1] === 'mg_mep' || x[1] === 'mg_mep@s1'), 'seulement le secteur zoomé');
 });
 
 test('effectifs par secteur (data.ameli) : secteur 3 compris ; 2024, ensemble des médecins', () => {
@@ -200,49 +270,54 @@ test('effectifs par secteur (data.ameli) : secteur 3 compris ; 2024, ensemble de
   for (const id of ['agg_med', 'mg', 'ms', 'spec_orthopedie', 'imagerie']) for (const y of ANNEES) assert.ok(SE.effectifs(id, y), `${id} ${y}`);
 });
 
-// Rendu : bandes jointives, accolade et nom du bloc, case dans le fil
-// d'Ariane, fiche « Par secteur conventionnel », quatre largeurs d'écran.
-test('navigateur : case « Par secteur conventionnel », bandes et accolades, fiche', { skip: SAUT, timeout: 300000 }, async t => {
+// Rendu (version 0.54.0) : une vue ne montre qu'un découpage ; case dans le
+// fil d'Ariane ; chemin par secteur et chemin par spécialité ; décocher au
+// milieu du chemin par secteur ; quatre largeurs d'écran.
+test('navigateur : chemin par secteur et chemin par spécialité, case, fiche', { skip: SAUT, timeout: 300000 }, async t => {
   const env = await demarrer(t);
   if (!env) return;
   try {
     for (const [w, h] of [[1440, 900], [1024, 768], [768, 1024], [390, 844]]) {
       const { page, journal, contexte } = await ouvrir(env, { viewport: { width: w, height: h }, volet: 'replie', reducedMotion: 'reduce' });
-      // zoom sur les médecins libéraux : la case est proposée, décochée
+      const offreurs = () => page.evaluate(() => [...document.querySelectorAll('[data-noeud][data-col="1"]')].map(x => x.getAttribute('data-noeud')).sort());
+      const debordement = () => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      // médecins libéraux : case proposée, décochée ; cochée, trois secteurs à la place des types
       await page.goto(env.adresse + '?entite=agg_med&isoler=1');
-      await page.waitForSelector('[data-noeud]');
+      await page.waitForSelector('[data-noeud="ms"]');
       const caseS = page.locator('[data-case="secteurs"]');
       assert.equal(await caseS.count(), 1, `${w} px : case`);
       assert.equal(await caseS.isChecked(), false);
-      assert.equal(await page.locator('[data-noeud="mg@s1"]').count(), 0);
       await caseS.check();
-      await page.waitForSelector('[data-noeud="mg@s1"]');
+      await page.waitForSelector('[data-noeud="agg_med@s1"]');
       await dessinAJour(page);
       assert.match(page.url(), /secteurs=1/, `${w} px : adresse`);
-      const m = await page.evaluate(() => {
-        const r = id => { const x = document.querySelector(`[data-noeud="${id}"] rect`); return x ? { y: +x.getAttribute('y'), h: +x.getAttribute('height') } : null; };
-        const largeurPage = document.documentElement.scrollWidth - document.documentElement.clientWidth;
-        return {
-          bandes: ['ms@s1', 'ms@s2o', 'ms@s2n'].map(r), accolades: [...document.querySelectorAll('[data-accolade-secteurs]')].map(x => x.getAttribute('data-accolade-secteurs')).sort(),
-          noms: [...document.querySelectorAll('[data-nom-bloc]')].map(x => x.getAttribute('data-nom-bloc')), debordement: largeurPage,
-        };
-      });
-      assert.ok(m.bandes.every(Boolean), `${w} px : trois bandes`);
-      for (let i = 1; i < 3; i++) assert.ok(Math.abs(m.bandes[i].y - (m.bandes[i - 1].y + m.bandes[i - 1].h) - 1) < 0.01, `${w} px : bandes jointives`);
-      assert.deepEqual(m.accolades, ['mg', 'ms'], `${w} px : accolades`);
-      assert.ok(m.noms.includes('ms') && m.noms.includes('mg'), `${w} px : noms des blocs`);
-      assert.ok(m.debordement <= 0, `${w} px : défilement horizontal`);
-      // zoom sur les spécialistes : 36 bandes ; fiche d'une bande
-      await page.goto(env.adresse + '?entite=ms&isoler=1&secteurs=1&selection=spec_ophtalmologie%40s2n');
-      await page.waitForSelector('[data-noeud="spec_ophtalmologie@s2n"]');
+      assert.deepEqual(await offreurs(), ['agg_med@s1', 'agg_med@s2n', 'agg_med@s2o'], `${w} px : trois secteurs`);
+      assert.ok(await debordement() <= 0, `${w} px : défilement horizontal`);
+      // zoom sur un secteur, puis sur les spécialistes de ce secteur
+      await page.goto(env.adresse + '?entite=agg_med%40s2o&isoler=1');
+      await page.waitForSelector('[data-noeud="ms@s2o"]');
+      assert.deepEqual(await offreurs(), ['mg@s2o', 'ms@s2o'], `${w} px : types du secteur`);
+      assert.equal(await page.locator('[data-case="secteurs"]').isChecked(), true);
+      assert.match(await page.locator('.hf-ariane').innerText(), /Secteur 2 Optam/);
+      await page.goto(env.adresse + '?entite=ms%40s2o&isoler=1&selection=spec_ophtalmologie%40s2o');
+      await page.waitForSelector('[data-noeud="spec_ophtalmologie@s2o"]');
       await page.waitForSelector('[data-secteurs="spec_ophtalmologie"]', { state: 'attached' });
-      assert.equal(await page.locator('[data-noeud*="@"]').count(), 36, `${w} px : 12 blocs × 3`);
-      assert.equal(await page.locator('[data-secteurs] tr.courante[data-secteur="s2n"]').count(), 1, `${w} px : ligne de la bande`);
-      assert.equal(await page.locator('[data-secteurs] tr[data-secteur="s3"]').count(), 1, `${w} px : secteur 3`);
-      // décocher : retour aux blocs
+      assert.equal((await offreurs()).length, 12, `${w} px : toutes les spécialités du secteur`);
+      assert.equal(await page.locator('[data-accolade-secteurs]').count(), 0, 'plus d’accolade');
+      assert.equal(await page.locator('[data-secteurs] tr.courante[data-secteur="s2o"]').count(), 1, `${w} px : ligne du secteur`);
+      // décocher au milieu du chemin : les spécialistes, l'ophtalmologie sélectionnée
       await page.locator('[data-case="secteurs"]').uncheck();
       await page.waitForSelector('[data-noeud="spec_ophtalmologie"]');
+      assert.match(page.url(), /entite=ms(&|$)/);
+      assert.match(page.url(), /selection=spec_ophtalmologie(&|$)/);
       assert.doesNotMatch(page.url(), /secteurs=1/);
+      // chemin par spécialité : le zoom sur une spécialité montre ses trois secteurs, sans case
+      await page.goto(env.adresse + '?entite=spec_orl&isoler=1');
+      await page.waitForSelector('[data-noeud="spec_orl@s1"]');
+      assert.deepEqual(await offreurs(), ['spec_orl@s1', 'spec_orl@s2n', 'spec_orl@s2o'], `${w} px : secteurs de la spécialité`);
+      assert.equal(await page.locator('[data-case="secteurs"]').count(), 0, `${w} px : pas de case au niveau de la spécialité`);
+      assert.equal(await page.locator('[data-libelle-de="spec_orl@s1"]').textContent(), 'Secteur 1');
+      assert.ok(await debordement() <= 0, `${w} px : défilement horizontal`);
       // hors des médecins : pas de case
       await page.goto(env.adresse + '?entite=chu_chr&isoler=1');
       await page.waitForSelector('[data-noeud]');

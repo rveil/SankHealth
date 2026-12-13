@@ -2,12 +2,14 @@
 // méthode : docs/lots/medecins-secteurs.md, données : data/secteurs.json,
 // écrites par outils/importer-secteurs.mjs).
 //
-// Dans un zoom sur « Médecins libéraux », « Médecins généralistes »,
-// « Médecins spécialistes » ou l'un de leurs membres, la case « Par secteur
-// conventionnel » subdivise chaque bloc de médecins affiché en trois bandes :
+// Un bloc de médecins (famille, type, membre) se ventile en trois secteurs :
 // secteur 1, secteur 2 Optam, secteur 2 hors Optam (option « secteurs » de
-// buildGraph). Les montants des blocs ne changent pas : la somme des bandes
-// égale le bloc, financeur par financeur et flux par flux.
+// buildGraph, qui remplace chaque bloc ventilable du graphe par trois nœuds
+// « bloc@secteur »). Depuis la version 0.54.0, deux chemins mènent à une
+// spécialité dans un secteur (voir plus bas) : la vue ne montre jamais
+// qu'un découpage à la fois, par bloc ou par secteur. Les montants des blocs
+// ne changent pas : la somme des secteurs égale le bloc, financeur par
+// financeur et flux par flux.
 //
 // Règles (estimées) :
 //   - montant d'un membre par secteur : part du secteur (data/secteurs.json)
@@ -54,14 +56,52 @@ export function creerSecteurs(donnees, M) {
     const i = id.lastIndexOf(SEPARATEUR);
     if (i < 0) return null;
     const base = id.slice(0, i), s = id.slice(i + 1);
-    return IDS.includes(s) && ventilable(base) ? { base, secteur: s } : null;
+    return IDS.includes(s) && (ventilable(base) || FAMILLES.includes(base)) ? { base, secteur: s } : null;
   };
   const estBande = id => !!bande(id);
   const secteur = s => SECTEURS.find(x => x.id === s) || null;
   // bloc qui peut être subdivisé : un offreur ventilé ou l'un de ses membres
   const ventilable = id => OFFREURS.includes(id) || (N.estMembre(id) && OFFREURS.includes(N.membre(id).parent) && (id in D.noeuds || N.membre(id).autres));
-  // zoom où la case est proposée : la famille, ses offreurs ventilés, leurs membres
+  // bloc dont la ventilation peut être affichée (fiche) : la famille, ses offreurs ventilés, leurs membres
   const zoomPossible = id => !!id && (FAMILLES.includes(id) || ventilable(id));
+  // Deux chemins (version 0.54.0) :
+  //   - par spécialité : famille › type › membre ; le zoom sur un membre
+  //     (spécialité, généralistes hors MEP ou MEP) montre ses trois secteurs ;
+  //   - par secteur (case cochée) : famille › secteur (« agg_med@s1 ») › type
+  //     dans ce secteur (« ms@s1 ») › membre dans ce secteur (« spec_orl@s1 »),
+  //     niveau final ; la case cochée au zoom d'un type le remplace par ses
+  //     trois secteurs.
+  // Blocs où la case est proposée (famille et types), et blocs découpables
+  // dans le chemin par secteur (une bande de ces blocs a des composantes).
+  const ZOOMS = (D.zooms || []).filter(id => FAMILLES.includes(id) || OFFREURS.includes(id));
+  const decoupable = id => FAMILLES.includes(id) || OFFREURS.includes(id);
+  // bande d'un membre : niveau final
+  const estFeuille = id => { const b = bande(id); return !!b && !decoupable(b.base); };
+  // parent d'une bande dans le chemin par secteur : la famille pour un
+  // secteur de la famille, sinon la bande du bloc parent, dans le même secteur
+  function parentParSecteur(id) {
+    const b = bande(id);
+    if (!b) return null;
+    if (FAMILLES.includes(b.base)) return b.base;
+    const p = N.parentDe(b.base, true);
+    return p ? idBande(p, b.secteur) : null;
+  }
+  // chemin d'une bande, de la famille à elle : [famille, famille@s, type@s, membre@s]
+  function cheminParSecteur(id) {
+    const ids = [];
+    for (let x = id; x; x = estBande(x) ? parentParSecteur(x) : null) ids.unshift(x);
+    return ids;
+  }
+  // une bande descend-elle (au sens large) de la bande ou du bloc anc ?
+  function descendDe(id, anc) {
+    for (let x = id; x; x = estBande(x) ? parentParSecteur(x) : N.parentDe(x, true)) if (x === anc) return true;
+    return false;
+  }
+  // libellé dans le fil d'Ariane du chemin par secteur : le secteur pour la
+  // famille, le bloc pour un type ou un membre (le secteur est déjà au-dessus)
+  const libelleChemin = id => { const b = bande(id); return !b ? N.libelleDe(id) : FAMILLES.includes(b.base) ? secteur(b.secteur).libelle : N.libelleDe(b.base); };
+  // libellé complet d'une bande : « bloc — secteur »
+  const libelleComplet = id => { const b = bande(id); return b ? `${N.libelleDe(b.base)} — ${secteur(b.secteur).libelle}` : N.libelleDe(id); };
 
   const enregistrement = (liste, annee) => (liste || []).find(e => e.annee === +annee) || null;
 
@@ -237,7 +277,8 @@ export function creerSecteurs(donnees, M) {
   const cabinetsDrees = (id, annee) => { const r = (D.cabinets_drees || {})[id]; return r && r.annee === +annee ? { valeur: r.valeur, prov: provenance(r), reference: r.reference } : null; };
 
   return {
-    SECTEURS, IDS, OFFREURS, FAMILLES, idBande, bande, estBande, secteur, ventilable, zoomPossible, ventilation, ventilerGraphe, effectifs, blocDe, cabinetsDrees,
+    SECTEURS, IDS, OFFREURS, FAMILLES, ZOOMS, idBande, bande, estBande, secteur, ventilable, zoomPossible, ventilation, ventilerGraphe, effectifs, blocDe, cabinetsDrees,
+    decoupable, estFeuille, parentParSecteur, cheminParSecteur, descendDe, libelleChemin, libelleComplet,
     provDesParts,
   };
 }

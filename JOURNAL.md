@@ -2,6 +2,25 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.54.0 — 13 décembre 2026
+
+Médecins par secteur conventionnel : un découpage à la fois (demande de l’auteur).
+
+- **Deux chemins** mènent à une spécialité dans un secteur ; la vue ne montre jamais qu’un découpage.
+  - Par spécialité : Médecins libéraux › Généralistes ou Spécialistes › spécialité (ou généralistes hors expertise particulière, MEP). Le dernier zoom montre directement les trois secteurs, sans case.
+  - Par secteur : la case « Par secteur conventionnel », cochée au zoom des médecins libéraux, remplace les généralistes et les spécialistes par trois secteurs. Le zoom sur un secteur montre ses généralistes et ses spécialistes ; le zoom sur l’un d’eux, leurs spécialités dans ce secteur, niveau final. Cochée au zoom des généralistes ou des spécialistes, la case remplace leurs composantes par leurs trois secteurs.
+- **Décocher en chemin** ramène à la vue équivalente sans secteur (« Secteur 2 Optam › Spécialistes » devient « Spécialistes ») ; le bloc sélectionné le reste.
+- **Fil d’Ariane** : « Médecins libéraux › Secteur 2 Optam › Médecins spécialistes › Ophtalmologie ». **Adresse** : un niveau du chemin par secteur est un bloc d’un secteur zoomé ; les adresses de la version précédente ouvrent la vue équivalente.
+- **Rendu** : plus d’accolade ni de bandes jointives. Les secteurs d’un même bloc portent le nom du secteur et trois nuances de sa couleur ; les blocs d’un même secteur, leur nom et leur couleur habituels.
+- **Inchangés** : montants, méthode, fiche « Par secteur conventionnel », exports, comparaison d’années, tableau des flux. Une spécialité dans un secteur a le même montant et les mêmes financeurs par les deux chemins.
+- **Documentation** : guide, limites, architecture, note de méthode ; captures des deux chemins (`docs/captures/secteurs/`).
+- **Tests** : à chaque niveau des deux chemins, la somme égale le niveau au-dessus, financeur par financeur, chaque année, en CSBM et en DCSi ; mêmes flux pour une spécialité dans un secteur par les deux chemins ; état, adresse (anciennes adresses comprises), navigation, décocher en chemin ; navigateur à quatre largeurs.
+- **À valider par l’auteur** :
+  1. les MEP restent membres des généralistes : par spécialité, le zoom sur les généralistes montre hors MEP / MEP, et c’est le zoom sur l’un d’eux qui montre les secteurs ;
+  2. décocher au milieu du chemin par secteur ramène à la vue équivalente sans secteur ; un membre dans un secteur devient ce membre montré par ses trois secteurs ;
+  3. couleurs : nuances pour les secteurs d’un même bloc ; couleurs habituelles dans le zoom sur un secteur ;
+  4. libellés longs tronqués dans le zoom sur un secteur sur petit écran : nom complet au survol et dans la fiche.
+
 ## 0.53.0 — 13 décembre 2026
 
 Médecins libéraux par secteur conventionnel (demande de l’auteur ; note de méthode validée : `docs/lots/medecins-secteurs.md`).

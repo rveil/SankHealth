@@ -256,10 +256,12 @@ export class App extends Component {
       this.setState({ perimetre: p, ...VUE_ENSEMBLE, comparer: null, hoverNode: null, yOver: {}, z: 1, px: 0, py: 0 });
       return;
     }
-    const entite = p === 'ondam' && estMembre(M, S.entite) ? M.NIVEAUX.membre(S.entite).parent
-      : p === 'ondam' && estMode(M, S.entite) ? M.MODES.mode(S.entite).parent : S.entite;
+    // bande d'un secteur (chemin par secteur) : en ONDAM, son bloc
+    const e0 = p === 'ondam' && estBandeSecteur(M, S.entite) ? M.SECTEURS.bande(S.entite).base : S.entite;
+    const entite = p === 'ondam' && estMembre(M, e0) ? M.NIVEAUX.membre(e0).parent
+      : p === 'ondam' && estMode(M, e0) ? M.MODES.mode(e0).parent : e0;
     const secteurs = S.secteurs && secteursPossibles(M, entite, p);
-    const selection = (p === 'ondam' && (estMembre(M, S.selection) || estMode(M, S.selection))) || (!secteurs && estBandeSecteur(M, S.selection)) ? null : S.selection;
+    const selection = (p === 'ondam' && (estMembre(M, S.selection) || estMode(M, S.selection))) || (p === 'ondam' && estBandeSecteur(M, S.selection)) ? null : S.selection;
     this.setState({ perimetre: p, entite, selection, detailler: S.detailler && detaillable(M, entite, p), modes: S.modes && modesPossibles(M, entite, p), secteurs, intermediaires: S.intermediaires && p === 'csbm' });
   };
 

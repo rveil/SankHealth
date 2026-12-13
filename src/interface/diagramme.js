@@ -96,28 +96,16 @@ export function rendreDiagramme(app) {
     return col1.length ? Math.max(...col1.map(n => n.x)) + 150 : dims.w / 2;
   })();
   const accoladesAval = !ondamMode && g.groups.some(gr => gr.count >= 2);
-  // Blocs de médecins subdivisés par secteur conventionnel (version 0.53.0) :
-  // libellé de chaque bande (« Secteur 2 hors Optam », ou sa forme courte
-  // « S2 hors Optam » si la place manque), puis une accolade qui réunit les
-  // bandes d'un bloc sous son nom et son montant.
-  const blocsS = g.blocsSecteurs || [];
-  const bandesS = (() => {
-    if (!blocsS.length) return null;
-    const n0 = g.nodes[blocsS[0].bandes[0]];
-    const xLib = n0.x + n0.w + 6, taille = 11.5 * F;
-    // jusqu'à la colonne suivante qui a des blocs (celle des intermédiaires est vide dans ce zoom)
-    const occupees = new Set(Object.values(g.nodes).map(n => n.col));
-    const suivante = (g.colonnes || [0, 1, 2, 3]).find(c => c > n0.col && occupees.has(c));
-    const fin = (suivante != null ? g.colX(suivante) : dims.w) - 4;
-    const largeur = court => Math.max(...Object.values(g.nodes).filter(n => n.secteurDe).map(n => largeurTexte(court ? n.courtBande : n.libelleBande, taille, 600)));
-    const longue = largeur(false), courte = largeur(true);
-    const PLACE_ACCOLADE = 16 + 110 * F; // accolade et nom du bloc
-    const court = xLib + longue + 8 + PLACE_ACCOLADE > fin;
-    const xAcc = xLib + (court ? courte : longue) + 6;
-    return { court, xAcc, fin };
-  })();
+  // Secteurs conventionnels (version 0.54.0) : une vue ne montre qu'un
+  // découpage. Les secteurs d'un même bloc (zoom sur une spécialité, case
+  // cochée au zoom des médecins libéraux, des généralistes ou des
+  // spécialistes) portent le nom de leur secteur ; les blocs d'un même secteur
+  // (zoom sur un secteur), le nom de leur bloc. Le nom complet (« bloc —
+  // secteur ») reste dans l'infobulle, la fiche et les exports.
+  const freres = {};
+  Object.values(g.nodes).forEach(n => { if (n.secteurDe) freres[n.secteurDe] = (freres[n.secteurDe] || 0) + 1; });
+  const nomSecteur = n => freres[n.secteurDe] > 1;
   const limiteDroite = n => {
-    if (n.secteurDe && bandesS) return bandesS.xAcc - 4;
     if (pathos) return n.col < 2 ? g.colX(n.col + 1) - 4 : Infinity;
     if (isOndam) return n.col === 0 ? g.colX(1) - 4 : xAccoladesOndam - 4;
     if (ondamMode) return n.col === 0 ? g.colX(1) - 4 : Infinity;
@@ -210,12 +198,12 @@ export function rendreDiagramme(app) {
       onPointerDown: app.onNodeDown(n.id), onClick: app.onNodeClick(n.id) };
     const cy = n.y + n.h / 2, big = deuxLignes[n.id];
     const taille = (n.col === 0 && !ecart ? 12.5 : 11.5) * F, poids = n.col === 0 && !ecart ? 700 : 600;
-    const txt0 = n.kind === 'dest' ? tronquer(n.label, 30) : n.secteurDe ? (bandesS && bandesS.court ? n.courtBande : n.libelleBande) : n.label;
+    const txt0 = n.kind === 'dest' ? tronquer(n.label, 30) : n.secteurDe ? (nomSecteur(n) ? n.libelleBande : n.libelleBloc) : n.label;
     const xTexte = n.x + n.w + 6;
     // nœud d'écart (version 0.38.0) : libellé ajusté lui aussi, place du montant déduite
     const txt = ecart
       ? ajusterLibelle(txt0, taille, poids, limiteDroite(n) - xTexte - largeurTexte(' · ' + fmt(n.value), 10.5 * F, poids), n.court)
-      : ajusterLibelle(txt0, taille, poids, limiteDroite(n) - xTexte, n.secteurDe ? n.courtBande : financeursCourts[n.id] || n.court);
+      : ajusterLibelle(txt0, taille, poids, limiteDroite(n) - xTexte, n.secteurDe ? (nomSecteur(n) ? n.courtBande : n.courtBloc) : financeursCourts[n.id] || n.court);
     // nœud d'écart : libellé et montant sur une seule ligne, pour rester dans
     // l'emprise du nœud (souvent placé en bas de colonne)
     const valeurEcart = ecart ? html`<tspan font-style="normal" font-size=${10.5 * F}>${' · ' + fmt(n.value)}</tspan>` : null;
@@ -243,26 +231,6 @@ export function rendreDiagramme(app) {
 
   // ----- accolades : familles de destinations, ou sous-objectifs en vue ONDAM -----
   const accolades = [];
-  // blocs subdivisés par secteur : accolade, nom du bloc et montant, les plus
-  // gros d'abord ; un nom qui chevaucherait un autre n'est pas dessiné (il
-  // reste dans le nom des bandes, l'infobulle et la fiche)
-  if (bandesS) {
-    const xB = bandesS.xAcc, places = [];
-    blocsS.slice().sort((a, b) => b.total - a.total).forEach(b => {
-      const n0 = g.nodes[b.bandes[0]], col = app.nodeColor(n0), ym = (b.y0 + b.y1) / 2;
-      if (b.y1 - b.y0 >= 4) accolades.push(html`<path key=${'bs' + b.bloc} data-accolade-secteurs=${b.bloc} d=${bracePath(xB, b.y0 + 0.5, b.y1 - 0.5, Math.min(9, Math.max(4, (b.y1 - b.y0) / 3)))} fill="none" stroke=${col} stroke-width="1.5" opacity="0.85" />`);
-      const xT = xB + 16, place = bandesS.fin - xT;
-      const nom = ajusterLibelle(b.label, 12 * F, 700, place, b.court);
-      const deux = b.y1 - b.y0 >= 26 * F;
-      const haut = deux ? ym - 13 * F : ym - 8 * F, bas = deux ? ym + 13 * F : ym + 6 * F;
-      if (places.some(p => haut < p.bas && p.haut < bas) || place < 30) return;
-      places.push({ haut, bas });
-      obstacles.push({ x0: xT, x1: xT + largeurTexte(nom, 12 * F, 700), y0: haut, y1: bas });
-      const lc = { 'font-family': POLICE, 'paint-order': 'stroke', stroke: P.halo, 'stroke-width': 3, 'stroke-linejoin': 'round' };
-      accolades.push(html`<text key=${'bst' + b.bloc} data-nom-bloc=${b.bloc} x=${xT} y=${deux ? ym - 2 * F : ym + 4 * F} text-anchor="start" font-size=${12 * F} font-weight="700" fill=${lisible(col)} ...${lc}>${nom}</text>`);
-      if (deux) accolades.push(html`<text key=${'bsv' + b.bloc} x=${xT} y=${ym + 11 * F} text-anchor="start" font-size=${10.5 * F} font-weight="600" fill=${P.muted} ...${lc}>${fmt(b.total)}</text>`);
-    });
-  }
   if (isOndam) {
     const col1 = Object.values(g.nodes).filter(n => n.col === 1);
     const xB = xAccoladesOndam;
