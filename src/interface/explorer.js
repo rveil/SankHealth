@@ -258,7 +258,7 @@ export class Explorer extends Component {
           <${Arbre} noeuds=${g.noeuds} ouvrir=${n => app.ouvrirBloc(n.etat, n.id)} libelle=${g.titre || titre(a)} arbre=${arbre} />
         </div>`)];
     } else if (a.id === 'organismes') {
-      corps = [html`<p class="hf-perspective-note">Chaque montant est dans le champ de sa source (nommé à droite), distinct de la CSBM : il n’est pas la part d’un nœud du diagramme ; un organisme peut ainsi dépasser celui auquel il est rattaché. Un tiret signale un montant non publié pour l’année. Les parts et l’écart de champ sont dans les fiches.</p>`,
+      corps = [html`<p class="hf-perspective-note">Chaque montant est dans le champ de sa source (nommé avec l’organisme), distinct de la CSBM : il n’est pas la part d’un nœud du diagramme ; un organisme peut ainsi dépasser celui auquel il est rattaché. Un tiret signale un montant non publié pour l’année. Les parts et l’écart de champ sont dans les fiches.</p>`,
         ...arbreOrganismes(parType('organismes')).map(g => html`<div key=${g.id}><h4>${g.libelle}</h4><${Arbre} noeuds=${g.noeuds} ouvrir=${parIndex} libelle=${g.libelle} /></div>`)];
     } else {
       corps = [

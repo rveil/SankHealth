@@ -322,6 +322,9 @@ test('navigateur : onglet « Arborescences », choix de l’arbre par puces, à 
           assert.equal(await groupe.locator('[aria-pressed="true"]').textContent(), n);
           assert.ok(await page.locator('#hf-explorer-panneau .hf-arbre-ligne, #hf-explorer-panneau .hf-pastille').count() > 0, `${n} : un arbre`);
           assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0, `${n} : pas de défilement horizontal`);
+          // ni dans le panneau ni dans la fenêtre (version 0.59.0 : champ des organismes sous le libellé au téléphone)
+          const d = await page.evaluate(() => { const c = document.querySelector('#hf-explorer-panneau'), f = c.closest('.hf-fenetre'); return [c.scrollWidth - c.clientWidth, f.scrollWidth - f.clientWidth]; });
+          assert.deepEqual(d, [0, 0], `${n} : l’arbre ne déborde pas du panneau (${d})`);
           for (const f of await axe(page)) fautes.push(`${n} : ${f}`);
         }
         assert.deepEqual(fautes, []);
@@ -335,6 +338,14 @@ test('navigateur : onglet « Arborescences », choix de l’arbre par puces, à 
           await ouvrirOnglet('');
           const ys = await groupe.getByRole('button').evaluateAll(b => [...new Set(b.map(x => Math.round(x.getBoundingClientRect().top)))]);
           assert.ok(ys.length >= 2 && ys.length <= 4, `${ys.length} lignes de puces`);
+        }
+        // au téléphone, le champ d'un organisme passe sous son libellé, le montant reste sur la ligne du libellé
+        if (nom === 'téléphone') {
+          await puce('Organismes').click();
+          const l = page.locator('#hf-explorer-panneau [data-entite="org.regime_general"]');
+          const [nomR, repR, mntR] = await Promise.all(['.nom', '.repere', '.montant'].map(s => l.locator(s).boundingBox()));
+          assert.ok(repR.y >= nomR.y + nomR.height - 1, 'champ sous le libellé');
+          assert.ok(Math.abs(mntR.y - nomR.y) < 6 && mntR.x > nomR.x, 'montant à droite du libellé');
         }
         // vue ONDAM : « Postes » ; vue Pathologies : l'arbre des pathologies par défaut
         await ouvrirOnglet('&perimetre=ondam');
