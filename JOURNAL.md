@@ -2,6 +2,19 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.59.0 — 13 décembre 2026
+
+Explorer : un arbre à la fois (décision de l’auteur sur maquettes).
+
+- **Onglet « Arborescences »** : une rangée de neuf puces au-dessus des arbres — Périmètres, Financeurs, Modes, Offreurs (« Postes » hors CSBM, comme les fenêtres « i »), Intermédiaires, Destinations, Pathologies, Professions, Organismes. Un seul arbre est affiché à la fois : Financeurs à l’ouverture, Pathologies dans la vue Pathologies. Le choix tient tant qu’« Explorer » reste ouvert ; rien n’est stocké dans le navigateur.
+- **Téléphone** : les puces passent à la ligne (trois lignes) et défilent avec la liste ; 44 px au toucher. Dans les arbres (« Arborescences » et fenêtres « i »), le champ d’un organisme et les repères passent sous le libellé ; le montant reste à droite ; aucun arbre ne déborde à 390 px (test).
+- **Accessibilité** : groupe de boutons à bascule (`aria-pressed`), flèches entre les puces ; axe-core sans violation sur chaque arbre.
+- **Documentation** : guide (Explorer), architecture, captures.
+- **Tests** : neuf puces, une seule enfoncée, un arbre par puce, choix gardé d’un onglet à l’autre, « Postes » en ONDAM, Pathologies par défaut dans cette vue, retour à la ligne et absence de débordement au téléphone ; deux largeurs.
+- **À valider par l’auteur** :
+  1. pour une colonne sans arbre dans le périmètre affiché, la puce reste active et affiche le message de la fenêtre « i », plutôt que d’être grisée ;
+  2. libellé « Postes » aussi en DCSi et en vue Pathologies (même règle que les fenêtres « i »).
+
 ## 0.58.1 — 13 décembre 2026
 
 Régimes en vue financière : indemnités journalières des exploitants agricoles (décision de l’auteur).
