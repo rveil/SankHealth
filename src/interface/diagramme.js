@@ -12,6 +12,7 @@ import { fmt, pct, tronquer, pctEcart } from '../format.js';
 import { LIBELLES_STATUT } from '../statut.js';
 import { grapheDeLaVue } from '../vue.js';
 import { comparer } from '../comparaison.js';
+import { reperesOndam, md1 } from '../ondam-vote.js';
 
 const POLICE = "'Public Sans',sans-serif";
 const PLANCHER_TEXTE = 10; // px à l'écran
@@ -231,9 +232,27 @@ export function rendreDiagramme(app) {
 
   // ----- accolades : familles de destinations, ou sous-objectifs en vue ONDAM -----
   const accolades = [];
+  // ONDAM voté (version 0.65.0 ; décision de l'auteur : pas de trait sur le
+  // diagramme) : la ligne de montant de chaque accolade porte « voté … » ;
+  // une zone transparente sur ses deux lignes de texte donne le nom
+  // accessible et le survol (voté, loi, réalisé)
+  const reperesVote = [];
   if (isOndam) {
     const col1 = Object.values(g.nodes).filter(n => n.col === 1);
     const xB = xAccoladesOndam;
+    const votes = Object.fromEntries(reperesOndam(app.props.donnees, S.year).map(v => [v.cle, v]));
+    const nomRepere = (app.props.donnees.textes.ondam_vote || {}).repere || 'ONDAM voté';
+    modele.SO.forEach(so => {
+      const arr = col1.filter(n => n.so === so.id);
+      const v = votes[so.id];
+      if (!arr.length || !v) return;
+      const y0 = Math.min(...arr.map(n => n.y)), y1 = Math.max(...arr.map(n => n.y + n.h)), ym = (y0 + y1) / 2;
+      const nom = `${nomRepere} (${v.initial.loi}), ${so.libelle} : ${md1(v.initial.valeur)} ; réalisé : ${md1(v.realise.valeur)}`;
+      reperesVote.push(html`<g key=${'rv' + so.id} class="hf-repere-vote" data-repere-vote=${so.id} role="img" aria-label=${nom}>
+        <title>${nom}</title>
+        <rect x=${xB + 18} y=${ym - 16 * F} width=${Math.max(140, largeurTexte(so.libelle, 14 * F, 700)) + 4} height=${34 * F} fill="transparent" />
+      </g>`);
+    });
     modele.SO.forEach(so => {
       const arr = col1.filter(n => n.so === so.id).sort((a, b) => a.y - b.y);
       if (!arr.length) return;
@@ -243,7 +262,7 @@ export function rendreDiagramme(app) {
       const ym = (y0 + y1) / 2;
       accolades.push(html`<path key=${'ob' + so.id} d=${bracePath(xB, y0 + 1, y1 - 1, 11)} fill="none" stroke=${col} stroke-width="1.8" opacity="0.85" />`);
       accolades.push(html`<text key=${'obt' + so.id} x=${xB + 20} y=${ym - 2 * F} text-anchor="start" font-size=${14 * F} font-weight="700" fill=${lisible(col)} font-family=${POLICE}>${so.libelle}</text>`);
-      accolades.push(html`<text key=${'obv' + so.id} x=${xB + 20} y=${ym + 14 * F} text-anchor="start" font-size=${12 * F} font-weight="600" fill=${P.muted} font-family=${POLICE}>${'≈ ' + fmt(total)}</text>`);
+      accolades.push(html`<text key=${'obv' + so.id} x=${xB + 20} y=${ym + 14 * F} text-anchor="start" font-size=${12 * F} font-weight="600" fill=${P.muted} font-family=${POLICE}>${'≈ ' + fmt(total)}${votes[so.id] ? html`<tspan font-weight="500"> · ${nomRepere.replace(/^ONDAM /, '')} ${fmt(votes[so.id].initial.valeur)}</tspan>` : null}</text>`);
     });
   } else {
     const xB = dims.w - 148;
@@ -386,6 +405,7 @@ export function rendreDiagramme(app) {
       <g aria-hidden="true">${montants}</g>
       <g aria-hidden="true">${titres}</g>
       <g>${[...entetes, ...infos].sort((a, b) => a.x - b.x).map(b => b.el)}</g>
+      ${reperesVote.length ? html`<g class="hf-reperes-vote">${reperesVote}</g>` : null}
     </g>
   </svg>`;
 }

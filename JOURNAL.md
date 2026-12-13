@@ -2,6 +2,18 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.65.0 — 13 décembre 2026
+
+ONDAM voté en regard du réalisé (demande de l’auteur).
+
+- **Trois montants** : objectif initial (loi de financement de la sécurité sociale de l’année), objectif rectifié (loi de financement suivante) et réalisé (constat de la Commission des comptes), au total et par sous-objectif, de 2021 à 2025, au champ de l’année tel que la Commission des comptes les présente.
+- **Où** : fiches de la vue ONDAM (montants, écarts en Md€ et en %) ; tuile ONDAM (« Réalisé · voté … ») et sa fenêtre « i » (série complète) ; ligne « voté … » sous chaque sous-objectif du diagramme, détaillée au survol ; onglet « ONDAM voté » et colonnes du classeur, JSON. Un poste plus fin qu’un sous-objectif renvoie à son sous-objectif, sans montant voté propre.
+- **Précautions** : les années 2021 et 2022 (crise sanitaire), 2023 (fin des dépenses de crise) et 2025 (sous-objectifs redistribués) sont signalées ; les objectifs de deux années différentes ne se comparent pas directement.
+- **Sources** : tableaux de l’ONDAM des rapports de la Commission des comptes de septembre 2022 à octobre 2026, déjà conservés dans `sources/ccss/`.
+- **Documentation** : guide, Limites, procédure de mise à jour, architecture, schéma de l’export, arbitrages.
+- **Tests** : transcription (objectifs initial et rectifié côte à côte sur chaque ligne de l’extrait), calculs, rattachement des postes, exports, navigateur à 1440 et 390 px (tuile, fenêtre « i », fiche, ligne « voté », accessibilité).
+- **À valider par l’auteur** : objectifs lus dans les tableaux de la Commission des comptes plutôt que dans les articles des LFSS (non ouvrables par automate) ; textes des années délicates ; libellé de la tuile « Réalisé · voté … » (la mention « constat CCSS » passe dans la bulle de survol).
+
 ## 0.64.0 — 13 décembre 2026
 
 Repère d’inflation (demande de l’auteur).
