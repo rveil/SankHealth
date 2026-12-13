@@ -2,6 +2,17 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.58.1 — 13 décembre 2026
+
+Régimes en vue financière : indemnités journalières des exploitants agricoles (décision de l’auteur).
+
+- **Exploitants agricoles** : leurs indemnités journalières maladie (IJ Amexa, publiées par la MSA), hors CSBM et hors de l’intégration financière au régime général, sont retirées de la part des prestations que le régime finance lui-même. Le bloc des régimes agricoles diminue au profit du régime général ; le total de la Sécurité sociale ne change pas. Le reste de leurs prestations spécifiques garde la structure commune, la MSA ne publiant pas d’autre détail.
+- **Sources** : bilans démographiques et financiers 2022, 2024 et 2025 du régime des non-salariés agricoles (MSA), rapport d’octobre 2026 de la Commission des comptes (fiche 4.1) ; extraits dans `sources/msa/` ; conditions de réutilisation restrictives de la MSA signalées dans « À propos » et `LICENCES.md`.
+- **ESPIC** : le ratio des hôpitaux publics reste appliqué (décision de l’auteur).
+- **Textes** : Limites (« Niveaux des financeurs »), fiche du régime des exploitants agricoles, procédure de mise à jour.
+- **Tests** : valeurs égales aux extraits de la MSA, règle de la clé, empreintes.
+- **À valider par l’auteur** : inclusion des IJ Amexa dans les charges spécifiques publiées par la Commission des comptes, déduite de sa fiche 4.1 (d’où le statut « estimé ») ; reprise de chiffres de la MSA malgré la réserve de ses mentions légales, comme pour les autres sources restrictives.
+
 ## 0.58.0 — 13 décembre 2026
 
 Explorer : organismes rattachés, libellés (décisions de l’auteur du 13 décembre 2026).
