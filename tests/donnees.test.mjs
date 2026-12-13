@@ -224,6 +224,9 @@ test('textes : fiche audioprothésistes, limites validées ; signature du pied d
   assert.equal(T.limites.a_valider, undefined);
   assert.ok(T.limites.points.some(p => p.titre === 'Niveaux des financeurs'));
   assert.ok(T.limites.points.length >= 5);
+  // puces facultatives d'un point (version 0.62.1) : tableau de chaînes non vides ; « Niveaux des financeurs » découpé en quatre
+  for (const pt of T.limites.points) if ('puces' in pt) assert.ok(Array.isArray(pt.puces) && pt.puces.length && pt.puces.every(x => typeof x === 'string' && x.length > 20), `${pt.titre} : puces`);
+  assert.equal(T.limites.points.find(p => p.titre === 'Niveaux des financeurs').puces.length, 4);
 });
 
 test('site : version et date de mise à jour', () => {
