@@ -20,6 +20,9 @@ import {
 import { tuilePathologies, rapprochement, SOURCES as SOURCES_PATHOLOGIES } from '../pathologies-vue.js';
 import { serieOndamVote } from '../ondam-vote.js';
 import { SerieOndamVote } from './ondam-vote.js';
+import { Courbe } from './courbe.js';
+import { indicesPrix } from '../inflation.js';
+import { statutDeLaSerie } from '../evolution.js';
 import {
   SchemaEmboitement, GraphiqueCsbm, TreemapDepenses, BarresPays, GraphiquesDeciles, GraphiqueBalance, GraphiqueRapprochement,
   TreemapPathologies, BullesPathologies,
@@ -42,6 +45,10 @@ export function contenuIndicateur(app, tuile) {
     c.contexte = ligneContexte(M, D, tuile, S.year);
     c.emboitement = emboitement(M, D, S.year);
     c.sources.push(A[tuile].source, ...(c.contexte ? c.contexte.sources : []), ...c.emboitement.sources);
+    // série du total en euros courants, pour la courbe et son repère d'inflation (version 0.66.0)
+    c.serie = Object.keys(M.YEARS).sort().filter(a => D.agregats.annees[a] && D.agregats.annees[a][tuile])
+      .map(a => ({ annee: +a, valeur: M.YEARS[a][tuile], provisoire: !!M.YEARS[a].provisoire, prov: provenance(D.agregats.annees[a][tuile]) }));
+    if (D.perspective && D.perspective.ipc) c.sources.push(D.perspective.ipc.source);
     if (tuile === 'csbm') { c.graphique = serieCsbm(M, D); c.sources.push(...c.graphique.sources); }
     if (tuile === 'ondam') {
       c.graphique = depensesPubliques(M, D, S.year); if (c.graphique) c.sources.push(...c.graphique.sources);
@@ -85,7 +92,7 @@ export function contenuIndicateur(app, tuile) {
 }
 
 export function FenetreIndicateur({ app, fermer }) {
-  const S = app.state;
+  const S = app.state, M = app.props.modele;
   const tuile = tuileDuPanneau(S.panneau);
   const c = tuile ? contenuIndicateur(app, tuile) : null;
   if (!c) return null;
@@ -142,6 +149,10 @@ export function FenetreIndicateur({ app, fermer }) {
           <div><div class="rubrique">Comprend</div><ul>${t.comprend.map(x => html`<li key=${x}>${x}</li>`)}</ul></div>
           <div><div class="rubrique">Ne comprend pas</div><ul>${t.ne_comprend_pas.map(x => html`<li key=${x}>${x}</li>`)}</ul></div>
         </div>
+        ${c.serie && c.serie.length > 1 ? html`<div class="hf-evolution-agregat" data-evolution-agregat=${tuile}>
+          <div class="rubrique">${tuile === 'ondam' ? 'ONDAM réalisé' : M.PERIMETRES[tuile].libelle}, ${c.serie[0].annee}-${c.serie.at(-1).annee}, euros courants</div>
+          <${Courbe} serie=${c.serie} statut=${statutDeLaSerie(c.serie)} indices=${indicesPrix(app.props.donnees)} large=${260} />
+        </div>` : null}
         ${c.vote && c.vote.length ? html`<${SerieOndamVote} serie=${c.vote} annee=${S.year} textes=${app.props.donnees.textes.ondam_vote} />` : null}
         ${graphique}
         ${c.emboitement ? html`<${SchemaEmboitement} e=${c.emboitement} textes=${c.schema} message=${messageEmboitement(c.emboitement)} />` : null}
