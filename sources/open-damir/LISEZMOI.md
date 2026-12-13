@@ -89,27 +89,27 @@ Objet : mesurer, par spécialité de l'exécutant, le taux de remboursement de l
 
 - `agreger-specialites.awk` (lancé par `lancer.sh`, variable `AWKSCRIPT`) : lignes dont l'exécutant est un médecin (`PSE_ACT_CAT` 1) seulement ; agrégat A par année de soins (année du mois de traitement, « avant », « apres »), groupe d'établissement exécutant (`ville` : exécutant sans établissement, `ETE_CAT_SNDS` 9999 ; `cds` ; `autre`), type d'établissement, spécialité (`PSE_SPE_SNDS`) et statut juridique de l'exécutant, motif d'exonération (`EXO_MTF`), nature d'assurance (`ASU_NAT`), type de remboursement, top C2S et taux de remboursement (`PRS_REM_TAU`) ; agrégat B par nature de prestation (non conservé).
 - `consolider-specialites.py DOSSIER ANNEE` : écrit `specialites-ANNEE.tsv` (montants : dépense préfiltrée, dépassement, base et quantité des lignes de prestation de référence, remboursement préfiltré, C2S, AME, part complémentaire de l'ACS ; voir l'en-tête du script).
-- Fichiers lus : les douze mois de 2021, 2024 et 2025, téléchargés le 13 décembre 2026 ; leurs empreintes SHA-256 sont **identiques**, mois par mois, à celles de `fichiers-2021.tsv`, `fichiers-2024.tsv` et `fichiers-2025.tsv`. Le serveur a refusé de nombreuses demandes (« Veuillez revenir plus tard, trop d'utilisateurs connectés pour les téléchargements », refus du site) ; les mois ont été repris jusqu'à réception complète. 2022 et 2023 : téléchargement en cours ; en attendant, le site interpole leurs taux entre 2021 et 2024 (statut « estimé »), et `outils/importer-secteurs.mjs` les mesurera dès que `specialites-2022.tsv` et `specialites-2023.tsv` seront déposés.
+- Fichiers lus : les douze mois de 2021, 2022, 2024 et 2025, téléchargés le 13 décembre 2026 ; leurs empreintes SHA-256 sont **identiques**, mois par mois, à celles de `fichiers-2021.tsv`, `fichiers-2022.tsv`, `fichiers-2024.tsv` et `fichiers-2025.tsv`. Le serveur a refusé de nombreuses demandes (« Veuillez revenir plus tard, trop d'utilisateurs connectés pour les téléchargements », refus du site) ; les mois ont été repris jusqu'à réception complète. 2023 : quatre mois reçus sur douze ; en attendant, le site interpole ses taux entre 2022 et 2024 (statut « estimé »), et `outils/importer-secteurs.mjs` la mesurera dès que `specialites-2023.tsv` sera déposé.
 - Lexique : `Lexique_open-DAMIR.xls` relu le 13 décembre 2026 (même empreinte que ci-dessus) pour les motifs d'exonération (`EXO_MTF` : 41 à 46, affections de longue durée ; 0, sans objet ; 99, valeur inconnue, absente des lignes de cabinets retenues).
 
 Champ retenu (`outils/importer-secteurs.mjs`, fonction `damir`) : exécutant sans établissement (cabinet), statut libéral (`PSE_STJ_SNDS` 1), soins de l'année de traitement. Remboursement de la Sécurité sociale : remboursement préfiltré (régimes de base, forfaits compris) plus complémentaire santé solidaire, moins AME et part complémentaire de l'ACS (nulles sur ce champ). La nomenclature des spécialités d'Open DAMIR est regroupée (27 codes) : pas de code pour la radiothérapie, la chirurgie orthopédique est confondue avec toute la chirurgie (code 4), la médecine générale avec les médecins à expertise particulière.
 
 Résultats (taux de la Sécurité sociale ; entre parenthèses, part de la base remboursée à 100 %) :
 
-| Membre (codes) | 2021 | 2024 | 2025 |
-|---|---|---|---|
-| Ophtalmologie (15) | 0,765 (20 %) | 0,758 (22 %) | 0,753 (23 %) |
-| Cardiologie (3) | 0,919 (60 %) | 0,919 (63 %) | 0,916 (64 %) |
-| Gynécologie (7) | 0,821 (28 %) | 0,814 (26 %) | 0,811 (25 %) |
-| Psychiatrie (33) | 0,861 (44 %) | 0,862 (43 %) | 0,867 (44 %) |
-| ORL (11) | 0,809 (17 %) | 0,801 (17 %) | 0,802 (18 %) |
-| Pédiatrie (12) | 0,849 (28 %) | 0,849 (25 %) | 0,873 (34 %) |
-| Dermatologie (5) | 0,764 (10 %) | 0,766 (12 %) | 0,764 (12 %) |
-| Anesthésie (2) | 0,846 (31 %) | 0,832 (30 %) | 0,837 (31 %) |
-| Toute la chirurgie (4), non appliqué | 0,861 (32 %) | 0,849 (32 %) | 0,848 (32 %) |
-| Imagerie (6) | 0,849 (45 %) | 0,850 (47 %) | 0,849 (48 %) |
-| Autres spécialités | 0,884 (43 %) | 0,882 (44 %) | 0,882 (45 %) |
-| Généralistes (1) | 0,861 (46 %) | 0,839 (41 %) | 0,831 (41 %) |
+| Membre (codes) | 2021 | 2022 | 2024 | 2025 |
+|---|---|---|---|---|
+| Ophtalmologie (15) | 0,765 (20 %) | 0,768 (21 %) | 0,758 (22 %) | 0,753 (23 %) |
+| Cardiologie (3) | 0,919 (60 %) | 0,921 (61 %) | 0,919 (63 %) | 0,916 (64 %) |
+| Gynécologie (7) | 0,821 (28 %) | 0,822 (27 %) | 0,814 (26 %) | 0,811 (25 %) |
+| Psychiatrie (33) | 0,861 (44 %) | 0,865 (44 %) | 0,862 (43 %) | 0,867 (44 %) |
+| ORL (11) | 0,809 (17 %) | 0,807 (16 %) | 0,801 (17 %) | 0,802 (18 %) |
+| Pédiatrie (12) | 0,849 (28 %) | 0,846 (27 %) | 0,849 (25 %) | 0,873 (34 %) |
+| Dermatologie (5) | 0,764 (10 %) | 0,768 (11 %) | 0,766 (12 %) | 0,764 (12 %) |
+| Anesthésie (2) | 0,846 (31 %) | 0,842 (29 %) | 0,832 (30 %) | 0,837 (31 %) |
+| Toute la chirurgie (4), non appliqué | 0,861 (32 %) | 0,856 (31 %) | 0,849 (32 %) | 0,848 (32 %) |
+| Imagerie (6) | 0,849 (45 %) | 0,851 (45 %) | 0,850 (47 %) | 0,849 (48 %) |
+| Autres spécialités | 0,884 (43 %) | 0,884 (43 %) | 0,882 (44 %) | 0,882 (45 %) |
+| Généralistes (1) | 0,861 (46 %) | 0,851 (42 %) | 0,839 (41 %) | 0,831 (41 %) |
 
 Contrôle avec la DREES (dépense des cabinets libéraux d'Open DAMIR en 2025 ÷ trois secteurs de la ligne de la spécialité, fiche 12, tableau 2) : de 0,88 à 1,05 pour l'ophtalmologie, la gynécologie, la psychiatrie, l'ORL, la pédiatrie et la dermatologie ; 0,81 pour l'anesthésie ; **0,71 pour la cardiologie** (champ différent : médecine vasculaire, consultations en établissement ; taux appliqué sous réserve) ; **2,02 pour la chirurgie** comparée à la seule chirurgie orthopédique (taux non appliqué). La part des dépassements dans les honoraires concorde avec le tableau 5 de la fiche (par exemple gynécologie 31,2 % contre 30,2 %, cardiologie 9,0 % contre 8,7 %).
 
@@ -118,5 +118,6 @@ Empreintes SHA-256 (13 décembre 2026) :
 - `agreger-specialites.awk` : `434924d7a6338166495068a1667fcbad3c0b047877d27642304cf9c99edb7e3a` ;
 - `consolider-specialites.py` : `55063e72f4c706fed41779161fe4df089160ec29cdbf8ceff79d158d48754563` ;
 - `specialites-2021.tsv` : `658cfbb0ae8eeb1b77d92e8b7cc11ef11a2c8dc09f70e59505b606c178d253ce` ;
+- `specialites-2022.tsv` : `e8c423406c884ea8696c6a2381eab654dd48733fad5114e1ea52176800491d56` ;
 - `specialites-2024.tsv` : `400953836ab7df4a9b6ad3d535f0a769c2cb6450b2343218271c58affc06d2a4` ;
 - `specialites-2025.tsv` : `9692edaf7e0e98869d1a148b123f0c4e078d6933fee41cd3579f16f1c2152f8e`.
