@@ -91,7 +91,7 @@
         "organismes": ["cnracl", "fonctionnaires_etat", "cnieg", "fspoeie"],
         "motif": "invalidité spécifique, hors CSBM"
       },
-      "hypothese": "Hypothèse : chaque régime a la même structure de dépense que l’ensemble ; sa part dans les prestations de la branche maladie qu’il finance lui-même (vue financière : le régime général porte les prestations de droit commun de tous les régimes intégrés financièrement depuis la LFSS pour 2016, chaque autre régime la part de ses prestations spécifiques qu’il ne reçoit pas en dotation d’équilibrage, frais de gestion exclus ; CCSS, fiche 4.3 et fiche 4.16 ; champ plus large que la CSBM, indemnités journalières et invalidité comprises) est appliquée au financement « Sécurité sociale » de chaque offreur.",
+      "hypothese": "Hypothèse : chaque régime a la même structure de dépense que l’ensemble ; sa part dans les prestations de la branche maladie qu’il finance lui-même (vue financière : le régime général porte les prestations de droit commun de tous les régimes intégrés financièrement depuis la LFSS pour 2016, chaque autre régime la part de ses prestations spécifiques qu’il ne reçoit pas en dotation d’équilibrage, frais de gestion exclus ; CCSS, fiche 4.3 et fiche 4.16 ; champ plus large que la CSBM, indemnités journalières et invalidité comprises, sauf les indemnités journalières des exploitants agricoles, publiées par la MSA et retirées de leurs prestations) est appliquée au financement « Sécurité sociale » de chaque offreur.",
       "membres": [
         {
           "id": "amo_rg",
@@ -168,7 +168,7 @@
         "cles": ["cle"]
       },
       "denominateur": ["msa_exploitants", "msa_salaries"],
-      "hypothese": "Hypothèse : chaque régime a la même structure de dépense que l’ensemble ; sa part dans les prestations de la branche maladie qu’il finance lui-même (vue financière : le régime général porte les prestations de droit commun de tous les régimes intégrés financièrement depuis la LFSS pour 2016, chaque autre régime la part de ses prestations spécifiques qu’il ne reçoit pas en dotation d’équilibrage, frais de gestion exclus ; CCSS, fiche 4.3 et fiche 4.16 ; champ plus large que la CSBM, indemnités journalières et invalidité comprises) est appliquée au financement « Sécurité sociale » de chaque offreur.",
+      "hypothese": "Hypothèse : chaque régime a la même structure de dépense que l’ensemble ; sa part dans les prestations de la branche maladie qu’il finance lui-même (vue financière : le régime général porte les prestations de droit commun de tous les régimes intégrés financièrement depuis la LFSS pour 2016, chaque autre régime la part de ses prestations spécifiques qu’il ne reçoit pas en dotation d’équilibrage, frais de gestion exclus ; CCSS, fiche 4.3 et fiche 4.16 ; champ plus large que la CSBM, indemnités journalières et invalidité comprises, sauf les indemnités journalières des exploitants agricoles, publiées par la MSA et retirées de leurs prestations) est appliquée au financement « Sécurité sociale » de chaque offreur.",
       "membres": [
         {
           "id": "amo_msa_exploitants",
@@ -198,7 +198,7 @@
         "cles": ["cle"]
       },
       "denominateur": ["sncf", "cnmss", "mines", "crpcen", "enim", "ratp", "cavimac", "assemblee_nationale", "senat"],
-      "hypothese": "Hypothèse : chaque régime a la même structure de dépense que l’ensemble ; sa part dans les prestations de la branche maladie qu’il finance lui-même (vue financière : le régime général porte les prestations de droit commun de tous les régimes intégrés financièrement depuis la LFSS pour 2016, chaque autre régime la part de ses prestations spécifiques qu’il ne reçoit pas en dotation d’équilibrage, frais de gestion exclus ; CCSS, fiche 4.3 et fiche 4.16 ; champ plus large que la CSBM, indemnités journalières et invalidité comprises) est appliquée au financement « Sécurité sociale » de chaque offreur.",
+      "hypothese": "Hypothèse : chaque régime a la même structure de dépense que l’ensemble ; sa part dans les prestations de la branche maladie qu’il finance lui-même (vue financière : le régime général porte les prestations de droit commun de tous les régimes intégrés financièrement depuis la LFSS pour 2016, chaque autre régime la part de ses prestations spécifiques qu’il ne reçoit pas en dotation d’équilibrage, frais de gestion exclus ; CCSS, fiche 4.3 et fiche 4.16 ; champ plus large que la CSBM, indemnités journalières et invalidité comprises, sauf les indemnités journalières des exploitants agricoles, publiées par la MSA et retirées de leurs prestations) est appliquée au financement « Sécurité sociale » de chaque offreur.",
       "membres": [
         {
           "id": "amo_rs_sncf",
