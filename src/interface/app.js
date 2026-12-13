@@ -41,10 +41,10 @@ import { FenetreColonne } from './arborescence.js';
 import { NEUTRE } from './couleurs.js';
 import { fmt } from '../format.js';
 import { gabarit } from '../donnees.js';
-import { estMembre, detaillable, estMode, modesPossibles, estIntermediaire } from '../etat.js';
+import { estMembre, detaillable, estMode, modesPossibles, estIntermediaire, secteursPossibles, estBandeSecteur } from '../etat.js';
 import {
   VUE_ENSEMBLE, blocSelectionne, idFiche, etatSelection, etatModes, cibleModes, modesAffiches, intermediairesAffiches, etatIntermediaires,
-  cibleIntermediaires, etatIntermediairesDe, etatZoom, cheminDe, etatRemonter, etatClicVide, etatOuverture, etatFermeture, blocDesFiltres, zoomUtile,
+  cibleIntermediaires, etatIntermediairesDe, etatZoom, cheminDe, etatRemonter, etatClicVide, etatOuverture, etatFermeture, blocDesFiltres, zoomUtile, etatSecteurs,
 } from '../navigation.js';
 import { filtresActifs } from '../vue.js';
 import { estPerimetre, evolution } from '../perspective.js';
@@ -122,7 +122,8 @@ export class App extends Component {
     // vue « Pathologies » : un de ses blocs l'ouvre ; un bloc d'un autre périmètre la quitte
     const patho = !!(this.props.modele.PATHOLOGIES && this.props.modele.PATHOLOGIES.estNoeud(id));
     const perimetre = patho ? { perimetre: 'pathologies' } : (changes.perimetre || S.perimetre) === 'pathologies' ? { perimetre: 'csbm' } : {};
-    this.setState({ ...etatOuverture(this.props.modele, id), ficheDepliee: true, hoverNode: null, yOver: {}, z: 1, px: 0, py: 0, ...changes, ...perimetre });
+    // la case des secteurs ne reste cochée que pour une bande (zoom de son bloc, par secteur)
+    this.setState({ secteurs: false, ...etatOuverture(this.props.modele, id), ficheDepliee: true, hoverNode: null, yOver: {}, z: 1, px: 0, py: 0, ...changes, ...perimetre });
   };
   // État d'une entrée d'« Explorer » (entité, question de profession…).
   ouvrirEtat = etat => {
@@ -206,6 +207,8 @@ export class App extends Component {
   // deux) : pour le bloc zoomé, la colonne s'ajoute ou se retire sur place, en
   // fondu enchaîné ; pour un bloc sélectionné, zoom sur lui avec la colonne.
   basculerModes = id => this.allerVers(etatModes(this.props.modele, this.state, id), id);
+  // Case « Par secteur conventionnel » (version 0.53.0) : sur place, en fondu enchaîné.
+  basculerSecteurs = () => this.allerVers(etatSecteurs(this.props.modele, this.state), null);
   basculerIntermediaires = id => {
     const S = this.state, M = this.props.modele;
     this.allerVers(id ? etatIntermediairesDe(M, S, id) : etatIntermediaires(M, S), id);
@@ -255,8 +258,9 @@ export class App extends Component {
     }
     const entite = p === 'ondam' && estMembre(M, S.entite) ? M.NIVEAUX.membre(S.entite).parent
       : p === 'ondam' && estMode(M, S.entite) ? M.MODES.mode(S.entite).parent : S.entite;
-    const selection = p === 'ondam' && (estMembre(M, S.selection) || estMode(M, S.selection)) ? null : S.selection;
-    this.setState({ perimetre: p, entite, selection, detailler: S.detailler && detaillable(M, entite, p), modes: S.modes && modesPossibles(M, entite, p), intermediaires: S.intermediaires && p === 'csbm' });
+    const secteurs = S.secteurs && secteursPossibles(M, entite, p);
+    const selection = (p === 'ondam' && (estMembre(M, S.selection) || estMode(M, S.selection))) || (!secteurs && estBandeSecteur(M, S.selection)) ? null : S.selection;
+    this.setState({ perimetre: p, entite, selection, detailler: S.detailler && detaillable(M, entite, p), modes: S.modes && modesPossibles(M, entite, p), secteurs, intermediaires: S.intermediaires && p === 'csbm' });
   };
 
   componentDidMount() {
@@ -605,7 +609,7 @@ export class App extends Component {
 
   reinitialiser = () => this.setState({
     activeFin: null, activeGroup: null, perimetre: 'csbm', colorMode: 'neutre', detail: DETAIL_VIDE, profession: '',
-    entite: null, isoler: false, detailler: false, modes: false, intermediaires: false, selection: null, panneau: null, comparer: null, periode: null, parcours: null, etape: 0,
+    entite: null, isoler: false, detailler: false, modes: false, secteurs: false, intermediaires: false, selection: null, panneau: null, comparer: null, periode: null, parcours: null, etape: 0,
     z: 1, px: 0, py: 0, yOver: {}, hoverNode: null, ficheDepliee: false,
   });
 

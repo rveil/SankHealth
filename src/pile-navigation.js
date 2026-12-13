@@ -18,7 +18,7 @@
 //
 // Module sans dépendance au navigateur (testé par node --test).
 
-export const CHAMPS_CRAN = ['entite', 'isoler', 'detailler', 'modes', 'intermediaires', 'selection'];
+export const CHAMPS_CRAN = ['entite', 'isoler', 'detailler', 'modes', 'secteurs', 'intermediaires', 'selection'];
 export const TAILLE_MAX = 40;
 
 // Cran d'un état : champs normalisés (sans entité, ni zoom ni décomposition ;
@@ -30,6 +30,7 @@ export function cran(etat) {
     entite, isoler,
     detailler: isoler && !!etat.detailler,
     modes: isoler && !!etat.modes,
+    secteurs: isoler && !!etat.secteurs,
     intermediaires: !!(entite && etat.intermediaires),
     selection: isoler ? etat.selection || null : null,
   };

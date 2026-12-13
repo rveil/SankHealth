@@ -38,7 +38,7 @@ function appli() {
 }
 
 test('cran : champs de navigation normalisés ; année, périmètre et filtres n’en font pas partie', () => {
-  assert.deepEqual(cran(D), { entite: null, isoler: false, detailler: false, modes: false, intermediaires: false, selection: null });
+  assert.deepEqual(cran(D), { entite: null, isoler: false, detailler: false, modes: false, secteurs: false, intermediaires: false, selection: null });
   // une sélection intérieure n'existe que dans un zoom
   assert.equal(cran({ ...D, entite: 'mg', selection: 'x' }).selection, null);
   assert.ok(memeCran(cran({ ...D, year: 2021, activeFin: 'amc', perimetre: 'ondam' }), cran(D)));

@@ -1,11 +1,12 @@
 // Chargement des données (data/*.json). « pathologies » : vue « Dépenses par
 // pathologie » (lot 5, version 0.46.0) ; « contexte » : graphiques des
-// fenêtres « i » du bandeau (lot 6, version 0.47.0).
+// fenêtres « i » du bandeau (lot 6, version 0.47.0) ; « secteurs » : médecins
+// libéraux par secteur conventionnel (case du zoom, version 0.53.0).
 //
 // Le chargement est séparé de la lecture des fichiers : dans le navigateur, les
 // fichiers sont lus par HTTP (lireParHttp) ; dans les tests, sur le disque.
 
-export const FICHIERS = ['sources', 'agregats', 'consommation', 'emploi', 'nomenclature', 'textes', 'site', 'recherche', 'perspective', 'parcours', 'organismes', 'ecarts', 'pathologies', 'contexte'];
+export const FICHIERS = ['sources', 'agregats', 'consommation', 'emploi', 'nomenclature', 'textes', 'site', 'recherche', 'perspective', 'parcours', 'organismes', 'ecarts', 'pathologies', 'contexte', 'secteurs'];
 
 // lire(nomDeFichier) renvoie le contenu JSON analysé (ou une promesse).
 export async function chargerDonnees(lire) {

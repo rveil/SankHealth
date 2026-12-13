@@ -30,6 +30,7 @@
 import { combiner, provenance, HYPOTHESE } from './statut.js';
 import { creerNiveaux } from './niveaux.js';
 import { creerModes } from './remunerations.js';
+import { creerSecteurs } from './secteurs.js';
 import { creerNiveauxFinanceurs } from './financeurs.js';
 import { creerPathologies, PERIMETRE as PERIMETRE_PATHOLOGIES } from './pathologies.js';
 
@@ -684,7 +685,9 @@ export function creerModele(donnees) {
   // detailFinanceur (financeur, ou liste de financeurs, remplacé par ses
   // composantes, CSBM, voir financeurs.js),
   // modes (offreur dont les modes de rémunération forment la colonne 0,5),
-  // intermediaires (false : intermédiaires masqués, flux directs au prorata).
+  // intermediaires (false : intermédiaires masqués, flux directs au prorata),
+  // secteurs (vrai : blocs de médecins subdivisés par secteur conventionnel,
+  // voir secteurs.js ; CSBM et DCSi).
   function buildGraph(year, opts = {}) {
     const perimetre = opts.perimetre || 'csbm';
     if (perimetre === 'ondam') return attribuerProvenance(buildOndam(year, opts));
@@ -703,6 +706,9 @@ export function creerModele(donnees) {
     // modes de rémunération : colonne entre les financeurs et l'offreur
     // (vue isolée d'un offreur, voir remunerations.js)
     if (opts.modes) MODES.insererModes(base, opts.modes, year);
+    // secteurs conventionnels des médecins : chaque bloc ventilable cède la
+    // place à trois bandes (avant la ventilation des financeurs)
+    if (opts.secteurs && SECTEURS && !opts.modes) SECTEURS.ventilerGraphe(base, year);
     if (opts.detailFin) splitFinanceurs(base);
     // niveaux des financeurs (CSBM) : le financeur detailFinanceur cède la
     // place à ses composantes, ses ancêtres aussi (voir financeurs.js)
@@ -776,14 +782,20 @@ export function creerModele(donnees) {
   const NIVEAUX = creerNiveaux(donnees, { FINANCEURS, FIN_DETAIL, AGG_ACTEURS, AGG_ACTEUR_MAP, ACTEURS, DESTINATIONS, AGG_DEST, AGG_DEST_MAP, FIN: FINANCEURS_NIV });
   // ---- Modes de rémunération (vue isolée d'un offreur) ---------------------------
   const MODES = creerModes(donnees, { FINANCEURS, AGG_ACTEUR_MAP, ACTEURS }, NIVEAUX);
-  // cible d'un flux de financement → offreur (membre de niveau 2, mode)
-  FINANCEURS_NIV.lier(id => (NIVEAUX.estMembre(id) ? NIVEAUX.membre(id).parent : MODES.estMode(id) ? MODES.mode(id).parent : null));
+  // ---- Secteurs conventionnels des médecins (version 0.53.0) --------------------
+  const SECTEURS = creerSecteurs(donnees, { NIVEAUX, FINANCEURS, AGG_ACTEUR_MAP });
+  // cible d'un flux de financement → offreur (membre de niveau 2, mode, bande d'un secteur)
+  const versOffreur = id => (NIVEAUX.estMembre(id) ? NIVEAUX.membre(id).parent : MODES.estMode(id) ? MODES.mode(id).parent : null);
+  FINANCEURS_NIV.lier(id => {
+    const b = SECTEURS && SECTEURS.bande(id);
+    return b ? (versOffreur(b.base) || b.base) : versOffreur(id);
+  });
 
   // Dépenses par pathologie (lot 5) : vue à part, si les données sont chargées.
   const PATHOLOGIES = donnees.pathologies ? creerPathologies(donnees.pathologies) : null;
 
   return {
-    YEARS, DEFAULT_YEAR, PATHOLOGIES, NIVEAUX, MODES, FINANCEURS_NIV, FINANCEURS, FIN_IDS, FIN_DETAIL, SECU_SET, CATS, GROUPS, DESTINATIONS, ACTEURS, PERIMETRES, PROFESSIONS,
+    YEARS, DEFAULT_YEAR, PATHOLOGIES, NIVEAUX, MODES, SECTEURS, FINANCEURS_NIV, FINANCEURS, FIN_IDS, FIN_DETAIL, SECU_SET, CATS, GROUPS, DESTINATIONS, ACTEURS, PERIMETRES, PROFESSIONS,
     AGG_ACTEURS, AGG_DEST, AGG_ACTEUR_MAP, ANCIENNES_DEST, SO, ID_NON_REPARTI, ID_EXCEDENT, ID_ECART_ONDAM, estEcartOndam,
     IMPORTS, IMPORTS_F, PROFILS, ONDAM_FINANCEUR, TOTAL_REGROUPEMENT,
     buildGraph, buildBase, buildOndam, importations, importationsFourchette, ecartsProfils, sourcesEmploi,

@@ -2,6 +2,32 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.53.0 — 13 décembre 2026
+
+Médecins libéraux par secteur conventionnel (demande de l’auteur ; note de méthode validée : `docs/lots/medecins-secteurs.md`).
+
+- **Case « Par secteur conventionnel »**, au bout du fil d’Ariane, dans le zoom sur « Médecins libéraux », les généralistes, les spécialistes ou l’une de leurs spécialités (CSBM et DCSi). Elle est décochée par défaut.
+- **Bandes** : cochée, la case subdivise chaque bloc de médecins en trois bandes jointives (secteur 1, secteur 2 Optam, secteur 2 hors Optam), en trois nuances de sa couleur. Une accolade porte le nom du bloc et son montant. Les montants des blocs ne changent pas.
+- **Navigation** : la case reste cochée en zoomant jusqu’à la spécialité et en remontant ; elle s’exclut avec les modes de rémunération. Adresse `secteurs=1` ; une bande ouvre le zoom de son bloc.
+- **Méthode (estimée)** :
+  - dernière année : parts par spécialité publiées par la DREES (fiche 12, cabinets libéraux) ;
+  - années précédentes : structure de la dernière année ajustée sur les parts globales de la première année publiées par la DREES, interpolées ;
+  - imagerie et partage Optam / hors Optam des généralistes : data.ameli ;
+  - dépassements : payés par les complémentaires et les ménages, au prorata de leur financement du bloc ;
+  - prise en charge des cotisations : au secteur 1.
+- **Fiche** : tableau « Par secteur conventionnel » (montant, part, dépassements, effectifs au 31 décembre, secteur 3 en effectif seulement) et écarts avec les sources. Fiche propre à chaque bande.
+- **Exports** : l’adresse, la comparaison d’années, le tableau des flux, le CSV, le classeur et la légende de l’image exportée suivent la case.
+- **Sources** : extraits des fiches 11 et 12 de la DREES complétés des pages utiles (même PDF ; données existantes inchangées) ; nouvelle source data.ameli « secteurs conventionnels » ; `data/secteurs.json` écrit par `outils/importer-secteurs.mjs`.
+- **Documentation** : guide, limites, architecture, mise à jour, schéma de l’export JSON.
+- **Tests** : valeurs relevées présentes sur leur page de l’extrait ; somme des bandes égale au bloc, financeur par financeur, chaque année ; aucun flux négatif ; parts de la première année retrouvées ; état et navigation ; export ; rendu dans le navigateur à quatre largeurs.
+- **À valider par l’auteur** :
+  1. trois nuances de couleur au lieu de trois motifs (les hachures signalent déjà le statut « estimé ») ;
+  2. plafonnement des dépassements de la gynécologie et de la chirurgie orthopédique au montant payé par les complémentaires et les ménages, l’écart étant affiché dans la fiche ;
+  3. cotisations du secteur 1 : part des centres de santé retirée au poids de la dernière année ; imagerie : aucune cotisation attribuée ; dépassements du secteur 1 au taux de l’ensemble des spécialistes ;
+  4. part du secteur 2 des généralistes tirée de pourcentages arrondis et reconduite pour les premières années ;
+  5. case aussi proposée en DCSi ;
+  6. ventilation hors du classement des sources de la ligne « Sources » du diagramme.
+
 ## 0.52.1 — 12 décembre 2026
 
 - **Montants des destinations au zoom** : zoomée, une famille de destinations affiche le montant de chacune de ses destinations à côté de son libellé, quand la place le permet, sans empiéter sur l’accolade de la famille. Test navigateur sur quatre largeurs d’écran.

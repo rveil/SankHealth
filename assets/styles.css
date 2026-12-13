@@ -275,6 +275,14 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 .hf-honoraires-table th[scope=row] { font-weight: 500; }
 .hf-honoraires-table .hf-etiquette-mode { display: block; font-size: 11px; color: var(--muted); font-weight: 400; }
 .hf-organismes-table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin: 6px 0; }
+/* tableau « Par secteur conventionnel » de la fiche des médecins (version 0.53.0) */
+.hf-table-secteurs { width: 100%; border-collapse: collapse; font-size: 12.5px; margin: 6px 0; }
+.hf-table-secteurs th, .hf-table-secteurs td { padding: 4px 5px; border-bottom: 1px solid var(--line); text-align: right; vertical-align: top; }
+.hf-table-secteurs thead th { font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.hf-table-secteurs th[scope=row], .hf-table-secteurs thead th:first-child { text-align: left; font-weight: 600; }
+.hf-table-secteurs td[colspan] { text-align: left; font-style: italic; }
+.hf-table-secteurs tr.courante { background: var(--accentSoft); }
+.hf-table-secteurs .hf-lien { text-align: left; font-size: inherit; }
 .hf-organismes-table th, .hf-organismes-table td { padding: 5px 6px; border-bottom: 1px solid var(--line); text-align: right; vertical-align: top; }
 .hf-organismes-table thead th { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
 .hf-organismes-table th[scope=row], .hf-organismes-table thead th:first-child { text-align: left; font-weight: 600; }
@@ -327,6 +335,10 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 .hf-ariane { display: inline; }
 .hf-ariane-montant { white-space: nowrap; }
 .hf-ariane-montant .hf-num { font-weight: 700; }
+/* case « Par secteur conventionnel » (version 0.53.0), au bout du fil d'Ariane, à la ligne si la place manque */
+.hf-ariane-secteur { color: var(--muted); }
+.hf-case-secteurs { display: inline-flex; align-items: center; gap: 5px; margin-left: 14px; min-height: 24px; white-space: nowrap; font-weight: 600; cursor: pointer; }
+.hf-case-secteurs input { margin: 0; width: 15px; height: 15px; accent-color: var(--accent); cursor: pointer; }
 .hf-ariane ol { display: inline; list-style: none; margin: 0 0 0 4px; padding: 0; }
 .hf-ariane li { display: inline; }
 .hf-ariane li + li::before { content: "›"; content: "›" / ""; margin: 0 5px; color: var(--muted); }
@@ -564,6 +576,7 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
   .hf-fermer.petit { width: 44px; height: 44px; }
   .hf-bandeau.hf-entite { padding-top: 15px; padding-bottom: 15px; overflow: clip; }
   .hf-ariane .hf-lien::after { inset: -15px -4px; }
+  .hf-case-secteurs { min-height: 44px; }
 }
 /* indice de glissement (téléphone) : le dessin garde une largeur utile de 700 px */
 .hf-indice-glisser { position: absolute; left: 8px; right: 8px; bottom: 6px; margin: 0; padding: 4px 10px; border-radius: 6px; background: var(--panel); border: 1px solid var(--line); color: var(--ink); font-size: 12px; text-align: center; pointer-events: none; }
