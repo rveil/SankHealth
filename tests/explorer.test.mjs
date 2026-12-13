@@ -5,7 +5,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
-import { chargerTout, ANNEES, RACINE } from './aides.mjs';
+import { chargerTout, ANNEES, RACINE, sansGabarit } from './aides.mjs';
 import { etatParDefaut, ecrireEtat, lireEtat } from '../src/etat.js';
 import { variablesParcours, reponseQuestion, etatEtape } from '../src/parcours.js';
 import { grapheDeLaVue } from '../src/vue.js';
@@ -79,8 +79,8 @@ test('catalogue : des questions enrichies, chacune avec ses formulations, sa ré
     assert.ok(q.formulations && q.formulations.length >= 3, `${q.id} : formulations`);
     assert.ok(q.reponse, `${q.id} : réponse directe`);
     assert.ok(q.verifie && q.verifie.noeud && q.verifie.montant, `${q.id} : contrôle`);
-    assert.doesNotMatch(q.reponse.replace(/\{\w+\}/g, ''), /\d/, `${q.id} : aucun chiffre écrit`);
-    for (const f of q.formulations) assert.doesNotMatch(f, /\d/, `${q.id} : « ${f} »`);
+    assert.doesNotMatch(sansGabarit(q.reponse), /\d/, `${q.id} : aucun chiffre écrit`);
+    for (const f of q.formulations) assert.doesNotMatch(sansGabarit(f), /\d/, `${q.id} : « ${f} »`);
     for (const t of [q.titre, q.reponse, ...q.etapes.map(e => e.texte)]) assert.doesNotMatch(t, AVEC_ESPACE_AVANT, `${q.id} : espace insécable avant « ? : ; » dans « ${t.slice(0, 50)}… »`);
   }
   // les exemples de l'auteur
