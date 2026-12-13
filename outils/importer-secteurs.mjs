@@ -220,6 +220,67 @@ export const CAT_EFFECTIFS = {
 };
 
 // ---------------------------------------------------------------------------
+// Open DAMIR (version 0.58.0) : taux de remboursement de la Sécurité sociale
+// par spécialité de l'exécutant, cabinets libéraux (exécutant sans
+// établissement, ETE_CAT_SNDS 9999 ; statut libéral), année de soins égale à
+// l'année de traitement. Agrégats : sources/open-damir/specialites-AAAA.tsv
+// (agreger-specialites.awk, consolider-specialites.py).
+// ---------------------------------------------------------------------------
+export const DAMIR = a => `sources/open-damir/specialites-${a}.tsv`;
+// spécialités Open DAMIR (PSE_SPE_SNDS, 27 codes regroupés) de chaque membre ;
+// la radiothérapie n'a pas de code propre (pas de mesure) ; la chirurgie
+// orthopédique est approchée par toute la chirurgie (code 4)
+export const CODES_DAMIR = {
+  spec_ophtalmologie: ['15'], spec_cardiologie: ['3'], spec_gynecologie: ['7'], spec_psychiatrie: ['33'], spec_orl: ['11'],
+  spec_pediatrie: ['12'], spec_dermatologie: ['5'], spec_orthopedie: ['4'], spec_anesthesie: ['2'], imagerie: ['6'],
+  mg_hors_mep: ['1'], mg_mep: ['1'],
+};
+// hors champ des spécialistes des comptes de la santé : généralistes,
+// stomatologie et dentistes (soins dentaires), biologie et anatomo-cytopathologie
+// (laboratoires), non renseignée ou inconnue
+const HORS_SPE = ['1', '18', '36', '37', '38', '0', '99'];
+CODES_DAMIR['autres.ms'] = ['2', '3', '4', '5', '6', '7', '8', '9', '11', '12', '13', '14', '15', '31', '32', '33', '34', '35', '42', '80']
+  .filter(c => !Object.entries(CODES_DAMIR).some(([id, cs]) => id.startsWith('spec_') || id === 'imagerie' ? cs.includes(c) : false));
+export const APPROCHES = { spec_orthopedie: 'toute la chirurgie (code « 4 Chirurgie » d’Open DAMIR, qui ne détaille pas la chirurgie orthopédique)' };
+export function lireDamir(a) {
+  const [tete, ...lignes] = lire(DAMIR(a)).trim().split('\n');
+  const cols = tete.split('\t');
+  return lignes.map(l => { const v = l.split('\t'); return Object.fromEntries(cols.map((c, i) => [c, i >= 7 ? Number(v[i]) : v[i]])); });
+}
+// agrégats d'un ensemble de codes : base, dépassements, dépense, remboursements
+// de la Sécurité sociale (régimes de base et C2S ; AME et part complémentaire
+// de l'ACS retirées), base remboursée à 100 %
+export function damir(L, a, codes, { groupes = ['ville'], statuts = ['1'] } = {}) {
+  const r = { base: 0, depassement: 0, depense: 0, securite_sociale: 0, base_100: 0, base_ald: 0 };
+  for (const l of L) {
+    if (l.soins !== String(a) || !groupes.includes(l.groupe_ete) || !codes.includes(l.PSE_SPE_SNDS)) continue;
+    if (l.groupe_ete !== 'cds' && !statuts.includes(l.PSE_STJ_SNDS)) continue;
+    r.base += l.base; r.depassement += l.depassement; r.depense += l.depense;
+    r.securite_sociale += l.rembourse_amo + l.rembourse_c2s - l.rembourse_ame - l.part_oc_acs;
+    if (l.PRS_REM_TAU === '100') r.base_100 += l.base;
+    if (['41', '42', '43', '44', '45', '46'].includes(l.EXO_MTF)) r.base_ald += l.base;
+  }
+  return r;
+}
+export function remboursements() {
+  const res = {};
+  for (const a of ANNEES) {
+    const L = lireDamir(a);
+    for (const [id, codes] of Object.entries(CODES_DAMIR)) {
+      const x = damir(L, a, codes);
+      (res[id] = res[id] || {})[a] = { ...x, taux_securite_sociale: x.securite_sociale / x.base, part_exoneree: x.base_100 / x.base, part_ald: x.base_ald / x.base };
+    }
+    // ensemble des spécialistes du champ des comptes de la santé (cabinets
+    // libéraux et centres de santé) : ticket modérateur et participations
+    // (base − Sécurité sociale), pour la part des complémentaires
+    const spe = [...new Set(Object.entries(CODES_DAMIR).filter(([id]) => id !== 'imagerie' && !id.startsWith('mg')).flatMap(([, c]) => c))].filter(c => c !== '6');
+    const x = damir(L, a, spe, { groupes: ['ville', 'cds'] });
+    (res.ensemble_spe = res.ensemble_spe || {})[a] = { ...x, reste: x.base - x.securite_sociale };
+  }
+  return res;
+}
+
+// ---------------------------------------------------------------------------
 // Calcul
 // ---------------------------------------------------------------------------
 const SPECIALITES = Object.keys(TABLEAU2).filter(k => k !== 'total');
