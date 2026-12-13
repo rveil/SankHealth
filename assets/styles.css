@@ -226,6 +226,10 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 .hf-outil.hf-explorer-bouton { border-color: var(--accent); background: var(--accent); color: var(--chipActiveInk); }
 .hf-explorer-ligne.question button { grid-template-columns: 1fr; gap: 1px; }
 .hf-explorer-ligne.question .nom { font-weight: 600; }
+/* choix de l'arbre, onglet « Arborescences » d'« Explorer » (version 0.59.0) : les puces passent à la ligne et défilent avec la liste */
+.hf-puces.hf-choix-arbre { flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }
+.hf-choix-arbre .hf-puce { min-height: 32px; padding-left: 12px; padding-right: 12px; }
+@media (pointer: coarse) { .hf-choix-arbre .hf-puce { min-height: 44px; } }
 /* fenêtre « Parcours » (version 0.56.0) */
 .hf-fenetre.hf-fenetre-parcours { width: min(660px, 100%); }
 .hf-parcours-liste { list-style: none; margin: 0; padding: 0; }
