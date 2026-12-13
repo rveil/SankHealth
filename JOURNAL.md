@@ -2,6 +2,21 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.57.0 — 13 décembre 2026
+
+Médecins par secteur conventionnel : décisions de l’auteur sur les points à valider de la 0.53.0.
+
+- **Financement propre des spécialités** : chaque spécialité, l’imagerie, « Autres » et les deux types de généralistes reçoivent leur propre répartition entre financeurs. Leurs dépassements d’honoraires sont payés par les complémentaires et les ménages ; le reste suit la répartition de l’ensemble hors dépassements. La somme des spécialités retrouve l’ensemble, financeur par financeur. Une spécialité à forts dépassements (ophtalmologie, gynécologie, chirurgie orthopédique) est davantage financée par les complémentaires et les ménages, une spécialité très remboursée (radiothérapie, cardiologie) moins. Le plafonnement des dépassements disparaît ; le point d’écart correspondant devient « financement de chaque spécialité par financeur » (non publié).
+- **Cotisations** : vérifié, les médecins de secteur 2 adhérents à l’Optam ne bénéficient pas de la prise en charge des cotisations mais d’une prime d’un montant équivalent, comptée avec les contrats. La prise en charge reste attribuée au seul secteur 1.
+- **Généralistes** : la part du secteur 2 de la première année vient des honoraires de l’Assurance Maladie recalés sur le champ de la DREES ; les années suivantes sont interpolées.
+- **Ligne « Sources »** : quand la vue montre la ventilation par secteur, celle-ci entre dans le classement des sources.
+- **Arbitrages** : `docs/arbitrages.md` (13 décembre 2026).
+- **Tests** : somme des spécialités égale à l’ensemble, financeur par financeur, chaque année ; flux du graphe égaux au financement propre ; plus aucun dépassement plafonné ; montants du point d’écart égaux à ceux du modèle ; interpolation des généralistes ; ligne « Sources ».
+- **À valider par l’auteur** :
+  1. principe du financement propre : la base de chaque spécialité suit la répartition de l’ensemble (ticket modérateur, participations et exonérations supposés de même poids partout) ;
+  2. point de départ des généralistes recalé par le rapport de l’année publiée la plus proche, plutôt que par celui de la dernière année ;
+  3. part des dépassements payée par les complémentaires : prorata gardé ; chiffre du HCAAM (37 à 40 % pour les spécialistes) non appliqué, faute de rapprochement de champ ville / clinique.
+
 ## 0.56.0 — 13 décembre 2026
 
 Parcours et Explorer en onglets (demande de l’auteur).

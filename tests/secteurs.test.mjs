@@ -17,6 +17,7 @@ import {
   construire, calculer, page, ligneTrouvee, TABLEAU2, TABLEAU5, TABLEAU1_SPE, TABLEAU1_MG, TABLEAU4_MG, TEXTES, F11, F12, SECTEURS, HONORAIRES, EFFECTIFS,
 } from '../outils/importer-secteurs.mjs';
 import { SAUT, demarrer, ouvrir, dessinAJour } from './navigateur.mjs';
+import { ligneSources } from '../src/sources-methodes.js';
 
 const { donnees, modele: M } = await chargerTout();
 const SE = M.SECTEURS;
@@ -159,10 +160,67 @@ test('financeurs par secteur : somme égale au financement du bloc, aucun négat
     // les cotisations prises en charge vont au seul secteur 1
     assert.equal(v.cotisations.s2o + v.cotisations.s2n, 0);
   }
-  // écart affiché : dépassements calculés au-delà de ce que paient complémentaires et ménages (membres supposés financés comme l'offreur)
-  const v = SE.ventilation('ms', 2025);
-  assert.ok(v.ecartDepassements >= 0 && v.ecartDepassements < 0.05, `écart ${v.ecartDepassements}`);
-  assert.deepEqual([...v.plafonnes].sort(), ['spec_gynecologie', 'spec_orthopedie']);
+  // financement propre des spécialités (version 0.57.0) : plus aucun dépassement plafonné
+  for (const y of ANNEES) for (const id of ['ms', 'mg']) {
+    const v = SE.ventilation(id, y);
+    assert.equal(v.ecartDepassements, 0, `${y} ${id} : dépassements plafonnés`);
+    assert.deepEqual(v.plafonnes, [], `${y} ${id}`);
+  }
+});
+
+test('financement propre des membres : tiré de leurs dépassements ; la somme des membres égale l’offreur, financeur par financeur', () => {
+  const offreurs = Object.fromEntries(donnees.consommation.offreurs.map(o => [o.id, o]));
+  const part = f => ((f.amc || 0) + (f.menages || 0)) / somme(f);
+  for (const y of ANNEES) for (const p of ['ms', 'mg']) {
+    const d = M.NIVEAUX.membresAnnee(p, y), fp = offreurs[p].financement.par_annee[y];
+    const membres = [...d.membres, ...(d.autres ? [d.autres] : [])];
+    assert.ok(membres.every(m => m.financementPropre && m.financement), `${y} ${p} : financement propre`);
+    for (const c of Object.keys(fp)) {
+      const s = membres.reduce((x, m) => x + (m.financement[c] || 0), 0);
+      assert.ok(Math.abs(s - fp[c]) < 1e-9, `${y} ${p} ${c} : ${s} au lieu de ${fp[c]}`);
+    }
+    for (const m of membres) {
+      assert.ok(Object.values(m.financement).every(x => x >= -1e-12), `${y} ${m.id} : financement négatif`);
+      assert.ok(Math.abs(somme(m.financement) - m.valeur) < 1e-9, `${y} ${m.id} : montant inchangé`);
+    }
+    // le graphe suit : flux d'un financeur vers un membre = son financement propre
+    const g = M.buildGraph(y, { detailOff: true, detailMembres: p });
+    for (const m of membres) {
+      const r = {};
+      for (const l of g.links) if (l.b === m.id && l.detail) for (const [c, x] of Object.entries(l.detail)) r[c] = (r[c] || 0) + x;
+      for (const c of Object.keys(fp)) assert.ok(Math.abs((r[c] || 0) - (m.financement[c] || 0)) < 1e-9, `${y} ${m.id} ${c} : flux`);
+    }
+  }
+  // une spécialité à forts dépassements est davantage financée par les complémentaires et les ménages
+  const d = M.NIVEAUX.membresAnnee('ms', 2025), f = id => d.membres.find(m => m.id === id).financement;
+  const ms = offreurs.ms.financement.par_annee['2025'];
+  assert.ok(part(f('spec_gynecologie')) > part(ms) && part(ms) > part(f('spec_radiotherapie')));
+  // montants du point d'écart « secteurs-financement-specialites » : ceux du modèle
+  const pt = donnees.ecarts.points.find(x => x.id === 'secteurs-financement-specialites').montants;
+  assert.ok(Math.abs(pt.gyneco.valeur - part(f('spec_gynecologie'))) < 1e-5, 'écart : gynécologie');
+  assert.ok(Math.abs(pt.radio.valeur - part(f('spec_radiotherapie'))) < 1e-5, 'écart : radiothérapie');
+  assert.ok(Math.abs(pt.ensemble.valeur - part(ms)) < 1e-5, 'écart : ensemble');
+});
+
+test('généralistes : part du secteur 2 de 2021 recalée sur la DREES par le rapport de 2024, interpolée jusqu’en 2024', () => {
+  const { controles: c } = calculer();
+  // 2021 : honoraires de data.ameli recalés par le rapport DREES / data.ameli de 2024
+  assert.ok(c.mgS2[2021] > 0.03 && c.mgS2[2021] < c.mgS2[2025], `2021 : ${c.mgS2[2021]}`);
+  assert.ok(c.mgS2.rapport2024 < c.mgS2.rapport2025, 'rapports de 2024 et 2025 (écart signalé)');
+  // chaque type : part du secteur 2 proportionnelle à la part globale, donc linéaire de 2021 à 2024
+  for (const id of ['mg_hors_mep', 'mg_mep']) {
+    const s2 = donnees.secteurs.noeuds[id].parts.map(r => r.valeurs.s2o + r.valeurs.s2n);
+    const pas = [s2[1] - s2[0], s2[2] - s2[1], s2[3] - s2[2]];
+    assert.ok(Math.abs(pas[0] - pas[1]) < 1e-5 && Math.abs(pas[1] - pas[2]) < 1e-5, `${id} : ${s2.join(' ')}`);
+    assert.ok(Math.abs(s2[0] / s2[4] - c.mgS2[2021] / c.mgS2[2025]) < 1e-4, `${id} : 2021`);
+  }
+});
+
+test('ligne « Sources » : la ventilation n’entre dans le classement que dans une vue qui la montre', () => {
+  const sans = ligneSources(donnees).noms, avec = ligneSources(donnees, 6, { secteurs: true }).noms;
+  assert.ok(sans.indexOf('ATIH') < sans.indexOf('Assurance Maladie'), sans.join(', '));
+  assert.ok(avec.indexOf('Assurance Maladie') < avec.indexOf('ATIH'), avec.join(', '));
+  for (const f of ['zone-diagramme', 'partager', 'pied']) assert.match(lireTexte(`src/interface/${f}.js`), /ligneSources\(D, [46], \{ secteurs: true \}\)/, f);
 });
 
 test('état : la case n’est proposée qu’aux médecins libéraux, aux généralistes, aux spécialistes et dans le chemin par secteur ; exclusive des modes', () => {

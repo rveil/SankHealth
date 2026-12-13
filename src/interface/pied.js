@@ -17,7 +17,7 @@ export function Pied({ app }) {
   const adresseComplete = S.integre ? adresseVue(app, false) : null;
   return html`
     <div class="hf-impression-pied" aria-hidden="true">
-      <p>${S.perimetre === 'pathologies' ? ligneSourcesPathologies(D, app.anneeVue()) + ' (voir «\u00a0Sources et méthodes\u00a0»).' : `${ligneSources(D, 4).texte} (voir «\u00a0Sources et méthodes\u00a0»)\u00a0; découpage de travail estimé (nœuds hachurés).`}</p>
+      <p>${S.perimetre === 'pathologies' ? ligneSourcesPathologies(D, app.anneeVue()) + ' (voir «\u00a0Sources et méthodes\u00a0»).' : `${app.vue && app.vue.opts && app.vue.opts.secteurs ? ligneSources(D, 4, { secteurs: true }).texte : ligneSources(D, 4).texte} (voir «\u00a0Sources et méthodes\u00a0»)\u00a0; découpage de travail estimé (nœuds hachurés).`}</p>
       <p>${citer(site)} · adresse de la vue : ${location.href}</p>
     </div>
     ${S.integre ? html`<footer class="hf-integre-pied">

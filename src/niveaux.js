@@ -148,8 +148,26 @@ export function creerNiveaux(donnees, M) {
       prov: combiner(...liste.map(m => m.prov)),
       methode: `Reste de l’offreur : son montant moins celui des membres détaillés${regroupes.length ? ` (dont ${regroupes.length} membre${regroupes.length > 1 ? 's' : ''} regroupé${regroupes.length > 1 ? 's' : ''} ici, au-delà de ${MAX_NOEUDS} nœuds)` : ''}.`,
     } : null;
+    // financement propre des membres (version 0.57.0, médecins : src/secteurs.js) :
+    // { id: { financement, methode } } par financeur détaillé, dont la somme
+    // égale l'offreur ; sinon, la répartition de l'offreur
+    if (g.regle === 'parts' && financementsPropres) {
+      const tous = [...gardes, ...(autres ? [autres] : [])];
+      const f = financementsPropres(parentId, annee, tous, fp);
+      if (f) for (const m of tous) if (f[m.id]) {
+        m.financement = f[m.id].financement;
+        m.financementPropre = true;
+        m.methode = (m.methode || '').replace(/ Le montant du membre est observé dans le même champ que celui de l’offreur ; sa répartition par financeur est supposée identique à celle de l’offreur \(hypothèse\)\./, ' Le montant du membre est observé dans le même champ que celui de l’offreur.') + ' ' + f[m.id].methode;
+      }
+    }
     return { parent: parentId, annee, valeurParent, regle: g.regle, membres: gardes, autres, absents, libelle: g.libelle };
   }
+
+  // Financement propre des membres d'un offreur à règle « parts » (crochet posé
+  // par le modèle, version 0.57.0) : (offreur, année, membres, financement de
+  // l'offreur) → { id: { financement, methode } } ou null.
+  let financementsPropres = null;
+  const lierFinancements = fn => { financementsPropres = fn; };
 
   // Remplace, dans un graphe construit par le modèle, l'offreur parentId par ses
   // membres (et « Autres »). Le graphe est modifié en place et renvoyé.
@@ -300,6 +318,6 @@ export function creerNiveaux(donnees, M) {
 
   return {
     GROUPES, MEMBRES, ANCIENS, estMembre, membre, groupe, aMembres, ancien, offreursEnMembres, dansVueDetaillee,
-    membresAnnee, detaillerGraphe, parentDe, chemin, niveauDe, detailDe, libelleDe,
+    membresAnnee, detaillerGraphe, parentDe, chemin, niveauDe, detailDe, libelleDe, lierFinancements,
   };
 }
