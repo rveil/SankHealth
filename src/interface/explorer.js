@@ -11,7 +11,7 @@ import { html } from './html.js';
 import { Fenetre } from './fenetre.js';
 import { Puce } from './volets.js';
 import { fmt, pct } from '../format.js';
-import { indexDesEntites, rechercher, TYPES, SOUS_TYPES_ORGANISMES } from '../index-entites.js';
+import { indexDesEntites, rechercher, TYPES } from '../index-entites.js';
 import { COLONNES, contenuColonne } from '../arborescences.js';
 import { Arbre, titreColonne, phraseNiveaux, estArbre } from './arborescence.js';
 import { md } from './organismes.js';
@@ -35,7 +35,6 @@ export const ARBRES = [
   { id: 'destinations', libelle: 'Destinations', colonne: true },
   { id: 'pathologies', libelle: 'Pathologies' },
   { id: 'professions', libelle: 'Professions' },
-  { id: 'organismes', libelle: 'Organismes' },
 ];
 
 // Onglets d'« Explorer » (version 0.56.0).
@@ -47,28 +46,11 @@ export const ONGLETS = [
 
 // Arbre tiré des lignes de l'index (rangées parent d'abord, avec leur niveau) :
 // nœuds au format de l'arbre des colonnes (src/interface/arborescence.js).
-// Arbre des organismes (version 0.58.0) : chaque organisme sous son
-// organisme de rattachement (« parent », data/organismes.json : caisse sous
-// son régime, organisme complémentaire sous sa famille, établissement sous sa
-// catégorie, groupe de cliniques sous « Cliniques privées ») ; les organismes
-// sans parent sont rangés par sous-type, dans l'ordre des intertitres.
-// [{ id, libelle, noeuds }], un groupe par sous-type qui a des racines.
-export function arbreOrganismes(lignes) {
-  const ids = new Set(lignes.map(e => e.id));
-  const enfants = id => lignes.filter(e => e.parent === id);
-  const ranger = (e, niveau, acc) => { acc.push({ ...e, niveau }); for (const c of enfants(e.id)) ranger(c, niveau + 1, acc); return acc; };
-  return SOUS_TYPES_ORGANISMES.map(st => {
-    const racines = lignes.filter(e => e.sousType === st.id && !(e.parent && ids.has(e.parent)));
-    return { id: st.id, libelle: st.libelle, noeuds: arbreDepuisIndex(racines.flatMap(e => ranger(e, 0, []))) };
-  }).filter(g => g.noeuds.length);
-}
-
 export function arbreDepuisIndex(lignes) {
   const racines = [], pile = [];
   for (const e of lignes) {
-    const organisme = e.type === 'organismes';
     const n = { id: e.id, libelle: e.libelle, montant: e.montant, etat: e.etat || null, enfants: [], niveaux: 1, attr: 'data-entite',
-      texteMontant: e.montant == null ? '—' : organisme ? md(e.montant) : fmt(e.montant), info: organisme ? e.champCourt : null };
+      texteMontant: e.montant == null ? '—' : fmt(e.montant), info: null };
     const niveau = e.niveau || 0;
     while (pile.length > niveau) pile.pop();
     (pile.length ? pile[pile.length - 1].enfants : racines).push(n);
@@ -221,9 +203,10 @@ export class Explorer extends Component {
   // Onglet « Arborescences » (version 0.56.0 ; une rangée de puces et un seul
   // arbre à la fois depuis la version 0.59.0) : les arbres des fenêtres « i »
   // des colonnes (même code, src/arborescences.js), pour l'année et le
-  // périmètre affichés, et ceux des périmètres, des pathologies, des
-  // professions et des organismes, tirés de l'index des entités. Le choix de
-  // l'arbre tient tant qu'« Explorer » est ouvert (état du composant).
+  // périmètre affichés, et ceux des périmètres, des pathologies et des
+  // professions, tirés de l'index des entités (les organismes, retirés en
+  // version 0.62.0, se trouvent par la recherche). Le choix de l'arbre tient
+  // tant qu'« Explorer » est ouvert (état du composant).
   arbreChoisi() {
     return this.state.arbre || (this.props.app.state.perimetre === 'pathologies' ? 'pathologies' : 'financeurs');
   }
@@ -257,9 +240,6 @@ export class Explorer extends Component {
           ${g.note ? html`<p class="hf-perspective-note">${g.note}</p>` : null}
           <${Arbre} noeuds=${g.noeuds} ouvrir=${n => app.ouvrirBloc(n.etat, n.id)} libelle=${g.titre || titre(a)} arbre=${arbre} />
         </div>`)];
-    } else if (a.id === 'organismes') {
-      corps = [html`<p class="hf-perspective-note">Chaque montant est dans le champ de sa source (nommé avec l’organisme), distinct de la CSBM : il n’est pas la part d’un nœud du diagramme ; un organisme peut ainsi dépasser celui auquel il est rattaché. Un tiret signale un montant non publié pour l’année. Les parts et l’écart de champ sont dans les fiches.</p>`,
-        ...arbreOrganismes(parType('organismes')).map(g => html`<div key=${g.id}><h4>${g.libelle}</h4><${Arbre} noeuds=${g.noeuds} ouvrir=${parIndex} libelle=${g.libelle} /></div>`)];
     } else {
       corps = [
         a.id === 'professions' ? html`<p class="hf-perspective-note">Exercice libéral et centres de santé : les professionnels salariés des établissements figurent dans les salaires hospitaliers (destinations).</p>` : null,

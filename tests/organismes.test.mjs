@@ -36,40 +36,6 @@ test('les données servies sont celles que l’import recalcule', () => {
   assert.deepEqual(construire(table), O, 'organismes.json : relancer node outils/importer-organismes.mjs --ecrire');
 });
 
-// Arbre des organismes (onglet « Arborescences » d'« Explorer », version 0.58.0).
-test('rattachement : chaque organisme a un parent cohérent avec ses nœuds, ou n’en a pas par construction', () => {
-  // types compatibles : enfant → parent
-  const PERMIS = { caisse: ['regime'], organisme_complementaire: ['famille_complementaires'], etablissement: ['categorie_etablissements'],
-    categorie_etablissements: ['categorie_etablissements'], groupe_etablissements: ['categorie_etablissements'] };
-  // sans parent : types racines, et caisses sans régime unique (signalées)
-  const RACINES = ['regime', 'famille_complementaires', 'categorie_etablissements', 'specialite'];
-  const SANS_REGIME_UNIQUE = ['ccmsa', 'cnsa', 'etat_ame'];
-  for (const o of O.organismes) {
-    if (!o.parent) {
-      assert.ok(RACINES.includes(o.type) || SANS_REGIME_UNIQUE.includes(o.id), `${o.id} (${o.type}) : sans parent`);
-      continue;
-    }
-    const p = parId[o.parent];
-    assert.ok(p, `${o.id} : parent inconnu ${o.parent}`);
-    assert.notEqual(o.parent, o.id);
-    assert.ok((PERMIS[o.type] || []).includes(p.type), `${o.id} (${o.type}) sous ${p.id} (${p.type})`);
-    assert.ok(o.noeuds.some(n => p.noeuds.includes(n)), `${o.id} : nœuds ${o.noeuds} sans rapport avec ceux de ${p.id} (${p.noeuds})`);
-    if (o.noeud_detail || p.noeud_detail) assert.equal(o.noeud_detail, p.noeud_detail, `${o.id} : même composante de financeur que ${p.id}`);
-    if (o.detail_de) assert.equal(o.parent, o.detail_de, `${o.id} : rattaché à l’organisme qu’il détaille`);
-    // pas de cycle
-    const vus = new Set([o.id]);
-    for (let x = p; x; x = parId[x.parent]) { assert.ok(!vus.has(x.id), `${o.id} : cycle`); vus.add(x.id); }
-  }
-  // une caisse est sous le régime dont elle est la caisse, quand il est unique
-  for (const c of O.organismes.filter(o => o.type === 'caisse')) {
-    const regimes = O.organismes.filter(r => r.type === 'regime' && r.caisse === c.id);
-    if (regimes.length === 1) assert.equal(c.parent, regimes[0].id, c.id);
-  }
-  assert.equal(parId.ccmsa.parent, undefined, 'la CCMSA gère les deux régimes agricoles : pas de régime unique');
-  assert.equal(parId.cnam.parent, 'regime_general');
-  for (const g of O.organismes.filter(o => o.type === 'groupe_etablissements')) assert.equal(g.parent, 'cliniques', g.id);
-});
-
 test('schéma : chaque enregistrement chiffré porte valeur, unité, année, statut, source, référence et date de contrôle', () => {
   assert.ok(enregistrements.length > 250, `${enregistrements.length} enregistrements`);
   for (const { chemin, enr } of enregistrements) {

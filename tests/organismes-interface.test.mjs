@@ -158,21 +158,13 @@ test('organismes : fiches, index, recherche, clavier, accessibilité', { skip: S
       assert.equal(await page.locator('.hf-filtre').count(), 0);
     });
 
-    await t.test('index « Explorer » : rubrique Organismes, recherche par synonymes, clavier', async () => {
+    await t.test('« Explorer » : organismes trouvés par la recherche (synonymes), clavier', async () => {
       await page.goto(env.adresse);
       await page.waitForSelector('[data-noeud]');
       await page.locator('body').press('/');
       const champ = page.getByLabel(/Rechercher un financeur/);
       await champ.waitFor();
-      // les organismes sont dans l'onglet « Arborescences » (version 0.56.0)
-      await page.getByRole('tab', { name: 'Arborescences', exact: true }).click();
-      await page.getByRole('group', { name: 'Arbre affiché' }).getByRole('button', { name: 'Organismes', exact: true }).click();
-      assert.ok(await page.getByRole('heading', { name: /^Organismes \(régimes, caisses/ }).isVisible());
-      for (const titre of ['Régimes d’assurance maladie obligatoire', 'Caisses et opérateurs', 'Organismes complémentaires, par famille', 'Établissements de santé, par catégorie']) {
-        assert.ok(await page.getByRole('heading', { name: titre, exact: true }).isVisible(), titre);
-      }
-      assert.equal(await page.locator('[data-entite^="org."]').count(), ORGANISMES.length);
-      await page.getByRole('tab', { name: 'Rechercher', exact: true }).click();
+      // les organismes se trouvent par la recherche (version 0.62.0 : plus d'arbre dans « Arborescences »)
       for (const [requete, attendu] of [['CPAM', 'org.cnam'], ['MSA', 'org.ccmsa'], ['mutuelle', 'org.mutuelles'], ['prévoyance', 'org.institutions_prevoyance'], ['CLCC', 'org.clcc'], ['AP-HP', 'org.aphp'], ['CHU', 'org.chu'], ['AME', 'org.etat_ame'], ['SNCF', 'org.sncf']]) {
         await champ.fill(requete);
         const ids = await page.locator('.hf-explorer-liste button').evaluateAll(bs => bs.map(b => b.dataset.entite));
