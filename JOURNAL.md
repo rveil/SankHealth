@@ -2,6 +2,17 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.62.0 — 13 décembre 2026
+
+Explorer : arbre des organismes retiré (décision de l’auteur).
+
+- **Onglet « Arborescences »** : la puce « Organismes » est retirée ; huit puces restent (Périmètres, Financeurs, Modes, Offreurs ou Postes, Intermédiaires, Destinations, Pathologies, Professions). Les organismes se trouvent par l’onglet « Rechercher » ; leurs fiches ne changent pas.
+- **Données** : le champ `parent` de `data/organismes.json`, qui ne servait qu’à cet arbre, est retiré, avec son calcul dans `outils/importer-organismes.mjs`.
+- **Arbitrages** : validés par l’auteur, la puce active avec le message de la fenêtre « i » quand la colonne n’a pas d’arbre, « Postes » hors CSBM, et les trois points de la 0.61.0 (`docs/arbitrages.md`).
+- **Documentation** : guide (Explorer), architecture, captures.
+- **Tests** : huit puces, pas de puce « Organismes », organismes trouvés par la recherche ; aucun débordement des arbres à 390 px.
+- **À valider par l’auteur** : rien de particulier.
+
 ## 0.61.0 — 13 décembre 2026
 
 Médecins libéraux : forfaits isolés (décision de l’auteur).
