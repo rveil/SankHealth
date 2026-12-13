@@ -6,7 +6,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
-import { RACINE } from './aides.mjs';
+import { RACINE, lireJson } from './aides.mjs';
 import { SAUT, demarrer, ouvrir, dessinAJour } from './navigateur.mjs';
 import { contraste } from '../src/interface/contraste.js';
 
@@ -79,6 +79,9 @@ test('accessibilité : axe-core (WCAG 2.1 AA) et contrastes du diagramme', { ski
         await page.getByRole('button', { name: /^Prototype/ }).click();
         await page.getByRole('dialog').waitFor();
         assert.deepEqual(await axe(page), [], 'limites');
+        // puces d'un point (version 0.62.1) : liste imbriquée sous son texte
+        const nbPuces = lireJson('data/textes.json').limites.points.reduce((n, x) => n + (x.puces || []).length, 0);
+        assert.equal(await page.locator('.hf-fenetre ul.limites > li > ul.limites-puces > li').count(), nbPuces, 'puces du panneau « Limites »');
         await page.keyboard.press('Escape');
         await page.getByRole('dialog').waitFor({ state: 'detached' });
         // lot 3 : Explorer (index, puis résultats de recherche), fiche enrichie,

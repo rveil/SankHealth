@@ -151,3 +151,4 @@ summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
 
 /* Noms de fichiers et identifiants longs : coupure autorisée (0.43.0) */
 code { overflow-wrap: anywhere; }
+.limites-puces { margin: 0.4em 0 0; }

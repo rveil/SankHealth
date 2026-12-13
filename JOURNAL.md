@@ -2,6 +2,15 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.62.1 — 13 décembre 2026
+
+Limites : point « Niveaux des financeurs » découpé (décision de l’auteur).
+
+- **Limites** : le point « Niveaux des financeurs » se lit en une phrase d’introduction et quatre puces (régimes d’assurance maladie, branche AT-MP, État et aide médicale de l’État, organismes complémentaires), sans changement de contenu, dans la page « Limites » comme dans le panneau du site. Un point de Limites peut désormais porter des puces (`puces` dans `data/textes.json`).
+- **Arbitrages** : indemnités journalières des exploitants agricoles au statut « estimé » et reprise des chiffres de la MSA avec citation validées ; la MSA rejoint les clauses à soumettre au juriste (`docs/arbitrages.md`).
+- **Tests** : forme des puces, rendu de la page et du panneau, accessibilité.
+- **À valider par l’auteur** : amorces des quatre puces (« Régimes d’assurance maladie : », « Branche AT-MP : », « État et aide médicale de l’État : », « Organismes complémentaires : »).
+
 ## 0.62.0 — 13 décembre 2026
 
 Explorer : arbre des organismes retiré (décision de l’auteur).
