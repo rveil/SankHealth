@@ -46,6 +46,8 @@ export function contenuFiche(app, id) {
   const filtree = !!(app.graph && app.graph.filtre && app.graph.nodes[id]);
   // bloc absent de la vue (famille d'une profession filtrée, financeur composé
   // en vue détaillée) : graphe regroupé, où il figure comme un nœud
+  // bloc subdivisé par secteur conventionnel (version 0.53.0) : graphe de la vue sans les bandes
+  if (!filtree && app.vue && !(base && base.nodes[id]) && app.vue.opts.secteurs) base = grapheSansSecteurs(app);
   if (!filtree && app.vue && !(base && base.nodes[id])) base = grapheRegroupe(app);
   const g = filtree ? app.graph : base;
   const n = g && g.nodes[id];
@@ -98,12 +100,16 @@ export function contenuFiche(app, id) {
   if (modeInfo) nature = modeInfo.nature;
   // offreur : ses modes de rémunération de l'année, ou la lacune qui en tient lieu
   const modes = modeInfo ? null : modesDeLOffreur(app, n.id);
+  // médecins libéraux par secteur conventionnel (version 0.53.0) : bande, ou bloc ventilable
+  const secteurs = secteursDuNoeud(app, n);
+  if (secteurs && secteurs.bande) { nature = secteurs.bande.nature; role = secteurs.bande.role; }
 
   return {
     id, titre: n.label, nature, role, aValider: !!texte.a_valider, organismes,
     // méthode du montant (répartition estimée, somme de postes, report d'un montant négatif…)
     modes,
-    methode: niveau2 ? niveau2.methode : finInfo ? finInfo.methode : modeInfo ? modeInfo.methode : S.perimetre === 'ondam' ? n.methodeOndam || null : (n.kind === 'acteur') && modele.ACTEURS.find(a => a.id === n.id)
+    secteurs,
+    methode: secteurs && secteurs.bande ? secteurs.bande.methode : niveau2 ? niveau2.methode : finInfo ? finInfo.methode : modeInfo ? modeInfo.methode : S.perimetre === 'ondam' ? n.methodeOndam || null : (n.kind === 'acteur') && modele.ACTEURS.find(a => a.id === n.id)
       ? modele.ACTEURS.find(a => a.id === n.id).methodeFin : null,
     lienOrganisme: niveau2 ? niveau2.organisme : finInfo ? finInfo.organisme : null,
     liensOrganismes: finInfo ? finInfo.organismes : null,
@@ -117,12 +123,74 @@ export function contenuFiche(app, id) {
     flux, fluxTitre, couleur: app.nodeColor(n),
     // structures d'exercice coordonné : totaux publiés et repères hors champ (version 0.31.0)
     reperes: S.perimetre === 'csbm' && !niveau2 ? reperesDuNoeud(donnees, id, S.year, n.value) : null,
-    sources: [...new Set([...(niveau2 ? niveau2.sources : []), ...(S.perimetre === 'csbm' ? sourcesDesReperes(donnees, id) : []), ...(finInfo ? finInfo.sources : []), ...(modes && modes.source ? [modes.source] : []), ...sourcesFiche(modele, n, texte, S.perimetre), ...sourcesOrganismes])].map(s => ({ id: s, ...donnees.sources.sources[s] })).filter(s => s.libelle),
+    sources: [...new Set([...(secteurs ? secteurs.sources : []), ...(niveau2 ? niveau2.sources : []), ...(S.perimetre === 'csbm' ? sourcesDesReperes(donnees, id) : []), ...(finInfo ? finInfo.sources : []), ...(modes && modes.source ? [modes.source] : []), ...sourcesFiche(modele, n, texte, S.perimetre), ...sourcesOrganismes])].map(s => ({ id: s, ...donnees.sources.sources[s] })).filter(s => s.libelle),
     // sources de vérification (version 0.28.0) et écarts signalés sur la page « Écarts et incohérences »
     verifications: verificationsDuBloc(donnees, id, S.year),
     ecartsSignales: ecartsDuBloc(donnees, id),
     // questions proposées d'après la nature du bloc et ses voisins (version 0.45.0)
     questions: niveau2 || finInfo || modeInfo ? [] : questionsDuNoeud(modele, donnees, g, S, id),
+  };
+}
+
+// Graphe de la vue sans les bandes des secteurs conventionnels (mémorisé par vue).
+function grapheSansSecteurs(app) {
+  const o = { ...app.vue.opts, secteurs: false };
+  const cle = JSON.stringify([app.state.year, o]);
+  if (!app.sansSecteurs || app.sansSecteurs.cle !== cle) app.sansSecteurs = { cle, g: app.props.modele.buildGraph(app.state.year, o) };
+  return app.sansSecteurs.g;
+}
+
+// Médecins libéraux par secteur conventionnel (src/secteurs.js, version
+// 0.53.0) : pour une bande, sa nature, son texte et sa méthode ; pour une
+// bande ou un bloc ventilable (médecins libéraux, généralistes, spécialistes,
+// leurs membres), le tableau par secteur de l'année (montant, part,
+// dépassements, effectif au 31 décembre, secteur 3 en effectif seulement)
+// et les écarts. null pour un autre nœud, en ONDAM et dans la vue Pathologies.
+function secteursDuNoeud(app, n) {
+  const { modele, donnees } = app.props, S = app.state, SE = modele.SECTEURS;
+  if (!SE || (S.perimetre !== 'csbm' && S.perimetre !== 'dcsi')) return null;
+  const b = SE.bande(n.id);
+  const bloc = b ? b.base : n.id;
+  if (!SE.zoomPossible(bloc)) return null;
+  const v = SE.ventilation(bloc, S.year);
+  if (!v) return null;
+  const D = donnees.secteurs;
+  const total = SE.IDS.reduce((x, s) => x + v.montant[s], 0);
+  const eff = SE.effectifs(bloc, S.year);
+  const lignes = SE.SECTEURS.map(sec => ({
+    id: sec.id, libelle: sec.libelle, bande: SE.idBande(bloc, sec.id), courante: b && b.secteur === sec.id,
+    montant: fmt(v.montant[sec.id]), part: pct(v.montant[sec.id], total), depassements: fmt(v.depassements[sec.id]),
+    effectif: eff ? eff.valeurs[sec.id] : null,
+  }));
+  const statutParts = (SE.provDesParts(v) || { statut: 'estime' }).statut;
+  const notes = [];
+  const cab = SE.cabinetsDrees(bloc, S.year);
+  if (cab) {
+    const imagerie = bloc === 'ms' ? SE.ventilation('imagerie', S.year) : null;
+    const noeud = total - (imagerie ? SE.IDS.reduce((x, s) => x + imagerie.montant[s], 0) : 0);
+    notes.push(`Écart de champ : la DREES publie ${fmt(cab.valeur)} pour les cabinets libéraux (trois secteurs, centres de santé exclus${bloc === 'ms' ? ', imagerie non comprise' : ''}), contre ${fmt(noeud)} pour le bloc${bloc === 'ms' ? ' hors imagerie' : ''}, soit ${fmtEcart(noeud - cab.valeur)} : les parts sont appliquées au montant du bloc ; l’écart n’est pas réparti.`);
+  }
+  if (v.ecartDepassements > 1e-6) {
+    const liste = v.plafonnes && v.plafonnes.length ? v.plafonnes.map(id => modele.NIVEAUX.libelleDe(id)) : null;
+    notes.push(liste
+      ? `Écart : pour ${liste.join(' et ')}, les dépassements calculés dépassent de ${fmtPrecis(v.ecartDepassements)} ce que paient pour ${liste.length > 1 ? 'elles' : 'elle'} les complémentaires et les ménages, leur financement étant supposé réparti comme celui de leur offreur ; ils sont ramenés à ce montant.`
+      : `Écart : les dépassements calculés dépassent de ${fmtPrecis(v.ecartDepassements)} ce que paient pour ce bloc les complémentaires et les ménages, son financement étant supposé réparti comme celui de son offreur ; ils sont ramenés à ce montant.`);
+  }
+  const sources = ['drees_cns2026_f12', 'drees_cns2026_f11', 'ameli_honoraires', ...(eff ? [eff.source] : [])];
+  let bande = null;
+  if (b) {
+    const sec = SE.secteur(b.secteur);
+    const parts = v.parts ? v.parts.methode : 'Somme de ses membres, ventilés chacun par secteur.';
+    bande = {
+      nature: `Secteur conventionnel · ${n.libelleBloc}`,
+      role: sec.description,
+      methode: `${parts} Financeurs (estimés) : les dépassements d’honoraires du secteur sont payés par les complémentaires et les ménages, au prorata de leur financement du bloc ; la prise en charge des cotisations par l’Assurance maladie va au seul secteur 1 ; le reste du financement de chaque financeur est partagé entre les secteurs au prorata de leur montant hors dépassements et cotisations. Emplois : ceux du bloc, au prorata (hypothèse).`,
+    };
+  }
+  return {
+    annee: S.year, bloc, libelleBloc: b ? n.libelleBloc : n.label, lignes, statutParts, bande, notes, sources,
+    secteur3: eff ? { libelle: D.secteur_3.libelle, effectif: eff.valeurs.s3, description: D.secteur_3.description } : null,
+    noteEffectifs: eff ? eff.note : null,
   };
 }
 
@@ -447,6 +515,7 @@ export function Fiche({ fiche, fermer, app, filtre = null, repliee = false, depl
           ${fiche.ecarts.lignes.length ? html`<ul>${fiche.ecarts.lignes.map(l => html`<li>${l}</li>`)}</ul>` : null}</div>` : null}
         ${fiche.reperes ? html`<${Reperes} r=${fiche.reperes} sources=${app ? app.props.donnees.sources : {}} annee=${app ? app.state.year : null} />` : null}
         ${fiche.modes ? html`<${ModesRemuneration} m=${fiche.modes} app=${app} />` : null}
+        ${fiche.secteurs ? html`<${ParSecteur} s=${fiche.secteurs} app=${app} />` : null}
         ${fiche.perspective ? html`<${Perspective} p=${fiche.perspective} />` : null}
         ${fiche.perspective && fiche.perspective.bloc && app ? html`<${Croissance} e=${fiche.perspective.bloc} app=${app} /><${PrixVolume} e=${fiche.perspective.bloc} app=${app} />` : null}
         ${fiche.organismes && app ? html`<${ParOrganisme} dec=${fiche.organismes} app=${app} />` : null}
@@ -525,6 +594,28 @@ function ModesRemuneration({ m, app }) {
         <span class="flux-valeur hf-num">${l.valeur} · ${l.part} ${pastille(l.statut)}</span>
       </div>`)}
     </div>
+  </div>`;
+}
+
+// Rubrique « Par secteur conventionnel » (version 0.53.0) de la fiche des
+// médecins libéraux, de leurs types et de leurs membres, et de leurs bandes.
+function ParSecteur({ s, app }) {
+  const nb = x => (x == null ? '—' : x.toLocaleString('fr-FR'));
+  return html`<div class="hf-secteurs" data-secteurs=${s.bloc}>
+    <div class="rubrique">Par secteur conventionnel · ${s.annee}</div>
+    <table class="hf-table-secteurs">
+      <caption class="hf-invisible">${s.libelleBloc} par secteur conventionnel, ${s.annee}</caption>
+      <thead><tr><th scope="col">Secteur</th><th scope="col">Montant</th><th scope="col">Part</th><th scope="col">dont dépassements</th><th scope="col">Médecins au 31 décembre</th></tr></thead>
+      <tbody>
+        ${s.lignes.map(l => html`<tr key=${l.id} class=${l.courante ? 'courante' : null} data-secteur=${l.id}>
+          <th scope="row">${app && !l.courante ? html`<button type="button" class="hf-lien" onClick=${() => app.ouvrirEntite(l.bande)}>${l.libelle}</button>` : l.libelle}</th>
+          <td class="hf-num">${l.montant}</td><td class="hf-num">${l.part}</td><td class="hf-num">${l.depassements}</td><td class="hf-num">${nb(l.effectif)}</td>
+        </tr>`)}
+        ${s.secteur3 ? html`<tr data-secteur="s3"><th scope="row">${s.secteur3.libelle}</th><td colspan="3" class="hf-perspective-note">non isolé dans les montants</td><td class="hf-num">${nb(s.secteur3.effectif)}</td></tr>` : null}
+      </tbody>
+    </table>
+    <p class="hf-perspective-note">Parts ${pastille(s.statutParts)} ; financeurs et dépassements ${pastille('estime')}. Cabinets libéraux ; effectifs : médecins libéraux ayant perçu des honoraires (data.ameli).${s.noteEffectifs ? ' ' + s.noteEffectifs : ''}${s.secteur3 ? ' ' + s.secteur3.description : ''}</p>
+    ${s.notes.map(t => html`<p class="hf-perspective-note hf-ecart-secteurs">${t}</p>`)}
   </div>`;
 }
 

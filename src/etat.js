@@ -24,6 +24,14 @@
 // « detailler » sont exclusifs (les modes l'emportent). Une valeur invalide
 // est ignorée.
 //
+// Secteurs conventionnels des médecins (version 0.53.0, src/secteurs.js) :
+// « secteurs=1 », dans le zoom sur les médecins libéraux, l'un de leurs types
+// ou l'un de leurs membres (CSBM, DCSi), subdivise chaque bloc de médecins en
+// secteur 1, secteur 2 Optam et secteur 2 hors Optam. Exclusif des modes de
+// rémunération (les modes l'emportent). Une bande (« ms@s1 ») n'existe que
+// dans cette vue : en entité, elle ouvre le zoom de son bloc, par secteur,
+// et y est sélectionnée.
+//
 // Navigation par zoom (version 0.21.0, src/navigation.js) : sans « isoler »,
 // « entite » est le bloc sélectionné (mis en avant, fiche dans le panneau) ;
 // avec « isoler », c'est le bloc zoomé, et « selection » désigne le bloc
@@ -88,7 +96,7 @@ export function etatParDefaut(modele) {
   return {
     year: modele.DEFAULT_YEAR, perimetre: 'csbm', detail: { fin: false, off: false, dest: false },
     colorMode: 'neutre', theme: 'sobre', activeFin: null, activeGroup: null, profession: '',
-    entite: null, panneau: null, isoler: false, detailler: false, modes: false, intermediaires: false, selection: null, comparer: null, periode: null, parcours: null, etape: 0, integre: false,
+    entite: null, panneau: null, isoler: false, detailler: false, modes: false, secteurs: false, intermediaires: false, selection: null, comparer: null, periode: null, parcours: null, etape: 0, integre: false,
   };
 }
 
@@ -110,6 +118,22 @@ export function estMode(modele, id) {
 // L'entité peut-elle être vue par mode de rémunération dans ce périmètre ?
 export function modesPossibles(modele, id, perimetre) {
   return !!(id && modele.MODES && modele.MODES.modesPossibles(id, perimetre));
+}
+
+// Bande d'un secteur conventionnel (« ms@s1 », src/secteurs.js).
+export function estBandeSecteur(modele, id) {
+  return !!(id && modele.SECTEURS && modele.SECTEURS.estBande(id));
+}
+
+// La case « Par secteur conventionnel » est-elle proposée dans le zoom sur ce
+// bloc ? Médecins libéraux, leurs types et leurs membres ; CSBM et DCSi.
+export function secteursPossibles(modele, id, perimetre) {
+  return !!(id && modele.SECTEURS && (perimetre === 'csbm' || perimetre === 'dcsi') && modele.SECTEURS.zoomPossible(id));
+}
+
+// Les bandes des secteurs sont-elles affichées ?
+export function secteursActifs(modele, e) {
+  return !!(e.secteurs && e.isoler && !e.modes && secteursPossibles(modele, e.entite, e.perimetre));
 }
 
 // Composante d'un financeur détaillé (version 0.26.0, src/financeurs.js) :
@@ -191,6 +215,9 @@ export function lireEtat(chaine, modele, parcours = [], organismes = []) {
   const prof = p.get('profession');
   if (prof && modele.PROFESSIONS.some(x => x.id === prof)) e.profession = prof;
   let entite = p.get('entite');
+  // bande d'un secteur : zoom sur son bloc, par secteur, bande sélectionnée
+  let bandeEntite = null;
+  if (estBandeSecteur(modele, entite)) { bandeEntite = entite; entite = modele.SECTEURS.bande(entite).base; }
   if (entite && !identifiantsConnus(modele).has(entite) && !organismes.includes(entite)) entite = resoudreAncien(modele, entite);
   if (entite && (identifiantsConnus(modele).has(entite) || organismes.includes(entite))) e.entite = entite;
   const panneau = p.get('panneau') === 'parcours' ? 'explorer' : p.get('panneau');
@@ -224,12 +251,17 @@ export function lireEtat(chaine, modele, parcours = [], organismes = []) {
   }
   if (p.get('modes') === '1' && e.isoler && modesPossibles(modele, e.entite, e.perimetre)) e.modes = true;
   if (p.get('intermediaires') === '1' && e.isoler && e.entite && e.perimetre === 'csbm') e.intermediaires = true;
+  // secteurs conventionnels (version 0.53.0) : exclusifs des modes, qui l'emportent
+  if (bandeEntite && e.entite === modele.SECTEURS.bande(bandeEntite).base) { e.isoler = true; e.secteurs = true; }
+  if (p.get('secteurs') === '1' && e.isoler) e.secteurs = true;
+  if (e.secteurs && !secteursActifs(modele, e)) e.secteurs = false;
   // un zoom décompose toujours le bloc qui a des composantes (0.22.0 : les
   // liens antérieurs sans « detailler=1 » aussi) ; les modes l'emportent
   if (e.isoler && e.entite && !e.modes && detaillable(modele, e.entite, e.perimetre)) e.detailler = true;
   // bloc sélectionné dans le zoom : identifiant connu, autre que le bloc zoomé
-  const selection = p.get('selection');
-  if (selection && e.isoler && selection !== e.entite && !(FN && FN.transparent(selection)) && (identifiantsConnus(modele).has(selection) || organismes.includes(selection))
+  const selection = bandeEntite && e.secteurs ? bandeEntite : p.get('selection');
+  if (e.secteurs && estBandeSecteur(modele, selection) && e.isoler) e.selection = selection;
+  else if (selection && e.isoler && selection !== e.entite && !(FN && FN.transparent(selection)) && (identifiantsConnus(modele).has(selection) || organismes.includes(selection))
     && (e.perimetre === 'pathologies') === estBlocPathologie(modele, selection)) e.selection = selection;
   // mode intégrable (version 0.41.0) : le seul diagramme, pour un <iframe>
   if (p.get('integre') === '1') e.integre = true;
@@ -268,6 +300,7 @@ export function ecrireEtat(e, modele) {
   if (e.isoler && e.entite) p.set('isoler', '1');
   if (e.detailler && e.isoler && e.entite && !e.modes) p.set('detailler', '1');
   if (e.modes && e.isoler && e.entite) p.set('modes', '1');
+  if (secteursActifs(modele, e)) p.set('secteurs', '1');
   if (e.intermediaires && e.isoler && e.entite && e.perimetre === 'csbm') p.set('intermediaires', '1');
   if (e.selection && e.isoler && e.entite && e.selection !== e.entite) p.set('selection', e.selection);
   if (PANNEAUX.includes(e.panneau)) p.set('panneau', e.panneau);
@@ -281,5 +314,5 @@ export function ecrireEtat(e, modele) {
 // Champs de l'état portés par l'adresse.
 export const CHAMPS_ADRESSE = Object.keys({
   year: 0, perimetre: 0, detail: 0, colorMode: 0, theme: 0, activeFin: 0, activeGroup: 0, profession: 0,
-  entite: 0, panneau: 0, isoler: 0, detailler: 0, modes: 0, intermediaires: 0, selection: 0, comparer: 0, periode: 0, parcours: 0, etape: 0, integre: 0,
+  entite: 0, panneau: 0, isoler: 0, detailler: 0, modes: 0, secteurs: 0, intermediaires: 0, selection: 0, comparer: 0, periode: 0, parcours: 0, etape: 0, integre: 0,
 });

@@ -1,6 +1,6 @@
 # Médecins libéraux par secteur conventionnel — note de méthode (étape 1)
 
-Note du 12 décembre 2026, avant tout code. Demande de l'auteur : une case, décochée par défaut, qui subdivise les médecins libéraux en secteur 1, secteur 2 Optam et secteur 2 hors Optam, au zoom sur « Médecins libéraux » et en dessous, jusqu'à la spécialité. Arbitrages déjà rendus : secteur 3 cité en effectif seulement ; financeurs ventilés par secteur au statut « estimé » ; note validée avant le code.
+Note du 12 décembre 2026, avant tout code ; validée par l'auteur le même jour (décisions au § 9). Demande de l'auteur : une case, décochée par défaut, qui subdivise les médecins libéraux en secteur 1, secteur 2 Optam et secteur 2 hors Optam, au zoom sur « Médecins libéraux » et en dessous, jusqu'à la spécialité. Arbitrages déjà rendus : secteur 3 cité en effectif seulement ; financeurs ventilés par secteur au statut « estimé » ; note validée avant le code.
 
 Aucune modification de `data/`, `src/`, `tests/` ni `outils/`. Données publiques seulement ; aucune donnée du SNDS.
 
@@ -12,7 +12,7 @@ Conventions : **officiel** = valeur publiée reprise telle quelle ; **calculé**
 - **Pour 2021 à 2024, aucune ventilation par spécialité n'est publiée.** La DREES donne seulement des parts globales (spécialistes 2021 et 2025, généralistes 2024 et 2025). Proposition : interpoler les parts globales entre 2021 et 2025 et les répartir par spécialité en gardant la structure de 2025 (§ 4.2, statut estimé).
 - **La piste « base S2 = dépassements ÷ taux » tient arithmétiquement** (aucune part négative, aucune spécialité médicale instable en 2024 et 2025 hors médecins nucléaires) **mais pas sur le fond** : elle porte sur les honoraires perçus partout, clinique comprise, et surestime le secteur 2 hors Optam de 9 points en 2025 (jusqu'à 22 points en anesthésie) face à la DREES. Elle reste utile pour la seule imagerie, que la DREES ne ventile pas (§ 3 et 4.3).
 - **Les dépassements par secteur sont publiés** (fiche 12, tableau 5 : part des dépassements dans les honoraires, par secteur et par spécialité, 2025) ; leur total recalculé retrouve les 2,1 Md€ publiés (§ 5.1).
-- **Aucune donnée de la DREES dans le dépôt ne dit qui paie les dépassements.** Les comptes de la santé ne distinguent pas, dans la part des complémentaires et des ménages, ce qui relève du ticket modérateur et ce qui relève des dépassements. Deux options au § 5.2 (question 2).
+- **Aucune donnée de la DREES dans le dépôt ne dit qui paie les dépassements.** Les comptes de la santé ne distinguent pas, dans la part des complémentaires et des ménages, ce qui relève du ticket modérateur et ce qui relève des dépassements. Décision : partage au prorata des complémentaires et des ménages du nœud, après retrait des dépassements de leur base (§ 5.2).
 - **Chiffres clés (estimés)** : en 2025, médecins libéraux du diagramme (28,3 Md€) : secteur 1 18,1 Md€ (64 %), secteur 2 Optam 5,0 Md€ (18 %), secteur 2 hors Optam 5,2 Md€ (18 %). En 2024 : 17,6, 4,6 et 4,7 Md€ (66 %, 17 %, 17 %).
 
 ## 1. Ce que le site contient déjà
@@ -146,15 +146,15 @@ Règle proposée, qui respecte l'arbitrage (« base selon le partage actuel, dé
 
 1. Dépassements du nœud D (somme des secteurs) ; part α prise en charge par les complémentaires.
 2. **Base** de chaque financeur = son montant actuel dans le nœud, moins sa part des dépassements : Sécurité sociale et État inchangés ; complémentaires − α D ; ménages − (1 − α) D.
-3. **Prise en charge des cotisations** (Sécurité sociale) attribuée aux seuls secteur 1 et centres de santé, qui sont seuls à en bénéficier (fiche 12, p. 3 du PDF) ; contrats et assimilés (Sécurité sociale) au prorata du graphique 3.
+3. **Prise en charge des cotisations** (Sécurité sociale) attribuée au seul secteur 1, seul à en bénéficier parmi les cabinets (fiche 12, p. 3 du PDF ; fiche 11, p. 1) ; les contrats et assimilés, de poids voisin dans les trois secteurs (graphique 3), restent dans la base.
 4. Reste de la base de chaque secteur partagé selon les parts de la base du nœud ; dépassements du secteur partagés α / 1 − α.
 
 Sans l'étape 2, appliquer le « partage actuel » à la base compterait deux fois les dépassements dans la part des complémentaires et des ménages.
 
-**Valeur de α.** Les comptes de la santé, seule source DREES du dépôt sur le financement, ne la publient pas. Deux options (question 2) :
+**Valeur de α (décision de l'auteur : proportionnelle).** Les comptes de la santé, seule source DREES du dépôt sur le financement, ne la publient pas. Deux options ont été soumises :
 
 - **HCAAM, rapport sur les dépassements d'honoraires (octobre 2025), annexe 4 :** les complémentaires couvriraient « 37 % à 40 % » des dépassements des spécialistes. Chiffre vu dans un résumé de moteur de recherche, **non vérifié** : le site qui héberge l'annexe (`www.strategie-plan.gouv.fr`) n'est pas autorisé par le réseau de l'environnement de travail. Champ (ville seule ou clinique comprise), année et méthode à vérifier.
-- **Proportionnelle** : α = complémentaires ÷ (complémentaires + ménages) du nœud (spécialistes 2025 : 2 349 ÷ 3 799 = 62 %). Aucune source supplémentaire, mais aucune justification non plus.
+- **Proportionnelle, retenue** : α = complémentaires ÷ (complémentaires + ménages) du nœud (spécialistes 2025 : 2 349 ÷ 3 799 = 62 %). Aucune source supplémentaire ; avantage : la base de chaque financeur reste positive dès que les dépassements ne dépassent pas la part des complémentaires et des ménages. Le chiffre du HCAAM reste cité dans la fiche comme piste non vérifiée, sans être utilisé.
 
 Effet, spécialistes hors imagerie 2025 (calculé sur les valeurs de la DREES) :
 
@@ -176,7 +176,7 @@ Avec α = 38,5 %, la base laissée aux ménages (participations forfaitaires, ti
 ## 7. Interface
 
 - **Case** « Par secteur conventionnel » dans la barre du zoom, à côté de « Modes de rémunération » ; décochée par défaut. Active seulement quand le zoom porte sur `agg_med`, `mg`, `ms`, un membre `mg_*`, `spec_*` ou `imagerie` ; ailleurs, absente (hypothèse : absente plutôt que grisée, comme les autres cases contextuelles). Remonter au-dessus de « Médecins libéraux » la décoche. Incompatible avec « Modes de rémunération » : cocher l'une décoche l'autre (hypothèse).
-- **Rendu** (question 3) : chaque bloc d'offreur visible est subdivisé en trois bandes contiguës, même teinte, trois motifs ; une accolade réunit les trois bandes sous le libellé de l'offreur ; les flux des financeurs arrivent sur chaque bande. Le reste « Autres » des spécialistes est subdivisé comme les autres membres.
+- **Rendu** (décision 3 a) : chaque bloc d'offreur visible est subdivisé en trois bandes contiguës, en trois nuances de sa teinte (secteur 1 la plus soutenue) plutôt qu'en trois motifs, les hachures signalant déjà le statut « estimé » ; une accolade réunit les trois bandes sous le libellé de l'offreur ; les flux des financeurs arrivent sur chaque bande. Le reste « Autres » des spécialistes est subdivisé comme les autres membres.
 - **Adresse** : paramètre `secteurs=1`, accepté seulement avec `isoler=1` et une entité admise, ignoré sinon (comme `modes=1`) ; identifiants des bandes de la forme `ms@s1`, `ms@s2o`, `ms@s2n` (à aligner sur la convention existante).
 - **Fil d'Ariane** : inchangé, suivi de « par secteur » quand la case est cochée. Clic sur une bande : fiche du secteur (montant, statut, méthode, financeurs) ; les bandes ne sont pas zoomables.
 - **Fiche** : tableau « Par secteur conventionnel » (montant, part, statut) dans les fiches de `agg_med`, `mg`, `ms` et des membres, case cochée ou non ; effectifs par secteur (data.ameli, 31 décembre), secteur 3 compris ; écarts du § 6.
@@ -200,7 +200,9 @@ Tests :
 - navigateur : zoom sur `agg_med`, `ms`, `spec_ophtalmologie`, case cochée, à 1440, 1024, 768 et 390 px, sans erreur de console ni défilement horizontal ; accessibilité (axe-core) de la case et des bandes ;
 - documentation : aucun montant écrit à la main ; vocabulaire des fichiers de documentation.
 
-## 9. Questions à l'auteur
+## 9. Questions soumises à l'auteur et décisions
+
+Décisions du 12 décembre 2026 : 1 a (interpolation, estimé) ; 2 b (prorata des complémentaires et des ménages du nœud, dépassements retirés d'abord de leur base ; chiffre du HCAAM cité comme piste non vérifiée) ; 3 a (bandes sous accolade) ; 4 a (libellés de la DREES). Les hypothèses par défaut sont acceptées.
 
 1. **Spécialistes, 2021 à 2024 (pas de ventilation publiée par spécialité) :**
    - a. Interpolation des parts globales de la DREES (2021 et 2025), structure de 2025 par spécialité ajustée sur ces parts, statut estimé **(recommandé)** ;
@@ -222,4 +224,24 @@ Tests :
    - b. « Secteur 1 », « Secteur 2 adhérent à l'Optam », « Secteur 2 non adhérent » ;
    - c. Autre.
 
-Hypothèses qui ne changent pas le résultat d'ensemble et que je retiendrai sauf avis contraire : imagerie ventilée par la piste data.ameli (§ 4.3) ; généralistes 2021 à 2023 à la part de 2024 (§ 4.4) ; secteur 3 laissé dans les trois secteurs (§ 4.6) ; case absente hors des zooms admis et exclusive des modes de rémunération (§ 7).
+Hypothèses par défaut, acceptées : imagerie ventilée par la piste data.ameli (§ 4.3) ; généralistes 2021 à 2023 à la part de 2024 (§ 4.4) ; secteur 3 laissé dans les trois secteurs (§ 4.6) ; case absente hors des zooms admis et exclusive des modes de rémunération (§ 7).
+
+## 10. Mise en œuvre (étape 2, version 0.53.0)
+
+Code et données : `outils/importer-secteurs.mjs` → `data/secteurs.json` ; `src/secteurs.js` (option `secteurs` du modèle) ; case dans le fil d'Ariane ; rubrique « Par secteur conventionnel » de la fiche ; `tests/secteurs.test.mjs`. Les extraits des fiches 11 et 12 ont été complétés des pages utiles (même PDF, empreintes dans `sources/drees-fiches/LISEZMOI.md`) ; les données existantes ne changent pas.
+
+**Résultats définitifs (estimé ; Md€, part du bloc).** Ventilation appliquée membre par membre (dix spécialités, imagerie, « Autres » ; généralistes hors MEP et MEP), puis sommée : les chiffres diffèrent un peu de ceux du § 4.5, calculés sur le total des spécialistes.
+
+| Bloc | Année | Total | Secteur 1 | Secteur 2 Optam | Secteur 2 hors Optam | dont dépassements (S1 / Optam / hors Optam) |
+|---|---|---:|---:|---:|---:|---|
+| Médecins libéraux | 2021 | 23,79 | 16,54 (70 %) | 3,31 (14 %) | 3,94 (17 %) | 0,14 / 0,63 / 1,52 |
+| | 2024 | 26,87 | 17,53 (65 %) | 4,61 (17 %) | 4,73 (18 %) | 0,14 / 0,93 / 1,88 |
+| | 2025 | 28,29 | 18,03 (64 %) | 5,06 (18 %) | 5,19 (18 %) | 0,14 / 1,03 / 2,05 |
+| Spécialistes (dont imagerie) | 2025 | 16,97 | 7,33 (43 %) | 4,64 (27 %) | 5,00 (29 %) | 0,10 / 0,96 / 1,96 |
+| Généralistes | 2025 | 11,31 | 10,70 (95 %) | 0,42 (4 %) | 0,19 (2 %) | 0,05 / 0,07 / 0,09 |
+
+Financement des médecins libéraux en 2025 (Sécurité sociale et État / complémentaires / ménages, estimé) : secteur 1, 81 / 13 / 6 % ; secteur 2 Optam, 69 / 19 / 11 % ; secteur 2 hors Optam, 54 / 29 / 17 %.
+
+**Écart apparu à la mise en œuvre (affiché dans la fiche).** Le financement d'une spécialité est supposé réparti comme celui de l'ensemble des spécialistes (règle des membres, `src/niveaux.js`). Pour la gynécologie et la chirurgie orthopédique, dont les dépassements sont les plus forts, les dépassements calculés dépassent alors ce que paient complémentaires et ménages pour ce membre : ils sont plafonnés à ce montant. L'écart vaut 24 M€ en 2021, 14 M€ en 2024 et 7 M€ en 2025 ; la fiche le chiffre et nomme les spécialités concernées.
+
+**Écarts au § 7.** Couleurs : trois nuances de la teinte du bloc au lieu de trois motifs (les hachures signalent déjà le statut « estimé »). La case est proposée en CSBM et en DCSi (pas en ONDAM, où les médecins ne sont pas détaillés). La ventilation n'entre pas dans le classement des sources de la ligne « Sources » du diagramme (vue facultative d'un zoom).

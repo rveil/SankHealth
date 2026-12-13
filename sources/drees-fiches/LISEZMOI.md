@@ -9,16 +9,16 @@ Tous les fichiers ont été téléchargés le 7 décembre 2026 sur le site de la
 - publication : Les dépenses de santé en 2025 (comptes de la santé, édition 2026), fiche 11 « Les soins des médecins généralistes » ;
 - adresse : https://drees.solidarites-sante.gouv.fr/sites/default/files/2026-09/CNS2026%20-%20Fiche%2011%20-%20Les%20soins%20des%20m%C3%A9decins%20g%C3%A9n%C3%A9ralistes.pdf ;
 - empreinte SHA-256 du PDF téléchargé : `597271710a035c7dad3db9da05b9ab60cd8e6308d8ab337a12cdbf7f6d9edd49` ;
-- pages extraites : 1 (tableau 1 : soins courants des généralistes, 2015 à 2025) et 4 (tableau 4 : décomposition par type de médecin généraliste en 2025) ;
-- empreinte SHA-256 de l'extrait : `19617df33663c9b0d52c90c8ce8202707d5e6b7b695da3beb93a8670534f35cd` (contrôlée par `tests/organismes.test.mjs`).
+- pages extraites : 1 (tableau 1 : soins courants des généralistes, 2015 à 2025) et 4 (tableau 4 : décomposition par type de médecin généraliste en 2025) ; ajoutées le 12 décembre 2026 (médecins par secteur conventionnel, `docs/lots/medecins-secteurs.md`) : 2 (texte : parts du secteur 1, du secteur 2 et des centres de santé en 2024, prise en charge des cotisations du secteur 1), 3 (graphique 2 : structure de la dépense par secteur en 2024 ; tableau 2 : contrats et assimilés) et 5 (graphique 3 et texte : part des dépassements dans les honoraires, secteur 2 et secteur 1, 2025) ; même PDF, même empreinte, relu le 12 décembre 2026 ;
+- empreinte SHA-256 de l'extrait : `e6fa3b8279a5d5ae53474c86ad471b6e01a83edf65c9cdd98863e38483bad1af` (avant l'ajout des pages 2, 3 et 5 : `19617df33663c9b0d52c90c8ce8202707d5e6b7b695da3beb93a8670534f35cd`) (contrôlée par `tests/organismes.test.mjs`).
 
 ## `cns-2026-fiche12-extrait.txt`
 
 - publication : Les dépenses de santé en 2025 (comptes de la santé, édition 2026), fiche 12 « Les soins des médecins spécialistes » ;
 - adresse : https://drees.solidarites-sante.gouv.fr/sites/default/files/2026-09/CNS2026%20-%20Fiche%2012%20-%20Les%20soins%20des%20m%C3%A9decins%20sp%C3%A9cialistes.pdf ;
 - empreinte SHA-256 du PDF téléchargé : `18375d2bd20ba824eb962e589d5e47c672f4b2f03857e8a3ab6afd46708cd0c1` ;
-- pages extraites : 1 (tableau 1 : soins courants des spécialistes, 2015 à 2025) et 3 (tableau 2 : décomposition par spécialité en 2025) ;
-- empreinte SHA-256 de l'extrait : `85681a73846a6a35dcd9f1510abf2bde692906339890c891b4bee509a852c4ef` (contrôlée par `tests/organismes.test.mjs`).
+- pages extraites : 1 (tableau 1 : soins courants des spécialistes, 2015 à 2025) et 3 (tableau 2 : décomposition par spécialité et par secteur conventionnel en 2025) ; ajoutées le 12 décembre 2026 (médecins par secteur conventionnel, `docs/lots/medecins-secteurs.md`) : 2 (texte : parts du secteur 1 et du secteur 2 Optam en 2021 et en 2025), 4 (graphique 2, texte sur la prise en charge des cotisations réservée au secteur 1, tableau 3 : contrats et assimilés), 5 (graphique 3 : structure de la dépense par secteur ; texte : dépassements, part du secteur 2 en 2021 et en 2025), 6 (tableau 4 : effectifs ; graphique 4 : part des dépassements par secteur) et 7 (tableau 5 : part des dépassements dans les honoraires par spécialité et par secteur ; tableau 6 : financement, 2025) ; même PDF, même empreinte, relu le 12 décembre 2026 ;
+- empreinte SHA-256 de l'extrait : `97396f16b3464fbf103af0b493df7b77beab85e639aa6f2ae0e221df9a81acdc` (avant l'ajout des pages 2 et 4 à 7 : `85681a73846a6a35dcd9f1510abf2bde692906339890c891b4bee509a852c4ef`) (contrôlée par `tests/organismes.test.mjs`).
 
 ## `cns-2025-fiche04-extrait.txt`
 

@@ -2,6 +2,8 @@
 // (offreurs, intermédiaires, modes de rémunération), déclinée en dégradé de teinte au sein de la famille.
 
 export const NEUTRE = '#9aa3ab';
+// éclaircissement des bandes des secteurs conventionnels : secteur 1, secteur 2 Optam, secteur 2 hors Optam
+export const NUANCES_SECTEURS = [0, 0.3, 0.55];
 
 export function nuancer(hex, amt) {
   const m = hex.replace('#', '');
@@ -27,6 +29,20 @@ export function tableDesCouleurs(graphe, modele) {
     else if (n.kind === 'mode') (familles['m_' + n.cat] = familles['m_' + n.cat] || []).push(n);
     else if (n.kind === 'ecart') table[n.id] = modele.GROUPS.ecart.color;
   });
+  // bandes d'un secteur conventionnel (version 0.53.0) : leur bloc prend sa
+  // place dans le dégradé ; secteur 1 dans la couleur du bloc, secteur 2 Optam
+  // et secteur 2 hors Optam en nuances plus claires
+  const bandes = {};
+  Object.keys(familles).forEach(cle => {
+    const vus = new Set();
+    familles[cle] = familles[cle].filter(n => {
+      if (!n.secteurDe) return true;
+      (bandes[n.secteurDe] = bandes[n.secteurDe] || []).push(n);
+      if (vus.has(n.secteurDe)) return false;
+      vus.add(n.secteurDe);
+      return true;
+    }).map(n => (n.secteurDe ? { id: n.secteurDe, order: n.order, color: null, bloc: true } : n));
+  });
   Object.keys(familles).forEach(cle => {
     const liste = familles[cle].sort((a, b) => a.order - b.order);
     const estFamille = cle[0] === 'g';
@@ -38,5 +54,9 @@ export function tableDesCouleurs(graphe, modele) {
       table[n.id] = nuancer(base || '#888', amt);
     });
   });
+  for (const [bloc, liste] of Object.entries(bandes)) {
+    const c = table[bloc];
+    liste.forEach(n => { table[n.id] = nuancer(c, NUANCES_SECTEURS[n.rangSecteur] || 0); });
+  }
   return table;
 }

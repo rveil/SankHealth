@@ -202,7 +202,7 @@ function modes(modele, b) {
     return { colonne: 'modes', niveaux: [], intro: null, groupes: [], vide: 'Les modes de rémunération ne sont pas proposés en ONDAM : choisissez la CSBM ou la DCSi.' };
   }
   const agr = grapheAgrege(modele, b), det = grapheDetaille(modele, b);
-  const etatModes = id => ({ ...SANS_FILTRE, entite: id, isoler: true, selection: null, modes: true, detailler: false, intermediaires: false });
+  const etatModes = id => ({ ...SANS_FILTRE, entite: id, isoler: true, selection: null, modes: true, secteurs: false, detailler: false, intermediaires: false });
   const offreurDe = id => modele.ACTEURS.filter(a => modele.AGG_ACTEUR_MAP[a.id] === id).length === 1 ? modele.ACTEURS.find(a => modele.AGG_ACTEUR_MAP[a.id] === id).id : id;
   const info = id => {
     const l = modele.MODES.modesAnnee(offreurDe(id), b.year);

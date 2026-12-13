@@ -29,12 +29,12 @@
 // Chaque fonction renvoie les champs de l'état à changer. Module sans
 // dépendance au navigateur (testé par node --test).
 
-import { estMembre, estMode, estIntermediaire, estSousFinanceur, detaillable, modesPossibles } from './etat.js';
+import { estMembre, estMode, estIntermediaire, estSousFinanceur, detaillable, modesPossibles, estBandeSecteur, secteursPossibles } from './etat.js';
 import { intermediairesPossibles } from './vue.js';
 
 // Retour à la vue d'ensemble : ni zoom ni sélection (filtres, année et
 // périmètre sont gardés).
-export const VUE_ENSEMBLE = { entite: null, isoler: false, detailler: false, modes: false, intermediaires: false, selection: null };
+export const VUE_ENSEMBLE = { entite: null, isoler: false, detailler: false, modes: false, secteurs: false, intermediaires: false, selection: null };
 
 // Le bloc a-t-il des composantes (affichées d'office au zoom) ? Un membre de
 // niveau 2 et un mode n'en ont pas.
@@ -55,8 +55,26 @@ export function etatModes(modele, etat, id) {
   }
   if (etat.isoler && etat.entite === id && etat.modes) return { selection: null, modes: false, detailler: aDesComposantes(modele, id, etat.perimetre) };
   const garder = etat.isoler && etat.entite === id;
-  return { entite: id, isoler: true, selection: null, modes: true, detailler: false, ...(garder ? {} : { intermediaires: false }) };
+  return { entite: id, isoler: true, selection: null, modes: true, ...champSecteurs(etat, false), detailler: false, ...(garder ? {} : { intermediaires: false }) };
 }
+
+// Case « Par secteur conventionnel » (version 0.53.0, src/secteurs.js) :
+// proposée dans le zoom sur les médecins libéraux, l'un de leurs types ou de
+// leurs membres. La cocher retire les modes de rémunération ; la décocher
+// quitte la sélection d'une bande (sélection de son bloc s'il est affiché).
+export const secteursProposes = (modele, etat) => !!(etat.isoler && etat.entite && secteursPossibles(modele, etat.entite, etat.perimetre));
+export function etatSecteurs(modele, etat) {
+  if (etat.secteurs) {
+    const b = estBandeSecteur(modele, etat.selection) ? modele.SECTEURS.bande(etat.selection).base : null;
+    return { secteurs: false, ...(b ? { selection: b !== etat.entite ? b : null } : {}) };
+  }
+  const sel = etat.selection && modele.SECTEURS && modele.SECTEURS.ventilable(etat.selection) ? null : etat.selection;
+  return { secteurs: true, modes: false, detailler: aDesComposantes(modele, etat.entite, etat.perimetre), selection: sel };
+}
+// La case reste-t-elle cochée en allant au zoom sur id ?
+const garderSecteurs = (modele, etat, id) => !!(etat.secteurs && secteursPossibles(modele, id, etat.perimetre));
+// Champ « secteurs » d'un changement d'état : écrit seulement s'il change.
+const champSecteurs = (etat, v) => ((etat && etat.secteurs) || v ? { secteurs: v } : {});
 
 // En-tête « Modes de rémunération » : bloc dont il affiche (ou retire) les
 // modes, null s'il est grisé. Bloc zoomé qui a des modes (ou mode zoomé),
@@ -148,7 +166,7 @@ export const dejaZoome = (etat, id) => !!(etat.isoler && etat.entite && etat.ent
 // devient l'entité de la vue.
 export function etatSelection(etat, id) {
   if (etat.isoler && etat.entite) return { selection: id && id !== etat.entite ? id : null };
-  return { entite: id || null, isoler: false, detailler: false, modes: false, intermediaires: false, selection: null };
+  return { entite: id || null, isoler: false, detailler: false, modes: false, ...champSecteurs(etat, false), intermediaires: false, selection: null };
 }
 
 // Croix de la fiche : toujours un retour à la vue d'ensemble (sélection
@@ -167,8 +185,13 @@ export function etatZoom(modele, etat, id) {
   // financeur détaillé masqué (Sécurité sociale, version 0.29.0) : zoom sur son financeur du diagramme
   const F = modele.FINANCEURS_NIV;
   if (F && F.transparent(id)) id = F.racineDe(id);
-  if (estMode(modele, id)) return { entite: id, isoler: true, selection: null, detailler: false, modes: true, intermediaires: false };
-  return { entite: id, isoler: true, selection: null, detailler: aDesComposantes(modele, id, etat.perimetre), modes: false, intermediaires: false };
+  if (estMode(modele, id)) return { entite: id, isoler: true, selection: null, detailler: false, modes: true, ...champSecteurs(etat, false), intermediaires: false };
+  // bande d'un secteur : zoom sur son bloc, par secteur, la bande sélectionnée
+  if (estBandeSecteur(modele, id)) {
+    const b = modele.SECTEURS.bande(id).base;
+    return { entite: b, isoler: true, selection: id, detailler: aDesComposantes(modele, b, etat.perimetre), modes: false, secteurs: true, intermediaires: false };
+  }
+  return { entite: id, isoler: true, selection: null, detailler: aDesComposantes(modele, id, etat.perimetre), modes: false, ...champSecteurs(etat, garderSecteurs(modele, etat, id)), intermediaires: false };
 }
 
 // Chemin du bloc dans la hiérarchie de sa colonne (sans « Vue d'ensemble ») :
@@ -176,6 +199,11 @@ export function etatZoom(modele, etat, id) {
 // composé › financeur détaillé ; famille de destinations › destination.
 export function cheminDe(modele, id) {
   if (!id) return [];
+  // bande d'un secteur (version 0.53.0) : chemin de son bloc, puis le secteur
+  if (estBandeSecteur(modele, id)) {
+    const { base, secteur } = modele.SECTEURS.bande(id);
+    return [...cheminDe(modele, base), { id, libelle: modele.SECTEURS.secteur(secteur).libelle }];
+  }
   // vue « Pathologies » (version 0.46.0) : groupe › sous-groupe ; grand poste › poste
   if (modele.PATHOLOGIES && modele.PATHOLOGIES.estNoeud(id)) return modele.PATHOLOGIES.chemin(id);
   if (modele.MODES) return modele.MODES.chemin(id);
@@ -192,7 +220,9 @@ export function etatRemonter(modele, etat, id) {
   const enfant = i >= 0 && i < ch.length - 1 ? ch[i + 1].id : null;
   const modes = !!(enfant && estMode(modele, enfant) && modesProposes(modele, id, etat.perimetre));
   const detailler = !modes && aDesComposantes(modele, id, etat.perimetre);
-  return { entite: id, isoler: true, modes, detailler, selection: modes || detailler ? enfant : null };
+  const secteurs = !modes && garderSecteurs(modele, etat, id);
+  // le niveau quitté, subdivisé par secteur, n'est plus un bloc : pas de sélection
+  return { entite: id, isoler: true, modes, detailler, ...champSecteurs(etat, secteurs), selection: (modes || detailler) && !secteurs ? enfant : null };
 }
 
 // Clic dans le vide du diagramme et Échap (version 0.45.0) : remonter le fil
@@ -211,7 +241,7 @@ export function etatClicVide(modele, etat) {
     if (ch.length > 1) {
       const parent = ch[ch.length - 2].id;
       const modes = estMode(modele, etat.entite) && modesProposes(modele, parent, etat.perimetre);
-      return { entite: parent, isoler: true, modes, detailler: !modes && aDesComposantes(modele, parent, etat.perimetre), intermediaires: etat.intermediaires, selection: null };
+      return { entite: parent, isoler: true, modes, ...champSecteurs(etat, !modes && garderSecteurs(modele, etat, parent)), detailler: !modes && aDesComposantes(modele, parent, etat.perimetre), intermediaires: etat.intermediaires, selection: null };
     }
     return { ...VUE_ENSEMBLE };
   }
@@ -228,6 +258,8 @@ export function etatOuverture(modele, id) {
   // vue ne l'affiche depuis la version 0.31.2, son financeur du diagramme
   const F = modele.FINANCEURS_NIV;
   if (F && F.transparent(id)) id = F.racineDe(id);
+  // bande d'un secteur : dans le zoom de son bloc, par secteur
+  if (estBandeSecteur(modele, id)) return { ...etatZoom(modele, { perimetre: 'csbm' }, id), panneau: null };
   if (estMembre(modele, id)) return { entite: modele.NIVEAUX.membre(id).parent, isoler: true, detailler: true, modes: false, intermediaires: false, selection: id, panneau: null };
   // composante de financeur (régime, AME, famille de complémentaires…) : dans le zoom de son parent (CSBM)
   if (estSousFinanceur(modele, id)) return { entite: modele.FINANCEURS_NIV.parentDe(id), isoler: true, detailler: true, modes: false, intermediaires: false, selection: id, panneau: null, perimetre: 'csbm' };
@@ -242,6 +274,8 @@ export function etatOuverture(modele, id) {
 // en ONDAM, porte tous les flux).
 export function zoomUtile(modele, etat, graphe, id) {
   if (!id || dejaZoome(etat, id) || !graphe || !graphe.nodes[id]) return false;
+  // bande d'un secteur : zoom sur son bloc, s'il n'est pas déjà zoomé
+  if (estBandeSecteur(modele, id)) return !dejaZoome(etat, modele.SECTEURS.bande(id).base);
   if (etat.isoler) return true;
   if (aDesComposantes(modele, id, etat.perimetre) || modesProposes(modele, id, etat.perimetre)) return true;
   const amont = new Set([id]), aval = new Set([id]);

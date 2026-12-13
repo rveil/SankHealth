@@ -76,6 +76,79 @@ mato-vénérologie pour la prévention des IST (160 mil-                 diologu
 
 94                      Les dépenses de santé en 2025 > Édition 2026 > Drees
 
+===== Page 2 du PDF =====
+                                                                     Les soins des médecins spécialistes             12
+
+
+
+
+ Graphique 1 Décomposition de l'évolution des soins de médecins spécialistes en ville
+(hors médecins généralistes) entre volume et prix
+
+                                         Volume            Prix          Valeur
+      En %
+18
+
+15
+
+12
+
+ 9
+
+ 6
+
+ 3
+
+ 0
+
+ -3
+
+ -6
+      2011 2012 2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023 2024 2025
+Lecture > Les dépenses de soins de médecins spécialistes augmentent de 4,7 % en 2025. Cette hausse se décompose en
+une hausse de 2,0 % du volume de soins, et une hausse de 2,7 % du prix des soins.
+Sources > Drees, comptes de la santé ; Insee pour les indices des prix.
+
+
+
+Une hausse des dépenses de soins portée                    centres de santé ne représentent que 4 % des dé-
+par les soins de médecine vasculaire et                    penses. En 2021, les cabinets libéraux de médecins
+d’ophtalmologie                                            en secteur 1 représentaient 45 % des dépenses, les
+                                                           cabinets libéraux de secteur 2 signataires de l’Op-
+Les dépenses de soins courants de médecins spé-            tam 23 %.
+cialistes augmentent pour toutes les familles de spé-
+cialité : +5,7 % pour les spécialités de « médecine »,     La structure des soins par spécialité dépend du lieu
++6,1 % pour les spécialités de « chirurgie », +1,4 %       de rattachement du praticien :
+pour les spécialités de « plateaux techniques » (ra-       • les soins des spécialités de « médecine » (59 %)
+diothérapie) et +3,8 % pour les spécialités « médico-        et de « plateaux techniques » (22 %) sont surre-
+chirurgicales » (tableau 2).                                 présentés dans les cabinets libéraux de secteur 1
+                                                             (graphique 2). Les spécialistes de pathologies
+Deux spécialités contribuent principalement à cette          cardio-vasculaires et les radiothérapeutes y cons-
+hausse : la médecine vasculaire et les spécialistes          tituent 46 % des dépenses ;
+en pathologies cardio-vasculaires (+6,7 % en 2025,         • la structure des soins en cabinets libéraux sec-
++7,3 % par an en moyenne entre 2021 et 2025) et              teur 2 des médecins conventionnés Optam est
+l’ophtalmologie (respectivement +5,1 % et +5,7 %).           proche, avec une plus forte présence des spécia-
+                                                             lités « médico-chirurgicales », notamment les
+Ces spécialités représentent un tiers des dépenses
+                                                             soins d’ophtalmologie et de gynécologie (30 %
+de spécialistes (4,0 milliards d’euros) en 2025.             des dépenses) [tableau 2] ;
+                                                           • le poids des soins d’ophtalmologie est plus impor-
+Les cabinets libéraux de secteur 2                           tant dans les cabinets libéraux de secteur 2 hors
+représentent 57 % des dépenses de soins                      Optam : 31 %. Les soins d’ophtalmologie sont
+de médecins spécialistes                                     principalement réalisés dans ces lieux (46 % des
+                                                             dépenses) ;
+Les cabinets libéraux représentent la quasi-intégra-       • enfin, les deux tiers des dépenses de soins de
+lité de la consommation de soins de médecins spé-            médecins spécialistes en centres de santé sont
+cialistes (96 % en 2025), dont 39 % par des méde-            réalisés pour des spécialités « médico-chirurgi-
+cins en secteur 1, 28 % par des médecins en                  cales », majoritairement pour des soins d’ophtal-
+secteur 2 signataires de l’Optam, et 28 % par des            mologie.
+médecins en secteur 2 hors Optam (tableau 2). Les
+
+
+
+
+                                   Les dépenses de santé en 2025 > Édition 2026 > Drees                        95
+
 ===== Page 3 du PDF =====
 12        Les soins des médecins spécialistes
 
@@ -166,3 +239,286 @@ mato-vénérologie pour la prévention des IST (160 mil-                 diologu
 
 
      96                  Les dépenses de santé en 2025 > Édition 2026 > Drees
+
+===== Page 4 du PDF =====
+                                                                             Les soins des médecins spécialistes         12
+
+
+
+
+Graphique 2 Répartition par famille de spécialités des dépenses de soins courants
+de médecins spécialistes en ville (hors médecins généralistes) en 2025
+              Spécialités de « médecine »                           Spécialités de « chirurgie »
+              Spécialités de « plateaux techniques »                Spécialités « médico-chirurgicales »
+       En %
+100
+ 90             15
+                                        35                                                              33
+ 80
+                22                                            48
+ 70
+                                                                                   67
+ 60              3                      7                                                               11
+ 50                                     16                                                              10
+                                                              13
+ 40
+ 30             59
+                                        41                                                              47
+ 20                                                           38
+                                                                                   31
+ 10
+   0
+        Cabinets libéraux Cabinets libéraux Cabinets libéraux Centres de santé                      Ensemble
+           secteur 1          secteur 2      secteur 2 hors
+                           signataires de        Optam
+                               l'Optam
+Source > Drees, comptes de la santé.
+
+
+                                                                 La part des dépenses de consultations et
+Les dépenses liées aux contrats et                               visites est plus élevée en secteur 2
+assimilés ralentissent en 2025
+                                                                 La structure des dépenses de soins courants des
+En complément de leurs honoraires, les médecins                  spécialistes diffère en fonction du mode d’exercice.
+spécialistes en cabinet libéral reçoivent des                    En cabinet libéral en secteur 2, les consultations et
+rémunérations directes de l’Assurance maladie,                   visites représentent une part plus élevée des dé-
+pour un montant de 0,4 milliard d’euros de                       penses qu’en secteur 1 (47 % contre 32 %, gra-
+rémunérations au titre de contrats et assimilés de la            phique 3), tandis qu’en secteur 1 et en centres de
+part de l’Assurance maladie en 2025 (tableau 3).                 santé les actes techniques représentent plus de la
+                                                                 moitié des dépenses.
+Le montant de ces rémunérations ralentit en 2025
+(+3,5 %, après +12,4 % en 2024) du fait du ralentis-             La prise en charge des cotisations des profession-
+sement des rémunérations sur objectifs, contrats et              nels de santé par l’Assurance maladie, dont ne bé-
+intéressement (+6,4 % en 2025, après +9,8 % en                   néficient que les professionnels conventionnés en
+2024). L’aide financière à l’embauche d’assistants               secteur 1, représente 10 % des dépenses en centre
+médicaux augmente de 32,8 %, les financements                    de santé, et 6 % en cabinet libéral. Enfin, les télé-
+aux protocoles de coopération entre professionnels               consultations sont peu pratiquées par les médecins
+de santé de 29,3 %, et le forfait structure des méde-            spécialistes (1 %), comparativement aux médecins
+cins de 13,3 %.                                                  généralistes (3 % des dépenses) [fiche 11].
+
+ Tableau 3 Montants des contrats et assimilés des médecins spécialistes en ville
+(hors médecins généralistes)
+                                                                                                   En millions d’euros
+                                                                                  2021   2022    2023    2024   2025
+Contrats et assimilés                                                             225     263     307     346    358
+Rémunérations sur objectifs, contrats et intéressement                            107     124     136     149    159
+Structures territoriales de santé (CPTS et MSP)                                    20      37      51      69     56
+Aide à l'embauche d'assistants médicaux                                             6      10      20      36     47
+Protocoles de coopération entre professionnels de santé                             9      15      24      36     47
+Aide à la souscription d'une assurance en responsabilité civile professionnelle    35      36      36      37     30
+Forfaits médecin traitant (dont forfait patientèle médecin traitant [FPMT])        30      30      32      10     10
+Autres contrats et rémunérations assimilées                                        18      11       8      9       9
+CPTS : Communautés professionnelles territoriales de santé ; MPS : Maisons de santé pluriprofessionnelles.
+Source > Drees, comptes de la santé.
+
+
+
+
+                                       Les dépenses de santé en 2025 > Édition 2026 > Drees                        97
+
+===== Page 5 du PDF =====
+12        Les soins des médecins spécialistes
+
+
+
+
+      Graphique 3 Structure de la dépense de soins courants de médecins spécialistes en ville
+     (hors médecins généralistes) en 2025
+                     Actes techniques                                     Consultations et visites
+                     Contrats et assimilés                                Prise en charge des cotisations
+                     Téléconsultations
+              En %
+     100                                                                               4
+                     6                      3                                                             3
+                                                                                                                3
+      90             4                                                                10
+      80
+                     32                     47                   46                                      40
+      70                                                                              27
+      60
+      50
+      40
+      30             57                                                               57
+                                            49                   51                                      53
+      20
+      10
+          0
+              Cabinets libéraux Cabinets libéraux Cabinets libéraux Centres de santé                 Ensemble
+                 secteur 1       secteur 2 hors       secteur 2
+                                     Optam         signataires de
+                                                       l'Optam
+     Source > Drees, comptes de la santé.
+
+
+
+     Les effectifs des médecins spécialistes                      Les dépassements représentent 19,0 % des hono-
+     ralentissent                                                 raires des médecins spécialistes hors médecins gé-
+     En 2025, les effectifs de médecins spécialistes (hors        néralistes en ville (graphique 4). Ce taux dépend du
+     médecins généralistes) augmentent de 1,4 %, après            lieu d’exécution du soin et du conventionnement du
+     +2,6 % en 2024. Le ralentissement est commun à               spécialiste : les dépassements sont très peu prati-
+     tous les modes d’exercice : +1,2 % pour les méde-            qués en centre de santé et en cabinet libéral en sec-
+     cins libéraux en 2025, après +1,6 % en 2024 ;                teur 1 (1,4 %), où ils sont théoriquement interdits
+     +1,3 % pour les médecins en exercice mixte (libéral          hors « exigence particulière du patient »2. À l’in-
+     et salarié) en 2025, après +3,5 % en 2024 ; +2,3 %           verse, en cabinet libéral en secteur 2, les dépasse-
+     pour les médecins spécialistes salariés, hors sala-          ments représentent 21,3 % des honoraires des mé-
+     riés hospitaliers, en 2025, après +4,2 % en 2024.            decins signataires de l’Optam, et 41,3 % des
+                                                                  médecins non conventionnés à l’Optam.
+     La part des dépassements d’honoraires
+                                                                  Si la part de dépassement d’honoraires par lieu
+     augmente depuis 2021
+                                                                  d’exécution est stable depuis 2021, elle est globale-
+     Les dépassements dans les honoraires des                     ment en hausse (+1,2 point de 2021 à 2025). Cette
+     médecins spécialistes hors médecins généralistes             dernière est portée par l’augmentation de la part des
+     en ville sont de 2,1 milliards d’euros en 20251.             dépenses de soins de spécialistes en secteur 2
+     Depuis 2021, ces montants augmentent de 7,3 % en             (57 % en 2025, contre 52 % en 2021).
+     moyenne, et de 6,4 % en 2025.
+
+
+
+
+     1 Les montants des dépassements des honoraires des           2 Sur le fondement de l’article L162-5-13 du code de la
+     médecins spécialistes dans le secteur hospitalier privé      Sécurité sociale.
+     s’établissent à 1,8 milliard d’euros en 2025 (fiches 4 et
+     9).
+
+
+
+     98                  Les dépenses de santé en 2025 > Édition 2026 > Drees
+
+===== Page 6 du PDF =====
+                                                                              Les soins des médecins spécialistes                  12
+
+
+
+
+ Tableau 4 Effectifs des médecins spécialistes (hors médecins généralistes et hors
+salariés hospitaliers exclusifs) par mode d’exercice, au 1 er janvier
+                                                                                                     Évolution      Structure
+                                   2015       2021        2022       2023       2024       2025        2025           2025
+                                                                                                      (en %)         (en %)
+ Ensemble                         73 600     77 000      77 400     78 600     80 600     81 800       +1,4           100,0
+ Libéraux                         44 800     42 900      43 100     43 700     44 400     44 900       +1,2            54,9
+ Mixtes                           15 900     19 100      19 000     19 100     19 800     20 100       +1,3            24,5
+ Salariés hors hospitaliers       12 800     15 000      15 300     15 800     16 500     16 800       +2,3            20,6
+Note > Pour plus d'informations sur les effectifs hospitaliers, voir la fiche 10. Les effectifs comprennent les radiologues, les
+anatomo-cytopathologistes, les directeurs de laboratoire, les stomatologues et les spécialistes en chirurgie maxillo-faciale.
+Champ > France entière.
+Source > ASIP-Santé RPPS, calculs Drees.
+
+
+
+ Graphique 4 Part des dépassements dans les honoraires des médecins spécialistes
+en ville (hors médecins généralistes)
+
+      En %
+45
+
+40
+                                                              Cabinets libéraux secteur 2 hors Optam
+35
+
+30
+
+25
+                                                     Cabinets libéraux secteur 2 signataires de l’Optam
+20
+
+15
+                       Ensemble
+10
+
+  5                                                   Centres de santé et cabinets libéraux secteur 1
+
+  0
+      2010 2011 2012 2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023 2024 2025
+Note > Les dépassements ne sont pas ventilables par secteur avant 2021.
+Lecture > En 2025, la part des dépassements dans les honoraires des médecins spécialistes en ville s'établit à 19,0 %. Les
+dépassements représentent 21,3 % des honoraires des médecins spécialistes conventionnés en secteur 2, signataires de
+l'Optam et exerçant en cabinet libéral, et 41,3 % des honoraires des médecins non conventionnés à l'Optam.
+Source > Drees, comptes de la santé.
+
+                                                                  À l’inverse, les médecins spécialisés en chirurgie
+La part des dépassements d’honoraires                             et les gynécologues ont les taux de dépassements
+pratiqués dépend de la spécialité exercée                         les plus élevés : 38,6 % pour les spécialistes en
+Les radiothérapeutes sont la spécialité pratiquant le             chirurgie plastique reconstructrice, 35,1 % pour les
+moins le dépassement d’honoraires : 1,1 % au glo-                 neurochirurgiens, 30,6 % pour les spécialistes en
+bal (tableau 5). La plupart de ces praticiens sont en             chirurgie orthopédique, 30,2 % pour les gynéco-
+secteur 1 : 80 % de leurs soins sont effectués en ca-             logues. Pour ces spécialités, 80 % de leur activité
+binet libéral en secteur 1.                                       est réalisée en cabinet libéral en secteur 2 (88 %
+                                                                  en moyenne pour les chirurgiens).
+
+
+
+
+                                       Les dépenses de santé en 2025 > Édition 2026 > Drees                                 99
+
+===== Page 7 du PDF =====
+12      Les soins des médecins spécialistes
+
+
+
+
+      Tableau 5 Part des dépassements dans les honoraires des médecins spécialistes
+     en ville (hors médecins généralistes) par famille de spécialités en 2025
+                                                                                                                       En %
+                                                       Centres de santé   Cabinets libéraux
+                                                                                              Cabinets libéraux
+                                                         et cabinets          secteur 2
+                                                                                                 secteur 2         Ensemble
+                                                           libéraux        signataires de
+                                                                                                hors Optam
+                                                          secteur 1            l’Optam
+      Spécialités de « médecine »                             1,6                18,7               41,9             15,7
+      Anesthésie, réanimation                                 3,0                26,9               36,4             24,7
+      chirurgicale et réanimation médicale
+      Pathologie cardio-vasculaire                           1,1                15,0                35,7             8,7
+      et médecine vasculaire
+      Dermato-vénérologie                                    4,4                20,5                42,6             22,7
+      Gastro-entérologien et hépatologie                     1,4                13,5                32,5             13,4
+      Pédiatrie et psychiatrie                               1,7                21,5                47,4             20,4
+      de l’enfant et de l'adolescent
+      Pneumologie                                            0,6                14,3                32,9             6,6
+      Rhumatologie                                           2,1                21,2                39,8             21,7
+      Psychiatrie et neuropsychiatrie                        2,0                23,5                50,3             22,4
+      Neurologie                                             0,7                 8,6                37,0             8,9
+      Néphrologie, oncologie médicale                        1,4                20,3                53,6             8,0
+      et médecine d'urgence
+      Endocrinologie et métabolisme                          1,6                17,7                39,9             19,0
+      Autres spécialités de « médecine »1                    1,0                21,3                42,5             17,1
+      Spécialités de « chirurgie »                           3,7                23,3                41,6             28,6
+      Chirurgie générale et infantile                        3,2                21,8                40,1             23,8
+      Neurochirurgie                                         3,3                26,8                45,3             35,1
+      Chirurgies urologique, viscérale et digestive          3,2                22,8                40,0             26,6
+      Chirurgie orthopédique et traumatologie                4,6                24,9                40,7             30,6
+      Chirurgie plastique reconstructrice                    6,4                34,6                47,7             38,6
+      et esthétique
+      Chirurgies vasculaire, thoracique                      0,9                11,2                34,0             11,8
+      et cardio-vasculaire
+      Spécialités de « plateaux techniques »                 0,0                 3,8                18,0             1,1
+      Oncologie radiothérapeute et radiothérapie             0,0                 3,8                18,0             1,1
+      Spécialités « médico-chirurgicales »                   2,2                26,9                40,9             26,7
+      Oto-rhino-laryngologie                                 2,1                20,2                34,7             21,2
+      Ophtalmologie                                          1,9                28,7                39,7             26,5
+      Gynécologie obstétrique et médicale                    3,2                27,0                48,3             30,2
+      Ensemble des médecins spécialistes                     1,4                21,3                41,3             19,0
+      (hors médecins généralistes)
+     1. Les autres spécialités de « médecine » regroupent la médecine interne, la médecine physique et de réadaptation, la
+     médecine génétique, la médecine des maladies infectieuses et tropicales, la gériatrie, l'hématologie et l'allergologie.
+     Source > Drees, comptes de la santé.
+
+
+
+     Tableau 6 Financement des soins de médecins spécialistes (hors médecins
+     généralistes) en 2025
+                                                         Dépenses (en millions d’euros)              Part (en %)
+      Sécurité sociale                                              7 951                               67,5
+      Administrations publiques centrales et locales                  35                                 0,3
+      Organismes complémentaires                                    2 349                               19,9
+      Ménages                                                       1 450                               12,3
+      Ensemble                                                      11 784                             100,0
+     Source > Drees, comptes de la santé.
+
+
+
+
+     100                 Les dépenses de santé en 2025 > Édition 2026 > Drees

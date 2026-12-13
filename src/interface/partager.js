@@ -41,8 +41,10 @@ export function descriptionVue(app) {
   const f = vue && vue.filtre ? ' · vue filtrée (' + libelleFiltres(M, filtresActifs(M, S), vue.entite ? vue.entite.label : '') + (S.isoler && S.detailler ? ', détaillé' : '') + ', ' + fmt(app.graph.total) + ')' : '';
   const ent = vue && vue.entite && !vue.filtres.entite ? ' · centré sur « ' + vue.entite.label + ' »' : '';
   const comp = app.comparaison ? ` · comparé à ${app.comparaison.annee} (${legendeTexte(app.habillageEcart())})` : '';
+  // médecins par secteur conventionnel (version 0.53.0)
+  const sec = vue && vue.opts && vue.opts.secteurs ? ' · médecins par secteur conventionnel (estimation)' : '';
   if (S.perimetre === 'pathologies') return `${M.PERIMETRES.pathologies.nom_complet} ${app.anneeVue()}${comp}${f}${ent}`;
-  return `${M.PERIMETRES[S.perimetre].libelle} ${S.year}${M.YEARS[S.year] && M.YEARS[S.year].provisoire ? ' (données provisoires)' : ''}${comp}${f}${ent}`;
+  return `${M.PERIMETRES[S.perimetre].libelle} ${S.year}${M.YEARS[S.year] && M.YEARS[S.year].provisoire ? ' (données provisoires)' : ''}${comp}${f}${sec}${ent}`;
 }
 // Réglages de la vue pour l'onglet « Lisez-moi » du classeur.
 function reglagesLisibles(app) {
@@ -51,9 +53,10 @@ function reglagesLisibles(app) {
   const mode = modesCouleur(S.perimetre).find(m => m.id === S.colorMode);
   const lignes = [['Niveau de détail', details.length ? 'détaillé : ' + details.join(', ') : 'agrégé'], ['Couleurs', app.comparaison ? `croissance comparée à celle du total depuis ${app.comparaison.annee} (${legendeTexte(app.habillageEcart())})` : mode ? mode.desc : S.colorMode]];
   if (S.entite) {
-    const n = app.graph && app.graph.nodes[S.entite];
+    const n = (app.graph && app.graph.nodes[S.entite]) || (app.vue && app.vue.entite);
     lignes.push([S.isoler ? 'Zoom sur' : 'Bloc sélectionné', n ? n.label : S.entite]);
   }
+  if (app.vue && app.vue.opts && app.vue.opts.secteurs) lignes.push(['Médecins par secteur conventionnel', 'oui : secteur 1, secteur 2 Optam, secteur 2 hors Optam (ventilation estimée)']);
   if (S.profession) { const pr = M.PROFESSIONS.find(x => x.id === S.profession); lignes.push(['Profession', pr ? pr.label : S.profession]); }
   return lignes;
 }
@@ -95,7 +98,7 @@ export async function exporterImage(app, format) {
     const S = app.state, P = app.palette(), site = app.props.donnees.site, D = app.props.donnees;
     const legende = S.perimetre === 'pathologies'
       ? `${ligneSourcesPathologies(D, app.anneeVue())} · ${location.href}`
-      : `${ligneSources(D, 4).texte} (voir «\u00a0Sources et méthodes\u00a0»)\u00a0; découpage de travail estimé (nœuds hachurés) · ${location.href}`;
+      : `${ligneSources(D, 4).texte} (voir «\u00a0Sources et méthodes\u00a0»)\u00a0; découpage de travail estimé (nœuds hachurés)${app.vue && app.vue.opts && app.vue.opts.secteurs ? '\u00a0; médecins par secteur conventionnel\u00a0: ventilation estimée' : ''} · ${location.href}`;
     const signature = `© ${D.textes.pied_de_page.signature} · version ${site.version} · mise à jour le ${dateLongue(site.mise_a_jour)} · licence CC BY-SA 4.0`;
     const image = await svgAutonome(svg, { titre: TITRE_SITE, sousTitre: descriptionVue(app), legende, signature, fond: P.bg, encre: P.muted, encreTitre: P.ink });
     if (format === 'svg') telecharger(image.texte, nomFichier(app, 'svg'), 'image/svg+xml');

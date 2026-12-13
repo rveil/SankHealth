@@ -73,6 +73,154 @@ en valeur et en prix. Elle ne mesure pas directement
 
 88                      Les dépenses de santé en 2025 > Édition 2026 > Drees
 
+===== Page 2 du PDF =====
+                                                                      Les soins des médecins généralistes             11
+
+
+
+
+ Graphique 1 Décomposition de l'évolution des soins de médecins généralistes entre
+volume et prix
+                                         Volume            Prix          Valeur
+      En %
+14
+
+12
+
+10
+
+  8
+
+  6
+
+  4
+
+  2
+
+  0
+
+ -2
+
+ -4
+
+ -6
+      2011 2012 2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023 2024 2025
+
+Note > Les dépenses de soins de médecins généralistes augmentent de 6,0 % en 2025. Cette hausse se décompose en une
+baisse de 5,5 % du volume de soins et une hausse de 12,2 % du prix des soins.
+Sources > Drees, comptes de la santé ; Insee pour les indices des prix.
+
+
+
+Les soins de médecins généralistes
+en secteur 1 sont moins constitués d’actes                 Enfin, si les soins fournis à distance (téléconsulta-
+techniques que ceux en secteur 2                           tions) sont minoritaires en cabinet libéral (1 % en
+                                                           secteur 1 et 2 % en secteur 2), ils sont plus fré-
+En 2024, 91 % de la dépense de soins courants de           quents en centres de santé. En incluant les sociétés
+médecins généralistes correspond à des soins dis-          de téléconsultation, qui ne pratiquent pas d’actes
+pensés par des professionnels exerçant en cabinets         techniques ni de consultations et visites, mais uni-
+libéraux conventionnés en secteur 1, c’est-à-dire pra-     quement des téléconsultations, les téléconsultations
+tiquant leurs actes au tarif opposable, sans appliquer     représentent ainsi 28 % des soins de médecins gé-
+de dépassements d’honoraires. Les soins de méde-           néralistes en centre de santé. En excluant les socié-
+cins généralistes réalisés en centres de santé (en         tés de téléconsultation, les téléconsultations repré-
+centre de santé, les médecins doivent également obli-      sentent 12 % des soins de médecins généralistes
+gatoirement appliquer les tarifs opposables) repré-        des centres de santé, un taux qui reste significative-
+sentent 5 % de cette dépense et ceux réalisés par les      ment plus élevé qu’en cabinet libéral.
+médecins généralistes de secteur 2 représentent 4 %
+en 2024.
+                                                           Les contrats et assimilés représentent une
+                                                           part de plus en plus importante des soins
+Les médecins généralistes en secteur 1 bénéficient
+de la prise en charge par l’assurance maladie de           des médecins généralistes
+leurs cotisations d’assurance maladie, d’allocations       Les contrats et assimilés représentent 18,3 % de la
+familiales et d’une partie de leurs cotisations d’assu-    consommation de soins de médecins généralistes en
+rance vieillesse. Ce dispositif représente 6 % de la       2025, soit 2,2 milliards d’euros (tableau 2). Ces rému-
+dépense de soins de médecins généralistes en sec-          nérations ont progressé quasiment deux fois plus vite
+teur 1 (graphique 2) et 10 % de la dépense de soins        depuis 2021 (6,9 % par an en moyenne) que les ho-
+de médecins généralistes en centre de santé.               noraires (3,6 % par an en moyenne).
+
+La part des actes techniques parmi les soins des mé-       En 2025, les rémunérations sur objectifs, contrats et
+decins généralistes est relativement faible en centre      intéressement, ont augmenté de 10,3 %, notamment
+de santé et en secteur 1 (respectivement à 3 % et          avec la rémunération sur objectifs de santé publique
+5 %). Elle est plus élevée parmi les soins des méde-       (ROSP) [Assurance maladie, 2026].
+cins généralistes en secteur 2 (22 %).
+
+
+
+                                   Les dépenses de santé en 2025 > Édition 2026 > Drees                         89
+
+===== Page 3 du PDF =====
+11     Les soins des médecins généralistes
+
+
+
+
+      Graphique 2 Structure de la dépense de soins courants des médecins généralistes
+     en 2024
+                          Actes techniques                                          Consultations et visites
+                          Contrats et assimilés                                     Prise en charge des cotisations
+                          Téléconsultations
+               En %
+       100                                              2                                                      3
+                           6                                                                                   6
+          90                                            17
+                                                                                    28
+          80              19                                                                                   18
+
+          70
+                                                                                    10
+          60
+                                                                                    15
+          50                                            59
+          40              69                                                                                   67
+          30
+                                                                                    45
+          20
+          10                                            21
+          0                5                                                      3                            5
+                 Cabinets libéraux            Cabinets libéraux            Centres de santé              Ensemble
+                    secteur 1                    secteur 2
+     Note > L'année 2024 est présentée plutôt que l'année 2025 car pour la dernière année, certains contrats et assimilés ne sont
+     pas ventilables par secteur conventionnel. Les sociétés de téléconsultation sont rassemblées avec les centres de santé.
+     Source > Drees, comptes de la santé.
+
+
+
+
+     Tableau 2 Montants des contrats et assimilés des médecins généralistes
+                                                                                                             En millions d’euros
+                                                                                     2021    2022     2023         2024   2025
+      Contrats et assimilés                                                         1 693    1 823    2 010      2 078    2 208
+      Forfaits médecin traitant (dont forfait patientèle médecin traitant [FPMT])    879      889      973          958   1 014
+      Rémunérations sur objectifs, contrats et intéressement                         541      561      584          596   658
+      Permanences des soins                                                          153      165      175          184   190
+      Aide à l'embauche d'assistants médicaux                                         26      40       64           91    109
+      Structures territoriales de santé (CPTS et MSP)                                 37      61       73           95     66
+      Expérimentation d'organisations innovantes en santé                             12      32       47           52     57
+      Protocoles de coopération entre professionnels de santé                         25      37       42           47     55
+      SAS - Service d'accès aux soins                                                    1    19       33           36     39
+      Autres contrats et rémunérations assimilées                                     19      18       20           19     19
+     CPTS : Communautés professionnelles territoriales de santé. MPS : Maisons de santé pluriprofessionnelles.
+     Source > Drees, comptes de la santé.
+
+     Des effectifs de médecins généralistes                            les libéraux exclusifs (+0,2 %), les salariés exclusifs
+     stables depuis 2021                                               (hors salariés hospitaliers, c’est-à-dire des méde-
+                                                                       cins exerçant en centre de santé par exemple)
+     Au 1er janvier 2025, 83 100 médecins généralistes                 [+1,1 %] et les mixtes (qui partagent leur temps
+     (hors salariés hospitaliers exclusifs) exercent en                entre une activité libérale et une activité salariée)
+     France. L’effectif des médecins généralistes re-                  [4,2 %]. Cependant, la part des médecins généra-
+     trouve ainsi son niveau de 2021 (83 000), mais reste              listes libéraux exclusifs continue de diminuer en
+     inférieur à celui de 2015 (85 000). En 2025, pour la              2025 (67,2 % en 2025, contre 67,5 % en 2024). En
+     deuxième année consécutive, les effectifs augmen-                 effet, le nombre de médecins généralistes exerçant
+     tent, après plusieurs années de baisse.                           en mode mixte croît rapidement (+3,7 % par an en
+                                                                       moyenne depuis 2021), ce qui reflète notamment
+     Pour la première fois, en 2025, la croissance des ef-             l’attrait de ce mode d’exercice chez les jeunes diplô-
+     fectifs de médecins généralistes concerne à la fois               més.
+
+
+
+     90                 Les dépenses de santé en 2025 > Édition 2026 > Drees
+
 ===== Page 4 du PDF =====
                                                                                 Les soins des médecins généralistes                      11
 
@@ -144,3 +292,63 @@ teur 2) représentent 30,9 % de leurs honoraires en
 
 
                                          Les dépenses de santé en 2025 > Édition 2026 > Drees                                       91
+
+===== Page 5 du PDF =====
+11     Les soins des médecins généralistes
+
+
+
+
+     Graphique 3 Part des dépassements dans les honoraires des médecins généralistes
+
+              En %
+       35
+                                                                               Cabinets libéraux secteur 2
+
+       30
+
+
+       25
+
+
+       20
+
+
+       15
+
+
+       10
+
+                               Total
+          5
+
+               Centres de santé et cabinets libéraux secteur 1
+          0
+              2010 2011 2012 2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023 2024 2025
+     Note > Les dépassements ne sont pas ventilables par secteur avant 2021.
+     Source > Drees, comptes de la santé.
+
+     En 2025, la structure de financement des
+     soins de médecins généralistes est                           En 2024, la part des dépenses financées par les or-
+     presque identique à celle de 2024                            ganismes complémentaires avait augmenté de 0,3
+                                                                  point, tandis que le reste à charge des ménages
+     En 2025, la Sécurité sociale finance 78,3 % de la            avait augmenté de 1,2 point, avec notamment le
+     consommation de soins des médecins généralistes              doublement de la participation forfaitaire sur les con-
+     (tableau 5), les administrations publiques centrales         sultations et les actes médicaux au 15 mai 2024.
+     et locales (c’est-à-dire, pour les soins de médecins
+     généralistes, l’aide médicale de l’État et les soins         Au total, en 2025, la structure de financement des
+     des invalides de guerre, financés par l’État égale-          soins de médecins généralistes se stabilise, et reste
+     ment) 0,4 % et les organismes complémentaires                identique à celle de 2024 (graphique 4). Le taux de
+     14,8 %. Les 6,5 % restants (soit 0,8 milliard d’euros        reste à charge des ménages est quasiment stable
+     en 2025) sont payés directement par les ménages ;            par rapport à 2024 (-0,1 point) malgré une nouvelle
+     ils correspondent à des participations forfaitaires, à       hausse des participations forfaitaires (+15 % en
+     des dépassements d’honoraires non pris en charge             2025, après +54 % en 2024). Le taux de finance-
+     par les complémentaires, ou à des dépenses non               ment des soins de médecins généralistes par les or-
+     remboursables (soins fournis par des médecins gé-            ganismes complémentaires est également quasi-
+     néralistes non conventionnés, feuilles de soins pa-          ment stable (-0,1 point). ■
+     pier non envoyés).
+
+
+
+
+     92                Les dépenses de santé en 2025 > Édition 2026 > Drees
