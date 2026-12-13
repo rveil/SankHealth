@@ -405,11 +405,11 @@ export function rendreDiagramme(app) {
       <g opacity="0.96" aria-hidden="true">${liens}</g>
       <g>${noeuds}</g>
       <g aria-hidden="true">${accolades}</g>
-      <g>${reperesVote}</g>
       <g aria-hidden="true">${libelles}</g>
       <g aria-hidden="true">${montants}</g>
       <g aria-hidden="true">${titres}</g>
       <g>${[...entetes, ...infos].sort((a, b) => a.x - b.x).map(b => b.el)}</g>
+      ${reperesVote.length ? html`<g class="hf-reperes-vote">${reperesVote}</g>` : null}
     </g>
   </svg>`;
 }

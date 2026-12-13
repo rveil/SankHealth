@@ -7,6 +7,7 @@ import { LIBELLES_STATUT } from './statut.js';
 import { sourcesDuNoeud } from './fiches.js';
 import { elementsAffiches, colonneDe } from './export-csv.js';
 import { assemblerEcarts } from './ecarts.js';
+import { ondamVote, sousObjectifDe, posteEgalSousObjectif, CLE_TOTAL } from './ondam-vote.js';
 import { dateLongue } from './format.js';
 import { citer, TITRE, ADRESSE, LICENCES, MENTION_LICENCES } from './documentation/citation.js';
 
@@ -37,9 +38,29 @@ export function feuillesClasseur({ graphe, modele, donnees, annee, perimetre, fi
   const enteteCmp = c ? [`Montant ${c.annee} (Md€)`, `Écart ${c.annee}-${annee} (Md€, euros courants)`, `Écart ${c.annee}-${annee} (%)`] : [];
   const valeursCmp = e => (c ? [e ? arrondi(e.ref) : null, e ? arrondi(e.ecart) : null, e && e.pct != null ? Math.round(1000 * e.pct) / 1000 : null] : []);
 
-  const lignesNoeuds = [['Identifiant', 'Libellé', 'Colonne', 'Montant (Md€)', 'Année', 'Périmètre', 'Statut', 'Contrôlé le', 'Sources', ...enteteCmp]];
+  // vue ONDAM (version 0.64.0) : objectif voté et rectifié du sous-objectif de
+  // chaque nœud (total pour le financeur) ; un poste plus fin qu'un
+  // sous-objectif renvoie à son sous-objectif, sans montant propre
+  const ondam = perimetre === 'ondam';
+  const enteteVote = ondam ? ['Sous-objectif', 'ONDAM voté (Md€)', 'ONDAM rectifié (Md€)'] : [];
+  const valeursVote = n => {
+    if (!ondam) return [];
+    const so = n.kind === 'financeur' ? null : (n.so ? donnees.consommation.ondam.sous_objectifs.find(x => x.id === n.so) : sousObjectifDe(donnees, n.id));
+    const v = n.kind === 'financeur' ? ondamVote(donnees, annee) : so ? ondamVote(donnees, annee, so.id) : null;
+    const propre = n.kind === 'financeur' || (so && posteEgalSousObjectif(donnees, n.id));
+    return [so ? so.libelle : n.kind === 'financeur' ? 'ONDAM total' : '', v && propre ? v.initial.valeur : null, v && propre ? v.rectifie.valeur : null];
+  };
+  const lignesNoeuds = [['Identifiant', 'Libellé', 'Colonne', 'Montant (Md€)', 'Année', 'Périmètre', 'Statut', 'Contrôlé le', 'Sources', ...enteteCmp, ...enteteVote]];
   for (const n of noeuds) {
-    lignesNoeuds.push([n.id, n.label, colonneDe(n.col, perimetre), arrondi(n.value), annee, libPerimetre, statutDe(n.prov), controleDe(n.prov), sources(n).join(' ; '), ...valeursCmp(c && c.noeuds[n.id])]);
+    lignesNoeuds.push([n.id, n.label, colonneDe(n.col, perimetre), arrondi(n.value), annee, libPerimetre, statutDe(n.prov), controleDe(n.prov), sources(n).join(' ; '), ...valeursCmp(c && c.noeuds[n.id]), ...valeursVote(n)]);
+  }
+  // onglet « ONDAM voté » (vue ONDAM) : total et sous-objectifs, toutes les années
+  const lignesVote = [['Année', 'Identifiant', 'Libellé', 'ONDAM voté (Md€)', 'Loi (voté)', 'ONDAM rectifié (Md€)', 'Loi (rectifié)', 'ONDAM réalisé (Md€)', 'Écart réalisé − voté (Md€)', 'Écart réalisé − voté (%)', 'Écart réalisé − rectifié (Md€)', 'Écart réalisé − rectifié (%)', 'Précaution', 'Sources']];
+  if (ondam) for (const a of Object.keys(donnees.agregats.annees)) for (const cle of [CLE_TOTAL, ...donnees.consommation.ondam.sous_objectifs.map(x => x.id)]) {
+    const v = ondamVote(donnees, a, cle);
+    if (!v) continue;
+    const r1 = x => Math.round(10 * x) / 10, r3 = x => Math.round(1000 * x) / 1000;
+    lignesVote.push([v.annee, cle, v.libelle, v.initial.valeur, v.initial.loi, v.rectifie.valeur, v.rectifie.loi, v.realise.valeur, r1(v.ecartInitial.md), r3(v.ecartInitial.part), r1(v.ecartRectifie.md), r3(v.ecartRectifie.part), v.delicate || '', v.sources.join(' ; ')]);
   }
   const lignesFlux = [['Origine', 'Destination', 'Identifiant origine', 'Identifiant destination', 'Montant (Md€)', 'Année', 'Périmètre', 'Statut', 'Contrôlé le', 'Sources', ...enteteCmp]];
   for (const l of flux) {
@@ -85,7 +106,7 @@ export function feuillesClasseur({ graphe, modele, donnees, annee, perimetre, fi
     ...reglages.map(([k, v]) => [k, v]),
     ['Unité', 'Md€, euros courants ; une ligne par nœud (onglet « Nœuds ») et par flux (onglet « Flux »)'],
     ['Statuts', 'Officiel : repris d’une publication ; Calculé : dérivé de chiffres officiels par une règle explicite ; Estimation : hypothèse de l’auteur. Les nœuds hachurés du diagramme sont des estimations.'],
-    ['Onglets', 'Flux, Nœuds, Séries (montant et statut par année, nœuds de la vue), Sources (registre), Écarts (écarts et incohérences connus).'],
+    ['Onglets', 'Flux, Nœuds, Séries (montant et statut par année, nœuds de la vue), Sources (registre), Écarts (écarts et incohérences connus)' + (ondam ? ', ONDAM voté (objectif initial et rectifié, réalisé et écarts, total et sous-objectifs, toutes les années).' : '.')],
     ['Adresse de la vue', adresse],
     ['Date de l’export', date ? dateLongue(date) : ''],
     ['Version du site', site.version],
@@ -100,6 +121,7 @@ export function feuillesClasseur({ graphe, modele, donnees, annee, perimetre, fi
     { nom: 'Séries', lignes: lignesSeries },
     { nom: 'Sources', lignes: lignesSources },
     { nom: 'Écarts', lignes: lignesEcarts },
+    ...(ondam && lignesVote.length > 1 ? [{ nom: 'ONDAM voté', lignes: lignesVote }] : []),
   ];
 }
 

@@ -83,6 +83,28 @@ test('ONDAM réalisé, sous-objectifs et taux officiel : lus dans l’extrait de
   }
 });
 
+// ONDAM voté (version 0.64.0) : objectif initial et rectifié, colonnes
+// voisines (« en LFSS N », « en LFSS N+1 ») de la ligne de chaque
+// sous-objectif, dans le même tableau que le constat.
+test('ONDAM voté et rectifié : colonnes voisines de la ligne de chaque sous-objectif, dans l’extrait cité', () => {
+  const nombres = t => (t.match(/-?\d+,\d/g) || []);
+  for (const [a, y] of Object.entries(A.annees)) {
+    const f = EXTRAITS[a].ondam;
+    for (const r of [y.ondam_initial, y.ondam_rectifie]) {
+      assert.ok(r && r.reference.includes(f), `${a} : référence sans l’extrait ${f}`);
+      assert.equal(r.source, y.ondam.source, `${a} : même rapport que le constat`);
+      assert.equal(r.statut, 'officiel');
+      assert.deepEqual(Object.keys(r.valeurs), ['ondam', ...Object.keys(y.ondam_sous_objectifs.valeurs)], `${a} : mêmes clés que le réalisé`);
+    }
+    const lignes = lire(f).split('\n');
+    for (const [cle, motif] of [['ondam', /^\s*ONDAM TOTAL\s+\d/], ...Object.entries(LIGNES)]) {
+      const n = nombres(bloc(lignes, motif));
+      const ini = md(y.ondam_initial.valeurs[cle]), rec = md(y.ondam_rectifie.valeurs[cle]);
+      assert.ok(n.some((x, i) => x === ini && n[i + 1] === rec), `${a} ${cle} : ${ini} puis ${rec} attendus côte à côte (${n.join(' ')})`);
+    }
+  }
+});
+
 test('indemnités journalières : lues dans l’extrait cité (M€)', () => {
   for (const [a, y] of Object.entries(A.annees)) {
     const f = EXTRAITS[a].ij;

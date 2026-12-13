@@ -17,7 +17,7 @@ Le menu « Partager » propose « Exporter le jeu de données en JSON » : un se
 | Fichier | Contenu |
 |---|---|
 | `sources` | Registre des sources : libellé, organisme, titre, édition, adresse, dates de consultation. Chaque chiffre y renvoie par un identifiant. |
-| `agregats` | Agrégats publiés par année : CSBM, DCSi et leur financement par financeur, ONDAM réalisé et sous-objectifs. |
+| `agregats` | Agrégats publiés par année : CSBM, DCSi et leur financement par financeur, ONDAM réalisé et sous-objectifs ; depuis la version 0.64.0, ONDAM voté en loi de financement initiale (`ondam_initial`) et rectifié par la loi de financement suivante (`ondam_rectifie`), total (`ondam`) et sous-objectifs (`so_…`, mêmes clés que le réalisé), au champ de l’année tel que la Commission des comptes les présente. |
 | `consommation` | Bloc consommation (financeur → poste → offreur) : financeurs, offreurs, financement par année et par financeur, postes hors CSBM, sous-objectifs de l'ONDAM. |
 | `emploi` | Bloc emploi des ressources : destinations, profils d'emploi des offreurs, intermédiaires, clés de répartition. |
 | `organismes` | Lecture par organisme : régimes, caisses, familles d'organismes complémentaires, catégories d'établissements, dans leur champ d'origine. |

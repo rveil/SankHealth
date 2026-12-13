@@ -39,7 +39,8 @@ export function Bandeau({ app, bandeau }) {
   const choixPerimetre = ['csbm', 'ondam', 'dcsi'].map(k => ({ id: k, libelle: M.PERIMETRES[k].libelle, value: fmt(Y[k]), sub: M.PERIMETRES[k].indicateur, ctx: ligneContexte(M, D, k, S.year) }));
   // ONDAM voté (loi de financement initiale) sous le réalisé (version 0.64.0)
   const vote = ondamVote(D, S.year);
-  if (vote) choixPerimetre[1].vote = `${(D.textes.ondam_vote || {}).tuile || 'voté'} ${fmt(vote.initial.valeur)}`;
+  // une seule ligne, à la place du sous-titre, pour garder la hauteur du bandeau
+  if (vote) { choixPerimetre[1].sub = `Réalisé · ${(D.textes.ondam_vote || {}).tuile || 'voté'} ${fmt(vote.initial.valeur)}`; choixPerimetre[1].vote = true; }
   if (M.PATHOLOGIES) {
     const t = tuilePathologies(M, S.year);
     choixPerimetre.push({ id: 'pathologies', libelle: M.PERIMETRES.pathologies.libelle, value: fmt(t.valeur), sub: t.sous });
@@ -62,8 +63,7 @@ export function Bandeau({ app, bandeau }) {
         <div class="libelle"><button type="button" class="hf-puce hf-choix" aria-pressed=${S.perimetre === k.id ? 'true' : 'false'} aria-describedby=${'hf-ind-' + k.id} onClick=${() => app.choisirPerimetre(k.id)}>${k.libelle}</button>${boutonInfo(k.id, k.libelle)}</div>
         <div id=${'hf-ind-' + k.id}>
           <div class="valeur hf-num">${k.value}</div>
-          <div class="detail">${k.sub}</div>
-          ${k.vote ? html`<div class="detail hf-vote hf-num" title=${`ONDAM voté en loi de financement initiale pour ${S.year}`}>${k.vote}</div>` : null}
+          ${k.vote ? html`<div class="detail hf-vote hf-num" title=${`ONDAM réalisé (constat de la Commission des comptes) ; voté : objectif de la loi de financement de la sécurité sociale pour ${S.year}`}>${k.sub}</div>` : html`<div class="detail">${k.sub}</div>`}
           ${k.ctx ? html`<div class="detail hf-contexte hf-num" title=${k.ctx.titre}><span>${k.ctx.pib}</span><span>${k.ctx.habitant}</span><span class="hf-invisible"> (calculé${k.ctx.provisoire ? ', données provisoires' : ''})</span></div>` : null}
         </div>
       </div>`)}
