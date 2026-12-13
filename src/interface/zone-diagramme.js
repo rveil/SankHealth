@@ -7,6 +7,7 @@ import { html } from './html.js';
 import { Fiche } from './fiche.js';
 import { CarteParcours } from './parcours.js';
 import { Courbe } from './courbe.js';
+import { indicesPrix, inflationPeriode } from '../inflation.js';
 import { modesCouleur } from './volets.js';
 import { retourDeLaFiche } from './pile.js';
 import { fmt, pct, fmtEcart, pctEcart } from '../format.js';
@@ -62,11 +63,16 @@ export function BandeauComparaison({ app }) {
   const pathos = S.perimetre === 'pathologies';
   // vue ONDAM entière : écart entre constats et évolution à périmètre constant (taux officiels)
   const k = ondamConstantCompare(D, app.comparaison, S.year, { perimetre: S.perimetre, filtre: !!(app.vue && app.vue.filtre) });
+  // repère d'inflation (version 0.64.0) : inflation de la période, à côté de la croissance du total de la vue
+  const de = app.comparaison.annee, a = app.anneeVue();
+  const inflation = inflationPeriode(indicesPrix(D), de, a);
   return html`<div class="hf-bandeau hf-comparaison" role="status">
     <strong>Comparaison ${app.comparaison.annee} → ${app.anneeVue()}</strong> : ${fmt(app.graph.total)} contre ${fmt(app.comparaison.total.ref)}${app.comparaison.total.pct != null ? html` (<span class="hf-num">${fmtEcart(app.comparaison.total.ecart)}, ${pctEcart(app.comparaison.total.pct)}</span>)` : null}${k ? html` entre constats\u00a0; <span data-ondam-constant="">à périmètre constant (taux officiels de la Commission des comptes)\u00a0: <span class="hf-num">${pctEcart(k.pct)}</span> <span class=${'hf-statut ' + k.prov.statut}>${LIBELLES_STATUT[k.prov.statut]}</span></span>` : null} ; écart de chaque nœud entre parenthèses, dans le tableau des flux, la fiche et l’export CSV.
     <span class="hf-statut calcule">Calculé</span> ${pathos ? `Écarts en euros courants (sans correction de l’inflation) entre ${app.comparaison.annee} et ${app.anneeVue()}, série d’une même version de la cartographie des pathologies.` : limitesComparaison(M, D, app.comparaison, S.year)}
     <ul class="hf-legende-ecart" aria-label=${`Couleur des flux : écart avec ${app.comparaison.annee}`}>
       ${['plus', 'moins', 'comme', 'aval'].map(c => html`<li data-classe=${c}><span class="hf-trait-ecart" aria-hidden="true" style=${{ background: couleurClasse(c, app.habillageEcart()), opacity: OPACITE_ECART[c] }}></span>${LIBELLES_ECART[c]}</li>`)}
+      ${app.comparaison.total.pct != null ? html`<li data-croissance-total="">Total de la vue : <span class="hf-num">${pctEcart(app.comparaison.total.pct)}</span></li>` : null}
+      ${inflation != null ? html`<li data-inflation="" title="Indice des prix à la consommation (Insee), moyennes annuelles : repère seulement, les montants restent en euros courants.">Inflation ${de} → ${a} : <span class="hf-num">${pctEcart(inflation)}</span> (prix à la consommation, Insee)</li>` : null}
     </ul>
   </div>`;
 }
@@ -139,7 +145,7 @@ export function Scene({ app, diagramme, fiche, filtreFiche, ficheRepliee, dePeri
       ${infobulle ? html`<div class="hf-infobulle">
         <div class="nom">${infobulle.nom}</div>
         <div class="hf-num"><span class="montant">${infobulle.montant}</span> <span class="part">${infobulle.part}</span></div>
-        ${infobulle.serie ? html`<${Courbe} serie=${infobulle.serie.serie} statut=${infobulle.serie.statut} />
+        ${infobulle.serie ? html`<${Courbe} serie=${infobulle.serie.serie} statut=${infobulle.serie.statut} indices=${indicesPrix(app.props.donnees)} />
           <div class="part" data-evolution-survol="">Évolution ${infobulle.serie.serie[0].annee}-${infobulle.serie.serie.at(-1).annee}, euros courants · ${LIBELLES_STATUT[infobulle.serie.statut]}</div>` : null}
       </div>` : null}
     </div>

@@ -162,3 +162,13 @@ Dossier `secteurs/`, produit par `node outils/captures-secteurs.mjs` : cinq vues
 | `secteur-3-specialistes-du-secteur` | Zoom sur les spécialistes du secteur 2 Optam : toutes leurs spécialités dans ce secteur (niveau final). |
 | `specialite-1-specialistes` | Chemin par spécialité : zoom sur les spécialistes, case décochée. |
 | `specialite-2-ophtalmologie` | Zoom sur l'ophtalmologie : ses trois secteurs, sans case ; le secteur 2 Optam sélectionné, avec sa fiche. |
+
+# Captures — repère d'inflation (version 0.64.0)
+
+Dossier `inflation/`, produit par `node outils/captures-inflation.mjs` (échelle 2, mouvement réduit). Ordinateur 1440 × 900 ; téléphone 390 × 844.
+
+| Capture | Ce qu'elle montre |
+|---|---|
+| `fiche-evolution-1440`, `fiche-evolution-390` | Fiche des médecins libéraux, ligne « Évolution » : courbe en euros courants et ligne grise en pointillés « si la dépense avait suivi l'inflation », légende courte sous la courbe. |
+| `infobulle-1440` | Infobulle de survol du même bloc : même courbe, même repère. |
+| `comparaison-1440`, `comparaison-390` | Bandeau de la comparaison 2021 → dernière année : dans la légende, croissance du total de la vue et inflation de la période (indice des prix à la consommation, Insee). |
