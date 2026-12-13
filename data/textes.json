@@ -338,7 +338,7 @@
       },
       "ondam": {
         "nature": "Objectif voté en loi de financement · montant réalisé (Commission des comptes de la sécurité sociale)",
-        "definition": "Objectif de dépenses des régimes obligatoires de base que le Parlement vote chaque année dans la loi de financement de la sécurité sociale ; le site affiche le montant réalisé, constaté par la Commission des comptes de la sécurité sociale, et non l’objectif voté.",
+        "definition": "Objectif de dépenses des régimes obligatoires de base que le Parlement vote chaque année dans la loi de financement de la sécurité sociale ; le diagramme affiche le montant réalisé, constaté par la Commission des comptes de la sécurité sociale ; l’objectif voté et l’objectif rectifié figurent en regard.",
         "usages": "Piloter et réguler la dépense d’assurance maladie (sous-objectifs, mises en réserve, comité d’alerte) ; comparer le réalisé à l’objectif voté ; suivre la dépense du point de vue de la Sécurité sociale (branches maladie, autonomie et accidents du travail).",
         "comprend": [
           "les remboursements de soins de ville",
