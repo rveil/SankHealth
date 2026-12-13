@@ -2,6 +2,17 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.66.0 — 13 décembre 2026
+
+Repère d’inflation dans les fenêtres « i » (demande de l’auteur).
+
+- **Fenêtres « i » de la CSBM, de l’ONDAM et de la DCSi** : courbe du total 2021-2025 en euros courants (pour l’ONDAM, le réalisé), avec le repère « si la dépense avait suivi l’inflation » : pointillés gris, légende courte, nom accessible, valeur au survol. Elle est placée au-dessus du graphique propre à chaque fenêtre ; dans celle de l’ONDAM, au-dessus du tableau voté, rectifié et réalisé, inchangé.
+- **Textes** : la définition de l’ONDAM (fenêtre « i ») et la première étape du parcours « Pilotage de l’ONDAM » ne disent plus que le site n’affiche pas l’objectif voté.
+- **Arbitrages** : décisions de l’auteur sur les versions 0.64.0 (indice en ligne dans l’onglet « Séries », champ France hors Mayotte, repère masqué à l’impression, base 2025 en janvier 2027) et 0.65.0 (objectifs lus dans les tableaux de la Commission des comptes, libellé de tuile) inscrites dans `docs/arbitrages.md`.
+- **Documentation** : guide (évolution), captures.
+- **Tests** : courbe, un point par année et repère dans les trois fenêtres ; aucun débordement à 1440 et 390 px.
+- **À valider par l’auteur** : place de la courbe dans la fenêtre ONDAM (au-dessus du tableau, réalisé seul) ; les deux phrases corrigées.
+
 ## 0.65.0 — 13 décembre 2026
 
 ONDAM voté en regard du réalisé (demande de l’auteur).

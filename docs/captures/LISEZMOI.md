@@ -171,4 +171,5 @@ Dossier `inflation/`, produit par `node outils/captures-inflation.mjs` (échelle
 |---|---|
 | `fiche-evolution-1440`, `fiche-evolution-390` | Fiche des médecins libéraux, ligne « Évolution » : courbe en euros courants et ligne grise en pointillés « si la dépense avait suivi l'inflation », légende courte sous la courbe. |
 | `infobulle-1440` | Infobulle de survol du même bloc : même courbe, même repère. |
+| `fenetre-csbm-1440`, `fenetre-ondam-1440`, `fenetre-dcsi-1440` et leurs versions `-390` | Fenêtres « i » de la CSBM, de l’ONDAM et de la DCSi (version 0.66.0) : courbe du total 2021-2025 en euros courants (ONDAM : le réalisé), repère d’inflation et légende, au-dessus du graphique propre à la fenêtre. |
 | `comparaison-1440`, `comparaison-390` | Bandeau de la comparaison 2021 → dernière année : dans la légende, croissance du total de la vue et inflation de la période (indice des prix à la consommation, Insee). |

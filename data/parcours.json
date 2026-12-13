@@ -158,7 +158,7 @@
           "etat": {
             "perimetre": "ondam"
           },
-          "texte": "L’ONDAM réalisé atteint {ondam} en {annee}{provisoire}. Il se lit par sous-objectif : soins de ville, établissements de santé, établissements et services médico-sociaux, fonds d’intervention régional et autres prises en charge. Ce sont les montants constatés par la Commission des comptes de la sécurité sociale, et non l’objectif voté."
+          "texte": "L’ONDAM réalisé atteint {ondam} en {annee}{provisoire}. Il se lit par sous-objectif : soins de ville, établissements de santé, établissements et services médico-sociaux, fonds d’intervention régional et autres prises en charge. Ce sont les montants constatés par la Commission des comptes de la sécurité sociale ; l’objectif voté s’affiche sous chaque sous-objectif."
         },
         {
           "titre": "Les écarts avec la CSBM",

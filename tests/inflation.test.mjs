@@ -103,6 +103,19 @@ test('navigateur : repère sur la courbe de la fiche et de l’infobulle, inflat
         assert.ok((await li.textContent()).includes(pctEcart(I[modele.DEFAULT_YEAR] / I[2021] - 1)));
         assert.equal(await page.locator('.hf-comparaison [data-croissance-total]').count(), 1);
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0);
+        // fenêtres « i » de la CSBM, de l'ONDAM (réalisé) et de la DCSi : courbe du total et repère (version 0.66.0)
+        for (const tuile of ['csbm', 'ondam', 'dcsi']) {
+          await page.goto(env.adresse + '?panneau=info-' + tuile);
+          const bloc = page.locator(`[data-evolution-agregat="${tuile}"]`);
+          await bloc.waitFor();
+          const c = bloc.locator('.hf-courbe');
+          assert.equal(await c.locator(':scope > circle').count(), ANNEES.length, `${tuile} : un point par année`);
+          assert.equal(await c.locator('[data-repere-inflation] polyline').count(), 1, `${tuile} : repère`);
+          assert.match(await c.getAttribute('aria-label'), new RegExp(`${ANNEES[0]} : .*si la dépense avait suivi l’inflation`));
+          assert.ok(await bloc.locator('.hf-courbe-legende').isVisible());
+          const d = await page.evaluate(() => { const f = document.querySelector('.hf-fenetre'); return [document.documentElement.scrollWidth - innerWidth, f.scrollWidth - f.clientWidth]; });
+          assert.deepEqual(d, [0, 0], `${tuile} : pas de débordement`);
+        }
         assert.deepEqual(journal.erreurs, []);
         assert.deepEqual(journal.horsOrigine, []);
         await contexte.close();

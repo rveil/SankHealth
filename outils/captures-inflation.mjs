@@ -1,5 +1,6 @@
 // Captures d'écran du repère d'inflation (version 0.64.0) : courbe de la fiche
-// et de l'infobulle de survol, bandeau de la comparaison d'années, à
+// et de l'infobulle de survol, bandeau de la comparaison d'années, fenêtres « i »
+// de la CSBM, de l'ONDAM et de la DCSi (version 0.66.0), à
 // l'ordinateur (1440 × 900) et au téléphone (390 × 844).
 //
 // Usage : node outils/captures-inflation.mjs [dossier=docs/captures/inflation] [échelle=2]
@@ -51,6 +52,14 @@ try {
     await page.goto(`${adresse}?comparer=2021`);
     await page.locator('.hf-comparaison [data-inflation]').waitFor();
     await capturer(page, `comparaison-${suffixe}`, '.hf-comparaison');
+    // fenêtres « i » de la CSBM, de l'ONDAM et de la DCSi (version 0.66.0)
+    for (const tuile of ['csbm', 'ondam', 'dcsi']) {
+      await page.goto(`${adresse}?panneau=info-${tuile}`);
+      const bloc = page.locator(`[data-evolution-agregat="${tuile}"]`);
+      await bloc.waitFor();
+      await bloc.scrollIntoViewIfNeeded();
+      await capturer(page, `fenetre-${tuile}-${suffixe}`);
+    }
     // infobulle de survol (ordinateur seulement)
     if (suffixe === '1440') {
       await page.goto(adresse);
