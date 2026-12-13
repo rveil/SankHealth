@@ -2,6 +2,23 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.60.0 — 13 décembre 2026
+
+Médecins libéraux : financement de chaque spécialité mesuré (décisions de l’auteur du 13 décembre 2026).
+
+- **Part de la Sécurité sociale par spécialité** : dans le montant de chaque spécialité hors dépassements, elle suit son taux de remboursement mesuré dans Open DAMIR (cabinets libéraux ; 2021, 2024 et 2025 mesurées, 2022 et 2023 interpolées), calé pour retrouver la Sécurité sociale de l’ensemble des spécialistes. Ophtalmologie et dermatologie sont davantage financées par les complémentaires et les ménages, cardiologie moins. Totaux par financeur des offreurs inchangés.
+- **Dépassements des spécialistes** : partagés selon la part payée par les complémentaires en ville (environ la moitié selon l’année, d’après les comptes de la santé 2026, fiches 4, 9 et 12, et la méthode DREES-HCAAM), au lieu du prorata (environ deux tiers).
+- **Généralistes** : part du secteur 2 de 2021 à 2023 toujours interpolée (les éditions 2022 à 2025 des comptes de la santé ne publient pas de part annuelle par secteur).
+- **Chirurgie orthopédique** : pas de ligne d’honoraires par professionnel (aucune source publique de même définition).
+- **Sources** : agrégats Open DAMIR par spécialité (`sources/open-damir/specialites-AAAA.tsv`) ; comptes de la santé 2022 à 2026 ; HCAAM, annexe 4 du rapport d’octobre 2025. Point d’écart « financement de chaque spécialité » mis à jour ; note de méthode, § 13.
+- **Tests** : somme des spécialités égale à l’ensemble, financeur par financeur, chaque année ; taux égaux aux agrégats ; base des ménages positive.
+- **À valider par l’auteur** :
+  1. cardiologie : taux appliqué malgré une dépense Open DAMIR à 71 % de celle de la DREES (médecine vasculaire, consultations en établissement) ;
+  2. part des complémentaires appliquée aussi à l’imagerie (aucun partage publié pour l’imagerie) ;
+  3. 2022 et 2023 interpolées, à remplacer par la mesure dès que le serveur d’Open DAMIR livre les fichiers ;
+  4. taux de remboursement forfaits compris ;
+  5. pédiatrie 2025 : hausse du taux et de la part exonérée observée, non expliquée.
+
 ## 0.59.0 — 13 décembre 2026
 
 Explorer : un arbre à la fois (décision de l’auteur sur maquettes).

@@ -597,6 +597,15 @@
       "note": "Tableau 1 (soins courants des médecins spécialistes en ville, 2015 à 2025) et tableau 2 (décomposition par spécialité en 2025, colonne « Total ») : pages 1 et 3 du PDF de la fiche ; consultation du 12 décembre 2026 (médecins par secteur conventionnel) : colonnes par secteur du tableau 2, tableau 5 (part des dépassements dans les honoraires par secteur), graphique 3 et textes des pages 2, 4 et 5 ; extraits conservés dans sources/drees-fiches/ (voir LISEZMOI). Licence Ouverte 2.0 (Etalab).",
       "consultations": ["2026-12-07", "2026-12-12"]
     },
+    "drees_cns2026_f04": {
+      "libelle": "DREES — Comptes de la santé 2026, fiche 4 « Le financement de la dépense courante de santé au sens international »",
+      "organisme": "Direction de la recherche, des études, de l’évaluation et des statistiques (DREES)",
+      "titre": "Les dépenses de santé en 2025 — Édition 2026, fiche 4 : le financement de la dépense courante de santé au sens international",
+      "edition": "Les dépenses de santé en 2025, édition 2026 (septembre 2026)",
+      "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2026-09/CNS2026%20-%20Fiche%2004%20-%20Le%20financement%20de%20la%20d%C3%A9pense%20courante%20de%20sant%C3%A9%20au%20sens%20international.pdf",
+      "date_consultation": "2026-12-13",
+      "note": "Graphique 4 (décomposition de la dépense non prise en charge par les administrations publiques en 2025 : ticket modérateur, dépassements, participations forfaitaires, par poste), page 6 du PDF de la fiche, et texte de la page 5 ; extrait conservé dans sources/drees-fiches/ (voir LISEZMOI). Sert, avec le tableau 6 de la fiche 12, à la part des dépassements des spécialistes payée par les complémentaires en ville (data/secteurs.json, version 0.58.0). Licence Ouverte 2.0 (Etalab)."
+    },
     "drees_cns2026_f11": {
       "libelle": "DREES — Comptes de la santé 2026, fiche 11 « Les soins des médecins généralistes »",
       "organisme": "Direction de la recherche, des études, de l’évaluation et des statistiques (DREES)",
@@ -1138,9 +1147,9 @@
       "titre": "Open DAMIR : base complète des dépenses d’assurance maladie inter-régimes, fichiers mensuels (mois de traitement)",
       "edition": "Fichiers mensuels de janvier 2021 à décembre 2025 ; lexique du 1er juillet 2021",
       "url": "https://open-data-assurance-maladie.ameli.fr/depenses/download.php?Dir_Rep=Open_DAMIR&Annee=2024",
-      "date_consultation": "2026-12-08",
-      "consultations": ["2026-12-07", "2026-12-08"],
-      "note": "Usage confirmé par l’auteur (données ouvertes, Licence Ouverte / Etalab 2.0 ; aucune donnée du SNDS). Fichiers bruts lus en flux et non conservés ; agrégats sur les centres de santé (établissement exécutant de catégorie 2206) et les rémunérations de structure dans sources/open-damir/ (scripts, empreintes, synthèses par année ; voir LISEZMOI). Montants des remboursements traités dans l’année (mois de traitement), non de l’année de soins ; ni le type de centre, ni la part des complémentaires et des ménages n’y figurent. Rémunération des CPTS (nature 1927) aussi ventilée par année de soins, exercice de rattachement du forfait (sources/open-damir/cpts-annee-soins.tsv, version 0.36.0)."
+      "date_consultation": "2026-12-13",
+      "consultations": ["2026-12-07", "2026-12-08", "2026-12-13"],
+      "note": "Usage confirmé par l’auteur (données ouvertes, Licence Ouverte / Etalab 2.0 ; aucune donnée du SNDS). Fichiers bruts lus en flux et non conservés ; agrégats sur les centres de santé (établissement exécutant de catégorie 2206) et les rémunérations de structure dans sources/open-damir/ (scripts, empreintes, synthèses par année ; voir LISEZMOI). Montants des remboursements traités dans l’année (mois de traitement), non de l’année de soins ; ni le type de centre, ni la part des complémentaires et des ménages n’y figurent. Rémunération des CPTS (nature 1927) aussi ventilée par année de soins, exercice de rattachement du forfait (sources/open-damir/cpts-annee-soins.tsv, version 0.36.0). Consultation du 13 décembre 2026 (version 0.60.0) : agrégats des lignes des médecins par spécialité de l’exécutant, motif d’exonération, nature d’assurance et taux de remboursement (sources/open-damir/specialites-AAAA.tsv), pour le taux de remboursement de la Sécurité sociale de chaque spécialité (data/secteurs.json) ; fichiers mensuels identiques à ceux des consultations précédentes (mêmes empreintes)."
     },
     "igas_cpts_2026": {
       "libelle": "IGAS — Communautés professionnelles territoriales de santé : changer de modèle pour en améliorer l’impact (novembre 2026)",

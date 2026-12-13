@@ -27,6 +27,13 @@
 //     secteur 2 des généralistes, imagerie (radiologues et médecins
 //     nucléaires), effectifs par secteur.
 //
+//   - Open DAMIR (version 0.60.0 ; sources/open-damir/specialites-AAAA.tsv) :
+//     taux de remboursement de la Sécurité sociale par spécialité ; évolution
+//     du ticket modérateur et des dépassements des spécialistes ;
+//   - fiche 4 de la même édition (graphique 4) et tableau 6 de la fiche 12 :
+//     part des dépassements des spécialistes payée par les complémentaires en
+//     ville.
+//
 // `node outils/importer-secteurs.mjs` affiche les contrôles ;
 // `--ecrire` écrit data/secteurs.json.
 
@@ -39,6 +46,8 @@ const RACINE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const ANNEES = [2021, 2022, 2023, 2024, 2025];
 export const SECTEURS = ['s1', 's2o', 's2n'];
 export const DATE_CONTROLE = '2026-12-12';
+export const DATE_DAMIR = '2026-12-13';
+const fr = (x, n) => x.toFixed(n).replace('.', ',');
 export const F12 = 'sources/drees-fiches/cns-2026-fiche12-extrait.txt';
 export const F11 = 'sources/drees-fiches/cns-2026-fiche11-extrait.txt';
 const AMELI = 'sources/data-ameli/extraits/';
@@ -220,6 +229,128 @@ export const CAT_EFFECTIFS = {
 };
 
 // ---------------------------------------------------------------------------
+// Open DAMIR (version 0.60.0) : taux de remboursement de la Sécurité sociale
+// par spécialité de l'exécutant, cabinets libéraux (exécutant sans
+// établissement, ETE_CAT_SNDS 9999 ; statut libéral), année de soins égale à
+// l'année de traitement. Agrégats : sources/open-damir/specialites-AAAA.tsv
+// (agreger-specialites.awk, consolider-specialites.py).
+// ---------------------------------------------------------------------------
+export const DAMIR = a => `sources/open-damir/specialites-${a}.tsv`;
+// spécialités Open DAMIR (PSE_SPE_SNDS, 27 codes regroupés) de chaque membre ;
+// la radiothérapie n'a pas de code propre (pas de mesure) ; la chirurgie
+// orthopédique est approchée par toute la chirurgie (code 4)
+export const CODES_DAMIR = {
+  spec_ophtalmologie: ['15'], spec_cardiologie: ['3'], spec_gynecologie: ['7'], spec_psychiatrie: ['33'], spec_orl: ['11'],
+  spec_pediatrie: ['12'], spec_dermatologie: ['5'], spec_orthopedie: ['4'], spec_anesthesie: ['2'], imagerie: ['6'],
+  mg_hors_mep: ['1'], mg_mep: ['1'],
+};
+// hors champ des spécialistes des comptes de la santé : généralistes,
+// stomatologie et dentistes (soins dentaires), biologie et anatomo-cytopathologie
+// (laboratoires), non renseignée ou inconnue
+const HORS_SPE = ['1', '18', '36', '37', '38', '0', '99'];
+CODES_DAMIR['autres.ms'] = ['2', '3', '4', '5', '6', '7', '8', '9', '11', '12', '13', '14', '15', '31', '32', '33', '34', '35', '42', '80']
+  .filter(c => !Object.entries(CODES_DAMIR).some(([id, cs]) => id.startsWith('spec_') || id === 'imagerie' ? cs.includes(c) : false));
+export const APPROCHES = { spec_orthopedie: 'toute la chirurgie (code « 4 Chirurgie » d’Open DAMIR, qui ne détaille pas la chirurgie orthopédique)' };
+export function lireDamir(a) {
+  const [tete, ...lignes] = lire(DAMIR(a)).trim().split('\n');
+  const cols = tete.split('\t');
+  return lignes.map(l => { const v = l.split('\t'); return Object.fromEntries(cols.map((c, i) => [c, i >= 7 ? Number(v[i]) : v[i]])); });
+}
+// agrégats d'un ensemble de codes : base, dépassements, dépense, remboursements
+// de la Sécurité sociale (régimes de base et C2S ; AME et part complémentaire
+// de l'ACS retirées), base remboursée à 100 %
+export function damir(L, a, codes, { groupes = ['ville'], statuts = ['1'] } = {}) {
+  const r = { base: 0, depassement: 0, depense: 0, securite_sociale: 0, base_100: 0, base_ald: 0 };
+  for (const l of L) {
+    if (l.soins !== String(a) || !groupes.includes(l.groupe_ete) || !codes.includes(l.PSE_SPE_SNDS)) continue;
+    if (l.groupe_ete !== 'cds' && !statuts.includes(l.PSE_STJ_SNDS)) continue;
+    r.base += l.base; r.depassement += l.depassement; r.depense += l.depense;
+    r.securite_sociale += l.rembourse_amo + l.rembourse_c2s - l.rembourse_ame - l.part_oc_acs;
+    if (l.PRS_REM_TAU === '100') r.base_100 += l.base;
+    if (['41', '42', '43', '44', '45', '46'].includes(l.EXO_MTF)) r.base_ald += l.base;
+  }
+  return r;
+}
+// années dont les agrégats Open DAMIR sont dans le dépôt ; les autres sont
+// interpolées entre les années mesurées qui les encadrent (statut estimé)
+export const anneesDamir = () => ANNEES.filter(a => fs.existsSync(path.join(RACINE, DAMIR(a))));
+// contrôle : dépense des cabinets libéraux d'Open DAMIR rapportée à celle de la
+// DREES (fiche 12, tableau 2, 2025, trois secteurs) ; hors de [0,8 ; 1,2],
+// la spécialité est signalée (note de méthode, point d'écart)
+export function controleDamir(R = remboursements()) {
+  const r = {};
+  for (const id of Object.keys(CODES_DAMIR)) if (TABLEAU2[id]) r[id] = R[id][2025].depense / 1e6 / (TABLEAU2[id].v[0] + TABLEAU2[id].v[1] + TABLEAU2[id].v[2]);
+  return r;
+}
+export function remboursements() {
+  const res = {};
+  const mesurees = anneesDamir();
+  for (const a of mesurees) {
+    const L = lireDamir(a);
+    for (const [id, codes] of Object.entries(CODES_DAMIR)) {
+      const x = damir(L, a, codes);
+      (res[id] = res[id] || {})[a] = { ...x, taux_securite_sociale: x.securite_sociale / x.base, part_exoneree: x.base_100 / x.base, part_ald: x.base_ald / x.base };
+    }
+    // ensemble des spécialistes du champ des comptes de la santé (cabinets
+    // libéraux et centres de santé) : ticket modérateur et participations
+    // (base − Sécurité sociale), pour la part des complémentaires
+    const spe = [...new Set(Object.entries(CODES_DAMIR).filter(([id]) => id !== 'imagerie' && !id.startsWith('mg')).flatMap(([, c]) => c))].filter(c => c !== '6');
+    const x = damir(L, a, spe, { groupes: ['ville', 'cds'] });
+    (res.ensemble_spe = res.ensemble_spe || {})[a] = { ...x, reste: x.base - x.securite_sociale };
+  }
+  for (const a of ANNEES.filter(a => !mesurees.includes(a))) {
+    const av = Math.max(...mesurees.filter(b => b < a)), ap = Math.min(...mesurees.filter(b => b > a));
+    if (!isFinite(av) || !isFinite(ap)) throw new Error(`Open DAMIR : ${a} ni mesurée ni encadrée`);
+    const t = (a - av) / (ap - av);
+    for (const id of Object.keys(res)) res[id][a] = { ...Object.fromEntries(Object.keys(res[id][av]).map(k => [k, res[id][av][k] + t * (res[id][ap][k] - res[id][av][k])])), interpolee: [av, ap] };
+  }
+  return res;
+}
+
+// Part des dépassements des spécialistes payée par les complémentaires, en
+// ville seulement (version 0.60.0). Méthode de la DREES et du HCAAM (rapport
+// d'octobre 2025, annexe 4) : les complémentaires paient d'abord le ticket
+// modérateur, puis les dépassements ; elles ne paient ni participations
+// forfaitaires ni franchises. Part = (complémentaires − ticket modérateur) ÷
+// dépassements, sur le champ des soins de spécialistes en ville (cabinets et
+// centres de santé, radiologues exclus).
+//   - 2025 : comptes de la santé, édition 2026 : complémentaires (fiche 12,
+//     tableau 6), ticket modérateur et dépassements (fiche 4, graphique 4 ;
+//     fiche 12, texte) ;
+//   - 2021 à 2024 : complémentaires du jeu cns_financement (même édition) ;
+//     ticket modérateur et dépassements de 2025 ramenés à l'année par leur
+//     évolution dans Open DAMIR (base moins remboursement de la Sécurité
+//     sociale ; dépassements), même champ.
+export const F04 = 'sources/drees-fiches/cns-2026-fiche04-extrait.txt';
+export const TEXTES_OC = {
+  // fiche 4, p. 6 : graphique 4, « Soins de médecins spécialistes » : ticket
+  // modérateur 1,3 ; dépassements 2,1 ; total 3,8 (Md€, 2025)
+  tm_dep_2025: { fichier: F04, page: 6, motif: /Soins de médecins spécialistes\s+1,3\s+2,1\s+3,8/, tm: 1.3, dep: 2.1, total: 3.8 },
+  // fiche 12, p. 5 : « dépassements … en ville sont de 2,1 milliards d’euros en 2025 »
+  dep_2025: { fichier: F12, page: 5, motif: /en ville sont de 2,1 milliards d’euros en 2025/, v: 2.1 },
+  // fiche 12, p. 7 : tableau 6, complémentaires 2 349 M€, ménages 1 450 M€ (2025)
+  oc_2025: { fichier: F12, page: 7, motif: /Organismes complémentaires\s+2 349\s+19,9/, v: 2349 },
+  menages_2025: { fichier: F12, page: 7, motif: /Ménages\s+1 450\s+12,3/, v: 1450 },
+};
+const CNS = 'sources/drees/cns_financement-2021-2025.csv';
+export function complementairesVille() {
+  const r = {};
+  for (const l of csv(CNS)) if (l.poste === 'p21120_p21412' && ['f200', 'f300'].includes(l.financeur)) (r[l.annee] = r[l.annee] || {})[l.financeur] = Number(l.montant) / 1e9;
+  return r;
+}
+export function partComplementaires(R = remboursements()) {
+  const T = TEXTES_OC, cns = complementairesVille(), e = R.ensemble_spe;
+  const res = {};
+  for (const a of ANNEES) {
+    const tm = T.tm_dep_2025.tm * e[a].reste / e[2025].reste;
+    const dep = T.dep_2025.v * e[a].depassement / e[2025].depassement;
+    const oc = cns[a].f200, men = cns[a].f300;
+    res[a] = { oc, menages: men, tm, dep, part: (oc - tm) / dep };
+  }
+  return res;
+}
+
+// ---------------------------------------------------------------------------
 // Calcul
 // ---------------------------------------------------------------------------
 const SPECIALITES = Object.keys(TABLEAU2).filter(k => k !== 'total');
@@ -366,6 +497,29 @@ function construireBrut() {
       },
     };
   }
+  // taux de remboursement de la Sécurité sociale (Open DAMIR, version 0.60.0)
+  const R = remboursements();
+  for (const [id, codes] of Object.entries(CODES_DAMIR)) {
+    // spécialité approchée (chirurgie orthopédique : toute la chirurgie, deux
+    // fois le montant de la DREES) : taux non appliqué, part de l'offreur
+    if (!noeuds[id] || APPROCHES[id]) continue;
+    noeuds[id].remboursement = ANNEES.map(a => ({
+      valeurs: { taux_securite_sociale: arrondi(R[id][a].taux_securite_sociale), part_exoneree: arrondi(R[id][a].part_exoneree) },
+      unite: 'part', annee: a, statut: R[id][a].interpolee ? 'estime' : 'calcule', source: 'open_damir',
+      reference: R[id][a].interpolee ? `Open DAMIR, interpolation entre ${R[id][a].interpolee.join(' et ')} (agrégats conservés dans sources/open-damir/specialites-AAAA.tsv, voir LISEZMOI) ; spécialité${codes.length > 1 ? 's' : ''} ${codes.join(', ')} (PSE_SPE_SNDS).` : `Open DAMIR, fichiers mensuels de ${a} (mois de traitement), soins de ${a} ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité${codes.length > 1 ? 's' : ''} ${codes.join(', ')} (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-${a}.tsv (voir LISEZMOI).`,
+      date_controle: DATE_DAMIR,
+      methode: `${R[id][a].interpolee ? `Interpolation linéaire entre ${R[id][a].interpolee.join(' et ')}, années mesurées les plus proches. ` : ''}Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %.${id.startsWith('mg') ? ' Open DAMIR ne distingue pas les médecins à expertise particulière : même taux pour les deux types.' : ''}`,
+    }));
+  }
+  const P = partComplementaires(R);
+  const depassementsComplementaires = {
+    ms: ANNEES.map(a => ({
+      valeur: arrondi(P[a].part), unite: 'part', annee: a, statut: 'estime', source: 'drees_cns2026_f04',
+      reference: 'DREES, Les dépenses de santé en 2025 (édition 2026) : fiche 4, graphique 4 (p. 6 du PDF de la fiche : ticket modérateur et dépassements des soins de médecins spécialistes, 2025) ; fiche 12, texte (p. 5 : dépassements en ville, 2,1 Md€) et tableau 6 (p. 7 : complémentaires et ménages) ; jeu « cns_financement » (poste p21120_p21412, financeur f200, 2021 à 2024) ; Open DAMIR (évolution du ticket modérateur et des dépassements). Extraits conservés dans sources/drees-fiches/ et sources/drees/ ; agrégats dans sources/open-damir/specialites-AAAA.tsv.',
+      date_controle: DATE_DAMIR,
+      methode: `Part des dépassements des spécialistes en ville payée par les complémentaires : (financement des complémentaires − ticket modérateur) ÷ dépassements, les complémentaires payant d’abord le ticket modérateur (méthode de la DREES et du HCAAM, rapport d’octobre 2025, annexe 4). ${a === 2025 ? 'Valeurs publiées pour 2025' : 'Complémentaires de l’année (comptes de la santé) ; ticket modérateur et dépassements de 2025 ramenés à l’année par leur évolution dans Open DAMIR'} : complémentaires ${fr(P[a].oc, 2)} Md€, ticket modérateur ${fr(P[a].tm, 2)} Md€, dépassements ${fr(P[a].dep, 2)} Md€. Champ : soins de spécialistes en ville (cabinets et centres de santé), radiologues exclus ; appliquée aussi à l’imagerie, dont les comptes de la santé ne séparent pas complémentaires et ménages (hypothèse).`,
+    })),
+  };
   const effectifsNoeuds = {};
   for (const [id, cats] of Object.entries(CAT_EFFECTIFS)) {
     effectifsNoeuds[id] = ANNEES.map(a => {
@@ -391,6 +545,8 @@ function construireBrut() {
     // nœuds qui peuvent être ventilés (le zoom propose la case) : familles, types, membres
     zooms: ['agg_med', 'mg', 'ms'],
     noeuds,
+    // part des dépassements payée par les complémentaires, par offreur (version 0.60.0)
+    depassements_complementaires: depassementsComplementaires,
     effectifs: effectifsNoeuds,
     // montants des cabinets libéraux publiés par la DREES (somme des trois
     // secteurs) : l'écart avec le nœud est affiché dans la fiche, jamais réparti

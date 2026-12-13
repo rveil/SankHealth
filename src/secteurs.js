@@ -17,7 +17,8 @@
 //     somme de ses membres, « Autres » compris ;
 //   - financeurs : les dépassements d'honoraires de chaque secteur (part des
 //     dépassements dans son montant) sont payés par les complémentaires et
-//     les ménages, au prorata de leur financement du membre ; la prise en
+//     les ménages, selon la part des complémentaires en ville (spécialistes,
+//     version 0.60.0) ou au prorata de leur financement du membre ; la prise en
 //     charge des cotisations (Sécurité sociale) va au seul secteur 1 ; le
 //     reste du financement de chaque financeur (sa « base », dépassements et
 //     cotisations retirés) est partagé entre les secteurs au prorata de leur
@@ -105,7 +106,10 @@ export function creerSecteurs(donnees, M) {
 
   const enregistrement = (liste, annee) => (liste || []).find(e => e.annee === +annee) || null;
 
-  // Financement propre des membres d'un offreur ventilé (version 0.57.0) :
+  // Financement propre des membres d'un offreur ventilé (version 0.57.0 ;
+  // version 0.60.0 : part de la Sécurité sociale selon le taux de
+  // remboursement mesuré dans Open DAMIR, dépassements partagés selon la part
+  // des complémentaires en ville ; voir le corps de la fonction) :
   // chaque membre (spécialité, imagerie, « Autres », généralistes hors MEP et
   // MEP) reçoit sa répartition entre financeurs, tirée de ses dépassements,
   // au lieu de celle de l'offreur. Dépassements du membre : somme, sur les
@@ -129,20 +133,59 @@ export function creerSecteurs(donnees, M) {
       dep[m.id] = IDS.reduce((x, s) => x + rd.valeurs[s] * rp.valeurs[s] / tp, 0) * m.k * mP;
     }
     const dP = somme(dep);
-    const payeurs = PAYEURS_DEPASSEMENTS.reduce((x, c) => x + (fp[c] || 0), 0);
-    if (!(dP <= payeurs) || !(payeurs > 0)) return null;
-    const base = Object.fromEntries(Object.entries(fp).map(([c, v]) => [c, v - (PAYEURS_DEPASSEMENTS.includes(c) ? dP * v / payeurs : 0)]));
+    // partage des dépassements entre complémentaires et ménages (version 0.60.0 :
+    // part des complémentaires en ville, data/secteurs.json ; sinon prorata)
+    const sh = partageDepassements(parentId, annee, fp);
+    const base = Object.fromEntries(Object.entries(fp).map(([c, v]) => [c, v - (sh[c] || 0) * dP]));
+    if (!PAYEURS_DEPASSEMENTS.every(c => base[c] >= 0)) return null;
     const tb = somme(base);
+    if (!(tb > 0)) return null;
+    // part de la Sécurité sociale dans la base de chaque membre (version 0.60.0) :
+    // taux de remboursement mesuré dans Open DAMIR (spécialité de l'exécutant,
+    // cabinets libéraux), multiplié par un coefficient commun qui retrouve la
+    // Sécurité sociale de l'offreur ; membre sans mesure : part de l'offreur.
+    // Les autres financeurs publics suivent la base ; complémentaires et ménages
+    // reçoivent le reste, au prorata de leur base dans l'offreur.
+    const SS = PAYEUR_COTISATIONS;
+    const autresPublics = Object.keys(fp).filter(c => c !== SS && !PAYEURS_DEPASSEMENTS.includes(c));
+    const sP = (base[SS] || 0) / tb;
+    const taux = {};
+    for (const m of membres) { const r = tauxRemboursement(m.id, annee); taux[m.id] = r ? r.valeurs.taux_securite_sociale : null; }
+    const mesures = membres.filter(m => taux[m.id] != null);
+    const baseM = id => { const m = membres.find(x => x.id === id); return m.k * mP - dep[id]; };
+    const horsMesure = membres.filter(m => taux[m.id] == null).reduce((x, m) => x + baseM(m.id) * sP, 0);
+    const pondere = mesures.reduce((x, m) => x + baseM(m.id) * taux[m.id], 0);
+    const kappa = mesures.length && pondere > 0 ? ((base[SS] || 0) - horsMesure) / pondere : null;
+    const restePayeurs = PAYEURS_DEPASSEMENTS.reduce((x, c) => x + base[c], 0);
     const r = {};
     for (const m of membres) {
-      const mm = m.k * mP, dm = dep[m.id];
-      const financement = Object.fromEntries(Object.keys(fp).map(c => [c, (mm - dm) * (tb ? base[c] / tb : 0) + (PAYEURS_DEPASSEMENTS.includes(c) ? dm * fp[c] / payeurs : 0)]));
+      const mm = m.k * mP, dm = dep[m.id], bm = mm - dm;
+      const s = kappa != null && taux[m.id] != null ? taux[m.id] * kappa : sP;
+      const financement = {};
+      financement[SS] = bm * s;
+      for (const c of autresPublics) financement[c] = bm * base[c] / tb;
+      const reste = bm - financement[SS] - autresPublics.reduce((x, c) => x + financement[c], 0);
+      for (const c of PAYEURS_DEPASSEMENTS) financement[c] = (restePayeurs ? reste * base[c] / restePayeurs : 0) + dm * (sh[c] || 0);
+      for (const c of Object.keys(fp)) if (!(c in financement)) financement[c] = 0;
       r[m.id] = {
         financement,
-        methode: `Financement par financeur estimé (version 0.57.0) : les dépassements d’honoraires du membre (ses trois secteurs conventionnels, ${pctTexte(dm / mm)} de son montant) sont payés par les complémentaires et les ménages, au prorata de leur financement de l’offreur ; le reste suit la répartition de l’offreur hors dépassements. La somme des membres égale l’offreur, financeur par financeur.`,
+        methode: `Financement par financeur estimé (version 0.60.0) : ${taux[m.id] != null && kappa != null
+          ? `la part de la Sécurité sociale dans le montant du membre hors dépassements (${pctTexte(s)}) suit son taux de remboursement mesuré dans Open DAMIR (${pctTexte(taux[m.id])} de la base de remboursement), ramené au champ de l’offreur par un coefficient commun à ses membres`
+          : `la part de la Sécurité sociale dans le montant du membre hors dépassements est celle de l’offreur (${pctTexte(s)}), faute de mesure propre dans Open DAMIR`} ; complémentaires et ménages paient le reste, au prorata de leur financement de l’offreur hors dépassements. Les dépassements d’honoraires du membre (${pctTexte(dm / mm)} de son montant) sont partagés entre complémentaires (${pctTexte(sh.amc || 0)}) et ménages (${pctTexte(sh.menages || 0)}) ${partageMesure(parentId, annee) ? 'selon la part prise en charge par les complémentaires en ville, estimée d’après les comptes de la santé' : 'au prorata de leur financement de l’offreur'}. La somme des membres égale l’offreur, financeur par financeur.`,
       };
     }
     return r;
+  }
+  // taux de remboursement d'un membre (Open DAMIR), ou null
+  const tauxRemboursement = (id, annee) => enregistrement(D.noeuds[id] && D.noeuds[id].remboursement, annee);
+  // part des complémentaires dans les dépassements d'un offreur (ville), ou null
+  const partageMesure = (offreur, annee) => enregistrement(D.depassements_complementaires && D.depassements_complementaires[offreur], annee);
+  // partage des dépassements entre payeurs : mesuré, sinon au prorata de f
+  function partageDepassements(offreur, annee, f) {
+    const r = partageMesure(offreur, annee);
+    if (r) return { amc: r.valeur, menages: 1 - r.valeur };
+    const payeurs = PAYEURS_DEPASSEMENTS.reduce((x, c) => x + (f[c] || 0), 0);
+    return Object.fromEntries(PAYEURS_DEPASSEMENTS.map(c => [c, payeurs ? (f[c] || 0) / payeurs : 0]));
   }
   const pctTexte = x => (100 * x).toFixed(1).replace('.', ',') + '\u00a0%';
 
@@ -157,10 +200,10 @@ export function creerSecteurs(donnees, M) {
     const tp = IDS.reduce((x, s) => x + rp.valeurs[s], 0);
     const montant = Object.fromEntries(IDS.map(s => [s, rp.valeurs[s] / tp * m]));
     let dep = Object.fromEntries(IDS.map(s => [s, rd.valeurs[s] * montant[s]]));
-    const payeurs = PAYEURS_DEPASSEMENTS.reduce((s, c) => s + (f[c] || 0), 0);
-    // dépassements au plus égaux à ce que paient complémentaires et ménages (contrôle)
+    const sh = partageDepassements(N.estMembre(id) ? N.membre(id).parent : id, annee, f);
+    // dépassements au plus égaux à ce que paie chacun des deux payeurs (contrôle)
     const dTot = somme(dep);
-    const plafond = dTot > payeurs ? payeurs / dTot : 1;
+    const plafond = Math.min(1, ...PAYEURS_DEPASSEMENTS.filter(c => sh[c] > 0).map(c => (f[c] || 0) / (sh[c] * dTot || 1e-300)));
     if (plafond < 1) dep = Object.fromEntries(IDS.map(s => [s, dep[s] * plafond]));
     const D2 = somme(dep);
     const cot = Math.min(rc ? rc.secteur_1 * m : 0, f[PAYEUR_COTISATIONS] || 0, Math.max(0, montant.s1 - dep.s1));
@@ -169,7 +212,7 @@ export function creerSecteurs(donnees, M) {
     const base = {};
     for (const [c, v] of Object.entries(f)) {
       let b = v;
-      if (PAYEURS_DEPASSEMENTS.includes(c)) b -= payeurs ? D2 * v / payeurs : 0;
+      if (PAYEURS_DEPASSEMENTS.includes(c)) b -= D2 * (sh[c] || 0);
       if (c === PAYEUR_COTISATIONS) b -= cot;
       base[c] = Math.max(0, b);
     }
@@ -179,7 +222,7 @@ export function creerSecteurs(donnees, M) {
       const bs = Math.max(0, montant[s] - dep[s] - cotS[s]);
       financement[s] = Object.fromEntries(Object.keys(f).map(c => {
         let v = tb ? bs * base[c] / tb : 0;
-        if (PAYEURS_DEPASSEMENTS.includes(c) && payeurs) v += dep[s] * f[c] / payeurs;
+        if (PAYEURS_DEPASSEMENTS.includes(c)) v += dep[s] * (sh[c] || 0);
         if (c === PAYEUR_COTISATIONS) v += cotS[s];
         return [c, v];
       }));
