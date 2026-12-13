@@ -112,9 +112,12 @@ test('navigateur : tuile, fenêtre « i », fiche et repères du diagramme (1440
         assert.ok(await reperes.count() >= 3);
         const nomVille = await page.locator('[data-repere-vote="so_ville"]').getAttribute('aria-label');
         assert.ok(nomVille.includes(md1(ondamVote(donnees, '2024', 'so_ville').initial.valeur)), nomVille);
-        // les repères ne recouvrent aucun nœud
+        // pas de trait sur le diagramme (décision de l'auteur) : la ligne de l'accolade porte « voté … »
+        assert.equal(await page.locator('[data-repere-vote] line, [data-repere-vote] path').count(), 0, 'aucun trait');
+        assert.ok(await page.locator('.hf-diagramme svg text', { hasText: /≈ .* · voté / }).count() >= 3, 'ligne « voté » des accolades');
+        // les zones de survol ne recouvrent aucun nœud
         const chevauchent = await page.evaluate(() => {
-          const r = [...document.querySelectorAll('[data-repere-vote] line')].map(e => e.getBoundingClientRect());
+          const r = [...document.querySelectorAll('[data-repere-vote] rect')].map(e => e.getBoundingClientRect());
           const n = [...document.querySelectorAll('[data-noeud] rect')].map(e => e.getBoundingClientRect());
           return r.filter(a => n.some(b => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom)).length;
         });

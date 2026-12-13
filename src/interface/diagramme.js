@@ -232,9 +232,10 @@ export function rendreDiagramme(app) {
 
   // ----- accolades : familles de destinations, ou sous-objectifs en vue ONDAM -----
   const accolades = [];
-  // repères de l'ONDAM voté (version 0.64.0) : un trait sur l'accolade de
-  // chaque sous-objectif, à la hauteur du montant voté en loi de financement
-  // initiale (proportion du réalisé dessiné) ; nom accessible et valeur au survol
+  // ONDAM voté (version 0.64.0 ; décision de l'auteur : pas de trait sur le
+  // diagramme) : la ligne de montant de chaque accolade porte « voté … » ;
+  // une zone transparente sur ses deux lignes de texte donne le nom
+  // accessible et le survol (voté, loi, réalisé)
   const reperesVote = [];
   if (isOndam) {
     const col1 = Object.values(g.nodes).filter(n => n.col === 1);
@@ -245,16 +246,11 @@ export function rendreDiagramme(app) {
       const arr = col1.filter(n => n.so === so.id);
       const v = votes[so.id];
       if (!arr.length || !v) return;
-      const y0 = Math.min(...arr.map(n => n.y)), y1 = Math.max(...arr.map(n => n.y + n.h));
-      const total = arr.reduce((t, n) => t + n.value, 0);
-      if (!(total > 0) || y1 - y0 < 6) return;
-      const yv = y0 + (y1 - y0) * v.initial.valeur / total;
+      const y0 = Math.min(...arr.map(n => n.y)), y1 = Math.max(...arr.map(n => n.y + n.h)), ym = (y0 + y1) / 2;
       const nom = `${nomRepere} (${v.initial.loi}), ${so.libelle} : ${md1(v.initial.valeur)} ; réalisé : ${md1(v.realise.valeur)}`;
       reperesVote.push(html`<g key=${'rv' + so.id} class="hf-repere-vote" data-repere-vote=${so.id} role="img" aria-label=${nom}>
         <title>${nom}</title>
-        <rect x=${xB} y=${yv - 6} width="20" height="12" fill="transparent" />
-        <line x1=${xB + 5} x2=${xB + 17} y1=${yv} y2=${yv} stroke=${P.ink} stroke-width=${2} stroke-linecap="round" />
-        <path d=${`M ${xB + 1} ${yv} L ${xB + 6} ${yv - 3.5} L ${xB + 6} ${yv + 3.5} Z`} fill=${P.ink} />
+        <rect x=${xB + 18} y=${ym - 16 * F} width=${Math.max(140, largeurTexte(so.libelle, 14 * F, 700)) + 4} height=${34 * F} fill="transparent" />
       </g>`);
     });
     modele.SO.forEach(so => {

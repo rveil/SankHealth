@@ -1,6 +1,6 @@
 // ONDAM voté en regard du réalisé (version 0.64.0) : bloc de la fiche (total
 // et sous-objectifs de la vue ONDAM), série de la fenêtre « i » de la tuile
-// ONDAM et repères du diagramme. Calculs : src/ondam-vote.js.
+// ONDAM ; ligne « voté » des accolades du diagramme (src/interface/diagramme.js). Calculs : src/ondam-vote.js.
 
 import { html } from './html.js';
 import { LIBELLES_STATUT } from '../statut.js';

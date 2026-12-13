@@ -73,7 +73,7 @@ export function serieOndamVote(donnees, cle = CLE_TOTAL) {
   return Object.keys(donnees.agregats.annees).map(a => ondamVote(donnees, a, cle)).filter(Boolean);
 }
 
-// Repères du diagramme : pour chaque sous-objectif, montant voté (initial)
+// Diagramme (ligne « voté » des accolades) : pour chaque sous-objectif, montant voté (initial)
 // et réalisé de l'année.
 export function reperesOndam(donnees, annee) {
   return donnees.consommation.ondam.sous_objectifs.map(s => ondamVote(donnees, annee, s.id)).filter(Boolean);
