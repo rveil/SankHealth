@@ -142,6 +142,22 @@ export const EQUILIBRAGE = {
 };
 export const CANSSM_REPORT = { 2021: 2022 };
 
+// Indemnités journalières maladie des exploitants agricoles (IJ Amexa),
+// prestations légales versées (M€) : MSA, bilans démographiques et financiers
+// du régime des non-salariés agricoles, classeur, feuille « NSA1 », tableau 4,
+// ligne « IJ AMEXA » (charges). Bilan 2022 pour 2021 et 2022, bilan 2024 pour
+// 2023 et 2024, bilan 2025 pour 2025. Extraits dans sources/msa/.
+export const IJ_HORS_INTEGRATION = {
+  msa_exploitants: {
+    2021: { v: 65.53060161, source: 'msa_bilan_nsa_2022', bilan: 2022 },
+    2022: { v: 69.9468662, source: 'msa_bilan_nsa_2022', bilan: 2022 },
+    2023: { v: 71.34560107, source: 'msa_bilan_nsa_2024', bilan: 2024 },
+    2024: { v: 76.77926977, source: 'msa_bilan_nsa_2024', bilan: 2024 },
+    2025: { v: 78.5544336, source: 'msa_bilan_nsa_2025', bilan: 2025 },
+  },
+};
+export const DATE_MSA = '2026-12-13';
+
 // Clé de financement des régimes (blocs du diagramme) : part des prestations
 // de la branche maladie que chaque régime finance lui-même.
 //   - autre régime r : ses charges spécifiques s, moins ses charges de gestion
@@ -153,6 +169,14 @@ export const CANSSM_REPORT = { 2021: 2022 };
 //     (droit commun de tous les régimes intégrés, fiche 4.3) plus la part des
 //     dotations qui couvre des prestations, Σ p × d/s.
 // Frais de gestion exclus partout (CNAM comprise). M€ ; renvoie aussi le détail.
+//
+// Exploitants agricoles (version 0.57.2) : leurs charges spécifiques
+// comprennent les indemnités journalières maladie des exploitants (IJ Amexa),
+// présentées dans la branche maladie mais hors de l'intégration financière au
+// régime général (CCSS, octobre 2026, fiche 4.1, p. 158 du PDF). Ces
+// indemnités, hors CSBM, sont retirées des prestations du régime, et la
+// dotation d'équilibrage est rapportée aux seules charges spécifiques hors
+// IJ, qu'elle seule équilibre. Montants publiés par la MSA (IJ_AMEXA).
 export function cleFinancement(a) {
   const eq = EQUILIBRAGE[a];
   const canssm = eq.canssm ?? EQUILIBRAGE[CANSSM_REPORT[a]].canssm;
@@ -165,10 +189,13 @@ export function cleFinancement(a) {
   for (const id of ids) {
     const s = spec(id), d = eq.dotations[id] || 0;
     const g = id === 'mines' ? canssm : s ? gAutres * s / sAutres : 0;
-    const p = s - g;
-    const cle = s ? p * (1 - d / s) : 0;
-    if (s) dotPrest += p * d / s;
-    r[id] = { specifique: s, gestion: g, prestations: p, dotation: d, cle };
+    // IJ hors CSBM et hors intégration financière (exploitants agricoles)
+    const ij = IJ_HORS_INTEGRATION[id] ? IJ_HORS_INTEGRATION[id][a].v : 0;
+    const p = s - g - ij;
+    const se = s - ij;
+    const cle = se ? p * (1 - d / se) : 0;
+    if (se) dotPrest += p * d / se;
+    r[id] = { specifique: s, gestion: g, ...(ij ? { ij } : {}), prestations: p, dotation: d, cle };
   }
   r.regime_general = { prestations_cnam: CNAM[a].prestations, dotations_prestations: dotPrest, cle: CNAM[a].prestations + dotPrest };
   r.canssm = canssm;
@@ -832,10 +859,12 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
   // clé de financement des blocs (vue financière, version 0.40.0) : mesure « cle_financement »
   const refCle = a => `CCSS, rapport de ${EDITIONS[a].rapport}, colonne ${a} : fiche 4.3, ${EDITIONS[a].tabCnam.split(', colonne')[0]}, ligne « Prestations sociales nettes » (p. ${EDITIONS[a].pages.cnam} du PDF) ; fiche 4.16, tableau 1, lignes « Charges de gestion courante »${EQUILIBRAGE[a].canssm == null ? '' : ', « Dont CANSSM »'} et « Transferts d’équilibrage » par régime, et tableau 2, colonne « Spécifique » (p. ${EDITIONS[a].pages.regimes})${EQUILIBRAGE[a].canssm == null ? ` ; gestion de la CANSSM : rapport d’octobre 2024, fiche 4.16, tableau 1, ligne « Dont CANSSM », colonne ${CANSSM_REPORT[a]} (p. ${EDITIONS[CANSSM_REPORT[a]].pages.regimes} du PDF), reportée` : ''}.`;
   const METHODE_CLE = 'Part des prestations de la branche maladie que le régime finance lui-même (vue financière). Autres régimes : charges spécifiques (fiche 4.16, tableau 2) moins leurs charges de gestion (CANSSM pour les mines ; pour les autres régimes, charges de gestion hors CANSSM réparties au prorata de leurs charges spécifiques, faute de détail publié), multipliées par (1 − dotation d’équilibrage reçue du régime général ÷ charges spécifiques), la dotation étant supposée couvrir prestations et gestion au prorata. Régime général : prestations sociales nettes de la CNAM-Maladie, qui portent les prestations de droit commun de tous les régimes intégrés financièrement (fiche 4.3), plus la part des dotations d’équilibrage qui couvre des prestations des autres régimes. Frais de gestion exclus partout.';
-  const recCle = (a, valeurs) => enr({
-    objet: 'cle_financement', valeurs, unite: 'Md€', annee: a, statut: EQUILIBRAGE[a].canssm == null ? 'estime' : 'calcule', source: EDITIONS[a].source,
-    reference: refCle(a), date_controle: DATE,
-    methode: METHODE_CLE + (EQUILIBRAGE[a].canssm == null ? ` En ${a}, la gestion de la CANSSM n’est pas publiée : valeur de ${CANSSM_REPORT[a]} reportée (le rapport de septembre 2023 la décrit stable de 2020 à 2022), d’où une estimation.` : ''),
+  const recCle = (a, valeurs, ij = null) => enr({
+    objet: 'cle_financement', valeurs, unite: 'Md€', annee: a, statut: EQUILIBRAGE[a].canssm == null || ij ? 'estime' : 'calcule', source: EDITIONS[a].source,
+    reference: refCle(a) + (ij ? ` Indemnités journalières des exploitants (IJ Amexa) : MSA, bilan démographique et financier ${ij.bilan} du régime des non-salariés agricoles, feuille « NSA1 », tableau 4, ligne « IJ AMEXA » ; hors intégration financière : CCSS, rapport d’octobre 2026, fiche 4.1 (p. 158 du PDF).` : ''),
+    date_controle: DATE,
+    methode: METHODE_CLE + (EQUILIBRAGE[a].canssm == null ? ` En ${a}, la gestion de la CANSSM n’est pas publiée : valeur de ${CANSSM_REPORT[a]} reportée (le rapport de septembre 2023 la décrit stable de 2020 à 2022), d’où une estimation.` : '')
+      + (ij ? ' Exploitants agricoles : les indemnités journalières maladie (IJ Amexa, publiées par la MSA), hors CSBM et hors de l’intégration financière au régime général, sont retirées des prestations spécifiques, et la dotation d’équilibrage est rapportée aux charges spécifiques hors IJ. Que les charges spécifiques publiées par la Commission des comptes comprennent ces IJ est déduit de sa fiche 4.1 (branche maladie « AMEXA ») : estimation. Le reste des prestations spécifiques garde la structure commune supposée.' : ''),
   });
   const CLES = Object.fromEntries(ANNEES.map(a => [a, cleFinancement(a)]));
   const mdc = x => r6(x / 1000);
@@ -876,7 +905,13 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
         unite: 'Md€', annee: a, statut: 'officiel', source: EDITIONS[a].source,
         reference: ref(a, 'regimes', `ligne « ${r.ligne} », colonnes « PUMA », « Spécifique » et « Total »`),
         date_controle: DATE,
-      })).concat(ANNEES.map(a => { const c = CLES[a][id]; return recCle(a, { specifique: md(c.specifique), gestion: mdc(c.gestion), dotation: md(c.dotation), cle: mdc(c.cle) }); })),
+      })).concat(ANNEES.map(a => { const c = CLES[a][id]; return recCle(a, { specifique: md(c.specifique), gestion: mdc(c.gestion), ...(c.ij ? { ij_hors_csbm: mdc(c.ij) } : {}), dotation: md(c.dotation), cle: mdc(c.cle) }, c.ij ? IJ_HORS_INTEGRATION[id][a] : null); }))
+        .concat(IJ_HORS_INTEGRATION[id] ? ANNEES.map(a => { const x = IJ_HORS_INTEGRATION[id][a]; return enr({
+          objet: 'ij_hors_integration', valeur: mdc(x.v), unite: 'Md€', annee: a, statut: 'officiel', source: x.source,
+          reference: `MSA, bilan démographique et financier ${x.bilan} du régime des non-salariés agricoles, classeur, feuille « NSA1 », tableau 4 « Charges », ligne « IJ AMEXA », colonne ${a}. Extrait conservé dans sources/msa/.`,
+          date_controle: DATE_MSA,
+          note: 'Indemnités journalières maladie des exploitants agricoles : hors CSBM, et hors de l’intégration financière de la branche maladie au régime général (CCSS, octobre 2026, fiche 4.1). Retirées des prestations spécifiques dans la clé de financement du bloc.',
+        }); }) : []),
       parts: ANNEES.map(a => recPart(a, (r[a][0] + r[a][1]) / base[a].total, 'Charges du régime (PUMa + spécifique, somme des deux colonnes publiées) ÷ base de répartition de l’année ; les parts de tous les régimes totalisent 100 %.')),
     });
   }
@@ -1497,6 +1532,25 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
           : o.type === 'etablissement' ? ['produits totaux du compte financier, toutes activités', ['produits_totaux']]
           : ['produits d’assurance maladie (ATIH, titre 1)', ['produits_assurance_maladie']]);
     o.champ_court = court; o.principal = principal;
+  }
+  // Rattachement dans l'arbre des organismes (onglet « Arborescences »
+  // d'« Explorer », version 0.58.0) : « parent ». Un organisme détaillé
+  // (« detail_de ») est rattaché à l'organisme qu'il détaille ; une caisse, au
+  // régime dont elle est la caisse (« caisse » du régime) s'il n'y en a qu'un ;
+  // la branche AT-MP, au régime général ; un groupe de cliniques, à la
+  // catégorie « Cliniques privées ». Sans parent : régimes, familles de
+  // complémentaires, catégories d'établissements, spécialités, et les caisses
+  // sans régime unique (CCMSA, qui gère les deux régimes agricoles ; CNSA ; État
+  // pour l'AME).
+  const PARENTS_FIXES = { cnam_atmp: 'regime_general' };
+  for (const o of organismes) {
+    let parent = o.detail_de || PARENTS_FIXES[o.id] || null;
+    if (!parent && o.type === 'caisse') {
+      const regimes = organismes.filter(r => r.type === 'regime' && r.caisse === o.id);
+      if (regimes.length === 1) parent = regimes[0].id;
+    }
+    if (!parent && o.type === 'groupe_etablissements') parent = 'cliniques';
+    if (parent) o.parent = parent;
   }
   for (const o of organismes) {
     const noms = OBJETS[o.id] || OBJETS[o.type] || [];

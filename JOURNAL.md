@@ -2,6 +2,41 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.58.1 — 13 décembre 2026
+
+Régimes en vue financière : indemnités journalières des exploitants agricoles (décision de l’auteur).
+
+- **Exploitants agricoles** : leurs indemnités journalières maladie (IJ Amexa, publiées par la MSA), hors CSBM et hors de l’intégration financière au régime général, sont retirées de la part des prestations que le régime finance lui-même. Le bloc des régimes agricoles diminue au profit du régime général ; le total de la Sécurité sociale ne change pas. Le reste de leurs prestations spécifiques garde la structure commune, la MSA ne publiant pas d’autre détail.
+- **Sources** : bilans démographiques et financiers 2022, 2024 et 2025 du régime des non-salariés agricoles (MSA), rapport d’octobre 2026 de la Commission des comptes (fiche 4.1) ; extraits dans `sources/msa/` ; conditions de réutilisation restrictives de la MSA signalées dans « À propos » et `LICENCES.md`.
+- **ESPIC** : le ratio des hôpitaux publics reste appliqué (décision de l’auteur).
+- **Textes** : Limites (« Niveaux des financeurs »), fiche du régime des exploitants agricoles, procédure de mise à jour.
+- **Tests** : valeurs égales aux extraits de la MSA, règle de la clé, empreintes.
+- **À valider par l’auteur** : inclusion des IJ Amexa dans les charges spécifiques publiées par la Commission des comptes, déduite de sa fiche 4.1 (d’où le statut « estimé ») ; reprise de chiffres de la MSA malgré la réserve de ses mentions légales, comme pour les autres sources restrictives.
+
+## 0.58.0 — 13 décembre 2026
+
+Explorer : organismes rattachés, libellés (décisions de l’auteur du 13 décembre 2026).
+
+- **Organismes rattachés** dans l’onglet « Arborescences » : caisses sous leur régime (caisse nationale de l’Assurance Maladie et branche AT-MP sous le régime général) ; principaux organismes complémentaires sous leur famille ; AP-HP et « Autres CHU et CHR » sous « CHU et CHR », CHU isolés sous « Autres CHU et CHR » ; groupes de cliniques sous « Cliniques privées ». Le rattachement est porté par un champ `parent` de `data/organismes.json`, produit par `outils/importer-organismes.mjs`. Chaque organisme garde le montant de sa source : un enfant peut dépasser son parent (champs différents, nommés sur chaque ligne).
+- **Champ de montant d’« Explorer »** : « Lister les flux d’au moins … Md€ », avec l’aide « le diagramme et les montants des nœuds ne changent pas ». Pas d’adresse nouvelle.
+- **Recherche** : les nœuds d’écart de la vue ONDAM sont suffixés « (vue ONDAM) » au lieu de « (écart ONDAM) ».
+- **Tests** : rattachement cohérent de chaque organisme (type compatible, mêmes nœuds et même composante de financeur, aucun cycle, caisse sous son régime unique) ; libellé et aide du champ de montant.
+- **À valider par l’auteur** :
+  1. sans parent : la caisse centrale de la MSA (elle gère les deux régimes agricoles), la CNSA et l’État (AME), rangés sous l’intertitre « Caisses et opérateurs » ;
+  2. « Autres CHU et CHR » sous « CHU et CHR », et les sept CHU isolés sous « Autres CHU et CHR » ;
+  3. montants d’un organisme et de son parent dans des champs différents (caisse nationale, champ PUMa, au-dessus du régime général en 2025).
+
+## 0.57.1 — 13 décembre 2026
+
+Recherches de sources et décisions de l’auteur du 13 décembre 2026. Aucun montant ne change.
+
+- **Rapport « Charges et produits »** : le registre cite la page de publication du rapport, adresse stable, au lieu de l’adresse directe du PDF.
+- **ESPIC** : aucune source publique ne donne leurs impôts et taxes rapportés aux charges (fiche ESPIC de la DREES suspendue ; notes de l’ATIH sans les ESPIC à part) ; le ratio des hôpitaux publics reste appliqué, avec les sources à surveiller dans la procédure de mise à jour.
+- **Régimes** : la Commission des comptes ne publie la structure de dépense que pour l’ensemble des régimes autres que le régime général ; l’hypothèse commune reste en vigueur, signalée dans « Limites » ; les publications de la MSA restent à lire.
+- **Accord des maisons de santé** : l’exercice 2025 reste estimé par la dernière croissance annuelle, à remplacer par le montant réel dès sa publication (rappel dans la procédure de mise à jour).
+- **Arbitrages** : décisions de l’auteur du 13 décembre 2026 (`docs/arbitrages.md`).
+- **À valider par l’auteur** : rédaction du point « Niveaux des financeurs » des Limites ; lecture des publications de la MSA pour la structure de dépense des exploitants agricoles.
+
 ## 0.57.0 — 13 décembre 2026
 
 Médecins par secteur conventionnel : décisions de l’auteur sur les points à valider de la 0.53.0.

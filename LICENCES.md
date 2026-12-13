@@ -16,6 +16,7 @@
   - ATIH (usage non commercial, sans modification) ;
   - comptes financiers de CHU dont les mentions légales réservent les droits de reproduction ou n’autorisent que la réutilisation non commerciale (Bordeaux, Montpellier) ; les CHU de Nancy, Rouen et Tours, consultés sans qu’aucun de leurs chiffres soit repris, ne figurent pas au registre des sources (`sources/chu/LISEZMOI.md`) ;
   - rapports SFCR de Malakoff Humanis (reproduction interdite sans autorisation) ;
+  - statistiques de la MSA (statistiques.msa.fr : reproduction ou distribution non autorisée interdite) ;
   - document de méthode de la cartographie des pathologies (aucune mention).
 
   Pour les organismes publics, la portée de ces restrictions face au régime des informations publiques reste à apprécier ; par prudence, les chiffres qui en proviennent ne sont pas couverts par les licences du site, et leur réutilisation, notamment commerciale, relève des conditions de leur source.

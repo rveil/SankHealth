@@ -12,7 +12,7 @@ import { listerEnregistrements, datesConsultation } from '../src/donnees.js';
 import { STATUTS } from '../src/statut.js';
 import { lireExtrait } from '../outils/importer-drees.mjs';
 import {
-  construire, poidsHopitaux, partsGroupes, lireOc, EXTRAIT_OC, ANNEES_OC, NOMS_OC, AME, ANNEES, EDITIONS, BRANCHE, CNAM, REGIMES, TOTAUX_REGIMES, DOTATIONS, INVALIDITE, TOTAL_INVALIDITE, EQUILIBRAGE, CANSSM_REPORT, cleFinancement,
+  construire, poidsHopitaux, partsGroupes, lireOc, EXTRAIT_OC, ANNEES_OC, NOMS_OC, AME, ANNEES, EDITIONS, BRANCHE, CNAM, REGIMES, TOTAUX_REGIMES, DOTATIONS, INVALIDITE, TOTAL_INVALIDITE, EQUILIBRAGE, CANSSM_REPORT, cleFinancement, IJ_HORS_INTEGRATION, DATE_MSA,
   AUTONOMIE, ATIH, ATIH_2023, CATEGORIES_ATIH, FAMILLES_AMC, POSTES_AMC,
   SPECIALITES_2025, SPECIALISTES_TOTAL, PAGES_F12, GENERALISTES, POIDS_CHR, RECETTES_EPS, COMPOSITION_CHR, groupesFins, FICHES, APHP_CF,
   SPECIALITES_EDITIONS, valeurEdition, totalComparable, AMELI, honorairesAmeli, CLINIQUES_SPECIALISTES_2025, SPECIALISTES_2025_TOTAL, PREVENTION_2026,
@@ -34,6 +34,40 @@ const ensemble = id => O.ensembles.find(e => e.id === id);
 
 test('les données servies sont celles que l’import recalcule', () => {
   assert.deepEqual(construire(table), O, 'organismes.json : relancer node outils/importer-organismes.mjs --ecrire');
+});
+
+// Arbre des organismes (onglet « Arborescences » d'« Explorer », version 0.58.0).
+test('rattachement : chaque organisme a un parent cohérent avec ses nœuds, ou n’en a pas par construction', () => {
+  // types compatibles : enfant → parent
+  const PERMIS = { caisse: ['regime'], organisme_complementaire: ['famille_complementaires'], etablissement: ['categorie_etablissements'],
+    categorie_etablissements: ['categorie_etablissements'], groupe_etablissements: ['categorie_etablissements'] };
+  // sans parent : types racines, et caisses sans régime unique (signalées)
+  const RACINES = ['regime', 'famille_complementaires', 'categorie_etablissements', 'specialite'];
+  const SANS_REGIME_UNIQUE = ['ccmsa', 'cnsa', 'etat_ame'];
+  for (const o of O.organismes) {
+    if (!o.parent) {
+      assert.ok(RACINES.includes(o.type) || SANS_REGIME_UNIQUE.includes(o.id), `${o.id} (${o.type}) : sans parent`);
+      continue;
+    }
+    const p = parId[o.parent];
+    assert.ok(p, `${o.id} : parent inconnu ${o.parent}`);
+    assert.notEqual(o.parent, o.id);
+    assert.ok((PERMIS[o.type] || []).includes(p.type), `${o.id} (${o.type}) sous ${p.id} (${p.type})`);
+    assert.ok(o.noeuds.some(n => p.noeuds.includes(n)), `${o.id} : nœuds ${o.noeuds} sans rapport avec ceux de ${p.id} (${p.noeuds})`);
+    if (o.noeud_detail || p.noeud_detail) assert.equal(o.noeud_detail, p.noeud_detail, `${o.id} : même composante de financeur que ${p.id}`);
+    if (o.detail_de) assert.equal(o.parent, o.detail_de, `${o.id} : rattaché à l’organisme qu’il détaille`);
+    // pas de cycle
+    const vus = new Set([o.id]);
+    for (let x = p; x; x = parId[x.parent]) { assert.ok(!vus.has(x.id), `${o.id} : cycle`); vus.add(x.id); }
+  }
+  // une caisse est sous le régime dont elle est la caisse, quand il est unique
+  for (const c of O.organismes.filter(o => o.type === 'caisse')) {
+    const regimes = O.organismes.filter(r => r.type === 'regime' && r.caisse === c.id);
+    if (regimes.length === 1) assert.equal(c.parent, regimes[0].id, c.id);
+  }
+  assert.equal(parId.ccmsa.parent, undefined, 'la CCMSA gère les deux régimes agricoles : pas de régime unique');
+  assert.equal(parId.cnam.parent, 'regime_general');
+  for (const g of O.organismes.filter(o => o.type === 'groupe_etablissements')) assert.equal(g.parent, 'cliniques', g.id);
 });
 
 test('schéma : chaque enregistrement chiffré porte valeur, unité, année, statut, source, référence et date de contrôle', () => {
@@ -307,11 +341,46 @@ test('clé de financement des régimes : règle, conservation, mesures écrites 
     for (const id of ['regime_general', ...ids]) {
       const m = O[id].mesures.find(x => x.objet === 'cle_financement' && x.annee === a);
       assert.ok(m && Math.abs(m.valeurs.cle - c[id].cle / 1000) < 1e-6, `${a} ${id} : mesure`);
-      assert.equal(m.statut, a === 2021 ? 'estime' : 'calcule', `${a} ${id} : statut`);
+      // exploitants agricoles : IJ Amexa retirées (inclusion dans les charges spécifiques déduite), estimation
+      assert.equal(m.statut, a === 2021 || id === 'msa_exploitants' ? 'estime' : 'calcule', `${a} ${id} : statut`);
       // la lecture par caisse gestionnaire reste la mesure principale
       assert.equal(O[id].mesures[0].objet, 'charges_nettes_branche_maladie', `${a} ${id} : mesure principale`);
     }
   }
+});
+
+// Version 0.57.2 : indemnités journalières des exploitants agricoles (IJ Amexa,
+// MSA), hors CSBM et hors intégration financière, retirées de leur clé.
+test('IJ Amexa : valeurs des extraits de la MSA, retirées de la clé des exploitants, mesure écrite', () => {
+  const EMPREINTES = {
+    'sources/msa/bilan-nsa-2022-nsa1-tableau4.csv': 'd501e4eda40c87d04f92b3258af6d4388e9449a61d22afa2f00106e69f566f16',
+    'sources/msa/bilan-nsa-2024-nsa1-tableau4.csv': 'f0e276421e9bba382cf96e65583f51f97bbec2c7923ecf24c02f1d331af2a78f',
+    'sources/msa/bilan-nsa-2025-nsa1-tableau4.csv': 'aa4014ee746c145e43855e7e73ce45673fc812c7fdf09e754bada0d84c78aa2a',
+    'sources/ccss/ccss-2026-10-p158-amexa-extrait.txt': '5253c450244f4ae14818d655600c1fd0b2ffe7df706be74490c83fb0c4f2fc85',
+  };
+  for (const [f, h] of Object.entries(EMPREINTES)) assert.equal(crypto.createHash('sha256').update(lireTexte(f)).digest('hex'), h, f);
+  assert.match(lireTexte('sources/ccss/ccss-2026-10-p158-amexa-extrait.txt').replace(/\s+/g, ' '), /AMEXA\), n’entre pas dans le champ de l’intégration financière/);
+  const IJ = IJ_HORS_INTEGRATION.msa_exploitants;
+  const S = lireJson('data/sources.json').sources;
+  const O = Object.fromEntries(lireJson('data/organismes.json').organismes.map(o => [o.id, o]));
+  for (const a of ANNEES) {
+    // ligne « IJ AMEXA » de la feuille NSA1 : colonnes des deux années du bilan
+    const lignes = lireTexte(`sources/msa/bilan-nsa-${IJ[a].bilan}-nsa1-tableau4.csv`).split('\n');
+    const entete = lignes[0].split(','), ij = lignes.find(l => /^,?ü IJ AMEXA,/.test(l)).split(',');
+    const col = entete.findIndex(x => x.trim() === String(a) || x.trim() === `Réalisation ${a}`);
+    assert.ok(col > 0, `${a} : colonne`);
+    assert.equal(Number(ij[col]), IJ[a].v, `${a} : IJ Amexa`);
+    assert.ok(S[IJ[a].source] && S[IJ[a].source].date_consultation === DATE_MSA, `${a} : source ${IJ[a].source}`);
+    // règle : prestations hors IJ, dotation rapportée aux charges spécifiques hors IJ
+    const c = cleFinancement(a).msa_exploitants, d = EQUILIBRAGE[a].dotations.msa_exploitants || 0;
+    assert.ok(Math.abs(c.prestations - (c.specifique - c.gestion - IJ[a].v)) < 1e-9, `${a} : prestations hors IJ`);
+    assert.ok(Math.abs(c.cle - c.prestations * (1 - d / (c.specifique - IJ[a].v))) < 1e-9, `${a} : clé`);
+    // mesure officielle de la MSA dans organismes.json
+    const m = O.msa_exploitants.mesures.find(x => x.objet === 'ij_hors_integration' && x.annee === a);
+    assert.ok(m && Math.abs(m.valeur - IJ[a].v / 1000) < 1e-6 && m.statut === 'officiel' && m.source === IJ[a].source, `${a} : mesure`);
+  }
+  // les autres régimes n'ont pas d'IJ retirées
+  for (const id of Object.keys(REGIMES)) if (id !== 'msa_exploitants') assert.ok(!('ij' in cleFinancement(2025)[id]), id);
 });
 
 test('transcription : les produits assurance maladie de l’ATIH figurent dans les extraits', () => {

@@ -21,6 +21,8 @@ Une seule édition par année, celle qui porte à la fois la branche maladie, le
 - **Branche autonomie** : « Synthèse », tableau 16 (octobre 2025, p. 37 ; octobre 2026, p. 42). Octobre 2025 p. 37 et octobre 2026 p. 42 sont extraites.
 - **Champ de la PUMa** : octobre 2026, fiche 4.1 (p. 155) et fiche 5.3, encadré 1 (p. 226 et 227) : le compte de la CNAM retrace les prestations de droit commun des autres régimes maladie ; les mécanismes d'équilibrage ne concernent plus que les prestations spécifiques.
 
+- **Indemnités journalières des exploitants agricoles hors intégration financière** : octobre 2026, fiche 4.1, p. 158 du PDF (même PDF, même empreinte, relu le 13 décembre 2026) : « le solde relatif aux indemnités journalières, dont les charges et les produits sont présentés dans la branche maladie (branche AMEXA), n’entre pas dans le champ de l’intégration financière ». Extrait de la page : `ccss-2026-10-p158-amexa-extrait.txt`, SHA-256 `5253c450244f4ae14818d655600c1fd0b2ffe7df706be74490c83fb0c4f2fc85`. Montants des IJ : `sources/msa/`.
+
 Le test `tests/organismes.test.mjs` vérifie que chaque valeur transcrite par `outils/importer-organismes.mjs` figure dans la ligne correspondante de l'extrait.
 
 ## Recherche sur l'exercice coordonné (décembre 2026)

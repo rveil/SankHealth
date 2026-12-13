@@ -20,6 +20,9 @@ import { reponseQuestion } from '../parcours.js';
 import { rechercherQuestions } from '../questions.js';
 import { lireSeuil, fluxAuDessus } from '../filtre-montant.js';
 
+// Aide au survol du champ « Lister les flux d'au moins … Md€ » (version 0.58.0).
+const AIDE_SEUIL = 'Liste les flux qui atteignent ce montant : le diagramme et les montants des nœuds ne changent pas.';
+
 // Onglets d'« Explorer » (version 0.56.0).
 export const ONGLETS = [
   { id: 'rechercher', libelle: 'Rechercher' },
@@ -29,6 +32,22 @@ export const ONGLETS = [
 
 // Arbre tiré des lignes de l'index (rangées parent d'abord, avec leur niveau) :
 // nœuds au format de l'arbre des colonnes (src/interface/arborescence.js).
+// Arbre des organismes (version 0.58.0) : chaque organisme sous son
+// organisme de rattachement (« parent », data/organismes.json : caisse sous
+// son régime, organisme complémentaire sous sa famille, établissement sous sa
+// catégorie, groupe de cliniques sous « Cliniques privées ») ; les organismes
+// sans parent sont rangés par sous-type, dans l'ordre des intertitres.
+// [{ id, libelle, noeuds }], un groupe par sous-type qui a des racines.
+export function arbreOrganismes(lignes) {
+  const ids = new Set(lignes.map(e => e.id));
+  const enfants = id => lignes.filter(e => e.parent === id);
+  const ranger = (e, niveau, acc) => { acc.push({ ...e, niveau }); for (const c of enfants(e.id)) ranger(c, niveau + 1, acc); return acc; };
+  return SOUS_TYPES_ORGANISMES.map(st => {
+    const racines = lignes.filter(e => e.sousType === st.id && !(e.parent && ids.has(e.parent)));
+    return { id: st.id, libelle: st.libelle, noeuds: arbreDepuisIndex(racines.flatMap(e => ranger(e, 0, []))) };
+  }).filter(g => g.noeuds.length);
+}
+
 export function arbreDepuisIndex(lignes) {
   const racines = [], pile = [];
   for (const e of lignes) {
@@ -217,10 +236,7 @@ export class Explorer extends Component {
     const orgs = parType('organismes');
     const organismes = orgs.length ? section('organismes', libelle('organismes'), [
       html`<p class="hf-perspective-note">Chaque montant est dans le champ de sa source (nommé à droite), distinct de la CSBM : il n’est pas la part d’un nœud du diagramme. Un tiret signale un montant non publié pour l’année. Les parts et l’écart de champ sont dans les fiches.</p>`,
-      ...SOUS_TYPES_ORGANISMES.map(st => {
-        const l = orgs.filter(e => e.sousType === st.id);
-        return l.length ? html`<div key=${st.id}><h4>${st.libelle}</h4><${Arbre} noeuds=${arbreDepuisIndex(l)} ouvrir=${parIndex} libelle=${st.libelle} /></div>` : null;
-      })]) : null;
+      ...arbreOrganismes(orgs).map(g => html`<div key=${g.id}><h4>${g.libelle}</h4><${Arbre} noeuds=${g.noeuds} ouvrir=${parIndex} libelle=${g.libelle} /></div>`)]) : null;
     const perimetres = parType('perimetres');
     return [
       html`<p key="note" class="hf-perspective-note">Les arbres des colonnes du diagramme, comme dans les fenêtres « i » de leurs titres, pour l’année ${S.year} et le périmètre ${M.PERIMETRES[S.perimetre].libelle}${S.perimetre === 'pathologies' ? ' (la vue Pathologies a son propre arbre, plus bas)' : ''}. Un clic ouvre le bloc dans le diagramme, sa fiche ouverte. La recherche couvre toutes les entités.</p>`,
@@ -281,11 +297,12 @@ export class Explorer extends Component {
           <div id="hf-recherche-etat" class="hf-invisible" aria-live="polite">${nb != null ? `${nb} résultat${nb > 1 ? 's' : ''}` : ''}</div>
         </div>
         <div class="hf-seuil">
-          <label for="hf-seuil-champ">Flux d’au moins (Md€)</label>
+          <label for="hf-seuil-champ" title=${AIDE_SEUIL}>Lister les flux d’au moins</label>
           <input id="hf-seuil-champ" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="10" value=${this.state.seuil}
-            aria-describedby="hf-seuil-aide" aria-invalid=${this.state.seuil && seuil == null ? 'true' : 'false'}
+            aria-label="Lister les flux d’au moins (Md€)" title=${AIDE_SEUIL} aria-describedby="hf-seuil-aide" aria-invalid=${this.state.seuil && seuil == null ? 'true' : 'false'}
             onInput=${ev => { clearTimeout(this.minuterie); this.setState({ seuil: ev.target.value }); }} />
-          <span id="hf-seuil-aide" class="hf-perspective-note">${this.state.seuil && seuil == null ? 'Saisissez un nombre, par exemple 10 ou 2,5.' : `Année ${S.year}, périmètre ${M.PERIMETRES[S.perimetre].libelle}.`}</span>
+          <span id="hf-seuil-unite" class="hf-seuil-unite" title=${AIDE_SEUIL}>Md€</span>
+          <span id="hf-seuil-aide" class="hf-perspective-note">${this.state.seuil && seuil == null ? 'Saisissez un nombre, par exemple 10 ou 2,5.' : `Année ${S.year}, périmètre ${M.PERIMETRES[S.perimetre].libelle} ; le diagramme et les montants des nœuds ne changent pas.`}</span>
         </div>` : null}
       </div>
       <div class="corps" id="hf-explorer-panneau" role="tabpanel" aria-labelledby=${'hf-onglet-' + onglet} tabindex="-1"

@@ -69,7 +69,7 @@
         },
         {
           "objet": "cle_financement",
-          "valeurs": {"prestations_cnam": 212.082, "dotations_prestations": 0.265067, "cle": 212.347067},
+          "valeurs": {"prestations_cnam": 212.082, "dotations_prestations": 0.263573, "cle": 212.345573},
           "unite": "Md€",
           "annee": 2021,
           "statut": "estime",
@@ -80,7 +80,7 @@
         },
         {
           "objet": "cle_financement",
-          "valeurs": {"prestations_cnam": 220.05, "dotations_prestations": 0.278418, "cle": 220.328418},
+          "valeurs": {"prestations_cnam": 220.05, "dotations_prestations": 0.277357, "cle": 220.327357},
           "unite": "Md€",
           "annee": 2022,
           "statut": "calcule",
@@ -91,7 +91,7 @@
         },
         {
           "objet": "cle_financement",
-          "valeurs": {"prestations_cnam": 224.5, "dotations_prestations": 0.239435, "cle": 224.739435},
+          "valeurs": {"prestations_cnam": 224.5, "dotations_prestations": 0.239348, "cle": 224.739348},
           "unite": "Md€",
           "annee": 2023,
           "statut": "calcule",
@@ -102,7 +102,7 @@
         },
         {
           "objet": "cle_financement",
-          "valeurs": {"prestations_cnam": 232.938, "dotations_prestations": 0.232133, "cle": 233.170133},
+          "valeurs": {"prestations_cnam": 232.938, "dotations_prestations": 0.232307, "cle": 233.170307},
           "unite": "Md€",
           "annee": 2024,
           "statut": "calcule",
@@ -113,7 +113,7 @@
         },
         {
           "objet": "cle_financement",
-          "valeurs": {"prestations_cnam": 242.359, "dotations_prestations": 0.243421, "cle": 242.602421},
+          "valeurs": {"prestations_cnam": 242.359, "dotations_prestations": 0.242881, "cle": 242.601881},
           "unite": "Md€",
           "annee": 2025,
           "statut": "calcule",
@@ -241,58 +241,143 @@
         },
         {
           "objet": "cle_financement",
-          "valeurs": {"specifique": 0.175, "gestion": 0.012476, "dotation": 0.035, "cle": 0.130019},
+          "valeurs": {
+            "specifique": 0.175,
+            "gestion": 0.012476,
+            "ij_hors_csbm": 0.065531,
+            "dotation": 0.035,
+            "cle": 0.065982
+          },
           "unite": "Md€",
           "annee": 2021,
           "statut": "estime",
           "source": "ccss_2023_09",
-          "reference": "CCSS, rapport de septembre 2023, colonne 2021 : fiche 4.3, tableau 2 « Charges et produits nets de la CNAM », ligne « Prestations sociales nettes » (p. 181 du PDF) ; fiche 4.16, tableau 1, lignes « Charges de gestion courante » et « Transferts d’équilibrage » par régime, et tableau 2, colonne « Spécifique » (p. 219) ; gestion de la CANSSM : rapport d’octobre 2024, fiche 4.16, tableau 1, ligne « Dont CANSSM », colonne 2022 (p. 204 du PDF), reportée.",
+          "reference": "CCSS, rapport de septembre 2023, colonne 2021 : fiche 4.3, tableau 2 « Charges et produits nets de la CNAM », ligne « Prestations sociales nettes » (p. 181 du PDF) ; fiche 4.16, tableau 1, lignes « Charges de gestion courante » et « Transferts d’équilibrage » par régime, et tableau 2, colonne « Spécifique » (p. 219) ; gestion de la CANSSM : rapport d’octobre 2024, fiche 4.16, tableau 1, ligne « Dont CANSSM », colonne 2022 (p. 204 du PDF), reportée. Indemnités journalières des exploitants (IJ Amexa) : MSA, bilan démographique et financier 2022 du régime des non-salariés agricoles, feuille « NSA1 », tableau 4, ligne « IJ AMEXA » ; hors intégration financière : CCSS, rapport d’octobre 2026, fiche 4.1 (p. 158 du PDF).",
           "date_controle": "2026-12-06",
-          "methode": "Part des prestations de la branche maladie que le régime finance lui-même (vue financière). Autres régimes : charges spécifiques (fiche 4.16, tableau 2) moins leurs charges de gestion (CANSSM pour les mines ; pour les autres régimes, charges de gestion hors CANSSM réparties au prorata de leurs charges spécifiques, faute de détail publié), multipliées par (1 − dotation d’équilibrage reçue du régime général ÷ charges spécifiques), la dotation étant supposée couvrir prestations et gestion au prorata. Régime général : prestations sociales nettes de la CNAM-Maladie, qui portent les prestations de droit commun de tous les régimes intégrés financièrement (fiche 4.3), plus la part des dotations d’équilibrage qui couvre des prestations des autres régimes. Frais de gestion exclus partout. En 2021, la gestion de la CANSSM n’est pas publiée : valeur de 2022 reportée (le rapport de septembre 2023 la décrit stable de 2020 à 2022), d’où une estimation."
+          "methode": "Part des prestations de la branche maladie que le régime finance lui-même (vue financière). Autres régimes : charges spécifiques (fiche 4.16, tableau 2) moins leurs charges de gestion (CANSSM pour les mines ; pour les autres régimes, charges de gestion hors CANSSM réparties au prorata de leurs charges spécifiques, faute de détail publié), multipliées par (1 − dotation d’équilibrage reçue du régime général ÷ charges spécifiques), la dotation étant supposée couvrir prestations et gestion au prorata. Régime général : prestations sociales nettes de la CNAM-Maladie, qui portent les prestations de droit commun de tous les régimes intégrés financièrement (fiche 4.3), plus la part des dotations d’équilibrage qui couvre des prestations des autres régimes. Frais de gestion exclus partout. En 2021, la gestion de la CANSSM n’est pas publiée : valeur de 2022 reportée (le rapport de septembre 2023 la décrit stable de 2020 à 2022), d’où une estimation. Exploitants agricoles : les indemnités journalières maladie (IJ Amexa, publiées par la MSA), hors CSBM et hors de l’intégration financière au régime général, sont retirées des prestations spécifiques, et la dotation d’équilibrage est rapportée aux charges spécifiques hors IJ. Que les charges spécifiques publiées par la Commission des comptes comprennent ces IJ est déduit de sa fiche 4.1 (branche maladie « AMEXA ») : estimation. Le reste des prestations spécifiques garde la structure commune supposée."
         },
         {
           "objet": "cle_financement",
-          "valeurs": {"specifique": 0.194, "gestion": 0.012593, "dotation": 0.029, "cle": 0.154289},
+          "valeurs": {
+            "specifique": 0.194,
+            "gestion": 0.012593,
+            "ij_hors_csbm": 0.069947,
+            "dotation": 0.029,
+            "cle": 0.085404
+          },
           "unite": "Md€",
           "annee": 2022,
-          "statut": "calcule",
+          "statut": "estime",
           "source": "ccss_2024_10",
-          "reference": "CCSS, rapport de octobre 2024, colonne 2022 : fiche 4.3, tableau 2 « Charges et produits nets de la CNAM-Maladie », ligne « Prestations sociales nettes » (p. 166 du PDF) ; fiche 4.16, tableau 1, lignes « Charges de gestion courante », « Dont CANSSM » et « Transferts d’équilibrage » par régime, et tableau 2, colonne « Spécifique » (p. 204).",
+          "reference": "CCSS, rapport de octobre 2024, colonne 2022 : fiche 4.3, tableau 2 « Charges et produits nets de la CNAM-Maladie », ligne « Prestations sociales nettes » (p. 166 du PDF) ; fiche 4.16, tableau 1, lignes « Charges de gestion courante », « Dont CANSSM » et « Transferts d’équilibrage » par régime, et tableau 2, colonne « Spécifique » (p. 204). Indemnités journalières des exploitants (IJ Amexa) : MSA, bilan démographique et financier 2022 du régime des non-salariés agricoles, feuille « NSA1 », tableau 4, ligne « IJ AMEXA » ; hors intégration financière : CCSS, rapport d’octobre 2026, fiche 4.1 (p. 158 du PDF).",
           "date_controle": "2026-12-06",
-          "methode": "Part des prestations de la branche maladie que le régime finance lui-même (vue financière). Autres régimes : charges spécifiques (fiche 4.16, tableau 2) moins leurs charges de gestion (CANSSM pour les mines ; pour les autres régimes, charges de gestion hors CANSSM réparties au prorata de leurs charges spécifiques, faute de détail publié), multipliées par (1 − dotation d’équilibrage reçue du régime général ÷ charges spécifiques), la dotation étant supposée couvrir prestations et gestion au prorata. Régime général : prestations sociales nettes de la CNAM-Maladie, qui portent les prestations de droit commun de tous les régimes intégrés financièrement (fiche 4.3), plus la part des dotations d’équilibrage qui couvre des prestations des autres régimes. Frais de gestion exclus partout."
+          "methode": "Part des prestations de la branche maladie que le régime finance lui-même (vue financière). Autres régimes : charges spécifiques (fiche 4.16, tableau 2) moins leurs charges de gestion (CANSSM pour les mines ; pour les autres régimes, charges de gestion hors CANSSM réparties au prorata de leurs charges spécifiques, faute de détail publié), multipliées par (1 − dotation d’équilibrage reçue du régime général ÷ charges spécifiques), la dotation étant supposée couvrir prestations et gestion au prorata. Régime général : prestations sociales nettes de la CNAM-Maladie, qui portent les prestations de droit commun de tous les régimes intégrés financièrement (fiche 4.3), plus la part des dotations d’équilibrage qui couvre des prestations des autres régimes. Frais de gestion exclus partout. Exploitants agricoles : les indemnités journalières maladie (IJ Amexa, publiées par la MSA), hors CSBM et hors de l’intégration financière au régime général, sont retirées des prestations spécifiques, et la dotation d’équilibrage est rapportée aux charges spécifiques hors IJ. Que les charges spécifiques publiées par la Commission des comptes comprennent ces IJ est déduit de sa fiche 4.1 (branche maladie « AMEXA ») : estimation. Le reste des prestations spécifiques garde la structure commune supposée."
         },
         {
           "objet": "cle_financement",
-          "valeurs": {"specifique": 0.183, "gestion": 0.012447, "dotation": 0.002, "cle": 0.168689},
+          "valeurs": {
+            "specifique": 0.183,
+            "gestion": 0.012447,
+            "ij_hors_csbm": 0.071346,
+            "dotation": 0.002,
+            "cle": 0.097431
+          },
           "unite": "Md€",
           "annee": 2023,
-          "statut": "calcule",
+          "statut": "estime",
           "source": "ccss_2025_10",
-          "reference": "CCSS, rapport de octobre 2025, colonne 2023 : fiche 4.3, tableau 2 « Charges et produits nets de la CNAM-Maladie », ligne « Prestations sociales nettes » (p. 160 du PDF) ; fiche 4.16, tableau 1, lignes « Charges de gestion courante », « Dont CANSSM » et « Transferts d’équilibrage » par régime, et tableau 2, colonne « Spécifique » (p. 198).",
+          "reference": "CCSS, rapport de octobre 2025, colonne 2023 : fiche 4.3, tableau 2 « Charges et produits nets de la CNAM-Maladie », ligne « Prestations sociales nettes » (p. 160 du PDF) ; fiche 4.16, tableau 1, lignes « Charges de gestion courante », « Dont CANSSM » et « Transferts d’équilibrage » par régime, et tableau 2, colonne « Spécifique » (p. 198). Indemnités journalières des exploitants (IJ Amexa) : MSA, bilan démographique et financier 2024 du régime des non-salariés agricoles, feuille « NSA1 », tableau 4, ligne « IJ AMEXA » ; hors intégration financière : CCSS, rapport d’octobre 2026, fiche 4.1 (p. 158 du PDF).",
           "date_controle": "2026-12-06",
-          "methode": "Part des prestations de la branche maladie que le régime finance lui-même (vue financière). Autres régimes : charges spécifiques (fiche 4.16, tableau 2) moins leurs charges de gestion (CANSSM pour les mines ; pour les autres régimes, charges de gestion hors CANSSM réparties au prorata de leurs charges spécifiques, faute de détail publié), multipliées par (1 − dotation d’équilibrage reçue du régime général ÷ charges spécifiques), la dotation étant supposée couvrir prestations et gestion au prorata. Régime général : prestations sociales nettes de la CNAM-Maladie, qui portent les prestations de droit commun de tous les régimes intégrés financièrement (fiche 4.3), plus la part des dotations d’équilibrage qui couvre des prestations des autres régimes. Frais de gestion exclus partout."
+          "methode": "Part des prestations de la branche maladie que le régime finance lui-même (vue financière). Autres régimes : charges spécifiques (fiche 4.16, tableau 2) moins leurs charges de gestion (CANSSM pour les mines ; pour les autres régimes, charges de gestion hors CANSSM réparties au prorata de leurs charges spécifiques, faute de détail publié), multipliées par (1 − dotation d’équilibrage reçue du régime général ÷ charges spécifiques), la dotation étant supposée couvrir prestations et gestion au prorata. Régime général : prestations sociales nettes de la CNAM-Maladie, qui portent les prestations de droit commun de tous les régimes intégrés financièrement (fiche 4.3), plus la part des dotations d’équilibrage qui couvre des prestations des autres régimes. Frais de gestion exclus partout. Exploitants agricoles : les indemnités journalières maladie (IJ Amexa, publiées par la MSA), hors CSBM et hors de l’intégration financière au régime général, sont retirées des prestations spécifiques, et la dotation d’équilibrage est rapportée aux charges spécifiques hors IJ. Que les charges spécifiques publiées par la Commission des comptes comprennent ces IJ est déduit de sa fiche 4.1 (branche maladie « AMEXA ») : estimation. Le reste des prestations spécifiques garde la structure commune supposée."
         },
         {
           "objet": "cle_financement",
-          "valeurs": {"specifique": 0.192, "gestion": 0.012507, "dotation": -0.004, "cle": 0.183232},
+          "valeurs": {
+            "specifique": 0.192,
+            "gestion": 0.012507,
+            "ij_hors_csbm": 0.076779,
+            "dotation": -0.004,
+            "cle": 0.106279
+          },
           "unite": "Md€",
           "annee": 2024,
-          "statut": "calcule",
+          "statut": "estime",
           "source": "ccss_2026_10",
-          "reference": "CCSS, rapport de octobre 2026, colonne 2024 : fiche 4.3, tableau 2 « Charges et produits nets de la CNAM-Maladie », ligne « Prestations sociales nettes » (p. 173 du PDF) ; fiche 4.16, tableau 1, lignes « Charges de gestion courante », « Dont CANSSM » et « Transferts d’équilibrage » par régime, et tableau 2, colonne « Spécifique » (p. 211).",
+          "reference": "CCSS, rapport de octobre 2026, colonne 2024 : fiche 4.3, tableau 2 « Charges et produits nets de la CNAM-Maladie », ligne « Prestations sociales nettes » (p. 173 du PDF) ; fiche 4.16, tableau 1, lignes « Charges de gestion courante », « Dont CANSSM » et « Transferts d’équilibrage » par régime, et tableau 2, colonne « Spécifique » (p. 211). Indemnités journalières des exploitants (IJ Amexa) : MSA, bilan démographique et financier 2024 du régime des non-salariés agricoles, feuille « NSA1 », tableau 4, ligne « IJ AMEXA » ; hors intégration financière : CCSS, rapport d’octobre 2026, fiche 4.1 (p. 158 du PDF).",
           "date_controle": "2026-12-06",
-          "methode": "Part des prestations de la branche maladie que le régime finance lui-même (vue financière). Autres régimes : charges spécifiques (fiche 4.16, tableau 2) moins leurs charges de gestion (CANSSM pour les mines ; pour les autres régimes, charges de gestion hors CANSSM réparties au prorata de leurs charges spécifiques, faute de détail publié), multipliées par (1 − dotation d’équilibrage reçue du régime général ÷ charges spécifiques), la dotation étant supposée couvrir prestations et gestion au prorata. Régime général : prestations sociales nettes de la CNAM-Maladie, qui portent les prestations de droit commun de tous les régimes intégrés financièrement (fiche 4.3), plus la part des dotations d’équilibrage qui couvre des prestations des autres régimes. Frais de gestion exclus partout."
+          "methode": "Part des prestations de la branche maladie que le régime finance lui-même (vue financière). Autres régimes : charges spécifiques (fiche 4.16, tableau 2) moins leurs charges de gestion (CANSSM pour les mines ; pour les autres régimes, charges de gestion hors CANSSM réparties au prorata de leurs charges spécifiques, faute de détail publié), multipliées par (1 − dotation d’équilibrage reçue du régime général ÷ charges spécifiques), la dotation étant supposée couvrir prestations et gestion au prorata. Régime général : prestations sociales nettes de la CNAM-Maladie, qui portent les prestations de droit commun de tous les régimes intégrés financièrement (fiche 4.3), plus la part des dotations d’équilibrage qui couvre des prestations des autres régimes. Frais de gestion exclus partout. Exploitants agricoles : les indemnités journalières maladie (IJ Amexa, publiées par la MSA), hors CSBM et hors de l’intégration financière au régime général, sont retirées des prestations spécifiques, et la dotation d’équilibrage est rapportée aux charges spécifiques hors IJ. Que les charges spécifiques publiées par la Commission des comptes comprennent ces IJ est déduit de sa fiche 4.1 (branche maladie « AMEXA ») : estimation. Le reste des prestations spécifiques garde la structure commune supposée."
         },
         {
           "objet": "cle_financement",
-          "valeurs": {"specifique": 0.194, "gestion": 0.012843, "dotation": 0.012, "cle": 0.169951},
+          "valeurs": {
+            "specifique": 0.194,
+            "gestion": 0.012843,
+            "ij_hors_csbm": 0.078554,
+            "dotation": 0.012,
+            "cle": 0.091937
+          },
           "unite": "Md€",
           "annee": 2025,
-          "statut": "calcule",
+          "statut": "estime",
           "source": "ccss_2026_10",
-          "reference": "CCSS, rapport de octobre 2026, colonne 2025 : fiche 4.3, tableau 2 « Charges et produits nets de la CNAM-Maladie », ligne « Prestations sociales nettes » (p. 173 du PDF) ; fiche 4.16, tableau 1, lignes « Charges de gestion courante », « Dont CANSSM » et « Transferts d’équilibrage » par régime, et tableau 2, colonne « Spécifique » (p. 211).",
+          "reference": "CCSS, rapport de octobre 2026, colonne 2025 : fiche 4.3, tableau 2 « Charges et produits nets de la CNAM-Maladie », ligne « Prestations sociales nettes » (p. 173 du PDF) ; fiche 4.16, tableau 1, lignes « Charges de gestion courante », « Dont CANSSM » et « Transferts d’équilibrage » par régime, et tableau 2, colonne « Spécifique » (p. 211). Indemnités journalières des exploitants (IJ Amexa) : MSA, bilan démographique et financier 2025 du régime des non-salariés agricoles, feuille « NSA1 », tableau 4, ligne « IJ AMEXA » ; hors intégration financière : CCSS, rapport d’octobre 2026, fiche 4.1 (p. 158 du PDF).",
           "date_controle": "2026-12-06",
-          "methode": "Part des prestations de la branche maladie que le régime finance lui-même (vue financière). Autres régimes : charges spécifiques (fiche 4.16, tableau 2) moins leurs charges de gestion (CANSSM pour les mines ; pour les autres régimes, charges de gestion hors CANSSM réparties au prorata de leurs charges spécifiques, faute de détail publié), multipliées par (1 − dotation d’équilibrage reçue du régime général ÷ charges spécifiques), la dotation étant supposée couvrir prestations et gestion au prorata. Régime général : prestations sociales nettes de la CNAM-Maladie, qui portent les prestations de droit commun de tous les régimes intégrés financièrement (fiche 4.3), plus la part des dotations d’équilibrage qui couvre des prestations des autres régimes. Frais de gestion exclus partout."
+          "methode": "Part des prestations de la branche maladie que le régime finance lui-même (vue financière). Autres régimes : charges spécifiques (fiche 4.16, tableau 2) moins leurs charges de gestion (CANSSM pour les mines ; pour les autres régimes, charges de gestion hors CANSSM réparties au prorata de leurs charges spécifiques, faute de détail publié), multipliées par (1 − dotation d’équilibrage reçue du régime général ÷ charges spécifiques), la dotation étant supposée couvrir prestations et gestion au prorata. Régime général : prestations sociales nettes de la CNAM-Maladie, qui portent les prestations de droit commun de tous les régimes intégrés financièrement (fiche 4.3), plus la part des dotations d’équilibrage qui couvre des prestations des autres régimes. Frais de gestion exclus partout. Exploitants agricoles : les indemnités journalières maladie (IJ Amexa, publiées par la MSA), hors CSBM et hors de l’intégration financière au régime général, sont retirées des prestations spécifiques, et la dotation d’équilibrage est rapportée aux charges spécifiques hors IJ. Que les charges spécifiques publiées par la Commission des comptes comprennent ces IJ est déduit de sa fiche 4.1 (branche maladie « AMEXA ») : estimation. Le reste des prestations spécifiques garde la structure commune supposée."
+        },
+        {
+          "objet": "ij_hors_integration",
+          "valeur": 0.065531,
+          "unite": "Md€",
+          "annee": 2021,
+          "statut": "officiel",
+          "source": "msa_bilan_nsa_2022",
+          "reference": "MSA, bilan démographique et financier 2022 du régime des non-salariés agricoles, classeur, feuille « NSA1 », tableau 4 « Charges », ligne « IJ AMEXA », colonne 2021. Extrait conservé dans sources/msa/.",
+          "date_controle": "2026-12-13",
+          "note": "Indemnités journalières maladie des exploitants agricoles : hors CSBM, et hors de l’intégration financière de la branche maladie au régime général (CCSS, octobre 2026, fiche 4.1). Retirées des prestations spécifiques dans la clé de financement du bloc."
+        },
+        {
+          "objet": "ij_hors_integration",
+          "valeur": 0.069947,
+          "unite": "Md€",
+          "annee": 2022,
+          "statut": "officiel",
+          "source": "msa_bilan_nsa_2022",
+          "reference": "MSA, bilan démographique et financier 2022 du régime des non-salariés agricoles, classeur, feuille « NSA1 », tableau 4 « Charges », ligne « IJ AMEXA », colonne 2022. Extrait conservé dans sources/msa/.",
+          "date_controle": "2026-12-13",
+          "note": "Indemnités journalières maladie des exploitants agricoles : hors CSBM, et hors de l’intégration financière de la branche maladie au régime général (CCSS, octobre 2026, fiche 4.1). Retirées des prestations spécifiques dans la clé de financement du bloc."
+        },
+        {
+          "objet": "ij_hors_integration",
+          "valeur": 0.071346,
+          "unite": "Md€",
+          "annee": 2023,
+          "statut": "officiel",
+          "source": "msa_bilan_nsa_2024",
+          "reference": "MSA, bilan démographique et financier 2024 du régime des non-salariés agricoles, classeur, feuille « NSA1 », tableau 4 « Charges », ligne « IJ AMEXA », colonne 2023. Extrait conservé dans sources/msa/.",
+          "date_controle": "2026-12-13",
+          "note": "Indemnités journalières maladie des exploitants agricoles : hors CSBM, et hors de l’intégration financière de la branche maladie au régime général (CCSS, octobre 2026, fiche 4.1). Retirées des prestations spécifiques dans la clé de financement du bloc."
+        },
+        {
+          "objet": "ij_hors_integration",
+          "valeur": 0.076779,
+          "unite": "Md€",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "msa_bilan_nsa_2024",
+          "reference": "MSA, bilan démographique et financier 2024 du régime des non-salariés agricoles, classeur, feuille « NSA1 », tableau 4 « Charges », ligne « IJ AMEXA », colonne 2024. Extrait conservé dans sources/msa/.",
+          "date_controle": "2026-12-13",
+          "note": "Indemnités journalières maladie des exploitants agricoles : hors CSBM, et hors de l’intégration financière de la branche maladie au régime général (CCSS, octobre 2026, fiche 4.1). Retirées des prestations spécifiques dans la clé de financement du bloc."
+        },
+        {
+          "objet": "ij_hors_integration",
+          "valeur": 0.078554,
+          "unite": "Md€",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "msa_bilan_nsa_2025",
+          "reference": "MSA, bilan démographique et financier 2025 du régime des non-salariés agricoles, classeur, feuille « NSA1 », tableau 4 « Charges », ligne « IJ AMEXA », colonne 2025. Extrait conservé dans sources/msa/.",
+          "date_controle": "2026-12-13",
+          "note": "Indemnités journalières maladie des exploitants agricoles : hors CSBM, et hors de l’intégration financière de la branche maladie au régime général (CCSS, octobre 2026, fiche 4.1). Retirées des prestations spécifiques dans la clé de financement du bloc."
         }
       ],
       "parts": [
@@ -2594,7 +2679,8 @@
         }
       ],
       "champ_court": "compte de la Cnam-Maladie (champ PUMa)",
-      "principal": ["charges_nettes"]
+      "principal": ["charges_nettes"],
+      "parent": "regime_general"
     },
     {
       "id": "ccmsa",
@@ -2899,7 +2985,8 @@
         }
       ],
       "champ_court": "soins de la branche AT-MP du régime général",
-      "principal": ["soins"]
+      "principal": ["soins"],
+      "parent": "regime_general"
     },
     {
       "id": "mutuelles",
@@ -3632,7 +3719,8 @@
         }
       ],
       "champ_court": "sinistres santé en assurance directe (SFCR, R0310)",
-      "principal": ["sinistres_frais_medicaux"]
+      "principal": ["sinistres_frais_medicaux"],
+      "parent": "mutuelles"
     },
     {
       "id": "oc_btp_prevoyance",
@@ -3737,7 +3825,8 @@
         }
       ],
       "champ_court": "sinistres santé en assurance directe (SFCR, R0310)",
-      "principal": ["sinistres_frais_medicaux"]
+      "principal": ["sinistres_frais_medicaux"],
+      "parent": "institutions_prevoyance"
     },
     {
       "id": "oc_malakoff_humanis_prevoyance",
@@ -3843,7 +3932,8 @@
         }
       ],
       "champ_court": "sinistres santé en assurance directe (SFCR, R0310)",
-      "principal": ["sinistres_frais_medicaux"]
+      "principal": ["sinistres_frais_medicaux"],
+      "parent": "institutions_prevoyance"
     },
     {
       "id": "oc_ag2r_prevoyance",
@@ -3948,7 +4038,8 @@
         }
       ],
       "champ_court": "sinistres santé en assurance directe (SFCR, R0310)",
-      "principal": ["sinistres_frais_medicaux"]
+      "principal": ["sinistres_frais_medicaux"],
+      "parent": "institutions_prevoyance"
     },
     {
       "id": "oc_klesia_prevoyance",
@@ -4034,7 +4125,8 @@
         }
       ],
       "champ_court": "sinistres santé en assurance directe (SFCR, R0310)",
-      "principal": ["sinistres_frais_medicaux"]
+      "principal": ["sinistres_frais_medicaux"],
+      "parent": "institutions_prevoyance"
     },
     {
       "id": "oc_axa_france_vie",
@@ -4139,7 +4231,8 @@
         }
       ],
       "champ_court": "sinistres santé en assurance directe (SFCR, R0310)",
-      "principal": ["sinistres_frais_medicaux"]
+      "principal": ["sinistres_frais_medicaux"],
+      "parent": "entreprises_assurance"
     },
     {
       "id": "chu",
@@ -4868,7 +4961,8 @@
         }
       ],
       "champ_court": "produits totaux du compte financier, toutes activités (AP-HP)",
-      "principal": ["produits_totaux"]
+      "principal": ["produits_totaux"],
+      "parent": "chu"
     },
     {
       "id": "autres_chr",
@@ -4932,7 +5026,8 @@
         "reference": "DREES, Les établissements de santé en 2024 (édition 2026), annexe 2 « Cadre juridique et institutionnel des établissements de santé », p. 1 du PDF."
       },
       "champ_court": "poids dans les recettes des hôpitaux publics (DREES)",
-      "principal": ["poids_recettes"]
+      "principal": ["poids_recettes"],
+      "parent": "chu"
     },
     {
       "id": "hcl",
@@ -5042,7 +5137,8 @@
         }
       ],
       "champ_court": "recettes de la plaquette « chiffres clés » (HCL)",
-      "principal": ["recettes_chiffres_cles"]
+      "principal": ["recettes_chiffres_cles"],
+      "parent": "autres_chr"
     },
     {
       "id": "aphm",
@@ -5147,7 +5243,8 @@
         }
       ],
       "champ_court": "produits totaux du compte financier, toutes activités",
-      "principal": ["produits_totaux"]
+      "principal": ["produits_totaux"],
+      "parent": "autres_chr"
     },
     {
       "id": "chu_lille",
@@ -5242,7 +5339,8 @@
         }
       ],
       "champ_court": "produits totaux du compte financier, toutes activités",
-      "principal": ["produits_totaux"]
+      "principal": ["produits_totaux"],
+      "parent": "autres_chr"
     },
     {
       "id": "chu_bordeaux",
@@ -5347,7 +5445,8 @@
         }
       ],
       "champ_court": "produits totaux du compte financier, toutes activités",
-      "principal": ["produits_totaux"]
+      "principal": ["produits_totaux"],
+      "parent": "autres_chr"
     },
     {
       "id": "chu_montpellier",
@@ -5446,7 +5545,8 @@
         }
       ],
       "champ_court": "recettes de la plaquette « chiffres clés » (CHU de Montpellier)",
-      "principal": ["recettes_chiffres_cles"]
+      "principal": ["recettes_chiffres_cles"],
+      "parent": "autres_chr"
     },
     {
       "id": "chu_nice",
@@ -5541,7 +5641,8 @@
         }
       ],
       "champ_court": "produits totaux du compte financier, toutes activités",
-      "principal": ["produits_totaux"]
+      "principal": ["produits_totaux"],
+      "parent": "autres_chr"
     },
     {
       "id": "chu_dijon",
@@ -5616,7 +5717,8 @@
         }
       ],
       "champ_court": "produits totaux du compte financier, toutes activités",
-      "principal": ["produits_totaux"]
+      "principal": ["produits_totaux"],
+      "parent": "autres_chr"
     },
     {
       "id": "cliniques",
@@ -5749,7 +5851,8 @@
         }
       ],
       "champ_court": "chiffre d’affaires France publié par le groupe",
-      "principal": ["chiffre_affaires_france"]
+      "principal": ["chiffre_affaires_france"],
+      "parent": "cliniques"
     },
     {
       "id": "elsan",
@@ -5853,7 +5956,8 @@
         }
       ],
       "champ_court": "chiffre d’affaires France publié par le groupe",
-      "principal": ["chiffre_affaires_france"]
+      "principal": ["chiffre_affaires_france"],
+      "parent": "cliniques"
     },
     {
       "id": "vivalto_sante",
@@ -5907,7 +6011,8 @@
         }
       ],
       "champ_court": "chiffre d’affaires France publié par le groupe",
-      "principal": ["chiffre_affaires_france"]
+      "principal": ["chiffre_affaires_france"],
+      "parent": "cliniques"
     },
     {
       "id": "almaviva_sante",
@@ -5961,7 +6066,8 @@
         }
       ],
       "champ_court": "chiffre d’affaires du groupe, Canada compris",
-      "principal": ["chiffre_affaires_groupe"]
+      "principal": ["chiffre_affaires_groupe"],
+      "parent": "cliniques"
     },
     {
       "id": "spec_ophtalmologie",
