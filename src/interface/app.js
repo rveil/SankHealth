@@ -6,7 +6,7 @@
 // de navigation (pile.js) et les transitions (transitions.js) ont leur module.
 //
 // Trois niveaux de commandes : toujours visibles (périmètre, année, Explorer,
-// Démo), volet replié (détail, couleurs, filtres, comparaison, style), menu
+// Parcours), volet replié (détail, couleurs, filtres, comparaison, style), menu
 // « Partager » (lien, exports, présentation).
 //
 // Portage du composant du prototype d'origine (même état, mêmes interactions),
@@ -26,7 +26,7 @@ import { FenetreIndicateur } from './indicateur.js';
 import { tuileDuPanneau } from '../contexte.js';
 import { TableauFlux } from './tableau.js';
 import { Explorer } from './explorer.js';
-import { Repere, quitterLecture, avancer, lectureCourante, etapeDeLaDemo, fenetreFlottante, ouverturesDeLEtat } from './parcours.js';
+import { Repere, quitterLecture, avancer, lectureCourante, etapeDeLaDemo, fenetreFlottante, ouverturesDeLEtat, FenetreParcours } from './parcours.js';
 import { Aide } from './aide.js';
 import { Entete, Bandeau } from './entete.js';
 import { descriptionVue } from './partager.js';
@@ -558,7 +558,7 @@ export class App extends Component {
     }
     if (e.key === '/' && !fenetre && !e.ctrlKey && !e.metaKey && !e.altKey && !SAISIE.test((e.target && e.target.tagName) || '')) {
       e.preventDefault();
-      this.setState({ panneau: 'explorer' });
+      this.setState({ panneau: 'explorer', ongletExplorer: null });
       return;
     }
     if ((e.key === 'p' || e.key === 'P') && !fenetre && !e.ctrlKey && !e.metaKey && !e.altKey && !SAISIE.test((e.target && e.target.tagName) || '')) {
@@ -772,7 +772,8 @@ export class App extends Component {
       ${!S.integre && tuileDuPanneau(S.panneau) ? html`<${FenetreIndicateur} app=${this} fermer=${this.fermer} />` : null}
       ${!S.integre && S.panneau === 'aide' ? html`<${Aide} textes=${D.textes} fermer=${this.fermer} />` : null}
       ${!S.integre && S.panneau === 'tableau' ? html`<${TableauFlux} app=${this} fermer=${this.fermer} />` : null}
-      ${!S.integre && S.panneau === 'explorer' ? html`<${Explorer} app=${this} fermer=${this.fermer} />` : null}
+      ${!S.integre && S.panneau === 'explorer' ? html`<${Explorer} app=${this} fermer=${this.fermer} onglet=${S.ongletExplorer} />` : null}
+      ${!S.integre && S.panneau === 'parcours' ? html`<${FenetreParcours} app=${this} fermer=${this.fermer} />` : null}
       ${!S.integre && colonneDuPanneau(S.panneau) ? html`<${FenetreColonne} app=${this} fermer=${this.fermer} />` : null}
       ${repere && !S.integre ? html`<${Repere} cible=${repere} />` : null}
     </div>`;

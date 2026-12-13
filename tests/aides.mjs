@@ -58,3 +58,10 @@ export function* combinaisons(annees = ANNEES, perimetres = PERIMETRES) {
 }
 
 export const decrire = ({ annee, opts }) => `${annee} ${opts.perimetre} fin=${+opts.detailFin} off=${+opts.detailOff} dest=${+opts.detailDest}`;
+
+// Textes des lectures guidées (parcours, questions) : aucun montant ni
+// pourcentage écrit à la main. Les gabarits ({variable}) sont retirés, ainsi
+// que les seuls termes qui comportent un chiffre sans être une valeur : les
+// noms des secteurs conventionnels et la tarification à l'activité (T2A).
+export const TERMES_CHIFFRES = /\bsecteurs? [12]\b|\bT2A\b/g;
+export const sansGabarit = t => String(t).replace(/\{\w+\}/g, '').replace(TERMES_CHIFFRES, '');

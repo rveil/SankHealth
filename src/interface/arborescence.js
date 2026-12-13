@@ -3,7 +3,9 @@
 // destinations), ou blocs qui rendent actif le titre d'une colonne
 // optionnelle (modes de rémunération, intermédiaires). Contenu :
 // src/arborescences.js. Un clic sur un bloc ferme la fenêtre et ouvre le bloc
-// zoomé (ou sélectionné dans le zoom de son parent), sa fiche ouverte.
+// zoomé (ou sélectionné dans le zoom de son parent), sa fiche ouverte. Le rendu
+// de l'arbre (Arbre) sert aussi à l'onglet « Arborescences » d'« Explorer »
+// (version 0.56.0).
 
 import { html } from './html.js';
 import { Fenetre } from './fenetre.js';
@@ -12,38 +14,57 @@ import { fmt } from '../format.js';
 
 const NIVEAUX_EN_LETTRES = ['', 'un', 'deux', 'trois', 'quatre'];
 
-export function FenetreColonne({ app, fermer }) {
-  const S = app.state, M = app.props.modele;
-  const c = colonneDuPanneau(S.panneau);
-  if (!c) return null;
-  const contenu = contenuColonne(M, S, c.id);
-  const postes = c.id === 'offreurs' && S.perimetre !== 'csbm';
-  const titre = postes ? 'Postes de dépenses' : c.titre;
-  const arbre = ['financeurs', 'offreurs', 'destinations'].includes(c.id);
-  const provisoire = M.YEARS[S.year] && M.YEARS[S.year].provisoire;
-  const n = contenu.niveaux.length;
-  const ouvrir = noeud => app.ouvrirBloc(noeud.etat, noeud.id);
-
+// Arbre d'un groupe de blocs (version 0.56.0 : partagé par la fenêtre d'une
+// colonne et l'onglet « Arborescences » d'« Explorer »). Nœud : { id,
+// libelle, montant, etat (null : non cliquable), enfants, decoupage, info,
+// niveaux, membre, texteMontant (montant déjà mis en forme), attr (attribut
+// data-* du bouton) }. ouvrir(noeud) : ce que fait un clic.
+export function Arbre({ noeuds, ouvrir, libelle, arbre = true }) {
+  const montant = noeud => noeud.texteMontant != null ? noeud.texteMontant : fmt(noeud.montant);
+  const attrs = noeud => (noeud.attr ? { [noeud.attr]: noeud.id } : { 'data-bloc': noeud.id });
   // Détail d'un type (membres de niveau 2 : établissements, spécialités…) :
   // en pastilles, pour que la profondeur se lise d'un coup d'œil.
   const pastille = noeud => html`<li key=${noeud.id}>${noeud.etat
-    ? html`<button type="button" class="hf-pastille" data-bloc=${noeud.id} onClick=${() => ouvrir(noeud)}>${noeud.libelle} <span class="hf-num montant">${fmt(noeud.montant)}</span></button>`
-    : html`<span class="hf-pastille inactive">${noeud.libelle} <span class="hf-num montant">${fmt(noeud.montant)}</span></span>`}</li>`;
+    ? html`<button type="button" class="hf-pastille" ...${attrs(noeud)} onClick=${() => ouvrir(noeud)}>${noeud.libelle} <span class="hf-num montant">${montant(noeud)}</span></button>`
+    : html`<span class="hf-pastille inactive">${noeud.libelle} <span class="hf-num montant">${montant(noeud)}</span></span>`}</li>`;
   const ligne = (noeud, niveau) => {
     const pastilles = noeud.enfants.length && noeud.enfants.every(e => e.membre);
     const contenuLigne = [
       html`<span class="nom">${noeud.libelle}${noeud.decoupage && noeud.decoupage !== 'par type' && noeud.enfants.length ? html`<span class="decoupage"> · ${noeud.decoupage}</span>` : null}</span>`,
       html`<span class="repere">${noeud.info || (arbre && niveau === 0 && noeud.niveaux > 1 ? `${noeud.niveaux} niveaux` : '')}</span>`,
-      html`<span class="hf-num montant">${fmt(noeud.montant)}</span>`,
+      html`<span class="hf-num montant">${montant(noeud)}</span>`,
     ];
-    return html`<li key=${noeud.id} class=${'hf-arbre-noeud niveau' + niveau}>
+    return html`<li key=${noeud.id} class=${'hf-arbre-noeud niveau' + Math.min(niveau, 3)}>
       ${noeud.etat
-        ? html`<button type="button" class="hf-arbre-ligne" data-bloc=${noeud.id} onClick=${() => ouvrir(noeud)}>${contenuLigne}</button>`
+        ? html`<button type="button" class="hf-arbre-ligne" ...${attrs(noeud)} onClick=${() => ouvrir(noeud)}>${contenuLigne}</button>`
         : html`<div class="hf-arbre-ligne inactive">${contenuLigne}</div>`}
       ${pastilles ? html`<ul class="hf-arbre hf-pastilles" aria-label=${noeud.libelle}>${noeud.enfants.map(pastille)}</ul>`
         : noeud.enfants.length ? html`<ul class="hf-arbre" aria-label=${noeud.libelle}>${noeud.enfants.map(e => ligne(e, niveau + 1))}</ul>` : null}
     </li>`;
   };
+  return html`<ul class="hf-arbre racine" aria-label=${libelle}>${noeuds.map(x => ligne(x, 0))}</ul>`;
+}
+
+// Titre d'une colonne : « Postes de dépenses » pour les offreurs hors CSBM.
+export const titreColonne = (c, perimetre) => (c.id === 'offreurs' && perimetre !== 'csbm' ? 'Postes de dépenses' : c.titre);
+// Phrase des niveaux de zoom d'une arborescence de colonne.
+export function phraseNiveaux(contenu) {
+  const n = contenu.niveaux.length;
+  if (!n) return null;
+  return n > 1 ? `Jusqu’à ${NIVEAUX_EN_LETTRES[n] || n} niveaux de zoom : ${contenu.niveaux.join(' › ')}.` : `Un niveau : ${contenu.niveaux[0]}.`;
+}
+export const estArbre = c => ['financeurs', 'offreurs', 'destinations'].includes(c.id);
+
+export function FenetreColonne({ app, fermer }) {
+  const S = app.state, M = app.props.modele;
+  const c = colonneDuPanneau(S.panneau);
+  if (!c) return null;
+  const contenu = contenuColonne(M, S, c.id);
+  const titre = titreColonne(c, S.perimetre);
+  const arbre = estArbre(c);
+  const provisoire = M.YEARS[S.year] && M.YEARS[S.year].provisoire;
+  const ouvrir = noeud => app.ouvrirBloc(noeud.etat, noeud.id);
+  const niveaux = arbre ? phraseNiveaux(contenu) : null;
 
   return html`<${Fenetre} titreId="hf-colonne-titre" classe="large hf-colonne" fermer=${fermer}>
       <div class="tete">
@@ -54,9 +75,7 @@ export function FenetreColonne({ app, fermer }) {
           </div>
           <button type="button" class="hf-fermer" data-focus-initial onClick=${fermer} aria-label=${`Fermer la fenêtre « ${titre} »`}>×</button>
         </div>
-        ${arbre && n ? html`<p class="hf-colonne-niveaux">${n > 1
-          ? html`Jusqu’à ${NIVEAUX_EN_LETTRES[n] || n} niveaux de zoom : ${contenu.niveaux.join(' › ')}.`
-          : html`Un niveau : ${contenu.niveaux[0]}.`}</p>` : null}
+        ${niveaux ? html`<p class="hf-colonne-niveaux">${niveaux}</p>` : null}
         ${contenu.intro ? html`<p class="hf-perspective-note">${contenu.intro}</p>` : null}
       </div>
       <div class="corps">
@@ -65,7 +84,7 @@ export function FenetreColonne({ app, fermer }) {
           : contenu.groupes.map((g, i) => html`<section key=${i} class="hf-explorer-section">
               ${g.titre ? html`<h3>${g.titre}</h3>` : null}
               ${g.note ? html`<p class="hf-perspective-note">${g.note}</p>` : null}
-              <ul class="hf-arbre racine" aria-label=${g.titre || titre}>${g.noeuds.map(x => ligne(x, 0))}</ul>
+              <${Arbre} noeuds=${g.noeuds} ouvrir=${ouvrir} libelle=${g.titre || titre} arbre=${arbre} />
             </section>`)}
         ${contenu.vide ? null : html`<p class="hf-perspective-note">${arbre
           ? 'Un clic ouvre le bloc dans le diagramme, sa fiche ouverte : zoomé s’il est au premier niveau, sinon sélectionné dans le zoom du niveau au-dessus.'

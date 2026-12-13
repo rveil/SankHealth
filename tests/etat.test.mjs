@@ -44,7 +44,9 @@ test('démo : raccourci « ?demo », anciens liens de parcours et de choix du pa
   for (const ancien of ['decideur', 'professionnel', 'grand_public']) {
     assert.deepEqual(lireEtat(`?parcours=${ancien}&etape=4`, modele, ids), { ...DEF, parcours: 'demo', etape: 0 }, ancien);
   }
-  assert.equal(lireEtat('?panneau=parcours', modele, ids).panneau, 'explorer');
+  // « panneau=parcours » : fenêtre de choix des parcours (version 0.56.0 ; elle ouvrait « Explorer » auparavant)
+  assert.equal(lireEtat('?panneau=parcours', modele, ids).panneau, 'parcours');
+  assert.equal(ecrireEtat(lireEtat('?panneau=parcours', modele, ids), modele), 'panneau=parcours');
   assert.equal(ecrireEtat(lireEtat('?demo=3', modele, ids), modele), 'parcours=demo&etape=3');
 });
 

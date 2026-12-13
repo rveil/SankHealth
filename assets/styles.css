@@ -179,6 +179,8 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 .hf-cote.double .hf-carte-parcours { flex: 0 0 auto; max-height: 52%; border-bottom: 1px solid var(--line); }
 .hf-fenetre.hf-panneau { flex: 1 1 auto; min-height: 0; width: auto; max-height: none; overflow: auto; border: 0; border-radius: 0; box-shadow: none; }
 .hf-panneau .tete { padding: 14px 18px 12px; }
+/* lecture guidée : la fiche, rangée sous la carte, est courte ; son en-tête défile avec elle (version 0.56.0) */
+.hf-root.avec-parcours .hf-panneau .tete { position: static; }
 .hf-panneau .corps { padding: 14px 18px 18px; }
 .hf-panneau h2 { font-size: 19px; }
 .hf-panneau h2:focus:not(:focus-visible) { outline: none; }
@@ -224,6 +226,28 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 .hf-outil.hf-explorer-bouton { border-color: var(--accent); background: var(--accent); color: var(--chipActiveInk); }
 .hf-explorer-ligne.question button { grid-template-columns: 1fr; gap: 1px; }
 .hf-explorer-ligne.question .nom { font-weight: 600; }
+/* fenêtre « Parcours » (version 0.56.0) */
+.hf-fenetre.hf-fenetre-parcours { width: min(660px, 100%); }
+.hf-parcours-liste { list-style: none; margin: 0; padding: 0; }
+.hf-parcours-rubrique { font-family: 'Spectral', serif; font-size: 16px; margin: 16px 0 4px; color: var(--ink); }
+.hf-parcours-ligne button { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; align-items: baseline; width: 100%; min-height: 44px; text-align: left; font: inherit; font-size: 14px;
+  padding: 8px 12px; border: 0; border-bottom: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; }
+.hf-parcours-ligne button:hover { background: var(--bg2); }
+.hf-parcours-ligne .nom { font-weight: 600; }
+.hf-parcours-ligne .etapes { color: var(--muted); font-size: 12px; white-space: nowrap; }
+.hf-parcours-ligne .resume { grid-column: 1 / -1; color: var(--muted); font-size: 12.5px; line-height: 1.45; }
+.hf-parcours-ligne.demo button { background: var(--bg2); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 6px; }
+.hf-parcours-ligne.demo .nom { font-family: 'Spectral', serif; font-size: 17px; }
+/* onglets d'« Explorer » (version 0.56.0) : hauteur fixe, la fenêtre ne saute pas d'un onglet à l'autre */
+.hf-voile > .hf-fenetre.hf-explorer { height: 84vh; }
+.hf-onglets { display: flex; flex-wrap: wrap; gap: 2px; margin-top: 12px; border-bottom: 1px solid var(--line); }
+.hf-onglets [role="tab"] { font: inherit; font-size: 14px; font-weight: 600; min-height: 36px; padding: 6px 14px; border: 1px solid transparent; border-bottom: 0; border-radius: 6px 6px 0 0;
+  background: transparent; color: var(--muted); cursor: pointer; margin-bottom: -1px; }
+.hf-onglets [role="tab"]:hover { color: var(--ink); background: var(--bg2); }
+.hf-onglets [role="tab"][aria-selected="true"] { color: var(--ink); background: var(--panel); border-color: var(--line); box-shadow: inset 0 3px 0 var(--accent); }
+.hf-onglets [role="tab"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (pointer: coarse) { .hf-onglets [role="tab"] { min-height: 44px; } }
+@media (max-width: 520px) { .hf-onglets [role="tab"] { flex: 1 1 auto; padding: 6px 8px; } }
 .hf-recherche { margin-top: 12px; }
 .hf-recherche label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
 .hf-recherche input { width: 100%; box-sizing: border-box; font: inherit; font-size: 15px; padding: 8px 10px; border: 1px solid var(--muted); border-radius: 6px; background: var(--panel); color: var(--ink); }

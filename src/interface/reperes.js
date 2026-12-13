@@ -18,8 +18,9 @@ export const REPERES = {
   'couleur-aval': { dans: '#hf-affichage', bouton: 'Aval', ouvre: 'affichage' },
   'filtre-menages': { dans: '#hf-filtres', bouton: 'Ménages', ouvre: 'filtres' },
   'perimetre-ondam': { dans: '.hf-perimetres', bouton: 'ONDAM' },
+  'perimetre-pathologies': { dans: '.hf-perimetres', bouton: 'Pathologies' },
   'explorer-recherche': { sel: '#hf-recherche-champ' },
-  'explorer-questions': { sel: '#hf-ex-questions' },
+  'explorer-questions': { sel: '#hf-onglet-questions' },
   'fiche-zoomer': { dans: '.hf-panneau .hf-fiche-actions', bouton: 'Zoomer', ouvre: 'fiche' },
   'entete-intermediaires': { sel: '[data-entete="intermediaires"]' },
   'entete-modes': { sel: '[data-entete="modes"]' },
@@ -27,6 +28,12 @@ export const REPERES = {
   ariane: { sel: '.hf-entite' },
   comparer: { sel: '#hf-comparer', ouvre: 'affichage' },
   partager: { sel: '.hf-menu-bouton' },
+  // parcours des fonctionnalités (version 0.56.0)
+  'explorer-bouton': { sel: '.hf-explorer-bouton' },
+  'parcours-bouton': { sel: '.hf-parcours-bouton' },
+  croissance: { sel: '.hf-panneau [data-bloc="croissance"] .hf-periode', ouvre: 'fiche' },
+  tableau: { dans: '.hf-outils', bouton: 'Tableau des flux' },
+  'info-reste': { sel: '[data-tuile="reste_a_charge"]' },
 };
 
 const PREFIXE_NOEUD = 'noeud:';

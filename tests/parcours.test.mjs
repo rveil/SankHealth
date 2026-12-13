@@ -3,7 +3,7 @@
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { chargerTout, ANNEES } from './aides.mjs';
+import { chargerTout, ANNEES, sansGabarit } from './aides.mjs';
 import { variablesParcours, texteEtape, etatEtape } from '../src/parcours.js';
 import fs from 'node:fs';
 import { etatParDefaut, ecrireEtat, lireEtat, identifiantsConnus } from '../src/etat.js';
@@ -16,22 +16,29 @@ const { donnees, modele } = await chargerTout();
 const P = donnees.parcours.parcours;
 const IDS = P.map(p => p.id);
 
-test('une démo de six étapes, des parcours de plusieurs étapes, des questions d’une étape', () => {
+test('une démo générale de huit étapes, des parcours thématiques, des questions d’une étape rangées par thème', () => {
   assert.equal(IDS[0], 'demo');
   assert.equal(new Set(IDS).size, IDS.length, 'identifiants distincts');
   const demos = P.filter(p => p.type === 'demo'), parcours = P.filter(p => p.type === 'parcours'), questions = P.filter(p => p.type === 'question');
   assert.equal(demos.length, 1);
   assert.equal(demos.length + parcours.length + questions.length, P.length, 'chaque lecture est la démo, un parcours ou une question');
-  assert.equal(demos[0].etapes.length, 6, `démo : ${demos[0].etapes.length} étapes`);
+  assert.equal(demos[0].etapes.length, 8, `démo : ${demos[0].etapes.length} étapes`);
+  assert.equal(demos[0].titre, 'Démo générale');
   assert.deepEqual(demos[0].etapes[0].etat, {}, 'la démo part de la vue par défaut');
   assert.deepEqual(demos[0].etapes[demos[0].etapes.length - 1].etat, {}, 'et y revient');
-  // deux parcours ciblés pour un public interne : l'ONDAM, les médecins libéraux en négociation
-  assert.deepEqual(parcours.map(p => p.id), ['parcours-ondam', 'parcours-negociation-medecins']);
+  // parcours thématiques (version 0.56.0) : les deux parcours existants gardent leur identifiant (anciens liens)
+  assert.deepEqual(parcours.map(p => p.id), ['parcours-ondam', 'parcours-negociation-medecins', 'parcours-hopital', 'parcours-pathologies', 'parcours-destinations', 'parcours-fonctionnalites']);
   for (const p of parcours) {
-    assert.ok(p.etapes.length >= 3 && p.etapes.length <= 6, `${p.id} : ${p.etapes.length} étapes`);
+    assert.ok(p.etapes.length >= 3 && p.etapes.length <= 8, `${p.id} : ${p.etapes.length} étapes`);
     assert.ok(p.formulations && p.formulations.length >= 3, `${p.id} : formulations`);
-    for (const e of p.etapes) assert.equal(e.cible, undefined, `${p.id} : un parcours n’a pas de halo`);
   }
+  // seul le parcours des fonctionnalités désigne des commandes (halo), comme la démo
+  for (const p of parcours) for (const e of p.etapes) assert.equal(!!e.cible, p.id === 'parcours-fonctionnalites', `${p.id} « ${e.titre} » : halo`);
+  // thèmes des questions
+  const themes = donnees.parcours.themes.map(t => t.id);
+  assert.equal(new Set(themes).size, themes.length);
+  for (const q of questions) assert.ok(themes.includes(q.theme), `${q.id} : thème « ${q.theme} »`);
+  for (const t of themes) assert.ok(questions.some(q => q.theme === t), `thème « ${t} » sans question`);
   assert.ok(questions.length >= 12, `${questions.length} questions`);
   for (const p of P) assert.ok(p.titre && p.resume, p.id);
   for (const q of questions) {
@@ -45,8 +52,11 @@ test('une démo de six étapes, des parcours de plusieurs étapes, des questions
 });
 
 test('aucun chiffre en dur dans les textes des parcours', () => {
+  // seuls les noms des secteurs et la T2A comportent un chiffre
+  assert.doesNotMatch(sansGabarit('secteur 1, secteur 2 Optam, T2A : {csbm}'), /\d/);
+  assert.match(sansGabarit('secteur 12 ou 3 Md€'), /\d/);
   for (const p of P) for (const e of [p.titre, p.resume, ...(p.formulations || []), p.reponse || '', ...p.etapes.flatMap(x => [x.titre, x.texte, x.commande || '', x.saisie || ''])]) {
-    assert.doesNotMatch(e.replace(/\{\w+\}/g, ''), /\d/, `${p.id} : « ${e.slice(0, 60)}… »`);
+    assert.doesNotMatch(sansGabarit(e), /\d/, `${p.id} : « ${e.slice(0, 60)}… »`);
   }
 });
 
@@ -84,13 +94,12 @@ test('les montants cités sont ceux des données', () => {
   assert.match(v.menages_part, /^\d+,\d\s%$/);
 });
 
-// Étapes de la démo : commande mise en évidence (« cible »), nommée dans un texte
-// (« commande »).
-test('démo : chaque étape désigne une commande connue et la nomme dans un texte', () => {
-  const demo = P.find(p => p.type === 'demo');
+// Étapes de la démo et du parcours des fonctionnalités : commande mise en
+// évidence (« cible »), nommée dans un texte (« commande »).
+test('démo et fonctionnalités : chaque étape désigne une commande connue et la nomme dans un texte', () => {
   const ids = identifiantsConnus(modele);
-  for (const [i, e] of demo.etapes.entries()) {
-    const nom = `étape ${i + 1} « ${e.titre} »`;
+  for (const demo of P.filter(p => p.type === 'demo' || p.id === 'parcours-fonctionnalites')) for (const [i, e] of demo.etapes.entries()) {
+    const nom = `${demo.id} étape ${i + 1} « ${e.titre} »`;
     assert.ok(e.cible, `${nom} : commande désignée`);
     assert.ok(cibleConnue(e.cible), `${nom} : « ${e.cible} » absente de src/interface/reperes.js`);
     if (e.cible.startsWith('noeud:')) assert.ok(ids.has(e.cible.slice(6)), `${nom} : nœud inconnu`);
@@ -101,23 +110,29 @@ test('démo : chaque étape désigne une commande connue et la nomme dans un tex
     assert.ok(r.sel || (r.dans && r.bouton), `${nom} : description de la commande`);
     if (r.ouvre) assert.ok(r.ouvre in OUVERTURES, `${nom} : volet ou menu inconnu`);
   }
-  // les questions et les parcours n'ont pas de halo
-  for (const q of P.filter(p => p.type !== 'demo')) for (const e of q.etapes) assert.equal(e.cible, undefined, q.id);
+  // les questions n'ont pas de halo
+  for (const q of P.filter(p => p.type === 'question')) for (const e of q.etapes) assert.equal(e.cible, undefined, q.id);
 });
 
-test('démo : six vues — vue d’ensemble, qui paie (zoom sur la Sécurité sociale), qui est payé, ONDAM et écarts, comparaison, partage', () => {
+test('démo générale : huit vues — vue d’ensemble, qui paie, qui est payé, zoom, ONDAM et écarts, pathologies, comparaison, partage', () => {
   const demo = P.find(p => p.type === 'demo').etapes;
-  assert.deepEqual(demo.map(e => e.cible), ['annees', 'couleur-amont', 'noeud:agg_es_pub', 'perimetre-ondam', 'comparer', 'partager']);
+  assert.deepEqual(demo.map(e => e.cible), ['annees', 'couleur-amont', 'noeud:agg_es_pub', 'ariane', 'perimetre-ondam', 'perimetre-pathologies', 'comparer', 'partager']);
   // « qui paie » zoome sur la Sécurité sociale, décomposée
   assert.equal(demo[1].etat.entite, 'secu');
   assert.ok(demo[1].etat.isoler && demo[1].etat.detailler);
   // l'ONDAM vient tôt (quatrième vue), avec ses écarts et un renvoi vers la page qui les explique
-  assert.equal(demo[3].etat.perimetre, 'ondam');
-  assert.ok(demo[3].liens.some(l => l.href === 'ecarts.html'));
-  assert.match(demo[3].texte, /Écarts et incohérences/);
-  assert.ok(demo[4].etat.comparer, 'comparaison d’années');
-  // dernière étape : « Partager », « Écarts et incohérences », « Sources et méthodes », Guide
-  assert.deepEqual(demo[5].liens.map(l => l.href), ['ecarts.html', 'sources-et-methodes.html', 'guide.html']);
+  // zoom sur les médecins libéraux, décomposés
+  assert.equal(demo[3].etat.entite, 'agg_med');
+  assert.ok(demo[3].etat.isoler && demo[3].etat.detailler);
+  assert.equal(demo[4].etat.perimetre, 'ondam');
+  assert.ok(demo[4].liens.some(l => l.href === 'ecarts.html'));
+  assert.match(demo[4].texte, /Écarts et incohérences/);
+  assert.equal(demo[5].etat.perimetre, 'pathologies');
+  assert.ok(demo[6].etat.comparer, 'comparaison d’années');
+  // dernière étape : « Partager », « Écarts et incohérences », « Sources et méthodes », Guide ; renvoi vers « Explorer » et « Parcours »
+  assert.deepEqual(demo[7].liens.map(l => l.href), ['ecarts.html', 'sources-et-methodes.html', 'guide.html']);
+  assert.match(demo[7].texte, /«\sExplorer\s»/);
+  assert.match(demo[7].texte, /«\sParcours\s»/);
   // plus de mécanique d'interface dans la démo : elle est dans le Guide
   for (const e of demo) assert.doesNotMatch(e.texte, /Échap|fil d’Ariane|croix de/i, e.titre);
 });
@@ -134,7 +149,7 @@ test('parcours ciblés : textes sans chiffre écrit, gabarits résolus pour chaq
   const E = etatParDefaut(modele);
   for (const p of P.filter(x => x.type === 'parcours')) {
     for (const [i, e] of p.etapes.entries()) {
-      assert.doesNotMatch(e.texte.replace(/\{\w+\}/g, ''), /\d/, `${p.id} étape ${i + 1}`);
+      assert.doesNotMatch(sansGabarit(e.texte), /\d/, `${p.id} étape ${i + 1}`);
       assert.match(e.texte, /\{\w+\}/, `${p.id} étape ${i + 1} : un montant tiré des données`);
       for (const y of ANNEES) {
         const t = texteEtape(e, variablesParcours(modele, donnees, y));
@@ -163,4 +178,24 @@ test('parcours de l’ONDAM : les montants cités sont ceux du graphe de la vue'
   // négociation : financeurs des médecins = flux du graphe
   const y = modele.DEFAULT_YEAR, v = variablesParcours(modele, donnees, y), g = modele.buildGraph(y, { perimetre: 'csbm' });
   for (const f of ['secu', 'amc', 'menages']) assert.equal(v['med_' + f], fmt(g.links.find(l => l.a === f && l.b === 'agg_med').value), f);
+});
+
+// Compatibilité (version 0.56.0) : les adresses de la démo et des parcours
+// existants ouvrent toujours l'équivalent ; « panneau=parcours » ouvre le choix.
+test('compatibilité des adresses : ?demo, ?demo=N, parcours=demo, anciens profils, parcours existants', () => {
+  const D = etatParDefaut(modele);
+  const nDemo = P.find(p => p.id === 'demo').etapes.length;
+  assert.deepEqual(lireEtat('?demo', modele, IDS), { ...D, parcours: 'demo', etape: 0 });
+  assert.deepEqual(lireEtat('?parcours=demo', modele, IDS), { ...D, parcours: 'demo', etape: 0 });
+  for (let n = 1; n <= nDemo; n++) {
+    assert.deepEqual(lireEtat(`?demo=${n}`, modele, IDS), { ...D, parcours: 'demo', etape: n - 1 }, `?demo=${n}`);
+    assert.deepEqual(lireEtat(`?parcours=demo&etape=${n}`, modele, IDS), { ...D, parcours: 'demo', etape: n - 1 });
+  }
+  for (const ancien of ['decideur', 'professionnel', 'grand_public']) assert.equal(lireEtat(`?parcours=${ancien}&etape=2`, modele, IDS).parcours, 'demo', ancien);
+  for (const id of ['parcours-ondam', 'parcours-negociation-medecins']) {
+    const p = P.find(x => x.id === id);
+    assert.ok(p && p.type === 'parcours', `${id} existe toujours`);
+    for (let n = 1; n <= p.etapes.length; n++) assert.deepEqual(lireEtat(`?parcours=${id}&etape=${n}`, modele, IDS), { ...D, parcours: id, etape: n - 1 });
+  }
+  assert.equal(lireEtat('?panneau=parcours', modele, IDS).panneau, 'parcours');
 });
