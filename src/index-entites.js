@@ -142,6 +142,30 @@ export function indexDesEntites(modele, donnees, annee) {
     else if (ondam.nodes[a.id]) ajouter('offreurs', a.id, a.label + ' (ONDAM)', ondam.nodes[a.id].value, 'ondam', {});
   }
 
+  // Postes propres à la vue ONDAM (médico-social, FIR, autres prises en
+  // charge) et financeurs propres à la DCSi (entreprises, médecine du travail)
+  const presentsAvant = new Set(entrees.map(e => e.id));
+  for (const n of Object.values(ondam.nodes).filter(x => x.kind === 'acteur' && !presentsAvant.has(x.id) && !modele.AGG_ACTEUR_MAP[x.id])) ajouter('offreurs', n.id, n.label + ' (ONDAM)', n.value, 'ondam', {});
+  for (const n of Object.values(dcsi.nodes).filter(x => x.kind === 'financeur' && !presentsAvant.has(x.id))) ajouter('financeurs', n.id, n.label + ' (DCSi)', n.value, 'dcsi', {});
+
+  // Nœuds d'écart de la vue ONDAM (versions 0.36.0 et 0.38.0) : part d'un
+  // sous-objectif que la CSBM ne mesure pas, ou CSBM au-delà du sous-objectif
+  for (const n of Object.values(ondam.nodes).filter(x => x.kind === 'ecart' && x.value > 1e-9)) ajouter('offreurs', n.id, n.label + ' (écart ONDAM)', n.value, 'ondam', {});
+
+  // Secteurs conventionnels des médecins libéraux (versions 0.53.0 et
+  // 0.54.0) : chaque secteur, sélectionné dans le zoom de la famille,
+  // chemin par secteur (case cochée)
+  const SE = modele.SECTEURS;
+  if (SE) for (const f of SE.FAMILLES) {
+    const v = SE.ventilation(f, annee);
+    const n = agr.nodes[f];
+    if (!v || !n) continue;
+    for (const s of SE.SECTEURS) {
+      const id = SE.idBande(f, s.id);
+      if (v.montant[s.id] > 1e-9) ajouter('offreurs', id, `${s.libelle} (${n.label.toLowerCase()})`, v.montant[s.id], 'csbm', { entite: f, isoler: true, secteurs: true, selection: id }, 1);
+    }
+  }
+
   // Modes de rémunération (version 0.15.0) : sous leur offreur, qui s'ouvre
   // zoomé par mode de rémunération ; chaque mode y est sélectionné
   const MO = modele.MODES;

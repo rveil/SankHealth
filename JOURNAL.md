@@ -2,6 +2,17 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.55.0 — 13 décembre 2026
+
+Cohérence des ajouts des versions 0.36.0 à 0.54.0 (demande de l’auteur).
+
+- **Recherche** : les secteurs conventionnels des médecins libéraux (« secteur 2 », « Optam », « dépassements », « secteur conventionnel ») ouvrent le zoom par secteur, le secteur sélectionné ; les écarts et les postes propres de la vue ONDAM (médico-social, FIR, autres prises en charge) et les entreprises (médecine du travail, DCSi) sont trouvables.
+- **Écarts et incohérences** : nouveau point sur les dépassements de la gynécologie et de la chirurgie orthopédique, plafonnés au financement des complémentaires et des ménages.
+- **Textes** : Guide (détail et zoom des destinations), Limites (impôts et taxes des hôpitaux publics et des ESPIC), fiche des prélèvements obligatoires (source IGAS-IGF), À propos et `LICENCES.md` (sources restrictives, données de data.ameli).
+- **Documentation** : validation par l’auteur des quatre points de la 0.54.0 (`docs/arbitrages.md`) ; procédure de mise à jour et architecture complétées.
+- **Tests** : chaque nœud trouvable par la recherche ; chaque outil d’import documenté ; chaque source citée présente au registre ; chaque dossier de sources avec son LISEZMOI ; chaque fichier de l’export JSON décrit.
+- **À valider par l’auteur** : libellés de recherche « Secteur 2 Optam (médecins libéraux) » et « … (écart ONDAM) » ; rédaction et rubrique (« à vérifier ») du point sur les dépassements plafonnés ; les points de la 0.53.0 encore ouverts.
+
 ## 0.54.0 — 13 décembre 2026
 
 Médecins par secteur conventionnel : un découpage à la fois (demande de l’auteur).
