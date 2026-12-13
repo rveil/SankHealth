@@ -103,6 +103,9 @@ Inventaire : 16 points en quatre séries (données et méthodes ; sources et lib
 | 13 déc. 2026 | Médecins par secteur : années 2022 et 2023 d’Open DAMIR interpolées | 0.60.0, point 3 | Les mesurer | Fait en 0.60.1 (2022) et 0.60.2 (2023) : toutes les années de 2021 à 2025 sont mesurées. |
 | 13 déc. 2026 | Médecins par secteur : taux de remboursement forfaits compris | 0.60.0, point 4 | Non validé : taux sur les actes seuls ; forfaits et contrats de chaque spécialité comptés à part, entièrement pour la Sécurité sociale, s’ils sont isolables par la nature de prestation ; calage inchangé | Fait en 0.61.0 : natures forfaitaires isolées (`sources/open-damir/natures-medecins-AAAA.tsv`, liste dans `outils/importer-secteurs.mjs`), `src/secteurs.js` ; note § 14. |
 | 13 déc. 2026 | Médecins par secteur : pédiatrie, hausse du taux et de la part exonérée en 2025 | 0.60.0, point 5 | Validé (valeur observée) | Rien à changer. |
+| 13 déc. 2026 | Médecins par secteur : liste des natures forfaitaires isolées dans Open DAMIR ; natures sans libellé de 2021 laissées avec les actes ; forfaits comptés à l’année de versement | 0.61.0 | Validés | Rien. |
+| 13 déc. 2026 | Explorer : arbre « Organismes » (montants de champs différents, non comparables) | 0.58.0, 0.59.0 | Puce retirée ; organismes trouvables par la recherche, fiches inchangées | Fait en 0.62.0 (champ `parent` retiré). |
+| 13 déc. 2026 | Explorer : puce active avec le message de la fenêtre « i » quand la colonne n’a pas d’arbre ; « Postes » hors CSBM | 0.59.0 | Validés | Rien. |
 
 ## À faire (session principale)
 

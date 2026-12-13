@@ -2679,8 +2679,7 @@
         }
       ],
       "champ_court": "compte de la Cnam-Maladie (champ PUMa)",
-      "principal": ["charges_nettes"],
-      "parent": "regime_general"
+      "principal": ["charges_nettes"]
     },
     {
       "id": "ccmsa",
@@ -2985,8 +2984,7 @@
         }
       ],
       "champ_court": "soins de la branche AT-MP du régime général",
-      "principal": ["soins"],
-      "parent": "regime_general"
+      "principal": ["soins"]
     },
     {
       "id": "mutuelles",
@@ -3719,8 +3717,7 @@
         }
       ],
       "champ_court": "sinistres santé en assurance directe (SFCR, R0310)",
-      "principal": ["sinistres_frais_medicaux"],
-      "parent": "mutuelles"
+      "principal": ["sinistres_frais_medicaux"]
     },
     {
       "id": "oc_btp_prevoyance",
@@ -3825,8 +3822,7 @@
         }
       ],
       "champ_court": "sinistres santé en assurance directe (SFCR, R0310)",
-      "principal": ["sinistres_frais_medicaux"],
-      "parent": "institutions_prevoyance"
+      "principal": ["sinistres_frais_medicaux"]
     },
     {
       "id": "oc_malakoff_humanis_prevoyance",
@@ -3932,8 +3928,7 @@
         }
       ],
       "champ_court": "sinistres santé en assurance directe (SFCR, R0310)",
-      "principal": ["sinistres_frais_medicaux"],
-      "parent": "institutions_prevoyance"
+      "principal": ["sinistres_frais_medicaux"]
     },
     {
       "id": "oc_ag2r_prevoyance",
@@ -4038,8 +4033,7 @@
         }
       ],
       "champ_court": "sinistres santé en assurance directe (SFCR, R0310)",
-      "principal": ["sinistres_frais_medicaux"],
-      "parent": "institutions_prevoyance"
+      "principal": ["sinistres_frais_medicaux"]
     },
     {
       "id": "oc_klesia_prevoyance",
@@ -4125,8 +4119,7 @@
         }
       ],
       "champ_court": "sinistres santé en assurance directe (SFCR, R0310)",
-      "principal": ["sinistres_frais_medicaux"],
-      "parent": "institutions_prevoyance"
+      "principal": ["sinistres_frais_medicaux"]
     },
     {
       "id": "oc_axa_france_vie",
@@ -4231,8 +4224,7 @@
         }
       ],
       "champ_court": "sinistres santé en assurance directe (SFCR, R0310)",
-      "principal": ["sinistres_frais_medicaux"],
-      "parent": "entreprises_assurance"
+      "principal": ["sinistres_frais_medicaux"]
     },
     {
       "id": "chu",
@@ -4961,8 +4953,7 @@
         }
       ],
       "champ_court": "produits totaux du compte financier, toutes activités (AP-HP)",
-      "principal": ["produits_totaux"],
-      "parent": "chu"
+      "principal": ["produits_totaux"]
     },
     {
       "id": "autres_chr",
@@ -5026,8 +5017,7 @@
         "reference": "DREES, Les établissements de santé en 2024 (édition 2026), annexe 2 « Cadre juridique et institutionnel des établissements de santé », p. 1 du PDF."
       },
       "champ_court": "poids dans les recettes des hôpitaux publics (DREES)",
-      "principal": ["poids_recettes"],
-      "parent": "chu"
+      "principal": ["poids_recettes"]
     },
     {
       "id": "hcl",
@@ -5137,8 +5127,7 @@
         }
       ],
       "champ_court": "recettes de la plaquette « chiffres clés » (HCL)",
-      "principal": ["recettes_chiffres_cles"],
-      "parent": "autres_chr"
+      "principal": ["recettes_chiffres_cles"]
     },
     {
       "id": "aphm",
@@ -5243,8 +5232,7 @@
         }
       ],
       "champ_court": "produits totaux du compte financier, toutes activités",
-      "principal": ["produits_totaux"],
-      "parent": "autres_chr"
+      "principal": ["produits_totaux"]
     },
     {
       "id": "chu_lille",
@@ -5339,8 +5327,7 @@
         }
       ],
       "champ_court": "produits totaux du compte financier, toutes activités",
-      "principal": ["produits_totaux"],
-      "parent": "autres_chr"
+      "principal": ["produits_totaux"]
     },
     {
       "id": "chu_bordeaux",
@@ -5445,8 +5432,7 @@
         }
       ],
       "champ_court": "produits totaux du compte financier, toutes activités",
-      "principal": ["produits_totaux"],
-      "parent": "autres_chr"
+      "principal": ["produits_totaux"]
     },
     {
       "id": "chu_montpellier",
@@ -5545,8 +5531,7 @@
         }
       ],
       "champ_court": "recettes de la plaquette « chiffres clés » (CHU de Montpellier)",
-      "principal": ["recettes_chiffres_cles"],
-      "parent": "autres_chr"
+      "principal": ["recettes_chiffres_cles"]
     },
     {
       "id": "chu_nice",
@@ -5641,8 +5626,7 @@
         }
       ],
       "champ_court": "produits totaux du compte financier, toutes activités",
-      "principal": ["produits_totaux"],
-      "parent": "autres_chr"
+      "principal": ["produits_totaux"]
     },
     {
       "id": "chu_dijon",
@@ -5717,8 +5701,7 @@
         }
       ],
       "champ_court": "produits totaux du compte financier, toutes activités",
-      "principal": ["produits_totaux"],
-      "parent": "autres_chr"
+      "principal": ["produits_totaux"]
     },
     {
       "id": "cliniques",
@@ -5851,8 +5834,7 @@
         }
       ],
       "champ_court": "chiffre d’affaires France publié par le groupe",
-      "principal": ["chiffre_affaires_france"],
-      "parent": "cliniques"
+      "principal": ["chiffre_affaires_france"]
     },
     {
       "id": "elsan",
@@ -5956,8 +5938,7 @@
         }
       ],
       "champ_court": "chiffre d’affaires France publié par le groupe",
-      "principal": ["chiffre_affaires_france"],
-      "parent": "cliniques"
+      "principal": ["chiffre_affaires_france"]
     },
     {
       "id": "vivalto_sante",
@@ -6011,8 +5992,7 @@
         }
       ],
       "champ_court": "chiffre d’affaires France publié par le groupe",
-      "principal": ["chiffre_affaires_france"],
-      "parent": "cliniques"
+      "principal": ["chiffre_affaires_france"]
     },
     {
       "id": "almaviva_sante",
@@ -6066,8 +6046,7 @@
         }
       ],
       "champ_court": "chiffre d’affaires du groupe, Canada compris",
-      "principal": ["chiffre_affaires_groupe"],
-      "parent": "cliniques"
+      "principal": ["chiffre_affaires_groupe"]
     },
     {
       "id": "spec_ophtalmologie",
