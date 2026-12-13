@@ -2,6 +2,12 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.60.2 — 13 décembre 2026
+
+- **Médecins libéraux** : taux de remboursement de 2023 mesurés dans Open DAMIR (ils étaient interpolés) ; toutes les années de 2021 à 2025 sont désormais mesurées. Part des dépassements des spécialistes payée par les complémentaires en ville en 2023 : 50 %.
+- **Arbitrages** : cardiologie au taux mesuré, imagerie et pédiatrie 2025 validées par l’auteur ; taux « forfaits compris » encore à trancher.
+- **À valider par l’auteur** : rien de nouveau.
+
 ## 0.60.1 — 13 décembre 2026
 
 - **Médecins libéraux** : taux de remboursement de 2022 mesurés dans Open DAMIR (ils étaient interpolés) ; part des dépassements des spécialistes payée par les complémentaires en ville recalculée pour 2022 et 2023 (environ 51 % et 49 %). 2023 reste interpolée entre 2022 et 2024 tant que les fichiers mensuels manquants ne sont pas récupérés.
