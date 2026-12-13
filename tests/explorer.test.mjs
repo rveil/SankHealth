@@ -193,7 +193,10 @@ test('navigateur : Explorer (filtre par montant, questions trouvées par une phr
     const an = String(modele.DEFAULT_YEAR);
     await t.test('filtre par montant : liste des flux, bloc sélectionné, clavier', async () => {
       await page.keyboard.press('/');
-      const seuil = page.getByLabel('Flux d’au moins (Md€)');
+      const seuil = page.getByLabel('Lister les flux d’au moins (Md€)');
+      // libellé visible et aide au survol (version 0.58.0) : le diagramme ne change pas
+      assert.match(await page.locator('label[for="hf-seuil-champ"]').textContent(), /^Lister les flux d’au moins$/);
+      assert.match(await seuil.getAttribute('title'), /le diagramme et les montants des nœuds ne changent pas/);
       await seuil.fill('abc');
       assert.equal(await seuil.getAttribute('aria-invalid'), 'true');
       await seuil.fill('10');
@@ -223,7 +226,7 @@ test('navigateur : Explorer (filtre par montant, questions trouvées par une phr
       await page.goto(env.adresse + '?perimetre=ondam&annee=2022');
       await page.waitForSelector('[data-noeud]');
       await page.keyboard.press('/');
-      await page.getByLabel('Flux d’au moins (Md€)').fill('5');
+      await page.getByLabel('Lister les flux d’au moins (Md€)').fill('5');
       const attendu = fluxAuDessus(modele, 2022, 'ondam', 5);
       await page.locator('.hf-explorer-ligne.flux').first().waitFor();
       assert.equal(await page.locator('.hf-explorer-ligne.flux').count(), attendu.length);

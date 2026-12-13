@@ -2,6 +2,19 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.58.0 — 13 décembre 2026
+
+Explorer : organismes rattachés, libellés (décisions de l’auteur du 13 décembre 2026).
+
+- **Organismes rattachés** dans l’onglet « Arborescences » : caisses sous leur régime (caisse nationale de l’Assurance Maladie et branche AT-MP sous le régime général) ; principaux organismes complémentaires sous leur famille ; AP-HP et « Autres CHU et CHR » sous « CHU et CHR », CHU isolés sous « Autres CHU et CHR » ; groupes de cliniques sous « Cliniques privées ». Le rattachement est porté par un champ `parent` de `data/organismes.json`, produit par `outils/importer-organismes.mjs`. Chaque organisme garde le montant de sa source : un enfant peut dépasser son parent (champs différents, nommés sur chaque ligne).
+- **Champ de montant d’« Explorer »** : « Lister les flux d’au moins … Md€ », avec l’aide « le diagramme et les montants des nœuds ne changent pas ». Pas d’adresse nouvelle.
+- **Recherche** : les nœuds d’écart de la vue ONDAM sont suffixés « (vue ONDAM) » au lieu de « (écart ONDAM) ».
+- **Tests** : rattachement cohérent de chaque organisme (type compatible, mêmes nœuds et même composante de financeur, aucun cycle, caisse sous son régime unique) ; libellé et aide du champ de montant.
+- **À valider par l’auteur** :
+  1. sans parent : la caisse centrale de la MSA (elle gère les deux régimes agricoles), la CNSA et l’État (AME), rangés sous l’intertitre « Caisses et opérateurs » ;
+  2. « Autres CHU et CHR » sous « CHU et CHR », et les sept CHU isolés sous « Autres CHU et CHR » ;
+  3. montants d’un organisme et de son parent dans des champs différents (caisse nationale, champ PUMa, au-dessus du régime général en 2025).
+
 ## 0.57.1 — 13 décembre 2026
 
 Recherches de sources et décisions de l’auteur du 13 décembre 2026. Aucun montant ne change.
