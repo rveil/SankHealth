@@ -34,6 +34,23 @@
     "provisoires": ["2025"],
     "note": "PIB en euros courants. 2025 : compte provisoire ; 2024 : semi-définitif ; 2021 à 2023 : définitifs."
   },
+  "ipc": {
+    "par_annee": {
+      "2021": {"ensemble": 106.45},
+      "2022": {"ensemble": 112.01},
+      "2023": {"ensemble": 117.47},
+      "2024": {"ensemble": 119.82},
+      "2025": {"ensemble": 120.95}
+    },
+    "unite": "indice, base 100 en 2015",
+    "annee": null,
+    "statut": "officiel",
+    "source": "insee_ipc",
+    "reference": "INSEE, Informations rapides « Prix à la consommation — résultats annuels », fichiers « Données complémentaires » des éditions 2022 (n° 9, parue le 13 janvier 2023), 2023 (n° 7, parue le 12 janvier 2024) et 2025 (n° 8, parue le 15 janvier 2026, fichier mis à jour le 21 janvier 2026), onglet « Moyennes annuelles », ligne 0 « ENSEMBLE », indices des prix à la consommation de l'ensemble des ménages, base 100 en 2015, moyennes annuelles. Extrait conservé dans sources/insee/ipc-moyennes-annuelles-2021-2025.csv.",
+    "date_controle": "2026-12-13",
+    "provisoires": [],
+    "note": "Repère seulement : la dépense reste en euros courants ; le site trace « si la dépense avait suivi l'inflation » (montant de la première année affichée × IPC de l'année ÷ IPC de la première année). Champ de l'indice : France hors Mayotte (champ publié par l'Insee pour cette série). Base 2015 : série arrêtée en décembre 2025 par le passage à la base 2025 ; les moyennes annuelles 2021 à 2025 sont complètes et définitives (l'indice n'est pas révisé). Les éditions successives donnent les mêmes valeurs pour les années communes (2022 et 2023)."
+  },
   "effectifs": {
     "par_annee": {
       "2021": {

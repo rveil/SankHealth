@@ -276,6 +276,13 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 .hf-perspective-note { font-size: 12px; color: var(--muted); margin: 3px 0; }
 .hf-ensemble-note { font-size: 12px; color: var(--muted); margin: 6px 0 3px; }
 .hf-courbe { display: block; color: var(--accent); margin-bottom: 2px; }
+.hf-courbe-bloc { display: block; }
+/* repère d'inflation (version 0.64.0) : légende courte sous la courbe */
+.hf-courbe-legende { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; font-size: 11px; color: var(--muted); margin: 0 0 4px; }
+.hf-courbe-legende .trait { display: inline-block; width: 16px; height: 0; vertical-align: middle; }
+.hf-courbe-legende .trait.plein { border-top: 1.6px solid var(--accent); }
+.hf-courbe-legende .trait.repere { border-top: 1.3px dashed var(--muted); }
+.hf-courbe-legende .cle { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; margin-right: 6px; }
 .hf-barre-fin { display: grid; grid-template-columns: minmax(8em, 1.3fr) 2fr auto; align-items: center; gap: 8px; font-size: 12.5px; padding: 3px 0; }
 .hf-barre-fin .jauge { height: 8px; background: var(--bg2); border-radius: 4px; overflow: hidden; }
 .hf-barre-fin .jauge span { display: block; height: 100%; }
@@ -884,6 +891,8 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
    « Enregistrer en PDF » passe par l'impression du navigateur. Le script pose la
    palette claire (state.impression) ; ici, ne reste que ce qui s'imprime. */
 @media print {
+  /* repère d'inflation : pas à l'impression (fiche sur une à deux pages ; il n'apporte rien sans le survol) */
+  .hf-courbe-repere, .hf-courbe-legende { display: none !important; }
   @page { size: A4 landscape; margin: 12mm; }
   @page fiche { size: A4 portrait; margin: 14mm; }
   html, body { background: #fff !important; height: auto !important; overflow: visible !important; }

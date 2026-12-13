@@ -257,7 +257,7 @@ test('classeur Excel dans le navigateur : bibliothèque chargée au clic, onglet
     const fin = noeuds.filter(n => n['Colonne'] === 'Financeurs' && !n['Identifiant'].startsWith('ecart')).reduce((s, n) => s + n['Montant (Md€)'], 0);
     const indicateur = await page.locator('.hf-indicateur', { hasText: 'CSBM' }).locator('.valeur').textContent();
     assert.equal(Math.round(fin), Number(indicateur.replace(/\D/g, '')), 'total du classeur = indicateur');
-    assert.ok(XLSX.utils.sheet_to_json(relu.Sheets['Séries']).length === noeuds.length);
+    assert.ok(XLSX.utils.sheet_to_json(relu.Sheets['Séries']).length === noeuds.length + 1, 'nœuds, puis la ligne de l’indice des prix (version 0.64.0)');
     await contexte.close();
   } finally { await env.fermer(); }
 });

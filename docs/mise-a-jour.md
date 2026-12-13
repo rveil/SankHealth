@@ -65,6 +65,15 @@ Chaque été (juillet), l'Assurance Maladie publie une nouvelle version de la ca
 
 Le schéma d'emboîtement, la ligne « part du PIB · par habitant » et le graphique de la CSBM se recalculent seuls à partir de `data/agregats.json`, `data/consommation.json` et `data/perspective.json`.
 
+## 3 septies bis. Indice des prix à la consommation (repère d'inflation)
+
+`data/perspective.json` (`ipc`) porte les moyennes annuelles de l'indice des prix à la consommation de l'Insee (ensemble des ménages), qui servent au repère « si la dépense avait suivi l'inflation » des courbes et à l'inflation de la période dans la comparaison d'années (`src/inflation.js`). Aucune valeur du site n'en dépend.
+
+1. Chaque mi-janvier, l'Insee publie les résultats annuels de l'année écoulée (Informations rapides « Prix à la consommation — résultats annuels », fichier « Données complémentaires », onglet « Moyennes annuelles », ligne 0 « ENSEMBLE »). Télécharger le fichier, noter sa date et son empreinte SHA-256.
+2. Ajouter la ligne de l'année à `sources/insee/ipc-moyennes-annuelles-2021-2025.csv` (renommer le fichier et mettre à jour son empreinte et sa description dans `sources/insee/LISEZMOI.md`), puis l'année dans `ipc.par_annee` de `data/perspective.json` ; mettre à jour `reference`, `date_controle` et l'entrée `insee_ipc` de `data/sources.json` (édition, consultation).
+3. Changement de base : la série en base 2015 s'arrête en 2025 (passage à la base 2025 en janvier 2026). Pour 2026 et après, reprendre toute la série dans la nouvelle base, avec les valeurs d'une même publication (le repère ne dépend que des rapports entre années) ; les années communes à deux éditions doivent concorder (test).
+4. `node --test` : `tests/inflation.test.mjs` vérifie la transcription, l'empreinte de l'extrait et la présence de chaque année des données.
+
 ## 3 octies. Médecins libéraux par secteur conventionnel
 
 `data/secteurs.json` est écrit par `outils/importer-secteurs.mjs` à partir des fiches 11 et 12 des comptes de la santé (`sources/drees-fiches/`) et de trois extraits de data.ameli (`sources/data-ameli/extraits/` : honoraires, effectifs par secteur conventionnel). À chaque nouvelle édition des comptes de la santé : refaire les extraits des fiches (pages listées dans `sources/drees-fiches/LISEZMOI.md`), mettre à jour leurs empreintes, recopier dans le script les valeurs des tableaux et des textes (la nouvelle dernière année devient l'année publiée ; l'interpolation part toujours de la première année de la série dont la DREES publie les parts globales), mettre à jour `DATE_CONTROLE`, puis lancer `node outils/importer-secteurs.mjs --ecrire` et `node --test` (`tests/secteurs.test.mjs` vérifie que chaque valeur figure sur sa page). Méthode et décisions de l'auteur : `docs/lots/medecins-secteurs.md`.

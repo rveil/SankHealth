@@ -15,6 +15,7 @@ import { fmt, fmtPrecis, fmtEcart, pct, pctEcart } from '../format.js';
 import { LIBELLES_STATUT } from '../statut.js';
 import { LIBELLES_TYPE, PREFIXE_ORGANISME, ficheOrganisme } from '../organismes.js';
 import { Courbe } from './courbe.js';
+import { indicesPrix } from '../inflation.js';
 import { regrouperVerifications } from '../sources-methodes.js';
 import { listerEnregistrements } from '../donnees.js';
 
@@ -156,7 +157,7 @@ export function BlocOrganisme({ o, app }) {
       </tr>`)}</tbody>
     </table>
     ${o.evolution ? html`<div class="hf-perspective-ligne" data-ratio="evolution-organisme">
-      <dl class="hf-perspective-liste"><div class="hf-perspective-ligne"><dt>Évolution ${o.evolution.de}-${o.evolution.a}</dt><dd><${Courbe} serie=${o.evolution.serie} />
+      <dl class="hf-perspective-liste"><div class="hf-perspective-ligne"><dt>Évolution ${o.evolution.de}-${o.evolution.a}</dt><dd><${Courbe} serie=${o.evolution.serie} indices=${app ? indicesPrix(app.props.donnees) : null} />
         <span class="hf-num">${fmtEcart(o.evolution.md)}${o.evolution.pct != null ? ' (' + pctEcart(o.evolution.pct) + ')' : ''}</span>, dans son champ, en euros courants ${pastille('calcule')}</dd></div></dl>
     </div>` : null}` : null}
     ${o.mesures.length ? html`<div class="rubrique">Détail · ${o.anneeCourante}</div>${o.mesures.map(m => html`<${Valeurs} m=${m} />`)}` : null}
