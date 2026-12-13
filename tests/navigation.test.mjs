@@ -326,9 +326,22 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       await champ.waitFor();
       assert.equal(await page.evaluate(() => document.activeElement.id), 'hf-recherche-champ', 'focus dans le champ');
       assert.equal(parametres().get('panneau'), 'explorer');
+      // onglets (version 0.55.0) : flèches du clavier, l'index par type dans « Index »
+      const onglet = nom => page.getByRole('tab', { name: nom, exact: true });
+      assert.equal(await onglet('Rechercher').getAttribute('aria-selected'), 'true');
+      await onglet('Rechercher').focus();
+      await page.keyboard.press('ArrowRight');
+      assert.equal(await onglet('Index').getAttribute('aria-selected'), 'true');
+      assert.equal(await page.evaluate(() => document.activeElement.id), 'hf-onglet-index', 'le focus suit l’onglet');
+      assert.equal(await page.getByRole('tabpanel').getAttribute('aria-labelledby'), 'hf-onglet-index');
       for (const titre of ['Périmètres', 'Financeurs', 'Professions', 'Destinations (emploi des ressources)']) {
         assert.ok(await page.getByRole('heading', { name: titre, exact: true }).isVisible(), titre);
       }
+      await page.keyboard.press('End');
+      assert.equal(await onglet('Questions').getAttribute('aria-selected'), 'true');
+      await page.keyboard.press('ArrowRight');
+      assert.equal(await onglet('Rechercher').getAttribute('aria-selected'), 'true', 'les flèches bouclent');
+      assert.equal(await onglet('Index').getAttribute('tabindex'), '-1', 'seul l’onglet actif est dans l’ordre de tabulation');
       await champ.fill('complémentaires');
       assert.match(await page.locator('.hf-explorer-liste button').first().textContent(), /Organismes complémentaires/);
       assert.match(await page.locator('#hf-recherche-etat').textContent(), /résultat/);
@@ -411,10 +424,11 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       await ctel.close();
     });
 
-    await t.test('démo : bouton, étapes, flèches du clavier, lien, montants injectés', async () => {
+    await t.test('démo : bouton « Parcours », étapes, flèches du clavier, lien, montants injectés', async () => {
       await page.goto(env.adresse);
       await page.waitForSelector('[data-noeud]');
-      await page.getByRole('button', { name: 'Démo', exact: true }).click();
+      await page.getByRole('button', { name: 'Parcours', exact: true }).click();
+      await page.locator('[data-parcours="demo"]').click();
       const carte = page.locator('.hf-carte-parcours');
       await carte.waitFor();
       assert.match(await carte.textContent(), new RegExp(`étape 1 sur ${ETAPES}.*CSBM.*\\d+\\s?Md€`, 's'));
@@ -458,6 +472,7 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       await page.goto(env.adresse);
       await page.waitForSelector('[data-noeud]');
       await page.getByRole('button', { name: 'Explorer', exact: true }).click();
+      await page.getByRole('tab', { name: 'Questions' }).click();
       const questions = page.locator('[data-question]');
       assert.ok(await questions.count() >= 6);
       await page.locator('[data-question="reste-a-charge"]').click();
@@ -472,6 +487,7 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       await carte.getByRole('button', { name: 'Autres questions' }).click();
       await fenetre.waitFor();
       assert.equal(await carte.count(), 0);
+      assert.equal(await page.getByRole('tab', { name: 'Questions' }).getAttribute('aria-selected'), 'true', '« Autres questions » rouvre l’onglet « Questions »');
       await page.locator('[data-question="arrets-de-travail"]').click();
       await carte.waitFor();
       assert.equal(parametres().get('perimetre'), 'ondam');
@@ -498,13 +514,13 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       for (const q of ['?parcours=decideur&etape=3', '?parcours=professionnel', '?parcours=grand_public&etape=2', '?demo']) {
         await page.goto(env.adresse + q);
         await page.locator('.hf-carte-parcours').waitFor();
-        assert.match(await page.locator('.hf-carte-parcours').textContent(), new RegExp(`Démo · étape 1 sur ${ETAPES}`), q);
+        assert.match(await page.locator('.hf-carte-parcours').textContent(), new RegExp(`Démo générale · étape 1 sur ${ETAPES}`), q);
         assert.equal(parametres().get('parcours'), 'demo', q);
       }
       // précédent : revient à l'adresse précédente, sans entrée ajoutée par la complétion
       await page.goto(env.adresse + '?demo=3');
       await page.locator('.hf-carte-parcours').waitFor();
-      await page.goto(env.adresse + '?demo=5');
+      await page.goto(env.adresse + '?demo=' + (1 + JSON.parse(fs.readFileSync(new URL('../data/parcours.json', import.meta.url), 'utf8')).parcours.find(p => p.type === 'demo').etapes.findIndex(e => e.etat.comparer)));
       await page.waitForFunction(() => new URLSearchParams(location.search).has('comparer'));
       await page.goBack();
       await page.waitForFunction(() => new URLSearchParams(location.search).get('etape') === '3');

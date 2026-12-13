@@ -9,7 +9,8 @@
 
 import { gabarit } from './donnees.js';
 import { fmt, pct, fmtEuros, pctEcart } from './format.js';
-import { contexte, effectif } from './perspective.js';
+import { contexte, effectif, honorairesParProfessionnel } from './perspective.js';
+import { groupesPathologies, bullesPathologies, comparaisonInternationale, messageInternational, resteAChargeDeciles, messagesDeciles, balanceSante, messageBalance, evolutionOndam } from './contexte.js';
 import { etatParDefaut } from './etat.js';
 import { grapheDeLaVue } from './vue.js';
 
@@ -96,6 +97,107 @@ export function variablesParcours(modele, donnees, annee) {
     const e = effectif(donnees, id, annee), n = det.nodes[id];
     if (e && n) { v[id + '_effectif'] = e.valeur.toLocaleString('fr-FR').replace(/\s/g, ' '); v[id + '_par_pro'] = fmtEuros(n.value * 1e9 / e.valeur); }
   }
+  Object.assign(v, variablesAjouts(modele, donnees, annee, { agr, det, debut }));
+  return v;
+}
+
+// Gabarits des parcours et des questions de la version 0.55.0 : secteurs
+// conventionnels et dépassements, honoraires par spécialité, hôpital (modes,
+// destinations, impôts et taxes), destinations détaillées, régimes,
+// exercice coordonné, pathologies, fenêtres « i » du bandeau. Chaque montant est
+// lu dans le graphe de la vue qui l'affiche, ou dans le calcul de la fenêtre.
+// Initiale en minuscule, sauf pour un sigle (« ORL »).
+const minuscule = t => (/^\p{Lu}\p{Ll}/u.test(t) ? t[0].toLowerCase() + t.slice(1) : t);
+function variablesAjouts(modele, donnees, annee, { agr, det, debut }) {
+  const v = {}, Y = modele.YEARS[annee], d = etatParDefaut(modele);
+  const vue = e => grapheDeLaVue(modele, { ...d, year: annee, ...e });
+  const lien = (g, a, b) => (g.links.find(x => x.a === a && x.b === b) || {}).value || 0;
+  const entre = (g, ids, b) => ids.reduce((s, a) => s + lien(g, a, b), 0);
+  // médecins libéraux par secteur conventionnel (estimé) : montant, part, part payée par les complémentaires et les ménages
+  const med = agr.nodes.agg_med;
+  if (modele.SECTEURS && med) {
+    const g = vue({ entite: 'agg_med', isoler: true, secteurs: true }).base;
+    for (const s of ['s1', 's2o', 's2n']) {
+      const n = g.nodes['agg_med@' + s];
+      if (!n) continue;
+      v['med_' + s] = fmt(n.value); v['med_' + s + '_part'] = pct(n.value, med.value);
+      v['med_' + s + '_comp_part'] = pct(entre(g, ['amc', 'menages'], n.id), n.value);
+    }
+    const vent = modele.SECTEURS.ventilation('agg_med', annee);
+    if (vent) {
+      const dep = vent.depassements, total = dep.s1 + dep.s2o + dep.s2n;
+      v.dep_med = fmt(total); v.dep_s2o = fmt(dep.s2o); v.dep_s2n = fmt(dep.s2n);
+      v.dep_s2_part = pct(dep.s2o + dep.s2n, total);
+      v.dep_s2n_part = pct(dep.s2n, vent.montant.s2n);
+    }
+  }
+  // médecins spécialistes : dépense de soins et honoraires par praticien (Assurance Maladie)
+  if (det.nodes.ms) { v.ms = fmt(det.nodes.ms.value); v.ms_part = pct(det.nodes.ms.value, med ? med.value : Y.csbm); }
+  const h = honorairesParProfessionnel(donnees, 'ms', annee);
+  if (h && h.lignes.length) v.ms_hono_par_pro = fmtEuros(h.lignes[0].valeur);
+  if (h && h.tableau) {
+    // spécialité aux honoraires par praticien les plus élevés, hors plateau technique
+    const t = h.tableau.filter(l => !l.technique).sort((a, b) => b.valeur - a.valeur);
+    if (t.length) { v.spec_max = minuscule(t[0].libelle); v.spec_max_par_pro = fmtEuros(t[0].valeur); v.spec_min = minuscule(t[t.length - 1].libelle); v.spec_min_par_pro = fmtEuros(t[t.length - 1].valeur); }
+  }
+  if (med && modele.YEARS[debut]) {
+    const m0 = modele.buildGraph(debut, { perimetre: 'csbm' }).nodes.agg_med;
+    if (m0) v.evol_med_pct = pctEcart(med.value / m0.value - 1);
+  }
+  // exercice coordonné : maisons de santé et CPTS (part des accords comptée dans la CSBM)
+  for (const id of ['msp', 'cpts']) if (det.nodes[id]) v[id] = fmt(det.nodes[id].value);
+  // hôpital : ensemble, salaires des hôpitaux publics, modes des CHU et CHR
+  const hop = ['agg_es_pub', 'agg_espic', 'agg_es_priv'].reduce((s, id) => s + (agr.nodes[id] ? agr.nodes[id].value : 0), 0);
+  v.hop_total = fmt(hop); v.hop_total_part = pct(hop, Y.csbm);
+  if (agr.nodes.agg_es_pub) {
+    const s = lien(agr, 'agg_es_pub', 'agg_salaires');
+    v.hop_pub_salaires = fmt(s); v.hop_pub_salaires_part = pct(s, agr.nodes.agg_es_pub.value);
+  }
+  const modes = vue({ entite: 'chu_chr', isoler: true, modes: true });
+  const mChu = id => modes.base.nodes['mode.chu_chr.' + id];
+  if (modes.entite && mChu('sejours')) {
+    v.chu_sejours = fmt(mChu('sejours').value); v.chu_sejours_part = pct(mChu('sejours').value, modes.entite.value);
+    if (mChu('migac')) v.chu_migac = fmt(mChu('migac').value);
+  }
+  // destinations détaillées : prélèvements obligatoires, dont impôts et taxes du secteur public hospitalier
+  const dd = modele.buildGraph(annee, { perimetre: 'csbm', detailDest: true });
+  for (const [id, nom] of [['cot_employeurs', 'cot_employeurs'], ['cot_liberaux', 'cot_liberaux'], ['impots_production', 'impots']]) if (dd.nodes[id]) v[nom] = fmt(dd.nodes[id].value);
+  for (const [id, nom] of [['agg_prelev', 'prelev'], ['agg_charges', 'charges'], ['agg_autres', 'amort']]) if (agr.nodes[id]) { v[nom] = fmt(agr.nodes[id].value); v[nom + '_part'] = pct(agr.nodes[id].value, Y.csbm); }
+  if (agr.nodes.agg_salaires) v.salaires_part = pct(agr.nodes.agg_salaires.value, Y.csbm);
+  if (agr.nodes.agg_revenus) v.revenus_part = pct(agr.nodes.agg_revenus.value, Y.csbm);
+  if (dd.nodes.impots_production) v.hop_impots = fmt(entre(dd, ['agg_es_pub', 'agg_espic'], 'impots_production'));
+  // importations : estimation et fourchette
+  if (modele.importationsFourchette) { const [bas, haut] = modele.importationsFourchette(annee); v.imports_bas = fmt(bas); v.imports_haut = fmt(haut); }
+  // régimes en vue financière : zoom sur la Sécurité sociale (CSBM)
+  const secu = vue({ entite: 'secu', isoler: true, detailler: true }).base;
+  for (const [id, nom] of [['amo_rg', 'amo_rg'], ['amo_msa', 'amo_msa'], ['amo_rs', 'amo_rs']]) if (secu.nodes[id]) { v[nom] = fmt(secu.nodes[id].value); v[nom + '_part'] = pct(secu.nodes[id].value, agr.nodes.secu.value); }
+  // pathologies : année publiée par la cartographie (la dernière année des comptes peut manquer)
+  const P = modele.PATHOLOGIES, Dp = donnees.pathologies;
+  if (P && Dp) {
+    const ap = P.annee(annee), gp = modele.buildGraph(annee, { perimetre: 'pathologies' });
+    const g = groupesPathologies(Dp, ap), b = bullesPathologies(Dp, ap);
+    v.annee_patho = String(ap); v.patho_total = fmt(g.total);
+    v.patho_tete = minuscule(g.message.groupes); v.patho_tete_part = g.message.part;
+    if (gp.nodes.CAN_CAT_CAT) { v.patho_cancers = fmt(gp.nodes.CAN_CAT_CAT.value); v.patho_cancers_part = pct(gp.nodes.CAN_CAT_CAT.value, g.total); }
+    if (gp.nodes.IRT_CAT_CAT) v.patho_irt = fmt(gp.nodes.IRT_CAT_CAT.value);
+    for (const [id, nom] of [['gp.hopital', 'patho_hopital'], ['gp.ville', 'patho_ville'], ['gp.especes', 'patho_especes']]) if (gp.nodes[id]) v[nom] = fmt(gp.nodes[id].value);
+    if (b && b.message) { v.patho_max_groupe = b.message.groupe; v.patho_max_par_patient = b.message.par_patient; v.patho_moyenne_patient = b.message.moyenne; }
+    const r = P.rapprochement ? P.rapprochement(ap) : null;
+    if (r && r.ondam != null) v.patho_ondam_part = pct(g.total, r.ondam);
+  }
+  // fenêtres « i » du bandeau : dépense courante de santé en Europe, reste à charge par décile, échanges extérieurs
+  const ci = comparaisonInternationale(donnees);
+  if (ci && ci.lignes.some(l => l.id === 'FR')) { const m = messageInternational(ci); v.annee_international = String(m.annee); v.dcsi_pib_fr = m.valeur; v.rang_france = m.rang; v.nb_pays = String(m.n); v.dcsi_pib_ue = m.ue; }
+  const rd = resteAChargeDeciles(donnees);
+  if (rd) {
+    const m = messagesDeciles(rd);
+    v.annee_deciles = String(rd.annee); v.rac_avant_amc = m.euros.avant; v.rac_apres_amc = m.euros.apres;
+    v.effort_max = m.revenu.max; v.effort_dernier = m.revenu.dernier;
+  }
+  const bal = balanceSante(donnees);
+  if (bal) { const m = messageBalance(bal); v.annee_balance = String(m.fin); v.solde_sante = m.sante; v.solde_pharmacie = m.pharmacie; v.solde_dispositifs = m.dispositifs; }
+  const evo = evolutionOndam(donnees, annee);
+  if (evo) v.taux_ondam = pctEcart(evo.officiel);
   return v;
 }
 

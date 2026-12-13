@@ -38,7 +38,7 @@ test('année de départ : aucune comparaison de l’année avec elle-même, les 
 });
 
 test('démo : « Qui est payé » ne rattache pas aux trois blocs cités les totaux de la colonne des destinations', () => {
-  const e = lecture('demo').etapes.find(x => x.titre === 'Qui est payé');
+  const e = lecture('demo').etapes.find(x => x.cible === 'noeud:agg_es_pub');
   assert.doesNotMatch(e.texte, /ces montants deviennent/);
   assert.match(e.texte, /Sur l’ensemble de la CSBM/);
   // les montants cités sont bien les totaux de colonne
@@ -55,7 +55,8 @@ test('démo : « quatre périmètres », Pathologies comprise', () => {
   assert.match(e.commande, /quatre cases/);
   assert.match(e.commande, /Pathologies/);
   assert.doesNotMatch(e.commande, /trois cases/);
-  assert.match(e.texte, /Pathologies/);
+  // la vue Pathologies a son étape (démo générale, version 0.55.0)
+  assert.ok(lecture('demo').etapes.some(x => x.etat.perimetre === 'pathologies' && /Pathologies/.test(x.commande)));
 });
 
 test('parcours ONDAM, étape 2 : écarts avec la CSBM sans nom ni sens propres à une année', () => {

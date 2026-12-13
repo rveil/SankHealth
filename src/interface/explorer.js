@@ -1,6 +1,8 @@
-// « Explorer » : porte d'entrée de l'outil. Questions de lecture (chacune ouvre
-// la vue qui y répond, avec un court texte), index des entités par type et
-// recherche au clavier. Chaque ligne d'entité sélectionne l'entité et ouvre sa
+// « Explorer » : porte d'entrée de l'outil, en trois onglets (version 0.55.0) :
+// « Rechercher » (recherche au clavier des entités, des questions et des
+// parcours ; flux d'au moins un montant), « Index » (entités par type) et
+// « Questions » (questions de lecture par thème, chacune ouvrant la vue qui y
+// répond, avec un court texte). Chaque ligne d'entité sélectionne l'entité et ouvre sa
 // fiche dans le panneau. Pleinement utilisable au téléphone (liste, sans diagramme).
 
 import { Component } from 'preact';
@@ -15,10 +17,17 @@ import { reponseQuestion } from '../parcours.js';
 import { rechercherQuestions } from '../questions.js';
 import { lireSeuil, fluxAuDessus } from '../filtre-montant.js';
 
+// Onglets d'« Explorer » (version 0.55.0).
+export const ONGLETS = [
+  { id: 'rechercher', libelle: 'Rechercher' },
+  { id: 'index', libelle: 'Index' },
+  { id: 'questions', libelle: 'Questions' },
+];
+
 export class Explorer extends Component {
   constructor(props) {
     super(props);
-    this.state = { requete: '', seuil: '' };
+    this.state = { requete: '', seuil: '', onglet: props.onglet || 'rechercher' };
   }
 
   componentDidMount() { this.saisieDemo(); }
@@ -118,13 +127,88 @@ export class Explorer extends Component {
     </section>`;
   }
 
+  // Onglets (version 0.55.0) : rechercher, index, questions. Motif « onglets »
+  // de l'ARIA : flèches gauche et droite, Origine et Fin, activation
+  // automatique ; seul l'onglet actif est dans l'ordre de tabulation.
+  choisirOnglet = (id, focus = false) => {
+    clearTimeout(this.minuterie);
+    this.setState({ onglet: id }, () => {
+      if (focus) { const b = document.getElementById('hf-onglet-' + id); if (b) b.focus(); }
+      if (id === 'rechercher' && !focus && this.champ) this.champ.focus();
+    });
+  };
+  onCleOnglets = ev => {
+    const ids = ONGLETS.map(o => o.id), i = ids.indexOf(this.onglet());
+    const j = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: ids.length - 1 }[ev.key];
+    if (j == null) return;
+    ev.preventDefault();
+    this.choisirOnglet(ids[(j + ids.length) % ids.length], true);
+  };
+  onglet() { return this.state.onglet || 'rechercher'; }
+
+  // Onglet « Questions » : questions rangées par thème (data/parcours.json, « themes »).
+  questionsSection() {
+    const { app } = this.props, qs = questions(app);
+    const themes = (app.props.donnees.parcours && app.props.donnees.parcours.themes) || [];
+    const groupes = themes.map(t => ({ ...t, qs: qs.filter(q => q.theme === t.id) })).filter(g => g.qs.length);
+    const sans = qs.filter(q => !themes.some(t => t.id === q.theme));
+    if (sans.length) groupes.push({ id: 'autres', libelle: 'Autres questions', qs: sans });
+    const ligne = p => html`<li key=${p.id} class="hf-explorer-ligne question">
+      <button type="button" data-question=${p.id} onClick=${() => allerEtape(app, p, 0)}><span class="nom">${p.titre}</span><span class="type">${p.resume}</span></button>
+    </li>`;
+    return [html`<p key="note" class="hf-perspective-note" id="hf-ex-questions">Chaque question ouvre la vue qui y répond, avec une courte lecture. Une phrase tapée dans l’onglet « Rechercher » (« qui finance les hôpitaux publics ? ») retrouve la question et sa réponse. Les parcours de plusieurs vues sont proposés par le bouton « Parcours ».</p>`,
+      ...groupes.map(g => html`<section key=${g.id} class="hf-explorer-section" aria-labelledby=${'hf-ex-theme-' + g.id}>
+        <h3 id=${'hf-ex-theme-' + g.id}>${g.libelle}</h3>
+        <ul class="hf-explorer-liste">${g.qs.map(ligne)}</ul>
+      </section>`)];
+  }
+
+  // Onglet « Index » : les entités par type.
+  indexSection(index) {
+    return TYPES.map(t => {
+      const lignes = index.filter(e => e.type === t.id);
+      if (!lignes.length) return null;
+      return html`<section key=${t.id} class="hf-explorer-section" aria-labelledby=${'hf-ex-' + t.id}>
+        <h3 id=${'hf-ex-' + t.id}>${t.libelle}</h3>
+        ${t.id === 'professions' ? html`<p class="hf-perspective-note">Exercice libéral et centres de santé : les professionnels salariés des établissements figurent dans les salaires hospitaliers (destinations).</p>` : null}
+        ${t.id === 'organismes' ? html`<p class="hf-perspective-note">Chaque montant est dans le champ de sa source (nommé à droite), distinct de la CSBM : il n’est pas la part d’un nœud du diagramme. Un tiret signale un montant non publié pour l’année. Les parts et l’écart de champ sont dans les fiches.</p>` : null}
+        ${t.id === 'organismes'
+          ? SOUS_TYPES_ORGANISMES.map(st => html`<h4 key=${st.id}>${st.libelle}</h4><ul class="hf-explorer-liste">${lignes.filter(e => e.sousType === st.id).map(e => this.ligne(e))}</ul>`)
+          : html`<ul class="hf-explorer-liste">${lignes.map(e => this.ligne(e))}</ul>`}
+      </section>`;
+    });
+  }
+
+  // Onglet « Rechercher » : résultats de la recherche (entités, questions et
+  // parcours), ou flux d'au moins le seuil saisi, ou une aide.
+  rechercheSection(index) {
+    const { app } = this.props, q = this.state.requete, seuil = lireSeuil(this.state.seuil);
+    if (!q) return seuil != null ? [this.fluxSection(seuil)] : [html`<p key="aide" class="hf-perspective-note">Tapez un nom (« kiné », « CPAM », « Optam »), une phrase (« qui paie les dépassements ? ») ou un montant de flux. L’onglet « Index » liste toutes les entités par type, l’onglet « Questions » les questions par thème.</p>`];
+    const trouvees = rechercherQuestions([...parcoursGuides(app), ...questions(app)], q, 3);
+    const resultats = rechercher(index, q, 20);
+    return [resultats.length
+        ? html`<ul key="res" class="hf-explorer-liste" aria-label="Résultats">${resultats.map(e => this.ligne(e, { type: true }))}</ul>`
+        : trouvees.length ? null : html`<p key="vide" class="texte">Aucune entité ne correspond à « ${q} ». Essayez un autre terme, ou parcourez l’onglet « Index ».</p>`,
+      trouvees.length ? html`<section key="trouvees" class="hf-explorer-section" aria-labelledby="hf-ex-questions-trouvees">
+        <h3 id="hf-ex-questions-trouvees">${trouvees.some(t => t.question.type === 'parcours') ? 'Questions et parcours qui correspondent' : trouvees.length > 1 ? 'Questions qui correspondent' : 'Question qui correspond'}</h3>
+        <ul class="hf-explorer-liste">${trouvees.map(({ question: p }) => {
+          const parcours = p.type === 'parcours';
+          const reponse = parcours ? p.resume : reponseQuestion(p, variables(app));
+          return html`<li key=${p.id} class="hf-explorer-ligne question" data-question-trouvee=${p.id}>
+            <button type="button" data-question=${p.id} onClick=${() => allerEtape(app, p, 0)}><span class="nom">${p.titre}</span>
+              ${reponse ? html`<span class="reponse">${reponse}</span>` : null}<span class="type">${parcours ? `Parcours en ${p.etapes.length} étapes` : 'Voir la vue qui répond'}</span></button>
+          </li>`;
+        })}</ul>
+      </section>` : null];
+  }
+
   render({ app, fermer }) {
-    const index = this.index(), q = this.state.requete;
+    const index = this.index(), q = this.state.requete, onglet = this.onglet();
     const seuil = lireSeuil(this.state.seuil);
-    const trouvees = q ? rechercherQuestions([...parcoursGuides(app), ...questions(app)], q, 3) : [];
     const S = app.state, M = app.props.modele;
-    const resultats = q ? rechercher(index, q, 20) : null;
+    const nb = q ? rechercher(index, q, 20).length + rechercherQuestions([...parcoursGuides(app), ...questions(app)], q, 3).length : null;
     const provisoire = M.YEARS[S.year] && M.YEARS[S.year].provisoire;
+    const contenu = onglet === 'index' ? this.indexSection(index) : onglet === 'questions' ? this.questionsSection() : this.rechercheSection(index);
     return html`<${Fenetre} titreId="hf-explorer-titre" classe="large hf-explorer" fermer=${fermer} flottante=${fenetreFlottante(app)}>
       <div class="tete">
         <div class="tete-ligne">
@@ -134,13 +218,17 @@ export class Explorer extends Component {
           </div>
           <button type="button" class="hf-fermer" onClick=${fermer} aria-label="Fermer l’explorateur">×</button>
         </div>
-        <div class="hf-recherche">
-          <label for="hf-recherche-champ">Rechercher un financeur, une profession, un poste, une destination, un organisme ; ou choisir une question</label>
+        <div class="hf-onglets" role="tablist" aria-label="Explorer" id="hf-explorer-onglets" onKeyDown=${this.onCleOnglets}>
+          ${ONGLETS.map(o => html`<button key=${o.id} type="button" role="tab" id=${'hf-onglet-' + o.id} aria-controls="hf-explorer-panneau"
+            aria-selected=${onglet === o.id ? 'true' : 'false'} tabindex=${onglet === o.id ? '0' : '-1'} data-focus-initial=${onglet === o.id && onglet !== 'rechercher' ? '' : undefined} onClick=${() => this.choisirOnglet(o.id)}>${o.libelle}</button>`)}
+        </div>
+        ${onglet === 'rechercher' ? html`<div class="hf-recherche">
+          <label for="hf-recherche-champ">Rechercher un financeur, une profession, un poste, une destination, un organisme, ou une question</label>
           <input id="hf-recherche-champ" type="search" data-focus-initial autocomplete="off" spellcheck="false"
-            placeholder="kiné, mutuelles, CPAM, MSA, IJ, hôpital…" value=${q}
+            placeholder="kiné, mutuelles, CPAM, Optam, IJ, hôpital…" value=${q}
             aria-describedby="hf-recherche-etat" ref=${el => { this.champ = el; }}
             onInput=${ev => { clearTimeout(this.minuterie); this.setState({ requete: ev.target.value }); }} onKeyDown=${this.onCle} />
-          <div id="hf-recherche-etat" class="hf-invisible" aria-live="polite">${resultats ? `${resultats.length + trouvees.length} résultat${resultats.length + trouvees.length > 1 ? 's' : ''}` : ''}</div>
+          <div id="hf-recherche-etat" class="hf-invisible" aria-live="polite">${nb != null ? `${nb} résultat${nb > 1 ? 's' : ''}` : ''}</div>
         </div>
         <div class="hf-seuil">
           <label for="hf-seuil-champ">Flux d’au moins (Md€)</label>
@@ -148,49 +236,11 @@ export class Explorer extends Component {
             aria-describedby="hf-seuil-aide" aria-invalid=${this.state.seuil && seuil == null ? 'true' : 'false'}
             onInput=${ev => { clearTimeout(this.minuterie); this.setState({ seuil: ev.target.value }); }} />
           <span id="hf-seuil-aide" class="hf-perspective-note">${this.state.seuil && seuil == null ? 'Saisissez un nombre, par exemple 10 ou 2,5.' : `Année ${S.year}, périmètre ${M.PERIMETRES[S.perimetre].libelle}.`}</span>
-        </div>
+        </div>` : null}
       </div>
-      <div class="corps" ref=${el => { this.liste = el; }} onKeyDown=${this.onCleListe}>
-        ${resultats
-          ? [resultats.length
-              ? html`<ul class="hf-explorer-liste" aria-label="Résultats">${resultats.map(e => this.ligne(e, { type: true }))}</ul>`
-              : trouvees.length ? null : html`<p class="texte">Aucune entité ne correspond à « ${q} ». Essayez un autre terme ou parcourez l’index ci-dessous en effaçant la recherche.</p>`,
-            trouvees.length ? html`<section key="trouvees" class="hf-explorer-section" aria-labelledby="hf-ex-questions-trouvees">
-              <h3 id="hf-ex-questions-trouvees">${trouvees.some(t => t.question.type === 'parcours') ? 'Questions et parcours qui correspondent' : trouvees.length > 1 ? 'Questions qui correspondent' : 'Question qui correspond'}</h3>
-              <ul class="hf-explorer-liste">${trouvees.map(({ question: p }) => {
-                const parcours = p.type === 'parcours';
-                const reponse = parcours ? p.resume : reponseQuestion(p, variables(app));
-                return html`<li key=${p.id} class="hf-explorer-ligne question" data-question-trouvee=${p.id}>
-                  <button type="button" data-question=${p.id} onClick=${() => allerEtape(app, p, 0)}><span class="nom">${p.titre}</span>
-                    ${reponse ? html`<span class="reponse">${reponse}</span>` : null}<span class="type">${parcours ? `Parcours en ${p.etapes.length} étapes` : 'Voir la vue qui répond'}</span></button>
-                </li>`;
-              })}</ul>
-            </section>` : null]
-          : seuil != null ? [this.fluxSection(seuil)]
-          : [parcoursGuides(app).length ? html`<section key="parcours" class="hf-explorer-section" aria-labelledby="hf-ex-parcours">
-              <h3 id="hf-ex-parcours">Parcours guidés</h3>
-              <p class="hf-perspective-note">Quelques vues commentées, de l’une à l’autre, sur un sujet ; la carte de lecture se range à côté du diagramme.</p>
-              <ul class="hf-explorer-liste">${parcoursGuides(app).map(p => html`<li key=${p.id} class="hf-explorer-ligne question">
-                <button type="button" data-parcours=${p.id} onClick=${() => allerEtape(app, p, 0)}><span class="nom">${p.titre}</span><span class="type">${p.resume} (${p.etapes.length} étapes)</span></button>
-              </li>`)}</ul>
-            </section>` : null, html`<section key="questions" class="hf-explorer-section" aria-labelledby="hf-ex-questions">
-              <h3 id="hf-ex-questions">Questions</h3>
-              <p class="hf-perspective-note">Chaque question ouvre la vue qui y répond, avec une courte lecture. Une phrase tapée dans la recherche (« qui finance les hôpitaux publics ? ») retrouve la question et sa réponse.</p>
-              <ul class="hf-explorer-liste">${questions(app).map(p => html`<li key=${p.id} class="hf-explorer-ligne question">
-                <button type="button" data-question=${p.id} onClick=${() => allerEtape(app, p, 0)}><span class="nom">${p.titre}</span><span class="type">${p.resume}</span></button>
-              </li>`)}</ul>
-            </section>`, ...TYPES.map(t => {
-            const lignes = index.filter(e => e.type === t.id);
-            if (!lignes.length) return null;
-            return html`<section key=${t.id} class="hf-explorer-section" aria-labelledby=${'hf-ex-' + t.id}>
-              <h3 id=${'hf-ex-' + t.id}>${t.libelle}</h3>
-              ${t.id === 'professions' ? html`<p class="hf-perspective-note">Exercice libéral et centres de santé : les professionnels salariés des établissements figurent dans les salaires hospitaliers (destinations).</p>` : null}
-              ${t.id === 'organismes' ? html`<p class="hf-perspective-note">Chaque montant est dans le champ de sa source (nommé à droite), distinct de la CSBM : il n’est pas la part d’un nœud du diagramme. Un tiret signale un montant non publié pour l’année. Les parts et l’écart de champ sont dans les fiches.</p>` : null}
-              ${t.id === 'organismes'
-                ? SOUS_TYPES_ORGANISMES.map(st => html`<h4 key=${st.id}>${st.libelle}</h4><ul class="hf-explorer-liste">${lignes.filter(e => e.sousType === st.id).map(e => this.ligne(e))}</ul>`)
-                : html`<ul class="hf-explorer-liste">${lignes.map(e => this.ligne(e))}</ul>`}
-            </section>`;
-          })]}
+      <div class="corps" id="hf-explorer-panneau" role="tabpanel" aria-labelledby=${'hf-onglet-' + onglet} tabindex="-1"
+        ref=${el => { this.liste = el; }} onKeyDown=${this.onCleListe}>
+        ${contenu}
         <p class="hf-perspective-note">Montants de l’année ${S.year}, en milliards d’euros courants ; part du périmètre de rattachement (CSBM, sauf mention). Les destinations sont estimées (profils d’emploi des offreurs).</p>
       </div>
     <//>`;

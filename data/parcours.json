@@ -1,56 +1,143 @@
 {
-  "description": "Lectures guidées : une démo unique (type « demo », six étapes), des parcours ciblés (type « parcours », plusieurs étapes, proposés dans « Explorer ») et des questions (type « question », une étape chacune). Chaque étape est un état de l’outil (donc un lien) et un court texte de lecture. Les montants cités sont injectés depuis les données par des gabarits ({variable}, voir src/parcours.js) : aucun chiffre n’est écrit ici. Une étape de la démo peut désigner la commande qui produit sa vue (« cible », identifiant de src/interface/reperes.js, mis en évidence par un halo animé) et la nommer dans un texte (« commande »), lu par les lecteurs d’écran ; « saisie » et « puis » décrivent une recherche d’exemple dans la fenêtre « Explorer » (texte saisi lettre à lettre, puis commande mise en évidence ensuite), non utilisés à ce jour. « liens » ajoute à une étape des renvois vers des pages du site. Une lecture porte aussi ses « formulations » (termes et phrases courantes qui y mènent) ; une question, une « reponse » directe (gabarits) et un contrôle « verifie » (bloc et variable dont le test compare le montant au graphe de sa vue). Ton factuel : ordres de grandeur et définitions, sans appréciation. Les explications de l’interface sont dans le Guide (guide.html). Les anciens parcours par profil de lecteur (decideur, professionnel, grand_public) ont été remplacés : leurs liens ouvrent la démo (src/etat.js).",
+  "description": "Lectures guidées : une démo générale (type « demo », huit étapes), des parcours thématiques (type « parcours », plusieurs étapes) proposés avec elle par le bouton « Parcours », et des questions (type « question », une étape chacune) proposées dans l’onglet « Questions » d’« Explorer », rangées par thème (« theme », voir « themes »). Chaque étape est un état de l’outil (donc un lien) et un court texte de lecture. Les montants cités sont injectés depuis les données par des gabarits ({variable}, voir src/parcours.js) : aucun chiffre n’est écrit ici. Une étape de la démo, ou d’un parcours, peut désigner la commande qui produit sa vue (« cible », identifiant de src/interface/reperes.js, mis en évidence par un halo animé) et la nommer dans un texte (« commande »), lu par les lecteurs d’écran ; « saisie » et « puis » décrivent une recherche d’exemple dans la fenêtre « Explorer » (texte saisi lettre à lettre, puis commande mise en évidence ensuite), non utilisés à ce jour. « liens » ajoute à une étape des renvois vers des pages du site. Une lecture porte aussi ses « formulations » (termes et phrases courantes qui y mènent) ; une question, une « reponse » directe (gabarits) et un contrôle « verifie » (bloc et variable dont le test compare le montant au graphe de sa vue). Ton factuel : ordres de grandeur et définitions, sans appréciation. Les explications de l’interface sont dans le Guide (guide.html). Les anciens parcours par profil de lecteur (decideur, professionnel, grand_public) ont été remplacés : leurs liens ouvrent la démo générale (src/etat.js).",
+  "themes": [
+    {
+      "id": "ensemble",
+      "libelle": "Vue d’ensemble"
+    },
+    {
+      "id": "financeurs",
+      "libelle": "Financeurs et reste à charge"
+    },
+    {
+      "id": "hopital",
+      "libelle": "Hôpital"
+    },
+    {
+      "id": "medecins",
+      "libelle": "Médecins et exercice coordonné"
+    },
+    {
+      "id": "ville",
+      "libelle": "Médicaments et soins de ville"
+    },
+    {
+      "id": "destinations",
+      "libelle": "Où va l’argent"
+    },
+    {
+      "id": "ondam",
+      "libelle": "ONDAM et arrêts de travail"
+    },
+    {
+      "id": "pathologies",
+      "libelle": "Pathologies"
+    },
+    {
+      "id": "contexte",
+      "libelle": "Contexte : PIB, Europe, reste à charge, importations"
+    }
+  ],
   "parcours": [
     {
       "id": "demo",
       "type": "demo",
-      "titre": "Démo",
-      "resume": "L’outil en six vues : qui paie, qui est payé, l’ONDAM et ses écarts, la comparaison d’années, le partage et la page « Écarts et incohérences ». Les gestes et les commandes sont décrits dans le Guide.",
+      "titre": "Démo générale",
+      "resume": "L’outil en huit vues : qui paie, qui est payé, le zoom, l’ONDAM et ses écarts, la vue Pathologies, la comparaison d’années et le partage. Les gestes et les commandes sont décrits dans le Guide.",
       "etapes": [
         {
           "titre": "Vue d’ensemble",
           "etat": {},
           "cible": "annees",
           "commande": "Les puces « Année » changent l’année affichée : les montants de cette démo suivent.",
-          "texte": "La consommation de soins et de biens médicaux (CSBM) atteint {csbm} en {annee}{provisoire}, soit environ {csbm_hab} par habitant. Le diagramme se lit de gauche à droite : qui paie, qui est payé, puis ce que deviennent ces sommes. L’épaisseur d’un flux est proportionnelle à son montant ; les nœuds hachurés sont des estimations."
+          "texte": "La consommation de soins et de biens médicaux (CSBM) atteint {csbm} en {annee}{provisoire}, soit environ {csbm_hab} par habitant et {csbm_pib} du PIB. Le diagramme se lit de gauche à droite : qui paie, qui est payé, puis ce que deviennent ces sommes. L’épaisseur d’un flux est proportionnelle à son montant ; les nœuds hachurés sont des estimations."
         },
         {
           "titre": "Qui paie",
-          "etat": {"colorMode": "amont", "entite": "secu", "isoler": true, "detailler": true},
+          "etat": {
+            "colorMode": "amont",
+            "entite": "secu",
+            "isoler": true,
+            "detailler": true
+          },
           "cible": "couleur-amont",
           "commande": "Dans « Affichage », rubrique « Couleurs » : la puce « Amont » colore chaque flux selon son financeur.",
-          "texte": "La Sécurité sociale, l’État et les collectivités financent {secu} de la CSBM ({secu_part}), les organismes complémentaires {amc} ({amc_part}) et les ménages {menages} ({menages_part}) : ce dernier montant est le reste à charge. Le zoom sur la Sécurité sociale la décompose, niveau par niveau : régimes d’assurance maladie (branche AT-MP du régime général comprise), aide médicale de l’État et autres financements publics."
+          "texte": "La Sécurité sociale, l’État et les collectivités financent {secu} de la CSBM ({secu_part}), les organismes complémentaires {amc} ({amc_part}) et les ménages {menages} ({menages_part}) : ce dernier montant est le reste à charge. Le zoom sur la Sécurité sociale la décompose en régimes, vus comme financeurs : depuis la protection universelle maladie, le régime général finance l’essentiel ({amo_rg}), y compris les prestations de droit commun des régimes agricoles et spéciaux."
         },
         {
-          "titre": "Qui est payé",
-          "etat": {"entite": "agg_es_pub"},
+          "titre": "Qui est payé, et où va l’argent",
+          "etat": {
+            "entite": "agg_es_pub"
+          },
           "cible": "noeud:agg_es_pub",
           "commande": "Un clic sur un bloc du diagramme, ici « Hôpitaux publics », le sélectionne : ses flux sont mis en avant et sa fiche s’affiche à côté du diagramme.",
-          "texte": "Les hôpitaux publics reçoivent {hop_pub}, soit {hop_pub_part} de la CSBM ; les médecins de ville {med} et les pharmacies {pharma}. Sur l’ensemble de la CSBM, les offreurs affectent ensuite {salaires} aux salaires, {revenus} aux revenus libéraux et {biens} aux achats de biens et aux importations : cette colonne est estimée à partir des comptes des offreurs."
+          "texte": "Les hôpitaux publics reçoivent {hop_pub}, soit {hop_pub_part} de la CSBM ; les médecins de ville {med} et les pharmacies {pharma}. Sur l’ensemble de la CSBM, les offreurs affectent ensuite {salaires} aux salaires, {revenus} aux revenus libéraux, {prelev} aux prélèvements obligatoires et {biens} aux achats de biens, dont environ {imports} d’importations : cette colonne est estimée à partir des comptes des offreurs."
+        },
+        {
+          "titre": "Zoomer sur un bloc",
+          "etat": {
+            "entite": "agg_med",
+            "isoler": true,
+            "detailler": true
+          },
+          "cible": "ariane",
+          "commande": "Un second clic sur un bloc sélectionné zoome ; le bandeau au-dessus du diagramme rappelle le chemin parcouru et permet de remonter.",
+          "texte": "Le zoom sur les médecins libéraux ({med}) ne garde que leurs flux et les décompose : généralistes ({mg}) et spécialistes ({ms}), puis chaque spécialité. Une case propose le même bloc par secteur conventionnel : secteur 1 ({med_s1}), secteur 2 avec Optam ({med_s2o}) et sans Optam ({med_s2n}), estimés."
         },
         {
           "titre": "L’ONDAM et ses écarts",
-          "etat": {"perimetre": "ondam"},
+          "etat": {
+            "perimetre": "ondam"
+          },
           "cible": "perimetre-ondam",
           "commande": "Les quatre cases « CSBM », « ONDAM », « DCSi » et « Pathologies » choisissent le périmètre ; ici, « ONDAM ».",
-          "liens": [{"texte": "Écarts et incohérences", "href": "ecarts.html"}],
-          "texte": "Quatre périmètres de dépense coexistent. La CSBM ({csbm}) mesure la consommation de soins ; l’ONDAM réalisé ({ondam}), affiché ici, suit les dépenses des régimes obligatoires d’assurance maladie : il comprend les indemnités journalières ({ij}) et des postes hors CSBM. Ces écarts sont affichés sous leur nom, jamais absorbés ; leur explication figure dans « Écarts et incohérences ». Un quatrième, « Pathologies », classe les dépenses remboursées par pathologie : il ne se raccorde ni à la CSBM ni à l’ONDAM."
+          "liens": [
+            {
+              "texte": "Écarts et incohérences",
+              "href": "ecarts.html"
+            }
+          ],
+          "texte": "L’ONDAM réalisé ({ondam}) suit les dépenses des régimes obligatoires d’assurance maladie : il comprend les indemnités journalières ({ij}) et des postes hors CSBM. Ces écarts sont affichés sous leur nom, jamais absorbés ; leur explication figure dans « Écarts et incohérences ». La dépense courante de santé au sens international ({dcsi}) ajoute à la CSBM les soins de longue durée, la prévention et la gouvernance."
+        },
+        {
+          "titre": "Les dépenses par pathologie",
+          "etat": {
+            "perimetre": "pathologies"
+          },
+          "cible": "perimetre-pathologies",
+          "commande": "La case « Pathologies », à droite des trois agrégats, ouvre la vue par pathologie ; son bouton « i » montre les pathologies les plus coûteuses.",
+          "texte": "La cartographie de l’Assurance Maladie répartit {patho_total} de dépenses remboursées en {annee_patho} entre groupes de pathologies : {patho_tete} en représentent {patho_tete_part}. Elle ne se raccorde ni aux financeurs, ni à la CSBM, ni à l’ONDAM ; le bandeau de champ rappelle l’écart, qui n’est jamais réparti."
         },
         {
           "titre": "Comparer deux années",
-          "etat": {"comparer": "debut"},
+          "etat": {
+            "comparer": "debut"
+          },
           "cible": "comparer",
           "commande": "Dans « Affichage » : la liste « Comparer à » choisit l’année de référence.",
-          "texte": "Entre {annee_debut} et {annee}, la CSBM passe de {csbm_debut} à {csbm}, soit {evol_csbm_pct} en euros courants, sans correction de l’inflation. L’écart de chaque poste est affiché entre parenthèses ; le tableau des flux et l’export CSV le reprennent.",
+          "texte": "Entre {annee_debut} et {annee}, la CSBM passe de {csbm_debut} à {csbm}, soit {evol_csbm_pct} en euros courants, sans correction de l’inflation. L’écart de chaque poste est affiché entre parenthèses, et la couleur des flux dit s’il croît plus ou moins vite que l’ensemble ; la fiche d’un bloc donne sa courbe et sa croissance annuelle moyenne.",
           "texte_si_debut": "{annee} est l’année de départ de la série : la CSBM atteint {csbm}, soit environ {csbm_hab} par habitant. Choisissez une autre année pour voir son évolution et l’écart de chaque poste."
         },
         {
-          "titre": "Partager et vérifier",
+          "titre": "Partager, vérifier, aller plus loin",
           "etat": {},
           "cible": "partager",
-          "commande": "Le bouton « Partager », dans la barre d’outils : copier le lien, exporter l’image (SVG ou PNG) ou les données, lancer le mode présentation.",
-          "liens": [{"texte": "Écarts et incohérences", "href": "ecarts.html"}, {"texte": "Sources et méthodes", "href": "sources-et-methodes.html"}, {"texte": "Guide d’utilisation", "href": "guide.html"}],
-          "texte": "Retour à la vue d’ensemble : {csbm} en {annee}. Chaque vue a son lien, que « Partager » copie ; les montants estimés sont signalés, et « Limites », en bas de page, dit ce que l’outil ne mesure pas. Pour vérifier un chiffre, la fiche d’un bloc donne sa source et son statut ; la page « Écarts et incohérences » recense ce qui ne se rapproche pas, et « Sources et méthodes » la façon dont chaque montant est établi. Le Guide décrit chaque commande."
+          "commande": "Le bouton « Partager », dans la barre d’outils : copier le lien, exporter l’image, le tableur ou les données, imprimer, intégrer, lancer le mode présentation.",
+          "liens": [
+            {
+              "texte": "Écarts et incohérences",
+              "href": "ecarts.html"
+            },
+            {
+              "texte": "Sources et méthodes",
+              "href": "sources-et-methodes.html"
+            },
+            {
+              "texte": "Guide d’utilisation",
+              "href": "guide.html"
+            }
+          ],
+          "texte": "Retour à la vue d’ensemble : {csbm} en {annee}. Chaque vue a son lien, que « Partager » copie. La fiche d’un bloc donne sa source et son statut ; « Écarts et incohérences » recense ce qui ne se rapproche pas. Pour aller plus loin, « Explorer » cherche un bloc ou une question, et « Parcours » propose des lectures thématiques : ONDAM, médecins, hôpital, pathologies, destinations, fonctionnalités."
         }
       ]
     },
@@ -58,29 +145,60 @@
       "id": "parcours-ondam",
       "type": "parcours",
       "titre": "Pilotage de l’ONDAM",
-      "resume": "L’ONDAM réalisé par sous-objectif, ses écarts avec la CSBM et son évolution. Pour les équipes qui suivent les dépenses des régimes.",
-      "formulations": ["pilotage de l’ONDAM", "suivre l’ONDAM réalisé", "sous-objectifs de l’ONDAM", "écarts entre l’ONDAM et la CSBM"],
+      "resume": "L’ONDAM réalisé par sous-objectif, ses écarts avec la CSBM, les indemnités journalières, son évolution et sa place dans la dépense publique. Pour les équipes qui suivent les dépenses des régimes.",
+      "formulations": [
+        "pilotage de l’ONDAM",
+        "suivre l’ONDAM réalisé",
+        "sous-objectifs de l’ONDAM",
+        "écarts entre l’ONDAM et la CSBM"
+      ],
       "etapes": [
         {
           "titre": "L’ONDAM réalisé",
-          "etat": {"perimetre": "ondam"},
+          "etat": {
+            "perimetre": "ondam"
+          },
           "texte": "L’ONDAM réalisé atteint {ondam} en {annee}{provisoire}. Il se lit par sous-objectif : soins de ville, établissements de santé, établissements et services médico-sociaux, fonds d’intervention régional et autres prises en charge. Ce sont les montants constatés par la Commission des comptes de la sécurité sociale, et non l’objectif voté."
         },
         {
           "titre": "Les écarts avec la CSBM",
-          "etat": {"perimetre": "ondam", "entite": "ij"},
-          "liens": [{"texte": "Écarts et incohérences", "href": "ecarts.html"}],
+          "etat": {
+            "perimetre": "ondam",
+            "entite": "ij"
+          },
+          "liens": [
+            {
+              "texte": "Écarts et incohérences",
+              "href": "ecarts.html"
+            }
+          ],
           "texte": "Les indemnités journalières ({ij}, soit {ij_part} de l’ONDAM) sont des revenus de remplacement : elles comptent dans l’ONDAM, pas dans la consommation de soins. Le diagramme affiche à part, sous leur nom, les autres écarts entre les deux périmètres : les soins de ville hors CSBM et l’écart hospitalier, dont le sens et le nom changent selon l’année. Leur explication figure dans « Écarts et incohérences »."
         },
         {
           "titre": "Les soins de ville",
-          "etat": {"perimetre": "ondam", "entite": "ecart_ondam_so_ville_reste"},
-          "texte": "Le sous-objectif des soins de ville représente {so_ville} ({so_ville_part} de l’ONDAM). Les postes mesurés par la CSBM y prennent leur assiette ; le reste ({ecart_ville}), qui n’a pas pu être rapproché de ces postes, est affiché comme tel plutôt que réparti."
+          "etat": {
+            "perimetre": "ondam",
+            "entite": "ecart_ondam_so_ville_reste"
+          },
+          "texte": "Le sous-objectif des soins de ville représente {so_ville} ({so_ville_part} de l’ONDAM). Les postes mesurés par la CSBM y prennent leur assiette ; les honoraires des praticiens libéraux en clinique y sont rangés avec les médecins, comme l’ONDAM le fait vraisemblablement. Le reste ({ecart_ville}), qui n’a pas pu être rapproché de ces postes, est affiché comme tel plutôt que réparti."
+        },
+        {
+          "titre": "Les indemnités journalières",
+          "etat": {
+            "perimetre": "ondam",
+            "entite": "ij",
+            "comparer": "debut"
+          },
+          "texte": "Les indemnités journalières représentent {ij}, soit {ij_so_ville_part} du sous-objectif des soins de ville ; elles évoluent de {ij_evol} depuis {annee_debut}, contre {evol_ondam_pct} pour l’ONDAM, en euros courants et hors dépenses de crise. Ce sont des revenus de remplacement : elles comptent dans l’ONDAM, pas dans la consommation de soins.",
+          "texte_si_debut": "Les indemnités journalières représentent {ij}, soit {ij_so_ville_part} du sous-objectif des soins de ville. {annee} est l’année de départ de la série : choisissez une autre année pour voir leur évolution."
         },
         {
           "titre": "Évolution",
-          "etat": {"perimetre": "ondam", "comparer": "debut"},
-          "texte": "Entre {annee_debut} et {annee}, l’ONDAM réalisé passe de {ondam_debut} à {ondam}, soit {evol_ondam_pct} en euros courants. L’écart de chaque poste est affiché entre parenthèses.",
+          "etat": {
+            "perimetre": "ondam",
+            "comparer": "debut"
+          },
+          "texte": "Entre {annee_debut} et {annee}, l’ONDAM réalisé passe de {ondam_debut} à {ondam}, soit {evol_ondam_pct} en euros courants. Sur la dernière année, le taux officiel de la Commission des comptes, à périmètre constant, est de {taux_ondam} ; la fiche du périmètre et la fenêtre « i » de la tuile ONDAM le donnent à côté de l’évolution entre constats. L’ONDAM réalisé pèse {ondam_pib} du PIB.",
           "texte_si_debut": "{annee} est l’année de départ de la série : l’ONDAM réalisé atteint {ondam}. Choisissez une autre année pour voir son évolution."
         }
       ]
@@ -89,44 +207,367 @@
       "id": "parcours-negociation-medecins",
       "type": "parcours",
       "titre": "Les médecins libéraux en négociation",
-      "resume": "La dépense de soins de médecins, ses financeurs, les modes de rémunération des généralistes et ce que devient la dépense. Pour préparer une réunion avec une vue commune.",
-      "formulations": ["négociation conventionnelle des médecins", "médecins libéraux en négociation", "rémunération des médecins libéraux", "modes de rémunération des généralistes"],
+      "resume": "La dépense de soins de médecins, ses financeurs, les secteurs conventionnels et les dépassements, les honoraires par spécialité, les modes de rémunération et l’exercice coordonné. Pour préparer une réunion avec une vue commune.",
+      "formulations": [
+        "négociation conventionnelle des médecins",
+        "médecins libéraux en négociation",
+        "rémunération des médecins libéraux",
+        "modes de rémunération des généralistes",
+        "secteurs conventionnels et Optam",
+        "dépassements d’honoraires en négociation"
+      ],
       "etapes": [
         {
-          "titre": "Les médecins libéraux",
-          "etat": {"entite": "agg_med"},
-          "texte": "La dépense de soins de médecins en ville atteint {med}, soit {med_part} de la CSBM. La fiche donne ses financeurs : Sécurité sociale, organismes complémentaires et ménages."
+          "titre": "Les médecins libéraux et leurs financeurs",
+          "etat": {
+            "entite": "agg_med",
+            "colorMode": "amont"
+          },
+          "texte": "La dépense de soins de médecins en ville atteint {med}, soit {med_part} de la CSBM. Colorés par financeur, ses flux montrent la part de la Sécurité sociale, de l’État et des collectivités ({med_secu}, soit {med_secu_part}), celle des organismes complémentaires ({med_amc}) et celle que les ménages paient directement ({med_menages})."
         },
         {
-          "titre": "Qui paie les médecins",
-          "etat": {"entite": "agg_med", "colorMode": "amont"},
-          "texte": "Colorés par financeur, les flux vers les médecins montrent la part de la Sécurité sociale, de l’État et des collectivités ({med_secu}, soit {med_secu_part}), celle des organismes complémentaires ({med_amc}) et celle que les ménages paient directement ({med_menages})."
+          "titre": "Par secteur conventionnel",
+          "etat": {
+            "entite": "agg_med",
+            "isoler": true,
+            "detailler": true,
+            "secteurs": true
+          },
+          "texte": "Les médecins en secteur 1 appliquent les tarifs de la convention : {med_s1}, soit {med_s1_part} de la dépense. Le secteur 2 à honoraires libres se partage entre les médecins qui ont adhéré à l’option de pratique tarifaire maîtrisée (Optam : {med_s2o}, {med_s2o_part}) et les autres ({med_s2n}, {med_s2n_part}). Cette répartition est estimée à partir des parts publiées par la DREES et data.ameli."
+        },
+        {
+          "titre": "Les dépassements, et qui les paie",
+          "etat": {
+            "entite": "agg_med",
+            "isoler": true,
+            "detailler": true,
+            "secteurs": true,
+            "colorMode": "amont"
+          },
+          "texte": "Les dépassements d’honoraires atteignent environ {dep_med}, dont {dep_s2_part} en secteur 2 et {dep_s2n} hors Optam. Ils sont payés par les complémentaires et par les ménages : ensemble, ils financent {med_s2n_comp_part} du secteur 2 hors Optam, contre {med_s1_comp_part} du secteur 1."
+        },
+        {
+          "titre": "Les honoraires par spécialité",
+          "etat": {
+            "entite": "ms",
+            "isoler": true,
+            "detailler": true
+          },
+          "liens": [
+            {
+              "texte": "Sources et méthodes",
+              "href": "sources-et-methodes.html"
+            }
+          ],
+          "texte": "La dépense de soins de médecins spécialistes atteint {ms}. Leurs honoraires versés par l’Assurance Maladie, dépassements compris, représentent en moyenne {ms_hono_par_pro} par spécialiste libéral, de {spec_min_par_pro} pour les {spec_min} à {spec_max_par_pro} pour les {spec_max}, hors spécialités à plateau technique : la fiche en donne le tableau. Ce sont des honoraires, pas des revenus."
         },
         {
           "titre": "Les généralistes, par mode de rémunération",
-          "etat": {"entite": "mg", "isoler": true, "modes": true},
+          "etat": {
+            "entite": "mg",
+            "isoler": true,
+            "modes": true
+          },
           "texte": "La dépense de soins de médecins généralistes ({mg}) se décompose par mode de rémunération : honoraires (consultations, visites, actes), forfaits dont le forfait médecin traitant, rémunérations sur objectifs et autres contrats, prise en charge des cotisations. Rapportée aux {mg_effectif} généralistes ayant une activité libérale, elle représente environ {mg_par_pro} par professionnel."
         },
         {
+          "titre": "L’exercice coordonné",
+          "etat": {
+            "entite": "agg_exercice_coordonne",
+            "isoler": true,
+            "detailler": true
+          },
+          "texte": "Les structures d’exercice coordonné reçoivent {exco}. Les accords conventionnels interprofessionnels (ACI) des maisons de santé ({msp}) et des communautés professionnelles territoriales de santé ({cpts}) n’y comptent que pour la part retenue dans la consommation de soins ; leurs fiches comparent ce montant aux sommes versées."
+        },
+        {
           "titre": "Une dépense, pas un revenu",
-          "etat": {"entite": "mg", "isoler": true, "detailler": true},
-          "liens": [{"texte": "Sources et méthodes", "href": "sources-et-methodes.html"}],
-          "texte": "Les flux sortants montrent ce que devient cette dépense ({mg}) : charges du cabinet, cotisations, impôts et revenu. Cette colonne est estimée à partir des comptes des professions libérales ; elle n’est pas un revenu net."
+          "etat": {
+            "entite": "mg",
+            "isoler": true,
+            "detailler": true
+          },
+          "liens": [
+            {
+              "texte": "Sources et méthodes",
+              "href": "sources-et-methodes.html"
+            }
+          ],
+          "texte": "Les flux sortants montrent ce que devient la dépense des généralistes ({mg}) : charges du cabinet, cotisations, impôts et revenu. Cette colonne est estimée à partir des comptes des professions libérales ; elle n’est pas un revenu net."
+        }
+      ]
+    },
+    {
+      "id": "parcours-hopital",
+      "type": "parcours",
+      "titre": "Les dépenses hospitalières",
+      "resume": "Hôpitaux publics, ESPIC et cliniques : poids, financeurs, modes de financement des CHU, emploi des ressources, salaires et taxe sur les salaires.",
+      "formulations": [
+        "dépenses hospitalières",
+        "financement de l’hôpital",
+        "budget des hôpitaux",
+        "dépenses des établissements de santé"
+      ],
+      "etapes": [
+        {
+          "titre": "L’hôpital dans la CSBM",
+          "etat": {
+            "entite": "agg_es_pub",
+            "colorMode": "amont"
+          },
+          "texte": "Les établissements de santé reçoivent {hop_total}, soit {hop_total_part} de la CSBM : hôpitaux publics {hop_pub}, établissements privés non lucratifs (ESPIC) {espic} et cliniques privées {hop_priv}. Colorés par financeur, les flux montrent que la Sécurité sociale, l’État et les collectivités financent {pec_hop_pub} des hôpitaux publics et {pec_cliniques} des cliniques."
+        },
+        {
+          "titre": "CHU et CHR",
+          "etat": {
+            "entite": "chu_chr",
+            "isoler": true,
+            "detailler": true
+          },
+          "texte": "Les centres hospitaliers universitaires et régionaux reçoivent {chu_chr}, soit {chu_chr_part} de la CSBM, dont {aphp} pour l’Assistance publique – Hôpitaux de Paris. Le zoom les détaille par établissement ; chaque montant est estimé à partir des comptes financiers publiés."
+        },
+        {
+          "titre": "Comment les CHU sont financés",
+          "etat": {
+            "entite": "chu_chr",
+            "isoler": true,
+            "modes": true
+          },
+          "texte": "Par mode de financement, les séjours facturés à l’activité représentent {chu_sejours} ({chu_sejours_part} des CHU et CHR) ; s’y ajoutent les consultations externes, les médicaments et dispositifs facturés en sus, les dotations des missions d’intérêt général ({chu_migac}), les forfaits des urgences, la psychiatrie et les soins médicaux et de réadaptation."
+        },
+        {
+          "titre": "Ce que deviennent les ressources",
+          "etat": {
+            "entite": "agg_es_pub",
+            "isoler": true,
+            "detailler": true,
+            "colorMode": "aval"
+          },
+          "texte": "Les hôpitaux publics consacrent {hop_pub_salaires} aux salaires, soit {hop_pub_salaires_part} de leurs ressources ; le reste va aux charges externes, aux achats de biens, aux cotisations, aux impôts et à l’amortissement. Cet emploi est estimé à partir des comptes des établissements."
+        },
+        {
+          "titre": "Impôts et taxes de l’hôpital",
+          "etat": {
+            "entite": "agg_prelev",
+            "isoler": true,
+            "detailler": true,
+            "selection": "impots_production"
+          },
+          "liens": [
+            {
+              "texte": "Sources et méthodes",
+              "href": "sources-et-methodes.html"
+            }
+          ],
+          "texte": "Les hôpitaux publics et les ESPIC versent environ {hop_impots} d’impôts et taxes, surtout la taxe sur les salaires, sur {impots} pour l’ensemble des offreurs. Ce montant est estimé d’après les comptes des hôpitaux publics, qui ne le publient qu’avec d’autres charges."
+        }
+      ]
+    },
+    {
+      "id": "parcours-pathologies",
+      "type": "parcours",
+      "titre": "Les dépenses par pathologie",
+      "resume": "La cartographie des pathologies de l’Assurance Maladie : groupes les plus coûteux, grands postes, dépense par patient et champ couvert.",
+      "formulations": [
+        "dépenses par pathologie",
+        "cartographie des pathologies",
+        "coût des maladies",
+        "vue Pathologies"
+      ],
+      "etapes": [
+        {
+          "titre": "La vue Pathologies",
+          "etat": {
+            "perimetre": "pathologies"
+          },
+          "texte": "La cartographie de l’Assurance Maladie répartit {patho_total} de dépenses remboursées en {annee_patho} entre groupes de pathologies, traitements et épisodes de soins. Elle ne couvre que les dépenses rattachables à une personne : elle ne se raccorde ni à la CSBM ni à l’ONDAM, et le bandeau de champ affiche l’écart sans le répartir."
+        },
+        {
+          "titre": "Les pathologies les plus coûteuses",
+          "etat": {
+            "perimetre": "pathologies",
+            "entite": "CAN_CAT_CAT"
+          },
+          "texte": "Les {patho_tete} représentent {patho_tete_part} de la dépense. Les cancers à eux seuls comptent {patho_cancers} ({patho_cancers_part}) ; la fiche d’un groupe donne sa dépense par patient, sa répartition et son évolution."
+        },
+        {
+          "titre": "Par grand poste",
+          "etat": {
+            "perimetre": "pathologies",
+            "entite": "gp.hopital"
+          },
+          "texte": "La dépense se partage entre hospitalisations ({patho_hopital}), soins de ville ({patho_ville}) et prestations en espèces ({patho_especes}). Les montants de la psychiatrie et des soins de suite et de réadaptation, financés par dotation, sont valorisés à partir de ces dotations."
+        },
+        {
+          "titre": "La dépense par patient",
+          "etat": {
+            "perimetre": "pathologies",
+            "entite": "IRT_CAT_CAT"
+          },
+          "texte": "Par patient, le groupe « {patho_max_groupe} » est le plus coûteux : {patho_max_par_patient} par an en moyenne, pour une dépense moyenne de {patho_moyenne_patient} par personne. Les patients ne s’additionnent pas : une personne compte dans chacun de ses groupes."
+        }
+      ]
+    },
+    {
+      "id": "parcours-destinations",
+      "type": "parcours",
+      "titre": "Où va l’argent",
+      "resume": "Ce que les offreurs font de leurs recettes : salaires, revenus libéraux, charges externes, prélèvements obligatoires détaillés, achats de biens et importations.",
+      "formulations": [
+        "où va l’argent de la santé",
+        "emploi des ressources des offreurs",
+        "destinations des dépenses de santé",
+        "salaires et revenus de la santé"
+      ],
+      "etapes": [
+        {
+          "titre": "Les destinations",
+          "etat": {
+            "colorMode": "aval"
+          },
+          "texte": "Sur {csbm} de CSBM, les offreurs consacrent {salaires} aux salaires ({salaires_part}), {revenus} aux revenus libéraux ({revenus_part}), {charges} aux charges externes, {biens} aux achats de biens et {prelev} aux prélèvements obligatoires. Colorés par destination, les flux montrent la part de chacune chez chaque offreur. Toute cette colonne est estimée à partir des comptes des offreurs."
+        },
+        {
+          "titre": "Les salaires",
+          "etat": {
+            "entite": "agg_salaires",
+            "isoler": true,
+            "detailler": true
+          },
+          "texte": "Les salaires ({salaires}) sont bruts, cotisations salariales et CSG comprises. Le zoom les décompose par catégorie : médecins hospitaliers, internes, infirmiers, aides-soignants, autres personnels des établissements et salariés du privé. Les hôpitaux publics en versent {hop_pub_salaires}."
+        },
+        {
+          "titre": "Les revenus libéraux",
+          "etat": {
+            "entite": "agg_revenus",
+            "isoler": true,
+            "detailler": true
+          },
+          "texte": "Les revenus libéraux ({revenus}) sont ce qui reste aux professionnels après leurs charges, cotisations et impôts : ce n’est ni une dépense de soins par professionnel, ni un revenu net d’impôt sur le revenu. Le zoom les décompose par profession."
+        },
+        {
+          "titre": "Les prélèvements obligatoires",
+          "etat": {
+            "entite": "agg_prelev",
+            "isoler": true,
+            "detailler": true
+          },
+          "texte": "Les prélèvements obligatoires ({prelev}) se décomposent en cotisations patronales ({cot_employeurs}), cotisations des libéraux ({cot_liberaux}) et impôts et taxes ({impots}), dont environ {hop_impots} versés par les hôpitaux publics et les ESPIC, surtout au titre de la taxe sur les salaires."
+        },
+        {
+          "titre": "Biens et importations",
+          "etat": {
+            "entite": "agg_biens_dest",
+            "isoler": true,
+            "detailler": true
+          },
+          "texte": "Les achats de biens ({biens}) comprennent les médicaments, les dispositifs médicaux et les consommables. Les importations en représentent environ {imports}, dans une fourchette de {imports_bas} à {imports_haut} ; la fenêtre « i » de la tuile « Importations » donne aussi le solde des échanges de produits de santé ({solde_sante} en {annee_balance}), qui n’est pas la même mesure."
+        }
+      ]
+    },
+    {
+      "id": "parcours-fonctionnalites",
+      "type": "parcours",
+      "titre": "Les fonctionnalités",
+      "resume": "Explorer, le zoom et le fil d’Ariane, la comparaison d’années, l’évolution dans la fiche, le tableau des flux, le partage et les exports, les fenêtres « i » du bandeau.",
+      "formulations": [
+        "fonctionnalités de l’outil",
+        "comment utiliser l’outil",
+        "prise en main",
+        "que peut-on faire avec le site"
+      ],
+      "etapes": [
+        {
+          "titre": "Explorer",
+          "etat": {},
+          "cible": "explorer-bouton",
+          "commande": "Le bouton « Explorer », en haut à droite, ou la touche « / » : onglets « Rechercher », « Index » et « Questions ».",
+          "texte": "« Explorer » cherche un financeur, une profession, un poste ou un organisme, liste les flux d’au moins un montant donné, et propose des questions, chacune avec sa réponse tirée des données : par exemple, la CSBM atteint {csbm} en {annee}. Une phrase tapée comme on la dirait retrouve la question."
+        },
+        {
+          "titre": "Zoomer et remonter",
+          "etat": {
+            "entite": "ms",
+            "isoler": true,
+            "detailler": true
+          },
+          "cible": "ariane",
+          "commande": "Le bandeau au-dessus du diagramme : chaque élément du chemin remonte à son niveau ; la case « Par secteur conventionnel » apparaît pour les médecins.",
+          "texte": "Chaque zoom décompose le bloc : ici, les médecins spécialistes ({ms}), par spécialité. Le bandeau rappelle le chemin et le montant du bloc ; « ← Retour », dans la fiche, revient au cran précédent, et un clic dans le vide du diagramme remonte d’un cran."
+        },
+        {
+          "titre": "Comparer deux années",
+          "etat": {
+            "comparer": "debut"
+          },
+          "cible": "comparer",
+          "commande": "Dans « Affichage » : la liste « Comparer à » choisit l’année de référence.",
+          "texte": "Comparée à {annee_debut}, la CSBM évolue de {evol_csbm_pct}. Chaque montant porte son écart entre parenthèses ; les flux qui croissent plus vite que l’ensemble sont colorés d’une teinte, ceux qui croissent moins vite d’une autre.",
+          "texte_si_debut": "{annee} est l’année de départ de la série ({csbm}) : choisissez une autre année pour comparer."
+        },
+        {
+          "titre": "L’évolution dans la fiche",
+          "etat": {
+            "entite": "agg_med"
+          },
+          "cible": "croissance",
+          "commande": "Dans la fiche d’un bloc, rubrique « Croissance annuelle moyenne » : les deux listes « De » et « à » règlent la période.",
+          "texte": "La fiche d’un financeur, d’un offreur ou d’un mode de rémunération montre sa courbe depuis {annee_debut} et sa croissance annuelle moyenne sur une période réglable : les médecins libéraux évoluent de {evol_med_pct} depuis {annee_debut}, en euros courants. Pour certains postes, la fiche partage aussi l’évolution entre prix et volume.",
+          "texte_si_debut": "La fiche d’un bloc montre sa courbe et sa croissance annuelle moyenne sur une période réglable ; les médecins libéraux atteignent {med} en {annee}."
+        },
+        {
+          "titre": "Le tableau des flux",
+          "etat": {
+            "entite": "agg_pharma"
+          },
+          "cible": "tableau",
+          "commande": "Le bouton « Tableau des flux », dans la barre d’outils : chaque flux de la vue, triable, avec son écart si une année de comparaison est choisie.",
+          "texte": "Le tableau des flux reprend la vue affichée, sélection et filtres compris : par exemple, les flux des pharmacies ({pharma}). Il se lit au clavier et au lecteur d’écran, et ses lignes sont celles de l’export CSV."
+        },
+        {
+          "titre": "Partager et exporter",
+          "etat": {},
+          "cible": "partager",
+          "commande": "Le bouton « Partager » : lien de la vue, image PNG ou SVG, classeur Excel, données CSV et JSON, impression, code d’intégration, mode présentation.",
+          "liens": [
+            {
+              "texte": "Retours",
+              "href": "retours.html"
+            }
+          ],
+          "texte": "Chaque vue a son lien, qui rouvre l’année, le périmètre, le zoom et la fiche ({csbm} en {annee} ici). Les exports reprennent les montants affichés, avec leur statut et leurs sources ; la page « Retours » permet de signaler une erreur ou de proposer une évolution."
+        },
+        {
+          "titre": "Les fenêtres « i » du bandeau",
+          "etat": {},
+          "cible": "info-reste",
+          "commande": "Le bouton « i » de chaque tuile du bandeau : définition, champ, graphique de contexte et sources.",
+          "texte": "Chaque tuile du bandeau a sa fenêtre : la CSBM pèse {csbm_pib} du PIB ; le reste à charge, après remboursements, atteint en moyenne {rac_apres_amc} par personne selon la DREES ({annee_deciles}), avec un effort plus lourd pour les ménages modestes ; les importations de produits de santé sont estimées à {imports}."
         }
       ]
     },
     {
       "id": "depense-totale",
       "type": "question",
+      "theme": "ensemble",
       "titre": "Combien dépense-t-on pour la santé en France ?",
       "resume": "Le montant de la CSBM et son poids par habitant.",
-      "formulations": ["montant total des dépenses de santé", "combien coûte la santé ?", "consommation de soins et de biens médicaux", "dépense de santé par habitant"],
+      "formulations": [
+        "montant total des dépenses de santé",
+        "combien coûte la santé ?",
+        "consommation de soins et de biens médicaux",
+        "dépense de santé par habitant"
+      ],
       "reponse": "La consommation de soins et de biens médicaux (CSBM) atteint {csbm} en {annee}{provisoire}, soit environ {csbm_hab} par habitant.",
-      "verifie": {"noeud": "perimetre.csbm", "montant": "csbm"},
+      "verifie": {
+        "noeud": "perimetre.csbm",
+        "montant": "csbm"
+      },
       "etapes": [
         {
           "titre": "La consommation de soins et de biens médicaux",
-          "etat": {"entite": "perimetre.csbm"},
+          "etat": {
+            "entite": "perimetre.csbm"
+          },
           "texte": "La CSBM atteint {csbm} en {annee}{provisoire}, soit environ {csbm_hab} par habitant. La fiche du périmètre donne sa définition et ses sources ; la dépense courante de santé au sens international ({dcsi}) et l’ONDAM ({ondam}) se lisent dans les deux autres périmètres."
         }
       ]
@@ -134,208 +575,55 @@
     {
       "id": "csbm-ondam",
       "type": "question",
+      "theme": "ensemble",
       "titre": "Quelle différence entre la CSBM et l’ONDAM ?",
       "resume": "Deux périmètres, et des écarts affichés sous leur nom.",
-      "formulations": ["CSBM ou ONDAM ?", "qu’est-ce que l’ONDAM ?", "ONDAM réalisé", "pourquoi la CSBM et l’ONDAM diffèrent-ils ?"],
+      "formulations": [
+        "CSBM ou ONDAM ?",
+        "qu’est-ce que l’ONDAM ?",
+        "ONDAM réalisé",
+        "pourquoi la CSBM et l’ONDAM diffèrent-ils ?"
+      ],
       "reponse": "La CSBM ({csbm}) mesure la consommation de soins et de biens médicaux ; l’ONDAM réalisé ({ondam}) suit les dépenses des régimes obligatoires. Les écarts entre les deux sont affichés sous leur nom, et expliqués dans la page « Écarts et incohérences ».",
-      "verifie": {"perimetre": "ondam", "noeud": "perimetre.ondam", "montant": "ondam"},
+      "verifie": {
+        "perimetre": "ondam",
+        "noeud": "perimetre.ondam",
+        "montant": "ondam"
+      },
       "etapes": [
         {
           "titre": "Le périmètre de l’ONDAM",
-          "etat": {"perimetre": "ondam"},
+          "etat": {
+            "perimetre": "ondam"
+          },
           "texte": "L’ONDAM réalisé ({ondam}) se lit par sous-objectif. Il comprend les indemnités journalières ({ij}) et des postes qui ne sont pas dans la CSBM ({csbm}) ; ces écarts sont affichés à part, sous leur nom, et expliqués dans « Écarts et incohérences »."
-        }
-      ]
-    },
-    {
-      "id": "qui-finance-hopitaux",
-      "type": "question",
-      "titre": "Qui finance les hôpitaux publics ?",
-      "resume": "La part de chaque financeur dans les hôpitaux publics.",
-      "formulations": ["d’où vient l’argent des hôpitaux publics ?", "qui paie l’hôpital public ?", "financement des hôpitaux", "part de la Sécurité sociale dans l’hôpital"],
-      "reponse": "Sur {hop_pub} reçus par les hôpitaux publics, la Sécurité sociale, l’État et les collectivités financent {hop_pub_secu} ({hop_pub_secu_part}), les organismes complémentaires {hop_pub_amc} ({hop_pub_amc_part}) et les ménages {hop_pub_menages} ({hop_pub_menages_part}).",
-      "verifie": {"noeud": "agg_es_pub", "montant": "hop_pub"},
-      "etapes": [
-        {
-          "titre": "Les financeurs des hôpitaux publics",
-          "etat": {"colorMode": "amont", "entite": "agg_es_pub", "isoler": true, "detailler": true},
-          "texte": "Les flux sont colorés selon leur financeur : la Sécurité sociale, l’État et les collectivités financent {hop_pub_secu} des hôpitaux publics ({hop_pub_secu_part}), les organismes complémentaires {hop_pub_amc} et les ménages {hop_pub_menages}. La part des ménages est faible parce que les séjours sont largement pris en charge ; la fiche donne les sources et les statuts."
-        }
-      ]
-    },
-    {
-      "id": "hopital-public",
-      "type": "question",
-      "titre": "Que représente l’hôpital public ?",
-      "resume": "Son poids dans la CSBM et l’emploi de ses ressources.",
-      "formulations": ["combien coûte l’hôpital public ?", "quel est le poids de l’hôpital dans les dépenses de santé ?", "part des hôpitaux publics dans la CSBM", "dépense hospitalière publique"],
-      "reponse": "Les hôpitaux publics représentent {hop_pub}, soit {hop_pub_part} de la CSBM ; les établissements privés non lucratifs (ESPIC), financés comme eux, {espic} de plus.",
-      "verifie": {"noeud": "agg_es_pub", "montant": "hop_pub"},
-      "etapes": [
-        {
-          "titre": "L’hôpital public",
-          "etat": {"entite": "agg_es_pub"},
-          "texte": "Les hôpitaux publics (CHU, CHR et centres hospitaliers) représentent {hop_pub}, soit {hop_pub_part} de la CSBM ; les établissements privés non lucratifs (ESPIC), financés comme eux, {espic} de plus. Ce partage entre public et ESPIC est estimé, leur somme est publiée par la DREES. Leurs flux sortants montrent l’emploi de ces ressources, d’abord en salaires ; cette répartition est estimée à partir des comptes des établissements."
-        }
-      ]
-    },
-    {
-      "id": "cliniques-privees",
-      "type": "question",
-      "titre": "Que représentent les cliniques privées ?",
-      "resume": "Le secteur hospitalier privé et l’origine de ses ressources.",
-      "formulations": ["d’où vient l’argent des cliniques ?", "combien coûtent les cliniques privées ?", "hospitalisation privée", "part du privé lucratif dans la CSBM", "qui paie les cliniques ?", "qui finance les cliniques privées"],
-      "reponse": "Les établissements du secteur privé (cliniques) reçoivent {hop_priv}, soit {hop_priv_part} de la CSBM.",
-      "verifie": {"noeud": "agg_es_priv", "montant": "hop_priv"},
-      "etapes": [
-        {
-          "titre": "Les cliniques privées",
-          "etat": {"colorMode": "amont", "entite": "agg_es_priv", "isoler": true, "detailler": true},
-          "texte": "Les établissements de santé privés à but lucratif reçoivent {hop_priv}, soit {hop_priv_part} de la CSBM. Les flux sont colorés selon leur financeur ; leur emploi, en aval, est estimé d’après les comptes publiés des groupes de cliniques."
-        }
-      ]
-    },
-    {
-      "id": "medecins-liberaux",
-      "type": "question",
-      "titre": "Combien coûtent les médecins libéraux ?",
-      "resume": "La dépense de soins de médecins en ville, tous financeurs.",
-      "formulations": ["combien coûtent les médecins ?", "honoraires des médecins de ville", "part des médecins dans les dépenses de santé", "dépense de consultations"],
-      "reponse": "La dépense de soins de médecins en ville atteint {med}, soit {med_part} de la CSBM.",
-      "verifie": {"noeud": "agg_med", "montant": "med"},
-      "etapes": [
-        {
-          "titre": "Les médecins libéraux",
-          "etat": {"colorMode": "amont", "entite": "agg_med"},
-          "texte": "La dépense de soins de médecins en ville atteint {med}, soit {med_part} de la CSBM. Colorés par financeur, les flux montrent la part de l’assurance maladie obligatoire, celle des complémentaires et celle que les ménages paient directement."
-        }
-      ]
-    },
-    {
-      "id": "generalistes",
-      "type": "question",
-      "titre": "Que représentent les médecins généralistes ?",
-      "resume": "La dépense de soins, par professionnel, et ce qu’elle devient.",
-      "formulations": ["combien coûtent les médecins généralistes ?", "combien gagnent les généralistes ?", "revenu des médecins généralistes", "dépense de soins par généraliste", "honoraires des généralistes"],
-      "reponse": "La dépense de soins de médecins généralistes atteint {mg}, soit environ {mg_par_pro} par généraliste libéral : c’est une dépense, et non un revenu.",
-      "verifie": {"noeud": "mg", "montant": "mg"},
-      "etapes": [
-        {
-          "titre": "Les médecins généralistes",
-          "etat": {"entite": "mg", "isoler": true, "detailler": true},
-          "texte": "La dépense de soins de médecins généralistes atteint {mg}. Rapportée aux {mg_effectif} généralistes ayant une activité libérale, elle représente environ {mg_par_pro} par professionnel. C’est une dépense, et non un revenu : elle couvre aussi les charges du cabinet, les cotisations et les impôts, comme le montrent les flux sortants."
-        }
-      ]
-    },
-    {
-      "id": "medicaments",
-      "type": "question",
-      "titre": "Où va la dépense de médicaments en ville ?",
-      "resume": "Officines, grossistes-répartiteurs et achats de médicaments.",
-      "formulations": ["combien coûtent les médicaments ?", "dépense de médicaments en ville", "combien rapportent les médicaments aux pharmacies ?", "part des pharmacies dans la CSBM"],
-      "reponse": "Les pharmacies d’officine et les médicaments représentent {pharma}, soit {pharma_part} de la CSBM.",
-      "verifie": {"noeud": "agg_pharma", "montant": "pharma"},
-      "etapes": [
-        {
-          "titre": "Les médicaments en ville",
-          "etat": {"entite": "agg_pharma"},
-          "texte": "Les pharmacies d’officine et les médicaments représentent {pharma}, soit {pharma_part} de la CSBM. Leurs flux sortants distinguent l’achat des médicaments, aux grossistes-répartiteurs ou en direct aux laboratoires (non distingués), de la rémunération de l’officine (salaires, revenus des pharmaciens titulaires, charges)."
-        }
-      ]
-    },
-    {
-      "id": "exercice-coordonne",
-      "type": "question",
-      "titre": "Que représentent les maisons de santé et les CPTS ?",
-      "resume": "Les structures d’exercice coordonné, en CSBM.",
-      "formulations": ["financement des maisons de santé", "centres de santé et CPTS", "exercice coordonné", "combien coûte l’exercice coordonné ?"],
-      "reponse": "Les structures d’exercice coordonné (centres de santé, maisons de santé et communautés professionnelles territoriales de santé) reçoivent {exco}, soit {exco_part} de la CSBM ; ce montant est estimé à partir des totaux de la DREES.",
-      "verifie": {"noeud": "agg_exercice_coordonne", "montant": "exco"},
-      "etapes": [
-        {
-          "titre": "Les structures d’exercice coordonné",
-          "etat": {"entite": "agg_exercice_coordonne", "isoler": true, "detailler": true},
-          "texte": "Les centres de santé, les maisons de santé et les CPTS reçoivent {exco}, soit {exco_part} de la CSBM. Le zoom les décompose par type de structure ; chaque membre est une estimation, dont la fiche indique la méthode."
-        }
-      ]
-    },
-    {
-      "id": "finance-securite-sociale",
-      "type": "question",
-      "titre": "Que finance la Sécurité sociale ?",
-      "resume": "Les offreurs de soins qui reçoivent le plus de la Sécurité sociale.",
-      "formulations": ["où va l’argent de la Sécu ?", "que rembourse l’assurance maladie ?", "dépenses de la Sécurité sociale en santé", "part de l’État et de la Sécu dans la CSBM", "que paie la Cnam ?"],
-      "reponse": "La Sécurité sociale, l’État et les collectivités financent {secu} de la CSBM, soit {secu_part} ; la Sécurité sociale seule se décompose en régimes dans le zoom.",
-      "verifie": {"noeud": "secu", "montant": "secu"},
-      "etapes": [
-        {
-          "titre": "Les dépenses de la Sécurité sociale",
-          "etat": {"colorMode": "aval", "entite": "secu", "isoler": true, "detailler": true},
-          "texte": "Le zoom sur ce financeur ne garde que ses flux : {secu} de la CSBM ({secu_part}), répartis entre les régimes d’assurance maladie, l’aide médicale de l’État et les autres financements publics. La colonne de droite montre quels offreurs de soins les reçoivent."
-        }
-      ]
-    },
-    {
-      "id": "complementaires",
-      "type": "question",
-      "titre": "Que financent les organismes complémentaires ?",
-      "resume": "Mutuelles, assureurs et institutions de prévoyance.",
-      "formulations": ["part des complémentaires dans la CSBM ?", "que financent les mutuelles ?", "combien financent les complémentaires santé ?", "poids des mutuelles dans les dépenses de santé", "les mutuelles remboursent combien ?"],
-      "reponse": "Les organismes complémentaires financent {amc}, soit {amc_part} de la CSBM.",
-      "verifie": {"noeud": "amc", "montant": "amc"},
-      "etapes": [
-        {
-          "titre": "La part des organismes complémentaires",
-          "etat": {"activeFin": "amc"},
-          "texte": "Ce filtre ne garde que les flux financés par les organismes complémentaires : {amc}, soit {amc_part} de la CSBM. Leur répartition entre offreurs se lit dans la colonne centrale ; en aval, les montants sont calculés au prorata de leur part dans les recettes de chaque offreur."
-        }
-      ]
-    },
-    {
-      "id": "reste-a-charge",
-      "type": "question",
-      "titre": "Que reste-t-il à la charge des ménages ?",
-      "resume": "Le reste à charge, après remboursements.",
-      "formulations": ["combien paient les ménages ?", "combien paient les patients de leur poche ?", "quel est le reste à charge ?", "reste à charge des assurés après remboursements"],
-      "reponse": "Les ménages paient directement {menages}, soit {menages_part} de la CSBM : c’est le reste à charge, après les remboursements de la Sécurité sociale et des organismes complémentaires.",
-      "verifie": {"noeud": "menages", "montant": "menages"},
-      "etapes": [
-        {
-          "titre": "Le reste à charge des ménages",
-          "etat": {"activeFin": "menages"},
-          "texte": "Les ménages paient directement {menages}, soit {menages_part} de la CSBM : c’est le reste à charge, après les remboursements de la Sécurité sociale et des organismes complémentaires. Le filtre montre à quels soins et biens ce montant se rapporte."
-        }
-      ]
-    },
-    {
-      "id": "arrets-de-travail",
-      "type": "question",
-      "titre": "Où sont les arrêts de travail ?",
-      "resume": "Les indemnités journalières, dans l’ONDAM mais hors CSBM.",
-      "formulations": ["combien coûtent les arrêts maladie ?", "indemnités journalières", "que représentent les IJ dans l’ONDAM ?", "coût des arrêts de travail"],
-      "reponse": "Les indemnités journalières représentent {ij}, soit {ij_part} de l’ONDAM : elles figurent dans l’ONDAM, mais pas dans la consommation de soins.",
-      "verifie": {"perimetre": "ondam", "noeud": "ij", "montant": "ij"},
-      "etapes": [
-        {
-          "titre": "Les arrêts de travail",
-          "etat": {"perimetre": "ondam", "entite": "ij"},
-          "texte": "Les indemnités journalières versées par l’assurance maladie lors des arrêts de travail représentent {ij}, soit {ij_part} de l’ONDAM. Ce sont des revenus de remplacement : ils figurent dans l’ONDAM mais pas dans la consommation de soins."
         }
       ]
     },
     {
       "id": "evolution",
       "type": "question",
+      "theme": "ensemble",
       "titre": "Comment la dépense a-t-elle évolué ?",
       "resume": "La CSBM comparée à la première année disponible.",
-      "formulations": ["comment les dépenses de santé ont-elles évolué ?", "évolution de la CSBM depuis le début de la série", "les dépenses de santé augmentent-elles ?", "croissance des dépenses de santé"],
+      "formulations": [
+        "comment les dépenses de santé ont-elles évolué ?",
+        "évolution de la CSBM depuis le début de la série",
+        "les dépenses de santé augmentent-elles ?",
+        "croissance des dépenses de santé"
+      ],
       "reponse": "Entre {annee_debut} et {annee}, la CSBM passe de {csbm_debut} à {csbm}, soit {evol_csbm_pct} en euros courants, sans correction de l’inflation.",
       "reponse_si_debut": "{annee} est l’année de départ de la série : la CSBM atteint {csbm}. Choisissez une autre année pour voir son évolution.",
-      "verifie": {"noeud": "perimetre.csbm", "montant": "csbm"},
+      "verifie": {
+        "noeud": "perimetre.csbm",
+        "montant": "csbm"
+      },
       "etapes": [
         {
           "titre": "Évolution depuis {annee_debut}",
-          "etat": {"comparer": "debut"},
+          "etat": {
+            "comparer": "debut"
+          },
           "texte": "Entre {annee_debut} et {annee}, la CSBM passe de {csbm_debut} à {csbm}, soit {evol_csbm_pct} en euros courants, sans correction de l’inflation. L’écart de chaque poste est affiché entre parenthèses ; le tableau des flux et l’export CSV le reprennent.",
           "texte_si_debut": "{annee} est l’année de départ de la série : la CSBM atteint {csbm}. Choisissez une autre année avec la liste « Comparer à », dans « Affichage », pour voir son évolution."
         }
@@ -344,31 +632,140 @@
     {
       "id": "au-dela-des-soins",
       "type": "question",
+      "theme": "ensemble",
       "titre": "Que compte-t-on au-delà des soins ?",
       "resume": "La dépense courante de santé au sens international.",
-      "formulations": ["que compte la dépense courante de santé ?", "différence entre CSBM et DCSi", "soins de longue durée et prévention", "dépense de santé au sens international"],
+      "formulations": [
+        "que compte la dépense courante de santé ?",
+        "différence entre CSBM et DCSi",
+        "soins de longue durée et prévention",
+        "dépense de santé au sens international"
+      ],
       "reponse": "La dépense courante de santé au sens international atteint {dcsi}, soit environ {dcsi_hab} par habitant : elle ajoute à la CSBM les soins de longue durée ({sld}), la prévention ({prevention}) et la gouvernance du système de santé ({gouvernance}).",
-      "verifie": {"perimetre": "dcsi", "noeud": "perimetre.dcsi", "montant": "dcsi"},
+      "verifie": {
+        "perimetre": "dcsi",
+        "noeud": "perimetre.dcsi",
+        "montant": "dcsi"
+      },
       "etapes": [
         {
           "titre": "Au-delà des soins",
-          "etat": {"perimetre": "dcsi"},
+          "etat": {
+            "perimetre": "dcsi"
+          },
           "texte": "La dépense courante de santé au sens international ({dcsi}, soit environ {dcsi_hab} par habitant) ajoute à la CSBM les soins de longue durée ({sld}), la prévention ({prevention}) et la gouvernance du système de santé ({gouvernance})."
+        }
+      ]
+    },
+    {
+      "id": "finance-securite-sociale",
+      "type": "question",
+      "theme": "financeurs",
+      "titre": "Que finance la Sécurité sociale ?",
+      "resume": "Les offreurs de soins qui reçoivent le plus de la Sécurité sociale.",
+      "formulations": [
+        "où va l’argent de la Sécu ?",
+        "que rembourse l’assurance maladie ?",
+        "dépenses de la Sécurité sociale en santé",
+        "part de l’État et de la Sécu dans la CSBM",
+        "que paie la Cnam ?"
+      ],
+      "reponse": "La Sécurité sociale, l’État et les collectivités financent {secu} de la CSBM, soit {secu_part} ; la Sécurité sociale seule se décompose en régimes dans le zoom.",
+      "verifie": {
+        "noeud": "secu",
+        "montant": "secu"
+      },
+      "etapes": [
+        {
+          "titre": "Les dépenses de la Sécurité sociale",
+          "etat": {
+            "colorMode": "aval",
+            "entite": "secu",
+            "isoler": true,
+            "detailler": true
+          },
+          "texte": "Le zoom sur ce financeur ne garde que ses flux : {secu} de la CSBM ({secu_part}), répartis entre les régimes d’assurance maladie, l’aide médicale de l’État et les autres financements publics. La colonne de droite montre quels offreurs de soins les reçoivent."
+        }
+      ]
+    },
+    {
+      "id": "complementaires",
+      "type": "question",
+      "theme": "financeurs",
+      "titre": "Que financent les organismes complémentaires ?",
+      "resume": "Mutuelles, assureurs et institutions de prévoyance.",
+      "formulations": [
+        "part des complémentaires dans la CSBM ?",
+        "que financent les mutuelles ?",
+        "combien financent les complémentaires santé ?",
+        "poids des mutuelles dans les dépenses de santé",
+        "les mutuelles remboursent combien ?"
+      ],
+      "reponse": "Les organismes complémentaires financent {amc}, soit {amc_part} de la CSBM.",
+      "verifie": {
+        "noeud": "amc",
+        "montant": "amc"
+      },
+      "etapes": [
+        {
+          "titre": "La part des organismes complémentaires",
+          "etat": {
+            "activeFin": "amc"
+          },
+          "texte": "Ce filtre ne garde que les flux financés par les organismes complémentaires : {amc}, soit {amc_part} de la CSBM. Leur répartition entre offreurs se lit dans la colonne centrale ; en aval, les montants sont calculés au prorata de leur part dans les recettes de chaque offreur."
+        }
+      ]
+    },
+    {
+      "id": "reste-a-charge",
+      "type": "question",
+      "theme": "financeurs",
+      "titre": "Que reste-t-il à la charge des ménages ?",
+      "resume": "Le reste à charge, après remboursements.",
+      "formulations": [
+        "combien paient les ménages ?",
+        "combien paient les patients de leur poche ?",
+        "quel est le reste à charge ?",
+        "reste à charge des assurés après remboursements"
+      ],
+      "reponse": "Les ménages paient directement {menages}, soit {menages_part} de la CSBM : c’est le reste à charge, après les remboursements de la Sécurité sociale et des organismes complémentaires.",
+      "verifie": {
+        "noeud": "menages",
+        "montant": "menages"
+      },
+      "etapes": [
+        {
+          "titre": "Le reste à charge des ménages",
+          "etat": {
+            "activeFin": "menages"
+          },
+          "texte": "Les ménages paient directement {menages}, soit {menages_part} de la CSBM : c’est le reste à charge, après les remboursements de la Sécurité sociale et des organismes complémentaires. Le filtre montre à quels soins et biens ce montant se rapporte."
         }
       ]
     },
     {
       "id": "prise-en-charge-offreurs",
       "type": "question",
+      "theme": "financeurs",
       "titre": "Quel est le taux de prise en charge par la Sécurité sociale selon l’offreur ?",
       "resume": "La part que financent la Sécurité sociale, l’État et les collectivités, pour six grands offreurs.",
-      "formulations": ["taux de prise en charge par offreur", "part prise en charge par l’assurance maladie", "qui est le mieux remboursé ?", "taux de remboursement selon les soins"],
+      "formulations": [
+        "taux de prise en charge par offreur",
+        "part prise en charge par l’assurance maladie",
+        "qui est le mieux remboursé ?",
+        "taux de remboursement selon les soins"
+      ],
       "reponse": "La Sécurité sociale, l’État et les collectivités financent {pec_hop_pub} des hôpitaux publics ({hop_pub}), {pec_cliniques} des cliniques privées, {pec_med} des médecins libéraux, {pec_pharma} des pharmacies, {pec_paramed} des autres professionnels de ville et {pec_optique} de l’optique et des dispositifs médicaux.",
-      "verifie": {"noeud": "agg_es_pub", "montant": "hop_pub"},
+      "verifie": {
+        "noeud": "agg_es_pub",
+        "montant": "hop_pub"
+      },
       "etapes": [
         {
           "titre": "Un taux par offreur",
-          "etat": {"colorMode": "amont"},
+          "etat": {
+            "colorMode": "amont"
+          },
           "texte": "Colorés par financeur, les flux montrent, pour chaque offreur, la part de la Sécurité sociale, de l’État et des collectivités : {pec_hop_pub} pour les hôpitaux publics ({hop_pub}), {pec_cliniques} pour les cliniques privées, {pec_med} pour les médecins libéraux, {pec_pharma} pour les pharmacies, {pec_paramed} pour les autres professionnels de ville et {pec_optique} pour l’optique et les dispositifs médicaux. Ce n’est pas le taux de remboursement de l’assurance maladie obligatoire seule ; le partage entre hôpitaux publics et ESPIC est estimé."
         }
       ]
@@ -376,52 +773,788 @@
     {
       "id": "reste-a-charge-habitant",
       "type": "question",
+      "theme": "financeurs",
       "titre": "Le reste à charge augmente-t-il ?",
       "resume": "Le reste à charge par habitant et sa part de la CSBM, comparés à la première année disponible.",
-      "formulations": ["évolution du reste à charge", "reste à charge par habitant", "les ménages paient-ils plus qu’avant ?", "reste à charge depuis le début de la série"],
+      "formulations": [
+        "évolution du reste à charge",
+        "reste à charge par habitant",
+        "les ménages paient-ils plus qu’avant ?",
+        "reste à charge depuis le début de la série"
+      ],
       "reponse": "Le reste à charge atteint {rac_hab} par habitant en {annee}{provisoire} ({menages}, soit {menages_part} de la CSBM), contre {rac_hab_debut} en {annee_debut} ({menages_part_debut} de la CSBM), en euros courants.",
       "reponse_si_debut": "Le reste à charge atteint {rac_hab} par habitant en {annee}{provisoire} ({menages}, soit {menages_part} de la CSBM), en euros courants ; {annee} est l’année de départ de la série : choisissez une autre année pour voir l’évolution.",
-      "verifie": {"noeud": "menages", "montant": "menages"},
+      "verifie": {
+        "noeud": "menages",
+        "montant": "menages"
+      },
       "etapes": [
         {
           "titre": "Le reste à charge depuis {annee_debut}",
-          "etat": {"activeFin": "menages", "comparer": "debut"},
+          "etat": {
+            "activeFin": "menages",
+            "comparer": "debut"
+          },
           "texte": "Le reste à charge atteint {rac_hab} par habitant en {annee}{provisoire} ({menages}, soit {menages_part} de la CSBM), contre {rac_hab_debut} en {annee_debut} ({menages_part_debut} de la CSBM), en euros courants. Le montant par habitant est une moyenne, calculée avec la population en début d’année ; le filtre ne garde que les flux financés par les ménages.",
           "texte_si_debut": "Le reste à charge atteint {rac_hab} par habitant en {annee}{provisoire} ({menages}, soit {menages_part} de la CSBM), en euros courants. {annee} est l’année de départ de la série : choisissez une autre année pour voir l’évolution."
         }
       ]
     },
     {
-      "id": "poids-pib",
+      "id": "regimes-financeurs",
       "type": "question",
-      "titre": "Que pèsent les dépenses de santé dans le PIB ?",
-      "resume": "La CSBM, l’ONDAM réalisé et la dépense courante de santé rapportés au PIB.",
-      "formulations": ["dépenses de santé en part du PIB", "la santé dans le PIB", "poids de la santé dans l’économie", "CSBM en pourcentage du PIB"],
-      "reponse": "En {annee}{provisoire}, la CSBM ({csbm}) représente {csbm_pib} du PIB, l’ONDAM réalisé {ondam_pib} et la dépense courante de santé au sens international {dcsi_pib}.",
-      "verifie": {"noeud": "perimetre.csbm", "montant": "csbm"},
+      "theme": "financeurs",
+      "titre": "Que financent la MSA et les régimes spéciaux ?",
+      "resume": "Les régimes d’assurance maladie vus comme financeurs.",
+      "formulations": [
+        "régimes d’assurance maladie",
+        "MSA",
+        "régimes spéciaux",
+        "protection universelle maladie"
+      ],
+      "reponse": "Depuis la protection universelle maladie, le régime général finance les prestations de droit commun de presque tous les assurés : {amo_rg} de la CSBM ; la MSA ne finance elle-même que {amo_msa} et les régimes spéciaux {amo_rs}, leurs prestations spécifiques.",
+      "verifie": {
+        "noeud": "amo_rg",
+        "montant": "amo_rg"
+      },
       "etapes": [
         {
-          "titre": "La santé dans le PIB",
-          "etat": {"entite": "perimetre.csbm"},
-          "texte": "En {annee}{provisoire}, la CSBM ({csbm}) représente {csbm_pib} du PIB, l’ONDAM réalisé ({ondam}) {ondam_pib} et la dépense courante de santé au sens international ({dcsi}) {dcsi_pib}. Ces rapports sont calculés avec le PIB de l’Insee (comptes nationaux) ; ils figurent aussi dans les tuiles de périmètre, en haut de page."
+          "titre": "Les régimes comme financeurs",
+          "etat": {
+            "entite": "secu",
+            "isoler": true,
+            "detailler": true
+          },
+          "texte": "Le zoom sur la Sécurité sociale montre le régime général et les régimes intégrés ({amo_rg}), la MSA ({amo_msa}) et les régimes spéciaux ({amo_rs}) : chaque régime ne garde que les prestations qu’il finance lui-même. La fiche de chaque organisme donne aussi la lecture par caisse gestionnaire, qui est plus large."
+        }
+      ]
+    },
+    {
+      "id": "qui-finance-hopitaux",
+      "type": "question",
+      "theme": "hopital",
+      "titre": "Qui finance les hôpitaux publics ?",
+      "resume": "La part de chaque financeur dans les hôpitaux publics.",
+      "formulations": [
+        "d’où vient l’argent des hôpitaux publics ?",
+        "qui paie l’hôpital public ?",
+        "financement des hôpitaux",
+        "part de la Sécurité sociale dans l’hôpital"
+      ],
+      "reponse": "Sur {hop_pub} reçus par les hôpitaux publics, la Sécurité sociale, l’État et les collectivités financent {hop_pub_secu} ({hop_pub_secu_part}), les organismes complémentaires {hop_pub_amc} ({hop_pub_amc_part}) et les ménages {hop_pub_menages} ({hop_pub_menages_part}).",
+      "verifie": {
+        "noeud": "agg_es_pub",
+        "montant": "hop_pub"
+      },
+      "etapes": [
+        {
+          "titre": "Les financeurs des hôpitaux publics",
+          "etat": {
+            "colorMode": "amont",
+            "entite": "agg_es_pub",
+            "isoler": true,
+            "detailler": true
+          },
+          "texte": "Les flux sont colorés selon leur financeur : la Sécurité sociale, l’État et les collectivités financent {hop_pub_secu} des hôpitaux publics ({hop_pub_secu_part}), les organismes complémentaires {hop_pub_amc} et les ménages {hop_pub_menages}. La part des ménages est faible parce que les séjours sont largement pris en charge ; la fiche donne les sources et les statuts."
+        }
+      ]
+    },
+    {
+      "id": "hopital-public",
+      "type": "question",
+      "theme": "hopital",
+      "titre": "Que représente l’hôpital public ?",
+      "resume": "Son poids dans la CSBM et l’emploi de ses ressources.",
+      "formulations": [
+        "combien coûte l’hôpital public ?",
+        "quel est le poids de l’hôpital dans les dépenses de santé ?",
+        "part des hôpitaux publics dans la CSBM",
+        "dépense hospitalière publique"
+      ],
+      "reponse": "Les hôpitaux publics représentent {hop_pub}, soit {hop_pub_part} de la CSBM ; les établissements privés non lucratifs (ESPIC), financés comme eux, {espic} de plus.",
+      "verifie": {
+        "noeud": "agg_es_pub",
+        "montant": "hop_pub"
+      },
+      "etapes": [
+        {
+          "titre": "L’hôpital public",
+          "etat": {
+            "entite": "agg_es_pub"
+          },
+          "texte": "Les hôpitaux publics (CHU, CHR et centres hospitaliers) représentent {hop_pub}, soit {hop_pub_part} de la CSBM ; les établissements privés non lucratifs (ESPIC), financés comme eux, {espic} de plus. Ce partage entre public et ESPIC est estimé, leur somme est publiée par la DREES. Leurs flux sortants montrent l’emploi de ces ressources, d’abord en salaires ; cette répartition est estimée à partir des comptes des établissements."
+        }
+      ]
+    },
+    {
+      "id": "cliniques-privees",
+      "type": "question",
+      "theme": "hopital",
+      "titre": "Que représentent les cliniques privées ?",
+      "resume": "Le secteur hospitalier privé et l’origine de ses ressources.",
+      "formulations": [
+        "d’où vient l’argent des cliniques ?",
+        "combien coûtent les cliniques privées ?",
+        "hospitalisation privée",
+        "part du privé lucratif dans la CSBM",
+        "qui paie les cliniques ?",
+        "qui finance les cliniques privées"
+      ],
+      "reponse": "Les établissements du secteur privé (cliniques) reçoivent {hop_priv}, soit {hop_priv_part} de la CSBM.",
+      "verifie": {
+        "noeud": "agg_es_priv",
+        "montant": "hop_priv"
+      },
+      "etapes": [
+        {
+          "titre": "Les cliniques privées",
+          "etat": {
+            "colorMode": "amont",
+            "entite": "agg_es_priv",
+            "isoler": true,
+            "detailler": true
+          },
+          "texte": "Les établissements de santé privés à but lucratif reçoivent {hop_priv}, soit {hop_priv_part} de la CSBM. Les flux sont colorés selon leur financeur ; leur emploi, en aval, est estimé d’après les comptes publiés des groupes de cliniques."
+        }
+      ]
+    },
+    {
+      "id": "chu-modes",
+      "type": "question",
+      "theme": "hopital",
+      "titre": "Comment les CHU sont-ils financés ?",
+      "resume": "Les modes de financement des CHU et CHR : séjours, dotations, forfaits.",
+      "formulations": [
+        "financement des CHU",
+        "T2A",
+        "tarification à l’activité",
+        "MIGAC"
+      ],
+      "reponse": "Les CHU et CHR reçoivent {chu_chr} ; les séjours facturés à l’activité en représentent {chu_sejours} ({chu_sejours_part}), les missions d’intérêt général {chu_migac}, le reste allant aux consultations externes, aux produits facturés en sus, aux urgences, à la psychiatrie et aux soins de réadaptation.",
+      "verifie": {
+        "noeud": "chu_chr",
+        "montant": "chu_chr"
+      },
+      "etapes": [
+        {
+          "titre": "Les CHU par mode de financement",
+          "etat": {
+            "entite": "chu_chr",
+            "isoler": true,
+            "modes": true
+          },
+          "texte": "La colonne des modes de financement décompose les ressources des CHU et CHR ({chu_chr}) : séjours ({chu_sejours}), missions d’intérêt général ({chu_migac}), consultations externes, produits facturés en sus, forfaits des urgences, psychiatrie, soins médicaux et de réadaptation, et part des patients. Chaque mode a sa fiche."
+        }
+      ]
+    },
+    {
+      "id": "taxe-salaires-hopitaux",
+      "type": "question",
+      "theme": "hopital",
+      "titre": "Les hôpitaux paient-ils des impôts ?",
+      "resume": "Les impôts et taxes du secteur public hospitalier, surtout la taxe sur les salaires.",
+      "formulations": [
+        "taxe sur les salaires des hôpitaux",
+        "impôts des hôpitaux",
+        "fiscalité des hôpitaux publics",
+        "taxe sur les salaires"
+      ],
+      "reponse": "Les hôpitaux publics et les ESPIC versent environ {hop_impots} d’impôts et taxes, surtout la taxe sur les salaires, sur {impots} pour l’ensemble des offreurs ; ce montant est estimé d’après les comptes des hôpitaux publics.",
+      "verifie": {
+        "noeud": "impots_production",
+        "montant": "impots"
+      },
+      "etapes": [
+        {
+          "titre": "Les impôts et taxes des offreurs",
+          "etat": {
+            "entite": "agg_prelev",
+            "isoler": true,
+            "detailler": true,
+            "selection": "impots_production"
+          },
+          "texte": "Les impôts et taxes des offreurs atteignent {impots}, dont environ {hop_impots} pour les hôpitaux publics et les ESPIC, surtout la taxe sur les salaires. Les comptes de la santé ne les publient qu’avec d’autres charges : ils sont estimés d’après les comptes des hôpitaux publics."
+        }
+      ]
+    },
+    {
+      "id": "medecins-liberaux",
+      "type": "question",
+      "theme": "medecins",
+      "titre": "Combien coûtent les médecins libéraux ?",
+      "resume": "La dépense de soins de médecins en ville, tous financeurs.",
+      "formulations": [
+        "combien coûtent les médecins ?",
+        "honoraires des médecins de ville",
+        "part des médecins dans les dépenses de santé",
+        "dépense de consultations"
+      ],
+      "reponse": "La dépense de soins de médecins en ville atteint {med}, soit {med_part} de la CSBM.",
+      "verifie": {
+        "noeud": "agg_med",
+        "montant": "med"
+      },
+      "etapes": [
+        {
+          "titre": "Les médecins libéraux",
+          "etat": {
+            "colorMode": "amont",
+            "entite": "agg_med"
+          },
+          "texte": "La dépense de soins de médecins en ville atteint {med}, soit {med_part} de la CSBM. Colorés par financeur, les flux montrent la part de l’assurance maladie obligatoire, celle des complémentaires et celle que les ménages paient directement."
+        }
+      ]
+    },
+    {
+      "id": "generalistes",
+      "type": "question",
+      "theme": "medecins",
+      "titre": "Que représentent les médecins généralistes ?",
+      "resume": "La dépense de soins, par professionnel, et ce qu’elle devient.",
+      "formulations": [
+        "combien coûtent les médecins généralistes ?",
+        "combien gagnent les généralistes ?",
+        "revenu des médecins généralistes",
+        "dépense de soins par généraliste",
+        "honoraires des généralistes"
+      ],
+      "reponse": "La dépense de soins de médecins généralistes atteint {mg}, soit environ {mg_par_pro} par généraliste libéral : c’est une dépense, et non un revenu.",
+      "verifie": {
+        "noeud": "mg",
+        "montant": "mg"
+      },
+      "etapes": [
+        {
+          "titre": "Les médecins généralistes",
+          "etat": {
+            "entite": "mg",
+            "isoler": true,
+            "detailler": true
+          },
+          "texte": "La dépense de soins de médecins généralistes atteint {mg}. Rapportée aux {mg_effectif} généralistes ayant une activité libérale, elle représente environ {mg_par_pro} par professionnel. C’est une dépense, et non un revenu : elle couvre aussi les charges du cabinet, les cotisations et les impôts, comme le montrent les flux sortants."
+        }
+      ]
+    },
+    {
+      "id": "exercice-coordonne",
+      "type": "question",
+      "theme": "medecins",
+      "titre": "Que représentent les maisons de santé et les CPTS ?",
+      "resume": "Les structures d’exercice coordonné, en CSBM.",
+      "formulations": [
+        "financement des maisons de santé",
+        "centres de santé et CPTS",
+        "exercice coordonné",
+        "combien coûte l’exercice coordonné ?"
+      ],
+      "reponse": "Les structures d’exercice coordonné (centres de santé, maisons de santé et communautés professionnelles territoriales de santé) reçoivent {exco}, soit {exco_part} de la CSBM ; ce montant est estimé à partir des totaux de la DREES.",
+      "verifie": {
+        "noeud": "agg_exercice_coordonne",
+        "montant": "exco"
+      },
+      "etapes": [
+        {
+          "titre": "Les structures d’exercice coordonné",
+          "etat": {
+            "entite": "agg_exercice_coordonne",
+            "isoler": true,
+            "detailler": true
+          },
+          "texte": "Les centres de santé, les maisons de santé et les CPTS reçoivent {exco}, soit {exco_part} de la CSBM. Le zoom les décompose par type de structure ; chaque membre est une estimation, dont la fiche indique la méthode."
+        }
+      ]
+    },
+    {
+      "id": "secteurs-conventionnels",
+      "type": "question",
+      "theme": "medecins",
+      "titre": "Comment se répartissent les médecins entre secteur 1 et secteur 2 ?",
+      "resume": "La dépense de soins de médecins par secteur conventionnel, estimée.",
+      "formulations": [
+        "secteur 1 et secteur 2",
+        "secteurs conventionnels des médecins",
+        "médecins en secteur 2",
+        "part du secteur 2"
+      ],
+      "reponse": "Le secteur 1 représente {med_s1} ({med_s1_part} de la dépense de soins de médecins), le secteur 2 avec Optam {med_s2o} ({med_s2o_part}) et le secteur 2 hors Optam {med_s2n} ({med_s2n_part}), selon une estimation.",
+      "verifie": {
+        "noeud": "agg_med@s1",
+        "montant": "med_s1"
+      },
+      "etapes": [
+        {
+          "titre": "Les médecins par secteur conventionnel",
+          "etat": {
+            "entite": "agg_med",
+            "isoler": true,
+            "detailler": true,
+            "secteurs": true
+          },
+          "texte": "Les médecins en secteur 1 appliquent les tarifs de la convention : {med_s1}, soit {med_s1_part} de la dépense de soins de médecins. Le secteur 2, à honoraires libres, compte {med_s2o} pour les médecins qui ont adhéré à l’Optam et {med_s2n} pour les autres. Le zoom sur un secteur montre ses généralistes et ses spécialistes ; la répartition est estimée."
+        }
+      ]
+    },
+    {
+      "id": "depassements",
+      "type": "question",
+      "theme": "medecins",
+      "titre": "Qui paie les dépassements d’honoraires ?",
+      "resume": "Les dépassements des médecins par secteur, et leurs financeurs.",
+      "formulations": [
+        "dépassements d’honoraires",
+        "combien coûtent les dépassements ?",
+        "qui rembourse les dépassements ?",
+        "dépassements du secteur 2"
+      ],
+      "reponse": "Les dépassements d’honoraires des médecins atteignent environ {dep_med}, dont {dep_s2_part} en secteur 2 ; ils sont payés par les complémentaires et les ménages, qui financent {med_s2n_comp_part} du secteur 2 hors Optam ({med_s2n}).",
+      "verifie": {
+        "noeud": "agg_med@s2n",
+        "montant": "med_s2n"
+      },
+      "etapes": [
+        {
+          "titre": "Les dépassements et leurs financeurs",
+          "etat": {
+            "entite": "agg_med",
+            "isoler": true,
+            "detailler": true,
+            "secteurs": true,
+            "colorMode": "amont"
+          },
+          "texte": "Les dépassements d’honoraires atteignent environ {dep_med}, dont {dep_s2n} en secteur 2 hors Optam. L’assurance maladie obligatoire ne les rembourse pas : complémentaires et ménages financent {med_s2n_comp_part} du secteur 2 hors Optam, contre {med_s1_comp_part} du secteur 1. Leur répartition entre complémentaires et ménages suit leur part dans le financement de chaque bloc (hypothèse)."
+        }
+      ]
+    },
+    {
+      "id": "optam",
+      "type": "question",
+      "theme": "medecins",
+      "titre": "Qu’est-ce que l’Optam ?",
+      "resume": "L’option de pratique tarifaire maîtrisée du secteur 2.",
+      "formulations": [
+        "option de pratique tarifaire maîtrisée",
+        "Optam-CO",
+        "secteur 2 Optam",
+        "médecins adhérents à l’Optam"
+      ],
+      "reponse": "L’Optam est l’option de pratique tarifaire maîtrisée : les médecins du secteur 2 qui y adhèrent limitent leurs dépassements en contrepartie de primes et d’un meilleur remboursement de leurs patients. Ils représentent {med_s2o} ({med_s2o_part} de la dépense de soins de médecins), pour environ {dep_s2o} de dépassements.",
+      "verifie": {
+        "noeud": "agg_med@s2o",
+        "montant": "med_s2o"
+      },
+      "etapes": [
+        {
+          "titre": "Le secteur 2 Optam",
+          "etat": {
+            "entite": "agg_med@s2o",
+            "isoler": true,
+            "secteurs": true
+          },
+          "texte": "Le zoom sur le secteur 2 Optam ({med_s2o}) montre ses généralistes et ses spécialistes ; ses dépassements sont estimés à {dep_s2o}, contre {dep_s2n} hors Optam. La fiche du secteur en donne la définition et la méthode."
+        }
+      ]
+    },
+    {
+      "id": "honoraires-specialite",
+      "type": "question",
+      "theme": "medecins",
+      "titre": "Combien perçoivent les médecins spécialistes, par spécialité ?",
+      "resume": "Les honoraires par spécialiste libéral, spécialité par spécialité.",
+      "formulations": [
+        "honoraires par spécialité",
+        "honoraires des spécialistes",
+        "combien gagnent les spécialistes ?",
+        "honoraires par praticien"
+      ],
+      "reponse": "Les honoraires versés par l’Assurance Maladie atteignent en moyenne {ms_hono_par_pro} par spécialiste libéral, de {spec_min_par_pro} pour les {spec_min} à {spec_max_par_pro} pour les {spec_max}, hors plateau technique ; la dépense de soins de spécialistes est de {ms}. Ce sont des honoraires, pas des revenus.",
+      "verifie": {
+        "noeud": "ms",
+        "montant": "ms"
+      },
+      "etapes": [
+        {
+          "titre": "Les honoraires des spécialistes",
+          "etat": {
+            "entite": "ms",
+            "isoler": true,
+            "detailler": true
+          },
+          "texte": "La fiche des médecins spécialistes ({ms}) donne le tableau des honoraires par spécialité : honoraires versés par l’Assurance Maladie, dépassements compris, divisés par l’effectif des libéraux. En moyenne, {ms_hono_par_pro} par spécialiste ; les spécialités à plateau technique (radiologie, radiothérapie…) ont des charges sans commune mesure."
+        }
+      ]
+    },
+    {
+      "id": "aci-exercice-coordonne",
+      "type": "question",
+      "theme": "medecins",
+      "titre": "Que représentent les accords des maisons de santé et des CPTS ?",
+      "resume": "Les accords conventionnels interprofessionnels (ACI), dans la CSBM.",
+      "formulations": [
+        "accords conventionnels interprofessionnels",
+        "ACI des maisons de santé",
+        "financement des CPTS",
+        "rémunération des maisons de santé"
+      ],
+      "reponse": "Dans la CSBM, les maisons de santé reçoivent {msp} et les CPTS {cpts} au titre des accords conventionnels interprofessionnels : c’est la part de ces accords comptée dans la consommation de soins, plus faible que les montants versés, que leurs fiches donnent.",
+      "verifie": {
+        "noeud": "msp",
+        "montant": "msp"
+      },
+      "etapes": [
+        {
+          "titre": "Maisons de santé et CPTS",
+          "etat": {
+            "entite": "agg_exercice_coordonne",
+            "isoler": true,
+            "detailler": true,
+            "selection": "msp"
+          },
+          "texte": "Les maisons de santé reçoivent {msp} et les CPTS {cpts} dans la CSBM, sur {exco} pour l’ensemble des structures d’exercice coordonné. La fiche de chacune compare ce montant aux sommes versées au titre de l’accord et explique l’écart : une part sert à la coordination et aux projets, hors des soins."
+        }
+      ]
+    },
+    {
+      "id": "evolution-medecins",
+      "type": "question",
+      "theme": "medecins",
+      "titre": "Comment évolue la dépense de médecins ?",
+      "resume": "La dépense de soins de médecins depuis le début de la série, et sa croissance annuelle moyenne.",
+      "formulations": [
+        "évolution des honoraires des médecins",
+        "croissance de la dépense de médecins",
+        "croissance annuelle moyenne",
+        "les médecins coûtent-ils plus cher ?"
+      ],
+      "reponse": "La dépense de soins de médecins atteint {med} en {annee}{provisoire}, en hausse de {evol_med_pct} depuis {annee_debut}, en euros courants ; la fiche donne sa courbe et sa croissance annuelle moyenne.",
+      "verifie": {
+        "noeud": "agg_med",
+        "montant": "med"
+      },
+      "etapes": [
+        {
+          "titre": "Les médecins depuis {annee_debut}",
+          "etat": {
+            "entite": "agg_med",
+            "comparer": "debut"
+          },
+          "texte": "Les médecins libéraux reçoivent {med} en {annee}, soit {evol_med_pct} de plus qu’en {annee_debut}, en euros courants. La fiche montre la courbe et la croissance annuelle moyenne, sur une période réglable ; les flux colorés disent si chaque financement croît plus ou moins vite que l’ensemble.",
+          "texte_si_debut": "Les médecins libéraux reçoivent {med} en {annee}, année de départ de la série : choisissez une autre année pour voir leur évolution."
+        }
+      ],
+      "reponse_si_debut": "La dépense de soins de médecins atteint {med} en {annee}{provisoire} ; {annee} est l’année de départ de la série : choisissez une autre année pour voir son évolution."
+    },
+    {
+      "id": "medicaments",
+      "type": "question",
+      "theme": "ville",
+      "titre": "Où va la dépense de médicaments en ville ?",
+      "resume": "Officines, grossistes-répartiteurs et achats de médicaments.",
+      "formulations": [
+        "combien coûtent les médicaments ?",
+        "dépense de médicaments en ville",
+        "combien rapportent les médicaments aux pharmacies ?",
+        "part des pharmacies dans la CSBM"
+      ],
+      "reponse": "Les pharmacies d’officine et les médicaments représentent {pharma}, soit {pharma_part} de la CSBM.",
+      "verifie": {
+        "noeud": "agg_pharma",
+        "montant": "pharma"
+      },
+      "etapes": [
+        {
+          "titre": "Les médicaments en ville",
+          "etat": {
+            "entite": "agg_pharma"
+          },
+          "texte": "Les pharmacies d’officine et les médicaments représentent {pharma}, soit {pharma_part} de la CSBM. Leurs flux sortants distinguent l’achat des médicaments, aux grossistes-répartiteurs ou en direct aux laboratoires (non distingués), de la rémunération de l’officine (salaires, revenus des pharmaciens titulaires, charges)."
+        }
+      ]
+    },
+    {
+      "id": "prelevements-obligatoires",
+      "type": "question",
+      "theme": "destinations",
+      "titre": "Que reversent les offreurs en cotisations et en impôts ?",
+      "resume": "Les prélèvements obligatoires détaillés : cotisations patronales, des libéraux, impôts et taxes.",
+      "formulations": [
+        "prélèvements obligatoires",
+        "cotisations patronales",
+        "cotisations des libéraux",
+        "impôts et taxes des offreurs"
+      ],
+      "reponse": "Les offreurs reversent {prelev} en prélèvements obligatoires : cotisations patronales {cot_employeurs}, cotisations des libéraux {cot_liberaux}, impôts et taxes {impots}.",
+      "verifie": {
+        "noeud": "agg_prelev",
+        "montant": "prelev"
+      },
+      "etapes": [
+        {
+          "titre": "Les prélèvements obligatoires",
+          "etat": {
+            "entite": "agg_prelev",
+            "isoler": true,
+            "detailler": true
+          },
+          "texte": "Le zoom sur les prélèvements obligatoires ({prelev}) les décompose : cotisations patronales ({cot_employeurs}), cotisations des libéraux ({cot_liberaux}), impôts et taxes ({impots}). Les salaires restent bruts : les cotisations salariales et la CSG sont comptées avec eux."
+        }
+      ]
+    },
+    {
+      "id": "salaires",
+      "type": "question",
+      "theme": "destinations",
+      "titre": "Quelle part de la dépense va aux salaires ?",
+      "resume": "Les salaires versés par les offreurs, par catégorie.",
+      "formulations": [
+        "salaires de la santé",
+        "masse salariale des hôpitaux",
+        "combien pour les salaires ?",
+        "salaires des soignants"
+      ],
+      "reponse": "Les offreurs consacrent {salaires} aux salaires, soit {salaires_part} de la CSBM, dont {hop_pub_salaires} pour les hôpitaux publics ; les salaires sont bruts.",
+      "verifie": {
+        "noeud": "agg_salaires",
+        "montant": "salaires"
+      },
+      "etapes": [
+        {
+          "titre": "Les salaires",
+          "etat": {
+            "entite": "agg_salaires",
+            "isoler": true,
+            "detailler": true
+          },
+          "texte": "Les salaires atteignent {salaires} ({salaires_part} de la CSBM). Le zoom les décompose par catégorie de personnel ; leurs flux entrants montrent quels offreurs les versent, d’abord les hôpitaux publics ({hop_pub_salaires}). Cette répartition est estimée à partir des comptes des offreurs."
+        }
+      ]
+    },
+    {
+      "id": "arrets-de-travail",
+      "type": "question",
+      "theme": "ondam",
+      "titre": "Où sont les arrêts de travail ?",
+      "resume": "Les indemnités journalières, dans l’ONDAM mais hors CSBM.",
+      "formulations": [
+        "combien coûtent les arrêts maladie ?",
+        "indemnités journalières",
+        "que représentent les IJ dans l’ONDAM ?",
+        "coût des arrêts de travail"
+      ],
+      "reponse": "Les indemnités journalières représentent {ij}, soit {ij_part} de l’ONDAM : elles figurent dans l’ONDAM, mais pas dans la consommation de soins.",
+      "verifie": {
+        "perimetre": "ondam",
+        "noeud": "ij",
+        "montant": "ij"
+      },
+      "etapes": [
+        {
+          "titre": "Les arrêts de travail",
+          "etat": {
+            "perimetre": "ondam",
+            "entite": "ij"
+          },
+          "texte": "Les indemnités journalières versées par l’assurance maladie lors des arrêts de travail représentent {ij}, soit {ij_part} de l’ONDAM. Ce sont des revenus de remplacement : ils figurent dans l’ONDAM mais pas dans la consommation de soins."
         }
       ]
     },
     {
       "id": "ij-soins-de-ville",
       "type": "question",
+      "theme": "ondam",
       "titre": "Que pèsent les indemnités journalières, et comment évoluent-elles ?",
       "resume": "Le poids des IJ dans les soins de ville et dans l’ONDAM, et leur évolution depuis le début de la série.",
-      "formulations": ["poids des IJ dans les soins de ville", "évolution des indemnités journalières", "les arrêts de travail augmentent-ils ?", "croissance des IJ"],
+      "formulations": [
+        "poids des IJ dans les soins de ville",
+        "évolution des indemnités journalières",
+        "les arrêts de travail augmentent-ils ?",
+        "croissance des IJ"
+      ],
       "reponse": "Les indemnités journalières représentent {ij} en {annee}{provisoire}, soit {ij_so_ville_part} du sous-objectif des soins de ville et {ij_part} de l’ONDAM ; elles évoluent de {ij_evol} depuis {annee_debut}, contre {evol_ondam_pct} pour l’ONDAM, en euros courants et hors dépenses de crise.",
       "reponse_si_debut": "Les indemnités journalières représentent {ij} en {annee}{provisoire}, soit {ij_so_ville_part} du sous-objectif des soins de ville et {ij_part} de l’ONDAM, hors dépenses de crise ; {annee} est l’année de départ de la série : choisissez une autre année pour voir leur évolution.",
-      "verifie": {"perimetre": "ondam", "noeud": "ij", "montant": "ij"},
+      "verifie": {
+        "perimetre": "ondam",
+        "noeud": "ij",
+        "montant": "ij"
+      },
       "etapes": [
         {
           "titre": "Les IJ depuis {annee_debut}",
-          "etat": {"perimetre": "ondam", "entite": "ij", "comparer": "debut"},
+          "etat": {
+            "perimetre": "ondam",
+            "entite": "ij",
+            "comparer": "debut"
+          },
           "texte": "Les indemnités journalières représentent {ij} en {annee}{provisoire}, soit {ij_so_ville_part} du sous-objectif des soins de ville et {ij_part} de l’ONDAM ; elles évoluent de {ij_evol} depuis {annee_debut}, contre {evol_ondam_pct} pour l’ONDAM, en euros courants. Ce sont les indemnités du sous-objectif des soins de ville, tous régimes, hors dépenses de crise : une évolution n’est pas une cause.",
           "texte_si_debut": "Les indemnités journalières représentent {ij} en {annee}{provisoire}, soit {ij_so_ville_part} du sous-objectif des soins de ville et {ij_part} de l’ONDAM. {annee} est l’année de départ de la série : choisissez une autre année pour voir leur évolution."
+        }
+      ]
+    },
+    {
+      "id": "pathologies-couteuses",
+      "type": "question",
+      "theme": "pathologies",
+      "titre": "Quelles pathologies coûtent le plus à l’Assurance Maladie ?",
+      "resume": "Les groupes de pathologies de la cartographie de l’Assurance Maladie.",
+      "formulations": [
+        "pathologies les plus coûteuses",
+        "coût des cancers",
+        "maladies qui coûtent le plus",
+        "groupes de pathologies"
+      ],
+      "reponse": "En {annee_patho}, la cartographie de l’Assurance Maladie répartit {patho_total} de dépenses remboursées : les {patho_tete} en représentent {patho_tete_part}, dont {patho_cancers} pour les cancers.",
+      "verifie": {
+        "perimetre": "pathologies",
+        "noeud": "CAN_CAT_CAT",
+        "montant": "patho_cancers"
+      },
+      "etapes": [
+        {
+          "titre": "Les dépenses par pathologie",
+          "etat": {
+            "perimetre": "pathologies"
+          },
+          "texte": "La vue Pathologies répartit {patho_total} de dépenses remboursées en {annee_patho} entre groupes, grands postes et postes : les cancers comptent {patho_cancers}. Elle ne se raccorde ni à la CSBM ni à l’ONDAM ; le bandeau de champ affiche l’écart."
+        }
+      ]
+    },
+    {
+      "id": "depense-par-patient",
+      "type": "question",
+      "theme": "pathologies",
+      "titre": "Quelle pathologie coûte le plus par patient ?",
+      "resume": "La dépense affectée par patient, selon la pathologie.",
+      "formulations": [
+        "dépense par patient",
+        "coût par malade",
+        "pathologie la plus chère par patient",
+        "insuffisance rénale chronique terminale"
+      ],
+      "reponse": "Par patient, le groupe « {patho_max_groupe} » est le plus coûteux : {patho_max_par_patient} par an en moyenne en {annee_patho}, pour une dépense moyenne de {patho_moyenne_patient} par personne ; le groupe représente {patho_irt}.",
+      "verifie": {
+        "perimetre": "pathologies",
+        "noeud": "IRT_CAT_CAT",
+        "montant": "patho_irt"
+      },
+      "etapes": [
+        {
+          "titre": "La dépense par patient",
+          "etat": {
+            "perimetre": "pathologies",
+            "entite": "IRT_CAT_CAT"
+          },
+          "texte": "La fiche d’un groupe de pathologies donne sa dépense affectée par patient : {patho_max_par_patient} pour le groupe « {patho_max_groupe} », qui représente {patho_irt}. C’est la dépense affectée à la pathologie, pas la dépense totale de ces patients ; une personne compte dans chacun de ses groupes."
+        }
+      ]
+    },
+    {
+      "id": "poids-pib",
+      "type": "question",
+      "theme": "contexte",
+      "titre": "Que pèsent les dépenses de santé dans le PIB ?",
+      "resume": "La CSBM, l’ONDAM réalisé et la dépense courante de santé rapportés au PIB.",
+      "formulations": [
+        "dépenses de santé en part du PIB",
+        "la santé dans le PIB",
+        "poids de la santé dans l’économie",
+        "CSBM en pourcentage du PIB"
+      ],
+      "reponse": "En {annee}{provisoire}, la CSBM ({csbm}) représente {csbm_pib} du PIB, l’ONDAM réalisé {ondam_pib} et la dépense courante de santé au sens international {dcsi_pib}.",
+      "verifie": {
+        "noeud": "perimetre.csbm",
+        "montant": "csbm"
+      },
+      "etapes": [
+        {
+          "titre": "La santé dans le PIB",
+          "etat": {
+            "entite": "perimetre.csbm"
+          },
+          "texte": "En {annee}{provisoire}, la CSBM ({csbm}) représente {csbm_pib} du PIB, l’ONDAM réalisé ({ondam}) {ondam_pib} et la dépense courante de santé au sens international ({dcsi}) {dcsi_pib}. Ces rapports sont calculés avec le PIB de l’Insee (comptes nationaux) ; ils figurent aussi dans les tuiles de périmètre, en haut de page."
+        }
+      ]
+    },
+    {
+      "id": "importations",
+      "type": "question",
+      "theme": "contexte",
+      "titre": "Quelle part des dépenses de santé part en importations ?",
+      "resume": "Les importations estimées et le solde des échanges de produits de santé.",
+      "formulations": [
+        "importations de médicaments",
+        "importations de produits de santé",
+        "balance commerciale de la santé",
+        "solde des échanges de produits de santé"
+      ],
+      "reponse": "Les importations sont estimées à environ {imports} (de {imports_bas} à {imports_haut}) sur {biens} d’achats de biens ; le solde des échanges de produits de santé est de {solde_sante} en {annee_balance} : {solde_pharmacie} pour la pharmacie, {solde_dispositifs} pour les dispositifs médicaux.",
+      "verifie": {
+        "noeud": "agg_biens_dest",
+        "montant": "biens"
+      },
+      "etapes": [
+        {
+          "titre": "Biens et importations",
+          "etat": {
+            "entite": "agg_biens_dest",
+            "panneau": "info-importations"
+          },
+          "texte": "Les achats de biens ({biens}) comprennent environ {imports} d’importations, estimées. La fenêtre « i » de la tuile « Importations » montre le solde des échanges de produits de santé ({solde_sante} en {annee_balance}) : excédent de la pharmacie, déficit des dispositifs médicaux. Ce solde n’est pas l’estimation des importations du site."
+        }
+      ]
+    },
+    {
+      "id": "reste-a-charge-deciles",
+      "type": "question",
+      "theme": "contexte",
+      "titre": "Le reste à charge pèse-t-il plus sur les ménages modestes ?",
+      "resume": "Le reste à charge et les primes selon le niveau de vie.",
+      "formulations": [
+        "reste à charge par décile",
+        "reste à charge selon le revenu",
+        "effort des ménages modestes",
+        "primes de complémentaire selon le revenu"
+      ],
+      "reponse": "Après l’assurance maladie obligatoire, le reste à charge atteint en moyenne {rac_avant_amc} par personne, et {rac_apres_amc} après la complémentaire (DREES, {annee_deciles}) ; primes comprises, l’effort culmine à {effort_max} du revenu, contre {effort_dernier} pour les plus aisés. Les ménages paient directement {menages} de la CSBM.",
+      "verifie": {
+        "noeud": "menages",
+        "montant": "menages"
+      },
+      "etapes": [
+        {
+          "titre": "Le reste à charge selon le niveau de vie",
+          "etat": {
+            "activeFin": "menages",
+            "panneau": "info-reste_a_charge"
+          },
+          "texte": "La fenêtre « i » de la tuile « Reste à charge » montre, par dixième de niveau de vie, le reste à charge et les primes de complémentaire : l’effort culmine à {effort_max} du revenu, contre {effort_dernier} pour les plus aisés (DREES, {annee_deciles}). Ces chiffres viennent d’une microsimulation au champ plus étroit que la CSBM, où les ménages paient {menages}."
+        }
+      ]
+    },
+    {
+      "id": "dcsi-europe",
+      "type": "question",
+      "theme": "contexte",
+      "titre": "Où se situe la France pour la dépense de santé dans le PIB ?",
+      "resume": "La dépense courante de santé rapportée au PIB, en Europe.",
+      "formulations": [
+        "comparaison internationale",
+        "dépense de santé en Europe",
+        "la France dépense-t-elle plus que ses voisins ?",
+        "dépense de santé par pays"
+      ],
+      "reponse": "La dépense courante de santé atteint {dcsi} en {annee}{provisoire}, soit {dcsi_pib} du PIB ; en {annee_international}, la France est au {rang_france} rang des {nb_pays} pays présentés ({dcsi_pib_fr}), contre {dcsi_pib_ue} pour l’Union européenne.",
+      "verifie": {
+        "perimetre": "dcsi",
+        "noeud": "perimetre.dcsi",
+        "montant": "dcsi"
+      },
+      "etapes": [
+        {
+          "titre": "La dépense de santé en Europe",
+          "etat": {
+            "perimetre": "dcsi",
+            "panneau": "info-dcsi"
+          },
+          "texte": "La fenêtre « i » de la tuile « DCSi » compare la France ({dcsi_pib_fr} du PIB en {annee_international}) à six pays et à la moyenne de l’Union européenne ({dcsi_pib_ue}), d’après la DREES. Dans le diagramme, la dépense courante de santé atteint {dcsi}."
         }
       ]
     }

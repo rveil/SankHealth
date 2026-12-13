@@ -1,8 +1,9 @@
-// Captures d'écran de la démo en six étapes, des parcours ciblés et des
-// nouveautés d'« Explorer » (version 0.45.0) : une capture par étape de la démo,
-// la mise en évidence des commandes (deux styles, mouvement réduit, téléphone),
-// deux parcours, « Explorer » (parcours, question trouvée par une phrase, flux
-// d'au moins 10 Md€) et les questions proposées par une fiche.
+// Captures d'écran de la démo générale, des parcours thématiques et
+// d'« Explorer » (version 0.55.0) : une capture par étape de la démo, la mise
+// en évidence des commandes (deux styles, mouvement réduit, téléphone), le
+// choix des parcours, une étape de chaque parcours, « Explorer » en onglets
+// (recherche, question trouvée par une phrase, flux d'au moins 10 Md€, index,
+// questions par thème) et les questions proposées par une fiche.
 //
 // Usage : node outils/captures-demo.mjs [dossier=docs/captures/demo] [échelle=1]
 // Nécessite Playwright et Chromium (non fournis par le dépôt).
@@ -47,7 +48,7 @@ async function etape(page, n, style = 'sobre') {
 try {
   const ordi = await ouvrir({ viewport: { width: 1280, height: 720 } });
   // une capture par étape de la démo
-  const noms = ['vue-ensemble', 'qui-paie', 'qui-est-paye', 'ondam-ecarts', 'comparer', 'partager'];
+  const noms = ['vue-ensemble', 'qui-paie', 'qui-est-paye', 'zoom', 'ondam-ecarts', 'pathologies', 'comparer', 'partager'];
   for (let i = 1; i <= demo.length; i++) {
     await etape(ordi, i);
     await capturer(ordi, `demo-${i}-${noms[i - 1]}`);
@@ -59,21 +60,31 @@ try {
   const reduit = await ouvrir({ viewport: { width: 1280, height: 720 }, reducedMotion: 'reduce' });
   await etape(reduit, numero('perimetre-ondam'));
   await capturer(reduit, 'halo-mouvement-reduit');
-  // parcours ciblés : troisième étape de chacun
-  for (const [id, nom] of [['parcours-ondam', 'parcours-ondam-etape-3'], ['parcours-negociation-medecins', 'parcours-medecins-etape-3']]) {
-    await ordi.goto(`${adresse}?parcours=${id}&etape=3`);
+  // choix des parcours (bouton « Parcours »)
+  await ordi.goto(`${adresse}?panneau=parcours`);
+  await ordi.locator('[data-parcours="demo"]').waitFor();
+  await capturer(ordi, 'parcours-choix');
+  // parcours thématiques : une étape caractéristique de chacun
+  for (const [id, etape, nom] of [['parcours-ondam', 3, 'parcours-ondam-etape-3'], ['parcours-negociation-medecins', 2, 'parcours-medecins-secteurs'],
+    ['parcours-hopital', 3, 'parcours-hopital-modes'], ['parcours-pathologies', 2, 'parcours-pathologies-etape-2'],
+    ['parcours-destinations', 4, 'parcours-destinations-prelevements'], ['parcours-fonctionnalites', 4, 'parcours-fonctionnalites-evolution']]) {
+    await ordi.goto(`${adresse}?parcours=${id}&etape=${etape}`);
     await ordi.locator('.hf-carte-parcours').waitFor();
     await ordi.waitForTimeout(400);
     await capturer(ordi, nom);
   }
-  // « Explorer » : parcours guidés et questions, phrase tapée, flux d'au moins 10 Md€
+  // « Explorer » : onglets, phrase tapée, flux d'au moins 10 Md€, index, questions par thème
   await ordi.goto(adresse);
   await ordi.waitForSelector('[data-noeud]');
   await ordi.keyboard.press('/');
-  await ordi.locator('#hf-ex-parcours').waitFor();
-  await capturer(ordi, 'explorer-parcours');
+  await ordi.getByRole('tab', { name: 'Questions' }).click();
+  await ordi.locator('[data-question]').first().waitFor();
+  await capturer(ordi, 'explorer-questions');
+  await ordi.getByRole('tab', { name: 'Index' }).click();
+  await capturer(ordi, 'explorer-index');
+  await ordi.getByRole('tab', { name: 'Rechercher' }).click();
   await ordi.getByRole('searchbox').fill('qui finance les hôpitaux publics ?');
-  await ordi.locator('[data-question-trouvee]').waitFor();
+  await ordi.locator('[data-question-trouvee]').first().waitFor();
   await capturer(ordi, 'explorer-question-trouvee');
   await ordi.getByRole('searchbox').fill('');
   await ordi.getByLabel('Flux d’au moins (Md€)').fill('10');
@@ -89,15 +100,19 @@ try {
   await capturer(ordi, 'fiche-retour');
   // téléphone
   const tel = await ouvrir({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
-  for (const [cible, nom] of [['couleur-amont', 'telephone-demo-2'], ['perimetre-ondam', 'telephone-demo-4']]) {
+  for (const [cible, nom] of [['couleur-amont', 'telephone-demo-2'], ['perimetre-ondam', 'telephone-demo-ondam']]) {
     await etape(tel, numero(cible));
     await capturer(tel, nom);
   }
   await tel.goto(adresse);
   await tel.waitForSelector('[data-noeud]');
   await tel.getByRole('button', { name: 'Explorer', exact: true }).click();
-  await tel.locator('#hf-ex-parcours').waitFor();
+  await tel.getByRole('tab', { name: 'Questions' }).click();
+  await tel.locator('[data-question]').first().waitFor();
   await capturer(tel, 'telephone-explorer');
+  await tel.goto(`${adresse}?panneau=parcours`);
+  await tel.locator('[data-parcours="demo"]').waitFor();
+  await capturer(tel, 'telephone-parcours');
 } finally {
   await navigateur.close();
   serveur.close();

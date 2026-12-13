@@ -78,21 +78,22 @@ Dossier `remunerations/`, produites par `node outils/captures-remunerations.mjs`
 | `autres-ps-fiche-lacune` | Fiche des autres auxiliaires médicaux : lacune documentée (fiche 17, tableaux 1 et 3). |
 | `mg-par-mode-telephone` | Vue par mode au téléphone. |
 
-# Captures — démo en six étapes, parcours et Explorer (version 0.45.0)
+# Captures — démo générale, parcours et Explorer en onglets (version 0.55.0)
 
-Dossier `demo/`, produit par `node outils/captures-demo.mjs` (refait en version 0.45.0 : la démo n'a plus que six étapes, et les captures des anciennes étapes ont été retirées). Ordinateur 1280 × 720 ; téléphone 390 × 844.
+Dossier `demo/`, produit par `node outils/captures-demo.mjs` (refait en version 0.55.0 : démo générale en huit étapes, choix des parcours, « Explorer » en onglets ; les captures des versions précédentes ont été retirées). Ordinateur 1280 × 720 ; téléphone 390 × 844.
 
 | Capture | Ce qu'elle montre |
 |---|---|
-| `demo-1-vue-ensemble` à `demo-6-partager` | Les six étapes de la démo : vue d'ensemble, qui paie (zoom sur la Sécurité sociale), qui est payé, l'ONDAM et ses écarts (renvoi vers « Écarts et incohérences »), comparaison d'années, « Partager » et pages de vérification. Halo sur la commande de l'étape. |
+| `demo-1-vue-ensemble` à `demo-8-partager` | Les huit étapes de la démo générale : vue d'ensemble, qui paie (zoom sur la Sécurité sociale), qui est payé et où va l'argent, zoom sur les médecins libéraux, l'ONDAM et ses écarts, la vue Pathologies, comparaison d'années, « Partager » et pages de vérification. Halo sur la commande de l'étape. |
 | `halo-affichage-editorial` | Halo et flèche « À essayer » sur une puce du volet « Affichage », style éditorial. |
 | `halo-mouvement-reduit` | Mouvement réduit : halo fixe, sans animation. |
-| `parcours-ondam-etape-3`, `parcours-medecins-etape-3` | Troisième étape des deux parcours ciblés : soins de ville de l'ONDAM (écart « soins de ville hors CSBM » sélectionné), généralistes par mode de rémunération. Pas de halo dans un parcours. |
-| `explorer-parcours` | « Explorer » : rubrique « Parcours guidés », puis « Questions ». |
-| `explorer-question-trouvee` | Une phrase tapée (« qui finance les hôpitaux publics ? ») retrouve la question, avec sa réponse tirée des données. |
+| `parcours-choix` | Fenêtre « Parcours » : la démo générale mise en avant, puis les six parcours thématiques. |
+| `parcours-ondam-etape-3`, `parcours-medecins-secteurs`, `parcours-hopital-modes`, `parcours-pathologies-etape-2`, `parcours-destinations-prelevements`, `parcours-fonctionnalites-evolution` | Une étape de chaque parcours : soins de ville de l'ONDAM, médecins par secteur conventionnel, CHU et CHR par mode de financement, pathologies les plus coûteuses, prélèvements obligatoires détaillés, croissance annuelle moyenne dans la fiche (halo). |
+| `explorer-questions`, `explorer-index` | « Explorer » : onglet « Questions » (questions par thème), onglet « Index » (entités par type). |
+| `explorer-question-trouvee` | Onglet « Rechercher » : une phrase tapée (« qui finance les hôpitaux publics ? ») retrouve la question, avec sa réponse tirée des données. |
 | `explorer-flux-montant` | Filtre par montant : flux d'au moins 10 Md€ de l'année et du périmètre affichés ; chaque extrémité sélectionne son bloc. |
 | `fiche-questions`, `fiche-retour` | Fiche des hôpitaux du secteur privé : questions proposées d'après le bloc ; puis, après un zoom, bouton « ← Retour » (cran précédent de la pile de navigation). |
-| `telephone-demo-2`, `telephone-demo-4`, `telephone-explorer` | Téléphone : carte en bas, fenêtre d'« Explorer » avec les parcours guidés. |
+| `telephone-demo-2`, `telephone-demo-ondam`, `telephone-explorer`, `telephone-parcours` | Téléphone : carte en bas, « Explorer » sur l'onglet « Questions », choix des parcours en plein écran. |
 
 ## Navigation par zoom (versions 0.21.0 à 0.23.0)
 
