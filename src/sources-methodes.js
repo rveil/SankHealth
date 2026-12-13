@@ -142,10 +142,11 @@ export function verificationsDe(enr) {
 // Enregistrements des fichiers du diagramme : [{ chemin, enr }]. La vue
 // « Pathologies » (version 0.46.0), à part, a sa propre ligne de sources ; les
 // données de contexte des fenêtres « i » (version 0.47.0) ne sont pas dans le
-// diagramme ; la ventilation des médecins par secteur (version 0.53.0), vue
-// facultative d'un zoom, ne change pas le rang des sources de la ligne.
-function enregistrementsDuDiagramme(donnees) {
-  return FICHIERS_CHIFFRES.filter(f => donnees[f] && f !== 'pathologies' && f !== 'contexte' && f !== 'secteurs').flatMap(f => listerEnregistrements(donnees[f], f));
+// diagramme ; la ventilation des médecins par secteur (version 0.53.0) n'y
+// entre que dans une vue qui la montre (option « secteurs », décision de
+// l'auteur du 13 décembre 2026).
+function enregistrementsDuDiagramme(donnees, { secteurs = false } = {}) {
+  return FICHIERS_CHIFFRES.filter(f => donnees[f] && f !== 'pathologies' && f !== 'contexte' && (secteurs || f !== 'secteurs')).flatMap(f => listerEnregistrements(donnees[f], f));
 }
 
 // Nom court d'un organisme du registre (« organismes »), sinon son nom.
@@ -159,7 +160,7 @@ export function organismeCourt(donnees, nom) {
 // Renvoie { principales: [{ organisme, court, enregistrements, verifications }],
 // autres }, où `autres` est le nombre des autres organismes du registre
 // (chiffres, vérifications, textes des fiches, écarts ; prototype exclu).
-export function sourcesPrincipales(donnees, n = 6) {
+export function sourcesPrincipales(donnees, n = 6, options = {}) {
   const registre = donnees.sources.sources;
   const parOrganisme = new Map();
   const compter = (id, k) => {
@@ -169,7 +170,7 @@ export function sourcesPrincipales(donnees, n = 6) {
     o[k]++;
     parOrganisme.set(s.organisme, o);
   };
-  for (const { enr } of enregistrementsDuDiagramme(donnees)) {
+  for (const { enr } of enregistrementsDuDiagramme(donnees, options)) {
     compter(enr.source, 'enregistrements');
     for (const v of verificationsDe(enr)) compter(v.source, 'verifications');
   }
@@ -180,9 +181,10 @@ export function sourcesPrincipales(donnees, n = 6) {
 }
 
 // Ligne « Sources : … » du diagramme et de la légende des images exportées,
-// produite à partir du registre : principales sources, puis renvoi.
-export function ligneSources(donnees, n = 6) {
-  const { principales, autres } = sourcesPrincipales(donnees, n);
+// produite à partir du registre : principales sources, puis renvoi. options :
+// { secteurs } pour une vue qui montre la ventilation des médecins par secteur.
+export function ligneSources(donnees, n = 6, options = {}) {
+  const { principales, autres } = sourcesPrincipales(donnees, n, options);
   const noms = principales.map(o => (o.court === 'DREES' && donnees.agregats ? `DREES (édition ${donnees.agregats.edition_drees})` : o.court));
   return { noms, autres, texte: `Sources\u00a0: ${noms.join(', ')}${autres ? ` et ${autres} autres organismes` : ''}` };
 }

@@ -1493,34 +1493,34 @@
     "mg_hors_mep": {
       "parts": [
         {
-          "valeurs": {"s1": 0.963341, "s2o": 0.027753, "s2n": 0.008906},
+          "valeurs": {"s1": 0.964485, "s2o": 0.026887, "s2n": 0.008628},
           "unite": "part",
           "annee": 2021,
           "statut": "estime",
           "source": "drees_cns2026_f11",
           "reference": "DREES, Les dépenses de santé en 2025 (édition 2026), fiche 11 « Les soins des médecins généralistes » : tableau 4 (p. 4 du PDF de la fiche), tableau 1 (p. 1), graphique 2 (p. 3), texte (p. 2 et 4) ; data.ameli, jeu « honoraires » (taux de dépassement du secteur 2, Optam et hors Optam). Extraits conservés dans sources/drees-fiches/cns-2026-fiche11-extrait.txt et sources/data-ameli/extraits/.",
           "date_controle": "2026-12-12",
-          "methode": "Part du secteur 2 dans les cabinets : DREES, fiche 11, tableau 4 (2025), ramenée à la part globale de 2024, reconduite (aucune ventilation publiée) ; partage Optam / hors Optam du secteur 2 : honoraires des généralistes libéraux (data.ameli, taux de dépassement). Dépassements : 30,9 % des honoraires du secteur 2 et 0,6 % du secteur 1 (DREES, 2025, reconduits), partagés entre Optam et hors Optam selon les taux de data.ameli ; honoraires rapportés au montant par le graphique 2 (contrats, cotisations)."
+          "methode": "Part du secteur 2 dans les cabinets : DREES, fiche 11, tableau 4 (2025), ramenée à une part globale estimée : celle des honoraires des généralistes libéraux (data.ameli, 2021), recalée sur le champ de la DREES par le rapport des deux sources en 2024 ; partage Optam / hors Optam du secteur 2 : honoraires des généralistes libéraux (data.ameli, taux de dépassement). Dépassements : 30,9 % des honoraires du secteur 2 et 0,6 % du secteur 1 (DREES, 2025, reconduits), partagés entre Optam et hors Optam selon les taux de data.ameli ; honoraires rapportés au montant par le graphique 2 (contrats, cotisations)."
         },
         {
-          "valeurs": {"s1": 0.963341, "s2o": 0.027317, "s2n": 0.009342},
+          "valeurs": {"s1": 0.964104, "s2o": 0.026748, "s2n": 0.009148},
           "unite": "part",
           "annee": 2022,
           "statut": "estime",
           "source": "drees_cns2026_f11",
           "reference": "DREES, Les dépenses de santé en 2025 (édition 2026), fiche 11 « Les soins des médecins généralistes » : tableau 4 (p. 4 du PDF de la fiche), tableau 1 (p. 1), graphique 2 (p. 3), texte (p. 2 et 4) ; data.ameli, jeu « honoraires » (taux de dépassement du secteur 2, Optam et hors Optam). Extraits conservés dans sources/drees-fiches/cns-2026-fiche11-extrait.txt et sources/data-ameli/extraits/.",
           "date_controle": "2026-12-12",
-          "methode": "Part du secteur 2 dans les cabinets : DREES, fiche 11, tableau 4 (2025), ramenée à la part globale de 2024, reconduite (aucune ventilation publiée) ; partage Optam / hors Optam du secteur 2 : honoraires des généralistes libéraux (data.ameli, taux de dépassement). Dépassements : 30,9 % des honoraires du secteur 2 et 0,6 % du secteur 1 (DREES, 2025, reconduits), partagés entre Optam et hors Optam selon les taux de data.ameli ; honoraires rapportés au montant par le graphique 2 (contrats, cotisations)."
+          "methode": "Part du secteur 2 dans les cabinets : DREES, fiche 11, tableau 4 (2025), ramenée à une part globale interpolée entre 2021 (honoraires de data.ameli recalés sur la DREES) et 2024 (texte de la fiche) ; partage Optam / hors Optam du secteur 2 : honoraires des généralistes libéraux (data.ameli, taux de dépassement). Dépassements : 30,9 % des honoraires du secteur 2 et 0,6 % du secteur 1 (DREES, 2025, reconduits), partagés entre Optam et hors Optam selon les taux de data.ameli ; honoraires rapportés au montant par le graphique 2 (contrats, cotisations)."
         },
         {
-          "valeurs": {"s1": 0.963341, "s2o": 0.027782, "s2n": 0.008877},
+          "valeurs": {"s1": 0.963723, "s2o": 0.027493, "s2n": 0.008784},
           "unite": "part",
           "annee": 2023,
           "statut": "estime",
           "source": "drees_cns2026_f11",
           "reference": "DREES, Les dépenses de santé en 2025 (édition 2026), fiche 11 « Les soins des médecins généralistes » : tableau 4 (p. 4 du PDF de la fiche), tableau 1 (p. 1), graphique 2 (p. 3), texte (p. 2 et 4) ; data.ameli, jeu « honoraires » (taux de dépassement du secteur 2, Optam et hors Optam). Extraits conservés dans sources/drees-fiches/cns-2026-fiche11-extrait.txt et sources/data-ameli/extraits/.",
           "date_controle": "2026-12-12",
-          "methode": "Part du secteur 2 dans les cabinets : DREES, fiche 11, tableau 4 (2025), ramenée à la part globale de 2024, reconduite (aucune ventilation publiée) ; partage Optam / hors Optam du secteur 2 : honoraires des généralistes libéraux (data.ameli, taux de dépassement). Dépassements : 30,9 % des honoraires du secteur 2 et 0,6 % du secteur 1 (DREES, 2025, reconduits), partagés entre Optam et hors Optam selon les taux de data.ameli ; honoraires rapportés au montant par le graphique 2 (contrats, cotisations)."
+          "methode": "Part du secteur 2 dans les cabinets : DREES, fiche 11, tableau 4 (2025), ramenée à une part globale interpolée entre 2021 (honoraires de data.ameli recalés sur la DREES) et 2024 (texte de la fiche) ; partage Optam / hors Optam du secteur 2 : honoraires des généralistes libéraux (data.ameli, taux de dépassement). Dépassements : 30,9 % des honoraires du secteur 2 et 0,6 % du secteur 1 (DREES, 2025, reconduits), partagés entre Optam et hors Optam selon les taux de data.ameli ; honoraires rapportés au montant par le graphique 2 (contrats, cotisations)."
         },
         {
           "valeurs": {"s1": 0.963341, "s2o": 0.027436, "s2n": 0.009223},
@@ -1615,34 +1615,34 @@
     "mg_mep": {
       "parts": [
         {
-          "valeurs": {"s1": 0.868738, "s2o": 0.072261, "s2n": 0.059001},
+          "valeurs": {"s1": 0.872834, "s2o": 0.070006, "s2n": 0.05716},
           "unite": "part",
           "annee": 2021,
           "statut": "estime",
           "source": "drees_cns2026_f11",
           "reference": "DREES, Les dépenses de santé en 2025 (édition 2026), fiche 11 « Les soins des médecins généralistes » : tableau 4 (p. 4 du PDF de la fiche), tableau 1 (p. 1), graphique 2 (p. 3), texte (p. 2 et 4) ; data.ameli, jeu « honoraires » (taux de dépassement du secteur 2, Optam et hors Optam). Extraits conservés dans sources/drees-fiches/cns-2026-fiche11-extrait.txt et sources/data-ameli/extraits/.",
           "date_controle": "2026-12-12",
-          "methode": "Part du secteur 2 dans les cabinets : DREES, fiche 11, tableau 4 (2025), ramenée à la part globale de 2024, reconduite (aucune ventilation publiée) ; partage Optam / hors Optam du secteur 2 : honoraires des généralistes libéraux (data.ameli, taux de dépassement). Dépassements : 30,9 % des honoraires du secteur 2 et 0,6 % du secteur 1 (DREES, 2025, reconduits), partagés entre Optam et hors Optam selon les taux de data.ameli ; honoraires rapportés au montant par le graphique 2 (contrats, cotisations)."
+          "methode": "Part du secteur 2 dans les cabinets : DREES, fiche 11, tableau 4 (2025), ramenée à une part globale estimée : celle des honoraires des généralistes libéraux (data.ameli, 2021), recalée sur le champ de la DREES par le rapport des deux sources en 2024 ; partage Optam / hors Optam du secteur 2 : honoraires des généralistes libéraux (data.ameli, taux de dépassement). Dépassements : 30,9 % des honoraires du secteur 2 et 0,6 % du secteur 1 (DREES, 2025, reconduits), partagés entre Optam et hors Optam selon les taux de data.ameli ; honoraires rapportés au montant par le graphique 2 (contrats, cotisations)."
         },
         {
-          "valeurs": {"s1": 0.868738, "s2o": 0.071369, "s2n": 0.059893},
+          "valeurs": {"s1": 0.871469, "s2o": 0.069884, "s2n": 0.058647},
           "unite": "part",
           "annee": 2022,
           "statut": "estime",
           "source": "drees_cns2026_f11",
           "reference": "DREES, Les dépenses de santé en 2025 (édition 2026), fiche 11 « Les soins des médecins généralistes » : tableau 4 (p. 4 du PDF de la fiche), tableau 1 (p. 1), graphique 2 (p. 3), texte (p. 2 et 4) ; data.ameli, jeu « honoraires » (taux de dépassement du secteur 2, Optam et hors Optam). Extraits conservés dans sources/drees-fiches/cns-2026-fiche11-extrait.txt et sources/data-ameli/extraits/.",
           "date_controle": "2026-12-12",
-          "methode": "Part du secteur 2 dans les cabinets : DREES, fiche 11, tableau 4 (2025), ramenée à la part globale de 2024, reconduite (aucune ventilation publiée) ; partage Optam / hors Optam du secteur 2 : honoraires des généralistes libéraux (data.ameli, taux de dépassement). Dépassements : 30,9 % des honoraires du secteur 2 et 0,6 % du secteur 1 (DREES, 2025, reconduits), partagés entre Optam et hors Optam selon les taux de data.ameli ; honoraires rapportés au montant par le graphique 2 (contrats, cotisations)."
+          "methode": "Part du secteur 2 dans les cabinets : DREES, fiche 11, tableau 4 (2025), ramenée à une part globale interpolée entre 2021 (honoraires de data.ameli recalés sur la DREES) et 2024 (texte de la fiche) ; partage Optam / hors Optam du secteur 2 : honoraires des généralistes libéraux (data.ameli, taux de dépassement). Dépassements : 30,9 % des honoraires du secteur 2 et 0,6 % du secteur 1 (DREES, 2025, reconduits), partagés entre Optam et hors Optam selon les taux de data.ameli ; honoraires rapportés au montant par le graphique 2 (contrats, cotisations)."
         },
         {
-          "valeurs": {"s1": 0.868738, "s2o": 0.07082, "s2n": 0.060442},
+          "valeurs": {"s1": 0.870104, "s2o": 0.070084, "s2n": 0.059813},
           "unite": "part",
           "annee": 2023,
           "statut": "estime",
           "source": "drees_cns2026_f11",
           "reference": "DREES, Les dépenses de santé en 2025 (édition 2026), fiche 11 « Les soins des médecins généralistes » : tableau 4 (p. 4 du PDF de la fiche), tableau 1 (p. 1), graphique 2 (p. 3), texte (p. 2 et 4) ; data.ameli, jeu « honoraires » (taux de dépassement du secteur 2, Optam et hors Optam). Extraits conservés dans sources/drees-fiches/cns-2026-fiche11-extrait.txt et sources/data-ameli/extraits/.",
           "date_controle": "2026-12-12",
-          "methode": "Part du secteur 2 dans les cabinets : DREES, fiche 11, tableau 4 (2025), ramenée à la part globale de 2024, reconduite (aucune ventilation publiée) ; partage Optam / hors Optam du secteur 2 : honoraires des généralistes libéraux (data.ameli, taux de dépassement). Dépassements : 30,9 % des honoraires du secteur 2 et 0,6 % du secteur 1 (DREES, 2025, reconduits), partagés entre Optam et hors Optam selon les taux de data.ameli ; honoraires rapportés au montant par le graphique 2 (contrats, cotisations)."
+          "methode": "Part du secteur 2 dans les cabinets : DREES, fiche 11, tableau 4 (2025), ramenée à une part globale interpolée entre 2021 (honoraires de data.ameli recalés sur la DREES) et 2024 (texte de la fiche) ; partage Optam / hors Optam du secteur 2 : honoraires des généralistes libéraux (data.ameli, taux de dépassement). Dépassements : 30,9 % des honoraires du secteur 2 et 0,6 % du secteur 1 (DREES, 2025, reconduits), partagés entre Optam et hors Optam selon les taux de data.ameli ; honoraires rapportés au montant par le graphique 2 (contrats, cotisations)."
         },
         {
           "valeurs": {"s1": 0.868738, "s2o": 0.071508, "s2n": 0.059754},

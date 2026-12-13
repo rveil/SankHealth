@@ -98,7 +98,7 @@ export async function exporterImage(app, format) {
     const S = app.state, P = app.palette(), site = app.props.donnees.site, D = app.props.donnees;
     const legende = S.perimetre === 'pathologies'
       ? `${ligneSourcesPathologies(D, app.anneeVue())} · ${location.href}`
-      : `${ligneSources(D, 4).texte} (voir «\u00a0Sources et méthodes\u00a0»)\u00a0; découpage de travail estimé (nœuds hachurés)${app.vue && app.vue.opts && app.vue.opts.secteurs ? '\u00a0; médecins par secteur conventionnel\u00a0: ventilation estimée' : ''} · ${location.href}`;
+      : `${app.vue && app.vue.opts && app.vue.opts.secteurs ? ligneSources(D, 4, { secteurs: true }).texte : ligneSources(D, 4).texte} (voir «\u00a0Sources et méthodes\u00a0»)\u00a0; découpage de travail estimé (nœuds hachurés)${app.vue && app.vue.opts && app.vue.opts.secteurs ? '\u00a0; médecins par secteur conventionnel\u00a0: ventilation estimée' : ''} · ${location.href}`;
     const signature = `© ${D.textes.pied_de_page.signature} · version ${site.version} · mise à jour le ${dateLongue(site.mise_a_jour)} · licence CC BY-SA 4.0`;
     const image = await svgAutonome(svg, { titre: TITRE_SITE, sousTitre: descriptionVue(app), legende, signature, fond: P.bg, encre: P.muted, encreTitre: P.ink });
     if (format === 'svg') telecharger(image.texte, nomFichier(app, 'svg'), 'image/svg+xml');

@@ -288,7 +288,15 @@ export function calculer() {
   // --- Généralistes ---
   const s2Total25 = (TABLEAU4_MG.mg_hors_mep.v[1] + TABLEAU4_MG.mg_mep.v[1]) / (TABLEAU4_MG.mg_hors_mep.v[0] + TABLEAU4_MG.mg_mep.v[0] + TABLEAU4_MG.mg_hors_mep.v[1] + TABLEAU4_MG.mg_mep.v[1]);
   const s2Total24 = T.mg_2024_s2.v / (T.mg_2024_s1.v + T.mg_2024_s2.v);
-  const s2TotalAnnee = a => (a === 2025 ? s2Total25 : s2Total24);
+  // 2021 à 2023 (version 0.57.0, décision de l'auteur : interpoler) : part de
+  // 2021 tirée des honoraires de data.ameli, recalée sur le champ de la DREES
+  // par le rapport mesuré en 2024, année publiée la plus proche ; 2022 et 2023
+  // interpolées entre 2021 et 2024. Le rapport de 2025 (tableau 4, valeurs
+  // exactes) diffère nettement de celui de 2024 (texte, pourcentages arrondis) :
+  // écart signalé dans la note de méthode.
+  const s2Piste = a => { const m = piste(H, a, Object.values(CAT_MG)).montant; return (m.s2o + m.s2n) / (m.s1 + m.s2o + m.s2n); };
+  const s2Total21 = s2Piste(2021) * s2Total24 / s2Piste(2024);
+  const s2TotalAnnee = a => (a === 2025 ? s2Total25 : a === 2024 ? s2Total24 : s2Total21 + (a - 2021) / 3 * (s2Total24 - s2Total21));
   const honMg = { s1: 1 - pct(T.mg_contrats_s1.v) - pct(T.mg_cotisations_s1.v), s2: 1 - pct(T.mg_contrats_s2.v) };
   const cdsMg = TABLEAU4_MG.mg_hors_mep.v[2] + TABLEAU4_MG.mg_mep.v[2];
   const kMg = 1 - pct(T.mg_cotisations_cds.v) * cdsMg / TABLEAU1_MG.cotisations.v[4];
@@ -308,7 +316,7 @@ export function calculer() {
       pose(id, a, { parts, depassements, cotisations: cotMg(a), statut: 'estime' });
     }
   }
-  return { res, controles: { p21, p25, cible, depTotal, honSpe, honMg, kSpe, kMg } };
+  return { res, controles: { p21, p25, cible, depTotal, honSpe, honMg, kSpe, kMg, mgS2: { 2021: s2Total21, 2024: s2Total24, 2025: s2Total25, rapport2024: s2Total24 / s2Piste(2024), rapport2025: s2Total25 / s2Piste(2025) } } };
 }
 
 // ---------------------------------------------------------------------------
@@ -319,7 +327,7 @@ const REF_F11 = 'DREES, Les dépenses de santé en 2025 (édition 2026), fiche 1
 const REF_IMAGERIE = 'data.ameli, jeu « honoraires », lignes « Radiologues » et « Médecins nucléaires », France entière : honoraires sans dépassement, dépassements, taux de dépassement du secteur 2 (ensemble, Optam, hors Optam). Extrait conservé dans sources/data-ameli/extraits/honoraires-france-2021-2025-toutes-professions.csv.';
 function methodeDe(id, a) {
   if (id === 'imagerie') return 'Parts tirées des honoraires des radiologues et des médecins nucléaires libéraux (data.ameli) : base du secteur 2 = dépassements ÷ taux de dépassement du secteur 2 ; partage Optam / hors Optam par les deux taux ; secteur 1 par différence. Les forfaits techniques sont supposés se répartir comme les honoraires (hypothèse). Dépassements du secteur 1 : taux de l’ensemble des spécialistes (DREES).';
-  if (id.startsWith('mg')) return `Part du secteur 2 dans les cabinets : DREES, fiche 11, tableau 4 (2025)${a === 2025 ? '' : a === 2024 ? ', ramenée à la part globale publiée pour 2024 (texte de la fiche : 4 % pour le secteur 2, 91 % pour le secteur 1)' : ', ramenée à la part globale de 2024, reconduite (aucune ventilation publiée)'} ; partage Optam / hors Optam du secteur 2 : honoraires des généralistes libéraux (data.ameli, taux de dépassement). Dépassements : 30,9 % des honoraires du secteur 2 et 0,6 % du secteur 1 (DREES, 2025, reconduits), partagés entre Optam et hors Optam selon les taux de data.ameli ; honoraires rapportés au montant par le graphique 2 (contrats, cotisations).`;
+  if (id.startsWith('mg')) return `Part du secteur 2 dans les cabinets : DREES, fiche 11, tableau 4 (2025)${a === 2025 ? '' : a === 2024 ? ', ramenée à la part globale publiée pour 2024 (texte de la fiche : 4 % pour le secteur 2, 91 % pour le secteur 1)' : a === 2021 ? ', ramenée à une part globale estimée : celle des honoraires des généralistes libéraux (data.ameli, 2021), recalée sur le champ de la DREES par le rapport des deux sources en 2024' : ', ramenée à une part globale interpolée entre 2021 (honoraires de data.ameli recalés sur la DREES) et 2024 (texte de la fiche)'} ; partage Optam / hors Optam du secteur 2 : honoraires des généralistes libéraux (data.ameli, taux de dépassement). Dépassements : 30,9 % des honoraires du secteur 2 et 0,6 % du secteur 1 (DREES, 2025, reconduits), partagés entre Optam et hors Optam selon les taux de data.ameli ; honoraires rapportés au montant par le graphique 2 (contrats, cotisations).`;
   const autres = id === 'autres.ms' ? ' Pour « Autres » : total des spécialistes moins les dix lignes détaillées.' : '';
   return a === 2025
     ? `Parts des colonnes « cabinets libéraux » (secteur 1, secteur 2 Optam, secteur 2 hors Optam) du tableau 2 de la fiche 12 de la DREES, centres de santé exclus.${autres} Dépassements : part des dépassements dans les honoraires (tableau 5), honoraires rapportés au montant par le graphique 3 (contrats et assimilés, prise en charge des cotisations).`
