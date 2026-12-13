@@ -9,6 +9,7 @@
 import { Component } from 'preact';
 import { html } from './html.js';
 import { Fenetre } from './fenetre.js';
+import { Puce } from './volets.js';
 import { fmt, pct } from '../format.js';
 import { indexDesEntites, rechercher, TYPES, SOUS_TYPES_ORGANISMES } from '../index-entites.js';
 import { COLONNES, contenuColonne } from '../arborescences.js';
@@ -22,6 +23,20 @@ import { lireSeuil, fluxAuDessus } from '../filtre-montant.js';
 
 // Aide au survol du champ « Lister les flux d'au moins … Md€ » (version 0.58.0).
 const AIDE_SEUIL = 'Liste les flux qui atteignent ce montant : le diagramme et les montants des nœuds ne changent pas.';
+
+// Arbres de l'onglet « Arborescences » (version 0.59.0), dans l'ordre des
+// puces : colonnes du diagramme (colonne: true), puis arbres de l'index.
+export const ARBRES = [
+  { id: 'perimetres', libelle: 'Périmètres' },
+  { id: 'financeurs', libelle: 'Financeurs', colonne: true },
+  { id: 'modes', libelle: 'Modes', colonne: true },
+  { id: 'offreurs', libelle: 'Offreurs', colonne: true },
+  { id: 'intermediaires', libelle: 'Intermédiaires', colonne: true },
+  { id: 'destinations', libelle: 'Destinations', colonne: true },
+  { id: 'pathologies', libelle: 'Pathologies' },
+  { id: 'professions', libelle: 'Professions' },
+  { id: 'organismes', libelle: 'Organismes' },
+];
 
 // Onglets d'« Explorer » (version 0.56.0).
 export const ONGLETS = [
@@ -203,45 +218,60 @@ export class Explorer extends Component {
       </section>`)];
   }
 
-  // Onglet « Arborescences » (version 0.56.0) : les arbres des fenêtres « i »
+  // Onglet « Arborescences » (version 0.56.0 ; une rangée de puces et un seul
+  // arbre à la fois depuis la version 0.59.0) : les arbres des fenêtres « i »
   // des colonnes (même code, src/arborescences.js), pour l'année et le
-  // périmètre affichés, puis ceux des périmètres, des pathologies, des
-  // professions et des organismes, tirés de l'index des entités.
+  // périmètre affichés, et ceux des périmètres, des pathologies, des
+  // professions et des organismes, tirés de l'index des entités. Le choix de
+  // l'arbre tient tant qu'« Explorer » est ouvert (état du composant).
+  arbreChoisi() {
+    return this.state.arbre || (this.props.app.state.perimetre === 'pathologies' ? 'pathologies' : 'financeurs');
+  }
+  onCleArbres = ev => {
+    if (!['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp'].includes(ev.key)) return;
+    const boutons = [...ev.currentTarget.querySelectorAll('button')], i = boutons.indexOf(document.activeElement);
+    if (i < 0) return;
+    ev.preventDefault();
+    const j = (i + (ev.key === 'ArrowRight' || ev.key === 'ArrowDown' ? 1 : -1) + boutons.length) % boutons.length;
+    boutons[j].focus();
+  };
   arborescencesSection(index) {
     const { app } = this.props, S = app.state, M = app.props.modele;
     const parIndex = n => app.ouvrirEtat(n.etat);
-    const section = (id, titre, contenu) => html`<section key=${id} class="hf-explorer-section" aria-labelledby=${'hf-ex-' + id}>
-      <h3 id=${'hf-ex-' + id}>${titre}</h3>${contenu}</section>`;
-    const colonnes = S.perimetre === 'pathologies' ? [] : COLONNES.map(c => {
-      const contenu = contenuColonne(M, S, c.id), titre = titreColonne(c, S.perimetre), arbre = estArbre(c);
-      if (contenu.vide) return null;
-      const niveaux = arbre ? phraseNiveaux(contenu) : null;
-      return section('col-' + c.id, titre, [
+    const parType = id => index.filter(e => e.type === id);
+    const choisi = this.arbreChoisi();
+    const libellePuce = a => (a.id === 'offreurs' && S.perimetre !== 'csbm' ? 'Postes' : a.libelle);
+    const titre = a => (a.colonne ? titreColonne(COLONNES.find(c => c.id === a.id), S.perimetre) : (TYPES.find(t => t.id === a.id) || {}).libelle);
+    const a = ARBRES.find(x => x.id === choisi) || ARBRES[1];
+    let corps;
+    if (a.colonne) {
+      const c = COLONNES.find(x => x.id === a.id);
+      const contenu = S.perimetre === 'pathologies' ? { vide: 'La vue Pathologies n’a pas cette colonne : son arbre est sous la puce « Pathologies ».', groupes: [], niveaux: [] } : contenuColonne(M, S, c.id);
+      const arbre = estArbre(c), niveaux = arbre && !contenu.vide ? phraseNiveaux(contenu) : null;
+      corps = [
         niveaux ? html`<p class="hf-colonne-niveaux">${niveaux}</p>` : null,
-        contenu.intro ? html`<p class="hf-perspective-note">${contenu.intro}</p>` : null,
+        contenu.intro && !contenu.vide ? html`<p class="hf-perspective-note">${contenu.intro}</p>` : null,
+        contenu.vide ? html`<p class="texte">${contenu.vide}</p>` : null,
         ...contenu.groupes.filter(g => g.noeuds.length).map((g, i) => html`<div key=${i}>
           ${g.titre ? html`<h4>${g.titre}</h4>` : null}
           ${g.note ? html`<p class="hf-perspective-note">${g.note}</p>` : null}
-          <${Arbre} noeuds=${g.noeuds} ouvrir=${n => app.ouvrirBloc(n.etat, n.id)} libelle=${g.titre || titre} arbre=${arbre} />
-        </div>`)]);
-    });
-    const parType = id => index.filter(e => e.type === id);
-    const libelle = id => (TYPES.find(t => t.id === id) || {}).libelle;
-    const autres = ['pathologies', 'professions'].map(id => {
-      const lignes = parType(id);
-      return lignes.length ? section(id, libelle(id), [
-        id === 'professions' ? html`<p class="hf-perspective-note">Exercice libéral et centres de santé : les professionnels salariés des établissements figurent dans les salaires hospitaliers (destinations).</p>` : null,
-        html`<${Arbre} noeuds=${arbreDepuisIndex(lignes)} ouvrir=${parIndex} libelle=${libelle(id)} />`]) : null;
-    });
-    const orgs = parType('organismes');
-    const organismes = orgs.length ? section('organismes', libelle('organismes'), [
-      html`<p class="hf-perspective-note">Chaque montant est dans le champ de sa source (nommé à droite), distinct de la CSBM : il n’est pas la part d’un nœud du diagramme. Un tiret signale un montant non publié pour l’année. Les parts et l’écart de champ sont dans les fiches.</p>`,
-      ...arbreOrganismes(orgs).map(g => html`<div key=${g.id}><h4>${g.libelle}</h4><${Arbre} noeuds=${g.noeuds} ouvrir=${parIndex} libelle=${g.libelle} /></div>`)]) : null;
-    const perimetres = parType('perimetres');
+          <${Arbre} noeuds=${g.noeuds} ouvrir=${n => app.ouvrirBloc(n.etat, n.id)} libelle=${g.titre || titre(a)} arbre=${arbre} />
+        </div>`)];
+    } else if (a.id === 'organismes') {
+      corps = [html`<p class="hf-perspective-note">Chaque montant est dans le champ de sa source (nommé avec l’organisme), distinct de la CSBM : il n’est pas la part d’un nœud du diagramme ; un organisme peut ainsi dépasser celui auquel il est rattaché. Un tiret signale un montant non publié pour l’année. Les parts et l’écart de champ sont dans les fiches.</p>`,
+        ...arbreOrganismes(parType('organismes')).map(g => html`<div key=${g.id}><h4>${g.libelle}</h4><${Arbre} noeuds=${g.noeuds} ouvrir=${parIndex} libelle=${g.libelle} /></div>`)];
+    } else {
+      corps = [
+        a.id === 'professions' ? html`<p class="hf-perspective-note">Exercice libéral et centres de santé : les professionnels salariés des établissements figurent dans les salaires hospitaliers (destinations).</p>` : null,
+        html`<${Arbre} noeuds=${arbreDepuisIndex(parType(a.id))} ouvrir=${parIndex} libelle=${titre(a)} />`];
+    }
     return [
-      html`<p key="note" class="hf-perspective-note">Les arbres des colonnes du diagramme, comme dans les fenêtres « i » de leurs titres, pour l’année ${S.year} et le périmètre ${M.PERIMETRES[S.perimetre].libelle}${S.perimetre === 'pathologies' ? ' (la vue Pathologies a son propre arbre, plus bas)' : ''}. Un clic ouvre le bloc dans le diagramme, sa fiche ouverte. La recherche couvre toutes les entités.</p>`,
-      perimetres.length ? section('perimetres', libelle('perimetres'), html`<${Arbre} noeuds=${arbreDepuisIndex(perimetres)} ouvrir=${parIndex} libelle=${libelle('perimetres')} />`) : null,
-      ...colonnes, ...autres, organismes,
+      html`<div key="puces" class="hf-puces hf-choix-arbre" role="group" aria-label="Arbre affiché" onKeyDown=${this.onCleArbres}>
+        ${ARBRES.map(x => html`<${Puce} key=${x.id} label=${libellePuce(x)} actif=${x.id === a.id} onClick=${() => this.setState({ arbre: x.id })} />`)}
+      </div>`,
+      html`<p key="note" class="hf-perspective-note">Montants de l’année ${S.year}, périmètre ${M.PERIMETRES[S.perimetre].libelle}, comme dans les fenêtres « i » des titres de colonnes. Un clic ouvre le bloc dans le diagramme, sa fiche ouverte. La recherche couvre toutes les entités.</p>`,
+      html`<section key=${'arbre-' + a.id} class="hf-explorer-section" aria-labelledby="hf-ex-arbre">
+        <h3 id="hf-ex-arbre">${titre(a)}</h3>${corps}</section>`,
     ];
   }
 

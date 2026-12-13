@@ -166,6 +166,7 @@ test('organismes : fiches, index, recherche, clavier, accessibilité', { skip: S
       await champ.waitFor();
       // les organismes sont dans l'onglet « Arborescences » (version 0.56.0)
       await page.getByRole('tab', { name: 'Arborescences', exact: true }).click();
+      await page.getByRole('group', { name: 'Arbre affiché' }).getByRole('button', { name: 'Organismes', exact: true }).click();
       assert.ok(await page.getByRole('heading', { name: /^Organismes \(régimes, caisses/ }).isVisible());
       for (const titre of ['Régimes d’assurance maladie obligatoire', 'Caisses et opérateurs', 'Organismes complémentaires, par famille', 'Établissements de santé, par catégorie']) {
         assert.ok(await page.getByRole('heading', { name: titre, exact: true }).isVisible(), titre);
