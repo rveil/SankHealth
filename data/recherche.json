@@ -1,6 +1,10 @@
 {
   "description": "Synonymes et termes courants de la recherche (« Explorer ») : chaque entrée relie des termes à une ou plusieurs entités (identifiants de nœuds, « perimetre.<id> » pour un périmètre, « profession.<id> » pour une profession). Pas de chiffre. « noms_questions » donne, pour un bloc, son complément du nom (« de ») et son sujet ou objet (« le »), pour accorder les questions proposées par sa fiche (src/questions-noeud.js) ; la clé « id@perimetre » vaut pour un seul périmètre ; un bloc sans entrée est cité entre guillemets.",
   "synonymes": [
+    {"termes": ["secteur conventionnel", "secteurs conventionnels", "par secteur", "conventionnement"], "entites": ["agg_med@s1", "agg_med@s2o", "agg_med@s2n"]},
+    {"termes": ["dépassements", "dépassement", "dépassements d’honoraires", "dépassement d’honoraires", "honoraires libres"], "entites": ["agg_med@s2o", "agg_med@s2n"]},
+    {"termes": ["Optam-CO", "option de pratique tarifaire maîtrisée"], "entites": ["agg_med@s2o"]},
+    {"termes": ["tarifs opposables", "tarif opposable"], "entites": ["agg_med@s1"]},
     {"termes": ["kiné", "kinés", "kinésithérapeute", "kinésithérapie", "MK", "rééducation"], "entites": ["mk", "profession.kines"]},
     {"termes": ["mutuelle", "mutuelles", "complémentaire", "complémentaires santé", "AMC", "OC", "assureurs", "institutions de prévoyance"], "entites": ["amc"]},
     {"termes": ["IJ", "indemnités journalières", "arrêt de travail", "arrêts de travail", "arrêt maladie"], "entites": ["ij"]},

@@ -538,7 +538,14 @@
         "texte": "Établir un tableau de passage poste par poste entre l’ONDAM réalisé et la part de la Sécurité sociale dans la CSBM (et la DCSi), pour une année au moins.",
         "aupres_de": "DREES (bureau des comptes de la santé) ; direction de la sécurité sociale (suivi de l’ONDAM)"
       },
-      "sources": ["ccss_2025_10", "ccss_2025_06", "drees_cns", "drees_cns_2026_ouvrage", "ccss_2026_05", "placss_2025_repss_maladie"],
+      "sources": [
+        "ccss_2025_10",
+        "ccss_2025_06",
+        "drees_cns",
+        "drees_cns_2026_ouvrage",
+        "ccss_2026_05",
+        "placss_2025_repss_maladie"
+      ],
       "blocs": ["perimetre.ondam", "perimetre.csbm", "secu", "amo"]
     },
     {
@@ -674,6 +681,49 @@
       },
       "sources": ["ccomptes_neb_2025_sante", "drees_cns"],
       "blocs": ["etat", "etat_ame"]
+    },
+    {
+      "id": "secteurs-depassements-plafonnes",
+      "rubrique": "a_verifier",
+      "titre": "Médecins par secteur conventionnel : dépassements supérieurs au financement des complémentaires et des ménages",
+      "date": "2026-12-13",
+      "constat": "Pour la gynécologie et la chirurgie orthopédique, les dépassements d’honoraires déduits des taux publiés par la DREES (en 2025, {gyneco_s2n} du montant du secteur 2 hors Optam en gynécologie, {ortho_s2n} en chirurgie orthopédique) dépassent ce que les complémentaires et les ménages paient pour la spécialité, son financement étant supposé réparti comme celui de l’ensemble des spécialistes. Le site plafonne les dépassements à ce montant ; l’écart est affiché dans la fiche de la spécialité.",
+      "montants": {
+        "gyneco_s2n": {
+          "libelle": "Part des dépassements dans le montant du secteur 2 hors Optam, gynécologie, 2025",
+          "valeur": 0.46851,
+          "unite": "part",
+          "annee": 2025,
+          "statut": "estime",
+          "source": "drees_cns2026_f12",
+          "reference": "DREES, Les dépenses de santé en 2025 (édition 2026), fiche 12 « Les soins des médecins spécialistes » : tableau 2 (p. 3 du PDF de la fiche), tableau 5 (p. 7), tableau 1 (p. 1), graphique 3 (p. 5), texte (p. 2, 4 et 5). Extrait conservé dans sources/drees-fiches/cns-2026-fiche12-extrait.txt.",
+          "date_controle": "2026-12-12",
+          "reprend": "secteurs.noeuds.spec_gynecologie.depassements.4.valeurs.s2n",
+          "methode": "Part des dépassements d’honoraires dans le montant de chaque secteur. Part des dépassements dans les honoraires (tableau 5 de la fiche 12, 2025, reconduite les autres années) × part des honoraires dans le montant (graphique 3 : contrats et assimilés, prise en charge des cotisations)."
+        },
+        "ortho_s2n": {
+          "libelle": "Part des dépassements dans le montant du secteur 2 hors Optam, chirurgie orthopédique, 2025",
+          "valeur": 0.39479,
+          "unite": "part",
+          "annee": 2025,
+          "statut": "estime",
+          "source": "drees_cns2026_f12",
+          "reference": "DREES, Les dépenses de santé en 2025 (édition 2026), fiche 12 « Les soins des médecins spécialistes » : tableau 2 (p. 3 du PDF de la fiche), tableau 5 (p. 7), tableau 1 (p. 1), graphique 3 (p. 5), texte (p. 2, 4 et 5). Extrait conservé dans sources/drees-fiches/cns-2026-fiche12-extrait.txt.",
+          "date_controle": "2026-12-12",
+          "reprend": "secteurs.noeuds.spec_orthopedie.depassements.4.valeurs.s2n",
+          "methode": "Part des dépassements d’honoraires dans le montant de chaque secteur. Part des dépassements dans les honoraires (tableau 5 de la fiche 12, 2025, reconduite les autres années) × part des honoraires dans le montant (graphique 3 : contrats et assimilés, prise en charge des cotisations)."
+        }
+      },
+      "hypotheses": [
+        "Les complémentaires et les ménages financent une part plus grande des soins de ces spécialités que de l’ensemble des spécialistes : la clé de financement commune sous-estime leur part.",
+        "Le taux de dépassement de la DREES porte sur les honoraires des cabinets libéraux, d’un champ un peu différent du montant de la spécialité dans les comptes de la santé."
+      ],
+      "verification": {
+        "texte": "Rechercher le financement des soins par spécialité (part des complémentaires et des ménages), ou les dépassements par spécialité dans le champ des comptes de la santé.",
+        "aupres_de": "DREES (bureau des comptes de la santé)"
+      },
+      "sources": ["drees_cns2026_f12", "drees_cns"],
+      "blocs": ["spec_gynecologie", "spec_orthopedie"]
     },
     {
       "id": "etablissements-categories",
@@ -948,17 +998,8 @@
         "texte": "Obtenir la part du transfert de portefeuille dans le financement de la CSBM par famille, ou une série des comptes de la santé à champ constant.",
         "aupres_de": "DREES (bureau des comptes de la santé ; rapport sur la situation financière des organismes complémentaires)"
       },
-      "sources": [
-        "drees_cns",
-        "drees_oc_2025_f21",
-        "drees_oc_comptes"
-      ],
-      "blocs": [
-        "amc",
-        "amc_mutuelles",
-        "amc_ip",
-        "amc_ea"
-      ]
+      "sources": ["drees_cns", "drees_oc_2025_f21", "drees_oc_comptes"],
+      "blocs": ["amc", "amc_mutuelles", "amc_ip", "amc_ea"]
     },
     {
       "id": "complementaires-2025",
