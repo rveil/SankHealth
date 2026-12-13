@@ -124,19 +124,28 @@ test('clavier : Échap dans « Partager » rend le focus au bouton, Échap quitt
     await page.keyboard.press('Escape');
     assert.equal(await partager.getAttribute('aria-expanded'), 'false');
     assert.equal(await page.evaluate(() => document.activeElement.classList.contains('hf-menu-bouton')), true, 'focus rendu à « Partager »');
-    // démo : Échap la quitte, le focus revient à « Démo »
-    const demo = page.getByRole('button', { name: 'Démo', exact: true });
-    await demo.focus(); await page.keyboard.press('Enter');
+    // « Parcours » : Échap ferme le choix et rend le focus au bouton ; Échap
+    // quitte la démo, le focus revient à « Parcours »
+    const parcours = page.getByRole('button', { name: 'Parcours', exact: true });
+    const estParcours = () => page.evaluate(() => document.activeElement.classList.contains('hf-parcours-bouton'));
+    await parcours.focus(); await page.keyboard.press('Enter');
+    await page.getByRole('dialog').waitFor();
+    await page.keyboard.press('Escape');
+    await page.getByRole('dialog').waitFor({ state: 'detached' });
+    await page.waitForFunction(() => document.activeElement.classList.contains('hf-parcours-bouton'));
+    await page.keyboard.press('Enter');
+    await page.locator('[data-parcours="demo"]').focus(); await page.keyboard.press('Enter');
     await page.locator('.hf-carte-parcours').waitFor();
     await page.keyboard.press('Escape');
     await page.locator('.hf-carte-parcours').waitFor({ state: 'detached' });
-    assert.equal(await page.evaluate(() => document.activeElement.classList.contains('hf-demo-bouton')), true, 'focus rendu à « Démo »');
+    assert.equal(await estParcours(), true, 'focus rendu à « Parcours »');
     // depuis la carte (focus à l'intérieur) : même résultat
-    await demo.click();
+    await parcours.click();
+    await page.locator('[data-parcours="demo"]').click();
     await page.getByRole('button', { name: /Suivant/ }).focus();
     await page.keyboard.press('Escape');
     await page.locator('.hf-carte-parcours').waitFor({ state: 'detached' });
-    assert.equal(await page.evaluate(() => document.activeElement.classList.contains('hf-demo-bouton')), true);
+    assert.equal(await estParcours(), true);
     await contexte.close();
   } finally { await env.fermer(); }
 });

@@ -62,11 +62,13 @@
 export const PANNEAUX_COLONNES = ['colonne-financeurs', 'colonne-modes', 'colonne-offreurs', 'colonne-intermediaires', 'colonne-destinations'];
 // Fenêtres « i » des tuiles du bandeau (lot 6, version 0.47.0) : src/contexte.js.
 export const PANNEAUX_INFO = ['info-csbm', 'info-ondam', 'info-dcsi', 'info-pathologies', 'info-reste_a_charge', 'info-importations'];
-export const PANNEAUX = ['tableau', 'limites', 'explorer', 'aide', ...PANNEAUX_COLONNES, ...PANNEAUX_INFO];
-// Lectures guidées : la démo (« parcours=demo », ou le raccourci « ?demo ») et
-// les questions d'« Explorer ». Les parcours par profil de lecteur ont été
-// remplacés : leurs anciens liens ouvrent la démo, et « panneau=parcours »
-// (ancien choix du parcours) ouvre « Explorer ».
+export const PANNEAUX = ['tableau', 'limites', 'explorer', 'parcours', 'aide', ...PANNEAUX_COLONNES, ...PANNEAUX_INFO];
+// Lectures guidées : la démo générale (« parcours=demo », ou le raccourci
+// « ?demo »), les parcours thématiques et les questions d'« Explorer ». Les
+// parcours par profil de lecteur ont été remplacés : leurs anciens liens
+// ouvrent la démo générale. « panneau=parcours » ouvre la fenêtre de choix des
+// parcours (bouton « Parcours », version 0.56.0 ; elle ouvrait « Explorer »
+// de la version 0.8.0 à la version 0.55.0).
 export const DEMO = 'demo';
 const ANCIENS_PARCOURS = ['decideur', 'professionnel', 'grand_public'];
 export const COULEURS = ['neutre', 'amont', 'aval'];
@@ -243,7 +245,7 @@ export function lireEtat(chaine, modele, parcours = [], organismes = []) {
   }
   if (entite && !identifiantsConnus(modele).has(entite) && !organismes.includes(entite)) entite = resoudreAncien(modele, entite);
   if (entite && (identifiantsConnus(modele).has(entite) || organismes.includes(entite))) e.entite = entite;
-  const panneau = p.get('panneau') === 'parcours' ? 'explorer' : p.get('panneau');
+  const panneau = p.get('panneau');
   if (PANNEAUX.includes(panneau)) e.panneau = panneau;
   // vue « Pathologies » : seuls ses blocs ; ailleurs, aucun des siens
   if (e.entite && !e.entite.startsWith('perimetre.') && (e.perimetre === 'pathologies') !== estBlocPathologie(modele, e.entite)) e.entite = null;

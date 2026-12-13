@@ -119,8 +119,11 @@ test('accessibilité : axe-core (WCAG 2.1 AA) et contrastes du diagramme', { ski
         assert.deepEqual(await axe(page), [], 'fiche d’un membre de niveau 2');
         await page.keyboard.press('Escape');
         await page.getByRole('button', { name: /Réinitialiser/ }).click();
-        // démo : carte d'étape ; question d'« Explorer » : carte de lecture
-        await page.getByRole('button', { name: 'Démo', exact: true }).click();
+        // choix des parcours, démo : carte d'étape ; question d'« Explorer » : carte de lecture
+        await page.getByRole('button', { name: 'Parcours', exact: true }).click();
+        await page.getByRole('dialog').waitFor();
+        assert.deepEqual(await axe(page), [], 'fenêtre « Parcours »');
+        await page.locator('[data-parcours="demo"]').click();
         await page.locator('.hf-carte-parcours').waitFor();
         await page.getByRole('button', { name: 'Suivant →' }).click();
         await page.waitForTimeout(300);
@@ -128,7 +131,11 @@ test('accessibilité : axe-core (WCAG 2.1 AA) et contrastes du diagramme', { ski
         await page.getByRole('button', { name: 'Quitter la démo' }).click();
         await page.getByRole('button', { name: 'Explorer', exact: true }).click();
         await page.getByRole('dialog').waitFor();
-        assert.deepEqual(await axe(page), [], 'explorer : questions et index');
+        assert.deepEqual(await axe(page), [], 'explorer : onglet « Rechercher »');
+        for (const onglet of ['Arborescences', 'Questions']) {
+          await page.getByRole('tab', { name: onglet }).click();
+          assert.deepEqual(await axe(page), [], `explorer : onglet « ${onglet} »`);
+        }
         await page.locator('[data-question="generalistes"]').click();
         await page.locator('.hf-carte-parcours').waitFor();
         await page.waitForTimeout(300);

@@ -1,7 +1,9 @@
-// Lectures guidées : la démo (plusieurs étapes), les parcours ciblés
-// (plusieurs étapes, proposés dans « Explorer », version 0.45.0) et les
-// questions d'« Explorer » (une étape). La carte de lecture n'est pas modale :
-// le diagramme reste visible et manipulable.
+// Lectures guidées : la démo générale et les parcours thématiques (plusieurs
+// étapes, proposés par le bouton « Parcours » depuis la version 0.56.0), et
+// les questions d'« Explorer » (une étape). La carte de lecture n'est pas
+// modale : le diagramme reste visible et manipulable. Une lecture dont les
+// étapes désignent une commande (« cible » : la démo, le parcours des
+// fonctionnalités) la met en évidence par un halo.
 
 import { Component } from 'preact';
 import { html } from './html.js';
@@ -9,6 +11,7 @@ import { trouver, ouverturesDe } from './reperes.js';
 import { gabarit } from '../donnees.js';
 import { variablesParcours, texteEtape, etatEtape } from '../parcours.js';
 import { DEMO } from '../etat.js';
+import { Fenetre } from './fenetre.js';
 
 // Variables des gabarits, mises en cache par année.
 export function variables(app) {
@@ -22,10 +25,14 @@ export const questions = app => lectures(app).filter(p => p.type === 'question')
 export const parcoursGuides = app => lectures(app).filter(p => p.type === 'parcours');
 export const lectureCourante = app => lectures(app).find(p => p.id === app.state.parcours) || null;
 
-// Étape en cours de la démo (null pour une question ou hors lecture).
+// Lecture qui met en évidence ses commandes (halo) : la démo générale, ou un
+// parcours dont une étape désigne une commande.
+export const avecReperes = p => !!p && (p.type === 'demo' || p.etapes.some(e => e.cible));
+// Étape en cours d'une lecture à repères (null pour une question, un parcours
+// sans repère ou hors lecture).
 export function etapeDeLaDemo(app) {
   const p = lectureCourante(app);
-  return p && p.type === 'demo' ? p.etapes[Math.min(app.state.etape || 0, p.etapes.length - 1)] : null;
+  return avecReperes(p) ? p.etapes[Math.min(app.state.etape || 0, p.etapes.length - 1)] : null;
 }
 // Fenêtre de la démo (« Explorer ») : elle ne masque pas la carte de lecture.
 // La fiche, panneau non modal, cohabite avec la carte (sous elle, à droite).
@@ -35,21 +42,23 @@ export const fenetreFlottante = app => !!(etapeDeLaDemo(app) && app.state.pannea
 // autres sont refermés. Vide hors de la démo.
 export function ouverturesDeLEtat(donnees, etat) {
   const p = etat.parcours && donnees.parcours && donnees.parcours.parcours.find(x => x.id === etat.parcours);
-  if (!p || p.type !== 'demo') return {};
+  if (!avecReperes(p)) return {};
   return ouverturesDe(p.etapes[Math.min(etat.etape || 0, p.etapes.length - 1)].cible);
 }
 
 export function allerEtape(app, parcours, i) {
   const e = etatEtape(app.props.modele, parcours, i, app.state);
-  app.setState({ ...e, ...(parcours.type === 'demo' ? ouverturesDeLEtat(app.props.donnees, e) : { menuPartager: false }), repereSuite: false, hoverNode: null, yOver: {}, z: 1, px: 0, py: 0 });
+  app.setState({ ...e, ...(avecReperes(parcours) ? ouverturesDeLEtat(app.props.donnees, e) : { menuPartager: false }), repereSuite: false, hoverNode: null, yOver: {}, z: 1, px: 0, py: 0 });
 }
-export function lancerDemo(app) {
-  const p = lectures(app).find(x => x.id === DEMO);
+// Lance une lecture de plusieurs étapes (démo générale ou parcours) depuis la
+// fenêtre « Parcours ».
+export function lancerLecture(app, p) {
   if (!p) return;
-  // volets dans l'état où le lecteur les avait laissés : la démo les ouvre et les referme, puis les rend
+  // volets dans l'état où le lecteur les avait laissés : la lecture les ouvre et les referme, puis les rend
   if (!app.state.parcours) app.voletsAvantDemo = { voletAffichage: app.state.voletAffichage, voletFiltres: app.state.voletFiltres };
   allerEtape(app, p, 0);
 }
+export const lancerDemo = app => lancerLecture(app, lectures(app).find(x => x.id === DEMO));
 // Étape précédente ou suivante de la lecture en cours (flèches du clavier).
 export function avancer(app, pas) {
   const p = lectureCourante(app);
@@ -61,15 +70,16 @@ export function avancer(app, pas) {
 }
 
 // Quitter la lecture en cours (bouton « × », « Terminer », Échap). Quitter la
-// démo referme ce qu'elle a ouvert (fenêtre, menu) et rend les volets comme ils
-// étaient ; une question ou un parcours laisse la vue affichée. Le focus
-// revient au bouton qui a lancé la démo (version 0.48.0).
+// démo (ou un parcours à repères) referme ce qu'elle a ouvert (fenêtre, menu)
+// et rend les volets comme ils étaient ; une question ou un autre parcours
+// laisse la vue affichée. Le focus revient au bouton « Parcours », qui a lancé
+// la lecture (version 0.48.0).
 export function quitterLecture(app) {
   const p = lectureCourante(app);
-  const demo = !!p && p.type === 'demo';
+  const demo = avecReperes(p);
   app.setState({ parcours: null, etape: 0, ...(!demo ? {} : { panneau: null, menuPartager: false, ...(app.voletsAvantDemo || { voletAffichage: false, voletFiltres: false }) }) },
     () => {
-      const ou = demo ? '.hf-demo-bouton' : null;
+      const ou = p && p.type !== 'question' ? '.hf-parcours-bouton' : null;
       const bouton = ou && document.querySelector(ou);
       const actif = document.activeElement;
       if (bouton && (!actif || actif === document.body || actif.closest('.hf-carte-parcours') || !actif.isConnected)) bouton.focus();
@@ -84,6 +94,7 @@ export function CarteParcours({ app }) {
   const texte = texteEtape(etape, v);
   const quitter = () => quitterLecture(app);
   const etiquette = question ? 'Question' : `${demo ? p.titre : 'Parcours · ' + p.titre} · étape ${i + 1} sur ${p.etapes.length}`;
+  // (la démo générale porte son propre titre, « Démo générale »)
   return html`<section class="hf-carte-parcours" aria-labelledby="hf-carte-parcours-titre" aria-live="polite">
     <div class="hf-carte-tete">
       <span class="type">${etiquette}</span>
@@ -95,7 +106,7 @@ export function CarteParcours({ app }) {
     ${etape.commande ? html`<p class="hf-commande"><strong>À essayer :</strong> ${gabarit(etape.commande, v)}</p>` : null}
     ${question
       ? html`<div class="hf-carte-actions">
-          <button type="button" class="hf-outil" onClick=${() => app.setState({ parcours: null, etape: 0, panneau: 'explorer' })}>Autres questions</button>
+          <button type="button" class="hf-outil" onClick=${() => app.setState({ parcours: null, etape: 0, panneau: 'explorer', ongletExplorer: 'questions' })}>Autres questions</button>
           <button type="button" class="hf-outil suivant" onClick=${quitter}>Fermer</button>
         </div>`
       : html`<div class="hf-carte-actions">
@@ -105,6 +116,38 @@ export function CarteParcours({ app }) {
             : html`<button type="button" class="hf-outil suivant" onClick=${quitter}>Terminer</button>`}
         </div>`}
   </section>`;
+}
+
+// Fenêtre « Parcours » (version 0.56.0) : choix de la démo générale, mise en
+// avant, ou d'un parcours thématique. Chaque ligne lance la lecture à sa
+// première étape ; la fenêtre se ferme (la fenêtre ouverte est celle de
+// l'étape).
+export function FenetreParcours({ app, fermer }) {
+  const liste = lectures(app).filter(p => p.type !== 'question');
+  const demo = liste.find(p => p.type === 'demo'), autres = liste.filter(p => p.type !== 'demo');
+  const ligne = (p, classe = '') => html`<li key=${p.id} class=${'hf-parcours-ligne' + classe}>
+    <button type="button" data-parcours=${p.id} onClick=${() => lancerLecture(app, p)}>
+      <span class="nom">${p.titre}</span><span class="etapes">${p.etapes.length} étapes</span>
+      <span class="resume">${p.resume}</span>
+    </button>
+  </li>`;
+  return html`<${Fenetre} titreId="hf-parcours-titre" classe="hf-fenetre-parcours" fermer=${fermer}>
+    <div class="tete">
+      <div class="tete-ligne">
+        <div>
+          <div class="nature"><span class="type">Lectures guidées · ${app.state.year}</span></div>
+          <h2 id="hf-parcours-titre">Parcours</h2>
+        </div>
+        <button type="button" class="hf-fermer" onClick=${fermer} aria-label="Fermer la fenêtre « Parcours »">×</button>
+      </div>
+      <p class="hf-perspective-note">Quelques vues commentées, de l’une à l’autre ; la carte de lecture se range à côté du diagramme, qui reste utilisable. Les flèches du clavier changent d’étape.</p>
+    </div>
+    <div class="corps">
+      ${demo ? html`<ul class="hf-parcours-liste" aria-label="Démo">${ligne(demo, ' demo')}</ul>` : null}
+      ${autres.length ? html`<h3 class="hf-parcours-rubrique" id="hf-parcours-themes">Parcours thématiques</h3>
+        <ul class="hf-parcours-liste" aria-labelledby="hf-parcours-themes">${autres.map(p => ligne(p))}</ul>` : null}
+    </div>
+  <//>`;
 }
 
 // Halo animé autour de la commande de l'étape, et flèche qui la désigne. Calque
@@ -128,9 +171,19 @@ export class Repere extends Component {
     // temps que la mise en page se stabilise (diagramme redessiné, bandeau ajouté).
     // Ensuite, le lecteur reste maître du défilement.
     if (this.vue !== el) { this.vue = el; this.depuis = performance.now(); }
-    if (performance.now() - this.depuis < 1500 && !el.closest('.hf-fenetre') && (r.bottom > bas - 8 || r.top < 0)) {
+    const boite = el.closest('.hf-fenetre');
+    if (performance.now() - this.depuis < 1500 && !boite && (r.bottom > bas - 8 || r.top < 0)) {
       scrollBy({ top: r.top - Math.min(120, bas / 3), behavior: 'auto' });
       r = el.getBoundingClientRect();
+    }
+    // commande dans une fenêtre ou dans la fiche qui défile (rubrique
+    // « Croissance annuelle moyenne », version 0.56.0) : la fenêtre défile
+    // jusqu'à elle, pendant le même délai
+    if (performance.now() - this.depuis < 1500 && boite) {
+      // sous l'en-tête collant de la fenêtre (titre de la fiche), s'il y en a un
+      const c = boite.getBoundingClientRect(), tete = boite.querySelector(':scope > .tete');
+      const haut = tete && getComputedStyle(tete).position === 'sticky' ? Math.min(tete.getBoundingClientRect().bottom, c.bottom - r.height) : c.top;
+      if (r.bottom > c.bottom - 4 || r.top < haut) { boite.scrollTop += r.top - haut - Math.max(4, (c.bottom - haut - r.height) / 3); r = el.getBoundingClientRect(); }
     }
     const x = Math.round(r.left) - 5, y = Math.round(r.top) - 5, w = Math.round(r.width) + 10, h = Math.round(r.height) + 10;
     const cle = [x, y, w, h, bas].join();
