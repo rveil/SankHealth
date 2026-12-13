@@ -28,7 +28,8 @@ test('classeur : onglets, totaux égaux au graphe, pour chaque périmètre et an
     const graphe = grapheDeLaVue(modele, etat).graphe;
     const feuilles = feuillesClasseur({ graphe, modele, donnees, annee, perimetre, graphePourAnnee: a => grapheDeLaVue(modele, etat, a).graphe, date: '2026-12-10' });
     const cas = `${perimetre} ${annee}`;
-    assert.deepEqual(feuilles.map(f => f.nom), NOMS_FEUILLES);
+    // vue ONDAM (version 0.65.0) : un onglet « ONDAM voté » en plus
+    assert.deepEqual(feuilles.map(f => f.nom), perimetre === 'ondam' ? [...NOMS_FEUILLES, 'ONDAM voté'] : NOMS_FEUILLES);
     for (const f of feuilles) for (const l of f.lignes) assert.equal(l.length, f.lignes[0].length, `${cas} ${f.nom} : lignes de même largeur`);
     const noeuds = feuilleDe(feuilles, 'Nœuds'), flux = feuilleDe(feuilles, 'Flux'), series = feuilleDe(feuilles, 'Séries');
     // montants : des nombres, pas des textes

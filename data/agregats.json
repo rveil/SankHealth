@@ -81,6 +81,26 @@
         "date_controle": "2026-12-11",
         "reference": "Tableau 1 « Réalisations dans le champ de l’ONDAM en 2021 », lignes « Soins de ville », « Établissements de santé », « Établissements et services médico-sociaux », « Dépenses relatives au Fonds d’intervention régional et soutien national à l’investissement », « Autres prises en charge », colonne « Constat 2021 », p. 72 du PDF. La ligne « Établissements et services médico-sociaux » regroupe les deux sous-objectifs personnes âgées et personnes handicapées. Extrait conservé dans sources/ccss/ccss-2022-09-ondam-extrait.txt."
       },
+      "ondam_initial": {
+        "valeurs": {"ondam": 225.4, "so_ville": 98.9, "so_etab": 92.9, "so_ms": 26.1, "so_fir": 3.8, "so_autres": 3.8},
+        "unite": "Md€",
+        "annee": 2021,
+        "statut": "officiel",
+        "source": "ccss_2022_09",
+        "date_controle": "2026-12-13",
+        "reference": "CCSS, rapport de septembre 2022, Tableau 1 « Réalisations dans le champ de l’ONDAM en 2021 », lignes « ONDAM TOTAL », « Soins de ville », « Établissements de santé », « Établissements et services médico-sociaux » (personnes âgées et personnes handicapées réunies, comme pour le réalisé), « Dépenses relatives au Fonds d’intervention régional et soutien national à l’investissement », « Autres prises en charge », colonne « ONDAM 2021 en LFSS 2021 », p. 72 du PDF. Extrait conservé dans sources/ccss/ccss-2022-09-ondam-extrait.txt.",
+        "note": "ONDAM initial : objectif fixé par la loi de financement de la sécurité sociale (LFSS) pour 2021, au champ de l’année tel que la Commission des comptes le présente en regard du constat. Les sous-objectifs, arrondis à 0,1 Md€, peuvent ne pas totaliser exactement l’ONDAM."
+      },
+      "ondam_rectifie": {
+        "valeurs": {"ondam": 238.8, "so_ville": 105, "so_etab": 95.5, "so_ms": 26.7, "so_fir": 4.3, "so_autres": 7.3},
+        "unite": "Md€",
+        "annee": 2021,
+        "statut": "officiel",
+        "source": "ccss_2022_09",
+        "date_controle": "2026-12-13",
+        "reference": "CCSS, rapport de septembre 2022, Tableau 1 « Réalisations dans le champ de l’ONDAM en 2021 », lignes « ONDAM TOTAL », « Soins de ville », « Établissements de santé », « Établissements et services médico-sociaux » (personnes âgées et personnes handicapées réunies, comme pour le réalisé), « Dépenses relatives au Fonds d’intervention régional et soutien national à l’investissement », « Autres prises en charge », colonne « ONDAM 2021 en LFSS 2022 », p. 72 du PDF. Extrait conservé dans sources/ccss/ccss-2022-09-ondam-extrait.txt.",
+        "note": "ONDAM rectifié : objectif fixé par la LFSS pour 2022, qui le rectifie, au champ de l’année tel que la Commission des comptes le présente en regard du constat. Les sous-objectifs, arrondis à 0,1 Md€, peuvent ne pas totaliser exactement l’ONDAM."
+      },
       "ij": {
         "valeur": 13.845,
         "unite": "Md€",
@@ -170,6 +190,26 @@
         "date_controle": "2026-12-11",
         "reference": "Tableau 1 « Réalisations dans le champ de l’ONDAM en 2022 », lignes « Soins de ville », « Établissements de santé », « Établissements et services médico-sociaux », « Dépenses relatives au Fonds d’intervention régional et soutien national à l’investissement », « Autres prises en charge », colonne « Constat 2022 », p. 77 du PDF. La ligne « Établissements et services médico-sociaux » regroupe les deux sous-objectifs personnes âgées et personnes handicapées. Extrait conservé dans sources/ccss/ccss-2023-09-ondam-extrait.txt."
       },
+      "ondam_initial": {
+        "valeurs": {"ondam": 236.8, "so_ville": 102.5, "so_etab": 95.2, "so_ms": 27.6, "so_fir": 6, "so_autres": 5.5},
+        "unite": "Md€",
+        "annee": 2022,
+        "statut": "officiel",
+        "source": "ccss_2023_09",
+        "date_controle": "2026-12-13",
+        "reference": "CCSS, rapport de septembre 2023, Tableau 1 « Réalisations dans le champ de l’ONDAM en 2022 », lignes « ONDAM TOTAL », « Soins de ville », « Établissements de santé », « Établissements et services médico-sociaux » (personnes âgées et personnes handicapées réunies, comme pour le réalisé), « Dépenses relatives au Fonds d’intervention régional et soutien national à l’investissement », « Autres prises en charge », colonne « ONDAM 2022 en LFSS 2022 », p. 77 du PDF. Extrait conservé dans sources/ccss/ccss-2023-09-ondam-extrait.txt.",
+        "note": "ONDAM initial : objectif fixé par la loi de financement de la sécurité sociale (LFSS) pour 2022, au champ de l’année tel que la Commission des comptes le présente en regard du constat. Les sous-objectifs, arrondis à 0,1 Md€, peuvent ne pas totaliser exactement l’ONDAM."
+      },
+      "ondam_rectifie": {
+        "valeurs": {"ondam": 247, "so_ville": 107.2, "so_etab": 98.2, "so_ms": 28.4, "so_fir": 6.3, "so_autres": 6.8},
+        "unite": "Md€",
+        "annee": 2022,
+        "statut": "officiel",
+        "source": "ccss_2023_09",
+        "date_controle": "2026-12-13",
+        "reference": "CCSS, rapport de septembre 2023, Tableau 1 « Réalisations dans le champ de l’ONDAM en 2022 », lignes « ONDAM TOTAL », « Soins de ville », « Établissements de santé », « Établissements et services médico-sociaux » (personnes âgées et personnes handicapées réunies, comme pour le réalisé), « Dépenses relatives au Fonds d’intervention régional et soutien national à l’investissement », « Autres prises en charge », colonne « ONDAM 2022 en LFSS 2023 », p. 77 du PDF. Extrait conservé dans sources/ccss/ccss-2023-09-ondam-extrait.txt.",
+        "note": "ONDAM rectifié : objectif fixé par la LFSS pour 2023, qui le rectifie, au champ de l’année tel que la Commission des comptes le présente en regard du constat. Les sous-objectifs, arrondis à 0,1 Md€, peuvent ne pas totaliser exactement l’ONDAM."
+      },
       "ij": {
         "valeur": 14.969,
         "unite": "Md€",
@@ -253,6 +293,26 @@
         "date_controle": "2026-12-11",
         "reference": "Tableau 1 « Réalisations dans le champ de l’ONDAM en 2023 », lignes « Soins de ville », « Établissements de santé », « Établissements et services médico-sociaux », « Dépenses relatives au Fonds d’intervention régional et soutien national à l’investissement », « Autres prises en charge », colonne « Constat 2023, septembre 2024 », p. 63 du PDF. La ligne « Établissements et services médico-sociaux » regroupe les deux sous-objectifs personnes âgées et personnes handicapées. Extrait conservé dans sources/ccss/ccss-2024-10-ondam-extrait.txt."
       },
+      "ondam_initial": {
+        "valeurs": {"ondam": 244.1, "so_ville": 103.9, "so_etab": 100.7, "so_ms": 30, "so_fir": 6.1, "so_autres": 3.4},
+        "unite": "Md€",
+        "annee": 2023,
+        "statut": "officiel",
+        "source": "ccss_2024_10",
+        "date_controle": "2026-12-13",
+        "reference": "CCSS, rapport d’octobre 2024, Tableau 1 « Réalisations dans le champ de l’ONDAM en 2023 », lignes « ONDAM TOTAL », « Soins de ville », « Établissements de santé », « Établissements et services médico-sociaux » (personnes âgées et personnes handicapées réunies, comme pour le réalisé), « Dépenses relatives au Fonds d’intervention régional et soutien national à l’investissement », « Autres prises en charge », colonne « ONDAM 2023 en LFSS 2023 », p. 63 du PDF. Extrait conservé dans sources/ccss/ccss-2024-10-ondam-extrait.txt.",
+        "note": "ONDAM initial : objectif fixé par la loi de financement de la sécurité sociale (LFSS) pour 2023, au champ de l’année tel que la Commission des comptes le présente en regard du constat. Les sous-objectifs, arrondis à 0,1 Md€, peuvent ne pas totaliser exactement l’ONDAM."
+      },
+      "ondam_rectifie": {
+        "valeurs": {"ondam": 247.6, "so_ville": 105, "so_etab": 102.5, "so_ms": 30.2, "so_fir": 6.5, "so_autres": 3.4},
+        "unite": "Md€",
+        "annee": 2023,
+        "statut": "officiel",
+        "source": "ccss_2024_10",
+        "date_controle": "2026-12-13",
+        "reference": "CCSS, rapport d’octobre 2024, Tableau 1 « Réalisations dans le champ de l’ONDAM en 2023 », lignes « ONDAM TOTAL », « Soins de ville », « Établissements de santé », « Établissements et services médico-sociaux » (personnes âgées et personnes handicapées réunies, comme pour le réalisé), « Dépenses relatives au Fonds d’intervention régional et soutien national à l’investissement », « Autres prises en charge », colonne « ONDAM 2023 en LFSS 2024 », p. 63 du PDF. Extrait conservé dans sources/ccss/ccss-2024-10-ondam-extrait.txt.",
+        "note": "ONDAM rectifié : objectif fixé par la LFSS pour 2024, qui le rectifie, au champ de l’année tel que la Commission des comptes le présente en regard du constat. Les sous-objectifs, arrondis à 0,1 Md€, peuvent ne pas totaliser exactement l’ONDAM."
+      },
       "ij": {
         "valeur": 15.811,
         "unite": "Md€",
@@ -329,6 +389,26 @@
         "source": "ccss_2025_10",
         "date_controle": "2026-12-11",
         "reference": "Tableau 1 « Réalisation dans le champ de l’ONDAM en 2024 », lignes « Soins de ville », « Établissements de santé », « Établissements et services médico-sociaux », « Dépenses relatives au Fonds d’intervention régional et soutien national à l’investissement », « Autres prises en charge », colonne « Constat 2024 octobre 2025 », p. 73 du PDF. La ligne « Établissements et services médico-sociaux » regroupe les deux sous-objectifs personnes âgées et personnes handicapées. Extrait conservé dans sources/ccss/ccss-2025-10-ondam-extrait.txt."
+      },
+      "ondam_initial": {
+        "valeurs": {"ondam": 254.9, "so_ville": 108.4, "so_etab": 105.3, "so_ms": 31.5, "so_fir": 6.5, "so_autres": 3.3},
+        "unite": "Md€",
+        "annee": 2024,
+        "statut": "officiel",
+        "source": "ccss_2025_10",
+        "date_controle": "2026-12-13",
+        "reference": "CCSS, rapport d’octobre 2025, Tableau 1 « Réalisation dans le champ de l’ONDAM en 2024 », lignes « ONDAM TOTAL », « Soins de ville », « Établissements de santé », « Établissements et services médico-sociaux » (personnes âgées et personnes handicapées réunies, comme pour le réalisé), « Dépenses relatives au Fonds d’intervention régional et soutien national à l’investissement », « Autres prises en charge », colonne « ONDAM 2024 en LFSS 2024 », p. 73 du PDF. Extrait conservé dans sources/ccss/ccss-2025-10-ondam-extrait.txt.",
+        "note": "ONDAM initial : objectif fixé par la loi de financement de la sécurité sociale (LFSS) pour 2024, au champ de l’année tel que la Commission des comptes le présente en regard du constat. Les sous-objectifs, arrondis à 0,1 Md€, peuvent ne pas totaliser exactement l’ONDAM."
+      },
+      "ondam_rectifie": {
+        "valeurs": {"ondam": 256.9, "so_ville": 110.1, "so_etab": 105.6, "so_ms": 31.3, "so_fir": 6.7, "so_autres": 3.2},
+        "unite": "Md€",
+        "annee": 2024,
+        "statut": "officiel",
+        "source": "ccss_2025_10",
+        "date_controle": "2026-12-13",
+        "reference": "CCSS, rapport d’octobre 2025, Tableau 1 « Réalisation dans le champ de l’ONDAM en 2024 », lignes « ONDAM TOTAL », « Soins de ville », « Établissements de santé », « Établissements et services médico-sociaux » (personnes âgées et personnes handicapées réunies, comme pour le réalisé), « Dépenses relatives au Fonds d’intervention régional et soutien national à l’investissement », « Autres prises en charge », colonne « ONDAM 2024 en LFSS 2025 », p. 73 du PDF. Extrait conservé dans sources/ccss/ccss-2025-10-ondam-extrait.txt.",
+        "note": "ONDAM rectifié : objectif fixé par la LFSS pour 2025, qui le rectifie, au champ de l’année tel que la Commission des comptes le présente en regard du constat. Les sous-objectifs, arrondis à 0,1 Md€, peuvent ne pas totaliser exactement l’ONDAM."
       },
       "ij": {
         "valeur": 17.083,
@@ -413,6 +493,26 @@
         "source": "ccss_2026_10",
         "date_controle": "2026-12-11",
         "reference": "Tableau 3 « Réalisation dans le champ de l’ONDAM en 2025 », lignes « Soins de ville », « Établissements de santé », « Établissements et services médico-sociaux », « Dépenses relatives au Fonds d’intervention régional et soutien national à l’investissement », « Autres prises en charge », colonne « Constat 2025 en septembre 2026 », p. 79 du PDF. La ligne « Établissements et services médico-sociaux » regroupe les deux sous-objectifs personnes âgées et personnes handicapées. Extrait conservé dans sources/ccss/ccss-2026-10-ondam-extrait.txt."
+      },
+      "ondam_initial": {
+        "valeurs": {"ondam": 265.9, "so_ville": 113.2, "so_etab": 109.6, "so_ms": 33.4, "so_fir": 6.3, "so_autres": 3.4},
+        "unite": "Md€",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "ccss_2026_10",
+        "date_controle": "2026-12-13",
+        "reference": "CCSS, rapport d’octobre 2026, Tableau 3 « Réalisation dans le champ de l’ONDAM en 2025 », lignes « ONDAM TOTAL », « Soins de ville », « Établissements de santé », « Établissements et services médico-sociaux » (personnes âgées et personnes handicapées réunies, comme pour le réalisé), « Dépenses relatives au Fonds d’intervention régional et soutien national à l’investissement », « Autres prises en charge », colonne « Objectifs 2025 en LFSS pour 2025 », p. 79 du PDF. Extrait conservé dans sources/ccss/ccss-2026-10-ondam-extrait.txt.",
+        "note": "ONDAM initial : objectif fixé par la loi de financement de la sécurité sociale (LFSS) pour 2025, au champ de l’année tel que la Commission des comptes le présente en regard du constat. Les sous-objectifs, arrondis à 0,1 Md€, peuvent ne pas totaliser exactement l’ONDAM."
+      },
+      "ondam_rectifie": {
+        "valeurs": {"ondam": 265.9, "so_ville": 113.9, "so_etab": 109.5, "so_ms": 33, "so_fir": 6.1, "so_autres": 3.3},
+        "unite": "Md€",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "ccss_2026_10",
+        "date_controle": "2026-12-13",
+        "reference": "CCSS, rapport d’octobre 2026, Tableau 3 « Réalisation dans le champ de l’ONDAM en 2025 », lignes « ONDAM TOTAL », « Soins de ville », « Établissements de santé », « Établissements et services médico-sociaux » (personnes âgées et personnes handicapées réunies, comme pour le réalisé), « Dépenses relatives au Fonds d’intervention régional et soutien national à l’investissement », « Autres prises en charge », colonne « Objectifs 2025 en LFSS pour 2026 », p. 79 du PDF. Extrait conservé dans sources/ccss/ccss-2026-10-ondam-extrait.txt.",
+        "note": "ONDAM rectifié : objectif fixé par la LFSS pour 2026, qui le rectifie, au champ de l’année tel que la Commission des comptes le présente en regard du constat. Les sous-objectifs, arrondis à 0,1 Md€, peuvent ne pas totaliser exactement l’ONDAM."
       },
       "ij": {
         "valeur": 17.913,

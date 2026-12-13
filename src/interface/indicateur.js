@@ -18,6 +18,8 @@ import {
   messageInternational, messagesDeciles, messageBalance, groupesPathologies, bullesPathologies,
 } from '../contexte.js';
 import { tuilePathologies, rapprochement, SOURCES as SOURCES_PATHOLOGIES } from '../pathologies-vue.js';
+import { serieOndamVote } from '../ondam-vote.js';
+import { SerieOndamVote } from './ondam-vote.js';
 import {
   SchemaEmboitement, GraphiqueCsbm, TreemapDepenses, BarresPays, GraphiquesDeciles, GraphiqueBalance, GraphiqueRapprochement,
   TreemapPathologies, BullesPathologies,
@@ -45,6 +47,8 @@ export function contenuIndicateur(app, tuile) {
       c.graphique = depensesPubliques(M, D, S.year); if (c.graphique) c.sources.push(...c.graphique.sources);
       // évolution entre constats, avec le taux officiel à périmètre constant (version 0.47.2)
       c.evolution = evolutionOndam(D, S.year); if (c.evolution) c.sources.push(...c.evolution.sources);
+      // ONDAM voté, rectifié et réalisé, toutes les années (version 0.65.0)
+      c.vote = serieOndamVote(D); c.sources.push(...c.vote.flatMap(v => v.sources));
     }
     if (tuile === 'dcsi') { c.graphique = comparaisonInternationale(D); if (c.graphique) c.sources.push(...c.graphique.sources); }
   } else if (tuile === 'pathologies') {
@@ -138,6 +142,7 @@ export function FenetreIndicateur({ app, fermer }) {
           <div><div class="rubrique">Comprend</div><ul>${t.comprend.map(x => html`<li key=${x}>${x}</li>`)}</ul></div>
           <div><div class="rubrique">Ne comprend pas</div><ul>${t.ne_comprend_pas.map(x => html`<li key=${x}>${x}</li>`)}</ul></div>
         </div>
+        ${c.vote && c.vote.length ? html`<${SerieOndamVote} serie=${c.vote} annee=${S.year} textes=${app.props.donnees.textes.ondam_vote} />` : null}
         ${graphique}
         ${c.emboitement ? html`<${SchemaEmboitement} e=${c.emboitement} textes=${c.schema} message=${messageEmboitement(c.emboitement)} />` : null}
         ${t.licence ? html`<p class="hf-graphique-note hf-licence">${t.licence}</p>` : null}
