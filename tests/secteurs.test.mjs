@@ -14,7 +14,7 @@ import { comparer } from '../src/comparaison.js';
 import { lignesCsv } from '../src/export-csv.js';
 import { etatZoom, etatSecteurs, etatRemonter, etatClicVide, etatModes, cheminDe, zoomUtile, VUE_ENSEMBLE } from '../src/navigation.js';
 import {
-  construire, calculer, page, ligneTrouvee, TABLEAU2, TABLEAU5, TABLEAU1_SPE, TABLEAU1_MG, TABLEAU4_MG, TEXTES, F11, F12, SECTEURS, HONORAIRES, EFFECTIFS,
+  construire, calculer, page, ligneTrouvee, remboursements, partComplementaires, anneesDamir, controleDamir, TEXTES_OC, TABLEAU2, TABLEAU5, TABLEAU1_SPE, TABLEAU1_MG, TABLEAU4_MG, TEXTES, F11, F12, SECTEURS, HONORAIRES, EFFECTIFS,
 } from '../outils/importer-secteurs.mjs';
 import { SAUT, demarrer, ouvrir, dessinAJour } from './navigateur.mjs';
 import { ligneSources } from '../src/sources-methodes.js';
@@ -200,6 +200,49 @@ test('financement propre des membres : tiré de leurs dépassements ; la somme d
   assert.ok(Math.abs(pt.gyneco.valeur - part(f('spec_gynecologie'))) < 1e-5, 'écart : gynécologie');
   assert.ok(Math.abs(pt.radio.valeur - part(f('spec_radiotherapie'))) < 1e-5, 'écart : radiothérapie');
   assert.ok(Math.abs(pt.ensemble.valeur - part(ms)) < 1e-5, 'écart : ensemble');
+});
+
+test('Open DAMIR (version 0.58.0) : taux de remboursement par spécialité ; part des complémentaires en ville ; part de la Sécurité sociale des membres', () => {
+  const S = donnees.secteurs;
+  const R = remboursements(), P = partComplementaires(R), mesurees = anneesDamir();
+  assert.ok([2021, 2024, 2025].every(a => mesurees.includes(a)), `années mesurées : ${mesurees}`);
+  // agrégats dans le dépôt, décrits avec leur script
+  const lz = lireTexte('sources/open-damir/LISEZMOI.md');
+  for (const a of mesurees) assert.ok(lz.includes(`specialites-${a}.tsv`), `LISEZMOI : specialites-${a}.tsv`);
+  // relevés des fiches 4 et 12 retrouvés sur leur page
+  for (const [k, x] of Object.entries(TEXTES_OC)) assert.ok(x.motif.test(page(lireTexte(x.fichier), x.page)), `texte : ${k}`);
+  // taux : bornés, enregistrés pour les membres mesurés seulement (ni radiothérapie, ni chirurgie orthopédique)
+  for (const [id, n] of Object.entries(S.noeuds)) {
+    if (['spec_radiotherapie', 'spec_orthopedie'].includes(id)) { assert.equal(n.remboursement, undefined, id); continue; }
+    assert.equal(n.remboursement.length, ANNEES.length, id);
+    for (const r of n.remboursement) {
+      assert.ok(r.valeurs.taux_securite_sociale > 0.6 && r.valeurs.taux_securite_sociale < 1, `${id} ${r.annee}`);
+      assert.ok(r.valeurs.part_exoneree > 0 && r.valeurs.part_exoneree < 1, `${id} ${r.annee}`);
+      assert.equal(r.statut, mesurees.includes(r.annee) ? 'calcule' : 'estime', `${id} ${r.annee}`);
+    }
+  }
+  // contrôle Open DAMIR / DREES (2025) : signalés la cardiologie et la chirurgie orthopédique
+  const c = controleDamir(R);
+  assert.deepEqual(Object.keys(c).filter(id => c[id] < 0.8 || c[id] > 1.2).sort(), ['spec_cardiologie', 'spec_orthopedie']);
+  // part des complémentaires : 2025 = (2 349 − 1 300) ÷ 2 100
+  assert.ok(Math.abs(P[2025].part - (2.348515 - 1.3) / 2.1) < 1e-9, `${P[2025].part}`);
+  for (const a of ANNEES) assert.ok(P[a].part > 0.4 && P[a].part < 0.6, `${a} : ${P[a].part}`);
+  // appliquée : chaque année, complémentaires et ménages paient chacun leur part des dépassements, base positive
+  for (const y of ANNEES) {
+    const d = M.NIVEAUX.membresAnnee('ms', y);
+    const membres = [...d.membres, ...(d.autres ? [d.autres] : [])];
+    const fp = membres.reduce((r, m) => { for (const [k, x] of Object.entries(m.financement)) r[k] = (r[k] || 0) + x; return r; }, {});
+    const dep = membres.reduce((x, m) => x + SE.ventilation(m.id, y).depassements.s1 + SE.ventilation(m.id, y).depassements.s2o + SE.ventilation(m.id, y).depassements.s2n, 0);
+    const a = S.depassements_complementaires.ms.find(r => r.annee === y).valeur;
+    assert.ok(fp.amc - a * dep > 0 && fp.menages - (1 - a) * dep > 0, `${y} : base des complémentaires ou des ménages négative`);
+  }
+  // part de la Sécurité sociale des membres : suit le taux mesuré (cardiologie > ophtalmologie) ;
+  // radiothérapie et chirurgie orthopédique : celle de l'offreur hors dépassements
+  const d = M.NIVEAUX.membresAnnee('ms', 2025), f = id => d.membres.find(m => m.id === id);
+  const ss = id => { const m = f(id), v = SE.ventilation(id, 2025); return m.financement.amo / (m.valeur - SECTEURS.reduce((x, k) => x + v.depassements[k], 0)); };
+  assert.ok(ss('spec_cardiologie') > ss('spec_radiotherapie') && ss('spec_radiotherapie') > ss('spec_ophtalmologie'));
+  assert.ok(Math.abs(ss('spec_radiotherapie') - ss('spec_orthopedie')) < 1e-9);
+  assert.ok(f('spec_ophtalmologie').methode.includes('Open DAMIR') && f('spec_radiotherapie').methode.includes('faute de mesure'));
 });
 
 test('généralistes : part du secteur 2 de 2021 recalée sur la DREES par le rapport de 2024, interpolée jusqu’en 2024', () => {

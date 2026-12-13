@@ -20,6 +20,14 @@ Tous les fichiers ont été téléchargés le 7 décembre 2026 sur le site de la
 - pages extraites : 1 (tableau 1 : soins courants des spécialistes, 2015 à 2025) et 3 (tableau 2 : décomposition par spécialité et par secteur conventionnel en 2025) ; ajoutées le 12 décembre 2026 (médecins par secteur conventionnel, `docs/lots/medecins-secteurs.md`) : 2 (texte : parts du secteur 1 et du secteur 2 Optam en 2021 et en 2025), 4 (graphique 2, texte sur la prise en charge des cotisations réservée au secteur 1, tableau 3 : contrats et assimilés), 5 (graphique 3 : structure de la dépense par secteur ; texte : dépassements, part du secteur 2 en 2021 et en 2025), 6 (tableau 4 : effectifs ; graphique 4 : part des dépassements par secteur) et 7 (tableau 5 : part des dépassements dans les honoraires par spécialité et par secteur ; tableau 6 : financement, 2025) ; même PDF, même empreinte, relu le 12 décembre 2026 ;
 - empreinte SHA-256 de l'extrait : `97396f16b3464fbf103af0b493df7b77beab85e639aa6f2ae0e221df9a81acdc` (avant l'ajout des pages 2 et 4 à 7 : `85681a73846a6a35dcd9f1510abf2bde692906339890c891b4bee509a852c4ef`) (contrôlée par `tests/organismes.test.mjs`).
 
+## `cns-2026-fiche04-extrait.txt` (version 0.58.0)
+
+- publication : Les dépenses de santé en 2025 (comptes de la santé, édition 2026), fiche 4 « Le financement de la dépense courante de santé au sens international » ;
+- adresse : https://drees.solidarites-sante.gouv.fr/sites/default/files/2026-09/CNS2026%20-%20Fiche%2004%20-%20Le%20financement%20de%20la%20d%C3%A9pense%20courante%20de%20sant%C3%A9%20au%20sens%20international.pdf ; PDF obtenu le 13 décembre 2026 par l'outil de lecture de pages web (une requête directe reçoit une page de contrôle anti-robot du site) ;
+- empreinte SHA-256 du PDF téléchargé : `daa3233a4b344d5e9b3a7d96d416fecfd74df4ad6e1cda0b5d382d18deec22ba` (8 pages) ;
+- pages extraites : 5 (texte : reste à charge après assurance maladie obligatoire, dépassements des spécialistes en ville et en clinique) et 6 (graphique 4 : décomposition de la dépense non prise en charge par les administrations publiques en 2025, par poste ; ligne « Soins de médecins spécialistes » : ticket modérateur 1,3, dépassements 2,1, total 3,8 Md€) ; sert, avec le tableau 6 de la fiche 12 (complémentaires et ménages), à la part des dépassements des spécialistes payée par les complémentaires en ville (`outils/importer-secteurs.mjs`, `data/secteurs.json`) ;
+- empreinte SHA-256 de l'extrait : `b44ef31236bd4bf2c9eab249ac4073ba56c19cb9fc6228463ca6f5a9eef48fbd`.
+
 ## `cns-2025-fiche04-extrait.txt`
 
 - publication : Les dépenses de santé en 2024 (comptes de la santé, édition 2025), fiche 4 « Les soins des médecins généralistes » ;

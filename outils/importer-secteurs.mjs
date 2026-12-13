@@ -27,6 +27,13 @@
 //     secteur 2 des généralistes, imagerie (radiologues et médecins
 //     nucléaires), effectifs par secteur.
 //
+//   - Open DAMIR (version 0.58.0 ; sources/open-damir/specialites-AAAA.tsv) :
+//     taux de remboursement de la Sécurité sociale par spécialité ; évolution
+//     du ticket modérateur et des dépassements des spécialistes ;
+//   - fiche 4 de la même édition (graphique 4) et tableau 6 de la fiche 12 :
+//     part des dépassements des spécialistes payée par les complémentaires en
+//     ville.
+//
 // `node outils/importer-secteurs.mjs` affiche les contrôles ;
 // `--ecrire` écrit data/secteurs.json.
 
@@ -264,9 +271,21 @@ export function damir(L, a, codes, { groupes = ['ville'], statuts = ['1'] } = {}
   }
   return r;
 }
+// années dont les agrégats Open DAMIR sont dans le dépôt ; les autres sont
+// interpolées entre les années mesurées qui les encadrent (statut estimé)
+export const anneesDamir = () => ANNEES.filter(a => fs.existsSync(path.join(RACINE, DAMIR(a))));
+// contrôle : dépense des cabinets libéraux d'Open DAMIR rapportée à celle de la
+// DREES (fiche 12, tableau 2, 2025, trois secteurs) ; hors de [0,8 ; 1,2],
+// la spécialité est signalée (note de méthode, point d'écart)
+export function controleDamir(R = remboursements()) {
+  const r = {};
+  for (const id of Object.keys(CODES_DAMIR)) if (TABLEAU2[id]) r[id] = R[id][2025].depense / 1e6 / (TABLEAU2[id].v[0] + TABLEAU2[id].v[1] + TABLEAU2[id].v[2]);
+  return r;
+}
 export function remboursements() {
   const res = {};
-  for (const a of ANNEES) {
+  const mesurees = anneesDamir();
+  for (const a of mesurees) {
     const L = lireDamir(a);
     for (const [id, codes] of Object.entries(CODES_DAMIR)) {
       const x = damir(L, a, codes);
@@ -278,6 +297,12 @@ export function remboursements() {
     const spe = [...new Set(Object.entries(CODES_DAMIR).filter(([id]) => id !== 'imagerie' && !id.startsWith('mg')).flatMap(([, c]) => c))].filter(c => c !== '6');
     const x = damir(L, a, spe, { groupes: ['ville', 'cds'] });
     (res.ensemble_spe = res.ensemble_spe || {})[a] = { ...x, reste: x.base - x.securite_sociale };
+  }
+  for (const a of ANNEES.filter(a => !mesurees.includes(a))) {
+    const av = Math.max(...mesurees.filter(b => b < a)), ap = Math.min(...mesurees.filter(b => b > a));
+    if (!isFinite(av) || !isFinite(ap)) throw new Error(`Open DAMIR : ${a} ni mesurée ni encadrée`);
+    const t = (a - av) / (ap - av);
+    for (const id of Object.keys(res)) res[id][a] = { ...Object.fromEntries(Object.keys(res[id][av]).map(k => [k, res[id][av][k] + t * (res[id][ap][k] - res[id][av][k])])), interpolee: [av, ap] };
   }
   return res;
 }
@@ -475,13 +500,15 @@ function construireBrut() {
   // taux de remboursement de la Sécurité sociale (Open DAMIR, version 0.58.0)
   const R = remboursements();
   for (const [id, codes] of Object.entries(CODES_DAMIR)) {
-    if (!noeuds[id]) continue;
+    // spécialité approchée (chirurgie orthopédique : toute la chirurgie, deux
+    // fois le montant de la DREES) : taux non appliqué, part de l'offreur
+    if (!noeuds[id] || APPROCHES[id]) continue;
     noeuds[id].remboursement = ANNEES.map(a => ({
       valeurs: { taux_securite_sociale: arrondi(R[id][a].taux_securite_sociale), part_exoneree: arrondi(R[id][a].part_exoneree) },
-      unite: 'part', annee: a, statut: APPROCHES[id] ? 'estime' : 'calcule', source: 'open_damir',
-      reference: `Open DAMIR, fichiers mensuels de ${a} (mois de traitement), soins de ${a} ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité${codes.length > 1 ? 's' : ''} ${codes.join(', ')} (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-${a}.tsv (voir LISEZMOI).`,
+      unite: 'part', annee: a, statut: R[id][a].interpolee ? 'estime' : 'calcule', source: 'open_damir',
+      reference: R[id][a].interpolee ? `Open DAMIR, interpolation entre ${R[id][a].interpolee.join(' et ')} (agrégats conservés dans sources/open-damir/specialites-AAAA.tsv, voir LISEZMOI) ; spécialité${codes.length > 1 ? 's' : ''} ${codes.join(', ')} (PSE_SPE_SNDS).` : `Open DAMIR, fichiers mensuels de ${a} (mois de traitement), soins de ${a} ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité${codes.length > 1 ? 's' : ''} ${codes.join(', ')} (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-${a}.tsv (voir LISEZMOI).`,
       date_controle: DATE_DAMIR,
-      methode: `Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %.${APPROCHES[id] ? ` Spécialité approchée par ${APPROCHES[id]}.` : ''}${id.startsWith('mg') ? ' Open DAMIR ne distingue pas les médecins à expertise particulière : même taux pour les deux types.' : ''}`,
+      methode: `${R[id][a].interpolee ? `Interpolation linéaire entre ${R[id][a].interpolee.join(' et ')}, années mesurées les plus proches. ` : ''}Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %.${id.startsWith('mg') ? ' Open DAMIR ne distingue pas les médecins à expertise particulière : même taux pour les deux types.' : ''}`,
     }));
   }
   const P = partComplementaires(R);

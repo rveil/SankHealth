@@ -17,7 +17,8 @@
 //     somme de ses membres, « Autres » compris ;
 //   - financeurs : les dépassements d'honoraires de chaque secteur (part des
 //     dépassements dans son montant) sont payés par les complémentaires et
-//     les ménages, au prorata de leur financement du membre ; la prise en
+//     les ménages, selon la part des complémentaires en ville (spécialistes,
+//     version 0.58.0) ou au prorata de leur financement du membre ; la prise en
 //     charge des cotisations (Sécurité sociale) va au seul secteur 1 ; le
 //     reste du financement de chaque financeur (sa « base », dépassements et
 //     cotisations retirés) est partagé entre les secteurs au prorata de leur
@@ -105,7 +106,10 @@ export function creerSecteurs(donnees, M) {
 
   const enregistrement = (liste, annee) => (liste || []).find(e => e.annee === +annee) || null;
 
-  // Financement propre des membres d'un offreur ventilé (version 0.57.0) :
+  // Financement propre des membres d'un offreur ventilé (version 0.57.0 ;
+  // version 0.58.0 : part de la Sécurité sociale selon le taux de
+  // remboursement mesuré dans Open DAMIR, dépassements partagés selon la part
+  // des complémentaires en ville ; voir le corps de la fonction) :
   // chaque membre (spécialité, imagerie, « Autres », généralistes hors MEP et
   // MEP) reçoit sa répartition entre financeurs, tirée de ses dépassements,
   // au lieu de celle de l'offreur. Dépassements du membre : somme, sur les

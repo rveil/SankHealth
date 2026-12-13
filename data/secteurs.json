@@ -146,7 +146,59 @@
         "reference": "DREES, Les dépenses de santé en 2025 (édition 2026), fiche 12 « Les soins des médecins spécialistes » : tableau 2 (p. 3 du PDF de la fiche), tableau 5 (p. 7), tableau 1 (p. 1), graphique 3 (p. 5), texte (p. 2, 4 et 5). Extrait conservé dans sources/drees-fiches/cns-2026-fiche12-extrait.txt.",
         "date_controle": "2026-12-12",
         "methode": "Prise en charge des cotisations par l’Assurance maladie rapportée à la dépense (tableau 1 de la fiche), diminuée de la part des centres de santé (10 % de leur dépense, au poids de 2025), attribuée au seul secteur 1."
-      }
+      },
+      "remboursement": [
+        {
+          "valeurs": {"taux_securite_sociale": 0.765033, "part_exoneree": 0.204659},
+          "unite": "part",
+          "annee": 2021,
+          "statut": "calcule",
+          "source": "open_damir",
+          "reference": "Open DAMIR, fichiers mensuels de 2021 (mois de traitement), soins de 2021 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 15 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2021.tsv (voir LISEZMOI).",
+          "date_controle": "2026-12-13",
+          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+        },
+        {
+          "valeurs": {"taux_securite_sociale": 0.762759, "part_exoneree": 0.211224},
+          "unite": "part",
+          "annee": 2022,
+          "statut": "estime",
+          "source": "open_damir",
+          "reference": "Open DAMIR, interpolation entre 2021 et 2024 (agrégats conservés dans sources/open-damir/specialites-AAAA.tsv, voir LISEZMOI) ; spécialité 15 (PSE_SPE_SNDS).",
+          "date_controle": "2026-12-13",
+          "methode": "Interpolation linéaire entre 2021 et 2024, années mesurées les plus proches. Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+        },
+        {
+          "valeurs": {"taux_securite_sociale": 0.760485, "part_exoneree": 0.21779},
+          "unite": "part",
+          "annee": 2023,
+          "statut": "estime",
+          "source": "open_damir",
+          "reference": "Open DAMIR, interpolation entre 2021 et 2024 (agrégats conservés dans sources/open-damir/specialites-AAAA.tsv, voir LISEZMOI) ; spécialité 15 (PSE_SPE_SNDS).",
+          "date_controle": "2026-12-13",
+          "methode": "Interpolation linéaire entre 2021 et 2024, années mesurées les plus proches. Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+        },
+        {
+          "valeurs": {"taux_securite_sociale": 0.758211, "part_exoneree": 0.224356},
+          "unite": "part",
+          "annee": 2024,
+          "statut": "calcule",
+          "source": "open_damir",
+          "reference": "Open DAMIR, fichiers mensuels de 2024 (mois de traitement), soins de 2024 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 15 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2024.tsv (voir LISEZMOI).",
+          "date_controle": "2026-12-13",
+          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+        },
+        {
+          "valeurs": {"taux_securite_sociale": 0.752762, "part_exoneree": 0.227745},
+          "unite": "part",
+          "annee": 2025,
+          "statut": "calcule",
+          "source": "open_damir",
+          "reference": "Open DAMIR, fichiers mensuels de 2025 (mois de traitement), soins de 2025 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 15 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2025.tsv (voir LISEZMOI).",
+          "date_controle": "2026-12-13",
+          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+        }
+      ]
     },
     "spec_cardiologie": {
       "parts": [
@@ -268,7 +320,59 @@
         "reference": "DREES, Les dépenses de santé en 2025 (édition 2026), fiche 12 « Les soins des médecins spécialistes » : tableau 2 (p. 3 du PDF de la fiche), tableau 5 (p. 7), tableau 1 (p. 1), graphique 3 (p. 5), texte (p. 2, 4 et 5). Extrait conservé dans sources/drees-fiches/cns-2026-fiche12-extrait.txt.",
         "date_controle": "2026-12-12",
         "methode": "Prise en charge des cotisations par l’Assurance maladie rapportée à la dépense (tableau 1 de la fiche), diminuée de la part des centres de santé (10 % de leur dépense, au poids de 2025), attribuée au seul secteur 1."
-      }
+      },
+      "remboursement": [
+        {
+          "valeurs": {"taux_securite_sociale": 0.919289, "part_exoneree": 0.602107},
+          "unite": "part",
+          "annee": 2021,
+          "statut": "calcule",
+          "source": "open_damir",
+          "reference": "Open DAMIR, fichiers mensuels de 2021 (mois de traitement), soins de 2021 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 3 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2021.tsv (voir LISEZMOI).",
+          "date_controle": "2026-12-13",
+          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+        },
+        {
+          "valeurs": {"taux_securite_sociale": 0.919026, "part_exoneree": 0.610159},
+          "unite": "part",
+          "annee": 2022,
+          "statut": "estime",
+          "source": "open_damir",
+          "reference": "Open DAMIR, interpolation entre 2021 et 2024 (agrégats conservés dans sources/open-damir/specialites-AAAA.tsv, voir LISEZMOI) ; spécialité 3 (PSE_SPE_SNDS).",
+          "date_controle": "2026-12-13",
+          "methode": "Interpolation linéaire entre 2021 et 2024, années mesurées les plus proches. Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+        },
+        {
+          "valeurs": {"taux_securite_sociale": 0.918764, "part_exoneree": 0.618211},
+          "unite": "part",
+          "annee": 2023,
+          "statut": "estime",
+          "source": "open_damir",
+          "reference": "Open DAMIR, interpolation entre 2021 et 2024 (agrégats conservés dans sources/open-damir/specialites-AAAA.tsv, voir LISEZMOI) ; spécialité 3 (PSE_SPE_SNDS).",
+          "date_controle": "2026-12-13",
+          "methode": "Interpolation linéaire entre 2021 et 2024, années mesurées les plus proches. Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+        },
+        {
+          "valeurs": {"taux_securite_sociale": 0.918502, "part_exoneree": 0.626264},
+          "unite": "part",
+          "annee": 2024,
+          "statut": "calcule",
+          "source": "open_damir",
+          "reference": "Open DAMIR, fichiers mensuels de 2024 (mois de traitement), soins de 2024 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 3 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2024.tsv (voir LISEZMOI).",
+          "date_controle": "2026-12-13",
+          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+        },
+        {
+          "valeurs": {"taux_securite_sociale": 0.916019, "part_exoneree": 0.635626},
+          "unite": "part",
+          "annee": 2025,
+          "statut": "calcule",
+          "source": "open_damir",
+          "reference": "Open DAMIR, fichiers mensuels de 2025 (mois de traitement), soins de 2025 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 3 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2025.tsv (voir LISEZMOI).",
+          "date_controle": "2026-12-13",
+          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+        }
+      ]
     },
     "spec_radiotherapie": {
       "parts": [
@@ -512,7 +616,59 @@
         "reference": "DREES, Les dépenses de santé en 2025 (édition 2026), fiche 12 « Les soins des médecins spécialistes » : tableau 2 (p. 3 du PDF de la fiche), tableau 5 (p. 7), tableau 1 (p. 1), graphique 3 (p. 5), texte (p. 2, 4 et 5). Extrait conservé dans sources/drees-fiches/cns-2026-fiche12-extrait.txt.",
         "date_controle": "2026-12-12",
         "methode": "Prise en charge des cotisations par l’Assurance maladie rapportée à la dépense (tableau 1 de la fiche), diminuée de la part des centres de santé (10 % de leur dépense, au poids de 2025), attribuée au seul secteur 1."
-      }
+      },
+      "remboursement": [
+        {
+          "valeurs": {"taux_securite_sociale": 0.82138, "part_exoneree": 0.276262},
+          "unite": "part",
+          "annee": 2021,
+          "statut": "calcule",
+          "source": "open_damir",
+          "reference": "Open DAMIR, fichiers mensuels de 2021 (mois de traitement), soins de 2021 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 7 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2021.tsv (voir LISEZMOI).",
+          "date_controle": "2026-12-13",
+          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+        },
+        {
+          "valeurs": {"taux_securite_sociale": 0.819049, "part_exoneree": 0.269237},
+          "unite": "part",
+          "annee": 2022,
+          "statut": "estime",
+          "source": "open_damir",
+          "reference": "Open DAMIR, interpolation entre 2021 et 2024 (agrégats conservés dans sources/open-damir/specialites-AAAA.tsv, voir LISEZMOI) ; spécialité 7 (PSE_SPE_SNDS).",
+          "date_controle": "2026-12-13",
+          "methode": "Interpolation linéaire entre 2021 et 2024, années mesurées les plus proches. Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+        },
+        {
+          "valeurs": {"taux_securite_sociale": 0.816718, "part_exoneree": 0.262211},
+          "unite": "part",
+          "annee": 2023,
+          "statut": "estime",
+          "source": "open_damir",
+          "reference": "Open DAMIR, interpolation entre 2021 et 2024 (agrégats conservés dans sources/open-damir/specialites-AAAA.tsv, voir LISEZMOI) ; spécialité 7 (PSE_SPE_SNDS).",
+          "date_controle": "2026-12-13",
+          "methode": "Interpolation linéaire entre 2021 et 2024, années mesurées les plus proches. Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+        },
+        {
+          "valeurs": {"taux_securite_sociale": 0.814386, "part_exoneree": 0.255186},
+          "unite": "part",
+          "annee": 2024,
+          "statut": "calcule",
+          "source": "open_damir",
+          "reference": "Open DAMIR, fichiers mensuels de 2024 (mois de traitement), soins de 2024 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 7 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2024.tsv (voir LISEZMOI).",
+          "date_controle": "2026-12-13",
+          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+        },
+        {
+          "valeurs": {"taux_securite_sociale": 0.811426, "part_exoneree": 0.249351},
+          "unite": "part",
+          "annee": 2025,
+          "statut": "calcule",
+          "source": "open_damir",
+          "reference": "Open DAMIR, fichiers mensuels de 2025 (mois de traitement), soins de 2025 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 7 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2025.tsv (voir LISEZMOI).",
+          "date_controle": "2026-12-13",
+          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+        }
+      ]
     },
     "spec_psychiatrie": {
       "parts": [
@@ -634,7 +790,59 @@
         "reference": "DREES, Les dépenses de santé en 2025 (édition 2026), fiche 12 « Les soins des médecins spécialistes » : tableau 2 (p. 3 du PDF de la fiche), tableau 5 (p. 7), tableau 1 (p. 1), graphique 3 (p. 5), texte (p. 2, 4 et 5). Extrait conservé dans sources/drees-fiches/cns-2026-fiche12-extrait.txt.",
         "date_controle": "2026-12-12",
         "methode": "Prise en charge des cotisations par l’Assurance maladie rapportée à la dépense (tableau 1 de la fiche), diminuée de la part des centres de santé (10 % de leur dépense, au poids de 2025), attribuée au seul secteur 1."
-      }
+      },
+      "remboursement": [
+        {
+          "valeurs": {"taux_securite_sociale": 0.861048, "part_exoneree": 0.435976},
+          "unite": "part",
+          "annee": 2021,
+          "statut": "calcule",
+          "source": "open_damir",
+          "reference": "Open DAMIR, fichiers mensuels de 2021 (mois de traitement), soins de 2021 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 33 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2021.tsv (voir LISEZMOI).",
+          "date_controle": "2026-12-13",
+          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+        },
+        {
+          "valeurs": {"taux_securite_sociale": 0.861281, "part_exoneree": 0.432838},
+          "unite": "part",
+          "annee": 2022,
+          "statut": "estime",
+          "source": "open_damir",
+          "reference": "Open DAMIR, interpolation entre 2021 et 2024 (agrégats conservés dans sources/open-damir/specialites-AAAA.tsv, voir LISEZMOI) ; spécialité 33 (PSE_SPE_SNDS).",
+          "date_controle": "2026-12-13",
+          "methode": "Interpolation linéaire entre 2021 et 2024, années mesurées les plus proches. Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+        },
+        {
+          "valeurs": {"taux_securite_sociale": 0.861514, "part_exoneree": 0.429699},
+          "unite": "part",
+          "annee": 2023,
+          "statut": "estime",
+          "source": "open_damir",
+          "reference": "Open DAMIR, interpolation entre 2021 et 2024 (agrégats conservés dans sources/open-damir/specialites-AAAA.tsv, voir LISEZMOI) ; spécialité 33 (PSE_SPE_SNDS).",
+          "date_controle": "2026-12-13",
+          "methode": "Interpolation linéaire entre 2021 et 2024, années mesurées les plus proches. Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+        },
+        {
+          "valeurs": {"taux_securite_sociale": 0.861746, "part_exoneree": 0.426561},
+          "unite": "part",
+          "annee": 2024,
+          "statut": "calcule",
+          "source": "open_damir",
+          "reference": "Open DAMIR, fichiers mensuels de 2024 (mois de traitement), soins de 2024 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 33 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2024.tsv (voir LISEZMOI).",
+          "date_controle": "2026-12-13",
+          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+        },
+        {
+          "valeurs": {"taux_securite_sociale": 0.86729, "part_exoneree": 0.435253},
+          "unite": "part",
+          "annee": 2025,
+          "statut": "calcule",
+          "source": "open_damir",
+          "reference": "Open DAMIR, fichiers mensuels de 2025 (mois de traitement), soins de 2025 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 33 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2025.tsv (voir LISEZMOI).",
+          "date_controle": "2026-12-13",
+          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+        }
+      ]
     },
     "spec_orl": {
       "parts": [
@@ -756,7 +964,59 @@
         "reference": "DREES, Les dépenses de santé en 2025 (édition 2026), fiche 12 « Les soins des médecins spécialistes » : tableau 2 (p. 3 du PDF de la fiche), tableau 5 (p. 7), tableau 1 (p. 1), graphique 3 (p. 5), texte (p. 2, 4 et 5). Extrait conservé dans sources/drees-fiches/cns-2026-fiche12-extrait.txt.",
         "date_controle": "2026-12-12",
         "methode": "Prise en charge des cotisations par l’Assurance maladie rapportée à la dépense (tableau 1 de la fiche), diminuée de la part des centres de santé (10 % de leur dépense, au poids de 2025), attribuée au seul secteur 1."
-      }
+      },
+      "remboursement": [
+        {
+          "valeurs": {"taux_securite_sociale": 0.80851, "part_exoneree": 0.166019},
+          "unite": "part",
+          "annee": 2021,
+          "statut": "calcule",
+          "source": "open_damir",
+          "reference": "Open DAMIR, fichiers mensuels de 2021 (mois de traitement), soins de 2021 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 11 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2021.tsv (voir LISEZMOI).",
+          "date_controle": "2026-12-13",
+          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+        },
+        {
+          "valeurs": {"taux_securite_sociale": 0.806023, "part_exoneree": 0.16643},
+          "unite": "part",
+          "annee": 2022,
+          "statut": "estime",
+          "source": "open_damir",
+          "reference": "Open DAMIR, interpolation entre 2021 et 2024 (agrégats conservés dans sources/open-damir/specialites-AAAA.tsv, voir LISEZMOI) ; spécialité 11 (PSE_SPE_SNDS).",
+          "date_controle": "2026-12-13",
+          "methode": "Interpolation linéaire entre 2021 et 2024, années mesurées les plus proches. Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+        },
+        {
+          "valeurs": {"taux_securite_sociale": 0.803537, "part_exoneree": 0.166841},
+          "unite": "part",
+          "annee": 2023,
+          "statut": "estime",
+          "source": "open_damir",
+          "reference": "Open DAMIR, interpolation entre 2021 et 2024 (agrégats conservés dans sources/open-damir/specialites-AAAA.tsv, voir LISEZMOI) ; spécialité 11 (PSE_SPE_SNDS).",
+          "date_controle": "2026-12-13",
+          "methode": "Interpolation linéaire entre 2021 et 2024, années mesurées les plus proches. Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+        },
+        {
+          "valeurs": {"taux_securite_sociale": 0.801051, "part_exoneree": 0.167252},
+          "unite": "part",
+          "annee": 2024,
+          "statut": "calcule",
+          "source": "open_damir",
+          "reference": "Open DAMIR, fichiers mensuels de 2024 (mois de traitement), soins de 2024 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 11 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2024.tsv (voir LISEZMOI).",
+          "date_controle": "2026-12-13",
+          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+        },
+        {
+          "valeurs": {"taux_securite_sociale": 0.801677, "part_exoneree": 0.184298},
+          "unite": "part",
+          "annee": 2025,
+          "statut": "calcule",
+          "source": "open_damir",
+          "reference": "Open DAMIR, fichiers mensuels de 2025 (mois de traitement), soins de 2025 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 11 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2025.tsv (voir LISEZMOI).",
+          "date_controle": "2026-12-13",
+          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+        }
+      ]
     },
     "spec_pediatrie": {
       "parts": [
@@ -878,7 +1138,59 @@
         "reference": "DREES, Les dépenses de santé en 2025 (édition 2026), fiche 12 « Les soins des médecins spécialistes » : tableau 2 (p. 3 du PDF de la fiche), tableau 5 (p. 7), tableau 1 (p. 1), graphique 3 (p. 5), texte (p. 2, 4 et 5). Extrait conservé dans sources/drees-fiches/cns-2026-fiche12-extrait.txt.",
         "date_controle": "2026-12-12",
         "methode": "Prise en charge des cotisations par l’Assurance maladie rapportée à la dépense (tableau 1 de la fiche), diminuée de la part des centres de santé (10 % de leur dépense, au poids de 2025), attribuée au seul secteur 1."
-      }
+      },
+      "remboursement": [
+        {
+          "valeurs": {"taux_securite_sociale": 0.849224, "part_exoneree": 0.277726},
+          "unite": "part",
+          "annee": 2021,
+          "statut": "calcule",
+          "source": "open_damir",
+          "reference": "Open DAMIR, fichiers mensuels de 2021 (mois de traitement), soins de 2021 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 12 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2021.tsv (voir LISEZMOI).",
+          "date_controle": "2026-12-13",
+          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+        },
+        {
+          "valeurs": {"taux_securite_sociale": 0.84907, "part_exoneree": 0.267141},
+          "unite": "part",
+          "annee": 2022,
+          "statut": "estime",
+          "source": "open_damir",
+          "reference": "Open DAMIR, interpolation entre 2021 et 2024 (agrégats conservés dans sources/open-damir/specialites-AAAA.tsv, voir LISEZMOI) ; spécialité 12 (PSE_SPE_SNDS).",
+          "date_controle": "2026-12-13",
+          "methode": "Interpolation linéaire entre 2021 et 2024, années mesurées les plus proches. Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+        },
+        {
+          "valeurs": {"taux_securite_sociale": 0.848916, "part_exoneree": 0.256555},
+          "unite": "part",
+          "annee": 2023,
+          "statut": "estime",
+          "source": "open_damir",
+          "reference": "Open DAMIR, interpolation entre 2021 et 2024 (agrégats conservés dans sources/open-damir/specialites-AAAA.tsv, voir LISEZMOI) ; spécialité 12 (PSE_SPE_SNDS).",
+          "date_controle": "2026-12-13",
+          "methode": "Interpolation linéaire entre 2021 et 2024, années mesurées les plus proches. Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+        },
+        {
+          "valeurs": {"taux_securite_sociale": 0.848762, "part_exoneree": 0.24597},
+          "unite": "part",
+          "annee": 2024,
+          "statut": "calcule",
+          "source": "open_damir",
+          "reference": "Open DAMIR, fichiers mensuels de 2024 (mois de traitement), soins de 2024 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 12 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2024.tsv (voir LISEZMOI).",
+          "date_controle": "2026-12-13",
+          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+        },
+        {
+          "valeurs": {"taux_securite_sociale": 0.872711, "part_exoneree": 0.344415},
+          "unite": "part",
+          "annee": 2025,
+          "statut": "calcule",
+          "source": "open_damir",
+          "reference": "Open DAMIR, fichiers mensuels de 2025 (mois de traitement), soins de 2025 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 12 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2025.tsv (voir LISEZMOI).",
+          "date_controle": "2026-12-13",
+          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+        }
+      ]
     },
     "spec_dermatologie": {
       "parts": [
@@ -1000,7 +1312,59 @@
         "reference": "DREES, Les dépenses de santé en 2025 (édition 2026), fiche 12 « Les soins des médecins spécialistes » : tableau 2 (p. 3 du PDF de la fiche), tableau 5 (p. 7), tableau 1 (p. 1), graphique 3 (p. 5), texte (p. 2, 4 et 5). Extrait conservé dans sources/drees-fiches/cns-2026-fiche12-extrait.txt.",
         "date_controle": "2026-12-12",
         "methode": "Prise en charge des cotisations par l’Assurance maladie rapportée à la dépense (tableau 1 de la fiche), diminuée de la part des centres de santé (10 % de leur dépense, au poids de 2025), attribuée au seul secteur 1."
-      }
+      },
+      "remboursement": [
+        {
+          "valeurs": {"taux_securite_sociale": 0.764243, "part_exoneree": 0.101549},
+          "unite": "part",
+          "annee": 2021,
+          "statut": "calcule",
+          "source": "open_damir",
+          "reference": "Open DAMIR, fichiers mensuels de 2021 (mois de traitement), soins de 2021 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 5 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2021.tsv (voir LISEZMOI).",
+          "date_controle": "2026-12-13",
+          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+        },
+        {
+          "valeurs": {"taux_securite_sociale": 0.764728, "part_exoneree": 0.106113},
+          "unite": "part",
+          "annee": 2022,
+          "statut": "estime",
+          "source": "open_damir",
+          "reference": "Open DAMIR, interpolation entre 2021 et 2024 (agrégats conservés dans sources/open-damir/specialites-AAAA.tsv, voir LISEZMOI) ; spécialité 5 (PSE_SPE_SNDS).",
+          "date_controle": "2026-12-13",
+          "methode": "Interpolation linéaire entre 2021 et 2024, années mesurées les plus proches. Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+        },
+        {
+          "valeurs": {"taux_securite_sociale": 0.765212, "part_exoneree": 0.110677},
+          "unite": "part",
+          "annee": 2023,
+          "statut": "estime",
+          "source": "open_damir",
+          "reference": "Open DAMIR, interpolation entre 2021 et 2024 (agrégats conservés dans sources/open-damir/specialites-AAAA.tsv, voir LISEZMOI) ; spécialité 5 (PSE_SPE_SNDS).",
+          "date_controle": "2026-12-13",
+          "methode": "Interpolation linéaire entre 2021 et 2024, années mesurées les plus proches. Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+        },
+        {
+          "valeurs": {"taux_securite_sociale": 0.765697, "part_exoneree": 0.115241},
+          "unite": "part",
+          "annee": 2024,
+          "statut": "calcule",
+          "source": "open_damir",
+          "reference": "Open DAMIR, fichiers mensuels de 2024 (mois de traitement), soins de 2024 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 5 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2024.tsv (voir LISEZMOI).",
+          "date_controle": "2026-12-13",
+          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+        },
+        {
+          "valeurs": {"taux_securite_sociale": 0.764359, "part_exoneree": 0.121451},
+          "unite": "part",
+          "annee": 2025,
+          "statut": "calcule",
+          "source": "open_damir",
+          "reference": "Open DAMIR, fichiers mensuels de 2025 (mois de traitement), soins de 2025 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 5 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2025.tsv (voir LISEZMOI).",
+          "date_controle": "2026-12-13",
+          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+        }
+      ]
     },
     "spec_orthopedie": {
       "parts": [
@@ -1244,7 +1608,59 @@
         "reference": "DREES, Les dépenses de santé en 2025 (édition 2026), fiche 12 « Les soins des médecins spécialistes » : tableau 2 (p. 3 du PDF de la fiche), tableau 5 (p. 7), tableau 1 (p. 1), graphique 3 (p. 5), texte (p. 2, 4 et 5). Extrait conservé dans sources/drees-fiches/cns-2026-fiche12-extrait.txt.",
         "date_controle": "2026-12-12",
         "methode": "Prise en charge des cotisations par l’Assurance maladie rapportée à la dépense (tableau 1 de la fiche), diminuée de la part des centres de santé (10 % de leur dépense, au poids de 2025), attribuée au seul secteur 1."
-      }
+      },
+      "remboursement": [
+        {
+          "valeurs": {"taux_securite_sociale": 0.845573, "part_exoneree": 0.307479},
+          "unite": "part",
+          "annee": 2021,
+          "statut": "calcule",
+          "source": "open_damir",
+          "reference": "Open DAMIR, fichiers mensuels de 2021 (mois de traitement), soins de 2021 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 2 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2021.tsv (voir LISEZMOI).",
+          "date_controle": "2026-12-13",
+          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+        },
+        {
+          "valeurs": {"taux_securite_sociale": 0.841091, "part_exoneree": 0.304576},
+          "unite": "part",
+          "annee": 2022,
+          "statut": "estime",
+          "source": "open_damir",
+          "reference": "Open DAMIR, interpolation entre 2021 et 2024 (agrégats conservés dans sources/open-damir/specialites-AAAA.tsv, voir LISEZMOI) ; spécialité 2 (PSE_SPE_SNDS).",
+          "date_controle": "2026-12-13",
+          "methode": "Interpolation linéaire entre 2021 et 2024, années mesurées les plus proches. Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+        },
+        {
+          "valeurs": {"taux_securite_sociale": 0.836608, "part_exoneree": 0.301673},
+          "unite": "part",
+          "annee": 2023,
+          "statut": "estime",
+          "source": "open_damir",
+          "reference": "Open DAMIR, interpolation entre 2021 et 2024 (agrégats conservés dans sources/open-damir/specialites-AAAA.tsv, voir LISEZMOI) ; spécialité 2 (PSE_SPE_SNDS).",
+          "date_controle": "2026-12-13",
+          "methode": "Interpolation linéaire entre 2021 et 2024, années mesurées les plus proches. Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+        },
+        {
+          "valeurs": {"taux_securite_sociale": 0.832126, "part_exoneree": 0.29877},
+          "unite": "part",
+          "annee": 2024,
+          "statut": "calcule",
+          "source": "open_damir",
+          "reference": "Open DAMIR, fichiers mensuels de 2024 (mois de traitement), soins de 2024 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 2 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2024.tsv (voir LISEZMOI).",
+          "date_controle": "2026-12-13",
+          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+        },
+        {
+          "valeurs": {"taux_securite_sociale": 0.837178, "part_exoneree": 0.308475},
+          "unite": "part",
+          "annee": 2025,
+          "statut": "calcule",
+          "source": "open_damir",
+          "reference": "Open DAMIR, fichiers mensuels de 2025 (mois de traitement), soins de 2025 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 2 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2025.tsv (voir LISEZMOI).",
+          "date_controle": "2026-12-13",
+          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+        }
+      ]
     },
     "autres.ms": {
       "parts": [
@@ -1366,7 +1782,59 @@
         "reference": "DREES, Les dépenses de santé en 2025 (édition 2026), fiche 12 « Les soins des médecins spécialistes » : tableau 2 (p. 3 du PDF de la fiche), tableau 5 (p. 7), tableau 1 (p. 1), graphique 3 (p. 5), texte (p. 2, 4 et 5). Extrait conservé dans sources/drees-fiches/cns-2026-fiche12-extrait.txt.",
         "date_controle": "2026-12-12",
         "methode": "Prise en charge des cotisations par l’Assurance maladie rapportée à la dépense (tableau 1 de la fiche), diminuée de la part des centres de santé (10 % de leur dépense, au poids de 2025), attribuée au seul secteur 1."
-      }
+      },
+      "remboursement": [
+        {
+          "valeurs": {"taux_securite_sociale": 0.883974, "part_exoneree": 0.432338},
+          "unite": "part",
+          "annee": 2021,
+          "statut": "calcule",
+          "source": "open_damir",
+          "reference": "Open DAMIR, fichiers mensuels de 2021 (mois de traitement), soins de 2021 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialités 8, 9, 13, 14, 31, 32, 34, 35, 42, 80 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2021.tsv (voir LISEZMOI).",
+          "date_controle": "2026-12-13",
+          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+        },
+        {
+          "valeurs": {"taux_securite_sociale": 0.883173, "part_exoneree": 0.435583},
+          "unite": "part",
+          "annee": 2022,
+          "statut": "estime",
+          "source": "open_damir",
+          "reference": "Open DAMIR, interpolation entre 2021 et 2024 (agrégats conservés dans sources/open-damir/specialites-AAAA.tsv, voir LISEZMOI) ; spécialités 8, 9, 13, 14, 31, 32, 34, 35, 42, 80 (PSE_SPE_SNDS).",
+          "date_controle": "2026-12-13",
+          "methode": "Interpolation linéaire entre 2021 et 2024, années mesurées les plus proches. Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+        },
+        {
+          "valeurs": {"taux_securite_sociale": 0.882371, "part_exoneree": 0.438827},
+          "unite": "part",
+          "annee": 2023,
+          "statut": "estime",
+          "source": "open_damir",
+          "reference": "Open DAMIR, interpolation entre 2021 et 2024 (agrégats conservés dans sources/open-damir/specialites-AAAA.tsv, voir LISEZMOI) ; spécialités 8, 9, 13, 14, 31, 32, 34, 35, 42, 80 (PSE_SPE_SNDS).",
+          "date_controle": "2026-12-13",
+          "methode": "Interpolation linéaire entre 2021 et 2024, années mesurées les plus proches. Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+        },
+        {
+          "valeurs": {"taux_securite_sociale": 0.88157, "part_exoneree": 0.442071},
+          "unite": "part",
+          "annee": 2024,
+          "statut": "calcule",
+          "source": "open_damir",
+          "reference": "Open DAMIR, fichiers mensuels de 2024 (mois de traitement), soins de 2024 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialités 8, 9, 13, 14, 31, 32, 34, 35, 42, 80 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2024.tsv (voir LISEZMOI).",
+          "date_controle": "2026-12-13",
+          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+        },
+        {
+          "valeurs": {"taux_securite_sociale": 0.88174, "part_exoneree": 0.446509},
+          "unite": "part",
+          "annee": 2025,
+          "statut": "calcule",
+          "source": "open_damir",
+          "reference": "Open DAMIR, fichiers mensuels de 2025 (mois de traitement), soins de 2025 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialités 8, 9, 13, 14, 31, 32, 34, 35, 42, 80 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2025.tsv (voir LISEZMOI).",
+          "date_controle": "2026-12-13",
+          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+        }
+      ]
     },
     "imagerie": {
       "parts": [
@@ -1488,7 +1956,59 @@
         "reference": "DREES, Les dépenses de santé en 2025 (édition 2026), fiche 12 « Les soins des médecins spécialistes » : tableau 2 (p. 3 du PDF de la fiche), tableau 5 (p. 7), tableau 1 (p. 1), graphique 3 (p. 5), texte (p. 2, 4 et 5). Extrait conservé dans sources/drees-fiches/cns-2026-fiche12-extrait.txt.",
         "date_controle": "2026-12-12",
         "methode": "Aucune : la prise en charge des cotisations des radiologues n’est pas publiée à part (fiche 19 non extraite) ; part nulle (hypothèse)."
-      }
+      },
+      "remboursement": [
+        {
+          "valeurs": {"taux_securite_sociale": 0.849328, "part_exoneree": 0.445592},
+          "unite": "part",
+          "annee": 2021,
+          "statut": "calcule",
+          "source": "open_damir",
+          "reference": "Open DAMIR, fichiers mensuels de 2021 (mois de traitement), soins de 2021 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 6 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2021.tsv (voir LISEZMOI).",
+          "date_controle": "2026-12-13",
+          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+        },
+        {
+          "valeurs": {"taux_securite_sociale": 0.849576, "part_exoneree": 0.454455},
+          "unite": "part",
+          "annee": 2022,
+          "statut": "estime",
+          "source": "open_damir",
+          "reference": "Open DAMIR, interpolation entre 2021 et 2024 (agrégats conservés dans sources/open-damir/specialites-AAAA.tsv, voir LISEZMOI) ; spécialité 6 (PSE_SPE_SNDS).",
+          "date_controle": "2026-12-13",
+          "methode": "Interpolation linéaire entre 2021 et 2024, années mesurées les plus proches. Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+        },
+        {
+          "valeurs": {"taux_securite_sociale": 0.849825, "part_exoneree": 0.463318},
+          "unite": "part",
+          "annee": 2023,
+          "statut": "estime",
+          "source": "open_damir",
+          "reference": "Open DAMIR, interpolation entre 2021 et 2024 (agrégats conservés dans sources/open-damir/specialites-AAAA.tsv, voir LISEZMOI) ; spécialité 6 (PSE_SPE_SNDS).",
+          "date_controle": "2026-12-13",
+          "methode": "Interpolation linéaire entre 2021 et 2024, années mesurées les plus proches. Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+        },
+        {
+          "valeurs": {"taux_securite_sociale": 0.850073, "part_exoneree": 0.472181},
+          "unite": "part",
+          "annee": 2024,
+          "statut": "calcule",
+          "source": "open_damir",
+          "reference": "Open DAMIR, fichiers mensuels de 2024 (mois de traitement), soins de 2024 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 6 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2024.tsv (voir LISEZMOI).",
+          "date_controle": "2026-12-13",
+          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+        },
+        {
+          "valeurs": {"taux_securite_sociale": 0.84926, "part_exoneree": 0.475927},
+          "unite": "part",
+          "annee": 2025,
+          "statut": "calcule",
+          "source": "open_damir",
+          "reference": "Open DAMIR, fichiers mensuels de 2025 (mois de traitement), soins de 2025 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 6 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2025.tsv (voir LISEZMOI).",
+          "date_controle": "2026-12-13",
+          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+        }
+      ]
     },
     "mg_hors_mep": {
       "parts": [
@@ -1610,7 +2130,59 @@
         "reference": "DREES, Les dépenses de santé en 2025 (édition 2026), fiche 11 « Les soins des médecins généralistes » : tableau 4 (p. 4 du PDF de la fiche), tableau 1 (p. 1), graphique 2 (p. 3), texte (p. 2 et 4) ; data.ameli, jeu « honoraires » (taux de dépassement du secteur 2, Optam et hors Optam). Extraits conservés dans sources/drees-fiches/cns-2026-fiche11-extrait.txt et sources/data-ameli/extraits/.",
         "date_controle": "2026-12-12",
         "methode": "Prise en charge des cotisations par l’Assurance maladie rapportée à la dépense (tableau 1 de la fiche), diminuée de la part des centres de santé (10 % de leur dépense, au poids de 2025), attribuée au seul secteur 1."
-      }
+      },
+      "remboursement": [
+        {
+          "valeurs": {"taux_securite_sociale": 0.860801, "part_exoneree": 0.461034},
+          "unite": "part",
+          "annee": 2021,
+          "statut": "calcule",
+          "source": "open_damir",
+          "reference": "Open DAMIR, fichiers mensuels de 2021 (mois de traitement), soins de 2021 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 1 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2021.tsv (voir LISEZMOI).",
+          "date_controle": "2026-12-13",
+          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %. Open DAMIR ne distingue pas les médecins à expertise particulière : même taux pour les deux types."
+        },
+        {
+          "valeurs": {"taux_securite_sociale": 0.853659, "part_exoneree": 0.443752},
+          "unite": "part",
+          "annee": 2022,
+          "statut": "estime",
+          "source": "open_damir",
+          "reference": "Open DAMIR, interpolation entre 2021 et 2024 (agrégats conservés dans sources/open-damir/specialites-AAAA.tsv, voir LISEZMOI) ; spécialité 1 (PSE_SPE_SNDS).",
+          "date_controle": "2026-12-13",
+          "methode": "Interpolation linéaire entre 2021 et 2024, années mesurées les plus proches. Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %. Open DAMIR ne distingue pas les médecins à expertise particulière : même taux pour les deux types."
+        },
+        {
+          "valeurs": {"taux_securite_sociale": 0.846517, "part_exoneree": 0.426471},
+          "unite": "part",
+          "annee": 2023,
+          "statut": "estime",
+          "source": "open_damir",
+          "reference": "Open DAMIR, interpolation entre 2021 et 2024 (agrégats conservés dans sources/open-damir/specialites-AAAA.tsv, voir LISEZMOI) ; spécialité 1 (PSE_SPE_SNDS).",
+          "date_controle": "2026-12-13",
+          "methode": "Interpolation linéaire entre 2021 et 2024, années mesurées les plus proches. Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %. Open DAMIR ne distingue pas les médecins à expertise particulière : même taux pour les deux types."
+        },
+        {
+          "valeurs": {"taux_securite_sociale": 0.839375, "part_exoneree": 0.40919},
+          "unite": "part",
+          "annee": 2024,
+          "statut": "calcule",
+          "source": "open_damir",
+          "reference": "Open DAMIR, fichiers mensuels de 2024 (mois de traitement), soins de 2024 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 1 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2024.tsv (voir LISEZMOI).",
+          "date_controle": "2026-12-13",
+          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %. Open DAMIR ne distingue pas les médecins à expertise particulière : même taux pour les deux types."
+        },
+        {
+          "valeurs": {"taux_securite_sociale": 0.830935, "part_exoneree": 0.412484},
+          "unite": "part",
+          "annee": 2025,
+          "statut": "calcule",
+          "source": "open_damir",
+          "reference": "Open DAMIR, fichiers mensuels de 2025 (mois de traitement), soins de 2025 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 1 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2025.tsv (voir LISEZMOI).",
+          "date_controle": "2026-12-13",
+          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %. Open DAMIR ne distingue pas les médecins à expertise particulière : même taux pour les deux types."
+        }
+      ]
     },
     "mg_mep": {
       "parts": [
@@ -1732,8 +2304,114 @@
         "reference": "DREES, Les dépenses de santé en 2025 (édition 2026), fiche 11 « Les soins des médecins généralistes » : tableau 4 (p. 4 du PDF de la fiche), tableau 1 (p. 1), graphique 2 (p. 3), texte (p. 2 et 4) ; data.ameli, jeu « honoraires » (taux de dépassement du secteur 2, Optam et hors Optam). Extraits conservés dans sources/drees-fiches/cns-2026-fiche11-extrait.txt et sources/data-ameli/extraits/.",
         "date_controle": "2026-12-12",
         "methode": "Prise en charge des cotisations par l’Assurance maladie rapportée à la dépense (tableau 1 de la fiche), diminuée de la part des centres de santé (10 % de leur dépense, au poids de 2025), attribuée au seul secteur 1."
-      }
+      },
+      "remboursement": [
+        {
+          "valeurs": {"taux_securite_sociale": 0.860801, "part_exoneree": 0.461034},
+          "unite": "part",
+          "annee": 2021,
+          "statut": "calcule",
+          "source": "open_damir",
+          "reference": "Open DAMIR, fichiers mensuels de 2021 (mois de traitement), soins de 2021 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 1 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2021.tsv (voir LISEZMOI).",
+          "date_controle": "2026-12-13",
+          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %. Open DAMIR ne distingue pas les médecins à expertise particulière : même taux pour les deux types."
+        },
+        {
+          "valeurs": {"taux_securite_sociale": 0.853659, "part_exoneree": 0.443752},
+          "unite": "part",
+          "annee": 2022,
+          "statut": "estime",
+          "source": "open_damir",
+          "reference": "Open DAMIR, interpolation entre 2021 et 2024 (agrégats conservés dans sources/open-damir/specialites-AAAA.tsv, voir LISEZMOI) ; spécialité 1 (PSE_SPE_SNDS).",
+          "date_controle": "2026-12-13",
+          "methode": "Interpolation linéaire entre 2021 et 2024, années mesurées les plus proches. Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %. Open DAMIR ne distingue pas les médecins à expertise particulière : même taux pour les deux types."
+        },
+        {
+          "valeurs": {"taux_securite_sociale": 0.846517, "part_exoneree": 0.426471},
+          "unite": "part",
+          "annee": 2023,
+          "statut": "estime",
+          "source": "open_damir",
+          "reference": "Open DAMIR, interpolation entre 2021 et 2024 (agrégats conservés dans sources/open-damir/specialites-AAAA.tsv, voir LISEZMOI) ; spécialité 1 (PSE_SPE_SNDS).",
+          "date_controle": "2026-12-13",
+          "methode": "Interpolation linéaire entre 2021 et 2024, années mesurées les plus proches. Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %. Open DAMIR ne distingue pas les médecins à expertise particulière : même taux pour les deux types."
+        },
+        {
+          "valeurs": {"taux_securite_sociale": 0.839375, "part_exoneree": 0.40919},
+          "unite": "part",
+          "annee": 2024,
+          "statut": "calcule",
+          "source": "open_damir",
+          "reference": "Open DAMIR, fichiers mensuels de 2024 (mois de traitement), soins de 2024 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 1 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2024.tsv (voir LISEZMOI).",
+          "date_controle": "2026-12-13",
+          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %. Open DAMIR ne distingue pas les médecins à expertise particulière : même taux pour les deux types."
+        },
+        {
+          "valeurs": {"taux_securite_sociale": 0.830935, "part_exoneree": 0.412484},
+          "unite": "part",
+          "annee": 2025,
+          "statut": "calcule",
+          "source": "open_damir",
+          "reference": "Open DAMIR, fichiers mensuels de 2025 (mois de traitement), soins de 2025 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 1 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2025.tsv (voir LISEZMOI).",
+          "date_controle": "2026-12-13",
+          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %. Open DAMIR ne distingue pas les médecins à expertise particulière : même taux pour les deux types."
+        }
+      ]
     }
+  },
+  "depassements_complementaires": {
+    "ms": [
+      {
+        "valeur": 0.540863,
+        "unite": "part",
+        "annee": 2021,
+        "statut": "estime",
+        "source": "drees_cns2026_f04",
+        "reference": "DREES, Les dépenses de santé en 2025 (édition 2026) : fiche 4, graphique 4 (p. 6 du PDF de la fiche : ticket modérateur et dépassements des soins de médecins spécialistes, 2025) ; fiche 12, texte (p. 5 : dépassements en ville, 2,1 Md€) et tableau 6 (p. 7 : complémentaires et ménages) ; jeu « cns_financement » (poste p21120_p21412, financeur f200, 2021 à 2024) ; Open DAMIR (évolution du ticket modérateur et des dépassements). Extraits conservés dans sources/drees-fiches/ et sources/drees/ ; agrégats dans sources/open-damir/specialites-AAAA.tsv.",
+        "date_controle": "2026-12-13",
+        "methode": "Part des dépassements des spécialistes en ville payée par les complémentaires : (financement des complémentaires − ticket modérateur) ÷ dépassements, les complémentaires payant d’abord le ticket modérateur (méthode de la DREES et du HCAAM, rapport d’octobre 2025, annexe 4). Complémentaires de l’année (comptes de la santé) ; ticket modérateur et dépassements de 2025 ramenés à l’année par leur évolution dans Open DAMIR : complémentaires 1,94 Md€, ticket modérateur 1,08 Md€, dépassements 1,59 Md€. Champ : soins de spécialistes en ville (cabinets et centres de santé), radiologues exclus ; appliquée aussi à l’imagerie, dont les comptes de la santé ne séparent pas complémentaires et ménages (hypothèse)."
+      },
+      {
+        "valeur": 0.476218,
+        "unite": "part",
+        "annee": 2022,
+        "statut": "estime",
+        "source": "drees_cns2026_f04",
+        "reference": "DREES, Les dépenses de santé en 2025 (édition 2026) : fiche 4, graphique 4 (p. 6 du PDF de la fiche : ticket modérateur et dépassements des soins de médecins spécialistes, 2025) ; fiche 12, texte (p. 5 : dépassements en ville, 2,1 Md€) et tableau 6 (p. 7 : complémentaires et ménages) ; jeu « cns_financement » (poste p21120_p21412, financeur f200, 2021 à 2024) ; Open DAMIR (évolution du ticket modérateur et des dépassements). Extraits conservés dans sources/drees-fiches/ et sources/drees/ ; agrégats dans sources/open-damir/specialites-AAAA.tsv.",
+        "date_controle": "2026-12-13",
+        "methode": "Part des dépassements des spécialistes en ville payée par les complémentaires : (financement des complémentaires − ticket modérateur) ÷ dépassements, les complémentaires payant d’abord le ticket modérateur (méthode de la DREES et du HCAAM, rapport d’octobre 2025, annexe 4). Complémentaires de l’année (comptes de la santé) ; ticket modérateur et dépassements de 2025 ramenés à l’année par leur évolution dans Open DAMIR : complémentaires 1,95 Md€, ticket modérateur 1,13 Md€, dépassements 1,72 Md€. Champ : soins de spécialistes en ville (cabinets et centres de santé), radiologues exclus ; appliquée aussi à l’imagerie, dont les comptes de la santé ne séparent pas complémentaires et ménages (hypothèse)."
+      },
+      {
+        "valeur": 0.472994,
+        "unite": "part",
+        "annee": 2023,
+        "statut": "estime",
+        "source": "drees_cns2026_f04",
+        "reference": "DREES, Les dépenses de santé en 2025 (édition 2026) : fiche 4, graphique 4 (p. 6 du PDF de la fiche : ticket modérateur et dépassements des soins de médecins spécialistes, 2025) ; fiche 12, texte (p. 5 : dépassements en ville, 2,1 Md€) et tableau 6 (p. 7 : complémentaires et ménages) ; jeu « cns_financement » (poste p21120_p21412, financeur f200, 2021 à 2024) ; Open DAMIR (évolution du ticket modérateur et des dépassements). Extraits conservés dans sources/drees-fiches/ et sources/drees/ ; agrégats dans sources/open-damir/specialites-AAAA.tsv.",
+        "date_controle": "2026-12-13",
+        "methode": "Part des dépassements des spécialistes en ville payée par les complémentaires : (financement des complémentaires − ticket modérateur) ÷ dépassements, les complémentaires payant d’abord le ticket modérateur (méthode de la DREES et du HCAAM, rapport d’octobre 2025, annexe 4). Complémentaires de l’année (comptes de la santé) ; ticket modérateur et dépassements de 2025 ramenés à l’année par leur évolution dans Open DAMIR : complémentaires 2,06 Md€, ticket modérateur 1,19 Md€, dépassements 1,85 Md€. Champ : soins de spécialistes en ville (cabinets et centres de santé), radiologues exclus ; appliquée aussi à l’imagerie, dont les comptes de la santé ne séparent pas complémentaires et ménages (hypothèse)."
+      },
+      {
+        "valeur": 0.537034,
+        "unite": "part",
+        "annee": 2024,
+        "statut": "estime",
+        "source": "drees_cns2026_f04",
+        "reference": "DREES, Les dépenses de santé en 2025 (édition 2026) : fiche 4, graphique 4 (p. 6 du PDF de la fiche : ticket modérateur et dépassements des soins de médecins spécialistes, 2025) ; fiche 12, texte (p. 5 : dépassements en ville, 2,1 Md€) et tableau 6 (p. 7 : complémentaires et ménages) ; jeu « cns_financement » (poste p21120_p21412, financeur f200, 2021 à 2024) ; Open DAMIR (évolution du ticket modérateur et des dépassements). Extraits conservés dans sources/drees-fiches/ et sources/drees/ ; agrégats dans sources/open-damir/specialites-AAAA.tsv.",
+        "date_controle": "2026-12-13",
+        "methode": "Part des dépassements des spécialistes en ville payée par les complémentaires : (financement des complémentaires − ticket modérateur) ÷ dépassements, les complémentaires payant d’abord le ticket modérateur (méthode de la DREES et du HCAAM, rapport d’octobre 2025, annexe 4). Complémentaires de l’année (comptes de la santé) ; ticket modérateur et dépassements de 2025 ramenés à l’année par leur évolution dans Open DAMIR : complémentaires 2,30 Md€, ticket modérateur 1,24 Md€, dépassements 1,99 Md€. Champ : soins de spécialistes en ville (cabinets et centres de santé), radiologues exclus ; appliquée aussi à l’imagerie, dont les comptes de la santé ne séparent pas complémentaires et ménages (hypothèse)."
+      },
+      {
+        "valeur": 0.499293,
+        "unite": "part",
+        "annee": 2025,
+        "statut": "estime",
+        "source": "drees_cns2026_f04",
+        "reference": "DREES, Les dépenses de santé en 2025 (édition 2026) : fiche 4, graphique 4 (p. 6 du PDF de la fiche : ticket modérateur et dépassements des soins de médecins spécialistes, 2025) ; fiche 12, texte (p. 5 : dépassements en ville, 2,1 Md€) et tableau 6 (p. 7 : complémentaires et ménages) ; jeu « cns_financement » (poste p21120_p21412, financeur f200, 2021 à 2024) ; Open DAMIR (évolution du ticket modérateur et des dépassements). Extraits conservés dans sources/drees-fiches/ et sources/drees/ ; agrégats dans sources/open-damir/specialites-AAAA.tsv.",
+        "date_controle": "2026-12-13",
+        "methode": "Part des dépassements des spécialistes en ville payée par les complémentaires : (financement des complémentaires − ticket modérateur) ÷ dépassements, les complémentaires payant d’abord le ticket modérateur (méthode de la DREES et du HCAAM, rapport d’octobre 2025, annexe 4). Valeurs publiées pour 2025 : complémentaires 2,35 Md€, ticket modérateur 1,30 Md€, dépassements 2,10 Md€. Champ : soins de spécialistes en ville (cabinets et centres de santé), radiologues exclus ; appliquée aussi à l’imagerie, dont les comptes de la santé ne séparent pas complémentaires et ménages (hypothèse)."
+      }
+    ]
   },
   "effectifs": {
     "agg_med": [
