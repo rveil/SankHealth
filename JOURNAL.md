@@ -2,6 +2,18 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.61.0 — 13 décembre 2026
+
+Médecins libéraux : forfaits isolés (décision de l’auteur).
+
+- **Taux de remboursement sur les actes seuls** : le taux de chaque spécialité porte désormais sur ses actes ; ses forfaits et contrats (forfait patientèle médecin traitant, ROSP, forfait structure, permanence et régulation des soins, primes de responsabilité et d’accréditation des spécialistes…), isolés par la nature de prestation dans Open DAMIR, sont comptés entièrement pour la Sécurité sociale. Calage inchangé (la somme retrouve l’ensemble des spécialistes). Effet faible : au plus 2 M€ par spécialité et par an.
+- **Sources** : agrégats Open DAMIR par nature de prestation (`sources/open-damir/natures-medecins-AAAA.tsv`, 2021 à 2025) ; note de méthode, § 14.
+- **Arbitrages** : décisions de l’auteur sur les points de la 0.60.0 (`docs/arbitrages.md`).
+- **À valider par l’auteur** :
+  1. liste des natures forfaitaires (majorations soumises au ticket modérateur laissées avec les actes) ;
+  2. natures sans libellé dans le lexique de 2021, laissées avec les actes ;
+  3. forfaits comptés à l’année de versement (ROSP et forfait structure versés l’année suivant les soins).
+
 ## 0.60.2 — 13 décembre 2026
 
 - **Médecins libéraux** : taux de remboursement de 2023 mesurés dans Open DAMIR (ils étaient interpolés) ; toutes les années de 2021 à 2025 sont désormais mesurées. Part des dépassements des spécialistes payée par les complémentaires en ville en 2023 : 50 %.
