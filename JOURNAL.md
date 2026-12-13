@@ -2,6 +2,26 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.56.0 — 13 décembre 2026
+
+Parcours et Explorer en onglets (demande de l’auteur).
+
+- **Bouton « Parcours »** (à la place de « Démo ») : il ouvre le choix entre la démo générale, mise en avant, et six parcours thématiques. `?panneau=parcours` l’ouvre. `?demo`, `?demo=N`, `parcours=demo`, les anciens liens par profil et les adresses des parcours existants ouvrent toujours l’équivalent.
+- **Démo générale** refaite en huit étapes : qui paie, qui est payé et où va l’argent, zoom, ONDAM, Pathologies, comparaison, partage.
+- **Parcours** : « Pilotage de l’ONDAM » (indemnités journalières, taux officiel) et « Les médecins libéraux en négociation » (secteurs, Optam, dépassements, honoraires par spécialité, exercice coordonné) enrichis. Nouveaux : « Les dépenses hospitalières », « Les dépenses par pathologie », « Où va l’argent », « Les fonctionnalités » (avec halo, comme la démo).
+- **Explorer en trois onglets** : « Rechercher », « Arborescences » (les arbres des colonnes, produits par le même code que les fenêtres « i », complétés des périmètres, des pathologies, des professions et des organismes ; les listes à plat disparaissent), « Questions » (rangées par thème). Navigation au clavier selon le motif « onglets ».
+- **Seize questions nouvelles**, une au moins pour chaque ajout des versions 0.36.0 à 0.54.0 ; montants calculés depuis les données.
+- **Documentation** : guide (Explorer ; démo, parcours et questions), architecture, captures de la démo et d’Explorer.
+- **Tests** : structure, gabarits pour chaque année, état valide de chaque étape, compatibilité des adresses, onglets au clavier, axe-core sur la fenêtre « Parcours », chaque onglet et chaque étape ; quatre largeurs.
+- **À valider par l’auteur** :
+  1. textes des 8 étapes de la démo, des 4 parcours nouveaux, des étapes ajoutées aux 2 parcours existants, des 16 questions (titres, formulations, réponses) et des 9 thèmes ;
+  2. organismes présentés à plat par sous-type (régimes, caisses, complémentaires, établissements…), sans rattachement régime › caisse ni famille › organisme ;
+  3. vue Pathologies : l’onglet « Arborescences » montre l’arbre des pathologies à la place des colonnes ;
+  4. liste blanche « secteur 1 », « secteur 2 », « T2A » dans le test « aucun chiffre » ;
+  5. en-tête de la fiche non collant pendant une lecture ;
+  6. dépense par patient : vue fixée sur le groupe le plus coûteux par patient, nommé d’après les données ;
+  7. questions des fenêtres « i » : elles ouvrent la fenêtre par-dessus la carte de la question.
+
 ## 0.55.0 — 13 décembre 2026
 
 Cohérence des ajouts des versions 0.36.0 à 0.54.0 (demande de l’auteur).
