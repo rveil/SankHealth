@@ -2,6 +2,15 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.63.0 — 13 décembre 2026
+
+Pages de documentation au téléphone : bandeau figé (demande de l’auteur).
+
+- **Bandeau compact figé** : au téléphone, le bandeau des pages Lisez-moi, Guide, Sources et méthodes, Limites, Écarts, Versions, Retours et À propos reste en haut de l’écran pendant le défilement. Il tient sur une ligne (« ← Diagramme », puis les huit onglets, que l’on fait glisser horizontalement ; l’onglet de la page est amené à l’écran). Sur ordinateur, rien ne change.
+- **Arbitrages** : amorces des quatre puces du point « Niveaux des financeurs » validées par l’auteur (`docs/arbitrages.md`).
+- **Tests** : à 390 px, bandeau figé et compact après défilement, onglets sur une ligne défilante, onglet de la page visible, aucun défilement horizontal de la page (le test remplace celui qui exigeait les huit onglets visibles à la fois).
+- **À valider par l’auteur** : forme courte « ← Diagramme » au téléphone.
+
 ## 0.62.1 — 13 décembre 2026
 
 Limites : point « Niveaux des financeurs » découpé (décision de l’auteur).

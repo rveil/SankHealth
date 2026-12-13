@@ -175,7 +175,10 @@ test('HTML : aucun texte sous 11 px (page, fenêtres « i », fiche)', { skip: S
   } finally { await env.fermer(); }
 });
 
-test('documentation à 390 px : tous les onglets visibles, pas de défilement horizontal', { skip: SAUT, timeout: 60000 }, async t => {
+// Version 0.63.0 (décision de l'auteur) : au téléphone, bandeau compact figé
+// sur une ligne ; les onglets défilent horizontalement dans leur ligne, celui
+// de la page est amené à l'écran ; la page elle-même ne défile pas en largeur.
+test('documentation à 390 px : bandeau figé sur une ligne, onglet de la page visible, pas de défilement horizontal', { skip: SAUT, timeout: 60000 }, async t => {
   const env = await demarrer(t);
   if (!env) return;
   try {
@@ -183,9 +186,18 @@ test('documentation à 390 px : tous les onglets visibles, pas de défilement ho
     const page = await contexte.newPage();
     for (const doc of ['lisez-moi', 'guide', 'sources-et-methodes', 'limites', 'ecarts', 'versions', 'a-propos', 'retours']) {
       await page.goto(`${env.adresse}${doc}.html`);
-      const liens = await page.evaluate(() => [...document.querySelectorAll('.doc-nav a')].map(a => { const r = a.getBoundingClientRect(); return [a.textContent.trim(), r.left, r.right]; }));
+      const liens = await page.evaluate(() => [...document.querySelectorAll('.doc-nav a')].map(a => { const r = a.getBoundingClientRect(); return [a.textContent.trim(), r.left, r.right, a.getAttribute('aria-current')]; }));
       assert.equal(liens.length, 8);
-      for (const [n, g, d] of liens) assert.ok(g >= 0 && d <= 390, `${doc} : onglet « ${n} » ${g}–${d}`);
+      const courant = liens.find(l => l[3] === 'page');
+      assert.ok(courant && courant[1] >= 0 && courant[2] <= 390, `${doc} : onglet de la page visible (${courant && courant[1]}–${courant && courant[2]})`);
+      // une seule ligne d'onglets, que l'on fait défiler
+      const hauts = await page.evaluate(() => new Set([...document.querySelectorAll('.doc-nav a')].map(a => Math.round(a.getBoundingClientRect().top))).size);
+      assert.equal(hauts, 1, `${doc} : onglets sur une ligne`);
+      assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('.doc-nav ul')).overflowX), 'auto', `${doc} : ligne d'onglets défilante`);
+      // bandeau figé et compact après défilement de la page
+      await page.evaluate(() => window.scrollTo(0, 1200));
+      const entete = await page.evaluate(() => { const r = document.querySelector('.doc-entete').getBoundingClientRect(); return [r.top, r.height]; });
+      assert.ok(Math.abs(entete[0]) < 1 && entete[1] <= 64, `${doc} : bandeau figé (${entete[0]}, ${entete[1]} px)`);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), true, doc);
     }
     await contexte.close();
