@@ -109,6 +109,7 @@ Inventaire : 16 points en quatre séries (données et méthodes ; sources et lib
 | 13 déc. 2026 | Exploitants agricoles : indemnités journalières (IJ Amexa) retirées de la clé de financement, statut « estimé » | 0.58.1 | Validé | Rien. |
 | 13 déc. 2026 | Chiffres de la MSA repris malgré la réserve de ses mentions légales | 0.58.1 | Validé : repris avec citation de la source, même règle que l’ATIH, les CHU et les rapports de solvabilité | MSA ajoutée aux clauses à soumettre au juriste (rubrique « Du ressort de l’auteur » ci-dessous). |
 | 13 déc. 2026 | Point « Niveaux des financeurs » des Limites : trop long d’un seul tenant | 0.58.1 | Le découper, même contenu, en une phrase d’introduction et quatre puces (régimes, branche AT-MP, État et AME, complémentaires) | Fait (0.62.1) : champ facultatif `puces` des points de Limites (`data/textes.json`), rendu en liste dans la page et le panneau. |
+| 13 déc. 2026 | Limites, « Niveaux des financeurs » : amorces des quatre puces (« Régimes d’assurance maladie : », « Branche AT-MP : », « État et aide médicale de l’État : », « Organismes complémentaires : ») | 0.62.1 | Validées | Rien. |
 
 ## À faire (session principale)
 
