@@ -29,6 +29,22 @@ export const ONGLETS = [
 
 // Arbre tiré des lignes de l'index (rangées parent d'abord, avec leur niveau) :
 // nœuds au format de l'arbre des colonnes (src/interface/arborescence.js).
+// Arbre des organismes (version 0.58.0) : chaque organisme sous son
+// organisme de rattachement (« parent », data/organismes.json : caisse sous
+// son régime, organisme complémentaire sous sa famille, établissement sous sa
+// catégorie, groupe de cliniques sous « Cliniques privées ») ; les organismes
+// sans parent sont rangés par sous-type, dans l'ordre des intertitres.
+// [{ id, libelle, noeuds }], un groupe par sous-type qui a des racines.
+export function arbreOrganismes(lignes) {
+  const ids = new Set(lignes.map(e => e.id));
+  const enfants = id => lignes.filter(e => e.parent === id);
+  const ranger = (e, niveau, acc) => { acc.push({ ...e, niveau }); for (const c of enfants(e.id)) ranger(c, niveau + 1, acc); return acc; };
+  return SOUS_TYPES_ORGANISMES.map(st => {
+    const racines = lignes.filter(e => e.sousType === st.id && !(e.parent && ids.has(e.parent)));
+    return { id: st.id, libelle: st.libelle, noeuds: arbreDepuisIndex(racines.flatMap(e => ranger(e, 0, []))) };
+  }).filter(g => g.noeuds.length);
+}
+
 export function arbreDepuisIndex(lignes) {
   const racines = [], pile = [];
   for (const e of lignes) {
@@ -217,10 +233,7 @@ export class Explorer extends Component {
     const orgs = parType('organismes');
     const organismes = orgs.length ? section('organismes', libelle('organismes'), [
       html`<p class="hf-perspective-note">Chaque montant est dans le champ de sa source (nommé à droite), distinct de la CSBM : il n’est pas la part d’un nœud du diagramme. Un tiret signale un montant non publié pour l’année. Les parts et l’écart de champ sont dans les fiches.</p>`,
-      ...SOUS_TYPES_ORGANISMES.map(st => {
-        const l = orgs.filter(e => e.sousType === st.id);
-        return l.length ? html`<div key=${st.id}><h4>${st.libelle}</h4><${Arbre} noeuds=${arbreDepuisIndex(l)} ouvrir=${parIndex} libelle=${st.libelle} /></div>` : null;
-      })]) : null;
+      ...arbreOrganismes(orgs).map(g => html`<div key=${g.id}><h4>${g.libelle}</h4><${Arbre} noeuds=${g.noeuds} ouvrir=${parIndex} libelle=${g.libelle} /></div>`)]) : null;
     const perimetres = parType('perimetres');
     return [
       html`<p key="note" class="hf-perspective-note">Les arbres des colonnes du diagramme, comme dans les fenêtres « i » de leurs titres, pour l’année ${S.year} et le périmètre ${M.PERIMETRES[S.perimetre].libelle}${S.perimetre === 'pathologies' ? ' (la vue Pathologies a son propre arbre, plus bas)' : ''}. Un clic ouvre le bloc dans le diagramme, sa fiche ouverte. La recherche couvre toutes les entités.</p>`,
