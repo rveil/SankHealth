@@ -1498,6 +1498,25 @@ export function construire(table = lireExtrait(), oc = lireOc()) {
           : ['produits d’assurance maladie (ATIH, titre 1)', ['produits_assurance_maladie']]);
     o.champ_court = court; o.principal = principal;
   }
+  // Rattachement dans l'arbre des organismes (onglet « Arborescences »
+  // d'« Explorer », version 0.58.0) : « parent ». Un organisme détaillé
+  // (« detail_de ») est rattaché à l'organisme qu'il détaille ; une caisse, au
+  // régime dont elle est la caisse (« caisse » du régime) s'il n'y en a qu'un ;
+  // la branche AT-MP, au régime général ; un groupe de cliniques, à la
+  // catégorie « Cliniques privées ». Sans parent : régimes, familles de
+  // complémentaires, catégories d'établissements, spécialités, et les caisses
+  // sans régime unique (CCMSA, qui gère les deux régimes agricoles ; CNSA ; État
+  // pour l'AME).
+  const PARENTS_FIXES = { cnam_atmp: 'regime_general' };
+  for (const o of organismes) {
+    let parent = o.detail_de || PARENTS_FIXES[o.id] || null;
+    if (!parent && o.type === 'caisse') {
+      const regimes = organismes.filter(r => r.type === 'regime' && r.caisse === o.id);
+      if (regimes.length === 1) parent = regimes[0].id;
+    }
+    if (!parent && o.type === 'groupe_etablissements') parent = 'cliniques';
+    if (parent) o.parent = parent;
+  }
   for (const o of organismes) {
     const noms = OBJETS[o.id] || OBJETS[o.type] || [];
     o.mesures = o.mesures.map((m, i) => ({ objet: noms[i] || noms[0], ...m }));

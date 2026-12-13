@@ -150,7 +150,7 @@ export function indexDesEntites(modele, donnees, annee) {
 
   // Nœuds d'écart de la vue ONDAM (versions 0.36.0 et 0.38.0) : part d'un
   // sous-objectif que la CSBM ne mesure pas, ou CSBM au-delà du sous-objectif
-  for (const n of Object.values(ondam.nodes).filter(x => x.kind === 'ecart' && x.value > 1e-9)) ajouter('offreurs', n.id, n.label + ' (écart ONDAM)', n.value, 'ondam', {});
+  for (const n of Object.values(ondam.nodes).filter(x => x.kind === 'ecart' && x.value > 1e-9)) ajouter('offreurs', n.id, n.label + ' (vue ONDAM)', n.value, 'ondam', {});
 
   // Secteurs conventionnels des médecins libéraux (versions 0.53.0 et
   // 0.54.0) : chaque secteur, sélectionné dans le zoom de la famille,
@@ -216,6 +216,8 @@ export function indexDesEntites(modele, donnees, annee) {
       etat: { year: annee, perimetre: 'csbm', entite: id, panneau: null, isoler: false, detailler: false, modes: false, secteurs: false, intermediaires: false, selection: null },
       termes: [o.libelle, o.court, ...(synonymes[id] || [])].map(normaliser),
       champCourt: o.champ_court,
+      // organisme de rattachement dans l'arbre d'« Explorer » (version 0.58.0)
+      ...(o.parent ? { parent: idEntiteOrganisme(o.parent) } : {}),
     });
   }
   // Synonymes d'un offreur seul dans son regroupement : portés par le regroupement.
