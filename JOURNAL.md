@@ -2,6 +2,17 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.57.1 — 13 décembre 2026
+
+Recherches de sources et décisions de l’auteur du 13 décembre 2026. Aucun montant ne change.
+
+- **Rapport « Charges et produits »** : le registre cite la page de publication du rapport, adresse stable, au lieu de l’adresse directe du PDF.
+- **ESPIC** : aucune source publique ne donne leurs impôts et taxes rapportés aux charges (fiche ESPIC de la DREES suspendue ; notes de l’ATIH sans les ESPIC à part) ; le ratio des hôpitaux publics reste appliqué, avec les sources à surveiller dans la procédure de mise à jour.
+- **Régimes** : la Commission des comptes ne publie la structure de dépense que pour l’ensemble des régimes autres que le régime général ; l’hypothèse commune reste en vigueur, signalée dans « Limites » ; les publications de la MSA restent à lire.
+- **Accord des maisons de santé** : l’exercice 2025 reste estimé par la dernière croissance annuelle, à remplacer par le montant réel dès sa publication (rappel dans la procédure de mise à jour).
+- **Arbitrages** : décisions de l’auteur du 13 décembre 2026 (`docs/arbitrages.md`).
+- **À valider par l’auteur** : rédaction du point « Niveaux des financeurs » des Limites ; lecture des publications de la MSA pour la structure de dépense des exploitants agricoles.
+
 ## 0.57.0 — 13 décembre 2026
 
 Médecins par secteur conventionnel : décisions de l’auteur sur les points à valider de la 0.53.0.
