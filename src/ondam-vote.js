@@ -1,4 +1,4 @@
-// ONDAM voté en regard de l'ONDAM réalisé (version 0.64.0, décisions de
+// ONDAM voté en regard de l'ONDAM réalisé (version 0.65.0, décisions de
 // l'auteur du 13 décembre 2026).
 //
 // Pour chaque année : l'objectif initial (loi de financement de la sécurité

@@ -2,6 +2,24 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.64.0 — 13 décembre 2026
+
+Repère d’inflation (demande de l’auteur).
+
+- **Repère « si la dépense avait suivi l’inflation »** sur les courbes d’évolution des fiches, de l’infobulle et de la lecture par organisme : ligne grise en pointillés, à la même échelle, égale au montant de la première année multiplié par l’indice des prix de chaque année et divisé par celui de la première année ; légende courte, nom accessible, valeur au survol. La dépense reste en euros courants : le repère ne corrige rien.
+- **Comparaison d’années** : la légende du bandeau donne l’inflation de la période à côté de la croissance du total de la vue.
+- **Source** : indice des prix à la consommation de l’Insee, ensemble des ménages, France hors Mayotte, moyennes annuelles 2021 à 2025, base 100 en 2015, définitives. Extrait daté dans `sources/insee/`, source `insee_ipc`, `ipc` dans `data/perspective.json`.
+- **Exports** : ligne « Indice des prix (IPC) » en fin d’onglet « Séries » du classeur ; indice dans le jeu JSON.
+- **Documentation** : guide (évolution, comparaison), Limites (le repère n’est pas une correction ; l’indice mesure les prix de la consommation des ménages, pas ceux des soins), Sources et méthodes, mise à jour annuelle et changement de base dans `docs/mise-a-jour.md`, schéma de l’export JSON, captures.
+- **Arbitrages** : forme courte « ← Diagramme » validée (`docs/arbitrages.md`).
+- **Tests** : transcription de l’extrait et empreinte ; calcul du repère et de l’inflation de la période ; aucune valeur corrigée ; exports ; rendu à 1440 et 390 px.
+- **À valider par l’auteur** :
+  1. fenêtres « i » sans repère, faute de série en euros courants (parts, ratios, une seule année, solde commercial) ;
+  2. indice en ligne, et non en colonne, dans l’onglet « Séries » ;
+  3. champ de l’indice : France hors Mayotte ;
+  4. repère masqué à l’impression de la fiche ;
+  5. série en base 2015, arrêtée en 2025 : reprendre la base 2025 à la mise à jour de janvier 2027.
+
 ## 0.63.0 — 13 décembre 2026
 
 Pages de documentation au téléphone : bandeau figé (demande de l’auteur).

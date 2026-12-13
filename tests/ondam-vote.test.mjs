@@ -1,4 +1,4 @@
-// ONDAM voté en regard du réalisé (version 0.64.0) : calculs, rattachement
+// ONDAM voté en regard du réalisé (version 0.65.0) : calculs, rattachement
 // des postes, exports, et rendu dans le navigateur (fiche, tuile, fenêtre
 // « i », repères du diagramme) à 1440 et 390 px.
 

@@ -23,6 +23,7 @@ import { ParOrganisme, BlocOrganisme, contenuFicheOrganisme } from './organismes
 import { verificationsDuBloc, regrouperVerifications } from '../sources-methodes.js';
 import { ecartsDuBloc } from '../ecarts.js';
 import { Courbe } from './courbe.js';
+import { indicesPrix } from '../inflation.js';
 import { Croissance, PrixVolume } from './evolution.js';
 import { evolutionDeLaFiche, statutDeLaSerie } from '../evolution.js';
 import { reperesDuNoeud, sourcesDesReperes } from '../exercice-coordonne.js';
@@ -111,7 +112,7 @@ export function contenuFiche(app, id) {
     // méthode du montant (répartition estimée, somme de postes, report d'un montant négatif…)
     modes,
     secteurs,
-    // ONDAM voté, rectifié et réalisé (version 0.64.0) : sous-objectif du poste, ou total
+    // ONDAM voté, rectifié et réalisé (version 0.65.0) : sous-objectif du poste, ou total
     ondamVote: S.perimetre === 'ondam' ? voteDuNoeud(donnees, n, S.year) : null,
     methode: secteurs && secteurs.bande ? secteurs.bande.methode : niveau2 ? niveau2.methode : finInfo ? finInfo.methode : modeInfo ? modeInfo.methode : S.perimetre === 'ondam' ? n.methodeOndam || null : (n.kind === 'acteur') && modele.ACTEURS.find(a => a.id === n.id)
       ? modele.ACTEURS.find(a => a.id === n.id).methodeFin : null,
@@ -367,6 +368,8 @@ function mettreEnForme(app, x) {
       id: 'evolution', libelle: `Évolution ${v.de}-${v.a}`,
       texte: `${fmtEcart(v.md)}${v.pct != null ? ' (' + pctEcart(v.pct) + ')' : ''}, en euros courants${v.provisoire ? ` ; ${v.a} provisoire` : ''}`,
       statut: v.prov.statut, serie: ev.serie, statutSerie: statutDeLaSerie(ev.serie),
+      // repère d'inflation (version 0.64.0) : la série est en euros courants
+      indices: indicesPrix(app.props.donnees),
     });
   }
   const c = app.comparaison, ref = S.comparer;
@@ -639,7 +642,7 @@ function Perspective({ p }) {
       ${p.lignes.map(l => html`<div class="hf-perspective-ligne" data-ratio=${l.id}>
         <dt>${l.libelle}</dt>
         <dd>
-          ${l.serie ? html`<${Courbe} serie=${l.serie} statut=${l.statutSerie} />` : null}
+          ${l.serie ? html`<${Courbe} serie=${l.serie} statut=${l.statutSerie} indices=${l.indices} />` : null}
           <span class="hf-num">${l.texte}</span> ${pastille(l.statut)}
           ${l.note ? html`<div class="hf-perspective-note">${l.note}</div>` : null}
         </dd>

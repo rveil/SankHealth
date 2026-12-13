@@ -28,7 +28,7 @@ test('classeur : onglets, totaux égaux au graphe, pour chaque périmètre et an
     const graphe = grapheDeLaVue(modele, etat).graphe;
     const feuilles = feuillesClasseur({ graphe, modele, donnees, annee, perimetre, graphePourAnnee: a => grapheDeLaVue(modele, etat, a).graphe, date: '2026-12-10' });
     const cas = `${perimetre} ${annee}`;
-    // vue ONDAM (version 0.64.0) : un onglet « ONDAM voté » en plus
+    // vue ONDAM (version 0.65.0) : un onglet « ONDAM voté » en plus
     assert.deepEqual(feuilles.map(f => f.nom), perimetre === 'ondam' ? [...NOMS_FEUILLES, 'ONDAM voté'] : NOMS_FEUILLES);
     for (const f of feuilles) for (const l of f.lignes) assert.equal(l.length, f.lignes[0].length, `${cas} ${f.nom} : lignes de même largeur`);
     const noeuds = feuilleDe(feuilles, 'Nœuds'), flux = feuilleDe(feuilles, 'Flux'), series = feuilleDe(feuilles, 'Séries');
@@ -258,7 +258,7 @@ test('classeur Excel dans le navigateur : bibliothèque chargée au clic, onglet
     const fin = noeuds.filter(n => n['Colonne'] === 'Financeurs' && !n['Identifiant'].startsWith('ecart')).reduce((s, n) => s + n['Montant (Md€)'], 0);
     const indicateur = await page.locator('.hf-indicateur', { hasText: 'CSBM' }).locator('.valeur').textContent();
     assert.equal(Math.round(fin), Number(indicateur.replace(/\D/g, '')), 'total du classeur = indicateur');
-    assert.ok(XLSX.utils.sheet_to_json(relu.Sheets['Séries']).length === noeuds.length);
+    assert.ok(XLSX.utils.sheet_to_json(relu.Sheets['Séries']).length === noeuds.length + 1, 'nœuds, puis la ligne de l’indice des prix (version 0.64.0)');
     await contexte.close();
   } finally { await env.fermer(); }
 });

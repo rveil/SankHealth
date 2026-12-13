@@ -329,7 +329,7 @@ test('sources et méthodes : tous les fichiers de data/ à enregistrements chiff
   // la perspective figure dans le décompte, le registre et les listes
   const r = assemblerSourcesMethodes(donnees);
   const persp = listerEnregistrements(donnees.perspective, 'perspective');
-  assert.equal(persp.length, 5);
+  assert.equal(persp.length, 6); // population, PIB, effectifs, honoraires et effectifs libéraux, IPC (version 0.64.0)
   for (const { enr } of persp) {
     const s = r.sources.find(x => x.id === enr.source);
     assert.ok(s && s.enregistrements >= 1 && s.chiffres.length >= 1, `source ${enr.source} sans chiffre`);
@@ -338,7 +338,7 @@ test('sources et méthodes : tous les fichiers de data/ à enregistrements chiff
   assert.ok(r.sources.find(x => x.id === donnees.perspective.population.source).chiffres.some(c => /Population/.test(c.libelle)));
   // ratios décrits une fois chacun, avec leur méthode
   const ratios = r.derivees.filter(d => d.ratio);
-  assert.deepEqual(ratios.map(d => d.chemin), ['ratio.par_habitant', 'ratio.part_du_pib', 'ratio.par_professionnel', 'ratio.honoraires_par_professionnel']);
+  assert.deepEqual(ratios.map(d => d.chemin), ['ratio.par_habitant', 'ratio.part_du_pib', 'ratio.repere_inflation', 'ratio.par_professionnel', 'ratio.honoraires_par_professionnel']);
   assert.ok(ratios.every(d => d.statut === 'calcule' && d.methode.length > 40));
   // un fichier absent des données est toléré
   const sans = { ...donnees }; delete sans.perspective;

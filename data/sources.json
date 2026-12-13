@@ -578,6 +578,15 @@
       "consultations": ["2026-12-06", "2026-12-11"],
       "note": "Fichier T_1101_1103_fr.xlsx, onglet « T_1101 en niveau », ligne B1GQ. Extrait conservé dans sources/insee/ (voir LISEZMOI)."
     },
+    "insee_ipc": {
+      "libelle": "INSEE — Indices des prix à la consommation, moyennes annuelles (ensemble des ménages, base 2015)",
+      "organisme": "Institut national de la statistique et des études économiques (Insee)",
+      "titre": "Prix à la consommation — résultats annuels (Informations rapides), fichiers « Données complémentaires », onglet « Moyennes annuelles »",
+      "edition": "Éditions 2022 (parue le 13 janvier 2023), 2023 (parue le 12 janvier 2024) et 2025 (parue le 15 janvier 2026, fichier mis à jour le 21 janvier 2026) : moyennes annuelles 2021 à 2025, définitives",
+      "url": "https://www.insee.fr/fr/statistiques/8726461",
+      "date_consultation": "2026-12-13",
+      "note": "Ligne 0 « ENSEMBLE » de l'onglet « Moyennes annuelles », champ France hors Mayotte ; éditions 2022 et 2023 : adresses dans le LISEZMOI. Extrait conservé dans sources/insee/ (voir LISEZMOI). Repère d'inflation des courbes seulement : aucune valeur du site n'est corrigée. Licence Ouverte 2.0 (Etalab)."
+    },
     "drees_demographie_ps": {
       "libelle": "DREES — La démographie des professionnels de santé depuis 2012 (RPPS)",
       "organisme": "Direction de la recherche, des études, de l’évaluation et des statistiques (DREES)",

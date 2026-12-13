@@ -1,4 +1,4 @@
-// ONDAM voté en regard du réalisé (version 0.64.0) : bloc de la fiche (total
+// ONDAM voté en regard du réalisé (version 0.65.0) : bloc de la fiche (total
 // et sous-objectifs de la vue ONDAM), série de la fenêtre « i » de la tuile
 // ONDAM ; ligne « voté » des accolades du diagramme (src/interface/diagramme.js). Calculs : src/ondam-vote.js.
 

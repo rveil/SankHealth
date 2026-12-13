@@ -23,7 +23,7 @@ L'édition paraît chaque année en automne ; elle révise les années précéde
 2. Dans `data/agregats.json`, pour chaque année concernée : `ondam` (ONDAM réalisé), `ondam_sous_objectifs` et `ij` (indemnités journalières des soins de ville), avec `source`, `reference` (tableau, ligne, page), `date_controle`. Marquer `donnees_provisoires` pour une année non définitive et le retirer quand elle est consolidée.
 3. Ajouter une nouvelle année : l'ajouter dans `agregats.json` (`annees`), vérifier `annee_par_defaut`, et lancer l'import DREES si l'année figure dans l'extrait.
 4. Si les sous-objectifs publiés, arrondis, ne totalisent pas l'ONDAM, ne rien corriger : l'écart d'arrondi s'affiche (architecture § 4.1).
-5. ONDAM voté (version 0.64.0) : le même tableau du rapport d'automne donne, à côté du constat, l'objectif de la loi de financement de l'année (« en LFSS N », `ondam_initial`) et l'objectif rectifié par la loi de financement suivante (« en LFSS N+1 », `ondam_rectifie`), total et sous-objectifs (personnes âgées et personnes handicapées réunies, comme pour le réalisé). Les reprendre au champ de l'année tel que le tableau les présente, sans les recalculer sur un autre champ ; ajouter la nouvelle année (son objectif rectifié vient du rapport de l'automne suivant : le reprendre alors). Si la nomenclature des sous-objectifs change, adapter les clés et le texte de l'année dans `data/textes.json` (`ondam_vote.annees_delicates`). `tests/transcription-agregats.test.mjs` vérifie que chaque valeur figure sur la ligne de son sous-objectif dans l'extrait.
+5. ONDAM voté (version 0.65.0) : le même tableau du rapport d'automne donne, à côté du constat, l'objectif de la loi de financement de l'année (« en LFSS N », `ondam_initial`) et l'objectif rectifié par la loi de financement suivante (« en LFSS N+1 », `ondam_rectifie`), total et sous-objectifs (personnes âgées et personnes handicapées réunies, comme pour le réalisé). Les reprendre au champ de l'année tel que le tableau les présente, sans les recalculer sur un autre champ ; ajouter la nouvelle année (son objectif rectifié vient du rapport de l'automne suivant : le reprendre alors). Si la nomenclature des sous-objectifs change, adapter les clés et le texte de l'année dans `data/textes.json` (`ondam_vote.annees_delicates`). `tests/transcription-agregats.test.mjs` vérifie que chaque valeur figure sur la ligne de son sous-objectif dans l'extrait.
 
 ## 3. Autres sources (profils d'emploi)
 
@@ -65,6 +65,15 @@ Chaque été (juillet), l'Assurance Maladie publie une nouvelle version de la ca
 4. **Douanes** (`dgddi_historique_a129`) : séries annuelles A129 de lekiosque.finances.gouv.fr (« Les données A129 », données agrégées), mises à jour chaque mois ; reprendre l'archive après la publication des résultats annuels (février). Les repères de 2000 et 2010 (`dgddi_comex_2025`) ne changent pas.
 
 Le schéma d'emboîtement, la ligne « part du PIB · par habitant » et le graphique de la CSBM se recalculent seuls à partir de `data/agregats.json`, `data/consommation.json` et `data/perspective.json`.
+
+## 3 septies bis. Indice des prix à la consommation (repère d'inflation)
+
+`data/perspective.json` (`ipc`) porte les moyennes annuelles de l'indice des prix à la consommation de l'Insee (ensemble des ménages), qui servent au repère « si la dépense avait suivi l'inflation » des courbes et à l'inflation de la période dans la comparaison d'années (`src/inflation.js`). Aucune valeur du site n'en dépend.
+
+1. Chaque mi-janvier, l'Insee publie les résultats annuels de l'année écoulée (Informations rapides « Prix à la consommation — résultats annuels », fichier « Données complémentaires », onglet « Moyennes annuelles », ligne 0 « ENSEMBLE »). Télécharger le fichier, noter sa date et son empreinte SHA-256.
+2. Ajouter la ligne de l'année à `sources/insee/ipc-moyennes-annuelles-2021-2025.csv` (renommer le fichier et mettre à jour son empreinte et sa description dans `sources/insee/LISEZMOI.md`), puis l'année dans `ipc.par_annee` de `data/perspective.json` ; mettre à jour `reference`, `date_controle` et l'entrée `insee_ipc` de `data/sources.json` (édition, consultation).
+3. Changement de base : la série en base 2015 s'arrête en 2025 (passage à la base 2025 en janvier 2026). Pour 2026 et après, reprendre toute la série dans la nouvelle base, avec les valeurs d'une même publication (le repère ne dépend que des rapports entre années) ; les années communes à deux éditions doivent concorder (test).
+4. `node --test` : `tests/inflation.test.mjs` vérifie la transcription, l'empreinte de l'extrait et la présence de chaque année des données.
 
 ## 3 octies. Médecins libéraux par secteur conventionnel
 

@@ -232,7 +232,7 @@ export function rendreDiagramme(app) {
 
   // ----- accolades : familles de destinations, ou sous-objectifs en vue ONDAM -----
   const accolades = [];
-  // ONDAM voté (version 0.64.0 ; décision de l'auteur : pas de trait sur le
+  // ONDAM voté (version 0.65.0 ; décision de l'auteur : pas de trait sur le
   // diagramme) : la ligne de montant de chaque accolade porte « voté … » ;
   // une zone transparente sur ses deux lignes de texte donne le nom
   // accessible et le survol (voté, loi, réalisé)

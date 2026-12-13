@@ -37,7 +37,7 @@ export function Bandeau({ app, bandeau }) {
   // Sous les trois agrégats : part du PIB et montant par habitant (lot 6,
   // version 0.47.0) ; chaque tuile a son bouton « i » (fenêtre explicative).
   const choixPerimetre = ['csbm', 'ondam', 'dcsi'].map(k => ({ id: k, libelle: M.PERIMETRES[k].libelle, value: fmt(Y[k]), sub: M.PERIMETRES[k].indicateur, ctx: ligneContexte(M, D, k, S.year) }));
-  // ONDAM voté (loi de financement initiale) sous le réalisé (version 0.64.0)
+  // ONDAM voté (loi de financement initiale) sous le réalisé (version 0.65.0)
   const vote = ondamVote(D, S.year);
   // une seule ligne, à la place du sous-titre, pour garder la hauteur du bandeau
   if (vote) { choixPerimetre[1].sub = `Réalisé · ${(D.textes.ondam_vote || {}).tuile || 'voté'} ${fmt(vote.initial.valeur)}`; choixPerimetre[1].vote = true; }

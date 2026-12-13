@@ -26,6 +26,7 @@ const LIBELLES_AGREGATS = {
 const LIBELLES_PERSPECTIVE = {
   population: 'Population au 1er janvier (mise en perspective)',
   pib: 'Produit intérieur brut à prix courants (mise en perspective)',
+  ipc: 'Indice des prix à la consommation, moyennes annuelles (repère d’inflation des courbes)',
   effectifs: 'Effectifs de professionnels de santé (mise en perspective)',
   honoraires_liberaux: 'Honoraires des professionnels libéraux par spécialité (mise en perspective)',
   effectifs_liberaux: 'Effectifs de professionnels libéraux par spécialité (mise en perspective)',
@@ -238,6 +239,8 @@ function ratiosCalcules(donnees, libelles) {
     'Montant d\'une entité dans la vue affichée, divisé par la population au 1er janvier de l\'année affichée. Calculé à l\'affichage ; son statut est le moins bon de ses composantes (calculé au mieux). Aucun ratio n\'est donné pour une année dont la population n\'est pas publiée.'));
   if (P.pib) liste.push(ratio('part_du_pib', 'Part du PIB (fiches des périmètres)', { annees: anneesDeSerie(P.pib), source: P.pib.source, reference: P.pib.reference },
     'Montant d\'un agrégat (CSBM, DCSi, ONDAM) divisé par le produit intérieur brut à prix courants de l\'année affichée. Calculé à l\'affichage ; réservé aux agrégats.'));
+  if (P.ipc) liste.push(ratio('repere_inflation', 'Repère « si la dépense avait suivi l’inflation » (courbes d’évolution, comparaison d’années)', { annees: anneesDeSerie(P.ipc), source: P.ipc.source, reference: P.ipc.reference },
+    'Ligne grise en pointillés tracée à côté de la courbe d\'un montant : montant de la première année affichée multiplié par l\'indice des prix à la consommation de l\'année (Insee, ensemble des ménages, moyenne annuelle), divisé par celui de la première année. Dans la comparaison d\'années, l\'inflation de la période est le rapport des indices des deux années, moins un. C\'est un repère, non une correction : tous les montants du site restent en euros courants ; l\'indice mesure les prix de la consommation des ménages, pas ceux des soins.'));
   if (P.effectifs) liste.push(ratio('par_professionnel', 'Montant par professionnel (fiches)', { annees: anneesDeSerie(P.effectifs), source: P.effectifs.source, reference: P.effectifs.reference },
     `Montant d'une entité dans la vue affichée, divisé par l'effectif de professionnels de la profession correspondante au 1er janvier de l'année affichée${profs.length ? ' (' + profs.join(', ') + ')' : ''}. C'est une dépense rapportée à un effectif, et non un revenu : elle couvre aussi les charges, les prélèvements et les achats. Aucun ratio pour les professions dont l'effectif n'est pas publié au 1er janvier. Pour les médecins spécialistes (et l'ensemble des médecins), le montant ne comprend pas les honoraires perçus en clinique, que les comptes de la santé rangent dans les soins hospitaliers privés : le ratio sous-estime l'activité des spécialistes qui opèrent, endorment ou accouchent en clinique.`));
   if (P.honoraires_liberaux && P.effectifs_liberaux) {

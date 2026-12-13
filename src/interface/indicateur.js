@@ -47,7 +47,7 @@ export function contenuIndicateur(app, tuile) {
       c.graphique = depensesPubliques(M, D, S.year); if (c.graphique) c.sources.push(...c.graphique.sources);
       // évolution entre constats, avec le taux officiel à périmètre constant (version 0.47.2)
       c.evolution = evolutionOndam(D, S.year); if (c.evolution) c.sources.push(...c.evolution.sources);
-      // ONDAM voté, rectifié et réalisé, toutes les années (version 0.64.0)
+      // ONDAM voté, rectifié et réalisé, toutes les années (version 0.65.0)
       c.vote = serieOndamVote(D); c.sources.push(...c.vote.flatMap(v => v.sources));
     }
     if (tuile === 'dcsi') { c.graphique = comparaisonInternationale(D); if (c.graphique) c.sources.push(...c.graphique.sources); }

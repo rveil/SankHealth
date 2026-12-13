@@ -83,7 +83,7 @@ test('ONDAM réalisé, sous-objectifs et taux officiel : lus dans l’extrait de
   }
 });
 
-// ONDAM voté (version 0.64.0) : objectif initial et rectifié, colonnes
+// ONDAM voté (version 0.65.0) : objectif initial et rectifié, colonnes
 // voisines (« en LFSS N », « en LFSS N+1 ») de la ligne de chaque
 // sous-objectif, dans le même tableau que le constat.
 test('ONDAM voté et rectifié : colonnes voisines de la ligne de chaque sous-objectif, dans l’extrait cité', () => {
