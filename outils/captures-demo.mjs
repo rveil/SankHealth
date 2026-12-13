@@ -1,8 +1,8 @@
 // Captures d'écran de la démo générale, des parcours thématiques et
-// d'« Explorer » (version 0.55.0) : une capture par étape de la démo, la mise
+// d'« Explorer » (version 0.56.0) : une capture par étape de la démo, la mise
 // en évidence des commandes (deux styles, mouvement réduit, téléphone), le
 // choix des parcours, une étape de chaque parcours, « Explorer » en onglets
-// (recherche, question trouvée par une phrase, flux d'au moins 10 Md€, index,
+// (recherche, question trouvée par une phrase, flux d'au moins 10 Md€, arborescences,
 // questions par thème) et les questions proposées par une fiche.
 //
 // Usage : node outils/captures-demo.mjs [dossier=docs/captures/demo] [échelle=1]
@@ -80,8 +80,8 @@ try {
   await ordi.getByRole('tab', { name: 'Questions' }).click();
   await ordi.locator('[data-question]').first().waitFor();
   await capturer(ordi, 'explorer-questions');
-  await ordi.getByRole('tab', { name: 'Index' }).click();
-  await capturer(ordi, 'explorer-index');
+  await ordi.getByRole('tab', { name: 'Arborescences' }).click();
+  await capturer(ordi, 'explorer-arborescences');
   await ordi.getByRole('tab', { name: 'Rechercher' }).click();
   await ordi.getByRole('searchbox').fill('qui finance les hôpitaux publics ?');
   await ordi.locator('[data-question-trouvee]').first().waitFor();

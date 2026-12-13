@@ -318,7 +318,7 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       assert.equal(await debordement(page), 0);
     });
 
-    await t.test('explorer : index par type, recherche au clavier, vue d’entité', async () => {
+    await t.test('explorer : onglets, arborescences, recherche au clavier, vue d’entité', async () => {
       await page.goto(env.adresse);
       await page.waitForSelector('[data-noeud]');
       await page.locator('body').press('/');
@@ -326,22 +326,23 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       await champ.waitFor();
       assert.equal(await page.evaluate(() => document.activeElement.id), 'hf-recherche-champ', 'focus dans le champ');
       assert.equal(parametres().get('panneau'), 'explorer');
-      // onglets (version 0.55.0) : flèches du clavier, l'index par type dans « Index »
+      // onglets (version 0.56.0) : flèches du clavier, les arbres dans « Arborescences »
       const onglet = nom => page.getByRole('tab', { name: nom, exact: true });
       assert.equal(await onglet('Rechercher').getAttribute('aria-selected'), 'true');
       await onglet('Rechercher').focus();
       await page.keyboard.press('ArrowRight');
-      assert.equal(await onglet('Index').getAttribute('aria-selected'), 'true');
-      assert.equal(await page.evaluate(() => document.activeElement.id), 'hf-onglet-index', 'le focus suit l’onglet');
-      assert.equal(await page.getByRole('tabpanel').getAttribute('aria-labelledby'), 'hf-onglet-index');
-      for (const titre of ['Périmètres', 'Financeurs', 'Professions', 'Destinations (emploi des ressources)']) {
-        assert.ok(await page.getByRole('heading', { name: titre, exact: true }).isVisible(), titre);
+      assert.equal(await onglet('Arborescences').getAttribute('aria-selected'), 'true');
+      assert.equal(await page.evaluate(() => document.activeElement.id), 'hf-onglet-arborescences', 'le focus suit l’onglet');
+      assert.equal(await page.getByRole('tabpanel').getAttribute('aria-labelledby'), 'hf-onglet-arborescences');
+      // mêmes arbres que les fenêtres « i » des colonnes, puis périmètres, pathologies, professions, organismes
+      for (const titre of ['Périmètres', 'Financeurs', 'Modes de rémunération', 'Offreurs de soins', 'Intermédiaires', 'Destinations', 'Professions']) {
+        assert.ok(await page.getByRole('heading', { name: titre, exact: true, level: 3 }).isVisible(), titre);
       }
       await page.keyboard.press('End');
       assert.equal(await onglet('Questions').getAttribute('aria-selected'), 'true');
       await page.keyboard.press('ArrowRight');
       assert.equal(await onglet('Rechercher').getAttribute('aria-selected'), 'true', 'les flèches bouclent');
-      assert.equal(await onglet('Index').getAttribute('tabindex'), '-1', 'seul l’onglet actif est dans l’ordre de tabulation');
+      assert.equal(await onglet('Arborescences').getAttribute('tabindex'), '-1', 'seul l’onglet actif est dans l’ordre de tabulation');
       await champ.fill('complémentaires');
       assert.match(await page.locator('.hf-explorer-liste button').first().textContent(), /Organismes complémentaires/);
       assert.match(await page.locator('#hf-recherche-etat').textContent(), /résultat/);

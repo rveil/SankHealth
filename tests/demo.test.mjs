@@ -2,7 +2,7 @@
 // Chromium, si disponibles) : commande mise en évidence à chaque étape de la
 // démo et du parcours des fonctionnalités (halo, flèche, volets ouverts),
 // mouvement réduit, fiche rangée sous la carte de lecture, renvois vers les
-// pages du site, choix des parcours (bouton « Parcours », version 0.55.0),
+// pages du site, choix des parcours (bouton « Parcours », version 0.56.0),
 // accessibilité (axe-core) de chaque étape dans les deux styles.
 
 import test from 'node:test';

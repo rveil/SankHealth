@@ -480,7 +480,7 @@
           "titre": "Explorer",
           "etat": {},
           "cible": "explorer-bouton",
-          "commande": "Le bouton « Explorer », en haut à droite, ou la touche « / » : onglets « Rechercher », « Index » et « Questions ».",
+          "commande": "Le bouton « Explorer », en haut à droite, ou la touche « / » : onglets « Rechercher », « Arborescences » et « Questions ».",
           "texte": "« Explorer » cherche un financeur, une profession, un poste ou un organisme, liste les flux d’au moins un montant donné, et propose des questions, chacune avec sa réponse tirée des données : par exemple, la CSBM atteint {csbm} en {annee}. Une phrase tapée comme on la dirait retrouve la question."
         },
         {

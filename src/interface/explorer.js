@@ -1,6 +1,7 @@
-// « Explorer » : porte d'entrée de l'outil, en trois onglets (version 0.55.0) :
+// « Explorer » : porte d'entrée de l'outil, en trois onglets (version 0.56.0) :
 // « Rechercher » (recherche au clavier des entités, des questions et des
-// parcours ; flux d'au moins un montant), « Index » (entités par type) et
+// parcours ; flux d'au moins un montant), « Arborescences » (arbres des
+// colonnes, comme les fenêtres « i », et des autres entités) et
 // « Questions » (questions de lecture par thème, chacune ouvrant la vue qui y
 // répond, avec un court texte). Chaque ligne d'entité sélectionne l'entité et ouvre sa
 // fiche dans le panneau. Pleinement utilisable au téléphone (liste, sans diagramme).
@@ -10,6 +11,8 @@ import { html } from './html.js';
 import { Fenetre } from './fenetre.js';
 import { fmt, pct } from '../format.js';
 import { indexDesEntites, rechercher, TYPES, SOUS_TYPES_ORGANISMES } from '../index-entites.js';
+import { COLONNES, contenuColonne } from '../arborescences.js';
+import { Arbre, titreColonne, phraseNiveaux, estArbre } from './arborescence.js';
 import { md } from './organismes.js';
 import { dePerimetre } from './fiche.js';
 import { questions, parcoursGuides, allerEtape, etapeDeLaDemo, fenetreFlottante, variables } from './parcours.js';
@@ -17,12 +20,30 @@ import { reponseQuestion } from '../parcours.js';
 import { rechercherQuestions } from '../questions.js';
 import { lireSeuil, fluxAuDessus } from '../filtre-montant.js';
 
-// Onglets d'« Explorer » (version 0.55.0).
+// Onglets d'« Explorer » (version 0.56.0).
 export const ONGLETS = [
   { id: 'rechercher', libelle: 'Rechercher' },
-  { id: 'index', libelle: 'Index' },
+  { id: 'arborescences', libelle: 'Arborescences' },
   { id: 'questions', libelle: 'Questions' },
 ];
+
+// Arbre tiré des lignes de l'index (rangées parent d'abord, avec leur niveau) :
+// nœuds au format de l'arbre des colonnes (src/interface/arborescence.js).
+export function arbreDepuisIndex(lignes) {
+  const racines = [], pile = [];
+  for (const e of lignes) {
+    const organisme = e.type === 'organismes';
+    const n = { id: e.id, libelle: e.libelle, montant: e.montant, etat: e.etat || null, enfants: [], niveaux: 1, attr: 'data-entite',
+      texteMontant: e.montant == null ? '—' : organisme ? md(e.montant) : fmt(e.montant), info: organisme ? e.champCourt : null };
+    const niveau = e.niveau || 0;
+    while (pile.length > niveau) pile.pop();
+    (pile.length ? pile[pile.length - 1].enfants : racines).push(n);
+    pile.push(n);
+  }
+  const profondeur = n => (n.niveaux = 1 + Math.max(0, ...n.enfants.map(profondeur)));
+  racines.forEach(profondeur);
+  return racines;
+}
 
 export class Explorer extends Component {
   constructor(props) {
@@ -127,7 +148,7 @@ export class Explorer extends Component {
     </section>`;
   }
 
-  // Onglets (version 0.55.0) : rechercher, index, questions. Motif « onglets »
+  // Onglets (version 0.56.0) : rechercher, arborescences, questions. Motif « onglets »
   // de l'ARIA : flèches gauche et droite, Origine et Fin, activation
   // automatique ; seul l'onglet actif est dans l'ordre de tabulation.
   choisirOnglet = (id, focus = false) => {
@@ -163,32 +184,61 @@ export class Explorer extends Component {
       </section>`)];
   }
 
-  // Onglet « Index » : les entités par type.
-  indexSection(index) {
-    return TYPES.map(t => {
-      const lignes = index.filter(e => e.type === t.id);
-      if (!lignes.length) return null;
-      return html`<section key=${t.id} class="hf-explorer-section" aria-labelledby=${'hf-ex-' + t.id}>
-        <h3 id=${'hf-ex-' + t.id}>${t.libelle}</h3>
-        ${t.id === 'professions' ? html`<p class="hf-perspective-note">Exercice libéral et centres de santé : les professionnels salariés des établissements figurent dans les salaires hospitaliers (destinations).</p>` : null}
-        ${t.id === 'organismes' ? html`<p class="hf-perspective-note">Chaque montant est dans le champ de sa source (nommé à droite), distinct de la CSBM : il n’est pas la part d’un nœud du diagramme. Un tiret signale un montant non publié pour l’année. Les parts et l’écart de champ sont dans les fiches.</p>` : null}
-        ${t.id === 'organismes'
-          ? SOUS_TYPES_ORGANISMES.map(st => html`<h4 key=${st.id}>${st.libelle}</h4><ul class="hf-explorer-liste">${lignes.filter(e => e.sousType === st.id).map(e => this.ligne(e))}</ul>`)
-          : html`<ul class="hf-explorer-liste">${lignes.map(e => this.ligne(e))}</ul>`}
-      </section>`;
+  // Onglet « Arborescences » (version 0.56.0) : les arbres des fenêtres « i »
+  // des colonnes (même code, src/arborescences.js), pour l'année et le
+  // périmètre affichés, puis ceux des périmètres, des pathologies, des
+  // professions et des organismes, tirés de l'index des entités.
+  arborescencesSection(index) {
+    const { app } = this.props, S = app.state, M = app.props.modele;
+    const parIndex = n => app.ouvrirEtat(n.etat);
+    const section = (id, titre, contenu) => html`<section key=${id} class="hf-explorer-section" aria-labelledby=${'hf-ex-' + id}>
+      <h3 id=${'hf-ex-' + id}>${titre}</h3>${contenu}</section>`;
+    const colonnes = S.perimetre === 'pathologies' ? [] : COLONNES.map(c => {
+      const contenu = contenuColonne(M, S, c.id), titre = titreColonne(c, S.perimetre), arbre = estArbre(c);
+      if (contenu.vide) return null;
+      const niveaux = arbre ? phraseNiveaux(contenu) : null;
+      return section('col-' + c.id, titre, [
+        niveaux ? html`<p class="hf-colonne-niveaux">${niveaux}</p>` : null,
+        contenu.intro ? html`<p class="hf-perspective-note">${contenu.intro}</p>` : null,
+        ...contenu.groupes.filter(g => g.noeuds.length).map((g, i) => html`<div key=${i}>
+          ${g.titre ? html`<h4>${g.titre}</h4>` : null}
+          ${g.note ? html`<p class="hf-perspective-note">${g.note}</p>` : null}
+          <${Arbre} noeuds=${g.noeuds} ouvrir=${n => app.ouvrirBloc(n.etat, n.id)} libelle=${g.titre || titre} arbre=${arbre} />
+        </div>`)]);
     });
+    const parType = id => index.filter(e => e.type === id);
+    const libelle = id => (TYPES.find(t => t.id === id) || {}).libelle;
+    const autres = ['pathologies', 'professions'].map(id => {
+      const lignes = parType(id);
+      return lignes.length ? section(id, libelle(id), [
+        id === 'professions' ? html`<p class="hf-perspective-note">Exercice libéral et centres de santé : les professionnels salariés des établissements figurent dans les salaires hospitaliers (destinations).</p>` : null,
+        html`<${Arbre} noeuds=${arbreDepuisIndex(lignes)} ouvrir=${parIndex} libelle=${libelle(id)} />`]) : null;
+    });
+    const orgs = parType('organismes');
+    const organismes = orgs.length ? section('organismes', libelle('organismes'), [
+      html`<p class="hf-perspective-note">Chaque montant est dans le champ de sa source (nommé à droite), distinct de la CSBM : il n’est pas la part d’un nœud du diagramme. Un tiret signale un montant non publié pour l’année. Les parts et l’écart de champ sont dans les fiches.</p>`,
+      ...SOUS_TYPES_ORGANISMES.map(st => {
+        const l = orgs.filter(e => e.sousType === st.id);
+        return l.length ? html`<div key=${st.id}><h4>${st.libelle}</h4><${Arbre} noeuds=${arbreDepuisIndex(l)} ouvrir=${parIndex} libelle=${st.libelle} /></div>` : null;
+      })]) : null;
+    const perimetres = parType('perimetres');
+    return [
+      html`<p key="note" class="hf-perspective-note">Les arbres des colonnes du diagramme, comme dans les fenêtres « i » de leurs titres, pour l’année ${S.year} et le périmètre ${M.PERIMETRES[S.perimetre].libelle}${S.perimetre === 'pathologies' ? ' (la vue Pathologies a son propre arbre, plus bas)' : ''}. Un clic ouvre le bloc dans le diagramme, sa fiche ouverte. La recherche couvre toutes les entités.</p>`,
+      perimetres.length ? section('perimetres', libelle('perimetres'), html`<${Arbre} noeuds=${arbreDepuisIndex(perimetres)} ouvrir=${parIndex} libelle=${libelle('perimetres')} />`) : null,
+      ...colonnes, ...autres, organismes,
+    ];
   }
 
   // Onglet « Rechercher » : résultats de la recherche (entités, questions et
   // parcours), ou flux d'au moins le seuil saisi, ou une aide.
   rechercheSection(index) {
     const { app } = this.props, q = this.state.requete, seuil = lireSeuil(this.state.seuil);
-    if (!q) return seuil != null ? [this.fluxSection(seuil)] : [html`<p key="aide" class="hf-perspective-note">Tapez un nom (« kiné », « CPAM », « Optam »), une phrase (« qui paie les dépassements ? ») ou un montant de flux. L’onglet « Index » liste toutes les entités par type, l’onglet « Questions » les questions par thème.</p>`];
+    if (!q) return seuil != null ? [this.fluxSection(seuil)] : [html`<p key="aide" class="hf-perspective-note">Tapez un nom (« kiné », « CPAM », « Optam »), une phrase (« qui paie les dépassements ? ») ou un montant de flux. L’onglet « Arborescences » montre les arbres des colonnes et des autres entités, l’onglet « Questions » les questions par thème.</p>`];
     const trouvees = rechercherQuestions([...parcoursGuides(app), ...questions(app)], q, 3);
     const resultats = rechercher(index, q, 20);
     return [resultats.length
         ? html`<ul key="res" class="hf-explorer-liste" aria-label="Résultats">${resultats.map(e => this.ligne(e, { type: true }))}</ul>`
-        : trouvees.length ? null : html`<p key="vide" class="texte">Aucune entité ne correspond à « ${q} ». Essayez un autre terme, ou parcourez l’onglet « Index ».</p>`,
+        : trouvees.length ? null : html`<p key="vide" class="texte">Aucune entité ne correspond à « ${q} ». Essayez un autre terme, ou parcourez l’onglet « Arborescences ».</p>`,
       trouvees.length ? html`<section key="trouvees" class="hf-explorer-section" aria-labelledby="hf-ex-questions-trouvees">
         <h3 id="hf-ex-questions-trouvees">${trouvees.some(t => t.question.type === 'parcours') ? 'Questions et parcours qui correspondent' : trouvees.length > 1 ? 'Questions qui correspondent' : 'Question qui correspond'}</h3>
         <ul class="hf-explorer-liste">${trouvees.map(({ question: p }) => {
@@ -208,7 +258,7 @@ export class Explorer extends Component {
     const S = app.state, M = app.props.modele;
     const nb = q ? rechercher(index, q, 20).length + rechercherQuestions([...parcoursGuides(app), ...questions(app)], q, 3).length : null;
     const provisoire = M.YEARS[S.year] && M.YEARS[S.year].provisoire;
-    const contenu = onglet === 'index' ? this.indexSection(index) : onglet === 'questions' ? this.questionsSection() : this.rechercheSection(index);
+    const contenu = onglet === 'arborescences' ? this.arborescencesSection(index) : onglet === 'questions' ? this.questionsSection() : this.rechercheSection(index);
     return html`<${Fenetre} titreId="hf-explorer-titre" classe="large hf-explorer" fermer=${fermer} flottante=${fenetreFlottante(app)}>
       <div class="tete">
         <div class="tete-ligne">

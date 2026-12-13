@@ -1,5 +1,5 @@
 // Lectures guidées : la démo générale et les parcours thématiques (plusieurs
-// étapes, proposés par le bouton « Parcours » depuis la version 0.55.0), et
+// étapes, proposés par le bouton « Parcours » depuis la version 0.56.0), et
 // les questions d'« Explorer » (une étape). La carte de lecture n'est pas
 // modale : le diagramme reste visible et manipulable. Une lecture dont les
 // étapes désignent une commande (« cible » : la démo, le parcours des
@@ -118,7 +118,7 @@ export function CarteParcours({ app }) {
   </section>`;
 }
 
-// Fenêtre « Parcours » (version 0.55.0) : choix de la démo générale, mise en
+// Fenêtre « Parcours » (version 0.56.0) : choix de la démo générale, mise en
 // avant, ou d'un parcours thématique. Chaque ligne lance la lecture à sa
 // première étape ; la fenêtre se ferme (la fenêtre ouverte est celle de
 // l'étape).
@@ -177,7 +177,7 @@ export class Repere extends Component {
       r = el.getBoundingClientRect();
     }
     // commande dans une fenêtre ou dans la fiche qui défile (rubrique
-    // « Croissance annuelle moyenne », version 0.55.0) : la fenêtre défile
+    // « Croissance annuelle moyenne », version 0.56.0) : la fenêtre défile
     // jusqu'à elle, pendant le même délai
     if (performance.now() - this.depuis < 1500 && boite) {
       // sous l'en-tête collant de la fenêtre (titre de la fiche), s'il y en a un

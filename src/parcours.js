@@ -101,7 +101,7 @@ export function variablesParcours(modele, donnees, annee) {
   return v;
 }
 
-// Gabarits des parcours et des questions de la version 0.55.0 : secteurs
+// Gabarits des parcours et des questions de la version 0.56.0 : secteurs
 // conventionnels et dépassements, honoraires par spécialité, hôpital (modes,
 // destinations, impôts et taxes), destinations détaillées, régimes,
 // exercice coordonné, pathologies, fenêtres « i » du bandeau. Chaque montant est

@@ -55,7 +55,7 @@ test('démo : « quatre périmètres », Pathologies comprise', () => {
   assert.match(e.commande, /quatre cases/);
   assert.match(e.commande, /Pathologies/);
   assert.doesNotMatch(e.commande, /trois cases/);
-  // la vue Pathologies a son étape (démo générale, version 0.55.0)
+  // la vue Pathologies a son étape (démo générale, version 0.56.0)
   assert.ok(lecture('demo').etapes.some(x => x.etat.perimetre === 'pathologies' && /Pathologies/.test(x.commande)));
 });
 

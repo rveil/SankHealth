@@ -78,9 +78,9 @@ Dossier `remunerations/`, produites par `node outils/captures-remunerations.mjs`
 | `autres-ps-fiche-lacune` | Fiche des autres auxiliaires médicaux : lacune documentée (fiche 17, tableaux 1 et 3). |
 | `mg-par-mode-telephone` | Vue par mode au téléphone. |
 
-# Captures — démo générale, parcours et Explorer en onglets (version 0.55.0)
+# Captures — démo générale, parcours et Explorer en onglets (version 0.56.0)
 
-Dossier `demo/`, produit par `node outils/captures-demo.mjs` (refait en version 0.55.0 : démo générale en huit étapes, choix des parcours, « Explorer » en onglets ; les captures des versions précédentes ont été retirées). Ordinateur 1280 × 720 ; téléphone 390 × 844.
+Dossier `demo/`, produit par `node outils/captures-demo.mjs` (refait en version 0.56.0 : démo générale en huit étapes, choix des parcours, « Explorer » en onglets ; les captures des versions précédentes ont été retirées). Ordinateur 1280 × 720 ; téléphone 390 × 844.
 
 | Capture | Ce qu'elle montre |
 |---|---|
@@ -89,7 +89,7 @@ Dossier `demo/`, produit par `node outils/captures-demo.mjs` (refait en version 
 | `halo-mouvement-reduit` | Mouvement réduit : halo fixe, sans animation. |
 | `parcours-choix` | Fenêtre « Parcours » : la démo générale mise en avant, puis les six parcours thématiques. |
 | `parcours-ondam-etape-3`, `parcours-medecins-secteurs`, `parcours-hopital-modes`, `parcours-pathologies-etape-2`, `parcours-destinations-prelevements`, `parcours-fonctionnalites-evolution` | Une étape de chaque parcours : soins de ville de l'ONDAM, médecins par secteur conventionnel, CHU et CHR par mode de financement, pathologies les plus coûteuses, prélèvements obligatoires détaillés, croissance annuelle moyenne dans la fiche (halo). |
-| `explorer-questions`, `explorer-index` | « Explorer » : onglet « Questions » (questions par thème), onglet « Index » (entités par type). |
+| `explorer-questions`, `explorer-arborescences` | « Explorer » : onglet « Questions » (questions par thème), onglet « Arborescences » (arbres des colonnes, comme les fenêtres « i », puis périmètres, pathologies, professions, organismes). |
 | `explorer-question-trouvee` | Onglet « Rechercher » : une phrase tapée (« qui finance les hôpitaux publics ? ») retrouve la question, avec sa réponse tirée des données. |
 | `explorer-flux-montant` | Filtre par montant : flux d'au moins 10 Md€ de l'année et du périmètre affichés ; chaque extrémité sélectionne son bloc. |
 | `fiche-questions`, `fiche-retour` | Fiche des hôpitaux du secteur privé : questions proposées d'après le bloc ; puis, après un zoom, bouton « ← Retour » (cran précédent de la pile de navigation). |

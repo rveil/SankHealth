@@ -28,7 +28,7 @@ export const REPERES = {
   ariane: { sel: '.hf-entite' },
   comparer: { sel: '#hf-comparer', ouvre: 'affichage' },
   partager: { sel: '.hf-menu-bouton' },
-  // parcours des fonctionnalités (version 0.55.0)
+  // parcours des fonctionnalités (version 0.56.0)
   'explorer-bouton': { sel: '.hf-explorer-bouton' },
   'parcours-bouton': { sel: '.hf-parcours-bouton' },
   croissance: { sel: '.hf-panneau [data-bloc="croissance"] .hf-periode', ouvre: 'fiche' },

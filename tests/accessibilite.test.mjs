@@ -132,7 +132,7 @@ test('accessibilité : axe-core (WCAG 2.1 AA) et contrastes du diagramme', { ski
         await page.getByRole('button', { name: 'Explorer', exact: true }).click();
         await page.getByRole('dialog').waitFor();
         assert.deepEqual(await axe(page), [], 'explorer : onglet « Rechercher »');
-        for (const onglet of ['Index', 'Questions']) {
+        for (const onglet of ['Arborescences', 'Questions']) {
           await page.getByRole('tab', { name: onglet }).click();
           assert.deepEqual(await axe(page), [], `explorer : onglet « ${onglet} »`);
         }

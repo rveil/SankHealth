@@ -67,8 +67,8 @@ export const PANNEAUX = ['tableau', 'limites', 'explorer', 'parcours', 'aide', .
 // « ?demo »), les parcours thématiques et les questions d'« Explorer ». Les
 // parcours par profil de lecteur ont été remplacés : leurs anciens liens
 // ouvrent la démo générale. « panneau=parcours » ouvre la fenêtre de choix des
-// parcours (bouton « Parcours », version 0.55.0 ; elle ouvrait « Explorer »
-// de la version 0.8.0 à la version 0.54.0).
+// parcours (bouton « Parcours », version 0.56.0 ; elle ouvrait « Explorer »
+// de la version 0.8.0 à la version 0.55.0).
 export const DEMO = 'demo';
 const ANCIENS_PARCOURS = ['decideur', 'professionnel', 'grand_public'];
 export const COULEURS = ['neutre', 'amont', 'aval'];

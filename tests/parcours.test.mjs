@@ -26,7 +26,7 @@ test('une démo générale de huit étapes, des parcours thématiques, des quest
   assert.equal(demos[0].titre, 'Démo générale');
   assert.deepEqual(demos[0].etapes[0].etat, {}, 'la démo part de la vue par défaut');
   assert.deepEqual(demos[0].etapes[demos[0].etapes.length - 1].etat, {}, 'et y revient');
-  // parcours thématiques (version 0.55.0) : les deux parcours existants gardent leur identifiant (anciens liens)
+  // parcours thématiques (version 0.56.0) : les deux parcours existants gardent leur identifiant (anciens liens)
   assert.deepEqual(parcours.map(p => p.id), ['parcours-ondam', 'parcours-negociation-medecins', 'parcours-hopital', 'parcours-pathologies', 'parcours-destinations', 'parcours-fonctionnalites']);
   for (const p of parcours) {
     assert.ok(p.etapes.length >= 3 && p.etapes.length <= 8, `${p.id} : ${p.etapes.length} étapes`);
@@ -180,7 +180,7 @@ test('parcours de l’ONDAM : les montants cités sont ceux du graphe de la vue'
   for (const f of ['secu', 'amc', 'menages']) assert.equal(v['med_' + f], fmt(g.links.find(l => l.a === f && l.b === 'agg_med').value), f);
 });
 
-// Compatibilité (version 0.55.0) : les adresses de la démo et des parcours
+// Compatibilité (version 0.56.0) : les adresses de la démo et des parcours
 // existants ouvrent toujours l'équivalent ; « panneau=parcours » ouvre le choix.
 test('compatibilité des adresses : ?demo, ?demo=N, parcours=demo, anciens profils, parcours existants', () => {
   const D = etatParDefaut(modele);
