@@ -172,7 +172,7 @@ test('remonter : fil d’Ariane (niveau quitté sélectionné) ; clic dans le vi
   // fil d'Ariane : la famille zoomée, la destination quittée sélectionnée
   assert.deepEqual(cheminDe(M, 'cot_liberaux').map(c => c.id), ['agg_prelev', 'cot_liberaux']);
   assert.deepEqual(etatRemonter(M, avec({ entite: 'cot_liberaux', isoler: true }), 'agg_prelev'), { entite: 'agg_prelev', isoler: true, detailler: true, modes: false, selection: 'cot_liberaux' });
-  assert.deepEqual(VUE_ENSEMBLE, { entite: null, isoler: false, detailler: false, modes: false, intermediaires: false, selection: null });
+  assert.deepEqual(VUE_ENSEMBLE, { entite: null, isoler: false, detailler: false, modes: false, secteurs: false, intermediaires: false, selection: null });
 });
 
 test('croix de la fiche : toujours la vue d’ensemble ; le filtre n’est retiré que sans bloc choisi', () => {

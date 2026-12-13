@@ -107,6 +107,16 @@ export const DESCRIPTEURS = {
     const rubrique = { montants: 'Dépenses affectées par poste', total: 'Dépenses affectées', patients: 'Patients' }[p[1] === 'total' ? p[2] : p[3]];
     return { libelle: `${rubrique || 'Cartographie'} : ${g.court || g.libelle}`, annee: null };
   },
+  // Médecins libéraux par secteur conventionnel (case du zoom) : parts, dépassements, cotisations, effectifs.
+  secteurs: (p, donnees) => {
+    const S = donnees.secteurs || {};
+    const nom = id => ({ ms: 'Médecins spécialistes', mg: 'Médecins généralistes', agg_med: 'Médecins libéraux', 'autres.ms': 'Autres spécialités' }[id]
+      || ((donnees.consommation.detail_offreurs || []).flatMap(g => g.membres).find(m => m.id === id) || {}).court || humaniser(id));
+    const rubrique = { parts: 'Parts par secteur conventionnel', depassements: 'Dépassements par secteur conventionnel', cotisations: 'Cotisations prises en charge (secteur 1)' }[p[3]];
+    if (p[1] === 'noeuds' && rubrique) return { libelle: `${rubrique} : ${nom(p[2])}`, annee: p[3] === 'cotisations' ? null : ((S.noeuds[p[2]] || {})[p[3]] || [])[+p[4]]?.annee ?? null };
+    if (p[1] === 'effectifs') return { libelle: `Effectifs par secteur conventionnel : ${nom(p[2])}`, annee: ((S.effectifs || {})[p[2]] || [])[+p[3]]?.annee ?? null };
+    return null;
+  },
   // Graphiques de contexte des fenêtres « i » du bandeau (lot 6, version 0.47.0).
   contexte: p => ({ libelle: LIBELLES_CONTEXTE[`${p[1]}.${p[2]}`] || `Contexte : ${humaniser(p[1])}, ${humaniser(p[2] || '')}`, annee: null }),
 };
@@ -131,9 +141,11 @@ export function verificationsDe(enr) {
 
 // Enregistrements des fichiers du diagramme : [{ chemin, enr }]. La vue
 // « Pathologies » (version 0.46.0), à part, a sa propre ligne de sources ; les
-// données de contexte des fenêtres « i » (version 0.47.0) ne sont pas dans le diagramme.
+// données de contexte des fenêtres « i » (version 0.47.0) ne sont pas dans le
+// diagramme ; la ventilation des médecins par secteur (version 0.53.0), vue
+// facultative d'un zoom, ne change pas le rang des sources de la ligne.
 function enregistrementsDuDiagramme(donnees) {
-  return FICHIERS_CHIFFRES.filter(f => donnees[f] && f !== 'pathologies' && f !== 'contexte').flatMap(f => listerEnregistrements(donnees[f], f));
+  return FICHIERS_CHIFFRES.filter(f => donnees[f] && f !== 'pathologies' && f !== 'contexte' && f !== 'secteurs').flatMap(f => listerEnregistrements(donnees[f], f));
 }
 
 // Nom court d'un organisme du registre (« organismes »), sinon son nom.

@@ -61,6 +61,10 @@ Chaque été (juillet), l'Assurance Maladie publie une nouvelle version de la ca
 
 Le schéma d'emboîtement, la ligne « part du PIB · par habitant » et le graphique de la CSBM se recalculent seuls à partir de `data/agregats.json`, `data/consommation.json` et `data/perspective.json`.
 
+## 3 octies. Médecins libéraux par secteur conventionnel
+
+`data/secteurs.json` est écrit par `outils/importer-secteurs.mjs` à partir des fiches 11 et 12 des comptes de la santé (`sources/drees-fiches/`) et de trois extraits de data.ameli (`sources/data-ameli/extraits/` : honoraires, effectifs par secteur conventionnel). À chaque nouvelle édition des comptes de la santé : refaire les extraits des fiches (pages listées dans `sources/drees-fiches/LISEZMOI.md`), mettre à jour leurs empreintes, recopier dans le script les valeurs des tableaux et des textes (la nouvelle dernière année devient l'année publiée ; l'interpolation part toujours de la première année de la série dont la DREES publie les parts globales), mettre à jour `DATE_CONTROLE`, puis lancer `node outils/importer-secteurs.mjs --ecrire` et `node --test` (`tests/secteurs.test.mjs` vérifie que chaque valeur figure sur sa page). Méthode et décisions de l'auteur : `docs/lots/medecins-secteurs.md`.
+
 ## 3 ter. Écarts et incohérences, sources de vérification
 
 À chaque nouvelle publication, relire `data/ecarts.json` (page « Écarts et incohérences ») : un écart expliqué par la nouvelle source sort du fichier (ou change de rubrique), une donnée enfin publiée sort de la rubrique « Données non disponibles en ligne ». Les montants repris d'un autre fichier (`reprend`) font échouer le test `ecarts` dès que leur valeur change : mettre à jour le montant et relire le constat. Une nouvelle source du registre déclare son organisme dans `organismes` (nom harmonisé et forme courte) ; la ligne « Sources » du diagramme se met à jour d'elle-même. Un contrôle ou un rapprochement fait avec une autre source que la source initiale s'inscrit dans le champ `verifications` de l'enregistrement (dans les scripts d'import pour `organismes.json` et les modes de rémunération) ; ne jamais y porter un contrôle qui n'a pas été fait.

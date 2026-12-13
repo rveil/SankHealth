@@ -13,7 +13,7 @@ import { fmt, pct, fmtEcart, pctEcart } from '../format.js';
 import { gabarit } from '../donnees.js';
 import { LIBELLES_STATUT } from '../statut.js';
 import { legendeDeLaVue } from '../legende.js';
-import { blocSelectionne, cheminAffiche, zoomUtile } from '../navigation.js';
+import { blocSelectionne, cheminAffiche, zoomUtile, secteursProposes } from '../navigation.js';
 import { libelleFiltres } from '../vue.js';
 import { PRORATA } from '../filtres.js';
 import { evolutionMontree } from '../perspective.js';
@@ -71,7 +71,9 @@ export function BandeauComparaison({ app }) {
 }
 
 // Fil d'Ariane : chemin du bloc choisi (du bloc zoomé, puis la sélection
-// intérieure), suivi du seul montant et du statut de la fiche.
+// intérieure), suivi du seul montant et du statut de la fiche. Dans le zoom
+// sur les médecins libéraux (version 0.53.0), la case « Par secteur
+// conventionnel » subdivise les blocs de médecins ; le fil le rappelle.
 export function FilAriane({ app, filtres, fiche }) {
   const S = app.state, M = app.props.modele, vue = app.vue, g = app.graph;
   const nEntite = S.entite && vue ? vue.entite : null;
@@ -81,6 +83,8 @@ export function FilAriane({ app, filtres, fiche }) {
   const interieure = isole && S.selection && fiche ? { id: S.selection, libelle: fiche.titre } : null;
   const montantAriane = fiche ? fiche.montant : fmt(nEntite.value);
   const statutAriane = fiche ? fiche.statut : nEntite.prov ? nEntite.prov.statut : 'estime';
+  const caseSecteurs = isole && secteursProposes(M, S);
+  const parSecteur = caseSecteurs && S.secteurs && !S.modes;
   return html`<div class=${'hf-bandeau hf-entite' + (isole ? ' isole' : '')}>
     <nav class="hf-ariane" aria-label=${isole ? 'Niveaux de zoom' : 'Bloc sélectionné'}>
       <ol>
@@ -92,8 +96,10 @@ export function FilAriane({ app, filtres, fiche }) {
             : html`<li key=${c.id} aria-current="location">${c.libelle}</li>`)}
         ${interieure ? html`<li key=${'sel-' + interieure.id} aria-current="location">${interieure.libelle}</li>` : null}
       </ol>
-    </nav>
+    </nav>${parSecteur && !interieure ? html`<span class="hf-ariane-secteur"> par secteur</span>` : null}
     <span class="hf-ariane-montant" role="status"> : <span class="hf-num">${montantAriane}</span> <span class=${'hf-statut ' + statutAriane}>${LIBELLES_STATUT[statutAriane]}</span></span>
+    ${caseSecteurs ? html`<label class="hf-case-secteurs" title="Subdivise chaque bloc de médecins en secteur 1, secteur 2 Optam et secteur 2 hors Optam (estimation)">
+      <input type="checkbox" checked=${parSecteur} onChange=${app.basculerSecteurs} data-case="secteurs" /> Par secteur conventionnel</label>` : null}
   </div>`;
 }
 

@@ -10,6 +10,7 @@
 // dims : { w, h, padY, nodeW, gap, padL, padR, groupGap }.
 // yOver : positions verticales imposées par l'utilisateur (glisser un nœud).
 // familles : { id: { label, color } } pour les accolades des destinations.
+const JOINT = 1; // écart entre les bandes d'un même bloc
 export function computeGraph(graphe, dims, yOver, familles) {
   yOver = yOver || {};
   const nodes = graphe.nodes, links = graphe.links;
@@ -40,10 +41,13 @@ export function computeGraph(graphe, dims, yOver, familles) {
   COLS.forEach(c => byCol[c].sort((a, b) => orderVal(a) - orderVal(b)));
   const hauteur = n => n.value + (n.excedent || 0);
 
-  // écarts cumulés entre nœuds d'une colonne
+  // écart entre deux nœuds voisins d'une colonne : entre groupes, entre
+  // nœuds ; les bandes d'un même bloc (secteurs conventionnels, version
+  // 0.53.0) sont jointives, à un trait près
+  const ecartEntre = (a, b) => (groupKey(a) !== groupKey(b) ? GGAP : a.secteurDe && a.secteurDe === b.secteurDe ? JOINT : gap);
   function colGaps(items) {
     let g = 0;
-    for (let i = 1; i < items.length; i++) g += (groupKey(items[i]) !== groupKey(items[i - 1]) ? GGAP : gap);
+    for (let i = 1; i < items.length; i++) g += ecartEntre(items[i - 1], items[i]);
     return g;
   }
 
@@ -81,7 +85,7 @@ export function computeGraph(graphe, dims, yOver, familles) {
     const stackH = items.reduce((s, n) => s + Math.max(minH(n), hauteur(n) * ky), 0) + colGaps(items);
     let y = padY + Math.max(0, (availH - stackH) / 2);
     items.forEach((n, i) => {
-      if (i > 0) y += (groupKey(n) !== groupKey(items[i - 1]) ? GGAP : gap);
+      if (i > 0) y += ecartEntre(items[i - 1], n);
       n.h = Math.max(minH(n), hauteur(n) * ky);
       n.x = x; n.w = nodeW;
       n.y = (yOver[n.id] != null) ? yOver[n.id] : y;
@@ -123,9 +127,18 @@ export function computeGraph(graphe, dims, yOver, familles) {
   });
   const groups = Object.values(seen);
 
+  // ----- blocs subdivisés par secteur conventionnel (colonne 1, version 0.53.0) -----
+  const vusBlocs = {};
+  byCol[1].forEach(n => {
+    if (!n.secteurDe) return;
+    const b = vusBlocs[n.secteurDe] || (vusBlocs[n.secteurDe] = { bloc: n.secteurDe, label: n.libelleBloc, court: n.courtBloc, x: n.x + n.w, y0: n.y, y1: n.y + n.h, total: 0, bandes: [] });
+    b.y0 = Math.min(b.y0, n.y); b.y1 = Math.max(b.y1, n.y + n.h); b.total += n.value; b.bandes.push(n.id);
+  });
+  const blocsSecteurs = Object.values(vusBlocs);
+
   // colonne suivante (limite des libellés)
   const suivante = c => COLS.find(x => x > c);
-  return { nodes, links, groups, ky, total: graphe.total, year: graphe.year, colX, maxCol, colonnes: COLS, suivante, avecModes, filtre: !!graphe.filtre, totalPerimetre: graphe.totalPerimetre != null ? graphe.totalPerimetre : graphe.total };
+  return { nodes, links, groups, blocsSecteurs, ky, total: graphe.total, year: graphe.year, colX, maxCol, colonnes: COLS, suivante, avecModes, filtre: !!graphe.filtre, totalPerimetre: graphe.totalPerimetre != null ? graphe.totalPerimetre : graphe.total };
 }
 
 // Ordonnée et demi-épaisseur verticale, à l'abscisse x, de la bande d'un lien

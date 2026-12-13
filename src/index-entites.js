@@ -51,7 +51,7 @@ export function indexDesEntites(modele, donnees, annee) {
     const total = Y[perimetre];
     entrees.push({
       type, id, libelle, montant, part: total ? montant / total : null, perimetre, niveau,
-      etat: { year: annee, perimetre, entite: id, panneau: null, isoler: false, detailler: false, modes: false, intermediaires: false, selection: null, ...etat },
+      etat: { year: annee, perimetre, entite: id, panneau: null, isoler: false, detailler: false, modes: false, secteurs: false, intermediaires: false, selection: null, ...etat },
       termes: [libelle, ...(synonymes[id] || [])].map(normaliser),
       ...extra,
     });
@@ -70,7 +70,7 @@ export function indexDesEntites(modele, donnees, annee) {
   if (PA) {
     const gp = PA.graphe(annee), tot = gp.totalPerimetre;
     const P = modele.PERIMETRES.pathologies;
-    const etat = entite => ({ year: annee, perimetre: 'pathologies', entite, panneau: null, isoler: false, detailler: false, modes: false, intermediaires: false, selection: null });
+    const etat = entite => ({ year: annee, perimetre: 'pathologies', entite, panneau: null, isoler: false, detailler: false, modes: false, secteurs: false, intermediaires: false, selection: null });
     const partLibelle = 'du total de la cartographie';
     entrees.push({ type: 'perimetres', id: PREFIXE_PERIMETRE + 'pathologies', libelle: `${P.libelle} — ${P.nom_complet}`, montant: tot, part: null, perimetre: 'pathologies', niveau: 0,
       etat: { ...etat(PREFIXE_PERIMETRE + 'pathologies') }, termes: [`${P.libelle} ${P.nom_complet}`, ...(synonymes[PREFIXE_PERIMETRE + 'pathologies'] || [])].map(normaliser), partLibelle });
@@ -189,7 +189,7 @@ export function indexDesEntites(modele, donnees, annee) {
     const montant = valeurs && o.principal.every(k => k in valeurs) ? o.principal.reduce((s, k) => s + valeurs[k], 0) : null;
     entrees.push({
       type: 'organismes', sousType: o.type, id, libelle: o.libelle, montant, part: null, perimetre: 'csbm', niveau: 0,
-      etat: { year: annee, perimetre: 'csbm', entite: id, panneau: null, isoler: false, detailler: false, modes: false, intermediaires: false, selection: null },
+      etat: { year: annee, perimetre: 'csbm', entite: id, panneau: null, isoler: false, detailler: false, modes: false, secteurs: false, intermediaires: false, selection: null },
       termes: [o.libelle, o.court, ...(synonymes[id] || [])].map(normaliser),
       champCourt: o.champ_court,
     });

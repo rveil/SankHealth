@@ -592,8 +592,9 @@
       "titre": "Les dépenses de santé en 2025 — Édition 2026, fiche 12 : les soins des médecins spécialistes",
       "edition": "Les dépenses de santé en 2025, édition 2026 (septembre 2026)",
       "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2026-09/CNS2026%20-%20Fiche%2012%20-%20Les%20soins%20des%20m%C3%A9decins%20sp%C3%A9cialistes.pdf",
-      "date_consultation": "2026-12-07",
-      "note": "Tableau 1 (soins courants des médecins spécialistes en ville, 2015 à 2025) et tableau 2 (décomposition par spécialité en 2025, colonne « Total ») : pages 1 et 3 du PDF de la fiche, extraits conservés dans sources/drees-fiches/ (voir LISEZMOI). Licence Ouverte 2.0 (Etalab)."
+      "date_consultation": "2026-12-12",
+      "note": "Tableau 1 (soins courants des médecins spécialistes en ville, 2015 à 2025) et tableau 2 (décomposition par spécialité en 2025, colonne « Total ») : pages 1 et 3 du PDF de la fiche ; consultation du 12 décembre 2026 (médecins par secteur conventionnel) : colonnes par secteur du tableau 2, tableau 5 (part des dépassements dans les honoraires par secteur), graphique 3 et textes des pages 2, 4 et 5 ; extraits conservés dans sources/drees-fiches/ (voir LISEZMOI). Licence Ouverte 2.0 (Etalab).",
+      "consultations": ["2026-12-07", "2026-12-12"]
     },
     "drees_cns2026_f11": {
       "libelle": "DREES — Comptes de la santé 2026, fiche 11 « Les soins des médecins généralistes »",
@@ -601,8 +602,9 @@
       "titre": "Les dépenses de santé en 2025 — Édition 2026, fiche 11 : les soins des médecins généralistes",
       "edition": "Les dépenses de santé en 2025, édition 2026 (septembre 2026)",
       "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2026-09/CNS2026%20-%20Fiche%2011%20-%20Les%20soins%20des%20m%C3%A9decins%20g%C3%A9n%C3%A9ralistes.pdf",
-      "date_consultation": "2026-12-07",
-      "note": "Tableau 1 (soins courants des médecins généralistes, 2015 à 2025) et tableau 4 (décomposition par type de médecin généraliste en 2025, dont médecins à expertise particulière) : pages 1 et 4 du PDF de la fiche, extraits conservés dans sources/drees-fiches/ (voir LISEZMOI). Licence Ouverte 2.0 (Etalab)."
+      "date_consultation": "2026-12-12",
+      "note": "Tableau 1 (soins courants des médecins généralistes, 2015 à 2025) et tableau 4 (décomposition par type de médecin généraliste en 2025, dont médecins à expertise particulière) : pages 1 et 4 du PDF de la fiche, extraits conservés dans sources/drees-fiches/ (voir LISEZMOI) ; consultation du 12 décembre 2026 (médecins par secteur conventionnel) : colonnes par secteur du tableau 4, graphique 2 et textes des pages 2 et 4 (parts des secteurs en 2024, dépassements). Licence Ouverte 2.0 (Etalab).",
+      "consultations": ["2026-12-07", "2026-12-12"]
     },
     "drees_cns2025_f04": {
       "libelle": "DREES — Comptes de la santé 2025, fiche 4 « Les soins des médecins généralistes »",
@@ -646,9 +648,9 @@
       "titre": "Professionnels de santé libéraux : montants des honoraires par territoire (département, région)",
       "edition": "jeu « honoraires », mis à jour le 28 octobre 2026 (données 2025 ajoutées le 12 octobre 2026)",
       "url": "https://data.ameli.fr/api/explore/v2.1/catalog/datasets/honoraires/exports/csv?use_labels=false",
-      "date_consultation": "2026-12-08",
-      "consultations": ["2026-12-07", "2026-12-08"],
-      "note": "Lignes France entière (région 99, département 999) des médecins, 2021 à 2025 : honoraires sans dépassement et dépassements, en euros ; extrait conservé dans sources/assurance-maladie-honoraires/ (voir LISEZMOI, avec l’adresse de l’export et l’empreinte du fichier complet). Statistiques agrégées publiques issues du SNDS, publiées par l’Assurance Maladie ; aucun accès à la base. Sert aux parts des généralistes MEP et hors MEP de 2021 à 2023 et au rapprochement avec les comptes de la santé. Consultation du 8 décembre 2026 : extrait toutes professions, France entière, 2021 à 2025 (sources/data-ameli/extraits/, voir LISEZMOI), qui sert aux honoraires par professionnel libéral des fiches (data/perspective.json, honoraires_liberaux). Licence : Open Database License (ODbL) 1.0, d’après la fiche du jeu."
+      "date_consultation": "2026-12-12",
+      "consultations": ["2026-12-07", "2026-12-08", "2026-12-12"],
+      "note": "Lignes France entière (région 99, département 999) des médecins, 2021 à 2025 : honoraires sans dépassement et dépassements, en euros ; extrait conservé dans sources/assurance-maladie-honoraires/ (voir LISEZMOI, avec l’adresse de l’export et l’empreinte du fichier complet). Statistiques agrégées publiques issues du SNDS, publiées par l’Assurance Maladie ; aucun accès à la base. Sert aux parts des généralistes MEP et hors MEP de 2021 à 2023 et au rapprochement avec les comptes de la santé. Consultation du 8 décembre 2026 : extrait toutes professions, France entière, 2021 à 2025 (sources/data-ameli/extraits/, voir LISEZMOI), qui sert aux honoraires par professionnel libéral des fiches (data/perspective.json, honoraires_liberaux) ; consultation du 12 décembre 2026 : taux de dépassement du secteur 2 (ensemble, Optam, hors Optam) du même extrait, pour la ventilation des médecins par secteur conventionnel (data/secteurs.json : imagerie, partage Optam / hors Optam du secteur 2 des généralistes). Licence : Open Database License (ODbL) 1.0, d’après la fiche du jeu."
     },
     "ameli_demographie_liberaux": {
       "libelle": "Assurance Maladie — Effectifs des professionnels de santé libéraux par type d’exercice (data.ameli.fr)",
@@ -658,6 +660,15 @@
       "url": "https://data.ameli.fr/api/explore/v2.1/catalog/datasets/demographie-exercices-liberaux/exports/csv?use_labels=false&delimiter=%3B",
       "date_consultation": "2026-12-08",
       "note": "Lignes France entière, 2020 à 2025, toutes catégories de professionnels : effectifs libéraux exclusifs et mixtes au 31 décembre, ayant perçu au moins un euro d’honoraires ; extrait conservé dans sources/data-ameli/extraits/ (voir LISEZMOI, avec l’empreinte du fichier complet). Statistiques agrégées publiques issues du SNDS, publiées par l’Assurance Maladie ; aucun accès à la base. Sert au dénominateur des honoraires par professionnel libéral des fiches. Licence : Open Database License (ODbL) 1.0, d’après la fiche du jeu."
+    },
+    "ameli_secteurs_conventionnels": {
+      "libelle": "Assurance Maladie — Effectifs des médecins libéraux par secteur conventionnel (data.ameli.fr)",
+      "organisme": "Caisse nationale de l’Assurance Maladie (Cnam)",
+      "titre": "Professionnels de santé libéraux : effectifs par secteur conventionnel et adhésion à l’Optam",
+      "edition": "jeu « demographie-secteurs-conventionnels », mis à jour le 28 octobre 2026",
+      "url": "https://data.ameli.fr/api/explore/v2.1/catalog/datasets/demographie-secteurs-conventionnels/exports/csv?use_labels=false&delimiter=%3B",
+      "date_consultation": "2026-12-12",
+      "note": "Lignes France entière, 2020 à 2025, médecins par spécialité : effectifs au 31 décembre en secteur 1, secteur 2 avec Optam (ou Optam-CO), secteur 2 sans Optam et non conventionnés (secteur 3) ; extrait conservé dans sources/data-ameli/extraits/ (voir LISEZMOI, avec l’empreinte du fichier complet). Statistiques agrégées publiques ; aucun accès au SNDS. Sert aux effectifs par secteur des fiches des médecins libéraux (data/secteurs.json). Licence : Open Database License (ODbL) 1.0, d’après la fiche du jeu."
     },
     "ameli_cartographie": {
       "libelle": "Assurance Maladie — Cartographie des pathologies et des dépenses : dépenses remboursées affectées à chaque pathologie (data.ameli.fr)",

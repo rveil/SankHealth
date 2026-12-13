@@ -34,13 +34,17 @@
 //   - modes de rémunération (src/remunerations.js) : dans la vue isolée d'un
 //     offreur qui en a (« modes »), ou d'un de ses modes, une colonne des
 //     modes s'insère entre les financeurs et l'offreur ; pas en ONDAM ;
+//   - secteurs conventionnels (src/secteurs.js, version 0.53.0) : dans le zoom
+//     sur les médecins libéraux (« secteurs »), chaque bloc de médecins cède la
+//     place à ses trois bandes ; une entité subdivisée est représentée par ses
+//     bandes ;
 //   - intermédiaires (grossistes-répartiteurs, achats de biens médicaux des
 //     établissements) : masqués, leurs flux passant au prorata des offreurs aux
 //     destinations, sauf dans un zoom qui les affiche (« intermediaires »).
 
 import { filtrerGraphe, contraintesDeLaVue } from './filtres.js';
 import { combiner } from './statut.js';
-import { estIntermediaire } from './etat.js';
+import { estIntermediaire, secteursActifs } from './etat.js';
 
 export function optionsDeLaVue(modele, e) {
   const csbm = e.perimetre === 'csbm';
@@ -115,8 +119,9 @@ export function optionsDeLaVue(modele, e) {
     if (r.length) detailFinanceur = r;
   }
   const intermediaires = csbm && (estIntermediaire(modele, ent) || !!(e.isoler && ent && e.intermediaires));
+  const secteurs = !modes && secteursActifs(modele, e);
   return {
-    opts: { perimetre: e.perimetre, detailFin: det.fin, detailOff: det.off, detailDest: det.dest, ...(detailMembres ? { detailMembres } : {}), ...(detailFinanceur ? { detailFinanceur } : {}), ...(modes ? { modes } : {}), ...(csbm && !intermediaires ? { intermediaires: false } : {}) },
+    opts: { perimetre: e.perimetre, detailFin: det.fin, detailOff: det.off, detailDest: det.dest, ...(detailMembres ? { detailMembres } : {}), ...(detailFinanceur ? { detailFinanceur } : {}), ...(modes ? { modes } : {}), ...(secteurs ? { secteurs: true } : {}), ...(csbm && !intermediaires ? { intermediaires: false } : {}) },
     detail: det, forces: [...new Set(forces)],
   };
 }
@@ -141,7 +146,11 @@ export function filtresActifs(modele, e) {
 export function noeudsDeLEntite(modele, g, id) {
   if (g.nodes[id] || !modele.NIVEAUX) return [id];
   const N = modele.NIVEAUX;
-  const descend = x => { for (let y = N.parentDe(x, true); y; y = N.parentDe(y, true)) if (y === id) return true; return false; };
+  // bloc subdivisé par secteur (version 0.53.0) : ses bandes
+  const bloc = x => (g.nodes[x] && g.nodes[x].secteurDe) || x;
+  const bandes = Object.keys(g.nodes).filter(x => g.nodes[x].secteurDe === id);
+  if (bandes.length) return bandes;
+  const descend = x => { for (let y = N.parentDe(bloc(x), true); y; y = N.parentDe(y, true)) if (y === id) return true; return false; };
   const ids = Object.keys(g.nodes).filter(descend);
   if (!ids.length && N.estMembre(id)) return noeudsDeLEntite(modele, g, N.membre(id).parent);
   // composante de financeur sans montant cette année : représentée par son parent
@@ -157,6 +166,12 @@ function noeudEntite(modele, base, baseEntite, id) {
   if (!id) return null;
   const n = base.nodes[id] || baseEntite.nodes[id];
   if (n) return n;
+  // bloc subdivisé par secteur : somme de ses bandes
+  const bandes = Object.values(base.nodes).filter(x => x.secteurDe === id);
+  if (bandes.length) {
+    const b = bandes[0];
+    return { id, label: b.libelleBloc, court: b.courtBloc, kind: b.kind, col: b.col, cat: b.cat, group: b.group, value: bandes.reduce((s, x) => s + x.value, 0), prov: combiner(...bandes.map(x => x.prov)), synthese: true };
+  }
   if (!modele.NIVEAUX || modele.NIVEAUX.estMembre(id) || (modele.MODES && modele.MODES.estMode(id))) return null;
   if (modele.FINANCEURS_NIV && modele.FINANCEURS_NIV.estNoeud(id) && !noeudsDeLEntite(modele, base, id).some(x => base.nodes[x] && base.nodes[x].id !== modele.FINANCEURS_NIV.parentDe(id))) return null;
   const ns = noeudsDeLEntite(modele, base, id).map(x => base.nodes[x]).filter(Boolean);
@@ -200,7 +215,7 @@ export function grapheDeLaVue(modele, e, annee = e.year) {
   const entites = f.entite ? noeudsDeLEntite(modele, base, f.entite) : null;
   const graphe = actif ? filtrerGraphe(base, contraintesDeLaVue(base, modele, { ...f, entite: entites })) : base;
   const baseEntite = e.entite && !base.nodes[e.entite] && e.detailler
-    ? modele.buildGraph(annee, optionsDeLaVue(modele, { ...e, detailler: false }).opts) : base;
+    ? modele.buildGraph(annee, optionsDeLaVue(modele, { ...e, detailler: false, secteurs: false }).opts) : base;
   return { base, baseEntite, graphe, entite: noeudEntite(modele, base, baseEntite, e.entite), filtres: f, filtre: actif, forces, opts, detail };
 }
 
