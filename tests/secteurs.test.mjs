@@ -160,7 +160,7 @@ test('financeurs par secteur : somme égale au financement du bloc, aucun négat
     // les cotisations prises en charge vont au seul secteur 1
     assert.equal(v.cotisations.s2o + v.cotisations.s2n, 0);
   }
-  // financement propre des spécialités (version 0.56.0) : plus aucun dépassement plafonné
+  // financement propre des spécialités (version 0.57.0) : plus aucun dépassement plafonné
   for (const y of ANNEES) for (const id of ['ms', 'mg']) {
     const v = SE.ventilation(id, y);
     assert.equal(v.ecartDepassements, 0, `${y} ${id} : dépassements plafonnés`);

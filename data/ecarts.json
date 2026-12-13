@@ -687,7 +687,7 @@
       "rubrique": "non_disponible",
       "titre": "Médecins spécialistes : financement de chaque spécialité par financeur",
       "date": "2026-12-13",
-      "constat": "Les comptes de la santé publient le financement de l’ensemble des soins de spécialistes par financeur, pas celui de chaque spécialité. Jusqu’à la version 0.55.0, le site appliquait à chaque spécialité la répartition de l’ensemble ; pour la gynécologie et la chirurgie orthopédique, les dépassements d’honoraires dépassaient alors ce que paient complémentaires et ménages, et le site les plafonnait. Depuis la version 0.56.0, chaque spécialité reçoit sa propre répartition, tirée de ses dépassements : la part des complémentaires et des ménages atteint en 2025 {gyneco} en gynécologie, contre {radio} en radiothérapie et {ensemble} pour l’ensemble des spécialistes. La somme des spécialités retrouve l’ensemble, financeur par financeur.",
+      "constat": "Les comptes de la santé publient le financement de l’ensemble des soins de spécialistes par financeur, pas celui de chaque spécialité. Jusqu’à la version 0.55.0, le site appliquait à chaque spécialité la répartition de l’ensemble ; pour la gynécologie et la chirurgie orthopédique, les dépassements d’honoraires dépassaient alors ce que paient complémentaires et ménages, et le site les plafonnait. Depuis la version 0.57.0, chaque spécialité reçoit sa propre répartition, tirée de ses dépassements : la part des complémentaires et des ménages atteint en 2025 {gyneco} en gynécologie, contre {radio} en radiothérapie et {ensemble} pour l’ensemble des spécialistes. La somme des spécialités retrouve l’ensemble, financeur par financeur.",
       "montants": {
         "gyneco": {
           "libelle": "Part des complémentaires et des ménages, gynécologie, 2025",
@@ -698,7 +698,7 @@
           "source": "drees_cns2026_f12",
           "reference": "Calcul du site (src/secteurs.js, financementsDesMembres) à partir de data/secteurs.json (parts et dépassements par secteur, DREES fiche 12 et data.ameli) et du financement des médecins spécialistes (data/consommation.json, DREES, cns_financement).",
           "date_controle": "2026-12-12",
-          "methode": "Financement propre de chaque spécialité (version 0.56.0) : ses dépassements d’honoraires payés par les complémentaires et les ménages, au prorata de leur financement de l’ensemble des spécialistes ; le reste suivant la répartition de l’ensemble hors dépassements. Part des complémentaires et des ménages dans le montant, 2025."
+          "methode": "Financement propre de chaque spécialité (version 0.57.0) : ses dépassements d’honoraires payés par les complémentaires et les ménages, au prorata de leur financement de l’ensemble des spécialistes ; le reste suivant la répartition de l’ensemble hors dépassements. Part des complémentaires et des ménages dans le montant, 2025."
         },
         "radio": {
           "libelle": "Part des complémentaires et des ménages, radiothérapie, 2025",
@@ -709,7 +709,7 @@
           "source": "drees_cns2026_f12",
           "reference": "Calcul du site (src/secteurs.js, financementsDesMembres) à partir de data/secteurs.json (parts et dépassements par secteur, DREES fiche 12 et data.ameli) et du financement des médecins spécialistes (data/consommation.json, DREES, cns_financement).",
           "date_controle": "2026-12-12",
-          "methode": "Financement propre de chaque spécialité (version 0.56.0) : ses dépassements d’honoraires payés par les complémentaires et les ménages, au prorata de leur financement de l’ensemble des spécialistes ; le reste suivant la répartition de l’ensemble hors dépassements. Part des complémentaires et des ménages dans le montant, 2025."
+          "methode": "Financement propre de chaque spécialité (version 0.57.0) : ses dépassements d’honoraires payés par les complémentaires et les ménages, au prorata de leur financement de l’ensemble des spécialistes ; le reste suivant la répartition de l’ensemble hors dépassements. Part des complémentaires et des ménages dans le montant, 2025."
         },
         "ensemble": {
           "libelle": "Part des complémentaires et des ménages, ensemble des spécialistes (dont imagerie), 2025",

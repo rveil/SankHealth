@@ -105,7 +105,7 @@ export function creerSecteurs(donnees, M) {
 
   const enregistrement = (liste, annee) => (liste || []).find(e => e.annee === +annee) || null;
 
-  // Financement propre des membres d'un offreur ventilé (version 0.56.0) :
+  // Financement propre des membres d'un offreur ventilé (version 0.57.0) :
   // chaque membre (spécialité, imagerie, « Autres », généralistes hors MEP et
   // MEP) reçoit sa répartition entre financeurs, tirée de ses dépassements,
   // au lieu de celle de l'offreur. Dépassements du membre : somme, sur les
@@ -139,7 +139,7 @@ export function creerSecteurs(donnees, M) {
       const financement = Object.fromEntries(Object.keys(fp).map(c => [c, (mm - dm) * (tb ? base[c] / tb : 0) + (PAYEURS_DEPASSEMENTS.includes(c) ? dm * fp[c] / payeurs : 0)]));
       r[m.id] = {
         financement,
-        methode: `Financement par financeur estimé (version 0.56.0) : les dépassements d’honoraires du membre (ses trois secteurs conventionnels, ${pctTexte(dm / mm)} de son montant) sont payés par les complémentaires et les ménages, au prorata de leur financement de l’offreur ; le reste suit la répartition de l’offreur hors dépassements. La somme des membres égale l’offreur, financeur par financeur.`,
+        methode: `Financement par financeur estimé (version 0.57.0) : les dépassements d’honoraires du membre (ses trois secteurs conventionnels, ${pctTexte(dm / mm)} de son montant) sont payés par les complémentaires et les ménages, au prorata de leur financement de l’offreur ; le reste suit la répartition de l’offreur hors dépassements. La somme des membres égale l’offreur, financeur par financeur.`,
       };
     }
     return r;

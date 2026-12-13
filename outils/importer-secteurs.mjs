@@ -288,7 +288,7 @@ export function calculer() {
   // --- Généralistes ---
   const s2Total25 = (TABLEAU4_MG.mg_hors_mep.v[1] + TABLEAU4_MG.mg_mep.v[1]) / (TABLEAU4_MG.mg_hors_mep.v[0] + TABLEAU4_MG.mg_mep.v[0] + TABLEAU4_MG.mg_hors_mep.v[1] + TABLEAU4_MG.mg_mep.v[1]);
   const s2Total24 = T.mg_2024_s2.v / (T.mg_2024_s1.v + T.mg_2024_s2.v);
-  // 2021 à 2023 (version 0.56.0, décision de l'auteur : interpoler) : part de
+  // 2021 à 2023 (version 0.57.0, décision de l'auteur : interpoler) : part de
   // 2021 tirée des honoraires de data.ameli, recalée sur le champ de la DREES
   // par le rapport mesuré en 2024, année publiée la plus proche ; 2022 et 2023
   // interpolées entre 2021 et 2024. Le rapport de 2025 (tableau 4, valeurs

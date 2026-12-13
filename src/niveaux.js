@@ -148,7 +148,7 @@ export function creerNiveaux(donnees, M) {
       prov: combiner(...liste.map(m => m.prov)),
       methode: `Reste de l’offreur : son montant moins celui des membres détaillés${regroupes.length ? ` (dont ${regroupes.length} membre${regroupes.length > 1 ? 's' : ''} regroupé${regroupes.length > 1 ? 's' : ''} ici, au-delà de ${MAX_NOEUDS} nœuds)` : ''}.`,
     } : null;
-    // financement propre des membres (version 0.56.0, médecins : src/secteurs.js) :
+    // financement propre des membres (version 0.57.0, médecins : src/secteurs.js) :
     // { id: { financement, methode } } par financeur détaillé, dont la somme
     // égale l'offreur ; sinon, la répartition de l'offreur
     if (g.regle === 'parts' && financementsPropres) {
@@ -164,7 +164,7 @@ export function creerNiveaux(donnees, M) {
   }
 
   // Financement propre des membres d'un offreur à règle « parts » (crochet posé
-  // par le modèle, version 0.56.0) : (offreur, année, membres, financement de
+  // par le modèle, version 0.57.0) : (offreur, année, membres, financement de
   // l'offreur) → { id: { financement, methode } } ou null.
   let financementsPropres = null;
   const lierFinancements = fn => { financementsPropres = fn; };
