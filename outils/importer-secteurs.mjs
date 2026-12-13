@@ -27,7 +27,7 @@
 //     secteur 2 des généralistes, imagerie (radiologues et médecins
 //     nucléaires), effectifs par secteur.
 //
-//   - Open DAMIR (version 0.58.0 ; sources/open-damir/specialites-AAAA.tsv) :
+//   - Open DAMIR (version 0.60.0 ; sources/open-damir/specialites-AAAA.tsv) :
 //     taux de remboursement de la Sécurité sociale par spécialité ; évolution
 //     du ticket modérateur et des dépassements des spécialistes ;
 //   - fiche 4 de la même édition (graphique 4) et tableau 6 de la fiche 12 :
@@ -229,7 +229,7 @@ export const CAT_EFFECTIFS = {
 };
 
 // ---------------------------------------------------------------------------
-// Open DAMIR (version 0.58.0) : taux de remboursement de la Sécurité sociale
+// Open DAMIR (version 0.60.0) : taux de remboursement de la Sécurité sociale
 // par spécialité de l'exécutant, cabinets libéraux (exécutant sans
 // établissement, ETE_CAT_SNDS 9999 ; statut libéral), année de soins égale à
 // l'année de traitement. Agrégats : sources/open-damir/specialites-AAAA.tsv
@@ -308,7 +308,7 @@ export function remboursements() {
 }
 
 // Part des dépassements des spécialistes payée par les complémentaires, en
-// ville seulement (version 0.58.0). Méthode de la DREES et du HCAAM (rapport
+// ville seulement (version 0.60.0). Méthode de la DREES et du HCAAM (rapport
 // d'octobre 2025, annexe 4) : les complémentaires paient d'abord le ticket
 // modérateur, puis les dépassements ; elles ne paient ni participations
 // forfaitaires ni franchises. Part = (complémentaires − ticket modérateur) ÷
@@ -497,7 +497,7 @@ function construireBrut() {
       },
     };
   }
-  // taux de remboursement de la Sécurité sociale (Open DAMIR, version 0.58.0)
+  // taux de remboursement de la Sécurité sociale (Open DAMIR, version 0.60.0)
   const R = remboursements();
   for (const [id, codes] of Object.entries(CODES_DAMIR)) {
     // spécialité approchée (chirurgie orthopédique : toute la chirurgie, deux
@@ -545,7 +545,7 @@ function construireBrut() {
     // nœuds qui peuvent être ventilés (le zoom propose la case) : familles, types, membres
     zooms: ['agg_med', 'mg', 'ms'],
     noeuds,
-    // part des dépassements payée par les complémentaires, par offreur (version 0.58.0)
+    // part des dépassements payée par les complémentaires, par offreur (version 0.60.0)
     depassements_complementaires: depassementsComplementaires,
     effectifs: effectifsNoeuds,
     // montants des cabinets libéraux publiés par la DREES (somme des trois

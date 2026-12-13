@@ -18,7 +18,7 @@
 //   - financeurs : les dépassements d'honoraires de chaque secteur (part des
 //     dépassements dans son montant) sont payés par les complémentaires et
 //     les ménages, selon la part des complémentaires en ville (spécialistes,
-//     version 0.58.0) ou au prorata de leur financement du membre ; la prise en
+//     version 0.60.0) ou au prorata de leur financement du membre ; la prise en
 //     charge des cotisations (Sécurité sociale) va au seul secteur 1 ; le
 //     reste du financement de chaque financeur (sa « base », dépassements et
 //     cotisations retirés) est partagé entre les secteurs au prorata de leur
@@ -107,7 +107,7 @@ export function creerSecteurs(donnees, M) {
   const enregistrement = (liste, annee) => (liste || []).find(e => e.annee === +annee) || null;
 
   // Financement propre des membres d'un offreur ventilé (version 0.57.0 ;
-  // version 0.58.0 : part de la Sécurité sociale selon le taux de
+  // version 0.60.0 : part de la Sécurité sociale selon le taux de
   // remboursement mesuré dans Open DAMIR, dépassements partagés selon la part
   // des complémentaires en ville ; voir le corps de la fonction) :
   // chaque membre (spécialité, imagerie, « Autres », généralistes hors MEP et
@@ -133,14 +133,14 @@ export function creerSecteurs(donnees, M) {
       dep[m.id] = IDS.reduce((x, s) => x + rd.valeurs[s] * rp.valeurs[s] / tp, 0) * m.k * mP;
     }
     const dP = somme(dep);
-    // partage des dépassements entre complémentaires et ménages (version 0.58.0 :
+    // partage des dépassements entre complémentaires et ménages (version 0.60.0 :
     // part des complémentaires en ville, data/secteurs.json ; sinon prorata)
     const sh = partageDepassements(parentId, annee, fp);
     const base = Object.fromEntries(Object.entries(fp).map(([c, v]) => [c, v - (sh[c] || 0) * dP]));
     if (!PAYEURS_DEPASSEMENTS.every(c => base[c] >= 0)) return null;
     const tb = somme(base);
     if (!(tb > 0)) return null;
-    // part de la Sécurité sociale dans la base de chaque membre (version 0.58.0) :
+    // part de la Sécurité sociale dans la base de chaque membre (version 0.60.0) :
     // taux de remboursement mesuré dans Open DAMIR (spécialité de l'exécutant,
     // cabinets libéraux), multiplié par un coefficient commun qui retrouve la
     // Sécurité sociale de l'offreur ; membre sans mesure : part de l'offreur.
@@ -169,7 +169,7 @@ export function creerSecteurs(donnees, M) {
       for (const c of Object.keys(fp)) if (!(c in financement)) financement[c] = 0;
       r[m.id] = {
         financement,
-        methode: `Financement par financeur estimé (version 0.58.0) : ${taux[m.id] != null && kappa != null
+        methode: `Financement par financeur estimé (version 0.60.0) : ${taux[m.id] != null && kappa != null
           ? `la part de la Sécurité sociale dans le montant du membre hors dépassements (${pctTexte(s)}) suit son taux de remboursement mesuré dans Open DAMIR (${pctTexte(taux[m.id])} de la base de remboursement), ramené au champ de l’offreur par un coefficient commun à ses membres`
           : `la part de la Sécurité sociale dans le montant du membre hors dépassements est celle de l’offreur (${pctTexte(s)}), faute de mesure propre dans Open DAMIR`} ; complémentaires et ménages paient le reste, au prorata de leur financement de l’offreur hors dépassements. Les dépassements d’honoraires du membre (${pctTexte(dm / mm)} de son montant) sont partagés entre complémentaires (${pctTexte(sh.amc || 0)}) et ménages (${pctTexte(sh.menages || 0)}) ${partageMesure(parentId, annee) ? 'selon la part prise en charge par les complémentaires en ville, estimée d’après les comptes de la santé' : 'au prorata de leur financement de l’offreur'}. La somme des membres égale l’offreur, financeur par financeur.`,
       };
