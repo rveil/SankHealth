@@ -7,6 +7,7 @@ import { ligneContexte } from '../contexte.js';
 import { fmt, fmtFourchette } from '../format.js';
 import { comparaisonPossible } from '../etat.js';
 import { tuilePathologies } from '../pathologies-vue.js';
+import { ondamVote } from '../ondam-vote.js';
 
 const ESPACE = '\u00a0';
 
@@ -36,6 +37,9 @@ export function Bandeau({ app, bandeau }) {
   // Sous les trois agrégats : part du PIB et montant par habitant (lot 6,
   // version 0.47.0) ; chaque tuile a son bouton « i » (fenêtre explicative).
   const choixPerimetre = ['csbm', 'ondam', 'dcsi'].map(k => ({ id: k, libelle: M.PERIMETRES[k].libelle, value: fmt(Y[k]), sub: M.PERIMETRES[k].indicateur, ctx: ligneContexte(M, D, k, S.year) }));
+  // ONDAM voté (loi de financement initiale) sous le réalisé (version 0.64.0)
+  const vote = ondamVote(D, S.year);
+  if (vote) choixPerimetre[1].vote = `${(D.textes.ondam_vote || {}).tuile || 'voté'} ${fmt(vote.initial.valeur)}`;
   if (M.PATHOLOGIES) {
     const t = tuilePathologies(M, S.year);
     choixPerimetre.push({ id: 'pathologies', libelle: M.PERIMETRES.pathologies.libelle, value: fmt(t.valeur), sub: t.sous });
@@ -59,6 +63,7 @@ export function Bandeau({ app, bandeau }) {
         <div id=${'hf-ind-' + k.id}>
           <div class="valeur hf-num">${k.value}</div>
           <div class="detail">${k.sub}</div>
+          ${k.vote ? html`<div class="detail hf-vote hf-num" title=${`ONDAM voté en loi de financement initiale pour ${S.year}`}>${k.vote}</div>` : null}
           ${k.ctx ? html`<div class="detail hf-contexte hf-num" title=${k.ctx.titre}><span>${k.ctx.pib}</span><span>${k.ctx.habitant}</span><span class="hf-invisible"> (calculé${k.ctx.provisoire ? ', données provisoires' : ''})</span></div>` : null}
         </div>
       </div>`)}

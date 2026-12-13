@@ -18,6 +18,8 @@ const LIBELLES_AGREGATS = {
   financement_csbm: 'Financement de la CSBM par financeur',
   financement_dcsi: 'Financement de la DCSi par financeur',
   ondam_sous_objectifs: 'ONDAM réalisé par sous-objectif',
+  ondam_initial: 'ONDAM voté en loi de financement initiale, total et sous-objectifs',
+  ondam_rectifie: 'ONDAM rectifié par la loi de financement suivante, total et sous-objectifs',
   ij: 'Indemnités journalières des soins de ville',
 };
 

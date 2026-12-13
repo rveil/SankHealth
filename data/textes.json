@@ -467,5 +467,20 @@
         }
       }
     }
+  },
+  "ondam_vote": {
+    "description": "ONDAM voté en regard du réalisé (version 0.64.0) : textes du bloc de la fiche, de la tuile et de la fenêtre « i » de l’ONDAM, du repère du diagramme. Aucun montant : ils sont lus dans data/agregats.json (ondam_initial, ondam_rectifie).",
+    "renvoi": "Ce poste n’a pas de montant voté propre : il relève du sous-objectif",
+    "champ": "Objectifs et constat au champ de l’année, tels que la Commission des comptes de la sécurité sociale les présente côte à côte ; les objectifs de deux années différentes, construits sur des bases différentes, ne se comparent pas directement.",
+    "tuile": "voté",
+    "serie_titre": "ONDAM voté, rectifié et réalisé",
+    "serie_note": "Voté : loi de financement de la sécurité sociale de l’année ; rectifié : loi de financement de l’année suivante ; réalisé : constat de la Commission des comptes. Écart : réalisé moins objectif.",
+    "repere": "ONDAM voté",
+    "annees_delicates": {
+      "2021": "crise sanitaire : l’objectif initial ne prévoyait qu’une faible partie des dépenses liées à la covid-19 (tests, vaccins, soutien aux établissements) ; la LFSS pour 2022 l’a rectifié en conséquence.",
+      "2022": "dépenses liées à la crise sanitaire encore élevées, au-delà de la provision de l’objectif initial ; objectif rectifié par la LFSS pour 2023.",
+      "2023": "fin de la plupart des dépenses de crise, comptées surtout dans « Autres prises en charge » : ce sous-objectif est environ divisé par deux par rapport à l’année précédente ; les montants de 2022 et de 2023 ne se comparent pas.",
+      "2025": "la LFSS pour 2026 laisse le total inchangé mais redistribue les sous-objectifs."
+    }
   }
 }

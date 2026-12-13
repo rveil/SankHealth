@@ -28,6 +28,8 @@ import { evolutionDeLaFiche, statutDeLaSerie } from '../evolution.js';
 import { reperesDuNoeud, sourcesDesReperes } from '../exercice-coordonne.js';
 import { questionsDuNoeud } from '../questions-noeud.js';
 import { contenuFichePathologie, fichePerimetrePathologies, PERIMETRE as PATHOLOGIES } from '../pathologies-vue.js';
+import { OndamVote, voteDuNoeud } from './ondam-vote.js';
+import { ondamVote } from '../ondam-vote.js';
 
 // « de la CSBM », « de l'ONDAM », « de la DCSi »
 export function dePerimetre(libelle) {
@@ -109,6 +111,8 @@ export function contenuFiche(app, id) {
     // méthode du montant (répartition estimée, somme de postes, report d'un montant négatif…)
     modes,
     secteurs,
+    // ONDAM voté, rectifié et réalisé (version 0.64.0) : sous-objectif du poste, ou total
+    ondamVote: S.perimetre === 'ondam' ? voteDuNoeud(donnees, n, S.year) : null,
     methode: secteurs && secteurs.bande ? secteurs.bande.methode : niveau2 ? niveau2.methode : finInfo ? finInfo.methode : modeInfo ? modeInfo.methode : S.perimetre === 'ondam' ? n.methodeOndam || null : (n.kind === 'acteur') && modele.ACTEURS.find(a => a.id === n.id)
       ? modele.ACTEURS.find(a => a.id === n.id).methodeFin : null,
     lienOrganisme: niveau2 ? niveau2.organisme : finInfo ? finInfo.organisme : null,
@@ -321,6 +325,7 @@ function ficheDuPerimetre(app, p) {
       .map(s => ({ id: s, ...(donnees.sources.sources[s] || {}) })).filter(s => s.libelle),
     verifications: regrouperVerifications(donnees, [Y.enr[p]].filter(Boolean)),
     ecartsSignales: ecartsDuBloc(donnees, PREFIXE_PERIMETRE + p),
+    ondamVote: p === 'ondam' ? { v: ondamVote(donnees, S.year), renvoi: null } : null,
     perimetre: p,
   };
   void textes;
@@ -516,6 +521,7 @@ export function Fiche({ fiche, fermer, app, filtre = null, repliee = false, depl
         ${fiche.reperes ? html`<${Reperes} r=${fiche.reperes} sources=${app ? app.props.donnees.sources : {}} annee=${app ? app.state.year : null} />` : null}
         ${fiche.modes ? html`<${ModesRemuneration} m=${fiche.modes} app=${app} />` : null}
         ${fiche.secteurs ? html`<${ParSecteur} s=${fiche.secteurs} app=${app} />` : null}
+        ${fiche.ondamVote && app ? html`<${OndamVote} b=${fiche.ondamVote} textes=${app.props.donnees.textes.ondam_vote} />` : null}
         ${fiche.perspective ? html`<${Perspective} p=${fiche.perspective} />` : null}
         ${fiche.perspective && fiche.perspective.bloc && app ? html`<${Croissance} e=${fiche.perspective.bloc} app=${app} /><${PrixVolume} e=${fiche.perspective.bloc} app=${app} />` : null}
         ${fiche.organismes && app ? html`<${ParOrganisme} dec=${fiche.organismes} app=${app} />` : null}

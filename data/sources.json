@@ -62,9 +62,9 @@
       "titre": "Les comptes de la sécurité sociale — rapport de septembre 2022",
       "edition": "septembre 2022",
       "url": "https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/CCSS/2022/2022-09-CCSS.pdf",
-      "date_consultation": "2026-12-11",
-      "consultations": ["2026-12-06", "2026-12-11"],
-      "note": "ONDAM 2021 réalisé et sous-objectifs : fiche 2.2, tableau 1, p. 72 du PDF."
+      "date_consultation": "2026-12-13",
+      "consultations": ["2026-12-06", "2026-12-11", "2026-12-13"],
+      "note": "ONDAM 2021 réalisé et sous-objectifs : fiche 2.2, tableau 1, p. 72 du PDF. ONDAM voté (initial et rectifié) et sous-objectifs : Tableau 1 « Réalisations dans le champ de l’ONDAM en 2021 », colonnes « ONDAM 2021 en LFSS 2021 » et « ONDAM 2021 en LFSS 2022 », p. 72 du PDF (relu dans l’extrait le 13 décembre 2026)."
     },
     "ccss_2023_09": {
       "libelle": "Commission des comptes de la sécurité sociale — rapport de septembre 2023",
@@ -72,9 +72,9 @@
       "titre": "Les comptes de la sécurité sociale — rapport de septembre 2023",
       "edition": "septembre 2023",
       "url": "https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/CCSS/2023/CCSS-Sept2023.pdf",
-      "date_consultation": "2026-12-11",
-      "consultations": ["2026-12-06", "2026-12-11"],
-      "note": "ONDAM 2022 réalisé et sous-objectifs : fiche 2.2, tableau 1, p. 77 du PDF."
+      "date_consultation": "2026-12-13",
+      "consultations": ["2026-12-06", "2026-12-11", "2026-12-13"],
+      "note": "ONDAM 2022 réalisé et sous-objectifs : fiche 2.2, tableau 1, p. 77 du PDF. ONDAM voté (initial et rectifié) et sous-objectifs : Tableau 1 « Réalisations dans le champ de l’ONDAM en 2022 », colonnes « ONDAM 2022 en LFSS 2022 » et « ONDAM 2022 en LFSS 2023 », p. 77 du PDF (relu dans l’extrait le 13 décembre 2026)."
     },
     "ccss_2024_10": {
       "libelle": "Commission des comptes de la sécurité sociale — rapport d’octobre 2024",
@@ -82,9 +82,9 @@
       "titre": "Les comptes de la sécurité sociale — rapport d’octobre 2024",
       "edition": "octobre 2024",
       "url": "https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/CCSS/2024/CCSS-octobre%202024.pdf",
-      "date_consultation": "2026-12-11",
-      "consultations": ["2026-12-06", "2026-12-11"],
-      "note": "ONDAM 2023 réalisé et sous-objectifs : fiche 2.2, tableau 1, p. 63 du PDF."
+      "date_consultation": "2026-12-13",
+      "consultations": ["2026-12-06", "2026-12-11", "2026-12-13"],
+      "note": "ONDAM 2023 réalisé et sous-objectifs : fiche 2.2, tableau 1, p. 63 du PDF. ONDAM voté (initial et rectifié) et sous-objectifs : Tableau 1 « Réalisations dans le champ de l’ONDAM en 2023 », colonnes « ONDAM 2023 en LFSS 2023 » et « ONDAM 2023 en LFSS 2024 », p. 63 du PDF (relu dans l’extrait le 13 décembre 2026)."
     },
     "ccss_2025_10": {
       "libelle": "Commission des comptes de la sécurité sociale — rapport d’octobre 2025",
@@ -92,9 +92,9 @@
       "titre": "Les comptes de la sécurité sociale — rapport d’octobre 2025",
       "edition": "octobre 2025",
       "url": "https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/CCSS/2025/CCSS_octobre%202025_VDEF.pdf",
-      "date_consultation": "2026-12-11",
-      "consultations": ["2026-12-06", "2026-12-11"],
-      "note": "ONDAM 2024 réalisé et sous-objectifs : fiche 2.2, tableau 1, p. 73 du PDF."
+      "date_consultation": "2026-12-13",
+      "consultations": ["2026-12-06", "2026-12-11", "2026-12-13"],
+      "note": "ONDAM 2024 réalisé et sous-objectifs : fiche 2.2, tableau 1, p. 73 du PDF. ONDAM voté (initial et rectifié) et sous-objectifs : Tableau 1 « Réalisation dans le champ de l’ONDAM en 2024 », colonnes « ONDAM 2024 en LFSS 2024 » et « ONDAM 2024 en LFSS 2025 », p. 73 du PDF (relu dans l’extrait le 13 décembre 2026)."
     },
     "ccss_2026_10": {
       "libelle": "Commission des comptes de la sécurité sociale — rapport d’octobre 2026",
@@ -104,7 +104,7 @@
       "url": "https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/CCSS/2026/CCSS-octobre-2026_assemble_VDEF.pdf",
       "date_consultation": "2026-12-13",
       "consultations": ["2026-12-06", "2026-12-11", "2026-12-13"],
-      "note": "ONDAM 2025 (provisoire) et sous-objectifs : fiche 2.2, tableau 3, p. 79 du PDF. Fiche 4.1, p. 158 du PDF : les indemnités journalières des exploitants agricoles (branche « AMEXA ») n’entrent pas dans l’intégration financière au régime général (relu le 13 décembre 2026, extrait sources/ccss/ccss-2026-10-p158-amexa-extrait.txt)."
+      "note": "ONDAM 2025 (provisoire) et sous-objectifs : fiche 2.2, tableau 3, p. 79 du PDF. Fiche 4.1, p. 158 du PDF : les indemnités journalières des exploitants agricoles (branche « AMEXA ») n’entrent pas dans l’intégration financière au régime général (relu le 13 décembre 2026, extrait sources/ccss/ccss-2026-10-p158-amexa-extrait.txt). ONDAM voté (initial et rectifié) et sous-objectifs : Tableau 3 « Réalisation dans le champ de l’ONDAM en 2025 », colonnes « Objectifs 2025 en LFSS pour 2025 » et « Objectifs 2025 en LFSS pour 2026 », p. 79 du PDF (relu dans l’extrait le 13 décembre 2026)."
     },
     "ccss_2022_07": {
       "libelle": "Commission des comptes de la sécurité sociale — rapport de juillet 2022",
