@@ -105,6 +105,47 @@ export function creerSecteurs(donnees, M) {
 
   const enregistrement = (liste, annee) => (liste || []).find(e => e.annee === +annee) || null;
 
+  // Financement propre des membres d'un offreur ventilé (version 0.56.0) :
+  // chaque membre (spécialité, imagerie, « Autres », généralistes hors MEP et
+  // MEP) reçoit sa répartition entre financeurs, tirée de ses dépassements,
+  // au lieu de celle de l'offreur. Dépassements du membre : somme, sur les
+  // trois secteurs, de leur part dans le montant du secteur × montant du
+  // secteur. Ils sont payés par les complémentaires et les ménages, au prorata
+  // de leur financement de l'offreur ; le reste du membre (sa base) suit la
+  // structure de la base de l'offreur (son financement, dépassements de
+  // l'offreur retirés). La somme des membres retrouve l'offreur, financeur
+  // par financeur, sans ajustement : Σ bases = base de l'offreur, Σ
+  // dépassements = dépassements de l'offreur. null si une donnée manque, ou si
+  // les dépassements dépassaient ce que paient complémentaires et ménages.
+  function financementsDesMembres(parentId, annee, membres, fp) {
+    if (!OFFREURS.includes(parentId) || !fp) return null;
+    const mP = somme(fp);
+    const dep = {};
+    for (const m of membres) {
+      const d = D.noeuds[m.id];
+      const rp = d && enregistrement(d.parts, annee), rd = d && enregistrement(d.depassements, annee);
+      if (!rp || !rd) return null;
+      const tp = IDS.reduce((x, s) => x + rp.valeurs[s], 0);
+      dep[m.id] = IDS.reduce((x, s) => x + rd.valeurs[s] * rp.valeurs[s] / tp, 0) * m.k * mP;
+    }
+    const dP = somme(dep);
+    const payeurs = PAYEURS_DEPASSEMENTS.reduce((x, c) => x + (fp[c] || 0), 0);
+    if (!(dP <= payeurs) || !(payeurs > 0)) return null;
+    const base = Object.fromEntries(Object.entries(fp).map(([c, v]) => [c, v - (PAYEURS_DEPASSEMENTS.includes(c) ? dP * v / payeurs : 0)]));
+    const tb = somme(base);
+    const r = {};
+    for (const m of membres) {
+      const mm = m.k * mP, dm = dep[m.id];
+      const financement = Object.fromEntries(Object.keys(fp).map(c => [c, (mm - dm) * (tb ? base[c] / tb : 0) + (PAYEURS_DEPASSEMENTS.includes(c) ? dm * fp[c] / payeurs : 0)]));
+      r[m.id] = {
+        financement,
+        methode: `Financement par financeur estimé (version 0.56.0) : les dépassements d’honoraires du membre (ses trois secteurs conventionnels, ${pctTexte(dm / mm)} de son montant) sont payés par les complémentaires et les ménages, au prorata de leur financement de l’offreur ; le reste suit la répartition de l’offreur hors dépassements. La somme des membres égale l’offreur, financeur par financeur.`,
+      };
+    }
+    return r;
+  }
+  const pctTexte = x => (100 * x).toFixed(1).replace('.', ',') + '\u00a0%';
+
   // Ventilation d'un membre (montant du membre par financeur détaillé : f).
   function ventilerMembre(id, annee, f) {
     const d = D.noeuds[id];
@@ -277,7 +318,7 @@ export function creerSecteurs(donnees, M) {
   const cabinetsDrees = (id, annee) => { const r = (D.cabinets_drees || {})[id]; return r && r.annee === +annee ? { valeur: r.valeur, prov: provenance(r), reference: r.reference } : null; };
 
   return {
-    SECTEURS, IDS, OFFREURS, FAMILLES, ZOOMS, idBande, bande, estBande, secteur, ventilable, zoomPossible, ventilation, ventilerGraphe, effectifs, blocDe, cabinetsDrees,
+    SECTEURS, IDS, OFFREURS, FAMILLES, ZOOMS, idBande, bande, estBande, secteur, ventilable, zoomPossible, ventilation, ventilerGraphe, effectifs, blocDe, cabinetsDrees, financementsDesMembres,
     decoupable, estFeuille, parentParSecteur, cheminParSecteur, descendDe, libelleChemin, libelleComplet,
     provDesParts,
   };

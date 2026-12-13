@@ -184,7 +184,7 @@ export function Legende({ app }) {
       <span class="titre">${app.comparaison ? `Couleur des flux = croissance du flux comparée à celle du total depuis ${app.comparaison.annee} (plus vite, moins vite, comme l’ensemble ; aval grisé)` : mode ? mode.desc : 'Couleur des nœuds'}.</span>
       ${legende.estimation ? html`<span class="element"><span class="hachures"></span>estimation</span>` : null}
       ${legende.ecart ? html`<span class="element"><span class="hachures ecart"></span>${S.perimetre === 'ondam' ? 'écart non réparti' : 'écart de répartition'}</span>` : null}
-      <span class="hf-sources">${pathos ? ligneSourcesPathologies(D, app.anneeVue()) : app.ligneDesSources || (app.ligneDesSources = ligneSources(D).texte)}\u00a0; détail\u00a0: <a href="sources-et-methodes.html">Sources et méthodes</a>.</span>
+      <span class="hf-sources">${pathos ? ligneSourcesPathologies(D, app.anneeVue()) : app.vue && app.vue.opts && app.vue.opts.secteurs ? app.ligneSourcesSecteurs || (app.ligneSourcesSecteurs = ligneSources(D, 6, { secteurs: true }).texte) : app.ligneDesSources || (app.ligneDesSources = ligneSources(D).texte)}\u00a0; détail\u00a0: <a href="sources-et-methodes.html">Sources et méthodes</a>.</span>
     </div>
     <div class="hf-legende-detail" id="hf-legende-detail" hidden=${!legendeOuverte && !S.impression}>
       ${legende.sections.map(sec => html`<div class="section" key=${sec.id}>

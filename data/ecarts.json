@@ -683,47 +683,56 @@
       "blocs": ["etat", "etat_ame"]
     },
     {
-      "id": "secteurs-depassements-plafonnes",
-      "rubrique": "a_verifier",
-      "titre": "Médecins par secteur conventionnel : dépassements supérieurs au financement des complémentaires et des ménages",
+      "id": "secteurs-financement-specialites",
+      "rubrique": "non_disponible",
+      "titre": "Médecins spécialistes : financement de chaque spécialité par financeur",
       "date": "2026-12-13",
-      "constat": "Pour la gynécologie et la chirurgie orthopédique, les dépassements d’honoraires déduits des taux publiés par la DREES (en 2025, {gyneco_s2n} du montant du secteur 2 hors Optam en gynécologie, {ortho_s2n} en chirurgie orthopédique) dépassent ce que les complémentaires et les ménages paient pour la spécialité, son financement étant supposé réparti comme celui de l’ensemble des spécialistes. Le site plafonne les dépassements à ce montant ; l’écart est affiché dans la fiche de la spécialité.",
+      "constat": "Les comptes de la santé publient le financement de l’ensemble des soins de spécialistes par financeur, pas celui de chaque spécialité. Jusqu’à la version 0.55.0, le site appliquait à chaque spécialité la répartition de l’ensemble ; pour la gynécologie et la chirurgie orthopédique, les dépassements d’honoraires dépassaient alors ce que paient complémentaires et ménages, et le site les plafonnait. Depuis la version 0.56.0, chaque spécialité reçoit sa propre répartition, tirée de ses dépassements : la part des complémentaires et des ménages atteint en 2025 {gyneco} en gynécologie, contre {radio} en radiothérapie et {ensemble} pour l’ensemble des spécialistes. La somme des spécialités retrouve l’ensemble, financeur par financeur.",
       "montants": {
-        "gyneco_s2n": {
-          "libelle": "Part des dépassements dans le montant du secteur 2 hors Optam, gynécologie, 2025",
-          "valeur": 0.46851,
+        "gyneco": {
+          "libelle": "Part des complémentaires et des ménages, gynécologie, 2025",
+          "valeur": 0.38938,
           "unite": "part",
           "annee": 2025,
           "statut": "estime",
           "source": "drees_cns2026_f12",
-          "reference": "DREES, Les dépenses de santé en 2025 (édition 2026), fiche 12 « Les soins des médecins spécialistes » : tableau 2 (p. 3 du PDF de la fiche), tableau 5 (p. 7), tableau 1 (p. 1), graphique 3 (p. 5), texte (p. 2, 4 et 5). Extrait conservé dans sources/drees-fiches/cns-2026-fiche12-extrait.txt.",
+          "reference": "Calcul du site (src/secteurs.js, financementsDesMembres) à partir de data/secteurs.json (parts et dépassements par secteur, DREES fiche 12 et data.ameli) et du financement des médecins spécialistes (data/consommation.json, DREES, cns_financement).",
           "date_controle": "2026-12-12",
-          "reprend": "secteurs.noeuds.spec_gynecologie.depassements.4.valeurs.s2n",
-          "methode": "Part des dépassements d’honoraires dans le montant de chaque secteur. Part des dépassements dans les honoraires (tableau 5 de la fiche 12, 2025, reconduite les autres années) × part des honoraires dans le montant (graphique 3 : contrats et assimilés, prise en charge des cotisations)."
+          "methode": "Financement propre de chaque spécialité (version 0.56.0) : ses dépassements d’honoraires payés par les complémentaires et les ménages, au prorata de leur financement de l’ensemble des spécialistes ; le reste suivant la répartition de l’ensemble hors dépassements. Part des complémentaires et des ménages dans le montant, 2025."
         },
-        "ortho_s2n": {
-          "libelle": "Part des dépassements dans le montant du secteur 2 hors Optam, chirurgie orthopédique, 2025",
-          "valeur": 0.39479,
+        "radio": {
+          "libelle": "Part des complémentaires et des ménages, radiothérapie, 2025",
+          "valeur": 0.1433,
           "unite": "part",
           "annee": 2025,
           "statut": "estime",
           "source": "drees_cns2026_f12",
-          "reference": "DREES, Les dépenses de santé en 2025 (édition 2026), fiche 12 « Les soins des médecins spécialistes » : tableau 2 (p. 3 du PDF de la fiche), tableau 5 (p. 7), tableau 1 (p. 1), graphique 3 (p. 5), texte (p. 2, 4 et 5). Extrait conservé dans sources/drees-fiches/cns-2026-fiche12-extrait.txt.",
+          "reference": "Calcul du site (src/secteurs.js, financementsDesMembres) à partir de data/secteurs.json (parts et dépassements par secteur, DREES fiche 12 et data.ameli) et du financement des médecins spécialistes (data/consommation.json, DREES, cns_financement).",
           "date_controle": "2026-12-12",
-          "reprend": "secteurs.noeuds.spec_orthopedie.depassements.4.valeurs.s2n",
-          "methode": "Part des dépassements d’honoraires dans le montant de chaque secteur. Part des dépassements dans les honoraires (tableau 5 de la fiche 12, 2025, reconduite les autres années) × part des honoraires dans le montant (graphique 3 : contrats et assimilés, prise en charge des cotisations)."
+          "methode": "Financement propre de chaque spécialité (version 0.56.0) : ses dépassements d’honoraires payés par les complémentaires et les ménages, au prorata de leur financement de l’ensemble des spécialistes ; le reste suivant la répartition de l’ensemble hors dépassements. Part des complémentaires et des ménages dans le montant, 2025."
+        },
+        "ensemble": {
+          "libelle": "Part des complémentaires et des ménages, ensemble des spécialistes (dont imagerie), 2025",
+          "valeur": 0.28913,
+          "unite": "part",
+          "annee": 2025,
+          "statut": "calcule",
+          "source": "drees_cns",
+          "reference": "data/consommation.json, offreur « Médecins spécialistes (dont imagerie) », financement 2025 (DREES, cns_financement) : complémentaires et ménages rapportés au total.",
+          "date_controle": "2026-12-08",
+          "methode": "Complémentaires et ménages rapportés au financement total de l’offreur, 2025."
         }
       },
       "hypotheses": [
-        "Les complémentaires et les ménages financent une part plus grande des soins de ces spécialités que de l’ensemble des spécialistes : la clé de financement commune sous-estime leur part.",
-        "Le taux de dépassement de la DREES porte sur les honoraires des cabinets libéraux, d’un champ un peu différent du montant de la spécialité dans les comptes de la santé."
+        "Le ticket modérateur, les participations forfaitaires et les exonérations (ALD, maternité) pèsent de la même façon dans chaque spécialité : seule la base hors dépassements suit la répartition de l’ensemble.",
+        "Le partage des dépassements entre complémentaires et ménages n’est pas publié par spécialité : il suit celui de l’ensemble des spécialistes."
       ],
       "verification": {
-        "texte": "Rechercher le financement des soins par spécialité (part des complémentaires et des ménages), ou les dépassements par spécialité dans le champ des comptes de la santé.",
-        "aupres_de": "DREES (bureau des comptes de la santé)"
+        "texte": "Obtenir le financement par financeur de chaque spécialité, ou au moins la part des dépassements prise en charge par les complémentaires par spécialité.",
+        "aupres_de": "DREES (bureau des comptes de la santé ; panorama « La complémentaire santé »)"
       },
-      "sources": ["drees_cns2026_f12", "drees_cns"],
-      "blocs": ["spec_gynecologie", "spec_orthopedie"]
+      "sources": ["drees_cns2026_f12", "drees_cns", "ameli_honoraires"],
+      "blocs": ["ms", "spec_gynecologie", "spec_orthopedie", "spec_radiotherapie"]
     },
     {
       "id": "etablissements-categories",

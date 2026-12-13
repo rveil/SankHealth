@@ -784,6 +784,8 @@ export function creerModele(donnees) {
   const MODES = creerModes(donnees, { FINANCEURS, AGG_ACTEUR_MAP, ACTEURS }, NIVEAUX);
   // ---- Secteurs conventionnels des médecins (version 0.53.0) --------------------
   const SECTEURS = creerSecteurs(donnees, { NIVEAUX, FINANCEURS, AGG_ACTEUR_MAP });
+  // financement propre des membres des médecins, tiré de leurs dépassements (version 0.56.0)
+  if (SECTEURS) NIVEAUX.lierFinancements(SECTEURS.financementsDesMembres);
   // cible d'un flux de financement → offreur (membre de niveau 2, mode, bande d'un secteur)
   const versOffreur = id => (NIVEAUX.estMembre(id) ? NIVEAUX.membre(id).parent : MODES.estMode(id) ? MODES.mode(id).parent : null);
   FINANCEURS_NIV.lier(id => {
