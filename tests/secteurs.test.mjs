@@ -14,7 +14,7 @@ import { comparer } from '../src/comparaison.js';
 import { lignesCsv } from '../src/export-csv.js';
 import { etatZoom, etatSecteurs, etatRemonter, etatClicVide, etatModes, cheminDe, zoomUtile, VUE_ENSEMBLE } from '../src/navigation.js';
 import {
-  construire, calculer, page, ligneTrouvee, remboursements, partComplementaires, anneesDamir, controleDamir, TEXTES_OC, TABLEAU2, TABLEAU5, TABLEAU1_SPE, TABLEAU1_MG, TABLEAU4_MG, TEXTES, F11, F12, SECTEURS, HONORAIRES, EFFECTIFS,
+  construire, calculer, page, ligneTrouvee, remboursements, partComplementaires, anneesDamir, controleDamir, TEXTES_OC, lireNatures, actesForfaits, TABLEAU2, TABLEAU5, TABLEAU1_SPE, TABLEAU1_MG, TABLEAU4_MG, TEXTES, F11, F12, SECTEURS, HONORAIRES, EFFECTIFS,
 } from '../outils/importer-secteurs.mjs';
 import { SAUT, demarrer, ouvrir, dessinAJour } from './navigateur.mjs';
 import { ligneSources } from '../src/sources-methodes.js';
@@ -208,7 +208,7 @@ test('Open DAMIR (version 0.58.0) : taux de remboursement par spécialité ; par
   assert.ok([2021, 2024, 2025].every(a => mesurees.includes(a)), `années mesurées : ${mesurees}`);
   // agrégats dans le dépôt, décrits avec leur script
   const lz = lireTexte('sources/open-damir/LISEZMOI.md');
-  for (const a of mesurees) assert.ok(lz.includes(`specialites-${a}.tsv`), `LISEZMOI : specialites-${a}.tsv`);
+  for (const a of mesurees) for (const f of [`specialites-${a}.tsv`, `natures-medecins-${a}.tsv`]) assert.ok(lz.includes(f), `LISEZMOI : ${f}`);
   // relevés des fiches 4 et 12 retrouvés sur leur page
   for (const [k, x] of Object.entries(TEXTES_OC)) assert.ok(x.motif.test(page(lireTexte(x.fichier), x.page)), `texte : ${k}`);
   // taux : bornés, enregistrés pour les membres mesurés seulement (ni radiothérapie, ni chirurgie orthopédique)
@@ -216,7 +216,8 @@ test('Open DAMIR (version 0.58.0) : taux de remboursement par spécialité ; par
     if (['spec_radiotherapie', 'spec_orthopedie'].includes(id)) { assert.equal(n.remboursement, undefined, id); continue; }
     assert.equal(n.remboursement.length, ANNEES.length, id);
     for (const r of n.remboursement) {
-      assert.ok(r.valeurs.taux_securite_sociale > 0.6 && r.valeurs.taux_securite_sociale < 1, `${id} ${r.annee}`);
+      assert.ok(r.valeurs.taux_actes > 0.6 && r.valeurs.taux_actes < 1, `${id} ${r.annee}`);
+      assert.ok(r.valeurs.part_forfaits >= 0 && r.valeurs.part_forfaits < (id.startsWith('mg') ? 0.25 : 0.08), `${id} ${r.annee} : forfaits`);
       assert.ok(r.valeurs.part_exoneree > 0 && r.valeurs.part_exoneree < 1, `${id} ${r.annee}`);
       assert.equal(r.statut, mesurees.includes(r.annee) ? 'calcule' : 'estime', `${id} ${r.annee}`);
     }
@@ -243,6 +244,16 @@ test('Open DAMIR (version 0.58.0) : taux de remboursement par spécialité ; par
   assert.ok(ss('spec_cardiologie') > ss('spec_radiotherapie') && ss('spec_radiotherapie') > ss('spec_ophtalmologie'));
   assert.ok(Math.abs(ss('spec_radiotherapie') - ss('spec_orthopedie')) < 1e-9);
   assert.ok(f('spec_ophtalmologie').methode.includes('Open DAMIR') && f('spec_radiotherapie').methode.includes('faute de mesure'));
+  // forfaits et contrats (version 0.61.0) : natures isolées, retirées du taux des actes, versés par la Sécurité sociale
+  const N25 = lireNatures(2025);
+  const g = actesForfaits(N25, 2025, ['1']);
+  assert.ok(g.part_forfaits > 0.1 && g.part_forfaits < 0.25, `généralistes : forfaits ${g.part_forfaits}`);
+  assert.ok(N25.some(l => l.PRS_NAT === '1173' && l.PSE_SPE_SNDS === '1' && l.groupe_ete === 'ville'), 'forfait patientèle médecin traitant');
+  // chaque membre mesuré : Sécurité sociale au moins égale à ses forfaits
+  for (const m of [...d.membres, ...(d.autres ? [d.autres] : [])]) {
+    const r = (S.noeuds[m.id].remboursement || []).find(x => x.annee === 2025);
+    if (r) assert.ok(m.financement.amo >= r.valeurs.part_forfaits * m.valeur - 1e-12, m.id);
+  }
 });
 
 test('généralistes : part du secteur 2 de 2021 recalée sur la DREES par le rapport de 2024, interpolée jusqu’en 2024', () => {

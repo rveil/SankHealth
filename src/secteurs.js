@@ -148,29 +148,39 @@ export function creerSecteurs(donnees, M) {
     // reçoivent le reste, au prorata de leur base dans l'offreur.
     const SS = PAYEUR_COTISATIONS;
     const autresPublics = Object.keys(fp).filter(c => c !== SS && !PAYEURS_DEPASSEMENTS.includes(c));
+    // Version 0.61.0 (décision de l'auteur) : le taux porte sur les actes seuls ;
+    // les forfaits et contrats du membre (part de son montant, Open DAMIR) vont
+    // entièrement à la Sécurité sociale ; le coefficient commun s'applique aux
+    // actes (montant hors dépassements et forfaits).
     const sP = (base[SS] || 0) / tb;
-    const taux = {};
-    for (const m of membres) { const r = tauxRemboursement(m.id, annee); taux[m.id] = r ? r.valeurs.taux_securite_sociale : null; }
+    const taux = {}, forf = {};
+    for (const m of membres) {
+      const r = tauxRemboursement(m.id, annee);
+      taux[m.id] = r ? r.valeurs.taux_actes : null;
+      forf[m.id] = r ? Math.min(r.valeurs.part_forfaits * m.k * mP, m.k * mP - dep[m.id]) : 0;
+    }
     const mesures = membres.filter(m => taux[m.id] != null);
     const baseM = id => { const m = membres.find(x => x.id === id); return m.k * mP - dep[id]; };
     const horsMesure = membres.filter(m => taux[m.id] == null).reduce((x, m) => x + baseM(m.id) * sP, 0);
-    const pondere = mesures.reduce((x, m) => x + baseM(m.id) * taux[m.id], 0);
-    const kappa = mesures.length && pondere > 0 ? ((base[SS] || 0) - horsMesure) / pondere : null;
+    const pondere = mesures.reduce((x, m) => x + (baseM(m.id) - forf[m.id]) * taux[m.id], 0);
+    const forfaits = mesures.reduce((x, m) => x + forf[m.id], 0);
+    const kappa = mesures.length && pondere > 0 ? ((base[SS] || 0) - horsMesure - forfaits) / pondere : null;
     const restePayeurs = PAYEURS_DEPASSEMENTS.reduce((x, c) => x + base[c], 0);
     const r = {};
     for (const m of membres) {
       const mm = m.k * mP, dm = dep[m.id], bm = mm - dm;
-      const s = kappa != null && taux[m.id] != null ? taux[m.id] * kappa : sP;
+      const mesure = kappa != null && taux[m.id] != null;
       const financement = {};
-      financement[SS] = bm * s;
+      financement[SS] = mesure ? forf[m.id] + (bm - forf[m.id]) * taux[m.id] * kappa : bm * sP;
+      const s = bm ? financement[SS] / bm : 0;
       for (const c of autresPublics) financement[c] = bm * base[c] / tb;
       const reste = bm - financement[SS] - autresPublics.reduce((x, c) => x + financement[c], 0);
       for (const c of PAYEURS_DEPASSEMENTS) financement[c] = (restePayeurs ? reste * base[c] / restePayeurs : 0) + dm * (sh[c] || 0);
       for (const c of Object.keys(fp)) if (!(c in financement)) financement[c] = 0;
       r[m.id] = {
         financement,
-        methode: `Financement par financeur estimé (version 0.60.0) : ${taux[m.id] != null && kappa != null
-          ? `la part de la Sécurité sociale dans le montant du membre hors dépassements (${pctTexte(s)}) suit son taux de remboursement mesuré dans Open DAMIR (${pctTexte(taux[m.id])} de la base de remboursement), ramené au champ de l’offreur par un coefficient commun à ses membres`
+        methode: `Financement par financeur estimé (version 0.61.0) : ${mesure
+          ? `la Sécurité sociale paie les forfaits et contrats du membre (${pctTexte(forf[m.id] / mm)} de son montant, Open DAMIR) et, sur ses actes, une part qui suit leur taux de remboursement mesuré dans Open DAMIR (${pctTexte(taux[m.id])} de la base de remboursement), ramené au champ de l’offreur par un coefficient commun à ses membres ; au total, ${pctTexte(s)} de son montant hors dépassements`
           : `la part de la Sécurité sociale dans le montant du membre hors dépassements est celle de l’offreur (${pctTexte(s)}), faute de mesure propre dans Open DAMIR`} ; complémentaires et ménages paient le reste, au prorata de leur financement de l’offreur hors dépassements. Les dépassements d’honoraires du membre (${pctTexte(dm / mm)} de son montant) sont partagés entre complémentaires (${pctTexte(sh.amc || 0)}) et ménages (${pctTexte(sh.menages || 0)}) ${partageMesure(parentId, annee) ? 'selon la part prise en charge par les complémentaires en ville, estimée d’après les comptes de la santé' : 'au prorata de leur financement de l’offreur'}. La somme des membres égale l’offreur, financeur par financeur.`,
       };
     }

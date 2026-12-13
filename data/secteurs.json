@@ -149,54 +149,54 @@
       },
       "remboursement": [
         {
-          "valeurs": {"taux_securite_sociale": 0.765033, "part_exoneree": 0.204659},
+          "valeurs": {"taux_actes": 0.764459, "part_forfaits": 0.0038, "part_exoneree": 0.204659},
           "unite": "part",
           "annee": 2021,
           "statut": "calcule",
           "source": "open_damir",
-          "reference": "Open DAMIR, fichiers mensuels de 2021 (mois de traitement), soins de 2021 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 15 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2021.tsv (voir LISEZMOI).",
+          "reference": "Open DAMIR, fichiers mensuels de 2021 (mois de traitement), soins de 2021 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 15 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2021.tsv et natures-medecins-2021.tsv (voir LISEZMOI).",
           "date_controle": "2026-12-13",
-          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+          "methode": "Taux des actes : remboursements de la Sécurité sociale (régimes de base et complémentaire santé solidaire) ÷ base de remboursement, natures de prestation forfaitaires exclues (version 0.61.0, décision de l’auteur). Part des forfaits : forfaits et contrats versés dans l’année par la Sécurité sociale (forfait patientèle médecin traitant, forfait structure, ROSP, aides à l’installation, régulation et permanence des soins, primes des spécialistes…), rapportés à la dépense des actes plus ces forfaits. Part exonérée : base remboursée à 100 %."
         },
         {
-          "valeurs": {"taux_securite_sociale": 0.767865, "part_exoneree": 0.213109},
+          "valeurs": {"taux_actes": 0.767119, "part_forfaits": 0.003904, "part_exoneree": 0.213109},
           "unite": "part",
           "annee": 2022,
           "statut": "calcule",
           "source": "open_damir",
-          "reference": "Open DAMIR, fichiers mensuels de 2022 (mois de traitement), soins de 2022 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 15 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2022.tsv (voir LISEZMOI).",
+          "reference": "Open DAMIR, fichiers mensuels de 2022 (mois de traitement), soins de 2022 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 15 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2022.tsv et natures-medecins-2022.tsv (voir LISEZMOI).",
           "date_controle": "2026-12-13",
-          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+          "methode": "Taux des actes : remboursements de la Sécurité sociale (régimes de base et complémentaire santé solidaire) ÷ base de remboursement, natures de prestation forfaitaires exclues (version 0.61.0, décision de l’auteur). Part des forfaits : forfaits et contrats versés dans l’année par la Sécurité sociale (forfait patientèle médecin traitant, forfait structure, ROSP, aides à l’installation, régulation et permanence des soins, primes des spécialistes…), rapportés à la dépense des actes plus ces forfaits. Part exonérée : base remboursée à 100 %."
         },
         {
-          "valeurs": {"taux_securite_sociale": 0.770511, "part_exoneree": 0.220224},
+          "valeurs": {"taux_actes": 0.769651, "part_forfaits": 0.004546, "part_exoneree": 0.220224},
           "unite": "part",
           "annee": 2023,
           "statut": "calcule",
           "source": "open_damir",
-          "reference": "Open DAMIR, fichiers mensuels de 2023 (mois de traitement), soins de 2023 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 15 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2023.tsv (voir LISEZMOI).",
+          "reference": "Open DAMIR, fichiers mensuels de 2023 (mois de traitement), soins de 2023 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 15 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2023.tsv et natures-medecins-2023.tsv (voir LISEZMOI).",
           "date_controle": "2026-12-13",
-          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+          "methode": "Taux des actes : remboursements de la Sécurité sociale (régimes de base et complémentaire santé solidaire) ÷ base de remboursement, natures de prestation forfaitaires exclues (version 0.61.0, décision de l’auteur). Part des forfaits : forfaits et contrats versés dans l’année par la Sécurité sociale (forfait patientèle médecin traitant, forfait structure, ROSP, aides à l’installation, régulation et permanence des soins, primes des spécialistes…), rapportés à la dépense des actes plus ces forfaits. Part exonérée : base remboursée à 100 %."
         },
         {
-          "valeurs": {"taux_securite_sociale": 0.758211, "part_exoneree": 0.224356},
+          "valeurs": {"taux_actes": 0.757304, "part_forfaits": 0.004275, "part_exoneree": 0.224356},
           "unite": "part",
           "annee": 2024,
           "statut": "calcule",
           "source": "open_damir",
-          "reference": "Open DAMIR, fichiers mensuels de 2024 (mois de traitement), soins de 2024 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 15 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2024.tsv (voir LISEZMOI).",
+          "reference": "Open DAMIR, fichiers mensuels de 2024 (mois de traitement), soins de 2024 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 15 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2024.tsv et natures-medecins-2024.tsv (voir LISEZMOI).",
           "date_controle": "2026-12-13",
-          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+          "methode": "Taux des actes : remboursements de la Sécurité sociale (régimes de base et complémentaire santé solidaire) ÷ base de remboursement, natures de prestation forfaitaires exclues (version 0.61.0, décision de l’auteur). Part des forfaits : forfaits et contrats versés dans l’année par la Sécurité sociale (forfait patientèle médecin traitant, forfait structure, ROSP, aides à l’installation, régulation et permanence des soins, primes des spécialistes…), rapportés à la dépense des actes plus ces forfaits. Part exonérée : base remboursée à 100 %."
         },
         {
-          "valeurs": {"taux_securite_sociale": 0.752762, "part_exoneree": 0.227745},
+          "valeurs": {"taux_actes": 0.752268, "part_forfaits": 0.003076, "part_exoneree": 0.227745},
           "unite": "part",
           "annee": 2025,
           "statut": "calcule",
           "source": "open_damir",
-          "reference": "Open DAMIR, fichiers mensuels de 2025 (mois de traitement), soins de 2025 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 15 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2025.tsv (voir LISEZMOI).",
+          "reference": "Open DAMIR, fichiers mensuels de 2025 (mois de traitement), soins de 2025 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 15 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2025.tsv et natures-medecins-2025.tsv (voir LISEZMOI).",
           "date_controle": "2026-12-13",
-          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+          "methode": "Taux des actes : remboursements de la Sécurité sociale (régimes de base et complémentaire santé solidaire) ÷ base de remboursement, natures de prestation forfaitaires exclues (version 0.61.0, décision de l’auteur). Part des forfaits : forfaits et contrats versés dans l’année par la Sécurité sociale (forfait patientèle médecin traitant, forfait structure, ROSP, aides à l’installation, régulation et permanence des soins, primes des spécialistes…), rapportés à la dépense des actes plus ces forfaits. Part exonérée : base remboursée à 100 %."
         }
       ]
     },
@@ -323,54 +323,54 @@
       },
       "remboursement": [
         {
-          "valeurs": {"taux_securite_sociale": 0.919289, "part_exoneree": 0.602107},
+          "valeurs": {"taux_actes": 0.918094, "part_forfaits": 0.025336, "part_exoneree": 0.602107},
           "unite": "part",
           "annee": 2021,
           "statut": "calcule",
           "source": "open_damir",
-          "reference": "Open DAMIR, fichiers mensuels de 2021 (mois de traitement), soins de 2021 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 3 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2021.tsv (voir LISEZMOI).",
+          "reference": "Open DAMIR, fichiers mensuels de 2021 (mois de traitement), soins de 2021 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 3 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2021.tsv et natures-medecins-2021.tsv (voir LISEZMOI).",
           "date_controle": "2026-12-13",
-          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+          "methode": "Taux des actes : remboursements de la Sécurité sociale (régimes de base et complémentaire santé solidaire) ÷ base de remboursement, natures de prestation forfaitaires exclues (version 0.61.0, décision de l’auteur). Part des forfaits : forfaits et contrats versés dans l’année par la Sécurité sociale (forfait patientèle médecin traitant, forfait structure, ROSP, aides à l’installation, régulation et permanence des soins, primes des spécialistes…), rapportés à la dépense des actes plus ces forfaits. Part exonérée : base remboursée à 100 %."
         },
         {
-          "valeurs": {"taux_securite_sociale": 0.920951, "part_exoneree": 0.611347},
+          "valeurs": {"taux_actes": 0.919685, "part_forfaits": 0.024523, "part_exoneree": 0.611347},
           "unite": "part",
           "annee": 2022,
           "statut": "calcule",
           "source": "open_damir",
-          "reference": "Open DAMIR, fichiers mensuels de 2022 (mois de traitement), soins de 2022 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 3 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2022.tsv (voir LISEZMOI).",
+          "reference": "Open DAMIR, fichiers mensuels de 2022 (mois de traitement), soins de 2022 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 3 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2022.tsv et natures-medecins-2022.tsv (voir LISEZMOI).",
           "date_controle": "2026-12-13",
-          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+          "methode": "Taux des actes : remboursements de la Sécurité sociale (régimes de base et complémentaire santé solidaire) ÷ base de remboursement, natures de prestation forfaitaires exclues (version 0.61.0, décision de l’auteur). Part des forfaits : forfaits et contrats versés dans l’année par la Sécurité sociale (forfait patientèle médecin traitant, forfait structure, ROSP, aides à l’installation, régulation et permanence des soins, primes des spécialistes…), rapportés à la dépense des actes plus ces forfaits. Part exonérée : base remboursée à 100 %."
         },
         {
-          "valeurs": {"taux_securite_sociale": 0.921856, "part_exoneree": 0.618041},
+          "valeurs": {"taux_actes": 0.920527, "part_forfaits": 0.023973, "part_exoneree": 0.618041},
           "unite": "part",
           "annee": 2023,
           "statut": "calcule",
           "source": "open_damir",
-          "reference": "Open DAMIR, fichiers mensuels de 2023 (mois de traitement), soins de 2023 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 3 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2023.tsv (voir LISEZMOI).",
+          "reference": "Open DAMIR, fichiers mensuels de 2023 (mois de traitement), soins de 2023 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 3 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2023.tsv et natures-medecins-2023.tsv (voir LISEZMOI).",
           "date_controle": "2026-12-13",
-          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+          "methode": "Taux des actes : remboursements de la Sécurité sociale (régimes de base et complémentaire santé solidaire) ÷ base de remboursement, natures de prestation forfaitaires exclues (version 0.61.0, décision de l’auteur). Part des forfaits : forfaits et contrats versés dans l’année par la Sécurité sociale (forfait patientèle médecin traitant, forfait structure, ROSP, aides à l’installation, régulation et permanence des soins, primes des spécialistes…), rapportés à la dépense des actes plus ces forfaits. Part exonérée : base remboursée à 100 %."
         },
         {
-          "valeurs": {"taux_securite_sociale": 0.918502, "part_exoneree": 0.626264},
+          "valeurs": {"taux_actes": 0.917553, "part_forfaits": 0.021179, "part_exoneree": 0.626264},
           "unite": "part",
           "annee": 2024,
           "statut": "calcule",
           "source": "open_damir",
-          "reference": "Open DAMIR, fichiers mensuels de 2024 (mois de traitement), soins de 2024 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 3 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2024.tsv (voir LISEZMOI).",
+          "reference": "Open DAMIR, fichiers mensuels de 2024 (mois de traitement), soins de 2024 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 3 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2024.tsv et natures-medecins-2024.tsv (voir LISEZMOI).",
           "date_controle": "2026-12-13",
-          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+          "methode": "Taux des actes : remboursements de la Sécurité sociale (régimes de base et complémentaire santé solidaire) ÷ base de remboursement, natures de prestation forfaitaires exclues (version 0.61.0, décision de l’auteur). Part des forfaits : forfaits et contrats versés dans l’année par la Sécurité sociale (forfait patientèle médecin traitant, forfait structure, ROSP, aides à l’installation, régulation et permanence des soins, primes des spécialistes…), rapportés à la dépense des actes plus ces forfaits. Part exonérée : base remboursée à 100 %."
         },
         {
-          "valeurs": {"taux_securite_sociale": 0.916019, "part_exoneree": 0.635626},
+          "valeurs": {"taux_actes": 0.915395, "part_forfaits": 0.020839, "part_exoneree": 0.635626},
           "unite": "part",
           "annee": 2025,
           "statut": "calcule",
           "source": "open_damir",
-          "reference": "Open DAMIR, fichiers mensuels de 2025 (mois de traitement), soins de 2025 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 3 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2025.tsv (voir LISEZMOI).",
+          "reference": "Open DAMIR, fichiers mensuels de 2025 (mois de traitement), soins de 2025 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 3 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2025.tsv et natures-medecins-2025.tsv (voir LISEZMOI).",
           "date_controle": "2026-12-13",
-          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+          "methode": "Taux des actes : remboursements de la Sécurité sociale (régimes de base et complémentaire santé solidaire) ÷ base de remboursement, natures de prestation forfaitaires exclues (version 0.61.0, décision de l’auteur). Part des forfaits : forfaits et contrats versés dans l’année par la Sécurité sociale (forfait patientèle médecin traitant, forfait structure, ROSP, aides à l’installation, régulation et permanence des soins, primes des spécialistes…), rapportés à la dépense des actes plus ces forfaits. Part exonérée : base remboursée à 100 %."
         }
       ]
     },
@@ -619,54 +619,54 @@
       },
       "remboursement": [
         {
-          "valeurs": {"taux_securite_sociale": 0.82138, "part_exoneree": 0.276262},
+          "valeurs": {"taux_actes": 0.815804, "part_forfaits": 0.027121, "part_exoneree": 0.276262},
           "unite": "part",
           "annee": 2021,
           "statut": "calcule",
           "source": "open_damir",
-          "reference": "Open DAMIR, fichiers mensuels de 2021 (mois de traitement), soins de 2021 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 7 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2021.tsv (voir LISEZMOI).",
+          "reference": "Open DAMIR, fichiers mensuels de 2021 (mois de traitement), soins de 2021 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 7 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2021.tsv et natures-medecins-2021.tsv (voir LISEZMOI).",
           "date_controle": "2026-12-13",
-          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+          "methode": "Taux des actes : remboursements de la Sécurité sociale (régimes de base et complémentaire santé solidaire) ÷ base de remboursement, natures de prestation forfaitaires exclues (version 0.61.0, décision de l’auteur). Part des forfaits : forfaits et contrats versés dans l’année par la Sécurité sociale (forfait patientèle médecin traitant, forfait structure, ROSP, aides à l’installation, régulation et permanence des soins, primes des spécialistes…), rapportés à la dépense des actes plus ces forfaits. Part exonérée : base remboursée à 100 %."
         },
         {
-          "valeurs": {"taux_securite_sociale": 0.822095, "part_exoneree": 0.269546},
+          "valeurs": {"taux_actes": 0.816302, "part_forfaits": 0.027438, "part_exoneree": 0.269546},
           "unite": "part",
           "annee": 2022,
           "statut": "calcule",
           "source": "open_damir",
-          "reference": "Open DAMIR, fichiers mensuels de 2022 (mois de traitement), soins de 2022 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 7 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2022.tsv (voir LISEZMOI).",
+          "reference": "Open DAMIR, fichiers mensuels de 2022 (mois de traitement), soins de 2022 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 7 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2022.tsv et natures-medecins-2022.tsv (voir LISEZMOI).",
           "date_controle": "2026-12-13",
-          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+          "methode": "Taux des actes : remboursements de la Sécurité sociale (régimes de base et complémentaire santé solidaire) ÷ base de remboursement, natures de prestation forfaitaires exclues (version 0.61.0, décision de l’auteur). Part des forfaits : forfaits et contrats versés dans l’année par la Sécurité sociale (forfait patientèle médecin traitant, forfait structure, ROSP, aides à l’installation, régulation et permanence des soins, primes des spécialistes…), rapportés à la dépense des actes plus ces forfaits. Part exonérée : base remboursée à 100 %."
         },
         {
-          "valeurs": {"taux_securite_sociale": 0.819872, "part_exoneree": 0.255163},
+          "valeurs": {"taux_actes": 0.813416, "part_forfaits": 0.028704, "part_exoneree": 0.255163},
           "unite": "part",
           "annee": 2023,
           "statut": "calcule",
           "source": "open_damir",
-          "reference": "Open DAMIR, fichiers mensuels de 2023 (mois de traitement), soins de 2023 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 7 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2023.tsv (voir LISEZMOI).",
+          "reference": "Open DAMIR, fichiers mensuels de 2023 (mois de traitement), soins de 2023 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 7 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2023.tsv et natures-medecins-2023.tsv (voir LISEZMOI).",
           "date_controle": "2026-12-13",
-          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+          "methode": "Taux des actes : remboursements de la Sécurité sociale (régimes de base et complémentaire santé solidaire) ÷ base de remboursement, natures de prestation forfaitaires exclues (version 0.61.0, décision de l’auteur). Part des forfaits : forfaits et contrats versés dans l’année par la Sécurité sociale (forfait patientèle médecin traitant, forfait structure, ROSP, aides à l’installation, régulation et permanence des soins, primes des spécialistes…), rapportés à la dépense des actes plus ces forfaits. Part exonérée : base remboursée à 100 %."
         },
         {
-          "valeurs": {"taux_securite_sociale": 0.814386, "part_exoneree": 0.255186},
+          "valeurs": {"taux_actes": 0.808025, "part_forfaits": 0.028429, "part_exoneree": 0.255186},
           "unite": "part",
           "annee": 2024,
           "statut": "calcule",
           "source": "open_damir",
-          "reference": "Open DAMIR, fichiers mensuels de 2024 (mois de traitement), soins de 2024 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 7 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2024.tsv (voir LISEZMOI).",
+          "reference": "Open DAMIR, fichiers mensuels de 2024 (mois de traitement), soins de 2024 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 7 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2024.tsv et natures-medecins-2024.tsv (voir LISEZMOI).",
           "date_controle": "2026-12-13",
-          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+          "methode": "Taux des actes : remboursements de la Sécurité sociale (régimes de base et complémentaire santé solidaire) ÷ base de remboursement, natures de prestation forfaitaires exclues (version 0.61.0, décision de l’auteur). Part des forfaits : forfaits et contrats versés dans l’année par la Sécurité sociale (forfait patientèle médecin traitant, forfait structure, ROSP, aides à l’installation, régulation et permanence des soins, primes des spécialistes…), rapportés à la dépense des actes plus ces forfaits. Part exonérée : base remboursée à 100 %."
         },
         {
-          "valeurs": {"taux_securite_sociale": 0.811426, "part_exoneree": 0.249351},
+          "valeurs": {"taux_actes": 0.805132, "part_forfaits": 0.028598, "part_exoneree": 0.249351},
           "unite": "part",
           "annee": 2025,
           "statut": "calcule",
           "source": "open_damir",
-          "reference": "Open DAMIR, fichiers mensuels de 2025 (mois de traitement), soins de 2025 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 7 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2025.tsv (voir LISEZMOI).",
+          "reference": "Open DAMIR, fichiers mensuels de 2025 (mois de traitement), soins de 2025 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 7 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2025.tsv et natures-medecins-2025.tsv (voir LISEZMOI).",
           "date_controle": "2026-12-13",
-          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+          "methode": "Taux des actes : remboursements de la Sécurité sociale (régimes de base et complémentaire santé solidaire) ÷ base de remboursement, natures de prestation forfaitaires exclues (version 0.61.0, décision de l’auteur). Part des forfaits : forfaits et contrats versés dans l’année par la Sécurité sociale (forfait patientèle médecin traitant, forfait structure, ROSP, aides à l’installation, régulation et permanence des soins, primes des spécialistes…), rapportés à la dépense des actes plus ces forfaits. Part exonérée : base remboursée à 100 %."
         }
       ]
     },
@@ -793,54 +793,54 @@
       },
       "remboursement": [
         {
-          "valeurs": {"taux_securite_sociale": 0.861048, "part_exoneree": 0.435976},
+          "valeurs": {"taux_actes": 0.859529, "part_forfaits": 0.01234, "part_exoneree": 0.435976},
           "unite": "part",
           "annee": 2021,
           "statut": "calcule",
           "source": "open_damir",
-          "reference": "Open DAMIR, fichiers mensuels de 2021 (mois de traitement), soins de 2021 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 33 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2021.tsv (voir LISEZMOI).",
+          "reference": "Open DAMIR, fichiers mensuels de 2021 (mois de traitement), soins de 2021 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 33 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2021.tsv et natures-medecins-2021.tsv (voir LISEZMOI).",
           "date_controle": "2026-12-13",
-          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+          "methode": "Taux des actes : remboursements de la Sécurité sociale (régimes de base et complémentaire santé solidaire) ÷ base de remboursement, natures de prestation forfaitaires exclues (version 0.61.0, décision de l’auteur). Part des forfaits : forfaits et contrats versés dans l’année par la Sécurité sociale (forfait patientèle médecin traitant, forfait structure, ROSP, aides à l’installation, régulation et permanence des soins, primes des spécialistes…), rapportés à la dépense des actes plus ces forfaits. Part exonérée : base remboursée à 100 %."
         },
         {
-          "valeurs": {"taux_securite_sociale": 0.86455, "part_exoneree": 0.442285},
+          "valeurs": {"taux_actes": 0.863037, "part_forfaits": 0.013598, "part_exoneree": 0.442285},
           "unite": "part",
           "annee": 2022,
           "statut": "calcule",
           "source": "open_damir",
-          "reference": "Open DAMIR, fichiers mensuels de 2022 (mois de traitement), soins de 2022 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 33 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2022.tsv (voir LISEZMOI).",
+          "reference": "Open DAMIR, fichiers mensuels de 2022 (mois de traitement), soins de 2022 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 33 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2022.tsv et natures-medecins-2022.tsv (voir LISEZMOI).",
           "date_controle": "2026-12-13",
-          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+          "methode": "Taux des actes : remboursements de la Sécurité sociale (régimes de base et complémentaire santé solidaire) ÷ base de remboursement, natures de prestation forfaitaires exclues (version 0.61.0, décision de l’auteur). Part des forfaits : forfaits et contrats versés dans l’année par la Sécurité sociale (forfait patientèle médecin traitant, forfait structure, ROSP, aides à l’installation, régulation et permanence des soins, primes des spécialistes…), rapportés à la dépense des actes plus ces forfaits. Part exonérée : base remboursée à 100 %."
         },
         {
-          "valeurs": {"taux_securite_sociale": 0.858973, "part_exoneree": 0.41529},
+          "valeurs": {"taux_actes": 0.856679, "part_forfaits": 0.016288, "part_exoneree": 0.41529},
           "unite": "part",
           "annee": 2023,
           "statut": "calcule",
           "source": "open_damir",
-          "reference": "Open DAMIR, fichiers mensuels de 2023 (mois de traitement), soins de 2023 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 33 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2023.tsv (voir LISEZMOI).",
+          "reference": "Open DAMIR, fichiers mensuels de 2023 (mois de traitement), soins de 2023 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 33 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2023.tsv et natures-medecins-2023.tsv (voir LISEZMOI).",
           "date_controle": "2026-12-13",
-          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+          "methode": "Taux des actes : remboursements de la Sécurité sociale (régimes de base et complémentaire santé solidaire) ÷ base de remboursement, natures de prestation forfaitaires exclues (version 0.61.0, décision de l’auteur). Part des forfaits : forfaits et contrats versés dans l’année par la Sécurité sociale (forfait patientèle médecin traitant, forfait structure, ROSP, aides à l’installation, régulation et permanence des soins, primes des spécialistes…), rapportés à la dépense des actes plus ces forfaits. Part exonérée : base remboursée à 100 %."
         },
         {
-          "valeurs": {"taux_securite_sociale": 0.861746, "part_exoneree": 0.426561},
+          "valeurs": {"taux_actes": 0.859853, "part_forfaits": 0.015469, "part_exoneree": 0.426561},
           "unite": "part",
           "annee": 2024,
           "statut": "calcule",
           "source": "open_damir",
-          "reference": "Open DAMIR, fichiers mensuels de 2024 (mois de traitement), soins de 2024 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 33 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2024.tsv (voir LISEZMOI).",
+          "reference": "Open DAMIR, fichiers mensuels de 2024 (mois de traitement), soins de 2024 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 33 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2024.tsv et natures-medecins-2024.tsv (voir LISEZMOI).",
           "date_controle": "2026-12-13",
-          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+          "methode": "Taux des actes : remboursements de la Sécurité sociale (régimes de base et complémentaire santé solidaire) ÷ base de remboursement, natures de prestation forfaitaires exclues (version 0.61.0, décision de l’auteur). Part des forfaits : forfaits et contrats versés dans l’année par la Sécurité sociale (forfait patientèle médecin traitant, forfait structure, ROSP, aides à l’installation, régulation et permanence des soins, primes des spécialistes…), rapportés à la dépense des actes plus ces forfaits. Part exonérée : base remboursée à 100 %."
         },
         {
-          "valeurs": {"taux_securite_sociale": 0.86729, "part_exoneree": 0.435253},
+          "valeurs": {"taux_actes": 0.865381, "part_forfaits": 0.015305, "part_exoneree": 0.435253},
           "unite": "part",
           "annee": 2025,
           "statut": "calcule",
           "source": "open_damir",
-          "reference": "Open DAMIR, fichiers mensuels de 2025 (mois de traitement), soins de 2025 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 33 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2025.tsv (voir LISEZMOI).",
+          "reference": "Open DAMIR, fichiers mensuels de 2025 (mois de traitement), soins de 2025 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 33 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2025.tsv et natures-medecins-2025.tsv (voir LISEZMOI).",
           "date_controle": "2026-12-13",
-          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+          "methode": "Taux des actes : remboursements de la Sécurité sociale (régimes de base et complémentaire santé solidaire) ÷ base de remboursement, natures de prestation forfaitaires exclues (version 0.61.0, décision de l’auteur). Part des forfaits : forfaits et contrats versés dans l’année par la Sécurité sociale (forfait patientèle médecin traitant, forfait structure, ROSP, aides à l’installation, régulation et permanence des soins, primes des spécialistes…), rapportés à la dépense des actes plus ces forfaits. Part exonérée : base remboursée à 100 %."
         }
       ]
     },
@@ -967,54 +967,54 @@
       },
       "remboursement": [
         {
-          "valeurs": {"taux_securite_sociale": 0.80851, "part_exoneree": 0.166019},
+          "valeurs": {"taux_actes": 0.807333, "part_forfaits": 0.010768, "part_exoneree": 0.166019},
           "unite": "part",
           "annee": 2021,
           "statut": "calcule",
           "source": "open_damir",
-          "reference": "Open DAMIR, fichiers mensuels de 2021 (mois de traitement), soins de 2021 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 11 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2021.tsv (voir LISEZMOI).",
+          "reference": "Open DAMIR, fichiers mensuels de 2021 (mois de traitement), soins de 2021 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 11 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2021.tsv et natures-medecins-2021.tsv (voir LISEZMOI).",
           "date_controle": "2026-12-13",
-          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+          "methode": "Taux des actes : remboursements de la Sécurité sociale (régimes de base et complémentaire santé solidaire) ÷ base de remboursement, natures de prestation forfaitaires exclues (version 0.61.0, décision de l’auteur). Part des forfaits : forfaits et contrats versés dans l’année par la Sécurité sociale (forfait patientèle médecin traitant, forfait structure, ROSP, aides à l’installation, régulation et permanence des soins, primes des spécialistes…), rapportés à la dépense des actes plus ces forfaits. Part exonérée : base remboursée à 100 %."
         },
         {
-          "valeurs": {"taux_securite_sociale": 0.806584, "part_exoneree": 0.162888},
+          "valeurs": {"taux_actes": 0.80539, "part_forfaits": 0.011014, "part_exoneree": 0.162888},
           "unite": "part",
           "annee": 2022,
           "statut": "calcule",
           "source": "open_damir",
-          "reference": "Open DAMIR, fichiers mensuels de 2022 (mois de traitement), soins de 2022 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 11 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2022.tsv (voir LISEZMOI).",
+          "reference": "Open DAMIR, fichiers mensuels de 2022 (mois de traitement), soins de 2022 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 11 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2022.tsv et natures-medecins-2022.tsv (voir LISEZMOI).",
           "date_controle": "2026-12-13",
-          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+          "methode": "Taux des actes : remboursements de la Sécurité sociale (régimes de base et complémentaire santé solidaire) ÷ base de remboursement, natures de prestation forfaitaires exclues (version 0.61.0, décision de l’auteur). Part des forfaits : forfaits et contrats versés dans l’année par la Sécurité sociale (forfait patientèle médecin traitant, forfait structure, ROSP, aides à l’installation, régulation et permanence des soins, primes des spécialistes…), rapportés à la dépense des actes plus ces forfaits. Part exonérée : base remboursée à 100 %."
         },
         {
-          "valeurs": {"taux_securite_sociale": 0.807804, "part_exoneree": 0.164194},
+          "valeurs": {"taux_actes": 0.805994, "part_forfaits": 0.011164, "part_exoneree": 0.164194},
           "unite": "part",
           "annee": 2023,
           "statut": "calcule",
           "source": "open_damir",
-          "reference": "Open DAMIR, fichiers mensuels de 2023 (mois de traitement), soins de 2023 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 11 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2023.tsv (voir LISEZMOI).",
+          "reference": "Open DAMIR, fichiers mensuels de 2023 (mois de traitement), soins de 2023 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 11 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2023.tsv et natures-medecins-2023.tsv (voir LISEZMOI).",
           "date_controle": "2026-12-13",
-          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+          "methode": "Taux des actes : remboursements de la Sécurité sociale (régimes de base et complémentaire santé solidaire) ÷ base de remboursement, natures de prestation forfaitaires exclues (version 0.61.0, décision de l’auteur). Part des forfaits : forfaits et contrats versés dans l’année par la Sécurité sociale (forfait patientèle médecin traitant, forfait structure, ROSP, aides à l’installation, régulation et permanence des soins, primes des spécialistes…), rapportés à la dépense des actes plus ces forfaits. Part exonérée : base remboursée à 100 %."
         },
         {
-          "valeurs": {"taux_securite_sociale": 0.801051, "part_exoneree": 0.167252},
+          "valeurs": {"taux_actes": 0.800022, "part_forfaits": 0.008888, "part_exoneree": 0.167252},
           "unite": "part",
           "annee": 2024,
           "statut": "calcule",
           "source": "open_damir",
-          "reference": "Open DAMIR, fichiers mensuels de 2024 (mois de traitement), soins de 2024 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 11 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2024.tsv (voir LISEZMOI).",
+          "reference": "Open DAMIR, fichiers mensuels de 2024 (mois de traitement), soins de 2024 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 11 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2024.tsv et natures-medecins-2024.tsv (voir LISEZMOI).",
           "date_controle": "2026-12-13",
-          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+          "methode": "Taux des actes : remboursements de la Sécurité sociale (régimes de base et complémentaire santé solidaire) ÷ base de remboursement, natures de prestation forfaitaires exclues (version 0.61.0, décision de l’auteur). Part des forfaits : forfaits et contrats versés dans l’année par la Sécurité sociale (forfait patientèle médecin traitant, forfait structure, ROSP, aides à l’installation, régulation et permanence des soins, primes des spécialistes…), rapportés à la dépense des actes plus ces forfaits. Part exonérée : base remboursée à 100 %."
         },
         {
-          "valeurs": {"taux_securite_sociale": 0.801677, "part_exoneree": 0.184298},
+          "valeurs": {"taux_actes": 0.800622, "part_forfaits": 0.008944, "part_exoneree": 0.184298},
           "unite": "part",
           "annee": 2025,
           "statut": "calcule",
           "source": "open_damir",
-          "reference": "Open DAMIR, fichiers mensuels de 2025 (mois de traitement), soins de 2025 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 11 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2025.tsv (voir LISEZMOI).",
+          "reference": "Open DAMIR, fichiers mensuels de 2025 (mois de traitement), soins de 2025 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 11 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2025.tsv et natures-medecins-2025.tsv (voir LISEZMOI).",
           "date_controle": "2026-12-13",
-          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+          "methode": "Taux des actes : remboursements de la Sécurité sociale (régimes de base et complémentaire santé solidaire) ÷ base de remboursement, natures de prestation forfaitaires exclues (version 0.61.0, décision de l’auteur). Part des forfaits : forfaits et contrats versés dans l’année par la Sécurité sociale (forfait patientèle médecin traitant, forfait structure, ROSP, aides à l’installation, régulation et permanence des soins, primes des spécialistes…), rapportés à la dépense des actes plus ces forfaits. Part exonérée : base remboursée à 100 %."
         }
       ]
     },
@@ -1141,54 +1141,54 @@
       },
       "remboursement": [
         {
-          "valeurs": {"taux_securite_sociale": 0.849224, "part_exoneree": 0.277726},
+          "valeurs": {"taux_actes": 0.845599, "part_forfaits": 0.038623, "part_exoneree": 0.277726},
           "unite": "part",
           "annee": 2021,
           "statut": "calcule",
           "source": "open_damir",
-          "reference": "Open DAMIR, fichiers mensuels de 2021 (mois de traitement), soins de 2021 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 12 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2021.tsv (voir LISEZMOI).",
+          "reference": "Open DAMIR, fichiers mensuels de 2021 (mois de traitement), soins de 2021 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 12 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2021.tsv et natures-medecins-2021.tsv (voir LISEZMOI).",
           "date_controle": "2026-12-13",
-          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+          "methode": "Taux des actes : remboursements de la Sécurité sociale (régimes de base et complémentaire santé solidaire) ÷ base de remboursement, natures de prestation forfaitaires exclues (version 0.61.0, décision de l’auteur). Part des forfaits : forfaits et contrats versés dans l’année par la Sécurité sociale (forfait patientèle médecin traitant, forfait structure, ROSP, aides à l’installation, régulation et permanence des soins, primes des spécialistes…), rapportés à la dépense des actes plus ces forfaits. Part exonérée : base remboursée à 100 %."
         },
         {
-          "valeurs": {"taux_securite_sociale": 0.845695, "part_exoneree": 0.267242},
+          "valeurs": {"taux_actes": 0.841634, "part_forfaits": 0.039848, "part_exoneree": 0.267242},
           "unite": "part",
           "annee": 2022,
           "statut": "calcule",
           "source": "open_damir",
-          "reference": "Open DAMIR, fichiers mensuels de 2022 (mois de traitement), soins de 2022 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 12 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2022.tsv (voir LISEZMOI).",
+          "reference": "Open DAMIR, fichiers mensuels de 2022 (mois de traitement), soins de 2022 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 12 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2022.tsv et natures-medecins-2022.tsv (voir LISEZMOI).",
           "date_controle": "2026-12-13",
-          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+          "methode": "Taux des actes : remboursements de la Sécurité sociale (régimes de base et complémentaire santé solidaire) ÷ base de remboursement, natures de prestation forfaitaires exclues (version 0.61.0, décision de l’auteur). Part des forfaits : forfaits et contrats versés dans l’année par la Sécurité sociale (forfait patientèle médecin traitant, forfait structure, ROSP, aides à l’installation, régulation et permanence des soins, primes des spécialistes…), rapportés à la dépense des actes plus ces forfaits. Part exonérée : base remboursée à 100 %."
         },
         {
-          "valeurs": {"taux_securite_sociale": 0.8451, "part_exoneree": 0.249523},
+          "valeurs": {"taux_actes": 0.839934, "part_forfaits": 0.043328, "part_exoneree": 0.249523},
           "unite": "part",
           "annee": 2023,
           "statut": "calcule",
           "source": "open_damir",
-          "reference": "Open DAMIR, fichiers mensuels de 2023 (mois de traitement), soins de 2023 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 12 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2023.tsv (voir LISEZMOI).",
+          "reference": "Open DAMIR, fichiers mensuels de 2023 (mois de traitement), soins de 2023 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 12 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2023.tsv et natures-medecins-2023.tsv (voir LISEZMOI).",
           "date_controle": "2026-12-13",
-          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+          "methode": "Taux des actes : remboursements de la Sécurité sociale (régimes de base et complémentaire santé solidaire) ÷ base de remboursement, natures de prestation forfaitaires exclues (version 0.61.0, décision de l’auteur). Part des forfaits : forfaits et contrats versés dans l’année par la Sécurité sociale (forfait patientèle médecin traitant, forfait structure, ROSP, aides à l’installation, régulation et permanence des soins, primes des spécialistes…), rapportés à la dépense des actes plus ces forfaits. Part exonérée : base remboursée à 100 %."
         },
         {
-          "valeurs": {"taux_securite_sociale": 0.848762, "part_exoneree": 0.24597},
+          "valeurs": {"taux_actes": 0.843255, "part_forfaits": 0.044718, "part_exoneree": 0.24597},
           "unite": "part",
           "annee": 2024,
           "statut": "calcule",
           "source": "open_damir",
-          "reference": "Open DAMIR, fichiers mensuels de 2024 (mois de traitement), soins de 2024 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 12 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2024.tsv (voir LISEZMOI).",
+          "reference": "Open DAMIR, fichiers mensuels de 2024 (mois de traitement), soins de 2024 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 12 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2024.tsv et natures-medecins-2024.tsv (voir LISEZMOI).",
           "date_controle": "2026-12-13",
-          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+          "methode": "Taux des actes : remboursements de la Sécurité sociale (régimes de base et complémentaire santé solidaire) ÷ base de remboursement, natures de prestation forfaitaires exclues (version 0.61.0, décision de l’auteur). Part des forfaits : forfaits et contrats versés dans l’année par la Sécurité sociale (forfait patientèle médecin traitant, forfait structure, ROSP, aides à l’installation, régulation et permanence des soins, primes des spécialistes…), rapportés à la dépense des actes plus ces forfaits. Part exonérée : base remboursée à 100 %."
         },
         {
-          "valeurs": {"taux_securite_sociale": 0.872711, "part_exoneree": 0.344415},
+          "valeurs": {"taux_actes": 0.868292, "part_forfaits": 0.043686, "part_exoneree": 0.344415},
           "unite": "part",
           "annee": 2025,
           "statut": "calcule",
           "source": "open_damir",
-          "reference": "Open DAMIR, fichiers mensuels de 2025 (mois de traitement), soins de 2025 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 12 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2025.tsv (voir LISEZMOI).",
+          "reference": "Open DAMIR, fichiers mensuels de 2025 (mois de traitement), soins de 2025 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 12 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2025.tsv et natures-medecins-2025.tsv (voir LISEZMOI).",
           "date_controle": "2026-12-13",
-          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+          "methode": "Taux des actes : remboursements de la Sécurité sociale (régimes de base et complémentaire santé solidaire) ÷ base de remboursement, natures de prestation forfaitaires exclues (version 0.61.0, décision de l’auteur). Part des forfaits : forfaits et contrats versés dans l’année par la Sécurité sociale (forfait patientèle médecin traitant, forfait structure, ROSP, aides à l’installation, régulation et permanence des soins, primes des spécialistes…), rapportés à la dépense des actes plus ces forfaits. Part exonérée : base remboursée à 100 %."
         }
       ]
     },
@@ -1315,54 +1315,54 @@
       },
       "remboursement": [
         {
-          "valeurs": {"taux_securite_sociale": 0.764243, "part_exoneree": 0.101549},
+          "valeurs": {"taux_actes": 0.762552, "part_forfaits": 0.014548, "part_exoneree": 0.101549},
           "unite": "part",
           "annee": 2021,
           "statut": "calcule",
           "source": "open_damir",
-          "reference": "Open DAMIR, fichiers mensuels de 2021 (mois de traitement), soins de 2021 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 5 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2021.tsv (voir LISEZMOI).",
+          "reference": "Open DAMIR, fichiers mensuels de 2021 (mois de traitement), soins de 2021 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 5 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2021.tsv et natures-medecins-2021.tsv (voir LISEZMOI).",
           "date_controle": "2026-12-13",
-          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+          "methode": "Taux des actes : remboursements de la Sécurité sociale (régimes de base et complémentaire santé solidaire) ÷ base de remboursement, natures de prestation forfaitaires exclues (version 0.61.0, décision de l’auteur). Part des forfaits : forfaits et contrats versés dans l’année par la Sécurité sociale (forfait patientèle médecin traitant, forfait structure, ROSP, aides à l’installation, régulation et permanence des soins, primes des spécialistes…), rapportés à la dépense des actes plus ces forfaits. Part exonérée : base remboursée à 100 %."
         },
         {
-          "valeurs": {"taux_securite_sociale": 0.767612, "part_exoneree": 0.105998},
+          "valeurs": {"taux_actes": 0.765214, "part_forfaits": 0.016036, "part_exoneree": 0.105998},
           "unite": "part",
           "annee": 2022,
           "statut": "calcule",
           "source": "open_damir",
-          "reference": "Open DAMIR, fichiers mensuels de 2022 (mois de traitement), soins de 2022 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 5 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2022.tsv (voir LISEZMOI).",
+          "reference": "Open DAMIR, fichiers mensuels de 2022 (mois de traitement), soins de 2022 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 5 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2022.tsv et natures-medecins-2022.tsv (voir LISEZMOI).",
           "date_controle": "2026-12-13",
-          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+          "methode": "Taux des actes : remboursements de la Sécurité sociale (régimes de base et complémentaire santé solidaire) ÷ base de remboursement, natures de prestation forfaitaires exclues (version 0.61.0, décision de l’auteur). Part des forfaits : forfaits et contrats versés dans l’année par la Sécurité sociale (forfait patientèle médecin traitant, forfait structure, ROSP, aides à l’installation, régulation et permanence des soins, primes des spécialistes…), rapportés à la dépense des actes plus ces forfaits. Part exonérée : base remboursée à 100 %."
         },
         {
-          "valeurs": {"taux_securite_sociale": 0.770939, "part_exoneree": 0.109683},
+          "valeurs": {"taux_actes": 0.768191, "part_forfaits": 0.016486, "part_exoneree": 0.109683},
           "unite": "part",
           "annee": 2023,
           "statut": "calcule",
           "source": "open_damir",
-          "reference": "Open DAMIR, fichiers mensuels de 2023 (mois de traitement), soins de 2023 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 5 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2023.tsv (voir LISEZMOI).",
+          "reference": "Open DAMIR, fichiers mensuels de 2023 (mois de traitement), soins de 2023 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 5 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2023.tsv et natures-medecins-2023.tsv (voir LISEZMOI).",
           "date_controle": "2026-12-13",
-          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+          "methode": "Taux des actes : remboursements de la Sécurité sociale (régimes de base et complémentaire santé solidaire) ÷ base de remboursement, natures de prestation forfaitaires exclues (version 0.61.0, décision de l’auteur). Part des forfaits : forfaits et contrats versés dans l’année par la Sécurité sociale (forfait patientèle médecin traitant, forfait structure, ROSP, aides à l’installation, régulation et permanence des soins, primes des spécialistes…), rapportés à la dépense des actes plus ces forfaits. Part exonérée : base remboursée à 100 %."
         },
         {
-          "valeurs": {"taux_securite_sociale": 0.765697, "part_exoneree": 0.115241},
+          "valeurs": {"taux_actes": 0.764414, "part_forfaits": 0.012919, "part_exoneree": 0.115241},
           "unite": "part",
           "annee": 2024,
           "statut": "calcule",
           "source": "open_damir",
-          "reference": "Open DAMIR, fichiers mensuels de 2024 (mois de traitement), soins de 2024 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 5 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2024.tsv (voir LISEZMOI).",
+          "reference": "Open DAMIR, fichiers mensuels de 2024 (mois de traitement), soins de 2024 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 5 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2024.tsv et natures-medecins-2024.tsv (voir LISEZMOI).",
           "date_controle": "2026-12-13",
-          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+          "methode": "Taux des actes : remboursements de la Sécurité sociale (régimes de base et complémentaire santé solidaire) ÷ base de remboursement, natures de prestation forfaitaires exclues (version 0.61.0, décision de l’auteur). Part des forfaits : forfaits et contrats versés dans l’année par la Sécurité sociale (forfait patientèle médecin traitant, forfait structure, ROSP, aides à l’installation, régulation et permanence des soins, primes des spécialistes…), rapportés à la dépense des actes plus ces forfaits. Part exonérée : base remboursée à 100 %."
         },
         {
-          "valeurs": {"taux_securite_sociale": 0.764359, "part_exoneree": 0.121451},
+          "valeurs": {"taux_actes": 0.763369, "part_forfaits": 0.011798, "part_exoneree": 0.121451},
           "unite": "part",
           "annee": 2025,
           "statut": "calcule",
           "source": "open_damir",
-          "reference": "Open DAMIR, fichiers mensuels de 2025 (mois de traitement), soins de 2025 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 5 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2025.tsv (voir LISEZMOI).",
+          "reference": "Open DAMIR, fichiers mensuels de 2025 (mois de traitement), soins de 2025 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 5 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2025.tsv et natures-medecins-2025.tsv (voir LISEZMOI).",
           "date_controle": "2026-12-13",
-          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+          "methode": "Taux des actes : remboursements de la Sécurité sociale (régimes de base et complémentaire santé solidaire) ÷ base de remboursement, natures de prestation forfaitaires exclues (version 0.61.0, décision de l’auteur). Part des forfaits : forfaits et contrats versés dans l’année par la Sécurité sociale (forfait patientèle médecin traitant, forfait structure, ROSP, aides à l’installation, régulation et permanence des soins, primes des spécialistes…), rapportés à la dépense des actes plus ces forfaits. Part exonérée : base remboursée à 100 %."
         }
       ]
     },
@@ -1611,54 +1611,54 @@
       },
       "remboursement": [
         {
-          "valeurs": {"taux_securite_sociale": 0.845573, "part_exoneree": 0.307479},
+          "valeurs": {"taux_actes": 0.843121, "part_forfaits": 0.03661, "part_exoneree": 0.307479},
           "unite": "part",
           "annee": 2021,
           "statut": "calcule",
           "source": "open_damir",
-          "reference": "Open DAMIR, fichiers mensuels de 2021 (mois de traitement), soins de 2021 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 2 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2021.tsv (voir LISEZMOI).",
+          "reference": "Open DAMIR, fichiers mensuels de 2021 (mois de traitement), soins de 2021 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 2 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2021.tsv et natures-medecins-2021.tsv (voir LISEZMOI).",
           "date_controle": "2026-12-13",
-          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+          "methode": "Taux des actes : remboursements de la Sécurité sociale (régimes de base et complémentaire santé solidaire) ÷ base de remboursement, natures de prestation forfaitaires exclues (version 0.61.0, décision de l’auteur). Part des forfaits : forfaits et contrats versés dans l’année par la Sécurité sociale (forfait patientèle médecin traitant, forfait structure, ROSP, aides à l’installation, régulation et permanence des soins, primes des spécialistes…), rapportés à la dépense des actes plus ces forfaits. Part exonérée : base remboursée à 100 %."
         },
         {
-          "valeurs": {"taux_securite_sociale": 0.842136, "part_exoneree": 0.291016},
+          "valeurs": {"taux_actes": 0.838791, "part_forfaits": 0.037213, "part_exoneree": 0.291016},
           "unite": "part",
           "annee": 2022,
           "statut": "calcule",
           "source": "open_damir",
-          "reference": "Open DAMIR, fichiers mensuels de 2022 (mois de traitement), soins de 2022 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 2 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2022.tsv (voir LISEZMOI).",
+          "reference": "Open DAMIR, fichiers mensuels de 2022 (mois de traitement), soins de 2022 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 2 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2022.tsv et natures-medecins-2022.tsv (voir LISEZMOI).",
           "date_controle": "2026-12-13",
-          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+          "methode": "Taux des actes : remboursements de la Sécurité sociale (régimes de base et complémentaire santé solidaire) ÷ base de remboursement, natures de prestation forfaitaires exclues (version 0.61.0, décision de l’auteur). Part des forfaits : forfaits et contrats versés dans l’année par la Sécurité sociale (forfait patientèle médecin traitant, forfait structure, ROSP, aides à l’installation, régulation et permanence des soins, primes des spécialistes…), rapportés à la dépense des actes plus ces forfaits. Part exonérée : base remboursée à 100 %."
         },
         {
-          "valeurs": {"taux_securite_sociale": 0.840649, "part_exoneree": 0.298131},
+          "valeurs": {"taux_actes": 0.833457, "part_forfaits": 0.050649, "part_exoneree": 0.298131},
           "unite": "part",
           "annee": 2023,
           "statut": "calcule",
           "source": "open_damir",
-          "reference": "Open DAMIR, fichiers mensuels de 2023 (mois de traitement), soins de 2023 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 2 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2023.tsv (voir LISEZMOI).",
+          "reference": "Open DAMIR, fichiers mensuels de 2023 (mois de traitement), soins de 2023 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 2 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2023.tsv et natures-medecins-2023.tsv (voir LISEZMOI).",
           "date_controle": "2026-12-13",
-          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+          "methode": "Taux des actes : remboursements de la Sécurité sociale (régimes de base et complémentaire santé solidaire) ÷ base de remboursement, natures de prestation forfaitaires exclues (version 0.61.0, décision de l’auteur). Part des forfaits : forfaits et contrats versés dans l’année par la Sécurité sociale (forfait patientèle médecin traitant, forfait structure, ROSP, aides à l’installation, régulation et permanence des soins, primes des spécialistes…), rapportés à la dépense des actes plus ces forfaits. Part exonérée : base remboursée à 100 %."
         },
         {
-          "valeurs": {"taux_securite_sociale": 0.832126, "part_exoneree": 0.29877},
+          "valeurs": {"taux_actes": 0.825961, "part_forfaits": 0.044931, "part_exoneree": 0.29877},
           "unite": "part",
           "annee": 2024,
           "statut": "calcule",
           "source": "open_damir",
-          "reference": "Open DAMIR, fichiers mensuels de 2024 (mois de traitement), soins de 2024 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 2 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2024.tsv (voir LISEZMOI).",
+          "reference": "Open DAMIR, fichiers mensuels de 2024 (mois de traitement), soins de 2024 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 2 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2024.tsv et natures-medecins-2024.tsv (voir LISEZMOI).",
           "date_controle": "2026-12-13",
-          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+          "methode": "Taux des actes : remboursements de la Sécurité sociale (régimes de base et complémentaire santé solidaire) ÷ base de remboursement, natures de prestation forfaitaires exclues (version 0.61.0, décision de l’auteur). Part des forfaits : forfaits et contrats versés dans l’année par la Sécurité sociale (forfait patientèle médecin traitant, forfait structure, ROSP, aides à l’installation, régulation et permanence des soins, primes des spécialistes…), rapportés à la dépense des actes plus ces forfaits. Part exonérée : base remboursée à 100 %."
         },
         {
-          "valeurs": {"taux_securite_sociale": 0.837178, "part_exoneree": 0.308475},
+          "valeurs": {"taux_actes": 0.829558, "part_forfaits": 0.047258, "part_exoneree": 0.308475},
           "unite": "part",
           "annee": 2025,
           "statut": "calcule",
           "source": "open_damir",
-          "reference": "Open DAMIR, fichiers mensuels de 2025 (mois de traitement), soins de 2025 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 2 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2025.tsv (voir LISEZMOI).",
+          "reference": "Open DAMIR, fichiers mensuels de 2025 (mois de traitement), soins de 2025 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 2 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2025.tsv et natures-medecins-2025.tsv (voir LISEZMOI).",
           "date_controle": "2026-12-13",
-          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+          "methode": "Taux des actes : remboursements de la Sécurité sociale (régimes de base et complémentaire santé solidaire) ÷ base de remboursement, natures de prestation forfaitaires exclues (version 0.61.0, décision de l’auteur). Part des forfaits : forfaits et contrats versés dans l’année par la Sécurité sociale (forfait patientèle médecin traitant, forfait structure, ROSP, aides à l’installation, régulation et permanence des soins, primes des spécialistes…), rapportés à la dépense des actes plus ces forfaits. Part exonérée : base remboursée à 100 %."
         }
       ]
     },
@@ -1785,54 +1785,54 @@
       },
       "remboursement": [
         {
-          "valeurs": {"taux_securite_sociale": 0.883974, "part_exoneree": 0.432338},
+          "valeurs": {"taux_actes": 0.881447, "part_forfaits": 0.026699, "part_exoneree": 0.432338},
           "unite": "part",
           "annee": 2021,
           "statut": "calcule",
           "source": "open_damir",
-          "reference": "Open DAMIR, fichiers mensuels de 2021 (mois de traitement), soins de 2021 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialités 8, 9, 13, 14, 31, 32, 34, 35, 42, 80 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2021.tsv (voir LISEZMOI).",
+          "reference": "Open DAMIR, fichiers mensuels de 2021 (mois de traitement), soins de 2021 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialités 8, 9, 13, 14, 31, 32, 34, 35, 42, 80 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2021.tsv et natures-medecins-2021.tsv (voir LISEZMOI).",
           "date_controle": "2026-12-13",
-          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+          "methode": "Taux des actes : remboursements de la Sécurité sociale (régimes de base et complémentaire santé solidaire) ÷ base de remboursement, natures de prestation forfaitaires exclues (version 0.61.0, décision de l’auteur). Part des forfaits : forfaits et contrats versés dans l’année par la Sécurité sociale (forfait patientèle médecin traitant, forfait structure, ROSP, aides à l’installation, régulation et permanence des soins, primes des spécialistes…), rapportés à la dépense des actes plus ces forfaits. Part exonérée : base remboursée à 100 %."
         },
         {
-          "valeurs": {"taux_securite_sociale": 0.884107, "part_exoneree": 0.433135},
+          "valeurs": {"taux_actes": 0.881383, "part_forfaits": 0.027142, "part_exoneree": 0.433135},
           "unite": "part",
           "annee": 2022,
           "statut": "calcule",
           "source": "open_damir",
-          "reference": "Open DAMIR, fichiers mensuels de 2022 (mois de traitement), soins de 2022 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialités 8, 9, 13, 14, 31, 32, 34, 35, 42, 80 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2022.tsv (voir LISEZMOI).",
+          "reference": "Open DAMIR, fichiers mensuels de 2022 (mois de traitement), soins de 2022 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialités 8, 9, 13, 14, 31, 32, 34, 35, 42, 80 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2022.tsv et natures-medecins-2022.tsv (voir LISEZMOI).",
           "date_controle": "2026-12-13",
-          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+          "methode": "Taux des actes : remboursements de la Sécurité sociale (régimes de base et complémentaire santé solidaire) ÷ base de remboursement, natures de prestation forfaitaires exclues (version 0.61.0, décision de l’auteur). Part des forfaits : forfaits et contrats versés dans l’année par la Sécurité sociale (forfait patientèle médecin traitant, forfait structure, ROSP, aides à l’installation, régulation et permanence des soins, primes des spécialistes…), rapportés à la dépense des actes plus ces forfaits. Part exonérée : base remboursée à 100 %."
         },
         {
-          "valeurs": {"taux_securite_sociale": 0.884674, "part_exoneree": 0.437261},
+          "valeurs": {"taux_actes": 0.881401, "part_forfaits": 0.028054, "part_exoneree": 0.437261},
           "unite": "part",
           "annee": 2023,
           "statut": "calcule",
           "source": "open_damir",
-          "reference": "Open DAMIR, fichiers mensuels de 2023 (mois de traitement), soins de 2023 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialités 8, 9, 13, 14, 31, 32, 34, 35, 42, 80 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2023.tsv (voir LISEZMOI).",
+          "reference": "Open DAMIR, fichiers mensuels de 2023 (mois de traitement), soins de 2023 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialités 8, 9, 13, 14, 31, 32, 34, 35, 42, 80 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2023.tsv et natures-medecins-2023.tsv (voir LISEZMOI).",
           "date_controle": "2026-12-13",
-          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+          "methode": "Taux des actes : remboursements de la Sécurité sociale (régimes de base et complémentaire santé solidaire) ÷ base de remboursement, natures de prestation forfaitaires exclues (version 0.61.0, décision de l’auteur). Part des forfaits : forfaits et contrats versés dans l’année par la Sécurité sociale (forfait patientèle médecin traitant, forfait structure, ROSP, aides à l’installation, régulation et permanence des soins, primes des spécialistes…), rapportés à la dépense des actes plus ces forfaits. Part exonérée : base remboursée à 100 %."
         },
         {
-          "valeurs": {"taux_securite_sociale": 0.88157, "part_exoneree": 0.442071},
+          "valeurs": {"taux_actes": 0.878872, "part_forfaits": 0.024409, "part_exoneree": 0.442071},
           "unite": "part",
           "annee": 2024,
           "statut": "calcule",
           "source": "open_damir",
-          "reference": "Open DAMIR, fichiers mensuels de 2024 (mois de traitement), soins de 2024 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialités 8, 9, 13, 14, 31, 32, 34, 35, 42, 80 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2024.tsv (voir LISEZMOI).",
+          "reference": "Open DAMIR, fichiers mensuels de 2024 (mois de traitement), soins de 2024 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialités 8, 9, 13, 14, 31, 32, 34, 35, 42, 80 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2024.tsv et natures-medecins-2024.tsv (voir LISEZMOI).",
           "date_controle": "2026-12-13",
-          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+          "methode": "Taux des actes : remboursements de la Sécurité sociale (régimes de base et complémentaire santé solidaire) ÷ base de remboursement, natures de prestation forfaitaires exclues (version 0.61.0, décision de l’auteur). Part des forfaits : forfaits et contrats versés dans l’année par la Sécurité sociale (forfait patientèle médecin traitant, forfait structure, ROSP, aides à l’installation, régulation et permanence des soins, primes des spécialistes…), rapportés à la dépense des actes plus ces forfaits. Part exonérée : base remboursée à 100 %."
         },
         {
-          "valeurs": {"taux_securite_sociale": 0.88174, "part_exoneree": 0.446509},
+          "valeurs": {"taux_actes": 0.879812, "part_forfaits": 0.022139, "part_exoneree": 0.446509},
           "unite": "part",
           "annee": 2025,
           "statut": "calcule",
           "source": "open_damir",
-          "reference": "Open DAMIR, fichiers mensuels de 2025 (mois de traitement), soins de 2025 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialités 8, 9, 13, 14, 31, 32, 34, 35, 42, 80 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2025.tsv (voir LISEZMOI).",
+          "reference": "Open DAMIR, fichiers mensuels de 2025 (mois de traitement), soins de 2025 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialités 8, 9, 13, 14, 31, 32, 34, 35, 42, 80 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2025.tsv et natures-medecins-2025.tsv (voir LISEZMOI).",
           "date_controle": "2026-12-13",
-          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+          "methode": "Taux des actes : remboursements de la Sécurité sociale (régimes de base et complémentaire santé solidaire) ÷ base de remboursement, natures de prestation forfaitaires exclues (version 0.61.0, décision de l’auteur). Part des forfaits : forfaits et contrats versés dans l’année par la Sécurité sociale (forfait patientèle médecin traitant, forfait structure, ROSP, aides à l’installation, régulation et permanence des soins, primes des spécialistes…), rapportés à la dépense des actes plus ces forfaits. Part exonérée : base remboursée à 100 %."
         }
       ]
     },
@@ -1959,54 +1959,54 @@
       },
       "remboursement": [
         {
-          "valeurs": {"taux_securite_sociale": 0.849328, "part_exoneree": 0.445592},
+          "valeurs": {"taux_actes": 0.849216, "part_forfaits": 0.003128, "part_exoneree": 0.445592},
           "unite": "part",
           "annee": 2021,
           "statut": "calcule",
           "source": "open_damir",
-          "reference": "Open DAMIR, fichiers mensuels de 2021 (mois de traitement), soins de 2021 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 6 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2021.tsv (voir LISEZMOI).",
+          "reference": "Open DAMIR, fichiers mensuels de 2021 (mois de traitement), soins de 2021 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 6 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2021.tsv et natures-medecins-2021.tsv (voir LISEZMOI).",
           "date_controle": "2026-12-13",
-          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+          "methode": "Taux des actes : remboursements de la Sécurité sociale (régimes de base et complémentaire santé solidaire) ÷ base de remboursement, natures de prestation forfaitaires exclues (version 0.61.0, décision de l’auteur). Part des forfaits : forfaits et contrats versés dans l’année par la Sécurité sociale (forfait patientèle médecin traitant, forfait structure, ROSP, aides à l’installation, régulation et permanence des soins, primes des spécialistes…), rapportés à la dépense des actes plus ces forfaits. Part exonérée : base remboursée à 100 %."
         },
         {
-          "valeurs": {"taux_securite_sociale": 0.851022, "part_exoneree": 0.451913},
+          "valeurs": {"taux_actes": 0.850841, "part_forfaits": 0.003291, "part_exoneree": 0.451913},
           "unite": "part",
           "annee": 2022,
           "statut": "calcule",
           "source": "open_damir",
-          "reference": "Open DAMIR, fichiers mensuels de 2022 (mois de traitement), soins de 2022 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 6 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2022.tsv (voir LISEZMOI).",
+          "reference": "Open DAMIR, fichiers mensuels de 2022 (mois de traitement), soins de 2022 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 6 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2022.tsv et natures-medecins-2022.tsv (voir LISEZMOI).",
           "date_controle": "2026-12-13",
-          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+          "methode": "Taux des actes : remboursements de la Sécurité sociale (régimes de base et complémentaire santé solidaire) ÷ base de remboursement, natures de prestation forfaitaires exclues (version 0.61.0, décision de l’auteur). Part des forfaits : forfaits et contrats versés dans l’année par la Sécurité sociale (forfait patientèle médecin traitant, forfait structure, ROSP, aides à l’installation, régulation et permanence des soins, primes des spécialistes…), rapportés à la dépense des actes plus ces forfaits. Part exonérée : base remboursée à 100 %."
         },
         {
-          "valeurs": {"taux_securite_sociale": 0.852885, "part_exoneree": 0.459166},
+          "valeurs": {"taux_actes": 0.852649, "part_forfaits": 0.003455, "part_exoneree": 0.459166},
           "unite": "part",
           "annee": 2023,
           "statut": "calcule",
           "source": "open_damir",
-          "reference": "Open DAMIR, fichiers mensuels de 2023 (mois de traitement), soins de 2023 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 6 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2023.tsv (voir LISEZMOI).",
+          "reference": "Open DAMIR, fichiers mensuels de 2023 (mois de traitement), soins de 2023 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 6 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2023.tsv et natures-medecins-2023.tsv (voir LISEZMOI).",
           "date_controle": "2026-12-13",
-          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+          "methode": "Taux des actes : remboursements de la Sécurité sociale (régimes de base et complémentaire santé solidaire) ÷ base de remboursement, natures de prestation forfaitaires exclues (version 0.61.0, décision de l’auteur). Part des forfaits : forfaits et contrats versés dans l’année par la Sécurité sociale (forfait patientèle médecin traitant, forfait structure, ROSP, aides à l’installation, régulation et permanence des soins, primes des spécialistes…), rapportés à la dépense des actes plus ces forfaits. Part exonérée : base remboursée à 100 %."
         },
         {
-          "valeurs": {"taux_securite_sociale": 0.850073, "part_exoneree": 0.472181},
+          "valeurs": {"taux_actes": 0.849891, "part_forfaits": 0.00395, "part_exoneree": 0.472181},
           "unite": "part",
           "annee": 2024,
           "statut": "calcule",
           "source": "open_damir",
-          "reference": "Open DAMIR, fichiers mensuels de 2024 (mois de traitement), soins de 2024 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 6 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2024.tsv (voir LISEZMOI).",
+          "reference": "Open DAMIR, fichiers mensuels de 2024 (mois de traitement), soins de 2024 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 6 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2024.tsv et natures-medecins-2024.tsv (voir LISEZMOI).",
           "date_controle": "2026-12-13",
-          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+          "methode": "Taux des actes : remboursements de la Sécurité sociale (régimes de base et complémentaire santé solidaire) ÷ base de remboursement, natures de prestation forfaitaires exclues (version 0.61.0, décision de l’auteur). Part des forfaits : forfaits et contrats versés dans l’année par la Sécurité sociale (forfait patientèle médecin traitant, forfait structure, ROSP, aides à l’installation, régulation et permanence des soins, primes des spécialistes…), rapportés à la dépense des actes plus ces forfaits. Part exonérée : base remboursée à 100 %."
         },
         {
-          "valeurs": {"taux_securite_sociale": 0.84926, "part_exoneree": 0.475927},
+          "valeurs": {"taux_actes": 0.84904, "part_forfaits": 0.004022, "part_exoneree": 0.475927},
           "unite": "part",
           "annee": 2025,
           "statut": "calcule",
           "source": "open_damir",
-          "reference": "Open DAMIR, fichiers mensuels de 2025 (mois de traitement), soins de 2025 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 6 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2025.tsv (voir LISEZMOI).",
+          "reference": "Open DAMIR, fichiers mensuels de 2025 (mois de traitement), soins de 2025 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 6 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2025.tsv et natures-medecins-2025.tsv (voir LISEZMOI).",
           "date_controle": "2026-12-13",
-          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %."
+          "methode": "Taux des actes : remboursements de la Sécurité sociale (régimes de base et complémentaire santé solidaire) ÷ base de remboursement, natures de prestation forfaitaires exclues (version 0.61.0, décision de l’auteur). Part des forfaits : forfaits et contrats versés dans l’année par la Sécurité sociale (forfait patientèle médecin traitant, forfait structure, ROSP, aides à l’installation, régulation et permanence des soins, primes des spécialistes…), rapportés à la dépense des actes plus ces forfaits. Part exonérée : base remboursée à 100 %."
         }
       ]
     },
@@ -2133,54 +2133,54 @@
       },
       "remboursement": [
         {
-          "valeurs": {"taux_securite_sociale": 0.860801, "part_exoneree": 0.461034},
+          "valeurs": {"taux_actes": 0.845, "part_forfaits": 0.168002, "part_exoneree": 0.461034},
           "unite": "part",
           "annee": 2021,
           "statut": "calcule",
           "source": "open_damir",
-          "reference": "Open DAMIR, fichiers mensuels de 2021 (mois de traitement), soins de 2021 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 1 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2021.tsv (voir LISEZMOI).",
+          "reference": "Open DAMIR, fichiers mensuels de 2021 (mois de traitement), soins de 2021 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 1 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2021.tsv et natures-medecins-2021.tsv (voir LISEZMOI).",
           "date_controle": "2026-12-13",
-          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %. Open DAMIR ne distingue pas les médecins à expertise particulière : même taux pour les deux types."
+          "methode": "Taux des actes : remboursements de la Sécurité sociale (régimes de base et complémentaire santé solidaire) ÷ base de remboursement, natures de prestation forfaitaires exclues (version 0.61.0, décision de l’auteur). Part des forfaits : forfaits et contrats versés dans l’année par la Sécurité sociale (forfait patientèle médecin traitant, forfait structure, ROSP, aides à l’installation, régulation et permanence des soins, primes des spécialistes…), rapportés à la dépense des actes plus ces forfaits. Part exonérée : base remboursée à 100 %. Open DAMIR ne distingue pas les médecins à expertise particulière : mêmes valeurs pour les deux types."
         },
         {
-          "valeurs": {"taux_securite_sociale": 0.85137, "part_exoneree": 0.423417},
+          "valeurs": {"taux_actes": 0.833874, "part_forfaits": 0.172235, "part_exoneree": 0.423417},
           "unite": "part",
           "annee": 2022,
           "statut": "calcule",
           "source": "open_damir",
-          "reference": "Open DAMIR, fichiers mensuels de 2022 (mois de traitement), soins de 2022 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 1 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2022.tsv (voir LISEZMOI).",
+          "reference": "Open DAMIR, fichiers mensuels de 2022 (mois de traitement), soins de 2022 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 1 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2022.tsv et natures-medecins-2022.tsv (voir LISEZMOI).",
           "date_controle": "2026-12-13",
-          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %. Open DAMIR ne distingue pas les médecins à expertise particulière : même taux pour les deux types."
+          "methode": "Taux des actes : remboursements de la Sécurité sociale (régimes de base et complémentaire santé solidaire) ÷ base de remboursement, natures de prestation forfaitaires exclues (version 0.61.0, décision de l’auteur). Part des forfaits : forfaits et contrats versés dans l’année par la Sécurité sociale (forfait patientèle médecin traitant, forfait structure, ROSP, aides à l’installation, régulation et permanence des soins, primes des spécialistes…), rapportés à la dépense des actes plus ces forfaits. Part exonérée : base remboursée à 100 %. Open DAMIR ne distingue pas les médecins à expertise particulière : mêmes valeurs pour les deux types."
         },
         {
-          "valeurs": {"taux_securite_sociale": 0.846518, "part_exoneree": 0.405047},
+          "valeurs": {"taux_actes": 0.827759, "part_forfaits": 0.178124, "part_exoneree": 0.405047},
           "unite": "part",
           "annee": 2023,
           "statut": "calcule",
           "source": "open_damir",
-          "reference": "Open DAMIR, fichiers mensuels de 2023 (mois de traitement), soins de 2023 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 1 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2023.tsv (voir LISEZMOI).",
+          "reference": "Open DAMIR, fichiers mensuels de 2023 (mois de traitement), soins de 2023 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 1 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2023.tsv et natures-medecins-2023.tsv (voir LISEZMOI).",
           "date_controle": "2026-12-13",
-          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %. Open DAMIR ne distingue pas les médecins à expertise particulière : même taux pour les deux types."
+          "methode": "Taux des actes : remboursements de la Sécurité sociale (régimes de base et complémentaire santé solidaire) ÷ base de remboursement, natures de prestation forfaitaires exclues (version 0.61.0, décision de l’auteur). Part des forfaits : forfaits et contrats versés dans l’année par la Sécurité sociale (forfait patientèle médecin traitant, forfait structure, ROSP, aides à l’installation, régulation et permanence des soins, primes des spécialistes…), rapportés à la dépense des actes plus ces forfaits. Part exonérée : base remboursée à 100 %. Open DAMIR ne distingue pas les médecins à expertise particulière : mêmes valeurs pour les deux types."
         },
         {
-          "valeurs": {"taux_securite_sociale": 0.839375, "part_exoneree": 0.40919},
+          "valeurs": {"taux_actes": 0.819788, "part_forfaits": 0.176042, "part_exoneree": 0.40919},
           "unite": "part",
           "annee": 2024,
           "statut": "calcule",
           "source": "open_damir",
-          "reference": "Open DAMIR, fichiers mensuels de 2024 (mois de traitement), soins de 2024 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 1 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2024.tsv (voir LISEZMOI).",
+          "reference": "Open DAMIR, fichiers mensuels de 2024 (mois de traitement), soins de 2024 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 1 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2024.tsv et natures-medecins-2024.tsv (voir LISEZMOI).",
           "date_controle": "2026-12-13",
-          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %. Open DAMIR ne distingue pas les médecins à expertise particulière : même taux pour les deux types."
+          "methode": "Taux des actes : remboursements de la Sécurité sociale (régimes de base et complémentaire santé solidaire) ÷ base de remboursement, natures de prestation forfaitaires exclues (version 0.61.0, décision de l’auteur). Part des forfaits : forfaits et contrats versés dans l’année par la Sécurité sociale (forfait patientèle médecin traitant, forfait structure, ROSP, aides à l’installation, régulation et permanence des soins, primes des spécialistes…), rapportés à la dépense des actes plus ces forfaits. Part exonérée : base remboursée à 100 %. Open DAMIR ne distingue pas les médecins à expertise particulière : mêmes valeurs pour les deux types."
         },
         {
-          "valeurs": {"taux_securite_sociale": 0.830935, "part_exoneree": 0.412484},
+          "valeurs": {"taux_actes": 0.81169, "part_forfaits": 0.169639, "part_exoneree": 0.412484},
           "unite": "part",
           "annee": 2025,
           "statut": "calcule",
           "source": "open_damir",
-          "reference": "Open DAMIR, fichiers mensuels de 2025 (mois de traitement), soins de 2025 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 1 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2025.tsv (voir LISEZMOI).",
+          "reference": "Open DAMIR, fichiers mensuels de 2025 (mois de traitement), soins de 2025 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 1 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2025.tsv et natures-medecins-2025.tsv (voir LISEZMOI).",
           "date_controle": "2026-12-13",
-          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %. Open DAMIR ne distingue pas les médecins à expertise particulière : même taux pour les deux types."
+          "methode": "Taux des actes : remboursements de la Sécurité sociale (régimes de base et complémentaire santé solidaire) ÷ base de remboursement, natures de prestation forfaitaires exclues (version 0.61.0, décision de l’auteur). Part des forfaits : forfaits et contrats versés dans l’année par la Sécurité sociale (forfait patientèle médecin traitant, forfait structure, ROSP, aides à l’installation, régulation et permanence des soins, primes des spécialistes…), rapportés à la dépense des actes plus ces forfaits. Part exonérée : base remboursée à 100 %. Open DAMIR ne distingue pas les médecins à expertise particulière : mêmes valeurs pour les deux types."
         }
       ]
     },
@@ -2307,54 +2307,54 @@
       },
       "remboursement": [
         {
-          "valeurs": {"taux_securite_sociale": 0.860801, "part_exoneree": 0.461034},
+          "valeurs": {"taux_actes": 0.845, "part_forfaits": 0.168002, "part_exoneree": 0.461034},
           "unite": "part",
           "annee": 2021,
           "statut": "calcule",
           "source": "open_damir",
-          "reference": "Open DAMIR, fichiers mensuels de 2021 (mois de traitement), soins de 2021 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 1 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2021.tsv (voir LISEZMOI).",
+          "reference": "Open DAMIR, fichiers mensuels de 2021 (mois de traitement), soins de 2021 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 1 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2021.tsv et natures-medecins-2021.tsv (voir LISEZMOI).",
           "date_controle": "2026-12-13",
-          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %. Open DAMIR ne distingue pas les médecins à expertise particulière : même taux pour les deux types."
+          "methode": "Taux des actes : remboursements de la Sécurité sociale (régimes de base et complémentaire santé solidaire) ÷ base de remboursement, natures de prestation forfaitaires exclues (version 0.61.0, décision de l’auteur). Part des forfaits : forfaits et contrats versés dans l’année par la Sécurité sociale (forfait patientèle médecin traitant, forfait structure, ROSP, aides à l’installation, régulation et permanence des soins, primes des spécialistes…), rapportés à la dépense des actes plus ces forfaits. Part exonérée : base remboursée à 100 %. Open DAMIR ne distingue pas les médecins à expertise particulière : mêmes valeurs pour les deux types."
         },
         {
-          "valeurs": {"taux_securite_sociale": 0.85137, "part_exoneree": 0.423417},
+          "valeurs": {"taux_actes": 0.833874, "part_forfaits": 0.172235, "part_exoneree": 0.423417},
           "unite": "part",
           "annee": 2022,
           "statut": "calcule",
           "source": "open_damir",
-          "reference": "Open DAMIR, fichiers mensuels de 2022 (mois de traitement), soins de 2022 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 1 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2022.tsv (voir LISEZMOI).",
+          "reference": "Open DAMIR, fichiers mensuels de 2022 (mois de traitement), soins de 2022 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 1 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2022.tsv et natures-medecins-2022.tsv (voir LISEZMOI).",
           "date_controle": "2026-12-13",
-          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %. Open DAMIR ne distingue pas les médecins à expertise particulière : même taux pour les deux types."
+          "methode": "Taux des actes : remboursements de la Sécurité sociale (régimes de base et complémentaire santé solidaire) ÷ base de remboursement, natures de prestation forfaitaires exclues (version 0.61.0, décision de l’auteur). Part des forfaits : forfaits et contrats versés dans l’année par la Sécurité sociale (forfait patientèle médecin traitant, forfait structure, ROSP, aides à l’installation, régulation et permanence des soins, primes des spécialistes…), rapportés à la dépense des actes plus ces forfaits. Part exonérée : base remboursée à 100 %. Open DAMIR ne distingue pas les médecins à expertise particulière : mêmes valeurs pour les deux types."
         },
         {
-          "valeurs": {"taux_securite_sociale": 0.846518, "part_exoneree": 0.405047},
+          "valeurs": {"taux_actes": 0.827759, "part_forfaits": 0.178124, "part_exoneree": 0.405047},
           "unite": "part",
           "annee": 2023,
           "statut": "calcule",
           "source": "open_damir",
-          "reference": "Open DAMIR, fichiers mensuels de 2023 (mois de traitement), soins de 2023 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 1 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2023.tsv (voir LISEZMOI).",
+          "reference": "Open DAMIR, fichiers mensuels de 2023 (mois de traitement), soins de 2023 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 1 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2023.tsv et natures-medecins-2023.tsv (voir LISEZMOI).",
           "date_controle": "2026-12-13",
-          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %. Open DAMIR ne distingue pas les médecins à expertise particulière : même taux pour les deux types."
+          "methode": "Taux des actes : remboursements de la Sécurité sociale (régimes de base et complémentaire santé solidaire) ÷ base de remboursement, natures de prestation forfaitaires exclues (version 0.61.0, décision de l’auteur). Part des forfaits : forfaits et contrats versés dans l’année par la Sécurité sociale (forfait patientèle médecin traitant, forfait structure, ROSP, aides à l’installation, régulation et permanence des soins, primes des spécialistes…), rapportés à la dépense des actes plus ces forfaits. Part exonérée : base remboursée à 100 %. Open DAMIR ne distingue pas les médecins à expertise particulière : mêmes valeurs pour les deux types."
         },
         {
-          "valeurs": {"taux_securite_sociale": 0.839375, "part_exoneree": 0.40919},
+          "valeurs": {"taux_actes": 0.819788, "part_forfaits": 0.176042, "part_exoneree": 0.40919},
           "unite": "part",
           "annee": 2024,
           "statut": "calcule",
           "source": "open_damir",
-          "reference": "Open DAMIR, fichiers mensuels de 2024 (mois de traitement), soins de 2024 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 1 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2024.tsv (voir LISEZMOI).",
+          "reference": "Open DAMIR, fichiers mensuels de 2024 (mois de traitement), soins de 2024 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 1 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2024.tsv et natures-medecins-2024.tsv (voir LISEZMOI).",
           "date_controle": "2026-12-13",
-          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %. Open DAMIR ne distingue pas les médecins à expertise particulière : même taux pour les deux types."
+          "methode": "Taux des actes : remboursements de la Sécurité sociale (régimes de base et complémentaire santé solidaire) ÷ base de remboursement, natures de prestation forfaitaires exclues (version 0.61.0, décision de l’auteur). Part des forfaits : forfaits et contrats versés dans l’année par la Sécurité sociale (forfait patientèle médecin traitant, forfait structure, ROSP, aides à l’installation, régulation et permanence des soins, primes des spécialistes…), rapportés à la dépense des actes plus ces forfaits. Part exonérée : base remboursée à 100 %. Open DAMIR ne distingue pas les médecins à expertise particulière : mêmes valeurs pour les deux types."
         },
         {
-          "valeurs": {"taux_securite_sociale": 0.830935, "part_exoneree": 0.412484},
+          "valeurs": {"taux_actes": 0.81169, "part_forfaits": 0.169639, "part_exoneree": 0.412484},
           "unite": "part",
           "annee": 2025,
           "statut": "calcule",
           "source": "open_damir",
-          "reference": "Open DAMIR, fichiers mensuels de 2025 (mois de traitement), soins de 2025 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 1 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2025.tsv (voir LISEZMOI).",
+          "reference": "Open DAMIR, fichiers mensuels de 2025 (mois de traitement), soins de 2025 ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité 1 (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-2025.tsv et natures-medecins-2025.tsv (voir LISEZMOI).",
           "date_controle": "2026-12-13",
-          "methode": "Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %. Open DAMIR ne distingue pas les médecins à expertise particulière : même taux pour les deux types."
+          "methode": "Taux des actes : remboursements de la Sécurité sociale (régimes de base et complémentaire santé solidaire) ÷ base de remboursement, natures de prestation forfaitaires exclues (version 0.61.0, décision de l’auteur). Part des forfaits : forfaits et contrats versés dans l’année par la Sécurité sociale (forfait patientèle médecin traitant, forfait structure, ROSP, aides à l’installation, régulation et permanence des soins, primes des spécialistes…), rapportés à la dépense des actes plus ces forfaits. Part exonérée : base remboursée à 100 %. Open DAMIR ne distingue pas les médecins à expertise particulière : mêmes valeurs pour les deux types."
         }
       ]
     }

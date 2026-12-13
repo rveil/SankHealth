@@ -282,14 +282,52 @@ export function controleDamir(R = remboursements()) {
   for (const id of Object.keys(CODES_DAMIR)) if (TABLEAU2[id]) r[id] = R[id][2025].depense / 1e6 / (TABLEAU2[id].v[0] + TABLEAU2[id].v[1] + TABLEAU2[id].v[2]);
   return r;
 }
+// Forfaits et contrats des médecins (décision de l'auteur du 13 décembre 2026,
+// version 0.61.0) : natures de prestation versées entièrement par la Sécurité
+// sociale, hors actes ; libellés du lexique Open DAMIR. Comptées à part, pour la
+// Sécurité sociale, et retirées du taux de remboursement des actes. Les natures
+// sans libellé dans le lexique (2021) restent avec les actes.
+export const NATURES_FORFAITS = {
+  1145: 'ROSP', 1146: 'ROSP', 1180: 'ROSP', 1181: 'ROSP (médecin traitant de l’enfant)',
+  1173: 'forfait patientèle médecin traitant', 1178: 'forfait structure', 1179: 'forfait structure (complément)',
+  1148: 'rémunération forfaitaire par consultation pour le suivi', 1150: 'rémunération des praticiens territoriaux de médecine générale',
+  1169: 'rémunération pour certificat de décès', 1177: 'aide financière maternité, paternité, adoption', 1195: 'fonds pour l’innovation',
+  1640: 'aide à l’installation (CAIM)', 1646: 'aide forfaitaire (COSCOM)', 1647: 'contrat démographique',
+  1981: 'forfait IVG', 3329: 'forfait médicament IVG',
+  1991: 'régulation', 1992: 'permanence des soins', 1993: 'permanence des soins', 1994: 'permanence des soins', 1995: 'permanence des soins',
+  1996: 'permanence des soins', 1997: 'permanence des soins', 1998: 'permanence des soins', 1999: 'permanence des soins',
+  4396: 'prime de responsabilité civile des spécialistes', 4397: 'prime d’accréditation des spécialistes',
+};
+export const NATURES = a => `sources/open-damir/natures-medecins-${a}.tsv`;
+export function lireNatures(a) {
+  const [tete, ...lignes] = lire(NATURES(a)).trim().split('\n');
+  const cols = tete.split('\t');
+  return lignes.map(l => { const v = l.split('\t'); return Object.fromEntries(cols.map((c, i) => [c, i >= 5 ? Number(v[i]) : v[i]])); });
+}
+// actes (soins de l'année, natures hors forfaits) et forfaits (versés dans
+// l'année, quelle que soit l'année de soins : la ROSP et le forfait structure
+// sont payés l'année suivante) d'un ensemble de spécialités, cabinets libéraux
+export function actesForfaits(N, a, codes) {
+  const r = { base: 0, securite_sociale: 0, depense: 0, forfaits: 0 };
+  for (const l of N) {
+    if (l.groupe_ete !== 'ville' || l.PSE_STJ_SNDS !== '1' || !codes.includes(l.PSE_SPE_SNDS)) continue;
+    const ss = l.rembourse_amo + l.rembourse_c2s - l.rembourse_ame - l.part_oc_acs;
+    if (l.PRS_NAT in NATURES_FORFAITS) { r.forfaits += ss; continue; }
+    if (l.soins !== String(a)) continue;
+    r.base += l.base; r.securite_sociale += ss; r.depense += l.depense;
+  }
+  return { ...r, taux_actes: r.securite_sociale / r.base, part_forfaits: r.forfaits / (r.depense + r.forfaits) };
+}
 export function remboursements() {
   const res = {};
   const mesurees = anneesDamir();
   for (const a of mesurees) {
     const L = lireDamir(a);
+    const NT = lireNatures(a);
     for (const [id, codes] of Object.entries(CODES_DAMIR)) {
-      const x = damir(L, a, codes);
-      (res[id] = res[id] || {})[a] = { ...x, taux_securite_sociale: x.securite_sociale / x.base, part_exoneree: x.base_100 / x.base, part_ald: x.base_ald / x.base };
+      const x = damir(L, a, codes), af = actesForfaits(NT, a, codes);
+      (res[id] = res[id] || {})[a] = { ...x, taux_securite_sociale: x.securite_sociale / x.base, part_exoneree: x.base_100 / x.base, part_ald: x.base_ald / x.base,
+        taux_actes: af.taux_actes, part_forfaits: af.part_forfaits, forfaits: af.forfaits };
     }
     // ensemble des spécialistes du champ des comptes de la santé (cabinets
     // libéraux et centres de santé) : ticket modérateur et participations
@@ -504,11 +542,11 @@ function construireBrut() {
     // fois le montant de la DREES) : taux non appliqué, part de l'offreur
     if (!noeuds[id] || APPROCHES[id]) continue;
     noeuds[id].remboursement = ANNEES.map(a => ({
-      valeurs: { taux_securite_sociale: arrondi(R[id][a].taux_securite_sociale), part_exoneree: arrondi(R[id][a].part_exoneree) },
+      valeurs: { taux_actes: arrondi(R[id][a].taux_actes), part_forfaits: arrondi(R[id][a].part_forfaits), part_exoneree: arrondi(R[id][a].part_exoneree) },
       unite: 'part', annee: a, statut: R[id][a].interpolee ? 'estime' : 'calcule', source: 'open_damir',
-      reference: R[id][a].interpolee ? `Open DAMIR, interpolation entre ${R[id][a].interpolee.join(' et ')} (agrégats conservés dans sources/open-damir/specialites-AAAA.tsv, voir LISEZMOI) ; spécialité${codes.length > 1 ? 's' : ''} ${codes.join(', ')} (PSE_SPE_SNDS).` : `Open DAMIR, fichiers mensuels de ${a} (mois de traitement), soins de ${a} ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité${codes.length > 1 ? 's' : ''} ${codes.join(', ')} (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-${a}.tsv (voir LISEZMOI).`,
+      reference: R[id][a].interpolee ? `Open DAMIR, interpolation entre ${R[id][a].interpolee.join(' et ')} (agrégats conservés dans sources/open-damir/specialites-AAAA.tsv, voir LISEZMOI) ; spécialité${codes.length > 1 ? 's' : ''} ${codes.join(', ')} (PSE_SPE_SNDS).` : `Open DAMIR, fichiers mensuels de ${a} (mois de traitement), soins de ${a} ; lignes des médecins exécutants libéraux sans établissement (cabinets), spécialité${codes.length > 1 ? 's' : ''} ${codes.join(', ')} (PSE_SPE_SNDS). Agrégats conservés dans sources/open-damir/specialites-${a}.tsv et natures-medecins-${a}.tsv (voir LISEZMOI).`,
       date_controle: DATE_DAMIR,
-      methode: `${R[id][a].interpolee ? `Interpolation linéaire entre ${R[id][a].interpolee.join(' et ')}, années mesurées les plus proches. ` : ''}Remboursements de la Sécurité sociale (régimes de base, forfaits compris, et complémentaire santé solidaire) ÷ base de remboursement ; part exonérée : base remboursée à 100 %.${id.startsWith('mg') ? ' Open DAMIR ne distingue pas les médecins à expertise particulière : même taux pour les deux types.' : ''}`,
+      methode: `${R[id][a].interpolee ? `Interpolation linéaire entre ${R[id][a].interpolee.join(' et ')}, années mesurées les plus proches. ` : ''}Taux des actes : remboursements de la Sécurité sociale (régimes de base et complémentaire santé solidaire) ÷ base de remboursement, natures de prestation forfaitaires exclues (version 0.61.0, décision de l’auteur). Part des forfaits : forfaits et contrats versés dans l’année par la Sécurité sociale (forfait patientèle médecin traitant, forfait structure, ROSP, aides à l’installation, régulation et permanence des soins, primes des spécialistes…), rapportés à la dépense des actes plus ces forfaits. Part exonérée : base remboursée à 100 %.${id.startsWith('mg') ? ' Open DAMIR ne distingue pas les médecins à expertise particulière : mêmes valeurs pour les deux types.' : ''}`,
     }));
   }
   const P = partComplementaires(R);
