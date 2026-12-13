@@ -29,7 +29,7 @@
 // Chaque fonction renvoie les champs de l'état à changer. Module sans
 // dépendance au navigateur (testé par node --test).
 
-import { estMembre, estMode, estIntermediaire, estSousFinanceur, detaillable, modesPossibles, estBandeSecteur, secteursPossibles } from './etat.js';
+import { estMembre, estMode, estIntermediaire, estSousFinanceur, detaillable, modesPossibles, estBandeSecteur, secteursPossibles, secteursActifs } from './etat.js';
 import { intermediairesPossibles } from './vue.js';
 
 // Retour à la vue d'ensemble : ni zoom ni sélection (filtres, année et
@@ -58,21 +58,34 @@ export function etatModes(modele, etat, id) {
   return { entite: id, isoler: true, selection: null, modes: true, ...champSecteurs(etat, false), detailler: false, ...(garder ? {} : { intermediaires: false }) };
 }
 
-// Case « Par secteur conventionnel » (version 0.53.0, src/secteurs.js) :
-// proposée dans le zoom sur les médecins libéraux, l'un de leurs types ou de
-// leurs membres. La cocher retire les modes de rémunération ; la décocher
-// quitte la sélection d'une bande (sélection de son bloc s'il est affiché).
+// Case « Par secteur conventionnel » (versions 0.53.0 et 0.54.0,
+// src/secteurs.js). Proposée dans le zoom sur les médecins libéraux, les
+// généralistes ou les spécialistes, et dans tout le chemin par secteur.
+// Cochée, elle remplace le découpage du bloc zoomé par ses trois secteurs.
+// Décochée au milieu du chemin par secteur, elle ramène à la vue équivalente
+// du chemin par spécialité : « Secteur 2 Optam › Spécialistes » devient
+// « Spécialistes », le bloc sélectionné dans le secteur restant sélectionné ;
+// un membre dans un secteur devient son membre, montré par ses trois
+// secteurs, ce secteur sélectionné.
 export const secteursProposes = (modele, etat) => !!(etat.isoler && etat.entite && secteursPossibles(modele, etat.entite, etat.perimetre));
 export function etatSecteurs(modele, etat) {
-  if (etat.secteurs) {
-    const b = estBandeSecteur(modele, etat.selection) ? modele.SECTEURS.bande(etat.selection).base : null;
-    return { secteurs: false, ...(b ? { selection: b !== etat.entite ? b : null } : {}) };
+  const SE = modele.SECTEURS;
+  if (secteursActifs(modele, etat)) {
+    const b = SE.bande(etat.entite);
+    const selBande = SE.bande(etat.selection);
+    if (b) {
+      if (SE.estFeuille(etat.entite)) return { entite: b.base, secteurs: false, detailler: false, selection: etat.entite };
+      return { entite: b.base, secteurs: false, detailler: aDesComposantes(modele, b.base, etat.perimetre), selection: selBande && selBande.base !== b.base ? selBande.base : null };
+    }
+    return { secteurs: false, selection: null };
   }
-  const sel = etat.selection && modele.SECTEURS && modele.SECTEURS.ventilable(etat.selection) ? null : etat.selection;
-  return { secteurs: true, modes: false, detailler: aDesComposantes(modele, etat.entite, etat.perimetre), selection: sel };
+  return { secteurs: true, modes: false, selection: null };
 }
-// La case reste-t-elle cochée en allant au zoom sur id ?
-const garderSecteurs = (modele, etat, id) => !!(etat.secteurs && secteursPossibles(modele, id, etat.perimetre));
+// Le chemin par secteur continue-t-il au zoom sur id, en venant de etat ?
+// Toujours pour une bande ; pour la famille ou un type, si la case est cochée
+// ou si l'on remonte depuis l'une de ses bandes.
+const garderSecteurs = (modele, etat, id, enfant = null) => !!(secteursPossibles(modele, id, etat.perimetre)
+  && (estBandeSecteur(modele, id) || etat.secteurs || estBandeSecteur(modele, enfant)));
 // Champ « secteurs » d'un changement d'état : écrit seulement s'il change.
 const champSecteurs = (etat, v) => ((etat && etat.secteurs) || v ? { secteurs: v } : {});
 
@@ -186,10 +199,12 @@ export function etatZoom(modele, etat, id) {
   const F = modele.FINANCEURS_NIV;
   if (F && F.transparent(id)) id = F.racineDe(id);
   if (estMode(modele, id)) return { entite: id, isoler: true, selection: null, detailler: false, modes: true, ...champSecteurs(etat, false), intermediaires: false };
-  // bande d'un secteur : zoom sur son bloc, par secteur, la bande sélectionnée
+  // bande d'un secteur : zoom sur elle (ses composantes dans ce secteur) ;
+  // un membre dans un secteur, niveau final, est sélectionné dans le zoom de son parent
   if (estBandeSecteur(modele, id)) {
-    const b = modele.SECTEURS.bande(id).base;
-    return { entite: b, isoler: true, selection: id, detailler: aDesComposantes(modele, b, etat.perimetre), modes: false, secteurs: true, intermediaires: false };
+    const SE = modele.SECTEURS;
+    if (SE.estFeuille(id)) return { entite: SE.parentParSecteur(id), isoler: true, selection: id, detailler: false, modes: false, secteurs: true, intermediaires: false };
+    return { entite: id, isoler: true, selection: null, detailler: false, modes: false, secteurs: true, intermediaires: false };
   }
   return { entite: id, isoler: true, selection: null, detailler: aDesComposantes(modele, id, etat.perimetre), modes: false, ...champSecteurs(etat, garderSecteurs(modele, etat, id)), intermediaires: false };
 }
@@ -199,10 +214,12 @@ export function etatZoom(modele, etat, id) {
 // composé › financeur détaillé ; famille de destinations › destination.
 export function cheminDe(modele, id) {
   if (!id) return [];
-  // bande d'un secteur (version 0.53.0) : chemin de son bloc, puis le secteur
+  // bande d'un secteur (version 0.54.0) : chemin par secteur, famille ›
+  // secteur › type › membre (« Médecins libéraux › Secteur 2 Optam ›
+  // Médecins spécialistes › Oto-rhino-laryngologie »)
   if (estBandeSecteur(modele, id)) {
-    const { base, secteur } = modele.SECTEURS.bande(id);
-    return [...cheminDe(modele, base), { id, libelle: modele.SECTEURS.secteur(secteur).libelle }];
+    const SE = modele.SECTEURS;
+    return SE.cheminParSecteur(id).map(x => ({ id: x, libelle: SE.libelleChemin(x) }));
   }
   // vue « Pathologies » (version 0.46.0) : groupe › sous-groupe ; grand poste › poste
   if (modele.PATHOLOGIES && modele.PATHOLOGIES.estNoeud(id)) return modele.PATHOLOGIES.chemin(id);
@@ -219,10 +236,12 @@ export function etatRemonter(modele, etat, id) {
   const i = ch.findIndex(c => c.id === id);
   const enfant = i >= 0 && i < ch.length - 1 ? ch[i + 1].id : null;
   const modes = !!(enfant && estMode(modele, enfant) && modesProposes(modele, id, etat.perimetre));
+  const secteurs = !modes && garderSecteurs(modele, etat, id, enfant);
   const detailler = !modes && aDesComposantes(modele, id, etat.perimetre);
-  const secteurs = !modes && garderSecteurs(modele, etat, id);
-  // le niveau quitté, subdivisé par secteur, n'est plus un bloc : pas de sélection
-  return { entite: id, isoler: true, modes, detailler, ...champSecteurs(etat, secteurs), selection: (modes || detailler) && !secteurs ? enfant : null };
+  // le niveau quitté reste sélectionné s'il est un bloc de la vue : une bande
+  // dans le chemin par secteur, un bloc entier hors de lui
+  const visible = enfant && (secteurs ? estBandeSecteur(modele, enfant) : !estBandeSecteur(modele, enfant));
+  return { entite: id, isoler: true, modes, detailler, ...champSecteurs(etat, secteurs), selection: (modes || detailler || secteurs) && visible ? enfant : null };
 }
 
 // Clic dans le vide du diagramme et Échap (version 0.45.0) : remonter le fil
@@ -241,7 +260,7 @@ export function etatClicVide(modele, etat) {
     if (ch.length > 1) {
       const parent = ch[ch.length - 2].id;
       const modes = estMode(modele, etat.entite) && modesProposes(modele, parent, etat.perimetre);
-      return { entite: parent, isoler: true, modes, ...champSecteurs(etat, !modes && garderSecteurs(modele, etat, parent)), detailler: !modes && aDesComposantes(modele, parent, etat.perimetre), intermediaires: etat.intermediaires, selection: null };
+      return { entite: parent, isoler: true, modes, ...champSecteurs(etat, !modes && garderSecteurs(modele, etat, parent, etat.entite)), detailler: !modes && aDesComposantes(modele, parent, etat.perimetre), intermediaires: etat.intermediaires, selection: null };
     }
     return { ...VUE_ENSEMBLE };
   }
@@ -258,8 +277,11 @@ export function etatOuverture(modele, id) {
   // vue ne l'affiche depuis la version 0.31.2, son financeur du diagramme
   const F = modele.FINANCEURS_NIV;
   if (F && F.transparent(id)) id = F.racineDe(id);
-  // bande d'un secteur : dans le zoom de son bloc, par secteur
-  if (estBandeSecteur(modele, id)) return { ...etatZoom(modele, { perimetre: 'csbm' }, id), panneau: null };
+  // bande d'un secteur : sélectionnée dans le zoom de son parent, chemin par secteur
+  if (estBandeSecteur(modele, id)) {
+    const p = modele.SECTEURS.parentParSecteur(id);
+    return { entite: p, isoler: true, detailler: false, modes: false, secteurs: true, intermediaires: false, selection: id, panneau: null };
+  }
   if (estMembre(modele, id)) return { entite: modele.NIVEAUX.membre(id).parent, isoler: true, detailler: true, modes: false, intermediaires: false, selection: id, panneau: null };
   // composante de financeur (régime, AME, famille de complémentaires…) : dans le zoom de son parent (CSBM)
   if (estSousFinanceur(modele, id)) return { entite: modele.FINANCEURS_NIV.parentDe(id), isoler: true, detailler: true, modes: false, intermediaires: false, selection: id, panneau: null, perimetre: 'csbm' };
@@ -274,8 +296,8 @@ export function etatOuverture(modele, id) {
 // en ONDAM, porte tous les flux).
 export function zoomUtile(modele, etat, graphe, id) {
   if (!id || dejaZoome(etat, id) || !graphe || !graphe.nodes[id]) return false;
-  // bande d'un secteur : zoom sur son bloc, s'il n'est pas déjà zoomé
-  if (estBandeSecteur(modele, id)) return !dejaZoome(etat, modele.SECTEURS.bande(id).base);
+  // bande d'un secteur : zoomable si elle a des composantes (pas un membre dans un secteur)
+  if (estBandeSecteur(modele, id)) return !modele.SECTEURS.estFeuille(id);
   if (etat.isoler) return true;
   if (aDesComposantes(modele, id, etat.perimetre) || modesProposes(modele, id, etat.perimetre)) return true;
   const amont = new Set([id]), aval = new Set([id]);

@@ -34,19 +34,42 @@
 //   - modes de rémunération (src/remunerations.js) : dans la vue isolée d'un
 //     offreur qui en a (« modes »), ou d'un de ses modes, une colonne des
 //     modes s'insère entre les financeurs et l'offreur ; pas en ONDAM ;
-//   - secteurs conventionnels (src/secteurs.js, version 0.53.0) : dans le zoom
-//     sur les médecins libéraux (« secteurs »), chaque bloc de médecins cède la
-//     place à ses trois bandes ; une entité subdivisée est représentée par ses
-//     bandes ;
+//   - secteurs conventionnels (src/secteurs.js, version 0.54.0) : le zoom sur
+//     un membre des médecins le montre par ses trois secteurs (chemin par
+//     spécialité) ; la case cochée remplace le découpage des médecins
+//     libéraux, des généralistes ou des spécialistes par leurs trois secteurs,
+//     et le zoom sur un secteur (bande « bloc@secteur ») montre ses
+//     composantes dans ce secteur (chemin par secteur). Une entité absente du
+//     graphe est représentée par ses bandes, ou, pour une bande, par ses
+//     composantes du même secteur ;
 //   - intermédiaires (grossistes-répartiteurs, achats de biens médicaux des
 //     établissements) : masqués, leurs flux passant au prorata des offreurs aux
 //     destinations, sauf dans un zoom qui les affiche (« intermediaires »).
 
 import { filtrerGraphe, contraintesDeLaVue } from './filtres.js';
 import { combiner } from './statut.js';
-import { estIntermediaire, secteursActifs } from './etat.js';
+import { estIntermediaire, secteursActifs, secteursDuMembre } from './etat.js';
+
+// Secteurs conventionnels : graphe à construire pour la vue (version 0.54.0).
+// Renvoie { e (état équivalent pour le reste des options), secteurs }.
+//   - bande zoomée (chemin par secteur) : le bloc de la bande, décomposé s'il
+//     a des composantes, chaque bloc ventilé par secteur (le filtre de l'entité
+//     garde les composantes du même secteur) ;
+//   - famille ou type zoomé, case cochée : le bloc entier, ventilé ;
+//   - membre zoomé (chemin par spécialité) : ventilé d'office.
+function vueDesSecteurs(modele, e) {
+  const SE = modele.SECTEURS;
+  // « sansSecteurs » : graphe où un bloc ventilé figure entier (fiche, entité)
+  if (!SE || e.sansSecteurs) return { e, secteurs: false };
+  const b = e.isoler && !e.modes && (e.perimetre === 'csbm' || e.perimetre === 'dcsi') ? SE.bande(e.entite) : null;
+  if (b) return { e: { ...e, entite: b.base, detailler: SE.decoupable(b.base), secteurs: false }, secteurs: true };
+  if (secteursActifs(modele, e)) return { e: { ...e, detailler: false }, secteurs: true };
+  return { e, secteurs: secteursDuMembre(modele, e) };
+}
 
 export function optionsDeLaVue(modele, e) {
+  const vs = vueDesSecteurs(modele, e);
+  e = vs.e;
   const csbm = e.perimetre === 'csbm';
   const det = csbm ? { ...e.detail } : { fin: false, off: false, dest: false };
   const forces = [];
@@ -119,7 +142,7 @@ export function optionsDeLaVue(modele, e) {
     if (r.length) detailFinanceur = r;
   }
   const intermediaires = csbm && (estIntermediaire(modele, ent) || !!(e.isoler && ent && e.intermediaires));
-  const secteurs = !modes && secteursActifs(modele, e);
+  const secteurs = !modes && vs.secteurs;
   return {
     opts: { perimetre: e.perimetre, detailFin: det.fin, detailOff: det.off, detailDest: det.dest, ...(detailMembres ? { detailMembres } : {}), ...(detailFinanceur ? { detailFinanceur } : {}), ...(modes ? { modes } : {}), ...(secteurs ? { secteurs: true } : {}), ...(csbm && !intermediaires ? { intermediaires: false } : {}) },
     detail: det, forces: [...new Set(forces)],
@@ -146,10 +169,17 @@ export function filtresActifs(modele, e) {
 export function noeudsDeLEntite(modele, g, id) {
   if (g.nodes[id] || !modele.NIVEAUX) return [id];
   const N = modele.NIVEAUX;
-  // bloc subdivisé par secteur (version 0.53.0) : ses bandes
+  // bloc ventilé par secteur (version 0.53.0) : ses bandes ; bande du chemin
+  // par secteur (version 0.54.0) : ses composantes dans le même secteur
+  const SE = modele.SECTEURS;
   const bloc = x => (g.nodes[x] && g.nodes[x].secteurDe) || x;
   const bandes = Object.keys(g.nodes).filter(x => g.nodes[x].secteurDe === id);
   if (bandes.length) return bandes;
+  const bd = SE && SE.bande(id);
+  if (bd) {
+    const ids = Object.keys(g.nodes).filter(x => g.nodes[x].secteur === bd.secteur && SE.descendDe(g.nodes[x].secteurDe, bd.base));
+    return ids.length ? ids : [id];
+  }
   const descend = x => { for (let y = N.parentDe(bloc(x), true); y; y = N.parentDe(y, true)) if (y === id) return true; return false; };
   const ids = Object.keys(g.nodes).filter(descend);
   if (!ids.length && N.estMembre(id)) return noeudsDeLEntite(modele, g, N.membre(id).parent);
@@ -166,11 +196,15 @@ function noeudEntite(modele, base, baseEntite, id) {
   if (!id) return null;
   const n = base.nodes[id] || baseEntite.nodes[id];
   if (n) return n;
-  // bloc subdivisé par secteur : somme de ses bandes
-  const bandes = Object.values(base.nodes).filter(x => x.secteurDe === id);
+  // bloc ventilé par secteur : somme de ses bandes ; bande du chemin par
+  // secteur : somme de ses composantes du même secteur
+  const SE = modele.SECTEURS;
+  const bandes = SE && SE.estBande(id) ? noeudsDeLEntite(modele, base, id).map(x => base.nodes[x]).filter(Boolean)
+    : Object.values(base.nodes).filter(x => x.secteurDe === id);
   if (bandes.length) {
     const b = bandes[0];
-    return { id, label: b.libelleBloc, court: b.courtBloc, kind: b.kind, col: b.col, cat: b.cat, group: b.group, value: bandes.reduce((s, x) => s + x.value, 0), prov: combiner(...bandes.map(x => x.prov)), synthese: true };
+    const label = SE && SE.estBande(id) ? SE.libelleComplet(id) : b.libelleBloc, court = SE && SE.estBande(id) ? SE.libelleChemin(id) : b.courtBloc;
+    return { id, label, court, kind: b.kind, col: b.col, cat: b.cat, group: b.group, value: bandes.reduce((s, x) => s + x.value, 0), prov: combiner(...bandes.map(x => x.prov)), synthese: true };
   }
   if (!modele.NIVEAUX || modele.NIVEAUX.estMembre(id) || (modele.MODES && modele.MODES.estMode(id))) return null;
   if (modele.FINANCEURS_NIV && modele.FINANCEURS_NIV.estNoeud(id) && !noeudsDeLEntite(modele, base, id).some(x => base.nodes[x] && base.nodes[x].id !== modele.FINANCEURS_NIV.parentDe(id))) return null;
@@ -214,8 +248,16 @@ export function grapheDeLaVue(modele, e, annee = e.year) {
   const actif = !!(f.financeur || f.famille || f.offreurs || f.entite);
   const entites = f.entite ? noeudsDeLEntite(modele, base, f.entite) : null;
   const graphe = actif ? filtrerGraphe(base, contraintesDeLaVue(base, modele, { ...f, entite: entites })) : base;
-  const baseEntite = e.entite && !base.nodes[e.entite] && e.detailler
-    ? modele.buildGraph(annee, optionsDeLaVue(modele, { ...e, detailler: false, secteurs: false }).opts) : base;
+  // graphe où l'entité est un bloc : une bande du chemin par secteur figure
+  // dans la vue de son parent ; un bloc décomposé ou ventilé, dans le graphe
+  // sans décomposition ni ventilation
+  const SE = modele.SECTEURS;
+  const bandeE = e.entite && !base.nodes[e.entite] && SE && SE.bande(e.entite);
+  const parentE = bandeE ? SE.parentParSecteur(e.entite) : null;
+  const baseEntite = bandeE
+    ? modele.buildGraph(annee, optionsDeLaVue(modele, { ...e, entite: parentE, secteurs: true, selection: null }).opts)
+    : e.entite && !base.nodes[e.entite] && (e.detailler || opts.secteurs)
+      ? modele.buildGraph(annee, optionsDeLaVue(modele, { ...e, detailler: false, secteurs: false, sansSecteurs: true }).opts) : base;
   return { base, baseEntite, graphe, entite: noeudEntite(modele, base, baseEntite, e.entite), filtres: f, filtre: actif, forces, opts, detail };
 }
 

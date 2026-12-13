@@ -14,6 +14,7 @@ import { gabarit } from '../donnees.js';
 import { LIBELLES_STATUT } from '../statut.js';
 import { legendeDeLaVue } from '../legende.js';
 import { blocSelectionne, cheminAffiche, zoomUtile, secteursProposes } from '../navigation.js';
+import { secteursActifs } from '../etat.js';
 import { libelleFiltres } from '../vue.js';
 import { PRORATA } from '../filtres.js';
 import { evolutionMontree } from '../perspective.js';
@@ -83,8 +84,12 @@ export function FilAriane({ app, filtres, fiche }) {
   const interieure = isole && S.selection && fiche ? { id: S.selection, libelle: fiche.titre } : null;
   const montantAriane = fiche ? fiche.montant : fmt(nEntite.value);
   const statutAriane = fiche ? fiche.statut : nEntite.prov ? nEntite.prov.statut : 'estime';
+  // case « Par secteur conventionnel » (versions 0.53.0 et 0.54.0) : cochée
+  // dans le chemin par secteur ; « par secteur » suit le bloc zoomé quand ses
+  // secteurs remplacent son découpage
   const caseSecteurs = isole && secteursProposes(M, S);
-  const parSecteur = caseSecteurs && S.secteurs && !S.modes;
+  const cocheeSecteurs = caseSecteurs && secteursActifs(M, S);
+  const parSecteur = cocheeSecteurs && !M.SECTEURS.estBande(S.entite);
   return html`<div class=${'hf-bandeau hf-entite' + (isole ? ' isole' : '')}>
     <nav class="hf-ariane" aria-label=${isole ? 'Niveaux de zoom' : 'Bloc sélectionné'}>
       <ol>
@@ -98,8 +103,8 @@ export function FilAriane({ app, filtres, fiche }) {
       </ol>
     </nav>${parSecteur && !interieure ? html`<span class="hf-ariane-secteur"> par secteur</span>` : null}
     <span class="hf-ariane-montant" role="status"> : <span class="hf-num">${montantAriane}</span> <span class=${'hf-statut ' + statutAriane}>${LIBELLES_STATUT[statutAriane]}</span></span>
-    ${caseSecteurs ? html`<label class="hf-case-secteurs" title="Subdivise chaque bloc de médecins en secteur 1, secteur 2 Optam et secteur 2 hors Optam (estimation)">
-      <input type="checkbox" checked=${parSecteur} onChange=${app.basculerSecteurs} data-case="secteurs" /> Par secteur conventionnel</label>` : null}
+    ${caseSecteurs ? html`<label class="hf-case-secteurs" title="Remplace le découpage des médecins par leurs secteurs (secteur 1, secteur 2 Optam, secteur 2 hors Optam ; estimation)">
+      <input type="checkbox" checked=${cocheeSecteurs} onChange=${app.basculerSecteurs} data-case="secteurs" /> Par secteur conventionnel</label>` : null}
   </div>`;
 }
 

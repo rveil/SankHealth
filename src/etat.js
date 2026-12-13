@@ -24,13 +24,20 @@
 // « detailler » sont exclusifs (les modes l'emportent). Une valeur invalide
 // est ignorée.
 //
-// Secteurs conventionnels des médecins (version 0.53.0, src/secteurs.js) :
-// « secteurs=1 », dans le zoom sur les médecins libéraux, l'un de leurs types
-// ou l'un de leurs membres (CSBM, DCSi), subdivise chaque bloc de médecins en
-// secteur 1, secteur 2 Optam et secteur 2 hors Optam. Exclusif des modes de
-// rémunération (les modes l'emportent). Une bande (« ms@s1 ») n'existe que
-// dans cette vue : en entité, elle ouvre le zoom de son bloc, par secteur,
-// et y est sélectionnée.
+// Secteurs conventionnels des médecins (versions 0.53.0 et 0.54.0,
+// src/secteurs.js). Deux chemins :
+//   - par spécialité : le zoom sur un membre des médecins (spécialité,
+//     généralistes hors MEP ou MEP) montre ses trois secteurs, sans réglage ;
+//   - par secteur : « secteurs=1 », dans le zoom sur les médecins libéraux, les
+//     généralistes ou les spécialistes (CSBM, DCSi), remplace leur découpage
+//     par leurs trois secteurs ; le zoom sur un secteur (« entite=agg_med@s1 »,
+//     « ms@s1 ») montre ses composantes dans ce secteur ; un membre dans un
+//     secteur (« spec_orl@s1 ») est un niveau final. Une bande en entité
+//     implique « secteurs » ; sans « isoler », elle est sélectionnée dans le
+//     zoom de son parent. Exclusif des modes de rémunération (les modes
+//     l'emportent). Adresses de la version 0.53.0 : elles ouvrent la vue
+//     équivalente (une bande sélectionnée sous un type ouvre le zoom de son
+//     parent dans le chemin par secteur).
 //
 // Navigation par zoom (version 0.21.0, src/navigation.js) : sans « isoler »,
 // « entite » est le bloc sélectionné (mis en avant, fiche dans le panneau) ;
@@ -125,15 +132,27 @@ export function estBandeSecteur(modele, id) {
   return !!(id && modele.SECTEURS && modele.SECTEURS.estBande(id));
 }
 
+const perimetreSecteurs = p => p === 'csbm' || p === 'dcsi';
 // La case « Par secteur conventionnel » est-elle proposée dans le zoom sur ce
-// bloc ? Médecins libéraux, leurs types et leurs membres ; CSBM et DCSi.
+// bloc ? Médecins libéraux, généralistes, spécialistes, et toute bande du
+// chemin par secteur (pour le quitter) ; CSBM et DCSi.
 export function secteursPossibles(modele, id, perimetre) {
-  return !!(id && modele.SECTEURS && (perimetre === 'csbm' || perimetre === 'dcsi') && modele.SECTEURS.zoomPossible(id));
+  const S = modele.SECTEURS;
+  return !!(id && S && perimetreSecteurs(perimetre) && (S.ZOOMS.includes(id) || S.estBande(id)));
 }
 
-// Les bandes des secteurs sont-elles affichées ?
+// La vue suit-elle le chemin par secteur (case cochée) ?
 export function secteursActifs(modele, e) {
-  return !!(e.secteurs && e.isoler && !e.modes && secteursPossibles(modele, e.entite, e.perimetre));
+  const S = modele.SECTEURS;
+  return !!(S && e.isoler && e.entite && !e.modes && perimetreSecteurs(e.perimetre)
+    && (S.estBande(e.entite) || (e.secteurs && S.ZOOMS.includes(e.entite))));
+}
+
+// Le zoom porte-t-il sur un membre des médecins, montré par ses trois secteurs
+// (fin du chemin par spécialité) ?
+export function secteursDuMembre(modele, e) {
+  const S = modele.SECTEURS;
+  return !!(S && e.isoler && e.entite && !e.modes && perimetreSecteurs(e.perimetre) && S.ventilable(e.entite) && modele.NIVEAUX.estMembre(e.entite));
 }
 
 // Composante d'un financeur détaillé (version 0.26.0, src/financeurs.js) :
@@ -215,9 +234,13 @@ export function lireEtat(chaine, modele, parcours = [], organismes = []) {
   const prof = p.get('profession');
   if (prof && modele.PROFESSIONS.some(x => x.id === prof)) e.profession = prof;
   let entite = p.get('entite');
-  // bande d'un secteur : zoom sur son bloc, par secteur, bande sélectionnée
+  // bande d'un secteur (chemin par secteur) : zoomée avec « isoler », sinon
+  // sélectionnée dans le zoom de son parent
   let bandeEntite = null;
-  if (estBandeSecteur(modele, entite)) { bandeEntite = entite; entite = modele.SECTEURS.bande(entite).base; }
+  if (estBandeSecteur(modele, entite) && (e.perimetre === 'csbm' || e.perimetre === 'dcsi')) {
+    if (p.get('isoler') !== '1') { bandeEntite = entite; entite = modele.SECTEURS.parentParSecteur(entite); }
+    if (estBandeSecteur(modele, entite)) { e.entite = entite; e.isoler = true; e.secteurs = true; entite = null; }
+  }
   if (entite && !identifiantsConnus(modele).has(entite) && !organismes.includes(entite)) entite = resoudreAncien(modele, entite);
   if (entite && (identifiantsConnus(modele).has(entite) || organismes.includes(entite))) e.entite = entite;
   const panneau = p.get('panneau') === 'parcours' ? 'explorer' : p.get('panneau');
@@ -251,8 +274,8 @@ export function lireEtat(chaine, modele, parcours = [], organismes = []) {
   }
   if (p.get('modes') === '1' && e.isoler && modesPossibles(modele, e.entite, e.perimetre)) e.modes = true;
   if (p.get('intermediaires') === '1' && e.isoler && e.entite && e.perimetre === 'csbm') e.intermediaires = true;
-  // secteurs conventionnels (version 0.53.0) : exclusifs des modes, qui l'emportent
-  if (bandeEntite && e.entite === modele.SECTEURS.bande(bandeEntite).base) { e.isoler = true; e.secteurs = true; }
+  // secteurs conventionnels (version 0.54.0) : exclusifs des modes, qui l'emportent
+  if (bandeEntite && e.entite) { e.isoler = true; e.secteurs = true; }
   if (p.get('secteurs') === '1' && e.isoler) e.secteurs = true;
   if (e.secteurs && !secteursActifs(modele, e)) e.secteurs = false;
   // un zoom décompose toujours le bloc qui a des composantes (0.22.0 : les
@@ -260,8 +283,16 @@ export function lireEtat(chaine, modele, parcours = [], organismes = []) {
   if (e.isoler && e.entite && !e.modes && detaillable(modele, e.entite, e.perimetre)) e.detailler = true;
   // bloc sélectionné dans le zoom : identifiant connu, autre que le bloc zoomé
   const selection = bandeEntite && e.secteurs ? bandeEntite : p.get('selection');
-  if (e.secteurs && estBandeSecteur(modele, selection) && e.isoler) e.selection = selection;
-  else if (selection && e.isoler && selection !== e.entite && !(FN && FN.transparent(selection)) && (identifiantsConnus(modele).has(selection) || organismes.includes(selection))
+  if (estBandeSecteur(modele, selection) && e.isoler && e.entite && selection !== e.entite && !e.modes) {
+    // adresse de la version 0.53.0 : bande sélectionnée sous un bloc du
+    // chemin par secteur qui n'est pas son parent (« entite=ms&secteurs=1&
+    // selection=spec_orl@s2o ») : zoom sur son parent, par secteur
+    const SE = modele.SECTEURS;
+    const parent = SE.parentParSecteur(selection);
+    const sousLeZoom = SE.cheminParSecteur(selection).some(x => x !== selection && SE.blocDe(x) === e.entite);
+    if (e.secteurs && parent !== e.entite && sousLeZoom) { e.entite = parent; e.detailler = false; }
+    if (e.secteurs || SE.bande(selection).base === e.entite) e.selection = selection;
+  } else if (selection && e.isoler && selection !== e.entite && !(FN && FN.transparent(selection)) && (identifiantsConnus(modele).has(selection) || organismes.includes(selection))
     && (e.perimetre === 'pathologies') === estBlocPathologie(modele, selection)) e.selection = selection;
   // mode intégrable (version 0.41.0) : le seul diagramme, pour un <iframe>
   if (p.get('integre') === '1') e.integre = true;
@@ -300,7 +331,8 @@ export function ecrireEtat(e, modele) {
   if (e.isoler && e.entite) p.set('isoler', '1');
   if (e.detailler && e.isoler && e.entite && !e.modes) p.set('detailler', '1');
   if (e.modes && e.isoler && e.entite) p.set('modes', '1');
-  if (secteursActifs(modele, e)) p.set('secteurs', '1');
+  // une bande zoomée suffit à dire le chemin par secteur
+  if (secteursActifs(modele, e) && !estBandeSecteur(modele, e.entite)) p.set('secteurs', '1');
   if (e.intermediaires && e.isoler && e.entite && e.perimetre === 'csbm') p.set('intermediaires', '1');
   if (e.selection && e.isoler && e.entite && e.selection !== e.entite) p.set('selection', e.selection);
   if (PANNEAUX.includes(e.panneau)) p.set('panneau', e.panneau);
