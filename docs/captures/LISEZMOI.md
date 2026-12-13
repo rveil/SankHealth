@@ -149,3 +149,15 @@ Dossier `financeurs/`, produit par `node outils/captures-financeurs.mjs` (échel
 | `1440-6-fenetre-financeurs` | Fenêtre du bouton « i » des financeurs : quatre niveaux, montants, niveaux en attente de données (`?panneau=colonne-financeurs`). |
 | `1440-7-editorial-regimes-speciaux` | Régimes spéciaux, style éditorial. |
 | `telephone-1-securite-sociale`, `telephone-2-regimes-speciaux`, `telephone-3-fiche-ame` | Téléphone : zooms et fiche de l'AME dépliée. |
+
+# Médecins libéraux par secteur conventionnel — version 0.54.0
+
+Dossier `secteurs/`, produit par `node outils/captures-secteurs.mjs` : cinq vues à quatre largeurs (1440, 1024, 768 et 390 px ; suffixe du fichier), échelle 1, Chromium.
+
+| Capture | Ce qu'elle montre |
+|---|---|
+| `secteur-1-medecins` | Chemin par secteur : zoom sur « Médecins libéraux », case « Par secteur conventionnel » cochée ; trois secteurs à la place des généralistes et des spécialistes. |
+| `secteur-2-secteur-2-optam` | Zoom sur « Secteur 2 Optam » : ses généralistes et ses spécialistes ; fil d'Ariane « Médecins libéraux › Secteur 2 Optam ». |
+| `secteur-3-specialistes-du-secteur` | Zoom sur les spécialistes du secteur 2 Optam : toutes leurs spécialités dans ce secteur (niveau final). |
+| `specialite-1-specialistes` | Chemin par spécialité : zoom sur les spécialistes, case décochée. |
+| `specialite-2-ophtalmologie` | Zoom sur l'ophtalmologie : ses trois secteurs, sans case ; le secteur 2 Optam sélectionné, avec sa fiche. |
