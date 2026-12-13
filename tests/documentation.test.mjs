@@ -194,7 +194,7 @@ test('la page « Limites » : le texte du panneau est lu dans textes.json, non r
   for (const p of PAGES) {
     const t = lireTexte(p);
     assert.ok(!t.includes(limites.introduction.slice(0, 40)), p);
-    for (const pt of limites.points) assert.ok(!t.includes(pt.texte.slice(0, 40)), p);
+    for (const pt of limites.points) for (const x of [pt.texte, ...(pt.puces || [])]) assert.ok(!t.includes(x.slice(0, 40)), p);
   }
   assert.match(lireTexte('limites.html'), /id="limites-texte"/);
 });
@@ -381,6 +381,7 @@ test('pages dans un navigateur : chargement, aucune requête externe, pas de dé
             assert.ok(await page.locator('#derivees tbody tr').count() >= 10);
           }
           if (p === 'limites.html') assert.ok(await page.locator('#limites-texte li').count() >= 5);
+          if (p === 'limites.html') assert.equal(await page.locator('#limites-texte > ul > li > ul.limites-puces > li').count(), lireJson('data/textes.json').limites.points.reduce((n, x) => n + (x.puces || []).length, 0), 'puces des points');
           if (p === 'limites.html') assert.ok(await page.locator('#limites-texte a[href^="ecarts.html#"]').count() >= 1, 'renvoi vers les écarts');
           if (p === 'ecarts.html') assert.ok(await page.locator('#ecarts-texte section.ecart-point').count() >= 10);
           if (p === 'sources-et-methodes.html') assert.ok(await page.locator('#verifications-liste tbody tr').count() >= 10);

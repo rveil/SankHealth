@@ -140,7 +140,7 @@ export function rendreLimites(textes) {
   const L = textes.limites;
   return [
     el('p', {}, L.introduction),
-    el('ul', {}, L.points.map(p => el('li', {}, el('strong', {}, p.titre + '. '), p.texte, p.renvoi ? [' Voir aussi\u00a0: ', el('a', { href: p.renvoi.page }, p.renvoi.libelle), '.'] : null))),
+    el('ul', {}, L.points.map(p => el('li', {}, el('strong', {}, p.titre + '. '), p.texte, p.puces ? el('ul', { class: 'limites-puces' }, p.puces.map(x => el('li', {}, x))) : null, p.renvoi ? [' Voir aussi\u00a0: ', el('a', { href: p.renvoi.page }, p.renvoi.libelle), '.'] : null))),
     L.a_valider ? el('p', { class: 'note provisoire' }, 'Ce texte est provisoire : il attend la validation de l’auteur.') : null,
   ];
 }
