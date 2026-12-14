@@ -13,6 +13,7 @@
 const ESPACE = ' ';
 export const euros = v => (Number.isInteger(v) ? String(v) : v.toFixed(2).replace('.', ',')) + ESPACE + '€';
 
+
 const anneeDe = m => +m.date_effet.slice(0, 4);
 
 // Mesures qui concernent un bloc du diagramme : celles de l'offreur, de sa
@@ -22,11 +23,16 @@ export function revalorisationsDe(donnees, modele, id) {
   const R = donnees.revalorisations;
   if (!R || !id) return [];
   const ids = new Set([id]);
+  let parent = null;
   if (modele) {
     for (const [o, f] of Object.entries(modele.AGG_ACTEUR_MAP || {})) if (f === id) ids.add(o);
-    if (modele.NIVEAUX && modele.NIVEAUX.estMembre && modele.NIVEAUX.estMembre(id)) ids.add(modele.NIVEAUX.membre(id).parent);
+    if (modele.NIVEAUX && modele.NIVEAUX.estMembre && modele.NIVEAUX.estMembre(id)) parent = modele.NIVEAUX.membre(id).parent;
   }
-  return R.mesures.filter(m => m.offreurs.some(o => ids.has(o))).sort((a, b) => a.date_effet.localeCompare(b.date_effet) || a.acte.localeCompare(b.acte, 'fr'));
+  // un membre (spécialité, généralistes hors MEP…) reçoit les mesures de son
+  // offreur, sauf celles réservées à d'autres membres (« membres »)
+  const concerne = m => m.offreurs.some(o => ids.has(o)) || (m.membres || []).includes(id)
+    || (parent && m.offreurs.includes(parent) && (!m.membres || m.membres.includes(id)));
+  return R.mesures.filter(concerne).sort((a, b) => a.date_effet.localeCompare(b.date_effet) || a.acte.localeCompare(b.acte, 'fr'));
 }
 
 // Regroupement par année d'effet (marques des courbes) : [{ annee, mesures }].
@@ -45,13 +51,20 @@ export function entreAnnees(mesures, a, b) {
 
 // Libellé court d'une mesure : « G (consultation du généraliste) : 26,50 € → 30 € ».
 export function libelleMesure(m) {
-  const v = m.tarif.valeurs;
-  return `${m.acte} : ${euros(v.ancien)} → ${euros(v.nouveau)}`;
+  return `${m.acte} : ${tarifs(m)}`;
+}
+
+// « 26,50 € → 30 € », ou « AMK 7,6 → AMK 8 » pour un coefficient.
+export function tarifs(m) {
+  const v = m.tarif.valeurs, t = m.tarif;
+  const f = x => (t.unite === '€' ? euros(x) : `${t.lettre ? t.lettre + ' ' : ''}${String(x).replace('.', ',')}`);
+  return `${f(v.ancien)} → ${f(v.nouveau)}`;
 }
 
 // Date d'effet en toutes lettres courtes : « 22 déc. 2024 ».
 const MOIS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+// Date au mois près (« AAAA-MM ») : « nov. 2023 ».
 export function dateCourte(iso) {
   const [a, mo, j] = iso.split('-').map(Number);
-  return `${j === 1 ? '1er' : j} ${MOIS[mo - 1]} ${a}`;
+  return j ? `${j === 1 ? '1er' : j} ${MOIS[mo - 1]} ${a}` : `${MOIS[mo - 1]} ${a}`;
 }

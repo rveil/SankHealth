@@ -3,7 +3,7 @@
 // source ; garde-fous lus dans data/textes.json (« revalorisations »).
 
 import { html } from './html.js';
-import { euros, dateCourte } from '../revalorisations.js';
+import { tarifs, dateCourte } from '../revalorisations.js';
 
 export function Revalorisations({ mesures, textes, sources }) {
   if (!mesures || !mesures.length) return null;
@@ -13,12 +13,12 @@ export function Revalorisations({ mesures, textes, sources }) {
     <div class="rubrique" id="hf-revalorisations-titre">Revalorisations tarifaires</div>
     <ul class="hf-revalorisations-liste">
       ${mesures.map(m => {
-        const v = m.tarif.valeurs, src = S[m.tarif.source] || {};
+        const src = S[m.tarif.source] || {};
         return html`<li key=${m.id} data-revalorisation-mesure=${m.id}>
-          <span class="hf-revalorisation-date">${dateCourte(m.date_effet)}</span>
+          <span class="hf-revalorisation-date">${dateCourte(m.date_effet)}${m.au_plus_tot ? ' au plus tôt' : ''}</span>
           <span class="hf-revalorisation-acte"><strong>${m.acte}</strong>${m.profession ? html` <span class="hf-perspective-note">(${m.profession})</span>` : null}</span>
-          <span class="hf-num hf-revalorisation-tarif">${euros(v.ancien)} → ${euros(v.nouveau)}</span>
-          <span class="hf-perspective-note hf-revalorisation-source">${m.texte}${src.url ? html` · <a href=${src.url} target="_blank" rel="noopener">${src.libelle || 'source'}<span class="hf-invisible"> (nouvel onglet)</span></a>` : ''}${m.drom ? ` · ${m.drom}` : ''}</span>
+          <span class="hf-num hf-revalorisation-tarif">${tarifs(m)}</span>
+          <span class="hf-perspective-note hf-revalorisation-source">${m.texte}${m.date_calculee ? ` ; date calculée (${m.date_regle})` : ''}${m.note ? ` ; ${m.note}` : ''}${src.url ? html` · <a href=${src.url} target="_blank" rel="noopener">${src.libelle || 'source'}<span class="hf-invisible"> (nouvel onglet)</span></a>` : ''}${m.drom ? ` · ${m.drom}` : ''}</span>
           ${m.cout ? html`<span class="hf-perspective-note">${T.cout || 'Coût publié'} : ${m.cout.texte}</span>` : null}
         </li>`;
       })}

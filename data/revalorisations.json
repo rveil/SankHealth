@@ -1,4 +1,406 @@
 {
-  "description": "Principales revalorisations tarifaires des professions libérales conventionnées et des transports sanitaires (version 0.67.0) : une mesure par acte ou forfait, avec l’offreur du diagramme concerné, l’ancien et le nouveau tarif (métropole), la date d’effet et le texte publié au Journal officiel qui la fixe. Liste en cours de constitution.",
-  "mesures": []
+  "description": "Principales revalorisations tarifaires des professions libérales conventionnées, des transports sanitaires et des pharmacies (version 0.67.0) : une mesure par acte ou forfait, avec les offreurs du diagramme concernés, l’ancien et le nouveau tarif (métropole), la date d’effet (écrite dans le texte, ou calculée selon sa règle, au mois près) et le texte qui la fixe. Liste non exhaustive : seules les mesures dont les deux tarifs se lisent dans un document public conservé dans sources/ sont retenues. Écrit par outils/importer-revalorisations.mjs.",
+  "mesures": [
+    {
+      "id": "mg_g_2023",
+      "profession": "médecins généralistes",
+      "offreurs": ["mg"],
+      "acte": "Consultation de référence du généraliste (G)",
+      "date_effet": "2023-11-01",
+      "date_regle": "date écrite dans la source",
+      "texte": "Règlement arbitral approuvé par arrêté du 28 avril 2023 (JO du 30 avril 2023) ; tarif cité par la Commission des comptes de la sécurité sociale, l’annexe du règlement n’étant publiée qu’en image au Journal officiel",
+      "tarif": {
+        "valeurs": {"ancien": 25, "nouveau": 26.5},
+        "unite": "€",
+        "annee": 2023,
+        "statut": "officiel",
+        "source": "ccss_2024_10",
+        "reference": "Nouveau tarif (26,5) : Commission des comptes de la sécurité sociale, rapport d’octobre 2024, p. 74 du PDF ; extrait sources/ccss/ccss-2024-10-p74-revalorisations-extrait.txt. Ancien tarif (25) : Commission des comptes de la sécurité sociale, rapport d’octobre 2024, p. 74 du PDF ; extrait sources/ccss/ccss-2024-10-p74-revalorisations-extrait.txt. Tarif de la métropole.",
+        "date_controle": "2026-12-14"
+      }
+    },
+    {
+      "id": "mg_g_2024",
+      "profession": "médecins généralistes",
+      "offreurs": ["mg"],
+      "acte": "Consultation de référence du généraliste (G)",
+      "date_effet": "2024-12",
+      "date_regle": "mois écrit dans la source (décembre 2024)",
+      "texte": "Convention médicale du 4 juin 2024 approuvée par arrêté du 20 juin 2024 (JO du 21 juin 2024) ; tarif cité par la Commission des comptes de la sécurité sociale, l’annexe de la convention n’étant publiée qu’en image au Journal officiel",
+      "tarif": {
+        "valeurs": {"ancien": 26.5, "nouveau": 30},
+        "unite": "€",
+        "annee": 2024,
+        "statut": "officiel",
+        "source": "ccss_2024_10",
+        "reference": "Nouveau tarif (30) : Commission des comptes de la sécurité sociale, rapport d’octobre 2024, p. 74 du PDF ; extrait sources/ccss/ccss-2024-10-p74-revalorisations-extrait.txt. Ancien tarif (26,5) : Commission des comptes de la sécurité sociale, rapport d’octobre 2024, p. 74 du PDF ; extrait sources/ccss/ccss-2024-10-p74-revalorisations-extrait.txt. Tarif de la métropole.",
+        "date_controle": "2026-12-14"
+      }
+    },
+    {
+      "id": "ms_cnpsy_2022",
+      "profession": "psychiatres, neuropsychiatres et neurologues",
+      "offreurs": ["ms"],
+      "membres": ["spec_psychiatrie"],
+      "acte": "Consultation des psychiatres, neuropsychiatres et neurologues (CNPSY)",
+      "date_effet": "2022-04-01",
+      "date_regle": "premier jour du mois suivant l’expiration du délai de six mois suivant l’approbation (article 1-4 de l’avenant ; article L. 162-14-1-1 du code de la sécurité sociale) : date calculée",
+      "date_calculee": true,
+      "texte": "Avenant n° 9 à la convention médicale (arrêté du 22 septembre 2021, JO du 25 septembre 2021)",
+      "tarif": {
+        "valeurs": {"ancien": 39, "nouveau": 42.5},
+        "unite": "€",
+        "annee": 2022,
+        "statut": "officiel",
+        "source": "jo_medecins_avenant9",
+        "reference": "Nouveau tarif (42,5) : Avenant n° 9 à la convention médicale (arrêté du 22 septembre 2021, JO du 25 septembre 2021) ; extrait sources/jorf/JORFTEXT000044097701.txt. Ancien tarif (39) : Avenant n° 9 à la convention médicale (arrêté du 22 septembre 2021, JO du 25 septembre 2021) ; extrait sources/jorf/JORFTEXT000044097701.txt. Tarif de la métropole.",
+        "date_controle": "2026-12-14"
+      }
+    },
+    {
+      "id": "ms_apc_2022",
+      "profession": "médecins spécialistes",
+      "offreurs": ["ms", "mg"],
+      "acte": "Avis ponctuel de consultant (APC)",
+      "date_effet": "2022-04-01",
+      "date_regle": "premier jour du mois suivant l’expiration du délai de six mois suivant l’approbation : date calculée",
+      "date_calculee": true,
+      "texte": "Avenant n° 9 à la convention médicale (arrêté du 22 septembre 2021, JO du 25 septembre 2021)",
+      "tarif": {
+        "valeurs": {"ancien": 50, "nouveau": 55},
+        "unite": "€",
+        "annee": 2022,
+        "statut": "officiel",
+        "source": "jo_medecins_avenant9",
+        "source_ancien": "jo_medecins_avenant6_annexe",
+        "reference": "Nouveau tarif (55) : Avenant n° 9 à la convention médicale (arrêté du 22 septembre 2021, JO du 25 septembre 2021) ; extrait sources/jorf/JORFTEXT000044097701.txt. Ancien tarif (50) : Annexe tarifaire de l’avenant n° 6 à la convention médicale (arrêté du 16 août 2018, JO du 23 août 2018) ; extrait sources/jorf/JORFTEXT000037324513.txt. Tarif de la métropole.",
+        "date_controle": "2026-12-14"
+      }
+    },
+    {
+      "id": "ms_mce_2022",
+      "profession": "endocrinologues et internistes diabétologues",
+      "offreurs": ["ms"],
+      "membres": ["autres.ms"],
+      "acte": "Majoration de consultation pour diabète compliqué ou endocrinopathie complexe (MCE)",
+      "date_effet": "2022-04-01",
+      "date_regle": "premier jour du mois suivant l’expiration du délai de six mois suivant l’approbation : date calculée",
+      "date_calculee": true,
+      "texte": "Avenant n° 9 à la convention médicale (arrêté du 22 septembre 2021, JO du 25 septembre 2021)",
+      "tarif": {
+        "valeurs": {"ancien": 16, "nouveau": 22},
+        "unite": "€",
+        "annee": 2022,
+        "statut": "officiel",
+        "source": "jo_medecins_avenant9",
+        "source_ancien": "jo_medecins_avenant6_annexe",
+        "reference": "Nouveau tarif (22) : Avenant n° 9 à la convention médicale (arrêté du 22 septembre 2021, JO du 25 septembre 2021) ; extrait sources/jorf/JORFTEXT000044097701.txt. Ancien tarif (16) : Annexe tarifaire de l’avenant n° 6 à la convention médicale (arrêté du 16 août 2018, JO du 23 août 2018) ; extrait sources/jorf/JORFTEXT000037324513.txt. Tarif de la métropole.",
+        "date_controle": "2026-12-14"
+      }
+    },
+    {
+      "id": "mk_coef8_2021",
+      "profession": "masseurs-kinésithérapeutes",
+      "offreurs": ["mk"],
+      "acte": "Dix actes de rééducation du chapitre II (titre XIV de la NGAP), coefficient de la lettre-clé AMK ou AMC",
+      "date_effet": "2021-07-01",
+      "date_regle": "date écrite dans le texte",
+      "texte": "Avenant n° 6 à la convention des masseurs-kinésithérapeutes (arrêté du 27 juin 2019, JO du 2 juillet 2019)",
+      "tarif": {
+        "valeurs": {"ancien": 7.6, "nouveau": 8},
+        "unite": "coefficient",
+        "lettre": "AMK",
+        "annee": 2021,
+        "statut": "officiel",
+        "source": "jo_kines_avenant6",
+        "reference": "Nouveau tarif (8) : Avenant n° 6 à la convention des masseurs-kinésithérapeutes (arrêté du 27 juin 2019, JO du 2 juillet 2019) ; extrait sources/jorf/JORFTEXT000038711955.txt. Ancien tarif (7,6) : Avenant n° 6 à la convention des masseurs-kinésithérapeutes (arrêté du 27 juin 2019, JO du 2 juillet 2019) ; extrait sources/jorf/JORFTEXT000038711955.txt. Tarif de la métropole.",
+        "date_controle": "2026-12-14"
+      }
+    },
+    {
+      "id": "mk_coef85_2021",
+      "profession": "masseurs-kinésithérapeutes",
+      "offreurs": ["mk"],
+      "acte": "Huit actes de rééducation du chapitre II (titre XIV de la NGAP), coefficient de la lettre-clé AMK ou AMC",
+      "date_effet": "2021-07-01",
+      "date_regle": "date écrite dans le texte",
+      "texte": "Avenant n° 6 à la convention des masseurs-kinésithérapeutes (arrêté du 27 juin 2019, JO du 2 juillet 2019)",
+      "tarif": {
+        "valeurs": {"ancien": 8.3, "nouveau": 8.5},
+        "unite": "coefficient",
+        "lettre": "AMK",
+        "annee": 2021,
+        "statut": "officiel",
+        "source": "jo_kines_avenant6",
+        "reference": "Nouveau tarif (8,5) : Avenant n° 6 à la convention des masseurs-kinésithérapeutes (arrêté du 27 juin 2019, JO du 2 juillet 2019) ; extrait sources/jorf/JORFTEXT000038711955.txt. Ancien tarif (8,3) : Avenant n° 6 à la convention des masseurs-kinésithérapeutes (arrêté du 27 juin 2019, JO du 2 juillet 2019) ; extrait sources/jorf/JORFTEXT000038711955.txt. Tarif de la métropole.",
+        "date_controle": "2026-12-14"
+      }
+    },
+    {
+      "id": "ide_ifd_2024",
+      "profession": "infirmiers",
+      "offreurs": ["ide"],
+      "acte": "Indemnité forfaitaire de déplacement (IFD)",
+      "date_effet": "2024-01",
+      "date_regle": "à l’expiration du délai de six mois suivant l’approbation (article L. 162-14-1-1 du code de la sécurité sociale) : mois calculé",
+      "date_calculee": true,
+      "texte": "Avenant n° 10 à la convention des infirmiers (arrêté du 25 juillet 2023, JO du 29 juillet 2023)",
+      "tarif": {
+        "valeurs": {"ancien": 2.5, "nouveau": 2.75},
+        "unite": "€",
+        "annee": 2024,
+        "statut": "calcule",
+        "source": "jo_infirmiers_avenant10",
+        "reference": "Nouveau tarif (2,75) : Avenant n° 10 à la convention des infirmiers (arrêté du 25 juillet 2023, JO du 29 juillet 2023) ; extrait sources/jorf/JORFTEXT000047901936.txt. Ancien tarif (2,5) : nouveau tarif divisé par 1,10, l’avenant indiquant une revalorisation de 10 %, Avenant n° 10 à la convention des infirmiers (arrêté du 25 juillet 2023, JO du 29 juillet 2023) ; extrait sources/jorf/JORFTEXT000047901936.txt. Tarif de la métropole.",
+        "date_controle": "2026-12-14",
+        "methode": "Ancien tarif : nouveau tarif divisé par 1,10, l’avenant indiquant une revalorisation de 10 %."
+      }
+    },
+    {
+      "id": "sf_ccp_2024",
+      "profession": "sages-femmes",
+      "offreurs": ["sage_femmes"],
+      "acte": "Consultation de santé sexuelle, de contraception et de prévention (CCP)",
+      "date_effet": "2024-02",
+      "date_regle": "à l’expiration du délai de six mois suivant l’approbation (article L. 162-14-1-1 du code de la sécurité sociale) : mois calculé",
+      "date_calculee": true,
+      "texte": "Avenant n° 7 à la convention des sages-femmes (arrêté du 23 août 2023, JO du 25 août 2023)",
+      "drom": "outre-mer : 57,00 €",
+      "tarif": {
+        "valeurs": {"ancien": 46, "nouveau": 47.5},
+        "unite": "€",
+        "annee": 2024,
+        "statut": "officiel",
+        "source": "jo_sages_femmes_avenant7",
+        "reference": "Nouveau tarif (47,5) : Avenant n° 7 à la convention des sages-femmes (arrêté du 23 août 2023, JO du 25 août 2023) ; extrait sources/jorf/JORFTEXT000047996109.txt. Ancien tarif (46) : Avenant n° 7 à la convention des sages-femmes (arrêté du 23 août 2023, JO du 25 août 2023) ; extrait sources/jorf/JORFTEXT000047996109.txt. Tarif de la métropole.",
+        "date_controle": "2026-12-14"
+      }
+    },
+    {
+      "id": "sf_sfsp_2025",
+      "profession": "sages-femmes",
+      "offreurs": ["sage_femmes"],
+      "acte": "Actes en SF et en SP (valeur de la lettre-clé)",
+      "date_effet": "2025-01-01",
+      "date_regle": "date écrite dans le texte",
+      "texte": "Avenant n° 7 à la convention des sages-femmes (arrêté du 23 août 2023, JO du 25 août 2023)",
+      "tarif": {
+        "valeurs": {"ancien": 3.1, "nouveau": 3.2},
+        "unite": "€",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "jo_sages_femmes_avenant7",
+        "reference": "Nouveau tarif (3,2) : Avenant n° 7 à la convention des sages-femmes (arrêté du 23 août 2023, JO du 25 août 2023) ; extrait sources/jorf/JORFTEXT000047996109.txt. Ancien tarif (3,1) : Avenant n° 7 à la convention des sages-femmes (arrêté du 23 août 2023, JO du 25 août 2023) ; extrait sources/jorf/JORFTEXT000047996109.txt. Tarif de la métropole.",
+        "date_controle": "2026-12-14"
+      }
+    },
+    {
+      "id": "orthoptie_1_2024",
+      "profession": "orthoptistes",
+      "offreurs": ["autres_ps"],
+      "acte": "Rééducation d’une déficience visuelle, environ 30 min, plus de 16 ans (coefficient de la lettre-clé AMY)",
+      "date_effet": "2024-01",
+      "date_regle": "à l’expiration du délai de six mois suivant l’approbation (article L. 162-14-1-1 du code de la sécurité sociale), après modification de la nomenclature : mois au plus tôt, calculé",
+      "date_calculee": true,
+      "au_plus_tot": true,
+      "texte": "Avenant n° 16 à la convention des orthoptistes (arrêté du 12 juillet 2023, JO du 19 juillet 2023)",
+      "tarif": {
+        "valeurs": {"ancien": 18, "nouveau": 19.2},
+        "unite": "coefficient",
+        "lettre": "AMY",
+        "annee": 2024,
+        "statut": "officiel",
+        "source": "jo_orthoptistes_avenant16",
+        "reference": "Nouveau tarif (19,2) : Avenant n° 16 à la convention des orthoptistes (arrêté du 12 juillet 2023, JO du 19 juillet 2023) ; extrait sources/jorf/JORFTEXT000047858563.txt. Ancien tarif (18) : Avenant n° 16 à la convention des orthoptistes (arrêté du 12 juillet 2023, JO du 19 juillet 2023) ; extrait sources/jorf/JORFTEXT000047858563.txt. Tarif de la métropole.",
+        "date_controle": "2026-12-14"
+      }
+    },
+    {
+      "id": "orthoptie_2_2024",
+      "profession": "orthoptistes",
+      "offreurs": ["autres_ps"],
+      "acte": "Rééducation d’une déficience visuelle, environ 30 min, 16 ans et moins (coefficient de la lettre-clé AMY)",
+      "date_effet": "2024-01",
+      "date_regle": "à l’expiration du délai de six mois suivant l’approbation (article L. 162-14-1-1 du code de la sécurité sociale), après modification de la nomenclature : mois au plus tôt, calculé",
+      "date_calculee": true,
+      "au_plus_tot": true,
+      "texte": "Avenant n° 16 à la convention des orthoptistes (arrêté du 12 juillet 2023, JO du 19 juillet 2023)",
+      "tarif": {
+        "valeurs": {"ancien": 12, "nouveau": 13.2},
+        "unite": "coefficient",
+        "lettre": "AMY",
+        "annee": 2024,
+        "statut": "officiel",
+        "source": "jo_orthoptistes_avenant16",
+        "reference": "Nouveau tarif (13,2) : Avenant n° 16 à la convention des orthoptistes (arrêté du 12 juillet 2023, JO du 19 juillet 2023) ; extrait sources/jorf/JORFTEXT000047858563.txt. Ancien tarif (12) : Avenant n° 16 à la convention des orthoptistes (arrêté du 12 juillet 2023, JO du 19 juillet 2023) ; extrait sources/jorf/JORFTEXT000047858563.txt. Tarif de la métropole.",
+        "date_controle": "2026-12-14"
+      }
+    },
+    {
+      "id": "orthoptie_3_2024",
+      "profession": "orthoptistes",
+      "offreurs": ["autres_ps"],
+      "acte": "Traitement de l’amblyopie, par séance (coefficient de la lettre-clé AMY)",
+      "date_effet": "2024-01",
+      "date_regle": "à l’expiration du délai de six mois suivant l’approbation (article L. 162-14-1-1 du code de la sécurité sociale), après modification de la nomenclature : mois au plus tôt, calculé",
+      "date_calculee": true,
+      "au_plus_tot": true,
+      "texte": "Avenant n° 16 à la convention des orthoptistes (arrêté du 12 juillet 2023, JO du 19 juillet 2023)",
+      "tarif": {
+        "valeurs": {"ancien": 5.8, "nouveau": 7},
+        "unite": "coefficient",
+        "lettre": "AMY",
+        "annee": 2024,
+        "statut": "officiel",
+        "source": "jo_orthoptistes_avenant16",
+        "reference": "Nouveau tarif (7) : Avenant n° 16 à la convention des orthoptistes (arrêté du 12 juillet 2023, JO du 19 juillet 2023) ; extrait sources/jorf/JORFTEXT000047858563.txt. Ancien tarif (5,8) : Avenant n° 16 à la convention des orthoptistes (arrêté du 12 juillet 2023, JO du 19 juillet 2023) ; extrait sources/jorf/JORFTEXT000047858563.txt. Tarif de la métropole.",
+        "date_controle": "2026-12-14"
+      }
+    },
+    {
+      "id": "orthoptie_4_2024",
+      "profession": "orthoptistes",
+      "offreurs": ["autres_ps"],
+      "acte": "Traitement du strabisme, par séance (coefficient de la lettre-clé AMY)",
+      "date_effet": "2024-01",
+      "date_regle": "à l’expiration du délai de six mois suivant l’approbation (article L. 162-14-1-1 du code de la sécurité sociale), après modification de la nomenclature : mois au plus tôt, calculé",
+      "date_calculee": true,
+      "au_plus_tot": true,
+      "texte": "Avenant n° 16 à la convention des orthoptistes (arrêté du 12 juillet 2023, JO du 19 juillet 2023)",
+      "tarif": {
+        "valeurs": {"ancien": 6.5, "nouveau": 7.7},
+        "unite": "coefficient",
+        "lettre": "AMY",
+        "annee": 2024,
+        "statut": "officiel",
+        "source": "jo_orthoptistes_avenant16",
+        "reference": "Nouveau tarif (7,7) : Avenant n° 16 à la convention des orthoptistes (arrêté du 12 juillet 2023, JO du 19 juillet 2023) ; extrait sources/jorf/JORFTEXT000047858563.txt. Ancien tarif (6,5) : Avenant n° 16 à la convention des orthoptistes (arrêté du 12 juillet 2023, JO du 19 juillet 2023) ; extrait sources/jorf/JORFTEXT000047858563.txt. Tarif de la métropole.",
+        "date_controle": "2026-12-14"
+      }
+    },
+    {
+      "id": "transports_vsl_forfait_2023",
+      "profession": "transporteurs sanitaires",
+      "offreurs": ["transports"],
+      "acte": "VSL : forfait départemental, zone A (Île-de-France)",
+      "date_effet": "2023-11",
+      "date_regle": "au 1er novembre 2023 ou, si elle est postérieure, à l’expiration du délai de six mois suivant l’approbation (texte) : mois calculé",
+      "date_calculee": true,
+      "texte": "Avenant n° 11 à la convention des transporteurs sanitaires (arrêté du 3 mai 2023, JO du 6 mai 2023)",
+      "note": "tarif des entreprises sans géolocalisation certifiée ; la revalorisation conditionnelle prévue au 1er janvier 2025 n’est pas retenue",
+      "tarif": {
+        "valeurs": {"ancien": 13.85, "nouveau": 14.33},
+        "unite": "€",
+        "annee": 2023,
+        "statut": "officiel",
+        "source": "jo_transports_avenant11",
+        "source_ancien": "jo_transports_avenant10",
+        "reference": "Nouveau tarif (14,33) : Avenant n° 11 à la convention des transporteurs sanitaires (arrêté du 3 mai 2023, JO du 6 mai 2023) ; extrait sources/jorf/JORFTEXT000047524277.txt. Ancien tarif (13,85) : Avenant n° 10 à la convention des transporteurs sanitaires (arrêté du 26 février 2021, JO du 7 mars 2021) ; extrait sources/jorf/JORFTEXT000043221335.txt. Tarif de la métropole.",
+        "date_controle": "2026-12-14"
+      }
+    },
+    {
+      "id": "transports_vsl_km_2023",
+      "profession": "transporteurs sanitaires",
+      "offreurs": ["transports"],
+      "acte": "VSL : tarif kilométrique",
+      "date_effet": "2023-11",
+      "date_regle": "au 1er novembre 2023 ou, si elle est postérieure, à l’expiration du délai de six mois suivant l’approbation (texte) : mois calculé",
+      "date_calculee": true,
+      "texte": "Avenant n° 11 à la convention des transporteurs sanitaires (arrêté du 3 mai 2023, JO du 6 mai 2023)",
+      "note": "tarif des entreprises sans géolocalisation certifiée ; la revalorisation conditionnelle prévue au 1er janvier 2025 n’est pas retenue",
+      "tarif": {
+        "valeurs": {"ancien": 1.02, "nouveau": 1.07},
+        "unite": "€",
+        "annee": 2023,
+        "statut": "officiel",
+        "source": "jo_transports_avenant11",
+        "source_ancien": "jo_transports_avenant10",
+        "reference": "Nouveau tarif (1,07) : Avenant n° 11 à la convention des transporteurs sanitaires (arrêté du 3 mai 2023, JO du 6 mai 2023) ; extrait sources/jorf/JORFTEXT000047524277.txt. Ancien tarif (1,02) : Avenant n° 10 à la convention des transporteurs sanitaires (arrêté du 26 février 2021, JO du 7 mars 2021) ; extrait sources/jorf/JORFTEXT000043221335.txt. Tarif de la métropole.",
+        "date_controle": "2026-12-14"
+      }
+    },
+    {
+      "id": "transports_amb_forfait_2023",
+      "profession": "transporteurs sanitaires",
+      "offreurs": ["transports"],
+      "acte": "Ambulance : forfait départemental",
+      "date_effet": "2023-11",
+      "date_regle": "au 1er novembre 2023 ou, si elle est postérieure, à l’expiration du délai de six mois suivant l’approbation (texte) : mois calculé",
+      "date_calculee": true,
+      "texte": "Avenant n° 11 à la convention des transporteurs sanitaires (arrêté du 3 mai 2023, JO du 6 mai 2023)",
+      "note": "tarif des entreprises sans géolocalisation certifiée ; la revalorisation conditionnelle prévue au 1er janvier 2025 n’est pas retenue",
+      "tarif": {
+        "valeurs": {"ancien": 52.05, "nouveau": 52.41},
+        "unite": "€",
+        "annee": 2023,
+        "statut": "officiel",
+        "source": "jo_transports_avenant11",
+        "source_ancien": "jo_transports_avenant10",
+        "reference": "Nouveau tarif (52,41) : Avenant n° 11 à la convention des transporteurs sanitaires (arrêté du 3 mai 2023, JO du 6 mai 2023) ; extrait sources/jorf/JORFTEXT000047524277.txt. Ancien tarif (52,05) : Avenant n° 10 à la convention des transporteurs sanitaires (arrêté du 26 février 2021, JO du 7 mars 2021) ; extrait sources/jorf/JORFTEXT000043221335.txt. Tarif de la métropole.",
+        "date_controle": "2026-12-14"
+      }
+    },
+    {
+      "id": "transports_amb_pec_2023",
+      "profession": "transporteurs sanitaires",
+      "offreurs": ["transports"],
+      "acte": "Ambulance : prise en charge",
+      "date_effet": "2023-11",
+      "date_regle": "au 1er novembre 2023 ou, si elle est postérieure, à l’expiration du délai de six mois suivant l’approbation (texte) : mois calculé",
+      "date_calculee": true,
+      "texte": "Avenant n° 11 à la convention des transporteurs sanitaires (arrêté du 3 mai 2023, JO du 6 mai 2023)",
+      "note": "tarif des entreprises sans géolocalisation certifiée ; la revalorisation conditionnelle prévue au 1er janvier 2025 n’est pas retenue",
+      "tarif": {
+        "valeurs": {"ancien": 65.05, "nouveau": 65.51},
+        "unite": "€",
+        "annee": 2023,
+        "statut": "officiel",
+        "source": "jo_transports_avenant11",
+        "source_ancien": "jo_transports_avenant10",
+        "reference": "Nouveau tarif (65,51) : Avenant n° 11 à la convention des transporteurs sanitaires (arrêté du 3 mai 2023, JO du 6 mai 2023) ; extrait sources/jorf/JORFTEXT000047524277.txt. Ancien tarif (65,05) : Avenant n° 10 à la convention des transporteurs sanitaires (arrêté du 26 février 2021, JO du 7 mars 2021) ; extrait sources/jorf/JORFTEXT000043221335.txt. Tarif de la métropole.",
+        "date_controle": "2026-12-14"
+      }
+    },
+    {
+      "id": "transports_amb_km_2023",
+      "profession": "transporteurs sanitaires",
+      "offreurs": ["transports"],
+      "acte": "Ambulance : tarif kilométrique",
+      "date_effet": "2023-11",
+      "date_regle": "au 1er novembre 2023 ou, si elle est postérieure, à l’expiration du délai de six mois suivant l’approbation (texte) : mois calculé",
+      "date_calculee": true,
+      "texte": "Avenant n° 11 à la convention des transporteurs sanitaires (arrêté du 3 mai 2023, JO du 6 mai 2023)",
+      "note": "tarif des entreprises sans géolocalisation certifiée ; la revalorisation conditionnelle prévue au 1er janvier 2025 n’est pas retenue",
+      "tarif": {
+        "valeurs": {"ancien": 2.32, "nouveau": 2.44},
+        "unite": "€",
+        "annee": 2023,
+        "statut": "officiel",
+        "source": "jo_transports_avenant11",
+        "source_ancien": "jo_transports_avenant10",
+        "reference": "Nouveau tarif (2,44) : Avenant n° 11 à la convention des transporteurs sanitaires (arrêté du 3 mai 2023, JO du 6 mai 2023) ; extrait sources/jorf/JORFTEXT000047524277.txt. Ancien tarif (2,32) : Avenant n° 10 à la convention des transporteurs sanitaires (arrêté du 26 février 2021, JO du 7 mars 2021) ; extrait sources/jorf/JORFTEXT000043221335.txt. Tarif de la métropole.",
+        "date_controle": "2026-12-14"
+      }
+    },
+    {
+      "id": "pharma_hd_age_2026",
+      "profession": "pharmaciens titulaires d’officine",
+      "offreurs": ["pharmacies"],
+      "acte": "Honoraire à l’ordonnance pour les enfants de moins de 3 ans et les patients de plus de 70 ans (TTC)",
+      "date_effet": "2026-01-01",
+      "date_regle": "date écrite dans le texte ; mesure programmée, texte publié",
+      "texte": "Avenant n° 1 à la convention des pharmaciens titulaires d’officine (arrêté du 5 juillet 2024, JO du 7 juillet 2024)",
+      "drom": "outre-mer : majoré selon le département",
+      "tarif": {
+        "valeurs": {"ancien": 1.58, "nouveau": 1.68},
+        "unite": "€",
+        "annee": 2026,
+        "statut": "officiel",
+        "source": "jo_pharmaciens_avenant1",
+        "reference": "Nouveau tarif (1,68) : Avenant n° 1 à la convention des pharmaciens titulaires d’officine (arrêté du 5 juillet 2024, JO du 7 juillet 2024) ; extrait sources/jorf/JORFTEXT000049892219.txt. Ancien tarif (1,58) : Avenant n° 1 à la convention des pharmaciens titulaires d’officine (arrêté du 5 juillet 2024, JO du 7 juillet 2024) ; extrait sources/jorf/JORFTEXT000049892219.txt. Tarif de la métropole.",
+        "date_controle": "2026-12-14"
+      }
+    }
+  ]
 }

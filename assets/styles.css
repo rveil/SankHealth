@@ -1007,3 +1007,9 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
   .hf-revalorisation-date { grid-column: 1 / -1; }
   .hf-revalorisations-liste .hf-perspective-note { grid-column: 1 / -1; }
 }
+/* impression de la fiche (version 0.67.0) : la rubrique des revalorisations n'est
+   pas imprimée, la fiche tenant sur deux pages A4 au plus ; les marques des courbes
+   restent */
+@media print {
+  .hf-revalorisations { display: none; }
+}
