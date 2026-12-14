@@ -30,7 +30,8 @@ export const REPERES = {
   partager: { sel: '.hf-menu-bouton' },
   // parcours des fonctionnalités (version 0.56.0)
   'explorer-bouton': { sel: '.hf-explorer-bouton' },
-  'parcours-bouton': { sel: '.hf-parcours-bouton' },
+  'demo-bouton': { sel: '.hf-demo-bouton' },
+  'thematiques-bouton': { sel: '.hf-thematiques-bouton' },
   croissance: { sel: '.hf-panneau [data-bloc="croissance"] .hf-periode', ouvre: 'fiche' },
   tableau: { dans: '.hf-outils', bouton: 'Tableau des flux' },
   'info-reste': { sel: '[data-tuile="reste_a_charge"]' },

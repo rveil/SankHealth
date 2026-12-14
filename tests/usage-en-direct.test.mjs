@@ -448,7 +448,8 @@ test('page d’arrivée : un seul écran, volet replié, étiquettes, menu, lég
         assert.equal(await debordement(page), 0);
         // 22 commandes jusqu'à la version 0.46.0, plus les six boutons « i » des tuiles du bandeau
         // (fenêtres explicatives, décision de l'auteur du 11 décembre 2026, version 0.47.0)
-        assert.ok(m.commandes <= 28, `${m.commandes} commandes visibles à l’arrivée`);
+        // 29 depuis la version 0.69.0 (boutons « Démo » et « Thématiques » à la place de « Parcours » ; « Vidéo » en ajoutera un)
+        assert.ok(m.commandes <= 29, `${m.commandes} commandes visibles à l’arrivée`);
         await contexte.close();
       });
     }
@@ -483,7 +484,7 @@ test('page d’arrivée : un seul écran, volet replié, étiquettes, menu, lég
     const visible = nom => page.getByRole('button', { name: nom, exact: true }).isVisible();
 
     await t.test('toujours visibles : périmètre, année, Explorer, Démo ; repliés : réglages et filtres', async () => {
-      for (const nom of ['CSBM', 'ONDAM', 'DCSi', String(DEF), 'Explorer', 'Parcours', 'Tableau des flux', 'Partager']) assert.ok(await visible(nom), nom);
+      for (const nom of ['CSBM', 'ONDAM', 'DCSi', String(DEF), 'Démo', 'Explorer', 'Thématiques', 'Tableau des flux', 'Partager']) assert.ok(await visible(nom), nom);
       for (const nom of ['Amont', 'Financeurs', 'Ménages', 'Salaires', 'Éditorial', 'Copier le lien']) assert.ok(!(await visible(nom)), nom + ' replié');
       assert.ok(!(await page.getByLabel('Profession', { exact: true }).isVisible()));
       const replier = page.getByRole('button', { name: /^Affichage/ }), filtrer = page.getByRole('button', { name: /^Filtres/ });

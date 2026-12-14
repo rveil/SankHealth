@@ -193,7 +193,7 @@ export class Explorer extends Component {
     const ligne = p => html`<li key=${p.id} class="hf-explorer-ligne question">
       <button type="button" data-question=${p.id} onClick=${() => allerEtape(app, p, 0)}><span class="nom">${p.titre}</span><span class="type">${p.resume}</span></button>
     </li>`;
-    return [html`<p key="note" class="hf-perspective-note" id="hf-ex-questions">Chaque question ouvre la vue qui y répond, avec une courte lecture. Une phrase tapée dans l’onglet « Rechercher » (« qui finance les hôpitaux publics ? ») retrouve la question et sa réponse. Les parcours de plusieurs vues sont proposés par le bouton « Parcours ».</p>`,
+    return [html`<p key="note" class="hf-perspective-note" id="hf-ex-questions">Chaque question ouvre la vue qui y répond, avec une courte lecture. Une phrase tapée dans l’onglet « Rechercher » (« qui finance les hôpitaux publics ? ») retrouve la question et sa réponse. Les parcours de plusieurs vues sont proposés par les boutons « Démo » et « Thématiques ».</p>`,
       ...groupes.map(g => html`<section key=${g.id} class="hf-explorer-section" aria-labelledby=${'hf-ex-theme-' + g.id}>
         <h3 id=${'hf-ex-theme-' + g.id}>${g.libelle}</h3>
         <ul class="hf-explorer-liste">${g.qs.map(ligne)}</ul>

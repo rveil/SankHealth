@@ -1,5 +1,6 @@
 // Lectures guidées : la démo générale et les parcours thématiques (plusieurs
-// étapes, proposés par le bouton « Parcours » depuis la version 0.56.0), et
+// étapes : la démo par le bouton « Démo », les parcours par « Thématiques »
+// depuis la version 0.69.0), et
 // les questions d'« Explorer » (une étape). La carte de lecture n'est pas
 // modale : le diagramme reste visible et manipulable. Une lecture dont les
 // étapes désignent une commande (« cible » : la démo, le parcours des
@@ -51,7 +52,7 @@ export function allerEtape(app, parcours, i) {
   app.setState({ ...e, ...(avecReperes(parcours) ? ouverturesDeLEtat(app.props.donnees, e) : { menuPartager: false }), repereSuite: false, hoverNode: null, yOver: {}, z: 1, px: 0, py: 0 });
 }
 // Lance une lecture de plusieurs étapes (démo générale ou parcours) depuis la
-// fenêtre « Parcours ».
+// bouton « Démo » ou de la fenêtre « Thématiques ».
 export function lancerLecture(app, p) {
   if (!p) return;
   // volets dans l'état où le lecteur les avait laissés : la lecture les ouvre et les referme, puis les rend
@@ -72,14 +73,15 @@ export function avancer(app, pas) {
 // Quitter la lecture en cours (bouton « × », « Terminer », Échap). Quitter la
 // démo (ou un parcours à repères) referme ce qu'elle a ouvert (fenêtre, menu)
 // et rend les volets comme ils étaient ; une question ou un autre parcours
-// laisse la vue affichée. Le focus revient au bouton « Parcours », qui a lancé
+// laisse la vue affichée. Le focus revient au bouton (« Démo » ou « Thématiques ») qui a lancé
 // la lecture (version 0.48.0).
 export function quitterLecture(app) {
   const p = lectureCourante(app);
   const demo = avecReperes(p);
   app.setState({ parcours: null, etape: 0, ...(!demo ? {} : { panneau: null, menuPartager: false, ...(app.voletsAvantDemo || { voletAffichage: false, voletFiltres: false }) }) },
     () => {
-      const ou = p && p.type !== 'question' ? '.hf-parcours-bouton' : null;
+      // le bouton qui a lancé la lecture : « Démo » ou « Thématiques » (version 0.69.0)
+      const ou = !p || p.type === 'question' ? null : p.type === 'demo' ? '.hf-demo-bouton' : '.hf-thematiques-bouton';
       const bouton = ou && document.querySelector(ou);
       const actif = document.activeElement;
       if (bouton && (!actif || actif === document.body || actif.closest('.hf-carte-parcours') || !actif.isConnected)) bouton.focus();
@@ -118,14 +120,13 @@ export function CarteParcours({ app }) {
   </section>`;
 }
 
-// Fenêtre « Parcours » (version 0.56.0) : choix de la démo générale, mise en
-// avant, ou d'un parcours thématique. Chaque ligne lance la lecture à sa
-// première étape ; la fenêtre se ferme (la fenêtre ouverte est celle de
-// l'étape).
+// Fenêtre « Thématiques » (version 0.56.0 sous le nom « Parcours » ; depuis la
+// version 0.69.0, la démo générale a son propre bouton et n'y figure plus) :
+// choix d'un parcours thématique. Chaque ligne lance la lecture à sa première
+// étape ; la fenêtre se ferme (la fenêtre ouverte est celle de l'étape).
 export function FenetreParcours({ app, fermer }) {
-  const liste = lectures(app).filter(p => p.type !== 'question');
-  const demo = liste.find(p => p.type === 'demo'), autres = liste.filter(p => p.type !== 'demo');
-  const ligne = (p, classe = '') => html`<li key=${p.id} class=${'hf-parcours-ligne' + classe}>
+  const liste = lectures(app).filter(p => p.type === 'parcours');
+  const ligne = p => html`<li key=${p.id} class="hf-parcours-ligne">
     <button type="button" data-parcours=${p.id} onClick=${() => lancerLecture(app, p)}>
       <span class="nom">${p.titre}</span><span class="etapes">${p.etapes.length} étapes</span>
       <span class="resume">${p.resume}</span>
@@ -136,16 +137,14 @@ export function FenetreParcours({ app, fermer }) {
       <div class="tete-ligne">
         <div>
           <div class="nature"><span class="type">Lectures guidées · ${app.state.year}</span></div>
-          <h2 id="hf-parcours-titre">Parcours</h2>
+          <h2 id="hf-parcours-titre">Parcours thématiques</h2>
         </div>
-        <button type="button" class="hf-fermer" onClick=${fermer} aria-label="Fermer la fenêtre « Parcours »">×</button>
+        <button type="button" class="hf-fermer" onClick=${fermer} aria-label="Fermer la fenêtre « Parcours thématiques »">×</button>
       </div>
-      <p class="hf-perspective-note">Quelques vues commentées, de l’une à l’autre ; la carte de lecture se range à côté du diagramme, qui reste utilisable. Les flèches du clavier changent d’étape.</p>
+      <p class="hf-perspective-note">Quelques vues commentées sur un sujet, de l’une à l’autre ; la carte de lecture se range à côté du diagramme, qui reste utilisable. Les flèches du clavier changent d’étape. La démo générale a son bouton, « Démo ».</p>
     </div>
     <div class="corps">
-      ${demo ? html`<ul class="hf-parcours-liste" aria-label="Démo">${ligne(demo, ' demo')}</ul>` : null}
-      ${autres.length ? html`<h3 class="hf-parcours-rubrique" id="hf-parcours-themes">Parcours thématiques</h3>
-        <ul class="hf-parcours-liste" aria-labelledby="hf-parcours-themes">${autres.map(p => ligne(p))}</ul>` : null}
+      <ul class="hf-parcours-liste" aria-labelledby="hf-parcours-titre">${liste.map(ligne)}</ul>
     </div>
   <//>`;
 }
