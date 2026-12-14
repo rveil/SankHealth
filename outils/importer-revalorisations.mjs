@@ -39,6 +39,7 @@ export const TEXTES = {
   jo_medecins_avenant6_annexe: { extrait: 'sources/jorf/JORFTEXT000037324513.txt', jorf: 'JORFTEXT000037324513', intitule: 'Annexe tarifaire de l’avenant n° 6 à la convention médicale (arrêté du 16 août 2018, JO du 23 août 2018)', publication: '2018-08-23' },
   jo_kines_avenant6: { extrait: 'sources/jorf/JORFTEXT000038711955.txt', jorf: 'JORFTEXT000038711955', intitule: 'Avenant n° 6 à la convention des masseurs-kinésithérapeutes (arrêté du 27 juin 2019, JO du 2 juillet 2019)', publication: '2019-07-02' },
   jo_infirmiers_avenant10: { extrait: 'sources/jorf/JORFTEXT000047901936.txt', jorf: 'JORFTEXT000047901936', intitule: 'Avenant n° 10 à la convention des infirmiers (arrêté du 25 juillet 2023, JO du 29 juillet 2023)', publication: '2023-07-29' },
+  jo_infirmiers_avenant11: { extrait: 'sources/jorf/JORFTEXT000054037411.txt', jorf: 'JORFTEXT000054037411', intitule: 'Avenant n° 11 à la convention des infirmiers (arrêté du 5 mai 2026, JO du 6 mai 2026)', publication: '2026-05-06' },
   jo_sages_femmes_avenant7: { extrait: 'sources/jorf/JORFTEXT000047996109.txt', jorf: 'JORFTEXT000047996109', intitule: 'Avenant n° 7 à la convention des sages-femmes (arrêté du 23 août 2023, JO du 25 août 2023)', publication: '2023-08-25' },
   jo_orthoptistes_avenant16: { extrait: 'sources/jorf/JORFTEXT000047858563.txt', jorf: 'JORFTEXT000047858563', intitule: 'Avenant n° 16 à la convention des orthoptistes (arrêté du 12 juillet 2023, JO du 19 juillet 2023)', publication: '2023-07-19' },
   jo_transports_avenant10: { extrait: 'sources/jorf/JORFTEXT000043221335.txt', jorf: 'JORFTEXT000043221335', intitule: 'Avenant n° 10 à la convention des transporteurs sanitaires (arrêté du 26 février 2021, JO du 7 mars 2021)', publication: '2021-03-07' },
@@ -79,6 +80,10 @@ export const MESURES = [
   { id: 'ide_ifd_2024', profession: 'infirmiers', offreurs: ['ide'], acte: 'Indemnité forfaitaire de déplacement (IFD)', unite: '€',
     ancien: v(2.5, 'jo_infirmiers_avenant10', 'revalorisés de 10 %'), nouveau: v(2.75, 'jo_infirmiers_avenant10', 'IFD \\| 2,75'), ancienCalcule: 'nouveau tarif divisé par 1,10, l’avenant indiquant une revalorisation de 10 %',
     date: '2024-01', regle: `${DELAI} : mois calculé`, calculee: true, texte: 'jo_infirmiers_avenant10', source: 'jo_infirmiers_avenant10' },
+  { id: 'ide_ami_amx_2026', profession: 'infirmiers', offreurs: ['ide'], acte: 'Actes infirmiers AMI et AMX (valeur de la lettre clé)', unite: '€', drom: 'outre-mer et Mayotte : 3,30 € → 3,51 €',
+    ancien: v(3.15, 'jo_infirmiers_avenant11', 'AMI \\| 3,15 \\| 3,30 \\| AMX \\| 3,15 \\| 3,30'), nouveau: v(3.35, 'jo_infirmiers_avenant11', 'AMI \\| 3,35 \\| 3,51 \\| AMX \\| 3,35 \\| 3,51'),
+    date: '2026-11', regle: `${DELAI}, après modification de la nomenclature : mois au plus tôt, calculé ; mesure programmée, texte publié`, calculee: true, auPlusTot: true,
+    note: 'seconde étape prévue par le même avenant au 1er novembre 2027 (3,45 € en métropole), non retenue', texte: 'jo_infirmiers_avenant11', source: 'jo_infirmiers_avenant11' },
   // ---- Sages-femmes ----
   { id: 'sf_ccp_2024', profession: 'sages-femmes', offreurs: ['sage_femmes'], acte: 'Consultation de santé sexuelle, de contraception et de prévention (CCP)', unite: '€', drom: 'outre-mer : 57,00 €',
     ancien: v(46, 'jo_sages_femmes_avenant7', '« 46 euros » sont remplacés par les mots : « 47,50 euros »'), nouveau: v(47.5, 'jo_sages_femmes_avenant7', 'CCP \\| 47,50 \\| 57,00'),
