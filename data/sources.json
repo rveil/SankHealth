@@ -1426,6 +1426,33 @@
       "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000047978006",
       "date_consultation": "2026-12-14",
       "note": "Lu dans le stock ouvert du Journal officiel diffusé par la DILA (echanges.dila.gouv.fr, archive Freemium_jorf_global_20261108-140000.tar.gz, SHA-256 6e09df4105f15b62ff363c74c39637e1c9007a801aa8cca2f4bbeddb27edeb1a), Légifrance refusant les accès automatiques : texte assemblé de l’arrêté (version et articles, JORFTEXT000047978006) conservé dans sources/jorf/JORFTEXT000047978006.txt (voir sources/jorf/LISEZMOI.md)."
+    },
+    "jo_medecins_reglement_2023": {
+      "libelle": "Journal officiel — Règlement arbitral des médecins (arrêté du 28 avril 2023, JO du 30 avril 2023)",
+      "organisme": "Journal officiel de la République française (DILA)",
+      "titre": "Règlement arbitral des médecins (arrêté du 28 avril 2023, JO du 30 avril 2023)",
+      "edition": "JO du 30/04/2023",
+      "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000047507132",
+      "date_consultation": "2026-12-14",
+      "note": "Annexes publiées en image dans le texte HTML du Journal officiel et absentes du stock ouvert de la DILA : lues dans l’extrait authentifié du Journal officiel (PDF joe_20230430_0102_0016.pdf, SHA-256 da8c613250401090ca5656174e6ce5e3b88765a73942dfd67f7717068acfe008), fourni par l’auteur ; couche texte des pages utiles conservée dans sources/jorf/joe_20230430_0102_0016-extrait.txt, avec le numéro de page du PDF (voir sources/jorf/LISEZMOI.md)."
+    },
+    "jo_medecins_convention_2024": {
+      "libelle": "Journal officiel — Convention médicale du 4 juin 2024 (arrêté du 20 juin 2024, JO du 21 juin 2024)",
+      "organisme": "Journal officiel de la République française (DILA)",
+      "titre": "Convention médicale du 4 juin 2024 (arrêté du 20 juin 2024, JO du 21 juin 2024)",
+      "edition": "JO du 21/06/2024",
+      "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049757919",
+      "date_consultation": "2026-12-14",
+      "note": "Annexes publiées en image dans le texte HTML du Journal officiel et absentes du stock ouvert de la DILA : lues dans l’extrait authentifié du Journal officiel (PDF joe_20240621_0145_0022.pdf, SHA-256 47567258492240e6187d0928eb3daa7f500cfcc771ff09a8062e7555e212d6bf), fourni par l’auteur ; couche texte des pages utiles conservée dans sources/jorf/joe_20240621_0145_0022-extrait.txt, avec le numéro de page du PDF (voir sources/jorf/LISEZMOI.md)."
+    },
+    "jo_dentistes_convention_2023": {
+      "libelle": "Journal officiel — Convention des chirurgiens-dentistes du 21 juillet 2023 (arrêté du 23 août 2023, JO du 25 août 2023)",
+      "organisme": "Journal officiel de la République française (DILA)",
+      "titre": "Convention des chirurgiens-dentistes du 21 juillet 2023 (arrêté du 23 août 2023, JO du 25 août 2023)",
+      "edition": "JO du 25/08/2023",
+      "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000047996103",
+      "date_consultation": "2026-12-14",
+      "note": "Annexes publiées en image dans le texte HTML du Journal officiel et absentes du stock ouvert de la DILA : lues dans l’extrait authentifié du Journal officiel (PDF joe_20230825_0196_0030.pdf, SHA-256 477b71e81ae44d94d551356ac195ae2c04688b9b698fd5cda1c14a11237ce6db), fourni par l’auteur ; couche texte des pages utiles conservée dans sources/jorf/joe_20230825_0196_0030-extrait.txt, avec le numéro de page du PDF (voir sources/jorf/LISEZMOI.md)."
     }
   }
 }

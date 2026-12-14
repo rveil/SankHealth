@@ -7,15 +7,71 @@
       "offreurs": ["mg"],
       "acte": "Consultation de référence du généraliste (G)",
       "date_effet": "2023-11-01",
-      "date_regle": "date écrite dans la source",
-      "texte": "Règlement arbitral approuvé par arrêté du 28 avril 2023 (JO du 30 avril 2023) ; tarif cité par la Commission des comptes de la sécurité sociale, l’annexe du règlement n’étant publiée qu’en image au Journal officiel",
+      "date_regle": "date écrite dans le texte : 1er novembre 2023, ou échéance du délai de six mois s’il est postérieur",
+      "texte": "Règlement arbitral des médecins (arrêté du 28 avril 2023, JO du 30 avril 2023)",
       "tarif": {
         "valeurs": {"ancien": 25, "nouveau": 26.5},
         "unite": "€",
         "annee": 2023,
+        "statut": "calcule",
+        "source": "jo_medecins_reglement_2023",
+        "reference": "Nouveau tarif (26,5) : consultation C (23 €) et majoration MMG portée à 3,50 € (annexe 1, article 2), Règlement arbitral des médecins (arrêté du 28 avril 2023, JO du 30 avril 2023) ; extrait sources/jorf/joe_20230430_0102_0016-extrait.txt, page 27 du PDF. Ancien tarif (25) : consultation C (23 €) et majoration MMG (2 €) de l’annexe 1, article 1, Règlement arbitral des médecins (arrêté du 28 avril 2023, JO du 30 avril 2023) ; extrait sources/jorf/joe_20230430_0102_0016-extrait.txt, page 18 du PDF. Tarif de la métropole.",
+        "date_controle": "2026-12-14",
+        "methode": "Ancien tarif : consultation C (23 €) et majoration MMG (2 €) de l’annexe 1, article 1. Nouveau tarif : consultation C (23 €) et majoration MMG portée à 3,50 € (annexe 1, article 2)."
+      }
+    },
+    {
+      "id": "ms_mpc_2023",
+      "profession": "médecins spécialistes",
+      "offreurs": ["ms"],
+      "acte": "Majoration MPC de la consultation des spécialistes (CS)",
+      "date_effet": "2023-11-01",
+      "date_regle": "date écrite dans le texte : 1er novembre 2023, ou échéance du délai de six mois s’il est postérieur",
+      "texte": "Règlement arbitral des médecins (arrêté du 28 avril 2023, JO du 30 avril 2023)",
+      "tarif": {
+        "valeurs": {"ancien": 2, "nouveau": 3.5},
+        "unite": "€",
+        "annee": 2023,
         "statut": "officiel",
-        "source": "ccss_2024_10",
-        "reference": "Nouveau tarif (26,5) : Commission des comptes de la sécurité sociale, rapport d’octobre 2024, p. 74 du PDF ; extrait sources/ccss/ccss-2024-10-p74-revalorisations-extrait.txt. Ancien tarif (25) : Commission des comptes de la sécurité sociale, rapport d’octobre 2024, p. 74 du PDF ; extrait sources/ccss/ccss-2024-10-p74-revalorisations-extrait.txt. Tarif de la métropole.",
+        "source": "jo_medecins_reglement_2023",
+        "reference": "Nouveau tarif (3,5) : Règlement arbitral des médecins (arrêté du 28 avril 2023, JO du 30 avril 2023) ; extrait sources/jorf/joe_20230430_0102_0016-extrait.txt, page 45 du PDF. Ancien tarif (2) : Règlement arbitral des médecins (arrêté du 28 avril 2023, JO du 30 avril 2023) ; extrait sources/jorf/joe_20230430_0102_0016-extrait.txt, page 31 du PDF. Tarif de la métropole.",
+        "date_controle": "2026-12-14"
+      }
+    },
+    {
+      "id": "ms_apc_2023",
+      "profession": "médecins spécialistes et généralistes",
+      "offreurs": ["ms", "mg"],
+      "acte": "Avis ponctuel de consultant (APC)",
+      "date_effet": "2023-11-01",
+      "date_regle": "date écrite dans le texte : 1er novembre 2023, ou échéance du délai de six mois s’il est postérieur",
+      "texte": "Règlement arbitral des médecins (arrêté du 28 avril 2023, JO du 30 avril 2023)",
+      "tarif": {
+        "valeurs": {"ancien": 55, "nouveau": 56.5},
+        "unite": "€",
+        "annee": 2023,
+        "statut": "officiel",
+        "source": "jo_medecins_reglement_2023",
+        "reference": "Nouveau tarif (56,5) : Règlement arbitral des médecins (arrêté du 28 avril 2023, JO du 30 avril 2023) ; extrait sources/jorf/joe_20230430_0102_0016-extrait.txt, page 46 du PDF. Ancien tarif (55) : Règlement arbitral des médecins (arrêté du 28 avril 2023, JO du 30 avril 2023) ; extrait sources/jorf/joe_20230430_0102_0016-extrait.txt, page 31 du PDF. Tarif de la métropole.",
+        "date_controle": "2026-12-14"
+      }
+    },
+    {
+      "id": "coe_2023",
+      "profession": "médecins généralistes et pédiatres",
+      "offreurs": ["mg", "ms"],
+      "membres": ["mg_hors_mep", "spec_pediatrie"],
+      "acte": "Consultation des examens obligatoires de l’enfant donnant lieu à certificat (COE)",
+      "date_effet": "2023-11-01",
+      "date_regle": "date écrite dans le texte : 1er novembre 2023, ou échéance du délai de six mois s’il est postérieur",
+      "texte": "Règlement arbitral des médecins (arrêté du 28 avril 2023, JO du 30 avril 2023)",
+      "tarif": {
+        "valeurs": {"ancien": 46, "nouveau": 47.5},
+        "unite": "€",
+        "annee": 2023,
+        "statut": "officiel",
+        "source": "jo_medecins_reglement_2023",
+        "reference": "Nouveau tarif (47,5) : Règlement arbitral des médecins (arrêté du 28 avril 2023, JO du 30 avril 2023) ; extrait sources/jorf/joe_20230430_0102_0016-extrait.txt, page 27 du PDF. Ancien tarif (46) : Règlement arbitral des médecins (arrêté du 28 avril 2023, JO du 30 avril 2023) ; extrait sources/jorf/joe_20230430_0102_0016-extrait.txt, page 20 du PDF. Tarif de la métropole.",
         "date_controle": "2026-12-14"
       }
     },
@@ -25,15 +81,290 @@
       "offreurs": ["mg"],
       "acte": "Consultation de référence du généraliste (G)",
       "date_effet": "2024-12",
-      "date_regle": "mois écrit dans la source (décembre 2024)",
-      "texte": "Convention médicale du 4 juin 2024 approuvée par arrêté du 20 juin 2024 (JO du 21 juin 2024) ; tarif cité par la Commission des comptes de la sécurité sociale, l’annexe de la convention n’étant publiée qu’en image au Journal officiel",
+      "date_regle": "à l’expiration du délai de six mois suivant l’approbation (article L. 162-14-1-1 du code de la sécurité sociale), après modification de la nomenclature : mois calculé",
+      "date_calculee": true,
+      "texte": "Convention médicale du 4 juin 2024 (arrêté du 20 juin 2024, JO du 21 juin 2024)",
       "tarif": {
         "valeurs": {"ancien": 26.5, "nouveau": 30},
         "unite": "€",
         "annee": 2024,
+        "statut": "calcule",
+        "source": "jo_medecins_convention_2024",
+        "reference": "Nouveau tarif (30) : Convention médicale du 4 juin 2024 (arrêté du 20 juin 2024, JO du 21 juin 2024) ; extrait sources/jorf/joe_20240621_0145_0022-extrait.txt, page 181 du PDF. Ancien tarif (26,5) : consultation C (23 €) et majoration MMG (3,50 €) de l’annexe 1, article 1, Convention médicale du 4 juin 2024 (arrêté du 20 juin 2024, JO du 21 juin 2024) ; extrait sources/jorf/joe_20240621_0145_0022-extrait.txt, page 170 du PDF. Tarif de la métropole.",
+        "date_controle": "2026-12-14",
+        "methode": "Ancien tarif : consultation C (23 €) et majoration MMG (3,50 €) de l’annexe 1, article 1."
+      }
+    },
+    {
+      "id": "ms_psy_2024",
+      "profession": "psychiatres et neurologues",
+      "offreurs": ["ms"],
+      "membres": ["spec_psychiatrie"],
+      "acte": "Consultation de référence des psychiatres et des neurologues (CNP, auparavant CNPSY et MPC)",
+      "date_effet": "2024-12",
+      "date_regle": "à l’expiration du délai de six mois suivant l’approbation (article L. 162-14-1-1 du code de la sécurité sociale), après modification de la nomenclature : mois calculé",
+      "date_calculee": true,
+      "texte": "Convention médicale du 4 juin 2024 (arrêté du 20 juin 2024, JO du 21 juin 2024)",
+      "tarif": {
+        "valeurs": {"ancien": 46.7, "nouveau": 50},
+        "unite": "€",
+        "annee": 2024,
+        "statut": "calcule",
+        "source": "jo_medecins_convention_2024",
+        "reference": "Nouveau tarif (50) : Convention médicale du 4 juin 2024 (arrêté du 20 juin 2024, JO du 21 juin 2024) ; extrait sources/jorf/joe_20240621_0145_0022-extrait.txt, page 181 du PDF. Ancien tarif (46,7) : consultation CNPSY (42,50 €) et majoration MPC (4,20 €) de l’annexe 1, article 1, Convention médicale du 4 juin 2024 (arrêté du 20 juin 2024, JO du 21 juin 2024) ; extrait sources/jorf/joe_20240621_0145_0022-extrait.txt, page 171 du PDF. Tarif de la métropole.",
+        "date_controle": "2026-12-14",
+        "methode": "Ancien tarif : consultation CNPSY (42,50 €) et majoration MPC (4,20 €) de l’annexe 1, article 1."
+      }
+    },
+    {
+      "id": "ms_psy_2025",
+      "profession": "psychiatres et neurologues",
+      "offreurs": ["ms"],
+      "membres": ["spec_psychiatrie"],
+      "acte": "Consultation de référence des psychiatres et des neurologues (CNP, auparavant CNPSY et MPC)",
+      "date_effet": "2025-07-01",
+      "date_regle": "date écrite dans le texte, après modification de la nomenclature",
+      "texte": "Convention médicale du 4 juin 2024 (arrêté du 20 juin 2024, JO du 21 juin 2024)",
+      "tarif": {
+        "valeurs": {"ancien": 50, "nouveau": 52},
+        "unite": "€",
+        "annee": 2025,
         "statut": "officiel",
-        "source": "ccss_2024_10",
-        "reference": "Nouveau tarif (30) : Commission des comptes de la sécurité sociale, rapport d’octobre 2024, p. 74 du PDF ; extrait sources/ccss/ccss-2024-10-p74-revalorisations-extrait.txt. Ancien tarif (26,5) : Commission des comptes de la sécurité sociale, rapport d’octobre 2024, p. 74 du PDF ; extrait sources/ccss/ccss-2024-10-p74-revalorisations-extrait.txt. Tarif de la métropole.",
+        "source": "jo_medecins_convention_2024",
+        "reference": "Nouveau tarif (52) : Convention médicale du 4 juin 2024 (arrêté du 20 juin 2024, JO du 21 juin 2024) ; extrait sources/jorf/joe_20240621_0145_0022-extrait.txt, page 185 du PDF. Ancien tarif (50) : Convention médicale du 4 juin 2024 (arrêté du 20 juin 2024, JO du 21 juin 2024) ; extrait sources/jorf/joe_20240621_0145_0022-extrait.txt, page 181 du PDF. Tarif de la métropole.",
+        "date_controle": "2026-12-14"
+      }
+    },
+    {
+      "id": "ms_gyn_2024",
+      "profession": "gynécologues médicaux",
+      "offreurs": ["ms"],
+      "membres": ["spec_gynecologie"],
+      "acte": "Consultation de référence des gynécologues médicaux (CS, auparavant CS et MGM)",
+      "date_effet": "2024-12",
+      "date_regle": "à l’expiration du délai de six mois suivant l’approbation (article L. 162-14-1-1 du code de la sécurité sociale), après modification de la nomenclature : mois calculé",
+      "date_calculee": true,
+      "texte": "Convention médicale du 4 juin 2024 (arrêté du 20 juin 2024, JO du 21 juin 2024)",
+      "tarif": {
+        "valeurs": {"ancien": 28.5, "nouveau": 32},
+        "unite": "€",
+        "annee": 2024,
+        "statut": "calcule",
+        "source": "jo_medecins_convention_2024",
+        "reference": "Nouveau tarif (32) : Convention médicale du 4 juin 2024 (arrêté du 20 juin 2024, JO du 21 juin 2024) ; extrait sources/jorf/joe_20240621_0145_0022-extrait.txt, page 181 du PDF. Ancien tarif (28,5) : consultation CS (23 €) et majoration MGM (5,50 €) de l’annexe 1, article 1, Convention médicale du 4 juin 2024 (arrêté du 20 juin 2024, JO du 21 juin 2024) ; extrait sources/jorf/joe_20240621_0145_0022-extrait.txt, page 171 du PDF. Tarif de la métropole.",
+        "date_controle": "2026-12-14",
+        "methode": "Ancien tarif : consultation CS (23 €) et majoration MGM (5,50 €) de l’annexe 1, article 1."
+      }
+    },
+    {
+      "id": "ms_gyn_2025",
+      "profession": "gynécologues médicaux",
+      "offreurs": ["ms"],
+      "membres": ["spec_gynecologie"],
+      "acte": "Consultation de référence des gynécologues médicaux (CS, auparavant CS et MGM)",
+      "date_effet": "2025-07-01",
+      "date_regle": "date écrite dans le texte, après modification de la nomenclature",
+      "texte": "Convention médicale du 4 juin 2024 (arrêté du 20 juin 2024, JO du 21 juin 2024)",
+      "tarif": {
+        "valeurs": {"ancien": 32, "nouveau": 35},
+        "unite": "€",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "jo_medecins_convention_2024",
+        "reference": "Nouveau tarif (35) : Convention médicale du 4 juin 2024 (arrêté du 20 juin 2024, JO du 21 juin 2024) ; extrait sources/jorf/joe_20240621_0145_0022-extrait.txt, page 185 du PDF. Ancien tarif (32) : Convention médicale du 4 juin 2024 (arrêté du 20 juin 2024, JO du 21 juin 2024) ; extrait sources/jorf/joe_20240621_0145_0022-extrait.txt, page 181 du PDF. Tarif de la métropole.",
+        "date_controle": "2026-12-14"
+      }
+    },
+    {
+      "id": "ms_ger_2024",
+      "profession": "gériatres",
+      "offreurs": ["ms"],
+      "membres": ["autres.ms"],
+      "acte": "Consultation de référence des gériatres (CS, auparavant CS et MPC)",
+      "date_effet": "2024-12",
+      "date_regle": "à l’expiration du délai de six mois suivant l’approbation (article L. 162-14-1-1 du code de la sécurité sociale), après modification de la nomenclature : mois calculé",
+      "date_calculee": true,
+      "texte": "Convention médicale du 4 juin 2024 (arrêté du 20 juin 2024, JO du 21 juin 2024)",
+      "tarif": {
+        "valeurs": {"ancien": 26.5, "nouveau": 32},
+        "unite": "€",
+        "annee": 2024,
+        "statut": "calcule",
+        "source": "jo_medecins_convention_2024",
+        "reference": "Nouveau tarif (32) : Convention médicale du 4 juin 2024 (arrêté du 20 juin 2024, JO du 21 juin 2024) ; extrait sources/jorf/joe_20240621_0145_0022-extrait.txt, page 181 du PDF. Ancien tarif (26,5) : consultation CS (23 €) et majoration MPC (3,50 €) de l’annexe 1, article 1, Convention médicale du 4 juin 2024 (arrêté du 20 juin 2024, JO du 21 juin 2024) ; extrait sources/jorf/joe_20240621_0145_0022-extrait.txt, page 171 du PDF. Tarif de la métropole.",
+        "date_controle": "2026-12-14",
+        "methode": "Ancien tarif : consultation CS (23 €) et majoration MPC (3,50 €) de l’annexe 1, article 1."
+      }
+    },
+    {
+      "id": "ms_ger_2025",
+      "profession": "gériatres",
+      "offreurs": ["ms"],
+      "membres": ["autres.ms"],
+      "acte": "Consultation de référence des gériatres (CS, auparavant CS et MPC)",
+      "date_effet": "2025-07-01",
+      "date_regle": "date écrite dans le texte, après modification de la nomenclature",
+      "texte": "Convention médicale du 4 juin 2024 (arrêté du 20 juin 2024, JO du 21 juin 2024)",
+      "tarif": {
+        "valeurs": {"ancien": 32, "nouveau": 37},
+        "unite": "€",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "jo_medecins_convention_2024",
+        "reference": "Nouveau tarif (37) : Convention médicale du 4 juin 2024 (arrêté du 20 juin 2024, JO du 21 juin 2024) ; extrait sources/jorf/joe_20240621_0145_0022-extrait.txt, page 185 du PDF. Ancien tarif (32) : Convention médicale du 4 juin 2024 (arrêté du 20 juin 2024, JO du 21 juin 2024) ; extrait sources/jorf/joe_20240621_0145_0022-extrait.txt, page 181 du PDF. Tarif de la métropole.",
+        "date_controle": "2026-12-14"
+      }
+    },
+    {
+      "id": "ms_mpr_2024",
+      "profession": "médecins de médecine physique et de réadaptation",
+      "offreurs": ["ms"],
+      "membres": ["autres.ms"],
+      "acte": "Consultation de référence des médecins de médecine physique et de réadaptation (CS, auparavant CS et MPC)",
+      "date_effet": "2024-12",
+      "date_regle": "à l’expiration du délai de six mois suivant l’approbation (article L. 162-14-1-1 du code de la sécurité sociale), après modification de la nomenclature : mois calculé",
+      "date_calculee": true,
+      "texte": "Convention médicale du 4 juin 2024 (arrêté du 20 juin 2024, JO du 21 juin 2024)",
+      "tarif": {
+        "valeurs": {"ancien": 26.5, "nouveau": 31},
+        "unite": "€",
+        "annee": 2024,
+        "statut": "calcule",
+        "source": "jo_medecins_convention_2024",
+        "reference": "Nouveau tarif (31) : Convention médicale du 4 juin 2024 (arrêté du 20 juin 2024, JO du 21 juin 2024) ; extrait sources/jorf/joe_20240621_0145_0022-extrait.txt, page 181 du PDF. Ancien tarif (26,5) : consultation CS (23 €) et majoration MPC (3,50 €) de l’annexe 1, article 1, Convention médicale du 4 juin 2024 (arrêté du 20 juin 2024, JO du 21 juin 2024) ; extrait sources/jorf/joe_20240621_0145_0022-extrait.txt, page 171 du PDF. Tarif de la métropole.",
+        "date_controle": "2026-12-14",
+        "methode": "Ancien tarif : consultation CS (23 €) et majoration MPC (3,50 €) de l’annexe 1, article 1."
+      }
+    },
+    {
+      "id": "ms_mpr_2025",
+      "profession": "médecins de médecine physique et de réadaptation",
+      "offreurs": ["ms"],
+      "membres": ["autres.ms"],
+      "acte": "Consultation de référence des médecins de médecine physique et de réadaptation (CS, auparavant CS et MPC)",
+      "date_effet": "2025-07-01",
+      "date_regle": "date écrite dans le texte, après modification de la nomenclature",
+      "texte": "Convention médicale du 4 juin 2024 (arrêté du 20 juin 2024, JO du 21 juin 2024)",
+      "tarif": {
+        "valeurs": {"ancien": 31, "nouveau": 35},
+        "unite": "€",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "jo_medecins_convention_2024",
+        "reference": "Nouveau tarif (35) : Convention médicale du 4 juin 2024 (arrêté du 20 juin 2024, JO du 21 juin 2024) ; extrait sources/jorf/joe_20240621_0145_0022-extrait.txt, page 185 du PDF. Ancien tarif (31) : Convention médicale du 4 juin 2024 (arrêté du 20 juin 2024, JO du 21 juin 2024) ; extrait sources/jorf/joe_20240621_0145_0022-extrait.txt, page 181 du PDF. Tarif de la métropole.",
+        "date_controle": "2026-12-14"
+      }
+    },
+    {
+      "id": "ms_ceh_2025",
+      "profession": "pédiatres",
+      "offreurs": ["ms"],
+      "membres": ["spec_pediatrie"],
+      "acte": "Consultation de référence des pédiatres pour les enfants de 0 à 2 ans (CEH)",
+      "date_effet": "2025-07-01",
+      "date_regle": "date écrite dans le texte, après modification de la nomenclature",
+      "texte": "Convention médicale du 4 juin 2024 (arrêté du 20 juin 2024, JO du 21 juin 2024)",
+      "tarif": {
+        "valeurs": {"ancien": 39, "nouveau": 40},
+        "unite": "€",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "jo_medecins_convention_2024",
+        "reference": "Nouveau tarif (40) : Convention médicale du 4 juin 2024 (arrêté du 20 juin 2024, JO du 21 juin 2024) ; extrait sources/jorf/joe_20240621_0145_0022-extrait.txt, page 185 du PDF. Ancien tarif (39) : Convention médicale du 4 juin 2024 (arrêté du 20 juin 2024, JO du 21 juin 2024) ; extrait sources/jorf/joe_20240621_0145_0022-extrait.txt, page 181 du PDF. Tarif de la métropole.",
+        "date_controle": "2026-12-14"
+      }
+    },
+    {
+      "id": "ms_apc_2024",
+      "profession": "médecins spécialistes et généralistes",
+      "offreurs": ["ms", "mg"],
+      "acte": "Avis ponctuel de consultant (APC)",
+      "date_effet": "2024-12",
+      "date_regle": "à l’expiration du délai de six mois suivant l’approbation (article L. 162-14-1-1 du code de la sécurité sociale), après modification de la nomenclature : mois calculé",
+      "date_calculee": true,
+      "texte": "Convention médicale du 4 juin 2024 (arrêté du 20 juin 2024, JO du 21 juin 2024)",
+      "tarif": {
+        "valeurs": {"ancien": 56.5, "nouveau": 60},
+        "unite": "€",
+        "annee": 2024,
+        "statut": "officiel",
+        "source": "jo_medecins_convention_2024",
+        "reference": "Nouveau tarif (60) : Convention médicale du 4 juin 2024 (arrêté du 20 juin 2024, JO du 21 juin 2024) ; extrait sources/jorf/joe_20240621_0145_0022-extrait.txt, page 182 du PDF. Ancien tarif (56,5) : Convention médicale du 4 juin 2024 (arrêté du 20 juin 2024, JO du 21 juin 2024) ; extrait sources/jorf/joe_20240621_0145_0022-extrait.txt, page 172 du PDF. Tarif de la métropole.",
+        "date_controle": "2026-12-14"
+      }
+    },
+    {
+      "id": "coe_2024",
+      "profession": "médecins généralistes et pédiatres",
+      "offreurs": ["mg", "ms"],
+      "membres": ["mg_hors_mep", "spec_pediatrie"],
+      "acte": "Consultation des examens obligatoires de l’enfant donnant lieu à certificat (COE)",
+      "date_effet": "2024-12",
+      "date_regle": "à l’expiration du délai de six mois suivant l’approbation (article L. 162-14-1-1 du code de la sécurité sociale), après modification de la nomenclature : mois calculé",
+      "date_calculee": true,
+      "texte": "Convention médicale du 4 juin 2024 (arrêté du 20 juin 2024, JO du 21 juin 2024)",
+      "tarif": {
+        "valeurs": {"ancien": 47.5, "nouveau": 54},
+        "unite": "€",
+        "annee": 2024,
+        "statut": "officiel",
+        "source": "jo_medecins_convention_2024",
+        "reference": "Nouveau tarif (54) : Convention médicale du 4 juin 2024 (arrêté du 20 juin 2024, JO du 21 juin 2024) ; extrait sources/jorf/joe_20240621_0145_0022-extrait.txt, page 183 du PDF. Ancien tarif (47,5) : Convention médicale du 4 juin 2024 (arrêté du 20 juin 2024, JO du 21 juin 2024) ; extrait sources/jorf/joe_20240621_0145_0022-extrait.txt, page 173 du PDF. Tarif de la métropole.",
+        "date_controle": "2026-12-14"
+      }
+    },
+    {
+      "id": "coe_2025",
+      "profession": "médecins généralistes et pédiatres",
+      "offreurs": ["mg", "ms"],
+      "membres": ["mg_hors_mep", "spec_pediatrie"],
+      "acte": "Consultation des examens obligatoires de l’enfant donnant lieu à certificat (COE)",
+      "date_effet": "2025-07-01",
+      "date_regle": "date écrite dans le texte, après modification de la nomenclature",
+      "texte": "Convention médicale du 4 juin 2024 (arrêté du 20 juin 2024, JO du 21 juin 2024)",
+      "tarif": {
+        "valeurs": {"ancien": 54, "nouveau": 60},
+        "unite": "€",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "jo_medecins_convention_2024",
+        "reference": "Nouveau tarif (60) : Convention médicale du 4 juin 2024 (arrêté du 20 juin 2024, JO du 21 juin 2024) ; extrait sources/jorf/joe_20240621_0145_0022-extrait.txt, page 186 du PDF. Ancien tarif (54) : Convention médicale du 4 juin 2024 (arrêté du 20 juin 2024, JO du 21 juin 2024) ; extrait sources/jorf/joe_20240621_0145_0022-extrait.txt, page 183 du PDF. Tarif de la métropole.",
+        "date_controle": "2026-12-14"
+      }
+    },
+    {
+      "id": "md_mdn_2026",
+      "profession": "médecins généralistes et spécialistes",
+      "offreurs": ["mg", "ms"],
+      "acte": "Majoration de déplacement pour visite à domicile justifiée de nuit, de 20 h à minuit et de 6 h à 8 h (MDN)",
+      "date_effet": "2026-01-01",
+      "date_regle": "date écrite dans le texte, après modification de la nomenclature ; mesure programmée, texte publié",
+      "texte": "Convention médicale du 4 juin 2024 (arrêté du 20 juin 2024, JO du 21 juin 2024)",
+      "tarif": {
+        "valeurs": {"ancien": 38.5, "nouveau": 45},
+        "unite": "€",
+        "annee": 2026,
+        "statut": "officiel",
+        "source": "jo_medecins_convention_2024",
+        "reference": "Nouveau tarif (45) : Convention médicale du 4 juin 2024 (arrêté du 20 juin 2024, JO du 21 juin 2024) ; extrait sources/jorf/joe_20240621_0145_0022-extrait.txt, page 188 du PDF. Ancien tarif (38,5) : Convention médicale du 4 juin 2024 (arrêté du 20 juin 2024, JO du 21 juin 2024) ; extrait sources/jorf/joe_20240621_0145_0022-extrait.txt, page 179 du PDF. Tarif de la métropole.",
+        "date_controle": "2026-12-14"
+      }
+    },
+    {
+      "id": "md_mdd_2026",
+      "profession": "médecins généralistes et spécialistes",
+      "offreurs": ["mg", "ms"],
+      "acte": "Majoration de déplacement pour visite à domicile justifiée le dimanche et les jours fériés (MDD)",
+      "date_effet": "2026-01-01",
+      "date_regle": "date écrite dans le texte, après modification de la nomenclature ; mesure programmée, texte publié",
+      "texte": "Convention médicale du 4 juin 2024 (arrêté du 20 juin 2024, JO du 21 juin 2024)",
+      "tarif": {
+        "valeurs": {"ancien": 22.6, "nouveau": 29.1},
+        "unite": "€",
+        "annee": 2026,
+        "statut": "officiel",
+        "source": "jo_medecins_convention_2024",
+        "reference": "Nouveau tarif (29,1) : Convention médicale du 4 juin 2024 (arrêté du 20 juin 2024, JO du 21 juin 2024) ; extrait sources/jorf/joe_20240621_0145_0022-extrait.txt, page 188 du PDF. Ancien tarif (22,6) : Convention médicale du 4 juin 2024 (arrêté du 20 juin 2024, JO du 21 juin 2024) ; extrait sources/jorf/joe_20240621_0145_0022-extrait.txt, page 179 du PDF. Tarif de la métropole.",
         "date_controle": "2026-12-14"
       }
     },
@@ -451,6 +782,98 @@
         "source": "jo_orthophonistes_avenant20",
         "source_ancien": "jo_orthophonistes_avenant16",
         "reference": "Nouveau tarif (2,6) : Avenant n° 20 à la convention des orthophonistes (arrêté du 25 juillet 2023, JO du 18 août 2023) ; extrait sources/jorf/JORFTEXT000047978006.txt. Ancien tarif (2,5) : Avenant n° 16 à la convention des orthophonistes (avis publié au JO du 26 octobre 2017) ; extrait sources/jorf/JORFTEXT000035880652.txt. Tarif de la métropole.",
+        "date_controle": "2026-12-14"
+      }
+    },
+    {
+      "id": "cd_bdc_2025",
+      "profession": "chirurgiens-dentistes",
+      "offreurs": ["dentistes"],
+      "acte": "Examen de prévention bucco-dentaire de 3 à 24 ans et des femmes enceintes, examen simple (BDC)",
+      "date_effet": "2025-01-01",
+      "date_regle": "date écrite dans le texte",
+      "texte": "Convention des chirurgiens-dentistes du 21 juillet 2023 (arrêté du 23 août 2023, JO du 25 août 2023)",
+      "tarif": {
+        "valeurs": {"ancien": 30, "nouveau": 40},
+        "unite": "€",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "jo_dentistes_convention_2023",
+        "reference": "Nouveau tarif (40) : Convention des chirurgiens-dentistes du 21 juillet 2023 (arrêté du 23 août 2023, JO du 25 août 2023) ; extrait sources/jorf/joe_20230825_0196_0030-extrait.txt, page 95 du PDF. Ancien tarif (30) : Convention des chirurgiens-dentistes du 21 juillet 2023 (arrêté du 23 août 2023, JO du 25 août 2023) ; extrait sources/jorf/joe_20230825_0196_0030-extrait.txt, page 94 du PDF. Tarif de la métropole.",
+        "date_controle": "2026-12-14"
+      }
+    },
+    {
+      "id": "cd_hbfd008_2025",
+      "profession": "chirurgiens-dentistes",
+      "offreurs": ["dentistes"],
+      "acte": "Exérèse de la pulpe vivante d’une molaire permanente (HBFD008)",
+      "date_effet": "2025-01-01",
+      "date_regle": "date écrite dans le texte (colonne du tableau)",
+      "texte": "Convention des chirurgiens-dentistes du 21 juillet 2023 (arrêté du 23 août 2023, JO du 25 août 2023)",
+      "tarif": {
+        "valeurs": {"ancien": 100, "nouveau": 104},
+        "unite": "€",
+        "annee": 2025,
+        "statut": "officiel",
+        "source": "jo_dentistes_convention_2023",
+        "reference": "Nouveau tarif (104) : Convention des chirurgiens-dentistes du 21 juillet 2023 (arrêté du 23 août 2023, JO du 25 août 2023) ; extrait sources/jorf/joe_20230825_0196_0030-extrait.txt, page 102 du PDF. Ancien tarif (100) : Convention des chirurgiens-dentistes du 21 juillet 2023 (arrêté du 23 août 2023, JO du 25 août 2023) ; extrait sources/jorf/joe_20230825_0196_0030-extrait.txt, page 102 du PDF. Tarif de la métropole.",
+        "date_controle": "2026-12-14"
+      }
+    },
+    {
+      "id": "cd_hbfd006_2026",
+      "profession": "chirurgiens-dentistes",
+      "offreurs": ["dentistes"],
+      "acte": "Biopulpotomie d’une dent temporaire (HBFD006)",
+      "date_effet": "2026-01-01",
+      "date_regle": "date écrite dans le texte (colonne du tableau) ; mesure programmée, texte publié",
+      "texte": "Convention des chirurgiens-dentistes du 21 juillet 2023 (arrêté du 23 août 2023, JO du 25 août 2023)",
+      "tarif": {
+        "valeurs": {"ancien": 23.92, "nouveau": 36},
+        "unite": "€",
+        "annee": 2026,
+        "statut": "officiel",
+        "source": "jo_dentistes_convention_2023",
+        "reference": "Nouveau tarif (36) : Convention des chirurgiens-dentistes du 21 juillet 2023 (arrêté du 23 août 2023, JO du 25 août 2023) ; extrait sources/jorf/joe_20230825_0196_0030-extrait.txt, page 102 du PDF. Ancien tarif (23,92) : Convention des chirurgiens-dentistes du 21 juillet 2023 (arrêté du 23 août 2023, JO du 25 août 2023) ; extrait sources/jorf/joe_20230825_0196_0030-extrait.txt, page 102 du PDF. Tarif de la métropole.",
+        "date_controle": "2026-12-14"
+      }
+    },
+    {
+      "id": "cd_hbld634_2026",
+      "profession": "chirurgiens-dentistes",
+      "offreurs": ["dentistes"],
+      "acte": "Honoraire limite de facturation : couronne céramométallique sur une incisive, une canine ou une première prémolaire (HBLD634)",
+      "date_effet": "2026-01-01",
+      "date_regle": "date écrite dans le texte (colonne du tableau) ; mesure programmée, texte publié",
+      "texte": "Convention des chirurgiens-dentistes du 21 juillet 2023 (arrêté du 23 août 2023, JO du 25 août 2023)",
+      "note": "plafond d’honoraires des actes à entente directe limitée (annexe V)",
+      "tarif": {
+        "valeurs": {"ancien": 500, "nouveau": 515},
+        "unite": "€",
+        "annee": 2026,
+        "statut": "officiel",
+        "source": "jo_dentistes_convention_2023",
+        "reference": "Nouveau tarif (515) : Convention des chirurgiens-dentistes du 21 juillet 2023 (arrêté du 23 août 2023, JO du 25 août 2023) ; extrait sources/jorf/joe_20230825_0196_0030-extrait.txt, page 151 du PDF. Ancien tarif (500) : Convention des chirurgiens-dentistes du 21 juillet 2023 (arrêté du 23 août 2023, JO du 25 août 2023) ; extrait sources/jorf/joe_20230825_0196_0030-extrait.txt, page 151 du PDF. Tarif de la métropole.",
+        "date_controle": "2026-12-14"
+      }
+    },
+    {
+      "id": "cd_hbld350_2026",
+      "profession": "chirurgiens-dentistes",
+      "offreurs": ["dentistes"],
+      "acte": "Honoraire limite de facturation : couronne monolithique en zircone sur une dent autre qu’une molaire (HBLD350)",
+      "date_effet": "2026-01-01",
+      "date_regle": "date écrite dans le texte (colonne du tableau) ; mesure programmée, texte publié",
+      "texte": "Convention des chirurgiens-dentistes du 21 juillet 2023 (arrêté du 23 août 2023, JO du 25 août 2023)",
+      "note": "plafond d’honoraires des actes à entente directe limitée (annexe V)",
+      "tarif": {
+        "valeurs": {"ancien": 440, "nouveau": 453.2},
+        "unite": "€",
+        "annee": 2026,
+        "statut": "officiel",
+        "source": "jo_dentistes_convention_2023",
+        "reference": "Nouveau tarif (453,2) : Convention des chirurgiens-dentistes du 21 juillet 2023 (arrêté du 23 août 2023, JO du 25 août 2023) ; extrait sources/jorf/joe_20230825_0196_0030-extrait.txt, page 151 du PDF. Ancien tarif (440) : Convention des chirurgiens-dentistes du 21 juillet 2023 (arrêté du 23 août 2023, JO du 25 août 2023) ; extrait sources/jorf/joe_20230825_0196_0030-extrait.txt, page 151 du PDF. Tarif de la métropole.",
         "date_controle": "2026-12-14"
       }
     },
