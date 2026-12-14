@@ -1,0 +1,257 @@
+{
+ "description": "Découpage de la vidéo de présentation (version 0.69.0) : un plan par paragraphe de la voix off. « texte » : ce que dit l’auteur (et les sous-titres, mot pour mot) ; « duree_cible » : durée visée en secondes, remplacée à l’enregistrement par la durée du fichier son du plan (voix/plan-<n>.<ext>) plus une marge ; « actions » : ce que fait l’enregistreur (outils/enregistrer-video.mjs), dans l’ordre : aller (adresse relative à index.html, paramètres compris), aller_page (autre page du site), attendre (secondes), survoler, cliquer, defiler (sélecteur CSS), saisir (cible, texte, lettre à lettre), curseur (position x, y). Le plan dure au moins sa durée, l’enregistreur attend la fin. Procédure : docs/mise-a-jour.md, « Vidéo de présentation ».",
+ "ecran": {
+  "largeur": 1920,
+  "hauteur": 1080
+ },
+ "marge_s": 0.6,
+ "plans": [
+  {
+   "id": "accroche",
+   "titre": "Accroche",
+   "duree_cible": 12,
+   "actions": [
+    {
+     "aller": ""
+    },
+    {
+     "attendre": 1.5
+    },
+    {
+     "curseur": [
+      960,
+      620
+     ]
+    }
+   ],
+   "texte": "Combien coûte la santé en France ? Qui la paie, et où va l’argent ? Ce site le montre sur une seule image, à partir des chiffres publics."
+  },
+  {
+   "id": "lire",
+   "titre": "Lire le diagramme",
+   "duree_cible": 29,
+   "actions": [
+    {
+     "aller": "?couleurs=amont"
+    },
+    {
+     "attendre": 2
+    },
+    {
+     "survoler": "[data-noeud=\"secu\"]"
+    },
+    {
+     "attendre": 7
+    },
+    {
+     "survoler": "[data-noeud=\"agg_es_pub\"]"
+    },
+    {
+     "attendre": 6
+    },
+    {
+     "survoler": "[data-noeud=\"agg_salaires\"]"
+    },
+    {
+     "attendre": 5
+    },
+    {
+     "curseur": [
+      700,
+      560
+     ]
+    }
+   ],
+   "texte": "Le diagramme se lit de gauche à droite. À gauche, qui paie : la Sécurité sociale, l’État et les collectivités, près de huit euros sur dix ; puis les complémentaires et les ménages. Au centre, qui est payé : hôpitaux, médecins, pharmacies. À droite, où va l’argent : salaires, revenus, achats, cotisations et impôts. L’épaisseur de chaque flux est proportionnelle à son montant ; les blocs hachurés sont des estimations."
+  },
+  {
+   "id": "fiche-zoom",
+   "titre": "Fiche et zoom",
+   "duree_cible": 16,
+   "actions": [
+    {
+     "aller": ""
+    },
+    {
+     "attendre": 1
+    },
+    {
+     "cliquer": "[data-noeud=\"agg_med\"]"
+    },
+    {
+     "attendre": 5
+    },
+    {
+     "cliquer": "[data-noeud=\"agg_med\"]"
+    },
+    {
+     "attendre": 4
+    },
+    {
+     "cliquer": "[data-case=\"secteurs\"]"
+    },
+    {
+     "attendre": 3
+    }
+   ],
+   "texte": "Un clic sur un bloc ouvre sa fiche : son montant, sa source, son statut et son évolution. Un second clic zoome. Les médecins se décomposent alors en généralistes et en spécialistes, puis par spécialité ou par secteur."
+  },
+  {
+   "id": "ondam",
+   "titre": "L’ONDAM et l’objectif voté",
+   "duree_cible": 18,
+   "actions": [
+    {
+     "aller": ""
+    },
+    {
+     "attendre": 1
+    },
+    {
+     "cliquer": ".hf-perimetres button:has-text(\"ONDAM\")"
+    },
+    {
+     "attendre": 4
+    },
+    {
+     "cliquer": "[data-tuile=\"ondam\"]"
+    },
+    {
+     "attendre": 3
+    },
+    {
+     "defiler": ".hf-ondam-vote-serie"
+    },
+    {
+     "attendre": 6
+    }
+   ],
+   "texte": "En haut, quatre périmètres. L’ONDAM, l’objectif de dépenses voté par le Parlement, se lit par sous-objectif. Sa fenêtre d’information compare, chaque année, l’objectif voté, l’objectif rectifié et la dépense réalisée. Ses écarts avec la consommation de soins sont affichés sous leur nom."
+  },
+  {
+   "id": "explorer",
+   "titre": "Explorer",
+   "duree_cible": 12,
+   "actions": [
+    {
+     "aller": ""
+    },
+    {
+     "attendre": 0.5
+    },
+    {
+     "cliquer": ".hf-explorer-bouton"
+    },
+    {
+     "attendre": 0.5
+    },
+    {
+     "saisir": {
+      "cible": "#hf-recherche-champ",
+      "texte": "dépassements"
+     }
+    },
+    {
+     "attendre": 2
+    },
+    {
+     "cliquer": "[data-question=\"depassements\"]"
+    },
+    {
+     "attendre": 2
+    }
+   ],
+   "texte": "Explorer cherche un financeur, une profession ou un organisme. On peut aussi taper une question, comme on la dirait. La réponse s’affiche, chiffrée, avec la vue qui la montre."
+  },
+  {
+   "id": "demo-thematiques",
+   "titre": "Démo et Thématiques",
+   "duree_cible": 19,
+   "actions": [
+    {
+     "aller": ""
+    },
+    {
+     "attendre": 0.5
+    },
+    {
+     "cliquer": ".hf-demo-bouton"
+    },
+    {
+     "attendre": 3.5
+    },
+    {
+     "cliquer": ".hf-carte-parcours .suivant"
+    },
+    {
+     "attendre": 3
+    },
+    {
+     "cliquer": ".hf-carte-parcours .hf-fermer"
+    },
+    {
+     "attendre": 0.5
+    },
+    {
+     "cliquer": ".hf-thematiques-bouton"
+    },
+    {
+     "attendre": 2
+    },
+    {
+     "cliquer": "[data-parcours=\"parcours-negociation-medecins\"]"
+    },
+    {
+     "attendre": 1.5
+    },
+    {
+     "cliquer": ".hf-carte-parcours .suivant"
+    },
+    {
+     "attendre": 2
+    }
+   ],
+   "texte": "Pour une première visite, la Démo enchaîne huit vues commentées. Les Thématiques proposent des lectures plus ciblées : l’ONDAM, la négociation avec les médecins, l’hôpital, les pathologies, ou ce que deviennent les dépenses. La carte de lecture se range à côté du diagramme, qui reste manipulable."
+  },
+  {
+   "id": "partager",
+   "titre": "Partager et vérifier",
+   "duree_cible": 11,
+   "actions": [
+    {
+     "aller": ""
+    },
+    {
+     "attendre": 1
+    },
+    {
+     "cliquer": ".hf-menu-bouton"
+    },
+    {
+     "attendre": 4
+    },
+    {
+     "aller_page": "ecarts.html"
+    },
+    {
+     "attendre": 4
+    }
+   ],
+   "texte": "Chaque vue a son lien, et se partage ou s’exporte. Chaque chiffre renvoie à sa source. Ce qui ne se raccorde pas est affiché, jamais caché."
+  },
+  {
+   "id": "fin",
+   "titre": "Fin",
+   "duree_cible": 5,
+   "actions": [
+    {
+     "aller": ""
+    },
+    {
+     "attendre": 2
+    }
+   ],
+   "texte": "Les flux financiers de la santé : à explorer librement."
+  }
+ ]
+}
