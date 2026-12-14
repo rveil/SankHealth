@@ -2,6 +2,12 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.67.1 — 14 décembre 2026
+
+- **Revalorisations tarifaires** : ajout de la revalorisation des actes infirmiers AMI et AMX (avenant n° 11 de la convention des infirmiers, arrêté du 5 mai 2026), effet au plus tôt en novembre 2026, ancien et nouveau tarif lus au Journal officiel ; seconde étape de 2027 non retenue.
+- **Arbitrages** : dates calculées, ancien tarif de l’indemnité de déplacement des infirmiers et rubrique non imprimée (0.67.0) ; formulations du taux constaté et du champ des pathologies (0.66.1) validés par l’auteur (`docs/arbitrages.md`).
+- **À valider par l’auteur** : date « au plus tôt » (sous réserve de la modification de la nomenclature) ; étape de 2027 non retenue.
+
 ## 0.67.0 — 14 décembre 2026
 
 Repères des revalorisations tarifaires (demande de l’auteur).
