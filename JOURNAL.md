@@ -2,6 +2,16 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.66.1 — 14 décembre 2026
+
+Relecture des textes par l’auteur (dix corrections).
+
+- **Parcours et questions** : étape « Explorer » du parcours des fonctionnalités (onglets actuels) ; cliniques privées (« facturent pour ») ; dépense par patient ; indemnités journalières (champ, puis causes, en deux phrases) ; importations (fourchette et valeur centrale ; solde commercial présenté comme une autre mesure) ; pathologies (champ de la cartographie) ; taux de prise en charge (taux constaté, et non réglementaire) ; accords des maisons de santé et des CPTS (montants versés à côté de la part comptée dans la CSBM, question posée à la DREES).
+- **Honoraires par professionnel** : « honoraires perçus, dépassements compris, recensés par l’Assurance Maladie (data.ameli) » au lieu de « versés par l’Assurance Maladie », dans les questions, les parcours, les fiches, « Sources et méthodes », le guide et les Limites. L’Assurance Maladie ne paie pas les dépassements.
+- **Fenêtre « i » Pathologies** : « nombre de patients concernés en abscisse ».
+- **Arbitrages** : textes des parcours et des questions validés le 14 décembre 2026, sauf ces dix points ; courbe de la fenêtre « i » de l’ONDAM et phrases corrigées de la 0.66.0 validées (`docs/arbitrages.md`).
+- **À valider par l’auteur** : formulation retenue pour le taux constaté et pour le champ de la cartographie.
+
 ## 0.66.0 — 13 décembre 2026
 
 Repère d’inflation dans les fenêtres « i » (demande de l’auteur).
