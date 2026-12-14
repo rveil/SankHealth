@@ -259,7 +259,7 @@
               "href": "sources-et-methodes.html"
             }
           ],
-          "texte": "La dépense de soins de médecins spécialistes atteint {ms}. Leurs honoraires versés par l’Assurance Maladie, dépassements compris, représentent en moyenne {ms_hono_par_pro} par spécialiste libéral, de {spec_min_par_pro} pour les {spec_min} à {spec_max_par_pro} pour les {spec_max}, hors spécialités à plateau technique : la fiche en donne le tableau. Ce sont des honoraires, pas des revenus."
+          "texte": "La dépense de soins de médecins spécialistes atteint {ms}. Leurs honoraires perçus, dépassements compris, recensés par l’Assurance Maladie (data.ameli), représentent en moyenne {ms_hono_par_pro} par spécialiste libéral, de {spec_min_par_pro} pour les {spec_min} à {spec_max_par_pro} pour les {spec_max}, hors spécialités à plateau technique : la fiche en donne le tableau. Ce sont des honoraires, pas des revenus."
         },
         {
           "titre": "Les généralistes, par mode de rémunération",
@@ -481,7 +481,7 @@
           "etat": {},
           "cible": "explorer-bouton",
           "commande": "Le bouton « Explorer », en haut à droite, ou la touche « / » : onglets « Rechercher », « Arborescences » et « Questions ».",
-          "texte": "« Explorer » cherche un financeur, une profession, un poste ou un organisme, liste les flux d’au moins un montant donné, et propose des questions, chacune avec sa réponse tirée des données : par exemple, la CSBM atteint {csbm} en {annee}. Une phrase tapée comme on la dirait retrouve la question."
+          "texte": "« Explorer » a trois onglets. « Rechercher » trouve un financeur, une profession, un poste, un organisme, une question ou un parcours, et liste les flux d’au moins un montant donné. « Arborescences » montre, une puce à la fois, huit arbres : ceux des colonnes du diagramme, des périmètres, des pathologies et des professions. « Questions » range les questions par thème, chacune avec sa réponse tirée des données : par exemple, la CSBM atteint {csbm} en {annee}."
         },
         {
           "titre": "Zoomer et remonter",
@@ -766,7 +766,7 @@
           "etat": {
             "colorMode": "amont"
           },
-          "texte": "Colorés par financeur, les flux montrent, pour chaque offreur, la part de la Sécurité sociale, de l’État et des collectivités : {pec_hop_pub} pour les hôpitaux publics ({hop_pub}), {pec_cliniques} pour les cliniques privées, {pec_med} pour les médecins libéraux, {pec_pharma} pour les pharmacies, {pec_paramed} pour les autres professionnels de ville et {pec_optique} pour l’optique et les dispositifs médicaux. Ce n’est pas le taux de remboursement de l’assurance maladie obligatoire seule ; le partage entre hôpitaux publics et ESPIC est estimé."
+          "texte": "Colorés par financeur, les flux montrent, pour chaque offreur, la part de la Sécurité sociale, de l’État et des collectivités : {pec_hop_pub} pour les hôpitaux publics ({hop_pub}), {pec_cliniques} pour les cliniques privées, {pec_med} pour les médecins libéraux, {pec_pharma} pour les pharmacies, {pec_paramed} pour les autres professionnels de ville et {pec_optique} pour l’optique et les dispositifs médicaux. Ce n’est pas le taux réglementaire de prise en charge, mais un taux constaté : la part effectivement financée par la Sécurité sociale, l’État et les collectivités, qui tient compte des exonérations (affections de longue durée notamment), des dépassements, des franchises et des dépenses non remboursables. Le partage entre hôpitaux publics et ESPIC est estimé."
         }
       ]
     },
@@ -900,7 +900,7 @@
         "qui paie les cliniques ?",
         "qui finance les cliniques privées"
       ],
-      "reponse": "Les établissements du secteur privé (cliniques) reçoivent {hop_priv}, soit {hop_priv_part} de la CSBM.",
+      "reponse": "Les établissements du secteur privé (cliniques) facturent pour {hop_priv} de soins, soit {hop_priv_part} de la CSBM.",
       "verifie": {
         "noeud": "agg_es_priv",
         "montant": "hop_priv"
@@ -914,7 +914,7 @@
             "isoler": true,
             "detailler": true
           },
-          "texte": "Les établissements de santé privés à but lucratif reçoivent {hop_priv}, soit {hop_priv_part} de la CSBM. Les flux sont colorés selon leur financeur ; leur emploi, en aval, est estimé d’après les comptes publiés des groupes de cliniques."
+          "texte": "Les établissements de santé privés à but lucratif facturent pour {hop_priv} de soins, soit {hop_priv_part} de la CSBM. Les flux sont colorés selon leur financeur ; leur emploi, en aval, est estimé d’après les comptes publiés des groupes de cliniques."
         }
       ]
     },
@@ -1166,7 +1166,7 @@
         "combien gagnent les spécialistes ?",
         "honoraires par praticien"
       ],
-      "reponse": "Les honoraires versés par l’Assurance Maladie atteignent en moyenne {ms_hono_par_pro} par spécialiste libéral, de {spec_min_par_pro} pour les {spec_min} à {spec_max_par_pro} pour les {spec_max}, hors plateau technique ; la dépense de soins de spécialistes est de {ms}. Ce sont des honoraires, pas des revenus.",
+      "reponse": "Les honoraires perçus par les spécialistes libéraux, dépassements compris, recensés par l’Assurance Maladie (data.ameli), atteignent en moyenne {ms_hono_par_pro} par spécialiste, de {spec_min_par_pro} pour les {spec_min} à {spec_max_par_pro} pour les {spec_max}, hors plateau technique ; la dépense de soins de spécialistes est de {ms}. Ce sont des honoraires, pas des revenus.",
       "verifie": {
         "noeud": "ms",
         "montant": "ms"
@@ -1179,7 +1179,7 @@
             "isoler": true,
             "detailler": true
           },
-          "texte": "La fiche des médecins spécialistes ({ms}) donne le tableau des honoraires par spécialité : honoraires versés par l’Assurance Maladie, dépassements compris, divisés par l’effectif des libéraux. En moyenne, {ms_hono_par_pro} par spécialiste ; les spécialités à plateau technique (radiologie, radiothérapie…) ont des charges sans commune mesure."
+          "texte": "La fiche des médecins spécialistes ({ms}) donne le tableau des honoraires par spécialité : honoraires perçus, dépassements compris, recensés par l’Assurance Maladie (data.ameli), divisés par l’effectif des libéraux. En moyenne, {ms_hono_par_pro} par spécialiste ; les spécialités à plateau technique (radiologie, radiothérapie…) ont des charges sans commune mesure."
         }
       ]
     },
@@ -1195,7 +1195,7 @@
         "financement des CPTS",
         "rémunération des maisons de santé"
       ],
-      "reponse": "Dans la CSBM, les maisons de santé reçoivent {msp} et les CPTS {cpts} au titre des accords conventionnels interprofessionnels : c’est la part de ces accords comptée dans la consommation de soins, plus faible que les montants versés, que leurs fiches donnent.",
+      "reponse": "Au titre des accords conventionnels interprofessionnels (ACI), l’Assurance Maladie verse {aci_msp_verse} aux maisons de santé et {aci_cpts_verse} aux CPTS en {annee}{provisoire} ; la consommation de soins n’en compte que {msp} et {cpts}. La façon dont les comptes de la santé comptent le reste n’est pas publiée : la question est posée à la DREES.",
       "verifie": {
         "noeud": "msp",
         "montant": "msp"
@@ -1209,7 +1209,7 @@
             "detailler": true,
             "selection": "msp"
           },
-          "texte": "Les maisons de santé reçoivent {msp} et les CPTS {cpts} dans la CSBM, sur {exco} pour l’ensemble des structures d’exercice coordonné. La fiche de chacune compare ce montant aux sommes versées au titre de l’accord et explique l’écart : une part sert à la coordination et aux projets, hors des soins."
+          "texte": "Au titre des accords, l’Assurance Maladie verse {aci_msp_verse} aux maisons de santé et {aci_cpts_verse} aux CPTS ; la consommation de soins n’en compte que {msp} et {cpts}, sur {exco} pour l’ensemble des structures d’exercice coordonné. La fiche de chacune compare ces montants et explique l’écart : une part sert à la coordination et aux projets, hors des soins ; la façon dont les comptes de la santé comptent le reste n’est pas publiée (question posée à la DREES)."
         }
       ]
     },
@@ -1369,8 +1369,8 @@
         "les arrêts de travail augmentent-ils ?",
         "croissance des IJ"
       ],
-      "reponse": "Les indemnités journalières représentent {ij} en {annee}{provisoire}, soit {ij_so_ville_part} du sous-objectif des soins de ville et {ij_part} de l’ONDAM ; elles évoluent de {ij_evol} depuis {annee_debut}, contre {evol_ondam_pct} pour l’ONDAM, en euros courants et hors dépenses de crise.",
-      "reponse_si_debut": "Les indemnités journalières représentent {ij} en {annee}{provisoire}, soit {ij_so_ville_part} du sous-objectif des soins de ville et {ij_part} de l’ONDAM, hors dépenses de crise ; {annee} est l’année de départ de la série : choisissez une autre année pour voir leur évolution.",
+      "reponse": "Les indemnités journalières représentent {ij} en {annee}{provisoire}, soit {ij_so_ville_part} du sous-objectif des soins de ville et {ij_part} de l’ONDAM ; elles évoluent de {ij_evol} depuis {annee_debut}, contre {evol_ondam_pct} pour l’ONDAM, en euros courants et hors dépenses liées à la crise sanitaire.",
+      "reponse_si_debut": "Les indemnités journalières représentent {ij} en {annee}{provisoire}, soit {ij_so_ville_part} du sous-objectif des soins de ville et {ij_part} de l’ONDAM, hors dépenses liées à la crise sanitaire ; {annee} est l’année de départ de la série : choisissez une autre année pour voir leur évolution.",
       "verifie": {
         "perimetre": "ondam",
         "noeud": "ij",
@@ -1384,7 +1384,7 @@
             "entite": "ij",
             "comparer": "debut"
           },
-          "texte": "Les indemnités journalières représentent {ij} en {annee}{provisoire}, soit {ij_so_ville_part} du sous-objectif des soins de ville et {ij_part} de l’ONDAM ; elles évoluent de {ij_evol} depuis {annee_debut}, contre {evol_ondam_pct} pour l’ONDAM, en euros courants. Ce sont les indemnités du sous-objectif des soins de ville, tous régimes, hors dépenses de crise : une évolution n’est pas une cause.",
+          "texte": "Les indemnités journalières représentent {ij} en {annee}{provisoire}, soit {ij_so_ville_part} du sous-objectif des soins de ville et {ij_part} de l’ONDAM ; elles évoluent de {ij_evol} depuis {annee_debut}, contre {evol_ondam_pct} pour l’ONDAM, en euros courants. Champ : les indemnités journalières comptées dans le sous-objectif des soins de ville de l’ONDAM, tous régimes, hors dépenses liées à la crise sanitaire. Leur hausse ne dit rien, à elle seule, de ses causes.",
           "texte_si_debut": "Les indemnités journalières représentent {ij} en {annee}{provisoire}, soit {ij_so_ville_part} du sous-objectif des soins de ville et {ij_part} de l’ONDAM. {annee} est l’année de départ de la série : choisissez une autre année pour voir leur évolution."
         }
       ]
@@ -1413,7 +1413,7 @@
           "etat": {
             "perimetre": "pathologies"
           },
-          "texte": "La vue Pathologies répartit {patho_total} de dépenses remboursées en {annee_patho} entre groupes, grands postes et postes : les cancers comptent {patho_cancers}. Elle ne se raccorde ni à la CSBM ni à l’ONDAM ; le bandeau de champ affiche l’écart."
+          "texte": "La vue Pathologies répartit {patho_total} de dépenses remboursées en {annee_patho} entre groupes, grands postes et postes : les cancers comptent {patho_cancers}. Elle ne se raccorde ni à la CSBM ni à l’ONDAM, car son champ est différent : elle ne compte que les dépenses remboursées par l’Assurance Maladie, tous régimes, qui peuvent être rattachées à une personne, prestations en espèces comprises (indemnités journalières notamment), sans la part des complémentaires ni celle des ménages, et sa dernière année publiée est {annee_patho}. Le bandeau de champ affiche l’écart."
         }
       ]
     },
@@ -1442,7 +1442,7 @@
             "perimetre": "pathologies",
             "entite": "IRT_CAT_CAT"
           },
-          "texte": "La fiche d’un groupe de pathologies donne sa dépense affectée par patient : {patho_max_par_patient} pour le groupe « {patho_max_groupe} », qui représente {patho_irt}. C’est la dépense affectée à la pathologie, pas la dépense totale de ces patients ; une personne compte dans chacun de ses groupes."
+          "texte": "La fiche d’un groupe de pathologies donne sa dépense affectée par patient : {patho_max_par_patient} pour le groupe « {patho_max_groupe} », qui représente {patho_irt}. C’est la dépense affectée à la pathologie, pas la dépense totale de ces patients : un même patient peut apparaître dans plusieurs groupes, avec à chaque fois la dépense affectée à la pathologie en question."
         }
       ]
     },
@@ -1485,7 +1485,7 @@
         "balance commerciale de la santé",
         "solde des échanges de produits de santé"
       ],
-      "reponse": "Les importations sont estimées à environ {imports} (de {imports_bas} à {imports_haut}) sur {biens} d’achats de biens ; le solde des échanges de produits de santé est de {solde_sante} en {annee_balance} : {solde_pharmacie} pour la pharmacie, {solde_dispositifs} pour les dispositifs médicaux.",
+      "reponse": "Les importations comprises dans la dépense sont estimées entre {imports_bas} et {imports_haut}, avec une valeur centrale de {imports}, sur {biens} d’achats de biens. Le solde commercial des produits de santé (exportations moins importations) est une autre mesure : {solde_sante} en {annee_balance}, dont {solde_pharmacie} pour la pharmacie et {solde_dispositifs} pour les dispositifs médicaux.",
       "verifie": {
         "noeud": "agg_biens_dest",
         "montant": "biens"
@@ -1497,7 +1497,7 @@
             "entite": "agg_biens_dest",
             "panneau": "info-importations"
           },
-          "texte": "Les achats de biens ({biens}) comprennent environ {imports} d’importations, estimées. La fenêtre « i » de la tuile « Importations » montre le solde des échanges de produits de santé ({solde_sante} en {annee_balance}) : excédent de la pharmacie, déficit des dispositifs médicaux. Ce solde n’est pas l’estimation des importations du site."
+          "texte": "Les achats de biens ({biens}) comprennent des importations estimées entre {imports_bas} et {imports_haut}, avec une valeur centrale de {imports}. La fenêtre « i » de la tuile « Importations » montre aussi le solde commercial des produits de santé, c’est-à-dire les exportations moins les importations ({solde_sante} en {annee_balance}) : c’est une autre mesure, qui porte sur tous les échanges du pays, et non sur les seuls achats compris dans la dépense de santé."
         }
       ]
     },
