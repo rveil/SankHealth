@@ -43,7 +43,8 @@
     "Sénat": {"court": "Sénat"},
     "Inspection générale des affaires sociales (IGAS)": {"court": "IGAS"},
     "Assemblée nationale": {"court": "Assemblée nationale"},
-    "Caisse centrale de la Mutualité sociale agricole (CCMSA)": {"court": "MSA"}
+    "Caisse centrale de la Mutualité sociale agricole (CCMSA)": {"court": "MSA"},
+    "Journal officiel de la République française (DILA)": {"court": "Journal officiel"}
   },
   "sources": {
     "drees_cns": {
@@ -82,9 +83,9 @@
       "titre": "Les comptes de la sécurité sociale — rapport d’octobre 2024",
       "edition": "octobre 2024",
       "url": "https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/CCSS/2024/CCSS-octobre%202024.pdf",
-      "date_consultation": "2026-12-13",
-      "consultations": ["2026-12-06", "2026-12-11", "2026-12-13"],
-      "note": "ONDAM 2023 réalisé et sous-objectifs : fiche 2.2, tableau 1, p. 63 du PDF. ONDAM voté (initial et rectifié) et sous-objectifs : Tableau 1 « Réalisations dans le champ de l’ONDAM en 2023 », colonnes « ONDAM 2023 en LFSS 2023 » et « ONDAM 2023 en LFSS 2024 », p. 63 du PDF (relu dans l’extrait le 13 décembre 2026)."
+      "date_consultation": "2026-12-14",
+      "consultations": ["2026-12-06", "2026-12-11", "2026-12-13", "2026-12-14"],
+      "note": "ONDAM 2023 réalisé et sous-objectifs : fiche 2.2, tableau 1, p. 63 du PDF. ONDAM voté (initial et rectifié) et sous-objectifs : Tableau 1 « Réalisations dans le champ de l’ONDAM en 2023 », colonnes « ONDAM 2023 en LFSS 2023 » et « ONDAM 2023 en LFSS 2024 », p. 63 du PDF (relu dans l’extrait le 13 décembre 2026). Consultation des médecins généralistes (règlement arbitral de 2023, convention de 2024) : p. 74 du PDF, relue le 14 décembre 2026 (extrait sources/ccss/ccss-2024-10-p74-revalorisations-extrait.txt)."
     },
     "ccss_2025_10": {
       "libelle": "Commission des comptes de la sécurité sociale — rapport d’octobre 2025",
@@ -1299,6 +1300,87 @@
       "url": "https://statistiques.msa.fr/publication/bilan-demographique-et-financier-en-2025-regime-des-non-salaries-agricoles/",
       "date_consultation": "2026-12-13",
       "note": "IJ Amexa versées en 2025 : classeur, feuille « NSA1 », tableau 4, ligne « IJ AMEXA » ; synthèse, tableau 4 (78,6 M€). La synthèse ne publie pas la part des prestations maladie servies au titre des prestations spécifiques (hors protection universelle maladie) : seules les IJ Amexa sont isolées. Fichiers : « Bilan-NSA-2025.xlsx » et « Bilan-demographique-et-financier-NSA-2025.pdf » (juillet 2026). Extrait : sources/msa/bilan-nsa-2025-nsa1-tableau4.csv. Conditions de réutilisation : les mentions légales du site statistiques.msa.fr (lues le 13 décembre 2026) réservent les droits de reproduction ; les montants repris ici sont cités avec leur source (voir sources/msa/LISEZMOI.md et LICENCES.md)."
+    },
+    "jo_medecins_avenant9": {
+      "libelle": "Journal officiel — Avenant n° 9 à la convention médicale (arrêté du 22 septembre 2021, JO du 25 septembre 2021)",
+      "organisme": "Journal officiel de la République française (DILA)",
+      "titre": "Avenant n° 9 à la convention médicale (arrêté du 22 septembre 2021, JO du 25 septembre 2021)",
+      "edition": "JO du 25/09/2021",
+      "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000044097701",
+      "date_consultation": "2026-12-14",
+      "note": "Lu dans le stock ouvert du Journal officiel diffusé par la DILA (echanges.dila.gouv.fr, archive Freemium_jorf_global_20261108-140000.tar.gz, SHA-256 6e09df4105f15b62ff363c74c39637e1c9007a801aa8cca2f4bbeddb27edeb1a), Légifrance refusant les accès automatiques : texte assemblé de l’arrêté (version et articles, JORFTEXT000044097701) conservé dans sources/jorf/JORFTEXT000044097701.txt (voir sources/jorf/LISEZMOI.md)."
+    },
+    "jo_medecins_avenant6_annexe": {
+      "libelle": "Journal officiel — Annexe tarifaire de l’avenant n° 6 à la convention médicale (arrêté du 16 août 2018, JO du 23 août 2018)",
+      "organisme": "Journal officiel de la République française (DILA)",
+      "titre": "Annexe tarifaire de l’avenant n° 6 à la convention médicale (arrêté du 16 août 2018, JO du 23 août 2018)",
+      "edition": "JO du 23/08/2018",
+      "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000037324513",
+      "date_consultation": "2026-12-14",
+      "note": "Lu dans le stock ouvert du Journal officiel diffusé par la DILA (echanges.dila.gouv.fr, archive Freemium_jorf_global_20261108-140000.tar.gz, SHA-256 6e09df4105f15b62ff363c74c39637e1c9007a801aa8cca2f4bbeddb27edeb1a), Légifrance refusant les accès automatiques : texte assemblé de l’arrêté (version et articles, JORFTEXT000037324513) conservé dans sources/jorf/JORFTEXT000037324513.txt (voir sources/jorf/LISEZMOI.md)."
+    },
+    "jo_kines_avenant6": {
+      "libelle": "Journal officiel — Avenant n° 6 à la convention des masseurs-kinésithérapeutes (arrêté du 27 juin 2019, JO du 2 juillet 2019)",
+      "organisme": "Journal officiel de la République française (DILA)",
+      "titre": "Avenant n° 6 à la convention des masseurs-kinésithérapeutes (arrêté du 27 juin 2019, JO du 2 juillet 2019)",
+      "edition": "JO du 02/07/2019",
+      "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000038711955",
+      "date_consultation": "2026-12-14",
+      "note": "Lu dans le stock ouvert du Journal officiel diffusé par la DILA (echanges.dila.gouv.fr, archive Freemium_jorf_global_20261108-140000.tar.gz, SHA-256 6e09df4105f15b62ff363c74c39637e1c9007a801aa8cca2f4bbeddb27edeb1a), Légifrance refusant les accès automatiques : texte assemblé de l’arrêté (version et articles, JORFTEXT000038711955) conservé dans sources/jorf/JORFTEXT000038711955.txt (voir sources/jorf/LISEZMOI.md)."
+    },
+    "jo_infirmiers_avenant10": {
+      "libelle": "Journal officiel — Avenant n° 10 à la convention des infirmiers (arrêté du 25 juillet 2023, JO du 29 juillet 2023)",
+      "organisme": "Journal officiel de la République française (DILA)",
+      "titre": "Avenant n° 10 à la convention des infirmiers (arrêté du 25 juillet 2023, JO du 29 juillet 2023)",
+      "edition": "JO du 29/07/2023",
+      "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000047901936",
+      "date_consultation": "2026-12-14",
+      "note": "Lu dans le stock ouvert du Journal officiel diffusé par la DILA (echanges.dila.gouv.fr, archive Freemium_jorf_global_20261108-140000.tar.gz, SHA-256 6e09df4105f15b62ff363c74c39637e1c9007a801aa8cca2f4bbeddb27edeb1a), Légifrance refusant les accès automatiques : texte assemblé de l’arrêté (version et articles, JORFTEXT000047901936) conservé dans sources/jorf/JORFTEXT000047901936.txt (voir sources/jorf/LISEZMOI.md)."
+    },
+    "jo_sages_femmes_avenant7": {
+      "libelle": "Journal officiel — Avenant n° 7 à la convention des sages-femmes (arrêté du 23 août 2023, JO du 25 août 2023)",
+      "organisme": "Journal officiel de la République française (DILA)",
+      "titre": "Avenant n° 7 à la convention des sages-femmes (arrêté du 23 août 2023, JO du 25 août 2023)",
+      "edition": "JO du 25/08/2023",
+      "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000047996109",
+      "date_consultation": "2026-12-14",
+      "note": "Lu dans le stock ouvert du Journal officiel diffusé par la DILA (echanges.dila.gouv.fr, archive Freemium_jorf_global_20261108-140000.tar.gz, SHA-256 6e09df4105f15b62ff363c74c39637e1c9007a801aa8cca2f4bbeddb27edeb1a), Légifrance refusant les accès automatiques : texte assemblé de l’arrêté (version et articles, JORFTEXT000047996109) conservé dans sources/jorf/JORFTEXT000047996109.txt (voir sources/jorf/LISEZMOI.md)."
+    },
+    "jo_orthoptistes_avenant16": {
+      "libelle": "Journal officiel — Avenant n° 16 à la convention des orthoptistes (arrêté du 12 juillet 2023, JO du 19 juillet 2023)",
+      "organisme": "Journal officiel de la République française (DILA)",
+      "titre": "Avenant n° 16 à la convention des orthoptistes (arrêté du 12 juillet 2023, JO du 19 juillet 2023)",
+      "edition": "JO du 19/07/2023",
+      "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000047858563",
+      "date_consultation": "2026-12-14",
+      "note": "Lu dans le stock ouvert du Journal officiel diffusé par la DILA (echanges.dila.gouv.fr, archive Freemium_jorf_global_20261108-140000.tar.gz, SHA-256 6e09df4105f15b62ff363c74c39637e1c9007a801aa8cca2f4bbeddb27edeb1a), Légifrance refusant les accès automatiques : texte assemblé de l’arrêté (version et articles, JORFTEXT000047858563) conservé dans sources/jorf/JORFTEXT000047858563.txt (voir sources/jorf/LISEZMOI.md)."
+    },
+    "jo_transports_avenant10": {
+      "libelle": "Journal officiel — Avenant n° 10 à la convention des transporteurs sanitaires (arrêté du 26 février 2021, JO du 7 mars 2021)",
+      "organisme": "Journal officiel de la République française (DILA)",
+      "titre": "Avenant n° 10 à la convention des transporteurs sanitaires (arrêté du 26 février 2021, JO du 7 mars 2021)",
+      "edition": "JO du 07/03/2021",
+      "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000043221335",
+      "date_consultation": "2026-12-14",
+      "note": "Lu dans le stock ouvert du Journal officiel diffusé par la DILA (echanges.dila.gouv.fr, archive Freemium_jorf_global_20261108-140000.tar.gz, SHA-256 6e09df4105f15b62ff363c74c39637e1c9007a801aa8cca2f4bbeddb27edeb1a), Légifrance refusant les accès automatiques : texte assemblé de l’arrêté (version et articles, JORFTEXT000043221335) conservé dans sources/jorf/JORFTEXT000043221335.txt (voir sources/jorf/LISEZMOI.md)."
+    },
+    "jo_transports_avenant11": {
+      "libelle": "Journal officiel — Avenant n° 11 à la convention des transporteurs sanitaires (arrêté du 3 mai 2023, JO du 6 mai 2023)",
+      "organisme": "Journal officiel de la République française (DILA)",
+      "titre": "Avenant n° 11 à la convention des transporteurs sanitaires (arrêté du 3 mai 2023, JO du 6 mai 2023)",
+      "edition": "JO du 06/05/2023",
+      "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000047524277",
+      "date_consultation": "2026-12-14",
+      "note": "Lu dans le stock ouvert du Journal officiel diffusé par la DILA (echanges.dila.gouv.fr, archive Freemium_jorf_global_20261108-140000.tar.gz, SHA-256 6e09df4105f15b62ff363c74c39637e1c9007a801aa8cca2f4bbeddb27edeb1a), Légifrance refusant les accès automatiques : texte assemblé de l’arrêté (version et articles, JORFTEXT000047524277) conservé dans sources/jorf/JORFTEXT000047524277.txt (voir sources/jorf/LISEZMOI.md)."
+    },
+    "jo_pharmaciens_avenant1": {
+      "libelle": "Journal officiel — Avenant n° 1 à la convention des pharmaciens titulaires d’officine (arrêté du 5 juillet 2024, JO du 7 juillet 2024)",
+      "organisme": "Journal officiel de la République française (DILA)",
+      "titre": "Avenant n° 1 à la convention des pharmaciens titulaires d’officine (arrêté du 5 juillet 2024, JO du 7 juillet 2024)",
+      "edition": "JO du 07/07/2024",
+      "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049892219",
+      "date_consultation": "2026-12-14",
+      "note": "Lu dans le stock ouvert du Journal officiel diffusé par la DILA (echanges.dila.gouv.fr, archive Freemium_jorf_global_20261108-140000.tar.gz, SHA-256 6e09df4105f15b62ff363c74c39637e1c9007a801aa8cca2f4bbeddb27edeb1a), Légifrance refusant les accès automatiques : texte assemblé de l’arrêté (version et articles, JORFTEXT000049892219) conservé dans sources/jorf/JORFTEXT000049892219.txt (voir sources/jorf/LISEZMOI.md)."
     }
   }
 }

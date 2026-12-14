@@ -30,6 +30,8 @@ import { reperesDuNoeud, sourcesDesReperes } from '../exercice-coordonne.js';
 import { questionsDuNoeud } from '../questions-noeud.js';
 import { contenuFichePathologie, fichePerimetrePathologies, PERIMETRE as PATHOLOGIES } from '../pathologies-vue.js';
 import { OndamVote, voteDuNoeud } from './ondam-vote.js';
+import { Revalorisations } from './revalorisations.js';
+import { revalorisationsDe, parAnnee, entreAnnees, libelleMesure, dateCourte } from '../revalorisations.js';
 import { ondamVote } from '../ondam-vote.js';
 
 // « de la CSBM », « de l'ONDAM », « de la DCSi »
@@ -114,6 +116,8 @@ export function contenuFiche(app, id) {
     secteurs,
     // ONDAM voté, rectifié et réalisé (version 0.65.0) : sous-objectif du poste, ou total
     ondamVote: S.perimetre === 'ondam' ? voteDuNoeud(donnees, n, S.year) : null,
+    // revalorisations tarifaires de l'offreur (version 0.67.0)
+    revalorisations: S.perimetre === 'ondam' || S.perimetre === 'pathologies' ? [] : revalorisationsDe(donnees, modele, id),
     methode: secteurs && secteurs.bande ? secteurs.bande.methode : niveau2 ? niveau2.methode : finInfo ? finInfo.methode : modeInfo ? modeInfo.methode : S.perimetre === 'ondam' ? n.methodeOndam || null : (n.kind === 'acteur') && modele.ACTEURS.find(a => a.id === n.id)
       ? modele.ACTEURS.find(a => a.id === n.id).methodeFin : null,
     lienOrganisme: niveau2 ? niveau2.organisme : finInfo ? finInfo.organisme : null,
@@ -370,12 +374,17 @@ function mettreEnForme(app, x) {
       statut: v.prov.statut, serie: ev.serie, statutSerie: statutDeLaSerie(ev.serie),
       // repère d'inflation (version 0.64.0) : la série est en euros courants
       indices: indicesPrix(app.props.donnees),
+      // revalorisations tarifaires datées (version 0.67.0)
+      reperes: S.perimetre === 'csbm' || S.perimetre === 'dcsi' ? parAnnee(revalorisationsDe(app.props.donnees, modele, x.idEntite)) : null,
     });
   }
   const c = app.comparaison, ref = S.comparer;
   if (c && x.idEntite && c.noeuds[x.idEntite]) {
     const e = c.noeuds[x.idEntite];
-    lignes.push({ id: 'comparaison', libelle: `Écart à ${ref}`, texte: `${fmtEcart(e.ecart)}${e.pct != null ? ' (' + pctEcart(e.pct) + ')' : ''} par rapport à ${ref}, vue affichée, euros courants`, statut: e.prov ? e.prov.statut : 'calcule' });
+    // revalorisations intervenues entre les deux années comparées (version 0.67.0)
+    const rv = S.perimetre === 'csbm' || S.perimetre === 'dcsi' ? entreAnnees(revalorisationsDe(app.props.donnees, modele, x.idEntite), +ref, +S.year) : [];
+    lignes.push({ id: 'comparaison', libelle: `Écart à ${ref}`, texte: `${fmtEcart(e.ecart)}${e.pct != null ? ' (' + pctEcart(e.pct) + ')' : ''} par rapport à ${ref}, vue affichée, euros courants`, statut: e.prov ? e.prov.statut : 'calcule',
+      note: rv.length ? `Revalorisations de ${Math.min(+ref, +S.year)} à ${Math.max(+ref, +S.year)} : ${rv.map(m => `${libelleMesure(m)} (${dateCourte(m.date_effet)})`).join(' ; ')}.` : null });
   }
   const ra = x.ratios;
   if (ra.parHabitant) lignes.push({ id: 'habitant', libelle: 'Par habitant', texte: `≈ ${fmtEuros(ra.parHabitant.valeur)} par habitant en ${ra.annee}${ra.parHabitant.provisoire ? ' (population provisoire)' : ''}`, statut: ra.parHabitant.prov.statut });
@@ -525,6 +534,7 @@ export function Fiche({ fiche, fermer, app, filtre = null, repliee = false, depl
         ${fiche.modes ? html`<${ModesRemuneration} m=${fiche.modes} app=${app} />` : null}
         ${fiche.secteurs ? html`<${ParSecteur} s=${fiche.secteurs} app=${app} />` : null}
         ${fiche.ondamVote && app ? html`<${OndamVote} b=${fiche.ondamVote} textes=${app.props.donnees.textes.ondam_vote} />` : null}
+        ${fiche.revalorisations && fiche.revalorisations.length && app ? html`<${Revalorisations} mesures=${fiche.revalorisations} textes=${app.props.donnees.textes.revalorisations} sources=${app.props.donnees.sources} />` : null}
         ${fiche.perspective ? html`<${Perspective} p=${fiche.perspective} />` : null}
         ${fiche.perspective && fiche.perspective.bloc && app ? html`<${Croissance} e=${fiche.perspective.bloc} app=${app} /><${PrixVolume} e=${fiche.perspective.bloc} app=${app} />` : null}
         ${fiche.organismes && app ? html`<${ParOrganisme} dec=${fiche.organismes} app=${app} />` : null}
@@ -642,7 +652,7 @@ function Perspective({ p }) {
       ${p.lignes.map(l => html`<div class="hf-perspective-ligne" data-ratio=${l.id}>
         <dt>${l.libelle}</dt>
         <dd>
-          ${l.serie ? html`<${Courbe} serie=${l.serie} statut=${l.statutSerie} indices=${l.indices} />` : null}
+          ${l.serie ? html`<${Courbe} serie=${l.serie} statut=${l.statutSerie} indices=${l.indices} reperes=${l.reperes} />` : null}
           <span class="hf-num">${l.texte}</span> ${pastille(l.statut)}
           ${l.note ? html`<div class="hf-perspective-note">${l.note}</div>` : null}
         </dd>
