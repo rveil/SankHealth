@@ -23,8 +23,8 @@ test('chaque tarif se lit dans son extrait, au passage indiqué ; le fichier est
     const x = m[k], t = TEXTES[x.texte];
     const s = normaliser(lireTexte(t.extrait));
     assert.ok(new RegExp(x.motif).test(s), `${m.id}.${k} : passage absent de ${t.extrait}`);
-    // la valeur elle-même figure dans le passage (sauf ancien tarif calculé)
-    if (!(k === 'ancien' && m.ancienCalcule)) {
+    // la valeur elle-même figure dans le passage (sauf tarif calculé)
+    if (!m[`${k}Calcule`]) {
       const passage = s.match(new RegExp(x.motif))[0];
       assert.ok(passage.includes(String(x.valeur).replace('.', ',')), `${m.id}.${k} : ${x.valeur} absent de « ${passage} »`);
     }
@@ -72,7 +72,7 @@ test('rattachement : offreur, famille, membre ; regroupement par année ; compar
   assert.deepEqual(ids('cliniques'), []);
   const g = parAnnee(revalorisationsDe(donnees, modele, 'mg'));
   assert.deepEqual(g.map(x => x.annee), [...new Set(g.map(x => x.annee))].sort());
-  assert.deepEqual(entreAnnees(revalorisationsDe(donnees, modele, 'mg'), 2025, 2023).map(m => m.id).sort(), ['mg_g_2023', 'mg_g_2024', 'ms_apc_2022'].filter(x => !x.startsWith('ms')).sort());
+  assert.deepEqual(entreAnnees(revalorisationsDe(donnees, modele, 'mg'), 2025, 2023).map(m => m.id).sort(), ['coe_2023', 'coe_2024', 'coe_2025', 'mg_g_2023', 'mg_g_2024', 'ms_apc_2023', 'ms_apc_2024']);
   assert.equal(tarifs(R.mesures.find(m => m.id === 'mg_g_2024')), '26,50 € → 30 €');
   assert.equal(tarifs(R.mesures.find(m => m.id === 'mk_coef8_2021')), 'AMK 7,6 → AMK 8');
   assert.equal(dateCourte('2024-12'), 'déc. 2024');

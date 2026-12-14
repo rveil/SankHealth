@@ -13,10 +13,10 @@
 // (echanges.dila.gouv.fr, archive Freemium_jorf_global_20261108-140000.tar.gz,
 // SHA-256 6e09df4105f15b62ff363c74c39637e1c9007a801aa8cca2f4bbeddb27edeb1a),
 // texte assemblé de chaque arrêté (version et articles) dans sources/jorf/ ;
-// rapport de la Commission des comptes de la sécurité sociale d'octobre 2024
-// (p. 74) pour la consultation des généralistes, dont les annexes tarifaires
-// du règlement arbitral de 2023 et de la convention de 2024 ne sont publiées
-// qu'en image au Journal officiel.
+// pour le règlement arbitral des médecins de 2023, la convention médicale de
+// 2024 et la convention des chirurgiens-dentistes de 2023, dont les annexes
+// ne figurent pas dans ce stock, extraits authentifiés du Journal officiel
+// (PDF) : couche texte des pages utiles, numéro de page du PDF indiqué.
 //
 // Dates d'effet : la date écrite dans le texte quand il en donne une ; sinon,
 // la date calculée selon la règle du texte (« à l'expiration du délai
@@ -49,21 +49,70 @@ export const TEXTES = {
   jo_transports_avenant10: { extrait: 'sources/jorf/JORFTEXT000043221335.txt', jorf: 'JORFTEXT000043221335', intitule: 'Avenant n° 10 à la convention des transporteurs sanitaires (arrêté du 26 février 2021, JO du 7 mars 2021)', publication: '2021-03-07' },
   jo_transports_avenant11: { extrait: 'sources/jorf/JORFTEXT000047524277.txt', jorf: 'JORFTEXT000047524277', intitule: 'Avenant n° 11 à la convention des transporteurs sanitaires (arrêté du 3 mai 2023, JO du 6 mai 2023)', publication: '2023-05-06' },
   jo_pharmaciens_avenant1: { extrait: 'sources/jorf/JORFTEXT000049892219.txt', jorf: 'JORFTEXT000049892219', intitule: 'Avenant n° 1 à la convention des pharmaciens titulaires d’officine (arrêté du 5 juillet 2024, JO du 7 juillet 2024)', publication: '2024-07-07' },
-  ccss_2024_10: { extrait: 'sources/ccss/ccss-2024-10-p74-revalorisations-extrait.txt', intitule: 'Commission des comptes de la sécurité sociale, rapport d’octobre 2024, p. 74 du PDF', publication: null },
+  jo_medecins_reglement_2023: { extrait: 'sources/jorf/joe_20230430_0102_0016-extrait.txt', jorf: 'JORFTEXT000047507132', intitule: 'Règlement arbitral des médecins (arrêté du 28 avril 2023, JO du 30 avril 2023)', publication: '2023-04-30', pdf: { fichier: 'joe_20230430_0102_0016.pdf', sha256: 'da8c613250401090ca5656174e6ce5e3b88765a73942dfd67f7717068acfe008' } },
+  jo_medecins_convention_2024: { extrait: 'sources/jorf/joe_20240621_0145_0022-extrait.txt', jorf: 'JORFTEXT000049757919', intitule: 'Convention médicale du 4 juin 2024 (arrêté du 20 juin 2024, JO du 21 juin 2024)', publication: '2024-06-21', pdf: { fichier: 'joe_20240621_0145_0022.pdf', sha256: '47567258492240e6187d0928eb3daa7f500cfcc771ff09a8062e7555e212d6bf' } },
+  jo_dentistes_convention_2023: { extrait: 'sources/jorf/joe_20230825_0196_0030-extrait.txt', jorf: 'JORFTEXT000047996103', intitule: 'Convention des chirurgiens-dentistes du 21 juillet 2023 (arrêté du 23 août 2023, JO du 25 août 2023)', publication: '2023-08-25', pdf: { fichier: 'joe_20230825_0196_0030.pdf', sha256: '477b71e81ae44d94d551356ac195ae2c04688b9b698fd5cda1c14a11237ce6db' } },
 };
 
 const DELAI = 'à l’expiration du délai de six mois suivant l’approbation (article L. 162-14-1-1 du code de la sécurité sociale)';
-const v = (valeur, texte, motif) => ({ valeur, texte, motif });
+const v = (valeur, texte, motif, page) => ({ valeur, texte, motif, ...(page ? { page } : {}) });
+const f2 = x => x.toFixed(2).replace('.', ',');
+const RA = 'jo_medecins_reglement_2023', CM = 'jo_medecins_convention_2024', CD = 'jo_dentistes_convention_2023';
+const ARBITRAL = 'date écrite dans le texte : 1er novembre 2023, ou échéance du délai de six mois s’il est postérieur';
+const CM_DELAI = `${DELAI}, après modification de la nomenclature : mois calculé`;
+const ECRITE = 'date écrite dans le texte, après modification de la nomenclature';
+const PROGRAMMEE = `${ECRITE} ; mesure programmée, texte publié`;
 
 // date : AAAA-MM-JJ ou AAAA-MM (au mois près) ; regle : comment elle est obtenue.
 export const MESURES = [
   // ---- Médecins ----
+  // Règlement arbitral de 2023 (annexe 1 : article 1, tarifs en vigueur ; article 2, nouveaux tarifs)
   { id: 'mg_g_2023', profession: 'médecins généralistes', offreurs: ['mg'], acte: 'Consultation de référence du généraliste (G)', unite: '€',
-    ancien: v(25, 'ccss_2024_10', 'consultation de base de 25 € à 26,5 € le 1er novembre ?2023'), nouveau: v(26.5, 'ccss_2024_10', 'consultation de base de 25 € à 26,5 € le 1er novembre ?2023'),
-    date: '2023-11-01', regle: 'date écrite dans la source', texte: 'Règlement arbitral approuvé par arrêté du 28 avril 2023 (JO du 30 avril 2023) ; tarif cité par la Commission des comptes de la sécurité sociale, l’annexe du règlement n’étant publiée qu’en image au Journal officiel', source: 'ccss_2024_10' },
+    ancien: v(25, RA, 'VS\\+MMG 2,00 2,00 2,00 2,00', 18), ancienCalcule: 'consultation C (23 €) et majoration MMG (2 €) de l’annexe 1, article 1',
+    nouveau: v(26.5, RA, 'VS\\+MMG 3,5 3,8 3,8 3,8', 27), nouveauCalcule: 'consultation C (23 €) et majoration MMG portée à 3,50 € (annexe 1, article 2)',
+    date: '2023-11-01', regle: ARBITRAL, texte: RA, source: RA },
+  { id: 'ms_mpc_2023', profession: 'médecins spécialistes', offreurs: ['ms'], acte: 'Majoration MPC de la consultation des spécialistes (CS)', unite: '€',
+    ancien: v(2, RA, 'générales de la NGAP 2,00 2,00 2,00 2,00', 31), nouveau: v(3.5, RA, 'Majoration \\(MPC\\) de la CS dans les conditions fixées par l.article 2 bis des dispositions générales de la NGAP 3,50 3,80', 45),
+    date: '2023-11-01', regle: ARBITRAL, texte: RA, source: RA },
+  { id: 'ms_apc_2023', profession: 'médecins spécialistes et généralistes', offreurs: ['ms', 'mg'], acte: 'Avis ponctuel de consultant (APC)', unite: '€',
+    ancien: v(55, RA, 'Avis ponctuel de consultant APC 55,00 66,00', 31), nouveau: v(56.5, RA, 'Avis ponctuel de consultant APC 56,50 67,80', 46),
+    date: '2023-11-01', regle: ARBITRAL, texte: RA, source: RA },
+  { id: 'coe_2023', profession: 'médecins généralistes et pédiatres', offreurs: ['mg', 'ms'], membres: ['mg_hors_mep', 'spec_pediatrie'], acte: 'Consultation des examens obligatoires de l’enfant donnant lieu à certificat (COE)', unite: '€',
+    ancien: v(46, RA, 'certificat : COE \\(prévue à l’article 14\\.9 de la NGAP\\) 46,00', 20), nouveau: v(47.5, RA, 'certificat : COE \\(prévue à l’article 14\\.9 de la NGAP\\) 47,50', 27),
+    date: '2023-11-01', regle: ARBITRAL, texte: RA, source: RA },
+  // Convention médicale de 2024 (annexe 1 : article 1, tarifs en vigueur ; article 2, nouveaux tarifs par date)
   { id: 'mg_g_2024', profession: 'médecins généralistes', offreurs: ['mg'], acte: 'Consultation de référence du généraliste (G)', unite: '€',
-    ancien: v(26.5, 'ccss_2024_10', 'consultation de base de 25 € à 26,5 €'), nouveau: v(30, 'ccss_2024_10', 'entreront en vigueur en décembre \\(passage à 30 €\\)'),
-    date: '2024-12', regle: 'mois écrit dans la source (décembre 2024)', texte: 'Convention médicale du 4 juin 2024 approuvée par arrêté du 20 juin 2024 (JO du 21 juin 2024) ; tarif cité par la Commission des comptes de la sécurité sociale, l’annexe de la convention n’étant publiée qu’en image au Journal officiel', source: 'ccss_2024_10' },
+    ancien: v(26.5, CM, '« VGS » pour VS\\+MMG 3,5 3,8 3,8 3,8', 170), ancienCalcule: 'consultation C (23 €) et majoration MMG (3,50 €) de l’annexe 1, article 1',
+    nouveau: v(30, CM, 'pour les médecins généralistes : G ou VG 30,00 36,00', 181),
+    date: '2024-12', regle: CM_DELAI, calculee: true, texte: CM, source: CM },
+  ...[['psy', 'psychiatres et neurologues', ['spec_psychiatrie'], 'Consultation de référence des psychiatres et des neurologues (CNP, auparavant CNPSY et MPC)', 'pour les psychiatres et les neurologues : CNP ou VNP', 46.7, 'Majoration MPC de la CNPSY pour les neurologues, neuropsychiatres et psychiatres 4,20', 'consultation CNPSY (42,50 €) et majoration MPC (4,20 €) de l’annexe 1, article 1', 50, 52],
+      ['gyn', 'gynécologues médicaux', ['spec_gynecologie'], 'Consultation de référence des gynécologues médicaux (CS, auparavant CS et MGM)', 'pour les médecin spécialiste en gynécologie médicale \\(code spécialité 70 ou 79\\) : CS ou VS \\(prévue à l’article 2\\.1 et 15 de la NGAP\\)', 28.5, 'non cumulable avec la MPC 5,50 5,80', 'consultation CS (23 €) et majoration MGM (5,50 €) de l’annexe 1, article 1', 32, 35],
+      ['ger', 'gériatres', ['autres.ms'], 'Consultation de référence des gériatres (CS, auparavant CS et MPC)', 'pour les spécialistes gériatres : CS ou VS', 26.5, 'Majoration MPC de la CS pour les spécialistes hors 3,50 3,80', 'consultation CS (23 €) et majoration MPC (3,50 €) de l’annexe 1, article 1', 32, 37],
+      ['mpr', 'médecins de médecine physique et de réadaptation', ['autres.ms'], 'Consultation de référence des médecins de médecine physique et de réadaptation (CS, auparavant CS et MPC)', 'pour les spécialistes MPR : CS ou VS', 26.5, 'Majoration MPC de la CS pour les spécialistes hors 3,50 3,80', 'consultation CS (23 €) et majoration MPC (3,50 €) de l’annexe 1, article 1', 31, 35],
+  ].flatMap(([id, profession, membres, acte, ligne, a, ma, calc, n1, n2]) => [
+    { id: `ms_${id}_2024`, profession, offreurs: ['ms'], membres, acte, unite: '€',
+      ancien: v(a, CM, ma, 171), ancienCalcule: calc, nouveau: v(n1, CM, `${ligne} ${f2(n1)}`, 181),
+      date: '2024-12', regle: CM_DELAI, calculee: true, texte: CM, source: CM },
+    { id: `ms_${id}_2025`, profession, offreurs: ['ms'], membres, acte, unite: '€',
+      ancien: v(n1, CM, `${ligne} ${f2(n1)}`, 181), nouveau: v(n2, CM, `${ligne} ${f2(n2)}`, 185),
+      date: '2025-07-01', regle: ECRITE, texte: CM, source: CM },
+  ]),
+  { id: 'ms_ceh_2025', profession: 'pédiatres', offreurs: ['ms'], membres: ['spec_pediatrie'], acte: 'Consultation de référence des pédiatres pour les enfants de 0 à 2 ans (CEH)', unite: '€',
+    ancien: v(39, CM, 'pour les pédiatres et des enfants de 0 à 2 ans : CEH 39,00', 181), nouveau: v(40, CM, 'pour les pédiatres et des enfants de 0 à 2 ans : CEH 40,00', 185),
+    date: '2025-07-01', regle: ECRITE, texte: CM, source: CM },
+  { id: 'ms_apc_2024', profession: 'médecins spécialistes et généralistes', offreurs: ['ms', 'mg'], acte: 'Avis ponctuel de consultant (APC)', unite: '€',
+    ancien: v(56.5, CM, 'Avis ponctuel de consultant au cabinet : APC 56,50', 172), nouveau: v(60, CM, 'Avis ponctuel de consultant APC \\(ou APV\\) hors gériatre, psychiatre ou neurologue 60,00', 182),
+    date: '2024-12', regle: CM_DELAI, calculee: true, texte: CM, source: CM },
+  ...[['2024', 47.5, 173, 54, 183, '2024-12', CM_DELAI, true], ['2025', 54, 183, 60, 186, '2025-07-01', ECRITE, false]].map(([an, a, pa, n, pn, date, regle, calculee]) => (
+    { id: `coe_${an}`, profession: 'médecins généralistes et pédiatres', offreurs: ['mg', 'ms'], membres: ['mg_hors_mep', 'spec_pediatrie'], acte: 'Consultation des examens obligatoires de l’enfant donnant lieu à certificat (COE)', unite: '€',
+      ancien: v(a, CM, `certificat : COE \\(prévue à l’article 14\\.9 de la NGAP\\) ${f2(a)}`, pa), nouveau: v(n, CM, `certificat : COE \\(prévue à l’article 14\\.9 de la NGAP\\) ${f2(n)}`, pn),
+      date, regle, ...(calculee ? { calculee } : {}), texte: CM, source: CM })),
+  { id: 'md_mdn_2026', profession: 'médecins généralistes et spécialistes', offreurs: ['mg', 'ms'], acte: 'Majoration de déplacement pour visite à domicile justifiée de nuit, de 20 h à minuit et de 6 h à 8 h (MDN)', unite: '€',
+    ancien: v(38.5, CM, 'de 20H00 à 00H00 et de 06H00 à 08H00 : MDN 38,50', 179), nouveau: v(45, CM, 'de 20H00 à 00H00 et de 06H00 à 08H00 : MDN 45,00', 188),
+    date: '2026-01-01', regle: PROGRAMMEE, texte: CM, source: CM },
+  { id: 'md_mdd_2026', profession: 'médecins généralistes et spécialistes', offreurs: ['mg', 'ms'], acte: 'Majoration de déplacement pour visite à domicile justifiée le dimanche et les jours fériés (MDD)', unite: '€',
+    ancien: v(22.6, CM, 'jour férié MDD \\(2\\) prévue à l’article 14\\.2 de la NGAP\\) 22,60', 179), nouveau: v(29.1, CM, 'jour férié MDD \\(2\\) prévue à l’article 14\\.2 de la NGAP\\) 29,10', 188),
+    date: '2026-01-01', regle: PROGRAMMEE, texte: CM, source: CM },
   { id: 'ms_cnpsy_2022', profession: 'psychiatres, neuropsychiatres et neurologues', offreurs: ['ms'], membres: ['spec_psychiatrie'], acte: 'Consultation des psychiatres, neuropsychiatres et neurologues (CNPSY)', unite: '€',
     ancien: v(39, 'jo_medecins_avenant9', 'CNPSY\\) est portée « de 39 euros à 42,5 euros'), nouveau: v(42.5, 'jo_medecins_avenant9', 'CNPSY\\) est portée « de 39 euros à 42,5 euros'),
     date: '2022-04-01', regle: `premier jour du mois suivant l’expiration du délai de six mois suivant l’approbation (article 1-4 de l’avenant ; article L. 162-14-1-1 du code de la sécurité sociale) : date calculée`, calculee: true, texte: 'jo_medecins_avenant9', source: 'jo_medecins_avenant9' },
@@ -119,6 +168,20 @@ export const MESURES = [
     ancien: v(2.5, 'jo_orthophonistes_avenant16', 'AMO 2,50 2,62'), nouveau: v(2.6, 'jo_orthophonistes_avenant20', 'AMO \\| 2,60 \\| 2,72'),
     date: '2024-02', regle: `${DELAI} : mois calculé`, calculee: true,
     note: 'ancien tarif de l’annexe I de l’avenant n° 16 (2017) ; les avenants n° 18 et 19 ne figurent pas dans le stock du Journal officiel', texte: 'jo_orthophonistes_avenant20', source: 'jo_orthophonistes_avenant20', source_ancien: 'jo_orthophonistes_avenant16' },
+  // ---- Chirurgiens-dentistes (convention de 2023 : annexe I, annexe II à tarifs datés, annexe V) ----
+  { id: 'cd_bdc_2025', profession: 'chirurgiens-dentistes', offreurs: ['dentistes'], acte: 'Examen de prévention bucco-dentaire de 3 à 24 ans et des femmes enceintes, examen simple (BDC)', unite: '€',
+    ancien: v(30, CD, 'Examen simple \\(BDC\\) 30 €', 94), nouveau: v(40, CD, 'Examen simple \\(BDC\\) 40 €', 95),
+    date: '2025-01-01', regle: 'date écrite dans le texte', texte: CD, source: CD },
+  { id: 'cd_hbfd008_2025', profession: 'chirurgiens-dentistes', offreurs: ['dentistes'], acte: 'Exérèse de la pulpe vivante d’une molaire permanente (HBFD008)', unite: '€',
+    ancien: v(100, CD, 'HBFD008 Exérèse de la pulpe vivante d’une molaire permanente 1 0 1,079 100,00', 102), nouveau: v(104, CD, 'HBFD008 Exérèse de la pulpe vivante d’une molaire permanente 1 0 1,079 100,00 100,00 104,00', 102),
+    date: '2025-01-01', regle: 'date écrite dans le texte (colonne du tableau)', texte: CD, source: CD },
+  { id: 'cd_hbfd006_2026', profession: 'chirurgiens-dentistes', offreurs: ['dentistes'], acte: 'Biopulpotomie d’une dent temporaire (HBFD006)', unite: '€',
+    ancien: v(23.92, CD, 'HBFD006 Exérèse de la pulpe camérale \\[Biopulpotomie\\] d.une dent temporaire 1 0 1,079 23,00 23,00 23,92', 102), nouveau: v(36, CD, 'HBFD006 Exérèse de la pulpe camérale \\[Biopulpotomie\\] d.une dent temporaire 1 0 1,079 23,00 23,00 23,92 36,00', 102),
+    date: '2026-01-01', regle: 'date écrite dans le texte (colonne du tableau) ; mesure programmée, texte publié', texte: CD, source: CD },
+  ...[['hbld634', 'couronne céramométallique sur une incisive, une canine ou une première prémolaire (HBLD634)', 500, 515], ['hbld350', 'couronne monolithique en zircone sur une dent autre qu’une molaire (HBLD350)', 440, 453.2]].map(([code, acte, a, n]) => (
+    { id: `cd_${code}_2026`, profession: 'chirurgiens-dentistes', offreurs: ['dentistes'], acte: `Honoraire limite de facturation : ${acte}`, unite: '€',
+      ancien: v(a, CD, `${code.toUpperCase()} ${f2(a)}`, 151), nouveau: v(n, CD, `${code.toUpperCase()} ${f2(a)} ${f2(n)}`, 151),
+      date: '2026-01-01', regle: 'date écrite dans le texte (colonne du tableau) ; mesure programmée, texte publié', note: 'plafond d’honoraires des actes à entente directe limitée (annexe V)', texte: CD, source: CD })),
   // ---- Pharmacies (programmé, texte publié) ----
   { id: 'pharma_hd_age_2026', profession: 'pharmaciens titulaires d’officine', offreurs: ['pharmacies'], acte: 'Honoraire à l’ordonnance pour les enfants de moins de 3 ans et les patients de plus de 70 ans (TTC)', unite: '€', drom: 'outre-mer : majoré selon le département',
     ancien: v(1.58, 'jo_pharmaciens_avenant1', 'Métropole : 1,58 € - Réunion : 2 € - Martinique/Guadeloupe : 2,09 €'), nouveau: v(1.68, 'jo_pharmaciens_avenant1', 'Métropole : 1,58 € - Réunion : 2 € - Martinique/Guadeloupe : 2,09 € - Guyane ; 2,12 € - Mayotte : 2,15 € A compter du 1er janvier 2026 : - Métropole : 1,68 €'),
@@ -141,17 +204,19 @@ export function construire() {
     }
     const texte = TEXTES[m.texte] ? TEXTES[m.texte].intitule : m.texte;
     const annee = +m.date.slice(0, 4);
-    const ref = k => `${TEXTES[m[k].texte].intitule} ; extrait ${TEXTES[m[k].texte].extrait}`;
+    const ref = k => `${TEXTES[m[k].texte].intitule} ; extrait ${TEXTES[m[k].texte].extrait}${m[k].page ? `, page ${m[k].page} du PDF` : ''}`;
+    const calc = k => m[`${k}Calcule`] ? `${m[`${k}Calcule`]}, ` : '';
+    const methode = [m.ancienCalcule && `Ancien tarif : ${m.ancienCalcule}.`, m.nouveauCalcule && `Nouveau tarif : ${m.nouveauCalcule}.`].filter(Boolean).join(' ');
     return {
       id: m.id, profession: m.profession, offreurs: m.offreurs, ...(m.membres ? { membres: m.membres } : {}), acte: m.acte, date_effet: m.date,
       date_regle: m.regle, ...(m.calculee ? { date_calculee: true } : {}), ...(m.auPlusTot ? { au_plus_tot: true } : {}),
       texte, ...(m.drom ? { drom: m.drom } : {}), ...(m.note ? { note: m.note } : {}),
       tarif: {
         valeurs: { ancien: m.ancien.valeur, nouveau: m.nouveau.valeur }, unite: m.unite, ...(m.lettre ? { lettre: m.lettre } : {}),
-        annee, statut: m.ancienCalcule ? 'calcule' : 'officiel', source: m.source, ...(m.source_ancien ? { source_ancien: m.source_ancien } : {}),
-        reference: `Nouveau tarif (${fmt(m.nouveau.valeur)}) : ${ref('nouveau')}. Ancien tarif (${fmt(m.ancien.valeur)}) : ${m.ancienCalcule ? m.ancienCalcule + ', ' : ''}${ref('ancien')}. Tarif de la métropole.`,
+        annee, statut: m.ancienCalcule || m.nouveauCalcule ? 'calcule' : 'officiel', source: m.source, ...(m.source_ancien ? { source_ancien: m.source_ancien } : {}),
+        reference: `Nouveau tarif (${fmt(m.nouveau.valeur)}) : ${calc('nouveau')}${ref('nouveau')}. Ancien tarif (${fmt(m.ancien.valeur)}) : ${calc('ancien')}${ref('ancien')}. Tarif de la métropole.`,
         date_controle: DATE_CONTROLE,
-        ...(m.ancienCalcule ? { methode: `Ancien tarif : ${m.ancienCalcule}.` } : {}),
+        ...(methode ? { methode } : {}),
       },
     };
   });
