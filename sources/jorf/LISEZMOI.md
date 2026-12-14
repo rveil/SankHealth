@@ -1,6 +1,6 @@
 # Journal officiel — arrêtés d'approbation des conventions et avenants
 
-Textes des arrêtés qui approuvent les conventions et avenants des professions de santé libérales et des transporteurs sanitaires, d'où viennent les repères de revalorisation tarifaire (`data/revalorisations.json`, écrit par `outils/importer-revalorisations.mjs`, version 0.67.0).
+Textes des arrêtés qui approuvent les conventions et avenants des professions de santé libérales et des transporteurs sanitaires, d'où viennent les repères de revalorisation tarifaire (`data/revalorisations.json`, écrit par `outils/importer-revalorisations.mjs`, versions 0.67.0 et 0.67.1).
 
 Légifrance et le site de l'Assurance Maladie refusent les accès automatiques. Les textes sont lus dans le stock ouvert du Journal officiel diffusé par la DILA (https://echanges.dila.gouv.fr/OPENDATA/JORF/, archive `Freemium_jorf_global_20261108-140000.tar.gz`, 1 754 209 938 octets, SHA-256 `6e09df4105f15b62ff363c74c39637e1c9007a801aa8cca2f4bbeddb27edeb1a`, téléchargée le 14 décembre 2026). Pour chaque arrêté, l'extrait assemble, dans l'ordre, le titre, les visas, les articles (balises XML retirées, cellules de tableau séparées par « | ») et les signataires, sans autre modification.
 
@@ -15,6 +15,7 @@ Légifrance et le site de l'Assurance Maladie refusent les accès automatiques. 
 | `JORFTEXT000047901936.txt` | Arrêté du 25 juillet 2023 portant approbation de l'avenant n° 10 à la convention nationale organisant les rapports entre les infirmiers libéraux et l'assurance maladie signée le 22 juin 2007 | `jo_infirmiers_avenant10` | `3d20f614f9e2fe85a339f5683139d5643723dad9daa29881546eb3a2d9e1b25b` |
 | `JORFTEXT000047996109.txt` | Arrêté du 23 août 2023 portant approbation de l'avenant n° 7 à la convention nationale organisant les rapports entre les sages-femmes libérales et l'assurance maladie signée le 11 octobre 2007 | `jo_sages_femmes_avenant7` | `ac3e7e2d5c9855577418afcc6e2edb0b4cae96cd5669fa1fbfff8627b7af775e` |
 | `JORFTEXT000049892219.txt` | Arrêté du 5 juillet 2024 portant approbation de l'avenant n° 1 à la convention nationale du 9 mars 2022 organisant les rapports entres les pharmaciens titulaires d'officine et l'assurance maladie | `jo_pharmaciens_avenant1` | `ffde5ef23609eed6b266e687b6267f41a10ffd48f245a6bcea78d572ad5b4469` |
+| `JORFTEXT000054037411.txt` | Arrêté du 5 mai 2026 portant approbation de l'avenant n° 11 à la convention nationale organisant les rapports entre les infirmiers libéraux et l'assurance maladie signée le 22 juin 2007 | `jo_infirmiers_avenant11` | `d6c5bb7311d01e11fbdf290bfb2ce4a64bda286ad6820c3910ce192f8de75b6d` |
 
 ## Ce qui n'est pas lisible
 
