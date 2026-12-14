@@ -1390,6 +1390,42 @@
       "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000054037411",
       "date_consultation": "2026-12-14",
       "note": "Lu dans le stock ouvert du Journal officiel diffusé par la DILA (echanges.dila.gouv.fr, archive Freemium_jorf_global_20261108-140000.tar.gz, SHA-256 6e09df4105f15b62ff363c74c39637e1c9007a801aa8cca2f4bbeddb27edeb1a), Légifrance refusant les accès automatiques : texte assemblé de l’arrêté (version et articles, JORFTEXT000054037411) conservé dans sources/jorf/JORFTEXT000054037411.txt (voir sources/jorf/LISEZMOI.md)."
+    },
+    "jo_kines_avenant3": {
+      "libelle": "Journal officiel — Avenant n° 3 à la convention des masseurs-kinésithérapeutes (arrêté du 10 janvier 2012, JO du 14 janvier 2012)",
+      "organisme": "Journal officiel de la République française (DILA)",
+      "titre": "Avenant n° 3 à la convention des masseurs-kinésithérapeutes (arrêté du 10 janvier 2012, JO du 14 janvier 2012)",
+      "edition": "JO du 14/01/2012",
+      "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000025145429",
+      "date_consultation": "2026-12-14",
+      "note": "Lu dans le stock ouvert du Journal officiel diffusé par la DILA (echanges.dila.gouv.fr, archive Freemium_jorf_global_20261108-140000.tar.gz, SHA-256 6e09df4105f15b62ff363c74c39637e1c9007a801aa8cca2f4bbeddb27edeb1a), Légifrance refusant les accès automatiques : texte assemblé de l’arrêté (version et articles, JORFTEXT000025145429) conservé dans sources/jorf/JORFTEXT000025145429.txt (voir sources/jorf/LISEZMOI.md)."
+    },
+    "jo_kines_avenant7": {
+      "libelle": "Journal officiel — Avenant n° 7 à la convention des masseurs-kinésithérapeutes (arrêté du 21 août 2023, JO du 25 août 2023)",
+      "organisme": "Journal officiel de la République française (DILA)",
+      "titre": "Avenant n° 7 à la convention des masseurs-kinésithérapeutes (arrêté du 21 août 2023, JO du 25 août 2023)",
+      "edition": "JO du 25/08/2023",
+      "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000047995983",
+      "date_consultation": "2026-12-14",
+      "note": "Lu dans le stock ouvert du Journal officiel diffusé par la DILA (echanges.dila.gouv.fr, archive Freemium_jorf_global_20261108-140000.tar.gz, SHA-256 6e09df4105f15b62ff363c74c39637e1c9007a801aa8cca2f4bbeddb27edeb1a), Légifrance refusant les accès automatiques : texte assemblé de l’arrêté (version et articles, JORFTEXT000047995983) conservé dans sources/jorf/JORFTEXT000047995983.txt (voir sources/jorf/LISEZMOI.md)."
+    },
+    "jo_orthophonistes_avenant16": {
+      "libelle": "Journal officiel — Avenant n° 16 à la convention des orthophonistes (avis publié au JO du 26 octobre 2017)",
+      "organisme": "Journal officiel de la République française (DILA)",
+      "titre": "Avenant n° 16 à la convention des orthophonistes (avis publié au JO du 26 octobre 2017)",
+      "edition": "JO du 26/10/2017",
+      "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000035880652",
+      "date_consultation": "2026-12-14",
+      "note": "Lu dans le stock ouvert du Journal officiel diffusé par la DILA (echanges.dila.gouv.fr, archive Freemium_jorf_global_20261108-140000.tar.gz, SHA-256 6e09df4105f15b62ff363c74c39637e1c9007a801aa8cca2f4bbeddb27edeb1a), Légifrance refusant les accès automatiques : texte assemblé de l’avis (version et articles, JORFTEXT000035880652) conservé dans sources/jorf/JORFTEXT000035880652.txt (voir sources/jorf/LISEZMOI.md)."
+    },
+    "jo_orthophonistes_avenant20": {
+      "libelle": "Journal officiel — Avenant n° 20 à la convention des orthophonistes (arrêté du 25 juillet 2023, JO du 18 août 2023)",
+      "organisme": "Journal officiel de la République française (DILA)",
+      "titre": "Avenant n° 20 à la convention des orthophonistes (arrêté du 25 juillet 2023, JO du 18 août 2023)",
+      "edition": "JO du 18/08/2023",
+      "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000047978006",
+      "date_consultation": "2026-12-14",
+      "note": "Lu dans le stock ouvert du Journal officiel diffusé par la DILA (echanges.dila.gouv.fr, archive Freemium_jorf_global_20261108-140000.tar.gz, SHA-256 6e09df4105f15b62ff363c74c39637e1c9007a801aa8cca2f4bbeddb27edeb1a), Légifrance refusant les accès automatiques : texte assemblé de l’arrêté (version et articles, JORFTEXT000047978006) conservé dans sources/jorf/JORFTEXT000047978006.txt (voir sources/jorf/LISEZMOI.md)."
     }
   }
 }

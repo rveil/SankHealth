@@ -2,6 +2,11 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.67.2 — 14 décembre 2026
+
+- **Revalorisations tarifaires** : ajout de la valeur des lettres clés des masseurs-kinésithérapeutes (AMK, AMC et AMS, avenant n° 7) et des orthophonistes (AMO, avenant n° 20), effet en février 2024, anciens tarifs lus dans les avenants antérieurs au Journal officiel ; revalorisation du POD des pédicures-podologues écartée (ancien tarif non lu). Les mesures des orthoptistes ne s’affichent plus dans la fiche des orthophonistes.
+- **À valider par l’auteur** : retenir l’AMK et l’AMO malgré des textes intermédiaires illisibles ou absents du stock ouvert (avenant n° 5 des kinésithérapeutes en image ; avenants n° 18 et 19 des orthophonistes absents).
+
 ## 0.67.1 — 14 décembre 2026
 
 - **Revalorisations tarifaires** : ajout de la revalorisation des actes infirmiers AMI et AMX (avenant n° 11 de la convention des infirmiers, arrêté du 5 mai 2026), effet au plus tôt en novembre 2026, ancien et nouveau tarif lus au Journal officiel ; seconde étape de 2027 non retenue.
