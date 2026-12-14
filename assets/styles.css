@@ -995,3 +995,15 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
 .hf-ondam-vote-serie ul.hf-graphique-note { padding-left: 0; list-style: none; }
 .hf-tableau-vote td { white-space: nowrap; }
 .hf-repere-vote { cursor: help; }
+/* Revalorisations tarifaires (version 0.67.0) : rubrique de la fiche */
+.hf-revalorisations-liste { list-style: none; margin: 4px 0 6px; padding: 0; font-size: 12.5px; }
+.hf-revalorisations-liste li { display: grid; grid-template-columns: 6.6em 1fr auto; gap: 2px 8px; padding: 5px 0; border-bottom: 1px solid var(--line); }
+.hf-revalorisation-date { color: var(--muted); font-variant-numeric: tabular-nums; }
+.hf-revalorisation-tarif { white-space: nowrap; text-align: right; }
+.hf-revalorisations-liste .hf-perspective-note { grid-column: 2 / -1; }
+.hf-revalorisations-liste .hf-revalorisation-acte .hf-perspective-note { grid-column: auto; }
+@media (max-width: 560px) {
+  .hf-revalorisations-liste li { grid-template-columns: 1fr auto; }
+  .hf-revalorisation-date { grid-column: 1 / -1; }
+  .hf-revalorisations-liste .hf-perspective-note { grid-column: 1 / -1; }
+}

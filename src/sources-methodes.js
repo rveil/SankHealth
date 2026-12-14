@@ -111,6 +111,11 @@ export const DESCRIPTEURS = {
     return { libelle: `${rubrique || 'Cartographie'} : ${g.court || g.libelle}`, annee: null };
   },
   // Médecins libéraux par secteur conventionnel (case du zoom) : parts, dépassements, cotisations, effectifs.
+  // Revalorisations tarifaires (version 0.67.0) : ancien et nouveau tarif d'un acte ou forfait.
+  revalorisations: (p, donnees) => {
+    const m = p[1] === 'mesures' ? ((donnees.revalorisations || {}).mesures || [])[+p[2]] : null;
+    return m ? { libelle: `Revalorisation : ${m.acte} (${m.profession}), effet le ${m.date_effet.split('-').reverse().join('/')}`, annee: +m.date_effet.slice(0, 4) } : null;
+  },
   secteurs: (p, donnees) => {
     const S = donnees.secteurs || {};
     const nom = id => ({ ms: 'Médecins spécialistes', mg: 'Médecins généralistes', agg_med: 'Médecins libéraux', 'autres.ms': 'Autres spécialités' }[id]
@@ -149,7 +154,7 @@ export function verificationsDe(enr) {
 // entre que dans une vue qui la montre (option « secteurs », décision de
 // l'auteur du 13 décembre 2026).
 function enregistrementsDuDiagramme(donnees, { secteurs = false } = {}) {
-  return FICHIERS_CHIFFRES.filter(f => donnees[f] && f !== 'pathologies' && f !== 'contexte' && (secteurs || f !== 'secteurs')).flatMap(f => listerEnregistrements(donnees[f], f));
+  return FICHIERS_CHIFFRES.filter(f => donnees[f] && f !== 'pathologies' && f !== 'contexte' && f !== 'revalorisations' && (secteurs || f !== 'secteurs')).flatMap(f => listerEnregistrements(donnees[f], f));
 }
 
 // Nom court d'un organisme du registre (« organismes »), sinon son nom.
