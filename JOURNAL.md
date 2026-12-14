@@ -2,6 +2,18 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.67.0 — 14 décembre 2026
+
+Repères des revalorisations tarifaires (demande de l’auteur).
+
+- **Fiches des offreurs** : rubrique « Revalorisations tarifaires » (date d’effet, acte ou forfait, ancien et nouveau tarif de la métropole, texte qui les fixe) ; petite marque datée sous le point de l’année sur la courbe d’évolution, détaillée au survol ; en comparaison d’années, rappel des revalorisations intervenues entre les deux années.
+- **Vingt mesures de 2021 à 2026** : consultation des généralistes, consultation des psychiatres, avis ponctuel de consultant, majoration MCE, actes de kinésithérapie, indemnité de déplacement des infirmiers, consultation de contraception et lettres-clés des sages-femmes, actes d’orthoptie, tarifs des VSL et des ambulances, honoraire de dispensation des pharmaciens programmé en 2026.
+- **Sources** : arrêtés d’approbation lus dans le stock ouvert du Journal officiel (DILA), extraits et empreintes dans `sources/jorf/` ; rapport d’octobre 2024 de la Commission des comptes pour la consultation des généralistes. Une mesure dont l’ancien ou le nouveau tarif ne se lit pas dans un document public conservé n’est pas retenue.
+- **Garde-fous** : un repère situe une mesure dans le temps, il n’explique pas à lui seul l’évolution d’une courbe annuelle ; tarifs de la métropole ; liste non exhaustive (fiche et Limites).
+- **Documentation** : guide, Limites, architecture, procédure de mise à jour, arbitrages.
+- **Tests** : chaque tarif retrouvé dans son extrait, empreintes, registre, rattachement aux offreurs, rendu à 1440 et 390 px, accessibilité.
+- **À valider par l’auteur** : dates d’effet calculées au mois près selon la règle « six mois après l’approbation » ; ancien tarif de l’indemnité de déplacement des infirmiers déduit de la hausse de 10 % ; rubrique non imprimée (fiche limitée à deux pages) ; liste courte, les annexes des conventions médicale de 2024 et dentaire de 2023 n’étant publiées qu’en image.
+
 ## 0.66.1 — 14 décembre 2026
 
 Relecture des textes par l’auteur (dix corrections).
