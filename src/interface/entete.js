@@ -1,4 +1,5 @@
-// En-tête (titre, « Explorer », « Parcours ») et bandeau des indicateurs :
+// En-tête (titre ; boutons « Vidéo », « Démo », « Explorer », « Thématiques »,
+// version 0.69.0) et bandeau des indicateurs :
 // périmètres avec leur montant (le sélecteur), indicateurs clés, années.
 
 import { html } from './html.js';
@@ -8,6 +9,8 @@ import { fmt, fmtFourchette } from '../format.js';
 import { comparaisonPossible } from '../etat.js';
 import { tuilePathologies } from '../pathologies-vue.js';
 import { ondamVote } from '../ondam-vote.js';
+import { lancerDemo } from './parcours.js';
+import { videoDisponible } from '../video.js';
 
 const ESPACE = '\u00a0';
 
@@ -18,8 +21,10 @@ export function Entete({ app }) {
       <p class="chapo">Qui paie, qui est payé, où va l’argent. Survolez un nœud pour ses montants ; cliquez pour sa fiche, à nouveau pour zoomer. <a href="lisez-moi.html">Comment lire ce diagramme</a>.</p>
     </div>
     <div class="hf-entrees">
+      ${videoDisponible() ? html`<button type="button" class="hf-outil hf-video-bouton" aria-haspopup="dialog" title="Vidéo de présentation, sous-titrée" onClick=${() => app.setState({ panneau: 'video' })}>Vidéo</button>` : null}
+      <button type="button" class="hf-outil hf-demo-bouton" title="Démo générale : l’outil en quelques vues commentées" onClick=${() => lancerDemo(app)}>Démo</button>
       <button type="button" class="hf-outil hf-explorer-bouton" aria-keyshortcuts="/" title="Explorer et rechercher (touche /)" onClick=${() => app.setState({ panneau: 'explorer', ongletExplorer: null })}>Explorer</button>
-      <button type="button" class="hf-outil hf-parcours-bouton" aria-haspopup="dialog" title="Démo générale et parcours thématiques : l’outil en quelques vues commentées" onClick=${() => app.setState({ panneau: 'parcours' })}>Parcours</button>
+      <button type="button" class="hf-outil hf-thematiques-bouton" aria-haspopup="dialog" title="Parcours thématiques : ONDAM, médecins, hôpital, pathologies, destinations, fonctionnalités" onClick=${() => app.setState({ panneau: 'parcours' })}>Thématiques</button>
     </div>
   </header>`;
 }

@@ -137,7 +137,7 @@
               "href": "guide.html"
             }
           ],
-          "texte": "Retour à la vue d’ensemble : {csbm} en {annee}. Chaque vue a son lien, que « Partager » copie. La fiche d’un bloc donne sa source et son statut ; « Écarts et incohérences » recense ce qui ne se rapproche pas. Pour aller plus loin, « Explorer » cherche un bloc ou une question, et « Parcours » propose des lectures thématiques : ONDAM, médecins, hôpital, pathologies, destinations, fonctionnalités."
+          "texte": "Retour à la vue d’ensemble : {csbm} en {annee}. Chaque vue a son lien, que « Partager » copie. La fiche d’un bloc donne sa source et son statut ; « Écarts et incohérences » recense ce qui ne se rapproche pas. Pour aller plus loin, « Explorer » cherche un bloc ou une question, et « Thématiques » propose des parcours : ONDAM, médecins, hôpital, pathologies, destinations, fonctionnalités."
         }
       ]
     },

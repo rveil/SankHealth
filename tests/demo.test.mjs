@@ -188,14 +188,20 @@ test('démo : fiche sous la carte, renvois vers les pages du site, flèches du c
       await contexte.close();
     });
 
-    await t.test('« Parcours » propose la démo générale et les parcours ; chacun se parcourt étape par étape, sans halo, et se quitte sans changer la vue', async () => {
+    await t.test('« Thématiques » propose les parcours (la démo a son bouton) ; chacun se parcourt étape par étape, sans halo, et se quitte sans changer la vue', async () => {
       await page.goto(env.adresse);
       await page.waitForSelector('[data-noeud]');
-      await page.getByRole('button', { name: 'Parcours', exact: true }).click();
-      const choix = page.getByRole('dialog', { name: 'Parcours' });
+      // boutons de l'en-tête, de gauche à droite (version 0.69.0) ; pas de « Vidéo » tant qu'il n'y a pas de vidéo
+      assert.deepEqual(await page.locator('.hf-entrees button').allTextContents(), ['Démo', 'Explorer', 'Thématiques']);
+      await page.getByRole('button', { name: 'Thématiques', exact: true }).click();
+      const choix = page.getByRole('dialog', { name: 'Parcours thématiques' });
       await choix.waitFor();
-      assert.deepEqual(await page.locator('[data-parcours]').evaluateAll(b => b.map(x => x.dataset.parcours)), ['demo', ...PARCOURS.map(x => x.id)]);
-      assert.deepEqual(await axe(page), [], 'fenêtre « Parcours »');
+      assert.deepEqual(await page.locator('[data-parcours]').evaluateAll(b => b.map(x => x.dataset.parcours)), PARCOURS.map(x => x.id), 'six parcours, sans la démo');
+      assert.deepEqual(await axe(page), [], 'fenêtre « Thématiques »');
+      // autre nom de la fenêtre dans l'adresse
+      await page.goto(env.adresse + '?panneau=thematiques');
+      await choix.waitFor();
+      await page.keyboard.press('Escape');
       // « Explorer » ne les liste plus, sa recherche les retrouve
       await page.keyboard.press('Escape');
       await page.keyboard.press('/');
@@ -210,7 +216,7 @@ test('démo : fiche sous la carte, renvois vers les pages du site, flèches du c
       assert.equal(p().get('parcours'), 'parcours-ondam');
       assert.equal(p().get('perimetre'), 'ondam');
       assert.equal(await page.locator('.hf-repere').count(), 0, 'un parcours n’a pas de halo');
-      assert.equal(await page.getByRole('dialog').count(), 0, 'le choix des parcours se ferme');
+      assert.equal(await page.getByRole('dialog').count(), 0, 'le choix des parcours thématiques se ferme');
       await carte.getByRole('button', { name: 'Suivant →' }).click();
       await page.waitForFunction(() => new URLSearchParams(location.search).get('entite') === 'ij');
       await carte.getByRole('link', { name: 'Écarts et incohérences' }).waitFor();

@@ -46,6 +46,10 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 .hf-titre { min-width: 0; }
 .hf-entrees { display: flex; gap: 8px; flex: none; }
 .hf-entrees .hf-outil { font-size: 13px; padding: 7px 16px; font-weight: 700; }
+/* tablette : boutons plus serrés, pour laisser au titre la même largeur (version 0.69.0) */
+@media (max-width: 1100px) { .hf-entrees { gap: 6px; } .hf-entrees .hf-outil { padding: 7px 10px; } }
+/* téléphone : quatre boutons sur une ligne, dans les marges (version 0.69.0) */
+@media (max-width: 480px) { .hf-entrees { gap: 6px; width: 100%; } .hf-entrees .hf-outil { flex: 1 1 auto; padding: 7px 8px; } }
 
 /* ---- Puces (boutons de réglage) ---- */
 .hf-puces { display: flex; gap: 5px; }
@@ -223,7 +227,9 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 .hf-transition svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 
 /* ---- Explorer (lot 3) ---- */
-.hf-outil.hf-explorer-bouton { border-color: var(--accent); background: var(--accent); color: var(--chipActiveInk); }
+/* « Explorer » : même style que les autres boutons de l'en-tête depuis la version 0.69.0 (plus de bouton plein) */
+.hf-fenetre.hf-fenetre-video { width: min(980px, 100%); }
+.hf-video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; border-radius: 6px; }
 .hf-explorer-ligne.question button { grid-template-columns: 1fr; gap: 1px; }
 .hf-explorer-ligne.question .nom { font-weight: 600; }
 /* choix de l'arbre, onglet « Arborescences » d'« Explorer » (version 0.59.0) : les puces passent à la ligne et défilent avec la liste */

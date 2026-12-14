@@ -438,11 +438,10 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       await ctel.close();
     });
 
-    await t.test('démo : bouton « Parcours », étapes, flèches du clavier, lien, montants injectés', async () => {
+    await t.test('démo : bouton « Démo », étapes, flèches du clavier, lien, montants injectés', async () => {
       await page.goto(env.adresse);
       await page.waitForSelector('[data-noeud]');
-      await page.getByRole('button', { name: 'Parcours', exact: true }).click();
-      await page.locator('[data-parcours="demo"]').click();
+      await page.getByRole('button', { name: 'Démo', exact: true }).click();
       const carte = page.locator('.hf-carte-parcours');
       await carte.waitFor();
       assert.match(await carte.textContent(), new RegExp(`étape 1 sur ${ETAPES}.*CSBM.*\\d+\\s?Md€`, 's'));

@@ -87,13 +87,13 @@ Dossier `demo/`, produit par `node outils/captures-demo.mjs` (refait en version 
 | `demo-1-vue-ensemble` à `demo-8-partager` | Les huit étapes de la démo générale : vue d'ensemble, qui paie (zoom sur la Sécurité sociale), qui est payé et où va l'argent, zoom sur les médecins libéraux, l'ONDAM et ses écarts, la vue Pathologies, comparaison d'années, « Partager » et pages de vérification. Halo sur la commande de l'étape. |
 | `halo-affichage-editorial` | Halo et flèche « À essayer » sur une puce du volet « Affichage », style éditorial. |
 | `halo-mouvement-reduit` | Mouvement réduit : halo fixe, sans animation. |
-| `parcours-choix` | Fenêtre « Parcours » : la démo générale mise en avant, puis les six parcours thématiques. |
+| `parcours-choix` | Fenêtre « Thématiques » (version 0.69.0) : les six parcours thématiques ; la démo générale a son bouton, « Démo ». |
 | `parcours-ondam-etape-3`, `parcours-medecins-secteurs`, `parcours-hopital-modes`, `parcours-pathologies-etape-2`, `parcours-destinations-prelevements`, `parcours-fonctionnalites-evolution` | Une étape de chaque parcours : soins de ville de l'ONDAM, médecins par secteur conventionnel, CHU et CHR par mode de financement, pathologies les plus coûteuses, prélèvements obligatoires détaillés, croissance annuelle moyenne dans la fiche (halo). |
 | `explorer-questions`, `explorer-arborescences` | « Explorer » : onglet « Questions » (questions par thème), onglet « Arborescences » (rangée de puces, un arbre à la fois : Financeurs à l’ouverture). |
 | `explorer-question-trouvee` | Onglet « Rechercher » : une phrase tapée (« qui finance les hôpitaux publics ? ») retrouve la question, avec sa réponse tirée des données. |
 | `explorer-flux-montant` | Filtre par montant : flux d'au moins 10 Md€ de l'année et du périmètre affichés ; chaque extrémité sélectionne son bloc. |
 | `fiche-questions`, `fiche-retour` | Fiche des hôpitaux du secteur privé : questions proposées d'après le bloc ; puis, après un zoom, bouton « ← Retour » (cran précédent de la pile de navigation). |
-| `telephone-demo-2`, `telephone-demo-ondam`, `telephone-explorer`, `telephone-parcours` | Téléphone : carte en bas, « Explorer » sur l'onglet « Questions », choix des parcours en plein écran. |
+| `telephone-demo-2`, `telephone-demo-ondam`, `telephone-explorer`, `telephone-parcours` | Téléphone : carte en bas, « Explorer » sur l'onglet « Questions », choix des parcours thématiques en plein écran. |
 
 ## Navigation par zoom (versions 0.21.0 à 0.23.0)
 

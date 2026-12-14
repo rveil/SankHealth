@@ -87,8 +87,7 @@ try {
       await page.keyboard.press('Escape');
     });
     await siPossible('démo', async () => {
-      await page.getByRole('button', { name: 'Parcours', exact: true }).click({ timeout: 2000 });
-      await page.locator('[data-parcours="demo"]').click({ timeout: 2000 });
+      await page.getByRole('button', { name: 'Démo', exact: true }).click({ timeout: 2000 });
       await page.getByRole('button', { name: 'Suivant →' }).click();
       await capture('demo');
       await page.getByRole('button', { name: 'Quitter la démo' }).click();
