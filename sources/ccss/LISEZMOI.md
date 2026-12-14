@@ -23,6 +23,8 @@ Une seule édition par année, celle qui porte à la fois la branche maladie, le
 
 - **Indemnités journalières des exploitants agricoles hors intégration financière** : octobre 2026, fiche 4.1, p. 158 du PDF (même PDF, même empreinte, relu le 13 décembre 2026) : « le solde relatif aux indemnités journalières, dont les charges et les produits sont présentés dans la branche maladie (branche AMEXA), n’entre pas dans le champ de l’intégration financière ». Extrait de la page : `ccss-2026-10-p158-amexa-extrait.txt`, SHA-256 `5253c450244f4ae14818d655600c1fd0b2ffe7df706be74490c83fb0c4f2fc85`. Montants des IJ : `sources/msa/`.
 
+- **Consultation des médecins généralistes** (repères de revalorisation, version 0.67.0) : octobre 2024, p. 74 du PDF (même PDF, même empreinte, relu le 14 décembre 2026) : passage de la consultation de 25 € à 26,5 € le 1er novembre 2023 (règlement arbitral), puis à 30 € en décembre 2024. Extrait de la page : `ccss-2024-10-p74-revalorisations-extrait.txt`, SHA-256 `767c6ccf880c7a529ed79a754b74d984fb791901d66443a0eca8cb02d288319b`.
+
 Le test `tests/organismes.test.mjs` vérifie que chaque valeur transcrite par `outils/importer-organismes.mjs` figure dans la ligne correspondante de l'extrait.
 
 ## Recherche sur l'exercice coordonné (décembre 2026)
