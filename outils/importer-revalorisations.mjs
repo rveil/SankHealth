@@ -38,6 +38,10 @@ export const TEXTES = {
   jo_medecins_avenant9: { extrait: 'sources/jorf/JORFTEXT000044097701.txt', jorf: 'JORFTEXT000044097701', intitule: 'Avenant n° 9 à la convention médicale (arrêté du 22 septembre 2021, JO du 25 septembre 2021)', publication: '2021-09-25' },
   jo_medecins_avenant6_annexe: { extrait: 'sources/jorf/JORFTEXT000037324513.txt', jorf: 'JORFTEXT000037324513', intitule: 'Annexe tarifaire de l’avenant n° 6 à la convention médicale (arrêté du 16 août 2018, JO du 23 août 2018)', publication: '2018-08-23' },
   jo_kines_avenant6: { extrait: 'sources/jorf/JORFTEXT000038711955.txt', jorf: 'JORFTEXT000038711955', intitule: 'Avenant n° 6 à la convention des masseurs-kinésithérapeutes (arrêté du 27 juin 2019, JO du 2 juillet 2019)', publication: '2019-07-02' },
+  jo_kines_avenant3: { extrait: 'sources/jorf/JORFTEXT000025145429.txt', jorf: 'JORFTEXT000025145429', intitule: 'Avenant n° 3 à la convention des masseurs-kinésithérapeutes (arrêté du 10 janvier 2012, JO du 14 janvier 2012)', publication: '2012-01-14' },
+  jo_kines_avenant7: { extrait: 'sources/jorf/JORFTEXT000047995983.txt', jorf: 'JORFTEXT000047995983', intitule: 'Avenant n° 7 à la convention des masseurs-kinésithérapeutes (arrêté du 21 août 2023, JO du 25 août 2023)', publication: '2023-08-25' },
+  jo_orthophonistes_avenant16: { extrait: 'sources/jorf/JORFTEXT000035880652.txt', jorf: 'JORFTEXT000035880652', intitule: 'Avenant n° 16 à la convention des orthophonistes (avis publié au JO du 26 octobre 2017)', publication: '2017-10-26', avis: true },
+  jo_orthophonistes_avenant20: { extrait: 'sources/jorf/JORFTEXT000047978006.txt', jorf: 'JORFTEXT000047978006', intitule: 'Avenant n° 20 à la convention des orthophonistes (arrêté du 25 juillet 2023, JO du 18 août 2023)', publication: '2023-08-18' },
   jo_infirmiers_avenant10: { extrait: 'sources/jorf/JORFTEXT000047901936.txt', jorf: 'JORFTEXT000047901936', intitule: 'Avenant n° 10 à la convention des infirmiers (arrêté du 25 juillet 2023, JO du 29 juillet 2023)', publication: '2023-07-29' },
   jo_infirmiers_avenant11: { extrait: 'sources/jorf/JORFTEXT000054037411.txt', jorf: 'JORFTEXT000054037411', intitule: 'Avenant n° 11 à la convention des infirmiers (arrêté du 5 mai 2026, JO du 6 mai 2026)', publication: '2026-05-06' },
   jo_sages_femmes_avenant7: { extrait: 'sources/jorf/JORFTEXT000047996109.txt', jorf: 'JORFTEXT000047996109', intitule: 'Avenant n° 7 à la convention des sages-femmes (arrêté du 23 août 2023, JO du 25 août 2023)', publication: '2023-08-25' },
@@ -93,7 +97,7 @@ export const MESURES = [
     date: '2025-01-01', regle: 'date écrite dans le texte', texte: 'jo_sages_femmes_avenant7', source: 'jo_sages_femmes_avenant7' },
   // ---- Orthoptistes (autres auxiliaires) ----
   ...[['18', '19,2', 18, 19.2, 'Rééducation d’une déficience visuelle, environ 30 min, plus de 16 ans'], ['12', '13,2', 12, 13.2, 'Rééducation d’une déficience visuelle, environ 30 min, 16 ans et moins'], ['5,8', '7', 5.8, 7, 'Traitement de l’amblyopie, par séance'], ['6,5', '7,7', 6.5, 7.7, 'Traitement du strabisme, par séance']].map(([a, b, x, y, acte], i) => ({
-    id: `orthoptie_${i + 1}_2024`, profession: 'orthoptistes', offreurs: ['autres_ps'], acte: `${acte} (coefficient de la lettre-clé AMY)`, unite: 'coefficient', lettre: 'AMY',
+    id: `orthoptie_${i + 1}_2024`, profession: 'orthoptistes', offreurs: ['autres_ps'], membres: ['orthoptistes'], acte: `${acte} (coefficient de la lettre-clé AMY)`, unite: 'coefficient', lettre: 'AMY',
     ancien: v(x, 'jo_orthoptistes_avenant16', `passage de l.AMY ${a.replace(',', ',')} à ${b}`), nouveau: v(y, 'jo_orthoptistes_avenant16', `passage de l.AMY ${a} à ${b}`),
     date: '2024-01', regle: `${DELAI}, après modification de la nomenclature : mois au plus tôt, calculé`, calculee: true, auPlusTot: true, texte: 'jo_orthoptistes_avenant16', source: 'jo_orthoptistes_avenant16' })),
   // ---- Transports sanitaires ----
@@ -106,6 +110,15 @@ export const MESURES = [
     ancien: v(x, 'jo_transports_avenant10', ma), nouveau: v(y, 'jo_transports_avenant11', mn),
     date: '2023-11', regle: 'au 1er novembre 2023 ou, si elle est postérieure, à l’expiration du délai de six mois suivant l’approbation (texte) : mois calculé', calculee: true,
     note: 'tarif des entreprises sans géolocalisation certifiée ; la revalorisation conditionnelle prévue au 1er janvier 2025 n’est pas retenue', texte: 'jo_transports_avenant11', source: 'jo_transports_avenant11', source_ancien: 'jo_transports_avenant10' })),
+  // ---- Lettres clés des kinésithérapeutes et des orthophonistes (avenants de 2023) ----
+  { id: 'mk_amk_2024', profession: 'masseurs-kinésithérapeutes', offreurs: ['mk'], acte: 'Actes de kinésithérapie AMK, AMC et AMS (valeur de la lettre clé)', unite: '€', drom: 'outre-mer et Mayotte : 2,36 € → 2,43 €',
+    ancien: v(2.15, 'jo_kines_avenant3', 'AMS, AMK et AMC en les portant à 2,15 € en France métropolitaine et à 2,36 €'), nouveau: v(2.21, 'jo_kines_avenant7', 'AMK \\| 2,21€ \\| 2,43€ \\| AMC \\| 2,21€ \\| 2,43€ \\| AMS \\| 2,21€ \\| 2,43€'),
+    date: '2024-02', regle: `${DELAI} : mois calculé`, calculee: true,
+    note: 'ancien tarif fixé au 15 juillet 2012 (avenant n° 3) ; l’avenant n° 7 porte encore le télésoin (TMK) à 2,15 € en 2023 ; l’annexe de l’avenant n° 5 (2018), publiée en image, n’a pas pu être lue', texte: 'jo_kines_avenant7', source: 'jo_kines_avenant7', source_ancien: 'jo_kines_avenant3' },
+  { id: 'orthophonie_amo_2024', profession: 'orthophonistes', offreurs: ['autres_ps'], membres: ['orthophonistes'], acte: 'Actes d’orthophonie AMO (valeur de la lettre clé)', unite: '€', drom: 'outre-mer : 2,62 € → 2,72 €',
+    ancien: v(2.5, 'jo_orthophonistes_avenant16', 'AMO 2,50 2,62'), nouveau: v(2.6, 'jo_orthophonistes_avenant20', 'AMO \\| 2,60 \\| 2,72'),
+    date: '2024-02', regle: `${DELAI} : mois calculé`, calculee: true,
+    note: 'ancien tarif de l’annexe I de l’avenant n° 16 (2017) ; les avenants n° 18 et 19 ne figurent pas dans le stock du Journal officiel', texte: 'jo_orthophonistes_avenant20', source: 'jo_orthophonistes_avenant20', source_ancien: 'jo_orthophonistes_avenant16' },
   // ---- Pharmacies (programmé, texte publié) ----
   { id: 'pharma_hd_age_2026', profession: 'pharmaciens titulaires d’officine', offreurs: ['pharmacies'], acte: 'Honoraire à l’ordonnance pour les enfants de moins de 3 ans et les patients de plus de 70 ans (TTC)', unite: '€', drom: 'outre-mer : majoré selon le département',
     ancien: v(1.58, 'jo_pharmaciens_avenant1', 'Métropole : 1,58 € - Réunion : 2 € - Martinique/Guadeloupe : 2,09 €'), nouveau: v(1.68, 'jo_pharmaciens_avenant1', 'Métropole : 1,58 € - Réunion : 2 € - Martinique/Guadeloupe : 2,09 € - Guyane ; 2,12 € - Mayotte : 2,15 € A compter du 1er janvier 2026 : - Métropole : 1,68 €'),
