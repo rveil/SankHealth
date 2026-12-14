@@ -115,6 +115,7 @@ Inventaire : 16 points en quatre séries (données et méthodes ; sources et lib
 | 13 déc. 2026 | Repère d’inflation : indice en ligne (et non en colonne) dans l’onglet « Séries » du classeur ; champ de l’indice France hors Mayotte ; repère masqué à l’impression de la fiche ; reprise de la série en base 2025 | 0.64.0 | Validés | Base 2025 à reprendre à la mise à jour de janvier 2027 (`docs/mise-a-jour.md`, § 3 septies bis). |
 | 13 déc. 2026 | Repère d’inflation dans les fenêtres « i » | 0.64.0 | Courbe du total 2021-2025 avec repère dans les fenêtres de la CSBM et de la DCSi ; repère sur le réalisé dans celle de l’ONDAM | Fait en 0.66.0 : même courbe pour les trois agrégats (l’ONDAM voté, rectifié et réalisé est un tableau ; la courbe du réalisé et son repère sont placés au-dessus). |
 | 13 déc. 2026 | ONDAM voté : objectifs lus dans les tableaux de la Commission des comptes ; libellé de tuile « Réalisé · voté … » | 0.65.0 | Validés | Rien. |
+| 14 déc. 2026 | Fenêtre « i » de l’ONDAM : courbe du réalisé avec repère d’inflation au-dessus du tableau voté, rectifié et réalisé ; définition de l’ONDAM et première étape du parcours « Pilotage de l’ONDAM » corrigées depuis l’ajout de l’objectif voté | 0.66.0 | Validés | Rien. |
 
 ## À faire (session principale)
 
