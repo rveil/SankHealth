@@ -13,6 +13,7 @@ import { contexte, effectif, honorairesParProfessionnel } from './perspective.js
 import { groupesPathologies, bullesPathologies, comparaisonInternationale, messageInternational, resteAChargeDeciles, messagesDeciles, balanceSante, messageBalance, evolutionOndam } from './contexte.js';
 import { etatParDefaut } from './etat.js';
 import { grapheDeLaVue } from './vue.js';
+import { reperesDuNoeud } from './exercice-coordonne.js';
 
 // Variables des gabarits pour une année.
 export function variablesParcours(modele, donnees, annee) {
@@ -146,6 +147,13 @@ function variablesAjouts(modele, donnees, annee, { agr, det, debut }) {
   }
   // exercice coordonné : maisons de santé et CPTS (part des accords comptée dans la CSBM)
   for (const id of ['msp', 'cpts']) if (det.nodes[id]) v[id] = fmt(det.nodes[id].value);
+  // montants versés au titre des accords (repères hors champ des fiches, version 0.67.0) : officiel de préférence
+  for (const [id, serie] of [['msp', 'aci_msp'], ['cpts', 'aci_cpts']]) {
+    const r = reperesDuNoeud(donnees, id, annee), s = r && r.series.find(x => x.id === serie);
+    const l = s && s.valeurs.filter(x => x.annee === +annee);
+    const ref = l && (l.find(x => x.prov.statut === 'officiel') || l[0]);
+    if (ref) v['aci_' + id + '_verse'] = fmt(ref.valeur);
+  }
   // hôpital : ensemble, salaires des hôpitaux publics, modes des CHU et CHR
   const hop = ['agg_es_pub', 'agg_espic', 'agg_es_priv'].reduce((s, id) => s + (agr.nodes[id] ? agr.nodes[id].value : 0), 0);
   v.hop_total = fmt(hop); v.hop_total_part = pct(hop, Y.csbm);

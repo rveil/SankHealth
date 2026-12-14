@@ -412,7 +412,7 @@ function mettreEnForme(app, x) {
 }
 
 // Mentions fixes des honoraires par professionnel libéral (lot 4).
-const HONORAIRES_NOTE = 'Honoraires de l’Assurance Maladie, dépassements compris, perçus en cabinet et en clinique, divisés par l’effectif des libéraux exclusifs et mixtes ayant facturé (au 31 décembre). Ce sont des honoraires, pas un revenu : les charges du cabinet et les cotisations restent à déduire. Champ différent du montant de ce bloc.';
+const HONORAIRES_NOTE = 'Honoraires perçus en cabinet et en clinique, dépassements compris, recensés par l’Assurance Maladie (data.ameli), divisés par l’effectif des libéraux exclusifs et mixtes ayant facturé (au 31 décembre). Ce sont des honoraires, pas un revenu : les charges du cabinet et les cotisations restent à déduire. Champ différent du montant de ce bloc.';
 const HONORAIRES_TECHNIQUE = 'Spécialité à plateau technique : les honoraires couvrent aussi d’importantes charges d’équipement.';
 
 // Sources de la fiche : celles du texte, puis, en vue CSBM, celles du profil
