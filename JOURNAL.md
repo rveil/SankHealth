@@ -2,6 +2,16 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.68.0 — 14 décembre 2026
+
+Revalorisations tarifaires du règlement arbitral des médecins (2023), de la convention médicale (2024) et de la convention des chirurgiens-dentistes (2023).
+
+- **Sources** : annexes tarifaires publiées en image au Journal officiel, lues dans les extraits authentifiés au format PDF fournis par l’auteur ; couche texte des pages utiles conservée dans `sources/jorf/`, page du PDF citée pour chaque tarif.
+- **Médecins** : consultation de référence des généralistes (désormais tirée du texte primaire, concordant avec le rapport de la Commission des comptes), des psychiatres et neurologues, des gynécologues médicaux, des gériatres et des médecins de médecine physique et de réadaptation (calendrier de décembre 2024 et juillet 2025) ; majoration MPC ; avis ponctuel de consultant ; examens obligatoires de l’enfant ; consultation des pédiatres de 0 à 2 ans ; majorations de déplacement de nuit et du dimanche (2026).
+- **Chirurgiens-dentistes** : examen de prévention, deux soins conservateurs, honoraires limites de deux couronnes.
+- **Tarifs calculés** : un ancien tarif qui ne se lit qu’en somme d’une consultation et d’une majoration intégrée est marqué « calculé ».
+- **À valider par l’auteur** : choix des mesures principales ; tarifs calculés (consultation et majoration) ; mesures de 2026 marquées programmées ; consultations longues non retenues faute d’ancien tarif.
+
 ## 0.67.2 — 14 décembre 2026
 
 - **Revalorisations tarifaires** : ajout de la valeur des lettres clés des masseurs-kinésithérapeutes (AMK, AMC et AMS, avenant n° 7) et des orthophonistes (AMO, avenant n° 20), effet en février 2024, anciens tarifs lus dans les avenants antérieurs au Journal officiel ; revalorisation du POD des pédicures-podologues écartée (ancien tarif non lu). Les mesures des orthoptistes ne s’affichent plus dans la fiche des orthophonistes.
