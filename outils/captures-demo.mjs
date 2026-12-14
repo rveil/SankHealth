@@ -62,7 +62,7 @@ try {
   await capturer(reduit, 'halo-mouvement-reduit');
   // choix des parcours (bouton « Parcours »)
   await ordi.goto(`${adresse}?panneau=parcours`);
-  await ordi.locator('[data-parcours="demo"]').waitFor();
+  await ordi.locator('[data-parcours="parcours-ondam"]').waitFor();
   await capturer(ordi, 'parcours-choix');
   // parcours thématiques : une étape caractéristique de chacun
   for (const [id, etape, nom] of [['parcours-ondam', 3, 'parcours-ondam-etape-3'], ['parcours-negociation-medecins', 2, 'parcours-medecins-secteurs'],
@@ -111,7 +111,7 @@ try {
   await tel.locator('[data-question]').first().waitFor();
   await capturer(tel, 'telephone-explorer');
   await tel.goto(`${adresse}?panneau=parcours`);
-  await tel.locator('[data-parcours="demo"]').waitFor();
+  await tel.locator('[data-parcours="parcours-ondam"]').waitFor();
   await capturer(tel, 'telephone-parcours');
 } finally {
   await navigateur.close();

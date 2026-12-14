@@ -124,28 +124,35 @@ test('clavier : Échap dans « Partager » rend le focus au bouton, Échap quitt
     await page.keyboard.press('Escape');
     assert.equal(await partager.getAttribute('aria-expanded'), 'false');
     assert.equal(await page.evaluate(() => document.activeElement.classList.contains('hf-menu-bouton')), true, 'focus rendu à « Partager »');
-    // « Parcours » : Échap ferme le choix et rend le focus au bouton ; Échap
-    // quitte la démo, le focus revient à « Parcours »
-    const parcours = page.getByRole('button', { name: 'Parcours', exact: true });
-    const estParcours = () => page.evaluate(() => document.activeElement.classList.contains('hf-parcours-bouton'));
-    await parcours.focus(); await page.keyboard.press('Enter');
+    // « Thématiques » : Échap ferme le choix et rend le focus au bouton ; Échap
+    // quitte un parcours, le focus revient à « Thématiques » ; Échap quitte la
+    // démo, le focus revient à « Démo » (version 0.69.0)
+    const thematiques = page.getByRole('button', { name: 'Thématiques', exact: true });
+    const demo = page.getByRole('button', { name: 'Démo', exact: true });
+    const focusSur = classe => page.evaluate(c => document.activeElement.classList.contains(c), classe);
+    await thematiques.focus(); await page.keyboard.press('Enter');
     await page.getByRole('dialog').waitFor();
     await page.keyboard.press('Escape');
     await page.getByRole('dialog').waitFor({ state: 'detached' });
-    await page.waitForFunction(() => document.activeElement.classList.contains('hf-parcours-bouton'));
+    await page.waitForFunction(() => document.activeElement.classList.contains('hf-thematiques-bouton'));
     await page.keyboard.press('Enter');
-    await page.locator('[data-parcours="demo"]').focus(); await page.keyboard.press('Enter');
+    await page.locator('[data-parcours="parcours-ondam"]').focus(); await page.keyboard.press('Enter');
     await page.locator('.hf-carte-parcours').waitFor();
-    await page.keyboard.press('Escape');
-    await page.locator('.hf-carte-parcours').waitFor({ state: 'detached' });
-    assert.equal(await estParcours(), true, 'focus rendu à « Parcours »');
-    // depuis la carte (focus à l'intérieur) : même résultat
-    await parcours.click();
-    await page.locator('[data-parcours="demo"]').click();
     await page.getByRole('button', { name: /Suivant/ }).focus();
     await page.keyboard.press('Escape');
     await page.locator('.hf-carte-parcours').waitFor({ state: 'detached' });
-    assert.equal(await estParcours(), true);
+    assert.equal(await focusSur('hf-thematiques-bouton'), true, 'focus rendu à « Thématiques »');
+    await demo.focus(); await page.keyboard.press('Enter');
+    await page.locator('.hf-carte-parcours').waitFor();
+    await page.keyboard.press('Escape');
+    await page.locator('.hf-carte-parcours').waitFor({ state: 'detached' });
+    assert.equal(await focusSur('hf-demo-bouton'), true, 'focus rendu à « Démo »');
+    // depuis la carte (focus à l'intérieur) : même résultat
+    await demo.click();
+    await page.getByRole('button', { name: /Suivant/ }).focus();
+    await page.keyboard.press('Escape');
+    await page.locator('.hf-carte-parcours').waitFor({ state: 'detached' });
+    assert.equal(await focusSur('hf-demo-bouton'), true);
     await contexte.close();
   } finally { await env.fermer(); }
 });
