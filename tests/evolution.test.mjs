@@ -19,9 +19,11 @@ import {
 import { posteDuNoeud, decomposition } from '../src/volume-prix.js';
 import {
   SEUIL_COMME_ENSEMBLE, COULEURS, OPACITE, classeEcart, classeDuFlux, fluxObserve, couleurVue, compterClasses, legendeTexte,
+  referenceComparaison, tauxReference, libellesEcart,
 } from '../src/differentiel.js';
 import { contraste } from '../src/interface/contraste.js';
 import { pctEcart } from '../src/format.js';
+import { indicesPrix, inflationPeriode } from '../src/inflation.js';
 import { construire, lireExtrait, EXTRAIT, CORRESPONDANCES, ANNEES } from '../outils/importer-volume-prix.mjs';
 
 const { donnees, modele } = await chargerTout();
@@ -205,6 +207,37 @@ test('couleurs d’écart : contraste d’au moins 3:1 sur le fond de chaque hab
     assert.ok(OPACITE.aval < OPACITE.plus && OPACITE.aval < OPACITE.comme);
   }
   assert.match(legendeTexte('clair'), /plus vite.*moins vite.*comme l’ensemble.*aval grisé/);
+  assert.match(legendeTexte('clair', 'inflation'), /plus vite que les prix.*moins vite.*comme les prix.*aval grisé/);
+});
+
+test('référence de la comparaison : inflation par défaut, total de la vue sur demande (adresse « reference=total »)', () => {
+  const e = { ...E, year: DERNIERE };
+  const g = grapheDeLaVue(modele, e).graphe, c = comparer(modele, g, e, 2021);
+  const inflation = inflationPeriode(indicesPrix(donnees), 2021, DERNIERE);
+  assert.ok(inflation > 0, 'inflation de la période connue');
+  assert.deepEqual(referenceComparaison(c, 'inflation', inflation), { type: 'inflation', pct: inflation });
+  assert.deepEqual(referenceComparaison(c, 'total', inflation), { type: 'total', pct: c.total.pct });
+  assert.equal(referenceComparaison(c, 'inflation', null).type, 'total', 'sans indice : le total');
+  // la classe suit l'écart à l'inflation
+  c.reference = referenceComparaison(c, 'inflation', inflation);
+  assert.equal(tauxReference(c), inflation);
+  const vues = new Set();
+  for (const l of g.links.filter(x => fluxObserve(g, x))) {
+    const x = c.liens[l.a + '>' + l.b], classe = classeDuFlux(c, g, l);
+    vues.add(classe);
+    if (x.pct == null) continue;
+    const d = x.pct - inflation;
+    assert.equal(classe, Math.abs(d) < SEUIL_COMME_ENSEMBLE ? 'comme' : d > 0 ? 'plus' : 'moins', `${l.a}>${l.b}`);
+  }
+  assert.ok(vues.has('plus') && vues.has('moins'), [...vues].join());
+  assert.match(libellesEcart('inflation').comme, /^Comme les prix \(à moins de 1 point près\)$/);
+  assert.match(libellesEcart('total').plus, /que l’ensemble/);
+  // adresse : la référence n'est écrite que hors défaut et pendant une comparaison
+  assert.equal(lireEtat('?comparer=2021', modele).reference, 'inflation');
+  assert.equal(lireEtat('?comparer=2021&reference=total', modele).reference, 'total');
+  assert.match(ecrireEtat({ ...lireEtat('?comparer=2021&reference=total', modele) }, modele), /reference=total/);
+  assert.doesNotMatch(ecrireEtat(lireEtat('?comparer=2021', modele), modele), /reference/);
+  assert.doesNotMatch(ecrireEtat({ ...E, reference: 'total' }, modele), /reference/, 'sans comparaison, pas de référence');
 });
 
 // ---- décomposition prix et volume ----
@@ -443,6 +476,7 @@ test('comparaison dans le navigateur : flux colorés selon l’écart, aval gris
       // couleurs des flux dessinés : celles de la classe de chaque flux
       const e = { ...E, year: DERNIERE };
       const g = grapheDeLaVue(modele, e).graphe, c = comparer(modele, g, e, 2021);
+      c.reference = referenceComparaison(c, 'inflation', inflationPeriode(indicesPrix(donnees), 2021, DERNIERE));
       const attendus = new Set(g.links.map(l => COULEURS[theme][classeDuFlux(c, g, l)].toLowerCase()));
       const traits = await page.$$eval('.hf-diagramme svg > g > g[aria-hidden] > path', ps => ps.map(p => ({ c: getComputedStyle(p).stroke, o: +p.getAttribute('stroke-opacity') })));
       const hex = rvb => '#' + rvb.match(/\d+/g).slice(0, 3).map(v => (+v).toString(16).padStart(2, '0')).join('');
@@ -455,9 +489,16 @@ test('comparaison dans le navigateur : flux colorés selon l’écart, aval gris
       await page.locator('#hf-tableau-vue').waitFor();
       const sens = await page.locator('.hf-tableau td[data-sens]').evaluateAll(l => [...new Set(l.map(x => x.dataset.sens))]);
       assert.ok(sens.includes('plus') && sens.includes('moins') && sens.includes('aval'), sens.join());
-      assert.match(await page.locator('.hf-tableau td[data-sens="plus"]').first().textContent(), /^Plus vite$/);
+      assert.match(await page.locator('.hf-tableau td[data-sens="plus"]').first().textContent(), /^Plus vite que les prix$/);
       assert.equal(await page.locator('.hf-tableau td[data-sens="aval"]').first().textContent(), 'Aval : écart mécanique');
       await page.keyboard.press('Escape');
+      // bascule de la référence : le total de la vue, écrit dans l'adresse ; légende adaptée
+      await page.locator('.hf-ref-choix[data-reference="total"]').click();
+      await page.waitForFunction(() => /reference=total/.test(location.search));
+      assert.equal(await page.locator('.hf-ref-choix[data-reference="total"]').getAttribute('aria-pressed'), 'true');
+      assert.match(await page.locator('.hf-comparaison .hf-legende-ecart').textContent(), /plus vite que l’ensemble/i);
+      // menu « Couleur des flux » : « Comparaison »
+      assert.match(await page.locator('[data-filtre="flux"] .hf-filtre-valeur').textContent(), /Comparaison/);
       // sans comparaison : plus de légende
       await page.goto(env.adresse + `?annee=${DERNIERE}&style=${style}`);
       await page.waitForSelector('[data-noeud]');

@@ -54,7 +54,7 @@ export async function style(page, nom) {
   const b = page.locator('.hf-style-bouton');
   if ((await b.getAttribute('data-style-bouton')) !== nom) await b.click();
 }
-// Tableau des flux (version 0.70.0) : entrée « Voir le tableau des flux » du menu « Exporter ».
+// Tableau des flux (version 0.70.0) : entrée « Voir le tableau des flux » du menu « Partager ».
 export const vueTableau = page => partager(page, 'Voir le tableau des flux');
 // Vue par défaut, année et style gardés (le bouton « Réinitialiser » a disparu en 0.70.0) : l'adresse de base.
 export async function reinitialiser(page) {
@@ -67,12 +67,18 @@ export async function reinitialiser(page) {
 // Bascule du titre d'une colonne (« fin », « off », « dest »).
 export const basculer = (page, cle) => page.locator(`[data-bascule="${cle}"][role="button"]`).click();
 
-// Clique une entrée du menu « Exporter », après l'avoir ouvert s'il est fermé.
+// Clique une entrée d'un des menus de la section « Diffuser » (version 0.71.0) :
+// « Télécharger » (images, classeur, CSV, JSON, impression) ou « Partager »
+// (lien, code d'intégration, tableau des flux). Au téléphone, le bouton
+// « Diffuser » déplie d'abord la section.
+const ENTREES_PARTAGER = /lien|code d.intégration|tableau des flux/i;
 export async function partager(page, nom) {
-  // menu « Exporter » (« Partager » jusqu'à la version 0.69.0) ; au téléphone, le bouton « Exporter » ouvre directement la liste
-  const menu = page.getByRole('button', { name: 'Exporter', exact: true });
+  const section = page.locator('.hf-bascule-diffuser');
+  if (await section.isVisible() && await section.getAttribute('aria-expanded') !== 'true') await section.click();
+  const cle = ENTREES_PARTAGER.test(String(nom)) ? 'partager' : 'telecharger';
+  const menu = page.locator(`.hf-menu-bouton[data-menu-bouton="${cle}"]`);
   if (await menu.getAttribute('aria-expanded') !== 'true') await menu.click();
-  const entree = page.locator('#hf-menu-partager').getByRole('button', { name: nom });
+  const entree = page.locator('#hf-menu-' + cle).getByRole('button', { name: nom });
   await entree.click();
   return entree;
 }

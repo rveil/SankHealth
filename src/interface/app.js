@@ -71,7 +71,7 @@ export class App extends Component {
       Wc: 1400, Hc: 720, marge: 24,
       ...adresse,
       hoverNode: null,
-      filtresOuverts: false, reglagesOuverts: false, barreMasquee: false, menuPartager: false, ficheDepliee: false, ...ouverturesDeLEtat(props.donnees, adresse), legendeOuverte: false, presentation: false, exportEnCours: false, lienCopie: null, codeCopie: null, impression: null,
+      filtresOuverts: false, reglagesOuverts: false, barreMasquee: false, diffuserOuvert: false, menuPartager: false, ficheDepliee: false, ...ouverturesDeLEtat(props.donnees, adresse), legendeOuverte: false, presentation: false, exportEnCours: false, lienCopie: null, codeCopie: null, impression: null,
       z: 1, px: 0, py: 0, yOver: {},
     };
     this.importations = {};
@@ -567,10 +567,13 @@ export class App extends Component {
   };
   // Échap dans « Partager » : le menu se ferme et le focus revient à son bouton
   // (version 0.48.0) ; il n'y revient que s'il était dans le menu ou perdu.
-  fermerMenuPartager = () => this.setState({ menuPartager: false }, () => {
-    const a = document.activeElement, bouton = this.racine && this.racine.querySelector('.hf-menu-bouton');
-    if (bouton && (!a || a === document.body || !a.isConnected || a.closest('.hf-menu-liste'))) bouton.focus();
-  });
+  fermerMenuPartager = () => {
+    const ouvert = this.state.menuPartager;
+    this.setState({ menuPartager: false }, () => {
+      const a = document.activeElement, bouton = this.racine && this.racine.querySelector(`.hf-menu-bouton[data-menu-bouton="${ouvert}"]`);
+      if (bouton && (!a || a === document.body || !a.isConnected || a.closest('.hf-menu-liste'))) bouton.focus();
+    });
+  };
   // Fermer une fenêtre (tableau, limites, aide, « Explorer ») garde la vue.
   // Tableau des flux (menu « Exporter », version 0.70.0) : à la place du dessin ;
   // le fermer (Échap, « Revenir au diagramme ») rend le focus au diagramme.

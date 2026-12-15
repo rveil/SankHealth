@@ -8,9 +8,10 @@
 // écart est mécanique et ne doit pas être lu comme une évolution (version
 // 0.36.0). Module sans dépendance au navigateur.
 
-// Lecture : la couleur d'un flux dit s'il croît plus vite ou moins vite que le
-// total de la vue entre les deux années (décision de l'auteur du 11 décembre
-// 2026), non le signe de son écart : en euros courants presque tout monte, et
+// Lecture : la couleur d'un flux dit s'il croît plus vite ou moins vite qu'une
+// référence entre les deux années : l'inflation par défaut (version 0.71.0), ou
+// le total de la vue (décision de l'auteur du 11 décembre 2026, conservée en
+// option), non le signe de son écart : en euros courants presque tout monte, et
 // le signe ne distinguerait presque rien. Le montant de l'écart et son
 // pourcentage restent affichés (bandeau, fiche, tableau des flux).
 //
@@ -54,8 +55,29 @@ export function classeEcart(graphe, lien, e, tauxTotal) {
   return d > 0 ? 'plus' : 'moins';
 }
 
+// Référence de la comparaison (version 0.71.0) : l'inflation de la période
+// (indice des prix, par défaut) ou la croissance du total de la vue (adresse
+// « reference=total », comportement antérieur). Sans indice pour l'une des deux
+// années, la référence retombe sur le total.
+export const REFERENCES = ['inflation', 'total'];
+export function referenceComparaison(comparaison, choix, inflation) {
+  if (!comparaison) return null;
+  if (choix !== 'total' && inflation != null) return { type: 'inflation', pct: inflation };
+  return { type: 'total', pct: comparaison.total.pct };
+}
+export const tauxReference = comparaison => (comparaison ? (comparaison.reference ? comparaison.reference.pct : comparaison.total.pct) : null);
+
 export const classeDuFlux = (comparaison, graphe, lien) =>
-  classeEcart(graphe, lien, comparaison && comparaison.liens[lien.a + '>' + lien.b], comparaison && comparaison.total.pct);
+  classeEcart(graphe, lien, comparaison && comparaison.liens[lien.a + '>' + lien.b], tauxReference(comparaison));
+
+// Libellés des classes selon la référence (légende, tableau des flux).
+export function libellesEcart(type) {
+  const point = `à moins de ${(100 * SEUIL_COMME_ENSEMBLE).toFixed(0)} point près`;
+  return type === 'total'
+    ? { plus: 'Croît plus vite que l’ensemble', moins: 'Croît moins vite que l’ensemble', comme: `Comme l’ensemble (${point})`, aval: 'Aval grisé : écart mécanique' }
+    : { plus: 'Croît plus vite que les prix', moins: 'Croît moins vite que les prix', comme: `Comme les prix (${point})`, aval: 'Aval grisé : écart mécanique' };
+}
+export const typeReference = comparaison => (comparaison && comparaison.reference ? comparaison.reference.type : 'total');
 
 export const habillage = theme => (theme === 'sombre' ? 'sombre' : 'clair');
 export const couleurClasse = (classe, theme) => COULEURS[habillage(theme)][classe];
@@ -78,7 +100,8 @@ export function compterClasses(comparaison, graphe) {
 
 // Texte de la légende dans une image exportée (pas de couleur en clair : la
 // teinte dépend de l'habillage).
-export function legendeTexte(theme) {
+export function legendeTexte(theme, type = 'total') {
   const t = habillage(theme) === 'sombre' ? 'orange clair' : 'brun-orangé';
-  return `flux croissant plus vite que l’ensemble ${t}, moins vite bleus, comme l’ensemble gris foncé, aval grisé`;
+  const ref = type === 'inflation' ? 'les prix' : 'l’ensemble';
+  return `flux croissant plus vite que ${ref} ${t}, moins vite bleus, comme ${ref} gris foncé, aval grisé`;
 }

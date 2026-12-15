@@ -12,7 +12,7 @@
 // Version 0.70.0 : plus de volet « Affichage » ; au téléphone seulement, la
 // section « Filtrer » est repliée derrière « Filtres (n) », la section
 // « Apparence » derrière « Apparence ».
-export const OUVERTURES = { filtres: 'filtresOuverts', reglages: 'reglagesOuverts', partager: 'menuPartager', fiche: 'ficheDepliee' };
+export const OUVERTURES = { filtres: 'filtresOuverts', reglages: 'reglagesOuverts', diffuser: 'diffuserOuvert', fiche: 'ficheDepliee' };
 // Le menu « Partager » s'ouvre sur la carte de lecture : la démo ne l'ouvre pas, elle désigne son bouton.
 
 export const REPERES = {
@@ -36,15 +36,16 @@ export const REPERES = {
   // le bandeau entier : sur un écran étroit, le montant passe sous le fil d'Ariane
   ariane: { sel: '.hf-entite' },
   comparer: { sel: '#hf-comparer' },
-  // menu « Exporter » (« Partager » jusqu'à la version 0.69.0) ; au téléphone, le bouton « Exporter » de la barre
-  partager: { sel: '.hf-menu-bouton, .hf-bascule-exporter' },
+  // menus de la section « Diffuser » (version 0.71.0) ; au téléphone, dans le panneau « Diffuser »
+  partager: { sel: '.hf-menu-bouton[data-menu-bouton="partager"]', ouvre: 'diffuser' },
+  telecharger: { sel: '.hf-menu-bouton[data-menu-bouton="telecharger"]', ouvre: 'diffuser' },
   // parcours des fonctionnalités (version 0.56.0)
   'explorer-bouton': { sel: '.hf-explorer-bouton' },
   'demo-bouton': { sel: '.hf-demo-bouton' },
   'thematiques-bouton': { sel: '.hf-thematiques-bouton' },
   croissance: { sel: '.hf-panneau [data-bloc="croissance"] .hf-periode', ouvre: 'fiche' },
-  // tableau des flux : entrée du menu « Exporter » (version 0.70.0)
-  tableau: { sel: '.hf-menu-bouton, .hf-bascule-exporter' },
+  // tableau des flux : entrée du menu « Partager » (version 0.71.0)
+  tableau: { sel: '.hf-menu-bouton[data-menu-bouton="partager"]', ouvre: 'diffuser' },
   'info-reste': { sel: '[data-tuile="reste_a_charge"]' },
 };
 

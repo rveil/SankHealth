@@ -234,10 +234,10 @@ test('navigation : gestes de la pile (croix, Retour, bascule, clic dans le vide,
       // menu « Partager » : un clic dans le vide le referme sans remonter
       await noeud('agg_pharma').click();
       await panneau.waitFor();
-      await page.getByRole('button', { name: 'Exporter', exact: true }).click();
+      await page.getByRole('button', { name: 'Partager', exact: true }).click();
       await dessinAJour(page);
       await clicVide();
-      assert.equal(await page.getByRole('button', { name: 'Exporter', exact: true }).getAttribute('aria-expanded'), 'false');
+      assert.equal(await page.getByRole('button', { name: 'Partager', exact: true }).getAttribute('aria-expanded'), 'false');
       assert.equal(p().get('entite'), 'agg_pharma', 'le clic ne fait que refermer le menu');
       await clicVide();
       await sans('entite');

@@ -12,6 +12,8 @@ import { fmt, pct, tronquer, pctEcart } from '../format.js';
 import { LIBELLES_STATUT } from '../statut.js';
 import { grapheDeLaVue } from '../vue.js';
 import { comparer } from '../comparaison.js';
+import { referenceComparaison } from '../differentiel.js';
+import { indicesPrix, inflationPeriode } from '../inflation.js';
 import { reperesOndam, md1 } from '../ondam-vote.js';
 
 const POLICE = "'Public Sans',sans-serif";
@@ -73,6 +75,8 @@ export function rendreDiagramme(app) {
   app.couleurs = tableDesCouleurs(g, modele);
   // comparaison d'années (lot 4 du lot 3) : écarts par nœud et par flux
   const comp = app.comparaison = S.comparer ? comparer(modele, g, S, S.comparer) : null;
+  // référence : inflation de la période (par défaut) ou croissance du total de la vue
+  if (comp) comp.reference = referenceComparaison(comp, S.reference, inflationPeriode(indicesPrix(app.props.donnees), comp.annee, app.anneeVue()));
   const ecartNoeud = n => (comp && comp.noeuds[n.id] && comp.noeuds[n.id].pct != null ? ' (' + pctEcart(comp.noeuds[n.id].pct) + ')' : '');
   const { z, px, py } = S;
   // nœud mis en avant : survolé, sinon l'entité choisie

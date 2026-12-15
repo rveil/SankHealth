@@ -1,7 +1,7 @@
-// Menu « Exporter » (« Partager » jusqu'à la version 0.69.0) : tableau des
-// flux, lien de la vue, exports (image SVG et PNG, CSV, classeur Excel, jeu de
-// données JSON), impression, code d'intégration (le plein écran est un bouton
-// de la section « Partager », version 0.70.0) ; description de la vue (sous-titre des images, en-tête
+// Section « Diffuser » (version 0.71.0 ; « Partager », menu « Exporter », en
+// 0.70.0) : menu « Télécharger » (image SVG et PNG, classeur Excel, CSV, jeu
+// de données JSON, impression), menu « Partager » (lien de la vue, code
+// d'intégration, tableau des flux), bouton « Plein écran » ; description de la vue (sous-titre des images, en-tête
 // de l'impression).
 
 import { html } from './html.js';
@@ -13,7 +13,7 @@ import { fmt, dateLongue } from '../format.js';
 import { construireCsv } from '../export-csv.js';
 import { feuillesClasseur, construireJson } from '../export-donnees.js';
 import { libelleFiltres, filtresActifs, grapheDeLaVue } from '../vue.js';
-import { legendeTexte } from '../differentiel.js';
+import { legendeTexte, typeReference } from '../differentiel.js';
 import { ligneSources } from '../sources-methodes.js';
 import { TITRE as TITRE_SITE } from '../documentation/citation.js';
 import { ligneSourcesPathologies } from '../pathologies-vue.js';
@@ -42,7 +42,7 @@ export function descriptionVue(app) {
   const S = app.state, M = app.props.modele, vue = app.vue;
   const f = vue && vue.filtre ? ' · vue filtrée (' + libelleFiltres(M, filtresActifs(M, S), vue.entite ? vue.entite.label : '') + (S.isoler && S.detailler ? ', détaillé' : '') + ', ' + fmt(app.graph.total) + ')' : '';
   const ent = vue && vue.entite && !vue.filtres.entite ? ' · centré sur « ' + vue.entite.label + ' »' : '';
-  const comp = app.comparaison ? ` · comparé à ${app.comparaison.annee} (${legendeTexte(app.habillageEcart())})` : '';
+  const comp = app.comparaison ? ` · comparé à ${app.comparaison.annee} (${legendeTexte(app.habillageEcart(), typeReference(app.comparaison))})` : '';
   // médecins par secteur conventionnel (version 0.53.0)
   const sec = vue && vue.opts && vue.opts.secteurs ? ' · médecins par secteur conventionnel (estimation)' : '';
   if (S.perimetre === 'pathologies') return `${M.PERIMETRES.pathologies.nom_complet} ${app.anneeVue()}${comp}${f}${ent}`;
@@ -56,7 +56,7 @@ function reglagesLisibles(app) {
   const noms = { fin: 'financeurs', off: S.perimetre === 'csbm' ? 'offreurs de soins' : 'postes', dest: 'destinations' };
   const details = b ? Object.keys(noms).filter(k => b[k] && b[k].detaille).map(k => noms[k]) : [];
   const mode = modesCouleur(S.perimetre).find(m => m.id === S.colorMode);
-  const lignes = [['Niveau de détail', details.length ? 'détaillé d’un niveau : ' + details.join(', ') : 'niveau de la vue'], ['Couleurs', app.comparaison ? `croissance comparée à celle du total depuis ${app.comparaison.annee} (${legendeTexte(app.habillageEcart())})` : mode ? mode.desc : S.colorMode]];
+  const lignes = [['Niveau de détail', details.length ? 'détaillé d’un niveau : ' + details.join(', ') : 'niveau de la vue'], ['Couleurs', app.comparaison ? `croissance comparée à ${typeReference(app.comparaison) === 'inflation' ? 'l’inflation' : 'celle du total'} depuis ${app.comparaison.annee} (${legendeTexte(app.habillageEcart(), typeReference(app.comparaison))})` : mode ? mode.desc : S.colorMode]];
   if (S.entite) {
     const n = (app.graph && app.graph.nodes[S.entite]) || (app.vue && app.vue.entite);
     lignes.push([S.isoler ? 'Zoom sur' : 'Bloc sélectionné', n ? n.label : S.entite]);
@@ -130,24 +130,40 @@ export async function copierCode(app) {
   app.minuterieCode = setTimeout(() => app.setState({ codeCopie: null }), ok ? 2500 : 15000);
 }
 
-export function MenuPartager({ app }) {
-  const S = app.state;
-  return html`<div class="hf-menu">
-    <button type="button" class="hf-outil hf-menu-bouton" aria-expanded=${S.menuPartager ? 'true' : 'false'} aria-controls="hf-menu-partager"
-      onClick=${() => app.setState({ menuPartager: !S.menuPartager })}>Exporter <span aria-hidden="true">▾</span></button>
-    <div class="hf-menu-liste" id="hf-menu-partager" role="group" aria-label="Exporter, partager" hidden=${!S.menuPartager}>
-      <button type="button" class="hf-outil hf-voir-tableau" title="Alternative textuelle du diagramme : chaque flux de la vue, à la place du dessin" onClick=${() => app.voirTableau()}>Voir le tableau des flux</button>
-      <button type="button" class="hf-outil" onClick=${() => copierLien(app)} title="Copier l’adresse de la vue affichée">${S.lienCopie === 'ok' ? 'Lien copié' : 'Copier le lien'}</button>
-      ${S.lienCopie === 'echec' ? html`<input class="hf-lien-copie" readonly value=${location.href} aria-label="Adresse de la vue à copier" onFocus=${e => e.target.select()} />` : null}
-      <button type="button" class="hf-outil" disabled=${S.exportEnCours} onClick=${() => exporterImage(app, 'svg')}>Exporter l’image en SVG</button>
-      <button type="button" class="hf-outil" disabled=${S.exportEnCours} onClick=${() => exporterImage(app, 'png')}>Exporter l’image en PNG</button>
-      <button type="button" class="hf-outil" onClick=${() => exporterCsv(app)}>Exporter les données en CSV</button>
-      <button type="button" class="hf-outil" disabled=${S.exportEnCours} onClick=${() => exporterClasseur(app)} title="Classeur à onglets : flux, nœuds, séries, sources, écarts, Lisez-moi">Exporter la vue en classeur Excel</button>
-      <button type="button" class="hf-outil" onClick=${() => exporterJson(app)} title="Jeu de données complet, avec statut, source et date de contrôle de chaque chiffre">Exporter le jeu de données en JSON</button>
-      <button type="button" class="hf-outil" onClick=${() => app.imprimer('vue')} title="Diagramme, bandeaux, légende et sources ; « Enregistrer en PDF » dans la fenêtre d’impression">Imprimer la vue</button>
-      <button type="button" class="hf-outil" onClick=${() => copierCode(app)} title="Code <iframe> du diagramme seul, dans la vue affichée">${S.codeCopie === 'ok' ? 'Code copié' : 'Copier le code d’intégration'}</button>
-      ${S.codeCopie === 'echec' ? html`<textarea class="hf-lien-copie" readonly rows="4" aria-label="Code d’intégration à copier" onFocus=${e => e.target.select()}>${codeIntegration(app)}</textarea>` : null}
-      ${S.messageExport ? html`<p class="hf-message-export" role="status">${S.messageExport}</p>` : null}
+// Section « Diffuser » (version 0.71.0) : menus « Télécharger » (images,
+// classeur, CSV, JSON, impression) et « Partager » (lien, code
+// d'intégration, tableau des flux). Un seul menu ouvert à la fois
+// (menuPartager : 'telecharger', 'partager' ou false).
+function Menu({ app, cle, libelle, etiquette, children }) {
+  const S = app.state, ouvert = S.menuPartager === cle;
+  return html`<div class="hf-menu" data-menu=${cle}>
+    <button type="button" class="hf-outil hf-menu-bouton" data-menu-bouton=${cle} aria-expanded=${ouvert ? 'true' : 'false'} aria-controls=${'hf-menu-' + cle}
+      onClick=${() => app.setState({ menuPartager: ouvert ? false : cle })}>${libelle} <span aria-hidden="true">▾</span></button>
+    <div class="hf-menu-liste" id=${'hf-menu-' + cle} role="group" aria-label=${etiquette} hidden=${!ouvert}>${children}
+      ${S.messageExport && ouvert ? html`<p class="hf-message-export" role="status">${S.messageExport}</p>` : null}
     </div>
   </div>`;
+}
+
+export function MenuTelecharger({ app }) {
+  const S = app.state;
+  return html`<${Menu} app=${app} cle="telecharger" libelle="Télécharger" etiquette="Télécharger la vue">
+    <button type="button" class="hf-outil" disabled=${S.exportEnCours} onClick=${() => exporterImage(app, 'png')}>Image PNG</button>
+    <button type="button" class="hf-outil" disabled=${S.exportEnCours} onClick=${() => exporterImage(app, 'svg')}>Image SVG</button>
+    <button type="button" class="hf-outil" disabled=${S.exportEnCours} onClick=${() => exporterClasseur(app)} title="Classeur à onglets : flux, nœuds, séries, sources, écarts, Lisez-moi">Classeur Excel de la vue</button>
+    <button type="button" class="hf-outil" onClick=${() => exporterCsv(app)} title="Flux de la vue, pour un tableur réglé en français">Données de la vue en CSV</button>
+    <button type="button" class="hf-outil" onClick=${() => exporterJson(app)} title="Jeu de données complet, avec statut, source et date de contrôle de chaque chiffre">Jeu de données complet en JSON</button>
+    <button type="button" class="hf-outil" onClick=${() => app.imprimer('vue')} title="Diagramme, bandeaux, légende et sources ; « Enregistrer en PDF » dans la fenêtre d’impression">Imprimer la vue</button>
+  <//>`;
+}
+
+export function MenuPartager({ app }) {
+  const S = app.state;
+  return html`<${Menu} app=${app} cle="partager" libelle="Partager" etiquette="Partager la vue">
+    <button type="button" class="hf-outil" onClick=${() => copierLien(app)} title="Copier l’adresse de la vue affichée">${S.lienCopie === 'ok' ? 'Lien copié' : 'Copier le lien'}</button>
+    ${S.lienCopie === 'echec' ? html`<input class="hf-lien-copie" readonly value=${location.href} aria-label="Adresse de la vue à copier" onFocus=${e => e.target.select()} />` : null}
+    <button type="button" class="hf-outil" onClick=${() => copierCode(app)} title="Code <iframe> du diagramme seul, dans la vue affichée">${S.codeCopie === 'ok' ? 'Code copié' : 'Copier le code d’intégration'}</button>
+    ${S.codeCopie === 'echec' ? html`<textarea class="hf-lien-copie" readonly rows="4" aria-label="Code d’intégration à copier" onFocus=${e => e.target.select()}>${codeIntegration(app)}</textarea>` : null}
+    <button type="button" class="hf-outil hf-voir-tableau" title="Alternative textuelle du diagramme : chaque flux de la vue, à la place du dessin" onClick=${() => app.voirTableau()}>Voir le tableau des flux</button>
+  <//>`;
 }

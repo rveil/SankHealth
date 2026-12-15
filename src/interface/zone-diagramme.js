@@ -23,17 +23,12 @@ import { CHAMP_FILTRE } from '../niveaux-colonnes.js';
 import { PRORATA } from '../filtres.js';
 import { evolutionMontree } from '../perspective.js';
 import { limitesComparaison, ondamConstantCompare } from '../comparaison.js';
-import { couleurClasse, OPACITE as OPACITE_ECART, SEUIL_COMME_ENSEMBLE } from '../differentiel.js';
+import { couleurClasse, OPACITE as OPACITE_ECART, libellesEcart, typeReference } from '../differentiel.js';
 import { ligneSources } from '../sources-methodes.js';
 import { ligneSourcesPathologies } from '../pathologies-vue.js';
 
-// Légende des couleurs d'écart (comparaison d'années). Le seuil de stabilité est lu dans src/differentiel.js.
-const LIBELLES_ECART = {
-  plus: 'Croît plus vite que l’ensemble',
-  moins: 'Croît moins vite que l’ensemble',
-  comme: `Comme l’ensemble (à moins de ${(100 * SEUIL_COMME_ENSEMBLE).toFixed(0)} point près)`,
-  aval: 'Aval grisé : écart mécanique',
-};
+// Légende des couleurs d'écart (comparaison d'années) : libellés selon la
+// référence (src/differentiel.js, libellesEcart).
 
 // Bandeau de périmètre (hors CSBM) ; vue « Pathologies » : champ, année affichée et rapprochement.
 export function BandeauPerimetre({ bandeau, pathos }) {
@@ -85,13 +80,22 @@ export function BandeauComparaison({ app }) {
   // repère d'inflation (version 0.64.0) : inflation de la période, à côté de la croissance du total de la vue
   const de = app.comparaison.annee, a = app.anneeVue();
   const inflation = inflationPeriode(indicesPrix(D), de, a);
+  const type = typeReference(app.comparaison), LIBELLES_ECART = libellesEcart(type);
+  const totalPct = app.comparaison.total.pct;
+  // bascule de la référence (version 0.71.0) : inflation (par défaut) ou total de la vue
+  const choixRef = (val, libelle, taux) => html`<button type="button" class="hf-ref-choix" data-reference=${val} aria-pressed=${type === val ? 'true' : 'false'}
+    disabled=${val === 'inflation' && inflation == null} onClick=${() => app.setState({ reference: val })}>${libelle}${taux != null ? html` (<span class="hf-num">${pctEcart(taux)}</span>)` : null}</button>`;
   return html`<div class="hf-bandeau hf-comparaison" role="status">
+    <div class="hf-ref" role="group" aria-label="Couleur des flux : croissance comparée à">
+      <span class="hf-ref-titre">Couleur des flux : croissance comparée à</span>
+      ${choixRef('inflation', 'l’inflation', inflation)}${choixRef('total', 'la vue', totalPct)}
+    </div>
     <strong>Comparaison ${app.comparaison.annee} → ${app.anneeVue()}</strong> : ${fmt(app.graph.total)} contre ${fmt(app.comparaison.total.ref)}${app.comparaison.total.pct != null ? html` (<span class="hf-num">${fmtEcart(app.comparaison.total.ecart)}, ${pctEcart(app.comparaison.total.pct)}</span>)` : null}${k ? html` entre constats\u00a0; <span data-ondam-constant="">à périmètre constant (taux officiels de la Commission des comptes)\u00a0: <span class="hf-num">${pctEcart(k.pct)}</span> <span class=${'hf-statut ' + k.prov.statut}>${LIBELLES_STATUT[k.prov.statut]}</span></span>` : null} ; écart de chaque nœud entre parenthèses, dans le tableau des flux, la fiche et l’export CSV.
     <span class="hf-statut calcule">Calculé</span> ${pathos ? `Écarts en euros courants (sans correction de l’inflation) entre ${app.comparaison.annee} et ${app.anneeVue()}, série d’une même version de la cartographie des pathologies.` : limitesComparaison(M, D, app.comparaison, S.year)}
     <ul class="hf-legende-ecart" aria-label=${`Couleur des flux : écart avec ${app.comparaison.annee}`}>
       ${['plus', 'moins', 'comme', 'aval'].map(c => html`<li data-classe=${c}><span class="hf-trait-ecart" aria-hidden="true" style=${{ background: couleurClasse(c, app.habillageEcart()), opacity: OPACITE_ECART[c] }}></span>${LIBELLES_ECART[c]}</li>`)}
-      ${app.comparaison.total.pct != null ? html`<li data-croissance-total="">Total de la vue : <span class="hf-num">${pctEcart(app.comparaison.total.pct)}</span></li>` : null}
-      ${inflation != null ? html`<li data-inflation="" title="Indice des prix à la consommation (Insee), moyennes annuelles : repère seulement, les montants restent en euros courants.">Inflation ${de} → ${a} : <span class="hf-num">${pctEcart(inflation)}</span> (prix à la consommation, Insee)</li>` : null}
+      ${totalPct != null ? html`<li data-croissance-total="">Total de la vue : <span class="hf-num">${pctEcart(totalPct)}</span></li>` : null}
+      ${inflation != null ? html`<li data-inflation="" title="Indice des prix à la consommation (Insee), moyennes annuelles : référence de couleur seulement, les montants restent en euros courants.">Inflation ${de} → ${a} : <span class="hf-num">${pctEcart(inflation)}</span> (prix à la consommation, Insee)</li>` : null}
     </ul>
   </div>`;
 }
@@ -223,7 +227,7 @@ export function Legende({ app }) {
     <div class="hf-legende-tete">
       <button type="button" class="hf-legende-bouton" aria-expanded=${legendeOuverte ? 'true' : 'false'} aria-controls="hf-legende-detail"
         onClick=${() => app.setState({ legendeOuverte: !legendeOuverte })}><span aria-hidden="true">${legendeOuverte ? '▾' : '▸'}</span> Légende et sources</button>
-      <span class="titre">${app.comparaison ? `Couleur des flux = croissance du flux comparée à celle du total depuis ${app.comparaison.annee} (plus vite, moins vite, comme l’ensemble ; aval grisé)` : mode ? mode.desc : 'Couleur des nœuds'}.</span>
+      <span class="titre">${app.comparaison ? (typeReference(app.comparaison) === 'inflation' ? `Couleur des flux = croissance du flux depuis ${app.comparaison.annee} comparée à l’inflation (plus vite, moins vite, comme les prix ; aval grisé)` : `Couleur des flux = croissance du flux comparée à celle du total depuis ${app.comparaison.annee} (plus vite, moins vite, comme l’ensemble ; aval grisé)`) : mode ? mode.desc : 'Couleur des nœuds'}.</span>
       ${legende.estimation ? html`<span class="element"><span class="hachures"></span>estimation</span>` : null}
       ${legende.ecart ? html`<span class="element"><span class="hachures ecart"></span>${S.perimetre === 'ondam' ? 'écart non réparti' : 'écart de répartition'}</span>` : null}
       <span class="hf-sources">${pathos ? ligneSourcesPathologies(D, app.anneeVue()) : app.vue && app.vue.opts && app.vue.opts.secteurs ? app.ligneSourcesSecteurs || (app.ligneSourcesSecteurs = ligneSources(D, 6, { secteurs: true }).texte) : app.ligneDesSources || (app.ligneDesSources = ligneSources(D).texte)}\u00a0; détail\u00a0: <a href="sources-et-methodes.html">Sources et méthodes</a>.</span>

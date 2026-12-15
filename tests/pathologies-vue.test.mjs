@@ -242,9 +242,9 @@ test('navigateur : vue « Pathologies » à quatre largeurs, gestes, fiche, expo
       await page.locator('[data-precaution]').waitFor();
       assert.match(await page.locator('[data-precaution]').textContent(), /précaution/);
       // exports : CSV et image
-      const [csv] = await Promise.all([page.waitForEvent('download'), partager(page, 'Exporter les données en CSV')]);
+      const [csv] = await Promise.all([page.waitForEvent('download'), partager(page, 'Données de la vue en CSV')]);
       assert.match(csv.suggestedFilename(), /^sankhealth-pathologies-2024/);
-      const [svg] = await Promise.all([page.waitForEvent('download'), partager(page, 'Exporter l’image en SVG')]);
+      const [svg] = await Promise.all([page.waitForEvent('download'), partager(page, 'Image SVG')]);
       assert.match(svg.suggestedFilename(), /\.svg$/);
       // retour à la CSBM : sélection quittée, blocs de la CSBM
       await page.getByRole('button', { name: 'CSBM', exact: true }).click();

@@ -428,7 +428,7 @@ test('application : pied signé avec liens de documentation, signature dans les 
       // exports : signature, version et date dans le pied de l'image
       if (nom === 'ordinateur') {
         const site = lireJson('data/site.json');
-        const [telechargement] = await Promise.all([page.waitForEvent('download'), partager(page, /Exporter l.image en SVG/)]);
+        const [telechargement] = await Promise.all([page.waitForEvent('download'), partager(page, /Image SVG/)]);
         const svg = fs.readFileSync(await telechargement.path(), 'utf8');
         assert.ok(svg.includes(`${SIGNATURE} · version ${site.version}`), 'signature dans le SVG');
         // mode présentation : le pied est masqué, rien ne déborde

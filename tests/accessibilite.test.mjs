@@ -153,10 +153,10 @@ test('accessibilité : axe-core (WCAG 2.1 AA) et contrastes du diagramme', { ski
         assert.deepEqual(await axe(page), [], 'carte de question');
         await page.getByRole('button', { name: 'Fermer la question' }).click();
         await reinitialiser(page);
-        // menu « Partager », légende dépliée, fenêtre d'aide
-        await page.getByRole('button', { name: 'Exporter', exact: true }).click();
+        // menu « Télécharger », légende dépliée, fenêtre d'aide
+        await page.getByRole('button', { name: 'Télécharger', exact: true }).click();
         await page.getByRole('button', { name: /Légende et sources/ }).click();
-        assert.deepEqual(await axe(page), [], 'menu « Partager » et légende dépliée');
+        assert.deepEqual(await axe(page), [], 'menu « Télécharger » et légende dépliée');
         await page.keyboard.press('Escape');
         await page.getByRole('button', { name: /Légende et sources/ }).click();
         await page.getByRole('button', { name: /^Aide/ }).click();

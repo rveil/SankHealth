@@ -64,11 +64,13 @@ test('téléphone et tablette', { skip: SAUT, timeout: 240000 }, async t => {
         assert.match(await page.locator('.hf-bandeau').textContent(), /ONDAM/);
         assert.equal(await debordement(page), 0, 'aucun débordement, réglages ouverts, vue ONDAM');
         await page.getByRole('button', { name: 'CSBM', exact: true }).tap();
-        // menu « Exporter » ouvert : aucun débordement (au téléphone, le bouton « Exporter » ouvre la liste)
-        await page.getByRole('button', { name: 'Exporter', exact: true }).tap();
+        // menu « Partager » ouvert : aucun débordement (au téléphone, le bouton « Diffuser » déplie d'abord la section)
+        if (telephone) await page.getByRole('button', { name: 'Diffuser' }).tap();
+        await page.getByRole('button', { name: 'Partager', exact: true }).tap();
         assert.ok(await page.getByRole('button', { name: 'Copier le lien' }).isVisible());
         assert.equal(await debordement(page), 0, 'aucun débordement, menu « Partager » ouvert');
-        await page.getByRole('button', { name: 'Exporter', exact: true }).tap();
+        await page.getByRole('button', { name: 'Partager', exact: true }).tap();
+        if (telephone) await page.getByRole('button', { name: 'Diffuser' }).tap();
         await page.locator('.hf-filtre-retirer').first().tap();
         if (telephone) await page.getByRole('button', { name: /^Filtres/ }).tap();
 
@@ -283,7 +285,7 @@ test('clavier, tableau des flux, exports, présentation, légende', { skip: SAUT
     });
 
     await t.test('export CSV cohérent avec les totaux', async () => {
-      const [telechargement] = await Promise.all([page.waitForEvent('download'), partager(page, 'Exporter les données en CSV')]);
+      const [telechargement] = await Promise.all([page.waitForEvent('download'), partager(page, 'Données de la vue en CSV')]);
       assert.equal(telechargement.suggestedFilename(), `sankhealth-csbm-${DEF}.csv`);
       const octets = fs.readFileSync(await telechargement.path());
       assert.deepEqual([...octets.subarray(0, 3)], [0xef, 0xbb, 0xbf], 'UTF-8 avec BOM');
@@ -300,7 +302,7 @@ test('clavier, tableau des flux, exports, présentation, légende', { skip: SAUT
     });
 
     await t.test('export de l’image en SVG et en PNG', async () => {
-      const [svg] = await Promise.all([page.waitForEvent('download'), partager(page, /Exporter l.image en SVG/)]);
+      const [svg] = await Promise.all([page.waitForEvent('download'), partager(page, /Image SVG/)]);
       assert.equal(svg.suggestedFilename(), `sankhealth-csbm-${DEF}.svg`);
       const texte = fs.readFileSync(await svg.path(), 'utf8');
       assert.match(texte, /^<\?xml/);
@@ -314,7 +316,7 @@ test('clavier, tableau des flux, exports, présentation, légende', { skip: SAUT
       assert.match(plat, /Les flux financiers de la santé en France CSBM/, 'titre : vue, périmètre, année');
       assert.match(texte, /translate\(-?[\d.]+,-?[\d.]+\) scale\(1\)/);
       assert.ok(!/tabindex/.test(texte));
-      const [png] = await Promise.all([page.waitForEvent('download', { timeout: 30000 }), partager(page, /Exporter l.image en PNG/)]);
+      const [png] = await Promise.all([page.waitForEvent('download', { timeout: 30000 }), partager(page, /Image PNG/)]);
       assert.equal(png.suggestedFilename(), `sankhealth-csbm-${DEF}.png`);
       const o = fs.readFileSync(await png.path());
       assert.deepEqual([...o.subarray(0, 8)], [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a], 'signature PNG');
@@ -506,8 +508,8 @@ test('page d’arrivée : un seul écran, volet replié, étiquettes, menu, lég
     const visible = nom => page.getByRole('button', { name: nom, exact: true }).isVisible();
 
     await t.test('toujours visibles : périmètre, année, Explorer, Démo, filtres, couleurs', async () => {
-      for (const nom of ['CSBM', 'ONDAM', 'DCSi', String(DEF), 'Démo', 'Explorer', 'Thématiques', 'Exporter', 'Plein écran', 'Style : Sobre', 'Masquer la barre d’outils', 'Zoom avant', 'Zoom arrière', 'Recentrer le diagramme']) assert.ok(await visible(nom), nom);
-      for (const t of ['Filtrer', 'Apparence', 'Partager']) assert.ok(await page.locator('.hf-section-titre', { hasText: t }).isVisible(), 'intitulé ' + t);
+      for (const nom of ['CSBM', 'ONDAM', 'DCSi', String(DEF), 'Démo', 'Explorer', 'Thématiques', 'Télécharger', 'Partager', 'Plein écran', 'Style : Sobre', 'Masquer la barre d’outils', 'Zoom avant', 'Zoom arrière', 'Recentrer le diagramme']) assert.ok(await visible(nom), nom);
+      for (const t of ['Filtrer', 'Apparence', 'Diffuser']) assert.ok(await page.locator('.hf-section-titre', { hasText: t }).isVisible(), 'intitulé ' + t);
       for (const nom of ['Retirer les filtres', 'Tout réinitialiser', 'Diagramme', 'Tableau']) assert.equal(await page.getByRole('button', { name: nom, exact: true }).count(), 0, nom + ' : retiré');
       // bouton en tête du groupe de zoom : masque et affiche la barre d'outils
       const barre = page.getByRole('button', { name: 'Masquer la barre d’outils' });
@@ -578,12 +580,16 @@ test('page d’arrivée : un seul écran, volet replié, étiquettes, menu, lég
       assert.equal(page.url(), env.adresse);
     });
 
-    await t.test('menu « Exporter » : ouverture, Échap, clic en dehors', async () => {
-      const menu = page.getByRole('button', { name: 'Exporter', exact: true });
+    await t.test('menus « Télécharger » et « Partager » : ouverture, Échap, clic en dehors', async () => {
+      const telecharger = page.getByRole('button', { name: 'Télécharger', exact: true });
+      await telecharger.click();
+      for (const nom of ['Image SVG', 'Image PNG', 'Données de la vue en CSV', 'Classeur Excel de la vue', 'Jeu de données complet en JSON', 'Imprimer la vue']) assert.ok(await visible(nom), nom);
+      const menu = page.getByRole('button', { name: 'Partager', exact: true });
       assert.equal(await menu.getAttribute('aria-expanded'), 'false');
       await menu.click();
       assert.equal(await menu.getAttribute('aria-expanded'), 'true');
-      for (const nom of ['Voir le tableau des flux', 'Copier le lien', 'Exporter l’image en SVG', 'Exporter l’image en PNG', 'Exporter les données en CSV']) assert.ok(await visible(nom), nom);
+      assert.equal(await telecharger.getAttribute('aria-expanded'), 'false', 'un seul menu ouvert');
+      for (const nom of ['Voir le tableau des flux', 'Copier le lien', 'Copier le code d’intégration']) assert.ok(await visible(nom), nom);
       assert.equal(await page.getByRole('button', { name: 'Mode présentation' }).count(), 0, 'le plein écran est un bouton de la barre');
       await page.keyboard.press('Escape');
       assert.equal(await menu.getAttribute('aria-expanded'), 'false');
