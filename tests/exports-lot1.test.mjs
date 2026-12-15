@@ -431,6 +431,7 @@ test('menu « Partager » : nouvelles entrées lisibles à 4 tailles, sans débo
   try {
     for (const [w, h] of TAILLES) {
       const { page, contexte, journal } = await ouvrir(env, { viewport: { width: w, height: h }, volet: 'replie' });
+      { const r = page.getByRole('button', { name: /^Réglages/ }); if (await r.isVisible()) await r.click(); } // téléphone : « Partager » est dans « Réglages » (version 0.70.0)
       await page.getByRole('button', { name: 'Partager', exact: true }).click();
       for (const nom of [/classeur Excel/, /jeu de données en JSON/, /Imprimer la vue/, /code d.intégration/]) {
         const b = page.locator('#hf-menu-partager').getByRole('button', { name: nom });

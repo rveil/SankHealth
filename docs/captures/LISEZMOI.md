@@ -173,3 +173,15 @@ Dossier `inflation/`, produit par `node outils/captures-inflation.mjs` (échelle
 | `infobulle-1440` | Infobulle de survol du même bloc : même courbe, même repère. |
 | `fenetre-csbm-1440`, `fenetre-ondam-1440`, `fenetre-dcsi-1440` et leurs versions `-390` | Fenêtres « i » de la CSBM, de l’ONDAM et de la DCSi (version 0.66.0) : courbe du total 2021-2025 en euros courants (ONDAM : le réalisé), repère d’inflation et légende, au-dessus du graphique propre à la fenêtre. |
 | `comparaison-1440`, `comparaison-390` | Bandeau de la comparaison 2021 → dernière année : dans la légende, croissance du total de la vue et inflation de la période (indice des prix à la consommation, Insee). |
+
+## Maquettes de la version 0.70.0 (`maquettes-0.70/`)
+
+Captures soumises à l'auteur avant la livraison de la refonte des filtres et de l'affichage (échelle 2) :
+
+| Fichier | Contenu |
+|---|---|
+| `1-ordinateur-1440` | Barre d'outils en trois sections (« Filtrer », « Couleurs », « Autres »), filtre « Organismes complémentaires » actif, menu « Flux » ouvert, titre « Financeurs » détaillé, bascule « Diagramme | Tableau », zoom flottant (`?detail=fin&financeur=amc`). |
+| `2-ordinateur-1440-modes-actives` | Style éditorial, zoom sur les médecins généralistes avec la colonne des modes de rémunération : en-tête « Rémunération » enfoncé, titres sans niveau plus fin en texte simple (`?entite=mg&isoler=1&modes=1&style=editorial`). |
+| `3-ordinateur-1440-tableau` | Tableau des flux à la place du dessin (`?panneau=tableau&financeur=menages`). |
+| `4-telephone-390-filtres`, `5-telephone-390-reglages` | Téléphone : panneaux « Filtres (1) » et « Réglages ». |
+

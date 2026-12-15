@@ -218,6 +218,7 @@ test('impression de la vue : textes de 6,5 pt au moins (7,9 pt dans le PDF)', { 
     for (const opts of [TAILLES[0][1], TELEPHONE]) {
       const { page, contexte } = await ouvrir(env, { ...opts, volet: 'replie' });
       await page.evaluate(() => { window.print = () => {}; });
+      { const r = page.getByRole('button', { name: /^Réglages/ }); if (await r.isVisible()) await r.click(); } // téléphone : « Partager » est dans « Réglages » (version 0.70.0)
       await page.getByRole('button', { name: 'Partager', exact: true }).click();
       await page.getByRole('button', { name: 'Imprimer la vue' }).click();
       // largeur de la zone imprimable (A4 paysage, marges de 12 mm : 273 mm)

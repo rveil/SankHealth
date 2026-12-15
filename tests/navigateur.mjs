@@ -61,6 +61,9 @@ export const basculer = (page, cle) => page.locator(`[data-bascule="${cle}"][rol
 
 // Clique une entrée du menu « Partager », après l'avoir ouvert s'il est fermé.
 export async function partager(page, nom) {
+  // téléphone : « Partager » est dans le panneau « Réglages » (version 0.70.0)
+  const reglages = page.getByRole('button', { name: /^Réglages/ });
+  if (await reglages.isVisible() && await reglages.getAttribute('aria-expanded') !== 'true') await reglages.click();
   const menu = page.getByRole('button', { name: 'Partager', exact: true });
   if (await menu.getAttribute('aria-expanded') !== 'true') await menu.click();
   const entree = page.locator('#hf-menu-partager').getByRole('button', { name: nom });

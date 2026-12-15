@@ -24,10 +24,9 @@ test('aller-retour de tous les réglages', () => {
   assert.match(q, /annee=2023/);
   assert.match(q, /detail=fin%2Cdest|detail=fin,dest/);
   assert.deepEqual(lireEtat('?' + q, modele), e);
-  // niveaux de détail par colonne (version 0.70.0) : « detail=fin » = niveau 2, « fin3 » = niveau 3
-  const n3 = { ...DEF, detail: { fin: 3, off: 3, dest: true } };
-  assert.equal(ecrireEtat(n3, modele), 'detail=fin3%2Coff3%2Cdest');
-  assert.deepEqual(lireEtat('?' + ecrireEtat(n3, modele), modele), n3);
+  // colonnes détaillées (version 0.70.0 : titres-bascules) ; « fin3 » d'une version de travail se lit comme « fin »
+  assert.deepEqual(lireEtat('?detail=fin3,off2', modele).detail, { fin: true, off: true, dest: false });
+  assert.equal(ecrireEtat(lireEtat('?detail=fin3,off2', modele), modele), 'detail=fin%2Coff');
   // filtres à tout niveau ; anciennes adresses : famille de destinations, profession
   assert.equal(lireEtat('?destination=salaires', modele).activeGroup, 'agg_salaires');
   assert.equal(lireEtat('?destination=sal_ide', modele).activeGroup, 'sal_ide');

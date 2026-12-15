@@ -290,7 +290,7 @@ test('navigateur : aucun montant sans son libellé ; flux colorés par grand pos
       await page.goto(env.adresse + '?perimetre=pathologies');
       await page.waitForSelector('[data-noeud]');
       assert.match(await page.locator('.hf-legende .titre').textContent(), /grand poste/);
-      assert.equal(await page.locator('.hf-reglages-dessin').getByRole('radio', { name: 'Grand poste' }).getAttribute('aria-checked'), 'true');
+      assert.equal((await page.locator('[data-filtre="flux"] .hf-filtre-valeur').textContent()).trim(), 'Grand poste', 'menu « Flux » : « Grand poste » par défaut');
       assert.ok(await page.locator('.hf-filtres-note').isVisible(), 'pas de filtre dans la vue Pathologies : la barre le dit');
       for (const cle of ['fin', 'off', 'dest']) assert.equal(await page.locator(`[data-bascule="${cle}"][role="button"]`).count(), 0, 'pas de détail en Pathologies');
       await contexte.close();

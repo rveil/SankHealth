@@ -397,8 +397,10 @@ export function rendreDiagramme(app) {
       <rect data-entete-fond="" x=${x - 6} y="1" width=${w} height=${17 * F} rx=${8.5 * F} fill=${enfonce ? P.accent : P.bg} stroke=${P.accent} stroke-width="1.2" />
       <text x=${x} y=${13 * F} font-size=${10.5 * F} font-weight="700" letter-spacing="0.1em" font-family=${POLICE} fill=${enfonce ? P.surAccent : P.accent}>${texte}</text>
     </g>` });
-    if (enfonce) {
-      const xm = x - 6 + w + 1 + 20 * F;
+    // mention « activé » après le « ? », si elle tient avant le titre suivant (sinon, le titre enfoncé et son chevron suffisent)
+    const xmention = x - 6 + w + 1 + 20 * F;
+    if (enfonce && xmention + 2 + largeurTexte('activé', 10 * F, 600) <= x + place) {
+      const xm = xmention;
       entetes.push({ x: xm, el: html`<text key=${'active' + cle} data-active=${cle} x=${xm + 2} y=${13 * F} font-size=${10 * F} font-weight="600" font-style="italic" fill=${P.muted} font-family=${POLICE} aria-hidden="true">activé</text>` });
     }
     return x - 6 + w;

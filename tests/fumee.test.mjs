@@ -201,9 +201,9 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
       await puce('2022').click(); await style(page, 'editorial'); await couleurs(page, 'amont');
       await basculer(page, 'off'); await filtrer(page, 'fin', 'amc'); await puce('DCSi').click();
       await page.getByRole('button', { name: 'Tout réinitialiser', exact: true }).click();
-      const coche = async sel => (await page.locator(sel).getAttribute('aria-checked') || await page.locator(sel).getAttribute('aria-pressed')) === 'true';
-      assert.ok(await enfonce('CSBM') && await coche('.hf-segment[data-couleur="neutre"]') && !(await coche('[data-bascule="off"][role="button"]')));
-      assert.ok(await enfonce('2022') && await coche('.hf-bascule-style'));
+      const flux = async () => (await page.locator('[data-filtre="flux"] .hf-filtre-valeur').textContent()).trim();
+      assert.ok(await enfonce('CSBM') && await flux() === 'Neutre' && (await page.locator('[data-bascule="off"][role="button"]').getAttribute('aria-pressed')) === 'false');
+      assert.ok(await enfonce('2022') && (await page.locator('.hf-style-bouton').textContent()) === 'Style : Éditorial', 'le style reste inchangé');
       await puce(DEF).click(); await style(page, 'sobre');
     });
 
