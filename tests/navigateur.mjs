@@ -23,21 +23,54 @@ export async function demarrer(t) {
   };
 }
 
-// Les volets « Affichage » et « Filtres » sont repliés à l'arrivée. Les tests qui
-// manipulent leurs réglages les déplient à chaque chargement de page (script
-// d'initialisation) ; l'état replié par défaut a ses propres tests
-// (option volet: 'replie').
+// Version 0.70.0 : plus de volet « Affichage » ; au téléphone, « Filtres (n) »
+// et « Apparence » ouvrent les sections de la barre d'outils (« Exporter », le menu). Les tests qui manipulent les
+// filtres la déplient à chaque chargement de page (script d'initialisation) ;
+// l'état replié a ses propres tests (option volet: 'replie').
 export const DEPLIER_VOLET = () => {
-  const obs = new MutationObserver(() => {
-    const replies = document.querySelectorAll('.hf-replier[aria-expanded="false"]');
-    if (replies.length) { obs.disconnect(); replies.forEach(b => b.click()); }
-  });
+  // au téléphone : « Filtres (n) » et « Apparence » ouverts
+  const deplier = () => {
+    const bs = [...document.querySelectorAll('.hf-bascule-filtresOuverts[aria-expanded="false"], .hf-bascule-reglagesOuverts[aria-expanded="false"]')].filter(b => b.offsetParent);
+    bs.forEach(b => b.click());
+    return !!document.querySelector('.hf-bascule-panneau');
+  };
+  const obs = new MutationObserver(() => { if (deplier()) obs.disconnect(); });
   obs.observe(document, { childList: true, subtree: true });
 };
 
-// Clique une entrée du menu « Partager », après l'avoir ouvert s'il est fermé.
+// Choisit un bloc dans le menu de filtre d'une colonne (« fin », « off »,
+// « dest ») : son identifiant, ou '' pour « Tous ».
+export async function filtrer(page, cle, id) {
+  await page.locator(`[data-filtre="${cle}"] .hf-filtre-bouton`).click();
+  await page.locator(`[data-filtre="${cle}"] [role="option"][data-option="${id}"]`).click();
+}
+// Couleurs des flux (« neutre », « amont », « aval ») : menu « Flux » ; style (« sobre », « editorial ») :
+// bouton « Style », qui bascule à chaque clic (version 0.70.0).
+export async function couleurs(page, mode) {
+  await page.locator('[data-filtre="flux"] .hf-filtre-bouton').click();
+  await page.locator(`[data-filtre="flux"] [role="option"][data-option="${mode}"]`).click();
+}
+export async function style(page, nom) {
+  const b = page.locator('.hf-style-bouton');
+  if ((await b.getAttribute('data-style-bouton')) !== nom) await b.click();
+}
+// Tableau des flux (version 0.70.0) : entrée « Voir le tableau des flux » du menu « Exporter ».
+export const vueTableau = page => partager(page, 'Voir le tableau des flux');
+// Vue par défaut, année et style gardés (le bouton « Réinitialiser » a disparu en 0.70.0) : l'adresse de base.
+export async function reinitialiser(page) {
+  const u = new URL(page.url()), q = new URLSearchParams();
+  for (const k of ['annee', 'style']) if (u.searchParams.get(k)) q.set(k, u.searchParams.get(k));
+  await page.goto(u.origin + u.pathname + (q.toString() ? '?' + q : ''));
+  await page.waitForSelector('[data-noeud]');
+  await dessinAJour(page);
+}
+// Bascule du titre d'une colonne (« fin », « off », « dest »).
+export const basculer = (page, cle) => page.locator(`[data-bascule="${cle}"][role="button"]`).click();
+
+// Clique une entrée du menu « Exporter », après l'avoir ouvert s'il est fermé.
 export async function partager(page, nom) {
-  const menu = page.getByRole('button', { name: 'Partager', exact: true });
+  // menu « Exporter » (« Partager » jusqu'à la version 0.69.0) ; au téléphone, le bouton « Exporter » ouvre directement la liste
+  const menu = page.getByRole('button', { name: 'Exporter', exact: true });
   if (await menu.getAttribute('aria-expanded') !== 'true') await menu.click();
   const entree = page.locator('#hf-menu-partager').getByRole('button', { name: nom });
   await entree.click();
@@ -63,9 +96,9 @@ export async function ouvrir(env, { volet = 'ouvert', ...options } = {}) {
   return { page, contexte, journal };
 }
 
-// Attend que les deux volets (« Affichage », « Filtres ») soient dépliés.
+// Attend que la barre des filtres soit dépliée (au téléphone ; ailleurs elle l'est toujours).
 export async function voletsDeplies(page) {
-  for (const id of ['hf-affichage', 'hf-filtres']) await page.locator(`#${id}:not([hidden])`).waitFor();
+  await page.locator('#hf-filtres').waitFor();
 }
 
 // Attend que le diagramme soit redessiné à la taille de sa zone. Après un

@@ -82,6 +82,22 @@ export function Bandeau({ app, bandeau }) {
       <div class="libelle" id="hf-titre-annee">Année</div>
       <div class="hf-puces">${annees}</div>
       <div class="reglage-note">${pathos && bandeau.decalee ? `Pathologies : ${bandeau.annee}` : Y.provisoire ? `Données ${S.year} provisoires` : ESPACE}</div>
+      <${Comparer} app=${app} />
     </div>
   </section>`;
+}
+
+// Comparaison d'années (version 0.70.0) : « Comparer à : [année ▾] » sous les
+// puces des années, dans la tuile Année (remplace le réglage du volet « Affichage »).
+function Comparer({ app }) {
+  const S = app.state, M = app.props.modele;
+  const pathos = S.perimetre === 'pathologies';
+  const annees = (pathos ? M.PATHOLOGIES.annees().map(String) : Object.keys(M.YEARS)).filter(y => +y !== +app.anneeVue());
+  return html`<div class="hf-comparer">
+    <label for="hf-comparer">Comparer à</label>
+    <select class="hf-select" id="hf-comparer" value=${S.comparer == null ? '' : String(S.comparer)} onChange=${e => app.setState({ comparer: e.target.value ? +e.target.value : null })}>
+      <option value="">aucune année</option>
+      ${annees.map(y => html`<option value=${y}>${y}</option>`)}
+    </select>
+  </div>`;
 }

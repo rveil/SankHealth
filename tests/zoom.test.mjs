@@ -110,12 +110,12 @@ test('en-tête « Intermédiaires » (0.23.0) : même logique que les modes, act
 });
 
 test('filtres : le bloc filtré est sélectionné ; la croix de la fiche quitte la sélection ou retire le filtre', () => {
-  assert.deepEqual(blocsDesFiltres(M, avec({ activeFin: 'amc', activeGroup: 'salaires', profession: 'medecins' })), { fin: 'amc', dest: 'agg_salaires', prof: 'agg_med' });
-  assert.equal(blocsDesFiltres(M, avec({ profession: 'kines' })).prof, 'mk');
-  assert.deepEqual(blocsDesFiltres(M, avec({ activeFin: 'amc', activeGroup: 'salaires', perimetre: 'ondam' })), { fin: null, dest: null, prof: null }, 'filtres sans objet en ONDAM');
-  const deux = avec({ activeFin: 'amc', profession: 'kines' });
+  assert.deepEqual(blocsDesFiltres(M, avec({ activeFin: 'amc', activeGroup: 'agg_salaires', activeOff: 'agg_med' })), { fin: 'amc', off: 'agg_med', dest: 'agg_salaires' });
+  assert.equal(blocsDesFiltres(M, avec({ activeOff: 'mk' })).off, 'mk');
+  assert.deepEqual(blocsDesFiltres(M, avec({ activeFin: 'amc', activeGroup: 'agg_salaires', perimetre: 'ondam' })), { fin: null, off: null, dest: null }, 'filtres sans objet en ONDAM');
+  const deux = avec({ activeFin: 'amc', activeOff: 'mk' });
   assert.deepEqual(blocDesFiltres(M, deux), { cle: 'fin', id: 'amc' }, 'sans dernier filtre : financeur d’abord');
-  assert.deepEqual(blocDesFiltres(M, deux, 'prof'), { cle: 'prof', id: 'mk' }, 'le dernier filtre choisi l’emporte');
+  assert.deepEqual(blocDesFiltres(M, deux, 'off'), { cle: 'off', id: 'mk' }, 'le dernier filtre choisi l’emporte');
   assert.equal(blocDesFiltres(M, D), null);
   // croix de la fiche
   assert.deepEqual(etatFermeture(avec({ entite: 'mg' })), VUE_ENSEMBLE);

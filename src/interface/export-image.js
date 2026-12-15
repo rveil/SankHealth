@@ -77,6 +77,17 @@ export async function svgAutonome(svg, { titre, sousTitre, legende, signature, f
   clone.removeAttribute('aria-describedby');
   // boutons « i » des titres de colonnes : pas dans l'image
   clone.querySelectorAll('[data-info]').forEach(el => el.remove());
+  // titres-bascules des colonnes (version 0.70.0) : titres simples dans l'image, sans cadre ni chevron
+  // couleur d'un titre simple (en-tête grisé, ou titre de colonne), sinon celle d'un titre au repos
+  const modele = clone.querySelector('.hf-entete-col.grise text') || clone.querySelector('[data-bascule][aria-pressed="false"] text');
+  const muet = modele ? modele.getAttribute('fill') : '#5c6773';
+  clone.querySelectorAll('[data-bascule]').forEach(el => {
+    const enfonce = el.getAttribute('aria-pressed') === 'true';
+    el.querySelectorAll('rect, title').forEach(r => r.remove());
+    const t = el.querySelector('text');
+    if (t) { t.textContent = t.textContent.replace(/\s[\u203a\u2304]$/, ''); if (enfonce && muet) t.setAttribute('fill', muet); }
+    for (const a of ['aria-pressed', 'aria-disabled', 'class', 'style']) el.removeAttribute(a);
+  });
   clone.querySelectorAll('[tabindex]').forEach(el => { el.removeAttribute('tabindex'); el.removeAttribute('role'); el.removeAttribute('aria-label'); });
   // fond d'origine (taille de la fenêtre) : remplacé par un fond à la taille de l'image
   const fondOrigine = clone.querySelector(':scope > rect');

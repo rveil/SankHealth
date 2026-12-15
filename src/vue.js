@@ -49,6 +49,7 @@
 import { filtrerGraphe, contraintesDeLaVue } from './filtres.js';
 import { combiner } from './statut.js';
 import { estIntermediaire, secteursActifs, secteursDuMembre } from './etat.js';
+import { niveauAffiche, filtreDe, noeudsDuFiltre, parentDansColonne, COLONNES_NIVEAUX } from './niveaux-colonnes.js';
 
 // Secteurs conventionnels : graphe à construire pour la vue (version 0.54.0).
 // Renvoie { e (état équivalent pour le reste des options), secteurs }.
@@ -71,7 +72,11 @@ export function optionsDeLaVue(modele, e) {
   const vs = vueDesSecteurs(modele, e);
   e = vs.e;
   const csbm = e.perimetre === 'csbm';
-  const det = csbm ? { ...e.detail } : { fin: false, off: false, dest: false };
+  // niveaux de détail des colonnes (version 0.70.0, src/niveaux-colonnes.js) :
+  // celui de la vue (nœud filtré), plus un si la colonne est détaillée (bascule du titre)
+  const niv = { fin: niveauAffiche(modele, e, 'fin'), off: niveauAffiche(modele, e, 'off'), dest: niveauAffiche(modele, e, 'dest') };
+  const det = csbm ? { fin: niv.fin >= 2, off: niv.off >= 2, dest: niv.dest >= 2 }
+    : { fin: false, off: e.perimetre === 'dcsi' && niv.off >= 2, dest: false };
   const forces = [];
   const N = modele.NIVEAUX;
   let detailMembres = null;
@@ -84,7 +89,6 @@ export function optionsDeLaVue(modele, e) {
     if (ent && !e.isoler && modele.FINANCEURS_NIV && modele.FINANCEURS_NIV.dansVueDetaillee(ent) && !det.fin) { det.fin = true; forces.push('fin'); }
     if (ent && modele.DESTINATIONS.some(d => d.id === ent) && !det.dest) { det.dest = true; forces.push('dest'); }
     if (ent && modele.FIN_DETAIL.some(f => f.id === ent) && !det.fin) { det.fin = true; forces.push('fin'); }
-    if (e.profession && !det.off) { det.off = true; forces.push('off'); }
     if (ent && e.isoler && e.detailler && modele.FINANCEURS.some(f => f.id === ent && f.composantes.length > 1)) det.fin = true;
     // zoom sur une famille de destinations, décomposée : ses destinations
     if (ent && e.isoler && e.detailler && N && (N.detailDe(ent, 'csbm') || {}).destinations) det.dest = true;
@@ -109,7 +113,13 @@ export function optionsDeLaVue(modele, e) {
     else if (niveau === 0 || niveau === 1) {
       const d = e.detailler ? N.detailDe(ent, e.perimetre) : null;
       if (d && d.parentMembres) detailMembres = d.parentMembres;
-      det.off = niveau === 1 || !!d || !!e.profession;
+      det.off = niveau === 1 || !!d;
+      // zoom sur une famille décomposée en types, colonne détaillée (version
+      // 0.70.0) : chaque type cède la place à son détail
+      if (!detailMembres && niveau === 0 && d && e.detail && e.detail.off) {
+        const types = modele.ACTEURS.filter(a => modele.AGG_ACTEUR_MAP[a.id] === ent && N.GROUPES[a.id]).map(a => a.id);
+        if (types.length) detailMembres = types;
+      }
     }
   }
   // niveaux de la colonne des financeurs (CSBM, version 0.26.0) : une
@@ -127,6 +137,12 @@ export function optionsDeLaVue(modele, e) {
       detailFinanceur = ent;
       if (F.exigeDetailFin(ent)) det.fin = true;
     }
+    // zoom décomposé, colonne détaillée (version 0.70.0) : chaque composante
+    // affichée cède la place aux siennes
+    if (e.isoler && e.detailler && detailFinanceur === ent && e.detail && e.detail.fin) {
+      const enfants = Object.keys(F.GROUPES).filter(id => !F.transparent(id) && parentDansColonne(modele, 'fin', id) === ent);
+      if (enfants.length) detailFinanceur = [ent, ...enfants];
+    }
   }
   // vue détaillée des offreurs (version 0.31.2) : le type unique d'une famille
   // cède la place à ses catégories (ESPIC et CLCC, modes de transport), sauf
@@ -139,28 +155,48 @@ export function optionsDeLaVue(modele, e) {
   // zooms, régimes d'assurance maladie et familles de complémentaires
   if (csbm && F && det.fin && !detailFinanceur) {
     const r = F.racinesDetaillees();
-    if (r.length) detailFinanceur = r;
+    // niveau 3 : chaque composante décomposée à son tour (régimes, dispositifs, organismes)
+    const r3 = niv.fin >= 3 ? Object.keys(F.GROUPES).filter(id => !r.includes(id) && !F.transparent(id)) : [];
+    if (r.length) detailFinanceur = [...r, ...r3];
   }
+  // niveau 3 des offreurs : chaque type cède la place à son détail, hors zoom
+  // sur une entité de la colonne (qui en fixe le niveau)
+  if (N && niv.off >= 3 && !zoomOffreurs && e.perimetre !== 'ondam') detailMembres = Object.keys(N.GROUPES);
   const intermediaires = csbm && (estIntermediaire(modele, ent) || !!(e.isoler && ent && e.intermediaires));
   const secteurs = !modes && vs.secteurs;
   return {
     opts: { perimetre: e.perimetre, detailFin: det.fin, detailOff: det.off, detailDest: det.dest, ...(detailMembres ? { detailMembres } : {}), ...(detailFinanceur ? { detailFinanceur } : {}), ...(modes ? { modes } : {}), ...(secteurs ? { secteurs: true } : {}), ...(csbm && !intermediaires ? { intermediaires: false } : {}) },
-    detail: det, forces: [...new Set(forces)],
+    detail: det, niveaux: niv, forces: [...new Set(forces)],
   };
 }
 
-// Filtres actifs, compte tenu du périmètre.
+// Bascules des titres de colonnes (version 0.70.0) : pour chaque colonne,
+// { possible } s'il existe un niveau plus fin dans la vue (les options du
+// graphe changent quand la colonne est détaillée), { detaille } si la colonne
+// est détaillée et que cela change la vue.
+export function bascules(modele, e) {
+  if (e.perimetre === 'pathologies') return null;
+  const r = {};
+  for (const { cle } of COLONNES_NIVEAUX) {
+    const avec = JSON.stringify(optionsDeLaVue(modele, { ...e, detail: { ...e.detail, [cle]: true } }).opts);
+    const sans = JSON.stringify(optionsDeLaVue(modele, { ...e, detail: { ...e.detail, [cle]: false } }).opts);
+    r[cle] = { possible: avec !== sans, detaille: avec !== sans && !!(e.detail && e.detail[cle]) };
+  }
+  return r;
+}
+
+// Filtres actifs, compte tenu du périmètre (version 0.70.0 : un nœud par
+// colonne, à n'importe quel niveau ; src/niveaux-colonnes.js).
 export function filtresActifs(modele, e) {
-  // vue « Pathologies » (version 0.46.0) : ni financeur, ni destination, ni profession ; le zoom seul
-  if (e.perimetre === 'pathologies') return { financeur: null, famille: null, offreurs: null, profession: null, entite: e.isoler && e.entite ? e.entite : null };
-  const prof = e.profession ? modele.PROFESSIONS.find(p => p.id === e.profession) : null;
   return {
-    financeur: e.perimetre === 'ondam' ? null : e.activeFin || null,
-    famille: e.perimetre === 'csbm' ? e.activeGroup || null : null,
-    offreurs: prof && e.perimetre !== 'ondam' ? prof.actorIds : null,
-    profession: prof,
+    financeur: filtreDe(modele, e, 'fin'), offreur: filtreDe(modele, e, 'off'), destination: filtreDe(modele, e, 'dest'),
     entite: e.isoler && e.entite ? e.entite : null,
   };
+}
+
+// Contraintes des filtres de colonnes sur le graphe de la vue : nœuds couverts par chaque filtre.
+function contraintesDesFiltres(modele, e, g, f) {
+  return [['fin', f.financeur], ['off', f.offreur], ['dest', f.destination]].filter(([, id]) => id).map(([cle, id]) => noeudsDuFiltre(modele, e, cle, g, id));
 }
 
 // Nœuds du graphe qui représentent l'entité : elle-même, sinon ses descendants
@@ -222,14 +258,14 @@ const memoIntermediaires = new WeakMap();
 export function intermediairesPossibles(modele, e, annee = e.year) {
   if (e.perimetre !== 'csbm' || !e.isoler || !e.entite) return false;
   if (estIntermediaire(modele, e.entite)) return true;
-  const cle = JSON.stringify([annee, e.entite, e.detailler, e.modes, e.detail, e.activeFin, e.activeGroup, e.profession]);
+  const cle = JSON.stringify([annee, e.entite, e.detailler, e.modes, e.detail, e.activeFin, e.activeOff, e.activeGroup]);
   if (!memoIntermediaires.has(modele)) memoIntermediaires.set(modele, new Map());
   const memo = memoIntermediaires.get(modele);
   if (memo.has(cle)) return memo.get(cle);
   const { opts } = optionsDeLaVue(modele, { ...e, intermediaires: true });
   const base = modele.buildGraph(annee, opts);
   const f = filtresActifs(modele, e);
-  const g = filtrerGraphe(base, contraintesDeLaVue(base, modele, { ...f, entite: noeudsDeLEntite(modele, base, f.entite) }));
+  const g = filtrerGraphe(base, contraintesDeLaVue(base, { filtres: contraintesDesFiltres(modele, e, base, f), entite: noeudsDeLEntite(modele, base, f.entite) }));
   const oui = Object.values(g.nodes).some(n => n.kind === 'interm');
   if (memo.size > 200) memo.clear();
   memo.set(cle, oui);
@@ -242,12 +278,12 @@ export function intermediairesPossibles(modele, e, annee = e.year) {
 // l'entité détaillée cède la place à ses descendants) ; entite : son nœud.
 export function grapheDeLaVue(modele, e, annee = e.year) {
   if (e.perimetre === 'pathologies') return grapheDesPathologies(modele, e, annee);
-  const { opts, forces, detail } = optionsDeLaVue(modele, e);
+  const { opts, forces, detail, niveaux } = optionsDeLaVue(modele, e);
   const base = modele.buildGraph(annee, opts);
   const f = filtresActifs(modele, e);
-  const actif = !!(f.financeur || f.famille || f.offreurs || f.entite);
+  const actif = !!(f.financeur || f.offreur || f.destination || f.entite);
   const entites = f.entite ? noeudsDeLEntite(modele, base, f.entite) : null;
-  const graphe = actif ? filtrerGraphe(base, contraintesDeLaVue(base, modele, { ...f, entite: entites })) : base;
+  const graphe = actif ? filtrerGraphe(base, contraintesDeLaVue(base, { filtres: contraintesDesFiltres(modele, e, base, f), entite: entites })) : base;
   // graphe où l'entité est un bloc : une bande du chemin par secteur figure
   // dans la vue de son parent ; un bloc décomposé ou ventilé, dans le graphe
   // sans décomposition ni ventilation
@@ -258,7 +294,7 @@ export function grapheDeLaVue(modele, e, annee = e.year) {
     ? modele.buildGraph(annee, optionsDeLaVue(modele, { ...e, entite: parentE, secteurs: true, selection: null }).opts)
     : e.entite && !base.nodes[e.entite] && (e.detailler || opts.secteurs)
       ? modele.buildGraph(annee, optionsDeLaVue(modele, { ...e, detailler: false, secteurs: false, sansSecteurs: true }).opts) : base;
-  return { base, baseEntite, graphe, entite: noeudEntite(modele, base, baseEntite, e.entite), filtres: f, filtre: actif, forces, opts, detail };
+  return { base, baseEntite, graphe, entite: noeudEntite(modele, base, baseEntite, e.entite), filtres: f, filtre: actif, forces, opts, detail, niveaux };
 }
 
 // Vue « Pathologies » (lot 5, version 0.46.0, src/pathologies.js) : le graphe
@@ -276,15 +312,32 @@ function grapheDesPathologies(modele, e, annee) {
   return { base, baseEntite: base, graphe, entite, filtres: filtresActifs(modele, e), filtre: !!zoom, forces: [], opts, detail: { fin: false, off: false, dest: false }, annee: graphe.year };
 }
 
-// Libellé des filtres actifs (« Ménages · Salaires »).
+// Libellé des filtres actifs (« financeur : Ménages · destination : Salaires »).
 export function libelleFiltres(modele, f, libelleEntite) {
   const parts = [];
-  if (f.financeur) {
-    const fin = modele.FINANCEURS.find(x => x.id === f.financeur);
-    parts.push('financeur : ' + (fin ? fin.label : f.financeur));
-  }
-  if (f.famille) parts.push('destination : ' + (modele.GROUPS[f.famille] || {}).label);
-  if (f.profession) parts.push('profession : ' + f.profession.label);
+  const lib = id => libelleNoeudFiltre(modele, id);
+  if (f.financeur) parts.push('financeur : ' + lib(f.financeur));
+  if (f.offreur) parts.push((modele.SO.some(so => so.postes.includes(f.offreur)) ? 'poste : ' : 'offreur : ') + lib(f.offreur));
+  if (f.destination) parts.push('destination : ' + lib(f.destination));
   if (f.entite) parts.push('flux de « ' + libelleEntite + ' »');
   return parts.join(' · ');
+}
+
+// Libellé court d'un nœud filtrable (puces des filtres actifs, version 0.70.0) :
+// forme courte des données quand elle existe, sinon le libellé.
+export function libelleCourtFiltre(modele, id) {
+  const x = [...modele.FINANCEURS, ...modele.FIN_DETAIL, ...modele.ACTEURS].find(n => n.id === id);
+  if (x && (x.short || x.court)) return x.short || x.court;
+  const F = modele.FINANCEURS_NIV, N = modele.NIVEAUX;
+  const n = (F && F.estNoeud(id) && F.noeud(id)) || (N && N.estMembre(id) && N.membre(id));
+  return (n && n.court) || libelleNoeudFiltre(modele, id);
+}
+
+// Libellé d'un nœud filtrable, à tout niveau.
+export function libelleNoeudFiltre(modele, id) {
+  const x = [...modele.FINANCEURS, ...modele.FIN_DETAIL, ...modele.AGG_ACTEURS, ...modele.ACTEURS, ...modele.AGG_DEST, ...modele.DESTINATIONS].find(n => n.id === id);
+  if (x) return x.label;
+  if (modele.FINANCEURS_NIV && modele.FINANCEURS_NIV.estNoeud(id)) return modele.FINANCEURS_NIV.libelleDe(id);
+  if (modele.NIVEAUX && modele.NIVEAUX.estMembre(id)) return modele.NIVEAUX.libelleDe(id);
+  return id;
 }

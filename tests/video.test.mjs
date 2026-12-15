@@ -42,3 +42,39 @@ test('« Thématiques » : panneau=parcours, et son autre nom panneau=thematique
   assert.equal(lireEtat('?panneau=thematiques', modele).panneau, 'parcours');
   assert.equal(ecrireEtat(lireEtat('?panneau=thematiques', modele), modele), 'panneau=parcours');
 });
+
+// Outils de fabrication (outils/video-commun.mjs) : découpage et sous-titres.
+test('vidéo : découpage des plans et sous-titres tirés du texte de la voix', async () => {
+  const { lireDecoupage, decouperTexte, sousTitresDuPlan, webVTT, dureesDesPlans, debitVideo, LONGUEUR_LIGNE } = await import('../outils/video-commun.mjs');
+  const D = lireDecoupage();
+  assert.ok(D.plans.length >= 4);
+  const ids = new Set();
+  const actions = ['aller', 'aller_page', 'attendre', 'survoler', 'cliquer', 'defiler', 'saisir', 'curseur'];
+  for (const p of D.plans) {
+    assert.ok(p.id && !ids.has(p.id), `identifiant unique : ${p.id}`); ids.add(p.id);
+    assert.ok(p.texte.trim() && p.duree_cible > 0, p.id);
+    for (const a of p.actions) assert.equal(Object.keys(a).filter(k => actions.includes(k)).length, 1, `${p.id} : ${JSON.stringify(a)}`);
+    // typographie française du texte dit et sous-titré
+    assert.doesNotMatch(p.texte, /'| [?!:;»]|« /, `${p.id} : apostrophe courbe et espaces insécables`);
+    // chaque sous-titre : une ou deux lignes d'au plus 42 caractères, le texte entier, dans l'ordre
+    const blocs = decouperTexte(p.texte);
+    for (const b of blocs) { assert.ok(b.length >= 1 && b.length <= 2); for (const l of b) assert.ok(l.length <= LONGUEUR_LIGNE, `${p.id} : « ${l} »`); }
+    assert.equal(blocs.map(b => b.join(' ')).join(' '), p.texte.replace(/\s+/g, ' ').trim());
+  }
+  const total = D.plans.reduce((s, p) => s + p.duree_cible, 0);
+  assert.ok(total >= 100 && total <= 150, `durée cible ${total} s`);
+  assert.deepEqual(dureesDesPlans(D), D.plans.map(p => p.duree_cible));
+  assert.equal(dureesDesPlans(D, D.plans.map(() => 10))[0], 10 + D.marge_s);
+  // repères : continus, dans la durée de la voix
+  const c = sousTitresDuPlan(D.plans[1].texte, 12, 30);
+  assert.equal(c[0].debut, 12); assert.equal(c.at(-1).fin, 30);
+  for (let i = 1; i < c.length; i++) assert.ok(Math.abs(c[i].debut - c[i - 1].fin) < 1e-9);
+  const debuts = []; let t = 0;
+  for (const p of D.plans) { debuts.push(t); t += p.duree_cible; }
+  const vtt = webVTT(D, debuts, D.plans.map(p => p.duree_cible - D.marge_s));
+  assert.match(vtt, /^WEBVTT\n/);
+  assert.match(vtt, /\n1\n00:00:00\.000 --> 00:00:0\d\.\d{3}\n/);
+  // débit : la vidéo et le son tiennent sous 15 Mo
+  const kbps = debitVideo(total);
+  assert.ok((kbps + 64) * total / 8 / 1024 < 15);
+});

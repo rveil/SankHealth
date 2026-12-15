@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 import path from 'node:path';
 import { chargerTout, lireTexte, RACINE } from './aides.mjs';
-import { SAUT, demarrer, ouvrir, dessinAJour } from './navigateur.mjs';
+import { SAUT, demarrer, ouvrir, dessinAJour, vueTableau } from './navigateur.mjs';
 import { etatParDefaut, lireEtat, ecrireEtat } from '../src/etat.js';
 import { grapheDeLaVue } from '../src/vue.js';
 import { comparer } from '../src/comparaison.js';
@@ -451,8 +451,8 @@ test('comparaison dans le navigateur : flux colorés selon l’écart, aval gris
       assert.ok(vus.has(COULEURS[theme].plus) && vus.has(COULEURS[theme].moins) && vus.has(COULEURS[theme].aval), 'plus vite, moins vite et aval présents');
       assert.ok(traits.some(x => x.o === OPACITE.aval), 'aval estompé');
       // tableau des flux : la croissance comparée au total en toutes lettres, pas seulement en couleur
-      await page.getByRole('button', { name: 'Tableau des flux' }).click();
-      await page.getByRole('dialog').waitFor();
+      await vueTableau(page);
+      await page.locator('#hf-tableau-vue').waitFor();
       const sens = await page.locator('.hf-tableau td[data-sens]').evaluateAll(l => [...new Set(l.map(x => x.dataset.sens))]);
       assert.ok(sens.includes('plus') && sens.includes('moins') && sens.includes('aval'), sens.join());
       assert.match(await page.locator('.hf-tableau td[data-sens="plus"]').first().textContent(), /^Plus vite$/);

@@ -27,11 +27,15 @@ const CAS = [
   ['financeur ménages', { activeFin: 'menages' }],
   ['financeur AMC', { activeFin: 'amc' }],
   ['financeur AMO + État, financeurs détaillés', { activeFin: 'secu', detail: { fin: true, off: false, dest: false } }],
-  ['destination salaires', { activeGroup: 'salaires' }],
-  ['destination biens', { activeGroup: 'biens', detail: { fin: false, off: true, dest: true } }],
-  ['profession kinés', { profession: 'kines' }],
-  ['profession pharmaciens + financeur AMC', { profession: 'pharmaciens', activeFin: 'amc' }],
-  ['AMC + revenus', { activeFin: 'amc', activeGroup: 'revenus' }],
+  ['destination salaires', { activeGroup: 'agg_salaires' }],
+  ['destination fine : IDE salariés', { activeGroup: 'sal_ide' }],
+  ['destination biens', { activeGroup: 'agg_biens_dest', detail: { fin: false, off: true, dest: true } }],
+  ['offreur : kinés', { activeOff: 'mk' }],
+  ['offreur de niveau 3 : ORL', { activeOff: 'spec_orl' }],
+  ['financeur de niveau 3 : branche maladie', { activeFin: 'amo_rg_maladie' }],
+  ['niveaux 3 : financeurs et offreurs détaillés', { activeFin: 'amc_ip', detail: { fin: 3, off: 3, dest: true } }],
+  ['offreur pharmacies + financeur AMC', { activeOff: 'pharmacies', activeFin: 'amc' }],
+  ['AMC + revenus', { activeFin: 'amc', activeGroup: 'agg_revenus' }],
   ['entité isolée : médecins généralistes', { entite: 'mg', isoler: true }],
   ['entité isolée : intermédiaire', { entite: 'grossistes', isoler: true }],
   ['DCSi, financeur ménages', { perimetre: 'dcsi', activeFin: 'menages' }],
@@ -79,10 +83,10 @@ test('filtre financeur : la colonne des financeurs égale son financement, son a
   assert.ok(Math.abs(g.total - Y.csbm * Y.fin.menages) < 1e-3, 'ménages = part publiée × CSBM');
 });
 
-test('filtre profession : même sous-ensemble quel que soit le niveau de détail demandé', () => {
-  const a = grapheDeLaVue(modele, etat({ profession: 'sages_femmes' }));
-  const b = grapheDeLaVue(modele, etat({ profession: 'sages_femmes', detail: { fin: false, off: true, dest: false } }));
-  assert.ok(a.forces.includes('off'), 'colonne des offreurs détaillée d’office');
+test('filtre d’un offreur : même sous-ensemble quel que soit le niveau de détail demandé', () => {
+  const a = grapheDeLaVue(modele, etat({ activeOff: 'sage_femmes' }));
+  const b = grapheDeLaVue(modele, etat({ activeOff: 'sage_femmes', detail: { fin: false, off: 3, dest: false } }));
+  assert.equal(a.niveaux.off, 2, 'colonne des offreurs au niveau du nœud filtré');
   assert.ok(Math.abs(a.graphe.total - b.graphe.total) < TOL);
   assert.ok(a.graphe.nodes.sage_femmes, 'le nœud des sages-femmes est affiché');
   assert.ok(!a.graphe.nodes.agg_paramed, 'pas le regroupement entier');
@@ -90,7 +94,8 @@ test('filtre profession : même sous-ensemble quel que soit le niveau de détail
 });
 
 test('filtres sans objet : destination hors CSBM, financeur en ONDAM', () => {
-  const d = grapheDeLaVue(modele, etat({ perimetre: 'dcsi', activeGroup: 'salaires' }));
+  const d = grapheDeLaVue(modele, etat({ perimetre: 'dcsi', activeGroup: 'agg_salaires' }));
+  assert.equal(grapheDeLaVue(modele, etat({ perimetre: 'ondam', activeOff: 'ide' })).filtre, false, 'un offreur n’est pas un poste de l’ONDAM');
   assert.equal(d.filtre, false);
   const o = grapheDeLaVue(modele, etat({ perimetre: 'ondam', activeFin: 'amc' }));
   assert.equal(o.filtre, false);

@@ -12,6 +12,7 @@
 
 import { PREFIXE_PERIMETRE } from './perspective.js';
 import { idEntiteOrganisme, mesuresAnnee } from './organismes.js';
+import { offreurDeLaProfession } from './etat.js';
 
 export const TYPES = [
   { id: 'perimetres', libelle: 'Périmètres' },
@@ -188,7 +189,7 @@ export function indexDesEntites(modele, donnees, annee) {
       const membres = Object.keys(modele.AGG_ACTEUR_MAP).filter(id => modele.AGG_ACTEUR_MAP[id] === r);
       if (r && membres.length === ids.length && membres.every(id => ids.includes(id))) cible = r;
     }
-    const etat = cible ? { entite: cible } : { entite: null, panneau: null, profession: p.id };
+    const etat = cible ? { entite: cible } : { entite: null, panneau: null, activeOff: offreurDeLaProfession(modele, p.id) };
     ajouter('professions', 'profession.' + p.id, p.label, montant, 'csbm', etat, 0, { note: p.id === 'exercice_coordonne' ? 'Centres de santé, maisons de santé et CPTS (estimation, totaux de la DREES).' : 'Exercice libéral (comptes de la santé), hors structures d’exercice coordonné.' });
   }
 

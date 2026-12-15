@@ -1,7 +1,7 @@
 // Application : état, interactions (pointeurs, molette, clavier), navigation
 // par zoom, couleurs, et assemblage des parties de la page : en-tête et
 // bandeau (entete.js), barre d'outils et « Partager » (outils.js,
-// partager.js), volets (volets.js), zone du diagramme (zone-diagramme.js),
+// partager.js), filtres (filtres-barre.js), zone du diagramme (zone-diagramme.js),
 // pied (pied.js), fenêtres. L'adresse et l'historique (adresse.js), la pile
 // de navigation (pile.js) et les transitions (transitions.js) ont leur module.
 //
@@ -24,7 +24,6 @@ import { contenuFiche, dePerimetre } from './fiche.js';
 import { Limites } from './limites.js';
 import { FenetreIndicateur } from './indicateur.js';
 import { tuileDuPanneau } from '../contexte.js';
-import { TableauFlux } from './tableau.js';
 import { Explorer } from './explorer.js';
 import { Repere, quitterLecture, avancer, lectureCourante, etapeDeLaDemo, fenetreFlottante, ouverturesDeLEtat, FenetreParcours } from './parcours.js';
 import { FenetreVideo } from './video.js';
@@ -34,8 +33,7 @@ import { descriptionVue } from './partager.js';
 import { BarreOutils } from './outils.js';
 import { Pied } from './pied.js';
 import { transitionZoom, transitionFondu } from './transitions.js';
-import { VoletAffichage, VoletFiltres } from './volets.js';
-import { BandeauPerimetre, BandeauFiltre, BandeauComparaison, FilAriane, Scene, Legende } from './zone-diagramme.js';
+import { BandeauPerimetre, BandeauVue, BandeauComparaison, Scene, Legende } from './zone-diagramme.js';
 import { suivreLaPile, appliquerCran, retour as retourPile } from './pile.js';
 import { etatDeLAdresse, restaurerLAdresse, completerLAdresse, suivreLAdresse } from './adresse.js';
 import { FenetreColonne } from './arborescence.js';
@@ -47,7 +45,7 @@ import {
   VUE_ENSEMBLE, blocSelectionne, idFiche, etatSelection, etatModes, cibleModes, modesAffiches, intermediairesAffiches, etatIntermediaires,
   cibleIntermediaires, etatIntermediairesDe, etatZoom, cheminDe, etatRemonter, etatClicVide, etatOuverture, etatFermeture, blocDesFiltres, zoomUtile, etatSecteurs,
 } from '../navigation.js';
-import { filtresActifs } from '../vue.js';
+import { filtresActifs, bascules } from '../vue.js';
 import { estPerimetre, evolution } from '../perspective.js';
 import { statutDeLaSerie } from '../evolution.js';
 import { estOrganisme } from '../organismes.js';
@@ -73,7 +71,7 @@ export class App extends Component {
       Wc: 1400, Hc: 720, marge: 24,
       ...adresse,
       hoverNode: null,
-      voletAffichage: false, voletFiltres: false, menuPartager: false, ficheDepliee: false, ...ouverturesDeLEtat(props.donnees, adresse), legendeOuverte: false, presentation: false, exportEnCours: false, lienCopie: null, codeCopie: null, impression: null,
+      filtresOuverts: false, reglagesOuverts: false, barreMasquee: false, menuPartager: false, ficheDepliee: false, ...ouverturesDeLEtat(props.donnees, adresse), legendeOuverte: false, presentation: false, exportEnCours: false, lienCopie: null, codeCopie: null, impression: null,
       z: 1, px: 0, py: 0, yOver: {},
     };
     this.importations = {};
@@ -129,8 +127,8 @@ export class App extends Component {
   // État d'une entrée d'« Explorer » (entité, question de profession…).
   ouvrirEtat = etat => {
     this.focusPanneau = !!etat.entite;
-    if (etat.profession) this.dernierFiltre = 'prof';
-    this.setState({ activeFin: null, activeGroup: null, profession: '', ...etat, ...(etat.entite ? { ficheDepliee: true } : {}), hoverNode: null, yOver: {}, z: 1, px: 0, py: 0 });
+    if (etat.activeOff) this.dernierFiltre = 'off';
+    this.setState({ activeFin: null, activeOff: null, activeGroup: null, ...etat, ...(etat.entite ? { ficheDepliee: true } : {}), hoverNode: null, yOver: {}, z: 1, px: 0, py: 0 });
   };
   // Question proposée par une fiche (version 0.45.0) : la vue qui y répond, fiche
   // ouverte ; les filtres sont retirés, comme pour une entrée d'« Explorer ».
@@ -574,7 +572,13 @@ export class App extends Component {
     if (bouton && (!a || a === document.body || !a.isConnected || a.closest('.hf-menu-liste'))) bouton.focus();
   });
   // Fermer une fenêtre (tableau, limites, aide, « Explorer ») garde la vue.
-  fermer = () => this.setState({ panneau: null });
+  // Tableau des flux (menu « Exporter », version 0.70.0) : à la place du dessin ;
+  // le fermer (Échap, « Revenir au diagramme ») rend le focus au diagramme.
+  voirTableau = () => this.setState({ panneau: 'tableau', menuPartager: false, hoverNode: null }, () => { const el = document.getElementById('hf-tableau-vue'); if (el) el.focus(); });
+  fermer = () => {
+    const tableau = this.state.panneau === 'tableau';
+    this.setState({ panneau: null }, () => { if (tableau) { const d = document.getElementById('hf-diagramme'); if (d) d.focus(); } });
+  };
 
   // ---- Mode présentation ----
   basculerPresentation = (actif = !this.state.presentation) => {
@@ -611,10 +615,24 @@ export class App extends Component {
   apresImpression = () => { this.imprimeParBouton = false; if (this.state.impression) this.setState({ impression: null }); };
 
   reinitialiser = () => this.setState({
-    activeFin: null, activeGroup: null, perimetre: 'csbm', colorMode: 'neutre', detail: DETAIL_VIDE, profession: '',
+    activeFin: null, activeOff: null, activeGroup: null, perimetre: 'csbm', colorMode: 'neutre', detail: DETAIL_VIDE,
     entite: null, isoler: false, detailler: false, modes: false, secteurs: false, intermediaires: false, selection: null, panneau: null, comparer: null, periode: null, parcours: null, etape: 0,
     z: 1, px: 0, py: 0, yOver: {}, hoverNode: null, ficheDepliee: false,
   });
+
+  // ---- Détail des colonnes (version 0.70.0) : titres-bascules ----
+  // Pour chaque colonne : { possible, detaille } (src/vue.js, bascules), mémorisé par état.
+  basculesColonnes() {
+    const S = this.state, M = this.props.modele;
+    const cle = JSON.stringify([S.year, S.perimetre, S.detail, S.entite, S.isoler, S.detailler, S.modes, S.secteurs, S.activeFin, S.activeOff, S.activeGroup]);
+    if (!this.cacheBascules || this.cacheBascules.cle !== cle) this.cacheBascules = { cle, r: bascules(M, S) };
+    return this.cacheBascules.r;
+  }
+  basculerColonne = cle => {
+    const b = this.basculesColonnes();
+    if (!b || !b[cle] || !b[cle].possible) return;
+    this.setState({ detail: { ...this.state.detail, [cle]: !b[cle].detaille }, yOver: {}, hoverNode: null });
+  };
 
   // ---- Couleurs et opacités ----
   palette() {
@@ -657,15 +675,16 @@ export class App extends Component {
     const S = this.state, h = this.enAvant();
     const classe = this.classeEcart(l);
     if (classe) return couleurClasse(classe, this.habillageEcart());
-    // nœud mis en avant : tous ses flux prennent sa couleur
-    // (vue « Pathologies », couleur par grand poste : le flux garde la sienne, l'opacité suffit)
-    if (h && this.relie(l, h) && !(S.perimetre === 'pathologies' && S.colorMode === 'neutre')) return this.nodeColor(this.graph.nodes[h]);
+    // nœud SURVOLÉ : ses flux prennent sa couleur, le temps du survol (version
+    // 0.70.0 : la sélection et le zoom n'agissent que sur l'opacité ; le
+    // réglage Neutre, Amont, Aval s'applique toujours). Vue « Pathologies »,
+    // couleur par grand poste : le flux garde la sienne, l'opacité suffit.
+    const survol = S.hoverNode && this.graph && this.graph.nodes[S.hoverNode] ? S.hoverNode : null;
+    if (survol && h === survol && this.relie(l, survol) && !(S.perimetre === 'pathologies' && S.colorMode === 'neutre')) return this.nodeColor(this.graph.nodes[survol]);
     if (S.colorMode === 'amont') return this.nodeColor(this.graph.nodes[l.a]);
     if (S.colorMode === 'aval') return this.nodeColor(this.graph.nodes[l.b]);
     // vue « Pathologies » : couleur du grand poste du flux (réglage par défaut)
     if (S.perimetre === 'pathologies' && l.grand_poste && this.graph && this.graph.nodes['gp.' + l.grand_poste]) return this.nodeColor(this.graph.nodes['gp.' + l.grand_poste]);
-    // vue filtrée : flux colorés par nœud aval, pour ressortir
-    if (this.graph && this.graph.filtre) return this.nodeColor(this.graph.nodes[l.b]);
     return NEUTRE;
   }
   // Les filtres (financeur, destination, profession) ne sont plus des
@@ -753,14 +772,11 @@ export class App extends Component {
         </div>
         <${BarreOutils} app=${this} filtres=${filtres} />
 
-        <${VoletAffichage} app=${this} />
-        <${VoletFiltres} app=${this} />
 
         <${BandeauPerimetre} bandeau=${bandeau} pathos=${pathos} />
 
-        <${BandeauFiltre} app=${this} filtres=${filtres} dePerim=${dePerim} />
         <${BandeauComparaison} app=${this} />
-        <${FilAriane} app=${this} filtres=${filtres} fiche=${fiche} />
+        <${BandeauVue} app=${this} filtres=${filtres} fiche=${fiche} dePerim=${dePerim} />
 
         <${Scene} app=${this} diagramme=${diagramme} fiche=${fiche} filtreFiche=${filtreFiche} ficheRepliee=${ficheRepliee} dePerim=${dePerim} />
 
@@ -772,7 +788,6 @@ export class App extends Component {
       ${!S.integre && S.panneau === 'limites' ? html`<${Limites} textes=${D.textes} fermer=${this.fermer} />` : null}
       ${!S.integre && tuileDuPanneau(S.panneau) ? html`<${FenetreIndicateur} app=${this} fermer=${this.fermer} />` : null}
       ${!S.integre && S.panneau === 'aide' ? html`<${Aide} textes=${D.textes} fermer=${this.fermer} />` : null}
-      ${!S.integre && S.panneau === 'tableau' ? html`<${TableauFlux} app=${this} fermer=${this.fermer} />` : null}
       ${!S.integre && S.panneau === 'explorer' ? html`<${Explorer} app=${this} fermer=${this.fermer} onglet=${S.ongletExplorer} />` : null}
       ${!S.integre && S.panneau === 'parcours' ? html`<${FenetreParcours} app=${this} fermer=${this.fermer} />` : null}
       ${!S.integre && S.panneau === 'video' ? html`<${FenetreVideo} fermer=${this.fermer} />` : null}

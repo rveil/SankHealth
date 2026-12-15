@@ -5,9 +5,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { SAUT, playwright, demarrer, ouvrir, debordement, gesteTactile, chevauchementsLibelles, partager, dessinAJour, voletsDeplies } from './navigateur.mjs';
+import { SAUT, playwright, demarrer, ouvrir, debordement, gesteTactile, chevauchementsLibelles, partager, dessinAJour, voletsDeplies, basculer, reinitialiser, vueTableau } from './navigateur.mjs';
 import { lireCsv, ENTETES } from '../src/export-csv.js';
 
+const DETAIL = { Financeurs: 'fin', 'Offreurs de soins': 'off', Destinations: 'dest' };
 const nombre = s => Number(s.replace(',', '.'));
 // Année affichée par défaut, lue dans les données (lot 1 : dernière année, provisoire).
 const AGREGATS = JSON.parse(fs.readFileSync(new URL('../data/agregats.json', import.meta.url), 'utf8'));
@@ -32,31 +33,44 @@ test('téléphone et tablette', { skip: SAUT, timeout: 240000 }, async t => {
         assert.equal(await debordement(page), 0, 'aucun débordement horizontal');
         const telephone = largeur < 768;
 
-        // périmètre : toujours visible ; volets « Affichage » et « Filtres » : repliés à l'arrivée, dépliables
-        const replier = page.getByRole('button', { name: /^Affichage/ });
+        // périmètre : toujours visible ; au téléphone, « Filtres (n) », « Apparence » et « Exporter » ouvrent chacun
+        // leur panneau ; ailleurs, les sections « Filtrer », « Apparence » et « Partager » sont toujours visibles
         const ondam = page.getByRole('button', { name: 'ONDAM', exact: true });
-        const amont = page.getByRole('button', { name: 'Amont', exact: true });
-        assert.ok(await replier.isVisible());
-        assert.equal(await replier.getAttribute('aria-expanded'), 'false');
-        assert.ok(await ondam.isVisible(), 'périmètre visible volet replié');
-        assert.ok(!(await amont.isVisible()), 'réglages repliés');
-        await replier.tap();
-        assert.equal(await replier.getAttribute('aria-expanded'), 'true');
-        assert.ok(await amont.isVisible(), 'réglages dépliés');
-        const filtrer = page.getByRole('button', { name: /^Filtres/ });
-        assert.equal(await filtrer.getAttribute('aria-expanded'), 'false');
-        await filtrer.tap();
-        assert.ok(await page.getByRole('button', { name: 'Ménages', exact: true }).isVisible(), 'filtres dépliés');
+        const flux = page.locator('[data-filtre="flux"] .hf-filtre-bouton');
+        const menu = page.locator('[data-filtre="fin"] .hf-filtre-bouton');
+        assert.ok(await ondam.isVisible(), 'périmètre visible');
+        const reglages = page.getByRole('button', { name: /^Apparence/ });
+        if (telephone) {
+          assert.ok(!(await flux.isVisible()), 'apparence repliée au téléphone');
+          await reglages.tap();
+          assert.ok(await flux.isVisible(), 'menu « Flux » dans « Apparence »');
+          assert.equal(await debordement(page), 0, 'aucun débordement, apparence ouverte');
+          await reglages.tap();
+        } else assert.ok(await flux.isVisible() && !(await reglages.isVisible()), 'apparence visible, pas de bouton « Apparence »');
+        const bascule = page.getByRole('button', { name: /^Filtres/ });
+        if (telephone) {
+          assert.equal(await bascule.getAttribute('aria-expanded'), 'false');
+          assert.ok(!(await menu.isVisible()), 'filtres repliés au téléphone');
+          await bascule.tap();
+          assert.equal(await bascule.getAttribute('aria-expanded'), 'true');
+        } else assert.ok(!(await bascule.isVisible()), 'pas de bouton « Filtres » hors téléphone');
+        assert.ok(await menu.isVisible(), 'filtres visibles');
+        await menu.tap();
+        await page.locator('[data-filtre="fin"] [data-option="menages"]').tap();
+        assert.match(await menu.textContent(), /Ménages/);
+        if (telephone) assert.match(await bascule.textContent(), /Filtres \(1\)/);
+        assert.equal(await debordement(page), 0, 'aucun débordement, filtre choisi');
         await ondam.tap();
         assert.match(await page.locator('.hf-bandeau').textContent(), /ONDAM/);
         assert.equal(await debordement(page), 0, 'aucun débordement, réglages ouverts, vue ONDAM');
         await page.getByRole('button', { name: 'CSBM', exact: true }).tap();
-        // menu « Partager » ouvert : aucun débordement
-        await page.getByRole('button', { name: 'Partager', exact: true }).tap();
+        // menu « Exporter » ouvert : aucun débordement (au téléphone, le bouton « Exporter » ouvre la liste)
+        await page.getByRole('button', { name: 'Exporter', exact: true }).tap();
         assert.ok(await page.getByRole('button', { name: 'Copier le lien' }).isVisible());
         assert.equal(await debordement(page), 0, 'aucun débordement, menu « Partager » ouvert');
-        await page.getByRole('button', { name: 'Partager', exact: true }).tap();
-        await replier.tap();
+        await page.getByRole('button', { name: 'Exporter', exact: true }).tap();
+        await page.locator('.hf-filtre-retirer').first().tap();
+        if (telephone) await page.getByRole('button', { name: /^Filtres/ }).tap();
 
         // diagramme réduit pour tenir dans la largeur
         const boite = await page.locator('.hf-diagramme svg').boundingBox();
@@ -242,10 +256,14 @@ test('clavier, tableau des flux, exports, présentation, légende', { skip: SAUT
     });
 
     await t.test('tableau des flux', async () => {
-      const bouton = page.getByRole('button', { name: 'Tableau des flux' });
-      await bouton.click();
-      const fenetre = page.getByRole('dialog');
+      // menu « Exporter », « Voir le tableau des flux » (version 0.70.0) : le tableau prend la place du dessin ;
+      // annoncé aux lecteurs d'écran par un bouton du cadre du diagramme, visible au focus
+      assert.equal(await page.locator('.hf-alternative').count(), 1, 'alternative textuelle annoncée');
+      await vueTableau(page);
+      const fenetre = page.locator('#hf-tableau-vue');
       await fenetre.waitFor();
+      assert.equal(await page.evaluate(() => document.activeElement.id), 'hf-tableau-vue', 'focus sur le tableau');
+      assert.equal(new URL(page.url()).searchParams.get('panneau'), 'tableau', 'adresse inchangée');
       const lignes = fenetre.locator('tbody tr');
       const nbFlux = await page.locator('.hf-diagramme svg > g > g:nth-of-type(1) path').count();
       assert.equal(await lignes.count(), nbFlux, 'une ligne par flux dessiné');
@@ -253,13 +271,14 @@ test('clavier, tableau des flux, exports, présentation, légende', { skip: SAUT
       assert.match(await lignes.first().textContent(), /Sécurité sociale, État et collectivités.*Md€.*(Officiel|Calculé|Estimation)/);
       await page.keyboard.press('Escape');
       await fenetre.waitFor({ state: 'detached' });
-      await page.waitForFunction(() => document.activeElement && document.activeElement.textContent.trim() === 'Tableau des flux');
+      await page.waitForFunction(() => document.activeElement && document.activeElement.id === 'hf-diagramme', null, { timeout: 5000 });
       // vue ONDAM : flux de financement seulement
       await page.getByRole('button', { name: 'ONDAM', exact: true }).click();
-      await bouton.click();
+      await vueTableau(page);
       assert.match(await fenetre.locator('h2').textContent(), new RegExp('ONDAM ' + DEF + (PROV ? ' \\(données provisoires\\)' : '')));
       assert.equal(await fenetre.locator('tbody tr').count(), await page.locator('.hf-diagramme svg > g > g:nth-of-type(1) path').count());
-      await page.getByRole('button', { name: 'Fermer le tableau' }).click();
+      await page.getByRole('button', { name: 'Revenir au diagramme' }).click();
+      await fenetre.waitFor({ state: 'detached' });
       await page.getByRole('button', { name: 'CSBM', exact: true }).click();
     });
 
@@ -327,22 +346,23 @@ test('clavier, tableau des flux, exports, présentation, légende', { skip: SAUT
       assert.equal(await debordement(page), 0);
       await page.keyboard.press('Escape');
       await page.waitForFunction(() => !document.querySelector('.hf-root').classList.contains('presentation'));
-      await page.getByRole('button', { name: 'Partager', exact: true }).click();
-      const bouton = page.getByRole('button', { name: 'Mode présentation' });
+      // bouton « Plein écran » de la section « Partager » (entrée « Mode présentation » du menu jusqu'à la version 0.69.0)
+      const bouton = page.getByRole('button', { name: 'Plein écran', exact: true });
       assert.equal(await bouton.getAttribute('aria-keyshortcuts'), 'P');
       await bouton.click();
       assert.match(await racine.getAttribute('class'), /presentation/);
-      assert.ok(!(await page.locator('#hf-menu-partager').isVisible()), 'menu « Partager » refermé en présentation');
+      assert.ok(!(await page.locator('#hf-menu-partager').isVisible()), 'menu « Exporter » fermé en plein écran');
       assert.ok(await page.getByRole('button', { name: 'Zoom avant' }).isVisible(), 'zoom disponible en présentation');
-      await page.getByRole('button', { name: 'Quitter la présentation' }).click();
+      await page.getByRole('button', { name: 'Quitter le plein écran' }).click();
       assert.doesNotMatch(await racine.getAttribute('class'), /presentation/);
-      // le raccourci est sans effet dans une liste déroulante
-      await page.getByLabel('Profession', { exact: true }).focus();
+      // le raccourci est sans effet dans une liste déroulante, ni dans un menu de filtre (recherche par frappe)
+      await page.locator('#hf-comparer').focus();
       await page.keyboard.press('p');
       assert.doesNotMatch(await racine.getAttribute('class'), /presentation/);
-      // la touche a choisi une profession dans la liste (« Pharmaciens ») : depuis
-      // le lot 3, ce filtre change la vue ; on revient à toutes les professions
-      await page.getByLabel('Profession', { exact: true }).selectOption('');
+      await page.locator('[data-filtre="off"] .hf-filtre-bouton').click();
+      await page.keyboard.press('p');
+      assert.doesNotMatch(await racine.getAttribute('class'), /presentation/);
+      await page.keyboard.press('Escape');
     });
 
     await t.test('légende de la vue affichée', async () => {
@@ -352,9 +372,9 @@ test('clavier, tableau des flux, exports, présentation, légende', { skip: SAUT
       else assert.doesNotMatch(await legende.textContent(), /écart de répartition/, 'symbole d’écart absent quand aucun écart n’est dessiné');
       assert.match(await legende.textContent(), /Destinations :/);
       assert.doesNotMatch(await legende.textContent(), /Optique médicale/);
-      await page.getByRole('button', { name: 'Offreurs de soins', exact: true }).click();
+      await basculer(page, 'off');
       assert.match(await legende.textContent(), /Optique médicale/);
-      await page.getByRole('button', { name: 'Offreurs de soins', exact: true }).click();
+      await basculer(page, 'off');
       await page.getByRole('button', { name: 'ONDAM', exact: true }).click();
       const t = await legende.textContent();
       assert.doesNotMatch(t, /Destinations :|écart de répartition|Intermédiaires :/);
@@ -411,10 +431,10 @@ test('mise en page : pied sous la légende, libellés sans chevauchement entre c
         const puce = nom => page.getByRole('button', { name: nom, exact: true });
         const fautes = [];
         for (const vue of [['CSBM'], ['Financeurs', 'Offreurs de soins', 'Destinations'], ['ONDAM'], ['DCSi']]) {
-          for (const b of vue) await puce(b).click();
+          for (const b of vue) await (DETAIL[b] ? basculer(page, DETAIL[b]) : puce(b).click());
           await page.mouse.move(1, 1);
           for (const x of await chevauchementsLibelles(page)) fautes.push(`${vue.join('+')} : ${x}`);
-          await page.getByRole('button', { name: /Réinitialiser/ }).click();
+          await reinitialiser(page);
         }
         assert.deepEqual(fautes, []);
         await contexte.close();
@@ -448,8 +468,10 @@ test('page d’arrivée : un seul écran, volet replié, étiquettes, menu, lég
         assert.equal(await debordement(page), 0);
         // 22 commandes jusqu'à la version 0.46.0, plus les six boutons « i » des tuiles du bandeau
         // (fenêtres explicatives, décision de l'auteur du 11 décembre 2026, version 0.47.0)
-        // 29 depuis la version 0.69.0 (boutons « Démo » et « Thématiques » à la place de « Parcours » ; « Vidéo » en ajoutera un)
-        assert.ok(m.commandes <= 29, `${m.commandes} commandes visibles à l’arrivée`);
+        // 29 depuis la version 0.69.0 (boutons « Démo » et « Thématiques » à la place de « Parcours » ; « Vidéo » en ajoutera un) ;
+        // 35 depuis la version 0.70.0 : volets « Affichage » et « Filtres » remplacés par trois menus de filtres
+        // toujours visibles, trois couleurs, « Éditorial » et trois titres de colonnes-bascules
+        assert.ok(m.commandes <= 35, `${m.commandes} commandes visibles à l’arrivée`);
         await contexte.close();
       });
     }
@@ -483,13 +505,24 @@ test('page d’arrivée : un seul écran, volet replié, étiquettes, menu, lég
     const parametres = () => new URL(page.url()).searchParams;
     const visible = nom => page.getByRole('button', { name: nom, exact: true }).isVisible();
 
-    await t.test('toujours visibles : périmètre, année, Explorer, Démo ; repliés : réglages et filtres', async () => {
-      for (const nom of ['CSBM', 'ONDAM', 'DCSi', String(DEF), 'Démo', 'Explorer', 'Thématiques', 'Tableau des flux', 'Partager']) assert.ok(await visible(nom), nom);
-      for (const nom of ['Amont', 'Financeurs', 'Ménages', 'Salaires', 'Éditorial', 'Copier le lien']) assert.ok(!(await visible(nom)), nom + ' replié');
-      assert.ok(!(await page.getByLabel('Profession', { exact: true }).isVisible()));
-      const replier = page.getByRole('button', { name: /^Affichage/ }), filtrer = page.getByRole('button', { name: /^Filtres/ });
-      assert.equal(await replier.getAttribute('aria-expanded'), 'false');
-      assert.equal(await filtrer.getAttribute('aria-expanded'), 'false');
+    await t.test('toujours visibles : périmètre, année, Explorer, Démo, filtres, couleurs', async () => {
+      for (const nom of ['CSBM', 'ONDAM', 'DCSi', String(DEF), 'Démo', 'Explorer', 'Thématiques', 'Exporter', 'Plein écran', 'Style : Sobre', 'Masquer la barre d’outils', 'Zoom avant', 'Zoom arrière', 'Recentrer le diagramme']) assert.ok(await visible(nom), nom);
+      for (const t of ['Filtrer', 'Apparence', 'Partager']) assert.ok(await page.locator('.hf-section-titre', { hasText: t }).isVisible(), 'intitulé ' + t);
+      for (const nom of ['Retirer les filtres', 'Tout réinitialiser', 'Diagramme', 'Tableau']) assert.equal(await page.getByRole('button', { name: nom, exact: true }).count(), 0, nom + ' : retiré');
+      // bouton en tête du groupe de zoom : masque et affiche la barre d'outils
+      const barre = page.getByRole('button', { name: 'Masquer la barre d’outils' });
+      assert.equal(await barre.getAttribute('aria-expanded'), 'true');
+      await barre.click();
+      assert.ok(await page.locator('#hf-barre-outils').isHidden(), 'barre masquée');
+      const afficher = page.getByRole('button', { name: 'Afficher la barre d’outils' });
+      assert.equal(await afficher.getAttribute('aria-expanded'), 'false');
+      await afficher.click();
+      assert.ok(await page.locator('#hf-barre-outils').isVisible(), 'barre affichée');
+      assert.ok(await page.locator('[data-filtre="flux"] .hf-filtre-bouton').isVisible(), 'menu « Flux »');
+      for (const cle of ['fin', 'off', 'dest']) assert.ok(await page.locator(`[data-filtre="${cle}"] .hf-filtre-bouton`).isVisible(), cle);
+      assert.ok(!(await visible('Copier le lien')), 'menu « Partager » replié');
+      assert.equal(await page.getByLabel('Profession', { exact: true }).count(), 0, 'plus de menu « Profession »');
+      assert.equal(await page.getByRole('button', { name: /^Affichage/ }).count(), 0, 'plus de volet « Affichage »');
       // le périmètre se choisit sur sa case : toute la case est cliquable
       const case_ = page.locator('.hf-indicateur.choix', { hasText: 'ONDAM' });
       const r = await case_.boundingBox();
@@ -497,50 +530,61 @@ test('page d’arrivée : un seul écran, volet replié, étiquettes, menu, lég
       assert.equal(parametres().get('perimetre'), 'ondam');
       assert.match(await case_.getAttribute('class'), /actif/);
       assert.equal(await page.getByRole('button', { name: 'ONDAM', exact: true }).getAttribute('aria-pressed'), 'true');
+      assert.match(await page.locator('[data-filtre="off"] .hf-filtre-titre').textContent(), /Postes/, 'menu « Postes » hors CSBM');
       await page.getByRole('button', { name: 'CSBM', exact: true }).click();
-      await replier.click();
-      assert.equal(await replier.getAttribute('aria-expanded'), 'true');
-      assert.ok(await visible('Amont'));
-      // deux volets distincts : « Affichage » déplié ne montre pas les filtres
-      assert.ok(!(await visible('Ménages')), 'filtres repliés, affichage déplié');
-      await filtrer.click();
-      assert.equal(await filtrer.getAttribute('aria-expanded'), 'true');
-      assert.ok(await visible('Ménages'));
-      assert.ok(await page.getByLabel('Profession', { exact: true }).isVisible());
-      await replier.click();
-      assert.ok(!(await visible('Amont')), 'affichage replié');
-      assert.ok(await visible('Ménages'), 'filtres encore dépliés');
-      await filtrer.click();
-      assert.ok(!(await visible('Ménages')));
+      // menu : clavier (flèches, recherche par frappe, Entrée, Échap)
+      const bouton = page.locator('[data-filtre="off"] .hf-filtre-bouton');
+      await bouton.focus();
+      await page.keyboard.press('Enter');
+      const liste = page.getByRole('listbox', { name: 'Offreurs de soins' });
+      await liste.waitFor();
+      await page.keyboard.type('pharm');
+      assert.match(await page.locator('#' + await liste.getAttribute('aria-activedescendant')).textContent(), /^Pharmacies/);
+      await page.keyboard.press('Enter');
+      assert.equal(parametres().get('offreur'), 'agg_pharma');
+      assert.equal(await page.evaluate(() => document.activeElement.classList.contains('hf-filtre-bouton')), true, 'le focus revient au menu');
+      await page.keyboard.press('Enter');
+      await liste.waitFor();
+      await page.keyboard.press('Escape');
+      assert.equal(await liste.count(), 0, 'Échap referme le menu');
+      await page.getByRole('button', { name: /^Retirer le filtre Offreurs de soins/ }).first().click();
+      assert.equal(parametres().get('offreur'), null);
     });
 
-    await t.test('étiquettes des filtres actifs, volet replié : affichées, retirées d’un clic', async () => {
+    await t.test('filtres actifs : affichés dans leur menu, retirés d’un clic ; anciennes adresses', async () => {
       await page.goto(env.adresse + '?financeur=menages&destination=salaires&comparer=2021&couleurs=aval');
       await page.waitForSelector('[data-noeud]');
-      const etiquettes = page.locator('.hf-etiquette');
-      assert.deepEqual((await etiquettes.allTextContents()).map(x => x.replace(/\s+/g, ' ').trim()), ['Retirer : Financeur : Ménages ×', 'Retirer : Destination : Salaires ×', 'Retirer : Comparé à 2021 ×']);
-      assert.match(await page.getByRole('button', { name: /^Filtres/ }).textContent(), /2 filtres actifs/);
-      assert.match(await page.getByRole('button', { name: /^Affichage/ }).textContent(), /2 réglages modifiés/);
-      await page.getByRole('button', { name: 'Retirer : Financeur : Ménages' }).click();
+      const valeurs = async () => (await page.locator('.hf-section-filtrer .hf-filtre-valeur').allTextContents()).map(x => x.trim());
+      assert.deepEqual(await valeurs(), ['Ménages (reste à charge)', 'Tous', 'Salaires']);
+      assert.equal(parametres().get('destination'), 'agg_salaires', 'ancienne adresse : famille de destinations');
+      assert.equal(await page.locator('#hf-comparer').inputValue(), '2021');
+      // bandeau de la vue : une puce par filtre actif, avec sa croix, et le montant de la vue filtrée
+      assert.deepEqual(await page.locator('.hf-puce-filtre').evaluateAll(l => l.map(x => x.title)), ['Financeurs : Ménages (reste à charge)', 'Destinations : Salaires'], 'libellé complet au survol');
+      // libellé court affiché quand les données en ont un
+      assert.equal((await page.locator('.hf-puce-filtre[data-puce-filtre="fin"] [aria-hidden="true"]').textContent()).trim(), 'Ménages');
+      assert.match(await page.locator('.hf-filtre-resume').textContent(), /Vue filtrée.*Md€.*% de la CSBM/s);
+      await page.locator('.hf-puce-filtre[data-puce-filtre="fin"] .hf-puce-retirer').click();
       assert.equal(parametres().get('financeur'), null);
-      assert.equal(parametres().get('destination'), 'salaires');
-      await page.getByRole('button', { name: 'Retirer : Comparé à 2021' }).click();
+      assert.equal(parametres().get('destination'), 'agg_salaires');
+      await page.locator('#hf-comparer').selectOption('');
       assert.equal(parametres().get('comparer'), null);
-      await page.getByRole('button', { name: 'Retirer : Destination : Salaires' }).click();
-      assert.equal(await etiquettes.count(), 0);
+      await page.getByRole('button', { name: /^Retirer le filtre Destinations/ }).first().click();
       assert.equal(await page.locator('.hf-filtre').count(), 0, 'plus de vue filtrée');
-      assert.doesNotMatch(await page.getByRole('button', { name: /^Filtres/ }).textContent(), /actif/);
-      assert.match(await page.getByRole('button', { name: /^Affichage/ }).textContent(), /1 réglage modifié/);
-      await page.getByRole('button', { name: /Réinitialiser/ }).click();
+      await page.goto(env.adresse + '?profession=medecins');
+      await page.waitForSelector('[data-noeud]');
+      assert.equal(parametres().get('offreur'), 'agg_med', 'ancienne adresse : profession');
+      assert.deepEqual(await valeurs(), ['Tous', 'Médecins libéraux', 'Tous']);
+      await reinitialiser(page);
       assert.equal(page.url(), env.adresse);
     });
 
-    await t.test('menu « Partager » : ouverture, Échap, clic en dehors', async () => {
-      const menu = page.getByRole('button', { name: 'Partager', exact: true });
+    await t.test('menu « Exporter » : ouverture, Échap, clic en dehors', async () => {
+      const menu = page.getByRole('button', { name: 'Exporter', exact: true });
       assert.equal(await menu.getAttribute('aria-expanded'), 'false');
       await menu.click();
       assert.equal(await menu.getAttribute('aria-expanded'), 'true');
-      for (const nom of ['Copier le lien', 'Exporter l’image en SVG', 'Exporter l’image en PNG', 'Exporter les données en CSV', 'Mode présentation']) assert.ok(await visible(nom), nom);
+      for (const nom of ['Voir le tableau des flux', 'Copier le lien', 'Exporter l’image en SVG', 'Exporter l’image en PNG', 'Exporter les données en CSV']) assert.ok(await visible(nom), nom);
+      assert.equal(await page.getByRole('button', { name: 'Mode présentation' }).count(), 0, 'le plein écran est un bouton de la barre');
       await page.keyboard.press('Escape');
       assert.equal(await menu.getAttribute('aria-expanded'), 'false');
       assert.ok(!(await visible('Copier le lien')));
@@ -570,15 +614,16 @@ test('page d’arrivée : un seul écran, volet replié, étiquettes, menu, lég
       const m = await page.evaluate(() => {
         const g = s => document.querySelector(s).getBoundingClientRect().left;
         const svg = document.querySelector('.hf-diagramme svg');
-        const titres = [...svg.querySelectorAll('text[letter-spacing]')].map(t => ({ texte: t.textContent, x: t.getBoundingClientRect().left }));
+        const titres = [...svg.querySelectorAll('text[letter-spacing]')].map(t => ({ texte: t.textContent.replace(/\s[\u203a\u2304]$/, '').replace(/^RÉMUNÉRATION$/, 'MODES DE RÉMUNÉRATION'), x: t.getBoundingClientRect().left }));
         const colonnes = [0, 1, 2, 3].map(c => Math.min(...[...svg.querySelectorAll(`[data-noeud][data-col="${c}"] rect`)].map(r => r.getBoundingClientRect().left)));
-        return { titre: g('.hf-entete h1'), outils: g('.hf-replier'), legende: g('.hf-legende-bouton'), pied: g('.hf-pied .signature'), choix: g('.hf-choix'), titres, colonnes };
+        return { titre: g('.hf-entete h1'), outils: g('.hf-section-filtrer'), legende: g('.hf-legende-bouton'), pied: g('.hf-pied .signature'), choix: g('.hf-choix'), titres, colonnes };
       });
       for (const k of ['outils', 'legende', 'pied', 'choix']) assert.ok(Math.abs(m[k] - m.titre) <= 0.5, `${k} : ${m[k]} ; titre : ${m.titre}`);
       assert.ok(Math.abs(m.colonnes[0] - m.titre) <= 1, `premier nœud : ${m.colonnes[0]} ; titre de la page : ${m.titre}`);
       // titres fixes sur leurs nœuds ; en-têtes des colonnes optionnelles (grisés à l'arrivée) entre deux colonnes
-      assert.deepEqual(m.titres.map(x => x.texte), ['FINANCEURS', 'OFFREURS DE SOINS', 'DESTINATIONS', 'MODES DE RÉMUNÉRATION', 'INTERMÉDIAIRES']);
-      const [fin, off, dest, modes, inter] = m.titres;
+      // titres-bascules (version 0.70.0) et en-têtes des colonnes optionnelles, dans l'ordre de lecture
+      assert.deepEqual(m.titres.map(x => x.texte).sort(), ['DESTINATIONS', 'FINANCEURS', 'INTERMÉDIAIRES', 'MODES DE RÉMUNÉRATION', 'OFFREURS DE SOINS']);
+      const [fin, off, dest, modes, inter] = ['FINANCEURS', 'OFFREURS DE SOINS', 'DESTINATIONS', 'MODES DE RÉMUNÉRATION', 'INTERMÉDIAIRES'].map(t => m.titres.find(x => x.texte === t));
       for (const [x, c] of [[fin, 0], [off, 1], [dest, 3]]) assert.ok(Math.abs(x.x - m.colonnes[c]) <= 1.5, `${x.texte} : ${x.x} ; nœuds : ${m.colonnes[c]}`);
       assert.ok(modes.x > m.colonnes[0] && modes.x < m.colonnes[1], `MODES DE RÉMUNÉRATION entre financeurs et offreurs (${modes.x})`);
       assert.ok(inter.x > m.colonnes[1] && inter.x < m.colonnes[3], `INTERMÉDIAIRES entre offreurs et destinations (${inter.x})`);

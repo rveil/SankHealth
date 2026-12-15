@@ -81,8 +81,8 @@ test('démo : chaque étape désigne sa commande (halo, volets, texte), à l’o
           const sousCarte = centre.x >= r.carte.x && centre.x <= r.carte.x + r.carte.w && centre.y >= r.carte.y && centre.y <= r.carte.y + r.carte.h;
           assert.ok(!sousCarte, `étape ${i + 1} : la commande n’est pas sous la carte`);
           // le volet ou le menu qui contient la commande est ouvert
-          if (etape.cible === 'couleur-amont' || etape.cible === 'couleur-aval' || etape.cible === 'comparer') assert.equal(await page.locator('#hf-affichage').isHidden(), false, `étape ${i + 1} : volet « Affichage » ouvert`);
-          if (etape.cible === 'filtre-menages') assert.equal(await page.locator('#hf-filtres').isHidden(), false, `étape ${i + 1} : volet « Filtres » ouvert`);
+          // la barre des filtres, repliée au téléphone, est ouverte quand la commande s'y trouve
+          if (etape.cible && etape.cible.startsWith('filtre-')) assert.equal(await page.locator('#hf-filtres').isHidden(), false, `étape ${i + 1} : barre des filtres ouverte`);
         }
         assert.deepEqual(journal.horsOrigine, []);
         assert.deepEqual(journal.erreurs, []);
@@ -98,10 +98,8 @@ test('démo : chaque étape désigne sa commande (halo, volets, texte), à l’o
       assert.equal(await page.locator('.hf-repere').count(), 0, 'une question n’a pas de halo');
       await page.goto(env.adresse + '?demo=2');
       await page.locator('.hf-repere').waitFor({ state: 'attached' });
-      assert.equal(await page.locator('#hf-affichage').isHidden(), false);
       await page.getByRole('button', { name: 'Quitter la démo' }).click();
       assert.equal(await page.locator('.hf-repere').count(), 0, 'le halo disparaît avec la démo');
-      assert.equal(await page.locator('#hf-affichage').isHidden(), true, 'le volet ouvert par la démo est refermé');
       await contexte.close();
     });
 

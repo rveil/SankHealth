@@ -5,7 +5,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { SAUT, demarrer, ouvrir, debordement, partager, dessinAJour } from './navigateur.mjs';
+import { SAUT, demarrer, ouvrir, debordement, partager, dessinAJour, vueTableau } from './navigateur.mjs';
 
 const AGREGATS = JSON.parse(fs.readFileSync(new URL('../data/agregats.json', import.meta.url), 'utf8'));
 const DEF = String(AGREGATS.annee_par_defaut);
@@ -24,7 +24,7 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
     await t.test('l’adresse restaure l’état au chargement', async () => {
       await page.goto(env.adresse + '?annee=2023&perimetre=dcsi&financeur=menages&style=editorial');
       await page.waitForSelector('[data-noeud]');
-      assert.ok(await enfonce('2023') && await enfonce('DCSi') && await enfonce('Éditorial'));
+      assert.ok(await enfonce('2023') && await enfonce('DCSi') && (await page.locator('.hf-style-bouton').getAttribute('data-style-bouton')) === 'editorial');
       assert.equal(await page.locator('.hf-root').getAttribute('data-style'), 'editorial');
       assert.match(await page.locator('.hf-filtre').textContent(), /Vue filtrée.*Ménages.*% de la DCSi 2023/s);
     });
@@ -105,12 +105,12 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       await page.waitForSelector('[data-noeud]');
       const tous = await page.locator('[data-noeud]').count();
       // vue d'ensemble : les deux en-têtes optionnels sont grisés, sans intermédiaires
-      assert.equal(await entete('modes').getAttribute('aria-disabled'), 'true');
-      assert.equal(await entete('intermediaires').getAttribute('aria-disabled'), 'true');
+      assert.equal(await entete('modes').getAttribute('role'), null);
+      assert.equal(await entete('intermediaires').getAttribute('role'), null);
       assert.equal(await page.locator('[data-noeud="grossistes"]').count(), 0, 'intermédiaires masqués par défaut');
       await page.locator('[data-noeud="agg_pharma"]').click();
-      assert.equal(await entete('modes').getAttribute('aria-disabled'), 'false', 'un offreur qui a des modes, sélectionné');
-      assert.equal(await entete('intermediaires').getAttribute('aria-disabled'), 'false', 'un bloc dont les flux passent par eux, sélectionné');
+      assert.equal(await entete('modes').getAttribute('role'), 'button', 'un offreur qui a des modes, sélectionné');
+      assert.equal(await entete('intermediaires').getAttribute('role'), 'button', 'un bloc dont les flux passent par eux, sélectionné');
       assert.match(await entete('intermediaires').locator('title').textContent(), /^Zoomer sur « Pharmacies/);
       await page.locator('[data-noeud="agg_pharma"]').click();
       await page.waitForFunction(() => new URLSearchParams(location.search).get('isoler') === '1');
@@ -166,7 +166,7 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       assert.match(await bandeau.textContent(), /^Vue d’ensembleHôpitaux publicsCentres hospitaliers\s:\s[\d,]+\sMd€ Estimation$/);
       assert.equal(await page.locator('.hf-bandeau').count(), 1, 'zoom : un seul bandeau');
       assert.equal(await page.getByLabel('Décomposer').count(), 0);
-      assert.equal(await page.locator('[data-entete="modes"]').getAttribute('aria-disabled'), 'false', 'les modes, par l’en-tête du diagramme');
+      assert.equal(await page.locator('[data-entete="modes"]').getAttribute('role'), 'button', 'les modes, par l’en-tête du diagramme');
       assert.equal(parametres().get('detailler'), '1');
       assert.deepEqual(await colonne1(), ['ch_20_70', 'ch_70_150', 'ch_moins_20', 'ch_plus_150']);
       assert.equal(await bandeau.locator('[aria-current="location"]').textContent(), 'Centres hospitaliers');
@@ -308,12 +308,12 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       assert.equal(await page.evaluate(() => navigator.clipboard.readText()), page.url());
     });
 
-    await t.test('filtre profession : vue détaillée et total de la profession', async () => {
+    await t.test('ancienne adresse « profession » : filtre de l’offreur, vue détaillée et total', async () => {
       await page.goto(env.adresse + '?profession=sages_femmes');
       await page.waitForSelector('[data-noeud="sage_femmes"]');
       assert.equal(await page.locator('[data-noeud="agg_paramed"]').count(), 0);
       const t1 = await page.locator('.hf-filtre').textContent();
-      assert.match(t1, /profession : Sages-femmes/);
+      assert.match(t1, /offreur : Sages-femmes/);
       assert.match(t1, /: \d{3}\s?M€/, 'montant de la profession (sous 1 Md€, en millions), pas du regroupement');
       assert.equal(await debordement(page), 0);
     });
@@ -393,8 +393,8 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       assert.match(b, /Comparaison 2021 → \d{4}/);
       assert.match(b, /euros courants/);
       assert.ok(await page.locator('.hf-diagramme svg text', { hasText: /Md€ \([+−]\d/ }).count() > 0, 'écarts sur le diagramme');
-      await page.getByRole('button', { name: 'Tableau des flux' }).click();
-      assert.deepEqual(await page.locator('.hf-fenetre thead th').allTextContents(), ['Origine', 'Destination', 'Montant', '2021', 'Écart', 'Sens', 'Statut']);
+      await vueTableau(page);
+      assert.deepEqual(await page.locator('#hf-tableau-vue thead th').allTextContents(), ['Origine', 'Destination', 'Montant', '2021', 'Écart', 'Sens', 'Statut']);
       await page.keyboard.press('Escape');
       await page.getByLabel('Comparer à').selectOption('');
       assert.equal(await page.locator('.hf-comparaison').count(), 0);
