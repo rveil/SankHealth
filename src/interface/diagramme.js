@@ -324,6 +324,39 @@ export function rendreDiagramme(app) {
   };
   const COLONNE_DU_TITRE = { 0: 'financeurs', 1: 'offreurs', 3: 'destinations' };
   if (!pathos) capCols.forEach(c => { if (capT[c]) info(COLONNE_DU_TITRE[c], g.colX(c) + largeurTitre(titresAffiches[c]) + 2, LIBELLES_INFO[COLONNE_DU_TITRE[c]]); });
+  // Niveau de détail de chaque colonne (version 0.70.0) : boutons − et +, à
+  // droite du « i », avec le niveau (« 2/3 ») ; grisés à la limite. Hors de
+  // l'image exportée ; cibles de 44 px au toucher.
+  const niveaux = !pathos && app.niveauxColonnes ? app.niveauxColonnes() : null;
+  const CLE_DU_TITRE = { 0: 'fin', 1: 'off', 3: 'dest' };
+  // fin des commandes de chaque titre (les en-têtes des colonnes optionnelles commencent après)
+  const finTitre = {};
+  const R = 7 * F, demi = Math.max(R + 2, (tactile ? 22 : 11) / e);
+  const bouton = (cle, x, signe, actif, libelle, titre, agir) => {
+    const clavier = ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); if (actif) agir(); } };
+    return html`<g key=${'niv' + cle + signe} class=${'hf-niveau-bouton' + (actif ? '' : ' inactif')} data-niveau=${cle} data-sens=${signe === '+' ? 'plus' : 'moins'}
+        role="button" tabindex=${actif ? '0' : '-1'} aria-disabled=${actif ? 'false' : 'true'} aria-label=${libelle}
+        onClick=${actif ? agir : null} onKeyDown=${clavier} style=${{ cursor: actif ? 'pointer' : 'default' }}>
+      <title>${titre}</title>
+      <rect x=${x - demi} y="0" width=${2 * demi} height=${padY - 2} fill="transparent" />
+      <circle cx=${x} cy=${9.5 * F} r=${R} fill=${actif ? P.bg : 'none'} stroke=${actif ? P.accent : P.muted} stroke-width="1.2" opacity=${actif ? 1 : 0.45} />
+      <text x=${x} y=${13.2 * F} text-anchor="middle" font-size=${12 * F} font-weight="700" fill=${actif ? P.accent : P.muted} opacity=${actif ? 1 : 0.45} font-family=${POLICE}>${signe === '+' ? '+' : '−'}</text>
+    </g>`;
+  };
+  if (niveaux) capCols.forEach(c => {
+    const cle = CLE_DU_TITRE[c], n = niveaux[cle];
+    if (!capT[c] || !n || n.max < 2) return;
+    const x0 = g.colX(c) + largeurTitre(titresAffiches[c]) + 2 + 18 * F + 8 * F;
+    const objet = n.objet;
+    const moins = n.niveau > n.min && !n.fixe, plus = n.niveau < n.max && !n.fixe;
+    const etat = n.fixe ? 'niveau fixé par le zoom' : `niveau ${n.niveau} sur ${n.max}`;
+    const lMoins = moins ? `Regrouper ${objet}, niveau ${n.niveau - 1} sur ${n.max}` : `Regrouper ${objet} : ${n.niveau <= n.min && n.min > 1 ? 'niveau du filtre' : etat}`;
+    const lPlus = plus ? `Détailler ${objet}, niveau ${n.niveau + 1} sur ${n.max}` : `Détailler ${objet} : ${n.fixe ? etat : 'niveau le plus fin'}`;
+    infos.push({ x: x0, el: bouton(cle, x0 + R, '−', moins, lMoins, lMoins, () => app.changerNiveau(cle, -1)) });
+    infos.push({ x: x0 + 1, el: html`<text key=${'nivt' + cle} class="hf-niveau-texte" data-niveau-texte=${cle} x=${x0 + 2 * R + 13 * F} y=${13 * F} text-anchor="middle" font-size=${10 * F} font-weight="700" fill=${P.muted} font-family=${POLICE} aria-hidden="true">${n.fixe ? 'zoom' : `${n.niveau}/${n.max}`}</text>` });
+    infos.push({ x: x0 + 2, el: bouton(cle, x0 + 2 * R + 26 * F + R, '+', plus, lPlus, lPlus, () => app.changerNiveau(cle, 1)) });
+    finTitre[c] = x0 + 4 * R + 26 * F;
+  });
   // Colonnes optionnelles (version 0.22.0) : leur titre est un bouton, grisé
   // quand la vue ne s'y prête pas, enfoncé quand la colonne est affichée.
   const entetes = [];
@@ -347,7 +380,7 @@ export function rendreDiagramme(app) {
   const optionnelles = app.colonnesOptionnelles && !pathos ? app.colonnesOptionnelles() : null;
   if (!isOndam && optionnelles) {
     const o = optionnelles.modes;
-    const x = g.colX(0.5), place = g.colX(1) - x - 8;
+    const x = Math.max(g.colX(0.5), (finTitre[0] || 0) + 14), place = g.colX(1) - x - 8;
     const fin = entete({
       cle: 'modes', x, place, etat: o.etat, formes: ['MODES DE RÉMUNÉRATION', 'RÉMUNÉRATION', 'MODES'],
       libelle: 'Modes de rémunération', titre: o.titre, activer: o.activer,
@@ -358,7 +391,7 @@ export function rendreDiagramme(app) {
   if (!ondamMode && optionnelles) {
     const o = optionnelles.intermediaires;
     const fin = entete({
-      cle: 'intermediaires', x: g.colX(2), place: g.colX(3) - g.colX(2) - 8, etat: o.etat, formes: ['INTERMÉDIAIRES', 'INTERM.'],
+      cle: 'intermediaires', x: Math.max(g.colX(2), (finTitre[1] || 0) + 14), place: g.colX(3) - Math.max(g.colX(2), (finTitre[1] || 0) + 14) - 8, etat: o.etat, formes: ['INTERMÉDIAIRES', 'INTERM.'],
       libelle: 'Intermédiaires', titre: o.titre, activer: o.activer,
     });
     info('intermediaires', fin + 1, LIBELLES_INFO.intermediaires, '?');

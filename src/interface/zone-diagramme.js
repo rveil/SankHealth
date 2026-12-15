@@ -9,6 +9,7 @@ import { CarteParcours } from './parcours.js';
 import { Courbe } from './courbe.js';
 import { indicesPrix, inflationPeriode } from '../inflation.js';
 import { modesCouleur } from './volets.js';
+import { ReglagesDessin } from './reglages-dessin.js';
 import { retourDeLaFiche } from './pile.js';
 import { fmt, pct, fmtEcart, pctEcart } from '../format.js';
 import { gabarit } from '../donnees.js';
@@ -139,6 +140,8 @@ export function Scene({ app, diagramme, fiche, filtreFiche, ficheRepliee, dePeri
   // annonce aux lecteurs d'écran : le focus reste sur le bloc sélectionné
   const annonce = nSel ? `« ${nSel.label} » sélectionné${zoomSel ? ' ; Entrée à nouveau pour zoomer' : ''}.` : '';
   return html`<div class="hf-scene" onDblClick=${app.onDblClick}>
+    <div class="hf-cadre">
+    ${!S.integre && !S.impression ? html`<${ReglagesDessin} app=${app} />` : null}
     <div class="hf-diagramme" id="hf-diagramme" tabindex="-1" ref=${app.refConteneur} onPointerDownCapture=${app.onPointerCapture} style=${{ '--rapport': `${app.taille().W} / ${app.taille().H}` }}>
       ${diagramme}
       ${(() => { const t = app.taille(); return t.Vw < t.W - 1 && S.px === 0 && S.py === 0 && S.z === 1 && !S.integre && !S.impression ? html`<p class="hf-indice-glisser" aria-hidden="true">Faites glisser pour voir la suite du diagramme →</p>` : null; })()}
@@ -148,6 +151,7 @@ export function Scene({ app, diagramme, fiche, filtreFiche, ficheRepliee, dePeri
         ${infobulle.serie ? html`<${Courbe} serie=${infobulle.serie.serie} statut=${infobulle.serie.statut} indices=${indicesPrix(app.props.donnees)} />
           <div class="part" data-evolution-survol="">Évolution ${infobulle.serie.serie[0].annee}-${infobulle.serie.serie.at(-1).annee}, euros courants · ${LIBELLES_STATUT[infobulle.serie.statut]}</div>` : null}
       </div>` : null}
+    </div>
     </div>
     ${S.parcours || fiche ? html`<div class=${'hf-cote' + (S.parcours && fiche ? ' double' : '')}>
       ${S.parcours ? html`<${CarteParcours} app=${app} />` : null}

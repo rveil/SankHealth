@@ -34,7 +34,7 @@ import { descriptionVue } from './partager.js';
 import { BarreOutils } from './outils.js';
 import { Pied } from './pied.js';
 import { transitionZoom, transitionFondu } from './transitions.js';
-import { VoletAffichage, VoletFiltres } from './volets.js';
+import { niveauMax, niveauDuFiltre, valeurDeNiveau, COLONNES_NIVEAUX, CHAMP_FILTRE } from '../niveaux-colonnes.js';
 import { BandeauPerimetre, BandeauFiltre, BandeauComparaison, FilAriane, Scene, Legende } from './zone-diagramme.js';
 import { suivreLaPile, appliquerCran, retour as retourPile } from './pile.js';
 import { etatDeLAdresse, restaurerLAdresse, completerLAdresse, suivreLAdresse } from './adresse.js';
@@ -73,7 +73,7 @@ export class App extends Component {
       Wc: 1400, Hc: 720, marge: 24,
       ...adresse,
       hoverNode: null,
-      voletAffichage: false, voletFiltres: false, menuPartager: false, ficheDepliee: false, ...ouverturesDeLEtat(props.donnees, adresse), legendeOuverte: false, presentation: false, exportEnCours: false, lienCopie: null, codeCopie: null, impression: null,
+      filtresOuverts: false, menuPartager: false, ficheDepliee: false, ...ouverturesDeLEtat(props.donnees, adresse), legendeOuverte: false, presentation: false, exportEnCours: false, lienCopie: null, codeCopie: null, impression: null,
       z: 1, px: 0, py: 0, yOver: {},
     };
     this.importations = {};
@@ -129,8 +129,8 @@ export class App extends Component {
   // État d'une entrée d'« Explorer » (entité, question de profession…).
   ouvrirEtat = etat => {
     this.focusPanneau = !!etat.entite;
-    if (etat.profession) this.dernierFiltre = 'prof';
-    this.setState({ activeFin: null, activeGroup: null, profession: '', ...etat, ...(etat.entite ? { ficheDepliee: true } : {}), hoverNode: null, yOver: {}, z: 1, px: 0, py: 0 });
+    if (etat.activeOff) this.dernierFiltre = 'off';
+    this.setState({ activeFin: null, activeOff: null, activeGroup: null, ...etat, ...(etat.entite ? { ficheDepliee: true } : {}), hoverNode: null, yOver: {}, z: 1, px: 0, py: 0 });
   };
   // Question proposée par une fiche (version 0.45.0) : la vue qui y répond, fiche
   // ouverte ; les filtres sont retirés, comme pour une entrée d'« Explorer ».
@@ -611,10 +611,35 @@ export class App extends Component {
   apresImpression = () => { this.imprimeParBouton = false; if (this.state.impression) this.setState({ impression: null }); };
 
   reinitialiser = () => this.setState({
-    activeFin: null, activeGroup: null, perimetre: 'csbm', colorMode: 'neutre', detail: DETAIL_VIDE, profession: '',
+    activeFin: null, activeOff: null, activeGroup: null, perimetre: 'csbm', colorMode: 'neutre', detail: DETAIL_VIDE,
     entite: null, isoler: false, detailler: false, modes: false, secteurs: false, intermediaires: false, selection: null, panneau: null, comparer: null, periode: null, parcours: null, etape: 0,
     z: 1, px: 0, py: 0, yOver: {}, hoverNode: null, ficheDepliee: false,
   });
+
+  // ---- Niveaux de détail des colonnes (version 0.70.0) ----
+  // Pour chaque colonne : niveau affiché, minimum (niveau du nœud filtré),
+  // maximum du périmètre, niveau fixé par le zoom (entité zoomée dans la colonne).
+  niveauxColonnes() {
+    const S = this.state, M = this.props.modele, v = this.vue;
+    if (!v || !v.niveaux) return null;
+    const zoom = S.isoler && v.entite ? v.entite.kind : null;
+    const colonneDuZoom = zoom === 'financeur' ? 'fin' : zoom === 'dest' ? 'dest' : zoom ? 'off' : null;
+    const r = {};
+    for (const c of COLONNES_NIVEAUX) {
+      const filtre = S[CHAMP_FILTRE[c.cle]];
+      r[c.cle] = {
+        niveau: v.niveaux[c.cle], max: niveauMax(S.perimetre, c.cle), min: filtre ? niveauDuFiltre(M, S, c.cle, filtre) : 1,
+        fixe: colonneDuZoom === c.cle, objet: S.perimetre !== 'csbm' && c.objetHorsCsbm ? c.objetHorsCsbm : c.objet,
+      };
+    }
+    return r;
+  }
+  changerNiveau = (cle, sens) => {
+    const n = this.niveauxColonnes();
+    if (!n || !n[cle]) return;
+    const cible = Math.max(n[cle].min, Math.min(n[cle].max, n[cle].niveau + sens));
+    this.setState({ detail: { ...this.state.detail, [cle]: valeurDeNiveau(cible) }, yOver: {}, hoverNode: null });
+  };
 
   // ---- Couleurs et opacités ----
   palette() {
@@ -657,15 +682,16 @@ export class App extends Component {
     const S = this.state, h = this.enAvant();
     const classe = this.classeEcart(l);
     if (classe) return couleurClasse(classe, this.habillageEcart());
-    // nœud mis en avant : tous ses flux prennent sa couleur
-    // (vue « Pathologies », couleur par grand poste : le flux garde la sienne, l'opacité suffit)
-    if (h && this.relie(l, h) && !(S.perimetre === 'pathologies' && S.colorMode === 'neutre')) return this.nodeColor(this.graph.nodes[h]);
+    // nœud SURVOLÉ : ses flux prennent sa couleur, le temps du survol (version
+    // 0.70.0 : la sélection et le zoom n'agissent que sur l'opacité ; le
+    // réglage Neutre, Amont, Aval s'applique toujours). Vue « Pathologies »,
+    // couleur par grand poste : le flux garde la sienne, l'opacité suffit.
+    const survol = S.hoverNode && this.graph && this.graph.nodes[S.hoverNode] ? S.hoverNode : null;
+    if (survol && h === survol && this.relie(l, survol) && !(S.perimetre === 'pathologies' && S.colorMode === 'neutre')) return this.nodeColor(this.graph.nodes[survol]);
     if (S.colorMode === 'amont') return this.nodeColor(this.graph.nodes[l.a]);
     if (S.colorMode === 'aval') return this.nodeColor(this.graph.nodes[l.b]);
     // vue « Pathologies » : couleur du grand poste du flux (réglage par défaut)
     if (S.perimetre === 'pathologies' && l.grand_poste && this.graph && this.graph.nodes['gp.' + l.grand_poste]) return this.nodeColor(this.graph.nodes['gp.' + l.grand_poste]);
-    // vue filtrée : flux colorés par nœud aval, pour ressortir
-    if (this.graph && this.graph.filtre) return this.nodeColor(this.graph.nodes[l.b]);
     return NEUTRE;
   }
   // Les filtres (financeur, destination, profession) ne sont plus des
@@ -753,8 +779,6 @@ export class App extends Component {
         </div>
         <${BarreOutils} app=${this} filtres=${filtres} />
 
-        <${VoletAffichage} app=${this} />
-        <${VoletFiltres} app=${this} />
 
         <${BandeauPerimetre} bandeau=${bandeau} pathos=${pathos} />
 

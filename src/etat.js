@@ -81,9 +81,33 @@ export const PERIMETRES = ['csbm', 'ondam', 'dcsi', 'pathologies'];
 export function estBlocPathologie(modele, id) {
   return !!(id && modele.PATHOLOGIES && modele.PATHOLOGIES.estNoeud(id));
 }
-export const FILTRES_FINANCEUR = ['secu', 'amc', 'menages'];
+// Filtres (version 0.70.0) : un nœud par colonne, à n'importe quel niveau de
+// son arborescence (« financeur=amo_rg », « offreur=ms », « destination=sal_ide »).
+// Adresses antérieures : « destination=salaires » (famille de destinations)
+// ouvre le filtre sur sa famille, « profession=medecins » le filtre des
+// offreurs sur le nœud qui réunit la profession.
 export const FILTRES_DESTINATION = ['salaires', 'revenus', 'charges', 'biens', 'prelevements'];
 const DETAILS = ['fin', 'off', 'dest'];
+// Niveau de détail d'une colonne dans l'adresse (version 0.70.0) : « detail=fin »
+// (niveau 2, comme avant) ou « detail=fin3,off2 » ; false = 1, true = 2, 3 = 3.
+const lireNiveau = t => { const m = /^(fin|off|dest)([123])?$/.exec(t); return m ? [m[1], m[2] === '3' ? 3 : m[2] === '1' ? false : true] : null; };
+const ecrireNiveau = (k, v) => (v === 3 ? k + '3' : k);
+// Nœuds filtrables de chaque colonne (identifiants connus du modèle).
+function filtreValide(modele, cle, id) {
+  if (!id) return false;
+  const F = modele.FINANCEURS_NIV, N = modele.NIVEAUX;
+  if (cle === 'fin') return modele.FINANCEURS.some(f => f.id === id) || modele.FIN_DETAIL.some(f => f.id === id) || !!(F && F.estNoeud(id) && !F.transparent(id));
+  if (cle === 'dest') return modele.AGG_DEST.some(d => d.id === id) || modele.DESTINATIONS.some(d => d.id === id);
+  return modele.AGG_ACTEURS.some(a => a.id === id) || modele.ACTEURS.some(a => a.id === id && !a.interm) || !!(N && N.estMembre(id)) || modele.SO.some(so => so.postes.includes(id));
+}
+// Profession des adresses antérieures → nœud des offreurs qui la réunit.
+export function offreurDeLaProfession(modele, id) {
+  const p = modele.PROFESSIONS.find(x => x.id === id);
+  if (!p) return null;
+  if (p.actorIds.length === 1) return p.actorIds[0];
+  const familles = [...new Set(p.actorIds.map(a => modele.AGG_ACTEUR_MAP[a]))];
+  return familles.length === 1 && familles[0] ? familles[0] : p.actorIds[0];
+}
 
 // Année dont les montants sont affichés : l'année choisie, sauf dans la vue
 // « Pathologies » quand la cartographie ne la publie pas (dernière année
@@ -106,7 +130,7 @@ export function comparaisonPossible(modele, perimetre, annee, reference) {
 export function etatParDefaut(modele) {
   return {
     year: modele.DEFAULT_YEAR, perimetre: 'csbm', detail: { fin: false, off: false, dest: false },
-    colorMode: 'neutre', theme: 'sobre', activeFin: null, activeGroup: null, profession: '',
+    colorMode: 'neutre', theme: 'sobre', activeFin: null, activeOff: null, activeGroup: null,
     entite: null, panneau: null, isoler: false, detailler: false, modes: false, secteurs: false, intermediaires: false, selection: null, comparer: null, periode: null, parcours: null, etape: 0, integre: false,
   };
 }
@@ -226,17 +250,18 @@ export function lireEtat(chaine, modele, parcours = [], organismes = []) {
   const perimetre = p.get('perimetre');
   if (PERIMETRES.includes(perimetre)) e.perimetre = perimetre;
   const detail = p.get('detail');
-  if (detail) for (const d of detail.split(',')) if (DETAILS.includes(d)) e.detail[d] = true;
+  if (detail) for (const d of detail.split(',')) { const n = lireNiveau(d); if (n) e.detail[n[0]] = n[1]; }
   const couleurs = p.get('couleurs');
   if (COULEURS.includes(couleurs)) e.colorMode = couleurs;
   const style = p.get('style');
   if (STYLES.includes(style)) e.theme = style;
   const fin = p.get('financeur');
-  if (FILTRES_FINANCEUR.includes(fin)) e.activeFin = fin;
-  const dest = p.get('destination');
-  if (FILTRES_DESTINATION.includes(dest)) e.activeGroup = dest;
-  const prof = p.get('profession');
-  if (prof && modele.PROFESSIONS.some(x => x.id === prof)) e.profession = prof;
+  if (filtreValide(modele, 'fin', fin)) e.activeFin = fin;
+  let dest = p.get('destination');
+  if (FILTRES_DESTINATION.includes(dest)) dest = (modele.AGG_DEST.find(x => x.group === dest) || {}).id;
+  if (filtreValide(modele, 'dest', dest)) e.activeGroup = dest;
+  const off = p.get('offreur') || offreurDeLaProfession(modele, p.get('profession'));
+  if (filtreValide(modele, 'off', off)) e.activeOff = off;
   let entite = p.get('entite');
   // bande d'un secteur (chemin par secteur) : zoomée avec « isoler », sinon
   // sélectionnée dans le zoom de son parent
@@ -327,13 +352,13 @@ export function ecrireEtat(e, modele) {
   const p = new URLSearchParams();
   if (e.year !== d.year) p.set('annee', String(e.year));
   if (e.perimetre !== d.perimetre) p.set('perimetre', e.perimetre);
-  const det = DETAILS.filter(k => e.detail && e.detail[k]);
+  const det = DETAILS.filter(k => e.detail && e.detail[k]).map(k => ecrireNiveau(k, e.detail[k]));
   if (det.length) p.set('detail', det.join(','));
   if (e.colorMode !== d.colorMode) p.set('couleurs', e.colorMode);
   if (e.theme !== d.theme) p.set('style', e.theme);
   if (e.activeFin) p.set('financeur', e.activeFin);
+  if (e.activeOff) p.set('offreur', e.activeOff);
   if (e.activeGroup) p.set('destination', e.activeGroup);
-  if (e.profession) p.set('profession', e.profession);
   if (e.entite) p.set('entite', e.entite);
   if (e.isoler && e.entite) p.set('isoler', '1');
   if (e.detailler && e.isoler && e.entite && !e.modes) p.set('detailler', '1');
@@ -352,6 +377,6 @@ export function ecrireEtat(e, modele) {
 
 // Champs de l'état portés par l'adresse.
 export const CHAMPS_ADRESSE = Object.keys({
-  year: 0, perimetre: 0, detail: 0, colorMode: 0, theme: 0, activeFin: 0, activeGroup: 0, profession: 0,
+  year: 0, perimetre: 0, detail: 0, colorMode: 0, theme: 0, activeFin: 0, activeOff: 0, activeGroup: 0,
   entite: 0, panneau: 0, isoler: 0, detailler: 0, modes: 0, secteurs: 0, intermediaires: 0, selection: 0, comparer: 0, periode: 0, parcours: 0, etape: 0, integre: 0,
 });

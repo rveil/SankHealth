@@ -615,7 +615,7 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
   .hf-tuile-info::after { content: ''; position: absolute; inset: -10px; }
   .hf-indicateur { overflow: clip; }
   .hf-root .hf-indicateurs .hf-indicateur, .hf-root .hf-perimetres .hf-indicateur { padding-top: 12px; }
-  .hf-puce, .hf-outil, .hf-etiquette, .hf-reinitialiser { min-height: 44px; }
+  .hf-puce, .hf-outil, .hf-etiquette, .hf-reinitialiser, .hf-segment, .hf-filtre-retirer { min-height: 44px; }
   .hf-annees .hf-puce { min-width: 44px; }
   .hf-zoom .hf-outil { min-width: 44px; min-height: 44px; }
   .hf-fermer.petit { width: 44px; height: 44px; }
@@ -752,6 +752,56 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 .hf-encadre p:last-child { margin-bottom: 0; }
 .hf-encadre-titre { font-weight: 700; }
 
+/* ---- Barre des filtres (version 0.70.0) : un menu par colonne ---- */
+.hf-filtres-barre { display: contents; }
+.hf-filtres-bascule { display: none; gap: 5px; align-items: center; }
+.hf-filtres { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.hf-filtres-libelle { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 700; margin-right: 2px; }
+.hf-filtres-note { font-size: 12px; color: var(--muted); }
+.hf-filtre-menu { position: relative; display: inline-flex; align-items: stretch; }
+.hf-filtre-bouton { display: inline-flex; align-items: center; gap: 5px; max-width: 300px; }
+.hf-filtre-titre { color: var(--muted); font-weight: 600; }
+.hf-filtre-valeur { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.hf-filtre-menu.actif .hf-filtre-bouton { background: var(--accentSoft); border-color: var(--accent); border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.hf-filtre-retirer { font: 700 14px/1 'Public Sans', sans-serif; color: var(--accent); background: var(--accentSoft); border: 1px solid var(--accent); border-left: 0;
+  border-radius: 0 7px 7px 0; padding: 0 8px; cursor: pointer; }
+.hf-filtre-retirer:hover { background: var(--accent); color: var(--chipActiveInk); }
+.hf-filtre-bouton:disabled { opacity: .55; cursor: not-allowed; }
+.hf-filtre-liste { position: absolute; left: 0; top: calc(100% + 4px); z-index: 35; margin: 0; padding: 5px; list-style: none;
+  width: max-content; min-width: 260px; max-width: min(460px, calc(100vw - 32px)); max-height: min(60vh, 460px); overflow: auto;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+.hf-filtre-liste:focus { outline: none; }
+.hf-filtre-liste:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.hf-filtre-groupe { padding: 8px 8px 3px; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.hf-filtre-option { display: flex; align-items: baseline; gap: 12px; padding: 5px 8px; border-radius: 6px; font-size: 12.5px; line-height: 1.35; color: var(--ink); cursor: pointer; }
+.hf-filtre-option.tous { font-weight: 700; border-bottom: 1px solid var(--line); border-radius: 6px 6px 0 0; margin-bottom: 2px; }
+.hf-filtre-option.p1 { font-weight: 700; }
+.hf-filtre-option.p2 { padding-left: 22px; }
+.hf-filtre-option.p3 { padding-left: 38px; font-size: 12px; }
+.hf-filtre-option.actif { background: var(--bg2); box-shadow: inset 2px 0 0 var(--accent); }
+.hf-filtre-option[aria-selected="true"] { color: var(--accent); }
+.hf-filtre-option[aria-selected="true"] .hf-filtre-lib::before { content: '✓ '; }
+.hf-filtre-lib { flex: 1 1 auto; }
+.hf-filtre-montant { flex: none; color: var(--muted); font-size: 11.5px; }
+
+/* ---- Couleurs et style : barre en haut à droite du cadre du diagramme ---- */
+/* le cadre réunit la barre (au-dessus, à droite) et le dessin, qui prend la place restante */
+.hf-cadre { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; background: var(--bg); }
+.hf-reglages-dessin { flex: none; align-self: flex-end; display: flex; align-items: center; gap: 6px; margin: 5px 10px 0;
+  padding: 2px; background: var(--panel); border: 1px solid var(--line); border-radius: 9px; }
+.hf-segments { display: inline-flex; align-items: center; gap: 2px; }
+.hf-segments-titre { font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 700; padding: 0 5px 0 4px; }
+.hf-segment { font: 600 11.5px 'Public Sans', sans-serif; color: var(--ink); background: transparent; border: 1px solid transparent; border-radius: 6px; padding: 3px 8px; cursor: pointer; }
+.hf-segment:hover { border-color: var(--line); }
+.hf-segment[aria-checked="true"], .hf-segment[aria-pressed="true"] { background: var(--chipActive); border-color: var(--chipActiveBd); color: var(--chipActiveInk); }
+.hf-bascule-style { border-left: 1px solid var(--line); border-radius: 6px; }
+.hf-niveau-bouton:focus { outline: none; }
+.hf-niveau-bouton:focus-visible circle { stroke-width: 2.4; }
+
+/* ---- Comparaison d'années : dans la tuile Année ---- */
+.hf-comparer { display: flex; align-items: center; gap: 6px; margin-top: 3px; font-size: 11px; color: var(--muted); font-weight: 600; }
+.hf-comparer .hf-select { padding: 2px 6px; font-size: 11.5px; }
+
 /* ---- Tablette ---- */
 @media (max-width: 1100px) {
   .hf-entete { padding: 10px 16px; }
@@ -784,6 +834,23 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
   .hf-indicateurs > .hf-indicateur { flex: 1 1 40%; }
   .hf-indicateurs > .hf-indicateur:nth-child(2) { padding-left: 16px; }
   .hf-outils-fin { margin-left: 0; }
+  /* filtres : repliés derrière « Filtres (n) » */
+  .hf-filtres-bascule { display: inline-flex; }
+  .hf-filtres-barre:not(.ouverte) .hf-filtres { display: none; }
+  .hf-filtres { order: 10; flex: 1 1 100%; min-width: 0; max-width: 100%; box-sizing: border-box; flex-direction: column; align-items: stretch; }
+  .hf-filtres-libelle { display: none; }
+  .hf-filtre-menu { display: flex; min-width: 0; max-width: 100%; }
+  .hf-filtre-bouton { min-width: 0; }
+  .hf-filtre-bouton { flex: 1 1 auto; max-width: none; min-height: 44px; text-align: left; }
+  .hf-filtre-titre { flex: none; white-space: nowrap; }
+  .hf-filtre-valeur { flex: 1 1 auto; }
+  .hf-filtre-retirer { min-width: 44px; }
+  .hf-filtre-menu { position: static; }
+  .hf-filtre-liste { left: 16px; right: 16px; width: auto; max-width: none; z-index: 60; }
+  .hf-filtre-option { padding-top: 9px; padding-bottom: 9px; }
+  .hf-reglages-dessin { margin: 4px 8px 0; }
+  .hf-segment { padding: 6px 7px; min-height: 32px; }
+  .hf-segments-titre { display: none; }
   /* menu « Partager » : sur la largeur de la barre d'outils */
   .hf-outils { position: relative; }
   .hf-menu { position: static; }
