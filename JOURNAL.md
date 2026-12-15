@@ -2,6 +2,11 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.70.1 — 15 décembre 2026
+
+- **Correctif** : dans la barre d’outils, le libellé des menus de filtres (« Financeurs », « Offreurs de soins », « Destinations ») ne passe plus à la ligne quand on choisit un bloc au nom long ; ce nom est abrégé par des points de suspension, et s’affiche en entier au survol et pour les lecteurs d’écran.
+- **À valider par l’auteur** : avec trois noms longs à la fois, la barre passe sur deux lignes à 1440 px (les libellés restent sur une ligne).
+
 ## 0.70.0 — 15 décembre 2026
 
 Refonte des filtres et de l’affichage (demande de l’auteur).
