@@ -4,7 +4,7 @@
 //   - sélection : un premier clic (ou Entrée) sur un bloc le met en avant avec
 //     ses flux, et sa fiche s'affiche ; hors zoom, le bloc sélectionné est
 //     « entite » ; dans un zoom, c'est « selection ». Un filtre (financeur,
-//     destination, profession) sélectionne aussi un bloc : sa fiche s'affiche
+//     offreur, destination) sélectionne aussi un bloc : sa fiche s'affiche
 //     quand aucun bloc n'est choisi ;
 //   - zoom : un second clic sur le bloc sélectionné, un double-clic ou
 //     « Zoomer » n'affichent que ses flux (« isoler ») et, toujours, ses
@@ -29,6 +29,7 @@
 // Chaque fonction renvoie les champs de l'état à changer. Module sans
 // dépendance au navigateur (testé par node --test).
 
+import { filtreDe } from './niveaux-colonnes.js';
 import { estMembre, estMode, estIntermediaire, estSousFinanceur, detaillable, modesPossibles, estBandeSecteur, secteursPossibles, secteursActifs } from './etat.js';
 import { intermediairesPossibles } from './vue.js';
 
@@ -142,35 +143,27 @@ export const blocSelectionne = etat => (etat.isoler ? etat.selection || null : e
 // sinon l'entité.
 export const idFiche = etat => (etat.isoler && etat.selection ? etat.selection : etat.entite);
 
-// Blocs que les filtres sélectionnent : financeur, famille de destinations,
-// profession (son offreur, ou la famille qui réunit ses offreurs).
+// Blocs que les filtres sélectionnent (version 0.70.0) : le nœud choisi dans
+// chaque colonne (financeur, offreur ou poste, destination).
 export function blocsDesFiltres(modele, etat) {
   // vue « Pathologies » : pas de filtre
-  if (etat.perimetre === 'pathologies') return { fin: null, dest: null, prof: null };
-  const fin = etat.perimetre !== 'ondam' && etat.activeFin ? etat.activeFin : null;
-  const d = etat.perimetre === 'csbm' && etat.activeGroup ? modele.AGG_DEST.find(x => x.group === etat.activeGroup) : null;
-  const p = etat.perimetre !== 'ondam' && etat.profession ? modele.PROFESSIONS.find(x => x.id === etat.profession) : null;
-  let prof = null;
-  if (p && p.actorIds.length === 1) prof = p.actorIds[0];
-  else if (p && modele.NIVEAUX) {
-    const parents = new Set(p.actorIds.map(a => modele.NIVEAUX.parentDe(a, true)));
-    if (parents.size === 1) prof = [...parents][0] || null;
-  }
-  return { fin, dest: d ? d.id : null, prof };
+  if (etat.perimetre === 'pathologies') return { fin: null, off: null, dest: null };
+  return { fin: filtreDe(modele, etat, 'fin'), off: filtreDe(modele, etat, 'off'), dest: filtreDe(modele, etat, 'dest') };
 }
 
 // Bloc d'un filtre dont la fiche s'affiche, faute de bloc choisi : celui du
-// dernier filtre changé, sinon financeur, profession, destination.
-// { cle: 'fin' | 'dest' | 'prof', id } ou null.
+// dernier filtre changé, sinon financeur, offreur, destination.
+// { cle: 'fin' | 'off' | 'dest', id } ou null.
 export function blocDesFiltres(modele, etat, dernier) {
   const b = blocsDesFiltres(modele, etat);
   if (dernier && b[dernier]) return { cle: dernier, id: b[dernier] };
-  for (const cle of ['fin', 'prof', 'dest']) if (b[cle]) return { cle, id: b[cle] };
+  for (const cle of ['fin', 'off', 'dest']) if (b[cle]) return { cle, id: b[cle] };
   return null;
 }
 
-// Retirer le filtre d'un bloc (croix de sa fiche).
-export const RETRAIT_FILTRE = { fin: { activeFin: null }, dest: { activeGroup: null }, prof: { profession: '' } };
+// Retirer le filtre d'un bloc (croix de sa fiche, étiquette du filtre).
+export const RETRAIT_FILTRE = { fin: { activeFin: null }, off: { activeOff: null }, dest: { activeGroup: null } };
+export const SANS_FILTRES = { activeFin: null, activeOff: null, activeGroup: null };
 
 // Le bloc est-il celui du zoom affiché ?
 export const dejaZoome = (etat, id) => !!(etat.isoler && etat.entite && etat.entite === id);

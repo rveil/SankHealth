@@ -35,7 +35,8 @@ try {
     await page.goto(adresse);
     await page.waitForSelector('[data-noeud]');
     if (style === 'editorial') {
-      await page.getByRole('button', { name: /^Affichage/ }).click().catch(() => {});
+      // volet « Affichage » jusqu'à la version 0.69.0 (absent ensuite)
+      await page.getByRole('button', { name: /^Affichage/ }).click({ timeout: 2000 }).catch(() => {});
       await page.getByRole('button', { name: 'Éditorial', exact: true }).click();
     }
     for (const tuile of TUILES) {

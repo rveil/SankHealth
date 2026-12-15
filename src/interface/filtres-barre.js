@@ -1,0 +1,156 @@
+// Filtres (version 0.70.0) : un menu par colonne (« Financeurs », « Offreurs
+// de soins » ou « Postes », « Destinations »), qui propose l'arborescence
+// complète de la colonne (src/arborescences.js, mêmes arbres que les fenêtres
+// « i » et « Explorer ») ; on choisit un nœud, à n'importe quel niveau, ou
+// « Tous ». Section « Filtrer » de la barre d'outils, toujours visible sur
+// ordinateur et tablette ; au téléphone, repliée derrière « Filtres (n) ».
+// Le même menu sert au choix des couleurs des flux (src/interface/reglages-dessin.js).
+//
+// Menu : bouton qui ouvre une liste d'options (role="listbox"), arborescence
+// indentée ; flèches, Origine, Fin, Entrée, Échap, recherche par frappe (les
+// premières lettres d'un libellé).
+
+import { Component } from 'preact';
+import { html } from './html.js';
+import { fmt } from '../format.js';
+import { filtrePossible, CHAMP_FILTRE, COLONNES_NIVEAUX } from '../niveaux-colonnes.js';
+import { contenuColonne } from '../arborescences.js';
+import { libelleNoeudFiltre } from '../vue.js';
+
+// Libellé du menu d'une colonne dans le périmètre.
+export const titreFiltre = (cle, perimetre) => {
+  const c = COLONNES_NIVEAUX.find(x => x.cle === cle);
+  return perimetre !== 'csbm' && c.titreHorsCsbm ? c.titreHorsCsbm : c.titre;
+};
+
+// Options d'un menu : [{ id, libelle, montant, profondeur, parent, groupe }], « Tous » en tête.
+export function optionsDuFiltre(modele, etat, cle) {
+  const c = COLONNES_NIVEAUX.find(x => x.cle === cle);
+  const a = contenuColonne(modele, { year: etat.year, perimetre: etat.perimetre }, c.colonne) || { groupes: [] };
+  const opts = [{ id: '', libelle: 'Tous', profondeur: 0 }];
+  const ajouter = (n, p, parent, groupe) => {
+    if (!n.etat) return;
+    opts.push({ id: n.id, libelle: n.libelle, montant: n.montant, profondeur: p, parent, groupe });
+    for (const x of n.enfants) ajouter(x, p + 1, n.libelle, groupe);
+  };
+  for (const g of a.groupes) for (const n of g.noeuds) ajouter(n, 1, null, g.titre);
+  return opts;
+}
+
+const sansAccents = t => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+
+export class MenuFiltre extends Component {
+  constructor(props) {
+    super(props);
+    this.state = { ouvert: false, actif: 0 };
+    this.frappe = ''; this.dernierFrappe = 0;
+    this.refBouton = null; this.refListe = null;
+  }
+  componentDidUpdate(_, avant) {
+    if (this.state.ouvert && !avant.ouvert && this.refListe) {
+      this.refListe.focus();
+      this.defiler();
+    }
+    if (this.state.ouvert && avant.ouvert && avant.actif !== this.state.actif) this.defiler();
+  }
+  componentWillUnmount() { document.removeEventListener('pointerdown', this.dehors, true); }
+  defiler() {
+    const el = this.refListe && this.refListe.querySelector(`[data-index="${this.state.actif}"]`);
+    if (el && el.scrollIntoView) el.scrollIntoView({ block: 'nearest' });
+  }
+  dehors = e => { if (this.racine && !this.racine.contains(e.target)) this.fermer(false); };
+  ouvrir = () => {
+    const opts = this.options();
+    const i = Math.max(0, opts.findIndex(o => o.id === (this.props.valeur || '')));
+    this.setState({ ouvert: true, actif: i });
+    document.addEventListener('pointerdown', this.dehors, true);
+  };
+  fermer = (rendreFocus = true) => {
+    document.removeEventListener('pointerdown', this.dehors, true);
+    this.setState({ ouvert: false });
+    if (rendreFocus && this.refBouton) this.refBouton.focus();
+  };
+  // options : celles du menu (prop « options », menu « Flux » des couleurs), sinon l'arborescence de la colonne
+  options() { return this.props.options || optionsDuFiltre(this.props.app.props.modele, this.props.app.state, this.props.cle); }
+  choisir = o => { this.fermer(); this.props.choisir(o.id || null); };
+  clavier = e => {
+    // les touches du menu ne servent pas aux raccourcis de la page (« p », « / », flèches de la démo)
+    if (e.key !== 'Tab') e.stopPropagation();
+    const opts = this.options(), n = opts.length;
+    const aller = i => { e.preventDefault(); this.setState({ actif: Math.max(0, Math.min(n - 1, i)) }); };
+    if (e.key === 'ArrowDown') return aller(this.state.actif + 1);
+    if (e.key === 'ArrowUp') return aller(this.state.actif - 1);
+    if (e.key === 'Home') return aller(0);
+    if (e.key === 'End') return aller(n - 1);
+    if (e.key === 'PageDown') return aller(this.state.actif + 10);
+    if (e.key === 'PageUp') return aller(this.state.actif - 10);
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); return this.choisir(opts[this.state.actif]); }
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); return this.fermer(); }
+    if (e.key === 'Tab') return this.fermer(false);
+    // recherche par frappe : début d'un libellé (sans accents), à partir de l'option suivante
+    if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      const t = Date.now();
+      this.frappe = (t - this.dernierFrappe > 700 ? '' : this.frappe) + sansAccents(e.key);
+      this.dernierFrappe = t;
+      const depart = this.frappe.length === 1 ? this.state.actif + 1 : this.state.actif;
+      for (let k = 0; k < n; k++) {
+        const i = (depart + k) % n;
+        if (sansAccents(opts[i].libelle).startsWith(this.frappe)) return aller(i);
+      }
+    }
+  };
+  render({ app, cle, valeur, titre, inactif, raison, options, retirable = true, aide }) {
+    const id = 'hf-filtre-' + cle;
+    const opts = this.state.ouvert ? this.options() : null;
+    const choisi = options ? (options.find(o => o.id === (valeur || '')) || options[0]).libelle : valeur ? libelleNoeudFiltre(app.props.modele, valeur) : 'Tous';
+    let groupe = null;
+    return html`<div class=${'hf-filtre-menu' + (valeur && retirable ? ' actif' : '')} data-filtre=${cle} ref=${r => { this.racine = r; }}>
+      <button type="button" class="hf-outil hf-filtre-bouton" id=${id + '-bouton'} ref=${r => { this.refBouton = r; }}
+        aria-haspopup="listbox" aria-expanded=${this.state.ouvert ? 'true' : 'false'} aria-controls=${id + '-liste'}
+        disabled=${!!inactif} title=${inactif ? raison : aide || `Filtrer : ${titre}`}
+        onClick=${() => (this.state.ouvert ? this.fermer() : this.ouvrir())}>
+        <span class="hf-filtre-titre">${titre}</span><span class="hf-invisible"> : </span>
+        <span class="hf-filtre-valeur">${inactif ? '—' : choisi}</span> <span aria-hidden="true">▾</span>
+      </button>
+      ${valeur && !inactif && retirable ? html`<button type="button" class="hf-filtre-retirer" aria-label=${`Retirer le filtre ${titre} : ${choisi}`} title="Retirer ce filtre"
+        onClick=${() => this.props.choisir(null)}>×</button>` : null}
+      ${opts ? html`<ul class="hf-filtre-liste" id=${id + '-liste'} role="listbox" tabindex="0" aria-label=${titre}
+          aria-activedescendant=${`${id}-o${this.state.actif}`} ref=${r => { this.refListe = r; }} onKeyDown=${this.clavier}>
+        ${opts.map((o, i) => {
+          const entete = o.groupe && o.groupe !== groupe ? (groupe = o.groupe) : null;
+          return html`${entete ? html`<li role="presentation" class="hf-filtre-groupe" key=${'g' + i}>${entete}</li>` : null}
+          <li role="option" key=${o.id || 'tous'} id=${`${id}-o${i}`} data-index=${i} data-option=${o.id}
+            aria-selected=${(valeur || '') === o.id ? 'true' : 'false'}
+            class=${'hf-filtre-option' + (i === this.state.actif ? ' actif' : '') + (o.profondeur ? ' p' + Math.min(o.profondeur, 3) : ' tous')}
+            onPointerMove=${() => this.state.actif !== i && this.setState({ actif: i })} onClick=${() => this.choisir(o)}>
+            <span class="hf-filtre-lib">${o.libelle}${o.parent ? html`<span class="hf-invisible">, dans « ${o.parent} »</span>` : null}</span>
+            ${o.montant != null ? html`<span class="hf-filtre-montant hf-num">${fmt(o.montant)}</span>` : null}
+          </li>`;
+        })}
+      </ul>` : null}
+    </div>`;
+  }
+}
+
+// Section « Filtrer » de la barre d'outils (version 0.70.0) : trois menus,
+// chacun avec la croix de son filtre. Au téléphone, repliée
+// derrière « Filtres (n) » (bouton de la barre d'outils, src/interface/outils.js).
+export function nombreDeFiltres(filtres) {
+  return filtres ? [filtres.financeur, filtres.offreur, filtres.destination].filter(Boolean).length : 0;
+}
+export function SectionFiltrer({ app, filtres }) {
+  const S = app.state;
+  const pathos = S.perimetre === 'pathologies';
+  const valeurs = { fin: filtres && filtres.financeur, off: filtres && filtres.offreur, dest: filtres && filtres.destination };
+  const raisons = {
+    fin: S.perimetre === 'ondam' ? 'Sans objet en ONDAM : un seul financeur, l’Assurance Maladie' : 'Sans objet dans ce périmètre',
+    off: 'Sans objet dans ce périmètre', dest: 'Les destinations ne sont décrites que pour la CSBM',
+  };
+  return html`<div class=${'hf-outils-section hf-section-filtrer' + (S.filtresOuverts ? ' ouverte' : '')} id="hf-filtres" role="group" aria-labelledby="hf-titre-filtrer">
+    <span class="hf-section-titre" id="hf-titre-filtrer">Filtrer</span>
+    ${pathos ? html`<span class="hf-filtres-note">Pas de filtre dans la vue « Pathologies » : zoomez sur un bloc.</span>`
+      : html`${COLONNES_NIVEAUX.map(c => html`<${MenuFiltre} key=${c.cle} app=${app} cle=${c.cle} valeur=${valeurs[c.cle]} titre=${titreFiltre(c.cle, S.perimetre)}
+          inactif=${!filtrePossible(S.perimetre, c.cle)} raison=${raisons[c.cle]} choisir=${id => app.filtrer(c.cle, { [CHAMP_FILTRE[c.cle]]: id })} />`)}
+`}
+  </div>`;
+}

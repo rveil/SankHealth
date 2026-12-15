@@ -98,8 +98,8 @@ test('filtres, adresse, zoom et Échap depuis la vue détaillée', () => {
   assert.deepEqual(ids(gs, 0).sort(), ['amo_msa', 'amo_rg', 'amo_rs', 'etat']);
   const gc = vue({ fin: true }, { activeFin: 'amc' }).graphe;
   assert.deepEqual(ids(gc, 0).sort(), ['amc_ea', 'amc_ip', 'amc_mutuelles']);
-  // filtre profession : les catégories de l'offreur
-  const gp = vue({ off: true }, { profession: 'transporteurs' }).graphe;
+  // filtre d'un offreur (version 0.70.0 ; « profession » auparavant) : ses catégories, au niveau du nœud filtré
+  const gp = vue({ off: false }, { activeOff: 'transports' }).graphe;
   assert.deepEqual(ids(gp, 1).sort(), ['ambulances_vsl', 'taxis']);
   // adresse : un bloc de la vue détaillée est sélectionné sans zoom ; la colonne est détaillée d'office
   const rt = q => ecrireEtat(lireEtat(q, modele), modele);

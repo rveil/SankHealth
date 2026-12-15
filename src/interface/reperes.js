@@ -9,14 +9,23 @@
 // Volets et menus : identifiant → champ de l'état de l'application. La fiche
 // est dépliée (tablette et téléphone, où elle est sinon repliée en bas)
 // quand la commande s'y trouve.
-export const OUVERTURES = { affichage: 'voletAffichage', filtres: 'voletFiltres', partager: 'menuPartager', fiche: 'ficheDepliee' };
+// Version 0.70.0 : plus de volet « Affichage » ; au téléphone seulement, la
+// section « Filtrer » est repliée derrière « Filtres (n) », la section
+// « Apparence » derrière « Apparence ».
+export const OUVERTURES = { filtres: 'filtresOuverts', reglages: 'reglagesOuverts', partager: 'menuPartager', fiche: 'ficheDepliee' };
 // Le menu « Partager » s'ouvre sur la carte de lecture : la démo ne l'ouvre pas, elle désigne son bouton.
 
 export const REPERES = {
   annees: { sel: '.hf-annees .hf-puces' },
-  'couleur-amont': { dans: '#hf-affichage', bouton: 'Amont', ouvre: 'affichage' },
-  'couleur-aval': { dans: '#hf-affichage', bouton: 'Aval', ouvre: 'affichage' },
-  'filtre-menages': { dans: '#hf-filtres', bouton: 'Ménages', ouvre: 'filtres' },
+  // menu « Flux » de la section « Couleurs » (version 0.70.0)
+  'couleur-amont': { sel: '[data-filtre="flux"] .hf-filtre-bouton', ouvre: 'reglages' },
+  'couleur-aval': { sel: '[data-filtre="flux"] .hf-filtre-bouton', ouvre: 'reglages' },
+  // menus des filtres (version 0.70.0), repliés au téléphone
+  'filtre-financeurs': { sel: '[data-filtre="fin"] .hf-filtre-bouton', ouvre: 'filtres' },
+  'filtre-offreurs': { sel: '[data-filtre="off"] .hf-filtre-bouton', ouvre: 'filtres' },
+  // titres-bascules des colonnes (version 0.70.0)
+  'detail-financeurs': { sel: '[data-bascule="fin"][role="button"]' },
+  'detail-offreurs': { sel: '[data-bascule="off"][role="button"]' },
   'perimetre-ondam': { dans: '.hf-perimetres', bouton: 'ONDAM' },
   'perimetre-pathologies': { dans: '.hf-perimetres', bouton: 'Pathologies' },
   'explorer-recherche': { sel: '#hf-recherche-champ' },
@@ -26,14 +35,16 @@ export const REPERES = {
   'entete-modes': { sel: '[data-entete="modes"]' },
   // le bandeau entier : sur un écran étroit, le montant passe sous le fil d'Ariane
   ariane: { sel: '.hf-entite' },
-  comparer: { sel: '#hf-comparer', ouvre: 'affichage' },
-  partager: { sel: '.hf-menu-bouton' },
+  comparer: { sel: '#hf-comparer' },
+  // menu « Exporter » (« Partager » jusqu'à la version 0.69.0) ; au téléphone, le bouton « Exporter » de la barre
+  partager: { sel: '.hf-menu-bouton, .hf-bascule-exporter' },
   // parcours des fonctionnalités (version 0.56.0)
   'explorer-bouton': { sel: '.hf-explorer-bouton' },
   'demo-bouton': { sel: '.hf-demo-bouton' },
   'thematiques-bouton': { sel: '.hf-thematiques-bouton' },
   croissance: { sel: '.hf-panneau [data-bloc="croissance"] .hf-periode', ouvre: 'fiche' },
-  tableau: { dans: '.hf-outils', bouton: 'Tableau des flux' },
+  // tableau des flux : entrée du menu « Exporter » (version 0.70.0)
+  tableau: { sel: '.hf-menu-bouton, .hf-bascule-exporter' },
   'info-reste': { sel: '[data-tuile="reste_a_charge"]' },
 };
 
@@ -54,7 +65,8 @@ export function trouver(cible, racine = document) {
   const r = reperePour(cible);
   if (!r) return null;
   let el = null;
-  if (r.sel) el = racine.querySelector(r.sel);
+  // premier élément affiché (un sélecteur peut viser la commande de l'ordinateur et celle du téléphone)
+  if (r.sel) el = [...racine.querySelectorAll(r.sel)].find(e => e.getClientRects().length > 0) || null;
   else {
     const zone = racine.querySelector(r.dans);
     if (zone) el = [...zone.querySelectorAll('button')].find(b => b.textContent.replace(/\s+/g, ' ').trim() === r.bouton) || null;

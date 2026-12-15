@@ -1,8 +1,10 @@
 // Alternative textuelle du diagramme : tableau des flux de la vue affichée
-// (origine, destination, montant, statut).
+// (origine, destination, montant, statut). Depuis la version 0.70.0, il
+// s'affiche dans le cadre du diagramme, à la place du dessin (menu
+// « Exporter », « Voir le tableau des flux » ; Échap ou « Revenir au
+// diagramme » pour sortir ; adresse inchangée : « panneau=tableau »).
 
 import { html } from './html.js';
-import { Fenetre } from './fenetre.js';
 import { fmt, fmtPrecis, fmtEcart, pctEcart } from '../format.js';
 import { LIBELLES_STATUT } from '../statut.js';
 import { elementsAffiches } from '../export-csv.js';
@@ -12,7 +14,7 @@ import { classeDuFlux } from '../differentiel.js';
 // Croissance d'un flux par rapport à celle du total, en toutes lettres (doublon de la couleur du diagramme).
 const SENS = { plus: 'Plus vite', moins: 'Moins vite', comme: 'Comme l’ensemble', aval: 'Aval : écart mécanique' };
 
-export function TableauFlux({ app, fermer }) {
+export function TableauFlux({ app }) {
   const g = app.graph, S = app.state, M = app.props.modele;
   if (!g) return null;
   const perim = M.PERIMETRES[S.perimetre];
@@ -25,14 +27,14 @@ export function TableauFlux({ app, fermer }) {
   const montant = v => (Math.abs(v) < 0.1 ? fmtPrecis(v) : fmt(v));
   const c = app.comparaison;
   const ecart = l => { const e = c && c.liens[l.a + '>' + l.b]; return e ? fmtEcart(e.ecart) + (e.pct != null ? ' (' + pctEcart(e.pct) + ')' : '') : '—'; };
-  return html`<${Fenetre} titreId="hf-tableau-titre" classe="large" fermer=${fermer}>
+  return html`<section class="hf-tableau-vue" id="hf-tableau-vue" aria-labelledby="hf-tableau-titre" tabindex="-1">
     <div class="tete">
       <div class="tete-ligne">
         <div>
           <div class="nature"><span class="type">Alternative textuelle du diagramme</span></div>
           <h2 id="hf-tableau-titre">Flux · ${titreVue}</h2>
         </div>
-        <button type="button" class="hf-fermer" data-focus-initial onClick=${fermer} aria-label="Fermer le tableau">×</button>
+        <button type="button" class="hf-outil hf-retour-diagramme" onClick=${app.fermer}>Revenir au diagramme</button>
       </div>
     </div>
     <div class="corps">
@@ -53,6 +55,6 @@ export function TableauFlux({ app, fermer }) {
         </table>
       </div>
     </div>
-  <//>`;
+  </section>`;
 }
 

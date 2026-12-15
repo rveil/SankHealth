@@ -1,5 +1,5 @@
-// Vues filtrées : flux qui passent par un ensemble de nœuds (financeur,
-// destination, profession, entité isolée).
+// Vues filtrées : flux qui passent par un ensemble de nœuds (nœud choisi dans
+// une colonne : financeur, offreur ou poste, destination ; entité isolée).
 //
 // L'emploi des ressources n'est pas traçable par financeur : un offreur reçoit
 // des euros de plusieurs financeurs et les emploie sans les distinguer. Le
@@ -123,25 +123,11 @@ function vide(g) {
   return { nodes: {}, links: [], year: g.year, total: 0, totalPerimetre: g.total, filtre: true };
 }
 
-// Contraintes de la vue à partir des réglages.
-//   financeur : id du filtre (secu, amc, menages) — en vue détaillée des
-//               financeurs, « secu » couvre ses composantes ;
-//   famille   : famille de destinations (salaires, revenus…) ;
-//   offreurs  : identifiants d'offreurs (profession), qui couvrent leurs membres ;
-//   entite    : nœud isolé, ou liste des nœuds qui le représentent (ses
-//               descendants quand il est détaillé).
-export function contraintesDeLaVue(g, modele, { financeur, famille, offreurs, entite }) {
-  const cs = [];
-  const nodes = Object.values(g.nodes);
-  if (financeur) {
-    // un financeur couvre ses composantes (financeurs détaillés, niveaux de financeurs.js)
-    const F = modele.FINANCEURS_NIV;
-    const ok = id => id === financeur || (financeur === 'secu' && !!modele.SECU_SET[id]) || !!(F && F.racineDe(id) === financeur);
-    cs.push(new Set(nodes.filter(n => n.kind === 'financeur' && ok(n.id)).map(n => n.id)));
-  }
-  if (famille) cs.push(new Set(nodes.filter(n => n.kind === 'dest' && n.group === famille).map(n => n.id)));
-  // un offreur remplacé par ses membres (niveau 2) : ses membres
-  if (offreurs && offreurs.length) cs.push(new Set(nodes.filter(n => offreurs.includes(n.id) || offreurs.includes(n.membreDe)).map(n => n.id)));
+// Contraintes de la vue : filtres de colonnes (listes de nœuds du graphe
+// couverts par le nœud choisi, src/niveaux-colonnes.js) et entité isolée
+// (nœud, ou liste des nœuds qui le représentent).
+export function contraintesDeLaVue(g, { filtres = [], entite }) {
+  const cs = filtres.map(ids => new Set(ids.filter(id => g.nodes[id])));
   const entites = entite ? [].concat(entite).filter(id => g.nodes[id]) : [];
   if (entites.length) cs.push(new Set(entites));
   // une contrainte vide rend la vue vide : on la garde pour le signaler

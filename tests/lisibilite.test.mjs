@@ -117,7 +117,7 @@ test('clavier : Échap dans « Partager » rend le focus au bouton, Échap quitt
   if (!env) return;
   try {
     const { page, contexte } = await ouvrir(env, { viewport: { width: 1440, height: 900 }, volet: 'replie' });
-    const partager = page.getByRole('button', { name: 'Partager', exact: true });
+    const partager = page.getByRole('button', { name: 'Exporter', exact: true });
     await partager.focus(); await page.keyboard.press('Enter');
     await page.keyboard.press('Tab');
     assert.equal(await partager.getAttribute('aria-expanded'), 'true');
@@ -218,7 +218,7 @@ test('impression de la vue : textes de 6,5 pt au moins (7,9 pt dans le PDF)', { 
     for (const opts of [TAILLES[0][1], TELEPHONE]) {
       const { page, contexte } = await ouvrir(env, { ...opts, volet: 'replie' });
       await page.evaluate(() => { window.print = () => {}; });
-      await page.getByRole('button', { name: 'Partager', exact: true }).click();
+            await page.getByRole('button', { name: 'Exporter', exact: true }).click();
       await page.getByRole('button', { name: 'Imprimer la vue' }).click();
       // largeur de la zone imprimable (A4 paysage, marges de 12 mm : 273 mm)
       await page.setViewportSize({ width: 1032, height: 900 });

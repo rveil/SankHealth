@@ -35,7 +35,7 @@ export const COLONNES = [
 export const colonneDuPanneau = panneau => COLONNES.find(c => c.panneau === panneau) || null;
 
 // Champs d'état remis à zéro à l'ouverture d'un bloc : filtres, sélection.
-const SANS_FILTRE = { activeFin: null, activeGroup: null, profession: '' };
+const SANS_FILTRE = { activeFin: null, activeOff: null, activeGroup: null };
 
 // Nœud de la fenêtre : { id, libelle, montant, etat (null : non cliquable),
 // enfants, decoupage (libellé du détail des enfants), info, niveaux, membre

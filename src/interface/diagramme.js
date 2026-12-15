@@ -291,7 +291,9 @@ export function rendreDiagramme(app) {
     : { 1: S.perimetre === 'csbm' ? ['OFFREURS DE SOINS', 'OFFREURS'] : ['POSTES DE DÉPENSES', 'POSTES'] };
   const texteTitre = c => (FORMES_TITRE[c] || [capT[c]]).find((f, i, l) => i === l.length - 1 || g.colX(c) + largeurTitre(f) + INFO + 8 <= xSuivant(c));
   const titresAffiches = Object.fromEntries(capCols.map(c => [c, capT[c] ? texteTitre(c) : capT[c]]));
-  const titres = capCols.map(c => cap('cap' + c, g.colX(c), 'start', titresAffiches[c]));
+  // titres simples : colonnes sans bascule (vue « Pathologies », ou si l'application n'en fournit pas)
+  const avecBascule = c => !pathos && !!(app.basculesColonnes && app.basculesColonnes() && { 0: 1, 1: 1, 3: 1 }[c]);
+  const titres = capCols.filter(c => !avecBascule(c)).map(c => cap('cap' + c, g.colX(c), 'start', titresAffiches[c]));
   if (isOndam) titres.push(cap('capO', g.colX(1) + 170, 'start', 'SOUS-OBJECTIFS ONDAM'));
   // Boutons « i » (version 0.24.0), à droite du titre de chaque colonne : ils
   // ouvrent sa fenêtre (arborescence de la colonne, ou blocs qui rendent actif
@@ -323,23 +325,73 @@ export function rendreDiagramme(app) {
     intermediaires: 'Comment afficher les intermédiaires',
   };
   const COLONNE_DU_TITRE = { 0: 'financeurs', 1: 'offreurs', 3: 'destinations' };
-  if (!pathos) capCols.forEach(c => { if (capT[c]) info(COLONNE_DU_TITRE[c], g.colX(c) + largeurTitre(titresAffiches[c]) + 2, LIBELLES_INFO[COLONNE_DU_TITRE[c]]); });
+  // Titres-bascules (version 0.70.0) : le titre des colonnes Financeurs,
+  // Offreurs de soins (ou Postes) et Destinations est un bouton qui détaille la
+  // colonne d'un niveau par rapport à la vue (vue d'ensemble, zoom, vue
+  // filtrée) ; second clic : retour. Chevron › au repos, ⌄ enfoncé, et la
+  // titre simple sans niveau plus fin. Le « i » suit (version 0.70.0 : sans mention, le chevron suffit).
+  const bascules = !pathos && app.basculesColonnes ? app.basculesColonnes() : null;
+  const CLE_DU_TITRE = { 0: 'fin', 1: 'off', 3: 'dest' };
+  const OBJETS = { fin: 'les financeurs', off: S.perimetre === 'csbm' ? 'les offreurs de soins' : 'les postes', dest: 'les destinations' };
+  const OBJETS_DE = { fin: 'des financeurs', off: S.perimetre === 'csbm' ? 'des offreurs de soins' : 'des postes', dest: 'des destinations' };
+  // fin de chaque titre et de son « i » (les en-têtes des colonnes optionnelles commencent après)
+  const finTitre = {};
+  const pillules = [];
+  if (!pathos) capCols.forEach(c => {
+    if (!capT[c]) return;
+    const cle = CLE_DU_TITRE[c], b = bascules && bascules[cle];
+    // pas de niveau plus fin dans la vue : titre simple, non cliquable
+    if (!b || !b.possible) {
+      if (b) pillules.push({ x: g.colX(c), el: cap('cap' + c, g.colX(c), 'start', titresAffiches[c]) });
+      info(COLONNE_DU_TITRE[c], g.colX(c) + largeurTitre(titresAffiches[c]) + 2, LIBELLES_INFO[COLONNE_DU_TITRE[c]]);
+      finTitre[c] = g.colX(c) + largeurTitre(titresAffiches[c]) + 22 * F;
+      return;
+    }
+    const texte = titresAffiches[c] + (b.detaille ? ' \u2304' : ' \u203a');
+    const x = g.colX(c), w = largeurTitre(texte) + 12, grise = false, enfonce = b.detaille;
+    const libelle = enfonce ? `Revenir au niveau précédent ${OBJETS_DE[cle]}` : `Détailler ${OBJETS[cle]} d’un niveau`;
+    const titre = grise ? `Pas de niveau plus fin pour ${OBJETS[cle]} dans cette vue : zoomez ou filtrez` : libelle;
+    const agir = () => app.basculerColonne(cle);
+    const clavier = ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); if (!grise) agir(); } };
+    pillules.push({ x, el: html`<g key=${'bascule' + cle} class=${'hf-entete-col hf-bascule-col ' + (grise ? 'grise' : enfonce ? 'enfonce' : 'actif')} data-bascule=${cle}
+        role="button" tabindex=${grise ? '-1' : '0'} aria-disabled=${grise ? 'true' : 'false'} aria-pressed=${enfonce ? 'true' : 'false'} aria-label=${libelle}
+        onClick=${grise ? null : agir} onKeyDown=${clavier} style=${{ cursor: grise ? 'default' : 'pointer' }}>
+      <title>${titre}</title>
+      <rect x=${x - 6} y="0" width=${w} height=${padY - 2} fill="transparent" />
+      <rect data-entete-fond="" x=${x - 6} y="1" width=${w} height=${17 * F} rx=${8.5 * F} fill=${enfonce ? P.accent : grise ? 'none' : P.bg} stroke=${grise ? 'none' : P.accent} stroke-width="1.2" />
+      <text x=${x} y=${13 * F} font-size=${10.5 * F} font-weight="700" letter-spacing="0.1em" font-family=${POLICE}
+        fill=${enfonce ? P.surAccent : grise ? P.muted : P.accent}>${texte}</text>
+    </g>` });
+    const xi = x - 6 + w + 3 * F;
+    info(COLONNE_DU_TITRE[c], xi, LIBELLES_INFO[COLONNE_DU_TITRE[c]]);
+    finTitre[c] = xi + 20 * F;
+  });
   // Colonnes optionnelles (version 0.22.0) : leur titre est un bouton, grisé
   // quand la vue ne s'y prête pas, enfoncé quand la colonne est affichée.
   const entetes = [];
+  // Version 0.70.0 : même forme que les titres-bascules (chevron › au repos,
+  // ⌄ enfoncé, sans mention) ; colonne indisponible :
+  // titre simple, non cliquable (la fenêtre « ? » dit pourquoi).
   const entete = ({ cle, x, formes, place, etat, libelle, titre, activer }) => {
-    const texte = formes.find(f => largeurTitre(f) + 12 + INFO <= place) || formes[formes.length - 1];
-    const w = largeurTitre(texte) + 12, grise = etat === 'grise', enfonce = etat === 'enfonce';
-    const clavier = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!grise) activer(); } };
-    entetes.push({ x, el: html`<g key=${cle} class=${'hf-entete-col ' + etat} data-entete=${cle} role="button" tabindex=${grise ? '-1' : '0'}
-        aria-disabled=${grise ? 'true' : 'false'} aria-pressed=${enfonce ? 'true' : 'false'} aria-label=${libelle}
-        onClick=${grise ? null : activer} onKeyDown=${clavier} style=${{ cursor: grise ? 'default' : 'pointer' }}>
+    const grise = etat === 'grise', enfonce = etat === 'enfonce';
+    const chevron = grise ? '' : enfonce ? ' \u2304' : ' \u203a';
+    const texte = (formes.find(f => largeurTitre(f + chevron) + 12 + INFO <= place) || formes[formes.length - 1]) + chevron;
+    const w = largeurTitre(texte) + 12;
+    if (grise) {
+      entetes.push({ x, el: html`<g key=${cle} class=${'hf-entete-col ' + etat} data-entete=${cle}>
+        <title>${titre}</title>
+        <text x=${x} y=${13 * F} font-size=${10.5 * F} font-weight="700" letter-spacing="0.1em" font-family=${POLICE} fill=${P.muted}>${texte}</text>
+      </g>` });
+      return x - 6 + w;
+    }
+    const clavier = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activer(); } };
+    entetes.push({ x, el: html`<g key=${cle} class=${'hf-entete-col ' + etat} data-entete=${cle} role="button" tabindex="0"
+        aria-pressed=${enfonce ? 'true' : 'false'} aria-label=${libelle}
+        onClick=${activer} onKeyDown=${clavier} style=${{ cursor: 'pointer' }}>
       <title>${titre}</title>
       <rect x=${x - 6} y="0" width=${w} height=${padY - 2} fill="transparent" />
-      <rect data-entete-fond="" x=${x - 6} y="1" width=${w} height=${17 * F} rx=${8.5 * F} fill=${enfonce ? P.accent : grise ? 'none' : P.bg}
-        stroke=${grise ? 'none' : P.accent} stroke-width="1.2" />
-      <text x=${x} y=${13 * F} font-size=${10.5 * F} font-weight="700" letter-spacing="0.1em" font-family=${POLICE}
-        fill=${enfonce ? P.surAccent : grise ? P.muted : P.accent} opacity=${grise ? 0.5 : 1}>${texte}</text>
+      <rect data-entete-fond="" x=${x - 6} y="1" width=${w} height=${17 * F} rx=${8.5 * F} fill=${enfonce ? P.accent : P.bg} stroke=${P.accent} stroke-width="1.2" />
+      <text x=${x} y=${13 * F} font-size=${10.5 * F} font-weight="700" letter-spacing="0.1em" font-family=${POLICE} fill=${enfonce ? P.surAccent : P.accent}>${texte}</text>
     </g>` });
     return x - 6 + w;
   };
@@ -347,7 +399,7 @@ export function rendreDiagramme(app) {
   const optionnelles = app.colonnesOptionnelles && !pathos ? app.colonnesOptionnelles() : null;
   if (!isOndam && optionnelles) {
     const o = optionnelles.modes;
-    const x = g.colX(0.5), place = g.colX(1) - x - 8;
+    const x = Math.max(g.colX(0.5), (finTitre[0] || 0) + 10), place = g.colX(1) - x - 8;
     const fin = entete({
       cle: 'modes', x, place, etat: o.etat, formes: ['MODES DE RÉMUNÉRATION', 'RÉMUNÉRATION', 'MODES'],
       libelle: 'Modes de rémunération', titre: o.titre, activer: o.activer,
@@ -358,7 +410,7 @@ export function rendreDiagramme(app) {
   if (!ondamMode && optionnelles) {
     const o = optionnelles.intermediaires;
     const fin = entete({
-      cle: 'intermediaires', x: g.colX(2), place: g.colX(3) - g.colX(2) - 8, etat: o.etat, formes: ['INTERMÉDIAIRES', 'INTERM.'],
+      cle: 'intermediaires', x: Math.max(g.colX(2), (finTitre[1] || 0) + 10), place: g.colX(3) - Math.max(g.colX(2), (finTitre[1] || 0) + 10) - 8, etat: o.etat, formes: ['INTERMÉDIAIRES', 'INTERM.'],
       libelle: 'Intermédiaires', titre: o.titre, activer: o.activer,
     });
     info('intermediaires', fin + 1, LIBELLES_INFO.intermediaires, '?');
@@ -404,7 +456,7 @@ export function rendreDiagramme(app) {
       <g aria-hidden="true">${libelles}</g>
       <g aria-hidden="true">${montants}</g>
       <g aria-hidden="true">${titres}</g>
-      <g>${[...entetes, ...infos].sort((a, b) => a.x - b.x).map(b => b.el)}</g>
+      <g>${[...pillules, ...entetes, ...infos].sort((a, b) => a.x - b.x).map(b => b.el)}</g>
       ${reperesVote.length ? html`<g class="hf-reperes-vote">${reperesVote}</g>` : null}
     </g>
   </svg>`;
