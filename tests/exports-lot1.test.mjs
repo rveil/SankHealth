@@ -54,7 +54,7 @@ test('classeur : onglets, totaux égaux au graphe, pour chaque périmètre et an
       assert.ok(Math.abs(t - grapheDeLaVue(modele, etat, a).graphe.total) < 0.01, `${cas} : série ${a}`);
     }
     // statuts lisibles
-    for (const l of noeuds.slice(1)) assert.match(l[6], /^(Officiel|Calculé|Estimation)$/);
+    for (const l of noeuds.slice(1)) assert.match(l[6], /^(Officiel|Calculé|Estimé)$/);
   }
 });
 

@@ -96,7 +96,7 @@ test('téléphone et tablette', { skip: SAUT, timeout: 240000 }, async t => {
         assert.match(await fiche.getAttribute('class'), /repliee/, 'fiche repliée');
         let f = await fiche.boundingBox();
         assert.ok(Math.abs(f.y + f.height - hauteur) < 1 && f.height <= 100, `barre repliée en bas (${f.y}, ${f.height})`);
-        assert.match(await fiche.textContent(), /Hôpitaux publics.*Md€.*Estimation/s, 'titre, montant et statut dans la barre');
+        assert.match(await fiche.textContent(), /Hôpitaux publics.*Md€.*Estimé/s, 'titre, montant et statut dans la barre');
         assert.equal(await fiche.locator('.corps').isVisible(), false, 'corps de la fiche masqué');
         // toucher le fond : fin du survol, et un cran remonté (la fiche se ferme, la sélection est quittée)
         const d = await page.locator('.hf-diagramme').boundingBox();
@@ -251,7 +251,7 @@ test('clavier, tableau des flux, exports, présentation, légende', { skip: SAUT
       for (const [role, tab, nom] of noms) {
         assert.equal(role, 'button');
         assert.equal(tab, '0');
-        assert.match(nom, /^.+ : -?[\d,]+\s*(Md€|M€), [\d,]+\s*% de la CSBM, (officiel|calculé|estimation)$/);
+        assert.match(nom, /^.+ : -?[\d,]+\s*(Md€|M€), [\d,]+\s*% de la CSBM, (officiel|calculé|estimé)$/);
       }
     });
 
@@ -268,7 +268,7 @@ test('clavier, tableau des flux, exports, présentation, légende', { skip: SAUT
       const nbFlux = await page.locator('.hf-diagramme svg > g > g:nth-of-type(1) path').count();
       assert.equal(await lignes.count(), nbFlux, 'une ligne par flux dessiné');
       assert.deepEqual(await fenetre.locator('thead th').allTextContents(), ['Origine', 'Destination', 'Montant', 'Statut']);
-      assert.match(await lignes.first().textContent(), /Sécurité sociale, État et collectivités.*Md€.*(Officiel|Calculé|Estimation)/);
+      assert.match(await lignes.first().textContent(), /Sécurité sociale, État et collectivités.*Md€.*(Officiel|Calculé|Estimé)/);
       await page.keyboard.press('Escape');
       await fenetre.waitFor({ state: 'detached' });
       await page.waitForFunction(() => document.activeElement && document.activeElement.id === 'hf-diagramme', null, { timeout: 5000 });
