@@ -5,9 +5,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { SAUT, playwright, demarrer, ouvrir, debordement, gesteTactile, chevauchementsLibelles, partager, dessinAJour, voletsDeplies } from './navigateur.mjs';
+import { SAUT, playwright, demarrer, ouvrir, debordement, gesteTactile, chevauchementsLibelles, partager, dessinAJour, voletsDeplies, basculer } from './navigateur.mjs';
 import { lireCsv, ENTETES } from '../src/export-csv.js';
 
+const DETAIL = { Financeurs: 'fin', 'Offreurs de soins': 'off', Destinations: 'dest' };
 const nombre = s => Number(s.replace(',', '.'));
 // Année affichée par défaut, lue dans les données (lot 1 : dernière année, provisoire).
 const AGREGATS = JSON.parse(fs.readFileSync(new URL('../data/agregats.json', import.meta.url), 'utf8'));
@@ -32,21 +33,25 @@ test('téléphone et tablette', { skip: SAUT, timeout: 240000 }, async t => {
         assert.equal(await debordement(page), 0, 'aucun débordement horizontal');
         const telephone = largeur < 768;
 
-        // périmètre : toujours visible ; volets « Affichage » et « Filtres » : repliés à l'arrivée, dépliables
-        const replier = page.getByRole('button', { name: /^Affichage/ });
+        // périmètre, couleurs : toujours visibles ; filtres : repliés au téléphone derrière « Filtres (n) », toujours visibles ailleurs
         const ondam = page.getByRole('button', { name: 'ONDAM', exact: true });
-        const amont = page.getByRole('button', { name: 'Amont', exact: true });
-        assert.ok(await replier.isVisible());
-        assert.equal(await replier.getAttribute('aria-expanded'), 'false');
-        assert.ok(await ondam.isVisible(), 'périmètre visible volet replié');
-        assert.ok(!(await amont.isVisible()), 'réglages repliés');
-        await replier.tap();
-        assert.equal(await replier.getAttribute('aria-expanded'), 'true');
-        assert.ok(await amont.isVisible(), 'réglages dépliés');
-        const filtrer = page.getByRole('button', { name: /^Filtres/ });
-        assert.equal(await filtrer.getAttribute('aria-expanded'), 'false');
-        await filtrer.tap();
-        assert.ok(await page.getByRole('button', { name: 'Ménages', exact: true }).isVisible(), 'filtres dépliés');
+        const amont = page.getByRole('radio', { name: 'Amont', exact: true });
+        const menu = page.locator('[data-filtre="fin"] .hf-filtre-bouton');
+        assert.ok(await ondam.isVisible(), 'périmètre visible');
+        assert.ok(await amont.isVisible(), 'couleurs visibles');
+        const bascule = page.getByRole('button', { name: /^Filtres/ });
+        if (telephone) {
+          assert.equal(await bascule.getAttribute('aria-expanded'), 'false');
+          assert.ok(!(await menu.isVisible()), 'filtres repliés au téléphone');
+          await bascule.tap();
+          assert.equal(await bascule.getAttribute('aria-expanded'), 'true');
+        } else assert.ok(!(await bascule.isVisible()), 'pas de bouton « Filtres » hors téléphone');
+        assert.ok(await menu.isVisible(), 'filtres visibles');
+        await menu.tap();
+        await page.locator('[data-filtre="fin"] [data-option="menages"]').tap();
+        assert.match(await menu.textContent(), /Ménages/);
+        if (telephone) assert.match(await bascule.textContent(), /Filtres \(1\)/);
+        assert.equal(await debordement(page), 0, 'aucun débordement, filtre choisi');
         await ondam.tap();
         assert.match(await page.locator('.hf-bandeau').textContent(), /ONDAM/);
         assert.equal(await debordement(page), 0, 'aucun débordement, réglages ouverts, vue ONDAM');
@@ -56,7 +61,8 @@ test('téléphone et tablette', { skip: SAUT, timeout: 240000 }, async t => {
         assert.ok(await page.getByRole('button', { name: 'Copier le lien' }).isVisible());
         assert.equal(await debordement(page), 0, 'aucun débordement, menu « Partager » ouvert');
         await page.getByRole('button', { name: 'Partager', exact: true }).tap();
-        await replier.tap();
+        await page.locator('.hf-filtre-retirer').first().tap();
+        if (telephone) await page.getByRole('button', { name: /^Filtres/ }).tap();
 
         // diagramme réduit pour tenir dans la largeur
         const boite = await page.locator('.hf-diagramme svg').boundingBox();
@@ -336,13 +342,14 @@ test('clavier, tableau des flux, exports, présentation, légende', { skip: SAUT
       assert.ok(await page.getByRole('button', { name: 'Zoom avant' }).isVisible(), 'zoom disponible en présentation');
       await page.getByRole('button', { name: 'Quitter la présentation' }).click();
       assert.doesNotMatch(await racine.getAttribute('class'), /presentation/);
-      // le raccourci est sans effet dans une liste déroulante
-      await page.getByLabel('Profession', { exact: true }).focus();
+      // le raccourci est sans effet dans une liste déroulante, ni dans un menu de filtre (recherche par frappe)
+      await page.locator('#hf-comparer').focus();
       await page.keyboard.press('p');
       assert.doesNotMatch(await racine.getAttribute('class'), /presentation/);
-      // la touche a choisi une profession dans la liste (« Pharmaciens ») : depuis
-      // le lot 3, ce filtre change la vue ; on revient à toutes les professions
-      await page.getByLabel('Profession', { exact: true }).selectOption('');
+      await page.locator('[data-filtre="off"] .hf-filtre-bouton').click();
+      await page.keyboard.press('p');
+      assert.doesNotMatch(await racine.getAttribute('class'), /presentation/);
+      await page.keyboard.press('Escape');
     });
 
     await t.test('légende de la vue affichée', async () => {
@@ -352,9 +359,9 @@ test('clavier, tableau des flux, exports, présentation, légende', { skip: SAUT
       else assert.doesNotMatch(await legende.textContent(), /écart de répartition/, 'symbole d’écart absent quand aucun écart n’est dessiné');
       assert.match(await legende.textContent(), /Destinations :/);
       assert.doesNotMatch(await legende.textContent(), /Optique médicale/);
-      await page.getByRole('button', { name: 'Offreurs de soins', exact: true }).click();
+      await basculer(page, 'off');
       assert.match(await legende.textContent(), /Optique médicale/);
-      await page.getByRole('button', { name: 'Offreurs de soins', exact: true }).click();
+      await basculer(page, 'off');
       await page.getByRole('button', { name: 'ONDAM', exact: true }).click();
       const t = await legende.textContent();
       assert.doesNotMatch(t, /Destinations :|écart de répartition|Intermédiaires :/);
@@ -411,7 +418,7 @@ test('mise en page : pied sous la légende, libellés sans chevauchement entre c
         const puce = nom => page.getByRole('button', { name: nom, exact: true });
         const fautes = [];
         for (const vue of [['CSBM'], ['Financeurs', 'Offreurs de soins', 'Destinations'], ['ONDAM'], ['DCSi']]) {
-          for (const b of vue) await puce(b).click();
+          for (const b of vue) await (DETAIL[b] ? basculer(page, DETAIL[b]) : puce(b).click());
           await page.mouse.move(1, 1);
           for (const x of await chevauchementsLibelles(page)) fautes.push(`${vue.join('+')} : ${x}`);
           await page.getByRole('button', { name: /Réinitialiser/ }).click();
@@ -448,8 +455,10 @@ test('page d’arrivée : un seul écran, volet replié, étiquettes, menu, lég
         assert.equal(await debordement(page), 0);
         // 22 commandes jusqu'à la version 0.46.0, plus les six boutons « i » des tuiles du bandeau
         // (fenêtres explicatives, décision de l'auteur du 11 décembre 2026, version 0.47.0)
-        // 29 depuis la version 0.69.0 (boutons « Démo » et « Thématiques » à la place de « Parcours » ; « Vidéo » en ajoutera un)
-        assert.ok(m.commandes <= 29, `${m.commandes} commandes visibles à l’arrivée`);
+        // 29 depuis la version 0.69.0 (boutons « Démo » et « Thématiques » à la place de « Parcours » ; « Vidéo » en ajoutera un) ;
+        // 35 depuis la version 0.70.0 : volets « Affichage » et « Filtres » remplacés par trois menus de filtres
+        // toujours visibles, trois couleurs, « Éditorial » et trois titres de colonnes-bascules
+        assert.ok(m.commandes <= 35, `${m.commandes} commandes visibles à l’arrivée`);
         await contexte.close();
       });
     }
@@ -483,13 +492,13 @@ test('page d’arrivée : un seul écran, volet replié, étiquettes, menu, lég
     const parametres = () => new URL(page.url()).searchParams;
     const visible = nom => page.getByRole('button', { name: nom, exact: true }).isVisible();
 
-    await t.test('toujours visibles : périmètre, année, Explorer, Démo ; repliés : réglages et filtres', async () => {
-      for (const nom of ['CSBM', 'ONDAM', 'DCSi', String(DEF), 'Démo', 'Explorer', 'Thématiques', 'Tableau des flux', 'Partager']) assert.ok(await visible(nom), nom);
-      for (const nom of ['Amont', 'Financeurs', 'Ménages', 'Salaires', 'Éditorial', 'Copier le lien']) assert.ok(!(await visible(nom)), nom + ' replié');
-      assert.ok(!(await page.getByLabel('Profession', { exact: true }).isVisible()));
-      const replier = page.getByRole('button', { name: /^Affichage/ }), filtrer = page.getByRole('button', { name: /^Filtres/ });
-      assert.equal(await replier.getAttribute('aria-expanded'), 'false');
-      assert.equal(await filtrer.getAttribute('aria-expanded'), 'false');
+    await t.test('toujours visibles : périmètre, année, Explorer, Démo, filtres, couleurs', async () => {
+      for (const nom of ['CSBM', 'ONDAM', 'DCSi', String(DEF), 'Démo', 'Explorer', 'Thématiques', 'Tableau des flux', 'Partager', 'Éditorial']) assert.ok(await visible(nom), nom);
+      assert.ok(await page.getByRole('radio', { name: 'Amont', exact: true }).isVisible());
+      for (const cle of ['fin', 'off', 'dest']) assert.ok(await page.locator(`[data-filtre="${cle}"] .hf-filtre-bouton`).isVisible(), cle);
+      assert.ok(!(await visible('Copier le lien')), 'menu « Partager » replié');
+      assert.equal(await page.getByLabel('Profession', { exact: true }).count(), 0, 'plus de menu « Profession »');
+      assert.equal(await page.getByRole('button', { name: /^Affichage/ }).count(), 0, 'plus de volet « Affichage »');
       // le périmètre se choisit sur sa case : toute la case est cliquable
       const case_ = page.locator('.hf-indicateur.choix', { hasText: 'ONDAM' });
       const r = await case_.boundingBox();
@@ -497,40 +506,46 @@ test('page d’arrivée : un seul écran, volet replié, étiquettes, menu, lég
       assert.equal(parametres().get('perimetre'), 'ondam');
       assert.match(await case_.getAttribute('class'), /actif/);
       assert.equal(await page.getByRole('button', { name: 'ONDAM', exact: true }).getAttribute('aria-pressed'), 'true');
+      assert.match(await page.locator('[data-filtre="off"] .hf-filtre-titre').textContent(), /Postes/, 'menu « Postes » hors CSBM');
       await page.getByRole('button', { name: 'CSBM', exact: true }).click();
-      await replier.click();
-      assert.equal(await replier.getAttribute('aria-expanded'), 'true');
-      assert.ok(await visible('Amont'));
-      // deux volets distincts : « Affichage » déplié ne montre pas les filtres
-      assert.ok(!(await visible('Ménages')), 'filtres repliés, affichage déplié');
-      await filtrer.click();
-      assert.equal(await filtrer.getAttribute('aria-expanded'), 'true');
-      assert.ok(await visible('Ménages'));
-      assert.ok(await page.getByLabel('Profession', { exact: true }).isVisible());
-      await replier.click();
-      assert.ok(!(await visible('Amont')), 'affichage replié');
-      assert.ok(await visible('Ménages'), 'filtres encore dépliés');
-      await filtrer.click();
-      assert.ok(!(await visible('Ménages')));
+      // menu : clavier (flèches, recherche par frappe, Entrée, Échap)
+      const bouton = page.locator('[data-filtre="off"] .hf-filtre-bouton');
+      await bouton.focus();
+      await page.keyboard.press('Enter');
+      const liste = page.getByRole('listbox', { name: 'Offreurs de soins' });
+      await liste.waitFor();
+      await page.keyboard.type('pharm');
+      assert.match(await page.locator('#' + await liste.getAttribute('aria-activedescendant')).textContent(), /^Pharmacies/);
+      await page.keyboard.press('Enter');
+      assert.equal(parametres().get('offreur'), 'agg_pharma');
+      assert.equal(await page.evaluate(() => document.activeElement.classList.contains('hf-filtre-bouton')), true, 'le focus revient au menu');
+      await page.keyboard.press('Enter');
+      await liste.waitFor();
+      await page.keyboard.press('Escape');
+      assert.equal(await liste.count(), 0, 'Échap referme le menu');
+      await page.getByRole('button', { name: /^Retirer le filtre Offreurs de soins/ }).click();
+      assert.equal(parametres().get('offreur'), null);
     });
 
-    await t.test('étiquettes des filtres actifs, volet replié : affichées, retirées d’un clic', async () => {
+    await t.test('filtres actifs : affichés dans leur menu, retirés d’un clic ; anciennes adresses', async () => {
       await page.goto(env.adresse + '?financeur=menages&destination=salaires&comparer=2021&couleurs=aval');
       await page.waitForSelector('[data-noeud]');
-      const etiquettes = page.locator('.hf-etiquette');
-      assert.deepEqual((await etiquettes.allTextContents()).map(x => x.replace(/\s+/g, ' ').trim()), ['Retirer : Financeur : Ménages ×', 'Retirer : Destination : Salaires ×', 'Retirer : Comparé à 2021 ×']);
-      assert.match(await page.getByRole('button', { name: /^Filtres/ }).textContent(), /2 filtres actifs/);
-      assert.match(await page.getByRole('button', { name: /^Affichage/ }).textContent(), /2 réglages modifiés/);
-      await page.getByRole('button', { name: 'Retirer : Financeur : Ménages' }).click();
+      const valeurs = async () => (await page.locator('.hf-filtre-valeur').allTextContents()).map(x => x.trim());
+      assert.deepEqual(await valeurs(), ['Ménages (reste à charge)', 'Tous', 'Salaires']);
+      assert.equal(parametres().get('destination'), 'agg_salaires', 'ancienne adresse : famille de destinations');
+      assert.equal(await page.locator('#hf-comparer').inputValue(), '2021');
+      assert.equal(await page.getByRole('button', { name: 'Retirer les filtres' }).count(), 1);
+      await page.getByRole('button', { name: /^Retirer le filtre Financeurs/ }).click();
       assert.equal(parametres().get('financeur'), null);
-      assert.equal(parametres().get('destination'), 'salaires');
-      await page.getByRole('button', { name: 'Retirer : Comparé à 2021' }).click();
+      assert.equal(parametres().get('destination'), 'agg_salaires');
+      await page.locator('#hf-comparer').selectOption('');
       assert.equal(parametres().get('comparer'), null);
-      await page.getByRole('button', { name: 'Retirer : Destination : Salaires' }).click();
-      assert.equal(await etiquettes.count(), 0);
+      await page.getByRole('button', { name: /^Retirer le filtre Destinations/ }).click();
       assert.equal(await page.locator('.hf-filtre').count(), 0, 'plus de vue filtrée');
-      assert.doesNotMatch(await page.getByRole('button', { name: /^Filtres/ }).textContent(), /actif/);
-      assert.match(await page.getByRole('button', { name: /^Affichage/ }).textContent(), /1 réglage modifié/);
+      await page.goto(env.adresse + '?profession=medecins');
+      await page.waitForSelector('[data-noeud]');
+      assert.equal(parametres().get('offreur'), 'agg_med', 'ancienne adresse : profession');
+      assert.deepEqual(await valeurs(), ['Tous', 'Médecins libéraux', 'Tous']);
       await page.getByRole('button', { name: /Réinitialiser/ }).click();
       assert.equal(page.url(), env.adresse);
     });
@@ -570,15 +585,16 @@ test('page d’arrivée : un seul écran, volet replié, étiquettes, menu, lég
       const m = await page.evaluate(() => {
         const g = s => document.querySelector(s).getBoundingClientRect().left;
         const svg = document.querySelector('.hf-diagramme svg');
-        const titres = [...svg.querySelectorAll('text[letter-spacing]')].map(t => ({ texte: t.textContent, x: t.getBoundingClientRect().left }));
+        const titres = [...svg.querySelectorAll('text[letter-spacing]')].map(t => ({ texte: t.textContent.replace(/\s[\u203a\u2304]$/, ''), x: t.getBoundingClientRect().left }));
         const colonnes = [0, 1, 2, 3].map(c => Math.min(...[...svg.querySelectorAll(`[data-noeud][data-col="${c}"] rect`)].map(r => r.getBoundingClientRect().left)));
-        return { titre: g('.hf-entete h1'), outils: g('.hf-replier'), legende: g('.hf-legende-bouton'), pied: g('.hf-pied .signature'), choix: g('.hf-choix'), titres, colonnes };
+        return { titre: g('.hf-entete h1'), outils: g('.hf-filtres'), legende: g('.hf-legende-bouton'), pied: g('.hf-pied .signature'), choix: g('.hf-choix'), titres, colonnes };
       });
       for (const k of ['outils', 'legende', 'pied', 'choix']) assert.ok(Math.abs(m[k] - m.titre) <= 0.5, `${k} : ${m[k]} ; titre : ${m.titre}`);
       assert.ok(Math.abs(m.colonnes[0] - m.titre) <= 1, `premier nœud : ${m.colonnes[0]} ; titre de la page : ${m.titre}`);
       // titres fixes sur leurs nœuds ; en-têtes des colonnes optionnelles (grisés à l'arrivée) entre deux colonnes
-      assert.deepEqual(m.titres.map(x => x.texte), ['FINANCEURS', 'OFFREURS DE SOINS', 'DESTINATIONS', 'MODES DE RÉMUNÉRATION', 'INTERMÉDIAIRES']);
-      const [fin, off, dest, modes, inter] = m.titres;
+      // titres-bascules (version 0.70.0) et en-têtes des colonnes optionnelles, dans l'ordre de lecture
+      assert.deepEqual(m.titres.map(x => x.texte).sort(), ['DESTINATIONS', 'FINANCEURS', 'INTERMÉDIAIRES', 'MODES DE RÉMUNÉRATION', 'OFFREURS DE SOINS']);
+      const [fin, off, dest, modes, inter] = ['FINANCEURS', 'OFFREURS DE SOINS', 'DESTINATIONS', 'MODES DE RÉMUNÉRATION', 'INTERMÉDIAIRES'].map(t => m.titres.find(x => x.texte === t));
       for (const [x, c] of [[fin, 0], [off, 1], [dest, 3]]) assert.ok(Math.abs(x.x - m.colonnes[c]) <= 1.5, `${x.texte} : ${x.x} ; nœuds : ${m.colonnes[c]}`);
       assert.ok(modes.x > m.colonnes[0] && modes.x < m.colonnes[1], `MODES DE RÉMUNÉRATION entre financeurs et offreurs (${modes.x})`);
       assert.ok(inter.x > m.colonnes[1] && inter.x < m.colonnes[3], `INTERMÉDIAIRES entre offreurs et destinations (${inter.x})`);

@@ -153,15 +153,19 @@ test('libellés courts des financeurs et familles de destination : sans sigle ni
   assert.equal(modele.FIN_DETAIL.find(f => f.id === 'amo').short, 'Sécurité sociale', 'l’assurance maladie obligatoire seule');
 });
 
-test('puces des filtres, étiquette du filtre et libellé court du financeur de l’ONDAM : sans sigle', { skip: SAUT, timeout: 120000 }, async t => {
+test('menus des filtres, filtre actif et libellé court du financeur de l’ONDAM : sans sigle', { skip: SAUT, timeout: 120000 }, async t => {
   const env = await demarrer(t);
   if (!env) return;
   try {
     const { page, journal } = await ouvrir(env, { viewport: { width: 1440, height: 900 } });
-    const puces = await page.locator('#hf-filtres .hf-puce').allInnerTexts();
-    assert.deepEqual(puces, ['Tous', 'Sécurité sociale, État et collectivités', 'Organismes complémentaires', 'Ménages', 'Tous', 'Salaires', 'Revenus libéraux', 'Charges externes', 'Biens et importations', 'Prélèvements']);
-    await page.getByRole('button', { name: 'Organismes complémentaires', exact: true }).click();
-    assert.match(await page.locator('.hf-etiquette').innerText(), /^Retirer : Financeur : Organismes complémentaires ×$|Financeur : Organismes complémentaires/);
+    // menus des filtres (version 0.70.0) : libellés en toutes lettres, sans sigle
+    await page.locator('[data-filtre="fin"] .hf-filtre-bouton').click();
+    const options = await page.locator('[data-filtre="fin"] .hf-filtre-lib').allInnerTexts();
+    assert.deepEqual(options.slice(0, 2), ['Tous', 'Sécurité sociale, État et collectivités']);
+    for (const o of options) assert.doesNotMatch(o, /\bAM[OC]\b/, o);
+    await page.locator('[data-filtre="fin"] [data-option="amc"]').click();
+    assert.match(await page.locator('[data-filtre="fin"] .hf-filtre-bouton').textContent(), /Financeurs\s*:?\s*Organismes complémentaires/);
+    assert.equal(await page.locator('[data-filtre="fin"] .hf-filtre-retirer').getAttribute('aria-label'), 'Retirer le filtre Financeurs : Organismes complémentaires');
     // vue ONDAM, fiche ouverte (colonne étroite) : le libellé court est celui des régimes obligatoires
     await page.goto(env.adresse + '?perimetre=ondam&entite=perimetre.ondam');
     await page.waitForSelector('[data-libelle-de="secu"]');

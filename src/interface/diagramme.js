@@ -352,7 +352,7 @@ export function rendreDiagramme(app) {
         onClick=${grise ? null : agir} onKeyDown=${clavier} style=${{ cursor: grise ? 'default' : 'pointer' }}>
       <title>${titre}</title>
       <rect x=${x - 6} y="0" width=${w} height=${padY - 2} fill="transparent" />
-      <rect x=${x - 6} y="1" width=${w} height=${17 * F} rx=${8.5 * F} fill=${enfonce ? P.accent : grise ? 'none' : P.bg} stroke=${grise ? 'none' : P.accent} stroke-width="1.2" />
+      <rect data-entete-fond="" x=${x - 6} y="1" width=${w} height=${17 * F} rx=${8.5 * F} fill=${enfonce ? P.accent : grise ? 'none' : P.bg} stroke=${grise ? 'none' : P.accent} stroke-width="1.2" />
       <text x=${x} y=${13 * F} font-size=${10.5 * F} font-weight="700" letter-spacing="0.1em" font-family=${POLICE}
         fill=${enfonce ? P.surAccent : grise ? P.muted : P.accent}>${texte}</text>
     </g>` });

@@ -8,7 +8,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import { RACINE } from './aides.mjs';
-import { SAUT, demarrer, ouvrir } from './navigateur.mjs';
+import { SAUT, demarrer, ouvrir, style as choisirStyle } from './navigateur.mjs';
 
 const AXE = path.join(RACINE, 'tests/outils/axe/axe.min.js');
 const TUILES = ['csbm', 'ondam', 'dcsi', 'pathologies', 'reste_a_charge', 'importations'];
@@ -124,7 +124,7 @@ test('fenêtres « i » : clavier, contenu de l’année, données accessibles, 
     });
     for (const style of ['Sobre', 'Éditorial']) {
       await t.test(`axe-core, style ${style}`, async () => {
-        await page.getByRole('button', { name: style, exact: true }).click();
+        await choisirStyle(page, style === 'Éditorial' ? 'editorial' : 'sobre');
         await page.waitForTimeout(300);
         for (const tuile of TUILES) {
           await page.locator(`[data-tuile="${tuile}"]`).click();

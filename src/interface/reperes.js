@@ -22,9 +22,9 @@ export const REPERES = {
   // menus des filtres (version 0.70.0), repliés au téléphone
   'filtre-financeurs': { sel: '[data-filtre="fin"] .hf-filtre-bouton', ouvre: 'filtres' },
   'filtre-offreurs': { sel: '[data-filtre="off"] .hf-filtre-bouton', ouvre: 'filtres' },
-  // boutons − et + des titres de colonnes (version 0.70.0)
-  'niveau-financeurs': { sel: '[data-niveau="fin"][data-sens="plus"]' },
-  'niveau-offreurs': { sel: '[data-niveau="off"][data-sens="plus"]' },
+  // titres-bascules des colonnes (version 0.70.0)
+  'detail-financeurs': { sel: '[data-bascule="fin"][role="button"]' },
+  'detail-offreurs': { sel: '[data-bascule="off"][role="button"]' },
   'perimetre-ondam': { dans: '.hf-perimetres', bouton: 'ONDAM' },
   'perimetre-pathologies': { dans: '.hf-perimetres', bouton: 'Pathologies' },
   'explorer-recherche': { sel: '#hf-recherche-champ' },

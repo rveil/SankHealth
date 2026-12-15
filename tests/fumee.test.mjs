@@ -10,7 +10,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { creerServeur, PREFIXE } from '../outils/serveur.mjs';
-import { DEPLIER_VOLET } from './navigateur.mjs';
+import { DEPLIER_VOLET, filtrer, couleurs, style, basculer } from './navigateur.mjs';
 import { chargerTout, ANNEES } from './aides.mjs';
 import { fmt, fmtFourchette } from '../src/format.js';
 
@@ -96,9 +96,9 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
     });
 
     await t.test('style', async () => {
-      await puce('Éditorial').click();
+      await style(page, 'editorial');
       assert.equal(await page.locator('.hf-root').getAttribute('data-style'), 'editorial');
-      await puce('Sobre').click();
+      await style(page, 'sobre');
       assert.equal(await page.locator('.hf-root').getAttribute('data-style'), 'sobre');
     });
 
@@ -107,9 +107,10 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
       await puce('ONDAM').click();
       assert.match(await page.locator('.hf-bandeau').textContent(), /ONDAM/);
       assert.match(await page.locator('.hf-diagramme').textContent(), /SOUS-OBJECTIFS ONDAM/);
-      assert.ok(await puce('Organismes complémentaires').isDisabled(), 'filtre financeur inactif en ONDAM');
-      assert.ok(await puce('Salaires').isDisabled(), 'filtre destination inactif hors CSBM');
-      assert.ok(await puce('Destinations').isDisabled(), 'détails inactifs hors CSBM');
+      const menu = cle => page.locator(`[data-filtre="${cle}"] .hf-filtre-bouton`);
+      assert.ok(await menu('fin').isDisabled(), 'filtre financeur inactif en ONDAM');
+      assert.ok(!(await menu('off').isDisabled()), 'filtre des postes actif en ONDAM');
+      assert.equal(await page.locator('[data-bascule="off"][role="button"]').getAttribute('aria-disabled'), 'true', 'détail inactif en ONDAM');
       assert.match(await page.locator('.hf-diagramme').textContent(), /Régimes obligatoires d’assurance maladie/, 'financeur de la vue ONDAM');
       assert.match(await page.locator('.hf-bandeau').textContent(), new RegExp(md(AG[DEF].ondam.valeur).source + ' en ' + DEF), 'ONDAM de l’année dans le bandeau');
       await puce('2024').click();
@@ -120,38 +121,42 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
       assert.equal(await noeud('entreprises').count(), 1, 'financeur Entreprises en DCSi');
       assert.equal(await noeud('ij').count(), 0, 'indemnités journalières hors DCSi');
       assert.match(await page.locator('.hf-bandeau').textContent(), new RegExp(md(AG[DEF].dcsi.valeur).source + ' en ' + DEF));
-      assert.ok(!(await puce('Organismes complémentaires').isDisabled()), 'filtre financeur actif en DCSi');
-      assert.ok(await puce('Salaires').isDisabled(), 'filtre destination inactif en DCSi');
+      assert.ok(!(await menu('fin').isDisabled()), 'filtre financeur actif en DCSi');
+      assert.ok(await menu('dest').isDisabled(), 'filtre destination inactif en DCSi');
       await puce('2021').click();
       assert.match(await page.locator('.hf-bandeau').textContent(), new RegExp(md(AG['2021'].dcsi.valeur).source + ' en 2021'), 'montant du bandeau DCSi selon l’année');
       await puce(DEF).click();
       await puce('CSBM').click();
       assert.equal(await page.locator('.hf-bandeau').count(), 0);
-      assert.ok(!(await puce('Salaires').isDisabled()));
+      assert.ok(!(await menu('dest').isDisabled()));
     });
 
     await t.test('couleurs des flux', async () => {
       const distinctes = async () => new Set(await attributs(liens, 'stroke')).size;
       const neutre = await distinctes();
-      await puce('Amont').click();
+      await couleurs(page, 'amont');
       const amont = await distinctes();
-      await puce('Aval').click();
+      await couleurs(page, 'aval');
       const aval = await distinctes();
-      await puce('Neutre').click();
+      await couleurs(page, 'neutre');
       assert.ok(neutre <= 2 && amont > 4 && aval > 4, `neutre ${neutre}, amont ${amont}, aval ${aval}`);
     });
 
     await t.test('détails', async () => {
       // vue détaillée : mêmes niveaux que les zooms (0.31.2)
-      await puce('Financeurs').click();
+      await basculer(page, 'fin');
+      assert.equal(await page.locator('[data-bascule="fin"][role="button"]').getAttribute('aria-pressed'), 'true');
+      assert.equal(await page.locator('[data-detaille="fin"]').count(), 1, 'mention « détaillé »');
       for (const id of ['amo_rg', 'amo_msa', 'amo_rs', 'etat', 'amc_mutuelles', 'amc_ip', 'amc_ea', 'menages']) assert.equal(await noeud(id).count(), 1, id);
       assert.equal(await noeud('amo').count(), 0);
-      await puce('Offreurs de soins').click();
+      await basculer(page, 'off');
       assert.equal(await noeud('dentistes').count(), 1);
       for (const id of ['espic_hors_clcc', 'clcc', 'ambulances_vsl', 'taxis', 'cliniques', 'chu_chr', 'ch']) assert.equal(await noeud(id).count(), 1, id);
-      await puce('Destinations').click();
+      await basculer(page, 'dest');
       assert.equal(await noeud('sal_med_hosp').count(), 1);
-      for (const n of ['Financeurs', 'Offreurs de soins', 'Destinations']) await puce(n).click();
+      assert.equal(await page.locator('[data-bascule="dest"][role="button"]').getAttribute('aria-label'), 'Revenir au niveau précédent des destinations');
+      for (const cle of ['fin', 'off', 'dest']) await basculer(page, cle);
+      assert.equal(await page.locator('[data-bascule="fin"][role="button"]').getAttribute('aria-label'), 'Détailler les financeurs d’un niveau');
       assert.equal(await noeud('secu').count(), 1);
       assert.equal(await noeud('agg_med').count(), 1);
     });
@@ -162,7 +167,7 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
       const avant = await liens.count();
       const bandeau = page.locator('.hf-filtre');
       assert.equal(await bandeau.count(), 0);
-      await puce('Organismes complémentaires').click();
+      await filtrer(page, 'fin', 'amc');
       assert.ok(await liens.count() < avant, 'flux des autres financeurs retirés');
       assert.match(await bandeau.textContent(), /Vue filtrée.*Organismes complémentaires.*Md€.*% de la CSBM.*Calculé/s);
       assert.match(await bandeau.locator('.hf-statut').getAttribute('title'), /prorata/, 'prorata expliqué au survol de « Calculé »');
@@ -170,8 +175,8 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
       await panneau.waitFor();
       assert.match(await panneau.locator('h2').textContent(), /Organismes complémentaires/);
       assert.ok(!(await noeud('menages').count()), 'financeur ménages absent de la vue');
-      await puce('Tous').first().click();
-      await puce('Revenus libéraux').click();
+      await filtrer(page, 'fin', '');
+      await filtrer(page, 'dest', 'agg_revenus');
       assert.ok(await liens.count() < avant, 'flux des autres familles retirés');
       assert.match(await bandeau.textContent(), /destination : Revenus libéraux/);
       assert.match(await panneau.locator('h2').textContent(), /Revenus/, 'fiche du bloc de la destination filtrée');
@@ -183,21 +188,23 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
       assert.equal(await bandeau.count(), 0);
     });
 
-    await t.test('profession', async () => {
+    await t.test('filtre d’un offreur à tout niveau', async () => {
       assert.equal(await montantsFlux.count(), 0);
-      await page.getByLabel('Profession', { exact: true }).selectOption({ index: 1 });
-      assert.ok(await montantsFlux.count() > 0, 'montants des flux de la profession');
-      await page.getByLabel('Profession', { exact: true }).selectOption('');
+      await filtrer(page, 'off', 'spec_orl');
+      assert.ok(await montantsFlux.count() > 0, 'montants des flux du bloc filtré');
+      assert.match(await page.locator('[data-filtre="off"] .hf-filtre-valeur').textContent(), /Oto-rhino-laryngologie/);
+      await page.locator('[data-filtre="off"] .hf-filtre-retirer').click();
       assert.equal(await montantsFlux.count(), 0);
     });
 
     await t.test('réinitialiser (sauf année et style)', async () => {
-      await puce('2022').click(); await puce('Éditorial').click(); await puce('Amont').click();
-      await puce('Offreurs de soins').click(); await puce('Organismes complémentaires').click(); await puce('DCSi').click();
+      await puce('2022').click(); await style(page, 'editorial'); await couleurs(page, 'amont');
+      await basculer(page, 'off'); await filtrer(page, 'fin', 'amc'); await puce('DCSi').click();
       await page.getByRole('button', { name: /Réinitialiser/ }).click();
-      assert.ok(await enfonce('CSBM') && await enfonce('Neutre') && !(await enfonce('Offreurs de soins')));
-      assert.ok(await enfonce('2022') && await enfonce('Éditorial'));
-      await puce(DEF).click(); await puce('Sobre').click();
+      const coche = async sel => (await page.locator(sel).getAttribute('aria-checked') || await page.locator(sel).getAttribute('aria-pressed')) === 'true';
+      assert.ok(await enfonce('CSBM') && await coche('.hf-segment[data-couleur="neutre"]') && !(await coche('[data-bascule="off"][role="button"]')));
+      assert.ok(await enfonce('2022') && await coche('.hf-bascule-style'));
+      await puce(DEF).click(); await style(page, 'sobre');
     });
 
     await t.test('survol : flux à la couleur du nœud, infobulle et montants des flux', async () => {
@@ -251,7 +258,7 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
       }
       await puce('CSBM').click();
       // report du reste à charge négatif lisible dans les fiches des deux offreurs concernés
-      await puce('Offreurs de soins').click();
+      await basculer(page, 'off');
       for (const id of ['sage_femmes', 'autres_ps']) {
         await noeud(id).click();
         await panneau.locator('#hf-fiche-titre').filter({ hasText: id === 'sage_femmes' ? /Sages-femmes/i : /auxiliaires/i }).waitFor();
@@ -260,7 +267,7 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
         await panneau.waitFor({ state: 'detached' });
       }
       await page.keyboard.press('Escape');
-      await puce('Offreurs de soins').click();
+      await basculer(page, 'off');
       // révision de la CSBM signalée dans la note de méthode ; les limites renvoient à son ampleur, sur la page des écarts (version 0.28.0)
       assert.match(await page.locator('.hf-legende .methodo').textContent(), /révisions de méthode et de champ.*Écarts et incohérences/);
       await page.getByRole('button', { name: /^Prototype/ }).click();

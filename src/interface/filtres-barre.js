@@ -72,6 +72,8 @@ export class MenuFiltre extends Component {
   options() { return optionsDuFiltre(this.props.app.props.modele, this.props.app.state, this.props.cle); }
   choisir = o => { this.fermer(); this.props.choisir(o.id || null); };
   clavier = e => {
+    // les touches du menu ne servent pas aux raccourcis de la page (« p », « / », flèches de la démo)
+    if (e.key !== 'Tab') e.stopPropagation();
     const opts = this.options(), n = opts.length;
     const aller = i => { e.preventDefault(); this.setState({ actif: Math.max(0, Math.min(n - 1, i)) }); };
     if (e.key === 'ArrowDown') return aller(this.state.actif + 1);
@@ -110,7 +112,7 @@ export class MenuFiltre extends Component {
       </button>
       ${valeur && !inactif ? html`<button type="button" class="hf-filtre-retirer" aria-label=${`Retirer le filtre ${titre} : ${choisi}`} title="Retirer ce filtre"
         onClick=${() => this.props.choisir(null)}>×</button>` : null}
-      ${opts ? html`<ul class="hf-filtre-liste" id=${id + '-liste'} role="listbox" tabindex="-1" aria-label=${titre}
+      ${opts ? html`<ul class="hf-filtre-liste" id=${id + '-liste'} role="listbox" tabindex="0" aria-label=${titre}
           aria-activedescendant=${`${id}-o${this.state.actif}`} ref=${r => { this.refListe = r; }} onKeyDown=${this.clavier}>
         ${opts.map((o, i) => {
           const entete = o.groupe && o.groupe !== groupe ? (groupe = o.groupe) : null;

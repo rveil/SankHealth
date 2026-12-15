@@ -795,6 +795,14 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 .hf-niveau-bouton:focus { outline: none; }
 .hf-niveau-bouton:focus-visible circle { stroke-width: 2.4; }
 
+/* écrans moyens : la barre d'outils tient sur une ligne (titres « Filtrer » et « Couleurs » masqués, menus resserrés) */
+@media (max-width: 1400px) {
+  .hf-filtres-libelle, .hf-segments-titre { display: none; }
+  .hf-outils { gap: 6px; }
+  .hf-filtre-bouton { padding-left: 8px; padding-right: 8px; }
+  .hf-segment { padding-left: 7px; padding-right: 7px; }
+}
+
 /* ---- Comparaison d'années : dans la tuile Année ---- */
 .hf-comparer { display: flex; align-items: center; gap: 6px; margin-top: 3px; font-size: 11px; color: var(--muted); font-weight: 600; }
 .hf-comparer .hf-select { padding: 2px 6px; font-size: 11.5px; }

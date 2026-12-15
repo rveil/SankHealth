@@ -24,7 +24,7 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
     await t.test('l’adresse restaure l’état au chargement', async () => {
       await page.goto(env.adresse + '?annee=2023&perimetre=dcsi&financeur=menages&style=editorial');
       await page.waitForSelector('[data-noeud]');
-      assert.ok(await enfonce('2023') && await enfonce('DCSi') && await enfonce('Éditorial'));
+      assert.ok(await enfonce('2023') && await enfonce('DCSi') && (await page.locator('.hf-bascule-style').getAttribute('aria-pressed')) === 'true');
       assert.equal(await page.locator('.hf-root').getAttribute('data-style'), 'editorial');
       assert.match(await page.locator('.hf-filtre').textContent(), /Vue filtrée.*Ménages.*% de la DCSi 2023/s);
     });
@@ -308,12 +308,12 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       assert.equal(await page.evaluate(() => navigator.clipboard.readText()), page.url());
     });
 
-    await t.test('filtre profession : vue détaillée et total de la profession', async () => {
+    await t.test('ancienne adresse « profession » : filtre de l’offreur, vue détaillée et total', async () => {
       await page.goto(env.adresse + '?profession=sages_femmes');
       await page.waitForSelector('[data-noeud="sage_femmes"]');
       assert.equal(await page.locator('[data-noeud="agg_paramed"]').count(), 0);
       const t1 = await page.locator('.hf-filtre').textContent();
-      assert.match(t1, /profession : Sages-femmes/);
+      assert.match(t1, /offreur : Sages-femmes/);
       assert.match(t1, /: \d{3}\s?M€/, 'montant de la profession (sous 1 Md€, en millions), pas du regroupement');
       assert.equal(await debordement(page), 0);
     });

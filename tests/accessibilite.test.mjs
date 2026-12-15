@@ -7,9 +7,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import { RACINE, lireJson } from './aides.mjs';
-import { SAUT, demarrer, ouvrir, dessinAJour } from './navigateur.mjs';
+import { SAUT, demarrer, ouvrir, dessinAJour, basculer, filtrer, couleurs, style as choisirStyle } from './navigateur.mjs';
 import { contraste } from '../src/interface/contraste.js';
 
+const DETAIL = { Financeurs: 'fin', 'Offreurs de soins': 'off', Destinations: 'dest' };
 const AXE = path.join(RACINE, 'tests/outils/axe/axe.min.js');
 
 async function axe(page, contexte = document => document) {
@@ -31,7 +32,12 @@ function textesSvg(page) {
     return [...svg.querySelectorAll('text')].filter(t => {
       for (let e = t; e && e !== svg; e = e.parentElement) if (e.getAttribute('opacity') && +e.getAttribute('opacity') < 1) return false;
       return t.textContent.trim();
-    }).map(t => ({ texte: t.textContent.trim().slice(0, 40), couleur: hex(getComputedStyle(t).fill), fond }));
+    }).map(t => {
+      // titre-bascule ou en-tête enfoncé (version 0.70.0) : le texte est sur le fond de sa pastille
+      const pastille = t.parentElement && t.parentElement.querySelector(':scope > rect[data-entete-fond]');
+      const f = pastille && pastille.getAttribute('fill') !== 'none' ? pastille.getAttribute('fill') : fond;
+      return { texte: t.textContent.trim().slice(0, 40), couleur: hex(getComputedStyle(t).fill), fond: f };
+    });
   });
 }
 
@@ -44,7 +50,7 @@ test('accessibilité : axe-core (WCAG 2.1 AA) et contrastes du diagramme', { ski
     const puce = nom => page.getByRole('button', { name: nom, exact: true });
     for (const style of ['Sobre', 'Éditorial']) {
       await t.test(`style ${style} : page`, async () => {
-        await puce(style).click();
+        await choisirStyle(page, style === 'Éditorial' ? 'editorial' : 'sobre');
         await page.mouse.move(2, 2);
         await page.waitForTimeout(400); // fin des transitions de couleur
         assert.deepEqual(await axe(page), []);
@@ -52,13 +58,13 @@ test('accessibilité : axe-core (WCAG 2.1 AA) et contrastes du diagramme', { ski
       await t.test(`style ${style} : vues et contrastes du diagramme`, async () => {
         const fautes = [];
         for (const vue of [['CSBM'], ['ONDAM'], ['DCSi'], ['CSBM', 'Financeurs', 'Offreurs de soins', 'Destinations']]) {
-          for (const b of vue) await puce(b).click();
+          for (const b of vue) await (DETAIL[b] ? basculer(page, DETAIL[b]) : puce(b).click());
           await page.mouse.move(2, 2);
           for (const x of await textesSvg(page)) {
             const r = contraste(x.couleur, x.fond);
             if (r < 4.5) fautes.push(`${vue.join('+')} : « ${x.texte} » ${x.couleur} sur ${x.fond} = ${r.toFixed(2)}`);
           }
-          if (vue.length > 1) for (const b of vue.slice(1)) await puce(b).click();
+          if (vue.length > 1) for (const b of vue.slice(1)) await basculer(page, DETAIL[b]);
         }
         assert.deepEqual(fautes, []);
       });
@@ -98,7 +104,7 @@ test('accessibilité : axe-core (WCAG 2.1 AA) et contrastes du diagramme', { ski
         await page.keyboard.press('Escape');
         await page.locator('.hf-panneau').waitFor({ state: 'detached' });
         await page.getByLabel('Comparer à').selectOption('2021');
-        await puce('Ménages').click();
+        await filtrer(page, 'fin', 'menages');
         await page.mouse.move(2, 2);
         await page.waitForTimeout(300);
         assert.deepEqual(await axe(page), [], 'vue filtrée, centrée, comparée');
@@ -166,28 +172,38 @@ test('accessibilité : axe-core (WCAG 2.1 AA) et contrastes du diagramme', { ski
           await page.getByRole('dialog').waitFor({ state: 'detached' });
         }
       });
-      await t.test(`style ${style} : puces actives colorées`, async () => {
+      await t.test(`style ${style} : commandes actives contrastées (filtres, couleurs, style)`, async () => {
         const fautes = [];
-        for (const nom of ['Sécurité sociale, État et collectivités', 'Organismes complémentaires', 'Ménages', 'Salaires', 'Revenus libéraux', 'Charges externes', 'Biens et importations', 'Prélèvements', 'Amont', 'Financeurs']) {
-          await puce(nom).click();
-          const [c, f] = await puce(nom).evaluate(e => [getComputedStyle(e).color, getComputedStyle(e).backgroundColor]);
-          const hex = x => '#' + x.match(/\d+/g).slice(0, 3).map(v => (+v).toString(16).padStart(2, '0')).join('');
-          const r = contraste(hex(c), hex(f));
-          if (r < 4.5) fautes.push(`${nom} : ${r.toFixed(2)}`);
-        }
+        const hex = x => '#' + x.match(/\d+/g).slice(0, 3).map(v => (+v).toString(16).padStart(2, '0')).join('');
+        const mesurer = async (nom, loc) => {
+          for (const el of await loc.all()) {
+            const [c, f] = await el.evaluate(e => [getComputedStyle(e).color, getComputedStyle(e).backgroundColor]);
+            const r = contraste(hex(c), hex(f));
+            if (r < 4.5) fautes.push(`${nom} : ${r.toFixed(2)}`);
+          }
+        };
+        await filtrer(page, 'fin', 'secu'); await filtrer(page, 'dest', 'agg_salaires'); await filtrer(page, 'off', 'agg_med');
+        await mesurer('menus des filtres actifs', page.locator('.hf-filtre-menu.actif .hf-filtre-bouton'));
+        await mesurer('croix des filtres', page.locator('.hf-filtre-retirer'));
+        await couleurs(page, 'amont');
+        await mesurer('couleur choisie', page.locator('.hf-segment[aria-checked="true"], .hf-bascule-style[aria-pressed="true"]'));
+        await page.locator('[data-filtre="fin"] .hf-filtre-bouton').click();
+        assert.deepEqual(await axe(page), [], 'menu de filtre ouvert');
+        await mesurer('option du menu', page.locator('.hf-filtre-option[aria-selected="true"], .hf-filtre-option.actif'));
+        await page.keyboard.press('Escape');
         await page.getByRole('button', { name: /Réinitialiser/ }).click();
         assert.deepEqual(fautes, []);
       });
     }
-    await puce('Sobre').click();
+    await choisirStyle(page, 'sobre');
 
     await t.test('téléphone : volet replié (page d’arrivée), puis déplié', async () => {
       const { page: p } = await ouvrir(env, { volet: 'replie', viewport: { width: 375, height: 667 }, hasTouch: true, isMobile: true, reducedMotion: 'reduce' });
       assert.deepEqual(await axe(p), []);
-      await p.getByRole('button', { name: /^Affichage/ }).tap();
-      assert.deepEqual(await axe(p), []);
       await p.getByRole('button', { name: /^Filtres/ }).tap();
       assert.deepEqual(await axe(p), []);
+      await p.locator('[data-filtre="off"] .hf-filtre-bouton').tap();
+      assert.deepEqual(await axe(p), [], 'menu de filtre ouvert au téléphone');
     });
 
     await t.test('ordinateur : page d’arrivée, volet replié, dans les deux styles', async () => {
