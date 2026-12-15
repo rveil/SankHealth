@@ -7,7 +7,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import { RACINE, lireJson } from './aides.mjs';
-import { SAUT, demarrer, ouvrir, dessinAJour, basculer, filtrer, couleurs, style as choisirStyle } from './navigateur.mjs';
+import { SAUT, demarrer, ouvrir, dessinAJour, basculer, filtrer, couleurs, style as choisirStyle, reinitialiser, vueTableau } from './navigateur.mjs';
 import { contraste } from '../src/interface/contraste.js';
 
 const DETAIL = { Financeurs: 'fin', 'Offreurs de soins': 'off', Destinations: 'dest' };
@@ -78,7 +78,7 @@ test('accessibilité : axe-core (WCAG 2.1 AA) et contrastes du diagramme', { ski
         await page.locator('.hf-panneau').waitFor({ state: 'detached' });
         await page.keyboard.press('Escape');
         await page.locator('.hf-entite').waitFor({ state: 'detached' });
-        await page.locator('.hf-vue-bouton[data-vue="tableau"]').click();
+        await vueTableau(page);
         await page.locator('#hf-tableau-vue').waitFor();
         assert.deepEqual(await axe(page), [], 'tableau des flux');
         await page.keyboard.press('Escape');
@@ -109,7 +109,7 @@ test('accessibilité : axe-core (WCAG 2.1 AA) et contrastes du diagramme', { ski
         await page.mouse.move(2, 2);
         await page.waitForTimeout(300);
         assert.deepEqual(await axe(page), [], 'vue filtrée, centrée, comparée');
-        await page.getByRole('button', { name: 'Tout réinitialiser', exact: true }).click();
+        await reinitialiser(page);
         // zoom sur une famille, puis sur un type (niveau 2) : bandeau unique,
         // fil d'Ariane, sélecteur « Décomposer », panneau de la fiche
         await page.locator('[data-noeud="agg_es_pub"]').click();
@@ -128,7 +128,7 @@ test('accessibilité : axe-core (WCAG 2.1 AA) et contrastes du diagramme', { ski
         await page.locator('#hf-fiche-titre', { hasText: /moins de 20/ }).waitFor();
         assert.deepEqual(await axe(page), [], 'fiche d’un membre de niveau 2');
         await page.keyboard.press('Escape');
-        await page.getByRole('button', { name: 'Tout réinitialiser', exact: true }).click();
+        await reinitialiser(page);
         // choix des parcours thématiques ; démo : carte d'étape ; question d'« Explorer » : carte de lecture
         await page.getByRole('button', { name: 'Thématiques', exact: true }).click();
         await page.getByRole('dialog').waitFor();
@@ -152,9 +152,9 @@ test('accessibilité : axe-core (WCAG 2.1 AA) et contrastes du diagramme', { ski
         await page.waitForTimeout(300);
         assert.deepEqual(await axe(page), [], 'carte de question');
         await page.getByRole('button', { name: 'Fermer la question' }).click();
-        await page.getByRole('button', { name: 'Tout réinitialiser', exact: true }).click();
+        await reinitialiser(page);
         // menu « Partager », légende dépliée, fenêtre d'aide
-        await page.getByRole('button', { name: 'Partager', exact: true }).click();
+        await page.getByRole('button', { name: 'Exporter', exact: true }).click();
         await page.getByRole('button', { name: /Légende et sources/ }).click();
         assert.deepEqual(await axe(page), [], 'menu « Partager » et légende dépliée');
         await page.keyboard.press('Escape');
@@ -186,16 +186,22 @@ test('accessibilité : axe-core (WCAG 2.1 AA) et contrastes du diagramme', { ski
         await filtrer(page, 'fin', 'secu'); await filtrer(page, 'dest', 'agg_salaires'); await filtrer(page, 'off', 'agg_med');
         await mesurer('menus des filtres actifs', page.locator('.hf-filtre-menu.actif .hf-filtre-bouton'));
         await mesurer('croix des filtres', page.locator('.hf-filtre-retirer'));
+        await mesurer('puces des filtres actifs (bandeau)', page.locator('.hf-puce-filtre'));
+        // groupe de zoom (version 0.70.0) : icônes sur fond transparent, contraste d'au moins 3:1 avec le fond du diagramme
+        for (const el of await page.locator('.hf-icone').all()) {
+          const [c, f] = await el.evaluate(e => [getComputedStyle(e).color, getComputedStyle(document.querySelector('.hf-diagramme')).backgroundColor]);
+          const r = contraste(hex(c), hex(f));
+          if (r < 3) fautes.push(`icône du groupe de zoom : ${r.toFixed(2)}`);
+        }
         await couleurs(page, 'amont');
-        await mesurer('vue choisie', page.locator('.hf-vue-bouton[aria-pressed="true"]'));
-        await page.locator('[data-filtre="flux"] .hf-filtre-bouton').click();
+                await page.locator('[data-filtre="flux"] .hf-filtre-bouton').click();
         assert.deepEqual(await axe(page), [], 'menu « Flux » ouvert');
         await page.keyboard.press('Escape');
         await page.locator('[data-filtre="fin"] .hf-filtre-bouton').click();
         assert.deepEqual(await axe(page), [], 'menu de filtre ouvert');
         await mesurer('option du menu', page.locator('.hf-filtre-option[aria-selected="true"], .hf-filtre-option.actif'));
         await page.keyboard.press('Escape');
-        await page.getByRole('button', { name: 'Tout réinitialiser', exact: true }).click();
+        await reinitialiser(page);
         assert.deepEqual(fautes, []);
       });
     }

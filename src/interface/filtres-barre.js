@@ -132,8 +132,8 @@ export class MenuFiltre extends Component {
   }
 }
 
-// Section « Filtrer » de la barre d'outils (version 0.70.0) : trois menus et
-// « Retirer les filtres » dès qu'un filtre est actif. Au téléphone, repliée
+// Section « Filtrer » de la barre d'outils (version 0.70.0) : trois menus,
+// chacun avec la croix de son filtre. Au téléphone, repliée
 // derrière « Filtres (n) » (bouton de la barre d'outils, src/interface/outils.js).
 export function nombreDeFiltres(filtres) {
   return filtres ? [filtres.financeur, filtres.offreur, filtres.destination].filter(Boolean).length : 0;
@@ -142,7 +142,6 @@ export function SectionFiltrer({ app, filtres }) {
   const S = app.state;
   const pathos = S.perimetre === 'pathologies';
   const valeurs = { fin: filtres && filtres.financeur, off: filtres && filtres.offreur, dest: filtres && filtres.destination };
-  const n = nombreDeFiltres(filtres);
   const raisons = {
     fin: S.perimetre === 'ondam' ? 'Sans objet en ONDAM : un seul financeur, l’Assurance Maladie' : 'Sans objet dans ce périmètre',
     off: 'Sans objet dans ce périmètre', dest: 'Les destinations ne sont décrites que pour la CSBM',
@@ -152,6 +151,6 @@ export function SectionFiltrer({ app, filtres }) {
     ${pathos ? html`<span class="hf-filtres-note">Pas de filtre dans la vue « Pathologies » : zoomez sur un bloc.</span>`
       : html`${COLONNES_NIVEAUX.map(c => html`<${MenuFiltre} key=${c.cle} app=${app} cle=${c.cle} valeur=${valeurs[c.cle]} titre=${titreFiltre(c.cle, S.perimetre)}
           inactif=${!filtrePossible(S.perimetre, c.cle)} raison=${raisons[c.cle]} choisir=${id => app.filtrer(c.cle, { [CHAMP_FILTRE[c.cle]]: id })} />`)}
-        ${n ? html`<button type="button" class="hf-outil hf-filtres-retirer" onClick=${() => app.setState({ activeFin: null, activeOff: null, activeGroup: null, hoverNode: null })}>Retirer les filtres</button>` : null}`}
+`}
   </div>`;
 }

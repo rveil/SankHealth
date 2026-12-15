@@ -180,8 +180,7 @@ Captures soumises à l'auteur avant la livraison de la refonte des filtres et de
 
 | Fichier | Contenu |
 |---|---|
-| `1-ordinateur-1440` | Barre d'outils en trois sections (« Filtrer », « Couleurs », « Autres »), filtre « Organismes complémentaires » actif, menu « Flux » ouvert, titre « Financeurs » détaillé, bascule « Diagramme | Tableau », zoom flottant (`?detail=fin&financeur=amc`). |
-| `2-ordinateur-1440-modes-actives` | Style éditorial, zoom sur les médecins généralistes avec la colonne des modes de rémunération : en-tête « Rémunération » enfoncé, titres sans niveau plus fin en texte simple (`?entite=mg&isoler=1&modes=1&style=editorial`). |
-| `3-ordinateur-1440-tableau` | Tableau des flux à la place du dessin (`?panneau=tableau&financeur=menages`). |
-| `4-telephone-390-filtres`, `5-telephone-390-reglages` | Téléphone : panneaux « Filtres (1) » et « Réglages ». |
-
+| `1-ordinateur-1440` | Barre d'outils en trois sections (« Filtrer », « Apparence », « Partager »), deux filtres actifs, bandeau de la vue (fil d'Ariane à gauche, filtres actifs en puces à droite), titre « Financeurs » détaillé (chevron ⌄), groupe de zoom discret avec le bouton de la barre d'outils (`?detail=fin&financeur=amc&destination=agg_salaires&entite=agg_med`). |
+| `2-ordinateur-1440-barre-masquee` | Barre d'outils masquée : les filtres actifs restent dans le bandeau (`?financeur=menages&entite=agg_es_pub&isoler=1&detailler=1`). |
+| `3-ordinateur-1440-exporter-tableau` | Menu « Exporter » ouvert, avec « Voir le tableau des flux » (`?financeur=menages`). |
+| `4-telephone-390`, `5-telephone-390-panneaux` | Téléphone : bandeau de la vue (puces sous le fil d'Ariane), boutons « Filtres », « Apparence », « Exporter », panneaux « Apparence » et « Exporter » ouverts. |

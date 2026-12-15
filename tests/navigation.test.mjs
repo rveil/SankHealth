@@ -5,7 +5,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { SAUT, demarrer, ouvrir, debordement, partager, dessinAJour } from './navigateur.mjs';
+import { SAUT, demarrer, ouvrir, debordement, partager, dessinAJour, vueTableau } from './navigateur.mjs';
 
 const AGREGATS = JSON.parse(fs.readFileSync(new URL('../data/agregats.json', import.meta.url), 'utf8'));
 const DEF = String(AGREGATS.annee_par_defaut);
@@ -393,7 +393,7 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       assert.match(b, /Comparaison 2021 → \d{4}/);
       assert.match(b, /euros courants/);
       assert.ok(await page.locator('.hf-diagramme svg text', { hasText: /Md€ \([+−]\d/ }).count() > 0, 'écarts sur le diagramme');
-      await page.locator('.hf-vue-bouton[data-vue="tableau"]').click();
+      await vueTableau(page);
       assert.deepEqual(await page.locator('#hf-tableau-vue thead th').allTextContents(), ['Origine', 'Destination', 'Montant', '2021', 'Écart', 'Sens', 'Statut']);
       await page.keyboard.press('Escape');
       await page.getByLabel('Comparer à').selectOption('');

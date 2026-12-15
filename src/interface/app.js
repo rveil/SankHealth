@@ -33,7 +33,7 @@ import { descriptionVue } from './partager.js';
 import { BarreOutils } from './outils.js';
 import { Pied } from './pied.js';
 import { transitionZoom, transitionFondu } from './transitions.js';
-import { BandeauPerimetre, BandeauFiltre, BandeauComparaison, FilAriane, Scene, Legende } from './zone-diagramme.js';
+import { BandeauPerimetre, BandeauVue, BandeauComparaison, Scene, Legende } from './zone-diagramme.js';
 import { suivreLaPile, appliquerCran, retour as retourPile } from './pile.js';
 import { etatDeLAdresse, restaurerLAdresse, completerLAdresse, suivreLAdresse } from './adresse.js';
 import { FenetreColonne } from './arborescence.js';
@@ -71,7 +71,7 @@ export class App extends Component {
       Wc: 1400, Hc: 720, marge: 24,
       ...adresse,
       hoverNode: null,
-      filtresOuverts: false, reglagesOuverts: false, menuPartager: false, ficheDepliee: false, ...ouverturesDeLEtat(props.donnees, adresse), legendeOuverte: false, presentation: false, exportEnCours: false, lienCopie: null, codeCopie: null, impression: null,
+      filtresOuverts: false, reglagesOuverts: false, barreMasquee: false, menuPartager: false, ficheDepliee: false, ...ouverturesDeLEtat(props.donnees, adresse), legendeOuverte: false, presentation: false, exportEnCours: false, lienCopie: null, codeCopie: null, impression: null,
       z: 1, px: 0, py: 0, yOver: {},
     };
     this.importations = {};
@@ -572,10 +572,12 @@ export class App extends Component {
     if (bouton && (!a || a === document.body || !a.isConnected || a.closest('.hf-menu-liste'))) bouton.focus();
   });
   // Fermer une fenêtre (tableau, limites, aide, « Explorer ») garde la vue.
-  // le tableau des flux (dans le cadre du diagramme) rend le focus à la bascule « Diagramme »
+  // Tableau des flux (menu « Exporter », version 0.70.0) : à la place du dessin ;
+  // le fermer (Échap, « Revenir au diagramme ») rend le focus au diagramme.
+  voirTableau = () => this.setState({ panneau: 'tableau', menuPartager: false, hoverNode: null }, () => { const el = document.getElementById('hf-tableau-vue'); if (el) el.focus(); });
   fermer = () => {
     const tableau = this.state.panneau === 'tableau';
-    this.setState({ panneau: null }, () => { if (tableau) { const b = document.querySelector('.hf-vue-bouton[data-vue="diagramme"]'); if (b) b.focus(); } });
+    this.setState({ panneau: null }, () => { if (tableau) { const d = document.getElementById('hf-diagramme'); if (d) d.focus(); } });
   };
 
   // ---- Mode présentation ----
@@ -773,9 +775,8 @@ export class App extends Component {
 
         <${BandeauPerimetre} bandeau=${bandeau} pathos=${pathos} />
 
-        <${BandeauFiltre} app=${this} filtres=${filtres} dePerim=${dePerim} />
         <${BandeauComparaison} app=${this} />
-        <${FilAriane} app=${this} filtres=${filtres} fiche=${fiche} />
+        <${BandeauVue} app=${this} filtres=${filtres} fiche=${fiche} dePerim=${dePerim} />
 
         <${Scene} app=${this} diagramme=${diagramme} fiche=${fiche} filtreFiche=${filtreFiche} ficheRepliee=${ficheRepliee} dePerim=${dePerim} />
 

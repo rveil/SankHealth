@@ -1,11 +1,12 @@
 // Barre d'outils au-dessus du diagramme (version 0.70.0), en trois sections
-// précédées de leur intitulé : « Filtrer » (trois menus, « Retirer les
-// filtres » ; src/interface/filtres-barre.js), « Couleurs » (menu « Flux »,
-// bouton « Style » ; src/interface/reglages-dessin.js) et « Autres »
-// (« Partager », « Tout réinitialiser »). Au téléphone, deux boutons,
-// « Filtres (n) » et « Réglages », ouvrent chacun leur panneau. Le zoom et
-// l'aide des gestes flottent dans le cadre du diagramme, la bascule
-// « Diagramme | Tableau » est au-dessus du dessin (src/interface/zone-diagramme.js).
+// précédées de leur intitulé : « Filtrer » (trois menus, chacun avec sa croix ;
+// src/interface/filtres-barre.js), « Apparence » (menu « Flux », bouton
+// « Style » ; src/interface/reglages-dessin.js) et « Partager » (menu
+// « Exporter », bouton « Plein écran »). Au téléphone, trois boutons,
+// « Filtres (n) », « Apparence » et « Exporter », ouvrent chacun leur panneau
+// (« Exporter » ouvre directement la liste du menu). Le bouton en tête du
+// groupe de zoom, dans le cadre du diagramme, masque ou affiche la barre
+// (src/interface/zone-diagramme.js).
 
 import { html } from './html.js';
 import { MenuPartager } from './partager.js';
@@ -16,23 +17,24 @@ import { SectionCouleurs } from './reglages-dessin.js';
 export function BarreOutils({ app, filtres }) {
   const S = app.state, perim = app.props.modele.PERIMETRES[S.perimetre];
   const n = nombreDeFiltres(filtres);
-  const bascule = (cle, id, libelle, compte) => html`<button type="button" class=${'hf-outil hf-bascule-panneau hf-bascule-' + cle} aria-expanded=${S[cle] ? 'true' : 'false'} aria-controls=${id}
+  const bascule = (cle, id, libelle, compte, classe = cle) => html`<button type="button" class=${'hf-outil hf-bascule-panneau hf-bascule-' + classe} aria-expanded=${S[cle] ? 'true' : 'false'} aria-controls=${id}
     onClick=${() => app.setState({ [cle]: !S[cle] })}>${libelle}${compte ? html`<span class="hf-invisible">${compte}</span>` : null} <span aria-hidden="true">${S[cle] ? '▴' : '▾'}</span></button>`;
-  return html`<div class="hf-outils">
+  return html`<div class="hf-outils" id="hf-barre-outils" hidden=${!!S.barreMasquee && !S.presentation}>
     <span class="hf-titre-presentation">${perim.libelle} ${S.year} · Les flux financiers de la santé en France</span>
     <div class="hf-outils-telephone">
       ${bascule('filtresOuverts', 'hf-filtres', `Filtres${n ? ` (${n})` : ''}`, n ? ` : ${n} filtre${n > 1 ? 's' : ''} actif${n > 1 ? 's' : ''}` : '')}
-      ${bascule('reglagesOuverts', 'hf-reglages', 'Réglages', '')}
+      ${bascule('reglagesOuverts', 'hf-section-apparence', 'Apparence', '')}
+      ${bascule('menuPartager', 'hf-menu-partager', 'Exporter', '', 'exporter')}
     </div>
     <${SectionFiltrer} app=${app} filtres=${filtres} />
-    <div class=${'hf-outils-fin' + (S.reglagesOuverts ? ' ouverte' : '')} id="hf-reglages">
+    <div class="hf-outils-fin">
       <${SectionCouleurs} app=${app} />
-      <div class="hf-outils-section hf-section-autres" role="group" aria-labelledby="hf-titre-autres">
-        <span class="hf-section-titre" id="hf-titre-autres">Autres</span>
+      <div class="hf-outils-section hf-section-partager" role="group" aria-labelledby="hf-titre-partager">
+        <span class="hf-section-titre" id="hf-titre-partager">Partager</span>
         <${MenuPartager} app=${app} />
-        <button type="button" class="hf-outil hf-reinitialiser" title="Revenir à la vue par défaut (l’année et le style restent inchangés)" onClick=${app.reinitialiser}>Tout réinitialiser</button>
+        <button type="button" class="hf-outil hf-plein-ecran" aria-keyshortcuts="P" title="Diagramme en plein écran (touche P ; Échap pour sortir)" onClick=${() => app.basculerPresentation(true)}>Plein écran</button>
       </div>
     </div>
-    ${S.presentation ? html`<button type="button" class="hf-outil hf-presentation" aria-pressed="true" onClick=${() => app.basculerPresentation(false)}>Quitter la présentation</button>` : null}
+    ${S.presentation ? html`<button type="button" class="hf-outil hf-presentation" aria-pressed="true" onClick=${() => app.basculerPresentation(false)}>Quitter le plein écran</button>` : null}
   </div>`;
 }

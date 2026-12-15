@@ -5,7 +5,7 @@
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { SAUT, demarrer, ouvrir, dessinAJour, playwright } from './navigateur.mjs';
+import { SAUT, demarrer, ouvrir, dessinAJour, playwright, vueTableau } from './navigateur.mjs';
 
 const FERMER = 'Fermer la fiche et revenir à la vue d’ensemble';
 
@@ -204,7 +204,7 @@ test('navigation : gestes de la pile (croix, Retour, bascule, clic dans le vide,
       assert.equal(p().get('entite'), 'agg_es_pub', 'Échap ferme la fenêtre d’abord, sans remonter');
       // clic dans le panneau et sur un bouton de la barre d'outils
       await panneau.locator('.texte').first().click();
-      await page.locator('.hf-vue-bouton[data-vue="tableau"]').click();
+      await vueTableau(page);
       await page.locator('#hf-tableau-vue').waitFor();
       await page.keyboard.press('Escape');
       assert.equal(p().get('entite'), 'agg_es_pub');
@@ -234,10 +234,10 @@ test('navigation : gestes de la pile (croix, Retour, bascule, clic dans le vide,
       // menu « Partager » : un clic dans le vide le referme sans remonter
       await noeud('agg_pharma').click();
       await panneau.waitFor();
-      await page.getByRole('button', { name: 'Partager', exact: true }).click();
+      await page.getByRole('button', { name: 'Exporter', exact: true }).click();
       await dessinAJour(page);
       await clicVide();
-      assert.equal(await page.getByRole('button', { name: 'Partager', exact: true }).getAttribute('aria-expanded'), 'false');
+      assert.equal(await page.getByRole('button', { name: 'Exporter', exact: true }).getAttribute('aria-expanded'), 'false');
       assert.equal(p().get('entite'), 'agg_pharma', 'le clic ne fait que refermer le menu');
       await clicVide();
       await sans('entite');

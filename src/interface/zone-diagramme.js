@@ -17,7 +17,9 @@ import { LIBELLES_STATUT } from '../statut.js';
 import { legendeDeLaVue } from '../legende.js';
 import { blocSelectionne, cheminAffiche, zoomUtile, secteursProposes } from '../navigation.js';
 import { secteursActifs } from '../etat.js';
-import { libelleFiltres } from '../vue.js';
+import { libelleFiltres, libelleNoeudFiltre } from '../vue.js';
+import { titreFiltre } from './filtres-barre.js';
+import { CHAMP_FILTRE } from '../niveaux-colonnes.js';
 import { PRORATA } from '../filtres.js';
 import { evolutionMontree } from '../perspective.js';
 import { limitesComparaison, ondamConstantCompare } from '../comparaison.js';
@@ -41,20 +43,35 @@ export function BandeauPerimetre({ bandeau, pathos }) {
     ${bandeau.rapprochement ? html`<span class="hf-rapprochement"> ${bandeau.rapprochement} <span class="hf-statut calcule">Calculé</span></span>` : null}</div>`;
 }
 
-// Bandeau de la vue filtrée (hors zoom : le fil d'Ariane en tient lieu).
-// filtres : filtres actifs de la vue, ou null ; dePerim : « de la CSBM »…
-export function BandeauFiltre({ app, filtres, dePerim }) {
+// Filtres actifs (version 0.70.0), à droite du bandeau de la vue : montant
+// de la vue filtrée et son statut, en bref, puis une puce par filtre, avec sa
+// croix (utile quand la barre d'outils est masquée).
+function FiltresActifs({ app, filtres, dePerim }) {
   const S = app.state, M = app.props.modele, vue = app.vue, g = app.graph;
-  const nEntite = S.entite && vue ? vue.entite : null;
-  // zoom : le fil d'Ariane tient lieu de bandeau de filtre
-  const isole = !!(nEntite && filtres && filtres.entite);
-  if (!(vue && vue.filtre && !isole)) return null;
-  const libFiltre = libelleFiltres(M, filtres, nEntite ? nEntite.label : S.entite);
-  // montants obtenus au prorata (une partie seulement d'un flux d'origine)
+  const ids = filtres ? [['fin', filtres.financeur], ['off', filtres.offreur], ['dest', filtres.destination]].filter(([, id]) => id) : [];
+  if (!(vue && vue.filtre && ids.length)) return null;
   const aval = vue.graphe.links.some(l => l.part < 1 - 1e-9);
-  return html`<div class="hf-bandeau hf-filtre" role="status">
-    <strong>Vue filtrée</strong> (${libFiltre}) : <span class="hf-num">${fmt(g ? g.total : 0)}</span>, soit ${pct(g ? g.total : 0, g ? g.totalPerimetre : 1)} ${dePerim} ${app.anneeVue()}${aval ? html` <span class="hf-statut calcule" title=${PRORATA}>Calculé</span>` : null}.
+  const libLong = libelleFiltres(M, { ...filtres, entite: null });
+  return html`<div class="hf-filtre hf-filtres-actifs" role="status">
+    <span class="hf-filtre-resume"><strong>Vue filtrée</strong><span class="hf-invisible"> (${libLong})</span> : <span class="hf-num">${fmt(g ? g.total : 0)}</span>, soit ${pct(g ? g.total : 0, g ? g.totalPerimetre : 1)} ${dePerim} ${app.anneeVue()}${aval ? html` <span class="hf-statut calcule" title=${PRORATA}>Calculé</span>` : null}</span>
+    <ul class="hf-puces-filtres" aria-label="Filtres actifs">
+      ${ids.map(([cle, id]) => {
+        const lib = libelleNoeudFiltre(M, id), titre = titreFiltre(cle, S.perimetre);
+        return html`<li key=${cle}><span class="hf-puce-filtre" data-puce-filtre=${cle}><span class="hf-invisible">${titre} : </span>${lib}<button type="button" class="hf-puce-retirer" aria-label=${`Retirer le filtre ${titre} : ${lib}`} title="Retirer ce filtre"
+          onClick=${() => app.setState({ [CHAMP_FILTRE[cle]]: null, hoverNode: null })}>×</button></span></li>`;
+      })}
+    </ul>
   </div>`;
+}
+
+// Bandeau de la vue (version 0.70.0 : fil d'Ariane et vue filtrée réunis) :
+// fil d'Ariane à gauche, filtres actifs à droite (sous le fil au téléphone).
+export function BandeauVue({ app, filtres, fiche, dePerim }) {
+  const ariane = FilAriane({ app, filtres, fiche });
+  const actifs = FiltresActifs({ app, filtres, dePerim });
+  if (!ariane && !actifs) return null;
+  const isole = !!(filtres && filtres.entite);
+  return html`<div class=${'hf-bandeau hf-bandeau-vue' + (ariane ? ' hf-entite' : '') + (isole ? ' isole' : '')}>${ariane}${actifs}</div>`;
 }
 
 // Bandeau de la comparaison d'années : écart total, limites, légende des couleurs.
@@ -82,7 +99,7 @@ export function BandeauComparaison({ app }) {
 // intérieure), suivi du seul montant et du statut de la fiche. Dans le zoom
 // sur les médecins libéraux (version 0.53.0), la case « Par secteur
 // conventionnel » subdivise les blocs de médecins ; le fil le rappelle.
-export function FilAriane({ app, filtres, fiche }) {
+function FilAriane({ app, filtres, fiche }) {
   const S = app.state, M = app.props.modele, vue = app.vue, g = app.graph;
   const nEntite = S.entite && vue ? vue.entite : null;
   if (!nEntite) return null;
@@ -97,7 +114,7 @@ export function FilAriane({ app, filtres, fiche }) {
   const caseSecteurs = isole && secteursProposes(M, S);
   const cocheeSecteurs = caseSecteurs && secteursActifs(M, S);
   const parSecteur = cocheeSecteurs && !M.SECTEURS.estBande(S.entite);
-  return html`<div class=${'hf-bandeau hf-entite' + (isole ? ' isole' : '')}>
+  return html`<div class="hf-bandeau-ariane">
     <nav class="hf-ariane" aria-label=${isole ? 'Niveaux de zoom' : 'Bloc sélectionné'}>
       <ol>
         <li><button type="button" class="hf-lien" title="Revenir au diagramme complet, sans sélection" onClick=${app.vueEnsemble}>Vue d’ensemble</button></li>
@@ -140,11 +157,9 @@ export function Scene({ app, diagramme, fiche, filtreFiche, ficheRepliee, dePeri
   // annonce aux lecteurs d'écran : le focus reste sur le bloc sélectionné
   const annonce = nSel ? `« ${nSel.label} » sélectionné${zoomSel ? ' ; Entrée à nouveau pour zoomer' : ''}.` : '';
   const tableau = S.panneau === 'tableau' && !S.integre;
-  const vue = (id, libelle) => html`<button type="button" class="hf-vue-bouton" data-vue=${id} aria-pressed=${(id === 'tableau') === tableau ? 'true' : 'false'}
-    onClick=${() => { if ((id === 'tableau') === tableau) return; app.setState({ panneau: id === 'tableau' ? 'tableau' : null, hoverNode: null }, () => { const el = document.getElementById(id === 'tableau' ? 'hf-tableau-vue' : 'hf-diagramme'); if (el) el.focus(); }); }}>${libelle}</button>`;
   return html`<div class="hf-scene" onDblClick=${app.onDblClick}>
     <div class="hf-cadre">
-    ${!S.integre && !S.impression ? html`<div class="hf-vues" role="group" aria-label="Vue des flux">${vue('diagramme', 'Diagramme')}${vue('tableau', 'Tableau')}</div>` : null}
+    ${!S.integre && !S.impression && !tableau ? html`<button type="button" class="hf-evitement hf-alternative" onClick=${app.voirTableau}>Voir le tableau des flux, alternative textuelle du diagramme</button>` : null}
     <div class="hf-dessin">
     <div class="hf-diagramme" id="hf-diagramme" tabindex="-1" ref=${app.refConteneur} onPointerDownCapture=${app.onPointerCapture} style=${{ '--rapport': `${app.taille().W} / ${app.taille().H}` }}>
       ${diagramme}
@@ -156,11 +171,14 @@ export function Scene({ app, diagramme, fiche, filtreFiche, ficheRepliee, dePeri
           <div class="part" data-evolution-survol="">Évolution ${infobulle.serie.serie[0].annee}-${infobulle.serie.serie.at(-1).annee}, euros courants · ${LIBELLES_STATUT[infobulle.serie.statut]}</div>` : null}
       </div>` : null}
     </div>
-    ${!S.integre && !S.impression ? html`<div class="hf-zoom-flottant" role="group" aria-label="Zoom" hidden=${tableau}>
-      <button type="button" class="hf-outil" aria-label="Zoom avant" title="Zoom avant" onClick=${() => app.zoomer(1.25)}>+</button>
-      <button type="button" class="hf-outil" aria-label="Zoom arrière" title="Zoom arrière" onClick=${() => app.zoomer(1 / 1.25)}>−</button>
-      <button type="button" class="hf-outil" aria-label="Recentrer le diagramme" title="Recentrer le diagramme" onClick=${app.recentrer}>⟲</button>
-      <button type="button" class="hf-outil hf-aide-bouton" aria-label="Aide : gestes et raccourcis" title="Aide : gestes et raccourcis" onClick=${() => app.setState({ panneau: 'aide' })}>?</button>
+    ${!S.integre && !S.impression ? html`<div class="hf-zoom-flottant" role="group" aria-label="Barre d’outils et zoom" hidden=${tableau}>
+      <button type="button" class="hf-icone hf-bascule-barre" aria-controls="hf-barre-outils" aria-expanded=${S.barreMasquee ? 'false' : 'true'}
+        aria-label=${S.barreMasquee ? 'Afficher la barre d’outils' : 'Masquer la barre d’outils'} title=${S.barreMasquee ? 'Afficher la barre d’outils' : 'Masquer la barre d’outils'}
+        onClick=${() => app.setState({ barreMasquee: !S.barreMasquee })}><span aria-hidden="true">\u2630</span></button>
+      <button type="button" class="hf-icone" aria-label="Zoom avant" title="Zoom avant" onClick=${() => app.zoomer(1.25)}><span aria-hidden="true">+</span></button>
+      <button type="button" class="hf-icone" aria-label="Zoom arrière" title="Zoom arrière" onClick=${() => app.zoomer(1 / 1.25)}><span aria-hidden="true">−</span></button>
+      <button type="button" class="hf-icone" aria-label="Recentrer le diagramme" title="Recentrer le diagramme" onClick=${app.recentrer}><span aria-hidden="true">⟲</span></button>
+      <button type="button" class="hf-icone hf-aide-bouton" aria-label="Aide : gestes et raccourcis" title="Aide : gestes et raccourcis" onClick=${() => app.setState({ panneau: 'aide' })}><span aria-hidden="true">?</span></button>
     </div>` : null}
     ${tableau ? html`<${TableauFlux} app=${app} />` : null}
     </div>

@@ -1,6 +1,7 @@
-// Menu « Partager » : lien de la vue, exports (image SVG et PNG, CSV,
-// classeur Excel, jeu de données JSON), impression, code d'intégration et
-// mode présentation ; description de la vue (sous-titre des images, en-tête
+// Menu « Exporter » (« Partager » jusqu'à la version 0.69.0) : tableau des
+// flux, lien de la vue, exports (image SVG et PNG, CSV, classeur Excel, jeu de
+// données JSON), impression, code d'intégration (le plein écran est un bouton
+// de la section « Partager », version 0.70.0) ; description de la vue (sous-titre des images, en-tête
 // de l'impression).
 
 import { html } from './html.js';
@@ -133,8 +134,9 @@ export function MenuPartager({ app }) {
   const S = app.state;
   return html`<div class="hf-menu">
     <button type="button" class="hf-outil hf-menu-bouton" aria-expanded=${S.menuPartager ? 'true' : 'false'} aria-controls="hf-menu-partager"
-      onClick=${() => app.setState({ menuPartager: !S.menuPartager })}>Partager <span aria-hidden="true">▾</span></button>
-    <div class="hf-menu-liste" id="hf-menu-partager" role="group" aria-label="Partager, exporter, présenter" hidden=${!S.menuPartager}>
+      onClick=${() => app.setState({ menuPartager: !S.menuPartager })}>Exporter <span aria-hidden="true">▾</span></button>
+    <div class="hf-menu-liste" id="hf-menu-partager" role="group" aria-label="Exporter, partager" hidden=${!S.menuPartager}>
+      <button type="button" class="hf-outil hf-voir-tableau" title="Alternative textuelle du diagramme : chaque flux de la vue, à la place du dessin" onClick=${() => app.voirTableau()}>Voir le tableau des flux</button>
       <button type="button" class="hf-outil" onClick=${() => copierLien(app)} title="Copier l’adresse de la vue affichée">${S.lienCopie === 'ok' ? 'Lien copié' : 'Copier le lien'}</button>
       ${S.lienCopie === 'echec' ? html`<input class="hf-lien-copie" readonly value=${location.href} aria-label="Adresse de la vue à copier" onFocus=${e => e.target.select()} />` : null}
       <button type="button" class="hf-outil" disabled=${S.exportEnCours} onClick=${() => exporterImage(app, 'svg')}>Exporter l’image en SVG</button>
@@ -146,7 +148,6 @@ export function MenuPartager({ app }) {
       <button type="button" class="hf-outil" onClick=${() => copierCode(app)} title="Code <iframe> du diagramme seul, dans la vue affichée">${S.codeCopie === 'ok' ? 'Code copié' : 'Copier le code d’intégration'}</button>
       ${S.codeCopie === 'echec' ? html`<textarea class="hf-lien-copie" readonly rows="4" aria-label="Code d’intégration à copier" onFocus=${e => e.target.select()}>${codeIntegration(app)}</textarea>` : null}
       ${S.messageExport ? html`<p class="hf-message-export" role="status">${S.messageExport}</p>` : null}
-      <button type="button" class="hf-outil" aria-keyshortcuts="P" title="Touche P ; Échap pour sortir" onClick=${() => app.basculerPresentation(true)}>Mode présentation</button>
     </div>
   </div>`;
 }

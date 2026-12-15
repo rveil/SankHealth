@@ -10,8 +10,8 @@
 // est dépliée (tablette et téléphone, où elle est sinon repliée en bas)
 // quand la commande s'y trouve.
 // Version 0.70.0 : plus de volet « Affichage » ; au téléphone seulement, la
-// section « Filtrer » est repliée derrière « Filtres (n) », les sections
-// « Couleurs » et « Autres » derrière « Réglages ».
+// section « Filtrer » est repliée derrière « Filtres (n) », la section
+// « Apparence » derrière « Apparence ».
 export const OUVERTURES = { filtres: 'filtresOuverts', reglages: 'reglagesOuverts', partager: 'menuPartager', fiche: 'ficheDepliee' };
 // Le menu « Partager » s'ouvre sur la carte de lecture : la démo ne l'ouvre pas, elle désigne son bouton.
 
@@ -36,14 +36,15 @@ export const REPERES = {
   // le bandeau entier : sur un écran étroit, le montant passe sous le fil d'Ariane
   ariane: { sel: '.hf-entite' },
   comparer: { sel: '#hf-comparer' },
-  partager: { sel: '.hf-menu-bouton', ouvre: 'reglages' },
+  // menu « Exporter » (« Partager » jusqu'à la version 0.69.0) ; au téléphone, le bouton « Exporter » de la barre
+  partager: { sel: '.hf-menu-bouton, .hf-bascule-exporter' },
   // parcours des fonctionnalités (version 0.56.0)
   'explorer-bouton': { sel: '.hf-explorer-bouton' },
   'demo-bouton': { sel: '.hf-demo-bouton' },
   'thematiques-bouton': { sel: '.hf-thematiques-bouton' },
   croissance: { sel: '.hf-panneau [data-bloc="croissance"] .hf-periode', ouvre: 'fiche' },
-  // bascule « Diagramme | Tableau », au-dessus du dessin (version 0.70.0)
-  tableau: { sel: '.hf-vue-bouton[data-vue="tableau"]' },
+  // tableau des flux : entrée du menu « Exporter » (version 0.70.0)
+  tableau: { sel: '.hf-menu-bouton, .hf-bascule-exporter' },
   'info-reste': { sel: '[data-tuile="reste_a_charge"]' },
 };
 
@@ -64,7 +65,8 @@ export function trouver(cible, racine = document) {
   const r = reperePour(cible);
   if (!r) return null;
   let el = null;
-  if (r.sel) el = racine.querySelector(r.sel);
+  // premier élément affiché (un sélecteur peut viser la commande de l'ordinateur et celle du téléphone)
+  if (r.sel) el = [...racine.querySelectorAll(r.sel)].find(e => e.getClientRects().length > 0) || null;
   else {
     const zone = racine.querySelector(r.dans);
     if (zone) el = [...zone.querySelectorAll('button')].find(b => b.textContent.replace(/\s+/g, ' ').trim() === r.bouton) || null;

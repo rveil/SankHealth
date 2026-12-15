@@ -329,7 +329,7 @@ export function rendreDiagramme(app) {
   // Offreurs de soins (ou Postes) et Destinations est un bouton qui détaille la
   // colonne d'un niveau par rapport à la vue (vue d'ensemble, zoom, vue
   // filtrée) ; second clic : retour. Chevron › au repos, ⌄ enfoncé, et la
-  // mention « détaillé » ; grisé sans niveau plus fin. Le « i » suit.
+  // titre simple sans niveau plus fin. Le « i » suit (version 0.70.0 : sans mention, le chevron suffit).
   const bascules = !pathos && app.basculesColonnes ? app.basculesColonnes() : null;
   const CLE_DU_TITRE = { 0: 'fin', 1: 'off', 3: 'dest' };
   const OBJETS = { fin: 'les financeurs', off: S.perimetre === 'csbm' ? 'les offreurs de soins' : 'les postes', dest: 'les destinations' };
@@ -365,16 +365,12 @@ export function rendreDiagramme(app) {
     const xi = x - 6 + w + 3 * F;
     info(COLONNE_DU_TITRE[c], xi, LIBELLES_INFO[COLONNE_DU_TITRE[c]]);
     finTitre[c] = xi + 20 * F;
-    if (enfonce) {
-      pillules.push({ x: finTitre[c], el: html`<text key=${'detaille' + cle} data-detaille=${cle} x=${finTitre[c] + 2} y=${13 * F} font-size=${10 * F} font-weight="600" font-style="italic" fill=${P.muted} font-family=${POLICE} aria-hidden="true">détaillé</text>` });
-      finTitre[c] += largeurTexte('détaillé', 10 * F, 600) + 6;
-    }
   });
   // Colonnes optionnelles (version 0.22.0) : leur titre est un bouton, grisé
   // quand la vue ne s'y prête pas, enfoncé quand la colonne est affichée.
   const entetes = [];
   // Version 0.70.0 : même forme que les titres-bascules (chevron › au repos,
-  // ⌄ enfoncé, mention « activé » après le « ? ») ; colonne indisponible :
+  // ⌄ enfoncé, sans mention) ; colonne indisponible :
   // titre simple, non cliquable (la fenêtre « ? » dit pourquoi).
   const entete = ({ cle, x, formes, place, etat, libelle, titre, activer }) => {
     const grise = etat === 'grise', enfonce = etat === 'enfonce';
@@ -397,12 +393,6 @@ export function rendreDiagramme(app) {
       <rect data-entete-fond="" x=${x - 6} y="1" width=${w} height=${17 * F} rx=${8.5 * F} fill=${enfonce ? P.accent : P.bg} stroke=${P.accent} stroke-width="1.2" />
       <text x=${x} y=${13 * F} font-size=${10.5 * F} font-weight="700" letter-spacing="0.1em" font-family=${POLICE} fill=${enfonce ? P.surAccent : P.accent}>${texte}</text>
     </g>` });
-    // mention « activé » après le « ? », si elle tient avant le titre suivant (sinon, le titre enfoncé et son chevron suffisent)
-    const xmention = x - 6 + w + 1 + 20 * F;
-    if (enfonce && xmention + 2 + largeurTexte('activé', 10 * F, 600) <= x + place) {
-      const xm = xmention;
-      entetes.push({ x: xm, el: html`<text key=${'active' + cle} data-active=${cle} x=${xm + 2} y=${13 * F} font-size=${10 * F} font-weight="600" font-style="italic" fill=${P.muted} font-family=${POLICE} aria-hidden="true">activé</text>` });
-    }
     return x - 6 + w;
   };
   // « Modes de rémunération », entre les financeurs et les offreurs (hors ONDAM)

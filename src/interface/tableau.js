@@ -1,7 +1,8 @@
 // Alternative textuelle du diagramme : tableau des flux de la vue affichée
 // (origine, destination, montant, statut). Depuis la version 0.70.0, il
-// s'affiche dans le cadre du diagramme, à la place du dessin (bascule
-// « Diagramme | Tableau » ; adresse inchangée : « panneau=tableau »).
+// s'affiche dans le cadre du diagramme, à la place du dessin (menu
+// « Exporter », « Voir le tableau des flux » ; Échap ou « Revenir au
+// diagramme » pour sortir ; adresse inchangée : « panneau=tableau »).
 
 import { html } from './html.js';
 import { fmt, fmtPrecis, fmtEcart, pctEcart } from '../format.js';
@@ -28,8 +29,13 @@ export function TableauFlux({ app }) {
   const ecart = l => { const e = c && c.liens[l.a + '>' + l.b]; return e ? fmtEcart(e.ecart) + (e.pct != null ? ' (' + pctEcart(e.pct) + ')' : '') : '—'; };
   return html`<section class="hf-tableau-vue" id="hf-tableau-vue" aria-labelledby="hf-tableau-titre" tabindex="-1">
     <div class="tete">
-      <div class="nature"><span class="type">Alternative textuelle du diagramme</span></div>
-      <h2 id="hf-tableau-titre">Flux · ${titreVue}</h2>
+      <div class="tete-ligne">
+        <div>
+          <div class="nature"><span class="type">Alternative textuelle du diagramme</span></div>
+          <h2 id="hf-tableau-titre">Flux · ${titreVue}</h2>
+        </div>
+        <button type="button" class="hf-outil hf-retour-diagramme" onClick=${app.fermer}>Revenir au diagramme</button>
+      </div>
     </div>
     <div class="corps">
       <p class="texte">${lignes.length} flux de la vue affichée, ${pathos ? 'des groupes de pathologies vers les postes' : 'du financement vers les destinations'}, par montant décroissant au sein de chaque colonne. Total ${g.filtre ? (pathos ? 'de la vue zoomée' : 'de la vue filtrée') : pathos ? 'de la cartographie' : dePerimetre(perim.libelle)} : ${fmt(g.total)}.${c ? ` Comparaison avec ${c.annee} : écarts en euros courants.` : ''}</p>

@@ -10,7 +10,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { creerServeur, PREFIXE } from '../outils/serveur.mjs';
-import { DEPLIER_VOLET, filtrer, couleurs, style, basculer } from './navigateur.mjs';
+import { DEPLIER_VOLET, filtrer, couleurs, style, basculer, reinitialiser } from './navigateur.mjs';
 import { chargerTout, ANNEES } from './aides.mjs';
 import { fmt, fmtFourchette } from '../src/format.js';
 
@@ -146,7 +146,7 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
       // vue détaillée : mêmes niveaux que les zooms (0.31.2)
       await basculer(page, 'fin');
       assert.equal(await page.locator('[data-bascule="fin"][role="button"]').getAttribute('aria-pressed'), 'true');
-      assert.equal(await page.locator('[data-detaille="fin"]').count(), 1, 'mention « détaillé »');
+      assert.match(await page.locator('[data-bascule="fin"][role="button"] text').textContent(), /\u2304$/, 'chevron ouvert');
       for (const id of ['amo_rg', 'amo_msa', 'amo_rs', 'etat', 'amc_mutuelles', 'amc_ip', 'amc_ea', 'menages']) assert.equal(await noeud(id).count(), 1, id);
       assert.equal(await noeud('amo').count(), 0);
       await basculer(page, 'off');
@@ -197,10 +197,11 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
       assert.equal(await montantsFlux.count(), 0);
     });
 
-    await t.test('réinitialiser (sauf année et style)', async () => {
+    await t.test('retour à la vue par défaut par l’adresse (année et style gardés) ; plus de bouton « Réinitialiser »', async () => {
+      assert.equal(await page.getByRole('button', { name: /réinitialiser/i }).count(), 0);
       await puce('2022').click(); await style(page, 'editorial'); await couleurs(page, 'amont');
       await basculer(page, 'off'); await filtrer(page, 'fin', 'amc'); await puce('DCSi').click();
-      await page.getByRole('button', { name: 'Tout réinitialiser', exact: true }).click();
+      await reinitialiser(page);
       const flux = async () => (await page.locator('[data-filtre="flux"] .hf-filtre-valeur').textContent()).trim();
       assert.ok(await enfonce('CSBM') && await flux() === 'Neutre' && (await page.locator('[data-bascule="off"][role="button"]').getAttribute('aria-pressed')) === 'false');
       assert.ok(await enfonce('2022') && (await page.locator('.hf-style-bouton').textContent()) === 'Style : Éditorial', 'le style reste inchangé');
@@ -290,7 +291,7 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
       assert.equal(await zoomAtteint(4), 4);
       for (let i = 0; i < 40; i++) await page.mouse.wheel(0, 100);
       assert.equal(await zoomAtteint(0.4), 0.4);
-      await page.getByRole('button', { name: 'Tout réinitialiser', exact: true }).click();
+      await reinitialiser(page);
       assert.equal((await transformation()).z, 1);
     });
 
@@ -306,7 +307,7 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
       // un peu plus depuis la ligne « part du PIB · par habitant » du bandeau, 0.47.0)
       const k = await page.evaluate(() => { const s = document.querySelector('.hf-diagramme svg'); return s.viewBox.baseVal.width / s.getBoundingClientRect().width; });
       assert.ok(Math.abs(px - 100 * k) < 1 && Math.abs(py - 50 * k) < 1, `translation ${px}, ${py} (échelle ${k})`);
-      await page.getByRole('button', { name: 'Tout réinitialiser', exact: true }).click();
+      await reinitialiser(page);
     });
 
     await t.test('glisser un nœud : déplacement vertical, sans ouvrir la fiche', async () => {
@@ -321,7 +322,7 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
       assert.ok(Math.abs(y1 - y0 - 60) < 2, `y ${y0} → ${y1}`);
       assert.equal(await fenetre.count(), 0);
       assert.equal(await panneau.count(), 0);
-      await page.getByRole('button', { name: 'Tout réinitialiser', exact: true }).click();
+      await reinitialiser(page);
     });
 
     await t.test('fiche d’une destination estimée (fourchette) et panneau « Limites »', async () => {

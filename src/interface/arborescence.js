@@ -77,6 +77,9 @@ export function FenetreColonne({ app, fermer }) {
         </div>
         ${niveaux ? html`<p class="hf-colonne-niveaux">${niveaux}</p>` : null}
         ${contenu.intro ? html`<p class="hf-perspective-note">${contenu.intro}</p>` : null}
+        <p class="hf-perspective-note" data-bascule-explication="">${arbre
+          ? 'Le titre de la colonne, au-dessus du diagramme, est un bouton : un clic détaille la colonne d’un niveau par rapport à la vue affichée (chevron ⌄), un second clic revient au niveau précédent (chevron ›). Sans niveau plus fin dans la vue, c’est un titre simple : zoomez ou filtrez pour aller plus loin.'
+          : 'L’en-tête de la colonne, au-dessus du diagramme, est un bouton quand la colonne peut s’afficher : un clic l’insère (chevron ⌄), un second clic la retire (chevron ›). Quand elle n’est pas disponible dans la vue, c’est un titre simple.'}</p>
       </div>
       <div class="corps">
         ${contenu.vide
