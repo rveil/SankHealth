@@ -2,6 +2,22 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.70.0 — 15 décembre 2026
+
+Refonte des filtres et de l’affichage (demande de l’auteur).
+
+- **Titres de colonnes** : le volet « Affichage » disparaît. Le titre de chaque colonne (financeurs, offreurs de soins ou postes, destinations) devient un bouton à chevron qui la détaille d’un niveau par rapport à la vue (vue d’ensemble, vue filtrée ou zoom) ; il redevient un titre simple quand il n’existe pas de niveau plus fin. Les en-têtes « Modes de rémunération » et « Intermédiaires » prennent la même forme.
+- **Barre d’outils** en trois sections : « Filtrer » (un menu par colonne, qui présente son arborescence complète : on filtre sur un bloc à n’importe quel niveau, la colonne passe à ce niveau, et les filtres de colonnes différentes se cumulent ; le menu « Professions » disparaît), « Apparence » (menu « Couleur des flux », bouton « Style ») et « Partager » (menu « Exporter », qui ouvre aussi le tableau des flux à la place du dessin, et bouton « Plein écran »).
+- **Année** : « Comparer à » passe dans la case « Année ».
+- **Bandeau** : le fil d’Ariane et la vue filtrée partagent un bandeau, où chaque filtre actif est une puce que l’on retire d’un clic.
+- **Zoom et aide** : un groupe discret dans le cadre du diagramme, avec un bouton qui masque ou affiche la barre d’outils.
+- **Téléphone** : « Filtres », « Apparence » et « Exporter » ouvrent chacun leur panneau ; « Plein écran » rejoint le groupe de zoom.
+- **Couleurs** : le réglage s’applique désormais toujours ; seul le survol d’un bloc colore ses flux, la sélection et le zoom ne jouent que sur la transparence.
+- **Adresses** : celles des versions précédentes restent valides (un filtre par profession ouvre le bloc correspondant).
+- **Documentation** : guide, architecture, textes de la démo et des parcours qui citaient les anciennes commandes, captures.
+- **Tests** : bascules des colonnes, filtres par nœud et anciennes adresses, barre masquable, contraste des icônes, tableau par le menu « Exporter », accessibilité et quatre largeurs.
+- **À valider par l’auteur** : groupe de zoom en bande sous le dessin jusqu’à 1100 px de large ; barre d’outils sur deux lignes à 1024 px.
+
 ## 0.69.0 — 14 décembre 2026
 
 Boutons de l’en-tête (demande de l’auteur).
