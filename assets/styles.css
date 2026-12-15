@@ -1139,6 +1139,7 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
 .hf-ref-choix:disabled { opacity: .5; cursor: default; }
 .hf-legende-ecart { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 5px 0 0; padding: 0; list-style: none; font-size: 12px; }
 .hf-legende-ecart li { display: inline-flex; align-items: center; gap: 6px; }
+.hf-legende-ecart li[data-inflation], .hf-legende-ecart li[data-croissance-total] { display: inline; }
 .hf-trait-ecart { display: inline-block; width: 24px; height: 7px; border-radius: 2px; flex: none; }
 .hf-infobulle .hf-courbe { margin-top: 4px; }
 .hf-croissance, .hf-prix-volume { margin-top: 14px; }
