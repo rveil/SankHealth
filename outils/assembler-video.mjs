@@ -10,6 +10,9 @@
 //   node outils/assembler-video.mjs <dossier de travail> [dossier de la voix] --essai
 //     → même chaîne (son muet sans dossier de voix), sortie dans le dossier de
 //       travail seulement : contrôle de l'enregistrement, rien n'est publié.
+//   node outils/assembler-video.mjs <dossier de travail> [dossier de la voix] --essai --incruster
+//     → maquette.mp4 seulement, sous-titres incrustés dans l'image (contrôle de
+//       la synchronisation du texte), sous 8 Mo (version 0.71.1).
 // Nécessite ffmpeg (libvpx-vp9, libopus, libx264, aac) et ffprobe.
 // Procédure complète : docs/mise-a-jour.md, « Vidéo de présentation ».
 
@@ -19,7 +22,8 @@ import { execFileSync } from 'node:child_process';
 import { RACINE, lireDecoupage, fichierSon, webVTT, debitVideo } from './video-commun.mjs';
 
 const essai = process.argv.includes('--essai');
-const [travail, dossierVoix] = process.argv.slice(2).filter(a => a !== '--essai');
+const incruster = essai && process.argv.includes('--incruster');
+const [travail, dossierVoix] = process.argv.slice(2).filter(a => !a.startsWith('--'));
 if (!travail || (!dossierVoix && !essai)) { console.error('Usage : node outils/assembler-video.mjs <dossier de travail> <dossier de la voix> [--essai]'); process.exit(1); }
 const D = lireDecoupage();
 const { plans } = JSON.parse(fs.readFileSync(path.join(travail, 'plans.json'), 'utf8'));
@@ -59,6 +63,17 @@ fs.writeFileSync(vtt, webVTT(D, debuts, voix));
 
 // 3. encodages : images recadrées sur le début du premier plan, débit calculé pour rester sous 15 Mo
 const images = path.join(travail, 'images.webm');
+// maquette (--incruster) : MP4 seul, sous-titres incrustés, sous 8 Mo
+if (incruster) {
+  const kbpsM = debitVideo(total, { tailleMo: 8 });
+  const maquette = path.join(sortie, 'maquette.mp4');
+  const style = 'FontName=Public Sans,FontSize=20,PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,BorderStyle=3,Outline=1,Shadow=0,MarginV=36';
+  ff(['-ss', debut0.toFixed(3), '-i', images, '-i', son, '-t', total.toFixed(3), '-map', '0:v', '-map', '1:a', '-r', '25',
+    '-vf', `subtitles=${vtt.replace(/([:\\'])/g, '\\$1')}:force_style='${style}'`,
+    '-c:v', 'libx264', '-preset', 'medium', '-b:v', `${kbpsM}k`, '-maxrate', `${kbpsM * 2}k`, '-bufsize', `${kbpsM * 2}k`, '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '64k', '-movflags', '+faststart', maquette]);
+  console.log(`Maquette : ${maquette} (${(fs.statSync(maquette).size / 1048576).toFixed(1)} Mo, ${total.toFixed(1)} s, sous-titres incrustés).`);
+  process.exit(0);
+}
 const kbps = debitVideo(total);
 const commun = ['-ss', debut0.toFixed(3), '-i', images, '-i', son, '-t', total.toFixed(3), '-map', '0:v', '-map', '1:a', '-r', '25'];
 const webm = path.join(sortie, 'presentation.webm'), mp4 = path.join(sortie, 'presentation.mp4');

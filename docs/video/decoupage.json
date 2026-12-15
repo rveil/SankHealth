@@ -1,5 +1,5 @@
 {
- "description": "Découpage de la vidéo de présentation (version 0.69.0) : un plan par paragraphe de la voix off. « texte » : ce que dit l’auteur (et les sous-titres, mot pour mot) ; « duree_cible » : durée visée en secondes, remplacée à l’enregistrement par la durée du fichier son du plan (voix/plan-<n>.<ext>) plus une marge ; « actions » : ce que fait l’enregistreur (outils/enregistrer-video.mjs), dans l’ordre : aller (adresse relative à index.html, paramètres compris), aller_page (autre page du site), attendre (secondes), survoler, cliquer, defiler (sélecteur CSS), saisir (cible, texte, lettre à lettre), curseur (position x, y). Le plan dure au moins sa durée, l’enregistreur attend la fin. Procédure : docs/mise-a-jour.md, « Vidéo de présentation ».",
+ "description": "Découpage de la vidéo de présentation (version 0.69.0, réécrit pour l’interface de la version 0.71) : un plan par paragraphe de la voix off. « texte » : ce que dit l’auteur (et les sous-titres, mot pour mot), sans montant ni pourcentage : les chiffres se lisent à l’écran ; « duree_cible » : durée visée en secondes, remplacée à l’enregistrement par la durée du fichier son du plan (voix/plan-<n>.<ext>) plus une marge ; « actions » : ce que fait l’enregistreur (outils/enregistrer-video.mjs), dans l’ordre : aller (adresse relative à index.html, paramètres compris), aller_page (autre page du site), attendre (secondes), survoler, cliquer, defiler (sélecteur CSS), saisir (cible, texte, lettre à lettre), curseur (position x, y). Le plan dure au moins sa durée, l’enregistreur attend la fin. Procédure : docs/mise-a-jour.md, « Vidéo de présentation ».",
  "ecran": {
   "largeur": 1920,
   "hauteur": 1080
@@ -9,7 +9,7 @@
   {
    "id": "accroche",
    "titre": "Accroche",
-   "duree_cible": 12,
+   "duree_cible": 13,
    "actions": [
     {
      "aller": ""
@@ -19,54 +19,159 @@
     },
     {
      "curseur": [
+      700,
+      452
+     ]
+    },
+    {
+     "attendre": 3
+    },
+    {
+     "curseur": [
       960,
-      620
+      640
      ]
     }
    ],
-   "texte": "Combien coûte la santé en France ? Qui la paie, et où va l’argent ? Ce site le montre sur une seule image, à partir des chiffres publics."
+   "texte": "Qui paie la santé en France, qui soigne, et à quoi sert l’argent ? Ce site le montre sur une seule image, à partir des chiffres publics."
   },
   {
    "id": "lire",
    "titre": "Lire le diagramme",
-   "duree_cible": 29,
+   "duree_cible": 20,
    "actions": [
     {
-     "aller": "?couleurs=amont"
+     "aller": ""
     },
     {
-     "attendre": 2
+     "attendre": 1
     },
     {
      "survoler": "[data-noeud=\"secu\"]"
     },
     {
-     "attendre": 7
+     "attendre": 5
     },
     {
      "survoler": "[data-noeud=\"agg_es_pub\"]"
     },
     {
-     "attendre": 6
+     "attendre": 4.5
     },
     {
      "survoler": "[data-noeud=\"agg_salaires\"]"
     },
     {
-     "attendre": 5
+     "attendre": 4
     },
     {
      "curseur": [
       700,
-      560
+      640
      ]
     }
    ],
-   "texte": "Le diagramme se lit de gauche à droite. À gauche, qui paie : la Sécurité sociale, l’État et les collectivités, près de huit euros sur dix ; puis les complémentaires et les ménages. Au centre, qui est payé : hôpitaux, médecins, pharmacies. À droite, où va l’argent : salaires, revenus, achats, cotisations et impôts. L’épaisseur de chaque flux est proportionnelle à son montant ; les blocs hachurés sont des estimations."
+   "texte": "Le diagramme se lit de gauche à droite. À gauche, ceux qui paient : la Sécurité sociale, les complémentaires, les ménages. Au centre, ceux qui soignent. À droite, ce que devient l’argent : salaires, revenus, achats, cotisations. L’épaisseur de chaque flux suit son montant."
   },
   {
-   "id": "fiche-zoom",
-   "titre": "Fiche et zoom",
+   "id": "fiche",
+   "titre": "La fiche d’un bloc",
+   "duree_cible": 15,
+   "actions": [
+    {
+     "aller": ""
+    },
+    {
+     "attendre": 1
+    },
+    {
+     "cliquer": "[data-noeud=\"agg_med\"]"
+    },
+    {
+     "attendre": 6.5
+    },
+    {
+     "cliquer": "[data-onglet=\"evolution\"]"
+    },
+    {
+     "attendre": 2.2
+    },
+    {
+     "cliquer": "[data-onglet=\"detail\"]"
+    },
+    {
+     "attendre": 1.5
+    }
+   ],
+   "texte": "Un clic sur un bloc ouvre sa fiche. L’essentiel d’abord : ce qu’il représente, sa part et qui le finance. Ses onglets donnent ensuite son évolution, son détail et ses sources."
+  },
+  {
+   "id": "zoom",
+   "titre": "Zoomer sur un offreur",
+   "duree_cible": 16,
+   "actions": [
+    {
+     "aller": "?entite=agg_med"
+    },
+    {
+     "attendre": 1
+    },
+    {
+     "cliquer": "[data-noeud=\"agg_med\"]"
+    },
+    {
+     "attendre": 3.5
+    },
+    {
+     "cliquer": "[data-noeud=\"mg\"]"
+    },
+    {
+     "attendre": 3
+    },
+    {
+     "cliquer": "[data-entete=\"modes\"]"
+    },
+    {
+     "attendre": 5
+    }
+   ],
+   "texte": "Un second clic zoome. Les médecins libéraux se décomposent en généralistes et en spécialistes. Quand la vue s’y prête, une colonne apparaît d’elle-même : ici, la rémunération des généralistes, entre actes et forfaits."
+  },
+  {
+   "id": "evolution",
+   "titre": "Évolution et inflation",
+   "duree_cible": 19,
+   "actions": [
+    {
+     "aller": "?comparer=2021"
+    },
+    {
+     "attendre": 1
+    },
+    {
+     "survoler": "#hf-comparer"
+    },
+    {
+     "attendre": 3
+    },
+    {
+     "survoler": ".hf-ref-choix[data-reference=\"inflation\"]"
+    },
+    {
+     "attendre": 4
+    },
+    {
+     "survoler": "[data-noeud=\"agg_pharma\"]"
+    },
+    {
+     "attendre": 5
+    }
+   ],
+   "texte": "Pour voir ce qui change, on compare deux années. La couleur des flux dit ce qui augmente plus vite que les prix, ou moins vite. Les montants restent en euros courants : l’inflation sert de repère, pas de correction."
+  },
+  {
+   "id": "statuts",
+   "titre": "Officiel, calculé, estimé",
    "duree_cible": 16,
    "actions": [
     {
@@ -76,30 +181,24 @@
      "attendre": 1
     },
     {
-     "cliquer": "[data-noeud=\"agg_med\"]"
+     "cliquer": "[data-bande=\"legende\"]"
     },
     {
      "attendre": 5
     },
     {
-     "cliquer": "[data-noeud=\"agg_med\"]"
+     "survoler": "[data-noeud=\"agg_salaires\"]"
     },
     {
-     "attendre": 4
-    },
-    {
-     "cliquer": "[data-case=\"secteurs\"]"
-    },
-    {
-     "attendre": 3
+     "attendre": 5
     }
    ],
-   "texte": "Un clic sur un bloc ouvre sa fiche : son montant, sa source, son statut et son évolution. Un second clic zoome. Les médecins se décomposent alors en généralistes et en spécialistes, puis par spécialité ou par secteur."
+   "texte": "Chaque chiffre porte son statut : officiel quand la source le publie, calculé quand il en découle, estimé quand il repose sur une hypothèse, et le bloc est alors hachuré. La légende les rappelle."
   },
   {
-   "id": "ondam",
-   "titre": "L’ONDAM et l’objectif voté",
-   "duree_cible": 18,
+   "id": "sources",
+   "titre": "Sources et écarts",
+   "duree_cible": 20,
    "actions": [
     {
      "aller": ""
@@ -108,150 +207,48 @@
      "attendre": 1
     },
     {
-     "cliquer": ".hf-perimetres button:has-text(\"ONDAM\")"
+     "cliquer": "[data-bande=\"sources\"]"
     },
     {
-     "attendre": 4
-    },
-    {
-     "cliquer": "[data-tuile=\"ondam\"]"
-    },
-    {
-     "attendre": 3
-    },
-    {
-     "defiler": ".hf-ondam-vote-serie"
-    },
-    {
-     "attendre": 6
-    }
-   ],
-   "texte": "En haut, quatre périmètres. L’ONDAM, l’objectif de dépenses voté par le Parlement, se lit par sous-objectif. Sa fenêtre d’information compare, chaque année, l’objectif voté, l’objectif rectifié et la dépense réalisée. Ses écarts avec la consommation de soins sont affichés sous leur nom."
-  },
-  {
-   "id": "explorer",
-   "titre": "Explorer",
-   "duree_cible": 12,
-   "actions": [
-    {
-     "aller": ""
-    },
-    {
-     "attendre": 0.5
-    },
-    {
-     "cliquer": ".hf-explorer-bouton"
-    },
-    {
-     "attendre": 0.5
-    },
-    {
-     "saisir": {
-      "cible": "#hf-recherche-champ",
-      "texte": "dépassements"
-     }
-    },
-    {
-     "attendre": 2
-    },
-    {
-     "cliquer": "[data-question=\"depassements\"]"
-    },
-    {
-     "attendre": 2
-    }
-   ],
-   "texte": "Explorer cherche un financeur, une profession ou un organisme. On peut aussi taper une question, comme on la dirait. La réponse s’affiche, chiffrée, avec la vue qui la montre."
-  },
-  {
-   "id": "demo-thematiques",
-   "titre": "Démo et Thématiques",
-   "duree_cible": 19,
-   "actions": [
-    {
-     "aller": ""
-    },
-    {
-     "attendre": 0.5
-    },
-    {
-     "cliquer": ".hf-demo-bouton"
-    },
-    {
-     "attendre": 3.5
-    },
-    {
-     "cliquer": ".hf-carte-parcours .suivant"
-    },
-    {
-     "attendre": 3
-    },
-    {
-     "cliquer": ".hf-carte-parcours .hf-fermer"
-    },
-    {
-     "attendre": 0.5
-    },
-    {
-     "cliquer": ".hf-thematiques-bouton"
-    },
-    {
-     "attendre": 2
-    },
-    {
-     "cliquer": "[data-parcours=\"parcours-negociation-medecins\"]"
-    },
-    {
-     "attendre": 1.5
-    },
-    {
-     "cliquer": ".hf-carte-parcours .suivant"
-    },
-    {
-     "attendre": 2
-    }
-   ],
-   "texte": "Pour une première visite, la Démo enchaîne huit vues commentées. Les Thématiques proposent des lectures plus ciblées : l’ONDAM, la négociation avec les médecins, l’hôpital, les pathologies, ou ce que deviennent les dépenses. La carte de lecture se range à côté du diagramme, qui reste manipulable."
-  },
-  {
-   "id": "partager",
-   "titre": "Partager et vérifier",
-   "duree_cible": 11,
-   "actions": [
-    {
-     "aller": ""
-    },
-    {
-     "attendre": 1
-    },
-    {
-     "cliquer": ".hf-menu-bouton"
-    },
-    {
-     "attendre": 4
+     "attendre": 5
     },
     {
      "aller_page": "ecarts.html"
     },
     {
-     "attendre": 4
+     "attendre": 5
     }
    ],
-   "texte": "Chaque vue a son lien, et se partage ou s’exporte. Chaque chiffre renvoie à sa source. Ce qui ne se raccorde pas est affiché, jamais caché."
+   "texte": "Les sources restent à portée de main : les organismes de chaque vue et la note de méthode. Ce qui ne se raccorde pas est recensé sur une page dédiée, plutôt que caché. Chaque vue a son lien, et se télécharge ou se partage."
   },
   {
    "id": "fin",
    "titre": "Fin",
-   "duree_cible": 5,
+   "duree_cible": 10,
    "actions": [
     {
      "aller": ""
     },
     {
+     "attendre": 1
+    },
+    {
+     "survoler": ".hf-demo-bouton"
+    },
+    {
+     "attendre": 4
+    },
+    {
+     "curseur": [
+      960,
+      640
+     ]
+    },
+    {
      "attendre": 2
     }
    ],
-   "texte": "Les flux financiers de la santé : à explorer librement."
+   "texte": "Pour une première visite, la Démo enchaîne quelques vues commentées. Les flux financiers de la santé : à explorer librement."
   }
  ]
 }
