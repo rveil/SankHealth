@@ -456,7 +456,7 @@ test('aval dans le navigateur : ni évolution, ni croissance, ni prix-volume, ni
       await page.locator(`[data-noeud="${id}"]`).hover();
       await page.locator('.hf-infobulle').waitFor();
       assert.equal(await page.locator('.hf-infobulle .hf-courbe').count(), avec ? 1 : 0, id);
-      if (avec) assert.match(await page.locator('.hf-infobulle [data-evolution-survol]').textContent(), /Évolution 2021-2025, euros courants · (Officiel|Calculé|Estimation)/);
+      if (avec) assert.match(await page.locator('.hf-infobulle [data-evolution-survol]').textContent(), /Évolution 2021-2025, euros courants · (Officiel|Calculé|Estimé)/);
       await page.mouse.move(2, 2);
     }
     assert.deepEqual(journal.erreurs, []);

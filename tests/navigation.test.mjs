@@ -163,7 +163,7 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       await page.goto(env.adresse + '?entite=ch&isoler=1');
       await page.waitForSelector('[data-noeud="ch_moins_20"]');
       await dessinAJour(page);
-      assert.match(await bandeau.textContent(), /^Vue d’ensembleHôpitaux publicsCentres hospitaliers\s:\s[\d,]+\sMd€ Estimation$/);
+      assert.match(await bandeau.textContent(), /^Vue d’ensembleHôpitaux publicsCentres hospitaliers\s:\s[\d,]+\sMd€ Estimé$/);
       assert.equal(await page.locator('.hf-bandeau').count(), 1, 'zoom : un seul bandeau');
       assert.equal(await page.getByLabel('Décomposer').count(), 0);
       assert.equal(await page.locator('[data-entete="modes"]').getAttribute('role'), 'button', 'les modes, par l’en-tête du diagramme');
@@ -431,7 +431,7 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       await tel.goto(env.adresse + '?entite=mk');
       await tel.waitForSelector('[data-noeud]');
       const bandeau = tel.locator('.hf-entite');
-      assert.match(await bandeau.textContent(), /Masseurs-kinés.*\d+,\d\s?Md€\s(Officiel|Calculé|Estimation)$/s);
+      assert.match(await bandeau.textContent(), /Masseurs-kinés.*\d+,\d\s?Md€\s(Officiel|Calculé|Estimé)$/s);
       const r = await bandeau.boundingBox();
       assert.ok(r.y + r.height <= 844, `bandeau visible sans défilement (bas à ${r.y + r.height})`);
       assert.equal(await debordement(tel), 0);

@@ -228,7 +228,7 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
       assert.match(texte, /Hôpitaux publics/);
       assert.match(texte, new RegExp('Montant · CSBM ' + DEF));
       assert.match(texte, /Part de la CSBM/);
-      assert.match(texte, /Estimation|Officiel|Calculé/);
+      assert.match(texte, /Estimé|Officiel|Calculé/);
       assert.ok(await panneau.locator('a[href^="https://"]').count() > 0, 'liens vers les sources');
       assert.equal(await fenetre.count(), 0, 'pas de fenêtre modale');
       assert.equal(await page.locator('.hf-fiche-bouton').count(), 0, 'plus de bouton « Fiche »');
