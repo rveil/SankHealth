@@ -766,9 +766,11 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 .hf-icone.hf-plein-ecran-icone { display: none; }
 .hf-filtres-note { font-size: 12px; color: var(--muted); }
 .hf-filtre-menu { position: relative; display: inline-flex; align-items: stretch; }
-.hf-filtre-bouton { display: inline-flex; align-items: center; gap: 5px; max-width: 300px; }
-.hf-filtre-titre { color: var(--muted); font-weight: 600; }
-.hf-filtre-valeur { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+/* version 0.70.1 : le libellé du menu ne passe jamais à la ligne ; la valeur choisie se tronque (nom complet au survol) */
+.hf-filtre-bouton { display: inline-flex; align-items: center; gap: 5px; max-width: 340px; white-space: nowrap; }
+.hf-filtre-bouton > [aria-hidden="true"] { flex: none; }
+.hf-filtre-titre { flex: none; white-space: nowrap; color: var(--muted); font-weight: 600; }
+.hf-filtre-valeur { flex: 0 1 auto; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; max-width: 12em; }
 .hf-filtre-menu.actif .hf-filtre-bouton { background: var(--accentSoft); border-color: var(--accent); border-top-right-radius: 0; border-bottom-right-radius: 0; }
 .hf-filtre-retirer { font: 700 14px/1 'Public Sans', sans-serif; color: var(--accent); background: var(--accentSoft); border: 1px solid var(--accent); border-left: 0;
   border-radius: 0 7px 7px 0; padding: 0 8px; cursor: pointer; }
@@ -901,7 +903,7 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
   .hf-filtre-menu { display: flex; min-width: 0; max-width: 100%; }
   .hf-filtre-bouton { flex: 1 1 auto; min-width: 0; max-width: none; min-height: 44px; text-align: left; }
   .hf-filtre-titre { flex: none; white-space: nowrap; }
-  .hf-filtre-valeur { flex: 1 1 auto; }
+  .hf-filtre-valeur { flex: 1 1 auto; max-width: none; }
   .hf-filtre-retirer { min-width: 44px; }
   .hf-filtre-menu { position: static; }
   .hf-filtre-liste { left: 16px; right: 16px; width: auto; max-width: none; z-index: 60; }
