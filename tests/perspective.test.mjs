@@ -242,6 +242,7 @@ test('honoraires par professionnel : fiche des spécialistes, à quatre largeurs
       };
       await page.goto(env.adresse + '?entite=ms&annee=2025');
       await deplier();
+      await page.locator('.hf-panneau [data-onglet="detail"]').click(); // onglet « Détail » (version 0.71.0)
       const tableau = page.locator('.hf-honoraires-table');
       await tableau.waitFor();
       assert.equal(await tableau.locator('tbody tr').count(), Object.values(P.categories_liberaux).filter(c => c.groupe === 'specialite').length, `${width}`);
@@ -263,6 +264,7 @@ test('honoraires par professionnel : fiche des spécialistes, à quatre largeurs
       // fiche d'une spécialité : une ligne, avec la mention du plateau technique
       await page.goto(env.adresse + '?entite=spec_radiotherapie&annee=2025');
       await deplier();
+      await page.locator('.hf-panneau [data-onglet="detail"]').click();
       await page.locator('[data-ratio="honoraires"]').waitFor();
       assert.match(await page.locator('[data-ratio="honoraires"]').textContent(), /radiothérapeutes libéraux.*équipement/s);
       assert.equal(await debordement(page), 0, `débordement à ${width} px (spécialité)`);

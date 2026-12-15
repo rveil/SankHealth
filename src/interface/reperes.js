@@ -12,11 +12,12 @@
 // Version 0.70.0 : plus de volet « Affichage » ; au téléphone seulement, la
 // section « Filtrer » est repliée derrière « Filtres (n) », la section
 // « Apparence » derrière « Apparence ».
-export const OUVERTURES = { filtres: 'filtresOuverts', reglages: 'reglagesOuverts', partager: 'menuPartager', fiche: 'ficheDepliee' };
+export const OUVERTURES = { filtres: 'filtresOuverts', reglages: 'reglagesOuverts', diffuser: 'diffuserOuvert', fiche: 'ficheDepliee' };
 // Le menu « Partager » s'ouvre sur la carte de lecture : la démo ne l'ouvre pas, elle désigne son bouton.
 
 export const REPERES = {
-  annees: { sel: '.hf-annees .hf-puces' },
+  // puces des années ; au téléphone, la liste (version 0.71.0)
+  annees: { sel: '.hf-annees .hf-puces, #hf-annee' },
   // menu « Flux » de la section « Couleurs » (version 0.70.0)
   'couleur-amont': { sel: '[data-filtre="flux"] .hf-filtre-bouton', ouvre: 'reglages' },
   'couleur-aval': { sel: '[data-filtre="flux"] .hf-filtre-bouton', ouvre: 'reglages' },
@@ -30,27 +31,29 @@ export const REPERES = {
   'perimetre-pathologies': { dans: '.hf-perimetres', bouton: 'Pathologies' },
   'explorer-recherche': { sel: '#hf-recherche-champ' },
   'explorer-questions': { sel: '#hf-onglet-questions' },
-  'fiche-zoomer': { dans: '.hf-panneau .hf-fiche-actions', bouton: 'Zoomer', ouvre: 'fiche' },
+  'fiche-onglets': { sel: '.hf-panneau .hf-fiche-onglets', ouvre: 'fiche' },
   'entete-intermediaires': { sel: '[data-entete="intermediaires"]' },
   'entete-modes': { sel: '[data-entete="modes"]' },
   // le bandeau entier : sur un écran étroit, le montant passe sous le fil d'Ariane
   ariane: { sel: '.hf-entite' },
   comparer: { sel: '#hf-comparer' },
-  // menu « Exporter » (« Partager » jusqu'à la version 0.69.0) ; au téléphone, le bouton « Exporter » de la barre
-  partager: { sel: '.hf-menu-bouton, .hf-bascule-exporter' },
+  // menus de la section « Diffuser » (version 0.71.0) ; au téléphone, dans le panneau « Diffuser »
+  partager: { sel: '.hf-menu-bouton[data-menu-bouton="partager"]', ouvre: 'diffuser' },
+  telecharger: { sel: '.hf-menu-bouton[data-menu-bouton="telecharger"]', ouvre: 'diffuser' },
   // parcours des fonctionnalités (version 0.56.0)
   'explorer-bouton': { sel: '.hf-explorer-bouton' },
   'demo-bouton': { sel: '.hf-demo-bouton' },
   'thematiques-bouton': { sel: '.hf-thematiques-bouton' },
-  croissance: { sel: '.hf-panneau [data-bloc="croissance"] .hf-periode', ouvre: 'fiche' },
-  // tableau des flux : entrée du menu « Exporter » (version 0.70.0)
-  tableau: { sel: '.hf-menu-bouton, .hf-bascule-exporter' },
+  // onglet « Évolution » de la fiche (version 0.71.0)
+  croissance: { sel: '.hf-panneau [data-bloc="croissance"] .hf-periode', ouvre: 'fiche', onglet: 'evolution' },
+  // tableau des flux : entrée du menu « Partager » (version 0.71.0)
+  tableau: { sel: '.hf-menu-bouton[data-menu-bouton="partager"]', ouvre: 'diffuser' },
   'info-reste': { sel: '[data-tuile="reste_a_charge"]' },
 };
 
 const PREFIXE_NOEUD = 'noeud:';
 
-// Description d'une commande : { sel } ou { dans, bouton } et, au besoin, { ouvre }.
+// Description d'une commande : { sel } ou { dans, bouton } et, au besoin, { ouvre } et { onglet }.
 export function reperePour(cible) {
   if (!cible) return null;
   if (cible.startsWith(PREFIXE_NOEUD)) return { sel: `[data-noeud="${cible.slice(PREFIXE_NOEUD.length)}"]` };
@@ -78,5 +81,8 @@ export function trouver(cible, racine = document) {
 // (les autres sont refermés : l'état d'une étape ne dépend pas de la précédente).
 export function ouverturesDe(cible) {
   const r = reperePour(cible), ouvre = r && r.ouvre;
-  return Object.fromEntries(Object.entries(OUVERTURES).map(([id, champ]) => [champ, id === ouvre]));
+  const o = Object.fromEntries(Object.entries(OUVERTURES).map(([id, champ]) => [champ, id === ouvre]));
+  // onglet de la fiche où se trouve la commande (version 0.71.0)
+  if (r && r.onglet) o.ongletFiche = r.onglet;
+  return o;
 }

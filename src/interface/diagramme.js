@@ -12,6 +12,8 @@ import { fmt, pct, tronquer, pctEcart } from '../format.js';
 import { LIBELLES_STATUT } from '../statut.js';
 import { grapheDeLaVue } from '../vue.js';
 import { comparer } from '../comparaison.js';
+import { referenceComparaison } from '../differentiel.js';
+import { indicesPrix, inflationPeriode } from '../inflation.js';
 import { reperesOndam, md1 } from '../ondam-vote.js';
 
 const POLICE = "'Public Sans',sans-serif";
@@ -73,6 +75,8 @@ export function rendreDiagramme(app) {
   app.couleurs = tableDesCouleurs(g, modele);
   // comparaison d'années (lot 4 du lot 3) : écarts par nœud et par flux
   const comp = app.comparaison = S.comparer ? comparer(modele, g, S, S.comparer) : null;
+  // référence : inflation de la période (par défaut) ou croissance du total de la vue
+  if (comp) comp.reference = referenceComparaison(comp, S.reference, inflationPeriode(indicesPrix(app.props.donnees), comp.annee, app.anneeVue()));
   const ecartNoeud = n => (comp && comp.noeuds[n.id] && comp.noeuds[n.id].pct != null ? ' (' + pctEcart(comp.noeuds[n.id].pct) + ')' : '');
   const { z, px, py } = S;
   // nœud mis en avant : survolé, sinon l'entité choisie
@@ -106,11 +110,13 @@ export function rendreDiagramme(app) {
   const freres = {};
   Object.values(g.nodes).forEach(n => { if (n.secteurDe) freres[n.secteurDe] = (freres[n.secteurDe] || 0) + 1; });
   const nomSecteur = n => freres[n.secteurDe] > 1;
+  const colonnesPleines = [0, 0.5, 1, 2, 3].filter(c => Object.values(g.nodes).some(n => n.col === c));
   const limiteDroite = n => {
     if (pathos) return n.col < 2 ? g.colX(n.col + 1) - 4 : Infinity;
     if (isOndam) return n.col === 0 ? g.colX(1) - 4 : xAccoladesOndam - 4;
     if (ondamMode) return n.col === 0 ? g.colX(1) - 4 : Infinity;
-    if (n.col < 3) return g.colX(g.suivante ? g.suivante(n.col) : n.col + 1) - 4;
+    // colonne suivante qui a des nœuds (version 0.71.0 : une colonne optionnelle vide laisse sa place)
+    if (n.col < 3) { const c = colonnesPleines.find(x => x > n.col); return c != null ? g.colX(c) - 4 : (accoladesAval ? dims.w - 148 - 4 : Infinity); }
     return accoladesAval ? dims.w - 148 - 4 : Infinity;
   };
   const financeursCourts = Object.fromEntries([...modele.FINANCEURS, ...modele.FIN_DETAIL].map(f => [f.id, f.short]));
@@ -277,6 +283,11 @@ export function rendreDiagramme(app) {
 
   // ----- titres de colonnes -----
   const col1Cap = S.perimetre === 'csbm' ? 'OFFREURS DE SOINS' : 'POSTES DE DÉPENSES';
+  // Colonnes optionnelles (version 0.71.0) : masquées quand la vue ne s'y
+  // prête pas ; leur place revient aux titres et aux libellés des autres colonnes
+  const optionnelles = app.colonnesOptionnelles && !pathos ? app.colonnesOptionnelles() : null;
+  const modesVisibles = !!optionnelles && !isOndam && optionnelles.modes.etat !== 'grise';
+  const intermVisibles = !!optionnelles && !ondamMode && (optionnelles.intermediaires.etat !== 'grise' || Object.values(g.nodes).some(n => n.col === 2));
   const capT = pathos ? ['GROUPES DE PATHOLOGIES', 'GRANDS POSTES', 'POSTES', ''] : ondamMode ? ['FINANCEURS', col1Cap, '', ''] : ['FINANCEURS', col1Cap, null, 'DESTINATIONS'];
   const capCols = pathos ? [0, 1, 2] : ondamMode ? [0, 1] : [0, 1, 3];
   const cap = (key, x, anchor, texte) => html`<text key=${key} x=${x} y=${13 * F} text-anchor=${anchor} font-size=${10.5 * F} font-weight="700" letter-spacing="0.1em" fill=${P.muted} font-family=${POLICE}>${texte}</text>`;
@@ -286,7 +297,7 @@ export function rendreDiagramme(app) {
   // chaque titre part du bord gauche de sa colonne de nœuds ; s'il manque de
   // place avant le titre suivant (petits écrans), sa forme courte
   const xSuivant = c => pathos ? (c < 2 ? g.colX(c + 1) : Infinity)
-    : c === 0 ? g.colX(isOndam ? 1 : 0.5) : c === 1 ? (isOndam ? g.colX(1) + 170 : ondamMode ? Infinity : g.colX(2)) : Infinity;
+    : c === 0 ? g.colX(isOndam || !modesVisibles ? 1 : 0.5) : c === 1 ? (isOndam ? g.colX(1) + 170 : ondamMode ? Infinity : g.colX(intermVisibles ? 2 : 3)) : Infinity;
   const FORMES_TITRE = pathos ? { 0: ['GROUPES DE PATHOLOGIES', 'PATHOLOGIES'], 1: ['GRANDS POSTES', 'GRANDS P.'] }
     : { 1: S.perimetre === 'csbm' ? ['OFFREURS DE SOINS', 'OFFREURS'] : ['POSTES DE DÉPENSES', 'POSTES'] };
   const texteTitre = c => (FORMES_TITRE[c] || [capT[c]]).find((f, i, l) => i === l.length - 1 || g.colX(c) + largeurTitre(f) + INFO + 8 <= xSuivant(c));
@@ -365,9 +376,17 @@ export function rendreDiagramme(app) {
     const xi = x - 6 + w + 3 * F;
     info(COLONNE_DU_TITRE[c], xi, LIBELLES_INFO[COLONNE_DU_TITRE[c]]);
     finTitre[c] = xi + 20 * F;
+    // mention « détaillé » (version 0.71.0) : quand la colonne optionnelle voisine est masquée, s'il y a la place
+    const libre = c === 0 ? !modesVisibles : c === 1 ? !intermVisibles : true;
+    const lMention = largeurTexte('détaillé', 10 * F, 600) + 6;
+    if (b.detaille && libre && finTitre[c] + lMention <= xSuivant(c) - 4) {
+      pillules.push({ x: finTitre[c], el: html`<text key=${'detaille' + cle} data-detaille=${cle} x=${finTitre[c] + 2} y=${13 * F} font-size=${10 * F} font-weight="600" font-style="italic" fill=${P.muted} font-family=${POLICE} aria-hidden="true">détaillé</text>` });
+      finTitre[c] += lMention;
+    }
   });
-  // Colonnes optionnelles (version 0.22.0) : leur titre est un bouton, grisé
-  // quand la vue ne s'y prête pas, enfoncé quand la colonne est affichée.
+  // Colonnes optionnelles (version 0.22.0) : leur titre est un bouton, enfoncé
+  // quand la colonne est affichée ; depuis la version 0.71.0, il est masqué
+  // quand la vue ne s'y prête pas (modesVisibles, intermVisibles).
   const entetes = [];
   // Version 0.70.0 : même forme que les titres-bascules (chevron › au repos,
   // ⌄ enfoncé, sans mention) ; colonne indisponible :
@@ -396,8 +415,7 @@ export function rendreDiagramme(app) {
     return x - 6 + w;
   };
   // « Modes de rémunération », entre les financeurs et les offreurs (hors ONDAM)
-  const optionnelles = app.colonnesOptionnelles && !pathos ? app.colonnesOptionnelles() : null;
-  if (!isOndam && optionnelles) {
+  if (modesVisibles) {
     const o = optionnelles.modes;
     const x = Math.max(g.colX(0.5), (finTitre[0] || 0) + 10), place = g.colX(1) - x - 8;
     const fin = entete({
@@ -407,7 +425,7 @@ export function rendreDiagramme(app) {
     info('modes', fin + 1, LIBELLES_INFO.modes, '?');
   }
   // « Intermédiaires », entre les offreurs et les destinations (CSBM)
-  if (!ondamMode && optionnelles) {
+  if (intermVisibles) {
     const o = optionnelles.intermediaires;
     const fin = entete({
       cle: 'intermediaires', x: Math.max(g.colX(2), (finTitre[1] || 0) + 10), place: g.colX(3) - Math.max(g.colX(2), (finTitre[1] || 0) + 10) - 8, etat: o.etat, formes: ['INTERMÉDIAIRES', 'INTERM.'],

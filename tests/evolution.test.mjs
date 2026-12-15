@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 import path from 'node:path';
 import { chargerTout, lireTexte, RACINE } from './aides.mjs';
-import { SAUT, demarrer, ouvrir, dessinAJour, vueTableau } from './navigateur.mjs';
+import { SAUT, demarrer, ouvrir, dessinAJour, vueTableau, onglet } from './navigateur.mjs';
 import { etatParDefaut, lireEtat, ecrireEtat } from '../src/etat.js';
 import { grapheDeLaVue } from '../src/vue.js';
 import { comparer } from '../src/comparaison.js';
@@ -19,9 +19,11 @@ import {
 import { posteDuNoeud, decomposition } from '../src/volume-prix.js';
 import {
   SEUIL_COMME_ENSEMBLE, COULEURS, OPACITE, classeEcart, classeDuFlux, fluxObserve, couleurVue, compterClasses, legendeTexte,
+  referenceComparaison, tauxReference, libellesEcart,
 } from '../src/differentiel.js';
 import { contraste } from '../src/interface/contraste.js';
 import { pctEcart } from '../src/format.js';
+import { indicesPrix, inflationPeriode } from '../src/inflation.js';
 import { construire, lireExtrait, EXTRAIT, CORRESPONDANCES, ANNEES } from '../outils/importer-volume-prix.mjs';
 
 const { donnees, modele } = await chargerTout();
@@ -205,6 +207,37 @@ test('couleurs d’écart : contraste d’au moins 3:1 sur le fond de chaque hab
     assert.ok(OPACITE.aval < OPACITE.plus && OPACITE.aval < OPACITE.comme);
   }
   assert.match(legendeTexte('clair'), /plus vite.*moins vite.*comme l’ensemble.*aval grisé/);
+  assert.match(legendeTexte('clair', 'inflation'), /plus vite que les prix.*moins vite.*comme les prix.*aval grisé/);
+});
+
+test('référence de la comparaison : inflation par défaut, total de la vue sur demande (adresse « reference=total »)', () => {
+  const e = { ...E, year: DERNIERE };
+  const g = grapheDeLaVue(modele, e).graphe, c = comparer(modele, g, e, 2021);
+  const inflation = inflationPeriode(indicesPrix(donnees), 2021, DERNIERE);
+  assert.ok(inflation > 0, 'inflation de la période connue');
+  assert.deepEqual(referenceComparaison(c, 'inflation', inflation), { type: 'inflation', pct: inflation });
+  assert.deepEqual(referenceComparaison(c, 'total', inflation), { type: 'total', pct: c.total.pct });
+  assert.equal(referenceComparaison(c, 'inflation', null).type, 'total', 'sans indice : le total');
+  // la classe suit l'écart à l'inflation
+  c.reference = referenceComparaison(c, 'inflation', inflation);
+  assert.equal(tauxReference(c), inflation);
+  const vues = new Set();
+  for (const l of g.links.filter(x => fluxObserve(g, x))) {
+    const x = c.liens[l.a + '>' + l.b], classe = classeDuFlux(c, g, l);
+    vues.add(classe);
+    if (x.pct == null) continue;
+    const d = x.pct - inflation;
+    assert.equal(classe, Math.abs(d) < SEUIL_COMME_ENSEMBLE ? 'comme' : d > 0 ? 'plus' : 'moins', `${l.a}>${l.b}`);
+  }
+  assert.ok(vues.has('plus') && vues.has('moins'), [...vues].join());
+  assert.match(libellesEcart('inflation').comme, /^Comme les prix \(à moins de 1 point près\)$/);
+  assert.match(libellesEcart('total').plus, /que l’ensemble/);
+  // adresse : la référence n'est écrite que hors défaut et pendant une comparaison
+  assert.equal(lireEtat('?comparer=2021', modele).reference, 'inflation');
+  assert.equal(lireEtat('?comparer=2021&reference=total', modele).reference, 'total');
+  assert.match(ecrireEtat({ ...lireEtat('?comparer=2021&reference=total', modele) }, modele), /reference=total/);
+  assert.doesNotMatch(ecrireEtat(lireEtat('?comparer=2021', modele), modele), /reference/);
+  assert.doesNotMatch(ecrireEtat({ ...E, reference: 'total' }, modele), /reference/, 'sans comparaison, pas de référence');
 });
 
 // ---- décomposition prix et volume ----
@@ -325,9 +358,12 @@ test('registre : la source du partage volume/prix est consultée à la date de c
 
 // ---- dans le navigateur ----
 
+// fiche ouverte sur son onglet « Évolution » (version 0.71.0), s'il existe
 async function fiche(page, env, requete) {
   await page.goto(env.adresse + requete);
   await page.locator('#hf-fiche-titre').waitFor();
+  const o = page.locator('.hf-panneau [data-onglet="evolution"]');
+  if (await o.count()) await o.click();
   await dessinAJour(page);
 }
 
@@ -339,12 +375,12 @@ test('fiche dans le navigateur : sparkline, taux annuel moyen à 2023 par défau
     await fiche(page, env, '?entite=pharmacies');
     const serie = evolution(modele, E, 'pharmacies').serie;
     // sparkline : série complète, dernière année provisoire distinguée, statut dans le nom accessible
-    const courbe = page.locator('.hf-perspective .hf-courbe');
+    const courbe = page.locator('[data-ratio="evolution"] .hf-courbe');
     // points de la série (les points du repère d'inflation, version 0.64.0, sont dans leur groupe)
     assert.equal(await courbe.locator(':scope > circle').count(), serie.length);
     assert.equal(await courbe.locator('.hf-courbe-provisoire').count(), 1);
     assert.match(await courbe.getAttribute('aria-label'), /\(provisoire\).*statut : (officiel|calculé|estimation)/);
-    assert.match(await page.locator('.hf-perspective').textContent(), /Évolution 2021-2025/);
+    assert.match(await page.locator('[data-ratio="evolution"]').textContent(), /Évolution 2021-2025/);
     // taux annuel moyen par défaut : 2023 à la dernière année
     const periode = page.locator('.hf-croissance');
     assert.equal(await periode.locator('select[data-borne="de"]').inputValue(), '2023');
@@ -366,7 +402,7 @@ test('fiche dans le navigateur : sparkline, taux annuel moyen à 2023 par défau
     await periode.locator('select[data-borne="de"]').selectOption('2024');
     assert.equal(await periode.locator('select[data-borne="a"]').inputValue(), String(DERNIERE));
     // lien partagé : la période est restaurée
-    await page.goto(env.adresse + '?entite=pharmacies&periode=2022-2024');
+    await fiche(page, env, '?entite=pharmacies&periode=2022-2024');
     await page.locator('.hf-croissance').waitFor();
     assert.equal(await page.locator('.hf-croissance select[data-borne="de"]').inputValue(), '2022');
     assert.equal(await page.locator('.hf-croissance select[data-borne="a"]').inputValue(), '2024');
@@ -411,7 +447,7 @@ test('aval dans le navigateur : ni évolution, ni croissance, ni prix-volume, ni
     for (const requete of ['?entite=agg_salaires', '?entite=agg_charges', '?entite=pharmacies&isoler=1&intermediaires=1&selection=grossistes']) {
       await fiche(page, env, requete);
       const texte = await page.locator('.hf-panneau').textContent();
-      assert.equal(await page.locator('.hf-croissance, .hf-prix-volume, .hf-perspective .hf-courbe').count(), 0, requete);
+      assert.equal(await page.locator('.hf-croissance, .hf-prix-volume, [data-ratio="evolution"] .hf-courbe').count(), 0, requete);
       assert.doesNotMatch(texte, /Évolution 20|Croissance annuelle|Prix et volume/, requete);
     }
     // survol : sparkline pour un financeur et un offreur, jamais pour une destination
@@ -443,6 +479,7 @@ test('comparaison dans le navigateur : flux colorés selon l’écart, aval gris
       // couleurs des flux dessinés : celles de la classe de chaque flux
       const e = { ...E, year: DERNIERE };
       const g = grapheDeLaVue(modele, e).graphe, c = comparer(modele, g, e, 2021);
+      c.reference = referenceComparaison(c, 'inflation', inflationPeriode(indicesPrix(donnees), 2021, DERNIERE));
       const attendus = new Set(g.links.map(l => COULEURS[theme][classeDuFlux(c, g, l)].toLowerCase()));
       const traits = await page.$$eval('.hf-diagramme svg > g > g[aria-hidden] > path', ps => ps.map(p => ({ c: getComputedStyle(p).stroke, o: +p.getAttribute('stroke-opacity') })));
       const hex = rvb => '#' + rvb.match(/\d+/g).slice(0, 3).map(v => (+v).toString(16).padStart(2, '0')).join('');
@@ -455,9 +492,16 @@ test('comparaison dans le navigateur : flux colorés selon l’écart, aval gris
       await page.locator('#hf-tableau-vue').waitFor();
       const sens = await page.locator('.hf-tableau td[data-sens]').evaluateAll(l => [...new Set(l.map(x => x.dataset.sens))]);
       assert.ok(sens.includes('plus') && sens.includes('moins') && sens.includes('aval'), sens.join());
-      assert.match(await page.locator('.hf-tableau td[data-sens="plus"]').first().textContent(), /^Plus vite$/);
+      assert.match(await page.locator('.hf-tableau td[data-sens="plus"]').first().textContent(), /^Plus vite que les prix$/);
       assert.equal(await page.locator('.hf-tableau td[data-sens="aval"]').first().textContent(), 'Aval : écart mécanique');
       await page.keyboard.press('Escape');
+      // bascule de la référence : le total de la vue, écrit dans l'adresse ; légende adaptée
+      await page.locator('.hf-ref-choix[data-reference="total"]').click();
+      await page.waitForFunction(() => /reference=total/.test(location.search));
+      assert.equal(await page.locator('.hf-ref-choix[data-reference="total"]').getAttribute('aria-pressed'), 'true');
+      assert.match(await page.locator('.hf-comparaison .hf-legende-ecart').textContent(), /plus vite que l’ensemble/i);
+      // menu « Couleur des flux » : « Comparaison »
+      assert.match(await page.locator('[data-filtre="flux"] .hf-filtre-valeur').textContent(), /Comparaison/);
       // sans comparaison : plus de légende
       await page.goto(env.adresse + `?annee=${DERNIERE}&style=${style}`);
       await page.waitForSelector('[data-noeud]');
@@ -497,6 +541,7 @@ test('accessibilité : comparaison colorée, fiche avec taux et décomposition, 
       await page.mouse.move(2, 2);
       // fiche : taux, limites et tableau prix-volume
       await page.goto(env.adresse + `?entite=pharmacies&periode=2022-${DERNIERE}&style=${style}`);
+      await onglet(page, 'evolution');
       await page.locator('.hf-prix-volume').waitFor(); await dessinAJour(page);
       await page.waitForTimeout(300);
       assert.deepEqual(await axe(page), [], `${style} : fiche`);

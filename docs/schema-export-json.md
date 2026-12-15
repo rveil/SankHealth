@@ -1,6 +1,6 @@
 # Export JSON : schéma du jeu de données
 
-Le menu « Partager » propose « Exporter le jeu de données en JSON » : un seul fichier, `sankhealth-donnees-<version>.json`, qui reprend les données du site avec, pour chaque chiffre, son statut, sa source et sa date de contrôle. Il est indépendant de la vue affichée et se génère dans le navigateur, sans serveur (`src/export-donnees.js`, `jeuDeDonnees`). Ce document décrit la version 1 du schéma ; toute modification incompatible incrémente `schema.version`.
+Le menu « Télécharger » propose « Jeu de données complet en JSON » : un seul fichier, `sankhealth-donnees-<version>.json`, qui reprend les données du site avec, pour chaque chiffre, son statut, sa source et sa date de contrôle. Il est indépendant de la vue affichée et se génère dans le navigateur, sans serveur (`src/export-donnees.js`, `jeuDeDonnees`). Ce document décrit la version 1 du schéma ; toute modification incompatible incrémente `schema.version`.
 
 ## Structure du fichier
 

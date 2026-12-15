@@ -8,7 +8,9 @@
 // 0.22.0, elle suit la sélection : sa croix ferme la fiche et quitte la
 // sélection (ou retire le filtre dont le bloc est sélectionné) ; sur tablette
 // et téléphone, elle s'affiche repliée (titre, montant, statut) et se déplie
-// à la demande. « Zoomer » zoome sur le bloc (src/navigation.js).
+// à la demande. Depuis la version 0.71.0, le corps se range en quatre onglets
+// (Essentiel, Évolution, Détail, Sources) ; l'impression est une icône à côté
+// de la croix.
 
 import { html } from './html.js';
 import { fmt, fmtPrecis, fmtFourchette, pct, pctFourchette, fmtEuros, fmtEcart, pctEcart } from '../format.js';
@@ -16,7 +18,6 @@ import { estPerimetre, PREFIXE_PERIMETRE, evolution, evolutionMontree, rang, par
 import { LIBELLES_STATUT } from '../statut.js';
 import { texteDuNoeud } from '../fiches.js';
 import { Panneau } from './panneau.js';
-import { zoomUtile } from '../navigation.js';
 import { PRORATA } from '../filtres.js';
 import { estOrganisme, decomposerEntite, idEntiteOrganisme } from '../organismes.js';
 import { ParOrganisme, BlocOrganisme, contenuFicheOrganisme } from './organismes.js';
@@ -469,20 +470,130 @@ function ecartsDuNoeud(app, n) {
   };
 }
 
+// Onglets de la fiche (version 0.71.0, motif ARIA « tablist ») : un onglet
+// n'apparaît que s'il a un contenu ; l'onglet choisi reste ouvert d'une fiche à
+// l'autre (state.ongletFiche) ; l'impression montre tous les onglets.
+export const ONGLETS = [
+  { id: 'essentiel', libelle: 'Essentiel' },
+  { id: 'evolution', libelle: 'Évolution' },
+  { id: 'detail', libelle: 'Détail' },
+  { id: 'sources', libelle: 'Sources' },
+];
+// Lignes de la mise en perspective rangées dans l'onglet « Évolution ».
+const LIGNES_EVOLUTION = new Set(['evolution', 'comparaison']);
+
+// Contenu de chaque onglet : tableau de vnodes (null : rien). Exporté pour les tests.
+export function contenusOnglets(fiche, app) {
+  const p = fiche.perspective;
+  const lignesEv = p ? p.lignes.filter(l => LIGNES_EVOLUTION.has(l.id)) : [];
+  const lignesDet = p ? p.lignes.filter(l => !LIGNES_EVOLUTION.has(l.id)) : [];
+  // flux de la fiche d'un périmètre : « Financement (publié) », qui finance
+  const fluxFinance = /^Financement/.test(fiche.fluxTitre || '');
+  const flux = fiche.flux && fiche.flux.length ? html`${fiche.fluxTitre ? html`<div class="rubrique">${fiche.fluxTitre}</div>` : null}
+    <div class="flux">
+      ${fiche.flux.map(c => html`<div class="flux-ligne">
+        <span class="flux-nom"><span class="flux-point" style=${{ background: c.couleur }}></span><span>${c.label}</span></span>
+        <span class="flux-valeur hf-num">${c.value}</span>
+      </div>`)}
+    </div>` : null;
+  const essentiel = [
+    fiche.role ? html`<p class="texte">${fiche.role}</p>` : null,
+    fiche.aValider ? html`<p class="a-valider">Texte provisoire, en attente de validation.</p>` : null,
+    p && p.financeurs ? html`<${Financeurs} f=${p.financeurs} />` : null,
+    fluxFinance ? flux : null,
+    fiche.secteurs ? html`<${ParSecteur} s=${fiche.secteurs} app=${app} />` : null,
+    // fiche d'un organisme : sa présentation est l'essentiel
+    fiche.organisme && app ? html`<${BlocOrganisme} o=${fiche.organisme} app=${app} />` : null,
+    fiche.questions && fiche.questions.length && app ? html`<div class="hf-questions-noeud">
+      <div class="rubrique" id="hf-questions-noeud">Questions</div>
+      <ul aria-labelledby="hf-questions-noeud">${fiche.questions.map(q => html`<li key=${q.id}>${q.href
+        ? html`<a href=${q.href}>${q.texte}</a>`
+        : html`<button type="button" class="hf-question-noeud" data-question-noeud=${q.id} onClick=${() => app.ouvrirQuestion(q.etat)}>${q.texte}</button>`}</li>`)}</ul>
+    </div>` : null,
+    fiche.lienOrganisme && app ? html`<p class="texte">Données dans le champ de la source : <button type="button" class="hf-lien-organisme"
+      onClick=${() => app.ouvrirEntite(fiche.lienOrganisme.id, { perimetre: 'csbm' })}>« ${fiche.lienOrganisme.libelle} »</button>.</p>` : null,
+    fiche.liensOrganismes && app ? html`<p class="texte">Données dans le champ de la source : ${fiche.liensOrganismes.map((o, i) => html`${i ? ', ' : ''}<button type="button" class="hf-lien-organisme"
+      onClick=${() => app.ouvrirEntite(o.id, { perimetre: 'csbm' })}>« ${o.libelle} »</button>`)}.</p>` : null,
+  ];
+  const evolution = [
+    lignesEv.length ? html`<${LignesPerspective} lignes=${lignesEv} />` : null,
+    p && p.bloc && app ? html`<${Croissance} e=${p.bloc} app=${app} /><${PrixVolume} e=${p.bloc} app=${app} />` : null,
+    fiche.revalorisations && fiche.revalorisations.length && app ? html`<${Revalorisations} mesures=${fiche.revalorisations} textes=${app.props.donnees.textes.revalorisations} sources=${app.props.donnees.sources} />` : null,
+    fiche.ondamVote && app ? html`<${OndamVote} b=${fiche.ondamVote} textes=${app.props.donnees.textes.ondam_vote} />` : null,
+  ];
+  const detail = [
+    fiche.modes ? html`<${ModesRemuneration} m=${fiche.modes} app=${app} />` : null,
+    lignesDet.length || (p && (p.manques || p.tableau)) ? html`<div class="hf-perspective">
+      <div class="rubrique">Mise en perspective</div>
+      ${lignesDet.length ? html`<${LignesPerspective} lignes=${lignesDet} />` : null}
+      ${p.manques ? html`<p class="hf-perspective-note">${p.manques}</p>` : null}
+      ${p.tableau ? html`<${Honoraires} t=${p.tableau} />` : null}
+    </div>` : null,
+    fiche.reperes ? html`<${Reperes} r=${fiche.reperes} sources=${app ? app.props.donnees.sources : {}} annee=${app ? app.state.year : null} />` : null,
+    fiche.organismes && app ? html`<${ParOrganisme} dec=${fiche.organismes} app=${app} />` : null,
+    fluxFinance ? null : flux,
+  ];
+  const sources = [
+    fiche.methode ? html`<p class="texte methode"><strong>${fiche.methodeEntete || 'Montant :'}</strong> ${fiche.methode}</p>` : null,
+    fiche.precautions && fiche.precautions.length ? html`<div class="ecart hf-precaution" data-precaution=""><strong>Montants estimés.</strong>
+      ${fiche.precautions.length > 1 ? html`<ul>${fiche.precautions.map(t => html`<li>${t}</li>`)}</ul>` : ' ' + fiche.precautions[0]}</div>` : null,
+    fiche.ecarts ? html`<div class="ecart"><strong>Écart de répartition.</strong> ${fiche.ecarts.intro}
+      ${fiche.ecarts.lignes.length ? html`<ul>${fiche.ecarts.lignes.map(l => html`<li>${l}</li>`)}</ul>` : null}</div>` : null,
+    fiche.sources && fiche.sources.length ? html`<div class="rubrique">Sources</div>
+    <div class="sources">
+      ${fiche.sources.map(s => s.url
+        ? html`<a href=${s.url} target="_blank" rel="noopener">↗ ${s.libelle}<span class="hf-invisible"> (nouvel onglet)</span></a>`
+        : html`<span>${s.libelle}</span>`)}
+    </div>` : null,
+    fiche.verifications && fiche.verifications.length ? html`<div class="hf-verifications">
+      <p class="hf-verifie-titre">Vérifié avec :</p>
+      <ul>${fiche.verifications.map(v => html`<li>${v.url
+        ? html`<a href=${v.url} target="_blank" rel="noopener">↗ ${v.libelle}<span class="hf-invisible"> (nouvel onglet)</span></a>`
+        : v.libelle}${v.controles.length ? html` <span class="hf-perspective-note">${v.controles.slice(0, 2).join(' ')}</span>` : null}</li>`)}</ul>
+    </div>` : null,
+    fiche.ecartsSignales && fiche.ecartsSignales.length ? html`<div class="hf-ecarts-signales">
+      <div class="rubrique">Écarts signalés</div>
+      <ul>${fiche.ecartsSignales.map(e => html`<li><a href=${'ecarts.html#' + e.id}>${e.titre}</a> <span class="hf-perspective-note">(${e.rubrique.toLowerCase()})</span></li>`)}</ul>
+    </div>` : null,
+  ];
+  const r = { essentiel, evolution, detail, sources };
+  for (const k of Object.keys(r)) r[k] = r[k].filter(Boolean);
+  return r;
+}
+
+// Onglet affiché : le choix gardé s'il existe dans cette fiche, sinon le premier.
+export function ongletAffiche(choix, presents) {
+  return presents.includes(choix) ? choix : presents[0] || 'essentiel';
+}
+
 // filtre : clé du filtre dont le bloc est sélectionné (la croix le retire) ;
-// repliee, deplier : barre repliée de la tablette et du téléphone ; retour :
-// { libelle, action } du cran précédent de la pile de navigation, null s'il
-// n'y en a pas (version 0.45.0).
-export function Fiche({ fiche, fermer, app, filtre = null, repliee = false, deplier = null, retour = null }) {
+// repliee, deplier : barre repliée de la tablette et du téléphone ; indice :
+// geste suivant après un toucher (« Touchez à nouveau… »). Les boutons
+// « Zoomer » et « Retour » ont disparu en 0.71.0 (zoom : second clic ou
+// double-clic sur le bloc ; retour : fil d'Ariane).
+export function Fiche({ fiche, fermer, app, filtre = null, repliee = false, deplier = null, indice = null }) {
   if (!fiche) return null;
-  const zoom = !!(app && fiche.id && zoomUtile(app.props.modele, app.state, app.graph, fiche.id));
   const pastilleStatut = fiche.statut ? html`<span class=${'hf-statut ' + fiche.statut}>${LIBELLES_STATUT[fiche.statut]}</span>` : null;
   const pastilleControle = fiche.controle || !fiche.statut ? null : html`<span class="hf-statut controle" title="Valeur non encore confrontée à sa source">Non contrôlé</span>`;
   const fermerLibelle = filtre ? 'Fermer la fiche et retirer le filtre' : 'Fermer la fiche et revenir à la vue d’ensemble';
-  const retourLibelle = retour ? `Retour à la vue précédente (${retour.libelle})` : '';
+  const contenus = contenusOnglets(fiche, app);
+  const presents = ONGLETS.filter(o => contenus[o.id].length);
+  const actif = ongletAffiche(app ? app.state.ongletFiche : 'essentiel', presents.map(o => o.id));
+  const tout = !!(app && app.state.impression === 'fiche');
+  const choisir = id => app && app.setState({ ongletFiche: id });
+  // flèches, Début et Fin : onglet suivant, précédent, premier, dernier (sélection automatique)
+  const clavier = e => {
+    const i = presents.findIndex(o => o.id === actif), n = presents.length;
+    const j = { ArrowRight: i + 1, ArrowLeft: i - 1 + n, Home: 0, End: n - 1 }[e.key];
+    if (j == null) return;
+    e.preventDefault(); e.stopPropagation();
+    const cible = presents[j % n];
+    choisir(cible.id);
+    requestAnimationFrame(() => { const b = document.getElementById('hf-onglet-' + cible.id); if (b) b.focus(); });
+  };
   // barre repliée : un appui sur l'en-tête (hors boutons et liens) la déplie
   const appuiTete = e => {
-    if (repliee && deplier && matchMedia('(max-width: 1100px)').matches && !(e.target instanceof Element && e.target.closest('button, a'))) deplier();
+    if (repliee && deplier && matchMedia('(max-width: 1100px)').matches && !(e.target instanceof Element && e.target.closest('button, a, [role="tab"]'))) deplier();
   };
   return html`<${Panneau} id="hf-panneau-fiche" titreId="hf-fiche-titre" app=${app} repliee=${repliee}>
       <div class="tete" onClick=${appuiTete}>
@@ -496,6 +607,8 @@ export function Fiche({ fiche, fermer, app, filtre = null, repliee = false, depl
             <h2 id="hf-fiche-titre" tabindex="-1">${fiche.titre}</h2>
           </div>
           <span class="hf-fiche-boutons">
+            ${app && app.imprimer ? html`<button type="button" class="hf-imprimer-fiche" aria-label="Imprimer la fiche"
+              title="Imprimer la fiche (tous les onglets) ; « Enregistrer en PDF » dans la fenêtre d’impression" onClick=${() => app.imprimer('fiche')}>${ICONE_IMPRIMER}</button>` : null}
             ${deplier ? html`<button type="button" class="hf-deplier" aria-expanded=${repliee ? 'false' : 'true'} aria-controls="hf-fiche-corps"
               aria-label=${repliee ? 'Déplier la fiche' : 'Replier la fiche'} onClick=${deplier}><span aria-hidden="true">${repliee ? '▴' : '▾'}</span></button>` : null}
             <button type="button" class="hf-fermer" onClick=${fermer} aria-label=${fermerLibelle} title=${fermerLibelle}>×</button>
@@ -506,64 +619,71 @@ export function Fiche({ fiche, fermer, app, filtre = null, repliee = false, depl
             ${fiche.fourchette ? html`<div class="chiffre-fourchette hf-num">${fiche.fourchette}</div>` : null}</div>
           <div><div class="chiffre-libelle">${fiche.partLibelle}</div><div class="chiffre hf-num">${fiche.part}</div></div>
         </div>
-        ${zoom || app || retour ? html`<div class="hf-fiche-actions">
-          ${retour ? html`<button type="button" class="hf-outil hf-retour" aria-label=${retourLibelle} title=${retourLibelle} onClick=${retour.action}><span aria-hidden="true">←</span> Retour</button>` : null}
-          ${zoom ? html`<button type="button" class="hf-outil hf-zoomer" title="N’afficher que ses flux et sa décomposition (second clic ou double-clic sur le bloc)" onClick=${() => app.zoomerSur(fiche.id)}>Zoomer</button>` : null}
-          ${app && app.imprimer ? html`<button type="button" class="hf-outil hf-imprimer-fiche" title="Montants, sources, écarts et mise en perspective ; « Enregistrer en PDF » dans la fenêtre d’impression" onClick=${() => app.imprimer('fiche')}>Imprimer la fiche</button>` : null}
-        </div>` : null}
+        ${indice ? html`<p class="hf-fiche-indice">${indice}</p>` : null}
       </div>
       <div class="corps" id="hf-fiche-corps">
-        <p class="texte">${fiche.role}</p>
-        ${fiche.questions && fiche.questions.length && app ? html`<div class="hf-questions-noeud">
-          <div class="rubrique" id="hf-questions-noeud">Questions</div>
-          <ul aria-labelledby="hf-questions-noeud">${fiche.questions.map(q => html`<li key=${q.id}>${q.href
-            ? html`<a href=${q.href}>${q.texte}</a>`
-            : html`<button type="button" class="hf-question-noeud" data-question-noeud=${q.id} onClick=${() => app.ouvrirQuestion(q.etat)}>${q.texte}</button>`}</li>`)}</ul>
+        ${presents.length > 1 ? html`<div class="hf-fiche-onglets" role="tablist" aria-label="Rubriques de la fiche" onKeyDown=${clavier}>
+          ${presents.map(o => html`<button type="button" role="tab" key=${o.id} id=${'hf-onglet-' + o.id} class="hf-onglet" data-onglet=${o.id}
+            aria-selected=${o.id === actif ? 'true' : 'false'} aria-controls=${'hf-onglet-panneau-' + o.id} tabindex=${o.id === actif ? '0' : '-1'}
+            onClick=${() => choisir(o.id)}>${o.libelle}</button>`)}
         </div>` : null}
-        ${fiche.methode ? html`<p class="texte methode"><strong>${fiche.methodeEntete || 'Montant :'}</strong> ${fiche.methode}</p>` : null}
-        ${fiche.precautions && fiche.precautions.length ? html`<div class="ecart hf-precaution" data-precaution=""><strong>Montants estimés.</strong>
-          ${fiche.precautions.length > 1 ? html`<ul>${fiche.precautions.map(t => html`<li>${t}</li>`)}</ul>` : ' ' + fiche.precautions[0]}</div>` : null}
-        ${fiche.lienOrganisme && app ? html`<p class="texte">Données dans le champ de la source : <button type="button" class="hf-lien-organisme"
-          onClick=${() => app.ouvrirEntite(fiche.lienOrganisme.id, { perimetre: 'csbm' })}>« ${fiche.lienOrganisme.libelle} »</button>.</p>` : null}
-        ${fiche.liensOrganismes && app ? html`<p class="texte">Données dans le champ de la source : ${fiche.liensOrganismes.map((o, i) => html`${i ? ', ' : ''}<button type="button" class="hf-lien-organisme"
-          onClick=${() => app.ouvrirEntite(o.id, { perimetre: 'csbm' })}>« ${o.libelle} »</button>`)}.</p>` : null}
-        ${fiche.aValider ? html`<p class="a-valider">Texte provisoire, en attente de validation.</p>` : null}
-        ${fiche.ecarts ? html`<div class="ecart"><strong>Écart de répartition.</strong> ${fiche.ecarts.intro}
-          ${fiche.ecarts.lignes.length ? html`<ul>${fiche.ecarts.lignes.map(l => html`<li>${l}</li>`)}</ul>` : null}</div>` : null}
-        ${fiche.reperes ? html`<${Reperes} r=${fiche.reperes} sources=${app ? app.props.donnees.sources : {}} annee=${app ? app.state.year : null} />` : null}
-        ${fiche.modes ? html`<${ModesRemuneration} m=${fiche.modes} app=${app} />` : null}
-        ${fiche.secteurs ? html`<${ParSecteur} s=${fiche.secteurs} app=${app} />` : null}
-        ${fiche.ondamVote && app ? html`<${OndamVote} b=${fiche.ondamVote} textes=${app.props.donnees.textes.ondam_vote} />` : null}
-        ${fiche.revalorisations && fiche.revalorisations.length && app ? html`<${Revalorisations} mesures=${fiche.revalorisations} textes=${app.props.donnees.textes.revalorisations} sources=${app.props.donnees.sources} />` : null}
-        ${fiche.perspective ? html`<${Perspective} p=${fiche.perspective} />` : null}
-        ${fiche.perspective && fiche.perspective.bloc && app ? html`<${Croissance} e=${fiche.perspective.bloc} app=${app} /><${PrixVolume} e=${fiche.perspective.bloc} app=${app} />` : null}
-        ${fiche.organismes && app ? html`<${ParOrganisme} dec=${fiche.organismes} app=${app} />` : null}
-        ${fiche.organisme && app ? html`<${BlocOrganisme} o=${fiche.organisme} app=${app} />` : null}
-        ${fiche.fluxTitre ? html`<div class="rubrique">${fiche.fluxTitre}</div>` : null}
-        <div class="flux">
-          ${fiche.flux.map(c => html`<div class="flux-ligne">
-            <span class="flux-nom"><span class="flux-point" style=${{ background: c.couleur }}></span><span>${c.label}</span></span>
-            <span class="flux-valeur hf-num">${c.value}</span>
-          </div>`)}
-        </div>
-        ${fiche.ecartsSignales && fiche.ecartsSignales.length ? html`<div class="hf-ecarts-signales">
-          <div class="rubrique">Écarts signalés</div>
-          <ul>${fiche.ecartsSignales.map(e => html`<li><a href=${'ecarts.html#' + e.id}>${e.titre}</a> <span class="hf-perspective-note">(${e.rubrique.toLowerCase()})</span></li>`)}</ul>
-        </div>` : null}
-        <div class="rubrique">Sources</div>
-        <div class="sources">
-          ${fiche.sources.map(s => s.url
-            ? html`<a href=${s.url} target="_blank" rel="noopener">↗ ${s.libelle}<span class="hf-invisible"> (nouvel onglet)</span></a>`
-            : html`<span>${s.libelle}</span>`)}
-        </div>
-        ${fiche.verifications && fiche.verifications.length ? html`<div class="hf-verifications">
-          <p class="hf-verifie-titre">Vérifié avec :</p>
-          <ul>${fiche.verifications.map(v => html`<li>${v.url
-            ? html`<a href=${v.url} target="_blank" rel="noopener">↗ ${v.libelle}<span class="hf-invisible"> (nouvel onglet)</span></a>`
-            : v.libelle}${v.controles.length ? html` <span class="hf-perspective-note">${v.controles.slice(0, 2).join(' ')}</span>` : null}</li>`)}</ul>
-        </div>` : null}
+        ${presents.map(o => html`<div key=${o.id} class="hf-onglet-panneau" id=${'hf-onglet-panneau-' + o.id} data-onglet-panneau=${o.id}
+          role=${presents.length > 1 ? 'tabpanel' : null} aria-labelledby=${presents.length > 1 ? 'hf-onglet-' + o.id : null}
+          tabindex=${presents.length > 1 ? '0' : null} hidden=${o.id !== actif && !tout}>
+          ${presents.length > 1 ? html`<h3 class="hf-onglet-titre-impression">${o.libelle}</h3>` : null}
+          ${contenus[o.id]}
+        </div>`)}
       </div>
   <//>`;
+}
+
+// Icône d'impression (imprimante), en ligne, couleur du texte.
+const ICONE_IMPRIMER = html`<svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>`;
+
+// Lignes de la mise en perspective (rang, ratios ; évolution et écart à
+// l'année comparée dans l'onglet « Évolution »).
+function LignesPerspective({ lignes }) {
+  return html`<dl class="hf-perspective-liste">
+    ${lignes.map(l => html`<div class="hf-perspective-ligne" data-ratio=${l.id}>
+      <dt>${l.libelle}</dt>
+      <dd>
+        ${l.serie ? html`<${Courbe} serie=${l.serie} statut=${l.statutSerie} indices=${l.indices} reperes=${l.reperes} />` : null}
+        <span class="hf-num">${l.texte}</span> ${pastille(l.statut)}
+        ${l.note ? html`<div class="hf-perspective-note">${l.note}</div>` : null}
+      </dd>
+    </div>`)}
+  </dl>`;
+}
+
+// Financement du bloc, en parts : « qui finance » (onglet « Essentiel »).
+function Financeurs({ f }) {
+  return html`<div class="hf-financeurs">
+    <div class="rubrique">Financement${f.prorata ? ' (au prorata)' : ''}</div>
+    ${f.prorata ? html`<p class="hf-perspective-note"><span class="hf-statut calcule">Calculé</span> ${PRORATA}</p>` : null}
+    ${f.lignes.map(l => html`<div class="hf-barre-fin">
+      <span class="nom">${l.label}</span>
+      <span class="jauge" aria-hidden="true"><span style=${{ width: l.largeur + '%', background: l.couleur }}></span></span>
+      <span class="hf-num valeur">${l.part} · ${l.valeur}</span>
+    </div>`)}
+  </div>`;
+}
+
+// Honoraires par spécialité (médecins spécialistes).
+function Honoraires({ t }) {
+  return html`<section class="hf-honoraires" aria-labelledby="hf-honoraires-titre">
+    <div class="rubrique" id="hf-honoraires-titre">Honoraires par spécialité · ${t.annee} ${pastille(t.statut)}</div>
+    <table class="hf-reperes-table hf-honoraires-table">
+      <caption class="hf-invisible">Honoraires des médecins spécialistes libéraux par spécialité en ${t.annee}</caption>
+      <thead><tr><th scope="col">Spécialité</th><th scope="col">Honoraires</th><th scope="col">Libéraux</th><th scope="col">Par praticien</th></tr></thead>
+      <tbody>${t.lignes.map(l => html`<tr data-categorie=${l.id}>
+        <th scope="row">${l.libelle}${l.technique ? html`<span class="hf-etiquette-mode">plateau technique</span>` : null}</th>
+        <td class="hf-num">${l.honoraires}</td>
+        <td class="hf-num">${l.effectif}</td>
+        <td class="hf-num">${l.ratio}</td>
+      </tr>`)}</tbody>
+    </table>
+    <p class="hf-perspective-note">${HONORAIRES_NOTE} « Plateau technique » : les honoraires couvrent aussi d’importantes charges d’équipement. Les chirurgiens ne sont pas détaillés par spécialité dans la source.</p>
+  </section>`;
 }
 
 // Rubrique « Totaux publiés et repères hors champ » (structures d'exercice coordonné).
@@ -642,45 +762,3 @@ function ParSecteur({ s, app }) {
 export { Courbe };
 
 const pastille = statut => statut ? html`<span class=${'hf-statut ' + statut}>${LIBELLES_STATUT[statut]}</span>` : null;
-
-// Rubrique « Mise en perspective » de la fiche.
-function Perspective({ p }) {
-  if (!p.lignes.length && !p.financeurs && !p.manques && !p.tableau) return null;
-  return html`<div class="hf-perspective">
-    <div class="rubrique">Mise en perspective</div>
-    <dl class="hf-perspective-liste">
-      ${p.lignes.map(l => html`<div class="hf-perspective-ligne" data-ratio=${l.id}>
-        <dt>${l.libelle}</dt>
-        <dd>
-          ${l.serie ? html`<${Courbe} serie=${l.serie} statut=${l.statutSerie} indices=${l.indices} reperes=${l.reperes} />` : null}
-          <span class="hf-num">${l.texte}</span> ${pastille(l.statut)}
-          ${l.note ? html`<div class="hf-perspective-note">${l.note}</div>` : null}
-        </dd>
-      </div>`)}
-    </dl>
-    ${p.manques ? html`<p class="hf-perspective-note">${p.manques}</p>` : null}
-    ${p.tableau ? html`<section class="hf-honoraires" aria-labelledby="hf-honoraires-titre">
-      <div class="rubrique" id="hf-honoraires-titre">Honoraires par spécialité · ${p.tableau.annee} ${pastille(p.tableau.statut)}</div>
-      <table class="hf-reperes-table hf-honoraires-table">
-        <caption class="hf-invisible">Honoraires des médecins spécialistes libéraux par spécialité en ${p.tableau.annee}</caption>
-        <thead><tr><th scope="col">Spécialité</th><th scope="col">Honoraires</th><th scope="col">Libéraux</th><th scope="col">Par praticien</th></tr></thead>
-        <tbody>${p.tableau.lignes.map(l => html`<tr data-categorie=${l.id}>
-          <th scope="row">${l.libelle}${l.technique ? html`<span class="hf-etiquette-mode">plateau technique</span>` : null}</th>
-          <td class="hf-num">${l.honoraires}</td>
-          <td class="hf-num">${l.effectif}</td>
-          <td class="hf-num">${l.ratio}</td>
-        </tr>`)}</tbody>
-      </table>
-      <p class="hf-perspective-note">${HONORAIRES_NOTE} « Plateau technique » : les honoraires couvrent aussi d’importantes charges d’équipement. Les chirurgiens ne sont pas détaillés par spécialité dans la source.</p>
-    </section>` : null}
-    ${p.financeurs ? html`<div class="hf-financeurs">
-      <div class="rubrique">Financement${p.financeurs.prorata ? ' (au prorata)' : ''}</div>
-      ${p.financeurs.prorata ? html`<p class="hf-perspective-note"><span class="hf-statut calcule">Calculé</span> ${PRORATA}</p>` : null}
-      ${p.financeurs.lignes.map(l => html`<div class="hf-barre-fin">
-        <span class="nom">${l.label}</span>
-        <span class="jauge" aria-hidden="true"><span style=${{ width: l.largeur + '%', background: l.couleur }}></span></span>
-        <span class="hf-num valeur">${l.valeur} · ${l.part}</span>
-      </div>`)}
-    </div>` : null}
-  </div>`;
-}

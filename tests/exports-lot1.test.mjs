@@ -209,7 +209,7 @@ test('images : cadrées sur le dessin, marges régulières, pied dans l’image 
         await page.waitForSelector('[data-noeud]');
         await dessinAJour(page);
         const largeurVue = await page.evaluate(() => document.querySelector('.hf-diagramme svg').viewBox.baseVal.width);
-        const [svg] = await Promise.all([page.waitForEvent('download'), partager(page, /Exporter l.image en SVG/)]);
+        const [svg] = await Promise.all([page.waitForEvent('download'), partager(page, /Image SVG/)]);
         const texte = fs.readFileSync(await svg.path(), 'utf8');
         const m = await lireSvg(page, texte);
         assert.deepEqual(m.hors, [], nom + ' : tout tient dans l’image');
@@ -227,7 +227,7 @@ test('images : cadrées sur le dessin, marges régulières, pied dans l’image 
         assert.ok(m.lignesPied >= 2, 'pied : sources et signature');
         largeurs[nom] = m.w;
         // PNG : même cadrage, échelle 2
-        const [png] = await Promise.all([page.waitForEvent('download', { timeout: 30000 }), partager(page, /Exporter l.image en PNG/)]);
+        const [png] = await Promise.all([page.waitForEvent('download', { timeout: 30000 }), partager(page, /Image PNG/)]);
         const o = fs.readFileSync(await png.path());
         assert.equal(o.readUInt32BE(16), m.w * 2);
         assert.equal(o.readUInt32BE(20), m.h * 2);
@@ -248,7 +248,7 @@ test('classeur Excel dans le navigateur : bibliothèque chargée au clic, onglet
     const demandes = [];
     page.on('request', r => { if (r.url().includes('/vendor/xlsx/')) demandes.push(r.url()); });
     assert.equal(demandes.length, 0, 'rien avant le clic');
-    const [d] = await Promise.all([page.waitForEvent('download', { timeout: 30000 }), partager(page, /classeur Excel/)]);
+    const [d] = await Promise.all([page.waitForEvent('download', { timeout: 30000 }), partager(page, /Classeur Excel/)]);
     assert.equal(d.suggestedFilename(), `sankhealth-csbm-${donnees.agregats.annee_par_defaut}.xlsx`);
     assert.equal(demandes.length, 1, 'la bibliothèque est lue au clic, une fois');
     assert.deepEqual(journal.horsOrigine, [], 'aucune requête hors du site');
@@ -268,7 +268,7 @@ test('JSON dans le navigateur : fichier complet et valide', { skip: SAUT, timeou
   if (!env) return;
   try {
     const { page, contexte, journal } = await ouvrir(env, { viewport: { width: 1440, height: 900 }, volet: 'replie' });
-    const [d] = await Promise.all([page.waitForEvent('download'), partager(page, /jeu de données en JSON/)]);
+    const [d] = await Promise.all([page.waitForEvent('download'), partager(page, /Jeu de données complet en JSON/)]);
     assert.equal(d.suggestedFilename(), `sankhealth-donnees-${donnees.site.version}.json`);
     const j = JSON.parse(fs.readFileSync(await d.path(), 'utf8'));
     assert.deepEqual(j.donnees.agregats, lireJson('data/agregats.json'));
@@ -404,7 +404,7 @@ test('impression : feuille de style de la vue et de la fiche, sans débordement,
         const racine = document.querySelector('.hf-root'), d = document.documentElement, f = document.querySelector('#hf-panneau-fiche').getBoundingClientRect();
         const vis = s => { const e = document.querySelector(s); return !!e && getComputedStyle(e).display !== 'none' && e.getBoundingClientRect().height > 0; };
         return { debordement: Math.max(d.scrollWidth - d.clientWidth, racine.scrollWidth - racine.clientWidth), dedans: f.left >= 0 && f.right <= d.clientWidth, position: getComputedStyle(document.querySelector('#hf-panneau-fiche')).position,
-          diagramme: vis('.hf-diagramme'), corps: vis('#hf-fiche-corps'), entete: document.querySelector('.hf-impression-entete h2').textContent, boutons: vis('.hf-fiche-actions') || vis('.hf-fermer'),
+          diagramme: vis('.hf-diagramme'), corps: vis('#hf-fiche-corps'), entete: document.querySelector('.hf-impression-entete h2').textContent, boutons: vis('.hf-fiche-boutons') || vis('.hf-fiche-onglets'),
           texte: document.querySelector('#hf-panneau-fiche').innerText };
       });
       assert.equal(m.debordement, 0);
@@ -416,9 +416,11 @@ test('impression : feuille de style de la vue et de la fiche, sans débordement,
       assert.equal(m.entete, 'Les flux financiers de la santé en France');
       assert.match(m.texte, /Pharmacies/);
       assert.match(m.texte, /sources/i);
+      // tous les onglets à l'impression (version 0.71.0), chacun sous son titre
+      for (const o of ['Essentiel', 'Évolution', 'Détail', 'Sources']) assert.match(m.texte, new RegExp('^' + o + '$', 'm'), o);
       const pdf = await page.pdf({ format: 'A4', preferCSSPageSize: true });
       const pages = (pdf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;
-      assert.ok(pages >= 1 && pages <= 2, 'fiche : ' + pages + ' page(s)');
+      assert.ok(pages >= 1 && pages <= 3, 'fiche, tous ses onglets (0.71.0) : ' + pages + ' page(s)');
       assert.deepEqual(journal.erreurs, []);
       await contexte.close();
     });
@@ -431,9 +433,13 @@ test('menu « Partager » : nouvelles entrées lisibles à 4 tailles, sans débo
   try {
     for (const [w, h] of TAILLES) {
       const { page, contexte, journal } = await ouvrir(env, { viewport: { width: w, height: h }, volet: 'replie' });
-            await page.getByRole('button', { name: 'Exporter', exact: true }).click();
-      for (const nom of [/classeur Excel/, /jeu de données en JSON/, /Imprimer la vue/, /code d.intégration/]) {
-        const b = page.locator('#hf-menu-partager').getByRole('button', { name: nom });
+      // section « Diffuser » (version 0.71.0) : dépliée au téléphone, puis chaque menu
+      const diffuser = page.locator('.hf-bascule-diffuser');
+      if (await diffuser.isVisible()) await diffuser.click();
+      for (const [menu, nom] of [['telecharger', /Classeur Excel/], ['telecharger', /Jeu de données complet en JSON/], ['telecharger', /Imprimer la vue/], ['partager', /code d.intégration/]]) {
+        const bouton = page.locator(`.hf-menu-bouton[data-menu-bouton="${menu}"]`);
+        if (await bouton.getAttribute('aria-expanded') !== 'true') await bouton.click();
+        const b = page.locator('#hf-menu-' + menu).getByRole('button', { name: nom });
         assert.ok(await b.isVisible(), `${w} : ${nom}`);
         const r = await b.boundingBox();
         assert.ok(r.x >= 0 && r.x + r.width <= w + 1, `${w} : ${nom} dans la fenêtre`);

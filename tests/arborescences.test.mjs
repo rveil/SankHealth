@@ -135,6 +135,12 @@ test('navigateur : boutons « i » des titres de colonnes, fenêtre, bloc ouvert
   try {
     const { page, contexte, journal } = await ouvrir(env, { viewport: { width: 1440, height: 900 }, volet: 'replie' });
     const parametres = () => new URL(page.url()).searchParams;
+    // vue d'ensemble (version 0.71.0) : en-têtes des colonnes optionnelles et leur « ? » masqués
+    assert.equal(await page.locator('[data-entete]').count(), 0);
+    assert.deepEqual(await page.locator('[data-info]').evaluateAll(l => l.map(e => e.dataset.info)), ['financeurs', 'offreurs', 'destinations']);
+    // un bloc qui se prête aux deux colonnes : leurs en-têtes apparaissent
+    await page.goto(env.adresse + '?entite=agg_pharma');
+    await page.waitForSelector('[data-entete="intermediaires"]');
     // cinq boutons, nommés, à droite des titres (CSBM), dans l'ordre de lecture avec les en-têtes
     const infos = page.locator('[data-info], [data-entete]');
     assert.deepEqual(await infos.evaluateAll(l => l.map(e => e.dataset.info || 'en-tête ' + e.dataset.entete)),

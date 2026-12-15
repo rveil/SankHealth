@@ -99,7 +99,9 @@ test('cibles : 24 px au moins, 44 px au toucher', { skip: SAUT, timeout: 120000 
     // toucher : 44 px (zone cliquable des boutons « i » étendue, vérifiée à 20 px de leur centre)
     o = await ouvrir(env, { ...TELEPHONE, volet: 'replie' });
     for (const [nom, , h] of await mesures(o.page)) if (nom.startsWith('hf-puce')) assert.ok(h >= 43.5, `${nom} : hauteur ${h}`);
+    // au téléphone, les tuiles forment un ruban défilant (version 0.71.0) : chaque bouton est amené à l'écran
     const ok = await o.page.evaluate(() => [...document.querySelectorAll('.hf-tuile-info')].map(b => {
+      b.scrollIntoView({ block: 'nearest', inline: 'center' });
       const r = b.getBoundingClientRect(), cx = r.x + r.width / 2, cy = r.y + r.height / 2;
       return [[-20, 0], [20, 0], [0, -20], [0, 20]].every(([dx, dy]) => { const e = document.elementFromPoint(cx + dx, cy + dy); return e === b; });
     }));
@@ -117,7 +119,7 @@ test('clavier : Échap dans « Partager » rend le focus au bouton, Échap quitt
   if (!env) return;
   try {
     const { page, contexte } = await ouvrir(env, { viewport: { width: 1440, height: 900 }, volet: 'replie' });
-    const partager = page.getByRole('button', { name: 'Exporter', exact: true });
+    const partager = page.getByRole('button', { name: 'Partager', exact: true });
     await partager.focus(); await page.keyboard.press('Enter');
     await page.keyboard.press('Tab');
     assert.equal(await partager.getAttribute('aria-expanded'), 'true');
@@ -218,7 +220,9 @@ test('impression de la vue : textes de 6,5 pt au moins (7,9 pt dans le PDF)', { 
     for (const opts of [TAILLES[0][1], TELEPHONE]) {
       const { page, contexte } = await ouvrir(env, { ...opts, volet: 'replie' });
       await page.evaluate(() => { window.print = () => {}; });
-            await page.getByRole('button', { name: 'Exporter', exact: true }).click();
+      const diffuser = page.locator('.hf-bascule-diffuser');
+      if (await diffuser.isVisible()) await diffuser.click();
+      await page.getByRole('button', { name: 'Télécharger', exact: true }).click();
       await page.getByRole('button', { name: 'Imprimer la vue' }).click();
       // largeur de la zone imprimable (A4 paysage, marges de 12 mm : 273 mm)
       await page.setViewportSize({ width: 1032, height: 900 });

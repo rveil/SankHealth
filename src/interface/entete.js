@@ -18,7 +18,7 @@ export function Entete({ app }) {
   return html`<header class="hf-entete">
     <div class="hf-titre">
       <h1>Les flux financiers de la santé en France</h1>
-      <p class="chapo">Qui paie, qui est payé, où va l’argent. Survolez un nœud pour ses montants ; cliquez pour sa fiche, à nouveau pour zoomer. <a href="lisez-moi.html">Comment lire ce diagramme</a>.</p>
+      <p class="chapo">Survolez un bloc pour ses montants, cliquez pour sa fiche, à nouveau pour zoomer.</p>
     </div>
     <div class="hf-entrees">
       ${videoDisponible() ? html`<button type="button" class="hf-outil hf-video-bouton" aria-haspopup="dialog" title="Vidéo de présentation, sous-titrée" onClick=${() => app.setState({ panneau: 'video' })}>Vidéo</button>` : null}
@@ -34,7 +34,9 @@ export function Bandeau({ app, bandeau }) {
   const S = app.state, M = app.props.modele, D = app.props.donnees;
   const Y = M.YEARS[S.year];
   const pathos = S.perimetre === 'pathologies';
-  const annees = Object.keys(M.YEARS).map(y => html`<${Puce} label=${y} actif=${String(S.year) === y} onClick=${() => app.setState({ year: +y, yOver: {}, comparer: comparaisonPossible(M, S.perimetre, +y, S.comparer) ? S.comparer : null })} />`);
+  const choisirAnnee = y => app.setState({ year: +y, yOver: {}, comparer: comparaisonPossible(M, S.perimetre, +y, S.comparer) ? S.comparer : null });
+  // puces des années ; au téléphone, une liste (version 0.71.0)
+  const annees = Object.keys(M.YEARS).map(y => html`<${Puce} label=${y} actif=${String(S.year) === y} onClick=${() => choisirAnnee(y)} />`);
 
   // Périmètres : les trois agrégats, avec leur montant, sont le sélecteur ;
   // depuis la version 0.46.0, une quatrième tuile ouvre la vue « Pathologies »
@@ -62,7 +64,10 @@ export function Bandeau({ app, bandeau }) {
     aria-haspopup="dialog" aria-label=${`À propos : ${libelle}`} title=${`À propos : ${libelle} (définition, usages, champ, contexte)`}
     onClick=${() => app.setState({ panneau: 'info-' + id })}>i</button>`;
 
+  // ruban (version 0.71.0) : au téléphone, périmètres puis reste à charge et
+  // importations sur une ligne qui défile ; ailleurs, sans effet (display: contents)
   return html`<section class="hf-indicateurs" aria-label="Périmètre, indicateurs clés et année">
+    <div class="hf-ruban">
     <div class="hf-perimetres" role="group" aria-label="Périmètre">
       ${choixPerimetre.map(k => html`<div class=${'hf-indicateur choix' + (S.perimetre === k.id ? ' actif' : '') + (k.ctx ? ' avec-contexte' : '')} key=${k.id}>
         <div class="libelle"><button type="button" class="hf-puce hf-choix" aria-pressed=${S.perimetre === k.id ? 'true' : 'false'} aria-describedby=${'hf-ind-' + k.id} onClick=${() => app.choisirPerimetre(k.id)}>${k.libelle}</button>${boutonInfo(k.id, k.libelle)}</div>
@@ -78,10 +83,14 @@ export function Bandeau({ app, bandeau }) {
       <div class="valeur hf-num">${k.value}</div>
       <div class="detail">${k.sub}</div>
     </div>`)}
+    </div>
     <div class="hf-annees" role="group" aria-labelledby="hf-titre-annee">
       <div class="libelle" id="hf-titre-annee">Année</div>
       <div class="hf-puces">${annees}</div>
-      <div class="reglage-note">${pathos && bandeau.decalee ? `Pathologies : ${bandeau.annee}` : Y.provisoire ? `Données ${S.year} provisoires` : ESPACE}</div>
+      ${S.integre ? null : html`<select class="hf-select hf-annee-liste" id="hf-annee" aria-labelledby="hf-titre-annee" value=${String(S.year)} onChange=${e => choisirAnnee(e.target.value)}>
+        ${Object.keys(M.YEARS).map(y => html`<option value=${y}>${y}${M.YEARS[y].provisoire ? ' (prov.)' : ''}</option>`)}
+      </select>`}
+      <div class=${'reglage-note' + (pathos && bandeau.decalee ? ' decalee' : '')}>${pathos && bandeau.decalee ? `Pathologies : ${bandeau.annee}` : Y.provisoire ? `Données ${S.year} provisoires` : ESPACE}</div>
       <${Comparer} app=${app} />
     </div>
   </section>`;
@@ -96,7 +105,7 @@ function Comparer({ app }) {
   return html`<div class="hf-comparer">
     <label for="hf-comparer">Comparer à</label>
     <select class="hf-select" id="hf-comparer" value=${S.comparer == null ? '' : String(S.comparer)} onChange=${e => app.setState({ comparer: e.target.value ? +e.target.value : null })}>
-      <option value="">aucune année</option>
+      <option value="">aucune</option>
       ${annees.map(y => html`<option value=${y}>${y}</option>`)}
     </select>
   </div>`;

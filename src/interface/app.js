@@ -33,8 +33,8 @@ import { descriptionVue } from './partager.js';
 import { BarreOutils } from './outils.js';
 import { Pied } from './pied.js';
 import { transitionZoom, transitionFondu } from './transitions.js';
-import { BandeauPerimetre, BandeauVue, BandeauComparaison, Scene, Legende } from './zone-diagramme.js';
-import { suivreLaPile, appliquerCran, retour as retourPile } from './pile.js';
+import { BandeauPerimetre, BandeauVue, BandeauComparaison, BandeConsigne, Scene, Legende } from './zone-diagramme.js';
+import { suivreLaPile, appliquerCran } from './pile.js';
 import { etatDeLAdresse, restaurerLAdresse, completerLAdresse, suivreLAdresse } from './adresse.js';
 import { FenetreColonne } from './arborescence.js';
 import { NEUTRE } from './couleurs.js';
@@ -71,7 +71,7 @@ export class App extends Component {
       Wc: 1400, Hc: 720, marge: 24,
       ...adresse,
       hoverNode: null,
-      filtresOuverts: false, reglagesOuverts: false, barreMasquee: false, menuPartager: false, ficheDepliee: false, ...ouverturesDeLEtat(props.donnees, adresse), legendeOuverte: false, presentation: false, exportEnCours: false, lienCopie: null, codeCopie: null, impression: null,
+      filtresOuverts: false, reglagesOuverts: false, barreMasquee: false, diffuserOuvert: false, menuPartager: false, ficheDepliee: false, ongletFiche: 'essentiel', ...ouverturesDeLEtat(props.donnees, adresse), panneauBande: null, presentation: false, exportEnCours: false, lienCopie: null, codeCopie: null, impression: null,
       z: 1, px: 0, py: 0, yOver: {},
     };
     this.importations = {};
@@ -196,7 +196,6 @@ export class App extends Component {
     return true;
   };
   // « Retour » de la fiche : le cran précédent de la pile (src/interface/pile.js).
-  retour = () => retourPile(this);
   // « Vue d'ensemble » : ni zoom ni sélection.
   vueEnsemble = () => {
     if (this.state.isoler) transitionZoom(this, null, false);
@@ -421,6 +420,8 @@ export class App extends Component {
     this.noterPointeur(e);
     this.appuiFermeMenu = false;
     if (this.state.menuPartager && !(e.target instanceof Element && e.target.closest('.hf-menu'))) { this.appuiFermeMenu = true; this.setState({ menuPartager: false }); }
+    // panneaux « Légende » et « Sources » de la bande de consigne (version 0.71.0)
+    if (this.state.panneauBande && !(e.target instanceof Element && e.target.closest('.hf-consigne'))) { this.appuiFermeMenu = true; this.setState({ panneauBande: null }); }
   };
   // Clic dans le vide du cadre du diagramme : remonte d'un cran le fil
   // d'Ariane. Ne comptent pas : un glisser (déplacement de la vue, pincement),
@@ -497,7 +498,8 @@ export class App extends Component {
     if (blocSelectionne(S) === id && zoomUtile(this.props.modele, S, this.graph, id)) { this.zoomerSur(id, { clavier }); return; }
     this.survolTactile = toucher;
     this.derniereSelection = { id, t: Date.now() };
-    this.selectionner(id, { hoverNode: clavier || toucher ? id : S.hoverNode });
+    // au toucher (version 0.71.0), pas d'infobulle : la fiche s'ouvre et porte l'indice du zoom
+    this.selectionner(id, { hoverNode: clavier ? id : toucher ? null : S.hoverNode });
   }
   onNodeKey = id => e => {
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this.typeAppui = null; this.activer(id, { clavier: true }); }
@@ -543,6 +545,7 @@ export class App extends Component {
     if (e.key === 'Escape') {
       if (S.panneau) this.fermer();
       else if (S.menuPartager) this.fermerMenuPartager();
+      else if (S.panneauBande) { const b = S.panneauBande; this.setState({ panneauBande: null }, () => { const el = document.querySelector(`.hf-bande-bouton[data-bande="${b}"]`); if (el) el.focus(); }); }
       else if (this.remonterUnCran()) return;
       else if (S.parcours && !S.integre) quitterLecture(this);
       else if (S.presentation) this.basculerPresentation(false);
@@ -567,10 +570,13 @@ export class App extends Component {
   };
   // Échap dans « Partager » : le menu se ferme et le focus revient à son bouton
   // (version 0.48.0) ; il n'y revient que s'il était dans le menu ou perdu.
-  fermerMenuPartager = () => this.setState({ menuPartager: false }, () => {
-    const a = document.activeElement, bouton = this.racine && this.racine.querySelector('.hf-menu-bouton');
-    if (bouton && (!a || a === document.body || !a.isConnected || a.closest('.hf-menu-liste'))) bouton.focus();
-  });
+  fermerMenuPartager = () => {
+    const ouvert = this.state.menuPartager;
+    this.setState({ menuPartager: false }, () => {
+      const a = document.activeElement, bouton = this.racine && this.racine.querySelector(`.hf-menu-bouton[data-menu-bouton="${ouvert}"]`);
+      if (bouton && (!a || a === document.body || !a.isConnected || a.closest('.hf-menu-liste'))) bouton.focus();
+    });
+  };
   // Fermer une fenêtre (tableau, limites, aide, « Explorer ») garde la vue.
   // Tableau des flux (menu « Exporter », version 0.70.0) : à la place du dessin ;
   // le fermer (Échap, « Revenir au diagramme ») rend le focus au diagramme.
@@ -776,7 +782,10 @@ export class App extends Component {
         <${BandeauPerimetre} bandeau=${bandeau} pathos=${pathos} />
 
         <${BandeauComparaison} app=${this} />
-        <${BandeauVue} app=${this} filtres=${filtres} fiche=${fiche} dePerim=${dePerim} />
+        <div class="hf-bandes">
+          <${BandeauVue} app=${this} filtres=${filtres} fiche=${fiche} dePerim=${dePerim} />
+          <${BandeConsigne} app=${this} />
+        </div>
 
         <${Scene} app=${this} diagramme=${diagramme} fiche=${fiche} filtreFiche=${filtreFiche} ficheRepliee=${ficheRepliee} dePerim=${dePerim} />
 

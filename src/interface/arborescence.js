@@ -79,7 +79,7 @@ export function FenetreColonne({ app, fermer }) {
         ${contenu.intro ? html`<p class="hf-perspective-note">${contenu.intro}</p>` : null}
         <p class="hf-perspective-note" data-bascule-explication="">${arbre
           ? 'Le titre de la colonne, au-dessus du diagramme, est un bouton : un clic détaille la colonne d’un niveau par rapport à la vue affichée (chevron ⌄), un second clic revient au niveau précédent (chevron ›). Sans niveau plus fin dans la vue, c’est un titre simple : zoomez ou filtrez pour aller plus loin.'
-          : 'L’en-tête de la colonne, au-dessus du diagramme, est un bouton quand la colonne peut s’afficher : un clic l’insère (chevron ⌄), un second clic la retire (chevron ›). Quand elle n’est pas disponible dans la vue, c’est un titre simple.'}</p>
+          : 'L’en-tête de la colonne n’apparaît, au-dessus du diagramme, que dans les vues où elle peut s’afficher (sélection ou zoom d’un des blocs ci-dessous) : c’est un bouton, un clic l’insère (chevron ⌄), un second clic la retire (chevron ›). Ailleurs, la colonne et son en-tête sont masqués, et leur place revient aux libellés des autres colonnes.'}</p>
       </div>
       <div class="corps">
         ${contenu.vide

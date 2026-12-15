@@ -1,15 +1,15 @@
 // Barre d'outils au-dessus du diagramme (version 0.70.0), en trois sections
 // précédées de leur intitulé : « Filtrer » (trois menus, chacun avec sa croix ;
-// src/interface/filtres-barre.js), « Apparence » (menu « Flux », bouton
-// « Style » ; src/interface/reglages-dessin.js) et « Partager » (menu
-// « Exporter », bouton « Plein écran »). Au téléphone, trois boutons,
-// « Filtres (n) », « Apparence » et « Exporter », ouvrent chacun leur panneau
-// (« Exporter » ouvre directement la liste du menu). Le bouton en tête du
+// src/interface/filtres-barre.js), « Apparence » (menu « Couleur des flux »,
+// bouton « Style » ; src/interface/reglages-dessin.js) et « Diffuser »
+// (version 0.71.0 : menus « Télécharger » et « Partager », bouton « Plein
+// écran »). Au téléphone, trois boutons, « Filtres (n) », « Apparence » et
+// « Diffuser », ouvrent chacun leur panneau. Le bouton en tête du
 // groupe de zoom, dans le cadre du diagramme, masque ou affiche la barre
 // (src/interface/zone-diagramme.js).
 
 import { html } from './html.js';
-import { MenuPartager } from './partager.js';
+import { MenuTelecharger, MenuPartager } from './partager.js';
 import { SectionFiltrer, nombreDeFiltres } from './filtres-barre.js';
 import { SectionCouleurs } from './reglages-dessin.js';
 
@@ -24,13 +24,14 @@ export function BarreOutils({ app, filtres }) {
     <div class="hf-outils-telephone">
       ${bascule('filtresOuverts', 'hf-filtres', `Filtres${n ? ` (${n})` : ''}`, n ? ` : ${n} filtre${n > 1 ? 's' : ''} actif${n > 1 ? 's' : ''}` : '')}
       ${bascule('reglagesOuverts', 'hf-section-apparence', 'Apparence', '')}
-      ${bascule('menuPartager', 'hf-menu-partager', 'Exporter', '', 'exporter')}
+      ${bascule('diffuserOuvert', 'hf-section-diffuser', 'Diffuser', '', 'diffuser')}
     </div>
     <${SectionFiltrer} app=${app} filtres=${filtres} />
     <div class="hf-outils-fin">
       <${SectionCouleurs} app=${app} />
-      <div class="hf-outils-section hf-section-partager" role="group" aria-labelledby="hf-titre-partager">
-        <span class="hf-section-titre" id="hf-titre-partager">Partager</span>
+      <div class=${'hf-outils-section hf-section-diffuser' + (S.diffuserOuvert ? ' ouverte' : '')} id="hf-section-diffuser" role="group" aria-labelledby="hf-titre-diffuser">
+        <span class="hf-section-titre" id="hf-titre-diffuser">Diffuser</span>
+        <${MenuTelecharger} app=${app} />
         <${MenuPartager} app=${app} />
         <button type="button" class="hf-outil hf-plein-ecran" aria-keyshortcuts="P" title="Diagramme en plein écran (touche P ; Échap pour sortir)" onClick=${() => app.basculerPresentation(true)}>Plein écran</button>
       </div>
