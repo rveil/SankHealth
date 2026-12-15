@@ -784,17 +784,14 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 .hf-filtre-lib { flex: 1 1 auto; }
 .hf-filtre-montant { flex: none; color: var(--muted); font-size: 11.5px; }
 
-/* ---- Couleurs et style : barre en haut à droite du cadre du diagramme ---- */
-/* le cadre réunit la barre (au-dessus, à droite) et le dessin, qui prend la place restante */
-.hf-cadre { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; background: var(--bg); }
-.hf-reglages-dessin { flex: none; align-self: flex-end; display: flex; align-items: center; gap: 6px; margin: 5px 10px 0;
-  padding: 2px; background: var(--panel); border: 1px solid var(--line); border-radius: 9px; }
+/* ---- Couleurs et style : dans la barre d'outils, à droite ---- */
+.hf-reglages-dessin { display: inline-flex; align-items: center; gap: 4px; padding: 2px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
 .hf-segments { display: inline-flex; align-items: center; gap: 2px; }
 .hf-segments-titre { font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 700; padding: 0 5px 0 4px; }
 .hf-segment { font: 600 11.5px 'Public Sans', sans-serif; color: var(--ink); background: transparent; border: 1px solid transparent; border-radius: 6px; padding: 3px 8px; cursor: pointer; }
 .hf-segment:hover { border-color: var(--line); }
 .hf-segment[aria-checked="true"], .hf-segment[aria-pressed="true"] { background: var(--chipActive); border-color: var(--chipActiveBd); color: var(--chipActiveInk); }
-.hf-bascule-style { border-left: 1px solid var(--line); border-radius: 6px; }
+.hf-bascule-style { margin-left: 2px; box-shadow: -3px 0 0 -2px var(--line); }
 .hf-niveau-bouton:focus { outline: none; }
 .hf-niveau-bouton:focus-visible circle { stroke-width: 2.4; }
 
@@ -848,7 +845,9 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
   .hf-filtre-menu { position: static; }
   .hf-filtre-liste { left: 16px; right: 16px; width: auto; max-width: none; z-index: 60; }
   .hf-filtre-option { padding-top: 9px; padding-bottom: 9px; }
-  .hf-reglages-dessin { margin: 4px 8px 0; }
+  /* téléphone : une ligne compacte de la barre d'outils */
+  .hf-reglages-dessin { flex: 1 1 100%; justify-content: space-between; }
+  .hf-segments { flex: 1 1 auto; justify-content: space-around; }
   .hf-segment { padding: 6px 7px; min-height: 32px; }
   .hf-segments-titre { display: none; }
   /* menu « Partager » : sur la largeur de la barre d'outils */

@@ -1,5 +1,5 @@
-// Petite barre en haut à droite du cadre du diagramme (version 0.70.0) :
-// couleurs des flux (« Neutre · Amont · Aval », « Grand poste » en vue
+// Couleurs et style, dans la barre d'outils, à droite, avant « Tableau des
+// flux » (version 0.70.0) : couleurs des flux (« Neutre · Amont · Aval », « Grand poste » en vue
 // Pathologies) et bascule du style « Éditorial ». Elle remplace les puces
 // « Couleurs » et « Style » du volet « Affichage ».
 

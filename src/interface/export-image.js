@@ -77,6 +77,15 @@ export async function svgAutonome(svg, { titre, sousTitre, legende, signature, f
   clone.removeAttribute('aria-describedby');
   // boutons « i » des titres de colonnes : pas dans l'image
   clone.querySelectorAll('[data-info]').forEach(el => el.remove());
+  // titres-bascules des colonnes (version 0.70.0) : titres simples dans l'image, sans cadre ni chevron
+  const muet = (clone.querySelector('[data-detaille]') || clone.querySelector('[data-entete] text') || { getAttribute: () => null }).getAttribute('fill');
+  clone.querySelectorAll('[data-bascule]').forEach(el => {
+    const enfonce = el.getAttribute('aria-pressed') === 'true';
+    el.querySelectorAll('rect, title').forEach(r => r.remove());
+    const t = el.querySelector('text');
+    if (t) { t.textContent = t.textContent.replace(/\s[\u203a\u2304]$/, ''); if (enfonce && muet) t.setAttribute('fill', muet); }
+    for (const a of ['aria-pressed', 'aria-disabled', 'class', 'style']) el.removeAttribute(a);
+  });
   clone.querySelectorAll('[tabindex]').forEach(el => { el.removeAttribute('tabindex'); el.removeAttribute('role'); el.removeAttribute('aria-label'); });
   // fond d'origine (taille de la fenêtre) : remplacé par un fond à la taille de l'image
   const fondOrigine = clone.querySelector(':scope > rect');

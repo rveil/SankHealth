@@ -1,10 +1,12 @@
 // Barre d'outils au-dessus du diagramme : barre des filtres (version 0.70.0,
-// src/interface/filtres-barre.js), « Réinitialiser », tableau des flux, menu
+// src/interface/filtres-barre.js), « Réinitialiser », couleurs et style
+// (src/interface/reglages-dessin.js), tableau des flux, menu
 // « Partager », zoom, aide, sortie du mode présentation.
 
 import { html } from './html.js';
 import { MenuPartager } from './partager.js';
 import { BarreFiltres } from './filtres-barre.js';
+import { ReglagesDessin } from './reglages-dessin.js';
 
 // filtres : filtres actifs de la vue (src/vue.js, filtresActifs), ou null.
 export function BarreOutils({ app, filtres }) {
@@ -14,6 +16,7 @@ export function BarreOutils({ app, filtres }) {
     <${BarreFiltres} app=${app} filtres=${filtres} />
     <button type="button" class="hf-reinitialiser" onClick=${app.reinitialiser}>↺ Réinitialiser</button>
     <div class="hf-outils-fin">
+      <${ReglagesDessin} app=${app} />
       <button type="button" class="hf-outil" onClick=${() => app.setState({ panneau: 'tableau' })}>Tableau des flux</button>
       <${MenuPartager} app=${app} />
       <div class="hf-outils-groupe hf-zoom" role="group" aria-label="Zoom">

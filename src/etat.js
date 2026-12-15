@@ -88,10 +88,9 @@ export function estBlocPathologie(modele, id) {
 // offreurs sur le nœud qui réunit la profession.
 export const FILTRES_DESTINATION = ['salaires', 'revenus', 'charges', 'biens', 'prelevements'];
 const DETAILS = ['fin', 'off', 'dest'];
-// Niveau de détail d'une colonne dans l'adresse (version 0.70.0) : « detail=fin »
-// (niveau 2, comme avant) ou « detail=fin3,off2 » ; false = 1, true = 2, 3 = 3.
-const lireNiveau = t => { const m = /^(fin|off|dest)([123])?$/.exec(t); return m ? [m[1], m[2] === '3' ? 3 : m[2] === '1' ? false : true] : null; };
-const ecrireNiveau = (k, v) => (v === 3 ? k + '3' : k);
+// Colonnes détaillées (version 0.70.0 : bascule du titre de la colonne) ;
+// « fin3 » (version de travail) se lit comme « fin ».
+const lireNiveau = t => { const m = /^(fin|off|dest)[23]?$/.exec(t); return m ? m[1] : null; };
 // Nœuds filtrables de chaque colonne (identifiants connus du modèle).
 function filtreValide(modele, cle, id) {
   if (!id) return false;
@@ -250,7 +249,7 @@ export function lireEtat(chaine, modele, parcours = [], organismes = []) {
   const perimetre = p.get('perimetre');
   if (PERIMETRES.includes(perimetre)) e.perimetre = perimetre;
   const detail = p.get('detail');
-  if (detail) for (const d of detail.split(',')) { const n = lireNiveau(d); if (n) e.detail[n[0]] = n[1]; }
+  if (detail) for (const d of detail.split(',')) { const k = lireNiveau(d); if (k) e.detail[k] = true; }
   const couleurs = p.get('couleurs');
   if (COULEURS.includes(couleurs)) e.colorMode = couleurs;
   const style = p.get('style');
@@ -352,7 +351,7 @@ export function ecrireEtat(e, modele) {
   const p = new URLSearchParams();
   if (e.year !== d.year) p.set('annee', String(e.year));
   if (e.perimetre !== d.perimetre) p.set('perimetre', e.perimetre);
-  const det = DETAILS.filter(k => e.detail && e.detail[k]).map(k => ecrireNiveau(k, e.detail[k]));
+  const det = DETAILS.filter(k => e.detail && e.detail[k]);
   if (det.length) p.set('detail', det.join(','));
   if (e.colorMode !== d.colorMode) p.set('couleurs', e.colorMode);
   if (e.theme !== d.theme) p.set('style', e.theme);

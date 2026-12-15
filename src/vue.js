@@ -49,7 +49,7 @@
 import { filtrerGraphe, contraintesDeLaVue } from './filtres.js';
 import { combiner } from './statut.js';
 import { estIntermediaire, secteursActifs, secteursDuMembre } from './etat.js';
-import { niveauAffiche, filtreDe, noeudsDuFiltre } from './niveaux-colonnes.js';
+import { niveauAffiche, filtreDe, noeudsDuFiltre, parentDansColonne, COLONNES_NIVEAUX } from './niveaux-colonnes.js';
 
 // Secteurs conventionnels : graphe à construire pour la vue (version 0.54.0).
 // Renvoie { e (état équivalent pour le reste des options), secteurs }.
@@ -73,7 +73,7 @@ export function optionsDeLaVue(modele, e) {
   e = vs.e;
   const csbm = e.perimetre === 'csbm';
   // niveaux de détail des colonnes (version 0.70.0, src/niveaux-colonnes.js) :
-  // le choix (boutons − et +), relevé au niveau du nœud filtré
+  // celui de la vue (nœud filtré), plus un si la colonne est détaillée (bascule du titre)
   const niv = { fin: niveauAffiche(modele, e, 'fin'), off: niveauAffiche(modele, e, 'off'), dest: niveauAffiche(modele, e, 'dest') };
   const det = csbm ? { fin: niv.fin >= 2, off: niv.off >= 2, dest: niv.dest >= 2 }
     : { fin: false, off: e.perimetre === 'dcsi' && niv.off >= 2, dest: false };
@@ -114,6 +114,12 @@ export function optionsDeLaVue(modele, e) {
       const d = e.detailler ? N.detailDe(ent, e.perimetre) : null;
       if (d && d.parentMembres) detailMembres = d.parentMembres;
       det.off = niveau === 1 || !!d;
+      // zoom sur une famille décomposée en types, colonne détaillée (version
+      // 0.70.0) : chaque type cède la place à son détail
+      if (!detailMembres && niveau === 0 && d && e.detail && e.detail.off) {
+        const types = modele.ACTEURS.filter(a => modele.AGG_ACTEUR_MAP[a.id] === ent && N.GROUPES[a.id]).map(a => a.id);
+        if (types.length) detailMembres = types;
+      }
     }
   }
   // niveaux de la colonne des financeurs (CSBM, version 0.26.0) : une
@@ -130,6 +136,12 @@ export function optionsDeLaVue(modele, e) {
       // sociale, État et collectivités) : ses composantes apparaissent directement
       detailFinanceur = ent;
       if (F.exigeDetailFin(ent)) det.fin = true;
+    }
+    // zoom décomposé, colonne détaillée (version 0.70.0) : chaque composante
+    // affichée cède la place aux siennes
+    if (e.isoler && e.detailler && detailFinanceur === ent && e.detail && e.detail.fin) {
+      const enfants = Object.keys(F.GROUPES).filter(id => !F.transparent(id) && parentDansColonne(modele, 'fin', id) === ent);
+      if (enfants.length) detailFinanceur = [ent, ...enfants];
     }
   }
   // vue détaillée des offreurs (version 0.31.2) : le type unique d'une famille
@@ -156,6 +168,21 @@ export function optionsDeLaVue(modele, e) {
     opts: { perimetre: e.perimetre, detailFin: det.fin, detailOff: det.off, detailDest: det.dest, ...(detailMembres ? { detailMembres } : {}), ...(detailFinanceur ? { detailFinanceur } : {}), ...(modes ? { modes } : {}), ...(secteurs ? { secteurs: true } : {}), ...(csbm && !intermediaires ? { intermediaires: false } : {}) },
     detail: det, niveaux: niv, forces: [...new Set(forces)],
   };
+}
+
+// Bascules des titres de colonnes (version 0.70.0) : pour chaque colonne,
+// { possible } s'il existe un niveau plus fin dans la vue (les options du
+// graphe changent quand la colonne est détaillée), { detaille } si la colonne
+// est détaillée et que cela change la vue.
+export function bascules(modele, e) {
+  if (e.perimetre === 'pathologies') return null;
+  const r = {};
+  for (const { cle } of COLONNES_NIVEAUX) {
+    const avec = JSON.stringify(optionsDeLaVue(modele, { ...e, detail: { ...e.detail, [cle]: true } }).opts);
+    const sans = JSON.stringify(optionsDeLaVue(modele, { ...e, detail: { ...e.detail, [cle]: false } }).opts);
+    r[cle] = { possible: avec !== sans, detaille: avec !== sans && !!(e.detail && e.detail[cle]) };
+  }
+  return r;
 }
 
 // Filtres actifs, compte tenu du périmètre (version 0.70.0 : un nœud par

@@ -1,17 +1,17 @@
-// Niveaux de détail par colonne et filtres par nœud (version 0.70.0).
+// Détail par colonne et filtres par nœud (version 0.70.0).
 //
-// Détail : chaque colonne (financeurs, offreurs de soins ou postes,
-// destinations) a un niveau, de 1 (le plus agrégé) au maximum que permet le
-// périmètre. Les boutons − et + des titres de colonnes le changent ; « + »
-// décompose au niveau suivant tous les nœuds de la colonne.
+// Détail : le titre de chaque colonne (financeurs, offreurs de soins ou
+// postes, destinations) est une bascule. Enfoncée (« detail » de l'état, clé
+// fin, off ou dest), elle détaille la colonne d'UN niveau par rapport à la
+// vue courante : vue d'ensemble, vue filtrée (niveau du nœud filtré) ou zoom
+// (src/vue.js). Niveaux disponibles hors zoom :
 //   - CSBM : financeurs 3 (financeurs › groupes de régimes, État, familles de
 //     complémentaires › branches, régimes, dispositifs, organismes) ;
 //     offreurs 3 (familles › types › détail de chaque type) ; destinations 2 ;
 //   - DCSi : offreurs 3 ; financeurs et destinations 1 ;
-//   - ONDAM, Pathologies : 1 (pas de niveau à choisir).
-// Dans l'état, « detail » garde ses clés (fin, off, dest) : false = niveau 1,
-// true = niveau 2, 3 = niveau 3 (les adresses antérieures, « detail=fin »,
-// restent valides).
+//   - ONDAM, Pathologies : 1 (pas de détail).
+// Adresse : « detail=fin,off » (les colonnes détaillées) ; « fin3 », écrit
+// par une version de travail, se lit comme « fin ».
 //
 // Filtres : un nœud par colonne, à n'importe quel niveau de son arborescence
 // (la même que src/arborescences.js, reconstruite ici depuis le modèle pour
@@ -33,13 +33,6 @@ const MAX = {
   pathologies: { fin: 1, off: 1, dest: 1 },
 };
 export const niveauMax = (perimetre, cle) => (MAX[perimetre] || MAX.ondam)[cle];
-
-// Niveau (1 à 3) d'une valeur de « detail ».
-export const niveauDeValeur = v => (v === 3 ? 3 : v ? 2 : 1);
-// Valeur de « detail » d'un niveau.
-export const valeurDeNiveau = n => (n >= 3 ? 3 : n === 2);
-// Niveau choisi d'une colonne, borné par le périmètre.
-export const niveauChoisi = (e, cle) => Math.min(niveauDeValeur(e.detail && e.detail[cle]), niveauMax(e.perimetre, cle));
 
 // Parent d'un nœud dans sa colonne (arborescence des fenêtres « i » et des
 // menus de filtres), d'après les nomenclatures du modèle : financeur détaillé →
@@ -106,10 +99,14 @@ export function niveauDuFiltre(modele, e, cle, id) {
   return profondeurDansColonne(modele, cle, id);
 }
 
-// Niveau affiché d'une colonne : le choix, relevé au niveau du nœud filtré.
-export function niveauAffiche(modele, e, cle) {
+// Niveau de base d'une colonne (hors zoom) : celui du nœud filtré, 1 sinon.
+export function niveauDeBase(modele, e, cle) {
   const f = filtreDe(modele, e, cle);
-  return Math.min(niveauMax(e.perimetre, cle), Math.max(niveauChoisi(e, cle), f ? niveauDuFiltre(modele, e, cle, f) : 1));
+  return Math.min(niveauMax(e.perimetre, cle), f ? niveauDuFiltre(modele, e, cle, f) : 1);
+}
+// Niveau affiché d'une colonne (hors zoom) : la base, plus un si la colonne est détaillée.
+export function niveauAffiche(modele, e, cle) {
+  return Math.min(niveauMax(e.perimetre, cle), niveauDeBase(modele, e, cle) + (e.detail && e.detail[cle] ? 1 : 0));
 }
 
 // Champ d'état du filtre de chaque colonne.

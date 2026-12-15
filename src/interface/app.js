@@ -34,7 +34,6 @@ import { descriptionVue } from './partager.js';
 import { BarreOutils } from './outils.js';
 import { Pied } from './pied.js';
 import { transitionZoom, transitionFondu } from './transitions.js';
-import { niveauMax, niveauDuFiltre, valeurDeNiveau, COLONNES_NIVEAUX, CHAMP_FILTRE } from '../niveaux-colonnes.js';
 import { BandeauPerimetre, BandeauFiltre, BandeauComparaison, FilAriane, Scene, Legende } from './zone-diagramme.js';
 import { suivreLaPile, appliquerCran, retour as retourPile } from './pile.js';
 import { etatDeLAdresse, restaurerLAdresse, completerLAdresse, suivreLAdresse } from './adresse.js';
@@ -47,7 +46,7 @@ import {
   VUE_ENSEMBLE, blocSelectionne, idFiche, etatSelection, etatModes, cibleModes, modesAffiches, intermediairesAffiches, etatIntermediaires,
   cibleIntermediaires, etatIntermediairesDe, etatZoom, cheminDe, etatRemonter, etatClicVide, etatOuverture, etatFermeture, blocDesFiltres, zoomUtile, etatSecteurs,
 } from '../navigation.js';
-import { filtresActifs } from '../vue.js';
+import { filtresActifs, bascules } from '../vue.js';
 import { estPerimetre, evolution } from '../perspective.js';
 import { statutDeLaSerie } from '../evolution.js';
 import { estOrganisme } from '../organismes.js';
@@ -616,29 +615,18 @@ export class App extends Component {
     z: 1, px: 0, py: 0, yOver: {}, hoverNode: null, ficheDepliee: false,
   });
 
-  // ---- Niveaux de détail des colonnes (version 0.70.0) ----
-  // Pour chaque colonne : niveau affiché, minimum (niveau du nœud filtré),
-  // maximum du périmètre, niveau fixé par le zoom (entité zoomée dans la colonne).
-  niveauxColonnes() {
-    const S = this.state, M = this.props.modele, v = this.vue;
-    if (!v || !v.niveaux) return null;
-    const zoom = S.isoler && v.entite ? v.entite.kind : null;
-    const colonneDuZoom = zoom === 'financeur' ? 'fin' : zoom === 'dest' ? 'dest' : zoom ? 'off' : null;
-    const r = {};
-    for (const c of COLONNES_NIVEAUX) {
-      const filtre = S[CHAMP_FILTRE[c.cle]];
-      r[c.cle] = {
-        niveau: v.niveaux[c.cle], max: niveauMax(S.perimetre, c.cle), min: filtre ? niveauDuFiltre(M, S, c.cle, filtre) : 1,
-        fixe: colonneDuZoom === c.cle, objet: S.perimetre !== 'csbm' && c.objetHorsCsbm ? c.objetHorsCsbm : c.objet,
-      };
-    }
-    return r;
+  // ---- Détail des colonnes (version 0.70.0) : titres-bascules ----
+  // Pour chaque colonne : { possible, detaille } (src/vue.js, bascules), mémorisé par état.
+  basculesColonnes() {
+    const S = this.state, M = this.props.modele;
+    const cle = JSON.stringify([S.year, S.perimetre, S.detail, S.entite, S.isoler, S.detailler, S.modes, S.secteurs, S.activeFin, S.activeOff, S.activeGroup]);
+    if (!this.cacheBascules || this.cacheBascules.cle !== cle) this.cacheBascules = { cle, r: bascules(M, S) };
+    return this.cacheBascules.r;
   }
-  changerNiveau = (cle, sens) => {
-    const n = this.niveauxColonnes();
-    if (!n || !n[cle]) return;
-    const cible = Math.max(n[cle].min, Math.min(n[cle].max, n[cle].niveau + sens));
-    this.setState({ detail: { ...this.state.detail, [cle]: valeurDeNiveau(cible) }, yOver: {}, hoverNode: null });
+  basculerColonne = cle => {
+    const b = this.basculesColonnes();
+    if (!b || !b[cle] || !b[cle].possible) return;
+    this.setState({ detail: { ...this.state.detail, [cle]: !b[cle].detaille }, yOver: {}, hoverNode: null });
   };
 
   // ---- Couleurs et opacités ----
