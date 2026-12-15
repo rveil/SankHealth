@@ -33,7 +33,7 @@ import { descriptionVue } from './partager.js';
 import { BarreOutils } from './outils.js';
 import { Pied } from './pied.js';
 import { transitionZoom, transitionFondu } from './transitions.js';
-import { BandeauPerimetre, BandeauVue, BandeauComparaison, Scene, Legende } from './zone-diagramme.js';
+import { BandeauPerimetre, BandeauVue, BandeauComparaison, BandeConsigne, Scene, Legende } from './zone-diagramme.js';
 import { suivreLaPile, appliquerCran } from './pile.js';
 import { etatDeLAdresse, restaurerLAdresse, completerLAdresse, suivreLAdresse } from './adresse.js';
 import { FenetreColonne } from './arborescence.js';
@@ -71,7 +71,7 @@ export class App extends Component {
       Wc: 1400, Hc: 720, marge: 24,
       ...adresse,
       hoverNode: null,
-      filtresOuverts: false, reglagesOuverts: false, barreMasquee: false, diffuserOuvert: false, menuPartager: false, ficheDepliee: false, ongletFiche: 'essentiel', ...ouverturesDeLEtat(props.donnees, adresse), legendeOuverte: false, presentation: false, exportEnCours: false, lienCopie: null, codeCopie: null, impression: null,
+      filtresOuverts: false, reglagesOuverts: false, barreMasquee: false, diffuserOuvert: false, menuPartager: false, ficheDepliee: false, ongletFiche: 'essentiel', ...ouverturesDeLEtat(props.donnees, adresse), panneauBande: null, presentation: false, exportEnCours: false, lienCopie: null, codeCopie: null, impression: null,
       z: 1, px: 0, py: 0, yOver: {},
     };
     this.importations = {};
@@ -420,6 +420,8 @@ export class App extends Component {
     this.noterPointeur(e);
     this.appuiFermeMenu = false;
     if (this.state.menuPartager && !(e.target instanceof Element && e.target.closest('.hf-menu'))) { this.appuiFermeMenu = true; this.setState({ menuPartager: false }); }
+    // panneaux « Légende » et « Sources » de la bande de consigne (version 0.71.0)
+    if (this.state.panneauBande && !(e.target instanceof Element && e.target.closest('.hf-consigne'))) { this.appuiFermeMenu = true; this.setState({ panneauBande: null }); }
   };
   // Clic dans le vide du cadre du diagramme : remonte d'un cran le fil
   // d'Ariane. Ne comptent pas : un glisser (déplacement de la vue, pincement),
@@ -543,6 +545,7 @@ export class App extends Component {
     if (e.key === 'Escape') {
       if (S.panneau) this.fermer();
       else if (S.menuPartager) this.fermerMenuPartager();
+      else if (S.panneauBande) { const b = S.panneauBande; this.setState({ panneauBande: null }, () => { const el = document.querySelector(`.hf-bande-bouton[data-bande="${b}"]`); if (el) el.focus(); }); }
       else if (this.remonterUnCran()) return;
       else if (S.parcours && !S.integre) quitterLecture(this);
       else if (S.presentation) this.basculerPresentation(false);
@@ -780,6 +783,7 @@ export class App extends Component {
 
         <${BandeauComparaison} app=${this} />
         <${BandeauVue} app=${this} filtres=${filtres} fiche=${fiche} dePerim=${dePerim} />
+        <${BandeConsigne} app=${this} />
 
         <${Scene} app=${this} diagramme=${diagramme} fiche=${fiche} filtreFiche=${filtreFiche} ficheRepliee=${ficheRepliee} dePerim=${dePerim} />
 

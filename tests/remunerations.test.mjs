@@ -313,7 +313,7 @@ test('navigateur : commande, colonne des modes, fiche, téléphone, accessibilit
     });
     await t.test('en-tête « Modes de rémunération » : grisé, puis actif sur un offreur qui en a ; il insère la colonne, l’adresse la porte ; jamais d’office', async () => {
       const entete = page.locator('[data-entete="modes"]');
-      assert.equal(await entete.getAttribute('role'), null, 'vue d’ensemble : grisé');
+      assert.equal(await entete.count(), 0, 'vue d’ensemble : masqué (version 0.71.0)');
       await page.goto(env.adresse + '?entite=mg');
       await page.waitForSelector('[data-noeud]');
       assert.equal(await entete.getAttribute('role'), 'button', 'offreur sélectionné qui a des modes : actif');

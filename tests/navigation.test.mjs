@@ -104,9 +104,9 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       await page.goto(env.adresse);
       await page.waitForSelector('[data-noeud]');
       const tous = await page.locator('[data-noeud]').count();
-      // vue d'ensemble : les deux en-têtes optionnels sont grisés, sans intermédiaires
-      assert.equal(await entete('modes').getAttribute('role'), null);
-      assert.equal(await entete('intermediaires').getAttribute('role'), null);
+      // vue d'ensemble : les deux en-têtes optionnels sont masqués (version 0.71.0), sans intermédiaires
+      assert.equal(await entete('modes').count(), 0);
+      assert.equal(await entete('intermediaires').count(), 0);
       assert.equal(await page.locator('[data-noeud="grossistes"]').count(), 0, 'intermédiaires masqués par défaut');
       await page.locator('[data-noeud="agg_pharma"]').click();
       assert.equal(await entete('modes').getAttribute('role'), 'button', 'un offreur qui a des modes, sélectionné');

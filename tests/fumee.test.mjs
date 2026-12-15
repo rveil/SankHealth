@@ -248,7 +248,10 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
       if (AG[DEF].donnees_provisoires) {
         assert.match(await page.locator('.reglage-note').textContent(), new RegExp('Données ' + DEF + ' provisoires'));
       }
-      assert.match(await page.locator('.hf-sources').textContent(), new RegExp('édition ' + donnees.agregats.edition_drees));
+      // sources de la vue : panneau « Sources » de la bande de consigne (version 0.71.0)
+      await page.locator('[data-bande="sources"]').click();
+      assert.match(await page.locator('#hf-panneau-sources .hf-sources').textContent(), new RegExp('édition ' + donnees.agregats.edition_drees));
+      await page.locator('[data-bande="sources"]').click();
       // vue ONDAM : un poste seul dans son sous-objectif n'est libellé qu'une fois
       await puce('ONDAM').click();
       const textes = await page.locator('.hf-diagramme svg text').allTextContents();

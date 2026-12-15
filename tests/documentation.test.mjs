@@ -419,7 +419,7 @@ test('application : pied signé avec liens de documentation, signature dans les 
       for (const [lib, href] of [['Lisez-moi', 'lisez-moi.html'], ['Guide', 'guide.html'], ['Sources et méthodes', 'sources-et-methodes.html'], ['Limites', 'limites.html'], ['Écarts et incohérences', 'ecarts.html'], ['Versions', 'versions.html'], ['Retours', 'retours.html'], ['À propos', 'a-propos.html']]) {
         assert.equal(await pied.locator(`a[href^="${href}"]`, { hasText: lib }).count(), 1, `${nom} : lien ${lib}`);
       }
-      assert.equal(await page.locator('.hf-entete .chapo a[href="lisez-moi.html"]').count(), 1);
+      assert.equal(await page.locator('.hf-consigne a[href="lisez-moi.html"]').count(), 1, 'lien « Comment lire ce diagramme » dans la bande de consigne (version 0.71.0)');
       assert.equal(await debordement(page), 0, nom + ' : débordement horizontal');
       // panneau « Limites », ouvert par la mention « Prototype » du pied : renvoi vers « Sources et méthodes »
       await page.getByRole('button', { name: /^Prototype/ }).click();

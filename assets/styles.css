@@ -411,28 +411,46 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 .hf-infobulle .montant { color: var(--accent); font-weight: 700; }
 .hf-infobulle .part { color: var(--muted); }
 
-/* ---- Légende et sources : une ligne, dépliable ---- */
-.hf-legende { flex: none; padding: 6px 24px; background: var(--bg2); border-top: 1px solid var(--line); }
-.hf-legende-tete { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 16px; }
-.hf-legende-bouton {
-  font-family: 'Public Sans', sans-serif; font-size: 11.5px; font-weight: 700; color: var(--accent);
-  background: none; border: 1px solid var(--accent); border-radius: 6px; padding: 3px 9px; cursor: pointer;
-}
-.hf-legende .titre { font-size: 11.5px; color: var(--muted); font-weight: 600; }
-.hf-sources { margin-left: auto; font-size: 11px; color: var(--muted); }
+/* ---- Bande de consigne (version 0.71.0) : consigne de lecture, boutons « Légende » et « Sources » ---- */
+.hf-consigne { position: relative; z-index: 6; flex: none; display: flex; align-items: center; gap: 4px 16px; padding: 4px 24px; background: var(--panel); border-bottom: 1px solid var(--line); }
+.hf-consigne-texte { flex: 1 1 auto; min-width: 0; margin: 0; font-size: 12.5px; color: var(--muted); }
+.hf-consigne-texte a { color: var(--accent); }
+.hf-consigne-boutons { flex: none; display: flex; gap: 6px; }
+.hf-bande-bouton { padding-top: 3px; padding-bottom: 3px; }
+.hf-bande-panneau { position: absolute; top: 100%; right: 24px; width: min(640px, calc(100% - 48px)); max-height: 60vh; overflow: auto; margin-top: 2px;
+  padding: 10px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,.14); font-size: 12px; color: var(--ink); }
+.hf-bande-panneau[hidden] { display: none; }
+.hf-legende-panneau { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; align-items: baseline; }
+.hf-sources-panneau .hf-sources { margin: 0 0 6px; font-size: 12px; }
+.hf-sources-panneau .methodo { margin: 0; font-size: 11.5px; line-height: 1.45; color: var(--muted); }
+/* légende imprimée : à l'écran, remplacée par la bande de consigne */
+.hf-legende { display: none; }
+.hf-sources { font-size: 11px; color: var(--muted); }
 .hf-sources a { color: inherit; text-decoration: underline; }
 .hf-legende-detail { display: grid; grid-template-columns: max-content 1fr; gap: 5px 14px; align-items: baseline; padding: 8px 0 3px; }
-.hf-legende .section { display: contents; }
-.hf-legende .elements { display: flex; flex-wrap: wrap; gap: 4px 14px; }
-.hf-legende .section-titre { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
-.hf-legende .element { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ink); font-weight: 500; }
-.hf-legende .pastille { width: 18px; height: 12px; border-radius: 3px; display: inline-block; border: 1px solid rgba(0,0,0,.12); }
-.hf-legende .hachures {
+:is(.hf-legende, .hf-legende-panneau) .section { display: contents; }
+:is(.hf-legende, .hf-legende-panneau) .elements { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+:is(.hf-legende, .hf-legende-panneau) .section-titre { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+:is(.hf-legende, .hf-legende-panneau) .element { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ink); font-weight: 500; }
+:is(.hf-legende, .hf-legende-panneau) .pastille { width: 18px; height: 12px; border-radius: 3px; display: inline-block; border: 1px solid rgba(0,0,0,.12); }
+:is(.hf-legende, .hf-legende-panneau) .hachures {
   width: 18px; height: 12px; border-radius: 3px; border: 1px solid var(--line);
   background-image: repeating-linear-gradient(45deg, var(--muted) 0 1.5px, transparent 1.5px 4px);
 }
-.hf-legende .hachures.ecart { background-color: #8d8f93; background-image: repeating-linear-gradient(45deg, var(--bg) 0 1.5px, transparent 1.5px 4px); }
+:is(.hf-legende, .hf-legende-panneau) .hachures.ecart { background-color: #8d8f93; background-image: repeating-linear-gradient(45deg, var(--bg) 0 1.5px, transparent 1.5px 4px); }
 .hf-legende .methodo { grid-column: 1 / -1; margin: 4px 0 0; font-size: 11px; line-height: 1.45; color: var(--muted); max-width: 150ch; }
+@media (max-width: 767px) {
+  /* téléphone : la consigne seule, sur deux lignes courtes ; le lien « Comment lire » reste au pied de page */
+  .hf-consigne { padding: 4px 16px; gap: 8px; }
+  .hf-consigne-texte { font-size: 12px; line-height: 1.35; }
+  .hf-consigne-long { display: none; }
+  .hf-consigne-coeur { display: inline-block; }
+  .hf-consigne-coeur::first-letter { text-transform: uppercase; }
+  .hf-bande-bouton { padding-left: 9px; padding-right: 9px; }
+  .hf-bande-panneau { left: 16px; right: 16px; width: auto; }
+  .hf-legende-panneau { grid-template-columns: 1fr; }
+}
+@media (pointer: coarse) { .hf-bande-bouton { min-height: 44px; } }
 
 /* ---- Pied de page ---- */
 .hf-pied {
@@ -832,8 +850,8 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 .hf-bascule-barre[aria-expanded="false"] { color: var(--accent); }
 .hf-bascule-barre { margin-bottom: 4px; }
 /* lien vers le tableau des flux, pour les lecteurs d'écran et au clavier (visible au focus) */
-.hf-evitement.hf-alternative { top: auto; bottom: 10px; left: 16px; transform: translateY(200%); clip-path: inset(50%); }
-.hf-evitement.hf-alternative:focus { transform: none; clip-path: none; z-index: 6; }
+.hf-evitement.hf-alternative { top: auto; bottom: 10px; left: 16px; clip-path: inset(50%); pointer-events: none; }
+.hf-evitement.hf-alternative:focus { clip-path: none; pointer-events: auto; z-index: 6; }
 .hf-style-bouton { white-space: nowrap; }
 
 /* tablette et téléphone : le groupe de zoom passe dans une bande sous le dessin, à droite */
@@ -979,7 +997,6 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 .hf-root.presentation .hf-entete,
 .hf-root.presentation .hf-indicateurs,
 .hf-root.presentation .hf-reglages,
-.hf-root.presentation .hf-legende .methodo,
 .hf-root.presentation .hf-sources,
 .hf-root.presentation .hf-pied,
 .hf-root.presentation .hf-outils > :not(.hf-titre-presentation):not(.hf-presentation),
@@ -988,7 +1005,7 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 .hf-root.presentation .hf-principal { flex: 1 1 auto; min-height: 0; }
 .hf-root.presentation .hf-scene { flex: 1 1 auto; height: auto; min-height: 0; }
 .hf-root.presentation .hf-infobulle { font-size: 16px; max-width: 420px; }
-.hf-root.presentation .hf-legende .element { font-size: 14px; }
+.hf-root.presentation .hf-consigne-texte { font-size: 14px; }
 .hf-root.presentation .hf-bandeau { font-size: 14px; }
 
 /* ---- Mouvement réduit ---- */
@@ -1047,6 +1064,7 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
 .hf-root.integre .hf-reglages,
 .hf-root.integre .hf-bandeau,
 .hf-root.integre .hf-legende,
+.hf-root.integre .hf-consigne,
 .hf-root.integre .hf-pied,
 .hf-root.integre .hf-cote,
 .hf-root.integre .hf-evitement { display: none !important; }
@@ -1074,7 +1092,7 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
   html, body { background: #fff !important; height: auto !important; overflow: visible !important; }
   .hf-root, .hf-root.impression { display: block !important; height: auto !important; min-height: 0 !important; overflow: visible !important; padding: 0 !important; background: #fff; color: #1c2530; font-size: 10pt; }
   .hf-evitement, .hf-entete, .hf-indicateurs, .hf-reglages, .hf-outils, .hf-zoom-flottant, .hf-pied, .hf-infobulle, .hf-voile, .hf-fenetre:not(.hf-panneau),
-  .hf-carte-parcours, .hf-repere, .hf-legende-bouton, .hf-integre-pied { display: none !important; }
+  .hf-carte-parcours, .hf-repere, .hf-consigne, .hf-integre-pied { display: none !important; }
   .hf-impression-entete { display: block; margin: 0 0 4mm; }
   .hf-impression-entete h2 { font-family: 'Spectral', serif; font-size: 16pt; line-height: 1.2; margin: 0; color: #1c2530; }
   .hf-impression-entete p { margin: 1mm 0 0; font-size: 10pt; color: #394552; }
@@ -1091,11 +1109,17 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
   .hf-bandeau { padding: 1.5mm 2mm; margin: 0 0 2mm; font-size: 8.5pt; border: 0.3mm solid #b8bdc4; border-radius: 1mm; break-inside: avoid; }
   .hf-bandeau .hf-ariane button { color: #1c2530; text-decoration: none; }
   .hf-legende { display: block !important; position: static; border: 0; padding: 2mm 0 0; background: none; break-inside: avoid; }
-  .hf-legende-tete { display: block; font-size: 8.5pt; }
   .hf-legende, .hf-legende * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .hf-legende-tete .titre, .hf-legende-tete .element { display: inline; margin-right: 3mm; }
-  .hf-legende .hf-sources { display: none !important; } /* repris dans le pied imprimé */
   .hf-legende-detail { display: block !important; font-size: 8pt; line-height: 1.35; }
+  /* légende imprimée compacte (version 0.71.0) : chaque rubrique sur sa ligne, en flux continu */
+  .hf-legende .section { display: block; margin: 0.3mm 0; }
+  .hf-legende .section-titre { display: inline; margin-right: 2mm; font-size: 7pt; }
+  .hf-legende .elements { display: inline; }
+  .hf-legende .element { display: inline-flex; margin-right: 3mm; font-size: 7.5pt; gap: 1.5mm; }
+  .hf-legende .hf-statut { font-size: 6.5pt; padding: 0 1mm; }
+  .hf-legende .hf-legende-expl { display: none; }
+  .hf-legende .section { display: inline; margin-right: 4mm; }
+  .hf-legende .methodo { display: block; }
   .hf-legende-detail .section { margin: 0.5mm 0; }
   .hf-legende .methodo { margin: 1mm 0 0; font-size: 7.5pt; }
   .hf-legende a { color: inherit; text-decoration: none; }

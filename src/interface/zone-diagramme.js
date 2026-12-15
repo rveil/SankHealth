@@ -216,31 +216,87 @@ function noteMethodologique(app) {
   });
 }
 
-// Légende de la vue affichée et sources.
-export function Legende({ app }) {
-  const S = app.state, M = app.props.modele, D = app.props.donnees, g = app.graph;
-  const pathos = S.perimetre === 'pathologies';
-  // Légende de la vue affichée : repliée par défaut (les nœuds sont libellés
-  // sur le diagramme), le symbole des estimations restant toujours visible
+// Consigne de lecture selon le périmètre (version 0.71.0).
+const CONSIGNES = {
+  csbm: 'qui paie → qui soigne → à quoi sert l’argent',
+  dcsi: 'qui paie → quels postes de dépense',
+  ondam: 'qui paie → quels sous-objectifs et postes',
+  pathologies: 'pathologies → grands postes → postes de soins',
+};
+const NB = '\u00a0';
+
+// Texte des sources de la vue affichée.
+function texteSources(app) {
+  const S = app.state, D = app.props.donnees;
+  if (S.perimetre === 'pathologies') return ligneSourcesPathologies(D, app.anneeVue());
+  if (app.vue && app.vue.opts && app.vue.opts.secteurs) return app.ligneSourcesSecteurs || (app.ligneSourcesSecteurs = ligneSources(D, 6, { secteurs: true }).texte);
+  return app.ligneDesSources || (app.ligneDesSources = ligneSources(D).texte);
+}
+
+// Contenu de la légende de la vue affichée : statuts, écarts, couleur des
+// flux (et, en comparaison, couleurs d'écart et référence), couleurs des nœuds.
+function ContenuLegende({ app }) {
+  const S = app.state, M = app.props.modele, g = app.graph;
   const pastille = c => html`<span class="pastille" style=${{ background: c }}></span>`;
   const mode = modesCouleur(S.perimetre).find(m => m.id === S.colorMode);
   const legende = g ? legendeDeLaVue(g, M, S.perimetre) : { sections: [], estimation: false, ecart: false };
-  const legendeOuverte = !!S.legendeOuverte;
-  return html`<section class=${'hf-legende' + (legendeOuverte ? ' ouverte' : '')} aria-label="Légende et sources">
-    <div class="hf-legende-tete">
-      <button type="button" class="hf-legende-bouton" aria-expanded=${legendeOuverte ? 'true' : 'false'} aria-controls="hf-legende-detail"
-        onClick=${() => app.setState({ legendeOuverte: !legendeOuverte })}><span aria-hidden="true">${legendeOuverte ? '▾' : '▸'}</span> Légende et sources</button>
-      <span class="titre">${app.comparaison ? (typeReference(app.comparaison) === 'inflation' ? `Couleur des flux = croissance du flux depuis ${app.comparaison.annee} comparée à l’inflation (plus vite, moins vite, comme les prix ; aval grisé)` : `Couleur des flux = croissance du flux comparée à celle du total depuis ${app.comparaison.annee} (plus vite, moins vite, comme l’ensemble ; aval grisé)`) : mode ? mode.desc : 'Couleur des nœuds'}.</span>
-      ${legende.estimation ? html`<span class="element"><span class="hachures"></span>estimation</span>` : null}
-      ${legende.ecart ? html`<span class="element"><span class="hachures ecart"></span>${S.perimetre === 'ondam' ? 'écart non réparti' : 'écart de répartition'}</span>` : null}
-      <span class="hf-sources">${pathos ? ligneSourcesPathologies(D, app.anneeVue()) : app.vue && app.vue.opts && app.vue.opts.secteurs ? app.ligneSourcesSecteurs || (app.ligneSourcesSecteurs = ligneSources(D, 6, { secteurs: true }).texte) : app.ligneDesSources || (app.ligneDesSources = ligneSources(D).texte)}\u00a0; détail\u00a0: <a href="sources-et-methodes.html">Sources et méthodes</a>.</span>
+  const c = app.comparaison, type = c ? typeReference(c) : null;
+  const L = type ? libellesEcart(type) : null;
+  return html`
+    <div class="section" data-legende="statuts">
+      <span class="section-titre">Statut des montants${NB}:</span>
+      <span class="elements">
+        <span class="element"><span class="hf-statut officiel">${LIBELLES_STATUT.officiel}</span><span class="hf-legende-expl"> publié par la source</span></span>
+        <span class="element"><span class="hf-statut calcule">${LIBELLES_STATUT.calcule}</span><span class="hf-legende-expl"> calculé à partir de chiffres publiés</span></span>
+        <span class="element"><span class="hachures"></span><span class="hf-statut estime">${LIBELLES_STATUT.estime}</span><span class="hf-legende-expl"> estimé (nœud hachuré)</span></span>
+        <span class="element"><span class="hf-statut controle">Non contrôlé</span><span class="hf-legende-expl"> pas encore confronté à sa source</span></span>
+      </span>
     </div>
-    <div class="hf-legende-detail" id="hf-legende-detail" hidden=${!legendeOuverte && !S.impression}>
-      ${legende.sections.map(sec => html`<div class="section" key=${sec.id}>
-        <span class="section-titre">${sec.titre} :</span>
-        <span class="elements">${sec.elements.map(e => html`<span class="element">${pastille(e.couleur)}${e.libelle}</span>`)}</span>
-      </div>`)}
-      <p class="methodo">${noteMethodologique(app)}</p>
+    ${legende.ecart ? html`<div class="section" data-legende="ecarts">
+      <span class="section-titre">Écarts${NB}:</span>
+      <span class="elements"><span class="element"><span class="hachures ecart"></span>${S.perimetre === 'ondam' ? 'écart non réparti entre les postes' : 'écart de répartition, non réparti entre les blocs'}</span></span>
+    </div>` : null}
+    <div class="section" data-legende="flux">
+      <span class="section-titre">Couleur des flux${NB}:</span>
+      <span class="elements">${c ? html`
+        <span class="element">croissance de chaque flux depuis ${c.annee}, comparée ${type === 'inflation' ? `à l’inflation (${pctEcart(c.reference.pct)})` : `à celle du total de la vue (${pctEcart(c.reference.pct)})`}</span>
+        ${['plus', 'moins', 'comme', 'aval'].map(k => html`<span class="element" data-classe=${k}><span class="hf-trait-ecart" aria-hidden="true" style=${{ background: couleurClasse(k, app.habillageEcart()), opacity: OPACITE_ECART[k] }}></span>${L[k]}</span>`)}`
+        : html`<span class="element">${mode ? mode.desc : 'couleur des nœuds'}</span>`}</span>
     </div>
+    ${legende.sections.map(sec => html`<div class="section" key=${sec.id}>
+      <span class="section-titre">${sec.titre}${NB}:</span>
+      <span class="elements">${sec.elements.map(e => html`<span class="element">${pastille(e.couleur)}${e.libelle}</span>`)}</span>
+    </div>`)}`;
+}
+
+// Bande de consigne (version 0.71.0), au-dessus du diagramme : la consigne de
+// lecture à gauche, les boutons « Légende » et « Sources » à droite, chacun
+// ouvrant son panneau (state.panneauBande). Elle remplace le bandeau
+// « Légende et sources » du pied.
+export function BandeConsigne({ app }) {
+  const S = app.state;
+  if (S.integre) return null;
+  const ouvert = S.panneauBande || null;
+  const bouton = (cle, libelle) => html`<button type="button" class="hf-outil hf-bande-bouton" data-bande=${cle}
+    aria-expanded=${ouvert === cle ? 'true' : 'false'} aria-controls=${'hf-panneau-' + cle}
+    onClick=${() => app.setState({ panneauBande: ouvert === cle ? null : cle })}>${libelle} <span aria-hidden="true">${ouvert === cle ? '▴' : '▾'}</span></button>`;
+  return html`<div class="hf-consigne">
+    <p class="hf-consigne-texte"><span class="hf-consigne-long">Lire de gauche à droite${NB}: </span><span class="hf-consigne-coeur">${CONSIGNES[S.perimetre] || CONSIGNES.csbm}</span><span class="hf-consigne-long"> · <a href="lisez-moi.html">Comment lire ce diagramme</a></span></p>
+    <div class="hf-consigne-boutons">${bouton('legende', 'Légende')}${bouton('sources', 'Sources')}</div>
+    <div class="hf-bande-panneau hf-legende-panneau" id="hf-panneau-legende" role="region" aria-label="Légende de la vue" hidden=${ouvert !== 'legende'}>
+      ${ouvert === 'legende' ? html`<${ContenuLegende} app=${app} />` : null}
+    </div>
+    <div class="hf-bande-panneau hf-sources-panneau" id="hf-panneau-sources" role="region" aria-label="Sources de la vue" hidden=${ouvert !== 'sources'}>
+      ${ouvert === 'sources' ? html`<p class="hf-sources">${texteSources(app)}${NB}; détail${NB}: <a href="sources-et-methodes.html">Sources et méthodes</a>.</p>
+        <p class="methodo">${noteMethodologique(app)}</p>` : null}
+    </div>
+  </div>`;
+}
+
+// Légende imprimée (version 0.71.0 : à l'écran, la bande de consigne et ses
+// panneaux la remplacent ; elle ne s'affiche qu'à l'impression de la vue).
+export function Legende({ app }) {
+  return html`<section class="hf-legende" aria-hidden="true">
+    <div class="hf-legende-detail"><${ContenuLegende} app=${app} /><p class="methodo">${noteMethodologique(app)}</p></div>
   </section>`;
 }

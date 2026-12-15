@@ -377,15 +377,15 @@ test('clavier, tableau des flux, exports, présentation, légende', { skip: SAUT
       const ecarts = await page.locator('[data-noeud^="ecart_"]').count();
       if (ecarts) assert.match(await legende.textContent(), /écart de répartition/);
       else assert.doesNotMatch(await legende.textContent(), /écart de répartition/, 'symbole d’écart absent quand aucun écart n’est dessiné');
-      assert.match(await legende.textContent(), /Destinations :/);
+      assert.match(await legende.textContent(), /Destinations\s:/);
       assert.doesNotMatch(await legende.textContent(), /Optique médicale/);
       await basculer(page, 'off');
       assert.match(await legende.textContent(), /Optique médicale/);
       await basculer(page, 'off');
       await page.getByRole('button', { name: 'ONDAM', exact: true }).click();
       const t = await legende.textContent();
-      assert.doesNotMatch(t, /Destinations :|écart de répartition|Intermédiaires :/);
-      assert.match(t, /Postes de dépenses :.*FIR/s);
+      assert.doesNotMatch(t, /Destinations\s:|écart de répartition|Intermédiaires\s:/);
+      assert.match(t, /Postes de dépenses\s:.*FIR/s);
       await page.getByRole('button', { name: 'CSBM', exact: true }).click();
     });
 
@@ -423,7 +423,7 @@ test('mise en page : pied sous la légende, libellés sans chevauchement entre c
     for (const [w, h] of [[1440, 900], [1280, 720], [1180, 820]]) {
       await t.test(`pied et légende ne se chevauchent pas (${w} × ${h})`, async () => {
         const { page, contexte } = await ouvrir(env, { viewport: { width: w, height: h } });
-        const [l, f] = await page.evaluate(() => ['.hf-legende', '.hf-pied'].map(s => {
+        const [l, f] = await page.evaluate(() => ['.hf-consigne', '.hf-pied'].map(s => {
           const r = document.querySelector(s).getBoundingClientRect();
           return { haut: r.top, bas: r.bottom };
         }));
@@ -478,7 +478,9 @@ test('page d’arrivée : un seul écran, volet replié, étiquettes, menu, lég
         // 29 depuis la version 0.69.0 (boutons « Démo » et « Thématiques » à la place de « Parcours » ; « Vidéo » en ajoutera un) ;
         // 35 depuis la version 0.70.0 : volets « Affichage » et « Filtres » remplacés par trois menus de filtres
         // toujours visibles, trois couleurs, « Éditorial » et trois titres de colonnes-bascules
-        assert.ok(m.commandes <= 35, `${m.commandes} commandes visibles à l’arrivée`);
+        // 36 depuis la version 0.71.0 : « Légende » et « Sources » (bande de consigne) à la place de « Légende et sources »,
+        // « Télécharger » et « Partager » à la place d'« Exporter » ; les en-têtes des colonnes optionnelles, masqués, ne comptent plus
+        assert.ok(m.commandes <= 36, `${m.commandes} commandes visibles à l’arrivée`);
         await contexte.close();
       });
     }
@@ -605,18 +607,35 @@ test('page d’arrivée : un seul écran, volet replié, étiquettes, menu, lég
       assert.equal(await menu.getAttribute('aria-expanded'), 'false', 'refermé par un clic en dehors');
     });
 
-    await t.test('légende et sources : repliée, symbole d’estimation et sources toujours visibles', async () => {
-      const bouton = page.getByRole('button', { name: /Légende et sources/ });
-      assert.equal(await bouton.getAttribute('aria-expanded'), 'false');
-      assert.ok(!(await page.locator('.hf-legende-detail').isVisible()));
-      assert.ok(await page.locator('.hf-legende-tete .element', { hasText: 'estimation' }).isVisible());
-      assert.ok(await page.locator('.hf-sources').isVisible());
-      await bouton.click();
-      assert.equal(await bouton.getAttribute('aria-expanded'), 'true');
-      assert.ok(await page.locator('.hf-legende .section-titre', { hasText: 'Destinations' }).isVisible());
-      assert.ok(await page.locator('.hf-legende .methodo').isVisible());
-      await bouton.click();
-      assert.ok(!(await page.locator('.hf-legende-detail').isVisible()));
+    await t.test('bande de consigne : « Légende » et « Sources », panneaux séparés, Échap et clic en dehors', async () => {
+      // version 0.71.0 : consigne de lecture, sans mention de la couleur des flux ; plus de bandeau « Légende et sources » au pied
+      assert.match(await page.locator('.hf-consigne-texte').textContent(), /Lire de gauche à droite.*qui paie → qui soigne → à quoi sert l’argent/);
+      assert.doesNotMatch(await page.locator('.hf-consigne-texte').textContent(), /couleur/i);
+      assert.equal(await page.locator('.hf-legende:visible').count(), 0);
+      const legende = page.locator('[data-bande="legende"]'), sources = page.locator('[data-bande="sources"]');
+      assert.equal(await legende.getAttribute('aria-expanded'), 'false');
+      await legende.click();
+      assert.equal(await legende.getAttribute('aria-expanded'), 'true');
+      const pl = page.locator('#hf-panneau-legende');
+      for (const t of ['Officiel', 'Calculé', 'Estimé', 'Non contrôlé']) assert.ok(await pl.locator('.hf-statut', { hasText: t }).isVisible(), t);
+      assert.ok(await pl.locator('.hachures').first().isVisible(), 'hachures des estimations');
+      assert.ok(await pl.locator('.section-titre', { hasText: 'Destinations' }).isVisible());
+      // un seul panneau à la fois
+      await sources.click();
+      assert.equal(await legende.getAttribute('aria-expanded'), 'false');
+      const ps = page.locator('#hf-panneau-sources');
+      assert.match(await ps.textContent(), /DREES/);
+      assert.equal(await ps.locator('a[href="sources-et-methodes.html"]').count(), 1);
+      assert.ok(await ps.locator('.methodo').isVisible());
+      // Échap referme et rend le focus au bouton
+      await page.keyboard.press('Escape');
+      assert.equal(await sources.getAttribute('aria-expanded'), 'false');
+      assert.equal(await page.evaluate(() => document.activeElement.dataset.bande), 'sources');
+      // clic en dehors : refermé, sans remonter d'un cran
+      await legende.click();
+      const d = await page.locator('.hf-diagramme').boundingBox();
+      await page.mouse.click(d.x + 4, d.y + d.height - 4);
+      assert.equal(await legende.getAttribute('aria-expanded'), 'false');
     });
 
     await t.test('alignements : diagramme sur la marge de la page, titres de colonnes sur leurs nœuds', async () => {
@@ -627,17 +646,15 @@ test('page d’arrivée : un seul écran, volet replié, étiquettes, menu, lég
         const svg = document.querySelector('.hf-diagramme svg');
         const titres = [...svg.querySelectorAll('text[letter-spacing]')].map(t => ({ texte: t.textContent.replace(/\s[\u203a\u2304]$/, '').replace(/^RÉMUNÉRATION$/, 'MODES DE RÉMUNÉRATION'), x: t.getBoundingClientRect().left }));
         const colonnes = [0, 1, 2, 3].map(c => Math.min(...[...svg.querySelectorAll(`[data-noeud][data-col="${c}"] rect`)].map(r => r.getBoundingClientRect().left)));
-        return { titre: g('.hf-entete h1'), outils: g('.hf-section-filtrer'), legende: g('.hf-legende-bouton'), pied: g('.hf-pied .signature'), choix: g('.hf-choix'), titres, colonnes };
+        return { titre: g('.hf-entete h1'), outils: g('.hf-section-filtrer'), legende: g('.hf-consigne-texte'), pied: g('.hf-pied .signature'), choix: g('.hf-choix'), titres, colonnes };
       });
       for (const k of ['outils', 'legende', 'pied', 'choix']) assert.ok(Math.abs(m[k] - m.titre) <= 0.5, `${k} : ${m[k]} ; titre : ${m.titre}`);
       assert.ok(Math.abs(m.colonnes[0] - m.titre) <= 1, `premier nœud : ${m.colonnes[0]} ; titre de la page : ${m.titre}`);
       // titres fixes sur leurs nœuds ; en-têtes des colonnes optionnelles (grisés à l'arrivée) entre deux colonnes
-      // titres-bascules (version 0.70.0) et en-têtes des colonnes optionnelles, dans l'ordre de lecture
-      assert.deepEqual(m.titres.map(x => x.texte).sort(), ['DESTINATIONS', 'FINANCEURS', 'INTERMÉDIAIRES', 'MODES DE RÉMUNÉRATION', 'OFFREURS DE SOINS']);
-      const [fin, off, dest, modes, inter] = ['FINANCEURS', 'OFFREURS DE SOINS', 'DESTINATIONS', 'MODES DE RÉMUNÉRATION', 'INTERMÉDIAIRES'].map(t => m.titres.find(x => x.texte === t));
+      // titres-bascules (version 0.70.0) ; en-têtes des colonnes optionnelles masqués à l'arrivée (version 0.71.0)
+      assert.deepEqual(m.titres.map(x => x.texte).sort(), ['DESTINATIONS', 'FINANCEURS', 'OFFREURS DE SOINS']);
+      const [fin, off, dest] = ['FINANCEURS', 'OFFREURS DE SOINS', 'DESTINATIONS'].map(t => m.titres.find(x => x.texte === t));
       for (const [x, c] of [[fin, 0], [off, 1], [dest, 3]]) assert.ok(Math.abs(x.x - m.colonnes[c]) <= 1.5, `${x.texte} : ${x.x} ; nœuds : ${m.colonnes[c]}`);
-      assert.ok(modes.x > m.colonnes[0] && modes.x < m.colonnes[1], `MODES DE RÉMUNÉRATION entre financeurs et offreurs (${modes.x})`);
-      assert.ok(inter.x > m.colonnes[1] && inter.x < m.colonnes[3], `INTERMÉDIAIRES entre offreurs et destinations (${inter.x})`);
     });
 
     await t.test('diagramme réduit (volet déplié et vue filtrée, téléphone) : même marge que la page, sans défilement à l’ordinateur', async () => {

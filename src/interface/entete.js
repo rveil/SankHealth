@@ -18,7 +18,7 @@ export function Entete({ app }) {
   return html`<header class="hf-entete">
     <div class="hf-titre">
       <h1>Les flux financiers de la santé en France</h1>
-      <p class="chapo">Qui paie, qui est payé, où va l’argent. Survolez un nœud pour ses montants ; cliquez pour sa fiche, à nouveau pour zoomer. <a href="lisez-moi.html">Comment lire ce diagramme</a>.</p>
+      <p class="chapo">Survolez un bloc pour ses montants, cliquez pour sa fiche, à nouveau pour zoomer.</p>
     </div>
     <div class="hf-entrees">
       ${videoDisponible() ? html`<button type="button" class="hf-outil hf-video-bouton" aria-haspopup="dialog" title="Vidéo de présentation, sous-titrée" onClick=${() => app.setState({ panneau: 'video' })}>Vidéo</button>` : null}

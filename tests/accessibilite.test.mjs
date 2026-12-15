@@ -156,10 +156,12 @@ test('accessibilité : axe-core (WCAG 2.1 AA) et contrastes du diagramme', { ski
         await reinitialiser(page);
         // menu « Télécharger », légende dépliée, fenêtre d'aide
         await page.getByRole('button', { name: 'Télécharger', exact: true }).click();
-        await page.getByRole('button', { name: /Légende et sources/ }).click();
+        await page.locator('[data-bande="legende"]').click();
         assert.deepEqual(await axe(page), [], 'menu « Télécharger » et légende dépliée');
         await page.keyboard.press('Escape');
-        await page.getByRole('button', { name: /Légende et sources/ }).click();
+        await page.locator('[data-bande="sources"]').click();
+        assert.deepEqual(await axe(page), [], 'panneau « Sources »');
+        await page.keyboard.press('Escape');
         await page.getByRole('button', { name: /^Aide/ }).click();
         await page.getByRole('dialog').waitFor();
         assert.deepEqual(await axe(page), [], 'aide');
@@ -167,6 +169,8 @@ test('accessibilité : axe-core (WCAG 2.1 AA) et contrastes du diagramme', { ski
         await page.getByRole('dialog').waitFor({ state: 'detached' });
         // fenêtres des titres de colonnes (bouton « i », 0.24.0)
         for (const c of ['offreurs', 'intermediaires']) {
+          // « ? » des intermédiaires : visible quand la vue s'y prête (version 0.71.0)
+          if (c === 'intermediaires') await page.locator('[data-noeud="agg_pharma"]').click();
           await page.locator(`[data-info="${c}"]`).click();
           await page.getByRole('dialog').waitFor();
           assert.deepEqual(await axe(page), [], 'fenêtre de la colonne ' + c);

@@ -291,7 +291,9 @@ test('navigateur : aucun montant sans son libellé ; flux colorés par grand pos
       const { page, contexte } = await ouvrir(env, { viewport: { width: 1440, height: 900 }, volet: 'ouvert', reducedMotion: 'reduce' });
       await page.goto(env.adresse + '?perimetre=pathologies');
       await page.waitForSelector('[data-noeud]');
-      assert.match(await page.locator('.hf-legende .titre').textContent(), /grand poste/);
+      await page.locator('[data-bande="legende"]').click();
+      assert.match(await page.locator('#hf-panneau-legende [data-legende="flux"]').textContent(), /grand poste/);
+      await page.locator('[data-bande="legende"]').click();
       assert.equal((await page.locator('[data-filtre="flux"] .hf-filtre-valeur').textContent()).trim(), 'Grand poste', 'menu « Flux » : « Grand poste » par défaut');
       assert.ok(await page.locator('.hf-filtres-note').isVisible(), 'pas de filtre dans la vue Pathologies : la barre le dit');
       for (const cle of ['fin', 'off', 'dest']) assert.equal(await page.locator(`[data-bascule="${cle}"][role="button"]`).count(), 0, 'pas de détail en Pathologies');
