@@ -64,11 +64,11 @@ function FiltresActifs({ app, filtres, dePerim }) {
 export function BandeauVue({ app, filtres, fiche, dePerim }) {
   const ariane = FilAriane({ app, filtres, fiche });
   const actifs = FiltresActifs({ app, filtres, dePerim });
-  // téléphone (version 0.71.0) : la place du bandeau est réservée dès la vue
-  // d'ensemble, pour que le premier toucher sur un bloc ne déplace pas le
-  // dessin (le second toucher, au même endroit, zoome) ; masquée au-delà
-  if (!ariane && !actifs) return app.state.integre || app.state.impression ? null
-    : html`<div class="hf-bandeau-reserve" aria-hidden="true">Touchez un bloc pour sa fiche, à nouveau pour zoomer</div>`;
+  // téléphone (version 0.71.0) : le bandeau et la bande de consigne partagent
+  // une seule bande, de hauteur fixe (.hf-bandes) ; à l'arrivée, la consigne y
+  // tient la place du fil d'Ariane, qui la remplace ensuite : le premier toucher
+  // sur un bloc ne déplace pas le dessin (le second, au même endroit, zoome)
+  if (!ariane && !actifs) return null;
   const isole = !!(filtres && filtres.entite);
   return html`<div class=${'hf-bandeau hf-bandeau-vue' + (ariane ? ' hf-entite' : '') + (isole ? ' isole' : '')}>${ariane}${actifs}</div>`;
 }
@@ -93,8 +93,11 @@ export function BandeauComparaison({ app }) {
       <span class="hf-ref-titre">Couleur des flux\u00a0: croissance comparée à</span>
       ${choixRef('inflation', 'l’inflation', inflation)}${choixRef('total', 'la vue', totalPct)}
     </div>
-    <strong>Comparaison ${app.comparaison.annee} → ${app.anneeVue()}</strong> : ${fmt(app.graph.total)} contre ${fmt(app.comparaison.total.ref)}${app.comparaison.total.pct != null ? html` (<span class="hf-num">${fmtEcart(app.comparaison.total.ecart)}, ${pctEcart(app.comparaison.total.pct)}</span>)` : null}${k ? html` entre constats\u00a0; <span data-ondam-constant="">à périmètre constant (taux officiels de la Commission des comptes)\u00a0: <span class="hf-num">${pctEcart(k.pct)}</span> <span class=${'hf-statut ' + k.prov.statut}>${LIBELLES_STATUT[k.prov.statut]}</span></span>` : null} ; écart de chaque nœud entre parenthèses, dans le tableau des flux, la fiche et l’export CSV.
-    <span class="hf-statut calcule">Calculé</span> ${pathos ? `Écarts en euros courants (sans correction de l’inflation) entre ${app.comparaison.annee} et ${app.anneeVue()}, série d’une même version de la cartographie des pathologies.` : limitesComparaison(M, D, app.comparaison, S.year)}
+    <strong>Comparaison ${app.comparaison.annee} → ${app.anneeVue()}</strong> : ${fmt(app.graph.total)} contre ${fmt(app.comparaison.total.ref)}${app.comparaison.total.pct != null ? html` (<span class="hf-num">${fmtEcart(app.comparaison.total.ecart)}, ${pctEcart(app.comparaison.total.pct)}</span>)` : null}
+    <button type="button" class="hf-lien hf-limites-bouton" aria-expanded=${S.limitesComparaison ? 'true' : 'false'} aria-controls="hf-comparaison-limites"
+      onClick=${() => app.setState({ limitesComparaison: !S.limitesComparaison })}>Limites <span aria-hidden="true">${S.limitesComparaison ? '▾' : '▸'}</span></button>
+    <span class=${'hf-comparaison-limites' + (S.limitesComparaison ? ' ouvert' : '')} id="hf-comparaison-limites">${k ? html` entre constats\u00a0; <span data-ondam-constant="">à périmètre constant (taux officiels de la Commission des comptes)\u00a0: <span class="hf-num">${pctEcart(k.pct)}</span> <span class=${'hf-statut ' + k.prov.statut}>${LIBELLES_STATUT[k.prov.statut]}</span></span>` : null} ; écart de chaque nœud entre parenthèses, dans le tableau des flux, la fiche et l’export CSV.
+    <span class="hf-statut calcule">Calculé</span> ${pathos ? `Écarts en euros courants (sans correction de l’inflation) entre ${app.comparaison.annee} et ${app.anneeVue()}, série d’une même version de la cartographie des pathologies.` : limitesComparaison(M, D, app.comparaison, S.year)}</span>
     <ul class="hf-legende-ecart" aria-label=${`Couleur des flux : écart avec ${app.comparaison.annee}`}>
       ${['plus', 'moins', 'comme', 'aval'].map(c => html`<li data-classe=${c}><span class="hf-trait-ecart" aria-hidden="true" style=${{ background: couleurClasse(c, app.habillageEcart()), opacity: OPACITE_ECART[c] }}></span>${LIBELLES_ECART[c]}</li>`)}
       ${totalPct != null ? html`<li data-croissance-total="">Total de la vue : <span class="hf-num">${pctEcart(totalPct)}</span></li>` : null}

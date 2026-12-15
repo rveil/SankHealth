@@ -782,8 +782,10 @@ export class App extends Component {
         <${BandeauPerimetre} bandeau=${bandeau} pathos=${pathos} />
 
         <${BandeauComparaison} app=${this} />
-        <${BandeauVue} app=${this} filtres=${filtres} fiche=${fiche} dePerim=${dePerim} />
-        <${BandeConsigne} app=${this} />
+        <div class="hf-bandes">
+          <${BandeauVue} app=${this} filtres=${filtres} fiche=${fiche} dePerim=${dePerim} />
+          <${BandeConsigne} app=${this} />
+        </div>
 
         <${Scene} app=${this} diagramme=${diagramme} fiche=${fiche} filtreFiche=${filtreFiche} ficheRepliee=${ficheRepliee} dePerim=${dePerim} />
 

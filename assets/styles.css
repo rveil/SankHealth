@@ -875,15 +875,23 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 /* ---- Bandeau de la vue (version 0.70.0) : fil d'Ariane à gauche, filtres actifs à droite ---- */
 .hf-bandeau-vue { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; background: var(--bg2); }
 .hf-bandeau-ariane { flex: 1 1 auto; min-width: 0; }
-/* place réservée du bandeau au téléphone (version 0.71.0) : rien au-delà */
-.hf-bandeau-reserve { display: none; }
+/* Téléphone (version 0.71.0) : bandeau de la vue et bande de consigne en une
+   seule bande de hauteur fixe ; la consigne à l'arrivée, le fil d'Ariane (ou
+   les filtres actifs) ensuite, les boutons « Légende » et « Sources » à droite */
 @media (max-width: 767px) {
-  .hf-bandeau-vue, .hf-bandeau-reserve { box-sizing: border-box; height: 50px; padding-top: 0 !important; padding-bottom: 0 !important; padding-left: 16px; padding-right: 16px;
-    position: relative; flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; white-space: nowrap; scrollbar-width: none; border-bottom: 1px solid var(--line); }
-  .hf-bandeau-reserve { display: flex; align-items: center; background: var(--bg2); font-size: 12px; color: var(--muted); }
+  .hf-bandes { position: relative; z-index: 6; display: grid; grid-template-columns: minmax(0, 1fr) auto; height: 50px; background: var(--bg2); border-bottom: 1px solid var(--line); }
+  .hf-bandes > .hf-bandeau-vue { grid-column: 1; grid-row: 1; box-sizing: border-box; height: 50px; padding: 0 8px 0 16px !important; border-bottom: 0;
+    position: relative; flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; white-space: nowrap; scrollbar-width: none; }
+  .hf-bandes .hf-consigne { display: contents; }
+  .hf-bandes .hf-consigne-texte { grid-column: 1; grid-row: 1; align-self: center; padding: 0 8px 0 16px; }
+  .hf-bandes:has(> .hf-bandeau-vue) .hf-consigne-texte { display: none; }
+  .hf-bandes .hf-consigne-boutons { grid-column: 2; grid-row: 1; align-self: center; padding-right: 16px; }
+  .hf-bandes .hf-bande-panneau { z-index: 30; }
   .hf-bandeau-vue .hf-bandeau-ariane, .hf-bandeau-vue .hf-filtres-actifs, .hf-bandeau-vue .hf-puces-filtres { flex: none; flex-wrap: nowrap; }
   .hf-bandeau-vue .hf-bandeau-ariane { display: flex; align-items: center; gap: 0 4px; }
   .hf-bandeau-vue .hf-ariane-montant, .hf-bandeau-vue .hf-ariane-secteur { flex: none; }
+  .hf-bandeau-vue .hf-ariane .hf-lien::after { inset: -16px -4px; }
+}
   .hf-bandeau-vue .hf-ariane .hf-lien::after { inset: -16px -4px; }
 }
 .hf-filtres-actifs { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 4px 8px; }
@@ -1157,6 +1165,13 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
 .hf-prix-volume .hf-prix-volume-periode th, .hf-prix-volume .hf-prix-volume-periode td { border-top: 1px solid var(--line); font-weight: 700; }
 .hf-prix-volume .hf-prix-volume-periode + .hf-prix-volume-periode th, .hf-prix-volume .hf-prix-volume-periode + .hf-prix-volume-periode td { border-top: 0; }
 /* bascule de la référence de la comparaison (version 0.71.0) : inflation | vue */
+/* limites de la comparaison : repliées au téléphone derrière « Limites ▸ » (version 0.71.0) */
+.hf-limites-bouton { display: none; font-size: 12px; }
+@media (max-width: 767px) {
+  .hf-limites-bouton { display: inline; min-height: 32px; margin-left: 6px; }
+  .hf-comparaison-limites:not(.ouvert) { display: none; }
+  .hf-comparaison-limites.ouvert { display: block; margin-top: 4px; }
+}
 .hf-ref { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 0; margin: 0 0 5px; font-size: 13px; }
 .hf-ref-titre { margin-right: 8px; font-weight: 600; }
 .hf-ref-choix { font: inherit; min-height: 28px; padding: 2px 10px; border: 1px solid var(--chipBd, var(--line)); background: var(--chip, transparent); color: var(--ink); cursor: pointer; }
