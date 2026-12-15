@@ -323,6 +323,16 @@ export function libelleFiltres(modele, f, libelleEntite) {
   return parts.join(' · ');
 }
 
+// Libellé court d'un nœud filtrable (puces des filtres actifs, version 0.70.0) :
+// forme courte des données quand elle existe, sinon le libellé.
+export function libelleCourtFiltre(modele, id) {
+  const x = [...modele.FINANCEURS, ...modele.FIN_DETAIL, ...modele.ACTEURS].find(n => n.id === id);
+  if (x && (x.short || x.court)) return x.short || x.court;
+  const F = modele.FINANCEURS_NIV, N = modele.NIVEAUX;
+  const n = (F && F.estNoeud(id) && F.noeud(id)) || (N && N.estMembre(id) && N.membre(id));
+  return (n && n.court) || libelleNoeudFiltre(modele, id);
+}
+
 // Libellé d'un nœud filtrable, à tout niveau.
 export function libelleNoeudFiltre(modele, id) {
   const x = [...modele.FINANCEURS, ...modele.FIN_DETAIL, ...modele.AGG_ACTEURS, ...modele.ACTEURS, ...modele.AGG_DEST, ...modele.DESTINATIONS].find(n => n.id === id);

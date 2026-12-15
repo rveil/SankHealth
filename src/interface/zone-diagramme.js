@@ -17,7 +17,7 @@ import { LIBELLES_STATUT } from '../statut.js';
 import { legendeDeLaVue } from '../legende.js';
 import { blocSelectionne, cheminAffiche, zoomUtile, secteursProposes } from '../navigation.js';
 import { secteursActifs } from '../etat.js';
-import { libelleFiltres, libelleNoeudFiltre } from '../vue.js';
+import { libelleFiltres, libelleNoeudFiltre, libelleCourtFiltre } from '../vue.js';
 import { titreFiltre } from './filtres-barre.js';
 import { CHAMP_FILTRE } from '../niveaux-colonnes.js';
 import { PRORATA } from '../filtres.js';
@@ -53,11 +53,12 @@ function FiltresActifs({ app, filtres, dePerim }) {
   const aval = vue.graphe.links.some(l => l.part < 1 - 1e-9);
   const libLong = libelleFiltres(M, { ...filtres, entite: null });
   return html`<div class="hf-filtre hf-filtres-actifs" role="status">
-    <span class="hf-filtre-resume"><strong>Vue filtrée</strong><span class="hf-invisible"> (${libLong})</span> : <span class="hf-num">${fmt(g ? g.total : 0)}</span>, soit ${pct(g ? g.total : 0, g ? g.totalPerimetre : 1)} ${dePerim} ${app.anneeVue()}${aval ? html` <span class="hf-statut calcule" title=${PRORATA}>Calculé</span>` : null}</span>
+    <span class="hf-filtre-resume" title=${`Vue filtrée : ${fmt(g ? g.total : 0)}, soit ${pct(g ? g.total : 0, g ? g.totalPerimetre : 1)} ${dePerim} ${app.anneeVue()}`}><strong>Vue filtrée</strong><span class="hf-invisible"> (${libLong})</span> : <span class="hf-num">${fmt(g ? g.total : 0)}</span> <span class="hf-num">(${pct(g ? g.total : 0, g ? g.totalPerimetre : 1)}<span class="hf-invisible"> ${dePerim} ${app.anneeVue()}</span>)</span>${aval ? html` <span class="hf-statut calcule" title=${PRORATA}>Calculé</span>` : null}</span>
     <ul class="hf-puces-filtres" aria-label="Filtres actifs">
       ${ids.map(([cle, id]) => {
-        const lib = libelleNoeudFiltre(M, id), titre = titreFiltre(cle, S.perimetre);
-        return html`<li key=${cle}><span class="hf-puce-filtre" data-puce-filtre=${cle}><span class="hf-invisible">${titre} : </span>${lib}<button type="button" class="hf-puce-retirer" aria-label=${`Retirer le filtre ${titre} : ${lib}`} title="Retirer ce filtre"
+        // libellé court dans la puce ; le libellé complet au survol et pour les lecteurs d'écran
+        const lib = libelleNoeudFiltre(M, id), court = libelleCourtFiltre(M, id), titre = titreFiltre(cle, S.perimetre);
+        return html`<li key=${cle}><span class="hf-puce-filtre" data-puce-filtre=${cle} title=${`${titre} : ${lib}`}><span class="hf-invisible">${titre} : </span>${court !== lib ? html`<span aria-hidden="true">${court}</span><span class="hf-invisible">${lib}</span>` : lib}<button type="button" class="hf-puce-retirer" aria-label=${`Retirer le filtre ${titre} : ${lib}`} title="Retirer ce filtre"
           onClick=${() => app.setState({ [CHAMP_FILTRE[cle]]: null, hoverNode: null })}>×</button></span></li>`;
       })}
     </ul>
@@ -178,6 +179,7 @@ export function Scene({ app, diagramme, fiche, filtreFiche, ficheRepliee, dePeri
       <button type="button" class="hf-icone" aria-label="Zoom avant" title="Zoom avant" onClick=${() => app.zoomer(1.25)}><span aria-hidden="true">+</span></button>
       <button type="button" class="hf-icone" aria-label="Zoom arrière" title="Zoom arrière" onClick=${() => app.zoomer(1 / 1.25)}><span aria-hidden="true">−</span></button>
       <button type="button" class="hf-icone" aria-label="Recentrer le diagramme" title="Recentrer le diagramme" onClick=${app.recentrer}><span aria-hidden="true">⟲</span></button>
+      <button type="button" class="hf-icone hf-plein-ecran-icone" aria-label="Plein écran" title="Plein écran" onClick=${() => app.basculerPresentation(true)}><span aria-hidden="true">⤢</span></button>
       <button type="button" class="hf-icone hf-aide-bouton" aria-label="Aide : gestes et raccourcis" title="Aide : gestes et raccourcis" onClick=${() => app.setState({ panneau: 'aide' })}><span aria-hidden="true">?</span></button>
     </div>` : null}
     ${tableau ? html`<${TableauFlux} app=${app} />` : null}

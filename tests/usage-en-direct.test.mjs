@@ -559,7 +559,9 @@ test('page d’arrivée : un seul écran, volet replié, étiquettes, menu, lég
       assert.equal(parametres().get('destination'), 'agg_salaires', 'ancienne adresse : famille de destinations');
       assert.equal(await page.locator('#hf-comparer').inputValue(), '2021');
       // bandeau de la vue : une puce par filtre actif, avec sa croix, et le montant de la vue filtrée
-      assert.deepEqual((await page.locator('.hf-puce-filtre').allTextContents()).map(x => x.replace(/×$/, '').trim()), ['Financeurs : Ménages (reste à charge)', 'Destinations : Salaires']);
+      assert.deepEqual(await page.locator('.hf-puce-filtre').evaluateAll(l => l.map(x => x.title)), ['Financeurs : Ménages (reste à charge)', 'Destinations : Salaires'], 'libellé complet au survol');
+      // libellé court affiché quand les données en ont un
+      assert.equal((await page.locator('.hf-puce-filtre[data-puce-filtre="fin"] [aria-hidden="true"]').textContent()).trim(), 'Ménages');
       assert.match(await page.locator('.hf-filtre-resume').textContent(), /Vue filtrée.*Md€.*% de la CSBM/s);
       await page.locator('.hf-puce-filtre[data-puce-filtre="fin"] .hf-puce-retirer').click();
       assert.equal(parametres().get('financeur'), null);

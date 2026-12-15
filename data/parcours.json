@@ -61,7 +61,7 @@
             "detailler": true
           },
           "cible": "couleur-amont",
-          "commande": "Dans la barre d’outils, section « Couleurs » : le menu « Flux », réglé sur « Amont », colore chaque flux selon son financeur.",
+          "commande": "Dans la barre d’outils, section « Couleurs » : le menu « Couleur des flux », réglé sur « Amont », colore chaque flux selon son financeur.",
           "texte": "La Sécurité sociale, l’État et les collectivités financent {secu} de la CSBM ({secu_part}), les organismes complémentaires {amc} ({amc_part}) et les ménages {menages} ({menages_part}) : ce dernier montant est le reste à charge. Le zoom sur la Sécurité sociale la décompose en régimes, vus comme financeurs : depuis la protection universelle maladie, le régime général finance l’essentiel ({amo_rg}), y compris les prestations de droit commun des régimes agricoles et spéciaux."
         },
         {
