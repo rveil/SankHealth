@@ -340,9 +340,15 @@ export function rendreDiagramme(app) {
   if (!pathos) capCols.forEach(c => {
     if (!capT[c]) return;
     const cle = CLE_DU_TITRE[c], b = bascules && bascules[cle];
-    if (!b) { info(COLONNE_DU_TITRE[c], g.colX(c) + largeurTitre(titresAffiches[c]) + 2, LIBELLES_INFO[COLONNE_DU_TITRE[c]]); finTitre[c] = g.colX(c) + largeurTitre(titresAffiches[c]) + 22 * F; return; }
+    // pas de niveau plus fin dans la vue : titre simple, non cliquable
+    if (!b || !b.possible) {
+      if (b) pillules.push({ x: g.colX(c), el: cap('cap' + c, g.colX(c), 'start', titresAffiches[c]) });
+      info(COLONNE_DU_TITRE[c], g.colX(c) + largeurTitre(titresAffiches[c]) + 2, LIBELLES_INFO[COLONNE_DU_TITRE[c]]);
+      finTitre[c] = g.colX(c) + largeurTitre(titresAffiches[c]) + 22 * F;
+      return;
+    }
     const texte = titresAffiches[c] + (b.detaille ? ' \u2304' : ' \u203a');
-    const x = g.colX(c), w = largeurTitre(texte) + 12, grise = !b.possible, enfonce = b.detaille;
+    const x = g.colX(c), w = largeurTitre(texte) + 12, grise = false, enfonce = b.detaille;
     const libelle = enfonce ? `Revenir au niveau précédent ${OBJETS_DE[cle]}` : `Détailler ${OBJETS[cle]} d’un niveau`;
     const titre = grise ? `Pas de niveau plus fin pour ${OBJETS[cle]} dans cette vue : zoomez ou filtrez` : libelle;
     const agir = () => app.basculerColonne(cle);
@@ -367,20 +373,34 @@ export function rendreDiagramme(app) {
   // Colonnes optionnelles (version 0.22.0) : leur titre est un bouton, grisé
   // quand la vue ne s'y prête pas, enfoncé quand la colonne est affichée.
   const entetes = [];
+  // Version 0.70.0 : même forme que les titres-bascules (chevron › au repos,
+  // ⌄ enfoncé, mention « activé » après le « ? ») ; colonne indisponible :
+  // titre simple, non cliquable (la fenêtre « ? » dit pourquoi).
   const entete = ({ cle, x, formes, place, etat, libelle, titre, activer }) => {
-    const texte = formes.find(f => largeurTitre(f) + 12 + INFO <= place) || formes[formes.length - 1];
-    const w = largeurTitre(texte) + 12, grise = etat === 'grise', enfonce = etat === 'enfonce';
-    const clavier = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!grise) activer(); } };
-    entetes.push({ x, el: html`<g key=${cle} class=${'hf-entete-col ' + etat} data-entete=${cle} role="button" tabindex=${grise ? '-1' : '0'}
-        aria-disabled=${grise ? 'true' : 'false'} aria-pressed=${enfonce ? 'true' : 'false'} aria-label=${libelle}
-        onClick=${grise ? null : activer} onKeyDown=${clavier} style=${{ cursor: grise ? 'default' : 'pointer' }}>
+    const grise = etat === 'grise', enfonce = etat === 'enfonce';
+    const chevron = grise ? '' : enfonce ? ' \u2304' : ' \u203a';
+    const texte = (formes.find(f => largeurTitre(f + chevron) + 12 + INFO <= place) || formes[formes.length - 1]) + chevron;
+    const w = largeurTitre(texte) + 12;
+    if (grise) {
+      entetes.push({ x, el: html`<g key=${cle} class=${'hf-entete-col ' + etat} data-entete=${cle}>
+        <title>${titre}</title>
+        <text x=${x} y=${13 * F} font-size=${10.5 * F} font-weight="700" letter-spacing="0.1em" font-family=${POLICE} fill=${P.muted}>${texte}</text>
+      </g>` });
+      return x - 6 + w;
+    }
+    const clavier = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activer(); } };
+    entetes.push({ x, el: html`<g key=${cle} class=${'hf-entete-col ' + etat} data-entete=${cle} role="button" tabindex="0"
+        aria-pressed=${enfonce ? 'true' : 'false'} aria-label=${libelle}
+        onClick=${activer} onKeyDown=${clavier} style=${{ cursor: 'pointer' }}>
       <title>${titre}</title>
       <rect x=${x - 6} y="0" width=${w} height=${padY - 2} fill="transparent" />
-      <rect data-entete-fond="" x=${x - 6} y="1" width=${w} height=${17 * F} rx=${8.5 * F} fill=${enfonce ? P.accent : grise ? 'none' : P.bg}
-        stroke=${grise ? 'none' : P.accent} stroke-width="1.2" />
-      <text x=${x} y=${13 * F} font-size=${10.5 * F} font-weight="700" letter-spacing="0.1em" font-family=${POLICE}
-        fill=${enfonce ? P.surAccent : grise ? P.muted : P.accent} opacity=${grise ? 0.5 : 1}>${texte}</text>
+      <rect data-entete-fond="" x=${x - 6} y="1" width=${w} height=${17 * F} rx=${8.5 * F} fill=${enfonce ? P.accent : P.bg} stroke=${P.accent} stroke-width="1.2" />
+      <text x=${x} y=${13 * F} font-size=${10.5 * F} font-weight="700" letter-spacing="0.1em" font-family=${POLICE} fill=${enfonce ? P.surAccent : P.accent}>${texte}</text>
     </g>` });
+    if (enfonce) {
+      const xm = x - 6 + w + 1 + 20 * F;
+      entetes.push({ x: xm, el: html`<text key=${'active' + cle} data-active=${cle} x=${xm + 2} y=${13 * F} font-size=${10 * F} font-weight="600" font-style="italic" fill=${P.muted} font-family=${POLICE} aria-hidden="true">activé</text>` });
+    }
     return x - 6 + w;
   };
   // « Modes de rémunération », entre les financeurs et les offreurs (hors ONDAM)

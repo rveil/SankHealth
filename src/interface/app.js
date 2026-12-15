@@ -1,7 +1,7 @@
 // Application : état, interactions (pointeurs, molette, clavier), navigation
 // par zoom, couleurs, et assemblage des parties de la page : en-tête et
 // bandeau (entete.js), barre d'outils et « Partager » (outils.js,
-// partager.js), volets (volets.js), zone du diagramme (zone-diagramme.js),
+// partager.js), filtres (filtres-barre.js), zone du diagramme (zone-diagramme.js),
 // pied (pied.js), fenêtres. L'adresse et l'historique (adresse.js), la pile
 // de navigation (pile.js) et les transitions (transitions.js) ont leur module.
 //
@@ -24,7 +24,6 @@ import { contenuFiche, dePerimetre } from './fiche.js';
 import { Limites } from './limites.js';
 import { FenetreIndicateur } from './indicateur.js';
 import { tuileDuPanneau } from '../contexte.js';
-import { TableauFlux } from './tableau.js';
 import { Explorer } from './explorer.js';
 import { Repere, quitterLecture, avancer, lectureCourante, etapeDeLaDemo, fenetreFlottante, ouverturesDeLEtat, FenetreParcours } from './parcours.js';
 import { FenetreVideo } from './video.js';
@@ -72,7 +71,7 @@ export class App extends Component {
       Wc: 1400, Hc: 720, marge: 24,
       ...adresse,
       hoverNode: null,
-      filtresOuverts: false, menuPartager: false, ficheDepliee: false, ...ouverturesDeLEtat(props.donnees, adresse), legendeOuverte: false, presentation: false, exportEnCours: false, lienCopie: null, codeCopie: null, impression: null,
+      filtresOuverts: false, reglagesOuverts: false, menuPartager: false, ficheDepliee: false, ...ouverturesDeLEtat(props.donnees, adresse), legendeOuverte: false, presentation: false, exportEnCours: false, lienCopie: null, codeCopie: null, impression: null,
       z: 1, px: 0, py: 0, yOver: {},
     };
     this.importations = {};
@@ -573,7 +572,11 @@ export class App extends Component {
     if (bouton && (!a || a === document.body || !a.isConnected || a.closest('.hf-menu-liste'))) bouton.focus();
   });
   // Fermer une fenêtre (tableau, limites, aide, « Explorer ») garde la vue.
-  fermer = () => this.setState({ panneau: null });
+  // le tableau des flux (dans le cadre du diagramme) rend le focus à la bascule « Diagramme »
+  fermer = () => {
+    const tableau = this.state.panneau === 'tableau';
+    this.setState({ panneau: null }, () => { if (tableau) { const b = document.querySelector('.hf-vue-bouton[data-vue="diagramme"]'); if (b) b.focus(); } });
+  };
 
   // ---- Mode présentation ----
   basculerPresentation = (actif = !this.state.presentation) => {
@@ -784,7 +787,6 @@ export class App extends Component {
       ${!S.integre && S.panneau === 'limites' ? html`<${Limites} textes=${D.textes} fermer=${this.fermer} />` : null}
       ${!S.integre && tuileDuPanneau(S.panneau) ? html`<${FenetreIndicateur} app=${this} fermer=${this.fermer} />` : null}
       ${!S.integre && S.panneau === 'aide' ? html`<${Aide} textes=${D.textes} fermer=${this.fermer} />` : null}
-      ${!S.integre && S.panneau === 'tableau' ? html`<${TableauFlux} app=${this} fermer=${this.fermer} />` : null}
       ${!S.integre && S.panneau === 'explorer' ? html`<${Explorer} app=${this} fermer=${this.fermer} onglet=${S.ongletExplorer} />` : null}
       ${!S.integre && S.panneau === 'parcours' ? html`<${FenetreParcours} app=${this} fermer=${this.fermer} />` : null}
       ${!S.integre && S.panneau === 'video' ? html`<${FenetreVideo} fermer=${this.fermer} />` : null}

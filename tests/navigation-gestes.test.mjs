@@ -204,8 +204,8 @@ test('navigation : gestes de la pile (croix, Retour, bascule, clic dans le vide,
       assert.equal(p().get('entite'), 'agg_es_pub', 'Échap ferme la fenêtre d’abord, sans remonter');
       // clic dans le panneau et sur un bouton de la barre d'outils
       await panneau.locator('.texte').first().click();
-      await page.getByRole('button', { name: 'Tableau des flux' }).click();
-      await page.getByRole('dialog').waitFor();
+      await page.locator('.hf-vue-bouton[data-vue="tableau"]').click();
+      await page.locator('#hf-tableau-vue').waitFor();
       await page.keyboard.press('Escape');
       assert.equal(p().get('entite'), 'agg_es_pub');
       await dessinAJour(page);

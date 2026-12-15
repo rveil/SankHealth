@@ -57,10 +57,14 @@ try {
     await page.keyboard.press('Escape');
     await puce('DCSi').click(); await puce('2021').click(); await capture('dcsi-2021');
     await puce('CSBM').click(); await puce('2023').click();
-    for (const n of ['Financeurs', 'Offreurs de soins', 'Destinations']) await puce(n).click();
+    // titres-bascules des colonnes depuis la version 0.70.0 ; puces « Détails » auparavant
+    const bascules = page.locator('[data-bascule][role="button"]');
+    if (await bascules.count()) for (const cle of ['fin', 'off', 'dest']) await page.locator(`[data-bascule="${cle}"][role="button"]`).click();
+    else for (const n of ['Financeurs', 'Offreurs de soins', 'Destinations']) await puce(n).click();
     await capture('csbm-detaille');
     await puce('Éditorial').click(); await capture('editorial-detaille');
-    await puce('Sobre').click();
+    // retour au style clair : bascule « Éditorial » depuis la version 0.70.0, puce « Sobre » auparavant
+    if (await puce('Sobre').count()) await puce('Sobre').click(); else await puce('Éditorial').click();
     await noeud('dentistes').click(); await capture('fiche-dentistes');
     await page.keyboard.press('Escape');
     // nœud d'écart : présent seulement si un profil d'emploi ne totalise pas 100 %
@@ -118,12 +122,15 @@ try {
     await capture(nom, { pleinePage: true, souris: false });
     if (nom !== 'telephone') continue;
     await siPossible('réglages dépliés', async () => {
-      // « Réglages et filtres » avant la version 0.8.0, puis deux volets : « Affichage » et « Filtres »
-      await page.getByRole('button', { name: /^(Réglages et filtres|Affichage)/ }).tap({ timeout: 2000 });
+      // « Réglages et filtres » avant la version 0.8.0, puis deux volets : « Affichage » et « Filtres » ;
+      // depuis la version 0.70.0, la seule barre des filtres, repliée au téléphone
+      const affichage = page.getByRole('button', { name: /^(Réglages et filtres|Affichage)/ });
+      const avecAffichage = await affichage.count();
+      if (avecAffichage) await affichage.tap({ timeout: 2000 });
       const filtres = page.getByRole('button', { name: /^Filtres/ });
       if (await filtres.count()) await filtres.tap();
       await capture('telephone-reglages', { pleinePage: true, souris: false });
-      await page.getByRole('button', { name: /^(Réglages et filtres|Affichage)/ }).tap();
+      if (avecAffichage) await affichage.tap();
       if (await filtres.count()) await filtres.tap();
     });
     const noeud = page.locator('[data-noeud="agg_es_pub"]');

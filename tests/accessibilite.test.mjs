@@ -78,10 +78,11 @@ test('accessibilité : axe-core (WCAG 2.1 AA) et contrastes du diagramme', { ski
         await page.locator('.hf-panneau').waitFor({ state: 'detached' });
         await page.keyboard.press('Escape');
         await page.locator('.hf-entite').waitFor({ state: 'detached' });
-        await page.getByRole('button', { name: 'Tableau des flux' }).click();
-        await page.getByRole('dialog').waitFor();
+        await page.locator('.hf-vue-bouton[data-vue="tableau"]').click();
+        await page.locator('#hf-tableau-vue').waitFor();
         assert.deepEqual(await axe(page), [], 'tableau des flux');
         await page.keyboard.press('Escape');
+        await page.locator('#hf-tableau-vue').waitFor({ state: 'detached' });
         await page.getByRole('button', { name: /^Prototype/ }).click();
         await page.getByRole('dialog').waitFor();
         assert.deepEqual(await axe(page), [], 'limites');
@@ -108,7 +109,7 @@ test('accessibilité : axe-core (WCAG 2.1 AA) et contrastes du diagramme', { ski
         await page.mouse.move(2, 2);
         await page.waitForTimeout(300);
         assert.deepEqual(await axe(page), [], 'vue filtrée, centrée, comparée');
-        await page.getByRole('button', { name: /Réinitialiser/ }).click();
+        await page.getByRole('button', { name: 'Tout réinitialiser', exact: true }).click();
         // zoom sur une famille, puis sur un type (niveau 2) : bandeau unique,
         // fil d'Ariane, sélecteur « Décomposer », panneau de la fiche
         await page.locator('[data-noeud="agg_es_pub"]').click();
@@ -127,7 +128,7 @@ test('accessibilité : axe-core (WCAG 2.1 AA) et contrastes du diagramme', { ski
         await page.locator('#hf-fiche-titre', { hasText: /moins de 20/ }).waitFor();
         assert.deepEqual(await axe(page), [], 'fiche d’un membre de niveau 2');
         await page.keyboard.press('Escape');
-        await page.getByRole('button', { name: /Réinitialiser/ }).click();
+        await page.getByRole('button', { name: 'Tout réinitialiser', exact: true }).click();
         // choix des parcours thématiques ; démo : carte d'étape ; question d'« Explorer » : carte de lecture
         await page.getByRole('button', { name: 'Thématiques', exact: true }).click();
         await page.getByRole('dialog').waitFor();
@@ -151,7 +152,7 @@ test('accessibilité : axe-core (WCAG 2.1 AA) et contrastes du diagramme', { ski
         await page.waitForTimeout(300);
         assert.deepEqual(await axe(page), [], 'carte de question');
         await page.getByRole('button', { name: 'Fermer la question' }).click();
-        await page.getByRole('button', { name: /Réinitialiser/ }).click();
+        await page.getByRole('button', { name: 'Tout réinitialiser', exact: true }).click();
         // menu « Partager », légende dépliée, fenêtre d'aide
         await page.getByRole('button', { name: 'Partager', exact: true }).click();
         await page.getByRole('button', { name: /Légende et sources/ }).click();
@@ -186,12 +187,15 @@ test('accessibilité : axe-core (WCAG 2.1 AA) et contrastes du diagramme', { ski
         await mesurer('menus des filtres actifs', page.locator('.hf-filtre-menu.actif .hf-filtre-bouton'));
         await mesurer('croix des filtres', page.locator('.hf-filtre-retirer'));
         await couleurs(page, 'amont');
-        await mesurer('couleur choisie', page.locator('.hf-segment[aria-checked="true"], .hf-bascule-style[aria-pressed="true"]'));
+        await mesurer('vue choisie', page.locator('.hf-vue-bouton[aria-pressed="true"]'));
+        await page.locator('[data-filtre="flux"] .hf-filtre-bouton').click();
+        assert.deepEqual(await axe(page), [], 'menu « Flux » ouvert');
+        await page.keyboard.press('Escape');
         await page.locator('[data-filtre="fin"] .hf-filtre-bouton').click();
         assert.deepEqual(await axe(page), [], 'menu de filtre ouvert');
         await mesurer('option du menu', page.locator('.hf-filtre-option[aria-selected="true"], .hf-filtre-option.actif'));
         await page.keyboard.press('Escape');
-        await page.getByRole('button', { name: /Réinitialiser/ }).click();
+        await page.getByRole('button', { name: 'Tout réinitialiser', exact: true }).click();
         assert.deepEqual(fautes, []);
       });
     }

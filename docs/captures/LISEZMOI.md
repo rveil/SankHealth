@@ -85,7 +85,7 @@ Dossier `demo/`, produit par `node outils/captures-demo.mjs` (refait en version 
 | Capture | Ce qu'elle montre |
 |---|---|
 | `demo-1-vue-ensemble` à `demo-8-partager` | Les huit étapes de la démo générale : vue d'ensemble, qui paie (zoom sur la Sécurité sociale), qui est payé et où va l'argent, zoom sur les médecins libéraux, l'ONDAM et ses écarts, la vue Pathologies, comparaison d'années, « Partager » et pages de vérification. Halo sur la commande de l'étape. |
-| `halo-affichage-editorial` | Halo et flèche « À essayer » sur une puce du volet « Affichage », style éditorial. |
+| `halo-affichage-editorial` | Halo et flèche « À essayer » sur le bouton « Amont » de la barre des couleurs (volet « Affichage » jusqu'à la version 0.69.0), style éditorial. |
 | `halo-mouvement-reduit` | Mouvement réduit : halo fixe, sans animation. |
 | `parcours-choix` | Fenêtre « Thématiques » (version 0.69.0) : les six parcours thématiques ; la démo générale a son bouton, « Démo ». |
 | `parcours-ondam-etape-3`, `parcours-medecins-secteurs`, `parcours-hopital-modes`, `parcours-pathologies-etape-2`, `parcours-destinations-prelevements`, `parcours-fonctionnalites-evolution` | Une étape de chaque parcours : soins de ville de l'ONDAM, médecins par secteur conventionnel, CHU et CHR par mode de financement, pathologies les plus coûteuses, prélèvements obligatoires détaillés, croissance annuelle moyenne dans la fiche (halo). |
@@ -115,7 +115,7 @@ Dossier `zoom/`, produit par `node outils/captures-zoom.mjs` (échelle 2, mouvem
 | `13-colonnes-fixes` | Vue d'ensemble (version 0.23.0) : cinq colonnes à égale distance, modes et intermédiaires non affichés sous leur en-tête grisé. |
 | `14-entetes-selection` | Pharmacies sélectionnées hors zoom : les deux en-têtes actifs, infobulle « Zoomer sur « Pharmacies / médicaments » avec ses intermédiaires » (`?entite=agg_pharma`). |
 | `15-intermediaires-financeur` | Zoom sur la Sécurité sociale avec ses intermédiaires, placés hors des flux directs des offreurs aux destinations. |
-| `16-montants-millions` | Filtre « Sages-femmes » : montants inférieurs à 1 Md€ en millions d'euros (`?profession=sages_femmes`). |
+| `16-montants-millions` | Filtre des offreurs « Sages-femmes » : montants inférieurs à 1 Md€ en millions d'euros (`?offreur=sage_femmes` ; ancienne adresse `?profession=sages_femmes`). |
 | `17-fenetre-offreurs` | Fenêtre du bouton « i » des offreurs de soins (version 0.24.0) : arborescence famille › type › détail, nombre de niveaux, pastilles (`?panneau=colonne-offreurs`). |
 | `18-fenetre-modes` | Fenêtre du bouton « i » des modes de rémunération : offreurs qui en ont, nombre de modes (`?panneau=colonne-modes`). |
 

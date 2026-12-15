@@ -9,16 +9,17 @@
 // Volets et menus : identifiant → champ de l'état de l'application. La fiche
 // est dépliée (tablette et téléphone, où elle est sinon repliée en bas)
 // quand la commande s'y trouve.
-// Version 0.70.0 : plus de volet « Affichage » ; la barre des filtres n'est
-// repliée qu'au téléphone (« Filtres (n) »).
-export const OUVERTURES = { filtres: 'filtresOuverts', partager: 'menuPartager', fiche: 'ficheDepliee' };
+// Version 0.70.0 : plus de volet « Affichage » ; au téléphone seulement, la
+// section « Filtrer » est repliée derrière « Filtres (n) », les sections
+// « Couleurs » et « Autres » derrière « Réglages ».
+export const OUVERTURES = { filtres: 'filtresOuverts', reglages: 'reglagesOuverts', partager: 'menuPartager', fiche: 'ficheDepliee' };
 // Le menu « Partager » s'ouvre sur la carte de lecture : la démo ne l'ouvre pas, elle désigne son bouton.
 
 export const REPERES = {
   annees: { sel: '.hf-annees .hf-puces' },
-  // barre des couleurs, en haut à droite du dessin (version 0.70.0)
-  'couleur-amont': { sel: '.hf-segment[data-couleur="amont"]' },
-  'couleur-aval': { sel: '.hf-segment[data-couleur="aval"]' },
+  // menu « Flux » de la section « Couleurs » (version 0.70.0)
+  'couleur-amont': { sel: '[data-filtre="flux"] .hf-filtre-bouton', ouvre: 'reglages' },
+  'couleur-aval': { sel: '[data-filtre="flux"] .hf-filtre-bouton', ouvre: 'reglages' },
   // menus des filtres (version 0.70.0), repliés au téléphone
   'filtre-financeurs': { sel: '[data-filtre="fin"] .hf-filtre-bouton', ouvre: 'filtres' },
   'filtre-offreurs': { sel: '[data-filtre="off"] .hf-filtre-bouton', ouvre: 'filtres' },
@@ -35,13 +36,14 @@ export const REPERES = {
   // le bandeau entier : sur un écran étroit, le montant passe sous le fil d'Ariane
   ariane: { sel: '.hf-entite' },
   comparer: { sel: '#hf-comparer' },
-  partager: { sel: '.hf-menu-bouton' },
+  partager: { sel: '.hf-menu-bouton', ouvre: 'reglages' },
   // parcours des fonctionnalités (version 0.56.0)
   'explorer-bouton': { sel: '.hf-explorer-bouton' },
   'demo-bouton': { sel: '.hf-demo-bouton' },
   'thematiques-bouton': { sel: '.hf-thematiques-bouton' },
   croissance: { sel: '.hf-panneau [data-bloc="croissance"] .hf-periode', ouvre: 'fiche' },
-  tableau: { dans: '.hf-outils', bouton: 'Tableau des flux' },
+  // bascule « Diagramme | Tableau », au-dessus du dessin (version 0.70.0)
+  tableau: { sel: '.hf-vue-bouton[data-vue="tableau"]' },
   'info-reste': { sel: '[data-tuile="reste_a_charge"]' },
 };
 

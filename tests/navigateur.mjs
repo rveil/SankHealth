@@ -23,15 +23,16 @@ export async function demarrer(t) {
   };
 }
 
-// Version 0.70.0 : plus de volet « Affichage » ; la barre des filtres n'est
-// repliée qu'au téléphone (« Filtres (n) »). Les tests qui manipulent les
+// Version 0.70.0 : plus de volet « Affichage » ; au téléphone, « Filtres (n) »
+// et « Réglages » ouvrent les sections de la barre d'outils. Les tests qui manipulent les
 // filtres la déplient à chaque chargement de page (script d'initialisation) ;
 // l'état replié a ses propres tests (option volet: 'replie').
 export const DEPLIER_VOLET = () => {
+  // au téléphone : « Filtres (n) » et « Réglages » ouverts
   const deplier = () => {
-    const b = document.querySelector('.hf-filtres-bascule[aria-expanded="false"]');
-    if (b && b.offsetParent) { b.click(); return true; }
-    return !!document.querySelector('.hf-filtres-bascule');
+    const bs = [...document.querySelectorAll('.hf-bascule-panneau[aria-expanded="false"]')].filter(b => b.offsetParent);
+    bs.forEach(b => b.click());
+    return !!document.querySelector('.hf-bascule-panneau');
   };
   const obs = new MutationObserver(() => { if (deplier()) obs.disconnect(); });
   obs.observe(document, { childList: true, subtree: true });
@@ -43,12 +44,18 @@ export async function filtrer(page, cle, id) {
   await page.locator(`[data-filtre="${cle}"] .hf-filtre-bouton`).click();
   await page.locator(`[data-filtre="${cle}"] [role="option"][data-option="${id}"]`).click();
 }
-// Couleurs des flux (« neutre », « amont », « aval ») et style (« sobre », « editorial »).
-export const couleurs = (page, mode) => page.locator(`.hf-segment[data-couleur="${mode}"]`).click();
-export async function style(page, nom) {
-  const b = page.locator('.hf-bascule-style');
-  if ((await b.getAttribute('aria-pressed') === 'true') !== (nom === 'editorial')) await b.click();
+// Couleurs des flux (« neutre », « amont », « aval ») : menu « Flux » ; style (« sobre », « editorial ») :
+// bouton « Style », qui bascule à chaque clic (version 0.70.0).
+export async function couleurs(page, mode) {
+  await page.locator('[data-filtre="flux"] .hf-filtre-bouton').click();
+  await page.locator(`[data-filtre="flux"] [role="option"][data-option="${mode}"]`).click();
 }
+export async function style(page, nom) {
+  const b = page.locator('.hf-style-bouton');
+  if ((await b.getAttribute('data-style-bouton')) !== nom) await b.click();
+}
+// Bascule « Diagramme | Tableau », au-dessus du dessin.
+export const vueTableau = (page, tableau = true) => page.locator(`.hf-vue-bouton[data-vue="${tableau ? 'tableau' : 'diagramme'}"]`).click();
 // Bascule du titre d'une colonne (« fin », « off », « dest »).
 export const basculer = (page, cle) => page.locator(`[data-bascule="${cle}"][role="button"]`).click();
 

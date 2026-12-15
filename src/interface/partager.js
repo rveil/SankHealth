@@ -7,7 +7,7 @@ import { html } from './html.js';
 import { svgAutonome, pngDepuisSvg, telecharger } from './export-image.js';
 import { construireClasseur } from './export-classeur.js';
 import { adresseVue } from './adresse.js';
-import { DETAILS, modesCouleur } from './volets.js';
+import { modesCouleur } from './volets.js';
 import { fmt, dateLongue } from '../format.js';
 import { construireCsv } from '../export-csv.js';
 import { feuillesClasseur, construireJson } from '../export-donnees.js';
@@ -26,7 +26,8 @@ export async function copierLien(app) {
 }
 
 function nomFichier(app, ext) {
-  const S = app.state, suffixe = [S.activeFin, S.perimetre === 'csbm' && S.activeGroup, S.profession, S.isoler && S.entite, S.isoler && S.detailler && 'detail'].filter(Boolean).join('-');
+  const S = app.state, f = app.vue ? app.vue.filtres : {};
+  const suffixe = [f.financeur, f.offreur, f.destination, S.isoler && S.entite, S.isoler && S.detailler && 'detail'].filter(Boolean).join('-');
   return `sankhealth-${S.perimetre}-${app.anneeVue()}${suffixe ? '-' + suffixe : ''}.${ext}`;
 }
 // Filtres actifs de la vue, en clair (vide hors vue filtrée).
@@ -49,15 +50,19 @@ export function descriptionVue(app) {
 // Réglages de la vue pour l'onglet « Lisez-moi » du classeur.
 function reglagesLisibles(app) {
   const S = app.state, M = app.props.modele;
-  const details = DETAILS.filter(([k]) => S.detail[k]).map(([, l]) => l.toLowerCase());
+  // colonnes détaillées d'un niveau (titres-bascules, version 0.70.0)
+  const b = app.basculesColonnes ? app.basculesColonnes() : null;
+  const noms = { fin: 'financeurs', off: S.perimetre === 'csbm' ? 'offreurs de soins' : 'postes', dest: 'destinations' };
+  const details = b ? Object.keys(noms).filter(k => b[k] && b[k].detaille).map(k => noms[k]) : [];
   const mode = modesCouleur(S.perimetre).find(m => m.id === S.colorMode);
-  const lignes = [['Niveau de détail', details.length ? 'détaillé : ' + details.join(', ') : 'agrégé'], ['Couleurs', app.comparaison ? `croissance comparée à celle du total depuis ${app.comparaison.annee} (${legendeTexte(app.habillageEcart())})` : mode ? mode.desc : S.colorMode]];
+  const lignes = [['Niveau de détail', details.length ? 'détaillé d’un niveau : ' + details.join(', ') : 'niveau de la vue'], ['Couleurs', app.comparaison ? `croissance comparée à celle du total depuis ${app.comparaison.annee} (${legendeTexte(app.habillageEcart())})` : mode ? mode.desc : S.colorMode]];
   if (S.entite) {
     const n = (app.graph && app.graph.nodes[S.entite]) || (app.vue && app.vue.entite);
     lignes.push([S.isoler ? 'Zoom sur' : 'Bloc sélectionné', n ? n.label : S.entite]);
   }
   if (app.vue && app.vue.opts && app.vue.opts.secteurs) lignes.push(['Médecins par secteur conventionnel', 'oui : secteur 1, secteur 2 Optam, secteur 2 hors Optam (ventilation estimée)']);
-  if (S.profession) { const pr = M.PROFESSIONS.find(x => x.id === S.profession); lignes.push(['Profession', pr ? pr.label : S.profession]); }
+  const f = app.vue ? app.vue.filtres : null;
+  if (f && (f.financeur || f.offreur || f.destination)) lignes.push(['Filtres', libelleFiltres(M, { ...f, entite: null })]);
   return lignes;
 }
 export function exporterCsv(app) {

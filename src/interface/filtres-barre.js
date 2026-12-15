@@ -1,9 +1,10 @@
-// Barre des filtres (version 0.70.0) : un menu par colonne (« Financeurs »,
-// « Offreurs de soins » ou « Postes », « Destinations »), qui propose
-// l'arborescence complète de la colonne (src/arborescences.js, mêmes arbres que
-// les fenêtres « i » et « Explorer ») ; on choisit un nœud, à n'importe quel
-// niveau, ou « Tous ». Toujours visible sur ordinateur et tablette ; au
-// téléphone, repliée derrière « Filtres (n) ».
+// Filtres (version 0.70.0) : un menu par colonne (« Financeurs », « Offreurs
+// de soins » ou « Postes », « Destinations »), qui propose l'arborescence
+// complète de la colonne (src/arborescences.js, mêmes arbres que les fenêtres
+// « i » et « Explorer ») ; on choisit un nœud, à n'importe quel niveau, ou
+// « Tous ». Section « Filtrer » de la barre d'outils, toujours visible sur
+// ordinateur et tablette ; au téléphone, repliée derrière « Filtres (n) ».
+// Le même menu sert au choix des couleurs des flux (src/interface/reglages-dessin.js).
 //
 // Menu : bouton qui ouvre une liste d'options (role="listbox"), arborescence
 // indentée ; flèches, Origine, Fin, Entrée, Échap, recherche par frappe (les
@@ -69,7 +70,8 @@ export class MenuFiltre extends Component {
     this.setState({ ouvert: false });
     if (rendreFocus && this.refBouton) this.refBouton.focus();
   };
-  options() { return optionsDuFiltre(this.props.app.props.modele, this.props.app.state, this.props.cle); }
+  // options : celles du menu (prop « options », menu « Flux » des couleurs), sinon l'arborescence de la colonne
+  options() { return this.props.options || optionsDuFiltre(this.props.app.props.modele, this.props.app.state, this.props.cle); }
   choisir = o => { this.fermer(); this.props.choisir(o.id || null); };
   clavier = e => {
     // les touches du menu ne servent pas aux raccourcis de la page (« p », « / », flèches de la démo)
@@ -97,20 +99,20 @@ export class MenuFiltre extends Component {
       }
     }
   };
-  render({ app, cle, valeur, titre, inactif, raison }) {
+  render({ app, cle, valeur, titre, inactif, raison, options, retirable = true, aide }) {
     const id = 'hf-filtre-' + cle;
     const opts = this.state.ouvert ? this.options() : null;
-    const choisi = valeur ? libelleNoeudFiltre(app.props.modele, valeur) : 'Tous';
+    const choisi = options ? (options.find(o => o.id === (valeur || '')) || options[0]).libelle : valeur ? libelleNoeudFiltre(app.props.modele, valeur) : 'Tous';
     let groupe = null;
-    return html`<div class=${'hf-filtre-menu' + (valeur ? ' actif' : '')} data-filtre=${cle} ref=${r => { this.racine = r; }}>
+    return html`<div class=${'hf-filtre-menu' + (valeur && retirable ? ' actif' : '')} data-filtre=${cle} ref=${r => { this.racine = r; }}>
       <button type="button" class="hf-outil hf-filtre-bouton" id=${id + '-bouton'} ref=${r => { this.refBouton = r; }}
         aria-haspopup="listbox" aria-expanded=${this.state.ouvert ? 'true' : 'false'} aria-controls=${id + '-liste'}
-        disabled=${!!inactif} title=${inactif ? raison : `Filtrer : ${titre}`}
+        disabled=${!!inactif} title=${inactif ? raison : aide || `Filtrer : ${titre}`}
         onClick=${() => (this.state.ouvert ? this.fermer() : this.ouvrir())}>
         <span class="hf-filtre-titre">${titre}</span><span class="hf-invisible"> : </span>
         <span class="hf-filtre-valeur">${inactif ? '—' : choisi}</span> <span aria-hidden="true">▾</span>
       </button>
-      ${valeur && !inactif ? html`<button type="button" class="hf-filtre-retirer" aria-label=${`Retirer le filtre ${titre} : ${choisi}`} title="Retirer ce filtre"
+      ${valeur && !inactif && retirable ? html`<button type="button" class="hf-filtre-retirer" aria-label=${`Retirer le filtre ${titre} : ${choisi}`} title="Retirer ce filtre"
         onClick=${() => this.props.choisir(null)}>×</button>` : null}
       ${opts ? html`<ul class="hf-filtre-liste" id=${id + '-liste'} role="listbox" tabindex="0" aria-label=${titre}
           aria-activedescendant=${`${id}-o${this.state.actif}`} ref=${r => { this.refListe = r; }} onKeyDown=${this.clavier}>
@@ -130,25 +132,26 @@ export class MenuFiltre extends Component {
   }
 }
 
-// Barre des filtres. n : nombre de filtres actifs (bouton du téléphone).
-export function BarreFiltres({ app, filtres }) {
+// Section « Filtrer » de la barre d'outils (version 0.70.0) : trois menus et
+// « Retirer les filtres » dès qu'un filtre est actif. Au téléphone, repliée
+// derrière « Filtres (n) » (bouton de la barre d'outils, src/interface/outils.js).
+export function nombreDeFiltres(filtres) {
+  return filtres ? [filtres.financeur, filtres.offreur, filtres.destination].filter(Boolean).length : 0;
+}
+export function SectionFiltrer({ app, filtres }) {
   const S = app.state;
   const pathos = S.perimetre === 'pathologies';
   const valeurs = { fin: filtres && filtres.financeur, off: filtres && filtres.offreur, dest: filtres && filtres.destination };
-  const n = Object.values(valeurs).filter(Boolean).length;
+  const n = nombreDeFiltres(filtres);
   const raisons = {
     fin: S.perimetre === 'ondam' ? 'Sans objet en ONDAM : un seul financeur, l’Assurance Maladie' : 'Sans objet dans ce périmètre',
     off: 'Sans objet dans ce périmètre', dest: 'Les destinations ne sont décrites que pour la CSBM',
   };
-  return html`<div class=${'hf-filtres-barre' + (S.filtresOuverts ? ' ouverte' : '')} data-filtres="">
-    <button type="button" class="hf-outil hf-filtres-bascule" aria-expanded=${S.filtresOuverts ? 'true' : 'false'} aria-controls="hf-filtres"
-      onClick=${() => app.setState({ filtresOuverts: !S.filtresOuverts })}>Filtres${n ? ` (${n})` : ''}<span class="hf-invisible">${n ? ` : ${n} filtre${n > 1 ? 's' : ''} actif${n > 1 ? 's' : ''}` : ''}</span> <span aria-hidden="true">${S.filtresOuverts ? '▴' : '▾'}</span></button>
-    <div class="hf-filtres" id="hf-filtres" role="group" aria-label="Filtres">
-      ${pathos ? html`<span class="hf-filtres-note">Pas de filtre dans la vue « Pathologies » : zoomez sur un bloc.</span>`
-        : html`<span class="hf-filtres-libelle" aria-hidden="true">Filtrer</span>
-        ${COLONNES_NIVEAUX.map(c => html`<${MenuFiltre} key=${c.cle} app=${app} cle=${c.cle} valeur=${valeurs[c.cle]} titre=${titreFiltre(c.cle, S.perimetre)}
+  return html`<div class=${'hf-outils-section hf-section-filtrer' + (S.filtresOuverts ? ' ouverte' : '')} id="hf-filtres" role="group" aria-labelledby="hf-titre-filtrer">
+    <span class="hf-section-titre" id="hf-titre-filtrer">Filtrer</span>
+    ${pathos ? html`<span class="hf-filtres-note">Pas de filtre dans la vue « Pathologies » : zoomez sur un bloc.</span>`
+      : html`${COLONNES_NIVEAUX.map(c => html`<${MenuFiltre} key=${c.cle} app=${app} cle=${c.cle} valeur=${valeurs[c.cle]} titre=${titreFiltre(c.cle, S.perimetre)}
           inactif=${!filtrePossible(S.perimetre, c.cle)} raison=${raisons[c.cle]} choisir=${id => app.filtrer(c.cle, { [CHAMP_FILTRE[c.cle]]: id })} />`)}
-        ${n > 1 ? html`<button type="button" class="hf-reinitialiser hf-filtres-retirer" onClick=${() => app.setState({ activeFin: null, activeOff: null, activeGroup: null, hoverNode: null })}>Retirer les filtres</button>` : null}`}
-    </div>
+        ${n ? html`<button type="button" class="hf-outil hf-filtres-retirer" onClick=${() => app.setState({ activeFin: null, activeOff: null, activeGroup: null, hoverNode: null })}>Retirer les filtres</button>` : null}`}
   </div>`;
 }

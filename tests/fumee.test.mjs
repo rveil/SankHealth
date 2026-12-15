@@ -110,7 +110,7 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
       const menu = cle => page.locator(`[data-filtre="${cle}"] .hf-filtre-bouton`);
       assert.ok(await menu('fin').isDisabled(), 'filtre financeur inactif en ONDAM');
       assert.ok(!(await menu('off').isDisabled()), 'filtre des postes actif en ONDAM');
-      assert.equal(await page.locator('[data-bascule="off"][role="button"]').getAttribute('aria-disabled'), 'true', 'détail inactif en ONDAM');
+      assert.equal(await page.locator('[data-bascule="off"][role="button"]').count(), 0, 'détail sans objet en ONDAM : titre simple');
       assert.match(await page.locator('.hf-diagramme').textContent(), /Régimes obligatoires d’assurance maladie/, 'financeur de la vue ONDAM');
       assert.match(await page.locator('.hf-bandeau').textContent(), new RegExp(md(AG[DEF].ondam.valeur).source + ' en ' + DEF), 'ONDAM de l’année dans le bandeau');
       await puce('2024').click();
@@ -200,7 +200,7 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
     await t.test('réinitialiser (sauf année et style)', async () => {
       await puce('2022').click(); await style(page, 'editorial'); await couleurs(page, 'amont');
       await basculer(page, 'off'); await filtrer(page, 'fin', 'amc'); await puce('DCSi').click();
-      await page.getByRole('button', { name: /Réinitialiser/ }).click();
+      await page.getByRole('button', { name: 'Tout réinitialiser', exact: true }).click();
       const coche = async sel => (await page.locator(sel).getAttribute('aria-checked') || await page.locator(sel).getAttribute('aria-pressed')) === 'true';
       assert.ok(await enfonce('CSBM') && await coche('.hf-segment[data-couleur="neutre"]') && !(await coche('[data-bascule="off"][role="button"]')));
       assert.ok(await enfonce('2022') && await coche('.hf-bascule-style'));
@@ -290,7 +290,7 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
       assert.equal(await zoomAtteint(4), 4);
       for (let i = 0; i < 40; i++) await page.mouse.wheel(0, 100);
       assert.equal(await zoomAtteint(0.4), 0.4);
-      await page.getByRole('button', { name: /Réinitialiser/ }).click();
+      await page.getByRole('button', { name: 'Tout réinitialiser', exact: true }).click();
       assert.equal((await transformation()).z, 1);
     });
 
@@ -306,7 +306,7 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
       // un peu plus depuis la ligne « part du PIB · par habitant » du bandeau, 0.47.0)
       const k = await page.evaluate(() => { const s = document.querySelector('.hf-diagramme svg'); return s.viewBox.baseVal.width / s.getBoundingClientRect().width; });
       assert.ok(Math.abs(px - 100 * k) < 1 && Math.abs(py - 50 * k) < 1, `translation ${px}, ${py} (échelle ${k})`);
-      await page.getByRole('button', { name: /Réinitialiser/ }).click();
+      await page.getByRole('button', { name: 'Tout réinitialiser', exact: true }).click();
     });
 
     await t.test('glisser un nœud : déplacement vertical, sans ouvrir la fiche', async () => {
@@ -321,7 +321,7 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
       assert.ok(Math.abs(y1 - y0 - 60) < 2, `y ${y0} → ${y1}`);
       assert.equal(await fenetre.count(), 0);
       assert.equal(await panneau.count(), 0);
-      await page.getByRole('button', { name: /Réinitialiser/ }).click();
+      await page.getByRole('button', { name: 'Tout réinitialiser', exact: true }).click();
     });
 
     await t.test('fiche d’une destination estimée (fourchette) et panneau « Limites »', async () => {

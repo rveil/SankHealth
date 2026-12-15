@@ -313,10 +313,10 @@ test('navigateur : commande, colonne des modes, fiche, téléphone, accessibilit
     });
     await t.test('en-tête « Modes de rémunération » : grisé, puis actif sur un offreur qui en a ; il insère la colonne, l’adresse la porte ; jamais d’office', async () => {
       const entete = page.locator('[data-entete="modes"]');
-      assert.equal(await entete.getAttribute('aria-disabled'), 'true', 'vue d’ensemble : grisé');
+      assert.equal(await entete.getAttribute('role'), null, 'vue d’ensemble : grisé');
       await page.goto(env.adresse + '?entite=mg');
       await page.waitForSelector('[data-noeud]');
-      assert.equal(await entete.getAttribute('aria-disabled'), 'false', 'offreur sélectionné qui a des modes : actif');
+      assert.equal(await entete.getAttribute('role'), 'button', 'offreur sélectionné qui a des modes : actif');
       await page.locator('.hf-panneau').getByRole('button', { name: 'Zoomer' }).click();
       await page.waitForURL(/isoler=1/);
       assert.match(page.url(), /detailler=1/, 'composantes d’office');

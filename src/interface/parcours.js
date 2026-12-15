@@ -56,7 +56,7 @@ export function allerEtape(app, parcours, i) {
 export function lancerLecture(app, p) {
   if (!p) return;
   // volets dans l'état où le lecteur les avait laissés : la lecture les ouvre et les referme, puis les rend
-  if (!app.state.parcours) app.voletsAvantDemo = { filtresOuverts: app.state.filtresOuverts };
+  if (!app.state.parcours) app.voletsAvantDemo = { filtresOuverts: app.state.filtresOuverts, reglagesOuverts: app.state.reglagesOuverts };
   allerEtape(app, p, 0);
 }
 export const lancerDemo = app => lancerLecture(app, lectures(app).find(x => x.id === DEMO));
@@ -78,7 +78,7 @@ export function avancer(app, pas) {
 export function quitterLecture(app) {
   const p = lectureCourante(app);
   const demo = avecReperes(p);
-  app.setState({ parcours: null, etape: 0, ...(!demo ? {} : { panneau: null, menuPartager: false, ...(app.voletsAvantDemo || { filtresOuverts: false }) }) },
+  app.setState({ parcours: null, etape: 0, ...(!demo ? {} : { panneau: null, menuPartager: false, ...(app.voletsAvantDemo || { filtresOuverts: false, reglagesOuverts: false }) }) },
     () => {
       // le bouton qui a lancé la lecture : « Démo » ou « Thématiques » (version 0.69.0)
       const ou = !p || p.type === 'question' ? null : p.type === 'demo' ? '.hf-demo-bouton' : '.hf-thematiques-bouton';

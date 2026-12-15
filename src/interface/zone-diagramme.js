@@ -9,6 +9,7 @@ import { CarteParcours } from './parcours.js';
 import { Courbe } from './courbe.js';
 import { indicesPrix, inflationPeriode } from '../inflation.js';
 import { modesCouleur } from './volets.js';
+import { TableauFlux } from './tableau.js';
 import { retourDeLaFiche } from './pile.js';
 import { fmt, pct, fmtEcart, pctEcart } from '../format.js';
 import { gabarit } from '../donnees.js';
@@ -138,7 +139,13 @@ export function Scene({ app, diagramme, fiche, filtreFiche, ficheRepliee, dePeri
   const zoomSel = !!selId && zoomUtile(M, S, g, selId);
   // annonce aux lecteurs d'écran : le focus reste sur le bloc sélectionné
   const annonce = nSel ? `« ${nSel.label} » sélectionné${zoomSel ? ' ; Entrée à nouveau pour zoomer' : ''}.` : '';
+  const tableau = S.panneau === 'tableau' && !S.integre;
+  const vue = (id, libelle) => html`<button type="button" class="hf-vue-bouton" data-vue=${id} aria-pressed=${(id === 'tableau') === tableau ? 'true' : 'false'}
+    onClick=${() => { if ((id === 'tableau') === tableau) return; app.setState({ panneau: id === 'tableau' ? 'tableau' : null, hoverNode: null }, () => { const el = document.getElementById(id === 'tableau' ? 'hf-tableau-vue' : 'hf-diagramme'); if (el) el.focus(); }); }}>${libelle}</button>`;
   return html`<div class="hf-scene" onDblClick=${app.onDblClick}>
+    <div class="hf-cadre">
+    ${!S.integre && !S.impression ? html`<div class="hf-vues" role="group" aria-label="Vue des flux">${vue('diagramme', 'Diagramme')}${vue('tableau', 'Tableau')}</div>` : null}
+    <div class="hf-dessin">
     <div class="hf-diagramme" id="hf-diagramme" tabindex="-1" ref=${app.refConteneur} onPointerDownCapture=${app.onPointerCapture} style=${{ '--rapport': `${app.taille().W} / ${app.taille().H}` }}>
       ${diagramme}
       ${(() => { const t = app.taille(); return t.Vw < t.W - 1 && S.px === 0 && S.py === 0 && S.z === 1 && !S.integre && !S.impression ? html`<p class="hf-indice-glisser" aria-hidden="true">Faites glisser pour voir la suite du diagramme →</p>` : null; })()}
@@ -148,6 +155,15 @@ export function Scene({ app, diagramme, fiche, filtreFiche, ficheRepliee, dePeri
         ${infobulle.serie ? html`<${Courbe} serie=${infobulle.serie.serie} statut=${infobulle.serie.statut} indices=${indicesPrix(app.props.donnees)} />
           <div class="part" data-evolution-survol="">Évolution ${infobulle.serie.serie[0].annee}-${infobulle.serie.serie.at(-1).annee}, euros courants · ${LIBELLES_STATUT[infobulle.serie.statut]}</div>` : null}
       </div>` : null}
+    </div>
+    ${!S.integre && !S.impression ? html`<div class="hf-zoom-flottant" role="group" aria-label="Zoom" hidden=${tableau}>
+      <button type="button" class="hf-outil" aria-label="Zoom avant" title="Zoom avant" onClick=${() => app.zoomer(1.25)}>+</button>
+      <button type="button" class="hf-outil" aria-label="Zoom arrière" title="Zoom arrière" onClick=${() => app.zoomer(1 / 1.25)}>−</button>
+      <button type="button" class="hf-outil" aria-label="Recentrer le diagramme" title="Recentrer le diagramme" onClick=${app.recentrer}>⟲</button>
+      <button type="button" class="hf-outil hf-aide-bouton" aria-label="Aide : gestes et raccourcis" title="Aide : gestes et raccourcis" onClick=${() => app.setState({ panneau: 'aide' })}>?</button>
+    </div>` : null}
+    ${tableau ? html`<${TableauFlux} app=${app} />` : null}
+    </div>
     </div>
     ${S.parcours || fiche ? html`<div class=${'hf-cote' + (S.parcours && fiche ? ' double' : '')}>
       ${S.parcours ? html`<${CarteParcours} app=${app} />` : null}

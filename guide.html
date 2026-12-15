@@ -73,9 +73,9 @@
       <h2 id="couleurs-titre">Couleurs et style</h2>
       <p><strong>À quoi ça sert.</strong> Améliorer la lecture : la couleur des flux suit l’origine (« Amont »), la destination (« Aval ») ou reste neutre ; le style clair est le style par défaut, le style « Éditorial » est sombre.</p>
       <dl>
-        <dt>À la souris</dt><dd>Dans la barre d’outils, à droite, avant « Tableau des flux » : cliquer sur « Neutre », « Amont » ou « Aval » (« Grand poste » en vue Pathologies), ou sur « Éditorial » pour basculer le style.</dd>
-        <dt>Au clavier</dt><dd>Tab jusqu’au groupe « Couleurs », puis les flèches ; Tab jusqu’à « Éditorial », puis Entrée ou Espace.</dd>
-        <dt>Au toucher</dt><dd>Mêmes boutons, sur une ligne de la barre d’outils.</dd>
+        <dt>À la souris</dt><dd>Dans la barre d’outils, section « Couleurs » : ouvrir le menu « Flux » et choisir « Neutre », « Amont » ou « Aval » (« Grand poste » en vue Pathologies) ; le bouton « Style » bascule entre « Sobre » et « Éditorial » à chaque clic et affiche le style courant.</dd>
+        <dt>Au clavier</dt><dd>Tab jusqu’au menu « Flux », Entrée pour l’ouvrir, les flèches puis Entrée pour choisir ; Tab jusqu’au bouton « Style », puis Entrée ou Espace.</dd>
+        <dt>Au toucher</dt><dd>Au téléphone, le bouton « Réglages » ouvre le panneau qui réunit « Couleurs » (« Flux » et « Style »), « Partager » et « Tout réinitialiser ».</dd>
       </dl>
       <p><strong>À savoir.</strong> Le réglage s’applique toujours, y compris au zoom, à la sélection et dans une vue filtrée : seul le survol d’un bloc colore ses flux à sa couleur, le temps du survol ; la sélection et le zoom n’agissent que sur la transparence. Pendant une comparaison d’années, les flux gardent les couleurs de l’écart. La légende, dépliable sous le diagramme, se met à jour. Les exports d’image reprennent le style affiché.</p>
       <p><a class="essayer" href="index.html?couleurs=amont&amp;style=editorial">Essayer : couleurs de l’origine, style sombre</a></p>
@@ -84,9 +84,9 @@
       <h2 id="filtres-titre">Filtres</h2>
       <p><strong>À quoi ça sert.</strong> Ne garder que les flux qui passent par un bloc de chaque colonne, à n’importe quel niveau : un financeur (par exemple la branche maladie du régime général), un offreur ou un poste (par exemple les médecins spécialistes, ou l’ophtalmologie), une destination (par exemple les salaires, ou les IDE salariés), avec leur total.</p>
       <dl>
-        <dt>À la souris</dt><dd>Dans la barre des filtres, au-dessus du diagramme, ouvrir le menu « Financeurs », « Offreurs de soins » (« Postes » hors CSBM) ou « Destinations » : il présente l’arborescence complète de la colonne, avec les montants ; choisir un bloc, ou « Tous ». La croix à côté d’un menu retire son filtre ; « Retirer les filtres » les retire tous ; « Réinitialiser » rétablit le périmètre CSBM, les couleurs neutres, le détail, les filtres, le zoom et la position des nœuds (l’année et le style restent inchangés).</dd>
+        <dt>À la souris</dt><dd>Dans la barre d’outils, section « Filtrer », ouvrir le menu « Financeurs », « Offreurs de soins » (« Postes » hors CSBM) ou « Destinations » : il présente l’arborescence complète de la colonne, avec les montants ; choisir un bloc, ou « Tous ». La croix à côté d’un menu retire son filtre ; « Retirer les filtres », qui apparaît dès qu’un filtre est actif, les retire tous ; « Tout réinitialiser », dans la section « Autres », rétablit le périmètre CSBM, les couleurs neutres, le détail, les filtres, le zoom et la position des nœuds (l’année et le style restent inchangés).</dd>
         <dt>Au clavier</dt><dd>Tab jusqu’au menu, Entrée pour l’ouvrir ; les flèches, Origine et Fin parcourent la liste, les premières lettres d’un nom y conduisent, Entrée choisit, Échap referme.</dd>
-        <dt>Au toucher</dt><dd>Au téléphone, la barre des filtres est repliée derrière « Filtres », qui indique entre parenthèses le nombre de filtres actifs ; les menus s’y utilisent de la même façon.</dd>
+        <dt>Au toucher</dt><dd>Au téléphone, la section « Filtrer » est repliée derrière le bouton « Filtres », qui indique entre parenthèses le nombre de filtres actifs ; les menus s’y utilisent de la même façon.</dd>
       </dl>
       <p><strong>À savoir.</strong> Chaque menu affiche le bloc choisi ; la colonne filtrée passe au niveau de ce bloc. Les filtres de colonnes différentes se cumulent, et un filtre reste actif quand on zoome sur une autre colonne. Un bandeau « Vue filtrée » donne le total et sa part du périmètre ; les indicateurs du haut restent ceux du périmètre entier. En aval d’un financeur, les montants sont <strong>calculés au prorata</strong> (statut « Calculé ») : l’emploi des ressources n’est pas connu par financeur, et l’hypothèse est expliquée dans les <a href="limites.html">limites</a>. Le menu « Financeurs » est inactif en vue ONDAM ; le menu « Destinations », hors CSBM ; la vue Pathologies n’a pas de filtre. Les adresses des versions précédentes restent valides : un filtre par profession ouvre le bloc de l’offreur correspondant.</p>
       <p><a class="essayer" href="index.html?financeur=amc">Essayer : les flux liés aux organismes complémentaires</a></p>
@@ -176,7 +176,7 @@
       <h2 id="remunerations-titre">Modes de rémunération</h2>
       <p><strong>À quoi ça sert.</strong> Voir comment un type d’offreur est payé : honoraires (actes, consultations), forfaits et contrats (forfait patientèle médecin traitant, ROSP, permanence des soins, aide aux assistants médicaux, protocoles de coopération, expérimentations de l’article 51…), prise en charge des cotisations, séjours payés par GHS, médicaments et dispositifs en sus, honoraires de dispensation. Dans le zoom sur l’offreur, une colonne « Modes de rémunération » s’insère entre les financeurs et lui : chaque flux de financement passe par les modes qui le composent.</p>
       <dl>
-        <dt>À la souris</dt><dd>Sélectionner ou zoomer un offreur, puis cliquer sur l’en-tête « Modes de rémunération », en haut du diagramme entre « Financeurs » et « Offreurs de soins » : pour un offreur sélectionné, il zoome sur lui avec ses modes ; pour l’offreur zoomé, il insère la colonne sur place. Il est actif même pour un offreur sans composantes, comme les pharmacies, et un second clic retire la colonne. Un clic sur un mode le sélectionne et affiche sa fiche (définition, méthode, page de la source) ; un second clic n’affiche que ses flux ; le fil d’Ariane ramène à l’offreur. La fiche d’un offreur liste ses modes de l’année, ou dit pourquoi les sources ne les donnent pas.</dd>
+        <dt>À la souris</dt><dd>Sélectionner ou zoomer un offreur, puis cliquer sur l’en-tête « Modes de rémunération », en haut du diagramme entre « Financeurs » et « Offreurs de soins » : pour un offreur sélectionné, il zoome sur lui avec ses modes ; pour l’offreur zoomé, il insère la colonne sur place. Il est actif même pour un offreur sans composantes, comme les pharmacies, et un second clic retire la colonne. Actif, l’en-tête prend la forme d’un bouton à chevron ; enfoncé, il est suivi de la mention « activé ». Quand la colonne n’est pas disponible, c’est un titre simple, et sa fenêtre « ? » dit pourquoi ; il en va de même pour l’en-tête « Intermédiaires ». Un clic sur un mode le sélectionne et affiche sa fiche (définition, méthode, page de la source) ; un second clic n’affiche que ses flux ; le fil d’Ariane ramène à l’offreur. La fiche d’un offreur liste ses modes de l’année, ou dit pourquoi les sources ne les donnent pas.</dd>
         <dt>Au clavier</dt><dd>L’en-tête « Modes de rémunération » s’atteint par Tab et s’active par Entrée ou Espace ; chaque mode est un nœud du diagramme, accessible comme les autres.</dd>
         <dt>Au toucher</dt><dd>Mêmes gestes ; sur un téléphone, la colonne des modes réduit l’espace des libellés, qui prennent leur forme courte.</dd>
       </dl>
@@ -271,11 +271,11 @@
       <h2 id="tableau-titre">Tableau des flux</h2>
       <p><strong>À quoi ça sert.</strong> Lire le diagramme sous forme de tableau : origine, destination, montant et statut de chaque flux de la vue affichée. C’est l’alternative textuelle du diagramme, lisible à toute taille d’écran.</p>
       <dl>
-        <dt>À la souris</dt><dd>Cliquer sur « Tableau des flux ».</dd>
-        <dt>Au clavier</dt><dd>Tab jusqu’au bouton, Entrée pour ouvrir ; Échap pour fermer.</dd>
-        <dt>Au toucher</dt><dd>Toucher « Tableau des flux » ; le tableau défile horizontalement si besoin.</dd>
+        <dt>À la souris</dt><dd>Au-dessus du diagramme, cliquer sur « Tableau » de la bascule « Diagramme | Tableau » : le tableau prend la place du dessin ; « Diagramme » le fait revenir.</dd>
+        <dt>Au clavier</dt><dd>Tab jusqu’à la bascule, Entrée ; Échap revient au diagramme.</dd>
+        <dt>Au toucher</dt><dd>Toucher « Tableau » ; le tableau défile horizontalement si besoin.</dd>
       </dl>
-      <p><strong>À savoir.</strong> Le tableau suit l’année, le périmètre, le niveau de détail et les filtres affichés.</p>
+      <p><strong>À savoir.</strong> Le tableau suit l’année, le périmètre, le niveau de détail et les filtres affichés. L’adresse de la vue en tableau reste celle des versions précédentes (« panneau=tableau »).</p>
       <p><a class="essayer" href="index.html?panneau=tableau">Essayer : le tableau des flux</a></p>
     </section>
     <section class="fonctionnalite" id="exports" aria-labelledby="exports-titre">
@@ -302,11 +302,11 @@
       <h2 id="zoom-titre">Agrandir et déplacer le dessin</h2>
       <p><strong>À quoi ça sert.</strong> Agrandir une zone du diagramme ou réordonner des nœuds pour mieux lire, sans changer la vue (à distinguer du <a href="#entite">zoom sur un bloc</a>).</p>
       <dl>
-        <dt>À la souris</dt><dd>Molette : agrandir ou réduire ; glisser le fond : déplacer le diagramme ; glisser un nœud : le réordonner dans sa colonne ; boutons « + », « − » et « Recentrer » ; le bouton « ? » rappelle ces gestes.</dd>
+        <dt>À la souris</dt><dd>Molette : agrandir ou réduire ; glisser le fond : déplacer le diagramme ; glisser un nœud : le réordonner dans sa colonne ; boutons « + », « − » et « Recentrer » (⟲), réunis en bas à droite du cadre du diagramme ; le bouton « ? », sous eux, rappelle ces gestes.</dd>
         <dt>Au clavier</dt><dd>Les boutons de zoom sont accessibles par Tab ; le déplacement d’un nœud n’est possible qu’à la souris.</dd>
-        <dt>Au toucher</dt><dd>Deux doigts : agrandir ou réduire ; un doigt sur le fond : déplacer.</dd>
+        <dt>Au toucher</dt><dd>Deux doigts : agrandir ou réduire ; un doigt sur le fond : déplacer ; au téléphone, les boutons de zoom sont sous le dessin, à droite.</dd>
       </dl>
-      <p><strong>À savoir.</strong> « Réinitialiser » rétablit l’agrandissement, le déplacement et la position des nœuds.</p>
+      <p><strong>À savoir.</strong> « Recentrer » rétablit l’agrandissement et le déplacement ; « Tout réinitialiser » (section « Autres » de la barre d’outils) rétablit aussi la position des nœuds.</p>
     </section>
     <section class="fonctionnalite" id="legende" aria-labelledby="legende-titre">
       <h2 id="legende-titre">Légende</h2>
@@ -334,7 +334,7 @@
       <p><strong>À quoi ça sert.</strong> Utiliser le site hors d’un poste de bureau.</p>
       <dl>
         <dt>Au clavier</dt><dd>Les raccourcis clavier restent disponibles avec un clavier externe.</dd>
-        <dt>Au toucher</dt><dd>Le périmètre et l’année restent visibles ; les filtres sont repliés derrière « Filtres », les couleurs et le style tiennent sur une ligne de la barre d’outils ; un toucher sélectionne un bloc, un second zoome sur lui ; la fiche du bloc sélectionné se replie au bas de l’écran et se déplie d’un toucher ; deux doigts agrandissent le dessin.</dd>
+        <dt>Au toucher</dt><dd>Le périmètre et l’année restent visibles ; deux boutons, « Filtres » et « Réglages », ouvrent l’un les filtres, l’autre les couleurs, le partage et « Tout réinitialiser » ; un toucher sélectionne un bloc, un second zoome sur lui ; la fiche du bloc sélectionné se replie au bas de l’écran et se déplie d’un toucher ; deux doigts agrandissent le dessin.</dd>
       </dl>
       <p><strong>À savoir.</strong> Les textes du diagramme sont petits sur téléphone (voir les <a href="limites.html">limites</a>) : zoomer, ou lire le <a href="#tableau">tableau des flux</a>, qui donne le même contenu à toute taille d’écran. « Explorer » et les fiches s’utilisent sans le diagramme ; fermer une fiche ne change pas la vue.</p>
     </section>
