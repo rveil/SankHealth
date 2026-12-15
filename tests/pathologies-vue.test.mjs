@@ -7,7 +7,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { chargerTout, lireTexte } from './aides.mjs';
-import { SAUT, demarrer, ouvrir, dessinAJour, partager } from './navigateur.mjs';
+import { SAUT, demarrer, ouvrir, dessinAJour, partager, onglet } from './navigateur.mjs';
 import { lireEtat, ecrireEtat, identifiantsConnus, detaillable } from '../src/etat.js';
 import { etatZoom, etatClicVide, etatRemonter, cheminDe, etatOuverture, zoomUtile, blocDesFiltres } from '../src/navigation.js';
 import { grapheDeLaVue, filtresActifs } from '../src/vue.js';
@@ -222,12 +222,13 @@ test('navigateur : vue « Pathologies » à quatre largeurs, gestes, fiche, expo
       await page.locator('[data-noeud="CAN_CAT_CAT"]').click();
       await page.locator('#hf-fiche-titre').waitFor();
       assert.equal(await page.locator('#hf-fiche-titre').textContent(), 'Cancers');
+      await onglet(page, 'detail'); // onglet « Détail » (version 0.71.0)
       await page.locator('.hf-panneau').getByText('Dépense affectée par patient').waitFor();
       await page.locator('[data-noeud="CAN_CAT_CAT"]').click();
       await page.waitForSelector('[data-noeud="CAN_SEI_CAT"]');
       assert.equal(q().get('isoler'), '1');
-      // « Retour » : le cran précédent (sélection hors zoom)
-      await page.getByRole('button', { name: /^Retour à la vue précédente/ }).click();
+      // précédent du navigateur : le cran précédent (sélection hors zoom) ; « Retour » a disparu en 0.71.0
+      await page.goBack();
       await page.waitForFunction(() => !new URLSearchParams(location.search).has('isoler'));
       // clic dans le vide : vue d'ensemble
       const pt = await page.evaluate(() => {
@@ -239,6 +240,7 @@ test('navigateur : vue « Pathologies » à quatre largeurs, gestes, fiche, expo
       await page.waitForFunction(() => !new URLSearchParams(location.search).has('entite'));
       // fiche d'un poste estimé : mise en garde
       await page.locator('[data-noeud="poste.psychiatrie"]').click();
+      await onglet(page, 'sources'); // statut détaillé : onglet « Sources » (version 0.71.0)
       await page.locator('[data-precaution]').waitFor();
       assert.match(await page.locator('[data-precaution]').textContent(), /précaution/);
       // exports : CSV et image

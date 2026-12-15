@@ -1,9 +1,8 @@
 // Pile de navigation de l'interface (calcul dans src/pile-navigation.js) :
-// suivi des crans de la vue, bouton « Retour » de la fiche, application d'un
+// suivi des crans de la vue, application d'un
 // cran (transition de zoom si le niveau change).
 
-import { cran, empiler, precedent, etatDuCran, vueEnsemble } from '../pile-navigation.js';
-import { cheminDe } from '../navigation.js';
+import { cran, empiler } from '../pile-navigation.js';
 
 // Avant chaque rendu : la pile suit les changements de cran, d'où qu'ils
 // viennent (clic, clavier, « Explorer », historique du navigateur). Un autre
@@ -24,27 +23,3 @@ export function appliquerCran(app, e) {
   else app.allerVers(e, null);
 }
 
-// « Retour » de la fiche : le cran précédent de la pile, zoom et sélection
-// compris ; année, périmètre et filtres ne changent pas.
-export function retour(app) {
-  const c = precedent(app.pile);
-  if (!c) return;
-  app.focusPanneau = true; // le bouton peut disparaître : le focus passe au titre de la fiche
-  appliquerCran(app, etatDuCran(c));
-}
-
-// Libellé du cran précédent (bouton « Retour » de la fiche).
-function libelleCran(modele, c) {
-  if (!c || !c.entite) return 'vue d’ensemble';
-  const id = c.isoler && c.selection ? c.selection : c.entite;
-  const ch = cheminDe(modele, id);
-  const l = ch.length ? ch[ch.length - 1].libelle : null;
-  return l && l !== id ? l : 'vue précédente';
-}
-
-// Bouton « Retour » de la fiche : libellé et action, ou null (pile vide, ou
-// cran précédent égal à la vue d'ensemble).
-export function retourDeLaFiche(app) {
-  const c = precedent(app.pile);
-  return c && !vueEnsemble(c) ? { libelle: libelleCran(app.props.modele, c), action: app.retour } : null;
-}

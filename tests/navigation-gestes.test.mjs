@@ -9,7 +9,7 @@ import { SAUT, demarrer, ouvrir, dessinAJour, playwright, vueTableau } from './n
 
 const FERMER = 'Fermer la fiche et revenir à la vue d’ensemble';
 
-test('navigation : gestes de la pile (croix, Retour, bascule, clic dans le vide, Échap)', { skip: SAUT, timeout: 240000 }, async t => {
+test('navigation : gestes de la pile (croix, bascule, clic dans le vide, Échap)', { skip: SAUT, timeout: 240000 }, async t => {
   const env = await demarrer(t);
   if (!env) return;
   try {
@@ -34,61 +34,28 @@ test('navigation : gestes de la pile (croix, Retour, bascule, clic dans le vide,
     const sans = cle => attendre(`!new URLSearchParams(location.search).has('${cle}')`);
     const ariane = () => page.locator('.hf-ariane li').allTextContents();
 
-    await t.test('« Retour » : absent sans cran précédent, nom explicite, restaure le zoom et la fiche', async () => {
-      await page.goto(env.adresse + '?entite=agg_es_pub');
-      await panneau.waitFor();
-      assert.equal(await retour.count(), 0, 'lien partagé : aucun cran précédent');
-      await noeud('agg_pharma').click();
-      await sans('isoler');
-      assert.match(await titre(), /Pharmacies/);
-      assert.equal(await retour.count(), 0, 'bascule de la sélection : toujours aucun cran précédent');
-      // zoom : le cran sélectionné est empilé
-      await dessinAJour(page);
-      await noeud('agg_pharma').click();
-      await page.waitForURL(/isoler=1/);
-      await dessinAJour(page);
-      assert.equal(await retour.count(), 1);
-      assert.equal(await retour.getAttribute('aria-label'), 'Retour à la vue précédente (Pharmacies / médicaments)');
-      assert.equal((await retour.textContent()).trim(), '← Retour');
-      // année, périmètre et filtres ne changent pas avec « Retour »
-      await page.getByRole('button', { name: '2022', exact: true }).click();
-      await retour.click();
-      await sans('isoler');
-      assert.equal(p().get('entite'), 'agg_pharma');
-      assert.equal(p().get('annee'), '2022', 'l’année est gardée');
-      assert.match(await titre(), /Pharmacies/);
-      assert.equal(await page.evaluate(() => document.activeElement.id), 'hf-fiche-titre', 'le focus passe au titre de la fiche');
-      await page.getByRole('button', { name: /^20\d\d$/ }).last().click();
-      await sans('annee');
-    });
-
-    await t.test('« Retour » au clavier et par l’historique du navigateur', async () => {
+    await t.test('fiche sans « Retour » ni « Zoomer » (version 0.71.0) : fil d’Ariane et historique du navigateur', async () => {
       await page.goto(env.adresse);
       await page.waitForSelector('[data-noeud]');
       await noeud('agg_es_pub').click();
+      await dessinAJour(page);
+      assert.equal(await panneau.getByRole('button', { name: 'Zoomer' }).count(), 0, 'pas de « Zoomer »');
       await noeud('agg_es_pub').click();
       await page.waitForURL(/isoler=1/);
       await noeud('ch').click();
       await page.waitForURL(/selection=ch/);
-      await retour.focus();
-      await page.keyboard.press('Enter');
-      await sans('selection');
-      assert.match(await titre(), /^Hôpitaux publics$/);
-      await retour.click();
-      await sans('isoler');
-      assert.equal(p().get('entite'), 'agg_es_pub');
-      // le précédent du navigateur parcourt aussi ces vues
+      assert.equal(await retour.count(), 0, 'pas de « Retour »');
+      // le fil d'Ariane dit le chemin
+      assert.match((await ariane()).join(' '), /Hôpitaux publics/);
+      // le précédent du navigateur parcourt ces vues
       await page.goBack();
       await page.waitForURL(/isoler=1/);
       assert.equal(p().get('selection'), null);
       await page.goBack();
-      await page.waitForURL(/selection=ch/);
-      assert.equal(await retour.count(), 1, 'la pile suit l’historique');
-      await page.goForward();
-      await page.goForward();
       await sans('isoler');
-      // cran précédent = vue d'ensemble : pas de « Retour », doublon de la croix (décision de l'auteur, 0.45.2)
-      assert.equal(await retour.count(), 0);
+      assert.equal(p().get('entite'), 'agg_es_pub');
+      await page.goForward();
+      await page.waitForURL(/isoler=1/);
     });
 
     await t.test('croix de la fiche : toujours la vue d’ensemble (sélection retirée, zoom annulé)', async () => {
@@ -277,15 +244,14 @@ test('navigation : gestes au doigt (téléphone)', { skip: SAUT, timeout: 120000
     await toucher('agg_es_pub');
     await page.waitForURL(/isoler=1/);
     await dessinAJour(page);
-    // « Retour » dans la fiche dépliée, au doigt
+    // fiche dépliée, au doigt : icône d'impression et croix, cibles tactiles ; plus de « Retour » (0.71.0)
     if (await fiche.locator('.corps').isHidden()) await page.getByRole('button', { name: 'Déplier la fiche' }).tap();
     await fiche.locator('.corps').waitFor();
-    const retour = fiche.getByRole('button', { name: /^Retour à la vue précédente/ });
-    await retour.waitFor();
-    const r = await retour.boundingBox();
-    assert.ok(r.width >= 40 && r.height >= 30, `cible tactile (${r.width} × ${r.height})`);
+    assert.equal(await fiche.getByRole('button', { name: /^Retour à la vue précédente/ }).count(), 0);
+    const r = await fiche.getByRole('button', { name: 'Imprimer la fiche' }).boundingBox();
+    assert.ok(r.width >= 40 && r.height >= 40, `cible tactile (${r.width} × ${r.height})`);
     assert.ok(r.x >= 0 && r.x + r.width <= page.viewportSize().width, 'dans l’écran');
-    await retour.tap();
+    await page.goBack();
     await page.waitForFunction(() => !location.search.includes('isoler'));
     assert.equal(p().get('entite'), 'agg_es_pub');
     // toucher le fond (fiche repliée) : un cran de moins, la fiche se ferme

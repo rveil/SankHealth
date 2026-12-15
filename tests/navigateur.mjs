@@ -64,6 +64,12 @@ export async function reinitialiser(page) {
   await page.waitForSelector('[data-noeud]');
   await dessinAJour(page);
 }
+// Onglet de la fiche (version 0.71.0) : « essentiel », « evolution », « detail », « sources ».
+export async function onglet(page, id) {
+  const o = page.locator(`.hf-panneau [data-onglet="${id}"]`);
+  await o.waitFor();
+  if (await o.getAttribute('aria-selected') !== 'true') await o.click();
+}
 // Bascule du titre d'une colonne (« fin », « off », « dest »).
 export const basculer = (page, cle) => page.locator(`[data-bascule="${cle}"][role="button"]`).click();
 

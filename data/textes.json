@@ -121,6 +121,16 @@
           "igas_cpts_2026"
         ]
       },
+      "agg_med": {
+        "texte": "Médecins libéraux exerçant en cabinet de ville, généralistes et spécialistes. En secteur 1, ils appliquent les tarifs conventionnels ; en secteur 2, ils peuvent pratiquer des dépassements d’honoraires, encadrés pour ceux qui adhèrent à l’option de pratique tarifaire maîtrisée (OPTAM). Rémunérés surtout à l’acte, avec des forfaits (patientèle du médecin traitant, rémunération sur objectifs de santé publique, forfait structure). L’Assurance Maladie prend en charge l’essentiel des tarifs conventionnels ; les dépassements reposent sur les complémentaires et les ménages. Le revenu net se dégage après charges du cabinet, cotisations sociales (URSSAF) et cotisations retraite (CARMF).",
+        "sources": [
+          "cnam",
+          "carmf",
+          "ameli_secteurs_conventionnels",
+          "drees_cns"
+        ],
+        "a_valider": true
+      },
       "msp": {
         "texte": "Maisons de santé pluriprofessionnelles : professionnels libéraux (médecins, infirmiers, kinésithérapeutes…) regroupés autour d’un projet de santé, en société interprofessionnelle de soins ambulatoires (SISA). Les soins de leurs membres restent comptés avec leur profession ; le nœud porte la part de la rémunération de la structure par l’accord conventionnel interprofessionnel (ACI) que les comptes de la santé comptent dans les soins des médecins (version prudente, partagée avec les CPTS au prorata des montants dus au titre de l’exercice ; dernier exercice estimé). Le montant dû au titre de chaque exercice est un repère hors champ : l’écart correspond vraisemblablement à la coordination et aux projets de santé de la structure, hors des soins de la consommation.",
         "sources": [

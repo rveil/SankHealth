@@ -34,7 +34,7 @@ import { BarreOutils } from './outils.js';
 import { Pied } from './pied.js';
 import { transitionZoom, transitionFondu } from './transitions.js';
 import { BandeauPerimetre, BandeauVue, BandeauComparaison, Scene, Legende } from './zone-diagramme.js';
-import { suivreLaPile, appliquerCran, retour as retourPile } from './pile.js';
+import { suivreLaPile, appliquerCran } from './pile.js';
 import { etatDeLAdresse, restaurerLAdresse, completerLAdresse, suivreLAdresse } from './adresse.js';
 import { FenetreColonne } from './arborescence.js';
 import { NEUTRE } from './couleurs.js';
@@ -71,7 +71,7 @@ export class App extends Component {
       Wc: 1400, Hc: 720, marge: 24,
       ...adresse,
       hoverNode: null,
-      filtresOuverts: false, reglagesOuverts: false, barreMasquee: false, diffuserOuvert: false, menuPartager: false, ficheDepliee: false, ...ouverturesDeLEtat(props.donnees, adresse), legendeOuverte: false, presentation: false, exportEnCours: false, lienCopie: null, codeCopie: null, impression: null,
+      filtresOuverts: false, reglagesOuverts: false, barreMasquee: false, diffuserOuvert: false, menuPartager: false, ficheDepliee: false, ongletFiche: 'essentiel', ...ouverturesDeLEtat(props.donnees, adresse), legendeOuverte: false, presentation: false, exportEnCours: false, lienCopie: null, codeCopie: null, impression: null,
       z: 1, px: 0, py: 0, yOver: {},
     };
     this.importations = {};
@@ -196,7 +196,6 @@ export class App extends Component {
     return true;
   };
   // « Retour » de la fiche : le cran précédent de la pile (src/interface/pile.js).
-  retour = () => retourPile(this);
   // « Vue d'ensemble » : ni zoom ni sélection.
   vueEnsemble = () => {
     if (this.state.isoler) transitionZoom(this, null, false);

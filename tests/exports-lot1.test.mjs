@@ -404,7 +404,7 @@ test('impression : feuille de style de la vue et de la fiche, sans débordement,
         const racine = document.querySelector('.hf-root'), d = document.documentElement, f = document.querySelector('#hf-panneau-fiche').getBoundingClientRect();
         const vis = s => { const e = document.querySelector(s); return !!e && getComputedStyle(e).display !== 'none' && e.getBoundingClientRect().height > 0; };
         return { debordement: Math.max(d.scrollWidth - d.clientWidth, racine.scrollWidth - racine.clientWidth), dedans: f.left >= 0 && f.right <= d.clientWidth, position: getComputedStyle(document.querySelector('#hf-panneau-fiche')).position,
-          diagramme: vis('.hf-diagramme'), corps: vis('#hf-fiche-corps'), entete: document.querySelector('.hf-impression-entete h2').textContent, boutons: vis('.hf-fiche-actions') || vis('.hf-fermer'),
+          diagramme: vis('.hf-diagramme'), corps: vis('#hf-fiche-corps'), entete: document.querySelector('.hf-impression-entete h2').textContent, boutons: vis('.hf-fiche-boutons') || vis('.hf-fiche-onglets'),
           texte: document.querySelector('#hf-panneau-fiche').innerText };
       });
       assert.equal(m.debordement, 0);
@@ -416,9 +416,11 @@ test('impression : feuille de style de la vue et de la fiche, sans débordement,
       assert.equal(m.entete, 'Les flux financiers de la santé en France');
       assert.match(m.texte, /Pharmacies/);
       assert.match(m.texte, /sources/i);
+      // tous les onglets à l'impression (version 0.71.0), chacun sous son titre
+      for (const o of ['Essentiel', 'Évolution', 'Détail', 'Sources']) assert.match(m.texte, new RegExp('^' + o + '$', 'm'), o);
       const pdf = await page.pdf({ format: 'A4', preferCSSPageSize: true });
       const pages = (pdf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;
-      assert.ok(pages >= 1 && pages <= 2, 'fiche : ' + pages + ' page(s)');
+      assert.ok(pages >= 1 && pages <= 3, 'fiche, tous ses onglets (0.71.0) : ' + pages + ' page(s)');
       assert.deepEqual(journal.erreurs, []);
       await contexte.close();
     });

@@ -12,7 +12,7 @@ import { datesConsultation } from '../src/donnees.js';
 import crypto from 'node:crypto';
 import path from 'node:path';
 import { chargerTout, lireTexte, lireJson, RACINE, ANNEES } from './aides.mjs';
-import { SAUT, demarrer, ouvrir, dessinAJour, debordement } from './navigateur.mjs';
+import { SAUT, demarrer, ouvrir, dessinAJour, debordement, onglet } from './navigateur.mjs';
 import { OFFREURS, LACUNES, EXTRAIT, EXTRAITS, ANNEXE6, REMISES_PUBLIC, OFFREURS_EXDG, ANNEE_STRUCTURE, composantesExDG, construire, DEFICIT_HP, CITATIONS_ECART, EXTRAIT_MERRI, MERRI_CHU, EXTRAIT_MIG, SOCLE_MERRI, PARTS_SOCLE, RATTACHEMENT_SOCLE, partSocle } from '../outils/importer-remunerations.mjs';
 import { lireExtrait } from '../outils/importer-drees.mjs';
 import { lireEtat, ecrireEtat } from '../src/etat.js';
@@ -317,7 +317,7 @@ test('navigateur : commande, colonne des modes, fiche, téléphone, accessibilit
       await page.goto(env.adresse + '?entite=mg');
       await page.waitForSelector('[data-noeud]');
       assert.equal(await entete.getAttribute('role'), 'button', 'offreur sélectionné qui a des modes : actif');
-      await page.locator('.hf-panneau').getByRole('button', { name: 'Zoomer' }).click();
+      await page.locator('[data-noeud="mg"]').click(); // second clic : zoom (« Zoomer » a disparu en 0.71.0)
       await page.waitForURL(/isoler=1/);
       assert.match(page.url(), /detailler=1/, 'composantes d’office');
       assert.equal(await page.locator('[data-col="0.5"]').count(), 0, 'pas de modes d’office');
@@ -367,7 +367,9 @@ test('navigateur : commande, colonne des modes, fiche, téléphone, accessibilit
       assert.deepEqual(await axe(page), []);
     });
     await t.test('fiche d’un offreur : rubrique des modes ; écart de champ pour un hôpital ; lacune pour les autres auxiliaires', async () => {
+      // rubrique dans l'onglet « Détail » (version 0.71.0)
       await page.goto(env.adresse + '?entite=mg');
+      await onglet(page, 'detail');
       await page.locator('.hf-modes [data-mode="mode.mg.protocoles"]').waitFor();
       // un offreur sans composantes : l'en-tête insère aussi ses modes
       await page.goto(env.adresse + '?entite=agg_pharma');
@@ -375,9 +377,11 @@ test('navigateur : commande, colonne des modes, fiche, téléphone, accessibilit
       await page.waitForSelector('[data-col="0.5"]');
       assert.match(page.url(), /entite=agg_pharma&isoler=1&modes=1/);
       await page.goto(env.adresse + '?entite=ch');
+      await onglet(page, 'detail');
       await page.locator('.hf-modes [data-mode="mode.ch.migac"]').waitFor();
       assert.match(await page.locator('.hf-modes').textContent(), /Écart de champ/);
       await page.goto(env.adresse + '?entite=autres_ps');
+      await onglet(page, 'detail');
       await page.locator('.hf-modes').waitFor();
       assert.match(await page.locator('.hf-modes').textContent(), /par profession/);
     });

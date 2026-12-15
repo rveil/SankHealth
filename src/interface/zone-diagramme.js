@@ -10,7 +10,6 @@ import { Courbe } from './courbe.js';
 import { indicesPrix, inflationPeriode } from '../inflation.js';
 import { modesCouleur } from './volets.js';
 import { TableauFlux } from './tableau.js';
-import { retourDeLaFiche } from './pile.js';
 import { fmt, pct, fmtEcart, pctEcart } from '../format.js';
 import { gabarit } from '../donnees.js';
 import { LIBELLES_STATUT } from '../statut.js';
@@ -191,7 +190,7 @@ export function Scene({ app, diagramme, fiche, filtreFiche, ficheRepliee, dePeri
     </div>
     ${S.parcours || fiche ? html`<div class=${'hf-cote' + (S.parcours && fiche ? ' double' : '')}>
       ${S.parcours ? html`<${CarteParcours} app=${app} />` : null}
-      <${Fiche} fiche=${fiche} fermer=${app.fermerFiche} app=${app} retour=${retourDeLaFiche(app)}
+      <${Fiche} fiche=${fiche} fermer=${app.fermerFiche} app=${app}
         filtre=${filtreFiche ? filtreFiche.cle : null} repliee=${ficheRepliee} deplier=${() => app.setState({ ficheDepliee: !S.ficheDepliee })} />
     </div>` : null}
   </div>
