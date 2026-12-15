@@ -315,7 +315,7 @@ test('fenêtre « i », « Explorer », fiche, export CSV', () => {
   const v = grapheDeLaVue(modele, { ...DEF, ...etatZoom(modele, DEF, 'amo_rs') });
   const lignes = lignesCsv({ graphe: v.graphe, modele, donnees, annee: DEF.year, perimetre: 'csbm' });
   const sncf = lignes.find(l => l[0] === 'Nœud' && l[1] === 'amo_rs_sncf');
-  assert.ok(sncf && sncf[3] === 'Financeurs' && sncf[10] === 'Estimation', JSON.stringify(sncf));
+  assert.ok(sncf && sncf[3] === 'Financeurs' && sncf[10] === 'Estimé', JSON.stringify(sncf));
   assert.ok(lignes.some(l => l[0] === 'Flux' && l[1].startsWith('amo_rs_sncf>')));
 });
 
@@ -469,7 +469,7 @@ test('navigateur : zoom par clics, fiche d’une composante, fenêtre « i », a
       await fiche.locator('#hf-fiche-titre').waitFor();
       const texte = await fiche.textContent();
       assert.match(texte, /Financeur · Régimes spéciaux/);
-      assert.match(texte, /Estimation/);
+      assert.match(texte, /Estimé/);
       assert.match(texte, /même structure de dépense/);
       await page.mouse.move(2, 2);
       await page.waitForTimeout(300);

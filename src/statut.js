@@ -11,7 +11,7 @@ export const STATUTS = ['officiel', 'calcule', 'estime'];
 export const LIBELLES_STATUT = {
   officiel: 'Officiel',
   calcule: 'Calculé',
-  estime: 'Estimation',
+  estime: 'Estimé',
 };
 
 // Hypothèse de modèle sans enregistrement propre (par exemple : structure d'une

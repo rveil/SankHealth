@@ -22,7 +22,7 @@ test('CSV : format tableur français (BOM, point-virgule, virgule décimale)', (
     assert.match(l[6], /^-?\d+,\d{3}$/, 'montant à virgule décimale');
     assert.equal(l[7], 'Md€');
     assert.equal(l[8], '2023');
-    assert.match(l[10], /^(Officiel|Calculé|Estimation)$/);
+    assert.match(l[10], /^(Officiel|Calculé|Estimé)$/);
     assert.ok(l[12].length > 0, 'source renseignée : ' + l[1]);
   }
   assert.equal(nombreFr(1234.5), '1234,500');

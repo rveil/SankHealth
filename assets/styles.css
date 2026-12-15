@@ -13,13 +13,13 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
   --bg: #f4f2ec; --bg2: #efece3; --panel: #ffffff; --panelT: rgba(255,255,255,.85);
   --ink: #1c2530; --muted: #5c6773; --line: #e4ddcf; --accent: #2f6f9f; --accentSoft: #eaf1f6;
   --chip: #efebe0; --chipActive: #1c2530; --chipActiveBd: #1c2530; --chipActiveInk: #ffffff;
-  --officiel: #2e7a4a; --focus: #1c2530;
+  --officiel: #2e7a4a; --calcule: #2f6f9f; --estime: #9a5a12; --focus: #1c2530;
 }
 .hf-root[data-style="editorial"] {
   --bg: #10151c; --bg2: #161d26; --panel: #19212b; --panelT: rgba(25,33,43,.85);
   --ink: #f3f1ea; --muted: #9aa7b3; --line: #2a3542; --accent: #e0843b; --accentSoft: #241a12;
   --chip: #222c38; --chipActive: #e0843b; --chipActiveBd: #e0843b; --chipActiveInk: #10151c;
-  --officiel: #4fb176; --focus: #f3f1ea;
+  --officiel: #4fb176; --calcule: #7db4dc; --estime: #e0843b; --focus: #f3f1ea;
 }
 .hf-root {
   position: relative; min-height: 100vh; height: 100vh; display: flex; flex-direction: column;
@@ -463,6 +463,9 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 .hf-fenetre .type { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
 .hf-statut { font-size: 11px; font-weight: 700; color: var(--accent); border: 1px solid var(--accent); border-radius: 20px; padding: 1px 8px; text-transform: uppercase; }
 .hf-statut.officiel { color: var(--officiel); border-color: var(--officiel); }
+/* statuts : mêmes couleurs que la documentation (calculé en bleu, estimé en orange) */
+.hf-statut.calcule { color: var(--calcule); border-color: var(--calcule); }
+.hf-statut.estime { color: var(--estime); border-color: var(--estime); }
 .hf-statut.controle { color: var(--muted); border-color: var(--line); }
 .hf-fenetre h2 { font-family: 'Spectral', serif; font-weight: 700; font-size: 21px; margin: 6px 0 0; color: var(--ink); line-height: 1.15; }
 .hf-fermer, .hf-deplier {

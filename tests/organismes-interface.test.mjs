@@ -47,7 +47,7 @@ test('organismes : fiches, index, recherche, clavier, accessibilité', { skip: S
       assert.ok(lignes.some(l => /Somme des montants rapportés/.test(l)) && lignes.some(l => /Montant du nœud \(CSBM 2025\)/.test(l)));
       // le régime général est une estimation non contrôlée ; l'AME garde son champ
       const rg = section.locator('[data-organisme="regime_general"]');
-      assert.match(await rg.textContent(), /Estimation/);
+      assert.match(await rg.textContent(), /Estimé/);
       assert.match(await rg.textContent(), /Ce que contient ce montant/);
       const ame = section.locator('[data-organisme="etat_ame"]');
       assert.match(await ame.textContent(), /crédits exécutés du programme 183/);
@@ -96,15 +96,15 @@ test('organismes : fiches, index, recherche, clavier, accessibilité', { skip: S
       assert.match(texte, /Autres CHU et CHR/);
       assert.match(texte, /Détaille une ligne déjà comptée/);
       // le montant du nœud reprend le statut du nœud (part estimée du poste p11000, les ESPIC formant le reste)
-      assert.match(await page.locator('.hf-fenetre .nature .hf-statut').first().textContent(), /Estimation/);
-      assert.match(await page.locator('.hf-organismes tfoot tr', { hasText: 'Montant du nœud' }).textContent(), /Estimation/);
+      assert.match(await page.locator('.hf-fenetre .nature .hf-statut').first().textContent(), /Estimé/);
+      assert.match(await page.locator('.hf-organismes tfoot tr', { hasText: 'Montant du nœud' }).textContent(), /Estimé/);
       // la famille ESPIC : CLCC et autres ESPIC
       await page.goto(env.adresse + '?entite=agg_espic&annee=2022');
       await page.locator('.hf-organismes').waitFor();
       assert.match(await page.locator('.hf-organismes').textContent(), /CLCC/);
       await page.goto(env.adresse + '?entite=agg_es_pub&annee=2022');
       await page.locator('.hf-organismes').waitFor();
-      assert.match(await page.locator('.hf-organismes tbody tr[data-organisme="chu"]').textContent(), /Estimation/);
+      assert.match(await page.locator('.hf-organismes tbody tr[data-organisme="chu"]').textContent(), /Estimé/);
       assert.match(await page.locator('.hf-organismes tbody tr[data-organisme="chu"]').textContent(), /CHU et CHR \(AP-HP vraisemblablement comprise\)/);
       assert.ok(!/\?\)/.test(await page.locator('.hf-organismes').textContent()), 'pas de point d’interrogation dans un libellé');
     });
