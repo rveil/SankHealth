@@ -892,8 +892,6 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
   .hf-bandeau-vue .hf-ariane-montant, .hf-bandeau-vue .hf-ariane-secteur { flex: none; }
   .hf-bandeau-vue .hf-ariane .hf-lien::after { inset: -16px -4px; }
 }
-  .hf-bandeau-vue .hf-ariane .hf-lien::after { inset: -16px -4px; }
-}
 .hf-filtres-actifs { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 4px 8px; }
 .hf-filtre-resume .hf-statut { margin-left: 2px; }
 .hf-puces-filtres { display: flex; flex-wrap: wrap; gap: 4px 6px; list-style: none; margin: 0; padding: 0; }
