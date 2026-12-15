@@ -129,8 +129,7 @@
           "ameli_secteurs_conventionnels",
           "cnam",
           "carmf"
-        ],
-        "a_valider": true
+        ]
       },
       "ms": {
         "texte": "Médecins spécialistes libéraux, en cabinet de ville : spécialités cliniques (cardiologie, dermatologie, psychiatrie…), techniques (radiologie, radiothérapie, anesthésie…) ou chirurgicales ; leurs honoraires perçus en clinique sont comptés avec l’hospitalisation privée. Une part importante d’entre eux exerce en secteur 2 : les dépassements d’honoraires y sont plus fréquents que chez les généralistes, encadrés pour ceux qui adhèrent à l’option de pratique tarifaire maîtrisée (Optam), et reposent sur les complémentaires et les ménages. Rémunérés surtout à l’acte (consultations et actes techniques de la classification commune des actes médicaux), avec quelques forfaits ; les spécialités à plateau technique portent d’importantes charges d’équipement. Le revenu net se dégage après charges du cabinet, cotisations sociales (URSSAF) et cotisations retraite (CARMF).",
@@ -140,8 +139,7 @@
           "ameli_secteurs_conventionnels",
           "cnam",
           "carmf"
-        ],
-        "a_valider": true
+        ]
       },
       "agg_med": {
         "texte": "Médecins libéraux exerçant en cabinet de ville, généralistes et spécialistes. En secteur 1, ils appliquent les tarifs conventionnels ; en secteur 2, ils peuvent pratiquer des dépassements d’honoraires, encadrés pour ceux qui adhèrent à l’option de pratique tarifaire maîtrisée (Optam). Rémunérés surtout à l’acte, avec des forfaits (patientèle du médecin traitant, rémunération sur objectifs de santé publique, forfait structure). L’Assurance Maladie prend en charge l’essentiel des tarifs conventionnels ; les dépassements reposent sur les complémentaires et les ménages. Le revenu net se dégage après charges du cabinet, cotisations sociales (URSSAF) et cotisations retraite (CARMF).",

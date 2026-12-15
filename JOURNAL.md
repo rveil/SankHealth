@@ -2,6 +2,11 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.71.1 — 15 décembre 2026
+
+- **Textes** : les fiches « Médecins généralistes » et « Médecins spécialistes » sont validées par l’auteur et ne portent plus la mention « à valider ».
+- **À valider par l’auteur** : rien de particulier.
+
 ## 0.71.0 — 15 décembre 2026
 
 Revue d’ergonomie de la version 0.70 : téléphone, comparaison, fiches, menus, consigne de lecture (décisions de l’auteur).
