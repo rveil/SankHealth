@@ -2,6 +2,20 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.69.0 — 14 décembre 2026
+
+Boutons de l’en-tête (demande de l’auteur).
+
+- **« Démo »** lance directement la démo générale ; adresses inchangées (`?demo`, `?demo=N`, `parcours=demo`).
+- **« Thématiques »** remplace « Parcours » et ne propose plus que les six parcours thématiques ; `panneau=parcours` l’ouvre toujours (autre nom : `panneau=thematiques`).
+- **« Explorer »** prend le même style que les autres boutons.
+- **« Vidéo »** (lecteur natif, sous-titres en français, sans lecture automatique, fichiers dans le dépôt) : prêt, affiché dès que la vidéo de présentation sera produite.
+- **Téléphone** : boutons sur une ligne, dans les marges ; tablette : boutons resserrés.
+- **Arbitrages** : points de la 0.68.0 validés par l’auteur (`docs/arbitrages.md`).
+- **Documentation** : guide (démo et parcours), architecture, captures.
+- **Tests** : ordre des boutons, démo lancée par « Démo », six parcours sous « Thématiques », retour du focus, adresses ; pas de bouton « Vidéo » sans vidéo.
+- **À valider par l’auteur** : en-tête à 768 px quand le bouton « Vidéo » s’ajoutera (titre sur deux lignes, ou boutons sous le titre).
+
 ## 0.68.0 — 14 décembre 2026
 
 Revalorisations tarifaires du règlement arbitral des médecins (2023), de la convention médicale (2024) et de la convention des chirurgiens-dentistes (2023).
