@@ -223,7 +223,7 @@ test('cibles : blocs du diagramme et liens du fil d’Ariane, 24 px (44 px au to
     for (const style of ['sobre', 'editorial']) {
       await page.goto(env.adresse + '?style=' + style);
       await page.waitForSelector('[data-noeud="secu"]');
-      await page.locator('.hf-reinitialiser').focus();
+      await page.locator('.hf-plein-ecran').focus();
       for (let i = 0; i < 40 && !(await page.evaluate(() => document.activeElement.dataset.noeud === 'secu')); i++) await page.keyboard.press('Tab');
       const c = await page.evaluate(() => {
         const r = document.activeElement.querySelector('rect'), s = getComputedStyle(r), fond = getComputedStyle(document.querySelector('.hf-root')).getPropertyValue('--bg').trim();

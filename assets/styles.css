@@ -814,6 +814,14 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 .hf-evitement.hf-alternative:focus { transform: none; clip-path: none; z-index: 6; }
 .hf-style-bouton { white-space: nowrap; }
 
+/* tablette et téléphone : le groupe de zoom passe dans une bande sous le dessin, à droite */
+@media (max-width: 1100px) {
+  .hf-dessin { flex-direction: column; }
+  .hf-dessin > .hf-diagramme { margin-right: 0; }
+  .hf-zoom-flottant { position: static; align-self: flex-end; flex-direction: row; margin: 2px 8px 4px; }
+  .hf-bascule-barre { margin: 0 6px 0 0; }
+}
+
 /* écrans moyens : la barre d'outils tient sur une ligne (menus resserrés) */
 @media (max-width: 1400px) {
   .hf-outils { gap: 6px 14px; }
