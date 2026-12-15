@@ -287,7 +287,7 @@ export function BandeConsigne({ app }) {
       ${ouvert === 'legende' ? html`<${ContenuLegende} app=${app} />` : null}
     </div>
     <div class="hf-bande-panneau hf-sources-panneau" id="hf-panneau-sources" role="region" aria-label="Sources de la vue" hidden=${ouvert !== 'sources'}>
-      ${ouvert === 'sources' ? html`<p class="hf-sources">${texteSources(app)}${NB}; détail${NB}: <a href="sources-et-methodes.html">Sources et méthodes</a>.</p>
+      ${ouvert === 'sources' ? html`<p class="hf-sources">${texteSources(app)}\u00a0; détail\u00a0: <a href="sources-et-methodes.html">Sources et méthodes</a>.</p>
         <p class="methodo">${noteMethodologique(app)}</p>` : null}
     </div>
   </div>`;

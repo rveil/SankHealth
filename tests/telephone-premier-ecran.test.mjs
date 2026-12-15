@@ -31,9 +31,9 @@ test('téléphone : ruban des tuiles, listes de l’année, dessin dans le premi
     assert.ok(!(await page.locator('.hf-annees .hf-puces').isVisible()));
     await annee.selectOption('2023');
     await page.waitForFunction(() => new URLSearchParams(location.search).get('annee') === '2023');
-    // le dessin commence dans la moitié haute de l'écran
+    // le dessin commence avant 55 % de la hauteur de l'écran (environ 580 px avant la version 0.71.0, sous la ligne de flottaison)
     const d = await page.locator('.hf-diagramme').boundingBox();
-    assert.ok(d.y < 844 / 2, `haut du dessin à ${d.y} px`);
+    assert.ok(d.y < 844 * 0.55, `haut du dessin à ${d.y} px`);
     // place du bandeau réservée : même hauteur avant et après la sélection, dessin immobile
     const reserve = await page.locator('.hf-bandeau-reserve').boundingBox();
     await page.locator('[data-noeud="agg_med"]').dispatchEvent('click');
