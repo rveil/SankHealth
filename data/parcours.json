@@ -1,5 +1,5 @@
 {
-  "description": "Lectures guidées : une démo générale (type « demo », huit étapes), des parcours thématiques (type « parcours », plusieurs étapes) proposés avec elle par le bouton « Parcours », et des questions (type « question », une étape chacune) proposées dans l’onglet « Questions » d’« Explorer », rangées par thème (« theme », voir « themes »). Chaque étape est un état de l’outil (donc un lien) et un court texte de lecture. Les montants cités sont injectés depuis les données par des gabarits ({variable}, voir src/parcours.js) : aucun chiffre n’est écrit ici. Une étape de la démo, ou d’un parcours, peut désigner la commande qui produit sa vue (« cible », identifiant de src/interface/reperes.js, mis en évidence par un halo animé) et la nommer dans un texte (« commande »), lu par les lecteurs d’écran ; « saisie » et « puis » décrivent une recherche d’exemple dans la fenêtre « Explorer » (texte saisi lettre à lettre, puis commande mise en évidence ensuite), non utilisés à ce jour. « liens » ajoute à une étape des renvois vers des pages du site. Une lecture porte aussi ses « formulations » (termes et phrases courantes qui y mènent) ; une question, une « reponse » directe (gabarits) et un contrôle « verifie » (bloc et variable dont le test compare le montant au graphe de sa vue). Ton factuel : ordres de grandeur et définitions, sans appréciation. Les explications de l’interface sont dans le Guide (guide.html). Les anciens parcours par profil de lecteur (decideur, professionnel, grand_public) ont été remplacés : leurs liens ouvrent la démo générale (src/etat.js).",
+  "description": "Lectures guidées : une démo générale (type « demo », huit étapes), des parcours thématiques (type « parcours », plusieurs étapes) proposés par le bouton « Thématiques », et des questions (type « question », une étape chacune) proposées dans l’onglet « Questions » d’« Explorer », rangées par thème (« theme », voir « themes »). Chaque étape est un état de l’outil (donc un lien) et un court texte de lecture. Les montants cités sont injectés depuis les données par des gabarits ({variable}, voir src/parcours.js) : aucun chiffre n’est écrit ici. Une étape de la démo, ou d’un parcours, peut désigner la commande qui produit sa vue (« cible », identifiant de src/interface/reperes.js, mis en évidence par un halo animé) et la nommer dans un texte (« commande »), lu par les lecteurs d’écran ; « saisie » et « puis » décrivent une recherche d’exemple dans la fenêtre « Explorer » (texte saisi lettre à lettre, puis commande mise en évidence ensuite), non utilisés à ce jour. « liens » ajoute à une étape des renvois vers des pages du site. Une lecture porte aussi ses « formulations » (termes et phrases courantes qui y mènent) ; une question, une « reponse » directe (gabarits) et un contrôle « verifie » (bloc et variable dont le test compare le montant au graphe de sa vue). Ton factuel : ordres de grandeur et définitions, sans appréciation. Les explications de l’interface sont dans le Guide (guide.html). Les anciens parcours par profil de lecteur (decideur, professionnel, grand_public) ont été remplacés : leurs liens ouvrent la démo générale (src/etat.js).",
   "themes": [
     {
       "id": "ensemble",
@@ -61,7 +61,7 @@
             "detailler": true
           },
           "cible": "couleur-amont",
-          "commande": "Dans « Affichage », rubrique « Couleurs » : la puce « Amont » colore chaque flux selon son financeur.",
+          "commande": "La barre « Couleurs », en haut à droite du diagramme : « Amont » colore chaque flux selon son financeur.",
           "texte": "La Sécurité sociale, l’État et les collectivités financent {secu} de la CSBM ({secu_part}), les organismes complémentaires {amc} ({amc_part}) et les ménages {menages} ({menages_part}) : ce dernier montant est le reste à charge. Le zoom sur la Sécurité sociale la décompose en régimes, vus comme financeurs : depuis la protection universelle maladie, le régime général finance l’essentiel ({amo_rg}), y compris les prestations de droit commun des régimes agricoles et spéciaux."
         },
         {
@@ -114,7 +114,7 @@
             "comparer": "debut"
           },
           "cible": "comparer",
-          "commande": "Dans « Affichage » : la liste « Comparer à » choisit l’année de référence.",
+          "commande": "Sous les années, la liste « Comparer à » choisit l’année de référence.",
           "texte": "Entre {annee_debut} et {annee}, la CSBM passe de {csbm_debut} à {csbm}, soit {evol_csbm_pct} en euros courants, sans correction de l’inflation. L’écart de chaque poste est affiché entre parenthèses, et la couleur des flux dit s’il croît plus ou moins vite que l’ensemble ; la fiche d’un bloc donne sa courbe et sa croissance annuelle moyenne.",
           "texte_si_debut": "{annee} est l’année de départ de la série : la CSBM atteint {csbm}, soit environ {csbm_hab} par habitant. Choisissez une autre année pour voir son évolution et l’écart de chaque poste."
         },
@@ -500,7 +500,7 @@
             "comparer": "debut"
           },
           "cible": "comparer",
-          "commande": "Dans « Affichage » : la liste « Comparer à » choisit l’année de référence.",
+          "commande": "Sous les années, la liste « Comparer à » choisit l’année de référence.",
           "texte": "Comparée à {annee_debut}, la CSBM évolue de {evol_csbm_pct}. Chaque montant porte son écart entre parenthèses ; les flux qui croissent plus vite que l’ensemble sont colorés d’une teinte, ceux qui croissent moins vite d’une autre.",
           "texte_si_debut": "{annee} est l’année de départ de la série ({csbm}) : choisissez une autre année pour comparer."
         },
@@ -625,7 +625,7 @@
             "comparer": "debut"
           },
           "texte": "Entre {annee_debut} et {annee}, la CSBM passe de {csbm_debut} à {csbm}, soit {evol_csbm_pct} en euros courants, sans correction de l’inflation. L’écart de chaque poste est affiché entre parenthèses ; le tableau des flux et l’export CSV le reprennent.",
-          "texte_si_debut": "{annee} est l’année de départ de la série : la CSBM atteint {csbm}. Choisissez une autre année avec la liste « Comparer à », dans « Affichage », pour voir son évolution."
+          "texte_si_debut": "{annee} est l’année de départ de la série : la CSBM atteint {csbm}. Choisissez une autre année avec la liste « Comparer à », sous les années, pour voir son évolution."
         }
       ]
     },

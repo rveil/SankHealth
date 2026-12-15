@@ -14,11 +14,11 @@
 // restent valides).
 //
 // Filtres : un nœud par colonne, à n'importe quel niveau de son arborescence
-// (src/arborescences.js) ; la colonne est au moins au niveau du nœud choisi.
+// (la même que src/arborescences.js, reconstruite ici depuis le modèle pour
+// éviter une dépendance circulaire) ; la colonne est au moins au niveau du
+// nœud choisi.
 //
 // Module sans dépendance au navigateur (testé par node --test).
-
-import { contenuColonne } from './arborescences.js';
 
 export const COLONNES_NIVEAUX = [
   { cle: 'fin', colonne: 'financeurs', titre: 'Financeurs', objet: 'les financeurs' },
@@ -41,30 +41,55 @@ export const valeurDeNiveau = n => (n >= 3 ? 3 : n === 2);
 // Niveau choisi d'une colonne, borné par le périmètre.
 export const niveauChoisi = (e, cle) => Math.min(niveauDeValeur(e.detail && e.detail[cle]), niveauMax(e.perimetre, cle));
 
-// Arborescence d'une colonne : { profondeur: id → 1.., descendants: id → Set, libelle: id → texte, racines }.
+// Parent d'un nœud dans sa colonne (arborescence des fenêtres « i » et des
+// menus de filtres), d'après les nomenclatures du modèle : financeur détaillé →
+// financeur du diagramme (un financeur masqué, « amo », est sauté) ; détail
+// d'un type → type → famille ; destination → famille.
+export function parentDansColonne(modele, cle, id) {
+  if (cle === 'fin') {
+    const F = modele.FINANCEURS_NIV;
+    if (F && F.estNoeud(id)) return F.parentDe(id);
+    if (modele.FIN_DETAIL.some(f => f.id === id)) return F ? F.racineDe(id) : null;
+    return null;
+  }
+  if (cle === 'dest') {
+    const d = modele.DESTINATIONS.find(x => x.id === id);
+    const a = d && modele.AGG_DEST.find(x => x.group === d.group);
+    return a ? a.id : null;
+  }
+  return modele.NIVEAUX ? modele.NIVEAUX.parentDe(id, true) || null : null;
+}
+export function ancetresDansColonne(modele, cle, id) {
+  const r = [];
+  for (let x = parentDansColonne(modele, cle, id); x && !r.includes(x); x = parentDansColonne(modele, cle, x)) r.push(x);
+  return r;
+}
+// Niveau où le nœud apparaît : 1 + ses ancêtres ; une catégorie de la vue
+// détaillée des offreurs (ESPIC et CLCC, modes de transport) apparaît au niveau 2.
+export function profondeurDansColonne(modele, cle, id) {
+  if (cle === 'off' && modele.NIVEAUX && modele.NIVEAUX.dansVueDetaillee(id)) return 2;
+  return 1 + ancetresDansColonne(modele, cle, id).length;
+}
+
+// Nœuds de premier niveau de la colonne dans le périmètre (graphe agrégé), mémorisés.
 const memo = new WeakMap();
-export function arbreColonne(modele, perimetre, cle, annee) {
+function racinesDuPerimetre(modele, perimetre, cle, annee) {
   if (!memo.has(modele)) memo.set(modele, new Map());
   const m = memo.get(modele), k = [perimetre, cle, annee].join('|');
-  if (m.has(k)) return m.get(k);
-  const c = COLONNES_NIVEAUX.find(x => x.cle === cle);
-  const contenu = c ? contenuColonne(modele, { year: annee, perimetre, detail: { fin: false, off: false, dest: false } }, c.colonne) : null;
-  const a = { profondeur: {}, descendants: {}, libelle: {}, parent: {}, groupes: [] };
-  const parcourir = (n, p, parent) => {
-    // « Autres » sans état (reste d'un type) : pas un filtre
-    if (!n.etat) return [];
-    a.profondeur[n.id] = p; a.libelle[n.id] = n.libelle; a.parent[n.id] = parent;
-    const d = new Set();
-    for (const x of n.enfants) for (const y of [x.id, ...parcourir(x, p + 1, n.id)]) if (a.profondeur[y]) d.add(y);
-    a.descendants[n.id] = d;
-    return [...d];
-  };
-  if (contenu && contenu.groupes) for (const g of contenu.groupes) {
-    a.groupes.push({ titre: g.titre, noeuds: g.noeuds.filter(n => n.etat) });
-    for (const n of g.noeuds) parcourir(n, 1, null);
+  if (!m.has(k)) {
+    const g = modele.buildGraph(annee, { perimetre });
+    const dans = n => (cle === 'fin' ? n.kind === 'financeur' : cle === 'dest' ? n.kind === 'dest' : n.col === 1 && n.kind !== 'financeur' && n.kind !== 'dest');
+    m.set(k, new Set(Object.values(g.nodes).filter(dans).map(n => n.id)));
   }
-  m.set(k, a);
-  return a;
+  return m.get(k);
+}
+
+// Le nœud existe-t-il dans la colonne de ce périmètre, à un niveau qu'il propose ?
+export function noeudDuPerimetre(modele, e, cle, id) {
+  if (!id || !filtrePossible(e.perimetre, cle)) return false;
+  const r = racinesDuPerimetre(modele, e.perimetre, cle, e.year);
+  if (!(r.has(id) || ancetresDansColonne(modele, cle, id).some(a => r.has(a)))) return false;
+  return profondeurDansColonne(modele, cle, id) <= niveauMax(e.perimetre, cle);
 }
 
 // Filtres possibles par colonne dans ce périmètre.
@@ -78,7 +103,7 @@ export function filtrePossible(perimetre, cle) {
 // Profondeur du nœud filtré dans sa colonne (1 si inconnu).
 export function niveauDuFiltre(modele, e, cle, id) {
   if (!id || !filtrePossible(e.perimetre, cle)) return 1;
-  return arbreColonne(modele, e.perimetre, cle, e.year).profondeur[id] || 1;
+  return profondeurDansColonne(modele, cle, id);
 }
 
 // Niveau affiché d'une colonne : le choix, relevé au niveau du nœud filtré.
@@ -93,13 +118,12 @@ export const CHAMP_FILTRE = { fin: 'activeFin', off: 'activeOff', dest: 'activeG
 // du périmètre affiché (un offreur n'est pas un poste de l'ONDAM).
 export function filtreDe(modele, e, cle) {
   const id = filtrePossible(e.perimetre, cle) ? e[CHAMP_FILTRE[cle]] : null;
-  return id && arbreColonne(modele, e.perimetre, cle, e.year).profondeur[id] ? id : null;
+  return id && noeudDuPerimetre(modele, e, cle, id) ? id : null;
 }
 
-// Nœuds du graphe couverts par le filtre id : lui-même et ses descendants.
+// Nœuds du graphe couverts par le filtre id : lui-même et ses descendants (un
+// membre d'un offreur détaillé, une bande de secteur : par leur bloc).
 export function noeudsDuFiltre(modele, e, cle, g, id) {
-  const a = arbreColonne(modele, e.perimetre, cle, e.year);
-  const ok = new Set([id, ...(a.descendants[id] || [])]);
-  // un membre d'un offreur détaillé, une bande de secteur : rattachés par membreDe / secteurDe
-  return Object.values(g.nodes).filter(n => ok.has(n.id) || ok.has(n.membreDe) || ok.has(n.secteurDe)).map(n => n.id);
+  const couvre = x => !!x && (x === id || ancetresDansColonne(modele, cle, x).includes(id));
+  return Object.values(g.nodes).filter(n => couvre(n.id) || couvre(n.membreDe) || couvre(n.secteurDe) || couvre(n.membreDeFinanceur)).map(n => n.id);
 }

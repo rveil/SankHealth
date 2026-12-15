@@ -113,7 +113,7 @@ export function optionsDeLaVue(modele, e) {
     else if (niveau === 0 || niveau === 1) {
       const d = e.detailler ? N.detailDe(ent, e.perimetre) : null;
       if (d && d.parentMembres) detailMembres = d.parentMembres;
-      det.off = niveau === 1 || !!d || niv.off >= 2;
+      det.off = niveau === 1 || !!d;
     }
   }
   // niveaux de la colonne des financeurs (CSBM, version 0.26.0) : une

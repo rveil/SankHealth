@@ -18,12 +18,24 @@ test('vue par défaut : adresse vide, et réciproquement', () => {
 test('aller-retour de tous les réglages', () => {
   const e = {
     ...DEF, year: 2023, perimetre: 'csbm', detail: { fin: true, off: false, dest: true }, colorMode: 'aval', theme: 'editorial',
-    activeFin: 'menages', activeGroup: 'revenus', profession: 'kines', entite: 'mk', panneau: 'tableau', isoler: true, intermediaires: true, comparer: 2021,
+    activeFin: 'menages', activeOff: 'mk', activeGroup: 'agg_revenus', entite: 'mk', panneau: 'tableau', isoler: true, intermediaires: true, comparer: 2021,
   };
   const q = ecrireEtat(e, modele);
   assert.match(q, /annee=2023/);
   assert.match(q, /detail=fin%2Cdest|detail=fin,dest/);
   assert.deepEqual(lireEtat('?' + q, modele), e);
+  // niveaux de détail par colonne (version 0.70.0) : « detail=fin » = niveau 2, « fin3 » = niveau 3
+  const n3 = { ...DEF, detail: { fin: 3, off: 3, dest: true } };
+  assert.equal(ecrireEtat(n3, modele), 'detail=fin3%2Coff3%2Cdest');
+  assert.deepEqual(lireEtat('?' + ecrireEtat(n3, modele), modele), n3);
+  // filtres à tout niveau ; anciennes adresses : famille de destinations, profession
+  assert.equal(lireEtat('?destination=salaires', modele).activeGroup, 'agg_salaires');
+  assert.equal(lireEtat('?destination=sal_ide', modele).activeGroup, 'sal_ide');
+  assert.equal(lireEtat('?profession=medecins', modele).activeOff, 'agg_med');
+  assert.equal(lireEtat('?profession=kines', modele).activeOff, 'mk');
+  assert.equal(ecrireEtat(lireEtat('?profession=kines', modele), modele), 'offreur=mk');
+  assert.equal(lireEtat('?financeur=amo_rg_maladie', modele).activeFin, 'amo_rg_maladie');
+  assert.equal(lireEtat('?offreur=spec_orl', modele).activeOff, 'spec_orl');
   // la fiche n'est plus une fenêtre (0.22.0) : « panneau=fiche » des anciens liens est ignoré, jamais écrit
   assert.equal(lireEtat('?entite=mk&panneau=fiche', modele).panneau, null);
   assert.equal(ecrireEtat({ ...DEF, entite: 'mk', panneau: 'fiche' }, modele), 'entite=mk');
@@ -51,7 +63,7 @@ test('démo : raccourci « ?demo », anciens liens de parcours et de choix du pa
 });
 
 test('valeurs invalides : chaque réglage retombe sur sa valeur par défaut, sans erreur', () => {
-  const e = lireEtat('?annee=1999&perimetre=pib&detail=x,off&couleurs=rose&style=%E2%80%A6&financeur=etat&destination=loisirs&profession=astronautes&entite=%3Cscript%3E&panneau=fiche&isoler=1&comparer=2025&parcours=inconnu&etape=-3', modele);
+  const e = lireEtat('?annee=1999&perimetre=pib&detail=x,off&couleurs=rose&style=%E2%80%A6&financeur=etats&destination=loisirs&offreur=centrales&profession=astronautes&entite=%3Cscript%3E&panneau=fiche&isoler=1&comparer=2025&parcours=inconnu&etape=-3', modele);
   assert.deepEqual(e, { ...DEF, detail: { fin: false, off: true, dest: false } });
   assert.deepEqual(lireEtat('?%%%&&==', modele), DEF);
   assert.deepEqual(lireEtat('?annee=2023&comparer=2023', modele).comparer, null, 'comparer une année à elle-même : ignoré');

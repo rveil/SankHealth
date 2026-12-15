@@ -29,6 +29,7 @@
 // Chaque fonction renvoie les champs de l'état à changer. Module sans
 // dépendance au navigateur (testé par node --test).
 
+import { filtreDe } from './niveaux-colonnes.js';
 import { estMembre, estMode, estIntermediaire, estSousFinanceur, detaillable, modesPossibles, estBandeSecteur, secteursPossibles, secteursActifs } from './etat.js';
 import { intermediairesPossibles } from './vue.js';
 
@@ -147,11 +148,7 @@ export const idFiche = etat => (etat.isoler && etat.selection ? etat.selection :
 export function blocsDesFiltres(modele, etat) {
   // vue « Pathologies » : pas de filtre
   if (etat.perimetre === 'pathologies') return { fin: null, off: null, dest: null };
-  return {
-    fin: etat.perimetre !== 'ondam' && etat.activeFin ? etat.activeFin : null,
-    off: etat.activeOff || null,
-    dest: etat.perimetre === 'csbm' && etat.activeGroup ? etat.activeGroup : null,
-  };
+  return { fin: filtreDe(modele, etat, 'fin'), off: filtreDe(modele, etat, 'off'), dest: filtreDe(modele, etat, 'dest') };
 }
 
 // Bloc d'un filtre dont la fiche s'affiche, faute de bloc choisi : celui du

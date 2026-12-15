@@ -9,14 +9,22 @@
 // Volets et menus : identifiant → champ de l'état de l'application. La fiche
 // est dépliée (tablette et téléphone, où elle est sinon repliée en bas)
 // quand la commande s'y trouve.
-export const OUVERTURES = { affichage: 'voletAffichage', filtres: 'voletFiltres', partager: 'menuPartager', fiche: 'ficheDepliee' };
+// Version 0.70.0 : plus de volet « Affichage » ; la barre des filtres n'est
+// repliée qu'au téléphone (« Filtres (n) »).
+export const OUVERTURES = { filtres: 'filtresOuverts', partager: 'menuPartager', fiche: 'ficheDepliee' };
 // Le menu « Partager » s'ouvre sur la carte de lecture : la démo ne l'ouvre pas, elle désigne son bouton.
 
 export const REPERES = {
   annees: { sel: '.hf-annees .hf-puces' },
-  'couleur-amont': { dans: '#hf-affichage', bouton: 'Amont', ouvre: 'affichage' },
-  'couleur-aval': { dans: '#hf-affichage', bouton: 'Aval', ouvre: 'affichage' },
-  'filtre-menages': { dans: '#hf-filtres', bouton: 'Ménages', ouvre: 'filtres' },
+  // barre des couleurs, en haut à droite du dessin (version 0.70.0)
+  'couleur-amont': { sel: '.hf-segment[data-couleur="amont"]' },
+  'couleur-aval': { sel: '.hf-segment[data-couleur="aval"]' },
+  // menus des filtres (version 0.70.0), repliés au téléphone
+  'filtre-financeurs': { sel: '[data-filtre="fin"] .hf-filtre-bouton', ouvre: 'filtres' },
+  'filtre-offreurs': { sel: '[data-filtre="off"] .hf-filtre-bouton', ouvre: 'filtres' },
+  // boutons − et + des titres de colonnes (version 0.70.0)
+  'niveau-financeurs': { sel: '[data-niveau="fin"][data-sens="plus"]' },
+  'niveau-offreurs': { sel: '[data-niveau="off"][data-sens="plus"]' },
   'perimetre-ondam': { dans: '.hf-perimetres', bouton: 'ONDAM' },
   'perimetre-pathologies': { dans: '.hf-perimetres', bouton: 'Pathologies' },
   'explorer-recherche': { sel: '#hf-recherche-champ' },
@@ -26,7 +34,7 @@ export const REPERES = {
   'entete-modes': { sel: '[data-entete="modes"]' },
   // le bandeau entier : sur un écran étroit, le montant passe sous le fil d'Ariane
   ariane: { sel: '.hf-entite' },
-  comparer: { sel: '#hf-comparer', ouvre: 'affichage' },
+  comparer: { sel: '#hf-comparer' },
   partager: { sel: '.hf-menu-bouton' },
   // parcours des fonctionnalités (version 0.56.0)
   'explorer-bouton': { sel: '.hf-explorer-bouton' },

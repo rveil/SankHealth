@@ -12,7 +12,8 @@
 import { Component } from 'preact';
 import { html } from './html.js';
 import { fmt } from '../format.js';
-import { arbreColonne, filtrePossible, CHAMP_FILTRE, COLONNES_NIVEAUX } from '../niveaux-colonnes.js';
+import { filtrePossible, CHAMP_FILTRE, COLONNES_NIVEAUX } from '../niveaux-colonnes.js';
+import { contenuColonne } from '../arborescences.js';
 import { libelleNoeudFiltre } from '../vue.js';
 
 // Libellé du menu d'une colonne dans le périmètre.
@@ -23,7 +24,8 @@ export const titreFiltre = (cle, perimetre) => {
 
 // Options d'un menu : [{ id, libelle, montant, profondeur, parent, groupe }], « Tous » en tête.
 export function optionsDuFiltre(modele, etat, cle) {
-  const a = arbreColonne(modele, etat.perimetre, cle, etat.year);
+  const c = COLONNES_NIVEAUX.find(x => x.cle === cle);
+  const a = contenuColonne(modele, { year: etat.year, perimetre: etat.perimetre }, c.colonne) || { groupes: [] };
   const opts = [{ id: '', libelle: 'Tous', profondeur: 0 }];
   const ajouter = (n, p, parent, groupe) => {
     if (!n.etat) return;
