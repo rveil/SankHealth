@@ -496,7 +496,8 @@ export class App extends Component {
     if (blocSelectionne(S) === id && zoomUtile(this.props.modele, S, this.graph, id)) { this.zoomerSur(id, { clavier }); return; }
     this.survolTactile = toucher;
     this.derniereSelection = { id, t: Date.now() };
-    this.selectionner(id, { hoverNode: clavier || toucher ? id : S.hoverNode });
+    // au toucher (version 0.71.0), pas d'infobulle : la fiche s'ouvre et porte l'indice du zoom
+    this.selectionner(id, { hoverNode: clavier ? id : toucher ? null : S.hoverNode });
   }
   onNodeKey = id => e => {
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this.typeAppui = null; this.activer(id, { clavier: true }); }

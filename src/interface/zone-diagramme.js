@@ -64,7 +64,11 @@ function FiltresActifs({ app, filtres, dePerim }) {
 export function BandeauVue({ app, filtres, fiche, dePerim }) {
   const ariane = FilAriane({ app, filtres, fiche });
   const actifs = FiltresActifs({ app, filtres, dePerim });
-  if (!ariane && !actifs) return null;
+  // téléphone (version 0.71.0) : la place du bandeau est réservée dès la vue
+  // d'ensemble, pour que le premier toucher sur un bloc ne déplace pas le
+  // dessin (le second toucher, au même endroit, zoome) ; masquée au-delà
+  if (!ariane && !actifs) return app.state.integre || app.state.impression ? null
+    : html`<div class="hf-bandeau-reserve" aria-hidden="true">Touchez un bloc pour sa fiche, à nouveau pour zoomer</div>`;
   const isole = !!(filtres && filtres.entite);
   return html`<div class=${'hf-bandeau hf-bandeau-vue' + (ariane ? ' hf-entite' : '') + (isole ? ' isole' : '')}>${ariane}${actifs}</div>`;
 }
@@ -85,8 +89,8 @@ export function BandeauComparaison({ app }) {
   const choixRef = (val, libelle, taux) => html`<button type="button" class="hf-ref-choix" data-reference=${val} aria-pressed=${type === val ? 'true' : 'false'}
     disabled=${val === 'inflation' && inflation == null} onClick=${() => app.setState({ reference: val })}>${libelle}${taux != null ? html` (<span class="hf-num">${pctEcart(taux)}</span>)` : null}</button>`;
   return html`<div class="hf-bandeau hf-comparaison" role="status">
-    <div class="hf-ref" role="group" aria-label="Couleur des flux : croissance comparée à">
-      <span class="hf-ref-titre">Couleur des flux : croissance comparée à</span>
+    <div class="hf-ref" role="group" aria-label="Couleur des flux\u00a0: croissance comparée à">
+      <span class="hf-ref-titre">Couleur des flux\u00a0: croissance comparée à</span>
       ${choixRef('inflation', 'l’inflation', inflation)}${choixRef('total', 'la vue', totalPct)}
     </div>
     <strong>Comparaison ${app.comparaison.annee} → ${app.anneeVue()}</strong> : ${fmt(app.graph.total)} contre ${fmt(app.comparaison.total.ref)}${app.comparaison.total.pct != null ? html` (<span class="hf-num">${fmtEcart(app.comparaison.total.ecart)}, ${pctEcart(app.comparaison.total.pct)}</span>)` : null}${k ? html` entre constats\u00a0; <span data-ondam-constant="">à périmètre constant (taux officiels de la Commission des comptes)\u00a0: <span class="hf-num">${pctEcart(k.pct)}</span> <span class=${'hf-statut ' + k.prov.statut}>${LIBELLES_STATUT[k.prov.statut]}</span></span>` : null} ; écart de chaque nœud entre parenthèses, dans le tableau des flux, la fiche et l’export CSV.
@@ -190,7 +194,7 @@ export function Scene({ app, diagramme, fiche, filtreFiche, ficheRepliee, dePeri
     </div>
     ${S.parcours || fiche ? html`<div class=${'hf-cote' + (S.parcours && fiche ? ' double' : '')}>
       ${S.parcours ? html`<${CarteParcours} app=${app} />` : null}
-      <${Fiche} fiche=${fiche} fermer=${app.fermerFiche} app=${app}
+      <${Fiche} fiche=${fiche} fermer=${app.fermerFiche} app=${app} indice=${app.survolTactile && zoomSel && fiche && fiche.id === selId ? 'Touchez à nouveau le bloc pour zoomer' : null}
         filtre=${filtreFiche ? filtreFiche.cle : null} repliee=${ficheRepliee} deplier=${() => app.setState({ ficheDepliee: !S.ficheDepliee })} />
     </div>` : null}
   </div>

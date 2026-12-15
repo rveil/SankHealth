@@ -16,7 +16,8 @@ export const OUVERTURES = { filtres: 'filtresOuverts', reglages: 'reglagesOuvert
 // Le menu « Partager » s'ouvre sur la carte de lecture : la démo ne l'ouvre pas, elle désigne son bouton.
 
 export const REPERES = {
-  annees: { sel: '.hf-annees .hf-puces' },
+  // puces des années ; au téléphone, la liste (version 0.71.0)
+  annees: { sel: '.hf-annees .hf-puces, #hf-annee' },
   // menu « Flux » de la section « Couleurs » (version 0.70.0)
   'couleur-amont': { sel: '[data-filtre="flux"] .hf-filtre-bouton', ouvre: 'reglages' },
   'couleur-aval': { sel: '[data-filtre="flux"] .hf-filtre-bouton', ouvre: 'reglages' },

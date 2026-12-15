@@ -99,6 +99,7 @@ test('accessibilité : axe-core (WCAG 2.1 AA) et contrastes du diagramme', { ski
         await page.getByLabel(/Rechercher un financeur/).fill('kiné');
         assert.deepEqual(await axe(page), [], 'résultats de recherche');
         await page.keyboard.press('Enter');
+        await page.locator('.hf-panneau [data-onglet="detail"]').click(); // mise en perspective : onglet « Détail » (version 0.71.0)
         await page.locator('.hf-perspective').waitFor();
         await page.getByRole('dialog').waitFor({ state: 'detached' });
         assert.deepEqual(await axe(page), [], 'fiche mise en perspective');

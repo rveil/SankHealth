@@ -502,16 +502,18 @@ export function contenusOnglets(fiche, app) {
     p && p.financeurs ? html`<${Financeurs} f=${p.financeurs} />` : null,
     fluxFinance ? flux : null,
     fiche.secteurs ? html`<${ParSecteur} s=${fiche.secteurs} app=${app} />` : null,
+    // fiche d'un organisme : sa présentation est l'essentiel
+    fiche.organisme && app ? html`<${BlocOrganisme} o=${fiche.organisme} app=${app} />` : null,
     fiche.questions && fiche.questions.length && app ? html`<div class="hf-questions-noeud">
       <div class="rubrique" id="hf-questions-noeud">Questions</div>
       <ul aria-labelledby="hf-questions-noeud">${fiche.questions.map(q => html`<li key=${q.id}>${q.href
         ? html`<a href=${q.href}>${q.texte}</a>`
         : html`<button type="button" class="hf-question-noeud" data-question-noeud=${q.id} onClick=${() => app.ouvrirQuestion(q.etat)}>${q.texte}</button>`}</li>`)}</ul>
     </div>` : null,
-    fiche.lienOrganisme && app ? html`<p class="texte">Données dans le champ de la source : <button type="button" class="hf-lien-organisme"
-      onClick=${() => app.ouvrirEntite(fiche.lienOrganisme.id, { perimetre: 'csbm' })}>« ${fiche.lienOrganisme.libelle} »</button>.</p>` : null,
-    fiche.liensOrganismes && app ? html`<p class="texte">Données dans le champ de la source : ${fiche.liensOrganismes.map((o, i) => html`${i ? ', ' : ''}<button type="button" class="hf-lien-organisme"
-      onClick=${() => app.ouvrirEntite(o.id, { perimetre: 'csbm' })}>« ${o.libelle} »</button>`)}.</p>` : null,
+    fiche.lienOrganisme && app ? html`<p class="texte">Données dans le champ de la source : <button type="button" class="hf-lien-organisme"
+      onClick=${() => app.ouvrirEntite(fiche.lienOrganisme.id, { perimetre: 'csbm' })}>« ${fiche.lienOrganisme.libelle} »</button>.</p>` : null,
+    fiche.liensOrganismes && app ? html`<p class="texte">Données dans le champ de la source : ${fiche.liensOrganismes.map((o, i) => html`${i ? ', ' : ''}<button type="button" class="hf-lien-organisme"
+      onClick=${() => app.ouvrirEntite(o.id, { perimetre: 'csbm' })}>« ${o.libelle} »</button>`)}.</p>` : null,
   ];
   const evolution = [
     lignesEv.length ? html`<${LignesPerspective} lignes=${lignesEv} />` : null,
@@ -529,7 +531,6 @@ export function contenusOnglets(fiche, app) {
     </div>` : null,
     fiche.reperes ? html`<${Reperes} r=${fiche.reperes} sources=${app ? app.props.donnees.sources : {}} annee=${app ? app.state.year : null} />` : null,
     fiche.organismes && app ? html`<${ParOrganisme} dec=${fiche.organismes} app=${app} />` : null,
-    fiche.organisme && app ? html`<${BlocOrganisme} o=${fiche.organisme} app=${app} />` : null,
     fluxFinance ? null : flux,
   ];
   const sources = [
@@ -545,7 +546,7 @@ export function contenusOnglets(fiche, app) {
         : html`<span>${s.libelle}</span>`)}
     </div>` : null,
     fiche.verifications && fiche.verifications.length ? html`<div class="hf-verifications">
-      <p class="hf-verifie-titre">Vérifié avec :</p>
+      <p class="hf-verifie-titre">Vérifié avec :</p>
       <ul>${fiche.verifications.map(v => html`<li>${v.url
         ? html`<a href=${v.url} target="_blank" rel="noopener">↗ ${v.libelle}<span class="hf-invisible"> (nouvel onglet)</span></a>`
         : v.libelle}${v.controles.length ? html` <span class="hf-perspective-note">${v.controles.slice(0, 2).join(' ')}</span>` : null}</li>`)}</ul>
@@ -566,10 +567,11 @@ export function ongletAffiche(choix, presents) {
 }
 
 // filtre : clé du filtre dont le bloc est sélectionné (la croix le retire) ;
-// repliee, deplier : barre repliée de la tablette et du téléphone. Les boutons
+// repliee, deplier : barre repliée de la tablette et du téléphone ; indice :
+// geste suivant après un toucher (« Touchez à nouveau… »). Les boutons
 // « Zoomer » et « Retour » ont disparu en 0.71.0 (zoom : second clic ou
 // double-clic sur le bloc ; retour : fil d'Ariane).
-export function Fiche({ fiche, fermer, app, filtre = null, repliee = false, deplier = null }) {
+export function Fiche({ fiche, fermer, app, filtre = null, repliee = false, deplier = null, indice = null }) {
   if (!fiche) return null;
   const pastilleStatut = fiche.statut ? html`<span class=${'hf-statut ' + fiche.statut}>${LIBELLES_STATUT[fiche.statut]}</span>` : null;
   const pastilleControle = fiche.controle || !fiche.statut ? null : html`<span class="hf-statut controle" title="Valeur non encore confrontée à sa source">Non contrôlé</span>`;
@@ -617,6 +619,7 @@ export function Fiche({ fiche, fermer, app, filtre = null, repliee = false, depl
             ${fiche.fourchette ? html`<div class="chiffre-fourchette hf-num">${fiche.fourchette}</div>` : null}</div>
           <div><div class="chiffre-libelle">${fiche.partLibelle}</div><div class="chiffre hf-num">${fiche.part}</div></div>
         </div>
+        ${indice ? html`<p class="hf-fiche-indice">${indice}</p>` : null}
       </div>
       <div class="corps" id="hf-fiche-corps">
         ${presents.length > 1 ? html`<div class="hf-fiche-onglets" role="tablist" aria-label="Rubriques de la fiche" onKeyDown=${clavier}>

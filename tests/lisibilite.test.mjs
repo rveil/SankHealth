@@ -99,7 +99,9 @@ test('cibles : 24 px au moins, 44 px au toucher', { skip: SAUT, timeout: 120000 
     // toucher : 44 px (zone cliquable des boutons « i » étendue, vérifiée à 20 px de leur centre)
     o = await ouvrir(env, { ...TELEPHONE, volet: 'replie' });
     for (const [nom, , h] of await mesures(o.page)) if (nom.startsWith('hf-puce')) assert.ok(h >= 43.5, `${nom} : hauteur ${h}`);
+    // au téléphone, les tuiles forment un ruban défilant (version 0.71.0) : chaque bouton est amené à l'écran
     const ok = await o.page.evaluate(() => [...document.querySelectorAll('.hf-tuile-info')].map(b => {
+      b.scrollIntoView({ block: 'nearest', inline: 'center' });
       const r = b.getBoundingClientRect(), cx = r.x + r.width / 2, cy = r.y + r.height / 2;
       return [[-20, 0], [20, 0], [0, -20], [0, 20]].every(([dx, dy]) => { const e = document.elementFromPoint(cx + dx, cy + dy); return e === b; });
     }));

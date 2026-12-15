@@ -65,6 +65,7 @@ test('ONDAM à périmètre constant : affiché dans la fiche du périmètre et d
   try {
     const { page, journal } = await ouvrir(env, { viewport: { width: 1440, height: 900 } });
     await page.goto(env.adresse + '?perimetre=ondam&entite=perimetre.ondam&periode=2023-2025');
+    await page.locator('.hf-panneau [data-onglet="evolution"]').click(); // onglet « Évolution » (version 0.71.0)
     await page.waitForSelector('[data-ondam-constant]');
     const fiche = await page.locator('.hf-croissance').innerText();
     assert.match(fiche, /entre constats/);

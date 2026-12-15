@@ -86,11 +86,18 @@ test('téléphone et tablette', { skip: SAUT, timeout: 240000 }, async t => {
           const r = await noeud.locator('rect').first().boundingBox();
           await page.touchscreen.tap(r.x + r.width / 2, r.y + Math.min(r.height / 2, 20));
         };
+        await noeud.evaluate(e => e.scrollIntoView({ block: 'center' }));
+        const avant = await noeud.locator('rect').first().boundingBox();
         await toucher();
-        const bulle = page.locator('.hf-infobulle');
-        await bulle.waitFor();
-        assert.match(await bulle.textContent(), /Hôpitaux publics.*touchez à nouveau pour zoomer/s);
-        assert.equal(new URL(page.url()).searchParams.get('entite'), 'agg_es_pub');
+        // version 0.71.0 : pas d'infobulle au toucher (la fiche la remplace) ; l'indice du zoom est dans la fiche
+        await page.waitForFunction(() => new URLSearchParams(location.search).get('entite') === 'agg_es_pub');
+        assert.equal(await page.locator('.hf-infobulle').count(), 0, 'pas d’infobulle au toucher');
+        assert.match(await page.locator('.hf-panneau .hf-fiche-indice').textContent(), /Touchez à nouveau le bloc pour zoomer/);
+        // le dessin ne bouge pas entre deux touchers (place du bandeau réservée au téléphone)
+        if (largeur < 768) {
+          const apres = await noeud.locator('rect').first().boundingBox();
+          assert.ok(Math.abs(apres.y - avant.y) < 1, `bloc immobile au premier toucher (${avant.y} → ${apres.y})`);
+        }
         assert.equal(await page.getByRole('dialog').count(), 0, 'pas de fenêtre au premier toucher');
         const fiche = page.locator('.hf-panneau');
         const hauteur = page.viewportSize().height;
@@ -103,13 +110,11 @@ test('téléphone et tablette', { skip: SAUT, timeout: 240000 }, async t => {
         // toucher le fond : fin du survol, et un cran remonté (la fiche se ferme, la sélection est quittée)
         const d = await page.locator('.hf-diagramme').boundingBox();
         await page.touchscreen.tap(d.x + 4, Math.min(d.y + d.height, f.y) - 4);
-        await bulle.waitFor({ state: 'detached' });
         await fiche.waitFor({ state: 'detached' });
         assert.equal(new URL(page.url()).searchParams.get('entite'), null);
         // premier toucher : la sélection ; second toucher : zoom
         await toucher();
-        await bulle.waitFor();
-        assert.equal(new URL(page.url()).searchParams.get('entite'), 'agg_es_pub');
+        await page.waitForFunction(() => new URLSearchParams(location.search).get('entite') === 'agg_es_pub');
         await toucher();
         await page.waitForSelector('[data-noeud="chu_chr"]');
         assert.equal(new URL(page.url()).searchParams.get('isoler'), '1');

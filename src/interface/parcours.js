@@ -175,6 +175,13 @@ export class Repere extends Component {
       scrollBy({ top: r.top - Math.min(120, bas / 3), behavior: 'auto' });
       r = el.getBoundingClientRect();
     }
+    // commande dans le ruban des tuiles du téléphone (version 0.71.0) : le ruban
+    // défile horizontalement jusqu'à elle, pendant le même délai
+    const ruban = el.closest('.hf-ruban');
+    if (performance.now() - this.depuis < 1500 && ruban && ruban.scrollWidth > ruban.clientWidth) {
+      const c = ruban.getBoundingClientRect();
+      if (r.left < c.left || r.right > c.right) { ruban.scrollLeft += r.left - c.left - Math.max(8, (c.width - r.width) / 2); r = el.getBoundingClientRect(); }
+    }
     // commande dans une fenêtre ou dans la fiche qui défile (rubrique
     // « Croissance annuelle moyenne », version 0.56.0) : la fenêtre défile
     // jusqu'à elle, pendant le même délai

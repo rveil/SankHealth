@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 import path from 'node:path';
 import { chargerTout, lireTexte, RACINE } from './aides.mjs';
-import { SAUT, demarrer, ouvrir, dessinAJour, vueTableau } from './navigateur.mjs';
+import { SAUT, demarrer, ouvrir, dessinAJour, vueTableau, onglet } from './navigateur.mjs';
 import { etatParDefaut, lireEtat, ecrireEtat } from '../src/etat.js';
 import { grapheDeLaVue } from '../src/vue.js';
 import { comparer } from '../src/comparaison.js';
@@ -358,9 +358,12 @@ test('registre : la source du partage volume/prix est consultée à la date de c
 
 // ---- dans le navigateur ----
 
+// fiche ouverte sur son onglet « Évolution » (version 0.71.0), s'il existe
 async function fiche(page, env, requete) {
   await page.goto(env.adresse + requete);
   await page.locator('#hf-fiche-titre').waitFor();
+  const o = page.locator('.hf-panneau [data-onglet="evolution"]');
+  if (await o.count()) await o.click();
   await dessinAJour(page);
 }
 
@@ -372,12 +375,12 @@ test('fiche dans le navigateur : sparkline, taux annuel moyen à 2023 par défau
     await fiche(page, env, '?entite=pharmacies');
     const serie = evolution(modele, E, 'pharmacies').serie;
     // sparkline : série complète, dernière année provisoire distinguée, statut dans le nom accessible
-    const courbe = page.locator('.hf-perspective .hf-courbe');
+    const courbe = page.locator('[data-ratio="evolution"] .hf-courbe');
     // points de la série (les points du repère d'inflation, version 0.64.0, sont dans leur groupe)
     assert.equal(await courbe.locator(':scope > circle').count(), serie.length);
     assert.equal(await courbe.locator('.hf-courbe-provisoire').count(), 1);
     assert.match(await courbe.getAttribute('aria-label'), /\(provisoire\).*statut : (officiel|calculé|estimation)/);
-    assert.match(await page.locator('.hf-perspective').textContent(), /Évolution 2021-2025/);
+    assert.match(await page.locator('[data-ratio="evolution"]').textContent(), /Évolution 2021-2025/);
     // taux annuel moyen par défaut : 2023 à la dernière année
     const periode = page.locator('.hf-croissance');
     assert.equal(await periode.locator('select[data-borne="de"]').inputValue(), '2023');
@@ -399,7 +402,7 @@ test('fiche dans le navigateur : sparkline, taux annuel moyen à 2023 par défau
     await periode.locator('select[data-borne="de"]').selectOption('2024');
     assert.equal(await periode.locator('select[data-borne="a"]').inputValue(), String(DERNIERE));
     // lien partagé : la période est restaurée
-    await page.goto(env.adresse + '?entite=pharmacies&periode=2022-2024');
+    await fiche(page, env, '?entite=pharmacies&periode=2022-2024');
     await page.locator('.hf-croissance').waitFor();
     assert.equal(await page.locator('.hf-croissance select[data-borne="de"]').inputValue(), '2022');
     assert.equal(await page.locator('.hf-croissance select[data-borne="a"]').inputValue(), '2024');
@@ -444,7 +447,7 @@ test('aval dans le navigateur : ni évolution, ni croissance, ni prix-volume, ni
     for (const requete of ['?entite=agg_salaires', '?entite=agg_charges', '?entite=pharmacies&isoler=1&intermediaires=1&selection=grossistes']) {
       await fiche(page, env, requete);
       const texte = await page.locator('.hf-panneau').textContent();
-      assert.equal(await page.locator('.hf-croissance, .hf-prix-volume, .hf-perspective .hf-courbe').count(), 0, requete);
+      assert.equal(await page.locator('.hf-croissance, .hf-prix-volume, [data-ratio="evolution"] .hf-courbe').count(), 0, requete);
       assert.doesNotMatch(texte, /Évolution 20|Croissance annuelle|Prix et volume/, requete);
     }
     // survol : sparkline pour un financeur et un offreur, jamais pour une destination
@@ -538,6 +541,7 @@ test('accessibilité : comparaison colorée, fiche avec taux et décomposition, 
       await page.mouse.move(2, 2);
       // fiche : taux, limites et tableau prix-volume
       await page.goto(env.adresse + `?entite=pharmacies&periode=2022-${DERNIERE}&style=${style}`);
+      await onglet(page, 'evolution');
       await page.locator('.hf-prix-volume').waitFor(); await dessinAJour(page);
       await page.waitForTimeout(300);
       assert.deepEqual(await axe(page), [], `${style} : fiche`);
