@@ -4,7 +4,8 @@
 // quand la vidéo est produite (outils/assembler-video.mjs, docs/mise-a-jour.md),
 // renseigner ici les chemins, relatifs à la racine du site :
 //   { webm: 'assets/video/presentation.webm', mp4: 'assets/video/presentation.mp4',
-//     soustitres: 'assets/video/presentation.fr.vtt', affiche: 'assets/video/presentation.jpg', duree: 'environ 2 minutes' }
+//     soustitres: 'assets/video/presentation.fr.vtt', incrustes: true, affiche: 'assets/video/presentation.jpg', duree: 'environ 2 minutes' }
+// (incrustes : sous-titres incrustés dans l'image par outils/assembler-video.mjs, version 0.71.1)
 // Un test vérifie que chaque fichier déclaré existe.
 //
 // Module sans dépendance au navigateur.

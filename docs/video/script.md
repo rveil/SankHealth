@@ -46,10 +46,10 @@ Version 0.71.1. Voix de l’auteur, sous-titres tirés mot pour mot de ce texte 
 
 ## Plan 7 : Sources et écarts (fichier `plan-7`)
 
-- Durée visée : 20 s ; 44 mots.
+- Durée visée : 16 s ; 33 mots.
 - À l’écran : Ouverture du panneau « Sources » (organismes, note de méthode), puis la page « Écarts et incohérences ».
 
-> Les sources restent à portée de main : les organismes de chaque vue et la note de méthode. Ce qui ne se raccorde pas est recensé sur une page dédiée, plutôt que caché. Chaque vue a son lien, et se télécharge ou se partage.
+> Les sources restent à portée de main : les organismes de chaque vue et la note de méthode. Ce qui ne se raccorde pas est recensé sur une page dédiée, plutôt que caché.
 
 ## Plan 8 : Fin (fichier `plan-8`)
 
@@ -58,7 +58,7 @@ Version 0.71.1. Voix de l’auteur, sous-titres tirés mot pour mot de ce texte 
 
 > Pour une première visite, la Démo enchaîne quelques vues commentées. Les flux financiers de la santé : à explorer librement.
 
-Total : 273 mots, environ 129 s (deux minutes et quelques secondes).
+Total : 261 mots, environ 125 s (deux minutes et quelques secondes).
 
 ## Consignes d’enregistrement
 
@@ -68,4 +68,16 @@ Total : 273 mots, environ 129 s (deux minutes et quelques secondes).
 - **Matériel** : un téléphone suffit. Le tenir à une vingtaine de centimètres de la bouche, un peu de côté, sans le toucher pendant la prise ; mode avion pour éviter les notifications.
 - **Pièce** : calme et meublée (rideaux, livres, canapé), fenêtres fermées, sans ventilateur ni réfrigérateur proche ; éviter les pièces vides et carrelées, qui résonnent.
 - **Ton** : posé et naturel, comme une explication à un collègue ; marquer une courte pause aux points.
-- **Après** : `node outils/enregistrer-video.mjs <travail> <dossier des voix>`, puis `node outils/assembler-video.mjs <travail> <dossier des voix> --essai` pour contrôler, enfin sans `--essai` pour publier (procédure : `docs/mise-a-jour.md`, « Vidéo de présentation »).
+- **Les enregistrements ne sont pas versionnés** : ils restent dans un dossier hors du dépôt.
+
+## Assembler la vidéo finale
+
+À partir d’un dossier `<voix>` qui contient `plan-1` à `plan-8` (un fichier par plan, extension WAV, FLAC, M4A, MP3, OGG ou OPUS), depuis la racine du dépôt :
+
+```bash
+node outils/enregistrer-video.mjs /tmp/video-travail <voix>
+node outils/assembler-video.mjs /tmp/video-travail <voix> --essai --incruster   # contrôle : /tmp/video-travail/maquette.mp4
+node outils/assembler-video.mjs /tmp/video-travail <voix>                       # publication : assets/video/
+```
+
+La première commande enregistre les images, chaque plan durant la durée de sa voix plus une marge ; la deuxième produit une maquette sonore à regarder avant de publier ; la troisième écrit dans `assets/video/` `presentation.webm`, `presentation.mp4`, `presentation.fr.vtt` et `presentation.jpg`, avec les sous-titres incrustés par défaut (petits, en bas, fond semi-transparent, calés sur la durée réelle de chaque fichier de voix ; `--sans-incrustation` les laisse au seul fichier WebVTT), puis affiche la déclaration à recopier dans `src/video.js` (avec `incrustes: true`), qui fait apparaître le bouton « Vidéo ». Nécessite Playwright et Chromium, `ffmpeg` (avec libass, libvpx-vp9, libopus, libx264) et `ffprobe`. Procédure complète : `docs/mise-a-jour.md`, « Vidéo de présentation ».
