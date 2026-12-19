@@ -1,0 +1,57 @@
+profession;regroupement;specialite;annee;revenu_activite_ensemble;revenu_activite_secteur1;revenu_activite_secteur2;revenu_liberal_ensemble;revenu_liberal_secteur1;revenu_liberal_secteur2
+Chirurgiens-dentistes;sans objet;sans objet;2017;107100;106900;161800;86800;86800;89900
+Chirurgiens-dentistes;sans objet;sans objet;2021;118100;118000;179600;108900;108900;123600
+Sages-femmes²;sans objet;sans objet;2017;31400;31400;sans objet;26900;26900;sans objet
+Sages-femmes²;sans objet;sans objet;2021;42200;42200;sans objet;36900;36900;sans objet
+Infirmiers²;sans objet;sans objet;2017;48200;48200;sans objet;46500;46500;sans objet
+Infirmiers²;sans objet;sans objet;2021;57100;57100;sans objet;53100;53100;sans objet
+Kinésithérapeutes²;sans objet;sans objet;2017;45900;45900;sans objet;43700;43700;sans objet
+Kinésithérapeutes²;sans objet;sans objet;2021;51100;51100;sans objet;47500;47500;sans objet
+Médecins;Omnipraticiens;Omnipraticiens;2017;90800;92200;78200;86700;88300;73300
+Médecins;Spécialités médicales (hors omnipraticiens);Ensemble;2017;123000;121300;126600;108300;106100;112700
+Médecins;Spécialités médicales (hors omnipraticiens);Anesthésistes-réanimateurs;2017;203100;180000;230400;190900;165700;220700
+Médecins;Spécialités médicales (hors omnipraticiens);Cardiologues;2017;162200;161600;164600;139100;138600;141500
+Médecins;Spécialités médicales (hors omnipraticiens);Dermatologues;2017;91400;84700;100800;86500;81800;93100
+Médecins;Spécialités médicales (hors omnipraticiens);Gastro-entérologues;2017;143100;138700;149800;124400;118000;134300
+Médecins;Spécialités médicales (hors omnipraticiens);Oncologues médicaux;2017;146700;145700;149400;118600;121100;111300
+Médecins;Spécialités médicales (hors omnipraticiens);Pédiatres;2017;84800;81000;91500;74200;70600;80500
+Médecins;Spécialités médicales (hors omnipraticiens);Pneumologues;2017;126400;129600;111500;109600;113200;92900
+Médecins;Spécialités médicales (hors omnipraticiens);Psychiatres et neuropsychiatres;2017;88400;88500;88700;75300;75700;75100
+Médecins;Spécialités médicales (hors omnipraticiens);Rhumatologues;2017;97400;95700;99400;88200;89400;87000
+Médecins;Spécialités médicales (hors omnipraticiens);Autres spécialistes;2017;113000;124400;97300;92300;102600;78100
+Médecins;Spécialités médico-chirurgicales1;Ensemble;2017;141900;115100;160900;127100;102800;144300
+Médecins;Spécialités médico-chirurgicales1;Gynécologues-obstétriciens;2017;110700;88700;126000;93900;72400;108700
+Médecins;Spécialités médico-chirurgicales1;Ophtalmologistes;2017;183400;140500;216000;172200;134700;200700
+Médecins;Spécialités médico-chirurgicales1;Oto-rhino-laryngologistes;2017;129500;122100;134200;112100;105200;116500
+Médecins;Spécialités chirurgicales;Ensemble;2017;180900;153700;190200;151800;109900;165600
+Médecins;Spécialités de plateau médico-technique;Ensemble;2017;224600;220700;243800;185400;181500;205300
+Médecins;Spécialités de plateau médico-technique;Anatomo-cyto-pathologistes;2017;181400;177000;203500;167100;162100;192900
+Médecins;Spécialités de plateau médico-technique;Médecins nucléaires;2017;210500;204300;238900;170900;165400;195800
+Médecins;Spécialités de plateau médico-technique;Radiologues;2017;275200;275900;262800;216100;214000;252100
+Médecins;Spécialités de plateau médico-technique;Radiothérapeutes;2017;430000;426200;467300;379300;371200;458000
+Médecins;Ensemble, hors omnipraticiens;Ensemble, hors omnipraticiens;2017;146100;138700;156100;126700;118300;137900
+Médecins;Ensemble;Ensemble;2017;115200;107400;143200;104400;98100;127200
+Médecins;Omnipraticiens;Omnipraticiens;2021;98300;98800;88600;93500;94000;82900
+Médecins;Spécialités médicales (hors omnipraticiens);Ensemble;2021;127800;128300;127100;115600;115100;116300
+Médecins;Spécialités médicales (hors omnipraticiens);Anesthésistes-réanimateurs;2021;191700;178300;201200;182400;166000;194100
+Médecins;Spécialités médicales (hors omnipraticiens);Cardiologues;2021;163000;164700;158000;144600;145400;142300
+Médecins;Spécialités médicales (hors omnipraticiens);Dermatologues;2021;96800;90100;105400;92600;87300;99500
+Médecins;Spécialités médicales (hors omnipraticiens);Gastro-entérologues;2021;149000;149300;148600;134000;132700;135400
+Médecins;Spécialités médicales (hors omnipraticiens);Oncologues médicaux;2021;187000;181800;202000;171100;169800;174500
+Médecins;Spécialités médicales (hors omnipraticiens);Pédiatres;2021;88300;86800;90100;79900;77400;82800
+Médecins;Spécialités médicales (hors omnipraticiens);Pneumologues;2021;129800;135500;111000;114700;120600;95300
+Médecins;Spécialités médicales (hors omnipraticiens);Psychiatres et neuropsychiatres;2021;92700;93600;91600;81400;82900;79400
+Médecins;Spécialités médicales (hors omnipraticiens);Rhumatologues;2021;92100;90100;93700;83300;83900;82900
+Médecins;Spécialités médicales (hors omnipraticiens);Autres spécialistes;2021;114900;128100;97200;98800;110400;83200
+Médecins;Spécialités médico-chirurgicales1;Ensemble;2021;150000;124800;161900;137400;112300;149100
+Médecins;Spécialités médico-chirurgicales1;Gynécologues-obstétriciens;2021;117600;96700;126600;102500;79700;112300
+Médecins;Spécialités médico-chirurgicales1;Ophtalmologistes;2021;191900;150100;213500;182700;143100;203300
+Médecins;Spécialités médico-chirurgicales1;Oto-rhino-laryngologistes;2021;133100;125700;136400;118400;110300;122100
+Médecins;Spécialités chirurgicales;Ensemble;2021;178300;162200;181700;156900;120000;164700
+Médecins;Spécialités de plateau médico-technique;Ensemble;2021;228700;234100;211900;211500;216300;196700
+Médecins;Spécialités de plateau médico-technique;Anatomo-cyto-pathologistes;2021;189400;196400;169300;178600;186200;156600
+Médecins;Spécialités de plateau médico-technique;Médecins nucléaires;2021;212600;216100;202900;196000;198800;188400
+Médecins;Spécialités de plateau médico-technique;Radiologues;2021;283300;287900;226600;254400;257300;218600
+Médecins;Spécialités de plateau médico-technique;Radiothérapeutes;2021;417400;405300;486600;395400;386200;448000
+Médecins;Ensemble, hors omnipraticiens;Ensemble, hors omnipraticiens;2021;153200;151200;155100;138800;135500;142000
+Médecins;Ensemble;Ensemble;2021;124000;115000;149000;114700;106800;136600

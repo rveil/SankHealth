@@ -1,0 +1,31 @@
+secteur;groupe;2019;2020;2021;2022;2023;2024
+Secteur Public;Médecins et assimilés;88585.7;90603.6;91958.5;91883;92853.7;95082
+Secteur Public;Internes;33279;34900;36520;38213;40264;41980
+Secteur Public;Sages-femmes;12916.8;13014;13312;13239.3;13450.1;13678
+Secteur Public;Infirmiers;257194;260757.2;263659.4;259235.6;263999.2;267414
+Secteur Public;Aides-soignants;222044.2;225341.9;227857.7;224870.5;228477;227505
+Secteur Public;Filière administrative;102667.9;104708.6;109929.9;111037.9;114827.2;115516
+Secteur Public;Autre Personnel;323841;330989;323270;319786;327001.1;326433
+Secteur Public;dont Autres soignants;155990.6;160273.5;149608.9;147169.3;153482;152096
+Secteur Public;dont Autres non soignants;167850;170715.9;173660.6;172617;173519;174337
+Secteur Public;Total Public;1040528.6;1060314.3;1066507.6;1058265.2;1080872.3;1087608
+Secteur Privé;Médecins et assimilés;18711.2;19119.5;19591.9;20268.7;20966;21400
+Secteur Privé;Internes;2645;2654;2663;2884;3029;3181
+Secteur Privé;Sages-femmes;3714.4;3552.7;3549.7;3411.2;3367;3275
+Secteur Privé;Infirmiers;89821.1;89152.7;88704.3;87593.5;89312.8;90360
+Secteur Privé;Aides-soignants;58609.6;58004.3;57413.6;56835.5;58138.9;58288
+Secteur Privé;Filière administrative;41210.8;40956.5;42436.4;42159;42739.9;43064
+Secteur Privé;Autre Personnel;91262;91487;93527;94747;96929;98593
+Secteur Privé;dont Autres soignants;59740.6;59621.2;61192.8;61635.4;62742.9;63386
+Secteur Privé;dont Autres non soignants;31521.9;31866.1;32334.4;33111.7;34185.9;35207
+Secteur Privé;Total Privé;305974.2;304926.7;307886;307898.9;314482.5;318161
+Ensemble (Public+Privé);Médecins et assimilés;107296.9;109723.1;111550.4;112151.7;113819.7;116482
+Ensemble (Public+Privé);Internes;35924;37554;39183;41097;43293;45161
+Ensemble (Public+Privé);Sages-femmes;16631.2;16566.7;16861.7;16650.5;16817.1;16953
+Ensemble (Public+Privé);Infirmiers;347015.1;349909.9;352363.7;346829.1;353312;357774
+Ensemble (Public+Privé);Aides-soignants;280653.8;283346.2;285271.3;281706;286615.9;285793
+Ensemble (Public+Privé);Filière administrative;143878.7;145665.1;152366.3;153196.9;157567.1;158580
+Ensemble (Public+Privé);Autre Personnel;415103;422476;416797;414533;423930.1;425026
+Ensemble (Public+Privé);dont Autres soignants;215731.2;219894.7;210801.7;208804.7;216224.9;215482
+Ensemble (Public+Privé);dont Autres non soignants;199371.9;202582;205995;205728.7;207704.9;209544
+Ensemble (Public+Privé);Total Ensemble;1346502.8;1365241;1374393.6;1366164.1;1395354.8;1405769

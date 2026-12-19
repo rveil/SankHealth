@@ -76,3 +76,10 @@ Mentions légales du site de l'Insee (https://www.insee.fr/fr/information/200846
 - empreinte SHA-256 de l'extrait : `aa24423d30ae15f8dec2a82d1485c37deeb26886bca3280c15aca046d026b95b` ;
 - contrôle : les années communes à deux éditions (2022, 2023) ont la même valeur ; la série en base 2015 est arrêtée depuis le passage à la base 2025 (janvier 2026), les moyennes 2021 à 2025 sont complètes ;
 - usage : `data/perspective.json` (`ipc`), source `insee_ipc` ; repère « si la dépense avait suivi l'inflation » (`src/inflation.js`) ; transcription contrôlée par `tests/inflation.test.mjs`.
+
+## `non-salaries-2024-sante-extrait.csv` (étude « Professions », 19 décembre 2026)
+
+- publication : « Revenus d'activité des non-salariés par activité — Données annuelles 2019 et 2024 », Chiffres-clés de l'Insee, parus le 9 décembre 2026, https://www.insee.fr/fr/statistiques/2381330 (base non-salariés 2024 ; champ France hors Mayotte, hors agriculture, non-salariés au 31 décembre) ;
+- fichier : `marc-salair-rev-non-salarie.xlsx`, https://www.insee.fr/fr/statistiques/fichier/2381330/marc-salair-rev-non-salarie.xlsx, téléchargé le 19 décembre 2026, SHA-256 `f269192f988cfa7ec15f414da3d0c3703e5f397580e903ed10f1130fc6b5208b` ;
+- contenu de l'extrait : feuille « Figure 1 », lignes « Santé humaine et action sociale », « médecins et dentistes », « professions paramédicales et sages-femmes » et « Ensemble » (effectifs en milliers y compris micro-entrepreneurs, revenu mensuel moyen hors micro-entrepreneurs, par sexe) ; SHA-256 `a3fe78ebdc4a3ccdd5731e728a4d3c6745710c25f7d5db775aba24b138012f4c` ;
+- usage : aucun dans le site ; contrôle d'ordre de grandeur des revenus libéraux (`docs/recherche/professions.md`).
