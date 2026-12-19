@@ -20,6 +20,13 @@ Tous les fichiers ont été téléchargés le 7 décembre 2026 sur le site de la
 - pages extraites : 1 (tableau 1 : soins courants des spécialistes, 2015 à 2025) et 3 (tableau 2 : décomposition par spécialité et par secteur conventionnel en 2025) ; ajoutées le 12 décembre 2026 (médecins par secteur conventionnel, `docs/lots/medecins-secteurs.md`) : 2 (texte : parts du secteur 1 et du secteur 2 Optam en 2021 et en 2025), 4 (graphique 2, texte sur la prise en charge des cotisations réservée au secteur 1, tableau 3 : contrats et assimilés), 5 (graphique 3 : structure de la dépense par secteur ; texte : dépassements, part du secteur 2 en 2021 et en 2025), 6 (tableau 4 : effectifs ; graphique 4 : part des dépassements par secteur) et 7 (tableau 5 : part des dépassements dans les honoraires par spécialité et par secteur ; tableau 6 : financement, 2025) ; même PDF, même empreinte, relu le 12 décembre 2026 ;
 - empreinte SHA-256 de l'extrait : `97396f16b3464fbf103af0b493df7b77beab85e639aa6f2ae0e221df9a81acdc` (avant l'ajout des pages 2 et 4 à 7 : `85681a73846a6a35dcd9f1510abf2bde692906339890c891b4bee509a852c4ef`) (contrôlée par `tests/organismes.test.mjs`).
 
+## `cns-2026-ouvrage-infirmiers-extrait.txt` (recherche du 19 décembre 2026 : infirmiers en pratique avancée)
+
+- publication : Les dépenses de santé en 2025 — Édition 2026, ouvrage complet ; même PDF que `cns-2026-ouvrage-remunerations-extrait.txt` (empreinte `701218541a1154381ee1af22ab33f6e8616185a4663d36c66b2b13117d6988ef`, obtenu de nouveau le 19 décembre 2026 par l'outil de lecture de pages web) ;
+- pages extraites (PDF) : 116 à 118 (fiche 15, « Les soins infirmiers » : champ, tableau 1, financement), 231 (annexe 3 : soins infirmiers de longue durée repérés par la nomenclature des actes), 244 (annexe 4 : montants issus du SNDS depuis 2021) ;
+- recherche dans le texte intégral de l'ouvrage : aucune mention de la pratique avancée ni d'Asalée ;
+- empreinte SHA-256 de l'extrait : `5087f0c525187a122717a53dd046b35e92c4ec01ef874bb630b8d15110e4ae5b`.
+
 ## `cns-2026-fiche04-extrait.txt` (version 0.58.0)
 
 - publication : Les dépenses de santé en 2025 (comptes de la santé, édition 2026), fiche 4 « Le financement de la dépense courante de santé au sens international » ;

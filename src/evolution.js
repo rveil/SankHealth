@@ -74,17 +74,67 @@ export function croissance(serie, periode) {
 // Phrases des limites d'une lecture d'évolution, dans l'ordre d'importance.
 // Aucun montant ni pourcentage n'y est écrit : seuls les années, l'édition et
 // la mention de la série y figurent.
-export function limitesEvolution(donnees, c) {
+// traitement : série en année de traitement (règle « montants », Open DAMIR),
+// que la notion d'année provisoire des comptes de la santé ne concerne pas.
+export function limitesEvolution(donnees, c, serie = null, traitement = false) {
   const l = [
     'Euros courants, sans correction de l’inflation : une hausse nominale n’est pas une hausse en volume.',
-    `Série de l’édition ${donnees.agregats.edition_drees} des comptes de la santé (DREES) : chaque édition révise les années antérieures.`,
+    serie || mentionDREES(donnees),
   ];
-  if (c && c.provisoire) l.push(`${c.a} est une année provisoire : la fin de la période sera révisée.`);
-  if (c && c.departProvisoire) l.push(`${c.de} est une année provisoire.`);
+  if (traitement) l.push('Année de traitement : les montants d’une année comprennent des soins des années précédentes.');
+  else {
+    if (c && c.provisoire) l.push(`${c.a} est une année provisoire : la fin de la période sera révisée.`);
+    if (c && c.departProvisoire) l.push(`${c.de} est une année provisoire.`);
+  }
   if (c && c.prov.statut === 'estime') l.push('Une partie des montants de ce nœud est estimée : son évolution reprend ces hypothèses.');
   if (c && c.crise.length) l.push(`La période contient ${c.crise.length > 1 ? 'les années' : 'l’année'} ${c.crise.join(' et ')}, marquée${c.crise.length > 1 ? 's' : ''} par la crise sanitaire : un taux calculé à partir de ${c.crise.length > 1 ? 'ces années' : 'cette année'} peut en refléter les effets.`);
   l.push('Un taux annuel moyen lisse la période : il ne dit rien de l’évolution de chaque année.');
   return l;
+}
+
+const mentionDREES = donnees => `Série de l’édition ${donnees.agregats.edition_drees} des comptes de la santé (DREES) : chaque édition révise les années antérieures.`;
+
+// Source de la série d'un bloc (onglet « Évolution ») quand elle ne vient pas
+// seulement des comptes de la santé ; null : mention par défaut (DREES).
+//   - membre d'un groupe à règle « montants » (IPA libérales) : la mention du
+//     groupe (« serie », consommation.json) ; son reste (« Autres ») : série
+//     de l'offreur moins celle des membres ;
+//   - membre d'un groupe à règle « parts » d'un autre champ (CHU, centres
+//     hospitaliers par tranche, ESPIC, groupes de cliniques) : série de
+//     l'offreur répartie selon des parts d'autres sources ;
+//   - bande d'un secteur conventionnel : série répartie par secteur (fiches
+//     de la DREES, data.ameli) ;
+//   - offreur estimé d'après Open DAMIR (centres de santé) ;
+//   - composante d'un financeur répartie selon une source hors DREES.
+// Série en année de traitement : membre (hors reste) d'un groupe à règle « montants ».
+export function serieEnAnneeDeTraitement(modele, id) {
+  const N = modele && modele.NIVEAUX;
+  if (!N || !id || !N.estMembre(id)) return false;
+  const m = N.membre(id), g = N.groupe(m.parent);
+  return !m.autres && !!g && g.regle === 'montants';
+}
+
+export function mentionSerie(modele, donnees, id) {
+  if (!modele || !id) return null;
+  const ed = donnees.agregats.edition_drees;
+  const revise = ' : chaque édition révise les années antérieures.';
+  const N = modele.NIVEAUX, S = modele.SECTEURS, F = modele.FINANCEURS_NIV;
+  if (S && S.estBande && S.estBande(id)) return `Série de l’édition ${ed} des comptes de la santé (DREES), répartie par secteur conventionnel d’après les fiches de la DREES et data.ameli (méthode du bloc)${revise}`;
+  if (N && N.estMembre(id)) {
+    const m = N.membre(id), g = N.groupe(m.parent);
+    if (g && g.serie) return m.autres
+      ? `Série de l’édition ${ed} des comptes de la santé (DREES) pour « ${N.libelleDe(m.parent)} », moins celle des membres détaillés${revise} Membres détaillés : ${g.serie.charAt(0).toLowerCase() + g.serie.slice(1)}.`
+      : `${g.serie}.`;
+    if (g && g.regle === 'parts' && !g.meme_champ) return `Série de l’édition ${ed} des comptes de la santé (DREES) pour « ${N.libelleDe(m.parent)} », répartie selon des parts tirées d’autres sources (méthode du bloc)${revise}`;
+    return null;
+  }
+  const o = (donnees.consommation.offreurs || []).find(x => x.id === id);
+  if (o && o.financement.source === 'open_damir') return `Série de l’édition ${ed} des comptes de la santé (DREES) pour la catégorie, répartie d’après Open DAMIR (Assurance Maladie, année de traitement ; méthode du bloc)${revise}`;
+  if (F && F.estNoeud && F.estNoeud(id)) {
+    const x = F.info(id, modele.DEFAULT_YEAR);
+    if (x && (x.sources || []).some(sr => !/^drees/.test(sr))) return `Série du financeur dans l’édition ${ed} des comptes de la santé (DREES), répartie selon d’autres sources (méthode du bloc)${revise}`;
+  }
+  return null;
 }
 
 // Nouvelle période après le changement d'une borne dans la fiche : l'autre
@@ -150,7 +200,7 @@ export function evolutionDeLaFiche(modele, donnees, etat, id, valeurNoeud) {
     id, serie: ev.serie, statut: statutDeLaSerie(ev.serie), annees, periode, croissance: c,
     // périmètre ONDAM : la croissance entre constats, et à périmètre constant (taux officiels)
     ondamConstant: id === PREFIXE_PERIMETRE + 'ondam' && c ? ondamPerimetreConstant(donnees, c.de, c.a) : null,
-    limites: limitesEvolution(donnees, c),
+    limites: limitesEvolution(donnees, c, mentionSerie(modele, donnees, id), serieEnAnneeDeTraitement(modele, id)),
     prixVolume: decomposition(donnees, id, periode, { provisoires, annee: etat.year, valeurNoeud }),
     anneeVue: etat.year,
   };

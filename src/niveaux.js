@@ -20,6 +20,10 @@
 //     financeur de ses flux reste supposée celle de l'offreur : flux estimés).
 //     Une part marquée « meme_champ: false » (autre source pour certaines
 //     années, par exemple les généralistes MEP avant 2024) échappe à « meme_champ ».
+//   - « montants » (IPA libérales) : financement du membre
+//     donné directement, par année et par financeur détaillé (montants mesurés
+//     hors des comptes de la santé, écrits par un script d'import, par exemple
+//     outils/importer-ipa.mjs) ; lu comme la règle « postes ».
 // Le reste (offreur moins la somme de ses membres) va à un nœud « Autres ». Au
 // plus MAX_NOEUDS nœuds, « Autres » compris : au-delà, les plus petits membres
 // rejoignent « Autres ». Les flux sortants d'un membre suivent le profil
@@ -41,6 +45,10 @@ export const MAX_NOEUDS = 12;
 // (Md€) sous lequel un flux est un résidu de calcul
 const SEUIL = 1e-6;
 const SEUIL_FLUX = 1e-9;
+
+// règles dont le financement des membres est donné directement (par financeur)
+const REGLES_DIRECTES = ['postes', 'montants'];
+const direct = g => REGLES_DIRECTES.includes(g.regle);
 
 const somme = (o, cles) => (cles || Object.keys(o || {})).reduce((s, k) => s + ((o && o[k]) || 0), 0);
 
@@ -100,14 +108,14 @@ export function creerNiveaux(donnees, M) {
       }
     }
     for (const m of g.membres) {
-      if (g.regle === 'postes') {
+      if (direct(g)) {
         const f = m.financement && m.financement.par_annee[annee];
         if (!f) { absents.push(m.id); continue; }
         const v = somme(f);
         liste.push({
-          id: m.id, libelle: m.libelle, court: m.court || m.libelle, regle: 'postes', k: valeurParent ? v / valeurParent : 0, valeur: v,
+          id: m.id, libelle: m.libelle, court: m.court || m.libelle, regle: g.regle, k: valeurParent ? v / valeurParent : 0, valeur: v,
           financement: f, prov: provenance(m.financement), methode: m.financement.methode || null,
-          postes: m.drees.postes, reference: m.financement.reference, sources: [m.financement.source],
+          postes: m.drees ? m.drees.postes : [], reference: m.financement.reference, sources: [m.financement.source],
         });
       } else {
         const p = partOrganisme(m.organisme, annee);
@@ -143,8 +151,8 @@ export function creerNiveaux(donnees, M) {
     const autres = reste > SEUIL || regroupes.length ? {
       id: PREFIXE_AUTRES + parentId, libelle: g.libelle_autres || 'Autres', court: g.court_autres || 'Autres', autres: true, k: Math.max(0, reste), valeur: Math.max(0, reste) * valeurParent,
       regroupes: regroupes.map(m => m.id), absents,
-      // règle « postes » : le reste se lit financeur par financeur
-      financement: g.regle === 'postes' ? Object.fromEntries(Object.keys(fp).map(f => [f, Math.max(0, fp[f] - gardes.reduce((s, m) => s + (m.financement[f] || 0), 0))])) : null,
+      // règles « postes » et « montants » : le reste se lit financeur par financeur
+      financement: direct(g) ? Object.fromEntries(Object.keys(fp).map(f => [f, Math.max(0, fp[f] - gardes.reduce((s, m) => s + (m.financement[f] || 0), 0))])) : null,
       prov: combiner(...liste.map(m => m.prov)),
       methode: `Reste de l’offreur : son montant moins celui des membres détaillés${regroupes.length ? ` (dont ${regroupes.length} membre${regroupes.length > 1 ? 's' : ''} regroupé${regroupes.length > 1 ? 's' : ''} ici, au-delà de ${MAX_NOEUDS} nœuds)` : ''}.`,
     } : null;
@@ -213,7 +221,7 @@ export function creerNiveaux(donnees, M) {
         if (!(v > SEUIL_FLUX)) continue;
         const k = l.value ? v / l.value : 0;
         valeurs[m.id] += v;
-        const lien = { ...l, b: m.id, value: v, prov: m.regle === 'postes' ? m.prov : combiner(l.prov, m.prov, ...(m.memeChamp ? [HYPOTHESE] : [])) };
+        const lien = { ...l, b: m.id, value: v, prov: REGLES_DIRECTES.includes(m.regle) ? m.prov : combiner(l.prov, m.prov, ...(m.memeChamp ? [HYPOTHESE] : [])) };
         if (detail) lien.detail = detail; else delete lien.detail;
         if (l.bas != null) { lien.bas = l.bas * k; lien.haut = l.haut * k; }
         nouveaux.push(lien);

@@ -103,7 +103,8 @@ export function contenuFiche(app, id) {
   // membre de niveau 2 : part de son offreur, méthode, organisme de rattachement
   const niveau2 = membreDuNoeud(app, n);
   if (niveau2) {
-    nature = niveau2.nature; role = niveau2.role;
+    // membre qui a son propre texte (IPA libérales) : ce texte ; sinon, sa place dans l'offreur
+    nature = niveau2.nature; role = donnees.textes.fiches.noeuds[id] ? texte.texte : niveau2.role;
   }
   // composante d'un financeur (régime, AME, famille de complémentaires…)
   const finInfo = financeurDuNoeud(app, n);

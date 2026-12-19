@@ -623,6 +623,14 @@
       ]
     },
     {
+      "id": "ipa",
+      "terme": "IPA",
+      "forme": "infirmier en pratique avancée",
+      "categorie": "sigle",
+      "definition": "Infirmier qui suit des patients que lui confie un médecin, notamment atteints de maladies chroniques, et que l’Assurance Maladie rémunère par des forfaits de prise en charge.",
+      "origine": "site"
+    },
+    {
       "id": "ipc",
       "terme": "IPC",
       "forme": "indice des prix à la consommation",
@@ -1044,6 +1052,16 @@
       "variantes": [
         "CNAM",
         "CNAM-Maladie"
+      ]
+    },
+    {
+      "id": "asalee",
+      "terme": "Asalée",
+      "categorie": "financement",
+      "definition": "Dispositif de coopération entre médecins généralistes et infirmiers salariés d’une association, qui délivrent en cabinet des séances d’éducation thérapeutique à des malades chroniques ; l’Assurance Maladie le finance par une subvention.",
+      "origine": "site",
+      "renvois": [
+        "ecarts.html"
       ]
     },
     {

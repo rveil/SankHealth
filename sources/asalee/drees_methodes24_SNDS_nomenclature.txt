@@ -1,0 +1,229 @@
+===== Page 17 du PDF =====
+ LE NOUVEAU PROCESSUS DE PRODUCTION UTILISE
+  DES DONNÉES DÉTAILLÉES ET PERMET DE CROISER
+  DIFFÉRENTES DIMENSIONS
+    Ce chapitre constitue le cœur technique de ce Drees Méthodes : il détaille le mode d’élaboration des données des
+    comptes de la santé à partir du SNDS, mis en œuvre en 2024 pour le calcul des comptes sur les années 2021 à
+    2023 8. Ce chapitre est constitué de quatre sous-parties :
+     La première présente la philosophie du projet de microfondation des comptes (les requêtes donnent la réparti-
+      tion, la comptabilité le niveau) et son champ (la CSBM du secteur marchand, reconnue par l’AMO).
+     La seconde décrit l’hypercube des comptes, table de travail intermédiaire entre le SNDS et les données publiées
+      dans le Panorama des comptes de la santé.
+     La troisième explicite la méthode de calage des comptes sur les données agrégées.
+     Enfin, la quatrième porte sur des considérations techniques (description de la structure des programmes, lan-
+      gage de programme utilisé, délais, etc.).
+
+
+
+    Les requêtes donnent la répartition, la comptabilité le niveau
+    Cette partie décrit la production de la CSBM du secteur marchand reconnue par l’AMO, qui est donc celle qui
+    est modifiée. Le champ du projet (schéma 2) couvre 59 % de la CSBM (tableau 1). La majorité de la diversité des
+    soins et biens médicaux est toutefois représentée car le principal champ manquant, l’activité des établissements
+    de soins publics et privés non lucratifs, est relativement homogène en termes de lieu et d’activité 9.
+     Schéma 2 Nouveau processus de production de la CSBM selon les secteurs
+                                                                                                                            En milliards d’euros
+
+    secteur          SECTEUR NON MARCHAND                                              SECTEUR MARCHAND
+    champ                       ENSEMBLE                PARTIE MODIFIEE          RECONNU AMO                            NON RECONNU AMO
+    agrégat         coût des facteurs de production                   cofinancement AMO et ménages                      financement ménages
+    CSBM 2023                        94                                              148                                           8
+                            remontées financières                requêtes dans le DCIR (portail du SNDS)                 données hétéroclites
+    source
+                             des établissements           calage sur les données comptables des régimes d'AMO             partenaires ad-hoc
+
+    Source > Drees, comptes de la santé.
+
+    La méthodologie est résumée par la formule suivante : « Les requêtes donnent la répartition, la comptabilité le
+    niveau ». En effet, les montants de CSBM sont calculés par requêtage dans des bases de données détaillées,
+    mais statistiquement calés sur les montants indiqués par les comptes annuels des régimes d’AMO. Ce calage
+    comptable garantit que le niveau des financements des administrations publiques (APU), principalement de l‘AMO,
+    sont identiques poste par poste à ceux indiqués dans les comptes annuels de référence. La continuité de la nouvelle
+    méthodologie avec l’ancienne et avec l’historique des comptes est assurée, puisque le niveau était déjà celui des
+    comptes annuels des régimes d’AMO. Seule la CSBM est calée de cette façon, le reste de la DCSi (gouvernance
+    du système de santé, prévention et soins de longue durée) ne s’y prêtant pas.
+
+
+
+    L’hypercube des comptes agrège les dépenses de santé du SNDS
+    Le nouveau processus de production de la CSBM du secteur marchand reconnue par l’AMO s’appuie sur des
+    requêtes dans le système national de données de santé (SNDS), depuis son principal point d’accès, le portail
+    géré par la Caisse nationale de l’Assurance maladie. Le SNDS est constitué de plusieurs bases de données, dont
+    les trois principales lors de la rédaction de ce document sont le datamart de consommation inter-régimes (DCIR),
+    le Programme de médicalisation des systèmes d’information (PMSI) et les données de causes médicales de décès
+    du Centre d'épidémiologie sur les causes médicales de décès (CépiDc).
+
+
+
+    8 Il aurait été possible de mettre en œuvre ces méthodes pour les années précédentes, mais ce choix n’a pas été retenu, en raison d’un
+
+    coût jugé trop élevé.
+    9 Ceci bien que l’activité des établissements de soins publics et privés non lucratifs soit diversifiée, puisqu’elle comprend des séjours (de
+
+    médecine, chirurgie, d’obstétrique, etc.), des séances (de chimiothérapie, de radiothérapie, de dialyse, etc.), des hospitalisations à domi-
+    cile ou encore des actes et consultations externes.
+
+
+
+Produire les comptes de la santé avec les données du Système national des données de santé > Drees Méthodes n° 24 > octobre 2025                    ■ 11
+===== Page 49 du PDF =====
+    Axes Financement
+     F01, Financeur
+       Au premier niveau de précision, les deux grands financeurs sont les administrations publiques (APU) et les
+       ménages. Au sein des financements des APU, cet axe permet de distinguer les financements de l’Etat (princi-
+       palement l’Aide médicale d’Etat (AME) et la réglementation spécifique aux invalides de guerre) de ceux des
+       régimes d’AMO ; au sein des régimes d’AMO, le régime est indiqué (régime général, régime agricole, etc.). AU
+       sein des financement par les ménages, il différencie les remboursements des complémentaires santé du paie-
+       ment direct par les ménages.
+       Dans le DCIR : cet axe est principalement calculé à partir des variables ARO_REM_TYP qui indique le type de
+       remboursement supplémentaire (permettant de distinguer par exemple l’AME) et RGM_GRG_COD qui indique le
+       régime d’AMO.
+     F02, Partie de la dépense
+       Cette notion correspond principalement à la décomposition des remboursements de l’AMO en part légale, ticket
+       modérateur, dépassement et participations forfaitaires des assurés (encadré 1). Cet axe permet d’affiner l’infor-
+       mation donnée par F01, indiquant quelle partie du coût du soin ou bien médical est financée par les APU ou par
+       les ménages.
+       Dans le DCIR : les participations forfaitaires et les rémunérations directes aux professionnels et aux établisse-
+       ments sont identifiées à partir de la nature de prestation (BSE_PRS_NAT ou CPL_PRS_NAT). La séparation en part
+       légale, ticket modérateur et dépassement est principalement calculée par différence entre versement de la
+       caisse (BSE_REM_MNT + CPL_REM_MNT), BRSS (BSE_REM_BSE + CPL_REM_BSE) et coût (PRS_PAI_MNT).
+     F03, Réglementation expliquant un remboursement APU au-delà de la part légale
+       Le taux de remboursement effectif d’un soin ou bien médical peut être supérieur au taux de remboursement fixé
+       par la réglementation commune à l’ensemble des assurés (par exemple 70 % en 2023 pour une consultation de
+       médecine générale). Il est par exemple de 100 % pour des assurés bénéficiant de dispositifs d’exonérations
+       comme l’Affection longue durée (ALD).
+       L’axe F03 indique, le cas échéant, la raison de ce meilleur remboursement. Outre les ALD, les motifs possibles
+       sont très divers, allant de dispositifs de solidarité (Aide médicale d'Etat), à des réglementations locales (régime
+       local d'Alsace-Moselle) en passant par des prises en charge spécifiques de régimes spéciaux (garanties du
+       régime minier) ou de branches de Sécurité sociale (maternité, accidents du travail - maladies professionnelles).
+       Dans le DCIR : cet axe est principalement calculé à partir des variables ARO_REM_TYP pour les versements
+       supplémentaires financés par des dispositions non communes à l’ensemble des assurés (par exemple la C2S),
+       EXO_MTF pour ceux liés à la réglementation commune à l’ensemble des assurés (affections de longue durée,
+       etc.) et MTM_NAT pour la réglementation propre aux bénéficiaires de l'allocation de solidarité aux personnes
+       âgées ou de l'allocation supplémentaire d'invalidité.
+
+
+    Axes Nature de la dépense
+     N01, Grand agrégat
+       Cet axe permet de rattacher une dépense de santé à l’un des agrégats des CNS : soit « CSBM », soit l’une des
+       3 composantes de la DCSi hors CSBM (prévention, soins de longue durée ou frais de gouvernance). Les revenus
+       de remplacement versés par les caisses d’AMO (indemnités journalières, pensions d’invalidité, rentes d'incapa-
+       cité permanente, etc.) sont présents dans le DCIR et extraits dans les hypercubes. Ils ne sont pas inclus dans
+       la DCSi et prennent donc la valeur « 0000 ».
+       Dans le DCIR : cet axe est calculé à partir de la nature de prestation PRS_NAT_REF.
+     N02, Nature du soin ou bien médical.
+       Cette nomenclature compte près de 250 modalités différentes à son niveau le plus fin. Elle définit le soin ou bien
+       médical auquel se rattache la dépense de santé, des séances de dialyse aux nutriments pour nutrition entérale
+       en passant par les indemnités de garde ambulancière.
+       Au premier niveau, la nomenclature a 3 principaux postes dont seuls les deux premiers relèvent de la CSBM :
+       soins et biens médicaux acquis individuellement par les patients (1), rémunérations directes des professionnels
+       et établissements de santé (2) et revenus de remplacement et aides versées aux patients (3). Au deuxième
+       niveau, le poste (1) est séparé en soins (1.1) et biens médicaux (1.2), selon la distinction entre services et biens
+       propre à la comptabilité nationale. Le poste (2) sépare principalement les financements de l’AMO avec une
+       contrepartie (2.1) et sans contrepartie (2.2), par exemple les rémunérations sur objectifs de santé publique des
+       dotations aux établissements. Le poste (3) distingue les revenus de remplacement (indemnités journalières, etc.)
+       des aides financières octroyées par les caisses d’AMO aux ménages.
+
+
+
+
+Produire les comptes de la santé avec les données du Système national des données de santé > Drees Méthodes n° 24 > octobre 2025   ■ 43
+===== Page 55 du PDF =====
+                                                                                                                   1      Transports établissement - domicile
+
+                                                                  7      Transport de patients                     2      Transports inter-établissements
+
+                                                                                                                   3      Transports cure thermale - domicile
+
+                                                                  8      Cures thermales                           1      Cures thermales
+
+                                                                  9      Déplacement des professionn.              1      Déplacement des professionnels de santé
+
+                                                                                                                   1      Médicaments hors vaccins
+                                                                  1      Médicaments
+                                                                                                                   2      Vaccins
+
+                                                                  2      Dispositifs médicaux                      1      Dispositifs médicaux
+
+                                                                                                                   1      Nutriments oraux
+
+                        2      Biens médicaux                     3      Nutriments                                2      Nutriments pour nutrition entérale
+
+                                                                                                                   I      Nutriments indifférenciés
+
+                                                                                                                   1      Sang, plasma et leurs dérivés
+
+                                                                  4      Produits d'origine humaine                2      Lait humain
+
+                                                                                                                   3      Autres produits d'origine humaine
+
+                        I      Indifférencié (CSBM)               0                                                0
+
+                                                                                                                   1      Permanence des soins
+
+                                                                                                                   2      Service d'accès aux soins
+    Rémunéra-
+    tions directes                                                       Régulation du système de
+                                                                  1                                                3      Parcours de soins coordonnés
+    des profes-                                                          santé
+                               Rémunérations avec
+2   sionnels et         1                                                                                          4      Rémunération sur objectifs, contrats et intéressements
+                               contreparties
+    établisse-
+    ments de                                                                                                       5      Intéressements sur les prix
+    santé
+                                                                         Information du système de                 1      Rémunération pour formalité administrative
+                                                                  2
+                                                                         santé                                     2      Aide financière aux outils numériques
+
+
+                 Produire les comptes de la santé avec les données du Système national des données de santé > Drees Méthodes n° 24 > octobre 2025   ■1
+===== Page 56 du PDF =====
+                                                                                                     1      MIG et MIGAC
+
+                                                            Innovation, formation et re-             2      MERRI
+                                                     3
+                                                            cherche                                  3      Rémunération dérogatoire innovation article 51
+
+                                                                                                     4      Rémunérations filières et réseaux de soins expériment.
+
+                                                            Subventions aux communau-                       Subventions aux communautés et
+                                                     1                                               1
+                                                            tés et structures coopératives                  structures coopératives
+
+                                                                                                     1      Prise en charge des cotisations
+
+                                                                                                     2      Compensation perte d'activité
+
+                                                                                                     3      Aide à l'embauche d'assistants médicaux
+                                                            Subventions aux profession-
+                                                     2                                               4      Aide financière pour maternité, paternité, adoption
+                                                            nels
+                                                                                                     5      Redevance chef de clinique généralistes
+
+                                                                                                            Aide à la souscription d’une assurance en responsabilité
+                                                                                                     6
+                                                                                                            civile professionnelle
+          2       Subventions et remises
+                                                                                                     1      Subventions aux établissements hospitaliers
+                                                            Subventions aux établisse-
+                                                     3                                               2      Subventions aux centres de santé et maisons pluridiscipl.
+                                                            ments
+                                                                                                     3      Compensation perte d'activité
+
+                                                                                                     1      Médicaments, remises produit ville
+
+                                                                                                     2      Médicaments, remises produits liste en sus
+                                                            Remises des producteurs de
+                                                     4                                               3      Médicaments, remises d'accès dérogatoire
+                                                            biens et services
+                                                                                                     4      Médicaments, remises de la clause de sauvegarde
+
+                                                                                                     5      Dispositifs médicaux, remises
+
+                  Gouvernance du sys-
+          3                                          1      Frais de gestion des organismes
+                  tème de santé
+
+
+2■   Produire les comptes de la santé avec les données du Système national des données de santé > Drees Méthodes n° 24 > octobre 2025
+

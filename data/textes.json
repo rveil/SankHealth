@@ -173,6 +173,10 @@
         "texte": "Centres de santé infirmiers (centres de soins infirmiers) : infirmiers salariés d’un gestionnaire, souvent associatif. Soins infirmiers en centre de santé et part de la rémunération spécifique de l’accord national des centres de santé ; les comptes de la santé les rangent avec les soins infirmiers.",
         "sources": ["drees_cns_volume_prix_2026", "open_damir", "cnam_charges_produits_2025", "igas_cds_2025"]
       },
+      "ipa": {
+        "texte": "Infirmiers en pratique avancée (IPA) libéraux : ils suivent des patients, atteints notamment de maladies chroniques, que leur confie un médecin. L’Assurance Maladie les rémunère par des forfaits de prise en charge, créés par l’avenant n° 7 à la convention des infirmiers et revalorisés par l’avenant n° 9, qui a aussi étendu l’aide au démarrage de l’activité. Le bloc reprend les forfaits de pratique avancée facturés en cabinet de ville (Open DAMIR), prélevés sur les soins infirmiers ; les forfaits facturés par les centres de santé et par les établissements restent dans leurs blocs. Ni les actes infirmiers ordinaires des IPA, ni l’aide au démarrage, ni les IPA salariées (hôpital, centres de santé, autres structures), dont le coût n’est pas publié, ne peuvent être isolés.",
+        "sources": ["open_damir", "jo_infirmiers_avenant7", "jo_infirmiers_avenant9", "cnam_charges_produits_2024"]
+      },
       "cds_dentaires": {
         "texte": "Centres de santé dentaires : chirurgiens-dentistes salariés d’un gestionnaire (association, mutuelle, collectivité). Soins dentaires en centre de santé, prothèses comprises, et part de la rémunération spécifique de l’accord national ; les comptes de la santé les rangent avec les soins dentaires. Les complémentaires et les ménages en financent une part élevée.",
         "sources": ["drees_cns_volume_prix_2026", "open_damir", "cnam_charges_produits_2025", "igas_cds_2025"]
