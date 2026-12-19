@@ -53,3 +53,25 @@ test('bandeau : aucun recouvrement entre cases, boutons « i » et intitulés de
     }
   } finally { await env.fermer(); }
 });
+
+// Version 0.76.1 : les sept cases (CSBM, ONDAM, DCSi, Pathologies, Professions, Reste à charge,
+// Importations) ont la même largeur, à 2 px près ; le bloc « Année » peut être plus large.
+test('bandeau : sept cases de même largeur à 1920, 1440, 1280 et 1024 px ; hauteur inchangée à 1440 px', { skip: SAUT, timeout: 180000 }, async t => {
+  const env = await demarrer(t);
+  if (!env) return;
+  try {
+    for (const w of [1920, 1440, 1280, 1024]) {
+      const { page, contexte } = await ouvrir(env, { viewport: { width: w, height: 900 } });
+      await page.goto(env.adresse);
+      await page.waitForSelector('[data-noeud]');
+      const m = await page.evaluate(() => ({
+        larg: [...document.querySelectorAll('.hf-indicateurs .hf-famille .hf-indicateur')].map(x => x.getBoundingClientRect().width),
+        h: document.querySelector('.hf-indicateurs').getBoundingClientRect().height,
+      }));
+      assert.equal(m.larg.length, 7, `${w} px : sept cases`);
+      assert.ok(Math.max(...m.larg) - Math.min(...m.larg) <= 2, `${w} px : largeurs ${m.larg.map(Math.round).join(', ')}`);
+      if (w === 1440) assert.ok(m.h <= 107.5, `hauteur du bandeau à 1440 px : ${m.h}`);
+      await contexte.close();
+    }
+  } finally { await env.fermer(); }
+});
