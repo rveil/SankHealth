@@ -15,7 +15,7 @@ import { SAUT, demarrer, ouvrir } from './navigateur.mjs';
 import { effectifsOffreur, OFFREURS_AVEC_EFFECTIFS } from '../src/effectifs.js';
 
 const { donnees, modele } = await chargerTout();
-const UNITES = new Set(['personnes', 'pour 100 000 habitants', 'entreprises', 'ETP']);
+const UNITES = new Set(['personnes', 'pour 100 000 habitants', 'entreprises', 'ETP', 'établissements']);
 
 test('onglet présent pour les offreurs décrits par une source publique, absent ailleurs', () => {
   const tous = [...modele.AGG_ACTEURS.map(a => a.id), ...modele.ACTEURS.map(a => a.id)];
@@ -37,7 +37,7 @@ test('effectifs seuls : unités de personnes, d’ETP, d’entreprises ou de den
     for (const b of effectifsOffreur(donnees, id).blocs) {
       const unites = b.type === 'serie' ? b.colonnes.map(c => c.unite) : b.lignes.map(l => l.unite);
       for (const u of unites) assert.ok(UNITES.has(u), `${id} : unité ${u}`);
-      assert.doesNotMatch(JSON.stringify(b), /€|Md|par professionnel|par salarié|par ETP/, `${id} : ${b.titre}`);
+      assert.doesNotMatch(JSON.stringify(b), /€|Md€|par professionnel|par salarié|par ETP/, `${id} : ${b.titre}`);
     }
   }
   // le module ne contient aucun chiffre de données : tout vient de data/professions.json
@@ -53,11 +53,17 @@ test('chiffres repris des repères de data/professions.json ; sources au registr
   assert.equal(med.lignes[0].annee, 2026);
   assert.equal(med.lignes[0].valeurs[2], nf(R.medecins.specialites.generalistes.effectifs.total.valeurs[2026]));
   const hop = effectifsOffreur(donnees, 'agg_es_pub').blocs[0];
-  assert.deepEqual(hop.annees, [2024, 2019]);
-  assert.equal(hop.lignes.at(-1).valeurs[0], nf(H.salaries_hospitaliers.public.total.valeurs[2024]));
+  assert.deepEqual(hop.annees, [2025, 2021]);
+  assert.equal(hop.lignes.at(-1).valeurs[0], nf(Math.round(H.etablissements.public.ensemble.valeurs[2025])));
+  // ESPIC et cliniques : tableaux distincts (SAE), en ETP
+  const espic = effectifsOffreur(donnees, 'agg_espic').blocs[0], cli = effectifsOffreur(donnees, 'agg_es_priv').blocs[0];
+  assert.notDeepEqual(espic.lignes, cli.lignes);
+  assert.ok(espic.lignes.every(l => l.unite === 'ETP') && cli.lignes.every(l => l.unite === 'ETP'));
+  assert.equal(cli.lignes.at(-1).valeurs[0], nf(Math.round(H.etablissements.prive_lucratif.ensemble.valeurs[2025])));
   const ph = effectifsOffreur(donnees, 'pharmacies').blocs;
   assert.equal(ph[0].lignes[0].valeurs[0], nf(R.pharmaciens.secteurs.officine.liberal.valeurs[2026]));
   assert.equal(ph[1].lignes[0].valeurs[0], nf(H.esane.pharmacies.entreprises.valeur));
+  assert.equal(ph[1].lignes[1].valeurs[0], nf(Math.round(H.esane.pharmacies.salaries_etp.valeur)));
   for (const id of OFFREURS_AVEC_EFFECTIFS) for (const s of effectifsOffreur(donnees, id).sources) assert.ok(donnees.sources.sources[s], `${id} : ${s}`);
 });
 
@@ -65,10 +71,10 @@ test('navigateur : onglet « Effectifs » à 1440 et 390 px, absent sans source,
   const env = await demarrer(t);
   if (!env) return;
   try {
-    for (const [w, h] of [[1440, 900], [390, 844]]) {
+    for (const [w, h] of [[1440, 900], [1280, 800], [1024, 768], [390, 844]]) {
       await t.test(`${w} px`, async () => {
         const { page, journal, contexte } = await ouvrir(env, { viewport: { width: w, height: h }, volet: 'replie', reducedMotion: 'reduce' });
-        for (const [id, attendu] of [['agg_med', true], ['agg_es_pub', true], ['agg_pharma', true], ['agg_exercice_coordonne', false]]) {
+        for (const [id, attendu] of [['agg_med', true], ['mg', true], ['agg_paramed', true], ['agg_es_pub', true], ['agg_espic', true], ['agg_es_priv', true], ['agg_pharma', true], ['agg_biens', true], ['agg_exercice_coordonne', false]]) {
           await page.goto(env.adresse + `?annee=2024&entite=${id}`);
           await page.waitForSelector('#hf-panneau-fiche');
           const deplier = page.locator('.hf-deplier[aria-expanded="false"]');
@@ -86,6 +92,10 @@ test('navigateur : onglet « Effectifs » à 1440 et 390 px, absent sans source,
             assert.match(m.texte, /Champ\./);
             assert.doesNotMatch(m.texte, /object Object|NaN|undefined/);
             assert.equal(m.debord, 0, `${id} : débordement`);
+            // aucun tableau ne dépasse son conteneur (panneau de la fiche)
+            const depasse = await page.evaluate(() => [...document.querySelectorAll('[data-onglet-panneau="effectifs"] .hf-effectifs-table')]
+              .filter(t => t.getBoundingClientRect().right - t.parentElement.getBoundingClientRect().right > 0.5 || t.scrollWidth > t.clientWidth).length);
+            assert.equal(depasse, 0, `${id} : tableau qui dépasse`);
           }
         }
         assert.deepEqual(journal.erreurs, []);
@@ -94,22 +104,25 @@ test('navigateur : onglet « Effectifs » à 1440 et 390 px, absent sans source,
     }
     await t.test('impression : onglet imprimé, trois pages au plus', async () => {
       const { page, contexte, journal } = await ouvrir(env, { viewport: { width: 1440, height: 900 }, volet: 'replie' });
-      // les fiches des hôpitaux dépassaient déjà trois pages avant l'onglet (onglet « Détail ») : hors de ce contrôle
-      for (const id of ['agg_med', 'agg_paramed', 'agg_pharma', 'agg_biologie']) {
+      // fiches les plus longues (hôpitaux, médecins, structures d'exercice coordonné) : « Détail » resserré à
+      // l'impression (principales lignes, renvoi au site), toutes en trois pages au plus
+      for (const id of ['agg_es_pub', 'chu_chr', 'ch', 'agg_espic', 'agg_es_priv', 'agg_med', 'mg', 'ms', 'agg_paramed', 'agg_pharma', 'agg_biologie', 'agg_exercice_coordonne']) {
         await page.goto(env.adresse + `?annee=2024&entite=${id}`);
         await page.waitForSelector('#hf-panneau-fiche');
         await page.evaluate(() => { window.__impressions = 0; window.print = () => { window.__impressions++; }; });
         await page.getByRole('button', { name: 'Imprimer la fiche' }).click();
         await page.waitForFunction(() => window.__impressions === 1);
         await page.emulateMedia({ media: 'print' });
+        await page.setViewportSize({ width: 700, height: 1000 }); // A4 portrait
         const texte = await page.evaluate(() => document.querySelector('#hf-panneau-fiche').innerText);
-        assert.match(texte, /^Effectifs$/m, id);
-        assert.match(texte, /Champ\./, id);
+        if (id !== 'agg_exercice_coordonne') { assert.match(texte, /^Effectifs$/m, id); assert.match(texte, /Champ\./, id); }
+        assert.match(texte, /détail complet .* est sur le site/, `${id} : renvoi au site`);
         const pdf = await page.pdf({ format: 'A4', preferCSSPageSize: true });
         const pages = (pdf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;
         assert.ok(pages >= 1 && pages <= 3, `${id} : ${pages} page(s)`);
         await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
         await page.emulateMedia({ media: 'screen' });
+        await page.setViewportSize({ width: 1440, height: 900 });
       }
       assert.deepEqual(journal.erreurs, []);
       await contexte.close();

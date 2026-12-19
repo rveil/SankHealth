@@ -428,7 +428,7 @@ function mettreEnForme(app, x) {
   }
   const tableau = ho && ho.tableau ? {
     annee: ra.annee, statut: ho.tableau[0].prov.statut,
-    lignes: ho.tableau.map(h => ({ id: h.id, libelle: h.libelle, technique: h.technique, honoraires: fmt(h.honoraires), effectif: h.effectif.toLocaleString('fr-FR'), ratio: fmtEuros(h.valeur) })),
+    lignes: ho.tableau.map(h => ({ id: h.id, libelle: h.libelle, valeurHonoraires: h.honoraires, technique: h.technique, honoraires: fmt(h.honoraires), effectif: h.effectif.toLocaleString('fr-FR'), ratio: fmtEuros(h.valeur) })),
   } : null;
   const manques = ra.manques.length ? `Non disponible pour ${ra.annee} : ${ra.manques.join(', ')} (source non intégrée ou non publiée).` : null;
   const fin = x.financeurs && x.financeurs.lignes.length ? {
@@ -513,7 +513,7 @@ export function contenusOnglets(fiche, app) {
   const fluxFinance = /^Financement/.test(fiche.fluxTitre || '');
   const flux = fiche.flux && fiche.flux.length ? html`${fiche.fluxTitre ? html`<div class="rubrique">${fiche.fluxTitre}</div>` : null}
     <div class="flux">
-      ${fiche.flux.map(c => html`<div class="flux-ligne">
+      ${fiche.flux.map((c, i) => html`<div class=${'flux-ligne' + (i >= 3 ? ' hf-impression-masque' : '')}>
         <span class="flux-nom"><span class="flux-point" style=${{ background: c.couleur }}></span><span>${c.label}</span></span>
         <span class="flux-valeur hf-num">${c.value}</span>
       </div>`)}
@@ -582,6 +582,8 @@ export function contenusOnglets(fiche, app) {
     // signaler une erreur sur ce bloc (version 0.74) : courriel prérempli
     app ? html`<${LienSignaler} app=${app} bloc=${fiche.titre} identifiant=${fiche.id} montant=${fiche.montant} statut=${fiche.statut ? LIBELLES_STATUT[fiche.statut] : ''} />` : null,
   ];
+  // impression (version 0.75.0, décision de l'auteur) : « Détail » ne garde que les principaux postes ; renvoi au site
+  if (detail.some(Boolean)) detail.unshift(html`<p class="hf-impression-seulement hf-perspective-note">Impression : seules les trois principales lignes de chaque tableau figurent ; le détail complet (toutes les lignes, notes et écarts de champ) est sur le site, à l’adresse de la fiche.</p>`);
   // effectifs des offreurs (version 0.75.0, lot 5) : effectifs seuls, aucun ratio
   const effectifs = [fiche.effectifs && app ? html`<${Effectifs} e=${fiche.effectifs} sources=${app.props.donnees.sources} />` : null];
   const r = { essentiel, evolution, detail, effectifs, sources };
@@ -705,7 +707,7 @@ function Honoraires({ t }) {
     <table class="hf-reperes-table hf-honoraires-table">
       <caption class="hf-invisible">Honoraires des médecins spécialistes libéraux par spécialité en ${t.annee}</caption>
       <thead><tr><th scope="col">Spécialité</th><th scope="col">Honoraires</th><th scope="col">Libéraux</th><th scope="col">Par praticien</th></tr></thead>
-      <tbody>${t.lignes.map(l => html`<tr data-categorie=${l.id}>
+      <tbody>${[...t.lignes].map((l, i, tout) => html`<tr data-categorie=${l.id} class=${[...tout].sort((a, b) => (b.valeurHonoraires || 0) - (a.valeurHonoraires || 0)).indexOf(l) >= 3 ? 'hf-impression-masque' : ''}>
         <th scope="row">${l.libelle}${l.technique ? html`<span class="hf-etiquette-mode">plateau technique</span>` : null}</th>
         <td class="hf-num">${l.honoraires}</td>
         <td class="hf-num">${l.effectif}</td>
@@ -730,13 +732,13 @@ function Reperes({ r, sources, annee }) {
       ${r.methodeTotal ? html`<p class="hf-perspective-note">${r.methodeTotal}</p>` : null}` : null}
     ${r.series.length ? html`<div class="rubrique">Repères hors champ · montants versés</div>
       ${r.description ? html`<p class="hf-perspective-note">${r.description}</p>` : null}
-      ${r.series.map(s => html`<section class="hf-repere-serie" data-repere=${s.id} aria-label=${s.libelle}>
+      ${r.series.map((s, k) => html`<section class=${'hf-repere-serie' + (k >= 3 ? ' hf-impression-masque' : '')} data-repere=${s.id} aria-label=${s.libelle}>
         <h4>${s.libelle}</h4>
         <p class="hf-perspective-note">${s.champ}</p>
         <table class="hf-reperes-table">
           <caption class="hf-invisible">${s.libelle}</caption>
           <thead><tr><th scope="col">Année</th><th scope="col">Montant</th><th scope="col">Source</th></tr></thead>
-          <tbody>${s.valeurs.map(v => html`<tr class=${v.annee === annee ? 'annee-vue' : ''}>
+          <tbody>${s.valeurs.map((v, i) => html`<tr class=${(v.annee === annee ? 'annee-vue' : '') + (v.annee === annee || (!s.valeurs.some(x => x.annee === annee) && i === s.valeurs.length - 1) ? '' : ' hf-impression-masque')}>
             <th scope="row" class="hf-num">${v.annee}</th>
             <td class="hf-num">${md(v.valeur)} ${pastille(v.prov.statut)}</td>
             <td><span title=${(sources.sources && sources.sources[v.source] ? sources.sources[v.source].libelle + ' — ' : '') + v.reference}>${src(v.source)}</span></td>
@@ -761,6 +763,15 @@ function ReperesMetier({ m }) {
   </div>`;
 }
 
+// Statuts d'un tableau, une fois sous le tableau : [[statut, colonnes concernées ou null]].
+function statutsDuBloc(b) {
+  const parStatut = new Map();
+  const elements = b.type === 'serie' ? b.colonnes : b.lignes;
+  for (const x of elements) parStatut.set(x.statut, [...(parStatut.get(x.statut) || []), x.libelle]);
+  if (parStatut.size === 1) return [[[...parStatut.keys()][0], null]];
+  return [...parStatut].map(([st, l]) => [st, `(${l.map(x => x.toLowerCase()).join(', ')})`]);
+}
+
 // Onglet « Effectifs » (version 0.75.0, lot 5) : tableaux par bloc, champ, statut et source.
 function Effectifs({ e, sources }) {
   const src = id => { const x = sources.sources && sources.sources[id], o = x && sources.organismes && sources.organismes[x.organisme]; return x ? `${o ? o.court : x.organisme}, ${x.edition}` : id; };
@@ -770,13 +781,14 @@ function Effectifs({ e, sources }) {
       <table class="hf-reperes-table hf-effectifs-table">
         <caption class="hf-invisible">${b.titre}</caption>
         ${b.type === 'serie' ? html`
-          <thead><tr><th scope="col">Année</th>${b.colonnes.map(c => html`<th scope="col">${c.libelle} ${pastille(c.statut)}</th>`)}</tr></thead>
+          <thead><tr><th scope="col">Année</th>${b.colonnes.map(c => html`<th scope="col">${c.libelle}</th>`)}</tr></thead>
           <tbody>${b.lignes.map(l => html`<tr><th scope="row" class="hf-num">${l.annee}</th>${l.valeurs.map(v => html`<td class="hf-num">${v}</td>`)}</tr>`)}</tbody>`
         : html`
           <thead><tr><th scope="col"></th>${b.annees.map(a => html`<th scope="col" class="hf-num">${a}</th>`)}</tr></thead>
           <tbody>${b.lignes.map(l => html`<tr class=${l.total ? 'hf-effectifs-total' : ''}><th scope="row">${l.libelle}</th>${l.valeurs.map(v => html`<td class="hf-num">${v}</td>`)}</tr>`)}</tbody>`}
       </table>
-      ${i && e.blocs[i - 1].champ === b.champ && e.blocs[i - 1].type === b.type ? null : html`<p class="hf-perspective-note"><strong>Champ.</strong> ${b.champ}${b.methodes.length ? ' ' + [...new Set(b.methodes)].join(' ') : ''}${' '}Source : ${[...new Set(b.sources)].map(src).join(' ; ')}.${b.type === 'liste' ? html` ${pastille(b.lignes[0].statut)}` : null}</p>`}
+      <p class="hf-effectifs-statut">${statutsDuBloc(b).map(([st, cols], k) => html`${k ? ' ; ' : ''}${pastille(st)}${cols ? ' ' + cols : ''}`)}</p>
+      ${i && e.blocs[i - 1].champ === b.champ && e.blocs[i - 1].type === b.type ? null : html`<p class="hf-perspective-note"><strong>Champ.</strong> ${b.champ}${b.methodes.length ? ' ' + [...new Set(b.methodes)].join(' ') : ''}${' '}Source : ${[...new Set(b.sources)].map(src).join(' ; ')}.</p>`}
     </section>`)}
   </div>`;
 }
@@ -791,7 +803,7 @@ function ModesRemuneration({ m, app }) {
     <div class="rubrique">Modes de rémunération · ${app.state.year}</div>
     ${m.ecart ? html`<p class="hf-perspective-note">${m.ecart}</p>` : null}
     <div class="flux">
-      ${m.lignes.map(l => html`<div class="flux-ligne" data-mode=${l.id}>
+      ${m.lignes.map((l, i) => html`<div class=${'flux-ligne' + (i >= 3 ? ' hf-impression-masque' : '')} data-mode=${l.id}>
         <span class="flux-nom"><button type="button" class="hf-lien" onClick=${() => app.ouvrirEntite(l.id)}>${l.libelle}</button>${l.coordonne ? html`<span class="hf-etiquette-mode">exercice coordonné</span>` : null}</span>
         <span class="flux-valeur hf-num">${l.valeur} · ${l.part} ${pastille(l.statut)}</span>
       </div>`)}
