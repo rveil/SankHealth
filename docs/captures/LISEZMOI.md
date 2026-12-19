@@ -170,13 +170,10 @@ Dossier `styles/`, produit par `node outils/captures-styles.mjs` : ordinateur 14
 | Capture | Ce qu'elle montre |
 |---|---|
 | `ensemble-sobre-1440`, `ensemble-editorial-1440` | Vue d'ensemble dans les deux styles d'origine (sans changement). |
-| `ensemble-sombre-1440` | Sombre : fond foncé neutre, textes clairs, couleurs des nœuds éclaircies, flux gris foncé. |
-| `ensemble-contraste-1440` | Contraste élevé : blanc et noir purs, contours de 2 px sur les blocs et les boutons, flux plus opaques. |
-| `ensemble-nb-1440` | Noir et blanc : financeurs en gris séparés, estimé hachuré, calculé en pointillés. |
+| `ensemble-contraste-1440` | Contraste élevé : blanc et noir purs, lignes de séparation en gris foncé, contours de 2 px sur les blocs et les boutons, flux plus opaques. |
 | `ensemble-daltonisme-1440` | Daltonisme : palette d'Okabe et Ito (bleu, orange, vermillon, bleu ciel pour les financeurs). |
-| `fiche-sombre-1440` | Sombre : fiche des médecins libéraux ouverte dans le panneau latéral. |
-| `comparaison-daltonisme-1440` | Daltonisme : comparaison 2021 → 2025, légende ouverte (orange foncé : plus vite que les prix ; bleu : moins vite ; gris : comme les prix). |
-| `comparaison-nb-1440` | Noir et blanc : même comparaison ; plus vite en noir, moins vite en tirets, comme les prix en pointillés ; statuts à motifs dans la légende. |
+| `comparaison-contraste-1440` | Contraste élevé : comparaison 2021 → 2025, légende ouverte. |
+| `comparaison-daltonisme-1440` | Daltonisme : même comparaison (brun-orangé : plus vite que les prix ; bleu : moins vite ; gris : comme les prix). |
 
 # Captures — repère d'inflation (version 0.64.0)
 

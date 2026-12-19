@@ -45,7 +45,7 @@ export async function filtrer(page, cle, id) {
   await page.locator(`[data-filtre="${cle}"] [role="option"][data-option="${id}"]`).click();
 }
 // Couleurs des flux (« neutre », « amont », « aval ») : menu « Flux » ; style (« sobre », « editorial »,
-// « sombre », « contraste », « nb », « daltonisme ») : menu « Style » (version 0.72.0).
+// « contraste », « daltonisme ») : menu « Style » (version 0.72.0).
 export async function couleurs(page, mode) {
   await page.locator('[data-filtre="flux"] .hf-filtre-bouton').click();
   await page.locator(`[data-filtre="flux"] [role="option"][data-option="${mode}"]`).click();

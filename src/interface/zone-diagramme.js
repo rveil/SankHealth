@@ -23,18 +23,12 @@ import { PRORATA } from '../filtres.js';
 import { evolutionMontree } from '../perspective.js';
 import { limitesComparaison, ondamConstantCompare } from '../comparaison.js';
 import { couleurClasse, OPACITE as OPACITE_ECART, libellesEcart, typeReference } from '../differentiel.js';
-import { couleurDuStyle, tiretsEcart } from './styles-dessin.js';
+import { couleurDuStyle } from './styles-dessin.js';
 import { ligneSources } from '../sources-methodes.js';
 import { ligneSourcesPathologies } from '../pathologies-vue.js';
 
-// Trait d'une classe d'écart dans les légendes : couleur et opacité du
-// style ; en noir et blanc, tirets ou pointillés, comme dans le diagramme
-// (version 0.72.0).
-function traitEcart(classe, app) {
-  const c = couleurClasse(classe, app.habillageEcart()), t = tiretsEcart(classe, app.styleDessin());
-  const motif = t ? t.split(' ').map(Number) : null;
-  return { background: motif ? `repeating-linear-gradient(90deg, ${c} 0 ${motif[0]}px, transparent ${motif[0]}px ${motif[0] + motif[1]}px)` : c, opacity: OPACITE_ECART[classe] };
-}
+// Trait d'une classe d'écart dans les légendes : couleur et opacité du style (version 0.72.0).
+const traitEcart = (classe, app) => ({ background: couleurClasse(classe, app.habillageEcart()), opacity: OPACITE_ECART[classe] });
 
 // Légende des couleurs d'écart (comparaison d'années) : libellés selon la
 // référence (src/differentiel.js, libellesEcart).

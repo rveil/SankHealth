@@ -48,8 +48,8 @@ test('accessibilité : axe-core (WCAG 2.1 AA) et contrastes du diagramme', { ski
     // mouvement réduit : pas de transition de couleur pendant les mesures
     const { page } = await ouvrir(env, { viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
     const puce = nom => page.getByRole('button', { name: nom, exact: true });
-    // six styles de dessin (version 0.72.0) : chaque test de contraste passe dans chacun
-    const STYLES = { Sobre: 'sobre', 'Éditorial': 'editorial', Sombre: 'sombre', 'Contraste élevé': 'contraste', 'Noir et blanc': 'nb', Daltonisme: 'daltonisme' };
+    // quatre styles de dessin (version 0.72.0) : chaque test de contraste passe dans chacun
+    const STYLES = { Sobre: 'sobre', 'Éditorial': 'editorial', 'Contraste élevé': 'contraste', Daltonisme: 'daltonisme' };
     for (const style of Object.keys(STYLES)) {
       await t.test(`style ${style} : page`, async () => {
         await choisirStyle(page, STYLES[style]);
@@ -223,8 +223,8 @@ test('accessibilité : axe-core (WCAG 2.1 AA) et contrastes du diagramme', { ski
       assert.deepEqual(await axe(p), [], 'menu de filtre ouvert au téléphone');
     });
 
-    await t.test('ordinateur : page d’arrivée, volet replié, dans les six styles', async () => {
-      for (const style of ['sobre', 'editorial', 'sombre', 'contraste', 'nb', 'daltonisme']) {
+    await t.test('ordinateur : page d’arrivée, volet replié, dans les quatre styles', async () => {
+      for (const style of ['sobre', 'editorial', 'contraste', 'daltonisme']) {
         const { page: p, contexte } = await ouvrir(env, { volet: 'replie', viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
         await p.goto(env.adresse + '?style=' + style + '&financeur=menages&comparer=2021');
         await p.waitForSelector('[data-noeud]');

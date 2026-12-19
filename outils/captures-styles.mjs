@@ -1,6 +1,6 @@
-// Captures d'écran des six styles de dessin (version 0.72.0), pour la revue :
-// vue d'ensemble à 1440 px dans chaque style, une fiche ouverte en Sombre,
-// une comparaison d'années (2021) en Daltonisme et en Noir et blanc.
+// Captures d'écran des quatre styles de dessin (version 0.72.0), pour la revue :
+// vue d'ensemble à 1440 px dans chaque style, une comparaison d'années (2021)
+// en Contraste élevé et en Daltonisme.
 // Échelle 1, JPEG. Nécessite Playwright et Chromium (non fournis par le dépôt).
 //
 // Usage : node outils/captures-styles.mjs [dossier=docs/captures/styles]
@@ -21,13 +21,10 @@ const navigateur = await chromium.launch();
 const VUES = [
   ['ensemble-sobre', '?style=sobre'],
   ['ensemble-editorial', '?style=editorial'],
-  ['ensemble-sombre', '?style=sombre'],
   ['ensemble-contraste', '?style=contraste'],
-  ['ensemble-nb', '?style=nb'],
   ['ensemble-daltonisme', '?style=daltonisme'],
-  ['fiche-sombre', '?style=sombre', 'agg_med'],
+  ['comparaison-contraste', '?style=contraste&comparer=2021', null, true],
   ['comparaison-daltonisme', '?style=daltonisme&comparer=2021', null, true],
-  ['comparaison-nb', '?style=nb&comparer=2021', null, true],
 ];
 const erreurs = [];
 const contexte = await navigateur.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });

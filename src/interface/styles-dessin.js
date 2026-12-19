@@ -1,4 +1,4 @@
-// Styles de dessin (version 0.72.0) : six styles, choisis dans le menu
+// Styles de dessin (version 0.72.0) : quatre styles, choisis dans le menu
 // « Style » de la section Apparence (src/interface/reglages-dessin.js) et
 // retenus par l'adresse (« style= », src/etat.js). Les couleurs des pages, des
 // fiches, des menus et des fenêtres sont des variables CSS propres à chaque
@@ -9,22 +9,17 @@
 //   - couleur des nœuds : chaque couleur de base (financeurs, catégories,
 //     familles) passe par la transformation du style avant d'être déclinée en
 //     dégradé (src/interface/couleurs.js) ;
-//   - opacité des flux, contour des nœuds, motifs des statuts.
+//   - opacité des flux, contour des nœuds.
 //
-// Sobre et Éditorial sont inchangés. Sombre : fond foncé, couleurs éclaircies.
-// Contraste élevé : blanc et noir purs, textes d'au moins 7:1, contours de
-// 2 px, flux plus opaques. Noir et blanc : niveaux de gris, statuts et écarts
-// par des motifs. Daltonisme : palette d'Okabe et Ito (Color Universal Design,
-// 2008), sans opposition rouge-vert.
-
-import { nuancer } from './couleurs.js';
+// Sobre et Éditorial sont inchangés. Contraste élevé : blanc et noir purs,
+// textes d'au moins 7:1, contours de 2 px, flux plus opaques. Daltonisme :
+// palette d'Okabe et Ito (Color Universal Design, 2008), sans opposition
+// rouge-vert.
 
 export const LISTE_STYLES = [
   { id: 'sobre', libelle: 'Sobre' },
   { id: 'editorial', libelle: 'Éditorial' },
-  { id: 'sombre', libelle: 'Sombre' },
   { id: 'contraste', libelle: 'Contraste élevé' },
-  { id: 'nb', libelle: 'Noir et blanc' },
   { id: 'daltonisme', libelle: 'Daltonisme' },
 ];
 export const libelleStyle = id => (LISTE_STYLES.find(s => s.id === id) || LISTE_STYLES[0]).libelle;
@@ -33,14 +28,12 @@ export const libelleStyle = id => (LISTE_STYLES.find(s => s.id === id) || LISTE_
 const PALETTES = {
   sobre: { ink: '#1c2530', muted: '#5c6773', halo: '#ffffff', bg: '#f4f2ec', accent: '#2f6f9f', surAccent: '#ffffff' },
   editorial: { ink: '#f3f1ea', muted: '#9aa7b3', halo: '#11161d', bg: '#10151c', accent: '#e0843b', surAccent: '#10151c' },
-  sombre: { ink: '#eceff3', muted: '#aeb7c1', halo: '#14171c', bg: '#121418', accent: '#8cc0ea', surAccent: '#121418' },
   contraste: { ink: '#000000', muted: '#1a1a1a', halo: '#ffffff', bg: '#ffffff', accent: '#003f7f', surAccent: '#ffffff' },
-  nb: { ink: '#000000', muted: '#3d3d3d', halo: '#ffffff', bg: '#ffffff', accent: '#000000', surAccent: '#ffffff' },
   daltonisme: { ink: '#1c2530', muted: '#4f5862', halo: '#ffffff', bg: '#f7f7f5', accent: '#0072b2', surAccent: '#ffffff' },
 };
 export const palette = style => PALETTES[style] || PALETTES.sobre;
-// Les styles à fond foncé (couleurs d'écart et halos adaptés).
-export const estSombre = style => style === 'editorial' || style === 'sombre';
+// Style à fond foncé (couleurs d'écart adaptées).
+export const estSombre = style => style === 'editorial';
 
 // Okabe et Ito : orange, bleu ciel, vert bleuté, jaune, bleu, vermillon, pourpre, noir.
 export const OKABE_ITO = { orange: '#e69f00', ciel: '#56b4e9', vert: '#009e73', jaune: '#f0e442', bleu: '#0072b2', vermillon: '#d55e00', pourpre: '#cc79a7', noir: '#000000' };
@@ -59,8 +52,6 @@ const DALTONISME = {
   '#c0533f': O.vermillon, '#2f8f86': O.vert, '#9aa0a6': '#999999',
   '#2b6e9e': O.bleu, '#3a9b5c': O.vert, '#c44a3f': O.vermillon, '#6b7480': '#7a7a7a', '#b8bdc4': '#bbbbbb', '#8d8f93': '#8d8d8d',
 };
-// Noir et blanc : financeurs en gris nettement séparés ; ailleurs, la luminance.
-const NOIR_ET_BLANC = { '#235e84': '#2b2b2b', '#5a7d96': '#555555', '#d2a24c': '#c4c4c4', '#4f9e7a': '#8a8a8a', '#8c7a5b': '#a6a6a6' };
 
 const rvb = h => { const m = h.replace('#', ''); return [0, 2, 4].map(i => parseInt(m.slice(i, i + 2), 16)); };
 const hex = c => '#' + c.map(v => ('0' + Math.round(Math.max(0, Math.min(255, v))).toString(16)).slice(-2)).join('');
@@ -78,7 +69,7 @@ function depuisTsl([h, s, l]) {
   return [f(0), f(8), f(4)].map(v => v * 255);
 }
 const luminance = c => { const [r, g, b] = rvb(c).map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
-// gris de même luminance (perçue), resserré entre 20 et 85 % pour rester visible sur fond blanc
+// gris de même luminance (perçue), resserré entre 20 et 85 % pour rester visible sur fond blanc (couleurs peu saturées)
 function gris(c) {
   const y = Math.pow(luminance(c), 1 / 2.2);
   const v = 255 * (0.2 + 0.65 * y);
@@ -100,28 +91,19 @@ export function couleurDuStyle(c, style) {
   if (!c || c[0] !== '#' || c.length !== 7) return c;
   const k = c.toLowerCase();
   switch (style) {
-    case 'sombre': return nuancer(k, 0.22);
-    case 'nb': return NOIR_ET_BLANC[k] || gris(k);
     case 'daltonisme': return DALTONISME[k] || procheOkabeIto(k);
     default: return c;
   }
 }
 // Couleur neutre des flux.
-export const neutreDuStyle = (neutre, style) => (style === 'sombre' ? '#5e6873' : style === 'contraste' ? '#6e7780' : style === 'nb' ? '#9a9a9a' : neutre);
+export const neutreDuStyle = (neutre, style) => (style === 'contraste' ? '#6e7780' : neutre);
 
 // Opacité d'un flux : celle du réglage, nettement renforcée en contraste élevé.
 export const opaciteDuStyle = (o, style) => (style === 'contraste' ? Math.min(1, o < 0.1 ? o * 2 : 0.35 + 0.65 * o) : o);
-// Contour des nœuds : 2 px noirs en contraste élevé, 1 px en noir et blanc.
+// Contour des nœuds : 2 px noirs en contraste élevé.
 export function contourNoeud(style, entite, P) {
   if (style === 'contraste') return { stroke: '#000000', width: entite ? 3 : 2 };
-  if (style === 'nb') return { stroke: entite ? '#000000' : '#000000', width: entite ? 2.5 : 1 };
   return { stroke: entite ? P.ink : P.halo, width: entite ? 2 : 0.7 };
 }
-// Motif d'un statut dans le diagramme : hachures (estimé, tous les styles) ;
-// en noir et blanc, pointillés pour le calculé (officiel : plein).
-export const motifCalcule = style => style === 'nb';
-// Trait d'écart (comparaison d'années) : en noir et blanc, « moins vite » en
-// tirets, « comme » en pointillés (les gris seuls ne suffisent pas).
-export const tiretsEcart = (classe, style) => (style !== 'nb' ? null : classe === 'moins' ? '9 5' : classe === 'comme' ? '2 4' : null);
 // Habillage des couleurs d'écart (src/differentiel.js).
-export const habillageDuStyle = style => (estSombre(style) ? 'sombre' : style === 'nb' || style === 'daltonisme' ? style : 'clair');
+export const habillageDuStyle = style => (estSombre(style) ? 'sombre' : style === 'daltonisme' ? style : 'clair');
