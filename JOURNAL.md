@@ -2,6 +2,13 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.72.2 — 19 décembre 2026
+
+- **Plein écran** : le bouton ☰ du groupe de zoom reste visible. Il affiche au-dessus du dessin les tuiles, l’année, « Comparer à » et la barre d’outils, sans quitter le plein écran, puis les masque de nouveau ; Échap quitte toujours le plein écran (demande de l’auteur).
+- **Vidéo** : découpage et script en dix plans, calés sur la voix enregistrée par l’auteur ; bouton toujours masqué.
+- **Tests** : commandes en plein écran (affichage, changement de vue, masquage, clavier).
+- **À valider par l’auteur** : rien de particulier.
+
 ## 0.72.1 — 19 décembre 2026
 
 Vue Pathologies (remarques de l’auteur).
