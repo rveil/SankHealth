@@ -27,6 +27,7 @@
     "Fédération hospitalière de France (FHF)": {"court": "FHF"},
     "Harmonie Mutuelle": {"court": "Harmonie Mutuelle"},
     "Hospices civils de Lyon (HCL)": {"court": "Hospices civils de Lyon"},
+    "Institut national de l’information géographique et forestière (IGN)": {"court": "IGN"},
     "Institut national de la statistique et des études économiques (Insee)": {"court": "Insee"},
     "Inspection générale des affaires sociales (IGAS) et Inspection générale des finances (IGF)": {"court": "IGAS-IGF"},
     "Conseil économique, social et environnemental (CESE)": {"court": "CESE"},
@@ -588,14 +589,24 @@
       "date_consultation": "2026-12-13",
       "note": "Ligne 0 « ENSEMBLE » de l'onglet « Moyennes annuelles », champ France hors Mayotte ; éditions 2022 et 2023 : adresses dans le LISEZMOI. Extrait conservé dans sources/insee/ (voir LISEZMOI). Repère d'inflation des courbes seulement : aucune valeur du site n'est corrigée. Licence Ouverte 2.0 (Etalab)."
     },
+    "ign_admin_express": {
+      "libelle": "IGN — ADMIN EXPRESS COG 2026, version simplifiée (data.gouv.fr)",
+      "organisme": "Institut national de l’information géographique et forestière (IGN)",
+      "titre": "Admin Express COG simplifiée (métropole, DROM, Saint-Martin et Saint-Barthélemy) 2020-2026 : contours des départements et des régions",
+      "edition": "Millésime 2026, simplifié par la DRAAF d’Auvergne-Rhône-Alpes (fichier du 2 avril 2026), licence Ouverte 2.0",
+      "url": "https://www.data.gouv.fr/fr/datasets/66fa71e97cb6aae7e2ea088b/",
+      "date_consultation": "2026-12-19",
+      "note": "Fond de carte de la fenêtre « i » du périmètre « Professions » : chemins simplifiés à 2 km, embarqués dans data/carte.json ; aucun service externe n’est appelé (voir sources/ign-admin-express/LISEZMOI.md)."
+    },
     "drees_demographie_ps": {
       "libelle": "DREES — La démographie des professionnels de santé depuis 2012 (RPPS)",
       "organisme": "Direction de la recherche, des études, de l’évaluation et des statistiques (DREES)",
       "titre": "La démographie des professionnels de santé depuis 2012 — effectifs au 1er janvier par profession et mode d’exercice",
       "edition": "Fichiers RPPS 2012-2026 publiés le 2 juillet 2026 (jeu modifié le 17 novembre 2026)",
       "url": "https://data.drees.solidarites-sante.gouv.fr/explore/dataset/la-demographie-des-professionnels-de-sante-depuis-2012/information/",
-      "date_consultation": "2026-12-06",
-      "note": "Pièces jointes « Médecins », « Masseurs-kinésithérapeutes », « Sages-femmes », « Chirurgiens-dentistes » (RPPS), onglet Effectifs. Pas de série infirmière au 1er janvier."
+      "date_consultation": "2026-12-19",
+      "consultations": ["2026-12-06", "2026-12-19"],
+      "note": "Pièces jointes « Médecins », « Masseurs-kinésithérapeutes », « Sages-femmes », « Chirurgiens-dentistes » (RPPS), onglet Effectifs. Pas de série infirmière au 1er janvier. Consultée de nouveau le 19 décembre 2026 (périmètre « Professions ») : extraits par département et par secteur d’activité, médecins, chirurgiens-dentistes, sages-femmes, pharmaciens, masseurs-kinésithérapeutes et infirmières, dans sources/drees-professions/ (voir le LISEZMOI). Feuilles « Densités » (pour 100 000 habitants) extraites le même jour pour la carte de la fenêtre « i » (data/carte.json)."
     },
     "drees_cns2026_f12": {
       "libelle": "DREES — Comptes de la santé 2026, fiche 12 « Les soins des médecins spécialistes »",
@@ -1496,6 +1507,42 @@
       "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000047996103",
       "date_consultation": "2026-12-14",
       "note": "Annexes publiées en image dans le texte HTML du Journal officiel et absentes du stock ouvert de la DILA : lues dans l’extrait authentifié du Journal officiel (PDF joe_20230825_0196_0030.pdf, SHA-256 477b71e81ae44d94d551356ac195ae2c04688b9b698fd5cda1c14a11237ce6db), fourni par l’auteur ; couche texte des pages utiles conservée dans sources/jorf/joe_20230825_0196_0030-extrait.txt, avec le numéro de page du PDF (voir sources/jorf/LISEZMOI.md)."
+    },
+    "drees_effectifs_hosp_series": {
+      "libelle": "DREES — Effectifs salariés hospitaliers, séries longues",
+      "organisme": "Direction de la recherche, des études, de l’évaluation et des statistiques (DREES)",
+      "titre": "Effectifs salariés hospitaliers — séries longues (jeu de données)",
+      "edition": "Production 2026 (données 2003 à 2024)",
+      "url": "https://data.drees.solidarites-sante.gouv.fr/explore/dataset/effectifs-salaries-hospitaliers-series-longues/",
+      "date_consultation": "2026-12-19",
+      "note": "Licence Ouverte 2.0. Salariés au 31 décembre, personnes physiques, par groupe de professions, secteurs public et privé ; extrait sources/drees-professions/effectifs-salaries-hospitaliers-2019-2024.csv."
+    },
+    "drees_revenus_liberaux": {
+      "libelle": "DREES — Revenus des professionnels de santé libéraux",
+      "organisme": "Direction de la recherche, des études, de l’évaluation et des statistiques (DREES)",
+      "titre": "Les revenus des professionnels de santé libéraux (jeu de données ; Études et résultats n° 1322 et n° 1383)",
+      "edition": "Mise à jour du 15 septembre 2026 (revenus 2017 et 2021)",
+      "url": "https://data.drees.solidarites-sante.gouv.fr/explore/dataset/ods_revenu-liberal-des-medecins-liberaux_prod2022/",
+      "date_consultation": "2026-12-19",
+      "note": "Licence Ouverte 2.0. Revenus moyens d’activité et libéraux par profession, spécialité et secteur ; extrait sources/drees-professions/revenus-liberaux-2017-2021.csv."
+    },
+    "insee_bts_series": {
+      "libelle": "Insee — Séries longues sur les salaires dans le secteur privé (Base Tous salariés)",
+      "organisme": "Institut national de la statistique et des études économiques (Insee)",
+      "titre": "Séries longues sur les salaires dans le secteur privé — Base Tous salariés",
+      "edition": "Insee Résultats, données jusqu’à 2023",
+      "url": "https://www.insee.fr/fr/statistiques/8660332",
+      "date_consultation": "2026-12-19",
+      "note": "Tableau EQTP02 (salaire net annuel moyen en EQTP par catégorie socioprofessionnelle) ; extrait sources/insee/bts-salaires-eqtp-pcs-2019-2023.csv."
+    },
+    "carmf_rnai": {
+      "libelle": "CARMF — Revenu net d’activité indépendante des médecins",
+      "organisme": "Caisse autonome de retraite des médecins de France (CARMF)",
+      "titre": "Revenu net d’activité indépendante (RNAI) des médecins libéraux par spécialité, 2022 à 2024",
+      "edition": "Chiffres clés 2026 (communiqué du 29 janvier 2026)",
+      "url": "https://www.carmf.fr/page.php?page=chiffrescles/stats/2026/revenu-non-salarie.htm",
+      "date_consultation": "2026-12-19",
+      "note": "Aucune licence déclarée : reprise avec citation de la source. Extrait des agrégats dans sources/carmf/."
     }
   }
 }

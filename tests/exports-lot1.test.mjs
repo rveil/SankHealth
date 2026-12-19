@@ -424,7 +424,7 @@ test('impression : feuille de style de la vue et de la fiche, sans débordement,
       assert.match(m.texte, /Pharmacies/);
       assert.match(m.texte, /sources/i);
       // tous les onglets à l'impression (version 0.71.0), chacun sous son titre
-      for (const o of ['Essentiel', 'Évolution', 'Détail', 'Sources']) assert.match(m.texte, new RegExp('^' + o + '$', 'm'), o);
+      for (const o of ['Essentiel', 'Évolution', 'Détail', 'Effectifs', 'Sources']) assert.match(m.texte, new RegExp('^' + o + '$', 'm'), o);
       const pdf = await page.pdf({ format: 'A4', preferCSSPageSize: true });
       const pages = (pdf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;
       assert.ok(pages >= 1 && pages <= 3, 'fiche, tous ses onglets (0.71.0) : ' + pages + ' page(s)');

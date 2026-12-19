@@ -1,0 +1,46 @@
+# DREES : démographie, revenus libéraux et effectifs hospitaliers par profession
+
+Extraits pour l'étude du périmètre « Professions » (`docs/recherche/professions.md`, 19 décembre 2026). Aucun n'est lu par le site. Fichiers téléchargés le 19 décembre 2026 sur `data.drees.solidarites-sante.gouv.fr` (API du catalogue, pièces jointes des jeux), licence Ouverte v2.0 (Etalab) pour les trois jeux. Seules des statistiques agrégées publiques ont été lues ; aucun accès au système national des données de santé.
+
+## Jeu « La démographie des professionnels de santé depuis 2012 »
+
+Adresse : https://data.drees.solidarites-sante.gouv.fr/explore/dataset/la-demographie-des-professionnels-de-sante-depuis-2012/ (mis à jour le 17 novembre 2026 ; Lisez-moi PDF, SHA-256 `85b054cd88ceaf84fcaed2021dc6513203632af5adf2de36b16208663ac75c7a`). Effectifs au 1er janvier (RPPS ; base tous salariés pour les infirmières salariées ; SNDS agrégé pour les infirmières libérales), par région, département, mode d'exercice et secteur d'activité.
+
+Règle d'extraction (`extraire_rpps.py` de l'étude) : lignes « Ensemble » pour l'âge, le sexe et la spécialité détaillée ; tous les territoires (France, régions, départements) ; années 2021 et suivantes. Valeurs reprises sans modification, séparateur « ; ».
+
+| Extrait | Fichier source (SHA-256) | Années | Dimensions conservées | SHA-256 de l'extrait |
+|---|---|---|---|---|
+| `demographie-medecins-2021-2026.csv` | `Médecins RPPS 2012-2026.xlsx`, feuille « Effectifs » (`16481f22ab583c6426fe3dc8d76b30021b32e2ec8f024a66d275b11999269a08`) | 2021-2026 | territoire, région, département, spécialités agrégées (médecine générale, autres), exercice (libéral, mixte, salarié hospitalier, autre salarié) | `33d64477a8a3808464170352c9ade5888354d069219e2737e85c648dee249dc9` |
+| `densites-medecins-2021-2026.csv` | même fichier, feuille « Densités » (pour 100 000 habitants) | 2021-2026 | mêmes | `0b9aa6686068e36fd20a02d88929714586dc612d97c10ee0a50ee91a4e32670c` |
+| `demographie-dentistes-2021-2026.csv` | `Chirurgiens-dentistes RPPS 2012-2026.xlsx` (`9f00c6d795bd1a02e5b0893ed5605234530b018465288c727d0707b38257d437`) | 2021-2026 | territoire, région, département, secteur d'activité, exercice | `8c0af2cc1551922221d41d7914004b2f35647b804beacae7c78ca39d471bdb7f` |
+| `demographie-sages-femmes-2021-2026.csv` | `Sages-femmes RPPS 2012-2026.xlsx` (`65e6cacfd5534e251785800fd6bc85c5747807876d0853a677f927767359293b`) | 2021-2026 | mêmes | `c726c06c1af46df3c5c4d42fc106d0ef72844423ba20cadb605fa6b0bbf5cc24` |
+| `demographie-pharmaciens-2021-2026.csv` | `Pharmaciens RPPS 2012-2026.xlsx` (`a5a694ea46289ac34c5606bcfe9e077b3f5395e580c7840542b296cbc56e392f`) | 2021-2026 | mêmes | `4b13bba1218ebc0ed92f7eff08afd2fae5eecbf6e9a1a71d39b5b47a62842d66` |
+| `demographie-kines-2021-2026.csv` | `Kinésithérapeutes RPPS 2017-2026.xlsx` (`eb5f1def7f77eea51f66e872aeed9999085d7f27eda123a7af35947a464749e1`) | 2021-2026 | mêmes | `0368dca9a175d6978e3035a53bbf3a906bda0cb55f6ac48a241a76d24244310c` |
+| `demographie-infirmieres-salariees-2021-2023.csv` | `Infirmières salariées BTS 2013-2023.xlsx` (`2be2b96c0b28d97dd63debbfc207fac55e369acb8ea4e34395df8113feaafdb4`) | 2021-2023 | région, département, secteur d'activité, spécialité | `b67fc03e7d26863d867702c274c33555a1c658002d625595727ae7a72c75d9ad` |
+| `demographie-infirmieres-liberales-2021-2023.csv` | `Infirmières libérales SNDS 2012-2023.xlsx` (`b38f63fa021a0427f2cc791547547b23c0deee85deca8676a4261966f642c6e2`) | 2021-2023 | région, département | `2904298037198ab14f5849d2b71af55ac6f12e663da73143ba545a674d6351b8` |
+
+Densités (version 0.75.0, lot 4, carte de la fenêtre « i ») : feuilles « Densités » (pour 100 000 habitants, population au 1er janvier estimée par l'Insee, recalculée chaque année par la DREES) des mêmes fichiers source, extraites le 19 décembre 2026 par `outils/extraire-densites.py` (lignes « Ensemble » pour l'âge, le sexe et le secteur d'activité ; tous les territoires ; 2021 et suivantes ; valeurs sans modification ; SHA-256 du script `20a353402a0cd63004287ab5ddd6c5a040f4de5ff6c0ceed80d1c70505fd9e8d`). Lues par `outils/importer-carte.mjs`, qui produit `data/carte.json`.
+
+| Extrait | Fichier source | SHA-256 de l'extrait |
+|---|---|---|
+| `densites-dentistes-2021-2026.csv` | `Chirurgiens-dentistes RPPS 2012-2026.xlsx` | `f3338d34bd397f5666de4fe07a49882359fd61e5f3101342c573f5b08cd19f0f` |
+| `densites-pharmaciens-2021-2026.csv` | `Pharmaciens RPPS 2012-2026.xlsx` | `59bbc9fcc499fa1f97ce53274d96316e67f41e35de51cdf64bdb17e60246a426` |
+| `densites-sages-femmes-2021-2026.csv` | `Sages-femmes RPPS 2012-2026.xlsx` | `a630e2edc9fde47f78e9c190ec0c3cceffab3f1c2a83f38ff650a68ce06b891b` |
+| `densites-kines-2021-2026.csv` | `Kinésithérapeutes RPPS 2017-2026.xlsx` | `87e1523e11be94491d259111b264a4da256ec6d93ba59d3f6d76c8970b1a80ed` |
+
+Pour les masseurs-kinésithérapeutes, les densités 2025 et 2026 publiées sont identiques ; elles sont reprises telles quelles. En Corse, les densités départementales (2A, 2B) sont publiées pour toutes les professions extraites.
+
+Les autres professions du jeu (orthophonistes, orthoptistes, pédicures-podologues, ergothérapeutes, psychomotriciens, manipulateurs, techniciens de laboratoire, audioprothésistes, opticiens, aides-soignantes salariées 2013-2021…) ont la même structure ; elles ne sont pas extraites ici.
+
+## Jeu « Les revenus des professionnels de santé libéraux »
+
+Adresse : https://data.drees.solidarites-sante.gouv.fr/explore/dataset/ods_revenu-liberal-des-medecins-liberaux_prod2022/ (mis à jour le 15 septembre 2026). Publications : Études et résultats n° 1322 (décembre 2024, médecins) et n° 1383 (septembre 2026, autres professions). Source Insee-DGFiP-Assurance Maladie, années 2017 et 2021 seulement (calcul tous les trois ou quatre ans).
+
+- `revenus-liberaux-2017-2021.csv` : feuille « Revenu » de `Les_revenus_des_professionnels_de_santé_libéraux_VF.xlsx` (SHA-256 `fd3bde15dd13187581b518d42cccf8472156ae03194c7f726f36d5331bc7e8de`), 56 lignes (chirurgiens-dentistes, sages-femmes, infirmiers, kinésithérapeutes, médecins par spécialité) ; colonnes : revenu d'activité moyen et revenu libéral moyen, ensemble et par secteur, en euros courants ; SHA-256 de l'extrait `925727bd1f53cd0bbdb0a3363b589cd593ff235ee6faf81804c9df4b141a9ada`.
+- Effectifs des médecins (tableau 1 de `Le_revenu_2021_des_médecins_libéraux_ER1322.xlsx`, SHA-256 `d423233623ba2977719e02a562a3020ba24c866adca94dcb81b651161c2a5a4e`) : 51 702 omnipraticiens et 47 431 spécialistes dans le champ du revenu 2021 (cités dans l'étude, non extraits).
+
+## Jeu « Effectifs salariés hospitaliers — séries longues »
+
+Adresse : https://data.drees.solidarites-sante.gouv.fr/explore/dataset/effectifs-salaries-hospitaliers-series-longues/ (mis à jour le 27 mai 2026). Source Insee (SIASP, DADS et BTS), DREES (SAE) ; salariés au 31 décembre, personnes physiques, secteur hospitalier (APE 8610Z), France entière.
+
+- `effectifs-salaries-hospitaliers-2019-2024.csv` : feuille « Données » de `Effectifs salariés hospitaliers_Prod2026_DSN.xlsx` (SHA-256 `47dc174ce03791187662117622043819fc4133e3630c547fc1e1ca5d815f84a3`), années 2019 à 2024, par secteur (public, privé, ensemble) et groupe de professions (médecins et assimilés, internes, sages-femmes, infirmiers, aides-soignants, filière administrative, autres soignants, autres non soignants), valeurs arrondies au dixième ; SHA-256 de l'extrait `63a459d8e16b057c1a70569e120a9976b471912ea490d0972ade87e87ee78d2c`.

@@ -53,6 +53,7 @@ import { colonneDuPanneau } from '../arborescences.js';
 import { classeDuFlux, couleurClasse, OPACITE as OPACITE_ECART } from '../differentiel.js';
 import { TITRE as TITRE_SITE } from '../documentation/citation.js';
 import { bandeauPathologies, anneeAffichee, PART_DE as PART_PATHOLOGIES } from '../pathologies-vue.js';
+import { bandeauProfessions } from '../professions-vue.js';
 
 const DETAIL_VIDE = { fin: false, off: false, dest: false };
 // Mode présentation : les textes du diagramme sont agrandis de ce facteur.
@@ -768,6 +769,7 @@ export class App extends Component {
 
     // Bandeau de périmètre (hors CSBM) ; vue « Pathologies » : champ, année affichée et rapprochement, toujours visibles
     const bandeau = pathos ? bandeauPathologies(M, D, S.year)
+      : S.perimetre === 'professions' ? bandeauProfessions(M, S.year)
       : S.perimetre !== 'csbm'
         ? { titre: perim.libelle + ' — ' + perim.nom_complet, note: gabarit(perim.note, { montant: fmt(Y[S.perimetre]), annee: S.year }) }
         : null;

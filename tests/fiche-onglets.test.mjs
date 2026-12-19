@@ -7,7 +7,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { SAUT, demarrer, ouvrir, dessinAJour, debordement } from './navigateur.mjs';
 
-const ORDRE = ['essentiel', 'evolution', 'detail', 'sources'];
+const ORDRE = ['essentiel', 'evolution', 'detail', 'effectifs', 'sources'];
 
 test('fiche en onglets : clavier, onglets vides absents, onglet gardé d’une fiche à l’autre, à l’ordinateur et au téléphone', { skip: SAUT, timeout: 180000 }, async t => {
   const env = await demarrer(t);
@@ -22,14 +22,14 @@ test('fiche en onglets : clavier, onglets vides absents, onglet gardé d’une f
       const liste = panneau.getByRole('tablist', { name: 'Rubriques de la fiche' });
       await liste.waitFor();
       const onglets = liste.getByRole('tab');
-      assert.deepEqual(await onglets.allTextContents(), ['Essentiel', 'Évolution', 'Détail', 'Sources']);
+      assert.deepEqual(await onglets.allTextContents(), ['Essentiel', 'Évolution', 'Détail', 'Effectifs', 'Sources']);
       // un seul onglet sélectionné, un seul panneau visible, relié à son onglet
       const etat = () => page.evaluate(() => ({
         choisi: [...document.querySelectorAll('.hf-panneau [role="tab"]')].filter(o => o.getAttribute('aria-selected') === 'true').map(o => o.dataset.onglet),
         visibles: [...document.querySelectorAll('.hf-panneau [role="tabpanel"]')].filter(p => !p.hidden).map(p => p.dataset.ongletPanneau),
         tabindex: [...document.querySelectorAll('.hf-panneau [role="tab"]')].map(o => o.tabIndex),
       }));
-      assert.deepEqual(await etat(), { choisi: ['essentiel'], visibles: ['essentiel'], tabindex: [0, -1, -1, -1] });
+      assert.deepEqual(await etat(), { choisi: ['essentiel'], visibles: ['essentiel'], tabindex: [0, -1, -1, -1, -1] });
       assert.equal(await panneau.locator('#hf-onglet-panneau-essentiel').getAttribute('aria-labelledby'), 'hf-onglet-essentiel');
       // « Essentiel » des médecins : description propre, financement, secteurs conventionnels
       const essentiel = panneau.locator('#hf-onglet-panneau-essentiel');

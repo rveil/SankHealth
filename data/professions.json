@@ -1,0 +1,1267 @@
+{
+  "description": "Périmètre « Professions » (version 0.75.0) : regroupement par profession des destinations « Salaires » et « Revenus libéraux » du bloc d’emploi des ressources (mêmes montants que la CSBM). Professions, sous-professions (salariées ou libérales), règles d’affectation des flux, clés de répartition estimées (2023) et repères des fiches. Écrit par outils/importer-professions.mjs.",
+  "professions": [
+    {"id": "medecins", "libelle": "Médecins", "court": "Médecins", "ordre": 1, "a_valider": true},
+    {
+      "id": "dentistes",
+      "libelle": "Chirurgiens-dentistes",
+      "court": "Chirurgiens-dentistes",
+      "ordre": 2,
+      "a_valider": true
+    },
+    {
+      "id": "pharmaciens",
+      "libelle": "Pharmaciens et biologistes",
+      "court": "Pharmaciens",
+      "ordre": 3,
+      "a_valider": true
+    },
+    {"id": "sages_femmes", "libelle": "Sages-femmes", "court": "Sages-femmes", "ordre": 4, "a_valider": true},
+    {"id": "infirmiers", "libelle": "Infirmiers", "court": "Infirmiers", "ordre": 5, "a_valider": true},
+    {
+      "id": "kines",
+      "libelle": "Masseurs-kinésithérapeutes",
+      "court": "Masseurs-kinés",
+      "ordre": 6,
+      "a_valider": true
+    },
+    {
+      "id": "aides_soignants",
+      "libelle": "Aides-soignants",
+      "court": "Aides-soignants",
+      "ordre": 7,
+      "a_valider": true
+    },
+    {
+      "id": "autres_ps",
+      "libelle": "Autres professions de santé",
+      "court": "Autres prof. de santé",
+      "ordre": 8,
+      "a_valider": true
+    },
+    {
+      "id": "transports",
+      "libelle": "Transports sanitaires",
+      "court": "Transports sanitaires",
+      "ordre": 9,
+      "a_valider": true
+    },
+    {
+      "id": "distribution",
+      "libelle": "Optique, audition et distribution",
+      "court": "Optique, distribution",
+      "ordre": 10,
+      "a_valider": true
+    },
+    {
+      "id": "administratifs",
+      "libelle": "Personnels administratifs, techniques et ouvriers",
+      "court": "Pers. administratifs",
+      "ordre": 11,
+      "a_valider": true
+    },
+    {
+      "id": "non_repartis",
+      "libelle": "Salariés non répartis",
+      "court": "Non répartis",
+      "ordre": 12,
+      "a_valider": true
+    }
+  ],
+  "sous_professions": [
+    {
+      "id": "med_generalistes",
+      "profession": "medecins",
+      "exercice": "liberal",
+      "libelle": "Médecins généralistes libéraux",
+      "a_valider": true
+    },
+    {
+      "id": "med_specialistes",
+      "profession": "medecins",
+      "exercice": "liberal",
+      "libelle": "Médecins spécialistes libéraux",
+      "a_valider": true
+    },
+    {
+      "id": "med_hospitaliers",
+      "profession": "medecins",
+      "exercice": "salarie",
+      "libelle": "Médecins hospitaliers",
+      "a_valider": true
+    },
+    {
+      "id": "med_internes",
+      "profession": "medecins",
+      "exercice": "salarie",
+      "libelle": "Internes et faisant fonction",
+      "a_valider": true
+    },
+    {
+      "id": "med_cliniques",
+      "profession": "medecins",
+      "exercice": "salarie",
+      "libelle": "Médecins salariés des cliniques",
+      "a_valider": true
+    },
+    {
+      "id": "cd_liberaux",
+      "profession": "dentistes",
+      "exercice": "liberal",
+      "libelle": "Chirurgiens-dentistes libéraux",
+      "a_valider": true
+    },
+    {
+      "id": "cd_hospitaliers",
+      "profession": "dentistes",
+      "exercice": "salarie",
+      "libelle": "Chirurgiens-dentistes hospitaliers",
+      "a_valider": true
+    },
+    {
+      "id": "ph_titulaires",
+      "profession": "pharmaciens",
+      "exercice": "liberal",
+      "libelle": "Pharmaciens titulaires d’officine",
+      "a_valider": true
+    },
+    {
+      "id": "ph_biologistes_liberaux",
+      "profession": "pharmaciens",
+      "exercice": "liberal",
+      "libelle": "Biologistes libéraux",
+      "a_valider": true
+    },
+    {
+      "id": "ph_hospitaliers",
+      "profession": "pharmaciens",
+      "exercice": "salarie",
+      "libelle": "Pharmaciens hospitaliers",
+      "a_valider": true
+    },
+    {
+      "id": "ph_officines",
+      "profession": "pharmaciens",
+      "exercice": "salarie",
+      "libelle": "Pharmaciens salariés d’officine",
+      "a_valider": true
+    },
+    {
+      "id": "ph_laboratoires",
+      "profession": "pharmaciens",
+      "exercice": "salarie",
+      "libelle": "Pharmaciens biologistes salariés",
+      "a_valider": true
+    },
+    {
+      "id": "sf_liberales",
+      "profession": "sages_femmes",
+      "exercice": "liberal",
+      "libelle": "Sages-femmes libérales",
+      "a_valider": true
+    },
+    {
+      "id": "sf_hospitalieres",
+      "profession": "sages_femmes",
+      "exercice": "salarie",
+      "libelle": "Sages-femmes hospitalières",
+      "a_valider": true
+    },
+    {
+      "id": "sf_cliniques",
+      "profession": "sages_femmes",
+      "exercice": "salarie",
+      "libelle": "Sages-femmes des cliniques",
+      "a_valider": true
+    },
+    {
+      "id": "ide_liberaux",
+      "profession": "infirmiers",
+      "exercice": "liberal",
+      "libelle": "Infirmiers libéraux",
+      "a_valider": true
+    },
+    {
+      "id": "ide_hospitaliers",
+      "profession": "infirmiers",
+      "exercice": "salarie",
+      "libelle": "Infirmiers hospitaliers",
+      "a_valider": true
+    },
+    {
+      "id": "ide_cliniques",
+      "profession": "infirmiers",
+      "exercice": "salarie",
+      "libelle": "Infirmiers des cliniques",
+      "a_valider": true
+    },
+    {
+      "id": "mk_liberaux",
+      "profession": "kines",
+      "exercice": "liberal",
+      "libelle": "Masseurs-kinésithérapeutes libéraux",
+      "a_valider": true
+    },
+    {
+      "id": "as_hospitaliers",
+      "profession": "aides_soignants",
+      "exercice": "salarie",
+      "libelle": "Aides-soignants hospitaliers",
+      "a_valider": true
+    },
+    {
+      "id": "as_cliniques",
+      "profession": "aides_soignants",
+      "exercice": "salarie",
+      "libelle": "Aides-soignants des cliniques",
+      "a_valider": true
+    },
+    {
+      "id": "aps_liberaux",
+      "profession": "autres_ps",
+      "exercice": "liberal",
+      "libelle": "Orthophonistes, orthoptistes, pédicures-podologues et autres libéraux",
+      "a_valider": true
+    },
+    {
+      "id": "aps_hospitaliers",
+      "profession": "autres_ps",
+      "exercice": "salarie",
+      "libelle": "Rééducateurs, médico-techniques et autres soignants hospitaliers",
+      "a_valider": true
+    },
+    {
+      "id": "aps_cliniques",
+      "profession": "autres_ps",
+      "exercice": "salarie",
+      "libelle": "Autres soignants des cliniques",
+      "a_valider": true
+    },
+    {
+      "id": "aps_officines",
+      "profession": "autres_ps",
+      "exercice": "salarie",
+      "libelle": "Préparateurs et autres salariés des officines",
+      "a_valider": true
+    },
+    {
+      "id": "aps_laboratoires",
+      "profession": "autres_ps",
+      "exercice": "salarie",
+      "libelle": "Techniciens et autres salariés des laboratoires",
+      "a_valider": true
+    },
+    {
+      "id": "tr_entrepreneurs",
+      "profession": "transports",
+      "exercice": "liberal",
+      "libelle": "Entrepreneurs de transport sanitaire",
+      "a_valider": true
+    },
+    {
+      "id": "tr_salaries",
+      "profession": "transports",
+      "exercice": "salarie",
+      "libelle": "Ambulanciers et autres salariés des transports",
+      "a_valider": true
+    },
+    {
+      "id": "dis_independants",
+      "profession": "distribution",
+      "exercice": "liberal",
+      "libelle": "Opticiens, audioprothésistes et distributeurs indépendants",
+      "a_valider": true
+    },
+    {
+      "id": "dis_salaries",
+      "profession": "distribution",
+      "exercice": "salarie",
+      "libelle": "Salariés de l’optique, de l’audition et de la distribution",
+      "a_valider": true
+    },
+    {
+      "id": "adm_hospitaliers",
+      "profession": "administratifs",
+      "exercice": "salarie",
+      "libelle": "Personnels administratifs, techniques et ouvriers hospitaliers",
+      "a_valider": true
+    },
+    {
+      "id": "adm_cliniques",
+      "profession": "administratifs",
+      "exercice": "salarie",
+      "libelle": "Personnels administratifs, techniques et ouvriers des cliniques",
+      "a_valider": true
+    },
+    {
+      "id": "adm_cabinets",
+      "profession": "administratifs",
+      "exercice": "salarie",
+      "libelle": "Secrétaires et assistants des cabinets libéraux",
+      "a_valider": true
+    },
+    {
+      "id": "nr_centres",
+      "profession": "non_repartis",
+      "exercice": "salarie",
+      "libelle": "Salariés des centres de santé",
+      "a_valider": true
+    }
+  ],
+  "regles": [
+    {"destination": "rev_mg", "sous": "med_generalistes"},
+    {"destination": "rev_ms", "sous": "med_specialistes"},
+    {"destination": "rev_dentistes", "sous": "cd_liberaux"},
+    {"destination": "rev_pharma", "sous": "ph_titulaires"},
+    {"destination": "rev_biologistes", "sous": "ph_biologistes_liberaux"},
+    {"destination": "rev_ide", "sous": "ide_liberaux"},
+    {"destination": "rev_mk", "sous": "mk_liberaux"},
+    {
+      "destination": "rev_autres_ps",
+      "offreurs": ["sage_femmes"],
+      "sous": "sf_liberales"
+    },
+    {"destination": "rev_autres_ps", "sous": "aps_liberaux"},
+    {"destination": "rev_transporteurs", "sous": "tr_entrepreneurs"},
+    {"destination": "rev_opticiens", "sous": "dis_independants"},
+    {"destination": "rev_distrib_dm", "sous": "dis_independants"},
+    {"destination": "sal_med_hosp", "cle": "hospitaliers_medicaux"},
+    {"destination": "sal_internes", "sous": "med_internes"},
+    {"destination": "sal_ide", "sous": "ide_hospitaliers"},
+    {"destination": "sal_as", "sous": "as_hospitaliers"},
+    {"destination": "sal_paramed", "sous": "aps_hospitaliers"},
+    {"destination": "sal_admin", "sous": "adm_hospitaliers"},
+    {
+      "destination": "sal_prive",
+      "offreurs": ["cliniques"],
+      "cle": "cliniques"
+    },
+    {
+      "destination": "sal_prive",
+      "offreurs": ["pharmacies"],
+      "cle": "officines"
+    },
+    {
+      "destination": "sal_prive",
+      "offreurs": ["labos"],
+      "cle": "laboratoires"
+    },
+    {
+      "destination": "sal_prive",
+      "offreurs": ["transports"],
+      "sous": "tr_salaries"
+    },
+    {
+      "destination": "sal_prive",
+      "offreurs": ["opticiens", "audio", "distrib_dm", "grossistes", "centrales"],
+      "sous": "dis_salaries"
+    },
+    {
+      "destination": "sal_prive",
+      "offreurs": ["mg", "ms", "dentistes", "ide", "mk", "sage_femmes", "autres_ps", "msp", "cpts"],
+      "sous": "adm_cabinets"
+    },
+    {
+      "destination": "sal_prive",
+      "offreurs": ["cds_dentaires", "cds_medicaux", "cds_infirmiers"],
+      "sous": "nr_centres"
+    }
+  ],
+  "cles": {
+    "hospitaliers_medicaux": {
+      "valeurs": {
+        "med_hospitaliers": 0.81267,
+        "ph_hospitaliers": 0.111127,
+        "cd_hospitaliers": 0.005655,
+        "sf_hospitalieres": 0.070548
+      },
+      "unite": "part",
+      "annee": 2023,
+      "statut": "estime",
+      "date_controle": "2026-12-19",
+      "source": "drees_demographie_ps",
+      "reference": "DREES, Les établissements de santé, édition 2026 : fiche 07, tableau 1 (effectifs 2023 du secteur public), p. 3 du PDF ; fiche 08, tableau 1 (salaires nets 2023), p. 2 du PDF ; DREES, démographie des professionnels de santé, RPPS au 1er janvier 2023 (exercice « salarié hospitalier »)",
+      "methode": "Masse salariale du personnel médical hospitalier public (bloc des médecins hospitaliers) répartie par effectifs × salaire mensuel net moyen en EQTP : médecins, chirurgiens-dentistes et pharmaciens 92 854 × 6 811 € ; sages-femmes 13 450 × 3 569 €. La première part est partagée selon les effectifs salariés hospitaliers du RPPS (médecins 69 122, pharmaciens 9 452, chirurgiens-dentistes 481), à salaire égal."
+    },
+    "cliniques": {
+      "valeurs": {
+        "med_cliniques": 0.16167,
+        "med_internes": 0.008935,
+        "sf_cliniques": 0.013842,
+        "ide_cliniques": 0.285621,
+        "as_cliniques": 0.136552,
+        "aps_cliniques": 0.176745,
+        "adm_cliniques": 0.216635
+      },
+      "unite": "part",
+      "annee": 2023,
+      "statut": "estime",
+      "date_controle": "2026-12-19",
+      "source": "drees_effectifs_hosp_series",
+      "reference": "DREES, effectifs salariés hospitaliers, séries longues (secteur privé, 31 décembre 2023) ; DREES, Les établissements de santé, édition 2026, fiche 08, tableau 1 (salaires nets 2023, colonne « secteur privé à but lucratif »), p. 2 du PDF",
+      "methode": "Salaires des cliniques répartis par effectifs salariés du secteur hospitalier privé × salaire mensuel net moyen du privé lucratif : médecins 20 966 × 6 274 € ; internes 3 029 × 2 400 € (hypothèse, comme pour le secteur public) ; sages-femmes 3 367 × 3 345 € ; infirmiers 89 313 × 2 602 € ; aides-soignants 58 139 × 1 911 € ; autres soignants 62 743 × 2 292 € ; filière administrative 42 740 × 2 282 € ; autres non soignants 34 186 × 2 303 €. Les effectifs du privé comprennent les établissements à but non lucratif hors ESPIC ; ce sont des personnes physiques et non des ETP."
+    },
+    "officines": {
+      "valeurs": {"ph_officines": 0.33098, "aps_officines": 0.66902},
+      "unite": "part",
+      "annee": 2023,
+      "statut": "estime",
+      "date_controle": "2026-12-19",
+      "source": "insee_bts_series",
+      "reference": "DREES, démographie des professionnels de santé, RPPS au 1er janvier 2023 (pharmaciens, secteur « Pharmacie », exercice « autre salarié ») ; Insee, Ésane 2023, sous-classe 4773Z (ligne 1010) ; Insee, Base Tous salariés, séries longues, tableau EQTP02 (2023)",
+      "methode": "Salaires des officines répartis entre 24 713 pharmaciens salariés, au salaire net moyen des cadres du privé (54 875 € par an en EQTP), et 85 993 autres salariés (ETP Ésane moins les pharmaciens), au salaire des professions intermédiaires (31 877 €). Approximation : les pharmaciens sont comptés en personnes et non en ETP."
+    },
+    "laboratoires": {
+      "valeurs": {"ph_laboratoires": 0.025238, "aps_laboratoires": 0.974762},
+      "unite": "part",
+      "annee": 2023,
+      "statut": "estime",
+      "date_controle": "2026-12-19",
+      "source": "insee_bts_series",
+      "reference": "DREES, démographie des professionnels de santé, RPPS au 1er janvier 2023 (pharmaciens, secteur « Laboratoire », exercice « autre salarié ») ; Insee, Ésane 2023, sous-classe 8690B (ligne 1471) ; Insee, Base Tous salariés, séries longues, tableau EQTP02 (2023)",
+      "methode": "Salaires des laboratoires répartis entre 614 pharmaciens biologistes salariés, au salaire net moyen des cadres du privé (54 875 €), et 40 824 autres salariés (ETP Ésane moins les pharmaciens), au salaire des professions intermédiaires (31 877 €). Les médecins biologistes salariés ne sont pas isolés par le RPPS publié : ils sont comptés avec les autres salariés."
+    }
+  },
+  "reperes": {
+    "medecins": {
+      "effectifs": {
+        "total": {
+          "valeurs": {"2021": 227946, "2022": 228858, "2023": 230143, "2024": 233416, "2025": 237214, "2026": 242185},
+          "unite": "personnes",
+          "annee": 2026,
+          "statut": "officiel",
+          "source": "drees_demographie_ps",
+          "reference": "DREES, démographie des professionnels de santé, RPPS, effectifs au 1er janvier, France entière (extrait sources/drees-professions/demographie-medecins-2021-2026.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "liberal": {
+          "valeurs": {"2021": 127898, "2022": 127510, "2023": 128127, "2024": 129237, "2025": 130498, "2026": 133177},
+          "unite": "personnes",
+          "annee": 2026,
+          "statut": "officiel",
+          "source": "drees_demographie_ps",
+          "reference": "DREES, démographie des professionnels de santé, RPPS, effectifs au 1er janvier, France entière (extrait sources/drees-professions/demographie-medecins-2021-2026.csv) ; exercice libéral ou mixte",
+          "date_controle": "2026-12-19"
+        },
+        "salarie": {
+          "valeurs": {"2021": 100048, "2022": 101348, "2023": 102016, "2024": 104179, "2025": 106716, "2026": 109008},
+          "unite": "personnes",
+          "annee": 2026,
+          "statut": "officiel",
+          "source": "drees_demographie_ps",
+          "reference": "DREES, démographie des professionnels de santé, RPPS, effectifs au 1er janvier, France entière (extrait sources/drees-professions/demographie-medecins-2021-2026.csv) ; exercice salarié (hospitalier ou autre)",
+          "date_controle": "2026-12-19"
+        }
+      },
+      "densite": {
+        "total": {
+          "valeurs": {"2021": 336.71, "2022": 336.26, "2023": 336.44, "2024": 340.07, "2025": 344.53, "2026": 350.58},
+          "unite": "pour 100 000 habitants",
+          "annee": 2026,
+          "statut": "officiel",
+          "source": "drees_demographie_ps",
+          "reference": "DREES, démographie des professionnels de santé, RPPS, densité pour 100 000 habitants au 1er janvier, France entière (extrait sources/drees-professions/densites-medecins-2021-2026.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "liberal": {
+          "valeurs": {"2021": 188.93, "2022": 187.34, "2023": 187.31, "2024": 188.29, "2025": 189.53, "2026": 192.78},
+          "unite": "pour 100 000 habitants",
+          "annee": 2026,
+          "statut": "calcule",
+          "source": "drees_demographie_ps",
+          "reference": "DREES, démographie des professionnels de santé, RPPS, densité pour 100 000 habitants au 1er janvier, France entière (extrait sources/drees-professions/densites-medecins-2021-2026.csv) ; exercice libéral ou mixte",
+          "date_controle": "2026-12-19",
+          "methode": "Somme des densités publiées des exercices « libéral » et « mixte » (même population de référence)."
+        }
+      },
+      "specialites": {
+        "generalistes": {
+          "effectifs": {
+            "total": {
+              "valeurs": {"2021": 100621, "2022": 99941, "2023": 99457, "2024": 99009, "2025": 100019, "2026": 100974},
+              "unite": "personnes",
+              "annee": 2026,
+              "statut": "officiel",
+              "source": "drees_demographie_ps",
+              "reference": "DREES, démographie des professionnels de santé, RPPS, effectifs au 1er janvier, France entière, médecine générale (extrait sources/drees-professions/demographie-medecins-2021-2026.csv)",
+              "date_controle": "2026-12-19"
+            },
+            "liberal": {
+              "valeurs": {"2021": 65898, "2022": 65470, "2023": 65305, "2024": 65055, "2025": 65537, "2026": 66506},
+              "unite": "personnes",
+              "annee": 2026,
+              "statut": "officiel",
+              "source": "drees_demographie_ps",
+              "reference": "DREES, démographie des professionnels de santé, RPPS, effectifs au 1er janvier, France entière, médecine générale (extrait sources/drees-professions/demographie-medecins-2021-2026.csv) ; exercice libéral ou mixte",
+              "date_controle": "2026-12-19"
+            },
+            "salarie": {
+              "valeurs": {"2021": 34723, "2022": 34471, "2023": 34152, "2024": 33954, "2025": 34482, "2026": 34468},
+              "unite": "personnes",
+              "annee": 2026,
+              "statut": "officiel",
+              "source": "drees_demographie_ps",
+              "reference": "DREES, démographie des professionnels de santé, RPPS, effectifs au 1er janvier, France entière, médecine générale (extrait sources/drees-professions/demographie-medecins-2021-2026.csv) ; exercice salarié (hospitalier ou autre)",
+              "date_controle": "2026-12-19"
+            }
+          },
+          "densite": {
+            "total": {
+              "valeurs": {"2021": 148.63, "2022": 146.84, "2023": 145.39, "2024": 144.25, "2025": 145.27, "2026": 146.17},
+              "unite": "pour 100 000 habitants",
+              "annee": 2026,
+              "statut": "officiel",
+              "source": "drees_demographie_ps",
+              "reference": "DREES, démographie des professionnels de santé, RPPS, densité pour 100 000 habitants au 1er janvier, France entière, médecine générale (extrait sources/drees-professions/densites-medecins-2021-2026.csv)",
+              "date_controle": "2026-12-19"
+            },
+            "liberal": {
+              "valeurs": {"2021": 97.35, "2022": 96.2, "2023": 95.46, "2024": 94.78, "2025": 95.18, "2026": 96.27},
+              "unite": "pour 100 000 habitants",
+              "annee": 2026,
+              "statut": "calcule",
+              "source": "drees_demographie_ps",
+              "reference": "DREES, démographie des professionnels de santé, RPPS, densité pour 100 000 habitants au 1er janvier, France entière, médecine générale (extrait sources/drees-professions/densites-medecins-2021-2026.csv) ; exercice libéral ou mixte",
+              "date_controle": "2026-12-19",
+              "methode": "Somme des densités publiées des exercices « libéral » et « mixte » (même population de référence)."
+            }
+          }
+        },
+        "specialistes": {
+          "effectifs": {
+            "total": {
+              "valeurs": {"2021": 127325, "2022": 128917, "2023": 130686, "2024": 134407, "2025": 137195, "2026": 141211},
+              "unite": "personnes",
+              "annee": 2026,
+              "statut": "officiel",
+              "source": "drees_demographie_ps",
+              "reference": "DREES, démographie des professionnels de santé, RPPS, effectifs au 1er janvier, France entière, autres spécialités (extrait sources/drees-professions/demographie-medecins-2021-2026.csv)",
+              "date_controle": "2026-12-19"
+            },
+            "liberal": {
+              "valeurs": {"2021": 62000, "2022": 62040, "2023": 62822, "2024": 64182, "2025": 64961, "2026": 66671},
+              "unite": "personnes",
+              "annee": 2026,
+              "statut": "officiel",
+              "source": "drees_demographie_ps",
+              "reference": "DREES, démographie des professionnels de santé, RPPS, effectifs au 1er janvier, France entière, autres spécialités (extrait sources/drees-professions/demographie-medecins-2021-2026.csv) ; exercice libéral ou mixte",
+              "date_controle": "2026-12-19"
+            },
+            "salarie": {
+              "valeurs": {"2021": 65325, "2022": 66877, "2023": 67864, "2024": 70225, "2025": 72234, "2026": 74540},
+              "unite": "personnes",
+              "annee": 2026,
+              "statut": "officiel",
+              "source": "drees_demographie_ps",
+              "reference": "DREES, démographie des professionnels de santé, RPPS, effectifs au 1er janvier, France entière, autres spécialités (extrait sources/drees-professions/demographie-medecins-2021-2026.csv) ; exercice salarié (hospitalier ou autre)",
+              "date_controle": "2026-12-19"
+            }
+          },
+          "densite": {
+            "total": {
+              "valeurs": {"2021": 188.08, "2022": 189.42, "2023": 191.05, "2024": 195.82, "2025": 199.26, "2026": 204.41},
+              "unite": "pour 100 000 habitants",
+              "annee": 2026,
+              "statut": "officiel",
+              "source": "drees_demographie_ps",
+              "reference": "DREES, démographie des professionnels de santé, RPPS, densité pour 100 000 habitants au 1er janvier, France entière, autres spécialités (extrait sources/drees-professions/densites-medecins-2021-2026.csv)",
+              "date_controle": "2026-12-19"
+            },
+            "liberal": {
+              "valeurs": {"2021": 91.58, "2022": 91.16, "2023": 91.83, "2024": 93.5, "2025": 94.35, "2026": 96.51},
+              "unite": "pour 100 000 habitants",
+              "annee": 2026,
+              "statut": "calcule",
+              "source": "drees_demographie_ps",
+              "reference": "DREES, démographie des professionnels de santé, RPPS, densité pour 100 000 habitants au 1er janvier, France entière, autres spécialités (extrait sources/drees-professions/densites-medecins-2021-2026.csv) ; exercice libéral ou mixte",
+              "date_controle": "2026-12-19",
+              "methode": "Somme des densités publiées des exercices « libéral » et « mixte » (même population de référence)."
+            }
+          }
+        }
+      },
+      "revenu_liberal": {
+        "generalistes": {
+          "valeurs": {"2017": 86700, "2021": 93500},
+          "unite": "€ par an",
+          "annee": 2021,
+          "statut": "officiel",
+          "source": "drees_revenus_liberaux",
+          "reference": "DREES, Les revenus des professionnels de santé libéraux (Études et résultats n° 1322 et n° 1383), revenu libéral annuel moyen en euros courants, Médecins, Omnipraticiens (extrait sources/drees-professions/revenus-liberaux-2017-2021.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "ensemble": {
+          "valeurs": {"2017": 104400, "2021": 114700},
+          "unite": "€ par an",
+          "annee": 2021,
+          "statut": "officiel",
+          "source": "drees_revenus_liberaux",
+          "reference": "DREES, Les revenus des professionnels de santé libéraux (Études et résultats n° 1322 et n° 1383), revenu libéral annuel moyen en euros courants, Médecins, Ensemble (extrait sources/drees-professions/revenus-liberaux-2017-2021.csv)",
+          "date_controle": "2026-12-19"
+        }
+      },
+      "rnai": {
+        "generalistes": {
+          "valeurs": {"2022": 89601, "2023": 89330, "2024": 97099},
+          "unite": "€ par an",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "carmf_rnai",
+          "reference": "CARMF, revenu net d’activité indépendante (RNAI) moyen, médecine générale (chiffres clés 2026 ; extrait sources/carmf/carmf-rnai-2022-2024-extrait.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "specialistes": {
+          "valeurs": {"2022": 151144, "2023": 155572, "2024": 160361},
+          "unite": "€ par an",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "carmf_rnai",
+          "reference": "CARMF, revenu net d’activité indépendante (RNAI) moyen, moyenne des spécialistes (chiffres clés 2026 ; extrait sources/carmf/carmf-rnai-2022-2024-extrait.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "ensemble": {
+          "valeurs": {"2022": 118910, "2023": 121386, "2024": 127859},
+          "unite": "€ par an",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "carmf_rnai",
+          "reference": "CARMF, revenu net d’activité indépendante (RNAI) moyen, ensemble des déclarations (chiffres clés 2026 ; extrait sources/carmf/carmf-rnai-2022-2024-extrait.csv)",
+          "date_controle": "2026-12-19"
+        }
+      },
+      "salaire_hospitalier": {
+        "valeurs": {"2023": 6795},
+        "unite": "€ net par mois en EQTP",
+        "annee": 2023,
+        "statut": "officiel",
+        "source": "drees_es2026_effectifs",
+        "reference": "DREES, Les établissements de santé, édition 2026, fiche 08, tableau 1 (salaires mensuels nets moyens en EQTP, 2023, ensemble des établissements), médecins, chirurgiens-dentistes et pharmaciens, p. 2 du PDF",
+        "date_controle": "2026-12-08"
+      }
+    },
+    "dentistes": {
+      "effectifs": {
+        "total": {
+          "valeurs": {"2021": 43134, "2022": 44154, "2023": 45249, "2024": 45779, "2025": 47636, "2026": 48690},
+          "unite": "personnes",
+          "annee": 2026,
+          "statut": "officiel",
+          "source": "drees_demographie_ps",
+          "reference": "DREES, démographie des professionnels de santé, RPPS, effectifs au 1er janvier, France entière (extrait sources/drees-professions/demographie-dentistes-2021-2026.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "liberal": {
+          "valeurs": {"2021": 36895, "2022": 37235, "2023": 37646, "2024": 37652, "2025": 39136, "2026": 40083},
+          "unite": "personnes",
+          "annee": 2026,
+          "statut": "officiel",
+          "source": "drees_demographie_ps",
+          "reference": "DREES, démographie des professionnels de santé, RPPS, effectifs au 1er janvier, France entière (extrait sources/drees-professions/demographie-dentistes-2021-2026.csv) ; exercice libéral ou mixte",
+          "date_controle": "2026-12-19"
+        },
+        "salarie": {
+          "valeurs": {"2021": 6239, "2022": 6919, "2023": 7603, "2024": 8127, "2025": 8500, "2026": 8607},
+          "unite": "personnes",
+          "annee": 2026,
+          "statut": "officiel",
+          "source": "drees_demographie_ps",
+          "reference": "DREES, démographie des professionnels de santé, RPPS, effectifs au 1er janvier, France entière (extrait sources/drees-professions/demographie-dentistes-2021-2026.csv) ; exercice salarié (hospitalier ou autre)",
+          "date_controle": "2026-12-19"
+        }
+      },
+      "densite": {
+        "total": {
+          "valeurs": {"2021": 63.72, "2022": 64.87, "2023": 66.15, "2024": 66.7, "2025": 69.19, "2026": 70.48},
+          "unite": "pour 100 000 habitants",
+          "annee": 2026,
+          "statut": "officiel",
+          "source": "drees_demographie_ps",
+          "reference": "DREES, démographie des professionnels de santé, RPPS, densité pour 100 000 habitants au 1er janvier, France entière (extrait sources/drees-professions/densites-dentistes-2021-2026.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "liberal": {
+          "valeurs": {"2021": 54.5, "2022": 54.71, "2023": 55.03, "2024": 54.86, "2025": 56.84, "2026": 58.03},
+          "unite": "pour 100 000 habitants",
+          "annee": 2026,
+          "statut": "calcule",
+          "source": "drees_demographie_ps",
+          "reference": "DREES, démographie des professionnels de santé, RPPS, densité pour 100 000 habitants au 1er janvier, France entière (extrait sources/drees-professions/densites-dentistes-2021-2026.csv) ; exercice libéral ou mixte",
+          "date_controle": "2026-12-19",
+          "methode": "Somme des densités publiées des exercices « libéral » et « mixte » (même population de référence)."
+        }
+      },
+      "revenu_liberal": {
+        "ensemble": {
+          "valeurs": {"2017": 86800, "2021": 108900},
+          "unite": "€ par an",
+          "annee": 2021,
+          "statut": "officiel",
+          "source": "drees_revenus_liberaux",
+          "reference": "DREES, Les revenus des professionnels de santé libéraux (Études et résultats n° 1322 et n° 1383), revenu libéral annuel moyen en euros courants, Chirurgiens-dentistes (extrait sources/drees-professions/revenus-liberaux-2017-2021.csv)",
+          "date_controle": "2026-12-19"
+        }
+      }
+    },
+    "pharmaciens": {
+      "effectifs": {
+        "total": {
+          "valeurs": {"2021": 73427, "2022": 73574, "2023": 73381, "2024": 74227, "2025": 74554, "2026": 75335},
+          "unite": "personnes",
+          "annee": 2026,
+          "statut": "officiel",
+          "source": "drees_demographie_ps",
+          "reference": "DREES, démographie des professionnels de santé, RPPS, effectifs au 1er janvier, France entière (extrait sources/drees-professions/demographie-pharmaciens-2021-2026.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "liberal": {
+          "valeurs": {"2021": 29132, "2022": 28631, "2023": 28305, "2024": 28025, "2025": 27606, "2026": 27294},
+          "unite": "personnes",
+          "annee": 2026,
+          "statut": "officiel",
+          "source": "drees_demographie_ps",
+          "reference": "DREES, démographie des professionnels de santé, RPPS, effectifs au 1er janvier, France entière (extrait sources/drees-professions/demographie-pharmaciens-2021-2026.csv) ; exercice libéral ou mixte",
+          "date_controle": "2026-12-19"
+        },
+        "salarie": {
+          "valeurs": {"2021": 44295, "2022": 44943, "2023": 45076, "2024": 46202, "2025": 46948, "2026": 48041},
+          "unite": "personnes",
+          "annee": 2026,
+          "statut": "officiel",
+          "source": "drees_demographie_ps",
+          "reference": "DREES, démographie des professionnels de santé, RPPS, effectifs au 1er janvier, France entière (extrait sources/drees-professions/demographie-pharmaciens-2021-2026.csv) ; exercice salarié (hospitalier ou autre)",
+          "date_controle": "2026-12-19"
+        }
+      },
+      "densite": {
+        "total": {
+          "valeurs": {"2021": 108.46, "2022": 108.1, "2023": 107.27, "2024": 108.14, "2025": 108.28, "2026": 109.05},
+          "unite": "pour 100 000 habitants",
+          "annee": 2026,
+          "statut": "officiel",
+          "source": "drees_demographie_ps",
+          "reference": "DREES, démographie des professionnels de santé, RPPS, densité pour 100 000 habitants au 1er janvier, France entière (extrait sources/drees-professions/densites-pharmaciens-2021-2026.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "liberal": {
+          "valeurs": {"2021": 43.03, "2022": 42.07, "2023": 41.38, "2024": 40.83, "2025": 40.09, "2026": 39.51},
+          "unite": "pour 100 000 habitants",
+          "annee": 2026,
+          "statut": "calcule",
+          "source": "drees_demographie_ps",
+          "reference": "DREES, démographie des professionnels de santé, RPPS, densité pour 100 000 habitants au 1er janvier, France entière (extrait sources/drees-professions/densites-pharmaciens-2021-2026.csv) ; exercice libéral ou mixte",
+          "date_controle": "2026-12-19",
+          "methode": "Somme des densités publiées des exercices « libéral » et « mixte » (même population de référence)."
+        }
+      },
+      "secteurs": {
+        "officine": {
+          "liberal": {
+            "valeurs": {"2021": 25971, "2022": 25640, "2023": 25352, "2024": 25029, "2025": 24705, "2026": 24437},
+            "unite": "personnes",
+            "annee": 2026,
+            "statut": "officiel",
+            "source": "drees_demographie_ps",
+            "reference": "DREES, démographie des professionnels de santé, RPPS, effectifs au 1er janvier, France entière, secteur « Pharmacie » (extrait sources/drees-professions/demographie-pharmaciens-2021-2026.csv) ; exercice libéral ou mixte",
+            "date_controle": "2026-12-19"
+          },
+          "salarie": {
+            "valeurs": {"2021": 24628, "2022": 24747, "2023": 24713, "2024": 25101, "2025": 25273, "2026": 25759},
+            "unite": "personnes",
+            "annee": 2026,
+            "statut": "officiel",
+            "source": "drees_demographie_ps",
+            "reference": "DREES, démographie des professionnels de santé, RPPS, effectifs au 1er janvier, France entière, secteur « Pharmacie » (extrait sources/drees-professions/demographie-pharmaciens-2021-2026.csv) ; exercice salarié",
+            "date_controle": "2026-12-19"
+          }
+        },
+        "laboratoire": {
+          "liberal": {
+            "valeurs": {"2021": 3092, "2022": 2927, "2023": 2895, "2024": 2855, "2025": 2824, "2026": 2782},
+            "unite": "personnes",
+            "annee": 2026,
+            "statut": "officiel",
+            "source": "drees_demographie_ps",
+            "reference": "DREES, démographie des professionnels de santé, RPPS, effectifs au 1er janvier, France entière, secteur « Laboratoire » (extrait sources/drees-professions/demographie-pharmaciens-2021-2026.csv) ; exercice libéral ou mixte",
+            "date_controle": "2026-12-19"
+          },
+          "salarie": {
+            "valeurs": {"2021": 691, "2022": 663, "2023": 614, "2024": 597, "2025": 621, "2026": 591},
+            "unite": "personnes",
+            "annee": 2026,
+            "statut": "officiel",
+            "source": "drees_demographie_ps",
+            "reference": "DREES, démographie des professionnels de santé, RPPS, effectifs au 1er janvier, France entière, secteur « Laboratoire » (extrait sources/drees-professions/demographie-pharmaciens-2021-2026.csv) ; exercice salarié",
+            "date_controle": "2026-12-19"
+          }
+        }
+      }
+    },
+    "sages_femmes": {
+      "effectifs": {
+        "total": {
+          "valeurs": {"2021": 23541, "2022": 23764, "2023": 24354, "2024": 25404, "2025": 25760, "2026": 26428},
+          "unite": "personnes",
+          "annee": 2026,
+          "statut": "officiel",
+          "source": "drees_demographie_ps",
+          "reference": "DREES, démographie des professionnels de santé, RPPS, effectifs au 1er janvier, France entière (extrait sources/drees-professions/demographie-sages-femmes-2021-2026.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "liberal": {
+          "valeurs": {"2021": 7929, "2022": 8347, "2023": 8694, "2024": 8959, "2025": 9207, "2026": 9615},
+          "unite": "personnes",
+          "annee": 2026,
+          "statut": "officiel",
+          "source": "drees_demographie_ps",
+          "reference": "DREES, démographie des professionnels de santé, RPPS, effectifs au 1er janvier, France entière (extrait sources/drees-professions/demographie-sages-femmes-2021-2026.csv) ; exercice libéral ou mixte",
+          "date_controle": "2026-12-19"
+        },
+        "salarie": {
+          "valeurs": {"2021": 15612, "2022": 15417, "2023": 15660, "2024": 16445, "2025": 16553, "2026": 16813},
+          "unite": "personnes",
+          "annee": 2026,
+          "statut": "officiel",
+          "source": "drees_demographie_ps",
+          "reference": "DREES, démographie des professionnels de santé, RPPS, effectifs au 1er janvier, France entière (extrait sources/drees-professions/demographie-sages-femmes-2021-2026.csv) ; exercice salarié (hospitalier ou autre)",
+          "date_controle": "2026-12-19"
+        }
+      },
+      "densite": {
+        "total": {
+          "valeurs": {"2021": 162.82, "2022": 163.77, "2023": 167.52, "2024": 174.51, "2025": 176.45, "2026": 180.08},
+          "unite": "pour 100 000 habitants",
+          "annee": 2026,
+          "statut": "officiel",
+          "source": "drees_demographie_ps",
+          "reference": "DREES, démographie des professionnels de santé, RPPS, densité pour 100 000 habitants au 1er janvier, France entière (extrait sources/drees-professions/densites-sages-femmes-2021-2026.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "liberal": {
+          "valeurs": {"2021": 54.84, "2022": 57.52, "2023": 59.8, "2024": 61.54, "2025": 63.07, "2026": 65.52},
+          "unite": "pour 100 000 habitants",
+          "annee": 2026,
+          "statut": "calcule",
+          "source": "drees_demographie_ps",
+          "reference": "DREES, démographie des professionnels de santé, RPPS, densité pour 100 000 habitants au 1er janvier, France entière (extrait sources/drees-professions/densites-sages-femmes-2021-2026.csv) ; exercice libéral ou mixte",
+          "date_controle": "2026-12-19",
+          "methode": "Somme des densités publiées des exercices « libéral » et « mixte » (même population de référence)."
+        }
+      },
+      "revenu_liberal": {
+        "ensemble": {
+          "valeurs": {"2017": 26900, "2021": 36900},
+          "unite": "€ par an",
+          "annee": 2021,
+          "statut": "officiel",
+          "source": "drees_revenus_liberaux",
+          "reference": "DREES, Les revenus des professionnels de santé libéraux (Études et résultats n° 1322 et n° 1383), revenu libéral annuel moyen en euros courants, Sages-femmes (extrait sources/drees-professions/revenus-liberaux-2017-2021.csv)",
+          "date_controle": "2026-12-19"
+        }
+      },
+      "salaire_hospitalier": {
+        "valeurs": {"2023": 3538},
+        "unite": "€ net par mois en EQTP",
+        "annee": 2023,
+        "statut": "officiel",
+        "source": "drees_es2026_effectifs",
+        "reference": "DREES, Les établissements de santé, édition 2026, fiche 08, tableau 1 (salaires mensuels nets moyens en EQTP, 2023, ensemble des établissements), sages-femmes, p. 2 du PDF",
+        "date_controle": "2026-12-08"
+      }
+    },
+    "infirmiers": {
+      "effectifs": {
+        "liberal": {
+          "valeurs": {"2021": 98631, "2022": 99171, "2023": 98854},
+          "unite": "personnes",
+          "annee": 2023,
+          "statut": "officiel",
+          "source": "drees_demographie_ps",
+          "reference": "DREES, démographie des professionnels de santé : infirmières libérales (SNDS agrégé), effectifs, France entière (extrait sources/drees-professions/demographie-infirmieres-liberales-2021-2023.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "salarie": {
+          "valeurs": {"2021": 500284, "2022": 500695, "2023": 508790},
+          "unite": "personnes",
+          "annee": 2023,
+          "statut": "officiel",
+          "source": "drees_demographie_ps",
+          "reference": "DREES, démographie des professionnels de santé : infirmières salariées (Base Tous salariés), effectifs, France hors Mayotte (extrait sources/drees-professions/demographie-infirmieres-salariees-2021-2023.csv)",
+          "date_controle": "2026-12-19"
+        }
+      },
+      "revenu_liberal": {
+        "ensemble": {
+          "valeurs": {"2017": 46500, "2021": 53100},
+          "unite": "€ par an",
+          "annee": 2021,
+          "statut": "officiel",
+          "source": "drees_revenus_liberaux",
+          "reference": "DREES, Les revenus des professionnels de santé libéraux (Études et résultats n° 1322 et n° 1383), revenu libéral annuel moyen en euros courants, Infirmiers (extrait sources/drees-professions/revenus-liberaux-2017-2021.csv)",
+          "date_controle": "2026-12-19"
+        }
+      },
+      "salaire_hospitalier": {
+        "valeurs": {"2023": 2804},
+        "unite": "€ net par mois en EQTP",
+        "annee": 2023,
+        "statut": "officiel",
+        "source": "drees_es2026_effectifs",
+        "reference": "DREES, Les établissements de santé, édition 2026, fiche 08, tableau 1 (salaires mensuels nets moyens en EQTP, 2023, ensemble des établissements), infirmiers, p. 2 du PDF",
+        "date_controle": "2026-12-08"
+      }
+    },
+    "kines": {
+      "effectifs": {
+        "total": {
+          "valeurs": {"2021": 94895, "2022": 97241, "2023": 100569, "2024": 104231, "2025": 108033, "2026": 111384},
+          "unite": "personnes",
+          "annee": 2026,
+          "statut": "officiel",
+          "source": "drees_demographie_ps",
+          "reference": "DREES, démographie des professionnels de santé, RPPS, effectifs au 1er janvier, France entière (extrait sources/drees-professions/demographie-kines-2021-2026.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "liberal": {
+          "valeurs": {"2021": 78363, "2022": 80417, "2023": 83487, "2024": 86574, "2025": 89817, "2026": 92896},
+          "unite": "personnes",
+          "annee": 2026,
+          "statut": "officiel",
+          "source": "drees_demographie_ps",
+          "reference": "DREES, démographie des professionnels de santé, RPPS, effectifs au 1er janvier, France entière (extrait sources/drees-professions/demographie-kines-2021-2026.csv) ; exercice libéral ou mixte",
+          "date_controle": "2026-12-19"
+        },
+        "salarie": {
+          "valeurs": {"2021": 16532, "2022": 16824, "2023": 17081, "2024": 17658, "2025": 18216, "2026": 18487},
+          "unite": "personnes",
+          "annee": 2026,
+          "statut": "officiel",
+          "source": "drees_demographie_ps",
+          "reference": "DREES, démographie des professionnels de santé, RPPS, effectifs au 1er janvier, France entière (extrait sources/drees-professions/demographie-kines-2021-2026.csv) ; exercice salarié (hospitalier ou autre)",
+          "date_controle": "2026-12-19"
+        }
+      },
+      "densite": {
+        "total": {
+          "valeurs": {"2021": 140.18, "2022": 142.87, "2023": 147.02, "2024": 151.86, "2025": 156.91, "2026": 156.91},
+          "unite": "pour 100 000 habitants",
+          "annee": 2026,
+          "statut": "officiel",
+          "source": "drees_demographie_ps",
+          "reference": "DREES, démographie des professionnels de santé, RPPS, densité pour 100 000 habitants au 1er janvier, France entière (extrait sources/drees-professions/densites-kines-2021-2026.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "liberal": {
+          "valeurs": {"2021": 115.75, "2022": 118.15, "2023": 122.05, "2024": 126.13, "2025": 130.45, "2026": 130.45},
+          "unite": "pour 100 000 habitants",
+          "annee": 2026,
+          "statut": "calcule",
+          "source": "drees_demographie_ps",
+          "reference": "DREES, démographie des professionnels de santé, RPPS, densité pour 100 000 habitants au 1er janvier, France entière (extrait sources/drees-professions/densites-kines-2021-2026.csv) ; exercice libéral ou mixte",
+          "date_controle": "2026-12-19",
+          "methode": "Somme des densités publiées des exercices « libéral » et « mixte » (même population de référence)."
+        }
+      },
+      "revenu_liberal": {
+        "ensemble": {
+          "valeurs": {"2017": 43700, "2021": 47500},
+          "unite": "€ par an",
+          "annee": 2021,
+          "statut": "officiel",
+          "source": "drees_revenus_liberaux",
+          "reference": "DREES, Les revenus des professionnels de santé libéraux (Études et résultats n° 1322 et n° 1383), revenu libéral annuel moyen en euros courants, Kinésithérapeutes (extrait sources/drees-professions/revenus-liberaux-2017-2021.csv)",
+          "date_controle": "2026-12-19"
+        }
+      }
+    },
+    "aides_soignants": {
+      "salaire_hospitalier": {
+        "valeurs": {"2023": 2258},
+        "unite": "€ net par mois en EQTP",
+        "annee": 2023,
+        "statut": "officiel",
+        "source": "drees_es2026_effectifs",
+        "reference": "DREES, Les établissements de santé, édition 2026, fiche 08, tableau 1 (salaires mensuels nets moyens en EQTP, 2023, ensemble des établissements), aides-soignants et agents de service hospitalier, p. 2 du PDF",
+        "date_controle": "2026-12-08"
+      }
+    }
+  },
+  "reperes_offreurs": {
+    "salaries_hospitaliers": {
+      "public": {
+        "medecins": {
+          "valeurs": {"2019": 88586, "2020": 90604, "2021": 91959, "2022": 91883, "2023": 92854, "2024": 95082},
+          "unite": "personnes",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "drees_effectifs_hosp_series",
+          "reference": "DREES, effectifs salariés hospitaliers, séries longues, Secteur Public, Médecins et assimilés, salariés au 31 décembre, personnes physiques, France entière (extrait sources/drees-professions/effectifs-salaries-hospitaliers-2019-2024.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "internes": {
+          "valeurs": {"2019": 33279, "2020": 34900, "2021": 36520, "2022": 38213, "2023": 40264, "2024": 41980},
+          "unite": "personnes",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "drees_effectifs_hosp_series",
+          "reference": "DREES, effectifs salariés hospitaliers, séries longues, Secteur Public, Internes, salariés au 31 décembre, personnes physiques, France entière (extrait sources/drees-professions/effectifs-salaries-hospitaliers-2019-2024.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "sages_femmes": {
+          "valeurs": {"2019": 12917, "2020": 13014, "2021": 13312, "2022": 13239, "2023": 13450, "2024": 13678},
+          "unite": "personnes",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "drees_effectifs_hosp_series",
+          "reference": "DREES, effectifs salariés hospitaliers, séries longues, Secteur Public, Sages-femmes, salariés au 31 décembre, personnes physiques, France entière (extrait sources/drees-professions/effectifs-salaries-hospitaliers-2019-2024.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "infirmiers": {
+          "valeurs": {"2019": 257194, "2020": 260757, "2021": 263659, "2022": 259236, "2023": 263999, "2024": 267414},
+          "unite": "personnes",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "drees_effectifs_hosp_series",
+          "reference": "DREES, effectifs salariés hospitaliers, séries longues, Secteur Public, Infirmiers, salariés au 31 décembre, personnes physiques, France entière (extrait sources/drees-professions/effectifs-salaries-hospitaliers-2019-2024.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "aides_soignants": {
+          "valeurs": {"2019": 222044, "2020": 225342, "2021": 227858, "2022": 224871, "2023": 228477, "2024": 227505},
+          "unite": "personnes",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "drees_effectifs_hosp_series",
+          "reference": "DREES, effectifs salariés hospitaliers, séries longues, Secteur Public, Aides-soignants, salariés au 31 décembre, personnes physiques, France entière (extrait sources/drees-professions/effectifs-salaries-hospitaliers-2019-2024.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "autres_soignants": {
+          "valeurs": {"2019": 155991, "2020": 160274, "2021": 149609, "2022": 147169, "2023": 153482, "2024": 152096},
+          "unite": "personnes",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "drees_effectifs_hosp_series",
+          "reference": "DREES, effectifs salariés hospitaliers, séries longues, Secteur Public, dont Autres soignants, salariés au 31 décembre, personnes physiques, France entière (extrait sources/drees-professions/effectifs-salaries-hospitaliers-2019-2024.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "administratifs": {
+          "valeurs": {"2019": 102668, "2020": 104709, "2021": 109930, "2022": 111038, "2023": 114827, "2024": 115516},
+          "unite": "personnes",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "drees_effectifs_hosp_series",
+          "reference": "DREES, effectifs salariés hospitaliers, séries longues, Secteur Public, Filière administrative, salariés au 31 décembre, personnes physiques, France entière (extrait sources/drees-professions/effectifs-salaries-hospitaliers-2019-2024.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "autres_non_soignants": {
+          "valeurs": {"2019": 167850, "2020": 170716, "2021": 173661, "2022": 172617, "2023": 173519, "2024": 174337},
+          "unite": "personnes",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "drees_effectifs_hosp_series",
+          "reference": "DREES, effectifs salariés hospitaliers, séries longues, Secteur Public, dont Autres non soignants, salariés au 31 décembre, personnes physiques, France entière (extrait sources/drees-professions/effectifs-salaries-hospitaliers-2019-2024.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "total": {
+          "valeurs": {
+            "2019": 1040529,
+            "2020": 1060314,
+            "2021": 1066508,
+            "2022": 1058265,
+            "2023": 1080872,
+            "2024": 1087608
+          },
+          "unite": "personnes",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "drees_effectifs_hosp_series",
+          "reference": "DREES, effectifs salariés hospitaliers, séries longues, Secteur Public, Total Public, salariés au 31 décembre, personnes physiques, France entière (extrait sources/drees-professions/effectifs-salaries-hospitaliers-2019-2024.csv)",
+          "date_controle": "2026-12-19"
+        }
+      },
+      "prive": {
+        "medecins": {
+          "valeurs": {"2019": 18711, "2020": 19120, "2021": 19592, "2022": 20269, "2023": 20966, "2024": 21400},
+          "unite": "personnes",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "drees_effectifs_hosp_series",
+          "reference": "DREES, effectifs salariés hospitaliers, séries longues, Secteur Privé, Médecins et assimilés, salariés au 31 décembre, personnes physiques, France entière (extrait sources/drees-professions/effectifs-salaries-hospitaliers-2019-2024.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "internes": {
+          "valeurs": {"2019": 2645, "2020": 2654, "2021": 2663, "2022": 2884, "2023": 3029, "2024": 3181},
+          "unite": "personnes",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "drees_effectifs_hosp_series",
+          "reference": "DREES, effectifs salariés hospitaliers, séries longues, Secteur Privé, Internes, salariés au 31 décembre, personnes physiques, France entière (extrait sources/drees-professions/effectifs-salaries-hospitaliers-2019-2024.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "sages_femmes": {
+          "valeurs": {"2019": 3714, "2020": 3553, "2021": 3550, "2022": 3411, "2023": 3367, "2024": 3275},
+          "unite": "personnes",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "drees_effectifs_hosp_series",
+          "reference": "DREES, effectifs salariés hospitaliers, séries longues, Secteur Privé, Sages-femmes, salariés au 31 décembre, personnes physiques, France entière (extrait sources/drees-professions/effectifs-salaries-hospitaliers-2019-2024.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "infirmiers": {
+          "valeurs": {"2019": 89821, "2020": 89153, "2021": 88704, "2022": 87594, "2023": 89313, "2024": 90360},
+          "unite": "personnes",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "drees_effectifs_hosp_series",
+          "reference": "DREES, effectifs salariés hospitaliers, séries longues, Secteur Privé, Infirmiers, salariés au 31 décembre, personnes physiques, France entière (extrait sources/drees-professions/effectifs-salaries-hospitaliers-2019-2024.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "aides_soignants": {
+          "valeurs": {"2019": 58610, "2020": 58004, "2021": 57414, "2022": 56836, "2023": 58139, "2024": 58288},
+          "unite": "personnes",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "drees_effectifs_hosp_series",
+          "reference": "DREES, effectifs salariés hospitaliers, séries longues, Secteur Privé, Aides-soignants, salariés au 31 décembre, personnes physiques, France entière (extrait sources/drees-professions/effectifs-salaries-hospitaliers-2019-2024.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "autres_soignants": {
+          "valeurs": {"2019": 59741, "2020": 59621, "2021": 61193, "2022": 61635, "2023": 62743, "2024": 63386},
+          "unite": "personnes",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "drees_effectifs_hosp_series",
+          "reference": "DREES, effectifs salariés hospitaliers, séries longues, Secteur Privé, dont Autres soignants, salariés au 31 décembre, personnes physiques, France entière (extrait sources/drees-professions/effectifs-salaries-hospitaliers-2019-2024.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "administratifs": {
+          "valeurs": {"2019": 41211, "2020": 40957, "2021": 42436, "2022": 42159, "2023": 42740, "2024": 43064},
+          "unite": "personnes",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "drees_effectifs_hosp_series",
+          "reference": "DREES, effectifs salariés hospitaliers, séries longues, Secteur Privé, Filière administrative, salariés au 31 décembre, personnes physiques, France entière (extrait sources/drees-professions/effectifs-salaries-hospitaliers-2019-2024.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "autres_non_soignants": {
+          "valeurs": {"2019": 31522, "2020": 31866, "2021": 32334, "2022": 33112, "2023": 34186, "2024": 35207},
+          "unite": "personnes",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "drees_effectifs_hosp_series",
+          "reference": "DREES, effectifs salariés hospitaliers, séries longues, Secteur Privé, dont Autres non soignants, salariés au 31 décembre, personnes physiques, France entière (extrait sources/drees-professions/effectifs-salaries-hospitaliers-2019-2024.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "total": {
+          "valeurs": {"2019": 305974, "2020": 304927, "2021": 307886, "2022": 307899, "2023": 314483, "2024": 318161},
+          "unite": "personnes",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "drees_effectifs_hosp_series",
+          "reference": "DREES, effectifs salariés hospitaliers, séries longues, Secteur Privé, Total Privé, salariés au 31 décembre, personnes physiques, France entière (extrait sources/drees-professions/effectifs-salaries-hospitaliers-2019-2024.csv)",
+          "date_controle": "2026-12-19"
+        }
+      }
+    },
+    "esane": {
+      "pharmacies": {
+        "entreprises": {
+          "valeur": 22020,
+          "unite": "entreprises",
+          "annee": 2023,
+          "statut": "officiel",
+          "source": "insee_esane_2023",
+          "reference": "Insee, Ésane 2023, caractéristiques comptables par sous-classe, commerce de détail de produits pharmaceutiques (4773Z), nombre d’entreprises (extrait sources/insee/esane-2023-caracteristiques-extrait.csv, ligne 1010)",
+          "date_controle": "2026-12-08"
+        },
+        "salaries_etp": {
+          "valeur": 110705.5,
+          "unite": "ETP",
+          "annee": 2023,
+          "statut": "officiel",
+          "source": "insee_esane_2023",
+          "reference": "Insee, Ésane 2023, caractéristiques comptables par sous-classe, commerce de détail de produits pharmaceutiques (4773Z), effectifs salariés en équivalent temps plein (extrait sources/insee/esane-2023-caracteristiques-extrait.csv, ligne 1010)",
+          "date_controle": "2026-12-08"
+        }
+      },
+      "laboratoires": {
+        "entreprises": {
+          "valeur": 1367,
+          "unite": "entreprises",
+          "annee": 2023,
+          "statut": "officiel",
+          "source": "insee_esane_2023",
+          "reference": "Insee, Ésane 2023, caractéristiques comptables par sous-classe, laboratoires d’analyses médicales (8690B), nombre d’entreprises (extrait sources/insee/esane-2023-caracteristiques-extrait.csv, ligne 1471)",
+          "date_controle": "2026-12-08"
+        },
+        "salaries_etp": {
+          "valeur": 41438,
+          "unite": "ETP",
+          "annee": 2023,
+          "statut": "officiel",
+          "source": "insee_esane_2023",
+          "reference": "Insee, Ésane 2023, caractéristiques comptables par sous-classe, laboratoires d’analyses médicales (8690B), effectifs salariés en équivalent temps plein (extrait sources/insee/esane-2023-caracteristiques-extrait.csv, ligne 1471)",
+          "date_controle": "2026-12-08"
+        }
+      },
+      "ambulances": {
+        "entreprises": {
+          "valeur": 4479,
+          "unite": "entreprises",
+          "annee": 2023,
+          "statut": "officiel",
+          "source": "insee_esane_2023",
+          "reference": "Insee, Ésane 2023, caractéristiques comptables par sous-classe, ambulances (8690A), nombre d’entreprises (extrait sources/insee/esane-2023-caracteristiques-extrait.csv, ligne 1470)",
+          "date_controle": "2026-12-08"
+        },
+        "salaries_etp": {
+          "valeur": 61021.5,
+          "unite": "ETP",
+          "annee": 2023,
+          "statut": "officiel",
+          "source": "insee_esane_2023",
+          "reference": "Insee, Ésane 2023, caractéristiques comptables par sous-classe, ambulances (8690A), effectifs salariés en équivalent temps plein (extrait sources/insee/esane-2023-caracteristiques-extrait.csv, ligne 1470)",
+          "date_controle": "2026-12-08"
+        }
+      },
+      "optique": {
+        "entreprises": {
+          "valeur": 11009,
+          "unite": "entreprises",
+          "annee": 2023,
+          "statut": "officiel",
+          "source": "insee_esane_2023",
+          "reference": "Insee, Ésane 2023, caractéristiques comptables par sous-classe, commerces de détail d’optique (4778A), nombre d’entreprises (extrait sources/insee/esane-2023-caracteristiques-extrait.csv, ligne 1020)",
+          "date_controle": "2026-12-08"
+        },
+        "salaries_etp": {
+          "valeur": 35110,
+          "unite": "ETP",
+          "annee": 2023,
+          "statut": "officiel",
+          "source": "insee_esane_2023",
+          "reference": "Insee, Ésane 2023, caractéristiques comptables par sous-classe, commerces de détail d’optique (4778A), effectifs salariés en équivalent temps plein (extrait sources/insee/esane-2023-caracteristiques-extrait.csv, ligne 1020)",
+          "date_controle": "2026-12-08"
+        }
+      },
+      "articles_medicaux": {
+        "entreprises": {
+          "valeur": 4214,
+          "unite": "entreprises",
+          "annee": 2023,
+          "statut": "officiel",
+          "source": "insee_esane_2023",
+          "reference": "Insee, Ésane 2023, caractéristiques comptables par sous-classe, commerce de détail d’articles médicaux et orthopédiques (4774Z), nombre d’entreprises (extrait sources/insee/esane-2023-caracteristiques-extrait.csv, ligne 1012)",
+          "date_controle": "2026-12-08"
+        },
+        "salaries_etp": {
+          "valeur": 14392,
+          "unite": "ETP",
+          "annee": 2023,
+          "statut": "officiel",
+          "source": "insee_esane_2023",
+          "reference": "Insee, Ésane 2023, caractéristiques comptables par sous-classe, commerce de détail d’articles médicaux et orthopédiques (4774Z), effectifs salariés en équivalent temps plein (extrait sources/insee/esane-2023-caracteristiques-extrait.csv, ligne 1012)",
+          "date_controle": "2026-12-08"
+        }
+      }
+    }
+  }
+}

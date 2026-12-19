@@ -13,7 +13,7 @@
 
 import { html } from './html.js';
 import { Fenetre } from './fenetre.js';
-import { fmt, fmtFourchette } from '../format.js';
+import { fmt, fmtFourchette, pct } from '../format.js';
 import { LIBELLES_STATUT, provenance } from '../statut.js';
 import { gabarit } from '../donnees.js';
 import {
@@ -22,6 +22,8 @@ import {
   messageInternational, messagesDeciles, messageBalance, groupesPathologies, bullesPathologies,
 } from '../contexte.js';
 import { tuilePathologies, rapprochement, SOURCES as SOURCES_PATHOLOGIES } from '../pathologies-vue.js';
+import { remunerations, SOURCES as SOURCES_PROFESSIONS } from '../professions-vue.js';
+import { CarteProfessions } from './carte.js';
 import { serieOndamVote } from '../ondam-vote.js';
 import { SerieOndamVote } from './ondam-vote.js';
 import { Courbe } from './courbe.js';
@@ -75,6 +77,14 @@ export function contenuIndicateur(app, tuile) {
     const rap = rapprochement(M, D, S.year), P = M.PATHOLOGIES.donnees;
     c.graphique = { r: rap ? rap.r : null, annee: p.annee, groupes: groupesPathologies(P, p.annee), bulles: bullesPathologies(P, p.annee), grandsPostes: P.grands_postes };
     c.sources.push(...SOURCES_PATHOLOGIES, A.ondam.source, 'drees_cns');
+  } else if (tuile === 'professions') {
+    if (!M.METIERS) return null;
+    const r = remunerations(M, S.year), perim = M.PERIMETRES.professions;
+    c.titre = `${perim.libelle} — ${perim.nom_complet}`;
+    c.montant = fmt(r.total);
+    c.statut = 'estime';
+    c.remunerations = r;
+    c.sources.push(A.csbm.source, ...SOURCES_PROFESSIONS, 'drees_demographie_ps', 'ign_admin_express');
   } else if (tuile === 'reste_a_charge') {
     c.titre = t.titre;
     c.montant = points(100 * Y.fin.menages);
@@ -101,16 +111,17 @@ export function contenuIndicateur(app, tuile) {
 export const GROUPES_ONGLETS = [
   { titre: 'Par agrégats de dépenses', ids: ['agregats', 'csbm', 'ondam', 'dcsi'] },
   { titre: 'Par finalités', ids: ['pathologies'] },
+  { titre: 'Par métier', ids: ['professions'] },
   { titre: 'Autres indicateurs clés', ids: ['reste_a_charge', 'importations'] },
 ];
 export const ONGLETS_INFO = [
   { id: 'agregats', libelle: 'Pourquoi 3 agrégats\u00a0?' }, { id: 'csbm', libelle: 'CSBM' }, { id: 'ondam', libelle: 'ONDAM' }, { id: 'dcsi', libelle: 'DCSi' },
-  { id: 'pathologies', libelle: 'Pathologies' }, { id: 'reste_a_charge', libelle: 'Reste à charge' }, { id: 'importations', libelle: 'Importations' },
+  { id: 'pathologies', libelle: 'Pathologies' }, { id: 'professions', libelle: 'Professions' }, { id: 'reste_a_charge', libelle: 'Reste à charge' }, { id: 'importations', libelle: 'Importations' },
 ];
 
 // Rangée d'onglets : flèches gauche et droite, Début et Fin (sélection automatique, le focus suit).
 function OngletsInfo({ app, actif }) {
-  const onglets = ONGLETS_INFO.filter(o => o.id !== 'pathologies' || app.props.modele.PATHOLOGIES);
+  const onglets = ONGLETS_INFO.filter(o => (o.id !== 'pathologies' || app.props.modele.PATHOLOGIES) && (o.id !== 'professions' || app.props.modele.METIERS));
   const choisir = (id, apres) => app.setState({ panneau: 'info-' + id }, apres);
   const clavier = e => {
     const i = onglets.findIndex(o => o.id === actif), n = onglets.length;
@@ -127,6 +138,29 @@ function OngletsInfo({ app, actif }) {
       aria-selected=${o.id === actif ? 'true' : 'false'} aria-controls="hf-info-panneau" tabindex=${o.id === actif ? '0' : '-1'}
       onClick=${() => choisir(o.id)} title=${GROUPES_ONGLETS[groupe(o.id)].titre}>${o.libelle}</button>`)}
   </div>`;
+}
+
+// Vue « Professions » (version 0.75.0) : rémunération par profession, salaires
+// et revenus libéraux, en barres horizontales ; chaque ligne se lit aussi en
+// texte (montant total et ses deux parts).
+function BarresProfessions({ r, textes, groupes }) {
+  const max = Math.max(...r.professions.map(p => p.valeur));
+  const premier = [...r.professions].sort((a, b) => b.valeur - a.valeur)[0];
+  const message = gabarit(textes.titre, { groupe: premier.libelle, part: pct(premier.valeur, r.total), annee: r.annee });
+  const cs = (groupes.salaires || {}).color, cl = (groupes.revenus || {}).color;
+  return html`<figure class="hf-graphique hf-barres-professions">
+    <figcaption class="hf-graphique-titre">${message}</figcaption>
+    <ul class="hf-barres-liste">
+      ${r.professions.map(p => html`<li key=${p.id}>
+        <span class="nom">${p.libelle}</span>
+        <span class="barre" aria-hidden="true"><span style=${`width:${100 * p.salarie / max}%;background:${cs}`}></span><span style=${`width:${100 * p.liberal / max}%;background:${cl}`}></span></span>
+        <span class="hf-num valeur">${fmt(p.valeur)}<span class="hf-invisible"> (salaires ${fmt(p.salarie)}, revenus libéraux ${fmt(p.liberal)})</span></span>
+      </li>`)}
+    </ul>
+    <p class="hf-graphique-note"><span class="hf-pastille-couleur" style=${`background:${cs}`}></span> Salaires · <span class="hf-pastille-couleur" style=${`background:${cl}`}></span> Revenus libéraux</p>
+    ${textes.lecture ? html`<p class="hf-graphique-note">${textes.lecture}</p>` : null}
+    ${textes.mise_en_garde ? html`<p class="hf-graphique-note hf-mise-en-garde">${textes.mise_en_garde}</p>` : null}
+  </figure>`;
 }
 
 // Onglet « Pourquoi 3 agrégats ? » : schéma d'emboîtement de la CSBM, de l'ONDAM et de la DCSi, et sa lecture.
@@ -180,6 +214,12 @@ export function FenetreIndicateur({ app, fermer }) {
     graphique = html`<${TreemapPathologies} g=${g.groupes} grandsPostes=${g.grandsPostes} textes=${gt} />
       <${BullesPathologies} b=${g.bulles} textes=${t.bulles} />
       ${g.r ? html`<${GraphiqueRapprochement} r=${g.r} annee=${g.annee} textes=${t.rapprochement} />` : null}`;
+  }
+  else if (tuile === 'professions' && c.remunerations) {
+    // carte des densités (lot 4) : données lues à la demande
+    graphique = html`<${BarresProfessions} r=${c.remunerations} textes=${gt} groupes=${app.props.modele.GROUPS} />
+      <div class="rubrique">Où exercent les professionnels</div>
+      <${CarteProfessions} annee=${S.year} sources=${app.props.donnees.sources.sources} textes=${t.carte} />`;
   }
 
   return html`<${Fenetre} titreId=${titreId} classe="large hf-indicateur-fenetre" fermer=${fermer}>

@@ -105,7 +105,8 @@ test('cibles : 24 px au moins, 44 px au toucher', { skip: SAUT, timeout: 120000 
       const r = b.getBoundingClientRect(), cx = r.x + r.width / 2, cy = r.y + r.height / 2;
       return [[-20, 0], [20, 0], [0, -20], [0, 20]].every(([dx, dy]) => { const e = document.elementFromPoint(cx + dx, cy + dy); return e === b; });
     }));
-    assert.equal(ok.length, 6);
+    // sept depuis la version 0.75.0 : case « Professions » (groupe « Par métier »)
+    assert.equal(ok.length, 7);
     assert.ok(ok.every(Boolean), 'zone cliquable des boutons « i » : ' + ok);
     // boutons « i » des titres de colonnes du diagramme : zone d'au moins 44 px au toucher
     const hauteur = await o.page.evaluate(() => [...document.querySelectorAll('[data-info] rect')].map(r => r.getBoundingClientRect()).map(r => [r.width, r.height]));

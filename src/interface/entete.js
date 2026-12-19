@@ -8,6 +8,7 @@ import { ligneContexte } from '../contexte.js';
 import { fmt, fmtFourchette } from '../format.js';
 import { comparaisonPossible } from '../etat.js';
 import { tuilePathologies } from '../pathologies-vue.js';
+import { tuileProfessions } from '../professions-vue.js';
 import { ondamVote } from '../ondam-vote.js';
 import { lancerDemo } from './parcours.js';
 import { videoDisponible } from '../video.js';
@@ -55,6 +56,11 @@ export function Bandeau({ app, bandeau }) {
     const t = tuilePathologies(M, S.year);
     choixPerimetre.push({ id: 'pathologies', libelle: M.PERIMETRES.pathologies.libelle, value: fmt(t.valeur), sub: t.sous });
   }
+  // vue « Professions » (version 0.75.0) : salaires et revenus libéraux de la CSBM, par profession
+  if (M.METIERS) {
+    const t = tuileProfessions(M, S.year);
+    choixPerimetre.push({ id: 'professions', libelle: M.PERIMETRES.professions.libelle, value: fmt(t.valeur), sub: t.sous });
+  }
   // Indicateurs
   const imports = app.importationsDe(S.year);
   const kpis = [
@@ -87,6 +93,7 @@ export function Bandeau({ app, bandeau }) {
         </div>
       </div>`;
   const pathologies = choixPerimetre.find(k => k.id === 'pathologies');
+  const professions = choixPerimetre.find(k => k.id === 'professions');
 
   // trois groupes (version 0.72.0, maquette A retenue par l'auteur) : agrégats
   // de dépense, finalités (pathologies), autres indicateurs ; au téléphone, un
@@ -96,11 +103,15 @@ export function Bandeau({ app, bandeau }) {
     <div class="hf-famille agregats" role="group" aria-labelledby="hf-famille-agregats">
       <div class="hf-famille-intitule"><span id="hf-famille-agregats">Par agrégats de dépenses</span>${S.integre ? null : html` · <button type="button" class="hf-pourquoi" data-tuile="agregats" aria-haspopup="dialog"
         title="CSBM, ONDAM et DCSi : ce qu’ils ont en commun et ce qui les distingue" onClick=${() => app.setState({ panneau: 'info-agregats' })}>Pourquoi 3 agrégats\u00a0?</button>`}</div>
-      <div class="hf-perimetres">${choixPerimetre.filter(k => k.id !== 'pathologies').map(tuile)}</div>
+      <div class="hf-perimetres">${choixPerimetre.filter(k => k.id !== 'pathologies' && k.id !== 'professions').map(tuile)}</div>
     </div>
     ${pathologies ? html`<div class="hf-famille finalites" role="group" aria-labelledby="hf-famille-finalites">
-      <div class="hf-famille-intitule" id="hf-famille-finalites">Par finalités</div>
+      <div class="hf-famille-intitule" id="hf-famille-finalites"><span class="hf-par">Par </span>finalités</div>
       <div class="hf-perimetres">${tuile(pathologies)}</div>
+    </div>` : null}
+    ${professions ? html`<div class="hf-famille metiers" role="group" aria-labelledby="hf-famille-metiers">
+      <div class="hf-famille-intitule" id="hf-famille-metiers"><span class="hf-par">Par </span>métier</div>
+      <div class="hf-perimetres">${tuile(professions)}</div>
     </div>` : null}
     <div class="hf-famille indicateurs" role="group" aria-labelledby="hf-famille-indicateurs">
       <div class="hf-famille-intitule" id="hf-famille-indicateurs">Autres indicateurs clés</div>

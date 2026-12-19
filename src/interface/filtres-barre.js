@@ -25,7 +25,7 @@ const TITRES_COURTS = { 'Offreurs de soins': 'Offreurs', 'Couleur des flux': 'Co
 // Libellé du menu d'une colonne dans le périmètre.
 export const titreFiltre = (cle, perimetre) => {
   const c = COLONNES_NIVEAUX.find(x => x.cle === cle);
-  return perimetre !== 'csbm' && c.titreHorsCsbm ? c.titreHorsCsbm : c.titre;
+  return perimetre !== 'csbm' && perimetre !== 'professions' && c.titreHorsCsbm ? c.titreHorsCsbm : c.titre;
 };
 
 // Options d'un menu : [{ id, libelle, montant, profondeur, parent, groupe }], « Tous » en tête.

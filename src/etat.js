@@ -64,7 +64,7 @@ import { videoDisponible } from './video.js';
 export const PANNEAUX_COLONNES = ['colonne-financeurs', 'colonne-modes', 'colonne-offreurs', 'colonne-intermediaires', 'colonne-destinations'];
 // Fenêtres « i » des tuiles du bandeau (lot 6, version 0.47.0) : src/contexte.js.
 // fenêtre « i » à onglets (version 0.72.0) : « info-agregats » ouvre l'onglet « 3 agrégats »
-export const PANNEAUX_INFO = ['info-agregats', 'info-csbm', 'info-ondam', 'info-dcsi', 'info-pathologies', 'info-reste_a_charge', 'info-importations'];
+export const PANNEAUX_INFO = ['info-agregats', 'info-csbm', 'info-ondam', 'info-dcsi', 'info-pathologies', 'info-professions', 'info-reste_a_charge', 'info-importations'];
 export const PANNEAUX = ['tableau', 'limites', 'explorer', 'parcours', 'video', 'aide', ...PANNEAUX_COLONNES, ...PANNEAUX_INFO];
 // Lectures guidées : la démo générale (« parcours=demo », ou le raccourci
 // « ?demo »), les parcours thématiques et les questions d'« Explorer ». Les
@@ -78,7 +78,16 @@ export const COULEURS = ['neutre', 'amont', 'aval'];
 // styles de dessin (version 0.72.0 : quatre styles ; libellés dans src/interface/styles-dessin.js) ;
 // un style inconnu de l'adresse est ignoré (style sobre)
 export const STYLES = ['sobre', 'editorial', 'contraste', 'daltonisme'];
-export const PERIMETRES = ['csbm', 'ondam', 'dcsi', 'pathologies'];
+export const PERIMETRES = ['csbm', 'ondam', 'dcsi', 'pathologies', 'professions'];
+// Périmètre « Professions » (version 0.75.0, src/professions.js) : la CSBM
+// dont la colonne des destinations cède la place aux professions ; en amont
+// (financeurs, offreurs, niveaux, secteurs, intermédiaires), il suit la CSBM.
+export const PERIMETRE_PROFESSIONS = 'professions';
+export const amontCsbm = p => p === 'csbm' || p === PERIMETRE_PROFESSIONS;
+// Bloc de la colonne des professions (« met_medecins », « met_medecins@salarie »…).
+export function estBlocMetier(modele, id) {
+  return !!(id && modele.METIERS && modele.METIERS.estNoeud(id));
+}
 
 // Bloc de la vue « Pathologies » (groupe, grand poste ou poste).
 export function estBlocPathologie(modele, id) {
@@ -162,7 +171,7 @@ export function estBandeSecteur(modele, id) {
   return !!(id && modele.SECTEURS && modele.SECTEURS.estBande(id));
 }
 
-const perimetreSecteurs = p => p === 'csbm' || p === 'dcsi';
+const perimetreSecteurs = p => amontCsbm(p) || p === 'dcsi';
 // La case « Par secteur conventionnel » est-elle proposée dans le zoom sur ce
 // bloc ? Médecins libéraux, généralistes, spécialistes, et toute bande du
 // chemin par secteur (pour le quitter) ; CSBM et DCSi.
@@ -203,7 +212,9 @@ export function financeurCompose(modele, id) {
 export function detaillable(modele, id, perimetre) {
   // vue « Pathologies » : un groupe qui a des sous-groupes
   if (perimetre === 'pathologies' || estBlocPathologie(modele, id)) return perimetre === 'pathologies' && !!(modele.PATHOLOGIES && modele.PATHOLOGIES.aEnfants(id));
-  if (perimetre === 'csbm' && financeurCompose(modele, id)) return true;
+  // vue « Professions » : une profession ou un exercice qui se décompose
+  if (estBlocMetier(modele, id)) return perimetre === PERIMETRE_PROFESSIONS && modele.METIERS.decomposable(id);
+  if (amontCsbm(perimetre) && financeurCompose(modele, id)) return true;
   return !!(id && modele.NIVEAUX && modele.NIVEAUX.detailDe(id, perimetre));
 }
 
@@ -234,6 +245,7 @@ export function identifiantsConnus(modele) {
     ...(modele.MODES ? Object.keys(modele.MODES.MODES) : []),
     ...(modele.FINANCEURS_NIV ? Object.keys(modele.FINANCEURS_NIV.NOEUDS) : []),
     ...(modele.PATHOLOGIES ? modele.PATHOLOGIES.ids() : []),
+    ...(modele.METIERS ? modele.METIERS.ids() : []),
   ]);
   Object.defineProperty(modele, '_ids', { value: ids, enumerable: false });
   return ids;
@@ -264,14 +276,15 @@ export function lireEtat(chaine, modele, parcours = [], organismes = []) {
   if (filtreValide(modele, 'fin', fin)) e.activeFin = fin;
   let dest = p.get('destination');
   if (FILTRES_DESTINATION.includes(dest)) dest = (modele.AGG_DEST.find(x => x.group === dest) || {}).id;
-  if (filtreValide(modele, 'dest', dest)) e.activeGroup = dest;
+  // vue « Professions » : pas de filtre de destination (la colonne est celle des professions)
+  if (filtreValide(modele, 'dest', dest) && e.perimetre !== PERIMETRE_PROFESSIONS) e.activeGroup = dest;
   const off = p.get('offreur') || offreurDeLaProfession(modele, p.get('profession'));
   if (filtreValide(modele, 'off', off)) e.activeOff = off;
   let entite = p.get('entite');
   // bande d'un secteur (chemin par secteur) : zoomée avec « isoler », sinon
   // sélectionnée dans le zoom de son parent
   let bandeEntite = null;
-  if (estBandeSecteur(modele, entite) && (e.perimetre === 'csbm' || e.perimetre === 'dcsi')) {
+  if (estBandeSecteur(modele, entite) && perimetreSecteurs(e.perimetre)) {
     if (p.get('isoler') !== '1') { bandeEntite = entite; entite = modele.SECTEURS.parentParSecteur(entite); }
     if (estBandeSecteur(modele, entite)) { e.entite = entite; e.isoler = true; e.secteurs = true; entite = null; }
   }
@@ -284,19 +297,22 @@ export function lireEtat(chaine, modele, parcours = [], organismes = []) {
   else if (PANNEAUX.includes(panneau)) e.panneau = panneau;
   // vue « Pathologies » : seuls ses blocs ; ailleurs, aucun des siens
   if (e.entite && !e.entite.startsWith('perimetre.') && (e.perimetre === 'pathologies') !== estBlocPathologie(modele, e.entite)) e.entite = null;
+  // vue « Professions » : ses blocs n'existent qu'en elle ; les destinations n'y existent pas
+  if (e.entite && (e.perimetre === PERIMETRE_PROFESSIONS) !== estBlocMetier(modele, e.entite)
+    && (estBlocMetier(modele, e.entite) || modele.DESTINATIONS.some(d => d.id === e.entite) || modele.AGG_DEST.some(d => d.id === e.entite))) e.entite = null;
   // un organisme n'est pas un nœud du diagramme : rien à isoler
   if (p.get('isoler') === '1' && e.entite && !organismes.includes(e.entite)) e.isoler = true;
   // un membre n'existe que dans la vue isolée, sauf une catégorie de la vue
   // détaillée des offreurs (CSBM, version 0.31.2) ; hors CSBM et DCSi, pas de niveau 2
   if (estMembre(modele, e.entite)) {
     if (e.perimetre === 'ondam') e.entite = modele.NIVEAUX.membre(e.entite).parent;
-    else if (!(e.perimetre === 'csbm' && modele.NIVEAUX.dansVueDetaillee(e.entite))) e.isoler = true;
+    else if (!(amontCsbm(e.perimetre) && modele.NIVEAUX.dansVueDetaillee(e.entite))) e.isoler = true;
   }
   // une composante de financeur n'existe que dans le zoom (CSBM), sauf un
   // régime ou une famille de complémentaires de la vue détaillée (version
   // 0.31.2) ; ailleurs, son financeur du diagramme
   if (estSousFinanceur(modele, e.entite)) {
-    if (e.perimetre !== 'csbm') e.entite = modele.FINANCEURS_NIV.racineDe(e.entite);
+    if (!amontCsbm(e.perimetre)) e.entite = modele.FINANCEURS_NIV.racineDe(e.entite);
     else if (!modele.FINANCEURS_NIV.dansVueDetaillee(e.entite)) e.isoler = true;
   }
   // financeur détaillé masqué de l'arborescence (« amo », version 0.29.0) :
@@ -310,7 +326,7 @@ export function lireEtat(chaine, modele, parcours = [], organismes = []) {
     else { e.isoler = true; e.modes = true; }
   }
   if (p.get('modes') === '1' && e.isoler && modesPossibles(modele, e.entite, e.perimetre)) e.modes = true;
-  if (p.get('intermediaires') === '1' && e.isoler && e.entite && e.perimetre === 'csbm') e.intermediaires = true;
+  if (p.get('intermediaires') === '1' && e.isoler && e.entite && amontCsbm(e.perimetre)) e.intermediaires = true;
   // secteurs conventionnels (version 0.54.0) : exclusifs des modes, qui l'emportent
   if (bandeEntite && e.entite) { e.isoler = true; e.secteurs = true; }
   if (p.get('secteurs') === '1' && e.isoler) e.secteurs = true;
@@ -376,7 +392,7 @@ export function ecrireEtat(e, modele) {
   if (e.modes && e.isoler && e.entite) p.set('modes', '1');
   // une bande zoomée suffit à dire le chemin par secteur
   if (secteursActifs(modele, e) && !estBandeSecteur(modele, e.entite)) p.set('secteurs', '1');
-  if (e.intermediaires && e.isoler && e.entite && e.perimetre === 'csbm') p.set('intermediaires', '1');
+  if (e.intermediaires && e.isoler && e.entite && amontCsbm(e.perimetre)) p.set('intermediaires', '1');
   if (e.selection && e.isoler && e.entite && e.selection !== e.entite) p.set('selection', e.selection);
   if (PANNEAUX.includes(e.panneau)) p.set('panneau', e.panneau);
   if (e.comparer != null && e.comparer !== e.year) {

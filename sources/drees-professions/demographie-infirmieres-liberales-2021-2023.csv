@@ -1,0 +1,119 @@
+region;departement;sexe;tranche_age;effectif_2021;effectif_2022;effectif_2023
+00 - Ensemble;00 - Ensemble;0 - Ensemble;00 - Ensemble;98631;99171;98854
+01 - Guadeloupe;00 - Ensemble;0 - Ensemble;00 - Ensemble;1230;1203;1193
+01 - Guadeloupe;971 - Guadeloupe;0 - Ensemble;00 - Ensemble;1230;1203;1193
+02 - Martinique;00 - Ensemble;0 - Ensemble;00 - Ensemble;1154;1098;1072
+02 - Martinique;972 - Martinique;0 - Ensemble;00 - Ensemble;1154;1098;1072
+03 - Guyane;00 - Ensemble;0 - Ensemble;00 - Ensemble;284;299;311
+03 - Guyane;973 - Guyane;0 - Ensemble;00 - Ensemble;284;299;311
+04 - La Réunion;00 - Ensemble;0 - Ensemble;00 - Ensemble;2038;1982;1938
+04 - La Réunion;974 - La Réunion;0 - Ensemble;00 - Ensemble;2038;1982;1938
+11 - Ile-de-France;00 - Ensemble;0 - Ensemble;00 - Ensemble;8061;8134;8062
+11 - Ile-de-France;75 - Paris;0 - Ensemble;00 - Ensemble;1541;1486;1420
+11 - Ile-de-France;77 - Seine-et-Marne;0 - Ensemble;00 - Ensemble;1174;1198;1203
+11 - Ile-de-France;78 - Yvelines;0 - Ensemble;00 - Ensemble;800;842;836
+11 - Ile-de-France;91 - Essone;0 - Ensemble;00 - Ensemble;993;1000;987
+11 - Ile-de-France;92 - Hauts-de-Seine;0 - Ensemble;00 - Ensemble;744;774;791
+11 - Ile-de-France;93 - Seine-Saint-Denis;0 - Ensemble;00 - Ensemble;932;946;933
+11 - Ile-de-France;94 - Val-de-Marne;0 - Ensemble;00 - Ensemble;919;916;917
+11 - Ile-de-France;95 - Val-d'Oise;0 - Ensemble;00 - Ensemble;958;972;975
+24 - Centre-Val de Loire;00 - Ensemble;0 - Ensemble;00 - Ensemble;2502;2563;2580
+24 - Centre-Val de Loire;18 - Cher;0 - Ensemble;00 - Ensemble;338;348;352
+24 - Centre-Val de Loire;28 - Eure-et-Loir;0 - Ensemble;00 - Ensemble;349;359;360
+24 - Centre-Val de Loire;36 - Indre;0 - Ensemble;00 - Ensemble;298;309;298
+24 - Centre-Val de Loire;37 - Indre-et-Loire;0 - Ensemble;00 - Ensemble;583;583;598
+24 - Centre-Val de Loire;41 - Loir-et-Cher;0 - Ensemble;00 - Ensemble;350;358;358
+24 - Centre-Val de Loire;45 - Loiret;0 - Ensemble;00 - Ensemble;584;606;614
+27 - Bourgogne-Franche-Comté;00 - Ensemble;0 - Ensemble;00 - Ensemble;3442;3482;3534
+27 - Bourgogne-Franche-Comté;21 - Côte-d'Or;0 - Ensemble;00 - Ensemble;528;533;520
+27 - Bourgogne-Franche-Comté;25 - Doubs;0 - Ensemble;00 - Ensemble;603;607;621
+27 - Bourgogne-Franche-Comté;39 - Jura;0 - Ensemble;00 - Ensemble;306;311;307
+27 - Bourgogne-Franche-Comté;58 - Nièvre;0 - Ensemble;00 - Ensemble;266;270;275
+27 - Bourgogne-Franche-Comté;70 - Haute-Saône;0 - Ensemble;00 - Ensemble;310;311;319
+27 - Bourgogne-Franche-Comté;71 - Saône-et-Loire;0 - Ensemble;00 - Ensemble;836;844;868
+27 - Bourgogne-Franche-Comté;89 - Yonne;0 - Ensemble;00 - Ensemble;430;436;449
+27 - Bourgogne-Franche-Comté;90 - Territoire de Belfort;0 - Ensemble;00 - Ensemble;163;170;175
+28 - Normandie;00 - Ensemble;0 - Ensemble;00 - Ensemble;3923;4031;4098
+28 - Normandie;14 - Calvados;0 - Ensemble;00 - Ensemble;782;805;812
+28 - Normandie;27 - Eure;0 - Ensemble;00 - Ensemble;538;551;559
+28 - Normandie;50 - Manche;0 - Ensemble;00 - Ensemble;770;785;795
+28 - Normandie;61 - Orne;0 - Ensemble;00 - Ensemble;363;373;372
+28 - Normandie;76 - Seine-Maritime;0 - Ensemble;00 - Ensemble;1470;1517;1560
+32 - Hauts-de-France;00 - Ensemble;0 - Ensemble;00 - Ensemble;8832;8981;8972
+32 - Hauts-de-France;02 - Aisne;0 - Ensemble;00 - Ensemble;816;829;824
+32 - Hauts-de-France;59 - Nord;0 - Ensemble;00 - Ensemble;3999;4051;4039
+32 - Hauts-de-France;60 - Oise;0 - Ensemble;00 - Ensemble;712;741;741
+32 - Hauts-de-France;62 - Pas-de-Calais;0 - Ensemble;00 - Ensemble;2592;2621;2614
+32 - Hauts-de-France;80 - Somme;0 - Ensemble;00 - Ensemble;713;739;754
+44 - Grand Est;00 - Ensemble;0 - Ensemble;00 - Ensemble;7264;7397;7438
+44 - Grand Est;08 - Ardennes;0 - Ensemble;00 - Ensemble;426;436;439
+44 - Grand Est;10 - Aube;0 - Ensemble;00 - Ensemble;347;352;350
+44 - Grand Est;51 - Marne;0 - Ensemble;00 - Ensemble;578;606;629
+44 - Grand Est;52 - Haute-Marne;0 - Ensemble;00 - Ensemble;224;233;235
+44 - Grand Est;54 - Meurthe-et-Moselle;0 - Ensemble;00 - Ensemble;842;870;876
+44 - Grand Est;55 - Meuse;0 - Ensemble;00 - Ensemble;241;250;255
+44 - Grand Est;57 - Moselle;0 - Ensemble;00 - Ensemble;1697;1665;1635
+44 - Grand Est;67 - Bas-Rhin;0 - Ensemble;00 - Ensemble;1624;1653;1675
+44 - Grand Est;68 - Haut-Rhin;0 - Ensemble;00 - Ensemble;846;867;873
+44 - Grand Est;88 - Vosges;0 - Ensemble;00 - Ensemble;439;465;471
+52 - Pays de la Loire;00 - Ensemble;0 - Ensemble;00 - Ensemble;3401;3527;3585
+52 - Pays de la Loire;44 - Loire-Atlantique;0 - Ensemble;00 - Ensemble;1161;1205;1219
+52 - Pays de la Loire;49 - Maine-et-Loire;0 - Ensemble;00 - Ensemble;755;774;778
+52 - Pays de la Loire;53 - Mayenne;0 - Ensemble;00 - Ensemble;294;305;309
+52 - Pays de la Loire;72 - Sarthe;0 - Ensemble;00 - Ensemble;489;524;530
+52 - Pays de la Loire;85 - Vendée;0 - Ensemble;00 - Ensemble;702;719;749
+53 - Bretagne;00 - Ensemble;0 - Ensemble;00 - Ensemble;5741;5792;5790
+53 - Bretagne;22 - Côtes-d'Armor;0 - Ensemble;00 - Ensemble;993;1023;1035
+53 - Bretagne;29 - Finistère;0 - Ensemble;00 - Ensemble;1989;1974;1951
+53 - Bretagne;35 - Ille-et-Vilaine;0 - Ensemble;00 - Ensemble;1212;1226;1245
+53 - Bretagne;56 - Morbihan;0 - Ensemble;00 - Ensemble;1547;1569;1559
+75 - Nouvelle-Aquitaine;00 - Ensemble;0 - Ensemble;00 - Ensemble;10923;10962;10970
+75 - Nouvelle-Aquitaine;16 - Charente;0 - Ensemble;00 - Ensemble;420;441;449
+75 - Nouvelle-Aquitaine;17 - Charente-Maritime;0 - Ensemble;00 - Ensemble;1000;1035;1068
+75 - Nouvelle-Aquitaine;19 - Corrèze;0 - Ensemble;00 - Ensemble;563;564;568
+75 - Nouvelle-Aquitaine;23 - Creuse;0 - Ensemble;00 - Ensemble;311;312;316
+75 - Nouvelle-Aquitaine;24 - Dordogne;0 - Ensemble;00 - Ensemble;798;813;823
+75 - Nouvelle-Aquitaine;33 - Gironde;0 - Ensemble;00 - Ensemble;3279;3187;3083
+75 - Nouvelle-Aquitaine;40 - Landes;0 - Ensemble;00 - Ensemble;825;845;854
+75 - Nouvelle-Aquitaine;47 - Lot-et-Garonne;0 - Ensemble;00 - Ensemble;618;622;618
+75 - Nouvelle-Aquitaine;64 - Pyrénées-Atlantiques;0 - Ensemble;00 - Ensemble;1553;1570;1570
+75 - Nouvelle-Aquitaine;79 - Deux-Sèvres;0 - Ensemble;00 - Ensemble;421;426;430
+75 - Nouvelle-Aquitaine;86 - Vienne;0 - Ensemble;00 - Ensemble;420;427;453
+75 - Nouvelle-Aquitaine;87 - Haute-Vienne;0 - Ensemble;00 - Ensemble;715;720;738
+76 - Occitanie;00 - Ensemble;0 - Ensemble;00 - Ensemble;13149;13095;12985
+76 - Occitanie;09 - Ariège;0 - Ensemble;00 - Ensemble;414;410;409
+76 - Occitanie;11 - Aude;0 - Ensemble;00 - Ensemble;879;894;890
+76 - Occitanie;12 - Aveyron;0 - Ensemble;00 - Ensemble;675;687;696
+76 - Occitanie;30 - Gard;0 - Ensemble;00 - Ensemble;1896;1853;1836
+76 - Occitanie;31 - Haute-Garonne;0 - Ensemble;00 - Ensemble;2246;2231;2219
+76 - Occitanie;32 - Gers;0 - Ensemble;00 - Ensemble;403;399;382
+76 - Occitanie;34 - Hérault;0 - Ensemble;00 - Ensemble;2615;2597;2559
+76 - Occitanie;46 - Lot;0 - Ensemble;00 - Ensemble;415;418;413
+76 - Occitanie;48 - Lozère;0 - Ensemble;00 - Ensemble;147;146;152
+76 - Occitanie;65 - Hautes-Pyrénées;0 - Ensemble;00 - Ensemble;605;615;596
+76 - Occitanie;66 - Pyrénées-Orientales;0 - Ensemble;00 - Ensemble;1301;1298;1290
+76 - Occitanie;81 - Tarn;0 - Ensemble;00 - Ensemble;976;972;971
+76 - Occitanie;82 - Tarn-et-Garonne;0 - Ensemble;00 - Ensemble;577;575;572
+84 - Auvergne-Rhône-Alpes;00 - Ensemble;0 - Ensemble;00 - Ensemble;12231;12323;12139
+84 - Auvergne-Rhône-Alpes;01 - Ain;0 - Ensemble;00 - Ensemble;881;888;870
+84 - Auvergne-Rhône-Alpes;03 - Allier;0 - Ensemble;00 - Ensemble;584;603;599
+84 - Auvergne-Rhône-Alpes;07 - Ardèche;0 - Ensemble;00 - Ensemble;660;665;644
+84 - Auvergne-Rhône-Alpes;15 - Cantal;0 - Ensemble;00 - Ensemble;300;313;313
+84 - Auvergne-Rhône-Alpes;26 - Drôme;0 - Ensemble;00 - Ensemble;1074;1062;1043
+84 - Auvergne-Rhône-Alpes;38 - Isère;0 - Ensemble;00 - Ensemble;1894;1903;1889
+84 - Auvergne-Rhône-Alpes;42 - Loire;0 - Ensemble;00 - Ensemble;1510;1521;1503
+84 - Auvergne-Rhône-Alpes;43 - Haute-Loire;0 - Ensemble;00 - Ensemble;484;507;510
+84 - Auvergne-Rhône-Alpes;63 - Puy-de-Dôme;0 - Ensemble;00 - Ensemble;988;1011;1026
+84 - Auvergne-Rhône-Alpes;69 - Rhône;0 - Ensemble;00 - Ensemble;2594;2564;2499
+84 - Auvergne-Rhône-Alpes;73 - Savoie;0 - Ensemble;00 - Ensemble;592;598;578
+84 - Auvergne-Rhône-Alpes;74 - Haute-Savoie;0 - Ensemble;00 - Ensemble;670;688;665
+93 - Provence-Alpes-Côte d'Azur;00 - Ensemble;0 - Ensemble;00 - Ensemble;13207;13058;12947
+93 - Provence-Alpes-Côte d'Azur;04 - Alpes-de-Haute-Provence;0 - Ensemble;00 - Ensemble;394;382;384
+93 - Provence-Alpes-Côte d'Azur;05 - Hautes-Alpes;0 - Ensemble;00 - Ensemble;315;326;321
+93 - Provence-Alpes-Côte d'Azur;06 - Alpes-Maritimes;0 - Ensemble;00 - Ensemble;2670;2623;2564
+93 - Provence-Alpes-Côte d'Azur;13 - Bouches-du-Rhône;0 - Ensemble;00 - Ensemble;5645;5609;5600
+93 - Provence-Alpes-Côte d'Azur;83 - Var;0 - Ensemble;00 - Ensemble;3006;2972;2944
+93 - Provence-Alpes-Côte d'Azur;84 - Vaucluse;0 - Ensemble;00 - Ensemble;1177;1146;1134
+94 - Corse;00 - Ensemble;0 - Ensemble;00 - Ensemble;1249;1244;1240
+94 - Corse;2A - Corse-du-Sud;0 - Ensemble;00 - Ensemble;536;542;532
+94 - Corse;2B - Haute-Corse;0 - Ensemble;00 - Ensemble;713;702;708

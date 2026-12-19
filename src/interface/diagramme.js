@@ -45,7 +45,10 @@ export function rendreDiagramme(app) {
   const isOndam = S.perimetre === 'ondam';
   // vue « Pathologies » (version 0.46.0) : trois colonnes, groupes › grands postes › postes, tous les flux dessinés
   const pathos = S.perimetre === 'pathologies';
-  const ondamMode = S.perimetre !== 'csbm' && !pathos;
+  // vue « Professions » (version 0.75.0) : la mise en page de la CSBM, colonne des professions à droite
+  const metiers = S.perimetre === 'professions';
+  const csbm = S.perimetre === 'csbm' || metiers;
+  const ondamMode = !csbm && !pathos;
   const { W, H, Vw, Vh, e } = app.taille();
   // Plancher de lisibilité (version 0.48.0) : aucun texte du dessin ne passe
   // sous 10 px à l'écran. F agrandit tailles et interlignes quand le dessin
@@ -67,7 +70,7 @@ export function rendreDiagramme(app) {
   // intermédiaires, destinations) ; en DCSi, trois (financeurs, modes,
   // postes) ; en ONDAM, les postes au tiers, pour laisser la place aux
   // sous-objectifs. La marge droite ne dépend plus du détail des destinations.
-  const positions = S.perimetre === 'csbm' ? { 0: 0, 0.5: 0.25, 1: 0.5, 2: 0.75, 3: 1 }
+  const positions = csbm ? { 0: 0, 0.5: 0.25, 1: 0.5, 2: 0.75, 3: 1 }
     : isOndam ? { 0: 0, 1: 1 / 3 } : pathos ? { 0: 0, 1: 0.5, 2: 1 } : { 0: 0, 0.5: 0.5, 1: 1 };
   const dims = { w: W, h: H, padL, padR: pathos ? 300 : 322, padY, nodeW: 13, gap: pathos ? 4 : 5, groupGap: isOndam ? 44 : 16, positions, intermediairesHorsFlux: !pathos };
   const g = computeGraph(vue.graphe, dims, S.yOver, modele.GROUPS);
@@ -211,7 +214,7 @@ export function rendreDiagramme(app) {
       onPointerDown: app.onNodeDown(n.id), onClick: app.onNodeClick(n.id) };
     const cy = n.y + n.h / 2, big = deuxLignes[n.id];
     const taille = (n.col === 0 && !ecart ? 12.5 : 11.5) * F, poids = n.col === 0 && !ecart ? 700 : 600;
-    const txt0 = n.kind === 'dest' ? tronquer(n.label, 30) : n.secteurDe ? (nomSecteur(n) ? n.libelleBande : n.libelleBloc) : n.label;
+    const txt0 = n.kind === 'dest' ? tronquer(n.metier && n.label.length > 30 ? n.court : n.label, 30) : n.secteurDe ? (nomSecteur(n) ? n.libelleBande : n.libelleBloc) : n.label;
     const xTexte = n.x + n.w + 6;
     // nœud d'écart (version 0.38.0) : libellé ajusté lui aussi, place du montant déduite
     const txt = ecart
@@ -288,13 +291,13 @@ export function rendreDiagramme(app) {
   }
 
   // ----- titres de colonnes -----
-  const col1Cap = S.perimetre === 'csbm' ? 'OFFREURS DE SOINS' : 'POSTES DE DÉPENSES';
+  const col1Cap = csbm ? 'OFFREURS DE SOINS' : 'POSTES DE DÉPENSES';
   // Colonnes optionnelles (version 0.71.0) : masquées quand la vue ne s'y
   // prête pas ; leur place revient aux titres et aux libellés des autres colonnes
   const optionnelles = app.colonnesOptionnelles && !pathos ? app.colonnesOptionnelles() : null;
   const modesVisibles = !!optionnelles && !isOndam && optionnelles.modes.etat !== 'grise';
   const intermVisibles = !!optionnelles && !ondamMode && (optionnelles.intermediaires.etat !== 'grise' || Object.values(g.nodes).some(n => n.col === 2));
-  const capT = pathos ? ['GROUPES DE PATHOLOGIES', 'GRANDS POSTES', 'POSTES', ''] : ondamMode ? ['FINANCEURS', col1Cap, '', ''] : ['FINANCEURS', col1Cap, null, 'DESTINATIONS'];
+  const capT = pathos ? ['GROUPES DE PATHOLOGIES', 'GRANDS POSTES', 'POSTES', ''] : ondamMode ? ['FINANCEURS', col1Cap, '', ''] : ['FINANCEURS', col1Cap, null, metiers ? 'PROFESSIONS' : 'DESTINATIONS'];
   const capCols = pathos ? [0, 1, 2] : ondamMode ? [0, 1] : [0, 1, 3];
   const cap = (key, x, anchor, texte) => html`<text key=${key} x=${x} y=${13 * F} text-anchor=${anchor} font-size=${10.5 * F} font-weight="700" letter-spacing="0.1em" fill=${P.muted} font-family=${POLICE}>${texte}</text>`;
   // largeur d'un titre (lettres espacées de 0,1 em)
@@ -305,7 +308,7 @@ export function rendreDiagramme(app) {
   const xSuivant = c => pathos ? (c < 2 ? g.colX(c + 1) : Infinity)
     : c === 0 ? g.colX(isOndam || !modesVisibles ? 1 : 0.5) : c === 1 ? (isOndam ? g.colX(1) + 170 : ondamMode ? Infinity : g.colX(intermVisibles ? 2 : 3)) : Infinity;
   const FORMES_TITRE = pathos ? { 0: ['GROUPES DE PATHOLOGIES', 'PATHOLOGIES'], 1: ['GRANDS POSTES', 'GRANDS P.'] }
-    : { 1: S.perimetre === 'csbm' ? ['OFFREURS DE SOINS', 'OFFREURS'] : ['POSTES DE DÉPENSES', 'POSTES'] };
+    : { 1: csbm ? ['OFFREURS DE SOINS', 'OFFREURS'] : ['POSTES DE DÉPENSES', 'POSTES'] };
   const texteTitre = c => (FORMES_TITRE[c] || [capT[c]]).find((f, i, l) => i === l.length - 1 || g.colX(c) + largeurTitre(f) + INFO + 8 <= xSuivant(c));
   const titresAffiches = Object.fromEntries(capCols.map(c => [c, capT[c] ? texteTitre(c) : capT[c]]));
   // titres simples : colonnes sans bascule (vue « Pathologies », ou si l'application n'en fournit pas)
@@ -336,8 +339,8 @@ export function rendreDiagramme(app) {
   };
   const LIBELLES_INFO = {
     financeurs: 'Arborescence des financeurs',
-    offreurs: S.perimetre === 'csbm' ? 'Arborescence des offreurs de soins' : 'Arborescence des postes de dépenses',
-    destinations: 'Arborescence des destinations',
+    offreurs: csbm ? 'Arborescence des offreurs de soins' : 'Arborescence des postes de dépenses',
+    destinations: metiers ? 'Arborescence des professions' : 'Arborescence des destinations',
     modes: 'Comment afficher les modes de rémunération',
     intermediaires: 'Comment afficher les intermédiaires',
   };
@@ -349,8 +352,8 @@ export function rendreDiagramme(app) {
   // titre simple sans niveau plus fin. Le « i » suit (version 0.70.0 : sans mention, le chevron suffit).
   const bascules = !pathos && app.basculesColonnes ? app.basculesColonnes() : null;
   const CLE_DU_TITRE = { 0: 'fin', 1: 'off', 3: 'dest' };
-  const OBJETS = { fin: 'les financeurs', off: S.perimetre === 'csbm' ? 'les offreurs de soins' : 'les postes', dest: 'les destinations' };
-  const OBJETS_DE = { fin: 'des financeurs', off: S.perimetre === 'csbm' ? 'des offreurs de soins' : 'des postes', dest: 'des destinations' };
+  const OBJETS = { fin: 'les financeurs', off: csbm ? 'les offreurs de soins' : 'les postes', dest: metiers ? 'les professions' : 'les destinations' };
+  const OBJETS_DE = { fin: 'des financeurs', off: csbm ? 'des offreurs de soins' : 'des postes', dest: metiers ? 'des professions' : 'des destinations' };
   // fin de chaque titre et de son « i » (les en-têtes des colonnes optionnelles commencent après)
   const finTitre = {};
   const pillules = [];

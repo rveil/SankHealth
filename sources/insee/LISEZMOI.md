@@ -76,3 +76,17 @@ Mentions légales du site de l'Insee (https://www.insee.fr/fr/information/200846
 - empreinte SHA-256 de l'extrait : `aa24423d30ae15f8dec2a82d1485c37deeb26886bca3280c15aca046d026b95b` ;
 - contrôle : les années communes à deux éditions (2022, 2023) ont la même valeur ; la série en base 2015 est arrêtée depuis le passage à la base 2025 (janvier 2026), les moyennes 2021 à 2025 sont complètes ;
 - usage : `data/perspective.json` (`ipc`), source `insee_ipc` ; repère « si la dépense avait suivi l'inflation » (`src/inflation.js`) ; transcription contrôlée par `tests/inflation.test.mjs`.
+
+## `non-salaries-2024-sante-extrait.csv` (étude « Professions », 19 décembre 2026)
+
+- publication : « Revenus d'activité des non-salariés par activité — Données annuelles 2019 et 2024 », Chiffres-clés de l'Insee, parus le 9 décembre 2026, https://www.insee.fr/fr/statistiques/2381330 (base non-salariés 2024 ; champ France hors Mayotte, hors agriculture, non-salariés au 31 décembre) ;
+- fichier : `marc-salair-rev-non-salarie.xlsx`, https://www.insee.fr/fr/statistiques/fichier/2381330/marc-salair-rev-non-salarie.xlsx, téléchargé le 19 décembre 2026, SHA-256 `f269192f988cfa7ec15f414da3d0c3703e5f397580e903ed10f1130fc6b5208b` ;
+- contenu de l'extrait : feuille « Figure 1 », lignes « Santé humaine et action sociale », « médecins et dentistes », « professions paramédicales et sages-femmes » et « Ensemble » (effectifs en milliers y compris micro-entrepreneurs, revenu mensuel moyen hors micro-entrepreneurs, par sexe) ; SHA-256 `a3fe78ebdc4a3ccdd5731e728a4d3c6745710c25f7d5db775aba24b138012f4c` ;
+- usage : aucun dans le site ; contrôle d'ordre de grandeur des revenus libéraux (`docs/recherche/professions.md`).
+
+## `bts-salaires-eqtp-pcs-2019-2023.csv` (périmètre « Professions », lot 1)
+
+- publication : « Séries longues sur les salaires dans le secteur privé — Base Tous salariés », Insee Résultats, https://www.insee.fr/fr/statistiques/8660332 (données jusqu'à 2023) ;
+- fichier : `dd1_IR_salaires_SL_25_csv.zip`, https://www.insee.fr/fr/statistiques/fichier/8660332/dd1_IR_salaires_SL_25_csv.zip, téléchargé le 19 décembre 2026, SHA-256 `cee5fd44b6e99100a5d6c4bd981b3a1f0afb4e47dfbd8675260c94eb827a7a08` ; tableau `EQTP02.csv` (salaire net annuel moyen en équivalent temps plein, en euros courants, par sexe et catégorie socioprofessionnelle ; champ : salariés du secteur privé, France hors Mayotte) ;
+- contenu de l'extrait : lignes 2019 à 2023, sexe « Ensemble » (E), catégories E (ensemble), PCS1 (cadres, chefs d'entreprise compris), PCS2 (professions intermédiaires), PCS3 (employés), PCS4 (ouvriers) ; SHA-256 `eadf0e0e1984b87e36d6e1dd0ed0c0ee3b21845d99b70ed24577b606ae0187a7` ;
+- usage : `outils/importer-professions.mjs` → `data/professions.json`, pondération des salariés des officines et des laboratoires (rapport du salaire des cadres à celui des professions intermédiaires, 2023).

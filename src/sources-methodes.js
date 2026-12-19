@@ -116,6 +116,35 @@ export const DESCRIPTEURS = {
     const m = p[1] === 'mesures' ? ((donnees.revalorisations || {}).mesures || [])[+p[2]] : null;
     return m ? { libelle: `Revalorisation : ${m.acte} (${m.profession}), effet le ${m.date_effet.split('-').reverse().join('/')}`, annee: +m.date_effet.slice(0, 4) } : null;
   },
+  // Périmètre « Professions » (version 0.75.0) : clés de répartition des salaires par profession et repères des fiches.
+  professions: (p, donnees) => {
+    const P = donnees.professions || {};
+    const nomProf = id => ((P.professions || []).find(x => x.id === id) || {}).libelle || humaniser(id);
+    const CLES = { hospitaliers_medicaux: 'personnel médical hospitalier', cliniques: 'salariés des cliniques', officines: 'salariés des officines', laboratoires: 'salariés des laboratoires' };
+    if (p[1] === 'cles') return { libelle: `Répartition par profession : ${CLES[p[2]] || humaniser(p[2])}`, annee: (P.cles || {})[p[2]]?.annee ?? null };
+    // onglet « Effectifs » des offreurs (lot 5) : salariés hospitaliers et entreprises (Ésane)
+    if (p[1] === 'reperes_offreurs') {
+      if (p[2] === 'salaries_hospitaliers') return { libelle: `Salariés du secteur hospitalier ${p[3] === 'public' ? 'public' : 'privé'} : ${humaniser(p[4])}`, annee: null };
+      if (p[2] === 'esane') return { libelle: `${p[5] === 'entreprises' ? 'Entreprises' : 'Salariés en ETP'} : ${humaniser(p[3])} (Ésane)`, annee: 2023 };
+      return null;
+    }
+    if (p[1] === 'reperes' && (p[3] === 'specialites' || p[3] === 'secteurs')) {
+      return { libelle: `${p[5] === 'densite' ? 'Densité' : 'Effectifs'} : ${nomProf(p[2])} (${humaniser(p[4])})`, annee: null };
+    }
+    if (p[1] === 'reperes') {
+      const R = { effectifs: 'Effectifs', densite: 'Densité pour 100 000 habitants', revenu_liberal: 'Revenu libéral moyen', rnai: 'Revenu net d’activité indépendante moyen', salaire_hospitalier: 'Salaire hospitalier moyen' };
+      return { libelle: `${R[p[3]] || humaniser(p[3])} : ${nomProf(p[2])}${p[4] && p[4] !== 'ensemble' ? ` (${humaniser(p[4])})` : ''}`, annee: null };
+    }
+    return null;
+  },
+  // Carte de la fenêtre « i » (version 0.75.0, lot 4) : densités par profession, mode d'exercice et découpage.
+  carte: (p, donnees) => {
+    const pr = p[1] === 'professions' ? ((donnees.carte || {}).professions || [])[+p[2]] : null;
+    if (!pr || p[3] !== 'exercices') return null;
+    const ex = ({ ...(donnees.carte.exercices || {}), ...(pr.libelles_exercices || {}) })[p[4]] || humaniser(p[4]);
+    const niv = { france: 'France entière', regions: 'régions', departements: 'départements' }[p[5]] || humaniser(p[5]);
+    return { libelle: `Densité pour 100 000 habitants : ${pr.libelle} (${ex.toLowerCase()}), ${niv}`, annee: null };
+  },
   secteurs: (p, donnees) => {
     const S = donnees.secteurs || {};
     const nom = id => ({ ms: 'Médecins spécialistes', mg: 'Médecins généralistes', agg_med: 'Médecins libéraux', 'autres.ms': 'Autres spécialités' }[id]
@@ -154,7 +183,7 @@ export function verificationsDe(enr) {
 // entre que dans une vue qui la montre (option « secteurs », décision de
 // l'auteur du 13 décembre 2026).
 function enregistrementsDuDiagramme(donnees, { secteurs = false } = {}) {
-  return FICHIERS_CHIFFRES.filter(f => donnees[f] && f !== 'pathologies' && f !== 'contexte' && f !== 'revalorisations' && (secteurs || f !== 'secteurs')).flatMap(f => listerEnregistrements(donnees[f], f));
+  return FICHIERS_CHIFFRES.filter(f => donnees[f] && f !== 'pathologies' && f !== 'contexte' && f !== 'revalorisations' && f !== 'professions' && f !== 'carte' && (secteurs || f !== 'secteurs')).flatMap(f => listerEnregistrements(donnees[f], f));
 }
 
 // Nom court d'un organisme du registre (« organismes »), sinon son nom.
