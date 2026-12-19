@@ -385,31 +385,31 @@
      "aller": ""
     },
     {
-     "jusqua": 1.6
+     "jusqua": 1.0
     },
     {
      "cliquer": ".hf-demo-bouton"
     },
     {
-     "jusqua": 4.8
+     "jusqua": 4.0
     },
     {
      "cliquer": ".hf-carte-actions .suivant"
     },
     {
-     "jusqua": 6.8
+     "jusqua": 6.3
     },
     {
      "aller": ""
     },
     {
-     "jusqua": 7.6
+     "jusqua": 7.0
     },
     {
      "cliquer": ".hf-explorer-bouton"
     },
     {
-     "jusqua": 9.7
+     "jusqua": 8.8
     },
     {
      "saisir": {
@@ -418,19 +418,19 @@
      }
     },
     {
-     "jusqua": 12.6
+     "jusqua": 12.0
     },
     {
      "aller": ""
     },
     {
-     "jusqua": 13.3
+     "jusqua": 12.6
     },
     {
      "cliquer": ".hf-thematiques-bouton"
     },
     {
-     "jusqua": 17.8
+     "jusqua": 16.5
     },
     {
      "cliquer": "[data-parcours=\"parcours-negociation-medecins\"]"

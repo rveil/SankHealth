@@ -3,6 +3,7 @@
 // mode présentation, légende de la vue, mouvement réduit.
 
 import test from 'node:test';
+import { videoDisponible } from '../src/video.js';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { SAUT, playwright, demarrer, ouvrir, debordement, gesteTactile, chevauchementsLibelles, partager, dessinAJour, voletsDeplies, basculer, reinitialiser, vueTableau } from './navigateur.mjs';
@@ -481,7 +482,8 @@ test('page d’arrivée : un seul écran, volet replié, étiquettes, menu, lég
         // 36 depuis la version 0.71.0 : « Légende » et « Sources » (bande de consigne) à la place de « Légende et sources »,
         // « Télécharger » et « Partager » à la place d'« Exporter » ; les en-têtes des colonnes optionnelles, masqués, ne comptent plus
         // 37 depuis la version 0.72.0 : lien « Pourquoi 3 agrégats ? »
-        assert.ok(m.commandes <= 37, `${m.commandes} commandes visibles à l’arrivée`);
+        // 38 depuis la version 0.73.1 : bouton « Vidéo de présentation » (quand une vidéo est déclarée)
+        assert.ok(m.commandes <= (videoDisponible() ? 38 : 37), `${m.commandes} commandes visibles à l’arrivée`);
         await contexte.close();
       });
     }

@@ -68,6 +68,8 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 .hf-entrees { display: flex; gap: 8px; flex: none; }
 .hf-entrees .hf-outil { font-size: 13px; padding: 7px 16px; font-weight: 700; }
 /* tablette : boutons plus serrés, pour laisser au titre la même largeur (version 0.69.0) */
+/* écrans moyens (version 0.73.1) : boutons resserrés, pour que le titre et le chapô tiennent chacun sur une ligne à côté du bouton « Vidéo » */
+@media (max-width: 1400px) { .hf-entrees { gap: 6px; } .hf-entrees .hf-outil { padding: 7px 11px; } }
 @media (max-width: 1100px) { .hf-entrees { gap: 6px; } .hf-entrees .hf-outil { padding: 7px 10px; } }
 /* téléphone : quatre boutons sur une ligne, dans les marges (version 0.69.0) */
 @media (max-width: 480px) { .hf-entrees { gap: 6px; width: 100%; } .hf-entrees .hf-outil { flex: 1 1 auto; padding: 7px 8px; } }
@@ -1430,3 +1432,17 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
 }
 .sigle:hover .sigle-bulle, .sigle:focus-within .sigle-bulle { display: block; }
 @media print { .sigle-bulle { display: none !important; } .sigle-lien { text-decoration: none; } }
+
+/* bouton « Vidéo de présentation » (version 0.73.1) : fond plein de la couleur d'accent, à gauche de Démo ;
+   texte blanc (Sobre, Contraste élevé, Daltonisme), foncé en Éditorial (accent orange) ; forme courte
+   « Vidéo » sous 1400 px, pour garder le titre sur une ligne (nom accessible complet) */
+.hf-outil.hf-video-bouton { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+.hf-root[data-style="editorial"] .hf-outil.hf-video-bouton { color: #10151c; }
+.hf-outil.hf-video-bouton:hover { filter: brightness(1.12); text-decoration: underline; text-underline-offset: 2px; }
+.hf-root[data-style="editorial"] .hf-outil.hf-video-bouton:hover { filter: brightness(1.08); }
+.hf-outil.hf-video-bouton:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.hf-video-court { display: none; }
+@media (max-width: 1400px) {
+  .hf-video-long { display: none; }
+  .hf-video-court { display: inline; }
+}
