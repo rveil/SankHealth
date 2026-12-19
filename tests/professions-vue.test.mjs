@@ -61,6 +61,21 @@ test('zoom : profession › salariés ou libéraux › sous-professions ; entit�
   assert.deepEqual(cheminDe(modele, 'met_med_internes').map(c => c.id), ['met_medecins', 'met_medecins@salarie', 'met_med_internes']);
 });
 
+test('IDE à deux niveaux (IPA, version 0.75.0) : IPA + autres soins infirmiers = IDE, répartis vers les professions', () => {
+  for (const y of Object.keys(modele.YEARS).map(Number)) {
+    const g = grapheDeLaVue(modele, lireEtat(`?perimetre=professions&annee=${y}&entite=ide&isoler=1`, modele)).graphe;
+    const membres = Object.values(g.nodes).filter(n => n.col === 1);
+    const met = colonne(g);
+    assert.ok(membres.length >= 1, `${y} : membres de l'offreur`);
+    assert.ok(Math.abs(somme(membres) - somme(met)) < 1e-6, `${y} : membres = professions`);
+    for (const m of membres) {
+      const sortants = g.links.filter(l => l.a === m.id).reduce((t, l) => t + l.value, 0);
+      assert.ok(Math.abs(sortants - m.value) < 1e-6, `${y} : ${m.id} réparti`);
+      assert.ok(g.links.some(l => l.a === m.id && l.b === 'met_infirmiers'), `${y} : ${m.id} → infirmiers`);
+    }
+  }
+});
+
 test('export CSV de la vue : nœuds et flux, colonne « Professions »', () => {
   const v = grapheDeLaVue(modele, lireEtat('?perimetre=professions&annee=2024', modele));
   const csv = lignesCsv({ graphe: v.graphe, modele, donnees, annee: 2024, perimetre: 'professions' });
