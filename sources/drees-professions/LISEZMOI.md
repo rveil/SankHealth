@@ -19,6 +19,17 @@ Règle d'extraction (`extraire_rpps.py` de l'étude) : lignes « Ensemble » pou
 | `demographie-infirmieres-salariees-2021-2023.csv` | `Infirmières salariées BTS 2013-2023.xlsx` (`2be2b96c0b28d97dd63debbfc207fac55e369acb8ea4e34395df8113feaafdb4`) | 2021-2023 | région, département, secteur d'activité, spécialité | `b67fc03e7d26863d867702c274c33555a1c658002d625595727ae7a72c75d9ad` |
 | `demographie-infirmieres-liberales-2021-2023.csv` | `Infirmières libérales SNDS 2012-2023.xlsx` (`b38f63fa021a0427f2cc791547547b23c0deee85deca8676a4261966f642c6e2`) | 2021-2023 | région, département | `2904298037198ab14f5849d2b71af55ac6f12e663da73143ba545a674d6351b8` |
 
+Densités (version 0.75.0, lot 4, carte de la fenêtre « i ») : feuilles « Densités » (pour 100 000 habitants, population au 1er janvier estimée par l'Insee, recalculée chaque année par la DREES) des mêmes fichiers source, extraites le 19 décembre 2026 par `outils/extraire-densites.py` (lignes « Ensemble » pour l'âge, le sexe et le secteur d'activité ; tous les territoires ; 2021 et suivantes ; valeurs sans modification ; SHA-256 du script `20a353402a0cd63004287ab5ddd6c5a040f4de5ff6c0ceed80d1c70505fd9e8d`). Lues par `outils/importer-carte.mjs`, qui produit `data/carte.json`.
+
+| Extrait | Fichier source | SHA-256 de l'extrait |
+|---|---|---|
+| `densites-dentistes-2021-2026.csv` | `Chirurgiens-dentistes RPPS 2012-2026.xlsx` | `f3338d34bd397f5666de4fe07a49882359fd61e5f3101342c573f5b08cd19f0f` |
+| `densites-pharmaciens-2021-2026.csv` | `Pharmaciens RPPS 2012-2026.xlsx` | `59bbc9fcc499fa1f97ce53274d96316e67f41e35de51cdf64bdb17e60246a426` |
+| `densites-sages-femmes-2021-2026.csv` | `Sages-femmes RPPS 2012-2026.xlsx` | `a630e2edc9fde47f78e9c190ec0c3cceffab3f1c2a83f38ff650a68ce06b891b` |
+| `densites-kines-2021-2026.csv` | `Kinésithérapeutes RPPS 2017-2026.xlsx` | `87e1523e11be94491d259111b264a4da256ec6d93ba59d3f6d76c8970b1a80ed` |
+
+Pour les masseurs-kinésithérapeutes, les densités 2025 et 2026 publiées sont identiques ; elles sont reprises telles quelles. En Corse, les densités départementales (2A, 2B) sont publiées pour toutes les professions extraites.
+
 Les autres professions du jeu (orthophonistes, orthoptistes, pédicures-podologues, ergothérapeutes, psychomotriciens, manipulateurs, techniciens de laboratoire, audioprothésistes, opticiens, aides-soignantes salariées 2013-2021…) ont la même structure ; elles ne sont pas extraites ici.
 
 ## Jeu « Les revenus des professionnels de santé libéraux »

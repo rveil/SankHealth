@@ -1,6 +1,6 @@
 # IGN Admin Express COG simplifiée : fond de carte des départements et des régions
 
-Essai pour l'étude du périmètre « Professions » (`docs/recherche/professions.md`, 19 décembre 2026) : mesure du poids d'un fond de carte embarqué. Les fichiers ne sont pas lus par le site.
+Essai pour l'étude du périmètre « Professions » (`docs/recherche/professions.md`, 19 décembre 2026) : mesure du poids d'un fond de carte embarqué. Depuis le lot 4 (version 0.75.0), les fichiers à 2 km sont lus par `outils/importer-carte.mjs`, qui ajoute l'encart agrandi de Paris et de la petite couronne, écarte Saint-Martin et Saint-Barthélemy, et écrit le fond dans `data/carte.json` ; le site ne lit que ce dernier.
 
 - jeu source : « Admin Express COG simplifiée (métropole + DROM + Saint-Martin/Saint-Barthelémy) 2020–2026 », data.gouv.fr (identifiant `66fa71e97cb6aae7e2ea088b`), producteur Direction régionale de l'alimentation, de l'agriculture et de la forêt d'Auvergne-Rhône-Alpes, à partir d'IGN ADMIN EXPRESS COG 2026, simplifié avec mapshaper ; licence Ouverte v2.0 (Etalab) ;
 - fichier : `adminexpress-cog-simpl-000-2026.gpkg`, https://static.data.gouv.fr/resources/admin-express-cog-simplifiee-metropole-drom-saint-martin-saint-barthelemy/20260402-074444/adminexpress-cog-simpl-000-2026.gpkg, téléchargé le 19 décembre 2026, 58 298 368 octets, SHA-256 `00081d6d850741ceef5e80870c02846a2225d0f133d792100426dffca40043ae` ; couches `departement` (101 départements et deux collectivités d'outre-mer, code `insee_dep`) et `region` (`insee_reg`), en WGS84 ;

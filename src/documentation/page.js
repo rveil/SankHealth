@@ -54,6 +54,8 @@ try {
     if (v != null) e.textContent = v;
   }
   if (document.getElementById('registre')) {
+    // carte de la fenêtre « i » (version 0.75.0) : lue à la demande par le site, ici pour le registre
+    try { donnees.carte = await lireParHttp()('carte.json'); } catch { /* registre sans la carte */ }
     const r = assemblerSourcesMethodes(donnees);
     remplir('decompte', rendreDecompte(r.decompte));
     remplir('registre', rendreRegistre(r.sources));

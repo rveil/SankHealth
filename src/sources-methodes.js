@@ -128,6 +128,14 @@ export const DESCRIPTEURS = {
     }
     return null;
   },
+  // Carte de la fenêtre « i » (version 0.75.0, lot 4) : densités par profession, mode d'exercice et découpage.
+  carte: (p, donnees) => {
+    const pr = p[1] === 'professions' ? ((donnees.carte || {}).professions || [])[+p[2]] : null;
+    if (!pr || p[3] !== 'exercices') return null;
+    const ex = ({ ...(donnees.carte.exercices || {}), ...(pr.libelles_exercices || {}) })[p[4]] || humaniser(p[4]);
+    const niv = { france: 'France entière', regions: 'régions', departements: 'départements' }[p[5]] || humaniser(p[5]);
+    return { libelle: `Densité pour 100 000 habitants : ${pr.libelle} (${ex.toLowerCase()}), ${niv}`, annee: null };
+  },
   secteurs: (p, donnees) => {
     const S = donnees.secteurs || {};
     const nom = id => ({ ms: 'Médecins spécialistes', mg: 'Médecins généralistes', agg_med: 'Médecins libéraux', 'autres.ms': 'Autres spécialités' }[id]
@@ -166,7 +174,7 @@ export function verificationsDe(enr) {
 // entre que dans une vue qui la montre (option « secteurs », décision de
 // l'auteur du 13 décembre 2026).
 function enregistrementsDuDiagramme(donnees, { secteurs = false } = {}) {
-  return FICHIERS_CHIFFRES.filter(f => donnees[f] && f !== 'pathologies' && f !== 'contexte' && f !== 'revalorisations' && f !== 'professions' && (secteurs || f !== 'secteurs')).flatMap(f => listerEnregistrements(donnees[f], f));
+  return FICHIERS_CHIFFRES.filter(f => donnees[f] && f !== 'pathologies' && f !== 'contexte' && f !== 'revalorisations' && f !== 'professions' && f !== 'carte' && (secteurs || f !== 'secteurs')).flatMap(f => listerEnregistrements(donnees[f], f));
 }
 
 // Nom court d'un organisme du registre (« organismes »), sinon son nom.

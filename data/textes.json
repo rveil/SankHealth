@@ -545,6 +545,12 @@
           "titre": "{groupe} : {part} de la rémunération en {annee}",
           "lecture": "Chaque barre est une profession, de longueur proportionnelle à sa rémunération dans la consommation de soins et de biens médicaux : salaires, puis revenus libéraux.",
           "mise_en_garde": "Une part est estimée : la répartition par profession des salaires des cliniques, des officines, des laboratoires et du personnel médical hospitalier. Les salariés des centres de santé restent « non répartis ». Les montants sont ceux du diagramme : même année, mêmes offreurs."
+        },
+        "carte": {
+          "a_valider": true,
+          "encart": "Paris et la petite couronne (Hauts-de-Seine, Seine-Saint-Denis, Val-de-Marne) sont repris en encart agrandi, en haut à gauche ; les départements et régions d’outre-mer, en encarts à gauche (la Guyane au quart de son échelle).",
+          "lecture": "Densité : professionnels en activité au premier janvier, pour cent mille habitants, selon le lieu de leur activité la plus récente. Les couleurs vont du plus clair (densité la plus faible) au plus foncé ; chaque classe regroupe à peu près le même nombre de territoires.",
+          "mise_en_garde": "La densité dit où exercent les professionnels, non l’accès aux soins : elle ne tient compte ni du temps de travail, ni de l’âge de la population, ni des déplacements entre départements. Les infirmiers sont comptés à part, libéraux et salariés, sur une période plus courte."
         }
       },
       "reste_a_charge": {

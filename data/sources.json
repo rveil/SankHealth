@@ -27,6 +27,7 @@
     "Fédération hospitalière de France (FHF)": {"court": "FHF"},
     "Harmonie Mutuelle": {"court": "Harmonie Mutuelle"},
     "Hospices civils de Lyon (HCL)": {"court": "Hospices civils de Lyon"},
+    "Institut national de l’information géographique et forestière (IGN)": {"court": "IGN"},
     "Institut national de la statistique et des études économiques (Insee)": {"court": "Insee"},
     "Inspection générale des affaires sociales (IGAS) et Inspection générale des finances (IGF)": {"court": "IGAS-IGF"},
     "Conseil économique, social et environnemental (CESE)": {"court": "CESE"},
@@ -588,6 +589,15 @@
       "date_consultation": "2026-12-13",
       "note": "Ligne 0 « ENSEMBLE » de l'onglet « Moyennes annuelles », champ France hors Mayotte ; éditions 2022 et 2023 : adresses dans le LISEZMOI. Extrait conservé dans sources/insee/ (voir LISEZMOI). Repère d'inflation des courbes seulement : aucune valeur du site n'est corrigée. Licence Ouverte 2.0 (Etalab)."
     },
+    "ign_admin_express": {
+      "libelle": "IGN — ADMIN EXPRESS COG 2026, version simplifiée (data.gouv.fr)",
+      "organisme": "Institut national de l’information géographique et forestière (IGN)",
+      "titre": "Admin Express COG simplifiée (métropole, DROM, Saint-Martin et Saint-Barthélemy) 2020-2026 : contours des départements et des régions",
+      "edition": "Millésime 2026, simplifié par la DRAAF d’Auvergne-Rhône-Alpes (fichier du 2 avril 2026), licence Ouverte 2.0",
+      "url": "https://www.data.gouv.fr/fr/datasets/66fa71e97cb6aae7e2ea088b/",
+      "date_consultation": "2026-12-19",
+      "note": "Fond de carte de la fenêtre « i » du périmètre « Professions » : chemins simplifiés à 2 km, embarqués dans data/carte.json ; aucun service externe n’est appelé (voir sources/ign-admin-express/LISEZMOI.md)."
+    },
     "drees_demographie_ps": {
       "libelle": "DREES — La démographie des professionnels de santé depuis 2012 (RPPS)",
       "organisme": "Direction de la recherche, des études, de l’évaluation et des statistiques (DREES)",
@@ -596,7 +606,7 @@
       "url": "https://data.drees.solidarites-sante.gouv.fr/explore/dataset/la-demographie-des-professionnels-de-sante-depuis-2012/information/",
       "date_consultation": "2026-12-19",
       "consultations": ["2026-12-06", "2026-12-19"],
-      "note": "Pièces jointes « Médecins », « Masseurs-kinésithérapeutes », « Sages-femmes », « Chirurgiens-dentistes » (RPPS), onglet Effectifs. Pas de série infirmière au 1er janvier. Consultée de nouveau le 19 décembre 2026 (périmètre « Professions ») : extraits par département et par secteur d’activité, médecins, chirurgiens-dentistes, sages-femmes, pharmaciens, masseurs-kinésithérapeutes et infirmières, dans sources/drees-professions/ (voir le LISEZMOI)."
+      "note": "Pièces jointes « Médecins », « Masseurs-kinésithérapeutes », « Sages-femmes », « Chirurgiens-dentistes » (RPPS), onglet Effectifs. Pas de série infirmière au 1er janvier. Consultée de nouveau le 19 décembre 2026 (périmètre « Professions ») : extraits par département et par secteur d’activité, médecins, chirurgiens-dentistes, sages-femmes, pharmaciens, masseurs-kinésithérapeutes et infirmières, dans sources/drees-professions/ (voir le LISEZMOI). Feuilles « Densités » (pour 100 000 habitants) extraites le même jour pour la carte de la fenêtre « i » (data/carte.json)."
     },
     "drees_cns2026_f12": {
       "libelle": "DREES — Comptes de la santé 2026, fiche 12 « Les soins des médecins spécialistes »",

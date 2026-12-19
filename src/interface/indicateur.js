@@ -23,6 +23,7 @@ import {
 } from '../contexte.js';
 import { tuilePathologies, rapprochement, SOURCES as SOURCES_PATHOLOGIES } from '../pathologies-vue.js';
 import { remunerations, SOURCES as SOURCES_PROFESSIONS } from '../professions-vue.js';
+import { CarteProfessions } from './carte.js';
 import { serieOndamVote } from '../ondam-vote.js';
 import { SerieOndamVote } from './ondam-vote.js';
 import { Courbe } from './courbe.js';
@@ -83,7 +84,7 @@ export function contenuIndicateur(app, tuile) {
     c.montant = fmt(r.total);
     c.statut = 'estime';
     c.remunerations = r;
-    c.sources.push(A.csbm.source, ...SOURCES_PROFESSIONS);
+    c.sources.push(A.csbm.source, ...SOURCES_PROFESSIONS, 'drees_demographie_ps', 'ign_admin_express');
   } else if (tuile === 'reste_a_charge') {
     c.titre = t.titre;
     c.montant = points(100 * Y.fin.menages);
@@ -214,7 +215,12 @@ export function FenetreIndicateur({ app, fermer }) {
       <${BullesPathologies} b=${g.bulles} textes=${t.bulles} />
       ${g.r ? html`<${GraphiqueRapprochement} r=${g.r} annee=${g.annee} textes=${t.rapprochement} />` : null}`;
   }
-  else if (tuile === 'professions' && c.remunerations) graphique = html`<${BarresProfessions} r=${c.remunerations} textes=${gt} groupes=${app.props.modele.GROUPS} />`;
+  else if (tuile === 'professions' && c.remunerations) {
+    // carte des densités (lot 4) : données lues à la demande
+    graphique = html`<${BarresProfessions} r=${c.remunerations} textes=${gt} groupes=${app.props.modele.GROUPS} />
+      <div class="rubrique">Où exercent les professionnels</div>
+      <${CarteProfessions} annee=${S.year} sources=${app.props.donnees.sources.sources} textes=${t.carte} />`;
+  }
 
   return html`<${Fenetre} titreId=${titreId} classe="large hf-indicateur-fenetre" fermer=${fermer}>
       <div class="tete">
