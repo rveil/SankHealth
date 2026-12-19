@@ -31,6 +31,8 @@ import {
   SchemaEmboitement, GraphiqueCsbm, TreemapDepenses, BarresPays, GraphiquesDeciles, GraphiqueBalance, GraphiqueRapprochement,
   TreemapPathologies, BullesPathologies,
 } from './graphiques-contexte.js';
+import { avecSigles } from './sigles.js';
+import { LienSignaler } from './signaler.js';
 
 const pastille = statut => statut ? html`<span class=${'hf-statut ' + statut}>${LIBELLES_STATUT[statut]}</span>` : null;
 
@@ -210,12 +212,12 @@ export function FenetreIndicateur({ app, fermer }) {
           </div>` : null}
         </div>
         <div class="rubrique">Définition</div>
-        <p class="texte">${t.definition}</p>
+        <p class="texte">${avecSigles(t.definition)}</p>
         <div class="rubrique">À quoi sert-il</div>
-        <p class="texte">${t.usages}</p>
+        <p class="texte">${avecSigles(t.usages)}</p>
         <div class="hf-champ">
-          <div><div class="rubrique">Comprend</div><ul>${t.comprend.map(x => html`<li key=${x}>${x}</li>`)}</ul></div>
-          <div><div class="rubrique">Ne comprend pas</div><ul>${t.ne_comprend_pas.map(x => html`<li key=${x}>${x}</li>`)}</ul></div>
+          <div><div class="rubrique">Comprend</div><ul>${t.comprend.map(x => html`<li key=${x}>${avecSigles(x)}</li>`)}</ul></div>
+          <div><div class="rubrique">Ne comprend pas</div><ul>${t.ne_comprend_pas.map(x => html`<li key=${x}>${avecSigles(x)}</li>`)}</ul></div>
         </div>
         ${c.serie && c.serie.length > 1 ? html`<div class="hf-evolution-agregat" data-evolution-agregat=${tuile}>
           <div class="rubrique">${tuile === 'ondam' ? 'ONDAM réalisé' : M.PERIMETRES[tuile].libelle}, ${c.serie[0].annee}-${c.serie.at(-1).annee}, euros courants</div>
@@ -230,6 +232,7 @@ export function FenetreIndicateur({ app, fermer }) {
             ? html`<a key=${s.id} href=${s.url} target="_blank" rel="noopener">↗ ${s.libelle}<span class="hf-invisible"> (nouvel onglet)</span></a>`
             : html`<span key=${s.id}>${s.libelle}</span>`))}
         </div>
+        <${LienSignaler} app=${app} bloc=${c.titre} identifiant=${'indicateur ' + tuile} montant=${c.montant} statut=${c.statut ? LIBELLES_STATUT[c.statut] || '' : ''} cible="cet indicateur" />
       </div>
   <//>`;
 }

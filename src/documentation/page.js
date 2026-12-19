@@ -8,6 +8,8 @@ import { rendreDecompte, rendreRegistre, rendreDerivees, rendreNonControlees, re
 import { assemblerEcarts } from '../ecarts.js';
 import { citer } from './citation.js';
 import { construireSommaire, ouvrirDetails } from './sommaire.js';
+import { baliserSigles } from './sigles.js';
+import { installerRecherche } from './recherche-glossaire.js';
 
 // Bandeau toujours visible (0.30.2) : les ancres s'arrêtent sous lui (hauteur
 // mesurée) ; au téléphone, l'onglet de la page est amené dans la ligne
@@ -61,6 +63,10 @@ try {
     remplir('ecarts-texte', rendreEcarts(e));
   }
   if (document.getElementById('limites-texte')) remplir('limites-texte', rendreLimites(donnees.textes));
+  // sigles balisés (version 0.74) ; recherche dans la page du glossaire
+  const glossaire = document.getElementById('glossaire');
+  if (glossaire) installerRecherche(document.getElementById('glossaire-recherche'), donnees.glossaire);
+  else baliserSigles(document.querySelector('main'), donnees.glossaire);
   document.documentElement.dataset.charge = 'oui';
 } catch (erreur) {
   console.error(erreur);

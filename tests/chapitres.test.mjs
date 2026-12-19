@@ -13,7 +13,7 @@ import { limitesParChapitre, ancreLimite } from '../src/limites-chapitres.js';
 import { grouperParOrganisme, SEUIL_ORGANISME } from '../src/documentation/rendu.js';
 import { assemblerSourcesMethodes } from '../src/sources-methodes.js';
 
-const PAGES = ['lisez-moi', 'guide', 'sources-et-methodes', 'limites', 'ecarts', 'versions', 'retours', 'a-propos'];
+const PAGES = ['lisez-moi', 'guide', 'sources-et-methodes', 'limites', 'glossaire', 'ecarts', 'versions', 'retours', 'a-propos'];
 const L = lireJson('data/textes.json').limites;
 const slug = t => String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
@@ -124,7 +124,7 @@ function liensInternes() {
   const ajouter = (page, ancre, origine) => { const k = `${page}#${ancre}`; if (!cibles.has(k)) cibles.set(k, origine); };
   for (const f of fichiers) {
     const t = lireTexte(f);
-    for (const m of t.matchAll(/\b(lisez-moi|guide|sources-et-methodes|limites|ecarts|versions|retours|a-propos)\.html#([A-Za-z0-9_-]+)/g)) ajouter(m[1], m[2], f);
+    for (const m of t.matchAll(/\b(lisez-moi|guide|sources-et-methodes|limites|glossaire|ecarts|versions|retours|a-propos)\.html#([A-Za-z0-9_-]+)/g)) ajouter(m[1], m[2], f);
     // ancres de la même page dans les pages de documentation
     const page = /^([a-z-]+)\.html$/.exec(f);
     if (page && PAGES.includes(page[1])) for (const m of t.matchAll(/href="#([A-Za-z0-9_-]+)"/g)) ajouter(page[1], m[1], f);

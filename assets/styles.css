@@ -1420,6 +1420,19 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
   .hf-outils .hf-outils-section { gap: 5px; }
 }
 
+/* Sigles des fiches, fenêtres « i », légende, sources et limites (version 0.74) :
+   lien vers le glossaire, définition courte en bulle au survol et au focus. */
+.sigle { position: relative; }
+.sigle-lien { color: inherit; text-decoration: underline dotted; text-underline-offset: 3px; }
+.sigle-lien abbr { text-decoration: none; }
+.sigle-bulle {
+  display: none; position: absolute; left: 0; top: calc(100% + 4px); z-index: 60; width: max-content; max-width: min(20rem, 75vw);
+  background: #1c2530; color: #fff; font-size: 13px; font-weight: 400; font-style: normal; line-height: 1.35; padding: 6px 9px; border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .2); text-align: left; white-space: normal; letter-spacing: normal; text-transform: none;
+}
+.sigle:hover .sigle-bulle, .sigle:focus-within .sigle-bulle { display: block; }
+@media print { .sigle-bulle { display: none !important; } .sigle-lien { text-decoration: none; } }
+
 /* bouton « Vidéo de présentation » (version 0.73.1) : fond plein de la couleur d'accent, à gauche de Démo ;
    texte blanc (Sobre, Contraste élevé, Daltonisme), foncé en Éditorial (accent orange) ; forme courte
    « Vidéo » sous 1400 px, pour garder le titre sur une ligne (nom accessible complet) */
@@ -1433,3 +1446,9 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
   .hf-video-long { display: none; }
   .hf-video-court { display: inline; }
 }
+
+/* « Signaler une erreur » (version 0.74) : lien discret en bas de l'onglet « Sources » de la fiche et des fenêtres « i » */
+.hf-signaler { margin: 14px 0 4px; padding-top: 10px; border-top: 1px solid var(--line, #e4ddcf); font-size: 13px; }
+.hf-signaler a { color: var(--muted, #565f6b); }
+.hf-signaler a:hover, .hf-signaler a:focus-visible { color: inherit; }
+@media print { .hf-signaler { display: none; } }

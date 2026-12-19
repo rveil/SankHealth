@@ -34,6 +34,8 @@ import { OndamVote, voteDuNoeud } from './ondam-vote.js';
 import { Revalorisations } from './revalorisations.js';
 import { revalorisationsDe, parAnnee, entreAnnees, libelleMesure, dateCourte } from '../revalorisations.js';
 import { ondamVote } from '../ondam-vote.js';
+import { avecSigles } from './sigles.js';
+import { LienSignaler } from './signaler.js';
 
 // « de la CSBM », « de l'ONDAM », « de la DCSi »
 export function dePerimetre(libelle) {
@@ -500,7 +502,7 @@ export function contenusOnglets(fiche, app) {
       </div>`)}
     </div>` : null;
   const essentiel = [
-    fiche.role ? html`<p class="texte">${fiche.role}</p>` : null,
+    fiche.role ? html`<p class="texte">${avecSigles(fiche.role)}</p>` : null,
     fiche.aValider ? html`<p class="a-valider">Texte provisoire, en attente de validation.</p>` : null,
     p && p.financeurs ? html`<${Financeurs} f=${p.financeurs} />` : null,
     fluxFinance ? flux : null,
@@ -558,6 +560,8 @@ export function contenusOnglets(fiche, app) {
       <div class="rubrique">Écarts signalés</div>
       <ul>${fiche.ecartsSignales.map(e => html`<li><a href=${'ecarts.html#' + e.id}>${e.titre}</a> <span class="hf-perspective-note">(${e.rubrique.toLowerCase()})</span></li>`)}</ul>
     </div>` : null,
+    // signaler une erreur sur ce bloc (version 0.74) : courriel prérempli
+    app ? html`<${LienSignaler} app=${app} bloc=${fiche.titre} identifiant=${fiche.id} montant=${fiche.montant} statut=${fiche.statut ? LIBELLES_STATUT[fiche.statut] : ''} />` : null,
   ];
   const r = { essentiel, evolution, detail, sources };
   for (const k of Object.keys(r)) r[k] = r[k].filter(Boolean);

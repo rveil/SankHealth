@@ -1,0 +1,1623 @@
+{
+  "description": "Glossaire du site (version 0.74) : sigles, termes du financement et vocabulaire de l’outil. Chaque entrée : id (ancre de glossaire.html), terme, forme développée d’un sigle, catégorie (sigle, financement, outil), définition courte (une phrase, reprise dans les infobulles des sigles), définition développée facultative, citation d’un document public (texte, source du registre, page) quand la définition le reprend ou s’y appuie, origine (« citation » : reprise d’un document public ; « auteur » : définition rédigée par l’auteur ; « site » : définition écrite à partir des textes du site ; « renvoi » : sigle qui renvoie à un terme, champ voir), renvois vers d’autres entrées ou pages, variantes d’écriture reconnues dans les textes et par la recherche (non affichées). Validé par l’auteur le 19 décembre 2026. La page est générée par outils/generer-glossaire.mjs.",
+  "categories": [
+    {
+      "id": "sigle",
+      "titre": "Sigles",
+      "introduction": "Les sigles employés dans le diagramme, ses fiches et sa documentation, avec leur forme développée."
+    },
+    {
+      "id": "financement",
+      "titre": "Termes du financement",
+      "introduction": "Les notions de la protection sociale et des comptes de la santé que le site emploie."
+    },
+    {
+      "id": "outil",
+      "titre": "Vocabulaire de l’outil",
+      "introduction": "Les mots du diagramme lui-même : statuts des chiffres, éléments du dessin et commandes."
+    }
+  ],
+  "entrees": [
+    {
+      "id": "aci",
+      "terme": "ACI",
+      "forme": "accord conventionnel interprofessionnel",
+      "categorie": "sigle",
+      "definition": "Accord signé entre l’Assurance Maladie et les représentants des professionnels, qui rémunère le travail coordonné des maisons de santé et des CPTS.",
+      "origine": "site",
+      "renvois": [
+        "guide.html#exercice-coordonne"
+      ]
+    },
+    {
+      "id": "ald",
+      "terme": "ALD",
+      "forme": "affection de longue durée",
+      "categorie": "sigle",
+      "definition": "Maladie longue ou grave reconnue par l’assurance maladie, dont les soins liés sont pris en charge sans ticket modérateur.",
+      "origine": "site"
+    },
+    {
+      "id": "amc",
+      "terme": "AMC",
+      "forme": "assurance maladie complémentaire",
+      "categorie": "sigle",
+      "definition": "Prise en charge des soins par les organismes complémentaires, en plus de l’assurance maladie obligatoire.",
+      "origine": "site",
+      "renvois": [
+        "#organisme-complementaire"
+      ]
+    },
+    {
+      "id": "ame",
+      "terme": "AME",
+      "forme": "aide médicale de l’État",
+      "categorie": "sigle",
+      "definition": "Prise en charge par l’État des soins des personnes étrangères résidant en France sans titre de séjour, sous condition de ressources.",
+      "origine": "site"
+    },
+    {
+      "id": "amexa",
+      "terme": "AMEXA",
+      "forme": "assurance maladie des exploitants agricoles",
+      "categorie": "sigle",
+      "definition": "Régime d’assurance maladie des non-salariés agricoles, géré par la MSA.",
+      "origine": "site"
+    },
+    {
+      "id": "amo",
+      "terme": "AMO",
+      "forme": "assurance maladie obligatoire",
+      "categorie": "sigle",
+      "definition": "Remboursement des soins par les régimes de base de la Sécurité sociale.",
+      "origine": "site"
+    },
+    {
+      "id": "anap",
+      "terme": "ANAP",
+      "forme": "Agence nationale de la performance sanitaire et médico-sociale",
+      "categorie": "sigle",
+      "definition": "Agence publique qui appuie les établissements de santé et médico-sociaux dans leur organisation.",
+      "origine": "site"
+    },
+    {
+      "id": "ansm",
+      "terme": "ANSM",
+      "forme": "Agence nationale de sécurité du médicament et des produits de santé",
+      "categorie": "sigle",
+      "definition": "Agence de l’État chargée de la sécurité des médicaments et des produits de santé.",
+      "origine": "site"
+    },
+    {
+      "id": "ap-hm",
+      "terme": "AP-HM",
+      "forme": "Assistance publique – Hôpitaux de Marseille",
+      "categorie": "sigle",
+      "definition": "Centre hospitalier universitaire de Marseille.",
+      "origine": "site"
+    },
+    {
+      "id": "ap-hp",
+      "terme": "AP-HP",
+      "forme": "Assistance publique – Hôpitaux de Paris",
+      "categorie": "sigle",
+      "definition": "Centre hospitalier universitaire de Paris et de sa région.",
+      "origine": "site"
+    },
+    {
+      "id": "ars",
+      "terme": "ARS",
+      "forme": "agence régionale de santé",
+      "categorie": "sigle",
+      "definition": "Service de l’État en région qui organise l’offre de soins et attribue notamment le fonds d’intervention régional.",
+      "origine": "site",
+      "renvois": [
+        "#fir"
+      ]
+    },
+    {
+      "id": "at-mp",
+      "terme": "AT-MP",
+      "forme": "accidents du travail et maladies professionnelles",
+      "categorie": "sigle",
+      "definition": "Branche de la Sécurité sociale qui prend en charge les soins et indemnise les victimes d’accidents du travail et de maladies professionnelles.",
+      "origine": "site",
+      "renvois": [
+        "guide.html#niveaux-financeurs"
+      ],
+      "variantes": [
+        "ATMP"
+      ]
+    },
+    {
+      "id": "atih",
+      "terme": "ATIH",
+      "forme": "Agence technique de l’information sur l’hospitalisation",
+      "categorie": "sigle",
+      "definition": "Agence publique qui recueille l’activité et les comptes des établissements de santé.",
+      "origine": "site"
+    },
+    {
+      "id": "caf",
+      "terme": "CAF",
+      "forme": "coût, assurance et fret",
+      "categorie": "sigle",
+      "definition": "Valeur d’une importation à la frontière, transport et assurance compris (commerce extérieur).",
+      "origine": "site",
+      "renvois": [
+        "#importations"
+      ]
+    },
+    {
+      "id": "canssm",
+      "terme": "CANSSM",
+      "forme": "Caisse autonome nationale de la sécurité sociale dans les mines",
+      "categorie": "sigle",
+      "definition": "Caisse du régime spécial de sécurité sociale des mines.",
+      "origine": "site"
+    },
+    {
+      "id": "carcdsf",
+      "terme": "CARCDSF",
+      "forme": "Caisse autonome de retraite des chirurgiens-dentistes et des sages-femmes",
+      "categorie": "sigle",
+      "definition": "Caisse de retraite des chirurgiens-dentistes et des sages-femmes libéraux.",
+      "origine": "site"
+    },
+    {
+      "id": "carmf",
+      "terme": "CARMF",
+      "forme": "Caisse autonome de retraite des médecins de France",
+      "categorie": "sigle",
+      "definition": "Caisse de retraite des médecins libéraux.",
+      "origine": "site"
+    },
+    {
+      "id": "carpimko",
+      "terme": "CARPIMKO",
+      "forme": "Caisse autonome de retraite et de prévoyance des auxiliaires médicaux",
+      "categorie": "sigle",
+      "definition": "Caisse de retraite des infirmiers, masseurs-kinésithérapeutes, pédicures-podologues, orthophonistes et orthoptistes libéraux.",
+      "origine": "site"
+    },
+    {
+      "id": "cavimac",
+      "terme": "CAVIMAC",
+      "forme": "Caisse d’assurance vieillesse, invalidité et maladie des cultes",
+      "categorie": "sigle",
+      "definition": "Caisse du régime de sécurité sociale des ministres des cultes.",
+      "origine": "site"
+    },
+    {
+      "id": "ccam",
+      "terme": "CCAM",
+      "forme": "classification commune des actes médicaux",
+      "categorie": "sigle",
+      "definition": "Liste des actes techniques des médecins et leur tarif.",
+      "origine": "site",
+      "renvois": [
+        "#tarif-conventionnel"
+      ]
+    },
+    {
+      "id": "ccmsa",
+      "terme": "CCMSA",
+      "forme": "Caisse centrale de la Mutualité sociale agricole",
+      "categorie": "sigle",
+      "definition": "Tête de réseau de la Mutualité sociale agricole.",
+      "origine": "site",
+      "renvois": [
+        "#msa"
+      ]
+    },
+    {
+      "id": "ccss",
+      "terme": "CCSS",
+      "forme": "Commission des comptes de la sécurité sociale",
+      "categorie": "sigle",
+      "definition": "Commission qui examine les comptes de la Sécurité sociale ; ses rapports donnent le constat de l’ONDAM.",
+      "origine": "site",
+      "renvois": [
+        "#ondam"
+      ]
+    },
+    {
+      "id": "cds",
+      "terme": "CDS",
+      "forme": "centre de santé",
+      "categorie": "sigle",
+      "definition": "Structure de soins de ville où les professionnels sont salariés.",
+      "origine": "site",
+      "renvois": [
+        "guide.html#exercice-coordonne"
+      ]
+    },
+    {
+      "id": "cese",
+      "terme": "CESE",
+      "forme": "Conseil économique, social et environnemental",
+      "categorie": "sigle",
+      "definition": "Assemblée consultative de la République.",
+      "origine": "site"
+    },
+    {
+      "id": "ch",
+      "terme": "CH",
+      "forme": "centre hospitalier",
+      "categorie": "sigle",
+      "definition": "Hôpital public qui n’a pas le statut de centre hospitalier régional.",
+      "citation": {
+        "texte": "les autres hôpitaux qui n’ont pas le statut de CHR (ni donc de CHU) sont dénommés simplement centres hospitaliers (CH).",
+        "source": "drees_es2026_a02",
+        "page": "annexe 2, p. 1 du PDF"
+      },
+      "origine": "citation"
+    },
+    {
+      "id": "chr",
+      "terme": "CHR",
+      "forme": "centre hospitalier régional",
+      "categorie": "sigle",
+      "definition": "Hôpital public à vocation régionale, inscrit sur une liste établie par décret.",
+      "citation": {
+        "texte": "les centres hospitaliers, qui ont une vocation régionale liée à leur haute spécialisation et qui figurent sur une liste établie par décret, sont dénommés centres hospitaliers régionaux (CHR). Ils assurent également les soins courants à la population proche (article L. 6141-2 du CSP)",
+        "source": "drees_es2026_a02",
+        "page": "annexe 2, p. 1 du PDF"
+      },
+      "origine": "citation"
+    },
+    {
+      "id": "chu",
+      "terme": "CHU",
+      "forme": "centre hospitalier universitaire",
+      "categorie": "sigle",
+      "definition": "Centre hospitalier régional lié par convention à une université.",
+      "citation": {
+        "texte": "lorsque les CHR ont passé une convention avec une université comportant une ou plusieurs unités de formation et de recherche (UFR) médicales, pharmaceutiques ou odontologiques, ils sont dénommés centres hospitaliers universitaires (CHU).",
+        "source": "drees_es2026_a02",
+        "page": "annexe 2, p. 1 du PDF"
+      },
+      "origine": "citation"
+    },
+    {
+      "id": "clcc",
+      "terme": "CLCC",
+      "forme": "centre de lutte contre le cancer",
+      "categorie": "sigle",
+      "definition": "Établissement privé à but non lucratif spécialisé en cancérologie, compté parmi les ESPIC.",
+      "origine": "site",
+      "renvois": [
+        "#espic"
+      ]
+    },
+    {
+      "id": "cnieg",
+      "terme": "CNIEG",
+      "forme": "Caisse nationale des industries électriques et gazières",
+      "categorie": "sigle",
+      "definition": "Caisse du régime spécial des industries électriques et gazières.",
+      "origine": "site"
+    },
+    {
+      "id": "cnmss",
+      "terme": "CNMSS",
+      "forme": "Caisse nationale militaire de sécurité sociale",
+      "categorie": "sigle",
+      "definition": "Caisse de sécurité sociale des militaires.",
+      "origine": "site"
+    },
+    {
+      "id": "cnracl",
+      "terme": "CNRACL",
+      "forme": "Caisse nationale de retraites des agents des collectivités locales",
+      "categorie": "sigle",
+      "definition": "Caisse de retraite des agents des collectivités locales et des hôpitaux publics.",
+      "origine": "site"
+    },
+    {
+      "id": "cnsa",
+      "terme": "CNSA",
+      "forme": "Caisse nationale de solidarité pour l’autonomie",
+      "categorie": "sigle",
+      "definition": "Caisse qui gère la branche autonomie de la Sécurité sociale.",
+      "origine": "site"
+    },
+    {
+      "id": "cofog",
+      "terme": "COFOG",
+      "forme": "classification des fonctions des administrations publiques",
+      "categorie": "sigle",
+      "definition": "Nomenclature internationale qui range les dépenses publiques par fonction, dont la santé.",
+      "origine": "site"
+    },
+    {
+      "id": "cpam",
+      "terme": "CPAM",
+      "forme": "caisse primaire d’assurance maladie",
+      "categorie": "sigle",
+      "definition": "Caisse locale du régime général d’assurance maladie.",
+      "origine": "site"
+    },
+    {
+      "id": "cprp",
+      "terme": "CPRP SNCF",
+      "forme": "Caisse de prévoyance et de retraite du personnel de la SNCF",
+      "categorie": "sigle",
+      "definition": "Caisse du régime spécial des cheminots.",
+      "origine": "site",
+      "variantes": [
+        "CPRP",
+        "SNCF"
+      ]
+    },
+    {
+      "id": "cpts",
+      "terme": "CPTS",
+      "forme": "communauté professionnelle territoriale de santé",
+      "categorie": "sigle",
+      "definition": "Organisation des professionnels de santé d’un territoire pour coordonner les soins.",
+      "origine": "site",
+      "renvois": [
+        "guide.html#exercice-coordonne"
+      ]
+    },
+    {
+      "id": "crpcen",
+      "terme": "CRPCEN",
+      "forme": "Caisse de retraite et de prévoyance des clercs et employés de notaires",
+      "categorie": "sigle",
+      "definition": "Caisse du régime spécial des clercs et employés de notaires.",
+      "origine": "site"
+    },
+    {
+      "id": "csbm",
+      "terme": "CSBM",
+      "forme": "consommation de soins et de biens médicaux",
+      "categorie": "sigle",
+      "definition": "Agrégat des comptes de la santé : soins et biens médicaux consommés dans l’année, quel que soit leur financeur.",
+      "developpee": "Construction française, la CSBM est une composante de la DCSi.",
+      "citation": {
+        "texte": "Les CNS produisent deux agrégats principaux : la consommation de soins et biens médicaux (CSBM) et la dépense courante de santé au sens international (DCSi) comprenant la CSBM, les dépenses de gestion du système de santé, de prévention et de soins de longue durée. SHA définit précisément la DCSi, dont la CSBM est une composante mais cette dernière est une construction française (dont la définition n’est pas encadrée par le SHA).",
+        "source": "drees_cns2026_panorama",
+        "page": "annexe 1, p. 212 du PDF"
+      },
+      "origine": "citation",
+      "renvois": [
+        "lisez-moi.html#quatre-perimetres",
+        "guide.html#perimetre"
+      ]
+    },
+    {
+      "id": "csg",
+      "terme": "CSG",
+      "forme": "contribution sociale généralisée",
+      "categorie": "sigle",
+      "definition": "Prélèvement sur les revenus qui finance la Sécurité sociale.",
+      "origine": "site"
+    },
+    {
+      "id": "dcsi",
+      "terme": "DCSi",
+      "forme": "dépense courante de santé au sens international",
+      "categorie": "sigle",
+      "definition": "Agrégat des comptes de la santé défini au niveau international : la CSBM, plus la gestion du système de santé, la prévention et les soins de longue durée.",
+      "citation": {
+        "texte": "la dépense courante de santé au sens international (DCSi) comprenant la CSBM, les dépenses de gestion du système de santé, de prévention et de soins de longue durée. SHA définit précisément la DCSi",
+        "source": "drees_cns2026_panorama",
+        "page": "annexe 1, p. 212 du PDF"
+      },
+      "origine": "citation",
+      "renvois": [
+        "lisez-moi.html#quatre-perimetres",
+        "guide.html#perimetre"
+      ]
+    },
+    {
+      "id": "dgfip",
+      "terme": "DGFiP",
+      "forme": "Direction générale des finances publiques",
+      "categorie": "sigle",
+      "definition": "Administration des impôts et de la comptabilité publique.",
+      "origine": "site"
+    },
+    {
+      "id": "dm",
+      "terme": "DM",
+      "forme": "dispositifs médicaux",
+      "categorie": "sigle",
+      "definition": "Produits de santé autres que les médicaments : optique, audioprothèses, matériel, pansements…",
+      "origine": "site"
+    },
+    {
+      "id": "drees",
+      "terme": "DREES",
+      "forme": "Direction de la recherche, des études, de l’évaluation et des statistiques",
+      "categorie": "sigle",
+      "definition": "Service statistique des ministères sociaux, qui produit les comptes de la santé.",
+      "origine": "site",
+      "renvois": [
+        "sources-et-methodes.html#sources"
+      ]
+    },
+    {
+      "id": "ehpad",
+      "terme": "EHPAD",
+      "forme": "établissement d’hébergement pour personnes âgées dépendantes",
+      "categorie": "sigle",
+      "definition": "Maison de retraite médicalisée.",
+      "origine": "site"
+    },
+    {
+      "id": "enim",
+      "terme": "ENIM",
+      "forme": "Établissement national des invalides de la marine",
+      "categorie": "sigle",
+      "definition": "Régime spécial de sécurité sociale des marins.",
+      "origine": "site"
+    },
+    {
+      "id": "espic",
+      "terme": "ESPIC",
+      "forme": "établissement de santé privé d’intérêt collectif",
+      "categorie": "sigle",
+      "definition": "Établissement de santé privé à but non lucratif qui a choisi le service public hospitalier.",
+      "citation": {
+        "texte": "au sein des établissements de santé privés à but non lucratif, ceux ayant fait le choix du service public hospitalier. Ces derniers sont désormais qualifiés d’établissements de santé privés d’intérêt collectif (Espic).",
+        "source": "drees_es2026_a02",
+        "page": "annexe 2, p. 1 du PDF"
+      },
+      "origine": "citation"
+    },
+    {
+      "id": "fab",
+      "terme": "FAB",
+      "forme": "franco à bord",
+      "categorie": "sigle",
+      "definition": "Valeur d’une exportation au départ, sans transport ni assurance (commerce extérieur).",
+      "origine": "site",
+      "renvois": [
+        "#importations"
+      ]
+    },
+    {
+      "id": "fir",
+      "terme": "FIR",
+      "forme": "fonds d’intervention régional",
+      "categorie": "sigle",
+      "definition": "Enveloppe de l’ONDAM confiée aux agences régionales de santé.",
+      "origine": "site",
+      "renvois": [
+        "#ondam"
+      ]
+    },
+    {
+      "id": "fiva",
+      "terme": "FIVA",
+      "forme": "Fonds d’indemnisation des victimes de l’amiante",
+      "categorie": "sigle",
+      "definition": "Fonds qui indemnise les victimes de l’amiante.",
+      "origine": "site"
+    },
+    {
+      "id": "fspoeie",
+      "terme": "FSPOEIE",
+      "forme": "Fonds spécial des pensions des ouvriers des établissements industriels de l’État",
+      "categorie": "sigle",
+      "definition": "Régime spécial des ouvriers des établissements industriels de l’État.",
+      "origine": "site"
+    },
+    {
+      "id": "ghs",
+      "terme": "GHS",
+      "forme": "groupe homogène de séjours",
+      "categorie": "sigle",
+      "definition": "Tarif d’un séjour hospitalier dans la tarification à l’activité.",
+      "origine": "site",
+      "renvois": [
+        "#tarification-a-l-activite"
+      ]
+    },
+    {
+      "id": "had",
+      "terme": "HAD",
+      "forme": "hospitalisation à domicile",
+      "categorie": "sigle",
+      "definition": "Hospitalisation dont les soins sont donnés au domicile du patient.",
+      "origine": "site"
+    },
+    {
+      "id": "has",
+      "terme": "HAS",
+      "forme": "Haute Autorité de santé",
+      "categorie": "sigle",
+      "definition": "Autorité publique indépendante qui évalue les soins, les produits de santé et la qualité des établissements.",
+      "origine": "site"
+    },
+    {
+      "id": "hcaam",
+      "terme": "HCAAM",
+      "forme": "Haut Conseil pour l’avenir de l’assurance maladie",
+      "categorie": "sigle",
+      "definition": "Instance de réflexion placée auprès du Premier ministre sur l’assurance maladie.",
+      "origine": "site"
+    },
+    {
+      "id": "hcl",
+      "terme": "HCL",
+      "forme": "Hospices civils de Lyon",
+      "categorie": "sigle",
+      "definition": "Centre hospitalier universitaire de Lyon.",
+      "origine": "site"
+    },
+    {
+      "id": "ide",
+      "terme": "IDE",
+      "forme": "infirmier diplômé d’État",
+      "categorie": "sigle",
+      "definition": "Infirmier ou infirmière titulaire du diplôme d’État.",
+      "origine": "site"
+    },
+    {
+      "id": "ieg",
+      "terme": "IEG",
+      "forme": "industries électriques et gazières",
+      "categorie": "sigle",
+      "definition": "Secteur des entreprises de l’électricité et du gaz, doté d’un régime spécial.",
+      "origine": "site",
+      "renvois": [
+        "#cnieg"
+      ]
+    },
+    {
+      "id": "ifaq",
+      "terme": "IFAQ",
+      "forme": "incitation financière à l’amélioration de la qualité",
+      "categorie": "sigle",
+      "definition": "Dotation versée aux établissements de santé selon des indicateurs de qualité.",
+      "origine": "site"
+    },
+    {
+      "id": "ifrs",
+      "terme": "IFRS",
+      "forme": "normes internationales d’information financière",
+      "categorie": "sigle",
+      "definition": "Normes comptables internationales des comptes consolidés des groupes.",
+      "origine": "site"
+    },
+    {
+      "id": "igas",
+      "terme": "IGAS",
+      "forme": "Inspection générale des affaires sociales",
+      "categorie": "sigle",
+      "definition": "Corps d’inspection et de contrôle des ministères sociaux.",
+      "origine": "site"
+    },
+    {
+      "id": "igf",
+      "terme": "IGF",
+      "forme": "Inspection générale des finances",
+      "categorie": "sigle",
+      "definition": "Corps d’inspection et de contrôle des ministères économiques et financiers.",
+      "origine": "site"
+    },
+    {
+      "id": "ij",
+      "terme": "IJ",
+      "forme": "indemnités journalières",
+      "categorie": "sigle",
+      "definition": "Sommes versées pour compenser la perte de revenu pendant un arrêt de travail.",
+      "origine": "site",
+      "renvois": [
+        "#prestations-en-especes"
+      ]
+    },
+    {
+      "id": "insee",
+      "terme": "Insee",
+      "forme": "Institut national de la statistique et des études économiques",
+      "categorie": "sigle",
+      "definition": "Institut public de la statistique ; le site lui emprunte le PIB, la population et l’indice des prix.",
+      "origine": "site",
+      "variantes": [
+        "INSEE"
+      ]
+    },
+    {
+      "id": "ipc",
+      "terme": "IPC",
+      "forme": "indice des prix à la consommation",
+      "categorie": "sigle",
+      "definition": "Indice de l’Insee qui mesure l’évolution des prix des biens et services consommés par les ménages.",
+      "origine": "site",
+      "renvois": [
+        "#repere-d-inflation",
+        "limites.html#limite-mise-en-perspective"
+      ]
+    },
+    {
+      "id": "lfss",
+      "terme": "LFSS",
+      "forme": "loi de financement de la sécurité sociale",
+      "categorie": "sigle",
+      "definition": "Loi votée chaque année qui fixe notamment l’ONDAM.",
+      "origine": "site",
+      "renvois": [
+        "#ondam",
+        "#objectif-vote"
+      ]
+    },
+    {
+      "id": "mco",
+      "terme": "MCO",
+      "forme": "médecine, chirurgie, obstétrique",
+      "categorie": "sigle",
+      "definition": "Activité de soins aigus des hôpitaux et cliniques.",
+      "origine": "site"
+    },
+    {
+      "id": "mep",
+      "terme": "MEP",
+      "forme": "médecins à expertise particulière",
+      "categorie": "sigle",
+      "definition": "Médecins dont l’activité est centrée sur une pratique particulière (homéopathie, acupuncture, angiologie…), comptés à part dans les statistiques.",
+      "origine": "site",
+      "developpee": "Dénomination de la DREES et de l’Assurance Maladie ; on disait auparavant « médecins à exercice particulier »."
+    },
+    {
+      "id": "merri",
+      "terme": "MERRI",
+      "forme": "missions d’enseignement, de recherche, de référence et d’innovation",
+      "categorie": "sigle",
+      "definition": "Dotations des hôpitaux pour l’enseignement, la recherche, le recours et l’innovation.",
+      "origine": "site",
+      "renvois": [
+        "#migac",
+        "guide.html#remunerations"
+      ]
+    },
+    {
+      "id": "mg",
+      "terme": "MG",
+      "forme": "médecine générale",
+      "categorie": "sigle",
+      "definition": "Spécialité de médecine générale.",
+      "origine": "site"
+    },
+    {
+      "id": "mgen",
+      "terme": "MGEN",
+      "forme": "Mutuelle générale de l’Éducation nationale",
+      "categorie": "sigle",
+      "definition": "Mutuelle des personnels de l’Éducation nationale et d’autres agents publics.",
+      "origine": "site"
+    },
+    {
+      "id": "mig",
+      "terme": "MIG",
+      "forme": "missions d’intérêt général",
+      "categorie": "sigle",
+      "definition": "Missions des établissements de santé financées par dotation plutôt qu’à l’activité.",
+      "origine": "site",
+      "renvois": [
+        "#migac"
+      ]
+    },
+    {
+      "id": "migac",
+      "terme": "MIGAC",
+      "forme": "missions d’intérêt général et d’aide à la contractualisation",
+      "categorie": "sigle",
+      "definition": "Dotations des établissements de santé pour des missions d’intérêt général et des contrats avec l’agence régionale de santé.",
+      "origine": "site",
+      "renvois": [
+        "guide.html#remunerations"
+      ]
+    },
+    {
+      "id": "mk",
+      "terme": "MK",
+      "forme": "masseur-kinésithérapeute",
+      "categorie": "sigle",
+      "definition": "Masseur-kinésithérapeute.",
+      "origine": "site"
+    },
+    {
+      "id": "msa",
+      "terme": "MSA",
+      "forme": "Mutualité sociale agricole",
+      "categorie": "sigle",
+      "definition": "Organisme qui gère la sécurité sociale des agriculteurs et des salariés agricoles.",
+      "origine": "site"
+    },
+    {
+      "id": "msp",
+      "terme": "MSP",
+      "forme": "maison de santé pluriprofessionnelle",
+      "categorie": "sigle",
+      "definition": "Lieu d’exercice commun de professionnels libéraux de plusieurs professions.",
+      "origine": "site",
+      "renvois": [
+        "guide.html#exercice-coordonne"
+      ]
+    },
+    {
+      "id": "ngap",
+      "terme": "NGAP",
+      "forme": "nomenclature générale des actes professionnels",
+      "categorie": "sigle",
+      "definition": "Liste des actes cliniques et paramédicaux et de leur cotation en lettres clés.",
+      "origine": "site",
+      "renvois": [
+        "#tarif-conventionnel"
+      ]
+    },
+    {
+      "id": "oc",
+      "terme": "OC",
+      "forme": "organismes complémentaires",
+      "categorie": "sigle",
+      "origine": "renvoi",
+      "voir": "organisme-complementaire"
+    },
+    {
+      "id": "ocde",
+      "terme": "OCDE",
+      "forme": "Organisation de coopération et de développement économiques",
+      "categorie": "sigle",
+      "definition": "Organisation internationale qui publie, avec Eurostat et l’OMS, les comptes de la santé des pays.",
+      "origine": "site"
+    },
+    {
+      "id": "oms",
+      "terme": "OMS",
+      "forme": "Organisation mondiale de la santé",
+      "categorie": "sigle",
+      "definition": "Agence des Nations unies chargée de la santé.",
+      "origine": "site"
+    },
+    {
+      "id": "ondam",
+      "terme": "ONDAM",
+      "forme": "objectif national de dépenses d’assurance maladie",
+      "categorie": "sigle",
+      "definition": "Objectif de dépenses des régimes obligatoires de base, voté chaque année par le Parlement dans la loi de financement de la sécurité sociale.",
+      "citation": {
+        "texte": "L’Objectif national de dépenses d’Assurance maladie ou Ondam, dont le périmètre est défini dans les annexes des Lois de Financement de la Sécurité Sociale (LFSS) est à la fois un agrégat comptable et un outil de pilotage des dépenses de sécurité sociale. Chaque année, son montant fait l’objet d’un vote au Parlement dans le cadre de la LFSS.",
+        "source": "drees_cns2026_panorama",
+        "page": "annexe 1, p. 212 du PDF"
+      },
+      "origine": "citation",
+      "renvois": [
+        "lisez-moi.html#quatre-perimetres",
+        "guide.html#perimetre",
+        "#objectif-vote",
+        "#sous-objectif"
+      ]
+    },
+    {
+      "id": "optam",
+      "terme": "Optam",
+      "forme": "option de pratique tarifaire maîtrisée",
+      "categorie": "sigle",
+      "definition": "Option ouverte aux médecins de secteur 2 : ils s’engagent à limiter leurs dépassements ; en contrepartie, leurs patients sont remboursés sur la base des tarifs du secteur 1 et le médecin perçoit une prime.",
+      "origine": "auteur",
+      "renvois": [
+        "guide.html#secteurs",
+        "#secteur-2"
+      ]
+    },
+    {
+      "id": "orl",
+      "terme": "ORL",
+      "forme": "oto-rhino-laryngologie",
+      "categorie": "sigle",
+      "definition": "Spécialité médicale de l’oreille, du nez et de la gorge.",
+      "origine": "site"
+    },
+    {
+      "id": "pdsa",
+      "terme": "PDSA",
+      "forme": "permanence des soins ambulatoires",
+      "categorie": "sigle",
+      "definition": "Organisation des gardes de médecine de ville le soir, la nuit et le week-end.",
+      "origine": "site"
+    },
+    {
+      "id": "pib",
+      "terme": "PIB",
+      "forme": "produit intérieur brut",
+      "categorie": "sigle",
+      "definition": "Valeur de la production de l’économie dans l’année, mesurée par l’Insee ; le site s’en sert pour rapporter une dépense à la richesse nationale.",
+      "origine": "site",
+      "renvois": [
+        "guide.html#perspective"
+      ]
+    },
+    {
+      "id": "plfss",
+      "terme": "PLFSS",
+      "forme": "projet de loi de financement de la sécurité sociale",
+      "categorie": "sigle",
+      "definition": "Projet de loi de financement de la sécurité sociale, avec ses annexes, avant son vote.",
+      "origine": "site",
+      "renvois": [
+        "#lfss"
+      ]
+    },
+    {
+      "id": "puma",
+      "terme": "PUMa",
+      "forme": "protection universelle maladie",
+      "categorie": "sigle",
+      "definition": "Droit de toute personne qui travaille ou réside en France de façon stable et régulière à la prise en charge de ses frais de santé.",
+      "origine": "auteur",
+      "renvois": [
+        "guide.html#niveaux-financeurs"
+      ],
+      "variantes": [
+        "PUMA"
+      ]
+    },
+    {
+      "id": "ratp",
+      "terme": "RATP",
+      "forme": "Régie autonome des transports parisiens",
+      "categorie": "sigle",
+      "definition": "Entreprise de transport public dotée d’un régime spécial de sécurité sociale.",
+      "origine": "site"
+    },
+    {
+      "id": "rosp",
+      "terme": "ROSP",
+      "forme": "rémunération sur objectifs de santé publique",
+      "categorie": "sigle",
+      "definition": "Prime versée aux médecins selon des indicateurs de prévention, de suivi et d’efficience.",
+      "origine": "site",
+      "renvois": [
+        "guide.html#remunerations"
+      ]
+    },
+    {
+      "id": "rpps",
+      "terme": "RPPS",
+      "forme": "répertoire partagé des professionnels de santé",
+      "categorie": "sigle",
+      "definition": "Répertoire national des professionnels de santé, qui sert à compter les praticiens.",
+      "origine": "site"
+    },
+    {
+      "id": "rse",
+      "terme": "RSE",
+      "forme": "responsabilité sociétale des entreprises",
+      "categorie": "sigle",
+      "definition": "Démarche d’une entreprise envers ses parties prenantes et l’environnement ; ses rapports publics portent ce nom.",
+      "origine": "site"
+    },
+    {
+      "id": "sae",
+      "terme": "SAE",
+      "forme": "statistique annuelle des établissements de santé",
+      "categorie": "sigle",
+      "definition": "Enquête annuelle de la DREES auprès de tous les établissements de santé.",
+      "origine": "site"
+    },
+    {
+      "id": "sas",
+      "terme": "SAS",
+      "forme": "service d’accès aux soins",
+      "categorie": "sigle",
+      "definition": "Service qui oriente les patients vers un médecin de ville ou les urgences, selon le besoin.",
+      "origine": "site"
+    },
+    {
+      "id": "sfcr",
+      "terme": "SFCR",
+      "forme": "rapport sur la solvabilité et la situation financière",
+      "categorie": "sigle",
+      "definition": "Rapport public annuel d’un assureur ou d’une mutuelle sur sa solvabilité et sa situation financière.",
+      "origine": "site"
+    },
+    {
+      "id": "sha",
+      "terme": "SHA",
+      "forme": "système international des comptes de la santé (System of Health Accounts)",
+      "categorie": "sigle",
+      "definition": "Cadre international des comptes de la santé (Eurostat, OCDE, OMS), qui définit la DCSi.",
+      "origine": "site",
+      "renvois": [
+        "#dcsi"
+      ]
+    },
+    {
+      "id": "sisa",
+      "terme": "SISA",
+      "forme": "société interprofessionnelle de soins ambulatoires",
+      "categorie": "sigle",
+      "definition": "Forme de société qui permet aux professionnels d’une maison de santé de recevoir et partager des rémunérations collectives.",
+      "origine": "site",
+      "renvois": [
+        "#msp"
+      ]
+    },
+    {
+      "id": "sld",
+      "terme": "SLD",
+      "forme": "soins de longue durée",
+      "categorie": "sigle",
+      "origine": "renvoi",
+      "voir": "soins-de-longue-duree"
+    },
+    {
+      "id": "smr",
+      "terme": "SMR",
+      "forme": "soins médicaux et de réadaptation",
+      "categorie": "sigle",
+      "definition": "Soins de rééducation et de réadaptation après une maladie ou une intervention ; nouveau nom des SSR.",
+      "origine": "site",
+      "renvois": [
+        "#ssr"
+      ]
+    },
+    {
+      "id": "snds",
+      "terme": "SNDS",
+      "forme": "système national des données de santé",
+      "categorie": "sigle",
+      "definition": "Base nationale qui réunit les remboursements de l’assurance maladie, tous régimes, et les séjours hospitaliers.",
+      "origine": "site"
+    },
+    {
+      "id": "ssr",
+      "terme": "SSR",
+      "forme": "soins de suite et de réadaptation",
+      "categorie": "sigle",
+      "definition": "Ancien nom des soins médicaux et de réadaptation.",
+      "origine": "site",
+      "renvois": [
+        "#smr"
+      ]
+    },
+    {
+      "id": "ue",
+      "terme": "UE",
+      "forme": "Union européenne",
+      "categorie": "sigle",
+      "definition": "Union européenne.",
+      "origine": "site"
+    },
+    {
+      "id": "ugap",
+      "terme": "UGAP",
+      "forme": "Union des groupements d’achats publics",
+      "categorie": "sigle",
+      "definition": "Centrale d’achat public.",
+      "origine": "site"
+    },
+    {
+      "id": "urssaf",
+      "terme": "URSSAF",
+      "forme": "union de recouvrement des cotisations de sécurité sociale et d’allocations familiales",
+      "categorie": "sigle",
+      "definition": "Organisme qui recouvre les cotisations et contributions sociales.",
+      "origine": "site"
+    },
+    {
+      "id": "vih",
+      "terme": "VIH",
+      "forme": "virus de l’immunodéficience humaine",
+      "categorie": "sigle",
+      "definition": "Virus responsable du sida.",
+      "origine": "site"
+    },
+    {
+      "id": "vsl",
+      "terme": "VSL",
+      "forme": "véhicule sanitaire léger",
+      "categorie": "sigle",
+      "definition": "Voiture conduite par un ambulancier pour transporter un patient assis.",
+      "origine": "site"
+    },
+    {
+      "id": "open-damir",
+      "terme": "Open DAMIR",
+      "forme": "dépenses d’assurance maladie interrégimes, en données ouvertes",
+      "categorie": "sigle",
+      "definition": "Base ouverte des remboursements de l’assurance maladie, tous régimes, mois par mois, par profession et par nature de prestation.",
+      "origine": "site",
+      "renvois": [
+        "guide.html#secteurs"
+      ],
+      "variantes": [
+        "DAMIR"
+      ]
+    },
+    {
+      "id": "assurance-maladie",
+      "terme": "Assurance Maladie, assurance maladie",
+      "categorie": "financement",
+      "definition": "Avec des majuscules, l’Assurance Maladie désigne l’organisme du régime général : la caisse nationale et son réseau de caisses primaires (CPAM), qui remboursent les soins et négocient les conventions avec les professionnels. Sans majuscules, l’assurance maladie désigne la branche maladie de la Sécurité sociale dans son ensemble, tous régimes confondus.",
+      "origine": "auteur",
+      "renvois": [
+        "#cpam",
+        "#amo"
+      ],
+      "variantes": [
+        "CNAM",
+        "CNAM-Maladie"
+      ]
+    },
+    {
+      "id": "reste-a-charge",
+      "terme": "reste à charge",
+      "categorie": "financement",
+      "definition": "Part de la dépense de santé payée directement par les ménages, après les remboursements de l’assurance maladie obligatoire et des complémentaires.",
+      "origine": "site",
+      "renvois": [
+        "guide.html#perimetre"
+      ]
+    },
+    {
+      "id": "depassement-d-honoraires",
+      "terme": "dépassement d’honoraires",
+      "categorie": "financement",
+      "definition": "Part des honoraires au-delà du tarif conventionnel, que l’assurance maladie obligatoire ne rembourse pas.",
+      "origine": "site",
+      "renvois": [
+        "#secteur-2",
+        "guide.html#secteurs"
+      ]
+    },
+    {
+      "id": "secteur-1",
+      "terme": "secteur 1",
+      "categorie": "financement",
+      "definition": "Médecins conventionnés qui appliquent les tarifs de la convention, sauf exceptions encadrées.",
+      "origine": "site",
+      "renvois": [
+        "guide.html#secteurs"
+      ]
+    },
+    {
+      "id": "secteur-2",
+      "terme": "secteur 2",
+      "categorie": "financement",
+      "definition": "Médecins conventionnés autorisés à pratiquer des dépassements d’honoraires.",
+      "origine": "site",
+      "renvois": [
+        "#optam",
+        "guide.html#secteurs"
+      ]
+    },
+    {
+      "id": "secteur-3",
+      "terme": "secteur 3",
+      "categorie": "financement",
+      "definition": "Médecins non conventionnés, aux honoraires libres, remboursés sur la base d’un tarif d’autorité très faible.",
+      "origine": "site",
+      "renvois": [
+        "guide.html#secteurs"
+      ]
+    },
+    {
+      "id": "ticket-moderateur",
+      "terme": "ticket modérateur",
+      "categorie": "financement",
+      "definition": "Part du tarif conventionnel qui reste à la charge du patient ou de sa complémentaire après le remboursement de l’assurance maladie obligatoire.",
+      "origine": "site"
+    },
+    {
+      "id": "forfait",
+      "terme": "forfait",
+      "categorie": "financement",
+      "definition": "Rémunération d’un montant fixé à l’avance, versée pour une période, un patient suivi ou une mission plutôt qu’à l’acte.",
+      "origine": "site",
+      "renvois": [
+        "#modes-de-remuneration"
+      ]
+    },
+    {
+      "id": "tarif-conventionnel",
+      "terme": "tarif conventionnel",
+      "categorie": "financement",
+      "definition": "Prix d’un acte fixé par la convention entre l’Assurance Maladie et une profession, qui sert de base au remboursement.",
+      "origine": "site",
+      "renvois": [
+        "#revalorisation-tarifaire"
+      ]
+    },
+    {
+      "id": "revalorisation-tarifaire",
+      "terme": "revalorisation tarifaire",
+      "categorie": "financement",
+      "definition": "Hausse d’un tarif conventionnel décidée par une convention, un avenant ou un règlement arbitral ; le site en donne la date d’effet, l’ancien et le nouveau tarif.",
+      "origine": "site",
+      "renvois": [
+        "guide.html#evolution",
+        "limites.html#limite-revalorisations-tarifaires"
+      ]
+    },
+    {
+      "id": "tarification-a-l-activite",
+      "terme": "tarification à l’activité",
+      "categorie": "financement",
+      "definition": "Financement d’un établissement de santé selon le nombre et la nature des séjours qu’il réalise.",
+      "origine": "site",
+      "renvois": [
+        "#ghs"
+      ]
+    },
+    {
+      "id": "dotation",
+      "terme": "dotation",
+      "categorie": "financement",
+      "definition": "Somme versée à un établissement pour une mission, indépendamment du nombre de séjours.",
+      "origine": "site",
+      "renvois": [
+        "#migac"
+      ]
+    },
+    {
+      "id": "euros-courants",
+      "terme": "euros courants",
+      "categorie": "financement",
+      "definition": "Montants de chaque année exprimés en euros de cette année, sans correction de la hausse des prix.",
+      "origine": "site",
+      "renvois": [
+        "#repere-d-inflation",
+        "limites.html#limite-comparaison-d-annees"
+      ]
+    },
+    {
+      "id": "annee-provisoire",
+      "terme": "année provisoire",
+      "categorie": "financement",
+      "definition": "Dernière année des comptes de la santé, estimée sur des données partielles et révisée l’année suivante.",
+      "origine": "site",
+      "renvois": [
+        "lisez-moi.html#millesime"
+      ]
+    },
+    {
+      "id": "millesime",
+      "terme": "millésime",
+      "categorie": "financement",
+      "definition": "Édition des comptes de la santé dont viennent les chiffres ; chaque édition révise les années antérieures.",
+      "origine": "site",
+      "renvois": [
+        "lisez-moi.html#millesime",
+        "limites.html#limite-annees-et-revisions"
+      ]
+    },
+    {
+      "id": "objectif-vote",
+      "terme": "objectif voté",
+      "categorie": "financement",
+      "definition": "Montant de l’ONDAM fixé par la loi de financement de l’année.",
+      "origine": "site",
+      "renvois": [
+        "#ondam",
+        "#objectif-rectifie",
+        "#realise"
+      ]
+    },
+    {
+      "id": "objectif-rectifie",
+      "terme": "objectif rectifié",
+      "categorie": "financement",
+      "definition": "Objectif de l’année corrigé par la loi de financement suivante.",
+      "origine": "site",
+      "renvois": [
+        "#objectif-vote"
+      ]
+    },
+    {
+      "id": "realise",
+      "terme": "réalisé",
+      "categorie": "financement",
+      "definition": "Dépense constatée par la Commission des comptes de la sécurité sociale, à comparer à l’objectif voté.",
+      "origine": "site",
+      "renvois": [
+        "#objectif-vote",
+        "#ccss"
+      ]
+    },
+    {
+      "id": "sous-objectif",
+      "terme": "sous-objectif",
+      "categorie": "financement",
+      "definition": "Partie de l’ONDAM consacrée à un type de dépense : soins de ville, établissements de santé, médico-social, fonds d’intervention régional, autres prises en charge.",
+      "origine": "site",
+      "renvois": [
+        "#ondam"
+      ]
+    },
+    {
+      "id": "soins-de-longue-duree",
+      "terme": "soins de longue durée",
+      "categorie": "financement",
+      "definition": "Soins aux personnes âgées ou handicapées dépendantes, en établissement médico-social, en unité de soins de longue durée ou à domicile ; ils entrent dans la DCSi mais pas dans la CSBM (sauf les unités hospitalières de soins de longue durée).",
+      "origine": "auteur",
+      "renvois": [
+        "#dcsi",
+        "#csbm"
+      ],
+      "citation": {
+        "texte": "Les unités de soins de longue durée des hôpitaux publics et privés à but non lucratif sont prises en compte dans l’ensemble des agrégats.",
+        "source": "drees_cns2026_panorama",
+        "page": "annexe 1, p. 218 du PDF"
+      }
+    },
+    {
+      "id": "prestations-en-especes",
+      "terme": "prestations en espèces",
+      "categorie": "financement",
+      "definition": "Sommes versées aux assurés, comme les indemnités journalières, et non des soins.",
+      "origine": "site",
+      "renvois": [
+        "#ij"
+      ]
+    },
+    {
+      "id": "importations",
+      "terme": "importations",
+      "categorie": "financement",
+      "definition": "Part des achats de biens de santé produits à l’étranger ; le site en donne une estimation avec sa fourchette.",
+      "origine": "site",
+      "renvois": [
+        "guide.html#perimetre"
+      ]
+    },
+    {
+      "id": "organisme-complementaire",
+      "terme": "organisme complémentaire",
+      "categorie": "financement",
+      "definition": "Mutuelle, institution de prévoyance ou société d’assurance qui rembourse une partie des soins en plus de l’assurance maladie obligatoire.",
+      "origine": "site",
+      "renvois": [
+        "#oc",
+        "guide.html#niveaux-financeurs"
+      ]
+    },
+    {
+      "id": "regime-de-base",
+      "terme": "régime de base",
+      "categorie": "financement",
+      "definition": "Régime obligatoire de sécurité sociale auquel un assuré est rattaché : régime général, régimes agricoles, régimes spéciaux.",
+      "origine": "site",
+      "renvois": [
+        "guide.html#niveaux-financeurs"
+      ]
+    },
+    {
+      "id": "financeur",
+      "terme": "financeur",
+      "categorie": "financement",
+      "definition": "Celui qui paie la dépense : Sécurité sociale, État et collectivités, organismes complémentaires, ménages.",
+      "origine": "site",
+      "renvois": [
+        "lisez-moi.html#lire-le-diagramme"
+      ]
+    },
+    {
+      "id": "offreur-de-soins",
+      "terme": "offreur de soins",
+      "categorie": "financement",
+      "definition": "Établissement ou professionnel qui produit les soins et biens médicaux et en reçoit le paiement.",
+      "origine": "site",
+      "renvois": [
+        "lisez-moi.html#lire-le-diagramme"
+      ]
+    },
+    {
+      "id": "emploi-des-ressources",
+      "terme": "emploi des ressources",
+      "categorie": "financement",
+      "definition": "Ce que les offreurs font des sommes reçues : salaires, revenus libéraux, achats, prélèvements, investissement.",
+      "origine": "site",
+      "renvois": [
+        "limites.html#limite-emploi-des-ressources",
+        "#aval"
+      ]
+    },
+    {
+      "id": "prix-et-volume",
+      "terme": "prix et volume",
+      "categorie": "financement",
+      "definition": "Partage de l’évolution d’une dépense entre la hausse des prix et celle des quantités consommées, publié par la DREES.",
+      "origine": "site",
+      "renvois": [
+        "guide.html#evolution"
+      ]
+    },
+    {
+      "id": "statut-officiel",
+      "terme": "officiel (statut)",
+      "categorie": "outil",
+      "definition": "Chiffre repris tel quel d’une publication.",
+      "origine": "site",
+      "renvois": [
+        "lisez-moi.html#statuts"
+      ]
+    },
+    {
+      "id": "statut-calcule",
+      "terme": "calculé (statut)",
+      "categorie": "outil",
+      "definition": "Chiffre dérivé de chiffres officiels par une règle explicite.",
+      "origine": "site",
+      "renvois": [
+        "lisez-moi.html#statuts"
+      ]
+    },
+    {
+      "id": "statut-estime",
+      "terme": "estimé (statut)",
+      "categorie": "outil",
+      "definition": "Chiffre qui repose sur une hypothèse, avec sa méthode et, si possible, une fourchette ; le bloc est hachuré.",
+      "origine": "site",
+      "renvois": [
+        "lisez-moi.html#statuts",
+        "limites.html#limite-chiffres-officiels-et-estimations"
+      ]
+    },
+    {
+      "id": "non-controle",
+      "terme": "non contrôlé",
+      "categorie": "outil",
+      "definition": "Mention d’un chiffre qui n’a pas encore été confronté à sa source.",
+      "origine": "site",
+      "renvois": [
+        "guide.html#fiche",
+        "sources-et-methodes.html#valeurs-non-controlees"
+      ]
+    },
+    {
+      "id": "perimetre",
+      "terme": "périmètre",
+      "categorie": "outil",
+      "definition": "Façon de délimiter la dépense : CSBM, ONDAM, DCSi ou Pathologies ; chacun a son total.",
+      "origine": "site",
+      "renvois": [
+        "lisez-moi.html#quatre-perimetres",
+        "guide.html#perimetre"
+      ]
+    },
+    {
+      "id": "vue",
+      "terme": "vue",
+      "categorie": "outil",
+      "definition": "Ce que montre le diagramme à un moment donné : périmètre, année, filtres et zoom.",
+      "origine": "site",
+      "renvois": [
+        "guide.html#liens"
+      ]
+    },
+    {
+      "id": "bloc",
+      "terme": "bloc",
+      "categorie": "outil",
+      "definition": "Rectangle du diagramme qui représente un financeur, un offreur, un intermédiaire ou une destination, de hauteur proportionnelle à son montant.",
+      "origine": "site",
+      "renvois": [
+        "guide.html#entite"
+      ]
+    },
+    {
+      "id": "flux",
+      "terme": "flux",
+      "categorie": "outil",
+      "definition": "Bande qui relie deux blocs ; son épaisseur est proportionnelle au montant qui passe de l’un à l’autre.",
+      "origine": "site",
+      "renvois": [
+        "lisez-moi.html#lire-le-diagramme"
+      ]
+    },
+    {
+      "id": "colonne",
+      "terme": "colonne",
+      "categorie": "outil",
+      "definition": "Ensemble des blocs de même nature : financeurs, modes de rémunération, offreurs, intermédiaires, destinations.",
+      "origine": "site",
+      "renvois": [
+        "guide.html#detail"
+      ]
+    },
+    {
+      "id": "aval",
+      "terme": "aval",
+      "categorie": "outil",
+      "definition": "Partie du diagramme qui va des offreurs aux destinations, c’est-à-dire l’emploi des ressources ; seule la CSBM la détaille.",
+      "origine": "site",
+      "renvois": [
+        "#emploi-des-ressources",
+        "lisez-moi.html#deux-blocs"
+      ]
+    },
+    {
+      "id": "intermediaires",
+      "terme": "intermédiaires",
+      "categorie": "outil",
+      "definition": "Colonne facultative des acteurs par lesquels passent certains flux, comme les grossistes-répartiteurs.",
+      "origine": "site",
+      "renvois": [
+        "guide.html#entite"
+      ]
+    },
+    {
+      "id": "modes-de-remuneration",
+      "terme": "modes de rémunération",
+      "categorie": "outil",
+      "definition": "Colonne facultative qui décompose le paiement d’un offreur : actes, forfaits, dotations, primes.",
+      "origine": "site",
+      "renvois": [
+        "guide.html#remunerations",
+        "limites.html#limite-modes-de-remuneration"
+      ]
+    },
+    {
+      "id": "prorata",
+      "terme": "prorata",
+      "categorie": "outil",
+      "definition": "Règle qui répartit les montants en aval d’un financeur selon sa part dans les recettes de chaque offreur.",
+      "origine": "site",
+      "renvois": [
+        "limites.html#limite-filtres"
+      ]
+    },
+    {
+      "id": "ecart-non-reparti",
+      "terme": "écart non réparti",
+      "categorie": "outil",
+      "definition": "Différence entre un total et la somme de ses parties, affichée à part au lieu d’être absorbée.",
+      "origine": "site",
+      "renvois": [
+        "lisez-moi.html#ecarts",
+        "ecarts.html"
+      ]
+    },
+    {
+      "id": "reference-de-comparaison",
+      "terme": "référence de comparaison",
+      "categorie": "outil",
+      "definition": "Croissance à laquelle on compare celle de chaque flux pendant une comparaison d’années : l’inflation, l’agrégat ou l’agrégat filtré.",
+      "origine": "site",
+      "renvois": [
+        "guide.html#comparaison"
+      ]
+    },
+    {
+      "id": "croissance-annuelle-moyenne",
+      "terme": "croissance annuelle moyenne",
+      "categorie": "outil",
+      "definition": "Évolution d’un montant ramenée à l’année, pour comparer des périodes de longueurs différentes.",
+      "origine": "site",
+      "renvois": [
+        "guide.html#evolution"
+      ]
+    },
+    {
+      "id": "ecart-de-croissance",
+      "terme": "écart de croissance annuelle moyenne",
+      "categorie": "outil",
+      "definition": "Différence, en points par an, entre la croissance d’un flux et celle de la référence de comparaison.",
+      "origine": "site",
+      "renvois": [
+        "guide.html#comparaison"
+      ]
+    },
+    {
+      "id": "classes-de-couleur",
+      "terme": "classes de couleur",
+      "categorie": "outil",
+      "definition": "Intensités d’orange, de gris et de bleu qui situent la croissance d’un flux par rapport à la référence de comparaison.",
+      "origine": "site",
+      "renvois": [
+        "guide.html#comparaison"
+      ]
+    },
+    {
+      "id": "repere-d-inflation",
+      "terme": "repère d’inflation",
+      "categorie": "outil",
+      "definition": "Ligne en pointillés qui montre ce qu’aurait été la dépense si elle avait suivi les prix ; elle ne corrige aucun montant.",
+      "origine": "site",
+      "renvois": [
+        "guide.html#evolution",
+        "limites.html#limite-mise-en-perspective"
+      ]
+    },
+    {
+      "id": "zoom",
+      "terme": "zoom",
+      "categorie": "outil",
+      "definition": "Vue d’un seul bloc, de ses flux et de sa décomposition, obtenue par un second clic.",
+      "origine": "site",
+      "renvois": [
+        "guide.html#entite"
+      ]
+    },
+    {
+      "id": "filtre",
+      "terme": "filtre",
+      "categorie": "outil",
+      "definition": "Choix d’un bloc d’une colonne, à n’importe quel niveau : le diagramme ne garde que les flux qui passent par lui.",
+      "origine": "site",
+      "renvois": [
+        "guide.html#filtres",
+        "limites.html#limite-filtres"
+      ]
+    },
+    {
+      "id": "fil-d-ariane",
+      "terme": "fil d’Ariane",
+      "categorie": "outil",
+      "definition": "Chemin affiché au-dessus du diagramme, de la vue d’ensemble au bloc zoomé, qui permet de remonter.",
+      "origine": "site",
+      "renvois": [
+        "guide.html#entite"
+      ]
+    },
+    {
+      "id": "fiche",
+      "terme": "fiche",
+      "categorie": "outil",
+      "definition": "Panneau qui décrit un bloc : montant, statut, sources, financement, évolution et questions.",
+      "origine": "site",
+      "renvois": [
+        "guide.html#fiche"
+      ]
+    },
+    {
+      "id": "fenetre-i",
+      "terme": "fenêtre « i »",
+      "categorie": "outil",
+      "definition": "Fenêtre ouverte par le bouton « i » d’un indicateur ou d’une colonne : définition, champ et graphique de contexte.",
+      "origine": "site",
+      "renvois": [
+        "guide.html#perimetre"
+      ]
+    },
+    {
+      "id": "niveau-de-detail",
+      "terme": "niveau de détail",
+      "categorie": "outil",
+      "definition": "Degré de finesse d’une colonne, de la vue d’ensemble aux blocs les plus fins.",
+      "origine": "site",
+      "renvois": [
+        "guide.html#detail"
+      ]
+    },
+    {
+      "id": "comparaison-d-annees",
+      "terme": "comparaison d’années",
+      "categorie": "outil",
+      "definition": "Mode qui colore les flux selon leur croissance entre deux années.",
+      "origine": "site",
+      "renvois": [
+        "guide.html#comparaison",
+        "limites.html#limite-comparaison-d-annees"
+      ]
+    },
+    {
+      "id": "tableau-des-flux",
+      "terme": "tableau des flux",
+      "categorie": "outil",
+      "definition": "Alternative textuelle du diagramme : la liste des flux de la vue avec leurs montants.",
+      "origine": "site",
+      "renvois": [
+        "guide.html#tableau"
+      ]
+    },
+    {
+      "id": "lecture-par-organisme",
+      "terme": "lecture par organisme",
+      "categorie": "outil",
+      "definition": "Rubrique d’une fiche qui donne les montants lus pour un organisme précis, comme un CHU ou un groupe de cliniques.",
+      "origine": "site",
+      "renvois": [
+        "guide.html#organismes",
+        "limites.html#limite-lecture-par-organisme"
+      ]
+    }
+  ]
+}

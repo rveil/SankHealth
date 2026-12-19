@@ -18,7 +18,7 @@
 //   - fiches de la DREES (comptes de la santé, éditions 2025 et 2026 ; Les
 //     établissements de santé, éditions 2023 à 2026) : extraits des pages
 //     citées dans sources/drees-fiches/ (spécialités médicales, généralistes à
-//     exercice particulier, poids de l'AP-HP et des autres CHR).
+//     expertise particulière, poids de l'AP-HP et des autres CHR).
 //
 // Règle de fond : un montant par organisme est donné dans son champ d'origine,
 // nommé. Pour le rattacher à un nœud du diagramme, on en tire une part (clé de
@@ -439,7 +439,7 @@ export function appliquerPoids(consommation) {
 
 // ---------------------------------------------------------------------------
 // 5. Niveau fin de l'offre de soins (version 0.10.0) : spécialités médicales,
-// généralistes à exercice particulier, AP-HP et autres CHR.
+// généralistes à expertise particulière, AP-HP et autres CHR.
 //
 // Sources : fiches des publications de la DREES, extraits des pages citées dans
 // sources/drees-fiches/ (adresse, date de consultation et empreintes dans le

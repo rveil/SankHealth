@@ -4,12 +4,14 @@ import { html } from './interface/html.js';
 import { App } from './interface/app.js';
 import { chargerDonnees, lireParHttp } from './donnees.js';
 import { creerModele } from './modele.js';
+import { definirGlossaire } from './interface/sigles.js';
 
 const racine = document.getElementById('app');
 
 try {
   const donnees = await chargerDonnees(lireParHttp());
   const modele = creerModele(donnees);
+  definirGlossaire(donnees.glossaire); // infobulles des sigles (version 0.74)
   racine.textContent = '';
   render(html`<${App} modele=${modele} donnees=${donnees} />`, racine);
 } catch (erreur) {

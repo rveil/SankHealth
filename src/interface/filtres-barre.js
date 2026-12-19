@@ -153,7 +153,7 @@ export function SectionFiltrer({ app, filtres }) {
   const pathos = S.perimetre === 'pathologies';
   const valeurs = { fin: filtres && filtres.financeur, off: filtres && filtres.offreur, dest: filtres && filtres.destination };
   const raisons = {
-    fin: S.perimetre === 'ondam' ? 'Sans objet en ONDAM : un seul financeur, l’Assurance Maladie' : 'Sans objet dans ce périmètre',
+    fin: S.perimetre === 'ondam' ? 'Sans objet en ONDAM : un seul financeur, l’assurance maladie obligatoire' : 'Sans objet dans ce périmètre',
     off: 'Sans objet dans ce périmètre', dest: 'Les destinations ne sont décrites que pour la CSBM',
   };
   return html`<div class=${'hf-outils-section hf-section-filtrer' + (S.filtresOuverts ? ' ouverte' : '')} id="hf-filtres" role="group" aria-labelledby="hf-titre-filtrer">
