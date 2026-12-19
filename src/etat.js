@@ -75,7 +75,9 @@ export const PANNEAUX = ['tableau', 'limites', 'explorer', 'parcours', 'video', 
 export const DEMO = 'demo';
 const ANCIENS_PARCOURS = ['decideur', 'professionnel', 'grand_public'];
 export const COULEURS = ['neutre', 'amont', 'aval'];
-export const STYLES = ['sobre', 'editorial'];
+// styles de dessin (version 0.72.0 : quatre styles ; libellés dans src/interface/styles-dessin.js) ;
+// un style inconnu de l'adresse est ignoré (style sobre)
+export const STYLES = ['sobre', 'editorial', 'contraste', 'daltonisme'];
 export const PERIMETRES = ['csbm', 'ondam', 'dcsi', 'pathologies'];
 
 // Bloc de la vue « Pathologies » (groupe, grand poste ou poste).

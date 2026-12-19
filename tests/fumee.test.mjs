@@ -204,7 +204,7 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
       await reinitialiser(page);
       const flux = async () => (await page.locator('[data-filtre="flux"] .hf-filtre-valeur').textContent()).trim();
       assert.ok(await enfonce('CSBM') && await flux() === 'Neutre' && (await page.locator('[data-bascule="off"][role="button"]').getAttribute('aria-pressed')) === 'false');
-      assert.ok(await enfonce('2022') && (await page.locator('.hf-style-bouton').textContent()) === 'Style : Éditorial', 'le style reste inchangé');
+      assert.ok(await enfonce('2022') && (await page.locator('[data-filtre="style"] .hf-filtre-valeur').textContent()).trim() === 'Éditorial', 'le style reste inchangé');
       await puce(DEF).click(); await style(page, 'sobre');
     });
 

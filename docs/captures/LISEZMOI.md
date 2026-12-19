@@ -163,6 +163,18 @@ Dossier `secteurs/`, produit par `node outils/captures-secteurs.mjs` : cinq vues
 | `specialite-1-specialistes` | Chemin par spécialité : zoom sur les spécialistes, case décochée. |
 | `specialite-2-ophtalmologie` | Zoom sur l'ophtalmologie : ses trois secteurs, sans case ; le secteur 2 Optam sélectionné, avec sa fiche. |
 
+# Styles de dessin — version 0.72.0
+
+Dossier `styles/`, produit par `node outils/captures-styles.mjs` : ordinateur 1440 × 900, échelle 1, mouvement réduit, Chromium.
+
+| Capture | Ce qu'elle montre |
+|---|---|
+| `ensemble-sobre-1440`, `ensemble-editorial-1440` | Vue d'ensemble dans les deux styles d'origine (sans changement). |
+| `ensemble-contraste-1440` | Contraste élevé : blanc et noir purs, lignes de séparation en gris foncé, contours de 2 px sur les blocs et les boutons, flux plus opaques. |
+| `ensemble-daltonisme-1440` | Daltonisme : palette d'Okabe et Ito (bleu, orange, vermillon, bleu ciel pour les financeurs). |
+| `comparaison-contraste-1440` | Contraste élevé : comparaison 2021 → 2025, légende ouverte. |
+| `comparaison-daltonisme-1440` | Daltonisme : même comparaison (brun-orangé : plus vite que les prix ; bleu : moins vite ; gris : comme les prix). |
+
 # Captures — repère d'inflation (version 0.64.0)
 
 Dossier `inflation/`, produit par `node outils/captures-inflation.mjs` (échelle 2, mouvement réduit). Ordinateur 1440 × 900 ; téléphone 390 × 844.

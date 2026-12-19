@@ -23,8 +23,10 @@ import { PRORATA } from '../filtres.js';
 import { evolutionMontree } from '../perspective.js';
 import { limitesComparaison, ondamConstantCompare } from '../comparaison.js';
 import { OPACITE as OPACITE_ECART, libellesEcart, typeReference, ORDRE_LEGENDE, descriptionEcartNoeud, SEUILS_POINTS } from '../differentiel.js';
+import { couleurDuStyle } from './styles-dessin.js';
 import { ligneSources } from '../sources-methodes.js';
 import { ligneSourcesPathologies } from '../pathologies-vue.js';
+
 
 // Légende des couleurs d'écart (comparaison d'années) : libellés selon la
 // référence (src/differentiel.js, libellesEcart).
@@ -273,7 +275,7 @@ function texteSources(app) {
 // flux (et, en comparaison, couleurs d'écart et référence), couleurs des nœuds.
 function ContenuLegende({ app }) {
   const S = app.state, M = app.props.modele, g = app.graph;
-  const pastille = c => html`<span class="pastille" style=${{ background: c }}></span>`;
+  const pastille = c => html`<span class="pastille" style=${{ background: couleurDuStyle(c, app.styleDessin()) }}></span>`;
   const mode = modesCouleur(S.perimetre).find(m => m.id === S.colorMode);
   const legende = g ? legendeDeLaVue(g, M, S.perimetre) : { sections: [], estimation: false, ecart: false };
   const c = app.comparaison, type = c ? typeReference(c) : null;

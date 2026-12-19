@@ -53,13 +53,14 @@ test('filtres : nom long tronqué, libellé du menu sur une ligne, barre de mêm
 
 // Version 0.72.0 : sur ordinateur (dès 1024 px), la barre Filtrer / Apparence / Diffuser tient sur une
 // ligne, avec trois filtres aux noms les plus longs et une comparaison active.
-test('barre d’outils : une seule ligne à 1440, 1280 et 1024 px, trois filtres longs et comparaison', { skip: SAUT, timeout: 180000 }, async t => {
+test('barre d’outils : une seule ligne à 1440, 1280 et 1024 px, trois filtres longs et comparaison, dans les quatre styles', { skip: SAUT, timeout: 400000 }, async t => {
   const env = await demarrer(t);
   if (!env) return;
   try {
-    for (const w of [1440, 1280, 1024]) {
+    // quatre styles de dessin (version 0.72.0) : les bordures de 2 px du contraste élevé élargissent les boutons
+    for (const style of ['sobre', 'editorial', 'contraste', 'daltonisme']) for (const w of [1440, 1280, 1024]) {
       const { page, contexte } = await ouvrir(env, { viewport: { width: w, height: 800 } });
-      await page.goto(env.adresse + `?comparer=2021&detail=fin,off,dest&financeur=${LONGS.fin}&offreur=${LONGS.off}&destination=${LONGS.dest}`);
+      await page.goto(env.adresse + `?comparer=2021&detail=fin,off,dest&financeur=${LONGS.fin}&offreur=${LONGS.off}&destination=${LONGS.dest}${style === 'sobre' ? '' : '&style=' + style}`);
       await page.waitForSelector('.hf-comparaison');
       const m = await page.evaluate(() => {
         const o = document.querySelector('.hf-outils'), R = o.getBoundingClientRect();
@@ -70,10 +71,10 @@ test('barre d’outils : une seule ligne à 1440, 1280 et 1024 px, trois filtres
         const coupes = [...o.querySelectorAll('.hf-filtre-bouton')].filter(b => b.scrollWidth > b.clientWidth + 1).map(b => b.textContent);
         return { lignes: hauts.size, h: R.height, dehors, coupes };
       });
-      assert.equal(m.lignes, 1, `${w} px : une ligne`);
-      assert.ok(m.h < 45, `${w} px : hauteur ${m.h}`);
-      assert.deepEqual(m.dehors, [], `${w} px : rien hors de la barre`);
-      assert.deepEqual(m.coupes, [], `${w} px : aucun bouton coupé`);
+      assert.equal(m.lignes, 1, `${style} ${w} px : une ligne`);
+      assert.ok(m.h < 45, `${style} ${w} px : hauteur ${m.h}`);
+      assert.deepEqual(m.dehors, [], `${style} ${w} px : rien hors de la barre`);
+      assert.deepEqual(m.coupes, [], `${style} ${w} px : aucun bouton coupé`);
       assert.equal(await page.locator('.hf-plein-ecran').getAttribute('aria-label'), 'Plein écran');
       assert.equal(await page.locator('#hf-titre-diffuser').textContent(), 'Diffuser', 'intitulé lu par les lecteurs d’écran');
       assert.equal(await debordement(page), 0);

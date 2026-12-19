@@ -6,6 +6,7 @@
 import { html } from './html.js';
 import { computeGraph, linkPath, bracePath } from '../mise-en-page.js';
 import { tableDesCouleurs } from './couleurs.js';
+import { couleurDuStyle, contourNoeud } from './styles-dessin.js';
 import { assurerContraste } from './contraste.js';
 import { dePerimetre } from './fiche.js';
 import { fmt, pct, tronquer, pctEcart } from '../format.js';
@@ -72,7 +73,8 @@ export function rendreDiagramme(app) {
   const g = computeGraph(vue.graphe, dims, S.yOver, modele.GROUPS);
   app.vue = vue;
   app.graph = g;
-  app.couleurs = tableDesCouleurs(g, modele);
+  const style = app.styleDessin();
+  app.couleurs = tableDesCouleurs(g, modele, c => couleurDuStyle(c, style));
   // comparaison d'années (lot 4 du lot 3) : écarts par nœud et par flux
   const comp = app.comparaison = S.comparer ? comparer(modele, g, S, S.comparer) : null;
   // référence : inflation de la période (par défaut) ou croissance du total de la vue
@@ -200,7 +202,7 @@ export function rendreDiagramme(app) {
         onPointerEnter=${app.onNodeEnter(n.id)} onPointerLeave=${app.onNodeLeave(n.id)}
         onFocus=${app.onNodeFocus(n.id)} onBlur=${app.onNodeBlur(n.id)} onKeyDown=${app.onNodeKey(n.id)}
         onPointerDown=${app.onNodeDown(n.id)} onClick=${app.onNodeClick(n.id)}>
-      <rect x=${n.x} y=${n.y} width=${n.w} height=${n.h} rx="2" fill=${fill} stroke=${entite ? P.ink : P.halo} stroke-width=${entite ? 2 : 0.7} />
+      <rect x=${n.x} y=${n.y} width=${n.w} height=${n.h} rx="2" fill=${fill} stroke=${contourNoeud(style, entite, P).stroke} stroke-width=${contourNoeud(style, entite, P).width} />
       ${estime ? html`<rect x=${n.x} y=${n.y} width=${n.w} height=${n.h} rx="2" fill="url(#hf-hatch)" opacity="0.5" pointer-events="none" />` : null}
       ${zones[n.id] ? html`<path class="hf-zone-noeud" d=${`M${zones[n.id].x},${zones[n.id].y}h${zones[n.id].w}v${zones[n.id].h}h${-zones[n.id].w}z`} fill="transparent" />` : null}
     </g>`);

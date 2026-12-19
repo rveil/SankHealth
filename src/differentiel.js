@@ -42,6 +42,11 @@ export const CLASSES = ['moins-3', 'moins-2', 'moins-1', 'comme', 'plus-1', 'plu
 export const COULEURS = {
   clair: { 'moins-3': '#061f58', 'moins-2': '#0f4296', 'moins-1': '#1c66b8', comme: '#555d65', 'plus-1': '#a84f06', 'plus-2': '#972a02', 'plus-3': '#640e00', aval: '#9aa3ab' },
   sombre: { 'moins-3': '#3f82ea', 'moins-2': '#5aa6f5', 'moins-1': '#a8d2ff', comme: '#a3afba', 'plus-1': '#ffc58a', 'plus-2': '#ff8a2a', 'plus-3': '#f25722', aval: '#6b7783' },
+  // styles de la version 0.72.0 (assets/styles.css, mêmes valeurs) : Contraste élevé,
+  // intensités bien séparées sur fond blanc ; Daltonisme, bleu et orange de type
+  // Okabe et Ito en trois intensités (orange assombri : 3:1 au moins à 72 %)
+  contraste: { 'moins-3': '#03204f', 'moins-2': '#0b4aa0', 'moins-1': '#1a6fd0', comme: '#4d4d4d', 'plus-1': '#ad5500', 'plus-2': '#8a2800', 'plus-3': '#550d00', aval: '#9a9a9a' },
+  daltonisme: { 'moins-3': '#002a45', 'moins-2': '#004f7c', 'moins-1': '#0072b2', comme: '#555555', 'plus-1': '#9a5a00', 'plus-2': '#6e3b00', 'plus-3': '#5a1c00', aval: '#bdbdbd' },
 };
 // Opacité du trait : celle des flux du diagramme (72 %), plus faible pour le
 // grisé.
@@ -176,7 +181,7 @@ export function pointsEcart(p, parAn = false) {
 export const ORDRE_LEGENDE = ['plus-3', 'plus-2', 'plus-1', 'comme', 'moins-1', 'moins-2', 'moins-3', 'aval'];
 export const typeReference = comparaison => (comparaison && comparaison.reference ? comparaison.reference.type : 'total');
 
-export const habillage = theme => (theme === 'sombre' ? 'sombre' : 'clair');
+export const habillage = theme => (COULEURS[theme] ? theme : 'clair');
 export const couleurClasse = (classe, theme) => COULEURS[habillage(theme)][classe];
 
 // Fusion d'une couleur et du fond à une opacité : couleur vue à l'écran.
@@ -198,8 +203,9 @@ export function compterClasses(comparaison, graphe) {
 // Texte de la légende dans une image exportée (pas de couleur en clair : la
 // teinte dépend de l'habillage).
 export function legendeTexte(theme, ref = 'total') {
-  const t = habillage(theme) === 'sombre' ? 'orange, de pâle à rouge-orangé' : 'orange, puis rouge-orangé foncé';
-  const b = habillage(theme) === 'sombre' ? 'bleus, de pâle à profond' : 'bleus, de plus en plus foncés';
+  const h = habillage(theme);
+  const t = h === 'sombre' ? 'orange, de pâle à rouge-orangé' : h === 'daltonisme' ? 'brun-orangé, de plus en plus foncé' : 'orange, puis rouge-orangé foncé';
+  const b = h === 'sombre' ? 'bleus, de pâle à profond' : 'bleus, de plus en plus foncés';
   const N = nomReference(ref);
   const [s1, s2, s3] = SEUILS_POINTS;
   return `flux croissant plus vite que ${N.le} ${t} quand l’écart grandit (seuils ${s1}, ${s2} et ${s3} points par an), moins vite ${b}, comme ${N.le} gris foncé, aval grisé`;

@@ -38,6 +38,7 @@ import { suivreLaPile, appliquerCran } from './pile.js';
 import { etatDeLAdresse, restaurerLAdresse, completerLAdresse, suivreLAdresse } from './adresse.js';
 import { FenetreColonne } from './arborescence.js';
 import { NEUTRE } from './couleurs.js';
+import { palette as paletteDuStyle, couleurDuStyle, neutreDuStyle, opaciteDuStyle, habillageDuStyle } from './styles-dessin.js';
 import { fmt } from '../format.js';
 import { gabarit } from '../donnees.js';
 import { estMembre, detaillable, estMode, modesPossibles, estIntermediaire, secteursPossibles, estBandeSecteur } from '../etat.js';
@@ -644,17 +645,16 @@ export class App extends Component {
   };
 
   // ---- Couleurs et opacités ----
-  palette() {
-    return this.state.theme === 'editorial' && !this.state.impression
-      ? { ink: '#f3f1ea', muted: '#9aa7b3', halo: '#11161d', bg: '#10151c', accent: '#e0843b', surAccent: '#10151c' }
-      : { ink: '#1c2530', muted: '#5c6773', halo: '#ffffff', bg: '#f4f2ec', accent: '#2f6f9f', surAccent: '#ffffff' };
-  }
+  // Style de dessin (version 0.72.0, src/interface/styles-dessin.js) : celui
+  // de l'adresse ; l'impression garde le style sobre.
+  styleDessin() { return this.state.impression ? 'sobre' : this.state.theme; }
+  palette() { return paletteDuStyle(this.styleDessin()); }
   nodeColor(n) {
     if (this.couleurs && this.couleurs[n.id]) return this.couleurs[n.id];
-    const M = this.props.modele;
-    if (n.kind === 'financeur') { const f = M.FINANCEURS.find(x => x.id === n.id); return f ? f.color : n.color || '#888'; }
-    if (n.kind === 'dest' || n.kind === 'ecart') return (M.GROUPS[n.group] || {}).color || '#888';
-    return n.color || (M.CATS[n.cat] || {}).color || '#888';
+    const M = this.props.modele, st = this.styleDessin();
+    if (n.kind === 'financeur') { const f = M.FINANCEURS.find(x => x.id === n.id); return couleurDuStyle(f ? f.color : n.color || '#888888', st); }
+    if (n.kind === 'dest' || n.kind === 'ecart') return couleurDuStyle((M.GROUPS[n.group] || {}).color || '#888888', st);
+    return couleurDuStyle(n.color || (M.CATS[n.cat] || {}).color || '#888888', st);
   }
   // Nœud mis en avant : survolé, sinon le bloc sélectionné, s'il est affiché.
   // Dans un zoom sans sélection, aucun : la vue ne montre que ses flux.
@@ -679,7 +679,7 @@ export class App extends Component {
   // des tuiles et barre d'outils repliés ; le diagramme gagne leur hauteur.
   commandesMasquees() { const S = this.state; return !!S.barreMasquee && !S.presentation && !S.integre; }
   // Habillage des couleurs d'écart : celui de la palette du diagramme.
-  habillageEcart() { return this.state.theme === 'editorial' && !this.state.impression ? 'sombre' : 'clair'; }
+  habillageEcart() { return habillageDuStyle(this.styleDessin()); }
   // Comparaison d'années : la couleur d'un flux dit le sens de son écart, y
   // compris au survol ; l'aval est grisé (src/differentiel.js).
   classeEcart(l) { return this.comparaison && this.graph ? classeDuFlux(this.comparaison, this.graph, l) : null; }
@@ -718,12 +718,13 @@ export class App extends Component {
     if (S.colorMode === 'aval') return this.nodeColor(this.graph.nodes[l.b]);
     // vue « Pathologies » : couleur du grand poste du flux (réglage par défaut)
     if (S.perimetre === 'pathologies' && l.grand_poste && this.graph && this.graph.nodes['gp.' + l.grand_poste]) return this.nodeColor(this.graph.nodes['gp.' + l.grand_poste]);
-    return NEUTRE;
+    return neutreDuStyle(NEUTRE, this.styleDessin());
   }
   // Les filtres (financeur, destination, profession) ne sont plus des
   // estompages : la vue n'affiche que les flux filtrés, avec leurs montants
   // (src/filtres.js). Seule la mise en avant d'un nœud estompe le reste.
-  linkOpacity(l) {
+  linkOpacity(l) { return opaciteDuStyle(this.opaciteFlux(l), this.styleDessin()); }
+  opaciteFlux(l) {
     const h = this.enAvant();
     const classe = this.classeEcart(l);
     if (classe) return h ? (this.relie(l, h) ? (classe === 'aval' ? 0.5 : 0.9) : 0.035) : OPACITE_ECART[classe];

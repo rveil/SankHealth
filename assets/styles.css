@@ -1,5 +1,8 @@
 /* Styles du site. Valeurs reprises du gabarit d'origine (styles en ligne),
-   regroupées en classes. Deux habillages : sobre (clair) et éditorial (sombre). */
+   regroupées en classes. Quatre habillages (version 0.72.0, attribut data-style
+   de la racine ; couleurs du diagramme : src/interface/styles-dessin.js) :
+   sobre (clair), éditorial (sombre, accent orangé), contraste élevé,
+   daltonisme. */
 
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; height: 100%; }
@@ -20,6 +23,23 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
   --ink: #f3f1ea; --muted: #9aa7b3; --line: #2a3542; --accent: #e0843b; --accentSoft: #241a12;
   --chip: #222c38; --chipActive: #e0843b; --chipActiveBd: #e0843b; --chipActiveInk: #10151c;
   --officiel: #4fb176; --calcule: #7db4dc; --estime: #e0843b; --focus: #f3f1ea;
+}
+
+/* Contraste élevé : blanc et noir purs, textes d'au moins 7:1 (niveau AAA), bordures de 2 px, focus de 3 px ;
+   lignes de séparation en gris foncé (au moins 3:1), bordures des commandes en noir */
+.hf-root[data-style="contraste"] {
+  --bg: #ffffff; --bg2: #ffffff; --panel: #ffffff; --panelT: rgba(255,255,255,.97);
+  --ink: #000000; --muted: #1a1a1a; --line: #6b6b6b; --accent: #003f7f; --accentSoft: #e8eef6;
+  --chip: #ffffff; --chipActive: #000000; --chipActiveBd: #000000; --chipActiveInk: #ffffff;
+  --officiel: #004d26; --calcule: #003f7f; --estime: #6b3400; --focus: #000000;
+}
+
+/* Daltonisme : palette d'Okabe et Ito, statuts sans opposition rouge-vert (bleu, gris, orange foncé) */
+.hf-root[data-style="daltonisme"] {
+  --bg: #f7f7f5; --bg2: #efefec; --panel: #ffffff; --panelT: rgba(255,255,255,.88);
+  --ink: #1c2530; --muted: #4f5862; --line: #dcdcd6; --accent: #0072b2; --accentSoft: #e6f1f8;
+  --chip: #eeeeea; --chipActive: #1c2530; --chipActiveBd: #1c2530; --chipActiveInk: #ffffff;
+  --officiel: #0072b2; --calcule: #444444; --estime: #7a4600; --focus: #1c2530;
 }
 .hf-root {
   position: relative; min-height: 100vh; height: 100vh; display: flex; flex-direction: column;
@@ -191,7 +211,6 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 @media (max-width: 767px) {
   .hf-fenetre.hf-flottante, .hf-fenetre.large.hf-flottante { left: 8px; right: 8px; top: 8px; width: auto; height: auto; max-height: calc(55vh - 16px); border-radius: 12px; border: 1px solid var(--line); }
 }
-
 
 /* ---- Panneau de la fiche (version 0.21.0) : non modal ---- */
 /* Écran large : colonne à droite du diagramme (fiche en haut, carte de la démo
@@ -671,7 +690,6 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 }
 .hf-evitement:focus { top: 10px; }
 
-
 /* ---- Tableau des flux ---- */
 .hf-fenetre.large { width: min(880px, 100%); }
 .hf-tableau-defile { overflow-x: auto; }
@@ -774,6 +792,11 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
    (de la plus forte à la plus proche du fond) ; le reste en gris, mêmes trois teintes */
 .hf-root { --g-accent: var(--g-secu); --g-accent-2: #6f9bbf; --g-accent-3: #b9d0e3; --g-neutre-1: #7f8b96; --g-neutre-2: #b3bcc5; --g-neutre-3: #dcd6ca; --g-sur-fort: #ffffff; }
 .hf-root[data-style="editorial"] { --g-accent-2: #3a6a90; --g-accent-3: #355d80; --g-neutre-1: #7d8995; --g-neutre-2: #56626e; --g-neutre-3: #3a4553; --g-sur-fort: #0f1720; }
+/* styles de la version 0.72.0 : marques des graphiques des fiches */
+.hf-root[data-style="contraste"] { --g-secu: #003f7f; --g-secu-clair: #5f86ad; --g-amc: #8a5a00; --g-menages: #00613a; --g-ij: #5b4a2b; --g-gris: #6b6b6b; --g-fond: #d0d0d0;
+  --g-accent-2: #2f6aa3; --g-accent-3: #9bb8d6; --g-neutre-1: #4d4d4d; --g-neutre-2: #8c8c8c; --g-neutre-3: #cfcfcf; }
+.hf-root[data-style="daltonisme"] { --g-secu: #0072b2; --g-secu-clair: #56b4e9; --g-amc: #e69f00; --g-menages: #b84d00; --g-ij: #cc79a7; --g-gris: #a8a8a8; --g-fond: #dcdcd6;
+  --g-accent-2: #56b4e9; --g-accent-3: #b5dcf3; --g-neutre-1: #7f7f7f; --g-neutre-2: #b5b5b5; --g-neutre-3: #dcdcd6; }
 /* Comparaison d'années, dégradé en 7 classes (version 0.72.0) : écart de
    croissance d'un flux à la référence, en points (src/differentiel.js,
    SEUILS_POINTS). Un style peut redéfinir ces variables ; le diagramme les lit
@@ -781,6 +804,10 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
    tests/differentiel-degrade.test.mjs. */
 .hf-root { --comp-moins-3: #061f58; --comp-moins-2: #0f4296; --comp-moins-1: #1c66b8; --comp-comme: #555d65; --comp-plus-1: #a84f06; --comp-plus-2: #972a02; --comp-plus-3: #640e00; --comp-aval: #9aa3ab; }
 .hf-root[data-style="editorial"] { --comp-moins-3: #3f82ea; --comp-moins-2: #5aa6f5; --comp-moins-1: #a8d2ff; --comp-comme: #a3afba; --comp-plus-1: #ffc58a; --comp-plus-2: #ff8a2a; --comp-plus-3: #f25722; --comp-aval: #6b7783; }
+/* styles de la version 0.72.0 : mêmes noms, mêmes valeurs que COULEURS (src/differentiel.js) ;
+   Contraste élevé : intensités bien séparées ; Daltonisme : bleu et orange de type Okabe et Ito */
+.hf-root[data-style="contraste"] { --comp-moins-3: #03204f; --comp-moins-2: #0b4aa0; --comp-moins-1: #1a6fd0; --comp-comme: #4d4d4d; --comp-plus-1: #ad5500; --comp-plus-2: #8a2800; --comp-plus-3: #550d00; --comp-aval: #9a9a9a; }
+.hf-root[data-style="daltonisme"] { --comp-moins-3: #002a45; --comp-moins-2: #004f7c; --comp-moins-1: #0072b2; --comp-comme: #555555; --comp-plus-1: #9a5a00; --comp-plus-2: #6e3b00; --comp-plus-3: #5a1c00; --comp-aval: #bdbdbd; }
 .hf-svg text { fill: var(--ink); font-family: 'Public Sans', system-ui, sans-serif; }
 .hf-svg .g-libelle { font-size: 12px; }
 .hf-svg .g-etiquette { font-size: 11.5px; font-weight: 700; }
@@ -830,6 +857,11 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
   --g-cat-jaune: #f2a600; --g-cat-vert: #008a17; --g-cat-rose: #ee7fac; --g-cat-marine: #1f3a93; --g-cat-brun: #5d4037; }
 .hf-root[data-style="editorial"] { --g-cat-violet: #9887ef; --g-cat-rouge: #eb6263; --g-cat-bleu: #338ced; --g-cat-orange: #e76624; --g-cat-turquoise: #00a888;
   --g-cat-jaune: #d28e05; --g-cat-vert: #0aac23; --g-cat-rose: #e24d8b; --g-cat-marine: #6f86e0; --g-cat-brun: #a6826f; }
+/* cartographie : Daltonisme, palette d'Okabe et Ito */
+
+.hf-root[data-style="daltonisme"] { --g-cat-violet: #cc79a7; --g-cat-rouge: #d55e00; --g-cat-bleu: #0072b2; --g-cat-orange: #e69f00; --g-cat-turquoise: #009e73;
+  --g-cat-jaune: #f0e442; --g-cat-vert: #56b4e9; --g-cat-rose: #e6a6c9; --g-cat-marine: #003f63; --g-cat-brun: #7a4600; }
+
 .hf-svg .g-motif-trait { stroke: var(--panel); stroke-width: 2; stroke-opacity: .7; }
 .hf-svg .g-contour-fort { fill: none; stroke: var(--ink); stroke-width: 2.5; }
 .hf-svg .g-bulle-forte { stroke: var(--ink); stroke-width: 2.5; }
@@ -880,7 +912,6 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 .hf-filtre-lib { flex: 1 1 auto; }
 .hf-filtre-montant { flex: none; color: var(--muted); font-size: 11.5px; }
 
-
 /* ---- Cadre du diagramme : dessin, tableau des flux à sa place, groupe de zoom ---- */
 .hf-cadre { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; background: var(--bg); }
 .hf-dessin { position: relative; flex: 1 1 auto; min-height: 0; display: flex; }
@@ -906,7 +937,6 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 /* lien vers le tableau des flux, pour les lecteurs d'écran et au clavier (visible au focus) */
 .hf-evitement.hf-alternative { top: auto; bottom: 10px; left: 16px; clip-path: inset(50%); pointer-events: none; }
 .hf-evitement.hf-alternative:focus { clip-path: none; pointer-events: auto; z-index: 6; }
-.hf-style-bouton { white-space: nowrap; }
 
 /* tablette et téléphone : le groupe de zoom passe dans une bande sous le dessin, à droite */
 @media (max-width: 1100px) {
@@ -1330,6 +1360,17 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
   .hf-revalorisations { display: none; }
 }
 .hf-root.presentation .hf-plein-ecran-icone { display: none !important; }
+
+/* ---- Styles de dessin (version 0.72.0) : règles propres ---- */
+/* contraste élevé : bordures de 2 px sur les boutons et les champs (1 px de bordure et 1 px d'ombre intérieure :
+   même encombrement que dans les autres styles, la barre d'outils tient sur une ligne), anneau de focus de 3 px */
+.hf-root[data-style="contraste"] .hf-outil, .hf-root[data-style="contraste"] .hf-puce,
+.hf-root[data-style="contraste"] .hf-filtre-bouton, .hf-root[data-style="contraste"] .hf-fermer,
+.hf-root[data-style="contraste"] .hf-deplier, .hf-root[data-style="contraste"] .hf-imprimer-fiche,
+.hf-root[data-style="contraste"] select, .hf-root[data-style="contraste"] input { border: 1px solid #000000; box-shadow: inset 0 0 0 1px #000000; }
+.hf-root[data-style="contraste"] .hf-statut { border-width: 2px; }
+.hf-root[data-style="contraste"] :focus-visible { outline: 3px solid #000000; outline-offset: 2px; }
+.hf-root[data-style="contraste"] .hf-noeud:focus-visible > rect:first-child { stroke: #000000; stroke-width: 4px; outline: 3px solid #ffffff; }
 
 /* onglets de la fenêtre « i » regroupés (version 0.72.0) : filets fins entre les groupes */
 .hf-onglets-sep { flex: none; width: 1px; align-self: stretch; margin: 8px 6px; background: var(--line); }
