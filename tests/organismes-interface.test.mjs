@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { RACINE } from './aides.mjs';
-import { SAUT, demarrer, ouvrir, debordement } from './navigateur.mjs';
+import { SAUT, demarrer, ouvrir, debordement, onglet } from './navigateur.mjs';
 
 const AXE = path.join(RACINE, 'tests/outils/axe/axe.min.js');
 const ORGANISMES = JSON.parse(fs.readFileSync(path.join(RACINE, 'data/organismes.json'), 'utf8')).organismes;
@@ -32,6 +32,7 @@ test('organismes : fiches, index, recherche, clavier, accessibilité', { skip: S
       await page.goto(env.adresse + '?entite=secu&annee=2025');
       await fenetre.waitFor();
       const section = page.locator('.hf-organismes');
+      await onglet(page, 'detail'); // rubrique « Par organisme » : onglet « Détail » (version 0.71.0)
       await section.waitFor();
       const texte = await section.textContent();
       assert.match(texte, /Par organisme · 2025/);
@@ -47,7 +48,7 @@ test('organismes : fiches, index, recherche, clavier, accessibilité', { skip: S
       assert.ok(lignes.some(l => /Somme des montants rapportés/.test(l)) && lignes.some(l => /Montant du nœud \(CSBM 2025\)/.test(l)));
       // le régime général est une estimation non contrôlée ; l'AME garde son champ
       const rg = section.locator('[data-organisme="regime_general"]');
-      assert.match(await rg.textContent(), /Estimation/);
+      assert.match(await rg.textContent(), /Estimé/);
       assert.match(await rg.textContent(), /Ce que contient ce montant/);
       const ame = section.locator('[data-organisme="etat_ame"]');
       assert.match(await ame.textContent(), /crédits exécutés du programme 183/);
@@ -69,6 +70,7 @@ test('organismes : fiches, index, recherche, clavier, accessibilité', { skip: S
         await page.goto(env.adresse + '?entite=amo&detail=fin');
         // en deçà de 1100 px, la fiche s'ouvre repliée au bas de l'écran
         if (largeur < 1100) await page.getByRole('button', { name: 'Déplier la fiche' }).click();
+        await onglet(page, 'detail');
         await page.locator('.hf-organismes .hf-ensemble-note').waitFor();
         assert.deepEqual(await recouvrements(), [], `${largeur} × ${hauteur}`);
         // la note de l’ensemble et l'introduction sont toutes deux entièrement visibles dans la fenêtre défilante
@@ -80,11 +82,13 @@ test('organismes : fiches, index, recherche, clavier, accessibilité', { skip: S
 
     await t.test('fiche d’un financeur détaillé et d’un offreur hospitalier', async () => {
       await page.goto(env.adresse + '?entite=amc&annee=2024');
+      await onglet(page, 'detail');
       await page.locator('.hf-organismes').waitFor();
       let texte = await page.locator('.hf-organismes').textContent();
       for (const nom of ['Mutuelles', 'Institutions de prévoyance', 'Entreprises d’assurance']) assert.match(texte, new RegExp(nom), nom);
       assert.match(await page.locator('.hf-ecart-champ[data-ecart="ecart_champ_prestations_oc"]').textContent(), /comptes des organismes complémentaires/);
       await page.goto(env.adresse + '?entite=agg_es_pub&annee=2022');
+      await onglet(page, 'detail');
       await page.locator('.hf-organismes').waitFor();
       texte = await page.locator('.hf-organismes').textContent();
       assert.match(texte, /CHU/);
@@ -96,15 +100,17 @@ test('organismes : fiches, index, recherche, clavier, accessibilité', { skip: S
       assert.match(texte, /Autres CHU et CHR/);
       assert.match(texte, /Détaille une ligne déjà comptée/);
       // le montant du nœud reprend le statut du nœud (part estimée du poste p11000, les ESPIC formant le reste)
-      assert.match(await page.locator('.hf-fenetre .nature .hf-statut').first().textContent(), /Estimation/);
-      assert.match(await page.locator('.hf-organismes tfoot tr', { hasText: 'Montant du nœud' }).textContent(), /Estimation/);
+      assert.match(await page.locator('.hf-fenetre .nature .hf-statut').first().textContent(), /Estimé/);
+      assert.match(await page.locator('.hf-organismes tfoot tr', { hasText: 'Montant du nœud' }).textContent(), /Estimé/);
       // la famille ESPIC : CLCC et autres ESPIC
       await page.goto(env.adresse + '?entite=agg_espic&annee=2022');
+      await onglet(page, 'detail');
       await page.locator('.hf-organismes').waitFor();
       assert.match(await page.locator('.hf-organismes').textContent(), /CLCC/);
       await page.goto(env.adresse + '?entite=agg_es_pub&annee=2022');
+      await onglet(page, 'detail');
       await page.locator('.hf-organismes').waitFor();
-      assert.match(await page.locator('.hf-organismes tbody tr[data-organisme="chu"]').textContent(), /Estimation/);
+      assert.match(await page.locator('.hf-organismes tbody tr[data-organisme="chu"]').textContent(), /Estimé/);
       assert.match(await page.locator('.hf-organismes tbody tr[data-organisme="chu"]').textContent(), /CHU et CHR \(AP-HP vraisemblablement comprise\)/);
       assert.ok(!/\?\)/.test(await page.locator('.hf-organismes').textContent()), 'pas de point d’interrogation dans un libellé');
     });
@@ -226,6 +232,7 @@ test('organismes au téléphone (390 × 844) : pas de débordement, lecture de l
     // les cellules du tableau portent leur intitulé en petit écran
     await page.goto(env.adresse + '?entite=secu');
     await page.getByRole('button', { name: 'Déplier la fiche' }).click();
+    await onglet(page, 'detail');
     await page.locator('.hf-organismes-table').first().waitFor();
     assert.equal(await page.locator('.hf-organismes-table td[data-label="Part"]').first().isVisible(), true);
     assert.deepEqual(journal.erreurs, []);

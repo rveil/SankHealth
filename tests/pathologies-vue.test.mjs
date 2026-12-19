@@ -7,7 +7,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { chargerTout, lireTexte } from './aides.mjs';
-import { SAUT, demarrer, ouvrir, dessinAJour, partager } from './navigateur.mjs';
+import { SAUT, demarrer, ouvrir, dessinAJour, partager, onglet } from './navigateur.mjs';
 import { lireEtat, ecrireEtat, identifiantsConnus, detaillable } from '../src/etat.js';
 import { etatZoom, etatClicVide, etatRemonter, cheminDe, etatOuverture, zoomUtile, blocDesFiltres } from '../src/navigation.js';
 import { grapheDeLaVue, filtresActifs } from '../src/vue.js';
@@ -222,12 +222,13 @@ test('navigateur : vue « Pathologies » à quatre largeurs, gestes, fiche, expo
       await page.locator('[data-noeud="CAN_CAT_CAT"]').click();
       await page.locator('#hf-fiche-titre').waitFor();
       assert.equal(await page.locator('#hf-fiche-titre').textContent(), 'Cancers');
+      await onglet(page, 'detail'); // onglet « Détail » (version 0.71.0)
       await page.locator('.hf-panneau').getByText('Dépense affectée par patient').waitFor();
       await page.locator('[data-noeud="CAN_CAT_CAT"]').click();
       await page.waitForSelector('[data-noeud="CAN_SEI_CAT"]');
       assert.equal(q().get('isoler'), '1');
-      // « Retour » : le cran précédent (sélection hors zoom)
-      await page.getByRole('button', { name: /^Retour à la vue précédente/ }).click();
+      // précédent du navigateur : le cran précédent (sélection hors zoom) ; « Retour » a disparu en 0.71.0
+      await page.goBack();
       await page.waitForFunction(() => !new URLSearchParams(location.search).has('isoler'));
       // clic dans le vide : vue d'ensemble
       const pt = await page.evaluate(() => {
@@ -239,12 +240,13 @@ test('navigateur : vue « Pathologies » à quatre largeurs, gestes, fiche, expo
       await page.waitForFunction(() => !new URLSearchParams(location.search).has('entite'));
       // fiche d'un poste estimé : mise en garde
       await page.locator('[data-noeud="poste.psychiatrie"]').click();
+      await onglet(page, 'sources'); // statut détaillé : onglet « Sources » (version 0.71.0)
       await page.locator('[data-precaution]').waitFor();
       assert.match(await page.locator('[data-precaution]').textContent(), /précaution/);
       // exports : CSV et image
-      const [csv] = await Promise.all([page.waitForEvent('download'), partager(page, 'Exporter les données en CSV')]);
+      const [csv] = await Promise.all([page.waitForEvent('download'), partager(page, 'Données de la vue en CSV')]);
       assert.match(csv.suggestedFilename(), /^sankhealth-pathologies-2024/);
-      const [svg] = await Promise.all([page.waitForEvent('download'), partager(page, 'Exporter l’image en SVG')]);
+      const [svg] = await Promise.all([page.waitForEvent('download'), partager(page, 'Image SVG')]);
       assert.match(svg.suggestedFilename(), /\.svg$/);
       // retour à la CSBM : sélection quittée, blocs de la CSBM
       await page.getByRole('button', { name: 'CSBM', exact: true }).click();
@@ -289,7 +291,9 @@ test('navigateur : aucun montant sans son libellé ; flux colorés par grand pos
       const { page, contexte } = await ouvrir(env, { viewport: { width: 1440, height: 900 }, volet: 'ouvert', reducedMotion: 'reduce' });
       await page.goto(env.adresse + '?perimetre=pathologies');
       await page.waitForSelector('[data-noeud]');
-      assert.match(await page.locator('.hf-legende .titre').textContent(), /grand poste/);
+      await page.locator('[data-bande="legende"]').click();
+      assert.match(await page.locator('#hf-panneau-legende [data-legende="flux"]').textContent(), /grand poste/);
+      await page.locator('[data-bande="legende"]').click();
       assert.equal((await page.locator('[data-filtre="flux"] .hf-filtre-valeur').textContent()).trim(), 'Grand poste', 'menu « Flux » : « Grand poste » par défaut');
       assert.ok(await page.locator('.hf-filtres-note').isVisible(), 'pas de filtre dans la vue Pathologies : la barre le dit');
       for (const cle of ['fin', 'off', 'dest']) assert.equal(await page.locator(`[data-bascule="${cle}"][role="button"]`).count(), 0, 'pas de détail en Pathologies');

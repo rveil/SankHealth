@@ -2,6 +2,41 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.71.1 — 15 décembre 2026
+
+- **Textes** : les fiches « Médecins généralistes » et « Médecins spécialistes » sont validées par l’auteur et ne portent plus la mention « à valider ».
+- **À valider par l’auteur** : rien de particulier.
+
+## 0.71.0 — 15 décembre 2026
+
+Revue d’ergonomie de la version 0.70 : téléphone, comparaison, fiches, menus, consigne de lecture (décisions de l’auteur).
+
+- **Téléphone** : le premier toucher sur un bloc ne déplace plus le dessin ; le second, au même endroit, zoome. Le toucher n’ouvre plus d’infobulle : la fiche repliée dit « Touchez à nouveau le bloc pour zoomer ». Le bandeau de la vue et la consigne de lecture partagent une seule bande de hauteur fixe. Les tuiles (périmètres, puis reste à charge et importations) forment un ruban d’une ligne qui défile ; l’année et « Comparer à » deviennent deux listes. Le dessin commence dans la moitié haute de l’écran.
+- **Comparaison d’années** : la couleur des flux compare désormais leur croissance à l’inflation de la période (plus vite, moins vite, comme les prix, à un point près). Une bascule « l’inflation | la vue » rétablit la comparaison au total de la vue, que l’adresse retient (« reference=total »). Pendant une comparaison, le menu « Couleur des flux » affiche « Comparaison » ; choisir une autre couleur y met fin. Au téléphone, les limites se replient derrière « Limites ▸ ».
+- **Fiches** :
+  - quatre onglets : « Essentiel », « Évolution », « Détail », « Sources » ;
+  - un onglet vide n’apparaît pas, et l’onglet choisi reste ouvert d’une fiche à l’autre ;
+  - l’impression montre tous les onglets, sur trois pages au plus ; une icône à côté de la croix la lance ;
+  - les boutons « Zoomer » et « ← Retour » disparaissent : second clic ou double-clic pour zoomer, fil d’Ariane ou précédent du navigateur pour revenir ;
+  - textes propres aux médecins libéraux, aux généralistes et aux spécialistes.
+- **Menus** : la section « Partager » devient « Diffuser », avec « Télécharger » (images, classeur, CSV, JSON, impression), « Partager » (lien, code d’intégration, tableau des flux) et « Plein écran ». Au téléphone : « Filtres », « Apparence », « Diffuser ».
+- **Consigne et légende** : une bande au-dessus du dessin dit le sens de lecture (« qui paie → qui soigne → à quoi sert l’argent », adapté à chaque vue) et porte deux boutons, « Légende » (statuts, écarts, couleurs, référence d’une comparaison) et « Sources » (organismes, note méthodologique). Le bandeau « Légende et sources » du pied disparaît ; le sous-titre de l’en-tête est raccourci.
+- **Colonnes optionnelles** : les modes de rémunération et les intermédiaires, avec leur en-tête, sont masqués quand la vue ne s’y prête pas et apparaissent d’eux-mêmes là où ils servent. La place libérée revient aux libellés, et les colonnes détaillées retrouvent la mention « détaillé ».
+- **Correctifs** : textes qui débordaient du ruban au téléphone ; défilement parasite créé par le lien d’évitement ; case « Par secteur conventionnel » bloquée entre 768 et 1100 px.
+- **Documentation** : guide, architecture, textes de la démo et des parcours, captures.
+- **Tests** : onglets de la fiche, premier écran et toucher au téléphone, colonnes optionnelles, référence de la comparaison, bande de consigne, menus « Télécharger » et « Partager ».
+- **À valider par l’auteur** : textes des fiches « Médecins généralistes » et « Médecins spécialistes ».
+
+## 0.70.2 — 15 décembre 2026
+
+- **Statuts** : la pastille des valeurs estimées s’écrit « Estimé » (comme « Officiel » et « Calculé ») et prend la même couleur orange que dans le Lisez-moi ; les valeurs calculées gardent le bleu. Avant, les pastilles « Calculé » et « Estimation » avaient la même couleur, celle de l’accent du style. Exports et noms accessibles suivent.
+- **À valider par l’auteur** : rien de particulier.
+
+## 0.70.1 — 15 décembre 2026
+
+- **Correctif** : dans la barre d’outils, le libellé des menus de filtres (« Financeurs », « Offreurs de soins », « Destinations ») ne passe plus à la ligne quand on choisit un bloc au nom long ; ce nom est abrégé par des points de suspension, et s’affiche en entier au survol et pour les lecteurs d’écran.
+- **À valider par l’auteur** : avec trois noms longs à la fois, la barre passe sur deux lignes à 1440 px (les libellés restent sur une ligne).
+
 ## 0.70.0 — 15 décembre 2026
 
 Refonte des filtres et de l’affichage (demande de l’auteur).

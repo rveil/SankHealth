@@ -107,7 +107,7 @@ export class MenuFiltre extends Component {
     return html`<div class=${'hf-filtre-menu' + (valeur && retirable ? ' actif' : '')} data-filtre=${cle} ref=${r => { this.racine = r; }}>
       <button type="button" class="hf-outil hf-filtre-bouton" id=${id + '-bouton'} ref=${r => { this.refBouton = r; }}
         aria-haspopup="listbox" aria-expanded=${this.state.ouvert ? 'true' : 'false'} aria-controls=${id + '-liste'}
-        disabled=${!!inactif} title=${inactif ? raison : aide || `Filtrer : ${titre}`}
+        disabled=${!!inactif} title=${inactif ? raison : `${aide || titre} : ${choisi}`}
         onClick=${() => (this.state.ouvert ? this.fermer() : this.ouvrir())}>
         <span class="hf-filtre-titre">${titre}</span><span class="hf-invisible"> : </span>
         <span class="hf-filtre-valeur">${inactif ? '—' : choisi}</span> <span aria-hidden="true">▾</span>

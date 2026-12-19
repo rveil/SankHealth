@@ -114,15 +114,15 @@
             "comparer": "debut"
           },
           "cible": "comparer",
-          "commande": "Sous les années, la liste « Comparer à » choisit l’année de référence.",
-          "texte": "Entre {annee_debut} et {annee}, la CSBM passe de {csbm_debut} à {csbm}, soit {evol_csbm_pct} en euros courants, sans correction de l’inflation. L’écart de chaque poste est affiché entre parenthèses, et la couleur des flux dit s’il croît plus ou moins vite que l’ensemble ; la fiche d’un bloc donne sa courbe et sa croissance annuelle moyenne.",
+          "commande": "Dans la case « Année », la liste « Comparer à » choisit l’année de référence.",
+          "texte": "Entre {annee_debut} et {annee}, la CSBM passe de {csbm_debut} à {csbm}, soit {evol_csbm_pct} en euros courants, sans correction de l’inflation. L’écart de chaque poste est affiché entre parenthèses, et la couleur des flux dit s’il croît plus ou moins vite que les prix (inflation de la période) ou, au choix, que l’ensemble de la vue ; la fiche d’un bloc donne sa courbe et sa croissance annuelle moyenne.",
           "texte_si_debut": "{annee} est l’année de départ de la série : la CSBM atteint {csbm}, soit environ {csbm_hab} par habitant. Choisissez une autre année pour voir son évolution et l’écart de chaque poste."
         },
         {
           "titre": "Partager, vérifier, aller plus loin",
           "etat": {},
           "cible": "partager",
-          "commande": "Le menu « Exporter », section « Partager » de la barre d’outils : voir le tableau des flux, copier le lien, exporter l’image, le tableur ou les données, imprimer, intégrer ; à côté, « Plein écran » agrandit le diagramme.",
+          "commande": "Le menu « Partager », section « Diffuser » de la barre d’outils : copier le lien, copier le code d’intégration, voir le tableau des flux ; à côté, « Télécharger » donne l’image, le classeur, les données et l’impression, et « Plein écran » agrandit le diagramme.",
           "liens": [
             {
               "texte": "Écarts et incohérences",
@@ -137,7 +137,7 @@
               "href": "guide.html"
             }
           ],
-          "texte": "Retour à la vue d’ensemble : {csbm} en {annee}. Chaque vue a son lien, que le menu « Exporter » copie. La fiche d’un bloc donne sa source et son statut ; « Écarts et incohérences » recense ce qui ne se rapproche pas. Pour aller plus loin, « Explorer » cherche un bloc ou une question, et « Thématiques » propose des parcours : ONDAM, médecins, hôpital, pathologies, destinations, fonctionnalités."
+          "texte": "Retour à la vue d’ensemble : {csbm} en {annee}. Chaque vue a son lien, que le menu « Partager » copie. La fiche d’un bloc donne sa source et son statut ; « Écarts et incohérences » recense ce qui ne se rapproche pas. Pour aller plus loin, « Explorer » cherche un bloc ou une question, et « Thématiques » propose des parcours : ONDAM, médecins, hôpital, pathologies, destinations, fonctionnalités."
         }
       ]
     },
@@ -492,7 +492,7 @@
           },
           "cible": "ariane",
           "commande": "Le bandeau au-dessus du diagramme : chaque élément du chemin remonte à son niveau ; la case « Par secteur conventionnel » apparaît pour les médecins.",
-          "texte": "Chaque zoom décompose le bloc : ici, les médecins spécialistes ({ms}), par spécialité. Le bandeau rappelle le chemin et le montant du bloc ; « ← Retour », dans la fiche, revient au cran précédent, et un clic dans le vide du diagramme remonte d’un cran."
+          "texte": "Chaque zoom décompose le bloc : ici, les médecins spécialistes ({ms}), par spécialité. Le bandeau rappelle le chemin et le montant du bloc, et chacun de ses éléments y remonte ; un clic dans le vide du diagramme remonte d’un cran."
         },
         {
           "titre": "Comparer deux années",
@@ -500,8 +500,8 @@
             "comparer": "debut"
           },
           "cible": "comparer",
-          "commande": "Sous les années, la liste « Comparer à » choisit l’année de référence.",
-          "texte": "Comparée à {annee_debut}, la CSBM évolue de {evol_csbm_pct}. Chaque montant porte son écart entre parenthèses ; les flux qui croissent plus vite que l’ensemble sont colorés d’une teinte, ceux qui croissent moins vite d’une autre.",
+          "commande": "Dans la case « Année », la liste « Comparer à » choisit l’année de référence.",
+          "texte": "Comparée à {annee_debut}, la CSBM évolue de {evol_csbm_pct}. Chaque montant porte son écart entre parenthèses ; les flux qui croissent plus vite que les prix (inflation de la période) sont colorés d’une teinte, ceux qui croissent moins vite d’une autre ; une bascule les compare plutôt à l’ensemble de la vue.",
           "texte_si_debut": "{annee} est l’année de départ de la série ({csbm}) : choisissez une autre année pour comparer."
         },
         {
@@ -520,14 +520,14 @@
             "entite": "agg_pharma"
           },
           "cible": "tableau",
-          "commande": "L’entrée « Voir le tableau des flux » du menu « Exporter » : le tableau prend la place du diagramme et montre chaque flux de la vue, triable, avec son écart si une année de comparaison est choisie.",
+          "commande": "L’entrée « Voir le tableau des flux » du menu « Partager » : le tableau prend la place du diagramme et montre chaque flux de la vue, triable, avec son écart si une année de comparaison est choisie.",
           "texte": "Le tableau des flux reprend la vue affichée, sélection et filtres compris : par exemple, les flux des pharmacies ({pharma}). Il se lit au clavier et au lecteur d’écran, et ses lignes sont celles de l’export CSV."
         },
         {
           "titre": "Partager et exporter",
           "etat": {},
-          "cible": "partager",
-          "commande": "Le menu « Exporter » : lien de la vue, image PNG ou SVG, classeur Excel, données CSV et JSON, impression, code d’intégration ; le bouton « Plein écran », à côté, agrandit le diagramme.",
+          "cible": "telecharger",
+          "commande": "Le menu « Télécharger » : image PNG ou SVG, classeur Excel, données CSV et JSON, impression ; le menu « Partager » : lien de la vue, code d’intégration, tableau des flux ; le bouton « Plein écran », à côté, agrandit le diagramme.",
           "liens": [
             {
               "texte": "Retours",
@@ -1237,7 +1237,7 @@
             "entite": "agg_med",
             "comparer": "debut"
           },
-          "texte": "Les médecins libéraux reçoivent {med} en {annee}, soit {evol_med_pct} de plus qu’en {annee_debut}, en euros courants. La fiche montre la courbe et la croissance annuelle moyenne, sur une période réglable ; les flux colorés disent si chaque financement croît plus ou moins vite que l’ensemble.",
+          "texte": "Les médecins libéraux reçoivent {med} en {annee}, soit {evol_med_pct} de plus qu’en {annee_debut}, en euros courants. La fiche montre la courbe et la croissance annuelle moyenne, sur une période réglable ; les flux colorés disent si chaque financement croît plus ou moins vite que les prix.",
           "texte_si_debut": "Les médecins libéraux reçoivent {med} en {annee}, année de départ de la série : choisissez une autre année pour voir leur évolution."
         }
       ],

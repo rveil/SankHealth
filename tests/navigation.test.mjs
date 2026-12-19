@@ -76,7 +76,7 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       assert.equal(await bandeau.locator('[aria-current="location"]').textContent(), 'Pharmacies / médicaments');
       assert.deepEqual(await bandeau.getByRole('button').allTextContents(), ['Vue d’ensemble']);
       assert.equal(await page.locator('[data-noeud="agg_pharma"]').getAttribute('class'), 'hf-noeud entite');
-      assert.ok(await panneau.getByRole('button', { name: 'Zoomer' }).isVisible(), '« Zoomer » dans la fiche');
+      assert.equal(await panneau.getByRole('button', { name: 'Zoomer' }).count(), 0, 'plus de « Zoomer » dans la fiche (0.71.0) : second clic sur le bloc');
       // précédent : la sélection est quittée ; suivant : elle revient
       await page.goBack();
       await panneau.waitFor({ state: 'detached' });
@@ -104,9 +104,9 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       await page.goto(env.adresse);
       await page.waitForSelector('[data-noeud]');
       const tous = await page.locator('[data-noeud]').count();
-      // vue d'ensemble : les deux en-têtes optionnels sont grisés, sans intermédiaires
-      assert.equal(await entete('modes').getAttribute('role'), null);
-      assert.equal(await entete('intermediaires').getAttribute('role'), null);
+      // vue d'ensemble : les deux en-têtes optionnels sont masqués (version 0.71.0), sans intermédiaires
+      assert.equal(await entete('modes').count(), 0);
+      assert.equal(await entete('intermediaires').count(), 0);
       assert.equal(await page.locator('[data-noeud="grossistes"]').count(), 0, 'intermédiaires masqués par défaut');
       await page.locator('[data-noeud="agg_pharma"]').click();
       assert.equal(await entete('modes').getAttribute('role'), 'button', 'un offreur qui a des modes, sélectionné');
@@ -163,7 +163,7 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       await page.goto(env.adresse + '?entite=ch&isoler=1');
       await page.waitForSelector('[data-noeud="ch_moins_20"]');
       await dessinAJour(page);
-      assert.match(await bandeau.textContent(), /^Vue d’ensembleHôpitaux publicsCentres hospitaliers\s:\s[\d,]+\sMd€ Estimation$/);
+      assert.match(await bandeau.textContent(), /^Vue d’ensembleHôpitaux publicsCentres hospitaliers\s:\s[\d,]+\sMd€ Estimé$/);
       assert.equal(await page.locator('.hf-bandeau').count(), 1, 'zoom : un seul bandeau');
       assert.equal(await page.getByLabel('Décomposer').count(), 0);
       assert.equal(await page.locator('[data-entete="modes"]').getAttribute('role'), 'button', 'les modes, par l’en-tête du diagramme');
@@ -364,7 +364,7 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       await page.keyboard.press('Enter');
       await page.locator('#hf-fiche-titre').waitFor();
       assert.equal(parametres().get('entite'), 'amc');
-      assert.match(await page.locator('.hf-perspective').textContent(), /Évolution 2021-\d{4}/);
+      assert.match(await page.locator('[data-ratio="evolution"]').textContent(), /Évolution 2021-\d{4}/);
       await page.keyboard.press('Escape');
       // Entrée dans le champ ouvre le premier résultat
       await page.getByRole('button', { name: 'Explorer', exact: true }).click();
@@ -431,7 +431,7 @@ test('navigation : adresse, vue d’entité, filtres', { skip: SAUT, timeout: 18
       await tel.goto(env.adresse + '?entite=mk');
       await tel.waitForSelector('[data-noeud]');
       const bandeau = tel.locator('.hf-entite');
-      assert.match(await bandeau.textContent(), /Masseurs-kinés.*\d+,\d\s?Md€\s(Officiel|Calculé|Estimation)$/s);
+      assert.match(await bandeau.textContent(), /Masseurs-kinés.*\d+,\d\s?Md€\s(Officiel|Calculé|Estimé)$/s);
       const r = await bandeau.boundingBox();
       assert.ok(r.y + r.height <= 844, `bandeau visible sans défilement (bas à ${r.y + r.height})`);
       assert.equal(await debordement(tel), 0);

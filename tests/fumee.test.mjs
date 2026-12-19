@@ -228,7 +228,7 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
       assert.match(texte, /Hôpitaux publics/);
       assert.match(texte, new RegExp('Montant · CSBM ' + DEF));
       assert.match(texte, /Part de la CSBM/);
-      assert.match(texte, /Estimation|Officiel|Calculé/);
+      assert.match(texte, /Estimé|Officiel|Calculé/);
       assert.ok(await panneau.locator('a[href^="https://"]').count() > 0, 'liens vers les sources');
       assert.equal(await fenetre.count(), 0, 'pas de fenêtre modale');
       assert.equal(await page.locator('.hf-fiche-bouton').count(), 0, 'plus de bouton « Fiche »');
@@ -248,7 +248,10 @@ test('fumée : chargement et interactions de l’inventaire § 3', { skip: chrom
       if (AG[DEF].donnees_provisoires) {
         assert.match(await page.locator('.reglage-note').textContent(), new RegExp('Données ' + DEF + ' provisoires'));
       }
-      assert.match(await page.locator('.hf-sources').textContent(), new RegExp('édition ' + donnees.agregats.edition_drees));
+      // sources de la vue : panneau « Sources » de la bande de consigne (version 0.71.0)
+      await page.locator('[data-bande="sources"]').click();
+      assert.match(await page.locator('#hf-panneau-sources .hf-sources').textContent(), new RegExp('édition ' + donnees.agregats.edition_drees));
+      await page.locator('[data-bande="sources"]').click();
       // vue ONDAM : un poste seul dans son sous-objectif n'est libellé qu'une fois
       await puce('ONDAM').click();
       const textes = await page.locator('.hf-diagramme svg text').allTextContents();
