@@ -195,6 +195,28 @@ test('navigateur : menu « Style » (quatre choix), adresse, légende, export en
       const [png] = await Promise.all([page.waitForEvent('download'), partager(page, /Image PNG/)]);
       assert.ok(fs.statSync(await png.path()).size > 10000);
     });
+    await t.test('en-tête et fenêtre « i » : intitulés des groupes, lien « Pourquoi », filet des onglets, dans chaque style', async () => {
+      const hex = x => '#' + x.match(/\d+/g).slice(0, 3).map(v => (+v).toString(16).padStart(2, '0')).join('');
+      const mesure = async (sel, prop) => {
+        const [c, f] = await page.locator(sel).first().evaluate((e, p) => {
+          const fond = x => { while (x) { const b = getComputedStyle(x).backgroundColor; if (b && b !== 'rgba(0, 0, 0, 0)') return b; x = x.parentElement; } return 'rgb(255, 255, 255)'; };
+          return [getComputedStyle(e)[p], fond(e.parentElement)];
+        }, prop);
+        return contraste(hex(c), hex(f));
+      };
+      for (const id of STYLES) {
+        await page.goto(env.adresse + (id === 'sobre' ? '' : '?style=' + id));
+        await page.waitForSelector('[data-noeud]');
+        const seuil = id === 'contraste' ? 7 : 4.5;
+        assert.ok(await mesure('.hf-famille-intitule', 'color') >= seuil, id + ' : intitulé de groupe');
+        assert.ok(await mesure('.hf-pourquoi', 'color') >= seuil, id + ' : lien « Pourquoi »');
+        await page.locator('.hf-tuile-info').first().click();
+        await page.locator('.hf-onglets-sep').first().waitFor({ state: 'attached' });
+        // filet décoratif ; en contraste élevé, gris foncé d'au moins 3:1
+        if (id === 'contraste') assert.ok(await mesure('.hf-onglets-sep', 'backgroundColor') >= 3, 'contraste : filet des onglets');
+        await page.keyboard.press('Escape');
+      }
+    });
     await t.test('impression : style sobre, quel que soit le style choisi', async () => {
       await page.goto(env.adresse + '?style=daltonisme');
       await page.waitForSelector('[data-noeud]');
