@@ -2,6 +2,13 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.73.1 — 19 décembre 2026
+
+- **Vidéo de présentation** : en ligne, environ deux minutes et demie, en dix plans, avec la voix de l’auteur et les sous-titres incrustés ; le texte de la voix off reste disponible sous le lecteur. Fichiers servis par le site (WebM et MP4), sans service externe.
+- **Bouton « Vidéo de présentation »** : en tête des boutons de l’en-tête, sur fond plein de la couleur d’accent ; forme courte « Vidéo » sous 1 400 px de large, nom accessible complet.
+- **Tests** : bouton (contraste dans les quatre styles, libellé selon la largeur, une seule ligne), fenêtre de la vidéo (lecture, absence de sous-titres en double, texte de la voix off).
+- **À valider par l’auteur** : rien de particulier.
+
 ## 0.73.0 — 19 décembre 2026
 
 Documentation réorganisée en chapitres et sections (plan validé par l’auteur).
