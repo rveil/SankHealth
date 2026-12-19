@@ -155,3 +155,19 @@ Empreintes SHA-256 (13 décembre 2026) :
 - `natures-medecins-2023.tsv` : `c999dbcda9a21ce2230162c403371363402e3261a291230771da1c30bbdf8689` ;
 - `natures-medecins-2024.tsv` : `5fb6a4192e8766c8438a3c6f6bdae72d604ad82599048d865db6a57a11453a48` ;
 - `natures-medecins-2025.tsv` : `ad5327dfe736de13792f6a997fc03ad7647271fdc4d4dbb0221d2b03d7bfcfce`.
+
+## Infirmiers en pratique avancée (19 décembre 2026, recherche, non intégrée au site)
+
+`ipa.py` lit `natures-AAAA.tsv` (2021 à 2025, déjà dans le dépôt : aucun nouveau téléchargement) et écrit `ipa-2021-2025.tsv` : les deux natures de prestation dont le libellé du lexique contient « pratique avancée », 3130 « PRATIQUE AVANCEE INFIRMIER PAI » et 3129 « PRATIQUE AVANCEE INFIRMIER MIP », par année de traitement, groupe d'établissement exécutant, catégorie et statut juridique de l'exécutant (montants de `consolider.py`). Les deux natures figurent déjà dans le lexique de juillet 2021 et dans les remboursements traités en 2021, dont des soins de 2020. Aucune autre nature n'est propre aux IPA (une IPA qui facture des actes infirmiers ordinaires n'est pas repérable : la nature d'activité de l'exécutant ne distingue pas la pratique avancée).
+
+| Année de traitement | Cabinets (infirmier libéral) : dépense / base / remboursé (M€) | Centres de santé : dépense (M€) | Établissements : dépense (M€) |
+|---|---|---|---|
+| 2021 | 0,75 / 0,65 / 0,68 | 0,06 | 0,40 |
+| 2022 | 2,67 / 2,40 / 2,39 | 0,26 | 1,63 |
+| 2023 | 5,95 / 5,18 / 5,33 | 0,64 | 4,32 |
+| 2024 | 10,65 / 9,35 / 9,42 | 1,20 | 7,77 |
+| 2025 | 19,10 / 17,03 / 16,72 | 2,33 | 11,43 |
+
+Remboursé : remboursement préfiltré de la Sécurité sociale (régimes de base), hors complémentaire santé solidaire (0,16 M€ en 2025 en cabinet). Établissements : exécutant de catégorie « établissement » hors centres de santé (consultations externes facturées par l'établissement, vraisemblablement d'IPA salariées).
+
+Empreintes SHA-256 (19 décembre 2026) : `ipa.py` : `c938c1aad7c733339468286ae55082b6a43f95e802cc885eb2197027be62d8aa` ; `ipa-2021-2025.tsv` : `88489cf4d5051582e4f0e0a7a92bd7d65b51d62a10b5ae4b3adb3515cbf9063f`.

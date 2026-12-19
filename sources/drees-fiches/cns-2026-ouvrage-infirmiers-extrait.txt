@@ -1,0 +1,357 @@
+===== Page 116 du PDF =====
+  15 Les soins infirmiers
+   15    Les soins infirmiers
+
+                 Fiche 15 •
+
+
+
+
+En 2025, la consommation de soins infirmiers s’établit à 5,8 milliards d’euros, en
+baisse de 1,9 %. Elle représente 1,7 % de l’ensemble de la dépense courante de santé
+au sens international (DCSi). Après les revalorisations de la prise en charge à
+domicile en 2024, les prix ralentissent en 2025 (+0,1 % après +2,0 %). Les soins
+courants infirmiers sont principalement dispensés au domicile du patient (84 %) par
+des infirmières en libéral (98 %). Ils sont financés à 90,8 % par la Sécurité sociale, à
+6,5 % par les organismes complémentaires et à 2,2 % par les ménages. La structure
+de financement est relativement stable depuis 2010.
+
+En 2025, les soins infirmiers courants                        depuis 2022, sauf en 2024, où ils ont augmenté de
+reculent tandis que les soins infirmiers de                   2,0 %, en raison de la revalorisation de la prise en
+longue durée progressent fortement                            charge des patients à domicile et des indemnités for-
+                                                              faitaires de déplacement. En 2025, ils restent quasi
+En 2025, la consommation de soins infirmiers s’éta-           stables (+0,1 %).
+blit à 5,8 milliards d’euros (tableau 1), soit 1,7 % de
+la dépense courante de santé au sens international            Les soins courants infirmiers sont, à 84 %, des soins
+(DCSi). Les dépenses considérées ici incluent les             fournis à domicile (graphique 2). Ces soins sont
+dépenses d’infirmières en ville, qu’elles exercent en         presque intégralement fournis par des infirmières en
+libéral ou en centre de santé, mais excluent les soins        cabinet libéral : seuls 2 % de l’ensemble des soins
+infirmiers de longue durée (fiche 26), qui recouvrent         courants infirmiers sont fournis par des infirmières
+les soins à destination des personnes âgées en                en centre de santé. Qu’elles exercent en cabinet li-
+perte d’autonomie ou des personnes en situation de            béral ou en centre de santé, les infirmières fournis-
+handicap1. La consommation courante de soins in-              sent des soins à domicile dans des proportions simi-
+firmiers en ville exclut également les dépenses de            laires.
+soins préventifs réalisés par les infirmières, par
+exemple les actes de vaccination. En 2025, les soins          En conséquence, les frais de déplacement repré-
+courants infirmiers réalisés en ville représentent            sentent 19,7 % de la consommation de soins infir-
+48,6 % de l’ensemble des soins fournis par des in-            miers courants en 2025, et les soins 74,0 %. Le
+firmières, les soins de longue durée 47,0 % et les            reste de la consommation correspond à la prise en
+dépenses de prévention 4,3 %.                                 charge des cotisations par l’Assurance maladie des
+                                                              infirmières conventionnées, ainsi qu’à des rémuné-
+Les dépenses de soins infirmiers diminuent en 2025            rations directes de l’Assurance maladie au titre de
+(-1,9 %), pour la troisième année consécutive. Cette          contrats et assimilés.
+évolution témoigne d’une recomposition de l’activité
+des infirmières, davantage à destination de patients
+                                                              Les effectifs d’infirmières augmentent en
+dépendants. En effet, les soins courants infirmiers
+                                                              2023
+diminuent, mais les soins infirmiers de longue durée
+augmentent fortement (+7,3 % en 2025, après                   En 20232, les effectifs d’infirmières s’établissent à
++10,9 % en 2024 et +8,0 % en 2023).                           607 600. Les infirmières salariées,qu’elles exercent
+                                                              en établissement de santé ou en ville, sont 508 800
+Ainsi, la baisse des soins infirmiers est davantage           (84 %). Les effectifs d’infirmières installées en libéral
+                                                              diminuent en 2023 (-0,3 %), pour s’établir à 98 900.
+portée depuis trois ans par les volumes que par les
+prix (graphique 1). Les prix sont globalement stables
+
+
+
+
+1 Les soins infirmiers de longue durée sont identifiés via    2 Les dernières données sur les effectifs d’infirmières
+les actes médicaux infirmiers [AMI], les actes infirmiers     portent sur l’année 2023, en raison de l‘insuffisante qua-
+de soins [AIS], les bilans de soins infirmiers [BSI] et les   lité, à ce jour, des données relatives aux infirmières
+actes médico-infirmiers externalisés [AMX]. Ils com-          dans le RPPS.
+prennent également les soins dépenses auprès des ser-
+vices de soins infirmiers à domicile (SSIAD).
+
+
+
+114                  Les dépenses de santé en 2025 > Édition 2026 > Drees
+===== Page 117 du PDF =====
+                                                                                                    Les soins infirmiers           15
+
+
+
+
+Tableau 1 Consommation de soins infirmiers
+
+                                                                                       Évolution       Évolution
+                                                                                                                        Part
+                                2015     2021      2022    2023    2024     2025         2025          2015-2024
+                                                                                                                       (en %)
+                                                                                        (en %)           (en %)
+ Soins infirmiers
+                                4 670    6 046     6 084   5 994   5 944    5 830         -1,9            +2,7         100,0
+ (en millions d'euros)
+ Honoraires                     4 355    5 694     5 726   5 634   5 618    5 464         -2,7            +2,9          93,7
+     Soins des infirmières      4 355    4 545     4 569   4 507   4 414    4 316         -2,2            +0,2          74,0
+     Frais de déplacement        nd      1 149     1 157   1 126   1 203    1 147         -4,7                          19,7
+ Contrats et assimilés           35       70        91     145      116      146         +26,1           +14,3          2,5
+ Prise en charge des
+                                 280     282       267     215      211      220         +4,2             -3,1          3,8
+ cotisations
+ Évolution (en %)               +6,5     +2,6      +0,6    -1,5     -0,8     -1,9
+     dont volume (en %)         +6,5     +1,9      -0,1    -1,6     -2,8     -2,0
+     dont prix (en %)            0,0     +0,7      +0,7    +0,2     +2,0     +0,1
+ Soins de longue durée           nd      4 270     4 388   4 741   5 257    5 639        +7,3                          100,0
+ Dépenses de prévention          433     1 402     967     623      532      519          -2,3            +2,3         100,0
+nd : non disponible.
+1. Les soins infirmiers dans le champ de la consommation de soins et de biens médicaux n'incluent pas les soins de longue
+durée (fiche 26) fournis par des infirmières (services de soins infirmiers à domicile [SSIAD], actes infirmiers de soins, bilans
+de soins infirmiers, actes médico-infirmiers externalisés).
+2. Les soins infirmiers dans le champ de la consommation de soins et de biens médicaux n'incluent pas les dépenses de
+vaccination (fiche 27) réalisées par des infirmières.
+Note > Les frais de déplacement sont agrégés avec les soins des infirmières en rétropolation. Les soins infirmiers de longue
+durée ne sont pas isolables en rétropolation.
+Sources > Drees, comptes de la santé ; Statistique mensuelle de la Cnam pour les indices des prix.
+
+
+
+Graphique 1 Décomposition de l’évolution des soins infirmiers entre volume et prix
+
+                                                 Volume            Prix             Valeur
+       En %
+  10
+
+
+   8
+
+
+   6
+
+
+   4
+
+
+   2
+
+
+   0
+
+
+  -2
+
+
+  -4
+        2011 2012 2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023 2024 2025
+Note > La croissance des soins infirmiers présente une potentielle rupture de série en 2021, dans la mesure où l’éventuel
+différentiel de croissance entre soins infirmiers courants et soins infirmiers de longue durée n’est pas connu avant cette date.
+Sources > Drees, comptes de la santé ; Statistique mensuelle de la Cnam pour les indices des prix.
+
+
+
+
+                                        Les dépenses de santé en 2025 > Édition 2026 > Drees                               115
+===== Page 118 du PDF =====
+15     Les soins infirmiers
+
+
+
+     La Sécurité sociale prend en charge 92 %                        les ménages 2,2 %. Le reste à charge des ménages
+     de la consommation de soins infirmiers                          est ainsi évalué à 0,1 milliard d’euros en 2025.
+                                                                     Depuis 2010, la structure de financement des soins
+     Le financement des soins infirmiers courants en 2025            courants infirmiers est restée relativement stable
+     est majoritairement assuré par la Sécurité sociale,             (graphique 3). ■
+     à 90,8 % (tableau 3). Les organismes complémen-
+     taires financent 6,5 % des soins infirmiers courants, et
+
+     Graphique 2 Structure des honoraires infirmiers en 2025
+
+                                          Dans les locaux de l'infirmière           À domicile
+               En %
+       100
+
+
+
+        80
+
+
+
+        60                                                          81
+                                84                                                                        84
+
+
+        40
+
+
+
+        20
+
+                                16                                  19                                    16
+           0
+                         Cabinets libéraux                 Centres de santé               Tous lieux de rattachement
+     Source > Drees, comptes de la santé.
+
+
+
+
+     Tableau 2 Effectifs des infirmières par mode d’exercice, au 1er janvier
+
+                                                                                         Évolution 2023          Structure 2023
+                      2013        2019        2020      2021      2022          2023
+                                                                                             (en %)                  (en %)
+      Ensemble      544 600     590 500      599 400   598 900   599 900       607 600        +1,3                    100,0
+      Libérales       76 700     95 500      97 400    98 600    99 200        98 900            -0,3                 16,3
+      Salariées     467 900     495 000      502 000   500 300   500 700       508 800        +1,6                    83,7
+     Note > Les effectifs salariés infirmiers incluent les salariées hospitalières. Les infirmières ayant une activité mixte sont
+     comptées à la fois parmi les infirmières libérales et les infirmières salariées.
+     Champ > France entière, hors Mayotte.
+     Sources > SNDS pour les infirmières libérales ; base Tous salariés pour les infirmières salariées ; calculs Drees.
+
+
+
+
+     Tableau 3 Financement des soins infirmiers en 2025
+                                                        Dépenses (en millions d'euros)                  Part (en %)
+      Sécurité sociale                                                5 292                                    90,8
+      Administrations publiques centrales et locales                     31                                    0,5
+      Organismes complémentaires                                         378                                   6,5
+      Ménages                                                            129                                   2,2
+      Ensemble                                                        5 830                                100,0
+     Source > Drees, comptes de la santé.
+
+
+
+
+     116                  Les dépenses de santé en 2025 > Édition 2026 > Drees
+===== Page 231 du PDF =====
+                                       Annexe 3 > Les révisions de l’édition 2026 des comptes de la santé
+
+
+
+Les révisions liées au caractère provisoire des données
+Lors de l’édition 2025, trois sources de données étaient provisoires pour le calcul des comptes de la santé
+sur l’année 2024 :
+• Les tableaux comptables annuels des régimes d’Assurance maladie, sur lesquels les comptes de la santé
+  sont calés. L’actualisation porte sur les dépenses de santé réalisées lors de l’année 2024 mais liquidées
+  à partir de 2025 : elles étaient estimées sur des provisions comptables dans l’édition 2025 mais le sont
+  sur des réalisations pour l’édition 2026 ;
+• Les données financières des établissements privés sans but lucratif du secteur privé, issues de remontées
+  comptables auprès de l’Agence technique de l’information sur l’hospitalisation (ATIH) dont l’année N-2 est
+  la plus récente lors de l’édition N des comptes de la santé. Lors de l’édition 2025 des comptes, l’année
+  2023 était la plus récente disponible et 2024 était imputée ;
+• Les données financières des organismes complémentaires. De manière générale, les données utilisées
+  par les comptes de la santé de l’édition de l’année N sont arrêtées à début juillet N. Lors de l’édition
+  2025 des comptes, les données de l’année 2024 étaient actualisées à juillet 2025 et ont été ajustées
+  ultérieurement.
+
+Les révisions méthodologiques
+Amélioration de l’estimation des remises
+
+Le calcul des remises versées annuellement par les entreprises pharmaceutiques à la Sécurité sociale, et
+de leur répartition par lieu (hôpital, rétrocession et ville), a été précisé grâce à l’utilisation des données du
+Comité économique des produits de santé (CEPS). Cette amélioration concerne surtout les médicaments
+(tableau 1) ; les remises sur les dispositifs médicaux sont également révisées, mais pour des montants infé-
+rieurs à 0,1 milliard d’euros.
+
+Les remises sont évaluées avant application du mécanisme d’avoirs sur remises, alors qu’elles intégraient
+ce mécanisme dans les éditions précédentes, qui s’appuyaient sur les données comptables de l’Assurance
+maladie. Les données mobilisées dans cette édition correspondent aux prévisions réalisées par le CEPS
+pour l’année N-1, et aux montants constatés pour les années précédentes. Dans les sources de données
+utilisées précédemment, les montants de remises dues au titre de l’année N-1 n’étaient pas dissociables de
+l’écart entre les prévisions de CEPS pour l’année N-2 et les montants effectivement versés à l’Assurance
+maladie.
+
+Tableau 1 Effets des révisions de la chronique des remises sur la DCSi
+
+                                                          2021          2022           2023            2024
+ Remises du médicament
+                                                           0,0           -0,4           0,0            -0,3
+ (en milliards d’euros)
+ Médicaments en ambulatoire                               -0,2           -0,3           0,0            -0,2
+ Soins hospitaliers publics                               +0,1           0,0            0,0            -0,1
+ Soins hospitaliers privés                                 0,0           0,0            0,0            0,0
+Source > Drees, comptes de la santé.
+
+Diminution des dépenses de soins non remboursables de kinésithérapie
+
+Les soins non remboursables de kinésithérapie sont révisés à la baisse, de 0,6 milliard d’euros. Cette révision
+est un correctif, les estimations jusqu’à l’édition 2025 étant imprécises. Cette année, le croisement de nou-
+velles sources, en particulier de chiffres d’affaires des kinésithérapeutes, a conduit à ajuster l’estimation de
+ce montant de dépenses à la baisse.
+
+Refonte des dépenses de soins de longue durée
+
+Nouvelle estimation des soins infirmiers et de kinésithérapie de longue durée
+Dans cette édition, un travail méthodologique a permis de mieux identifier quels soins infirmiers relèvent de
+soins de longue durée, notamment les soins à domicile à des personnes âgées dépendantes, à partir de la
+nomenclature d’actes des soins infirmiers. Cette meilleure catégorisation conduit également à une modifica-
+tion significative du partage entre soins infirmiers courants et soins infirmiers de longue durée : la série des
+soins infirmiers courants est révisée à la baisse, de 3,0 à 3,5 milliards d’euros selon les années sur la période
+récente. La série des soins de longue durée augmente du même montant, symétriquement, par rapport à la
+série publiée lors de la précédente édition.
+
+
+
+                                   Les dépenses de santé en 2025 > Édition 2026 > Drees                       229
+===== Page 244 du PDF =====
+Annexe 4 > Le partage volume/prix dans les comptes de la santé
+
+
+
+Le prix des dispositifs médicaux
+Les dispositifs médicaux sont déflatés à l’aide de six indices, correspondant chacun à une catégorie de dis-
+positifs :
+• L’optique médicale ;
+• Les audioprothèses ;
+• Les prothèses et orthèses ;
+• Les véhicules pour personnes en situation de handicap ;
+• Les autres dispositifs médicaux durables (matériel de traitements respiratoires à domicile, tire-laits) ;
+• Les dispositifs médicaux non durables (nutriments, pansements, etc.).
+
+Les dépenses d’optique médicale se divisent en trois sous-postes — les lentilles, les verres et les montures
+— chacun étant déflaté à l’aide d’indices spécifiques.
+
+Les dépenses d’audioprothèses sont déflatées à l’aide d’un indice spécifique.
+
+Des modifications ont été apportées lors de l’édition 2026 concernant le partage volume/prix des prothèses
+et orthèses, des véhicules pour personnes en situation de handicap, des autres dispositifs médicaux du-
+rables, et des dispositifs médicaux non durables.
+
+Dans l’édition 2025, les dépenses de prothèses et orthèses étaient déflatées à l’aide de l’indice de prix de
+l’Insee relatifs aux appareils orthopédiques et prothèses. Dans l’édition 2026, les dépenses de bas de con-
+tention sont isolées du poste, et déflatées avec l’indice de prix relatif à la fabrication d’articles à maille. Les
+autres prothèses et orthèses sont déflatés avec l’indice de prix relatif au matériel médico-chirurgical. Les
+dépenses de bas de contention1 n’étant pas isolables avec l’année 2021, la série est reconstituée sur la
+période 2010-2020 comme une part fixe des dépenses totales de prothèses et orthèses sur cette même
+période. Cette part correspond à la part moyenne des bas de contention dans la dépense totale de prothèses-
+orthèses sur la période 2021-2024.
+
+Dans l’édition 2025, les dépenses de véhicules pour personnes en situation de handicap étaient déflatées à
+l’aide de l’indice de prix de l’Insee relatif aux fauteuils roulants. Dans l’édition 2026, la méthodologie est
+inchangée sur la période 2010-2015, seul cet indice étant disponible sur cette période. À partir de 2016, ce
+poste est scindé entre les fauteuils roulants, déflatés avec l’indice idoine, et les aides à la marche, déflatées
+avec l’indice de prix de l’Insee correspondant. Les dépenses de fauteuils roulants n’étant pas isolables avant
+l’année 2021, la série est reconstituée sur la période 2016-2020 comme une part fixe des dépenses totales
+de VPH sur cette même période. Cette part correspond à la part moyenne des fauteuils roulants dans la
+dépense totale de VPH sur la période 2021-2024.
+
+Pour les autres dispositifs médicaux durables et les dispositifs médicaux non durables, dans l’édition 2025,
+deux indices de prix étaient utilisés. Les dépenses de pansements et nutriments étaient déflatées par l’indice
+relatif aux autres produits pharmaceutiques, les dépenses de matériels chirurgicaux et appareils par l’indice
+relatif matériel chirurgical. Dans l’édition 2026, les autres dispositifs médicaux durables et les dépenses de
+dispositifs médicaux non durables qui sont du matériel médico-chirurgical (perfusions, coussins anti-es-
+carres) sont déflatées par l’indice relatif au matériel chirurgical, tandis que les dépenses des autres dispositifs
+médicaux non durables sont déflatées par l’indice de prix relatifs à la fabrication d’autres produits alimentaires
+non classés ailleurs lorsque ce sont des nutriments, et par l’indice de prix relatif aux autres produits pharma-
+ceutiques sinon (dispositifs contraceptifs, seringues, pansements, etc.).
+
+Les remises conventionnelles sur dispositifs médicaux sont rattachées au poste des autres dispositifs médi-
+caux durables, et ces derniers sont déflatés nets des remises conventionnelles.
+
+Le prix des soins des auxiliaires médicaux
+Les indices calculés par la Cnam tiennent compte précisément des évolutions de tarifs décidées lors des
+avenants signés entre l’Assurance maladie et les fédérations professionnelles. Cinq professions sont défla-
+tées par un indice de prix qui leur est spécifique : infirmières, kinésithérapeutes, orthophonistes, orthoptistes
+
+
+
+
+1 Les montants avant 2021 ne sont pas issus du SNDS, mais d’autres données, notamment comptables, et rétropo-
+lées à un niveau d’agrégation moins fin (annexe 3). Ainsi, des dépenses spécifiques comme celles de bas de con-
+tention, des fauteuils roulants, ou des échographies, sont bien comptabilisées, mais non isolables au sein des agré-
+gats.
+
+
+
+242               Les dépenses de santé en 2025 > Édition 2026 > Drees
