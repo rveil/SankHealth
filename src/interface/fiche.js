@@ -19,6 +19,7 @@ import { estPerimetre, PREFIXE_PERIMETRE, evolution, evolutionMontree, rang, par
 import { LIBELLES_STATUT } from '../statut.js';
 import { texteDuNoeud } from '../fiches.js';
 import { ficheMetier } from '../professions-vue.js';
+import { effectifsOffreur } from '../effectifs.js';
 import { Panneau } from './panneau.js';
 import { PRORATA } from '../filtres.js';
 import { estOrganisme, decomposerEntite, idEntiteOrganisme } from '../organismes.js';
@@ -140,13 +141,15 @@ export function contenuFiche(app, id) {
     // Fourchette d'une estimation, quand les profils d'emploi en donnent une.
     fourchette: n.fourchette ? 'Estimation : ' + fmtFourchette(n.fourchette) : null,
     part: pct(n.value, g.totalPerimetre != null ? g.totalPerimetre : g.total), partLibelle,
+    // onglet « Effectifs » (version 0.75.0, lot 5) : offreurs de soins, vue CSBM, là où une source publique existe
+    effectifs: S.perimetre === 'csbm' && (n.kind === 'acteur' || n.kind === 'interm') ? effectifsOffreur(donnees, id) : null,
     partCsbm: S.perimetre === 'professions' && modele.YEARS[S.year] ? pct(n.value, modele.YEARS[S.year].csbm) + ' de la CSBM' : null,
     perspective: perspectiveDuNoeud(app, id, base),
     ecarts: amontCsbm(S.perimetre) && !niveau2 ? ecartsDuNoeud(app, n) : null,
     flux, fluxTitre, couleur: app.nodeColor(n),
     // structures d'exercice coordonné : totaux publiés et repères hors champ (version 0.31.0)
     reperes: amontCsbm(S.perimetre) && !niveau2 ? reperesDuNoeud(donnees, id, S.year, n.value) : null,
-    sources: [...new Set([...(metier ? metier.sources : []), ...(secteurs ? secteurs.sources : []), ...(niveau2 ? niveau2.sources : []), ...(amontCsbm(S.perimetre) ? sourcesDesReperes(donnees, id) : []), ...(finInfo ? finInfo.sources : []), ...(modes && modes.source ? [modes.source] : []), ...sourcesFiche(modele, n, texte, S.perimetre), ...sourcesOrganismes])].map(s => ({ id: s, ...donnees.sources.sources[s] })).filter(s => s.libelle),
+    sources: [...new Set([...(metier ? metier.sources : []), ...(S.perimetre === 'csbm' && (n.kind === 'acteur' || n.kind === 'interm') ? ((effectifsOffreur(donnees, id) || {}).sources || []) : []), ...(secteurs ? secteurs.sources : []), ...(niveau2 ? niveau2.sources : []), ...(amontCsbm(S.perimetre) ? sourcesDesReperes(donnees, id) : []), ...(finInfo ? finInfo.sources : []), ...(modes && modes.source ? [modes.source] : []), ...sourcesFiche(modele, n, texte, S.perimetre), ...sourcesOrganismes])].map(s => ({ id: s, ...donnees.sources.sources[s] })).filter(s => s.libelle),
     // sources de vérification (version 0.28.0) et écarts signalés sur la page « Écarts et incohérences »
     verifications: verificationsDuBloc(donnees, id, S.year),
     ecartsSignales: ecartsDuBloc(donnees, id),
@@ -495,6 +498,7 @@ export const ONGLETS = [
   { id: 'essentiel', libelle: 'Essentiel' },
   { id: 'evolution', libelle: 'Évolution' },
   { id: 'detail', libelle: 'Détail' },
+  { id: 'effectifs', libelle: 'Effectifs' },
   { id: 'sources', libelle: 'Sources' },
 ];
 // Lignes de la mise en perspective rangées dans l'onglet « Évolution ».
@@ -578,7 +582,9 @@ export function contenusOnglets(fiche, app) {
     // signaler une erreur sur ce bloc (version 0.74) : courriel prérempli
     app ? html`<${LienSignaler} app=${app} bloc=${fiche.titre} identifiant=${fiche.id} montant=${fiche.montant} statut=${fiche.statut ? LIBELLES_STATUT[fiche.statut] : ''} />` : null,
   ];
-  const r = { essentiel, evolution, detail, sources };
+  // effectifs des offreurs (version 0.75.0, lot 5) : effectifs seuls, aucun ratio
+  const effectifs = [fiche.effectifs && app ? html`<${Effectifs} e=${fiche.effectifs} sources=${app.props.donnees.sources} />` : null];
+  const r = { essentiel, evolution, detail, effectifs, sources };
   for (const k of Object.keys(r)) r[k] = r[k].filter(Boolean);
   return r;
 }
@@ -752,6 +758,26 @@ function ReperesMetier({ m }) {
       <span class="flux-valeur">${l.texte}</span>
     </div>
     <p class="hf-perspective-note">${l.note}</p>`)}</div>
+  </div>`;
+}
+
+// Onglet « Effectifs » (version 0.75.0, lot 5) : tableaux par bloc, champ, statut et source.
+function Effectifs({ e, sources }) {
+  const src = id => { const x = sources.sources && sources.sources[id], o = x && sources.organismes && sources.organismes[x.organisme]; return x ? `${o ? o.court : x.organisme}, ${x.edition}` : id; };
+  return html`<div class="hf-effectifs">
+    ${e.blocs.map((b, i) => html`<section key=${i} class="hf-effectifs-bloc" data-effectifs=${b.type} aria-label=${b.titre}>
+      <h4>${b.titre}</h4>
+      <table class="hf-reperes-table hf-effectifs-table">
+        <caption class="hf-invisible">${b.titre}</caption>
+        ${b.type === 'serie' ? html`
+          <thead><tr><th scope="col">Année</th>${b.colonnes.map(c => html`<th scope="col">${c.libelle} ${pastille(c.statut)}</th>`)}</tr></thead>
+          <tbody>${b.lignes.map(l => html`<tr><th scope="row" class="hf-num">${l.annee}</th>${l.valeurs.map(v => html`<td class="hf-num">${v}</td>`)}</tr>`)}</tbody>`
+        : html`
+          <thead><tr><th scope="col"></th>${b.annees.map(a => html`<th scope="col" class="hf-num">${a}</th>`)}</tr></thead>
+          <tbody>${b.lignes.map(l => html`<tr class=${l.total ? 'hf-effectifs-total' : ''}><th scope="row">${l.libelle}</th>${l.valeurs.map(v => html`<td class="hf-num">${v}</td>`)}</tr>`)}</tbody>`}
+      </table>
+      ${i && e.blocs[i - 1].champ === b.champ && e.blocs[i - 1].type === b.type ? null : html`<p class="hf-perspective-note"><strong>Champ.</strong> ${b.champ}${b.methodes.length ? ' ' + [...new Set(b.methodes)].join(' ') : ''}${' '}Source : ${[...new Set(b.sources)].map(src).join(' ; ')}.${b.type === 'liste' ? html` ${pastille(b.lignes[0].statut)}` : null}</p>`}
+    </section>`)}
   </div>`;
 }
 

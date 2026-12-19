@@ -575,6 +575,8 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
   background: none; color: var(--muted); cursor: pointer; }
 .hf-onglet[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
 .hf-onglet:hover { color: var(--ink); }
+/* cinq onglets (« Effectifs », version 0.75.0) : ils tiennent dans le panneau de la fiche */
+.hf-fiche-onglets .hf-onglet { padding-left: 5px; padding-right: 5px; }
 .hf-onglet-panneau:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .hf-onglet-titre-impression { display: none; }
 /* onglets de la fenêtre « i » (version 0.72.0) : défilent horizontalement si la place manque */
@@ -1505,3 +1507,19 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
 .hf-carte-table { width: 100%; max-width: 420px; }
 .hf-carte-table caption { text-align: left; font-size: 12px; color: var(--muted); padding: 4px 0; }
 .hf-carte-table td { text-align: right; }
+
+/* ---- Onglet « Effectifs » des fiches des offreurs (version 0.75.0, lot 5) ---- */
+.hf-effectifs-bloc { margin-bottom: 14px; }
+.hf-effectifs-bloc h4 { margin: 0 0 4px; font-size: 13px; color: var(--ink); }
+.hf-effectifs-table { width: 100%; }
+.hf-effectifs-table th[scope="col"] { font-size: 11.5px; font-weight: 600; color: var(--muted); }
+.hf-effectifs-table td, .hf-effectifs-table td:last-child { text-align: right; color: var(--ink); }
+.hf-effectifs-table thead th:last-child { text-align: right; }
+.hf-effectifs-total th, .hf-effectifs-total td { font-weight: 700; border-top: 1px solid var(--line); }
+@media print {
+  /* onglet « Effectifs » imprimé serré : la fiche reste dans ses pages */
+  .hf-effectifs-bloc { margin-bottom: 6px; }
+  .hf-effectifs-table th, .hf-effectifs-table td { padding: 1px 4px; font-size: 10px; line-height: 1.25; }
+  .hf-effectifs-table .hf-statut { font-size: 8px; padding: 0 3px; }
+  .hf-effectifs .hf-perspective-note { font-size: 9.5px; line-height: 1.3; margin: 2px 0 0; }
+}

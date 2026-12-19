@@ -241,6 +241,73 @@ function effectifsRpps(prof) {
     salarie: enrEff(serie(a => sh[a] + as[a]), `${ref} ; exercice salarié (hospitalier ou autre)`),
   };
 }
+// Effectifs RPPS d'un sous-ensemble : spécialités agrégées des médecins (version 0.75.0, lot 5).
+function effectifsMedSpec(spec, libelle) {
+  const ref = `DREES, démographie des professionnels de santé, RPPS, effectifs au 1er janvier, France entière, ${libelle} (extrait sources/drees-professions/demographie-medecins-2021-2026.csv)`;
+  const g = ex => serie(a => rppsMed(ex, a, spec));
+  const lib = g('1-Libéral'), mix = g('2-Mixte'), sh = g('3-Salarié hospitalier'), as = g('4-Autre Salarié');
+  return {
+    total: enrEff(g('0-Ensemble'), ref),
+    liberal: enrEff(serie(a => lib[a] + mix[a]), `${ref} ; exercice libéral ou mixte`),
+    salarie: enrEff(serie(a => sh[a] + as[a]), `${ref} ; exercice salarié (hospitalier ou autre)`),
+  };
+}
+// Effectifs RPPS d'une profession dans un secteur d'activité (pharmaciens : officine, laboratoire).
+function effectifsSecteur(prof, secteur, libelle) {
+  const ref = `DREES, démographie des professionnels de santé, RPPS, effectifs au 1er janvier, France entière, secteur « ${libelle} » (extrait sources/drees-professions/demographie-${prof}-2021-2026.csv)`;
+  const g = ex => serie(a => rpps(prof, secteur, ex, a));
+  const lib = g('1-Libéral'), mix = g('2-Mixte'), as = g('4-Autre Salarié');
+  return {
+    liberal: enrEff(serie(a => lib[a] + mix[a]), `${ref} ; exercice libéral ou mixte`),
+    salarie: enrEff(as, `${ref} ; exercice salarié`),
+  };
+}
+// Densités nationales pour 100 000 habitants publiées par la DREES (population Insee au 1er janvier).
+const DENS = p => `sources/drees-professions/densites-${p}-2021-2026.csv`;
+function densitesRpps(prof, spec = null, libelle = null) {
+  const filtre = ex => ({ territoire: '0-France entière', region: '00-Ensemble', departement: '000-Ensemble', exercice: ex, ...(spec ? { specialites_agregees: spec, specialites: '00-Ensemble' } : prof === 'medecins' ? { specialites_agregees: '00-Ensemble', specialites: '00-Ensemble' } : {}) });
+  const d = ex => serie(a => cellule(DENS(prof), filtre(ex), `densite_${a}`));
+  const ref = `DREES, démographie des professionnels de santé, RPPS, densité pour 100 000 habitants au 1er janvier, France entière${libelle ? ', ' + libelle : ''} (extrait sources/drees-professions/densites-${prof}-2021-2026.csv)`;
+  const lib = d('1-Libéral'), mix = d('2-Mixte');
+  const e = (valeurs, reference, statut = 'officiel', methode) => ({ valeurs, unite: 'pour 100 000 habitants', annee: 2026, statut, source: 'drees_demographie_ps', reference, date_controle: DATE_CONTROLE, ...(methode ? { methode } : {}) });
+  return {
+    total: e(d('0-Ensemble'), ref),
+    liberal: e(serie(a => Math.round((lib[a] + mix[a]) * 100) / 100), `${ref} ; exercice libéral ou mixte`, 'calcule', 'Somme des densités publiées des exercices « libéral » et « mixte » (même population de référence).'),
+  };
+}
+// Salariés du secteur hospitalier par groupe de professions (DREES, séries longues), au 31 décembre.
+const GROUPES_HOSP = [['medecins', 'Médecins et assimilés'], ['internes', 'Internes'], ['sages_femmes', 'Sages-femmes'], ['infirmiers', 'Infirmiers'], ['aides_soignants', 'Aides-soignants'], ['autres_soignants', 'dont Autres soignants'], ['administratifs', 'Filière administrative'], ['autres_non_soignants', 'dont Autres non soignants']];
+function salariesHospitaliers(secteur, cle) {
+  const ans = [2019, 2020, 2021, 2022, 2023, 2024];
+  const ref = g => `DREES, effectifs salariés hospitaliers, séries longues, ${secteur}, ${g}, salariés au 31 décembre, personnes physiques, France entière (extrait sources/drees-professions/effectifs-salaries-hospitaliers-2019-2024.csv)`;
+  const g = groupe => ({ valeurs: Object.fromEntries(ans.map(a => [a, Math.round(cellule(SERIE, { secteur, groupe }, String(a)))])), unite: 'personnes', annee: 2024, statut: 'officiel', source: 'drees_effectifs_hosp_series', reference: ref(groupe), date_controle: DATE_CONTROLE });
+  return { ...Object.fromEntries(GROUPES_HOSP.map(([k, groupe]) => [k, g(groupe)])), total: g(cle) };
+}
+// Ésane 2023 (Insee) : nombre d'entreprises et effectifs salariés en ETP d'une sous-classe.
+function esane(ligne, libelle) {
+  // extrait relevé à la consultation du 8 décembre 2026 (registre : insee_esane_2023)
+  const DATE_ESANE = '2026-12-08';
+  const ref = c => `Insee, Ésane 2023, caractéristiques comptables par sous-classe, ${libelle}, ${c} (extrait sources/insee/esane-2023-caracteristiques-extrait.csv, ligne ${ligne})`;
+  const v = c => cellule(ESANE, { ligne }, c);
+  return {
+    entreprises: { valeur: v("Nombre d'entreprises"), unite: 'entreprises', annee: 2023, statut: 'officiel', source: 'insee_esane_2023', reference: ref('nombre d’entreprises'), date_controle: DATE_ESANE },
+    salaries_etp: { valeur: v('Effectifs salariés en équivalent temps plein'), unite: 'ETP', annee: 2023, statut: 'officiel', source: 'insee_esane_2023', reference: ref('effectifs salariés en équivalent temps plein'), date_controle: DATE_ESANE },
+  };
+}
+// Repères des fiches des offreurs (onglet « Effectifs », lot 5) : établissements et entreprises.
+export function reperesOffreurs() {
+  return {
+    salaries_hospitaliers: { public: salariesHospitaliers('Secteur Public', 'Total Public'), prive: salariesHospitaliers('Secteur Privé', 'Total Privé') },
+    esane: {
+      pharmacies: esane('1010', 'commerce de détail de produits pharmaceutiques (4773Z)'),
+      laboratoires: esane('1471', 'laboratoires d’analyses médicales (8690B)'),
+      ambulances: esane('1470', 'ambulances (8690A)'),
+      optique: esane('1020', 'commerces de détail d’optique (4778A)'),
+      articles_medicaux: esane('1012', 'commerce de détail d’articles médicaux et orthopédiques (4774Z)'),
+    },
+  };
+}
+
 function effectifsInfirmiers() {
   const ans = [2021, 2022, 2023];
   const sal = Object.fromEntries(ans.map(a => [a, cellule('sources/drees-professions/demographie-infirmieres-salariees-2021-2023.csv', { 'Région': '00-France entière (hors Mayotte)', 'Département': '00-France entière (hors Mayotte)', "Secteur d'activité": '0-Ensemble', 'Spécialité': '0-Ensemble', 'Sexe': '0-Ensemble', "Tranche d'âge": '00-Ensemble' }, `effectif_${a}`)]));
@@ -283,21 +350,26 @@ export function reperes() {
   return {
     medecins: {
       effectifs: effectifsRpps('medecins'),
+      densite: densitesRpps('medecins'),
+      specialites: {
+        generalistes: { effectifs: effectifsMedSpec('1-Médecine générale', 'médecine générale'), densite: densitesRpps('medecins', '1-Médecine générale', 'médecine générale') },
+        specialistes: { effectifs: effectifsMedSpec('2-Autres spécialités', 'autres spécialités'), densite: densitesRpps('medecins', '2-Autres spécialités', 'autres spécialités') },
+      },
       revenu_liberal: { generalistes: revenuDrees('Médecins', 'Omnipraticiens', 'Omnipraticiens'), ensemble: revenuDrees('Médecins', 'Ensemble', 'Ensemble') },
       rnai: { generalistes: rnaiCarmf('Médecine générale'), specialistes: rnaiCarmf('Moyenne des spécialistes'), ensemble: rnaiCarmf('Ensemble des déclarations') },
       salaire_hospitalier: salaire(6795, 'Médecins, chirurgiens-dentistes, 6 811 \\+4,8 6 915 \\+4,0 6 274 \\+5,7 6 795', 'médecins, chirurgiens-dentistes et pharmaciens'),
     },
-    dentistes: { effectifs: effectifsRpps('dentistes'), revenu_liberal: { ensemble: revenuDrees('Chirurgiens-dentistes') } },
-    pharmaciens: { effectifs: effectifsRpps('pharmaciens') },
+    dentistes: { effectifs: effectifsRpps('dentistes'), densite: densitesRpps('dentistes'), revenu_liberal: { ensemble: revenuDrees('Chirurgiens-dentistes') } },
+    pharmaciens: { effectifs: effectifsRpps('pharmaciens'), densite: densitesRpps('pharmaciens'), secteurs: { officine: effectifsSecteur('pharmaciens', '05-Pharmacie', 'Pharmacie'), laboratoire: effectifsSecteur('pharmaciens', '06-Laboratoire', 'Laboratoire') } },
     sages_femmes: {
-      effectifs: effectifsRpps('sages-femmes'), revenu_liberal: { ensemble: revenuDrees('Sages-femmes') },
+      effectifs: effectifsRpps('sages-femmes'), densite: densitesRpps('sages-femmes'), revenu_liberal: { ensemble: revenuDrees('Sages-femmes') },
       salaire_hospitalier: salaire(3538, 'Sages-femmes 3 569 \\+2,7 3 552 \\+4,7 3 345 \\+4,6 3 538', 'sages-femmes'),
     },
     infirmiers: {
       effectifs: effectifsInfirmiers(), revenu_liberal: { ensemble: revenuDrees('Infirmiers') },
       salaire_hospitalier: salaire(2804, 'Infirmiers 2 872 \\+2,2 2 625 \\+4,5 2 602 \\+4,2 2 804', 'infirmiers'),
     },
-    kines: { effectifs: effectifsRpps('kines'), revenu_liberal: { ensemble: revenuDrees('Kinésithérapeutes') } },
+    kines: { effectifs: effectifsRpps('kines'), densite: densitesRpps('kines'), revenu_liberal: { ensemble: revenuDrees('Kinésithérapeutes') } },
     aides_soignants: { salaire_hospitalier: salaire(2258, 'Aides soignants et agents 2 397 \\+4,4 1 988 \\+5,3 1 911 \\+5,5 2 258', 'aides-soignants et agents de service hospitalier') },
   };
 }
@@ -310,6 +382,7 @@ export function construire() {
     regles: REGLES,
     cles: cles(),
     reperes: reperes(),
+    reperes_offreurs: reperesOffreurs(),
   };
 }
 

@@ -122,8 +122,17 @@ export const DESCRIPTEURS = {
     const nomProf = id => ((P.professions || []).find(x => x.id === id) || {}).libelle || humaniser(id);
     const CLES = { hospitaliers_medicaux: 'personnel médical hospitalier', cliniques: 'salariés des cliniques', officines: 'salariés des officines', laboratoires: 'salariés des laboratoires' };
     if (p[1] === 'cles') return { libelle: `Répartition par profession : ${CLES[p[2]] || humaniser(p[2])}`, annee: (P.cles || {})[p[2]]?.annee ?? null };
+    // onglet « Effectifs » des offreurs (lot 5) : salariés hospitaliers et entreprises (Ésane)
+    if (p[1] === 'reperes_offreurs') {
+      if (p[2] === 'salaries_hospitaliers') return { libelle: `Salariés du secteur hospitalier ${p[3] === 'public' ? 'public' : 'privé'} : ${humaniser(p[4])}`, annee: null };
+      if (p[2] === 'esane') return { libelle: `${p[5] === 'entreprises' ? 'Entreprises' : 'Salariés en ETP'} : ${humaniser(p[3])} (Ésane)`, annee: 2023 };
+      return null;
+    }
+    if (p[1] === 'reperes' && (p[3] === 'specialites' || p[3] === 'secteurs')) {
+      return { libelle: `${p[5] === 'densite' ? 'Densité' : 'Effectifs'} : ${nomProf(p[2])} (${humaniser(p[4])})`, annee: null };
+    }
     if (p[1] === 'reperes') {
-      const R = { effectifs: 'Effectifs', revenu_liberal: 'Revenu libéral moyen', rnai: 'Revenu net d’activité indépendante moyen', salaire_hospitalier: 'Salaire hospitalier moyen' };
+      const R = { effectifs: 'Effectifs', densite: 'Densité pour 100 000 habitants', revenu_liberal: 'Revenu libéral moyen', rnai: 'Revenu net d’activité indépendante moyen', salaire_hospitalier: 'Salaire hospitalier moyen' };
       return { libelle: `${R[p[3]] || humaniser(p[3])} : ${nomProf(p[2])}${p[4] && p[4] !== 'ensemble' ? ` (${humaniser(p[4])})` : ''}`, annee: null };
     }
     return null;
