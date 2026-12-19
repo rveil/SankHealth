@@ -74,6 +74,7 @@ export function construireSommaire() {
   for (const s of main.querySelectorAll('nav.sommaire')) s.hidden = true;
 
   const liens = [];
+  const ouvertsALaMain = new Set();
   let n = 0;
   const branche = (liste, niveau) => creer('ul', { class: 'doc-sommaire-niveau' + niveau }, liste.map(x => {
     const a = creer('a', { href: '#' + x.cible.id }, x.texte);
@@ -84,7 +85,12 @@ export function construireSommaire() {
       const bascule = creer('button', { type: 'button', class: 'doc-sommaire-bascule', 'aria-expanded': 'false', 'aria-controls': id, 'aria-label': 'Déplier : ' + x.texte });
       const sous = branche(x.enfants, 2);
       sous.id = id; sous.hidden = true;
-      bascule.addEventListener('click', () => deplier(li, bascule.getAttribute('aria-expanded') !== 'true'));
+      // un chapitre ouvert à la main reste ouvert jusqu'à ce que le lecteur le referme
+      bascule.addEventListener('click', () => {
+        const ouvrir = bascule.getAttribute('aria-expanded') !== 'true';
+        if (ouvrir) ouvertsALaMain.add(li); else ouvertsALaMain.delete(li);
+        deplier(li, ouvrir);
+      });
       li.classList.add('a-enfants');
       li.prepend(bascule);
       li.append(sous);
@@ -166,9 +172,9 @@ export function construireSommaire() {
     courant = choisi;
     for (const l of liens) l.a.removeAttribute('aria-current');
     choisi.a.setAttribute('aria-current', 'location');
-    // branche de la section en cours dépliée, les autres repliées
     const liRacine = choisi.a.closest('.doc-sommaire-niveau1 > li');
-    for (const li of liste.querySelectorAll(':scope > li.a-enfants')) deplier(li, li === liRacine);
+    // seul le chapitre en cours se déplie de lui-même ; ceux ouverts à la main restent ouverts
+    for (const li of liste.querySelectorAll(':scope > li.a-enfants')) deplier(li, li === liRacine || ouvertsALaMain.has(li));
     // chapitre de la section en cours signalé ; au téléphone, « Chapitre › Section »
     for (const li of liste.querySelectorAll(':scope > li')) li.classList.toggle('chapitre-courant', li === liRacine);
     const chapitre = liRacine.querySelector(':scope > a').textContent;

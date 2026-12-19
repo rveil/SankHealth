@@ -81,6 +81,17 @@ test('limites : regroupement par chapitre lu dans textes.json, chaque point une 
   assert.throws(() => limitesParChapitre({ ...L, chapitres: [{ id: 'x', titre: 'x', points: ['inconnu'] }] }), /inconnu/);
 });
 
+test('filtres : plus de filtre « profession » dans les limites, le guide et le lisez-moi (supprimé en 0.70)', () => {
+  const textes = [lireTexte('guide.html'), lireTexte('lisez-moi.html'), ...L.points.map(p => p.texte + ' ' + (p.puces || []).join(' '))];
+  for (const t of textes) {
+    assert.doesNotMatch(t, /filtre profession|\(financeur, destination, profession\)|menu « Professions »|offreur de la profession/);
+  }
+  const filtres = L.points.find(p => p.id === 'filtres').texte;
+  assert.match(filtres, /bloc d’une colonne/);
+  assert.match(filtres, /anciennes adresses/);
+  assert.doesNotMatch(filtres, /\d/, 'aucun chiffre écrit à la main');
+});
+
 test('registre des sources : une sous-section par organisme principal, générée depuis le registre', async () => {
   const { donnees } = await chargerTout();
   const r = assemblerSourcesMethodes(donnees);

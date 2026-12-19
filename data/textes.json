@@ -296,7 +296,7 @@
       {
         "id": "filtres",
         "titre": "Filtres",
-        "texte": "Un filtre (financeur, destination, profession) n’affiche que les flux qui le concernent, avec leur total. L’emploi des ressources n’est pas traçable par financeur : en aval d’un financeur, les montants sont calculés au prorata de sa part dans les recettes de chaque offreur, en supposant qu’un euro est employé de la même façon quel que soit son financeur (statut « calculé »). Le filtre profession ne couvre que l’exercice libéral et les centres de santé ; il détaille d’office la colonne des offreurs. Le financeur « Entreprises », présent dans la seule DCSi, n’a pas de filtre."
+        "texte": "Un filtre porte sur un bloc d’une colonne (financeurs, offreurs de soins ou postes, destinations), à n’importe quel niveau : il n’affiche que les flux qui passent par ce bloc, avec leur total ; les filtres de colonnes différentes se cumulent. L’emploi des ressources n’est pas traçable par financeur : en aval d’un financeur, les montants sont calculés au prorata de sa part dans les recettes de chaque offreur, en supposant qu’un euro est employé de la même façon quel que soit son financeur (statut « calculé »). Les anciennes adresses qui filtraient une profession restent valides : elles ouvrent le bloc de l’offreur correspondant. Le financeur « Entreprises », présent dans la seule DCSi, n’a pas de filtre."
       },
       {
         "id": "ondam-et-dcsi",
