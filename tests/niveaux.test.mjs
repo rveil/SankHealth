@@ -78,7 +78,7 @@ test('niveau 1 : catégories homogènes, AP-HP et autres établissements publics
 });
 
 test('niveau 2 : sommes conservées, toutes années, CSBM et DCSi, financeurs détaillés ou non', () => {
-  assert.deepEqual(PARENTS.sort(), ['autres_ps', 'ch', 'chu_chr', 'cliniques', 'espic', 'mg', 'ms', 'transports']);
+  assert.deepEqual(PARENTS.sort(), ['autres_ps', 'ch', 'chu_chr', 'cliniques', 'espic', 'ide', 'mg', 'ms', 'transports']);
   for (const annee of ANNEES) for (const parent of PARENTS) for (const perimetre of ['csbm', 'dcsi']) for (const detailFin of [false, true]) {
     if (perimetre === 'dcsi' && detailFin) continue;
     verifierDetail(modele, annee, parent, { perimetre, detailFin });

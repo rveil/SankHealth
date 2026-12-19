@@ -2194,6 +2194,37 @@
       "lacune": "ms_specialites_2021_2024"
     },
     {
+      "offreur": "ide",
+      "nature": "categories",
+      "libelle": "pratique avancée isolée (Open DAMIR)",
+      "regle": "montants",
+      "libelle_autres": "Autres soins infirmiers",
+      "court_autres": "Autres soins infirmiers",
+      "membres": [
+        {
+          "id": "ipa",
+          "libelle": "IPA libérales",
+          "court": "IPA libérales",
+          "financement": {
+            "par_annee": {
+              "2021": {"amo": 0.000688, "etat": 0.000004, "amc": 0.000046, "menages": 0.000017},
+              "2022": {"amo": 0.002402, "etat": 0.000013, "amc": 0.000189, "menages": 0.000065},
+              "2023": {"amo": 0.005356, "etat": 0.000031, "amc": 0.000441, "menages": 0.000119},
+              "2024": {"amo": 0.009497, "etat": 0.000056, "amc": 0.000805, "menages": 0.000288},
+              "2025": {"amo": 0.01688, "etat": 0.000099, "amc": 0.001585, "menages": 0.00054}
+            },
+            "unite": "Md€",
+            "annee": null,
+            "statut": "estime",
+            "source": "open_damir",
+            "reference": "Open DAMIR, natures de prestation 3130 « PRATIQUE AVANCEE INFIRMIER PAI » et 3129 « PRATIQUE AVANCEE INFIRMIER MIP », exécutant infirmier en cabinet de ville, années de traitement 2021 à 2025. Extrait conservé dans sources/open-damir/ipa-2021-2025.tsv (script sources/open-damir/ipa.py) ; import : outils/importer-ipa.mjs.",
+            "date_controle": "2026-12-13",
+            "methode": "Dépense des forfaits de pratique avancée exécutés par un infirmier en cabinet de ville (Open DAMIR, natures PAI et MIP), remboursements traités dans l’année, toutes années de soins : 2021 : 0,8 M€ ; 2022 : 2,7 M€ ; 2023 : 5,9 M€ ; 2024 : 10,6 M€ ; 2025 : 19,1 M€. Ce montant est prélevé sur « Infirmiers (IDE) » ; « Autres soins infirmiers » reçoit le reste, financeur par financeur. Écart de champ, affiché et non corrigé : année de traitement au lieu de l’année de soins, dépense d’Open DAMIR au lieu de la consommation des comptes de la santé, dont le classement des forfaits n’est pas publié. La Sécurité sociale paie le remboursement mesuré dans Open DAMIR, Assurance maladie et complémentaire santé solidaire (88,4 % de la dépense en 2025) ; l’État suit sa part dans l’offreur ; complémentaires et ménages paient le reste, au prorata de leur financement de l’offreur. Hors du sous-bloc : les forfaits facturés par les centres de santé, compris dans les blocs des centres (2021 : 0,1 M€ ; 2022 : 0,3 M€ ; 2023 : 0,6 M€ ; 2024 : 1,2 M€ ; 2025 : 2,3 M€), et ceux facturés par les établissements de santé, compris dans les soins hospitaliers (2021 : 0,4 M€ ; 2022 : 1,6 M€ ; 2023 : 4,3 M€ ; 2024 : 7,8 M€ ; 2025 : 11,4 M€). Les IPA salariées et les actes infirmiers ordinaires facturés par des IPA ne sont pas isolables."
+          }
+        }
+      ]
+    },
+    {
       "offreur": "autres_ps",
       "nature": "categories",
       "libelle": "par profession (DREES)",
@@ -2799,7 +2830,7 @@
             "groupe": "forfaits",
             "regle": "amo",
             "exercice_coordonne": true,
-            "description": "Financements des protocoles de coopération entre professionnels de santé, pour la part rattachée aux médecins généralistes. Le dispositif Asalée (coopération entre médecins généralistes et infirmiers) relève de cette catégorie de protocoles ; la fiche ne le nomme pas.",
+            "description": "Financements des protocoles de coopération entre professionnels de santé, pour la part rattachée aux médecins généralistes. Le dispositif Asalée (coopération entre médecins généralistes et infirmiers) relève de cette catégorie de protocoles ; la fiche ne le nomme pas, et la part de sa subvention comprise dans cette ligne n’est pas publiée (page « Écarts et incohérences »).",
             "financement": {
               "par_annee": {
                 "2021": {"amo": 0.025, "etat": 0, "amc": 0, "menages": 0},

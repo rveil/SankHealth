@@ -71,3 +71,10 @@ Extraits conservés : `sources/open-damir/` (section « Infirmiers en pratique a
 ## 3. Accès
 
 Refus du site (contrôle anti-robot) : ameli.fr, assurance-maladie.ameli.fr, legifrance.gouv.fr. Refus du proxy de l'environnement : www2.assemblee-nationale.fr, www.asalee.org (non nécessaire). Les PDF de la DREES ont été obtenus par l'outil de lecture de pages web.
+
+## 4. Mise en œuvre (décisions de l'auteur du 19 décembre 2026)
+
+- **IPA** : membre `ipa` (« IPA libérales ») de l'offreur `ide`, au zoom, avec un reste « Autres soins infirmiers » ; groupe écrit par `outils/importer-ipa.mjs` (règle « montants » de `src/niveaux.js`). Champ retenu : forfaits exécutés en cabinet de ville seulement. Les forfaits facturés par les centres de santé ne sont pas prélevés sur IDE : l'offreur IDE est déjà diminué de la part des centres de santé, qui forment leurs propres blocs (structures d'exercice coordonné) ; ils sont signalés dans la méthode du sous-bloc, comme ceux des établissements. Statut « estimé » ; Sécurité sociale mesurée (Assurance maladie et complémentaire santé solidaire). Texte de fiche marqué `a_valider` ; avenants 7 et 9 cités par leur titre (registre : `jo_infirmiers_avenant7`, `jo_infirmiers_avenant9`, sans adresse ni consultation) ; rapport « Charges et produits » pour 2024 (`cnam_charges_produits_2024`).
+- **Asalée** : point `asalee-financement` de `data/ecarts.json`, rubrique « Données non disponibles en ligne » : montants de l'IGAS 2021 à 2023 (rapport) et 2024 (page de présentation), statut officiel ; circuit de financement en une phrase ; classement non publié ; ligne « Protocoles de coopération » de 2024 en regard. Relié aux fiches des généralistes et des infirmiers par ses blocs ; aucun prélèvement. Rien sur l'arrêt du financement.
+- **Glossaire** : entrées « IPA » et « Asalée ».
+

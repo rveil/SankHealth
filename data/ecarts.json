@@ -1164,6 +1164,87 @@
       },
       "sources": ["ccss_2026_10", "drees_cns"],
       "blocs": ["amo", "amo_rg", "amo_msa", "amo_rs"]
+    },
+    {
+      "id": "asalee-financement",
+      "rubrique": "non_disponible",
+      "titre": "Asalée : classement de la subvention dans les comptes de la santé et dans l’ONDAM",
+      "date": "2026-12-19",
+      "constat": "Le dispositif Asalée (infirmiers salariés d’une association, qui travaillent en cabinet avec des médecins généralistes) est financé par une subvention de l’Assurance Maladie, fondée sur l’article L. 221-1, 9° du code de la sécurité sociale, que la caisse nationale prescrit et que la CPAM des Deux-Sèvres verse. Montants versés selon l’IGAS : {v2021} en 2021, {v2022} en 2022, {v2023} en 2023 et {v2024} en 2024. Ni les comptes de la santé ni les documents de l’ONDAM ne disent où ces versements sont classés : le site ne les ajoute à aucun bloc. Pour mémoire, les comptes de la santé publient une ligne « Protocoles de coopération entre professionnels de santé », qui ne nomme pas Asalée : {proto_mg_2024} pour les médecins généralistes et {proto_ms_2024} pour les spécialistes en 2024.",
+      "montants": {
+        "v2021": {
+          "libelle": "Versements de l’Assurance Maladie à l’association Asalée, 2021",
+          "valeur": 0.04842,
+          "unite": "Md€",
+          "annee": 2021,
+          "statut": "officiel",
+          "source": "igas_2024_asalee",
+          "reference": "IGAS, rapport n° 2024-043R, tableau 2, p. 39 et 40 du PDF (montants de la CPAM des Deux-Sèvres, en millions d’euros). Extrait : sources/asalee/igas_2024-043R_rapport.txt.",
+          "date_controle": "2026-12-19"
+        },
+        "v2022": {
+          "libelle": "Versements de l’Assurance Maladie à l’association Asalée, 2022",
+          "valeur": 0.07379,
+          "unite": "Md€",
+          "annee": 2022,
+          "statut": "officiel",
+          "source": "igas_2024_asalee",
+          "reference": "IGAS, rapport n° 2024-043R, tableau 2, p. 39 et 40 du PDF (montants de la CPAM des Deux-Sèvres, en millions d’euros). Extrait : sources/asalee/igas_2024-043R_rapport.txt.",
+          "date_controle": "2026-12-19"
+        },
+        "v2023": {
+          "libelle": "Versements de l’Assurance Maladie à l’association Asalée, 2023",
+          "valeur": 0.083055,
+          "unite": "Md€",
+          "annee": 2023,
+          "statut": "officiel",
+          "source": "igas_2024_asalee",
+          "reference": "IGAS, rapport n° 2024-043R, tableau 2, p. 39 et 40 du PDF (montants de la CPAM des Deux-Sèvres, en millions d’euros). Extrait : sources/asalee/igas_2024-043R_rapport.txt.",
+          "date_controle": "2026-12-19"
+        },
+        "v2024": {
+          "libelle": "Financement de l’association Asalée par l’assurance maladie, 2024",
+          "valeur": 0.104,
+          "unite": "Md€",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "igas_2024_asalee_page",
+          "reference": "IGAS, page de présentation du rapport n° 2024-043R (montant arrondi au million d’euros). Extrait : sources/asalee/igas_page-web_2024-043R.txt.",
+          "date_controle": "2026-12-19"
+        },
+        "proto_mg_2024": {
+          "libelle": "Protocoles de coopération entre professionnels de santé, médecins généralistes, 2024",
+          "valeur": 0.047,
+          "unite": "Md€",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "drees_cns_2026_ouvrage",
+          "reference": "DREES, comptes de la santé, édition 2026, fiche 11, tableau 2 (p. 92 du PDF).",
+          "date_controle": "2026-12-07",
+          "reprend": "consommation.modes_remuneration.groupes[offreur=mg].modes[id=protocoles].financement.par_annee.2024.amo"
+        },
+        "proto_ms_2024": {
+          "libelle": "Protocoles de coopération entre professionnels de santé, médecins spécialistes, 2024",
+          "valeur": 0.036,
+          "unite": "Md€",
+          "annee": 2024,
+          "statut": "officiel",
+          "source": "drees_cns_2026_ouvrage",
+          "reference": "DREES, comptes de la santé, édition 2026, fiche 12 (p. 99 du PDF).",
+          "date_controle": "2026-12-07",
+          "reprend": "consommation.modes_remuneration.groupes[offreur=ms].modes[id=protocoles].financement.par_annee.2024.amo"
+        }
+      },
+      "hypotheses": [
+        "La subvention est vraisemblablement imputée sur l’ONDAM des soins de ville, hors fonds d’intervention régional.",
+        "Elle peut figurer, en tout ou partie, dans les contrats et assimilés des médecins (ligne des protocoles de coopération) ou des infirmiers, dans la prévention, ou hors du champ de la dépense courante de santé."
+      ],
+      "verification": {
+        "texte": "Demander à la DREES le poste des comptes de la santé où figure la subvention à Asalée et, s’il y a lieu, sa part dans la ligne des protocoles de coopération ; demander à la direction de la sécurité sociale le sous-objectif de l’ONDAM qui la porte et les montants versés en 2025.",
+        "aupres_de": "DREES ; direction de la sécurité sociale ; caisse nationale de l’Assurance Maladie"
+      },
+      "sources": ["igas_2024_asalee", "igas_2024_asalee_page", "drees_cns_2026_ouvrage"],
+      "blocs": ["mg", "ide"]
     }
   ]
 }

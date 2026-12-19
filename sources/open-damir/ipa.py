@@ -1,4 +1,4 @@
-"""Infirmiers en pratique avancée (IPA) dans Open DAMIR (recherche du 19 décembre 2026, non intégrée au site).
+"""Infirmiers en pratique avancée (IPA) dans Open DAMIR (recherche du 19 décembre 2026 ; intégrée au site par outils/importer-ipa.mjs).
 
 Usage : python3 ipa.py      (lit natures-AAAA.tsv, 2021 à 2025, écrit ipa-2021-2025.tsv ici)
 
