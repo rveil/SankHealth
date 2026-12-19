@@ -2,6 +2,12 @@
 
 Reconstitué à partir de l'historique git. La version courante est dans `data/site.json` ; la procédure de publication est dans `docs/mise-a-jour.md`. Les versions 0.2.0 ont été numérotées en parallèle par trois branches de travail (lots 1, 2 et 4), puis réunies en 0.3.0 et 0.4.0.
 
+## 0.76.1 — 19 décembre 2026
+
+- **Bandeau** : les sept cases (CSBM, ONDAM, DCSi, Pathologies, Professions, reste à charge, importations) ont la même largeur ; le bloc « Année » reste plus large (demande de l’auteur). Hauteur inchangée ; entre 1 101 et 1 399 px, le sous-titre des agrégats cède la place à la part du PIB.
+- **Tests** : largeurs égales à 1 920, 1 440, 1 280 et 1 024 px, hauteur du bandeau, aucun recouvrement.
+- **À valider par l’auteur** : à 1 024 px, « Reste à charge » passe sur deux lignes.
+
 ## 0.76.0 — 19 décembre 2026
 
 Périmètre « Professions » et effectifs (demandes de l’auteur).
