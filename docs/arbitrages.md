@@ -125,6 +125,7 @@ Inventaire : 16 points en quatre séries (données et méthodes ; sources et lib
 | 14 déc. 2026 | Revalorisations des conventions médicale (2024) et dentaire (2023) et du règlement arbitral (2023) : choix des mesures principales ; anciens tarifs calculés (consultation et majoration) ; mesures de 2026 programmées ; consultations longues non retenues faute d’ancien tarif ; consultation dentaire inchangée | 0.68.0 | Validés | Rien. |
 | 15 déc. 2026 | Revue d’ergonomie de la 0.70 : texte de la fiche « Médecins libéraux » (« Optam » en casse du site) ; sous-titre de l’en-tête ; au téléphone, consigne fusionnée dans la bande du fil d’Ariane et limites de la comparaison repliées derrière « Limites ▸ » ; légende des couleurs gardée dans le bandeau de comparaison ; choix d’une couleur des flux qui met fin à la comparaison ; répartition des rubriques entre les onglets de la fiche ; impression de la fiche sur trois pages au plus | 0.71.0 | Validés | Fait (0.71.0). |
 | 15 déc. 2026 | Textes des fiches « Médecins généralistes » et « Médecins spécialistes » (parts de secteur qualitatives ; honoraires perçus en clinique comptés avec l’hospitalisation privée) | 0.71.0 | Validés | Fait (0.71.1) : `a_valider` retiré. |
+| 19 déc. 2026 | Barre d’outils : libellés courts entre 1 024 et 1 200 px (« Offreurs », « Couleurs ») ; styles Contraste élevé et Daltonisme : oranges assombris de la comparaison pour tenir le contraste | 0.72.0 | Validés | Rien. |
 
 ## À faire (session principale)
 
