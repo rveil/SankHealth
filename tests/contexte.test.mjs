@@ -212,14 +212,16 @@ test('fenêtres « i » : panneaux de l’adresse, aller-retour par le lien', ()
     assert.match(ecrireEtat({ ...etatParDefaut(M), panneau: p }, M), new RegExp('panneau=' + p));
   }
   assert.equal(tuileDuPanneau('limites'), null);
-  assert.deepEqual(PANNEAUX_INFO.map(tuileDuPanneau), ['csbm', 'ondam', 'dcsi', 'pathologies', 'reste_a_charge', 'importations']);
+  // onglet « 3 agrégats » de la fenêtre à onglets (version 0.72.0)
+  assert.deepEqual(PANNEAUX_INFO.map(tuileDuPanneau), ['agregats', 'csbm', 'ondam', 'dcsi', 'pathologies', 'reste_a_charge', 'importations']);
 });
 
 test('textes des fenêtres : complets, sans chiffre écrit à la main, gabarits connus', () => {
   const T = D.textes.bandeau;
   const { description, ...textes } = T;
   void description;
-  assert.ok(!/\d/.test(JSON.stringify(textes)), 'chiffre écrit à la main dans textes.bandeau');
+  // exception : « Pourquoi 3 agrégats ? » (surtitre de l'onglet, version 0.72.0)
+  assert.ok(!/\d/.test(JSON.stringify(textes).replace(/Pourquoi 3 agrégats/g, '')), 'chiffre écrit à la main dans textes.bandeau');
   // gabarits remplis par l'interface et par les messages des graphiques (src/contexte.js, version 0.49.0)
   const GABARITS = new Set(['annee', 'rac_part', 'ondam', 'precedente', 'debut', 'fin',
     'proportion', 'rang', 'montant', 'part', 'code_sante', 'code_protection', 'maladie', 'code_maladie', 'montant_maladie',
@@ -232,7 +234,9 @@ test('textes des fenêtres : complets, sans chiffre écrit à la main, gabarits 
     for (const [, nom] of JSON.stringify(t).matchAll(/\{(\w+)\}/g)) assert.ok(GABARITS.has(nom), `${k} : gabarit {${nom}}`);
     for (const champ of ['bulles', 'rapprochement']) if (t[champ]) assert.ok(t[champ].titre && t[champ].mise_en_garde, `${k}.${champ}`);
   }
-  assert.deepEqual(Object.keys(T.tuiles), PANNEAUX_INFO.map(tuileDuPanneau));
+  assert.deepEqual(Object.keys(T.tuiles), PANNEAUX_INFO.map(tuileDuPanneau).filter(t => t !== 'agregats'));
+  // onglet « 3 agrégats » (version 0.72.0) : nature, titre et introduction
+  for (const champ of ['nature', 'titre', 'introduction']) assert.ok(typeof T.agregats[champ] === 'string' && T.agregats[champ].length > 10, `agregats.${champ}`);
   // CSBM : la mise en garde demandée par l'auteur ; pathologies : mention ODbL de data.ameli
   assert.match(T.tuiles.csbm.graphique.mise_en_garde, /n’est pas la consommation des ménages/);
   assert.match(T.tuiles.pathologies.licence, /data\.ameli\.fr.*ODbL/);

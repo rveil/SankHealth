@@ -35,16 +35,50 @@ test('filtres : nom long tronqué, libellé du menu sur une ligne, barre de mêm
       const apres = await mesure();
       assert.deepEqual(apres.titres, [1, 1, 1], `${w} px : libellés des menus sur une ligne`);
       assert.deepEqual(apres.boutons.map(Math.round), avant.boutons.map(Math.round), `${w} px : hauteur des menus inchangée`);
-      // valeur tronquée, nom complet au survol et dans le nom accessible
+      // version 0.72.0 : libellé court affiché (nom court des données, sinon sans la précision entre parenthèses),
+      // nom complet au survol et dans le nom accessible
       const bouton = page.locator('[data-filtre="off"] .hf-filtre-bouton');
-      const v = await bouton.locator('.hf-filtre-valeur').evaluate(e => ({ tronque: e.scrollWidth > e.clientWidth + 1, texte: e.textContent }));
-      assert.ok(v.tronque, `${w} px : nom long tronqué`);
       assert.match(await bouton.getAttribute('title'), /hors centres de lutte contre le cancer$/);
-      assert.match(v.texte, /hors centres de lutte contre le cancer$/, 'nom complet dans le texte du bouton (nom accessible)');
+      assert.match(await bouton.textContent(), /hors centres de lutte contre le cancer/, 'nom complet dans le nom accessible');
+      if (w > 767) assert.equal(await bouton.locator('.hf-filtre-valeur').textContent(), 'ESPIC hors CLCC', 'libellé court');
+      const v = await page.locator('[data-filtre="dest"] .hf-filtre-valeur').evaluate(e => ({ tronque: e.scrollWidth > e.clientWidth + 1, texte: e.textContent }));
+      assert.ok(!/\(/.test(v.texte), `${w} px : sans la précision entre parenthèses (${v.texte})`);
       assert.equal(await debordement(page), 0, `${w} px : aucun débordement`);
       await contexte.close();
     }
   } finally {
     await env.fermer();
   }
+});
+
+// Version 0.72.0 : sur ordinateur (dès 1024 px), la barre Filtrer / Apparence / Diffuser tient sur une
+// ligne, avec trois filtres aux noms les plus longs et une comparaison active.
+test('barre d’outils : une seule ligne à 1440, 1280 et 1024 px, trois filtres longs et comparaison, dans les quatre styles', { skip: SAUT, timeout: 400000 }, async t => {
+  const env = await demarrer(t);
+  if (!env) return;
+  try {
+    // quatre styles de dessin (version 0.72.0) : les bordures de 2 px du contraste élevé élargissent les boutons
+    for (const style of ['sobre', 'editorial', 'contraste', 'daltonisme']) for (const w of [1440, 1280, 1024]) {
+      const { page, contexte } = await ouvrir(env, { viewport: { width: w, height: 800 } });
+      await page.goto(env.adresse + `?comparer=2021&detail=fin,off,dest&financeur=${LONGS.fin}&offreur=${LONGS.off}&destination=${LONGS.dest}${style === 'sobre' ? '' : '&style=' + style}`);
+      await page.waitForSelector('.hf-comparaison');
+      const m = await page.evaluate(() => {
+        const o = document.querySelector('.hf-outils'), R = o.getBoundingClientRect();
+        const enfants = [...o.querySelectorAll('.hf-filtre-menu, .hf-outils-fin .hf-outil, .hf-menu > button')].filter(x => x.getBoundingClientRect().width);
+        const hauts = new Set(enfants.map(x => Math.round(x.getBoundingClientRect().top)));
+        const dehors = enfants.filter(x => x.getBoundingClientRect().right > R.right + 0.5).map(x => x.textContent);
+        // aucun contenu de bouton coupé : chaque bouton contient son chevron ou sa croix
+        const coupes = [...o.querySelectorAll('.hf-filtre-bouton')].filter(b => b.scrollWidth > b.clientWidth + 1).map(b => b.textContent);
+        return { lignes: hauts.size, h: R.height, dehors, coupes };
+      });
+      assert.equal(m.lignes, 1, `${style} ${w} px : une ligne`);
+      assert.ok(m.h < 45, `${style} ${w} px : hauteur ${m.h}`);
+      assert.deepEqual(m.dehors, [], `${style} ${w} px : rien hors de la barre`);
+      assert.deepEqual(m.coupes, [], `${style} ${w} px : aucun bouton coupé`);
+      assert.equal(await page.locator('.hf-plein-ecran').getAttribute('aria-label'), 'Plein écran');
+      assert.equal(await page.locator('#hf-titre-diffuser').textContent(), 'Diffuser', 'intitulé lu par les lecteurs d’écran');
+      assert.equal(await debordement(page), 0);
+      await contexte.close();
+    }
+  } finally { await env.fermer(); }
 });

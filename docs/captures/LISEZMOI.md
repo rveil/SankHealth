@@ -196,3 +196,15 @@ Captures soumises à l'auteur avant la livraison de la refonte des filtres et de
 | `2-ordinateur-1440-barre-masquee` | Barre d'outils masquée : les filtres actifs restent dans le bandeau (`?financeur=menages&entite=agg_es_pub&isoler=1&detailler=1`). |
 | `3-ordinateur-1440-exporter-tableau` | Menu « Exporter » ouvert, avec « Voir le tableau des flux » (`?financeur=menages`). |
 | `4-telephone-390`, `5-telephone-390-panneaux` | Téléphone : bandeau de la vue (puces sous le fil d'Ariane), boutons « Filtres », « Apparence », « Exporter », panneaux « Apparence » et « Exporter » ouverts. |
+
+# Documentation — version 0.72
+
+Dossier `documentation-0.72/` : sommaire généré des pages de documentation et page « Versions » regroupée en étapes. Ordinateur 1440 × 900 ; téléphone 390 × 844.
+
+| Capture | Ce qu'elle montre |
+|---|---|
+| `guide-1440` | Guide d’utilisation : sommaire collant à gauche, section en cours (« Filtres ») surlignée. |
+| `guide-390-ferme`, `guide-390-ouvert` | Téléphone : ligne « Sommaire · section en cours » sous le bandeau figé, puis liste déroulée par-dessus le texte. |
+| `versions-1440`, `versions-1440-etapes` | Versions : étapes avec période tirée du journal, résumé et détail repliable ; l’étape en cours est ouverte. |
+| `versions-390` | Versions au téléphone. |
+| `ecarts-1440` | Écarts et incohérences : rubriques et points (sous-sections repliables) dans le sommaire. |

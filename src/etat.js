@@ -63,7 +63,8 @@ import { videoDisponible } from './video.js';
 // des titres de colonnes (bouton « i », 0.24.0) : src/arborescences.js.
 export const PANNEAUX_COLONNES = ['colonne-financeurs', 'colonne-modes', 'colonne-offreurs', 'colonne-intermediaires', 'colonne-destinations'];
 // Fenêtres « i » des tuiles du bandeau (lot 6, version 0.47.0) : src/contexte.js.
-export const PANNEAUX_INFO = ['info-csbm', 'info-ondam', 'info-dcsi', 'info-pathologies', 'info-reste_a_charge', 'info-importations'];
+// fenêtre « i » à onglets (version 0.72.0) : « info-agregats » ouvre l'onglet « 3 agrégats »
+export const PANNEAUX_INFO = ['info-agregats', 'info-csbm', 'info-ondam', 'info-dcsi', 'info-pathologies', 'info-reste_a_charge', 'info-importations'];
 export const PANNEAUX = ['tableau', 'limites', 'explorer', 'parcours', 'video', 'aide', ...PANNEAUX_COLONNES, ...PANNEAUX_INFO];
 // Lectures guidées : la démo générale (« parcours=demo », ou le raccourci
 // « ?demo »), les parcours thématiques et les questions d'« Explorer ». Les
@@ -132,7 +133,7 @@ export function etatParDefaut(modele) {
   return {
     year: modele.DEFAULT_YEAR, perimetre: 'csbm', detail: { fin: false, off: false, dest: false },
     colorMode: 'neutre', theme: 'sobre', activeFin: null, activeOff: null, activeGroup: null,
-    entite: null, panneau: null, isoler: false, detailler: false, modes: false, secteurs: false, intermediaires: false, selection: null, comparer: null, reference: 'inflation', periode: null, parcours: null, etape: 0, integre: false,
+    entite: null, panneau: null, isoler: false, detailler: false, modes: false, secteurs: false, intermediaires: false, selection: null, comparer: null, reference: 'inflation', periode: null, parcours: null, etape: 0, integre: false, barreMasquee: false,
   };
 }
 
@@ -329,10 +330,13 @@ export function lireEtat(chaine, modele, parcours = [], organismes = []) {
     && (e.perimetre === 'pathologies') === estBlocPathologie(modele, selection)) e.selection = selection;
   // mode intégrable (version 0.41.0) : le seul diagramme, pour un <iframe>
   if (p.get('integre') === '1') e.integre = true;
+  // commandes masquées (version 0.72.0) : bandeau des tuiles et barre d'outils repliés
+  if (p.get('commandes') === 'masquees') e.barreMasquee = true;
   const comparer = p.get('comparer');
   if (comparer && annees.includes(comparer) && comparaisonPossible(modele, e.perimetre, e.year, +comparer)) e.comparer = +comparer;
-  // référence de la comparaison (version 0.71.0) : inflation par défaut, « reference=total » pour le total de la vue
-  if (e.comparer != null && p.get('reference') === 'total') e.reference = 'total';
+  // référence de la comparaison (version 0.71.0) : inflation par défaut, « reference=total » pour l'agrégat entier
+  // « reference=filtre » (version 0.72.0) : l'agrégat restreint par les filtres actifs
+  if (e.comparer != null && ['total', 'filtre'].includes(p.get('reference'))) e.reference = p.get('reference');
   // période de lecture de l'évolution (fiche : taux de croissance annuel moyen), « 2022-2025 »
   const periode = /^(\d{4})-(\d{4})$/.exec(p.get('periode') || '');
   if (periode && annees.includes(periode[1]) && annees.includes(periode[2]) && +periode[1] < +periode[2]) e.periode = { de: +periode[1], a: +periode[2] };
@@ -373,10 +377,13 @@ export function ecrireEtat(e, modele) {
   if (PANNEAUX.includes(e.panneau)) p.set('panneau', e.panneau);
   if (e.comparer != null && e.comparer !== e.year) {
     p.set('comparer', String(e.comparer));
-    if (e.reference === 'total') p.set('reference', 'total');
+    // agrégat filtré sans filtre actif : retour à l'agrégat entier
+    if (e.reference === 'total' || (e.reference === 'filtre' && !(e.activeFin || e.activeOff || e.activeGroup))) p.set('reference', 'total');
+    else if (e.reference === 'filtre') p.set('reference', 'filtre');
   }
   if (e.periode) p.set('periode', `${e.periode.de}-${e.periode.a}`);
   if (e.integre) p.set('integre', '1');
+  if (e.barreMasquee) p.set('commandes', 'masquees');
   if (e.parcours) { p.set('parcours', e.parcours); p.set('etape', String((e.etape || 0) + 1)); }
   return p.toString();
 }
@@ -384,5 +391,5 @@ export function ecrireEtat(e, modele) {
 // Champs de l'état portés par l'adresse.
 export const CHAMPS_ADRESSE = Object.keys({
   year: 0, perimetre: 0, detail: 0, colorMode: 0, theme: 0, activeFin: 0, activeOff: 0, activeGroup: 0,
-  entite: 0, panneau: 0, isoler: 0, detailler: 0, modes: 0, secteurs: 0, intermediaires: 0, selection: 0, comparer: 0, reference: 0, periode: 0, parcours: 0, etape: 0, integre: 0,
+  entite: 0, panneau: 0, isoler: 0, detailler: 0, modes: 0, secteurs: 0, intermediaires: 0, selection: 0, comparer: 0, reference: 0, periode: 0, parcours: 0, etape: 0, integre: 0, barreMasquee: 0,
 });

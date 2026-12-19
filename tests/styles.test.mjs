@@ -9,8 +9,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { chargerTout, lireTexte } from './aides.mjs';
 import { lireEtat, ecrireEtat, etatParDefaut, STYLES } from '../src/etat.js';
-import { LISTE_STYLES, palette, couleurDuStyle, opaciteDuStyle, habillageDuStyle } from '../src/interface/styles-dessin.js';
-import { COULEURS, OPACITE, couleurVue, legendeTexte } from '../src/differentiel.js';
+import { LISTE_STYLES, palette, couleurDuStyle, opaciteDuStyle, habillageDuStyle, estSombre } from '../src/interface/styles-dessin.js';
+import { COULEURS, OPACITE, CLASSES, couleurVue, legendeTexte } from '../src/differentiel.js';
 import { contraste } from '../src/interface/contraste.js';
 import { FORMES, distanceMinimale, simuler } from '../outils/daltonisme.mjs';
 import { SAUT, demarrer, ouvrir, dessinAJour, partager, style as choisirStyle, couleurs as choisirCouleurs } from './navigateur.mjs';
@@ -60,7 +60,7 @@ test('variables CSS : chaque style définit ses couleurs ; textes contrastés (7
   const c = variables('contraste');
   assert.equal(c.bg, '#ffffff'); assert.equal(c.panel, '#ffffff'); assert.equal(c.ink, '#000000');
   // bordures de 2 px sur les boutons, anneau de focus de 3 px
-  assert.match(CSS, /\.hf-root\[data-style="contraste"\] select, \.hf-root\[data-style="contraste"\] input \{ border: 2px solid #000000; \}/);
+  assert.match(CSS, /\.hf-root\[data-style="contraste"\] select, \.hf-root\[data-style="contraste"\] input \{ border: 1px solid #000000; box-shadow: inset 0 0 0 1px #000000; \}/);
   assert.match(CSS, /\.hf-root\[data-style="contraste"\] :focus-visible \{ outline: 3px solid #000000;/);
   // contraste élevé : lignes de séparation en gris foncé (au moins 3:1), pas en noir
   assert.ok(c.line !== '#000000' && contraste(c.line, c.bg) >= 3, 'contraste : --line ' + c.line);
@@ -68,23 +68,38 @@ test('variables CSS : chaque style définit ses couleurs ; textes contrastés (7
   assert.doesNotMatch(CSS, /data-style="(sombre|nb)"/);
 });
 
-test('couleurs d’écart de chaque style : 3:1 au moins sur le fond, plus vite et moins vite distincts', () => {
+test('comparaison en sept classes : variables --comp-* de Contraste élevé et Daltonisme égales à la palette de repli ; 3:1 sur le fond, intensités ordonnées et distinctes', () => {
+  const FOND = { clair: palette('sobre').bg, sombre: palette('editorial').bg, contraste: palette('contraste').bg, daltonisme: palette('daltonisme').bg };
   for (const id of STYLES) {
     const h = habillageDuStyle(id), fond = palette(id).bg;
-    for (const classe of ['plus', 'moins', 'comme']) {
+    assert.equal(fond, FOND[h], id);
+    for (const classe of CLASSES) {
+      // trait à 72 % d'opacité sur le fond du style, non texte : 3:1 (WCAG 1.4.11)
       const r = contraste(couleurVue(classe, h, fond), fond);
       assert.ok(r >= 3, `${id} ${classe} : ${r.toFixed(2)}`);
     }
-    assert.ok(contraste(COULEURS[h].plus, COULEURS[h].moins) >= 1.4, `${id} : plus contre moins`);
-    assert.ok(OPACITE.aval < OPACITE.plus);
+    // intensités voisines d'un même sens : luminances distinctes (au moins 1,3:1), ordonnées
+    for (const sens of ['plus', 'moins']) {
+      for (const [a, b] of [[1, 2], [2, 3]]) assert.ok(contraste(couleurVue(`${sens}-${a}`, h, fond), couleurVue(`${sens}-${b}`, h, fond)) >= 1.3, `${id} ${sens}-${a} / ${sens}-${b}`);
+      const l = [1, 2, 3].map(k => contraste(COULEURS[h][`${sens}-${k}`], '#000000'));
+      if (!estSombre(id)) assert.ok(l[0] > l[1] && l[1] > l[2], `${id} ${sens} : intensités ordonnées`);
+    }
+    assert.ok(CLASSES.every(c => OPACITE.aval < OPACITE[c]));
   }
   assert.equal(habillageDuStyle('sobre'), 'clair');
   assert.equal(habillageDuStyle('editorial'), 'sombre');
+  assert.equal(habillageDuStyle('contraste'), 'contraste');
   assert.equal(habillageDuStyle('daltonisme'), 'daltonisme');
-  assert.equal(habillageDuStyle('contraste'), 'clair');
-  assert.deepEqual(Object.keys(COULEURS), ['clair', 'sombre', 'daltonisme']);
-  // daltonisme : orange (plus vite) et bleu (moins vite)
-  assert.match(legendeTexte('daltonisme', 'inflation'), /plus vite que les prix orange foncé, moins vite bleus/);
+  assert.deepEqual(Object.keys(COULEURS), ['clair', 'sombre', 'contraste', 'daltonisme']);
+  // variables du thème égales à la palette de repli (exports, impression, tests)
+  for (const id of ['contraste', 'daltonisme']) {
+    const m = CSS.match(new RegExp(`\\.hf-root\\[data-style="${id}"\\] \\{ (--comp-[^}]*)\\}`));
+    assert.ok(m, id);
+    assert.deepEqual(Object.fromEntries([...m[1].matchAll(/--comp-([a-z0-9-]+): (#[0-9a-f]{6})/g)].map(x => [x[1], x[2]])), COULEURS[id], id);
+  }
+  // daltonisme : bleu d'Okabe et Ito et brun-orangé
+  assert.equal(COULEURS.daltonisme['moins-1'], '#0072b2');
+  assert.match(legendeTexte('daltonisme', 'inflation'), /plus vite que les prix brun-orangé, de plus en plus foncé.*moins vite bleus/);
 });
 
 test('daltonisme : palette d’Okabe et Ito, vérifiée en simulation de protanopie, deutéranopie et tritanopie (outil local)', () => {
@@ -92,7 +107,8 @@ test('daltonisme : palette d’Okabe et Ito, vérifiée en simulation de protano
   const fin = modele.FINANCEURS.map(f => couleurDuStyle(f.color, 'daltonisme'));
   for (const c of fin) assert.ok(OI.includes(c), `${c} : couleur d’Okabe et Ito`);
   const finSobre = modele.FINANCEURS.map(f => f.color);
-  const ecarts = ['plus', 'moins', 'comme'].map(k => COULEURS.daltonisme[k]), ecartsSobre = ['plus', 'moins', 'comme'].map(k => COULEURS.clair[k]);
+  // écarts : les trois classes fortes et la classe « comme » (moins vite fort, comme, plus vite fort)
+  const ecarts = ['moins-3', 'comme', 'plus-3'].map(k => COULEURS.daltonisme[k]), ecartsSobre = ['moins-3', 'comme', 'plus-3'].map(k => COULEURS.clair[k]);
   const v = variables('daltonisme'), vs = variables('sobre');
   const statuts = [v.officiel, v.calcule, v.estime], statutsSobre = [vs.officiel, vs.calcule, vs.estime];
   for (const forme of FORMES) {
@@ -100,31 +116,19 @@ test('daltonisme : palette d’Okabe et Ito, vérifiée en simulation de protano
     const f = distanceMinimale(fin, forme), e = distanceMinimale(ecarts, forme), s = distanceMinimale(statuts, forme);
     // ΔE*ab : au-delà de 15, deux couleurs se distinguent sans hésitation
     assert.ok(f.min >= 15, `${n} : financeurs ${f.min.toFixed(1)} (${f.paire})`);
-    assert.ok(e.min >= 25, `${n} : écarts ${e.min.toFixed(1)} (${e.paire})`);
+    assert.ok(e.min >= 15, `${n} : écarts ${e.min.toFixed(1)} (${e.paire})`);
     assert.ok(s.min >= 25, `${n} : statuts ${s.min.toFixed(1)} (${s.paire})`);
     // en cas de daltonisme, jamais moins distinguables qu'en style sobre
     if (forme) assert.ok(f.min >= distanceMinimale(finSobre, forme).min - 1e-9, `${n} : financeurs au moins aussi distincts qu’en sobre`);
     if (forme) assert.ok(s.min >= distanceMinimale(statutsSobre, forme).min - 1e-9, `${n} : statuts au moins aussi distincts qu’en sobre`);
-    assert.ok(e.min >= Math.min(25, distanceMinimale(ecartsSobre, forme).min), `${n} : écarts`);
+    assert.ok(e.min >= Math.min(15, distanceMinimale(ecartsSobre, forme).min), `${n} : écarts`);
+    // sens de l'écart : bleu et brun-orangé de même intensité restent distincts (vus à 72 % sur le fond)
+    const vu = k => couleurVue(k, 'daltonisme', palette('daltonisme').bg);
+    for (const k of [1, 2, 3]) assert.ok(distanceMinimale([vu('moins-' + k), vu('plus-' + k)], forme).min >= 10, `${n} : moins-${k} / plus-${k}`);
   }
   // la simulation est celle de Machado et al. (2009) : un rouge et un vert de même clarté se confondent en deutéranopie
   assert.ok(distanceMinimale(['#d62728', '#2ca02c'], 'deuteranopie').min < distanceMinimale(['#d62728', '#2ca02c'], null).min / 10);
   assert.equal(simuler('#ffffff', 'tritanopie'), '#ffffff');
-});
-
-test('comparaison en sept classes (préparée pour la 0.72) : Contraste élevé et Daltonisme définissent leurs sept couleurs, distinctes', () => {
-  const CLES = ['comp-moins-3', 'comp-moins-2', 'comp-moins-1', 'comp-egal', 'comp-plus-1', 'comp-plus-2', 'comp-plus-3'];
-  for (const id of ['contraste', 'daltonisme']) {
-    const v = variables(id);
-    for (const k of CLES) assert.ok(v[k], `${id} : --${k}`);
-    const cs = CLES.map(k => v[k]);
-    assert.equal(new Set(cs).size, 7, `${id} : sept couleurs distinctes`);
-    // intensités séparées : deux classes voisines d'un même sens diffèrent en luminance
-    for (const [a, b] of [[0, 1], [1, 2], [4, 5], [5, 6]]) assert.ok(contraste(cs[a], cs[b]) >= 1.25, `${id} : --${CLES[a]} / --${CLES[b]}`);
-  }
-  // daltonisme : bleu et orange d'Okabe et Ito parmi les intensités moyennes
-  const d = variables('daltonisme');
-  assert.equal(d['comp-moins-2'], '#0072b2'); assert.equal(d['comp-plus-2'], '#e69f00');
 });
 
 test('contraste élevé : flux nettement plus opaques ; autres styles inchangés', () => {
@@ -163,20 +167,21 @@ test('navigateur : menu « Style » (quatre choix), adresse, légende, export en
       // rien n'est stocké dans le navigateur
       assert.deepEqual(await page.evaluate(() => [localStorage.length, sessionStorage.length]), [0, 0]);
     });
-    await t.test('daltonisme : légende des écarts en orange et bleu ; export en image dans le style', async () => {
+    await t.test('daltonisme : échelle des écarts en bleu et brun-orangé ; export en image dans le style', async () => {
       await page.goto(env.adresse + '?style=daltonisme&comparer=2021');
       await page.waitForSelector('[data-noeud]');
       await dessinAJour(page);
       await page.locator('[data-bande="legende"]').click();
-      const fond = async k => page.locator(`#hf-panneau-legende [data-classe="${k}"] .hf-trait-ecart`).evaluate(e => getComputedStyle(e).backgroundColor);
-      assert.equal(await fond('plus'), 'rgb(122, 70, 0)');
-      assert.equal(await fond('moins'), 'rgb(0, 114, 178)');
+      // échelle de la légende : cases aux couleurs du style (variables --comp-*)
+      const fond = async k => page.locator(`#hf-panneau-legende [data-case="${k}"]`).evaluate(e => getComputedStyle(e).backgroundColor);
+      const rvb = h => `rgb(${[1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)).join(', ')})`;
+      for (const k of CLASSES) assert.equal(await fond(k), rvb(COULEURS.daltonisme[k]), k);
       await page.locator('[data-bande="legende"]').click();
       const [svg] = await Promise.all([page.waitForEvent('download'), partager(page, /Image SVG/)]);
       const texte = fs.readFileSync(await svg.path(), 'utf8');
       assert.ok(texte.includes(palette('daltonisme').bg), 'fond de l’image');
       assert.ok(texte.includes('#0072b2'), 'bleu d’Okabe et Ito dans l’image');
-      assert.match(texte, /orange foncé/, 'légende de l’image');
+      assert.match(texte, /brun-orangé/, 'légende de l’image');
     });
     await t.test('contraste élevé : contours de 2 px, flux plus opaques ; export en image', async () => {
       await page.goto(env.adresse + '?style=contraste');
@@ -185,7 +190,8 @@ test('navigateur : menu « Style » (quatre choix), adresse, légende, export en
       assert.equal(await page.locator('[data-noeud="secu"] rect').first().getAttribute('stroke-width'), '2');
       const op = await page.locator('.hf-diagramme path[stroke-opacity]').first().getAttribute('stroke-opacity');
       assert.ok(+op >= 0.8, 'opacité des flux ' + op);
-      assert.equal(await page.locator('.hf-outil').first().evaluate(e => getComputedStyle(e).borderTopWidth), '2px');
+      // bordure de 2 px : 1 px de bordure noire et 1 px d'ombre intérieure noire
+      assert.deepEqual(await page.locator('.hf-outil').first().evaluate(e => [getComputedStyle(e).borderTopWidth, getComputedStyle(e).borderTopColor, getComputedStyle(e).boxShadow]), ['1px', 'rgb(0, 0, 0)', 'rgb(0, 0, 0) 0px 0px 0px 1px inset']);
       const [png] = await Promise.all([page.waitForEvent('download'), partager(page, /Image PNG/)]);
       assert.ok(fs.statSync(await png.path()).size > 10000);
     });

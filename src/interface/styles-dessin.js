@@ -19,7 +19,7 @@
 export const LISTE_STYLES = [
   { id: 'sobre', libelle: 'Sobre' },
   { id: 'editorial', libelle: 'Éditorial' },
-  { id: 'contraste', libelle: 'Contraste élevé' },
+  { id: 'contraste', libelle: 'Contraste élevé', court: 'Contraste' },
   { id: 'daltonisme', libelle: 'Daltonisme' },
 ];
 export const libelleStyle = id => (LISTE_STYLES.find(s => s.id === id) || LISTE_STYLES[0]).libelle;
@@ -106,4 +106,4 @@ export function contourNoeud(style, entite, P) {
   return { stroke: entite ? P.ink : P.halo, width: entite ? 2 : 0.7 };
 }
 // Habillage des couleurs d'écart (src/differentiel.js).
-export const habillageDuStyle = style => (estSombre(style) ? 'sombre' : style === 'daltonisme' ? style : 'clair');
+export const habillageDuStyle = style => (estSombre(style) ? 'sombre' : style === 'daltonisme' || style === 'contraste' ? style : 'clair');

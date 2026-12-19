@@ -97,15 +97,18 @@ export function CarteParcours({ app }) {
   const quitter = () => quitterLecture(app);
   const etiquette = question ? 'Question' : `${demo ? p.titre : 'Parcours · ' + p.titre} · étape ${i + 1} sur ${p.etapes.length}`;
   // (la démo générale porte son propre titre, « Démo générale »)
+  // Version 0.72.0 : « Précédent » et « Suivant » dans un pied fixe ; seul le texte défile au-dessus.
   return html`<section class="hf-carte-parcours" aria-labelledby="hf-carte-parcours-titre" aria-live="polite">
     <div class="hf-carte-tete">
       <span class="type">${etiquette}</span>
       <button type="button" class="hf-fermer petit" onClick=${quitter} aria-label=${question ? 'Fermer la question' : demo ? 'Quitter la démo' : 'Quitter le parcours'}>×</button>
     </div>
-    <h2 id="hf-carte-parcours-titre">${question ? p.titre : gabarit(etape.titre, v)}</h2>
-    <p>${texte || 'Les données nécessaires à cette lecture ne sont pas disponibles pour l’année affichée.'}</p>
-    ${etape.liens ? html`<p class="hf-liens-etape">${etape.liens.map((l, k) => html`${k ? ' · ' : ''}<a href=${l.href}>${l.texte}</a>`)}</p>` : null}
-    ${etape.commande ? html`<p class="hf-commande"><strong>À essayer :</strong> ${gabarit(etape.commande, v)}</p>` : null}
+    <div class="hf-carte-texte" tabindex="0">
+      <h2 id="hf-carte-parcours-titre">${question ? p.titre : gabarit(etape.titre, v)}</h2>
+      <p>${texte || 'Les données nécessaires à cette lecture ne sont pas disponibles pour l’année affichée.'}</p>
+      ${etape.liens ? html`<p class="hf-liens-etape">${etape.liens.map((l, k) => html`${k ? ' · ' : ''}<a href=${l.href}>${l.texte}</a>`)}</p>` : null}
+      ${etape.commande ? html`<p class="hf-commande"><strong>À essayer :</strong> ${gabarit(etape.commande, v)}</p>` : null}
+    </div>
     ${question
       ? html`<div class="hf-carte-actions">
           <button type="button" class="hf-outil" onClick=${() => app.setState({ parcours: null, etape: 0, panneau: 'explorer', ongletExplorer: 'questions' })}>Autres questions</button>

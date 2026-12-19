@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lisez-moi — Les flux financiers de la santé en France</title>
+  <title>Lisez-moi — Les flux financiers du système de santé français</title>
   <meta name="description" content="Note de lecture : ce que montre le diagramme des flux financiers de la santé en France, comment le lire, les périmètres, les statuts des chiffres et leurs limites.">
   <meta name="author" content="Raphaël Veil">
   <link rel="icon" href="assets/icone.svg" type="image/svg+xml">
@@ -16,10 +16,10 @@
   <header class="doc-entete">
     <div class="doc-entete-interieur">
       <div class="doc-marque">
-        <span class="surtitre">Les flux financiers de la santé en France · Documentation</span>
+        <span class="surtitre">Les flux financiers du système de santé français · Documentation</span>
         <a class="doc-retour" href="index.html">← <span class="doc-retour-long">Retour au diagramme</span><span class="doc-retour-court">Diagramme</span></a>
       </div>
-      <nav class="doc-nav" aria-label="Documentation"><ul><li><a href="lisez-moi.html" aria-current="page">Lisez-moi</a></li><li><a href="guide.html">Guide</a></li><li><a href="sources-et-methodes.html">Sources et méthodes</a></li><li><a href="limites.html">Limites</a></li><li><a href="ecarts.html">Écarts et incohérences</a></li><li><a href="versions.html">Versions</a></li><li><a href="retours.html">Retours</a></li><li><a href="a-propos.html">À propos</a></li></ul></nav>
+      <nav class="doc-nav" aria-label="Documentation"><ul><li><a href="lisez-moi.html" aria-current="page">Lisez-moi</a></li><li><a href="guide.html">Guide d’utilisation</a></li><li><a href="sources-et-methodes.html">Sources et méthodes</a></li><li><a href="limites.html">Limites générales</a></li><li><a href="ecarts.html">Écarts et incohérences</a></li><li><a href="versions.html">Versions</a></li><li><a href="retours.html">Retours</a></li><li><a href="a-propos.html">À propos</a></li></ul></nav>
     </div>
   </header>
   <main id="contenu">
@@ -31,7 +31,7 @@
     <p>Il ne montre ni les actes, ni les prix unitaires, ni de projection ; les patients n’y figurent que comptés par pathologie, et les régimes ou caisses que dans le champ de leur source. Aucune donnée individuelle n’y figure. Ce n’est pas une publication officielle : c’est une lecture personnelle de données publiques (voir <a href="a-propos.html">À propos</a>).</p>
 
     <h2 id="lire-le-diagramme">Lire le diagramme</h2>
-    <p>Le diagramme se lit de gauche à droite : les <strong>financeurs</strong> (Sécurité sociale, État et collectivités, organismes complémentaires, ménages), les <strong>offreurs de soins</strong> (hôpitaux, professionnels libéraux, structures d’exercice coordonné, laboratoires, pharmacies…) et les <strong>destinations</strong> (ce que les offreurs font des recettes). Deux colonnes, les <strong>modes de rémunération</strong> et les <strong>intermédiaires</strong>, s’ajoutent sur demande (voir le <a href="guide.html#entite">Guide</a>).</p>
+    <p>Le diagramme se lit de gauche à droite : les <strong>financeurs</strong> (Sécurité sociale, État et collectivités, organismes complémentaires, ménages), les <strong>offreurs de soins</strong> (hôpitaux, professionnels libéraux, structures d’exercice coordonné, laboratoires, pharmacies…) et les <strong>destinations</strong> (ce que les offreurs font des recettes). Deux colonnes, les <strong>modes de rémunération</strong> et les <strong>intermédiaires</strong>, s’ajoutent sur demande (voir le <a href="guide.html#entite">Guide d’utilisation</a>).</p>
     <p>L’épaisseur d’un flux est proportionnelle à son montant. Les flux se conservent : ce qui entre dans un nœud en sort. La couleur des flux se règle (neutre, couleur de l’origine ou de la destination) ; un nœud <strong>hachuré</strong> est une estimation. La légende, sous le diagramme, indique les couleurs effectivement affichées.</p>
 
     <h2 id="quatre-perimetres">Quatre périmètres, quatre totaux</h2>
@@ -42,7 +42,7 @@
       <li>l’<strong>ONDAM</strong> réalisé (objectif national de dépenses d’assurance maladie) : <span class="chiffre" data-donnee="ondam">…</span>. Il ne couvre que les dépenses des régimes obligatoires d’assurance maladie, y compris les indemnités journalières et le secteur médico-social, présentées par sous-objectif.</li>
     </ul>
     <p>La vue <strong>Pathologies</strong> (cartographie de l’Assurance Maladie : dépenses remboursées rattachables à une personne) n’est ni la CSBM ni l’ONDAM et ne se raccorde pas aux financeurs.</p>
-    <p>Ces totaux ne s’additionnent pas et ne se comparent pas poste à poste sans précaution ; le « i » de chaque case du bandeau les définit (voir le <a href="guide.html#perimetre">Guide</a>).</p>
+    <p>Ces totaux ne s’additionnent pas et ne se comparent pas poste à poste sans précaution ; le « i » de chaque case du bandeau les définit (voir le <a href="guide.html#perimetre">Guide d’utilisation</a>).</p>
 
     <h2 id="deux-blocs">Deux blocs de données</h2>
     <p>Le <strong>bloc consommation</strong> va du financeur au poste de dépense puis à l’offreur ; il repose sur les comptes de la santé. Le <strong>bloc emploi des ressources</strong> décrit ce que chaque offreur fait de ses recettes ; il repose sur les comptes des offreurs (Insee, DREES), avec une structure établie sur l’année <span data-donnee="annee-profils">…</span> et appliquée aux autres années. Le second est donc moins précis que le premier.</p>
@@ -63,7 +63,7 @@
     <p>Toutes les années viennent d’une même édition des comptes de la santé (édition <span data-donnee="edition-drees">…</span>), qui révise les années antérieures : les niveaux diffèrent donc de ceux des éditions précédentes, y compris pour des années déjà publiées. Les données de l’année <span data-donnee="annees-provisoires">…</span> sont provisoires. Une nouvelle édition peut modifier tous ces chiffres ; la version du site et sa date de mise à jour sont rappelées en bas de chaque page.</p>
 
     <h2 id="limites">Limites</h2>
-    <p>Ce diagramme est un prototype. Ses limites sont rassemblées sur la page <a href="limites.html">Limites</a>, que le pied du diagramme ouvre aussi ; les écarts que le site ne sait pas encore expliquer, sur la page <a href="ecarts.html">Écarts et incohérences</a> ; ce qui a changé d’une version à l’autre, sur la page <a href="versions.html">Versions</a>. Pour se servir de l’outil, voir le <a href="guide.html">Guide d’utilisation</a>.</p>
+    <p>Ce diagramme est un prototype. Ses limites sont rassemblées sur la page <a href="limites.html">Limites générales</a>, que le pied du diagramme ouvre aussi ; les écarts que le site ne sait pas encore expliquer, sur la page <a href="ecarts.html">Écarts et incohérences</a> ; ce qui a changé d’une version à l’autre, sur la page <a href="versions.html">Versions</a>. Pour se servir de l’outil, voir le <a href="guide.html">Guide d’utilisation</a>.</p>
 
   </main>
   <footer class="doc-pied">

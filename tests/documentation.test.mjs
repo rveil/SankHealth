@@ -23,7 +23,7 @@ const MENTION = 'Travail réalisé à titre personnel. Il n’engage aucune inst
 
 const PAGES = ['lisez-moi.html', 'guide.html', 'sources-et-methodes.html', 'limites.html', 'ecarts.html', 'versions.html', 'retours.html', 'a-propos.html'];
 const FICHIERS_AUTEUR = [...PAGES, 'README.md', 'CITATION.cff', 'JOURNAL.md', 'docs/mise-a-jour.md'];
-const FICHIERS_DOC = [...FICHIERS_AUTEUR, 'assets/documentation.css', 'src/sources-methodes.js', 'src/documentation/page.js', 'src/documentation/rendu.js', 'src/documentation/citation.js', 'src/documentation/retours.js', 'docs/retours.md'];
+const FICHIERS_DOC = [...FICHIERS_AUTEUR, 'assets/documentation.css', 'src/sources-methodes.js', 'src/documentation/page.js', 'src/documentation/rendu.js', 'src/documentation/citation.js', 'src/documentation/retours.js', 'src/documentation/sommaire.js', 'src/documentation/journal.js', 'data/etapes-versions.json', 'docs/retours.md'];
 
 const ancres = html => new Set([...html.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]));
 const liens = html => [...html.matchAll(/<a\s[^>]*href="([^"]+)"/g)].map(m => m[1]);
@@ -181,7 +181,7 @@ test('versions : site.json, CITATION.cff, JOURNAL.md, composants tiers', () => {
   assert.match(cff, new RegExp(`^date-released: "${site.mise_a_jour}"$`, 'm'));
   assert.match(cff, new RegExp(`^url: "${ADRESSE}"$`, 'm'));
   assert.match(lireTexte('JOURNAL.md'), new RegExp(`^## ${site.version.replace(/\./g, '\\.')} `, 'm'));
-  assert.match(citer(site), new RegExp(`^Raphaël Veil, « Les flux financiers de la santé en France », version ${site.version.replace(/\./g, '\\.')}, mise à jour le \\d{1,2} \\p{L}+ \\d{4}, ${ADRESSE.replace(/[.?/]/g, '\\$&')}$`, 'u'));
+  assert.match(citer(site), new RegExp(`^Raphaël Veil, « Les flux financiers du système de santé français », version ${site.version.replace(/\./g, '\\.')}, mise à jour le \\d{1,2} \\p{L}+ \\d{4}, ${ADRESSE.replace(/[.?/]/g, '\\$&')}$`, 'u'));
   // composants tiers de la page « À propos » : mêmes versions que vendor/LISEZMOI.md et axe
   const vendor = lireTexte('vendor/LISEZMOI.md');
   const apropos = lireTexte('a-propos.html');
@@ -389,8 +389,15 @@ test('pages dans un navigateur : chargement, aucune requête externe, pas de dé
             // le journal, de la plus récente à la plus ancienne version ; la version en ligne signalée
             const site = lireJson('data/site.json');
             assert.ok(await page.locator('#journal section.version').count() >= 20);
-            assert.match(await page.locator('#journal h2').first().textContent(), new RegExp(`^${site.version.replace(/\./g, '\\.')} — .*version en ligne`));
-            assert.equal(await page.locator('#versions-sommaire a').count(), await page.locator('#journal section.version').count());
+            // versions regroupées en étapes (0.72) : l'étape de la version en ligne est ouverte, les autres repliées
+            const etapes = lireJson('data/etapes-versions.json').etapes;
+            assert.equal(await page.locator('#journal section.etape').count(), etapes.length);
+            assert.match(await page.locator('#journal section.version h3').first().textContent(), new RegExp(`^${site.version.replace(/\./g, '\\.')} — .*version en ligne`));
+            assert.equal(await page.locator('#journal details.etape-detail[open]').count(), 1);
+            assert.equal(await page.locator('#journal details[open] section.version h3', { hasText: 'version en ligne' }).count(), 1);
+            assert.equal(await page.locator('#versions-sommaire a').count(), etapes.length);
+            // le sommaire de la page liste les étapes, et elles seules
+            assert.deepEqual(await page.locator('.doc-sommaire a').evaluateAll(as => as.map(a => a.getAttribute('href'))), etapes.map((_, i) => `#etape-${etapes.length - i}`));
           }
           if (nom === 'ordinateur' && p === 'lisez-moi.html') {
             const pdf = await page.pdf({ format: 'A4', preferCSSPageSize: true });
@@ -416,7 +423,7 @@ test('application : pied signé avec liens de documentation, signature dans les 
       assert.ok(texte.includes(SIGNATURE), nom + ' : signature');
       assert.ok(!texte.includes(MENTION) && !/médecin|titre personnel/.test(texte), nom + ' : pied : le nom seul');
       assert.match(texte, /Version \d+\.\d+\.\d+/);
-      for (const [lib, href] of [['Lisez-moi', 'lisez-moi.html'], ['Guide', 'guide.html'], ['Sources et méthodes', 'sources-et-methodes.html'], ['Limites', 'limites.html'], ['Écarts et incohérences', 'ecarts.html'], ['Versions', 'versions.html'], ['Retours', 'retours.html'], ['À propos', 'a-propos.html']]) {
+      for (const [lib, href] of [['Lisez-moi', 'lisez-moi.html'], ['Guide d’utilisation', 'guide.html'], ['Sources et méthodes', 'sources-et-methodes.html'], ['Limites générales', 'limites.html'], ['Écarts et incohérences', 'ecarts.html'], ['Versions', 'versions.html'], ['Retours', 'retours.html'], ['À propos', 'a-propos.html']]) {
         assert.equal(await pied.locator(`a[href^="${href}"]`, { hasText: lib }).count(), 1, `${nom} : lien ${lib}`);
       }
       assert.equal(await page.locator('.hf-consigne a[href="lisez-moi.html"]').count(), 1, 'lien « Comment lire ce diagramme » dans la bande de consigne (version 0.71.0)');
@@ -458,6 +465,6 @@ test('page « Versions » : le journal régénéré, conforme à JOURNAL.md', as
   assert.deepEqual(segments('**Tests** : `a.js` et texte'), [{ type: 'gras', texte: 'Tests' }, { type: 'texte', texte: ' : ' }, { type: 'code', texte: 'a.js' }, { type: 'texte', texte: ' et texte' }]);
   // la page est le journal régénéré (outils/generer-versions.mjs) : à jour à chaque version
   const { pageVersions } = await import('../src/documentation/journal.js');
-  assert.equal(pageVersions(lireTexte('versions.html'), lireTexte('JOURNAL.md'), site.version), lireTexte('versions.html'),
+  assert.equal(pageVersions(lireTexte('versions.html'), lireTexte('JOURNAL.md'), site.version, lireJson('data/etapes-versions.json').etapes), lireTexte('versions.html'),
     'versions.html ne correspond pas au journal : lancer node outils/generer-versions.mjs');
 });

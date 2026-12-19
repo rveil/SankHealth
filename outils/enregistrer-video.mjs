@@ -1,7 +1,8 @@
 // Enregistrement des images de la vidéo de présentation (version 0.69.0) :
 // Playwright (recordVideo), plan par plan, d'après docs/video/decoupage.json.
 // Un curseur est dessiné dans la page (Playwright n'enregistre pas celui du
-// système). Chaque plan dure la durée de la voix de l'auteur plus une marge
+// système). Actions : voir docs/video/decoupage.json (« choisir » et « carton »
+// depuis la version 0.72.0). Chaque plan dure la durée de la voix de l'auteur plus une marge
 // (fichiers voix/plan-<n>.<ext>), ou sa durée cible pour un essai sans voix.
 //
 // Usage : node outils/enregistrer-video.mjs <dossier de travail> [dossier de la voix]
@@ -75,6 +76,20 @@ try {
       else if ('defiler' in a) await page.locator(a.defiler).first().scrollIntoViewIfNeeded();
       else if ('saisir' in a) { await versElement(a.saisir.cible); await page.locator(a.saisir.cible).first().pressSequentially(a.saisir.texte, { delay: 70 }); }
       else if ('curseur' in a) { await page.mouse.move(a.curseur[0], a.curseur[1], { steps: 25 }); souris = a.curseur; }
+      // version 0.72.0 : choisir une option d'une liste (sélecteur, valeur) ; carton de fin (titre, adresse, signature) sur la vue estompée
+      else if ('choisir' in a) { await versElement(a.choisir.cible); await page.locator(a.choisir.cible).first().selectOption(a.choisir.valeur); }
+      else if ('carton' in a) {
+        await page.evaluate(c => {
+          const d = document.createElement('div');
+          d.setAttribute('data-carton-video', '');
+          d.style.cssText = 'position:fixed;inset:0;z-index:2147483646;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:rgba(244,242,236,.86);opacity:0;transition:opacity .8s;font-family:"Public Sans",sans-serif;color:#1c2530;text-align:center';
+          const t = document.createElement('div'); t.textContent = c.titre; t.style.cssText = 'font:700 54px/1.15 Spectral,serif;max-width:1400px';
+          const u = document.createElement('div'); u.textContent = c.adresse; u.style.cssText = 'font-size:30px;color:#2468ab';
+          const s = document.createElement('div'); s.textContent = c.signature; s.style.cssText = 'font-size:24px;color:#555d65;margin-top:12px';
+          d.append(t, u, s); document.body.appendChild(d);
+          requestAnimationFrame(() => { d.style.opacity = '1'; });
+        }, a.carton);
+      }
     }
     // le plan dure au moins sa durée
     const reste = debut + durees[i] - (Date.now() - t0) / 1000;

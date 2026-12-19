@@ -65,23 +65,107 @@ export function typographier(s) {
 const echapper = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const enLigneHtml = s => segments(s).map(x => (x.type === 'gras' ? `<strong>${echapper(typographier(x.texte))}</strong>`
   : x.type === 'code' ? `<code>${echapper(x.texte)}</code>` : echapper(typographier(x.texte)))).join('');
-export function journalEnHtml(versions, enLigne) {
-  const sommaire = '<ul>' + versions.map(v => `<li><a href="#${v.id}">${echapper(v.version)}</a></li>`).join('') + '</ul>';
-  const sections = versions.map(v => [
+// Une version du journal en HTML (titre de niveau 2, ou 3 dans une étape).
+function versionEnHtml(v, enLigne, niveau = 2) {
+  const h = 'h' + niveau;
+  return [
     `<section class="version" id="${v.id}" aria-labelledby="${v.id}-titre">`,
-    `  <h2 id="${v.id}-titre">${echapper(v.version)} — ${echapper(typographier(v.date))}${v.version === enLigne ? ' <span class="statut officiel">version en ligne</span>' : ''}</h2>`,
+    `  <${h} id="${v.id}-titre">${echapper(v.version)} — ${echapper(typographier(v.date))}${v.version === enLigne ? ' <span class="statut officiel">version en ligne</span>' : ''}</${h}>`,
     ...v.blocs.map(b => (b.type === 'liste'
       ? '  <ul>\n' + b.items.map(i => `    <li>${enLigneHtml(i.texte)}${i.sous.length ? '\n      <ul>\n' + i.sous.map(x => `        <li>${enLigneHtml(x)}</li>`).join('\n') + '\n      </ul>\n    ' : ''}</li>`).join('\n') + '\n  </ul>'
       : `  <p>${enLigneHtml(b.texte)}</p>`)),
     '</section>',
-  ].join('\n')).join('\n');
+  ].join('\n');
+}
+
+// ---- Étapes (version 0.72) ----
+// Les étapes sont décrites dans data/etapes-versions.json (nom, première et
+// dernière version, résumé) ; leurs dates sont tirées des titres du journal,
+// jamais écrites à la main.
+const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+
+// « 6 décembre 2026 » → { jour: '6', mois: 'décembre', annee: '2026', cle: 20261206 } ; null si la date ne se lit pas.
+export function lireDate(s) {
+  const m = /^(1er|\d{1,2}) (\S+) (\d{4})$/.exec(String(s).trim());
+  if (!m || !MOIS.includes(m[2])) return null;
+  const j = m[1] === '1er' ? 1 : Number(m[1]);
+  return { jour: m[1], mois: m[2], annee: m[3], cle: Number(m[3]) * 10000 + (MOIS.indexOf(m[2]) + 1) * 100 + j };
+}
+
+// Période d'une étape, d'après les dates de ses versions : « le 13 décembre 2026 »,
+// « du 6 au 8 décembre 2026 », « du 15 juin au 6 décembre 2026 ». Chaque date
+// affichée est l'une des dates du journal, reprise telle quelle.
+export function periode(dates) {
+  const lues = dates.map(d => { const x = lireDate(d); if (!x) throw new Error(`date illisible dans le journal : « ${d} »`); return x; });
+  lues.sort((a, b) => a.cle - b.cle);
+  const debut = lues[0], fin = lues[lues.length - 1];
+  const complet = x => `${x.jour} ${x.mois} ${x.annee}`;
+  if (debut.cle === fin.cle) return `le ${complet(debut)}`;
+  if (debut.annee !== fin.annee) return `du ${complet(debut)} au ${complet(fin)}`;
+  if (debut.mois !== fin.mois) return `du ${debut.jour} ${debut.mois} au ${complet(fin)}`;
+  return `du ${debut.jour} au ${complet(fin)}`;
+}
+
+// Versions (de la plus récente à la plus ancienne, comme le journal) rangées
+// dans les étapes (de la plus ancienne à la plus récente, comme le fichier) :
+// [{ numero, id, nom, resume, versions, periode, premiere, derniere }], de la
+// plus récente à la plus ancienne. Chaque version appartient à une étape et
+// une seule ; une étape dont la dernière version est null reçoit les suivantes.
+export function grouperEtapes(versions, etapes) {
+  const chrono = [...versions].reverse(), pos = new Map(chrono.map((v, i) => [v.version, i]));
+  let attendu = 0;
+  const r = etapes.map((e, k) => {
+    const i = pos.get(e.premiere);
+    if (i == null) throw new Error(`étape « ${e.nom} » : version ${e.premiere} absente du journal`);
+    if (i !== attendu) throw new Error(`étape « ${e.nom} » : commence à ${e.premiere}, ${chrono[attendu] ? chrono[attendu].version : 'aucune'} attendue`);
+    const derniere = e.derniere == null ? chrono.length - 1 : pos.get(e.derniere);
+    if (derniere == null || derniere < i) throw new Error(`étape « ${e.nom} » : dernière version ${e.derniere} absente ou antérieure`);
+    if (e.derniere == null && k !== etapes.length - 1) throw new Error(`étape « ${e.nom} » : seule la dernière étape peut rester ouverte`);
+    attendu = derniere + 1;
+    const vs = chrono.slice(i, derniere + 1);
+    return { numero: k + 1, id: `etape-${k + 1}`, nom: e.nom, resume: e.resume, versions: [...vs].reverse(), periode: periode(vs.map(v => v.date)), premiere: vs[0].version, derniere: vs[vs.length - 1].version };
+  });
+  if (attendu !== chrono.length) throw new Error(`versions hors étape à partir de ${chrono[attendu].version} : compléter data/etapes-versions.json`);
+  return r.reverse();
+}
+
+const majuscule = s => s.charAt(0).toUpperCase() + s.slice(1);
+
+// HTML statique de la page « Versions » (outils/generer-versions.mjs) :
+// { sommaire, sections }, chaînes échappées. La version en ligne est signalée ;
+// avec des étapes, chaque étape a sa période, son résumé et le détail de ses
+// versions, replié sauf pour l'étape de la version en ligne.
+export function journalEnHtml(versions, enLigne, etapes = null) {
+  if (!etapes) {
+    const sommaire = '<ul>' + versions.map(v => `<li><a href="#${v.id}">${echapper(v.version)}</a></li>`).join('') + '</ul>';
+    return { sommaire, sections: versions.map(v => versionEnHtml(v, enLigne)).join('\n') };
+  }
+  const groupes = grouperEtapes(versions, etapes);
+  const sommaire = '<ol class="versions-etapes">' + groupes.map(g => `<li><a href="#${g.id}">Étape ${g.numero} · ${echapper(typographier(g.nom))}</a></li>`).join('') + '</ol>';
+  const sections = groupes.map(g => {
+    const enCours = g.versions.some(v => v.version === enLigne);
+    const n = g.versions.length;
+    const nomV = v => (/^avant/i.test(v) ? 'la version d’origine' : echapper(v));
+    const bornes = n === 1 ? `version ${nomV(g.premiere)}` : `${n} versions, de ${nomV(g.premiere)} à ${nomV(g.derniere)}`;
+    return [
+      `<section class="etape" id="${g.id}" aria-labelledby="${g.id}-titre">`,
+      `<h2 id="${g.id}-titre">Étape ${g.numero} · ${echapper(typographier(g.nom))}${enCours ? ' <span class="statut officiel">en cours</span>' : ''}</h2>`,
+      `<p class="etape-periode">${echapper(majuscule(g.periode))} · ${bornes}</p>`,
+      `<p class="etape-resume">${echapper(typographier(g.resume))}</p>`,
+      `<details class="etape-detail"${enCours ? ' open' : ''}>`,
+      `<summary>Détail ${n === 1 ? 'de la version' : `des ${n} versions`}</summary>`,
+      ...g.versions.map(v => versionEnHtml(v, enLigne, 3)),
+      '</details>',
+      '</section>',
+    ].join('\n');
+  }).join('\n');
   return { sommaire, sections };
 }
 
 // Page « Versions » régénérée : contenu entre les marqueurs remplacé.
 export const MARQUEURS = { sommaire: ['<!-- debut-sommaire -->', '<!-- fin-sommaire -->'], journal: ['<!-- debut-journal -->', '<!-- fin-journal -->'] };
-export function pageVersions(page, journal, enLigne) {
-  const { sommaire, sections } = journalEnHtml(analyserJournal(journal), enLigne);
+export function pageVersions(page, journal, enLigne, etapes = null) {
+  const { sommaire, sections } = journalEnHtml(analyserJournal(journal), enLigne, etapes);
   let r = page;
   for (const [cle, contenu] of [['sommaire', sommaire], ['journal', sections]]) {
     const [a, b] = MARQUEURS[cle], i = r.indexOf(a), j = r.indexOf(b);

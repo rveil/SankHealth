@@ -20,7 +20,8 @@ export function SectionCouleurs({ app }) {
     ...(comparaison ? [{ id: 'comparaison', libelle: 'Comparaison', profondeur: 1 }] : []),
     ...modesCouleur(S.perimetre).map(m => ({ id: m.id, libelle: m.label, profondeur: 1 })),
   ];
-  const styles = LISTE_STYLES.map(x => ({ id: x.id, libelle: x.libelle, profondeur: 1 }));
+  // forme courte dans la barre d'outils (« Contraste » pour « Contraste élevé »), nom complet au survol et pour les lecteurs d'écran
+  const styles = LISTE_STYLES.map(x => ({ id: x.id, libelle: x.libelle, court: x.court, profondeur: 1 }));
   return html`<div class=${'hf-outils-section hf-section-apparence' + (S.reglagesOuverts ? ' ouverte' : '')} id="hf-section-apparence" role="group" aria-labelledby="hf-titre-apparence">
     <span class="hf-section-titre" id="hf-titre-apparence">Apparence</span>
     <${MenuFiltre} app=${app} cle="flux" titre="Couleur des flux" valeur=${comparaison ? 'comparaison' : S.colorMode} options=${options} retirable=${false}
