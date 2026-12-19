@@ -76,12 +76,14 @@ test('hôpitaux : établissements, puis salariés par profession (ETP), puis pra
   for (const a of [2022, 2025]) {
     for (const [id, b] of [['agg_es_pub', 'public'], ['chu_chr', 'chu_chr'], ['ch', 'ch'], ['chu_aphp', 'chu_aphp'], ['autres.chu_chr', 'autres_chu_chr'], ['agg_espic', 'prive_non_lucratif'], ['clcc', 'clcc'], ['espic_hors_clcc', 'espic_hors_clcc'], ['agg_es_priv', 'prive_lucratif'], ['cliniques', 'prive_lucratif']]) {
       const e = effectifsOffreur(donnees, id, a), E = H.etablissements[b];
-      assert.equal(e.blocs.length, 3, id);
+      const zero = E.liberaux_effectif.valeurs[a] === 0; // AP-HP : aucun praticien libéral, pas de tableau à zéro
+      assert.equal(e.blocs.length, zero ? 2 : 3, id);
       assert.match(e.blocs[0].titre, /établissements$/);
       assert.equal(e.blocs[0].lignes[0].valeur, nf(E.etablissements.valeurs[a]), `${id} ${a}`);
       assert.equal(e.blocs[1].date, `moyenne de l’année ${a}`);
       assert.equal(ligne(e, 1, 'Ensemble des salariés').valeur, nf(E.ensemble.valeurs[a]), `${id} ${a}`);
       assert.ok(e.blocs[1].lignes.every(l => l.unite === 'ETP'));
+      if (zero) continue;
       assert.equal(e.blocs[2].date, `au 31 décembre ${a}`);
       assert.equal(e.blocs[2].lignes[0].unite, 'personnes');
     }
@@ -91,6 +93,8 @@ test('hôpitaux : établissements, puis salariés par profession (ETP), puis pra
   assert.ok(Math.abs(tot('public') - tot('chu_chr') - tot('ch')) < 1);
   assert.ok(Math.abs(tot('prive_non_lucratif') - tot('clcc') - tot('espic_hors_clcc')) < 1);
   assert.ok(tot('chu_aphp') < tot('chu_chr'));
+  assert.equal(H.etablissements.chu_aphp.liberaux_effectif.valeurs[2025], 0);
+  assert.ok(!effectifsOffreur(donnees, 'chu_aphp', 2025).blocs.some(b => /praticiens libéraux/.test(b.titre)));
   for (const id of ['ch_moins_20', 'ramsay_sante', 'elsan', 'autres.cliniques']) assert.equal(effectifsOffreur(donnees, id, 2025), null, id);
 });
 

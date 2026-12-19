@@ -93,7 +93,7 @@ function blocsEtablissements(E, titre, champ, annee) {
       CATEGORIES.map(([k, l]) => ({ libelle: l, enr: E[k], total: k === 'ensemble' })), annee),
     bloc(`${titre} : praticiens libéraux`, `${CHAMP_SAE} Praticiens non salariés qui exercent dans ces établissements, en personnes (et non en ETP). L’activité libérale des praticiens hospitaliers salariés n’y figure pas : la SAE ne la publie pas.`, 'fin',
       [{ libelle: 'Praticiens libéraux', enr: E.liberaux_effectif }], annee),
-  ];
+  ].filter((b, i) => !(i === 2 && b && b.lignes[0].valeur === '0')); // aucun praticien libéral (AP-HP) : pas de tableau à zéro
 }
 function blocEsane(x, titre, annee) {
   return bloc(titre, 'Entreprises de la sous-classe et leurs salariés en équivalent temps plein, moyenne de l’année (Insee, Ésane) ; les entreprises sans salarié sont comptées.', 'annee',
