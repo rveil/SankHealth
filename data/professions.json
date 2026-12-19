@@ -994,7 +994,7 @@
           "annee": 2025,
           "statut": "officiel",
           "source": "drees_sae_bases",
-          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements publics, ETP moyens annuels rémunérés des salariés, personnel medical (extrait sources/drees-sae/sae-personnel-etp-2021-2025.csv)",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements publics, ETP moyens annuels rémunérés des salariés, personnel medical (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
           "date_controle": "2026-12-19"
         },
         "internes": {
@@ -1003,7 +1003,7 @@
           "annee": 2025,
           "statut": "officiel",
           "source": "drees_sae_bases",
-          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements publics, ETP moyens annuels rémunérés des salariés, internes (extrait sources/drees-sae/sae-personnel-etp-2021-2025.csv)",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements publics, ETP moyens annuels rémunérés des salariés, internes (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
           "date_controle": "2026-12-19"
         },
         "sages_femmes": {
@@ -1012,7 +1012,7 @@
           "annee": 2025,
           "statut": "officiel",
           "source": "drees_sae_bases",
-          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements publics, ETP moyens annuels rémunérés des salariés, sages femmes (extrait sources/drees-sae/sae-personnel-etp-2021-2025.csv)",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements publics, ETP moyens annuels rémunérés des salariés, sages femmes (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
           "date_controle": "2026-12-19"
         },
         "infirmiers": {
@@ -1021,7 +1021,7 @@
           "annee": 2025,
           "statut": "officiel",
           "source": "drees_sae_bases",
-          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements publics, ETP moyens annuels rémunérés des salariés, infirmiers (extrait sources/drees-sae/sae-personnel-etp-2021-2025.csv)",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements publics, ETP moyens annuels rémunérés des salariés, infirmiers (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
           "date_controle": "2026-12-19"
         },
         "aides_soignants": {
@@ -1030,7 +1030,7 @@
           "annee": 2025,
           "statut": "officiel",
           "source": "drees_sae_bases",
-          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements publics, ETP moyens annuels rémunérés des salariés, aides soignants (extrait sources/drees-sae/sae-personnel-etp-2021-2025.csv)",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements publics, ETP moyens annuels rémunérés des salariés, aides soignants (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
           "date_controle": "2026-12-19"
         },
         "autres_soignants": {
@@ -1039,7 +1039,7 @@
           "annee": 2025,
           "statut": "officiel",
           "source": "drees_sae_bases",
-          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements publics, ETP moyens annuels rémunérés des salariés, autres soignants (extrait sources/drees-sae/sae-personnel-etp-2021-2025.csv)",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements publics, ETP moyens annuels rémunérés des salariés, autres soignants (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
           "date_controle": "2026-12-19"
         },
         "administratifs_techniques": {
@@ -1048,7 +1048,7 @@
           "annee": 2025,
           "statut": "officiel",
           "source": "drees_sae_bases",
-          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements publics, ETP moyens annuels rémunérés des salariés, administratifs techniques (extrait sources/drees-sae/sae-personnel-etp-2021-2025.csv)",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements publics, ETP moyens annuels rémunérés des salariés, administratifs techniques (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
           "date_controle": "2026-12-19"
         },
         "ensemble": {
@@ -1057,7 +1057,7 @@
           "annee": 2025,
           "statut": "officiel",
           "source": "drees_sae_bases",
-          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements publics, ETP moyens annuels rémunérés des salariés, ensemble (extrait sources/drees-sae/sae-personnel-etp-2021-2025.csv)",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements publics, ETP moyens annuels rémunérés des salariés, ensemble (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
           "date_controle": "2026-12-19"
         },
         "liberaux_effectif": {
@@ -1066,7 +1066,7 @@
           "annee": 2025,
           "statut": "officiel",
           "source": "drees_sae_bases",
-          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements publics, praticiens libéraux, effectif au 31 décembre (table Q20, EFFLIB) (extrait sources/drees-sae/sae-personnel-etp-2021-2025.csv)",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements publics, praticiens libéraux, effectif au 31 décembre (table Q20, EFFLIB) (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
           "date_controle": "2026-12-19"
         },
         "etablissements": {
@@ -1075,7 +1075,1019 @@
           "annee": 2025,
           "statut": "officiel",
           "source": "drees_sae_bases",
-          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements publics, établissements répondants (table ID) (extrait sources/drees-sae/sae-personnel-etp-2021-2025.csv)",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements publics, établissements répondants (table ID) (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        }
+      },
+      "chu_chr": {
+        "personnel_medical": {
+          "valeurs": {"2021": 29823, "2022": 30042.2, "2023": 30186.4, "2024": 30756, "2025": 32237.5},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, CHU et CHR (catégorie regroupée PUB1), ETP moyens annuels rémunérés des salariés, personnel medical (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "internes": {
+          "valeurs": {"2021": 21193.4, "2022": 21917.9, "2023": 22511.9, "2024": 24217, "2025": 24651.1},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, CHU et CHR (catégorie regroupée PUB1), ETP moyens annuels rémunérés des salariés, internes (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "sages_femmes": {
+          "valeurs": {"2021": 3853, "2022": 3845.3, "2023": 3933.3, "2024": 4060, "2025": 4353.8},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, CHU et CHR (catégorie regroupée PUB1), ETP moyens annuels rémunérés des salariés, sages femmes (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "infirmiers": {
+          "valeurs": {"2021": 91062.7, "2022": 89634.7, "2023": 89232.8, "2024": 91136.5, "2025": 94854.4},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, CHU et CHR (catégorie regroupée PUB1), ETP moyens annuels rémunérés des salariés, infirmiers (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "aides_soignants": {
+          "valeurs": {"2021": 65643.1, "2022": 64814.5, "2023": 64611.9, "2024": 65206.9, "2025": 66340.6},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, CHU et CHR (catégorie regroupée PUB1), ETP moyens annuels rémunérés des salariés, aides soignants (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "autres_soignants": {
+          "valeurs": {"2021": 51070.2, "2022": 51497.9, "2023": 51918, "2024": 52331.6, "2025": 53458.4},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, CHU et CHR (catégorie regroupée PUB1), ETP moyens annuels rémunérés des salariés, autres soignants (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "administratifs_techniques": {
+          "valeurs": {"2021": 73026.5, "2022": 74196.1, "2023": 75279.5, "2024": 76919, "2025": 78940.6},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, CHU et CHR (catégorie regroupée PUB1), ETP moyens annuels rémunérés des salariés, administratifs techniques (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "ensemble": {
+          "valeurs": {"2021": 335671.9, "2022": 335948.7, "2023": 337673.8, "2024": 344627, "2025": 354836.5},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, CHU et CHR (catégorie regroupée PUB1), ETP moyens annuels rémunérés des salariés, ensemble (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "liberaux_effectif": {
+          "valeurs": {"2021": 132, "2022": 179, "2023": 215, "2024": 246, "2025": 238},
+          "unite": "personnes",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, CHU et CHR (catégorie regroupée PUB1), praticiens libéraux, effectif au 31 décembre (table Q20, EFFLIB) (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "etablissements": {
+          "valeurs": {"2021": 208, "2022": 209, "2023": 209, "2024": 207, "2025": 212},
+          "unite": "établissements",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, CHU et CHR (catégorie regroupée PUB1), établissements répondants (table ID) (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        }
+      },
+      "ch": {
+        "personnel_medical": {
+          "valeurs": {"2021": 45349.3, "2022": 45681.4, "2023": 46082.6, "2024": 47183.2, "2025": 48682.5},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements publics hors CHU et CHR, ETP moyens annuels rémunérés des salariés, personnel medical (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "internes": {
+          "valeurs": {"2021": 13313.9, "2022": 14029, "2023": 15435.3, "2024": 16703.1, "2025": 16753.6},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements publics hors CHU et CHR, ETP moyens annuels rémunérés des salariés, internes (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "sages_femmes": {
+          "valeurs": {"2021": 8168.5, "2022": 8036.8, "2023": 7985.4, "2024": 8077.3, "2025": 8054.1},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements publics hors CHU et CHR, ETP moyens annuels rémunérés des salariés, sages femmes (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "infirmiers": {
+          "valeurs": {"2021": 162840.3, "2022": 161486.1, "2023": 162151.1, "2024": 164881.9, "2025": 166860.5},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements publics hors CHU et CHR, ETP moyens annuels rémunérés des salariés, infirmiers (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "aides_soignants": {
+          "valeurs": {"2021": 112793.4, "2022": 113362, "2023": 114394.5, "2024": 115483.7, "2025": 114410},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements publics hors CHU et CHR, ETP moyens annuels rémunérés des salariés, aides soignants (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "autres_soignants": {
+          "valeurs": {"2021": 97635.9, "2022": 98746.1, "2023": 100183.8, "2024": 101737.1, "2025": 101489.2},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements publics hors CHU et CHR, ETP moyens annuels rémunérés des salariés, autres soignants (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "administratifs_techniques": {
+          "valeurs": {"2021": 124895.2, "2022": 126140.1, "2023": 127931.4, "2024": 129637.9, "2025": 129621.5},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements publics hors CHU et CHR, ETP moyens annuels rémunérés des salariés, administratifs techniques (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "ensemble": {
+          "valeurs": {"2021": 564996.5, "2022": 567481.6, "2023": 574164.1, "2024": 583704.1, "2025": 585871.5},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements publics hors CHU et CHR, ETP moyens annuels rémunérés des salariés, ensemble (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "liberaux_effectif": {
+          "valeurs": {"2021": 1631, "2022": 1722, "2023": 2048, "2024": 2047, "2025": 2054},
+          "unite": "personnes",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements publics hors CHU et CHR, praticiens libéraux, effectif au 31 décembre (table Q20, EFFLIB) (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "etablissements": {
+          "valeurs": {"2021": 1233, "2022": 1231, "2023": 1219, "2024": 1222, "2025": 1208},
+          "unite": "établissements",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements publics hors CHU et CHR, établissements répondants (table ID) (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        }
+      },
+      "autres_chu_chr": {
+        "personnel_medical": {
+          "valeurs": {"2021": 14510, "2022": 14638.2, "2023": 14807.4, "2024": 15198.5, "2025": 16352.6},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, CHU et CHR hors les huit CHU isolés par le site, ETP moyens annuels rémunérés des salariés, personnel medical (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "internes": {
+          "valeurs": {"2021": 11682.7, "2022": 11807.6, "2023": 12292.2, "2024": 13235.2, "2025": 13749.9},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, CHU et CHR hors les huit CHU isolés par le site, ETP moyens annuels rémunérés des salariés, internes (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "sages_femmes": {
+          "valeurs": {"2021": 2228.6, "2022": 2246.5, "2023": 2293.9, "2024": 2358.7, "2025": 2586.4},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, CHU et CHR hors les huit CHU isolés par le site, ETP moyens annuels rémunérés des salariés, sages femmes (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "infirmiers": {
+          "valeurs": {"2021": 47730.6, "2022": 47190.9, "2023": 47475.6, "2024": 48355.4, "2025": 50518.8},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, CHU et CHR hors les huit CHU isolés par le site, ETP moyens annuels rémunérés des salariés, infirmiers (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "aides_soignants": {
+          "valeurs": {"2021": 30816.3, "2022": 30597, "2023": 30690.7, "2024": 30886.9, "2025": 31822.5},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, CHU et CHR hors les huit CHU isolés par le site, ETP moyens annuels rémunérés des salariés, aides soignants (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "autres_soignants": {
+          "valeurs": {"2021": 25409.9, "2022": 25760.1, "2023": 26202.9, "2024": 26473.5, "2025": 27511.8},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, CHU et CHR hors les huit CHU isolés par le site, ETP moyens annuels rémunérés des salariés, autres soignants (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "administratifs_techniques": {
+          "valeurs": {"2021": 38346.3, "2022": 38742.5, "2023": 39518.7, "2024": 40309.5, "2025": 41876.3},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, CHU et CHR hors les huit CHU isolés par le site, ETP moyens annuels rémunérés des salariés, administratifs techniques (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "ensemble": {
+          "valeurs": {"2021": 170724.4, "2022": 170982.7, "2023": 173281.5, "2024": 176817.8, "2025": 184418.1},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, CHU et CHR hors les huit CHU isolés par le site, ETP moyens annuels rémunérés des salariés, ensemble (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "liberaux_effectif": {
+          "valeurs": {"2021": 122, "2022": 149, "2023": 179, "2024": 197, "2025": 176},
+          "unite": "personnes",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, CHU et CHR hors les huit CHU isolés par le site, praticiens libéraux, effectif au 31 décembre (table Q20, EFFLIB) (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "etablissements": {
+          "valeurs": {"2021": 113, "2022": 114, "2023": 114, "2024": 112, "2025": 115},
+          "unite": "établissements",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, CHU et CHR hors les huit CHU isolés par le site, établissements répondants (table ID) (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        }
+      },
+      "chu_aphp": {
+        "personnel_medical": {
+          "valeurs": {"2021": 7985.1, "2022": 8062.4, "2023": 7961.1, "2024": 8007.1, "2025": 8229.1},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, AP-HP (FINESS juridique 750712184), ETP moyens annuels rémunérés des salariés, personnel medical (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "internes": {
+          "valeurs": {"2021": 3904.3, "2022": 4200.7, "2023": 4261.6, "2024": 4820.3, "2025": 4719.6},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, AP-HP (FINESS juridique 750712184), ETP moyens annuels rémunérés des salariés, internes (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "sages_femmes": {
+          "valeurs": {"2021": 672.9, "2022": 648.2, "2023": 666.4, "2024": 714.5, "2025": 767},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, AP-HP (FINESS juridique 750712184), ETP moyens annuels rémunérés des salariés, sages femmes (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "infirmiers": {
+          "valeurs": {"2021": 20506.3, "2022": 19566.8, "2023": 19081.1, "2024": 19517.8, "2025": 20350.7},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, AP-HP (FINESS juridique 750712184), ETP moyens annuels rémunérés des salariés, infirmiers (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "aides_soignants": {
+          "valeurs": {"2021": 19762.3, "2022": 18955.5, "2023": 18725.1, "2024": 19025.8, "2025": 19224.4},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, AP-HP (FINESS juridique 750712184), ETP moyens annuels rémunérés des salariés, aides soignants (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "autres_soignants": {
+          "valeurs": {"2021": 12722.2, "2022": 12601.7, "2023": 12443.9, "2024": 12483.7, "2025": 12489.5},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, AP-HP (FINESS juridique 750712184), ETP moyens annuels rémunérés des salariés, autres soignants (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "administratifs_techniques": {
+          "valeurs": {"2021": 16110, "2022": 15567.3, "2023": 15631.4, "2024": 16093, "2025": 16500.9},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, AP-HP (FINESS juridique 750712184), ETP moyens annuels rémunérés des salariés, administratifs techniques (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "ensemble": {
+          "valeurs": {"2021": 81663.1, "2022": 79602.6, "2023": 78770.7, "2024": 80662.1, "2025": 82281.2},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, AP-HP (FINESS juridique 750712184), ETP moyens annuels rémunérés des salariés, ensemble (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "liberaux_effectif": {
+          "valeurs": {"2021": 0, "2022": 0, "2023": 0, "2024": 0, "2025": 0},
+          "unite": "personnes",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, AP-HP (FINESS juridique 750712184), praticiens libéraux, effectif au 31 décembre (table Q20, EFFLIB) (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "etablissements": {
+          "valeurs": {"2021": 38, "2022": 38, "2023": 38, "2024": 38, "2025": 38},
+          "unite": "établissements",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, AP-HP (FINESS juridique 750712184), établissements répondants (table ID) (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        }
+      },
+      "chu_hcl": {
+        "personnel_medical": {
+          "valeurs": {"2021": 1847.9, "2022": 1820.7, "2023": 1850, "2024": 1895.6, "2025": 1930.1},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, Hospices civils de Lyon (FINESS juridique 690781810), ETP moyens annuels rémunérés des salariés, personnel medical (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "internes": {
+          "valeurs": {"2021": 1058.8, "2022": 1120.1, "2023": 971.2, "2024": 995.4, "2025": 1036.3},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, Hospices civils de Lyon (FINESS juridique 690781810), ETP moyens annuels rémunérés des salariés, internes (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "sages_femmes": {
+          "valeurs": {"2021": 269.9, "2022": 259.1, "2023": 267.8, "2024": 271.1, "2025": 277.7},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, Hospices civils de Lyon (FINESS juridique 690781810), ETP moyens annuels rémunérés des salariés, sages femmes (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "infirmiers": {
+          "valeurs": {"2021": 5435.1, "2022": 5277.2, "2023": 5143.3, "2024": 5265.8, "2025": 5486.5},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, Hospices civils de Lyon (FINESS juridique 690781810), ETP moyens annuels rémunérés des salariés, infirmiers (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "aides_soignants": {
+          "valeurs": {"2021": 3704, "2022": 3681, "2023": 3654.9, "2024": 3629, "2025": 3663.6},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, Hospices civils de Lyon (FINESS juridique 690781810), ETP moyens annuels rémunérés des salariés, aides soignants (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "autres_soignants": {
+          "valeurs": {"2021": 2716, "2022": 2707.9, "2023": 2702.4, "2024": 2715.6, "2025": 2740.9},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, Hospices civils de Lyon (FINESS juridique 690781810), ETP moyens annuels rémunérés des salariés, autres soignants (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "administratifs_techniques": {
+          "valeurs": {"2021": 4791.6, "2022": 4794.2, "2023": 4885.3, "2024": 4901.7, "2025": 4926.7},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, Hospices civils de Lyon (FINESS juridique 690781810), ETP moyens annuels rémunérés des salariés, administratifs techniques (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "ensemble": {
+          "valeurs": {"2021": 19823.3, "2022": 19660.1, "2023": 19474.9, "2024": 19674.2, "2025": 20061.7},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, Hospices civils de Lyon (FINESS juridique 690781810), ETP moyens annuels rémunérés des salariés, ensemble (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "liberaux_effectif": {
+          "valeurs": {"2021": 0, "2022": 10, "2023": 14, "2024": 25, "2025": 32},
+          "unite": "personnes",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, Hospices civils de Lyon (FINESS juridique 690781810), praticiens libéraux, effectif au 31 décembre (table Q20, EFFLIB) (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "etablissements": {
+          "valeurs": {"2021": 14, "2022": 13, "2023": 13, "2024": 13, "2025": 13},
+          "unite": "établissements",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, Hospices civils de Lyon (FINESS juridique 690781810), établissements répondants (table ID) (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        }
+      },
+      "chu_aphm": {
+        "personnel_medical": {
+          "valeurs": {"2021": 1247.3, "2022": 1268.5, "2023": 1279.3, "2024": 1259.3, "2025": 1236.8},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, AP-HM (FINESS juridique 130786049), ETP moyens annuels rémunérés des salariés, personnel medical (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "internes": {
+          "valeurs": {"2021": 938.4, "2022": 1003, "2023": 1033, "2024": 1086.5, "2025": 1023.5},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, AP-HM (FINESS juridique 130786049), ETP moyens annuels rémunérés des salariés, internes (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "sages_femmes": {
+          "valeurs": {"2021": 143, "2022": 148, "2023": 147.6, "2024": 151.3, "2025": 153.4},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, AP-HM (FINESS juridique 130786049), ETP moyens annuels rémunérés des salariés, sages femmes (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "infirmiers": {
+          "valeurs": {"2021": 3875.6, "2022": 4243.1, "2023": 4207.1, "2024": 4383.5, "2025": 4500.3},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, AP-HM (FINESS juridique 130786049), ETP moyens annuels rémunérés des salariés, infirmiers (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "aides_soignants": {
+          "valeurs": {"2021": 2043.8, "2022": 2225.6, "2023": 2181.5, "2024": 2237.3, "2025": 2252.1},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, AP-HM (FINESS juridique 130786049), ETP moyens annuels rémunérés des salariés, aides soignants (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "autres_soignants": {
+          "valeurs": {"2021": 2378.9, "2022": 2552.7, "2023": 2569.2, "2024": 2573.6, "2025": 2571.5},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, AP-HM (FINESS juridique 130786049), ETP moyens annuels rémunérés des salariés, autres soignants (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "administratifs_techniques": {
+          "valeurs": {"2021": 1980.7, "2022": 3057.2, "2023": 3062.4, "2024": 3173.4, "2025": 3082.7},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, AP-HM (FINESS juridique 130786049), ETP moyens annuels rémunérés des salariés, administratifs techniques (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "ensemble": {
+          "valeurs": {"2021": 12607.7, "2022": 14498.3, "2023": 14480.1, "2024": 14864.8, "2025": 14820.3},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, AP-HM (FINESS juridique 130786049), ETP moyens annuels rémunérés des salariés, ensemble (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "liberaux_effectif": {
+          "valeurs": {"2021": 0, "2022": 0, "2023": 0, "2024": 0, "2025": 0},
+          "unite": "personnes",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, AP-HM (FINESS juridique 130786049), praticiens libéraux, effectif au 31 décembre (table Q20, EFFLIB) (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "etablissements": {
+          "valeurs": {"2021": 11, "2022": 11, "2023": 11, "2024": 11, "2025": 11},
+          "unite": "établissements",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, AP-HM (FINESS juridique 130786049), établissements répondants (table ID) (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        }
+      },
+      "chu_lille": {
+        "personnel_medical": {
+          "valeurs": {"2021": 1116.7, "2022": 1116.2, "2023": 1110.7, "2024": 1112.4, "2025": 1118.7},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, CHU de Lille (FINESS juridique 590780193), ETP moyens annuels rémunérés des salariés, personnel medical (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "internes": {
+          "valeurs": {"2021": 842.5, "2022": 875.9, "2023": 915.8, "2024": 928.6, "2025": 940.3},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, CHU de Lille (FINESS juridique 590780193), ETP moyens annuels rémunérés des salariés, internes (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "sages_femmes": {
+          "valeurs": {"2021": 129.3, "2022": 131.7, "2023": 137.9, "2024": 137.1, "2025": 138.1},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, CHU de Lille (FINESS juridique 590780193), ETP moyens annuels rémunérés des salariés, sages femmes (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "infirmiers": {
+          "valeurs": {"2021": 3635.6, "2022": 3581.4, "2023": 3552.4, "2024": 3549, "2025": 3589.6},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, CHU de Lille (FINESS juridique 590780193), ETP moyens annuels rémunérés des salariés, infirmiers (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "aides_soignants": {
+          "valeurs": {"2021": 2696.4, "2022": 2659.9, "2023": 2656.5, "2024": 2639.3, "2025": 2531.6},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, CHU de Lille (FINESS juridique 590780193), ETP moyens annuels rémunérés des salariés, aides soignants (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "autres_soignants": {
+          "valeurs": {"2021": 1905.9, "2022": 1910.3, "2023": 1929, "2024": 1931.2, "2025": 1925},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, CHU de Lille (FINESS juridique 590780193), ETP moyens annuels rémunérés des salariés, autres soignants (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "administratifs_techniques": {
+          "valeurs": {"2021": 3347.8, "2022": 3340.1, "2023": 3349.8, "2024": 3359.4, "2025": 3352.6},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, CHU de Lille (FINESS juridique 590780193), ETP moyens annuels rémunérés des salariés, administratifs techniques (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "ensemble": {
+          "valeurs": {"2021": 13674, "2022": 13615.5, "2023": 13652.1, "2024": 13657, "2025": 13595.9},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, CHU de Lille (FINESS juridique 590780193), ETP moyens annuels rémunérés des salariés, ensemble (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "liberaux_effectif": {
+          "valeurs": {"2021": 0, "2022": 0, "2023": 0, "2024": 0, "2025": 0},
+          "unite": "personnes",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, CHU de Lille (FINESS juridique 590780193), praticiens libéraux, effectif au 31 décembre (table Q20, EFFLIB) (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "etablissements": {
+          "valeurs": {"2021": 11, "2022": 11, "2023": 11, "2024": 11, "2025": 10},
+          "unite": "établissements",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, CHU de Lille (FINESS juridique 590780193), établissements répondants (table ID) (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        }
+      },
+      "chu_bordeaux": {
+        "personnel_medical": {
+          "valeurs": {"2021": 1099.6, "2022": 1106.1, "2023": 1106.4, "2024": 1128.4, "2025": 1152.8},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, CHU de Bordeaux (FINESS juridique 330781196), ETP moyens annuels rémunérés des salariés, personnel medical (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "internes": {
+          "valeurs": {"2021": 1106, "2022": 1151.5, "2023": 1182.7, "2024": 1236.5, "2025": 1233.9},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, CHU de Bordeaux (FINESS juridique 330781196), ETP moyens annuels rémunérés des salariés, internes (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "sages_femmes": {
+          "valeurs": {"2021": 151.2, "2022": 154.3, "2023": 161.9, "2024": 167.2, "2025": 167.3},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, CHU de Bordeaux (FINESS juridique 330781196), ETP moyens annuels rémunérés des salariés, sages femmes (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "infirmiers": {
+          "valeurs": {"2021": 3751.8, "2022": 3650.1, "2023": 3636.7, "2024": 3720.8, "2025": 3906.1},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, CHU de Bordeaux (FINESS juridique 330781196), ETP moyens annuels rémunérés des salariés, infirmiers (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "aides_soignants": {
+          "valeurs": {"2021": 2689, "2022": 2684.3, "2023": 2707, "2024": 2746, "2025": 2786},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, CHU de Bordeaux (FINESS juridique 330781196), ETP moyens annuels rémunérés des salariés, aides soignants (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "autres_soignants": {
+          "valeurs": {"2021": 2015, "2022": 2024.6, "2023": 2042, "2024": 2070.9, "2025": 2102.5},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, CHU de Bordeaux (FINESS juridique 330781196), ETP moyens annuels rémunérés des salariés, autres soignants (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "administratifs_techniques": {
+          "valeurs": {"2021": 2900.3, "2022": 2891.3, "2023": 2960.3, "2024": 3098.4, "2025": 3190.7},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, CHU de Bordeaux (FINESS juridique 330781196), ETP moyens annuels rémunérés des salariés, administratifs techniques (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "ensemble": {
+          "valeurs": {"2021": 13712.8, "2022": 13662.3, "2023": 13797, "2024": 14168.3, "2025": 14539.3},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, CHU de Bordeaux (FINESS juridique 330781196), ETP moyens annuels rémunérés des salariés, ensemble (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "liberaux_effectif": {
+          "valeurs": {"2021": 0, "2022": 0, "2023": 0, "2024": 0, "2025": 0},
+          "unite": "personnes",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, CHU de Bordeaux (FINESS juridique 330781196), praticiens libéraux, effectif au 31 décembre (table Q20, EFFLIB) (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "etablissements": {
+          "valeurs": {"2021": 5, "2022": 5, "2023": 5, "2024": 5, "2025": 5},
+          "unite": "établissements",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, CHU de Bordeaux (FINESS juridique 330781196), établissements répondants (table ID) (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        }
+      },
+      "chu_montpellier": {
+        "personnel_medical": {
+          "valeurs": {"2021": 920.2, "2022": 909.5, "2023": 921.8, "2024": 952, "2025": 984},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, CHU de Montpellier (FINESS juridique 340780477), ETP moyens annuels rémunérés des salariés, personnel medical (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "internes": {
+          "valeurs": {"2021": 706.8, "2022": 738.8, "2023": 777.2, "2024": 792.5, "2025": 792.9},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, CHU de Montpellier (FINESS juridique 340780477), ETP moyens annuels rémunérés des salariés, internes (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "sages_femmes": {
+          "valeurs": {"2021": 99.8, "2022": 97.2, "2023": 98.3, "2024": 99.2, "2025": 99.8},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, CHU de Montpellier (FINESS juridique 340780477), ETP moyens annuels rémunérés des salariés, sages femmes (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "infirmiers": {
+          "valeurs": {"2021": 2939, "2022": 2905.1, "2023": 2893.4, "2024": 2948.6, "2025": 2989.6},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, CHU de Montpellier (FINESS juridique 340780477), ETP moyens annuels rémunérés des salariés, infirmiers (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "aides_soignants": {
+          "valeurs": {"2021": 1675.9, "2022": 1678.1, "2023": 1660, "2024": 1654.9, "2025": 1645.8},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, CHU de Montpellier (FINESS juridique 340780477), ETP moyens annuels rémunérés des salariés, aides soignants (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "autres_soignants": {
+          "valeurs": {"2021": 1557.1, "2022": 1581, "2023": 1597.6, "2024": 1604.9, "2025": 1622.4},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, CHU de Montpellier (FINESS juridique 340780477), ETP moyens annuels rémunérés des salariés, autres soignants (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "administratifs_techniques": {
+          "valeurs": {"2021": 2253.5, "2022": 2310.3, "2023": 2387.8, "2024": 2438.8, "2025": 2441.8},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, CHU de Montpellier (FINESS juridique 340780477), ETP moyens annuels rémunérés des salariés, administratifs techniques (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "ensemble": {
+          "valeurs": {"2021": 10152.5, "2022": 10219.9, "2023": 10336.1, "2024": 10490.9, "2025": 10576.3},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, CHU de Montpellier (FINESS juridique 340780477), ETP moyens annuels rémunérés des salariés, ensemble (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "liberaux_effectif": {
+          "valeurs": {"2021": 0, "2022": 0, "2023": 0, "2024": 0, "2025": 0},
+          "unite": "personnes",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, CHU de Montpellier (FINESS juridique 340780477), praticiens libéraux, effectif au 31 décembre (table Q20, EFFLIB) (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "etablissements": {
+          "valeurs": {"2021": 11, "2022": 11, "2023": 11, "2024": 11, "2025": 11},
+          "unite": "établissements",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, CHU de Montpellier (FINESS juridique 340780477), établissements répondants (table ID) (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        }
+      },
+      "chu_nice": {
+        "personnel_medical": {
+          "valeurs": {"2021": 570.1, "2022": 575.3, "2023": 596.1, "2024": 619, "2025": 637.2},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, CHU de Nice (FINESS juridique 060785011), ETP moyens annuels rémunérés des salariés, personnel medical (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "internes": {
+          "valeurs": {"2021": 289.4, "2022": 296.2, "2023": 326.7, "2024": 347.2, "2025": 360.5},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, CHU de Nice (FINESS juridique 060785011), ETP moyens annuels rémunérés des salariés, internes (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "sages_femmes": {
+          "valeurs": {"2021": 71.8, "2022": 72.7, "2023": 74.3, "2024": 76.8, "2025": 77.2},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, CHU de Nice (FINESS juridique 060785011), ETP moyens annuels rémunérés des salariés, sages femmes (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "infirmiers": {
+          "valeurs": {"2021": 1444.7, "2022": 1485.4, "2023": 1501.5, "2024": 1561.7, "2025": 1604.9},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, CHU de Nice (FINESS juridique 060785011), ETP moyens annuels rémunérés des salariés, infirmiers (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "aides_soignants": {
+          "valeurs": {"2021": 1399.6, "2022": 1470.7, "2023": 1453.2, "2024": 1477.5, "2025": 1483.1},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, CHU de Nice (FINESS juridique 060785011), ETP moyens annuels rémunérés des salariés, aides soignants (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "autres_soignants": {
+          "valeurs": {"2021": 1205.8, "2022": 1211.4, "2023": 1277, "2024": 1291.9, "2025": 1290.5},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, CHU de Nice (FINESS juridique 060785011), ETP moyens annuels rémunérés des salariés, autres soignants (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "administratifs_techniques": {
+          "valeurs": {"2021": 1735.2, "2022": 1883.1, "2023": 1835.6, "2024": 1828, "2025": 1793.1},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, CHU de Nice (FINESS juridique 060785011), ETP moyens annuels rémunérés des salariés, administratifs techniques (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "ensemble": {
+          "valeurs": {"2021": 6716.7, "2022": 6994.8, "2023": 7064.4, "2024": 7202.1, "2025": 7246.5},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, CHU de Nice (FINESS juridique 060785011), ETP moyens annuels rémunérés des salariés, ensemble (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "liberaux_effectif": {
+          "valeurs": {"2021": 0, "2022": 8, "2023": 8, "2024": 10, "2025": 17},
+          "unite": "personnes",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, CHU de Nice (FINESS juridique 060785011), praticiens libéraux, effectif au 31 décembre (table Q20, EFFLIB) (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "etablissements": {
+          "valeurs": {"2021": 5, "2022": 5, "2023": 5, "2024": 5, "2025": 5},
+          "unite": "établissements",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, CHU de Nice (FINESS juridique 060785011), établissements répondants (table ID) (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        }
+      },
+      "chu_dijon": {
+        "personnel_medical": {
+          "valeurs": {"2021": 528.4, "2022": 547.5, "2023": 557.8, "2024": 586.8, "2025": 598.8},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, CHU de Dijon (FINESS juridique 210780581), ETP moyens annuels rémunérés des salariés, personnel medical (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "internes": {
+          "valeurs": {"2021": 664.5, "2022": 724.1, "2023": 751.4, "2024": 774.8, "2025": 794.3},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, CHU de Dijon (FINESS juridique 210780581), ETP moyens annuels rémunérés des salariés, internes (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "sages_femmes": {
+          "valeurs": {"2021": 86.4, "2022": 87.5, "2023": 85, "2024": 84.1, "2025": 86.9},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, CHU de Dijon (FINESS juridique 210780581), ETP moyens annuels rémunérés des salariés, sages femmes (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "infirmiers": {
+          "valeurs": {"2021": 1773.8, "2022": 1759.2, "2023": 1765.2, "2024": 1856.6, "2025": 1929.7},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, CHU de Dijon (FINESS juridique 210780581), ETP moyens annuels rémunérés des salariés, infirmiers (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "aides_soignants": {
+          "valeurs": {"2021": 915.4, "2022": 912.5, "2023": 928.7, "2024": 948.1, "2025": 968.2},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, CHU de Dijon (FINESS juridique 210780581), ETP moyens annuels rémunérés des salariés, aides soignants (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "autres_soignants": {
+          "valeurs": {"2021": 1176.8, "2022": 1167.3, "2023": 1173.5, "2024": 1205.2, "2025": 1225.1},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, CHU de Dijon (FINESS juridique 210780581), ETP moyens annuels rémunérés des salariés, autres soignants (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "administratifs_techniques": {
+          "valeurs": {"2021": 1566.6, "2022": 1614.5, "2023": 1652.8, "2024": 1721.4, "2025": 1779.5},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, CHU de Dijon (FINESS juridique 210780581), ETP moyens annuels rémunérés des salariés, administratifs techniques (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "ensemble": {
+          "valeurs": {"2021": 6711.8, "2022": 6812.6, "2023": 6914.5, "2024": 7177, "2025": 7382.5},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, CHU de Dijon (FINESS juridique 210780581), ETP moyens annuels rémunérés des salariés, ensemble (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "liberaux_effectif": {
+          "valeurs": {"2021": 10, "2022": 12, "2023": 14, "2024": 14, "2025": 13},
+          "unite": "personnes",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, CHU de Dijon (FINESS juridique 210780581), praticiens libéraux, effectif au 31 décembre (table Q20, EFFLIB) (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "etablissements": {
+          "valeurs": {"2021": 2, "2022": 2, "2023": 2, "2024": 2, "2025": 5},
+          "unite": "établissements",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, CHU de Dijon (FINESS juridique 210780581), établissements répondants (table ID) (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
           "date_controle": "2026-12-19"
         }
       },
@@ -1086,7 +2098,7 @@
           "annee": 2025,
           "statut": "officiel",
           "source": "drees_sae_bases",
-          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements privés à but non lucratif, ETP moyens annuels rémunérés des salariés, personnel medical (extrait sources/drees-sae/sae-personnel-etp-2021-2025.csv)",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements privés à but non lucratif, ETP moyens annuels rémunérés des salariés, personnel medical (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
           "date_controle": "2026-12-19"
         },
         "internes": {
@@ -1095,7 +2107,7 @@
           "annee": 2025,
           "statut": "officiel",
           "source": "drees_sae_bases",
-          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements privés à but non lucratif, ETP moyens annuels rémunérés des salariés, internes (extrait sources/drees-sae/sae-personnel-etp-2021-2025.csv)",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements privés à but non lucratif, ETP moyens annuels rémunérés des salariés, internes (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
           "date_controle": "2026-12-19"
         },
         "sages_femmes": {
@@ -1104,7 +2116,7 @@
           "annee": 2025,
           "statut": "officiel",
           "source": "drees_sae_bases",
-          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements privés à but non lucratif, ETP moyens annuels rémunérés des salariés, sages femmes (extrait sources/drees-sae/sae-personnel-etp-2021-2025.csv)",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements privés à but non lucratif, ETP moyens annuels rémunérés des salariés, sages femmes (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
           "date_controle": "2026-12-19"
         },
         "infirmiers": {
@@ -1113,7 +2125,7 @@
           "annee": 2025,
           "statut": "officiel",
           "source": "drees_sae_bases",
-          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements privés à but non lucratif, ETP moyens annuels rémunérés des salariés, infirmiers (extrait sources/drees-sae/sae-personnel-etp-2021-2025.csv)",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements privés à but non lucratif, ETP moyens annuels rémunérés des salariés, infirmiers (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
           "date_controle": "2026-12-19"
         },
         "aides_soignants": {
@@ -1122,7 +2134,7 @@
           "annee": 2025,
           "statut": "officiel",
           "source": "drees_sae_bases",
-          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements privés à but non lucratif, ETP moyens annuels rémunérés des salariés, aides soignants (extrait sources/drees-sae/sae-personnel-etp-2021-2025.csv)",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements privés à but non lucratif, ETP moyens annuels rémunérés des salariés, aides soignants (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
           "date_controle": "2026-12-19"
         },
         "autres_soignants": {
@@ -1131,7 +2143,7 @@
           "annee": 2025,
           "statut": "officiel",
           "source": "drees_sae_bases",
-          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements privés à but non lucratif, ETP moyens annuels rémunérés des salariés, autres soignants (extrait sources/drees-sae/sae-personnel-etp-2021-2025.csv)",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements privés à but non lucratif, ETP moyens annuels rémunérés des salariés, autres soignants (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
           "date_controle": "2026-12-19"
         },
         "administratifs_techniques": {
@@ -1140,7 +2152,7 @@
           "annee": 2025,
           "statut": "officiel",
           "source": "drees_sae_bases",
-          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements privés à but non lucratif, ETP moyens annuels rémunérés des salariés, administratifs techniques (extrait sources/drees-sae/sae-personnel-etp-2021-2025.csv)",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements privés à but non lucratif, ETP moyens annuels rémunérés des salariés, administratifs techniques (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
           "date_controle": "2026-12-19"
         },
         "ensemble": {
@@ -1149,7 +2161,7 @@
           "annee": 2025,
           "statut": "officiel",
           "source": "drees_sae_bases",
-          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements privés à but non lucratif, ETP moyens annuels rémunérés des salariés, ensemble (extrait sources/drees-sae/sae-personnel-etp-2021-2025.csv)",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements privés à but non lucratif, ETP moyens annuels rémunérés des salariés, ensemble (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
           "date_controle": "2026-12-19"
         },
         "liberaux_effectif": {
@@ -1158,7 +2170,7 @@
           "annee": 2025,
           "statut": "officiel",
           "source": "drees_sae_bases",
-          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements privés à but non lucratif, praticiens libéraux, effectif au 31 décembre (table Q20, EFFLIB) (extrait sources/drees-sae/sae-personnel-etp-2021-2025.csv)",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements privés à but non lucratif, praticiens libéraux, effectif au 31 décembre (table Q20, EFFLIB) (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
           "date_controle": "2026-12-19"
         },
         "etablissements": {
@@ -1167,7 +2179,191 @@
           "annee": 2025,
           "statut": "officiel",
           "source": "drees_sae_bases",
-          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements privés à but non lucratif, établissements répondants (table ID) (extrait sources/drees-sae/sae-personnel-etp-2021-2025.csv)",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements privés à but non lucratif, établissements répondants (table ID) (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        }
+      },
+      "clcc": {
+        "personnel_medical": {
+          "valeurs": {"2021": 2336.3, "2022": 2436.6, "2023": 2523, "2024": 2619.2, "2025": 2751.9},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, centres de lutte contre le cancer (catégorie regroupée PNL6), ETP moyens annuels rémunérés des salariés, personnel medical (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "internes": {
+          "valeurs": {"2021": 668.3, "2022": 753.3, "2023": 857, "2024": 869.2, "2025": 976.4},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, centres de lutte contre le cancer (catégorie regroupée PNL6), ETP moyens annuels rémunérés des salariés, internes (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "sages_femmes": {
+          "valeurs": {"2021": 0, "2022": 0, "2023": 0, "2024": 1, "2025": 1},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, centres de lutte contre le cancer (catégorie regroupée PNL6), ETP moyens annuels rémunérés des salariés, sages femmes (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "infirmiers": {
+          "valeurs": {"2021": 4435.2, "2022": 4226, "2023": 4502.2, "2024": 4670.3, "2025": 4825.7},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, centres de lutte contre le cancer (catégorie regroupée PNL6), ETP moyens annuels rémunérés des salariés, infirmiers (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "aides_soignants": {
+          "valeurs": {"2021": 1604.9, "2022": 1638, "2023": 1707.9, "2024": 1768.4, "2025": 1792.8},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, centres de lutte contre le cancer (catégorie regroupée PNL6), ETP moyens annuels rémunérés des salariés, aides soignants (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "autres_soignants": {
+          "valeurs": {"2021": 5989.2, "2022": 6184.4, "2023": 6363.1, "2024": 6478.1, "2025": 6810.9},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, centres de lutte contre le cancer (catégorie regroupée PNL6), ETP moyens annuels rémunérés des salariés, autres soignants (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "administratifs_techniques": {
+          "valeurs": {"2021": 4845.7, "2022": 4962.5, "2023": 5184.4, "2024": 5449.8, "2025": 5650.3},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, centres de lutte contre le cancer (catégorie regroupée PNL6), ETP moyens annuels rémunérés des salariés, administratifs techniques (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "ensemble": {
+          "valeurs": {"2021": 19879.6, "2022": 20200.8, "2023": 21137.7, "2024": 21856.1, "2025": 22809},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, centres de lutte contre le cancer (catégorie regroupée PNL6), ETP moyens annuels rémunérés des salariés, ensemble (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "liberaux_effectif": {
+          "valeurs": {"2021": 0, "2022": 0, "2023": 0, "2024": 0, "2025": 0},
+          "unite": "personnes",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, centres de lutte contre le cancer (catégorie regroupée PNL6), praticiens libéraux, effectif au 31 décembre (table Q20, EFFLIB) (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "etablissements": {
+          "valeurs": {"2021": 27, "2022": 27, "2023": 27, "2024": 26, "2025": 27},
+          "unite": "établissements",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, centres de lutte contre le cancer (catégorie regroupée PNL6), établissements répondants (table ID) (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        }
+      },
+      "espic_hors_clcc": {
+        "personnel_medical": {
+          "valeurs": {"2021": 8406.2, "2022": 8444.3, "2023": 8663.1, "2024": 8916, "2025": 9078.5},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements privés à but non lucratif hors CLCC, ETP moyens annuels rémunérés des salariés, personnel medical (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "internes": {
+          "valeurs": {"2021": 1037.4, "2022": 1118.4, "2023": 1197.7, "2024": 1235.9, "2025": 1227.7},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements privés à but non lucratif hors CLCC, ETP moyens annuels rémunérés des salariés, internes (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "sages_femmes": {
+          "valeurs": {"2021": 1023.1, "2022": 1015.8, "2023": 1001.2, "2024": 1032.5, "2025": 1052.9},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements privés à but non lucratif hors CLCC, ETP moyens annuels rémunérés des salariés, sages femmes (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "infirmiers": {
+          "valeurs": {"2021": 36208.6, "2022": 36111.4, "2023": 36609.5, "2024": 37434.8, "2025": 38230.9},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements privés à but non lucratif hors CLCC, ETP moyens annuels rémunérés des salariés, infirmiers (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "aides_soignants": {
+          "valeurs": {"2021": 22801.2, "2022": 22742, "2023": 22958.7, "2024": 23287.9, "2025": 23646.8},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements privés à but non lucratif hors CLCC, ETP moyens annuels rémunérés des salariés, aides soignants (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "autres_soignants": {
+          "valeurs": {"2021": 26610.6, "2022": 26942.8, "2023": 27338.1, "2024": 28010.7, "2025": 28556.3},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements privés à but non lucratif hors CLCC, ETP moyens annuels rémunérés des salariés, autres soignants (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "administratifs_techniques": {
+          "valeurs": {"2021": 25367, "2022": 25602.6, "2023": 26078.1, "2024": 26386.5, "2025": 27091.5},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements privés à but non lucratif hors CLCC, ETP moyens annuels rémunérés des salariés, administratifs techniques (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "ensemble": {
+          "valeurs": {"2021": 121454.1, "2022": 121977.2, "2023": 123846.5, "2024": 126304.3, "2025": 128884.6},
+          "unite": "ETP",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements privés à but non lucratif hors CLCC, ETP moyens annuels rémunérés des salariés, ensemble (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "liberaux_effectif": {
+          "valeurs": {"2021": 5408, "2022": 5549, "2023": 5388, "2024": 5622, "2025": 5476},
+          "unite": "personnes",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements privés à but non lucratif hors CLCC, praticiens libéraux, effectif au 31 décembre (table Q20, EFFLIB) (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        },
+        "etablissements": {
+          "valeurs": {"2021": 1237, "2022": 1232, "2023": 1232, "2024": 1235, "2025": 1234},
+          "unite": "établissements",
+          "annee": 2025,
+          "statut": "officiel",
+          "source": "drees_sae_bases",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements privés à but non lucratif hors CLCC, établissements répondants (table ID) (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
           "date_controle": "2026-12-19"
         }
       },
@@ -1178,7 +2374,7 @@
           "annee": 2025,
           "statut": "officiel",
           "source": "drees_sae_bases",
-          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements privés à but lucratif, ETP moyens annuels rémunérés des salariés, personnel medical (extrait sources/drees-sae/sae-personnel-etp-2021-2025.csv)",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements privés à but lucratif, ETP moyens annuels rémunérés des salariés, personnel medical (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
           "date_controle": "2026-12-19"
         },
         "internes": {
@@ -1187,7 +2383,7 @@
           "annee": 2025,
           "statut": "officiel",
           "source": "drees_sae_bases",
-          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements privés à but lucratif, ETP moyens annuels rémunérés des salariés, internes (extrait sources/drees-sae/sae-personnel-etp-2021-2025.csv)",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements privés à but lucratif, ETP moyens annuels rémunérés des salariés, internes (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
           "date_controle": "2026-12-19"
         },
         "sages_femmes": {
@@ -1196,7 +2392,7 @@
           "annee": 2025,
           "statut": "officiel",
           "source": "drees_sae_bases",
-          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements privés à but lucratif, ETP moyens annuels rémunérés des salariés, sages femmes (extrait sources/drees-sae/sae-personnel-etp-2021-2025.csv)",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements privés à but lucratif, ETP moyens annuels rémunérés des salariés, sages femmes (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
           "date_controle": "2026-12-19"
         },
         "infirmiers": {
@@ -1205,7 +2401,7 @@
           "annee": 2025,
           "statut": "officiel",
           "source": "drees_sae_bases",
-          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements privés à but lucratif, ETP moyens annuels rémunérés des salariés, infirmiers (extrait sources/drees-sae/sae-personnel-etp-2021-2025.csv)",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements privés à but lucratif, ETP moyens annuels rémunérés des salariés, infirmiers (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
           "date_controle": "2026-12-19"
         },
         "aides_soignants": {
@@ -1214,7 +2410,7 @@
           "annee": 2025,
           "statut": "officiel",
           "source": "drees_sae_bases",
-          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements privés à but lucratif, ETP moyens annuels rémunérés des salariés, aides soignants (extrait sources/drees-sae/sae-personnel-etp-2021-2025.csv)",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements privés à but lucratif, ETP moyens annuels rémunérés des salariés, aides soignants (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
           "date_controle": "2026-12-19"
         },
         "autres_soignants": {
@@ -1223,7 +2419,7 @@
           "annee": 2025,
           "statut": "officiel",
           "source": "drees_sae_bases",
-          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements privés à but lucratif, ETP moyens annuels rémunérés des salariés, autres soignants (extrait sources/drees-sae/sae-personnel-etp-2021-2025.csv)",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements privés à but lucratif, ETP moyens annuels rémunérés des salariés, autres soignants (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
           "date_controle": "2026-12-19"
         },
         "administratifs_techniques": {
@@ -1232,7 +2428,7 @@
           "annee": 2025,
           "statut": "officiel",
           "source": "drees_sae_bases",
-          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements privés à but lucratif, ETP moyens annuels rémunérés des salariés, administratifs techniques (extrait sources/drees-sae/sae-personnel-etp-2021-2025.csv)",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements privés à but lucratif, ETP moyens annuels rémunérés des salariés, administratifs techniques (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
           "date_controle": "2026-12-19"
         },
         "ensemble": {
@@ -1241,7 +2437,7 @@
           "annee": 2025,
           "statut": "officiel",
           "source": "drees_sae_bases",
-          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements privés à but lucratif, ETP moyens annuels rémunérés des salariés, ensemble (extrait sources/drees-sae/sae-personnel-etp-2021-2025.csv)",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements privés à but lucratif, ETP moyens annuels rémunérés des salariés, ensemble (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
           "date_controle": "2026-12-19"
         },
         "liberaux_effectif": {
@@ -1250,7 +2446,7 @@
           "annee": 2025,
           "statut": "officiel",
           "source": "drees_sae_bases",
-          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements privés à but lucratif, praticiens libéraux, effectif au 31 décembre (table Q20, EFFLIB) (extrait sources/drees-sae/sae-personnel-etp-2021-2025.csv)",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements privés à but lucratif, praticiens libéraux, effectif au 31 décembre (table Q20, EFFLIB) (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
           "date_controle": "2026-12-19"
         },
         "etablissements": {
@@ -1259,7 +2455,340 @@
           "annee": 2025,
           "statut": "officiel",
           "source": "drees_sae_bases",
-          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements privés à but lucratif, établissements répondants (table ID) (extrait sources/drees-sae/sae-personnel-etp-2021-2025.csv)",
+          "reference": "DREES, SAE, bases statistiques 2021 à 2025, établissements privés à but lucratif, établissements répondants (table ID) (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)",
+          "date_controle": "2026-12-19"
+        }
+      }
+    },
+    "liberaux": {
+      "medecins": {
+        "liberal_exclusif": {
+          "valeurs": {"2021": 100428, "2022": 100099, "2023": 100417, "2024": 100117, "2025": 100739, "2026": 101088},
+          "unite": "personnes",
+          "annee": 2026,
+          "statut": "officiel",
+          "source": "drees_demographie_ps",
+          "reference": "DREES, démographie des professionnels de santé, RPPS, effectifs au 1er janvier, France entière (extrait sources/drees-professions/rpps-medecins-specialites-france.csv) ; exercice libéral exclusif",
+          "date_controle": "2026-12-19"
+        },
+        "mixte": {
+          "valeurs": {"2021": 27470, "2022": 27411, "2023": 27710, "2024": 29120, "2025": 29759, "2026": 32089},
+          "unite": "personnes",
+          "annee": 2026,
+          "statut": "officiel",
+          "source": "drees_demographie_ps",
+          "reference": "DREES, démographie des professionnels de santé, RPPS, effectifs au 1er janvier, France entière (extrait sources/drees-professions/rpps-medecins-specialites-france.csv) ; exercice mixte (libéral et salarié)",
+          "date_controle": "2026-12-19"
+        }
+      },
+      "generalistes": {
+        "liberal_exclusif": {
+          "valeurs": {"2021": 57533, "2022": 57033, "2023": 56738, "2024": 55747, "2025": 55841, "2026": 55281},
+          "unite": "personnes",
+          "annee": 2026,
+          "statut": "officiel",
+          "source": "drees_demographie_ps",
+          "reference": "DREES, démographie des professionnels de santé, RPPS, effectifs au 1er janvier, France entière, Médecine générale (extrait sources/drees-professions/rpps-medecins-specialites-france.csv) ; exercice libéral exclusif",
+          "date_controle": "2026-12-19"
+        },
+        "mixte": {
+          "valeurs": {"2021": 8365, "2022": 8437, "2023": 8567, "2024": 9308, "2025": 9696, "2026": 11225},
+          "unite": "personnes",
+          "annee": 2026,
+          "statut": "officiel",
+          "source": "drees_demographie_ps",
+          "reference": "DREES, démographie des professionnels de santé, RPPS, effectifs au 1er janvier, France entière, Médecine générale (extrait sources/drees-professions/rpps-medecins-specialites-france.csv) ; exercice mixte (libéral et salarié)",
+          "date_controle": "2026-12-19"
+        }
+      },
+      "specialistes": {
+        "liberal_exclusif": {
+          "valeurs": {"2021": 42895, "2022": 43066, "2023": 43679, "2024": 44370, "2025": 44898, "2026": 45807},
+          "unite": "personnes",
+          "annee": 2026,
+          "statut": "officiel",
+          "source": "drees_demographie_ps",
+          "reference": "DREES, démographie des professionnels de santé, RPPS, effectifs au 1er janvier, France entière, Autres spécialités (extrait sources/drees-professions/rpps-medecins-specialites-france.csv) ; exercice libéral exclusif",
+          "date_controle": "2026-12-19"
+        },
+        "mixte": {
+          "valeurs": {"2021": 19105, "2022": 18974, "2023": 19143, "2024": 19812, "2025": 20063, "2026": 20864},
+          "unite": "personnes",
+          "annee": 2026,
+          "statut": "officiel",
+          "source": "drees_demographie_ps",
+          "reference": "DREES, démographie des professionnels de santé, RPPS, effectifs au 1er janvier, France entière, Autres spécialités (extrait sources/drees-professions/rpps-medecins-specialites-france.csv) ; exercice mixte (libéral et salarié)",
+          "date_controle": "2026-12-19"
+        }
+      },
+      "spec_ophtalmologie": {
+        "liberal_exclusif": {
+          "valeurs": {"2021": 3568, "2022": 3454, "2023": 3412, "2024": 3390, "2025": 3419, "2026": 3510},
+          "unite": "personnes",
+          "annee": 2026,
+          "statut": "officiel",
+          "source": "drees_demographie_ps",
+          "reference": "DREES, démographie des professionnels de santé, RPPS, effectifs au 1er janvier, France entière, Autres spécialités, Ophtalmologie (extrait sources/drees-professions/rpps-medecins-specialites-france.csv) ; exercice libéral exclusif",
+          "date_controle": "2026-12-19"
+        },
+        "mixte": {
+          "valeurs": {"2021": 1330, "2022": 1314, "2023": 1316, "2024": 1332, "2025": 1358, "2026": 1387},
+          "unite": "personnes",
+          "annee": 2026,
+          "statut": "officiel",
+          "source": "drees_demographie_ps",
+          "reference": "DREES, démographie des professionnels de santé, RPPS, effectifs au 1er janvier, France entière, Autres spécialités, Ophtalmologie (extrait sources/drees-professions/rpps-medecins-specialites-france.csv) ; exercice mixte (libéral et salarié)",
+          "date_controle": "2026-12-19"
+        }
+      },
+      "spec_orl": {
+        "liberal_exclusif": {
+          "valeurs": {"2021": 1322, "2022": 1302, "2023": 1310, "2024": 1303, "2025": 1314, "2026": 1333},
+          "unite": "personnes",
+          "annee": 2026,
+          "statut": "officiel",
+          "source": "drees_demographie_ps",
+          "reference": "DREES, démographie des professionnels de santé, RPPS, effectifs au 1er janvier, France entière, Autres spécialités, Oto-rhino-laryngologie (extrait sources/drees-professions/rpps-medecins-specialites-france.csv) ; exercice libéral exclusif",
+          "date_controle": "2026-12-19"
+        },
+        "mixte": {
+          "valeurs": {"2021": 860, "2022": 833, "2023": 814, "2024": 792, "2025": 786, "2026": 769},
+          "unite": "personnes",
+          "annee": 2026,
+          "statut": "officiel",
+          "source": "drees_demographie_ps",
+          "reference": "DREES, démographie des professionnels de santé, RPPS, effectifs au 1er janvier, France entière, Autres spécialités, Oto-rhino-laryngologie (extrait sources/drees-professions/rpps-medecins-specialites-france.csv) ; exercice mixte (libéral et salarié)",
+          "date_controle": "2026-12-19"
+        }
+      },
+      "spec_anesthesie": {
+        "liberal_exclusif": {
+          "valeurs": {"2021": 3636, "2022": 3687, "2023": 3693, "2024": 3727, "2025": 3761, "2026": 3826},
+          "unite": "personnes",
+          "annee": 2026,
+          "statut": "officiel",
+          "source": "drees_demographie_ps",
+          "reference": "DREES, démographie des professionnels de santé, RPPS, effectifs au 1er janvier, France entière, Autres spécialités, Anesthésie-Réanimation (extrait sources/drees-professions/rpps-medecins-specialites-france.csv) ; exercice libéral exclusif",
+          "date_controle": "2026-12-19"
+        },
+        "mixte": {
+          "valeurs": {"2021": 959, "2022": 975, "2023": 1085, "2024": 1202, "2025": 1264, "2026": 1382},
+          "unite": "personnes",
+          "annee": 2026,
+          "statut": "officiel",
+          "source": "drees_demographie_ps",
+          "reference": "DREES, démographie des professionnels de santé, RPPS, effectifs au 1er janvier, France entière, Autres spécialités, Anesthésie-Réanimation (extrait sources/drees-professions/rpps-medecins-specialites-france.csv) ; exercice mixte (libéral et salarié)",
+          "date_controle": "2026-12-19"
+        }
+      },
+      "spec_cardiologie": {
+        "liberal_exclusif": {
+          "valeurs": {"2021": 3330, "2022": 3336, "2023": 3435, "2024": 3490, "2025": 3503, "2026": 3562},
+          "unite": "personnes",
+          "annee": 2026,
+          "statut": "officiel",
+          "source": "drees_demographie_ps",
+          "reference": "DREES, démographie des professionnels de santé, RPPS, effectifs au 1er janvier, France entière, Autres spécialités, Cardiologie (extrait sources/drees-professions/rpps-medecins-specialites-france.csv) ; exercice libéral exclusif",
+          "date_controle": "2026-12-19"
+        },
+        "mixte": {
+          "valeurs": {"2021": 1843, "2022": 1854, "2023": 1817, "2024": 1850, "2025": 1876, "2026": 1932},
+          "unite": "personnes",
+          "annee": 2026,
+          "statut": "officiel",
+          "source": "drees_demographie_ps",
+          "reference": "DREES, démographie des professionnels de santé, RPPS, effectifs au 1er janvier, France entière, Autres spécialités, Cardiologie (extrait sources/drees-professions/rpps-medecins-specialites-france.csv) ; exercice mixte (libéral et salarié)",
+          "date_controle": "2026-12-19"
+        }
+      },
+      "spec_dermatologie": {
+        "liberal_exclusif": {
+          "valeurs": {"2021": 2195, "2022": 2119, "2023": 2100, "2024": 2046, "2025": 2023, "2026": 2005},
+          "unite": "personnes",
+          "annee": 2026,
+          "statut": "officiel",
+          "source": "drees_demographie_ps",
+          "reference": "DREES, démographie des professionnels de santé, RPPS, effectifs au 1er janvier, France entière, Autres spécialités, Dermatologie (extrait sources/drees-professions/rpps-medecins-specialites-france.csv) ; exercice libéral exclusif",
+          "date_controle": "2026-12-19"
+        },
+        "mixte": {
+          "valeurs": {"2021": 777, "2022": 762, "2023": 772, "2024": 798, "2025": 764, "2026": 797},
+          "unite": "personnes",
+          "annee": 2026,
+          "statut": "officiel",
+          "source": "drees_demographie_ps",
+          "reference": "DREES, démographie des professionnels de santé, RPPS, effectifs au 1er janvier, France entière, Autres spécialités, Dermatologie (extrait sources/drees-professions/rpps-medecins-specialites-france.csv) ; exercice mixte (libéral et salarié)",
+          "date_controle": "2026-12-19"
+        }
+      },
+      "spec_gynecologie": {
+        "liberal_exclusif": {
+          "valeurs": {"2021": 3245, "2022": 3219, "2023": 3160, "2024": 3144, "2025": 3151, "2026": 3184},
+          "unite": "personnes",
+          "annee": 2026,
+          "statut": "officiel",
+          "source": "drees_demographie_ps",
+          "reference": "DREES, démographie des professionnels de santé, RPPS, effectifs au 1er janvier, France entière, Autres spécialités, Gynécologie (extrait sources/drees-professions/rpps-medecins-specialites-france.csv) ; exercice libéral exclusif",
+          "date_controle": "2026-12-19"
+        },
+        "mixte": {
+          "valeurs": {"2021": 1679, "2022": 1586, "2023": 1552, "2024": 1551, "2025": 1530, "2026": 1592},
+          "unite": "personnes",
+          "annee": 2026,
+          "statut": "officiel",
+          "source": "drees_demographie_ps",
+          "reference": "DREES, démographie des professionnels de santé, RPPS, effectifs au 1er janvier, France entière, Autres spécialités, Gynécologie (extrait sources/drees-professions/rpps-medecins-specialites-france.csv) ; exercice mixte (libéral et salarié)",
+          "date_controle": "2026-12-19"
+        }
+      },
+      "spec_pediatrie": {
+        "liberal_exclusif": {
+          "valeurs": {"2021": 2081, "2022": 2099, "2023": 2107, "2024": 2099, "2025": 2130, "2026": 2136},
+          "unite": "personnes",
+          "annee": 2026,
+          "statut": "officiel",
+          "source": "drees_demographie_ps",
+          "reference": "DREES, démographie des professionnels de santé, RPPS, effectifs au 1er janvier, France entière, Autres spécialités, Pédiatrie (extrait sources/drees-professions/rpps-medecins-specialites-france.csv) ; exercice libéral exclusif",
+          "date_controle": "2026-12-19"
+        },
+        "mixte": {
+          "valeurs": {"2021": 1107, "2022": 1094, "2023": 1101, "2024": 1168, "2025": 1138, "2026": 1228},
+          "unite": "personnes",
+          "annee": 2026,
+          "statut": "officiel",
+          "source": "drees_demographie_ps",
+          "reference": "DREES, démographie des professionnels de santé, RPPS, effectifs au 1er janvier, France entière, Autres spécialités, Pédiatrie (extrait sources/drees-professions/rpps-medecins-specialites-france.csv) ; exercice mixte (libéral et salarié)",
+          "date_controle": "2026-12-19"
+        }
+      },
+      "spec_psychiatrie": {
+        "liberal_exclusif": {
+          "valeurs": {"2021": 4515, "2022": 4541, "2023": 4607, "2024": 4711, "2025": 4705, "2026": 4768},
+          "unite": "personnes",
+          "annee": 2026,
+          "statut": "officiel",
+          "source": "drees_demographie_ps",
+          "reference": "DREES, démographie des professionnels de santé, RPPS, effectifs au 1er janvier, France entière, Autres spécialités, Psychiatrie (extrait sources/drees-professions/rpps-medecins-specialites-france.csv) ; exercice libéral exclusif",
+          "date_controle": "2026-12-19"
+        },
+        "mixte": {
+          "valeurs": {"2021": 1902, "2022": 1872, "2023": 1862, "2024": 1902, "2025": 1955, "2026": 1995},
+          "unite": "personnes",
+          "annee": 2026,
+          "statut": "officiel",
+          "source": "drees_demographie_ps",
+          "reference": "DREES, démographie des professionnels de santé, RPPS, effectifs au 1er janvier, France entière, Autres spécialités, Psychiatrie (extrait sources/drees-professions/rpps-medecins-specialites-france.csv) ; exercice mixte (libéral et salarié)",
+          "date_controle": "2026-12-19"
+        }
+      },
+      "kines": {
+        "liberal_exclusif": {
+          "valeurs": {"2021": 76004, "2022": 78047, "2023": 81000, "2024": 83869, "2025": 87044, "2026": 90084},
+          "unite": "personnes",
+          "annee": 2026,
+          "statut": "officiel",
+          "source": "drees_demographie_ps",
+          "reference": "DREES, démographie des professionnels de santé, RPPS, effectifs au 1er janvier, France entière (extrait sources/drees-professions/demographie-kines-2021-2026.csv) ; exercice libéral exclusif",
+          "date_controle": "2026-12-19"
+        },
+        "mixte": {
+          "valeurs": {"2021": 2359, "2022": 2370, "2023": 2487, "2024": 2705, "2025": 2773, "2026": 2812},
+          "unite": "personnes",
+          "annee": 2026,
+          "statut": "officiel",
+          "source": "drees_demographie_ps",
+          "reference": "DREES, démographie des professionnels de santé, RPPS, effectifs au 1er janvier, France entière (extrait sources/drees-professions/demographie-kines-2021-2026.csv) ; exercice mixte (libéral et salarié)",
+          "date_controle": "2026-12-19"
+        }
+      },
+      "dentistes": {
+        "liberal_exclusif": {
+          "valeurs": {"2021": 34010, "2022": 34246, "2023": 34524, "2024": 34447, "2025": 35464, "2026": 36259},
+          "unite": "personnes",
+          "annee": 2026,
+          "statut": "officiel",
+          "source": "drees_demographie_ps",
+          "reference": "DREES, démographie des professionnels de santé, RPPS, effectifs au 1er janvier, France entière (extrait sources/drees-professions/demographie-dentistes-2021-2026.csv) ; exercice libéral exclusif",
+          "date_controle": "2026-12-19"
+        },
+        "mixte": {
+          "valeurs": {"2021": 2885, "2022": 2989, "2023": 3122, "2024": 3205, "2025": 3672, "2026": 3824},
+          "unite": "personnes",
+          "annee": 2026,
+          "statut": "officiel",
+          "source": "drees_demographie_ps",
+          "reference": "DREES, démographie des professionnels de santé, RPPS, effectifs au 1er janvier, France entière (extrait sources/drees-professions/demographie-dentistes-2021-2026.csv) ; exercice mixte (libéral et salarié)",
+          "date_controle": "2026-12-19"
+        }
+      },
+      "sages_femmes": {
+        "liberal_exclusif": {
+          "valeurs": {"2021": 5471, "2022": 5915, "2023": 6219, "2024": 6352, "2025": 6593, "2026": 6925},
+          "unite": "personnes",
+          "annee": 2026,
+          "statut": "officiel",
+          "source": "drees_demographie_ps",
+          "reference": "DREES, démographie des professionnels de santé, RPPS, effectifs au 1er janvier, France entière (extrait sources/drees-professions/demographie-sages-femmes-2021-2026.csv) ; exercice libéral exclusif",
+          "date_controle": "2026-12-19"
+        },
+        "mixte": {
+          "valeurs": {"2021": 2458, "2022": 2432, "2023": 2475, "2024": 2607, "2025": 2614, "2026": 2690},
+          "unite": "personnes",
+          "annee": 2026,
+          "statut": "officiel",
+          "source": "drees_demographie_ps",
+          "reference": "DREES, démographie des professionnels de santé, RPPS, effectifs au 1er janvier, France entière (extrait sources/drees-professions/demographie-sages-femmes-2021-2026.csv) ; exercice mixte (libéral et salarié)",
+          "date_controle": "2026-12-19"
+        }
+      },
+      "orthophonistes": {
+        "liberal_exclusif": {
+          "valeurs": {"2025": 22107, "2026": 23183},
+          "unite": "personnes",
+          "annee": 2026,
+          "statut": "officiel",
+          "source": "drees_demographie_ps",
+          "reference": "DREES, démographie des professionnels de santé, RPPS, effectifs au 1er janvier, France entière (extrait sources/drees-professions/rpps-orthophonistes-france.csv) ; exercice libéral exclusif",
+          "date_controle": "2026-12-19"
+        },
+        "mixte": {
+          "valeurs": {"2025": 1967, "2026": 1854},
+          "unite": "personnes",
+          "annee": 2026,
+          "statut": "officiel",
+          "source": "drees_demographie_ps",
+          "reference": "DREES, démographie des professionnels de santé, RPPS, effectifs au 1er janvier, France entière (extrait sources/drees-professions/rpps-orthophonistes-france.csv) ; exercice mixte (libéral et salarié)",
+          "date_controle": "2026-12-19"
+        }
+      },
+      "podologues": {
+        "liberal_exclusif": {
+          "valeurs": {"2021": 13391, "2022": 13483, "2023": 13598, "2024": 13829, "2025": 14018, "2026": 14240},
+          "unite": "personnes",
+          "annee": 2026,
+          "statut": "officiel",
+          "source": "drees_demographie_ps",
+          "reference": "DREES, démographie des professionnels de santé, RPPS, effectifs au 1er janvier, France entière (extrait sources/drees-professions/rpps-pedicures-podologues-france.csv) ; exercice libéral exclusif",
+          "date_controle": "2026-12-19"
+        },
+        "mixte": {
+          "valeurs": {"2021": 267, "2022": 262, "2023": 265, "2024": 272, "2025": 250, "2026": 250},
+          "unite": "personnes",
+          "annee": 2026,
+          "statut": "officiel",
+          "source": "drees_demographie_ps",
+          "reference": "DREES, démographie des professionnels de santé, RPPS, effectifs au 1er janvier, France entière (extrait sources/drees-professions/rpps-pedicures-podologues-france.csv) ; exercice mixte (libéral et salarié)",
+          "date_controle": "2026-12-19"
+        }
+      },
+      "infirmiers": {
+        "liberal": {
+          "valeurs": {"2021": 98631, "2022": 99171, "2023": 98854},
+          "unite": "personnes",
+          "annee": 2023,
+          "statut": "officiel",
+          "source": "drees_demographie_ps",
+          "reference": "DREES, démographie des professionnels de santé : infirmières libérales (SNDS agrégé), effectifs, France entière (extrait sources/drees-professions/demographie-infirmieres-liberales-2021-2023.csv) ; infirmières libérales actives dans l’année (situation de décembre)",
           "date_controle": "2026-12-19"
         }
       }

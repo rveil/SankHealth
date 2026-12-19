@@ -30,6 +30,16 @@ Densités (version 0.75.0, lot 4, carte de la fenêtre « i ») : feuilles « De
 
 Pour les masseurs-kinésithérapeutes, les densités 2025 et 2026 publiées sont identiques ; elles sont reprises telles quelles. En Corse, les densités départementales (2A, 2B) sont publiées pour toutes les professions extraites.
 
+Effectifs nationaux par mode d'exercice (version 0.76.1, onglet « Effectifs » des offreurs) : feuilles « Effectifs » extraites le 19 décembre 2026 par `outils/extraire-rpps.py` (France entière ; « Ensemble » pour l'âge, le sexe et le secteur ; 2021 et suivantes ; SHA-256 du script `8f4bf9979df90a5fb956764b3e8b170618ab4f04ec73e88fdeba2ec9409664eb`).
+
+| Extrait | Fichier source (SHA-256) | SHA-256 de l'extrait |
+|---|---|---|
+| `rpps-medecins-specialites-france.csv` | `Médecins RPPS 2012-2026.xlsx` (empreinte ci-dessus) ; spécialités agrégées et regroupées (14) | `4c1a34557bdaf151ef1629e8d266ca26f2da72f955ec23de692e6a0a871955c2` |
+| `rpps-orthophonistes-france.csv` | `Orthophonistes RPPS 2025-2026.xlsx` (`73b3a4c99dba927a7bfe70f1e136c4648be8d50b65469169eb86cf31d3d62292`) | `9663ae605163c8e6c285db482dd4d7abe650c9ee9d50827e4c91f75284216d08` |
+| `rpps-pedicures-podologues-france.csv` | `Pédicures-podologues RPPS 2018-2026.xlsx` (`af004d52bb65121e0569fea5565d4734d08e2af32610ba8527611d111d470342`) | `0c02ee706625a54d00061b5b9a6ba7998da4d8e698e5897c58625d23b0d09a51` |
+
+Le fichier des orthoptistes (RPPS 2025-2026) ne ventile pas les effectifs par mode d'exercice : il n'est pas extrait. La feuille « Effectifs par spécialités » des médecins donne les spécialités détaillées, mais sans le mode d'exercice : les libéraux ne sont publiés que par spécialité regroupée.
+
 Les autres professions du jeu (orthophonistes, orthoptistes, pédicures-podologues, ergothérapeutes, psychomotriciens, manipulateurs, techniciens de laboratoire, audioprothésistes, opticiens, aides-soignantes salariées 2013-2021…) ont la même structure ; elles ne sont pas extraites ici.
 
 ## Jeu « Les revenus des professionnels de santé libéraux »

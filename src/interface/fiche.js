@@ -142,14 +142,14 @@ export function contenuFiche(app, id) {
     fourchette: n.fourchette ? 'Estimation : ' + fmtFourchette(n.fourchette) : null,
     part: pct(n.value, g.totalPerimetre != null ? g.totalPerimetre : g.total), partLibelle,
     // onglet « Effectifs » (version 0.75.0, lot 5) : offreurs de soins, vue CSBM, là où une source publique existe
-    effectifs: S.perimetre === 'csbm' && (n.kind === 'acteur' || n.kind === 'interm') ? effectifsOffreur(donnees, id) : null,
+    effectifs: S.perimetre === 'csbm' && (n.kind === 'acteur' || n.kind === 'interm') ? effectifsOffreur(donnees, id, S.year) : null,
     partCsbm: S.perimetre === 'professions' && modele.YEARS[S.year] ? pct(n.value, modele.YEARS[S.year].csbm) + ' de la CSBM' : null,
     perspective: perspectiveDuNoeud(app, id, base),
     ecarts: amontCsbm(S.perimetre) && !niveau2 ? ecartsDuNoeud(app, n) : null,
     flux, fluxTitre, couleur: app.nodeColor(n),
     // structures d'exercice coordonné : totaux publiés et repères hors champ (version 0.31.0)
     reperes: amontCsbm(S.perimetre) && !niveau2 ? reperesDuNoeud(donnees, id, S.year, n.value) : null,
-    sources: [...new Set([...(metier ? metier.sources : []), ...(S.perimetre === 'csbm' && (n.kind === 'acteur' || n.kind === 'interm') ? ((effectifsOffreur(donnees, id) || {}).sources || []) : []), ...(secteurs ? secteurs.sources : []), ...(niveau2 ? niveau2.sources : []), ...(amontCsbm(S.perimetre) ? sourcesDesReperes(donnees, id) : []), ...(finInfo ? finInfo.sources : []), ...(modes && modes.source ? [modes.source] : []), ...sourcesFiche(modele, n, texte, S.perimetre), ...sourcesOrganismes])].map(s => ({ id: s, ...donnees.sources.sources[s] })).filter(s => s.libelle),
+    sources: [...new Set([...(metier ? metier.sources : []), ...(S.perimetre === 'csbm' && (n.kind === 'acteur' || n.kind === 'interm') ? ((effectifsOffreur(donnees, id, S.year) || {}).sources || []) : []), ...(secteurs ? secteurs.sources : []), ...(niveau2 ? niveau2.sources : []), ...(amontCsbm(S.perimetre) ? sourcesDesReperes(donnees, id) : []), ...(finInfo ? finInfo.sources : []), ...(modes && modes.source ? [modes.source] : []), ...sourcesFiche(modele, n, texte, S.perimetre), ...sourcesOrganismes])].map(s => ({ id: s, ...donnees.sources.sources[s] })).filter(s => s.libelle),
     // sources de vérification (version 0.28.0) et écarts signalés sur la page « Écarts et incohérences »
     verifications: verificationsDuBloc(donnees, id, S.year),
     ecartsSignales: ecartsDuBloc(donnees, id),
@@ -763,32 +763,29 @@ function ReperesMetier({ m }) {
   </div>`;
 }
 
-// Statuts d'un tableau, une fois sous le tableau : [[statut, colonnes concernées ou null]].
+// Statuts d'un tableau, une fois sous le tableau : [[statut, lignes concernées ou null]].
 function statutsDuBloc(b) {
   const parStatut = new Map();
-  const elements = b.type === 'serie' ? b.colonnes : b.lignes;
-  for (const x of elements) parStatut.set(x.statut, [...(parStatut.get(x.statut) || []), x.libelle]);
+  for (const x of b.lignes) parStatut.set(x.statut, [...(parStatut.get(x.statut) || []), x.libelle]);
   if (parStatut.size === 1) return [[[...parStatut.keys()][0], null]];
   return [...parStatut].map(([st, l]) => [st, `(${l.map(x => x.toLowerCase()).join(', ')})`]);
 }
 
-// Onglet « Effectifs » (version 0.75.0, lot 5) : tableaux par bloc, champ, statut et source.
-function Effectifs({ e, sources }) {
+// Onglet « Effectifs » (version 0.76.1) : pour le bloc et l'année de la vue, un tableau par
+// rubrique (libellé, valeur, unité), sa date, son statut, son champ et sa source.
+export function Effectifs({ e, sources }) {
   const src = id => { const x = sources.sources && sources.sources[id], o = x && sources.organismes && sources.organismes[x.organisme]; return x ? `${o ? o.court : x.organisme}, ${x.edition}` : id; };
   return html`<div class="hf-effectifs">
-    ${e.blocs.map((b, i) => html`<section key=${i} class="hf-effectifs-bloc" data-effectifs=${b.type} aria-label=${b.titre}>
-      <h4>${b.titre}</h4>
+    ${e.blocs.map((b, i) => html`<section key=${i} class="hf-effectifs-bloc" data-effectifs-annee=${b.annee} aria-label=${b.titre}>
+      <h4>${b.titre} <span class="hf-effectifs-date">· ${b.date}</span></h4>
+      ${b.ecart ? html`<p class="hf-effectifs-ecart">${b.ecart}</p>` : null}
       <table class="hf-reperes-table hf-effectifs-table">
-        <caption class="hf-invisible">${b.titre}</caption>
-        ${b.type === 'serie' ? html`
-          <thead><tr><th scope="col">Année</th>${b.colonnes.map(c => html`<th scope="col">${c.libelle}</th>`)}</tr></thead>
-          <tbody>${b.lignes.map(l => html`<tr><th scope="row" class="hf-num">${l.annee}</th>${l.valeurs.map(v => html`<td class="hf-num">${v}</td>`)}</tr>`)}</tbody>`
-        : html`
-          <thead><tr><th scope="col"></th>${b.annees.map(a => html`<th scope="col" class="hf-num">${a}</th>`)}</tr></thead>
-          <tbody>${b.lignes.map(l => html`<tr class=${l.total ? 'hf-effectifs-total' : ''}><th scope="row">${l.libelle}</th>${l.valeurs.map(v => html`<td class="hf-num">${v}</td>`)}</tr>`)}</tbody>`}
+        <caption class="hf-invisible">${b.titre}, ${b.date}</caption>
+        <thead><tr><th scope="col">${b.lignes.length > 1 ? 'Rubrique' : ''}</th><th scope="col">Effectif</th><th scope="col">Unité</th></tr></thead>
+        <tbody>${b.lignes.map(l => html`<tr class=${l.total ? 'hf-effectifs-total' : ''}><th scope="row">${l.libelle}</th><td class="hf-num">${l.valeur}</td><td class="hf-effectifs-unite">${l.unite}</td></tr>`)}</tbody>
       </table>
       <p class="hf-effectifs-statut">${statutsDuBloc(b).map(([st, cols], k) => html`${k ? ' ; ' : ''}${pastille(st)}${cols ? ' ' + cols : ''}`)}</p>
-      ${i && e.blocs[i - 1].champ === b.champ && e.blocs[i - 1].type === b.type ? null : html`<p class="hf-perspective-note"><strong>Champ.</strong> ${b.champ}${b.methodes.length ? ' ' + [...new Set(b.methodes)].join(' ') : ''}${' '}Source : ${[...new Set(b.sources)].map(src).join(' ; ')}.</p>`}
+      ${i && e.blocs[i - 1].champ === b.champ ? null : html`<p class="hf-perspective-note"><strong>Champ.</strong> ${b.champ}${b.methodes.length ? ' ' + b.methodes.join(' ') : ''}${' '}Source : ${[...new Set(b.sources)].map(src).join(' ; ')}.</p>`}
     </section>`)}
   </div>`;
 }

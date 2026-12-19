@@ -11,7 +11,7 @@
 # lues avec pandas).
 #
 # Statut : variable « stjr » de la table ID (1 public, 2 privé à but lucratif,
-# 3 privé à but non lucratif). Catégories, en ETP moyens annuels rémunérés des
+# 3 privé à but non lucratif) ; blocs du site : voir blocs(). Catégories, en ETP moyens annuels rémunérés des
 # salariés :
 #   - personnel médical : Q20, ligne M9999, ETPSAL (médecins, pharmaciens et
 #     chirurgiens-dentistes salariés, hors internes) ;
@@ -56,24 +56,40 @@ def nombre(v):
     try: return float(str(v).replace(',', '.'))
     except (TypeError, ValueError): return 0.0
 
+# Blocs du site (version 0.76.1) : un établissement (FINESS géographique) compte dans
+# chaque bloc dont il relève. Catégorie regroupée « catr » de la table ID : PUB1 (CHR
+# et CHU), PNL6 (centres de lutte contre le cancer). FINESS juridiques des CHU que le
+# site isole (vérifiés par les raisons sociales de la table ID).
+CHU = {'750712184': 'chu_aphp', '690781810': 'chu_hcl', '130786049': 'chu_aphm', '590780193': 'chu_lille',
+       '330781196': 'chu_bordeaux', '340780477': 'chu_montpellier', '060785011': 'chu_nice', '210780581': 'chu_dijon'}
+def blocs(r):
+    s = STATUTS.get(r['stjr'])
+    if s == 'public':
+        b = ['public', 'chu_chr' if r['catr'] == 'PUB1' else 'ch']
+        if r['catr'] == 'PUB1': b.append(CHU.get(r['fi_ej'], 'autres_chu_chr'))
+        elif r['fi_ej'] in CHU: b.append(CHU[r['fi_ej']])
+        return b
+    if s == 'prive_non_lucratif': return ['prive_non_lucratif', 'clcc' if r['catr'] == 'PNL6' else 'espic_hors_clcc']
+    if s == 'prive_lucratif': return ['prive_lucratif']
+    return []
+
 def annee(dossier):
-    statut = {r['fi']: STATUTS.get(r['stjr']) for r in lire(dossier, 'ID')}
+    bl = {r['fi']: blocs(r) for r in lire(dossier, 'ID')}
     an = next(lire(dossier, 'ID'))['an']
     t = collections.defaultdict(float)
-    nb = collections.Counter(s for s in statut.values() if s)
+    nb = collections.Counter(b for l in bl.values() for b in l)
     for r in lire(dossier, 'Q20'):
-        s = statut.get(r['fi'])
-        if s and r['perso'] == 'M9999':
-            t[s, 'personnel_medical'] += nombre(r.get('etpsal'))
-            t[s, 'liberaux_effectif'] += nombre(r.get('efflib'))
+        if r['perso'] == 'M9999':
+            for b in bl.get(r['fi'], []):
+                t[b, 'personnel_medical'] += nombre(r.get('etpsal'))
+                t[b, 'liberaux_effectif'] += nombre(r.get('efflib'))
     for r in lire(dossier, 'Q21'):
-        s = statut.get(r['fi'])
-        if s and r['disci'] == '9999': t[s, 'internes'] += nombre(r.get('etp_int'))
+        if r['disci'] == '9999':
+            for b in bl.get(r['fi'], []): t[b, 'internes'] += nombre(r.get('etp_int'))
     pnm = collections.defaultdict(float)
     for r in lire(dossier, 'Q23'):
-        s = statut.get(r['fi'])
-        if s: pnm[s, r['perso']] += nombre(r.get('etppnm'))
-    for s in set(statut.values()) - {None}:
+        for b in bl.get(r['fi'], []): pnm[b, r['perso']] += nombre(r.get('etppnm'))
+    for s in nb:
         g = lambda codes: sum(pnm[s, c] for c in codes)
         t[s, 'sages_femmes'] = g(['N2800'])
         t[s, 'infirmiers'] = g(INF)
@@ -85,6 +101,10 @@ def annee(dossier):
         controle = g(['N9999']) + t[s, 'personnel_medical'] + t[s, 'internes']
         if abs(controle - t[s, 'ensemble']) > 1: raise SystemExit(f'{an} {s} : somme des catégories {t[s, "ensemble"]:.1f} ≠ total {controle:.1f}')
         t[s, 'etablissements'] = nb[s]
+    # contrôle : les parties égalent le tout
+    for tout, parties in (('public', ['chu_chr', 'ch']), ('chu_chr', ['autres_chu_chr'] + [c for c in CHU.values() if (c, 'ensemble') in t and c != 'chu_montpellier']), ('prive_non_lucratif', ['clcc', 'espic_hors_clcc'])):
+        if tout == 'chu_chr': continue
+        if abs(t[tout, 'ensemble'] - sum(t[p, 'ensemble'] for p in parties)) > 1: raise SystemExit(f'{an} {tout} ≠ somme de {parties}')
     return an, t
 
 sortie, dossiers = sys.argv[1], sys.argv[2:]
@@ -95,6 +115,6 @@ for d in dossiers:
         lignes.append([an, s, c, round(v, 1) if c != 'etablissements' else int(v)])
 with open(sortie, 'w', newline='', encoding='utf-8') as f:
     w = csv.writer(f, delimiter=';', lineterminator='\n')
-    w.writerow(['annee', 'statut', 'categorie', 'valeur'])
+    w.writerow(['annee', 'bloc', 'categorie', 'valeur'])
     w.writerows(lignes)
 print(sortie, len(lignes), 'lignes')

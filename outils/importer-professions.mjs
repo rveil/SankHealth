@@ -277,19 +277,66 @@ function densitesRpps(prof, spec = null, libelle = null) {
 }
 // Établissements de santé (SAE, bases statistiques 2021 à 2025) : ETP salariés par statut et
 // grande catégorie, praticiens libéraux et nombre d'établissements (sources/drees-sae/).
-const SAE = 'sources/drees-sae/sae-personnel-etp-2021-2025.csv';
+const SAE = 'sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv';
 const CATEGORIES_SAE = ['personnel_medical', 'internes', 'sages_femmes', 'infirmiers', 'aides_soignants', 'autres_soignants', 'administratifs_techniques', 'ensemble', 'liberaux_effectif', 'etablissements'];
-function etablissementsSae(statut, libelle) {
+function etablissementsSae(bloc, libelle) {
   const { tete, lignes } = csv(SAE);
   const i = k => tete.indexOf(k);
   const unite = c => (c === 'liberaux_effectif' ? 'personnes' : c === 'etablissements' ? 'établissements' : 'ETP');
   const quoi = c => (c === 'liberaux_effectif' ? 'praticiens libéraux, effectif au 31 décembre (table Q20, EFFLIB)' : c === 'etablissements' ? 'établissements répondants (table ID)' : `ETP moyens annuels rémunérés des salariés, ${c.replace(/_/g, ' ')}`);
   return Object.fromEntries(CATEGORIES_SAE.map(c => {
-    const v = Object.fromEntries(lignes.filter(l => l[i('statut')] === statut && l[i('categorie')] === c).map(l => [+l[i('annee')], Number(l[i('valeur')])]));
-    if (Object.keys(v).length < 5) throw new Error(`SAE : ${statut} ${c} incomplet`);
-    return [c, { valeurs: v, unite: unite(c), annee: Math.max(...Object.keys(v).map(Number)), statut: 'officiel', source: 'drees_sae_bases', reference: `DREES, SAE, bases statistiques 2021 à 2025, ${libelle}, ${quoi(c)} (extrait sources/drees-sae/sae-personnel-etp-2021-2025.csv)`, date_controle: DATE_CONTROLE }];
+    const v = Object.fromEntries(lignes.filter(l => l[i('bloc')] === bloc && l[i('categorie')] === c).map(l => [+l[i('annee')], Number(l[i('valeur')])]));
+    if (Object.keys(v).length < 5) throw new Error(`SAE : ${bloc} ${c} incomplet`);
+    return [c, { valeurs: v, unite: unite(c), annee: Math.max(...Object.keys(v).map(Number)), statut: 'officiel', source: 'drees_sae_bases', reference: `DREES, SAE, bases statistiques 2021 à 2025, ${libelle}, ${quoi(c)} (extrait sources/drees-sae/sae-personnel-etp-blocs-2021-2025.csv)`, date_controle: DATE_CONTROLE }];
   }));
 }
+// Blocs de l'extrait SAE (outils/extraire-sae.py) : libellés des champs.
+const BLOCS_SAE = {
+  public: 'établissements publics', chu_chr: 'CHU et CHR (catégorie regroupée PUB1)', ch: 'établissements publics hors CHU et CHR',
+  autres_chu_chr: 'CHU et CHR hors les huit CHU isolés par le site', chu_aphp: 'AP-HP (FINESS juridique 750712184)', chu_hcl: 'Hospices civils de Lyon (FINESS juridique 690781810)',
+  chu_aphm: 'AP-HM (FINESS juridique 130786049)', chu_lille: 'CHU de Lille (FINESS juridique 590780193)', chu_bordeaux: 'CHU de Bordeaux (FINESS juridique 330781196)',
+  chu_montpellier: 'CHU de Montpellier (FINESS juridique 340780477)', chu_nice: 'CHU de Nice (FINESS juridique 060785011)', chu_dijon: 'CHU de Dijon (FINESS juridique 210780581)',
+  prive_non_lucratif: 'établissements privés à but non lucratif', clcc: 'centres de lutte contre le cancer (catégorie regroupée PNL6)', espic_hors_clcc: 'établissements privés à but non lucratif hors CLCC',
+  prive_lucratif: 'établissements privés à but lucratif',
+};
+
+// Libéraux par bloc du site (version 0.76.1) : effectifs RPPS au 1er janvier, libéraux exclusifs et
+// mixtes (libéral et salarié) ; infirmières libérales actives dans l'année (SNDS agrégé, situation
+// de décembre). Spécialités agrégées du RPPS rapprochées des spécialités du site.
+const RPPS_FR = f => `sources/drees-professions/${f}`;
+const SPEC_RPPS = {
+  spec_ophtalmologie: '03-Ophtalmologie', spec_orl: '04-Oto-rhino-laryngologie', spec_anesthesie: '05-Anesthésie-Réanimation', spec_cardiologie: '06-Cardiologie',
+  spec_dermatologie: '07-Dermatologie', spec_gynecologie: '09-Gynécologie', spec_pediatrie: '10-Pédiatrie', spec_psychiatrie: '12-Psychiatrie',
+};
+function liberauxRpps() {
+  const enr = (valeurs, reference) => ({ valeurs, unite: 'personnes', annee: Math.max(...Object.keys(valeurs).map(Number)), statut: 'officiel', source: 'drees_demographie_ps', reference, date_controle: DATE_CONTROLE });
+  const lireFr = (f, filtre) => {
+    const { tete, lignes } = csv(RPPS_FR(f));
+    const i = k => tete.indexOf(k);
+    const l = ex => lignes.find(x => x[i('exercice')] === ex && Object.entries(filtre).every(([k, v]) => x[i(k)] === v));
+    const serie = ex => Object.fromEntries(tete.filter(c => c.startsWith('effectif_')).map(c => [+c.slice(9), Number(l(ex)[i(c)])]).filter(([, v]) => Number.isFinite(v)));
+    const ref = `DREES, démographie des professionnels de santé, RPPS, effectifs au 1er janvier, France entière${Object.values(filtre).filter(v => !/^0+-/.test(v)).map(v => ', ' + v.replace(/^\d+-/, '')).join('')} (extrait sources/drees-professions/${f})`;
+    return { liberal_exclusif: enr(serie('1-Libéral'), `${ref} ; exercice libéral exclusif`), mixte: enr(serie('2-Mixte'), `${ref} ; exercice mixte (libéral et salarié)`) };
+  };
+  const med = (agr, spec) => lireFr('rpps-medecins-specialites-france.csv', { specialites_agregees: agr, specialites: spec });
+  const sal = (prof, secteur = '00-Ensemble') => {
+    // fichiers déjà extraits (lot 1) : France entière, tous secteurs
+    const ref = `DREES, démographie des professionnels de santé, RPPS, effectifs au 1er janvier, France entière (extrait sources/drees-professions/demographie-${prof}-2021-2026.csv)`;
+    return { liberal_exclusif: enr(serie(a => rpps(prof, secteur, '1-Libéral', a)), `${ref} ; exercice libéral exclusif`), mixte: enr(serie(a => rpps(prof, secteur, '2-Mixte', a)), `${ref} ; exercice mixte (libéral et salarié)`) };
+  };
+  const inf = effectifsInfirmiers().liberal;
+  return {
+    medecins: med('00-Ensemble', '00-Ensemble'),
+    generalistes: med('1-Médecine générale', '00-Ensemble'),
+    specialistes: med('2-Autres spécialités', '00-Ensemble'),
+    ...Object.fromEntries(Object.entries(SPEC_RPPS).map(([id, code]) => [id, med('2-Autres spécialités', code)])),
+    kines: sal('kines'), dentistes: sal('dentistes'), sages_femmes: sal('sages-femmes'),
+    orthophonistes: lireFr('rpps-orthophonistes-france.csv', {}),
+    podologues: lireFr('rpps-pedicures-podologues-france.csv', {}),
+    infirmiers: { liberal: { ...inf, reference: inf.reference + ' ; infirmières libérales actives dans l’année (situation de décembre)' } },
+  };
+}
+
 // Ésane 2023 (Insee) : nombre d'entreprises et effectifs salariés en ETP d'une sous-classe.
 function esane(ligne, libelle) {
   // extrait relevé à la consultation du 8 décembre 2026 (registre : insee_esane_2023)
@@ -304,7 +351,8 @@ function esane(ligne, libelle) {
 // Repères des fiches des offreurs (onglet « Effectifs », lot 5) : établissements et entreprises.
 export function reperesOffreurs() {
   return {
-    etablissements: { public: etablissementsSae('public', 'établissements publics'), prive_non_lucratif: etablissementsSae('prive_non_lucratif', 'établissements privés à but non lucratif'), prive_lucratif: etablissementsSae('prive_lucratif', 'établissements privés à but lucratif') },
+    etablissements: Object.fromEntries(Object.entries(BLOCS_SAE).map(([b, l]) => [b, etablissementsSae(b, l)])),
+    liberaux: liberauxRpps(),
     esane: {
       pharmacies: esane('1010', 'commerce de détail de produits pharmaceutiques (4773Z)'),
       laboratoires: esane('1471', 'laboratoires d’analyses médicales (8690B)'),
