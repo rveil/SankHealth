@@ -181,7 +181,7 @@ test('versions : site.json, CITATION.cff, JOURNAL.md, composants tiers', () => {
   assert.match(cff, new RegExp(`^date-released: "${site.mise_a_jour}"$`, 'm'));
   assert.match(cff, new RegExp(`^url: "${ADRESSE}"$`, 'm'));
   assert.match(lireTexte('JOURNAL.md'), new RegExp(`^## ${site.version.replace(/\./g, '\\.')} `, 'm'));
-  assert.match(citer(site), new RegExp(`^Raphaël Veil, « Les flux financiers de la santé en France », version ${site.version.replace(/\./g, '\\.')}, mise à jour le \\d{1,2} \\p{L}+ \\d{4}, ${ADRESSE.replace(/[.?/]/g, '\\$&')}$`, 'u'));
+  assert.match(citer(site), new RegExp(`^Raphaël Veil, « Les flux financiers du système de santé français », version ${site.version.replace(/\./g, '\\.')}, mise à jour le \\d{1,2} \\p{L}+ \\d{4}, ${ADRESSE.replace(/[.?/]/g, '\\$&')}$`, 'u'));
   // composants tiers de la page « À propos » : mêmes versions que vendor/LISEZMOI.md et axe
   const vendor = lireTexte('vendor/LISEZMOI.md');
   const apropos = lireTexte('a-propos.html');

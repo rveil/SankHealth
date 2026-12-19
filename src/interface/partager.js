@@ -42,7 +42,7 @@ export function descriptionVue(app) {
   const S = app.state, M = app.props.modele, vue = app.vue;
   const f = vue && vue.filtre ? ' · vue filtrée (' + libelleFiltres(M, filtresActifs(M, S), vue.entite ? vue.entite.label : '') + (S.isoler && S.detailler ? ', détaillé' : '') + ', ' + fmt(app.graph.total) + ')' : '';
   const ent = vue && vue.entite && !vue.filtres.entite ? ' · centré sur « ' + vue.entite.label + ' »' : '';
-  const comp = app.comparaison ? ` · comparé à ${app.comparaison.annee} (${legendeTexte(app.habillageEcart(), typeReference(app.comparaison))})` : '';
+  const comp = app.comparaison ? ` · comparé à ${app.comparaison.annee} (${legendeTexte(app.habillageEcart(), app.comparaison.reference || typeReference(app.comparaison))})` : '';
   // médecins par secteur conventionnel (version 0.53.0)
   const sec = vue && vue.opts && vue.opts.secteurs ? ' · médecins par secteur conventionnel (estimation)' : '';
   if (S.perimetre === 'pathologies') return `${M.PERIMETRES.pathologies.nom_complet} ${app.anneeVue()}${comp}${f}${ent}`;
@@ -56,7 +56,7 @@ function reglagesLisibles(app) {
   const noms = { fin: 'financeurs', off: S.perimetre === 'csbm' ? 'offreurs de soins' : 'postes', dest: 'destinations' };
   const details = b ? Object.keys(noms).filter(k => b[k] && b[k].detaille).map(k => noms[k]) : [];
   const mode = modesCouleur(S.perimetre).find(m => m.id === S.colorMode);
-  const lignes = [['Niveau de détail', details.length ? 'détaillé d’un niveau : ' + details.join(', ') : 'niveau de la vue'], ['Couleurs', app.comparaison ? `croissance comparée à ${typeReference(app.comparaison) === 'inflation' ? 'l’inflation' : 'celle du total'} depuis ${app.comparaison.annee} (${legendeTexte(app.habillageEcart(), typeReference(app.comparaison))})` : mode ? mode.desc : S.colorMode]];
+  const lignes = [['Niveau de détail', details.length ? 'détaillé d’un niveau : ' + details.join(', ') : 'niveau de la vue'], ['Couleurs', app.comparaison ? `croissance comparée à ${typeReference(app.comparaison) === 'inflation' ? 'l’inflation' : 'celle ' + app.comparaison.reference.nom.de} depuis ${app.comparaison.annee} (${legendeTexte(app.habillageEcart(), app.comparaison.reference || typeReference(app.comparaison))})` : mode ? mode.desc : S.colorMode]];
   if (S.entite) {
     const n = (app.graph && app.graph.nodes[S.entite]) || (app.vue && app.vue.entite);
     lignes.push([S.isoler ? 'Zoom sur' : 'Bloc sélectionné', n ? n.label : S.entite]);

@@ -1,7 +1,7 @@
 // Démo générale et parcours thématiques, dans un vrai navigateur (Playwright +
 // Chromium, si disponibles) : commande mise en évidence à chaque étape de la
 // démo et du parcours des fonctionnalités (halo, flèche, volets ouverts),
-// mouvement réduit, fiche rangée sous la carte de lecture, renvois vers les
+// mouvement réduit, fiche rangée au-dessus de la carte de lecture, renvois vers les
 // pages du site, choix des parcours (bouton « Parcours », version 0.56.0),
 // accessibilité (axe-core) de chaque étape dans les deux styles.
 
@@ -118,7 +118,7 @@ test('démo : chaque étape désigne sa commande (halo, volets, texte), à l’o
   }
 });
 
-test('démo : fiche sous la carte, renvois vers les pages du site, flèches du clavier ; parcours proposés dans « Explorer »', { skip: SAUT, timeout: 180000 }, async t => {
+test('démo : fiche au-dessus de la carte, renvois vers les pages du site, flèches du clavier ; parcours proposés dans « Explorer »', { skip: SAUT, timeout: 180000 }, async t => {
   const env = await demarrer(t);
   if (!env) return;
   try {
@@ -127,7 +127,7 @@ test('démo : fiche sous la carte, renvois vers les pages du site, flèches du c
     const p = () => new URL(page.url()).searchParams;
     const etapeFiche = DEMO.findIndex(e => e.cible === 'noeud:agg_es_pub') + 1;
 
-    await t.test('la fiche se range sous la carte ; flèches du clavier et « Suivant » restent accessibles', async () => {
+    await t.test('la fiche se range au-dessus de la carte, ancrée en bas ; flèches du clavier et « Suivant » restent accessibles', async () => {
       await page.goto(`${env.adresse}?demo=${etapeFiche}`);
       const fiche = page.getByRole('region', { name: 'Hôpitaux publics' });
       await fiche.waitFor();
@@ -137,7 +137,10 @@ test('démo : fiche sous la carte, renvois vers les pages du site, flèches du c
       const suivant = page.getByRole('button', { name: 'Suivant →' });
       assert.equal(await suivant.isVisible(), true);
       const [a, b] = [await carte.boundingBox(), await fiche.boundingBox()];
-      assert.ok(a.y + a.height <= b.y + 1, `la fiche est sous la carte (${JSON.stringify([a, b])})`);
+      assert.ok(b.y + b.height <= a.y + 1, `la fiche est au-dessus de la carte (${JSON.stringify([a, b])})`);
+      // carte ancrée en bas de la colonne : son bas est celui de la scène
+      const scene = await page.locator('.hf-scene').boundingBox();
+      assert.ok(Math.abs(a.y + a.height - (scene.y + scene.height)) < 2, `carte en bas de la colonne (${JSON.stringify([a, scene])})`);
       await page.locator('body').click({ position: { x: 5, y: 5 } });
       await page.keyboard.press('ArrowRight');
       await page.waitForFunction(n => new URLSearchParams(location.search).get('etape') === String(n + 1), etapeFiche);

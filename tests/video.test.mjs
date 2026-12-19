@@ -48,21 +48,24 @@ test('vidéo : découpage des plans et sous-titres tirés du texte de la voix', 
   const { lireDecoupage, decouperTexte, sousTitresDuPlan, webVTT, dureesDesPlans, debitVideo, LONGUEUR_LIGNE } = await import('../outils/video-commun.mjs');
   const D = lireDecoupage();
   assert.ok(D.plans.length >= 4);
+  assert.equal(D.plans.length, 9, 'neuf plans : plan-1 à plan-9 (version 0.72.0)');
   const ids = new Set();
-  const actions = ['aller', 'aller_page', 'attendre', 'survoler', 'cliquer', 'defiler', 'saisir', 'curseur'];
+  const actions = ['aller', 'aller_page', 'attendre', 'survoler', 'cliquer', 'defiler', 'saisir', 'curseur', 'choisir', 'carton'];
   for (const p of D.plans) {
     assert.ok(p.id && !ids.has(p.id), `identifiant unique : ${p.id}`); ids.add(p.id);
     assert.ok(p.texte.trim() && p.duree_cible > 0, p.id);
     for (const a of p.actions) assert.equal(Object.keys(a).filter(k => actions.includes(k)).length, 1, `${p.id} : ${JSON.stringify(a)}`);
     // typographie française du texte dit et sous-titré
     assert.doesNotMatch(p.texte, /'| [?!:;»]|« /, `${p.id} : apostrophe courbe et espaces insécables`);
+    // aucun montant ni pourcentage dans la voix (version 0.71.1) : les chiffres se lisent à l'écran
+    assert.doesNotMatch(p.texte, /\d|%|euros? par|milliards?|millions?/i, `${p.id} : pas de chiffre dans la voix`);
     // chaque sous-titre : une ou deux lignes d'au plus 42 caractères, le texte entier, dans l'ordre
     const blocs = decouperTexte(p.texte);
     for (const b of blocs) { assert.ok(b.length >= 1 && b.length <= 2); for (const l of b) assert.ok(l.length <= LONGUEUR_LIGNE, `${p.id} : « ${l} »`); }
     assert.equal(blocs.map(b => b.join(' ')).join(' '), p.texte.replace(/\s+/g, ' ').trim());
   }
   const total = D.plans.reduce((s, p) => s + p.duree_cible, 0);
-  assert.ok(total >= 100 && total <= 150, `durée cible ${total} s`);
+  assert.ok(total >= 120 && total <= 180, `durée cible ${total} s`);
   assert.deepEqual(dureesDesPlans(D), D.plans.map(p => p.duree_cible));
   assert.equal(dureesDesPlans(D, D.plans.map(() => 10))[0], 10 + D.marge_s);
   // repères : continus, dans la durée de la voix

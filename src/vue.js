@@ -341,3 +341,25 @@ export function libelleNoeudFiltre(modele, id) {
   if (modele.NIVEAUX && modele.NIVEAUX.estMembre(id)) return modele.NIVEAUX.libelleDe(id);
   return id;
 }
+
+// Noms des références de la comparaison (version 0.72.0, règle de l'auteur) :
+// l'agrégat sélectionné, entier (« la CSBM ») et, si un filtre de colonne est
+// actif, filtré (« la CSBM filtrée », avec la liste des filtres). Un zoom ne
+// change pas la référence. Articles et accords écrits dans la table, non
+// déduits du nom. { le, de, a } : « la CSBM », « de la CSBM », « à la CSBM ».
+export const ARTICLES_PERIMETRES = {
+  csbm: { le: 'la CSBM', de: 'de la CSBM', a: 'à la CSBM', court: 'CSBM', accord: 'e', filtre: { le: 'la CSBM filtrée', de: 'de la CSBM filtrée', a: 'à la CSBM filtrée', court: 'CSBM filtrée' } },
+  ondam: { le: 'l’ONDAM', de: 'de l’ONDAM', a: 'à l’ONDAM', court: 'ONDAM', filtre: { le: 'l’ONDAM filtré', de: 'de l’ONDAM filtré', a: 'à l’ONDAM filtré', court: 'ONDAM filtré' } },
+  dcsi: { le: 'la DCSi', de: 'de la DCSi', a: 'à la DCSi', court: 'DCSi', accord: 'e', filtre: { le: 'la DCSi filtrée', de: 'de la DCSi filtrée', a: 'à la DCSi filtrée', court: 'DCSi filtrée' } },
+  pathologies: { le: 'les dépenses remboursées par pathologie', de: 'des dépenses remboursées par pathologie', a: 'aux dépenses remboursées par pathologie', court: 'Dépenses remboursées par pathologie', accord: 'es',
+    filtre: { le: 'les dépenses remboursées par pathologie filtrées', de: 'des dépenses remboursées par pathologie filtrées', a: 'aux dépenses remboursées par pathologie filtrées', court: 'Dépenses remboursées par pathologie filtrées' } },
+};
+export function nomsReferences(modele, e) {
+  const t = ARTICLES_PERIMETRES[e.perimetre] || ARTICLES_PERIMETRES.csbm;
+  const agregat = { le: t.le, de: t.de, a: t.a, court: t.court };
+  const f = filtresActifs(modele, e);
+  const ids = [f.financeur, f.offreur, f.destination].filter(Boolean);
+  if (!ids.length) return { agregat, filtre: null };
+  const filtres = ids.map(id => libelleCourtFiltre(modele, id)).join(' · ');
+  return { agregat, filtre: { ...t.filtre, filtres, detail: `${t.filtre.court}\u00a0: ${filtres}` } };
+}

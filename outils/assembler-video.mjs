@@ -6,20 +6,29 @@
 //   node outils/assembler-video.mjs <dossier de travail> <dossier de la voix>
 //     → assets/video/presentation.webm (VP9 + Opus), presentation.mp4
 //       (H.264 + AAC, repli), presentation.fr.vtt, presentation.jpg (affiche),
-//       puis affiche la déclaration à recopier dans src/video.js.
+//       puis affiche la déclaration à recopier dans src/video.js. Par défaut
+//       (version 0.71.1), les sous-titres sont incrustés dans l'image, discrets
+//       (petits, en bas, fond semi-transparent, deux lignes au plus) et calés sur
+//       la durée réelle de chaque fichier de voix ; --sans-incrustation les laisse
+//       au seul fichier WebVTT.
 //   node outils/assembler-video.mjs <dossier de travail> [dossier de la voix] --essai
 //     → même chaîne (son muet sans dossier de voix), sortie dans le dossier de
 //       travail seulement : contrôle de l'enregistrement, rien n'est publié.
+//   node outils/assembler-video.mjs <dossier de travail> [dossier de la voix] --essai --incruster
+//     → maquette.mp4 seulement, sous-titres incrustés comme dans la vidéo finale
+//       (contrôle de la synchronisation du texte), sous 8 Mo (version 0.71.1).
 // Nécessite ffmpeg (libvpx-vp9, libopus, libx264, aac) et ffprobe.
 // Procédure complète : docs/mise-a-jour.md, « Vidéo de présentation ».
 
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { RACINE, lireDecoupage, fichierSon, webVTT, debitVideo } from './video-commun.mjs';
+import { RACINE, lireDecoupage, fichierSon, webVTT, debitVideo, STYLE_SOUS_TITRES } from './video-commun.mjs';
 
 const essai = process.argv.includes('--essai');
-const [travail, dossierVoix] = process.argv.slice(2).filter(a => a !== '--essai');
+const maquette = essai && process.argv.includes('--incruster');
+const incrustation = !process.argv.includes('--sans-incrustation');
+const [travail, dossierVoix] = process.argv.slice(2).filter(a => !a.startsWith('--'));
 if (!travail || (!dossierVoix && !essai)) { console.error('Usage : node outils/assembler-video.mjs <dossier de travail> <dossier de la voix> [--essai]'); process.exit(1); }
 const D = lireDecoupage();
 const { plans } = JSON.parse(fs.readFileSync(path.join(travail, 'plans.json'), 'utf8'));
@@ -59,8 +68,19 @@ fs.writeFileSync(vtt, webVTT(D, debuts, voix));
 
 // 3. encodages : images recadrées sur le début du premier plan, débit calculé pour rester sous 15 Mo
 const images = path.join(travail, 'images.webm');
+// sous-titres incrustés (version 0.71.1) : style discret, commun à la maquette et à la vidéo finale
+const incruste = incrustation ? ['-vf', `subtitles=${vtt.replace(/([:\\'])/g, '\\$1')}:force_style='${STYLE_SOUS_TITRES}'`] : [];
+// maquette (--incruster) : MP4 seul, sous 8 Mo
+if (maquette) {
+  const kbpsM = debitVideo(total, { tailleMo: 8 });
+  const fichier = path.join(sortie, 'maquette.mp4');
+  ff(['-ss', debut0.toFixed(3), '-i', images, '-i', son, '-t', total.toFixed(3), '-map', '0:v', '-map', '1:a', '-r', '25', ...incruste,
+    '-c:v', 'libx264', '-preset', 'medium', '-b:v', `${kbpsM}k`, '-maxrate', `${kbpsM * 2}k`, '-bufsize', `${kbpsM * 2}k`, '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '64k', '-movflags', '+faststart', fichier]);
+  console.log(`Maquette : ${fichier} (${(fs.statSync(fichier).size / 1048576).toFixed(1)} Mo, ${total.toFixed(1)} s, sous-titres incrustés).`);
+  process.exit(0);
+}
 const kbps = debitVideo(total);
-const commun = ['-ss', debut0.toFixed(3), '-i', images, '-i', son, '-t', total.toFixed(3), '-map', '0:v', '-map', '1:a', '-r', '25'];
+const commun = ['-ss', debut0.toFixed(3), '-i', images, '-i', son, '-t', total.toFixed(3), '-map', '0:v', '-map', '1:a', '-r', '25', ...incruste];
 const webm = path.join(sortie, 'presentation.webm'), mp4 = path.join(sortie, 'presentation.mp4');
 const nul = process.platform === 'win32' ? 'NUL' : '/dev/null';
 const log = path.join(travail, 'passe');
@@ -81,5 +101,5 @@ for (const f of [webm, mp4]) if (fs.statSync(f).size > 15 * 1048576) console.war
 if (essai) console.log(`Essai : fichiers dans ${sortie} (non publiés).`);
 else {
   const m = Math.round(total / 60), s = Math.round(total);
-  console.log(`\nÀ recopier dans src/video.js :\nexport const VIDEO = {\n  webm: 'assets/video/presentation.webm',\n  mp4: 'assets/video/presentation.mp4',\n  soustitres: 'assets/video/presentation.fr.vtt',\n  affiche: 'assets/video/presentation.jpg',\n  duree: '${s < 75 ? 'environ 1 minute' : `environ ${m} minutes`}',\n};`);
+  console.log(`\nÀ recopier dans src/video.js :\nexport const VIDEO = {\n  webm: 'assets/video/presentation.webm',\n  mp4: 'assets/video/presentation.mp4',\n  soustitres: 'assets/video/presentation.fr.vtt',\n${incrustation ? '  incrustes: true,\n' : ''}  affiche: 'assets/video/presentation.jpg',\n  duree: '${s < 75 ? 'environ 1 minute' : `environ ${m} minutes`}',\n};`);
 }

@@ -15,7 +15,11 @@ import { html } from './html.js';
 import { fmt } from '../format.js';
 import { filtrePossible, CHAMP_FILTRE, COLONNES_NIVEAUX } from '../niveaux-colonnes.js';
 import { contenuColonne } from '../arborescences.js';
-import { libelleNoeudFiltre } from '../vue.js';
+import { libelleNoeudFiltre, libelleCourtFiltre } from '../vue.js';
+
+// Intitulés courts des menus, affichés sur les écrans moyens pour garder la
+// barre d'outils sur une ligne (version 0.72.0) ; le nom accessible garde l'intitulé complet.
+const TITRES_COURTS = { 'Offreurs de soins': 'Offreurs', 'Couleur des flux': 'Couleurs' };
 
 // Libellé du menu d'une colonne dans le périmètre.
 export const titreFiltre = (cle, perimetre) => {
@@ -103,14 +107,17 @@ export class MenuFiltre extends Component {
     const id = 'hf-filtre-' + cle;
     const opts = this.state.ouvert ? this.options() : null;
     const choisi = options ? (options.find(o => o.id === (valeur || '')) || options[0]).libelle : valeur ? libelleNoeudFiltre(app.props.modele, valeur) : 'Tous';
+    // libellé affiché (version 0.72.0, barre sur une ligne) : nom court des données, sinon le nom sans sa
+    // précision entre parenthèses ; le nom complet reste au survol et dans le nom accessible
+    const court = !options && valeur ? libelleCourtFiltre(app.props.modele, valeur).replace(/\s*\([^)]*\)$/, '') : choisi;
     let groupe = null;
     return html`<div class=${'hf-filtre-menu' + (valeur && retirable ? ' actif' : '')} data-filtre=${cle} ref=${r => { this.racine = r; }}>
       <button type="button" class="hf-outil hf-filtre-bouton" id=${id + '-bouton'} ref=${r => { this.refBouton = r; }}
         aria-haspopup="listbox" aria-expanded=${this.state.ouvert ? 'true' : 'false'} aria-controls=${id + '-liste'}
         disabled=${!!inactif} title=${inactif ? raison : `${aide || titre} : ${choisi}`}
         onClick=${() => (this.state.ouvert ? this.fermer() : this.ouvrir())}>
-        <span class="hf-filtre-titre">${titre}</span><span class="hf-invisible"> : </span>
-        <span class="hf-filtre-valeur">${inactif ? '—' : choisi}</span> <span aria-hidden="true">▾</span>
+        ${TITRES_COURTS[titre] ? html`<span class="hf-filtre-titre"><span class="hf-titre-long">${titre}</span><span class="hf-titre-court" aria-hidden="true">${TITRES_COURTS[titre]}</span></span>` : html`<span class="hf-filtre-titre">${titre}</span>`}<span class="hf-invisible"> : </span>
+        ${inactif || court === choisi ? html`<span class="hf-filtre-valeur">${inactif ? '—' : choisi}</span>` : html`<span class="hf-filtre-valeur" aria-hidden="true">${court}</span><span class="hf-invisible">${choisi}</span>`} <span aria-hidden="true">▾</span>
       </button>
       ${valeur && !inactif && retirable ? html`<button type="button" class="hf-filtre-retirer" aria-label=${`Retirer le filtre ${titre} : ${choisi}`} title="Retirer ce filtre"
         onClick=${() => this.props.choisir(null)}>×</button>` : null}

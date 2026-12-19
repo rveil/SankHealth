@@ -4,9 +4,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { chargerTout } from './aides.mjs';
 import { etatParDefaut } from '../src/etat.js';
-import { grapheDeLaVue } from '../src/vue.js';
+import { grapheDeLaVue, ARTICLES_PERIMETRES } from '../src/vue.js';
 import { comparer, limitesComparaison } from '../src/comparaison.js';
 import { lignesCsv, ENTETES } from '../src/export-csv.js';
+import { classeDuFlux, pointsDuFlux, libelleClasse, classeDesPoints, referenceComparaison } from '../src/differentiel.js';
 
 const { donnees, modele } = await chargerTout();
 const E = etatParDefaut(modele);
@@ -37,12 +38,35 @@ test('limites de la comparaison : euros courants, provisoire, édition', () => {
   if (modele.YEARS[Y].provisoire) assert.match(t, new RegExp(Y + ' provisoires'));
 });
 
-test('CSV : trois colonnes de plus avec la comparaison, aucune sans', () => {
+test('CSV : six colonnes de plus avec la comparaison (écart en points, écart annuel, classe), aucune sans', () => {
   const g = grapheDeLaVue(modele, E).graphe;
   const sans = lignesCsv({ graphe: g, modele, donnees, annee: Y, perimetre: 'csbm' });
   assert.deepEqual(sans[0], ENTETES);
-  const avec = lignesCsv({ graphe: g, modele, donnees, annee: Y, perimetre: 'csbm', comparaison: comparer(modele, g, E, 2023) });
-  assert.equal(avec[0].length, ENTETES.length + 3);
-  assert.match(avec[0].at(-2), /Écart 2023-\d{4}/);
-  assert.ok(avec.slice(1).every(l => l.length === ENTETES.length + 3));
+  const c = comparer(modele, g, E, 2021);
+  c.reference = referenceComparaison(c, 'total', null, { agregat: ARTICLES_PERIMETRES.csbm });
+  const avec = lignesCsv({ graphe: g, modele, donnees, annee: Y, perimetre: 'csbm', comparaison: c });
+  assert.equal(avec[0].length, ENTETES.length + 6);
+  assert.match(avec[0].at(-5), /Écart 2021-\d{4}/);
+  assert.equal(avec[0].at(-3), 'Écart à la référence (points, croissance de la CSBM)');
+  assert.equal(avec[0].at(-2), 'Écart annuel moyen à la référence (points par an)');
+  assert.equal(avec[0].at(-1), 'Classe de couleur');
+  assert.ok(avec.slice(1).every(l => l.length === ENTETES.length + 6));
+  // chaque flux : écarts (sauf l'aval) et classe, cohérents avec le diagramme
+  for (const l of g.links.filter(x => avec.some(r => r[1] === x.a + '>' + x.b))) {
+    const r = avec.find(x => x[1] === l.a + '>' + l.b), classe = classeDuFlux(c, g, l), x = pointsDuFlux(c, l);
+    assert.equal(r.at(-1).replace(/ \(nouveau\)$/, ''), libelleClasse(classe, c.reference), r[1]);
+    if (classe === 'aval' || x.annuel == null) assert.equal(r.at(-3), '', r[1]);
+    else {
+      assert.equal(r.at(-3), x.total.toFixed(1).replace('.', ','), r[1]);
+      assert.equal(r.at(-2), x.annuel.toFixed(1).replace('.', ','), r[1]);
+      assert.equal(classeDesPoints(x.annuel), classe, r[1]);
+    }
+  }
+  assert.ok(avec.some(r => r[0] === 'Flux' && r.at(-1) === 'Aval : écart mécanique'), 'aval présent');
+  assert.ok(avec.some(r => r[0] === 'Flux' && /au-dessus/.test(r.at(-1))) && avec.some(r => r[0] === 'Flux' && /en dessous/.test(r.at(-1))));
+  // référence inflation : en-tête explicite
+  c.reference = { type: 'inflation', pct: 0.03 };
+  const infl = lignesCsv({ graphe: g, modele, donnees, annee: Y, perimetre: 'csbm', comparaison: c });
+  assert.equal(infl[0].at(-3), `Écart à la référence (points, inflation 2021-${Y})`);
+  assert.ok(infl.some(r => /des prix$/.test(r.at(-1))));
 });

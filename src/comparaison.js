@@ -6,7 +6,7 @@
 // (aval) sont ceux d'une seule année, appliqués à toutes : l'aval ne varie
 // qu'avec les montants des offreurs.
 
-import { grapheDeLaVue } from './vue.js';
+import { grapheDeLaVue, filtresActifs } from './vue.js';
 import { combiner } from './statut.js';
 import { ondamPerimetreConstant } from './evolution.js';
 
@@ -29,8 +29,19 @@ export function comparer(modele, g, e, ref) {
     const r = parCle[l.a + '>' + l.b];
     liens[l.a + '>' + l.b] = ecart(l.value, r ? r.value : 0, combiner(l.prov, r && r.prov));
   }
+  // références de couleur (version 0.72.0, règle de l'auteur) : l'agrégat
+  // entier (sans filtre ni zoom) et, si un filtre est actif, l'agrégat filtré
+  // (filtres de colonnes, sans le zoom). Un zoom ne change pas la référence.
+  const f = filtresActifs(modele, e), filtre = !!(f.financeur || f.offreur || f.destination);
+  const zoom = !!(e.isoler && e.entite);
+  const totalDe = (etat, annee) => grapheDeLaVue(modele, etat, annee).graphe.total;
+  const sansZoom = { ...e, entite: null, isoler: false, selection: null };
+  const entier = { ...sansZoom, activeFin: null, activeOff: null, activeGroup: null };
+  const agregat = !filtre && !zoom ? ecart(g.total, gr.total, null) : ecart(totalDe(entier), totalDe(entier, +ref), null);
+  const agregatFiltre = filtre ? (zoom ? ecart(totalDe(sansZoom), totalDe(sansZoom, +ref), null) : ecart(g.total, gr.total, null)) : null;
   return {
-    annee: +ref, noeuds, liens, total: ecart(g.total, gr.total, null),
+    // n : nombre d'années entre les deux (écart annuel moyen, src/differentiel.js)
+    annee: +ref, n: Math.max(1, Math.abs(g.year - ref)), noeuds, liens, total: ecart(g.total, gr.total, null), agregat, agregatFiltre,
     provisoire: [g.year, +ref].filter(y => modele.YEARS[y] && modele.YEARS[y].provisoire),
   };
 }

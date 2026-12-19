@@ -29,6 +29,12 @@ export function dureesDesPlans(decoupage, dureesVoix = null) {
 
 // ---- Sous-titres -----------------------------------------------------------------
 
+// Style des sous-titres incrustés (version 0.71.1, libass, résolution de
+// référence 288 lignes) : environ 60 % de la taille de la première maquette,
+// texte blanc sur fond noir semi-transparent, en bas de l'image ; deux lignes
+// au plus (decouperTexte).
+export const STYLE_SOUS_TITRES = 'FontName=Public Sans,FontSize=12,PrimaryColour=&H00FFFFFF,OutlineColour=&H80000000,BackColour=&H80000000,BorderStyle=3,Outline=1,Shadow=0,MarginV=8';
+
 export const LONGUEUR_LIGNE = 42, LIGNES_PAR_SOUS_TITRE = 2;
 
 // Découpe un texte en sous-titres d'au plus deux lignes de 42 caractères, de

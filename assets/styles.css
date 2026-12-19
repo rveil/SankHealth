@@ -43,6 +43,7 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 }
 .hf-entete h1 { font-family: 'Spectral', serif; font-weight: 700; font-size: 22px; line-height: 1.15; margin: 0; color: var(--ink); }
 .hf-entete .chapo { font-size: 12.5px; color: var(--muted); margin: 2px 0 0; }
+.hf-insecable { white-space: nowrap; }
 .hf-titre { min-width: 0; }
 .hf-entrees { display: flex; gap: 8px; flex: none; }
 .hf-entrees .hf-outil { font-size: 13px; padding: 7px 16px; font-weight: 700; }
@@ -69,12 +70,24 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 /* ---- Périmètres, indicateurs et année : une seule bande ---- */
 /* Trois lignes par case (libellé, valeur, détail), aux mêmes hauteurs partout. */
 .hf-indicateurs { display: flex; align-items: stretch; background: var(--panel); border-bottom: 1px solid var(--line); }
-.hf-perimetres { display: flex; flex: 4 1 0; min-width: 0; }
 .hf-indicateur { position: relative; flex: 1 1 0; min-width: 0; padding: 7px 16px 6px; border-right: 1px solid var(--line); border-bottom: 3px solid transparent; }
-.hf-perimetres .hf-indicateur:first-child { padding-left: 24px; }
-/* quatre périmètres (version 0.46.0) : marges intérieures réduites, pour que leurs sous-titres tiennent sur une ligne */
-.hf-perimetres .hf-indicateur { padding-left: 12px; padding-right: 10px; }
-.hf-perimetres .hf-indicateur:first-child { padding-left: 24px; }
+/* groupes du bandeau (version 0.72.0, maquette A retenue par l'auteur) : « Par agrégats de dépenses »
+   (CSBM, ONDAM, DCSi, avec « Pourquoi 3 agrégats ? »), « Par finalités » (Pathologies), « Autres
+   indicateurs clés » (reste à charge, importations) ; petits intitulés, séparateurs fins */
+.hf-famille { display: flex; flex-direction: column; min-width: 0; border-right: 1px solid var(--line); }
+.hf-famille.agregats { flex: 3 1 0; }
+.hf-famille.finalites { flex: 0.85 1 0; background: var(--bg2); }
+.hf-famille.indicateurs { flex: 2.15 1 0; }
+.hf-famille-intitule { padding: 3px 12px 0; font-size: 11px; line-height: 13px; min-height: 16px; box-sizing: border-box; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.hf-famille.agregats .hf-famille-intitule { padding-left: 24px; }
+.hf-pourquoi { border: 0; background: none; padding: 0; font: inherit; font-size: 11px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--accent); cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.hf-pourquoi:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.hf-perimetres, .hf-famille-tuiles { display: flex; flex: 1; min-width: 0; }
+.hf-famille .hf-indicateur { border-right: 0; padding-left: 12px; padding-right: 10px; }
+.hf-indicateurs .hf-famille .hf-indicateur { padding-top: 1px; }
+.hf-famille .hf-indicateur + .hf-indicateur { border-left: 1px dotted var(--line); }
+@media (min-width: 1101px) { .hf-famille.indicateurs .libelle > span { white-space: nowrap; } }
+.hf-famille.agregats .hf-indicateur:first-child { padding-left: 24px; }
 .hf-indicateur .libelle, .hf-annees .libelle {
   display: flex; align-items: center; min-height: 24px;
   font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 600;
@@ -125,12 +138,17 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 /* ---- Démo et questions : carte de lecture, non modale ---- */
 /* Écran large : la carte se range à droite du diagramme, qui se redessine dans
    la place restante (rien n'est recouvert). Écran étroit : carte fixée en bas. */
-.hf-carte-parcours { flex: none; width: 340px; overflow: auto; display: flex; flex-direction: column;
+.hf-carte-parcours { flex: none; width: 340px; overflow: hidden; display: flex; flex-direction: column;
   background: var(--panel); color: var(--ink); border-left: 4px solid var(--accent);
-  padding: 12px 18px 14px; font-size: 13.5px; line-height: 1.5; }
-.hf-carte-parcours .hf-carte-actions { margin-top: auto; }
+  padding: 0; font-size: 13.5px; line-height: 1.5; }
+/* version 0.72.0 : en-tête et pied fixes, seul le texte défile entre les deux */
+.hf-carte-parcours .hf-carte-tete { flex: none; padding: 12px 18px 0; }
+.hf-carte-texte { flex: 0 1 auto; min-height: 0; overflow: auto; padding: 0 18px 4px; }
+.hf-carte-texte:focus { outline: none; }
+.hf-carte-parcours .hf-carte-actions { flex: none; margin-top: auto; padding: 10px 18px 12px; border-top: 1px solid var(--line); background: var(--panel); }
 @media (max-width: 1100px) {
-  .hf-carte-parcours { position: fixed; right: 16px; bottom: 16px; z-index: 40; width: min(420px, calc(100vw - 32px)); max-height: 45vh;
+  /* ancrée en bas de l'écran (pied toujours au même endroit), hauteur de son texte dans la limite de 45 vh */
+  .hf-carte-parcours { position: fixed; right: 16px; bottom: 16px; z-index: 40; width: min(420px, calc(100vw - 32px)); max-height: 45vh; height: auto;
     border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px; box-shadow: 0 6px 24px rgba(0,0,0,.18); }
 }
 .hf-carte-parcours h2 { font-family: 'Spectral', serif; font-size: 17px; margin: 4px 0 6px; }
@@ -140,7 +158,7 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 .hf-fermer.petit { width: 28px; height: 28px; font-size: 16px; }
 .hf-carte-actions { display: flex; justify-content: space-between; gap: 8px; }
 .hf-carte-actions .suivant { border-color: var(--accent); color: var(--accent); font-weight: 700; }
-@media (max-width: 767px) { .hf-root.avec-parcours { padding-bottom: 44vh; } .hf-carte-parcours { left: 8px; right: 8px; bottom: 8px; width: auto; max-height: 42vh; } }
+@media (max-width: 767px) { .hf-root.avec-parcours { padding-bottom: 44vh; } .hf-carte-parcours { left: 8px; right: 8px; bottom: 8px; width: auto; max-height: 42vh; height: 42vh; } }
 .hf-root.presentation .hf-carte-parcours { font-size: 15px; }
 
 /* ---- Démo : commande mise en évidence, fenêtres flottantes ---- */
@@ -176,19 +194,37 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 
 
 /* ---- Panneau de la fiche (version 0.21.0) : non modal ---- */
-/* Écran large : colonne à droite du diagramme (carte de la démo en haut, fiche
-   dessous), le diagramme se redessine dans la place restante. Tablette et
+/* Écran large : colonne à droite du diagramme (fiche en haut, carte de la démo
+   ancrée en bas), le diagramme se redessine dans la place restante. Tablette et
    téléphone : panneau bas (en haut pendant la démo, la carte étant en bas). */
 .hf-scene { position: relative; }
 /* contain: size : la colonne ne dicte pas la hauteur de la scène, elle la prend */
 .hf-cote { flex: none; width: 360px; display: flex; flex-direction: column; min-height: 0; contain: size; background: var(--panel); border-left: 1px solid var(--line); }
-.hf-cote .hf-carte-parcours { width: auto; flex: 0 1 auto; min-height: 0; }
-.hf-cote.double .hf-carte-parcours { flex: 0 0 auto; max-height: 52%; border-bottom: 1px solid var(--line); }
+/* version 0.72.0 (choix de l'auteur) : bulle ancrée en bas de la colonne, la fiche au-dessus. Le bas de la
+   colonne est celui de l'écran : le pied (Précédent, Suivant) reste au même endroit, d'une étape à l'autre et
+   quand un bandeau s'ajoute au-dessus du diagramme. Sans fiche, la bulle prend la hauteur de son texte, dans la
+   limite de la colonne ; avec une fiche, dans la limite de 60 %. Seul le texte défile. */
+.hf-cote .hf-carte-parcours { order: 2; width: auto; flex: 0 1 auto; margin-top: auto; max-height: 100%; min-height: 0; border-top: 1px solid var(--line); }
+.hf-cote.double .hf-carte-parcours { flex-shrink: 0; max-height: 40%; }
+.hf-cote .hf-fenetre.hf-panneau { order: 1; }
 .hf-fenetre.hf-panneau { flex: 1 1 auto; min-height: 0; width: auto; max-height: none; overflow: auto; border: 0; border-radius: 0; box-shadow: none; }
 .hf-panneau .tete { padding: 14px 18px 12px; }
 /* lecture guidée : la fiche, rangée sous la carte, est courte ; son en-tête défile avec elle (version 0.56.0) */
 .hf-root.avec-parcours .hf-panneau .tete { position: static; }
 .hf-panneau .corps { padding: 14px 18px 18px; }
+/* onglets de la fiche dans l'en-tête figé (version 0.72.0), collés à son filet inférieur */
+.hf-panneau .tete .hf-fiche-onglets { margin: 10px 0 -12px; border-bottom: 0; }
+/* téléphone (version 0.72.0) : en-tête figé compact (nom, montant, part, statut, onglets), pour laisser la place au contenu */
+@media (max-width: 767px) {
+  .hf-panneau:not(.repliee) .tete { padding-top: 10px; padding-bottom: 12px; }
+  .hf-panneau:not(.repliee) .nature .type, .hf-panneau:not(.repliee) .nature .point,
+  .hf-panneau:not(.repliee) .chiffre-libelle, .hf-panneau:not(.repliee) .chiffre-fourchette { display: none; }
+  .hf-panneau:not(.repliee) h2 { font-size: 17px; margin-top: 2px; }
+  .hf-panneau:not(.repliee) .chiffres { margin-top: 4px; gap: 14px; }
+  .hf-panneau:not(.repliee) .chiffre { font-size: 17px; }
+  .hf-panneau:not(.repliee) .hf-fiche-indice { display: none; }
+  .hf-panneau .tete .hf-fiche-onglets { margin-top: 6px; }
+}
 .hf-panneau h2 { font-size: 19px; }
 .hf-panneau h2:focus:not(:focus-visible) { outline: none; }
 .hf-panneau .chiffres { gap: 18px; }
@@ -204,7 +240,7 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
   /* fiche repliée (0.22.0) : barre du titre, du montant et du statut */
   .hf-root.avec-fiche.fiche-repliee { padding-bottom: 92px; }
   .hf-root.avec-parcours.avec-fiche.fiche-repliee { padding-bottom: 0; }
-  .hf-panneau.repliee .corps, .hf-panneau.repliee .hf-imprimer-fiche, .hf-panneau.repliee .chiffres > div + div,
+  .hf-panneau.repliee .corps, .hf-panneau.repliee .hf-imprimer-fiche, .hf-panneau.repliee .hf-fiche-onglets, .hf-panneau.repliee .chiffres > div + div,
   .hf-panneau.repliee .chiffre-libelle, .hf-panneau.repliee .chiffre-fourchette, .hf-panneau.repliee .nature .type { display: none; }
   .hf-panneau.repliee { overflow: hidden; }
   .hf-panneau.repliee .tete { padding: 8px 12px 8px 16px; border-bottom: 0; cursor: pointer;
@@ -420,7 +456,10 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 .hf-bande-panneau { position: absolute; top: 100%; right: 24px; width: min(640px, calc(100% - 48px)); max-height: 60vh; overflow: auto; margin-top: 2px;
   padding: 10px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,.14); font-size: 12px; color: var(--ink); }
 .hf-bande-panneau[hidden] { display: none; }
-.hf-legende-panneau { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; align-items: baseline; }
+.hf-legende-panneau { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 14px; align-items: baseline; }
+/* le panneau tient dans sa largeur (version 0.72.0) : les éléments passent à la ligne */
+.hf-legende-panneau .elements { min-width: 0; }
+.hf-legende-panneau .element { min-width: 0; max-width: 100%; flex-wrap: wrap; overflow-wrap: anywhere; }
 .hf-sources-panneau .hf-sources { margin: 0 0 6px; font-size: 12px; }
 .hf-sources-panneau .methodo { margin: 0; font-size: 11.5px; line-height: 1.45; color: var(--muted); }
 /* légende imprimée : à l'écran, remplacée par la bande de consigne */
@@ -504,6 +543,14 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 .hf-onglet:hover { color: var(--ink); }
 .hf-onglet-panneau:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .hf-onglet-titre-impression { display: none; }
+/* onglets de la fenêtre « i » (version 0.72.0) : défilent horizontalement si la place manque */
+.hf-info-onglets { display: flex; gap: 0; margin: 10px 0 0; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
+.hf-info-onglets::-webkit-scrollbar { display: none; }
+.hf-info-onglets .hf-onglet { flex: none; padding-left: 12px; padding-right: 12px; }
+/* l'en-tête figé de la fenêtre ne garde que le titre et les onglets ; les chiffres ouvrent le corps */
+.hf-indicateur-fenetre .tete .hf-info-onglets { margin-bottom: -14px; border-bottom: 0; }
+.hf-info-chiffres { margin: 0 0 14px; }
+@media (max-width: 767px) { .hf-indicateur-fenetre h2 { font-size: 18px; } .hf-indicateur-fenetre .tete .hf-info-onglets { margin-bottom: -12px; } }
 .hf-fiche-indice { margin: 6px 0 0; font-size: 12px; color: var(--muted); }
 /* En-têtes des colonnes optionnelles du diagramme (modes, intermédiaires) */
 .hf-entete-col:focus { outline: none; }
@@ -647,7 +694,7 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 @media (pointer: coarse) {
   .hf-tuile-info::after { content: ''; position: absolute; inset: -10px; }
   .hf-indicateur { overflow: clip; }
-  .hf-root .hf-indicateurs .hf-indicateur, .hf-root .hf-perimetres .hf-indicateur { padding-top: 12px; }
+  .hf-root .hf-indicateurs .hf-indicateur { padding-top: 12px; }
   .hf-puce, .hf-outil, .hf-etiquette, .hf-reinitialiser, .hf-filtre-retirer { min-height: 44px; }
   .hf-icone { width: 44px; height: 44px; }
   .hf-puce-retirer { width: 32px; height: 32px; }
@@ -727,6 +774,13 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
    (de la plus forte à la plus proche du fond) ; le reste en gris, mêmes trois teintes */
 .hf-root { --g-accent: var(--g-secu); --g-accent-2: #6f9bbf; --g-accent-3: #b9d0e3; --g-neutre-1: #7f8b96; --g-neutre-2: #b3bcc5; --g-neutre-3: #dcd6ca; --g-sur-fort: #ffffff; }
 .hf-root[data-style="editorial"] { --g-accent-2: #3a6a90; --g-accent-3: #355d80; --g-neutre-1: #7d8995; --g-neutre-2: #56626e; --g-neutre-3: #3a4553; --g-sur-fort: #0f1720; }
+/* Comparaison d'années, dégradé en 7 classes (version 0.72.0) : écart de
+   croissance d'un flux à la référence, en points (src/differentiel.js,
+   SEUILS_POINTS). Un style peut redéfinir ces variables ; le diagramme les lit
+   au rendu (app.couleurEcart). Contraste et écart entre intensités voisines :
+   tests/differentiel-degrade.test.mjs. */
+.hf-root { --comp-moins-3: #061f58; --comp-moins-2: #0f4296; --comp-moins-1: #1c66b8; --comp-comme: #555d65; --comp-plus-1: #a84f06; --comp-plus-2: #972a02; --comp-plus-3: #640e00; --comp-aval: #9aa3ab; }
+.hf-root[data-style="editorial"] { --comp-moins-3: #3f82ea; --comp-moins-2: #5aa6f5; --comp-moins-1: #a8d2ff; --comp-comme: #a3afba; --comp-plus-1: #ffc58a; --comp-plus-2: #ff8a2a; --comp-plus-3: #f25722; --comp-aval: #6b7783; }
 .hf-svg text { fill: var(--ink); font-family: 'Public Sans', system-ui, sans-serif; }
 .hf-svg .g-libelle { font-size: 12px; }
 .hf-svg .g-etiquette { font-size: 11.5px; font-weight: 700; }
@@ -907,7 +961,7 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 @media (max-width: 1100px) {
   .hf-entete { padding: 10px 16px; }
   .hf-indicateurs { flex-wrap: wrap; }
-  .hf-perimetres .hf-indicateur:first-child { padding-left: 16px; }
+  .hf-famille.agregats .hf-indicateur:first-child, .hf-famille.agregats .hf-famille-intitule { padding-left: 16px; }
   /* l'année passe sous les indicateurs, sur une ligne */
   .hf-annees { flex: 1 1 100%; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 5px 16px; border-top: 1px solid var(--line); border-bottom: 0; }
   .hf-barre, .hf-barre.filtres, .hf-outils, .hf-legende, .hf-pied, .hf-bandeau { padding-left: 16px; padding-right: 16px; }
@@ -919,7 +973,9 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 @media (max-width: 767px) {
   .hf-root { height: auto; min-height: 100vh; overflow: visible; }
   .hf-entete { flex-wrap: wrap; }
-  .hf-entete h1 { font-size: 20px; }
+  /* titre long (version 0.72.0) : plus petit au téléphone, pour garder le dessin dans le premier écran */
+  .hf-entete h1 { font-size: 17px; line-height: 1.15; }
+  .hf-entete { padding-top: 8px; padding-bottom: 8px; }
   /* le chapô (lien « Comment lire ce diagramme », repris en pied de page) et
      l'aide des gestes à la souris ne sont pas affichés */
   .hf-entete .chapo, .hf-aide-bouton { display: none; }
@@ -928,9 +984,13 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
      et importations, sur une ligne ; le montant seul (le contexte reste dans la fenêtre « i ») */
   .hf-ruban { position: relative; display: flex; flex: 1 1 100%; min-width: 0; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none; border-bottom: 1px solid var(--line); }
   .hf-ruban::-webkit-scrollbar { display: none; }
-  .hf-perimetres { flex: none; display: flex; }
-  .hf-ruban .hf-indicateur { flex: none; min-width: 0; padding: 6px 12px 4px; border-bottom-width: 3px; scroll-snap-align: start; }
-  .hf-ruban .hf-indicateur:first-child { padding-left: 16px; }
+  /* groupes dans le ruban : l'intitulé au-dessus de ses tuiles, serré */
+  .hf-famille { flex: none; }
+  .hf-famille.agregats, .hf-famille.finalites, .hf-famille.indicateurs { flex: none; }
+  .hf-famille-intitule { padding: 3px 12px 0; height: 16px; letter-spacing: .06em; }
+  .hf-perimetres, .hf-famille-tuiles { flex: 1 0 auto; }
+  .hf-ruban .hf-indicateur { flex: none; min-width: 0; padding: 2px 12px 4px; border-bottom-width: 3px; scroll-snap-align: start; }
+  .hf-ruban .hf-famille.agregats .hf-indicateur:first-child { padding-left: 16px; }
   .hf-ruban .hf-indicateur .detail:not(.hf-vote) { display: none; }
   .hf-ruban .hf-indicateur .libelle { flex-wrap: nowrap; white-space: nowrap; }
   .hf-indicateur .valeur { font-size: 17px; white-space: nowrap; }
@@ -1178,6 +1238,40 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
 .hf-ref-choix[aria-pressed="true"] { background: var(--chipActive); border-color: var(--chipActiveBd); color: var(--chipActiveInk); font-weight: 600; }
 .hf-ref-choix:disabled { opacity: .5; cursor: default; }
 .hf-legende-ecart { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 5px 0 0; padding: 0; list-style: none; font-size: 12px; }
+/* légende du dégradé en échelle horizontale (version 0.72.0) */
+.hf-legende-ecart { align-items: center; }
+.hf-echelle-ecart { display: grid; grid-template-columns: auto minmax(168px, 280px) auto auto; grid-template-rows: auto auto; column-gap: 8px; row-gap: 2px; align-items: center; font-size: 12px; }
+.hf-echelle-bout { white-space: nowrap; }
+.hf-echelle-bout.gauche { grid-column: 1; grid-row: 1; text-align: right; }
+.hf-echelle-barre { grid-column: 2; grid-row: 1; display: grid; grid-template-columns: repeat(7, 1fr); height: 12px; border-radius: 2px; overflow: hidden; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.hf-echelle-case { display: block; }
+.hf-echelle-bout.droite { grid-column: 3; grid-row: 1; }
+.hf-echelle-seuils { grid-column: 2; grid-row: 2; position: relative; height: 14px; font-size: 11px; color: var(--muted); }
+.hf-echelle-seuils span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
+.hf-echelle-unite { grid-column: 3; grid-row: 2; font-size: 11px; color: var(--muted); white-space: nowrap; }
+.hf-echelle-aval { grid-column: 4; grid-row: 1; display: inline-flex; align-items: center; gap: 6px; margin-left: 10px; white-space: nowrap; }
+.hf-legende-reperes { display: inline-flex; flex-wrap: wrap; gap: 4px 18px; }
+.hf-element-echelle { flex-basis: 100%; }
+/* panneau Légende (étroit) et téléphone : les bouts au-dessus de la barre, qui prend toute la largeur */
+.hf-legende-panneau .hf-echelle-ecart { grid-template-columns: 1fr auto; width: 100%; max-width: 420px; }
+.hf-legende-panneau .hf-echelle-bout { white-space: normal; }
+.hf-legende-panneau .hf-echelle-bout.gauche { grid-column: 1; grid-row: 1; text-align: left; }
+.hf-legende-panneau .hf-echelle-bout.droite { grid-column: 2; grid-row: 1; text-align: right; }
+.hf-legende-panneau .hf-echelle-barre { grid-column: 1 / 3; grid-row: 2; }
+.hf-legende-panneau .hf-echelle-seuils { grid-column: 1 / 3; grid-row: 3; }
+.hf-legende-panneau .hf-echelle-unite { grid-column: 1; grid-row: 4; }
+.hf-legende-panneau .hf-echelle-aval { grid-column: 2; grid-row: 4; margin-left: 0; }
+.hf-legende-panneau .hf-element-echelle { display: block; width: 100%; }
+@media (max-width: 767px) {
+  .hf-echelle-ecart { grid-template-columns: 1fr auto; width: 100%; }
+  .hf-echelle-bout { white-space: normal; }
+  .hf-echelle-bout.gauche { grid-column: 1; grid-row: 1; text-align: left; }
+  .hf-echelle-bout.droite { grid-column: 2; grid-row: 1; text-align: right; }
+  .hf-echelle-barre { grid-column: 1 / 3; grid-row: 2; }
+  .hf-echelle-seuils { grid-column: 1 / 3; grid-row: 3; }
+  .hf-echelle-unite { grid-column: 1; grid-row: 4; }
+  .hf-echelle-aval { grid-column: 2; grid-row: 4; margin-left: 0; }
+}
 .hf-legende-ecart li { display: inline-flex; align-items: center; gap: 6px; }
 .hf-legende-ecart li[data-inflation], .hf-legende-ecart li[data-croissance-total] { display: inline; }
 .hf-trait-ecart { display: inline-block; width: 24px; height: 7px; border-radius: 2px; flex: none; }
@@ -1236,3 +1330,47 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
   .hf-revalorisations { display: none; }
 }
 .hf-root.presentation .hf-plein-ecran-icone { display: none !important; }
+
+/* onglets de la fenêtre « i » regroupés (version 0.72.0) : filets fins entre les groupes */
+.hf-onglets-sep { flex: none; width: 1px; align-self: stretch; margin: 8px 6px; background: var(--line); }
+/* commandes masquées (version 0.72.0) : contexte de la vue en tête du fil d'Ariane ou de la consigne */
+.hf-contexte-vue { font-weight: 700; color: var(--ink); margin-right: 10px; white-space: nowrap; }
+.hf-contexte-vue::after { content: '·'; margin-left: 10px; color: var(--muted); font-weight: 400; }
+
+/* ---- Barre d'outils sur une ligne dès 1024 px (version 0.72.0) ----
+   a) libellé court du bloc filtré (filtres-barre.js) ; b) valeurs tronquées, menus compressibles ;
+   c) intitulés de section masqués à l'écran (lus par les lecteurs d'écran) ; d) « Plein écran » en icône. */
+.hf-plein-ecran-signe { display: none; }
+@media (min-width: 1024px) {
+  .hf-outils { flex-wrap: nowrap; }
+  .hf-outils-section { flex-wrap: nowrap; min-width: 0; }
+  .hf-section-filtrer { flex: 0 1 auto; min-width: 0; }
+  .hf-section-filtrer .hf-filtre-menu { min-width: 0; flex: 0 1 auto; }
+  .hf-section-filtrer .hf-filtre-bouton { min-width: 0; max-width: 100%; }
+  .hf-filtre-valeur { min-width: 2.2em; }
+  .hf-section-apparence, .hf-section-diffuser { flex: none; }
+  .hf-section-apparence .hf-filtre-valeur { max-width: 7.5em; }
+}
+@media (min-width: 1024px) and (max-width: 1500px) {
+  .hf-filtre-valeur { max-width: 9em; }
+  .hf-outils .hf-section-titre { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
+}
+@media (min-width: 1024px) and (max-width: 1280px) {
+  .hf-filtre-valeur { max-width: 6.5em; }
+  .hf-outils .hf-plein-ecran { padding-left: 9px; padding-right: 9px; }
+  .hf-outils .hf-plein-ecran-texte { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .hf-outils .hf-plein-ecran-signe { display: inline; }
+}
+.hf-titre-court { display: none; }
+@media (min-width: 1024px) { .hf-outils .hf-filtre-bouton { overflow: hidden; } }
+@media (min-width: 1024px) and (max-width: 1200px) {
+  .hf-outils .hf-titre-long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .hf-outils .hf-titre-court { display: inline; }
+  .hf-outils { gap: 6px 10px; padding-left: 16px; padding-right: 16px; }
+}
+@media (min-width: 1024px) and (max-width: 1200px) {
+  .hf-outils .hf-filtre-bouton, .hf-outils .hf-outil { padding-left: 7px; padding-right: 7px; }
+  .hf-outils .hf-filtre-menu.actif .hf-filtre-bouton > [aria-hidden="true"]:last-child { display: none; }
+  .hf-outils .hf-filtre-retirer { padding: 0 6px; }
+  .hf-outils .hf-outils-section { gap: 5px; }
+}

@@ -71,7 +71,7 @@ export class App extends Component {
       Wc: 1400, Hc: 720, marge: 24,
       ...adresse,
       hoverNode: null,
-      filtresOuverts: false, reglagesOuverts: false, barreMasquee: false, diffuserOuvert: false, menuPartager: false, ficheDepliee: false, ongletFiche: 'essentiel', ...ouverturesDeLEtat(props.donnees, adresse), panneauBande: null, presentation: false, exportEnCours: false, lienCopie: null, codeCopie: null, impression: null,
+      filtresOuverts: false, reglagesOuverts: false, diffuserOuvert: false, menuPartager: false, ficheDepliee: false, ongletFiche: 'essentiel', ...ouverturesDeLEtat(props.donnees, adresse), panneauBande: null, presentation: false, exportEnCours: false, lienCopie: null, codeCopie: null, impression: null,
       z: 1, px: 0, py: 0, yOver: {},
     };
     this.importations = {};
@@ -86,6 +86,8 @@ export class App extends Component {
   onAdresse = () => restaurerLAdresse(this);
   componentDidUpdate(prevProps, prevState) {
     this.apresRendu();
+    // couleurs d'écart rendues avec la palette de repli : relues dans le style affiché
+    if (this.ecartProvisoire) { this.ecartProvisoire = false; this.forceUpdate(); }
     // changement de niveau de zoom : survol suspendu sur le bloc où le pointeur a atterri
     const niveau = s => (s.isoler && s.entite ? s.entite : null);
     if (niveau(prevState) !== niveau(this.state)) this.suspendreSurvol();
@@ -264,6 +266,7 @@ export class App extends Component {
   };
 
   componentDidMount() {
+    if (this.ecartProvisoire) { this.ecartProvisoire = false; this.forceUpdate(); }
     window.addEventListener('popstate', this.onAdresse);
     completerLAdresse(this);
     // mesure de la zone du diagramme : seule compte l'entrée de l'élément
@@ -672,15 +675,39 @@ export class App extends Component {
     }
     return this.cacheSurvol.par[id];
   }
+  // Commandes masquées (bouton ☰ du groupe de zoom, version 0.72.0) : bandeau
+  // des tuiles et barre d'outils repliés ; le diagramme gagne leur hauteur.
+  commandesMasquees() { const S = this.state; return !!S.barreMasquee && !S.presentation && !S.integre; }
   // Habillage des couleurs d'écart : celui de la palette du diagramme.
   habillageEcart() { return this.state.theme === 'editorial' && !this.state.impression ? 'sombre' : 'clair'; }
   // Comparaison d'années : la couleur d'un flux dit le sens de son écart, y
   // compris au survol ; l'aval est grisé (src/differentiel.js).
   classeEcart(l) { return this.comparaison && this.graph ? classeDuFlux(this.comparaison, this.graph, l) : null; }
+  // Couleur d'une classe d'écart : variable CSS --comp-<classe> du style
+  // affiché (assets/styles.css), lue une fois par style ; repli sur la palette
+  // de src/differentiel.js (impression, rendu sans document). Valeur concrète :
+  // l'image exportée garde la couleur.
+  couleurEcart(classe) {
+    const h = this.habillageEcart(), style = this.state.impression ? 'sobre' : this.state.theme;
+    const r = this.racine;
+    // racine pas encore rendue avec le style voulu (premier rendu, changement
+    // de style) : palette de repli, relue après la mise à jour (componentDidUpdate)
+    if (!r || this.state.impression || typeof getComputedStyle !== 'function' || r.getAttribute('data-style') !== style) {
+      if (r && !this.state.impression) this.ecartProvisoire = true;
+      return couleurClasse(classe, h);
+    }
+    if (!this.cacheEcart || this.cacheEcart.cle !== style) this.cacheEcart = { cle: style, c: {} };
+    const C = this.cacheEcart.c;
+    if (!(classe in C)) {
+      const v = getComputedStyle(r).getPropertyValue('--comp-' + classe).trim();
+      C[classe] = /^#[0-9a-f]{6}$/i.test(v) ? v.toLowerCase() : couleurClasse(classe, h);
+    }
+    return C[classe];
+  }
   linkColor(l) {
     const S = this.state, h = this.enAvant();
     const classe = this.classeEcart(l);
-    if (classe) return couleurClasse(classe, this.habillageEcart());
+    if (classe) return this.couleurEcart(classe);
     // nœud SURVOLÉ : ses flux prennent sa couleur, le temps du survol (version
     // 0.70.0 : la sélection et le zoom n'agissent que sur l'opacité ; le
     // réglage Neutre, Amont, Aval s'applique toujours). Vue « Pathologies »,
@@ -769,7 +796,7 @@ export class App extends Component {
       <a class="hf-evitement" href="#hf-diagramme" onClick=${this.allerAuDiagramme}>Aller au diagramme</a>
       <${Entete} app=${this} />
 
-      <${Bandeau} app=${this} bandeau=${bandeau} />
+      ${this.commandesMasquees() ? null : html`<${Bandeau} app=${this} bandeau=${bandeau} />`}
 
       <main class="hf-principal">
         <div class="hf-impression-entete" aria-hidden="true">
