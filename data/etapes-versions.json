@@ -1,6 +1,5 @@
 {
-  "description": "Étapes de la page « Versions » (version 0.72) : regroupement des versions du journal (JOURNAL.md), de la plus ancienne à la plus récente. Chaque étape va de « premiere » à « derniere » incluses, dans l'ordre du journal ; « derniere » vaut null pour l'étape en cours, qui reçoit les versions suivantes. Les dates affichées sont tirées du journal par outils/generer-versions.mjs ; aucune n'est écrite ici. À valider par l'auteur : découpage, noms et résumés.",
-  "a_valider": true,
+  "description": "Étapes de la page « Versions » (version 0.72) : regroupement des versions du journal (JOURNAL.md), de la plus ancienne à la plus récente. Chaque étape va de « premiere » à « derniere » incluses, dans l'ordre du journal ; « derniere » vaut null pour l'étape en cours, qui reçoit les versions suivantes. Les dates affichées sont tirées du journal par outils/generer-versions.mjs ; aucune n'est écrite ici. Découpage, noms et résumés validés par l'auteur le 19 décembre 2026.",
   "etapes": [
     {
       "nom": "Prototype et socle technique",
