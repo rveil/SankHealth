@@ -34,7 +34,7 @@ test('bandeau en trois groupes, fenêtre « i » à onglets regroupés, « Pourq
       assert.deepEqual(await onglets.evaluateAll(l => l.map(x => x.dataset.infoOnglet)), ONGLETS);
       assert.equal(await fenetre.locator('[data-info-onglet="agregats"]').getAttribute('aria-selected'), 'true');
       assert.match(await fenetre.locator('[data-info-onglet="agregats"]').textContent(), /^Pourquoi 3 agrégats\s\?$/);
-      assert.match(await fenetre.locator('.nature').first().textContent(), /Pourquoi 3 agrégats\s\?/);
+      assert.equal((await fenetre.locator('.nature').first().textContent()).trim(), 'Par agrégats de dépenses', 'surtitre : sans répéter l’onglet');
       // onglets regroupés : deux filets, entre DCSi et Pathologies, et entre Pathologies et Reste à charge
       const ordre = await fenetre.locator('.hf-info-onglets > *').evaluateAll(l => l.map(x => x.dataset.infoOnglet || '|'));
       assert.deepEqual(ordre, ['agregats', 'csbm', 'ondam', 'dcsi', '|', 'pathologies', '|', 'reste_a_charge', 'importations']);
