@@ -3,15 +3,14 @@
 // l'indicateur comprend et ne comprend pas), graphique de contexte et sources.
 // Même mécanisme que « Limites » (Fenetre : focus piégé, Échap, retour au
 // bouton « i »). Depuis la version 0.72.0, une seule fenêtre à onglets (motif
-// ARIA « tablist ») : « 3 agrégats » (schéma commun de la CSBM, de l'ONDAM et
+// ARIA « tablist ») : « Pourquoi 3 agrégats ? » (schéma commun de la CSBM, de l'ONDAM et
 // de la DCSi, qui n'est plus qu'à cet endroit), puis une entrée par tuile ; le
-// « i » d'une tuile, ou la bande « Un même sujet, 3 agrégats ? », l'ouvre sur
+// « i » d'une tuile, ou le lien « Pourquoi 3 agrégats ? », l'ouvre sur
 // l'onglet voulu (state.panneau « info-<onglet> », dans l'adresse).
 //
 // Textes : data/textes.json, clé « bandeau » (aucun chiffre écrit à la main ;
 // gabarits remplis ici). Chiffres : src/contexte.js et src/pathologies-vue.js.
 
-import { MAQUETTE, GROUPES_ONGLETS, LIBELLE_AGREGATS } from './entete-maquettes.js';
 import { html } from './html.js';
 import { Fenetre } from './fenetre.js';
 import { fmt, fmtFourchette } from '../format.js';
@@ -96,8 +95,14 @@ export function contenuIndicateur(app, tuile) {
 }
 
 // Onglets de la fenêtre (version 0.72.0), dans l'ordre du bandeau.
+// Groupes du bandeau (interface/entete.js), repris par les onglets.
+export const GROUPES_ONGLETS = [
+  { titre: 'Par agrégats de dépenses', ids: ['agregats', 'csbm', 'ondam', 'dcsi'] },
+  { titre: 'Par finalités', ids: ['pathologies'] },
+  { titre: 'Autres indicateurs clés', ids: ['reste_a_charge', 'importations'] },
+];
 export const ONGLETS_INFO = [
-  { id: 'agregats', libelle: '3 agrégats' }, { id: 'csbm', libelle: 'CSBM' }, { id: 'ondam', libelle: 'ONDAM' }, { id: 'dcsi', libelle: 'DCSi' },
+  { id: 'agregats', libelle: 'Pourquoi 3 agrégats\u00a0?' }, { id: 'csbm', libelle: 'CSBM' }, { id: 'ondam', libelle: 'ONDAM' }, { id: 'dcsi', libelle: 'DCSi' },
   { id: 'pathologies', libelle: 'Pathologies' }, { id: 'reste_a_charge', libelle: 'Reste à charge' }, { id: 'importations', libelle: 'Importations' },
 ];
 
@@ -113,17 +118,16 @@ function OngletsInfo({ app, actif }) {
     const cible = onglets[j % n];
     choisir(cible.id, () => { const b = document.getElementById('hf-info-onglet-' + cible.id); if (b) b.focus(); });
   };
-  // maquettes (paramètre « maquette ») : onglets regroupés, séparés d'un filet, « Pourquoi 3 agrégats ? »
-  const groupe = id => (MAQUETTE ? GROUPES_ONGLETS.findIndex(g => g.includes(id)) : 0);
-  const libelle = o => (MAQUETTE && o.id === 'agregats' ? LIBELLE_AGREGATS : o.libelle);
+  // onglets regroupés comme le bandeau, séparés d'un filet fin (version 0.72.0)
+  const groupe = id => GROUPES_ONGLETS.findIndex(g => g.ids.includes(id));
   return html`<div class="hf-info-onglets" role="tablist" aria-label="Indicateurs du bandeau" onKeyDown=${clavier}>
     ${onglets.map((o, i) => html`${i && groupe(o.id) !== groupe(onglets[i - 1].id) ? html`<span class="hf-onglets-sep" aria-hidden="true"></span>` : null}<button type="button" role="tab" key=${o.id} id=${'hf-info-onglet-' + o.id} class="hf-onglet" data-info-onglet=${o.id}
       aria-selected=${o.id === actif ? 'true' : 'false'} aria-controls="hf-info-panneau" tabindex=${o.id === actif ? '0' : '-1'}
-      onClick=${() => choisir(o.id)}>${libelle(o)}</button>`)}
+      onClick=${() => choisir(o.id)} title=${GROUPES_ONGLETS[groupe(o.id)].titre}>${o.libelle}</button>`)}
   </div>`;
 }
 
-// Onglet « 3 agrégats » : schéma d'emboîtement de la CSBM, de l'ONDAM et de la DCSi, et sa lecture.
+// Onglet « Pourquoi 3 agrégats ? » : schéma d'emboîtement de la CSBM, de l'ONDAM et de la DCSi, et sa lecture.
 function ContenuAgregats({ app, fermer }) {
   const { modele: M, donnees: D } = app.props, S = app.state;
   const T = D.textes.bandeau, e = emboitement(M, D, S.year), titreId = 'hf-indicateur-titre';

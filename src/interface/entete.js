@@ -5,7 +5,6 @@
 import { html } from './html.js';
 import { Puce } from './volets.js';
 import { ligneContexte } from '../contexte.js';
-import { MAQUETTE, BandeauMaquette } from './entete-maquettes.js';
 import { fmt, fmtFourchette } from '../format.js';
 import { comparaisonPossible } from '../etat.js';
 import { tuilePathologies } from '../pathologies-vue.js';
@@ -74,31 +73,40 @@ export function Bandeau({ app, bandeau }) {
       <div class=${'reglage-note' + (pathos && bandeau.decalee ? ' decalee' : '')}>${pathos && bandeau.decalee ? `Pathologies : ${bandeau.annee}` : Y.provisoire ? `Données ${S.year} provisoires` : ESPACE}</div>
       <${Comparer} app=${app} />
     </div>`;
-  // maquettes de l'en-tête (paramètre « maquette=a|b|c », version 0.72.0, à soumettre)
-  if (MAQUETTE && !S.integre) return html`<${BandeauMaquette} app=${app} variante=${MAQUETTE} agregats=${choixPerimetre.filter(k => k.id !== 'pathologies')}
-    pathologies=${choixPerimetre.find(k => k.id === 'pathologies')} kpis=${kpis} annees=${anneesBloc} boutonInfo=${boutonInfo} />`;
 
-  // ruban (version 0.71.0) : au téléphone, périmètres puis reste à charge et
-  // importations sur une ligne qui défile ; ailleurs, sans effet (display: contents)
-  return html`<section class="hf-indicateurs" aria-label="Périmètre, indicateurs clés et année">
-    <div class="hf-ruban">
-    <div class="hf-perimetres" role="group" aria-label="Périmètre">
-      ${S.integre ? null : html`<button type="button" class="hf-bande-agregats" data-tuile="agregats" aria-haspopup="dialog"
-        title="CSBM, ONDAM et DCSi : ce qu’ils ont en commun et ce qui les distingue" onClick=${() => app.setState({ panneau: 'info-agregats' })}>Un même sujet, 3 agrégats\u00a0? <span aria-hidden="true">›</span></button>`}
-      ${choixPerimetre.map(k => html`<div class=${'hf-indicateur choix' + (S.perimetre === k.id ? ' actif' : '') + (k.ctx ? ' avec-contexte' : '')} key=${k.id}>
+  // tuile d'un périmètre (sélecteur, avec son montant)
+  const tuile = k => html`<div class=${'hf-indicateur choix' + (S.perimetre === k.id ? ' actif' : '') + (k.ctx ? ' avec-contexte' : '')} key=${k.id}>
         <div class="libelle"><button type="button" class="hf-puce hf-choix" aria-pressed=${S.perimetre === k.id ? 'true' : 'false'} aria-describedby=${'hf-ind-' + k.id} onClick=${() => app.choisirPerimetre(k.id)}>${k.libelle}</button>${boutonInfo(k.id, k.libelle)}</div>
         <div id=${'hf-ind-' + k.id}>
           <div class="valeur hf-num">${k.value}</div>
           ${k.vote ? html`<div class="detail hf-vote hf-num" title=${`ONDAM réalisé (constat de la Commission des comptes) ; voté : objectif de la loi de financement de la sécurité sociale pour ${S.year}`}>${k.sub}</div>` : html`<div class="detail">${k.sub}</div>`}
           ${k.ctx ? html`<div class="detail hf-contexte hf-num" title=${k.ctx.titre}><span>${k.ctx.pib}</span><span>${k.ctx.habitant}</span><span class="hf-invisible"> (calculé${k.ctx.provisoire ? ', données provisoires' : ''})</span></div>` : null}
         </div>
-      </div>`)}
+      </div>`;
+  const pathologies = choixPerimetre.find(k => k.id === 'pathologies');
+
+  // trois groupes (version 0.72.0, maquette A retenue par l'auteur) : agrégats
+  // de dépense, finalités (pathologies), autres indicateurs ; au téléphone, un
+  // ruban défilant (version 0.71.0), les intitulés au-dessus de leurs tuiles
+  return html`<section class="hf-indicateurs" aria-label="Périmètre, indicateurs clés et année">
+    <div class="hf-ruban">
+    <div class="hf-famille agregats" role="group" aria-labelledby="hf-famille-agregats">
+      <div class="hf-famille-intitule"><span id="hf-famille-agregats">Par agrégats de dépenses</span>${S.integre ? null : html` · <button type="button" class="hf-pourquoi" data-tuile="agregats" aria-haspopup="dialog"
+        title="CSBM, ONDAM et DCSi : ce qu’ils ont en commun et ce qui les distingue" onClick=${() => app.setState({ panneau: 'info-agregats' })}>Pourquoi 3 agrégats\u00a0?</button>`}</div>
+      <div class="hf-perimetres">${choixPerimetre.filter(k => k.id !== 'pathologies').map(tuile)}</div>
     </div>
-    ${kpis.map(k => html`<div class="hf-indicateur" key=${k.id}>
-      <div class="libelle"><span>${k.label}</span>${boutonInfo(k.id, k.label)}</div>
-      <div class="valeur hf-num">${k.value}</div>
-      <div class="detail">${k.sub}</div>
-    </div>`)}
+    ${pathologies ? html`<div class="hf-famille finalites" role="group" aria-labelledby="hf-famille-finalites">
+      <div class="hf-famille-intitule" id="hf-famille-finalites">Par finalités</div>
+      <div class="hf-perimetres">${tuile(pathologies)}</div>
+    </div>` : null}
+    <div class="hf-famille indicateurs" role="group" aria-labelledby="hf-famille-indicateurs">
+      <div class="hf-famille-intitule" id="hf-famille-indicateurs">Autres indicateurs clés</div>
+      <div class="hf-famille-tuiles">${kpis.map(k => html`<div class="hf-indicateur" key=${k.id}>
+        <div class="libelle"><span>${k.label}</span>${boutonInfo(k.id, k.label)}</div>
+        <div class="valeur hf-num">${k.value}</div>
+        <div class="detail">${k.sub}</div>
+      </div>`)}</div>
+    </div>
     </div>
     ${anneesBloc}
   </section>`;

@@ -480,7 +480,7 @@ test('page d’arrivée : un seul écran, volet replié, étiquettes, menu, lég
         // toujours visibles, trois couleurs, « Éditorial » et trois titres de colonnes-bascules
         // 36 depuis la version 0.71.0 : « Légende » et « Sources » (bande de consigne) à la place de « Légende et sources »,
         // « Télécharger » et « Partager » à la place d'« Exporter » ; les en-têtes des colonnes optionnelles, masqués, ne comptent plus
-        // 37 depuis la version 0.72.0 : bande « Un même sujet, 3 agrégats ? »
+        // 37 depuis la version 0.72.0 : lien « Pourquoi 3 agrégats ? »
         assert.ok(m.commandes <= 37, `${m.commandes} commandes visibles à l’arrivée`);
         await contexte.close();
       });

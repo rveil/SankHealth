@@ -17,7 +17,6 @@ import { legendeDeLaVue } from '../legende.js';
 import { blocSelectionne, cheminAffiche, zoomUtile, secteursProposes } from '../navigation.js';
 import { secteursActifs } from '../etat.js';
 import { libelleFiltres, libelleNoeudFiltre, libelleCourtFiltre } from '../vue.js';
-import { MAQUETTE, RangeeVoir } from './entete-maquettes.js';
 import { titreFiltre } from './filtres-barre.js';
 import { CHAMP_FILTRE } from '../niveaux-colonnes.js';
 import { PRORATA } from '../filtres.js';
@@ -314,7 +313,7 @@ export function BandeConsigne({ app }) {
   const bouton = (cle, libelle) => html`<button type="button" class="hf-outil hf-bande-bouton" data-bande=${cle}
     aria-expanded=${ouvert === cle ? 'true' : 'false'} aria-controls=${'hf-panneau-' + cle}
     onClick=${() => app.setState({ panneauBande: ouvert === cle ? null : cle })}>${libelle} <span aria-hidden="true">${ouvert === cle ? '▴' : '▾'}</span></button>`;
-  return html`${MAQUETTE === 'c' ? html`<${RangeeVoir} app=${app} />` : null}<div class="hf-consigne">
+  return html`<div class="hf-consigne">
     <p class="hf-consigne-texte"><span class="hf-consigne-long">Lire de gauche à droite${NB}: </span><span class="hf-consigne-coeur">${CONSIGNES[S.perimetre] || CONSIGNES.csbm}</span><span class="hf-consigne-long"> · <a href="lisez-moi.html">Comment lire ce diagramme</a></span></p>
     <div class="hf-consigne-boutons">${bouton('legende', 'Légende')}${bouton('sources', 'Sources')}</div>
     <div class="hf-bande-panneau hf-legende-panneau" id="hf-panneau-legende" role="region" aria-label="Légende de la vue" hidden=${ouvert !== 'legende'}>

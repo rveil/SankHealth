@@ -1,5 +1,5 @@
-// Version 0.72.0 : fenêtre « i » unique à onglets et bande « Un même sujet,
-// 3 agrégats ? » ; en-tête de la fiche figé (onglets compris) ; pied fixe de la
+// Version 0.72.0 : bandeau en trois groupes et lien « Pourquoi 3 agrégats ? » ;
+// fenêtre « i » unique à onglets regroupés ; en-tête de la fiche figé (onglets compris) ; pied fixe de la
 // bulle de lecture (Démo, Thématiques) ; titre du site.
 
 import test from 'node:test';
@@ -8,7 +8,7 @@ import { SAUT, demarrer, ouvrir, debordement } from './navigateur.mjs';
 
 const ONGLETS = ['agregats', 'csbm', 'ondam', 'dcsi', 'pathologies', 'reste_a_charge', 'importations'];
 
-test('fenêtre « i » à onglets, bande « 3 agrégats », titre du site, à l’ordinateur et au téléphone', { skip: SAUT, timeout: 180000 }, async t => {
+test('bandeau en trois groupes, fenêtre « i » à onglets regroupés, « Pourquoi 3 agrégats ? », titre du site, à l’ordinateur et au téléphone', { skip: SAUT, timeout: 180000 }, async t => {
   const env = await demarrer(t);
   if (!env) return;
   try {
@@ -19,9 +19,13 @@ test('fenêtre « i » à onglets, bande « 3 agrégats », titre du site, à l�
       // titre : forme longue dans l'en-tête, forme courte dans l'onglet du navigateur
       assert.match(await page.locator('.hf-entete h1').textContent(), /^Les flux financiers du système de santé français\s: d’où vient l’argent, et où va-t-il\s\?$/);
       assert.equal(await page.title(), 'Les flux financiers du système de santé français');
-      // bande : ouvre la fenêtre sur « 3 agrégats »
-      const bande = page.locator('.hf-bande-agregats');
-      assert.match(await bande.textContent(), /Un même sujet, 3 agrégats\s\?/);
+      // trois groupes intitulés ; la tuile Pathologies seule dans « Par finalités »
+      assert.deepEqual(await page.locator('.hf-famille-intitule').evaluateAll(l => l.map(x => x.textContent.replace(/\s+/g, ' ').trim())),
+        ['Par agrégats de dépenses · Pourquoi 3 agrégats ?', 'Par finalités', 'Autres indicateurs clés']);
+      assert.equal(await page.locator('.hf-famille.finalites .hf-indicateur').count(), 1);
+      assert.equal(await page.locator('.hf-bande-agregats').count(), 0, 'plus de bande');
+      // lien « Pourquoi 3 agrégats ? » : ouvre la fenêtre sur l'onglet du même nom
+      const bande = page.locator('.hf-pourquoi');
       await bande.click();
       const fenetre = page.getByRole('dialog');
       await fenetre.waitFor();
@@ -29,6 +33,11 @@ test('fenêtre « i » à onglets, bande « 3 agrégats », titre du site, à l�
       const onglets = fenetre.getByRole('tablist', { name: 'Indicateurs du bandeau' }).getByRole('tab');
       assert.deepEqual(await onglets.evaluateAll(l => l.map(x => x.dataset.infoOnglet)), ONGLETS);
       assert.equal(await fenetre.locator('[data-info-onglet="agregats"]').getAttribute('aria-selected'), 'true');
+      assert.match(await fenetre.locator('[data-info-onglet="agregats"]').textContent(), /^Pourquoi 3 agrégats\s\?$/);
+      assert.match(await fenetre.locator('.nature').first().textContent(), /Pourquoi 3 agrégats\s\?/);
+      // onglets regroupés : deux filets, entre DCSi et Pathologies, et entre Pathologies et Reste à charge
+      const ordre = await fenetre.locator('.hf-info-onglets > *').evaluateAll(l => l.map(x => x.dataset.infoOnglet || '|'));
+      assert.deepEqual(ordre, ['agregats', 'csbm', 'ondam', 'dcsi', '|', 'pathologies', '|', 'reste_a_charge', 'importations']);
       assert.ok(await fenetre.locator('#hf-info-panneau .g-libelle, #hf-info-panneau svg').first().isVisible(), 'schéma d’emboîtement');
       // flèche droite : onglet suivant, sans fermer, le focus suit
       await fenetre.locator('[data-info-onglet="agregats"]').focus();
@@ -48,7 +57,7 @@ test('fenêtre « i » à onglets, bande « 3 agrégats », titre du site, à l�
       // Échap ferme et rend le focus au déclencheur
       await page.keyboard.press('Escape');
       await fenetre.waitFor({ state: 'detached' });
-      await page.waitForFunction(() => document.activeElement && document.activeElement.classList.contains('hf-bande-agregats'));
+      await page.waitForFunction(() => document.activeElement && document.activeElement.classList.contains('hf-pourquoi'));
       // le « i » d'une tuile ouvre son onglet
       await page.locator('[data-tuile="ondam"]').click();
       await page.getByRole('dialog').waitFor();

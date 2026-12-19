@@ -27,8 +27,8 @@ export const REPERES = {
   // titres-bascules des colonnes (version 0.70.0)
   'detail-financeurs': { sel: '[data-bascule="fin"][role="button"]' },
   'detail-offreurs': { sel: '[data-bascule="off"][role="button"]' },
-  'perimetre-ondam': { dans: '.hf-perimetres', bouton: 'ONDAM' },
-  'perimetre-pathologies': { dans: '.hf-perimetres', bouton: 'Pathologies' },
+  'perimetre-ondam': { dans: '.hf-indicateurs', bouton: 'ONDAM' },
+  'perimetre-pathologies': { dans: '.hf-indicateurs', bouton: 'Pathologies' },
   'explorer-recherche': { sel: '#hf-recherche-champ' },
   'explorer-questions': { sel: '#hf-onglet-questions' },
   'fiche-onglets': { sel: '.hf-panneau .hf-fiche-onglets', ouvre: 'fiche' },
