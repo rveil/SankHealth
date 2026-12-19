@@ -90,9 +90,9 @@ test('téléphone et tablette', { skip: SAUT, timeout: 240000 }, async t => {
         await noeud.evaluate(e => e.scrollIntoView({ block: 'center' }));
         const avant = await noeud.locator('rect').first().boundingBox();
         await toucher();
-        // version 0.71.0 : pas d'infobulle au toucher (la fiche la remplace) ; l'indice du zoom est dans la fiche
+        // version 0.71.0 : pas de vignette au toucher (la fiche en tient lieu) ; l'indice du zoom est dans la fiche
         await page.waitForFunction(() => new URLSearchParams(location.search).get('entite') === 'agg_es_pub');
-        assert.equal(await page.locator('.hf-infobulle').count(), 0, 'pas d’infobulle au toucher');
+        assert.equal(await page.locator('.hf-infobulle').count(), 0, 'pas de vignette au toucher');
         assert.match(await page.locator('.hf-panneau .hf-fiche-indice').textContent(), /Touchez à nouveau le bloc pour zoomer/);
         // le dessin ne bouge pas entre deux touchers (place du bandeau réservée au téléphone)
         if (largeur < 768) {
@@ -212,8 +212,9 @@ test('clavier, tableau des flux, exports, présentation, légende', { skip: SAUT
       assert.ok(a.noeud, 'un nœud est atteignable au clavier');
       assert.equal(a.noeud, 'secu', 'premier nœud : premier financeur');
       assert.match(a.nom, /^Sécurité sociale, État et collectivités : \d+\s*Md€, [\d,]+\s*% de la CSBM/);
-      // la mise en évidence au focus équivaut au survol
-      await page.locator('.hf-infobulle').waitFor();
+      // la mise en évidence au focus équivaut au survol (sans vignette, version 0.74.1)
+      await page.locator('.hf-diagramme svg > g > g:nth-of-type(5) text').first().waitFor();
+      assert.equal(await page.locator('.hf-infobulle').count(), 0, 'pas de vignette au focus');
       assert.ok(await page.locator('.hf-diagramme svg > g > g:nth-of-type(5) text').count() > 0, 'montants des flux affichés');
       // ordre logique : colonne par colonne
       const ordre = [];

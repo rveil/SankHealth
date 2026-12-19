@@ -228,3 +228,29 @@ test('plein écran : le bouton ☰ affiche puis masque les commandes sans quitte
     await contexte.close();
   } finally { await env.fermer(); }
 });
+
+test('aucune vignette au survol ni au focus d’un bloc ; flux mis en avant ; nom accessible gardé (version 0.74.1)', { skip: SAUT, timeout: 120000 }, async t => {
+  const env = await demarrer(t);
+  if (!env) return;
+  try {
+    const { page, journal, contexte } = await ouvrir(env, { viewport: { width: 1440, height: 900 }, volet: 'replie' });
+    for (const q of ['', '?comparer=2021', '?perimetre=pathologies']) {
+      await page.goto(env.adresse + q);
+      await page.waitForSelector('[data-noeud]');
+      const id = await page.locator('[data-noeud]').nth(1).getAttribute('data-noeud');
+      const bloc = page.locator(`[data-noeud="${id}"]`);
+      const opacites = () => page.$$eval('.hf-diagramme svg path[stroke-opacity]', ps => ps.map(p => +p.getAttribute('stroke-opacity')));
+      await bloc.hover();
+      await page.waitForTimeout(200);
+      assert.equal(await page.locator('.hf-infobulle, .hf-scene .hf-courbe').count(), 0, `${q} : aucune vignette au survol`);
+      assert.ok((await opacites()).some(o => o >= 0.9), `${q} : flux du bloc mis en avant`);
+      assert.match(await bloc.getAttribute('aria-label'), /:\s.+(Md€|M€).+%/, 'nom accessible : montant et part');
+      await page.mouse.move(2, 2);
+      await bloc.focus();
+      await page.waitForTimeout(150);
+      assert.equal(await page.locator('.hf-infobulle').count(), 0, `${q} : aucune vignette au focus`);
+    }
+    assert.deepEqual(journal.erreurs, []);
+    await contexte.close();
+  } finally { await env.fermer(); }
+});

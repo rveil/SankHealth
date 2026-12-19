@@ -47,8 +47,7 @@ import {
   cibleIntermediaires, etatIntermediairesDe, etatZoom, cheminDe, etatRemonter, etatClicVide, etatOuverture, etatFermeture, blocDesFiltres, zoomUtile, etatSecteurs,
 } from '../navigation.js';
 import { filtresActifs, bascules } from '../vue.js';
-import { estPerimetre, evolution } from '../perspective.js';
-import { statutDeLaSerie } from '../evolution.js';
+import { estPerimetre } from '../perspective.js';
 import { estOrganisme } from '../organismes.js';
 import { colonneDuPanneau } from '../arborescences.js';
 import { classeDuFlux, couleurClasse, OPACITE as OPACITE_ECART } from '../differentiel.js';
@@ -673,17 +672,6 @@ export class App extends Component {
     if (S.hoverNode) return S.hoverNode;
     const id = S.isoler ? S.selection : S.entite;
     return id && this.graph && this.graph.nodes[id] ? id : null;
-  }
-  // Série du montant d'un nœud pour l'infobulle de survol, mémorisée par
-  // nœud tant que la vue (graphe, périmètre, détail, filtres) ne change pas.
-  evolutionSurvol(id) {
-    const cle = this.graph;
-    if (!this.cacheSurvol || this.cacheSurvol.cle !== cle) this.cacheSurvol = { cle, par: {} };
-    if (!(id in this.cacheSurvol.par)) {
-      const ev = evolution(this.props.modele, this.state, id);
-      this.cacheSurvol.par[id] = { serie: ev.serie, statut: ev.serie.length ? statutDeLaSerie(ev.serie) : null };
-    }
-    return this.cacheSurvol.par[id];
   }
   // Commandes masquées (bouton ☰ du groupe de zoom, version 0.72.0) : bandeau
   // des tuiles et barre d'outils repliés ; le diagramme gagne leur hauteur.
