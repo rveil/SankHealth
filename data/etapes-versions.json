@@ -1,0 +1,54 @@
+{
+  "description": "Étapes de la page « Versions » (version 0.72) : regroupement des versions du journal (JOURNAL.md), de la plus ancienne à la plus récente. Chaque étape va de « premiere » à « derniere » incluses, dans l'ordre du journal ; « derniere » vaut null pour l'étape en cours, qui reçoit les versions suivantes. Les dates affichées sont tirées du journal par outils/generer-versions.mjs ; aucune n'est écrite ici. À valider par l'auteur : découpage, noms et résumés.",
+  "a_valider": true,
+  "etapes": [
+    {
+      "nom": "Prototype et socle technique",
+      "premiere": "Avant 0.1.0",
+      "derniere": "0.7.0",
+      "resume": "Du prototype d’origine à un site statique sans dépendance externe : socle technique, exports, navigation, documentation et lecture par organisme, réunis en sept versions."
+    },
+    {
+      "nom": "Offre de soins et modes de rémunération",
+      "premiere": "0.8.0",
+      "derniere": "0.24.0",
+      "resume": "Page d’accueil et démo, trois niveaux de détail de l’offre de soins sourcés, modes de rémunération des offreurs, navigation par zoom et fiche latérale, en-têtes de colonnes."
+    },
+    {
+      "nom": "Financeurs, contrôle des chiffres et exercice coordonné",
+      "premiere": "0.25.0",
+      "derniere": "0.38.2",
+      "resume": "Documentation réorganisée, niveaux des financeurs, page des écarts, contrôle des chiffres en dix lots, structures d’exercice coordonné et premiers arbitrages de l’auteur."
+    },
+    {
+      "nom": "Feuille de route : exports, évolution, Explorer et pathologies",
+      "premiere": "0.39.0",
+      "derniere": "0.48.0",
+      "resume": "Retours des utilisateurs, régimes en vue financière, exports, honoraires par professionnel, évolution des montants, Explorer et parcours, vue Pathologies, bandeau enrichi, puis vérification d’ensemble et lisibilité au téléphone."
+    },
+    {
+      "nom": "Bandeau, prélèvements et destinations",
+      "premiere": "0.49.0",
+      "derniere": "0.52.1",
+      "resume": "Fenêtres « i » du bandeau reprises, interface découpée en modules, prélèvements obligatoires détaillés, taxe sur les salaires des hôpitaux et zoom sur les destinations."
+    },
+    {
+      "nom": "Médecins libéraux et Explorer",
+      "premiere": "0.53.0",
+      "derniere": "0.63.0",
+      "resume": "Médecins libéraux par secteur conventionnel et par spécialité, forfaits isolés, Explorer en onglets, cohérence des ajouts et bandeau figé des pages de documentation au téléphone."
+    },
+    {
+      "nom": "Repères : inflation, ONDAM voté et revalorisations",
+      "premiere": "0.64.0",
+      "derniere": "0.68.0",
+      "resume": "Repère « si la dépense avait suivi l’inflation », ONDAM voté en regard du réalisé, relecture des textes et repères des revalorisations tarifaires lus au Journal officiel."
+    },
+    {
+      "nom": "Ergonomie et documentation",
+      "premiere": "0.69.0",
+      "derniere": null,
+      "resume": "Boutons de l’en-tête, refonte des filtres et de l’affichage, revue d’ergonomie de la version 0.70 et ses suites, pages de documentation."
+    }
+  ]
+}

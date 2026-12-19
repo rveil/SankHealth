@@ -136,11 +136,14 @@ export function rendreNonControlees(liste) {
     liste.map(v => [el('span', {}, v.libelle, v.annees.length ? ` (${annees(v.annees)})` : ''), statut(v.statut), v.source]));
 }
 
+// Ancre d'un point des limites (sommaire de la page, version 0.72) : « limite-filtres ».
+export const idLimite = titre => 'limite-' + String(titre).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
 export function rendreLimites(textes) {
   const L = textes.limites;
   return [
     el('p', {}, L.introduction),
-    el('ul', {}, L.points.map(p => el('li', {}, el('strong', {}, p.titre + '. '), p.texte, p.puces ? el('ul', { class: 'limites-puces' }, p.puces.map(x => el('li', {}, x))) : null, p.renvoi ? [' Voir aussi\u00a0: ', el('a', { href: p.renvoi.page }, p.renvoi.libelle), '.'] : null))),
+    el('ul', {}, L.points.map(p => el('li', { id: idLimite(p.titre), 'data-sommaire': p.titre }, el('strong', {}, p.titre + '. '), p.texte, p.puces ? el('ul', { class: 'limites-puces' }, p.puces.map(x => el('li', {}, x))) : null, p.renvoi ? [' Voir aussi\u00a0: ', el('a', { href: p.renvoi.page }, p.renvoi.libelle), '.'] : null))),
     L.a_valider ? el('p', { class: 'note provisoire' }, 'Ce texte est provisoire : il attend la validation de l’auteur.') : null,
   ];
 }

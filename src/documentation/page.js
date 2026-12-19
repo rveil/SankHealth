@@ -4,18 +4,29 @@
 import { chargerDonnees, lireParHttp } from '../donnees.js';
 import { fmt, dateLongue } from '../format.js';
 import { assemblerSourcesMethodes, valeursDocumentation } from '../sources-methodes.js';
-import { rendreDecompte, rendreRegistre, rendreDerivees, rendreNonControlees, rendreLimites, rendreVerifications, rendreEcarts, rendreSommaireEcarts } from './rendu.js';
+import { rendreDecompte, rendreRegistre, rendreDerivees, rendreNonControlees, rendreLimites, rendreVerifications, rendreEcarts } from './rendu.js';
 import { assemblerEcarts } from '../ecarts.js';
 import { citer } from './citation.js';
+import { construireSommaire, ouvrirDetails } from './sommaire.js';
 
 // Bandeau toujours visible (0.30.2) : les ancres s'arrêtent sous lui (hauteur
 // mesurée) ; au téléphone, l'onglet de la page est amené dans la ligne
 // d'onglets qui défile horizontalement.
 function ajusterBandeau() {
   const entete = document.querySelector('.doc-entete');
-  if (entete) document.documentElement.style.setProperty('--hauteur-entete', entete.offsetHeight + 8 + 'px');
+  // au téléphone, la ligne du sommaire, figée sous le bandeau, s'y ajoute
+  const ligne = document.querySelector('.doc-sommaire-bouton');
+  const sousBandeau = ligne && ligne.offsetParent ? ligne.closest('.doc-sommaire').offsetHeight : 0;
+  if (entete) {
+    document.documentElement.style.setProperty('--hauteur-entete', entete.offsetHeight + sousBandeau + 8 + 'px');
+    document.documentElement.style.setProperty('--hauteur-entete-seule', entete.offsetHeight + 'px');
+  }
   const liste = document.querySelector('.doc-nav ul'), courant = document.querySelector('.doc-nav [aria-current="page"]');
-  if (liste && courant && liste.scrollWidth > liste.clientWidth) liste.scrollLeft = courant.offsetLeft - (liste.clientWidth - courant.offsetWidth) / 2;
+  if (liste && courant && liste.scrollWidth > liste.clientWidth) {
+    // position de l'onglet mesurée dans la ligne qui défile (libellés plus longs depuis la 0.72)
+    const decalage = courant.getBoundingClientRect().left - liste.getBoundingClientRect().left;
+    liste.scrollLeft += decalage - (liste.clientWidth - courant.offsetWidth) / 2;
+  }
 }
 ajusterBandeau();
 addEventListener('resize', ajusterBandeau);
@@ -47,10 +58,7 @@ try {
   }
   if (document.getElementById('ecarts-texte')) {
     const e = assemblerEcarts(donnees);
-    remplir('ecarts-sommaire', rendreSommaireEcarts(e));
     remplir('ecarts-texte', rendreEcarts(e));
-    // ancre demandée par l'adresse (lien d'une fiche du diagramme) : la page est remplie après le chargement
-    if (location.hash) { const cible = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (cible) cible.scrollIntoView(); }
   }
   if (document.getElementById('limites-texte')) remplir('limites-texte', rendreLimites(donnees.textes));
   document.documentElement.dataset.charge = 'oui';
@@ -61,4 +69,17 @@ try {
     z.removeAttribute('aria-busy');
   }
   document.documentElement.dataset.charge = 'erreur';
+}
+
+// Sommaire de la page (version 0.72), construit une fois la page remplie
+// (les titres des écarts et des limites viennent des données). L'ancre de
+// l'adresse est ensuite atteinte (lien d'une fiche du diagramme, version
+// repliée de la page « Versions »).
+try {
+  construireSommaire();
+  ajusterBandeau();
+} catch (erreur) { console.error(erreur); }
+if (location.hash) {
+  const cible = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (cible) { ouvrirDetails(cible); cible.scrollIntoView(); }
 }
