@@ -63,7 +63,7 @@ export function lignesCsv({ graphe, modele, donnees, annee, perimetre, filtre = 
     return [e ? nombreFr(e.ref) : '', e ? nombreFr(e.ecart) : '', e && e.pct != null ? (100 * e.pct).toFixed(1).replace('.', ',') : '',
       k && k !== 'aval' ? fr1(p) : '', k && k !== 'aval' ? fr1(pa) : '', k ? libelleClasse(k, ref) + (estNouveau(e) && k !== 'aval' ? ' (nouveau)' : '') : ''];
   };
-  const refTexte = type === 'inflation' ? `inflation ${c ? c.annee : ''}-${annee}` : 'croissance ' + nomReference(ref).de;
+  const refTexte = type === 'inflation' ? `inflation ${c ? c.annee : ''}-${annee}` : 'croissance ' + nomReference(ref).de + (nomReference(ref).filtres ? ' : ' + nomReference(ref).filtres : '');
   const lignes = [c ? [...ENTETES, `Montant ${c.annee}`, `Écart ${c.annee}-${annee} (Md€, euros courants)`, `Écart ${c.annee}-${annee} (%)`,
     `Écart à la référence (points, ${refTexte})`, 'Écart annuel moyen à la référence (points par an)', 'Classe de couleur'] : ENTETES];
   for (const n of noeuds) {

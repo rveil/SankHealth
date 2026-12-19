@@ -43,7 +43,7 @@ test('CSV : six colonnes de plus avec la comparaison (écart en points, écart a
   const sans = lignesCsv({ graphe: g, modele, donnees, annee: Y, perimetre: 'csbm' });
   assert.deepEqual(sans[0], ENTETES);
   const c = comparer(modele, g, E, 2021);
-  c.reference = referenceComparaison(c, 'total', null, ARTICLES_PERIMETRES.csbm);
+  c.reference = referenceComparaison(c, 'total', null, { agregat: ARTICLES_PERIMETRES.csbm });
   const avec = lignesCsv({ graphe: g, modele, donnees, annee: Y, perimetre: 'csbm', comparaison: c });
   assert.equal(avec[0].length, ENTETES.length + 6);
   assert.match(avec[0].at(-5), /Écart 2021-\d{4}/);

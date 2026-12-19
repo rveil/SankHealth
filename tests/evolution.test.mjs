@@ -11,7 +11,7 @@ import path from 'node:path';
 import { chargerTout, lireTexte, RACINE } from './aides.mjs';
 import { SAUT, demarrer, ouvrir, dessinAJour, vueTableau, onglet } from './navigateur.mjs';
 import { etatParDefaut, lireEtat, ecrireEtat } from '../src/etat.js';
-import { grapheDeLaVue, ARTICLES_PERIMETRES, nomDuTotal } from '../src/vue.js';
+import { grapheDeLaVue, ARTICLES_PERIMETRES, nomsReferences } from '../src/vue.js';
 import { comparer } from '../src/comparaison.js';
 import { evolution, evolutionMontree, montantEntite } from '../src/perspective.js';
 import {
@@ -266,21 +266,44 @@ test('couleurs d’écart : variables de thème --comp-* de Sobre et Éditorial 
   assert.deepEqual(lire('.hf-root[data-style="editorial"]'), COULEURS.sombre);
 });
 
-test('référence « la vue » : nommée par le périmètre (table des articles), le bloc d’un zoom ou d’un filtre, ou « la vue filtrée »', () => {
-  const nom = q => { const e = lireEtat(q, modele); return nomDuTotal(modele, e, grapheDeLaVue(modele, e)); };
+test('référence nommée : l’agrégat entier (zoom compris) ou, avec un filtre, l’agrégat filtré ; adresse « reference=filtre »', () => {
+  const ref = (q, inflation = 0.1) => {
+    const e = { ...lireEtat(q, modele), year: DERNIERE };
+    const g = grapheDeLaVue(modele, e).graphe, c = comparer(modele, g, e, 2021);
+    return { e, c, noms: nomsReferences(modele, e), r: referenceComparaison(c, e.reference, inflation, nomsReferences(modele, e)) };
+  };
   assert.deepEqual(Object.keys(ARTICLES_PERIMETRES).sort(), Object.keys(modele.PERIMETRES).sort(), 'un article par périmètre');
-  assert.equal(nom('').le, 'la CSBM');
-  assert.equal(nom('?perimetre=ondam').de, 'de l’ONDAM');
-  assert.equal(nom('?perimetre=dcsi').le, 'la DCSi');
-  assert.equal(nom('?entite=agg_med&isoler=1').le, '«\u00a0Médecins libéraux\u00a0»');
-  assert.equal(nom('?financeur=menages').le, '«\u00a0Ménages (reste à charge)\u00a0»');
-  assert.equal(nom('?financeur=menages&destination=salaires').le, 'la vue filtrée', 'cumul de filtres');
-  // la référence de la comparaison prend ce nom ; l'adresse garde « reference=total »
-  const e = { ...lireEtat('?entite=agg_med&isoler=1&comparer=2021&reference=total', modele), year: DERNIERE };
-  const v = grapheDeLaVue(modele, e), c = comparer(modele, v.graphe, e, 2021);
-  c.reference = referenceComparaison(c, e.reference, 0.1, nomDuTotal(modele, e, v));
-  assert.equal(libelleClasse('plus-3', c.reference), 'Plus de 6 points par an au-dessus de «\u00a0Médecins libéraux\u00a0»');
-  assert.match(ecrireEtat(e, modele), /reference=total/);
+  // CSBM sans filtre : deux choix, la CSBM
+  let x = ref('?comparer=2021&reference=total');
+  assert.equal(x.noms.filtre, null);
+  assert.equal(x.r.type, 'total'); assert.equal(x.r.nom.le, 'la CSBM');
+  assert.ok(Math.abs(x.r.pct - x.c.total.pct) < 1e-12, 'vue entière : la croissance du total');
+  assert.equal(ref('?perimetre=ondam&comparer=2021&reference=total').r.nom.de, 'de l’ONDAM');
+  // zoom : la référence reste la CSBM entière
+  x = ref('?entite=agg_med&isoler=1&comparer=2021&reference=total');
+  const csbm = ref('?comparer=2021&reference=total');
+  assert.equal(x.r.nom.le, 'la CSBM');
+  assert.ok(Math.abs(x.r.pct - csbm.c.total.pct) < 1e-12, 'zoom : croissance de la CSBM entière');
+  assert.ok(Math.abs(x.c.total.pct - x.r.pct) > 1e-4, 'différente de celle du bloc zoomé');
+  // filtre unique : trois choix ; l'agrégat filtré, ses filtres en clair
+  x = ref('?financeur=amc&comparer=2021&reference=filtre');
+  assert.equal(x.r.type, 'filtre'); assert.equal(x.r.nom.le, 'la CSBM filtrée');
+  assert.match(x.r.nom.detail, /^CSBM filtrée\u00a0: /);
+  assert.ok(Math.abs(x.r.pct - x.c.total.pct) < 1e-12, 'filtre sans zoom : croissance de la vue filtrée');
+  assert.ok(Math.abs(referenceComparaison(x.c, 'total', null, x.noms).pct - csbm.c.total.pct) < 1e-12, 'agrégat entier');
+  // filtres multiples et zoom : l'agrégat filtré ignore le zoom
+  x = ref('?financeur=amc&offreur=agg_med&comparer=2021&reference=filtre');
+  assert.match(x.r.nom.detail, / · /, 'deux filtres listés');
+  const z = ref('?financeur=amc&offreur=agg_med&entite=agg_med_spe&isoler=1&comparer=2021&reference=filtre');
+  assert.ok(Math.abs(z.r.pct - x.r.pct) < 1e-12, 'zoom sans effet sur l’agrégat filtré');
+  assert.equal(ref('?perimetre=ondam&offreur=agg_med&comparer=2021&reference=filtre').r.nom.le, 'l’ONDAM filtré');
+  // retrait des filtres : retour à l'agrégat entier, dans l'adresse aussi
+  x = ref('?comparer=2021&reference=filtre');
+  assert.equal(x.r.type, 'total'); assert.equal(x.r.nom.le, 'la CSBM');
+  assert.match(ecrireEtat(x.e, modele), /reference=total/);
+  assert.match(ecrireEtat(lireEtat('?financeur=amc&comparer=2021&reference=filtre', modele), modele), /reference=filtre/);
+  assert.match(ecrireEtat(lireEtat('?comparer=2021&reference=total', modele), modele), /reference=total/, 'anciennes adresses');
+  assert.equal(libelleClasse('plus-3', ref('?financeur=amc&comparer=2021&reference=filtre').r), 'Plus de 6 points par an au-dessus de la CSBM filtrée');
 });
 
 test('référence de la comparaison : inflation par défaut, total de la vue sur demande (adresse « reference=total »)', () => {
@@ -291,7 +314,7 @@ test('référence de la comparaison : inflation par défaut, total de la vue sur
   assert.equal(c.n, DERNIERE - 2021, 'nombre d’années de la période');
   assert.deepEqual(referenceComparaison(c, 'inflation', inflation), { type: 'inflation', pct: inflation, nom: NOM_PRIX });
   assert.deepEqual(referenceComparaison(c, 'total', inflation), { type: 'total', pct: c.total.pct, nom: NOM_ENSEMBLE });
-  assert.equal(referenceComparaison(c, 'total', inflation, ARTICLES_PERIMETRES.ondam).nom.le, 'l’ONDAM');
+  assert.equal(referenceComparaison(c, 'total', inflation, { agregat: ARTICLES_PERIMETRES.ondam }).nom.le, 'l’ONDAM');
   assert.equal(referenceComparaison(c, 'inflation', null).type, 'total', 'sans indice : le total');
   // la classe suit l'écart à l'inflation
   c.reference = referenceComparaison(c, 'inflation', inflation);
@@ -600,17 +623,28 @@ test('comparaison dans le navigateur : flux colorés selon l’écart, aval gris
       assert.match(await page.locator('.hf-ref-choix[data-reference="total"]').textContent(), /^la CSBM \(/);
       assert.match(await page.locator('.hf-comparaison .hf-legende-ecart').textContent(), /au-dessus de la CSBM/);
       assert.equal(await page.locator('.hf-comparaison .hf-echelle-bout.gauche').textContent(), 'Moins vite que la CSBM');
-      // zoom : la référence est le bloc, entre guillemets ; ONDAM : l'article de la table
+      // zoom : la référence reste l'agrégat entier, deux choix
       await page.goto(env.adresse + `?annee=${DERNIERE}&comparer=2021&reference=total&entite=agg_med&isoler=1&style=${style}`);
       await page.waitForSelector('.hf-comparaison');
-      assert.match(await page.locator('.hf-ref-choix[data-reference="total"]').textContent(), /^«\u00a0Médecins libéraux\u00a0» \(/);
-      assert.equal(await page.locator('.hf-comparaison .hf-echelle-bout.gauche').textContent(), 'Moins vite que «\u00a0Médecins libéraux\u00a0»');
+      assert.match(await page.locator('.hf-ref-choix[data-reference="total"]').textContent(), /^la CSBM \(/);
+      assert.equal(await page.locator('.hf-ref-choix').count(), 2);
+      assert.equal(await page.locator('.hf-comparaison .hf-echelle-bout.gauche').textContent(), 'Moins vite que la CSBM');
       await page.goto(env.adresse + `?annee=${DERNIERE}&comparer=2021&reference=total&perimetre=ondam&style=${style}`);
       await page.waitForSelector('.hf-comparaison');
       assert.match(await page.locator('.hf-ref-choix[data-reference="total"]').textContent(), /^l’ONDAM \(/);
-      await page.goto(env.adresse + `?annee=${DERNIERE}&comparer=2021&reference=total&financeur=menages&destination=salaires&style=${style}`);
+      // filtres : trois choix, l'agrégat filtré nomme ses filtres ; retrait des filtres : retour à l'agrégat
+      await page.goto(env.adresse + `?annee=${DERNIERE}&comparer=2021&reference=filtre&financeur=amc&offreur=agg_med&style=${style}`);
       await page.waitForSelector('.hf-comparaison');
-      assert.match(await page.locator('.hf-ref-choix[data-reference="total"]').textContent(), /^la vue filtrée \(/);
+      assert.equal(await page.locator('.hf-ref-choix').count(), 3);
+      const f = page.locator('.hf-ref-choix[data-reference="filtre"]');
+      assert.match(await f.textContent(), /^la CSBM filtrée \(/);
+      assert.equal(await f.getAttribute('aria-pressed'), 'true');
+      assert.match(await f.getAttribute('aria-label'), /^CSBM filtrée\u00a0: .+ · .+ \(/);
+      assert.equal(await page.locator('.hf-comparaison .hf-echelle-bout.gauche').textContent(), 'Moins vite que la CSBM filtrée');
+      await page.goto(env.adresse + `?annee=${DERNIERE}&comparer=2021&reference=filtre&style=${style}`);
+      await page.waitForSelector('.hf-comparaison');
+      assert.equal(await page.locator('.hf-ref-choix[data-reference="total"]').getAttribute('aria-pressed'), 'true');
+      await page.waitForFunction(() => /reference=total/.test(location.search));
       // menu « Couleur des flux » : « Comparaison »
       assert.match(await page.locator('[data-filtre="flux"] .hf-filtre-valeur').textContent(), /Comparaison/);
       // sans comparaison : plus de légende

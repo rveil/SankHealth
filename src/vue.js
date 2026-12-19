@@ -342,26 +342,24 @@ export function libelleNoeudFiltre(modele, id) {
   return id;
 }
 
-// Nom du total de la vue, référence de la comparaison « la vue » (version
-// 0.72.0) : le périmètre en vue d'ensemble (articles écrits dans la table, non
-// déduits du nom), le bloc entre guillemets dans un zoom ou sous un seul filtre,
-// « la vue filtrée » pour un cumul de filtres. { le, de, a } : « la CSBM »,
-// « de la CSBM », « à la CSBM ».
+// Noms des références de la comparaison (version 0.72.0, règle de l'auteur) :
+// l'agrégat sélectionné, entier (« la CSBM ») et, si un filtre de colonne est
+// actif, filtré (« la CSBM filtrée », avec la liste des filtres). Un zoom ne
+// change pas la référence. Articles et accords écrits dans la table, non
+// déduits du nom. { le, de, a } : « la CSBM », « de la CSBM », « à la CSBM ».
 export const ARTICLES_PERIMETRES = {
-  csbm: { le: 'la CSBM', de: 'de la CSBM', a: 'à la CSBM' },
-  ondam: { le: 'l’ONDAM', de: 'de l’ONDAM', a: 'à l’ONDAM' },
-  dcsi: { le: 'la DCSi', de: 'de la DCSi', a: 'à la DCSi' },
-  pathologies: { le: 'les dépenses remboursées par pathologie', de: 'des dépenses remboursées par pathologie', a: 'aux dépenses remboursées par pathologie' },
+  csbm: { le: 'la CSBM', de: 'de la CSBM', a: 'à la CSBM', court: 'CSBM', filtre: { le: 'la CSBM filtrée', de: 'de la CSBM filtrée', a: 'à la CSBM filtrée', court: 'CSBM filtrée' } },
+  ondam: { le: 'l’ONDAM', de: 'de l’ONDAM', a: 'à l’ONDAM', court: 'ONDAM', filtre: { le: 'l’ONDAM filtré', de: 'de l’ONDAM filtré', a: 'à l’ONDAM filtré', court: 'ONDAM filtré' } },
+  dcsi: { le: 'la DCSi', de: 'de la DCSi', a: 'à la DCSi', court: 'DCSi', filtre: { le: 'la DCSi filtrée', de: 'de la DCSi filtrée', a: 'à la DCSi filtrée', court: 'DCSi filtrée' } },
+  pathologies: { le: 'les dépenses remboursées par pathologie', de: 'des dépenses remboursées par pathologie', a: 'aux dépenses remboursées par pathologie', court: 'Dépenses remboursées par pathologie',
+    filtre: { le: 'les dépenses remboursées par pathologie filtrées', de: 'des dépenses remboursées par pathologie filtrées', a: 'aux dépenses remboursées par pathologie filtrées', court: 'Dépenses remboursées par pathologie filtrées' } },
 };
-export function nomDuTotal(modele, e, vue) {
-  const base = ARTICLES_PERIMETRES[e.perimetre] || ARTICLES_PERIMETRES.csbm;
-  if (!vue || !vue.filtre) return base;
-  const f = vue.filtres || {};
-  const actifs = ['financeur', 'offreur', 'destination', 'entite'].filter(k => f[k]);
-  let nom = null;
-  if (e.perimetre === 'pathologies' || (actifs.length === 1 && f.entite)) nom = vue.entite ? vue.entite.label : null;
-  else if (actifs.length === 1) nom = libelleNoeudFiltre(modele, f[actifs[0]]);
-  if (!nom) return { le: 'la vue filtrée', de: 'de la vue filtrée', a: 'à la vue filtrée' };
-  const q = `«\u00a0${nom}\u00a0»`;
-  return { le: q, de: 'de ' + q, a: 'à ' + q };
+export function nomsReferences(modele, e) {
+  const t = ARTICLES_PERIMETRES[e.perimetre] || ARTICLES_PERIMETRES.csbm;
+  const agregat = { le: t.le, de: t.de, a: t.a, court: t.court };
+  const f = filtresActifs(modele, e);
+  const ids = [f.financeur, f.offreur, f.destination].filter(Boolean);
+  if (!ids.length) return { agregat, filtre: null };
+  const filtres = ids.map(id => libelleCourtFiltre(modele, id)).join(' · ');
+  return { agregat, filtre: { ...t.filtre, filtres, detail: `${t.filtre.court}\u00a0: ${filtres}` } };
 }

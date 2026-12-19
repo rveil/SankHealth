@@ -16,7 +16,7 @@ import { LIBELLES_STATUT } from '../statut.js';
 import { legendeDeLaVue } from '../legende.js';
 import { blocSelectionne, cheminAffiche, zoomUtile, secteursProposes } from '../navigation.js';
 import { secteursActifs } from '../etat.js';
-import { libelleFiltres, libelleNoeudFiltre, libelleCourtFiltre, nomDuTotal } from '../vue.js';
+import { libelleFiltres, libelleNoeudFiltre, libelleCourtFiltre } from '../vue.js';
 import { MAQUETTE, RangeeVoir } from './entete-maquettes.js';
 import { titreFiltre } from './filtres-barre.js';
 import { CHAMP_FILTRE } from '../niveaux-colonnes.js';
@@ -85,16 +85,17 @@ export function BandeauComparaison({ app }) {
   const de = app.comparaison.annee, a = app.anneeVue();
   const inflation = inflationPeriode(indicesPrix(D), de, a);
   const type = typeReference(app.comparaison);
-  // nom du total de la vue (version 0.72.0) : « la CSBM », « « Médecins libéraux » », « la vue filtrée »
-  const nomVue = nomDuTotal(M, S, app.vue);
-  const totalPct = app.comparaison.total.pct;
-  // bascule de la référence (version 0.71.0) : inflation (par défaut) ou total de la vue
-  const choixRef = (val, libelle, taux) => html`<button type="button" class="hf-ref-choix" data-reference=${val} aria-pressed=${type === val ? 'true' : 'false'}
+  // références (version 0.72.0, règle de l'auteur) : l'inflation, l'agrégat entier (« la CSBM ») et,
+  // avec un filtre actif, l'agrégat filtré (« la CSBM filtrée ») ; un zoom ne change pas la référence
+  const C = app.comparaison, noms = C.noms, agregatPct = (C.agregat || C.total).pct;
+  const filtrePct = C.agregatFiltre && noms.filtre ? C.agregatFiltre.pct : null;
+  const choixRef = (val, libelle, taux, detail = null) => html`<button type="button" class="hf-ref-choix" data-reference=${val} aria-pressed=${type === val ? 'true' : 'false'}
+    title=${detail} aria-label=${detail ? `${detail}${taux != null ? ' (' + pctEcart(taux) + ')' : ''}` : null}
     disabled=${val === 'inflation' && inflation == null} onClick=${() => app.setState({ reference: val })}>${libelle}${taux != null ? html` (<span class="hf-num">${pctEcart(taux)}</span>)` : null}</button>`;
   return html`<div class="hf-bandeau hf-comparaison" role="status">
     <div class="hf-ref" role="group" aria-label="Couleur des flux\u00a0: croissance comparée à">
       <span class="hf-ref-titre">Couleur des flux\u00a0: croissance comparée à</span>
-      ${choixRef('inflation', 'l’inflation', inflation)}${choixRef('total', nomVue.le, totalPct)}
+      ${choixRef('inflation', 'l’inflation', inflation)}${choixRef('total', noms.agregat.le, agregatPct)}${noms.filtre && C.agregatFiltre ? choixRef('filtre', noms.filtre.le, filtrePct, noms.filtre.detail) : null}
     </div>
     <strong>Comparaison ${app.comparaison.annee} → ${app.anneeVue()}</strong> : ${fmt(app.graph.total)} contre ${fmt(app.comparaison.total.ref)}${app.comparaison.total.pct != null ? html` (<span class="hf-num">${fmtEcart(app.comparaison.total.ecart)}, ${pctEcart(app.comparaison.total.pct)}</span>)` : null}
     <button type="button" class="hf-lien hf-limites-bouton" aria-expanded=${S.limitesComparaison ? 'true' : 'false'} aria-controls="hf-comparaison-limites"
@@ -104,7 +105,8 @@ export function BandeauComparaison({ app }) {
     <div class="hf-legende-ecart" role="group" aria-label=${`Couleur des flux : écart de croissance annuelle avec ${app.comparaison.reference.nom.le}, depuis ${app.comparaison.annee}`}>
       <${EchelleEcart} app=${app} />
       <span class="hf-legende-reperes">
-        ${totalPct != null ? html`<span data-croissance-total="">Total ${nomVue.de} : <span class="hf-num">${pctEcart(totalPct)}</span></span>` : null}
+        ${agregatPct != null ? html`<span data-croissance-total="">Total ${noms.agregat.de} : <span class="hf-num">${pctEcart(agregatPct)}</span></span>` : null}
+        ${filtrePct != null ? html`<span data-croissance-filtre="" title=${noms.filtre.detail}>Total ${noms.filtre.de} : <span class="hf-num">${pctEcart(filtrePct)}</span></span>` : null}
         ${inflation != null ? html`<span data-inflation="" title="Indice des prix à la consommation (Insee), moyennes annuelles : référence de couleur seulement, les montants restent en euros courants.">Inflation ${de} → ${a} : <span class="hf-num">${pctEcart(inflation)}</span> (prix à la consommation, Insee)</span>` : null}
       </span>
     </div>
@@ -120,7 +122,7 @@ export function EchelleEcart({ app }) {
   const [s1, s2, s3] = SEUILS_POINTS;
   const seuils = [-s3, -s2, -s1, s1, s2, s3].map(v => (v > 0 ? '+' : '−') + Math.abs(v).toLocaleString('fr-FR'));
   const cases = ['moins-3', 'moins-2', 'moins-1', 'comme', 'plus-1', 'plus-2', 'plus-3'];
-  return html`<div class="hf-echelle-ecart" data-echelle="">
+  return html`<div class="hf-echelle-ecart" data-echelle="" title=${N.detail || null}>
     <span class="hf-echelle-bout gauche" aria-hidden="true">Moins vite que ${N.le}</span>
     <span class="hf-echelle-barre" aria-hidden="true">${cases.map(k => html`<span class="hf-echelle-case" data-case=${k} style=${{ background: app.couleurEcart(k), opacity: OPACITE_ECART[k] }}></span>`)}</span>
     <span class="hf-echelle-bout droite" aria-hidden="true">Plus vite</span>
@@ -291,7 +293,7 @@ function ContenuLegende({ app }) {
     <div class="section" data-legende="flux">
       <span class="section-titre">Couleur des flux${NB}:</span>
       <span class="elements">${c ? html`
-        <span class="element">croissance annuelle moyenne de chaque flux depuis ${c.annee}, comparée ${type === 'inflation' ? `à l’inflation (${pctEcart(c.reference.pct)} sur la période)` : `à celle ${c.reference.nom.de} (${pctEcart(c.reference.pct)} sur la période)`}</span>
+        <span class="element">croissance annuelle moyenne de chaque flux depuis ${c.annee}, comparée ${type === 'inflation' ? `à l’inflation (${pctEcart(c.reference.pct)} sur la période)` : `à celle ${c.reference.nom.de}${c.reference.nom.filtres ? ' (' + c.reference.nom.filtres + ')' : ''} (${pctEcart(c.reference.pct)} sur la période)`}</span>
         <span class="element hf-element-echelle"><${EchelleEcart} app=${app} /></span>`
         : html`<span class="element">${mode ? mode.desc : 'couleur des nœuds'}</span>`}</span>
     </div>

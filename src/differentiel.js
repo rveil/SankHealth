@@ -93,15 +93,19 @@ export const nAnnees = comparaison => (comparaison && comparaison.n) || 1;
 // (indice des prix, par défaut) ou la croissance du total de la vue (adresse
 // « reference=total », comportement antérieur). Sans indice pour l'une des deux
 // années, la référence retombe sur le total.
-export const REFERENCES = ['inflation', 'total'];
-// nomTotal : nom du total de la vue ({ le, de }, src/vue.js, nomDuTotal) ;
-// à défaut, « l'ensemble ».
+export const REFERENCES = ['inflation', 'total', 'filtre'];
+// noms : noms de l'agrégat entier et filtré (src/vue.js, nomsReferences) ;
+// à défaut, « l'ensemble ». Types : 'inflation', 'total' (agrégat entier),
+// 'filtre' (agrégat restreint par les filtres actifs, adresse « reference=filtre »).
 export const NOM_PRIX = { le: 'les prix', de: 'des prix', a: 'aux prix' };
 export const NOM_ENSEMBLE = { le: 'l’ensemble', de: 'de l’ensemble', a: 'à l’ensemble' };
-export function referenceComparaison(comparaison, choix, inflation, nomTotal = null) {
+export function referenceComparaison(comparaison, choix, inflation, noms = null) {
   if (!comparaison) return null;
-  if (choix !== 'total' && inflation != null) return { type: 'inflation', pct: inflation, nom: NOM_PRIX };
-  return { type: 'total', pct: comparaison.total.pct, nom: nomTotal || NOM_ENSEMBLE };
+  if (choix !== 'total' && choix !== 'filtre' && inflation != null) return { type: 'inflation', pct: inflation, nom: NOM_PRIX };
+  // agrégat filtré : seulement si un filtre est actif ; sinon l'agrégat entier
+  if (choix === 'filtre' && comparaison.agregatFiltre && noms && noms.filtre) return { type: 'filtre', pct: comparaison.agregatFiltre.pct, nom: noms.filtre };
+  const t = comparaison.agregat || comparaison.total;
+  return { type: 'total', pct: t.pct, nom: (noms && noms.agregat) || NOM_ENSEMBLE };
 }
 // Nom de la référence : celui de la comparaison, ou celui d'un type.
 export function nomReference(ref) {

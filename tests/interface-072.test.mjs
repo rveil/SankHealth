@@ -99,3 +99,41 @@ test('fiche : en-tête et onglets figés, seul le contenu défile ; bulle de lec
     }
   } finally { await env.fermer(); }
 });
+
+test('panneau Légende : aucun élément ne dépasse, avec et sans comparaison ; bulle de la démo plafonnée à 40 % avec une fiche', { skip: SAUT, timeout: 240000 }, async t => {
+  const env = await demarrer(t);
+  if (!env) return;
+  try {
+    for (const [w, h] of [[1440, 900], [1024, 800], [390, 844]]) {
+      const { page, journal, contexte } = await ouvrir(env, { viewport: { width: w, height: h }, volet: 'replie' });
+      for (const q of ['', '?annee=2025&comparer=2021', '?annee=2025&comparer=2021&reference=filtre&financeur=amc&offreur=agg_med']) {
+        await page.goto(env.adresse + q);
+        await page.waitForSelector('[data-noeud]');
+        await page.locator('.hf-bande-bouton[data-bande="legende"]').click();
+        await page.locator('#hf-panneau-legende').waitFor();
+        const hors = await page.evaluate(() => {
+          const pan = document.querySelector('#hf-panneau-legende'), P = pan.getBoundingClientRect(), out = [];
+          if (pan.scrollWidth > pan.clientWidth + 1) out.push('défilement horizontal');
+          for (const el of pan.querySelectorAll('*')) {
+            const R = el.getBoundingClientRect();
+            if (!R.width || el.closest('.hf-invisible')) continue;
+            if (R.right > P.right + 0.5 || R.left < P.left - 0.5 || R.right > innerWidth) out.push(`${el.className || el.tagName} « ${el.textContent.slice(0, 30)} »`);
+          }
+          return out;
+        });
+        assert.deepEqual(hors, [], `${w} px ${q || 'sans comparaison'}`);
+        if (q) assert.equal(await page.locator('#hf-panneau-legende .hf-echelle-case').count(), 7, 'échelle entière');
+      }
+      if (w > 1100) {
+        // étape 3 : fiche ouverte ; la bulle ne prend pas plus de 40 % de la colonne
+        await page.goto(env.adresse + '?demo=3');
+        await page.locator('.hf-cote.double .hf-carte-parcours').waitFor();
+        const [c, col] = [await page.locator('.hf-carte-parcours').boundingBox(), await page.locator('.hf-cote').boundingBox()];
+        assert.ok(c.height <= 0.4 * col.height + 1, `bulle ${c.height} px sur ${col.height}`);
+        assert.ok(Math.abs(c.y + c.height - (col.y + col.height)) < 2, 'bulle en bas de la colonne');
+      }
+      assert.deepEqual(journal.erreurs, []);
+      await contexte.close();
+    }
+  } finally { await env.fermer(); }
+});

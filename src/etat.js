@@ -330,8 +330,9 @@ export function lireEtat(chaine, modele, parcours = [], organismes = []) {
   if (p.get('integre') === '1') e.integre = true;
   const comparer = p.get('comparer');
   if (comparer && annees.includes(comparer) && comparaisonPossible(modele, e.perimetre, e.year, +comparer)) e.comparer = +comparer;
-  // référence de la comparaison (version 0.71.0) : inflation par défaut, « reference=total » pour le total de la vue
-  if (e.comparer != null && p.get('reference') === 'total') e.reference = 'total';
+  // référence de la comparaison (version 0.71.0) : inflation par défaut, « reference=total » pour l'agrégat entier
+  // « reference=filtre » (version 0.72.0) : l'agrégat restreint par les filtres actifs
+  if (e.comparer != null && ['total', 'filtre'].includes(p.get('reference'))) e.reference = p.get('reference');
   // période de lecture de l'évolution (fiche : taux de croissance annuel moyen), « 2022-2025 »
   const periode = /^(\d{4})-(\d{4})$/.exec(p.get('periode') || '');
   if (periode && annees.includes(periode[1]) && annees.includes(periode[2]) && +periode[1] < +periode[2]) e.periode = { de: +periode[1], a: +periode[2] };
@@ -372,7 +373,9 @@ export function ecrireEtat(e, modele) {
   if (PANNEAUX.includes(e.panneau)) p.set('panneau', e.panneau);
   if (e.comparer != null && e.comparer !== e.year) {
     p.set('comparer', String(e.comparer));
-    if (e.reference === 'total') p.set('reference', 'total');
+    // agrégat filtré sans filtre actif : retour à l'agrégat entier
+    if (e.reference === 'total' || (e.reference === 'filtre' && !(e.activeFin || e.activeOff || e.activeGroup))) p.set('reference', 'total');
+    else if (e.reference === 'filtre') p.set('reference', 'filtre');
   }
   if (e.periode) p.set('periode', `${e.periode.de}-${e.periode.a}`);
   if (e.integre) p.set('integre', '1');

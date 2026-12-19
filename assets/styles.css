@@ -201,7 +201,7 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
    quand un bandeau s'ajoute au-dessus du diagramme. Sans fiche, la bulle prend la hauteur de son texte, dans la
    limite de la colonne ; avec une fiche, dans la limite de 60 %. Seul le texte défile. */
 .hf-cote .hf-carte-parcours { order: 2; width: auto; flex: 0 1 auto; margin-top: auto; max-height: 100%; min-height: 0; border-top: 1px solid var(--line); }
-.hf-cote.double .hf-carte-parcours { flex-shrink: 0; max-height: 60%; }
+.hf-cote.double .hf-carte-parcours { flex-shrink: 0; max-height: 40%; }
 .hf-cote .hf-fenetre.hf-panneau { order: 1; }
 .hf-fenetre.hf-panneau { flex: 1 1 auto; min-height: 0; width: auto; max-height: none; overflow: auto; border: 0; border-radius: 0; box-shadow: none; }
 .hf-panneau .tete { padding: 14px 18px 12px; }
@@ -452,7 +452,10 @@ body { font-family: 'Public Sans', system-ui, sans-serif; }
 .hf-bande-panneau { position: absolute; top: 100%; right: 24px; width: min(640px, calc(100% - 48px)); max-height: 60vh; overflow: auto; margin-top: 2px;
   padding: 10px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,.14); font-size: 12px; color: var(--ink); }
 .hf-bande-panneau[hidden] { display: none; }
-.hf-legende-panneau { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; align-items: baseline; }
+.hf-legende-panneau { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 14px; align-items: baseline; }
+/* le panneau tient dans sa largeur (version 0.72.0) : les éléments passent à la ligne */
+.hf-legende-panneau .elements { min-width: 0; }
+.hf-legende-panneau .element { min-width: 0; max-width: 100%; flex-wrap: wrap; overflow-wrap: anywhere; }
 .hf-sources-panneau .hf-sources { margin: 0 0 6px; font-size: 12px; }
 .hf-sources-panneau .methodo { margin: 0; font-size: 11.5px; line-height: 1.45; color: var(--muted); }
 /* légende imprimée : à l'écran, remplacée par la bande de consigne */
@@ -1242,7 +1245,16 @@ button.hf-pastille:hover { background: var(--bg2); border-color: var(--accent); 
 .hf-echelle-aval { grid-column: 4; grid-row: 1; display: inline-flex; align-items: center; gap: 6px; margin-left: 10px; white-space: nowrap; }
 .hf-legende-reperes { display: inline-flex; flex-wrap: wrap; gap: 4px 18px; }
 .hf-element-echelle { flex-basis: 100%; }
-/* téléphone : les bouts au-dessus de la barre, qui prend toute la largeur */
+/* panneau Légende (étroit) et téléphone : les bouts au-dessus de la barre, qui prend toute la largeur */
+.hf-legende-panneau .hf-echelle-ecart { grid-template-columns: 1fr auto; width: 100%; max-width: 420px; }
+.hf-legende-panneau .hf-echelle-bout { white-space: normal; }
+.hf-legende-panneau .hf-echelle-bout.gauche { grid-column: 1; grid-row: 1; text-align: left; }
+.hf-legende-panneau .hf-echelle-bout.droite { grid-column: 2; grid-row: 1; text-align: right; }
+.hf-legende-panneau .hf-echelle-barre { grid-column: 1 / 3; grid-row: 2; }
+.hf-legende-panneau .hf-echelle-seuils { grid-column: 1 / 3; grid-row: 3; }
+.hf-legende-panneau .hf-echelle-unite { grid-column: 1; grid-row: 4; }
+.hf-legende-panneau .hf-echelle-aval { grid-column: 2; grid-row: 4; margin-left: 0; }
+.hf-legende-panneau .hf-element-echelle { display: block; width: 100%; }
 @media (max-width: 767px) {
   .hf-echelle-ecart { grid-template-columns: 1fr auto; width: 100%; }
   .hf-echelle-bout { white-space: normal; }

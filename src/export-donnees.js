@@ -42,7 +42,7 @@ export function feuillesClasseur({ graphe, modele, donnees, annee, perimetre, fi
   const c = comparaison;
   // écart à la référence en points et classe du dégradé (version 0.72.0)
   const taux = tauxReference(c), type = typeReference(c), ref = c ? c.reference || type : type, n = nAnnees(c);
-  const refTexte = type === 'inflation' ? `inflation ${c ? c.annee : ''}-${annee}` : 'croissance ' + nomReference(ref).de;
+  const refTexte = type === 'inflation' ? `inflation ${c ? c.annee : ''}-${annee}` : 'croissance ' + nomReference(ref).de + (nomReference(ref).filtres ? ' : ' + nomReference(ref).filtres : '');
   const enteteCmp = c ? [`Montant ${c.annee} (Md€)`, `Écart ${c.annee}-${annee} (Md€, euros courants)`, `Écart ${c.annee}-${annee} (%)`, `Écart à la référence (points, ${refTexte})`, 'Écart annuel moyen à la référence (points par an)', 'Classe de couleur'] : [];
   // classe : celle du flux ; null pour un nœud (déduite de l'écart) ; '' sans classe
   const valeursCmp = (e, classe = null) => {
