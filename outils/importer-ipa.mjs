@@ -87,6 +87,8 @@ export function construire(consommation, mesures = lireExtrait()) {
   return {
     offreur: OFFREUR, nature: 'categories', libelle: 'pratique avancée isolée (Open DAMIR)', regle: 'montants',
     libelle_autres: 'Autres soins infirmiers', court_autres: 'Autres soins infirmiers',
+    // mention de la série dans l'onglet « Évolution » de la fiche (src/evolution.js, mentionSerie)
+    serie: 'Série Open DAMIR (Assurance Maladie), année de traitement',
     membres: [{
       id: MEMBRE, libelle: 'IPA libérales', court: 'IPA libérales',
       financement: {

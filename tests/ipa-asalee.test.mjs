@@ -8,6 +8,8 @@ import { chargerTout, lireJson, lireTexte } from './aides.mjs';
 import { lireExtrait, construire, ANNEES, OFFREUR, MEMBRE } from '../outils/importer-ipa.mjs';
 import { ecartsDuBloc } from '../src/ecarts.js';
 import { PREFIXE_AUTRES } from '../src/niveaux.js';
+import { mentionSerie, evolutionDeLaFiche } from '../src/evolution.js';
+import { etatParDefaut } from '../src/etat.js';
 
 const { donnees, modele } = await chargerTout();
 const C = donnees.consommation, N = modele.NIVEAUX;
@@ -96,4 +98,29 @@ test('Asalée : repère sans prélèvement, point « Données non disponibles en
   assert.ok(!C.offreurs.some(o => /asal/i.test(o.id)));
   assert.ok(!C.detail_offreurs.some(g => g.membres.some(m => /asal/i.test(m.id))));
   assert.doesNotMatch(lireTexte('ecarts.html'), /Asalée/);
+});
+
+test('onglet « Évolution » : la mention de série dit sa vraie source (Open DAMIR, parts, secteurs, centres)', () => {
+  const ed = donnees.agregats.edition_drees;
+  // IPA : mention du groupe (règle « montants »), lue dans les données
+  assert.equal(groupe().serie, 'Série Open DAMIR (Assurance Maladie), année de traitement');
+  assert.equal(mentionSerie(modele, donnees, MEMBRE), 'Série Open DAMIR (Assurance Maladie), année de traitement.');
+  const ev = evolutionDeLaFiche(modele, donnees, etatParDefaut(modele), MEMBRE, null);
+  assert.ok(ev.limites.includes('Série Open DAMIR (Assurance Maladie), année de traitement.'));
+  assert.ok(!ev.limites.some(l => /Série de l’édition/.test(l)), 'pas de mention DREES seule pour IPA');
+  // reste : série de l'offreur moins les membres
+  assert.match(mentionSerie(modele, donnees, PREFIXE_AUTRES + OFFREUR), /moins celle des membres détaillés.*Membres détaillés : série Open DAMIR/);
+  // autres cas : parts d'autres sources, secteurs conventionnels, centres de santé (Open DAMIR), composantes de financeurs
+  assert.match(mentionSerie(modele, donnees, 'chu_aphp'), /parts tirées d’autres sources/);
+  assert.match(mentionSerie(modele, donnees, 'ramsay_sante'), /parts tirées d’autres sources/);
+  assert.match(mentionSerie(modele, donnees, 'agg_med@s1'), /par secteur conventionnel/);
+  assert.match(mentionSerie(modele, donnees, 'cds_infirmiers'), /Open DAMIR/);
+  assert.match(mentionSerie(modele, donnees, 'amo_rg'), /Série du financeur/);
+  // séries des comptes de la santé : mention par défaut
+  for (const id of ['ide', 'ms', 'spec_orl', 'orthophonistes', 'secu', 'amc_mutuelles']) assert.equal(mentionSerie(modele, donnees, id), null, id);
+  for (const id of [MEMBRE, 'chu_aphp', 'agg_med@s1', 'cds_infirmiers']) {
+    const m = mentionSerie(modele, donnees, id);
+    assert.doesNotMatch(m, /\d+(,\d+)?\s*(%|Md€|M€)/, id);
+    if (id !== MEMBRE) assert.match(m, new RegExp('édition ' + ed), id);
+  }
 });

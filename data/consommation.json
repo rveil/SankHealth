@@ -2200,6 +2200,7 @@
       "regle": "montants",
       "libelle_autres": "Autres soins infirmiers",
       "court_autres": "Autres soins infirmiers",
+      "serie": "Série Open DAMIR (Assurance Maladie), année de traitement",
       "membres": [
         {
           "id": "ipa",
